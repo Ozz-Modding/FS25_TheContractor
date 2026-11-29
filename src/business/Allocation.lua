@@ -204,12 +204,23 @@ function TheContractorAllocation:getMissingFromSelection(job, equipmentIds)
 end
 
 -- Farm-owned, free tractors of any size tier — only relevant for job types
--- that need one to pull the implement (see jobMayNeedTractor).
-function TheContractorAllocation:getEligibleTractors(farmId)
+-- that need one to pull the implement (see jobMayNeedTractor). With the job
+-- given, also any power unit one of its implements or harvesters hitches to
+-- (TCEquipmentClass.isPowerUnit: a self-propelled swather for its header).
+function TheContractorAllocation:getEligibleTractors(farmId, job)
     local result = {}
 
+    local pulled = {}
+    if job ~= nil then
+        for _, entry in ipairs(self:getEligibleImplements(farmId, job)) do
+            if entry.role == "implement" or entry.role == "harvester" then
+                table.insert(pulled, entry.vehicle)
+            end
+        end
+    end
+
     for _, vehicle in ipairs(g_currentMission.vehicleSystem.vehicles) do
-        if isOwnedByFarm(vehicle, farmId) and TCEquipmentClass.getSizeTier(vehicle) ~= nil and
+        if isOwnedByFarm(vehicle, farmId) and TCEquipmentClass.canPullAny(vehicle, pulled) and
             self:isVehicleFree(farmId, vehicle) then
             table.insert(result, vehicle)
         end
@@ -386,11 +397,24 @@ TheContractorAllocation.SINGLE_ROLES = {
     carrier = true,
     haulTractor = true,
     trailer = true,
+    haulTruck = true,
 }
 
--- The server's version of SINGLE_ROLES, from the vehicles themselves: true
--- if the field equipment has two tractors or two harvesters, or the haulage
--- rig two tractors or two trailers.
+-- Roles that can't be picked together: a truck that carries the crop
+-- itself (TCEquipmentClass.isHaulTruckFor) is the whole haulage rig, so it
+-- takes the place of the haul tractor and trailer, and either of those
+-- takes the place of a truck. In the allocation panel picking one drops
+-- the others.
+TheContractorAllocation.EXCLUSIVE_ROLES = {
+    haulTruck = { "haulTractor", "trailer" },
+    haulTractor = { "haulTruck" },
+    trailer = { "haulTruck" },
+}
+
+-- The server's version of SINGLE_ROLES and EXCLUSIVE_ROLES, from the
+-- vehicles themselves: true if the field equipment has two tractors or two
+-- harvesters, or the haulage rig two tractors or two trailers, or a haul
+-- truck with anything else.
 function TheContractorAllocation.hasDoubledMachines(equipmentVehicles, haulageVehicles, fillTypeIndex)
     local function count(vehicles, predicate)
         local n = 0
@@ -402,10 +426,22 @@ function TheContractorAllocation.hasDoubledMachines(equipmentVehicles, haulageVe
         return n
     end
     local function isTrailer(vehicle)
-        return TCEquipmentClass.isTrailerFor(vehicle, fillTypeIndex)
+        return TCEquipmentClass.isTowedTrailerFor(vehicle, fillTypeIndex)
+    end
+    local function isTruck(vehicle)
+        return TCEquipmentClass.isHaulTruckFor(vehicle, fillTypeIndex)
     end
 
-    return count(equipmentVehicles, TCEquipmentClass.isTractor) > 1 or
+    local trucks = count(haulageVehicles, isTruck)
+    if trucks > 0 and #haulageVehicles > 1 then
+        return true
+    end
+
+    local function isPuller(vehicle)
+        return TCEquipmentClass.isTractor(vehicle) or TCEquipmentClass.isPowerUnit(vehicle)
+    end
+
+    return count(equipmentVehicles, isPuller) > 1 or
         count(equipmentVehicles, TCEquipmentClass.isHarvester) > 1 or
         count(haulageVehicles, TCEquipmentClass.isTractor) > 1 or
         count(haulageVehicles, isTrailer) > 1
@@ -467,9 +503,10 @@ function TheContractorAllocation:assignCrewRoles(farmId, job, workerIds, equipme
     return best.operatorId, best.haulerId, best.capability
 end
 
--- Farm-owned, free vehicles for a two-worker haulage rig: any tractor, and
--- trailers that take the job's crop. Returned as { vehicle, role } pairs,
--- role "haulTractor" | "trailer".
+-- Farm-owned, free vehicles for a two-worker haulage rig: any tractor,
+-- trailers that take the job's crop, and trucks with a bed that takes it
+-- (a rig by themselves). Returned as { vehicle, role } pairs, role
+-- "haulTractor" | "trailer" | "haulTruck".
 function TheContractorAllocation:getEligibleHaulageEquipment(farmId, job)
     local result = {}
     if not job.includesHaulage then
@@ -479,9 +516,11 @@ function TheContractorAllocation:getEligibleHaulageEquipment(farmId, job)
     local fillTypeIndex = self:getJobFillTypeIndex(job)
     for _, vehicle in ipairs(g_currentMission.vehicleSystem.vehicles) do
         if isOwnedByFarm(vehicle, farmId) and self:isVehicleFree(farmId, vehicle) then
-            if TCEquipmentClass.isTractor(vehicle) then
+            if TCEquipmentClass.isHaulTruckFor(vehicle, fillTypeIndex) then
+                table.insert(result, { vehicle = vehicle, role = "haulTruck" })
+            elseif TCEquipmentClass.isTractor(vehicle) then
                 table.insert(result, { vehicle = vehicle, role = "haulTractor" })
-            elseif TCEquipmentClass.isTrailerFor(vehicle, fillTypeIndex) then
+            elseif TCEquipmentClass.isTowedTrailerFor(vehicle, fillTypeIndex) then
                 table.insert(result, { vehicle = vehicle, role = "trailer" })
             end
         end

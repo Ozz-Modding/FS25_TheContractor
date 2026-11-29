@@ -93,3 +93,60 @@ test("without Manual Attach, or a version missing what's needed, nothing happens
     assertEquals(0, TCManualAttach.connectAll({}, implement({ pto = true, hoses = true })))
     assertEquals(0, #env.calls)
 end)
+
+-- A resumed job's implement is still on its tractor from the save, so the
+-- rigging hitches nothing, but its PTO and hoses can have come back off:
+-- connectRig connects everything on the rig, down the chain.
+local function setupRig(env)
+    local world = setup(env)
+    AttacherJoints = { getAttacherJointCompatibility = function() return true end }
+    TCDispatchFailedEvent = {}
+    world:load("src/util/TCEquipmentClass.lua")
+    world:load("src/util/TCBallast.lua")
+    world:load("src/util/TCEquipmentVisibility.lua")
+    world:load("src/util/TCAttachImplementsManually.lua")
+    world:load("src/util/TCJobSiteSetup.lua")
+    return world
+end
+
+local function machine(fields)
+    local vehicle = implement(fields)
+    vehicle.attached = {}
+    function vehicle:getAttachedImplements() return self.attached end
+    return vehicle
+end
+
+test("everything already on the rig gets its PTO and hoses connected, down the chain", function()
+    local env = newEnv()
+    setupRig(env)
+    local tractor = machine({})
+    local tank = machine({ hoses = true })
+    local bar = machine({ hoses = true, pto = true })
+    local weight = machine({})
+    table.insert(tractor.attached, { object = tank })
+    table.insert(tractor.attached, { object = weight })
+    table.insert(tank.attached, { object = bar })
+
+    assertEquals(3, TCJobSiteSetup.connectRig(tractor))
+    assertTrue(tank.hosesOn)
+    assertTrue(bar.hosesOn)
+    assertTrue(bar.ptoOn)
+    assertEquals(3, #env.calls)
+    for _, call in ipairs(env.calls) do
+        if call.object == bar then
+            assertEquals(tank, call.vehicle)
+        else
+            assertEquals(tractor, call.vehicle)
+        end
+    end
+end)
+
+test("what's already connected on the rig is left alone", function()
+    local env = newEnv()
+    setupRig(env)
+    local tractor = machine({})
+    table.insert(tractor.attached, { object = machine({ pto = true, ptoOn = true, hoses = true, hosesOn = true }) })
+
+    assertEquals(1, TCJobSiteSetup.connectRig(tractor))
+    assertEquals(0, #env.calls)
+end)
