@@ -388,6 +388,50 @@ function TCEquipmentClass.needsTool(vehicle)
     return workAreas == nil or #workAreas == 0
 end
 
+-- Carriers: some implements only go on another implement, never on a
+-- tractor: a seeder mounted on a power or disc harrow (mod combinations
+-- like Amazone's Centaya on its KG, Pöttinger's Aerosem on its Fox). The
+-- carrier isn't the job's implement (a harrow on a sow job) but goes with
+-- it. Whether `carrier` is one for `implement`: an implement of its own
+-- (hitches to something, has no engine) that `implement` hitches to.
+-- Nothing's named: any machine that fits counts, whatever mod it's from.
+function TCEquipmentClass.canCarry(carrier, implement)
+    if carrier == implement or carrier.spec_motorized ~= nil or carrier.spec_attacherJoints == nil or
+        carrier.getInputAttacherJoints == nil then
+        return false
+    end
+    return TCEquipmentClass.canHitch(carrier, implement)
+end
+
+-- Whether `implement` hitches to `attacher`; nil when either can't say
+-- (no joints to read), which counts as fitting.
+local function hitchesTo(attacher, implement)
+    if attacher.getAttacherJoints == nil or implement.getInputAttacherJoints == nil then
+        return nil
+    end
+    return TCEquipmentClass.canHitch(attacher, implement)
+end
+
+-- Whether `implement` can be rigged from `vehicles` with one of `tractors`:
+-- on a tractor, or on a carrier (canCarry) that goes on one.
+local function fitsRig(implement, vehicles, tractors)
+    for _, tractor in ipairs(tractors) do
+        if hitchesTo(tractor, implement) ~= false then
+            return true
+        end
+    end
+    for _, carrier in ipairs(vehicles) do
+        if not TCEquipmentClass.isTractor(carrier) and TCEquipmentClass.canCarry(carrier, implement) then
+            for _, tractor in ipairs(tractors) do
+                if hitchesTo(tractor, carrier) ~= false then
+                    return true
+                end
+            end
+        end
+    end
+    return false
+end
+
 -- What part a vehicle can play in a job, or nil if none:
 -- "harvester" | "header" | "implement" | "seedTank" | "tractor". jobDef is
 -- a TheContractorJobGeneration.JOB_TYPES entry.
@@ -428,6 +472,9 @@ end
 --               tractors (a front hopper needs front linkage)
 --   "tool"      every implement there works only through a tool hitched
 --               to it (needsTool: a slurry tanker with no dribble bar)
+--   "carrier"   no implement there hitches to any of the tractors, nor to
+--               anything there that does (canCarry: a seeder that only
+--               mounts on a power harrow, with no harrow)
 -- See getMissingEquipmentText for the player-facing wording. A job type
 -- that needs nothing (067's noEquipment) is never missing anything.
 function TCEquipmentClass.getMissingEquipment(vehicles, jobDef, fruitTypeIndex, standingCrop)
@@ -443,6 +490,7 @@ function TCEquipmentClass.getMissingEquipment(vehicles, jobDef, fruitTypeIndex, 
     local seedTanks, tractors = {}, {}
     local hasPairing = false
     local harvesters, cutters = {}, {}
+    local implements = {}
 
     for _, vehicle in ipairs(vehicles) do
         if jobDef.cropDependent then
@@ -465,6 +513,7 @@ function TCEquipmentClass.getMissingEquipment(vehicles, jobDef, fruitTypeIndex, 
             end
         elseif TCEquipmentClass.isJobImplement(vehicle, jobDef, fruitTypeIndex, standingCrop) then
             hasImplement = true
+            table.insert(implements, vehicle)
             if not TCEquipmentClass.needsTool(vehicle) then
                 hasWorkingImplement = true
             end
@@ -522,6 +571,18 @@ function TCEquipmentClass.getMissingEquipment(vehicles, jobDef, fruitTypeIndex, 
         end
         if not hasSelfPropelledImplement and not hasTractor then
             table.insert(missing, "tractor")
+        end
+        if hasImplement and not hasSelfPropelledImplement and #tractors > 0 then
+            local fits = false
+            for _, implement in ipairs(implements) do
+                if fitsRig(implement, vehicles, tractors) then
+                    fits = true
+                    break
+                end
+            end
+            if not fits then
+                table.insert(missing, "carrier")
+            end
         end
         if hasSeederNeedingTank and not hasSeederWithHopper then
             if #seedTanks == 0 then

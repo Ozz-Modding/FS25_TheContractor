@@ -778,6 +778,131 @@ function TCFieldPreparation.clearUpAtCompletion(job)
     end
 end
 
+-- A crop just sown: SowMission's growthState, and what TCJobProgress counts
+-- as sown.
+TCFieldPreparation.SOWN_GROWTH_STATE = 1
+
+local function getJobCrop(job)
+    local fruitTypeIndex = job:getFruitTypeIndex()
+    local fruitType = fruitTypeIndex ~= nil and g_fruitTypeManager:getFruitTypeByIndex(fruitTypeIndex) or nil
+    return fruitTypeIndex, fruitType
+end
+
+local function finishCutCrop(task, job)
+    local fruitTypeIndex, fruitType = getJobCrop(job)
+    if fruitType == nil or fruitType.cutState == nil then
+        return false
+    end
+    task:setFruit(fruitTypeIndex, fruitType.cutState)
+    return true
+end
+
+local function finishGround(groundType)
+    return function(task)
+        task:setFruit(FruitType.UNKNOWN, 0)
+        task:setGroundType(groundType)
+        return true
+    end
+end
+
+local function finishWeeds(task)
+    task:setWeedState(0)
+    return true
+end
+
+-- What finishField sets over a job type's field: each vanilla mission's
+-- getFieldFinishTask, but only the job's own work (see finishField). Each
+-- returns false when the job doesn't say enough to finish it. Types not here
+-- (tedder, bales, deliveries) change no field state to finish.
+TCFieldPreparation.FINISHES = {
+    harvest = finishCutCrop,
+    mow = finishCutCrop,
+    sow = function(task, job)
+        local fruitTypeIndex, fruitType = getJobCrop(job)
+        if fruitType == nil then
+            return false
+        end
+        task:setFruit(fruitTypeIndex, TCFieldPreparation.SOWN_GROWTH_STATE)
+        task:setGroundType(fruitType:getDefaultSowingGroundType())
+        return true
+    end,
+    plow = finishGround(FieldGroundType.PLOWED),
+    cultivate = finishGround(FieldGroundType.CULTIVATED),
+    fertilize = function(task, job)
+        if job.startState == nil then
+            return false
+        end
+        task:setSprayLevel(job.startState + 1)
+        return true
+    end,
+    lime = function(task)
+        task:setLimeLevel(g_currentMission.fieldGroundSystem:getMaxValue(FieldDensityMap.LIME_LEVEL))
+        return true
+    end,
+    -- The weeds herbicide leaves (TCJobProgress's target), only where there
+    -- are weeds: vanilla's sets them over the whole field.
+    herbicide = function(task, job)
+        local weedSystem = g_currentMission.weedSystem
+        local targetState = job.startState ~= nil and
+            weedSystem:getHerbicideReplacements().weed.replacements[job.startState] or nil
+        if targetState == nil or targetState == 0 then
+            return false
+        end
+        local mapId, firstChannel, numChannels = weedSystem:getDensityMapData()
+        local weedy = DensityMapFilter.new(mapId, firstChannel, numChannels)
+        weedy:setValueCompareParams(DensityValueCompareType.GREATER, 0)
+        task:addFilter(weedy)
+        task:setWeedState(targetState)
+        return true
+    end,
+    weed = finishWeeds,
+    hoe = finishWeeds,
+    stonePick = function(task)
+        task:setStoneLevel(0)
+        return true
+    end,
+}
+
+-- Server-only. A completed job's field finished off, once any grace period
+-- (076) is over, as vanilla's contracts finish theirs (AbstractFieldMission:
+-- finishField). A job completes at its threshold (the fieldWorkDone
+-- setting), leaving strips unworked, and vanilla's field state is one sample
+-- at the field's centre (FieldState:update): a strip there read as the work
+-- still to do, and the field was offered again (mown one day, a mow job the
+-- next; sown, then offered for sowing). Vanilla writes its whole sampled
+-- state back over the field; this sets only what the job's work changes, so
+-- the rest (spray, lime, weeds, the ground's angle) keeps its own patchwork
+-- and windrows stay where they lie. The field's state is read again after,
+-- so the next offer sees it.
+function TCFieldPreparation.finishField(job)
+    if not g_currentMission:getIsServer() then
+        return false
+    end
+    local finish = TCFieldPreparation.FINISHES[job.jobType]
+    local jobDef = getJobDef(job)
+    if finish == nil or jobDef == nil or jobDef.offField then
+        return false
+    end
+    local field = g_fieldManager:getFieldById(job.fieldId)
+    if field == nil then
+        return false
+    end
+
+    local task = FieldUpdateTask.new()
+    task:setField(field)
+    if not finish(task, job) then
+        TCLog.warning("TheContractor: job %d (%s) can't say how field %d ends up, left as it is", job.id, job.jobType,
+            job.fieldId)
+        return false
+    end
+    g_fieldManager:addFieldUpdateTask(task, true)
+    if field.updateState ~= nil then
+        field:updateState()
+    end
+    TCLog.info("TheContractor: finished off field %d after job %d (%s)", job.fieldId, job.id, job.jobType)
+    return true
+end
+
 -- Server-only, first update after a load: a field whose windrow/bales were
 -- still being laid out when the game was saved gets laid out again.
 local function resumeAfterLoad()

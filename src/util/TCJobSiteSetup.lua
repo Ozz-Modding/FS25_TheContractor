@@ -257,6 +257,34 @@ function TCJobSiteSetup.hitchImplement(attacher, implement, farmId)
     return true
 end
 
+-- The job's carriers (TCEquipmentClass.canCarry), as a set: the machines
+-- that aren't the job's implement but that one of its implements mounts on
+-- (a power harrow under a seeder).
+local function getCarriers(job, vehicles)
+    local carriers = {}
+    local jobDef = TheContractorJobGeneration ~= nil and TheContractorJobGeneration.JOB_TYPES[job.jobType] or nil
+    if jobDef == nil or jobDef.cropDependent then
+        return carriers
+    end
+    local implements = {}
+    for _, vehicle in ipairs(vehicles) do
+        if TCEquipmentClass.isJobImplement(vehicle, jobDef) then
+            table.insert(implements, vehicle)
+        end
+    end
+    for _, vehicle in ipairs(vehicles) do
+        if not TCEquipmentClass.isJobImplement(vehicle, jobDef) then
+            for _, implement in ipairs(implements) do
+                if TCEquipmentClass.canCarry(vehicle, implement) then
+                    carriers[vehicle] = true
+                    break
+                end
+            end
+        end
+    end
+    return carriers
+end
+
 -- The job's equipment that still exists, and a set of it.
 local function getJobVehicles(job)
     local vehicles = {}
@@ -273,15 +301,16 @@ end
 
 -- The order `implement` tries the attachers in: whatever job machine it's
 -- on now first (a dribble bar left on its tank goes back on it), then any
--- tank that needs a tool (TCEquipmentClass.needsTool), then the rest as
--- they came (the operating vehicle first).
-local function getAttacherOrder(implement, attachers, isJobVehicle)
+-- tank that needs a tool (TCEquipmentClass.needsTool) or carrier (isCarrier:
+-- a power harrow, so its seeder goes on it, not on a free linkage), then
+-- the rest as they came (the operating vehicle first).
+local function getAttacherOrder(implement, attachers, isJobVehicle, isCarrier)
     local current = implement.getAttacherVehicle ~= nil and implement:getAttacherVehicle() or nil
     local first, toolTanks, rest = {}, {}, {}
     for _, attacher in ipairs(attachers) do
         if attacher == current and isJobVehicle[current] then
             table.insert(first, attacher)
-        elseif TCEquipmentClass.needsTool(attacher) then
+        elseif TCEquipmentClass.needsTool(attacher) or isCarrier[attacher] then
             table.insert(toolTanks, attacher)
         else
             table.insert(rest, attacher)
@@ -323,8 +352,10 @@ function TCJobSiteSetup.planHitches(job, trace)
     -- Seed tanks (a seeder's front hopper, 032) are planned last, so the
     -- seeder gets first pick of the (preferred) rear linkage and the tank
     -- takes what's left - the front. A tank that works through a tool on
-    -- its hitch (TCEquipmentClass.needsTool: a slurry tanker) is planned
-    -- first, so it's there for its dribble bar to go on.
+    -- its hitch (TCEquipmentClass.needsTool: a slurry tanker), or a carrier
+    -- (getCarriers: a power harrow under a seeder), is planned first, so
+    -- it's there for its dribble bar or seeder to go on.
+    local isCarrier = getCarriers(job, vehicles)
     local toHitch = {}
     local toolTanks = {}
     local seedTanks = {}
@@ -333,7 +364,7 @@ function TCJobSiteSetup.planHitches(job, trace)
             not vehicle:getIsAttachedTo(operatingVehicle) then
             if TCEquipmentClass.isSeedTank(vehicle) then
                 table.insert(seedTanks, vehicle)
-            elseif TCEquipmentClass.needsTool(vehicle) then
+            elseif TCEquipmentClass.needsTool(vehicle) or isCarrier[vehicle] then
                 table.insert(toolTanks, vehicle)
             else
                 table.insert(toHitch, vehicle)
@@ -372,7 +403,7 @@ function TCJobSiteSetup.planHitches(job, trace)
             local plan = nil
             local step = { implement = implement, pass = pass, attempts = {} }
             table.insert(trace.steps, step)
-            for _, attacher in ipairs(getAttacherOrder(implement, attachers, isJobVehicle)) do
+            for _, attacher in ipairs(getAttacherOrder(implement, attachers, isJobVehicle, isCarrier)) do
                 local attempt = {}
                 table.insert(step.attempts, attempt)
                 plan = findJoint(attacher, implement, claimedJoints, isJobVehicle, job.farmId, attempt)

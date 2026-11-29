@@ -5023,19 +5023,39 @@ function MenuContractor:onClickToggleAllocationEquipment()
 end
 
 -- A tank that spreads only through a tool on its hitch (a slurry tanker's
--- dribble bar, TCEquipmentClass.needsTool) brings the tool hitched to it
--- now, if that's listed for the job too: it's one machine to the player.
+-- dribble bar, TCEquipmentClass.needsTool), or a carrier (a power harrow,
+-- TCEquipmentClass.canCarry), brings the implement hitched to it now, and
+-- an implement mounted on a listed carrier brings the carrier, if that's
+-- listed for the job too: it's one machine to the player.
 function MenuContractor:selectAllocationTools(row)
     local vehicle = NetworkUtil.getObject(row.vehicleId)
-    if vehicle == nil or vehicle.getAttachedImplements == nil or not TCEquipmentClass.needsTool(vehicle) then
+    if vehicle == nil then
         return
     end
-    for _, implement in ipairs(vehicle:getAttachedImplements()) do
-        local toolId = NetworkUtil.getObjectId(implement.object)
+    local function selectRow(vehicleId, role)
         for _, other in ipairs(self.allocationEquipmentRows) do
-            if other.vehicleId == toolId and other.role == "implement" then
+            if other.vehicleId == vehicleId and other.role == role then
+                if TheContractorAllocation.SINGLE_ROLES[role] then
+                    for _, same in ipairs(self.allocationEquipmentRows) do
+                        if same.role == role then
+                            self.allocationSelectedEquipmentKeys[same.key] = nil
+                        end
+                    end
+                end
                 self.allocationSelectedEquipmentKeys[other.key] = true
             end
+        end
+    end
+
+    if vehicle.getAttachedImplements ~= nil and (row.role == "carrier" or TCEquipmentClass.needsTool(vehicle)) then
+        for _, implement in ipairs(vehicle:getAttachedImplements()) do
+            selectRow(NetworkUtil.getObjectId(implement.object), "implement")
+        end
+    end
+    if row.role == "implement" and vehicle.getAttacherVehicle ~= nil then
+        local attacher = vehicle:getAttacherVehicle()
+        if attacher ~= nil then
+            selectRow(NetworkUtil.getObjectId(attacher), "carrier")
         end
     end
 end

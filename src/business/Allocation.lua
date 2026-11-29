@@ -92,7 +92,10 @@ end
 -- Farm-owned, free vehicles that can play a non-tractor part in this job
 -- (TCEquipmentClass.getJobRole) — the cultivator/seeder/plow, or for
 -- harvest the combine/header/combined harvester able to take this crop.
--- Returned as { vehicle, role } pairs so the picker can label them.
+-- Returned as { vehicle, role } pairs so the picker can label them. After
+-- those, anything one of the listed implements mounts on
+-- (TCEquipmentClass.canCarry: a power harrow under a seeder), as a
+-- "carrier".
 function TheContractorAllocation:getEligibleImplements(farmId, job)
     local jobDef = TheContractorJobGeneration.JOB_TYPES[job.jobType]
     local result = {}
@@ -102,11 +105,28 @@ function TheContractorAllocation:getEligibleImplements(farmId, job)
 
     local fruitTypeIndex = job:getFruitTypeIndex()
     local standingCrop = TCEquipmentClass.getStandingCrop(jobDef, job.fieldId)
+    local implements, others = {}, {}
     for _, vehicle in ipairs(g_currentMission.vehicleSystem.vehicles) do
         if isOwnedByFarm(vehicle, farmId) then
             local role = TCEquipmentClass.getJobRole(vehicle, jobDef, fruitTypeIndex, standingCrop)
-            if role ~= nil and role ~= "tractor" and self:isVehicleFree(farmId, vehicle) then
+            if role == nil then
+                table.insert(others, vehicle)
+            elseif role ~= "tractor" and self:isVehicleFree(farmId, vehicle) then
                 table.insert(result, { vehicle = vehicle, role = role })
+                if role == "implement" then
+                    table.insert(implements, vehicle)
+                end
+            end
+        end
+    end
+
+    for _, vehicle in ipairs(others) do
+        for _, implement in ipairs(implements) do
+            if TCEquipmentClass.canCarry(vehicle, implement) then
+                if self:isVehicleFree(farmId, vehicle) then
+                    table.insert(result, { vehicle = vehicle, role = "carrier" })
+                end
+                break
             end
         end
     end
@@ -363,6 +383,7 @@ TheContractorAllocation.SINGLE_ROLES = {
     harvester = true,
     header = true,
     seedTank = true,
+    carrier = true,
     haulTractor = true,
     trailer = true,
 }

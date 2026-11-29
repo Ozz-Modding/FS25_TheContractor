@@ -199,7 +199,7 @@ local function setup()
     world:load("src/business/Farmers.lua")
     world:load("src/business/FarmerFleet.lua")
     TCHaulage.emptyHarvestersAfterJob = function() end
-    TCFieldPreparation = { prepareFieldForJob = function() end, clearUpAfterJob = function() end }
+    TCFieldPreparation = { prepareFieldForJob = function() end, clearUpAfterJob = function() end, finishField = function() end }
     TCFieldAccess = { refresh = function() end }
     TCJobSupplies = { topUp = function() end }
     TCJobAllocatedEvent = { new = function(job) return { job = job } end }
