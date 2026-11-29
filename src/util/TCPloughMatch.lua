@@ -25,9 +25,13 @@
 --   170: a farm's plot can be its entered worker's (plot.workerId): the
 --     worker ploughs it (painted, as a farmer's), so its kit's locked to
 --     everyone and nobody can finish its run at the start peg.
---   The kit (pickPlough, pickTractor): one model for every plot: a
---     reversible plough near PLOUGH_WIDTH wide (168's 3-4 furrow), and the
---     smallest mid-size tractor with the power for it.
+--   The kit: one model for every plot of a show. 187 (the user's call):
+--     the base game's Agromasz POV 5 XL (PLOUGH_MODEL), and a tractor of at
+--     least SPONSOR_MIN_POWER from the show's sponsor, a brand of SPONSORS
+--     picked at random each show (pickSponsor). A map without the plough
+--     falls back on 169's pickPlough (a reversible plough near PLOUGH_WIDTH
+--     wide), and one with no sponsor's tractor on pickTractor (the
+--     smallest mid-size tractor with the power for it), with no sponsor.
 
 TCPloughMatch = {}
 
@@ -73,6 +77,11 @@ local PROBLEM = TCPloughMatch.PROBLEM
 -- of BASE + skill * SPREAD, give or take NOISE, between the limits. A
 -- careful player scores near 100 (168's tests), a sloppy one about 85.
 TCPloughMatch.FARMER_SCORE = { base = 80, spread = 12, noise = 5, min = 45, max = 97 }
+-- 187: how fast a farmer's AI drives its plot, a share of the kit's working
+-- speed (TCWorkerFieldSpeed's factor, as a hired worker's): base + skill x
+-- spread, give or take noise, between min and max. A worker's is their own
+-- (TCWorkerFieldSpeed.getFactor).
+TCPloughMatch.FARMER_SPEED = { base = 0.85, spread = 0.1, noise = 0.05, min = 0.7, max = 1 }
 -- Game minutes a farmer's ploughing takes (inside the limit, always).
 TCPloughMatch.FARMER_MINUTES = { 140, 175 }
 -- How far a farmer's part scores stray from their total's share.
@@ -90,6 +99,12 @@ TCPloughMatch.PLACINGS = 3
 TCPloughMatch.PLOUGH_WIDTH = 1.4
 TCPloughMatch.PLOUGH_WIDTH_RANGE = { 1.0, 1.8 }
 TCPloughMatch.MIN_POWER = 90
+-- 187: the plough every plot's lent (the store item whose file ends so),
+-- the brands that can sponsor a show (BrandManager's names), and the least
+-- power a sponsor's tractor has.
+TCPloughMatch.PLOUGH_MODEL = "vehicles/agromasz/pov5xl/pov5xl.xml"
+TCPloughMatch.SPONSORS = { "NEWHOLLAND", "MASSEYFERGUSON", "FENDT", "JOHNDEERE" }
+TCPloughMatch.SPONSOR_MIN_POWER = 200
 
 -- Metres, in a plot's own frame (u in from its near edge, v to its right):
 -- the kit's tractor stands inside the plot, facing in, far enough in for
@@ -226,6 +241,48 @@ end
 function TCPloughMatch.rollFarmerMinutes(random)
     local range = TCPloughMatch.FARMER_MINUTES
     return math.floor(range[1] + random() * (range[2] - range[1]) + 0.5)
+end
+
+-- 187: a farmer's AI's speed factor (pure), from their hidden skill (-1 to 1).
+function TCPloughMatch.rollFarmerSpeed(skill, random)
+    local r = TCPloughMatch.FARMER_SPEED
+    local speed = r.base + (skill or 0) * r.spread + (random() * 2 - 1) * r.noise
+    return math.max(r.min, math.min(r.max, speed))
+end
+
+-- 187: the plots driven by AI ranked by speed (pure, the user's call: kept
+-- hidden, the results just place them). entries: { number, total (its
+-- rolled score), minutes (how long its AI took, nil if it didn't finish),
+-- progress (0-1, how much it ploughed) }. Their rolled totals are pooled
+-- and handed out best first: to the finishers fastest first, then to the
+-- rest by how much they ploughed. So the scores stay as rolled (calibrated
+-- against a player's, 168), and only who gets which is the AI's. Returns
+-- number -> total.
+function TCPloughMatch.assignBySpeed(entries)
+    local totals, order = {}, {}
+    for _, entry in ipairs(entries) do
+        table.insert(totals, entry.total)
+        table.insert(order, entry)
+    end
+    table.sort(totals, function(a, b) return a > b end)
+    table.sort(order, function(a, b)
+        local aDone, bDone = a.minutes ~= nil, b.minutes ~= nil
+        if aDone ~= bDone then
+            return aDone
+        end
+        if aDone and math.abs(a.minutes - b.minutes) > 0.0001 then
+            return a.minutes < b.minutes
+        end
+        if not aDone and math.abs((a.progress or 0) - (b.progress or 0)) > 0.0001 then
+            return (a.progress or 0) > (b.progress or 0)
+        end
+        return a.number < b.number
+    end)
+    local assigned = {}
+    for i, entry in ipairs(order) do
+        assigned[entry.number] = totals[i]
+    end
+    return assigned
 end
 
 -- A scorecard that adds up to a total (pure): each part's share near the
@@ -370,6 +427,49 @@ function TCPloughMatch.pickTractor(candidates, neededPower)
         end
     end
     return best
+end
+
+-- 187: whether a store item's file is the lent plough's.
+function TCPloughMatch.isPloughModel(xmlFilename)
+    if xmlFilename == nil then
+        return false
+    end
+    local file = string.lower(string.gsub(xmlFilename, "\\", "/"))
+    local model = string.lower(TCPloughMatch.PLOUGH_MODEL)
+    return #file >= #model and string.sub(file, -#model) == model
+end
+
+-- 187: the show's sponsor and its tractor (pure): from candidates {
+-- brand (BrandManager's name), power, xmlFilename, name }, a brand of
+-- SPONSORS with a tractor of at least SPONSOR_MIN_POWER, picked at random
+-- (random(n): 1..n), then one of its tractors at random. Returns { brand,
+-- tractor } or nil when no sponsor has one.
+function TCPloughMatch.pickSponsor(candidates, random)
+    local byBrand = {}
+    for _, candidate in ipairs(candidates) do
+        if candidate.power ~= nil and candidate.power >= TCPloughMatch.SPONSOR_MIN_POWER then
+            byBrand[candidate.brand] = byBrand[candidate.brand] or {}
+            table.insert(byBrand[candidate.brand], candidate)
+        end
+    end
+    local brands = {}
+    for _, brand in ipairs(TCPloughMatch.SPONSORS) do
+        if byBrand[brand] ~= nil then
+            table.insert(brands, brand)
+        end
+    end
+    if #brands == 0 then
+        return nil
+    end
+    local brand = brands[random(#brands)]
+    local tractors = byBrand[brand]
+    table.sort(tractors, function(a, b)
+        if a.power ~= b.power then
+            return a.power < b.power
+        end
+        return (a.xmlFilename or "") < (b.xmlFilename or "")
+    end)
+    return { brand = brand, tractor = tractors[random(#tractors)] }
 end
 
 -- Saved ground -----------------------------------------------------------------------------------

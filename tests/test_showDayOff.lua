@@ -39,6 +39,27 @@ local function makeEngine(world)
         end,
         processSpawnQueue = function() end,
         deleteVehicle = function() end,
+        -- 187: no AI here unless a test gives it (world.ai: number -> status).
+        startAI = function(_, number)
+            if world.ai ~= nil and world.ai.canStart then
+                world.ai[number] = TCPloughAI.STATUS.RUNNING
+                return nil
+            end
+            return "no AI in the tests"
+        end,
+        getAIStatus = function(number)
+            return world.ai ~= nil and world.ai[number] or TCPloughAI.STATUS.NONE
+        end,
+        forgetAI = function(number)
+            if world.ai ~= nil then
+                world.ai[number] = nil
+            end
+        end,
+        stopAllAI = function()
+            if world.ai ~= nil then
+                world.ai.stopped = true
+            end
+        end,
         paintStrips = function() end,
         pickKit = function() return { tractorXml = "tractor.xml", ploughXml = "plough.xml" } end,
     }
@@ -95,6 +116,8 @@ local function setup()
     world:load("src/util/TCVehicleIds.lua")
     world:load("src/util/TCPloughScore.lua")
     world:load("src/util/TCPloughMatch.lua")
+    world:load("src/util/TCPloughAI.lua")
+    world:load("src/util/TCWorkerFieldSpeed.lua")
     world:load("src/util/TCShowWorker.lua")
     world:load("src/util/TCShowDayOff.lua")
     world:load("src/util/TCPloughPlotActivatable.lua")

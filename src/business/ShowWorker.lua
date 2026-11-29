@@ -139,6 +139,13 @@ end
 -- Why a farm can't enter a worker, or nil (every machine: the menu asks
 -- before sending, the server again). Off sick now counts as not free:
 -- clients can't know for how long.
+-- 187: the kit's tractor size (the match's), 170's without a match.
+function TheContractorShowWorker.getKitTier()
+    local tc = getTC()
+    local match = tc ~= nil and tc.PloughingMatch or nil
+    return match ~= nil and match.getKitTier ~= nil and match:getKitTier() or TCShowWorker.KIT_TIER
+end
+
 function TheContractorShowWorker:getEntryProblem(farmId, workerId)
     local tc = getTC()
     local event = getShowEvent()
@@ -153,6 +160,7 @@ function TheContractorShowWorker:getEntryProblem(farmId, workerId)
         isSick = worker ~= nil and (worker.status == TheContractorWorker.STATUS.SICK or
             (worker.pendingSickDays or 0) > 0),
         isAway = worker ~= nil and event ~= nil and isAwayOn(worker, event.day),
+        kitTier = TheContractorShowWorker.getKitTier(),
     })
 end
 
@@ -371,7 +379,7 @@ function TheContractorShowWorker:rollRun(farmId)
         return nil
     end
     local tillage = worker:getSkill("tillage")
-    local tractor = worker:getTierCapability(TCShowWorker.KIT_TIER) or 1
+    local tractor = worker:getTierCapability(TheContractorShowWorker.getKitTier()) or 1
     local moraleFactor = 1
     if TheContractorMorale ~= nil and TheContractorMorale.getQualityMultiplierFor ~= nil and worker.morale ~= nil then
         moraleFactor = TheContractorMorale.getQualityMultiplierFor(worker.morale)

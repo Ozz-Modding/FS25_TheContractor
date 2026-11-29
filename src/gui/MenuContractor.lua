@@ -8795,6 +8795,11 @@ function MenuContractor:addShowPloughRows(rows, event)
         return
     end
     table.insert(rows, { section = g_i18n:getText("tc_ploughMatch_section") })
+    -- 187: the show's sponsor and the kit every plot's lent.
+    local kitNote = MenuContractor.getPloughKitNote(match, event)
+    if kitNote ~= nil then
+        table.insert(rows, { note = kitNote })
+    end
     local farmId = g_currentMission:getFarmId()
     local showWorker = g_currentMission.TheContractor.ShowWorker
     local workerEntry = showWorker ~= nil and showWorker:getEntry(farmId) or nil
@@ -8827,6 +8832,25 @@ function MenuContractor:addShowPloughRows(rows, event)
     end
 end
 
+-- 187: the line naming the match's sponsor (a brand's title) and its kit
+-- (the store's names), or nil before it's picked or for another show.
+function MenuContractor.getPloughKitNote(match, event)
+    local kit = match.kitModels
+    if kit == nil or (event ~= nil and match.showId ~= event.id) or g_storeManager == nil then
+        return nil
+    end
+    local tractor = g_storeManager:getItemByXMLFilename(kit.tractorXml)
+    local plough = g_storeManager:getItemByXMLFilename(kit.ploughXml)
+    if tractor == nil or plough == nil then
+        return nil
+    end
+    local brand = kit.sponsor ~= nil and g_brandManager ~= nil and g_brandManager:getBrandByName(kit.sponsor) or nil
+    if brand ~= nil then
+        return string.format(g_i18n:getText("tc_ploughMatch_sponsor"), brand.title, tractor.name, plough.name)
+    end
+    return string.format(g_i18n:getText("tc_ploughMatch_kit"), tractor.name, plough.name)
+end
+
 -- 169: a plot's line and chip: its number and who's on it; once the
 -- results are in, its placing (or unplaced) and score.
 local PLOUGH_STATE_CHIPS = {
@@ -8841,6 +8865,9 @@ local function getShowPlotText(plot)
     local text = string.format(g_i18n:getText("tc_ploughMatch_plotLine"), plot.number, who)
     if plot.card ~= nil then
         text = string.format(g_i18n:getText("tc_ploughMatch_plotLineScore"), text, plot.card.total)
+    elseif plot.progress ~= nil then
+        -- 187: how much is ploughed, while the match is on.
+        text = string.format(g_i18n:getText("tc_ploughMatch_plotLineProgress"), text, plot.progress)
     end
     return text
 end
@@ -9124,7 +9151,7 @@ function MenuContractor:pickShowWorker()
     end
     local options = {}
     for _, worker in ipairs(roster) do
-        local tractor = worker:getTierCapability(TCShowWorker.KIT_TIER)
+        local tractor = worker:getTierCapability(TheContractorShowWorker.getKitTier())
         table.insert(options, string.format(g_i18n:getText("tc_showWorker_workerOption"), worker.name,
             worker:getSkill("tillage"), tractor ~= nil and tostring(tractor) or "-"))
     end

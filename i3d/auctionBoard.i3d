@@ -11,6 +11,7 @@
     <File fileId="12" filename="../images/auctionBoard03.dds"/>
     <File fileId="13" filename="../images/auctionBoard04.dds"/>
     <File fileId="14" filename="../images/auctionBoard05.dds"/>
+    <File fileId="15" filename="../images/auctionBoard06.dds"/>
     <File fileId="1" filename="$data/maps/mapAS/textures/props/ads/adGround_diffuse.png"/>
     <File fileId="2" filename="$data/maps/mapAS/textures/props/ads/adGround_normal.png"/>
     <File fileId="3" filename="$data/maps/mapAS/textures/props/ads/adGround_specular.png"/>
@@ -53,6 +54,11 @@
       <Normalmap fileId="9"/>
       <Glossmap fileId="10"/>
     </Material>
+    <Material name="auctionBoard06_mat" materialId="12">
+      <Texture fileId="15"/>
+      <Normalmap fileId="9"/>
+      <Glossmap fileId="10"/>
+    </Material>
   </Materials>
 
 
@@ -86,6 +92,11 @@
           <Shape name="largeAdBoard" scale="2.5 1 1" shapeId="1" nodeId="55" castsShadows="true" receiveShadows="true" materialIds="5"/>
           <Shape name="col" shapeId="2" static="true" collisionFilterMask="0xfffffbff" density="0.0001" nodeId="56" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="6"/>
           <Shape name="face" rotation="90 -0 0" shapeId="3" nodeId="57" castsShadows="true" receiveShadows="true" materialIds="11"/>
+        </TransformGroup>
+        <TransformGroup name="board06" rotation="-0 -90 0" visibility="false" clipDistance="80" nodeId="58">
+          <Shape name="largeAdBoard" scale="2.5 1 1" shapeId="1" nodeId="59" castsShadows="true" receiveShadows="true" materialIds="5"/>
+          <Shape name="col" shapeId="2" static="true" collisionFilterMask="0xfffffbff" density="0.0001" nodeId="60" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="6"/>
+          <Shape name="face" rotation="90 -0 0" shapeId="3" nodeId="61" castsShadows="true" receiveShadows="true" materialIds="12"/>
         </TransformGroup>
       </TransformGroup>
     </TransformGroup>

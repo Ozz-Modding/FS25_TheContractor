@@ -32,7 +32,7 @@ TCShowSite = {}
 
 TCShowSite.RULES = {
     plotSize = 35,               -- a plot's side (m), 168's
-    plotGap = 6,                 -- between neighbouring plots
+    plotGap = 10,                -- between neighbouring plots (187: room for a finished AI's tractor beside the next plot's turns)
     minPlots = 4,
     maxPlots = 6,
     showgroundLength = 120,      -- along the field, from the entrance end, at least

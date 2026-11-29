@@ -24,16 +24,19 @@
 --   each ploughman's first run (TCPloughMatch). The driver can say they've
 --   finished at the start peg; at 15:00 everyone has. A finished plot is
 --   scored then (168's TCPloughScore.score), its kit locked again. A
---   farmer's plot is painted ploughed in strips as the hours go
---   (TCFieldPreparation.paintPloughed), and the farmer stands by the kit;
---   their score's rolled from a hidden skill (server-only, kept), with a
---   breakdown made to fit it.
+--   farmer's plot is driven by vanilla's AI from 11:00 (187, driveRuns,
+--   TCPloughAI), the farmer in the cab; where it can't start, or stops part
+--   way, it's painted ploughed in strips as the hours go
+--   (TCFieldPreparation.paintPloughed) with the farmer stood by the kit, and
+--   whatever the AI hasn't finished by 15:00 is painted. Their score's
+--   rolled from a hidden skill (server-only, kept), with a breakdown made to
+--   fit it: never from the ground, so the AI ploughs neatly whatever it is.
 -- A worker (170, TheContractorShowWorker): a farm that's entered one has
 --   its plot reserved for them at the set-out (reserveWorkerPlots). Its kit
 --   is locked to everyone. Once the worker's at the show and the match is
 --   on, their score's rolled (ShowWorker:rollRun, never the ground) and the
---   plot's painted in strips as a farmer's is, the worker standing by the
---   kit in their own look. A worker withdrawn on the day (sick, gone, not
+--   plot's ploughed as a farmer's is (187: by AI, the worker in the cab in
+--   their own look). A worker withdrawn on the day (sick, gone, not
 --   there by 15:00) leaves their plot to a farmer (onWorkerWithdrawn). The
 --   farm's prize, reputation and best are as if its player had ploughed.
 -- Results (16:00, the show's giveResults): every scored plot ranked, the top
@@ -64,6 +67,8 @@ TheContractorPloughingMatch.SAMPLE_MS = 200
 TheContractorPloughingMatch.MAX_SAMPLES = 30000
 -- How often (ms) farmers' plots are painted on.
 TheContractorPloughingMatch.PAINT_MS = 2000
+-- 187: how often (ms) each plot's progress is read from its ground and sent.
+TheContractorPloughingMatch.PROGRESS_MS = 5000
 -- How long the match's notices last (months; they're dropped at the results).
 TheContractorPloughingMatch.NOTICE_MONTHS = 1
 
@@ -241,6 +246,12 @@ end
 -- The match starts again (server): a new show, or none. The farms' bests
 -- and the farmers' skills stay.
 function TheContractorPloughingMatch:reset(showId)
+    -- 187: the kit (and its sponsor) picked afresh each show, at its
+    -- announcement on the server, so the Show tab can name the sponsor.
+    self.kitModels = nil
+    if showId ~= nil and g_currentMission ~= nil and g_currentMission:getIsServer() then
+        self.kitModels = self.engine.pickKit(self.random)
+    end
     self.showId = showId
     self.plots = {}
     self.setOut = false
@@ -324,7 +335,7 @@ function TheContractorPloughingMatch:setUpPlots(event)
     -- 170: entered workers' plots, then anyone who can't make it withdrawn
     -- (their plot to a farmer) and the rest off to the show.
     self:reserveWorkerPlots()
-    self.kitModels = self.kitModels or self.engine.pickKit()
+    self.kitModels = self.kitModels or self.engine.pickKit(self.random)
     if self.kitModels == nil then
         TCLog.warning("TheContractor: no tractor and reversible plough in the store to lend: the plots have no kit")
     else
@@ -587,6 +598,12 @@ function TheContractorPloughingMatch:endMatch()
             self:scorePlot(plot.number)
         end
     end
+    -- 187: any AI that's finished counts; the rest are stopped and their
+    -- plots painted.
+    self:driveRuns()
+    self:updateProgress()
+    self:assignSpeedScores()
+    self.engine.stopAllAI()
     self:paintFarmers(true)
     self.over = true
     TCLog.info("TheContractor: the ploughing match is over")
@@ -667,7 +684,13 @@ function TheContractorPloughingMatch:updateMatch(dt)
     if self.sincePaintMs >= TheContractorPloughingMatch.PAINT_MS then
         self.sincePaintMs = 0
         self:startWorkerRuns()
+        self:driveRuns()
         self:paintFarmers(false)
+    end
+    self.sinceProgressMs = (self.sinceProgressMs or 0) + dt
+    if self.sinceProgressMs >= TheContractorPloughingMatch.PROGRESS_MS then
+        self.sinceProgressMs = 0
+        self:updateProgress()
     end
 end
 
@@ -690,10 +713,35 @@ function TheContractorPloughingMatch:samplePlot(plot, frame, elapsedMs)
     end
 end
 
--- Whether a plot's painted, not driven: a farmer's, or (170) a worker's
--- once their run's started.
-local function isPainted(plot, run)
+-- 187: how a farmer's (or 170's worker's) plot is ploughed (server,
+-- run.drive): nil until its AI's tried, AI while vanilla's AI drives it,
+-- DONE once the AI's finished it, PAINTED when the AI couldn't start or
+-- stopped part way (169's painting, as before 187).
+TheContractorPloughingMatch.DRIVE = { AI = "ai", DONE = "done", PAINTED = "painted" }
+local DRIVE = TheContractorPloughingMatch.DRIVE
+-- 187: a run's AI, saved: its headlands and speed (rolled once), when it
+-- started and how long it took.
+local AI_RUN_KEYS = { "headlands", "speedFactor", "aiFrom", "aiMinutes" }
+-- 187: after an AI stops part way, the rest is painted over what's left of
+-- the ploughman's rolled minutes, never fewer than these.
+TheContractorPloughingMatch.FALLBACK_MINUTES = 30
+
+-- Whether a plot's ploughed by us, not a player: a farmer's, or (170) a
+-- worker's once their run's started.
+local function isOursToPlough(plot, run)
     return run ~= nil and (plot.state == STATE.FARMER or ((plot.workerId or 0) > 0 and run.result ~= nil))
+end
+
+-- Whether a plot of ours is painted now: once its AI's given up (187), or
+-- at the end anything its AI didn't finish.
+local function isPainted(plot, run, finish)
+    if not isOursToPlough(plot, run) then
+        return false
+    end
+    if finish then
+        return run.drive ~= DRIVE.DONE
+    end
+    return run.drive == DRIVE.PAINTED
 end
 
 -- Server (170): each worker's run starts once they're at the show and the
@@ -728,7 +776,7 @@ function TheContractorPloughingMatch:paintFarmers(finish)
     local now = self.engine.getGameMinute()
     for _, plot in ipairs(self.plots) do
         local run, frame = self.runs[plot.number], frames[plot.number]
-        if isPainted(plot, run) and frame ~= nil then
+        if isPainted(plot, run, finish) and frame ~= nil then
             local strips = math.ceil(frame.size / TCPloughMatch.PLOUGH_WIDTH)
             local share = 1
             if not finish then
@@ -742,6 +790,182 @@ function TheContractorPloughingMatch:paintFarmers(finish)
             end
         end
     end
+end
+
+-- Server (187): each of our plots driven by AI once the match is on, its
+-- AI watched, and painted instead when it can't start (no kit, the helper
+-- limit, ADS) or stops part way.
+function TheContractorPloughingMatch:driveRuns()
+    if not self.started or self.over then
+        return
+    end
+    local now = self.engine.getGameMinute()
+    for _, plot in ipairs(self.plots) do
+        local run = self.runs[plot.number]
+        if isOursToPlough(plot, run) then
+            if run.drive == nil and (self.kitModels == nil or plot.tractorId == nil) then
+                -- No kit out to drive.
+                run.drive = DRIVE.PAINTED
+            elseif run.drive == nil then
+                -- Rolled once a run (kept over a load): its headlands and
+                -- how fast its ploughman drives.
+                run.headlands = run.headlands or TCPloughAI.pickHeadlands(nil, self.random)
+                run.speedFactor = run.speedFactor or self:getSpeedFactor(plot)
+                self:readBefore(plot.number)
+                local problem = self.engine.startAI(self, plot.number, run.headlands, run.speedFactor)
+                if problem == nil then
+                    run.drive = DRIVE.AI
+                    run.aiFrom = run.aiFrom or now
+                else
+                    run.drive = DRIVE.PAINTED
+                    TCLog.info("TheContractor: ploughing plot %d painted, not driven: %s", plot.number, problem)
+                end
+            elseif run.drive == DRIVE.AI then
+                local status = self.engine.getAIStatus(plot.number)
+                if status == TCPloughAI.STATUS.FINISHED then
+                    run.drive = DRIVE.DONE
+                    run.aiMinutes = now - (run.aiFrom or now)
+                    self.engine.forgetAI(plot.number)
+                    TCLog.info("TheContractor: ploughing plot %d ploughed by its AI", plot.number)
+                elseif status ~= TCPloughAI.STATUS.RUNNING then
+                    local fallback = TheContractorPloughingMatch.FALLBACK_MINUTES
+                    run.drive = DRIVE.PAINTED
+                    run.paintFrom = now
+                    run.painted = 0
+                    run.farmerMinutes = math.max(fallback, (run.farmerMinutes or fallback) - (now - (run.aiFrom or now)))
+                    self.engine.forgetAI(plot.number)
+                    TCLog.info("TheContractor: ploughing plot %d's AI stopped part way (%s): the rest painted",
+                        plot.number, tostring(status))
+                end
+            end
+        end
+    end
+end
+
+-- Server (187): how fast a plot's ploughman drives its AI: a worker at
+-- their own field speed (as on a job, 046), a farmer by their hidden skill.
+function TheContractorPloughingMatch:getSpeedFactor(plot)
+    local worker = self:getPlotWorker(plot)
+    if worker ~= nil then
+        return TCWorkerFieldSpeed.getFactor(worker)
+    end
+    return TCPloughMatch.rollFarmerSpeed(self:getSkill(plot.farmerId), self.random)
+end
+
+-- Server (187): a plot's ground before anyone ploughs it, read once (a
+-- player's at 11:00, an AI's when it starts), for its progress.
+function TheContractorPloughingMatch:readBefore(number)
+    local run, frame = self.runs[number], self:getFrame(number)
+    if run ~= nil and frame ~= nil and run.grid == nil then
+        run.grid = TCPloughScore.makeGrid(frame, TCPloughScore.RULES)
+        self.engine.readGround(frame, run.grid, "before")
+    end
+end
+
+-- Server (187): how much of a plot's been ploughed, 0-1, or nil while it
+-- isn't being ploughed: a player's or an AI's read from the ground, a
+-- painted one by its strips, one its AI finished all of it.
+function TheContractorPloughingMatch:readProgress(plot)
+    local run, frame = self.runs[plot.number], self:getFrame(plot.number)
+    if run == nil or frame == nil then
+        return nil
+    end
+    if run.drive == DRIVE.DONE then
+        return 1
+    elseif run.drive == DRIVE.PAINTED and isOursToPlough(plot, run) then
+        local strips = math.ceil(frame.size / TCPloughMatch.PLOUGH_WIDTH)
+        return math.min(1, (run.painted or 0) / strips)
+    end
+    local isPlayers = plot.state == STATE.TAKEN and (plot.workerId or 0) == 0 and run.firstMinute ~= nil
+    if run.drive ~= DRIVE.AI and not isPlayers then
+        return nil
+    end
+    if run.grid == nil then
+        return nil
+    end
+    self.engine.readGround(frame, run.grid, "ploughed")
+    return TCPloughScore.measureGround(run.grid, frame, true, TCPloughScore.RULES).coverage
+end
+
+-- Server (187): every plot's progress (plot.progress, 0-100) read again,
+-- and sent when any's moved.
+function TheContractorPloughingMatch:updateProgress()
+    local changed = false
+    for _, plot in ipairs(self.plots) do
+        local progress = self:readProgress(plot)
+        local percent = progress ~= nil and math.floor(math.max(0, math.min(1, progress)) * 100 + 0.5) or nil
+        if percent ~= nil and percent ~= plot.progress then
+            plot.progress = percent
+            changed = true
+        end
+    end
+    if changed then
+        self:sync()
+    end
+end
+
+-- Server (187, at the match's end): the plots driven by AI ranked by
+-- speed, their rolled scores handed out fastest first
+-- (TCPloughMatch.assignBySpeed), each card made again to fit its new score,
+-- its minutes the AI's own.
+function TheContractorPloughingMatch:assignSpeedScores()
+    local now = self.engine.getGameMinute()
+    local entries = {}
+    for _, plot in ipairs(self.plots) do
+        local run = self.runs[plot.number]
+        if isOursToPlough(plot, run) and run.result ~= nil and (run.drive == DRIVE.DONE or run.drive == DRIVE.AI) then
+            table.insert(entries, { number = plot.number, total = run.result.total,
+                minutes = run.drive == DRIVE.DONE and run.aiMinutes or nil,
+                progress = (plot.progress or 0) / 100 })
+        end
+    end
+    local assigned = TCPloughMatch.assignBySpeed(entries)
+    for number, total in pairs(assigned) do
+        local run = self.runs[number]
+        local minutes = run.aiMinutes or (now - (run.aiFrom or now))
+        run.result = TCPloughMatch.makeBreakdown(total, minutes, self.random, TCPloughScore.RULES.weights,
+            TCPloughScore.PARTS)
+        run.result.coverage = 0.8 + 0.2 * (run.result.parts.coverage.marks / run.result.parts.coverage.max)
+    end
+    if #entries > 0 then
+        TCLog.info("TheContractor: ploughing match: %d AI-driven plot(s) placed by speed", #entries)
+    end
+end
+
+-- Every machine (187): the look of a plot's ploughman, a worker's own or
+-- the farmer's figure's (the same one stood by the kit), or nil.
+function TheContractorPloughingMatch:getPloughmanStyle(plot)
+    local worker = self:getPlotWorker(plot)
+    if worker ~= nil then
+        return TCWorkerAppearance.getPlayerStyle(worker)
+    end
+    if plot.state ~= STATE.FARMER or TCFigures.getUnavailableReason() ~= nil then
+        return nil
+    end
+    self.templates = self.templates or TCFigures.readTemplates()
+    local template = self:getFarmerTemplate(plot.number)
+    return template ~= nil and template.style or nil
+end
+
+-- A farmer's plot's figure (TCFigures' crowd templates, the same on every
+-- machine), or nil before they're read.
+function TheContractorPloughingMatch:getFarmerTemplate(number)
+    local templates = self.templates
+    if templates == nil or #templates == 0 then
+        return nil
+    end
+    return templates[((self.showId or 0) * 7 + number * 13) % #templates + 1]
+end
+
+-- Every machine (187, 170): the tractor size of the kit (its store
+-- category's, TCEquipmentClass's), for a worker's tractor experience; 170's
+-- before the kit's picked or when the store has no size for it.
+function TheContractorPloughingMatch:getKitTier()
+    local kit = self.kitModels
+    local storeItem = kit ~= nil and g_storeManager ~= nil and g_storeManager:getItemByXMLFilename(kit.tractorXml) or nil
+    local tier = storeItem ~= nil and storeItem.categoryName ~= nil and
+        TCEquipmentClass.TRACTOR_SIZE_CATEGORIES[storeItem.categoryName] or nil
+    return tier or TCShowWorker.KIT_TIER
 end
 
 -- Results (server) -------------------------------------------------------------------------------
@@ -842,6 +1066,8 @@ end
 
 -- Server: the kit taken away (after the results, or the day's called off).
 function TheContractorPloughingMatch:removeKit()
+    -- 187: any AI stopped before its tractor goes.
+    self.engine.stopAllAI()
     self.spawnQueue = {}
     self.loading = nil
     local changed = false
@@ -962,6 +1188,17 @@ function TheContractorPloughingMatch.writeState(streamId, state)
         streamWriteInt32(streamId, plot.tractorId or -1)
         streamWriteInt32(streamId, plot.ploughId or -1)
         writeCard(streamId, state.resultsGiven and plot.card or nil)
+        -- 187: driven by AI (its ploughman in the cab, not by the kit), and
+        -- how much is ploughed (255: not being ploughed).
+        streamWriteBool(streamId, plot.aiDriven == true)
+        streamWriteUInt8(streamId, plot.progress or 255)
+    end
+    -- 187: the kit and its sponsor, for the Show tab.
+    local kit = state.kitModels
+    if streamWriteBool(streamId, kit ~= nil) then
+        streamWriteString(streamId, NetworkUtil.convertToNetworkFilename(kit.tractorXml))
+        streamWriteString(streamId, NetworkUtil.convertToNetworkFilename(kit.ploughXml))
+        streamWriteString(streamId, kit.sponsor or "")
     end
     local farmIds = {}
     for farmId in pairs(state.best) do
@@ -993,7 +1230,16 @@ function TheContractorPloughingMatch.readState(streamId)
         plot.tractorId = tractorId >= 0 and tractorId or nil
         plot.ploughId = ploughId >= 0 and ploughId or nil
         plot.card = readCard(streamId)
+        plot.aiDriven = streamReadBool(streamId)
+        local progress = streamReadUInt8(streamId)
+        plot.progress = progress ~= 255 and progress or nil
         state.plots[number] = plot
+    end
+    if streamReadBool(streamId) then
+        local tractorXml = NetworkUtil.convertFromNetworkFilename(streamReadString(streamId))
+        local ploughXml = NetworkUtil.convertFromNetworkFilename(streamReadString(streamId))
+        local sponsor = streamReadString(streamId)
+        state.kitModels = { tractorXml = tractorXml, ploughXml = ploughXml, sponsor = sponsor ~= "" and sponsor or nil }
     end
     for _ = 1, streamReadUInt8(streamId) do
         local farmId = streamReadInt32(streamId)
@@ -1012,6 +1258,7 @@ function TheContractorPloughingMatch:applyState(state)
     self.resultsGiven = state.resultsGiven
     self.plots = state.plots
     self.best = state.best
+    self.kitModels = state.kitModels
     self.markersKey = nil
 end
 
@@ -1086,6 +1333,9 @@ function TheContractorPloughingMatch:saveToXmlFile(xmlFile)
     if self.kitModels ~= nil then
         setXMLString(xmlFile, key .. "#tractor", self.kitModels.tractorXml)
         setXMLString(xmlFile, key .. "#plough", self.kitModels.ploughXml)
+        if self.kitModels.sponsor ~= nil then
+            setXMLString(xmlFile, key .. "#sponsor", self.kitModels.sponsor)
+        end
     end
     local frames = self:getFrames()
     for i, plot in ipairs(self.plots) do
@@ -1114,6 +1364,15 @@ function TheContractorPloughingMatch:saveToXmlFile(xmlFile)
             end
             if run.paintFrom ~= nil then
                 setXMLFloat(xmlFile, plotKey .. "#paintFrom", run.paintFrom)
+            end
+            -- 187: an AI under way is started again after the load.
+            if run.drive ~= nil then
+                setXMLString(xmlFile, plotKey .. "#drive", run.drive)
+            end
+            for _, name in ipairs(AI_RUN_KEYS) do
+                if run[name] ~= nil then
+                    setXMLFloat(xmlFile, plotKey .. "#" .. name, run[name])
+                end
             end
             if run.grid ~= nil then
                 setXMLString(xmlFile, plotKey .. "#before", TCPloughMatch.packGrid(run.grid, "before"))
@@ -1180,7 +1439,8 @@ function TheContractorPloughingMatch:loadFromXMLFile(xmlFile)
     local tractorXml = getXMLString(xmlFile, key .. "#tractor")
     local ploughXml = getXMLString(xmlFile, key .. "#plough")
     if tractorXml ~= nil and ploughXml ~= nil then
-        self.kitModels = { tractorXml = tractorXml, ploughXml = ploughXml }
+        self.kitModels = { tractorXml = tractorXml, ploughXml = ploughXml,
+            sponsor = getXMLString(xmlFile, key .. "#sponsor") }
     end
     self.plots, self.runs = {}, {}
     local i = 0
@@ -1202,6 +1462,16 @@ function TheContractorPloughingMatch:loadFromXMLFile(xmlFile)
         run.painted = getXMLInt(xmlFile, plotKey .. "#painted") or 0
         run.farmerMinutes = getXMLFloat(xmlFile, plotKey .. "#farmerMinutes")
         run.paintFrom = getXMLFloat(xmlFile, plotKey .. "#paintFrom")
+        run.drive = getXMLString(xmlFile, plotKey .. "#drive")
+        for _, name in ipairs(AI_RUN_KEYS) do
+            run[name] = getXMLFloat(xmlFile, plotKey .. "#" .. name)
+        end
+        if run.headlands ~= nil then
+            run.headlands = math.floor(run.headlands + 0.5)
+        end
+        if run.drive == DRIVE.AI then
+            run.drive = nil
+        end
         run.reverses = getXMLInt(xmlFile, plotKey .. "#reverses") or 0
         run.stops = getXMLInt(xmlFile, plotKey .. "#stops") or 0
         run.packedBefore = getXMLString(xmlFile, plotKey .. "#before")
@@ -1361,7 +1631,8 @@ function TheContractorPloughingMatch:updateFigures(dt)
     local frames = self:isOnField() and self:getFrames() or {}
     local wanted, workers = {}, {}
     for _, plot in ipairs(self.plots) do
-        if frames[plot.number] ~= nil then
+        -- 187: a plot driven by AI has its ploughman in the cab.
+        if frames[plot.number] ~= nil and not plot.aiDriven then
             local worker = self:getPlotWorker(plot)
             if plot.state == STATE.FARMER then
                 table.insert(wanted, plot.number)
@@ -1391,7 +1662,7 @@ function TheContractorPloughingMatch:updateFigures(dt)
                     local frame = frames[number]
                     local spot = TCPloughMatch.FARMER_SPOT
                     local x, z = TCShowScene.plotToWorld(frame, spot.u, spot.v)
-                    local template = templates[((self.showId or 0) * 7 + number * 13) % #templates + 1]
+                    local template = self:getFarmerTemplate(number)
                     local style = workers[number] ~= nil and TCWorkerAppearance.getPlayerStyle(workers[number]) or nil
                     if style ~= nil then
                         template = { style = style }
@@ -1496,6 +1767,29 @@ function ENGINE.deleteVehicle(vehicleId)
     end
 end
 
+-- 187: a plot's kit driven by vanilla's AI (TCPloughAI), under nobody's
+-- farm. Returns nil, or why it can't (for the log).
+function ENGINE.startAI(match, number, headlands, speedFactor)
+    local plot = match:getPlot(number)
+    local tractor = plot ~= nil and plot.tractorId ~= nil and NetworkUtil.getObject(plot.tractorId) or nil
+    if tractor ~= nil and (TCADSWorkerRefusal.needsService(tractor) or TCADSWorkerRefusal.isBrokenDown(tractor)) then
+        return "ADS refuses an AI helper on it"
+    end
+    return TCPloughAI.start(number, AccessHandler.EVERYONE, headlands, speedFactor)
+end
+
+function ENGINE.getAIStatus(number)
+    return TCPloughAI.getStatus(number)
+end
+
+function ENGINE.forgetAI(number)
+    TCPloughAI.forget(number)
+end
+
+function ENGINE.stopAllAI()
+    TCPloughAI.stopAll()
+end
+
 -- Strips from..to (of count, across the plot) painted ploughed, the
 -- furrows along the plot.
 function ENGINE.paintStrips(match, frame, from, to, count)
@@ -1545,11 +1839,14 @@ local function isReversible(xmlFilename)
     return reversible
 end
 
--- The kit's models: { tractorXml, ploughXml }, or nil.
-function ENGINE.pickKit()
-    if g_storeManager == nil or g_vehicleTypeManager == nil then
-        return nil
-    end
+local function getBrandName(storeItem)
+    local brand = g_brandManager ~= nil and storeItem.brandIndex ~= nil and
+        g_brandManager:getBrandByIndex(storeItem.brandIndex) or nil
+    return brand ~= nil and brand.name or nil
+end
+
+-- The store's ploughs, as 169's picker takes them.
+local function getPloughCandidates()
     local ploughs = {}
     for _, storeItem in ipairs(g_storeManager:getItems()) do
         if isStoreCandidate(storeItem) then
@@ -1574,26 +1871,53 @@ function ENGINE.pickKit()
             end
         end
     end
-    local plough = TCPloughMatch.pickPlough(ploughs)
+    return ploughs
+end
+
+-- The kit's models: { tractorXml, ploughXml, sponsor (187: the brand's
+-- name, nil for none) }, or nil. 187: the POV 5 XL and the sponsor's
+-- tractor; 169's picks where the store hasn't them.
+function ENGINE.pickKit(random)
+    if g_storeManager == nil or g_vehicleTypeManager == nil then
+        return nil
+    end
+    local ploughs = getPloughCandidates()
+    local plough = nil
+    for _, candidate in ipairs(ploughs) do
+        if TCPloughMatch.isPloughModel(candidate.xmlFilename) then
+            plough = candidate
+        end
+    end
+    plough = plough or TCPloughMatch.pickPlough(ploughs)
     if plough == nil then
         return nil
     end
-    -- A mid-size tractor, or the other sizes on a map with none.
-    local tractor = nil
-    for _, categories in ipairs({ { "TRACTORSM" }, { "TRACTORSL", "TRACTORSS" } }) do
-        local tractors = TheContractorCourtesyVehicle.getCandidates(categories)
-        for i, candidate in ipairs(tractors) do
-            tractors[i] = { power = candidate.power, price = candidate.price, name = candidate.name,
-                xmlFilename = candidate.storeItem.xmlFilename }
+    local all = {}
+    for _, candidate in ipairs(TheContractorCourtesyVehicle.getCandidates({ "TRACTORSS", "TRACTORSM", "TRACTORSL" })) do
+        table.insert(all, { power = candidate.power, price = candidate.price, name = candidate.name,
+            xmlFilename = candidate.storeItem.xmlFilename, brand = getBrandName(candidate.storeItem) })
+    end
+    local sponsored = TCPloughMatch.pickSponsor(all, random or math.random)
+    local tractor = sponsored ~= nil and sponsored.tractor or nil
+    -- 169's: a mid-size tractor, or the other sizes on a map with none.
+    if tractor == nil then
+        for _, categories in ipairs({ { "TRACTORSM" }, { "TRACTORSL", "TRACTORSS" } }) do
+            local tractors = TheContractorCourtesyVehicle.getCandidates(categories)
+            for i, candidate in ipairs(tractors) do
+                tractors[i] = { power = candidate.power, price = candidate.price, name = candidate.name,
+                    xmlFilename = candidate.storeItem.xmlFilename }
+            end
+            tractor = tractor or TCPloughMatch.pickTractor(tractors, plough.neededPower)
         end
-        tractor = tractor or TCPloughMatch.pickTractor(tractors, plough.neededPower)
     end
     if tractor == nil then
         return nil
     end
-    TCLog.info("TheContractor: ploughing match kit: %s (%d hp) and %s (%.1f m%s)", tractor.name, tractor.power,
-        plough.name, plough.width, plough.reversible and ", reversible" or "")
-    return { tractorXml = tractor.xmlFilename, ploughXml = plough.xmlFilename }
+    local sponsor = sponsored ~= nil and sponsored.brand or nil
+    TCLog.info("TheContractor: ploughing match kit: %s (%d hp) and %s (%s m%s), sponsor %s", tractor.name,
+        tractor.power, plough.name, tostring(plough.width), plough.reversible and ", reversible" or "",
+        tostring(sponsor))
+    return { tractorXml = tractor.xmlFilename, ploughXml = plough.xmlFilename, sponsor = sponsor }
 end
 
 -- Loading the kit ------------------------------------------------------------------------------------------
@@ -1716,6 +2040,9 @@ end
 
 -- Console --------------------------------------------------------------------------------------------------
 
+-- 187: tcShow plots' words for a run's drive.
+local PLOUGHED_BY = { ai = "driven by AI", done = "ploughed by AI", painted = "painted" }
+
 local function describePlotWho(plot)
     local who = TheContractorPloughingMatch.getPlotWho(plot)
     if plot.farmId > 0 and (plot.workerId or 0) > 0 then
@@ -1757,8 +2084,18 @@ function TheContractorPloughingMatch:describePlots()
             score = live ~= nil and string.format("%.1f so far", live.total) or "-"
         end
         local minutes = run ~= nil and TCPloughMatch.getMinutesUsed(run.firstMinute, run.lastMinute) or nil
-        table.insert(lines, string.format("  plot %d: %s, %s, kit %s, %s%s%s", plot.number, plot.state,
-            describePlotWho(plot), plot.tractorId ~= nil and "out" or "not out", score,
+        -- 187: how a farmer's or worker's plot is being ploughed.
+        local drive = run ~= nil and run.drive ~= nil and string.format(", %s", PLOUGHED_BY[run.drive]) or ""
+        if run ~= nil and run.drive ~= nil and run.drive ~= DRIVE.PAINTED then
+            drive = drive .. string.format(" (%d headlands, %.0f%% speed%s)", run.headlands or 0,
+                (run.speedFactor or 1) * 100,
+                run.aiMinutes ~= nil and string.format(", %.0f game min", run.aiMinutes) or "")
+        end
+        if plot.progress ~= nil then
+            drive = drive .. string.format(", %d%% ploughed", plot.progress)
+        end
+        table.insert(lines, string.format("  plot %d: %s, %s, kit %s, %s%s%s%s", plot.number, plot.state,
+            describePlotWho(plot), plot.tractorId ~= nil and "out" or "not out", score, drive,
             minutes ~= nil and string.format(", %.0f game min", minutes) or "",
             card ~= nil and card.placing ~= nil and string.format(", placed %d", card.placing) or ""))
     end
@@ -1771,6 +2108,53 @@ function TheContractorPloughingMatch.registerConsoleCommands()
         serverOnly = false,
         run = function()
             return g_currentMission.TheContractor.PloughingMatch:describePlots()
+        end,
+    })
+
+    -- 187: a plot's kit driven by vanilla's AI by hand, its course the plot.
+    TCConsole.register("debug", "showPloughAI", {
+        args = "<plot|stop|list> [plot] [farmId] [headlands]",
+        description = "Drive a ploughing plot's kit by vanilla's AI now (under farmId, default 0; headlands 1-2 rolled if not given), stop it, or list the driven plots",
+        hints = { plot = "a ploughing plot's number (tcShow plots lists them)",
+            farmId = "the farm the AI runs under: 0 (nobody's, the default) or a farm's id",
+            headlands = "the headland laps, 1 or more (rolled 1-2 if not given)" },
+        run = function(_, args)
+            local action = args[1] ~= nil and string.lower(args[1]) or nil
+            if action == "list" and args[2] == nil then
+                return TCPloughAI.describe()
+            end
+            if action == "stop" then
+                local number = tonumber(args[2])
+                if number == nil or args[3] ~= nil then
+                    return false
+                end
+                if not TCPloughAI.stop(number) then
+                    return string.format("Plot %d isn't driven by AI.", number)
+                end
+                return TCPloughAI.describe()
+            end
+            local number, farmId = tonumber(action), tonumber(args[2] or "0")
+            local headlands = args[3] ~= nil and tonumber(args[3]) or nil
+            if number == nil or farmId == nil or (args[3] ~= nil and (headlands == nil or headlands < 1)) or
+                    args[4] ~= nil then
+                return false
+            end
+            local match = g_currentMission.TheContractor.PloughingMatch
+            if not match.setOut then
+                return "The plots aren't out: 'tcDebug showDay' sets the show out today."
+            end
+            local problem = TCPloughAI.start(number, farmId, headlands)
+            if problem ~= nil then
+                return problem
+            end
+            -- One of ours is watched as the match's own are.
+            local run = match.runs[number]
+            local plot = match:getPlot(number)
+            if run ~= nil and plot ~= nil and isOursToPlough(plot, run) then
+                run.drive = DRIVE.AI
+                run.aiFrom = match.engine.getGameMinute()
+            end
+            return TCPloughAI.describe()
         end,
     })
 

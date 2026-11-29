@@ -539,9 +539,10 @@ function TheContractorShow:setOut(event)
     if tc.AuctionSite.site == nil or tc.AuctionSite.site.fieldId ~= event.fieldId then
         TCLog.warning("TheContractor: show %d's showground couldn't be set out on field %d", event.id, event.fieldId)
     else
-        -- 182: bare ground under the pens, for their straw.
-        local rows = showSite:paintPenGround(tc.AuctionSite:getScene())
-        TCLog.info("TheContractor: show %d's pens' ground bared (%d rows)", event.id, rows)
+        -- 182: bare ground under the pens, for their straw, and the
+        -- trailer lines, for their gravel.
+        local areas = showSite:paintPenGround(tc.AuctionSite:getScene())
+        TCLog.info("TheContractor: show %d's pens' and trailer lines' ground bared (%d areas)", event.id, areas)
     end
     self:callCompetitions("onSetOut", event)
 end

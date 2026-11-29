@@ -57,6 +57,27 @@ local function makeEngine(world)
                 vehicle.isDeleted = true
             end
         end,
+        -- 187: no AI here unless a test gives it (world.ai: number -> status).
+        startAI = function(_, number)
+            if world.ai ~= nil and world.ai.canStart then
+                world.ai[number] = TCPloughAI.STATUS.RUNNING
+                return nil
+            end
+            return "no AI in the tests"
+        end,
+        getAIStatus = function(number)
+            return world.ai ~= nil and world.ai[number] or TCPloughAI.STATUS.NONE
+        end,
+        forgetAI = function(number)
+            if world.ai ~= nil then
+                world.ai[number] = nil
+            end
+        end,
+        stopAllAI = function()
+            if world.ai ~= nil then
+                world.ai.stopped = true
+            end
+        end,
         paintStrips = function(_, frame, from, to, count)
             table.insert(world.painted, { number = frame.number, from = from, to = to, count = count })
         end,
@@ -99,6 +120,8 @@ local function setup()
     world:load("src/util/TCVehicleIds.lua")
     world:load("src/util/TCPloughScore.lua")
     world:load("src/util/TCPloughMatch.lua")
+    world:load("src/util/TCPloughAI.lua")
+    world:load("src/util/TCWorkerFieldSpeed.lua")
     world:load("src/util/TCPloughPlotActivatable.lua")
     world:load("src/business/PublicEvents.lua")
     world:load("src/business/EventDay.lua")
@@ -579,11 +602,14 @@ test("a farmer's score comes from their hidden skill, kept, with a breakdown tha
     assertEquals(match:getSkill(farmerId), 0.9, "rolled once and kept")
 end)
 
-test("farmers' plots are painted ploughed as the hours go, and all of it by the end", function()
+test("farmers' plots the AI can't drive are painted ploughed as the hours go, and all of it by the end", function()
     local world = setup()
     local match = world.match
     showDay(world)
     setHour(world, 11)
+    -- 187: no AI (the tests' engine gives none): painted instead.
+    match:driveRuns()
+    assertEquals(match.runs[3].drive, TheContractorPloughingMatch.DRIVE.PAINTED)
     local minutes = match.runs[3].farmerMinutes
     local strips = math.ceil(35 / TCPloughMatch.PLOUGH_WIDTH)
     world.minute = world.minute + minutes / 2
@@ -600,6 +626,165 @@ test("farmers' plots are painted ploughed as the hours go, and all of it by the 
     setHour(world, 15)
     assertEquals(match.runs[3].painted, strips, "all of it")
     assertEquals(match.runs[1].painted, 0, "a player's plot isn't painted")
+end)
+
+test("187: farmers' plots driven by AI from 11:00, never painted while it drives; a finished one's left as it ploughed it", function()
+    local world = setup()
+    local match = world.match
+    world.ai = { canStart = true }
+    showDay(world)
+    match:driveRuns()
+    assertEquals(match.runs[3].drive, nil, "nothing before the match")
+    setHour(world, 11)
+    match:driveRuns()
+    local DRIVE = TheContractorPloughingMatch.DRIVE
+    assertEquals(match.runs[3].drive, DRIVE.AI)
+    assertEquals(match.runs[1].drive, nil, "a player's plot isn't ours to drive")
+    world.minute = world.minute + 200
+    match:paintFarmers(false)
+    assertEquals(match.runs[3].painted, 0, "not painted while its AI drives")
+    world.ai[3] = TCPloughAI.STATUS.FINISHED
+    match:driveRuns()
+    assertEquals(match.runs[3].drive, DRIVE.DONE)
+    assertEquals(world.ai[3], nil, "forgotten once it's done")
+    setHour(world, 15)
+    assertTrue(world.ai.stopped, "any AI still going stopped at the end")
+    assertEquals(match.runs[3].painted, 0, "the AI's ploughing left as it is")
+end)
+
+test("187: an AI that stops part way has the rest of its plot painted, over what's left of its time; one still going at 15:00 is painted at the end", function()
+    local world = setup()
+    local match = world.match
+    world.ai = { canStart = true }
+    showDay(world)
+    setHour(world, 11)
+    match:driveRuns()
+    local DRIVE = TheContractorPloughingMatch.DRIVE
+    local farmers = {}
+    for _, plot in ipairs(match.plots) do
+        if plot.state == TCPloughMatch.STATE.FARMER then
+            table.insert(farmers, plot.number)
+        end
+    end
+    assertTrue(#farmers >= 2)
+    local stopped, running = farmers[1], farmers[2]
+    local minutes = match.runs[stopped].farmerMinutes
+    world.minute = world.minute + 40
+    world.ai[stopped] = TCPloughAI.STATUS.STOPPED
+    match:driveRuns()
+    local run = match.runs[stopped]
+    assertEquals(run.drive, DRIVE.PAINTED)
+    assertEquals(run.paintFrom, world.minute)
+    assertNear(run.farmerMinutes, math.max(TheContractorPloughingMatch.FALLBACK_MINUTES, minutes - 40), 0.001)
+    world.minute = world.minute + run.farmerMinutes
+    match:paintFarmers(false)
+    local strips = math.ceil(35 / TCPloughMatch.PLOUGH_WIDTH)
+    assertEquals(run.painted, strips, "painted over the rest of its time")
+    assertEquals(match.runs[running].painted, 0)
+    setHour(world, 15)
+    assertEquals(match.runs[running].painted, strips, "an AI still going at the end: its plot painted")
+end)
+
+test("187: a farmer's plot with no kit out is painted, and an AI under way is started again after a load", function()
+    local world = setup()
+    local match = world.match
+    world.ai = { canStart = true }
+    showDay(world)
+    setHour(world, 11)
+    local farmer = nil
+    for _, plot in ipairs(match.plots) do
+        if plot.state == TCPloughMatch.STATE.FARMER then
+            farmer = farmer or plot
+        end
+    end
+    local other = nil
+    for _, plot in ipairs(match.plots) do
+        if plot.state == TCPloughMatch.STATE.FARMER and plot ~= farmer then
+            other = other or plot
+        end
+    end
+    other.tractorId = nil
+    match:driveRuns()
+    local DRIVE = TheContractorPloughingMatch.DRIVE
+    assertEquals(match.runs[other.number].drive, DRIVE.PAINTED, "no kit to drive")
+    assertEquals(match.runs[farmer.number].drive, DRIVE.AI)
+    local xmlFile = {}
+    match:saveToXmlFile(xmlFile)
+    local loaded = TheContractorPloughingMatch.new()
+    loaded.engine = world.engine
+    loaded:loadFromXMLFile(xmlFile)
+    assertEquals(loaded.runs[farmer.number].drive, nil, "tried again after the load")
+    assertEquals(loaded.runs[other.number].drive, DRIVE.PAINTED)
+end)
+
+test("187: a driven plot rolls its headlands and speed once, its progress read from the ground and sent", function()
+    local world = setup()
+    local match = world.match
+    world.ai = { canStart = true }
+    showDay(world)
+    setHour(world, 11)
+    match:driveRuns()
+    local farmer = nil
+    for _, plot in ipairs(match.plots) do
+        if plot.state == TCPloughMatch.STATE.FARMER then
+            farmer = farmer or plot
+        end
+    end
+    local run = match.runs[farmer.number]
+    assertTrue(run.headlands == 1 or run.headlands == 2)
+    assertTrue(run.speedFactor >= 0.7 and run.speedFactor <= 1)
+    assertTrue(run.grid ~= nil, "its ground before read")
+    assertEquals(farmer.progress, nil)
+    world.ploughed[farmer.number] = function(_, v, inside) return inside and v < 0 end
+    match:updateProgress()
+    assertTrue(math.abs(farmer.progress - 50) <= 3, "about half")
+    assertEquals(match.plots[1].progress, nil, "a player's plot nobody's ploughing")
+
+    local xmlFile = {}
+    match:saveToXmlFile(xmlFile)
+    local loaded = TheContractorPloughingMatch.new()
+    loaded.engine = world.engine
+    loaded:loadFromXMLFile(xmlFile)
+    local again = loaded.runs[farmer.number]
+    assertEquals(again.headlands, run.headlands)
+    assertNear(again.speedFactor, run.speedFactor, 0.0001)
+    assertNear(again.aiFrom, run.aiFrom, 0.0001)
+end)
+
+test("187: at the end the AI-driven plots are placed by speed: the fastest gets the best of their rolled scores, its card in its own minutes", function()
+    local world = setup()
+    local match = world.match
+    world.ai = { canStart = true }
+    showDay(world)
+    setHour(world, 11)
+    match:driveRuns()
+    local farmers = {}
+    for _, plot in ipairs(match.plots) do
+        if plot.state == TCPloughMatch.STATE.FARMER then
+            table.insert(farmers, plot.number)
+        end
+    end
+    local fast, slow = farmers[1], farmers[2]
+    match.runs[fast].result.total = 70
+    match.runs[slow].result.total = 90
+    local rolled = {}
+    for _, number in ipairs(farmers) do
+        rolled[match.runs[number].result.total] = true
+    end
+    world.minute = world.minute + 100
+    world.ai[fast] = TCPloughAI.STATUS.FINISHED
+    match:driveRuns()
+    world.minute = world.minute + 50
+    world.ai[slow] = TCPloughAI.STATUS.FINISHED
+    match:driveRuns()
+    match:endMatch()
+    assertNear(match.runs[fast].result.total, 90, 0.01, "the fastest has the best roll")
+    assertNear(match.runs[fast].result.minutes, 100, 0.01)
+    assertNear(match.runs[slow].result.minutes, 150, 0.01)
+    for _, number in ipairs(farmers) do
+        assertTrue(rolled[match.runs[number].result.total], "only the rolled scores, handed round")
+    end
+    assertTrue(match.runs[slow].result.total < 90)
 end)
 
 -- Results ------------------------------------------------------------------------------------------------
@@ -870,6 +1055,45 @@ test("a cancelled show takes the kit away and the plots with it", function()
 end)
 
 -- The kit --------------------------------------------------------------------------------------------------
+
+test("187: the lent plough is the POV 5 XL, however the game writes its path", function()
+    setup()
+    assertTrue(TCPloughMatch.isPloughModel("data/vehicles/agromasz/pov5xl/pov5xl.xml"))
+    assertTrue(TCPloughMatch.isPloughModel("C:\\Game\\data\\vehicles\\agroMasz\\pov5xl\\POV5XL.xml"))
+    assertTrue(not TCPloughMatch.isPloughModel("data/vehicles/poettinger/servo25/servo25.xml"))
+    assertTrue(not TCPloughMatch.isPloughModel("pov5xl.xml"))
+    assertTrue(not TCPloughMatch.isPloughModel(nil))
+end)
+
+test("187: the sponsor: one of the four brands with a tractor of 200 hp or more, picked at random, then its tractor", function()
+    setup()
+    local candidates = {
+        { brand = "FENDT", power = 150, xmlFilename = "fendtSmall" },
+        { brand = "FENDT", power = 240, xmlFilename = "fendt724" },
+        { brand = "FENDT", power = 300, xmlFilename = "fendt930" },
+        { brand = "JOHNDEERE", power = 250, xmlFilename = "jd7r" },
+        { brand = "CLAAS", power = 400, xmlFilename = "claasBig" },
+        { brand = "MASSEYFERGUSON", power = 190, xmlFilename = "mfSmall" },
+    }
+    -- random(n) always 1: the first brand with one (in SPONSORS' order), its least powerful.
+    local first = TCPloughMatch.pickSponsor(candidates, function() return 1 end)
+    assertEquals(first.brand, "FENDT")
+    assertEquals(first.tractor.xmlFilename, "fendt724")
+    -- random(n) always n: the last such brand, its most powerful.
+    local last = TCPloughMatch.pickSponsor(candidates, function(n) return n end)
+    assertEquals(last.brand, "JOHNDEERE")
+    assertEquals(last.tractor.xmlFilename, "jd7r")
+    local seen = {}
+    for _ = 1, 50 do
+        local picked = TCPloughMatch.pickSponsor(candidates, math.random)
+        seen[picked.brand] = true
+        assertTrue(picked.tractor.power >= TCPloughMatch.SPONSOR_MIN_POWER)
+        assertEquals(picked.tractor.brand, picked.brand)
+    end
+    assertTrue(seen.FENDT and seen.JOHNDEERE and not seen.CLAAS and not seen.MASSEYFERGUSON)
+    assertEquals(TCPloughMatch.pickSponsor({ { brand = "CLAAS", power = 400 }, { brand = "FENDT", power = 199 } },
+        math.random), nil, "no sponsor's tractor big enough")
+end)
 
 test("the kit: a mounted reversible plough nearest 1.4 m, and the smallest mid-size tractor with the power for it", function()
     setup()

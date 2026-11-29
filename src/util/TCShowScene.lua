@@ -11,9 +11,8 @@
 --     from the near cross aisle, with a gap in its near side to lead
 --     stock in. Ringside spectators along its long sides.
 --   The pens: a row of hurdle pens along one long side (v < 0), as long as
---     the ring, for the livestock classes (167), and a second row behind it
---     when the scene asks for more than one row holds (182, getPens). 182:
---     an animal a pen (TCShowPens; 188: other farmers' single animals,
+--     the ring, for the livestock classes (167): as many as the scene asks
+--     for, one row at most (182, getPens). 182: an animal a pen (TCShowPens; 188: other farmers' single animals,
 --     never a player's), shown there with its rosettes (layOutPens).
 --   The stands: gazebos along the other side (v > 0), a couple of people
 --     at each. 171: two of them are stalls (getStallStands: the trade
@@ -22,8 +21,13 @@
 --     wider so a player can reach the table.
 --   171's farmers' spots (layOut's mingles): the ringside places the
 --     spectators didn't take, where farmers at the show stand.
---   The trailer lines: bays across the far end, past the ring, marked out
---     with cones, where entrants park their livestock trailers (167).
+--   182's results board: the auction's chalkboard with a RESULTS face, in
+--     front of the ring's near side by its corner, facing the entrance.
+--   The trailer lines: bays across the far end, past the ring, where entrants park their livestock trailers (167), the
+--     drop-off zone to the player. 182: one gravelled area (the bays
+--     aren't marked), coned along its ends and its side facing the ring,
+--     its back open to drive in, and a board past each end of the lines,
+--     facing out along them (getDropOffSigns).
 --   188's breeders' pens (getAreas' breeders, getBreederPens): a group pen
 --     each, sized for its breeder's stock (scene.breeders), their trailer
 --     behind it, in strips: along each side past the small pens and the
@@ -43,9 +47,11 @@
 --     so its near edge is the one the crowd's side, with a peg at each
 --     corner and a start peg just outside its near edge, left of the
 --     middle (where a player takes the plot).
---   182's straw (layOutStraw): a bed under each row of pens, over the
+--   182's straw (layOutStraw): a bed under the row of pens, over the
 --     bare ground round them (getPenGround), in tiles, and a straw bale in
 --     a corner of each pen (layOutPenBales).
+--   182's ring bales (layOutRingBales): a stack in each of the ring's
+--     corners, its shape from the seed.
 --   182's animals and rosettes in the pens (layOutPens): not in layOut,
 --     since they come and go through the day (an animal in its pen while the
 --     gates are open, a rosette once it's judged): TCAuctionProps
@@ -69,15 +75,22 @@ TCShowScene.EDGE = 1.5               -- kept clear of the showground's sides
 TCShowScene.PANEL = 3                -- one hurdle (the model's panel length)
 TCShowScene.RING = { start = 13, length = 36, width = 24, gatePanels = 1 }
 -- The pens (182): as many as the scene asks for (scene.pens, the show's:
--- one an animal, ShowLivestock's), else `default`; a row holds perRow (or
--- as many as the ring's length takes), and past that a second row stands
--- back to back behind it, its fronts facing out, if there's room.
+-- one an animal, ShowLivestock's), else `default`, in one row of at most
+-- perRow (or as many as the ring's length takes; 188: ShowLivestock never
+-- asks for more, the players' animals staying in their trailers).
 -- A pen is one penHurdle a side (4 m: room for a cow, the user's call).
 TCShowScene.PENS = { size = 4, default = 8, perRow = 12 }
 -- 182: the bare ground under the pens (getPenGround) reaches this far past
 -- their hurdles (metres), trodden round them.
 TCShowScene.PEN_GROUND_MARGIN = 0.75
--- 182: the straw bed under each row of pens (layOutStraw): margin past the
+-- 182: the trailer lines' gravel (layOutGravel, the straw's way: tiles of
+-- `tile`, genShowPropsI3d.py's GRAVEL, ragged round the outside) reaching
+-- `margin` past the bays, over ground bared `groundMargin` past them
+-- (getPenGround) so no grass comes up through it; and their cones, along
+-- both ends and the side facing the ring about `coneSpacing` apart, the
+-- back left open to drive in. Metres.
+TCShowScene.GRAVEL = { tile = 4, margin = 1.0, groundMargin = 0.75, coneSpacing = 4 }
+-- 182: the straw bed under the row of pens (layOutStraw): margin past the
 -- hurdles (a little past the bare ground, so its ragged edge runs onto the
 -- grass), and the tile's size (genShowPropsI3d.py's STRAW: each tile is
 -- scaled a little to fit the bed exactly). Metres.
@@ -87,12 +100,20 @@ TCShowScene.STRAW = { margin = 1.0, tile = 2.75 }
 -- Metres: in from the hurdles (clear of their feet), and the most it's
 -- skewed (radians), so they don't all sit square.
 TCShowScene.PEN_BALE = { width = 1.2, length = 0.5, inset = 0.3, skew = 0.05 }
--- 182: the stacks of bales at each end of each row of pens (layOutPenBales):
+-- 182: the stacks of bales at each end of the row of pens (layOutPenBales):
 -- two side by side across the row's end, each 2 or 3 high, this far out
 -- from the end hurdle (to the bale's middle, on the straw), this far apart
 -- (middle to middle), each bale skewed up to `skew`.
 TCShowScene.PEN_END_STACKS = { out = 0.65, apart = 1.35, minLevels = 2, maxLevels = 3, skew = 0.12 }
--- A straw tile's faded sides (TCAuctionProps' setUp shows the model's
+-- 182: a stack of bales in each corner of the ring (layOutRingBales, the
+-- user's ask), its shape from the scene's seed: one column, two end to end
+-- or two with one on top across them (RING_BALE_SHAPES), along the ring's
+-- long side or its end. Metres: in from the hurdles' feet, end to end
+-- (middle to middle), the most a column stands, each bale skewed up to
+-- `skew`.
+TCShowScene.RING_BALES = { inset = 0.3, apart = 1.3, maxLevels = 3, skew = 0.12 }
+TCShowScene.RING_BALE_SHAPES = { "column", "pair", "pyramid" }
+-- A straw (or 182's gravel) tile's faded sides (TCAuctionProps' setUp shows the model's
 -- child numbered by their sum): its own -x, +x, -z, +z.
 TCShowScene.STRAW_FADE = { minusX = 1, plusX = 2, minusZ = 4, plusZ = 8 }
 -- 188: the breeders' pens (getAreas' breeders), each a group pen of its
@@ -129,13 +150,29 @@ TCShowScene.SIZES = {
     hurdle = { width = 0.5, length = 3 },  -- its feet across
     penHurdle = { width = 0.5, length = 4 },  -- 182: a pen's
     stand = { width = 3.2, length = 3.2 },
-    cone = { width = 0.4, length = 0.4 },
     plotPeg = { width = 0.4, length = 0.4 },
     plotStartPeg = { width = 0.4, length = 0.4 },
     standTable = { width = 0.9, length = 2 },
+    cone = { width = 0.4, length = 0.4 },
     -- 182: an animal in its pen (its footprint for the ground under it).
     penAnimal = { width = 1, length = 2.2 },
+    -- 182: the drop-off zone's board (the site sign's).
+    showDropOffSign = { width = 1.6, length = 0.3 },
+    -- 182: the results board (the auction's chalkboard, TCAuctionScene.SIZES').
+    board = { width = 1.4, length = 0.7 },
 }
+
+-- 182: the results board, the auction's chalkboard (i3d/auctionBoard.i3d)
+-- with its own face (`board`, the model's board06: not in
+-- TCAuctionScene.BOARDS, which are the auction's). Static artwork only: the
+-- results are in the Show tab. Metres: `out` in front of the ring's near
+-- side, `inV` in from its +v corner, facing the entrance.
+TCShowScene.RESULTS_BOARD = { board = 6, out = 1.5, inV = 2 }
+
+-- 182: the drop-off zone's boards (getDropOffSigns), metres: `out` past
+-- each outermost line (clear of the end bay), or in the fallback `back`
+-- short of the lines' near edge (between the cross aisle and the bays).
+TCShowScene.DROP_OFF_SIGN = { out = 1.0, back = 0.5 }
 
 -- 171: a stall, in from its gazebo's front edge (metres): the table and,
 -- behind it, the stallholder. Its visitors stand this much further apart
@@ -356,8 +393,7 @@ end
 
 -- Where everything goes (pure), in depth d and across v: {
 --   ring = { dFrom, dTo, vFrom, vTo },
---   pens = { dFrom, vFrom, vTo, count, size, back = { vFrom, vTo, count } or
---     nil (182's second row, behind the first) } or nil,
+--   pens = { dFrom, vFrom, vTo, count, size } or nil,
 --   stands = { { d, v } },
 --   lines = { dFrom, dTo, vFrom, bayWidth, count } or nil,
 --   lanes = { { v, halfWidth } } (along d, the ring's sides),
@@ -396,32 +432,15 @@ function TCShowScene.getAreas(scene)
     local wanted = scene.pens or P.default
     local perRow = math.min(P.perRow, math.floor(R.length / P.size))
     local penCount = math.min(perRow, wanted)
-    local backCount = math.min(penCount, wanted - penCount)
     local minRoom = 2 * clearance + 2
-    local function rowAt(outer)
-        return outer, outer + P.size, ring.vFrom - (outer + P.size)
-    end
-    local penOuter, penInner, penRoom = rowAt(math.max(-halfV + edge, ring.vFrom - laneRoom - P.size))
-    local hasBack = false
-    if backCount >= 1 then
-        -- 182: a second row behind the first, both out towards the edge if
-        -- that's what it takes (the lane narrower), if they fit.
-        local outer, inner, room = rowAt(math.max(-halfV + edge + P.size, ring.vFrom - laneRoom - P.size))
-        if room >= minRoom then
-            penOuter, penInner, penRoom = outer, inner, room
-            hasBack = true
-        end
-    end
+    local penOuter = math.max(-halfV + edge, ring.vFrom - laneRoom - P.size)
+    local penInner = penOuter + P.size
     local leftInner = -halfV + edge
     local leftOuter = nil
-    if penCount >= 1 and penRoom >= minRoom then
+    if penCount >= 1 and ring.vFrom - penInner >= minRoom then
         areas.pens = { dFrom = ring.dFrom, vFrom = penOuter, vTo = penInner, count = penCount, size = P.size }
         leftInner = penInner
         leftOuter = penOuter
-        if hasBack then
-            areas.pens.back = { vFrom = penOuter - P.size, vTo = penOuter, count = backCount }
-            leftOuter = penOuter - P.size
-        end
     end
 
     -- The stands: along the +v side.
@@ -791,6 +810,60 @@ function TCShowScene.layOutPlots(scene, result)
     end
 end
 
+-- 182: where the drop-off zone's boards stand (pure): a list of { d, v,
+-- faceV } (empty with no trailer lines). One past each end of the lines,
+-- halfway along the bays, facing out along the lines (faceV -1 or 1: the
+-- user's call, so they're read coming up to the lines from either side),
+-- each only inside the showground and clear of the crowd's walkways. With
+-- room at neither end, one at the mouth of the middle line (between two
+-- bays, not in either), facing the ring (faceV nil).
+function TCShowScene.getDropOffSigns(scene, areas)
+    areas = areas or TCShowScene.getAreas(scene)
+    local lines = areas ~= nil and areas.lines or nil
+    if lines == nil then
+        return {}
+    end
+    local S = TCShowScene.DROP_OFF_SIGN
+    local size = TCShowScene.SIZES.showDropOffSign
+    local frame = frameOf(scene)
+    local reach = scene.halfV - TCShowScene.EDGE
+    local vTo = lines.vFrom + lines.count * lines.bayWidth
+    local walkways = TCShowScene.getWalkways(scene)
+    -- Facing along v, the board's thickness (its footprint's length) is
+    -- across v.
+    local function isClear(d, v, yaw)
+        if math.abs(v) + size.length * 0.5 > reach + 0.001 then
+            return false
+        end
+        local x, z = toWorld(scene, frame.uAt(d), v)
+        local corners = TCAuctionLayout.getFootprintCorners(x, z, yaw, size.width, size.length)
+        for _, point in ipairs(corners) do
+            for _, walkway in ipairs(walkways) do
+                local dx, dz = walkway.x2 - walkway.x1, walkway.z2 - walkway.z1
+                local lengthSq = math.max(dx * dx + dz * dz, 0.0001)
+                local t = math.max(0, math.min(1, ((point.x - walkway.x1) * dx + (point.z - walkway.z1) * dz) / lengthSq))
+                local px, pz = walkway.x1 + dx * t, walkway.z1 + dz * t
+                if (point.x - px) ^ 2 + (point.z - pz) ^ 2 < walkway.halfWidth ^ 2 then
+                    return false
+                end
+            end
+        end
+        return true
+    end
+    local signs = {}
+    local middle = (lines.dFrom + lines.dTo) * 0.5
+    for _, spot in ipairs({ { d = middle, v = lines.vFrom - S.out, faceV = -1 },
+        { d = middle, v = vTo + S.out, faceV = 1 } }) do
+        if isClear(spot.d, spot.v, yawOf(scene, 0, spot.faceV)) then
+            table.insert(signs, spot)
+        end
+    end
+    if #signs == 0 then
+        table.insert(signs, { d = lines.dFrom - S.back, v = lines.vFrom + math.floor(lines.count / 2) * lines.bayWidth })
+    end
+    return signs
+end
+
 -- 171: which of count stands (by their index along the row) are stalls
 -- (pure): role -> index. The second and fourth of four or more, so they're
 -- spread down the row, else the first ones; a role with no stand left is
@@ -807,11 +880,9 @@ function TCShowScene.getStallStands(count)
     return stalls
 end
 
--- 182: each pen (pure), numbered as ShowLivestock's pens are: the first
--- row from the entrance end, then the second. { number, x, z (its middle),
--- yaw (facing out of its front), frontX, frontZ (its front hurdle's
--- middle), outU (1 when its front faces +v, -1 for the second row's) }.
--- Empty with no pens.
+-- 182: each pen (pure), numbered as ShowLivestock's pens are: from the
+-- entrance end. { number, x, z (its middle), yaw (facing out of its front,
+-- +v), frontX, frontZ (its front hurdle's middle) }. Empty with no pens.
 function TCShowScene.getPens(scene)
     local list = {}
     local areas = TCShowScene.isShowDressing(scene) and TCShowScene.getAreas(scene) or nil
@@ -820,28 +891,21 @@ function TCShowScene.getPens(scene)
         return list
     end
     local frame = frameOf(scene)
-    local rows = { { vFrom = pens.vFrom, vTo = pens.vTo, count = pens.count, front = pens.vTo, out = 1 } }
-    if pens.back ~= nil then
-        table.insert(rows, { vFrom = pens.back.vFrom, vTo = pens.back.vTo, count = pens.back.count,
-            front = pens.back.vFrom, out = -1 })
-    end
-    for _, row in ipairs(rows) do
-        for i = 1, row.count do
-            local d = pens.dFrom + (i - 0.5) * pens.size
-            local u = frame.uAt(d)
-            local x, z = toWorld(scene, u, (row.vFrom + row.vTo) * 0.5)
-            local frontX, frontZ = toWorld(scene, u, row.front)
-            table.insert(list, { number = #list + 1, x = x, z = z, yaw = yawOf(scene, 0, row.out),
-                frontX = frontX, frontZ = frontZ, outU = row.out })
-        end
+    for i = 1, pens.count do
+        local u = frame.uAt(pens.dFrom + (i - 0.5) * pens.size)
+        local x, z = toWorld(scene, u, (pens.vFrom + pens.vTo) * 0.5)
+        local frontX, frontZ = toWorld(scene, u, pens.vTo)
+        table.insert(list, { number = i, x = x, z = z, yaw = yawOf(scene, 0, 1), frontX = frontX, frontZ = frontZ })
     end
     return list
 end
 
 -- 182: the ground under the pens (pure), bare and trodden so no grass
--- grows up through the straw: a rectangle a row, PEN_GROUND_MARGIN past its
--- hurdles all round. Each { { x, z } x 4 } (its corners in turn). Empty with
--- no pens.
+-- grows up through the straw: a rectangle round the row (and 188: round
+-- each breeder's pen), PEN_GROUND_MARGIN past its
+-- hurdles all round; and the trailer lines', round the bays
+-- (GRAVEL.groundMargin past them), so none comes up through their gravel. Each { { x, z } x 4 } (its corners in turn). Empty with no pens
+-- or lines.
 function TCShowScene.getPenGround(scene)
     local list = {}
     local areas = TCShowScene.isShowDressing(scene) and TCShowScene.getAreas(scene) or nil
@@ -860,18 +924,18 @@ function TCShowScene.getPenGround(scene)
     end
     local pens = areas.pens
     if pens ~= nil then
-        local rows = { { vFrom = pens.vFrom, vTo = pens.vTo, count = pens.count } }
-        if pens.back ~= nil then
-            table.insert(rows, pens.back)
-        end
-        for _, row in ipairs(rows) do
-            add(pens.dFrom - margin, pens.dFrom + row.count * pens.size + margin, row.vFrom - margin, row.vTo + margin)
-        end
+        add(pens.dFrom - margin, pens.dFrom + pens.count * pens.size + margin, pens.vFrom - margin,
+            pens.vTo + margin)
     end
     -- 188: each breeder's pen.
     for _, unit in ipairs(TCShowScene.listBreederUnits(scene, areas)) do
         local pen = unit.pen
         add(pen.dFrom - margin, pen.dTo + margin, pen.vFrom - margin, pen.vTo + margin)
+    end
+    local lines = areas.lines
+    if lines ~= nil then
+        local m = TCShowScene.GRAVEL.groundMargin
+        add(lines.dFrom - m, lines.dTo + m, lines.vFrom - m, lines.vFrom + lines.count * lines.bayWidth + m)
     end
     return list
 end
@@ -929,11 +993,11 @@ function TCShowScene.layOutPens(scene, pens, extra)
             end
             for slot, rosette in ipairs(colours) do
                 -- Along d from the entrance end; the model's x is along u
-                -- facing +v, against it facing -v.
+                -- (the pens face +v).
                 local dOffset = (slot - (#colours + 1) * 0.5) * spacing
                 table.insert(props, { kind = "rosette", x = place.frontX, z = place.frontZ, yaw = place.yaw,
                     width = footprint.length, length = footprint.width,
-                    offsetX = frame.inSign * dOffset * place.outU, rosette = rosette, pen = number,
+                    offsetX = frame.inSign * dOffset, rosette = rosette, pen = number,
                     key = string.format("rosette:%d:%d:%s", number, slot, rosette) })
             end
         end
@@ -1023,18 +1087,19 @@ function TCShowScene.layOutRing(scene, ring, props)
     end
 end
 
--- 182: the straw beds (pure), one under each row of pens, STRAW.margin
--- past its hurdles, laid in tiles (penStraw props, each scaled by scaleX,
--- scaleZ to fit). A tile fades (its ragged edge) only on the bed's outer
--- sides; inside, tiles meet with none, so the bed's one piece. Two rows
--- meet at their shared wall, unfaded. A tile's model +z is towards the
+-- 182: the straw beds (pure), one under the row of pens (and 188: each
+-- breeder's pen), STRAW.margin past its hurdles, laid in tiles (penStraw
+-- props, each scaled by scaleX, scaleZ to fit). A tile fades (its ragged
+-- edge) only on the bed's outer sides; inside, tiles meet with none, so
+-- the bed's one piece. A tile's model +z is towards the
 -- entrance (-d), so its +x is +v or -v as the scene runs (place's right
 -- of its forward). Added to result.props.
 -- One straw bed (pure): the rectangle dFrom..dTo, vFrom..vTo in tiles,
 -- each side faded (ragged) where fades says ({ dFrom, dTo, vFrom, vTo },
 -- true for faded). Added to result.props.
-local function layOutBed(scene, frame, result, dFrom, dTo, vFrom, vTo, fades)
-    local S = TCShowScene.STRAW
+local function layOutBed(scene, frame, result, dFrom, dTo, vFrom, vTo, fades, kind)
+    kind = kind or "penStraw"
+    local S = kind == "linesGravel" and TCShowScene.GRAVEL or TCShowScene.STRAW
     local F = TCShowScene.STRAW_FADE
     -- Model +z towards the entrance: -d, which is u's -inSign. Its +x
     -- (place's right: forward (fx, fz) turned to (fz, -fx)) is then +v
@@ -1063,7 +1128,7 @@ local function layOutBed(scene, frame, result, dFrom, dTo, vFrom, vTo, fades)
                 fade = fade + vToBit
             end
             local x, z = toWorld(scene, frame.uAt(dFrom + (i - 0.5) * stepD), vFrom + (j - 0.5) * stepV)
-            table.insert(result.props, { kind = "penStraw", x = x, z = z, yaw = yaw, width = stepV,
+            table.insert(result.props, { kind = kind, x = x, z = z, yaw = yaw, width = stepV,
                 length = stepD, scaleX = stepV / S.tile, scaleZ = stepD / S.tile, fade = fade })
         end
     end
@@ -1078,17 +1143,8 @@ function TCShowScene.layOutStraw(scene, result)
     local margin = TCShowScene.STRAW.margin
     local pens = areas.pens
     if pens ~= nil then
-        local back = pens.back
-        local beds = { { count = pens.count, vFrom = back ~= nil and pens.vFrom or pens.vFrom - margin,
-            vTo = pens.vTo + margin, fadeVFrom = back == nil, fadeVTo = true } }
-        if back ~= nil then
-            table.insert(beds, { count = back.count, vFrom = back.vFrom - margin, vTo = back.vTo,
-                fadeVFrom = true, fadeVTo = false })
-        end
-        for _, bed in ipairs(beds) do
-            layOutBed(scene, frame, result, pens.dFrom - margin, pens.dFrom + bed.count * pens.size + margin,
-                bed.vFrom, bed.vTo, { dFrom = true, dTo = true, vFrom = bed.fadeVFrom, vTo = bed.fadeVTo })
-        end
+        layOutBed(scene, frame, result, pens.dFrom - margin, pens.dFrom + pens.count * pens.size + margin,
+            pens.vFrom - margin, pens.vTo + margin, { dFrom = true, dTo = true, vFrom = true, vTo = true })
     end
     -- 188: a bed under each breeder's pen, ragged all round.
     for _, unit in ipairs(TCShowScene.listBreederUnits(scene, areas)) do
@@ -1096,6 +1152,21 @@ function TCShowScene.layOutStraw(scene, result)
         layOutBed(scene, frame, result, pen.dFrom - margin, pen.dTo + margin, pen.vFrom - margin, pen.vTo + margin,
             { dFrom = true, dTo = true, vFrom = true, vTo = true })
     end
+end
+
+-- 182: the trailer lines' gravel (pure): one bed of linesGravel tiles over
+-- the bays, GRAVEL.margin past them, ragged all round. Added to
+-- result.props.
+function TCShowScene.layOutGravel(scene, result)
+    local areas = TCShowScene.getAreas(scene)
+    local lines = areas ~= nil and areas.lines or nil
+    if lines == nil then
+        return
+    end
+    local margin = TCShowScene.GRAVEL.margin
+    layOutBed(scene, frameOf(scene), result, lines.dFrom - margin, lines.dTo + margin, lines.vFrom - margin,
+        lines.vFrom + lines.count * lines.bayWidth + margin, { dFrom = true, dTo = true, vFrom = true, vTo = true },
+        "linesGravel")
 end
 
 -- 188: the placed breeders' units in the scene's order (getAreas').
@@ -1155,26 +1226,83 @@ function TCShowScene.layOutPenBales(scene, result)
         return
     end
     local E = TCShowScene.PEN_END_STACKS
-    local rows = { { count = pens.count, v = (pens.vFrom + pens.vTo) * 0.5 } }
-    if pens.back ~= nil then
-        table.insert(rows, { count = pens.back.count, v = (pens.back.vFrom + pens.back.vTo) * 0.5 })
+    local rowV = (pens.vFrom + pens.vTo) * 0.5
+    local ends = { { d = pens.dFrom - E.out, sign = -1 }, { d = pens.dFrom + pens.count * pens.size + E.out, sign = 1 } }
+    for endIndex, rowEnd in ipairs(ends) do
+        for column = 1, 2 do
+            local v = rowV + (column - 1.5) * E.apart
+            local key = 100 + endIndex * 10 + column
+            local levels = E.minLevels + math.floor(TCAuctionScene.hash(seed, 82, key) *
+                (E.maxLevels - E.minLevels + 1)) % (E.maxLevels - E.minLevels + 1)
+            local x, z = toWorld(scene, frame.uAt(rowEnd.d), v)
+            for level = 0, levels - 1 do
+                local skew = (TCAuctionScene.hash(seed, 83, key, level) - 0.5) * 2 * E.skew
+                table.insert(result.props, { kind = "bale", x = x, z = z,
+                    yaw = yawOf(scene, frame.inSign * rowEnd.sign, 0) + skew, width = B.width,
+                    length = B.length, level = level, rowEnd = endIndex })
+            end
+        end
     end
-    for rowIndex, row in ipairs(rows) do
-        local ends = { { d = pens.dFrom - E.out, sign = -1 }, { d = pens.dFrom + row.count * pens.size + E.out, sign = 1 } }
-        for endIndex, rowEnd in ipairs(ends) do
+end
+
+-- 182: the ring's corner bales (pure). A stack in each of its four
+-- corners, laid along one of the corner's hurdles, its shape and heights
+-- from the scene's seed (RING_BALES, RING_BALE_SHAPES): `bale` props with
+-- `level` and `ringCorner` (1-4). Added to result.props.
+function TCShowScene.layOutRingBales(scene, areas, result)
+    local ring = areas ~= nil and areas.ring or nil
+    if ring == nil then
+        return
+    end
+    local seed = scene.seed or 0
+    local frame = frameOf(scene)
+    local B, RB = TCShowScene.PEN_BALE, TCShowScene.RING_BALES
+    local feet = TCShowScene.SIZES.hurdle.width * 0.5
+    local shapes = TCShowScene.RING_BALE_SHAPES
+    local corners = {
+        { d = ring.dFrom, v = ring.vFrom, sd = 1, sv = 1 },
+        { d = ring.dFrom, v = ring.vTo, sd = 1, sv = -1 },
+        { d = ring.dTo, v = ring.vFrom, sd = -1, sv = 1 },
+        { d = ring.dTo, v = ring.vTo, sd = -1, sv = -1 },
+    }
+    for index, corner in ipairs(corners) do
+        local shape = shapes[math.floor(TCAuctionScene.hash(seed, 84, index) * #shapes) % #shapes + 1]
+        local alongD = TCAuctionScene.hash(seed, 85, index) < 0.5
+        -- The bales lie with their length along the hurdle they're against:
+        -- `out` from it (to the bale's middle), from `start` along it.
+        local out = feet + RB.inset + B.length * 0.5
+        local start = feet + RB.inset + B.width * 0.5
+        local function place(along, level, key)
+            local d, v, yaw
+            if alongD then
+                d, v = corner.d + corner.sd * (start + along), corner.v + corner.sv * out
+                yaw = yawOf(scene, 0, corner.sv)
+            else
+                d, v = corner.d + corner.sd * out, corner.v + corner.sv * (start + along)
+                yaw = yawOf(scene, frame.inSign * corner.sd, 0)
+            end
+            local skew = (TCAuctionScene.hash(seed, 86, index * 10 + key, level) - 0.5) * 2 * RB.skew
+            local x, z = toWorld(scene, frame.uAt(d), v)
+            table.insert(result.props, { kind = "bale", x = x, z = z, yaw = yaw + skew, width = B.width,
+                length = B.length, level = level, ringCorner = index })
+        end
+        local function levelsOf(key)
+            return math.floor(TCAuctionScene.hash(seed, 84, index, key) * RB.maxLevels) % RB.maxLevels + 1
+        end
+        if shape == "column" then
+            for level = 0, levelsOf(1) - 1 do
+                place(0, level, 1)
+            end
+        elseif shape == "pair" then
             for column = 1, 2 do
-                local v = row.v + (column - 1.5) * E.apart
-                local key = rowIndex * 100 + endIndex * 10 + column
-                local levels = E.minLevels + math.floor(TCAuctionScene.hash(seed, 82, key) *
-                    (E.maxLevels - E.minLevels + 1)) % (E.maxLevels - E.minLevels + 1)
-                local x, z = toWorld(scene, frame.uAt(rowEnd.d), v)
-                for level = 0, levels - 1 do
-                    local skew = (TCAuctionScene.hash(seed, 83, key, level) - 0.5) * 2 * E.skew
-                    table.insert(result.props, { kind = "bale", x = x, z = z,
-                        yaw = yawOf(scene, frame.inSign * rowEnd.sign, 0) + skew, width = B.width,
-                        length = B.length, level = level, rowEnd = endIndex })
+                for level = 0, levelsOf(column) - 1 do
+                    place((column - 1) * RB.apart, level, column)
                 end
             end
+        else
+            place(0, 0, 1)
+            place(RB.apart, 0, 2)
+            place(RB.apart * 0.5, 1, 3)
         end
     end
 end
@@ -1243,6 +1371,13 @@ function TCShowScene.layOut(scene)
     run(ring.dFrom, ring.vTo, ring.dTo, ring.vTo)
     run(ring.dTo, ring.vTo, ring.dTo, ring.vFrom)
     run(ring.dTo, ring.vFrom, ring.dFrom, ring.vFrom)
+    -- 182: bales stacked in the ring's corners.
+    TCShowScene.layOutRingBales(scene, areas, result)
+
+    -- 182: the results board, in front of the ring by its near corner (the
+    -- ground between the near cross aisle and the ring is clear).
+    local RB = TCShowScene.RESULTS_BOARD
+    add("board", ring.dFrom - RB.out, ring.vTo - RB.inV, yawOf(scene, -frame.inSign, 0), { board = RB.board })
 
     -- The pens: back and front walls the row's length (a pen's front is
     -- one hurdle, its gate), and a divider across between each pen and at
@@ -1256,16 +1391,6 @@ function TCShowScene.layOut(scene)
         for i = 0, pens.count do
             local d = pens.dFrom + i * size
             run(d, pens.vFrom, d, pens.vTo, nil, "penHurdle")
-        end
-        -- 182: the second row's outer wall (its fronts) and dividers; its
-        -- inner wall is the first row's back.
-        local back = pens.back
-        if back ~= nil then
-            run(pens.dFrom, back.vFrom, pens.dFrom + back.count * size, back.vFrom, nil, "penHurdle")
-            for i = 0, back.count do
-                local d = pens.dFrom + i * size
-                run(d, back.vFrom, d, back.vTo, nil, "penHurdle")
-            end
         end
     end
 
@@ -1310,9 +1435,10 @@ function TCShowScene.layOut(scene)
     local S = TCShowScene.STALL
     for i, stand in ipairs(areas.stands) do
         local facing = yawOf(scene, 0, -1)
-        add("stand", stand.d, stand.v, facing)
-        local frontEdge = stand.v - TCShowScene.STANDS.depth * 0.5
         local role = stallIndices[i]
+        -- 182: a stall's gazebo carries its sign (TCAuctionProps.setStandSign).
+        add("stand", stand.d, stand.v, facing, { stall = role })
+        local frontEdge = stand.v - TCShowScene.STANDS.depth * 0.5
         if role ~= nil then
             add("standTable", stand.d, frontEdge + S.tableIn, facing, { stall = role })
             local x, z = toWorld(scene, frame.uAt(stand.d), frontEdge + S.holderIn)
@@ -1329,13 +1455,26 @@ function TCShowScene.layOut(scene)
         end
     end
 
-    -- The trailer lines: a cone at each end of every line between bays.
+    -- The trailer lines: 182, one gravelled area, cones along both ends
+    -- and the side facing the ring (its corners included), the back open.
     local lines = areas.lines
     if lines ~= nil then
-        for i = 0, lines.count do
-            local v = lines.vFrom + i * lines.bayWidth
-            add("cone", lines.dFrom, v, 0)
-            add("cone", lines.dTo, v, 0)
+        TCShowScene.layOutGravel(scene, result)
+        local spacing = TCShowScene.GRAVEL.coneSpacing
+        local vTo = lines.vFrom + lines.count * lines.bayWidth
+        local across = math.max(1, math.floor((vTo - lines.vFrom) / spacing + 0.5))
+        for k = 0, across do
+            add("cone", lines.dFrom, lines.vFrom + k * (vTo - lines.vFrom) / across, 0)
+        end
+        local along = math.max(1, math.floor((lines.dTo - lines.dFrom) / spacing + 0.5))
+        for k = 1, along do
+            local d = lines.dFrom + k * (lines.dTo - lines.dFrom) / along
+            add("cone", d, lines.vFrom, 0)
+            add("cone", d, vTo, 0)
+        end
+        for _, sign in ipairs(TCShowScene.getDropOffSigns(scene, areas)) do
+            local yaw = sign.faceV ~= nil and yawOf(scene, 0, sign.faceV) or yawOf(scene, -frame.inSign, 0)
+            add("showDropOffSign", sign.d, sign.v, yaw)
         end
     end
 

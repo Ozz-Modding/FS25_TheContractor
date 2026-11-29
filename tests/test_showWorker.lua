@@ -43,6 +43,27 @@ local function makeEngine(world)
         deleteVehicle = function(vehicleId)
             table.insert(world.deleted, vehicleId)
         end,
+        -- 187: no AI here unless a test gives it (world.ai: number -> status).
+        startAI = function(_, number)
+            if world.ai ~= nil and world.ai.canStart then
+                world.ai[number] = TCPloughAI.STATUS.RUNNING
+                return nil
+            end
+            return "no AI in the tests"
+        end,
+        getAIStatus = function(number)
+            return world.ai ~= nil and world.ai[number] or TCPloughAI.STATUS.NONE
+        end,
+        forgetAI = function(number)
+            if world.ai ~= nil then
+                world.ai[number] = nil
+            end
+        end,
+        stopAllAI = function()
+            if world.ai ~= nil then
+                world.ai.stopped = true
+            end
+        end,
         paintStrips = function(_, frame, from, to, count)
             table.insert(world.painted, { number = frame.number, from = from, to = to, count = count })
         end,
@@ -97,6 +118,9 @@ local function setup()
     world:load("src/util/TCVehicleIds.lua")
     world:load("src/util/TCPloughScore.lua")
     world:load("src/util/TCPloughMatch.lua")
+    world:load("src/util/TCPloughAI.lua")
+    world:load("src/util/TCWorkerFieldSpeed.lua")
+    world:load("src/util/TCEquipmentClass.lua")
     world:load("src/util/TCShowWorker.lua")
     world:load("src/util/TCPloughPlotActivatable.lua")
     world:load("src/business/PublicEvents.lua")
@@ -331,6 +355,18 @@ test("entering: a company's worker, free on the day, with the tillage and the ki
     assertEquals(showWorker:getEntryProblem(1, 5), P.away, "on holiday on the day")
     assertEquals(showWorker:getEntryProblem(1, 6), P.leaving)
     assertEquals(showWorker:getEntryProblem(1, 1), nil)
+    -- 187: the kit's tractor size is the sponsor's tractor's (its store
+    -- category's): a large one wants large tractor experience.
+    world.match.kitModels = { tractorXml = "bigTractor.xml", ploughXml = "plough.xml" }
+    local storeItems = { ["bigTractor.xml"] = { categoryName = "TRACTORSL" } }
+    local oldStore = g_storeManager
+    g_storeManager = { getItemByXMLFilename = function(_, xmlFilename) return storeItems[xmlFilename] end }
+    assertEquals(world.match:getKitTier(), "large")
+    assertEquals(showWorker:getEntryProblem(1, 3), nil, "large experience for a large kit")
+    storeItems["bigTractor.xml"].categoryName = "TRACTORSM"
+    assertEquals(showWorker:getEntryProblem(1, 3), P.tractor)
+    g_storeManager = oldStore
+    world.match.kitModels = nil
 
     -- A client's request is for its own farm only.
     local connection = { getIsServer = function() return false end }

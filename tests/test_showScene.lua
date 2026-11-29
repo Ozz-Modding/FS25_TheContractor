@@ -70,7 +70,12 @@ test("the arena: a ring with a gateway, a row of pens, stands and trailer lines,
     -- 182: the pens' own, longer hurdles.
     assertEquals(#byKind(dressed.props, "penHurdle"), 2 * 8 + 9)
     assertEquals(#byKind(dressed.props, "stand"), 5)
-    assertEquals(#byKind(dressed.props, "cone"), 2 * (8 + 1))
+    -- 182: cones along the lines' two ends and the side facing the ring.
+    local G = TCShowScene.GRAVEL
+    local L = TCShowScene.TRAILER_LINES
+    local across = math.floor(8 * L.bayWidth / G.coneSpacing + 0.5)
+    local along = math.floor(L.bayLength / G.coneSpacing + 0.5)
+    assertEquals(#byKind(dressed.props, "cone"), across + 1 + 2 * along)
     for _, prop in ipairs(dressed.props) do
         local u, v = toLocal(rect, prop.x, prop.z)
         assertTrue(math.abs(u) <= rect.halfU and math.abs(v) <= rect.halfV, prop.kind .. " in the showground")
@@ -94,7 +99,7 @@ test("on a wide showground the pens and stands sit just past the lanes, not out 
     end
 end)
 
-test("the crowd's lanes keep clear of every hurdle and stand, with one row of pens or two", function()
+test("the crowd's lanes keep clear of every hurdle and stand, with the default pens or a full row", function()
     setup()
     for _, pens in ipairs({ false, 20 }) do
         local scene = makeScene()
@@ -103,7 +108,7 @@ test("the crowd's lanes keep clear of every hurdle and stand, with one row of pe
         assertEquals(#walkways, 3, "a lane each side of the ring and the aisle past it")
         local dressed = TCShowScene.layOut(scene)
         for _, prop in ipairs(dressed.props) do
-            if prop.kind ~= "cone" then
+            if prop.kind ~= "cone" and prop.kind ~= "linesGravel" then
                 local points = TCAuctionLayout.getFootprintCorners(prop.x, prop.z, prop.yaw, prop.width, prop.length)
                 table.insert(points, { x = prop.x, z = prop.z })
                 for i, walkway in ipairs(walkways) do
@@ -192,54 +197,105 @@ local function rosetteLocal(rect, prop)
     return toLocal(rect, prop.x + fz * prop.offsetX, prop.z - fx * prop.offsetX)
 end
 
-test("pens: as many as the scene asks, a second row behind the first when one row won't do", function()
+test("pens: as many as the scene asks, in one row as long as the ring takes", function()
     setup()
     local scene, rect = makeScene()
     scene.pens = 5
     local areas = TCShowScene.getAreas(scene)
     assertEquals(areas.pens.count, 5)
-    assertEquals(areas.pens.back, nil)
-    assertEquals(#TCShowScene.getPens(scene), 5)
-
-    scene.pens = 20
-    areas = TCShowScene.getAreas(scene)
-    local perRow = math.min(TCShowScene.PENS.perRow, math.floor(TCShowScene.RING.length / TCShowScene.PENS.size))
-    assertEquals(areas.pens.count, perRow)
-    local backCount = math.min(perRow, 20 - perRow)
-    assertEquals(areas.pens.back.count, backCount, "two rows at most")
-    assertNear(areas.pens.back.vTo, areas.pens.vFrom, 0.001, "back to back")
     local pens = TCShowScene.getPens(scene)
-    assertEquals(#pens, perRow + backCount)
-    -- The first row faces the lane (+v), the second away from it, each
-    -- pen's front hurdle its outer side.
-    local _, firstV = toLocal(rect, pens[1].x, pens[1].z)
-    local _, frontV = toLocal(rect, pens[1].frontX, pens[1].frontZ)
-    assertNear(frontV, areas.pens.vTo, 0.001)
-    assertTrue(math.cos(pens[1].yaw) > 0.99, "facing +v")
-    local _, backV = toLocal(rect, pens[perRow + 1].frontX, pens[perRow + 1].frontZ)
-    assertNear(backV, areas.pens.back.vFrom, 0.001)
-    assertTrue(math.cos(pens[perRow + 1].yaw) < -0.99, "facing -v")
-    assertTrue(firstV > backV)
-    -- The hurdles: the second row's outer wall and its dividers more.
-    local hurdles = #byKind(TCShowScene.layOut(scene).props, "penHurdle")
-    scene.pens = perRow
-    local oneRow = #byKind(TCShowScene.layOut(scene).props, "penHurdle")
-    assertEquals(hurdles - oneRow, backCount + (backCount + 1))
+    assertEquals(#pens, 5)
+    -- Each pen faces the lane (+v), its front hurdle on that side,
+    -- numbered from the entrance end.
+    for i, pen in ipairs(pens) do
+        assertEquals(pen.number, i)
+        local _, frontV = toLocal(rect, pen.frontX, pen.frontZ)
+        assertNear(frontV, areas.pens.vTo, 0.001)
+        assertTrue(math.cos(pen.yaw) > 0.99, "facing +v")
+    end
+    local function dOf(pen)
+        return (toLocal(rect, pen.x, pen.z) - scene.nearEdge) * -scene.nearSign
+    end
+    assertTrue(dOf(pens[1]) < dOf(pens[2]), "from the entrance end")
 
-    -- No room behind: one row only.
-    local narrow = makeScene(60, 22)
-    narrow.pens = 20
-    assertEquals(TCShowScene.getAreas(narrow).pens.back, nil)
-    assertTrue(#TCShowScene.getPens(narrow) <= perRow)
+    -- More than a row holds: one row still.
+    scene.pens = 20
+    local perRow = math.min(TCShowScene.PENS.perRow, math.floor(TCShowScene.RING.length / TCShowScene.PENS.size))
+    assertEquals(TCShowScene.getAreas(scene).pens.count, perRow)
+    assertEquals(#TCShowScene.getPens(scene), perRow)
 end)
 
-test("pens: the ground under each row of pens is bared, a margin past its hurdles", function()
+-- A point's (d, v) in the scene's own frame.
+local function dvOf(scene, x, z)
+    local cosA, sinA = math.cos(scene.angle), math.sin(scene.angle)
+    local dx, dz = x - scene.cx, z - scene.cz
+    local u, v = dx * cosA + dz * sinA, -dx * sinA + dz * cosA
+    return (u - scene.nearEdge) * -scene.nearSign, v
+end
+
+
+test("trailer lines: gravelled over and past the bays, cones on the ends and the ring's side, the back open", function()
+    setup()
+    local scene = makeScene()
+    local lines = TCShowScene.getAreas(scene).lines
+    local G = TCShowScene.GRAVEL
+    local vTo = lines.vFrom + lines.count * lines.bayWidth
+    local props = TCShowScene.layOut(scene).props
+    -- The gravel: tiles filling the bed exactly, ragged only round its outside.
+    local tiles = byKind(props, "linesGravel")
+    assertTrue(#tiles > 0)
+    local area = 0
+    for _, tile in ipairs(tiles) do
+        area = area + tile.width * tile.length
+        assertNear(tile.scaleX * G.tile, tile.width, 0.001)
+        assertNear(tile.scaleZ * G.tile, tile.length, 0.001)
+        local d, v = dvOf(scene, tile.x, tile.z)
+        assertTrue(d > lines.dFrom - G.margin and d < lines.dTo + G.margin, "in the bed")
+        assertTrue(v > lines.vFrom - G.margin and v < vTo + G.margin, "in the bed")
+        local inner = d - tile.length * 0.5 > lines.dFrom - G.margin + 0.01 and
+            d + tile.length * 0.5 < lines.dTo + G.margin - 0.01 and
+            v - tile.width * 0.5 > lines.vFrom - G.margin + 0.01 and v + tile.width * 0.5 < vTo + G.margin - 0.01
+        if inner then
+            assertEquals(tile.fade, 0, "an inner tile isn't ragged")
+        else
+            assertTrue(tile.fade > 0, "an edge tile is")
+        end
+    end
+    assertNear(area, (lines.dTo - lines.dFrom + 2 * G.margin) * (vTo - lines.vFrom + 2 * G.margin), 0.01,
+        "no gap or overlap")
+    -- The cones: on the ring's side and both ends, none on the back between its corners.
+    local front, ends = 0, 0
+    for _, cone in ipairs(byKind(props, "cone")) do
+        local d, v = dvOf(scene, cone.x, cone.z)
+        if math.abs(d - lines.dFrom) < 0.001 then
+            front = front + 1
+        else
+            assertTrue(math.abs(v - lines.vFrom) < 0.001 or math.abs(v - vTo) < 0.001, "on an end")
+            assertTrue(d > lines.dFrom and d <= lines.dTo + 0.001)
+            ends = ends + 1
+        end
+    end
+    assertTrue(front >= 2 and ends >= 2)
+    -- The ground under it bared, a margin past the bays.
+    local ground = TCShowScene.getPenGround(scene)
+    local dMin, dMax, vMin, vMax = math.huge, -math.huge, math.huge, -math.huge
+    for _, corner in ipairs(ground[#ground]) do
+        local d, v = dvOf(scene, corner.x, corner.z)
+        dMin, dMax, vMin, vMax = math.min(dMin, d), math.max(dMax, d), math.min(vMin, v), math.max(vMax, v)
+    end
+    assertNear(dMin, lines.dFrom - G.groundMargin, 0.001)
+    assertNear(dMax, lines.dTo + G.groundMargin, 0.001)
+    assertNear(vMin, lines.vFrom - G.groundMargin, 0.001)
+    assertNear(vMax, vTo + G.groundMargin, 0.001)
+end)
+
+test("pens: the ground under the row of pens is bared, a margin past its hurdles", function()
     setup()
     local scene, rect = makeScene()
     scene.pens = 4
     local areas = TCShowScene.getAreas(scene)
     local ground = TCShowScene.getPenGround(scene)
-    assertEquals(#ground, 1, "one row")
+    assertEquals(#ground, 2, "one row, and the trailer lines'")
     local margin = TCShowScene.PEN_GROUND_MARGIN
     local function bounds(corners)
         local uMin, uMax, vMin, vMax = math.huge, -math.huge, math.huge, -math.huge
@@ -258,16 +314,6 @@ test("pens: the ground under each row of pens is bared, a margin past its hurdle
         local u, v = toLocal(rect, pen.x, pen.z)
         assertTrue(u > uMin and u < uMax and v > vMin and v < vMax)
     end
-
-    -- Two rows: a rectangle each, the second as long as its own pens.
-    local perRow = math.min(TCShowScene.PENS.perRow, math.floor(TCShowScene.RING.length / TCShowScene.PENS.size))
-    scene.pens = perRow + 2
-    areas = TCShowScene.getAreas(scene)
-    ground = TCShowScene.getPenGround(scene)
-    assertEquals(#ground, 2)
-    uMin, uMax, vMin, vMax = bounds(ground[2])
-    assertNear(uMax - uMin, 2 * TCShowScene.PENS.size + 2 * margin, 0.001)
-    assertNear(vMin, areas.pens.back.vFrom - margin, 0.001)
 
     assertEquals(#TCShowScene.getPenGround(makeScene(40, 30)), 0, "no arena")
     assertEquals(#TCShowScene.getPenGround(makeScene(nil, nil, "auction")), 0, "not the show's")
@@ -293,9 +339,8 @@ local function strawSide(rect, tile, bit)
     return toLocal(rect, tile.x + dx, tile.z + dz)
 end
 
--- Checks a scene's straw: the tiles fill each bed exactly, and a tile's side
--- is faded exactly when it's on its bed's outer edge (never the two rows'
--- shared wall).
+-- Checks a scene's straw: the tiles fill the bed exactly, and a tile's side
+-- is faded exactly when it's on the bed's outer edge.
 local function checkStraw(scene, rect)
     local areas = TCShowScene.getAreas(scene)
     local pens = areas.pens
@@ -305,12 +350,8 @@ local function checkStraw(scene, rect)
     local function dOf(u)
         return (u - scene.nearEdge) * -scene.nearSign
     end
-    local beds = { { count = pens.count, vFrom = pens.back ~= nil and pens.vFrom or pens.vFrom - margin,
-        vTo = pens.vTo + margin, edges = { vFrom = pens.back == nil, vTo = true } } }
-    if pens.back ~= nil then
-        table.insert(beds, { count = pens.back.count, vFrom = pens.back.vFrom - margin, vTo = pens.back.vTo,
-            edges = { vFrom = true, vTo = false } })
-    end
+    local beds = { { count = pens.count, vFrom = pens.vFrom - margin, vTo = pens.vTo + margin,
+        edges = { vFrom = true, vTo = true } } }
     local area = 0
     for _, bed in ipairs(beds) do
         bed.dFrom, bed.dTo = pens.dFrom - margin, pens.dFrom + bed.count * pens.size + margin
@@ -352,10 +393,6 @@ test("straw: a bed under the pens in tiles, ragged only round its outside, which
     checkStraw(scene, rect)
     -- Its edge past the bare ground's, so the ragged edge runs onto grass.
     assertTrue(TCShowScene.STRAW.margin > TCShowScene.PEN_GROUND_MARGIN)
-    -- Two rows: two beds meeting at the shared wall, unfaded there.
-    local perRow = math.min(TCShowScene.PENS.perRow, math.floor(TCShowScene.RING.length / TCShowScene.PENS.size))
-    scene.pens = perRow + 3
-    checkStraw(scene, rect)
     -- Turned, and with the entrance at the other end (the arena run the
     -- other way along u).
     local turned, turnedRect = makeScene(nil, nil, nil, nil, 0.7)
@@ -376,7 +413,7 @@ test("pens: a straw bale in a corner of each, inside its hurdles and clear of th
     setup()
     local scene = makeScene(nil, nil, nil, nil, 0.4)
     local perRow = math.min(TCShowScene.PENS.perRow, math.floor(TCShowScene.RING.length / TCShowScene.PENS.size))
-    scene.pens = perRow + 4
+    scene.pens = perRow
     local pens = TCShowScene.getPens(scene)
     -- The entrance's bales are bales too: these are the ones with a pen.
     local bales = {}
@@ -421,16 +458,14 @@ test("pens: a straw bale in a corner of each, inside its hurdles and clear of th
     end
 end)
 
-test("pens: bales stacked at each end of each row, on its straw past the end hurdles, clear of the crowd's walks", function()
+test("pens: bales stacked at each end of the row, on its straw past the end hurdles, clear of the crowd's walks", function()
     setup()
     for _, scene in ipairs({ (makeScene()), (makeScene(nil, nil, nil, 7, 1.1)) }) do
-        local perRow = math.min(TCShowScene.PENS.perRow, math.floor(TCShowScene.RING.length / TCShowScene.PENS.size))
-        scene.pens = perRow + 3
+        scene.pens = 6
         local areas = TCShowScene.getAreas(scene)
         local pens = areas.pens
         local E = TCShowScene.PEN_END_STACKS
-        local rows = { { count = pens.count, vFrom = pens.vFrom, vTo = pens.vTo },
-            { count = pens.back.count, vFrom = pens.back.vFrom, vTo = pens.back.vTo } }
+        local rows = { { count = pens.count, vFrom = pens.vFrom, vTo = pens.vTo } }
         local stacks = {}
         local walkways = TCShowScene.getWalkways(scene)
         local feet = TCShowScene.SIZES.penHurdle.width * 0.5
@@ -477,8 +512,66 @@ test("pens: bales stacked at each end of each row, on its straw past the end hur
             count = count + 1
             assertTrue(levels >= E.minLevels and levels <= E.maxLevels)
         end
-        assertEquals(count, 2 * 2 * 2, "two stacks at each end of both rows")
+        assertEquals(count, 2 * 2, "two stacks at each end of the row")
     end
+end)
+
+test("ring: a stack of bales in each corner, inside its hurdles, clear of the class's line and the judge, the same from the same scene", function()
+    setup()
+    local shapesSeen = {}
+    for _, seed in ipairs({ 1, 7, 99, 123, 4567, 31 }) do
+        local scene = makeScene(nil, nil, nil, seed, 0.3)
+        local ring = TCShowScene.getAreas(scene).ring
+        local feet = TCShowScene.SIZES.hurdle.width * 0.5
+        local reach = 3.5   -- a corner's stack keeps within this of both its hurdles
+        local stacks = {}
+        local bales = {}
+        for _, prop in ipairs(byKind(TCShowScene.layOut(scene).props, "bale")) do
+            if prop.ringCorner ~= nil then
+                table.insert(bales, prop)
+                stacks[prop.ringCorner] = stacks[prop.ringCorner] or { count = 0, top = 0 }
+                local stack = stacks[prop.ringCorner]
+                stack.count = stack.count + 1
+                stack.top = math.max(stack.top, prop.level)
+                for _, corner in ipairs(TCAuctionLayout.getFootprintCorners(prop.x, prop.z, prop.yaw, prop.width, prop.length)) do
+                    local d, v = dvOf(scene, corner.x, corner.z)
+                    assertTrue(d > ring.dFrom + feet and d < ring.dTo - feet, "inside the ring's ends")
+                    assertTrue(v > ring.vFrom + feet and v < ring.vTo - feet, "inside the ring's sides")
+                    local nearD = math.min(d - ring.dFrom, ring.dTo - d)
+                    local nearV = math.min(v - ring.vFrom, ring.vTo - v)
+                    assertTrue(nearD < reach and nearV < reach, "in a corner")
+                end
+            end
+        end
+        for index = 1, 4 do
+            local stack = stacks[index]
+            assertTrue(stack ~= nil, "a stack in every corner")
+            assertTrue(stack.top <= TCShowScene.RING_BALES.maxLevels - 1)
+            shapesSeen[stack.count .. ":" .. stack.top] = true
+        end
+        -- Clear of where the class stands and the judge walks.
+        local line = TCShowScene.getRingLine(scene, 30)
+        table.insert(line, TCShowScene.getJudgeSpot(scene, 30, 0, false))
+        table.insert(line, TCShowScene.getJudgeSpot(scene, 30, 0.99, false))
+        table.insert(line, TCShowScene.getJudgeSpot(scene, 30, 0, true))
+        for _, bale in ipairs(bales) do
+            for _, spot in ipairs(line) do
+                assertTrue(math.sqrt((spot.x - bale.x) ^ 2 + (spot.z - bale.z) ^ 2) > 2.5, "clear of the ring's work")
+            end
+        end
+        local again = byKind(TCShowScene.layOut(scene).props, "bale")
+        local first = byKind(TCShowScene.layOut(scene).props, "bale")
+        for i = 1, #again do
+            assertEquals(again[i].x, first[i].x)
+            assertEquals(again[i].yaw, first[i].yaw)
+            assertEquals(again[i].level, first[i].level)
+        end
+    end
+    local kinds = 0
+    for _ in pairs(shapesSeen) do
+        kinds = kinds + 1
+    end
+    assertTrue(kinds > 2, "not every corner the same stack")
 end)
 
 test("pens: an animal in each pen it's there for, facing out, its rosettes along the front hurdle", function()
@@ -533,25 +626,6 @@ test("pens: an animal in each pen it's there for, facing out, its rosettes along
     assertEquals(#TCShowScene.layOutPens(makeScene(nil, nil, "auction"), pens), 0, "not the show's")
 end)
 
-test("pens: a second-row pen's rosettes hang on its outer front, in the same order from the entrance end", function()
-    setup()
-    local scene, rect = makeScene()
-    local perRow = math.min(TCShowScene.PENS.perRow, math.floor(TCShowScene.RING.length / TCShowScene.PENS.size))
-    scene.pens = perRow + 1
-    local pens = {}
-    for i = 1, perRow do
-        pens[i] = {}
-    end
-    pens[perRow + 1] = present("COW_HOLSTEIN", { placing = 2, champion = true })
-    local rosettes = byKind(TCShowScene.layOutPens(scene, pens), "rosette")
-    assertEquals(#rosettes, 2)
-    local d1 = scene.nearEdge - rosetteLocal(rect, rosettes[1])
-    local d2 = scene.nearEdge - rosetteLocal(rect, rosettes[2])
-    assertNear(d2 - d1, TCShowScene.ROSETTE.spacing, 0.001)
-    local _, v = toLocal(rect, rosettes[1].x, rosettes[1].z)
-    assertNear(v, TCShowScene.getAreas(scene).pens.back.vFrom, 0.001)
-end)
-
 -- 188: the breeders' pens ---------------------------------------------------------------------
 
 -- Breeders, cattle and sheep in turn, each with a trailer (or none).
@@ -573,14 +647,6 @@ end
 
 local function overlaps(a, b)
     return a.dFrom < b.dTo - 0.001 and b.dFrom < a.dTo - 0.001 and a.vFrom < b.vTo - 0.001 and b.vFrom < a.vTo - 0.001
-end
-
--- A world point's d and v.
-local function dvOf(scene, x, z)
-    local cosA, sinA = math.cos(scene.angle), math.sin(scene.angle)
-    local dx, dz = x - scene.cx, z - scene.cz
-    local u, v = dx * cosA + dz * sinA, -dx * sinA + dz * cosA
-    return (u - scene.nearEdge) * -scene.nearSign, v
 end
 
 test("188: breeders' pens: as many as there's room for, inside the arena, clear of the ring, pens, stands, lines and each other", function()
@@ -662,6 +728,29 @@ test("188: a small showground has no breeders; a long narrow one has them past t
     assertTrue(TCShowScene.countBreederPens(noTrailers) >= #units)
 end)
 
+test("182: the trailer lines' gravel never runs under the breeders' pens or their straw", function()
+    setup()
+    for _, scene in ipairs({ (makeScene(80, 50)), (makeScene(80, 30)), (makeScene(80, 50, nil, 5, 0.6)) }) do
+        scene.pens = 4
+        withBreeders(scene, 6)
+        local lines = TCShowScene.getAreas(scene).lines
+        local margin = TCShowScene.GRAVEL.margin
+        local vTo = lines.vFrom + lines.count * lines.bayWidth
+        local props = TCShowScene.layOut(scene).props
+        for _, prop in ipairs(props) do
+            if prop.kind == "penStraw" or prop.kind == "penHurdle" then
+                local points = TCAuctionLayout.getFootprintCorners(prop.x, prop.z, prop.yaw, prop.width, prop.length)
+                for _, point in ipairs(points) do
+                    local d, v = dvOf(scene, point.x, point.z)
+                    local inside = d > lines.dFrom - margin + 0.01 and d < lines.dTo + margin - 0.01 and
+                        v > lines.vFrom - margin + 0.01 and v < vTo + margin - 0.01
+                    assertTrue(not inside, prop.kind .. " clear of the gravel")
+                end
+            end
+        end
+    end
+end)
+
 test("188: the crowd's lanes run in front of every strip of breeders' pens, clear of their hurdles and straw", function()
     setup()
     for _, scene in ipairs({ (makeScene(80, 50)), (makeScene(80, 30)), (makeScene(80, 50, nil, 5, 0.6)) }) do
@@ -682,7 +771,7 @@ test("188: the crowd's lanes run in front of every strip of breeders' pens, clea
         end
         assertEquals(#walkways, 3 + own, "a lane for each strip with its own")
         for _, prop in ipairs(TCShowScene.layOut(scene).props) do
-            if prop.kind ~= "cone" then
+            if prop.kind ~= "cone" and prop.kind ~= "linesGravel" then
                 local points = TCAuctionLayout.getFootprintCorners(prop.x, prop.z, prop.yaw, prop.width, prop.length)
                 table.insert(points, { x = prop.x, z = prop.z })
                 for i, walkway in ipairs(walkways) do
@@ -717,7 +806,7 @@ test("188: a breeder's pen: hurdles all round, bare ground and straw under it, a
     assertEquals(#bales, 2, "a bale each")
     local margin = TCShowScene.PEN_GROUND_MARGIN
     local ground = TCShowScene.getPenGround(scene)
-    assertEquals(#ground, 2, "bare ground under each")
+    assertEquals(#ground, 3, "bare ground under each, and the trailer lines' after them")
     for i, unit in ipairs(TCShowScene.listBreederUnits(scene, areas)) do
         local dMin, dMax, vMin, vMax = math.huge, -math.huge, math.huge, -math.huge
         for _, corner in ipairs(ground[i]) do
@@ -875,5 +964,198 @@ test("188: the late props: breeders' animals at their places, the ring's line, a
     for _, prop in ipairs(props) do
         assertTrue(prop.key ~= nil and not keys[prop.key], tostring(prop.key))
         keys[prop.key] = true
+    end
+end)
+
+test("182: a stall's stand carries its role for its sign, the other stands none", function()
+    setup()
+    local scene = makeScene()
+    local dressed = TCShowScene.layOut(scene)
+    local stalls = TCShowScene.getStallStands(#TCShowScene.getAreas(scene).stands)
+    local roles = {}
+    local plain = 0
+    for _, prop in ipairs(byKind(dressed.props, "stand")) do
+        if prop.stall ~= nil then
+            assertEquals(roles[prop.stall], nil, "one stand a stall")
+            roles[prop.stall] = true
+        else
+            plain = plain + 1
+        end
+    end
+    for role in pairs(stalls) do
+        assertTrue(roles[role], "a signed stand for " .. role)
+    end
+    assertEquals(plain, #byKind(dressed.props, "stand") - 2)
+end)
+
+-- The drop-off boards: one past each end of the lines, halfway along the
+-- bays, facing out along them, in the showground and clear of the bays.
+test("182: a drop-off board past each end of the lines, halfway along, facing out", function()
+    setup()
+    for _, case in ipairs({ { 60, 30, 0 }, { 60, 30, 1.1 }, { 80, 50, 0.4 } }) do
+        local scene, rect = makeScene(case[1], case[2], nil, nil, case[3])
+        local areas = TCShowScene.getAreas(scene)
+        local lines = areas.lines
+        local vTo = lines.vFrom + lines.count * lines.bayWidth
+        local spots = TCShowScene.getDropOffSigns(scene, areas)
+        assertEquals(#spots, 2, "one at each end")
+        local signs = byKind(TCShowScene.layOut(scene).props, "showDropOffSign")
+        assertEquals(#signs, 2)
+        local faces = {}
+        for i, spot in ipairs(spots) do
+            assertNear(spot.d, (lines.dFrom + lines.dTo) * 0.5, 0.001, "halfway along the bays")
+            if spot.faceV < 0 then
+                assertTrue(spot.v < lines.vFrom, "past the -v end")
+            else
+                assertTrue(spot.v > vTo, "past the +v end")
+            end
+            faces[spot.faceV] = true
+            local sign = signs[i]
+            local _, v = toLocal(rect, sign.x, sign.z)
+            assertTrue(math.abs(v) <= rect.halfV, "in the showground")
+            -- Facing out: away from the lines' middle, across the showground.
+            local cosA, sinA = math.cos(rect.angle), math.sin(rect.angle)
+            local fx, fz = math.sin(sign.yaw), math.cos(sign.yaw)
+            local facingV = -fx * sinA + fz * cosA
+            assertTrue(facingV * spot.faceV > 0.99, "facing out along the lines")
+        end
+        assertTrue(faces[-1] and faces[1])
+    end
+end)
+
+test("182: with no room past the lines' ends, one board at the mouth of the middle line", function()
+    setup()
+    -- 8 bays of 5 m fill 2 * (21.5 - 1.5) = 40 m exactly.
+    local scene = makeScene(60, 21.5)
+    local areas = TCShowScene.getAreas(scene)
+    local lines = areas.lines
+    assertEquals(lines.count, 8)
+    local spots = TCShowScene.getDropOffSigns(scene, areas)
+    assertEquals(#spots, 1)
+    assertNear(spots[1].v, lines.vFrom + math.floor(lines.count / 2) * lines.bayWidth, 0.001)
+    local size = TCShowScene.SIZES.showDropOffSign
+    assertTrue(spots[1].d + size.length * 0.5 < lines.dFrom, "at the mouth, not in a bay")
+    assertTrue(spots[1].d - size.length * 0.5 > areas.crossD + areas.crossHalf, "past the cross aisle")
+    assertEquals(spots[1].faceV, nil, "facing the ring")
+end)
+
+test("182: no trailer lines, no drop-off board", function()
+    setup()
+    local scene = makeScene()
+    local areas = TCShowScene.getAreas(scene)
+    areas.lines = nil
+    assertEquals(#TCShowScene.getDropOffSigns(scene, areas), 0)
+end)
+
+-- The results board: the chalkboard's show face, in front of the ring's
+-- near side by its corner, facing the entrance, on the open ground between
+-- the near cross aisle and the ring, clear of the crowd's walks.
+test("182: the results board in front of the ring by its corner, facing the entrance, clear of the walks", function()
+    setup()
+    for _, case in ipairs({ { 60, 30, 0 }, { 60, 30, 1.1 }, { 80, 50, 0.4 }, { 60, 21.5, 2.5 } }) do
+        local scene = makeScene(case[1], case[2], nil, nil, case[3])
+        withBreeders(scene, 12)
+        local areas = TCShowScene.getAreas(scene)
+        local ring = areas.ring
+        local boards = byKind(TCShowScene.layOut(scene).props, "board")
+        assertEquals(#boards, 1)
+        local board = boards[1]
+        assertEquals(board.board, TCShowScene.RESULTS_BOARD.board)
+        local corners = TCAuctionLayout.getFootprintCorners(board.x, board.z, board.yaw, board.width, board.length)
+        for _, point in ipairs(corners) do
+            local d, v = dvOf(scene, point.x, point.z)
+            assertTrue(d > 0 and d < ring.dFrom - 0.25, "between the near aisle and the ring's hurdle feet")
+            assertTrue(v > 0 and v < ring.vTo, "by the ring's +v corner, not past it into the lane")
+        end
+        -- Facing the entrance: towards the arena's near edge.
+        local d0 = dvOf(scene, board.x, board.z)
+        local d1 = dvOf(scene, board.x + math.sin(board.yaw), board.z + math.cos(board.yaw))
+        assertNear(d1 - d0, -1, 0.001, "facing the entrance")
+        for i, walk in ipairs(TCAuctionScene.getWalks(scene, TCShowScene.getWalkways(scene))) do
+            for _, point in ipairs(corners) do
+                assertTrue(distanceToWalkway(walk, point.x, point.z) >= walk.halfWidth - 0.01, "clear of walk " .. i)
+            end
+        end
+    end
+end)
+
+test("the bunting round the showground keeps clear of the arena, the breeders' pens and their trailers", function()
+    setup()
+    local B = TCShowScene.BREEDERS
+    for _, scene in ipairs({ (makeScene()), withBreeders((makeScene(80, 50)), 12), withBreeders((makeScene(110, 24)), 8),
+        withBreeders((makeScene(80, 50, nil, 7, 0.9)), 12) }) do
+        scene.pens = 9
+        local function box(points)
+            local box = { dFrom = math.huge, dTo = -math.huge, vFrom = math.huge, vTo = -math.huge }
+            for _, point in ipairs(points) do
+                local d, v = dvOf(scene, point.x, point.z)
+                box.dFrom, box.dTo = math.min(box.dFrom, d), math.max(box.dTo, d)
+                box.vFrom, box.vTo = math.min(box.vFrom, v), math.max(box.vTo, v)
+            end
+            return box
+        end
+        local function propBox(prop)
+            return box(TCAuctionLayout.getFootprintCorners(prop.x, prop.z, prop.yaw, prop.width, prop.length))
+        end
+        local taken = {}
+        for _, prop in ipairs(TCShowScene.layOut(scene).props) do
+            table.insert(taken, { kind = prop.kind, box = propBox(prop) })
+        end
+        local areas = TCShowScene.getAreas(scene)
+        for _, unit in ipairs(TCShowScene.listBreederUnits(scene, areas)) do
+            if unit.trailer ~= nil then
+                local alongD = unit.side ~= 0
+                local halfD = (alongD and B.trailerLength or B.trailerWidth) * 0.5
+                local halfV = (alongD and B.trailerWidth or B.trailerLength) * 0.5
+                table.insert(taken, { kind = "trailer", box = { dFrom = unit.trailer.d - halfD,
+                    dTo = unit.trailer.d + halfD, vFrom = unit.trailer.v - halfV, vTo = unit.trailer.v + halfV } })
+            end
+        end
+        local strands = 0
+        for _, prop in ipairs(TCAuctionScene.layOut(scene).props) do
+            if prop.perimeter then
+                strands = strands + 1
+                local own = propBox(prop)
+                for _, other in ipairs(taken) do
+                    assertTrue(not overlaps(own, other.box), "bunting through a " .. other.kind)
+                end
+            end
+        end
+        assertTrue(strands > 0)
+    end
+end)
+
+test("on a showground far bigger than the arena the bunting goes round what's laid out, not its edges", function()
+    setup()
+    local scene, rect = makeScene(200, 120)
+    scene.pens = 9
+    withBreeders(scene, 4)
+    local nearD, farD, sideV = math.huge, -math.huge, 0
+    for _, prop in ipairs(TCAuctionScene.layOut(scene).props) do
+        if prop.perimeter then
+            local d, v = dvOf(scene, prop.x, prop.z)
+            nearD, farD, sideV = math.min(nearD, d), math.max(farD, d), math.max(sideV, math.abs(v))
+        end
+    end
+    -- The rectangle reaches scene.farEdge + endAisle past the arena's near
+    -- edge; the arena itself ends well short of that here.
+    local rectFarD = math.abs(scene.farEdge - scene.nearEdge) + scene.endAisle
+    assertTrue(farD < rectFarD - 40, "the far end drawn in")
+    assertTrue(sideV < rect.halfV - 10, "the sides drawn in")
+    -- Everything of the arena's inside it.
+    for _, prop in ipairs(TCShowScene.layOut(scene).props) do
+        if prop.plot == nil then
+            local d, v = dvOf(scene, prop.x, prop.z)
+            assertTrue(d < farD and math.abs(v) < sideV, prop.kind .. " inside the bunting")
+        end
+    end
+    -- And the crowd's walks.
+    local walks = TCAuctionScene.getWalks(scene, TCShowScene.getWalkways(scene))
+    assertTrue(#walks > 0)
+    for _, walk in ipairs(walks) do
+        for _, point in ipairs({ { walk.x1, walk.z1 }, { walk.x2, walk.z2 } }) do
+            local d, v = dvOf(scene, point[1], point[2])
+            assertTrue(d < farD and math.abs(v) < sideV, "a walk inside the bunting")
+        end
     end
 end)

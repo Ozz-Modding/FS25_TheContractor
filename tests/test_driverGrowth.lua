@@ -12,6 +12,7 @@ local function setup(useRealStaff)
     TCWorkerAppearance = { GENDER = { MALE = "male", FEMALE = "female" } }
     world:load("src/business/Worker.lua")
     world:load("src/business/Staff.lua")
+    world:load("src/util/TCPloughAI.lua")
     world:load("src/business/Drivers.lua")
 
     TheContractorMorale = {

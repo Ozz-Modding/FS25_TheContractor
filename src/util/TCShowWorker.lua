@@ -6,12 +6,13 @@
 --     entries are open, one a farm (the farm's one plot, 169). They must be
 --     free on the show's day (not off sick now, not on holiday or training
 --     that day, not leaving), with at least MIN_TILLAGE in tillage (044) and
---     experience of the kit's tractor size (KIT_TIER: 169 lends a mid-size
---     one).
+--     experience of the kit's tractor size (check.kitTier, 187: the
+--     sponsor's tractor's; KIT_TIER before it's known).
 --   The score (rollScore): from the worker's tillage skill and tractor
 --     experience, scaled by their morale (TheContractorMorale's job quality
 --     factor, passed in), give or take FORM for the day. Never from the
---     ground: the plot's painted, as the farmers' are. The time it takes
+--     ground: the plot's ploughed as the farmers' are (187: by AI, or
+--     painted where it can't be). The time it takes
 --     (rollMinutes) is shorter the better they are, always inside 168's
 --     limit.
 --   Afterwards (getMoraleBoost): a placing lifts morale, a win most. A poor
@@ -19,8 +20,8 @@
 
 TCShowWorker = {}
 
--- The kit's tractor size (169 picks a mid-size tractor first) and the least
--- tillage a worker needs to be entered.
+-- The kit's tractor size when it isn't known (169 picked a mid-size
+-- tractor first) and the least tillage a worker needs to be entered.
 TCShowWorker.KIT_TIER = "medium"
 TCShowWorker.MIN_TILLAGE = 4
 
@@ -105,7 +106,7 @@ function TCShowWorker.getEntryProblem(check)
     if (worker.skills ~= nil and worker.skills.tillage or 0) < TCShowWorker.MIN_TILLAGE then
         return PROBLEM.skill
     end
-    if worker.tierCapability == nil or worker.tierCapability[TCShowWorker.KIT_TIER] == nil then
+    if worker.tierCapability == nil or worker.tierCapability[check.kitTier or TCShowWorker.KIT_TIER] == nil then
         return PROBLEM.tractor
     end
     return nil

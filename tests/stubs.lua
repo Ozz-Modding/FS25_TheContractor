@@ -260,12 +260,23 @@ function stubs.install()
         end,
     }, { __index = FarmManager })
 
+    -- Vanilla's AI steering (TCWorkerFieldSpeed wraps driveToPoint).
+    AIVehicleUtil = { driveToPoint = function() end }
+
     NetworkUtil = {
         getObject = function(id)
             return world.objects[id]
         end,
         getObjectId = function(object)
             return object.id
+        end,
+        -- A file name the same on every machine (vanilla swaps a mod's
+        -- or the game's root for a marker): unchanged here.
+        convertToNetworkFilename = function(filename)
+            return filename
+        end,
+        convertFromNetworkFilename = function(filename)
+            return filename
         end,
     }
 

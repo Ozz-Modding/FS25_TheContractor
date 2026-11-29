@@ -406,6 +406,12 @@ function TCWorkerAppearance.getWorkerOnVehicle(vehicle)
 end
 
 function TCWorkerAppearance.setRandomVehicleCharacter(vehicle, superFunc, helper)
+    -- 187: a ploughing plot's kit driven by AI has its ploughman in the cab.
+    local ploughman = TCPloughAI ~= nil and TCPloughAI.getCabStyle(vehicle) or nil
+    if ploughman ~= nil and vehicle.spec_enterable.vehicleCharacter ~= nil then
+        vehicle:setVehicleCharacter(ploughman)
+        return
+    end
     local worker = TCWorkerAppearance.getWorkerOnVehicle(vehicle)
     local style = worker ~= nil and TCWorkerAppearance.getPlayerStyle(worker) or nil
     if style ~= nil and vehicle.spec_enterable.vehicleCharacter ~= nil then

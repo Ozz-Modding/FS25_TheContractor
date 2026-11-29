@@ -49,20 +49,26 @@ TCAuctionProps.MODELS = {
     --     standing on its own feet: neighbours meet upright to upright;
     --   cone: the US traffic cone's look (no collision: it'd be knocked
     --     about as a loose body);
-    --   stand: our own sale office gazebo, as a trade stand.
+    --   stand: our own sale office gazebo, as a trade stand (182: with a
+    --     fascia board on a stall's, genShowPropsI3d.py: setUp shows its
+    --     stall's face, STAND_SIGN_FACES, or hides it).
     hurdle = { filename = "i3d/showHurdle.i3d", isMod = true, collision = true },
     -- 182: the pens' hurdle, the same 4 m long (room for a cow).
     penHurdle = { filename = "i3d/showPenHurdle.i3d", isMod = true, collision = true },
     cone = { filename = "$data/maps/mapUS/textures/props/trafficCone.i3d", childName = "visual_lod" },
-    stand = { filename = "i3d/auctionGazebo.i3d", isMod = true, collision = true },
+    stand = { filename = "i3d/showStand.i3d", isMod = true, collision = true },
     showGateSign = { filename = "i3d/showGateSign.i3d", isMod = true, collision = true },
+    -- 182: the drop-off zone's board by the trailer lines, the site sign's
+    -- with its own face (genAuctionSiteSignI3d.py).
+    showDropOffSign = { filename = "i3d/showDropOffSign.i3d", isMod = true, collision = true },
     -- 169: the ploughing plots' pegs (TCShowScene.layOutPlots). Ours (182,
     -- genShowPropsI3d.py), the user's to swap: an oak stake with a white
-    -- flag at each corner (no collision: a tractor on the headland mustn't
-    -- catch it), and the start peg, an oak post with a white number board
-    -- (its plot's number shown, setUp).
+    -- flag at each corner, and the start peg, an oak post with a white
+    -- number board (its plot's number shown, setUp). Neither has collision:
+    -- a tractor on the headland mustn't catch one (187: nor an AI driving
+    -- the plot get stuck on one).
     plotPeg = { filename = "i3d/showPlotPeg.i3d", isMod = true },
-    plotStartPeg = { filename = "i3d/showPlotStartPeg.i3d", isMod = true, collision = true },
+    plotStartPeg = { filename = "i3d/showPlotStartPeg.i3d", isMod = true },
     -- 171: a stall's table at its gazebo's front (TCShowScene's stalls).
     -- The base game's wooden table (mapEU), the user's to swap.
     standTable = { filename = "$data/maps/mapEU/textures/props/woodenTable.i3d", collision = true },
@@ -83,10 +89,19 @@ TCAuctionProps.MODELS = {
     -- the ground's slope (followGround) rather than sitting at its lowest
     -- corner. No collision.
     penStraw = { filename = "i3d/showPenStraw.i3d", isMod = true, followGround = true },
+    -- 182: a tile of the trailer lines' gravel (TCShowScene.layOutGravel),
+    -- ours (genShowPropsI3d.py), the straw's way in a terrain gravel, the
+    -- user's to swap: a child a set of faded sides, scaled to fit, following
+    -- the ground. No collision.
+    linesGravel = { filename = "i3d/showGravel.i3d", isMod = true, followGround = true },
 }
 -- The rosette's colours (genShowPropsI3d.py): colours (0) > one per entry,
 -- in this order.
 TCAuctionProps.ROSETTE_FACES = { "first", "second", "third", "commended", "champion" }
+-- 182: the stands' fascia faces (genShowPropsI3d.py's showStand): sign (3)
+-- > faces (1) > one per entry, in this order, by the stall's role
+-- (TCShowScene.STALL_ROLES).
+TCAuctionProps.STAND_SIGN_FACES = { "association", "careers" }
 -- The bale's straw (vanilla's straw bale texture, as Bale's STRAW fill type).
 TCAuctionProps.BALE_STRAW = "$data/objects/bales/squarebales/squarebale120/fillTypes/straw_diffuse.dds"
 
@@ -252,6 +267,8 @@ local function setUp(node, prop, data)
         end
     elseif kind == "sign" then
         TCAuctionProps.setSignFace(node, prop)
+    elseif kind == "stand" then
+        TCAuctionProps.setStandSign(node, prop)
     elseif kind == "plotStartPeg" then
         -- visuals (0) > numbers (2) > one per plot number: its plot's shown.
         local visuals = getChildAt(node, 0)
@@ -276,7 +293,7 @@ local function setUp(node, prop, data)
                 I3DUtil.setShaderParameterRec(node, "dirt", 0, nil, nil, nil)
             end
         end
-    elseif kind == "penStraw" then
+    elseif kind == "penStraw" or kind == "linesGravel" then
         -- One child a set of faded sides (TCShowScene.STRAW_FADE's sum).
         for i = 0, getNumOfChildren(node) - 1 do
             setVisibility(getChildAt(node, i), i == (prop.fade or 0))
@@ -291,6 +308,26 @@ local function setUp(node, prop, data)
             end
         end
     end
+end
+
+-- 182: a stand's fascia: shown with its stall's face, or hidden on a stand
+-- that isn't a stall (or a model swapped for one without the sign).
+function TCAuctionProps.setStandSign(node, prop)
+    local sign = getNumOfChildren(node) > 3 and getChildAt(node, 3) or nil
+    if sign == nil or getName(sign) ~= "sign" then
+        return
+    end
+    local faces = getNumOfChildren(sign) > 1 and getChildAt(sign, 1) or nil
+    local shown = false
+    if faces ~= nil then
+        for i, role in ipairs(TCAuctionProps.STAND_SIGN_FACES) do
+            if i - 1 < getNumOfChildren(faces) then
+                setVisibility(getChildAt(faces, i - 1), role == prop.stall)
+                shown = shown or role == prop.stall
+            end
+        end
+    end
+    setVisibility(sign, shown)
 end
 
 -- The site sign's face, and for a row's sign its lots' numbers.

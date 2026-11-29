@@ -23,6 +23,9 @@
 --     left of both sides. A block that fits nowhere is left out;
 --   - bunting along the outer edge either side of the gate, and a strand
 --     down each side of the lane's mouth; straw bales flanking the gate.
+--     The bunting goes round the part of the site the day uses, a margin
+--     past it (down its sides, across its far end), a gap for vehicles in
+--     the middle of each (addBunting).
 -- A prop is { kind, x, z, yaw, width, length } (its footprint centred on
 -- x, z: width across its own x, length along its facing, yaw as
 -- MathUtil.getYRotationFromDirection's, atan2(dirX, dirZ)), plus model
@@ -56,6 +59,17 @@ TCAuctionScene.GATE_ROOM = { 4.0, 2.7 }
 -- The straw bales by the gate, stacked this many high.
 TCAuctionScene.BALE_STACK = 3
 TCAuctionScene.BUNTING_SPAN = 8      -- one bunting model's length, pole to pole
+-- The bunting round the sides and far end: in from the rectangle's edge,
+-- clear of its corners (so a side's strands miss the road edge's and the
+-- far end's), and the least gap in the middle of each run, for vehicles.
+TCAuctionScene.BUNTING_INSET = 0.3
+TCAuctionScene.BUNTING_CORNER = 0.6
+TCAuctionScene.BUNTING_GAP = 10
+-- How far the bunting stands out from everything the day lays out
+-- (addBunting), where the rectangle has room.
+TCAuctionScene.BUNTING_MARGIN = 6
+-- The crowd's walks stop this far inside the bunting (getWalks).
+TCAuctionScene.BUNTING_WALK_CLEARANCE = 2
 TCAuctionScene.BAY_WIDTH = 2.8       -- a parking bay, across
 TCAuctionScene.BAY_DEPTH = 5.4       -- a parking bay, deep
 TCAuctionScene.CAR_AISLE = 6         -- between the car park's two rows
@@ -242,6 +256,174 @@ function TCAuctionScene.packBlocks(sides, blocks)
     return placed
 end
 
+-- The centres along a run of bunting from `from` to `to` (pure): strands
+-- packed in from each end, a gap of at least BUNTING_GAP left in the middle
+-- for vehicles to get in (the spans that don't fit widening it).
+function TCAuctionScene.getBuntingRun(from, to)
+    local span = TCAuctionScene.BUNTING_SPAN
+    local count = math.floor(((to - from) - TCAuctionScene.BUNTING_GAP) * 0.5 / span)
+    local centres = {}
+    for i = 1, count do
+        table.insert(centres, from + (i - 0.5) * span)
+    end
+    for i = count, 1, -1 do
+        table.insert(centres, to - (i - 0.5) * span)
+    end
+    return centres
+end
+
+-- The part of the site the day uses (pure), in depth d from the road edge
+-- and across v: { dTo, vFrom, vTo }, round everything laid out (result's
+-- props but the bunting and the ploughing plots' pegs, its spots), the
+-- lots with the far cross aisle past them, and 188's breeders' trailers. nil for a day with nothing past the
+-- entrance space (163's open day: its crowd walks the whole rectangle).
+function TCAuctionScene.getUsedBox(scene, frame, result)
+    local hasRows = #(scene.rows or {}) > 0
+    local isShow = TCShowScene ~= nil and TCShowScene.isShowDressing(scene) and TCShowScene.getAreas(scene) ~= nil
+    if not hasRows and not isShow then
+        return nil
+    end
+    local cosA, sinA = math.cos(scene.angle), math.sin(scene.angle)
+    local box = { dTo = 0, vFrom = math.huge, vTo = -math.huge }
+    local function addPoint(x, z)
+        local dx, dz = x - scene.cx, z - scene.cz
+        local u, v = dx * cosA + dz * sinA, -dx * sinA + dz * cosA
+        box.dTo = math.max(box.dTo, (u - frame.outerU) * frame.inSign)
+        box.vFrom, box.vTo = math.min(box.vFrom, v), math.max(box.vTo, v)
+    end
+    local function addFootprint(x, z, yaw, width, length)
+        local fx, fz = math.sin(yaw), math.cos(yaw)
+        for _, corner in ipairs({ { -1, -1 }, { 1, -1 }, { 1, 1 }, { -1, 1 } }) do
+            local a, b = corner[1] * width * 0.5, corner[2] * length * 0.5
+            addPoint(x + fz * a + fx * b, z - fx * a + fz * b)
+        end
+    end
+    for _, prop in ipairs(result.props) do
+        if prop.kind ~= "bunting" and prop.plot == nil then
+            addFootprint(prop.x, prop.z, prop.yaw or 0, prop.width or 1, prop.length or 1)
+        end
+    end
+    for _, spot in ipairs(result.spots) do
+        addPoint(spot.x, spot.z)
+    end
+    for _, row in ipairs(scene.rows or {}) do
+        -- The lots and the cross aisle past them (getWalks').
+        local farU = scene.nearEdge - scene.nearSign * ((row.used or 0) + (scene.endAisle or 0))
+        for _, u in ipairs({ scene.nearEdge, farU }) do
+            for _, v in ipairs({ row.vFrom, row.vTo }) do
+                addPoint(toWorld(scene, u, v))
+            end
+        end
+    end
+    if isShow then
+        local B = TCShowScene.BREEDERS
+        for _, pen in ipairs(TCShowScene.getBreederPens(scene)) do
+            if pen.trailer ~= nil then
+                addFootprint(pen.trailer.x, pen.trailer.z, pen.trailer.yaw, B.trailerWidth, B.trailerLength)
+            end
+        end
+    end
+    if box.vFrom > box.vTo then
+        return nil
+    end
+    return box
+end
+
+-- The bunting (pure), round the part of the site the day uses (getUsedBox,
+-- BUNTING_MARGIN past it, kept inside the rectangle; the whole rectangle
+-- with nothing to go round): along the road edge out from either side of
+-- the drive lane (the gate its gap), down both sides and across the far
+-- end, each of those three runs with a gap in its middle (getBuntingRun)
+-- and its strands marked `perimeter`. add: layOut's add(kind, d, v, yaw,
+-- extra). Returns its lines { vFrom, vTo (the sides'), dTo (the far end's,
+-- nil for a scene without one) }.
+function TCAuctionScene.addBunting(scene, frame, result, halfV, lane, add)
+    local inset, clear = TCAuctionScene.BUNTING_INSET, TCAuctionScene.BUNTING_CORNER
+    local span, margin = TCAuctionScene.BUNTING_SPAN, TCAuctionScene.BUNTING_MARGIN
+    local vFrom, vTo = -halfV + inset, halfV - inset
+    local endD = nil
+    if scene.farEdge ~= nil then
+        -- The rectangle's far end, in depth from the road edge.
+        local farU = scene.farEdge - scene.nearSign * (scene.endAisle or 0)
+        endD = (farU - frame.outerU) * frame.inSign - inset
+    end
+    local box = TCAuctionScene.getUsedBox(scene, frame, result)
+    if box ~= nil then
+        vFrom = math.max(vFrom, math.min(lane.vFrom - clear, box.vFrom - margin))
+        vTo = math.min(vTo, math.max(lane.vTo + clear, box.vTo + margin))
+        if endD ~= nil then
+            endD = math.min(endD, box.dTo + margin)
+        end
+    end
+
+    -- The road edge, out from the lane to the sides.
+    local outwardYaw = yawOf(scene, -frame.inSign, 0)
+    local roadSides = { { laneV = lane.vFrom, endV = vFrom, sign = -1 }, { laneV = lane.vTo, endV = vTo, sign = 1 } }
+    for _, side in ipairs(roadSides) do
+        local count = math.floor((math.abs(side.endV - side.laneV) - clear) / span)
+        for i = 1, count do
+            add("bunting", inset, side.laneV + side.sign * (0.5 + (i - 0.5) * span), outwardYaw)
+        end
+    end
+
+    local lines = { vFrom = vFrom, vTo = vTo, dTo = endD }
+    if endD == nil or endD < 2 * clear + span then
+        return lines
+    end
+    for _, side in ipairs({ { v = vFrom, sign = -1 }, { v = vTo, sign = 1 } }) do
+        local yaw = yawOf(scene, 0, side.sign)
+        for _, d in ipairs(TCAuctionScene.getBuntingRun(clear, endD - clear)) do
+            add("bunting", d, side.v, yaw, { perimeter = true })
+        end
+    end
+    local farYaw = yawOf(scene, frame.inSign, 0)
+    for _, v in ipairs(TCAuctionScene.getBuntingRun(vFrom + clear, vTo - clear)) do
+        add("bunting", endD, v, farYaw, { perimeter = true })
+    end
+    return lines
+end
+
+-- A walk cut to the part of the site inside the bunting (pure): the
+-- stretch of x1, z1 -> x2, z2 with d in 0..lines.dTo and v in
+-- lines.vFrom..lines.vTo (the frame's), as { x1, z1, x2, z2 }, or nil
+-- with none of it inside.
+function TCAuctionScene.clipWalk(scene, frame, lines, walk)
+    local cosA, sinA = math.cos(scene.angle), math.sin(scene.angle)
+    local function toDV(x, z)
+        local dx, dz = x - scene.cx, z - scene.cz
+        return (dx * cosA + dz * sinA - frame.outerU) * frame.inSign, -dx * sinA + dz * cosA
+    end
+    local d1, v1 = toDV(walk.x1, walk.z1)
+    local d2, v2 = toDV(walk.x2, walk.z2)
+    local dd, dv = d2 - d1, v2 - v1
+    local tFrom, tTo = 0, 1
+    -- Each edge in turn (Liang-Barsky): p * t <= q.
+    local edges = { { -dd, d1 }, { -dv, v1 - lines.vFrom }, { dv, lines.vTo - v1 } }
+    if lines.dTo ~= nil then
+        table.insert(edges, { dd, lines.dTo - d1 })
+    end
+    for _, edge in ipairs(edges) do
+        local p, q = edge[1], edge[2]
+        if math.abs(p) < 1e-9 then
+            if q < 0 then
+                return nil
+            end
+        else
+            local t = q / p
+            if p < 0 then
+                tFrom = math.max(tFrom, t)
+            else
+                tTo = math.min(tTo, t)
+            end
+        end
+    end
+    if tFrom >= tTo then
+        return nil
+    end
+    local dx, dz = walk.x2 - walk.x1, walk.z2 - walk.z1
+    return { x1 = walk.x1 + dx * tFrom, z1 = walk.z1 + dz * tFrom, x2 = walk.x1 + dx * tTo, z2 = walk.z1 + dz * tTo }
+end
+
 -- Lays the scene out. scene: TCAuctionLayout.getScene's. Returns {
 --   props = { prop, ... },
 --   spots = { { x, z, yaw, category, group } },
@@ -355,15 +537,10 @@ function TCAuctionScene.layOut(scene)
         end
     end
 
-    -- Bunting: along the outer edge either side of the lane, and a strand
-    -- down each side of the lane's mouth.
+    -- A strand down each side of the lane's mouth (the rest of the bunting
+    -- goes up once everything's laid out: addBunting).
     local span = TCAuctionScene.BUNTING_SPAN
     for _, side in ipairs(sides) do
-        local count = math.floor((side.width - 0.5) / span)
-        for i = 1, count do
-            local a = 0.5 + (i - 0.5) * span
-            add("bunting", 0.3, sideV(side, a), outwardYaw)
-        end
         if usable >= span + 5 then
             add("bunting", 4 + span * 0.5, sideV(side, 0.3), yawOf(scene, 0, side.sign))
         end
@@ -532,14 +709,16 @@ function TCAuctionScene.layOut(scene)
             end
         end
     end
+    result.bunting = TCAuctionScene.addBunting(scene, frame, result, halfV, result.lane, add)
     return result
 end
 
 -- The crowd's walks (pure): the row aisles (135's walkways), each cut back
 -- at its far end so it stops at the lots' far edge, and the two cross
 -- aisles, near (in the entrance space) and far, as walkways of their own.
--- So people move between the rows, and no lane crosses another. Returns
--- walkways { x1, z1, x2, z2, halfWidth }.
+-- So people move between the rows, and no lane crosses another. All cut
+-- to the bunting (clipWalk), so nobody walks outside it. Returns walkways
+-- { x1, z1, x2, z2, halfWidth }.
 function TCAuctionScene.getWalks(scene, walkways)
     local walks = {}
     if scene == nil or scene.reserve == nil then
@@ -548,14 +727,29 @@ function TCAuctionScene.getWalks(scene, walkways)
         end
         return walks
     end
+    local frame = frameOf(scene)
+    -- The lots' far edge: the deepest row's (the bunting's drawn in round a
+    -- small sale), else the rectangle's lots' limit.
+    local farEdge = scene.farEdge
+    for _, row in ipairs(scene.rows or {}) do
+        local rowEdge = scene.nearEdge - scene.nearSign * (row.used or 0)
+        if farEdge == scene.farEdge or (rowEdge - farEdge) * scene.nearSign < 0 then
+            farEdge = rowEdge
+        end
+    end
+    local toFarEdge = { vFrom = -math.huge, vTo = math.huge, dTo = (farEdge - frame.outerU) * frame.inSign }
     local trim = (scene.endAisle or 0) * 0.5
     for _, walkway in ipairs(walkways or {}) do
         local dx, dz = walkway.x2 - walkway.x1, walkway.z2 - walkway.z1
         local length = math.sqrt(dx * dx + dz * dz)
         if length > trim + 1 then
             local keep = (length - trim) / length
-            table.insert(walks, { x1 = walkway.x1, z1 = walkway.z1, x2 = walkway.x1 + dx * keep,
-                z2 = walkway.z1 + dz * keep, halfWidth = walkway.halfWidth })
+            local walk = TCAuctionScene.clipWalk(scene, frame, toFarEdge, { x1 = walkway.x1, z1 = walkway.z1,
+                x2 = walkway.x1 + dx * keep, z2 = walkway.z1 + dz * keep })
+            if walk ~= nil then
+                walk.halfWidth = walkway.halfWidth
+                table.insert(walks, walk)
+            end
         end
     end
     local reserve = scene.reserve
@@ -567,9 +761,26 @@ function TCAuctionScene.getWalks(scene, walkways)
     local aisleHalf = (scene.aisleWidth or 10) * 0.5
     cross(scene.nearEdge + scene.nearSign * aisleHalf, aisleHalf)
     if (scene.endAisle or 0) > 0 then
-        cross(scene.farEdge - scene.nearSign * scene.endAisle * 0.5, scene.endAisle * 0.5)
+        cross(farEdge - scene.nearSign * scene.endAisle * 0.5, scene.endAisle * 0.5)
     end
-    return walks
+    -- Kept inside the bunting (addBunting's lines): a walk, or the part of
+    -- it, past it is left out.
+    local bunting = TCAuctionScene.layOut(scene).bunting
+    if bunting == nil then
+        return walks
+    end
+    local clearance = TCAuctionScene.BUNTING_WALK_CLEARANCE
+    local lines = { vFrom = bunting.vFrom + clearance, vTo = bunting.vTo - clearance,
+        dTo = bunting.dTo ~= nil and bunting.dTo - clearance or nil }
+    local inside = {}
+    for _, walk in ipairs(walks) do
+        local clipped = TCAuctionScene.clipWalk(scene, frame, lines, walk)
+        if clipped ~= nil then
+            clipped.halfWidth, clipped.isCross = walk.halfWidth, walk.isCross
+            table.insert(inside, clipped)
+        end
+    end
+    return inside
 end
 
 -- The spots in the order the crowd fills them (pure): the gate's first

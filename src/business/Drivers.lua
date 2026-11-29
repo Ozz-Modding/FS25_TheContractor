@@ -149,7 +149,9 @@ function TheContractorDrivers.onAISystemStartJob(aiSystem, superFunc, job, start
     local drivers = TheContractorDrivers.getInstance()
     local vehicle = TheContractorDrivers.getAIJobVehicle(job)
 
-    if drivers ~= nil and vehicle ~= nil and not g_currentMission.TheContractor.Dispatch:isOurAIJob(job) then
+    -- 187: the show's plots driven by AI are ours too, on lent kit.
+    if drivers ~= nil and vehicle ~= nil and not g_currentMission.TheContractor.Dispatch:isOurAIJob(job) and
+            not TCPloughAI.isPlotJob(job) then
         local refusal = drivers:getServerStartRefusal(vehicle)
         if refusal ~= nil then
             TCLog.info("TheContractor: refused %s start on '%s' (%s)",

@@ -104,6 +104,45 @@ test("182: the rosette has a model in the mod and a face for every colour", func
     assertTrue(faces[TCShowScene.ROSETTE_CHAMPION])
 end)
 
+test("182: the stand and the drop-off board have their models in the mod, and every stall a stand sign face", function()
+    setupShow()
+    for _, kind in ipairs({ "stand", "showDropOffSign" }) do
+        local model = TCAuctionProps.MODELS[kind]
+        assertTrue(model ~= nil and model.isMod and exists(model.filename), kind)
+    end
+    local faces = {}
+    for _, face in ipairs(TCAuctionProps.STAND_SIGN_FACES) do
+        faces[face] = true
+    end
+    for _, role in ipairs(TCShowScene.STALL_ROLES) do
+        assertTrue(faces[role], "no sign face for " .. role)
+    end
+end)
+
+test("182: a stall's stand shows its sign and its own face; any other stand hides the sign", function()
+    setupShow()
+    local function node(name, children)
+        return { name = name, children = children or {}, visible = true }
+    end
+    local function stand()
+        local faces = node("faces", { node("face0"), node("face1") })
+        local sign = node("sign", { node("board"), faces })
+        return node("showStand", { node("poles"), node("canvas"), node("table"), sign, node("col") }), sign, faces
+    end
+    getNumOfChildren = function(n) return #n.children end
+    getChildAt = function(n, i) return n.children[i + 1] end
+    getName = function(n) return n.name end
+    setVisibility = function(n, visible) n.visible = visible end
+    local root, sign, faces = stand()
+    TCAuctionProps.setStandSign(root, { kind = "stand", stall = "careers" })
+    assertTrue(sign.visible)
+    assertEquals(faces.children[1].visible, false)
+    assertEquals(faces.children[2].visible, true)
+    root, sign = stand()
+    TCAuctionProps.setStandSign(root, { kind = "stand" })
+    assertEquals(sign.visible, false)
+end)
+
 test("182: the pens' props come from the show's livestock, only on the show's site", function()
     setupShow()
     local livestock = { pens = {}, penVersion = 3 }

@@ -350,10 +350,11 @@ function TheContractorShowSite:clear()
     return text
 end
 
--- 182, server: the ground under the laid-out showground's pens bare and
--- trodden (TCShowScene.getPenGround), so no grass comes up through their
--- straw. Only on a dressed site, whose snapshot puts it back with the rest.
--- Returns how many rows were painted.
+-- 182, server: the ground under the laid-out showground's pens and trailer
+-- lines bare and trodden (TCShowScene.getPenGround), so no grass comes up
+-- through the pens' straw or the lines' gravel. Only on a dressed site,
+-- whose snapshot puts it back with the rest. Returns how many areas were
+-- painted.
 function TheContractorShowSite:paintPenGround(scene)
     local site = self.site
     if site == nil or not site.dressed then
