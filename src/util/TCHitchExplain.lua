@@ -192,7 +192,8 @@ local function describeInput(input, jointSide)
     if input.backwards then
         table.insert(parts, "REJECTED: would face backwards")
     elseif input.score ~= nil then
-        table.insert(parts, string.format("USABLE, score %d", input.score))
+        table.insert(parts, string.format("USABLE%s, score %d",
+            input.transport and " (transport joint only: no AI lowering)" or "", input.score))
     end
     return table.concat(parts, "; ")
 end

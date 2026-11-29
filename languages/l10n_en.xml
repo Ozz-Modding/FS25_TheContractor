@@ -109,8 +109,9 @@
 		<text name="tc_equipment_need_seedTank" text="Seed tank (the seeder has no hopper of its own)"/>
 		<text name="tc_equipment_need_seedTankHitch" text="Seed tank that fits the tractor"/>
 		<text name="tc_equipment_need_tool" text="The tool the tank spreads through (a dribble bar or injector)"/>
-		<text name="tc_equipment_need_haulTractor" text="Tractor for hauling"/>
-		<text name="tc_equipment_need_trailer" text="Trailer that takes %s"/>
+		<text name="tc_equipment_need_carrier" text="What the implement mounts on (e.g. the power harrow a seeder goes on)"/>
+		<text name="tc_equipment_need_haulTractor" text="Tractor for hauling (not with a truck that carries the crop)"/>
+		<text name="tc_equipment_need_trailer" text="Trailer or truck that takes %s"/>
 		<text name="tc_equipment_need_trailerHitch" text="Trailer that hitches to the haulage tractor"/>
 		<text name="tc_equipment_need_haulageSuffix" text="%s (if a worker hauls)"/>
 		<text name="tc_equipment_need_implement_cultivate" text="Cultivator"/>
@@ -583,7 +584,9 @@
 		<text name="tc_allocation_role_header" text="Header"/>
 		<text name="tc_allocation_role_haulTractor" text="Haul tractor"/>
 		<text name="tc_allocation_role_trailer" text="Trailer"/>
+		<text name="tc_allocation_role_haulTruck" text="Haul truck"/>
 		<text name="tc_allocation_role_seedTank" text="Seed tank"/>
+		<text name="tc_allocation_role_carrier" text="Carries implement"/>
 		<text name="tc_allocation_size_small" text="Small"/>
 		<text name="tc_allocation_size_medium" text="Medium"/>
 		<text name="tc_allocation_size_large" text="Large"/>
@@ -1374,13 +1377,14 @@
 		<text name="tc_equipment_missing_cutterMismatch" text="a header for %s that fits the harvester"/>
 		<text name="tc_equipment_missing_extraCutter" text="just one header (deselect the others)"/>
 		<text name="tc_equipment_missing_haulTractor" text="a tractor for hauling"/>
-		<text name="tc_equipment_missing_trailer" text="a trailer that takes %s"/>
+		<text name="tc_equipment_missing_trailer" text="a trailer or truck that takes %s"/>
 		<text name="tc_equipment_missing_trailerHitch" text="a trailer that hitches to the haulage tractor"/>
 		<text name="tc_haulage_deliveryComplete" text="Delivery done for %s - any more crop you deliver sells as normal."/>
 		<text name="tc_haulage_unloadLocked" text="This crop belongs to the customer - it's collected from the combine, so it can't be unloaded."/>
 		<text name="tc_equipment_anyCrop" text="this crop"/>
 		<text name="tc_equipment_missing_harvester" text="a harvester"/>
 		<text name="tc_equipment_missing_tractor" text="a tractor"/>
+		<text name="tc_equipment_missing_carrier" text="what the implement mounts on (pick the power harrow its seeder goes on too)"/>
 		<text name="tc_equipment_missing_implement_cultivate" text="a cultivator"/>
 		<text name="tc_equipment_missing_implement_sow" text="a seeder that can sow %s"/>
 		<text name="tc_equipment_missing_implement_plant" text="a planter that can plant %s"/>
@@ -2170,7 +2174,7 @@
 		<text name="tc_help_planning_5_title" text="Due dates"/>
 		<text name="tc_help_planning_5" text="A job not finished by the end of its due day fails. See Quality, pay and failed jobs. Changing the days per month keeps every job's date: a job due in October is still due in October."/>
 		<text name="tc_help_allocating_title" text="Allocating a crew"/>
-		<text name="tc_help_allocating_1" text="To get a job done, highlight it on the Jobs tab and choose Allocate. Pick a worker (or Do It Myself) and the machines to take: a tractor and implement, a harvester and header, and for harvest and haul a haulage tractor and trailer. A slurry tank goes with the dribble bar or injector it spreads through: pick the tank and the one hitched to it comes too."/>
+		<text name="tc_help_allocating_1" text="To get a job done, highlight it on the Jobs tab and choose Allocate. Pick a worker (or Do It Myself) and the machines to take: a tractor and implement, a harvester and header, and for harvest and haul a haulage tractor and trailer, or instead a truck with its own bed that takes the crop. A slurry tank goes with the dribble bar or injector it spreads through: pick the tank and the one hitched to it comes too. Likewise a seeder that mounts on a power harrow goes with its harrow: pick either and the other comes too."/>
 		<text name="tc_help_allocating_2_title" text="Warnings"/>
 		<text name="tc_help_allocating_2" text="The dialog warns you about anything wrong: a worker short of the skill the job needs (expect lower quality and extra wear), no certificate, missing supplies, a machine that needs emptying, a service or a repair first. Machines that are busy, in use or still on their way back can't be picked."/>
 		<text name="tc_help_allocating_3_title" text="Off they go"/>
@@ -2182,7 +2186,7 @@
 		<text name="tc_help_doItYourself_title" text="Doing it yourself"/>
 		<text name="tc_help_doItYourself_1" text="Choose Do It Myself when allocating to drive a job yourself, with your own choice of machines. Some jobs are for you alone, and you're treated as fully skilled and certified."/>
 		<text name="tc_help_doItYourself_2_title" text="The field"/>
-		<text name="tc_help_doItYourself_2" text="As with a base game contract, your machines only work the job's field while the job's on. Once it's finished, the field stays open to you for ten minutes so you can tidy up the last bits."/>
+		<text name="tc_help_doItYourself_2" text="As with a base game contract, your machines only work the job's field while the job's on. Once it's finished, the field stays open to you for ten minutes so you can tidy up the last bits; after that, whatever's left undone is finished off for you, the way the base game finishes its contracts. A crew's field is finished off the moment their job's done."/>
 		<text name="tc_help_doItYourself_3_title" text="Your company's drivers"/>
 		<text name="tc_help_doItYourself_3" text="With a company, a vehicle driven by an AI helper, AutoDrive, Courseplay or Follow Me needs one of your staff behind the wheel. Starting one asks you to pick an idle worker. They're already on a salary, so there's no hourly helper wage, and driving gives them experience."/>
 		<text name="tc_help_doItYourself_4_title" text="Machines on a job"/>

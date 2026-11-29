@@ -55,9 +55,13 @@ local function setup()
 
     world.clearedUp = {}
     world.clearedAtCompletion = {}
+    world.finished = {}
     TCFieldPreparation = {
         clearUpAfterJob = function(job)
             table.insert(world.clearedUp, job.id)
+        end,
+        finishField = function(job)
+            table.insert(world.finished, job.id)
         end,
         clearUpAtCompletion = function(job)
             table.insert(world.clearedAtCompletion, job.id)
@@ -237,6 +241,45 @@ test("a hired worker's job is cleared up straight away, with no grace period", f
     assertEquals(job.graceRemainingMs, nil)
     assertEquals(#world.clearedUp, 1)
     assertEquals(#world.clearedAtCompletion, 0, "the full clear-up covers it")
+end)
+
+test("a player-driven job's field is finished off and stays protected until its grace period ends", function()
+    local world, tc = setup()
+    fakeCompletion(world, tc)
+    local job = addJob(tc, { jobType = "cultivate" })
+    job.completionPercentage = 100
+
+    tc.Jobs:completeJob(job)
+    assertEquals(#world.finished, 0, "not while the player can still finish it")
+    assertTrue(tc.Jobs:isFieldProtected(7), "no new work offered on it yet")
+    assertTrue(not tc.Jobs:isFieldProtected(8), "only its own field")
+
+    tc.Jobs:updateGracePeriods(TheContractorJobs.GRACE_PERIOD_MS)
+    assertEquals(#world.finished, 1, "finished off at the end")
+    assertEquals(world.finished[1], job.id)
+    assertTrue(not tc.Jobs:isFieldProtected(7), "and free again")
+end)
+
+test("a hired worker's job's field is finished off as it completes", function()
+    local world, tc = setup()
+    fakeCompletion(world, tc)
+    local job = addJob(tc, { jobType = "cultivate", workerId = 3, state = TheContractorJob.STATE.IN_PROGRESS })
+    job.completionPercentage = 100
+
+    tc.Jobs:completeJob(job)
+    assertEquals(#world.finished, 1)
+    assertTrue(not tc.Jobs:isFieldProtected(7))
+end)
+
+test("a job short of its threshold isn't finished off", function()
+    local world, tc = setup()
+    fakeCompletion(world, tc)
+    local job = addJob(tc, { jobType = "cultivate", workerId = 3, state = TheContractorJob.STATE.IN_PROGRESS })
+    job.completionPercentage = 50
+
+    tc.Jobs:completeJob(job)
+    assertEquals(job.state, TheContractorJob.STATE.IN_PROGRESS, "not done")
+    assertEquals(#world.finished, 0)
 end)
 
 test("a client counts down its own copy but never clears up", function()

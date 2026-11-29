@@ -47,12 +47,51 @@ TCJobSiteSetup = {}
 -- rear: most rear implements (a rear mower) don't force their direction,
 -- so a free front hitch would take them backwards. A free joint only
 -- breaks a tie between joints facing the same way.
-local function scoreJoint(attacherJoint, needsDetach)
+--
+-- A working input joint beats everything else: a header with its own
+-- road wheels (Legacy Premium Cutter Pack) has a trailer input too, for
+-- being towed behind its combine, which would otherwise win the rear
+-- hitch over the combine's front cutter joint.
+local function scoreJoint(attacherJoint, needsDetach, isTransport)
     local score = needsDetach and 0 or 1
     if attacherJoint.attacherJointDirection == -1 then
         score = score + 2
     end
+    if isTransport then
+        score = score - 4
+    end
     return score
+end
+
+-- Whether `inputJoint` is only for moving `implement` about, not for
+-- working it: one the AI mayn't use, or one that can't lower an implement
+-- the AI has to lower (a header's tow hitch, allowsLowering="false").
+local function isTransportInput(implement, inputJoint)
+    if inputJoint.allowAI == false then
+        return true
+    end
+    return inputJoint.allowsLowering == false and implement.getAINeedsLowering ~= nil and
+        implement:getAINeedsLowering() == true
+end
+
+-- Whether `implement` has an input joint it can work on (its transport
+-- one aside).
+local function hasWorkingInput(implement)
+    for _, inputJoint in ipairs(implement:getInputAttacherJoints()) do
+        if not isTransportInput(implement, inputJoint) then
+            return true
+        end
+    end
+    return false
+end
+
+-- Whether `implement` is hitched by its transport joint when it has a
+-- working one: a header towed behind its combine, re-hitched to work.
+local function isHitchedForTransport(implement)
+    local spec = implement.spec_attachable
+    local index = spec ~= nil and spec.inputAttacherJointDescIndex or nil
+    local inputJoint = index ~= nil and implement:getInputAttacherJoints()[index] or nil
+    return inputJoint ~= nil and isTransportInput(implement, inputJoint) and hasWorkingInput(implement)
 end
 
 -- A vehicle's forward in world space, allowing for a root that's modelled
@@ -126,8 +165,9 @@ end
 -- status, occupant, inputs }, its status "claimed" (by an earlier
 -- implement in this plan), "blocked", "jobOccupied" (another job machine
 -- is on it) or "checked". A checked joint's inputs are { inputIndex,
--- jointType, forcedDirection, typeMatch, compatible, warning, backwards,
--- facing (wouldFaceBackwards'), score (only for a usable pair) }.
+-- jointType, forcedDirection, typeMatch, transport (isTransportInput),
+-- compatible, warning, backwards, facing (wouldFaceBackwards'), score
+-- (only for a usable pair) }.
 local function findJoint(attacher, implement, claimedJoints, isJobVehicle, farmId, trace)
     trace = trace or {}
     trace.attacher = attacher
@@ -166,7 +206,8 @@ local function findJoint(attacher, implement, claimedJoints, isJobVehicle, farmI
                 for inputIndex, inputJoint in ipairs(implement:getInputAttacherJoints()) do
                     local input = { inputIndex = inputIndex, jointType = inputJoint.jointType,
                         forcedDirection = inputJoint.forcedAttachingDirection,
-                        typeMatch = inputJoint.jointType == attacherJoint.jointType }
+                        typeMatch = inputJoint.jointType == attacherJoint.jointType,
+                        transport = isTransportInput(implement, inputJoint) }
                     table.insert(jointTrace.inputs, input)
                     if input.typeMatch then
                         input.compatible, input.warning = AttacherJoints.getAttacherJointCompatibility(attacher,
@@ -178,7 +219,7 @@ local function findJoint(attacher, implement, claimedJoints, isJobVehicle, farmI
                         end
                     end
                     if input.typeMatch and input.compatible and not input.backwards then
-                        local score = scoreJoint(attacherJoint, occupant ~= nil)
+                        local score = scoreJoint(attacherJoint, occupant ~= nil, input.transport)
                         input.score = score
                         if best == nil or score > best.score then
                             best = {
@@ -257,6 +298,34 @@ function TCJobSiteSetup.hitchImplement(attacher, implement, farmId)
     return true
 end
 
+-- The job's carriers (TCEquipmentClass.canCarry), as a set: the machines
+-- that aren't the job's implement but that one of its implements mounts on
+-- (a power harrow under a seeder).
+local function getCarriers(job, vehicles)
+    local carriers = {}
+    local jobDef = TheContractorJobGeneration ~= nil and TheContractorJobGeneration.JOB_TYPES[job.jobType] or nil
+    if jobDef == nil or jobDef.cropDependent then
+        return carriers
+    end
+    local implements = {}
+    for _, vehicle in ipairs(vehicles) do
+        if TCEquipmentClass.isJobImplement(vehicle, jobDef) then
+            table.insert(implements, vehicle)
+        end
+    end
+    for _, vehicle in ipairs(vehicles) do
+        if not TCEquipmentClass.isJobImplement(vehicle, jobDef) then
+            for _, implement in ipairs(implements) do
+                if TCEquipmentClass.canCarry(vehicle, implement) then
+                    carriers[vehicle] = true
+                    break
+                end
+            end
+        end
+    end
+    return carriers
+end
+
 -- The job's equipment that still exists, and a set of it.
 local function getJobVehicles(job)
     local vehicles = {}
@@ -273,15 +342,16 @@ end
 
 -- The order `implement` tries the attachers in: whatever job machine it's
 -- on now first (a dribble bar left on its tank goes back on it), then any
--- tank that needs a tool (TCEquipmentClass.needsTool), then the rest as
--- they came (the operating vehicle first).
-local function getAttacherOrder(implement, attachers, isJobVehicle)
+-- tank that needs a tool (TCEquipmentClass.needsTool) or carrier (isCarrier:
+-- a power harrow, so its seeder goes on it, not on a free linkage), then
+-- the rest as they came (the operating vehicle first).
+local function getAttacherOrder(implement, attachers, isJobVehicle, isCarrier)
     local current = implement.getAttacherVehicle ~= nil and implement:getAttacherVehicle() or nil
     local first, toolTanks, rest = {}, {}, {}
     for _, attacher in ipairs(attachers) do
         if attacher == current and isJobVehicle[current] then
             table.insert(first, attacher)
-        elseif TCEquipmentClass.needsTool(attacher) then
+        elseif TCEquipmentClass.needsTool(attacher) or isCarrier[attacher] then
             table.insert(toolTanks, attacher)
         else
             table.insert(rest, attacher)
@@ -323,17 +393,19 @@ function TCJobSiteSetup.planHitches(job, trace)
     -- Seed tanks (a seeder's front hopper, 032) are planned last, so the
     -- seeder gets first pick of the (preferred) rear linkage and the tank
     -- takes what's left - the front. A tank that works through a tool on
-    -- its hitch (TCEquipmentClass.needsTool: a slurry tanker) is planned
-    -- first, so it's there for its dribble bar to go on.
+    -- its hitch (TCEquipmentClass.needsTool: a slurry tanker), or a carrier
+    -- (getCarriers: a power harrow under a seeder), is planned first, so
+    -- it's there for its dribble bar or seeder to go on.
+    local isCarrier = getCarriers(job, vehicles)
     local toHitch = {}
     local toolTanks = {}
     local seedTanks = {}
     for _, vehicle in ipairs(vehicles) do
         if vehicle ~= operatingVehicle and vehicle.getInputAttacherJoints ~= nil and
-            not vehicle:getIsAttachedTo(operatingVehicle) then
+            (not vehicle:getIsAttachedTo(operatingVehicle) or isHitchedForTransport(vehicle)) then
             if TCEquipmentClass.isSeedTank(vehicle) then
                 table.insert(seedTanks, vehicle)
-            elseif TCEquipmentClass.needsTool(vehicle) then
+            elseif TCEquipmentClass.needsTool(vehicle) or isCarrier[vehicle] then
                 table.insert(toolTanks, vehicle)
             else
                 table.insert(toHitch, vehicle)
@@ -350,12 +422,13 @@ function TCJobSiteSetup.planHitches(job, trace)
         table.insert(trace.order, vehicle)
     end
 
-    -- Already on the operating vehicle: left where it is, never planned.
+    -- Already on the operating vehicle: left where it is, never planned
+    -- (unless it's only towed there, by its transport joint).
     trace.alreadyAttached = {}
     local attachers = { operatingVehicle }
     for _, vehicle in ipairs(vehicles) do
         if vehicle ~= operatingVehicle and vehicle.getInputAttacherJoints ~= nil and
-            vehicle:getIsAttachedTo(operatingVehicle) then
+            vehicle:getIsAttachedTo(operatingVehicle) and not isHitchedForTransport(vehicle) then
             table.insert(attachers, vehicle)
             table.insert(trace.alreadyAttached, vehicle)
         end
@@ -372,7 +445,7 @@ function TCJobSiteSetup.planHitches(job, trace)
             local plan = nil
             local step = { implement = implement, pass = pass, attempts = {} }
             table.insert(trace.steps, step)
-            for _, attacher in ipairs(getAttacherOrder(implement, attachers, isJobVehicle)) do
+            for _, attacher in ipairs(getAttacherOrder(implement, attachers, isJobVehicle, isCarrier)) do
                 local attempt = {}
                 table.insert(step.attempts, attempt)
                 plan = findJoint(attacher, implement, claimedJoints, isJobVehicle, job.farmId, attempt)
@@ -401,6 +474,26 @@ function TCJobSiteSetup.planHitches(job, trace)
         remaining = unplanned
     end
     return plans, operatingVehicle
+end
+
+-- Server-only. Connects the PTO, hoses (and with Attach Implements
+-- Manually, top link and brakes) of everything hitched to `vehicle`, all
+-- the way down the chain, as a player would by hand. Returns how many
+-- implements it went through.
+function TCJobSiteSetup.connectRig(vehicle)
+    local count = 0
+    if vehicle == nil or vehicle.getAttachedImplements == nil then
+        return count
+    end
+    for _, attached in ipairs(vehicle:getAttachedImplements()) do
+        local implement = attached.object
+        if implement ~= nil then
+            TCManualAttach.connectAll(vehicle, implement)
+            TCAttachImplementsManually.connectAll(vehicle, implement)
+            count = count + 1 + TCJobSiteSetup.connectRig(implement)
+        end
+    end
+    return count
 end
 
 -- Server-only. Returns the operating vehicle on success, or nil plus the
@@ -458,6 +551,12 @@ function TCJobSiteSetup.rigAndPlace(job)
     for _, plan in ipairs(plans) do
         hitch(plan, plan.implement)
     end
+    -- Something already on the rig (a resumed job's implement, still on
+    -- its tractor from the save) was never hitched here, so its PTO and
+    -- hoses can be off: Manual Attach saves its own idea of them, and a
+    -- load can come back without. Both connectAlls only make what's
+    -- missing, so the fresh hitches above are left as they are.
+    TCJobSiteSetup.connectRig(operatingVehicle)
 
     TCLog.info("TheContractor: job %d equipment rigged (%d hitched) and placed on field %d", job.id, #plans,
         job.fieldId)

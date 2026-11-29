@@ -1209,6 +1209,7 @@ function TheContractorJobs:endGracePeriod(job)
     self.graceJobs[job.id] = nil
     if g_currentMission:getIsServer() then
         TCFieldPreparation.clearUpAfterJob(job)
+        TCFieldPreparation.finishField(job)
     end
 end
 
@@ -1349,6 +1350,14 @@ function TheContractorJobs:isFieldProtected(fieldId)
     local publicEvents = tc ~= nil and tc.PublicEvents or nil
     if publicEvents ~= nil and publicEvents:isFieldInUse(fieldId) then
         return true
+    end
+    -- 076: a job just done keeps its field while its player finishes it
+    -- off, and until it's finished off after (TCFieldPreparation.finishField),
+    -- or its strips could be offered again.
+    for _, job in pairs(self.graceJobs) do
+        if job.fieldId == fieldId then
+            return true
+        end
     end
     return self:hasLiveJob(fieldId)
 end
@@ -1650,6 +1659,9 @@ function TheContractorJobs:completeJob(job, isForced, courseFinished)
         TCFieldPreparation.clearUpAtCompletion(job)
     else
         TCFieldPreparation.clearUpAfterJob(job)
+        -- The strips left at the threshold, finished off as vanilla does
+        -- (a grace period's wait for its end).
+        TCFieldPreparation.finishField(job)
     end
     self:setJobSupplyStatus(job, nil, nil)
     g_currentMission.TheContractor.Inbox:removeMessagesForJob(job.farmId, job.id)

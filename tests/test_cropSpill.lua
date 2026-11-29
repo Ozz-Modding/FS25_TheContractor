@@ -90,7 +90,7 @@ local function setup()
             table.insert(world.calls, { name = "prepareField", spill = TheContractorJobGeneration.JOB_TYPES[
                 job.jobType].spill })
         end,
-        clearUpAfterJob = record("clearUp"),
+        clearUpAfterJob = record("clearUp"), finishField = function() end,
     }
     TCFieldAccess = { refresh = function() end }
     TCJobSupplies = { topUp = function() end }

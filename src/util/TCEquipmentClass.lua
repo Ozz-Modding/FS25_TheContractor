@@ -388,6 +388,80 @@ function TCEquipmentClass.needsTool(vehicle)
     return workAreas == nil or #workAreas == 0
 end
 
+-- Carriers: some implements only go on another implement, never on a
+-- tractor: a seeder mounted on a power or disc harrow (mod combinations
+-- like Amazone's Centaya on its KG, Pöttinger's Aerosem on its Fox). The
+-- carrier isn't the job's implement (a harrow on a sow job) but goes with
+-- it. Whether `carrier` is one for `implement`: an implement of its own
+-- (hitches to something, has no engine) that `implement` hitches to.
+-- Nothing's named: any machine that fits counts, whatever mod it's from.
+function TCEquipmentClass.canCarry(carrier, implement)
+    if carrier == implement or carrier.spec_motorized ~= nil or carrier.spec_attacherJoints == nil or
+        carrier.getInputAttacherJoints == nil then
+        return false
+    end
+    return TCEquipmentClass.canHitch(carrier, implement)
+end
+
+-- Whether `implement` hitches to `attacher`; nil when either can't say
+-- (no joints to read), which counts as fitting.
+local function hitchesTo(attacher, implement)
+    if attacher.getAttacherJoints == nil or implement.getInputAttacherJoints == nil then
+        return nil
+    end
+    return TCEquipmentClass.canHitch(attacher, implement)
+end
+
+-- Power units: a machine with an engine and hitches that isn't a tractor
+-- by its store category (isTractor), nor a harvester - a self-propelled
+-- swather whose mower headers hitch on (the AGCO Swather Pack's, in the
+-- shop's mowers). It stands in for a tractor only for an implement that
+-- hitches to it (canPullAny), so a truck or a telehandler is never offered
+-- to pull a plough. It has no size tier, so, as with a self-propelled
+-- combine, driving it needs no tractor experience.
+function TCEquipmentClass.isPowerUnit(vehicle)
+    return vehicle.spec_motorized ~= nil and vehicle.spec_attacherJoints ~= nil and
+        vehicle.getAttacherJoints ~= nil and not TCEquipmentClass.isTractor(vehicle) and
+        not TCEquipmentClass.isHarvester(vehicle)
+end
+
+-- Whether `vehicle` can be the tractor for one of `implements`: a tractor
+-- always can, a power unit only if one of them hitches to it.
+function TCEquipmentClass.canPullAny(vehicle, implements)
+    if TCEquipmentClass.isTractor(vehicle) then
+        return true
+    end
+    if not TCEquipmentClass.isPowerUnit(vehicle) then
+        return false
+    end
+    for _, implement in ipairs(implements) do
+        if implement ~= vehicle and TCEquipmentClass.canHitch(vehicle, implement) then
+            return true
+        end
+    end
+    return false
+end
+
+-- Whether `implement` can be rigged from `vehicles` with one of `tractors`:
+-- on a tractor, or on a carrier (canCarry) that goes on one.
+local function fitsRig(implement, vehicles, tractors)
+    for _, tractor in ipairs(tractors) do
+        if hitchesTo(tractor, implement) ~= false then
+            return true
+        end
+    end
+    for _, carrier in ipairs(vehicles) do
+        if not TCEquipmentClass.isTractor(carrier) and TCEquipmentClass.canCarry(carrier, implement) then
+            for _, tractor in ipairs(tractors) do
+                if hitchesTo(tractor, carrier) ~= false then
+                    return true
+                end
+            end
+        end
+    end
+    return false
+end
+
 -- What part a vehicle can play in a job, or nil if none:
 -- "harvester" | "header" | "implement" | "seedTank" | "tractor". jobDef is
 -- a TheContractorJobGeneration.JOB_TYPES entry.
@@ -422,12 +496,16 @@ end
 --   "implement" non-harvest: no plow/cultivator/seeder/... (isJobImplement)
 --   "tractor"   something needs pulling and there's no tractor - a job
 --               needs one unless its harvester/implement is self-propelled
+--               (a power unit it hitches to counts: isPowerUnit)
 --   "seedTank"  sow: the seeders have no hopper of their own (needsSeedTank)
 --               and there's no seed tank to feed them
 --   "seedTankHitch" sow: seed tanks there, but none hitches to any of the
 --               tractors (a front hopper needs front linkage)
 --   "tool"      every implement there works only through a tool hitched
 --               to it (needsTool: a slurry tanker with no dribble bar)
+--   "carrier"   no implement there hitches to any of the tractors, nor to
+--               anything there that does (canCarry: a seeder that only
+--               mounts on a power harrow, with no harrow)
 -- See getMissingEquipmentText for the player-facing wording. A job type
 -- that needs nothing (067's noEquipment) is never missing anything.
 function TCEquipmentClass.getMissingEquipment(vehicles, jobDef, fruitTypeIndex, standingCrop)
@@ -443,6 +521,7 @@ function TCEquipmentClass.getMissingEquipment(vehicles, jobDef, fruitTypeIndex, 
     local seedTanks, tractors = {}, {}
     local hasPairing = false
     local harvesters, cutters = {}, {}
+    local implements = {}
 
     for _, vehicle in ipairs(vehicles) do
         if jobDef.cropDependent then
@@ -465,6 +544,7 @@ function TCEquipmentClass.getMissingEquipment(vehicles, jobDef, fruitTypeIndex, 
             end
         elseif TCEquipmentClass.isJobImplement(vehicle, jobDef, fruitTypeIndex, standingCrop) then
             hasImplement = true
+            table.insert(implements, vehicle)
             if not TCEquipmentClass.needsTool(vehicle) then
                 hasWorkingImplement = true
             end
@@ -483,6 +563,15 @@ function TCEquipmentClass.getMissingEquipment(vehicles, jobDef, fruitTypeIndex, 
         end
 
         if TCEquipmentClass.isTractor(vehicle) then
+            hasTractor = true
+            table.insert(tractors, vehicle)
+        end
+    end
+
+    -- A power unit is the tractor when what needs pulling hitches to it.
+    local pulled = jobDef.cropDependent and harvesters or implements
+    for _, vehicle in ipairs(vehicles) do
+        if TCEquipmentClass.isPowerUnit(vehicle) and TCEquipmentClass.canPullAny(vehicle, pulled) then
             hasTractor = true
             table.insert(tractors, vehicle)
         end
@@ -522,6 +611,18 @@ function TCEquipmentClass.getMissingEquipment(vehicles, jobDef, fruitTypeIndex, 
         end
         if not hasSelfPropelledImplement and not hasTractor then
             table.insert(missing, "tractor")
+        end
+        if hasImplement and not hasSelfPropelledImplement and #tractors > 0 then
+            local fits = false
+            for _, implement in ipairs(implements) do
+                if fitsRig(implement, vehicles, tractors) then
+                    fits = true
+                    break
+                end
+            end
+            if not fits then
+                table.insert(missing, "carrier")
+            end
         end
         if hasSeederNeedingTank and not hasSeederWithHopper then
             if #seedTanks == 0 then
@@ -617,16 +718,32 @@ function TCEquipmentClass.isTrailerFor(vehicle, fillTypeIndex)
     return false
 end
 
+-- A truck with its own bed the crop can go in (the base game's
+-- International CV, the Lizard Dragon): a trailer with an engine of its
+-- own, so it's a whole haulage rig by itself, no tractor to pull it.
+function TCEquipmentClass.isHaulTruckFor(vehicle, fillTypeIndex)
+    return TCEquipmentClass.isSelfPropelled(vehicle) and TCEquipmentClass.isTrailerFor(vehicle, fillTypeIndex)
+end
+
+-- A trailer the crop can go in that a tractor has to pull (not a truck).
+function TCEquipmentClass.isTowedTrailerFor(vehicle, fillTypeIndex)
+    return not TCEquipmentClass.isSelfPropelled(vehicle) and TCEquipmentClass.isTrailerFor(vehicle, fillTypeIndex)
+end
+
 -- Which pieces of a two-worker haulage rig are missing from `vehicles`:
 --   "haulTractor"  no tractor
 --   "trailer"      no trailer that takes this crop
 --   "trailerHitch" both there, but no trailer hitches to any of the tractors
+-- A truck that takes the crop (isHaulTruckFor) is the whole rig: nothing's
+-- missing.
 function TCEquipmentClass.getMissingHaulageEquipment(vehicles, fillTypeIndex)
     local tractors, trailers = {}, {}
     for _, vehicle in ipairs(vehicles) do
-        if TCEquipmentClass.isTractor(vehicle) then
+        if TCEquipmentClass.isHaulTruckFor(vehicle, fillTypeIndex) then
+            return {}
+        elseif TCEquipmentClass.isTractor(vehicle) then
             table.insert(tractors, vehicle)
-        elseif TCEquipmentClass.isTrailerFor(vehicle, fillTypeIndex) then
+        elseif TCEquipmentClass.isTowedTrailerFor(vehicle, fillTypeIndex) then
             table.insert(trailers, vehicle)
         end
     end

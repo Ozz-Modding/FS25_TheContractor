@@ -4962,8 +4962,8 @@ end
 -- (labelled by role) followed by eligible tractors, only when something
 -- might need pulling — see TheContractorAllocation:getEligibleImplements/
 -- jobMayNeedTractor/getEligibleTractors. A haulage job crewed by workers
--- (035) adds the haulage rig's candidates after those (haulTractor/trailer
--- rows - getEligibleHaulageEquipment); they come and go as the crew
+-- (035) adds the haulage rig's candidates after those (haulTractor/trailer/
+-- haulTruck rows - getEligibleHaulageEquipment); they come and go as the crew
 -- changes, so this reruns from onClickToggleAllocationWorker, keeping
 -- whatever's still listed selected.
 function MenuContractor:rebuildAllocationEquipmentRows(job)
@@ -4979,7 +4979,7 @@ function MenuContractor:rebuildAllocationEquipmentRows(job)
             label = vehicle:getFullName(),
             role = role,
             sizeTier = TCEquipmentClass.getSizeTier(vehicle),
-            isHaulage = role == "haulTractor" or role == "trailer",
+            isHaulage = role == "haulTractor" or role == "trailer" or role == "haulTruck",
         })
     end
 
@@ -4987,7 +4987,7 @@ function MenuContractor:rebuildAllocationEquipmentRows(job)
         addRow(entry.vehicle, entry.role)
     end
     if allocation:jobMayNeedTractor(farmId, job) then
-        for _, vehicle in ipairs(allocation:getEligibleTractors(farmId)) do
+        for _, vehicle in ipairs(allocation:getEligibleTractors(farmId, job)) do
             addRow(vehicle, "tractor")
         end
     end
@@ -5109,15 +5109,7 @@ function MenuContractor:onClickToggleAllocationEquipment()
     if self.allocationSelectedEquipmentKeys[row.key] then
         self.allocationSelectedEquipmentKeys[row.key] = nil
     else
-        -- One tractor, harvester, trailer... per crew: a second pick of
-        -- the same role replaces the first.
-        if TheContractorAllocation.SINGLE_ROLES[row.role] then
-            for _, other in ipairs(self.allocationEquipmentRows) do
-                if other.role == row.role then
-                    self.allocationSelectedEquipmentKeys[other.key] = nil
-                end
-            end
-        end
+        self:clearAllocationRoleConflicts(row.role)
         self.allocationSelectedEquipmentKeys[row.key] = true
         self:selectAllocationTools(row)
     end
@@ -5127,20 +5119,53 @@ function MenuContractor:onClickToggleAllocationEquipment()
     self:updateAllocationWarning()
 end
 
+-- Unpicks whatever a pick of `role` takes the place of: the same role, if
+-- a crew has only one (a second tractor, harvester, trailer... replaces the
+-- first), and the roles it can't go with (EXCLUSIVE_ROLES: a haul truck
+-- replaces the haul tractor and trailer, and either of those the truck).
+function MenuContractor:clearAllocationRoleConflicts(role)
+    local cleared = {}
+    if TheContractorAllocation.SINGLE_ROLES[role] then
+        cleared[role] = true
+    end
+    for _, other in ipairs(TheContractorAllocation.EXCLUSIVE_ROLES[role] or {}) do
+        cleared[other] = true
+    end
+    for _, other in ipairs(self.allocationEquipmentRows) do
+        if cleared[other.role] then
+            self.allocationSelectedEquipmentKeys[other.key] = nil
+        end
+    end
+end
+
 -- A tank that spreads only through a tool on its hitch (a slurry tanker's
--- dribble bar, TCEquipmentClass.needsTool) brings the tool hitched to it
--- now, if that's listed for the job too: it's one machine to the player.
+-- dribble bar, TCEquipmentClass.needsTool), or a carrier (a power harrow,
+-- TCEquipmentClass.canCarry), brings the implement hitched to it now, and
+-- an implement mounted on a listed carrier brings the carrier, if that's
+-- listed for the job too: it's one machine to the player.
 function MenuContractor:selectAllocationTools(row)
     local vehicle = NetworkUtil.getObject(row.vehicleId)
-    if vehicle == nil or vehicle.getAttachedImplements == nil or not TCEquipmentClass.needsTool(vehicle) then
+    if vehicle == nil then
         return
     end
-    for _, implement in ipairs(vehicle:getAttachedImplements()) do
-        local toolId = NetworkUtil.getObjectId(implement.object)
+    local function selectRow(vehicleId, role)
         for _, other in ipairs(self.allocationEquipmentRows) do
-            if other.vehicleId == toolId and other.role == "implement" then
+            if other.vehicleId == vehicleId and other.role == role then
+                self:clearAllocationRoleConflicts(role)
                 self.allocationSelectedEquipmentKeys[other.key] = true
             end
+        end
+    end
+
+    if vehicle.getAttachedImplements ~= nil and (row.role == "carrier" or TCEquipmentClass.needsTool(vehicle)) then
+        for _, implement in ipairs(vehicle:getAttachedImplements()) do
+            selectRow(NetworkUtil.getObjectId(implement.object), "implement")
+        end
+    end
+    if row.role == "implement" and vehicle.getAttacherVehicle ~= nil then
+        local attacher = vehicle:getAttacherVehicle()
+        if attacher ~= nil then
+            selectRow(NetworkUtil.getObjectId(attacher), "carrier")
         end
     end
 end

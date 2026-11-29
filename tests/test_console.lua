@@ -216,6 +216,8 @@ test("every subcommand is documented, and every documented one exists", function
     local documented = {}
     local docs = { "docs/commands.md" }
     -- tcDebug's docs are in the private dev/ repo: a clone without it skips tcDebug.
+    -- That repo isn't branched with the code, so it can document a command
+    -- from another branch: only docs/commands.md must name real ones.
     local debugDoc = io.open("dev/docs/debug-commands.md", "r")
     if debugDoc ~= nil then
         debugDoc:close()
@@ -224,7 +226,9 @@ test("every subcommand is documented, and every documented one exists", function
     for _, doc in ipairs(docs) do
         for command, name in readFile(doc):gmatch("\n### `(tc%u%a+) (%a+)") do
             local key = command .. " " .. string.lower(name)
-            assertTrue(commands[key] ~= nil, doc .. " documents '" .. key .. "', which doesn't exist")
+            if doc == "docs/commands.md" then
+                assertTrue(commands[key] ~= nil, doc .. " documents '" .. key .. "', which doesn't exist")
+            end
             documented[key] = true
         end
     end

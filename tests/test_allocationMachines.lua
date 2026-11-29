@@ -16,8 +16,14 @@ local function setup()
         isHarvester = function(vehicle)
             return vehicle.kind == "harvester"
         end,
-        isTrailerFor = function(vehicle, fillTypeIndex)
+        isPowerUnit = function(vehicle)
+            return vehicle.kind == "powerUnit"
+        end,
+        isTowedTrailerFor = function(vehicle, fillTypeIndex)
             return vehicle.kind == "trailer" and vehicle.fillTypeIndex == fillTypeIndex
+        end,
+        isHaulTruckFor = function(vehicle, fillTypeIndex)
+            return vehicle.kind == "truck" and vehicle.fillTypeIndex == fillTypeIndex
         end,
     }
     dofile("src/business/Allocation.lua")
@@ -58,6 +64,12 @@ test("two field tractors or two combines are refused", function()
     setup()
     assertEquals(TheContractorAllocation.hasDoubledMachines({ tractor, tractor2 }, {}, nil), true)
     assertEquals(TheContractorAllocation.hasDoubledMachines({ combine, combine2, header }, {}, WHEAT), true)
+end)
+
+test("a power unit and a tractor in the field equipment are refused", function()
+    setup()
+    assertEquals(TheContractorAllocation.hasDoubledMachines({ { kind = "powerUnit" }, tractor, header }, {}, nil),
+        true)
 end)
 
 test("the field tractor and the haul tractor are counted separately", function()
