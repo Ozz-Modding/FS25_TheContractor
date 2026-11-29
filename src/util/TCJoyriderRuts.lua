@@ -683,6 +683,32 @@ function TCJoyriderRuts.planDumpSite(boundary, gateX, gateZ, random, depthRange)
     return nil
 end
 
+-- Every dump spot planDumpSite could have picked, for a caller that
+-- chooses among them (075 picks the flattest): the gate's first if it
+-- works, then whichever of DUMP_TRIES random stretches of edge do. Empty
+-- if nowhere will do. random is for the tests.
+function TCJoyriderRuts.planDumpSites(boundary, gateX, gateZ, random, depthRange)
+    random = random or math.random
+    depthRange = depthRange or TCJoyriderRuts.DUMP_DEPTH
+    local sites = {}
+    if boundary == nil or #boundary < 3 then
+        return sites
+    end
+    local function add(site)
+        if site ~= nil then
+            table.insert(sites, site)
+        end
+    end
+    if gateX ~= nil then
+        add(tryDumpSpot(boundary, gateX, gateZ, depthRange, random))
+    end
+    for _ = 1, TCJoyriderRuts.DUMP_TRIES do
+        local edgeX, edgeZ = getRandomEdgePoint(boundary, random)
+        add(tryDumpSpot(boundary, edgeX, edgeZ, depthRange, random))
+    end
+    return sites
+end
+
 -- 101: the run in to a spot already chosen (x, z, facing heading), in
 -- generatePath's point shape: straight back from the spot until it leaves
 -- the field (or MACHINE_RUN_MAX metres), then DUMP_APPROACH more outside.

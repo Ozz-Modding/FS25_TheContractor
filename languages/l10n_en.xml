@@ -520,6 +520,7 @@
 		<text name="tc_staff_detailJobNone" text="None"/>
 		<text name="tc_staff_detailOnBreak" text="On break until %s"/>
 		<text name="tc_staff_detailCooldown" text="Expected back: %s"/>
+		<text name="tc_staff_detailTraining" text="Training until %s"/>
 		<text name="tc_staff_detailComingIn" text="In at %s, on until %s"/>
 		<text name="tc_staff_detailOnUntil" text="On until %s"/>
 		<text name="tc_growth_improved" text="%s improved: %s %d to %d"/>
@@ -2480,7 +2481,7 @@
 		<text name="tc_help_clearing_title" text="Fly-tipping, fallen trees and joyriders"/>
 		<text name="tc_help_clearing_1" text="Some events turn into work for you, offered in the Inbox."/>
 		<text name="tc_help_clearing_2_title" text="Fly-tipping"/>
-		<text name="tc_help_clearing_2" text="Junk dumped at a field gate or on a roadside verge. Carry each piece to a disposal skip and drop it there; each piece costs a small tipping fee. Roadside pieces are marked on your map."/>
+		<text name="tc_help_clearing_2" text="Junk dumped at a field gate or on a roadside verge. Carry each piece to a disposal skip and drop it there; each piece costs a small tipping fee. The dump is circled on your map and each piece is marked; a piece that rolls away from the pile on its own is put back on it."/>
 		<text name="tc_help_clearing_3_title" text="Fallen trees"/>
 		<text name="tc_help_clearing_3" text="After a spell of bad weather, trees may come down across the roads. Clear them with a chainsaw today; the wood is yours to keep or sell. Each tree is marked on your map, and traffic waits short of it until its road is clear."/>
 		<text name="tc_help_clearing_4_title" text="Joyriders"/>

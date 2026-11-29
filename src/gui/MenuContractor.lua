@@ -1926,6 +1926,14 @@ function MenuContractor:updateStaffDetails()
                     TheContractorWorkingHours.formatTime(backAt))
             end
         end
+        -- Away training: the last day of this run of course days (or the
+        -- assessment day).
+        if jobLine == nil then
+            local untilDay = TheContractorTraining.getAwayUntilDay(worker)
+            if untilDay ~= nil then
+                jobLine = string.format(g_i18n:getText("tc_staff_detailTraining"), TCCalendar.formatDay(untilDay))
+            end
+        end
         -- 178: when someone called back will be in, and until when they're on.
         jobLine = jobLine or self:getDutyNoteText(worker)
         self.staffDetailJob:setText(jobLine or g_i18n:getText("tc_staff_detailJobNone"))

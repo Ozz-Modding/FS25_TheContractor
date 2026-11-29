@@ -1170,6 +1170,11 @@ function TheContractor:update(dt)
         self.TippedTrailer:update(dt)
     end
 
+    -- 075: fly-tipped pieces rolled off their pile put back (server).
+    if self.FlyTipping ~= nil then
+        self.FlyTipping:update(dt)
+    end
+
     -- 107: fallen tree sites (every machine), cuts and clearing (server).
     if self.FallenTree ~= nil then
         self.FallenTree:update(dt)

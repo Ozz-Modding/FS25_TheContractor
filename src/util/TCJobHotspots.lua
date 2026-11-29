@@ -29,7 +29,10 @@
 -- dry. 176: a job the player delivers themselves gets one on its drop
 -- point (TCHaulage.getDeliverySpot: the unload trigger that takes the
 -- load, not the station's own map icon, which can be at another of its
--- unloading points) while it's marked and the delivery isn't done.
+-- unloading points) while it's marked and the delivery isn't done. 075: a
+-- fly-tipped pile gets one on its dump site (job.dumpSite) from its offer
+-- until the job's over, instead of its field's (a pile from before the
+-- site was kept still has its field's).
 
 TCJobHotspots = {}
 
@@ -79,9 +82,9 @@ function TCJobHotspots.getMarkedFieldIds(farmId)
     for _, job in ipairs(tc.Jobs:getAllJobs(farmId)) do
         -- 100: a workshop job (field 0) has no field to mark. 106: a spill's
         -- is marked where it lies (getSpotPositions), as is 107's fallen
-        -- tree (offField).
+        -- tree (offField), and 075's pile on its dump site.
         local jobDef = TheContractorJobGeneration ~= nil and TheContractorJobGeneration.JOB_TYPES[job.jobType] or nil
-        if job.fieldId ~= nil and job.fieldId ~= 0 and job.spill == nil and
+        if job.fieldId ~= nil and job.fieldId ~= 0 and job.spill == nil and job.dumpSite == nil and
                 not (jobDef ~= nil and jobDef.offField) and TCJobHotspots.isMarked(job, lastDayOfMonth) then
             fieldIds[job.fieldId] = true
         end
@@ -125,7 +128,7 @@ end
 -- jobId -> { x, z, radius? } for each circle that isn't a field's: 101's
 -- breakdowns (on the machine), 106's spills (on the spill, while it's taken on),
 -- 124's drop areas, 126's trailers and 127's machines run dry (likewise),
--- and 152's auction lots to inspect.
+-- 152's auction lots to inspect, and 075's dump sites (from the offer).
 -- 107's fallen trees have one per tree still on its road, keyed
 -- "<jobId>_<n>". 176's drop points are keyed "<jobId>_delivery".
 function TCJobHotspots.getSpotPositions(farmId)
@@ -158,6 +161,11 @@ function TCJobHotspots.getSpotPositions(farmId)
         elseif job.lotInspection ~= nil then
             -- 152: on the auction lot to inspect.
             positions[job.id] = TCLotInspections.getSpot(job)
+        elseif job.dumpSite ~= nil then
+            -- 075: on the fly-tipped pile, while it's on offer or taken on.
+            if not job:isTerminal() then
+                positions[job.id] = { x = job.dumpSite.x, z = job.dumpSite.z }
+            end
         elseif isTakenOn(job.state) and TheContractorFallenTree ~= nil then
             -- 107: on each fallen tree.
             for _, spot in ipairs(TheContractorFallenTree.getJobSpots(job)) do

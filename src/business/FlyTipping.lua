@@ -17,7 +17,9 @@
 -- (TheContractorFallenTree.sampleRoads), in random order, the pile
 -- VERGE_OFFSET out from the road's middle on a random side. Skipped on a
 -- bridge, where the verge drops or rises too far from the road (a ditch, a
--- bank), where the ground under the pile isn't flat, near another road (a
+-- bank), where the ground under the pile is steeper than the last of
+-- SLOPE_LIMITS (the flattest spots are taken first, as the fallen tree's
+-- are: a pile on a slope rolls away), near another road (a
 -- junction), where anything's in the way (walls, hedges, buildings,
 -- vehicles, players), with a player within MIN_PLAYER_DISTANCE (nobody sees
 -- it appear), or with no field without a live job within the fallen tree's
@@ -35,8 +37,21 @@
 -- of the pile goes when the job's over (TCFieldPreparation.clearUpAfterJob),
 -- or when the offer is declined or runs out.
 --
--- State: none of its own. The incident's data is { fieldId }, plus
--- roadside, x, z for a verge (148).
+-- On a field the pile goes on the flattest of the spots planDumpSite could
+-- pick (pickFlattestSite, the gate's winning a tie).
+--
+-- The pile stays put (update, server, every DRIFT_CHECK_MS): a job piece
+-- lying on the ground more than DRIFT_DISTANCE from its dump site
+-- (job.dumpSite, saved and sent to clients) with no vehicle near has
+-- rolled off, and goes back on the pile, up to MAX_RETURNS times a session.
+-- One a player has held or strapped this session (handledIds, polled every
+-- HANDLED_CHECK_MS) has been moved on purpose, and is left alone. The dump
+-- site also has vanilla's contract circle on the map (TCJobHotspots) while
+-- the job's live, instead of its field's.
+--
+-- State: none of its own (handledIds and returnCounts are this session's
+-- only). The incident's data is { fieldId }, plus roadside, x, z for a
+-- verge (148).
 
 TheContractorFlyTipping = {}
 TheContractorFlyTipping_mt = Class(TheContractorFlyTipping)
@@ -85,13 +100,28 @@ TheContractorFlyTipping.MIN_ROAD_DISTANCE = 5
 -- against the road's (a ditch or a bank if further).
 TheContractorFlyTipping.MAX_ROAD_HEIGHT_GAP = 1.5
 TheContractorFlyTipping.MAX_VERGE_STEP = 1
--- The pile's footprint (half its side) and how flat it must be under it.
+-- The pile's footprint (half its side), and how steep the ground under it
+-- may be (rise over run from its middle to a corner): spots up to each
+-- limit in turn, the flattest first, never steeper than the last.
 TheContractorFlyTipping.PILE_HALF_SIZE = 2
-TheContractorFlyTipping.MAX_PILE_SLOPE = 0.6
+TheContractorFlyTipping.SLOPE_LIMITS = { 0.03, 0.08, 0.15 }
 -- The room it needs above the ground.
 TheContractorFlyTipping.ROOM_FLOOR = 0.3
 TheContractorFlyTipping.ROOM_TOP = 2.5
 TheContractorFlyTipping.MIN_PLAYER_DISTANCE = 150
+
+-- The pile staying put (see the header). Real-time ms and metres. A piece
+-- higher than ON_GROUND_HEIGHT over the ground (on a trailer) or within
+-- NEAR_VEHICLE_DISTANCE of a vehicle (in a bucket, being pushed) isn't
+-- rolling.
+TheContractorFlyTipping.DRIFT_CHECK_MS = 5000
+TheContractorFlyTipping.HANDLED_CHECK_MS = 1000
+TheContractorFlyTipping.DRIFT_DISTANCE = 20
+TheContractorFlyTipping.ON_GROUND_HEIGHT = 1.5
+TheContractorFlyTipping.NEAR_VEHICLE_DISTANCE = 12
+TheContractorFlyTipping.MAX_RETURNS = 5
+-- Dropped back this far up, as spawnPileAt drops a piece.
+TheContractorFlyTipping.RETURN_HEIGHT = 0.6
 
 table.insert(FinanceStats.statNames, "tcWasteDisposal")
 FinanceStats.statNameToIndex["tcWasteDisposal"] = #FinanceStats.statNames
@@ -102,6 +132,14 @@ function TheContractorFlyTipping.new()
 
     MoneyType.TC_WASTE_DISPOSAL = MoneyType.register("tcWasteDisposal", "tc_moneyType_wasteDisposal")
     MoneyType.LAST_ID = MoneyType.LAST_ID + 1
+
+    -- The pile staying put (server, this session only): item uniqueIds a
+    -- player has held or strapped -> true, and how often each has been put
+    -- back.
+    self.handledIds = {}
+    self.returnCounts = {}
+    self.driftMs = 0
+    self.handledMs = 0
 
     return self
 end
@@ -225,19 +263,50 @@ function TheContractorFlyTipping.getRoadDistance(x, z, samples)
     return best
 end
 
--- Whether the ground under the pile is flat: each corner of its footprint
--- within MAX_PILE_SLOPE of its middle.
-function TheContractorFlyTipping.isGroundFlat(x, z)
+-- How steep the ground under the pile is: the steepest rise over run from
+-- its middle to a corner of its footprint.
+function TheContractorFlyTipping.getGroundSlope(x, z)
     local T = TheContractorFlyTipping
     local y = getTerrainHeightAtWorldPos(g_terrainNode, x, 0, z)
     local h = T.PILE_HALF_SIZE
+    local run = h * math.sqrt(2)
+    local steepest = 0
     for _, corner in ipairs({ { -h, -h }, { h, -h }, { h, h }, { -h, h } }) do
         local cornerY = getTerrainHeightAtWorldPos(g_terrainNode, x + corner[1], 0, z + corner[2])
-        if math.abs(cornerY - y) > T.MAX_PILE_SLOPE then
-            return false
+        steepest = math.max(steepest, math.abs(cornerY - y) / run)
+    end
+    return steepest
+end
+
+-- Which of SLOPE_LIMITS the ground under the pile is within (1 the
+-- flattest), or nil if it's steeper than them all.
+function TheContractorFlyTipping.getSlopeTier(x, z)
+    local slope = TheContractorFlyTipping.getGroundSlope(x, z)
+    for tier, limit in ipairs(TheContractorFlyTipping.SLOPE_LIMITS) do
+        if slope <= limit then
+            return tier
         end
     end
-    return true
+    return nil
+end
+
+-- A field's dump site (paintDumpSite's chooseSite): the first of the sites
+-- (the gate's leads) in the flattest tier, or the least steep if none is
+-- within SLOPE_LIMITS (the farmer still gets their pile; it's put back if
+-- it rolls).
+function TheContractorFlyTipping.pickFlattestSite(sites)
+    local best, bestTier, leastSteep, leastSlope = nil, math.huge, nil, math.huge
+    for _, site in ipairs(sites) do
+        local tier = TheContractorFlyTipping.getSlopeTier(site.x, site.z)
+        if tier ~= nil and tier < bestTier then
+            best, bestTier = site, tier
+        end
+        local slope = TheContractorFlyTipping.getGroundSlope(site.x, site.z)
+        if slope < leastSlope then
+            leastSteep, leastSlope = site, slope
+        end
+    end
+    return best or leastSteep
 end
 
 -- Whether nothing's in the pile's way: static objects, buildings, trees,
@@ -286,7 +355,19 @@ function TheContractorFlyTipping.findRoadsideSpot(random)
         order[i], order[j] = order[j], order[i]
     end
 
+    -- The cheap checks for every try; the room and a field to name it by
+    -- for the flattest tier's spots first.
+    local function tryRoom(spot)
+        if T.hasRoom(spot.x, spot.z, spot.rotY) then
+            local field = TheContractorFallenTree.findNearestField(spot.x, spot.z)
+            if field ~= nil then
+                return { x = spot.x, z = spot.z, fieldId = field:getId() }
+            end
+        end
+        return nil
+    end
     local players = TheContractorFallenTree.getPlayerPositions()
+    local byTier = {}
     for i = 1, math.min(T.SPOT_TRIES, #order) do
         local sample = order[i]
         local side = random() < 0.5 and -1 or 1
@@ -295,15 +376,31 @@ function TheContractorFlyTipping.findRoadsideSpot(random)
         local z = sample.z + sample.dirX * side * T.VERGE_OFFSET
         local roadY = getTerrainHeightAtWorldPos(g_terrainNode, sample.x, 0, sample.z)
         local vergeY = getTerrainHeightAtWorldPos(g_terrainNode, x, 0, z)
+        local tier = nil
         if math.abs(roadY - sample.y) <= T.MAX_ROAD_HEIGHT_GAP and
                 math.abs(vergeY - roadY) <= T.MAX_VERGE_STEP and
                 not isNearAny(x, z, players, T.MIN_PLAYER_DISTANCE) and
-                T.getRoadDistance(x, z, samples) >= T.MIN_ROAD_DISTANCE and
-                T.isGroundFlat(x, z) and
-                T.hasRoom(x, z, MathUtil.getYRotationFromDirection(sample.dirX, sample.dirZ)) then
-            local field = TheContractorFallenTree.findNearestField(x, z)
-            if field ~= nil then
-                return { x = x, z = z, fieldId = field:getId() }
+                T.getRoadDistance(x, z, samples) >= T.MIN_ROAD_DISTANCE then
+            tier = T.getSlopeTier(x, z)
+        end
+        if tier ~= nil then
+            local spot = { x = x, z = z, rotY = MathUtil.getYRotationFromDirection(sample.dirX, sample.dirZ) }
+            if tier == 1 then
+                local found = tryRoom(spot)
+                if found ~= nil then
+                    return found
+                end
+            else
+                byTier[tier] = byTier[tier] or {}
+                table.insert(byTier[tier], spot)
+            end
+        end
+    end
+    for tier = 2, #T.SLOPE_LIMITS do
+        for _, spot in ipairs(byTier[tier] or {}) do
+            local found = tryRoom(spot)
+            if found ~= nil then
+                return found
             end
         end
     end
@@ -356,7 +453,7 @@ function TheContractorFlyTipping:onDump(incident)
         -- 148: on the verge, as found. No ruts.
         x, z = data.x, data.z
     else
-        local site = TCSiteClearance.paintDumpSite(field)
+        local site = TCSiteClearance.paintDumpSite(field, nil, TheContractorFlyTipping.pickFlattestSite)
         if site ~= nil then
             x, z = site.x, site.z
         else
@@ -369,7 +466,7 @@ function TheContractorFlyTipping:onDump(incident)
     end
 
     local jobType = data.roadside and TheContractorFlyTipping.ROADSIDE_JOB_TYPE or TheContractorFlyTipping.JOB_TYPE
-    local job = tc.JobGeneration:createJobOnField(incident.farmId, jobType, field, true, #pieces)
+    local job = tc.JobGeneration:createJobOnField(incident.farmId, jobType, field, true, #pieces, { x = x, z = z })
     if job == nil then
         for _, debris in ipairs(pieces) do
             debris:delete()
@@ -458,4 +555,131 @@ function TheContractorFlyTipping:disposeUsedPart(part)
         part.getName ~= nil and part:getName() or "?", fee)
     part:delete()
     return fee
+end
+
+-- The pile staying put (server, 075) ----------------------------------------------------
+
+-- Every frame from TheContractor:update. Cheap: a handful of jobs, each a
+-- pile of at most MAX_PIECES.
+function TheContractorFlyTipping:update(dt)
+    if not g_currentMission:getIsServer() then
+        return
+    end
+    local T = TheContractorFlyTipping
+    self.handledMs = self.handledMs + dt
+    self.driftMs = self.driftMs + dt
+    if self.handledMs < T.HANDLED_CHECK_MS and self.driftMs < T.DRIFT_CHECK_MS then
+        return
+    end
+    local checkHandled = self.handledMs >= T.HANDLED_CHECK_MS
+    local checkDrift = self.driftMs >= T.DRIFT_CHECK_MS
+    if checkHandled then
+        self.handledMs = 0
+    end
+    if checkDrift then
+        self.driftMs = 0
+    end
+    for _, piece in ipairs(self:getLivePieces()) do
+        if checkHandled then
+            self:noteHandled(piece.debris)
+        end
+        if checkDrift then
+            self:returnIfDrifted(piece.job, piece.debris)
+        end
+    end
+end
+
+-- Every job piece still lying about on a live job with a dump site, as
+-- { job, debris }.
+function TheContractorFlyTipping:getLivePieces()
+    local pieces = {}
+    local tc = g_currentMission.TheContractor
+    if tc ~= nil and tc.Jobs ~= nil and g_currentMission.itemSystem ~= nil then
+        for _, farm in ipairs(g_farmManager:getFarms()) do
+            for _, job in ipairs(tc.Jobs:getAllJobs(farm.farmId)) do
+                if job.dumpSite ~= nil and job.debrisIds ~= nil and #job.debrisIds > 0 and not job:isTerminal() then
+                    for _, uniqueId in ipairs(job.debrisIds) do
+                        local debris = g_currentMission.itemSystem:getItemByUniqueId(uniqueId)
+                        if debris ~= nil and not debris.isDeleted and debris.nodeId ~= nil and debris.nodeId ~= 0 then
+                            table.insert(pieces, { job = job, debris = debris })
+                        end
+                    end
+                end
+            end
+        end
+    end
+    return pieces
+end
+
+-- A piece in a player's hands, strapped or on a fork has been moved on
+-- purpose: it's never put back this session.
+function TheContractorFlyTipping:noteHandled(debris)
+    local uniqueId = debris:getUniqueId()
+    if uniqueId ~= nil and (TCDebris.isHeld(debris) or not debris:getIsFree()) then
+        self.handledIds[uniqueId] = true
+    end
+end
+
+-- Whether a vehicle stands within distance of (x, z).
+function TheContractorFlyTipping.isVehicleNear(x, z, distance)
+    local vehicleSystem = g_currentMission.vehicleSystem
+    if vehicleSystem == nil or vehicleSystem.vehicles == nil then
+        return false
+    end
+    for _, vehicle in ipairs(vehicleSystem.vehicles) do
+        if vehicle.rootNode ~= nil and vehicle.rootNode ~= 0 then
+            local vx, _, vz = getWorldTranslation(vehicle.rootNode)
+            local dx, dz = vx - x, vz - z
+            if dx * dx + dz * dz < distance * distance then
+                return true
+            end
+        end
+    end
+    return false
+end
+
+-- Whether this piece has rolled off its pile (see the header): on the
+-- ground, too far from the dump site, nobody's moved it and no vehicle's
+-- by it.
+function TheContractorFlyTipping:hasDrifted(job, debris)
+    local T = TheContractorFlyTipping
+    local uniqueId = debris:getUniqueId()
+    if uniqueId == nil or self.handledIds[uniqueId] or (self.returnCounts[uniqueId] or 0) >= T.MAX_RETURNS then
+        return false
+    end
+    local x, y, z = getWorldTranslation(debris.nodeId)
+    local dx, dz = x - job.dumpSite.x, z - job.dumpSite.z
+    if dx * dx + dz * dz <= T.DRIFT_DISTANCE * T.DRIFT_DISTANCE then
+        return false
+    end
+    if y - getTerrainHeightAtWorldPos(g_terrainNode, x, 0, z) > T.ON_GROUND_HEIGHT then
+        return false
+    end
+    if TCDebris.isHeld(debris) or not debris:getIsFree() then
+        return false
+    end
+    return not T.isVehicleNear(x, z, T.NEAR_VEHICLE_DISTANCE)
+end
+
+-- Puts a piece that's rolled off back on its pile, dropped as spawnPileAt
+-- drops one, still, and tells clients (PhysicsObject's sync).
+function TheContractorFlyTipping:returnIfDrifted(job, debris)
+    if not self:hasDrifted(job, debris) then
+        return false
+    end
+    local T = TheContractorFlyTipping
+    local uniqueId = debris:getUniqueId()
+    self.returnCounts[uniqueId] = (self.returnCounts[uniqueId] or 0) + 1
+    local fromX, _, fromZ = getWorldTranslation(debris.nodeId)
+    local x = job.dumpSite.x + (math.random() - 0.5) * TCDebris.PILE_SPREAD
+    local z = job.dumpSite.z + (math.random() - 0.5) * TCDebris.PILE_SPREAD
+    local y = getTerrainHeightAtWorldPos(g_terrainNode, x, 0, z) + T.RETURN_HEIGHT
+    local qx, qy, qz, qw = getWorldQuaternion(debris.nodeId)
+    debris:setWorldPositionQuaternion(x, y, z, qx, qy, qz, qw, true)
+    setLinearVelocity(debris.nodeId, 0, 0, 0)
+    setAngularVelocity(debris.nodeId, 0, 0, 0)
+    debris:wakeUp()
+    TCLog.info("TheContractor: farm %d job %d: debris %s rolled off to (%.0f, %.0f), put back on the pile (%d of %d)",
+        job.farmId, job.id, tostring(uniqueId), fromX, fromZ, self.returnCounts[uniqueId], T.MAX_RETURNS)
+    return true
 end

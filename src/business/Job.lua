@@ -253,6 +253,11 @@ function TheContractorJob.new(id, farmId, jobType, fieldId, requiredSkillLevel, 
     -- and how many have been taken. workTotal is the pile's size.
     self.debrisIds = {}
     self.debrisDisposed = 0
+    -- 075: where the pile was dumped, { x, z } (its pieces go back there if
+    -- they roll off, and the map's circle is on it). Saved and sent to
+    -- clients; nil for every other job, and for a pile from before it was
+    -- kept.
+    self.dumpSite = nil
 
     -- 076: real-time ms left in a completed player-driven job's grace
     -- period (TheContractorJobs.GRACE_PERIOD_MS), while its field can still

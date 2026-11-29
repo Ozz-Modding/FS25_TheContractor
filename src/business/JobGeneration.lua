@@ -665,7 +665,7 @@ end
 -- sameMonth keeps the deadline in the current month (see getDeadlineDay).
 -- itemCount prices a job paid per piece (075's rewardPerItem).
 -- Returns the job, or nil if it can't be dated (getDeadlineDay).
-function TheContractorJobGeneration:createJobOnField(farmId, jobType, field, sameMonth, itemCount)
+function TheContractorJobGeneration:createJobOnField(farmId, jobType, field, sameMonth, itemCount, dumpSite)
     local jobDef = TheContractorJobGeneration.JOB_TYPES[jobType]
     if jobDef == nil or field == nil then
         return nil
@@ -684,7 +684,8 @@ function TheContractorJobGeneration:createJobOnField(farmId, jobType, field, sam
     return g_currentMission.TheContractor.Jobs:createJob(farmId, jobType, field:getId(), requiredSkillLevel,
         TCCalendar.getPeriodFromDay(deadlineDay), TCCalendar.getDayInPeriodFromDay(deadlineDay), price,
         equipmentAvailable, fruitTypeName, deadlineDay, false, nil,
-        TheContractorJobGeneration.getFieldStartState(field, jobDef), nil, nil, nil, nil, nil, readyDay)
+        TheContractorJobGeneration.getFieldStartState(field, jobDef), nil, nil, nil, nil, nil, readyDay,
+        nil, nil, nil, dumpSite)
 end
 
 -- The field state a job starts from (see JOB_TYPES' startState), or nil

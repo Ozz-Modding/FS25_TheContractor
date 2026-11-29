@@ -275,6 +275,32 @@ test("the course runs its days, then the trade goes up a level", function()
     assertEquals(workshopBroadcast.adsSkills.mechanic, 2, "the new skills go to clients")
 end)
 
+test("while away training, they're away until the course's last day, or the assessment day", function()
+    local _, tc = setup()
+    local sam = addWorker(tc, 1, { mechanic = 1 })
+    tc.Training:requestBooking(1, sam.id, MECHANIC)
+    assertEquals(TheContractorTraining.getAwayUntilDay(sam), nil, "booked, but not away yet")
+
+    passDays(tc, 1)
+    assertEquals(TheContractorTraining.getAwayUntilDay(sam), 12, "first of two days: until the second")
+    passDays(tc, 1)
+    assertEquals(TheContractorTraining.getAwayUntilDay(sam), 12, "second day: until today")
+    passDays(tc, 1)
+    assertEquals(TheContractorTraining.getAwayUntilDay(sam), nil, "back")
+
+    -- A spraying course: two course days, back at work, then the assessment.
+    local jo = addWorker(tc, 2, {})
+    jo.skills.cropCare = 10
+    tc.Training:bookTraining(jo, "spraying", 14)
+    passDays(tc, 1)
+    assertEquals(TheContractorTraining.getAwayUntilDay(jo), 15, "the course's last day, not the assessment")
+    passDays(tc, 2)
+    assertEquals(TheContractorTraining.getAwayUntilDay(jo), nil, "back at work between")
+    g_currentMission.environment.currentMonotonicDay = jo.assessmentDay - 1
+    passDays(tc, 1)
+    assertEquals(TheContractorTraining.getAwayUntilDay(jo), jo.assessmentDay, "the assessment's one day")
+end)
+
 test("learning a new trade adds it at level 1, raising market value but not pay", function()
     local _, tc = setup()
     local sam = addWorker(tc, 1, { bodyworker = 2 })

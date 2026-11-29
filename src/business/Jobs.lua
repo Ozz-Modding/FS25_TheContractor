@@ -188,10 +188,11 @@ end
 -- for ready now. auctionId (141) is an attend job's auction (Job.auctionId).
 -- lotInspection (152) is an auction lot to inspect's (TCLotInspections).
 -- offerSource is what brought an hourly-roll offer (Job.offerSource).
+-- dumpSite (075) is a fly-tipping job's job.dumpSite.
 function TheContractorJobs:createJob(farmId, jobType, fieldId, requiredSkillLevel, targetPeriod, targetDayInPeriod,
                                       price, equipmentAvailable, fruitTypeName, deadlineDay, includesHaulage,
                                       deliveryStation, startState, workshop, spill, yardDelivery, yardHaul, refuel,
-                                      readyDay, auctionId, lotInspection, offerSource)
+                                      readyDay, auctionId, lotInspection, offerSource, dumpSite)
     if not g_currentMission:getIsServer() then
         return nil
     end
@@ -226,6 +227,7 @@ function TheContractorJobs:createJob(farmId, jobType, fieldId, requiredSkillLeve
     job.auctionId = auctionId
     job.lotInspection = lotInspection
     job.offerSource = offerSource
+    job.dumpSite = dumpSite
     -- 110: after workshop, spill, the yard jobs, a refuel and a lot
     -- inspection, which decide it.
     local farmers = g_currentMission.TheContractor.Farmers
@@ -1923,6 +1925,12 @@ function TheContractorJobs.writeJob(streamId, job)
     TCLotInspections.writeStream(streamId, job.lotInspection)
     -- "" stands in for no offer source.
     streamWriteString(streamId, job.offerSource or "")
+    -- 075.
+    streamWriteBool(streamId, job.dumpSite ~= nil)
+    if job.dumpSite ~= nil then
+        streamWriteFloat32(streamId, job.dumpSite.x)
+        streamWriteFloat32(streamId, job.dumpSite.z)
+    end
 end
 
 -- 100: what a client needs of a workshop job (the uniqueIds stay on the
@@ -2126,6 +2134,9 @@ function TheContractorJobs.readJob(streamId)
     job.lotInspection = TCLotInspections.readStream(streamId)
     local offerSource = streamReadString(streamId)
     job.offerSource = offerSource ~= "" and offerSource or nil
+    if streamReadBool(streamId) then
+        job.dumpSite = { x = streamReadFloat32(streamId), z = streamReadFloat32(streamId) }
+    end
 
     return job
 end
@@ -2290,6 +2301,11 @@ function TheContractorJobs:loadFromXMLFile(xmlFile)
                 debrisIndex = debrisIndex + 1
             end
             job.debrisDisposed = Utils.getNoNil(getXMLInt(xmlFile, jobKey .. "#debrisDisposed"), 0)
+            local dumpX = getXMLFloat(xmlFile, jobKey .. ".dumpSite#x")
+            local dumpZ = getXMLFloat(xmlFile, jobKey .. ".dumpSite#z")
+            if dumpX ~= nil and dumpZ ~= nil then
+                job.dumpSite = { x = dumpX, z = dumpZ }
+            end
             job.graceRemainingMs = getXMLFloat(xmlFile, jobKey .. "#graceRemainingMs")
             job.workshop = TheContractorJobs.loadWorkshop(xmlFile, jobKey .. ".workshop")
             job.spill = TheContractorCropSpill.loadFromXML(xmlFile, jobKey .. ".spill")
@@ -2635,6 +2651,10 @@ function TheContractorJobs:saveToXmlFile(xmlFile)
             end
             if job.debrisDisposed > 0 then
                 setXMLInt(xmlFile, jobKey .. "#debrisDisposed", job.debrisDisposed)
+            end
+            if job.dumpSite ~= nil then
+                setXMLFloat(xmlFile, jobKey .. ".dumpSite#x", job.dumpSite.x)
+                setXMLFloat(xmlFile, jobKey .. ".dumpSite#z", job.dumpSite.z)
             end
             if job.graceRemainingMs ~= nil then
                 setXMLFloat(xmlFile, jobKey .. "#graceRemainingMs", job.graceRemainingMs)
