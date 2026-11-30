@@ -4,7 +4,7 @@
 -- shows it (TCShowScene's ring line, the Show tab's timetable).
 --
 --   The timetable (buildTimetable): a slot for each class that runs, in
---     the show's class order (type, breed, band), each type's supreme
+--     the show's class order (group, sex, band), each group's supreme
 --     champion straight after its classes when two or more of them run,
 --     Best Kept Herd last. From START_MINUTE, SLOT_MINUTES each, shortened
 --     (in STEP_MINUTES, to MIN_SLOT_MINUTES at least) so they all end by
@@ -36,9 +36,9 @@ TCShowRing.STATE = {
 }
 
 -- The slots' keys for the classes that run (pure): classKeys in show
--- order (no herd or champion keys), each type's champion after its classes
+-- order (no herd or champion keys), each group's champion after its classes
 -- when two or more of them run, the herd last if hasHerd. getTypeName
--- (classKey) -> the class's type.
+-- (classKey) -> the class's group (193).
 function TCShowRing.getSlotKeys(classKeys, getTypeName, hasHerd)
     local keys = {}
     local lastType, run = nil, 0

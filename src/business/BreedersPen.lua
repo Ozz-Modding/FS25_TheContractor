@@ -420,10 +420,14 @@ function TheContractorBreedersPen.getPlanningScene(pens)
     return scene
 end
 
+-- 193: the most times the breeders are planned again for fewer pens.
+TheContractorBreedersPen.PLAN_TRIES = 6
+
 -- Server (ShowLivestock, when entries close or at set-out): the breeders
 -- for a show, planned once. pens: the small pens beside the ring (188: the
--- farmers' row; the room they take). Returns the breeders.
-function TheContractorBreedersPen:plan(event, pens)
+-- farmers' row; the room they take); slots (193): the ring's slots their
+-- classes may take. Returns the breeders.
+function TheContractorBreedersPen:plan(event, pens, slots)
     if event == nil or not g_currentMission:getIsServer() then
         return self.breeders
     end
@@ -453,19 +457,27 @@ function TheContractorBreedersPen:plan(event, pens)
             return model ~= nil and slots or 0
         end
     end
-    local breeders = TCBreedersPen.planBreeders(TCShowClasses.listClasses(g_currentMission.animalSystem), farmers,
-        TCBreedersPen.MAX_BREEDERS, self.random, capacity)
-    for _, breeder in ipairs(breeders) do
-        breeder.trailerIds = {}
-        if spare ~= nil then
-            breeder.model = models[breeder.typeName]
-            breeder.hasTrailer = breeder.model ~= nil
+    local groups = TCShowClasses.listGroups(g_currentMission.animalSystem)
+    local function planFor(count)
+        local planned = TCBreedersPen.planBreeders(groups, farmers, count, self.random, capacity, slots)
+        for _, breeder in ipairs(planned) do
+            breeder.trailerIds = {}
+            if spare ~= nil then
+                breeder.model = models[breeder.typeName]
+                breeder.hasTrailer = breeder.model ~= nil
+            end
         end
+        return planned
     end
-    -- As many as the showground's plan has room for.
-    self.breeders = breeders
+    -- 193: as many as the showground's plan has room for: planned again
+    -- for the pens that fitted until they all do (each group still two
+    -- breeders at least), any left over then dropped.
+    local count = TCBreedersPen.MAX_BREEDERS
+    local breeders = planFor(count)
     local scene = TheContractorBreedersPen.getPlanningScene(pens)
-    if scene ~= nil then
+    local tries = 0
+    while scene ~= nil do
+        self.breeders = breeders
         scene.breeders = self:getSceneBreeders(event)
         local kept = {}
         for _, pen in ipairs(TCShowScene.getBreederPens(scene)) do
@@ -473,10 +485,30 @@ function TheContractorBreedersPen:plan(event, pens)
                 table.insert(kept, breeders[pen.index])
             end
         end
-        self.breeders = kept
+        tries = tries + 1
+        if #kept == #breeders then
+            break
+        end
+        if #kept < 2 or tries >= TheContractorBreedersPen.PLAN_TRIES then
+            breeders = TCBreedersPen.trimToContested(kept)
+            break
+        end
+        count = #kept
+        breeders = planFor(count)
     end
+    self.breeders = breeders
     self.version = self.version + 1
-    TCLog.info("TheContractor: show %d: %d breeder(s) coming (%d planned)%s", event.id, #self.breeders, #breeders,
+    local perGroup = {}
+    for _, breeder in ipairs(breeders) do
+        perGroup[breeder.group or "-"] = (perGroup[breeder.group or "-"] or 0) + 1
+    end
+    local summary = {}
+    for group, n in pairs(perGroup) do
+        table.insert(summary, string.format("%s %d", group, n))
+    end
+    table.sort(summary)
+    TCLog.info("TheContractor: show %d: %d breeder(s) coming (%s), %d plan(s)%s", event.id, #breeders,
+        table.concat(summary, ", "), math.max(1, tries),
         spare ~= nil and string.format(", their stock RL's on farm id %d", spare) or ", no stock for sale")
     self:sync()
     return self.breeders
@@ -979,7 +1011,9 @@ function TheContractorBreedersPen:loadFromXMLFile(xmlFile)
             local animalKey = string.format("%s.animal(%d)", breederKey, j)
             table.insert(breeder.animals, {
                 id = getXMLInt(xmlFile, animalKey .. "#id") or (j + 1),
-                classKey = readString(xmlFile, animalKey .. "#classKey"),
+                -- 193: a 167 class key as its mixed class.
+                classKey = TCShowClasses.migrateKey(g_currentMission.animalSystem,
+                    readString(xmlFile, animalKey .. "#classKey")) or readString(xmlFile, animalKey .. "#classKey"),
                 subTypeName = readString(xmlFile, animalKey .. "#subType"),
                 age = getXMLInt(xmlFile, animalKey .. "#age") or 0,
                 variation = getXMLInt(xmlFile, animalKey .. "#variation") or 1,
@@ -1011,7 +1045,8 @@ function TheContractorBreedersPen:removeStrays()
     for _, vehicle in ipairs(vehicleSystem.vehicles) do
         local farmId = vehicle.getOwnerFarmId ~= nil and vehicle:getOwnerFarmId() or 0
         if vehicle.spec_livestockTrailer ~= nil and vehicle.propertyState == VehiclePropertyState.MISSION and
-            farmId > 0 and not farmExists(farmId) and not ours[NetworkUtil.getObjectId(vehicle)] then
+            farmId > 0 and not farmExists(farmId) and not ours[NetworkUtil.getObjectId(vehicle)] and
+            not TCShowDisplayTrailer.isDisplayTrailer(vehicle) then
             table.insert(strays, vehicle)
         end
     end
@@ -1179,9 +1214,14 @@ function TheContractorBreedersPen:describe(only)
         if only == nil or only == item.index then
             local person = self:getPerson(item.index)
             local breeder = item.breeder
-            table.insert(lines, string.format("  %d: %s, %s, %d trailer(s):", item.index,
+            -- 193: their breed, from their stock.
+            local animalSystem = g_currentMission.animalSystem
+            local first = breeder.animals[1]
+            local subType = first ~= nil and animalSystem ~= nil and animalSystem:getSubTypeByName(first.subTypeName) or nil
+            table.insert(lines, string.format("  %d: %s, %s (breed %s), a %d x %d hurdle pen, %d trailer(s):", item.index,
                 person ~= nil and person.name or string.format("farmer %d", breeder.farmerId),
-                breeder.typeName or "-", #(breeder.trailerIds or {})))
+                breeder.typeName or "-", tostring(TCShowClasses.getBreed(subType) or "-"), breeder.pen.length or 0,
+                breeder.pen.depth or 0, #(breeder.trailerIds or {})))
             for _, animal in ipairs(breeder.animals) do
                 local held = livestock ~= nil and livestock:getHeldUntil(item.index, animal.id) or nil
                 local state = animal.sold and "sold" or (animal.missing and "missing" or "here")

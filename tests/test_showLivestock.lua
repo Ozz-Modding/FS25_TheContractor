@@ -413,36 +413,133 @@ end
 
 -- Classes -------------------------------------------------------------------------------------------
 
-test("classes: a subtype and its type's age band, nothing too young, castrated or a chicken", function()
+test("classes (193): a group, a sex and an age band, every breed together; nothing too young, castrated or a chicken", function()
     setup(false)
     local animalSystem = g_currentMission.animalSystem
     local function classOf(subType, age, animal)
         local class = TCShowClasses.getClassFor(animalSystem, { subTypeName = subType, age = age, animal = animal })
         return class ~= nil and class.key or nil
     end
-    assertEquals(classOf("COW_HOLSTEIN", 20), "COW_HOLSTEIN:young")
-    assertEquals(classOf("COW_HOLSTEIN", 30), "COW_HOLSTEIN:adult")
-    assertEquals(classOf("BULL_HOLSTEIN", 20), "BULL_HOLSTEIN:young", "its own subtype")
-    assertEquals(classOf("SHEEP_LANDRACE", 15), "SHEEP_LANDRACE:yearling")
+    assertEquals(classOf("COW_HOLSTEIN", 20), "COW:female:young")
+    assertEquals(classOf("COW_HOLSTEIN", 30), "COW:female:adult")
+    assertEquals(classOf("COW_ANGUS", 30), "COW:female:adult", "a Holstein and an Angus in one class")
+    assertEquals(classOf("BULL_HOLSTEIN", 20), "COW:male:young", "the males' own class")
+    assertEquals(classOf("SHEEP_LANDRACE", 15), "SHEEP:female:yearling")
     assertEquals(classOf("COW_HOLSTEIN", 4), nil, "too young to show")
-    assertEquals(classOf("HORSE_GRAY", 20), "HORSE_GRAY:young", "its own breeding age")
-    assertEquals(classOf("HORSE_GRAY", 30), "HORSE_GRAY:adult")
+    assertEquals(classOf("HORSE_GRAY", 20), "HORSE:female:young", "its own breeding age")
+    assertEquals(classOf("HORSE_GRAY", 30), "HORSE:female:adult")
     assertEquals(classOf("CHICKEN", 12), nil, "no trailer takes them")
     assertEquals(classOf("BULL_HOLSTEIN", 20, { gender = "male", isCastrated = true }), nil)
-    local class = TCShowClasses.getClass(animalSystem, "BULL_HOLSTEIN:adult")
+    local class = TCShowClasses.getClass(animalSystem, "COW:male:adult")
     assertEquals(class.typeName, "COW")
     assertEquals(class.band.from, 24)
-    assertEquals(TCShowClasses.getClass(animalSystem, "COW_HOLSTEIN:yearling"), nil, "not a cattle band")
-    assertEquals(TCShowClasses.getClass(animalSystem, "COW_JERSEY:adult"), nil, "not on the map")
+    assertEquals(TCShowClasses.getClass(animalSystem, "COW:female:yearling"), nil, "not a cattle band")
+    assertEquals(TCShowClasses.getClass(animalSystem, "GOAT:female:adult"), nil, "not on the map")
     assertEquals(TCShowClasses.getClass(animalSystem, TCShowClasses.HERD_KEY), nil)
 
     local keys = {}
     for _, listed in ipairs(TCShowClasses.listClasses(animalSystem)) do
         table.insert(keys, listed.key)
     end
-    assertEquals(table.concat(keys, ","), "COW_HOLSTEIN:young,COW_HOLSTEIN:adult,BULL_HOLSTEIN:young,"
-        .. "BULL_HOLSTEIN:adult,COW_ANGUS:young,COW_ANGUS:adult,SHEEP_LANDRACE:young,SHEEP_LANDRACE:yearling,"
-        .. "SHEEP_LANDRACE:adult,HORSE_GRAY:young,HORSE_GRAY:adult")
+    assertEquals(table.concat(keys, ","), "COW:female:young,COW:female:adult,COW:male:young,COW:male:adult,"
+        .. "SHEEP:female:young,SHEEP:female:yearling,SHEEP:female:adult,HORSE:female:young,HORSE:female:adult",
+        "no males' classes where the map has no males")
+    local cows = TCShowClasses.getClass(animalSystem, "COW:female:adult")
+    assertEquals(table.concat(cows.subTypeNames, ","), "COW_HOLSTEIN,COW_ANGUS")
+    assertEquals(cows.group, "COW")
+    assertEquals(cows.sex, "female")
+end)
+
+test("193: the breeders get the ring's slots the players' classes and Best Kept Herd leave", function()
+    setup(false)
+    local max = TCShowRing.MAX_SLOTS
+    assertEquals(TheContractorShowLivestock.getBreederSlots({}, false), max)
+    assertEquals(TheContractorShowLivestock.getBreederSlots({}, true), max - 1, "the herd's")
+    assertEquals(TheContractorShowLivestock.getBreederSlots({ "COW:female:young", "herd" }, true), max - 2,
+        "a player's herd entry is the same slot")
+    assertEquals(TheContractorShowLivestock.getBreederSlots({ "COW:female:young", "herd" }, false), max - 2)
+    local many = {}
+    for i = 1, max + 3 do
+        table.insert(many, "COW:female:" .. i)
+    end
+    assertEquals(TheContractorShowLivestock.getBreederSlots(many, true), 0)
+end)
+
+test("classes (193): every class of the known groups has its show name (heifers, shearling rams, ...); a map's own falls back", function()
+    setup(false)
+    local groups = { { "COW", "COW" }, { "SHEEP", "SHEEP" }, { "PIG", "PIG" }, { "HORSE", "HORSE" } }
+    local named = 0
+    for _, item in ipairs(groups) do
+        local group = { name = item[1], typeName = item[2], adultAge = 12 }
+        for _, sex in ipairs(TCShowClasses.SEXES) do
+            for _, band in ipairs(TCShowClasses.getGroupBands(group)) do
+                local key = TCShowClasses.getNameKey({ group = item[1], sex = sex, band = band })
+                assertEquals(key, string.format("tc_showClass_%s_%s_%s", item[1], sex, band.key))
+                named = named + 1
+            end
+        end
+    end
+    assertEquals(named, 4 + 6 + 4 + 4)
+    local alpacas = { name = "ALPACA", typeName = "ALPACA", adultAge = 12 }
+    assertEquals(TCShowClasses.getNameKey({ group = "ALPACA", sex = "female",
+        band = TCShowClasses.getGroupBands(alpacas)[1] }), nil, "a map's own group: its group, sex and ages")
+end)
+
+test("classes (193): goats and water buffalo never show (and goats never as sheep), RL's sex and breed first, a 167 key migrated", function()
+    setup(false)
+    -- RL's subtypes: a sheep type with goats, sex and breed given.
+    local subTypes = {
+        { name = "SHEEP_LANDRACE", typeIndex = 1, breed = "LANDRACE", gender = "female" },
+        { name = "RAM_LANDRACE", typeIndex = 1, breed = "LANDRACE", gender = "male" },
+        { name = "GOAT", typeIndex = 1, breed = "GOAT", gender = "female", reproductionMinAgeMonth = 8 },
+        { name = "RAM_GOAT", typeIndex = 1, breed = "GOAT", gender = "male" },
+        -- A map's own, no sex or breed given: by its name, as RL has it.
+        { name = "BOAR_SPOTTED", typeIndex = 2 },
+        { name = "PIG_SPOTTED", typeIndex = 2 },
+        -- 193: water buffalo (vanilla's name, no breed given) never show.
+        { name = "COW_WATERBUFFALO", typeIndex = 3 },
+    }
+    local types = { { name = "SHEEP", subTypes = { 1, 2, 3, 4 } }, { name = "PIG", subTypes = { 5, 6 } },
+        { name = "COW", subTypes = { 7 } } }
+    local byName = {}
+    for i, subType in ipairs(subTypes) do
+        subType.subTypeIndex = i
+        byName[subType.name] = subType
+    end
+    local animalSystem = {
+        getTypes = function() return types end,
+        getTypeByIndex = function(_, index) return types[index] end,
+        getSubTypeByIndex = function(_, index) return subTypes[index] end,
+        getSubTypeByName = function(_, name) return byName[name] end,
+    }
+    local function classOf(subType, age)
+        local class = TCShowClasses.getClassFor(animalSystem, { subTypeName = subType, age = age })
+        return class ~= nil and class.key or nil
+    end
+    assertEquals(classOf("SHEEP_LANDRACE", 30), "SHEEP:female:adult")
+    assertEquals(classOf("RAM_LANDRACE", 30), "SHEEP:male:adult")
+    assertEquals(classOf("GOAT", 30), nil, "goats never show, nor as sheep")
+    assertEquals(classOf("RAM_GOAT", 15), nil)
+    assertEquals(classOf("BOAR_SPOTTED", 20), "PIG:male:adult", "a boar by its name")
+    assertEquals(classOf("PIG_SPOTTED", 20), "PIG:female:adult")
+    assertEquals(classOf("COW_WATERBUFFALO", 30), nil, "water buffalo never show")
+
+    local groups, byGroup = TCShowClasses.listGroups(animalSystem)
+    assertEquals(#groups, 2, "sheep and pigs: no goats or buffalo")
+    assertEquals(byGroup.GOAT, nil)
+    assertEquals(#byGroup.SHEEP.breeds, 1, "the goats not among the sheep's breeds")
+    assertEquals(byGroup.PIG.breeds[1].breed, "SPOTTED", "a breed by its name past the first word")
+    assertEquals(byGroup.PIG.breeds[1].male, "BOAR_SPOTTED")
+    assertEquals(byGroup.PIG.breeds[1].female, "PIG_SPOTTED")
+
+    assertEquals(TCShowClasses.migrateKey(animalSystem, "RAM_LANDRACE:adult"), "SHEEP:male:adult")
+    assertEquals(TCShowClasses.migrateKey(animalSystem, "SHEEP_LANDRACE:yearling"), "SHEEP:female:yearling")
+    assertEquals(TCShowClasses.migrateKey(animalSystem, "RAM_GOAT:adult"), nil, "goats don't show")
+    assertEquals(TCShowClasses.migrateKey(animalSystem, "COW_HOLSTEIN:adult"), nil, "not on the map")
+    assertEquals(TCShowClasses.migrateKey(animalSystem, "SHEEP:female:adult"), "SHEEP:female:adult")
+    assertEquals(TCShowClasses.migrateKey(animalSystem, "champion:SHEEP"), "champion:SHEEP")
+    assertEquals(TCShowClasses.getKeyGroup(animalSystem, "PIG:male:adult"), "PIG")
+    assertEquals(TCShowClasses.getKeyGroup(animalSystem, "champion:SHEEP"), "SHEEP")
 end)
 
 test("a vanilla entry's age band takes a month's birthday; age in its prime scores best", function()
@@ -460,7 +557,7 @@ end)
 
 test("vanilla scoring: health most, then age, then the husbandry's productivity", function()
     setup(false)
-    local class = TCShowClasses.getClass(g_currentMission.animalSystem, "COW_HOLSTEIN:young")
+    local class = TCShowClasses.getClass(g_currentMission.animalSystem, "COW:female:young")
     local score, model, stats = TCShowJudging.scoreAnimal(class, { age = 20, health = 100 }, 1)
     assertEquals(model, "vanilla")
     assertNear(score, 100, 0.001)
@@ -476,8 +573,8 @@ end)
 test("RL scoring: genetics first, weight by how near its target (heavier isn't better), a pregnancy where a judge counts it", function()
     setup(true)
     local animalSystem = g_currentMission.animalSystem
-    local heifer = TCShowClasses.getClass(animalSystem, "COW_HOLSTEIN:young")
-    local cow = TCShowClasses.getClass(animalSystem, "COW_HOLSTEIN:adult")
+    local heifer = TCShowClasses.getClass(animalSystem, "COW:female:young")
+    local cow = TCShowClasses.getClass(animalSystem, "COW:female:adult")
     local function read(def)
         local animal = rlAnimal(def)
         return { age = animal.age, health = animal.health,
@@ -559,23 +656,23 @@ test("entering: open, a company's, a class its animals show in, two a class and 
     local function problem(farmId, classKey, husbandry)
         return (livestock:getEntryProblem(farmId, { classKey = classKey, husbandry = husbandry }))
     end
-    assertEquals(problem(1, "COW_HOLSTEIN:young", barn), P.noShow)
+    assertEquals(problem(1, "COW:female:young", barn), P.noShow)
     announce(world)
-    assertEquals(problem(3, "COW_HOLSTEIN:young", barn), P.noCompany)
-    assertEquals(problem(2, "COW_HOLSTEIN:young", barn), P.noHusbandry, "not theirs")
-    assertEquals(problem(1, "COW_JERSEY:adult", barn), P.noClass)
-    assertEquals(problem(1, "BULL_HOLSTEIN:adult", barn), P.noAnimal, "none of them")
+    assertEquals(problem(3, "COW:female:young", barn), P.noCompany)
+    assertEquals(problem(2, "COW:female:young", barn), P.noHusbandry, "not theirs")
+    assertEquals(problem(1, "GOAT:female:adult", barn), P.noClass)
+    assertEquals(problem(1, "COW:male:adult", barn), P.noAnimal, "none of them")
 
     local classes = TheContractorShowLivestock.getHusbandryClasses(barn)
     assertEquals(#classes, 2)
-    assertEquals(classes[1].classKey, "COW_HOLSTEIN:young")
+    assertEquals(classes[1].classKey, "COW:female:young")
     assertEquals(classes[1].count, 2)
 
-    assertTrue(enter(world, 1, "COW_HOLSTEIN:young", barn) ~= nil)
-    assertTrue(enter(world, 1, "COW_HOLSTEIN:young", barn) ~= nil, "both heifers")
-    assertEquals(problem(1, "COW_HOLSTEIN:young", barn), P.limit)
-    assertTrue(enter(world, 1, "COW_HOLSTEIN:adult", barn) ~= nil)
-    assertEquals(select(2, enter(world, 1, "COW_HOLSTEIN:adult", barn)), P.noAnimal, "only one cow")
+    assertTrue(enter(world, 1, "COW:female:young", barn) ~= nil)
+    assertTrue(enter(world, 1, "COW:female:young", barn) ~= nil, "both heifers")
+    assertEquals(problem(1, "COW:female:young", barn), P.limit)
+    assertTrue(enter(world, 1, "COW:female:adult", barn) ~= nil)
+    assertEquals(select(2, enter(world, 1, "COW:female:adult", barn)), P.noAnimal, "only one cow")
     assertTrue(enter(world, 1, TCShowClasses.HERD_KEY, barn) ~= nil)
     assertEquals(problem(1, TCShowClasses.HERD_KEY, barn), P.limit)
     assertEquals(#livestock:getFarmEntries(1), 4)
@@ -590,43 +687,43 @@ test("entering: open, a company's, a class its animals show in, two a class and 
     -- on the ring's timetable adds it, with a few farmers in it.
     runToDay(world, CLOSE_DAY)
     local event = world.tc.Show:getEvent()
-    assertEquals(problem(1, "COW_HOLSTEIN:young", barn), nil, "late, its class is in the ring")
+    assertEquals(problem(1, "COW:female:young", barn), nil, "late, its class is in the ring")
     assertEquals(livestock:getWindowProblem(event, TCShowClasses.HERD_KEY), nil)
     local heifers = addHusbandry(world, { clusters = { cluster("BULL_HOLSTEIN", 1, 30, 90) } })
-    assertEquals(TCShowRing.findSlot(livestock.timetable, "BULL_HOLSTEIN:adult"), nil, "not running yet")
-    assertTrue(enter(world, 1, "BULL_HOLSTEIN:adult", heifers) ~= nil, "a late entry in a new class")
-    assertTrue(TCShowRing.findSlot(livestock.timetable, "BULL_HOLSTEIN:adult") ~= nil, "added to the ring")
+    assertEquals(TCShowRing.findSlot(livestock.timetable, "COW:male:adult"), nil, "not running yet")
+    assertTrue(enter(world, 1, "COW:male:adult", heifers) ~= nil, "a late entry in a new class")
+    assertTrue(TCShowRing.findSlot(livestock.timetable, "COW:male:adult") ~= nil, "added to the ring")
     local farmers = 0
     for _, farmerEntry in ipairs(livestock.farmerEntries) do
-        if farmerEntry.classKey == "BULL_HOLSTEIN:adult" then
+        if farmerEntry.classKey == "COW:male:adult" then
             farmers = farmers + 1
         end
     end
     assertTrue(farmers > 0, "farmers in it too")
-    assertTrue(enter(world, 1, "COW_HOLSTEIN:young", barn) ~= nil, "a late entry")
+    assertTrue(enter(world, 1, "COW:female:young", barn) ~= nil, "a late entry")
     runToDay(world, SHOW_DAY)
     setMinute(world, TheContractorShow.ENTRY_CLOSE_MINUTE - 1)
-    assertEquals(livestock:getWindowProblem(event, "COW_HOLSTEIN:young"), nil, "on the morning")
+    assertEquals(livestock:getWindowProblem(event, "COW:female:young"), nil, "on the morning")
     assertEquals(livestock:getWindowProblem(event, TCShowClasses.HERD_KEY), nil)
     assertEquals(livestock:withdraw(1, livestock:getFarmEntries(1)[1].id), nil, "withdrawn late")
     -- 190: past 09:30, a class on the timetable until it's called into the
     -- ring; no new class, and the timetable's fixed.
     setMinute(world, TheContractorShow.ENTRY_CLOSE_MINUTE)
-    local slot = TCShowRing.findSlot(livestock.timetable, "COW_HOLSTEIN:young")
+    local slot = TCShowRing.findSlot(livestock.timetable, "COW:female:young")
     assertTrue(slot ~= nil)
-    assertEquals(livestock:getRingMinute("COW_HOLSTEIN:young"), slot.from)
-    assertEquals(problem(1, "COW_HOLSTEIN:young", barn), nil, "until its class is called")
-    assertEquals(livestock:getWindowProblem(event, "BULL_HOLSTEIN:young"), P.notRunning, "no new class now")
+    assertEquals(livestock:getRingMinute("COW:female:young"), slot.from)
+    assertEquals(problem(1, "COW:female:young", barn), nil, "until its class is called")
+    assertEquals(livestock:getWindowProblem(event, "COW:male:young"), P.notRunning, "no new class now")
     local before = #livestock.timetable
-    assertTrue(enter(world, 1, "COW_HOLSTEIN:young", barn) ~= nil, "entered after 09:30")
+    assertTrue(enter(world, 1, "COW:female:young", barn) ~= nil, "entered after 09:30")
     assertEquals(#livestock.timetable, before, "the timetable's fixed")
-    assertEquals(TCShowRing.findSlot(livestock.timetable, "COW_HOLSTEIN:young").from, slot.from, "its time kept")
+    assertEquals(TCShowRing.findSlot(livestock.timetable, "COW:female:young").from, slot.from, "its time kept")
     assertTrue(livestock:isEntryWindow(event))
     setMinute(world, slot.from)
-    assertEquals(problem(1, "COW_HOLSTEIN:young", barn), P.inRing, "closed once it's called")
+    assertEquals(problem(1, "COW:female:young", barn), P.inRing, "closed once it's called")
     local entered = nil
     for _, entry in ipairs(livestock:getFarmEntries(1)) do
-        if entry.classKey == "COW_HOLSTEIN:young" then
+        if entry.classKey == "COW:female:young" then
             entered = entry
         end
     end
@@ -649,13 +746,13 @@ test("entering with RL: the animal by its key, in its own class, not sick, not t
     local function problem(classKey, animalKey)
         return (livestock:getEntryProblem(1, { classKey = classKey, husbandry = barn, animalKey = animalKey }))
     end
-    assertEquals(problem("COW_HOLSTEIN:young", nil), P.noAnimal, "RL's animals go by name")
-    assertEquals(problem("COW_HOLSTEIN:young", rlKey("100002")), P.sick)
-    assertEquals(problem("COW_HOLSTEIN:young", rlKey("100003")), P.wrongClass)
-    assertEquals(problem("COW_HOLSTEIN:young", rlKey("999")), P.noAnimal)
-    local entry = enter(world, 1, "COW_HOLSTEIN:young", barn, rlKey("100001"))
+    assertEquals(problem("COW:female:young", nil), P.noAnimal, "RL's animals go by name")
+    assertEquals(problem("COW:female:young", rlKey("100002")), P.sick)
+    assertEquals(problem("COW:female:young", rlKey("100003")), P.wrongClass)
+    assertEquals(problem("COW:female:young", rlKey("999")), P.noAnimal)
+    local entry = enter(world, 1, "COW:female:young", barn, rlKey("100001"))
     assertEquals(entry.name, "Daisy")
-    assertEquals(problem("COW_HOLSTEIN:young", rlKey("100001")), P.alreadyEntered)
+    assertEquals(problem("COW:female:young", rlKey("100001")), P.alreadyEntered)
     -- The sick one isn't offered.
     local classes = TheContractorShowLivestock.getHusbandryClasses(barn)
     assertEquals(classes[1].count, 1)
@@ -677,11 +774,11 @@ test("the entry form without RL: the herd, then a row a class with its best anim
     assertEquals(rows[1].kind, "herd")
     assertEquals(rows[1].readings.productivity, 0.8)
     assertEquals(rows[2].kind, "group")
-    assertEquals(rows[2].classKey, "COW_HOLSTEIN:young")
+    assertEquals(rows[2].classKey, "COW:female:young")
     assertEquals(rows[2].count, 3)
     assertEquals(rows[2].read.health, 95, "the best of them")
     assertEquals(rows[2].maxPicks, 2)
-    assertEquals(rows[3].classKey, "COW_HOLSTEIN:adult")
+    assertEquals(rows[3].classKey, "COW:female:adult")
     assertEquals(rows[3].maxPicks, 1, "only one cow")
 
     local picks = {}
@@ -694,8 +791,8 @@ test("the entry form without RL: the herd, then a row a class with its best anim
     local entries = TheContractorShowLivestock.getPickedEntries(rows, picks)
     assertEquals(#entries, 4)
     assertEquals(entries[1].classKey, TCShowClasses.HERD_KEY)
-    assertEquals(entries[2].classKey, "COW_HOLSTEIN:young")
-    assertEquals(entries[3].classKey, "COW_HOLSTEIN:young")
+    assertEquals(entries[2].classKey, "COW:female:young")
+    assertEquals(entries[3].classKey, "COW:female:young")
     assertEquals(entries[2].animalKey, nil)
     for _, entry in ipairs(entries) do
         assertTrue(enter(world, 1, entry.classKey, barn, entry.animalKey) ~= nil, "each entered as picked")
@@ -733,7 +830,7 @@ test("the entry form with RL: an animal a row, by name in its class, sick and en
     } })
     announce(world)
     local event = world.tc.Show:getEvent()
-    enter(world, 1, "COW_HOLSTEIN:young", barn, rlKey("100004"))
+    enter(world, 1, "COW:female:young", barn, rlKey("100004"))
     local rows, individual = livestock:getEntryRows(1, barn, event)
     assertTrue(individual)
     assertEquals(#rows, 6, "the herd and five cows; the castrated bull has no class")
@@ -744,7 +841,7 @@ test("the entry form with RL: an animal a row, by name in its class, sick and en
     assertEquals(table.concat(names, ","), "Ash,Bella,Clover,Daisy,Molly", "a class's by name, the young first")
     assertEquals(rows[3].problem, P.sick)
     assertEquals(rows[4].problem, P.alreadyEntered)
-    assertEquals(rows[6].classKey, "COW_HOLSTEIN:adult")
+    assertEquals(rows[6].classKey, "COW:female:adult")
     assertTrue(rows[6].breeding, "in milk counts for a cow")
     assertTrue(not rows[2].breeding)
 
@@ -760,7 +857,7 @@ test("the entry form with RL: an animal a row, by name in its class, sick and en
     assertEquals(#entries, 2)
     assertEquals(entries[1].animalKey, rlKey("100005"))
     assertEquals(entries[2].animalKey, rlKey("100001"))
-    assertEquals(entries[2].classKey, "COW_HOLSTEIN:adult")
+    assertEquals(entries[2].classKey, "COW:female:adult")
 end)
 
 test("the entry form: a trailer has no herd row; closed classes say so", function()
@@ -789,7 +886,7 @@ test("188: entering from a livestock trailer, the animals loaded already; a herd
     local barn = addHusbandry(world, { productivity = 1 })
     announce(world)
     runToDay(world, CLOSE_DAY - 1)
-    enter(world, 2, "COW_HOLSTEIN:young", addHusbandry(world, { farmId = 2,
+    enter(world, 2, "COW:female:young", addHusbandry(world, { farmId = 2,
         clusters = { cluster("COW_HOLSTEIN", 1, 20, 90) } }))
     runToDay(world, SHOW_DAY)
     setMinute(world, 8 * 60)
@@ -798,13 +895,13 @@ test("188: entering from a livestock trailer, the animals loaded already; a herd
     assertEquals(sources[#sources], trailer, "the farm's trailer after its barns")
     assertEquals(#TCShowAnimals.getFarmSources(3), 0, "only a farm's own")
     local classes = TheContractorShowLivestock.getHusbandryClasses(trailer)
-    assertEquals(classes[1].classKey, "COW_HOLSTEIN:young")
+    assertEquals(classes[1].classKey, "COW:female:young")
     assertEquals((livestock:getEntryProblem(1, { classKey = TCShowClasses.HERD_KEY, husbandry = trailer })),
         P.noHusbandry, "Best Kept Herd from a barn only")
-    local entry = world.tc.ShowLivestock:enter(1, "COW_HOLSTEIN:young", trailer.id)
+    local entry = world.tc.ShowLivestock:enter(1, "COW:female:young", trailer.id)
     assertTrue(entry ~= nil, "entered from the trailer")
     assertEquals(entry.husbandryId, nil, "no barn kept")
-    assertEquals(select(2, world.tc.ShowLivestock:enter(1, "COW_HOLSTEIN:young", trailer.id)), P.noAnimal,
+    assertEquals(select(2, world.tc.ShowLivestock:enter(1, "COW:female:young", trailer.id)), P.noAnimal,
         "only one heifer in it")
     -- A herd entered on the morning is read as it stands then.
     local herd = enter(world, 1, TCShowClasses.HERD_KEY, barn)
@@ -821,7 +918,7 @@ test("when entries close farmers fill the players' classes, a few of their own a
     local livestock = world.tc.ShowLivestock
     local barn = addHusbandry(world, { clusters = { cluster("COW_HOLSTEIN", 1, 20, 90) } })
     announce(world)
-    enter(world, 1, "COW_HOLSTEIN:young", barn)
+    enter(world, 1, "COW:female:young", barn)
     runToDay(world, CLOSE_DAY - 1)
     assertEquals(#livestock.farmerEntries, 0, "not before")
     runToDay(world, CLOSE_DAY)
@@ -834,8 +931,8 @@ test("when entries close farmers fill the players' classes, a few of their own a
         byClass[farmerEntry.classKey] = byClass[farmerEntry.classKey] + 1
         assertEquals(farmerEntry.score, farmerEntry.classKey == TCShowClasses.HERD_KEY and 65 or 77, "the middle roll")
     end
-    assertEquals(order[1], "COW_HOLSTEIN:young")
-    assertEquals(byClass["COW_HOLSTEIN:young"], 3)
+    assertEquals(order[1], "COW:female:young")
+    assertEquals(byClass["COW:female:young"], 3)
     assertEquals(#order, 1 + TheContractorShowLivestock.FARMER_ONLY_CLASSES + 1)
     assertEquals(order[#order], TCShowClasses.HERD_KEY)
     -- Each farmer who entered has a trait, rolled once and kept.
@@ -866,9 +963,9 @@ local function twoFarmShow(world)
     local barn2 = addHusbandry(world, { farmId = 2, name = "High Barn", clusters = {
         cluster("COW_HOLSTEIN", 1, 20, 90) } })
     announce(world)
-    local first = enter(world, 1, "COW_HOLSTEIN:young", barn1)
-    local second = enter(world, 1, "COW_HOLSTEIN:young", barn1)
-    local other = enter(world, 2, "COW_HOLSTEIN:young", barn2)
+    local first = enter(world, 1, "COW:female:young", barn1)
+    local second = enter(world, 1, "COW:female:young", barn1)
+    local other = enter(world, 2, "COW:female:young", barn2)
     return barn1, barn2, first, second, other
 end
 
@@ -892,7 +989,7 @@ test("judged in the ring at its class's time from the trailers stopped in the li
     assertEquals(livestock.ring, nil)
     -- 188: the heifers first in the ring, at 10:00; Best Kept Herd after.
     local slot = livestock.timetable[1]
-    assertEquals(slot.key, "COW_HOLSTEIN:young")
+    assertEquals(slot.key, "COW:female:young")
     assertEquals(slot.from, TCShowRing.START_MINUTE)
     assertEquals(livestock.timetable[#livestock.timetable].key, TCShowClasses.HERD_KEY)
     setHour(world, 10)
@@ -925,7 +1022,7 @@ test("judged in the ring at its class's time from the trailers stopped in the li
     assertEquals(noticesFor(world, 2), 1)
     assertTrue(not livestock.judged)
 
-    placeClass(world, "COW_HOLSTEIN:young")
+    placeClass(world, "COW:female:young")
     assertEquals(first.placing, 1)
     assertEquals(first.stats[1].key, "health")
     assertEquals(second.placing, 4, "behind two farmers at 77")
@@ -940,7 +1037,7 @@ test("judged in the ring at its class's time from the trailers stopped in the li
     assertEquals(livestock.slotStates[1], TCShowRing.STATE.OVER)
 
     setHour(world, 16)
-    local heifers = placingsFor(world, "COW_HOLSTEIN:young")
+    local heifers = placingsFor(world, "COW:female:young")
     assertEquals(#heifers, 4)
     assertEquals(heifers[1].farmId, 1)
     assertEquals(heifers[1].titleKey, TheContractorShowLivestock.TITLE_KEY)
@@ -1013,7 +1110,7 @@ test("a no-show costs nothing, an empty class doesn't run, and the farmers' clas
     for _, placing in ipairs(world.tc.Show:getResults().placings) do
         assertTrue(entered[placing.titleArg] or TCShowClasses.isChampionKey(placing.titleArg), placing.titleArg)
     end
-    assertEquals(#placingsFor(world, "COW_HOLSTEIN:young"), 3, "three farmers only")
+    assertEquals(#placingsFor(world, "COW:female:young"), 3, "three farmers only")
 end)
 
 test("RL: the entered animal found by its key in the trailer, a sick one turned away by the vet", function()
@@ -1024,21 +1121,21 @@ test("RL: the entered animal found by its key in the trailer, a sick one turned 
     local bess = rlAnimal({ uniqueId = "100002", name = "Bess", age = 20 })
     local barn = addHusbandry(world, { clusters = { daisy, bess } })
     announce(world)
-    local daisyEntry = enter(world, 1, "COW_HOLSTEIN:young", barn, rlKey("100001"))
-    local bessEntry = enter(world, 1, "COW_HOLSTEIN:young", barn, rlKey("100002"))
+    local daisyEntry = enter(world, 1, "COW:female:young", barn, rlKey("100001"))
+    local bessEntry = enter(world, 1, "COW:female:young", barn, rlKey("100002"))
     runToDay(world, SHOW_DAY)
     bess.sick = true
     -- Another heifer of the same breed doesn't stand in for Daisy.
     addTrailer(world, { rlAnimal({ uniqueId = "100009", age = 20 }), bess, daisy }, { farmId = 1, bay = 4 })
     setHour(world, 10)
     assertEquals(bessEntry.status, TheContractorShowLivestock.STATUS.SICK)
-    placeClass(world, "COW_HOLSTEIN:young")
+    placeClass(world, "COW:female:young")
     assertEquals(daisyEntry.placing, 1)
     assertEquals(daisyEntry.stats[1].key, "quality")
     assertEquals(daisyEntry.stats[1].value, 1.5)
     assertEquals(livestock.farmerEntries[1].model, "rl")
     setHour(world, 16)
-    assertEquals(placingsFor(world, "COW_HOLSTEIN:young")[1].entrant, "Daisy")
+    assertEquals(placingsFor(world, "COW:female:young")[1].entrant, "Daisy")
 end)
 
 test("supreme champion: the best class winner of a type with two classes run, paid the most", function()
@@ -1046,8 +1143,8 @@ test("supreme champion: the best class winner of a type with two classes run, pa
     local livestock = world.tc.ShowLivestock
     local barn = addHusbandry(world, { clusters = { cluster("COW_HOLSTEIN", 1, 20, 100), cluster("COW_HOLSTEIN", 1, 40, 60) } })
     announce(world)
-    local heifer = enter(world, 1, "COW_HOLSTEIN:young", barn)
-    local cow = enter(world, 1, "COW_HOLSTEIN:adult", barn)
+    local heifer = enter(world, 1, "COW:female:young", barn)
+    local cow = enter(world, 1, "COW:female:adult", barn)
     runToDay(world, SHOW_DAY)
     addTrailer(world, { cluster("COW_HOLSTEIN", 1, 20, 100), cluster("COW_HOLSTEIN", 1, 40, 60) }, { farmId = 1, bay = 1 })
     setHour(world, 16)
@@ -1277,8 +1374,9 @@ test("pens: given out at set-out to the farmers' animals only (188: never a play
     for _, farmerEntry in ipairs(livestock.farmerEntries) do
         if farmerEntry.pen ~= nil then
             held = held + 1
-            assertEquals(livestock.pens[farmerEntry.pen].subTypeName,
-                TCShowClasses.getClass(g_currentMission.animalSystem, farmerEntry.classKey).subTypeName)
+            -- 193: a breed of its class's.
+            assertTrue(TCShowClasses.isInClass(TCShowClasses.getClass(g_currentMission.animalSystem,
+                farmerEntry.classKey), livestock.pens[farmerEntry.pen].subTypeName))
         end
     end
     assertEquals(held, #farmers)
@@ -1329,8 +1427,8 @@ test("the ring: an RL animal by its key with its own coat; a sick one turned awa
     local bess = rlAnimal({ uniqueId = "100002", name = "Bess", age = 20 })
     local barn = addHusbandry(world, { clusters = { daisy, bess } })
     announce(world)
-    enter(world, 1, "COW_HOLSTEIN:young", barn, rlKey("100001"))
-    enter(world, 1, "COW_HOLSTEIN:young", barn, rlKey("100002"))
+    enter(world, 1, "COW:female:young", barn, rlKey("100001"))
+    enter(world, 1, "COW:female:young", barn, rlKey("100002"))
     runToDay(world, SHOW_DAY)
     bess.sick = true
     addTrailer(world, { rlAnimal({ uniqueId = "100009", age = 20 }), bess, daisy }, { farmId = 1, bay = 4 })
@@ -1353,7 +1451,7 @@ test("pens: once placed, the farmers' pens have their placings; every machine ha
     for _, pen in ipairs(livestock.pens) do
         assertEquals(pen.placing, nil, "not till it's placed")
     end
-    placeClass(world, "COW_HOLSTEIN:young")
+    placeClass(world, "COW:female:young")
     -- Farm 1's best 1st; two farmers at 77, 2nd and 3rd.
     local placed = {}
     for _, number in ipairs(farmerPens(livestock)) do
@@ -1401,8 +1499,8 @@ test("the ring: a supreme champion's line is its type's class winners, a player'
     local barn = addHusbandry(world, { farmId = 1, clusters = {
         cluster("COW_HOLSTEIN", 1, 20, 100), cluster("BULL_HOLSTEIN", 1, 20, 100) } })
     announce(world)
-    enter(world, 1, "COW_HOLSTEIN:young", barn)
-    enter(world, 1, "BULL_HOLSTEIN:young", barn)
+    enter(world, 1, "COW:female:young", barn)
+    enter(world, 1, "COW:male:young", barn)
     runToDay(world, SHOW_DAY)
     addTrailer(world, { cluster("COW_HOLSTEIN", 1, 20, 100), cluster("BULL_HOLSTEIN", 1, 20, 100) }, { farmId = 1, bay = 1 })
     setHour(world, 10)
@@ -1429,7 +1527,7 @@ test("pens and the ring survive a save and load mid-class; a deleted farm's anim
     runToDay(world, SHOW_DAY)
     addTrailer(world, { cluster("COW_HOLSTEIN", 2, 20, 100) }, { farmId = 1, bay = 1 })
     setHour(world, 10)
-    placeClass(world, "COW_HOLSTEIN:young")
+    placeClass(world, "COW:female:young")
     assertTrue(#lineLooks(livestock) > 0)
 
     local xmlFile = {}
@@ -1591,7 +1689,7 @@ test("188: the breeders enter their own animals in place of the farmers' rolls, 
     local livestock = world.tc.ShowLivestock
     local barn = addHusbandry(world, { clusters = { cluster("COW_HOLSTEIN", 1, 20, 100) } })
     announce(world)
-    enter(world, 1, "COW_HOLSTEIN:young", barn)
+    enter(world, 1, "COW:female:young", barn)
     runToDay(world, CLOSE_DAY)
     local breeders = world.pen.breeders
     assertTrue(#breeders > 0, "breeders come")
@@ -1630,13 +1728,13 @@ test("188: the breeders enter their own animals in place of the farmers' rolls, 
     end
     assertTrue(#rowEntries <= TheContractorShowLivestock.getPensPerRow())
     for _, farmerEntry in ipairs(rowEntries) do
-        assertTrue(classes[farmerEntry.classKey] or farmerEntry.classKey == "COW_HOLSTEIN:young",
+        assertTrue(classes[farmerEntry.classKey] or farmerEntry.classKey == "COW:female:young",
             "in a class running")
     end
     -- The timetable: the players' class, the breeders' classes, the
     -- champions after their types', the herd last, from 10:00.
     local timetable = livestock.timetable
-    assertTrue(TCShowRing.findSlot(timetable, "COW_HOLSTEIN:young") ~= nil)
+    assertTrue(TCShowRing.findSlot(timetable, "COW:female:young") ~= nil)
     for classKey in pairs(classes) do
         assertTrue(TCShowRing.findSlot(timetable, classKey) ~= nil, classKey .. " runs")
     end
@@ -1644,7 +1742,7 @@ test("188: the breeders enter their own animals in place of the farmers' rolls, 
     assertEquals(timetable[#timetable].key, TCShowClasses.HERD_KEY)
     assertTrue(#timetable <= TCShowRing.MAX_SLOTS)
     local _, champion = TCShowRing.findSlot(timetable, TCShowClasses.getChampionKey("COW"))
-    local _, adult = TCShowRing.findSlot(timetable, "COW_HOLSTEIN:adult")
+    local _, adult = TCShowRing.findSlot(timetable, "COW:female:adult")
     assertTrue(champion ~= nil and adult ~= nil and champion > adult, "the champion after its type's classes")
     -- Every machine has which animal's in which class, never a score.
     local stream = world:newStream()
@@ -1673,13 +1771,13 @@ test("188: no room for breeders: the farmers enter as 167 had it", function()
     world.tc.BreedersPen = pen
     local barn = addHusbandry(world, { clusters = { cluster("COW_HOLSTEIN", 1, 20, 100) } })
     announce(world)
-    enter(world, 1, "COW_HOLSTEIN:young", barn)
+    enter(world, 1, "COW:female:young", barn)
     runToDay(world, CLOSE_DAY)
     assertEquals(#pen.breeders, 0, "a 120 x 60 m showground has no room")
     local rolled = 0
     for _, farmerEntry in ipairs(world.tc.ShowLivestock.farmerEntries) do
         assertEquals(farmerEntry.breeder, nil)
-        if farmerEntry.classKey == "COW_HOLSTEIN:young" then
+        if farmerEntry.classKey == "COW:female:young" then
             rolled = rolled + 1
         end
     end
@@ -1691,7 +1789,7 @@ test("188: the ring: a class's breeders' animals in the line with the player's, 
     local livestock = world.tc.ShowLivestock
     local barn = addHusbandry(world, { clusters = { cluster("COW_HOLSTEIN", 1, 20, 100) } })
     announce(world)
-    local heifer = enter(world, 1, "COW_HOLSTEIN:young", barn)
+    local heifer = enter(world, 1, "COW:female:young", barn)
     runToDay(world, SHOW_DAY)
     addTrailer(world, { cluster("COW_HOLSTEIN", 1, 20, 100) }, { farmId = 1, bay = 1 })
     assertTrue(world.scene.breeders ~= nil and #world.scene.breeders == #world.pen.breeders, "their pens laid out")
@@ -1705,17 +1803,19 @@ test("188: the ring: a class's breeders' animals in the line with the player's, 
     end
     assertTrue(shown > 0)
 
-    local breederEntries = breederEntriesIn(livestock, "COW_HOLSTEIN:young")
+    local breederEntries = breederEntriesIn(livestock, "COW:female:young")
     assertTrue(#breederEntries > 0)
     local mine = breederEntries[1]
-    local slot = TCShowRing.findSlot(livestock.timetable, "COW_HOLSTEIN:young")
-    assertEquals(livestock:getHeldUntil(mine.breeder, mine.animal), slot.to, "held till its class is over")
+    local slot = TCShowRing.findSlot(livestock.timetable, "COW:female:young")
+    local heldTill, heldFor = livestock:getHeldUntil(mine.breeder, mine.animal)
+    assertEquals(heldTill, slot.to, "held till its class is over")
+    assertEquals(heldFor, "COW:female:young", "held for its class")
 
     setHour(world, 10)
-    assertEquals(livestock.timetable[livestock.ring.slot].key, "COW_HOLSTEIN:young")
+    assertEquals(livestock.timetable[livestock.ring.slot].key, "COW:female:young")
     local fromRow = 0
     for _, farmerEntry in ipairs(livestock.farmerEntries) do
-        if farmerEntry.breeder == nil and farmerEntry.pen ~= nil and farmerEntry.classKey == "COW_HOLSTEIN:young" then
+        if farmerEntry.breeder == nil and farmerEntry.pen ~= nil and farmerEntry.classKey == "COW:female:young" then
             fromRow = fromRow + 1
         end
     end
@@ -1726,7 +1826,7 @@ test("188: the ring: a class's breeders' animals in the line with the player's, 
         assertTrue(animal.id ~= mine.animal, "a breeder's in the ring isn't in their pen")
     end
 
-    placeClass(world, "COW_HOLSTEIN:young")
+    placeClass(world, "COW:female:young")
     -- The player's healthy heifer in its prime beats the premium rolls.
     assertEquals(heifer.placing, 1)
     assertEquals(mine.placing, 2)
@@ -1745,7 +1845,7 @@ test("188: the ring: a class's breeders' animals in the line with the player's, 
     assertTrue(back, "back in its pen")
 
     -- A client has the breeders' placings and the ring, never a score.
-    setMinute(world, TCShowRing.findSlot(livestock.timetable, "COW_HOLSTEIN:adult").from)
+    setMinute(world, TCShowRing.findSlot(livestock.timetable, "COW:female:adult").from)
     local stream = world:newStream()
     TheContractorShowLivestock.writeState(stream, livestock)
     local client = TheContractorShowLivestock.new()
@@ -1785,10 +1885,29 @@ test("188: the ring: a class's breeders' animals in the line with the player's, 
 
     -- At 16:00 the breeders' placings are in the results under their breeds.
     setHour(world, 16)
-    local heifers = placingsFor(world, "COW_HOLSTEIN:young")
+    local heifers = placingsFor(world, "COW:female:young")
     assertEquals(heifers[1].farmId, 1)
     assertEquals(heifers[2].farmerId, mine.farmerId)
     assertTrue(heifers[2].entrant ~= "", "named by its breed")
+end)
+
+test("188: a breeder's class winner is held for its type's champion, and says so", function()
+    setup()
+    local livestock = TheContractorShowLivestock.new()
+    local championKey = TCShowClasses.getChampionKey("COW")
+    livestock.timetable = TCShowRing.buildTimetable({ "COW:female:young", "COW:female:adult", championKey })
+    livestock.slotStates = { TCShowRing.STATE.OVER, TCShowRing.STATE.WAITING, TCShowRing.STATE.WAITING }
+    livestock.farmerEntries = {
+        { classKey = "COW:female:young", farmerId = 2, breeder = 1, animal = 7, placing = 1 },
+        { classKey = "COW:female:young", farmerId = 3, breeder = 2, animal = 8, placing = 2 },
+    }
+    local championSlot = TCShowRing.findSlot(livestock.timetable, championKey)
+    local till, heldFor = livestock:getHeldUntil(1, 7)
+    assertEquals(till, championSlot.to, "the winner's held till the champion's over")
+    assertEquals(heldFor, championKey)
+    assertEquals(livestock:getHeldUntil(2, 8), nil, "the runner-up's free once its class is over")
+    livestock.slotStates[3] = TCShowRing.STATE.OVER
+    assertEquals(livestock:getHeldUntil(1, 7), nil, "free once the champion's judged")
 end)
 
 test("188: with RL, a breeder's entry is judged on the real animal in their trailer; one sold or sick before its class is out", function()
@@ -1833,11 +1952,16 @@ test("190: the livestock steward: entries from the farm's trailers in the drop-o
     local livestock = tc.ShowLivestock
     local R, A = TCShowStands.REQUEST, TCShowStands.ANSWER
     local P = TheContractorShowLivestock.PROBLEMS
+    -- The farmers enter no classes of their own, so the bulls' isn't on the
+    -- timetable.
+    local farmerOnly = TheContractorShowLivestock.FARMER_ONLY_CLASSES
+    TheContractorShowLivestock.FARMER_ONLY_CLASSES = 0
     announce(world)
     runToDay(world, CLOSE_DAY - 1)
-    enter(world, 2, "COW_HOLSTEIN:young", addHusbandry(world, { farmId = 2,
+    enter(world, 2, "COW:female:young", addHusbandry(world, { farmId = 2,
         clusters = { cluster("COW_HOLSTEIN", 1, 20, 90) } }))
     runToDay(world, SHOW_DAY)
+    TheContractorShowLivestock.FARMER_ONLY_CLASSES = farmerOnly
     setMinute(world, 9 * 60)
 
     assertEquals(TCShowStewardWorld.getOpening(3).line, "stewardNoCompany")
@@ -1848,7 +1972,7 @@ test("190: the livestock steward: entries from the farm's trailers in the drop-o
     addTrailer(world, { cluster("COW_HOLSTEIN", 2, 20, 100) }, { farmId = 2, bay = 2 })
     assertEquals(TCShowStewardWorld.getOpening(1).line, "stewardNoTrailer")
     assertEquals(select(1, tc.ShowStands:handleRequest(1, R.ENTER_ANIMAL, away.id,
-        { classKey = "COW_HOLSTEIN:young" })), A.NOT_IN_ZONE)
+        { classKey = "COW:female:young" })), A.NOT_IN_ZONE)
 
     -- Two heifers and a bull in farm 1's trailer in the zone.
     local trailer = addTrailer(world, { cluster("COW_HOLSTEIN", 2, 20, 100), cluster("BULL_HOLSTEIN", 1, 30, 100) },
@@ -1860,18 +1984,18 @@ test("190: the livestock steward: entries from the farm's trailers in the drop-o
         assertEquals(offer.trailer, trailer, "only the trailer in the zone")
         byClass[offer.classKey] = offer
     end
-    assertEquals(byClass["COW_HOLSTEIN:young"].count, 2)
-    assertTrue(byClass["BULL_HOLSTEIN:adult"] ~= nil, "a class not running yet, before 09:30")
+    assertEquals(byClass["COW:female:young"].count, 2)
+    assertTrue(byClass["COW:male:adult"] ~= nil, "a class not running yet, before 09:30")
 
     -- Entered: the answer names the class's time in the ring.
-    local answer, value = tc.ShowStands:handleRequest(1, R.ENTER_ANIMAL, trailer.id, { classKey = "COW_HOLSTEIN:young" })
+    local answer, value = tc.ShowStands:handleRequest(1, R.ENTER_ANIMAL, trailer.id, { classKey = "COW:female:young" })
     assertEquals(answer, A.ANIMAL_ENTERED)
     local entry = livestock:getEntry(value)
     assertEquals(entry.farmId, 1)
-    assertEquals(entry.classKey, "COW_HOLSTEIN:young")
-    local said = TCShowStewardWorld.getAnswerLine(answer, value, "COW_HOLSTEIN:young")
+    assertEquals(entry.classKey, "COW:female:young")
+    local said = TCShowStewardWorld.getAnswerLine(answer, value, "COW:female:young")
     assertEquals(said.line, "stewardEntered")
-    assertEquals(said.args[2], TCShowRing.formatMinute(livestock:getRingMinute("COW_HOLSTEIN:young")))
+    assertEquals(said.args[2], TCShowRing.formatMinute(livestock:getRingMinute("COW:female:young")))
 
     -- Past 09:30 the bull's class isn't on the timetable, so it's not offered;
     -- the heifers' still is, until it's called.
@@ -1880,17 +2004,17 @@ test("190: the livestock steward: entries from the farm's trailers in the drop-o
     for _, offer in ipairs(TCShowStewardWorld.getOffers(1)) do
         byClass[offer.classKey] = offer
     end
-    assertEquals(byClass["BULL_HOLSTEIN:adult"], nil)
-    assertTrue(byClass["COW_HOLSTEIN:young"] ~= nil)
-    answer, value = tc.ShowStands:handleRequest(1, R.ENTER_ANIMAL, trailer.id, { classKey = "BULL_HOLSTEIN:adult" })
+    assertEquals(byClass["COW:male:adult"], nil)
+    assertTrue(byClass["COW:female:young"] ~= nil)
+    answer, value = tc.ShowStands:handleRequest(1, R.ENTER_ANIMAL, trailer.id, { classKey = "COW:male:adult" })
     assertEquals(answer, A.ANIMAL_REFUSED)
     assertEquals(TheContractorShowLivestock.getProblemByIndex(value), P.notRunning)
-    assertEquals(TCShowStewardWorld.getAnswerLine(answer, value, "BULL_HOLSTEIN:adult").line, "stewardRefused")
+    assertEquals(TCShowStewardWorld.getAnswerLine(answer, value, "COW:male:adult").line, "stewardRefused")
     assertEquals(select(1, tc.ShowStands:handleRequest(1, R.ENTER_ANIMAL, trailer.id,
-        { classKey = "COW_HOLSTEIN:young" })), A.ANIMAL_ENTERED, "the second heifer")
+        { classKey = "COW:female:young" })), A.ANIMAL_ENTERED, "the second heifer")
     -- Two a class: nothing left to offer.
     assertEquals(TCShowStewardWorld.getOpening(1).line, "stewardNothing")
-    answer, value = tc.ShowStands:handleRequest(1, R.ENTER_ANIMAL, trailer.id, { classKey = "COW_HOLSTEIN:young" })
+    answer, value = tc.ShowStands:handleRequest(1, R.ENTER_ANIMAL, trailer.id, { classKey = "COW:female:young" })
     assertEquals(TheContractorShowLivestock.getProblemByIndex(value), P.limit)
 
     -- Once every class has been called, the steward's entries are closed.
@@ -1899,7 +2023,7 @@ test("190: the livestock steward: entries from the farm's trailers in the drop-o
     -- And once the gates close, so's the table.
     setMinute(world, 19 * 60)
     assertEquals(select(1, tc.ShowStands:handleRequest(1, R.ENTER_ANIMAL, trailer.id,
-        { classKey = "COW_HOLSTEIN:young" })), A.CLOSED)
+        { classKey = "COW:female:young" })), A.CLOSED)
 end)
 
 test("190: a steward's request carries its class and animal over the wire to the server", function()
@@ -1914,12 +2038,12 @@ test("190: a steward's request carries its class and animal over the wire to the
     local connection = { getIsServer = function() return false end, sendEvent = function() end }
     g_currentMission.connectionsToPlayer = { [connection] = { farmId = 1 } }
     local stream = world:newStream()
-    TCShowTalkEvent.newRequest(1, TCShowStands.REQUEST.ENTER_ANIMAL, 77, 3, "COW_HOLSTEIN:young", "2 482913 100001")
+    TCShowTalkEvent.newRequest(1, TCShowStands.REQUEST.ENTER_ANIMAL, 77, 3, "COW:female:young", "2 482913 100001")
         :writeStream(stream)
     TCShowTalkEvent.emptyNew():readStream(stream, connection)
     assertEquals(received.request, TCShowStands.REQUEST.ENTER_ANIMAL)
     assertEquals(received.personId, 77)
-    assertEquals(received.extra.classKey, "COW_HOLSTEIN:young")
+    assertEquals(received.extra.classKey, "COW:female:young")
     assertEquals(received.extra.animalKey, "2 482913 100001")
     -- Without them (171's requests), none.
     stream = world:newStream()

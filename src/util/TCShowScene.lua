@@ -27,7 +27,9 @@
 --     drop-off zone to the player. 182: one gravelled area (the bays
 --     aren't marked), coned along its ends and its side facing the ring,
 --     its back open to drive in, and a board past each end of the lines,
---     facing out along them (getDropOffSigns).
+--     facing out along them (getDropOffSigns). A real livestock trailer
+--     parked in an end bay as a cue (getDisplayTrailerSpots; the vehicle's
+--     TCShowDisplayTrailer's).
 --   188's breeders' pens (getAreas' breeders, getBreederPens): a group pen
 --     each, sized for its breeder's stock (scene.breeders), their trailer
 --     behind it, in strips: along each side past the small pens and the
@@ -139,12 +141,16 @@ TCShowScene.STRAW_FADE = { minusX = 1, plusX = 2, minusZ = 4, plusZ = 8 }
 -- the far end past the trailer lines, a crowd's lane in front of each.
 -- Metres: lane (in front of a strip), gap (between pens along a strip),
 -- trailerGap (a pen's back to its trailer's side), trailerLength and
--- trailerWidth (the room a trailer's given behind its pen), holderOut (the
--- breeder, out from the front) and holderAlong (along it, a share of its
--- length), inset (the animals' places in from the hurdles), visitorsOut
--- (the crowd's spots out from a pen's front), maxStrips (a side's at most).
-TCShowScene.BREEDERS = { lane = 6, gap = 2, trailerGap = 1.5, trailerLength = 12, trailerWidth = 3.6,
-    holderOut = 1.2, holderAlong = 0.25, inset = 0.5, visitorsOut = 2, maxStrips = 3 }
+-- trailerWidth (the room a trailer's given behind its pen; 193: it may
+-- reach past its pen's ends, trailerApart from the next trailer),
+-- holderOut (the breeder, out from the front) and holderAlong (along it, a
+-- share of its length), inset (the animals' places in from the hurdles),
+-- visitorsOut (the crowd's spots out from a pen's front), maxStrips (a
+-- side's at most); 193: penDepth (hurdles, every pen), penMaxLength (the
+-- longest a pen's front, hurdles).
+TCShowScene.BREEDERS = { lane = 6, gap = 1, trailerGap = 1.5, trailerLength = 12, trailerWidth = 3.6,
+    trailerApart = 1, holderOut = 1.2, holderAlong = 0.25, inset = 0.5, visitorsOut = 2, maxStrips = 3,
+    penDepth = 2, penMaxLength = 6 }
 -- 188: the room an animal's given in a breeder's pen (a square, metres),
 -- by type; any other type DEFAULT_ANIMAL_CELL's.
 TCShowScene.ANIMAL_CELL = { COW = 3.0, HORSE = 3.2, SHEEP = 1.8, GOAT = 1.8, PIG = 2.0 }
@@ -159,6 +165,9 @@ TCShowScene.ANIMAL_TURN = 0.6
 TCShowScene.RING_LINE = { spacing = 3, margin = 4, v = 2, secondV = 5.5, judgeV = -1.5, judgeBackV = -4 }
 TCShowScene.STANDS = { spacing = 7, depth = 3.2, maxCount = 5 }
 TCShowScene.TRAILER_LINES = { gap = 8, bayWidth = 5, bayLength = 16, maxBays = 8 }
+-- The drop-off zone's parked trailer (getDisplayTrailerSpots) takes an end
+-- bay only with at least this many.
+TCShowScene.DISPLAY_TRAILER = { minBays = 2 }
 TCShowScene.LANE_CLEARANCE = 1       -- a lane's edge from the hurdles and stands
 TCShowScene.RINGSIDE = { spacing = 2.5, standoff = 1.0, share = 0.6 }
 
@@ -277,6 +286,30 @@ local function frameOf(scene)
     }
 end
 
+-- 193: how many animals of a type a pen holds (pure): its cells
+-- (getBreederAnimalSpots') less the bale's corner. length, depth in
+-- hurdles.
+function TCShowScene.getBreederPenRoom(typeName, length, depth)
+    local B = TCShowScene.BREEDERS
+    local size = TCShowScene.PENS.size
+    local cell = TCShowScene.ANIMAL_CELL[typeName or ""] or TCShowScene.DEFAULT_ANIMAL_CELL
+    local cols = math.max(1, math.floor((length * size - 2 * B.inset) / cell))
+    local rows = math.max(1, math.floor((depth * size - 2 * B.inset) / cell))
+    return cols * rows > 1 and cols * rows - 1 or 1
+end
+
+-- 193: a breeder's pen for count animals of a type (pure): { length, depth
+-- } in hurdles, the shortest front (2 hurdles at least) that holds them,
+-- penMaxLength at most.
+function TCShowScene.getBreederPenSize(typeName, count)
+    local B = TCShowScene.BREEDERS
+    local length = 2
+    while length < B.penMaxLength and TCShowScene.getBreederPenRoom(typeName, length, B.penDepth) < (count or 0) do
+        length = length + 1
+    end
+    return { length = length, depth = B.penDepth }
+end
+
 -- 188: a breeder's pen's size in metres: { length (along its front),
 -- depth, unitLength (along its strip, room for its trailer too),
 -- unitDepth (from its front to its trailer's far side) }.
@@ -376,17 +409,37 @@ local function placeBreeders(scene, frame, areas, leftOuter, rightOuter, laneRoo
         return a.order < b.order
     end)
 
+    -- 193: where a pen starts along a strip, or nil when it won't fit: past
+    -- the last pen (a gap between) and its trailer (centred behind it, may
+    -- reach past its ends) past the last trailer, both inside the strip.
+    local function fitStart(strip, size, hasTrailer)
+        local penLength = size.length
+        local overhang = hasTrailer and (B.trailerLength - penLength) * 0.5 or 0
+        local start = strip.from + math.max(0, overhang)
+        if strip.penEnd ~= nil then
+            start = math.max(start, strip.penEnd + B.gap)
+        end
+        if hasTrailer and strip.trailerEnd ~= nil then
+            start = math.max(start, strip.trailerEnd + B.trailerApart + overhang)
+        end
+        if start + penLength + math.max(0, overhang) > strip.to + 0.001 then
+            return nil
+        end
+        return start
+    end
+
     local units = {}
     for index, entry in ipairs(breeders) do
         local size = sizes[index]
+        local hasTrailer = entry.trailer == true
         local best, bestStart = nil, nil
         local tier = nil
         for _, strip in ipairs(strips) do
             if tier ~= nil and strip.tier ~= tier then
                 break
             end
-            local start = strip.from + strip.used + (strip.used > 0 and B.gap or 0)
-            if start + size.unitLength <= strip.to + 0.001 then
+            local start = fitStart(strip, size, hasTrailer)
+            if start ~= nil then
                 local left = strip.to - start
                 if best == nil or left > best.to - bestStart + 0.001 then
                     best, bestStart = strip, start
@@ -395,11 +448,15 @@ local function placeBreeders(scene, frame, areas, leftOuter, rightOuter, laneRoo
             end
         end
         if best ~= nil then
-            best.used = bestStart + size.unitLength - best.from
+            local penFrom = bestStart
+            local middle = penFrom + size.length * 0.5
+            best.penEnd = penFrom + size.length
+            if hasTrailer then
+                best.trailerEnd = math.max(best.trailerEnd or -math.huge, middle + B.trailerLength * 0.5)
+            end
+            best.used = math.max(best.penEnd, best.trailerEnd or best.penEnd) - best.from
             best.hasUnits = true
             local unit = { index = index, strip = best, side = best.side, size = size, front = best.front }
-            local penFrom = bestStart + (size.unitLength - size.length) * 0.5
-            local middle = bestStart + size.unitLength * 0.5
             local holderAlong = penFrom + size.length * B.holderAlong
             local trailerOff = size.depth + B.trailerGap + B.trailerWidth * 0.5
             if best.side ~= 0 then
@@ -725,6 +782,34 @@ function TCShowScene.findBay(scene, x, z)
         return nil
     end
     return bay
+end
+
+-- The drop-off zone's parked trailer (TCShowDisplayTrailer), a cue for
+-- where entrants' trailers go (pure): its spots in the order they're tried,
+-- each { bay, x, z, yaw }: in the middle of an end bay, nose to the ring
+-- (as if driven in at the open back and unhitched), the end from the
+-- scene's seed first, then the other. Empty for a scene that isn't the
+-- show's or with fewer than DISPLAY_TRAILER.minBays bays (one's always
+-- left for the players).
+function TCShowScene.getDisplayTrailerSpots(scene)
+    local spots = {}
+    local areas = TCShowScene.isShowDressing(scene) and TCShowScene.getAreas(scene) or nil
+    local lines = areas ~= nil and areas.lines or nil
+    if lines == nil or lines.count < TCShowScene.DISPLAY_TRAILER.minBays then
+        return spots
+    end
+    local frame = frameOf(scene)
+    local d = (lines.dFrom + lines.dTo) * 0.5
+    local yaw = yawOf(scene, -frame.inSign, 0)
+    local bays = { 1, lines.count }
+    if TCAuctionScene.hash(scene.seed or 0, 193) >= 0.5 then
+        bays = { lines.count, 1 }
+    end
+    for _, bay in ipairs(bays) do
+        local x, z = toWorld(scene, frame.uAt(d), lines.vFrom + (bay - 0.5) * lines.bayWidth)
+        table.insert(spots, { bay = bay, x = x, z = z, yaw = yaw })
+    end
+    return spots
 end
 
 -- The crowd's walks on the showground (pure): the lanes beside the ring,

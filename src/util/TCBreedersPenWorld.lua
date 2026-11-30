@@ -183,13 +183,21 @@ local function chooseTarget(entry)
 end
 
 local function showAnimal(entry)
-    -- 188: entered in a class still to come: back after it.
-    local held = getHeldUntil(entry)
+    -- 188: entered in a class still to come (or, its class won, its type's
+    -- champion): back after it.
+    local held, heldFor = getHeldUntil(entry)
     if held ~= nil then
         local livestock = getTC().ShowLivestock
         local classKey = livestock:getBreederEntryClass(entry.breeder, entry.record.id)
-        TCConversation.say(string.format(line("entered"), entry.title or "-", TCShowClasses.getTitle(classKey),
-            TCShowRing.formatMinute(held)), {
+        local text
+        if heldFor ~= nil and heldFor ~= classKey then
+            text = string.format(line("enteredChampion"), entry.title or "-", TCShowClasses.getTitle(classKey),
+                TCShowClasses.getTitle(heldFor), TCShowRing.formatMinute(held))
+        else
+            text = string.format(line("entered"), entry.title or "-", TCShowClasses.getTitle(classKey),
+                TCShowRing.formatMinute(held))
+        end
+        TCConversation.say(text, {
             getText("tc_breeder_optionOthers"),
             getText("tc_breeder_optionNotToday"),
         }, function(index)

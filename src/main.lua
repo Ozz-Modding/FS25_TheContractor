@@ -99,6 +99,7 @@ source(TheContractor.dir .. "src/util/TCShowClasses.lua")
 source(TheContractor.dir .. "src/util/TCShowPens.lua")
 source(TheContractor.dir .. "src/util/TCShowRing.lua")
 source(TheContractor.dir .. "src/util/TCShowPenTrailers.lua")
+source(TheContractor.dir .. "src/util/TCShowDisplayTrailer.lua")
 source(TheContractor.dir .. "src/util/TCShowAnimalAnimation.lua")
 source(TheContractor.dir .. "src/util/TCShowJudging.lua")
 source(TheContractor.dir .. "src/util/TCPloughScore.lua")
@@ -1107,6 +1108,7 @@ function TheContractor:deleteMap()
     -- 140: and the auction site's dressing.
     TCAuctionProps.reset()
     TCShowPenTrailers.reset()
+    TCShowDisplayTrailer.reset()
     TCShowAnimalAnimation.reset()
     -- 151: a protest's people, placards, blocks and markers.
     TCProtestCrowd.reset()
@@ -1237,6 +1239,8 @@ function TheContractor:update(dt)
     if self.ShowLivestock ~= nil and g_currentMission:getIsServer() then
         self.ShowLivestock:update(dt)
     end
+    -- The drop-off zone's parked trailer, following the scene (server).
+    TCShowDisplayTrailer.update(dt)
     -- 169: the ploughing match's path, kit and painting (server), its
     -- markers and farmers (every machine).
     if self.PloughingMatch ~= nil then

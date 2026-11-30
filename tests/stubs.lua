@@ -297,6 +297,9 @@ function stubs.install()
         end,
     }
 
+    -- Vanilla's owner ids for anyone and no one (FARM_ID_SEND_NUM_BITS 4).
+    AccessHandler = { EVERYONE = 0, NOBODY = 15 }
+
     FSBaseMission = { INGAME_NOTIFICATION_OK = "ok", INGAME_NOTIFICATION_CRITICAL = "critical" }
 
     g_server = nil

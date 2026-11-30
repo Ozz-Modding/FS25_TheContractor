@@ -698,6 +698,17 @@ test("188: breeders' pens: as many as there's room for, inside the arena, clear 
         for _, other in ipairs(units) do
             assertTrue(not overlaps(trailerRect, rectOf(other.pen)), "its trailer clear of every pen")
         end
+        -- 193: it may reach past its pen's ends, but never into another
+        -- trailer.
+        for j = i + 1, #units do
+            local otherUnit = units[j]
+            local otherRect = otherUnit.alongD and { dFrom = otherUnit.trailer.d - B.trailerLength * 0.5,
+                dTo = otherUnit.trailer.d + B.trailerLength * 0.5, vFrom = otherUnit.trailer.v - B.trailerWidth * 0.5,
+                vTo = otherUnit.trailer.v + B.trailerWidth * 0.5 } or { dFrom = otherUnit.trailer.d - B.trailerWidth * 0.5,
+                dTo = otherUnit.trailer.d + B.trailerWidth * 0.5, vFrom = otherUnit.trailer.v - B.trailerLength * 0.5,
+                vTo = otherUnit.trailer.v + B.trailerLength * 0.5 }
+            assertTrue(not overlaps(trailerRect, otherRect), "clear of every other trailer")
+        end
     end
     -- In the world: each pen's middle, facing out, its trailer's spot.
     local list = TCShowScene.getBreederPens(scene)
@@ -715,17 +726,55 @@ test("188: a small showground has no breeders; a long narrow one has them past t
     local small = withBreeders(makeScene(60, 30), 6)
     assertEquals(TCShowScene.countBreederPens(small), 0)
     assertEquals(#TCShowScene.getWalkways(small), 3, "no breeders' lanes")
-    local long = withBreeders(makeScene(80, 30), 8)
+    local long = withBreeders(makeScene(80, 30), 14)
     local areas = TCShowScene.getAreas(long)
     local units = TCShowScene.listBreederUnits(long, areas)
-    assertTrue(#units > 0 and #units < 8, "some, not all")
+    assertTrue(#units > 0 and #units < 14, "some, not all")
     for _, unit in ipairs(units) do
         assertEquals(unit.side, 0, "across the far end")
         assertTrue(unit.pen.dFrom > areas.lines.dTo, "past the trailer lines")
     end
     -- Without trailers they take less room.
-    local noTrailers = withBreeders(makeScene(80, 30), 8, false)
+    local noTrailers = withBreeders(makeScene(80, 30), 14, false)
     assertTrue(TCShowScene.countBreederPens(noTrailers) >= #units)
+end)
+
+test("193: a breeder's pen is sized for their stock; small pens without trailers stand a gap apart", function()
+    setup()
+    -- Four cows: a 3-hurdle front holds them (5 a pen less the bale's corner);
+    -- six need four hurdles; eight sheep fit in two.
+    assertEquals(TCShowScene.getBreederPenSize("COW", 4).length, 3)
+    assertEquals(TCShowScene.getBreederPenSize("COW", 6).length, 4)
+    assertEquals(TCShowScene.getBreederPenSize("SHEEP", 8).length, 2)
+    assertEquals(TCShowScene.getBreederPenSize("COW", 2).length, 2, "two hurdles at least")
+    for _, case in ipairs({ { "COW", 6 }, { "SHEEP", 8 }, { "PIG", 6 }, { "HORSE", 4 } }) do
+        local size = TCShowScene.getBreederPenSize(case[1], case[2])
+        assertTrue(TCShowScene.getBreederPenRoom(case[1], size.length, size.depth) >= case[2], case[1])
+    end
+
+    -- Sheep pens with no trailers along one strip: a gap apart, no more.
+    local scene = makeScene(80, 30)
+    scene.breeders = {}
+    for _ = 1, 4 do
+        table.insert(scene.breeders, { length = 2, depth = 2, trailer = false, typeName = "SHEEP" })
+    end
+    local units = TCShowScene.listBreederUnits(scene, TCShowScene.getAreas(scene))
+    assertEquals(#units, 4)
+    local byStrip = {}
+    for _, unit in ipairs(units) do
+        byStrip[unit.strip] = byStrip[unit.strip] or {}
+        table.insert(byStrip[unit.strip], unit.alongD and { unit.pen.dFrom, unit.pen.dTo } or
+            { unit.pen.vFrom, unit.pen.vTo })
+    end
+    local pairsChecked = 0
+    for _, spans in pairs(byStrip) do
+        table.sort(spans, function(a, b) return a[1] < b[1] end)
+        for k = 2, #spans do
+            assertNear(spans[k][1] - spans[k - 1][2], TCShowScene.BREEDERS.gap, 0.001)
+            pairsChecked = pairsChecked + 1
+        end
+    end
+    assertTrue(pairsChecked > 0, "two on a strip at least")
 end)
 
 test("182: the trailer lines' gravel never runs under the breeders' pens or their straw", function()
@@ -1037,6 +1086,64 @@ test("182: with no room past the lines' ends, one board at the mouth of the midd
     assertTrue(spots[1].d + size.length * 0.5 < lines.dFrom, "at the mouth, not in a bay")
     assertTrue(spots[1].d - size.length * 0.5 > areas.crossD + areas.crossHalf, "past the cross aisle")
     assertEquals(spots[1].faceV, nil, "facing the ring")
+end)
+
+-- The parked trailer: the middle of an end bay, nose to the ring, the end
+-- from the seed first, then the other; none with too few bays or for
+-- another kind's day.
+test("the drop-off zone's trailer: an end bay's middle, nose to the ring, both ends tried", function()
+    setup()
+    for _, case in ipairs({ { 60, 30, 0 }, { 60, 30, 1.1 }, { 80, 50, 0.4 } }) do
+        local scene, rect = makeScene(case[1], case[2], nil, nil, case[3])
+        local lines = TCShowScene.getAreas(scene).lines
+        local spots = TCShowScene.getDisplayTrailerSpots(scene)
+        assertEquals(#spots, 2)
+        local bays = {}
+        for _, spot in ipairs(spots) do
+            bays[spot.bay] = true
+            assertEquals(TCShowScene.findBay(scene, spot.x, spot.z), spot.bay, "in its bay")
+            local u, v = toLocal(rect, spot.x, spot.z)
+            assertNear(v, lines.vFrom + (spot.bay - 0.5) * lines.bayWidth, 0.001, "across the bay's middle")
+            -- Facing along the lines towards the ring (the entrance end, +u).
+            local cosA, sinA = math.cos(rect.angle), math.sin(rect.angle)
+            local fx, fz = math.sin(spot.yaw), math.cos(spot.yaw)
+            assertTrue(fx * cosA + fz * sinA > 0.99, "nose to the ring")
+        end
+        assertTrue(bays[1] and bays[lines.count], "one end, then the other")
+    end
+end)
+
+test("the drop-off zone's trailer: same spots on every machine, the end first from the seed", function()
+    setup()
+    local firsts = {}
+    for seed = 1, 20 do
+        local a = TCShowScene.getDisplayTrailerSpots(makeScene(nil, nil, nil, seed))
+        local b = TCShowScene.getDisplayTrailerSpots(makeScene(nil, nil, nil, seed))
+        assertEquals(a[1].bay, b[1].bay)
+        assertNear(a[1].x, b[1].x, 0.0001)
+        firsts[a[1].bay] = true
+    end
+    assertTrue(firsts[1] and firsts[TCShowScene.TRAILER_LINES.maxBays], "either end can come first")
+end)
+
+test("the drop-off zone's trailer: none with too few bays, no lines or another kind's day", function()
+    setup()
+    local scene = makeScene()
+    local areas = TCShowScene.getAreas(scene)
+    local real = TCShowScene.getAreas
+    TCShowScene.getAreas = function()
+        areas.lines.count = TCShowScene.DISPLAY_TRAILER.minBays - 1
+        return areas
+    end
+    assertEquals(#TCShowScene.getDisplayTrailerSpots(scene), 0, "one bay left for the players")
+    TCShowScene.getAreas = function()
+        areas.lines = nil
+        return areas
+    end
+    assertEquals(#TCShowScene.getDisplayTrailerSpots(scene), 0, "no lines")
+    TCShowScene.getAreas = real
+    assertEquals(#TCShowScene.getDisplayTrailerSpots(makeScene(nil, nil, "auction")), 0, "the auction's")
+    assertEquals(#TCShowScene.getDisplayTrailerSpots(nil), 0)
 end)
 
 test("182: no trailer lines, no drop-off board", function()

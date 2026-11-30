@@ -221,6 +221,7 @@ local function setup(halfU, halfV)
     world:load("src/util/TCVehicleIds.lua")
     world:load("src/util/TCRealisticLivestock.lua")
     world:load("src/util/TCBreedersPen.lua")
+    world:load("src/util/TCShowDisplayTrailer.lua")
     world:load("src/business/BreedersPen.lua")
     world:load("src/events/TCBreedersPenEvent.lua")
     TCRealisticLivestock.reset()
@@ -365,99 +366,226 @@ test("a trailer model: the base game's, the fewest slots that take the stock, el
     assertEquals(TCBreedersPen.pickTrailerModel(modOnly, "COW", 3).xmlFilename, "modBig.xml", "a mod's if that's all")
 end)
 
-test("188: the breeders' plan: the types by their weights, never chickens, a pen and stock each, their animals in their classes' prime, some of each class entered", function()
-    setup()
-    local classes = TCShowClasses.listClasses(g_currentMission.animalSystem)
-    local farmers = { { id = 8 }, { id = 9 }, { id = 10 }, { id = 11 }, { id = 12 } }
-    local first = function(a, b)
-        if b ~= nil then
-            return a
+-- 193: a map's groups as TCShowClasses.listGroups has them (pure), from {
+-- name, typeName, breeds = { { breed, female, male } } }.
+local function makeGroups(defs)
+    local groups = {}
+    for _, def in ipairs(defs) do
+        local group = { name = def.name, typeName = def.typeName or def.name, adultAge = 12,
+            bySex = { female = {}, male = {} }, breeds = {} }
+        for _, breed in ipairs(def.breeds) do
+            table.insert(group.breeds, breed)
+            for _, sex in ipairs({ "female", "male" }) do
+                if breed[sex] ~= nil then
+                    table.insert(group.bySex[sex], breed[sex])
+                end
+            end
         end
-        return 1
+        table.insert(groups, group)
     end
-    local breeders = TCBreedersPen.planBreeders(classes, farmers, 6, first)
-    assertEquals(#breeders, 5, "as many as there are farmers to come")
-    local types = {}
-    for i, breeder in ipairs(breeders) do
-        assertTrue(breeder.typeName ~= "CHICKEN")
-        types[i] = breeder.typeName
-        local stock = TCBreedersPen.getStock(breeder.typeName)
-        assertEquals(breeder.pen.length, stock.length)
-        assertEquals(breeder.pen.depth, stock.depth)
-        assertTrue(#breeder.animals >= stock.min and #breeder.animals <= stock.max)
-        local entered = {}
+    return groups
+end
+
+local function manyFarmers(n)
+    local farmers = {}
+    for id = 1, n do
+        table.insert(farmers, { id = 100 + id })
+    end
+    return farmers
+end
+
+-- random(n) -> 1, random(a, b) -> a.
+local function first(a, b)
+    if b ~= nil then
+        return a
+    end
+    return 1
+end
+
+-- Each class's breeders with entries in it: { [classKey] = count }.
+local function breedersByClass(breeders)
+    local byClass = {}
+    for index, breeder in ipairs(breeders) do
         for _, id in ipairs(breeder.entries) do
-            entered[id] = true
+            local classKey = breeder.animals[id].classKey
+            byClass[classKey] = byClass[classKey] or {}
+            byClass[classKey][index] = true
         end
-        local classesEntered, classesHeld = {}, {}
+    end
+    local counts = {}
+    for classKey, set in pairs(byClass) do
+        counts[classKey] = 0
+        for _ in pairs(set) do
+            counts[classKey] = counts[classKey] + 1
+        end
+    end
+    return counts
+end
+
+local CATTLE = { name = "COW", breeds = {
+    { breed = "HOLSTEIN", female = "COW_HOLSTEIN", male = "BULL_HOLSTEIN" },
+    { breed = "ANGUS", female = "COW_ANGUS", male = "BULL_ANGUS" },
+    { breed = "LIMOUSIN", female = "COW_LIMOUSIN", male = "BULL_LIMOUSIN" } } }
+local SHEEP = { name = "SHEEP", breeds = { { breed = "TEXEL", female = "SHEEP_TEXEL", male = "RAM_TEXEL" },
+    { breed = "LANDRACE", female = "SHEEP_LANDRACE", male = "RAM_LANDRACE" } } }
+local PIGS = { name = "PIG", breeds = { { breed = "LANDRACE", female = "PIG_LANDRACE", male = "BOAR_LANDRACE" } } }
+local HORSES = { name = "HORSE", breeds = { { breed = "GRAY", female = "HORSE_GRAY" },
+    { breed = "BAY", female = "HORSE_BAY" } } }
+local BUFFALO = { name = "WATER_BUFFALO", typeName = "COW", breeds = {
+    { breed = "WATER_BUFFALO", female = "COW_WATERBUFFALO", male = "BULL_WATERBUFFALO" } } }
+local CHICKENS = { name = "CHICKEN", breeds = { { breed = "CHICKEN", female = "CHICKEN", male = "CHICKEN_ROOSTER" } } }
+
+test("193: the breeders' plan: two or more a group, one breed each (different while there are), every class they enter contested", function()
+    setup()
+    local groups = makeGroups({ CATTLE, SHEEP, BUFFALO, CHICKENS })
+    local breeders = TCBreedersPen.planBreeders(groups, manyFarmers(20), 7, first)
+    assertEquals(#breeders, 7, "as many as the pens")
+    local perGroup, breedsOf = {}, {}
+    for _, breeder in ipairs(breeders) do
+        assertTrue(breeder.group == "COW" or breeder.group == "SHEEP", "never buffalo or chickens")
+        perGroup[breeder.group] = (perGroup[breeder.group] or 0) + 1
+        breedsOf[breeder.group] = breedsOf[breeder.group] or {}
+        table.insert(breedsOf[breeder.group], breeder.breed)
+        -- One breed, both sexes of it, each animal in its class's prime and
+        -- its pen sized for them.
+        local groupDef = breeder.group == "COW" and CATTLE or SHEEP
+        local breed = nil
+        for _, item in ipairs(groupDef.breeds) do
+            if item.breed == breeder.breed then
+                breed = item
+            end
+        end
+        local stock = TCBreedersPen.getStock(breeder.group, breeder.typeName)
+        assertTrue(#breeder.animals >= stock.min and #breeder.animals <= stock.max)
+        local pen = TCShowScene.getBreederPenSize(breeder.typeName, #breeder.animals)
+        assertEquals(breeder.pen.length, pen.length)
+        assertEquals(breeder.pen.depth, pen.depth)
+        assertTrue(TCShowScene.getBreederPenRoom(breeder.typeName, breeder.pen.length, breeder.pen.depth) >=
+            #breeder.animals, "the pen holds them")
         for id, animal in ipairs(breeder.animals) do
             assertEquals(animal.id, id)
-            local class = TCShowClasses.getClass(g_currentMission.animalSystem, animal.classKey)
-            assertEquals(class.subTypeName, animal.subTypeName)
-            assertEquals(class.typeName, breeder.typeName, "of the breeder's own type")
-            assertEquals(animal.age, class.band.primeFrom, "in its band's prime")
-            classesHeld[animal.classKey] = true
-            if entered[id] then
-                classesEntered[animal.classKey] = (classesEntered[animal.classKey] or 0) + 1
-            end
-        end
-        for classKey in pairs(classesHeld) do
-            local count = classesEntered[classKey] or 0
-            assertTrue(count >= TCBreedersPen.ENTRIES_PER_CLASS[1] and count <= TCBreedersPen.ENTRIES_PER_CLASS[2],
-                "some of each class it has stock for entered")
+            local groupName, sex, bandKey = TCShowClasses.parseKey(animal.classKey)
+            assertEquals(groupName, breeder.group)
+            assertEquals(animal.subTypeName, breed[sex], "the breeder's own breed, of the class's sex")
+            local band = TCShowClasses.findBand(TCShowClasses.getBands(breeder.typeName), animal.age, bandKey)
+            assertEquals(animal.age, band.primeFrom, "in its band's prime")
         end
     end
-    -- Five breeders: one full round of draws, each type its weight's times.
-    local counts = {}
-    for _, typeName in ipairs(types) do
-        counts[typeName] = (counts[typeName] or 0) + 1
-    end
-    assertEquals(counts.COW, TCBreedersPen.TYPE_WEIGHTS.COW)
-    assertEquals(counts.SHEEP, TCBreedersPen.TYPE_WEIGHTS.SHEEP)
-    -- Breeders of a type share its breeds, so they compete.
-    local firstOf = {}
-    for _, breeder in ipairs(breeders) do
-        local key = breeder.animals[1].classKey
-        firstOf[breeder.typeName] = firstOf[breeder.typeName] or key
-        assertEquals(TCShowClasses.getClass(g_currentMission.animalSystem, key).subTypeName,
-            TCShowClasses.getClass(g_currentMission.animalSystem, firstOf[breeder.typeName]).subTypeName)
-    end
-    -- Not every sheep entered: some for sale all day.
-    for _, breeder in ipairs(breeders) do
-        if breeder.typeName == "SHEEP" then
-            assertTrue(#breeder.entries < #breeder.animals)
-        end
+    -- Weighted draws with random() always first: the groups in the map's
+    -- order, two each, the rest to cattle.
+    assertEquals(perGroup.COW, 5)
+    assertEquals(perGroup.SHEEP, 2)
+    -- The breeds of a group in turn: three cattle breeds, then round again.
+    assertEquals(table.concat(breedsOf.COW, ","), "HOLSTEIN,ANGUS,LIMOUSIN,HOLSTEIN,ANGUS")
+    assertEquals(table.concat(breedsOf.SHEEP, ","), "TEXEL,LANDRACE")
+    -- Every class with a breeder's entry has two breeders' entries or more.
+    local counts = breedersByClass(breeders)
+    assertEquals(counts["COW:female:adult"], 5)
+    assertEquals(counts["COW:male:young"], 5)
+    for classKey, count in pairs(counts) do
+        assertTrue(count >= 2, classKey .. " contested")
     end
 
-    -- An excluded breed (water buffalo) is never brought: a type with only
-    -- that breed has no breeder.
-    local buffalo = {}
-    for _, class in ipairs(classes) do
-        if class.typeName == "COW" then
-            local copy = {}
-            for k, v in pairs(class) do
-                copy[k] = v
-            end
-            copy.subTypeName = "COW_WATERBUFFALO"
-            table.insert(buffalo, copy)
-        elseif class.typeName == "SHEEP" then
-            table.insert(buffalo, class)
-        end
+    -- A class only one breed has (horses: mares only here) is the only
+    -- sex shown; no pens for a group past the farmers there are.
+    local horses = TCBreedersPen.planBreeders(makeGroups({ HORSES }), manyFarmers(3), 6, first)
+    assertEquals(#horses, 3, "three farmers")
+    for classKey in pairs(breedersByClass(horses)) do
+        assertEquals(select(2, TCShowClasses.parseKey(classKey)), "female")
     end
-    for _, breeder in ipairs(TCBreedersPen.planBreeders(buffalo, farmers, 6, first)) do
-        assertEquals(breeder.typeName, "SHEEP")
-    end
+    assertEquals(#TCBreedersPen.planBreeders(groups, {}, 6, first), 0, "no farmers, no breeders")
+    assertEquals(#TCBreedersPen.planBreeders(groups, manyFarmers(1), 6, first), 0, "one farmer: no contest")
+    assertEquals(#TCBreedersPen.planBreeders(groups, manyFarmers(9), 1, first), 0, "one pen: no breeders")
+end)
 
-    -- A trailer takes fewer: that many come. A type with no trailer
-    -- (capacity 0) doesn't come at all.
-    local capped = TCBreedersPen.planBreeders(classes, farmers, 6, first, function(typeName)
-        return typeName == "SHEEP" and 0 or 2
+test("193: the plan fits the ring's slots and the pens: fewer groups, then fewer classes; a group at most MAX_PER_GROUP", function()
+    setup()
+    local groups = makeGroups({ CATTLE, SHEEP, PIGS, HORSES })
+    local function groupsOf(breeders)
+        local seen, list = {}, {}
+        for _, breeder in ipairs(breeders) do
+            if not seen[breeder.group] then
+                seen[breeder.group] = true
+                table.insert(list, breeder.group)
+            end
+        end
+        return table.concat(list, ",")
+    end
+    local function classCount(breeders)
+        local n = 0
+        for _ in pairs(breedersByClass(breeders)) do
+            n = n + 1
+        end
+        return n
+    end
+    -- Cattle's four classes and their champion take five slots.
+    local five = TCBreedersPen.planBreeders(groups, manyFarmers(20), 16, first, nil, 5)
+    assertEquals(groupsOf(five), "COW")
+    assertEquals(classCount(five), 4)
+    -- Ten: cattle's five, then sheep's six classes cut to four and their
+    -- champion.
+    local ten = TCBreedersPen.planBreeders(groups, manyFarmers(20), 16, first, nil, 10)
+    assertEquals(groupsOf(ten), "COW,SHEEP")
+    assertEquals(classCount(ten), 8)
+    -- Two slots: one class, no champion.
+    assertEquals(classCount(TCBreedersPen.planBreeders(groups, manyFarmers(20), 16, first, nil, 2)), 2,
+        "two slots: two classes and no champion to judge")
+    assertEquals(#TCBreedersPen.planBreeders(groups, manyFarmers(20), 16, first, nil, 0), 0, "no slots, no breeders")
+    -- Pens: three take one group; sixteen with only cattle stop at six.
+    local three = TCBreedersPen.planBreeders(groups, manyFarmers(20), 3, first)
+    assertEquals(#three, 3)
+    assertEquals(groupsOf(three), "COW")
+    local cattleOnly = TCBreedersPen.planBreeders(makeGroups({ CATTLE }), manyFarmers(20), 16, first)
+    assertEquals(#cattleOnly, TCBreedersPen.MAX_PER_GROUP)
+end)
+
+test("193: the groups drawn by their weights: cattle most, then sheep, pigs and horses alike", function()
+    setup()
+    local groups = makeGroups({ CATTLE, SHEEP, PIGS, HORSES })
+    math.randomseed(193)
+    local counts = { COW = 0, SHEEP = 0, PIG = 0, HORSE = 0 }
+    local runs = 4000
+    for _ = 1, runs do
+        -- Two pens: one group a show.
+        local breeders = TCBreedersPen.planBreeders(groups, manyFarmers(4), 2, math.random)
+        counts[breeders[1].group] = counts[breeders[1].group] + 1
+    end
+    local total = 0
+    for _, name in ipairs({ "COW", "SHEEP", "PIG", "HORSE" }) do
+        total = total + TCBreedersPen.GROUP_WEIGHTS[name]
+    end
+    for name, count in pairs(counts) do
+        assertNear(count / runs, TCBreedersPen.GROUP_WEIGHTS[name] / total, 0.03, name)
+    end
+    assertTrue(counts.COW > counts.SHEEP and counts.SHEEP > counts.PIG)
+end)
+
+test("193: a trailer's room caps the stock; a group with no trailer doesn't come; the contest trimmed after", function()
+    setup()
+    local groups = makeGroups({ CATTLE, SHEEP })
+    local capped = TCBreedersPen.planBreeders(groups, manyFarmers(10), 4, first, function(typeName, count)
+        return typeName == "SHEEP" and 0 or math.min(count, 2)
     end)
+    assertEquals(#capped, 4)
     for _, breeder in ipairs(capped) do
-        assertEquals(breeder.typeName, "COW")
+        assertEquals(breeder.group, "COW")
         assertEquals(#breeder.animals, 2)
     end
-    assertEquals(#TCBreedersPen.planBreeders(classes, {}, 6, first), 0, "no farmers, no breeders")
+    for classKey, count in pairs(breedersByClass(capped)) do
+        assertTrue(count >= 2, classKey)
+    end
+
+    -- Trimmed: a group with one breeder goes; a class one breeder's in has
+    -- no entries.
+    local trimmed = TCBreedersPen.trimToContested({
+        { group = "COW", entries = { 1, 2 }, animals = { { id = 1, classKey = "COW:female:adult" },
+            { id = 2, classKey = "COW:male:adult" } } },
+        { group = "COW", entries = { 1 }, animals = { { id = 1, classKey = "COW:female:adult" } } },
+        { group = "PIG", entries = { 1 }, animals = { { id = 1, classKey = "PIG:female:adult" } } },
+    })
+    assertEquals(#trimmed, 2, "the lone pig breeder stays away")
+    assertEquals(table.concat(trimmed[1].entries, ","), "1", "the bull alone in his class: not entered")
+    assertEquals(table.concat(trimmed[2].entries, ","), "1")
 end)
 
 test("RL's refusals: gone is sold, no room is no room, anything else failed", function()
@@ -530,15 +658,30 @@ test("188: planned once for the show, never the host, as many as the showground 
     end
 
     -- A small showground (120 x 60 m) has room for none; a longer one
-    -- (130 m) for some, past the trailer lines.
+    -- (130 m) for all five without trailers (193: pens sized for their
+    -- stock), past the trailer lines.
     local small = setup(60, 30)
     RealisticLivestockAPI = nil
     assertEquals(#plan(small), 0)
     local longer = setup(65, 30)
     RealisticLivestockAPI = nil
-    local some = #plan(longer)
-    assertTrue(some > 0 and some < 5, "some")
-    assertEquals(TCShowScene.countBreederPens(longer.scene), some)
+    assertEquals(#plan(longer), 5)
+    assertEquals(TCShowScene.countBreederPens(longer.scene), 5)
+    -- 193: with RL's trailers behind the pens (132 m) not all five fit: planned
+    -- again for the pens that did, every one placed, two a group at least.
+    local trailers = setup(66, 30)
+    installAPI(trailers)
+    local fitted = plan(trailers)
+    assertTrue(#fitted > 0 and #fitted < 5, "some")
+    assertEquals(TCShowScene.countBreederPens(trailers.scene), #fitted, "every one placed")
+    local perGroup = {}
+    for _, breeder in ipairs(fitted) do
+        assertTrue(breeder.hasTrailer)
+        perGroup[breeder.group] = (perGroup[breeder.group] or 0) + 1
+    end
+    for group, count in pairs(perGroup) do
+        assertTrue(count >= 2, group .. ": two breeders at least")
+    end
 end)
 
 -- Setting out ----------------------------------------------------------------------------------------------
@@ -623,11 +766,12 @@ end)
 
 test("188: a breeder the real showground has no room for stays away, and the livestock's told", function()
     local world = setup()
-    RealisticLivestockAPI = nil
+    installAPI(world)
     plan(world)
     local count = #world.pen.breeders
-    -- The scene laid out smaller than planned.
-    makeShowground(world, 65, 30)
+    -- The scene laid out smaller than planned (193: with trailers behind the
+    -- pens, which take the room).
+    makeShowground(world, 66, 30)
     world.scene.breeders = world.competitions.breedersPen.getBreeders(world.event)
     world.competitions.breedersPen.onSetOut(world.event)
     local away = 0
@@ -877,7 +1021,9 @@ test("trailers the save lost track of go: 173's under the pen, and any stray on 
     local stray = world:addVehicle({ name = "stray", farmId = 7 })
     local mine = world:addVehicle({ name = "mine", farmId = 1 })
     local lent = world:addVehicle({ name = "lent", farmId = 1 })
-    for _, vehicle in ipairs({ old, stray, mine, lent }) do
+    -- The show's drop-off zone trailer (TCShowDisplayTrailer), nobody's.
+    local display = world:addVehicle({ name = "display", farmId = AccessHandler.NOBODY })
+    for _, vehicle in ipairs({ old, stray, mine, lent, display }) do
         vehicle.spec_livestockTrailer = {}
         vehicle.propertyState = VehiclePropertyState.MISSION
     end
@@ -897,6 +1043,7 @@ test("trailers the save lost track of go: 173's under the pen, and any stray on 
     assertTrue(gone[NetworkUtil.getObjectId(old)], "173's")
     assertTrue(gone[NetworkUtil.getObjectId(stray)], "the stray")
     assertTrue(not gone[NetworkUtil.getObjectId(mine)] and not gone[NetworkUtil.getObjectId(lent)])
+    assertTrue(not gone[NetworkUtil.getObjectId(display)], "the drop-off zone's trailer isn't a breeder's")
     assertEquals(#loaded:getTrailerIds(), #pen:getTrailerIds(), "the breeders' own stay")
     for _, trailerId in ipairs(pen:getTrailerIds()) do
         assertTrue(not gone[trailerId])

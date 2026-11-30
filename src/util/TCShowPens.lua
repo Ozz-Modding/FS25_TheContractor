@@ -76,8 +76,8 @@ function TCShowPens.assign(farmerEntries, perRow, getClass, random)
     return pens
 end
 
--- A farmer's animal's look (pure): its class's subtype, an age in its
--- band's prime, a coat.
+-- A farmer's animal's look (pure): one of its class's subtypes (193: any
+-- breed of its group and sex), an age in its band's prime, a coat.
 function TCShowPens.rollLook(class, random)
     local band = class.band or {}
     local from = band.primeFrom or band.from or 0
@@ -86,8 +86,13 @@ function TCShowPens.rollLook(class, random)
         to = math.min(to, band.to - 1)
     end
     to = math.max(from, to)
+    local subTypeNames = class.subTypeNames or {}
+    local subTypeName = class.subTypeName
+    if #subTypeNames > 0 then
+        subTypeName = subTypeNames[1 + math.min(#subTypeNames - 1, math.floor(random() * #subTypeNames))]
+    end
     return {
-        subTypeName = class.subTypeName,
+        subTypeName = subTypeName,
         age = from + math.min(to - from, math.floor(random() * (to - from + 1))),
         variation = 1 + math.min(TCShowPens.MAX_VARIATION - 1, math.floor(random() * TCShowPens.MAX_VARIATION)),
     }

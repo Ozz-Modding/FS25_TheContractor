@@ -110,14 +110,16 @@ TCPloughMatch.SPONSOR_MIN_POWER = 200
 -- $data/shared/brandMaterialTemplates.xml, read through
 -- g_vehicleMaterialManager); logo (optional), the whole logo tinted one
 -- colour (a template, or { r, g, b }), as the brand's own flags are, for a
--- logo whose colours vanish on the cloth (Massey Ferguson's red triangles,
--- John Deere's green lettering). A sponsor without a banner colour has a
--- white banner.
+-- logo whose colours vanish on the cloth (Massey Ferguson's red triangles).
+-- Only for a logo of plain shapes: one drawn on a solid badge (John
+-- Deere's deer) goes one blob, so it gets a cloth it reads on instead
+-- (John Deere's yellow, as its yellow flags). A sponsor without a banner
+-- colour has a white banner.
 TCPloughMatch.SPONSOR_COLOURS = {
     NEWHOLLAND = { banner = "NEWHOLLAND_BLUE1" },
     MASSEYFERGUSON = { banner = "MASSEYFERGUSON_RED", logo = { 1, 1, 1 } },
     FENDT = { banner = "FENDT_NEWGREEN1" },
-    JOHNDEERE = { banner = "JOHNDEERE_GREEN1", logo = "JOHNDEERE_YELLOW1" },
+    JOHNDEERE = { banner = "JOHNDEERE_YELLOW1" },
 }
 
 -- Metres, in a plot's own frame (u in from its near edge, v to its right):

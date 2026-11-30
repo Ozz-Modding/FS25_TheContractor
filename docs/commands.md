@@ -755,10 +755,10 @@ tcShow entries
 
 ```
 Show 1's livestock entries (entries closed):
-  Holstein Cow, 6 to 24 months (COW_HOLSTEIN:young) 10:00-11:00, placed:
+  Heifers, 6 to 24 months (COW:female:young) 10:00-11:00, placed:
     entry 1: My Farm, Daisy - placed 2
     farmers: Ann Webb (breeder 1's animal 2, placed 1), Bob Oakes (breeder 2's animal 1, placed 3)
-  Holstein Cow, from 24 months (COW_HOLSTEIN:adult) 11:00-12:00, in the ring:
+  Cows, 24 months and over (COW:female:adult) 11:00-12:00, in the ring:
     farmers: Ann Webb (breeder 1's animal 4), Bob Oakes (breeder 2's animal 3)
   Supreme champion, Cattle (champion:COW) 12:00-13:00, to come:
   Best Kept Herd (herd) 13:00-14:00, to come:
@@ -804,7 +804,7 @@ Farm 1: has come (the host's goodwill given); trade association: joined here; ca
 
 ### `tcShow breeder [breeder]`
 
-The show's breeders (173, 188), once they're planned when its entries close: whether they're at their pens now (08:00 to 18:00 on the day), whether anything's for sale (RealisticLivestock's API, and the spare farm id their trailers belong to), then each breeder by number: their name, animal type and trailers, and each of their animals by number: its subtype, age in months, whether it's `here`, `sold` or `missing` (RealisticLivestock couldn't make it), the class it's entered in and the time it's held till (not for sale before then). With RealisticLivestock, a breeder's animals for sale also show their RealisticLivestock key, weight, health, genetics, what RealisticLivestock values it at and the breeder's price; a sick one is marked as not for sale. With none planned yet, says so. Any player can run it.
+The show's breeders (173, 188), once they're planned when its entries close: whether they're at their pens now (08:00 to 18:00 on the day), whether anything's for sale (RealisticLivestock's API, and the spare farm id their trailers belong to), then each breeder by number: their name, animal type, breed (193: one each), pen size in hurdles and trailers, and each of their animals by number: its subtype, age in months, whether it's `here`, `sold` or `missing` (RealisticLivestock couldn't make it), the class it's entered in and the time it's held till (not for sale before then). With RealisticLivestock, a breeder's animals for sale also show their RealisticLivestock key, weight, health, genetics, what RealisticLivestock values it at and the breeder's price; a sick one is marked as not for sale. With none planned yet, says so. Any player can run it.
 - `[breeder]`: just that breeder, by number (all by default).
 
 ```
@@ -814,9 +814,9 @@ tcShow breeder 2
 
 ```
 Show 1's breeders (at their pens now), their stock RL's on farm id 8:
-  1: Ann Webb, COW, 1 trailer(s):
-    animal 1: COW_HOLSTEIN, 26 months, here, entered in COW_HOLSTEIN:adult (held till 12:00); COW DE 214598 710041, 612 kg, health 97, quality 1.42, health 1.31, fertility 1.38, metabolism 1.22, productivity 1.51; value 2675, price 3478
-    animal 2: COW_HOLSTEIN, 14 months, sold, entered in COW_HOLSTEIN:young
+  1: Ann Webb, COW (breed HOLSTEIN), a 3 x 2 hurdle pen, 1 trailer(s):
+    animal 1: COW_HOLSTEIN, 26 months, here, entered in COW:female:adult (held till 12:00); COW DE 214598 710041, 612 kg, health 97, quality 1.42, health 1.31, fertility 1.38, metabolism 1.22, productivity 1.51; value 2675, price 3478
+    animal 2: COW_HOLSTEIN, 14 months, sold, entered in COW:female:young
 ```
 
 ## Log — `tcLog`

@@ -1,11 +1,10 @@
 -- The show's livestock classes (167): a competition on 165's show day.
 --
--- Classes (TCShowClasses): a subtype and an age band, named by the
---   subtype's own title (the game's or RL's) and its ages in months, e.g.
---   "Holstein Bull, 6 to 24 months"; Best Kept Herd, judged on a
---   husbandry; and a supreme
---   champion of each animal type from its class winners (when two or more of
---   its classes ran). A class with nobody in it doesn't run.
+-- Classes (TCShowClasses, 193): a group (cattle, sheep, goats, ...), a sex
+--   and an age band, every breed together, e.g. "Cattle, male, 6 to 24
+--   months"; Best Kept Herd, judged on a husbandry; and a supreme champion
+--   of each group from its class winners (when two or more of its classes
+--   ran). A class with nobody in it doesn't run.
 -- Entering: in the Show tab while entries are open (TheContractorShow.
 --   isEntryOpen; 188: and late, after they close, until 09:30 on the day
 --   (TheContractorShow.ENTRY_CLOSE_MINUTE), into a class on the ring's
@@ -13,7 +12,7 @@
 --   timetable until it's called into the ring, the timetable fixed by
 --   then), a farm with a company picks a husbandry, then
 --   a class its animals can show in, and with RealisticLivestock the animal itself (its
---   key, 166). Without RL an entry is one animal of the breed and band from
+--   key, 166). Without RL an entry is one animal of the class from
 --   that husbandry. At most CLASS_LIMIT entries a farm in a class,
 --   HERD_LIMIT in Best Kept Herd. Sent as TCShowEntryEvent; the server checks
 --   it (getEntryProblem) and sends every entry to every machine
@@ -46,7 +45,7 @@
 --   judgeAt the line stands in placing order and the placings are given
 --   (the rosettes on the pens, a rosette notice to each placed farm). At
 --   its end they're back (a player's in its trailer, the rest in their
---   pens). A champion's slot lines up its type's class winners. A jump in
+--   pens). A champion's slot lines up its group's class winners. A jump in
 --   time runs the slots it passes in turn.
 -- A herd is read at midnight before (the day before's state; at judging
 --   if that was slept through; 188: one entered on the day, as it's
@@ -118,7 +117,7 @@ TheContractorShowLivestock.STATUS = {
 local STATUS = TheContractorShowLivestock.STATUS
 local HERD_KEY = TCShowClasses.HERD_KEY
 
--- The class order: the map's (type, breed, band), Best Kept Herd last.
+-- The class order: the map's (group, sex, band), Best Kept Herd last.
 local function getClassOrder()
     local order = {}
     for i, class in ipairs(TCShowClasses.listClasses(g_currentMission.animalSystem)) do
@@ -596,7 +595,7 @@ function TheContractorShowLivestock:getEntryProblem(farmId, request)
         end
         return PROBLEMS.noAnimal
     end
-    -- Without a key: one more of the breed and band than the farm's entered
+    -- Without a key: one more of the class than the farm's entered
     -- from here. RL's animals are always entered by name.
     local count, subTypeName = 0, nil
     for _, read in ipairs(reads) do
@@ -800,8 +799,6 @@ function TheContractorShowLivestock:drawFarmerEntries(event)
     self.drawn = true
     local tc = g_currentMission.TheContractor
     local farmers = tc.Farmers ~= nil and tc.Farmers:getFarmers() or {}
-    local breeders = tc.BreedersPen ~= nil and tc.BreedersPen:plan(event, TheContractorShowLivestock.getPensPerRow()) or
-        {}
     local classKeys, taken = {}, {}
     for _, entry in ipairs(self.entries) do
         if not taken[entry.classKey] then
@@ -809,6 +806,8 @@ function TheContractorShowLivestock:drawFarmerEntries(event)
             table.insert(classKeys, entry.classKey)
         end
     end
+    local breeders = tc.BreedersPen ~= nil and tc.BreedersPen:plan(event, TheContractorShowLivestock.getPensPerRow(),
+        TheContractorShowLivestock.getBreederSlots(classKeys, #farmers > 0)) or {}
     if #breeders > 0 then
         for index, breeder in ipairs(breeders) do
             local model = getBreederModel(breeder)
@@ -877,6 +876,25 @@ function TheContractorShowLivestock:drawFarmerEntries(event)
     TCLog.info("TheContractor: show %d: %d breeder(s), %d farmers' and breeders' entries, %d slot(s) in the ring",
         event.id, #breeders, #self.farmerEntries, #self.timetable)
     self:sync()
+end
+
+-- 193 (pure): the ring's slots left for the breeders' classes and
+-- champions: the day's (TCShowRing.MAX_SLOTS) less the players' classes
+-- (classKeys, Best Kept Herd among them or not) and Best Kept Herd's, when
+-- it runs (hasHerd: farmers enter it).
+function TheContractorShowLivestock.getBreederSlots(classKeys, hasHerd)
+    local used = hasHerd and 1 or 0
+    local herdCounted = hasHerd
+    for _, classKey in ipairs(classKeys or {}) do
+        if classKey == HERD_KEY then
+            if not herdCounted then
+                used, herdCounted = used + 1, true
+            end
+        else
+            used = used + 1
+        end
+    end
+    return math.max(0, TCShowRing.MAX_SLOTS - used)
 end
 
 -- 167: farmers' rolled entries in classes, 2-4 farmers each.
@@ -965,7 +983,7 @@ function TheContractorShowLivestock:buildTimetable()
     end)
     local function getTypeName(classKey)
         local class = TCShowClasses.getClass(animalSystem, classKey)
-        return class ~= nil and class.typeName or nil
+        return class ~= nil and class.group or nil
     end
     local kept, dropped = TCShowRing.pickClasses(keys, players, getTypeName, hasHerd)
     if #dropped > 0 then
@@ -1054,7 +1072,7 @@ function TheContractorShowLivestock.readTrailersInLines(includeMoving)
 end
 
 -- The animal in the lines for an entry, or nil: RL's by its key; a vanilla
--- one the best of the breed and band (in its tolerance) not yet taken by
+-- one the best of the class (any breed) (in its tolerance) not yet taken by
 -- the farm's other entries (pool: the farm's from readTrailersInLines).
 function TheContractorShowLivestock.findEntryAnimal(entry, class, pool, productivity)
     if entry.animalKey ~= nil then
@@ -1069,7 +1087,7 @@ function TheContractorShowLivestock.findEntryAnimal(entry, class, pool, producti
     local best, bestScore = nil, nil
     for _, item in ipairs(pool) do
         local read = item.read
-        if item.left > 0 and read.animal == nil and read.subTypeName == class.subTypeName and
+        if item.left > 0 and read.animal == nil and TCShowClasses.isInClass(class, read.subTypeName) and
                 TCShowClasses.findBand({ class.band }, read.age, class.band.key,
                     TheContractorShowLivestock.VANILLA_AGE_TOLERANCE) ~= nil then
             local score = TCShowJudging.scoreAnimal(class, read, productivity)
@@ -1181,13 +1199,10 @@ function TheContractorShowLivestock:isPlaced(classKey)
     return index ~= nil and (self.slotStates[index] or 0) >= TCShowRing.STATE.PLACED
 end
 
--- The type a class key's for: a class's, or a champion's.
+-- The group (193; its champion's) a class key's for: a class's, or a
+-- champion's.
 local function getKeyType(classKey)
-    if TCShowClasses.isChampionKey(classKey) then
-        return string.sub(classKey, #TCShowClasses.CHAMPION_PREFIX + 1)
-    end
-    local class = TCShowClasses.getClass(g_currentMission.animalSystem, classKey)
-    return class ~= nil and class.typeName or nil
+    return TCShowClasses.getKeyGroup(g_currentMission.animalSystem, classKey)
 end
 
 -- 188: a player's animal in the ring's line: its entry and its look (the
@@ -1218,7 +1233,7 @@ end
 -- herd's from its readings) and its entrants stand in the ring, in an
 -- order from the roll (a player's animal as it's seen in its trailer, a
 -- farmer's from their pen, a breeder's from theirs); a champion's lines up
--- its type's class winners. A farm with an entry in it is told.
+-- its group's class winners. A farm with an entry in it is told.
 function TheContractorShowLivestock:startSlot(index)
     local slot = self.timetable[index]
     if slot == nil then
@@ -1591,7 +1606,7 @@ function TheContractorShowLivestock:buildPlacings()
         local ranked = TCShowJudging.rank(byClass[classKey])
         local isHerd = classKey == HERD_KEY
         local class = not isHerd and TCShowClasses.getClass(animalSystem, classKey) or nil
-        local typeName = class ~= nil and class.typeName or nil
+        local typeName = class ~= nil and class.group or nil
         if lastType ~= nil and typeName ~= lastType then
             addChampion(lastType)
         end
@@ -1666,8 +1681,9 @@ end
 
 -- 188 (every machine): until when a breeder's animal is held from sale
 -- (the minute its class's slot ends; a class winner's, its champion's
--- slot's, if its type has one still to come), or nil when it's free to
--- sell.
+-- slot's, if its group has one still to come), or nil when it's free to
+-- sell. Second, the key of the slot it's held for (its class's, or the
+-- champion's).
 function TheContractorShowLivestock:getHeldUntil(breeder, animal)
     local classKey, entry = self:getBreederEntryClass(breeder, animal)
     if classKey == nil then
@@ -1676,14 +1692,14 @@ function TheContractorShowLivestock:getHeldUntil(breeder, animal)
     local OVER = TCShowRing.STATE.OVER
     local slot, index = TCShowRing.findSlot(self.timetable, classKey)
     if slot ~= nil and (self.slotStates[index] or 0) < OVER then
-        return slot.to
+        return slot.to, classKey
     end
     if entry.placing == 1 then
         local typeName = getKeyType(classKey)
-        local championSlot, championIndex = TCShowRing.findSlot(self.timetable,
-            typeName ~= nil and TCShowClasses.getChampionKey(typeName) or "")
+        local championKey = typeName ~= nil and TCShowClasses.getChampionKey(typeName) or ""
+        local championSlot, championIndex = TCShowRing.findSlot(self.timetable, championKey)
         if championSlot ~= nil and (self.slotStates[championIndex] or 0) < OVER then
-            return championSlot.to
+            return championSlot.to, championKey
         end
     end
     return nil
@@ -1792,7 +1808,7 @@ function TheContractorShowLivestock:getDisplay()
         if entry.champion then
             local class = TCShowClasses.getClass(g_currentMission.animalSystem, entry.classKey)
             local _, championIndex = TCShowRing.findSlot(self.timetable,
-                class ~= nil and TCShowClasses.getChampionKey(class.typeName) or "")
+                class ~= nil and TCShowClasses.getChampionKey(class.group) or "")
             table.insert(rosettes, { breeder = entry.breeder, order = (championIndex or 0) * 10,
                 colour = TCShowScene.ROSETTE_CHAMPION })
         end
@@ -2254,6 +2270,13 @@ function TheContractorShowLivestock:loadFromXMLFile(xmlFile)
         return
     end
     local key = TheContractor.SaveKey .. "." .. TheContractorShowLivestock.SAVE_KEY
+    -- 193: a 167 class key ("<SUBTYPE>:<band>") as its mixed class; one the
+    -- map hasn't kept as it was (it doesn't run).
+    local animalSystem = g_currentMission.animalSystem
+    local function readClassKey(path)
+        local classKey = getXMLString(xmlFile, path) or ""
+        return TCShowClasses.migrateKey(animalSystem, classKey) or classKey
+    end
     self.showId = getXMLInt(xmlFile, key .. "#showId")
     self.nextEntryId = getXMLInt(xmlFile, key .. "#nextEntryId") or 1
     self.judged = getXMLBool(xmlFile, key .. "#judged") == true
@@ -2266,7 +2289,7 @@ function TheContractorShowLivestock:loadFromXMLFile(xmlFile)
         local entry = {
             id = getXMLInt(xmlFile, entryKey .. "#id") or self.nextEntryId,
             farmId = getXMLInt(xmlFile, entryKey .. "#farmId") or 0,
-            classKey = getXMLString(xmlFile, entryKey .. "#classKey") or "",
+            classKey = readClassKey(entryKey .. "#classKey"),
             husbandryUniqueId = getXMLString(xmlFile, entryKey .. "#husbandry"),
             stats = {},
         }
@@ -2304,7 +2327,7 @@ function TheContractorShowLivestock:loadFromXMLFile(xmlFile)
         local model = getXMLString(xmlFile, farmerKey .. "#model")
         local breeder = getXMLInt(xmlFile, farmerKey .. "#breeder")
         local farmerEntry = {
-            classKey = getXMLString(xmlFile, farmerKey .. "#classKey") or "",
+            classKey = readClassKey(farmerKey .. "#classKey"),
             farmerId = getXMLInt(xmlFile, farmerKey .. "#farmerId") or 0,
             model = model ~= "" and model or nil,
             score = getXMLFloat(xmlFile, farmerKey .. "#score"),
@@ -2324,12 +2347,19 @@ function TheContractorShowLivestock:loadFromXMLFile(xmlFile)
     end
     self.timetable, self.slotStates = {}, {}
     i = 0
+    local slotSeen = {}
     while hasXMLProperty(xmlFile, string.format("%s.slot(%d)", key, i)) do
         local slotKey = string.format("%s.slot(%d)", key, i)
-        table.insert(self.timetable, { key = getXMLString(xmlFile, slotKey .. "#key") or "",
-            from = getXMLInt(xmlFile, slotKey .. "#from") or 0, judgeAt = getXMLInt(xmlFile, slotKey .. "#judgeAt") or 0,
-            to = getXMLInt(xmlFile, slotKey .. "#to") or 0 })
-        self.slotStates[i + 1] = getXMLInt(xmlFile, slotKey .. "#state") or 0
+        local slotClass = readClassKey(slotKey .. "#key")
+        -- 193: two 167 classes that are one class now: the first slot.
+        if not slotSeen[slotClass] then
+            slotSeen[slotClass] = true
+            table.insert(self.timetable, { key = slotClass,
+                from = getXMLInt(xmlFile, slotKey .. "#from") or 0,
+                judgeAt = getXMLInt(xmlFile, slotKey .. "#judgeAt") or 0,
+                to = getXMLInt(xmlFile, slotKey .. "#to") or 0 })
+            self.slotStates[#self.timetable] = getXMLInt(xmlFile, slotKey .. "#state") or 0
+        end
         i = i + 1
     end
     self.ring = nil
