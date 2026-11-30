@@ -29,6 +29,8 @@
 		<text name="tc_setting_farmingScale_small" text="Small-scale"/>
 		<text name="tc_setting_farmingScale_mixed" text="Mixed"/>
 		<text name="tc_setting_farmingScale_large" text="Large-scale arable"/>
+		<text name="tc_setting_autoRefill" text="Fill job tanks from stock"/>
+		<text name="tc_toolTip_autoRefill" text="On: a job's seed, fertiliser, herbicide, bale wrap and a hired worker's diesel are filled from your farm's stock as the worker sets off and topped up as they work. Off: nothing is filled for you. A job whose tank runs dry is put on hold until you fill it yourself, and a hired worker carries on a minute after it's filled."/>
 		<text name="tc_setting_fieldWorkDone" text="Field work done at"/>
 		<text name="tc_toolTip_fieldWorkDone" text="How much of the field a job's field work has to cover before it counts as done and shows 100%. 98% is the base game's contract standard; lower finishes jobs sooner, leaving more of the field unworked. Jobs that count bales, pieces or deliveries aren't affected. A change applies to jobs under way too."/>
 		<text name="tc_setting_showParkingSlots" text="Show parking slots"/>
@@ -1495,6 +1497,7 @@
 		<text name="tc_supplies_status_wrongFill" text="Tank holds %s - empty it"/>
 		<text name="tc_supplies_status_needsService" text="%s needs a service"/>
 		<text name="tc_supplies_status_needsRepair" text="%s needs a repair"/>
+		<text name="tc_supplies_status_needsFill" text="Out of %s - fill it up"/>
 		<text name="tc_supplies_onHold" text="%s on %s is on hold: %s."/>
 		<text name="tc_supplies_serviced" text="%s is serviced: %s on %s will carry on shortly."/>
 		<text name="tc_supplies_repaired" text="%s is repaired: %s on %s will carry on shortly."/>
@@ -2293,7 +2296,7 @@
 		<text name="tc_help_supplies_title" text="Supplies and diesel"/>
 		<text name="tc_help_supplies_1" text="Jobs draw seed, fertiliser, herbicide, lime and diesel from your own farm's stock: your storage and pallets. A hired worker's machines are refuelled from your diesel too."/>
 		<text name="tc_help_supplies_2_title" text="Running out"/>
-		<text name="tc_help_supplies_2" text="With nothing of a supply in stock, a job that needs it is put on hold, and the Overview says so. It starts again by itself once you've restocked."/>
+		<text name="tc_help_supplies_2" text="With nothing of a supply in stock, a job that needs it is put on hold, and the Overview says so. It starts again by itself once you've restocked. If you'd rather fill the machines yourself, turn off Fill job tanks from stock in the settings: a job whose tank runs dry then waits for you to fill it, and a hired worker carries on a minute after."/>
 		<text name="tc_help_supplies_3_title" text="The Supplies tab"/>
 		<text name="tc_help_supplies_3" text="Supplies shows every supply your jobs draw on: what's in stock, in storage and on pallets, how much room you have, and which jobs are waiting for it."/>
 		<text name="tc_help_supplies_4_title" text="Advanced Damage System"/>

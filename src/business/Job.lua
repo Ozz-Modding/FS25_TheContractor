@@ -266,8 +266,10 @@ function TheContractorJob.new(id, farmId, jobType, fieldId, requiredSkillLevel, 
     self.graceRemainingMs = nil
 
     -- 032: why work is on hold for supplies, or nil - "noStock" (the farm
-    -- is out of what the job's equipment needs) or "wrongFill" (a tank
-    -- holds something else). supplyFillTypeName is the product concerned.
+    -- is out of what the job's equipment needs), "wrongFill" (a tank
+    -- holds something else) or, with the autoRefill setting off,
+    -- "needsFill" (a tank's empty for the player to fill). 150 adds ADS's
+    -- holds. supplyFillTypeName is the product concerned.
     -- Server-authoritative, re-derived every TCJobSupplies poll (so not
     -- saved), synced via TCJobSupplyStatusEvent.
     self.supplyStatus = nil

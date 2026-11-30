@@ -256,6 +256,20 @@ function stubs.install()
                 helperSlurrySource = missionInfo.helperSlurrySource, helperManureSource = missionInfo.helperManureSource }
         end,
     }
+    -- What addVehicle's vehicles fill through (world:addVehicle's fillUnits).
+    FillUnit = {
+        addFillUnitFillLevel = function(vehicle, farmId, index, delta, fillTypeIndex)
+            local unit = vehicle.fillUnits[index]
+            local newLevel = math.max(0, math.min(unit.capacity, unit.level + delta))
+            local applied = newLevel - unit.level
+            unit.level = newLevel
+            if newLevel > 0 then
+                unit.fillType = fillTypeIndex
+                unit.lastValidFillType = fillTypeIndex
+            end
+            return applied
+        end,
+    }
 
     g_farmManager = setmetatable({
         getFarms = function()
@@ -407,16 +421,10 @@ function stubs.install()
             local unit = self.fillUnits[index]
             return unit.capacity - unit.level
         end
-        function vehicle:addFillUnitFillLevel(farmId, index, delta, fillTypeIndex)
-            local unit = self.fillUnits[index]
-            local newLevel = math.max(0, math.min(unit.capacity, unit.level + delta))
-            local applied = newLevel - unit.level
-            unit.level = newLevel
-            if newLevel > 0 then
-                unit.fillType = fillTypeIndex
-                unit.lastValidFillType = fillTypeIndex
-            end
-            return applied
+        -- Through FillUnit's, looked up as it's called, so a patch on it
+        -- (TCJobSupplies') reaches the vehicle as vanilla's vehicle types do.
+        function vehicle:addFillUnitFillLevel(...)
+            return FillUnit.addFillUnitFillLevel(self, ...)
         end
 
         self:register(vehicle)

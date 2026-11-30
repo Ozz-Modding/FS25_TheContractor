@@ -5425,7 +5425,8 @@ function MenuContractor:updateAllocationWarning()
 
     -- Supplies (032): the picked equipment needs something the farm has
     -- none of - allowed (stock may arrive before the job starts), but the
-    -- job will sit on hold until it does.
+    -- job will sit on hold until it does. Not said with the autoRefill
+    -- setting off: the player fills the tanks, from wherever they like.
     local selectedVehicles = {}
     for _, vehicleId in ipairs(self:getSelectedAllocationEquipmentIds(false)) do
         local vehicle = NetworkUtil.getObject(vehicleId)
@@ -5443,7 +5444,7 @@ function MenuContractor:updateAllocationWarning()
     if problem ~= nil then
         self.allocationWarningText:setText(withWorkshopNote(problem, workshopNote))
         self.allocationWarningText:setTextColor(1, 0.75, 0.25, 1)
-    elseif #supplyEntries > 0 and not anySupplyInStock then
+    elseif #supplyEntries > 0 and not anySupplyInStock and TCJobSupplies.isAutoRefillOn() then
         self.allocationWarningText:setText(withWorkshopNote(string.format(
             g_i18n:getText("tc_allocation_noSuppliesWarning"), joinSupplyTitles(supplyEntries)), workshopNote))
         self.allocationWarningText:setTextColor(1, 0.75, 0.25, 1)
