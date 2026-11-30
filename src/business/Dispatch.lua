@@ -558,9 +558,11 @@ function TheContractorDispatch:onAIJobStopped(aiJob, aiMessage)
         end
         local job = g_currentMission.TheContractor.Jobs:getJobById(ourJobId)
         if job ~= nil then
-            -- 184: driven the whole course, which is enough for a spreading
-            -- job some way short of 100%. Short of even that, the watchdog
-            -- sends the worker round once more, then holds the job.
+            -- 184: driven the whole course, which is enough some way short
+            -- of 100% (Jobs.getDoneThreshold). Short of even that, a
+            -- spreading job's worker is sent round once more by the
+            -- watchdog, then the job's held; any other's is left to the
+            -- stuck timer.
             local courseFinished = TheContractorDispatch.isCourseFinished(aiMessage)
             g_currentMission.TheContractor.Jobs:completeJob(job, false, courseFinished)
             if courseFinished and job.state == TheContractorJob.STATE.IN_PROGRESS and

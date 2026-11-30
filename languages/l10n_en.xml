@@ -2272,7 +2272,7 @@
 		<text name="tc_help_allocating_3_title" text="Off they go"/>
 		<text name="tc_help_allocating_3" text="A hired worker drives the base game's AI helper out to the field, does the work and comes back. While they're away, the machines are out of the yard and can't be used or sold."/>
 		<text name="tc_help_allocating_4_title" text="Stuck workers"/>
-		<text name="tc_help_allocating_4" text="A worker who gets stuck is reset and sent off again. If that doesn't work, you're told it needs your attention. A spreader can't cover a field perfectly, so a worker spreading fertiliser or lime is done at 85% once they've been round the whole field. Short of that they go round once more, and if it's still short, you're told it needs your attention."/>
+		<text name="tc_help_allocating_4" text="A worker who gets stuck is reset and sent off again. If that doesn't work, you're told it needs your attention. A worker's driving can't always reach every edge and corner of a field, so if they've been round the whole field and come up short, the job still counts as done at 92%, or at 85% when they're spreading fertiliser or lime (a spreader can't cover a field perfectly). Short of that they go round once more, and if it's still short, you're told it needs your attention."/>
 		<text name="tc_help_allocating_5_title" text="Unallocating"/>
 		<text name="tc_help_allocating_5" text="Unallocate in Job Details takes the crew off. The work done stays done and the job goes back to waiting for a crew. If they'd already left, they and their machines need time to come back first."/>
 		<text name="tc_help_doItYourself_title" text="Doing it yourself"/>

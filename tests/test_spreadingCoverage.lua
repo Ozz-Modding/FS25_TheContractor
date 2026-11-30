@@ -1,7 +1,8 @@
 -- 184: a spreader's cone leaves gaps the AI never fills, so a hired
 -- worker's spreading job is done at 85% once its AI has driven the whole
--- course. Short of that the watchdog sends the worker round once more,
--- then holds the job. The real Jobs threshold, JOB_TYPES, Dispatch's
+-- course (any other field job at 92%: the course misses awkward edges).
+-- Short of that the watchdog sends a spreading job's worker round once
+-- more, then holds the job. The real Jobs threshold, JOB_TYPES, Dispatch's
 -- AI-stopped handling and the Watchdog; the rest faked.
 
 local function loadJobs(world)
@@ -26,18 +27,20 @@ local function newJob(jobType, percentage)
     return job
 end
 
-test("only a spreading job's finished course lowers the bar", function()
+test("a finished course lowers the bar, a spreading job's furthest", function()
     local world = stubs.install()
     loadJobs(world)
     local full = TheContractorJobs.COMPLETION_THRESHOLD_PERCENTAGE
-    local finished = TheContractorJobs.FINISHED_COURSE_THRESHOLD_PERCENTAGE
+    local spread = TheContractorJobs.FINISHED_COURSE_THRESHOLD_PERCENTAGE
+    local field = TheContractorJobs.FINISHED_COURSE_FIELD_THRESHOLD_PERCENTAGE
 
-    assertTrue(finished < full, "lower than a full field")
-    assertEquals(TheContractorJobs.getDoneThreshold(newJob("lime", 0), true), finished)
-    assertEquals(TheContractorJobs.getDoneThreshold(newJob("fertilize", 0), true), finished)
+    assertTrue(spread < field and field < full, "spreading lowest, then other field work, then a full field")
+    assertEquals(TheContractorJobs.getDoneThreshold(newJob("lime", 0), true), spread)
+    assertEquals(TheContractorJobs.getDoneThreshold(newJob("fertilize", 0), true), spread)
     assertEquals(TheContractorJobs.getDoneThreshold(newJob("lime", 0), false), full, "stopped otherwise")
-    assertEquals(TheContractorJobs.getDoneThreshold(newJob("herbicide", 0), true), full, "a boom sprayer")
-    assertEquals(TheContractorJobs.getDoneThreshold(newJob("plow", 0), true), full)
+    assertEquals(TheContractorJobs.getDoneThreshold(newJob("herbicide", 0), true), field, "a boom sprayer")
+    assertEquals(TheContractorJobs.getDoneThreshold(newJob("cultivate", 0), true), field)
+    assertEquals(TheContractorJobs.getDoneThreshold(newJob("cultivate", 0), false), full, "stopped otherwise")
 end)
 
 -- Dispatch's AI-stopped handling ----------------------------------------------
@@ -120,9 +123,27 @@ test("a spreading job's course finished well short goes to the watchdog", functi
     assertEquals(world.courseShort[1], job.id)
 end)
 
-test("another job type's course finished short is left to the stuck watchdog as before", function()
+test("a cultivating job whose worker drove the whole course completes a little short of a full field", function()
     local world, dispatch = setupDispatch()
-    local job = newJob("plow", 97)
+    local job = newJob("cultivate", TheContractorJobs.FINISHED_COURSE_FIELD_THRESHOLD_PERCENTAGE)
+
+    stopAI(world, dispatch, job, message(AIMessageSuccessFinishedJob, AIMessageType.OK))
+
+    assertEquals(job.state, TheContractorJob.STATE.COMPLETED)
+end)
+
+test("the player switching off a cultivating job's AI near the end isn't a finished course", function()
+    local world, dispatch = setupDispatch()
+    local job = newJob("cultivate", 97)
+
+    stopAI(world, dispatch, job, message(AIMessageSuccessStoppedByUser, AIMessageType.OK))
+
+    assertEquals(job.state, TheContractorJob.STATE.IN_PROGRESS)
+end)
+
+test("another job type's course finished well short is left to the stuck watchdog as before", function()
+    local world, dispatch = setupDispatch()
+    local job = newJob("plow", TheContractorJobs.FINISHED_COURSE_FIELD_THRESHOLD_PERCENTAGE - 1)
 
     stopAI(world, dispatch, job, message(AIMessageSuccessFinishedJob, AIMessageType.OK))
 

@@ -48,6 +48,13 @@ TheContractorJobs.COMPLETION_THRESHOLD_PERCENTAGE = 100
 -- at the ends of its runs that the AI never goes back for.
 TheContractorJobs.FINISHED_COURSE_THRESHOLD_PERCENTAGE = 85
 
+-- Any other field job is done at this once its hired worker's AI has driven
+-- the whole course: vanilla's course doesn't reach every corner and edge of
+-- an awkward field, and the same course driven again misses the same
+-- strips. Like every threshold here it's the progress the player sees
+-- (already scaled by the fieldWorkDone setting).
+TheContractorJobs.FINISHED_COURSE_FIELD_THRESHOLD_PERCENTAGE = 92
+
 -- 076: that threshold leaves a strip unworked (vanilla's SUCCESS_FACTOR
 -- leniency), and players like to finish the field off. A player-driven
 -- job's field stays workable this long after it completes (TCFieldAccess),
@@ -1568,7 +1575,7 @@ end
 -- isForced (the tcJob state console command) skips the field-done and
 -- delivered checks: everything else happens as on a real finish.
 -- courseFinished (184): the hired worker's AI has driven its whole course
--- (Dispatch:onAIJobStopped), which lowers the bar for a spreading job.
+-- (Dispatch:onAIJobStopped), which lowers the bar (getDoneThreshold).
 function TheContractorJobs:completeJob(job, isForced, courseFinished)
     if not g_currentMission:getIsServer() then
         return
@@ -1707,13 +1714,16 @@ function TheContractorJobs.isSpreadingJob(job)
 end
 
 -- The progress (0-100, as the player sees it) a job's field work counts as
--- done at: all of it, or (184) less for a spreading job whose worker has
--- driven the whole course.
+-- done at: all of it, or less once a hired worker has driven the whole
+-- course (184's spreading jobs lower still).
 function TheContractorJobs.getDoneThreshold(job, courseFinished)
-    if courseFinished and TheContractorJobs.isSpreadingJob(job) then
+    if not courseFinished then
+        return TheContractorJobs.COMPLETION_THRESHOLD_PERCENTAGE
+    end
+    if TheContractorJobs.isSpreadingJob(job) then
         return TheContractorJobs.FINISHED_COURSE_THRESHOLD_PERCENTAGE
     end
-    return TheContractorJobs.COMPLETION_THRESHOLD_PERCENTAGE
+    return TheContractorJobs.FINISHED_COURSE_FIELD_THRESHOLD_PERCENTAGE
 end
 
 -- 141: a job with nothing riding on it (JOB_TYPES' noConsequences).
