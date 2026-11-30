@@ -14,7 +14,7 @@ local SUBSYSTEM_FILES = {
     "Notices", "Holidays", "Finances", "Inbox", "Overheads", "Claims", "Office", "Logbook",
     "MachineryInsurance", "GoodNews", "Parking", "RandomEvents", "Relationships", "RepairContracts",
     "Dispatch", "Watchdog", "AuctionSale", "EventDay", "Show", "ShowLivestock", "PloughingMatch",
-    "ShowWorker", "ShowStands", "ShowDayOff",
+    "ShowWorker", "ShowStands", "ShowDayOff", "ShowDealers",
 }
 
 local function setup()
@@ -37,6 +37,7 @@ local function setup()
     world:load("src/util/TCShowWorker.lua")
     world:load("src/util/TCShowStands.lua")
     world:load("src/util/TCShowDayOff.lua")
+    world:load("src/util/TCShowDealers.lua")
     for _, name in ipairs(SUBSYSTEM_FILES) do
         world:load("src/business/" .. name .. ".lua")
     end
@@ -159,6 +160,9 @@ local function setup()
             [2] = { attended = true, joined = true, careers = false, talked = {}, asked = { [8] = true } } } }),
         -- 172: each farm's answer about the show's staff day off.
         ShowDayOff = make("TheContractorShowDayOff", { showId = 1, answers = { [1] = 2, [2] = 3 } }),
+        -- 194: the dealers' tractors, each bought by a farm.
+        ShowDealers = make("TheContractorShowDealers", { showId = 1, version = 0, stands = {
+            { brand = "FENDT", soldTo = 1 }, { brand = "JOHNDEERE", soldTo = 2 }, { brand = "NEWHOLLAND" } } }),
     }
     g_currentMission.TheContractor = tc
     return world, tc
@@ -254,6 +258,9 @@ test("the deleted farm's state goes and the other farm's stays", function()
     assertTrue(tc.ShowStands.visits[2].joined, "the other farm's visit kept")
     assertEquals(tc.ShowDayOff:getAnswer(1), nil, "the show day off's answer")
     assertEquals(tc.ShowDayOff:getAnswer(2), TCShowDayOff.ANSWER.NO, "the other farm's answer kept")
+    assertEquals(tc.ShowDealers.stands[1].soldTo, 0, "the dealer's buyer gone, the stand still sold")
+    assertEquals(tc.ShowDealers.stands[2].soldTo, 2, "the other farm's buy kept")
+    assertEquals(tc.ShowDealers.stands[3].soldTo, nil, "an unsold stand left unsold")
     assertEquals(tc.Staff.candidatePool[31], nil, "the candidate kept for the farm")
     assertTrue(tc.Staff.candidatePool[32] ~= nil and tc.Staff.candidatePool[33] ~= nil, "the others kept")
     assertEquals(tc.PloughingMatch.plots[2].farmId, 2, "the other farm's plot kept")

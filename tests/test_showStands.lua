@@ -64,6 +64,7 @@ local function setup()
     world:load("src/util/TCAuctionScene.lua")
     world:load("src/util/TCShowScene.lua")
     world:load("src/util/TCShowStands.lua")
+    world:load("src/util/TCShowCandidates.lua")
     world:load("src/business/PublicEvents.lua")
     world:load("src/business/EventDay.lua")
     world:load("src/business/Show.lua")
@@ -212,6 +213,51 @@ test("the showground has the two stalls at stands, a table at each, and farmers'
     local again = TCShowScene.layOut(world.scene)
     assertEquals(again.stalls[1].x, layout.stalls[1].x)
     assertEquals(#again.mingles, #layout.mingles)
+    assertEquals(again.candidates[1].x, layout.candidates[1].x)
+end)
+
+test("the careers candidates' places: under the gazebos either side of the careers stand, nobody in front", function()
+    local world = setup()
+    assertEquals(table.concat(TCShowScene.getCandidateStands(5), ","), "3,5")
+    assertEquals(table.concat(TCShowScene.getCandidateStands(4), ","), "3", "the association's isn't one")
+    assertEquals(table.concat(TCShowScene.getCandidateStands(3), ","), "3")
+    assertEquals(#TCShowScene.getCandidateStands(2), 0, "no room beside it")
+
+    local layout = TCShowScene.layOut(world.scene)
+    local areas = TCShowScene.getAreas(world.scene)
+    assertEquals(#areas.stands, 5)
+    assertEquals(#layout.candidates, 2 * TCShowScene.CANDIDATES.perStand)
+    local stands = {}
+    for _, prop in ipairs(layout.props) do
+        if prop.kind == "stand" then
+            table.insert(stands, prop)
+        end
+    end
+    local careers
+    for _, stall in ipairs(layout.stalls) do
+        if stall.role == "careers" then
+            careers = stall
+        end
+    end
+    for _, place in ipairs(layout.candidates) do
+        -- Under a gazebo (within its half-width of its middle) that isn't a stall.
+        local under = nil
+        for _, stand in ipairs(stands) do
+            if math.abs(place.x - stand.x) < 1.6 and math.abs(place.z - stand.z) < 1.6 then
+                under = stand
+            end
+        end
+        assertTrue(under ~= nil and under.stall == nil, "under a plain gazebo")
+        local distance = math.sqrt((place.x - careers.x) ^ 2 + (place.z - careers.z) ^ 2)
+        assertTrue(distance < TCShowScene.STANDS.spacing + 2, "beside the careers stand")
+        assertEquals(place.yaw, careers.yaw, "facing the lane, as the adviser")
+        for _, spot in ipairs(layout.spots) do
+            if spot.category == TCShowScene.SPOT.STAND then
+                assertTrue(math.sqrt((place.x - spot.x) ^ 2 + (place.z - spot.z) ^ 2) > 2.5,
+                    "no visitors in front of them")
+            end
+        end
+    end
 end)
 
 test("who's at the show: the host and five others, never a ploughing farmer, the same on every machine", function()
@@ -429,66 +475,192 @@ end)
 
 -- The careers stand ---------------------------------------------------------------------------------
 
-test("the careers stand: young candidates kept for the farm for a week, once a show", function()
+-- 195: what hiring needs, faked as 171's kept candidate's test did.
+local function fakeHiring(world)
+    world.tc.Finances.recordWages = function() end
+    TheContractorHolidays = { grantInitialAllowance = function() end }
+    TCWorkerHiredEvent = { new = function(worker) return { hired = worker } end }
+    world.tc.Staff.registerWorker = function(self, worker)
+        self.workersByFarm[worker.farmId] = self.workersByFarm[worker.farmId] or {}
+        self.workersByFarm[worker.farmId][worker.id] = worker
+    end
+    world.tc.Overheads.ensureRequired = function() end
+end
+
+-- 195: the show set out (its onSetOut), the showground up.
+local function setOutShow(world, hour)
+    local event = openShow(world, hour)
+    world.tc.Show:callCompetitions("onSetOut", event)
+    return event
+end
+
+test("the careers candidates come as the show's set out, one a place, young, cheap and only met there", function()
     local world = setup()
-    openShow(world, 10)
-    local stands = world.stands
     local staff = world.tc.Staff
     -- A full pool doesn't stop them.
     for _ = 1, TheContractorStaff.POOL_MAX_SIZE do
         staff:addCandidateToPool()
     end
-    assertEquals(staff:getOpenPoolCount(), TheContractorStaff.POOL_MAX_SIZE)
-
-    local answer, added = stands:handleRequest(1, R.CAREERS)
-    assertEquals(answer, A.SENT)
-    assertEquals(added, TCShowStands.CAREERS.count)
-    assertEquals(stands:handleRequest(1, R.CAREERS), A.VISITED, "once a show")
-
-    local kept = {}
-    for _, candidate in pairs(staff.candidatePool) do
-        if candidate.keptForFarmId ~= nil then
-            table.insert(kept, candidate)
-        end
-    end
-    assertEquals(#kept, TCShowStands.CAREERS.count)
-    local untilDay = SHOW_DAY + TCShowStands.getCareersDays(10)
-    for _, candidate in ipairs(kept) do
-        assertEquals(candidate.keptForFarmId, 1)
-        assertEquals(candidate.keptUntilDay, untilDay, "a week")
-        assertTrue(candidate.age <= TCShowStands.CAREERS.maxAge, "young")
+    local event = setOutShow(world, 10)
+    local _, _, places = TCShowStands.getPlaces(world.scene, event.id, nil, {})
+    assertEquals(#places, 4, "two under each gazebo either side of the careers stand")
+    local candidates = world.stands:getCandidates()
+    assertEquals(#candidates, #places, "one a place")
+    for spot, candidate in ipairs(candidates) do
+        assertEquals(candidate.showId, event.id)
+        assertEquals(candidate.showSpot, spot)
+        assertTrue(candidate.age >= TheContractorStaff.MIN_AGE and candidate.age <= TCShowStands.CAREERS.maxAge,
+            "young")
+        local market = TheContractorStaff.getSalary(candidate.workSpeed, candidate.tierCapability, candidate.skills,
+            candidate.adsSkills)
+        assertEquals(candidate.salary, math.floor(market * TCShowStands.CAREERS.starterPay + 0.5),
+            "asking the starter pay")
+        assertTrue(candidate.salary < market, "under their market value")
     end
     assertEquals(staff:getOpenPoolCount(), TheContractorStaff.POOL_MAX_SIZE, "not counted against the pool")
-    assertEquals(#staff:getCandidatePool(1), TheContractorStaff.POOL_MAX_SIZE + #kept, "the farm sees them")
-    assertEquals(#staff:getCandidatePool(2), TheContractorStaff.POOL_MAX_SIZE, "another farm doesn't")
-    assertEquals(staff:hireWorker(2, kept[1].id), nil, "nor can it hire them")
+    assertEquals(#staff:getCandidatePool(1), TheContractorStaff.POOL_MAX_SIZE, "never in the Staff tab's pool")
+    assertEquals(#world.stands:getCandidatesAtShow(), #places, "each at their place")
 
-    -- Hired: nobody's candidate any more.
-    world.tc.Finances.recordWages = function() end
-    TheContractorHolidays = { grantInitialAllowance = function() end }
-    TCWorkerHiredEvent = { new = function() return {} end }
-    staff.registerWorker = function(self, worker)
-        self.workersByFarm[worker.farmId] = self.workersByFarm[worker.farmId] or {}
-        self.workersByFarm[worker.farmId][worker.id] = worker
+    -- Never twice for a show.
+    world.tc.Show:callCompetitions("onSetOut", event)
+    assertEquals(#world.stands:getCandidates(), #places)
+
+    -- Not hired from the Staff tab.
+    fakeHiring(world)
+    assertEquals(staff:hireWorker(1, candidates[1].id), nil, "not from the pool")
+end)
+
+test("a careers candidate's stats are rolled for their college years too", function()
+    local world = setup()
+    local staff = world.tc.Staff
+    local ages = {}
+    local real = TheContractorStaff.getExperience
+    TheContractorStaff.getExperience = function(age)
+        table.insert(ages, age)
+        return real(age)
     end
-    world.tc.Overheads.ensureRequired = function() end
-    local hired = staff:hireWorker(1, kept[1].id)
-    assertTrue(hired ~= nil, "the farm hires one")
-    assertEquals(hired.keptForFarmId, nil)
+    world.stands.randomInt = function() return 20 end
+    setOutShow(world, 10)
+    TheContractorStaff.getExperience = real
+    assertEquals(ages[1], 20 + TCShowStands.CAREERS.collegeYears)
+    assertEquals(staff:getShowCandidates(3)[1].age, 20, "their own age's their own")
+end)
 
+test("hiring a careers candidate: first come, charged their first month, on a starter wage", function()
+    local world = setup()
+    local staff = world.tc.Staff
+    local event = setOutShow(world, 10)
+    fakeHiring(world)
+    local candidate = world.stands:getCandidates()[1]
+    local firstPay = TheContractorStaff.scalePay(candidate.salary)
+    local before = world.balance
+
+    local answer, workerId = world.stands:handleRequest(1, R.HIRE, candidate.id)
+    assertEquals(answer, A.HIRED)
+    assertEquals(workerId, candidate.id)
+    assertEquals(before - world.balance, firstPay, "their first month")
+    local worker = staff:getWorker(1, candidate.id)
+    assertTrue(worker ~= nil, "on the roster")
+    assertEquals(worker.showId, nil)
+    assertEquals(worker.showSpot, nil)
+    assertEquals(worker.salary, candidate.salary, "on the starter pay")
+    assertEquals(worker.starterPay, TCShowStands.CAREERS.starterPay, "a starter wage")
+    assertEquals(#world.stands:getCandidates(), 3, "gone from the gazebo")
+
+    assertEquals(world.stands:handleRequest(2, R.HIRE, candidate.id), A.CANDIDATE_GONE, "first come")
+
+    -- A menu hire isn't on one.
+    local open = staff:addCandidateToPool()
+    staff:hireWorker(1, open.id)
+    assertEquals(staff:getWorker(1, open.id).starterPay, nil)
+
+    -- The refusals, with nothing charged.
+    local other = world.stands:getCandidates()[1]
+    world.balance = 0
+    assertEquals(world.stands:handleRequest(2, R.HIRE, other.id), A.CANT_AFFORD)
+    world.balance = 1000000
+    world.companies[2] = nil
+    assertEquals(world.stands:handleRequest(2, R.HIRE, other.id), A.NO_COMPANY)
+    local open2 = staff:addCandidateToPool()
+    assertEquals(world.stands:handleRequest(1, R.HIRE, open2.id), A.CANDIDATE_GONE, "a pool candidate isn't the show's")
+    g_currentMission.environment.dayTime = (TheContractorShow.END_HOUR + 1) * 3600000
+    assertEquals(world.stands:handleRequest(1, R.HIRE, other.id), A.CLOSED, "the stands shut")
+    assertTrue(staff:getCandidate(other.id) ~= nil, "still there")
+    assertEquals(event.id, other.showId)
+end)
+
+test("a starter wage's discount carries on until the loyalty discount is bigger, and is saved", function()
+    local world = setup()
+    world:load("src/business/PayReviews.lua")
+    local environment = g_currentMission.environment
+    local worker = { hiredPeriod = 1, starterPay = 0.85 }
+    local loyal = { hiredPeriod = 1 }
+    local function factorsAfter(years)
+        environment.currentYear = 1 + years
+        return TheContractorPayReviews.getLoyaltyFactor(worker), TheContractorPayReviews.getLoyaltyFactor(loyal)
+    end
+    local starter, plain = factorsAfter(0)
+    assertNear(starter, 0.85, 0.0001, "the starter discount at hire")
+    assertNear(plain, 1, 0.0001)
+    starter, plain = factorsAfter(1)
+    assertNear(starter, 0.85, 0.0001, "kept, not lost at the first anniversary")
+    assertNear(plain, 0.95, 0.0001)
+    starter = factorsAfter(3)
+    assertNear(starter, 0.85, 0.0001, "loyalty's caught up")
+    starter, plain = factorsAfter(4)
+    assertNear(starter, plain, 0.0001, "then it's loyalty's")
+    assertNear(starter, TheContractorPayReviews.LOYALTY_FLOOR, 0.0001)
+
+    -- Not short of what they'd expect on the day: no rise asked for till
+    -- they're worth more.
+    environment.currentYear = 2
+    TheContractorMorale = { getBand = function() return "content" end }
+    local hired = { hiredPeriod = 1, starterPay = 0.85, workSpeed = 5, tierCapability = { small = 8, medium = 4 },
+        skills = { baling = 6 } }
+    hired.salary = math.floor(TheContractorPayReviews.getMarketValue(hired) * 0.85 + 0.5)
+    assertTrue(not TheContractorPayReviews.isShortOf(hired, TheContractorPayReviews.getIndicativeExpectation(hired)),
+        "not untrained")
+    hired.workSpeed = 9
+    assertTrue(TheContractorPayReviews.isShortOf(hired, TheContractorPayReviews.getIndicativeExpectation(hired)),
+        "trained up")
+
+    local xml = {}
+    TheContractorPayReviews.writeXML(xml, "w", { farmId = 1, expectedSalary = 2000, salary = 2000, starterPay = 0.85 })
+    local loaded = { farmId = 1, salary = 2000 }
+    TheContractorPayReviews.readXML(xml, "w", loaded)
+    assertNear(loaded.starterPay, 0.85, 0.0001)
+end)
+
+test("the careers adviser notes the visit, and the candidates go home when the show's over or called off", function()
+    local world = setup()
+    local staff = world.tc.Staff
+    local event = setOutShow(world, 10)
+    local answer, count = world.stands:handleRequest(1, R.CAREERS)
+    assertEquals(answer, A.SENT)
+    assertEquals(count, 4)
+    assertTrue(world.stands:hasVisitedCareers(1))
     world.companies[3] = nil
-    assertEquals(stands:handleRequest(3, R.CAREERS), A.NO_COMPANY)
+    assertEquals(world.stands:handleRequest(3, R.CAREERS), A.SENT, "anyone can ask the adviser")
 
-    -- The rest leave on their day, the open pool untouched by it.
-    g_currentMission.environment.currentMonotonicDay = untilDay - 1
+    world.tc.Show:callCompetitions("onFinished", event)
+    assertEquals(#staff:getShowCandidates(event.id), 0, "gone home")
+
+    local next = setOutShow(world, 10)
+    assertEquals(#staff:getShowCandidates(next.id), 4)
+    world.tc.Show:callCompetitions("onCancelled", next)
+    assertEquals(#staff:getShowCandidates(next.id), 0, "called off")
+end)
+
+test("a careers candidate the show missed goes with the day's pool turnover", function()
+    local world = setup()
+    local staff = world.tc.Staff
+    local event = setOutShow(world, 10)
     math.randomseed(1)
     staff:updateCandidatePool(1000000)
-    assertEquals(#staff:getCandidatePool(1) - staff:getOpenPoolCount(), #kept - 1, "still here the day before")
-    g_currentMission.environment.currentMonotonicDay = untilDay
+    assertEquals(#staff:getShowCandidates(event.id), 4, "the show's day: they stay")
+    g_currentMission.environment.currentMonotonicDay = SHOW_DAY + 1
     staff:updateCandidatePool(1000000)
-    for _, candidate in pairs(staff.candidatePool) do
-        assertEquals(candidate.keptForFarmId, nil, "gone on their day")
-    end
+    assertEquals(#staff:getShowCandidates(event.id), 0, "the day after: gone")
 end)
 
 test("a careers candidate is the younger of two rolls up to the stand's age", function()
@@ -502,14 +674,14 @@ test("a careers candidate is the younger of two rolls up to the stand's age", fu
         return math.min(b, rolls[i])
     end)
     assertEquals(age, 22)
-    assertEquals(TCShowStands.getCareersDays(28), 7, "a week of a 28-day month")
-    assertEquals(TCShowStands.getCareersDays(1), 1, "at least a day")
 end)
 
-test("a kept candidate's farm and day go over the wire and into the save", function()
+test("a kept candidate's farm and day, and a show candidate's show and place, go over the wire and into the save", function()
     local world = setup()
     local staff = world.tc.Staff
     local candidate = staff:addCandidateToPool({ keptForFarmId = 2, keptUntilDay = 60, age = 19 })
+    -- 195.
+    local atShow = staff:addCandidateToPool({ showId = 3, showSpot = 2, age = 20 })
     -- The other modules' parts of a worker: nothing of theirs here.
     local nothing = function() end
     for _, name in ipairs({ "TheContractorTraining", "TheContractorMorale", "TheContractorPayReviews",
@@ -529,16 +701,27 @@ test("a kept candidate's farm and day go over the wire and into the save", funct
     local read = TheContractorStaff.readWorker(stream)
     assertEquals(read.keptForFarmId, 2)
     assertEquals(read.keptUntilDay, 60)
+    assertEquals(read.showId, nil)
     local open = staff:addCandidateToPool()
     local stream2 = world:newStream()
     TheContractorStaff.writeWorker(stream2, open)
     assertEquals(TheContractorStaff.readWorker(stream2).keptForFarmId, nil)
+    local stream3 = world:newStream()
+    TheContractorStaff.writeWorker(stream3, atShow)
+    local readShow = TheContractorStaff.readWorker(stream3)
+    assertEquals(readShow.showId, 3)
+    assertEquals(readShow.showSpot, 2)
 
     local xml = {}
     TheContractorStaff.writeWorkerXML(xml, "w", candidate)
     local loaded = TheContractorStaff.readWorkerXML(xml, "w", nil)
     assertEquals(loaded.keptForFarmId, 2)
     assertEquals(loaded.keptUntilDay, 60)
+    assertEquals(loaded.showId, nil)
+    TheContractorStaff.writeWorkerXML(xml, "s", atShow)
+    local loadedShow = TheContractorStaff.readWorkerXML(xml, "s", nil)
+    assertEquals(loadedShow.showId, 3)
+    assertEquals(loadedShow.showSpot, 2)
 end)
 
 -- Sync, save, farms and farmers ------------------------------------------------------------------------

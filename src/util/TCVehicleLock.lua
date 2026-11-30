@@ -5,7 +5,8 @@
 -- self-allocated job is never locked - the player is the one driving it.
 -- 169: the ploughing match's lent kit too, for everyone but the plot's farm
 -- while its run's on (PloughingMatch:getLockedKit, for this machine's
--- player's farm). 173: the show's breeder's trailers, for everyone.
+-- player's farm). 173: the show's breeder's trailers, for everyone. 194:
+-- the show's dealers' tractors, until they're bought.
 --
 -- Adapted from the user's FS25_UsedEquipmentYards mod
 -- (UsedEquipmentYards.applyClientRestrictions): the vehicle's own
@@ -41,6 +42,7 @@ local lockedVehicleIds = {}
 TCVehicleLock.REASON_BUSY = "tc_vehicleLock_busy"
 TCVehicleLock.REASON_AUCTION_LOT = "tc_vehicleLock_auctionLot"
 TCVehicleLock.REASON_BREEDER = "tc_vehicleLock_breeder"
+TCVehicleLock.REASON_DEALER = "tc_vehicleLock_dealer"
 local controlFunctionRegistered = setmetatable({}, { __mode = "k" })
 local tabbableWrapped = setmetatable({}, { __mode = "k" })
 local accumulatedMs = 0
@@ -158,6 +160,12 @@ local function collectLockedVehicleIds()
     if tc.BreedersPen ~= nil then
         for _, vehicleId in ipairs(tc.BreedersPen:getTrailerIds()) do
             shouldLock[vehicleId] = TCVehicleLock.REASON_BREEDER
+        end
+    end
+    -- 194: the dealers' tractors, until they're bought.
+    if tc.ShowDealers ~= nil then
+        for _, vehicleId in ipairs(tc.ShowDealers:getTractorIds()) do
+            shouldLock[vehicleId] = TCVehicleLock.REASON_DEALER
         end
     end
     return shouldLock

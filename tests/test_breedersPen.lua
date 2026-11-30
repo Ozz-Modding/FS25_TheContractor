@@ -252,12 +252,26 @@ local function setup(halfU, halfV)
         getBreederEntryClass = function() return nil end,
         onBreedersAway = function() world.away = world.away + 1 end,
     }
+    -- Visiting breeders' names, numbered.
+    world.visitors = 0
+    TheContractorStaff = { generateName = function()
+        world.visitors = world.visitors + 1
+        return "Visitor " .. world.visitors
+    end }
     world.people = {}
     for id = 7, 12 do
         world.people[id] = { id = id, name = "Farmer " .. id }
     end
     tc.Farmers = {
         getPerson = function(_, id) return world.people[id] end,
+        isNameTaken = function(_, name)
+            for _, person in pairs(world.people) do
+                if person.name == name then
+                    return true
+                end
+            end
+            return false
+        end,
         getFarmers = function()
             local farmers = {}
             for id = 7, 12 do
@@ -498,6 +512,35 @@ test("193: the breeders' plan: two or more a group, one breed each (different wh
     assertEquals(#TCBreedersPen.planBreeders(groups, manyFarmers(9), 1, first), 0, "one pen: no breeders")
 end)
 
+test("visiting breeders fill the pens past the farmers, the farmers first; none without makeVisitor", function()
+    setup()
+    local groups = makeGroups({ CATTLE, SHEEP })
+    local made = 0
+    local function makeVisitor()
+        made = made + 1
+        return { id = 0, visitorName = "Visitor " .. made }
+    end
+    local breeders = TCBreedersPen.planBreeders(groups, manyFarmers(3), 10, first, nil, nil, makeVisitor)
+    assertEquals(#breeders, 10, "every pen")
+    assertEquals(made, 7)
+    local farmers, visitors = 0, 0
+    for _, breeder in ipairs(breeders) do
+        if breeder.farmerId > 0 then
+            assertEquals(breeder.visitorName, nil)
+            farmers = farmers + 1
+        else
+            assertTrue(breeder.visitorName ~= nil)
+            visitors = visitors + 1
+        end
+    end
+    assertEquals(farmers, 3, "every farmer")
+    assertEquals(visitors, 7)
+    -- No farmers at all: visitors alone, still two a group.
+    local onlyVisitors = TCBreedersPen.planBreeders(groups, {}, 4, first, nil, nil, makeVisitor)
+    assertEquals(#onlyVisitors, 4)
+    assertEquals(#TCBreedersPen.planBreeders(groups, manyFarmers(3), 10, first), 3, "without visitors, the farmers only")
+end)
+
 test("193: the plan fits the ring's slots and the pens: fewer groups, then fewer classes; a group at most MAX_PER_GROUP", function()
     setup()
     local groups = makeGroups({ CATTLE, SHEEP, PIGS, HORSES })
@@ -634,19 +677,37 @@ end)
 
 -- Planning ------------------------------------------------------------------------------------------------
 
-test("188: planned once for the show, never the host, as many as the showground has room for", function()
+test("188: planned once for the show, never the host, as many as the showground has room for, visitors past the farmers", function()
     local world = setup()
     RealisticLivestockAPI = nil
     local breeders = plan(world)
-    assertEquals(#breeders, 5, "room for all")
-    for _, breeder in ipairs(breeders) do
+    -- Room for all: cattle and sheep, MAX_PER_GROUP each.
+    assertEquals(#breeders, 2 * TCBreedersPen.MAX_PER_GROUP, "room for all")
+    local farmers, names = {}, {}
+    for index, breeder in ipairs(breeders) do
         assertTrue(breeder.farmerId ~= HOST_ID)
         assertTrue(not breeder.hasTrailer, "without RL nothing comes in a trailer")
+        if breeder.farmerId > 0 then
+            assertEquals(breeder.visitorName, nil)
+            assertEquals(world.pen:getPerson(index).id, breeder.farmerId)
+            farmers[breeder.farmerId] = true
+        else
+            assertTrue(breeder.visitorName ~= nil, "a visitor, by their own name")
+            assertTrue(not names[breeder.visitorName], "no two visitors alike")
+            names[breeder.visitorName] = true
+            assertEquals(world.pen:getPerson(index), nil, "a visitor's nobody's person")
+            assertEquals(TheContractorBreedersPen.getBreederName(breeder), breeder.visitorName)
+        end
+    end
+    for id = 8, 12 do
+        assertTrue(farmers[id], "every farmer but the host before any visitor")
     end
     assertEquals(world.pen.farmId, 0)
     assertTrue(world.pen:isOut())
-    assertTrue(world.pen:isBreeder(breeders[1].farmerId))
+    assertTrue(world.pen:isBreeder(8))
     assertTrue(not world.pen:isBreeder(HOST_ID))
+    assertTrue(not world.pen:isBreeder(0), "a visitor's nobody's person")
+    assertEquals(#world.pen:getBreederIds(), 5, "only the farmers held from their yards")
     assertTrue(world.events[#world.events].pen == world.pen, "sent to every machine")
     local again = world.pen:plan(world.event, 0)
     assertEquals(again, breeders, "planned once")
@@ -658,21 +719,22 @@ test("188: planned once for the show, never the host, as many as the showground 
     end
 
     -- A small showground (120 x 60 m) has room for none; a longer one
-    -- (130 m) for all five without trailers (193: pens sized for their
-    -- stock), past the trailer lines.
+    -- (130 m) for some, past the trailer lines, every one planned placed
+    -- (193: pens sized for their stock).
     local small = setup(60, 30)
     RealisticLivestockAPI = nil
     assertEquals(#plan(small), 0)
     local longer = setup(65, 30)
     RealisticLivestockAPI = nil
-    assertEquals(#plan(longer), 5)
-    assertEquals(TCShowScene.countBreederPens(longer.scene), 5)
-    -- 193: with RL's trailers behind the pens (132 m) not all five fit: planned
+    local some = plan(longer)
+    assertTrue(#some > 0 and #some < #breeders, "some")
+    assertEquals(TCShowScene.countBreederPens(longer.scene), #some)
+    -- 193: with RL's trailers behind the pens (134 m) fewer fit: planned
     -- again for the pens that did, every one placed, two a group at least.
-    local trailers = setup(66, 30)
+    local trailers = setup(67, 30)
     installAPI(trailers)
     local fitted = plan(trailers)
-    assertTrue(#fitted > 0 and #fitted < 5, "some")
+    assertTrue(#fitted > 0 and #fitted < #breeders, "some")
     assertEquals(TCShowScene.countBreederPens(trailers.scene), #fitted, "every one placed")
     local perGroup = {}
     for _, breeder in ipairs(fitted) do
@@ -771,7 +833,7 @@ test("188: a breeder the real showground has no room for stays away, and the liv
     local count = #world.pen.breeders
     -- The scene laid out smaller than planned (193: with trailers behind the
     -- pens, which take the room).
-    makeShowground(world, 66, 30)
+    makeShowground(world, 67, 30)
     world.scene.breeders = world.competitions.breedersPen.getBreeders(world.event)
     world.competitions.breedersPen.onSetOut(world.event)
     local away = 0
@@ -945,6 +1007,10 @@ test("the breeders go to every machine, and into the save, their trailers kept o
     openPens(world)
     local pen = world.pen
     pen.breeders[2].animals[1].sold = true
+    -- A visiting breeder, their stockman trait the server's alone.
+    local visitor = pen.breeders[#pen.breeders]
+    assertTrue(visitor.visitorName ~= nil)
+    visitor.stockman = 0.4
     local stream = world:newStream()
     TheContractorBreedersPen.writeState(stream, pen)
     local client = TheContractorBreedersPen.new()
@@ -956,6 +1022,8 @@ test("the breeders go to every machine, and into the save, their trailers kept o
     for i, breeder in ipairs(pen.breeders) do
         local copy = client.breeders[i]
         assertEquals(copy.farmerId, breeder.farmerId)
+        assertEquals(copy.visitorName, breeder.visitorName)
+        assertEquals(copy.stockman, nil, "never streamed")
         assertEquals(copy.typeName, breeder.typeName)
         assertEquals(copy.pen.length, breeder.pen.length)
         assertTrue(copy.hasTrailer)
@@ -983,6 +1051,9 @@ test("the breeders go to every machine, and into the save, their trailers kept o
     assertEquals(loaded.breeders[1].animals[1].key, pen.breeders[1].animals[1].key)
     assertTrue(loaded.breeders[2].animals[1].sold)
     assertEquals(loaded.breeders[1].model.xmlFilename, pen.breeders[1].model.xmlFilename)
+    assertEquals(loaded.breeders[#pen.breeders].visitorName, visitor.visitorName)
+    assertNear(loaded.breeders[#pen.breeders].stockman, 0.4, 0.0001)
+    assertEquals(loaded.breeders[1].visitorName, nil)
 
     world.existingFarms[8] = true
     local taken = TheContractorBreedersPen.new()

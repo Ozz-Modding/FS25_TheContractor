@@ -729,7 +729,8 @@ end
 -- TCShowScene's scene.breeders), ploughDesk (189: { x, z, yaw }, the
 -- ploughing match secretary's table), sponsor (192: { brand, banners = {
 -- { x, z, yaw } } }, the ploughing match sponsor's banners), ploughWatchers
--- ({ { x, z, yaw } }, where the match's onlookers stand). Returns the text to print; self.site is
+-- ({ { x, z, yaw } }, where the match's onlookers stand), dealers (194:
+-- the dealers' stands' brands, in the order they're laid out). Returns the text to print; self.site is
 -- set if it went up.
 function TheContractorAuctionSite:startOpen(fieldId, dressing, eventId, options)
     options = options or {}
@@ -774,6 +775,13 @@ function TheContractorAuctionSite:startOpen(fieldId, dressing, eventId, options)
         scene.sponsor = { brand = options.sponsor.brand, banners = {} }
         for _, banner in ipairs(options.sponsor.banners or {}) do
             table.insert(scene.sponsor.banners, { x = banner.x, z = banner.z, yaw = banner.yaw })
+        end
+    end
+    -- 194: the dealers' stands' brands, in the order they're laid out.
+    if options.dealers ~= nil and #options.dealers > 0 then
+        scene.dealers = {}
+        for _, brand in ipairs(options.dealers) do
+            table.insert(scene.dealers, brand)
         end
     end
     -- The ploughing match's onlookers.
@@ -1486,6 +1494,10 @@ function TheContractorAuctionSite.saveScene(xmlFile, key, scene)
         setXMLFloat(xmlFile, spotKey .. "#z", spot.z)
         setXMLFloat(xmlFile, spotKey .. "#yaw", spot.yaw)
     end
+    -- 194: the dealers' stands' brands, in order.
+    for i, brand in ipairs(scene.dealers or {}) do
+        setXMLString(xmlFile, string.format("%s.dealer(%d)#brand", key, i - 1), brand)
+    end
     -- 188: the show's breeders' pens.
     for i, breeder in ipairs(scene.breeders or {}) do
         local breederKey = string.format("%s.breeder(%d)", key, i - 1)
@@ -1590,6 +1602,17 @@ function TheContractorAuctionSite.loadScene(xmlFile, key)
         scene.ploughWatchers = scene.ploughWatchers or {}
         table.insert(scene.ploughWatchers, { x = getXMLFloat(xmlFile, spotKey .. "#x") or 0,
             z = getXMLFloat(xmlFile, spotKey .. "#z") or 0, yaw = getXMLFloat(xmlFile, spotKey .. "#yaw") or 0 })
+        i = i + 1
+    end
+    -- 194: the dealers' stands' brands, in order.
+    i = 0
+    while true do
+        local dealer = getXMLString(xmlFile, string.format("%s.dealer(%d)#brand", key, i))
+        if dealer == nil or dealer == "" then
+            break
+        end
+        scene.dealers = scene.dealers or {}
+        table.insert(scene.dealers, dealer)
         i = i + 1
     end
     return scene

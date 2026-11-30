@@ -139,7 +139,10 @@ test("ringside spectators face the ring, and the stands have people at them", fu
         end
     end
     assertTrue(ring > 0)
-    assertEquals(stand, 10)
+    -- Two at each of the five stands but the two beside the careers stand
+    -- (195: its candidates are the people there).
+    assertEquals(stand, 6)
+    assertEquals(#dressed.candidates, 4)
 end)
 
 test("the scene's dressing: the show's gate sign and arena, nothing of the auction's", function()
@@ -721,7 +724,7 @@ test("188: breeders' pens: as many as there's room for, inside the arena, clear 
     end
 end)
 
-test("188: a small showground has no breeders; a long narrow one has them past the trailer lines; the rest left out in order", function()
+test("188: a small showground has no breeders; a long narrow one has them across the far end, the trailer lines behind them at the back; the rest left out in order", function()
     setup()
     local small = withBreeders(makeScene(60, 30), 6)
     assertEquals(TCShowScene.countBreederPens(small), 0)
@@ -730,9 +733,11 @@ test("188: a small showground has no breeders; a long narrow one has them past t
     local areas = TCShowScene.getAreas(long)
     local units = TCShowScene.listBreederUnits(long, areas)
     assertTrue(#units > 0 and #units < 14, "some, not all")
+    local B = TCShowScene.BREEDERS
     for _, unit in ipairs(units) do
         assertEquals(unit.side, 0, "across the far end")
-        assertTrue(unit.pen.dFrom > areas.lines.dTo, "past the trailer lines")
+        assertTrue(unit.pen.dFrom > areas.crossD, "past the cross aisle")
+        assertTrue(unit.trailer.d + B.trailerWidth * 0.5 < areas.lines.dFrom, "before the trailer lines, trailer and all")
     end
     -- Without trailers they take less room.
     local noTrailers = withBreeders(makeScene(80, 30), 14, false)
@@ -777,6 +782,46 @@ test("193: a breeder's pen is sized for their stock; small pens without trailers
     assertTrue(pairsChecked > 0, "two on a strip at least")
 end)
 
+test("the trailer lines are at the back: nothing laid out past them, just behind the far breeders' strips they need, else by the cross aisle", function()
+    setup()
+    local L = TCShowScene.TRAILER_LINES
+    local B = TCShowScene.BREEDERS
+    -- Room on the sides for every breeder: no strip across the far end,
+    -- the lines straight past the cross aisle.
+    local wide = withBreeders(makeScene(80, 50), 2)
+    local wideAreas = TCShowScene.getAreas(wide)
+    assertEquals(TCShowScene.countBreederPens(wide), 2)
+    for _, strip in ipairs(wideAreas.breederStrips) do
+        assertTrue(strip.side ~= 0, "the sides only")
+    end
+    assertNear(wideAreas.lines.dFrom, wideAreas.ring.dTo + L.gap, 0.001)
+    -- More: strips across the far end, the lines just behind the last used.
+    for _, scene in ipairs({ withBreeders(makeScene(80, 30), 14), withBreeders(makeScene(80, 50), 14) }) do
+        local areas = TCShowScene.getAreas(scene)
+        local lines = areas.lines
+        local farBack = nil
+        for _, strip in ipairs(areas.breederStrips) do
+            if strip.side == 0 then
+                farBack = math.max(farBack or 0, strip.back)
+            end
+        end
+        assertTrue(farBack ~= nil, "strips across the far end")
+        assertNear(lines.dFrom, farBack + B.lane, 0.001, "just behind them")
+        -- Nothing on the ground past the lines' back: the far bunting's
+        -- gap opens straight onto their open back.
+        for _, prop in ipairs(TCShowScene.layOut(scene).props) do
+            if prop.kind ~= "bunting" and prop.plot == nil then
+                local points = TCAuctionLayout.getFootprintCorners(prop.x, prop.z, prop.yaw or 0, prop.width or 1,
+                    prop.length or 1)
+                for _, point in ipairs(points) do
+                    local d = dvOf(scene, point.x, point.z)
+                    assertTrue(d < lines.dTo + TCShowScene.GRAVEL.margin + 0.01, prop.kind .. " not past the lines")
+                end
+            end
+        end
+    end
+end)
+
 test("182: the trailer lines' gravel never runs under the breeders' pens or their straw", function()
     setup()
     for _, scene in ipairs({ (makeScene(80, 50)), (makeScene(80, 30)), (makeScene(80, 50, nil, 5, 0.6)) }) do
@@ -819,6 +864,15 @@ test("188: the crowd's lanes run in front of every strip of breeders' pens, clea
             end
         end
         assertEquals(#walkways, 3 + own, "a lane for each strip with its own")
+        -- As the crowd walks them: each drawn half the end aisle long at its
+        -- far end, which TCAuctionScene.getWalks trims off.
+        local trim = (scene.endAisle or 0) * 0.5
+        for _, walkway in ipairs(walkways) do
+            local dx, dz = walkway.x2 - walkway.x1, walkway.z2 - walkway.z1
+            local length = math.sqrt(dx * dx + dz * dz)
+            local keep = (length - trim) / length
+            walkway.x2, walkway.z2 = walkway.x1 + dx * keep, walkway.z1 + dz * keep
+        end
         for _, prop in ipairs(TCShowScene.layOut(scene).props) do
             if prop.kind ~= "cone" and prop.kind ~= "linesGravel" then
                 local points = TCAuctionLayout.getFootprintCorners(prop.x, prop.z, prop.yaw, prop.width, prop.length)
@@ -885,7 +939,9 @@ test("188: a breeder's pen: hurdles all round, bare ground and straw under it, a
             spots = spots + 1
         end
     end
-    assertEquals(spots, #areas.stands * 2 + 2 * 2)
+    -- (195: none at the gazebos beside the careers stand.)
+    local candidateStands = #TCShowScene.getCandidateStands(#areas.stands)
+    assertEquals(spots, (#areas.stands - candidateStands) * 2 + 2 * 2)
 end)
 
 test("188: a breeder's animals each in a place of their own inside the pen, off the bale's corner, the same on every machine", function()

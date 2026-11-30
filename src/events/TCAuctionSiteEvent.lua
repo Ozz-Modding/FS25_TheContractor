@@ -158,6 +158,12 @@ function TCAuctionSiteEvent.writeScene(streamId, scene)
         streamWriteFloat32(streamId, spot.z)
         streamWriteFloat32(streamId, spot.yaw)
     end
+    -- 194: the dealers' stands' brands, in order.
+    local dealers = scene.dealers or {}
+    streamWriteUInt8(streamId, #dealers)
+    for _, brand in ipairs(dealers) do
+        streamWriteString(streamId, brand)
+    end
 end
 
 function TCAuctionSiteEvent.readScene(streamId)
@@ -239,6 +245,14 @@ function TCAuctionSiteEvent.readScene(streamId)
             local z = streamReadFloat32(streamId)
             local yaw = streamReadFloat32(streamId)
             table.insert(scene.ploughWatchers, { x = x, z = z, yaw = yaw })
+        end
+    end
+    -- 194: the dealers' stands' brands, in order.
+    local dealerCount = streamReadUInt8(streamId)
+    if dealerCount > 0 then
+        scene.dealers = {}
+        for _ = 1, dealerCount do
+            table.insert(scene.dealers, streamReadString(streamId))
         end
     end
     return scene

@@ -5,7 +5,9 @@
 --
 --   188, 193: the breeders (planBreeders): farmers who bring their stock to
 --     the show, each in their own pen (TCShowScene's), up to MAX_BREEDERS,
---     as many as the showground holds. 193: every class a breeder shows in
+--     as many as the showground holds. The map's farmers first; past them,
+--     visiting breeders from out of the area (as 191's visiting ploughmen: a
+--     name of their own, farmerId 0, a figure's look, nobody's person). 193: every class a breeder shows in
 --     is contested (the user's call: one breeder alone won it all):
 --     - The groups shown (TCShowClasses' groups: cattle, sheep, pigs, ...
 --       never chickens, water buffalo or goats) are drawn by GROUP_WEIGHTS
@@ -297,10 +299,12 @@ end
 -- (optional): how many of a type its breeder can bring (their trailer's
 -- room), 0 when the type can't be brought at all; slots (optional): the
 -- ring's slots the breeders' classes may take (each class one, each group's
--- champion one). Returns { { farmerId, typeName, group, breed, pen = {
+-- champion one); makeVisitor() (optional): a visiting breeder ({ id = 0,
+-- visitorName }) for a pen once farmers run out, none without it. Returns {
+-- { farmerId, visitorName (a visitor's), typeName, group, breed, pen = {
 -- length, depth }, animals = { { id, classKey, subTypeName, age, variation
 -- } }, entries = { animal id, ... } } }.
-function TCBreedersPen.planBreeders(groups, farmers, count, random, capacity, slots)
+function TCBreedersPen.planBreeders(groups, farmers, count, random, capacity, slots, makeVisitor)
     random = random or math.random
     count = math.min(count or TCBreedersPen.MAX_BREEDERS, TCBreedersPen.MAX_BREEDERS)
     local budget = slots or math.huge
@@ -316,17 +320,21 @@ function TCBreedersPen.planBreeders(groups, farmers, count, random, capacity, sl
         end
     end
     local pool = pickSome(farmers or {}, #(farmers or {}), random)
+    -- Whether n more breeders can come: farmers left, or visitors.
+    local function canTake(n)
+        return makeVisitor ~= nil or #pool >= n
+    end
     -- Each group's breeders take its breeds in turn (shuffled), so they
     -- differ while there are breeds enough.
     local function nextBreed(shown)
         local breed = shown.breeds[(#shown.breeders) % #shown.breeds + 1]
-        local farmer = table.remove(pool, 1)
+        local farmer = #pool > 0 and table.remove(pool, 1) or makeVisitor()
         table.insert(shown.breeders, { farmer = farmer, breed = breed })
     end
     local shownGroups = {}
     local maxGroups = math.floor(count / 2)
     for _, group in ipairs(weightedOrder(usable, function(item) return getWeight(item.name) end, random)) do
-        if #shownGroups >= maxGroups or #pool < 2 or budget < 1 then
+        if #shownGroups >= maxGroups or not canTake(2) or budget < 1 then
             break
         end
         local shown = { group = group, breeds = pickSome(group.breeds, #group.breeds, random), breeders = {} }
@@ -361,7 +369,7 @@ function TCBreedersPen.planBreeders(groups, farmers, count, random, capacity, sl
     end
     -- The pens past two a group, by the groups' weights.
     local extra = count - 2 * #shownGroups
-    while extra > 0 and #pool > 0 do
+    while extra > 0 and canTake(1) do
         local open = {}
         for _, shown in ipairs(shownGroups) do
             if #shown.breeders < TCBreedersPen.MAX_PER_GROUP then
@@ -392,7 +400,8 @@ function TCBreedersPen.planBreeders(groups, farmers, count, random, capacity, sl
             end
             if #covered > 0 and n > 0 then
                 local classesOf = pickSome(covered, #covered, random)
-                local breeder = { farmerId = item.farmer.id, typeName = group.typeName, group = group.name,
+                local breeder = { farmerId = item.farmer.id, visitorName = item.farmer.visitorName,
+                    typeName = group.typeName, group = group.name,
                     breed = item.breed.breed, animals = {}, entries = {} }
                 local byClass, classOrder = {}, {}
                 for id = 1, n do

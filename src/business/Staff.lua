@@ -399,9 +399,31 @@ function TheContractorStaff:getCandidatePool(farmId)
 end
 
 -- 171: whether a farm can see and hire a candidate: one kept for a farm
--- (keptForFarmId, the careers stand's) is that farm's alone.
+-- (keptForFarmId, from before 195) is that farm's alone. 195: one at the
+-- show (showId) is met there and hired only by talking to them
+-- (hireWorker's atShow), so they're nobody's to see in the pool.
 function TheContractorStaff.isCandidateFor(candidate, farmId)
+    if candidate.showId ~= nil then
+        return false
+    end
     return candidate.keptForFarmId == nil or candidate.keptForFarmId == farmId
+end
+
+-- 195: the candidates at a show (every machine), in their spots' order.
+function TheContractorStaff:getShowCandidates(showId)
+    local result = {}
+    for _, candidate in pairs(self.candidatePool) do
+        if showId ~= nil and candidate.showId == showId then
+            table.insert(result, candidate)
+        end
+    end
+    table.sort(result, function(a, b)
+        if (a.showSpot or 0) ~= (b.showSpot or 0) then
+            return (a.showSpot or 0) < (b.showSpot or 0)
+        end
+        return a.id < b.id
+    end)
+    return result
 end
 
 function TheContractorStaff:getCandidate(candidateId)
@@ -623,15 +645,19 @@ end
 --
 -- 171: options (optional): age (instead of rollAge), and keptForFarmId and
 -- keptUntilDay for a candidate kept for one farm until that day (the show's
--- careers stand, addKeptCandidates). A kept candidate isn't counted against
--- POOL_MAX_SIZE, nor stopped by it.
+-- careers stand before 195). A kept candidate isn't counted against
+-- POOL_MAX_SIZE, nor stopped by it. 195: showId and showSpot for one met
+-- at the show (not counted either), experienceAge (their stats rolled for
+-- that age's experience, not their own) and payFactor (what they ask, of
+-- their market value).
 function TheContractorStaff:addCandidateToPool(options)
     if not g_currentMission:getIsServer() then
         return nil
     end
     options = options or {}
 
-    if options.keptForFarmId == nil and self:getOpenPoolCount() >= TheContractorStaff.POOL_MAX_SIZE then
+    if options.keptForFarmId == nil and options.showId == nil and
+            self:getOpenPoolCount() >= TheContractorStaff.POOL_MAX_SIZE then
         return nil
     end
 
@@ -639,13 +665,16 @@ function TheContractorStaff:addCandidateToPool(options)
 
     -- 157: age first - the stats follow it.
     local age = options.age or TheContractorStaff.rollAge()
-    local experience = TheContractorStaff.getExperience(age)
+    local experience = TheContractorStaff.getExperience(options.experienceAge or age)
     local workSpeed = TheContractorStaff.rollWorkSpeed(experience)
     local tierCapability = TheContractorStaff.rollTierCapability(experience)
     local skills = TheContractorStaff.rollSkills(experience)
     -- 091: only while ADS takes our staff, where they're worth something.
     local adsSkills = TCADSWorkshop.isActive() and TheContractorWorkshop.rollSkills() or {}
     local salary = TheContractorStaff.getSalary(workSpeed, tierCapability, skills, adsSkills)
+    if options.payFactor ~= nil then
+        salary = math.floor(salary * options.payFactor + 0.5)
+    end
     local gender = TCWorkerAppearance.rollGender()
     local name = TheContractorStaff.generateName(gender)
     local growthPotential = TheContractorStaff.rollGrowthPotential(age)
@@ -665,6 +694,9 @@ function TheContractorStaff:addCandidateToPool(options)
     -- 171.
     candidate.keptForFarmId = options.keptForFarmId
     candidate.keptUntilDay = options.keptForFarmId ~= nil and options.keptUntilDay or nil
+    -- 195.
+    candidate.showId = options.showId
+    candidate.showSpot = options.showId ~= nil and options.showSpot or nil
     self:applyCandidateAdded(candidate)
 
     if g_server ~= nil then
@@ -688,31 +720,16 @@ function TheContractorStaff:applyCandidateAdded(candidate)
     end
 end
 
--- 171: how many candidates any farm can hire (not kept for one).
+-- 171: how many candidates any farm can hire (not kept for one, nor 195's
+-- at the show).
 function TheContractorStaff:getOpenPoolCount()
     local count = 0
     for _, candidate in pairs(self.candidatePool) do
-        if candidate.keptForFarmId == nil then
+        if candidate.keptForFarmId == nil and candidate.showId == nil then
             count = count + 1
         end
     end
     return count
-end
-
--- 171, server: count new candidates kept for farmId until untilDay (the
--- show's careers stand), each aged by ageFn() (or rollAge). They're on top
--- of the pool, and leave on that day if not hired. Returns how many came.
-function TheContractorStaff:addKeptCandidates(farmId, count, untilDay, ageFn)
-    local added = 0
-    for _ = 1, count do
-        local candidate = self:addCandidateToPool({ keptForFarmId = farmId, keptUntilDay = untilDay,
-            age = ageFn ~= nil and ageFn() or nil })
-        if candidate ~= nil then
-            added = added + 1
-        end
-    end
-    TCLog.info("TheContractor: %d candidate(s) kept for farm %d until day %d", added, farmId, untilDay)
-    return added
 end
 
 -- Removes a candidate from the pool without hiring them (poached elsewhere/
@@ -775,9 +792,15 @@ function TheContractorStaff:updateCandidatePool(daysPerPeriod)
     local arrivals, leaveChance = TheContractorStaff.getDailyPoolOdds(daysPerPeriod)
 
     -- 171: a candidate kept for a farm stays until their day, then goes.
+    -- 195: one at the show stays till it's over (the show sends them off
+    -- itself; this is for any it missed).
     local departingIds = {}
     for id, candidate in pairs(self.candidatePool) do
-        if candidate.keptForFarmId ~= nil then
+        if candidate.showId ~= nil then
+            if TheContractorStaff.isShowOver(candidate.showId) then
+                table.insert(departingIds, id)
+            end
+        elseif candidate.keptForFarmId ~= nil then
             if g_currentMission.environment.currentMonotonicDay >= (candidate.keptUntilDay or 0) then
                 table.insert(departingIds, id)
             end
@@ -798,6 +821,14 @@ function TheContractorStaff:updateCandidatePool(daysPerPeriod)
             break
         end
     end
+end
+
+-- 195: whether a show's over for its candidates: not the show on now, or
+-- its day gone.
+function TheContractorStaff.isShowOver(showId)
+    local tc = g_currentMission.TheContractor
+    local event = tc ~= nil and tc.Show ~= nil and tc.Show:getEvent() or nil
+    return event == nil or event.id ~= showId or g_currentMission.environment.currentMonotonicDay > event.day
 end
 
 function TheContractorStaff:onDayChanged()
@@ -1188,13 +1219,24 @@ end
 -- result. Only the server may hire — see TCHireWorkerEvent for the client-
 -- request side. Returns the hired TheContractorWorker, or nil if the
 -- candidate was already gone or the farm couldn't afford them.
-function TheContractorStaff:hireWorker(farmId, candidateId)
+-- 195: atShow (optional) { starterPay } hires one of the show's candidates
+-- (talked to there, and only that way), on a starter wage that share of
+-- their market value: 058's pay reviews keep that discount until loyalty's
+-- is bigger (PayReviews.getLoyaltyFactor).
+function TheContractorStaff:hireWorker(farmId, candidateId, atShow)
     if not g_currentMission:getIsServer() then
         return nil
     end
 
     local candidate = self.candidatePool[candidateId]
-    if candidate == nil or not TheContractorStaff.isCandidateFor(candidate, farmId) then
+    if candidate == nil then
+        return nil
+    end
+    if atShow then
+        if candidate.showId == nil then
+            return nil
+        end
+    elseif not TheContractorStaff.isCandidateFor(candidate, farmId) then
         return nil
     end
 
@@ -1220,6 +1262,10 @@ function TheContractorStaff:hireWorker(farmId, candidateId)
     -- 058: paid what they asked for, and happy with it.
     candidate.expectedSalary = candidate.salary
     candidate.lastReviewPeriod = nil
+    -- 195: the show's starter wage (server-only, saved with their pay).
+    candidate.starterPay = atShow ~= nil and atShow.starterPay or nil
+    candidate.showId = nil
+    candidate.showSpot = nil
     self:applyWorkerHired(candidate)
 
     if g_server ~= nil then
@@ -1937,6 +1983,9 @@ function TheContractorStaff.writeWorker(streamId, worker)
     -- 171: a candidate kept for a farm (0: none).
     streamWriteInt32(streamId, worker.keptForFarmId or 0)
     streamWriteInt32(streamId, worker.keptUntilDay or 0)
+    -- 195: a candidate at the show (0: none).
+    streamWriteInt32(streamId, worker.showId or 0)
+    streamWriteUInt8(streamId, worker.showSpot or 0)
 end
 
 function TheContractorStaff.readWorker(streamId)
@@ -1978,6 +2027,8 @@ function TheContractorStaff.readWorker(streamId)
         TheContractorWorkingHours.readState(streamId)
     local keptForFarmId = streamReadInt32(streamId)
     local keptUntilDay = streamReadInt32(streamId)
+    local showId = streamReadInt32(streamId)
+    local showSpot = streamReadUInt8(streamId)
 
     local worker = TheContractorWorker.new(id, farmId, name, workSpeed, tierCapability, salary, age, nil, nil, nil,
         skills, cleanliness)
@@ -2003,6 +2054,10 @@ function TheContractorStaff.readWorker(streamId)
     if keptForFarmId > 0 then
         worker.keptForFarmId = keptForFarmId
         worker.keptUntilDay = keptUntilDay
+    end
+    if showId > 0 then
+        worker.showId = showId
+        worker.showSpot = showSpot
     end
 
     return worker
@@ -2081,6 +2136,11 @@ function TheContractorStaff.writeWorkerXML(xmlFile, key, worker)
     if worker.keptForFarmId ~= nil then
         setXMLInt(xmlFile, key .. "#keptForFarmId", worker.keptForFarmId)
         setXMLInt(xmlFile, key .. "#keptUntilDay", worker.keptUntilDay or 0)
+    end
+    -- 195.
+    if worker.showId ~= nil then
+        setXMLInt(xmlFile, key .. "#showId", worker.showId)
+        setXMLInt(xmlFile, key .. "#showSpot", worker.showSpot or 0)
     end
 end
 
@@ -2194,6 +2254,11 @@ function TheContractorStaff.readWorkerXML(xmlFile, key, farmId)
         worker.keptForFarmId = getXMLInt(xmlFile, key .. "#keptForFarmId")
         if worker.keptForFarmId ~= nil then
             worker.keptUntilDay = getXMLInt(xmlFile, key .. "#keptUntilDay") or 0
+        end
+        -- 195: a candidate at the show.
+        worker.showId = getXMLInt(xmlFile, key .. "#showId")
+        if worker.showId ~= nil then
+            worker.showSpot = getXMLInt(xmlFile, key .. "#showSpot") or 0
         end
     end
 

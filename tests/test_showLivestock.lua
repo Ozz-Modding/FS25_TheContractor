@@ -81,7 +81,12 @@ local function setup(withRL)
     g_server = { broadcastEvent = function(_, event) table.insert(world.events, event) end }
     TCMessagePostedEvent = { new = function(message) return { posted = message } end }
     TCMessageRemovedEvent = { new = function(id) return { removed = id } end }
-    TheContractorStaff = { scalePay = function(pay) return pay end }
+    -- Visiting breeders' names, numbered.
+    local visitors = 0
+    TheContractorStaff = { scalePay = function(pay) return pay end, generateName = function()
+        visitors = visitors + 1
+        return "Visitor " .. visitors
+    end }
     TheContractorJob = { STATE = { OFFERED = 1, NEGOTIATING = 2 } }
     TheContractorJobGeneration = { JOB_TYPES = {} }
     world.rlEnv = withRL and { Animal = { getHasAnyDisease = function(self) return self.sick == true end } } or nil
@@ -141,6 +146,7 @@ local function setup(withRL)
     tc.Farmers = {
         getHolder = function() return world.people[HOST_ID] end,
         getPerson = function(_, id) return world.people[id] end,
+        isNameTaken = function() return false end,
         getFarmers = function()
             local farmers = {}
             for _, id in ipairs({ 7, 8, 9, 10 }) do
@@ -1888,7 +1894,22 @@ test("188: the ring: a class's breeders' animals in the line with the player's, 
     local heifers = placingsFor(world, "COW:female:young")
     assertEquals(heifers[1].farmId, 1)
     assertEquals(heifers[2].farmerId, mine.farmerId)
+    assertEquals(heifers[2].who, world.pen.breeders[mine.breeder].visitorName, "a visitor by their own name")
     assertTrue(heifers[2].entrant ~= "", "named by its breed")
+    -- Past the map's farmers, visiting breeders: every placing of theirs
+    -- by name, never a farmer's id.
+    local visitors = 0
+    for _, breeder in ipairs(world.pen.breeders) do
+        if breeder.visitorName ~= nil then
+            visitors = visitors + 1
+        end
+    end
+    assertTrue(visitors > 0, "visitors came")
+    for _, placing in ipairs(world.tc.Show:getResults().placings) do
+        if placing.farmId == 0 and placing.farmerId == 0 then
+            assertTrue(placing.who ~= nil)
+        end
+    end
 end)
 
 test("188: a breeder's class winner is held for its type's champion, and says so", function()

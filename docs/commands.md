@@ -45,7 +45,7 @@ Farm 1 workers (today is day 104):
 
 ### `tcWorker pool`
 
-Lists the candidates currently available to hire, with their id, name, work speed, salary (the full-month rate, see `tcWorker pay`), the tractor sizes they can drive and their operation skills. A candidate the county show's careers stand found for your company (171) says so, with the day they leave if you haven't hired them; other companies' are left out.
+Lists the candidates currently available to hire, with their id, name, work speed, salary (the full-month rate, see `tcWorker pay`), the tractor sizes they can drive and their operation skills. A candidate the county show's careers stand found for your company before it had candidates of its own at the show (171) says so, with the day they leave if you haven't hired them; other companies' are left out. The careers candidates at the show (195) aren't listed: you meet them there (`tcShow people` says where).
 
 ### `tcWorker hire <candidate>`
 
@@ -97,7 +97,7 @@ Shows one of your hired workers' pay and what drives their pay reviews:
 - **paid:** their monthly pay.
 - **market value:** what hiring them new would cost.
 - **expects:** their expected pay, and how far their pay is above or below it.
-- **loyalty:** the discount their years of service give.
+- **loyalty:** the discount their years of service give (195: for a worker hired at the show's careers stand, their starter wage's 0.85 until loyalty's is bigger).
 - **morale target:** how their pay moves their monthly morale drift.
 - **last review:** when they last had a pay review.
 
@@ -785,7 +785,7 @@ Show 1's ploughing match (on), 5 plots:
 
 ### `tcShow people`
 
-The show's stalls and the farmers at it (171). On the show's day, from 08:00 to 18:00 with the showground out: each farmer there (the host first) by id and name, whether your company has talked to them or asked them for work, and where they're standing now with how far that is from you; then where the trade association's and the careers stand's stallholders are, the ploughing match secretary's table by the plots (where you can take a plot or enter a worker on the day), and the livestock steward's table by the drop-off zone (where you can enter animals from a trailer parked there). Before the day, the farmers who'll be there. Last, what your company's done at this show: whether it's come (the host's goodwill), joined the association there (or is a member) and visited the careers stand. Takes no arguments, and any player can run it.
+The show's stalls and the farmers at it (171). On the show's day, from 08:00 to 18:00 with the showground out: each farmer there (the host first) by id and name, whether your company has talked to them or asked them for work, and where they're standing now with how far that is from you; then where the trade association's and the careers stand's stallholders are, the ploughing match secretary's table by the plots (where you can take a plot or enter a worker on the day), and the livestock steward's table by the drop-off zone (where you can enter animals from a trailer parked there); then the careers candidates still to be hired (195), by id and name, with their age, the pay a month they're asking (this month's) and, on the day, where they're standing under the gazebos either side of the careers stand. Before the day, the farmers who'll be there (the candidates come when the showground's set out, at midnight before). Last, what your company's done at this show: whether it's come (the host's goodwill), joined the association there (or is a member) and visited the careers stand. Takes no arguments, and any player can run it.
 
 ```
 tcShow people
@@ -799,12 +799,14 @@ Show 1 is open: the stalls and these farmers are on the showground.
   The careers stall, at 430, 84, 19 m from you.
   The ploughing match secretary's table, by the plots, at 455, 140, 62 m from you.
   The livestock steward's table, by the drop-off zone, at 378, 52, 40 m from you.
+  Careers candidate #41 Amy Fletcher, age 19, asking 1850 a month, at 423, 85, 18 m from you
+  Careers candidate #43 Josh Pearce, age 21, asking 2030 a month, at 437, 85, 21 m from you
 Farm 1: has come (the host's goodwill given); trade association: joined here; careers stand: not visited.
 ```
 
 ### `tcShow breeder [breeder]`
 
-The show's breeders (173, 188), once they're planned when its entries close: whether they're at their pens now (08:00 to 18:00 on the day), whether anything's for sale (RealisticLivestock's API, and the spare farm id their trailers belong to), then each breeder by number: their name, animal type, breed (193: one each), pen size in hurdles and trailers, and each of their animals by number: its subtype, age in months, whether it's `here`, `sold` or `missing` (RealisticLivestock couldn't make it), the class it's entered in and the time it's held till (not for sale before then). With RealisticLivestock, a breeder's animals for sale also show their RealisticLivestock key, weight, health, genetics, what RealisticLivestock values it at and the breeder's price; a sick one is marked as not for sale. With none planned yet, says so. Any player can run it.
+The show's breeders (173, 188), once they're planned when its entries close: whether they're at their pens now (08:00 to 18:00 on the day), whether anything's for sale (RealisticLivestock's API, and the spare farm id their trailers belong to), then each breeder by number: their name (a visiting breeder from out of the area, who comes once the map's farmers are all there, marked `(visiting)`), animal type, breed (193: one each), pen size in hurdles and trailers, and each of their animals by number: its subtype, age in months, whether it's `here`, `sold` or `missing` (RealisticLivestock couldn't make it), the class it's entered in and the time it's held till (not for sale before then). With RealisticLivestock, a breeder's animals for sale also show their RealisticLivestock key, weight, health, genetics, what RealisticLivestock values it at and the breeder's price; a sick one is marked as not for sale. With none planned yet, says so. Any player can run it.
 - `[breeder]`: just that breeder, by number (all by default).
 
 ```
@@ -817,6 +819,23 @@ Show 1's breeders (at their pens now), their stock RL's on farm id 8:
   1: Ann Webb, COW (breed HOLSTEIN), a 3 x 2 hurdle pen, 1 trailer(s):
     animal 1: COW_HOLSTEIN, 26 months, here, entered in COW:female:adult (held till 12:00); COW DE 214598 710041, 612 kg, health 97, quality 1.42, health 1.31, fertility 1.38, metabolism 1.22, productivity 1.51; value 2675, price 3478
     animal 2: COW_HOLSTEIN, 14 months, sold, entered in COW:female:young
+  2: Gareth Price (visiting), COW (breed ANGUS), a 3 x 2 hurdle pen, 1 trailer(s):
+    animal 1: COW_ANGUS, 13 months, here, entered in COW:female:young (held till 10:00)
+```
+
+### `tcShow dealers`
+
+The dealers' stands by the show's entrance (194), once the show's set out (the tractors are picked then, the night before the day): whether they're open now (08:00 to 18:00 on the day), then each stand by number, the ploughing match's sponsor first: the brand, its tractor, the show price with its discount off the list price (once the tractor's out), and whether it's `on display`, `sold to farm <id>` or had `no room for it at the entrance`, with how far the stand is from you. Takes no arguments, and any player can run it.
+
+```
+tcShow dealers
+```
+
+```
+The dealers' stands at show 1 (open now):
+  1. Fendt: Fendt 300 Vario, £96,212, 18% off £117,332 (on display), 41 m away
+  2. Massey Ferguson: Massey Ferguson 5S, £81,600, 15% off £96,000 (sold to farm 1), 50 m away
+  3. John Deere: John Deere 6M, 20% off (no room for it at the entrance)
 ```
 
 ## Log — `tcLog`

@@ -8,7 +8,8 @@
 --   The stalls: TCShowScene's two stands with a table and a stallholder, the
 --     trade association's (an offer to join on the day at a discount on the
 --     first term, JOIN_DISCOUNT; a member gets a cup of tea) and the careers
---     stand (CAREERS: a few young candidates kept for the farm for a week).
+--     stand, whose adviser points a visitor to the young candidates under
+--     the gazebos either side (195, CAREERS: TCShowCandidates).
 --   Farmers at the show: the host and up to FARMERS_AT_SHOW others, picked
 --     from the show's id (pickFarmers), never one ploughing a plot (169).
 --     Each stands at one of the scene's farmers' spots (TCShowScene's
@@ -53,10 +54,15 @@ TCShowStands.TALK_OPINION = 1
 -- Off the association's first term (053's membership), joined at the show.
 TCShowStands.JOIN_DISCOUNT = 0.25
 
--- The careers stand: candidates kept for the farm (count), for a week
--- (weekMonths of a month, at least a day), each the younger of ageRolls
--- rolls between Staff's MIN_AGE and maxAge.
-TCShowStands.CAREERS = { count = 3, weekMonths = 0.25, maxAge = 25, ageRolls = 2 }
+-- 195: the careers stand's candidates, at the show for the day (one for
+-- each of TCShowScene's candidate places): each the younger of ageRolls
+-- rolls between Staff's MIN_AGE and maxAge, their stats rolled for
+-- collegeYears more experience than their age gives (157's: a 20-year-old
+-- as able as a 28-year-old: simulated, about the whole pool's average,
+-- where the pool's under-25s are well below it), and asking starterPay of
+-- their market value, a discount they keep until 058's loyalty discount
+-- is bigger.
+TCShowStands.CAREERS = { maxAge = 25, ageRolls = 2, collegeYears = 8, starterPay = 0.85 }
 
 -- What a player asks (TCShowTalkEvent).
 TCShowStands.REQUEST = {
@@ -64,12 +70,14 @@ TCShowStands.REQUEST = {
     ASK = 2,            -- "any work going?"
     JOIN_ANNUAL = 3,    -- join the association, paying for the year
     JOIN_MONTHLY = 4,   -- or by the month
-    CAREERS = 5,        -- pass the farm's details to the careers stand
+    CAREERS = 5,        -- talked to the careers adviser (195: the visit's only noted)
     -- 189: at the ploughing match secretary's table.
     TAKE_PLOT = 6,      -- take a plot (the request's person: its number)
     ENTER_WORKER = 7,   -- enter a worker on the day (the request's person: their id)
     -- 190: at the livestock steward's table.
     ENTER_ANIMAL = 8,   -- enter an animal from a trailer in the drop-off zone (the person: the trailer's id)
+    -- 195: a careers candidate under a gazebo by the careers stand.
+    HIRE = 9,           -- hire them (the person: the candidate's id)
 }
 
 -- The server's answer.
@@ -84,8 +92,7 @@ TCShowStands.ANSWER = {
     JOINED = 8,         -- value: what was paid
     MEMBER = 9,         -- a member already
     CANT_AFFORD = 10,
-    SENT = 11,          -- value: candidates added
-    VISITED = 12,       -- the careers stand's done for this farm this show
+    SENT = 11,          -- CAREERS noted (195; value: the candidates at the show)
     -- 189: the ploughing match secretary's.
     PLOT_TAKEN = 13,    -- value: the plot's number
     WORKER_ENTERED = 14, -- value: the worker's plot's number
@@ -97,6 +104,9 @@ TCShowStands.ANSWER = {
     ANIMAL_ENTERED = 19, -- value: the entry's id
     ANIMAL_REFUSED = 20, -- value: the problem (TheContractorShowLivestock.getProblemIndex)
     NOT_IN_ZONE = 21,   -- the trailer isn't in the drop-off zone
+    -- 195: a careers candidate's.
+    HIRED = 22,         -- value: the new worker's id
+    CANDIDATE_GONE = 23, -- hired by someone else, or gone home
 }
 
 -- How many variants each line has (tc_showTalk_<line>_<n>). Text only: a
@@ -115,11 +125,20 @@ TCShowStands.LINES = {
     associationLater = 2,
     associationCantAfford = 1,
     associationNoCompany = 1,
-    careersOffer = 1,
-    careersSent = 2,
-    careersVisited = 1,
-    careersLater = 1,
-    careersNoCompany = 1,
+    -- 195: the careers adviser, and the candidates by the stand.
+    careersPoint = 3,
+    careersNone = 2,
+    candidateGreet = 3,     -- %s: their name, %d: their age
+    candidateNoTractors = 1,
+    candidateNoSkills = 1,
+    candidateCerts = 1,     -- %s: the certificates
+    candidateNoCerts = 2,
+    candidatePay = 2,       -- %s: the pay a month
+    candidateHired = 2,
+    candidateGone = 1,
+    candidateCantAfford = 1,
+    candidateNoCompany = 1,
+    candidateLater = 2,
     closed = 1,
     -- 189: the ploughing match secretary.
     ploughGreet = 3,
@@ -221,7 +240,8 @@ end
 
 -- Where everyone stands on a scene in a slot (pure): personId -> a mingle
 -- spot { x, z, yaw } (TCShowScene's; none for a farmer past the spots),
--- and the stalls { role, x, z, yaw }.
+-- the stalls { role, x, z, yaw }, and (195) the careers candidates' places
+-- { x, z, yaw }, by showSpot.
 function TCShowStands.getPlaces(scene, showId, slot, farmerIds)
     local layout = TCShowScene.layOut(scene)
     local places = {}
@@ -230,7 +250,7 @@ function TCShowStands.getPlaces(scene, showId, slot, farmerIds)
             places[id] = layout.mingles[index]
         end
     end
-    return places, layout.stalls
+    return places, layout.stalls, layout.candidates
 end
 
 -- "Any work going?" (score: the farm's relationship with them, -100 to
@@ -241,11 +261,6 @@ function TCShowStands.getOfferChance(score, refuses)
     end
     local C = TCShowStands.OFFER_CHANCE
     return math.max(C.min, math.min(C.max, C.base + C.swing * (score or 0) / 100))
-end
-
--- The careers stand's week, in days (at least one).
-function TCShowStands.getCareersDays(daysPerPeriod)
-    return math.max(1, math.floor(TCShowStands.CAREERS.weekMonths * (daysPerPeriod or 1) + 0.5))
 end
 
 -- A careers candidate's age: the younger of ageRolls rolls between minAge
@@ -277,15 +292,25 @@ TCShowStands.ANSWER_LINES = {
     [TCShowStands.ANSWER.JOINED] = "associationJoined",
     [TCShowStands.ANSWER.MEMBER] = "associationMember",
     [TCShowStands.ANSWER.CANT_AFFORD] = "associationCantAfford",
-    [TCShowStands.ANSWER.SENT] = "careersSent",
-    [TCShowStands.ANSWER.VISITED] = "careersVisited",
     [TCShowStands.ANSWER.PLOT_GONE] = "ploughGone",
     [TCShowStands.ANSWER.HAS_PLOT] = "ploughHasPlotAlready",
     [TCShowStands.ANSWER.MATCH_OVER] = "ploughOver",
     [TCShowStands.ANSWER.NOT_IN_ZONE] = "stewardNotInZone",
 }
 
+-- 195: a careers candidate's, after "you're hired".
+TCShowStands.HIRE_LINES = {
+    [TCShowStands.ANSWER.HIRED] = "candidateHired",
+    [TCShowStands.ANSWER.CANDIDATE_GONE] = "candidateGone",
+    [TCShowStands.ANSWER.CANT_AFFORD] = "candidateCantAfford",
+    [TCShowStands.ANSWER.NO_COMPANY] = "candidateNoCompany",
+    [TCShowStands.ANSWER.CLOSED] = "closed",
+}
+
 function TCShowStands.getAnswerLine(answer, request)
+    if request == TCShowStands.REQUEST.HIRE then
+        return TCShowStands.HIRE_LINES[answer]
+    end
     if answer == TCShowStands.ANSWER.NO_COMPANY then
         if request == TCShowStands.REQUEST.TAKE_PLOT or request == TCShowStands.REQUEST.ENTER_WORKER then
             return "ploughNoCompany"
@@ -293,9 +318,7 @@ function TCShowStands.getAnswerLine(answer, request)
         if request == TCShowStands.REQUEST.ENTER_ANIMAL then
             return "stewardNoCompany"
         end
-        if request == TCShowStands.REQUEST.CAREERS then
-            return "careersNoCompany"
-        elseif request == TCShowStands.REQUEST.ASK then
+        if request == TCShowStands.REQUEST.ASK then
             return "noWork"
         end
         return "associationNoCompany"

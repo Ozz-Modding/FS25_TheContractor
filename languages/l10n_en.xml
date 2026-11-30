@@ -599,6 +599,7 @@
 		<text name="tc_vehicleLock_busy" text="This vehicle is out on a contract job."/>
 		<text name="tc_vehicleLock_auctionLot" text="This machine is a lot in an auction."/>
 		<text name="tc_vehicleLock_breeder" text="This is the breeder's trailer."/>
+		<text name="tc_vehicleLock_dealer" text="This tractor's on the dealer's stand: ask the dealer about it."/>
 		<text name="tc_auction_mapName" text="Machinery auction"/>
 		<text name="tc_auction_showOnMap" text="Show on map"/>
 		<text name="tc_auction_announced_title" text="Machinery auction announced"/>
@@ -704,7 +705,7 @@
 		<text name="tc_showEntry_none" text="No entries."/>
 		<text name="tc_showEntry_noneOpen" text="No entries yet."/>
 		<text name="tc_showEntry_tipTitle" text="Entering"/>
-		<text name="tc_showEntry_tip" text="Enter animals to show your stock, or a husbandry for Best Kept Herd: Enter in the bottom bar, from a barn or from a livestock trailer with them loaded. Any class until %s on the show day, then a class on the ring's timetable until it's called into the ring; on the day the livestock steward by the drop-off zone takes entries too, from a trailer parked there. On the show day, bring your entered animals in a livestock trailer to the drop-off zone (the coned gravel area past the ring) and stop there before their class."/>
+		<text name="tc_showEntry_tip" text="Enter animals to show your stock, or a husbandry for Best Kept Herd: Enter in the bottom bar, from a barn or from a livestock trailer with them loaded. Any class until %s on the show day, then a class on the ring's timetable until it's called into the ring; on the day the livestock steward by the drop-off zone takes entries too, from a trailer parked there. On the show day, bring your entered animals in a livestock trailer to the drop-off zone (the coned gravel area at the back of the showground, by the gap in the bunting) and stop there before their class."/>
 		<text name="tc_showEntry_needCompany" text="Entering the show needs a company."/>
 		<text name="tc_showEntry_noneClosed" text="Entries have closed."/>
 		<text name="tc_showEntry_statusEntered" text="Entered"/>
@@ -931,12 +932,55 @@
 		<text name="tc_showTalk_associationLater_2" text="Fair enough. Take a leaflet, anyway."/>
 		<text name="tc_showTalk_associationCantAfford_1" text="I'm afraid that's not gone through. Maybe next time."/>
 		<text name="tc_showTalk_associationNoCompany_1" text="We're for contractors. Come back when you've a business of your own."/>
-		<text name="tc_showTalk_careersOffer_1" text="We've young people just finishing their courses, keen to get started. Shall we pass your details on?"/>
-		<text name="tc_showTalk_careersSent_1" text="Lovely. I'll send a few your way this week."/>
-		<text name="tc_showTalk_careersSent_2" text="Done. Expect to hear from some of them in the next few days."/>
-		<text name="tc_showTalk_careersVisited_1" text="We've passed your details on already. They'll be in touch."/>
-		<text name="tc_showTalk_careersLater_1" text="No problem. We're here all day if you change your mind."/>
-		<text name="tc_showTalk_careersNoCompany_1" text="We're placing people with contractors. Come back when you've a business of your own."/>
+		<text name="tc_showTalk_careersPoint_1" text="We've some young people here today, just off their courses and looking for work. They're under the gazebos either side of us: go and have a chat with them."/>
+		<text name="tc_showTalk_careersPoint_2" text="Looking for staff? Our students are next door, either side of us. They're keen, and they won't cost you what an old hand would."/>
+		<text name="tc_showTalk_careersPoint_3" text="Hello! The lads and lasses from this year's courses are under the gazebos either side. Have a word: they're all after a start somewhere."/>
+		<text name="tc_showTalk_careersNone_1" text="They've all found places already today. Come and see us at next year's show."/>
+		<text name="tc_showTalk_careersNone_2" text="I'm afraid they've all been snapped up. Good for them!"/>
+		<text name="tc_showTalk_candidateGreet_1" text="Hello! I'm %s. I'm %d, and I've just finished my course at agricultural college."/>
+		<text name="tc_showTalk_candidateGreet_2" text="Hi there. %s. I'm %d and I'm looking for my first proper job with a contractor."/>
+		<text name="tc_showTalk_candidateGreet_3" text="Oh, hello! I'm %s, %d, fresh out of college. Are you hiring?"/>
+		<text name="tc_showTalk_candidateNoTractors_1" text="Honestly? I've hardly driven at all yet. I'd need to start on something small."/>
+		<text name="tc_showTalk_candidateNoSkills_1" text="Nothing in particular yet: we did a bit of everything on the course."/>
+		<text name="tc_showTalk_candidateCerts_1" text="I've got my %s certificate."/>
+		<text name="tc_showTalk_candidateNoCerts_1" text="Not yet, but I'm keen to get some."/>
+		<text name="tc_showTalk_candidateNoCerts_2" text="No, nothing yet. I'd do the courses if you sent me, mind."/>
+		<text name="tc_showTalk_candidatePay_1" text="The college says a first job's %s a month. I know I'd cost more somewhere else, but I'd rather learn the trade with a good firm."/>
+		<text name="tc_showTalk_candidatePay_2" text="I'm after %s a month to start. I'll only ask for more once I've earned it."/>
+		<text name="tc_showTalk_candidateHired_1" text="Brilliant! Thank you so much. I'll be at the yard first thing."/>
+		<text name="tc_showTalk_candidateHired_2" text="Really? Yes! You won't regret it."/>
+		<text name="tc_showTalk_candidateGone_1" text="Sorry, I've just said yes to someone else."/>
+		<text name="tc_showTalk_candidateCantAfford_1" text="Ah. The college says to make sure there's a first month's pay in the bank before I sign. Maybe another time?"/>
+		<text name="tc_showTalk_candidateNoCompany_1" text="Sorry, I'm looking to work for a contracting company. Come back when you've a business of your own."/>
+		<text name="tc_showTalk_candidateLater_1" text="No problem. I'll be here till the end of the day."/>
+		<text name="tc_showTalk_candidateLater_2" text="Thanks for stopping by. Enjoy the show!"/>
+		<text name="tc_showCandidate_option_drive" text="What can you drive?"/>
+		<text name="tc_showCandidate_option_skills" text="What are you good at?"/>
+		<text name="tc_showCandidate_option_certs" text="Any certificates?"/>
+		<text name="tc_showCandidate_option_pay" text="What pay are you after?"/>
+		<text name="tc_showCandidate_optionHire" text="You're hired (%s a month)"/>
+		<text name="tc_showCandidate_optionThink" text="I'll think about it."/>
+		<text name="tc_showCandidate_optionBye" text="Good luck."/>
+		<text name="tc_showCandidate_list" text="%s and %s"/>
+		<text name="tc_showCandidate_tier_small" text="small"/>
+		<text name="tc_showCandidate_tier_medium" text="medium"/>
+		<text name="tc_showCandidate_tier_large" text="big"/>
+		<text name="tc_showCandidate_drive_some" text="I've had a go on %s tractors, but I'm still learning."/>
+		<text name="tc_showCandidate_drive_fair" text="I'm fine on %s tractors."/>
+		<text name="tc_showCandidate_drive_lots" text="I'm at home on %s tractors."/>
+		<text name="tc_showCandidate_skillName_harvesting" text="harvesting"/>
+		<text name="tc_showCandidate_skillName_baling" text="baling"/>
+		<text name="tc_showCandidate_skillName_grassland" text="grassland work"/>
+		<text name="tc_showCandidate_skillName_tillage" text="tillage"/>
+		<text name="tc_showCandidate_skillName_seeding" text="drilling"/>
+		<text name="tc_showCandidate_skillName_planting" text="planting"/>
+		<text name="tc_showCandidate_skillName_cropCare" text="crop care"/>
+		<text name="tc_showCandidate_skillName_haulage" text="haulage"/>
+		<text name="tc_showCandidate_skill_good" text="I'm good at %s."/>
+		<text name="tc_showCandidate_skill_strong" text="I'm really good at %s: it was my best subject."/>
+		<text name="tc_showCandidate_speed_slow" text="I take my time, but I get there."/>
+		<text name="tc_showCandidate_speed_steady" text="I'm a steady worker."/>
+		<text name="tc_showCandidate_speed_quick" text="My tutors said I'm a quick worker."/>
 		<text name="tc_showTalk_closed_1" text="Sorry, I'm packing up now."/>
 		<text name="tc_showTalk_ploughGreet_1" text="Morning! Here for the ploughing? Every plot gets the same lent tractor and plough, and it's straight furrows that win, not speed."/>
 		<text name="tc_showTalk_ploughGreet_2" text="Hello there. Fancy a go in the ploughing match? I've still got plots free."/>
@@ -1020,6 +1064,38 @@
 		<text name="tc_breeder_entered_1" text="That %s is entered in %s, so it's not for sale till that's over. Come back after %s and we'll talk."/>
 		<text name="tc_breeder_enteredChampion_1" text="That %s won %s, so it's back in the ring for %s. Come back after %s and we'll talk."/>
 		<text name="tc_breeder_enteredHeld_1" text="Not that one, not yet: it's still to go in the ring. Come back once it's been judged."/>
+		<text name="tc_showDealer_title" text="Dealers' stands"/>
+		<text name="tc_showDealer_name" text="%s dealer"/>
+		<text name="tc_showDealer_prompt" text="Talk to the %s dealer"/>
+		<text name="tc_showDealer_greet_1" text="Morning! That's the new %s, straight off the lorry. Have a good look round her."/>
+		<text name="tc_showDealer_greet_2" text="Come and have a look at the %s. Not a mark on her, and she's for sale today."/>
+		<text name="tc_showDealer_greet_3" text="The %s. Best thing on the showground, and I'm not just saying that. What can I tell you?"/>
+		<text name="tc_showDealer_optionAbout" text="Tell me about it"/>
+		<text name="tc_showDealer_optionPrice" text="What's the show price?"/>
+		<text name="tc_showDealer_optionTake" text="I'll take it (%s)"/>
+		<text name="tc_showDealer_optionJustLooking" text="Just looking, thanks"/>
+		<text name="tc_showDealer_stats" text="Here's what you get with the %s: %s."/>
+		<text name="tc_showDealer_noStats" text="The %s. You'll not find a better tractor for the money."/>
+		<text name="tc_showDealer_stat_power" text="%s"/>
+		<text name="tc_showDealer_stat_maxSpeed" text="a top speed of %s"/>
+		<text name="tc_showDealer_stat_transmission" text="a %s transmission"/>
+		<text name="tc_showDealer_stat_fuel" text="a %s tank"/>
+		<text name="tc_showDealer_stat_weight" text="%s on the scales"/>
+		<text name="tc_showDealer_price" text="List price is %s, but it's %d%% off at the show: %s to you, today only."/>
+		<text name="tc_showDealer_thinking_1" text="Lovely. Let me get the paperwork done."/>
+		<text name="tc_showDealer_thinking_2" text="Good choice. Just give me a minute with the forms."/>
+		<text name="tc_showDealer_bought_1" text="She's yours. Keys are in the %s, drive her away whenever you like."/>
+		<text name="tc_showDealer_bought_2" text="Done! Enjoy the %s. Whatever's still on the stand tonight goes back to your yard."/>
+		<text name="tc_showDealer_sold_1" text="Sorry, she's just gone. Somebody beat you to it."/>
+		<text name="tc_showDealer_soldOut_1" text="Sold, I'm afraid! Come and see us at the dealership."/>
+		<text name="tc_showDealer_soldOut_2" text="She went this morning. Best show we've had in years."/>
+		<text name="tc_showDealer_cantAfford_1" text="That's more than you've got in the bank, I'm afraid. Have a word with your bank manager."/>
+		<text name="tc_showDealer_cantAfford_2" text="Your account won't stretch to it today, I'm afraid."/>
+		<text name="tc_showDealer_closed_1" text="Sorry, we're not selling just now."/>
+		<text name="tc_showDealer_noPermission_1" text="I'd need to deal with whoever does the buying for your farm."/>
+		<text name="tc_showDealer_later_1" text="No bother. She'll be here all day, if nobody beats you to her."/>
+		<text name="tc_showDealer_later_2" text="Fair enough. Take a leaflet."/>
+		<text name="tc_showDealer_later_3" text="Have a think about it. Don't leave it too long, mind."/>
 		<text name="tc_showStat_health" text="Health"/>
 		<text name="tc_showStat_age" text="Age"/>
 		<text name="tc_showStat_productivity" text="Productivity"/>
@@ -2505,7 +2581,7 @@
 		<text name="tc_help_show_title" text="The county show"/>
 		<text name="tc_help_show_1" text="Every year, in late summer after the harvest, a farmer hosts the county show on their land: livestock classes on a grass showground and a ploughing match on stubble next door, all on one day. It's announced two or three months ahead in the Inbox, with a reminder a week before and another on the day. Signs go up around the area a month before and the site is marked on the map. There's never an auction and a show at the same time."/>
 		<text name="tc_help_show_2_title" text="The day"/>
-		<text name="tc_help_show_2" text="The site is set out at midnight: the showground put down to grass with a ring, pens bedded with straw on bare earth, stands (the trade association's and the careers stand signed over their fronts) and the livestock drop-off zone (a coned gravel area for trailers, open at the back to drive in, with a LIVESTOCK DROP-OFF board at each end and a livestock trailer parked in an end bay to show where yours go), a results board by the ring, the breeders' pens round them (as many as the showground has room for), and the ploughing plots marked out as squares of stubble in the grass. Gates open at 08:00, the livestock are judged in the ring a class at a time from 10:00, the ploughing match runs from 11:00 to 15:00 and the results are given out at 16:00. Gates close at 18:00, and at midnight the farmer's land is put back exactly as it was."/>
+		<text name="tc_help_show_2" text="The site is set out at midnight: the showground put down to grass with a ring, pens bedded with straw on bare earth, stands (the trade association's and the careers stand signed over their fronts) and the livestock drop-off zone at the back (a coned gravel area for trailers, open at the back to drive in through the gap in the bunting, with a LIVESTOCK DROP-OFF board at each end and a livestock trailer parked in an end bay to show where yours go), a results board by the ring, the breeders' pens round them (as many as the showground has room for), the tractor dealers' stands by the entrance, and the ploughing plots marked out as squares of stubble in the grass. Gates open at 08:00, the livestock are judged in the ring a class at a time from 10:00, the ploughing match runs from 11:00 to 15:00 and the results are given out at 16:00. Gates close at 18:00, and at midnight the farmer's land is put back exactly as it was."/>
 		<text name="tc_help_show_3_title" text="The Show tab"/>
 		<text name="tc_help_show_3" text="From the announcement to the day, and in the show's month, the Show tab has the day's timetable, the ring's (each class's time, and which is in the ring now), your livestock entries with the time each is judged, the ploughing plots and the results, this year's once they're in and last year's before. Enter animals from a barn or from a livestock trailer with them loaded: any class until 09:30 on the show day, then a class on the ring's timetable until it's called into the ring, or at the livestock steward's table by the drop-off zone. Enter one of your workers for the ploughing match up to a week before, or on the day at the match secretary's table. Withdraw an entry if you change your mind, while you could still enter it. Once it's judged, the Judge's card on an entry shows what the judge looked at, most important first, and the Scorecard on a ploughing plot shows how its run was marked."/>
 		<text name="tc_help_show_6_title" text="Livestock classes"/>
@@ -2519,11 +2595,13 @@
 		<text name="tc_help_show_11_title" text="Your staff's day off"/>
 		<text name="tc_help_show_11" text="A few weeks before the show, the Inbox asks whether to give your staff the day off to go. Say yes and everyone who'd be working that day goes, office staff too, on their normal pay: their morale lifts a little, nothing can be allocated to them that day, there's no office work, and you'll find them in the crowd round the ring. Anyone sick, on holiday or training stays so, and a worker entered in the ploughing still ploughs. Say no, or don't answer by the day before, and they're a little disappointed."/>
 		<text name="tc_help_show_12_title" text="The breeders"/>
-		<text name="tc_help_show_12" text="Farmers bring their premium stock to the show, each breeder with a pen of their own on the showground, their animals in it all day, and enter some of them in the classes; a breeder's rosettes hang on their pen as they win them. Each breeder brings one breed, and breeders of the same kind of animal come in twos at least, on different breeds where there are, so every class they enter is contested. Cattle breeders are the most common, then sheep, then pigs and horses. The bigger the showground, the more breeders come, as many kinds of animal as the ring has time for in the day. With RealisticLivestock their animals are for sale: pedigree stock with better genetics than the dealer usually has, brought in the breeder's trailer behind their pen. Walk up to a breeder at their pen and press the activate key to see each animal's age, weight, health, genetics and price. An animal entered in a class isn't for sale until its class is over: the breeder tells you when to come back. Buy one straight into one of your livestock trailers at the show (in the drop-off zone or near the breeder's pen), or have it delivered to one of your barns with room for a small fee. The price is well above what the animal would sell for, and anything unsold goes home at the end of the day. Without RealisticLivestock the breeders still come, but don't sell."/>
+		<text name="tc_help_show_12" text="Farmers bring their premium stock to the show, each breeder with a pen of their own on the showground, their animals in it all day, and enter some of them in the classes; a breeder's rosettes hang on their pen as they win them. Each breeder brings one breed, and breeders of the same kind of animal come in twos at least, on different breeds where there are, so every class they enter is contested. Cattle breeders are the most common, then sheep, then pigs and horses. The bigger the showground, the more breeders come, as many kinds of animal as the ring has time for in the day: the local farmers first, and breeders from out of the area for the pens left over. With RealisticLivestock their animals are for sale: pedigree stock with better genetics than the dealer usually has, brought in the breeder's trailer behind their pen. Walk up to a breeder at their pen and press the activate key to see each animal's age, weight, health, genetics and price. An animal entered in a class isn't for sale until its class is over: the breeder tells you when to come back. Buy one straight into one of your livestock trailers at the show (in the drop-off zone or near the breeder's pen), or have it delivered to one of your barns with room for a small fee. The price is well above what the animal would sell for, and anything unsold goes home at the end of the day. Without RealisticLivestock the breeders still come, but don't sell."/>
+		<text name="tc_help_show_13_title" text="Dealers' stands"/>
+		<text name="tc_help_show_13" text="By the entrance, past the food and the toilets, each of the tractor makers that sponsor the ploughing match has a stand: a brand-new medium tractor of theirs between two of their banners, picked the night before, and a dealer in front of it. The sponsor's stand comes first, so it's there even when the entrance hasn't room for them all. Walk up to a dealer and press the activate key to hear about the tractor (its power, top speed, transmission, tank and weight) and its show price: a discount of 15 to 20% off the list price, today only. Buy it and it's yours on the spot: the keys are in it, drive it away. Each stand has one tractor, so once it's sold the dealer's sold out. Buying needs your farm's permission to buy vehicles and the money in the bank. A tractor you've bought and left on the stand is delivered to your yard (or the shop) at midnight; the unsold ones go back to the dealers."/>
 		<text name="tc_help_show_4_title" text="Prizes"/>
 		<text name="tc_help_show_4" text="Placings win a little prize money and, more usefully, reputation and the host farmer's goodwill, a supreme champion most of all; highly commended wins only the rosette. Results come by Inbox, with a rosette notice and an on-screen notification for each placing (for the livestock, as each class is placed in the ring)."/>
 		<text name="tc_help_show_10_title" text="Stands and farmers"/>
-		<text name="tc_help_show_10" text="Two of the stands along the ring have someone behind a table: walk up and press the activate key. At the trade association's, a company that isn't a member can join on the day with 25% off its first year (members get a cup of tea). The careers stand passes your details to a few young people looking for work, who join your candidates in the Staff tab for a week, once a show. Some farmers walk the showground too, the host among them; walk up to one to talk. The first chat with each lifts their opinion of you a little, and if you ask whether there's any work going, they might offer you a job on their land, once each a show."/>
+		<text name="tc_help_show_10" text="Two of the stands along the ring have someone behind a table: walk up and press the activate key. At the trade association's, a company that isn't a member can join on the day with 25% off its first year (members get a cup of tea). At the careers stand, the adviser points you to the young people just off their courses, waiting under the gazebos either side of it. Walk up to one and ask what they can drive, what they're good at, what certificates they have and what pay they're after: college-trained, they're more able than their years, and they start below the going rate and stay content with that discount, only asking for more as they get better (until the discount long-serving staff accept anyway is bigger). Hire one on the spot (their first month's pay is paid then, as from the Staff tab); any company can, first come, and those nobody hires go home when the show's over. They're never in the Staff tab's candidates. Some farmers walk the showground too, the host among them; walk up to one to talk. The first chat with each lifts their opinion of you a little, and if you ask whether there's any work going, they might offer you a job on their land, once each a show."/>
 		<text name="tc_help_show_5_title" text="Going along"/>
 		<text name="tc_help_show_5" text="Every company is asked along, as an Attend Show job on the Jobs tab for the show day. Turning up anywhere on the site in the show's hours is all it takes, and wins you a little of the host's goodwill; missing it costs nothing. If the farmer's land changes hands, the show is cancelled."/>
 		<text name="tc_help_cat_auctions" text="Machinery auctions"/>

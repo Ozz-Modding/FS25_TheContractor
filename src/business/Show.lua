@@ -167,6 +167,8 @@ end
 --     TCShowScene's scene.breeders, or nil),
 --     getSponsor(event) then too (192: the brand's name, BrandManager's,
 --     whose banners stand round its ground, or nil),
+--     getDealers(event) then too (194: the dealers' stands' brands, in
+--     the order they're laid out, or nil),
 --     onAttended(event, farmId) as a farm's attend job's done (171),
 --     onResults(event) once the results are given (169: the lent kit
 --     taken away), onFinished(event) at midnight after, before the site's
@@ -521,7 +523,8 @@ function TheContractorShow:setOut(event)
             event.fieldId)
         local pens = self:getPens(event)
         local breeders = self:getSceneBreeders(event)
-        tc.AuctionSite:startOpen(event.fieldId, self.KIND, event.id, { pens = pens, breeders = breeders })
+        tc.AuctionSite:startOpen(event.fieldId, self.KIND, event.id, { pens = pens, breeders = breeders,
+            dealers = self:getDealers(event) })
         self:callCompetitions("onSetOut", event)
         return
     end
@@ -563,6 +566,8 @@ function TheContractorShow:setOut(event)
         ploughDesk = ploughDesk,
         sponsor = sponsor,
         ploughWatchers = ploughWatchers,
+        -- 194: the dealers' stands, in the entrance space.
+        dealers = self:getDealers(event),
     })
     if tc.AuctionSite.site == nil or tc.AuctionSite.site.fieldId ~= event.fieldId then
         TCLog.warning("TheContractor: show %d's showground couldn't be set out on field %d", event.id, event.fieldId)
@@ -580,12 +585,7 @@ end
 -- and TheContractorShowSite:getBannerSpots, or nil with no sponsor or no
 -- room for a banner.
 function TheContractorShow:getSponsorBanners(event, plan, ploughDesk)
-    local brand = nil
-    for _, competition in ipairs(self.competitions) do
-        if brand == nil and competition.getSponsor ~= nil then
-            brand = competition.getSponsor(event)
-        end
-    end
+    local brand = self:getSponsor(event)
     local showSite = g_currentMission.TheContractor.ShowSite
     if brand == nil or showSite == nil or showSite.getBannerSpots == nil then
         return nil
@@ -596,6 +596,30 @@ function TheContractorShow:getSponsorBanners(event, plan, ploughDesk)
         return nil
     end
     return { brand = brand, banners = banners }
+end
+
+-- 192, server: the show's sponsor, the first competition's with one
+-- (getSponsor: BrandManager's name), or nil.
+function TheContractorShow:getSponsor(event)
+    for _, competition in ipairs(self.competitions) do
+        local brand = competition.getSponsor ~= nil and competition.getSponsor(event) or nil
+        if brand ~= nil then
+            return brand
+        end
+    end
+    return nil
+end
+
+-- 194, server: the dealers' stands' brands for the scene, in the order
+-- they're laid out (the first competition's with any: getDealers), or nil.
+function TheContractorShow:getDealers(event)
+    for _, competition in ipairs(self.competitions) do
+        local dealers = competition.getDealers ~= nil and competition.getDealers(event) or nil
+        if dealers ~= nil then
+            return dealers
+        end
+    end
+    return nil
 end
 
 -- 182: the pens the competitions need (the most any asks for), or nil.

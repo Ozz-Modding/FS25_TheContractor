@@ -753,6 +753,21 @@ function TheContractorShowLivestock:getStockman(farmerId)
     return value
 end
 
+-- A breeder's stockman trait: a farmer's own, or a visiting breeder's
+-- (kept on the breeder, rolled the first time it's needed).
+function TheContractorShowLivestock:getBreederStockman(breeder)
+    if breeder == nil then
+        return 0
+    end
+    if (breeder.farmerId or 0) > 0 then
+        return self:getStockman(breeder.farmerId)
+    end
+    if breeder.stockman == nil then
+        breeder.stockman = TCShowJudging.rollStockman(self.random)
+    end
+    return breeder.stockman
+end
+
 -- Picks n of a list at random, in a random order (a copy).
 local function pickSome(random, list, n)
     local pool = {}
@@ -821,7 +836,7 @@ function TheContractorShowLivestock:drawFarmerEntries(event)
                         farmerEntry.real = true
                     else
                         -- No real animal to judge: a premium roll.
-                        farmerEntry.score = TCShowJudging.rollBreederScore(model, self:getStockman(breeder.farmerId),
+                        farmerEntry.score = TCShowJudging.rollBreederScore(model, self:getBreederStockman(breeder),
                             self.random)
                     end
                     table.insert(self.farmerEntries, farmerEntry)
@@ -1170,7 +1185,7 @@ function TheContractorShowLivestock:judgeBreederEntry(farmerEntry, catalogue)
     end
     if found == nil then
         farmerEntry.real = nil
-        farmerEntry.score = TCShowJudging.rollBreederScore(farmerEntry.model, self:getStockman(farmerEntry.farmerId),
+        farmerEntry.score = TCShowJudging.rollBreederScore(farmerEntry.model, self:getBreederStockman(breeder),
             self.random)
         return
     end
@@ -1565,7 +1580,15 @@ function TheContractorShowLivestock:buildPlacings()
     end
     local function addPlacing(competitor, placing, titleArg, prize, reputation, opinion)
         local entry, farmerEntry = competitor.entry, competitor.farmerEntry
+        -- A visiting breeder, by their own name.
+        local visitor = nil
+        if farmerEntry ~= nil and farmerEntry.breeder ~= nil then
+            local pen = g_currentMission.TheContractor.BreedersPen
+            local breeder = pen ~= nil and pen.breeders[farmerEntry.breeder] or nil
+            visitor = breeder ~= nil and breeder.visitorName or nil
+        end
         table.insert(placings, {
+            who = visitor,
             placing = placing,
             farmId = entry ~= nil and entry.farmId or nil,
             farmerId = farmerEntry ~= nil and farmerEntry.farmerId or nil,
@@ -2569,6 +2592,9 @@ function TheContractorShowLivestock:describeEntries()
                 local name = getFarmerName(farmerEntry.farmerId)
                 if farmerEntry.breeder ~= nil then
                     local breeder = pen ~= nil and pen.breeders[farmerEntry.breeder] or nil
+                    if breeder ~= nil and breeder.visitorName ~= nil then
+                        name = breeder.visitorName
+                    end
                     local animal = breeder ~= nil and breeder.animals[farmerEntry.animal] or nil
                     name = string.format("%s (breeder %d's animal %d%s%s)", name, farmerEntry.breeder,
                         farmerEntry.animal, animal ~= nil and animal.sold and ", sold" or "",
@@ -2607,13 +2633,20 @@ function TheContractorShowLivestock:describeScores()
                 local score = farmerEntry.score ~= nil and string.format("%.1f", farmerEntry.score) or
                     (farmerEntry.out and "out" or "to judge")
                 local how = farmerEntry.model or "-"
+                local name = getFarmerName(farmerEntry.farmerId)
+                local stockman = self.stockman[farmerEntry.farmerId] or 0
                 if farmerEntry.breeder ~= nil then
+                    local pen = g_currentMission.TheContractor.BreedersPen
+                    local breeder = pen ~= nil and pen.breeders[farmerEntry.breeder] or nil
+                    if breeder ~= nil and breeder.visitorName ~= nil then
+                        name, stockman = breeder.visitorName, breeder.stockman or 0
+                    end
                     how = string.format("%s, breeder %d's animal %d, %s", how, farmerEntry.breeder, farmerEntry.animal,
                         farmerEntry.real and string.format("judged on the animal%s", farmerEntry.eye ~= nil and
                             string.format(", eye %+.1f", farmerEntry.eye) or "") or "rolled")
                 end
                 table.insert(lines, string.format("    %s (stockman %+.2f): score %s (%s)",
-                    getFarmerName(farmerEntry.farmerId), self.stockman[farmerEntry.farmerId] or 0, score, how))
+                    name, stockman, score, how))
             end
         end
     end

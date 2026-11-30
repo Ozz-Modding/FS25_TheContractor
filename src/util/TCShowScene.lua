@@ -18,13 +18,17 @@
 --     at each. 171: two of them are stalls (getStallStands: the trade
 --     association's and the careers stand), each with a table at its front
 --     and a stallholder behind it (layOut's stalls), the visitors stood
---     wider so a player can reach the table.
+--     wider so a player can reach the table. 195: the gazebos either side
+--     of the careers stand (getCandidateStands) hold its candidates
+--     (layOut's candidates), two each, with no visitors in front.
 --   171's farmers' spots (layOut's mingles): the ringside places the
 --     spectators didn't take, where farmers at the show stand.
 --   182's results board: the auction's chalkboard with a RESULTS face, in
 --     front of the ring's near side by its corner, facing the entrance.
---   The trailer lines: bays across the far end, past the ring, where entrants park their livestock trailers (167), the
---     drop-off zone to the player. 182: one gravelled area (the bays
+--   The trailer lines: bays across the far end, past the ring and any
+--     breeders' strips across it (the user's call: at the back, by the
+--     far bunting's gap to drive in), where entrants park their livestock
+--     trailers (167), the drop-off zone to the player. 182: one gravelled area (the bays
 --     aren't marked), coned along its ends and its side facing the ring,
 --     its back open to drive in, and a board past each end of the lines,
 --     facing out along them (getDropOffSigns). A real livestock trailer
@@ -33,8 +37,10 @@
 --   188's breeders' pens (getAreas' breeders, getBreederPens): a group pen
 --     each, sized for its breeder's stock (scene.breeders), their trailer
 --     behind it, in strips: along each side past the small pens and the
---     stands, and across the far end past the trailer lines, a lane in
---     front of each strip. As many as there's room for, in the scene's
+--     stands, and across the far end between the cross aisle and the
+--     trailer lines (only as many as the breeders need, the lines just
+--     behind them), a lane in front of each strip (the first across the
+--     far end has the cross aisle). As many as there's room for, in the scene's
 --     order; the rest have none. The animals in their places in the pen
 --     (getBreederAnimalSpots), hurdles round it, straw under it, a bale in
 --     a corner, a couple of the crowd at its front.
@@ -62,6 +68,13 @@
 --     the ploughing match sponsor's logo at each of the scene's banner
 --     spots (picked by the server, TCShowSite.pickBannerSpots: beside the
 --     secretary and at the ploughing ground's corners).
+--   194's dealers' stands (getDealerStands): in the entrance space, not
+--     the arena, as TCAuctionScene's blocks beside the gate's lane after
+--     the food and the toilets (the car park has what's left), one a brand
+--     of the scene's dealers, as many as fit. A tractor's place (the
+--     server puts it there, ShowDealers), a sponsor banner either side of
+--     it with the brand's logo (TCAuctionScene.layOut adds them), and the
+--     dealer in front.
 --   The ploughing match's onlookers (layOutPloughWatchers): a small group
 --     at each of the scene's watcher spots (picked by the server,
 --     TCShowSite.pickWatcherSpots: behind the plots), side by side facing
@@ -138,7 +151,7 @@ TCShowScene.STRAW_FADE = { minusX = 1, plusX = 2, minusZ = 4, plusZ = 8 }
 -- 188: the breeders' pens (getAreas' breeders), each a group pen of its
 -- breeder's stock with their trailer parked behind it, in strips: along
 -- each side of the ring past the small pens and the stands, and across
--- the far end past the trailer lines, a crowd's lane in front of each.
+-- the far end before the trailer lines, a crowd's lane in front of each.
 -- Metres: lane (in front of a strip), gap (between pens along a strip),
 -- trailerGap (a pen's back to its trailer's side), trailerLength and
 -- trailerWidth (the room a trailer's given behind its pen; 193: it may
@@ -228,6 +241,24 @@ TCShowScene.DROP_OFF_SIGN = { out = 1.0, back = 0.5 }
 TCShowScene.STALL = { tableIn = 0.5, holderIn = 1.3, visitorSpread = 2.3 }
 -- The stalls, in the order they're given stands.
 TCShowScene.STALL_ROLES = { "association", "careers" }
+-- 195: the careers stand's candidates (layOut's candidates), under the
+-- gazebos either side of it: perStand of them a gazebo, `apart` metres
+-- side by side, `inFromFront` in from its front edge, facing the lane.
+TCShowScene.CANDIDATES = { perStand = 2, apart = 1.6, inFromFront = 1.0 }
+
+-- 194: a dealer's stand in the entrance space (getDealerStands), one of
+-- TCAuctionScene's blocks beside the gate's lane, `width` along it,
+-- needing `depth` of the space. Metres: the tractor (the server's,
+-- ShowDealers) nose in towards the arena, its middle `tractorBack` short
+-- of the space's usable depth (its front `front` clear for the dealer and
+-- the visitors); a sponsor banner either side of it, `bannerOut` from its
+-- middle and `bannerForward` towards its nose, facing in; the dealer
+-- `holderIn` short of the usable depth and `holderAlong` from the middle
+-- towards the lane, facing in.
+TCShowScene.DEALER = { width = 8.5, depth = 10, tractorBack = 6, bannerOut = 3.1, bannerForward = 1.0,
+    holderIn = 1.2, holderAlong = 2.0 }
+-- 194: the dealers' stall role (TCShowStandsWorld's stalls).
+TCShowScene.DEALER_ROLE = "dealer"
 
 -- 182: the rosettes on the pens' front hurdles, once judged (layOutPens). Metres: apart along the hurdle. A placing's
 -- colour (TCAuctionProps.ROSETTE_FACES: the model's child shown); a
@@ -258,6 +289,60 @@ TCShowScene.PLOUGH_WATCHERS = { minGroup = 4, maxGroup = 8, perRow = 5, spacing 
 
 function TCShowScene.isShowDressing(scene)
     return scene ~= nil and scene.dressing == TCShowScene.DRESSING
+end
+
+-- 194: the dealers' stands as TCAuctionScene's entrance blocks (pure): one
+-- a brand of the scene's dealers, in order, on a show's scene with the
+-- depth for them (usable: the entrance space's). Empty otherwise.
+function TCShowScene.getDealerBlocks(scene, usable)
+    local blocks = {}
+    if not TCShowScene.isShowDressing(scene) or scene.dealers == nil or (usable or 0) < TCShowScene.DEALER.depth then
+        return blocks
+    end
+    for i = 1, #scene.dealers do
+        table.insert(blocks, { key = "dealer" .. i, width = TCShowScene.DEALER.width })
+    end
+    return blocks
+end
+
+-- 194: the dealers' stands the entrance space had room for (pure, every
+-- machine, from the synced scene): { { index (in scene.dealers), brand,
+-- x, z, yaw (the tractor's footprint's middle and heading), banners = {
+-- { x, z, yaw }, { x, z, yaw } }, holder = { x, z, yaw } } }, in order.
+-- plan: TCAuctionScene.getBlockPlan's (worked out if not given).
+function TCShowScene.getDealerStands(scene, plan)
+    local stands = {}
+    if not TCShowScene.isShowDressing(scene) or scene.dealers == nil or #scene.dealers == 0 then
+        return stands
+    end
+    plan = plan or TCAuctionScene.getBlockPlan(scene)
+    if plan == nil then
+        return stands
+    end
+    local D = TCShowScene.DEALER
+    local frame, usable = plan.frame, plan.usable
+    local inward = TCAuctionScene.getInwardYaw(scene, frame)
+    local function at(d, side, a)
+        local x, z = TCAuctionScene.toWorldAt(scene, frame, d, TCAuctionScene.sideV(side, a))
+        return x, z
+    end
+    for index, brand in ipairs(scene.dealers) do
+        local block = plan.blocks["dealer" .. index]
+        if block ~= nil then
+            local side, middle = block.side, block.from + D.width * 0.5
+            local tractorD = usable - D.tractorBack
+            local x, z = at(tractorD, side, middle)
+            local stand = { index = index, brand = brand, x = x, z = z, yaw = inward, banners = {} }
+            for _, out in ipairs({ -D.bannerOut, D.bannerOut }) do
+                local bx, bz = at(tractorD + D.bannerForward, side, middle + out)
+                table.insert(stand.banners, { x = bx, z = bz, yaw = inward })
+            end
+            local hx, hz = at(usable - D.holderIn, side, middle - D.holderAlong)
+            stand.holder = { x = hx, z = hz, yaw = inward }
+            table.insert(stands, stand)
+        end
+    end
+    return stands
 end
 
 -- Geometry ---------------------------------------------------------------------------------
@@ -325,12 +410,25 @@ function TCShowScene.getBreederUnitSize(entry)
     return { length = length, depth = depth, unitLength = unitLength, unitDepth = unitDepth }
 end
 
+-- 188: how deep the breeders' strips are (pure): the deepest pen with its
+-- trailer, or nil with no breeders.
+function TCShowScene.getBreederStripDepth(scene)
+    local depth = nil
+    for _, entry in ipairs(scene.breeders or {}) do
+        depth = math.max(depth or 0, TCShowScene.getBreederUnitSize(entry).unitDepth)
+    end
+    return depth
+end
+
 -- 188: the breeders' strips and their pens (pure, part of getAreas). The
 -- strips: along each side of the ring (side -1 the pens' side, 1 the
 -- stands'), the first just past what's beside the ring there (a lane
 -- between, or the ring's own lane with nothing there), each further one a
--- lane further out; and across the far end past the trailer lines (side
--- 0). All as deep as the deepest pen. They're filled in tiers (both sides'
+-- lane further out, past the cross aisle only beside the trailer lines
+-- when there are strips across the far end; and farCount across the far
+-- end (side 0) from farFrom, the first's lane the cross aisle, each
+-- further one a lane further back, the trailer lines (lines) behind them.
+-- All as deep as the deepest pen. They're filled in tiers (both sides'
 -- first strips, then the far end's first, then the sides' second, ...), a
 -- breeder taking the tier's strip with the most room left that takes its
 -- pen, in the scene's order; one with room nowhere isn't placed. Returns
@@ -339,7 +437,7 @@ end
 -- front), alongD (its front runs along d), trailer = { d, v } or nil,
 -- holder = { d, v }, size (getBreederUnitSize) }) and the strips used ({
 -- side, front, back, from, to, laneD or laneV, ownLane }).
-local function placeBreeders(scene, frame, areas, leftOuter, rightOuter, laneRoom)
+local function placeBreeders(scene, frame, areas, leftOuter, rightOuter, laneRoom, lines, farCount, farFrom)
     local breeders = scene.breeders
     if breeders == nil or #breeders == 0 then
         return {}, {}
@@ -354,13 +452,16 @@ local function placeBreeders(scene, frame, areas, leftOuter, rightOuter, laneRoo
         sizes[i] = TCShowScene.getBreederUnitSize(entry)
         depth = math.max(depth, sizes[i].unitDepth)
     end
-    local lines = areas.lines
     local sideEnd = lines ~= nil and lines.dTo or frame.depth - 1
     -- A side's strip stops either side of the cross aisle past the ring,
-    -- which runs on out to the showground's edges.
+    -- which runs on out to the showground's edges; past it, with strips
+    -- across the far end, only beside the trailer lines.
     local clearance = TCShowScene.LANE_CLEARANCE
     local crossFrom = areas.crossD - areas.crossHalf - clearance
     local crossTo = areas.crossD + areas.crossHalf + clearance
+    if farCount > 0 and lines ~= nil then
+        crossTo = lines.dFrom
+    end
     local strips = {}
     local function addSide(side, firstFront, ownFirst)
         local front, own = firstFront, ownFirst
@@ -390,17 +491,15 @@ local function placeBreeders(scene, frame, areas, leftOuter, rightOuter, laneRoo
     else
         addSide(1, ring.vTo + laneRoom, false)
     end
-    if lines ~= nil then
-        local front = lines.dTo + B.lane
-        for k = 1, B.maxStrips do
-            local back = front + depth
-            if back > frame.depth + 0.001 then
-                break
-            end
-            table.insert(strips, { side = 0, front = front, back = back, from = minV, to = maxV, used = 0,
-                tier = 2 * k, ownLane = true, order = #strips + 1 })
-            front = back + B.lane
+    local front = farFrom
+    for k = 1, farCount do
+        local back = front + depth
+        if back > frame.depth + 0.001 then
+            break
         end
+        table.insert(strips, { side = 0, front = front, back = back, from = minV, to = maxV, used = 0,
+            tier = 2 * k, ownLane = k > 1, order = #strips + 1 })
+        front = back + B.lane
     end
     table.sort(strips, function(a, b)
         if a.tier ~= b.tier then
@@ -563,22 +662,48 @@ function TCShowScene.getAreas(scene)
         rightOuter = standInner + S.depth
     end
 
-    -- The trailer lines past the ring, with a cross aisle between.
+    -- The trailer lines past the ring, with a cross aisle between, and
+    -- (188) the breeders' pens. The lines at the back, behind as few strips
+    -- across the far end as take the most breeders (none if the sides take
+    -- them all), so trailers drive in through the far bunting's gap. A
+    -- side with nothing beside the ring has its first strip against the
+    -- ring's lane, so the lane stops there.
     local L = TCShowScene.TRAILER_LINES
-    local linesFrom = ring.dTo + L.gap
+    local B = TCShowScene.BREEDERS
     areas.crossD = ring.dTo + L.gap * 0.5
     areas.crossHalf = math.min(aisleHalf, L.gap * 0.5 - clearance)
+    -- The far end's first strip clear of the lanes' ends at the cross aisle
+    -- (the lines may come closer: their gravel's walked on).
+    local farFrom = math.max(ring.dTo + L.gap, areas.crossD + aisleHalf + clearance)
     local bays = math.min(L.maxBays, math.floor((2 * (halfV - edge)) / L.bayWidth))
-    if linesFrom + L.bayLength <= frame.depth and bays >= 1 then
-        areas.lines = { dFrom = linesFrom, dTo = linesFrom + L.bayLength, vFrom = -bays * L.bayWidth * 0.5,
-            bayWidth = L.bayWidth, count = bays }
+    local stripDepth = TCShowScene.getBreederStripDepth(scene)
+    local best = nil
+    for farCount = 0, stripDepth ~= nil and B.maxStrips or 0 do
+        local linesFrom = farCount > 0 and farFrom + farCount * (stripDepth + B.lane) or ring.dTo + L.gap
+        local lines = nil
+        if linesFrom + L.bayLength <= frame.depth and bays >= 1 then
+            lines = { dFrom = linesFrom, dTo = linesFrom + L.bayLength, vFrom = -bays * L.bayWidth * 0.5,
+                bayWidth = L.bayWidth, count = bays }
+        end
+        if farCount > 0 and lines == nil then
+            break
+        end
+        local units, strips = placeBreeders(scene, frame, areas, leftOuter, rightOuter, laneRoom, lines, farCount,
+            farFrom)
+        local placed = 0
+        for _ in pairs(units) do
+            placed = placed + 1
+        end
+        if best == nil or placed > best.placed then
+            best = { placed = placed, lines = lines, units = units, strips = strips }
+        end
+        if placed == #(scene.breeders or {}) then
+            break
+        end
     end
-
-    -- 188: the breeders' pens. A side with nothing beside the ring has its
-    -- first strip against the ring's lane, so the lane stops there.
-    areas.breeders, areas.breederStrips = placeBreeders(scene, frame, areas, leftOuter, rightOuter, laneRoom)
+    areas.lines, areas.breeders, areas.breederStrips = best.lines, best.units, best.strips
     for _, strip in ipairs(areas.breederStrips) do
-        if not strip.ownLane then
+        if not strip.ownLane and strip.side ~= 0 then
             if strip.side < 0 then
                 leftInner = strip.front
             else
@@ -1200,6 +1325,26 @@ function TCShowScene.getStallStands(count)
     return stalls
 end
 
+-- 195: which of count stands hold the careers stand's candidates (pure):
+-- the ones either side of it that aren't stalls, in order along the row.
+function TCShowScene.getCandidateStands(count)
+    local stalls = TCShowScene.getStallStands(count)
+    local careers = stalls.careers
+    local taken = {}
+    for _, index in pairs(stalls) do
+        taken[index] = true
+    end
+    local indices = {}
+    if careers ~= nil then
+        for _, index in ipairs({ careers - 1, careers + 1 }) do
+            if index >= 1 and index <= count and not taken[index] then
+                table.insert(indices, index)
+            end
+        end
+    end
+    return indices
+end
+
 -- 182: each pen (pure), numbered as ShowLivestock's pens are: from the
 -- entrance end. { number, x, z (its middle), yaw (facing out of its front,
 -- +v), frontX, frontZ (its front hurdle's middle) }. Empty with no pens.
@@ -1630,9 +1775,10 @@ end
 -- Lays the arena out (pure). Returns { props, spots, sounds, stalls,
 -- mingles }, empty for a scene that isn't the show's. 171: stalls { role,
 -- x, z, yaw (the stallholder, facing the lane) }, mingles { x, z, yaw }
--- (farmers' spots, kept off the crowd's).
+-- (farmers' spots, kept off the crowd's). 195: candidates { x, z, yaw }
+-- (the careers stand's candidates' places, by their showSpot).
 function TCShowScene.layOut(scene)
-    local result = { props = {}, spots = {}, sounds = {}, stalls = {}, mingles = {} }
+    local result = { props = {}, spots = {}, sounds = {}, stalls = {}, mingles = {}, candidates = {} }
     if not TCShowScene.isShowDressing(scene) then
         return result
     end
@@ -1757,6 +1903,12 @@ function TCShowScene.layOut(scene)
         stallIndices[index] = role
     end
     local S = TCShowScene.STALL
+    -- 195: the careers stand's candidates under the gazebos beside it.
+    local candidateStands = {}
+    for _, index in ipairs(TCShowScene.getCandidateStands(#areas.stands)) do
+        candidateStands[index] = true
+    end
+    local C = TCShowScene.CANDIDATES
     for i, stand in ipairs(areas.stands) do
         local facing = yawOf(scene, 0, -1)
         local role = stallIndices[i]
@@ -1768,14 +1920,24 @@ function TCShowScene.layOut(scene)
             local x, z = toWorld(scene, frame.uAt(stand.d), frontEdge + S.holderIn)
             table.insert(result.stalls, { role = role, x = x, z = z, yaw = facing })
         end
-        groupCount = groupCount + 1
-        local front = frontEdge - 1.2
-        local spread = role ~= nil and S.visitorSpread or 1.4
-        for p = 1, 2 do
-            local offset = (p - 1.5) * spread + (TCAuctionScene.hash(seed, 50, i, p) - 0.5) * 0.4
-            local x, z = toWorld(scene, frame.uAt(stand.d + offset), front)
-            table.insert(result.spots, { x = x, z = z, yaw = yawOf(scene, 0, 1), category = TCShowScene.SPOT.STAND,
-                group = groupCount })
+        if candidateStands[i] then
+            -- 195: the candidates are the people there (no visitors in
+            -- front, so a player can walk up to them).
+            for p = 1, C.perStand do
+                local offset = (p - (C.perStand + 1) * 0.5) * C.apart
+                local x, z = toWorld(scene, frame.uAt(stand.d + offset), frontEdge + C.inFromFront)
+                table.insert(result.candidates, { x = x, z = z, yaw = facing })
+            end
+        else
+            groupCount = groupCount + 1
+            local front = frontEdge - 1.2
+            local spread = role ~= nil and S.visitorSpread or 1.4
+            for p = 1, 2 do
+                local offset = (p - 1.5) * spread + (TCAuctionScene.hash(seed, 50, i, p) - 0.5) * 0.4
+                local x, z = toWorld(scene, frame.uAt(stand.d + offset), front)
+                table.insert(result.spots, { x = x, z = z, yaw = yawOf(scene, 0, 1),
+                    category = TCShowScene.SPOT.STAND, group = groupCount })
+            end
         end
     end
 

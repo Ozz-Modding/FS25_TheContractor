@@ -7,8 +7,13 @@
 --     on the day, its first term TCShowStands.JOIN_DISCOUNT off (053's
 --     membership through tc.Overheads:startPolicy, priced through
 --     Settings:scaleCost as any overhead). A member gets a cup of tea.
---   The careers stand: once a farm per show, a few young candidates kept
---     for the farm for a week (Staff:addKeptCandidates).
+--   The careers stand (195): its adviser points a visitor to the young
+--     candidates under the gazebos either side of it. They're rolled as
+--     the show's set out (onSetOut: one a place, TCShowStands.CAREERS),
+--     candidates of the shared pool met only here (Staff's showId: not in
+--     the Staff tab, nobody's to hire from it), and any farm can hire one
+--     by talking to them (HIRE, Staff:hireWorker's atShow), first come.
+--     The rest go home when the show's over or called off.
 --   Farmers: talking to one at the show the first time lifts their opinion
 --     a little; "any work going?" rolls once a farm per farmer per show for
 --     an offer from their fields (JobGeneration:generateForFarm with the
@@ -59,7 +64,15 @@ function TheContractorShowStands:register(show)
         onAttended = function(event, farmId)
             self:onAttended(event, farmId)
         end,
-        onCancelled = function()
+        -- 195: the careers candidates come for the day.
+        onSetOut = function(event)
+            self:rollCandidates(event)
+        end,
+        onFinished = function(event)
+            self:sendCandidatesHome(event.id)
+        end,
+        onCancelled = function(event)
+            self:sendCandidatesHome(event ~= nil and event.id or self.showId)
             self:reset(nil)
         end,
         replacePerson = function(oldId, newId)
@@ -183,6 +196,27 @@ function TheContractorShowStands:hasVisitedCareers(farmId)
     return visit ~= nil and visit.careers == true
 end
 
+-- 195: the careers candidates at this show, still to be hired (every
+-- machine), in their places' order.
+function TheContractorShowStands:getCandidates()
+    local tc = getTC()
+    local event = getShowEvent()
+    if event == nil or tc.Staff == nil then
+        return {}
+    end
+    return tc.Staff:getShowCandidates(event.id)
+end
+
+-- 195: each candidate and where they stand now ({ { candidate, place } }),
+-- while the stands are open. Empty otherwise.
+function TheContractorShowStands:getCandidatesAtShow()
+    if not self:isOpen() then
+        return {}
+    end
+    local _, _, places = self:getPlacesNow()
+    return TCShowCandidates.getPlaces(self:getCandidates(), places or {})
+end
+
 -- What joining the association at the show costs now (every machine):
 -- the first charge by billing, its first term JOIN_DISCOUNT off.
 function TheContractorShowStands.getJoinCharge(farmId, billing)
@@ -261,6 +295,8 @@ function TheContractorShowStands:handleRequest(farmId, request, personId, extra)
             TheContractorOverheads.BILLING.MONTHLY)
     elseif request == REQUEST.CAREERS then
         return self:visitCareers(farmId)
+    elseif request == REQUEST.HIRE then
+        return self:hireCandidate(farmId, personId)
     elseif request == REQUEST.TAKE_PLOT then
         return self:takePlot(farmId, personId)
     elseif request == REQUEST.ENTER_WORKER then
@@ -414,25 +450,79 @@ function TheContractorShowStands:join(farmId, billing)
     return ANSWER.JOINED, math.floor(charge + 0.5)
 end
 
--- Server: the careers stand, once a farm per show: young candidates kept
--- for the farm for a week.
+-- Server: a farm's talked to the careers adviser (195: who points them to
+-- the candidates; the visit's noted for the Show tab). Returns SENT and how
+-- many candidates are at the show.
 function TheContractorShowStands:visitCareers(farmId)
+    local visit = self:takeVisit(farmId)
+    if not visit.careers then
+        visit.careers = true
+        self:sync()
+    end
+    return ANSWER.SENT, #self:getCandidates()
+end
+
+-- Server (195, the show's onSetOut): the careers candidates for the day,
+-- one for each place by the careers stand. Never twice for a show.
+function TheContractorShowStands:rollCandidates(event)
     local tc = getTC()
+    local scene = self:getScene()
+    if tc.Staff == nil or scene == nil or #tc.Staff:getShowCandidates(event.id) > 0 then
+        return 0
+    end
+    local _, _, places = TCShowStands.getPlaces(scene, event.id, nil, {})
+    local C = TCShowStands.CAREERS
+    local count = 0
+    for spot = 1, #places do
+        local age = TCShowStands.rollCareersAge(TheContractorStaff.MIN_AGE, self.randomInt)
+        local candidate = tc.Staff:addCandidateToPool({ showId = event.id, showSpot = spot, age = age,
+            experienceAge = age + C.collegeYears, payFactor = C.starterPay })
+        if candidate ~= nil then
+            count = count + 1
+        end
+    end
+    TCLog.info("TheContractor: show %d: %d careers candidate(s) by the careers stand", event.id, count)
+    return count
+end
+
+-- Server (195): the show's over or called off: the candidates nobody
+-- hired go home.
+function TheContractorShowStands:sendCandidatesHome(showId)
+    local staff = getTC().Staff
+    if staff == nil or showId == nil then
+        return
+    end
+    local candidates = staff:getShowCandidates(showId)
+    for _, candidate in ipairs(candidates) do
+        staff:removeCandidateFromPool(candidate.id)
+    end
+    if #candidates > 0 then
+        TCLog.info("TheContractor: show %d: %d careers candidate(s) went home", showId, #candidates)
+    end
+end
+
+-- Server (195): a farm hires a careers candidate by talking to them. First
+-- come: one hired or gone is CANDIDATE_GONE.
+function TheContractorShowStands:hireCandidate(farmId, candidateId)
+    local tc = getTC()
+    local event = getShowEvent()
     if not hasCompany(farmId) then
         return ANSWER.NO_COMPANY, 0
     end
-    local visit = self:takeVisit(farmId)
-    if visit.careers then
-        return ANSWER.VISITED, 0
+    local candidate = candidateId ~= nil and tc.Staff:getCandidate(candidateId) or nil
+    if candidate == nil or event == nil or candidate.showId ~= event.id then
+        return ANSWER.CANDIDATE_GONE, 0
     end
-    visit.careers = true
-    local untilDay = getToday() + TCShowStands.getCareersDays(g_currentMission.environment.daysPerPeriod)
-    local randomInt = self.randomInt
-    local added = tc.Staff:addKeptCandidates(farmId, TCShowStands.CAREERS.count, untilDay, function()
-        return TCShowStands.rollCareersAge(TheContractorStaff.MIN_AGE, randomInt)
-    end)
-    self:sync()
-    return ANSWER.SENT, added
+    if not tc.Staff:canAffordHire(farmId, TheContractorStaff.scalePay(candidate.salary)) then
+        return ANSWER.CANT_AFFORD, 0
+    end
+    local worker = tc.Staff:hireWorker(farmId, candidateId, { starterPay = TCShowStands.CAREERS.starterPay })
+    if worker == nil then
+        return ANSWER.CANDIDATE_GONE, 0
+    end
+    TCLog.info("TheContractor: farm %d hired careers candidate %d (%s) at show %d", farmId, worker.id, worker.name,
+        event.id)
+    return ANSWER.HIRED, worker.id
 end
 
 -- Farms and farmers ------------------------------------------------------------------------------
@@ -659,6 +749,20 @@ function TheContractorShowStands:describe(farmId, context)
     for _, stall in ipairs(stalls) do
         table.insert(lines, string.format("  %s, %s.", stallNames[stall.role] or stall.role, where(stall)))
     end
+    -- 195: the careers candidates, by the careers stand.
+    local candidates = self:getCandidates()
+    if #candidates == 0 then
+        table.insert(lines, "  No careers candidates are left at the show.")
+    end
+    local candidatePlaces = {}
+    for _, item in ipairs(self:getCandidatesAtShow()) do
+        candidatePlaces[item.candidate.id] = item.place
+    end
+    for _, candidate in ipairs(candidates) do
+        table.insert(lines, string.format("  Careers candidate #%d %s, age %d, asking %.0f a month%s", candidate.id,
+            candidate.name, candidate.age, TheContractorStaff.scalePay(candidate.salary),
+            isOpen and (", " .. (where(candidatePlaces[candidate.id]) or "no place for them")) or ""))
+    end
     local visit = self:getVisit(farmId)
     local member = tc.Association ~= nil and tc.Association:isMember(farmId)
     table.insert(lines, string.format("Farm %d: %s; trade association: %s; careers stand: %s.", farmId,
@@ -670,7 +774,7 @@ end
 
 function TheContractorShowStands.registerConsoleCommands()
     TCConsole.register("show", "people", {
-        description = "The show's stalls and the farmers at it (who, where, how far from you), and what your farm's done there",
+        description = "The show's stalls, the farmers and careers candidates at it (who, where, how far from you), and what your farm's done there",
         serverOnly = false,
         run = function(farmId, args, context)
             if args[1] ~= nil then

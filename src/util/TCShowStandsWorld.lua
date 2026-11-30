@@ -16,6 +16,13 @@
 --     own look on their spot for this part of the day (TCShowStands.
 --     getPlaces). One waiting by a machine of theirs (TCYardFarmers) is
 --     there instead.
+--   195: the careers candidates still to be hired, each in their own look
+--     at their place under a gazebo either side of the careers stand
+--     (ShowStands:getCandidatesAtShow); talking to them is
+--     TCShowCandidateWorld's. The careers adviser points visitors to them.
+--   194: the dealers, each in front of their stand's tractor by the
+--     entrance (ShowDealers:getDealersAtShow); talking to them is
+--     TCShowDealerWorld's.
 --   188: the breeders, while they're at their pens (BreedersPen:isOpen),
 --     each at their pen's front (TCShowScene.getBreederPens' holder) in
 --     their own look; talking to them is TCBreedersPenWorld's.
@@ -92,13 +99,14 @@ function TCShowStandsWorld.getWanted()
     end
     local event = tc.Show:getEvent()
     local wanted, parts = {}, { tostring(event.id), tostring(TheContractorShowStands.getSlotNow()) }
-    local places, stalls = stands:getPlacesNow()
+    local places, stalls, candidatePlaces = stands:getPlacesNow()
     for _, stall in ipairs(stalls) do
         table.insert(wanted, { target = { kind = "stall", role = stall.role,
             name = getText("tc_showStands_name_" .. stall.role) }, x = stall.x, z = stall.z, yaw = stall.yaw })
         table.insert(parts, stall.role)
     end
-    -- 188: each breeder at their pen's front, in their own look.
+    -- 188: each breeder at their pen's front, in their own look (a visiting
+    -- breeder in a figure's, by their own name).
     local pen = tc.BreedersPen
     if pen ~= nil and pen:isOpen() then
         local pens = TCShowScene.getBreederPens(stands:getScene())
@@ -109,11 +117,31 @@ function TCShowStandsWorld.getWanted()
                 local style = person ~= nil and TCWorkerAppearance.getPlayerStyle(person) or nil
                 table.insert(wanted, { target = { kind = "stall", role = "breeder", breeder = item.index,
                     personId = person ~= nil and person.id or nil,
-                    name = person ~= nil and person.name or getText("tc_showStands_name_breeder") },
+                    name = TheContractorBreedersPen.getBreederName(item.breeder) or getText("tc_showStands_name_breeder") },
                     x = place.holder.x, z = place.holder.z, yaw = place.holder.yaw, style = style })
-                table.insert(parts, string.format("breeder%d:%d:%s", item.index, item.breeder.farmerId, tostring(style)))
+                table.insert(parts, string.format("breeder%d:%d:%s:%s", item.index, item.breeder.farmerId,
+                    tostring(item.breeder.visitorName), tostring(style)))
             end
         end
+    end
+    -- 194: each dealer in front of their stand's tractor.
+    local dealers = tc.ShowDealers
+    for _, item in ipairs(dealers ~= nil and dealers:getDealersAtShow() or {}) do
+        local holder = item.holder
+        table.insert(wanted, { target = { kind = "stall", role = TCShowScene.DEALER_ROLE, dealer = item.index,
+            brand = item.stand.brand, name = string.format(getText("tc_showDealer_name"),
+                TheContractorShowDealers.getBrandTitle(item.stand.brand)) },
+            x = holder.x, z = holder.z, yaw = holder.yaw })
+        table.insert(parts, string.format("dealer%d:%s", item.index, item.stand.brand))
+    end
+    -- 195: the careers candidates under the gazebos by the careers stand,
+    -- each in their own look (the key has their id: one hired goes).
+    for _, item in ipairs(TCShowCandidates.getPlaces(stands:getCandidates(), candidatePlaces or {})) do
+        local candidate, place = item.candidate, item.place
+        local style = TCWorkerAppearance.getPlayerStyle(candidate)
+        table.insert(wanted, { target = { kind = "candidate", candidateId = candidate.id, name = candidate.name },
+            x = place.x, z = place.z, yaw = place.yaw, style = style })
+        table.insert(parts, string.format("c%d:%s", candidate.id, tostring(style)))
     end
     -- 188: the judge, on a show day with classes in the ring (placed by
     -- the frame, walking the line, away while the ring's empty, so the
@@ -400,27 +428,13 @@ function TCShowStandsWorld.visitAssociation()
     end)
 end
 
+-- 195: the careers adviser points a visitor to the candidates under the
+-- gazebos either side (or says they've all gone). The visit's noted on
+-- the server (the Show tab's "Visited"); nothing waits for it.
 function TCShowStandsWorld.visitCareers()
     local tc = getTC()
-    local farmId = g_currentMission:getFarmId()
-    if not hasCompany(farmId) then
-        sayAndFinish(line("careersNoCompany"))
-        return
-    end
-    if tc.ShowStands:hasVisitedCareers(farmId) then
-        sayAndFinish(line("careersVisited"))
-        return
-    end
-    TCConversation.say(line("careersOffer"), { getText("tc_showTalk_optionYes"), getText("tc_showTalk_optionNotNow") },
-        function(index)
-            if index == 1 then
-                askAndWait(REQUEST.CAREERS, nil)
-            elseif index == 2 then
-                sayAndFinish(line("careersLater"))
-            else
-                TCConversation.finish()
-            end
-        end)
+    TCShowStandsWorld.request(REQUEST.CAREERS, nil, nil)
+    sayAndFinish(line(#tc.ShowStands:getCandidates() > 0 and "careersPoint" or "careersNone"))
 end
 
 -- Starts a conversation with a figure on the showground.
@@ -440,6 +454,9 @@ function TCShowStandsWorld.talkTo(figure)
     end
     if target.kind == "farmer" then
         TCShowStandsWorld.talkToFarmer(target.personId)
+    elseif target.kind == "candidate" then
+        -- 195: a careers candidate, by the careers stand.
+        TCShowCandidateWorld.visit(target.candidateId)
     elseif target.role == "breeder" then
         TCBreedersPenWorld.visit(target.breeder)
     elseif target.role == TCShowScene.PLOUGH_DESK_ROLE then
@@ -448,6 +465,9 @@ function TCShowStandsWorld.talkTo(figure)
     elseif target.role == TCShowScene.LIVESTOCK_DESK_ROLE then
         -- 190: the livestock steward, by the drop-off zone.
         TCShowStewardWorld.visit()
+    elseif target.role == TCShowScene.DEALER_ROLE then
+        -- 194: a dealer, at their stand by the entrance.
+        TCShowDealerWorld.visit(target.dealer)
     elseif target.role == "association" then
         TCShowStandsWorld.visitAssociation()
     else
@@ -483,9 +503,13 @@ function TCShowStandsActivatable:getIsActivatable()
     if figure ~= self.shownFigure then
         self.shownFigure = figure
         local target = figure.target
-        if target.kind == "farmer" or target.role == "breeder" then
-            -- 188: a breeder by name, as a farmer.
+        if target.kind == "farmer" or target.kind == "candidate" or target.role == "breeder" then
+            -- 188: a breeder by name, as a farmer (195: and a candidate).
             self.activateText = string.format(getText("tc_showTalk_promptFarmer"), target.name)
+        elseif target.role == TCShowScene.DEALER_ROLE then
+            -- 194: a dealer by their brand.
+            self.activateText = string.format(getText("tc_showDealer_prompt"),
+                TheContractorShowDealers.getBrandTitle(target.brand))
         else
             self.activateText = getText("tc_showTalk_prompt_" .. target.role)
         end
@@ -528,4 +552,6 @@ function TCShowStandsWorld.uninstall()
     TCShowStandsWorld.templates = nil
     TCShowStandsWorld.pending = {}
     TCBreedersPenWorld.reset()
+    TCShowDealerWorld.reset()
+    TCShowCandidateWorld.reset()
 end

@@ -433,28 +433,99 @@ end
 --   sounds = { { x, z } },
 --   lane = { vFrom, vTo }, usableDepth,
 -- }.
+-- The entrance space's plan (pure): its frame, how deep it's usable
+-- (clear of the near cross aisle), the gate's lane, the two sides of it
+-- (the roomier first) and where each block went along them (packBlocks:
+-- the shared ones, then 194's dealers' stands on a show's). Returns {
+-- frame, usable, lane = { vFrom, vTo }, sides, blocks, halfV }, or nil
+-- with no entrance space (usable: how deep it was, if it got that far).
+function TCAuctionScene.getBlockPlan(scene)
+    if scene == nil or scene.reserve == nil then
+        return nil
+    end
+    local frame = frameOf(scene)
+    local reserve = scene.reserve
+    local edge = TCAuctionScene.EDGE
+    -- Clear of the near cross aisle.
+    local usable = frame.depth - (scene.aisleWidth or 10) - edge
+    if usable < 4 or reserve.vTo - reserve.vFrom < 2 * TCAuctionScene.DRIVE_HALF + 4 then
+        return nil, usable
+    end
+    -- The gate and the drive lane, kept inside the space.
+    local half = TCAuctionScene.DRIVE_HALF
+    local gateV = math.max(reserve.vFrom + edge + half, math.min(reserve.vTo - edge - half, scene.gateV or 0))
+    local laneFrom, laneTo = gateV - half, gateV + half
+    -- Out to the rectangle's sides (the reserve's, for a scene without them).
+    local halfV = scene.halfV or math.max(-reserve.vFrom, reserve.vTo)
+    local sides = {
+        makeSide(laneFrom, math.min(reserve.vFrom, -halfV) + edge, -1),
+        makeSide(laneTo, math.max(reserve.vTo, halfV) - edge, 1),
+    }
+    -- The roomier side first, so the office (the first block) is on it.
+    if sides[2].width > sides[1].width then
+        sides[1], sides[2] = sides[2], sides[1]
+    end
+    -- The gate's sign and board keep their room: the blocks start past them.
+    for i, side in ipairs(sides) do
+        side.used = TCAuctionScene.GATE_ROOM[i]
+    end
+    local isAuction = TCAuctionScene.isAuctionDressing(scene)
+    local wantedBlocks = {}
+    for _, block in ipairs(TCAuctionScene.BLOCKS) do
+        if isAuction or not block.auctionOnly then
+            table.insert(wantedBlocks, block)
+        end
+    end
+    -- 194: the show's dealers' stands, after the food and the toilets
+    -- (before the car park, which has what's left).
+    if TCShowScene ~= nil and TCShowScene.getDealerBlocks ~= nil then
+        for _, block in ipairs(TCShowScene.getDealerBlocks(scene, usable)) do
+            table.insert(wantedBlocks, block)
+        end
+    end
+    return {
+        frame = frame,
+        usable = usable,
+        lane = { vFrom = laneFrom, vTo = laneTo },
+        sides = sides,
+        blocks = TCAuctionScene.packBlocks(sides, wantedBlocks),
+        halfV = halfV,
+    }
+end
+
+-- A point a along a side (getBlockPlan's) from its lane edge, as v.
+function TCAuctionScene.sideV(side, a)
+    return side.laneV + side.sign * a
+end
+
+-- The world point at depth d in from the entrance space's outer edge and
+-- v across (getBlockPlan's frame), and the yaw facing in (towards the
+-- arena) or out (towards the road).
+function TCAuctionScene.toWorldAt(scene, frame, d, v)
+    return toWorld(scene, frame.uAt(d), v)
+end
+
+function TCAuctionScene.getInwardYaw(scene, frame)
+    return yawOf(scene, frame.inSign, 0)
+end
+
 function TCAuctionScene.layOut(scene)
     local result = { props = {}, spots = {}, sounds = {} }
     if scene == nil or scene.reserve == nil then
         return result
     end
     local isAuction = TCAuctionScene.isAuctionDressing(scene)
-    local frame = frameOf(scene)
-    local reserve = scene.reserve
-    local seed = scene.seed or 0
-    local edge = TCAuctionScene.EDGE
-    -- Clear of the near cross aisle.
-    local usable = frame.depth - (scene.aisleWidth or 10) - edge
-    result.usableDepth = usable
-    if usable < 4 or reserve.vTo - reserve.vFrom < 2 * TCAuctionScene.DRIVE_HALF + 4 then
+    local plan, planUsable = TCAuctionScene.getBlockPlan(scene)
+    if plan == nil then
+        result.usableDepth = planUsable
         return result
     end
-
-    -- The gate and the drive lane, kept inside the space.
-    local half = TCAuctionScene.DRIVE_HALF
-    local gateV = math.max(reserve.vFrom + edge + half, math.min(reserve.vTo - edge - half, scene.gateV or 0))
-    local laneFrom, laneTo = gateV - half, gateV + half
-    result.lane = { vFrom = laneFrom, vTo = laneTo }
+    local frame = plan.frame
+    local reserve = scene.reserve
+    local seed = scene.seed or 0
+    local usable = plan.usable
+    result.usableDepth = usable
+    result.lane = plan.lane
 
     local outwardYaw = yawOf(scene, -frame.inSign, 0)
     local inwardYaw = yawOf(scene, frame.inSign, 0)
@@ -490,32 +561,12 @@ function TCAuctionScene.layOut(scene)
         end
     end
 
-    -- Out to the rectangle's sides (the reserve's, for a scene without them).
-    local halfV = scene.halfV or math.max(-reserve.vFrom, reserve.vTo)
-    local sides = {
-        makeSide(laneFrom, math.min(reserve.vFrom, -halfV) + edge, -1),
-        makeSide(laneTo, math.max(reserve.vTo, halfV) - edge, 1),
-    }
-    -- The roomier side first, so the office (the first block) is on it.
-    if sides[2].width > sides[1].width then
-        sides[1], sides[2] = sides[2], sides[1]
-    end
-    -- The gate's sign and board keep their room: the blocks start past them.
-    for i, side in ipairs(sides) do
-        side.used = TCAuctionScene.GATE_ROOM[i]
-    end
-    local wantedBlocks = {}
-    for _, block in ipairs(TCAuctionScene.BLOCKS) do
-        if isAuction or not block.auctionOnly then
-            table.insert(wantedBlocks, block)
-        end
-    end
-    local blocks = TCAuctionScene.packBlocks(sides, wantedBlocks)
+    local halfV = plan.halfV
+    local sides = plan.sides
+    local blocks = plan.blocks
 
     -- A point a along a side from its lane edge.
-    local function sideV(side, a)
-        return side.laneV + side.sign * a
-    end
+    local sideV = TCAuctionScene.sideV
     -- Facing the lane from a side.
     local function towardLane(side)
         return yawOf(scene, 0, -side.sign)
@@ -613,6 +664,18 @@ function TCAuctionScene.layOut(scene)
             add("toilet", 1.4, sideV(side, a0 + 1.8 + i * 1.5), inwardYaw)
         end
         add("sign", 4.6, sideV(side, a0 + 0.8), towardLane(side), { face = TCAuctionScene.FACES.TOILETS })
+    end
+
+    -- 194: the show's dealers' stands: a sponsor banner either side of
+    -- each tractor's place (the tractor's the server's, ShowDealers).
+    if TCShowScene ~= nil and TCShowScene.getDealerStands ~= nil then
+        local size = TCShowScene.SIZES.sponsorBanner
+        for _, stand in ipairs(TCShowScene.getDealerStands(scene, plan)) do
+            for _, banner in ipairs(stand.banners) do
+                table.insert(result.props, { kind = "sponsorBanner", x = banner.x, z = banner.z, yaw = banner.yaw,
+                    width = size.width, length = size.length, brand = stand.brand })
+            end
+        end
     end
 
     -- The car park: what's left of each side, a row of bays at the outer
