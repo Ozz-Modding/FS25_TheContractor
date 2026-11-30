@@ -16,14 +16,18 @@ function TCShowTalkEvent.emptyNew()
 end
 
 -- Client to server. request: a TCShowStands.REQUEST; personId: the farmer
--- (0 for a stall); token: the client's, sent back with the answer.
-function TCShowTalkEvent.newRequest(farmId, request, personId, token)
+-- (0 for a stall; 189: a plot's number or a worker's id; 190: a livestock
+-- trailer's object id); token: the client's, sent back with the answer;
+-- 190: classKey and animalKey (RL's, or nil), for an animal's entry.
+function TCShowTalkEvent.newRequest(farmId, request, personId, token, classKey, animalKey)
     local self = TCShowTalkEvent.emptyNew()
     self.isAnswer = false
     self.farmId = farmId
     self.request = request
     self.personId = personId or 0
     self.token = token or 0
+    self.classKey = classKey
+    self.animalKey = animalKey
     return self
 end
 
@@ -48,6 +52,8 @@ function TCShowTalkEvent:writeStream(streamId, connection)
     else
         streamWriteInt32(streamId, self.farmId)
         streamWriteInt32(streamId, self.personId)
+        streamWriteString(streamId, self.classKey or "")
+        streamWriteString(streamId, self.animalKey or "")
     end
 end
 
@@ -61,6 +67,10 @@ function TCShowTalkEvent:readStream(streamId, connection)
     else
         self.farmId = streamReadInt32(streamId)
         self.personId = streamReadInt32(streamId)
+        local classKey = streamReadString(streamId)
+        local animalKey = streamReadString(streamId)
+        self.classKey = classKey ~= "" and classKey or nil
+        self.animalKey = animalKey ~= "" and animalKey or nil
     end
     self:run(connection)
 end
@@ -91,6 +101,6 @@ function TCShowTalkEvent:run(connection)
         return
     end
     local answer, value = tc.ShowStands:handleRequest(self.farmId, self.request,
-        self.personId > 0 and self.personId or nil)
+        self.personId > 0 and self.personId or nil, { classKey = self.classKey, animalKey = self.animalKey })
     connection:sendEvent(TCShowTalkEvent.newAnswer(self.request, self.token, answer, value))
 end

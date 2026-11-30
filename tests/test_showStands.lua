@@ -187,14 +187,20 @@ test("the showground has the two stalls at stands, a table at each, and farmers'
     assertEquals(TCShowScene.getStallStands(1).careers, nil, "no stand left for it")
 
     local layout = TCShowScene.layOut(world.scene)
-    assertEquals(#layout.stalls, 2, "two stallholders")
+    local stallholders = 0
+    for _, stall in ipairs(layout.stalls) do
+        if stall.role == "association" or stall.role == "careers" then
+            stallholders = stallholders + 1
+        end
+    end
+    assertEquals(stallholders, 2, "two stallholders at stands")
     local tables = 0
     for _, prop in ipairs(layout.props) do
         if prop.kind == "standTable" then
             tables = tables + 1
         end
     end
-    assertEquals(tables, 2, "a table at each stall")
+    assertEquals(tables, #layout.stalls, "a table at each stall (190: the livestock steward's too)")
     assertTrue(#layout.mingles >= TCShowStands.FARMERS_AT_SHOW + 1, "room for the farmers")
     for _, mingle in ipairs(layout.mingles) do
         for _, spot in ipairs(layout.spots) do

@@ -128,6 +128,7 @@ local function setup()
     world:load("src/business/ShowWorker.lua")
     world:load("src/business/ShowDayOff.lua")
     world:load("src/events/TCShowEvent.lua")
+    world:load("src/events/TCShowPlacingEvent.lua")
     world:load("src/events/TCPloughMatchEvent.lua")
     world:load("src/events/TCShowWorkerEvent.lua")
     world:load("src/events/TCShowDayOffEvent.lua")
@@ -240,7 +241,7 @@ local function setup()
     TheContractorShowStands = { getSlotNow = function() return world.slot or 0 end }
 
     g_currentMission.addMoney = function() end
-    tc.Settings = { scaleCost = function(_, amount) return amount end }
+    tc.Settings = { scaleCost = function(_, amount) return amount end, getNameStyle = function() return nil end }
     TCEconomyScale = { scale = function(amount) return amount end }
     TheContractorGoodNews = { getReputationReward = function(farmId, jobs) return jobs end }
     tc.Reputation = { addReputation = function() end }

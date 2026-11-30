@@ -22,7 +22,8 @@
 --     (registerCompetition): 167's livestock classes (ShowLivestock), and
 --     170's worker in the ploughing. 188: animals can still be entered
 --     after that, into a class on the ring's timetable, until
---     ENTRY_CLOSE_MINUTE on the day (isLateEntryOpen). Players can always plough themselves
+--     ENTRY_CLOSE_MINUTE on the day (isLateEntryOpen; 190: the livestock's
+--     classes on the ring's timetable until they're called, ShowLivestock's). Players can always plough themselves
 --     on the day without entering (169's PloughingMatch).
 --   Set out (midnight before): the site's dressed (164: the showground
 --     grass, the plots stubble (182), snapshots kept), and the
@@ -135,7 +136,9 @@ function TheContractorShow.new()
     --   showId, day, fieldId, hostFarmerId,
     --   placings = { { titleKey, titleArg (167: the competition's own
     --     title for it, "" for none), placing, farmId (0: a farmer's),
-    --     farmerId (0: none), entrant (a name), prize (unscaled), paid } },
+    --     farmerId (0: none), entrant (a name), prize (unscaled), paid, who
+    --     (191: a placed entrant who's neither a farm nor a farmer, by name,
+    --     or nil) } },
     -- } or nil.
     self.results = nil
     -- Every machine, at load (167, 169, 170): the day's competitions, in
@@ -150,6 +153,7 @@ end
 --   getPlacings(event) returning { { placing (1-4; 4 is highly
 --     commended), farmId (a player's, or nil), farmerId (a farmer's entry,
 --     or nil), entrant (a plain name), prize (optional, unscaled pounds),
+--     who (191, optional: the name of one neither, a visiting ploughman),
 --     titleArg (optional, 167: a class within it, named by getTitle),
 --     reputation, opinion (optional: jobs' worth and the host's opinion,
 --     instead of PLACING_REPUTATION and HOST_OPINION) } }
@@ -526,6 +530,12 @@ function TheContractorShow:setOut(event)
     -- (planned with the pens if they weren't before).
     local pens = self:getPens(event)
     local breeders = self:getSceneBreeders(event)
+    -- 189: the ploughing match secretary's table, by the plots.
+    local ploughDesk = showSite.getRepSpot ~= nil and showSite:getRepSpot(plan) or nil
+    if ploughDesk == nil and #(plan.plots or {}) > 0 then
+        TCLog.warning("TheContractor: show %d: no room for the ploughing match secretary's table by the plots",
+            event.id)
+    end
     tc.AuctionSite:startOpen(event.fieldId, self.KIND, event.id, {
         rect = plan.showRect,
         entrance = plan.entrance,
@@ -535,6 +545,7 @@ function TheContractorShow:setOut(event)
         plots = plan.plots,
         pens = pens,
         breeders = breeders,
+        ploughDesk = ploughDesk,
     })
     if tc.AuctionSite.site == nil or tc.AuctionSite.site.fieldId ~= event.fieldId then
         TCLog.warning("TheContractor: show %d's showground couldn't be set out on field %d", event.id, event.fieldId)
@@ -614,6 +625,7 @@ function TheContractorShow:giveResults(event)
                 farmId = entry.farmId or 0,
                 farmerId = entry.farmerId or 0,
                 entrant = entry.entrant or "",
+                who = entry.who,
                 prize = TheContractorShow.getPrize(placing, entry.prize),
                 paid = 0,
             }
@@ -712,6 +724,8 @@ function TheContractorShow:postResults(results)
                     tc.Notices:publish(farmId, string.format(g_i18n:getText("tc_show_rosetteNotice"),
                         g_i18n:getText(TheContractorShow.getPlacingNameKey(placing.placing)),
                         self:getPlacingTitle(placing)), TheContractorShow.NOTICE_MONTHS)
+                    -- 191: and on screen, with the prize.
+                    TCShowPlacingEvent.send(farmId, placing.placing, placing.titleKey, placing.titleArg, placing.paid)
                 end
             end
         end
@@ -820,6 +834,7 @@ function TheContractorShow.writeResults(streamId, results)
         streamWriteString(streamId, placing.entrant or "")
         streamWriteInt32(streamId, placing.prize or 0)
         streamWriteInt32(streamId, placing.paid or 0)
+        streamWriteString(streamId, placing.who or "")
     end
 end
 
@@ -846,6 +861,9 @@ function TheContractorShow.readResults(streamId)
             prize = streamReadInt32(streamId),
             paid = streamReadInt32(streamId),
         })
+        local placing = results.placings[#results.placings]
+        local who = streamReadString(streamId)
+        placing.who = who ~= "" and who or nil
     end
     return results
 end
@@ -902,6 +920,9 @@ function TheContractorShow:saveToXmlFile(xmlFile)
         setXMLString(xmlFile, placingKey .. "#entrant", placing.entrant or "")
         setXMLInt(xmlFile, placingKey .. "#prize", placing.prize or 0)
         setXMLInt(xmlFile, placingKey .. "#paid", placing.paid or 0)
+        if placing.who ~= nil then
+            setXMLString(xmlFile, placingKey .. "#who", placing.who)
+        end
     end
 end
 
@@ -934,6 +955,7 @@ function TheContractorShow:loadFromXMLFile(xmlFile)
             entrant = getXMLString(xmlFile, placingKey .. "#entrant") or "",
             prize = getXMLInt(xmlFile, placingKey .. "#prize") or 0,
             paid = getXMLInt(xmlFile, placingKey .. "#paid") or 0,
+            who = getXMLString(xmlFile, placingKey .. "#who"),
         })
         i = i + 1
     end

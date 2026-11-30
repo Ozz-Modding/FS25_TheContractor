@@ -269,6 +269,17 @@ local function isShowsSite()
     return show ~= nil and show:getEvent() ~= nil
 end
 
+-- 189: where the ploughing match's secretary stands with their table
+-- (server, from a plan: TCShowSite.pickRepSpot on the ploughing field's
+-- outline), or nil with no room.
+function TheContractorShowSite:getRepSpot(plan)
+    local field = plan ~= nil and g_fieldManager:getFieldById(plan.ploughFieldId) or nil
+    if field == nil then
+        return nil
+    end
+    return TCShowSite.pickRepSpot(plan, TCAuctionCrowd.getFieldPolygon(field))
+end
+
 -- The site's fields, the showground's first (once each).
 function TheContractorShowSite.getFieldIds(plan)
     if plan.ploughFieldId == plan.showFieldId then

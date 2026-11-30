@@ -9,7 +9,9 @@
 -- Entering: in the Show tab while entries are open (TheContractorShow.
 --   isEntryOpen; 188: and late, after they close, until 09:30 on the day
 --   (TheContractorShow.ENTRY_CLOSE_MINUTE), into a class on the ring's
---   timetable: getWindowProblem), a farm with a company picks a husbandry, then
+--   timetable: getWindowProblem; 190: and past 09:30, into a class on the
+--   timetable until it's called into the ring, the timetable fixed by
+--   then), a farm with a company picks a husbandry, then
 --   a class its animals can show in, and with RealisticLivestock the animal itself (its
 --   key, 166). Without RL an entry is one animal of the breed and band from
 --   that husbandry. At most CLASS_LIMIT entries a farm in a class,
@@ -138,8 +140,31 @@ TheContractorShowLivestock.PROBLEMS = {
     sick = "tc_showEntry_sick",
     alreadyEntered = "tc_showEntry_alreadyEntered",
     notYours = "tc_showEntry_notYours",
+    -- 190: on the day, past 09:30: a class not on the ring's timetable, or
+    -- one that's been called into the ring.
+    notRunning = "tc_showEntry_notRunning",
+    inRing = "tc_showEntry_inRing",
 }
 local PROBLEMS = TheContractorShowLivestock.PROBLEMS
+
+-- 190: the problems in a fixed order, so one travels as a number
+-- (TCShowTalkEvent's answer value).
+TheContractorShowLivestock.PROBLEM_ORDER = { "noShow", "closed", "noCompany", "noHusbandry", "noClass", "limit",
+    "noAnimal", "wrongClass", "sick", "alreadyEntered", "notYours", "notRunning", "inRing" }
+
+function TheContractorShowLivestock.getProblemIndex(problem)
+    for i, name in ipairs(TheContractorShowLivestock.PROBLEM_ORDER) do
+        if PROBLEMS[name] == problem then
+            return i
+        end
+    end
+    return 0
+end
+
+function TheContractorShowLivestock.getProblemByIndex(index)
+    local name = TheContractorShowLivestock.PROBLEM_ORDER[index]
+    return name ~= nil and PROBLEMS[name] or nil
+end
 
 function TheContractorShowLivestock.new()
     local self = setmetatable({}, TheContractorShowLivestock_mt)
@@ -295,27 +320,73 @@ local function getMinute()
     return math.floor((g_currentMission.environment.dayTime or 0) / 60000)
 end
 
+-- 190: whether a class's slot on the ring's timetable is still to come (it
+-- hasn't been called into the ring): the slot's start not reached, and
+-- nothing of it begun on the server.
+function TheContractorShowLivestock:isSlotToCome(index, minute)
+    local slot = self.timetable[index]
+    return slot ~= nil and minute < slot.from and (self.slotStates[index] or TCShowRing.STATE.WAITING) ==
+        TCShowRing.STATE.WAITING
+end
+
 -- 188 (every machine): whether animals can be entered now at all: while
--- entries are open, or late, after they've closed, until
--- TheContractorShow.ENTRY_CLOSE_MINUTE on the day, once the ring's
--- timetable is made.
+-- entries are open, or late, after they've closed, once the ring's
+-- timetable is made: until TheContractorShow.ENTRY_CLOSE_MINUTE on the
+-- day, then (190) while any class on the timetable is still to be called
+-- into the ring.
 function TheContractorShowLivestock:isEntryWindow(event)
     local env = g_currentMission.environment
-    if TheContractorShow.isEntryOpen(event, env.currentMonotonicDay) then
+    local today = env.currentMonotonicDay
+    if TheContractorShow.isEntryOpen(event, today) then
         return true
     end
-    return TheContractorShow.isLateEntryOpen(event, env.currentMonotonicDay, getMinute()) and
-        self.showId == event.id and #self.timetable > 0
+    if self.showId ~= event.id or #self.timetable == 0 then
+        return false
+    end
+    local minute = getMinute()
+    if TheContractorShow.isLateEntryOpen(event, today, minute) then
+        return true
+    end
+    if today ~= event.day then
+        return false
+    end
+    for index = 1, #self.timetable do
+        if self:isSlotToCome(index, minute) then
+            return true
+        end
+    end
+    return false
 end
 
 -- 188 (every machine): what stops a class being entered (or an entry in
 -- it withdrawn) now, or nil: any class until 09:30 on the day (a late
--- entry in a class not on the ring's timetable adds it: enter).
+-- entry in a class not on the ring's timetable adds it: enter). 190: after
+-- that, a class on the timetable until it's called into the ring (the
+-- timetable's fixed by then, so a class not on it can't be added).
 function TheContractorShowLivestock:getWindowProblem(event, classKey)
     if not self:isEntryWindow(event) then
         return PROBLEMS.closed
     end
+    local env = g_currentMission.environment
+    local today, minute = env.currentMonotonicDay, getMinute()
+    if TheContractorShow.isEntryOpen(event, today) or TheContractorShow.isLateEntryOpen(event, today, minute) then
+        return nil
+    end
+    local slot, index = TCShowRing.findSlot(self.timetable, classKey)
+    if slot == nil then
+        return PROBLEMS.notRunning
+    end
+    if not self:isSlotToCome(index, minute) then
+        return PROBLEMS.inRing
+    end
     return nil
+end
+
+-- 190: when a class goes into the ring (minutes past midnight on the show
+-- day), or nil when it isn't on the timetable.
+function TheContractorShowLivestock:getRingMinute(classKey)
+    local slot = TCShowRing.findSlot(self.timetable, classKey)
+    return slot ~= nil and slot.from or nil
 end
 
 -- What's wrong with an entry, or nil (every machine: the menu asks before
@@ -469,6 +540,15 @@ end
 -- and the timetable's made again.
 function TheContractorShowLivestock:onLateChange(classKey)
     if not self.drawn then
+        return
+    end
+    -- 190: past the late close the timetable's fixed (classes are called
+    -- by it): an entry then is in a class already on it.
+    local tc = g_currentMission.TheContractor
+    local event = tc.Show ~= nil and tc.Show:getEvent() or nil
+    local env = g_currentMission.environment
+    if event ~= nil and env.currentMonotonicDay == event.day and
+            not TheContractorShow.isLateEntryOpen(event, env.currentMonotonicDay, getMinute()) then
         return
     end
     if classKey ~= HERD_KEY and TCShowRing.findSlot(self.timetable, classKey) == nil then
@@ -1122,6 +1202,9 @@ function TheContractorShowLivestock:placeSlot(index)
         if placing ~= nil then
             publishNotice(entry.farmId, string.format(g_i18n:getText("tc_show_rosetteNotice"),
                 g_i18n:getText(TheContractorShow.getPlacingNameKey(placing)), title))
+            -- 191: and on screen as the class is placed (the prize comes at
+            -- 16:00, with the results).
+            TCShowPlacingEvent.send(entry.farmId, placing, TheContractorShowLivestock.TITLE_KEY, key, 0)
         end
     end
     TCLog.info("TheContractor: show %d: %s placed", self.showId or -1, key)

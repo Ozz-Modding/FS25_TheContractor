@@ -28,7 +28,7 @@
 --   The kit: one model for every plot of a show. 187 (the user's call):
 --     the base game's Agromasz POV 5 XL (PLOUGH_MODEL), and a tractor of at
 --     least SPONSOR_MIN_POWER from the show's sponsor, a brand of SPONSORS
---     picked at random each show (pickSponsor). A map without the plough
+--     picked at random each show, its least powerful such (pickSponsor). A map without the plough
 --     falls back on 169's pickPlough (a reversible plough near PLOUGH_WIDTH
 --     wide), and one with no sponsor's tractor on pickTractor (the
 --     smallest mid-size tractor with the power for it), with no sponsor.
@@ -442,7 +442,9 @@ end
 -- 187: the show's sponsor and its tractor (pure): from candidates {
 -- brand (BrandManager's name), power, xmlFilename, name }, a brand of
 -- SPONSORS with a tractor of at least SPONSOR_MIN_POWER, picked at random
--- (random(n): 1..n), then one of its tractors at random. Returns { brand,
+-- (random(n): 1..n), then its least powerful such tractor (the user's
+-- call: the smallest that'll pull the plough, so more workers have the
+-- experience for it; a tie to the first by file). Returns { brand,
 -- tractor } or nil when no sponsor has one.
 function TCPloughMatch.pickSponsor(candidates, random)
     local byBrand = {}
@@ -469,7 +471,7 @@ function TCPloughMatch.pickSponsor(candidates, random)
         end
         return (a.xmlFilename or "") < (b.xmlFilename or "")
     end)
-    return { brand = brand, tractor = tractors[random(#tractors)] }
+    return { brand = brand, tractor = tractors[1] }
 end
 
 -- Saved ground -----------------------------------------------------------------------------------

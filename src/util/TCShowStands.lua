@@ -20,6 +20,13 @@
 --   Showing your face: the attend job done is a small lift with the host
 --     (HOST_OPINION), and the first talk with each farmer a smaller one
 --     (TALK_OPINION), neither letting word get round (129).
+--   190: the livestock steward, a stall of its own by the drop-off zone
+--     (TCShowScene.layOutLivestockDesk): enter an animal from one of the
+--     farm's trailers parked there (167's ShowLivestock:enter).
+--   189: the ploughing match secretary, a stall of its own by the plots
+--     (TCShowScene.layOutPloughDesk): take a free plot (169's takePlot), or
+--     until TCShowWorker.LATE_ENTRY_HOUR enter a worker free to go now
+--     (170's ShowWorker:enterLate).
 --
 -- Tested in tests/test_showStands.lua.
 
@@ -58,6 +65,11 @@ TCShowStands.REQUEST = {
     JOIN_ANNUAL = 3,    -- join the association, paying for the year
     JOIN_MONTHLY = 4,   -- or by the month
     CAREERS = 5,        -- pass the farm's details to the careers stand
+    -- 189: at the ploughing match secretary's table.
+    TAKE_PLOT = 6,      -- take a plot (the request's person: its number)
+    ENTER_WORKER = 7,   -- enter a worker on the day (the request's person: their id)
+    -- 190: at the livestock steward's table.
+    ENTER_ANIMAL = 8,   -- enter an animal from a trailer in the drop-off zone (the person: the trailer's id)
 }
 
 -- The server's answer.
@@ -74,6 +86,17 @@ TCShowStands.ANSWER = {
     CANT_AFFORD = 10,
     SENT = 11,          -- value: candidates added
     VISITED = 12,       -- the careers stand's done for this farm this show
+    -- 189: the ploughing match secretary's.
+    PLOT_TAKEN = 13,    -- value: the plot's number
+    WORKER_ENTERED = 14, -- value: the worker's plot's number
+    PLOT_GONE = 15,     -- someone took it first
+    HAS_PLOT = 16,      -- the farm's on a plot already
+    MATCH_OVER = 17,    -- no plots to take now
+    WORKER_REFUSED = 18, -- value: the problem (TCShowWorker.getProblemIndex)
+    -- 190: the livestock steward's.
+    ANIMAL_ENTERED = 19, -- value: the entry's id
+    ANIMAL_REFUSED = 20, -- value: the problem (TheContractorShowLivestock.getProblemIndex)
+    NOT_IN_ZONE = 21,   -- the trailer isn't in the drop-off zone
 }
 
 -- How many variants each line has (tc_showTalk_<line>_<n>). Text only: a
@@ -98,6 +121,37 @@ TCShowStands.LINES = {
     careersLater = 1,
     careersNoCompany = 1,
     closed = 1,
+    -- 189: the ploughing match secretary.
+    ploughGreet = 3,
+    ploughNoCompany = 1,
+    ploughOver = 1,
+    ploughFull = 1,
+    ploughHasPlot = 1,      -- %d: the farm's plot
+    ploughHasPlotAlready = 1, -- the farm took one meanwhile
+    ploughHasPlotNow = 1,   -- %d: the farm's plot, the match on
+    ploughDone = 1,         -- %d: the farm's plot, its run over
+    ploughHasWorker = 1,    -- %s: the worker, %d: their plot
+    ploughPickPlot = 1,
+    ploughPickWorker = 1,
+    ploughNoWorkers = 1,    -- %d: the tillage needed
+    ploughChecking = 2,
+    ploughTaken = 2,        -- %d: the plot, %d: the hour the kit unlocks
+    ploughTakenNow = 1,     -- %d: the plot
+    ploughWorkerEntered = 2, -- %s: the worker, %d: their plot
+    ploughGone = 1,
+    ploughLater = 2,
+    ploughRefused = 1,      -- %s: the problem
+    -- 190: the livestock steward.
+    stewardGreet = 3,
+    stewardNoCompany = 1,
+    stewardClosed = 1,
+    stewardNoTrailer = 2,
+    stewardNothing = 1,
+    stewardChecking = 2,
+    stewardEntered = 2,     -- %s: the class, %s: when it's called into the ring
+    stewardNotInZone = 1,
+    stewardRefused = 1,     -- %s: the problem
+    stewardLater = 2,
 }
 
 -- Queries (pure) ---------------------------------------------------------------------------------
@@ -225,10 +279,20 @@ TCShowStands.ANSWER_LINES = {
     [TCShowStands.ANSWER.CANT_AFFORD] = "associationCantAfford",
     [TCShowStands.ANSWER.SENT] = "careersSent",
     [TCShowStands.ANSWER.VISITED] = "careersVisited",
+    [TCShowStands.ANSWER.PLOT_GONE] = "ploughGone",
+    [TCShowStands.ANSWER.HAS_PLOT] = "ploughHasPlotAlready",
+    [TCShowStands.ANSWER.MATCH_OVER] = "ploughOver",
+    [TCShowStands.ANSWER.NOT_IN_ZONE] = "stewardNotInZone",
 }
 
 function TCShowStands.getAnswerLine(answer, request)
     if answer == TCShowStands.ANSWER.NO_COMPANY then
+        if request == TCShowStands.REQUEST.TAKE_PLOT or request == TCShowStands.REQUEST.ENTER_WORKER then
+            return "ploughNoCompany"
+        end
+        if request == TCShowStands.REQUEST.ENTER_ANIMAL then
+            return "stewardNoCompany"
+        end
         if request == TCShowStands.REQUEST.CAREERS then
             return "careersNoCompany"
         elseif request == TCShowStands.REQUEST.ASK then

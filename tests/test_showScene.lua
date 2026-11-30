@@ -1057,10 +1057,14 @@ test("182: the results board in front of the ring by its corner, facing the entr
         withBreeders(scene, 12)
         local areas = TCShowScene.getAreas(scene)
         local ring = areas.ring
-        local boards = byKind(TCShowScene.layOut(scene).props, "board")
+        local boards = {}
+        for _, prop in ipairs(byKind(TCShowScene.layOut(scene).props, "board")) do
+            if prop.board == TCShowScene.RESULTS_BOARD.board then
+                table.insert(boards, prop)
+            end
+        end
         assertEquals(#boards, 1)
         local board = boards[1]
-        assertEquals(board.board, TCShowScene.RESULTS_BOARD.board)
         local corners = TCAuctionLayout.getFootprintCorners(board.x, board.z, board.yaw, board.width, board.length)
         for _, point in ipairs(corners) do
             local d, v = dvOf(scene, point.x, point.z)
@@ -1157,5 +1161,120 @@ test("on a showground far bigger than the arena the bunting goes round what's la
             local d, v = dvOf(scene, point[1], point[2])
             assertTrue(d < farD and math.abs(v) < sideV, "a walk inside the bunting")
         end
+    end
+end)
+
+test("189: the ploughing match secretary's table: the table in front of them, the board beside it, both facing their way; none without a desk", function()
+    setup()
+    local D = TCShowScene.PLOUGH_DESK
+    for _, yaw in ipairs({ 0, 1.2, math.pi }) do
+        local scene = makeScene()
+        scene.ploughDesk = { x = 40, z = 200, yaw = yaw }
+        local layout = TCShowScene.layOut(scene)
+        local stall = nil
+        for _, entry in ipairs(layout.stalls) do
+            if entry.role == TCShowScene.PLOUGH_DESK_ROLE then
+                stall = entry
+            end
+        end
+        assertTrue(stall ~= nil, "the secretary's a stallholder")
+        assertEquals(stall.x, 40)
+        assertEquals(stall.z, 200)
+        assertEquals(stall.yaw, yaw)
+        local fx, fz = math.sin(yaw), math.cos(yaw)
+        local tables = {}
+        for _, prop in ipairs(byKind(layout.props, "standTable")) do
+            if prop.stall == TCShowScene.PLOUGH_DESK_ROLE then
+                table.insert(tables, prop)
+            end
+        end
+        assertEquals(#tables, 1)
+        local tbl = tables[1]
+        assertNear((tbl.x - 40) * fx + (tbl.z - 200) * fz, D.tableOut, 0.001, "in front of the secretary")
+        assertNear(tbl.yaw, yaw, 0.001)
+        local boards = {}
+        for _, prop in ipairs(byKind(layout.props, "board")) do
+            if prop.board == D.board then
+                table.insert(boards, prop)
+            end
+        end
+        assertEquals(#boards, 1)
+        local board = boards[1]
+        assertNear(board.yaw, yaw, 0.001, "facing the way the secretary does")
+        local side = math.abs((board.x - tbl.x) * fz - (board.z - tbl.z) * fx)
+        assertTrue(side >= tbl.length * 0.5 + board.width * 0.5, "beside the table's end, not on it")
+    end
+
+    -- No desk on the scene: no secretary, no table or board of theirs.
+    local layout = TCShowScene.layOut(makeScene())
+    for _, entry in ipairs(layout.stalls) do
+        assertTrue(entry.role ~= TCShowScene.PLOUGH_DESK_ROLE)
+    end
+    for _, prop in ipairs(byKind(layout.props, "board")) do
+        assertTrue(prop.board ~= D.board)
+    end
+    -- A showground with no room for an arena still has the desk by its plots.
+    local small = makeScene(10, 10)
+    small.ploughDesk = { x = 0, z = 0, yaw = 0 }
+    assertEquals(#TCShowScene.layOut(small).stalls, 1)
+end)
+
+test("190: the livestock steward's table just past an end of the trailer lines, facing out, clear of the walks and breeders", function()
+    setup()
+    for _, case in ipairs({ { 60, 30, 0 }, { 60, 30, 1.1 }, { 80, 50, 0.4 }, { 70, 30, 2.5 } }) do
+        for _, breeders in ipairs({ 0, 12 }) do
+            local scene = makeScene(case[1], case[2], nil, nil, case[3])
+            if breeders > 0 then
+                withBreeders(scene, breeders)
+            end
+            local areas = TCShowScene.getAreas(scene)
+            local lines = areas.lines
+            local vTo = lines.vFrom + lines.count * lines.bayWidth
+            local layout = TCShowScene.layOut(scene)
+            local steward = nil
+            for _, stall in ipairs(layout.stalls) do
+                if stall.role == TCShowScene.LIVESTOCK_DESK_ROLE then
+                    steward = stall
+                end
+            end
+            assertTrue(steward ~= nil, "a steward on every showground the site picks")
+            local d, v = dvOf(scene, steward.x, steward.z)
+            assertTrue(v < lines.vFrom or v > vTo, "past an end of the lines")
+            assertTrue(d >= lines.dFrom and d <= lines.dTo, "beside them")
+            -- Facing out along the lines: a step forward is further from them.
+            local _, v2 = dvOf(scene, steward.x + math.sin(steward.yaw), steward.z + math.cos(steward.yaw))
+            assertNear(math.abs(v2) - math.abs(v), 1, 0.001, "facing out")
+            local desk = {}
+            for _, prop in ipairs(layout.props) do
+                if (prop.kind == "standTable" and prop.stall == TCShowScene.LIVESTOCK_DESK_ROLE) or
+                        (prop.kind == "board" and prop.board == TCShowScene.LIVESTOCK_DESK.board) then
+                    table.insert(desk, prop)
+                end
+            end
+            assertEquals(#desk, 2, "a table and a board")
+            local walks = TCAuctionScene.getWalks(scene, TCShowScene.getWalkways(scene))
+            for _, prop in ipairs(desk) do
+                local corners = TCAuctionLayout.getFootprintCorners(prop.x, prop.z, prop.yaw, prop.width, prop.length)
+                for _, point in ipairs(corners) do
+                    local pd, pv = dvOf(scene, point.x, point.z)
+                    assertTrue(math.abs(pv) <= scene.halfV, "on the showground")
+                    for i, walk in ipairs(walks) do
+                        assertTrue(distanceToWalkway(walk, point.x, point.z) >= walk.halfWidth - 0.01,
+                            "clear of walk " .. i)
+                    end
+                    for _, unit in pairs(areas.breeders or {}) do
+                        local pen = rectOf(unit.pen)
+                        assertTrue(not (pd > pen.dFrom and pd < pen.dTo and pv > pen.vFrom and pv < pen.vTo),
+                            "clear of a breeder's pen")
+                    end
+                end
+            end
+        end
+    end
+    -- A showground narrower than the site ever picks, its lines end to end:
+    -- no room, no steward.
+    local narrow = makeScene(60, 21.5)
+    for _, stall in ipairs(TCShowScene.layOut(narrow).stalls) do
+        assertTrue(stall.role ~= TCShowScene.LIVESTOCK_DESK_ROLE)
     end
 end)

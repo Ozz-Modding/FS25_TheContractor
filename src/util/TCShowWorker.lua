@@ -17,6 +17,9 @@
 --     limit.
 --   Afterwards (getMoraleBoost): a placing lifts morale, a win most. A poor
 --     run costs nothing.
+--   189: a late entry on the day (getLateEntryProblem), at the ploughing
+--     match secretary's table: until LATE_ENTRY_HOUR, a worker free to go
+--     now, with a free plot.
 
 TCShowWorker = {}
 
@@ -52,8 +55,37 @@ TCShowWorker.PROBLEM = {
     skill = "tc_showWorker_problemSkill",
     tractor = "tc_showWorker_problemTractor",
     notEntered = "tc_showWorker_problemNotEntered",
+    -- 189: a late entry, at the match secretary's table on the day.
+    lateClosed = "tc_showWorker_problemLateClosed",
+    hasPlot = "tc_showWorker_problemHasPlot",
+    full = "tc_showWorker_problemFull",
+    busy = "tc_showWorker_problemBusy",
 }
 local PROBLEM = TCShowWorker.PROBLEM
+
+-- 189: the problems in a fixed order, so one travels as a number
+-- (TCShowTalkEvent's answer value): getProblemIndex/getProblemByIndex.
+TCShowWorker.PROBLEM_ORDER = { "noShow", "closed", "noCompany", "noWorker", "entered", "sick", "away", "leaving",
+    "skill", "tractor", "notEntered", "lateClosed", "hasPlot", "full", "busy" }
+
+function TCShowWorker.getProblemIndex(problem)
+    for i, name in ipairs(TCShowWorker.PROBLEM_ORDER) do
+        if PROBLEM[name] == problem then
+            return i
+        end
+    end
+    return 0
+end
+
+function TCShowWorker.getProblemByIndex(index)
+    local name = TCShowWorker.PROBLEM_ORDER[index]
+    return name ~= nil and PROBLEM[name] or nil
+end
+
+-- 189: entries on the day, at the match secretary's table, close at this
+-- hour, so a worker entered then still has their time (TCShowWorker.MINUTES
+-- before the match ends).
+TCShowWorker.LATE_ENTRY_HOUR = 12
 
 -- Why an entry's withdrawn on its own (l10n keys, the inbox message's
 -- reason).
@@ -77,19 +109,9 @@ end
 --   worker (nil if they're not on the farm's roster), isSick (now),
 --   isAway (on holiday or training on the show's day), isLeaving
 -- }.
-function TCShowWorker.getEntryProblem(check)
-    if not check.hasShow then
-        return PROBLEM.noShow
-    end
-    if not check.isOpen then
-        return PROBLEM.closed
-    end
-    if not check.hasCompany then
-        return PROBLEM.noCompany
-    end
-    if check.hasEntry then
-        return PROBLEM.entered
-    end
+-- The worker's own part of an entry's problems (getEntryProblem's and
+-- getLateEntryProblem's), or nil.
+local function getWorkerProblem(check)
     local worker = check.worker
     if worker == nil then
         return PROBLEM.noWorker
@@ -103,6 +125,10 @@ function TCShowWorker.getEntryProblem(check)
     if check.isAway then
         return PROBLEM.away
     end
+    -- 189: a late entry goes to the show now.
+    if check.isBusy then
+        return PROBLEM.busy
+    end
     if (worker.skills ~= nil and worker.skills.tillage or 0) < TCShowWorker.MIN_TILLAGE then
         return PROBLEM.skill
     end
@@ -110,6 +136,50 @@ function TCShowWorker.getEntryProblem(check)
         return PROBLEM.tractor
     end
     return nil
+end
+
+function TCShowWorker.getEntryProblem(check)
+    if not check.hasShow then
+        return PROBLEM.noShow
+    end
+    if not check.isOpen then
+        return PROBLEM.closed
+    end
+    if not check.hasCompany then
+        return PROBLEM.noCompany
+    end
+    if check.hasEntry then
+        return PROBLEM.entered
+    end
+    return getWorkerProblem(check)
+end
+
+-- 189: why a worker can't be entered on the day at the match secretary's
+-- table, or nil (pure). check: getEntryProblem's (isAway: away today; and
+-- no isOpen), plus isShowDay, isSetOut (the plots are out), isOver (the
+-- match is), hour (with minutes as a fraction), hasPlot (the farm's on a
+-- plot already), hasFreePlot, isBusy (not free to go now: not idle).
+function TCShowWorker.getLateEntryProblem(check)
+    if not check.hasShow then
+        return PROBLEM.noShow
+    end
+    if not check.isShowDay or not check.isSetOut or check.isOver or
+            (check.hour or 0) >= TCShowWorker.LATE_ENTRY_HOUR then
+        return PROBLEM.lateClosed
+    end
+    if not check.hasCompany then
+        return PROBLEM.noCompany
+    end
+    if check.hasEntry then
+        return PROBLEM.entered
+    end
+    if check.hasPlot then
+        return PROBLEM.hasPlot
+    end
+    if not check.hasFreePlot then
+        return PROBLEM.full
+    end
+    return getWorkerProblem(check)
 end
 
 -- Whether a sick worker's still off on a day (pure): today counts as one

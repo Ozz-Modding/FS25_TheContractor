@@ -239,7 +239,8 @@ end
 -- personId: the farmer, for TALK and ASK. Returns an ANSWER and a value
 -- (the offer's job id, what joining cost, how many candidates came; 0 for
 -- none).
-function TheContractorShowStands:handleRequest(farmId, request, personId)
+-- extra (190): { classKey, animalKey } for an animal's entry.
+function TheContractorShowStands:handleRequest(farmId, request, personId, extra)
     if not g_currentMission:getIsServer() then
         return ANSWER.CLOSED, 0
     end
@@ -260,8 +261,87 @@ function TheContractorShowStands:handleRequest(farmId, request, personId)
             TheContractorOverheads.BILLING.MONTHLY)
     elseif request == REQUEST.CAREERS then
         return self:visitCareers(farmId)
+    elseif request == REQUEST.TAKE_PLOT then
+        return self:takePlot(farmId, personId)
+    elseif request == REQUEST.ENTER_WORKER then
+        return self:enterWorker(farmId, personId)
+    elseif request == REQUEST.ENTER_ANIMAL then
+        extra = extra or {}
+        return self:enterAnimal(farmId, personId, extra.classKey, extra.animalKey)
     end
     return ANSWER.CLOSED, 0
+end
+
+-- Whether a livestock trailer is the farm's and parked in the show's
+-- drop-off zone (190, every machine).
+function TheContractorShowStands:isTrailerInZone(trailer, farmId)
+    local scene = self:getScene()
+    if scene == nil or not TCShowAnimals.isTrailer(trailer) then
+        return false
+    end
+    local standing = TCShowAnimals.getStanding(trailer, scene)
+    return standing.bay ~= nil and standing.farmId == farmId
+end
+
+-- Server (190): a farm enters an animal at the livestock steward's table,
+-- from one of its trailers in the drop-off zone (167's ShowLivestock:enter,
+-- its rules and all).
+function TheContractorShowStands:enterAnimal(farmId, trailerId, classKey, animalKey)
+    local livestock = getTC().ShowLivestock
+    local trailer = trailerId ~= nil and NetworkUtil.getObject(trailerId) or nil
+    if livestock == nil or classKey == nil then
+        return ANSWER.CLOSED, 0
+    end
+    if not self:isTrailerInZone(trailer, farmId) then
+        return ANSWER.NOT_IN_ZONE, 0
+    end
+    local entry, problem = livestock:enter(farmId, classKey, trailerId, animalKey)
+    if entry ~= nil then
+        return ANSWER.ANIMAL_ENTERED, entry.id
+    end
+    if problem == TheContractorShowLivestock.PROBLEMS.noCompany then
+        return ANSWER.NO_COMPANY, 0
+    end
+    return ANSWER.ANIMAL_REFUSED, TheContractorShowLivestock.getProblemIndex(problem)
+end
+
+-- Server (189): a farm takes a plot at the ploughing match secretary's
+-- table, as at its start peg (169's takePlot, its notice and all).
+function TheContractorShowStands:takePlot(farmId, number)
+    local match = getTC().PloughingMatch
+    if match == nil or number == nil then
+        return ANSWER.MATCH_OVER, 0
+    end
+    local problem = match:takePlot(number, farmId)
+    if problem == nil then
+        return ANSWER.PLOT_TAKEN, number
+    end
+    local PROBLEM = TCPloughMatch.PROBLEM
+    if problem == PROBLEM.taken then
+        return ANSWER.PLOT_GONE, 0
+    elseif problem == PROBLEM.hasPlot then
+        return ANSWER.HAS_PLOT, 0
+    elseif problem == PROBLEM.noCompany then
+        return ANSWER.NO_COMPANY, 0
+    end
+    return ANSWER.MATCH_OVER, 0
+end
+
+-- Server (189): a farm enters a worker on the day at the secretary's table
+-- (170's ShowWorker:enterLate).
+function TheContractorShowStands:enterWorker(farmId, workerId)
+    local showWorker = getTC().ShowWorker
+    if showWorker == nil or workerId == nil then
+        return ANSWER.MATCH_OVER, 0
+    end
+    local number, problem = showWorker:enterLate(farmId, workerId)
+    if number ~= nil then
+        return ANSWER.WORKER_ENTERED, number
+    end
+    if problem == TCShowWorker.PROBLEM.noCompany then
+        return ANSWER.NO_COMPANY, 0
+    end
+    return ANSWER.WORKER_REFUSED, TCShowWorker.getProblemIndex(problem)
 end
 
 -- Server: a farm talks to a farmer: the first time this show, their
@@ -573,9 +653,11 @@ function TheContractorShowStands:describe(farmId, context)
         table.insert(lines, string.format("  %d %s%s", id, person ~= nil and person.name or "?",
             #notes > 0 and (" (" .. table.concat(notes, ", ") .. ")") or ""))
     end
+    local stallNames = { association = "The trade association's stall", careers = "The careers stall",
+        [TCShowScene.PLOUGH_DESK_ROLE] = "The ploughing match secretary's table, by the plots",
+        [TCShowScene.LIVESTOCK_DESK_ROLE] = "The livestock steward's table, by the drop-off zone" }
     for _, stall in ipairs(stalls) do
-        table.insert(lines, string.format("  The %s stall, %s.", stall.role == "association" and "trade association's" or
-            "careers", where(stall)))
+        table.insert(lines, string.format("  %s, %s.", stallNames[stall.role] or stall.role, where(stall)))
     end
     local visit = self:getVisit(farmId)
     local member = tc.Association ~= nil and tc.Association:isMember(farmId)

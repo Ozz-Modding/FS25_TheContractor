@@ -129,6 +129,7 @@ local function setup()
     world:load("src/business/PloughingMatch.lua")
     world:load("src/business/ShowWorker.lua")
     world:load("src/events/TCShowEvent.lua")
+    world:load("src/events/TCShowPlacingEvent.lua")
     world:load("src/events/TCPloughMatchEvent.lua")
     world:load("src/events/TCShowEntryEvent.lua")
     world:load("src/events/TCShowWorkerEvent.lua")
@@ -728,4 +729,112 @@ test("a called-off show sends the worker home and drops the entries", function()
     world.tc.Show:cancel(true)
     assertEquals(amy.status, STATUS.IDLE, "not sent straight back")
     assertEquals(#world.showWorker.entries, 0)
+end)
+
+-- 189: the ploughing match secretary --------------------------------------------------------------
+
+test("189: at the secretary's table on the day: a plot of your choice, or a worker free now on the first free one until noon, one plot a company", function()
+    local world = setup()
+    STATUS = TheContractorWorker.STATUS
+    world:load("src/util/TCShowStands.lua")
+    world:load("src/business/ShowStands.lua")
+    world:load("src/util/TCPloughRepWorld.lua")
+    local tc = world.tc
+    tc.ShowStands = TheContractorShowStands.new()
+    local P = TCShowWorker.PROBLEM
+    local R, A = TCShowStands.REQUEST, TCShowStands.ANSWER
+    local showWorker, match, stands = world.showWorker, world.match, tc.ShowStands
+    local amy = world:addWorker({ id = 1, name = "Amy Hall" })
+    world:addWorker({ id = 2, status = STATUS.ASSIGNED })
+    world:addWorker({ id = 3, tillage = TCShowWorker.MIN_TILLAGE - 1 })
+    world:addWorker({ id = 20, farmId = 2 })
+    world:addWorker({ id = 30, farmId = 3 })
+
+    announce(world)
+    assertEquals(showWorker:getLateEntryProblem(1, 1), P.lateClosed, "not before the day")
+    runToDay(world, SHOW_DAY)
+    setHour(world, 9)
+    local free = TCPloughRepWorld.getFreePlots()
+    assertEquals(#free, 2, "a plot for each company")
+
+    -- The farm's own checks first, then the worker's.
+    assertEquals(showWorker:getLateEntryProblem(1, 2), P.busy, "out on a job")
+    assertEquals(showWorker:getLateEntryProblem(1, 3), P.skill)
+    assertEquals(showWorker:getLateEntryProblem(3, 30), P.noCompany)
+    assertEquals(showWorker:getLateEntryProblem(1, 1), nil)
+    assertTrue(TCPloughRepWorld.isWorkerEntryOpen(1))
+    local workers = TCPloughRepWorld.getWorkers(1)
+    assertEquals(#workers, 1, "only those who could go now")
+    assertEquals(workers[1].id, 1)
+
+    -- Farm 2 takes a plot of its choosing, as at its start peg.
+    assertEquals(TCPloughRepWorld.getOpening(2), nil, "plots to offer")
+    local answer, value = stands:handleRequest(2, R.TAKE_PLOT, free[2])
+    assertEquals(answer, A.PLOT_TAKEN)
+    assertEquals(value, free[2])
+    assertEquals(match.plots[free[2]].farmId, 2)
+    assertEquals(match.plots[free[2]].state, TCPloughMatch.STATE.TAKEN)
+    assertEquals(select(1, stands:handleRequest(2, R.TAKE_PLOT, free[1])), A.HAS_PLOT, "one a company")
+    assertEquals(showWorker:getLateEntryProblem(2, 20), P.hasPlot, "nor a worker as well")
+    local opening = TCPloughRepWorld.getOpening(2)
+    assertEquals(opening.line, "ploughHasPlot")
+    assertEquals(opening.args[1], free[2])
+    assertEquals(TCPloughRepWorld.getAnswerLine(R.TAKE_PLOT, A.PLOT_TAKEN, free[2]).args[2],
+        TCPloughMatch.START_HOUR, "the kit unlocks at the match's start")
+    local farmers = nil
+    for _, plot in ipairs(match.plots) do
+        if plot.state == TCPloughMatch.STATE.FARMER then
+            farmers = plot.number
+        end
+    end
+    assertEquals(select(1, stands:handleRequest(1, R.TAKE_PLOT, farmers)), A.PLOT_GONE, "a farmer's isn't free")
+
+    -- A worker who can't go: refused, with the reason.
+    answer, value = stands:handleRequest(1, R.ENTER_WORKER, 2)
+    assertEquals(answer, A.WORKER_REFUSED)
+    assertEquals(TCShowWorker.getProblemByIndex(value), P.busy)
+    local said = TCPloughRepWorld.getAnswerLine(R.ENTER_WORKER, answer, value, "Worker 2")
+    assertEquals(said.line, "ploughRefused")
+
+    -- Amy goes: the first free plot, at the show at once.
+    answer, value = stands:handleRequest(1, R.ENTER_WORKER, 1)
+    assertEquals(answer, A.WORKER_ENTERED)
+    assertEquals(value, free[1])
+    assertEquals(amy.status, STATUS.SHOW)
+    assertEquals(match.plots[free[1]].workerId, 1)
+    assertEquals(match.plots[free[1]].farmId, 1)
+    assertEquals(showWorker:getEntry(1).workerId, 1)
+    said = TCPloughRepWorld.getAnswerLine(R.ENTER_WORKER, answer, value, amy.name)
+    assertEquals(said.line, "ploughWorkerEntered")
+    assertEquals(said.args[1], amy.name)
+    assertEquals(said.args[2], free[1])
+    opening = TCPloughRepWorld.getOpening(1)
+    assertEquals(opening.line, "ploughHasWorker")
+    assertEquals(opening.args[1], amy.name)
+    assertEquals(opening.args[2], free[1])
+    assertTrue(not TheContractorWorkingHours.isAvailable(amy), "not offered for anything")
+
+    -- A company with no plot left to have.
+    world.companies[3] = true
+    assertEquals(showWorker:getLateEntryProblem(3, 30), P.full)
+    assertEquals(TCPloughRepWorld.getOpening(3).line, "ploughFull")
+
+    -- The match on: Amy's run starts like an entered worker's.
+    setHour(world, 11)
+    match:updateMatch(TheContractorPloughingMatch.PAINT_MS)
+    assertTrue(match.runs[free[1]].result ~= nil, "her run's rolled")
+    assertEquals(TCPloughRepWorld.getAnswerLine(R.TAKE_PLOT, A.PLOT_TAKEN, 4).line, "ploughTakenNow")
+
+    -- From noon, no more workers; after the match, nothing to take.
+    match.plots[free[1]].state, match.plots[free[1]].farmId, match.plots[free[1]].workerId =
+        TCPloughMatch.STATE.OPEN, 0, 0
+    setHour(world, 12)
+    assertEquals(showWorker:getLateEntryProblem(3, 30), P.lateClosed)
+    assertTrue(not TCPloughRepWorld.isWorkerEntryOpen(3))
+    setHour(world, 15)
+    assertEquals(TCPloughRepWorld.getOpening(3).line, "ploughOver")
+    assertEquals(select(1, stands:handleRequest(3, R.TAKE_PLOT, free[1])), A.MATCH_OVER)
+    -- Once the gates close, the secretary's gone with the rest.
+    setHour(world, 19)
+    assertEquals(select(1, stands:handleRequest(3, R.TAKE_PLOT, free[1])), A.CLOSED)
 end)

@@ -438,3 +438,93 @@ function TCShowSite.rankCandidates(candidates, rules)
     end)
     return ranked
 end
+
+-- 189: the ploughing match secretary's table -------------------------------------------------
+
+-- Metres: how far the secretary's table stands off the row of plots (past
+-- 168's 4 m scoring margin and the room a tractor takes to turn: each is
+-- tried, the nearer where the farther has no room), how far in from the
+-- ploughing field's edge, how far off the showground, and the spacing of
+-- the spots tried round the row.
+TCShowSite.REP_SPOT = { clear = { 9, 7 }, edge = 3, showground = 2, step = 4 }
+
+-- How far a point is from a rectangle (0 inside it).
+function TCShowSite.rectDistance(rect, x, z)
+    local u, v = TCShowSite.toLocal(rect, x, z)
+    local du = math.max(0, math.abs(u) - rect.halfU)
+    local dv = math.max(0, math.abs(v) - rect.halfV)
+    return math.sqrt(du * du + dv * dv)
+end
+
+-- The point of a rectangle nearest a point outside it.
+local function nearestOnRect(rect, x, z)
+    local u, v = TCShowSite.toLocal(rect, x, z)
+    return TCShowSite.toWorld(rect, math.max(-rect.halfU, math.min(rect.halfU, u)),
+        math.max(-rect.halfV, math.min(rect.halfV, v)))
+end
+
+local function edgeDistance(polygon, x, z)
+    local best = math.huge
+    for i = 1, #polygon do
+        local a, b = polygon[i], polygon[i % #polygon + 1]
+        best = math.min(best, pointSegmentDistance(x, z, a.x, a.z, b.x, b.z))
+    end
+    return best
+end
+
+-- The row of plots as one rectangle (the plots' own angle), or nil.
+function TCShowSite.getPlotRowRect(plots)
+    if plots == nil or #plots == 0 then
+        return nil
+    end
+    local first = plots[1]
+    local base = { cx = first.cx, cz = first.cz, angle = first.angle or 0 }
+    local uMin, uMax, vMin, vMax = math.huge, -math.huge, math.huge, -math.huge
+    for _, plot in ipairs(plots) do
+        local u, v = TCShowSite.toLocal(base, plot.cx, plot.cz)
+        uMin, uMax = math.min(uMin, u - plot.half), math.max(uMax, u + plot.half)
+        vMin, vMax = math.min(vMin, v - plot.half), math.max(vMax, v + plot.half)
+    end
+    return TCShowSite.subRect(base, uMin, uMax, vMin, vMax)
+end
+
+-- Where the ploughing match's secretary stands with their table (pure): on
+-- the ploughing field (polygon: its outline), clear of the row of plots,
+-- off the showground, and as near the showground as that allows, so with
+-- the plots on a field of their own it's that field's side nearest the
+-- showground. The spots tried ring the row at each clearance, REP_SPOT.step
+-- apart; the nearest the showground wins, a tie to the first tried (the
+-- farther clearance). Returns { x, z, yaw (facing the showground) }, or nil
+-- with no room.
+function TCShowSite.pickRepSpot(plan, polygon, rules)
+    rules = rules or TCShowSite.REP_SPOT
+    local row = TCShowSite.getPlotRowRect(plan ~= nil and plan.plots or nil)
+    local show = plan ~= nil and plan.showRect or nil
+    if row == nil or show == nil or polygon == nil or #polygon < 3 then
+        return nil
+    end
+    local best, bestDistance = nil, math.huge
+    for _, clear in ipairs(rules.clear) do
+        local halfU, halfV = row.halfU + clear, row.halfV + clear
+        local corners = { { -halfU, -halfV }, { halfU, -halfV }, { halfU, halfV }, { -halfU, halfV } }
+        for i = 1, 4 do
+            local a, b = corners[i], corners[i % 4 + 1]
+            local length = math.sqrt((b[1] - a[1]) ^ 2 + (b[2] - a[2]) ^ 2)
+            local count = math.max(1, math.ceil(length / rules.step))
+            for k = 0, count - 1 do
+                local t = k / count
+                local x, z = TCShowSite.toWorld(row, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t)
+                local distance = TCShowSite.rectDistance(show, x, z)
+                if distance >= rules.showground and distance < bestDistance - 0.001 and
+                        TCAuctionCrowd.pointInPolygon(x, z, polygon) and edgeDistance(polygon, x, z) >= rules.edge then
+                    best, bestDistance = { x = x, z = z }, distance
+                end
+            end
+        end
+    end
+    if best ~= nil then
+        local nx, nz = nearestOnRect(show, best.x, best.z)
+        best.yaw = math.atan2(nx - best.x, nz - best.z)
+    end
+    return best
+end

@@ -47,6 +47,15 @@
 --     so its near edge is the one the crowd's side, with a peg at each
 --     corner and a start peg just outside its near edge, left of the
 --     middle (where a player takes the plot).
+--   190's livestock steward (layOutLivestockDesk): a table and a
+--     chalkboard just past an end of the trailer lines, facing out along
+--     them, the steward behind the table as a stall's holder: where they
+--     fit clear of the walks, the breeders' pens and the drop-off boards
+--     (getLivestockDesk), else none.
+--   189's ploughing match secretary (layOutPloughDesk): a table and a
+--     chalkboard by the plots, at the scene's ploughDesk (picked by the
+--     server from 164's plan, TCShowSite.pickRepSpot), the secretary
+--     behind the table as a stall's holder.
 --   182's straw (layOutStraw): a bed under the row of pens, over the
 --     bare ground round them (getPenGround), in tiles, and a straw bale in
 --     a corner of each pen (layOutPenBales).
@@ -168,6 +177,26 @@ TCShowScene.SIZES = {
 -- results are in the Show tab. Metres: `out` in front of the ring's near
 -- side, `inV` in from its +v corner, facing the entrance.
 TCShowScene.RESULTS_BOARD = { board = 6, out = 1.5, inV = 2 }
+
+-- 189: the ploughing match secretary's table by the plots (layOutPloughDesk,
+-- at the scene's ploughDesk: TCShowSite.pickRepSpot's), metres along the
+-- way the secretary faces: the table `tableOut` in front of them, and the
+-- chalkboard (the model's board07, its own face) `boardOut` in front and
+-- `boardSide` to one side, beside the table's end, both facing the way
+-- they do (towards the showground).
+TCShowScene.PLOUGH_DESK = { tableOut = 0.8, boardOut = 0.6, boardSide = 2.0, board = 7 }
+-- 189: the secretary's stall role (TCShowStandsWorld's stalls).
+TCShowScene.PLOUGH_DESK_ROLE = "plough"
+-- 190: the livestock steward's table by the drop-off zone
+-- (getLivestockDesk): just past an end of the trailer lines, `inD` in from
+-- the lines' ring side (else their far side), `out` past the end's cones,
+-- facing out along the lines. The table and chalkboard (the model's
+-- board08) as the secretary's (PLOUGH_DESK's), the board towards the
+-- lines' middle. `visitor`: room kept clear in front of the table;
+-- `margin`: kept off the breeders' pens and trailers and the drop-off
+-- boards.
+TCShowScene.LIVESTOCK_DESK = { inD = 2.5, out = 1.2, board = 8, visitor = 1.5, margin = 0.5 }
+TCShowScene.LIVESTOCK_DESK_ROLE = "livestock"
 
 -- 182: the drop-off zone's boards (getDropOffSigns), metres: `out` past
 -- each outermost line (clear of the end bay), or in the fallback `back`
@@ -810,6 +839,147 @@ function TCShowScene.layOutPlots(scene, result)
     end
 end
 
+-- 189: the ploughing match secretary's table (pure), at the scene's
+-- ploughDesk if it has one: the table and the chalkboard added to
+-- result.props, and the secretary to result.stalls (role PLOUGH_DESK_ROLE),
+-- so they're a stallholder as 171's are.
+function TCShowScene.layOutPloughDesk(scene, result)
+    local desk = scene ~= nil and scene.ploughDesk or nil
+    if desk == nil then
+        return
+    end
+    local fx, fz = math.sin(desk.yaw), math.cos(desk.yaw)
+    TCShowScene.addDesk(result, TCShowScene.PLOUGH_DESK_ROLE, desk.x, desk.z, desk.yaw, fz, -fx,
+        TCShowScene.PLOUGH_DESK.board)
+end
+
+-- A stallholder's table and chalkboard (pure; 189's and 190's): the person
+-- at (x, z) facing yaw, the table PLOUGH_DESK.tableOut in front of them,
+-- the chalkboard (the model's board `board`) PLOUGH_DESK.boardOut in front
+-- and boardSide towards (sideX, sideZ) (a unit vector across their
+-- facing), both facing their way. The person goes in result.stalls as role.
+function TCShowScene.addDesk(result, role, x, z, yaw, sideX, sideZ, board)
+    local D = TCShowScene.PLOUGH_DESK
+    local fx, fz = math.sin(yaw), math.cos(yaw)
+    local function add(kind, out, side, extra)
+        local size = TCShowScene.SIZES[kind]
+        local prop = { kind = kind, x = x + fx * out + sideX * side, z = z + fz * out + sideZ * side,
+            yaw = yaw, width = size.width, length = size.length }
+        for key, value in pairs(extra or {}) do
+            prop[key] = value
+        end
+        table.insert(result.props, prop)
+    end
+    add("standTable", D.tableOut, 0, { stall = role })
+    add("board", D.boardOut, D.boardSide, { board = board })
+    table.insert(result.stalls, { role = role, x = x, z = z, yaw = yaw })
+end
+
+-- 190: where the livestock steward stands by the drop-off zone (pure), in
+-- the arena's frame: { d, v, faceV (their facing along v: out from the
+-- lines' end), boardD (the way along d their board stands) }, or nil (no
+-- trailer lines, or no room). Tried at each end of the lines, by their
+-- ring side first, then their far side; the first with the table, board,
+-- the steward and room for a visitor inside the showground and clear of
+-- the crowd's walks, the breeders' pens and trailers, and the drop-off
+-- boards.
+function TCShowScene.getLivestockDesk(scene, areas)
+    areas = areas or TCShowScene.getAreas(scene)
+    local lines = areas ~= nil and areas.lines or nil
+    if lines == nil then
+        return nil
+    end
+    local L = TCShowScene.LIVESTOCK_DESK
+    local D = TCShowScene.PLOUGH_DESK
+    local B = TCShowScene.BREEDERS
+    local frame = frameOf(scene)
+    local reach = frame.halfV - TCShowScene.EDGE
+    local vTo = lines.vFrom + lines.count * lines.bayWidth
+    local walkways = TCShowScene.getWalkways(scene)
+    local margin = L.margin
+    -- Keep-out boxes in (d, v): { dFrom, dTo, vFrom, vTo }.
+    local boxes = {}
+    for _, unit in pairs(areas.breeders or {}) do
+        local pen = unit.pen
+        table.insert(boxes, { pen.dFrom - margin, pen.dTo + margin, pen.vFrom - margin, pen.vTo + margin })
+        if unit.trailer ~= nil then
+            local halfD = (unit.alongD and B.trailerLength or B.trailerWidth) * 0.5 + margin
+            local halfV = (unit.alongD and B.trailerWidth or B.trailerLength) * 0.5 + margin
+            table.insert(boxes, { unit.trailer.d - halfD, unit.trailer.d + halfD, unit.trailer.v - halfV,
+                unit.trailer.v + halfV })
+        end
+    end
+    local sign = TCShowScene.SIZES.showDropOffSign
+    for _, board in ipairs(TCShowScene.getDropOffSigns(scene, areas)) do
+        local halfD = (board.faceV ~= nil and sign.width or sign.length) * 0.5 + margin
+        local halfV = (board.faceV ~= nil and sign.length or sign.width) * 0.5 + margin
+        table.insert(boxes, { board.d - halfD, board.d + halfD, board.v - halfV, board.v + halfV })
+    end
+    local function isClear(d, v)
+        if math.abs(v) > reach + 0.001 or d < 0 or d > frame.depth then
+            return false
+        end
+        for _, box in ipairs(boxes) do
+            if d > box[1] and d < box[2] and v > box[3] and v < box[4] then
+                return false
+            end
+        end
+        local x, z = toWorld(scene, frame.uAt(d), v)
+        for _, walkway in ipairs(walkways) do
+            local dx, dz = walkway.x2 - walkway.x1, walkway.z2 - walkway.z1
+            local lengthSq = math.max(dx * dx + dz * dz, 0.0001)
+            local t = math.max(0, math.min(1, ((x - walkway.x1) * dx + (z - walkway.z1) * dz) / lengthSq))
+            local px, pz = walkway.x1 + dx * t, walkway.z1 + dz * t
+            if (x - px) ^ 2 + (z - pz) ^ 2 < walkway.halfWidth ^ 2 then
+                return false
+            end
+        end
+        return true
+    end
+    local tableHalf = TCShowScene.SIZES.standTable.length * 0.5
+    local boardHalf = TCShowScene.SIZES.board.width * 0.5
+    local ends = { { v = lines.vFrom - L.out, faceV = -1 }, { v = vTo + L.out, faceV = 1 } }
+    local alongs = { { d = lines.dFrom + L.inD, boardD = 1 }, { d = lines.dTo - L.inD, boardD = -1 } }
+    for _, side in ipairs(ends) do
+        for _, along in ipairs(alongs) do
+            local d, v, f = along.d, side.v, side.faceV
+            local tableV = v + f * D.tableOut
+            local boardD, boardV = d + along.boardD * D.boardSide, v + f * D.boardOut
+            local points = {
+                { d, v },
+                { d - tableHalf, tableV }, { d + tableHalf, tableV },
+                { d - tableHalf, tableV + f * 0.5 }, { d + tableHalf, tableV + f * 0.5 },
+                { boardD - boardHalf, boardV }, { boardD + boardHalf, boardV },
+                { d, tableV + f * (0.5 + L.visitor) },
+            }
+            local clear = true
+            for _, point in ipairs(points) do
+                if not isClear(point[1], point[2]) then
+                    clear = false
+                    break
+                end
+            end
+            if clear then
+                return { d = d, v = v, faceV = f, boardD = along.boardD }
+            end
+        end
+    end
+    return nil
+end
+
+-- 190: the livestock steward's table and board (pure), at getLivestockDesk.
+function TCShowScene.layOutLivestockDesk(scene, areas, result)
+    local desk = TCShowScene.getLivestockDesk(scene, areas)
+    if desk == nil then
+        return
+    end
+    local frame = frameOf(scene)
+    local x, z = toWorld(scene, frame.uAt(desk.d), desk.v)
+    local x2, z2 = toWorld(scene, frame.uAt(desk.d + desk.boardD), desk.v)
+    TCShowScene.addDesk(result, TCShowScene.LIVESTOCK_DESK_ROLE, x, z, yawOf(scene, 0, desk.faceV), x2 - x, z2 - z,
+        TCShowScene.LIVESTOCK_DESK.board)
+end
+
 -- 182: where the drop-off zone's boards stand (pure): a list of { d, v,
 -- faceV } (empty with no trailer lines). One past each end of the lines,
 -- halfway along the bays, facing out along the lines (faceV -1 or 1: the
@@ -1316,8 +1486,10 @@ function TCShowScene.layOut(scene)
     if not TCShowScene.isShowDressing(scene) then
         return result
     end
-    -- 169: the plots are on the ploughing ground, whatever the arena's room.
+    -- 169: the plots are on the ploughing ground, whatever the arena's room
+    -- (189: and the match secretary's table by them).
     TCShowScene.layOutPlots(scene, result)
+    TCShowScene.layOutPloughDesk(scene, result)
     local areas = TCShowScene.getAreas(scene)
     if areas == nil then
         return result
@@ -1476,6 +1648,8 @@ function TCShowScene.layOut(scene)
             local yaw = sign.faceV ~= nil and yawOf(scene, 0, sign.faceV) or yawOf(scene, -frame.inSign, 0)
             add("showDropOffSign", sign.d, sign.v, yaw)
         end
+        -- 190: the livestock steward's table by an end of the lines.
+        TCShowScene.layOutLivestockDesk(scene, areas, result)
     end
 
     -- Ringside: people along the ring's long sides, facing in.

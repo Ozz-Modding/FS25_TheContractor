@@ -726,7 +726,8 @@ end
 -- from the scene, in place of the open lanes), plots (169: the ploughing
 -- plots, 164's, kept on the scene for every machine to mark out), pens
 -- (182: the small pens, 0 for none), breeders (188: the breeders' pens,
--- TCShowScene's scene.breeders). Returns the text to print; self.site is
+-- TCShowScene's scene.breeders), ploughDesk (189: { x, z, yaw }, the
+-- ploughing match secretary's table). Returns the text to print; self.site is
 -- set if it went up.
 function TheContractorAuctionSite:startOpen(fieldId, dressing, eventId, options)
     options = options or {}
@@ -762,6 +763,10 @@ function TheContractorAuctionSite:startOpen(fieldId, dressing, eventId, options)
     end
     -- 182: the show's pens, one an animal (nil: TCShowScene's default).
     scene.pens = options.pens
+    -- 189: where the ploughing match's secretary stands with their table.
+    if options.ploughDesk ~= nil then
+        scene.ploughDesk = { x = options.ploughDesk.x, z = options.ploughDesk.z, yaw = options.ploughDesk.yaw }
+    end
     -- 188: the show's breeders' pens ({ length, depth, trailer, typeName }).
     if options.breeders ~= nil then
         scene.breeders = {}
@@ -1441,6 +1446,13 @@ function TheContractorAuctionSite.saveScene(xmlFile, key, scene)
             setXMLFloat(xmlFile, plotKey .. "#" .. name, plot[name] or 0)
         end
     end
+    -- 189: the ploughing match secretary's table.
+    local desk = scene.ploughDesk
+    if desk ~= nil then
+        setXMLFloat(xmlFile, key .. ".ploughDesk#x", desk.x)
+        setXMLFloat(xmlFile, key .. ".ploughDesk#z", desk.z)
+        setXMLFloat(xmlFile, key .. ".ploughDesk#yaw", desk.yaw)
+    end
     -- 188: the show's breeders' pens.
     for i, breeder in ipairs(scene.breeders or {}) do
         local breederKey = string.format("%s.breeder(%d)", key, i - 1)
@@ -1519,6 +1531,12 @@ function TheContractorAuctionSite.loadScene(xmlFile, key)
             trailer = getXMLBool(xmlFile, breederKey .. "#trailer") == true,
             typeName = getXMLString(xmlFile, breederKey .. "#type") })
         i = i + 1
+    end
+    -- 189: the ploughing match secretary's table.
+    local deskX = getXMLFloat(xmlFile, key .. ".ploughDesk#x")
+    local deskZ = getXMLFloat(xmlFile, key .. ".ploughDesk#z")
+    if deskX ~= nil and deskZ ~= nil then
+        scene.ploughDesk = { x = deskX, z = deskZ, yaw = getXMLFloat(xmlFile, key .. ".ploughDesk#yaw") or 0 }
     end
     return scene
 end

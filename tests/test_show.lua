@@ -45,6 +45,7 @@ local function setup()
     world:load("src/business/Show.lua")
     world:load("src/events/TCAuctionEvent.lua")
     world:load("src/events/TCShowEvent.lua")
+    world:load("src/events/TCShowPlacingEvent.lua")
 
     for month = 1, 12 do
         world.texts["ui_month" .. month] = "Month " .. month

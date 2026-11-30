@@ -124,6 +124,13 @@ function TCAuctionSiteEvent.writeScene(streamId, scene)
     -- 182: the show's pens (188: 255 for the scene's default, so 0 is
     -- none).
     streamWriteUInt8(streamId, scene.pens or 255)
+    -- 189: the ploughing match secretary's table.
+    streamWriteBool(streamId, scene.ploughDesk ~= nil)
+    if scene.ploughDesk ~= nil then
+        streamWriteFloat32(streamId, scene.ploughDesk.x)
+        streamWriteFloat32(streamId, scene.ploughDesk.z)
+        streamWriteFloat32(streamId, scene.ploughDesk.yaw)
+    end
     -- 188: the show's breeders' pens.
     local breeders = scene.breeders or {}
     streamWriteUInt8(streamId, #breeders)
@@ -177,6 +184,13 @@ function TCAuctionSiteEvent.readScene(streamId)
     end
     local pens = streamReadUInt8(streamId)
     scene.pens = pens < 255 and pens or nil
+    -- 189: the ploughing match secretary's table.
+    if streamReadBool(streamId) then
+        local x = streamReadFloat32(streamId)
+        local z = streamReadFloat32(streamId)
+        local yaw = streamReadFloat32(streamId)
+        scene.ploughDesk = { x = x, z = z, yaw = yaw }
+    end
     local count = streamReadUInt8(streamId)
     if count > 0 then
         scene.breeders = {}

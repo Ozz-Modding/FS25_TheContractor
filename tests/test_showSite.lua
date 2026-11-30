@@ -515,3 +515,104 @@ test("a dressed site survives a save and is still put back after a load; an undr
     none:loadFromXMLFile(emptyFile)
     assertEquals(none.site, nil)
 end)
+
+-- 189: the ploughing match secretary's table --------------------------------------------------------
+
+-- A row of plots along x at z, 35 m squares 10 m apart.
+local function plotRow(count, x0, z)
+    local plots = {}
+    for i = 1, count do
+        table.insert(plots, { cx = x0 + (i - 1) * 45, cz = z, angle = 0, half = 17.5 })
+    end
+    return plots
+end
+
+local function edgeDistance(polygon, x, z)
+    local best = math.huge
+    for i = 1, #polygon do
+        local a, b = polygon[i], polygon[i % #polygon + 1]
+        local dx, dz = b.x - a.x, b.z - a.z
+        local t = math.max(0, math.min(1, ((x - a.x) * dx + (z - a.z) * dz) / (dx * dx + dz * dz)))
+        best = math.min(best, math.sqrt((x - a.x - dx * t) ^ 2 + (z - a.z - dz * t) ^ 2))
+    end
+    return best
+end
+
+local function assertClearOfPlots(spot, plots, clear)
+    for i, plot in ipairs(plots) do
+        local square = { cx = plot.cx, cz = plot.cz, angle = plot.angle, halfU = plot.half, halfV = plot.half }
+        assertTrue(TCShowSite.rectDistance(square, spot.x, spot.z) >= clear - 0.01, "clear of plot " .. i)
+    end
+end
+
+test("189: the secretary's table on the plots' field, on its side nearest the showground, facing it", function()
+    setup()
+    local R = TCShowSite.REP_SPOT
+    local showRect = { cx = 0, cz = 0, angle = 0, halfU = 60, halfV = 30 }
+    -- The plots on a field of their own north of the showground.
+    local polygon = rectPolygon(-100, 50, 150, 160)
+    local plots = plotRow(4, -45, 110)
+    local spot = TCShowSite.pickRepSpot({ showRect = showRect, plots = plots }, polygon)
+    assertTrue(spot ~= nil)
+    assertNear(spot.z, 110 - 17.5 - R.clear[1], 0.001, "the plots' side towards the showground, as far off as it can")
+    assertTrue(spot.x >= -62.5 and spot.x <= 107.5, "along the row, not past its ends")
+    assertClearOfPlots(spot, plots, R.clear[1])
+    assertTrue(TCAuctionCrowd.pointInPolygon(spot.x, spot.z, polygon), "on the plots' field")
+    -- Facing the showground (-z here).
+    assertNear(math.sin(spot.yaw), 0, 0.001)
+    assertNear(math.cos(spot.yaw), -1, 0.001)
+
+    -- The same the other way round: the showground north, the plots south.
+    local flipped = TCShowSite.pickRepSpot({ showRect = { cx = 0, cz = 200, angle = 0, halfU = 60, halfV = 30 },
+        plots = plots }, polygon)
+    assertNear(flipped.z, 110 + 17.5 + R.clear[1], 0.001)
+    assertNear(math.cos(flipped.yaw), 1, 0.001)
+end)
+
+test("189: the secretary's table with no room on that side: nearer the plots, then round the row's end; none with no room at all", function()
+    setup()
+    local R = TCShowSite.REP_SPOT
+    local showRect = { cx = 0, cz = 0, angle = 0, halfU = 60, halfV = 30 }
+    local plots = plotRow(4, -45, 110)
+    -- Room for the nearer clearance only.
+    local polygon = rectPolygon(-100, 92.5 - R.clear[2] - R.edge - 1, 150, 160)
+    local spot = TCShowSite.pickRepSpot({ showRect = showRect, plots = plots }, polygon)
+    assertNear(spot.z, 92.5 - R.clear[2], 0.001)
+    assertClearOfPlots(spot, plots, R.clear[2])
+
+    -- The field's edge right by the plots on that side: round the end of
+    -- the row, still clear of every plot and the field's edge.
+    polygon = rectPolygon(-100, 90, 150, 160)
+    spot = TCShowSite.pickRepSpot({ showRect = showRect, plots = plots }, polygon)
+    assertTrue(spot ~= nil)
+    assertTrue(spot.x < -62.5 or spot.x > 107.5, "past an end of the row")
+    assertClearOfPlots(spot, plots, R.clear[2])
+    assertTrue(TCAuctionCrowd.pointInPolygon(spot.x, spot.z, polygon))
+    assertTrue(edgeDistance(polygon, spot.x, spot.z) >= R.edge - 0.001, "in from the field's edge")
+    assertTrue(spot.x < 0, "the end nearer the showground")
+
+    -- No room anywhere round the row.
+    assertEquals(TCShowSite.pickRepSpot({ showRect = showRect, plots = plots }, rectPolygon(-66, 89, 111, 131)), nil)
+    assertEquals(TCShowSite.pickRepSpot({ showRect = showRect, plots = {} }, polygon), nil)
+end)
+
+test("189: on one field the secretary's table is between the plots and the showground, off the showground", function()
+    setup()
+    local R = TCShowSite.REP_SPOT
+    local rect = { cx = 0, cz = 0, angle = 0, halfU = 180, halfV = 80 }
+    local split = TCShowSite.splitSingle(rect, { x = 250, z = 0 })
+    local plots = TCShowSite.pickPlots(TCShowSite.layPlots(split.ploughRect))
+    assertTrue(#plots > 0)
+    local polygon = rectPolygon(-186, -86, 186, 86)
+    local plan = { showRect = split.showRect, plots = plots }
+    local spot = TCShowSite.pickRepSpot(plan, polygon)
+    assertTrue(spot ~= nil)
+    assertClearOfPlots(spot, plots, R.clear[#R.clear])
+    assertTrue(TCShowSite.rectDistance(split.showRect, spot.x, spot.z) >= R.showground - 0.001, "off the showground")
+    local row = TCShowSite.getPlotRowRect(plots)
+    assertTrue(TCShowSite.rectDistance(split.showRect, spot.x, spot.z) <
+        TCShowSite.rectDistance(split.showRect, row.cx, row.cz), "on the showground's side of the plots")
+    -- Facing the showground: a step forward brings it nearer.
+    local step = TCShowSite.rectDistance(split.showRect, spot.x + math.sin(spot.yaw), spot.z + math.cos(spot.yaw))
+    assertNear(step, TCShowSite.rectDistance(split.showRect, spot.x, spot.z) - 1, 0.01)
+end)

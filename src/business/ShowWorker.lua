@@ -6,7 +6,11 @@
 --   worker a farm (TCShowWorker.getEntryProblem: free on the day, enough
 --   tillage, the kit's tractor size). Withdrawn by the player while entries
 --   are open. Sent as TCShowEntryEvent; every machine gets the entries
---   (TCShowWorkerEvent).
+--   (TCShowWorkerEvent). 189: or on the day, at the ploughing match
+--   secretary's table (enterLate, through ShowStands' TCShowTalkEvent),
+--   until TCShowWorker.LATE_ENTRY_HOUR: a worker free to go now gets the
+--   first free plot and is at the show at once. Not withdrawn by the
+--   player (entries are closed).
 -- Booked for the day: on the show's day the worker's at the show
 --   (TheContractorWorker.STATUS.SHOW), so they're not offered for anything,
 --   as on a holiday (040). One out on a job goes as soon as they're back
@@ -164,6 +168,37 @@ function TheContractorShowWorker:getEntryProblem(farmId, workerId)
     })
 end
 
+-- 189: why a farm can't enter a worker on the day at the match secretary's
+-- table, or nil (every machine: the conversation lists only those who can,
+-- the server checks again). The worker must be free to go now: idle (not
+-- on a job, sick, away or at the show for 172's day off), as 170's entered
+-- worker goes at midnight whatever their hours.
+function TheContractorShowWorker:getLateEntryProblem(farmId, workerId)
+    local tc = getTC()
+    local event = getShowEvent()
+    local match = tc.PloughingMatch
+    local worker = tc.Staff ~= nil and tc.Staff:getWorker(farmId, workerId) or nil
+    local today = getToday()
+    return TCShowWorker.getLateEntryProblem({
+        hasShow = event ~= nil,
+        isShowDay = event ~= nil and event.day == today,
+        isSetOut = match ~= nil and match.showId == (event ~= nil and event.id or nil) and match.setOut,
+        isOver = match ~= nil and match.over,
+        hour = (g_currentMission.environment.dayTime or 0) / 3600000,
+        hasCompany = tc.Company ~= nil and tc.Company:hasCompany(farmId),
+        hasEntry = self.showId ~= nil and event ~= nil and self.showId == event.id and self:getEntry(farmId) ~= nil,
+        hasPlot = match ~= nil and match:getFarmPlot(farmId) ~= nil,
+        hasFreePlot = match ~= nil and match:getFreePlot() ~= nil,
+        worker = worker,
+        isLeaving = worker ~= nil and worker:isLeaving(),
+        isSick = worker ~= nil and (worker.status == TheContractorWorker.STATUS.SICK or
+            (worker.pendingSickDays or 0) > 0),
+        isAway = worker ~= nil and isAwayOn(worker, today),
+        isBusy = worker ~= nil and not worker:isIdle(),
+        kitTier = TheContractorShowWorker.getKitTier(),
+    })
+end
+
 -- Whether an entered worker's due at the show now: the day, before the
 -- results (Staff:setWorkerStatus sends one back from a job there).
 function TheContractorShowWorker:isDueToday(worker)
@@ -210,6 +245,36 @@ function TheContractorShowWorker:enter(farmId, workerId)
         worker.name, event.id)
     self:sync()
     return entry
+end
+
+-- Server (189, the match secretary's table through ShowStands): a farm
+-- enters a worker on the day. They get the first free plot and go to the
+-- show at once. Returns the plot's number, or nil and the problem.
+function TheContractorShowWorker:enterLate(farmId, workerId)
+    local problem = self:getLateEntryProblem(farmId, workerId)
+    if problem ~= nil then
+        TCLog.info("TheContractor: farm %d's worker %s not entered in the ploughing on the day: %s", farmId,
+            tostring(workerId), problem)
+        return nil, problem
+    end
+    local tc = getTC()
+    local event = getShowEvent()
+    if self.showId ~= event.id then
+        self:reset(event.id)
+    end
+    local worker = tc.Staff:getWorker(farmId, workerId)
+    local entry = { farmId = farmId, workerId = workerId, name = worker.name }
+    local plot = tc.PloughingMatch:reserveWorkerPlot(entry)
+    if plot == nil then
+        return nil, TCShowWorker.PROBLEM.full
+    end
+    table.insert(self.entries, entry)
+    tc.Staff:setWorkerStatus(farmId, worker.id, TheContractorWorker.STATUS.SHOW)
+    TCLog.info("TheContractor: farm %d entered worker %d (%s) in show %d's ploughing match on the day: plot %d",
+        farmId, workerId, worker.name, event.id, plot.number)
+    tc.PloughingMatch:sync()
+    self:sync()
+    return plot.number
 end
 
 -- Server (TCShowEntryEvent): a farm withdraws its worker while entries are

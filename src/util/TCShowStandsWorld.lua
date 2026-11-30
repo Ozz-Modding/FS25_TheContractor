@@ -7,7 +7,11 @@
 -- client) and the answer is said back in the same conversation.
 --
 --   Stallholders: one behind each stall's table (TCShowScene's stalls), in
---     a look from the base maps' people picked from the show.
+--     a look from the base maps' people picked from the show. 189: the
+--     ploughing match secretary by the plots is one (role
+--     TCShowScene.PLOUGH_DESK_ROLE); talking to them is TCPloughRepWorld's.
+--     190: so is the livestock steward by the drop-off zone (role
+--     TCShowScene.LIVESTOCK_DESK_ROLE), TCShowStewardWorld's.
 --   Farmers: those at the show (ShowStands:getFarmersAtShow), each in their
 --     own look on their spot for this part of the day (TCShowStands.
 --     getPlaces). One waiting by a machine of theirs (TCYardFarmers) is
@@ -271,12 +275,13 @@ end
 -- Asking the server ------------------------------------------------------------------------------------
 
 -- Sends a request for the local player's farm; onAnswer(answer, value) when
--- the answer comes (straight away on the server).
-function TCShowStandsWorld.request(request, personId, onAnswer)
+-- the answer comes (straight away on the server). extra (190): {
+-- classKey, animalKey } for an animal's entry.
+function TCShowStandsWorld.request(request, personId, onAnswer, extra)
     local tc = getTC()
     local farmId = g_currentMission:getFarmId()
     if g_currentMission:getIsServer() then
-        local answer, value = tc.ShowStands:handleRequest(farmId, request, personId)
+        local answer, value = tc.ShowStands:handleRequest(farmId, request, personId, extra)
         if onAnswer ~= nil then
             onAnswer(answer, value)
         end
@@ -285,7 +290,8 @@ function TCShowStandsWorld.request(request, personId, onAnswer)
     local token = TCShowStandsWorld.nextToken
     TCShowStandsWorld.nextToken = token + 1
     TCShowStandsWorld.pending[token] = onAnswer
-    g_client:getServerConnection():sendEvent(TCShowTalkEvent.newRequest(farmId, request, personId, token))
+    g_client:getServerConnection():sendEvent(TCShowTalkEvent.newRequest(farmId, request, personId, token,
+        extra ~= nil and extra.classKey or nil, extra ~= nil and extra.animalKey or nil))
 end
 
 -- A client (TCShowTalkEvent): the server's answer to a request.
@@ -436,6 +442,12 @@ function TCShowStandsWorld.talkTo(figure)
         TCShowStandsWorld.talkToFarmer(target.personId)
     elseif target.role == "breeder" then
         TCBreedersPenWorld.visit(target.breeder)
+    elseif target.role == TCShowScene.PLOUGH_DESK_ROLE then
+        -- 189: the ploughing match secretary, by the plots.
+        TCPloughRepWorld.visit()
+    elseif target.role == TCShowScene.LIVESTOCK_DESK_ROLE then
+        -- 190: the livestock steward, by the drop-off zone.
+        TCShowStewardWorld.visit()
     elseif target.role == "association" then
         TCShowStandsWorld.visitAssociation()
     else

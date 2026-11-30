@@ -611,14 +611,19 @@
 		<text name="tc_show_announced_title" text="County show announced"/>
 		<text name="tc_show_announced_body" text="%s is hosting this year's county show on Field %s on %s: livestock classes on the showground and a ploughing match next door, with stands and food. Gates open at 08:00, judging starts at 10:00, the ploughing runs from 11:00 to 15:00 and the results are at 16:00. Anyone may come. The Show tab has the timetable and the entries. Look out for the signs round the area."/>
 		<text name="tc_show_entriesClosing_title" text="County show entries"/>
-		<text name="tc_show_entriesClosing_body" text="Entries for %s's county show on Field %s, on %s, close at 09:30 on the day. Enter on the Show tab."/>
+		<text name="tc_show_entriesClosing_body" text="Entries for %s's county show on Field %s, on %s, close on the day as each class is called into the ring (a class not yet running can be added until 09:30). Enter on the Show tab, or on the day with the livestock steward by the drop-off zone."/>
 		<text name="tc_show_reminder_title" text="County show coming up"/>
-		<text name="tc_show_reminder_body" text="A reminder: %s's county show on Field %s is on %s. Entries close at 09:30 on the day. Gates open at 08:00, judging in the ring from 10:00, the ploughing match from 11:00 to 15:00, results at 16:00."/>
+		<text name="tc_show_reminder_body" text="A reminder: %s's county show on Field %s is on %s. Entries close as each class is called into the ring. Gates open at 08:00, judging in the ring from 10:00, the ploughing match from 11:00 to 15:00, results at 16:00."/>
 		<text name="tc_show_today_title" text="County show today"/>
 		<text name="tc_show_today_body" text="%s's county show on Field %s is today, %s. Gates open at 08:00, judging in the ring from 10:00, the ploughing match from 11:00 to 15:00, results at 16:00."/>
 		<text name="tc_show_results_title" text="County show results"/>
 		<text name="tc_show_results_body" text="The results are in from %s's county show on Field %s, %s. Your company placed %s time(s) and won %s in prize money. The full results are on the Show tab."/>
 		<text name="tc_show_rosetteNotice" text="County show rosette: %s, %s."/>
+		<text name="tc_show_placingNotify1" text="You won at the county show! 1st in %s."/>
+		<text name="tc_show_placingNotify2" text="County show: you came %s in %s."/>
+		<text name="tc_show_placingNotify3" text="County show: you came %s in %s."/>
+		<text name="tc_show_placingNotify4" text="County show: highly commended in %s."/>
+		<text name="tc_show_placingNotifyPrize" text="Prize money: %s."/>
 		<text name="tc_show_cancelled_title" text="County show cancelled"/>
 		<text name="tc_show_cancelled_body" text="%s's county show on Field %s, due on %s, has been called off."/>
 		<text name="tc_show_tabSummary" text="%s's county show, Field %s, %s."/>
@@ -651,7 +656,7 @@
 		<text name="tc_show_placingName2" text="2nd"/>
 		<text name="tc_show_placingName3" text="3rd"/>
 		<text name="tc_show_placingName4" text="Highly commended"/>
-		<text name="tc_show_tabEntriesClose" text="Entries close at %s on the day."/>
+		<text name="tc_show_tabEntriesClose" text="Entries close as each class is called into the ring (a new class until %s on the day)."/>
 		<text name="tc_show_sectionTimetable" text="The day"/>
 		<text name="tc_show_sectionEntries" text="Your entries"/>
 		<text name="tc_showLivestock_title" text="Livestock"/>
@@ -676,7 +681,7 @@
 		<text name="tc_showEntry_none" text="No entries."/>
 		<text name="tc_showEntry_noneOpen" text="No entries yet."/>
 		<text name="tc_showEntry_tipTitle" text="Entering"/>
-		<text name="tc_showEntry_tip" text="Enter animals to show your stock, or a husbandry for Best Kept Herd: Enter in the bottom bar, from a barn or from a livestock trailer with them loaded. Entries close at %s on the show day. On the show day, bring your entered animals in a livestock trailer to the drop-off zone (the coned gravel area past the ring) and stop there before their class."/>
+		<text name="tc_showEntry_tip" text="Enter animals to show your stock, or a husbandry for Best Kept Herd: Enter in the bottom bar, from a barn or from a livestock trailer with them loaded. Any class until %s on the show day, then a class on the ring's timetable until it's called into the ring; on the day the livestock steward by the drop-off zone takes entries too, from a trailer parked there. On the show day, bring your entered animals in a livestock trailer to the drop-off zone (the coned gravel area past the ring) and stop there before their class."/>
 		<text name="tc_showEntry_needCompany" text="Entering the show needs a company."/>
 		<text name="tc_showEntry_noneClosed" text="Entries have closed."/>
 		<text name="tc_showEntry_statusEntered" text="Entered"/>
@@ -695,6 +700,8 @@
 		<text name="tc_showEntry_sick" text="That animal is sick: the show vet won't pass it."/>
 		<text name="tc_showEntry_alreadyEntered" text="That animal is already entered."/>
 		<text name="tc_showEntry_notYours" text="That entry isn't yours."/>
+		<text name="tc_showEntry_notRunning" text="That class isn't on the ring's timetable: a new class could only be added until 09:30."/>
+		<text name="tc_showEntry_inRing" text="That class has been called into the ring: its entries have closed."/>
 		<text name="tc_showCard_button" text="Judge's card"/>
 		<text name="tc_showCard_header" text="%s: %s"/>
 		<text name="tc_showCard_noShow" text="It wasn't in a trailer stopped in the show's drop-off zone at judging."/>
@@ -706,13 +713,14 @@
 		<text name="tc_ploughMatch_title" text="Ploughing match"/>
 		<text name="tc_ploughMatch_section" text="Ploughing match"/>
 		<text name="tc_ploughMatch_sponsor" text="Sponsored by %s: every plot's ploughed with the same %s and %s."/>
+		<text name="tc_ploughMatch_sponsorShort" text="Sponsored by %s"/>
 		<text name="tc_ploughMatch_kit" text="Every plot's ploughed with the same %s and %s."/>
 		<text name="tc_ploughMatch_mapName" text="Ploughing plot %d"/>
 		<text name="tc_ploughMatch_take" text="Take plot %d"/>
 		<text name="tc_ploughMatch_finish" text="Finish my run on plot %d"/>
 		<text name="tc_ploughMatch_finishConfirm" text="Finish your run on plot %d? It's scored as it stands and the kit's locked."/>
 		<text name="tc_ploughMatch_lockNotStarted" text="The ploughing match starts at 11:00: the kit's locked until then."/>
-		<text name="tc_ploughMatch_lockFree" text="Take this plot at its start peg to plough with its kit."/>
+		<text name="tc_ploughMatch_lockFree" text="Take this plot at its start peg, or from the match secretary by the plots, to plough with its kit."/>
 		<text name="tc_ploughMatch_lockNotYours" text="This kit is for another ploughman's plot."/>
 		<text name="tc_ploughMatch_lockFinished" text="This plot's run is over."/>
 		<text name="tc_ploughMatch_problemNoMatch" text="The ploughing plots aren't out."/>
@@ -726,7 +734,7 @@
 		<text name="tc_ploughMatch_takenNotice" text="Ploughing match: plot %d is yours. Its kit unlocks at %d:00."/>
 		<text name="tc_ploughMatch_takenNoticeNow" text="Ploughing match: plot %d is yours, and the match is on: its kit's ready."/>
 		<text name="tc_ploughMatch_startedNoticePlot" text="The ploughing match has started: plot %d's kit is yours until %d:00. Coverage and straight furrows count, speed doesn't."/>
-		<text name="tc_ploughMatch_startedNotice" text="The ploughing match has started at the county show, until %d:00. Take a free plot at its start peg if there's one left."/>
+		<text name="tc_ploughMatch_startedNotice" text="The ploughing match has started at the county show, until %d:00. Take a free plot at its start peg, or from the match secretary by the plots, if there's one left."/>
 		<text name="tc_ploughMatch_cardTitle" text="Ploughing match scorecard"/>
 		<text name="tc_ploughMatch_cardBody" text="The ploughing match at %s's county show on Field %s: your run on plot %s came %s with %s out of 100, in %s game minutes. Coverage %s, straightness %s, opening split %s, furrow angle %s, neat ends %s, outside the plot %s, tidiness %s. Scorecards for every plot are on the Show tab."/>
 		<text name="tc_ploughMatch_unplaced" text="outside the placings"/>
@@ -742,8 +750,9 @@
 		<text name="tc_ploughMatch_part_ends" text="Neat ends"/>
 		<text name="tc_ploughMatch_part_outside" text="Outside the plot"/>
 		<text name="tc_ploughMatch_part_tidiness" text="Tidiness"/>
-		<text name="tc_ploughMatch_noteTakePlot" text="No entry needed: take a free plot on the day."/>
-		<text name="tc_ploughMatch_tipTakePlot" text="No entry needed: on the day, take a free plot at its start peg. Its lent kit is yours from 11:00 to 15:00."/>
+		<text name="tc_ploughMatch_noteTakePlot" text="Enter yourself"/>
+		<text name="tc_ploughMatch_tipTakePlot" text="No entry needed in advance: on the day, take a free plot at its start peg, or ask the match secretary at the table by the plots. One plot a company; its lent kit is yours to plough with from 11:00 to 15:00."/>
+		<text name="tc_ploughMatch_tipTitleSelf" text="Entering yourself"/>
 		<text name="tc_ploughMatch_noteNeedCompany" text="Only a company can plough in the match, but anyone can watch."/>
 		<text name="tc_ploughMatch_best" text="Your best: %.1f, %d win(s) in %d match(es)."/>
 		<text name="tc_ploughMatch_stateOpen" text="Free"/>
@@ -767,9 +776,9 @@
 		<text name="tc_showWorker_entryLine" text="Ploughing for you: %s"/>
 		<text name="tc_showWorker_statusEntered" text="Entered"/>
 		<text name="tc_showWorker_statusAtShow" text="At the show"/>
-		<text name="tc_showWorker_noteEnter" text="Or enter a worker, by %s."/>
+		<text name="tc_showWorker_noteEnter" text="Enter a worker, by %s."/>
 		<text name="tc_showWorker_tipTitle" text="Entering a worker"/>
-		<text name="tc_showWorker_tip" text="One of your workers can plough your company's plot for you. Enter them by %s with Enter in the bottom bar: they're at the show all day, so they can't be given other work."/>
+		<text name="tc_showWorker_tip" text="One of your workers can plough your company's plot for you. Enter them by %s with Enter in the bottom bar, or on the day until noon at the match secretary's table by the plots (a worker who's free to come then): they're at the show all day, so they can't be given other work."/>
 		<text name="tc_showWorker_withdrawConfirm" text="Withdraw %s from the ploughing match?"/>
 		<text name="tc_showWorker_plotWho" text="%s for %s"/>
 		<text name="tc_showWorker_problemNoShow" text="There's no show to enter."/>
@@ -783,6 +792,10 @@
 		<text name="tc_showWorker_problemSkill" text="That worker isn't skilled enough at tillage to plough in a match."/>
 		<text name="tc_showWorker_problemTractor" text="That worker has no experience of tractors the size of the match's lent one."/>
 		<text name="tc_showWorker_problemNotEntered" text="You haven't entered a worker."/>
+		<text name="tc_showWorker_problemLateClosed" text="Entries on the day have closed: a worker has to start by noon to have their time."/>
+		<text name="tc_showWorker_problemHasPlot" text="Your company has a plot already: one plot a company."/>
+		<text name="tc_showWorker_problemFull" text="Every plot's taken."/>
+		<text name="tc_showWorker_problemBusy" text="That worker isn't free to come over now."/>
 		<text name="tc_showWorker_reasonSick" text="they're off sick"/>
 		<text name="tc_showWorker_reasonAway" text="they're away that day"/>
 		<text name="tc_showWorker_reasonGone" text="they've left the company"/>
@@ -806,6 +819,8 @@
 		<text name="tc_showStands_name_association" text="Trade association"/>
 		<text name="tc_showStands_name_careers" text="Careers adviser"/>
 		<text name="tc_showStands_name_breeder" text="Breeder"/>
+		<text name="tc_showStands_name_plough" text="Ploughing match secretary"/>
+		<text name="tc_showStands_name_livestock" text="Livestock steward"/>
 		<text name="tc_showStands_candidateChip" text="From the show"/>
 		<text name="tc_showStands_section" text="On the showground"/>
 		<text name="tc_showStands_rowAssociation" text="Trade association stand"/>
@@ -829,6 +844,17 @@
 		<text name="tc_showTalk_optionNotToday" text="Not today, thanks."/>
 		<text name="tc_showTalk_optionYes" text="Yes, please."/>
 		<text name="tc_showTalk_optionNotNow" text="Not just now."/>
+		<text name="tc_showTalk_prompt_plough" text="Talk to the ploughing match secretary"/>
+		<text name="tc_ploughRep_optionPlough" text="I'll plough a plot myself."/>
+		<text name="tc_ploughRep_optionEnterWorker" text="I'd like to enter one of my workers."/>
+		<text name="tc_ploughRep_optionJustLooking" text="Just looking, thanks."/>
+		<text name="tc_ploughRep_optionPlot" text="Plot %d"/>
+		<text name="tc_ploughRep_optionWorker" text="%s (tillage %d, tractor experience %s)"/>
+		<text name="tc_ploughRep_optionNeverMind" text="Never mind."/>
+		<text name="tc_showTalk_prompt_livestock" text="Talk to the livestock steward"/>
+		<text name="tc_showSteward_optionAnimal" text="%s: %s, %d months"/>
+		<text name="tc_showSteward_optionClass" text="%s (%d in your trailer)"/>
+		<text name="tc_showSteward_optionNothing" text="Nothing just now, thanks."/>
 		<text name="tc_showTalk_greet_1" text="Grand day for it. Have you had a look at the stock in the ring yet?"/>
 		<text name="tc_showTalk_greet_2" text="Good to see you here. Half the county's turned out, by the look of it."/>
 		<text name="tc_showTalk_greet_3" text="Morning. The ploughing's worth a watch later, if you've the time."/>
@@ -864,6 +890,47 @@
 		<text name="tc_showTalk_careersLater_1" text="No problem. We're here all day if you change your mind."/>
 		<text name="tc_showTalk_careersNoCompany_1" text="We're placing people with contractors. Come back when you've a business of your own."/>
 		<text name="tc_showTalk_closed_1" text="Sorry, I'm packing up now."/>
+		<text name="tc_showTalk_ploughGreet_1" text="Morning! Here for the ploughing? Every plot gets the same lent tractor and plough, and it's straight furrows that win, not speed."/>
+		<text name="tc_showTalk_ploughGreet_2" text="Hello there. Fancy a go in the ploughing match? I've still got plots free."/>
+		<text name="tc_showTalk_ploughGreet_3" text="Come to put your name down? It's one plot a company, first come, first served."/>
+		<text name="tc_showTalk_ploughNoCompany_1" text="Sorry, the match is for contracting companies only. You're welcome to watch, mind."/>
+		<text name="tc_showTalk_ploughOver_1" text="That's the ploughing done for today. The results are given out at 16:00."/>
+		<text name="tc_showTalk_ploughFull_1" text="I'm afraid every plot's taken this year. Find a spot along the headland and watch: it's a good one."/>
+		<text name="tc_showTalk_ploughHasPlot_1" text="You're down for plot %d. Its kit's locked until 11:00, then it's yours. Say you've finished at its start peg."/>
+		<text name="tc_showTalk_ploughHasPlotAlready_1" text="Ah, your company's already got a plot. One a company, I'm afraid."/>
+		<text name="tc_showTalk_ploughHasPlotNow_1" text="You're on plot %d and the match is on, so off you go! Say you've finished at its start peg."/>
+		<text name="tc_showTalk_ploughDone_1" text="Your run on plot %d is in. The results are at 16:00: best of luck."/>
+		<text name="tc_showTalk_ploughHasWorker_1" text="%s is down to plough plot %d for you. I'm sure they'll do you proud."/>
+		<text name="tc_showTalk_ploughPickPlot_1" text="Which plot would you like?"/>
+		<text name="tc_showTalk_ploughPickWorker_1" text="Who's ploughing for you? They'll need to come over now."/>
+		<text name="tc_showTalk_ploughNoWorkers_1" text="None of your staff can go in today. I need someone free right now, with a tillage skill of %d or more and experience of tractors the size of the lent one."/>
+		<text name="tc_showTalk_ploughChecking_1" text="Let me check the sheet..."/>
+		<text name="tc_showTalk_ploughChecking_2" text="Hang on, let me find a pen..."/>
+		<text name="tc_showTalk_ploughTaken_1" text="Plot %d it is. The kit's locked until %d:00, then it's all yours."/>
+		<text name="tc_showTalk_ploughTaken_2" text="Right, you're down for plot %d. The kit unlocks at %d:00, and say you've finished at its start peg."/>
+		<text name="tc_showTalk_ploughTakenNow_1" text="Plot %d it is, and the match is on, so the kit's ready for you. Good luck!"/>
+		<text name="tc_showTalk_ploughWorkerEntered_1" text="Lovely, %s is down for plot %d. They'll head over now."/>
+		<text name="tc_showTalk_ploughWorkerEntered_2" text="That's %s on plot %d, then. I'll keep an eye out for them."/>
+		<text name="tc_showTalk_ploughGone_1" text="Oh, someone's just taken that one. Have another look at what's free."/>
+		<text name="tc_showTalk_ploughLater_1" text="No bother. Come back if you change your mind."/>
+		<text name="tc_showTalk_ploughLater_2" text="Right you are. I'm here until the match ends."/>
+		<text name="tc_showTalk_ploughRefused_1" text="Sorry, I can't put them down. %s"/>
+		<text name="tc_showTalk_stewardGreet_1" text="Morning! Entering some stock? Here's what I can put down from your trailer."/>
+		<text name="tc_showTalk_stewardGreet_2" text="Hello there. Which of these are you showing today?"/>
+		<text name="tc_showTalk_stewardGreet_3" text="Right, let's have a look at what you've brought."/>
+		<text name="tc_showTalk_stewardNoCompany_1" text="Sorry, entries are for contracting companies only. Enjoy the show, mind."/>
+		<text name="tc_showTalk_stewardClosed_1" text="I'm afraid entries have closed: every class has been called into the ring."/>
+		<text name="tc_showTalk_stewardNoTrailer_1" text="Park your livestock trailer in the drop-off zone first, then I'll see what you've got."/>
+		<text name="tc_showTalk_stewardNoTrailer_2" text="I can only take entries from a trailer in the drop-off zone. Bring it round and stop in a bay."/>
+		<text name="tc_showTalk_stewardNothing_1" text="There's nothing in your trailer I can enter: it's all entered already, or its classes have been called."/>
+		<text name="tc_showTalk_stewardChecking_1" text="Let me write that in the book..."/>
+		<text name="tc_showTalk_stewardChecking_2" text="Hang on, I'll check the class list..."/>
+		<text name="tc_showTalk_stewardEntered_1" text="That's down for %s. It's called into the ring at %s."/>
+		<text name="tc_showTalk_stewardEntered_2" text="Lovely, entered in %s. Be ready for %s."/>
+		<text name="tc_showTalk_stewardNotInZone_1" text="Your trailer has to be parked in the drop-off zone for me to take that entry."/>
+		<text name="tc_showTalk_stewardRefused_1" text="Sorry, I can't take that. %s"/>
+		<text name="tc_showTalk_stewardLater_1" text="No bother. I'm here until the last class is called."/>
+		<text name="tc_showTalk_stewardLater_2" text="Right you are. Good luck today!"/>
 		<text name="tc_breedersPen_title" text="Breeders"/>
 		<text name="tc_breeder_greet_1" text="Morning. Pedigree stock, every one of them, from the best lines I've got. Have a look."/>
 		<text name="tc_breeder_greet_2" text="You won't find better at any dealer. They're all in the pen here. What catches your eye?"/>
@@ -2390,21 +2457,21 @@
 		<text name="tc_help_show_2_title" text="The day"/>
 		<text name="tc_help_show_2" text="The site is set out at midnight: the showground put down to grass with a ring, pens bedded with straw on bare earth, stands (the trade association's and the careers stand signed over their fronts) and the livestock drop-off zone (a coned gravel area for trailers, open at the back to drive in, with a LIVESTOCK DROP-OFF board at each end), a results board by the ring, the breeders' pens round them (as many as the showground has room for), and the ploughing plots marked out as squares of stubble in the grass. Gates open at 08:00, the livestock are judged in the ring a class at a time from 10:00, the ploughing match runs from 11:00 to 15:00 and the results are given out at 16:00. Gates close at 18:00, and at midnight the farmer's land is put back exactly as it was."/>
 		<text name="tc_help_show_3_title" text="The Show tab"/>
-		<text name="tc_help_show_3" text="From the announcement to the day, and in the show's month, the Show tab has the day's timetable, the ring's (each class's time, and which is in the ring now), your livestock entries with the time each is judged, the ploughing plots and the results, this year's once they're in and last year's before. Enter animals until 09:30 on the show day, from a barn or from a livestock trailer with them loaded. Enter one of your workers for the ploughing match up to a week before. Withdraw an entry if you change your mind, while you could still enter it. Once it's judged, the Judge's card on an entry shows what the judge looked at, most important first, and the Scorecard on a ploughing plot shows how its run was marked."/>
+		<text name="tc_help_show_3" text="From the announcement to the day, and in the show's month, the Show tab has the day's timetable, the ring's (each class's time, and which is in the ring now), your livestock entries with the time each is judged, the ploughing plots and the results, this year's once they're in and last year's before. Enter animals from a barn or from a livestock trailer with them loaded: any class until 09:30 on the show day, then a class on the ring's timetable until it's called into the ring, or at the livestock steward's table by the drop-off zone. Enter one of your workers for the ploughing match up to a week before, or on the day at the match secretary's table. Withdraw an entry if you change your mind, while you could still enter it. Once it's judged, the Judge's card on an entry shows what the judge looked at, most important first, and the Scorecard on a ploughing plot shows how its run was marked."/>
 		<text name="tc_help_show_6_title" text="Livestock classes"/>
-		<text name="tc_help_show_6" text="Each breed (as your barn names it) shows in classes by age, in months. Pick one of your husbandries (or a livestock trailer with the animals loaded), then a class its animals can show in: up to two entries a class. The breeders enter their own premium stock, so a win is hard to come by, other farmers an animal or two, and farmers enter Best Kept Herd. A class with nobody in it doesn't run. The ring's timetable has the classes one after another from 10:00, about an hour each, each kind of animal's supreme champion after its classes, Best Kept Herd last. When a class is called its animals are brought into the ring and stand in a line while the judge walks it, then stand again in placing order: 1st, 2nd, 3rd and highly commended, a rosette notice for each of yours, before they go back. The best class winner of each kind of animal, with two or more of its classes run, is supreme champion. Entering doesn't bring your animals: on the day, bring them in one of your livestock trailers to the show's drop-off zone (the coned gravel area past the ring) and stop there, by their class at the latest. At 09:00 you're sent a notice if any aren't there yet. An entry that isn't there then is a no-show, which costs nothing. Your animals stay in your trailer all day, out of it only in the ring for their class. The row of small pens by the ring holds other farmers' animals, with their rosettes once placed."/>
+		<text name="tc_help_show_6" text="Each breed (as your barn names it) shows in classes by age, in months. Pick one of your husbandries (or a livestock trailer with the animals loaded), then a class its animals can show in: up to two entries a class. The breeders enter their own premium stock, so a win is hard to come by, other farmers an animal or two, and farmers enter Best Kept Herd. A class with nobody in it doesn't run. The ring's timetable has the classes one after another from 10:00, about an hour each, each kind of animal's supreme champion after its classes, Best Kept Herd last. When a class is called its animals are brought into the ring and stand in a line while the judge walks it, then stand again in placing order: 1st, 2nd, 3rd and highly commended, a rosette notice for each of yours, before they go back. The best class winner of each kind of animal, with two or more of its classes run, is supreme champion. Entering doesn't bring your animals: on the day, bring them in one of your livestock trailers to the show's drop-off zone (the coned gravel area past the ring) and stop there, by their class at the latest. On the day, the livestock steward at the table by the drop-off zone (a chalkboard beside it) takes entries from a trailer of yours parked there: talk to them and pick from what's in it, until its class is called into the ring. At 09:00 you're sent a notice if any aren't there yet. An entry that isn't there then is a no-show, which costs nothing. Your animals stay in your trailer all day, out of it only in the ring for their class. The row of small pens by the ring holds other farmers' animals, with their rosettes once placed."/>
 		<text name="tc_help_show_7_title" text="How they're judged"/>
 		<text name="tc_help_show_7" text="With RealisticLivestock you enter the animal itself, and it's judged mostly on its genetics (quality and health, then productivity where its kind has it), its weight against its breed's target (heavier isn't better), its health and its age; a female carrying young, or a grown one in milk, does a little better. Without it, an entry is one of the breed and age from that husbandry, judged on its health, its age and how well the husbandry produces. A judge's eye means the best animal usually wins, but not always. Best Kept Herd is judged on a husbandry as it stood the day before (entered on the day, as it stood then): how well it produces, its food and the variety of it, straw, water, and how clean it's kept. No trailer is needed for it, one entry a company."/>
 		<text name="tc_help_show_8_title" text="The ploughing match"/>
-		<text name="tc_help_show_8" text="The ploughing ground is marked out in plots with pegs, each with the same lent tractor and reversible plough parked in it, and a numbered start peg on the crowd's side. Each show's match is sponsored by one of the big tractor makers, which lends the tractors: the Show tab names the sponsor and the kit. No entry's needed: any time on the day, walk to a free plot's start peg and take it for your company, one plot a company; farmers plough the rest, driving the same kit. The kit is locked until 11:00, then it's yours alone to drive, and it only ploughs its own plot. You have three game hours from your first run, and everyone stops at 15:00, so start by noon to have your full time. Say you've finished at the start peg, or carry on until 15:00. While the match is on, the Show tab shows how much of each plot is ploughed, and your own plot's progress shows on screen as a job's does. The judge looks at how much of the plot you ploughed and how straight: the opening split on its own, then every run, the furrows' direction, tidy ends, keeping inside the plot and not reversing or stopping with the plough down. Taking longer than three hours costs marks, but speed earns none. The top three win a small prize, a good boost to your reputation and the host's goodwill."/>
+		<text name="tc_help_show_8" text="The ploughing ground is marked out in plots with pegs, each with the same lent tractor and reversible plough parked in it, and a numbered start peg on the crowd's side. Each show's match is sponsored by one of the big tractor makers, which lends the tractors: the Show tab names the sponsor and the kit. No entry's needed: any time on the day, walk to a free plot's start peg and take it for your company, or ask the match secretary at the table by the plots (with a chalkboard beside it, on the side nearest the showground) for one, one plot a company; farmers plough the rest (with ploughmen from out of the area when there aren't enough farmers free), driving the same kit. The kit is locked until 11:00, then it's yours alone to drive, and it only ploughs its own plot. You have three game hours from your first run, and everyone stops at 15:00, so start by noon to have your full time. Say you've finished at the start peg, or carry on until 15:00. While the match is on, the Show tab shows how much of each plot is ploughed, and your own plot's progress shows on screen as a job's does. The judge looks at how much of the plot you ploughed and how straight: the opening split on its own, then every run, the furrows' direction, tidy ends, keeping inside the plot and not reversing or stopping with the plough down. Taking longer than three hours costs marks, but speed earns none. The top three win a small prize, a good boost to your reputation and the host's goodwill."/>
 		<text name="tc_help_show_9_title" text="Entering a worker"/>
-		<text name="tc_help_show_9" text="Instead of ploughing yourself, you can enter one of your workers for your company's plot up to a week before the show: Enter on the Show tab, then a worker. They need a fair tillage skill and experience of tractors the size of the match's lent one, and must be free on the day, not off sick, on holiday or training. On the day they're at the show from midnight, so they can't be given any other work (one out on a job goes when they're back), and they plough your plot for you during the match, driving its tractor. Their score comes from their tillage skill, their tractor experience, their morale and how they're going on the day. If they fall sick, are away that day, leave or don't get there before the match ends, the entry is withdrawn with a message and their plot goes to a farmer. A placing wins your company the prize and reputation as if you'd ploughed it, and lifts the worker's morale, a win most; a poor run costs them nothing."/>
+		<text name="tc_help_show_9" text="Instead of ploughing yourself, you can enter one of your workers for your company's plot up to a week before the show: Enter on the Show tab, then a worker. Or enter one on the day, until noon, at the match secretary's table by the plots: they get the first free plot and come over straight away, so it has to be someone free right then (not out on a job). They need a fair tillage skill and experience of tractors the size of the match's lent one, and must be free on the day, not off sick, on holiday or training. On the day they're at the show from midnight, so they can't be given any other work (one out on a job goes when they're back), and they plough your plot for you during the match, driving its tractor. Their score comes from their tillage skill, their tractor experience, their morale and how they're going on the day. If they fall sick, are away that day, leave or don't get there before the match ends, the entry is withdrawn with a message and their plot goes to a farmer. A placing wins your company the prize and reputation as if you'd ploughed it, and lifts the worker's morale, a win most; a poor run costs them nothing."/>
 		<text name="tc_help_show_11_title" text="Your staff's day off"/>
 		<text name="tc_help_show_11" text="A few weeks before the show, the Inbox asks whether to give your staff the day off to go. Say yes and everyone who'd be working that day goes, office staff too, on their normal pay: their morale lifts a little, nothing can be allocated to them that day, there's no office work, and you'll find them in the crowd round the ring. Anyone sick, on holiday or training stays so, and a worker entered in the ploughing still ploughs. Say no, or don't answer by the day before, and they're a little disappointed."/>
 		<text name="tc_help_show_12_title" text="The breeders"/>
 		<text name="tc_help_show_12" text="Farmers bring their premium stock to the show, each breeder with a pen of their own on the showground, their animals in it all day, and enter some of them in the classes; a breeder's rosettes hang on their pen as they win them. The bigger the showground, the more breeders come. With RealisticLivestock their animals are for sale: pedigree stock with better genetics than the dealer usually has, brought in the breeder's trailer behind their pen. Walk up to a breeder at their pen and press the activate key to see each animal's age, weight, health, genetics and price. An animal entered in a class isn't for sale until its class is over: the breeder tells you when to come back. Buy one straight into one of your livestock trailers at the show (in the drop-off zone or near the breeder's pen), or have it delivered to one of your barns with room for a small fee. The price is well above what the animal would sell for, and anything unsold goes home at the end of the day. Without RealisticLivestock the breeders still come, but don't sell."/>
 		<text name="tc_help_show_4_title" text="Prizes"/>
-		<text name="tc_help_show_4" text="Placings win a little prize money and, more usefully, reputation and the host farmer's goodwill, a supreme champion most of all; highly commended wins only the rosette. Results come by Inbox, with a rosette notice for each placing (for the livestock, as each class is placed in the ring)."/>
+		<text name="tc_help_show_4" text="Placings win a little prize money and, more usefully, reputation and the host farmer's goodwill, a supreme champion most of all; highly commended wins only the rosette. Results come by Inbox, with a rosette notice and an on-screen notification for each placing (for the livestock, as each class is placed in the ring)."/>
 		<text name="tc_help_show_10_title" text="Stands and farmers"/>
 		<text name="tc_help_show_10" text="Two of the stands along the ring have someone behind a table: walk up and press the activate key. At the trade association's, a company that isn't a member can join on the day with 25% off its first year (members get a cup of tea). The careers stand passes your details to a few young people looking for work, who join your candidates in the Staff tab for a week, once a show. Some farmers walk the showground too, the host among them; walk up to one to talk. The first chat with each lifts their opinion of you a little, and if you ask whether there's any work going, they might offer you a job on their land, once each a show."/>
 		<text name="tc_help_show_5_title" text="Going along"/>

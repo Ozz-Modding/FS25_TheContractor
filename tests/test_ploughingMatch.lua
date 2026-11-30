@@ -128,6 +128,7 @@ local function setup()
     world:load("src/business/Show.lua")
     world:load("src/business/PloughingMatch.lua")
     world:load("src/events/TCShowEvent.lua")
+    world:load("src/events/TCShowPlacingEvent.lua")
     world:load("src/events/TCPloughMatchEvent.lua")
     world:load("src/events/TCPloughPlotEvent.lua")
 
@@ -1065,13 +1066,15 @@ test("187: the lent plough is the POV 5 XL, however the game writes its path", f
     assertTrue(not TCPloughMatch.isPloughModel(nil))
 end)
 
-test("187: the sponsor: one of the four brands with a tractor of 200 hp or more, picked at random, then its tractor", function()
+test("187: the sponsor: one of the four brands with a tractor of 200 hp or more, picked at random, then its least powerful such", function()
     setup()
     local candidates = {
         { brand = "FENDT", power = 150, xmlFilename = "fendtSmall" },
         { brand = "FENDT", power = 240, xmlFilename = "fendt724" },
         { brand = "FENDT", power = 300, xmlFilename = "fendt930" },
         { brand = "JOHNDEERE", power = 250, xmlFilename = "jd7r" },
+        { brand = "JOHNDEERE", power = 205, xmlFilename = "jd6r" },
+        { brand = "JOHNDEERE", power = 180, xmlFilename = "jd6m" },
         { brand = "CLAAS", power = 400, xmlFilename = "claasBig" },
         { brand = "MASSEYFERGUSON", power = 190, xmlFilename = "mfSmall" },
     }
@@ -1079,10 +1082,11 @@ test("187: the sponsor: one of the four brands with a tractor of 200 hp or more,
     local first = TCPloughMatch.pickSponsor(candidates, function() return 1 end)
     assertEquals(first.brand, "FENDT")
     assertEquals(first.tractor.xmlFilename, "fendt724")
-    -- random(n) always n: the last such brand, its most powerful.
+    -- random(n) always n: the last such brand, still its least powerful
+    -- over 200 hp (never the bigger, nor one under).
     local last = TCPloughMatch.pickSponsor(candidates, function(n) return n end)
     assertEquals(last.brand, "JOHNDEERE")
-    assertEquals(last.tractor.xmlFilename, "jd7r")
+    assertEquals(last.tractor.xmlFilename, "jd6r")
     local seen = {}
     for _ = 1, 50 do
         local picked = TCPloughMatch.pickSponsor(candidates, math.random)
@@ -1121,4 +1125,119 @@ test("the kit: a mounted reversible plough nearest 1.4 m, and the smallest mid-s
     assertEquals(tractor.name, "midCheap")
     assertEquals(TCPloughMatch.pickTractor({ { power = 80, name = "a" }, { power = 85, name = "b" } }, 100).name, "b",
         "the most powerful when none has enough")
+end)
+
+-- 191: visiting ploughmen and the placing on screen ------------------------------------------------
+
+test("191: a plot no farmer's free for gets a visiting ploughman, named, rolled, saved and placed like a farmer", function()
+    local world = setup()
+    local match = world.match
+    -- Only the host to plough: the rest are visitors.
+    world.people = { [7] = { id = 7, name = "Tom" } }
+    local named = 0
+    TheContractorStaff.generateName = function(gender)
+        named = named + 1
+        return string.format("Visitor %d %s", named, gender)
+    end
+    showDay(world)
+    local S = TCPloughMatch.STATE
+    local visitors = {}
+    for i = 3, 5 do
+        local plot = match.plots[i]
+        assertEquals(plot.state, S.FARMER, "no plot left idle")
+        assertTrue(match.runs[i].result ~= nil, "a rolled run")
+        if plot.farmerId == 0 then
+            assertTrue(plot.visitorName ~= nil)
+            assertEquals(TheContractorPloughingMatch.getPlotWho(plot), plot.visitorName)
+            assertTrue(match.runs[i].visitorSkill ~= nil, "a skill of their own for the run")
+            table.insert(visitors, plot)
+        end
+    end
+    assertEquals(#visitors, 2, "the host and two visitors")
+
+    -- To every machine and through a save.
+    local stream = world:newStream()
+    TheContractorPloughingMatch.writeState(stream, match)
+    local state = TheContractorPloughingMatch.readState(stream)
+    assertEquals(state.plots[visitors[1].number].visitorName, visitors[1].visitorName)
+    assertEquals(state.plots[1].visitorName, nil)
+    local xmlFile = {}
+    match:saveToXmlFile(xmlFile)
+    local loaded = TheContractorPloughingMatch.new()
+    loaded.engine = match.engine
+    loaded:loadFromXMLFile(xmlFile)
+    assertEquals(loaded.plots[visitors[2].number].visitorName, visitors[2].visitorName)
+    assertNear(loaded.runs[visitors[2].number].visitorSkill, match.runs[visitors[2].number].visitorSkill, 0.0001)
+
+    -- Placed by name: the results carry it, never a farmer's id.
+    setHour(world, 15)
+    setHour(world, 16)
+    local found = 0
+    for _, placing in ipairs(placingsOf(world)) do
+        if placing.who ~= nil then
+            found = found + 1
+            assertEquals(placing.farmerId, 0)
+            assertEquals(placing.farmId, 0)
+        end
+    end
+    assertEquals(found, 2, "both visitors placed (two of the top three with the host)")
+end)
+
+test("191: a withdrawn worker's plot goes to a visiting ploughman when no farmer's free", function()
+    local world = setup()
+    local match = world.match
+    world.people = { [7] = { id = 7, name = "Tom" } }
+    TheContractorStaff.generateName = function() return "Visitor" end
+    showDay(world)
+    local plot = match.plots[1]
+    plot.state, plot.farmId, plot.workerId = TCPloughMatch.STATE.TAKEN, 1, 4
+    match:giveToFarmer(plot)
+    assertEquals(plot.state, TCPloughMatch.STATE.FARMER)
+    assertEquals(plot.farmId, 0)
+    assertEquals(plot.visitorName, "Visitor")
+    assertTrue(match.runs[1].result ~= nil)
+end)
+
+test("191: a farm's placing is shown on screen to its players, with the prize", function()
+    local world = setup()
+    local match = world.match
+    showDay(world)
+    match:takePlot(1, 1)
+    setHour(world, 11)
+    world.ploughed[1] = function(_, _, inside) return inside end
+    plough(world, 1, plotPath(frameOf(world, 1), 1.4), 150)
+    setHour(world, 15)
+    world.notifications = {}
+    setHour(world, 16)
+    assertEquals(placingsOf(world)[1].farmId, 1)
+    local shown = 0
+    for _, notification in ipairs(world.notifications) do
+        if notification.type == FSBaseMission.INGAME_NOTIFICATION_OK then
+            shown = shown + 1
+        end
+    end
+    assertEquals(shown, 1, "one notification, the farm's placing")
+    local sent = lastEvent(world, TCShowPlacingEvent)
+    assertTrue(sent ~= nil, "and to the farm's players on clients")
+    assertEquals(sent.farmId, 1)
+    assertEquals(sent.placing, 1)
+    assertEquals(sent.titleKey, TheContractorPloughingMatch.TITLE_KEY)
+    assertEquals(sent.paid, TCPloughMatch.PRIZES[1] * 6)
+
+    -- The wording's keys: 1st, 2nd and 3rd naming the placing, highly
+    -- commended, and the prize only when there's one.
+    local first = TCShowPlacingEvent.getText(1, "T", 200)
+    assertEquals(first.key, "tc_show_placingNotify1")
+    assertEquals(first.args[1], "T")
+    assertEquals(first.paid, 200)
+    local second = TCShowPlacingEvent.getText(2, "T", 0)
+    assertEquals(second.key, "tc_show_placingNotify2")
+    assertEquals(#second.args, 2)
+    assertEquals(second.args[2], "T")
+    assertEquals(second.paid, nil)
+    assertEquals(TCShowPlacingEvent.getText(4, "T", 0).key, "tc_show_placingNotify4")
+    -- Another farm's player sees nothing.
+    world.notifications = {}
+    TCShowPlacingEvent.show(2, 1, TheContractorPloughingMatch.TITLE_KEY, "", 0)
+    assertEquals(#world.notifications, 0)
 end)

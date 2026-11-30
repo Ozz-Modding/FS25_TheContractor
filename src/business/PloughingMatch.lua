@@ -6,6 +6,13 @@
 --   showground, marked out with pegs by the show's dressing). At midnight
 --   before the day (onSetOut), each company farm can have one and farmers
 --   fill the rest (TCPloughMatch.planPlots).
+-- 191: a plot no farmer's free for (a map with few farmers, most of them
+--   breeders) gets a visiting ploughman: a farmer from out of the area with
+--   a name of their own (TheContractorStaff.generateName, plot.visitorName),
+--   a figure's look and a hidden skill rolled for the run (run.visitorSkill),
+--   ploughing as a farmer does. Never a person of 110's, so no opinion or
+--   retirement touches them; placed, they're named on the results by
+--   their name alone. So no plot meant for a ploughman stands idle.
 -- The lent kit: one store model of tractor and reversible plough for every
 --   plot (TCPloughMatch.pickPlough/pickTractor), spawned at midnight
 --   before inside each plot at its near edge, facing in, hitched and
@@ -237,6 +244,10 @@ function TheContractorPloughingMatch.getPlotWho(plot)
         end
         return farmName
     end
+    -- 191: a visiting ploughman, by their own name.
+    if plot.visitorName ~= nil then
+        return plot.visitorName
+    end
     local farmers = tc ~= nil and tc.Farmers or nil
     local person = farmers ~= nil and plot.farmerId ~= nil and plot.farmerId > 0 and
         farmers:getPerson(plot.farmerId) or nil
@@ -323,11 +334,11 @@ function TheContractorPloughingMatch:setUpPlots(event)
             nextFarmer = nextFarmer + 1
             if farmer ~= nil then
                 plot.farmerId = farmer.id
-                self:rollFarmerRun(plot)
             else
-                -- More plots than farmers: left empty.
-                plot.state = STATE.OPEN
+                -- 191: more plots than farmers free: a visiting ploughman.
+                self:takeVisitor(plot)
             end
+            self:rollFarmerRun(plot)
         end
         self.plots[number] = plot
     end
@@ -364,26 +375,37 @@ function TheContractorPloughingMatch:reserveWorkerPlots()
         entries[i] = entry
     end
     for _, entry in ipairs(entries) do
-        if self:getFarmPlot(entry.farmId) == nil then
-            local plot = nil
-            for _, candidate in ipairs(self.plots) do
-                if candidate.state == STATE.OPEN then
-                    plot = candidate
-                    break
-                end
-            end
-            if plot ~= nil then
-                plot.state = STATE.TAKEN
-                plot.farmId = entry.farmId
-                plot.workerId = entry.workerId
-                TCLog.info("TheContractor: ploughing plot %d reserved for farm %d's worker %d", plot.number,
-                    entry.farmId, entry.workerId)
-            else
-                tc.ShowWorker:withdrawEntry(entry.farmId, TCShowWorker.WITHDRAW.noPlot)
-            end
+        if self:getFarmPlot(entry.farmId) == nil and self:reserveWorkerPlot(entry) == nil then
+            tc.ShowWorker:withdrawEntry(entry.farmId, TCShowWorker.WITHDRAW.noPlot)
         end
     end
     self:sync()
+end
+
+-- The first free plot, or nil (every machine).
+function TheContractorPloughingMatch:getFreePlot()
+    for _, plot in ipairs(self.plots) do
+        if plot.state == STATE.OPEN then
+            return plot
+        end
+    end
+    return nil
+end
+
+-- Server: an entry's worker gets the first free plot (170's at the set-out;
+-- 189's late entry at once). Returns the plot, or nil with none free. The
+-- caller syncs.
+function TheContractorPloughingMatch:reserveWorkerPlot(entry)
+    local plot = self:getFreePlot()
+    if plot == nil then
+        return nil
+    end
+    plot.state = STATE.TAKEN
+    plot.farmId = entry.farmId
+    plot.workerId = entry.workerId
+    TCLog.info("TheContractor: ploughing plot %d reserved for farm %d's worker %d", plot.number, entry.farmId,
+        entry.workerId)
+    return plot
 end
 
 -- Server (170, ShowWorker:withdrawEntry): a farm's worker can't plough. Their
@@ -424,16 +446,41 @@ function TheContractorPloughingMatch:giveToFarmer(plot)
     plot.farmId, plot.workerId = 0, 0
     self.runs[plot.number] = newRun()
     if farmer == nil then
-        plot.state, plot.farmerId = STATE.OPEN, 0
-        TCLog.info("TheContractor: ploughing plot %d is free again (no farmer to spare)", plot.number)
-        return
+        -- 191: no farmer to spare: a visiting ploughman.
+        plot.state, plot.farmerId = STATE.FARMER, 0
+        self:takeVisitor(plot)
+    else
+        plot.state, plot.farmerId, plot.visitorName = STATE.FARMER, farmer.id, nil
     end
-    plot.state, plot.farmerId = STATE.FARMER, farmer.id
     self:rollFarmerRun(plot)
     if self.started then
         self.runs[plot.number].paintFrom = self.engine.getGameMinute()
     end
-    TCLog.info("TheContractor: ploughing plot %d goes to farmer %d", plot.number, farmer.id)
+    TCLog.info("TheContractor: ploughing plot %d goes to %s", plot.number,
+        farmer ~= nil and string.format("farmer %d", farmer.id) or ("a visiting ploughman, " .. plot.visitorName))
+end
+
+-- Server (191): a visiting ploughman on a plot no farmer's free for: a name
+-- of their own (the save's name style), a farmer's plot from here on.
+function TheContractorPloughingMatch:takeVisitor(plot)
+    local gender = self.random() < 0.5 and "male" or "female"
+    plot.state, plot.farmerId = STATE.FARMER, 0
+    plot.visitorName = TheContractorStaff.generateName(gender)
+    TCLog.info("TheContractor: ploughing plot %d: no farmer free, a visiting ploughman, %s", plot.number,
+        plot.visitorName)
+end
+
+-- Server: a farmer's plot's ploughman's skill: the farmer's (kept), or
+-- (191) a visiting ploughman's, rolled for the run.
+function TheContractorPloughingMatch:getPlotSkill(plot)
+    if (plot.farmerId or 0) > 0 then
+        return self:getSkill(plot.farmerId)
+    end
+    local run = self.runs[plot.number]
+    if run.visitorSkill == nil then
+        run.visitorSkill = TCPloughMatch.rollSkill(self.random)
+    end
+    return run.visitorSkill
 end
 
 -- A farmer's skill, rolled the first time it's needed and kept.
@@ -450,7 +497,7 @@ end
 -- hidden until the results.
 function TheContractorPloughingMatch:rollFarmerRun(plot)
     local run = self.runs[plot.number]
-    local total = TCPloughMatch.rollFarmerScore(self:getSkill(plot.farmerId), self.random)
+    local total = TCPloughMatch.rollFarmerScore(self:getPlotSkill(plot), self.random)
     local minutes = TCPloughMatch.rollFarmerMinutes(self.random)
     run.result = TCPloughMatch.makeBreakdown(total, minutes, self.random, TCPloughScore.RULES.weights,
         TCPloughScore.PARTS)
@@ -849,7 +896,7 @@ function TheContractorPloughingMatch:getSpeedFactor(plot)
     if worker ~= nil then
         return TCWorkerFieldSpeed.getFactor(worker)
     end
-    return TCPloughMatch.rollFarmerSpeed(self:getSkill(plot.farmerId), self.random)
+    return TCPloughMatch.rollFarmerSpeed(self:getPlotSkill(plot), self.random)
 end
 
 -- Server (187): a plot's ground before anyone ploughs it, read once (a
@@ -983,7 +1030,7 @@ function TheContractorPloughingMatch:getPlacings(event)
     local competitors = {}
     for _, plot in ipairs(self.plots) do
         local run = self.runs[plot.number]
-        if run ~= nil and run.result ~= nil and (plot.farmId > 0 or plot.farmerId > 0) then
+        if run ~= nil and run.result ~= nil and (plot.farmId > 0 or plot.farmerId > 0 or plot.visitorName ~= nil) then
             table.insert(competitors, { score = run.result.total, number = plot.number, plot = plot })
         end
     end
@@ -1000,6 +1047,8 @@ function TheContractorPloughingMatch:getPlacings(event)
                 placing = placing,
                 farmId = plot.farmId > 0 and plot.farmId or nil,
                 farmerId = plot.farmId == 0 and plot.farmerId > 0 and plot.farmerId or nil,
+                -- 191: a visiting ploughman, named.
+                who = plot.farmId == 0 and plot.visitorName or nil,
                 entrant = string.format("%.1f", card.total),
                 prize = TCPloughMatch.PRIZES[placing],
                 reputation = TCPloughMatch.REPUTATION[placing],
@@ -1185,6 +1234,8 @@ function TheContractorPloughingMatch.writeState(streamId, state)
         streamWriteInt32(streamId, plot.farmId or 0)
         streamWriteInt32(streamId, plot.farmerId or 0)
         streamWriteInt32(streamId, plot.workerId or 0)
+        -- 191: a visiting ploughman's name ("" for none).
+        streamWriteString(streamId, plot.visitorName or "")
         streamWriteInt32(streamId, plot.tractorId or -1)
         streamWriteInt32(streamId, plot.ploughId or -1)
         writeCard(streamId, state.resultsGiven and plot.card or nil)
@@ -1226,6 +1277,8 @@ function TheContractorPloughingMatch.readState(streamId)
     for number = 1, streamReadUInt8(streamId) do
         local plot = { number = number, state = streamReadString(streamId), farmId = streamReadInt32(streamId),
             farmerId = streamReadInt32(streamId), workerId = streamReadInt32(streamId) }
+        local visitorName = streamReadString(streamId)
+        plot.visitorName = visitorName ~= "" and visitorName or nil
         local tractorId, ploughId = streamReadInt32(streamId), streamReadInt32(streamId)
         plot.tractorId = tractorId >= 0 and tractorId or nil
         plot.ploughId = ploughId >= 0 and ploughId or nil
@@ -1346,6 +1399,9 @@ function TheContractorPloughingMatch:saveToXmlFile(xmlFile)
         if (plot.workerId or 0) > 0 then
             setXMLInt(xmlFile, plotKey .. "#workerId", plot.workerId)
         end
+        if plot.visitorName ~= nil then
+            setXMLString(xmlFile, plotKey .. "#visitor", plot.visitorName)
+        end
         for _, name in ipairs({ "tractor", "plough" }) do
             local uniqueId = TCVehicleIds.getUniqueId(plot[name .. "Id"]) or (plot.uniqueIds or {})[name]
             if uniqueId ~= nil then
@@ -1364,6 +1420,9 @@ function TheContractorPloughingMatch:saveToXmlFile(xmlFile)
             end
             if run.paintFrom ~= nil then
                 setXMLFloat(xmlFile, plotKey .. "#paintFrom", run.paintFrom)
+            end
+            if run.visitorSkill ~= nil then
+                setXMLFloat(xmlFile, plotKey .. "#visitorSkill", run.visitorSkill)
             end
             -- 187: an AI under way is started again after the load.
             if run.drive ~= nil then
@@ -1453,6 +1512,7 @@ function TheContractorPloughingMatch:loadFromXMLFile(xmlFile)
             farmId = getXMLInt(xmlFile, plotKey .. "#farmId") or 0,
             farmerId = getXMLInt(xmlFile, plotKey .. "#farmerId") or 0,
             workerId = getXMLInt(xmlFile, plotKey .. "#workerId") or 0,
+            visitorName = getXMLString(xmlFile, plotKey .. "#visitor"),
             uniqueIds = { tractor = getXMLString(xmlFile, plotKey .. "#tractor"),
                 plough = getXMLString(xmlFile, plotKey .. "#plough") },
         }
@@ -1462,6 +1522,7 @@ function TheContractorPloughingMatch:loadFromXMLFile(xmlFile)
         run.painted = getXMLInt(xmlFile, plotKey .. "#painted") or 0
         run.farmerMinutes = getXMLFloat(xmlFile, plotKey .. "#farmerMinutes")
         run.paintFrom = getXMLFloat(xmlFile, plotKey .. "#paintFrom")
+        run.visitorSkill = getXMLFloat(xmlFile, plotKey .. "#visitorSkill")
         run.drive = getXMLString(xmlFile, plotKey .. "#drive")
         for _, name in ipairs(AI_RUN_KEYS) do
             run[name] = getXMLFloat(xmlFile, plotKey .. "#" .. name)
@@ -2051,6 +2112,8 @@ local function describePlotWho(plot)
         return string.format("farm %d (%s)", plot.farmId, who or "?")
     elseif plot.farmerId > 0 then
         return string.format("farmer %d (%s)", plot.farmerId, who or "?")
+    elseif plot.visitorName ~= nil then
+        return string.format("a visiting ploughman (%s)", plot.visitorName)
     end
     return "nobody"
 end

@@ -1002,3 +1002,48 @@ test("140: a site saved before the scene loads without one", function()
     assertTrue(loaded:isFieldInUse(9))
     assertEquals(loaded:getScene(), nil)
 end)
+
+test("189: the ploughing match secretary's desk rides on an open site's scene: to every machine, a joining client and the save", function()
+    local world = setup()
+    refusalWorld(world)
+    world.eventKind = "show"
+    world.auction = { id = 2, fieldId = 6 }
+    local field = { getId = function() return 6 end, getOwner = function() return 0 end }
+    g_fieldManager = { getFieldById = function(_, id) return id == 6 and field or nil end }
+    TCAuctionCrowd.getFieldPolygon = function()
+        return { { x = 0, z = 0 }, { x = 300, z = 0 }, { x = 300, z = 160 }, { x = 0, z = 160 } }
+    end
+    TheContractorFallenTree = { sampleRoads = function() return {} end }
+
+    world.site:startOpen(6, "show", 2, { keepGround = true, ploughDesk = { x = 12.5, z = 140, yaw = 1.5 } })
+    local desk = world.site:getScene().ploughDesk
+    assertEquals(desk.x, 12.5)
+    assertEquals(desk.z, 140)
+    assertEquals(desk.yaw, 1.5)
+
+    local stream = world:newStream()
+    world.site:writeInitialClientState(stream)
+    local client = TheContractorAuctionSite.new()
+    client:readInitialClientState(stream)
+    assertNear(client:getScene().ploughDesk.x, 12.5, 0.001)
+    assertNear(client:getScene().ploughDesk.z, 140, 0.001)
+    assertNear(client:getScene().ploughDesk.yaw, 1.5, 0.001)
+
+    local xmlFile = {}
+    world.site:saveToXmlFile(xmlFile)
+    local loaded = TheContractorAuctionSite.new()
+    g_currentMission.TheContractor.AuctionSite = loaded
+    loaded:loadFromXMLFile(xmlFile)
+    assertNear(loaded:getScene().ploughDesk.x, 12.5, 0.001)
+    assertNear(loaded:getScene().ploughDesk.yaw, 1.5, 0.001)
+
+    -- A site with none has none, on the wire too.
+    world.site:clear()
+    world.site:startOpen(6, "show", 2, { keepGround = true })
+    assertEquals(world.site:getScene().ploughDesk, nil)
+    stream = world:newStream()
+    world.site:writeInitialClientState(stream)
+    client = TheContractorAuctionSite.new()
+    client:readInitialClientState(stream)
+    assertEquals(client:getScene().ploughDesk, nil)
+end)

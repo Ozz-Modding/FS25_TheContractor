@@ -8615,6 +8615,10 @@ local function getPlacingWho(placing)
     local farmers = g_currentMission.TheContractor.Farmers
     local person = farmers ~= nil and placing.farmerId ~= nil and placing.farmerId > 0 and
         farmers:getPerson(placing.farmerId) or nil
+    if person == nil and placing.who ~= nil then
+        -- 191: a visiting ploughman.
+        return placing.who
+    end
     return person ~= nil and person.name or "-"
 end
 
@@ -8643,7 +8647,8 @@ function MenuContractor:refreshShowState()
                 ploughField ~= nil and ploughField:getName() or tostring(event.ploughFieldId))
         end
         -- 188: one deadline for the animals, 09:30 on the day (the rest's
-        -- in the entry rows' tooltips).
+        -- in the entry rows' tooltips). 190: for a new class; a class on
+        -- the timetable until it's called.
         if tc.ShowLivestock ~= nil and tc.ShowLivestock:isEntryWindow(event) then
             summary = summary .. " " .. string.format(g_i18n:getText("tc_show_tabEntriesClose"),
                 TCShowRing.formatMinute(TheContractorShow.ENTRY_CLOSE_MINUTE))
@@ -8828,10 +8833,11 @@ function MenuContractor:addShowPloughRows(rows, event)
         return
     end
     table.insert(rows, { section = g_i18n:getText("tc_ploughMatch_section") })
-    -- 187: the show's sponsor and the kit every plot's lent.
-    local kitNote = MenuContractor.getPloughKitNote(match, event)
+    -- 187: the show's sponsor, the kit every plot's lent in its tooltip.
+    local kitNote, kitTip = MenuContractor.getPloughKitNote(match, event)
     if kitNote ~= nil then
-        table.insert(rows, { note = kitNote })
+        table.insert(rows, { note = kitNote, tipTitle = kitTip ~= nil and g_i18n:getText("tc_ploughMatch_section") or nil,
+            tip = kitTip })
     end
     local farmId = g_currentMission:getFarmId()
     local showWorker = g_currentMission.TheContractor.ShowWorker
@@ -8854,7 +8860,8 @@ function MenuContractor:addShowPloughRows(rows, event)
         local row = { note = g_i18n:getText(self:hasCompany() and "tc_ploughMatch_noteTakePlot" or
             "tc_ploughMatch_noteNeedCompany") }
         if self:hasCompany() then
-            row.tipTitle, row.tip = g_i18n:getText("tc_ploughMatch_section"), g_i18n:getText("tc_ploughMatch_tipTakePlot")
+            row.tipTitle, row.tip = g_i18n:getText("tc_ploughMatch_tipTitleSelf"),
+                g_i18n:getText("tc_ploughMatch_tipTakePlot")
         end
         table.insert(rows, row)
     end
@@ -8865,8 +8872,10 @@ function MenuContractor:addShowPloughRows(rows, event)
     end
 end
 
--- 187: the line naming the match's sponsor (a brand's title) and its kit
--- (the store's names), or nil before it's picked or for another show.
+-- 187: the line naming the match's sponsor (a brand's title), and its
+-- tooltip naming the kit (the store's names); without a sponsor's brand,
+-- the kit on the line itself and no tooltip. nil before it's picked or for
+-- another show.
 function MenuContractor.getPloughKitNote(match, event)
     local kit = match.kitModels
     if kit == nil or (event ~= nil and match.showId ~= event.id) or g_storeManager == nil then
@@ -8879,7 +8888,8 @@ function MenuContractor.getPloughKitNote(match, event)
     end
     local brand = kit.sponsor ~= nil and g_brandManager ~= nil and g_brandManager:getBrandByName(kit.sponsor) or nil
     if brand ~= nil then
-        return string.format(g_i18n:getText("tc_ploughMatch_sponsor"), brand.title, tractor.name, plough.name)
+        return string.format(g_i18n:getText("tc_ploughMatch_sponsorShort"), brand.title),
+            string.format(g_i18n:getText("tc_ploughMatch_sponsor"), brand.title, tractor.name, plough.name)
     end
     return string.format(g_i18n:getText("tc_ploughMatch_kit"), tractor.name, plough.name)
 end

@@ -107,6 +107,7 @@ local function setup(withRL)
     world:load("src/business/Show.lua")
     world:load("src/business/ShowLivestock.lua")
     world:load("src/events/TCShowEvent.lua")
+    world:load("src/events/TCShowPlacingEvent.lua")
     world:load("src/events/TCShowEntryEvent.lua")
     world:load("src/events/TCShowLivestockEvent.lua")
     TCRealisticLivestock.reset()
@@ -608,9 +609,31 @@ test("entering: open, a company's, a class its animals show in, two a class and 
     assertEquals(livestock:getWindowProblem(event, "COW_HOLSTEIN:young"), nil, "on the morning")
     assertEquals(livestock:getWindowProblem(event, TCShowClasses.HERD_KEY), nil)
     assertEquals(livestock:withdraw(1, livestock:getFarmEntries(1)[1].id), nil, "withdrawn late")
+    -- 190: past 09:30, a class on the timetable until it's called into the
+    -- ring; no new class, and the timetable's fixed.
     setMinute(world, TheContractorShow.ENTRY_CLOSE_MINUTE)
-    assertEquals(problem(1, "COW_HOLSTEIN:young", barn), P.closed, "entries closed at 09:30")
-    assertEquals(livestock:withdraw(1, livestock:getFarmEntries(1)[1].id), P.closed)
+    local slot = TCShowRing.findSlot(livestock.timetable, "COW_HOLSTEIN:young")
+    assertTrue(slot ~= nil)
+    assertEquals(livestock:getRingMinute("COW_HOLSTEIN:young"), slot.from)
+    assertEquals(problem(1, "COW_HOLSTEIN:young", barn), nil, "until its class is called")
+    assertEquals(livestock:getWindowProblem(event, "BULL_HOLSTEIN:young"), P.notRunning, "no new class now")
+    local before = #livestock.timetable
+    assertTrue(enter(world, 1, "COW_HOLSTEIN:young", barn) ~= nil, "entered after 09:30")
+    assertEquals(#livestock.timetable, before, "the timetable's fixed")
+    assertEquals(TCShowRing.findSlot(livestock.timetable, "COW_HOLSTEIN:young").from, slot.from, "its time kept")
+    assertTrue(livestock:isEntryWindow(event))
+    setMinute(world, slot.from)
+    assertEquals(problem(1, "COW_HOLSTEIN:young", barn), P.inRing, "closed once it's called")
+    local entered = nil
+    for _, entry in ipairs(livestock:getFarmEntries(1)) do
+        if entry.classKey == "COW_HOLSTEIN:young" then
+            entered = entry
+        end
+    end
+    assertEquals(livestock:withdraw(1, entered.id), P.closed, "nor withdrawn")
+    -- Once the last class has been called, entries are closed altogether.
+    setMinute(world, livestock.timetable[#livestock.timetable].from)
+    assertTrue(not livestock:isEntryWindow(event))
 end)
 
 test("entering with RL: the animal by its key, in its own class, not sick, not twice", function()
@@ -1675,4 +1698,112 @@ test("188: with RL, a breeder's entry is judged on the real animal in their trai
         assertTrue(entries[i].score ~= nil, "judged on the animal")
         assertTrue(entries[i].eye ~= nil)
     end
+end)
+
+-- 190: the livestock steward ------------------------------------------------------------------------
+
+test("190: the livestock steward: entries from the farm's trailers in the drop-off zone, each class until it's called", function()
+    local world = setup(false)
+    world:load("src/util/TCShowStands.lua")
+    world:load("src/business/ShowStands.lua")
+    world:load("src/util/TCShowStewardWorld.lua")
+    local tc = world.tc
+    tc.ShowStands = TheContractorShowStands.new()
+    local livestock = tc.ShowLivestock
+    local R, A = TCShowStands.REQUEST, TCShowStands.ANSWER
+    local P = TheContractorShowLivestock.PROBLEMS
+    announce(world)
+    runToDay(world, CLOSE_DAY - 1)
+    enter(world, 2, "COW_HOLSTEIN:young", addHusbandry(world, { farmId = 2,
+        clusters = { cluster("COW_HOLSTEIN", 1, 20, 90) } }))
+    runToDay(world, SHOW_DAY)
+    setMinute(world, 9 * 60)
+
+    assertEquals(TCShowStewardWorld.getOpening(3).line, "stewardNoCompany")
+    assertEquals(TCShowStewardWorld.getOpening(1).line, "stewardNoTrailer")
+    -- A trailer of the farm's away from the zone, and another farm's in it,
+    -- don't count.
+    local away = addTrailer(world, { cluster("COW_HOLSTEIN", 2, 20, 100) }, { farmId = 1 })
+    addTrailer(world, { cluster("COW_HOLSTEIN", 2, 20, 100) }, { farmId = 2, bay = 2 })
+    assertEquals(TCShowStewardWorld.getOpening(1).line, "stewardNoTrailer")
+    assertEquals(select(1, tc.ShowStands:handleRequest(1, R.ENTER_ANIMAL, away.id,
+        { classKey = "COW_HOLSTEIN:young" })), A.NOT_IN_ZONE)
+
+    -- Two heifers and a bull in farm 1's trailer in the zone.
+    local trailer = addTrailer(world, { cluster("COW_HOLSTEIN", 2, 20, 100), cluster("BULL_HOLSTEIN", 1, 30, 100) },
+        { farmId = 1, bay = 1 })
+    assertEquals(TCShowStewardWorld.getOpening(1), nil)
+    local offers = TCShowStewardWorld.getOffers(1)
+    local byClass = {}
+    for _, offer in ipairs(offers) do
+        assertEquals(offer.trailer, trailer, "only the trailer in the zone")
+        byClass[offer.classKey] = offer
+    end
+    assertEquals(byClass["COW_HOLSTEIN:young"].count, 2)
+    assertTrue(byClass["BULL_HOLSTEIN:adult"] ~= nil, "a class not running yet, before 09:30")
+
+    -- Entered: the answer names the class's time in the ring.
+    local answer, value = tc.ShowStands:handleRequest(1, R.ENTER_ANIMAL, trailer.id, { classKey = "COW_HOLSTEIN:young" })
+    assertEquals(answer, A.ANIMAL_ENTERED)
+    local entry = livestock:getEntry(value)
+    assertEquals(entry.farmId, 1)
+    assertEquals(entry.classKey, "COW_HOLSTEIN:young")
+    local said = TCShowStewardWorld.getAnswerLine(answer, value, "COW_HOLSTEIN:young")
+    assertEquals(said.line, "stewardEntered")
+    assertEquals(said.args[2], TCShowRing.formatMinute(livestock:getRingMinute("COW_HOLSTEIN:young")))
+
+    -- Past 09:30 the bull's class isn't on the timetable, so it's not offered;
+    -- the heifers' still is, until it's called.
+    setMinute(world, TheContractorShow.ENTRY_CLOSE_MINUTE + 15)
+    byClass = {}
+    for _, offer in ipairs(TCShowStewardWorld.getOffers(1)) do
+        byClass[offer.classKey] = offer
+    end
+    assertEquals(byClass["BULL_HOLSTEIN:adult"], nil)
+    assertTrue(byClass["COW_HOLSTEIN:young"] ~= nil)
+    answer, value = tc.ShowStands:handleRequest(1, R.ENTER_ANIMAL, trailer.id, { classKey = "BULL_HOLSTEIN:adult" })
+    assertEquals(answer, A.ANIMAL_REFUSED)
+    assertEquals(TheContractorShowLivestock.getProblemByIndex(value), P.notRunning)
+    assertEquals(TCShowStewardWorld.getAnswerLine(answer, value, "BULL_HOLSTEIN:adult").line, "stewardRefused")
+    assertEquals(select(1, tc.ShowStands:handleRequest(1, R.ENTER_ANIMAL, trailer.id,
+        { classKey = "COW_HOLSTEIN:young" })), A.ANIMAL_ENTERED, "the second heifer")
+    -- Two a class: nothing left to offer.
+    assertEquals(TCShowStewardWorld.getOpening(1).line, "stewardNothing")
+    answer, value = tc.ShowStands:handleRequest(1, R.ENTER_ANIMAL, trailer.id, { classKey = "COW_HOLSTEIN:young" })
+    assertEquals(TheContractorShowLivestock.getProblemByIndex(value), P.limit)
+
+    -- Once every class has been called, the steward's entries are closed.
+    setMinute(world, livestock.timetable[#livestock.timetable].from)
+    assertEquals(TCShowStewardWorld.getOpening(1).line, "stewardClosed")
+    -- And once the gates close, so's the table.
+    setMinute(world, 19 * 60)
+    assertEquals(select(1, tc.ShowStands:handleRequest(1, R.ENTER_ANIMAL, trailer.id,
+        { classKey = "COW_HOLSTEIN:young" })), A.CLOSED)
+end)
+
+test("190: a steward's request carries its class and animal over the wire to the server", function()
+    local world = setup(false)
+    world:load("src/util/TCShowStands.lua")
+    world:load("src/events/TCShowTalkEvent.lua")
+    local received = nil
+    world.tc.ShowStands = { handleRequest = function(_, farmId, request, personId, extra)
+        received = { farmId = farmId, request = request, personId = personId, extra = extra }
+        return TCShowStands.ANSWER.ANIMAL_ENTERED, 4
+    end }
+    local connection = { getIsServer = function() return false end, sendEvent = function() end }
+    g_currentMission.connectionsToPlayer = { [connection] = { farmId = 1 } }
+    local stream = world:newStream()
+    TCShowTalkEvent.newRequest(1, TCShowStands.REQUEST.ENTER_ANIMAL, 77, 3, "COW_HOLSTEIN:young", "2 482913 100001")
+        :writeStream(stream)
+    TCShowTalkEvent.emptyNew():readStream(stream, connection)
+    assertEquals(received.request, TCShowStands.REQUEST.ENTER_ANIMAL)
+    assertEquals(received.personId, 77)
+    assertEquals(received.extra.classKey, "COW_HOLSTEIN:young")
+    assertEquals(received.extra.animalKey, "2 482913 100001")
+    -- Without them (171's requests), none.
+    stream = world:newStream()
+    TCShowTalkEvent.newRequest(1, TCShowStands.REQUEST.CAREERS, 0, 4):writeStream(stream)
+    TCShowTalkEvent.emptyNew():readStream(stream, connection)
+    assertEquals(received.extra.classKey, nil)
+    assertEquals(received.extra.animalKey, nil)
 end)

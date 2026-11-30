@@ -785,7 +785,7 @@ Show 1's ploughing match (on), 5 plots:
 
 ### `tcShow people`
 
-The show's stalls and the farmers at it (171). On the show's day, from 08:00 to 18:00 with the showground out: each farmer there (the host first) by id and name, whether your company has talked to them or asked them for work, and where they're standing now with how far that is from you; then where the trade association's and the careers stand's stallholders are. Before the day, the farmers who'll be there. Last, what your company's done at this show: whether it's come (the host's goodwill), joined the association there (or is a member) and visited the careers stand. Takes no arguments, and any player can run it.
+The show's stalls and the farmers at it (171). On the show's day, from 08:00 to 18:00 with the showground out: each farmer there (the host first) by id and name, whether your company has talked to them or asked them for work, and where they're standing now with how far that is from you; then where the trade association's and the careers stand's stallholders are, the ploughing match secretary's table by the plots (where you can take a plot or enter a worker on the day), and the livestock steward's table by the drop-off zone (where you can enter animals from a trailer parked there). Before the day, the farmers who'll be there. Last, what your company's done at this show: whether it's come (the host's goodwill), joined the association there (or is a member) and visited the careers stand. Takes no arguments, and any player can run it.
 
 ```
 tcShow people
@@ -797,6 +797,8 @@ Show 1 is open: the stalls and these farmers are on the showground.
   9 Bob Oakes (asked for work, at 398, 61, 31 m from you)
   The trade association's stall, at 430, 70, 20 m from you.
   The careers stall, at 430, 84, 19 m from you.
+  The ploughing match secretary's table, by the plots, at 455, 140, 62 m from you.
+  The livestock steward's table, by the drop-off zone, at 378, 52, 40 m from you.
 Farm 1: has come (the host's goodwill given); trade association: joined here; careers stand: not visited.
 ```
 
