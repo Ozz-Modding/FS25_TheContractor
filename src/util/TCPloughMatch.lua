@@ -105,6 +105,20 @@ TCPloughMatch.MIN_POWER = 90
 TCPloughMatch.PLOUGH_MODEL = "vehicles/agromasz/pov5xl/pov5xl.xml"
 TCPloughMatch.SPONSORS = { "NEWHOLLAND", "MASSEYFERGUSON", "FENDT", "JOHNDEERE" }
 TCPloughMatch.SPONSOR_MIN_POWER = 200
+-- 192: each sponsor's colours for its banners: banner, the cloth's, the
+-- game's own paint for the brand's tractors (a template in
+-- $data/shared/brandMaterialTemplates.xml, read through
+-- g_vehicleMaterialManager); logo (optional), the whole logo tinted one
+-- colour (a template, or { r, g, b }), as the brand's own flags are, for a
+-- logo whose colours vanish on the cloth (Massey Ferguson's red triangles,
+-- John Deere's green lettering). A sponsor without a banner colour has a
+-- white banner.
+TCPloughMatch.SPONSOR_COLOURS = {
+    NEWHOLLAND = { banner = "NEWHOLLAND_BLUE1" },
+    MASSEYFERGUSON = { banner = "MASSEYFERGUSON_RED", logo = { 1, 1, 1 } },
+    FENDT = { banner = "FENDT_NEWGREEN1" },
+    JOHNDEERE = { banner = "JOHNDEERE_GREEN1", logo = "JOHNDEERE_YELLOW1" },
+}
 
 -- Metres, in a plot's own frame (u in from its near edge, v to its right):
 -- the kit's tractor stands inside the plot, facing in, far enough in for

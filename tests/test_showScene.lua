@@ -1219,6 +1219,28 @@ test("189: the ploughing match secretary's table: the table in front of them, th
     assertEquals(#TCShowScene.layOut(small).stalls, 1)
 end)
 
+test("192: the sponsor's banners at the scene's spots, facing their way, with its brand; none without a sponsor", function()
+    setup()
+    local scene = makeScene()
+    scene.sponsor = { brand = "FENDT", banners = { { x = 10, z = 220, yaw = 0.5 }, { x = -30, z = 260, yaw = 2.1 } } }
+    local banners = byKind(TCShowScene.layOut(scene).props, "sponsorBanner")
+    assertEquals(#banners, 2)
+    for i, banner in ipairs(banners) do
+        local spot = scene.sponsor.banners[i]
+        assertEquals(banner.x, spot.x)
+        assertEquals(banner.z, spot.z)
+        assertEquals(banner.yaw, spot.yaw)
+        assertEquals(banner.brand, "FENDT")
+        assertEquals(banner.width, TCShowScene.SIZES.sponsorBanner.width)
+    end
+    -- None without a sponsor, and none on a showground with no arena's
+    -- room either way: they're by the plots.
+    assertEquals(#byKind(TCShowScene.layOut(makeScene()).props, "sponsorBanner"), 0)
+    local small = makeScene(10, 10)
+    small.sponsor = scene.sponsor
+    assertEquals(#byKind(TCShowScene.layOut(small).props, "sponsorBanner"), 2)
+end)
+
 test("190: the livestock steward's table just past an end of the trailer lines, facing out, clear of the walks and breeders", function()
     setup()
     for _, case in ipairs({ { 60, 30, 0 }, { 60, 30, 1.1 }, { 80, 50, 0.4 }, { 70, 30, 2.5 } }) do
@@ -1277,4 +1299,65 @@ test("190: the livestock steward's table just past an end of the trailer lines, 
     for _, stall in ipairs(TCShowScene.layOut(narrow).stalls) do
         assertTrue(stall.role ~= TCShowScene.LIVESTOCK_DESK_ROLE)
     end
+end)
+
+test("the match's onlookers: a small group at each watcher spot, facing its way, there only round the match; the same on every machine", function()
+    local world = setup()
+    world:load("src/util/TCPloughMatch.lua")
+    local W = TCShowScene.PLOUGH_WATCHERS
+    local start, finish = TCPloughMatch.START_HOUR, TCPloughMatch.END_HOUR
+    local scene = makeScene()
+    scene.ploughWatchers = {}
+    for i = 1, 12 do
+        table.insert(scene.ploughWatchers, { x = i * 45, z = 220 + (i % 2) * 10, yaw = i * 0.5 })
+    end
+    local function watchers(result)
+        local list = {}
+        for _, spot in ipairs(result.spots) do
+            if spot.category == TCShowScene.SPOT.PLOUGH then
+                table.insert(list, spot)
+            end
+        end
+        return list
+    end
+    local spots = watchers(TCShowScene.layOut(scene))
+    local byGroup = {}
+    for _, spot in ipairs(spots) do
+        byGroup[spot.group] = byGroup[spot.group] or {}
+        table.insert(byGroup[spot.group], spot)
+    end
+    local groups = 0
+    for _, group in pairs(byGroup) do
+        groups = groups + 1
+        assertTrue(#group >= W.minGroup and #group <= W.maxGroup, "minGroup to maxGroup a group")
+    end
+    assertEquals(groups, 12)
+    for _, spot in ipairs(spots) do
+        local nearest = math.huge
+        local centre
+        for _, watcher in ipairs(scene.ploughWatchers) do
+            local distance = math.sqrt((spot.x - watcher.x) ^ 2 + (spot.z - watcher.z) ^ 2)
+            if distance < nearest then
+                nearest, centre = distance, watcher
+            end
+        end
+        assertTrue(nearest <= W.spacing * (W.perRow + 1) * 0.5 + W.jitter, "beside the watcher spot")
+        -- Never in front of it (towards the plot): the second row's behind.
+        local ahead = (spot.x - centre.x) * math.sin(centre.yaw) + (spot.z - centre.z) * math.cos(centre.yaw)
+        assertTrue(ahead <= W.jitter * 0.5 + 0.001, "not out in front")
+        assertEquals(spot.yaw, centre.yaw)
+        assertTrue(spot.hours.from >= start - W.arrive and spot.hours.from <= start, "there by the start")
+        assertTrue(spot.hours.to >= finish and spot.hours.to <= finish + W.leave, "gone soon after the end")
+    end
+
+    -- The same again (every machine).
+    local again = watchers(TCShowScene.layOut(scene))
+    assertEquals(#again, #spots)
+    for i, spot in ipairs(spots) do
+        assertEquals(again[i].x, spot.x)
+        assertEquals(again[i].hours.from, spot.hours.from)
+    end
+
+    -- None without watcher spots.
+    assertEquals(#watchers(TCShowScene.layOut(makeScene())), 0)
 end)

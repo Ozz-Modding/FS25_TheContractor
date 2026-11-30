@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+
+<i3D name="showSponsorBanner" version="1.6" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://i3d.giants.ch/schema/i3d-1.6.xsd">
+  <Asset>
+    <Export program="i3dConverter" version="1.0"/>
+  </Asset>
+
+  <Files>
+    <File fileId="8" filename="$data/shaders/colorShader.xml"/>
+    <File fileId="4" filename="$data/shaders/placeableShader.xml"/>
+    <File fileId="1" filename="$data/shared/detailLibrary/metallic/zincGalvanized_diffuse.dds"/>
+    <File fileId="2" filename="$data/shared/detailLibrary/metallic/zincGalvanized_normal.dds"/>
+    <File fileId="3" filename="$data/shared/detailLibrary/metallic/zincGalvanized_specular.dds"/>
+    <File fileId="7" filename="$data/shared/white_diffuse.dds"/>
+    <File fileId="9" filename="../images/defaultLogo.dds"/>
+  </Files>
+
+
+  <Materials>
+    <Material name="showSponsorBanner_cloth_mat" materialId="2" customShaderId="8">
+      <Texture fileId="7"/>
+      <CustomParameter name="mixAmount" value="0"/>
+    </Material>
+    <Material name="showSponsorBanner_logo_mat" materialId="3" alphaBlending="true" customShaderId="8">
+      <Texture fileId="9"/>
+      <CustomParameter name="mixAmount" value="0"/>
+    </Material>
+    <Material name="showSponsorBanner_zinc_mat" materialId="1" customShaderId="4">
+      <Texture fileId="1"/>
+      <Normalmap fileId="2"/>
+      <Glossmap fileId="3"/>
+    </Material>
+  </Materials>
+
+
+  <Shapes externalShapesFile="showSponsorBanner.i3d.shapes">
+  </Shapes>
+
+  <Scene>
+    <TransformGroup name="showSponsorBanner" clipDistance="400" nodeId="10">
+      <TransformGroup name="visuals" nodeId="11">
+        <Shape name="pole" shapeId="1" nodeId="12" castsShadows="true" receiveShadows="true" materialIds="1"/>
+        <Shape name="cloth" shapeId="2" nodeId="13" castsShadows="true" receiveShadows="true" materialIds="2"/>
+        <Shape name="logoFront" shapeId="3" nodeId="14" castsShadows="false" receiveShadows="true" materialIds="3"/>
+        <Shape name="logoBack" shapeId="4" nodeId="15" castsShadows="false" receiveShadows="true" materialIds="3"/>
+      </TransformGroup>
+      <Shape name="col" shapeId="5" static="true" collisionFilterGroup="0x3e" collisionFilterMask="0xfffffbff" density="0.0001" nodeId="16" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1"/>
+    </TransformGroup>
+  </Scene>
+
+</i3D>

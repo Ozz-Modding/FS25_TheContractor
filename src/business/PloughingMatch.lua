@@ -137,6 +137,12 @@ function TheContractorPloughingMatch:register(show)
         onSetOut = function(event)
             self:setUpPlots(event)
         end,
+        -- 192: the sponsor's banners round the plots, from the kit (picked
+        -- now if the announcement didn't: setUpPlots would just after).
+        getSponsor = function()
+            self.kitModels = self.kitModels or self.engine.pickKit(self.random)
+            return self.kitModels ~= nil and self.kitModels.sponsor or nil
+        end,
         onHour = function(event, hour)
             self:onHour(event, hour)
         end,

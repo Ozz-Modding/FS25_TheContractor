@@ -1047,3 +1047,100 @@ test("189: the ploughing match secretary's desk rides on an open site's scene: t
     client:readInitialClientState(stream)
     assertEquals(client:getScene().ploughDesk, nil)
 end)
+
+test("192: the ploughing match sponsor's banners ride on an open site's scene: to every machine, a joining client and the save", function()
+    local world = setup()
+    refusalWorld(world)
+    world.eventKind = "show"
+    world.auction = { id = 2, fieldId = 6 }
+    local field = { getId = function() return 6 end, getOwner = function() return 0 end }
+    g_fieldManager = { getFieldById = function(_, id) return id == 6 and field or nil end }
+    TCAuctionCrowd.getFieldPolygon = function()
+        return { { x = 0, z = 0 }, { x = 300, z = 0 }, { x = 300, z = 160 }, { x = 0, z = 160 } }
+    end
+    TheContractorFallenTree = { sampleRoads = function() return {} end }
+
+    local banners = { { x = 12.5, z = 140, yaw = 1.5 }, { x = 200, z = 150, yaw = -2 } }
+    world.site:startOpen(6, "show", 2, { keepGround = true, sponsor = { brand = "NEWHOLLAND", banners = banners } })
+    local function assertSponsor(scene)
+        assertEquals(scene.sponsor.brand, "NEWHOLLAND")
+        assertEquals(#scene.sponsor.banners, 2)
+        for i, banner in ipairs(banners) do
+            assertNear(scene.sponsor.banners[i].x, banner.x, 0.001)
+            assertNear(scene.sponsor.banners[i].z, banner.z, 0.001)
+            assertNear(scene.sponsor.banners[i].yaw, banner.yaw, 0.001)
+        end
+    end
+    assertSponsor(world.site:getScene())
+
+    local stream = world:newStream()
+    world.site:writeInitialClientState(stream)
+    local client = TheContractorAuctionSite.new()
+    client:readInitialClientState(stream)
+    assertSponsor(client:getScene())
+
+    local xmlFile = {}
+    world.site:saveToXmlFile(xmlFile)
+    local loaded = TheContractorAuctionSite.new()
+    g_currentMission.TheContractor.AuctionSite = loaded
+    loaded:loadFromXMLFile(xmlFile)
+    assertSponsor(loaded:getScene())
+
+    -- A site with none has none, on the wire too.
+    world.site:clear()
+    world.site:startOpen(6, "show", 2, { keepGround = true })
+    assertEquals(world.site:getScene().sponsor, nil)
+    stream = world:newStream()
+    world.site:writeInitialClientState(stream)
+    client = TheContractorAuctionSite.new()
+    client:readInitialClientState(stream)
+    assertEquals(client:getScene().sponsor, nil)
+end)
+
+test("the ploughing match's onlookers' spots ride on an open site's scene: to every machine, a joining client and the save", function()
+    local world = setup()
+    refusalWorld(world)
+    world.eventKind = "show"
+    world.auction = { id = 2, fieldId = 6 }
+    local field = { getId = function() return 6 end, getOwner = function() return 0 end }
+    g_fieldManager = { getFieldById = function(_, id) return id == 6 and field or nil end }
+    TCAuctionCrowd.getFieldPolygon = function()
+        return { { x = 0, z = 0 }, { x = 300, z = 0 }, { x = 300, z = 160 }, { x = 0, z = 160 } }
+    end
+    TheContractorFallenTree = { sampleRoads = function() return {} end }
+
+    local watchers = { { x = 20, z = 150, yaw = 3.1 }, { x = 65, z = 148, yaw = -3.1 } }
+    world.site:startOpen(6, "show", 2, { keepGround = true, ploughWatchers = watchers })
+    local function assertWatchers(scene)
+        assertEquals(#scene.ploughWatchers, 2)
+        for i, spot in ipairs(watchers) do
+            assertNear(scene.ploughWatchers[i].x, spot.x, 0.001)
+            assertNear(scene.ploughWatchers[i].z, spot.z, 0.001)
+            assertNear(scene.ploughWatchers[i].yaw, spot.yaw, 0.001)
+        end
+    end
+    assertWatchers(world.site:getScene())
+
+    local stream = world:newStream()
+    world.site:writeInitialClientState(stream)
+    local client = TheContractorAuctionSite.new()
+    client:readInitialClientState(stream)
+    assertWatchers(client:getScene())
+
+    local xmlFile = {}
+    world.site:saveToXmlFile(xmlFile)
+    local loaded = TheContractorAuctionSite.new()
+    g_currentMission.TheContractor.AuctionSite = loaded
+    loaded:loadFromXMLFile(xmlFile)
+    assertWatchers(loaded:getScene())
+
+    -- A site with none has none, on the wire too.
+    world.site:clear()
+    world.site:startOpen(6, "show", 2, { keepGround = true })
+    assertEquals(world.site:getScene().ploughWatchers, nil)
+    stream = world:newStream()
+    world.site:writeInitialClientState(stream)
+    client = TheContractorAuctionSite.new()
+    client:readInitialClientState(stream)
+    assertEquals(client:getScene().ploughWatchers, nil)
+end)

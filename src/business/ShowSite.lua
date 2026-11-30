@@ -280,6 +280,28 @@ function TheContractorShowSite:getRepSpot(plan)
     return TCShowSite.pickRepSpot(plan, TCAuctionCrowd.getFieldPolygon(field))
 end
 
+-- 192: where the ploughing match sponsor's banners stand (server, from a
+-- plan and the secretary's spot: TCShowSite.pickBannerSpots on the
+-- ploughing field's outline). A list, empty with no room.
+function TheContractorShowSite:getBannerSpots(plan, desk)
+    local field = plan ~= nil and g_fieldManager:getFieldById(plan.ploughFieldId) or nil
+    if field == nil then
+        return {}
+    end
+    return TCShowSite.pickBannerSpots(plan, TCAuctionCrowd.getFieldPolygon(field), desk)
+end
+
+-- Where the ploughing match's onlookers stand (server, from a plan, kept
+-- apart from what's placed already, { x, z }: TCShowSite.pickWatcherSpots
+-- on the ploughing field's outline). A list, empty with no room.
+function TheContractorShowSite:getWatcherSpots(plan, placed)
+    local field = plan ~= nil and g_fieldManager:getFieldById(plan.ploughFieldId) or nil
+    if field == nil then
+        return {}
+    end
+    return TCShowSite.pickWatcherSpots(plan, TCAuctionCrowd.getFieldPolygon(field), placed)
+end
+
 -- The site's fields, the showground's first (once each).
 function TheContractorShowSite.getFieldIds(plan)
     if plan.ploughFieldId == plan.showFieldId then

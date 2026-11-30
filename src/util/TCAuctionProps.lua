@@ -94,6 +94,12 @@ TCAuctionProps.MODELS = {
     -- user's to swap: a child a set of faded sides, scaled to fit, following
     -- the ground. No collision.
     linesGravel = { filename = "i3d/showGravel.i3d", isMod = true, followGround = true },
+    -- 192: the ploughing match sponsor's banner (TCShowScene.
+    -- layOutSponsorBanners), ours (genShowPropsI3d.py), the user's to swap:
+    -- a galvanised pole with a tall white banner beside it, its bottom 8 ft
+    -- up, the sponsor's logo on both faces (setUp: setBannerLogo). Its
+    -- origin at the pole's foot, the banner along its +x, facing +z.
+    sponsorBanner = { filename = "i3d/showSponsorBanner.i3d", isMod = true, originX = 0.65, collision = true },
 }
 -- The rosette's colours (genShowPropsI3d.py): colours (0) > one per entry,
 -- in this order.
@@ -298,6 +304,8 @@ local function setUp(node, prop, data)
         for i = 0, getNumOfChildren(node) - 1 do
             setVisibility(getChildAt(node, i), i == (prop.fade or 0))
         end
+    elseif kind == "sponsorBanner" then
+        TCAuctionProps.setBannerLogo(node, prop)
     elseif kind == "rosette" then
         local colours = getNumOfChildren(node) > 0 and getChildAt(node, 0) or nil
         if colours ~= nil then
@@ -306,6 +314,84 @@ local function setUp(node, prop, data)
                     setVisibility(getChildAt(colours, i - 1), colour == prop.rosette)
                 end
             end
+        end
+    end
+end
+
+-- 192: a brand's logo as a file a material can take (BrandManager's
+-- image, the .dds beside a .png name, as the GUI loads it), or nil for no
+-- brand or no image.
+function TCAuctionProps.getBrandLogoFilename(brandName)
+    local brand = brandName ~= nil and g_brandManager ~= nil and g_brandManager:getBrandByName(brandName) or nil
+    local filename = brand ~= nil and brand.image or nil
+    if filename == nil or filename == "" then
+        return nil
+    end
+    if string.lower(string.sub(filename, -4)) == ".png" then
+        local dds = string.sub(filename, 1, -5) .. ".dds"
+        if fileExists(dds) then
+            return dds
+        end
+    end
+    return filename
+end
+
+-- 192: one of a sponsor's banner colours { r, g, b } (part: banner or
+-- logo, TCPloughMatch.SPONSOR_COLOURS; a template is the game's brand
+-- paint), or nil for none.
+function TCAuctionProps.getBrandColour(brandName, part)
+    local colours = brandName ~= nil and TCPloughMatch.SPONSOR_COLOURS[brandName] or nil
+    local colour = colours ~= nil and colours[part] or nil
+    if type(colour) == "table" then
+        return colour
+    end
+    if colour == nil or g_vehicleMaterialManager == nil or
+            g_vehicleMaterialManager.getMaterialTemplateColorByName == nil then
+        return nil
+    end
+    return g_vehicleMaterialManager:getMaterialTemplateColorByName(colour)
+end
+
+-- Dyes a colorShader shape one colour (its colour mixed in fully).
+local function dye(shape, colour)
+    if colour ~= nil and getHasShaderParameter(shape, "color") then
+        setShaderParameter(shape, "color", colour[1], colour[2], colour[3], 0, false)
+        setShaderParameter(shape, "mixAmount", 1, 0, 0, 0, false)
+    end
+end
+
+-- 192: the sponsor's banner (visuals (0) > pole, cloth, logoFront,
+-- logoBack, genShowPropsI3d.py's): the cloth dyed the brand's colour
+-- (colorShader's color, mixed in fully; left white without one), the
+-- brand's logo on each face (tinted one colour for a brand with a logo
+-- colour), or the faces hidden (the banner left plain) without it. A server with no client leaves them.
+function TCAuctionProps.setBannerLogo(node, prop)
+    if g_dedicatedServer ~= nil or not g_currentMission:getIsClient() then
+        return
+    end
+    local visuals = getNumOfChildren(node) > 0 and getChildAt(node, 0) or nil
+    if visuals == nil then
+        return
+    end
+    local filename = TCAuctionProps.getBrandLogoFilename(prop.brand)
+    if filename == nil and not TCAuctionProps.reportedBrand then
+        TCAuctionProps.reportedBrand = true
+        TCLog.info("TheContractor: sponsor banner: no logo for brand %s", tostring(prop.brand))
+    end
+    for i = 0, getNumOfChildren(visuals) - 1 do
+        local face = getChildAt(visuals, i)
+        local name = getName(face)
+        if name == "cloth" then
+            dye(face, TCAuctionProps.getBrandColour(prop.brand, "banner"))
+        elseif name == "logoFront" or name == "logoBack" then
+            if filename ~= nil then
+                local material = setMaterialDiffuseMapFromFile(getMaterial(face, 0), filename, true, true, false)
+                if material ~= nil then
+                    setMaterial(face, material, 0)
+                end
+                dye(face, TCAuctionProps.getBrandColour(prop.brand, "logo"))
+            end
+            setVisibility(face, filename ~= nil)
         end
     end
 end

@@ -56,6 +56,14 @@
 --     chalkboard by the plots, at the scene's ploughDesk (picked by the
 --     server from 164's plan, TCShowSite.pickRepSpot), the secretary
 --     behind the table as a stall's holder.
+--   192's sponsor's banners (layOutSponsorBanners): a tall banner with
+--     the ploughing match sponsor's logo at each of the scene's banner
+--     spots (picked by the server, TCShowSite.pickBannerSpots: beside the
+--     secretary and at the ploughing ground's corners).
+--   The ploughing match's onlookers (layOutPloughWatchers): a small group
+--     at each of the scene's watcher spots (picked by the server,
+--     TCShowSite.pickWatcherSpots: behind the plots), side by side facing
+--     the plot, there only through the match (each spot's hours).
 --   182's straw (layOutStraw): a bed under the row of pens, over the
 --     bare ground round them (getPenGround), in tiles, and a straw bale in
 --     a corner of each pen (layOutPenBales).
@@ -169,6 +177,8 @@ TCShowScene.SIZES = {
     showDropOffSign = { width = 1.6, length = 0.3 },
     -- 182: the results board (the auction's chalkboard, TCAuctionScene.SIZES').
     board = { width = 1.4, length = 0.7 },
+    -- 192: the sponsor's banner (its pole and the banner beside it).
+    sponsorBanner = { width = 1.5, length = 0.3 },
 }
 
 -- 182: the results board, the auction's chalkboard (i3d/auctionBoard.i3d)
@@ -225,7 +235,17 @@ TCShowScene.PLOT = { startPegU = -1.5, startPegV = -4 }
 TCShowScene.SPOT = {
     RING = "ring",
     STAND = "stand",
+    PLOUGH = "plough",
 }
+
+-- The ploughing match's onlookers (layOutPloughWatchers): minGroup to
+-- maxGroup people a group, `spacing` apart side by side (metres, a little
+-- jitter either way), at most perRow a row, the rest in a row `spacing`
+-- behind, staggered by half a space so they see between; each comes within
+-- `arrive` hours before the match starts (TCPloughMatch.START_HOUR) and
+-- goes within `leave` hours after it ends (END_HOUR).
+TCShowScene.PLOUGH_WATCHERS = { minGroup = 4, maxGroup = 8, perRow = 5, spacing = 0.9, jitter = 0.25,
+    arrive = 0.5, leave = 0.5 }
 
 function TCShowScene.isShowDressing(scene)
     return scene ~= nil and scene.dressing == TCShowScene.DRESSING
@@ -851,6 +871,51 @@ function TCShowScene.layOutPloughDesk(scene, result)
     local fx, fz = math.sin(desk.yaw), math.cos(desk.yaw)
     TCShowScene.addDesk(result, TCShowScene.PLOUGH_DESK_ROLE, desk.x, desk.z, desk.yaw, fz, -fx,
         TCShowScene.PLOUGH_DESK.board)
+end
+
+-- 192: the ploughing match sponsor's banners (pure): one at each of the
+-- scene's banner spots, facing its way, carrying the sponsor's brand (a
+-- BrandManager name) for its logo. Added to result.props.
+function TCShowScene.layOutSponsorBanners(scene, result)
+    local sponsor = scene ~= nil and scene.sponsor or nil
+    if sponsor == nil or sponsor.brand == nil then
+        return
+    end
+    local size = TCShowScene.SIZES.sponsorBanner
+    for _, banner in ipairs(sponsor.banners or {}) do
+        table.insert(result.props, { kind = "sponsorBanner", x = banner.x, z = banner.z, yaw = banner.yaw,
+            width = size.width, length = size.length, brand = sponsor.brand })
+    end
+end
+
+-- The ploughing match's onlookers (pure): a group at each of the scene's
+-- watcher spots, side by side across its facing (a bigger group in two
+-- rows), all facing its way. Added to result.spots (category SPOT.PLOUGH, a group a spot), each
+-- with its hours { from, to } (the crowd has them there only then), all
+-- from the scene's seed, so every machine has the same.
+function TCShowScene.layOutPloughWatchers(scene, result)
+    local W = TCShowScene.PLOUGH_WATCHERS
+    local seed = scene ~= nil and scene.seed or 0
+    for i, spot in ipairs(scene ~= nil and scene.ploughWatchers or {}) do
+        local count = W.minGroup + math.floor(TCAuctionScene.hash(seed, 93, i) * (W.maxGroup - W.minGroup + 1))
+        local front = math.min(count, W.perRow)
+        local fx, fz = math.sin(spot.yaw), math.cos(spot.yaw)
+        for p = 1, count do
+            -- Place k of a row of n, centred; the back row half a space over.
+            local k, n, back, stagger = p, front, 0, 0
+            if p > front then
+                k, n, back, stagger = p - front, count - front, W.spacing, W.spacing * 0.5
+            end
+            local side = (k - (n + 1) * 0.5) * W.spacing + stagger +
+                (TCAuctionScene.hash(seed, 94, i, p) - 0.5) * W.jitter
+            local out = -back + (TCAuctionScene.hash(seed, 95, i, p) - 0.5) * W.jitter
+            local from = TCPloughMatch.START_HOUR - W.arrive * TCAuctionScene.hash(seed, 96, i, p)
+            local to = TCPloughMatch.END_HOUR + W.leave * TCAuctionScene.hash(seed, 97, i, p)
+            table.insert(result.spots, { x = spot.x + fz * side + fx * out, z = spot.z - fx * side + fz * out,
+                yaw = spot.yaw, category = TCShowScene.SPOT.PLOUGH, group = 2000 + i,
+                hours = { from = from, to = to } })
+        end
+    end
 end
 
 -- A stallholder's table and chalkboard (pure; 189's and 190's): the person
@@ -1490,6 +1555,8 @@ function TCShowScene.layOut(scene)
     -- (189: and the match secretary's table by them).
     TCShowScene.layOutPlots(scene, result)
     TCShowScene.layOutPloughDesk(scene, result)
+    TCShowScene.layOutSponsorBanners(scene, result)
+    TCShowScene.layOutPloughWatchers(scene, result)
     local areas = TCShowScene.getAreas(scene)
     if areas == nil then
         return result

@@ -165,6 +165,8 @@ end
 --     getPens(event) just before (182: the pens it needs, or nil),
 --     getBreeders(event) then too (188: the breeders' pens for the scene,
 --     TCShowScene's scene.breeders, or nil),
+--     getSponsor(event) then too (192: the brand's name, BrandManager's,
+--     whose banners stand round its ground, or nil),
 --     onAttended(event, farmId) as a farm's attend job's done (171),
 --     onResults(event) once the results are given (169: the lent kit
 --     taken away), onFinished(event) at midnight after, before the site's
@@ -536,6 +538,19 @@ function TheContractorShow:setOut(event)
         TCLog.warning("TheContractor: show %d: no room for the ploughing match secretary's table by the plots",
             event.id)
     end
+    -- 192: the ploughing match sponsor's banners, by the table and round
+    -- the plots.
+    local sponsor = self:getSponsorBanners(event, plan, ploughDesk)
+    -- The match's onlookers, behind the plots, clear of the table and the
+    -- banners.
+    local placed = {}
+    if ploughDesk ~= nil then
+        table.insert(placed, ploughDesk)
+    end
+    for _, banner in ipairs(sponsor ~= nil and sponsor.banners or {}) do
+        table.insert(placed, banner)
+    end
+    local ploughWatchers = showSite.getWatcherSpots ~= nil and showSite:getWatcherSpots(plan, placed) or nil
     tc.AuctionSite:startOpen(event.fieldId, self.KIND, event.id, {
         rect = plan.showRect,
         entrance = plan.entrance,
@@ -546,6 +561,8 @@ function TheContractorShow:setOut(event)
         pens = pens,
         breeders = breeders,
         ploughDesk = ploughDesk,
+        sponsor = sponsor,
+        ploughWatchers = ploughWatchers,
     })
     if tc.AuctionSite.site == nil or tc.AuctionSite.site.fieldId ~= event.fieldId then
         TCLog.warning("TheContractor: show %d's showground couldn't be set out on field %d", event.id, event.fieldId)
@@ -556,6 +573,29 @@ function TheContractorShow:setOut(event)
         TCLog.info("TheContractor: show %d's pens' and trailer lines' ground bared (%d areas)", event.id, areas)
     end
     self:callCompetitions("onSetOut", event)
+end
+
+-- 192: the sponsor's banners for the scene (server): { brand, banners = {
+-- { x, z, yaw } } } from the first competition with a sponsor (getSponsor)
+-- and TheContractorShowSite:getBannerSpots, or nil with no sponsor or no
+-- room for a banner.
+function TheContractorShow:getSponsorBanners(event, plan, ploughDesk)
+    local brand = nil
+    for _, competition in ipairs(self.competitions) do
+        if brand == nil and competition.getSponsor ~= nil then
+            brand = competition.getSponsor(event)
+        end
+    end
+    local showSite = g_currentMission.TheContractor.ShowSite
+    if brand == nil or showSite == nil or showSite.getBannerSpots == nil then
+        return nil
+    end
+    local banners = showSite:getBannerSpots(plan, ploughDesk)
+    TCLog.info("TheContractor: show %d: %d banners for the ploughing match's sponsor %s", event.id, #banners, brand)
+    if #banners == 0 then
+        return nil
+    end
+    return { brand = brand, banners = banners }
 end
 
 -- 182: the pens the competitions need (the most any asks for), or nil.

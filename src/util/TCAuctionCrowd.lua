@@ -790,8 +790,27 @@ function TCAuctionCrowd.getHour()
     return environment.dayTime / 3600000
 end
 
+-- The spots kept for part of the day (a spot with hours { from, to }: the
+-- show's ploughing match onlookers) apart from the rest (pure). Returns
+-- the rest and the timed, each in its order.
+function TCAuctionCrowd.splitTimedSpots(spots)
+    local rest, timed = {}, {}
+    for _, spot in ipairs(spots) do
+        table.insert(spot.hours ~= nil and timed or rest, spot)
+    end
+    return rest, timed
+end
+
+-- Whether a figure kept for part of the day (hours { from, to }) is there
+-- at an hour (pure).
+function TCAuctionCrowd.isInHours(hours, hour)
+    return hour >= hours.from and hour < hours.to
+end
+
 -- Puts the people on the loops and spots, replacing any crowd. Returns the
 -- text to print. options (140): standingShare (planCrowd's) and useHours.
+-- A spot with hours (splitTimedSpots) always has someone on it, over and
+-- above `people`, there only in its hours when useHours.
 function TCAuctionCrowd.putUp(fieldId, loops, spots, people, options)
     options = options or {}
     local templates = TCFigures.readTemplates()
@@ -800,6 +819,8 @@ function TCAuctionCrowd.putUp(fieldId, loops, spots, people, options)
     end
 
     TCAuctionCrowd.stop()
+    local timed
+    spots, timed = TCAuctionCrowd.splitTimedSpots(spots)
     local paths = {}
     local lengths = {}
     for i, loop in ipairs(loops) do
@@ -807,7 +828,7 @@ function TCAuctionCrowd.putUp(fieldId, loops, spots, people, options)
         lengths[i] = paths[i].length
     end
     local plan = TCAuctionCrowd.planCrowd(lengths, #spots, people, options.standingShare)
-    local looks = TCAuctionCrowd.pickTemplates(templates, plan.standers + #plan.walkers)
+    local looks = TCAuctionCrowd.pickTemplates(templates, plan.standers + #plan.walkers + #timed)
 
     local figures = {}
     local categories = {}
@@ -830,6 +851,15 @@ function TCAuctionCrowd.putUp(fieldId, loops, spots, people, options)
             figure.rank = ranks[i]
         end
     end
+    -- Those kept for part of the day, on top (their rank set each frame
+    -- from their hours, update).
+    local looksUsed = plan.standers + #plan.walkers
+    for k, spot in ipairs(timed) do
+        local spotKey = TCAuctionCrowd.spotKey(spot.x, spot.z)
+        table.insert(figures, { kind = "stand", template = looks[looksUsed + k], x = spot.x,
+            y = TCFigures.groundY(spot.x, spot.z), z = spot.z, yaw = spot.yaw, spotKey = spotKey,
+            isAway = TCAuctionCrowd.reserved[spotKey] == true, hours = options.useHours and spot.hours or nil })
+    end
 
     TCAuctionCrowd.active = {
         fieldId = fieldId,
@@ -837,7 +867,7 @@ function TCAuctionCrowd.putUp(fieldId, loops, spots, people, options)
         figures = figures,
         elapsedMs = 0,
         people = #figures,
-        standers = plan.standers,
+        standers = plan.standers + #timed,
         walkers = #plan.walkers,
         lanes = plan.lanes,
         stats = { loaded = 0, shown = 0, present = #figures, updateMs = 0 },
@@ -883,8 +913,16 @@ function TCAuctionCrowd.update(dt)
     local elapsedSec = active.elapsedMs / 1000
 
     -- 140: the share of the crowd there now.
-    local share = active.useHours and TCAuctionCrowd.getShare(TCAuctionCrowd.getHour()) or 1
+    local hour = TCAuctionCrowd.getHour()
+    local share = active.useHours and TCAuctionCrowd.getShare(hour) or 1
     active.share = share
+    -- A figure kept for part of the day is there in its hours, whatever the
+    -- share.
+    for _, figure in ipairs(active.figures) do
+        if figure.hours ~= nil then
+            figure.rank = TCAuctionCrowd.isInHours(figure.hours, hour) and -1 or math.huge
+        end
+    end
 
     local loaded, shown, present = TCFigures.update(active.figures, dt, cx, cy, cz, share, {
         -- A walker's distance is checked from where it is now; placing it

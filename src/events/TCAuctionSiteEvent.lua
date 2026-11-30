@@ -140,6 +140,24 @@ function TCAuctionSiteEvent.writeScene(streamId, scene)
         streamWriteBool(streamId, breeder.trailer == true)
         streamWriteString(streamId, breeder.typeName or "")
     end
+    -- 192: the ploughing match sponsor's banners.
+    if streamWriteBool(streamId, scene.sponsor ~= nil) then
+        streamWriteString(streamId, scene.sponsor.brand)
+        streamWriteUInt8(streamId, #scene.sponsor.banners)
+        for _, banner in ipairs(scene.sponsor.banners) do
+            streamWriteFloat32(streamId, banner.x)
+            streamWriteFloat32(streamId, banner.z)
+            streamWriteFloat32(streamId, banner.yaw)
+        end
+    end
+    -- The ploughing match's onlookers.
+    local watchers = scene.ploughWatchers or {}
+    streamWriteUInt8(streamId, #watchers)
+    for _, spot in ipairs(watchers) do
+        streamWriteFloat32(streamId, spot.x)
+        streamWriteFloat32(streamId, spot.z)
+        streamWriteFloat32(streamId, spot.yaw)
+    end
 end
 
 function TCAuctionSiteEvent.readScene(streamId)
@@ -200,6 +218,27 @@ function TCAuctionSiteEvent.readScene(streamId)
             local typeName = streamReadString(streamId)
             breeder.typeName = typeName ~= "" and typeName or nil
             table.insert(scene.breeders, breeder)
+        end
+    end
+    -- 192: the ploughing match sponsor's banners.
+    if streamReadBool(streamId) then
+        scene.sponsor = { brand = streamReadString(streamId), banners = {} }
+        for _ = 1, streamReadUInt8(streamId) do
+            local x = streamReadFloat32(streamId)
+            local z = streamReadFloat32(streamId)
+            local yaw = streamReadFloat32(streamId)
+            table.insert(scene.sponsor.banners, { x = x, z = z, yaw = yaw })
+        end
+    end
+    -- The ploughing match's onlookers.
+    local watcherCount = streamReadUInt8(streamId)
+    if watcherCount > 0 then
+        scene.ploughWatchers = {}
+        for _ = 1, watcherCount do
+            local x = streamReadFloat32(streamId)
+            local z = streamReadFloat32(streamId)
+            local yaw = streamReadFloat32(streamId)
+            table.insert(scene.ploughWatchers, { x = x, z = z, yaw = yaw })
         end
     end
     return scene

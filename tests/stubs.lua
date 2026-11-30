@@ -110,6 +110,9 @@ function stubs.install()
         modTexts = {},
     }
 
+    -- The engine's clock (seconds), for timings: always 0 here.
+    getTimeSec = function() return 0 end
+
     -- As the engine's: a base class's members are found through the class.
     Class = function(classTable, baseClass)
         if baseClass ~= nil then

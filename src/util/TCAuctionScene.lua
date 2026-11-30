@@ -274,7 +274,8 @@ end
 
 -- The part of the site the day uses (pure), in depth d from the road edge
 -- and across v: { dTo, vFrom, vTo }, round everything laid out (result's
--- props but the bunting and the ploughing plots' pegs, its spots), the
+-- props but the bunting and the ploughing plots' pegs, its spots but those
+-- kept for part of the day: the ploughing match's onlookers), the
 -- lots with the far cross aisle past them, and 188's breeders' trailers. nil for a day with nothing past the
 -- entrance space (163's open day: its crowd walks the whole rectangle).
 function TCAuctionScene.getUsedBox(scene, frame, result)
@@ -304,7 +305,9 @@ function TCAuctionScene.getUsedBox(scene, frame, result)
         end
     end
     for _, spot in ipairs(result.spots) do
-        addPoint(spot.x, spot.z)
+        if spot.hours == nil then
+            addPoint(spot.x, spot.z)
+        end
     end
     for _, row in ipairs(scene.rows or {}) do
         -- The lots and the cross aisle past them (getWalks').

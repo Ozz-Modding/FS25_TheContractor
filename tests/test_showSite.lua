@@ -12,6 +12,7 @@ local function setup()
     world:load("src/util/TCAuctionCrowd.lua")
     world:load("src/util/TCAuctionLayout.lua")
     world:load("src/util/TCShowSite.lua")
+    world:load("src/util/TCShowScene.lua")
     return world
 end
 
@@ -615,4 +616,213 @@ test("189: on one field the secretary's table is between the plots and the showg
     -- Facing the showground: a step forward brings it nearer.
     local step = TCShowSite.rectDistance(split.showRect, spot.x + math.sin(spot.yaw), spot.z + math.cos(spot.yaw))
     assertNear(step, TCShowSite.rectDistance(split.showRect, spot.x, spot.z) - 1, 0.01)
+end)
+
+-- 192: a banner spot's checks: on the field, in from its edge, off the
+-- showground, apart from the others, facing the showground's middle.
+local function assertBannerRules(spots, polygon, showRect, firstEdge)
+    local B = TCShowSite.BANNER
+    for i, spot in ipairs(spots) do
+        assertTrue(TCAuctionCrowd.pointInPolygon(spot.x, spot.z, polygon), "banner " .. i .. " on the field")
+        local edge = (i == 1 and firstEdge ~= nil) and firstEdge or B.edge
+        assertTrue(edgeDistance(polygon, spot.x, spot.z) >= edge - 0.001, "banner " .. i .. " in from the edge")
+        assertTrue(TCShowSite.rectDistance(showRect, spot.x, spot.z) >= B.showground - 0.001,
+            "banner " .. i .. " off the showground")
+        for j = i + 1, #spots do
+            local other = spots[j]
+            assertTrue(math.sqrt((other.x - spot.x) ^ 2 + (other.z - spot.z) ^ 2) >= B.apart - 0.001,
+                "banners " .. i .. " and " .. j .. " apart")
+        end
+    end
+end
+
+local function assertFacesShowground(spot, showRect)
+    local toX, toZ = showRect.cx - spot.x, showRect.cz - spot.z
+    local length = math.sqrt(toX * toX + toZ * toZ)
+    assertNear(math.sin(spot.yaw), toX / length, 0.001)
+    assertNear(math.cos(spot.yaw), toZ / length, 0.001)
+end
+
+test("192: the sponsor's banners on a field of their own: beside the secretary, and at the field's corners, facing the showground", function()
+    setup()
+    local B = TCShowSite.BANNER
+    local showRect = { cx = 0, cz = 0, angle = 0, halfU = 60, halfV = 30 }
+    local polygon = rectPolygon(-100, 50, 150, 160)
+    local ploughRect = { cx = 25, cz = 105, angle = 0, halfU = 119, halfV = 49 }
+    local plots = plotRow(4, -45, 110)
+    local plan = { mode = TCShowSite.MODE.PAIR, showRect = showRect, ploughRect = ploughRect, plots = plots }
+    local desk = TCShowSite.pickRepSpot(plan, polygon)
+    local spots = TCShowSite.pickBannerSpots(plan, polygon, desk)
+    assertEquals(#spots, 5)
+
+    -- Beside the secretary, away from their chalkboard, facing their way.
+    local first = spots[1]
+    local fx, fz = math.sin(desk.yaw), math.cos(desk.yaw)
+    local side = (first.x - desk.x) * fz - (first.z - desk.z) * fx
+    local along = (first.x - desk.x) * fx + (first.z - desk.z) * fz
+    assertNear(side, -B.deskSide, 0.001, "on the side away from the chalkboard")
+    assertNear(along, -B.deskBack, 0.001, "a little behind the secretary")
+    assertNear(first.yaw, desk.yaw, 0.001)
+
+    -- One at each of the field's corners, pulled in from it.
+    local seen = {}
+    for i = 2, 5 do
+        local spot = spots[i]
+        local nearest, nearestIndex = math.huge, nil
+        for c, corner in ipairs(TCShowSite.getCorners(ploughRect)) do
+            local distance = math.sqrt((corner.x - spot.x) ^ 2 + (corner.z - spot.z) ^ 2)
+            if distance < nearest then
+                nearest, nearestIndex = distance, c
+            end
+        end
+        assertNear(nearest, B.edge, 0.001, "at a corner of the field, in from it")
+        assertTrue(seen[nearestIndex] == nil, "each corner once")
+        seen[nearestIndex] = true
+        assertFacesShowground(spot, showRect)
+        assertClearOfPlots(spot, plots, B.clear[#B.clear])
+    end
+    assertBannerRules(spots, polygon, showRect, B.deskEdge)
+
+    -- No secretary: just the corners.
+    assertEquals(#TCShowSite.pickBannerSpots(plan, polygon, nil), 4)
+    -- No plots: none.
+    assertEquals(#TCShowSite.pickBannerSpots({ mode = TCShowSite.MODE.PAIR, showRect = showRect,
+        ploughRect = ploughRect, plots = {} }, polygon, desk), 0)
+end)
+
+test("192: the sponsor's banners on one field: at the row of plots' corners, out diagonally, or past its side where the field's too tight", function()
+    setup()
+    local B = TCShowSite.BANNER
+    local rect = { cx = 0, cz = 0, angle = 0, halfU = 180, halfV = 80 }
+    local split = TCShowSite.splitSingle(rect, { x = 250, z = 0 })
+    local plots = TCShowSite.pickPlots(TCShowSite.layPlots(split.ploughRect))
+    assertTrue(#plots > 0)
+    local row = TCShowSite.getPlotRowRect(plots)
+    local plan = { mode = TCShowSite.MODE.SINGLE, showRect = split.showRect, ploughRect = split.ploughRect,
+        plots = plots }
+    -- Room round the row: each corner out diagonally, the farther
+    -- clearance (the field's ploughRect isn't used on one field).
+    local wide = rectPolygon(-260, -86, 186, 86)
+    local spots = TCShowSite.pickBannerSpots(plan, wide, nil)
+    assertEquals(#spots, 4)
+    local seen = {}
+    for i, spot in ipairs(spots) do
+        local u, v = TCShowSite.toLocal(row, spot.x, spot.z)
+        assertNear(math.abs(u) - row.halfU, B.clear[1], 0.001, "banner " .. i .. " out diagonally from a corner")
+        assertNear(math.abs(v) - row.halfV, B.clear[1], 0.001)
+        local key = (u > 0 and "+" or "-") .. (v > 0 and "+" or "-")
+        assertTrue(seen[key] == nil, "each corner once")
+        seen[key] = true
+        assertFacesShowground(spot, split.showRect)
+        assertClearOfPlots(spot, plots, B.clear[#B.clear])
+    end
+    assertBannerRules(spots, wide, split.showRect)
+
+    -- The row runs nearly to the field's far end: those corners' banners
+    -- go out past the row's side, level with its end.
+    local polygon = rectPolygon(-186, -86, 186, 86)
+    assertTrue(row.cx - row.halfU - B.clear[2] < -186 + B.edge, "the far end's too tight for a corner out diagonally")
+    spots = TCShowSite.pickBannerSpots(plan, polygon, nil)
+    assertEquals(#spots, 4)
+    seen = {}
+    for i, spot in ipairs(spots) do
+        local u, v = TCShowSite.toLocal(row, spot.x, spot.z)
+        assertNear(math.abs(v) - row.halfV, B.clear[1], 0.001, "banner " .. i .. " out past the row's side")
+        if u < 0 then
+            assertNear(u, -row.halfU, 0.001, "level with the far end")
+        else
+            assertNear(u, row.halfU + B.clear[1], 0.001, "the near end's out diagonally")
+        end
+        local key = (u > 0 and "+" or "-") .. (v > 0 and "+" or "-")
+        assertTrue(seen[key] == nil, "each corner once")
+        seen[key] = true
+        assertClearOfPlots(spot, plots, B.clear[#B.clear])
+    end
+    assertBannerRules(spots, polygon, split.showRect)
+end)
+
+test("192: a field's corner too near the plots gives way to the row's; a corner with no room has no banner", function()
+    setup()
+    local B = TCShowSite.BANNER
+    local showRect = { cx = 0, cz = 0, angle = 0, halfU = 60, halfV = 30 }
+    local plots = plotRow(4, -45, 110)
+    -- The field's rectangle hugs the row; its outline has room round it.
+    local ploughRect = { cx = 22.5, cz = 110, angle = 0, halfU = 87, halfV = 19.5 }
+    local polygon = rectPolygon(-100, 50, 150, 160)
+    local plan = { mode = TCShowSite.MODE.PAIR, showRect = showRect, ploughRect = ploughRect, plots = plots }
+    local spots = TCShowSite.pickBannerSpots(plan, polygon, nil)
+    assertEquals(#spots, 4)
+    local row = TCShowSite.getPlotRowRect(plots)
+    for _, spot in ipairs(spots) do
+        local u, v = TCShowSite.toLocal(row, spot.x, spot.z)
+        assertNear(math.abs(u) - row.halfU, B.clear[1], 0.001, "at the row's corner")
+        assertNear(math.abs(v) - row.halfV, B.clear[1], 0.001)
+    end
+
+    -- The field's edge right along the row's far side: no room at the far
+    -- corners, the near ones still have theirs.
+    polygon = rectPolygon(-100, 50, 150, 130)
+    spots = TCShowSite.pickBannerSpots(plan, polygon, nil)
+    assertEquals(#spots, 2)
+    for _, spot in ipairs(spots) do
+        assertTrue(spot.z < 92.5, "on the showground's side of the row")
+    end
+    assertBannerRules(spots, polygon, showRect)
+end)
+
+-- The ploughing match's onlookers -------------------------------------------------------------
+
+test("the match's onlookers: a group behind each plot, off its far edge, facing it, apart from the table and banners", function()
+    setup()
+    local W = TCShowSite.WATCHERS
+    local showRect = { cx = 0, cz = 0, angle = 0, halfU = 60, halfV = 30 }
+    local plots = plotRow(4, -45, 110)
+    local polygon = rectPolygon(-100, 50, 150, 200)
+    local plan = { mode = TCShowSite.MODE.PAIR, showRect = showRect, plots = plots }
+    local spots = TCShowSite.pickWatcherSpots(plan, polygon, {})
+    assertEquals(#spots, 4)
+    for i, spot in ipairs(spots) do
+        local plot = plots[i]
+        -- Behind it: past its far edge (away from the showground) by the
+        -- farther clearance, within its width.
+        assertNear(spot.z, plot.cz + plot.half + W.clear[1], 0.001, "onlookers " .. i .. " behind their plot")
+        assertTrue(math.abs(spot.x - plot.cx) < plot.half, "within the plot's width")
+        -- Facing the plot: a step forward brings them nearer.
+        assertNear(math.sin(spot.yaw), 0, 0.001)
+        assertNear(math.cos(spot.yaw), -1, 0.001)
+        assertClearOfPlots(spot, plots, W.clear[#W.clear])
+    end
+
+    -- Something placed just past where a group would stand: that group
+    -- goes to the nearer clearance.
+    local placed = { { x = spots[2].x, z = spots[2].z + 3.5 } }
+    local moved = TCShowSite.pickWatcherSpots(plan, polygon, placed)
+    assertEquals(#moved, 4)
+    assertNear(moved[2].z, plots[2].cz + plots[2].half + W.clear[2], 0.001)
+    for _, spot in ipairs(moved) do
+        assertTrue(math.sqrt((spot.x - placed[1].x) ^ 2 + (spot.z - placed[1].z) ^ 2) >= W.apart - 0.001,
+            "apart from what's placed")
+    end
+
+    -- No plots: none.
+    assertEquals(#TCShowSite.pickWatcherSpots({ showRect = showRect, plots = {} }, polygon, {}), 0)
+end)
+
+test("the match's onlookers with the field's edge right behind the plots: in front instead, facing in; none with no room", function()
+    setup()
+    local W = TCShowSite.WATCHERS
+    local showRect = { cx = 0, cz = 0, angle = 0, halfU = 60, halfV = 30 }
+    local plots = plotRow(4, -45, 110)
+    local plan = { mode = TCShowSite.MODE.PAIR, showRect = showRect, plots = plots }
+    local polygon = rectPolygon(-100, 50, 150, 130)
+    local spots = TCShowSite.pickWatcherSpots(plan, polygon, {})
+    assertEquals(#spots, 4)
+    for i, spot in ipairs(spots) do
+        assertNear(spot.z, plots[i].cz - plots[i].half - W.clear[1], 0.001, "onlookers " .. i .. " in front")
+        assertNear(math.cos(spot.yaw), 1, 0.001, "facing the plot")
+        assertTrue(edgeDistance(polygon, spot.x, spot.z) >= W.edge - 0.001)
+    end
+
+    -- The field hugging the plots all round: nobody.
+    assertEquals(#TCShowSite.pickWatcherSpots(plan, rectPolygon(-70, 90, 140, 130), {}), 0)
 end)

@@ -436,6 +436,48 @@ test("the show sets the plots out on its scene; each company can have one, farme
     assertEquals(TCPloughMatch.planPlots(4, 0)[1], S.FARMER)
 end)
 
+test("192: the sponsor's banners go on the scene at the set-out, from the kit's sponsor and the site's spots; none without a sponsor", function()
+    local world = setup()
+    world.engine.pickKit = function()
+        return { tractorXml = "tractor.xml", ploughXml = "plough.xml", sponsor = "FENDT" }
+    end
+    local asked = nil
+    world.tc.ShowSite.getBannerSpots = function(_, plan, desk)
+        asked = { plan = plan, desk = desk }
+        return { { x = 1, z = 2, yaw = 0.5 }, { x = 30, z = 40, yaw = 1 } }
+    end
+    showDay(world)
+    local sponsor = world.startOptions.sponsor
+    assertTrue(sponsor ~= nil)
+    assertEquals(sponsor.brand, "FENDT")
+    assertEquals(#sponsor.banners, 2)
+    assertEquals(sponsor.banners[2].x, 30)
+    assertEquals(asked.plan, world.plan, "the spots from the show's plan")
+    assertEquals(world.match.kitModels.sponsor, "FENDT", "the kit the plots get is the sponsor's")
+
+    -- A kit with no sponsor: no banners.
+    world = setup()
+    world.tc.ShowSite.getBannerSpots = function() return { { x = 1, z = 2, yaw = 0 } } end
+    showDay(world)
+    assertEquals(world.startOptions.sponsor, nil)
+    -- A sponsor but no room for a banner: none.
+    world = setup()
+    world.engine.pickKit = function()
+        return { tractorXml = "tractor.xml", ploughXml = "plough.xml", sponsor = "FENDT" }
+    end
+    world.tc.ShowSite.getBannerSpots = function() return {} end
+    showDay(world)
+    assertEquals(world.startOptions.sponsor, nil)
+end)
+
+test("192: every brand that can sponsor a show has its colour for the banners", function()
+    setup()
+    for _, brand in ipairs(TCPloughMatch.SPONSORS) do
+        local colours = TCPloughMatch.SPONSOR_COLOURS[brand]
+        assertTrue(colours ~= nil and colours.banner ~= nil, brand .. " has a banner colour")
+    end
+end)
+
 test("taking a plot: a company's, one a farm, a free one, until the match is over", function()
     local world = setup()
     local match = world.match

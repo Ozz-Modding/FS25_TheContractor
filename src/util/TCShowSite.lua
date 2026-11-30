@@ -528,3 +528,183 @@ function TCShowSite.pickRepSpot(plan, polygon, rules)
     end
     return best
 end
+
+-- 192: the ploughing match sponsor's banners ---------------------------------------------------
+
+-- Metres: a corner banner's clearance off the row of plots (each tried, the
+-- nearer where the farther has no room: REP_SPOT's, past 168's scoring
+-- margin and a turning tractor), how far in from the ploughing field's
+-- edge, how far off the showground, how far apart any two banners stand
+-- (and a corner's from the secretary's table), and the one by the
+-- secretary: deskSide beside them (away from their chalkboard,
+-- TCShowScene.PLOUGH_DESK's boardSide) and deskBack behind them, at least
+-- deskEdge in from the field's edge.
+TCShowSite.BANNER = { clear = { 9, 7 }, edge = 3, showground = 2, apart = 5, deskSide = 2.2, deskBack = 0.3,
+    deskEdge = 1 }
+
+-- Whether a banner can stand at (x, z) (pure): on the ploughing field, in
+-- from its edge, off the showground, and apart from those already placed.
+local function isBannerSpot(x, z, polygon, show, placed, rules, edge)
+    if not TCAuctionCrowd.pointInPolygon(x, z, polygon) or edgeDistance(polygon, x, z) < edge then
+        return false
+    end
+    if TCShowSite.rectDistance(show, x, z) < rules.showground then
+        return false
+    end
+    for _, other in ipairs(placed) do
+        local dx, dz = other.x - x, other.z - z
+        if dx * dx + dz * dz < rules.apart * rules.apart then
+            return false
+        end
+    end
+    return true
+end
+
+-- Where the ploughing match's sponsor's banners stand (pure): one beside
+-- the secretary (desk: pickRepSpot's spot, or nil for none), facing as
+-- they do, and one at each corner of the ploughing ground. With the plots
+-- on a field of their own (a PAIR plan) a corner is the field's (its
+-- largest rectangle's, plan.ploughRect), in from its edge; on one field
+-- with the showground, or where the field's corner won't do, it's the
+-- row of plots' corner, out diagonally by a clearance, or where the field's
+-- too tight for that, out past the row's side or its end. A corner banner
+-- faces the showground's middle. Each must be on the ploughing field
+-- (polygon: its outline), clear of its edge and the showground, and apart
+-- from the others; a corner with no room has none. Returns a list of
+-- { x, z, yaw }, the secretary's first; empty without plots.
+function TCShowSite.pickBannerSpots(plan, polygon, desk, rules)
+    rules = rules or TCShowSite.BANNER
+    local spots = {}
+    local row = TCShowSite.getPlotRowRect(plan ~= nil and plan.plots or nil)
+    local show = plan ~= nil and plan.showRect or nil
+    if row == nil or show == nil or polygon == nil or #polygon < 3 then
+        return spots
+    end
+    local placed = {}
+    if desk ~= nil then
+        -- The secretary's table is in the way of the others too.
+        table.insert(placed, { x = desk.x, z = desk.z })
+        local fx, fz = math.sin(desk.yaw), math.cos(desk.yaw)
+        -- The chalkboard's side is (fz, -fx): the banner on the other.
+        local x = desk.x - fz * rules.deskSide - fx * rules.deskBack
+        local z = desk.z + fx * rules.deskSide - fz * rules.deskBack
+        if isBannerSpot(x, z, polygon, show, {}, rules, rules.deskEdge) then
+            table.insert(spots, { x = x, z = z, yaw = desk.yaw })
+        end
+    end
+    for _, spot in ipairs(spots) do
+        table.insert(placed, spot)
+    end
+    local fieldRect = plan.mode == TCShowSite.MODE.PAIR and plan.ploughRect or nil
+    for _, corner in ipairs({ { -1, -1 }, { 1, -1 }, { 1, 1 }, { -1, 1 } }) do
+        local tries = {}
+        if fieldRect ~= nil then
+            -- The field's corner on the same side of the row as the row's own.
+            local rx, rz = TCShowSite.toWorld(row, corner[1] * row.halfU, corner[2] * row.halfV)
+            local best, bestDistance = nil, math.huge
+            for _, point in ipairs(TCShowSite.getCorners(fieldRect)) do
+                local dx, dz = point.x - rx, point.z - rz
+                if dx * dx + dz * dz < bestDistance then
+                    best, bestDistance = point, dx * dx + dz * dz
+                end
+            end
+            -- Pulled in from the edge, towards the field's middle.
+            local mx, mz = fieldRect.cx - best.x, fieldRect.cz - best.z
+            local length = math.sqrt(mx * mx + mz * mz)
+            if length > rules.edge then
+                local x = best.x + mx / length * rules.edge
+                local z = best.z + mz / length * rules.edge
+                if TCShowSite.rectDistance(row, x, z) >= rules.clear[#rules.clear] - 0.001 then
+                    table.insert(tries, { x = x, z = z })
+                end
+            end
+        end
+        -- Out diagonally; where the field's too tight for that, out past
+        -- the row's side, then its end, level with the corner.
+        for _, out in ipairs({ { 1, 1 }, { 0, 1 }, { 1, 0 } }) do
+            for _, clear in ipairs(rules.clear) do
+                local x, z = TCShowSite.toWorld(row, corner[1] * (row.halfU + clear * out[1]),
+                    corner[2] * (row.halfV + clear * out[2]))
+                table.insert(tries, { x = x, z = z })
+            end
+        end
+        for _, try in ipairs(tries) do
+            if isBannerSpot(try.x, try.z, polygon, show, placed, rules, rules.edge) then
+                local spot = { x = try.x, z = try.z, yaw = math.atan2(show.cx - try.x, show.cz - try.z) }
+                table.insert(spots, spot)
+                table.insert(placed, spot)
+                break
+            end
+        end
+    end
+    return spots
+end
+
+-- The ploughing match's onlookers ---------------------------------------------------------
+
+-- Metres: how far a group of onlookers stands off a plot's far edge (past
+-- 168's scoring margin and a turning tractor: each is tried, the nearer
+-- where the farther has no room), how far in from the ploughing field's
+-- edge, how far off the showground, and how far from the secretary's table,
+-- the banners and each other. `along`: where each plot's group stands along
+-- its edge, a share of half its side either way of the middle, taken in
+-- turn so the groups don't stand in a line.
+TCShowSite.WATCHERS = { clear = { 9, 7 }, edge = 3, showground = 2, apart = 5,
+    along = { -0.3, 0.2, -0.1, 0.35, -0.25, 0.05 } }
+
+-- Where the ploughing match's onlookers stand (pure): a group behind each
+-- plot, off its far edge (TCShowScene.getPlotFrames': away from the
+-- showground), facing the plot; where there's no room behind it, off its
+-- near edge, the crowd's side, facing in. Each on the ploughing field
+-- (polygon: its outline), in from its edge, off the showground and apart
+-- from those placed (the secretary's table and the banners: { x, z }) and
+-- from each other; a plot with no room has none. Returns a list of
+-- { x, z, yaw }, empty without plots.
+function TCShowSite.pickWatcherSpots(plan, polygon, placed, rules)
+    rules = rules or TCShowSite.WATCHERS
+    local spots = {}
+    local show = plan ~= nil and plan.showRect or nil
+    if show == nil or polygon == nil or #polygon < 3 then
+        return spots
+    end
+    local taken = {}
+    for _, other in ipairs(placed or {}) do
+        table.insert(taken, { x = other.x, z = other.z })
+    end
+    local function fits(x, z)
+        if not TCAuctionCrowd.pointInPolygon(x, z, polygon) or edgeDistance(polygon, x, z) < rules.edge then
+            return false
+        end
+        if TCShowSite.rectDistance(show, x, z) < rules.showground then
+            return false
+        end
+        for _, other in ipairs(taken) do
+            local dx, dz = other.x - x, other.z - z
+            if dx * dx + dz * dz < rules.apart * rules.apart then
+                return false
+            end
+        end
+        return true
+    end
+    local frames = TCShowScene.getPlotFrames({ plots = plan.plots, cx = show.cx, cz = show.cz })
+    for i, frame in ipairs(frames) do
+        local v = rules.along[(i - 1) % #rules.along + 1] * frame.size * 0.5
+        local tries = {}
+        for _, clear in ipairs(rules.clear) do
+            table.insert(tries, { u = frame.size + clear, face = -1 })
+        end
+        for _, clear in ipairs(rules.clear) do
+            table.insert(tries, { u = -clear, face = 1 })
+        end
+        for _, try in ipairs(tries) do
+            local x, z = TCShowScene.plotToWorld(frame, try.u, v)
+            if fits(x, z) then
+                local spot = { x = x, z = z, yaw = math.atan2(try.face * frame.dirX, try.face * frame.dirZ) }
+                table.insert(spots, spot)
+                table.insert(taken, spot)
+                break
+            end
+        end
+    end
+    return spots
+end

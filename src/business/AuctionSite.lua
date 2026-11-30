@@ -727,7 +727,9 @@ end
 -- plots, 164's, kept on the scene for every machine to mark out), pens
 -- (182: the small pens, 0 for none), breeders (188: the breeders' pens,
 -- TCShowScene's scene.breeders), ploughDesk (189: { x, z, yaw }, the
--- ploughing match secretary's table). Returns the text to print; self.site is
+-- ploughing match secretary's table), sponsor (192: { brand, banners = {
+-- { x, z, yaw } } }, the ploughing match sponsor's banners), ploughWatchers
+-- ({ { x, z, yaw } }, where the match's onlookers stand). Returns the text to print; self.site is
 -- set if it went up.
 function TheContractorAuctionSite:startOpen(fieldId, dressing, eventId, options)
     options = options or {}
@@ -766,6 +768,20 @@ function TheContractorAuctionSite:startOpen(fieldId, dressing, eventId, options)
     -- 189: where the ploughing match's secretary stands with their table.
     if options.ploughDesk ~= nil then
         scene.ploughDesk = { x = options.ploughDesk.x, z = options.ploughDesk.z, yaw = options.ploughDesk.yaw }
+    end
+    -- 192: the ploughing match sponsor's banners.
+    if options.sponsor ~= nil and options.sponsor.brand ~= nil then
+        scene.sponsor = { brand = options.sponsor.brand, banners = {} }
+        for _, banner in ipairs(options.sponsor.banners or {}) do
+            table.insert(scene.sponsor.banners, { x = banner.x, z = banner.z, yaw = banner.yaw })
+        end
+    end
+    -- The ploughing match's onlookers.
+    if options.ploughWatchers ~= nil and #options.ploughWatchers > 0 then
+        scene.ploughWatchers = {}
+        for _, spot in ipairs(options.ploughWatchers) do
+            table.insert(scene.ploughWatchers, { x = spot.x, z = spot.z, yaw = spot.yaw })
+        end
     end
     -- 188: the show's breeders' pens ({ length, depth, trailer, typeName }).
     if options.breeders ~= nil then
@@ -1453,6 +1469,23 @@ function TheContractorAuctionSite.saveScene(xmlFile, key, scene)
         setXMLFloat(xmlFile, key .. ".ploughDesk#z", desk.z)
         setXMLFloat(xmlFile, key .. ".ploughDesk#yaw", desk.yaw)
     end
+    -- 192: the ploughing match sponsor's banners.
+    if scene.sponsor ~= nil then
+        setXMLString(xmlFile, key .. ".sponsor#brand", scene.sponsor.brand)
+        for i, banner in ipairs(scene.sponsor.banners) do
+            local bannerKey = string.format("%s.sponsor.banner(%d)", key, i - 1)
+            setXMLFloat(xmlFile, bannerKey .. "#x", banner.x)
+            setXMLFloat(xmlFile, bannerKey .. "#z", banner.z)
+            setXMLFloat(xmlFile, bannerKey .. "#yaw", banner.yaw)
+        end
+    end
+    -- The ploughing match's onlookers.
+    for i, spot in ipairs(scene.ploughWatchers or {}) do
+        local spotKey = string.format("%s.ploughWatcher(%d)", key, i - 1)
+        setXMLFloat(xmlFile, spotKey .. "#x", spot.x)
+        setXMLFloat(xmlFile, spotKey .. "#z", spot.z)
+        setXMLFloat(xmlFile, spotKey .. "#yaw", spot.yaw)
+    end
     -- 188: the show's breeders' pens.
     for i, breeder in ipairs(scene.breeders or {}) do
         local breederKey = string.format("%s.breeder(%d)", key, i - 1)
@@ -1537,6 +1570,27 @@ function TheContractorAuctionSite.loadScene(xmlFile, key)
     local deskZ = getXMLFloat(xmlFile, key .. ".ploughDesk#z")
     if deskX ~= nil and deskZ ~= nil then
         scene.ploughDesk = { x = deskX, z = deskZ, yaw = getXMLFloat(xmlFile, key .. ".ploughDesk#yaw") or 0 }
+    end
+    -- 192: the ploughing match sponsor's banners.
+    local brand = getXMLString(xmlFile, key .. ".sponsor#brand")
+    if brand ~= nil and brand ~= "" then
+        scene.sponsor = { brand = brand, banners = {} }
+        i = 0
+        while hasXMLProperty(xmlFile, string.format("%s.sponsor.banner(%d)", key, i)) do
+            local bannerKey = string.format("%s.sponsor.banner(%d)", key, i)
+            table.insert(scene.sponsor.banners, { x = getXMLFloat(xmlFile, bannerKey .. "#x") or 0,
+                z = getXMLFloat(xmlFile, bannerKey .. "#z") or 0, yaw = getXMLFloat(xmlFile, bannerKey .. "#yaw") or 0 })
+            i = i + 1
+        end
+    end
+    -- The ploughing match's onlookers.
+    i = 0
+    while hasXMLProperty(xmlFile, string.format("%s.ploughWatcher(%d)", key, i)) do
+        local spotKey = string.format("%s.ploughWatcher(%d)", key, i)
+        scene.ploughWatchers = scene.ploughWatchers or {}
+        table.insert(scene.ploughWatchers, { x = getXMLFloat(xmlFile, spotKey .. "#x") or 0,
+            z = getXMLFloat(xmlFile, spotKey .. "#z") or 0, yaw = getXMLFloat(xmlFile, spotKey .. "#yaw") or 0 })
+        i = i + 1
     end
     return scene
 end
