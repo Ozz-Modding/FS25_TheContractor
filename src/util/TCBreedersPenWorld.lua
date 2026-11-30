@@ -80,22 +80,16 @@ end
 
 -- What's said ------------------------------------------------------------------------------------------
 
--- An animal's genetics as the stand shows them: "Quality 1.31, health ...".
-function TCBreedersPenWorld.formatGenetics(genetics)
-    local parts = {}
-    for _, trait in ipairs(TCBreedersPen.GENETICS) do
-        local value = genetics ~= nil and genetics[trait] or nil
-        if type(value) == "number" then
-            table.insert(parts, string.format(getText("tc_breeder_gene_" .. trait), value))
-        end
-    end
-    return table.concat(parts, ", ")
-end
-
 -- The breeder's line about one animal.
 function TCBreedersPenWorld.describeAnimal(entry)
     local info = entry.info
     local notes = {}
+    -- Its genetics as RL's overall rating, the figure RL shows beside the
+    -- animal (none without RL's genetics).
+    local overall = TCRealisticLivestock.getOverall(info.genetics)
+    if overall ~= nil then
+        table.insert(notes, string.format(getText("tc_breeder_genetics"), overall))
+    end
     if info.pregnant then
         table.insert(notes, getText("tc_breeder_pregnant"))
     end
@@ -109,8 +103,7 @@ function TCBreedersPenWorld.describeAnimal(entry)
     end
     return string.format(getText("tc_breeder_animal"), entry.title or "-", name, info.age or 0,
         math.floor((info.weight or 0) + 0.5), math.floor((info.health or 0) + 0.5),
-        #notes > 0 and (" " .. table.concat(notes, " ")) or "", TCBreedersPenWorld.formatGenetics(info.genetics),
-        money(entry.price))
+        #notes > 0 and (" " .. table.concat(notes, " ")) or "", money(entry.price))
 end
 
 -- The conversation ----------------------------------------------------------------------------------------

@@ -58,7 +58,7 @@ local function rlEnv(withDiseases)
             return self.sick == true
         end
     end
-    return { Animal = animal }
+    return { Animal = animal, RLGeneticsFormatter = { format = function() return {} end } }
 end
 
 local function newTrailer(clusters, def)

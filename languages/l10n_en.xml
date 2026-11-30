@@ -1029,15 +1029,11 @@
 		<text name="tc_breeder_others" text="Here's the rest of them."/>
 		<text name="tc_breeder_optionAnimal" text="%s, %d months: %s"/>
 		<text name="tc_breeder_optionJustLooking" text="Just looking, thanks"/>
-		<text name="tc_breeder_animal" text="%s.%s %d months old, %d kg, health %d%%.%s Genetics: %s. I'm asking %s."/>
+		<text name="tc_breeder_animal" text="%s.%s %d months old, %d kg, health %d%%.%s I'm asking %s."/>
 		<text name="tc_breeder_name" text="Name: %s."/>
+		<text name="tc_breeder_genetics" text="Genetics overall %d."/>
 		<text name="tc_breeder_pregnant" text="Carrying."/>
 		<text name="tc_breeder_lactating" text="In milk."/>
-		<text name="tc_breeder_gene_quality" text="quality %.2f"/>
-		<text name="tc_breeder_gene_health" text="health %.2f"/>
-		<text name="tc_breeder_gene_fertility" text="fertility %.2f"/>
-		<text name="tc_breeder_gene_metabolism" text="metabolism %.2f"/>
-		<text name="tc_breeder_gene_productivity" text="productivity %.2f"/>
 		<text name="tc_breeder_optionTake" text="I'll take it"/>
 		<text name="tc_breeder_optionOthers" text="Show me the others"/>
 		<text name="tc_breeder_optionNotToday" text="Not today"/>

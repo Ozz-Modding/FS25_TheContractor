@@ -13,6 +13,8 @@
 -- do call RL are detected once per loadMap, one flag each, and a missing
 -- function hides only what needs it, with one warning per session:
 --   diseases   Animal.getHasAnyDisease (a sick animal can't be shown)
+--   overall    RLGeneticsFormatter.format (the overall genetics rating the
+--              breeders give for an animal)
 -- Checked against refs/FS25_RealisticLivestockRM.
 --
 -- 173: RL's API for other mods (RealisticLivestockAPI, scripts/api/ in RL,
@@ -30,6 +32,9 @@ TCRealisticLivestock.MOD_NAMES = { "FS25_RealisticLivestockRM", "FS25_RealisticL
 -- The genetics RL keeps (1.0 is average; productivity only for milk, wool
 -- and egg animals).
 TCRealisticLivestock.GENETICS = { "quality", "health", "productivity", "metabolism", "fertility" }
+
+-- The label of RLGeneticsFormatter.format's Overall row.
+TCRealisticLivestock.OVERALL_LABEL = "rl_ui_overall"
 
 -- 173: the API's lowest version we use, and its functions we call.
 TCRealisticLivestock.API_MIN_VERSION = 1
@@ -78,6 +83,8 @@ function TCRealisticLivestock.detect()
     capabilities.loaded = true
     entryPoints.getHasAnyDisease = lookUp(env, "Animal", "getHasAnyDisease")
     capabilities.diseases = entryPoints.getHasAnyDisease ~= nil
+    entryPoints.formatGenetics = lookUp(env, "RLGeneticsFormatter", "format")
+    capabilities.overall = entryPoints.formatGenetics ~= nil
 end
 
 function TCRealisticLivestock.isLoaded()
@@ -86,6 +93,10 @@ end
 
 function TCRealisticLivestock.canReadDiseases()
     return capabilities.diseases == true
+end
+
+function TCRealisticLivestock.canReadOverall()
+    return capabilities.overall == true
 end
 
 -- Whether a cluster from a trailer is one of RL's animals.
@@ -141,6 +152,26 @@ function TCRealisticLivestock.readAnimal(animal)
         read.isSick = entryPoints.getHasAnyDisease(animal) == true
     end
     return read
+end
+
+-- An animal's overall genetics as RL shows it beside the animal (a whole
+-- number 0-99), or nil without RL's formatter or with no genetics. RL's own
+-- figure, from RLGeneticsFormatter.format's Overall row (RL's API has none),
+-- so it follows RL if RL changes how it's worked out.
+function TCRealisticLivestock.getOverall(genetics)
+    if not TCRealisticLivestock.canReadOverall() or type(genetics) ~= "table" then
+        return nil
+    end
+    local rows = entryPoints.formatGenetics(genetics)
+    if type(rows) ~= "table" then
+        return nil
+    end
+    for _, row in ipairs(rows) do
+        if type(row) == "table" and row.labelKey == TCRealisticLivestock.OVERALL_LABEL then
+            return readNumber(row.numericValue)
+        end
+    end
+    return nil
 end
 
 -- 173: RL's API ------------------------------------------------------------------------------

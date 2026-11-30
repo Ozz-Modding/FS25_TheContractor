@@ -1135,3 +1135,27 @@ test("a retired breeder's successor brings their stock, and a replaced trailer k
     assertEquals(pen.breeders[1].trailerIds[1], 777)
     assertTrue(not pen:isTrailer(world.trailer))
 end)
+
+test("the overall genetics is RL's own Overall row, and nothing without RL's formatter", function()
+    setup()
+    local given = nil
+    local env = { Animal = { getHasAnyDisease = function() return false end },
+        RLGeneticsFormatter = { format = function(genetics)
+        given = genetics
+        return { { labelKey = "rl_ui_overall", numericValue = 87 }, { labelKey = "rl_ui_health", numericValue = 60 } }
+    end } }
+    local getEnv = TCRealisticLivestock.getEnv
+    TCRealisticLivestock.getEnv = function() return env end
+    TCRealisticLivestock.detect()
+    local genetics = { quality = 1.3, health = 1.2 }
+    assertEquals(TCRealisticLivestock.getOverall(genetics), 87, "RL's figure")
+    assertTrue(given == genetics, "RL given the animal's genetics")
+    assertEquals(TCRealisticLivestock.getOverall(nil), nil, "no genetics")
+    env.RLGeneticsFormatter.format = function() return {} end
+    TCRealisticLivestock.detect()
+    assertEquals(TCRealisticLivestock.getOverall(genetics), nil, "no Overall row")
+    env.RLGeneticsFormatter = nil
+    TCRealisticLivestock.detect()
+    assertEquals(TCRealisticLivestock.getOverall(genetics), nil, "formatter gone")
+    TCRealisticLivestock.getEnv = getEnv
+end)
