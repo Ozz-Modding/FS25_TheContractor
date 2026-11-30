@@ -685,7 +685,7 @@ function TheContractorStaff:addCandidateToPool(options)
     local candidate = TheContractorWorker.new(id, nil, name, workSpeed, tierCapability, salary, age,
         growthPotential, birthPeriod, sicknessPropensity, skills, cleanliness)
     candidate.gender = gender
-    candidate.appearance = TCWorkerAppearance.roll(gender)
+    candidate.appearance = TCWorkerAppearance.roll(gender, age)
     candidate.adsSkills = adsSkills
     -- 118: hidden, server-only.
     candidate.temperament = TheContractorMorale.rollTemperament()
@@ -1879,7 +1879,12 @@ function TheContractorStaff:restoreLooks()
     local function restore(worker)
         worker.playerStyle = nil
         if isServer and TCWorkerAppearance.needsReroll(worker) then
-            worker.appearance = TCWorkerAppearance.roll(worker.gender)
+            -- An office member's age is worked out (ageAtHire plus service).
+            local age = worker.age
+            if age == nil and worker.ageAtHire ~= nil then
+                age = worker.ageAtHire + TheContractorStaff.getYearsOfService(worker)
+            end
+            worker.appearance = TCWorkerAppearance.roll(worker.gender, age)
             worker.playerStyle = nil
         end
     end

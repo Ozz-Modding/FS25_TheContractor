@@ -330,17 +330,18 @@ function TheContractorOffice:hire(farmId, role)
 
     local tc = g_currentMission.TheContractor
     local gender = TCWorkerAppearance.rollGender()
+    local ageAtHire = math.random(TheContractorOffice.AGE_MIN, TheContractorOffice.AGE_MAX)
     local member = {
         id = tc.Staff:takeWorkerId(),
         role = role,
         farmId = farmId,
         name = TheContractorStaff.generateName(gender),
         gender = gender,
-        appearance = TCWorkerAppearance.roll(gender),
+        appearance = TCWorkerAppearance.roll(gender, ageAtHire),
         salary = TheContractorOffice.getLevelSalary(role, 1),
         level = 1,
         hiredPeriod = TCCalendar.getPeriodIndex(),
-        ageAtHire = math.random(TheContractorOffice.AGE_MIN, TheContractorOffice.AGE_MAX),
+        ageAtHire = ageAtHire,
     }
 
     g_currentMission:addMoney(-firstPay, farmId, MoneyType.TC_WAGES, true, true)

@@ -34,10 +34,13 @@ TCWorkerPortrait.MODEL_YAW = 0
 TCWorkerPortrait.NODE_CHARACTER = 0
 TCWorkerPortrait.NODE_CAMERA = 1
 
-function TCWorkerPortrait.new(renderElement)
+-- cameraPosition, if given, replaces CAMERA_POSITION (the face ages dialog
+-- frames closer, on the face).
+function TCWorkerPortrait.new(renderElement, cameraPosition)
     local self = setmetatable({}, TCWorkerPortrait_mt)
 
     self.render = renderElement
+    self.cameraPosition = cameraPosition or TCWorkerPortrait.CAMERA_POSITION
     self.characterNode = nil
     self.graphics = nil
     -- Bumped on every load, so a load that finishes after being replaced is
@@ -163,7 +166,7 @@ function TCWorkerPortrait:setupScene()
     self.characterNode = getChildAt(root, TCWorkerPortrait.NODE_CHARACTER)
 
     local camera = getChildAt(root, TCWorkerPortrait.NODE_CAMERA)
-    local x, y, z = unpack(TCWorkerPortrait.CAMERA_POSITION)
+    local x, y, z = unpack(self.cameraPosition)
     setTranslation(camera, x, y, z)
     setRotation(camera, TCWorkerPortrait.CAMERA_PITCH, 0, 0)
 
