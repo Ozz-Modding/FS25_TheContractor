@@ -9213,112 +9213,43 @@ function MenuContractor:pickShowWorker()
     end, g_i18n:getText("tc_showWorker_pickWorker"), g_i18n:getText("tc_showEntry_title"), options)
 end
 
--- 167: entering, a step at a time (OptionDialogs): a husbandry, then a
--- class its animals can show in (or Best Kept Herd), then with
--- RealisticLivestock the animal. Checked here as the server will
--- (getEntryProblem), then sent; the list catches up when the server's
--- answer lands.
+-- 167: entering animals: a barn or (188) a livestock trailer of the
+-- farm's (picked first when it has more than one), then the entry form
+-- (TCShowEntryDialog): its animals in a table with what the judge reads,
+-- several entered at once. The list catches up when the server's answers
+-- land.
 function MenuContractor:enterShowAnimals()
     local farmId = g_currentMission:getFarmId()
-    -- 188: its husbandries, and its livestock trailers (animals loaded
-    -- already).
-    local husbandries = TCShowAnimals.getFarmSources(farmId)
-    if #husbandries == 0 then
+    local sources = TCShowAnimals.getFarmSources(farmId)
+    if #sources == 0 then
         InfoDialog.show(g_i18n:getText("tc_showEntry_noHusbandries"))
         return
     end
+    local function open(source)
+        TCShowEntryDialog.show(farmId, source, function(target)
+            target:refreshShowState()
+        end, self)
+    end
+    if #sources == 1 then
+        open(sources[1])
+        return
+    end
     local options = {}
-    for _, husbandry in ipairs(husbandries) do
+    for _, source in ipairs(sources) do
         local count = 0
-        for _, read in ipairs(TCShowAnimals.readSource(husbandry)) do
+        for _, read in ipairs(TCShowAnimals.readSource(source)) do
             count = count + read.count
         end
-        local key = TCShowAnimals.isTrailer(husbandry) and "tc_showEntry_trailerOption" or
+        local key = TCShowAnimals.isTrailer(source) and "tc_showEntry_trailerOption" or
             "tc_showEntry_husbandryOption"
-        table.insert(options, string.format(g_i18n:getText(key), TCShowAnimals.getSourceName(husbandry), count))
+        table.insert(options, string.format(g_i18n:getText(key), TCShowAnimals.getSourceName(source), count))
     end
     OptionDialog.show(function(index)
-        local husbandry = husbandries[index]
-        if husbandry ~= nil then
-            self:pickShowClass(farmId, husbandry)
+        local source = sources[index]
+        if source ~= nil then
+            open(source)
         end
     end, g_i18n:getText("tc_showEntry_pickHusbandry"), g_i18n:getText("tc_showEntry_title"), options)
-end
-
--- 188: late, only the classes on the ring's timetable (getWindowProblem).
-function MenuContractor:pickShowClass(farmId, husbandry)
-    local livestock = g_currentMission.TheContractor.ShowLivestock
-    local event = MenuContractor.getShow()
-    local function canEnter(classKey)
-        return event ~= nil and livestock:getWindowProblem(event, classKey) == nil
-    end
-    local classes = TheContractorShowLivestock.getHusbandryClasses(husbandry)
-    local choices, options = {}, {}
-    if TCShowAnimals.isHusbandry(husbandry) and canEnter(TCShowClasses.HERD_KEY) then
-        table.insert(choices, { classKey = TCShowClasses.HERD_KEY })
-        table.insert(options, TCShowClasses.getTitle(TCShowClasses.HERD_KEY))
-    end
-    for _, item in ipairs(classes) do
-        if canEnter(item.classKey) then
-            table.insert(choices, item)
-            table.insert(options, string.format(g_i18n:getText("tc_showEntry_classOption"),
-                TCShowClasses.getTitle(item.classKey), item.count))
-        end
-    end
-    if #choices == 0 then
-        InfoDialog.show(g_i18n:getText(TheContractorShowLivestock.PROBLEMS.noAnimal))
-        return
-    end
-    OptionDialog.show(function(index)
-        local choice = choices[index]
-        if choice == nil then
-            return
-        end
-        if choice.classKey == TCShowClasses.HERD_KEY or choice.animals[1].animal == nil then
-            self:sendShowEntry(farmId, choice.classKey, husbandry, nil)
-        else
-            self:pickShowAnimal(farmId, husbandry, choice)
-        end
-    end, string.format(g_i18n:getText("tc_showEntry_pickClass"), TCShowAnimals.getSourceName(husbandry)),
-        g_i18n:getText("tc_showEntry_title"), options)
-end
-
--- RealisticLivestock: the animal itself, by name (or its key), with what
--- the player can see of it in their own barn.
-function MenuContractor:pickShowAnimal(farmId, husbandry, choice)
-    local livestock = g_currentMission.TheContractor.ShowLivestock
-    local animals, options = {}, {}
-    for _, read in ipairs(choice.animals) do
-        if read.animal ~= nil and not livestock:isAnimalEntered(read.animal.key) then
-            table.insert(animals, read)
-            table.insert(options, string.format(g_i18n:getText("tc_showEntry_animalOption"),
-                read.animal.name or read.animal.key, read.age or 0, math.floor((read.health or 0) + 0.5)))
-        end
-    end
-    if #animals == 0 then
-        InfoDialog.show(g_i18n:getText(TheContractorShowLivestock.PROBLEMS.alreadyEntered))
-        return
-    end
-    OptionDialog.show(function(index)
-        local read = animals[index]
-        if read ~= nil then
-            self:sendShowEntry(farmId, choice.classKey, husbandry, read.animal.key)
-        end
-    end, string.format(g_i18n:getText("tc_showEntry_pickAnimal"), TCShowClasses.getTitle(choice.classKey)),
-        g_i18n:getText("tc_showEntry_title"), options)
-end
-
-function MenuContractor:sendShowEntry(farmId, classKey, husbandry, animalKey)
-    local livestock = g_currentMission.TheContractor.ShowLivestock
-    local problem = livestock:getEntryProblem(farmId, { classKey = classKey, husbandry = husbandry,
-        animalKey = animalKey })
-    if problem ~= nil then
-        InfoDialog.show(g_i18n:getText(problem))
-        return
-    end
-    g_client:getServerConnection():sendEvent(TCShowEntryEvent.newEnter(farmId, classKey,
-        NetworkUtil.getObjectId(husbandry), animalKey))
-    self:refreshShowState()
 end
 
 function MenuContractor:onClickShowWithdraw()

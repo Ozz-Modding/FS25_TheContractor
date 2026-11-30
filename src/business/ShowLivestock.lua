@@ -316,6 +316,151 @@ function TheContractorShowLivestock.getHusbandryClasses(husbandry)
     return classes
 end
 
+-- The entry form's rows for one of a farm's sources (every machine,
+-- TCShowEntryDialog), with what the judge reads of each:
+--   herd    Best Kept Herd (a husbandry only): { readings }
+--   animal  RL: one animal, { read, animalKey, breeding (whether its
+--           pregnancy or lactation counts in its class) }
+--   group   vanilla: a class's animals, entered by class (the judge takes
+--           the best of them on the day, findEntryAnimal): { read (that
+--           best one, judged as it stands), count }
+-- Each row also has kind, classKey, maxPicks (how many it can be entered
+-- now, past the farm's entries: 0 or 1, a group up to the class's limit)
+-- and problem (why it can't be entered, an l10n key, or nil). Animals with
+-- no class (too young, castrated) are left out; a sick one is shown, as
+-- the judge would turn it away. Herd first, then the classes in the map's
+-- order, an RL class's animals by name. Returns the rows and whether
+-- they're RL's animals.
+function TheContractorShowLivestock:getEntryRows(farmId, source, event)
+    local rows = {}
+    local isHusbandry = TCShowAnimals.isHusbandry(source)
+    local husbandryId = isHusbandry and NetworkUtil.getObjectId(source) or nil
+    local function getClassProblem(classKey)
+        if event == nil then
+            return PROBLEMS.noShow
+        end
+        local problem = self:getWindowProblem(event, classKey)
+        if problem == nil and self:countFarmEntries(farmId, classKey) >= TheContractorShowLivestock.getClassLimit(classKey) then
+            problem = PROBLEMS.limit
+        end
+        return problem
+    end
+    if isHusbandry then
+        local problem = getClassProblem(HERD_KEY)
+        table.insert(rows, { kind = "herd", classKey = HERD_KEY, readings = TCShowAnimals.readHerd(source),
+            problem = problem, maxPicks = problem == nil and 1 or 0 })
+    end
+
+    local animalSystem = g_currentMission.animalSystem
+    local productivity = isHusbandry and TCShowAnimals.getProductivity(source) or nil
+    local individual = false
+    local animalRows, groups = {}, {}
+    for _, read in ipairs(TCShowAnimals.readSource(source)) do
+        local class = TCShowClasses.getClassFor(animalSystem, read)
+        if class ~= nil and read.animal ~= nil then
+            individual = true
+            local problem = getClassProblem(class.key)
+            if read.animal.isSick then
+                problem = PROBLEMS.sick
+            elseif self:isAnimalEntered(read.animal.key) then
+                problem = PROBLEMS.alreadyEntered
+            end
+            table.insert(animalRows, { kind = "animal", classKey = class.key, read = read,
+                animalKey = read.animal.key, breeding = TCShowJudging.getBreedingBonus(class, read.animal) > 0,
+                problem = problem, maxPicks = problem == nil and 1 or 0 })
+        elseif class ~= nil then
+            local group = groups[class.key]
+            if group == nil then
+                group = { kind = "group", classKey = class.key, count = 0 }
+                groups[class.key] = group
+                table.insert(animalRows, group)
+            end
+            group.count = group.count + read.count
+            local score = TCShowJudging.scoreAnimal(class, read, productivity)
+            if group.bestScore == nil or score > group.bestScore then
+                group.read, group.bestScore = read, score
+            end
+        end
+    end
+    for _, row in ipairs(animalRows) do
+        if row.kind == "group" then
+            -- As getEntryProblem: a trailer's against all the farm's entries
+            -- in the class.
+            row.bestScore = nil
+            local left = row.count - self:countFarmEntries(farmId, row.classKey, husbandryId)
+            local room = TheContractorShowLivestock.getClassLimit(row.classKey) -
+                self:countFarmEntries(farmId, row.classKey)
+            row.problem = getClassProblem(row.classKey)
+            if row.problem == nil and left <= 0 then
+                row.problem = PROBLEMS.noAnimal
+            end
+            row.maxPicks = row.problem == nil and math.max(0, math.min(left, room)) or 0
+        end
+    end
+
+    local order = getClassOrder()
+    local function getName(row)
+        return row.read ~= nil and row.read.animal ~= nil and (row.read.animal.name or row.read.animal.key) or ""
+    end
+    for i, row in ipairs(animalRows) do
+        row.index = i
+    end
+    table.sort(animalRows, function(a, b)
+        local orderA, orderB = order[a.classKey] or math.huge, order[b.classKey] or math.huge
+        if orderA ~= orderB then
+            return orderA < orderB
+        end
+        local nameA, nameB = getName(a), getName(b)
+        if nameA ~= nameB then
+            return nameA < nameB
+        end
+        return a.index < b.index
+    end)
+    for _, row in ipairs(animalRows) do
+        row.index = nil
+        table.insert(rows, row)
+    end
+    return rows, individual
+end
+
+-- What stops one more of a row being picked on the entry form, or nil:
+-- picks is how many of each row (by index) are picked so far; the class's
+-- limit counts the farm's entries and every row picked in that class.
+function TheContractorShowLivestock:getPickProblem(farmId, rows, picks, index)
+    local row = rows[index]
+    if row == nil then
+        return PROBLEMS.noAnimal
+    end
+    if row.problem ~= nil then
+        return row.problem
+    end
+    local picked = 0
+    for i, other in ipairs(rows) do
+        if other.classKey == row.classKey then
+            picked = picked + (picks[i] or 0)
+        end
+    end
+    if self:countFarmEntries(farmId, row.classKey) + picked >= TheContractorShowLivestock.getClassLimit(row.classKey) then
+        return PROBLEMS.limit
+    end
+    if (picks[index] or 0) >= row.maxPicks then
+        return row.kind == "animal" and PROBLEMS.alreadyEntered or PROBLEMS.noAnimal
+    end
+    return nil
+end
+
+-- The entries the picks make: { { classKey, animalKey } }, a group's once
+-- for each pick, in the rows' order.
+function TheContractorShowLivestock.getPickedEntries(rows, picks)
+    local entries = {}
+    for i, row in ipairs(rows) do
+        for _ = 1, picks[i] or 0 do
+            table.insert(entries, { classKey = row.classKey, animalKey = row.animalKey })
+        end
+    end
+    return entries
+end
+
 local function getMinute()
     return math.floor((g_currentMission.environment.dayTime or 0) / 60000)
 end

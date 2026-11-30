@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<!-- The show's entry form, see TCShowEntryDialog.lua. Same dialog frame as
+     TCParkingSlotDialog.xml (anchorTopCenter profiles, so x positions are
+     each element's centre relative to the content container's top-centre).
+     Two tables, one shown: rlTable (RealisticLivestock, a row an animal)
+     and vanillaTable (a row a class). Each list spans -580px..580px; a
+     heading's centre is -580px + its column's left + half its width. Eight
+     35px rows show at once, so the lists end clear of the button bar;
+     vanilla's slider to their right shows there are more. Best Kept Herd's
+     row hides the stat cells and shows "herd" across them instead. -->
+<GUI onOpen="onOpen" onClose="onClose" onCreate="onCreate">
+    <GuiElement profile="newLayer"/>
+    <Bitmap profile="dialogFullscreenBg" id="dialogBg"/>
+    <GuiElement profile="fs25_dialogBg" id="dialogElement" size="1240px 620px">
+        <ThreePartBitmap profile="fs25_dialogBgMiddle"/>
+        <ThreePartBitmap profile="fs25_dialogBgTop"/>
+        <ThreePartBitmap profile="fs25_dialogBgBottom"/>
+        <GuiElement profile="fs25_dialogContentContainer">
+
+            <Text profile="fs25_dialogTitle" id="dialogTitleElement" position="0px -30px" text="$l10n_tc_showEntry_title"/>
+            <Text profile="tc_adDialogInfoText" id="headingText" position="0px -80px" text=""/>
+            <Text profile="tc_parkingSlotHint" id="hintText" position="0px -112px" size="1100px 48px" text=""/>
+
+            <!-- RealisticLivestock: name 36, class 202, age 498, health 564,
+                 weight 640, genetics 766 / 862 / 958, chip 1054. -->
+            <GuiElement profile="tc_showEntryTable" id="rlTable" position="0px 0px">
+                <Text profile="tc_showEntryColumn" size="160px 36px" position="-464px -150px" text="$l10n_tc_showEntryDialog_colAnimal"/>
+                <Text profile="tc_showEntryColumn" size="290px 36px" position="-233px -150px" text="$l10n_tc_showEntryDialog_colClass"/>
+                <Text profile="tc_showEntryColumn" size="60px 36px" position="-52px -150px" text="$l10n_tc_showEntryDialog_colAge"/>
+                <Text profile="tc_showEntryColumn" size="70px 36px" position="19px -150px" text="$l10n_tc_showStat_health"/>
+                <Text profile="tc_showEntryColumn" size="120px 36px" position="120px -150px" text="$l10n_tc_showEntryDialog_colWeight"/>
+                <Text profile="tc_showEntryColumn" size="90px 36px" position="231px -150px" text="$l10n_tc_showStat_quality"/>
+                <Text profile="tc_showEntryColumn" size="90px 36px" position="327px -150px" text="$l10n_tc_showStat_geneticHealth"/>
+                <Text profile="tc_showEntryColumn" size="90px 36px" position="423px -150px" text="$l10n_tc_showStat_geneticProductivity"/>
+
+                <SmoothList id="rlList" profile="tc_driverPickerList" position="0px -192px" size="1160px 280px">
+                    <ListItem profile="tc_tableListItem">
+                        <RoundCorner profile="tc_tableRowSurface"/>
+                        <Bitmap profile="tc_tableRowAccent"/>
+                        <RoundCorner profile="tc_rowCheckBox" name="checkBox"/>
+                        <Text profile="tc_listRowCellLeft" position="36px 0px" size="160px 32px" name="name"/>
+                        <Text profile="tc_listRowCellLeft" position="202px 0px" size="290px 32px" name="class"/>
+                        <Text profile="tc_listRowCellLeft" position="498px 0px" size="60px 32px" name="age"/>
+                        <Text profile="tc_listRowCellLeft" position="564px 0px" size="70px 32px" name="health"/>
+                        <Text profile="tc_listRowCellLeft" position="640px 0px" size="120px 32px" name="weight"/>
+                        <Text profile="tc_listRowCellLeft" position="766px 0px" size="90px 32px" name="quality"/>
+                        <Text profile="tc_listRowCellLeft" position="862px 0px" size="90px 32px" name="geneticHealth"/>
+                        <Text profile="tc_listRowCellLeft" position="958px 0px" size="90px 32px" name="geneticProductivity"/>
+                        <Text profile="tc_showEntryHerdCell" position="498px 0px" size="550px 32px" name="herd"/>
+                        <RoundCorner profile="tc_rowChip" position="1054px 0px" size="96px 20px" name="chip"/>
+                        <Text profile="tc_rowChipText" position="1054px 0px" size="96px 20px" name="chipText"/>
+                    </ListItem>
+                </SmoothList>
+                <ThreePartBitmap profile="tc_dialogSlider_box" position="592px -192px" size="6px 280px">
+                    <Slider profile="fs25_listSlider" dataElementId="rlList"/>
+                </ThreePartBitmap>
+            </GuiElement>
+
+            <!-- Vanilla (no name column: a row's class names its breed):
+                 class 36, count 462, age 558, health 664, productivity 770,
+                 picked 906, chip 1054. -->
+            <GuiElement profile="tc_showEntryTable" id="vanillaTable" position="0px 0px">
+                <Text profile="tc_showEntryColumn" size="420px 36px" position="-334px -150px" text="$l10n_tc_showEntryDialog_colClass"/>
+                <Text profile="tc_showEntryColumn" size="90px 36px" position="-73px -150px" text="$l10n_tc_showEntryDialog_colCount"/>
+                <Text profile="tc_showEntryColumn" size="100px 36px" position="28px -150px" text="$l10n_tc_showEntryDialog_colBestAge"/>
+                <Text profile="tc_showEntryColumn" size="100px 36px" position="134px -150px" text="$l10n_tc_showEntryDialog_colBestHealth"/>
+                <Text profile="tc_showEntryColumn" size="130px 36px" position="255px -150px" text="$l10n_tc_showStat_productivity"/>
+                <Text profile="tc_showEntryColumn" size="70px 36px" position="361px -150px" text="$l10n_tc_showEntryDialog_colPicked"/>
+
+                <SmoothList id="vanillaList" profile="tc_driverPickerList" position="0px -192px" size="1160px 280px">
+                    <ListItem profile="tc_tableListItem">
+                        <RoundCorner profile="tc_tableRowSurface"/>
+                        <Bitmap profile="tc_tableRowAccent"/>
+                        <RoundCorner profile="tc_rowCheckBox" name="checkBox"/>
+                        <Text profile="tc_listRowCellLeft" position="36px 0px" size="420px 32px" name="class"/>
+                        <Text profile="tc_listRowCellLeft" position="462px 0px" size="90px 32px" name="count"/>
+                        <Text profile="tc_listRowCellLeft" position="558px 0px" size="100px 32px" name="age"/>
+                        <Text profile="tc_listRowCellLeft" position="664px 0px" size="100px 32px" name="health"/>
+                        <Text profile="tc_listRowCellLeft" position="770px 0px" size="130px 32px" name="productivity"/>
+                        <Text profile="tc_showEntryHerdCell" position="462px 0px" size="438px 32px" name="herd"/>
+                        <Text profile="tc_listRowCellLeft" position="906px 0px" size="70px 32px" name="picked"/>
+                        <RoundCorner profile="tc_rowChip" position="1054px 0px" size="96px 20px" name="chip"/>
+                        <Text profile="tc_rowChipText" position="1054px 0px" size="96px 20px" name="chipText"/>
+                    </ListItem>
+                </SmoothList>
+                <ThreePartBitmap profile="tc_dialogSlider_box" position="592px -192px" size="6px 280px">
+                    <Slider profile="fs25_listSlider" dataElementId="vanillaList"/>
+                </ThreePartBitmap>
+            </GuiElement>
+
+            <Text profile="tc_adDialogInfoText" id="emptyText" position="0px -220px" text="$l10n_tc_showEntryDialog_nothing"/>
+        </GuiElement>
+
+        <BoxLayout profile="fs25_dialogButtonBox">
+            <Button profile="buttonOK" text="$l10n_tc_showEntryDialog_select" onClick="onClickOk" id="selectButton"/>
+            <Bitmap profile="fs25_dialogButtonBoxSeparator"/>
+            <Button profile="buttonActivate" text="$l10n_tc_showEntry_button" onClick="onClickEnter" id="enterButton"/>
+            <Bitmap profile="fs25_dialogButtonBoxSeparator"/>
+            <Button profile="buttonBack" text="$l10n_button_back" onClick="onClickBack" id="backButton"/>
+        </BoxLayout>
+    </GuiElement>
+</GUI>

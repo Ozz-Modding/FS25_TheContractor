@@ -672,10 +672,6 @@
 		<text name="tc_showEntry_pickHusbandry" text="Which of your husbandries are you showing from?"/>
 		<text name="tc_showEntry_husbandryOption" text="%s (%d animals)"/>
 		<text name="tc_showEntry_trailerOption" text="%s, trailer (%d animals)"/>
-		<text name="tc_showEntry_pickClass" text="Pick a class for the animals in %s."/>
-		<text name="tc_showEntry_classOption" text="%s (%d)"/>
-		<text name="tc_showEntry_pickAnimal" text="Which animal are you entering in %s?"/>
-		<text name="tc_showEntry_animalOption" text="%s, %d months, health %d%%"/>
 		<text name="tc_showEntry_fromHusbandry" text="from %s"/>
 		<text name="tc_showEntry_noHusbandries" text="You have no animals to show, in a barn or a livestock trailer."/>
 		<text name="tc_showEntry_none" text="No entries."/>
@@ -767,6 +763,31 @@
 		<text name="tc_ploughMatch_lockWorker" text="A hired worker is ploughing this plot: nobody else can drive its kit."/>
 		<text name="tc_ploughMatch_problemWorker" text="A worker is ploughing that plot."/>
 		<text name="tc_ploughMatch_cardBodyWorker" text="The ploughing match at %s's county show on Field %s: your worker's run on plot %s came %s with %s out of 100, in %s game minutes. Coverage %s, straightness %s, opening split %s, furrow angle %s, neat ends %s, outside the plot %s, tidiness %s. %s ploughed it for you. Scorecards for every plot are on the Show tab."/>
+		<text name="tc_showEntryDialog_hintRL" text="Select the animals to enter, then Enter. The judge looks at genetics first (1.00 is average), weight against the breed's target, health and age for the class; a pregnancy or lactation counts in some classes. Two a class, one herd."/>
+		<text name="tc_showEntryDialog_hintVanilla" text="Animals go in by class: select a class once for each you enter (two a class, one herd). On the day the judge takes your best of the class, shown here: health counts most, then age for the class and the barn's productivity."/>
+		<text name="tc_showEntryDialog_nothing" text="Nothing here can go in a class: animals need to be old enough, and not castrated."/>
+		<text name="tc_showEntryDialog_colAnimal" text="Animal"/>
+		<text name="tc_showEntryDialog_colClass" text="Class"/>
+		<text name="tc_showEntryDialog_colAge" text="Age (months)"/>
+		<text name="tc_showEntryDialog_colWeight" text="Weight (target), kg"/>
+		<text name="tc_showEntryDialog_colCount" text="Head"/>
+		<text name="tc_showEntryDialog_colBestAge" text="Best: age (months)"/>
+		<text name="tc_showEntryDialog_colBestHealth" text="Best: health"/>
+		<text name="tc_showEntryDialog_colPicked" text="Entering"/>
+		<text name="tc_showEntryDialog_weightOf" text="%d (%d)"/>
+		<text name="tc_showEntryDialog_herdStat" text="%s %s"/>
+		<text name="tc_showEntryDialog_times" text="x%d"/>
+		<text name="tc_showEntryDialog_select" text="Select"/>
+		<text name="tc_showEntryDialog_deselect" text="Deselect"/>
+		<text name="tc_showEntryDialog_addAnother" text="Add another"/>
+		<text name="tc_showEntryDialog_enter" text="Enter (%d)"/>
+		<text name="tc_showEntryDialog_chipSick" text="Sick"/>
+		<text name="tc_showEntryDialog_chipEntered" text="Entered"/>
+		<text name="tc_showEntryDialog_chipFull" text="Class full"/>
+		<text name="tc_showEntryDialog_chipNone" text="All entered"/>
+		<text name="tc_showEntryDialog_chipClosed" text="Closed"/>
+		<text name="tc_showEntryDialog_chipPregnant" text="Pregnant"/>
+		<text name="tc_showEntryDialog_chipInMilk" text="In milk"/>
 		<text name="tc_showEntry_pickWhat" text="What are you entering?"/>
 		<text name="tc_showEntry_optionAnimals" text="Animals"/>
 		<text name="tc_showEntry_optionWorker" text="A worker in the ploughing match"/>
@@ -2459,7 +2480,7 @@
 		<text name="tc_help_show_3_title" text="The Show tab"/>
 		<text name="tc_help_show_3" text="From the announcement to the day, and in the show's month, the Show tab has the day's timetable, the ring's (each class's time, and which is in the ring now), your livestock entries with the time each is judged, the ploughing plots and the results, this year's once they're in and last year's before. Enter animals from a barn or from a livestock trailer with them loaded: any class until 09:30 on the show day, then a class on the ring's timetable until it's called into the ring, or at the livestock steward's table by the drop-off zone. Enter one of your workers for the ploughing match up to a week before, or on the day at the match secretary's table. Withdraw an entry if you change your mind, while you could still enter it. Once it's judged, the Judge's card on an entry shows what the judge looked at, most important first, and the Scorecard on a ploughing plot shows how its run was marked."/>
 		<text name="tc_help_show_6_title" text="Livestock classes"/>
-		<text name="tc_help_show_6" text="Each breed (as your barn names it) shows in classes by age, in months. Pick one of your husbandries (or a livestock trailer with the animals loaded), then a class its animals can show in: up to two entries a class. The breeders enter their own premium stock, so a win is hard to come by, other farmers an animal or two, and farmers enter Best Kept Herd. A class with nobody in it doesn't run. The ring's timetable has the classes one after another from 10:00, about an hour each, each kind of animal's supreme champion after its classes, Best Kept Herd last. When a class is called its animals are brought into the ring and stand in a line while the judge walks it, then stand again in placing order: 1st, 2nd, 3rd and highly commended, a rosette notice for each of yours, before they go back. The best class winner of each kind of animal, with two or more of its classes run, is supreme champion. Entering doesn't bring your animals: on the day, bring them in one of your livestock trailers to the show's drop-off zone (the coned gravel area past the ring) and stop there, by their class at the latest. On the day, the livestock steward at the table by the drop-off zone (a chalkboard beside it) takes entries from a trailer of yours parked there: talk to them and pick from what's in it, until its class is called into the ring. At 09:00 you're sent a notice if any aren't there yet. An entry that isn't there then is a no-show, which costs nothing. Your animals stay in your trailer all day, out of it only in the ring for their class. The row of small pens by the ring holds other farmers' animals, with their rosettes once placed."/>
+		<text name="tc_help_show_6" text="Each breed (as your barn names it) shows in classes by age, in months. Pick one of your husbandries (or a livestock trailer with the animals loaded) and the entry form lists its animals with what the judge looks at (with RealisticLivestock each animal; without, each class with your best animal in it): select as many as you're entering, then Enter, up to two entries a class. The breeders enter their own premium stock, so a win is hard to come by, other farmers an animal or two, and farmers enter Best Kept Herd. A class with nobody in it doesn't run. The ring's timetable has the classes one after another from 10:00, about an hour each, each kind of animal's supreme champion after its classes, Best Kept Herd last. When a class is called its animals are brought into the ring and stand in a line while the judge walks it, then stand again in placing order: 1st, 2nd, 3rd and highly commended, a rosette notice for each of yours, before they go back. The best class winner of each kind of animal, with two or more of its classes run, is supreme champion. Entering doesn't bring your animals: on the day, bring them in one of your livestock trailers to the show's drop-off zone (the coned gravel area past the ring) and stop there, by their class at the latest. On the day, the livestock steward at the table by the drop-off zone (a chalkboard beside it) takes entries from a trailer of yours parked there: talk to them and pick from what's in it, until its class is called into the ring. At 09:00 you're sent a notice if any aren't there yet. An entry that isn't there then is a no-show, which costs nothing. Your animals stay in your trailer all day, out of it only in the ring for their class. The row of small pens by the ring holds other farmers' animals, with their rosettes once placed."/>
 		<text name="tc_help_show_7_title" text="How they're judged"/>
 		<text name="tc_help_show_7" text="With RealisticLivestock you enter the animal itself, and it's judged mostly on its genetics (quality and health, then productivity where its kind has it), its weight against its breed's target (heavier isn't better), its health and its age; a female carrying young, or a grown one in milk, does a little better. Without it, an entry is one of the breed and age from that husbandry, judged on its health, its age and how well the husbandry produces. A judge's eye means the best animal usually wins, but not always. Best Kept Herd is judged on a husbandry as it stood the day before (entered on the day, as it stood then): how well it produces, its food and the variety of it, straw, water, and how clean it's kept. No trailer is needed for it, one entry a company."/>
 		<text name="tc_help_show_8_title" text="The ploughing match"/>

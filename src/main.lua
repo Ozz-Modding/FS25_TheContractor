@@ -138,6 +138,7 @@ source(TheContractor.dir .. "src/gui/TCParkingSlotDialog.lua")
 source(TheContractor.dir .. "src/gui/TCJobDetailsDialog.lua")
 source(TheContractor.dir .. "src/gui/TCRepairQuoteDialog.lua")
 source(TheContractor.dir .. "src/gui/TCAuctionLotDialog.lua")
+source(TheContractor.dir .. "src/gui/TCShowEntryDialog.lua")
 source(TheContractor.dir .. "src/gui/TCDevDialog.lua")
 source(TheContractor.dir .. "src/hud/TCInboxHUD.lua")
 source(TheContractor.dir .. "src/business/Settings.lua")
@@ -585,6 +586,8 @@ function TheContractor:loadMap()
     TCRepairQuoteDialog.register()
     -- 138: an auction lot's card.
     TCAuctionLotDialog.register()
+    -- 167: the show's entry form.
+    TCShowEntryDialog.register()
     -- tcDebug dev: the testing dialog (jobs, the hitch test).
     TCDevDialog.register()
     TCParkingSlotActivatable.install()

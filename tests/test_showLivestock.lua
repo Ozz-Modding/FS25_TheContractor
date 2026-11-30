@@ -661,6 +661,127 @@ test("entering with RL: the animal by its key, in its own class, not sick, not t
     assertEquals(classes[1].count, 1)
 end)
 
+test("the entry form without RL: the herd, then a row a class with its best animal, picked up to the class's limit", function()
+    local world = setup(false)
+    local livestock = world.tc.ShowLivestock
+    local P = TheContractorShowLivestock.PROBLEMS
+    local barn = addHusbandry(world, { productivity = 0.8, clusters = {
+        cluster("COW_HOLSTEIN", 2, 20, 70), cluster("COW_HOLSTEIN", 1, 22, 95), cluster("COW_HOLSTEIN", 1, 40, 90),
+        cluster("COW_HOLSTEIN", 3, 1, 90),
+    } })
+    announce(world)
+    local event = world.tc.Show:getEvent()
+    local rows, individual = livestock:getEntryRows(1, barn, event)
+    assertTrue(not individual)
+    assertEquals(#rows, 3, "the herd and two classes; the calves have none")
+    assertEquals(rows[1].kind, "herd")
+    assertEquals(rows[1].readings.productivity, 0.8)
+    assertEquals(rows[2].kind, "group")
+    assertEquals(rows[2].classKey, "COW_HOLSTEIN:young")
+    assertEquals(rows[2].count, 3)
+    assertEquals(rows[2].read.health, 95, "the best of them")
+    assertEquals(rows[2].maxPicks, 2)
+    assertEquals(rows[3].classKey, "COW_HOLSTEIN:adult")
+    assertEquals(rows[3].maxPicks, 1, "only one cow")
+
+    local picks = {}
+    assertEquals(livestock:getPickProblem(1, rows, picks, 2), nil)
+    picks[2] = 2
+    assertEquals(livestock:getPickProblem(1, rows, picks, 2), P.limit, "two a class")
+    picks[3] = 1
+    assertEquals(livestock:getPickProblem(1, rows, picks, 3), P.noAnimal, "no second cow")
+    picks[1] = 1
+    local entries = TheContractorShowLivestock.getPickedEntries(rows, picks)
+    assertEquals(#entries, 4)
+    assertEquals(entries[1].classKey, TCShowClasses.HERD_KEY)
+    assertEquals(entries[2].classKey, "COW_HOLSTEIN:young")
+    assertEquals(entries[3].classKey, "COW_HOLSTEIN:young")
+    assertEquals(entries[2].animalKey, nil)
+    for _, entry in ipairs(entries) do
+        assertTrue(enter(world, 1, entry.classKey, barn, entry.animalKey) ~= nil, "each entered as picked")
+    end
+
+    rows = livestock:getEntryRows(1, barn, event)
+    assertEquals(rows[1].problem, P.limit, "one herd")
+    assertEquals(rows[2].problem, P.limit)
+    assertEquals(rows[2].maxPicks, 0)
+    assertEquals(livestock:getPickProblem(1, rows, {}, 2), P.limit)
+
+    -- Another barn's heifers: the class is full across the farm.
+    local shed = addHusbandry(world, { clusters = { cluster("COW_HOLSTEIN", 1, 20, 90) } })
+    rows = livestock:getEntryRows(1, shed, event)
+    assertEquals(rows[2].problem, P.limit)
+    -- Withdrawn, one goes back.
+    livestock:withdraw(1, livestock:getFarmEntries(1)[2].id)
+    rows = livestock:getEntryRows(1, barn, event)
+    assertEquals(rows[2].problem, nil)
+    assertEquals(rows[2].maxPicks, 1)
+end)
+
+test("the entry form with RL: an animal a row, by name in its class, sick and entered ones shown but not picked", function()
+    local world = setup(true)
+    local livestock = world.tc.ShowLivestock
+    local P = TheContractorShowLivestock.PROBLEMS
+    local barn = addHusbandry(world, { clusters = {
+        rlAnimal({ uniqueId = "100001", name = "Molly", age = 40, isLactating = true }),
+        rlAnimal({ uniqueId = "100002", name = "Daisy", age = 20 }),
+        rlAnimal({ uniqueId = "100003", name = "Bella", age = 20, sick = true }),
+        rlAnimal({ uniqueId = "100004", name = "Clover", age = 20 }),
+        rlAnimal({ uniqueId = "100005", name = "Ash", age = 20 }),
+        rlAnimal({ uniqueId = "100006", name = "Rex", age = 20, isCastrated = true, gender = "male",
+            subType = "BULL_HOLSTEIN" }),
+    } })
+    announce(world)
+    local event = world.tc.Show:getEvent()
+    enter(world, 1, "COW_HOLSTEIN:young", barn, rlKey("100004"))
+    local rows, individual = livestock:getEntryRows(1, barn, event)
+    assertTrue(individual)
+    assertEquals(#rows, 6, "the herd and five cows; the castrated bull has no class")
+    local names = {}
+    for i = 2, #rows do
+        names[i - 1] = rows[i].read.animal.name
+    end
+    assertEquals(table.concat(names, ","), "Ash,Bella,Clover,Daisy,Molly", "a class's by name, the young first")
+    assertEquals(rows[3].problem, P.sick)
+    assertEquals(rows[4].problem, P.alreadyEntered)
+    assertEquals(rows[6].classKey, "COW_HOLSTEIN:adult")
+    assertTrue(rows[6].breeding, "in milk counts for a cow")
+    assertTrue(not rows[2].breeding)
+
+    local picks = {}
+    assertEquals(livestock:getPickProblem(1, rows, picks, 3), P.sick)
+    assertEquals(livestock:getPickProblem(1, rows, picks, 2), nil)
+    picks[2] = 1
+    assertEquals(livestock:getPickProblem(1, rows, picks, 2), P.limit, "Clover's in, so Ash fills the class")
+    assertEquals(livestock:getPickProblem(1, rows, picks, 5), P.limit)
+    assertEquals(livestock:getPickProblem(1, rows, picks, 6), nil, "another class")
+    picks[6] = 1
+    local entries = TheContractorShowLivestock.getPickedEntries(rows, picks)
+    assertEquals(#entries, 2)
+    assertEquals(entries[1].animalKey, rlKey("100005"))
+    assertEquals(entries[2].animalKey, rlKey("100001"))
+    assertEquals(entries[2].classKey, "COW_HOLSTEIN:adult")
+end)
+
+test("the entry form: a trailer has no herd row; closed classes say so", function()
+    local world = setup(false)
+    local livestock = world.tc.ShowLivestock
+    local P = TheContractorShowLivestock.PROBLEMS
+    local trailer = addTrailer(world, { cluster("COW_HOLSTEIN", 1, 20, 100) }, { farmId = 1 })
+    assertEquals(livestock:getEntryRows(1, trailer, nil)[1].problem, P.noShow)
+    announce(world)
+    local event = world.tc.Show:getEvent()
+    local rows = livestock:getEntryRows(1, trailer, event)
+    assertEquals(#rows, 1)
+    assertEquals(rows[1].kind, "group")
+    assertEquals(rows[1].maxPicks, 1)
+    runToDay(world, SHOW_DAY)
+    setMinute(world, livestock.timetable[#livestock.timetable].from)
+    rows = livestock:getEntryRows(1, trailer, event)
+    assertEquals(rows[1].problem, P.closed)
+    assertEquals(rows[1].maxPicks, 0)
+end)
+
 test("188: entering from a livestock trailer, the animals loaded already; a herd entered on the day is read then", function()
     local world = setup(false)
     local livestock = world.tc.ShowLivestock
