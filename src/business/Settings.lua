@@ -147,8 +147,18 @@ TheContractorSettings.DEFINITIONS.farmingScale = {
     default = 2
 }
 
+-- Whether a job's tanks (seed, fertilizer, herbicide, net/twine/film and a
+-- hired worker's diesel) are filled from the farm's stock by themselves
+-- (TCJobSupplies.topUp). Off: nothing is ever put in for the player, and a
+-- job whose tank runs dry is held ("needsFill") until they fill it.
+TheContractorSettings.DEFINITIONS.autoRefill = {
+    values = { true, false },
+    strings = { g_i18n:getText("ui_on"), g_i18n:getText("ui_off") },
+    default = 1
+}
+
 TheContractorSettings.ITEMS = { "jobPayRate", "lateInvoices", "randomEvents", "nameStyle", "adsWorkshopMargin",
-    "adsFieldMargin", "farmerRetirements", "staffBreaks", "fieldWorkDone", "farmingScale" }
+    "adsFieldMargin", "farmerRetirements", "staffBreaks", "fieldWorkDone", "farmingScale", "autoRefill" }
 
 -- 086: whether parking slots show outside the construction menu too. A
 -- display preference, so it's a local item (below). onChanged runs on this
@@ -343,6 +353,11 @@ end
 function TheContractorSettings:getADSMargin(isFieldBreakdown)
     local id = isFieldBreakdown and "adsFieldMargin" or "adsWorkshopMargin"
     return self.values[id] / 100
+end
+
+-- Whether job tanks are filled from the farm's stock automatically.
+function TheContractorSettings:isAutoRefillOn()
+    return self.values.autoRefill ~= false
 end
 
 -- The share of a field (0-1) a job's field work counts as done at.

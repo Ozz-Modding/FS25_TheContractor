@@ -15,7 +15,10 @@
 --   below their pay. Loyalty falls LOYALTY_DISCOUNT_PER_YEAR per full year of
 --   service to LOYALTY_FLOOR, so long-serving staff are content with less
 --   than a newcomer would cost. Happy staff ask a little less, unhappy ones a
---   little more.
+--   little more. 195: a worker hired at the show's careers stand on a
+--   starter wage (worker.starterPay, its share of their market value then;
+--   server-only, saved) keeps that discount until loyalty's is bigger
+--   (getLoyaltyFactor), so they only ask for more as they get better.
 --
 -- Morale (056): the monthly drift target (TheContractorMorale.getTarget)
 -- moves by getMoraleTargetShift. Paid below expectation by more than
@@ -112,7 +115,13 @@ end
 
 function TheContractorPayReviews.getLoyaltyFactor(worker)
     local years = TheContractorStaff.getYearsOfService(worker)
-    return math.max(TheContractorPayReviews.LOYALTY_FLOOR, 1 - TheContractorPayReviews.LOYALTY_DISCOUNT_PER_YEAR * years)
+    local loyalty = math.max(TheContractorPayReviews.LOYALTY_FLOOR,
+        1 - TheContractorPayReviews.LOYALTY_DISCOUNT_PER_YEAR * years)
+    -- 195: a starter wage's discount, until loyalty's is bigger.
+    if worker.starterPay ~= nil then
+        return math.min(loyalty, worker.starterPay)
+    end
+    return loyalty
 end
 
 function TheContractorPayReviews.getMoodFactor(worker)
@@ -384,6 +393,10 @@ function TheContractorPayReviews.writeXML(xmlFile, key, worker)
     if worker.lastReviewPeriod ~= nil then
         setXMLInt(xmlFile, key .. "#lastReviewPeriod", worker.lastReviewPeriod)
     end
+    -- 195.
+    if worker.starterPay ~= nil then
+        setXMLFloat(xmlFile, key .. "#starterPay", worker.starterPay)
+    end
 end
 
 -- A candidate asks for their market value, so expects just that.
@@ -394,6 +407,7 @@ function TheContractorPayReviews.readXML(xmlFile, key, worker)
     end
     worker.expectedSalary = math.max(worker.salary, getXMLFloat(xmlFile, key .. "#expectedSalary") or worker.salary)
     worker.lastReviewPeriod = getXMLInt(xmlFile, key .. "#lastReviewPeriod")
+    worker.starterPay = getXMLFloat(xmlFile, key .. "#starterPay")
 end
 
 -- A save from before 058: pay what they're effectively paid today (their

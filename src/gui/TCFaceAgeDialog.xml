@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<!-- Face ages dev dialog (tcDebug faceAges), see TCFaceAgeDialog.lua. Same
+     dialog frame as TCEditPersonDialog.xml: anchorTopCenter profiles, so x
+     positions are each element's centre relative to the content
+     container's top-centre. Which face, the portrait, then the age box.
+     Texts are set from the Lua: a testing tool, so plain English, not l10n. -->
+<GUI onOpen="onOpen" onClose="onClose" onCreate="onCreate">
+    <GuiElement profile="newLayer"/>
+    <Bitmap profile="dialogFullscreenBg" id="dialogBg"/>
+    <GuiElement profile="fs25_dialogBg" id="dialogElement" size="820px 820px">
+        <ThreePartBitmap profile="fs25_dialogBgMiddle"/>
+        <ThreePartBitmap profile="fs25_dialogBgTop"/>
+        <ThreePartBitmap profile="fs25_dialogBgBottom"/>
+        <GuiElement profile="fs25_dialogContentContainer">
+
+            <Text profile="fs25_dialogTitle" id="dialogTitleElement" position="0px -30px" text="The Contractor: face ages"/>
+            <Text profile="tc_editWorkerLabel" id="counterText" position="0px -75px" text=""/>
+            <Text profile="tc_editWorkerHint" id="faceText" position="0px -105px" size="760px 28px" text=""/>
+
+            <Render profile="tc_faceAgePortrait" id="portraitRender" position="0px -140px"/>
+
+            <Text profile="tc_editWorkerLabel" position="0px -552px" text="Minimum age"/>
+            <TextInput profile="tc_faceAgeInput" id="ageInput" position="0px -585px" maxCharacters="3"
+                onEnterPressed="onEnterPressed" onEscPressed="onEscPressed" enterWhenClickOutside="false"
+                imeTitle="Minimum age" imeDescription="" imePlaceholder="">
+                <ThreePartBitmap profile="fs25_textInputBg"/>
+            </TextInput>
+
+            <Text profile="tc_devStatusText" id="statusText" position="0px -645px" size="760px 44px" text=""/>
+        </GuiElement>
+
+        <BoxLayout profile="fs25_dialogButtonBox">
+            <Button profile="buttonOK" text="Next" onClick="onClickOk" id="nextButton"/>
+            <Bitmap profile="fs25_dialogButtonBoxSeparator"/>
+            <Button profile="buttonActivate" text="Previous" onClick="onClickPrevious" id="previousButton"/>
+            <Bitmap profile="fs25_dialogButtonBoxSeparator"/>
+            <Button profile="buttonExtra1" text="Log ages" onClick="onClickLog" id="logButton"/>
+            <Bitmap profile="fs25_dialogButtonBoxSeparator"/>
+            <Button profile="buttonBack" text="$l10n_button_back" onClick="onClickBack" id="backButton"/>
+        </BoxLayout>
+    </GuiElement>
+</GUI>

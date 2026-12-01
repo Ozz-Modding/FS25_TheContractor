@@ -48,6 +48,13 @@ TheContractorJobs.COMPLETION_THRESHOLD_PERCENTAGE = 100
 -- at the ends of its runs that the AI never goes back for.
 TheContractorJobs.FINISHED_COURSE_THRESHOLD_PERCENTAGE = 85
 
+-- Any other field job is done at this once its hired worker's AI has driven
+-- the whole course: vanilla's course doesn't reach every corner and edge of
+-- an awkward field, and the same course driven again misses the same
+-- strips. Like every threshold here it's the progress the player sees
+-- (already scaled by the fieldWorkDone setting).
+TheContractorJobs.FINISHED_COURSE_FIELD_THRESHOLD_PERCENTAGE = 92
+
 -- 076: that threshold leaves a strip unworked (vanilla's SUCCESS_FACTOR
 -- leniency), and players like to finish the field off. A player-driven
 -- job's field stays workable this long after it completes (TCFieldAccess),
@@ -188,10 +195,11 @@ end
 -- for ready now. auctionId (141) is an attend job's auction (Job.auctionId).
 -- lotInspection (152) is an auction lot to inspect's (TCLotInspections).
 -- offerSource is what brought an hourly-roll offer (Job.offerSource).
+-- dumpSite (075) is a fly-tipping job's job.dumpSite.
 function TheContractorJobs:createJob(farmId, jobType, fieldId, requiredSkillLevel, targetPeriod, targetDayInPeriod,
                                       price, equipmentAvailable, fruitTypeName, deadlineDay, includesHaulage,
                                       deliveryStation, startState, workshop, spill, yardDelivery, yardHaul, refuel,
-                                      readyDay, auctionId, lotInspection, offerSource)
+                                      readyDay, auctionId, lotInspection, offerSource, dumpSite)
     if not g_currentMission:getIsServer() then
         return nil
     end
@@ -226,6 +234,7 @@ function TheContractorJobs:createJob(farmId, jobType, fieldId, requiredSkillLeve
     job.auctionId = auctionId
     job.lotInspection = lotInspection
     job.offerSource = offerSource
+    job.dumpSite = dumpSite
     -- 110: after workshop, spill, the yard jobs, a refuel and a lot
     -- inspection, which decide it.
     local farmers = g_currentMission.TheContractor.Farmers
@@ -1345,9 +1354,10 @@ function TheContractorJobs:isFieldProtected(fieldId)
     if auctionSite ~= nil and auctionSite:isFieldInUse(fieldId) then
         return true
     end
-    -- 137: and an auction's, from its announcement until it's over.
-    local auctions = tc ~= nil and tc.Auctions or nil
-    if auctions ~= nil and auctions:isFieldInUse(fieldId) then
+    -- 137: and an auction's (163: any day out's), from its announcement
+    -- until it's over.
+    local publicEvents = tc ~= nil and tc.PublicEvents or nil
+    if publicEvents ~= nil and publicEvents:isFieldInUse(fieldId) then
         return true
     end
     -- 076: a job just done keeps its field while its player finishes it
@@ -1565,7 +1575,7 @@ end
 -- isForced (the tcJob state console command) skips the field-done and
 -- delivered checks: everything else happens as on a real finish.
 -- courseFinished (184): the hired worker's AI has driven its whole course
--- (Dispatch:onAIJobStopped), which lowers the bar for a spreading job.
+-- (Dispatch:onAIJobStopped), which lowers the bar (getDoneThreshold).
 function TheContractorJobs:completeJob(job, isForced, courseFinished)
     if not g_currentMission:getIsServer() then
         return
@@ -1704,13 +1714,16 @@ function TheContractorJobs.isSpreadingJob(job)
 end
 
 -- The progress (0-100, as the player sees it) a job's field work counts as
--- done at: all of it, or (184) less for a spreading job whose worker has
--- driven the whole course.
+-- done at: all of it, or less once a hired worker has driven the whole
+-- course (184's spreading jobs lower still).
 function TheContractorJobs.getDoneThreshold(job, courseFinished)
-    if courseFinished and TheContractorJobs.isSpreadingJob(job) then
+    if not courseFinished then
+        return TheContractorJobs.COMPLETION_THRESHOLD_PERCENTAGE
+    end
+    if TheContractorJobs.isSpreadingJob(job) then
         return TheContractorJobs.FINISHED_COURSE_THRESHOLD_PERCENTAGE
     end
-    return TheContractorJobs.COMPLETION_THRESHOLD_PERCENTAGE
+    return TheContractorJobs.FINISHED_COURSE_FIELD_THRESHOLD_PERCENTAGE
 end
 
 -- 141: a job with nothing riding on it (JOB_TYPES' noConsequences).
@@ -1922,6 +1935,12 @@ function TheContractorJobs.writeJob(streamId, job)
     TCLotInspections.writeStream(streamId, job.lotInspection)
     -- "" stands in for no offer source.
     streamWriteString(streamId, job.offerSource or "")
+    -- 075.
+    streamWriteBool(streamId, job.dumpSite ~= nil)
+    if job.dumpSite ~= nil then
+        streamWriteFloat32(streamId, job.dumpSite.x)
+        streamWriteFloat32(streamId, job.dumpSite.z)
+    end
 end
 
 -- 100: what a client needs of a workshop job (the uniqueIds stay on the
@@ -2125,6 +2144,9 @@ function TheContractorJobs.readJob(streamId)
     job.lotInspection = TCLotInspections.readStream(streamId)
     local offerSource = streamReadString(streamId)
     job.offerSource = offerSource ~= "" and offerSource or nil
+    if streamReadBool(streamId) then
+        job.dumpSite = { x = streamReadFloat32(streamId), z = streamReadFloat32(streamId) }
+    end
 
     return job
 end
@@ -2289,6 +2311,11 @@ function TheContractorJobs:loadFromXMLFile(xmlFile)
                 debrisIndex = debrisIndex + 1
             end
             job.debrisDisposed = Utils.getNoNil(getXMLInt(xmlFile, jobKey .. "#debrisDisposed"), 0)
+            local dumpX = getXMLFloat(xmlFile, jobKey .. ".dumpSite#x")
+            local dumpZ = getXMLFloat(xmlFile, jobKey .. ".dumpSite#z")
+            if dumpX ~= nil and dumpZ ~= nil then
+                job.dumpSite = { x = dumpX, z = dumpZ }
+            end
             job.graceRemainingMs = getXMLFloat(xmlFile, jobKey .. "#graceRemainingMs")
             job.workshop = TheContractorJobs.loadWorkshop(xmlFile, jobKey .. ".workshop")
             job.spill = TheContractorCropSpill.loadFromXML(xmlFile, jobKey .. ".spill")
@@ -2635,6 +2662,10 @@ function TheContractorJobs:saveToXmlFile(xmlFile)
             if job.debrisDisposed > 0 then
                 setXMLInt(xmlFile, jobKey .. "#debrisDisposed", job.debrisDisposed)
             end
+            if job.dumpSite ~= nil then
+                setXMLFloat(xmlFile, jobKey .. ".dumpSite#x", job.dumpSite.x)
+                setXMLFloat(xmlFile, jobKey .. ".dumpSite#z", job.dumpSite.z)
+            end
             if job.graceRemainingMs ~= nil then
                 setXMLFloat(xmlFile, jobKey .. "#graceRemainingMs", job.graceRemainingMs)
             end
@@ -2911,7 +2942,6 @@ function TheContractorJobs.registerConsoleCommands()
     -- and machines come home as they would from the Unallocate button.
     TCConsole.register("debug", "removeJob", {
         args = "<jobId>",
-        devPanel = true,
         description = "Delete a job as if it never was (unallocated first if it has a crew)",
         run = function(farmId, args)
             local jobId = tonumber(args[1])

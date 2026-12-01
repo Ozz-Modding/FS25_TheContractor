@@ -242,7 +242,10 @@ end
 -- by its gate where it can) and clears it for the crop. Returns the site
 -- (with its treatment), or nil if it can't (not the server, no boundary,
 -- nowhere suitable). Refused fields are left out before this (isUsableField).
-function TCSiteClearance.paintDumpSite(field, random)
+-- chooseSite (optional) picks one of every spot that would do
+-- (TCJoyriderRuts.planDumpSites, the gate's first) instead: 075 takes the
+-- flattest, so the pile doesn't roll.
+function TCSiteClearance.paintDumpSite(field, random, chooseSite)
     if not g_currentMission:getIsServer() or field == nil then
         return nil
     end
@@ -251,7 +254,13 @@ function TCSiteClearance.paintDumpSite(field, random)
     if field.getTeleportPosition ~= nil then
         gateX, gateZ = field:getTeleportPosition()
     end
-    local site = TCJoyriderRuts.planDumpSite(boundary, gateX, gateZ, random)
+    local site
+    if chooseSite ~= nil then
+        local sites = TCJoyriderRuts.planDumpSites(boundary, gateX, gateZ, random)
+        site = #sites > 0 and chooseSite(sites) or nil
+    else
+        site = TCJoyriderRuts.planDumpSite(boundary, gateX, gateZ, random)
+    end
     if site == nil then
         return nil
     end

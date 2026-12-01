@@ -64,12 +64,12 @@ TheContractorStaff.SALARIED_SKILL_COUNT = 2
 
 -- Tractor experience is a ladder (small -> medium -> large), rolled the way
 -- growth would have built it (see rollTierCapability): the worker's biggest
--- size comes from TOP_TIER_WEIGHTS (no tier: not certified on any, the keys
--- stay absent from tierCapability per Worker.lua's convention), and every
--- size below it is at CERTIFY_THRESHOLD or more.
+-- size comes from TOP_TIER_WEIGHTS, and every size below it is at
+-- CERTIFY_THRESHOLD or more. Every candidate can drive a small tractor, at
+-- MIN_SMALL_RATING or better (the user's call: no one is hired who can't).
+TheContractorStaff.MIN_SMALL_RATING = 3
 TheContractorStaff.TOP_TIER_WEIGHTS = {
-    { tier = nil, weight = 0.05 },
-    { tier = "small", weight = 0.25 },
+    { tier = "small", weight = 0.3 },
     { tier = "medium", weight = 0.35 },
     { tier = "large", weight = 0.35 },
 }
@@ -87,13 +87,13 @@ TheContractorStaff.TOP_TIER_WEIGHTS = {
 -- large-scale 39% / 30% / ~2.85k, small-scale 10% / 5% / ~2.61k.
 TheContractorStaff.FARMING_SCALE_TIERS = {
     small = {
-        full = { 0.05, 0.4, 0.4, 0.15 },
-        young = { 0.35, 0.5, 0.15, 0 },
+        full = { 0.45, 0.4, 0.15 },
+        young = { 0.85, 0.15, 0 },
         largeRatingRolls = 1,
     },
     large = {
-        full = { 0.03, 0.12, 0.3, 0.55 },
-        young = { 0.25, 0.35, 0.3, 0.1 },
+        full = { 0.15, 0.3, 0.55 },
+        young = { 0.6, 0.3, 0.1 },
         largeRatingRolls = 2,
     },
 }
@@ -118,8 +118,7 @@ TheContractorStaff.SPECIALISMS_MAX = 2
 TheContractorStaff.EXPERIENCE_FULL_AGE = 35
 TheContractorStaff.YOUNG_WORK_SPEED_MAX = 4
 TheContractorStaff.YOUNG_TOP_TIER_WEIGHTS = {
-    { tier = nil, weight = 0.35 },
-    { tier = "small", weight = 0.45 },
+    { tier = "small", weight = 0.8 },
     { tier = "medium", weight = 0.2 },
     { tier = "large", weight = 0 },
 }
@@ -386,11 +385,43 @@ function TheContractorStaff:getWorkersCapableOfTier(farmId, tier)
 end
 
 -- The pool any farm can currently hire from (017's Staff UI browse list).
-function TheContractorStaff:getCandidatePool()
+-- 171: farmId (optional) leaves out the candidates kept for another farm
+-- (the show's careers stand); without it, every candidate.
+function TheContractorStaff:getCandidatePool(farmId)
     local result = {}
     for _, candidate in pairs(self.candidatePool) do
-        table.insert(result, candidate)
+        if farmId == nil or TheContractorStaff.isCandidateFor(candidate, farmId) then
+            table.insert(result, candidate)
+        end
     end
+    return result
+end
+
+-- 171: whether a farm can see and hire a candidate: one kept for a farm
+-- (keptForFarmId, from before 195) is that farm's alone. 195: one at the
+-- show (showId) is met there and hired only by talking to them
+-- (hireWorker's atShow), so they're nobody's to see in the pool.
+function TheContractorStaff.isCandidateFor(candidate, farmId)
+    if candidate.showId ~= nil then
+        return false
+    end
+    return candidate.keptForFarmId == nil or candidate.keptForFarmId == farmId
+end
+
+-- 195: the candidates at a show (every machine), in their spots' order.
+function TheContractorStaff:getShowCandidates(showId)
+    local result = {}
+    for _, candidate in pairs(self.candidatePool) do
+        if showId ~= nil and candidate.showId == showId then
+            table.insert(result, candidate)
+        end
+    end
+    table.sort(result, function(a, b)
+        if (a.showSpot or 0) ~= (b.showSpot or 0) then
+            return (a.showSpot or 0) < (b.showSpot or 0)
+        end
+        return a.id < b.id
+    end)
     return result
 end
 
@@ -446,7 +477,7 @@ local function rollTopTier(experience, scaleTiers)
             return entry.tier
         end
     end
-    return nil
+    return TheContractorStaff.TOP_TIER_WEIGHTS[1].tier
 end
 
 -- See TOP_TIER_WEIGHTS. Sizes below the top one are CERTIFY_THRESHOLD-10
@@ -458,9 +489,6 @@ function TheContractorStaff.rollTierCapability(experience, scale)
     local tierCapability = {}
     local scaleTiers = TheContractorStaff.FARMING_SCALE_TIERS[scale or TheContractorStaff.getFarmingScale()]
     local topTier = rollTopTier(experience or 1, scaleTiers)
-    if topTier == nil then
-        return tierCapability
-    end
     local largeRatingRolls = scaleTiers ~= nil and scaleTiers.largeRatingRolls or 1
 
     local threshold, maxRating = TheContractorStaff.CERTIFY_THRESHOLD, TheContractorWorker.MAX_SKILL
@@ -472,9 +500,10 @@ function TheContractorStaff.rollTierCapability(experience, scale)
                 cap = math.min(cap, threshold - 1)
             end
             local rolls = tier == "large" and largeRatingRolls or 1
-            local rating = 1
+            local floor = tier == TheContractorWorker.TIERS[1] and TheContractorStaff.MIN_SMALL_RATING or 1
+            local rating = floor
             for _ = 1, rolls do
-                rating = math.max(rating, math.random(1, cap))
+                rating = math.max(rating, math.random(floor, cap))
             end
             tierCapability[tier] = rating
             break
@@ -483,6 +512,20 @@ function TheContractorStaff.rollTierCapability(experience, scale)
         below = tierCapability[tier]
     end
     return tierCapability
+end
+
+-- See MIN_SMALL_RATING: raises a small rating under it (or none at all)
+-- to it, for a save from before the minimum. Whether it changed anything.
+-- A size above small needs small at CERTIFY_THRESHOLD already, so the
+-- ladder still holds.
+function TheContractorStaff.applyMinSmallRating(tierCapability)
+    local small = TheContractorWorker.TIERS[1]
+    local rating = tierCapability[small]
+    if rating ~= nil and rating >= TheContractorStaff.MIN_SMALL_RATING then
+        return false
+    end
+    tierCapability[small] = TheContractorStaff.MIN_SMALL_RATING
+    return true
 end
 
 -- 044: see SKILL_BASE_MIN/SPECIALISM_MIN above, and 157's YOUNG_ limits.
@@ -610,30 +653,39 @@ end
 -- broadcasting to all clients (see file header — every client needs to see
 -- the same shared pool, not just the farm that happens to be looking at it).
 -- No-ops (returns nil) if the pool is already at POOL_MAX_SIZE.
-function TheContractorStaff:addCandidateToPool()
+--
+-- 171: options (optional): age (instead of rollAge), and keptForFarmId and
+-- keptUntilDay for a candidate kept for one farm until that day (the show's
+-- careers stand before 195). A kept candidate isn't counted against
+-- POOL_MAX_SIZE, nor stopped by it. 195: showId and showSpot for one met
+-- at the show (not counted either), experienceAge (their stats rolled for
+-- that age's experience, not their own) and payFactor (what they ask, of
+-- their market value).
+function TheContractorStaff:addCandidateToPool(options)
     if not g_currentMission:getIsServer() then
         return nil
     end
+    options = options or {}
 
-    local poolCount = 0
-    for _ in pairs(self.candidatePool) do
-        poolCount = poolCount + 1
-    end
-    if poolCount >= TheContractorStaff.POOL_MAX_SIZE then
+    if options.keptForFarmId == nil and options.showId == nil and
+            self:getOpenPoolCount() >= TheContractorStaff.POOL_MAX_SIZE then
         return nil
     end
 
     local id = self:takeWorkerId()
 
     -- 157: age first - the stats follow it.
-    local age = TheContractorStaff.rollAge()
-    local experience = TheContractorStaff.getExperience(age)
+    local age = options.age or TheContractorStaff.rollAge()
+    local experience = TheContractorStaff.getExperience(options.experienceAge or age)
     local workSpeed = TheContractorStaff.rollWorkSpeed(experience)
     local tierCapability = TheContractorStaff.rollTierCapability(experience)
     local skills = TheContractorStaff.rollSkills(experience)
     -- 091: only while ADS takes our staff, where they're worth something.
     local adsSkills = TCADSWorkshop.isActive() and TheContractorWorkshop.rollSkills() or {}
     local salary = TheContractorStaff.getSalary(workSpeed, tierCapability, skills, adsSkills)
+    if options.payFactor ~= nil then
+        salary = math.floor(salary * options.payFactor + 0.5)
+    end
     local gender = TCWorkerAppearance.rollGender()
     local name = TheContractorStaff.generateName(gender)
     local growthPotential = TheContractorStaff.rollGrowthPotential(age)
@@ -644,12 +696,18 @@ function TheContractorStaff:addCandidateToPool()
     local candidate = TheContractorWorker.new(id, nil, name, workSpeed, tierCapability, salary, age,
         growthPotential, birthPeriod, sicknessPropensity, skills, cleanliness)
     candidate.gender = gender
-    candidate.appearance = TCWorkerAppearance.roll(gender)
+    candidate.appearance = TCWorkerAppearance.roll(gender, age)
     candidate.adsSkills = adsSkills
     -- 118: hidden, server-only.
     candidate.temperament = TheContractorMorale.rollTemperament()
     -- 054: some arrive already certified.
     TheContractorTraining.rollCandidateCertifications(candidate)
+    -- 171.
+    candidate.keptForFarmId = options.keptForFarmId
+    candidate.keptUntilDay = options.keptForFarmId ~= nil and options.keptUntilDay or nil
+    -- 195.
+    candidate.showId = options.showId
+    candidate.showSpot = options.showId ~= nil and options.showSpot or nil
     self:applyCandidateAdded(candidate)
 
     if g_server ~= nil then
@@ -671,6 +729,18 @@ function TheContractorStaff:applyCandidateAdded(candidate)
     if candidate.id >= self.nextWorkerId then
         self.nextWorkerId = candidate.id + 1
     end
+end
+
+-- 171: how many candidates any farm can hire (not kept for one, nor 195's
+-- at the show).
+function TheContractorStaff:getOpenPoolCount()
+    local count = 0
+    for _, candidate in pairs(self.candidatePool) do
+        if candidate.keptForFarmId == nil and candidate.showId == nil then
+            count = count + 1
+        end
+    end
+    return count
 end
 
 -- Removes a candidate from the pool without hiring them (poached elsewhere/
@@ -732,9 +802,20 @@ end
 function TheContractorStaff:updateCandidatePool(daysPerPeriod)
     local arrivals, leaveChance = TheContractorStaff.getDailyPoolOdds(daysPerPeriod)
 
+    -- 171: a candidate kept for a farm stays until their day, then goes.
+    -- 195: one at the show stays till it's over (the show sends them off
+    -- itself; this is for any it missed).
     local departingIds = {}
-    for id in pairs(self.candidatePool) do
-        if math.random() < leaveChance then
+    for id, candidate in pairs(self.candidatePool) do
+        if candidate.showId ~= nil then
+            if TheContractorStaff.isShowOver(candidate.showId) then
+                table.insert(departingIds, id)
+            end
+        elseif candidate.keptForFarmId ~= nil then
+            if g_currentMission.environment.currentMonotonicDay >= (candidate.keptUntilDay or 0) then
+                table.insert(departingIds, id)
+            end
+        elseif math.random() < leaveChance then
             table.insert(departingIds, id)
         end
     end
@@ -751,6 +832,14 @@ function TheContractorStaff:updateCandidatePool(daysPerPeriod)
             break
         end
     end
+end
+
+-- 195: whether a show's over for its candidates: not the show on now, or
+-- its day gone.
+function TheContractorStaff.isShowOver(showId)
+    local tc = g_currentMission.TheContractor
+    local event = tc ~= nil and tc.Show ~= nil and tc.Show:getEvent() or nil
+    return event == nil or event.id ~= showId or g_currentMission.environment.currentMonotonicDay > event.day
 end
 
 function TheContractorStaff:onDayChanged()
@@ -780,7 +869,7 @@ end
 -- when they're next set idle. toRoll is gathered before anyone recovers, so
 -- someone who only just got better doesn't roll the same day, and anyone
 -- with sickness already pending doesn't roll again. Neither does anyone on
--- holiday (040).
+-- holiday (040), or at the show for the day (170).
 function TheContractorStaff:updateSickness()
     local sickStatus = TheContractorWorker.STATUS.SICK
 
@@ -792,7 +881,8 @@ function TheContractorStaff:updateSickness()
                 if worker.sickDaysRemaining <= 0 then
                     table.insert(toRecover, workerId)
                 end
-            elseif worker.pendingSickDays == 0 and worker.status ~= TheContractorWorker.STATUS.HOLIDAY then
+            elseif worker.pendingSickDays == 0 and worker.status ~= TheContractorWorker.STATUS.HOLIDAY and
+                    worker.status ~= TheContractorWorker.STATUS.SHOW then
                 table.insert(toRoll, worker)
             end
         end
@@ -1067,6 +1157,10 @@ function TheContractorStaff:retireWorker(farmId, workerId)
     g_currentMission.TheContractor.PayReviews:removeMessagesFor(farmId, workerId)
     -- 083: and any rival's offer.
     g_currentMission.TheContractor.Poaching:onWorkerGone(farmId, workerId)
+    -- 170: and any entry in the show's ploughing match.
+    if g_currentMission.TheContractor.ShowWorker ~= nil then
+        g_currentMission.TheContractor.ShowWorker:onWorkerGone(farmId, workerId)
+    end
 end
 
 -- Worker ids are unique across the pool and every roster (one shared
@@ -1104,10 +1198,8 @@ function TheContractorStaff:ensureInitialPool()
         return
     end
 
-    local poolCount = 0
-    for _ in pairs(self.candidatePool) do
-        poolCount = poolCount + 1
-    end
+    -- 171: candidates kept for a farm don't count.
+    local poolCount = self:getOpenPoolCount()
 
     while poolCount < TheContractorStaff.INITIAL_POOL_SIZE do
         if self:addCandidateToPool() == nil then
@@ -1138,13 +1230,24 @@ end
 -- result. Only the server may hire — see TCHireWorkerEvent for the client-
 -- request side. Returns the hired TheContractorWorker, or nil if the
 -- candidate was already gone or the farm couldn't afford them.
-function TheContractorStaff:hireWorker(farmId, candidateId)
+-- 195: atShow (optional) { starterPay } hires one of the show's candidates
+-- (talked to there, and only that way), on a starter wage that share of
+-- their market value: 058's pay reviews keep that discount until loyalty's
+-- is bigger (PayReviews.getLoyaltyFactor).
+function TheContractorStaff:hireWorker(farmId, candidateId, atShow)
     if not g_currentMission:getIsServer() then
         return nil
     end
 
     local candidate = self.candidatePool[candidateId]
     if candidate == nil then
+        return nil
+    end
+    if atShow then
+        if candidate.showId == nil then
+            return nil
+        end
+    elseif not TheContractorStaff.isCandidateFor(candidate, farmId) then
         return nil
     end
 
@@ -1157,6 +1260,9 @@ function TheContractorStaff:hireWorker(farmId, candidateId)
     g_currentMission.TheContractor.Finances:recordWages(farmId, firstPay)
 
     candidate.farmId = farmId
+    -- 171: hired, they're nobody's candidate.
+    candidate.keptForFarmId = nil
+    candidate.keptUntilDay = nil
     -- 040: before the broadcast, so the allowance goes out with them.
     TheContractorHolidays.grantInitialAllowance(candidate)
     -- 056: likewise their starting morale and hire date.
@@ -1167,6 +1273,10 @@ function TheContractorStaff:hireWorker(farmId, candidateId)
     -- 058: paid what they asked for, and happy with it.
     candidate.expectedSalary = candidate.salary
     candidate.lastReviewPeriod = nil
+    -- 195: the show's starter wage (server-only, saved with their pay).
+    candidate.starterPay = atShow ~= nil and atShow.starterPay or nil
+    candidate.showId = nil
+    candidate.showSpot = nil
     self:applyWorkerHired(candidate)
 
     if g_server ~= nil then
@@ -1332,6 +1442,10 @@ function TheContractorStaff:releaseWorker(farmId, workerId)
     g_currentMission.TheContractor.PayReviews:removeMessagesFor(farmId, workerId)
     -- 083: and any rival's offer.
     g_currentMission.TheContractor.Poaching:onWorkerGone(farmId, workerId)
+    -- 170: and any entry in the show's ploughing match.
+    if g_currentMission.TheContractor.ShowWorker ~= nil then
+        g_currentMission.TheContractor.ShowWorker:onWorkerGone(farmId, workerId)
+    end
 
     TCLog.info("TheContractor: farm %d released worker %d (%s) after %d year(s): %.1f weeks' notice pay (%.0f), %.1f weeks' redundancy pay (%.0f)",
         farmId, workerId, worker.name, cost.years, cost.noticeWeeks, cost.noticePay, cost.redundancyWeeks,
@@ -1396,12 +1510,31 @@ function TheContractorStaff:setWorkerStatus(farmId, workerId, status)
         status = TheContractorWorker.STATUS.SICK
     end
 
+    -- 170: someone back from a job on the day they're entered in the show's
+    -- ploughing match goes straight there. Sickness comes first.
+    local showWorker = g_currentMission.TheContractor.ShowWorker
+    if worker ~= nil and status == TheContractorWorker.STATUS.IDLE and showWorker ~= nil and
+            showWorker:isDueToday(worker) then
+        TCLog.info("TheContractor: farm %d worker %d (%s) back on the show's day, now at the show", farmId, workerId,
+            worker.name)
+        status = TheContractorWorker.STATUS.SHOW
+    end
+
     -- 054: someone back on a day they're due in for training goes straight
     -- there. Sickness comes first: they miss the day, and it slides.
     if worker ~= nil and status == TheContractorWorker.STATUS.IDLE and TheContractorTraining.isDueToday(worker) then
         TCLog.info("TheContractor: farm %d worker %d (%s) back on a training day, now training", farmId, workerId,
             worker.name)
         status = TheContractorWorker.STATUS.TRAINING
+    end
+
+    -- 172: someone back from a job on the day their farm's given the staff
+    -- off for the show goes there. Training comes first.
+    local dayOff = g_currentMission.TheContractor.ShowDayOff
+    if worker ~= nil and status == TheContractorWorker.STATUS.IDLE and dayOff ~= nil and dayOff:isDueToday(worker) then
+        TCLog.info("TheContractor: farm %d worker %d (%s) back on the show's day off, now at the show", farmId,
+            workerId, worker.name)
+        status = TheContractorWorker.STATUS.SHOW
     end
 
     local oldStatus = self:applyWorkerStatusChanged(farmId, workerId, status)
@@ -1757,7 +1890,12 @@ function TheContractorStaff:restoreLooks()
     local function restore(worker)
         worker.playerStyle = nil
         if isServer and TCWorkerAppearance.needsReroll(worker) then
-            worker.appearance = TCWorkerAppearance.roll(worker.gender)
+            -- An office member's age is worked out (ageAtHire plus service).
+            local age = worker.age
+            if age == nil and worker.ageAtHire ~= nil then
+                age = worker.ageAtHire + TheContractorStaff.getYearsOfService(worker)
+            end
+            worker.appearance = TCWorkerAppearance.roll(worker.gender, age)
             worker.playerStyle = nil
         end
     end
@@ -1858,6 +1996,12 @@ function TheContractorStaff.writeWorker(streamId, worker)
     TheContractorWorkshop.writeState(streamId, worker)
     -- 097.
     TheContractorWorkingHours.writeState(streamId, worker)
+    -- 171: a candidate kept for a farm (0: none).
+    streamWriteInt32(streamId, worker.keptForFarmId or 0)
+    streamWriteInt32(streamId, worker.keptUntilDay or 0)
+    -- 195: a candidate at the show (0: none).
+    streamWriteInt32(streamId, worker.showId or 0)
+    streamWriteUInt8(streamId, worker.showSpot or 0)
 end
 
 function TheContractorStaff.readWorker(streamId)
@@ -1897,6 +2041,10 @@ function TheContractorStaff.readWorker(streamId)
     local adsSkills, workshopRole = TheContractorWorkshop.readState(streamId)
     local dutyFrom, dutyArrive, dutyUntil, overtimeMinutes, overtimeOwed, breakUntil =
         TheContractorWorkingHours.readState(streamId)
+    local keptForFarmId = streamReadInt32(streamId)
+    local keptUntilDay = streamReadInt32(streamId)
+    local showId = streamReadInt32(streamId)
+    local showSpot = streamReadUInt8(streamId)
 
     local worker = TheContractorWorker.new(id, farmId, name, workSpeed, tierCapability, salary, age, nil, nil, nil,
         skills, cleanliness)
@@ -1919,6 +2067,14 @@ function TheContractorStaff.readWorker(streamId)
     TheContractorHolidays.applyHolidayChanged(worker, holidayAllowance,
         holidayStartDay > 0 and holidayStartDay or nil, holidayDays)
     TheContractorTraining.applyState(worker, trainingState)
+    if keptForFarmId > 0 then
+        worker.keptForFarmId = keptForFarmId
+        worker.keptUntilDay = keptUntilDay
+    end
+    if showId > 0 then
+        worker.showId = showId
+        worker.showSpot = showSpot
+    end
 
     return worker
 end
@@ -1992,6 +2148,16 @@ function TheContractorStaff.writeWorkerXML(xmlFile, key, worker)
     TheContractorWorkshop.writeXML(xmlFile, key, worker)
     -- 097.
     TheContractorWorkingHours.writeXML(xmlFile, key, worker)
+    -- 171.
+    if worker.keptForFarmId ~= nil then
+        setXMLInt(xmlFile, key .. "#keptForFarmId", worker.keptForFarmId)
+        setXMLInt(xmlFile, key .. "#keptUntilDay", worker.keptUntilDay or 0)
+    end
+    -- 195.
+    if worker.showId ~= nil then
+        setXMLInt(xmlFile, key .. "#showId", worker.showId)
+        setXMLInt(xmlFile, key .. "#showSpot", worker.showSpot or 0)
+    end
 end
 
 -- farmId is passed in explicitly (nil for a pool candidate) rather than read
@@ -2005,6 +2171,10 @@ function TheContractorStaff.readWorkerXML(xmlFile, key, farmId)
     local tierCapability = {}
     for _, tier in ipairs(TheContractorWorker.TIERS) do
         tierCapability[tier] = getXMLInt(xmlFile, key .. "#tier" .. tier)
+    end
+    if TheContractorStaff.applyMinSmallRating(tierCapability) then
+        TCLog.info("TheContractor: worker %s raised to the small tractor minimum (%d) on load",
+            tostring(id), TheContractorStaff.MIN_SMALL_RATING)
     end
 
     -- 044: a worker saved before 044 has no skills - roll them now, as if
@@ -2099,13 +2269,31 @@ function TheContractorStaff.readWorkerXML(xmlFile, key, farmId)
     TheContractorPayReviews.readXML(xmlFile, key, worker)
     -- 097.
     TheContractorWorkingHours.readXML(xmlFile, key, worker)
+    -- 171: a candidate kept for a farm.
+    if farmId == nil then
+        worker.keptForFarmId = getXMLInt(xmlFile, key .. "#keptForFarmId")
+        if worker.keptForFarmId ~= nil then
+            worker.keptUntilDay = getXMLInt(xmlFile, key .. "#keptUntilDay") or 0
+        end
+        -- 195: a candidate at the show.
+        worker.showId = getXMLInt(xmlFile, key .. "#showId")
+        if worker.showId ~= nil then
+            worker.showSpot = getXMLInt(xmlFile, key .. "#showSpot") or 0
+        end
+    end
 
     return worker
 end
 
--- A farm deleted in multiplayer (TCFarmDeletion), on every machine.
+-- A farm deleted in multiplayer (TCFarmDeletion), on every machine. 171:
+-- with the candidates kept for it.
 function TheContractorStaff:forgetFarm(farmId)
     self.workersByFarm[farmId] = nil
+    for id, candidate in pairs(self.candidatePool) do
+        if candidate.keptForFarmId == farmId then
+            self.candidatePool[id] = nil
+        end
+    end
 end
 
 function TheContractorStaff:loadFromXMLFile(xmlFile)
@@ -2316,10 +2504,10 @@ function TheContractorStaff.registerConsoleCommands()
     })
 
     TCConsole.register("worker", "pool", {
-        description = "Candidates you can hire: id, speed, salary, tractors, skills",
+        description = "Candidates you can hire: id, speed, salary, tractors, skills (and how long one kept for you stays)",
         serverOnly = false,
         run = function(farmId, args)
-            local pool = g_currentMission.TheContractor.Staff:getCandidatePool()
+            local pool = g_currentMission.TheContractor.Staff:getCandidatePool(farmId)
             if #pool == 0 then
                 return "Staff pool is empty."
             end
@@ -2329,10 +2517,16 @@ function TheContractorStaff.registerConsoleCommands()
 
             local lines = {}
             for _, candidate in ipairs(pool) do
-                table.insert(lines, string.format("#%d %s - speed %d, salary %.0f, tractors: %s, skills: %s",
+                local line = string.format("#%d %s - speed %d, salary %.0f, tractors: %s, skills: %s",
                     candidate.id, candidate.name, candidate.workSpeed, candidate.salary,
                     TheContractorStaff.formatTierCapability(candidate.tierCapability),
-                    TheContractorStaff.formatSkills(candidate.skills)))
+                    TheContractorStaff.formatSkills(candidate.skills))
+                -- 171: kept for this farm by the show's careers stand.
+                if candidate.keptForFarmId ~= nil then
+                    line = line .. string.format(" (from the show's careers stand, until %s)",
+                        TCCalendar.formatDay(candidate.keptUntilDay or 0))
+                end
+                table.insert(lines, line)
             end
             return table.concat(lines, "\n")
         end,
@@ -2342,8 +2536,8 @@ function TheContractorStaff.registerConsoleCommands()
         args = "<candidate>",
         description = "Hire a candidate from the pool",
         run = function(farmId, args)
-            local candidate, problem = TCConsole.findPerson(g_currentMission.TheContractor.Staff:getCandidatePool(),
-                args[1], "candidate")
+            local candidate, problem = TCConsole.findPerson(
+                g_currentMission.TheContractor.Staff:getCandidatePool(farmId), args[1], "candidate")
             if candidate == nil then
                 return problem or false
             end

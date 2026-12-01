@@ -106,6 +106,67 @@ test("something in a tank that isn't the job's product isn't counted", function(
     assertEquals(supplies.FERTILIZER, nil, "nothing loaded")
 end)
 
+-- Filled by hand: anything put into a live job's tanks other than by topUp.
+
+local function poll()
+    TCJobSupplies.update(TCJobSupplies.POLL_INTERVAL_MS)
+end
+
+test("a tank filled by hand mid-job counts as well as what was loaded, and the load isn't counted twice", function()
+    local world, tc = setup()
+    world:addStorage({ levels = { [FillType.FERTILIZER] = 5000 } })
+    local sprayer = addSprayer(world, 200)
+    local job = world:addJob({ jobType = "fertilize", vehicles = { sprayer } })
+
+    TCJobSupplies.topUp(job)
+    poll()
+    -- Topped up from stock again, now the tank's watched.
+    setLevel(sprayer, 100)
+    TCJobSupplies.topUp(job, true)
+    assertEquals(sprayer:getFillUnitFillLevel(1), 1000, "topped up")
+    setLevel(sprayer, 100)
+    sprayer:addFillUnitFillLevel(1, 1, 600, FillType.FERTILIZER)
+    setLevel(sprayer, 300)
+    tc.Logbook:onCrewChanged(job)
+
+    assertEquals(getPendingSupplies(tc, job).FERTILIZER, 2200,
+        "200 there + 800 and 900 loaded + 600 by hand - 300 left")
+end)
+
+test("a fill before the crew's tanks are counted is in what they set off with, not counted again", function()
+    local world, tc = setup()
+    local sprayer = addSprayer(world, 0)
+    local job = world:addJob({ jobType = "fertilize", workerId = 3, vehicles = { sprayer },
+        state = TheContractorJob.STATE.ALLOCATED })
+    tc.Settings = { isAutoRefillOn = function() return false end }
+
+    poll()
+    sprayer:addFillUnitFillLevel(1, 1, 500, FillType.FERTILIZER)
+    TCJobSupplies.topUp(job)
+    setLevel(sprayer, 100)
+    tc.Logbook:onCrewChanged(job)
+
+    assertEquals(getPendingSupplies(tc, job).FERTILIZER, 400, "500 set off with - 100 left")
+end)
+
+test("a fill of something that isn't the job's product, or into a machine off the job, isn't counted", function()
+    local world, tc = setup()
+    local sprayer = world:addVehicle({ name = "Sprayer", fillUnits = { { capacity = 1000, level = 0,
+        supported = { FillType.FERTILIZER, FillType.LIQUIDFERTILIZER } } } })
+    sprayer.spec_sprayer = { fillUnitIndex = 1 }
+    local spare = addSprayer(world, 0)
+    local job = world:addJob({ jobType = "fertilize", vehicles = { sprayer } })
+    tc.Settings = { isAutoRefillOn = function() return false end }
+
+    TCJobSupplies.topUp(job)
+    poll()
+    sprayer:addFillUnitFillLevel(1, 1, 500, FillType.LIQUIDFERTILIZER)
+    spare:addFillUnitFillLevel(1, 1, 500, FillType.FERTILIZER)
+
+    assertEquals(getPendingSupplies(tc, job).FERTILIZER, nil, "nothing of the product")
+    assertEquals(getPendingSupplies(tc, job).LIQUIDFERTILIZER, nil, "wrong product")
+end)
+
 test("the entry's supplies are what was used, priced, in name order", function()
     setup()
     g_currentMission.economyManager.getCostPerLiter = function(_, fillTypeIndex)

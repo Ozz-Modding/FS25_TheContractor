@@ -13,7 +13,9 @@
 --     footprint (its model's size, and its attachment's in front).
 --   The lots: roles drawn by LOT_ROLES' weights and count ranges, a model
 --     for each from 121's catalog (the fleet's roles, plus the implements
---     135 adds there), the cheaper models likelier (LOT_ROLES' cheapShare), a combine with a header that fits. Each gets Used
+--     135 adds there), the cheaper models likelier (LOT_ROLES' cheapShare). A
+--     combine or telehandler comes bare, and headers are lots of their own
+--     (the user's call, 2026-11-23). Each gets Used
 --     Equipment Yards' MEDIUM condition (CONDITION: hours, damage, wear; the
 --     age from the hours), light dirt and a low tank. With ADS, ADS builds
 --     its history from those (TCADSUsedLots). Its guide price is vanilla's
@@ -107,6 +109,9 @@ TheContractorAuctionSite.UPRIGHT_ATTEMPTS = 1
 -- second (139).
 TheContractorAuctionSite.CLOSE_HOURS = { 17, 18 }
 
+-- 163: the kind of day a site's for when none's named (the auction's KIND).
+TheContractorAuctionSite.DEFAULT_KIND = "auction"
+
 -- 139: a lot's result as everyone sees it.
 TheContractorAuctionSite.RESULT = { OPEN = 0, LOCAL = 1, FARM = 2 }
 
@@ -126,6 +131,8 @@ TheContractorAuctionSite.LOT_ROLES = {
     { role = ROLE.LARGE_TRACTOR, weight = 2, min = 0, max = 10, cheapShare = 0.4, medianPriceCap = 1.3 },
     { role = ROLE.TELEHANDLER, weight = 2, min = 1, max = 10, cheapShare = 0.6, medianPriceCap = 2 },
     { role = ROLE.COMBINE, weight = 1, min = 1, max = 6, cheapShare = 0.4, medianPriceCap = 1.6 },
+    -- Sold on their own, not on a combine (TCAuctionLayout.ATTACHED_ROLES).
+    { role = ROLE.HEADER, weight = 1, min = 1, max = 6, cheapShare = 0.5, medianPriceCap = 1.6 },
     { role = ROLE.MOWER, weight = 2, min = 1, max = 10, cheapShare = 0.6 },
     { role = ROLE.TEDDER, weight = 2, min = 1, max = 10, cheapShare = 0.7 },
     { role = ROLE.RAKE, weight = 2, min = 1, max = 10, cheapShare = 0.6 },
@@ -365,7 +372,7 @@ function TheContractorAuctionSite:getSaleDay()
     local auctions = g_currentMission.TheContractor.Auctions
     local auction = auctions ~= nil and auctions:getAuction() or nil
     if auction ~= nil and self.fieldId ~= 0 and auction.fieldId == self.fieldId then
-        return auction.saleDay
+        return auction.day
     end
     return nil
 end
@@ -466,9 +473,10 @@ end
 -- Why a field can't be a site at all (nil if it can): the console's words.
 -- A field with any live job is refused, whatever its dates (137: an
 -- auction's field must be free of work from its announcement, so no job
--- can run into its sale day). forAuctionId: the auction (137) the site's
--- for, whose own field it may be; any other auction's field is refused.
-function TheContractorAuctionSite.getFieldRefusal(field, forAuctionId)
+-- can run into its sale day). forEventId: the event day (137's auction, or
+-- 163's other kinds: forKind, the auction if nil) the site's for, whose own
+-- field it may be; any other event's field is refused.
+function TheContractorAuctionSite.getFieldRefusal(field, forEventId, forKind)
     if field:getOwner() ~= FarmlandManager.NO_OWNER_FARM_ID then
         return "a farm owns it"
     end
@@ -476,9 +484,13 @@ function TheContractorAuctionSite.getFieldRefusal(field, forAuctionId)
     if tc.Jobs:hasLiveJob(field:getId()) then
         return "it has a live job"
     end
-    local auction = tc.Auctions ~= nil and tc.Auctions:getAuction() or nil
-    if auction ~= nil and auction.fieldId == field:getId() and auction.id ~= forAuctionId then
-        return "an auction's announced on it"
+    local publicEvents = tc.PublicEvents
+    local kind, event = nil, nil
+    if publicEvents ~= nil then
+        kind, event = publicEvents:getEventOnField(field:getId())
+    end
+    if event ~= nil and not (kind.KIND == (forKind or TheContractorAuctionSite.DEFAULT_KIND) and event.id == forEventId) then
+        return string.format("%s's announced on it", kind:getArticleName())
     end
     return nil
 end
@@ -700,6 +712,118 @@ function TheContractorAuctionSite:start(fieldId, lotCount, auctionId)
     end
     table.insert(lines, "Rows red, aisles green, the entrance's space blue, the entrance yellow (this machine). 'tcDebug auctionSite' for progress.")
     return table.concat(lines, "\n")
+end
+
+-- 163: puts bare ground on a field for a day out with no lots (another
+-- kind of event day than the auction): the field's rectangle laid out
+-- open (TCAuctionLayout.layOutOpen: the entrance space, walking lanes over
+-- the rest), its scene dressed as that kind is (dressing: its KIND), and
+-- the ground made ready as for a sale (143). eventId: the event it's for,
+-- whose protected field it is. options (165), any of: rect (lay out in
+-- this rectangle, not the field's largest: the show's showground),
+-- entrance (the road point to use), keepGround (leave the ground alone:
+-- the show dresses its own, 164), getWalkways(scene) (the crowd's walks
+-- from the scene, in place of the open lanes), plots (169: the ploughing
+-- plots, 164's, kept on the scene for every machine to mark out), pens
+-- (182: the small pens, 0 for none), breeders (188: the breeders' pens,
+-- TCShowScene's scene.breeders), ploughDesk (189: { x, z, yaw }, the
+-- ploughing match secretary's table), sponsor (192: { brand, banners = {
+-- { x, z, yaw } } }, the ploughing match sponsor's banners), ploughWatchers
+-- ({ { x, z, yaw } }, where the match's onlookers stand), dealers (194:
+-- the dealers' stands' brands, in the order they're laid out). Returns the text to print; self.site is
+-- set if it went up.
+function TheContractorAuctionSite:startOpen(fieldId, dressing, eventId, options)
+    options = options or {}
+    if self.site ~= nil then
+        return string.format("There's a site on field %d already.", self.site.fieldId)
+    end
+    local field = g_fieldManager:getFieldById(fieldId)
+    if field == nil then
+        return string.format("No field %d.", fieldId)
+    end
+    local refusal = TheContractorAuctionSite.getFieldRefusal(field, eventId, dressing)
+    if refusal ~= nil then
+        return string.format("Field %d can't be a site: %s.", fieldId, refusal)
+    end
+    local polygon = TCAuctionCrowd.getFieldPolygon(field)
+    local entrance = options.entrance or TCAuctionLayout.findEntrance(polygon, TheContractorFallenTree.sampleRoads(),
+        TCAuctionLayout.RULES.entranceReach)
+    local layout
+    if options.rect ~= nil then
+        layout = TCAuctionLayout.layOutOpenRect(options.rect, entrance)
+    else
+        layout = TCAuctionLayout.layOutOpen(polygon, entrance)
+    end
+    if layout == nil then
+        return string.format("Field %d has no room.", fieldId)
+    end
+    local scene = TCAuctionLayout.getScene(layout, entrance, math.random(1, 1000000000))
+    scene.dressing = dressing
+    -- 169: the show's ploughing plots, so every machine marks them out.
+    scene.plots = {}
+    for _, plot in ipairs(options.plots or {}) do
+        -- 197: row, which of a block's rows it's in.
+        table.insert(scene.plots, { cx = plot.cx, cz = plot.cz, angle = plot.angle, half = plot.half, row = plot.row })
+    end
+    -- 182: the show's pens, one an animal (nil: TCShowScene's default).
+    scene.pens = options.pens
+    -- 189: where the ploughing match's secretary stands with their table.
+    if options.ploughDesk ~= nil then
+        scene.ploughDesk = { x = options.ploughDesk.x, z = options.ploughDesk.z, yaw = options.ploughDesk.yaw }
+    end
+    -- 192: the ploughing match sponsor's banners.
+    if options.sponsor ~= nil and options.sponsor.brand ~= nil then
+        scene.sponsor = { brand = options.sponsor.brand, banners = {} }
+        for _, banner in ipairs(options.sponsor.banners or {}) do
+            table.insert(scene.sponsor.banners, { x = banner.x, z = banner.z, yaw = banner.yaw })
+        end
+    end
+    -- 194: the dealers' stands' brands, in the order they're laid out.
+    if options.dealers ~= nil and #options.dealers > 0 then
+        scene.dealers = {}
+        for _, brand in ipairs(options.dealers) do
+            table.insert(scene.dealers, brand)
+        end
+    end
+    -- The ploughing match's onlookers.
+    if options.ploughWatchers ~= nil and #options.ploughWatchers > 0 then
+        scene.ploughWatchers = {}
+        for _, spot in ipairs(options.ploughWatchers) do
+            table.insert(scene.ploughWatchers, { x = spot.x, z = spot.z, yaw = spot.yaw })
+        end
+    end
+    -- 188: the show's breeders' pens ({ length, depth, trailer, typeName }).
+    if options.breeders ~= nil then
+        scene.breeders = {}
+        for _, breeder in ipairs(options.breeders) do
+            table.insert(scene.breeders, { length = breeder.length, depth = breeder.depth,
+                trailer = breeder.trailer == true, typeName = breeder.typeName })
+        end
+    end
+    if options.getWalkways ~= nil then
+        layout.walkways = options.getWalkways(scene)
+    end
+    local site = {
+        fieldId = fieldId,
+        entrance = entrance,
+        lots = {},
+        planned = 0,
+        unplaced = 0,
+        layout = layout,
+        walkways = layout.walkways,
+        scene = scene,
+        isSpawning = false,
+    }
+    self.site = site
+    self.queue = {}
+    local ground = "kept"
+    if not options.keepGround then
+        ground = TheContractorAuctionSite.prepareGround(site, field)
+    end
+    TCLog.info("TheContractor: open site (%s) on field %d, %d walkway(s), ground %s", tostring(dressing), fieldId,
+        #site.walkways, ground)
+    self:sync()
+    return string.format("Open site on field %d: %d walkway(s), ground %s.", fieldId, #site.walkways, ground)
 end
 
 function TheContractorAuctionSite:spawnNext()
@@ -1306,9 +1430,18 @@ end
 -- 140: the scene's numbers, as written to the stream (TCAuctionSiteEvent).
 local SCENE_FLOATS = { "cx", "cz", "angle", "halfV", "nearEdge", "farEdge", "aisleWidth", "endAisle", "gateV" }
 local RESERVE_FLOATS = { "uFrom", "uTo", "vFrom", "vTo" }
+-- 169: a ploughing plot's (164's plot).
+local PLOT_FLOATS = { "cx", "cz", "angle", "half" }
 
 function TheContractorAuctionSite.saveScene(xmlFile, key, scene)
     setXMLInt(xmlFile, key .. "#seed", scene.seed or 0)
+    -- 163: dressed as another kind of day than the auction.
+    if scene.dressing ~= nil then
+        setXMLString(xmlFile, key .. "#dressing", scene.dressing)
+    end
+    if scene.pens ~= nil then
+        setXMLInt(xmlFile, key .. "#pens", scene.pens)
+    end
     setXMLInt(xmlFile, key .. "#nearSign", scene.nearSign)
     for _, name in ipairs(SCENE_FLOATS) do
         setXMLFloat(xmlFile, key .. "#" .. name, scene[name] or 0)
@@ -1331,6 +1464,54 @@ function TheContractorAuctionSite.saveScene(xmlFile, key, scene)
         end
         setXMLString(xmlFile, rowKey .. "#slots", table.concat(slots, " "))
     end
+    -- 169: the show's ploughing plots.
+    for i, plot in ipairs(scene.plots or {}) do
+        local plotKey = string.format("%s.plot(%d)", key, i - 1)
+        for _, name in ipairs(PLOT_FLOATS) do
+            setXMLFloat(xmlFile, plotKey .. "#" .. name, plot[name] or 0)
+        end
+        if plot.row ~= nil then
+            setXMLInt(xmlFile, plotKey .. "#row", plot.row)
+        end
+    end
+    -- 189: the ploughing match secretary's table.
+    local desk = scene.ploughDesk
+    if desk ~= nil then
+        setXMLFloat(xmlFile, key .. ".ploughDesk#x", desk.x)
+        setXMLFloat(xmlFile, key .. ".ploughDesk#z", desk.z)
+        setXMLFloat(xmlFile, key .. ".ploughDesk#yaw", desk.yaw)
+    end
+    -- 192: the ploughing match sponsor's banners.
+    if scene.sponsor ~= nil then
+        setXMLString(xmlFile, key .. ".sponsor#brand", scene.sponsor.brand)
+        for i, banner in ipairs(scene.sponsor.banners) do
+            local bannerKey = string.format("%s.sponsor.banner(%d)", key, i - 1)
+            setXMLFloat(xmlFile, bannerKey .. "#x", banner.x)
+            setXMLFloat(xmlFile, bannerKey .. "#z", banner.z)
+            setXMLFloat(xmlFile, bannerKey .. "#yaw", banner.yaw)
+        end
+    end
+    -- The ploughing match's onlookers.
+    for i, spot in ipairs(scene.ploughWatchers or {}) do
+        local spotKey = string.format("%s.ploughWatcher(%d)", key, i - 1)
+        setXMLFloat(xmlFile, spotKey .. "#x", spot.x)
+        setXMLFloat(xmlFile, spotKey .. "#z", spot.z)
+        setXMLFloat(xmlFile, spotKey .. "#yaw", spot.yaw)
+    end
+    -- 194: the dealers' stands' brands, in order.
+    for i, brand in ipairs(scene.dealers or {}) do
+        setXMLString(xmlFile, string.format("%s.dealer(%d)#brand", key, i - 1), brand)
+    end
+    -- 188: the show's breeders' pens.
+    for i, breeder in ipairs(scene.breeders or {}) do
+        local breederKey = string.format("%s.breeder(%d)", key, i - 1)
+        setXMLInt(xmlFile, breederKey .. "#length", breeder.length or 2)
+        setXMLInt(xmlFile, breederKey .. "#depth", breeder.depth or 2)
+        setXMLBool(xmlFile, breederKey .. "#trailer", breeder.trailer == true)
+        if breeder.typeName ~= nil then
+            setXMLString(xmlFile, breederKey .. "#type", breeder.typeName)
+        end
+    end
 end
 
 -- The scene saved at key, or nil (none, or a save from before 140).
@@ -1340,7 +1521,8 @@ function TheContractorAuctionSite.loadScene(xmlFile, key)
     if seed == nil or nearSign == nil then
         return nil
     end
-    local scene = { seed = seed, nearSign = nearSign >= 0 and 1 or -1, reserve = {}, rows = {} }
+    local scene = { seed = seed, nearSign = nearSign >= 0 and 1 or -1, reserve = {}, rows = {},
+        dressing = getXMLString(xmlFile, key .. "#dressing"), pens = getXMLInt(xmlFile, key .. "#pens") }
     for _, name in ipairs(SCENE_FLOATS) do
         scene[name] = getXMLFloat(xmlFile, key .. "#" .. name)
         if scene[name] == nil then
@@ -1375,6 +1557,68 @@ function TheContractorAuctionSite.loadScene(xmlFile, key)
         if row.vFrom ~= nil and row.vTo ~= nil and row.frontV ~= nil and row.lotFrom ~= nil and row.lotTo ~= nil then
             table.insert(scene.rows, row)
         end
+        i = i + 1
+    end
+    scene.plots = {}
+    i = 0
+    while hasXMLProperty(xmlFile, string.format("%s.plot(%d)", key, i)) do
+        local plotKey = string.format("%s.plot(%d)", key, i)
+        local plot = {}
+        for _, name in ipairs(PLOT_FLOATS) do
+            plot[name] = getXMLFloat(xmlFile, plotKey .. "#" .. name) or 0
+        end
+        -- 197: nil from before, as a row.
+        plot.row = getXMLInt(xmlFile, plotKey .. "#row")
+        table.insert(scene.plots, plot)
+        i = i + 1
+    end
+    -- 188: the show's breeders' pens.
+    i = 0
+    while hasXMLProperty(xmlFile, string.format("%s.breeder(%d)", key, i)) do
+        local breederKey = string.format("%s.breeder(%d)", key, i)
+        scene.breeders = scene.breeders or {}
+        table.insert(scene.breeders, { length = getXMLInt(xmlFile, breederKey .. "#length") or 2,
+            depth = getXMLInt(xmlFile, breederKey .. "#depth") or 2,
+            trailer = getXMLBool(xmlFile, breederKey .. "#trailer") == true,
+            typeName = getXMLString(xmlFile, breederKey .. "#type") })
+        i = i + 1
+    end
+    -- 189: the ploughing match secretary's table.
+    local deskX = getXMLFloat(xmlFile, key .. ".ploughDesk#x")
+    local deskZ = getXMLFloat(xmlFile, key .. ".ploughDesk#z")
+    if deskX ~= nil and deskZ ~= nil then
+        scene.ploughDesk = { x = deskX, z = deskZ, yaw = getXMLFloat(xmlFile, key .. ".ploughDesk#yaw") or 0 }
+    end
+    -- 192: the ploughing match sponsor's banners.
+    local brand = getXMLString(xmlFile, key .. ".sponsor#brand")
+    if brand ~= nil and brand ~= "" then
+        scene.sponsor = { brand = brand, banners = {} }
+        i = 0
+        while hasXMLProperty(xmlFile, string.format("%s.sponsor.banner(%d)", key, i)) do
+            local bannerKey = string.format("%s.sponsor.banner(%d)", key, i)
+            table.insert(scene.sponsor.banners, { x = getXMLFloat(xmlFile, bannerKey .. "#x") or 0,
+                z = getXMLFloat(xmlFile, bannerKey .. "#z") or 0, yaw = getXMLFloat(xmlFile, bannerKey .. "#yaw") or 0 })
+            i = i + 1
+        end
+    end
+    -- The ploughing match's onlookers.
+    i = 0
+    while hasXMLProperty(xmlFile, string.format("%s.ploughWatcher(%d)", key, i)) do
+        local spotKey = string.format("%s.ploughWatcher(%d)", key, i)
+        scene.ploughWatchers = scene.ploughWatchers or {}
+        table.insert(scene.ploughWatchers, { x = getXMLFloat(xmlFile, spotKey .. "#x") or 0,
+            z = getXMLFloat(xmlFile, spotKey .. "#z") or 0, yaw = getXMLFloat(xmlFile, spotKey .. "#yaw") or 0 })
+        i = i + 1
+    end
+    -- 194: the dealers' stands' brands, in order.
+    i = 0
+    while true do
+        local dealer = getXMLString(xmlFile, string.format("%s.dealer(%d)#brand", key, i))
+        if dealer == nil or dealer == "" then
+            break
+        end
+        scene.dealers = scene.dealers or {}
+        table.insert(scene.dealers, dealer)
         i = i + 1
     end
     return scene

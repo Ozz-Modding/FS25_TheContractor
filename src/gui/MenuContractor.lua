@@ -1,6 +1,7 @@
--- Top-level "Contractor" in-game menu page: nine sub-tabs (Overview, Inbox,
--- Jobs, Staff, Finances, Logbook, Supplies, Auction, and Workshop while
--- FS25_AdvancedDamageSystem is loaded). Structure mirrors FS25_RedTape/src/gui/MenuRedTape.lua's own
+-- Top-level "Contractor" in-game menu page: ten sub-tabs (Overview, Inbox,
+-- Jobs, Staff, Finances, Logbook, Supplies, Auction on an auction's sale
+-- day, Workshop while FS25_AdvancedDamageSystem is loaded, and Show in the
+-- agricultural show's month). Structure mirrors FS25_RedTape/src/gui/MenuRedTape.lua's own
 -- top-level page + subCategory-tab pattern.
 
 MenuContractor = {}
@@ -27,6 +28,8 @@ MenuContractor.SUB_CATEGORY = {
     -- 100: ADS repair contracts being worked on. Kept last: it's hidden
     -- without ADS, which only works for the last tab (onFrameOpen).
     WORKSHOP = 9,
+    -- 165: the agricultural show, in its month: timetable and results.
+    SHOW = 10,
 }
 
 -- How often, at most, the open tab redraws for data from the server
@@ -43,6 +46,7 @@ MenuContractor.HEADER_SLICES = {
     [MenuContractor.SUB_CATEGORY.SUPPLIES] = "gui.icon_ingameMenu_productionChains",
     [MenuContractor.SUB_CATEGORY.AUCTION] = "gui.icon_ingameMenu_map",
     [MenuContractor.SUB_CATEGORY.WORKSHOP] = "gui.icon_ingameMenu_options",
+    [MenuContractor.SUB_CATEGORY.SHOW] = "gui.icon_ingameMenu_animals",
 }
 
 MenuContractor.HEADER_TITLES = {
@@ -55,6 +59,7 @@ MenuContractor.HEADER_TITLES = {
     [MenuContractor.SUB_CATEGORY.SUPPLIES] = "tc_header_supplies",
     [MenuContractor.SUB_CATEGORY.AUCTION] = "tc_header_auction",
     [MenuContractor.SUB_CATEGORY.WORKSHOP] = "tc_header_workshop",
+    [MenuContractor.SUB_CATEGORY.SHOW] = "tc_header_show",
 }
 
 local function formatTargetDate(period, dayInPeriod)
@@ -145,6 +150,8 @@ local STATUS_CHIP_TONES = {
     sick = "bad",
     holiday = "info",
     training = "info",
+    -- 170: at the show for the ploughing match.
+    atShow = "info",
     -- 097: an idle worker's place in the day (TheContractorWorkingHours.
     -- getDisplayStatus).
     atHome = "neutral",
@@ -802,6 +809,56 @@ function MenuContractor:initialize()
     self.auctionTable:setDelegate(self)
     self.auctionDetailTable:setDataSource(self)
     self.auctionDetailTable:setDelegate(self)
+
+    -- Show (165): the day's timetable and the results. Show on map while
+    -- there's a show. 167: the farm's livestock entries below the
+    -- timetable; Enter while entries are open (animals, or 170's worker in
+    -- the ploughing), and Withdraw (entries open) or the Judge's card
+    -- (judged) on the highlighted entry.
+    self.showTimetableRows = {}
+    self.showResultRows = {}
+    self.showHighlightedIndex = nil
+    self.btnShowShowOnMap = {
+        inputAction = InputAction.MENU_ACTIVATE,
+        text = g_i18n:getText("tc_auction_showOnMap"),
+        callback = function()
+            self:onClickShowShowOnMap()
+        end
+    }
+    self.btnShowEnter = {
+        inputAction = InputAction.MENU_EXTRA_1,
+        text = g_i18n:getText("tc_showEntry_button"),
+        callback = function()
+            self:onClickShowEnter()
+        end
+    }
+    self.btnShowWithdraw = {
+        inputAction = InputAction.MENU_EXTRA_2,
+        text = g_i18n:getText("tc_showEntry_withdrawButton"),
+        callback = function()
+            self:onClickShowWithdraw()
+        end
+    }
+    self.btnShowCard = {
+        inputAction = InputAction.MENU_EXTRA_2,
+        text = g_i18n:getText("tc_showCard_button"),
+        callback = function()
+            self:onClickShowCard()
+        end
+    }
+    -- 169: a ploughing plot's scorecard, once the results are in.
+    self.btnShowPloughCard = {
+        inputAction = InputAction.MENU_EXTRA_2,
+        text = g_i18n:getText("tc_ploughMatch_cardButton"),
+        callback = function()
+            self:onClickShowPloughCard()
+        end
+    }
+    self.menuButtonInfoShow = { self.btnBack, self.btnNextPage, self.btnPrevPage, self.btnShowShowOnMap }
+    self.showTimetableTable:setDataSource(self)
+    self.showTimetableTable:setDelegate(self)
+    self.showResultsTable:setDataSource(self)
+    self.showResultsTable:setDelegate(self)
 end
 
 function MenuContractor:getMenuButtonInfo()
@@ -900,12 +957,18 @@ function MenuContractor:getMenuButtonInfo()
         return self.menuButtonInfoAuction
     end
 
+    if state == MenuContractor.SUB_CATEGORY.SHOW then
+        return self:getShowButtonInfo()
+    end
+
     return self.menuButtonInfo[state]
 end
 
 -- Which tabs are shown: the Workshop only with ADS (100), the Auction only
--- on an auction's sale day, while its lots are out (138). Every other tab
--- always, its content gated instead.
+-- on an auction's sale day, while its lots are out (138), the Show only in
+-- the show's month (or its results' month, 165) or while its entries are
+-- open (188). Every other tab always,
+-- its content gated instead.
 function MenuContractor.isSubCategoryShown(category)
     local S = MenuContractor.SUB_CATEGORY
     if category == S.WORKSHOP then
@@ -913,6 +976,9 @@ function MenuContractor.isSubCategoryShown(category)
     elseif category == S.AUCTION then
         local auction = MenuContractor.getAuction()
         return auction ~= nil and TheContractorAuctions.isOnTheField(auction.state)
+    elseif category == S.SHOW then
+        local tc = g_currentMission.TheContractor
+        return tc ~= nil and tc.Show ~= nil and tc.Show:isTabShown()
     end
     return true
 end
@@ -1117,6 +1183,8 @@ function MenuContractor:refreshOpenTab()
             self:refreshWorkshopState(farmId)
         elseif state == S.AUCTION then
             self:refreshAuctionState()
+        elseif state == S.SHOW then
+            self:refreshShowState()
         end
     end
     self:updateWorkerPortrait()
@@ -1213,7 +1281,17 @@ function MenuContractor:getPageTooltips()
         finances:addTarget(self.financesYearInvoiced, MenuContractor.getYearTotalsTooltipContent)
         finances:addTarget(self.financesYearReceived, MenuContractor.getYearTotalsTooltipContent)
 
-        self.pageTooltips = { overview, inbox, staff, finances }
+        -- 188: the Show tab's rows are short; a row's tooltip has the rest.
+        local show = newTooltip("show")
+        show:addListTarget(self.showTimetableTable, function(index)
+            local row = self.showTimetableRows[index]
+            if row == nil or row.tip == nil then
+                return nil
+            end
+            return row.tipTitle or "", row.tip
+        end)
+
+        self.pageTooltips = { overview, inbox, staff, finances, show }
     end
     return self.pageTooltips
 end
@@ -1355,8 +1433,9 @@ function MenuContractor:refreshCompanyState()
     self.placeholderWorkshop:setVisible(not hasCompany)
     self.placeholderWorkshop:setText(lockedText)
 
-    -- 138: with or without a company.
+    -- 138: with or without a company. 165: the show too.
     self:refreshAuctionState()
+    self:refreshShowState()
 end
 
 -- Overview tab's last-job line (029): the most recent completion summary,
@@ -1511,7 +1590,8 @@ function MenuContractor:refreshStaffState(farmId, staff, jobs)
         return a.id < b.id
     end)
 
-    self.candidateList = staff:getCandidatePool()
+    -- 171: never another farm's from the show's careers stand.
+    self.candidateList = staff:getCandidatePool(farmId)
     table.sort(self.candidateList, function(a, b)
         return a.id < b.id
     end)
@@ -1700,7 +1780,9 @@ function MenuContractor:populateStaffCell(index, cell)
         cell:getAttribute("col4"):setText(g_i18n:formatMoney(TheContractorStaff.scalePay(candidate.salary), 0, true,
             true))
         cell:getAttribute("col4"):setVisible(true)
-        setChip(cell:getAttribute("statusChip"), cell:getAttribute("statusChipText"), nil)
+        -- 171: one kept for the farm by the show's careers stand.
+        setChip(cell:getAttribute("statusChip"), cell:getAttribute("statusChipText"),
+            candidate.keptForFarmId ~= nil and g_i18n:getText("tc_showStands_candidateChip") or nil, "info")
         cell:getAttribute("col5"):setText(formatBestSkillsCell(candidate))
         setADSChip(cell, candidate)
         return
@@ -1842,6 +1924,14 @@ function MenuContractor:updateStaffDetails()
             if backAt ~= nil then
                 jobLine = string.format(g_i18n:getText("tc_staff_detailCooldown"),
                     TheContractorWorkingHours.formatTime(backAt))
+            end
+        end
+        -- Away training: the last day of this run of course days (or the
+        -- assessment day).
+        if jobLine == nil then
+            local untilDay = TheContractorTraining.getAwayUntilDay(worker)
+            if untilDay ~= nil then
+                jobLine = string.format(g_i18n:getText("tc_staff_detailTraining"), TCCalendar.formatDay(untilDay))
             end
         end
         -- 178: when someone called back will be in, and until when they're on.
@@ -2987,6 +3077,9 @@ function MenuContractor.getOfferSourceText(job)
         return nil
     elseif job.offerSource == "reputation" then
         return g_i18n:getText("tc_offerSource_reputation")
+    elseif job.offerSource == TheContractorShowStands.OFFER_SOURCE then
+        -- 171: asked for at the show.
+        return g_i18n:getText("tc_offerSource_show")
     elseif TheContractorAdvertising.LEVELS_BY_KEY[job.offerSource] == nil then
         return nil
     end
@@ -3365,6 +3458,10 @@ function MenuContractor:getNumberOfItemsInSection(list, section)
         return #self.auctionLots
     elseif list == self.auctionDetailTable then
         return #self.auctionDetailRows
+    elseif list == self.showTimetableTable then
+        return #self.showTimetableRows
+    elseif list == self.showResultsTable then
+        return #self.showResultRows
     elseif list == self.inboxMessageTable then
         return #self.inboxMessages
     end
@@ -3419,6 +3516,12 @@ function MenuContractor:populateCellForItemInSection(list, section, index, cell)
         return
     elseif list == self.auctionDetailTable then
         self:populateAuctionDetailCell(index, cell)
+        return
+    elseif list == self.showTimetableTable then
+        self:populateShowTimetableCell(index, cell)
+        return
+    elseif list == self.showResultsTable then
+        self:populateShowResultCell(index, cell)
         return
     end
 
@@ -3528,6 +3631,14 @@ function MenuContractor:onListSelectionChanged(list, section, index)
     if list == self.allocationEquipmentTable then
         self.allocationHighlightedEquipmentIndex = index
         self:updateAllocationEquipmentToggleButton()
+        return
+    end
+
+    -- 167: the Show tab's highlighted row (an entry's Withdraw or Judge's
+    -- card). Tracks the highlight only, as the pickers above.
+    if list == self.showTimetableTable then
+        self.showHighlightedIndex = index
+        self:setMenuButtonInfoDirty()
         return
     end
 
@@ -3803,9 +3914,11 @@ function MenuContractor:updateCompletedJobReport()
         self.jobsCompletedReport:setText("")
         return
     end
-    -- 141: there's nothing to report of going to an auction.
+    -- 141: there's nothing to report of going to an auction (165: or the show).
     if job.auctionId ~= nil then
-        self.jobsCompletedReport:setText(g_i18n:getText("tc_attendAuction_completedReport"))
+        local key = TCAuctionAttendance.getJobKind(job) == "show" and "tc_attendShow_completedReport" or
+            "tc_attendAuction_completedReport"
+        self.jobsCompletedReport:setText(g_i18n:getText(key))
         return
     end
 
@@ -5312,7 +5425,8 @@ function MenuContractor:updateAllocationWarning()
 
     -- Supplies (032): the picked equipment needs something the farm has
     -- none of - allowed (stock may arrive before the job starts), but the
-    -- job will sit on hold until it does.
+    -- job will sit on hold until it does. Not said with the autoRefill
+    -- setting off: the player fills the tanks, from wherever they like.
     local selectedVehicles = {}
     for _, vehicleId in ipairs(self:getSelectedAllocationEquipmentIds(false)) do
         local vehicle = NetworkUtil.getObject(vehicleId)
@@ -5330,7 +5444,7 @@ function MenuContractor:updateAllocationWarning()
     if problem ~= nil then
         self.allocationWarningText:setText(withWorkshopNote(problem, workshopNote))
         self.allocationWarningText:setTextColor(1, 0.75, 0.25, 1)
-    elseif #supplyEntries > 0 and not anySupplyInStock then
+    elseif #supplyEntries > 0 and not anySupplyInStock and TCJobSupplies.isAutoRefillOn() then
         self.allocationWarningText:setText(withWorkshopNote(string.format(
             g_i18n:getText("tc_allocation_noSuppliesWarning"), joinSupplyTitles(supplyEntries)), workshopNote))
         self.allocationWarningText:setTextColor(1, 0.75, 0.25, 1)
@@ -5518,9 +5632,13 @@ function MenuContractor:updateJobDetails()
     self.jobsDetailTitle:setText(job:getDisplayTitle())
     self.jobsLabelPrice:setText(g_i18n:getText("tc_jobDetails_price"))
     self.jobsLabelDue:setText(g_i18n:getText("tc_jobDetails_due"))
-    -- 141: an auction to go to has its own rows.
+    -- 141: an auction to go to has its own rows (165: the show its own).
     if job.auctionId ~= nil then
-        self:updateAttendAuctionDetails(job)
+        if TCAuctionAttendance.getJobKind(job) == "show" then
+            self:updateAttendShowDetails(job)
+        else
+            self:updateAttendAuctionDetails(job)
+        end
         return
     end
 
@@ -5584,6 +5702,29 @@ function MenuContractor:updateAttendAuctionDetails(job)
     local closeHours = TheContractorAuctionSite.CLOSE_HOURS
     self.jobsDetailNote:setText(string.format(g_i18n:getText("tc_attendAuction_note"), TheContractorAuctions.SALE_HOUR,
         closeHours[1], closeHours[2]))
+end
+
+-- 165: the show to go to: where, who's holding it, the day and its
+-- timetable.
+function MenuContractor:updateAttendShowDetails(job)
+    self.jobsLabelPlace:setText(g_i18n:getText("tc_jobDetails_field"))
+    self.jobsDetailPlace:setText(job:getLocationText())
+
+    self.jobsLabelCrew:setText(g_i18n:getText("tc_attendShow_detailGates"))
+    self.jobsDetailCrew:setText(string.format(g_i18n:getText("tc_attendShow_gates"), TheContractorShow.START_HOUR,
+        TheContractorShow.END_HOUR))
+
+    self.jobsLabelPrice:setText(g_i18n:getText("tc_attendAuction_detailHost"))
+    self.jobsDetailPrice:setText(job:getCustomerName() or "-")
+
+    self.jobsRowReady:setVisible(false)
+    self.jobsLabelDue:setText(g_i18n:getText("tc_attendShow_detailShowDay"))
+    self.jobsDetailDue:setText(formatDueWithDaysLeft(job))
+    self.jobsDetailRows:invalidateLayout()
+
+    local T = TheContractorShow.TIMETABLE
+    self.jobsDetailNote:setText(string.format(g_i18n:getText("tc_attendShow_note"), T[2].hour, T[3].hour,
+        T[3].toHour, T[4].hour))
 end
 
 -- Why there's no Allocate yet (132), and a harvest & haul's selling point
@@ -6672,7 +6813,7 @@ function MenuContractor:populateOfficeCell(row, cell)
     if member ~= nil then
         status = TheContractorOffice.getStatus(member)
         tone = "good"
-        if status == TheContractorOffice.STATUS.TRAINING then
+        if status == TheContractorOffice.STATUS.TRAINING or status == TheContractorOffice.STATUS.SHOW then
             tone = "info"
         elseif status == TheContractorOffice.STATUS.AT_HOME then
             tone = "neutral"
@@ -6708,7 +6849,8 @@ function MenuContractor:updateOfficeDetails(row)
         local status = TheContractorOffice.getStatus(member)
         setChip(self.staffOfficeStatusChip, self.staffOfficeStatusChipText,
             g_i18n:getText("tc_office_status_" .. status),
-            status == TheContractorOffice.STATUS.TRAINING and "info" or "good")
+            (status == TheContractorOffice.STATUS.TRAINING or status == TheContractorOffice.STATUS.SHOW) and "info" or
+            "good")
         self.staffOfficeSince:setText(TCCalendar.formatPeriodIndex(member.hiredPeriod))
     end
 
@@ -8265,7 +8407,7 @@ local function getAuctionArgs(auction)
     local host = tc.Farmers ~= nil and tc.Farmers:getPerson(auction.hostFarmerId) or nil
     local field = g_fieldManager:getFieldById(auction.fieldId)
     return host ~= nil and host.name or g_i18n:getText("tc_inbox_customerUnknown"),
-        field ~= nil and field:getName() or tostring(auction.fieldId), formatMonotonicDay(auction.saleDay)
+        field ~= nil and field:getName() or tostring(auction.fieldId), formatMonotonicDay(auction.day)
 end
 
 -- What the tab was last drawn from: redrawn when a lot comes out, closes or
@@ -8452,6 +8594,748 @@ function MenuContractor:onClickAuctionShowOnMap()
     end
 end
 
+-- Show (165) -------------------------------------------------------------------
+
+-- The show announced or under way (every machine's synced copy), or nil.
+function MenuContractor.getShow()
+    local tc = g_currentMission.TheContractor
+    return tc ~= nil and tc.Show ~= nil and tc.Show:getEvent() or nil
+end
+
+-- "1st", "2nd", "3rd", then "4th" and on (each placing's own key).
+local function getPlacingText(placing)
+    return string.format(g_i18n:getText("tc_show_placing" .. math.min(placing, 4)), placing)
+end
+
+-- A placing's farm or farmer, by name.
+local function getPlacingWho(placing)
+    if placing.farmId ~= nil and placing.farmId > 0 then
+        local farm = g_farmManager:getFarmById(placing.farmId)
+        return farm ~= nil and farm.name or "-"
+    end
+    local farmers = g_currentMission.TheContractor.Farmers
+    local person = farmers ~= nil and placing.farmerId ~= nil and placing.farmerId > 0 and
+        farmers:getPerson(placing.farmerId) or nil
+    if person == nil and placing.who ~= nil then
+        -- 191: a visiting ploughman.
+        return placing.who
+    end
+    return person ~= nil and person.name or "-"
+end
+
+-- Every farm's, company or not, in the show's month (isSubCategoryShown):
+-- the summary, the day's timetable, the farm's livestock entries (167) and
+-- the results (this year's once they're in, last year's before).
+function MenuContractor:refreshShowState()
+    if self.showSummaryText == nil then
+        return
+    end
+    local tc = g_currentMission.TheContractor
+    local show = tc.Show
+    local event = MenuContractor.getShow()
+    local results = show ~= nil and show:getResults() or nil
+    local today = g_currentMission.environment.currentMonotonicDay
+
+    if event ~= nil then
+        local host = tc.Farmers ~= nil and tc.Farmers:getPerson(event.hostFarmerId) or nil
+        local field = g_fieldManager:getFieldById(event.fieldId)
+        local summary = string.format(g_i18n:getText("tc_show_tabSummary"),
+            host ~= nil and host.name or g_i18n:getText("tc_inbox_customerUnknown"),
+            field ~= nil and field:getName() or tostring(event.fieldId), formatMonotonicDay(event.day))
+        if event.ploughFieldId ~= nil and event.ploughFieldId ~= event.fieldId then
+            local ploughField = g_fieldManager:getFieldById(event.ploughFieldId)
+            summary = summary .. " " .. string.format(g_i18n:getText("tc_show_tabPloughField"),
+                ploughField ~= nil and ploughField:getName() or tostring(event.ploughFieldId))
+        end
+        -- 188: one deadline for the animals, 09:30 on the day (the rest's
+        -- in the entry rows' tooltips). 190: for a new class; a class on
+        -- the timetable until it's called.
+        if tc.ShowLivestock ~= nil and tc.ShowLivestock:isEntryWindow(event) then
+            summary = summary .. " " .. string.format(g_i18n:getText("tc_show_tabEntriesClose"),
+                TCShowRing.formatMinute(TheContractorShow.ENTRY_CLOSE_MINUTE))
+        end
+        self.showSummaryText:setText(summary)
+    else
+        self.showSummaryText:setText(g_i18n:getText("tc_show_tabOver"))
+    end
+
+    -- The timetable, each entry's state on the day; then the farm's entries.
+    local rows = { { section = g_i18n:getText("tc_show_sectionTimetable") } }
+    local hour = g_currentMission.environment.currentHour or 0
+    local states = TheContractorShow.getTimetableStates(TheContractorShow.TIMETABLE, today,
+        event ~= nil and event.day or today - 1, hour)
+    for i, entry in ipairs(TheContractorShow.TIMETABLE) do
+        local time = string.format("%02d:00", entry.hour)
+        if entry.toHour ~= nil then
+            time = string.format("%02d:00-%02d:00", entry.hour, entry.toHour)
+        end
+        table.insert(rows, { time = time, text = g_i18n:getText("tc_show_timetable_" .. entry.key), state = states[i] })
+    end
+    self:addShowRingRows(rows, event, today)
+    self:addShowEntryRows(rows, event, today)
+    self:addShowPloughRows(rows, event)
+    self:addShowDayOffRows(rows, event)
+    self:addShowStandsRows(rows, event, today)
+    self.showTimetableRows = rows
+    self.showTimetableTable:reloadData()
+
+    -- The results: this show's once given, the last show's before. A
+    -- section for each class (a competition's placings, by titleArg).
+    local resultRows = {}
+    local isThisShow = results ~= nil and event ~= nil and results.showId == event.id
+    if results ~= nil then
+        local titleKey = isThisShow and "tc_show_resultsTitle" or "tc_show_lastResultsTitle"
+        if event == nil then
+            titleKey = "tc_show_resultsTitle"
+        end
+        self.showResultsTitle:setText(string.format(g_i18n:getText(titleKey), formatMonotonicDay(results.day)))
+        local lastGroup = nil
+        for _, placing in ipairs(results.placings) do
+            local group = (placing.titleKey or "") .. "|" .. (placing.titleArg or "")
+            if group ~= lastGroup then
+                lastGroup = group
+                table.insert(resultRows, { section = show:getPlacingTitle(placing) })
+            end
+            table.insert(resultRows, { placing = placing })
+        end
+    else
+        self.showResultsTitle:setText(g_i18n:getText("tc_show_resultsNoneTitle"))
+    end
+    self.showResultRows = resultRows
+    self.showResultsTable:reloadData()
+    self.showResultsEmptyText:setVisible(#resultRows == 0)
+    local emptyKey = "tc_show_resultsNone"
+    if event ~= nil and not isThisShow then
+        emptyKey = "tc_show_resultsAt"
+    end
+    self.showResultsEmptyText:setText(string.format(g_i18n:getText(emptyKey), TheContractorShow.RESULTS_HOUR))
+end
+
+-- 188: the ring's timetable, once it's made (when entries close): each
+-- class's time and name, done or in the ring now.
+function MenuContractor:addShowRingRows(rows, event, today)
+    local livestock = g_currentMission.TheContractor.ShowLivestock
+    if livestock == nil or event == nil or livestock.showId ~= event.id or #livestock.timetable == 0 then
+        return
+    end
+    table.insert(rows, { section = g_i18n:getText("tc_showRing_section") })
+    local minute = math.floor((g_currentMission.environment.dayTime or 0) / 60000)
+    local states = TCShowRing.getSlotStates(livestock.timetable, today, event.day, minute)
+    for i, slot in ipairs(livestock.timetable) do
+        local time = string.format("%s-%s", TCShowRing.formatMinute(slot.from), TCShowRing.formatMinute(slot.to))
+        local title = TCShowClasses.getTitle(slot.key)
+        table.insert(rows, { time = time, text = title, state = states[i], tipTitle = title, tip = time })
+    end
+end
+
+-- 167: the farm's livestock entries (this show's, or the last one's until
+-- the next is announced), or a line on entering.
+function MenuContractor:addShowEntryRows(rows, event, today)
+    local livestock = g_currentMission.TheContractor.ShowLivestock
+    if livestock == nil then
+        return
+    end
+    table.insert(rows, { section = g_i18n:getText("tc_show_sectionEntries") })
+    local entries = livestock:getFarmEntries(g_currentMission:getFarmId())
+    -- 188: how entering works, in a tooltip (the rows are short).
+    local tipTitle, tip = nil, nil
+    if event ~= nil and livestock:isEntryWindow(event) then
+        tipTitle = g_i18n:getText("tc_showEntry_tipTitle")
+        local deadline = TCShowRing.formatMinute(TheContractorShow.ENTRY_CLOSE_MINUTE)
+        tip = string.format(g_i18n:getText("tc_showEntry_tip"), deadline)
+    end
+    for _, entry in ipairs(entries) do
+        table.insert(rows, { entry = entry, tipTitle = TCShowClasses.getTitle(entry.classKey),
+            tip = MenuContractor.getShowEntryRowText(entry) })
+    end
+    if #entries > 0 then
+        return
+    end
+    local noteKey = "tc_showEntry_none"
+    if event ~= nil and livestock:isEntryWindow(event) then
+        noteKey = self:hasCompany() and "tc_showEntry_noneOpen" or "tc_showEntry_needCompany"
+    elseif event ~= nil then
+        noteKey = "tc_showEntry_noneClosed"
+    end
+    table.insert(rows, { note = g_i18n:getText(noteKey), tipTitle = tipTitle, tip = tip })
+end
+
+-- 172: once the farm's been asked about the staff's day off for this show
+-- (and after, until the next): what it said.
+local SHOW_DAY_OFF_CHIPS = {
+    [TCShowDayOff.ANSWER.ASKED] = { key = "tc_showDayOff_chipAsked", tone = "warn" },
+    [TCShowDayOff.ANSWER.YES] = { key = "tc_showDayOff_chipYes", tone = "good" },
+    [TCShowDayOff.ANSWER.NO] = { key = "tc_showDayOff_chipNo", tone = "neutral" },
+}
+
+function MenuContractor:addShowDayOffRows(rows, event)
+    local dayOff = g_currentMission.TheContractor.ShowDayOff
+    if dayOff == nil or dayOff.showId == nil or (event ~= nil and dayOff.showId ~= event.id) then
+        return
+    end
+    local chip = SHOW_DAY_OFF_CHIPS[dayOff:getAnswer(g_currentMission:getFarmId())]
+    if chip == nil then
+        return
+    end
+    table.insert(rows, { section = g_i18n:getText("tc_showDayOff_section") })
+    table.insert(rows, { stand = { text = g_i18n:getText("tc_showDayOff_row"), chip = g_i18n:getText(chip.key),
+        tone = chip.tone } })
+end
+
+-- 171: on the show's day (and after, until the next): whether the farm
+-- came, the two stalls and the farmers about the showground, each with
+-- what the farm's done there.
+function MenuContractor:addShowStandsRows(rows, event, today)
+    local tc = g_currentMission.TheContractor
+    local stands = tc.ShowStands
+    if stands == nil or event == nil or today < event.day or stands.showId ~= event.id then
+        return
+    end
+    local farmId = g_currentMission:getFarmId()
+    local visit = stands:getVisit(farmId)
+    table.insert(rows, { section = g_i18n:getText("tc_showStands_section") })
+    if visit ~= nil and visit.attended then
+        table.insert(rows, { stand = { text = g_i18n:getText("tc_showStands_rowAttended") } })
+    end
+    local associationChip, associationTone = nil, nil
+    if visit ~= nil and visit.joined then
+        associationChip, associationTone = g_i18n:getText("tc_showStands_chipJoined"), "good"
+    elseif tc.Association ~= nil and tc.Association:isMember(farmId) then
+        associationChip, associationTone = g_i18n:getText("tc_showStands_chipMember"), "info"
+    end
+    table.insert(rows, { stand = { text = g_i18n:getText("tc_showStands_rowAssociation"), chip = associationChip,
+        tone = associationTone } })
+    table.insert(rows, { stand = { text = g_i18n:getText("tc_showStands_rowCareers"),
+        chip = (visit ~= nil and visit.careers) and g_i18n:getText("tc_showStands_chipVisited") or nil, tone = "good" } })
+    for _, id in ipairs(stands:getFarmersAtShow()) do
+        local person = tc.Farmers ~= nil and tc.Farmers:getPerson(id) or nil
+        if person ~= nil then
+            local chip, tone = nil, "good"
+            if stands:hasAsked(farmId, id) then
+                chip = g_i18n:getText("tc_showStands_chipAsked")
+            elseif stands:hasTalked(farmId, id) then
+                chip = g_i18n:getText("tc_showStands_chipTalked")
+            elseif id == event.hostFarmerId then
+                chip, tone = g_i18n:getText("tc_showStands_chipHost"), "info"
+            end
+            table.insert(rows, { stand = { text = string.format(g_i18n:getText("tc_showStands_rowFarmer"), person.name),
+                chip = chip, tone = tone } })
+        end
+    end
+end
+
+-- 169: the ploughing match: each plot, who's on it and how it stands (its
+-- placing and score once the results are in), and the farm's best; or a
+-- line on how to take part before the plots are out. 170: the farm's
+-- entered worker first, or a line on entering one while entries are open.
+function MenuContractor:addShowPloughRows(rows, event)
+    local match = g_currentMission.TheContractor.PloughingMatch
+    if match == nil then
+        return
+    end
+    table.insert(rows, { section = g_i18n:getText("tc_ploughMatch_section") })
+    -- 187: the show's sponsor, the kit every plot's lent in its tooltip.
+    local kitNote, kitTip = MenuContractor.getPloughKitNote(match, event)
+    if kitNote ~= nil then
+        table.insert(rows, { note = kitNote, tipTitle = kitTip ~= nil and g_i18n:getText("tc_ploughMatch_section") or nil,
+            tip = kitTip })
+    end
+    local farmId = g_currentMission:getFarmId()
+    local showWorker = g_currentMission.TheContractor.ShowWorker
+    local workerEntry = showWorker ~= nil and showWorker:getEntry(farmId) or nil
+    if workerEntry ~= nil then
+        table.insert(rows, { workerEntry = workerEntry })
+    elseif event ~= nil and showWorker ~= nil and self:hasCompany() and
+            TheContractorShow.isEntryOpen(event, g_currentMission.environment.currentMonotonicDay) then
+        local by = formatMonotonicDay(event.entriesCloseDay)
+        table.insert(rows, { note = string.format(g_i18n:getText("tc_showWorker_noteEnter"), by),
+            tipTitle = g_i18n:getText("tc_showWorker_tipTitle"),
+            tip = string.format(g_i18n:getText("tc_showWorker_tip"), by) })
+    end
+    local isThisShow = event ~= nil and match.showId == event.id
+    if #match.plots > 0 and (isThisShow or event == nil) then
+        for _, plot in ipairs(match.plots) do
+            table.insert(rows, { plot = plot })
+        end
+    elseif event ~= nil then
+        local row = { note = g_i18n:getText(self:hasCompany() and "tc_ploughMatch_noteTakePlot" or
+            "tc_ploughMatch_noteNeedCompany") }
+        if self:hasCompany() then
+            row.tipTitle, row.tip = g_i18n:getText("tc_ploughMatch_tipTitleSelf"),
+                g_i18n:getText("tc_ploughMatch_tipTakePlot")
+        end
+        table.insert(rows, row)
+    end
+    local best = match:getBest(farmId)
+    if best ~= nil then
+        table.insert(rows, { note = string.format(g_i18n:getText("tc_ploughMatch_best"), best.bestScore, best.wins,
+            best.matches) })
+    end
+end
+
+-- 187: the line naming the match's sponsor (a brand's title), and its
+-- tooltip naming the kit (the store's names); without a sponsor's brand,
+-- the kit on the line itself and no tooltip. nil before it's picked or for
+-- another show.
+function MenuContractor.getPloughKitNote(match, event)
+    local kit = match.kitModels
+    if kit == nil or (event ~= nil and match.showId ~= event.id) or g_storeManager == nil then
+        return nil
+    end
+    local tractor = g_storeManager:getItemByXMLFilename(kit.tractorXml)
+    local plough = g_storeManager:getItemByXMLFilename(kit.ploughXml)
+    if tractor == nil or plough == nil then
+        return nil
+    end
+    local brand = kit.sponsor ~= nil and g_brandManager ~= nil and g_brandManager:getBrandByName(kit.sponsor) or nil
+    if brand ~= nil then
+        return string.format(g_i18n:getText("tc_ploughMatch_sponsorShort"), brand.title),
+            string.format(g_i18n:getText("tc_ploughMatch_sponsor"), brand.title, tractor.name, plough.name)
+    end
+    return string.format(g_i18n:getText("tc_ploughMatch_kit"), tractor.name, plough.name)
+end
+
+-- 169: a plot's line and chip: its number and who's on it; once the
+-- results are in, its placing (or unplaced) and score.
+local PLOUGH_STATE_CHIPS = {
+    open = { key = "tc_ploughMatch_stateOpen", tone = "neutral" },
+    taken = { key = "tc_ploughMatch_stateTaken", tone = "info" },
+    finished = { key = "tc_ploughMatch_stateFinished", tone = "neutral" },
+    farmer = { key = "tc_ploughMatch_stateFarmer", tone = "neutral" },
+}
+
+local function getShowPlotText(plot)
+    local who = TheContractorPloughingMatch.getPlotWho(plot) or g_i18n:getText("tc_ploughMatch_nobody")
+    local text = string.format(g_i18n:getText("tc_ploughMatch_plotLine"), plot.number, who)
+    if plot.card ~= nil then
+        text = string.format(g_i18n:getText("tc_ploughMatch_plotLineScore"), text, plot.card.total)
+    elseif plot.progress ~= nil then
+        -- 187: how much is ploughed, while the match is on.
+        text = string.format(g_i18n:getText("tc_ploughMatch_plotLineProgress"), text, plot.progress)
+    end
+    return text
+end
+
+local function getShowPlotChip(plot, farmId)
+    if plot.card ~= nil then
+        if plot.card.placing ~= nil then
+            return getPlacingText(plot.card.placing), plot.farmId == farmId and "good" or "neutral"
+        end
+        return g_i18n:getText("tc_showEntry_statusUnplaced"), "neutral"
+    end
+    local chip = PLOUGH_STATE_CHIPS[plot.state] or PLOUGH_STATE_CHIPS.open
+    local tone = chip.tone
+    if plot.farmId ~= nil and plot.farmId > 0 and plot.farmId == farmId then
+        tone = "good"
+    end
+    return g_i18n:getText(chip.key), tone
+end
+
+-- 170: the farm's entered worker's chip: their plot's placing (or
+-- unplaced) once the results are in, at the show on the day, else entered.
+local function getShowWorkerChip(entry)
+    local match = g_currentMission.TheContractor.PloughingMatch
+    local plot = match ~= nil and match:getFarmPlot(entry.farmId) or nil
+    if plot ~= nil and plot.workerId == entry.workerId and plot.card ~= nil then
+        if plot.card.placing ~= nil then
+            return getPlacingText(plot.card.placing), "good"
+        end
+        return g_i18n:getText("tc_showEntry_statusUnplaced"), "neutral"
+    end
+    local showWorker = g_currentMission.TheContractor.ShowWorker
+    if showWorker ~= nil and showWorker:isAtShow(entry.farmId) then
+        return g_i18n:getText("tc_showWorker_statusAtShow"), "good"
+    end
+    return g_i18n:getText("tc_showWorker_statusEntered"), "info"
+end
+
+-- A timetable entry's chip: done or on now (nothing for one to come).
+local SHOW_STATE_CHIPS = {
+    done = { key = "tc_show_stateDone", tone = "neutral" },
+    now = { key = "tc_show_stateNow", tone = "good" },
+}
+
+-- 167: an entry's chip: its placing (or champion) once judged, else how it
+-- stands.
+local SHOW_ENTRY_CHIPS = {
+    entered = { key = "tc_showEntry_statusEntered", tone = "info" },
+    unplaced = { key = "tc_showEntry_statusUnplaced", tone = "neutral" },
+    noShow = { key = "tc_showEntry_statusNoShow", tone = "warn" },
+    sick = { key = "tc_showEntry_statusSick", tone = "bad" },
+}
+
+local function getShowEntryChip(entry)
+    if entry.champion then
+        return g_i18n:getText("tc_showEntry_statusChampion"), "good"
+    end
+    if entry.placing ~= nil then
+        return getPlacingText(entry.placing), "good"
+    end
+    local chip = SHOW_ENTRY_CHIPS[entry.status] or SHOW_ENTRY_CHIPS.entered
+    return g_i18n:getText(chip.key), chip.tone
+end
+
+-- What an entry is: its animal's name (or RL key), else the husbandry it
+-- came from (a herd's, as entered).
+local function getShowEntryWhat(entry)
+    if entry.name ~= nil or entry.animalKey ~= nil then
+        return entry.name or entry.animalKey
+    end
+    if entry.entrant ~= nil then
+        return entry.entrant
+    end
+    local husbandry = entry.husbandryId ~= nil and NetworkUtil.getObject(entry.husbandryId) or nil
+    if TCShowAnimals.isHusbandry(husbandry) then
+        return string.format(g_i18n:getText("tc_showEntry_fromHusbandry"), TCShowAnimals.getHusbandryName(husbandry))
+    end
+    return nil
+end
+
+-- An entry's row: its class, what it is and (188) when it's judged.
+function MenuContractor.getShowEntryRowText(entry)
+    local title = TCShowClasses.getTitle(entry.classKey)
+    local what = getShowEntryWhat(entry)
+    local text = what ~= nil and string.format("%s: %s", title, what) or title
+    local livestock = g_currentMission.TheContractor.ShowLivestock
+    local slot = livestock ~= nil and TCShowRing.findSlot(livestock.timetable, entry.classKey) or nil
+    if slot ~= nil then
+        text = string.format(g_i18n:getText("tc_showEntry_atTime"), text, TCShowRing.formatMinute(slot.from))
+    end
+    return text
+end
+
+function MenuContractor:populateShowTimetableCell(index, cell)
+    local row = self.showTimetableRows[index]
+    if row == nil then
+        return
+    end
+    local isSection = row.section ~= nil
+    local isTimetable = row.time ~= nil
+    local isEntry = row.entry ~= nil or row.note ~= nil or row.plot ~= nil or row.workerEntry ~= nil or
+        row.stand ~= nil
+    cell:getAttribute("surface"):setVisible(not isSection)
+    cell:getAttribute("section"):setVisible(isSection)
+    cell:getAttribute("section"):setText(row.section or "")
+    cell:getAttribute("time"):setVisible(isTimetable)
+    cell:getAttribute("text"):setVisible(isTimetable)
+    cell:getAttribute("entry"):setVisible(isEntry)
+    local chipText, tone = nil, nil
+    if isTimetable then
+        cell:getAttribute("time"):setText(row.time)
+        cell:getAttribute("text"):setText(row.text)
+        local chip = SHOW_STATE_CHIPS[row.state]
+        if chip ~= nil then
+            chipText, tone = g_i18n:getText(chip.key), chip.tone
+        end
+    elseif row.entry ~= nil then
+        cell:getAttribute("entry"):setText(MenuContractor.getShowEntryRowText(row.entry))
+        chipText, tone = getShowEntryChip(row.entry)
+    elseif row.plot ~= nil then
+        cell:getAttribute("entry"):setText(getShowPlotText(row.plot))
+        chipText, tone = getShowPlotChip(row.plot, g_currentMission:getFarmId())
+    elseif row.workerEntry ~= nil then
+        local showWorker = g_currentMission.TheContractor.ShowWorker
+        local name = showWorker:getWorkerName(row.workerEntry.farmId, row.workerEntry.workerId) or row.workerEntry.name
+        cell:getAttribute("entry"):setText(string.format(g_i18n:getText("tc_showWorker_entryLine"), name or "-"))
+        chipText, tone = getShowWorkerChip(row.workerEntry)
+    elseif row.stand ~= nil then
+        -- 171.
+        cell:getAttribute("entry"):setText(row.stand.text)
+        chipText, tone = row.stand.chip, row.stand.tone
+    else
+        cell:getAttribute("entry"):setText(row.note or "")
+    end
+    setChip(cell:getAttribute("chip"), cell:getAttribute("chipText"), chipText, tone)
+end
+
+function MenuContractor:populateShowResultCell(index, cell)
+    local row = self.showResultRows[index]
+    if row == nil then
+        return
+    end
+    local isSection = row.section ~= nil
+    cell:getAttribute("surface"):setVisible(not isSection)
+    cell:getAttribute("section"):setVisible(isSection)
+    cell:getAttribute("section"):setText(row.section or "")
+    for _, name in ipairs({ "placing", "entrant", "who", "prize" }) do
+        cell:getAttribute(name):setVisible(not isSection)
+    end
+    if isSection then
+        return
+    end
+    local placing = row.placing
+    cell:getAttribute("placing"):setText(getPlacingText(placing.placing))
+    cell:getAttribute("entrant"):setText(placing.entrant or "")
+    cell:getAttribute("who"):setText(getPlacingWho(placing))
+    -- What a farm was paid; a farmer's prize as it stands.
+    local amount = placing.paid
+    if placing.farmId == nil or placing.farmId <= 0 then
+        amount = TheContractorShow.scalePrize(placing.prize or 0)
+    end
+    cell:getAttribute("prize"):setText(g_i18n:formatMoney(amount or 0, 0, true, true))
+end
+
+-- The bottom bar: Show on map while there's a show; Enter while entries are
+-- open (a company's; 188: or late, animals only); on a highlighted entry
+-- (170: or the entered worker), Withdraw while it could be entered, or the
+-- Judge's card once it's been judged.
+function MenuContractor:getShowButtonInfo()
+    local buttons = { self.btnBack, self.btnNextPage, self.btnPrevPage }
+    local event = MenuContractor.getShow()
+    local livestock = g_currentMission.TheContractor.ShowLivestock
+    local isOpen = event ~= nil and
+        TheContractorShow.isEntryOpen(event, g_currentMission.environment.currentMonotonicDay)
+    local animalsOpen = event ~= nil and livestock ~= nil and livestock:isEntryWindow(event)
+    if event ~= nil then
+        table.insert(buttons, self.btnShowShowOnMap)
+        if (isOpen or animalsOpen) and self:hasCompany() then
+            table.insert(buttons, self.btnShowEnter)
+        end
+    end
+    local entry = self:getHighlightedShowEntry()
+    if self:getHighlightedShowWorkerEntry() ~= nil and isOpen then
+        table.insert(buttons, self.btnShowWithdraw)
+    end
+    if entry ~= nil then
+        if event ~= nil and livestock ~= nil and livestock:getWindowProblem(event, entry.classKey) == nil then
+            table.insert(buttons, self.btnShowWithdraw)
+        elseif entry.status ~= TheContractorShowLivestock.STATUS.ENTERED then
+            table.insert(buttons, self.btnShowCard)
+        end
+    end
+    -- 169: any plot's scorecard once the results are in (farmers' too).
+    local plot = self:getHighlightedShowPlot()
+    if plot ~= nil and plot.card ~= nil then
+        table.insert(buttons, self.btnShowPloughCard)
+    end
+    return buttons
+end
+
+function MenuContractor:getHighlightedShowPlot()
+    local row = self.showTimetableRows[self.showHighlightedIndex or 0]
+    return row ~= nil and row.plot or nil
+end
+
+-- 169: a plot's scorecard: its placing and score, the time it took, then
+-- 168's parts, each its marks out of its weight (one that couldn't be
+-- measured left out). Never a farmer's skill.
+function MenuContractor.getShowPloughCardText(plot)
+    local card = plot.card
+    local who = TheContractorPloughingMatch.getPlotWho(plot) or g_i18n:getText("tc_ploughMatch_nobody")
+    local outcome = card.placing ~= nil and g_i18n:getText(TheContractorShow.getPlacingNameKey(card.placing)) or
+        g_i18n:getText("tc_ploughMatch_unplacedName")
+    local lines = {
+        string.format(g_i18n:getText("tc_ploughMatch_cardHeader"), plot.number, who, outcome),
+        string.format(g_i18n:getText("tc_ploughMatch_cardTotal"), card.total, math.floor((card.minutes or 0) + 0.5)),
+    }
+    for _, name in ipairs(TCPloughScore.PARTS) do
+        local part = card.parts[name]
+        if part ~= nil then
+            table.insert(lines, string.format(g_i18n:getText("tc_ploughMatch_cardLine"),
+                g_i18n:getText("tc_ploughMatch_part_" .. name), part.marks, part.max))
+        end
+    end
+    return table.concat(lines, "\n")
+end
+
+function MenuContractor:onClickShowPloughCard()
+    local plot = self:getHighlightedShowPlot()
+    if plot ~= nil and plot.card ~= nil then
+        InfoDialog.show(MenuContractor.getShowPloughCardText(plot))
+    end
+end
+
+function MenuContractor:getHighlightedShowEntry()
+    local row = self.showTimetableRows[self.showHighlightedIndex or 0]
+    return row ~= nil and row.entry or nil
+end
+
+-- 170.
+function MenuContractor:getHighlightedShowWorkerEntry()
+    local row = self.showTimetableRows[self.showHighlightedIndex or 0]
+    return row ~= nil and row.workerEntry or nil
+end
+
+function MenuContractor:onClickShowShowOnMap()
+    local show = g_currentMission.TheContractor.Show
+    if show ~= nil and show:getEvent() ~= nil then
+        show:showOnMap()
+    end
+end
+
+-- Enter: animals (167) or, 170, a worker in the ploughing match (188: only
+-- animals once entries have closed, late).
+function MenuContractor:onClickShowEnter()
+    local event = MenuContractor.getShow()
+    if event ~= nil and not TheContractorShow.isEntryOpen(event, g_currentMission.environment.currentMonotonicDay) then
+        self:enterShowAnimals()
+        return
+    end
+    local options = { g_i18n:getText("tc_showEntry_optionAnimals"), g_i18n:getText("tc_showEntry_optionWorker") }
+    OptionDialog.show(function(index)
+        if index == 1 then
+            self:enterShowAnimals()
+        elseif index == 2 then
+            self:pickShowWorker()
+        end
+    end, g_i18n:getText("tc_showEntry_pickWhat"), g_i18n:getText("tc_showEntry_title"), options)
+end
+
+-- 170: a worker for the ploughing match, from the roster, with what
+-- counts (their tillage and mid-size tractor experience). Checked here as
+-- the server will (ShowWorker:getEntryProblem), then sent; the list catches
+-- up when the server's answer lands.
+function MenuContractor:pickShowWorker()
+    local farmId = g_currentMission:getFarmId()
+    local roster = g_currentMission.TheContractor.Staff:getRoster(farmId)
+    table.sort(roster, function(a, b) return a.name < b.name end)
+    if #roster == 0 then
+        InfoDialog.show(g_i18n:getText("tc_showWorker_noWorkers"))
+        return
+    end
+    local options = {}
+    for _, worker in ipairs(roster) do
+        local tractor = worker:getTierCapability(TheContractorShowWorker.getKitTier())
+        table.insert(options, string.format(g_i18n:getText("tc_showWorker_workerOption"), worker.name,
+            worker:getSkill("tillage"), tractor ~= nil and tostring(tractor) or "-"))
+    end
+    OptionDialog.show(function(index)
+        local worker = roster[index]
+        if worker == nil then
+            return
+        end
+        local problem = g_currentMission.TheContractor.ShowWorker:getEntryProblem(farmId, worker.id)
+        if problem ~= nil then
+            InfoDialog.show(g_i18n:getText(problem))
+            return
+        end
+        g_client:getServerConnection():sendEvent(TCShowEntryEvent.newEnterWorker(farmId, worker.id))
+        self:refreshShowState()
+    end, g_i18n:getText("tc_showWorker_pickWorker"), g_i18n:getText("tc_showEntry_title"), options)
+end
+
+-- 167: entering animals: a barn or (188) a livestock trailer of the
+-- farm's (picked first when it has more than one), then the entry form
+-- (TCShowEntryDialog): its animals in a table with what the judge reads,
+-- several entered at once. The list catches up when the server's answers
+-- land.
+function MenuContractor:enterShowAnimals()
+    local farmId = g_currentMission:getFarmId()
+    local sources = TCShowAnimals.getFarmSources(farmId)
+    if #sources == 0 then
+        InfoDialog.show(g_i18n:getText("tc_showEntry_noHusbandries"))
+        return
+    end
+    local function open(source)
+        TCShowEntryDialog.show(farmId, source, function(target)
+            target:refreshShowState()
+        end, self)
+    end
+    if #sources == 1 then
+        open(sources[1])
+        return
+    end
+    local options = {}
+    for _, source in ipairs(sources) do
+        local count = 0
+        for _, read in ipairs(TCShowAnimals.readSource(source)) do
+            count = count + read.count
+        end
+        local key = TCShowAnimals.isTrailer(source) and "tc_showEntry_trailerOption" or
+            "tc_showEntry_husbandryOption"
+        table.insert(options, string.format(g_i18n:getText(key), TCShowAnimals.getSourceName(source), count))
+    end
+    OptionDialog.show(function(index)
+        local source = sources[index]
+        if source ~= nil then
+            open(source)
+        end
+    end, g_i18n:getText("tc_showEntry_pickHusbandry"), g_i18n:getText("tc_showEntry_title"), options)
+end
+
+function MenuContractor:onClickShowWithdraw()
+    local farmId = g_currentMission:getFarmId()
+    -- 170: the entered worker.
+    local workerEntry = self:getHighlightedShowWorkerEntry()
+    if workerEntry ~= nil then
+        local name = g_currentMission.TheContractor.ShowWorker:getWorkerName(workerEntry.farmId, workerEntry.workerId)
+        YesNoDialog.show(function(_, yes)
+            if yes then
+                g_client:getServerConnection():sendEvent(TCShowEntryEvent.newWithdrawWorker(farmId))
+            end
+        end, self, string.format(g_i18n:getText("tc_showWorker_withdrawConfirm"), name or workerEntry.name or "-"))
+        return
+    end
+    local entry = self:getHighlightedShowEntry()
+    if entry == nil then
+        return
+    end
+    YesNoDialog.show(function(_, yes)
+        if yes then
+            g_client:getServerConnection():sendEvent(TCShowEntryEvent.newWithdraw(farmId, entry.id))
+        end
+    end, self, string.format(g_i18n:getText("tc_showEntry_withdrawConfirm"), TCShowClasses.getTitle(entry.classKey)))
+end
+
+-- 167: a stat on the judge's card, as the player reads it.
+function MenuContractor.formatShowStat(stat)
+    local value = stat.value
+    if stat.key == "breeding" then
+        return g_i18n:getText("tc_showStatValue_breeding")
+    end
+    if value == nil then
+        return "-"
+    end
+    if stat.key == "age" then
+        return string.format(g_i18n:getText("tc_showStatValue_months"), math.floor(value + 0.5))
+    elseif stat.key == "weight" then
+        if stat.target ~= nil then
+            return string.format(g_i18n:getText("tc_showStatValue_weightOf"), math.floor(value + 0.5),
+                math.floor(stat.target + 0.5))
+        end
+        return string.format(g_i18n:getText("tc_showStatValue_weight"), math.floor(value + 0.5))
+    elseif stat.key == "quality" or stat.key == "geneticHealth" or stat.key == "geneticProductivity" then
+        return string.format(g_i18n:getText("tc_showStatValue_genetics"), value)
+    end
+    return string.format(g_i18n:getText("tc_showStatValue_percent"), math.floor(value + 0.5))
+end
+
+-- The judge's card: the outcome, then what counted, most first. Never the
+-- judge's eye, and nothing of anyone else's.
+function MenuContractor.getShowCardText(entry)
+    local title = TCShowClasses.getTitle(entry.classKey)
+    local outcome = getShowEntryChip(entry)
+    local lines = { string.format(g_i18n:getText("tc_showCard_header"), title, outcome) }
+    local what = getShowEntryWhat(entry)
+    if what ~= nil then
+        table.insert(lines, what)
+    end
+    local status = TheContractorShowLivestock.STATUS
+    if entry.status == status.NO_SHOW then
+        table.insert(lines, g_i18n:getText(entry.classKey == TCShowClasses.HERD_KEY and "tc_showCard_herdGone" or
+            "tc_showCard_noShow"))
+    elseif entry.status == status.SICK then
+        table.insert(lines, g_i18n:getText("tc_showCard_sick"))
+    else
+        if entry.champion then
+            table.insert(lines, g_i18n:getText("tc_showCard_champion"))
+        end
+        table.insert(lines, g_i18n:getText("tc_showCard_counted"))
+        for _, stat in ipairs(entry.stats or {}) do
+            table.insert(lines, string.format(g_i18n:getText("tc_showCard_line"),
+                g_i18n:getText("tc_showStat_" .. stat.key), MenuContractor.formatShowStat(stat)))
+        end
+    end
+    return table.concat(lines, "\n")
+end
+
+function MenuContractor:onClickShowCard()
+    local entry = self:getHighlightedShowEntry()
+    if entry ~= nil then
+        InfoDialog.show(MenuContractor.getShowCardText(entry))
+    end
+end
+
 -- Level/duration choice, cost preview and the funds/tier checks all live in
 -- TCAdvertisingDialog (027), which sends the purchase event itself.
 function MenuContractor:onClickBuyAdvertising()
@@ -8511,6 +9395,11 @@ end
 
 function MenuContractor:onClickWorkshop()
     self:setSubCategory(MenuContractor.SUB_CATEGORY.WORKSHOP)
+    self:setMenuButtonInfoDirty()
+end
+
+function MenuContractor:onClickShow()
+    self:setSubCategory(MenuContractor.SUB_CATEGORY.SHOW)
     self:setMenuButtonInfoDirty()
 end
 

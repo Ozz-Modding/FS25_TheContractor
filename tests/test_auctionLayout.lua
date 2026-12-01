@@ -425,7 +425,7 @@ local function fakeCatalog()
     }
 end
 
-test("a sale's lots from the catalog: a model for each role, a combine with a header that fits", function()
+test("a sale's lots from the catalog: a model for each role, a combine without its header", function()
     local world = setup()
     world:load("src/business/FarmerFleet.lua")
     local catalog = fakeCatalog()
@@ -441,13 +441,32 @@ test("a sale's lots from the catalog: a model for each role, a combine with a he
     for i, lot in ipairs(lots) do
         assertEquals(lot.role, roles[i])
         if lot.role == "combine" then
-            -- Only combines with something that fits are picked, and it's fitted.
+            -- Only combines with something that fits are picked, and it's
+            -- sold on its own (headers are lots of their own).
             assertEquals(lot.xmlFilename, "combine.xml")
-            assertEquals(lot.attachmentXml, "grainHeader.xml")
-        else
-            assertEquals(lot.attachmentXml, nil)
         end
+        assertEquals(lot.attachmentXml, nil)
     end
+end)
+
+test("headers are lots of their own, every model that fits a combine once; a telehandler comes bare", function()
+    local world = setup()
+    world:load("src/business/FarmerFleet.lua")
+    local catalog = fakeCatalog()
+    catalog.byRole.combine = { { xmlFilename = "combine.xml" }, { xmlFilename = "combine2.xml" } }
+    catalog.attachments["combine2.xml"] = { { xmlFilename = "grainHeader.xml" }, { xmlFilename = "cornHeader.xml" } }
+    catalog.byRole.telehandler = { { xmlFilename = "telehandler.xml" } }
+    catalog.attachments["telehandler.xml"] = { { xmlFilename = "spike.xml" } }
+    local headers = TCAuctionLayout.getLotModels(catalog, "header")
+    assertEquals(#headers, 2)
+    assertEquals(headers[1].xmlFilename, "cornHeader.xml")
+    assertEquals(headers[2].xmlFilename, "grainHeader.xml")
+    assertTrue(TCAuctionLayout.getAvailableRoles(catalog, { { role = "header", weight = 1, min = 1, max = 2 } }).header)
+
+    local lots = TCAuctionLayout.pickLots(catalog, { "header", "telehandler" }, math.random)
+    assertEquals(lots[1].role, "header")
+    assertEquals(lots[1].attachmentXml, nil)
+    assertEquals(lots[2].attachmentXml, nil, "no spike")
 end)
 
 test("a role the catalog has nothing for gets no lot", function()
@@ -753,4 +772,49 @@ test("lots are numbered as they're walked: row by row, each row from the entranc
         end
         assertTrue(lastRow > 1, "more than one row to walk")
     end
+end)
+
+-- 163: a site with no lots ---------------------------------------------------------------------
+
+test("163: an open site has walking lanes along it, inside the rectangle, apart, and nothing placed", function()
+    setup()
+    local layout = TCAuctionLayout.layOutOpen(rectPolygon(0, 0, 300, 160), { x = 320, z = 80 })
+    local rect = layout.rect
+    assertEquals(#layout.rows, 0)
+    assertEquals(layout.placedCount, 0)
+    assertTrue(#layout.walkways >= 3, "lanes across a wide field")
+    assertEquals(#layout.walkways, #layout.aisleStrips)
+    local spacing = TCAuctionLayout.LAYOUT.openLaneSpacing
+    for i, walkway in ipairs(layout.walkways) do
+        for _, point in ipairs({ { walkway.x1, walkway.z1 }, { walkway.x2, walkway.z2 } }) do
+            local u, v = TCAuctionLayout.toLocal(rect, point[1], point[2])
+            assertTrue(math.abs(u) <= rect.halfU + 0.01, "lane " .. i .. " along the rectangle")
+            assertTrue(math.abs(v) + walkway.halfWidth <= rect.halfV + 0.01, "lane " .. i .. " inside it")
+        end
+        if i > 1 then
+            local _, v1 = TCAuctionLayout.toLocal(rect, layout.walkways[i - 1].x1, layout.walkways[i - 1].z1)
+            local _, v2 = TCAuctionLayout.toLocal(rect, walkway.x1, walkway.z1)
+            assertNear(math.abs(v2 - v1), spacing, 0.01)
+        end
+        -- From the entrance's space out to the far cross aisle.
+        local u1 = TCAuctionLayout.toLocal(rect, walkway.x1, walkway.z1)
+        assertNear(u1, layout.nearEdge, 0.01)
+    end
+    -- The entrance's space is at the entrance's end, the whole width.
+    assertEquals(layout.nearSign, 1)
+    assertNear(layout.reserve.vTo - layout.reserve.vFrom, 2 * rect.halfV, 0.01)
+end)
+
+test("163: an open site's lanes are centred, and a strip too narrow for a lane has none", function()
+    setup()
+    local layout = TCAuctionLayout.layOutOpen(rectPolygon(0, 0, 300, 160), nil)
+    local sum = 0
+    for _, walkway in ipairs(layout.walkways) do
+        local _, v = TCAuctionLayout.toLocal(layout.rect, walkway.x1, walkway.z1)
+        sum = sum + v
+    end
+    assertNear(sum / #layout.walkways, 0, 0.01)
+    local narrow = TCAuctionLayout.layOutOpen(rectPolygon(0, 0, 300, 160), nil, { aisleWidth = 500 })
+    assertEquals(#narrow.walkways, 0)
+    assertEquals(TCAuctionLayout.layOutOpen(rectPolygon(0, 0, 2, 2), nil), nil)
 end)

@@ -20,8 +20,9 @@
 -- were never kept on them. So the server records what it needs as it
 -- happens: the condition each machine set off in when work starts
 -- (onWorkStarted), when a hired worker reached the field (onArrived),
--- supplies used (onTanksFound, onSuppliesLoaded, then what's left in the
--- tanks taken off), all saved per job until it finishes.
+-- supplies used (onTanksFound, onSuppliesLoaded and onSuppliesFilledByHand,
+-- then what's left in the tanks taken off), all saved per job until it
+-- finishes.
 --
 -- Vehicles (TCVehicleIds): in memory and on the wire a vehicle is its
 -- network object id; the save stores its uniqueId, turned back into an
@@ -306,6 +307,21 @@ function TheContractorLogbook:onSuppliesLoaded(job, fillTypeIndex, liters)
     end
     local pending = getPending(self, job)
     pending.supplies[name] = (pending.supplies[name] or 0) + liters
+end
+
+-- From TCJobSupplies' fill patch: a product put into one of the job's
+-- tanks by hand (the player, from a trailer, pallet or shop). Counted only
+-- once this crew's tanks have been (onTanksFound): before that, it's in
+-- what they set off with.
+function TheContractorLogbook:onSuppliesFilledByHand(job, fillTypeIndex, liters)
+    if not g_currentMission:getIsServer() then
+        return
+    end
+    local pending = self.pendingByJobId[job.id]
+    if pending == nil or not pending.tanksCounted then
+        return
+    end
+    self:onSuppliesLoaded(job, fillTypeIndex, liters)
 end
 
 -- 158: from TCJobSupplies.topUp, before anything goes in: the first time

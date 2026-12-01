@@ -32,10 +32,11 @@ test("rolled tractor experience never skips a size or stalls past the threshold"
     setup()
     math.randomseed(42)
     local threshold = TheContractorStaff.CERTIFY_THRESHOLD
-    local topCounts = { none = 0, small = 0, medium = 0, large = 0 }
+    local topCounts = { small = 0, medium = 0, large = 0 }
 
     for _ = 1, 5000 do
         local caps = TheContractorStaff.rollTierCapability()
+        assertTrue(caps.small ~= nil and caps.small >= TheContractorStaff.MIN_SMALL_RATING, "small at the floor")
         local top = nil
         for i, tier in ipairs(TheContractorWorker.TIERS) do
             local rating = caps[tier]
@@ -57,11 +58,28 @@ test("rolled tractor experience never skips a size or stalls past the threshold"
                 assertTrue(caps[top] < threshold, "top size under the threshold unless it's the biggest")
             end
         end
-        topCounts[top or "none"] = topCounts[top or "none"] + 1
+        topCounts[top] = topCounts[top] + 1
     end
 
-    assertTrue(topCounts.none > 0 and topCounts.small > 0 and topCounts.medium > 0 and topCounts.large > 0,
+    assertTrue(topCounts.small > 0 and topCounts.medium > 0 and topCounts.large > 0,
         "every top size turns up")
+end)
+
+test("a saved small rating under the minimum, or none, is raised to it; others are kept", function()
+    setup()
+    local S = TheContractorStaff
+    local none = {}
+    assertTrue(S.applyMinSmallRating(none), "none raised")
+    assertEquals(none.small, S.MIN_SMALL_RATING)
+
+    local low = { small = S.MIN_SMALL_RATING - 1 }
+    assertTrue(S.applyMinSmallRating(low), "low raised")
+    assertEquals(low.small, S.MIN_SMALL_RATING)
+
+    local ok = { small = 9, medium = 2 }
+    assertTrue(not S.applyMinSmallRating(ok), "kept")
+    assertEquals(ok.small, 9)
+    assertEquals(ok.medium, 2)
 end)
 
 test("growing medium to the threshold qualifies them on large for the same point", function()

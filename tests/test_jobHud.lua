@@ -242,3 +242,53 @@ test("none shows no bars, and changing the setting adds and removes them at once
     setMode("PLAYER_ONLY")
     assertEquals(#world.bars, 1, "player only again")
 end)
+
+-- 187: the farm's ploughing plot ------------------------------------------------------------------------
+
+local function withMatch(world, plot)
+    world:load("src/util/TCPloughMatch.lua")
+    local match = { started = true, over = false, plots = { plot } }
+    function match:getFarmPlot(farmId)
+        return plot.farmId == farmId and plot or nil
+    end
+    function match:getPlot(number)
+        return number == plot.number and plot or nil
+    end
+    g_currentMission.TheContractor.PloughingMatch = match
+    return match
+end
+
+test("187: the farm's plot gets a bar while it's ploughed in the match, following its progress", function()
+    local world = setup()
+    local plot = { number = 3, farmId = 1, workerId = 0, state = TCPloughMatch and TCPloughMatch.STATE.TAKEN or "taken" }
+    local match = withMatch(world, plot)
+    TCJobHud.refresh()
+    assertEquals(TCJobHud.plotBar, nil, "nothing ploughed yet")
+    plot.progress = 40
+    TCJobHud.update(TCJobHud.CHECK_INTERVAL_MS)
+    assertEquals(TCJobHud.plotBar.number, 3)
+    assertNear(TCJobHud.plotBar.bar.progress, 0.4, 1e-9)
+    assertTrue(world.marked[TCJobHud.plotBar.bar])
+    plot.state = TCPloughMatch.STATE.FINISHED
+    TCJobHud.refresh()
+    assertEquals(TCJobHud.plotBar, nil, "gone once the run's finished")
+    assertEquals(#world.bars, 0)
+    plot.state = TCPloughMatch.STATE.TAKEN
+    match.over = true
+    TCJobHud.refresh()
+    assertEquals(TCJobHud.plotBar, nil, "none once the match is over")
+end)
+
+test("187: an entered worker's plot gets one only when every job does; another farm's never", function()
+    local world = setup()
+    local plot = { number = 2, farmId = 1, workerId = 5, progress = 10 }
+    withMatch(world, plot)
+    plot.state = TCPloughMatch.STATE.TAKEN
+    TCJobHud.refresh()
+    assertEquals(TCJobHud.plotBar, nil, "a worker's, under the default")
+    local modes = TheContractorSettings.JOB_PROGRESS_BARS
+    assertEquals(TCJobHud.getShownPlot(1, modes.ALL), plot)
+    assertEquals(TCJobHud.getShownPlot(2, modes.ALL), nil, "another farm's")
+    plot.workerId = 0
+    assertEquals(TCJobHud.getShownPlot(1, modes.NONE), nil, "none at all")
+end)

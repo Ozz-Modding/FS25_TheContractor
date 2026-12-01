@@ -78,12 +78,18 @@ function TCAuctionSiteEvent.readLot(streamId)
     return lot
 end
 
+-- 169: a ploughing plot's numbers (164's plot: its middle, angle and half
+-- size).
+TCAuctionSiteEvent.PLOT_KEYS = { "cx", "cz", "angle", "half" }
+
 -- 140: the scene (TCAuctionLayout.getScene's), or nil.
 function TCAuctionSiteEvent.writeScene(streamId, scene)
     if not streamWriteBool(streamId, scene ~= nil) then
         return
     end
     streamWriteInt32(streamId, scene.seed or 0)
+    -- 163: the kind of day it's dressed for ("": the auction).
+    streamWriteString(streamId, scene.dressing or "")
     for _, key in ipairs({ "cx", "cz", "angle", "halfV", "nearEdge", "farEdge", "aisleWidth", "endAisle", "gateV" }) do
         streamWriteFloat32(streamId, scene[key] or 0)
     end
@@ -107,6 +113,59 @@ function TCAuctionSiteEvent.writeScene(streamId, scene)
             streamWriteFloat32(streamId, u)
         end
     end
+    -- 169: the show's ploughing plots (none for any other day).
+    local plots = scene.plots or {}
+    streamWriteUInt8(streamId, #plots)
+    for _, plot in ipairs(plots) do
+        for _, key in ipairs(TCAuctionSiteEvent.PLOT_KEYS) do
+            streamWriteFloat32(streamId, plot[key] or 0)
+        end
+        -- 197: which of a block's rows (0: none).
+        streamWriteUInt8(streamId, plot.row or 0)
+    end
+    -- 182: the show's pens (188: 255 for the scene's default, so 0 is
+    -- none).
+    streamWriteUInt8(streamId, scene.pens or 255)
+    -- 189: the ploughing match secretary's table.
+    streamWriteBool(streamId, scene.ploughDesk ~= nil)
+    if scene.ploughDesk ~= nil then
+        streamWriteFloat32(streamId, scene.ploughDesk.x)
+        streamWriteFloat32(streamId, scene.ploughDesk.z)
+        streamWriteFloat32(streamId, scene.ploughDesk.yaw)
+    end
+    -- 188: the show's breeders' pens.
+    local breeders = scene.breeders or {}
+    streamWriteUInt8(streamId, #breeders)
+    for _, breeder in ipairs(breeders) do
+        streamWriteUInt8(streamId, breeder.length or 2)
+        streamWriteUInt8(streamId, breeder.depth or 2)
+        streamWriteBool(streamId, breeder.trailer == true)
+        streamWriteString(streamId, breeder.typeName or "")
+    end
+    -- 192: the ploughing match sponsor's banners.
+    if streamWriteBool(streamId, scene.sponsor ~= nil) then
+        streamWriteString(streamId, scene.sponsor.brand)
+        streamWriteUInt8(streamId, #scene.sponsor.banners)
+        for _, banner in ipairs(scene.sponsor.banners) do
+            streamWriteFloat32(streamId, banner.x)
+            streamWriteFloat32(streamId, banner.z)
+            streamWriteFloat32(streamId, banner.yaw)
+        end
+    end
+    -- The ploughing match's onlookers.
+    local watchers = scene.ploughWatchers or {}
+    streamWriteUInt8(streamId, #watchers)
+    for _, spot in ipairs(watchers) do
+        streamWriteFloat32(streamId, spot.x)
+        streamWriteFloat32(streamId, spot.z)
+        streamWriteFloat32(streamId, spot.yaw)
+    end
+    -- 194: the dealers' stands' brands, in order.
+    local dealers = scene.dealers or {}
+    streamWriteUInt8(streamId, #dealers)
+    for _, brand in ipairs(dealers) do
+        streamWriteString(streamId, brand)
+    end
 end
 
 function TCAuctionSiteEvent.readScene(streamId)
@@ -114,6 +173,8 @@ function TCAuctionSiteEvent.readScene(streamId)
         return nil
     end
     local scene = { seed = streamReadInt32(streamId) }
+    local dressing = streamReadString(streamId)
+    scene.dressing = dressing ~= "" and dressing or nil
     for _, key in ipairs({ "cx", "cz", "angle", "halfV", "nearEdge", "farEdge", "aisleWidth", "endAisle", "gateV" }) do
         scene[key] = streamReadFloat32(streamId)
     end
@@ -138,6 +199,65 @@ function TCAuctionSiteEvent.readScene(streamId)
             table.insert(row.slots, streamReadFloat32(streamId))
         end
         table.insert(scene.rows, row)
+    end
+    scene.plots = {}
+    for _ = 1, streamReadUInt8(streamId) do
+        local plot = {}
+        for _, key in ipairs(TCAuctionSiteEvent.PLOT_KEYS) do
+            plot[key] = streamReadFloat32(streamId)
+        end
+        local row = streamReadUInt8(streamId)
+        plot.row = row > 0 and row or nil
+        table.insert(scene.plots, plot)
+    end
+    local pens = streamReadUInt8(streamId)
+    scene.pens = pens < 255 and pens or nil
+    -- 189: the ploughing match secretary's table.
+    if streamReadBool(streamId) then
+        local x = streamReadFloat32(streamId)
+        local z = streamReadFloat32(streamId)
+        local yaw = streamReadFloat32(streamId)
+        scene.ploughDesk = { x = x, z = z, yaw = yaw }
+    end
+    local count = streamReadUInt8(streamId)
+    if count > 0 then
+        scene.breeders = {}
+        for _ = 1, count do
+            local breeder = { length = streamReadUInt8(streamId), depth = streamReadUInt8(streamId),
+                trailer = streamReadBool(streamId) }
+            local typeName = streamReadString(streamId)
+            breeder.typeName = typeName ~= "" and typeName or nil
+            table.insert(scene.breeders, breeder)
+        end
+    end
+    -- 192: the ploughing match sponsor's banners.
+    if streamReadBool(streamId) then
+        scene.sponsor = { brand = streamReadString(streamId), banners = {} }
+        for _ = 1, streamReadUInt8(streamId) do
+            local x = streamReadFloat32(streamId)
+            local z = streamReadFloat32(streamId)
+            local yaw = streamReadFloat32(streamId)
+            table.insert(scene.sponsor.banners, { x = x, z = z, yaw = yaw })
+        end
+    end
+    -- The ploughing match's onlookers.
+    local watcherCount = streamReadUInt8(streamId)
+    if watcherCount > 0 then
+        scene.ploughWatchers = {}
+        for _ = 1, watcherCount do
+            local x = streamReadFloat32(streamId)
+            local z = streamReadFloat32(streamId)
+            local yaw = streamReadFloat32(streamId)
+            table.insert(scene.ploughWatchers, { x = x, z = z, yaw = yaw })
+        end
+    end
+    -- 194: the dealers' stands' brands, in order.
+    local dealerCount = streamReadUInt8(streamId)
+    if dealerCount > 0 then
+        scene.dealers = {}
+        for _ = 1, dealerCount do
+            table.insert(scene.dealers, streamReadString(streamId))
+        end
     end
     return scene
 end

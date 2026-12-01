@@ -19,7 +19,11 @@ function TCAIRestart.onFieldWorkerUpdate(vehicle, superFunc, ...)
         -- getBinding resolves everything saved by uniqueId first, so the
         -- jobs' equipment ids are good on this first frame.
         local worker, isContract = TCWorkerAppearance.getWorkerOnVehicle(vehicle)
-        if worker ~= nil and isContract then
+        -- 187: a ploughing plot's kit, which the match drives again itself.
+        if TCPloughAI ~= nil and TCPloughAI.isKitVehicle(vehicle) then
+            spec.pendingAIFieldWorkerStart = false
+            TCLog.info("TheContractor: skipped vanilla's AI restart on ploughing kit '%s'", vehicle:getFullName())
+        elseif worker ~= nil and isContract then
             spec.pendingAIFieldWorkerStart = false
             TCLog.info("TheContractor: skipped vanilla's AI restart on '%s', its contract job resumes itself",
                 vehicle:getFullName())

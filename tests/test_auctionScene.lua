@@ -114,7 +114,10 @@ local function checkScene(sale)
         local isRowSign = prop.face == TCAuctionScene.FACES.LOTS
         for _, corner in ipairs(corners) do
             local d, v = toSpace(scene, corner.x, corner.z)
-            if isRowSign then
+            if prop.perimeter then
+                -- Round the rest of the rectangle, inside it.
+                assertTrue(v >= -scene.halfV - 0.01 and v <= scene.halfV + 0.01, "perimeter bunting off the rectangle")
+            elseif isRowSign then
                 -- At the near cross aisle's edge, by the lots.
                 assertTrue(d >= crossFrom - 0.01 and d <= depth + 0.01, "a row sign off the cross aisle's edge")
             else
@@ -220,6 +223,161 @@ test("a big sale: everything in the entrance space, clear of the lane, the cross
     for _, face in ipairs({ "gate", "hours", "food", "parking", "toilets" }) do
         assertEquals(faces[face], 1, face)
     end
+end)
+
+-- The perimeter bunting: its runs { [-1], [1] (the sides: depths), far
+-- (across: v) }, each sorted, and its lines { [-1], [1] (the sides' v), far
+-- (the far end's d) }, each checked straight and inside the rectangle.
+local function perimeterRuns(scene, props)
+    local farU = scene.farEdge - scene.nearSign * scene.endAisle
+    local outerU = scene.nearSign > 0 and scene.reserve.uTo or scene.reserve.uFrom
+    local farD = (outerU - farU) * scene.nearSign
+    local runs, lines = { [-1] = {}, [1] = {}, far = {} }, {}
+    local function onLine(key, value)
+        lines[key] = lines[key] or value
+        assertNear(value, lines[key], 0.01, "a straight run")
+    end
+    for _, prop in ipairs(props) do
+        if prop.perimeter then
+            local d, v = toSpace(scene, prop.x, prop.z)
+            for _, corner in ipairs(footprint(prop)) do
+                local cd, cv = toSpace(scene, corner.x, corner.z)
+                assertTrue(cd >= -0.01 and cd <= farD + 0.01 and math.abs(cv) <= scene.halfV + 0.01, "inside the rectangle")
+            end
+            -- Facing across v: a side's; along d: the far end's.
+            local facingV = math.abs(math.cos(prop.yaw + scene.angle))
+            if facingV > 0.99 then
+                local key = v < 0 and -1 or 1
+                onLine(key, v)
+                table.insert(runs[key], d)
+            else
+                onLine("far", d)
+                table.insert(runs.far, v)
+            end
+        end
+    end
+    for _, run in pairs(runs) do
+        table.sort(run)
+    end
+    return runs, lines
+end
+
+-- Everything a sale or a day lays out, but the bunting and the plots' pegs:
+-- points in (d, v).
+local function usedPoints(sale)
+    local scene = sale.scene
+    local points = {}
+    for _, prop in ipairs(sale.dressed.props) do
+        if prop.kind ~= "bunting" and prop.plot == nil then
+            for _, corner in ipairs(footprint(prop)) do
+                local d, v = toSpace(scene, corner.x, corner.z)
+                table.insert(points, { d = d, v = v })
+            end
+        end
+    end
+    for _, spot in ipairs(sale.dressed.spots) do
+        local d, v = toSpace(scene, spot.x, spot.z)
+        table.insert(points, { d = d, v = v })
+    end
+    for index in pairs(sale.layout and sale.layout.placed or {}) do
+        for _, corner in ipairs(lotCorners(sale, index)) do
+            local d, v = toSpace(scene, corner.x, corner.z)
+            table.insert(points, { d = d, v = v })
+        end
+    end
+    return points
+end
+
+-- Checks the perimeter: one gap in the middle of each run, every run end to
+-- end, and everything laid out inside it.
+local function checkPerimeter(sale)
+    local scene = sale.scene
+    local runs, lines = perimeterRuns(scene, sale.dressed.props)
+    local span, gap, clear = TCAuctionScene.BUNTING_SPAN, TCAuctionScene.BUNTING_GAP, TCAuctionScene.BUNTING_CORNER
+    for _, point in ipairs(usedPoints(sale)) do
+        assertTrue(point.v > lines[-1] and point.v < lines[1] and point.d < lines.far, "inside the bunting")
+    end
+    local ranges = { [-1] = { clear, lines.far - clear }, [1] = { clear, lines.far - clear },
+        far = { lines[-1] + clear, lines[1] - clear } }
+    for key, run in pairs(runs) do
+        local from, to = ranges[key][1], ranges[key][2]
+        assertTrue(#run >= 2, "strands along every run")
+        -- From each corner, end to end, with one gap in the middle.
+        assertNear(run[1], from + span * 0.5, 0.01)
+        assertNear(run[#run], to - span * 0.5, 0.01)
+        local gaps = 0
+        for i = 2, #run do
+            local step = run[i] - run[i - 1]
+            if step > span + 0.01 then
+                gaps = gaps + 1
+                assertTrue(step - span >= gap - 0.01, "room to drive through")
+                assertNear((run[i] + run[i - 1]) * 0.5, (from + to) * 0.5, 0.01, "in the middle")
+            else
+                assertNear(step, span, 0.01, "strand to strand")
+            end
+        end
+        assertEquals(gaps, 1)
+    end
+    return lines
+end
+
+test("the bunting goes round everything laid out, a gap for vehicles in the middle of each side and the far end", function()
+    setup()
+    for _, sale in ipairs({ makeSale(rectPolygon(0, 0, 400, 220), { x = 420, z = 90 }, 120),
+        makeSale(rectPolygon(0, 0, 300, 160), { x = -20, z = 40 }, 30) }) do
+        checkScene(sale)
+        checkPerimeter(sale)
+    end
+end)
+
+test("a small sale on a big field: the bunting follows the lots in, past their cross aisle, not the field's edges", function()
+    setup()
+    local sale = makeSale(rectPolygon(0, 0, 400, 220), { x = 420, z = 90 }, 12)
+    checkScene(sale)
+    local lines = checkPerimeter(sale)
+    local scene = sale.scene
+    local farU = scene.farEdge - scene.nearSign * scene.endAisle
+    local outerU = scene.nearSign > 0 and scene.reserve.uTo or scene.reserve.uFrom
+    assertTrue(lines.far < (outerU - farU) * scene.nearSign - 20, "well short of the far end")
+    local deepest = 0
+    for _, point in ipairs(usedPoints(sale)) do
+        deepest = math.max(deepest, point.d)
+    end
+    assertNear(lines.far, deepest + scene.endAisle + TCAuctionScene.BUNTING_MARGIN, 0.01)
+    -- The crowd's walks stay inside it, the far cross aisle just past the lots.
+    local walks = TCAuctionScene.getWalks(scene, sale.layout.walkways)
+    local crosses = 0
+    for _, walk in ipairs(walks) do
+        for _, point in ipairs({ { walk.x1, walk.z1 }, { walk.x2, walk.z2 } }) do
+            local d, v = toSpace(scene, point[1], point[2])
+            assertTrue(d <= lines.far - TCAuctionScene.BUNTING_WALK_CLEARANCE + 0.01 and
+                v >= lines[-1] + TCAuctionScene.BUNTING_WALK_CLEARANCE - 0.01 and
+                v <= lines[1] - TCAuctionScene.BUNTING_WALK_CLEARANCE + 0.01, "a walk outside the bunting")
+        end
+        if walk.isCross then
+            crosses = crosses + 1
+        end
+    end
+    assertEquals(crosses, 2, "the near and far cross aisles")
+end)
+
+test("a day with nothing past the entrance space keeps its bunting round the whole rectangle", function()
+    setup()
+    local rect = { cx = 0, cz = 0, angle = 0, halfU = 100, halfV = 60 }
+    local entrance = { x = 120, z = 0 }
+    local layout = TCAuctionLayout.layOutOpenRect(rect, entrance)
+    local scene = TCAuctionLayout.getScene(layout, entrance, 5)
+    scene.dressing = "openDay"
+    local lines = checkPerimeter({ scene = scene, dressed = TCAuctionScene.layOut(scene) })
+    assertNear(lines[1], rect.halfV - TCAuctionScene.BUNTING_INSET, 0.01)
+    assertNear(lines[-1], -rect.halfV + TCAuctionScene.BUNTING_INSET, 0.01)
+end)
+
+test("a run too short for a strand each side of its gap has none", function()
+    setup()
+    local span, gap = TCAuctionScene.BUNTING_SPAN, TCAuctionScene.BUNTING_GAP
+    assertEquals(#TCAuctionScene.getBuntingRun(0, gap + 2 * span - 0.1), 0)
+    assertEquals(#TCAuctionScene.getBuntingRun(0, gap + 2 * span), 2)
 end)
 
 test("the gate is where the entrance is, kept inside the space", function()
@@ -430,4 +588,46 @@ test("car picks follow their weights", function()
     assertEquals(TCAuctionScene.pickCar(0.99999), #TCAuctionScene.CAR_MODELS)
     -- A van (weight 1) about half as often as a car (weight 2).
     assertTrue(counts[17] < counts[1])
+end)
+
+-- 163: dressed for another kind of day ----------------------------------------------------------
+
+test("163: a day out that isn't a sale has the shared dressing and nothing that says auction", function()
+    setup()
+    local polygon = rectPolygon(0, 0, 400, 220)
+    local entrance = { x = 420, z = 90 }
+    local layout = TCAuctionLayout.layOutOpen(polygon, entrance)
+    local scene = TCAuctionLayout.getScene(layout, entrance, 1234)
+    scene.dressing = "openDay"
+    local dressed = TCAuctionScene.layOut(scene)
+    local props = dressed.props
+    assertEquals(count(props, "foodVan"), 1)
+    assertEquals(count(props, "toilet"), 3)
+    assertTrue(count(props, "bunting") >= 4)
+    assertTrue(count(props, "car") >= 10)
+    assertEquals(count(props, "gateSign"), 0)
+    assertEquals(count(props, "office"), 0)
+    local boards, faces = {}, {}
+    for _, prop in ipairs(props) do
+        if prop.board ~= nil then
+            boards[prop.board] = true
+        end
+        if prop.face ~= nil then
+            faces[prop.face] = true
+        end
+    end
+    assertTrue(boards[TCAuctionScene.BOARDS.FOOD_MENU], "the food's menu")
+    for _, board in ipairs({ "SOLD_AS_SEEN", "STOP_FAFFING", "KEEP_CLOSE", "CAREFUL_OWNER" }) do
+        assertTrue(not boards[TCAuctionScene.BOARDS[board]], board)
+    end
+    for _, face in ipairs({ "food", "parking", "toilets" }) do
+        assertTrue(faces[face], face)
+    end
+    for _, face in ipairs({ "gate", "hours", "lots" }) do
+        assertTrue(not faces[face], face)
+    end
+
+    -- The auction's own scene keeps all of it.
+    scene.dressing = nil
+    assertEquals(count(TCAuctionScene.layOut(scene).props, "gateSign"), 1)
 end)

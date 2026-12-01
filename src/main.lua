@@ -71,6 +71,7 @@ source(TheContractor.dir .. "src/util/TCCompanyLogo.lua")
 TCCompanyLogo.createSettingsFolder()
 source(TheContractor.dir .. "src/util/TCConsole.lua")
 source(TheContractor.dir .. "src/util/TCWorkerAppearance.lua")
+source(TheContractor.dir .. "src/util/TCFaceAges.lua")
 source(TheContractor.dir .. "src/util/TCNames.lua")
 source(TheContractor.dir .. "src/util/TCAINotifications.lua")
 source(TheContractor.dir .. "src/util/TCAIRestart.lua")
@@ -91,6 +92,36 @@ source(TheContractor.dir .. "src/util/TCAuctionLayout.lua")
 source(TheContractor.dir .. "src/util/TCAuctionScene.lua")
 source(TheContractor.dir .. "src/util/TCAuctionProps.lua")
 source(TheContractor.dir .. "src/util/TCAuctionSigns.lua")
+source(TheContractor.dir .. "src/util/TCShowSite.lua")
+source(TheContractor.dir .. "src/util/TCShowScene.lua")
+source(TheContractor.dir .. "src/util/TCRealisticLivestock.lua")
+source(TheContractor.dir .. "src/util/TCShowAnimals.lua")
+source(TheContractor.dir .. "src/util/TCShowClasses.lua")
+source(TheContractor.dir .. "src/util/TCShowPens.lua")
+source(TheContractor.dir .. "src/util/TCShowRing.lua")
+source(TheContractor.dir .. "src/util/TCShowPenTrailers.lua")
+source(TheContractor.dir .. "src/util/TCShowDisplayTrailer.lua")
+source(TheContractor.dir .. "src/util/TCShowAnimalAnimation.lua")
+source(TheContractor.dir .. "src/util/TCShowJudging.lua")
+source(TheContractor.dir .. "src/util/TCPloughScore.lua")
+source(TheContractor.dir .. "src/util/TCPloughTrial.lua")
+source(TheContractor.dir .. "src/util/TCPloughMatch.lua")
+source(TheContractor.dir .. "src/util/TCPloughAI.lua")
+source(TheContractor.dir .. "src/util/TCShowWorker.lua")
+source(TheContractor.dir .. "src/util/TCPloughPlotActivatable.lua")
+source(TheContractor.dir .. "src/util/TCShowStands.lua")
+source(TheContractor.dir .. "src/util/TCShowDayOff.lua")
+source(TheContractor.dir .. "src/util/TCConversation.lua")
+source(TheContractor.dir .. "src/util/TCShowStandsWorld.lua")
+source(TheContractor.dir .. "src/util/TCBreedersPen.lua")
+source(TheContractor.dir .. "src/util/TCBreedersPenWorld.lua")
+source(TheContractor.dir .. "src/util/TCHirePurchase.lua")
+source(TheContractor.dir .. "src/util/TCShowDealers.lua")
+source(TheContractor.dir .. "src/util/TCShowDealerWorld.lua")
+source(TheContractor.dir .. "src/util/TCShowCandidates.lua")
+source(TheContractor.dir .. "src/util/TCShowCandidateWorld.lua")
+source(TheContractor.dir .. "src/util/TCPloughRepWorld.lua")
+source(TheContractor.dir .. "src/util/TCShowStewardWorld.lua")
 source(TheContractor.dir .. "src/util/TCAuctionAttendance.lua")
 source(TheContractor.dir .. "src/util/TCLotInspections.lua")
 source(TheContractor.dir .. "src/util/TCAuctionLotHud.lua")
@@ -114,7 +145,9 @@ source(TheContractor.dir .. "src/gui/TCParkingSlotDialog.lua")
 source(TheContractor.dir .. "src/gui/TCJobDetailsDialog.lua")
 source(TheContractor.dir .. "src/gui/TCRepairQuoteDialog.lua")
 source(TheContractor.dir .. "src/gui/TCAuctionLotDialog.lua")
+source(TheContractor.dir .. "src/gui/TCShowEntryDialog.lua")
 source(TheContractor.dir .. "src/gui/TCDevDialog.lua")
+source(TheContractor.dir .. "src/gui/TCFaceAgeDialog.lua")
 source(TheContractor.dir .. "src/hud/TCInboxHUD.lua")
 source(TheContractor.dir .. "src/business/Settings.lua")
 source(TheContractor.dir .. "src/business/Reputation.lua")
@@ -179,7 +212,19 @@ source(TheContractor.dir .. "src/business/EmergencyRefuel.lua")
 source(TheContractor.dir .. "src/business/FarmerLandChanges.lua")
 source(TheContractor.dir .. "src/business/AuctionSite.lua")
 source(TheContractor.dir .. "src/business/AuctionSigns.lua")
+source(TheContractor.dir .. "src/business/PublicEvents.lua")
+source(TheContractor.dir .. "src/business/EventDay.lua")
 source(TheContractor.dir .. "src/business/Auctions.lua")
+source(TheContractor.dir .. "src/business/OpenDay.lua")
+source(TheContractor.dir .. "src/business/ShowSite.lua")
+source(TheContractor.dir .. "src/business/Show.lua")
+source(TheContractor.dir .. "src/business/ShowLivestock.lua")
+source(TheContractor.dir .. "src/business/PloughingMatch.lua")
+source(TheContractor.dir .. "src/business/ShowWorker.lua")
+source(TheContractor.dir .. "src/business/ShowStands.lua")
+source(TheContractor.dir .. "src/business/ShowDayOff.lua")
+source(TheContractor.dir .. "src/business/BreedersPen.lua")
+source(TheContractor.dir .. "src/business/ShowDealers.lua")
 source(TheContractor.dir .. "src/business/AuctionSale.lua")
 source(TheContractor.dir .. "src/events/TCInitialClientStateEvent.lua")
 source(TheContractor.dir .. "src/events/TCSettingsEvent.lua")
@@ -226,6 +271,7 @@ source(TheContractor.dir .. "src/events/TCEquipmentVisibilityEvent.lua")
 source(TheContractor.dir .. "src/events/TCAssignDriverEvent.lua")
 source(TheContractor.dir .. "src/events/TCDriverBindingEvent.lua")
 source(TheContractor.dir .. "src/events/TCDriverNoticeEvent.lua")
+source(TheContractor.dir .. "src/events/TCShowPlacingEvent.lua")
 source(TheContractor.dir .. "src/events/TCNoticePublishedEvent.lua")
 source(TheContractor.dir .. "src/events/TCNoticeRemovedEvent.lua")
 source(TheContractor.dir .. "src/events/TCWorkerRetirementAnnouncedEvent.lua")
@@ -289,6 +335,20 @@ source(TheContractor.dir .. "src/events/TCAuctionSignsEvent.lua")
 source(TheContractor.dir .. "src/events/TCAuctionBidEvent.lua")
 source(TheContractor.dir .. "src/events/TCAuctionBidsEvent.lua")
 source(TheContractor.dir .. "src/events/TCAuctionEvent.lua")
+source(TheContractor.dir .. "src/events/TCEventDayEvent.lua")
+source(TheContractor.dir .. "src/events/TCShowEvent.lua")
+source(TheContractor.dir .. "src/events/TCShowEntryEvent.lua")
+source(TheContractor.dir .. "src/events/TCShowLivestockEvent.lua")
+source(TheContractor.dir .. "src/events/TCPloughMatchEvent.lua")
+source(TheContractor.dir .. "src/events/TCShowWorkerEvent.lua")
+source(TheContractor.dir .. "src/events/TCShowStandsEvent.lua")
+source(TheContractor.dir .. "src/events/TCShowDayOffEvent.lua")
+source(TheContractor.dir .. "src/events/TCShowTalkEvent.lua")
+source(TheContractor.dir .. "src/events/TCBreedersPenEvent.lua")
+source(TheContractor.dir .. "src/events/TCBreederBuyEvent.lua")
+source(TheContractor.dir .. "src/events/TCShowDealersEvent.lua")
+source(TheContractor.dir .. "src/events/TCShowDealerBuyEvent.lua")
+source(TheContractor.dir .. "src/events/TCPloughPlotEvent.lua")
 
 -- The top-level Contractor page itself stays always-visible (see Company.lua
 -- and MenuContractor's Overview tab): "Create Company" has to live somewhere
@@ -428,9 +488,45 @@ function TheContractor:loadMap()
     self.AuctionSite = TheContractorAuctionSite.new()
     -- 136: its roadside signs (spike).
     self.AuctionSigns = TheContractorAuctionSigns.new()
+    -- 163: the public days out, one at a time whatever the kind.
+    self.PublicEvents = TheContractorPublicEvents.new()
     -- 137: the machinery auction, server-wide.
     self.Auctions = TheContractorAuctions.new()
     self.Auctions:register(self.Inbox)
+    self.PublicEvents:registerKind(self.Auctions)
+    -- 163: the open day, a day out with no lots (tcDebug only).
+    self.OpenDay = TheContractorOpenDay.new()
+    self.OpenDay:register(self.Inbox)
+    self.PublicEvents:registerKind(self.OpenDay)
+    -- 164: the show's site, a showground and ploughing plots (spike).
+    self.ShowSite = TheContractorShowSite.new()
+    -- 165: the agricultural show, once a year on 164's site.
+    self.Show = TheContractorShow.new()
+    self.Show:register(self.Inbox)
+    self.PublicEvents:registerKind(self.Show)
+    -- 167: its livestock classes, a competition on the day.
+    self.ShowLivestock = TheContractorShowLivestock.new()
+    self.ShowLivestock:register(self.Show)
+    -- 169: its ploughing match, after the livestock.
+    self.PloughingMatch = TheContractorPloughingMatch.new()
+    self.PloughingMatch:register(self.Show)
+    -- 170: a worker entered in the ploughing match.
+    self.ShowWorker = TheContractorShowWorker.new()
+    self.ShowWorker:register(self.Show)
+    -- 171: the stalls and farmers at the show.
+    self.ShowStands = TheContractorShowStands.new()
+    self.ShowStands:register(self.Show)
+    -- 172: the staff's day off for the show.
+    self.ShowDayOff = TheContractorShowDayOff.new()
+    self.ShowDayOff:register(self.Show, self.Inbox)
+    -- 173: the breeders' pen (RealisticLivestock only), after the stands
+    -- and the plots, whose farmers it keeps its breeder from.
+    self.BreedersPen = TheContractorBreedersPen.new()
+    self.BreedersPen:register(self.Show)
+    -- 194: the dealers' stands, after the ploughing match, whose sponsor
+    -- has the first.
+    self.ShowDealers = TheContractorShowDealers.new()
+    self.ShowDealers:register(self.Show)
     -- 139: bids and the sale.
     self.AuctionSale = TheContractorAuctionSale.new()
     self.AuctionSale:register(self.Inbox)
@@ -463,6 +559,8 @@ function TheContractor:loadMap()
     -- 135: whether ADS can give auction lots a history; 152: lots are for
     -- sale to ADS, so any farm may inspect one.
     TCADSUsedLots.detect()
+    -- 166: what of FS25_RealisticLivestock the show's judge can read.
+    TCRealisticLivestock.detect()
     -- 100/101: service vehicle mods' workshops list customers' machines.
     TCServiceVehicleMods.install()
 
@@ -503,8 +601,12 @@ function TheContractor:loadMap()
     TCRepairQuoteDialog.register()
     -- 138: an auction lot's card.
     TCAuctionLotDialog.register()
+    -- 167: the show's entry form.
+    TCShowEntryDialog.register()
     -- tcDebug dev: the testing dialog (jobs, the hitch test).
     TCDevDialog.register()
+    -- tcDebug faceAges: a minimum age for each face.
+    TCFaceAgeDialog.register()
     TCParkingSlotActivatable.install()
     -- 100: repair zone filters, the same way.
     TCRepairZoneActivatable.install()
@@ -515,6 +617,9 @@ function TheContractor:loadMap()
     TCTippedTrailerActivatable.install()
     -- 138: viewing an auction lot.
     TCAuctionLotActivatable.install()
+    -- 169: taking a ploughing plot at its start peg.
+    TCPloughPlotActivatable.install()
+    TCShowStandsWorld.install()
     -- 077: a worker's look is edited in the vanilla wardrobe.
     TCWardrobe.install()
 
@@ -566,6 +671,8 @@ function TheContractor:loadMap()
     TCFarmerYardSpots.startListening()
     -- 137: the auction's schedule and days (server).
     self.Auctions:startListening()
+    self.OpenDay:startListening()
+    self.Show:startListening()
     self.AuctionSale:startListening()
     -- 113: relationships drift back towards neutral (server).
     self.Relationships:startPeriodTick()
@@ -599,6 +706,19 @@ function TheContractor:loadMap()
     TheContractorAuctionSite.registerConsoleCommands()
     TheContractorAuctionSigns.registerConsoleCommands()
     TheContractorAuctions.registerConsoleCommands()
+    TheContractorOpenDay.registerConsoleCommands()
+    TheContractorShowSite.registerConsoleCommands()
+    TheContractorShow.registerConsoleCommands()
+    TheContractorShowLivestock.registerConsoleCommands()
+    TheContractorPloughingMatch.registerConsoleCommands()
+    TheContractorShowWorker.registerConsoleCommands()
+    TheContractorShowStands.registerConsoleCommands()
+    TheContractorShowDayOff.registerConsoleCommands()
+    TheContractorBreedersPen.registerConsoleCommands()
+    TheContractorShowDealers.registerConsoleCommands()
+    TCShowAnimals.registerConsoleCommands()
+    -- 168: the ploughing match's scoring spike.
+    TCPloughTrial.registerConsoleCommands()
     TCLotInspections.registerConsoleCommands()
     TheContractorRepairContracts.registerConsoleCommands()
     TheContractorYards.registerConsoleCommands()
@@ -606,6 +726,7 @@ function TheContractor:loadMap()
     TheContractorFarmers.registerConsoleCommands()
     TheContractorRelationships.registerConsoleCommands()
     TCDevDialog.registerConsoleCommands()
+    TCFaceAgeDialog.registerConsoleCommands()
     TCJobReport.registerConsoleCommands()
     TCConsole.install()
 
@@ -673,6 +794,16 @@ function TheContractor:loadFromXMLFile()
     self.AuctionSite:loadFromXMLFile(xmlFile)
     self.AuctionSigns:loadFromXMLFile(xmlFile)
     self.Auctions:loadFromXMLFile(xmlFile)
+    self.OpenDay:loadFromXMLFile(xmlFile)
+    self.ShowSite:loadFromXMLFile(xmlFile)
+    self.Show:loadFromXMLFile(xmlFile)
+    self.ShowLivestock:loadFromXMLFile(xmlFile)
+    self.PloughingMatch:loadFromXMLFile(xmlFile)
+    self.ShowWorker:loadFromXMLFile(xmlFile)
+    self.ShowStands:loadFromXMLFile(xmlFile)
+    self.ShowDayOff:loadFromXMLFile(xmlFile)
+    self.BreedersPen:loadFromXMLFile(xmlFile)
+    self.ShowDealers:loadFromXMLFile(xmlFile)
     self.AuctionSale:loadFromXMLFile(xmlFile)
     TCCalendarChange.loadFromXMLFile(xmlFile)
     TCCalendarHistory.loadFromXMLFile(xmlFile)
@@ -710,6 +841,14 @@ function TheContractor:resolveSavedVehicles()
     self.EmergencyRefuel:resolveSavedVehicles()
     -- 135: an auction site's lots.
     self.AuctionSite:resolveSavedVehicles()
+    -- 167: the show entries' husbandries.
+    self.ShowLivestock:resolveSavedVehicles()
+    -- 169: the ploughing match's kit (after the site's scene, loaded with the save).
+    self.PloughingMatch:resolveSavedVehicles()
+    -- 173: the breeder's trailers (after the show, which says whether it's still on).
+    self.BreedersPen:resolveSavedVehicles()
+    -- 194: the dealers' tractors (after the show, likewise).
+    self.ShowDealers:resolveSavedVehicles()
     TCVehicleLock.repairSavedTabbable()
     -- 110: not vehicles, but the same moment: the map's fields, farmland
     -- owners and buildings are in place. After Jobs, whose customers it links.
@@ -767,6 +906,16 @@ function TheContractor:saveToXmlFile()
     tc.AuctionSite:saveToXmlFile(xmlFile)
     tc.AuctionSigns:saveToXmlFile(xmlFile)
     tc.Auctions:saveToXmlFile(xmlFile)
+    tc.OpenDay:saveToXmlFile(xmlFile)
+    tc.ShowSite:saveToXmlFile(xmlFile)
+    tc.Show:saveToXmlFile(xmlFile)
+    tc.ShowLivestock:saveToXmlFile(xmlFile)
+    tc.PloughingMatch:saveToXmlFile(xmlFile)
+    tc.ShowWorker:saveToXmlFile(xmlFile)
+    tc.ShowStands:saveToXmlFile(xmlFile)
+    tc.ShowDayOff:saveToXmlFile(xmlFile)
+    tc.BreedersPen:saveToXmlFile(xmlFile)
+    tc.ShowDealers:saveToXmlFile(xmlFile)
     tc.AuctionSale:saveToXmlFile(xmlFile)
     TCCalendarChange.saveToXmlFile(xmlFile)
     TCCalendarHistory.saveToXmlFile(xmlFile)
@@ -849,7 +998,16 @@ function TheContractor:deleteMap()
     TCShelter.uninstall()
     TCTippedTrailerActivatable.uninstall()
     TCAuctionLotActivatable.uninstall()
+    TCPloughPlotActivatable.uninstall()
+    TCPloughAI.reset()
+    TCShowStandsWorld.uninstall()
     TCADSUsedLots.uninstall()
+    if self.PloughingMatch ~= nil then
+        self.PloughingMatch:delete()
+    end
+    if self.BreedersPen ~= nil then
+        self.BreedersPen:delete()
+    end
 
     if self.JobGeneration ~= nil then
         self.JobGeneration:stopHourlyTick()
@@ -941,6 +1099,14 @@ function TheContractor:deleteMap()
         self.Auctions:stopListening()
         self.Auctions:delete()
     end
+    if self.Show ~= nil then
+        self.Show:stopListening()
+        self.Show:delete()
+    end
+    if self.OpenDay ~= nil then
+        self.OpenDay:stopListening()
+        self.OpenDay:delete()
+    end
     -- 126: trailer models read for this session.
     if TheContractorYardHaul ~= nil then
         TheContractorYardHaul.clearSpecCache()
@@ -963,6 +1129,9 @@ function TheContractor:deleteMap()
     TCAuctionCrowd.reset()
     -- 140: and the auction site's dressing.
     TCAuctionProps.reset()
+    TCShowPenTrailers.reset()
+    TCShowDisplayTrailer.reset()
+    TCShowAnimalAnimation.reset()
     -- 151: a protest's people, placards, blocks and markers.
     TCProtestCrowd.reset()
     -- 107: the traffic blocks on fallen trees' roads.
@@ -998,6 +1167,8 @@ function TheContractor:update(dt)
     TCJobSupplies.update(dt)
     -- 147: bin bags squash on every machine that draws them.
     TCDebris.updateSquash(dt)
+    -- 168: a ploughing trial's path (server).
+    TCPloughTrial.update(dt)
 
     if self.Dispatch ~= nil then
         self.Dispatch:update(dt)
@@ -1027,6 +1198,11 @@ function TheContractor:update(dt)
     -- 105: tipped trailers righted or gone (server).
     if self.TippedTrailer ~= nil then
         self.TippedTrailer:update(dt)
+    end
+
+    -- 075: fly-tipped pieces rolled off their pile put back (server).
+    if self.FlyTipping ~= nil then
+        self.FlyTipping:update(dt)
     end
 
     -- 107: fallen tree sites (every machine), cuts and clearing (server).
@@ -1078,6 +1254,23 @@ function TheContractor:update(dt)
     if self.Auctions ~= nil then
         self.Auctions:update(dt)
     end
+    if self.Show ~= nil then
+        self.Show:update(dt)
+    end
+    -- 182: the show's animals into their pens (server).
+    if self.ShowLivestock ~= nil and g_currentMission:getIsServer() then
+        self.ShowLivestock:update(dt)
+    end
+    -- The drop-off zone's parked trailer, following the scene (server).
+    TCShowDisplayTrailer.update(dt)
+    -- 169: the ploughing match's path, kit and painting (server), its
+    -- markers and farmers (every machine).
+    if self.PloughingMatch ~= nil then
+        self.PloughingMatch:update(dt)
+    end
+    if self.OpenDay ~= nil then
+        self.OpenDay:update(dt)
+    end
 
     if self.Drivers ~= nil then
         self.Drivers:update(dt)
@@ -1102,6 +1295,12 @@ function TheContractor:update(dt)
     TCIdleStaff.update(dt)
     -- 114: farmers in their yards (clients only).
     TCYardFarmers.update(dt)
+    -- 171: the show's stallholders and farmers, and talking to them.
+    if g_currentMission:getIsClient() then
+        TCShowStandsWorld.update(dt)
+        -- 182: a penned animal hidden in its trailer.
+        TCShowPenTrailers.update(dt)
+    end
     -- 134: an auction crowd, if one's up (clients only).
     TCAuctionCrowd.update(dt)
     -- 140: the auction site's props and crowd sound, following its scene
@@ -1125,8 +1324,14 @@ function TheContractor:draw()
     if self.AuctionSite ~= nil then
         self.AuctionSite:draw()
     end
+    -- 164: the show site's plan, while the console's drawing it.
+    if self.ShowSite ~= nil then
+        self.ShowSite:draw()
+    end
     -- 151: tcDebug protestShow's block outlines.
     TCProtestCrowd.draw()
+    -- 168: a ploughing trial's plot and path.
+    TCPloughTrial.draw()
 end
 
 -- After every event file: TC_DATA_UPDATED for each of ours.

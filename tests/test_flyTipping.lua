@@ -1041,3 +1041,222 @@ test("the console asks for one site only: field or road, with no fallback", func
     console.clearTrigger()
     assertEquals(job.jobType, "flyTipping")
 end)
+
+-- Flat ground and a pile that stays put ----------------------------------------------
+
+test("a field pile goes on the flattest spot, the gate's when it's as flat as any", function()
+    -- Flat: by the gate, as before.
+    local world, tc = setup()
+    local _, job = dump(world, tc)
+    assertTrue(job.dumpSite ~= nil)
+    assertTrue(job.dumpSite.x >= 4 and job.dumpSite.x <= 7 and math.abs(job.dumpSite.z) < 1e-9, "by the gate")
+
+    -- A slope in from the gate (rising 0.3 a metre inside x < 15, |z| < 15):
+    -- somewhere flat along another edge instead.
+    local world2, tc2 = setup()
+    world2.groundAt = function(x, z)
+        return (x < 15 and math.abs(z) < 15) and x * 0.3 or 0
+    end
+    local _, job2 = dump(world2, tc2)
+    assertEquals(TheContractorFlyTipping.getSlopeTier(job2.dumpSite.x, job2.dumpSite.z), 1)
+    for _, debris in ipairs(world2.spawned) do
+        local dx, dz = debris.x - job2.dumpSite.x, debris.z - job2.dumpSite.z
+        assertTrue(math.abs(dx) <= TCDebris.PILE_SPREAD and math.abs(dz) <= TCDebris.PILE_SPREAD, "on the site")
+    end
+end)
+
+test("the flattest site wins, the first of a tier, the least steep if none will do", function()
+    local world = setup()
+    -- Sites every 100 m along x, the ground round each tilting along x by
+    -- its own rise per metre.
+    local tilts = {}
+    world.groundAt = function(x, z)
+        local index = math.floor((x + 50) / 100)
+        return (x - index * 100) * (tilts[index] or 0)
+    end
+    local function site(tilt)
+        table.insert(tilts, tilt)
+        return { x = #tilts * 100, z = 0 }
+    end
+    local gentle, flat, flat2 = site(0.1), site(0), site(0.02)
+    assertEquals(TheContractorFlyTipping.getSlopeTier(gentle.x, gentle.z), 2)
+    assertEquals(TheContractorFlyTipping.pickFlattestSite({ gentle, flat, flat2 }), flat)
+    assertEquals(TheContractorFlyTipping.pickFlattestSite({ flat2, flat, gentle }), flat2, "the first of a tier")
+    local steep, steeper = site(0.3), site(0.5)
+    assertEquals(TheContractorFlyTipping.getSlopeTier(steep.x, steep.z), nil)
+    assertEquals(TheContractorFlyTipping.pickFlattestSite({ steeper, steep }), steep, "the least steep")
+end)
+
+test("a verge takes the flattest spot it can find", function()
+    local function spotWith(groundAt)
+        local world = setup()
+        world:addField({ id = 12 })
+        addRoad(world)
+        world.groundAt = groundAt
+        return TheContractorFlyTipping.findRoadsideSpot(function() return 0.3 end)
+    end
+    -- Gently sloping (the last tier) west of x = 10, flat to the east: the east.
+    local spot = spotWith(function(x, z)
+        return x < 10 and z * 0.12 or 0
+    end)
+    assertTrue(spot ~= nil)
+    assertEquals(TheContractorFlyTipping.getSlopeTier(spot.x, spot.z), 1)
+    -- Gently sloping everywhere: that will still do.
+    local sloped = spotWith(function(x, z) return z * 0.12 end)
+    assertTrue(sloped ~= nil)
+    assertEquals(TheContractorFlyTipping.getSlopeTier(sloped.x, sloped.z), 3)
+end)
+
+test("the dump site goes through a save and to clients", function()
+    local world, tc = setup()
+    local _, job = dump(world, tc)
+    local xmlFile = {}
+    tc.Jobs:saveToXmlFile(xmlFile)
+    local loaded = TheContractorJobs.new()
+    loaded:loadFromXMLFile(xmlFile)
+    local copy = loaded:getJob(1, job.id)
+    assertNear(copy.dumpSite.x, job.dumpSite.x, 1e-6)
+    assertNear(copy.dumpSite.z, job.dumpSite.z, 1e-6)
+
+    TCJobConsequences.writeReports = function() end
+    TCJobConsequences.readReports = function() return {} end
+    local stream = world:newStream()
+    TheContractorJobs.writeJob(stream, job)
+    local streamed = TheContractorJobs.readJob(stream)
+    assertNear(streamed.dumpSite.x, job.dumpSite.x, 1e-6)
+    assertNear(streamed.dumpSite.z, job.dumpSite.z, 1e-6)
+end)
+
+-- The pieces as physics objects: world.positions[nodeId] = { x, y, z }, and
+-- vehicles standing about (world:addVehicleAt).
+local function physics(world)
+    world.positions = {}
+    local polygonTranslation = getWorldTranslation
+    getWorldTranslation = function(node)
+        if type(node) == "table" and node.vehicleAt ~= nil then
+            return node.vehicleAt.x, 0, node.vehicleAt.z
+        elseif type(node) == "table" then
+            return polygonTranslation(node)
+        end
+        local p = world.positions[node]
+        return p[1], p[2], p[3]
+    end
+    getWorldQuaternion = function() return 0, 0, 0, 1 end
+    setLinearVelocity = function() end
+    setAngularVelocity = function() end
+    g_currentMission.vehicleSystem = { vehicles = {} }
+    function world:addVehicleAt(x, z)
+        table.insert(g_currentMission.vehicleSystem.vehicles, { rootNode = { vehicleAt = { x = x, z = z } } })
+    end
+    for _, debris in ipairs(world.spawned) do
+        world.positions[debris.nodeId] = { debris.x, 0.2, debris.z }
+        function debris:setWorldPositionQuaternion(x, y, z)
+            world.positions[self.nodeId] = { x, y, z }
+            self.returned = (self.returned or 0) + 1
+        end
+        function debris:wakeUp() end
+    end
+end
+
+local function moveTo(world, debris, x, y, z)
+    world.positions[debris.nodeId] = { x, y, z }
+end
+
+-- Runs the server's checks for this long (ms), a second at a time.
+local function run(tc, ms)
+    for _ = 1, ms / 1000 do
+        tc.FlyTipping:update(1000)
+    end
+end
+
+local function distanceFromSite(world, job, debris)
+    local p = world.positions[debris.nodeId]
+    return math.sqrt((p[1] - job.dumpSite.x) ^ 2 + (p[3] - job.dumpSite.z) ^ 2)
+end
+
+test("a piece that rolls off goes back on the pile, checked every few seconds", function()
+    local world, tc = setup()
+    local _, job = dump(world, tc)
+    physics(world)
+    local rolled, nearby = world.spawned[1], world.spawned[2]
+    moveTo(world, rolled, job.dumpSite.x + 30, 0.2, job.dumpSite.z)
+    moveTo(world, nearby, job.dumpSite.x + 15, 0.2, job.dumpSite.z)
+
+    run(tc, TheContractorFlyTipping.DRIFT_CHECK_MS - 1000)
+    assertEquals(rolled.returned, nil, "not checked yet")
+    run(tc, 1000)
+    assertEquals(rolled.returned, 1)
+    assertTrue(distanceFromSite(world, job, rolled) <= TCDebris.PILE_SPREAD, "back on the pile")
+    assertNear(world.positions[rolled.nodeId][2], TheContractorFlyTipping.RETURN_HEIGHT, 1e-9)
+    assertEquals(nearby.returned, nil, "within the distance")
+end)
+
+test("a piece moved on purpose is left where it is", function()
+    local world, tc = setup()
+    local _, job = dump(world, tc)
+    physics(world)
+    local far = job.dumpSite.x + 40
+    local carried, strapped, raised, byTrailer = world.spawned[1], world.spawned[2], world.spawned[3], world.spawned[4]
+
+    -- Carried away, then put down: once held, never put back.
+    world.held = carried.nodeId
+    run(tc, 1000)
+    world.held = nil
+    moveTo(world, carried, far, 0.2, 0)
+    -- Strapped on a trailer.
+    strapped.isStrapped = true
+    moveTo(world, strapped, far, 0.2, 10)
+    -- Up on something, off the ground.
+    moveTo(world, raised, far, 2, -10)
+    -- Beside a vehicle (in a bucket, pushed by a loader).
+    moveTo(world, byTrailer, far, 0.2, 20)
+    world:addVehicleAt(far + 5, 20)
+
+    run(tc, TheContractorFlyTipping.DRIFT_CHECK_MS * 2)
+    for _, debris in ipairs({ carried, strapped, raised, byTrailer }) do
+        assertEquals(debris.returned, nil)
+    end
+end)
+
+test("a piece that keeps rolling is put back only so often, and a finished job's never", function()
+    local world, tc = setup()
+    local _, job = dump(world, tc)
+    physics(world)
+    local rolled = world.spawned[1]
+    for _ = 1, TheContractorFlyTipping.MAX_RETURNS + 2 do
+        moveTo(world, rolled, job.dumpSite.x + 30, 0.2, job.dumpSite.z)
+        run(tc, TheContractorFlyTipping.DRIFT_CHECK_MS)
+    end
+    assertEquals(rolled.returned, TheContractorFlyTipping.MAX_RETURNS)
+
+    local world2, tc2 = setup()
+    local _, job2 = dump(world2, tc2)
+    physics(world2)
+    local piece = world2.spawned[1]
+    moveTo(world2, piece, job2.dumpSite.x + 30, 0.2, job2.dumpSite.z)
+    job2.state = TheContractorJob.STATE.COMPLETED
+    run(tc2, TheContractorFlyTipping.DRIFT_CHECK_MS)
+    assertEquals(piece.returned, nil)
+end)
+
+test("the dump site has the map's circle from the offer, instead of its field's", function()
+    local world, tc = setup()
+    local _, job = dump(world, tc)
+    world:load("src/util/TCJobHotspots.lua")
+    local spot = TCJobHotspots.getSpotPositions(1)[job.id]
+    assertTrue(spot ~= nil, "marked while on offer")
+    assertEquals(spot.x, job.dumpSite.x)
+    assertEquals(spot.z, job.dumpSite.z)
+
+    job.state = TheContractorJob.STATE.ACCEPTED
+    assertTrue(TCJobHotspots.getSpotPositions(1)[job.id] ~= nil)
+    assertEquals(TCJobHotspots.getMarkedFieldIds(1)[12], nil, "not the field's circle")
+
+    job.state = TheContractorJob.STATE.COMPLETED
+    assertEquals(TCJobHotspots.getSpotPositions(1)[job.id], nil)
+
+    -- A pile from before the site was kept keeps its field's circle.
+    job.state = TheContractorJob.STATE.ACCEPTED
+    job.dumpSite = nil
+    assertEquals(TCJobHotspots.getMarkedFieldIds(1)[12], true)
+end)

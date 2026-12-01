@@ -295,8 +295,14 @@ TheContractorJobGeneration.JOB_TYPES = {
     -- as the sale's month begins; done by turning up, and missing it costs
     -- nothing. Its field is the sale's (the due-job circle goes there) and
     -- its customer the host, for show. No ground work, so no workAreaTypes.
+    -- eventKind (165): the public day out it's for (a TheContractorEventDay
+    -- kind's KIND); the job's auctionId is that day's id.
     attendAuction = { playerOnly = true, noEquipment = true, noReward = true, noJobEvents = true,
-        noConsequences = true, noAllocation = true },
+        noConsequences = true, noAllocation = true, eventKind = "auction" },
+    -- 165: go to the agricultural show on its day, as attendAuction does for
+    -- the auction (TCAuctionAttendance, with the show's kind).
+    attendShow = { playerOnly = true, noEquipment = true, noReward = true, noJobEvents = true,
+        noConsequences = true, noAllocation = true, eventKind = "show" },
     -- 152: an ADS standard inspection of a tractor lot at the auction, for a
     -- farmer thinking of bidding (TCLotInspections). On the sale's field
     -- (offField: the marker's on the lot), the player's as it's accepted,
@@ -490,8 +496,9 @@ function TheContractorJobGeneration:rollForFarm(farmId, hour)
     end
 end
 
-function TheContractorJobGeneration:generateForFarm(farmId, offerSource)
-    local job = self:tryGenerateJob(farmId, nil, offerSource)
+-- 171: customerId (optional) limits it to that farmer's fields.
+function TheContractorJobGeneration:generateForFarm(farmId, offerSource, customerId)
+    local job = self:tryGenerateJob(farmId, nil, offerSource, customerId)
     if job ~= nil then
         self.lastOfferDayByFarm[farmId] = g_currentMission.environment.currentMonotonicDay
     end
@@ -579,8 +586,11 @@ end
 -- one type and always prefers a field the farm can fulfill, falling back
 -- to any of the type's fields - same rules otherwise, so a forced offer is
 -- still one the generator could have made on its own.
-function TheContractorJobGeneration:tryGenerateJob(farmId, onlyJobType, offerSource)
-    local options = self:getJobTypeOptions(farmId, onlyJobType)
+--
+-- customerId (171: "any work going?" at the show) restricts it to fields
+-- that customer's work is for (Farmers:getCustomerIdForField).
+function TheContractorJobGeneration:tryGenerateJob(farmId, onlyJobType, offerSource, customerId)
+    local options = self:getJobTypeOptions(farmId, onlyJobType, customerId)
     local preferFulfillable = onlyJobType ~= nil or
         math.random() < TheContractorJobGeneration.FULFILLABLE_TYPE_SHARE
     local field, deadlineDay, readyDay, option
@@ -655,7 +665,7 @@ end
 -- sameMonth keeps the deadline in the current month (see getDeadlineDay).
 -- itemCount prices a job paid per piece (075's rewardPerItem).
 -- Returns the job, or nil if it can't be dated (getDeadlineDay).
-function TheContractorJobGeneration:createJobOnField(farmId, jobType, field, sameMonth, itemCount)
+function TheContractorJobGeneration:createJobOnField(farmId, jobType, field, sameMonth, itemCount, dumpSite)
     local jobDef = TheContractorJobGeneration.JOB_TYPES[jobType]
     if jobDef == nil or field == nil then
         return nil
@@ -674,7 +684,8 @@ function TheContractorJobGeneration:createJobOnField(farmId, jobType, field, sam
     return g_currentMission.TheContractor.Jobs:createJob(farmId, jobType, field:getId(), requiredSkillLevel,
         TCCalendar.getPeriodFromDay(deadlineDay), TCCalendar.getDayInPeriodFromDay(deadlineDay), price,
         equipmentAvailable, fruitTypeName, deadlineDay, false, nil,
-        TheContractorJobGeneration.getFieldStartState(field, jobDef), nil, nil, nil, nil, nil, readyDay)
+        TheContractorJobGeneration.getFieldStartState(field, jobDef), nil, nil, nil, nil, nil, readyDay,
+        nil, nil, nil, dumpSite)
 end
 
 -- The field state a job starts from (see JOB_TYPES' startState), or nil
@@ -853,8 +864,8 @@ end
 -- its year (and weeding not at all on a save with weeds off), drawing from
 -- every type would waste most rolls on types with nothing to offer and cut
 -- the offer rate to a fraction of 026's tuning. onlyJobType limits it to
--- that one type (see tryGenerateJob).
-function TheContractorJobGeneration:getJobTypeOptions(farmId, onlyJobType)
+-- that one type (see tryGenerateJob), customerId to that customer's fields.
+function TheContractorJobGeneration:getJobTypeOptions(farmId, onlyJobType, customerId)
     TheContractorJobGeneration.refreshFieldStates()
     local vehicles = TheContractorJobGeneration.getFarmVehicles(farmId)
     local options = {}
@@ -862,6 +873,9 @@ function TheContractorJobGeneration:getJobTypeOptions(farmId, onlyJobType)
         local jobDef = TheContractorJobGeneration.JOB_TYPES[jobType]
         local candidates = (onlyJobType == nil or onlyJobType == jobType) and
             self:getCandidateFields(farmId, jobDef) or {}
+        if customerId ~= nil then
+            candidates = self:filterByCustomer(candidates, customerId)
+        end
         if #candidates > 0 then
             table.insert(options, {
                 jobType = jobType,
@@ -872,6 +886,18 @@ function TheContractorJobGeneration:getJobTypeOptions(farmId, onlyJobType)
         end
     end
     return options
+end
+
+-- 171: the fields among fields whose work is for customerId.
+function TheContractorJobGeneration:filterByCustomer(fields, customerId)
+    local farmers = g_currentMission.TheContractor.Farmers
+    local result = {}
+    for _, field in ipairs(fields) do
+        if farmers:getCustomerIdForField(field:getId()) == customerId then
+            table.insert(result, field)
+        end
+    end
+    return result
 end
 
 -- Which of `fields` the farm's `vehicles` could do a job of this type on

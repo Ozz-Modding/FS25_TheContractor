@@ -253,6 +253,11 @@ function TheContractorJob.new(id, farmId, jobType, fieldId, requiredSkillLevel, 
     -- and how many have been taken. workTotal is the pile's size.
     self.debrisIds = {}
     self.debrisDisposed = 0
+    -- 075: where the pile was dumped, { x, z } (its pieces go back there if
+    -- they roll off, and the map's circle is on it). Saved and sent to
+    -- clients; nil for every other job, and for a pile from before it was
+    -- kept.
+    self.dumpSite = nil
 
     -- 076: real-time ms left in a completed player-driven job's grace
     -- period (TheContractorJobs.GRACE_PERIOD_MS), while its field can still
@@ -261,8 +266,10 @@ function TheContractorJob.new(id, farmId, jobType, fieldId, requiredSkillLevel, 
     self.graceRemainingMs = nil
 
     -- 032: why work is on hold for supplies, or nil - "noStock" (the farm
-    -- is out of what the job's equipment needs) or "wrongFill" (a tank
-    -- holds something else). supplyFillTypeName is the product concerned.
+    -- is out of what the job's equipment needs), "wrongFill" (a tank
+    -- holds something else) or, with the autoRefill setting off,
+    -- "needsFill" (a tank's empty for the player to fill). 150 adds ADS's
+    -- holds. supplyFillTypeName is the product concerned.
     -- Server-authoritative, re-derived every TCJobSupplies poll (so not
     -- saved), synced via TCJobSupplyStatusEvent.
     self.supplyStatus = nil
@@ -467,9 +474,11 @@ function TheContractorJob:getSummaryText()
         return string.format(g_i18n:getText("tc_repair_summaryLine"), self:getTypeText(),
             self.workshop.vehicleName or "?")
     end
-    -- 141: just went along.
+    -- 141: just went along (165: to the auction or the show).
     if self.auctionId ~= nil then
-        return string.format(g_i18n:getText("tc_attendAuction_summaryLine"), self:getLocationText())
+        local key = TCAuctionAttendance.getJobKind(self) == "show" and "tc_attendShow_summaryLine" or
+            "tc_attendAuction_summaryLine"
+        return string.format(g_i18n:getText(key), self:getLocationText())
     end
     -- 124, 126: to or from a farmer's yard, no field.
     if self:isYardJob() then

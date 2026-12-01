@@ -110,7 +110,14 @@ function stubs.install()
         modTexts = {},
     }
 
-    Class = function(classTable)
+    -- The engine's clock (seconds), for timings: always 0 here.
+    getTimeSec = function() return 0 end
+
+    -- As the engine's: a base class's members are found through the class.
+    Class = function(classTable, baseClass)
+        if baseClass ~= nil then
+            setmetatable(classTable, { __index = baseClass })
+        end
         return { __index = classTable }
     end
 
@@ -249,12 +256,29 @@ function stubs.install()
                 helperSlurrySource = missionInfo.helperSlurrySource, helperManureSource = missionInfo.helperManureSource }
         end,
     }
+    -- What addVehicle's vehicles fill through (world:addVehicle's fillUnits).
+    FillUnit = {
+        addFillUnitFillLevel = function(vehicle, farmId, index, delta, fillTypeIndex)
+            local unit = vehicle.fillUnits[index]
+            local newLevel = math.max(0, math.min(unit.capacity, unit.level + delta))
+            local applied = newLevel - unit.level
+            unit.level = newLevel
+            if newLevel > 0 then
+                unit.fillType = fillTypeIndex
+                unit.lastValidFillType = fillTypeIndex
+            end
+            return applied
+        end,
+    }
 
     g_farmManager = setmetatable({
         getFarms = function()
             return world.farms
         end,
     }, { __index = FarmManager })
+
+    -- Vanilla's AI steering (TCWorkerFieldSpeed wraps driveToPoint).
+    AIVehicleUtil = { driveToPoint = function() end }
 
     NetworkUtil = {
         getObject = function(id)
@@ -263,7 +287,18 @@ function stubs.install()
         getObjectId = function(object)
             return object.id
         end,
+        -- A file name the same on every machine (vanilla swaps a mod's
+        -- or the game's root for a marker): unchanged here.
+        convertToNetworkFilename = function(filename)
+            return filename
+        end,
+        convertFromNetworkFilename = function(filename)
+            return filename
+        end,
     }
+
+    -- Vanilla's owner ids for anyone and no one (FARM_ID_SEND_NUM_BITS 4).
+    AccessHandler = { EVERYONE = 0, NOBODY = 15 }
 
     FSBaseMission = { INGAME_NOTIFICATION_OK = "ok", INGAME_NOTIFICATION_CRITICAL = "critical" }
 
@@ -389,16 +424,10 @@ function stubs.install()
             local unit = self.fillUnits[index]
             return unit.capacity - unit.level
         end
-        function vehicle:addFillUnitFillLevel(farmId, index, delta, fillTypeIndex)
-            local unit = self.fillUnits[index]
-            local newLevel = math.max(0, math.min(unit.capacity, unit.level + delta))
-            local applied = newLevel - unit.level
-            unit.level = newLevel
-            if newLevel > 0 then
-                unit.fillType = fillTypeIndex
-                unit.lastValidFillType = fillTypeIndex
-            end
-            return applied
+        -- Through FillUnit's, looked up as it's called, so a patch on it
+        -- (TCJobSupplies') reaches the vehicle as vanilla's vehicle types do.
+        function vehicle:addFillUnitFillLevel(...)
+            return FillUnit.addFillUnitFillLevel(self, ...)
         end
 
         self:register(vehicle)

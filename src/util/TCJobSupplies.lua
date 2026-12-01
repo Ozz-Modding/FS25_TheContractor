@@ -49,6 +49,12 @@
 -- needs nothing of its own: vanilla tops it up in step with diesel
 -- (Motorized:onFillUnitFillLevelChanged).
 --
+-- The autoRefill setting off: nothing is ever filled from stock, at set-off
+-- or while working, and a tank that runs dry holds the job as "needsFill"
+-- (the player fills it however they like) instead of "noStock". A hired
+-- worker carries on a minute after it's found filled (Dispatch's
+-- FILL_GRACE_MS), so the player can finish filling first.
+--
 -- While any job is held for something the farm has run out of, the farm's
 -- Overview board carries a notice per product (refreshNotices). Not saved:
 -- the holds are worked out again by the first poll after a load.
@@ -75,7 +81,19 @@ TCJobSupplies.STATUS = {
     WRONG_FILL = "wrongFill",
     NEEDS_SERVICE = "needsService",
     NEEDS_REPAIR = "needsRepair",
+    -- autoRefill off: a tank's empty and waits for the player to fill it.
+    NEEDS_FILL = "needsFill",
 }
+
+-- The autoRefill setting (on without Settings, as before it existed).
+function TCJobSupplies.isAutoRefillOn()
+    local tc = g_currentMission.TheContractor
+    local settings = tc ~= nil and tc.Settings or nil
+    if settings == nil or settings.isAutoRefillOn == nil then
+        return true
+    end
+    return settings:isAutoRefillOn()
+end
 
 local accumulatedMs = 0
 
@@ -91,8 +109,19 @@ local contractVehicles = {}
 function TCJobSupplies.reset()
     accumulatedMs = 0
     contractVehicles = {}
+    watchedTanks = {}
     supplyNotices = {}
 end
+
+-- vehicle -> fillUnitIndex -> { job, fillTypes } for the product tanks (not
+-- diesel) of every allocated/in_progress job, for the logbook's count of
+-- what's filled by hand (see "Filled by hand" below). Server-only, rebuilt
+-- every poll (checkJobs).
+local watchedTanks = {}
+
+-- True while fillTank is putting stock in, so its own fill isn't taken for
+-- one by hand.
+local isFillingFromStock = false
 
 local function getJobDef(job)
     return TheContractorJobGeneration.JOB_TYPES[job.jobType]
@@ -568,7 +597,9 @@ local function fillTank(farmId, tank)
     if taken <= 0 then
         return 0
     end
+    isFillingFromStock = true
     vehicle:addFillUnitFillLevel(farmId, fillUnitIndex, taken, fillTypeIndex, ToolType.UNDEFINED, nil)
+    isFillingFromStock = false
     TCLog.info("TheContractor: filled '%s' with %s from farm %d's stock", vehicle:getName(),
         TCJobSupplies.formatAmount(fillTypeIndex, taken), farmId)
     return taken, fillTypeIndex
@@ -583,9 +614,12 @@ end
 --   canFill(tank)   optional: whether this tank may be filled right now
 --                   (a player's equipment only on the job's farmland) -
 --                   tanks it refuses still count towards the status
+-- With autoRefill off nothing is filled, and an empty tank is "needsFill".
 function TCJobSupplies.topUp(job, onlyBelowRatio, canFill)
     local loaded, fuelLoaded = 0, 0
     local status, statusFillType = nil, nil
+    local autoRefill = TCJobSupplies.isAutoRefillOn()
+    local emptyStatus = autoRefill and TCJobSupplies.STATUS.NO_STOCK or TCJobSupplies.STATUS.NEEDS_FILL
 
     local tanks = TCJobSupplies.getJobTanks(job)
     -- 158: what's in them before anything goes in, for what the job used.
@@ -602,7 +636,7 @@ function TCJobSupplies.topUp(job, onlyBelowRatio, canFill)
         else
             local capacity = vehicle:getFillUnitCapacity(fillUnitIndex)
             local wantsFill = not onlyBelowRatio or level < capacity * TCJobSupplies.REFILL_RATIO
-            if wantsFill and (canFill == nil or canFill(tank)) then
+            if autoRefill and wantsFill and (canFill == nil or canFill(tank)) then
                 local taken, fillTypeIndex = fillTank(job.farmId, tank)
                 loaded = loaded + taken
                 if tank.isFuel then
@@ -617,7 +651,7 @@ function TCJobSupplies.topUp(job, onlyBelowRatio, canFill)
             end
 
             if isTankOut(tank) and status == nil then
-                status = TCJobSupplies.STATUS.NO_STOCK
+                status = emptyStatus
                 statusFillType = level > 0 and currentFillType or
                     (vehicle:getFillUnitLastValidFillType(fillUnitIndex) or tank.fillTypes[1])
                 if not hasFillType(tank.fillTypes, statusFillType) then
@@ -732,6 +766,60 @@ if originalSprayerStartWorkAreaProcessing ~= nil then
     Sprayer.onStartWorkAreaProcessing = function(self, dt)
         return withOwnFertilizer(self, originalSprayerStartWorkAreaProcessing, self, dt)
     end
+end
+
+-- Filled by hand -----------------------------------------------------------------
+--
+-- The logbook (158) counts a job's supplies as what was in its tanks at the
+-- start, plus what topUp loaded, less what's left at the end. Anything else
+-- put into one of those tanks while the job's live (the player filling it
+-- from a trailer, a pallet or the shop, which is the whole job with the
+-- autoRefill setting off) is counted here, so it isn't missed. Only the
+-- job's products: a wrong one is the wrongFill hold's business. Diesel's
+-- left out, as the logbook's fuel line has what was burned. Patched at
+-- source time like the patches above, so the vehicle types copy it.
+
+-- Server-only, from the patch below: a positive fill that went in.
+function TCJobSupplies.onTankFilled(vehicle, fillUnitIndex, fillTypeIndex, applied)
+    if isFillingFromStock or applied == nil or applied <= 0 then
+        return
+    end
+    local byUnit = watchedTanks[vehicle]
+    local watched = byUnit ~= nil and byUnit[fillUnitIndex] or nil
+    if watched == nil or not hasFillType(watched.fillTypes, fillTypeIndex) then
+        return
+    end
+    local logbook = g_currentMission.TheContractor ~= nil and g_currentMission.TheContractor.Logbook or nil
+    if logbook ~= nil and logbook.onSuppliesFilledByHand ~= nil then
+        logbook:onSuppliesFilledByHand(watched.job, fillTypeIndex, applied)
+    end
+end
+
+if FillUnit ~= nil and FillUnit.addFillUnitFillLevel ~= nil then
+    FillUnit.addFillUnitFillLevel = Utils.overwrittenFunction(FillUnit.addFillUnitFillLevel,
+        function(self, superFunc, farmId, fillUnitIndex, fillLevelDelta, fillTypeIndex, toolType, fillPositionData)
+            local applied = superFunc(self, farmId, fillUnitIndex, fillLevelDelta, fillTypeIndex, toolType,
+                fillPositionData)
+            -- Cheap first: most calls are a machine working its tank down,
+            -- or nothing on a job.
+            if fillLevelDelta ~= nil and fillLevelDelta > 0 and watchedTanks[self] ~= nil and
+                g_currentMission:getIsServer() then
+                TCJobSupplies.onTankFilled(self, fillUnitIndex, fillTypeIndex, applied)
+            end
+            return applied
+        end)
+end
+
+local function refreshWatchedTanks(jobs)
+    local result = {}
+    for _, job in ipairs(jobs) do
+        for _, tank in ipairs(TCJobSupplies.getTanks(getJobDef(job), resolveVehicles(job.assignedEquipmentIds))) do
+            local byUnit = result[tank.vehicle] or {}
+            result[tank.vehicle] = byUnit
+            byUnit[tank.fillUnitIndex] = { job = job, fillTypes = tank.fillTypes }
+        end
+    end
+    watchedTanks = result
 end
 
 local function refreshContractVehicles()
@@ -865,9 +953,11 @@ local function checkJobs()
     refreshContractVehicles()
 
     local tc = g_currentMission.TheContractor
+    local activeJobs = {}
     for _, farm in ipairs(g_farmManager:getFarms()) do
         for _, job in ipairs(tc.Jobs:getAllJobs(farm.farmId)) do
             if isActiveJob(job) then
+                table.insert(activeJobs, job)
                 local jobDef = getJobDef(job)
                 if jobDef ~= nil then
                     -- A crop-dependent job carries no supplies, but a hired
@@ -882,6 +972,7 @@ local function checkJobs()
         end
     end
 
+    refreshWatchedTanks(activeJobs)
     refreshNotices(tc)
 end
 

@@ -271,6 +271,20 @@ function TheContractorTraining.formatCourseDates(worker)
     return TCCalendar.formatDayRange(worker.trainingDay, worker.trainingDay + worker.courseDaysLeft - 1)
 end
 
+-- The last day of the run of training days they're away on now: the
+-- course's last day (its days are consecutive) or the assessment, which is
+-- a day on its own after a gap back at work. nil if they aren't away
+-- training today.
+function TheContractorTraining.getAwayUntilDay(worker)
+    if worker.status ~= TheContractorWorker.STATUS.TRAINING or worker.trainingCert == nil then
+        return nil
+    end
+    if worker.courseDaysLeft > 0 and worker.trainingDay ~= nil then
+        return worker.trainingDay + worker.courseDaysLeft - 1
+    end
+    return worker.assessmentDay
+end
+
 function TheContractorTraining.getCertName(cert)
     return g_i18n:getText("tc_cert_" .. cert)
 end

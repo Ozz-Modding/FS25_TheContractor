@@ -41,6 +41,12 @@ TheContractorDispatch.SETTLE_MS = 1000
 -- refusal in the meantime starts the wait over.
 TheContractorDispatch.SERVICE_GRACE_MS = 60000
 
+-- The autoRefill setting off: once a job held for an empty tank
+-- (needsFill) has something in every tank, the worker waits this long
+-- (real time) before carrying on, so the player can finish filling and get
+-- their trailer clear. A tank found empty again starts the wait over.
+TheContractorDispatch.FILL_GRACE_MS = 60000
+
 -- Transport wait: how long the worker and equipment are "on the road"
 -- between leaving the yard and turning up on the field, in in-game minutes
 -- (counted down against the effective time scale, so it speeds up with
@@ -129,6 +135,9 @@ function TheContractorDispatch.new()
     -- ourJobId -> g_time a job held for a service was first found serviced
     -- (SERVICE_GRACE_MS). Live only: the hold itself isn't saved.
     self.serviceClearedAtByJobId = {}
+    -- ourJobId -> g_time a job held for an empty tank (needsFill) was first
+    -- found filled (FILL_GRACE_MS). Live only, like the one above.
+    self.filledAtByJobId = {}
 
     return self
 end
@@ -223,6 +232,13 @@ function TheContractorDispatch:startJobForWorker(job, skipTransport)
             -- held, so tried again next poll.
             return
         end
+    end
+    -- autoRefill off: filled by the player, but given a minute to finish.
+    if supplyStatus == TCJobSupplies.STATUS.NEEDS_FILL then
+        self.filledAtByJobId[job.id] = nil
+    elseif supplyStatus == nil and job.supplyStatus == TCJobSupplies.STATUS.NEEDS_FILL and
+        not self:isFillGraceOver(job) then
+        return
     end
     if supplyStatus == nil and not skipTransport and job.transportRemainingMs == nil and
         TCJobFuel.burnTravelFuel(job) then
@@ -542,9 +558,11 @@ function TheContractorDispatch:onAIJobStopped(aiJob, aiMessage)
         end
         local job = g_currentMission.TheContractor.Jobs:getJobById(ourJobId)
         if job ~= nil then
-            -- 184: driven the whole course, which is enough for a spreading
-            -- job some way short of 100%. Short of even that, the watchdog
-            -- sends the worker round once more, then holds the job.
+            -- 184: driven the whole course, which is enough some way short
+            -- of 100% (Jobs.getDoneThreshold). Short of even that, a
+            -- spreading job's worker is sent round once more by the
+            -- watchdog, then the job's held; any other's is left to the
+            -- stuck timer.
             local courseFinished = TheContractorDispatch.isCourseFinished(aiMessage)
             g_currentMission.TheContractor.Jobs:completeJob(job, false, courseFinished)
             if courseFinished and job.state == TheContractorJob.STATE.IN_PROGRESS and
@@ -647,6 +665,7 @@ function TheContractorDispatch:forgetFarm(farmId, jobIds)
         self.aiJobByOurJobId[jobId] = nil
         self.ranOutOfFillJobIds[jobId] = nil
         self.serviceClearedAtByJobId[jobId] = nil
+        self.filledAtByJobId[jobId] = nil
         for aiSystemJobId, ourJobId in pairs(self.ourJobIdByAISystemJobId) do
             if ourJobId == jobId then
                 self.ourJobIdByAISystemJobId[aiSystemJobId] = nil
@@ -690,6 +709,24 @@ function TheContractorDispatch:isServiceGraceOver(job)
         return false
     end
     self.serviceClearedAtByJobId[job.id] = nil
+    return true
+end
+
+-- autoRefill off: whether a job held for an empty tank (needsFill), now
+-- filled, has waited out FILL_GRACE_MS since it was first found filled.
+function TheContractorDispatch:isFillGraceOver(job)
+    local now = g_time or 0
+    local filledAt = self.filledAtByJobId[job.id]
+    if filledAt == nil then
+        self.filledAtByJobId[job.id] = now
+        TCLog.info("TheContractor: farm %d job %d filled, back to work in %d s", job.farmId, job.id,
+            TheContractorDispatch.FILL_GRACE_MS / 1000)
+        return false
+    end
+    if now - filledAt < TheContractorDispatch.FILL_GRACE_MS then
+        return false
+    end
+    self.filledAtByJobId[job.id] = nil
     return true
 end
 

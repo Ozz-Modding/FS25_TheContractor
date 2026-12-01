@@ -771,6 +771,61 @@ Credits:
                 </paragraph>
             </page>
         </category>
+        <category title="$l10n_tc_help_cat_show">
+            <page title="$l10n_tc_help_show_title" iconSliceId="tcHelpIcons.show">
+                <paragraph>
+                    <text text="$l10n_tc_help_show_1"/>
+                </paragraph>
+                <paragraph>
+                    <title text="$l10n_tc_help_show_2_title"/>
+                    <text text="$l10n_tc_help_show_2"/>
+                </paragraph>
+                <paragraph>
+                    <title text="$l10n_tc_help_show_3_title"/>
+                    <text text="$l10n_tc_help_show_3"/>
+                </paragraph>
+                <paragraph>
+                    <title text="$l10n_tc_help_show_6_title"/>
+                    <text text="$l10n_tc_help_show_6"/>
+                </paragraph>
+                <paragraph>
+                    <title text="$l10n_tc_help_show_7_title"/>
+                    <text text="$l10n_tc_help_show_7"/>
+                </paragraph>
+                <paragraph>
+                    <title text="$l10n_tc_help_show_8_title"/>
+                    <text text="$l10n_tc_help_show_8"/>
+                </paragraph>
+                <paragraph>
+                    <title text="$l10n_tc_help_show_9_title"/>
+                    <text text="$l10n_tc_help_show_9"/>
+                </paragraph>
+                <paragraph>
+                    <title text="$l10n_tc_help_show_11_title"/>
+                    <text text="$l10n_tc_help_show_11"/>
+                </paragraph>
+                <paragraph>
+                    <title text="$l10n_tc_help_show_10_title"/>
+                    <text text="$l10n_tc_help_show_10"/>
+                </paragraph>
+                <paragraph>
+                    <title text="$l10n_tc_help_show_12_title"/>
+                    <text text="$l10n_tc_help_show_12"/>
+                </paragraph>
+                <paragraph>
+                    <title text="$l10n_tc_help_show_13_title"/>
+                    <text text="$l10n_tc_help_show_13"/>
+                </paragraph>
+                <paragraph>
+                    <title text="$l10n_tc_help_show_4_title"/>
+                    <text text="$l10n_tc_help_show_4"/>
+                </paragraph>
+                <paragraph>
+                    <title text="$l10n_tc_help_show_5_title"/>
+                    <text text="$l10n_tc_help_show_5"/>
+                </paragraph>
+            </page>
+        </category>
         <category title="$l10n_tc_help_cat_workshop">
             <page title="$l10n_tc_help_workshopTrades_title" iconSliceId="tcHelpIcons.workshopTrades">
                 <paragraph>

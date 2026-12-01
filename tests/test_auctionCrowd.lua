@@ -460,3 +460,58 @@ test("the crowd plan takes a standing share when given one", function()
     assertEquals(plan.standers, 50)
     assertEquals(#plan.walkers, 50)
 end)
+
+test("a spot kept for part of the day always has someone, over the crowd's number, there only in its hours", function()
+    local world = setup()
+    world:load("src/util/TCFigures.lua")
+    TCFigures.readTemplates = function() return { {}, {} } end
+    TCFigures.groundY = function() return 0 end
+    TCFigures.getCameraPosition = function() return 0, 0, 0 end
+    local seen
+    TCFigures.update = function(figures, dt, cx, cy, cz, share)
+        seen = {}
+        for _, figure in ipairs(figures) do
+            if figure.hours ~= nil then
+                table.insert(seen, not figure.isAway and figure.rank < share)
+            end
+        end
+        return 0, 0, 0
+    end
+    local loops = { { points = { { x = 0, z = 0 }, { x = 40, z = 0 }, { x = 40, z = 40 }, { x = 0, z = 40 } } } }
+    local spots = {
+        { x = 5, z = 5, yaw = 0 },
+        { x = 100, z = 100, yaw = 0, hours = { from = 10.5, to = 15.2 } },
+        { x = 102, z = 100, yaw = 0, hours = { from = 10.9, to = 15 } },
+    }
+    TCAuctionCrowd.putUp(1, loops, spots, 10, { standingShare = 0.5, useHours = true })
+    local active = TCAuctionCrowd.active
+    assertEquals(#active.figures, 12, "the timed spots' people on top of the 10")
+    local hour
+    TCAuctionCrowd.getHour = function() return hour end
+    local function presentAt(h)
+        hour = h
+        TCAuctionCrowd.update(16)
+        return seen
+    end
+    local at = presentAt(10)
+    assertEquals(at[1], false)
+    assertEquals(at[2], false)
+    at = presentAt(10.7)
+    assertEquals(at[1], true)
+    assertEquals(at[2], false)
+    at = presentAt(13)
+    assertEquals(at[1], true)
+    assertEquals(at[2], true)
+    at = presentAt(15.1)
+    assertEquals(at[1], true)
+    assertEquals(at[2], false)
+    at = presentAt(16)
+    assertEquals(at[1], false)
+
+    -- Without the day's hours (the console's crowd) they're always there.
+    TCAuctionCrowd.putUp(1, loops, spots, 10, { standingShare = 0.5 })
+    for _, figure in ipairs(TCAuctionCrowd.active.figures) do
+        assertEquals(figure.hours, nil)
+    end
+    TCAuctionCrowd.active = nil
+end)

@@ -432,6 +432,24 @@
         <textColor value="$preset_colorWhite_50" />
     </Profile>
 
+    <!-- The show's entry form (TCShowEntryDialog): column headings that
+         wrap to two lines over narrow stat columns, sat on the list's top
+         edge, and Best Kept Herd's readings across a row's stat columns.
+         A table (headings, list, slider) sits on the content container's
+         top-centre, so its children's positions are the dialog's. -->
+    <Profile name="tc_showEntryTable" extends="emptyPanel" with="anchorTopCenter">
+        <size value="1200px 500px" />
+    </Profile>
+    <Profile name="tc_showEntryColumn" extends="tc_driverPickerColumn" with="anchorTopCenter">
+        <textSize value="13px" />
+        <textMaxNumLines value="2" />
+        <textVerticalAlignment value="bottom" />
+    </Profile>
+    <Profile name="tc_showEntryHerdCell" extends="tc_listRowCellLeft" with="anchorStretchingYLeft">
+        <textSize value="13px" />
+        <textMaxNumLines value="2" />
+    </Profile>
+
     <!-- Staff tab worker portrait (042). No filename: TCWorkerPortrait loads
          the scene itself, by full mod path. cameraNode indexes
          workerPortrait.i3d (root TransformGroup's second child). -->
@@ -457,6 +475,16 @@
     <Profile name="tc_portraitFrameSurface" extends="tc_portraitFrame">
         <size value="120px 144px"/>
         <color value="0.05 0.05 0.055 1"/>
+    </Profile>
+
+    <!-- Face ages dev dialog (tcDebug faceAges): a bigger portrait, framed
+         on the face (TCFaceAgeDialog.CAMERA_POSITION), and its age box. -->
+    <Profile name="tc_faceAgePortrait" extends="tc_editWorkerPortrait">
+        <size value="360px 400px"/>
+    </Profile>
+    <Profile name="tc_faceAgeInput" extends="fs25_dialogTextInput" with="anchorTopCenter">
+        <size value="220px 48px"/>
+        <textAlignment value="center"/>
     </Profile>
 
     <!-- Edit worker dialog (066): the same portrait, anchored like the other

@@ -127,10 +127,31 @@ local function rollOutfit(style)
     end
 end
 
+-- A face for someone of `age` (nil: any): one TCFaceAges doesn't rule too
+-- old for them, or any face if every one is.
+local function rollFace(style, age)
+    local config = style.configs.face
+    local possible = config:getPossibleItemIndices()
+    local allowed = {}
+    if TCFaceAges ~= nil then
+        for _, index in ipairs(possible) do
+            local item = config.items[index]
+            if item ~= nil and TCFaceAges.isFaceAllowed(style.xmlFilename, item.name, age) then
+                table.insert(allowed, index)
+            end
+        end
+    end
+    local index = pickRandom(#allowed > 0 and allowed or possible)
+    if index ~= nil then
+        config:setSelectedItemIndex(index, true)
+    end
+end
+
 -- A new look for a worker of `gender`, as appearance data (see toData), or
 -- nil if no valid one could be made - the worker then just gets vanilla's
--- random helper look in the cab.
-function TCWorkerAppearance.roll(gender)
+-- random helper look in the cab. age, if given, leaves out the faces too
+-- old for them (TCFaceAges); people with no age (farmers) get any face.
+function TCWorkerAppearance.roll(gender, age)
     local models = getModelStyles(gender)
     if #models == 0 then
         return nil
@@ -143,7 +164,7 @@ function TCWorkerAppearance.roll(gender)
 
     -- Face before beard: which beards fit depends on the face.
     local configs = style.configs
-    rollItem(configs.face)
+    rollFace(style, age)
     rollItem(configs.hairStyle)
     rollColor(configs.hairStyle)
 
@@ -161,6 +182,65 @@ function TCWorkerAppearance.roll(gender)
         return nil
     end
 
+    return TCWorkerAppearance.toData(style)
+end
+
+-- Every face a look can be rolled with, as { model, gender, faceName }: per
+-- player model of either gender, the faces roll() picks from, in the
+-- wardrobe's order. Used by the face ages dev dialog (TCFaceAgeDialog).
+function TCWorkerAppearance.getFaces()
+    local faces = {}
+    for _, entry in ipairs(PlayerSystem.PLAYER_STYLES) do
+        local style = entry.style
+        if style ~= nil and style.isConfigurationLoaded and style.configs.face ~= nil then
+            local config = style.configs.face
+            for _, index in ipairs(config:getPossibleItemIndices()) do
+                local item = config.items[index]
+                if item ~= nil and item.name ~= nil then
+                    table.insert(faces, { model = style.xmlFilename, gender = entry.gender, faceName = item.name })
+                end
+            end
+        end
+    end
+    return faces
+end
+
+-- A plain look showing one face, as appearance data, or nil if it can't be
+-- made: the model's first eligible outfit, nothing on the head or face, no
+-- beard, the model's default hair. Nothing random, so every face is seen
+-- the same way.
+function TCWorkerAppearance.getFaceLook(model, faceName)
+    local entry = PlayerSystem.PLAYER_STYLES_BY_FILENAME[model]
+    if entry == nil or entry.style == nil or not entry.style.isConfigurationLoaded then
+        return nil
+    end
+
+    local style = PlayerStyle.new()
+    style:copyConfigurationFrom(entry.style)
+
+    for _, preset in ipairs(style:getPresets()) do
+        if isPresetEligible(preset) then
+            preset:applyToStyle(style, true)
+            break
+        end
+    end
+
+    local configs = style.configs
+    for _, configName in ipairs({ "headgear", "glasses", "facegear", "beard" }) do
+        if configs[configName] ~= nil then
+            configs[configName].selectedItemIndex = 0
+        end
+    end
+    local faceIndex = configs.face:getItemNameIndex(faceName)
+    if faceIndex == nil then
+        return nil
+    end
+    configs.face:setSelectedItemIndex(faceIndex, true)
+
+    style:updateDisabledOptions()
+    if not style:isValid() then
+        return nil
+    end
     return TCWorkerAppearance.toData(style)
 end
 
@@ -406,6 +486,12 @@ function TCWorkerAppearance.getWorkerOnVehicle(vehicle)
 end
 
 function TCWorkerAppearance.setRandomVehicleCharacter(vehicle, superFunc, helper)
+    -- 187: a ploughing plot's kit driven by AI has its ploughman in the cab.
+    local ploughman = TCPloughAI ~= nil and TCPloughAI.getCabStyle(vehicle) or nil
+    if ploughman ~= nil and vehicle.spec_enterable.vehicleCharacter ~= nil then
+        vehicle:setVehicleCharacter(ploughman)
+        return
+    end
     local worker = TCWorkerAppearance.getWorkerOnVehicle(vehicle)
     local style = worker ~= nil and TCWorkerAppearance.getPlayerStyle(worker) or nil
     if style ~= nil and vehicle.spec_enterable.vehicleCharacter ~= nil then

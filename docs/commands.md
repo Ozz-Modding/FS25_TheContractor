@@ -13,9 +13,10 @@ You type these into the developer console. You don't need cheats on. Each group 
 | `tcFarmer` | The map's farmers: who they are, their machines, your relationships, a new land split |
 | `tcYard` | Farm yards: list them, check a farmland, mark them on the map, override detection |
 | `tcAuction` | The machinery auction: see it, announce one, call it off |
+| `tcShow` | The agricultural show: see it, announce one, call it off, its livestock entries and ploughing plots |
 | `tcLog` | Toggles the mod's detailed log ([below](#tclog)) |
 
-Testing tools that aren't part of the game (spikes, forced rolls, readouts of hidden state) are a separate group, `tcDebug`, for development only. It only appears with a marker file in place.
+Testing tools that aren't part of the game (spikes, forced rolls, readouts of hidden state) are a separate group, `tcDebug`, for development and testing.
 
 Type a group on its own (or with `help`) to list its subcommands and their arguments. Subcommand names aren't case-sensitive. If you get the arguments wrong, or leave out one it needs, the command prints that subcommand's usage.
 
@@ -44,7 +45,7 @@ Farm 1 workers (today is day 104):
 
 ### `tcWorker pool`
 
-Lists the candidates currently available to hire, with their id, name, work speed, salary (the full-month rate, see `tcWorker pay`), the tractor sizes they can drive and their operation skills.
+Lists the candidates currently available to hire, with their id, name, work speed, salary (the full-month rate, see `tcWorker pay`), the tractor sizes they can drive and their operation skills. A candidate the county show's careers stand found for your company before it had candidates of its own at the show (171) says so, with the day they leave if you haven't hired them; other companies' are left out. The careers candidates at the show (195) aren't listed: you meet them there (`tcShow people` says where).
 
 ### `tcWorker hire <candidate>`
 
@@ -96,7 +97,7 @@ Shows one of your hired workers' pay and what drives their pay reviews:
 - **paid:** their monthly pay.
 - **market value:** what hiring them new would cost.
 - **expects:** their expected pay, and how far their pay is above or below it.
-- **loyalty:** the discount their years of service give.
+- **loyalty:** the discount their years of service give (195: for a worker hired at the show's careers stand, their starter wage's 0.85 until loyalty's is bigger).
 - **morale target:** how their pay moves their monthly morale drift.
 - **last review:** when they last had a pay review.
 
@@ -644,7 +645,7 @@ tcYard set 30 auto
 
 The machinery auction (137) and its sale (139). One is announced now and then by itself (about one a year, now and then two, never within 3 months of the last one ending, for a sale in spring or autumn, 2 to 4 months ahead); this shows it or makes one happen. One started here counts as the last one when it ends.
 
-The auction, if there's one: its id, field, host farmer and state (`announced`, `signsUp`, `setOut`, `onSale` or `collection`), the day it was announced, the day its signs go up, its reminder day and its sale day, its entrance, and once the signs are up (136) each sign's position (world x, z, as `tcDebug auctionSigns` lists them). `tcAuction start` and `tcDebug auctionDay` print the same, so the signs' positions are in the log as soon as they're up. Server only.
+The auction, if there's one: its id, field, host farmer and state (`announced`, `signsUp`, `setOut`, `on` (on sale) or `after` (collection)), the day it was announced, the day its signs go up, its reminder day and its sale day, its entrance, and once the signs are up (136) each sign's position (world x, z, as `tcDebug auctionSigns` lists them). `tcAuction start` and `tcDebug auctionDay` print the same, so the signs' positions are in the log as soon as they're up. Server only.
 
 ```
 tcAuction status
@@ -693,6 +694,152 @@ Auction site candidates (grass, bare or harvested, nobody's farm, no live job, 1
   field 12 (Tom Hughes): 6.40 ha, 120 of 120 lots fit, slope steepest 4.1%, average 1.2%, rise 3.0 m, road 14 m from the edge - can hold the sale
   field 31: 2.10 ha, 22 of 120 lots fit, slope steepest 2.0%, average 0.8%, rise 1.1 m, road 40 m from the edge - too small
 1 of 2 candidates can hold the sale (64 fields on the map), checked in 410 ms.
+```
+
+## Show — `tcShow`
+
+### `tcShow status`
+
+The agricultural show (165). One is announced every year by itself, two or three months ahead, for a day in late summer; this shows it or makes one happen. One started here counts as that year's when it ends.
+
+The show, if there's one: its id, its showground's field, host farmer and state (`announced`, `signsUp`, `setOut`, `on` or `after`), the day it was announced, the day its signs go up, its reminder day, its day with the timetable and the day entries close, its entrance, the ploughing match's field if it's on a second one, and once the signs are up each sign's position (world x, z). With none, the last show's results if there are any. Server only.
+
+```
+tcShow status
+```
+
+```
+Show 1 on field 12, held by Tom Hargreaves: signsUp.
+  Announced May 2, Year 2; signs up July 10, Year 2; reminder August 3, Year 2; the day August 10, Year 2 (gatesOpen 08:00, judging 10:00-16:00, ploughing 11:00-15:00, results 16:00, gatesClose 18:00); entries close August 3, Year 2.
+  Entrance at 512, -88.
+```
+
+### `tcShow start [fieldId|auto] [days]`
+
+Announces one now, ignoring the season and the monthly roll. Its site is the best one `tcShow fields` lists (one farmer's field split into a showground and ploughing ground, or two fields: side by side first, else any two, the nearest first), its day 2 to 3 months ahead. The signs go up a month before the day, or at once if it's nearer. Every company farm gets the message, and every player the map marker. If the day's in this month, every company farm gets its Attend Show job at once; otherwise on the first day of the show's month.
+- `<fieldId>`: on that one field instead, split into the showground at its road end and the ploughing ground past it. No farm may own it, a farmer must hold it, it can't have a live job, and it must be big enough for the showground (112 x 50 m at least, 120 x 60 m for its full size; longer, up to 160 m, when the ploughing ground keeps its plots, so the breeders' pens have room) and at least 3 plots: 4 or more in a row or, where no row fits, a block of two rows 18 m apart, or at a pinch 3 in a row; it doesn't need a road near or flat ground.
+- `auto`: the site picked as above, so `[days]` can be given without a field.
+- `[days]`: the day that many days from today (at least 1).
+
+There's only ever one public day out at a time: `start` refuses while there's a show or an auction. The show is saved, and a player joining gets it.
+
+When no site can be picked, it says why (and writes the same to the log): what a site needs (the clear rectangle one field needs either way round, or with the plots in a block, what two fields need, the short three-plot row, the slope and road limits), how many of the map's fields were never tried and why, with their numbers (a farm owns it, no farmer holds it, a live job, a vine or orchard, under 1 ha), how many fields and pairs were measured (pairs side by side, and pairings further apart) and how many hit each problem, and the nearest misses, each with its clear rectangle as `tcShow fields` lists it.
+
+```
+tcShow start
+tcShow start 12
+tcShow start auto 3
+```
+
+### `tcShow cancel`
+
+Calls it off: the site's put back to how it was if it's been dressed, everything on it is cleared away, the signs come down, the fields are free again, and every company farm is told. Any Attend Show job not yet done is taken away.
+
+```
+tcShow cancel
+```
+
+### `tcShow fields`
+
+The fields, and pairs of fields, that could hold the show, best first: what `tcShow start` picks from. The same list as `tcDebug showSite` with no arguments: for each, its area, the largest clear rectangle found in it (about 4.5 m in from its edge; for a pair, the showground field's then the plots' field's, the showground's picked to be wide or long enough for breeders' pens where the field allows rather than just the biggest), how many ploughing plots fit ("in a block" when they're two rows, as they are only where no row fits) and their steepest 8 m (with the plots' highest average slope and rise), the showground's steepest 8 m (with its average slope and rise, and "smaller" when it's under its full 120 x 60 m), how far its road is (for a pair apart, the plots' field's too), and either "can hold the show" or what's wrong. A pair's line gives how far apart its fields are. A match of 4 plots or more comes first, then one field before a pair, then fields side by side (within 30 m) before fields apart, the nearer first; then plots in a row before a block, a full-size showground before a smaller one. Fields further apart are only tried when nothing nearer holds a match of 4 plots, and only where one field could hold the showground and the other the plots; their plots' field needs a road within 60 m too. Server only.
+
+```
+tcShow fields
+```
+
+### `tcShow entries`
+
+The show's livestock entries (167), by class: each class's name and key, every player farm's entries in it (entry number, farm, the animal's name or RealisticLivestock key, the husbandry for Best Kept Herd) with how each stands (`entered`, `placed N`, `unplaced`, `noShow` or `sick`, and `champion`), then the farmers who've entered it. 188: once entries close the breeders enter their own animals (each as `breeder N's animal N`, with its placing once given, and `sold` if it's been bought since), and the classes are in the ring's order, each with its time and how it stands (`to come`, `in the ring`, `placed` or `over`); a supreme champion's slot lists the player's champion. Farmers enter Best Kept Herd. With no show announced, the last show's entries until the next is announced. No scores. Takes no arguments, and any player can run it.
+
+```
+tcShow entries
+```
+
+```
+Show 1's livestock entries (entries closed):
+  Heifers, 6 to 24 months (COW:female:young) 10:00-11:00, placed:
+    entry 1: My Farm, Daisy - placed 2
+    farmers: Ann Webb (breeder 1's animal 2, placed 1), Bob Oakes (breeder 2's animal 1, placed 3)
+  Cows, 24 months and over (COW:female:adult) 11:00-12:00, in the ring:
+    farmers: Ann Webb (breeder 1's animal 4), Bob Oakes (breeder 2's animal 3)
+  Supreme champion, Cattle (champion:COW) 12:00-13:00, to come:
+  Best Kept Herd (herd) 13:00-14:00, to come:
+    entry 2: My Farm, Cow barn - entered
+    farmers: Sue Lane, Tom Hargreaves
+```
+
+### `tcShow plots`
+
+The show's ploughing match (169), once its plots are set out at midnight before the day: whether the match is before 11:00, on, over or has its results, then each plot in number order with its state (`open`, `taken`, `finished` or `farmer`), who's on it (the farm or farmer, by id and name, a farm's entered worker (170) as `farm N's worker N`, or nobody), whether its lent kit is out, and its score: live (`so far`, read from the ground and the path now) while a player's run is on, the final score once it's finished, a farmer's or worker's rolled score (`worker not started` until an entered worker's at the show and the match is on), how a farmer's or worker's plot is being ploughed once the match is on (`driven by AI`, `ploughed by AI` once its AI's finished, or `painted` where the AI couldn't drive it, a driven one with its headlands, speed and, once done, game minutes), how much of each plot is ploughed while it's being ploughed, the game minutes ploughed and the placing once the results are in. With no plots out, says so; the last match's plots stay until the next show's announced. Takes no arguments, and any player can run it (it runs on the server, which has the scores).
+
+```
+tcShow plots
+```
+
+```
+Show 1's ploughing match (on), 5 plots:
+  plot 1: taken, farm 1 (My Farm), kit out, 62.4 so far, 74 game min
+  plot 2: open, nobody, kit out, -
+  plot 3: farmer, farmer 8 (Ann Webb), kit out, 81.2 (rolled)
+  plot 4: farmer, farmer 9 (Bob Oakes), kit out, 76.9 (rolled)
+  plot 5: farmer, farmer 7 (Tom Hargreaves), kit out, 88.0 (rolled)
+```
+
+### `tcShow people`
+
+The show's stalls and the farmers at it (171). On the show's day, from 08:00 to 18:00 with the showground out: each farmer there (the host first) by id and name, whether your company has talked to them or asked them for work, and where they're standing now with how far that is from you; then where the trade association's and the careers stand's stallholders are, the ploughing match secretary's table by the plots (where you can take a plot or enter a worker on the day), and the livestock steward's table by the drop-off zone (where you can enter animals from a trailer parked there); then the careers candidates still to be hired (195), by id and name, with their age, the pay a month they're asking (this month's) and, on the day, where they're standing under the gazebos either side of the careers stand. Before the day, the farmers who'll be there (the candidates come when the showground's set out, at midnight before). Last, what your company's done at this show: whether it's come (the host's goodwill), joined the association there (or is a member) and visited the careers stand. Takes no arguments, and any player can run it.
+
+```
+tcShow people
+```
+
+```
+Show 1 is open: the stalls and these farmers are on the showground.
+  7 Tom Hargreaves (the host, talked to, at 412, 88, 6 m from you)
+  9 Bob Oakes (asked for work, at 398, 61, 31 m from you)
+  The trade association's stall, at 430, 70, 20 m from you.
+  The careers stall, at 430, 84, 19 m from you.
+  The ploughing match secretary's table, by the plots, at 455, 140, 62 m from you.
+  The livestock steward's table, by the drop-off zone, at 378, 52, 40 m from you.
+  Careers candidate #41 Amy Fletcher, age 19, asking 1850 a month, at 423, 85, 18 m from you
+  Careers candidate #43 Josh Pearce, age 21, asking 2030 a month, at 437, 85, 21 m from you
+Farm 1: has come (the host's goodwill given); trade association: joined here; careers stand: not visited.
+```
+
+### `tcShow breeder [breeder]`
+
+The show's breeders (173, 188), once they're planned when its entries close: whether they're at their pens now (08:00 to 18:00 on the day), whether anything's for sale (RealisticLivestock's API, and the spare farm id their trailers belong to), then each breeder by number: their name (a visiting breeder from out of the area, who comes once the map's farmers are all there, marked `(visiting)`), animal type, breed (193: one each), pen size in hurdles and trailers (199: `not showing (selling only)` for a breeder who's come to sell, with nothing entered in the ring), and each of their animals by number: its subtype, age in months, whether it's `here`, `sold` or `missing` (RealisticLivestock couldn't make it), the class it's entered in and the time it's held till (not for sale before then). With RealisticLivestock, a breeder's animals for sale also show their RealisticLivestock key, weight, health, genetics, what RealisticLivestock values it at and the breeder's price; a sick one is marked as not for sale. With none planned yet, says so. Any player can run it.
+- `[breeder]`: just that breeder, by number (all by default).
+
+```
+tcShow breeder
+tcShow breeder 2
+```
+
+```
+Show 1's breeders (at their pens now), their stock RL's on farm id 8:
+  1: Ann Webb, COW (breed HOLSTEIN), a 3 x 2 hurdle pen, 1 trailer(s):
+    animal 1: COW_HOLSTEIN, 26 months, here, entered in COW:female:adult (held till 12:00); COW DE 214598 710041, 612 kg, health 97, quality 1.42, health 1.31, fertility 1.38, metabolism 1.22, productivity 1.51; value 2675, price 3478
+    animal 2: COW_HOLSTEIN, 14 months, sold, entered in COW:female:young
+  2: Gareth Price (visiting), COW (breed ANGUS), a 3 x 2 hurdle pen, 1 trailer(s):
+    animal 1: COW_ANGUS, 13 months, here, entered in COW:female:young (held till 10:00)
+  3: Rhys Morgan (visiting), HORSE (breed BAY), a 3 x 2 hurdle pen, 1 trailer(s), not showing (selling only):
+    animal 1: HORSE_BAY, 60 months, here
+```
+
+### `tcShow dealers`
+
+The dealers' stands by the show's entrance (194), once the show's set out (the tractors are picked then, the night before the day): whether they're open now (08:00 to 18:00 on the day), then each stand by number, the ploughing match's sponsor first: the brand, its tractor, the show price with its discount off the list price (once the tractor's out), and whether it's `on display`, `sold to farm <id>` (with `on hire purchase` when bought that way, 196) or had `no room for it at the entrance`, with how far the stand is from you. Takes no arguments, and any player can run it.
+
+```
+tcShow dealers
+```
+
+```
+The dealers' stands at show 1 (open now):
+  1. Fendt: Fendt 300 Vario, £96,212, 18% off £117,332 (on display), 41 m away
+  2. Massey Ferguson: Massey Ferguson 5S, £81,600, 15% off £96,000 (sold to farm 1 on hire purchase), 50 m away
+  3. John Deere: John Deere 6M, 20% off (no room for it at the entrance)
 ```
 
 ## Log — `tcLog`

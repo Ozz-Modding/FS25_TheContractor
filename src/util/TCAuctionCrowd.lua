@@ -94,6 +94,10 @@ TCAuctionCrowd.CLUSTER_SIZES = { 3, 4, 2, 5, 3 }
 -- Live state (this machine only): { fieldId, loops (buildPath's paths),
 -- figures, elapsedMs, people, walkers, standers, lanes, stats }.
 TCAuctionCrowd.active = nil
+-- 172: standing spots someone else is on (spotKey -> true), whose crowd
+-- figure stands aside (TCShowStandsWorld's staff at the show). Kept across
+-- a crowd put up again.
+TCAuctionCrowd.reserved = {}
 
 -- Geometry (pure) ---------------------------------------------------------------------
 
@@ -121,46 +125,85 @@ function TCAuctionCrowd.pointInPolygon(x, z, polygon)
     return inside
 end
 
--- The largest-area rectangle of true cells in grid[row][col] (rows x cols):
--- returns rowFrom, rowTo, colFrom, colTo, or nil.
-function TCAuctionCrowd.largestRectangle(grid, rows, cols)
+-- 197: the best rectangles of true cells in grid[row][col] (rows x cols),
+-- one for each of scores in one pass: false for the largest area, or
+-- score(long, short) in metres for cells `step` apart (a rectangle's sides
+-- measured between its outer cells' middles). Returns a list as long as
+-- scores of { rowFrom, rowTo, colFrom, colTo }, or false for none. Every
+-- maximal rectangle is tried, so a score that never falls as either side
+-- grows gets its best.
+function TCAuctionCrowd.largestRectangles(grid, rows, cols, scores, step)
+    local count = #scores
     local heights = {}
     for c = 1, cols do
         heights[c] = 0
     end
-    local best, bestRect = 0, nil
+    local best, bestRect = {}, {}
+    for i = 1, count do
+        best[i], bestRect[i] = 0, false
+    end
+    -- The stack as two arrays (a table a bar was most of the time).
+    local stackH, stackStart = {}, {}
     for r = 1, rows do
+        local row = grid[r]
         for c = 1, cols do
-            heights[c] = grid[r][c] and heights[c] + 1 or 0
+            heights[c] = row[c] and heights[c] + 1 or 0
         end
         -- Largest rectangle under the histogram (a stack of rising heights).
-        local stack = {}
+        local top = 0
         for c = 1, cols + 1 do
             local h = c <= cols and heights[c] or 0
             local start = c
-            while #stack > 0 and stack[#stack].h >= h do
-                local top = table.remove(stack)
-                local area = top.h * (c - top.start)
-                if area > best then
-                    best = area
-                    bestRect = { r - top.h + 1, r, top.start, c - 1 }
+            while top > 0 and stackH[top] >= h do
+                local barH, barStart = stackH[top], stackStart[top]
+                top = top - 1
+                local width = c - barStart
+                local area = barH * width
+                local a, b = nil, nil
+                for i = 1, count do
+                    local scoreFn = scores[i]
+                    local value = area
+                    if scoreFn then
+                        if a == nil then
+                            a, b = (width - 1) * step, (barH - 1) * step
+                            if b > a then
+                                a, b = b, a
+                            end
+                        end
+                        value = scoreFn(a, b)
+                    end
+                    if not bestRect[i] or value > best[i] then
+                        best[i] = value
+                        bestRect[i] = { r - barH + 1, r, barStart, c - 1 }
+                    end
                 end
-                start = top.start
+                start = barStart
             end
             if h > 0 then
-                table.insert(stack, { h = h, start = start })
+                top = top + 1
+                stackH[top], stackStart[top] = h, start
             end
         end
     end
-    if bestRect == nil then
+    return bestRect
+end
+
+-- The largest-area rectangle of true cells in grid[row][col] (rows x cols):
+-- returns rowFrom, rowTo, colFrom, colTo, or nil.
+function TCAuctionCrowd.largestRectangle(grid, rows, cols)
+    local rect = TCAuctionCrowd.largestRectangles(grid, rows, cols, { false }, 1)[1]
+    if not rect then
         return nil
     end
-    return bestRect[1], bestRect[2], bestRect[3], bestRect[4]
+    return rect[1], rect[2], rect[3], rect[4]
 end
 
 -- The cells inside the polygon at one angle, eroded by the inset, and the
 -- largest rectangle of them: { cx, cz, angle, halfU, halfV, area } or nil.
-local function rectAtAngle(polygon, angle, layout)
+-- 197: scores, a list of score(long, short) functions in metres (false:
+-- area), gives a list of rectangles, the best by each (rect.score), from
+-- the one grid.
+local function rectsAtAngle(polygon, angle, layout, scores)
     local cosA, sinA = math.cos(angle), math.sin(angle)
     local pts = {}
     local uMin, uMax, vMin, vMax = math.huge, -math.huge, math.huge, -math.huge
@@ -174,7 +217,7 @@ local function rectAtAngle(polygon, angle, layout)
     local cols = math.floor((uMax - uMin) / step)
     local rows = math.floor((vMax - vMin) / step)
     if cols < 1 or rows < 1 then
-        return nil
+        return {}
     end
 
     -- Inside, row by row from where the edges cross the row's line.
@@ -242,40 +285,105 @@ local function rectAtAngle(polygon, angle, layout)
         grid[r] = row
     end
 
-    local r1, r2, c1, c2 = TCAuctionCrowd.largestRectangle(grid, rows, cols)
-    if r1 == nil then
-        return nil
+    local rects = {}
+    for i, found in ipairs(TCAuctionCrowd.largestRectangles(grid, rows, cols, scores, step)) do
+        local scoreFn = scores[i]
+        if found then
+            local r1, r2, c1, c2 = found[1], found[2], found[3], found[4]
+            -- Between the outer cells' middles, so every edge is in the
+            -- eroded area.
+            local u1, u2 = uMin + (c1 - 0.5) * step, uMin + (c2 - 0.5) * step
+            local v1, v2 = vMin + (r1 - 0.5) * step, vMin + (r2 - 0.5) * step
+            local cu, cv = (u1 + u2) / 2, (v1 + v2) / 2
+            local cx, cz = toWorld(cu, cv, cosA, sinA)
+            local halfU, halfV = (u2 - u1) / 2, (v2 - v1) / 2
+            local rect = { cx = cx, cz = cz, angle = angle, halfU = halfU, halfV = halfV, area = 4 * halfU * halfV }
+            rect.score = rect.area
+            if scoreFn then
+                rect.score = scoreFn(2 * math.max(halfU, halfV), 2 * math.min(halfU, halfV))
+            end
+            rects[i] = rect
+        end
     end
-    -- Between the outer cells' middles, so every edge is in the eroded area.
-    local u1, u2 = uMin + (c1 - 0.5) * step, uMin + (c2 - 0.5) * step
-    local v1, v2 = vMin + (r1 - 0.5) * step, vMin + (r2 - 0.5) * step
-    local cu, cv = (u1 + u2) / 2, (v1 + v2) / 2
-    local cx, cz = toWorld(cu, cv, cosA, sinA)
-    local halfU, halfV = (u2 - u1) / 2, (v2 - v1) / 2
-    return { cx = cx, cz = cz, angle = angle, halfU = halfU, halfV = halfV, area = 4 * halfU * halfV }
+    return rects
 end
 
--- The largest rectangle inset in the polygon, tried every angleStepDeg, with
--- u its long side: { cx, cz, angle, halfU, halfV, area }, or nil.
-function TCAuctionCrowd.findLargestRect(polygon, layout)
-    layout = layout or TCAuctionCrowd.LAYOUT
-    if polygon == nil or #polygon < 3 then
-        return nil
-    end
-    local best = nil
+-- The angles (degrees, 0 to 180) findLargestRect tries (pure): every
+-- angleStepDeg, and with layout.edgeAngles (164's show site) the direction
+-- of each of the polygon's edges at least edgeMinLength long, so a field
+-- lying between two of the steps is tried along its own sides. Angles
+-- within edgeMergeDeg of one already tried aren't tried again.
+function TCAuctionCrowd.getRectAngles(polygon, layout)
+    local angles = {}
     local deg = 0
     while deg < 180 do
-        local rect = rectAtAngle(polygon, math.rad(deg), layout)
-        if rect ~= nil and rect.area > 0 and (best == nil or rect.area > best.area) then
-            best = rect
-        end
+        table.insert(angles, deg)
         deg = deg + layout.angleStepDeg
     end
-    if best ~= nil and best.halfV > best.halfU then
-        best.angle = best.angle + math.pi / 2
-        best.halfU, best.halfV = best.halfV, best.halfU
+    if not layout.edgeAngles then
+        return angles
+    end
+    local merge = layout.edgeMergeDeg or 1
+    local function isNear(a)
+        for _, tried in ipairs(angles) do
+            local d = math.abs(a - tried) % 180
+            if math.min(d, 180 - d) < merge then
+                return true
+            end
+        end
+        return false
+    end
+    for i = 1, #polygon do
+        local a, b = polygon[i], polygon[i % #polygon + 1]
+        local dx, dz = b.x - a.x, b.z - a.z
+        if math.sqrt(dx * dx + dz * dz) >= (layout.edgeMinLength or 0) then
+            -- toLocal's u axis is (cos, sin) in (x, z).
+            local edgeDeg = math.deg(math.atan2(dz, dx)) % 180
+            if not isNear(edgeDeg) then
+                table.insert(angles, edgeDeg)
+            end
+        end
+    end
+    return angles
+end
+
+-- 197: the best rectangles inset in the polygon, one for each of scores
+-- (score(long, short) in metres, or false for the largest area), tried at
+-- getRectAngles' angles from one grid an angle. Returns a list as long as
+-- scores, each { cx, cz, angle, halfU, halfV, area, score } with u its
+-- long side, or false for none.
+function TCAuctionCrowd.findBestRects(polygon, layout, scores)
+    layout = layout or TCAuctionCrowd.LAYOUT
+    local best = {}
+    for i = 1, #scores do
+        best[i] = false
+    end
+    if polygon == nil or #polygon < 3 then
+        return best
+    end
+    for _, deg in ipairs(TCAuctionCrowd.getRectAngles(polygon, layout)) do
+        local rects = rectsAtAngle(polygon, math.rad(deg), layout, scores)
+        for i = 1, #scores do
+            local rect = rects[i]
+            if rect ~= nil and rect.area > 0 and (not best[i] or rect.score > best[i].score) then
+                best[i] = rect
+            end
+        end
+    end
+    for _, rect in ipairs(best) do
+        if rect and rect.halfV > rect.halfU then
+            rect.angle = rect.angle + math.pi / 2
+            rect.halfU, rect.halfV = rect.halfV, rect.halfU
+        end
     end
     return best
+end
+
+-- The largest rectangle inset in the polygon, tried at getRectAngles'
+-- angles, with u its long side: { cx, cz, angle, halfU, halfV, area }, or
+-- nil.
+function TCAuctionCrowd.findLargestRect(polygon, layout)
+    return TCAuctionCrowd.findBestRects(polygon, layout, { false })[1] or nil
 end
 
 -- One rounded rectangle around the rectangle's middle, as world points
@@ -671,6 +779,22 @@ function TCAuctionCrowd.pickTemplates(templates, count)
     return result
 end
 
+-- 172: a standing spot's key, the same for the same spot however it's
+-- worked out.
+function TCAuctionCrowd.spotKey(x, z)
+    return string.format("%.2f,%.2f", x, z)
+end
+
+-- 172: the spots someone else is standing on now (spotKey -> true; empty
+-- or nil for none): a crowd figure on one isn't there.
+function TCAuctionCrowd.setReservedSpots(reserved)
+    TCAuctionCrowd.reserved = reserved or {}
+    local active = TCAuctionCrowd.active
+    for _, figure in ipairs(active ~= nil and active.figures or {}) do
+        figure.isAway = figure.spotKey ~= nil and TCAuctionCrowd.reserved[figure.spotKey] == true
+    end
+end
+
 -- Engine side --------------------------------------------------------------------------
 
 function TCAuctionCrowd.getFieldPolygon(field)
@@ -770,8 +894,27 @@ function TCAuctionCrowd.getHour()
     return environment.dayTime / 3600000
 end
 
+-- The spots kept for part of the day (a spot with hours { from, to }: the
+-- show's ploughing match onlookers) apart from the rest (pure). Returns
+-- the rest and the timed, each in its order.
+function TCAuctionCrowd.splitTimedSpots(spots)
+    local rest, timed = {}, {}
+    for _, spot in ipairs(spots) do
+        table.insert(spot.hours ~= nil and timed or rest, spot)
+    end
+    return rest, timed
+end
+
+-- Whether a figure kept for part of the day (hours { from, to }) is there
+-- at an hour (pure).
+function TCAuctionCrowd.isInHours(hours, hour)
+    return hour >= hours.from and hour < hours.to
+end
+
 -- Puts the people on the loops and spots, replacing any crowd. Returns the
 -- text to print. options (140): standingShare (planCrowd's) and useHours.
+-- A spot with hours (splitTimedSpots) always has someone on it, over and
+-- above `people`, there only in its hours when useHours.
 function TCAuctionCrowd.putUp(fieldId, loops, spots, people, options)
     options = options or {}
     local templates = TCFigures.readTemplates()
@@ -780,6 +923,8 @@ function TCAuctionCrowd.putUp(fieldId, loops, spots, people, options)
     end
 
     TCAuctionCrowd.stop()
+    local timed
+    spots, timed = TCAuctionCrowd.splitTimedSpots(spots)
     local paths = {}
     local lengths = {}
     for i, loop in ipairs(loops) do
@@ -787,14 +932,16 @@ function TCAuctionCrowd.putUp(fieldId, loops, spots, people, options)
         lengths[i] = paths[i].length
     end
     local plan = TCAuctionCrowd.planCrowd(lengths, #spots, people, options.standingShare)
-    local looks = TCAuctionCrowd.pickTemplates(templates, plan.standers + #plan.walkers)
+    local looks = TCAuctionCrowd.pickTemplates(templates, plan.standers + #plan.walkers + #timed)
 
     local figures = {}
     local categories = {}
     for i = 1, plan.standers do
         local spot = spots[i]
+        local spotKey = TCAuctionCrowd.spotKey(spot.x, spot.z)
         table.insert(figures, { kind = "stand", template = looks[i], x = spot.x,
-            y = TCFigures.groundY(spot.x, spot.z), z = spot.z, yaw = spot.yaw })
+            y = TCFigures.groundY(spot.x, spot.z), z = spot.z, yaw = spot.yaw, spotKey = spotKey,
+            isAway = TCAuctionCrowd.reserved[spotKey] == true })
         categories[#figures] = spot.category
     end
     for k, walker in ipairs(plan.walkers) do
@@ -808,6 +955,15 @@ function TCAuctionCrowd.putUp(fieldId, loops, spots, people, options)
             figure.rank = ranks[i]
         end
     end
+    -- Those kept for part of the day, on top (their rank set each frame
+    -- from their hours, update).
+    local looksUsed = plan.standers + #plan.walkers
+    for k, spot in ipairs(timed) do
+        local spotKey = TCAuctionCrowd.spotKey(spot.x, spot.z)
+        table.insert(figures, { kind = "stand", template = looks[looksUsed + k], x = spot.x,
+            y = TCFigures.groundY(spot.x, spot.z), z = spot.z, yaw = spot.yaw, spotKey = spotKey,
+            isAway = TCAuctionCrowd.reserved[spotKey] == true, hours = options.useHours and spot.hours or nil })
+    end
 
     TCAuctionCrowd.active = {
         fieldId = fieldId,
@@ -815,7 +971,7 @@ function TCAuctionCrowd.putUp(fieldId, loops, spots, people, options)
         figures = figures,
         elapsedMs = 0,
         people = #figures,
-        standers = plan.standers,
+        standers = plan.standers + #timed,
         walkers = #plan.walkers,
         lanes = plan.lanes,
         stats = { loaded = 0, shown = 0, present = #figures, updateMs = 0 },
@@ -861,8 +1017,16 @@ function TCAuctionCrowd.update(dt)
     local elapsedSec = active.elapsedMs / 1000
 
     -- 140: the share of the crowd there now.
-    local share = active.useHours and TCAuctionCrowd.getShare(TCAuctionCrowd.getHour()) or 1
+    local hour = TCAuctionCrowd.getHour()
+    local share = active.useHours and TCAuctionCrowd.getShare(hour) or 1
     active.share = share
+    -- A figure kept for part of the day is there in its hours, whatever the
+    -- share.
+    for _, figure in ipairs(active.figures) do
+        if figure.hours ~= nil then
+            figure.rank = TCAuctionCrowd.isInHours(figure.hours, hour) and -1 or math.huge
+        end
+    end
 
     local loaded, shown, present = TCFigures.update(active.figures, dt, cx, cy, cz, share, {
         -- A walker's distance is checked from where it is now; placing it
@@ -912,6 +1076,7 @@ end
 -- deleteMap: the crowd goes with the map.
 function TCAuctionCrowd.reset()
     TCAuctionCrowd.stop()
+    TCAuctionCrowd.reserved = {}
 end
 
 function TCAuctionCrowd.registerConsoleCommands()

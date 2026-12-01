@@ -12,6 +12,11 @@
 -- list of jobs is rebuilt every CHECK_INTERVAL_MS, as TCJobHotspots does;
 -- the bars are marked for drawing every frame, since the HUD hides any bar
 -- not marked since its last draw.
+--
+-- 187: the farm's ploughing match plot gets a bar the same way while the
+-- match is on and it's being ploughed (its progress the server's,
+-- plot.progress): a player's under the same setting as a player's job, an
+-- entered worker's (170) as a hired crew's.
 
 TCJobHud = {}
 
@@ -19,6 +24,8 @@ TCJobHud.CHECK_INTERVAL_MS = 1000
 
 -- jobId -> { job, bar }
 TCJobHud.barsByJobId = {}
+-- 187: the farm's ploughing plot's bar: { number, bar }, or nil.
+TCJobHud.plotBar = nil
 TCJobHud.accumulatedMs = 0
 
 local function getHud()
@@ -91,6 +98,55 @@ function TCJobHud.getText(job)
     return string.format(g_i18n:getText("tc_jobHud_text"), job:getTypeText(), location)
 end
 
+-- 187: the local farm's ploughing plot that gets a bar under a mode, or
+-- nil: the match on, the farm's plot being ploughed (a player's under
+-- PLAYER_ONLY, a worker's only under ALL).
+function TCJobHud.getShownPlot(farmId, mode)
+    local modes = TheContractorSettings.JOB_PROGRESS_BARS
+    local tc = g_currentMission.TheContractor
+    local match = tc ~= nil and tc.PloughingMatch or nil
+    if mode == modes.NONE or match == nil or not match.started or match.over or farmId == nil then
+        return nil
+    end
+    local plot = match:getFarmPlot(farmId)
+    if plot == nil or plot.progress == nil or plot.state ~= TCPloughMatch.STATE.TAKEN then
+        return nil
+    end
+    if (plot.workerId or 0) > 0 and mode ~= modes.ALL then
+        return nil
+    end
+    return plot
+end
+
+function TCJobHud.removePlotBar()
+    local entry = TCJobHud.plotBar
+    TCJobHud.plotBar = nil
+    local hud = getHud()
+    if entry ~= nil and hud ~= nil and hud.removeSideNotificationProgressBar ~= nil then
+        hud:removeSideNotificationProgressBar(entry.bar)
+    end
+end
+
+-- 187: the plot's bar added, kept or taken away.
+function TCJobHud.refreshPlot(hud)
+    local plot = TCJobHud.getShownPlot(g_currentMission:getFarmId(), TCJobHud.getMode())
+    if plot == nil or (TCJobHud.plotBar ~= nil and TCJobHud.plotBar.number ~= plot.number) then
+        TCJobHud.removePlotBar()
+    end
+    if plot ~= nil and TCJobHud.plotBar == nil then
+        local text = string.format(g_i18n:getText("tc_ploughMatch_hudText"), plot.number)
+        TCJobHud.plotBar = { number = plot.number,
+            bar = hud:addSideNotificationProgressBar(g_i18n:getText("tc_ploughMatch_title"), text, 0) }
+    end
+end
+
+-- 187: the plot's progress now, 0-1.
+function TCJobHud.getPlotProgress(number)
+    local tc = g_currentMission.TheContractor
+    local plot = tc ~= nil and tc.PloughingMatch ~= nil and tc.PloughingMatch:getPlot(number) or nil
+    return plot ~= nil and math.clamp((plot.progress or 0) / 100, 0, 1) or 0
+end
+
 function TCJobHud.removeBar(jobId)
     local entry = TCJobHud.barsByJobId[jobId]
     if entry == nil then
@@ -143,6 +199,7 @@ function TCJobHud.refresh()
     for _, entry in pairs(TCJobHud.barsByJobId) do
         entry.bar.text = TCJobHud.getText(entry.job)
     end
+    TCJobHud.refreshPlot(hud)
 end
 
 function TCJobHud.update(dt)
@@ -160,6 +217,10 @@ function TCJobHud.update(dt)
         entry.bar.progress = TCJobHud.getProgress(entry.job)
         hud:markSideNotificationProgressBarForDrawing(entry.bar)
     end
+    if TCJobHud.plotBar ~= nil then
+        TCJobHud.plotBar.bar.progress = TCJobHud.getPlotProgress(TCJobHud.plotBar.number)
+        hud:markSideNotificationProgressBarForDrawing(TCJobHud.plotBar.bar)
+    end
 end
 
 -- loadMap and deleteMap: no bars carried between savegames.
@@ -168,5 +229,6 @@ function TCJobHud.reset()
         TCJobHud.removeBar(jobId)
     end
     TCJobHud.barsByJobId = {}
+    TCJobHud.removePlotBar()
     TCJobHud.accumulatedMs = 0
 end

@@ -52,6 +52,8 @@ local function setup()
     world:load("src/business/JobGeneration.lua")
     world:load("src/business/Allocation.lua")
     world:load("src/util/TCAuctionAttendance.lua")
+    world:load("src/business/PublicEvents.lua")
+    world:load("src/business/EventDay.lua")
     world:load("src/business/Auctions.lua")
     world:load("src/events/TCJobCreatedEvent.lua")
     world:load("src/events/TCJobStateChangedEvent.lua")
@@ -137,11 +139,14 @@ local function setup()
 
     -- The auction: sale day 25 (period 3, day 5), signs up already.
     tc.Auctions = TheContractorAuctions.new()
-    tc.Auctions.auction = {
-        id = 4, fieldId = SALE_FIELD, hostFarmerId = HOST_ID, announcedDay = 1, signsDay = 1, saleDay = 25,
+    tc.Auctions.event = {
+        id = 4, fieldId = SALE_FIELD, hostFarmerId = HOST_ID, announcedDay = 1, signsDay = 1, day = 25,
         state = TheContractorAuctions.STATE.SIGNS_UP,
     }
-    world.auction = tc.Auctions.auction
+    world.auction = tc.Auctions.event
+    -- 163: the auction protects its field as one kind of day out.
+    tc.PublicEvents = TheContractorPublicEvents.new()
+    tc.PublicEvents:registerKind(tc.Auctions)
     return world, tc
 end
 
@@ -209,7 +214,7 @@ end)
 
 test("an announcement in the sale's month makes them at once", function()
     local world, tc = setup()
-    tc.Auctions.auction = nil
+    tc.Auctions.event = nil
     tc.Inbox.postMessage = function() end
     tc.AuctionSigns.place = function() end
     TheContractorInbox = { DISMISS_ACTION = { key = "dismiss" } }
@@ -230,7 +235,7 @@ test("a company set up mid-month gets one, but not once the sale's over", functi
     setTime(25, TheContractorAuctions.SALE_END_HOUR)
     TCAuctionAttendance.onCompanyCreated(5)
     assertEquals(#attendJobs(tc, 5), 0, "the last lot's closed")
-    tc.Auctions.auction = nil
+    tc.Auctions.event = nil
     TCAuctionAttendance.onCompanyCreated(6)
     assertEquals(#attendJobs(tc, 6), 0, "no auction")
 end)
@@ -418,4 +423,44 @@ test("its auction survives a save", function()
     assertEquals(copy.auctionId, 4)
     assertEquals(copy.readyDay, 25)
     assertEquals(copy.state, TheContractorJob.STATE.ACCEPTED)
+end)
+
+-- 165: the show's attend job ------------------------------------------------------------
+
+test("the show's job is its own: its type, found and taken away by its kind, not the auction's", function()
+    local world, tc = setup()
+    -- A show numbered as the auction is (each kind counts its own), on the
+    -- same day, with later hours.
+    local show = {
+        KIND = "show", NAME = "show", ATTEND_JOB_TYPE = "attendShow", START_HOUR = 8, END_HOUR = 18,
+        event = { id = 4, fieldId = 3, hostFarmerId = HOST_ID, day = 25 },
+        getEvent = function(self) return self.event end,
+        getSiteFieldIds = function(self, event) return { event.fieldId } end,
+    }
+    tc.PublicEvents:registerKind(show)
+    reachSaleMonth(world, tc)
+    TCAuctionAttendance.createDueJobs(show.event, show)
+    local job = TCAuctionAttendance.getJob(1, 4, show)
+    assertTrue(job ~= nil)
+    assertEquals(job.jobType, "attendShow")
+    assertEquals(TCAuctionAttendance.getJobKind(job), "show")
+    assertEquals(TCAuctionAttendance.getJob(1, 4).jobType, "attendAuction", "the auction's is another")
+
+    -- A company set up now gets both.
+    world.companyFarms = { 1, 2, 3 }
+    TCAuctionAttendance.onCompanyCreated(3)
+    assertEquals(#attendJobs(tc, 3), 2)
+
+    -- Someone on the show's field in its hours: the show's job done only.
+    world.players = { { farmId = 1, x = 50, z = 50 } }
+    setTime(25, 9)
+    TCAuctionAttendance.checkAttendance(show.event, show)
+    assertEquals(job.state, TheContractorJob.STATE.COMPLETED)
+    assertEquals(TCAuctionAttendance.getJob(1, 4).state, TheContractorJob.STATE.ACCEPTED)
+
+    -- Calling the auction off leaves the show's jobs.
+    TCAuctionAttendance.removeJobs(4)
+    assertTrue(TCAuctionAttendance.getJob(2, 4, show) ~= nil)
+    TCAuctionAttendance.removeJobs(4, show)
+    assertEquals(TCAuctionAttendance.getJob(2, 4, show), nil)
 end)
