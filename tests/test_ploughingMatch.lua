@@ -1283,3 +1283,36 @@ test("191: a farm's placing is shown on screen to its players, with the prize", 
     TCShowPlacingEvent.show(2, 1, TheContractorPloughingMatch.TITLE_KEY, "", 0)
     assertEquals(#world.notifications, 0)
 end)
+
+test("a farm's run outside the placings is still shown on screen, pointing at its scorecard", function()
+    local world = setup()
+    local match = world.match
+    showDay(world)
+    match:takePlot(1, 1)
+    setHour(world, 11)
+    -- Never ploughed: scored, but nothing to place.
+    setHour(world, 15)
+    world.notifications = {}
+    setHour(world, 16)
+    for _, placing in ipairs(placingsOf(world)) do
+        assertTrue(placing.farmId ~= 1, "the farm isn't placed")
+    end
+    assertEquals(match.plots[1].card.placing, nil)
+    local shown = 0
+    for _, notification in ipairs(world.notifications) do
+        if notification.type == FSBaseMission.INGAME_NOTIFICATION_OK then
+            shown = shown + 1
+        end
+    end
+    assertEquals(shown, 1, "one notification, the unplaced run")
+    local sent = lastEvent(world, TCShowPlacingEvent)
+    assertTrue(sent ~= nil, "and to the farm's players on clients")
+    assertEquals(sent.farmId, 1)
+    assertEquals(sent.placing, 0)
+    assertEquals(sent.titleKey, TheContractorPloughingMatch.TITLE_KEY)
+
+    local unplaced = TCShowPlacingEvent.getText(0, "T", 0)
+    assertEquals(unplaced.key, "tc_show_placingNotify0")
+    assertEquals(unplaced.args[1], "T")
+    assertEquals(unplaced.paid, nil)
+end)

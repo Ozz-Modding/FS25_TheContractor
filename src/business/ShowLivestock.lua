@@ -1888,7 +1888,7 @@ function TheContractorShowLivestock:updatePens()
     local env = g_currentMission.environment
     local scene = tc.AuctionSite ~= nil and tc.AuctionSite:getScene() or nil
     local open = event ~= nil and self.showId == event.id and TCShowScene.isShowDressing(scene) and
-        TCShowPens.isOpen(event.day, env.currentMonotonicDay, env.currentHour or 0, TheContractorShow.START_HOUR,
+        TCShowPens.isOpen(event.day, env.currentMonotonicDay, (env.dayTime or 0) / 3600000, TheContractorShow.PEOPLE_HOUR,
             TheContractorShow.END_HOUR)
     if open and not self.pensAssigned then
         self:assignPens(event)

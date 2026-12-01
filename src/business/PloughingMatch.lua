@@ -1064,6 +1064,11 @@ function TheContractorPloughingMatch:getPlacings(event)
         if plot.farmId > 0 then
             TCPloughMatch.addBest(self.best, plot.farmId, card.total, placing)
             self:postScorecard(event, plot, card)
+            -- A placing's on-screen notice is the show's (postResults);
+            -- a run outside them still gets one, pointing at the scorecard.
+            if placing == nil then
+                TCShowPlacingEvent.send(plot.farmId, 0, TheContractorPloughingMatch.TITLE_KEY, "", 0)
+            end
         end
     end
     self:dropNotices()

@@ -1988,6 +1988,36 @@ end)
 
 -- 190: the livestock steward ------------------------------------------------------------------------
 
+test("the steward offers an RL animal with RL's overall genetics after its name, when RL's figure is there", function()
+    local world = setup(false)
+    world:load("src/util/TCShowStands.lua")
+    world:load("src/util/TCShowStewardWorld.lua")
+    local genetics = { quality = 1.2 }
+    local offer = { classKey = "COW:female:young",
+        read = { age = 14, animal = { key = "1 2 3", name = "Daisy", genetics = genetics } } }
+    local getOverall = TCRealisticLivestock.getOverall
+    TCRealisticLivestock.getOverall = function(given)
+        return given == genetics and 87 or nil
+    end
+    local withGenetics = TCShowStewardWorld.getOfferLine(offer)
+    assertEquals(withGenetics.key, "tc_showSteward_optionAnimalGenetics")
+    assertEquals(withGenetics.args[2], "Daisy")
+    assertEquals(withGenetics.args[3], 87)
+    assertEquals(withGenetics.args[4], 14)
+    -- Without RL's figure, as before.
+    TCRealisticLivestock.getOverall = function() return nil end
+    local plain = TCShowStewardWorld.getOfferLine(offer)
+    assertEquals(plain.key, "tc_showSteward_optionAnimal")
+    assertEquals(plain.args[2], "Daisy")
+    assertEquals(plain.args[3], 14)
+    -- Without RL at all: the class and its count.
+    assertEquals(TCShowStewardWorld.getOfferLine({ classKey = "COW:female:young", count = 2 }).key,
+        "tc_showSteward_optionClass")
+    TCRealisticLivestock.getOverall = getOverall
+    -- Every key formats.
+    TCShowStewardWorld.getOfferText(offer)
+end)
+
 test("190: the livestock steward: entries from the farm's trailers in the drop-off zone, each class until it's called", function()
     local world = setup(false)
     world:load("src/util/TCShowStands.lua")

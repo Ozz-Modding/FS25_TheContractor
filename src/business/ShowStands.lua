@@ -127,7 +127,7 @@ end
 -- showground out.
 function TheContractorShowStands:isOpen()
     local event = getShowEvent()
-    return self:getScene() ~= nil and TCShowStands.isOpen(event, getToday(), getHour(), TheContractorShow.START_HOUR,
+    return self:getScene() ~= nil and TCShowStands.isOpen(event, getToday(), getHour(), TheContractorShow.PEOPLE_HOUR,
         TheContractorShow.END_HOUR)
 end
 
@@ -681,7 +681,7 @@ end
 
 -- The slot of the open day it is now (TCShowStands.getSlot), or nil.
 function TheContractorShowStands.getSlotNow()
-    return TCShowStands.getSlot(getHour(), TheContractorShow.START_HOUR, TheContractorShow.END_HOUR)
+    return TCShowStands.getSlot(getHour(), TheContractorShow.PEOPLE_HOUR, TheContractorShow.END_HOUR)
 end
 
 -- Where everyone stands now, from the synced scene (TCShowStands.getPlaces):
@@ -711,8 +711,9 @@ function TheContractorShowStands:describe(farmId, context)
             event.id))
     else
         table.insert(lines, string.format(
-            "Show %d's stalls and farmers are on its showground on the day, %02d:00 to %02d:00. The farmers who'd be there:",
-            event.id, TheContractorShow.START_HOUR, TheContractorShow.END_HOUR))
+            "Show %d's stalls and farmers are on its showground on the day, %02d:%02d to %02d:00. The farmers who'd be there:",
+            event.id, math.floor(TheContractorShow.PEOPLE_HOUR), math.floor(TheContractorShow.PEOPLE_HOUR % 1 * 60 + 0.5),
+            TheContractorShow.END_HOUR))
     end
     local places, stalls = self:getPlacesNow()
     local function where(spot)

@@ -78,6 +78,10 @@ TheContractorShow.ENTRY_CLOSE_MONTHS = 0.25
 -- "Entries close soon", for a show taking entries: a fortnight before.
 TheContractorShow.ENTRY_REMINDER_MONTHS = 0.5
 TheContractorShow.START_HOUR = 8
+-- The show's people (the stalls, steward, dealers, farmers, breeders and the
+-- pens' animals) are there from half an hour before the gates, so players
+-- can enter and sign up before the day gets going (hours, a fraction).
+TheContractorShow.PEOPLE_HOUR = 7.5
 TheContractorShow.END_HOUR = 18
 TheContractorShow.AFTER_DAYS = 0
 -- 188: the livestock judging starts then, a class at a time (TCShowRing).

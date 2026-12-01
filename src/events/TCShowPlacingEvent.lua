@@ -1,6 +1,7 @@
 -- Server -> every client (191): a farm placed at the county show, shown on
 -- screen to that farm's players only, as vanilla's notification ("You won
--- at the county show! 1st in Ploughing match."). Broadcast, each client
+-- at the county show! 1st in Ploughing match."), or its ploughing match
+-- run wasn't placed. Broadcast, each client
 -- checking the farm; the server shows its own (a broadcast doesn't loop
 -- back, see src/events/README.md). Carries the placing's keys, not text,
 -- so each machine words it in its own language.
@@ -14,7 +15,8 @@ function TCShowPlacingEvent.emptyNew()
     return Event.new(TCShowPlacingEvent_mt)
 end
 
--- placing: 1-4 (4 highly commended); titleKey and titleArg as a show
+-- placing: 1-4 (4 highly commended), or 0 for an entry that wasn't placed
+-- (its scorecard's in the inbox); titleKey and titleArg as a show
 -- placing's (TheContractorShow:getPlacingTitle); paid: the prize money (0
 -- for none, or not paid yet).
 function TCShowPlacingEvent.new(farmId, placing, titleKey, titleArg, paid)
@@ -52,6 +54,9 @@ end
 
 -- The notification's text key and args (pure on the keys): { key, args }.
 function TCShowPlacingEvent.getText(placing, title, paid)
+    if placing == 0 then
+        return { key = "tc_show_placingNotify0", args = { title } }
+    end
     local placingNumber = math.max(1, math.min(4, placing or 4))
     local args = { title }
     if placingNumber == 2 or placingNumber == 3 then

@@ -13,7 +13,7 @@
 --     livestock trailers parked in the zone's bays, each class their
 --     animals show in that's open to them now (167's getEntryProblem, 190's
 --     window: until the class is called into the ring), with RL each
---     animal not yet entered, by its name and age, without RL one of the
+--     animal not yet entered, by its name, overall genetics and age, without RL one of the
 --     breed and band (as the Show tab's). Best Kept Herd isn't (it's a
 --     husbandry's).
 --   Picking one asks the server (REQUEST.ENTER_ANIMAL through
@@ -122,15 +122,27 @@ function TCShowStewardWorld.getOpening(farmId)
     return nil
 end
 
--- An offer's answer text: RL's animal by its name (or key) and age in
--- months, with its class; else the class and how many of it are there.
-function TCShowStewardWorld.getOfferText(offer)
+-- An offer's answer as { key, args }: RL's animal by its name (or key),
+-- its overall genetics (RL's figure, as the breeders give it, when RL's
+-- formatter's there) and age in months, with its class; else the class and
+-- how many of it are there.
+function TCShowStewardWorld.getOfferLine(offer)
     local title = TCShowClasses.getTitle(offer.classKey)
     if offer.read ~= nil and offer.read.animal ~= nil then
-        return string.format(getText("tc_showSteward_optionAnimal"), title,
-            offer.read.animal.name or offer.read.animal.key, offer.read.age or 0)
+        local animal = offer.read.animal
+        local name = animal.name or animal.key
+        local overall = TCRealisticLivestock.getOverall(animal.genetics)
+        if overall ~= nil then
+            return { key = "tc_showSteward_optionAnimalGenetics", args = { title, name, overall, offer.read.age or 0 } }
+        end
+        return { key = "tc_showSteward_optionAnimal", args = { title, name, offer.read.age or 0 } }
     end
-    return string.format(getText("tc_showSteward_optionClass"), title, offer.count or 0)
+    return { key = "tc_showSteward_optionClass", args = { title, offer.count or 0 } }
+end
+
+function TCShowStewardWorld.getOfferText(offer)
+    local offerLine = TCShowStewardWorld.getOfferLine(offer)
+    return string.format(getText(offerLine.key), unpack(offerLine.args))
 end
 
 -- The line for the server's answer: { line, args }.
