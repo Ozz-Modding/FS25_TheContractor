@@ -825,7 +825,7 @@ Show 1's breeders (at their pens now), their stock RL's on farm id 8:
 
 ### `tcShow dealers`
 
-The dealers' stands by the show's entrance (194), once the show's set out (the tractors are picked then, the night before the day): whether they're open now (08:00 to 18:00 on the day), then each stand by number, the ploughing match's sponsor first: the brand, its tractor, the show price with its discount off the list price (once the tractor's out), and whether it's `on display`, `sold to farm <id>` or had `no room for it at the entrance`, with how far the stand is from you. Takes no arguments, and any player can run it.
+The dealers' stands by the show's entrance (194), once the show's set out (the tractors are picked then, the night before the day): whether they're open now (08:00 to 18:00 on the day), then each stand by number, the ploughing match's sponsor first: the brand, its tractor, the show price with its discount off the list price (once the tractor's out), and whether it's `on display`, `sold to farm <id>` (with `on hire purchase` when bought that way, 196) or had `no room for it at the entrance`, with how far the stand is from you. Takes no arguments, and any player can run it.
 
 ```
 tcShow dealers
@@ -834,7 +834,7 @@ tcShow dealers
 ```
 The dealers' stands at show 1 (open now):
   1. Fendt: Fendt 300 Vario, £96,212, 18% off £117,332 (on display), 41 m away
-  2. Massey Ferguson: Massey Ferguson 5S, £81,600, 15% off £96,000 (sold to farm 1), 50 m away
+  2. Massey Ferguson: Massey Ferguson 5S, £81,600, 15% off £96,000 (sold to farm 1 on hire purchase), 50 m away
   3. John Deere: John Deere 6M, 20% off (no room for it at the entrance)
 ```
 

@@ -66,8 +66,18 @@ local function setup(halfU, halfV)
     world:load("src/util/TCPloughMatch.lua")
     world:load("src/util/TCVehicleIds.lua")
     world:load("src/util/TCShowDealers.lua")
+    world:load("src/util/TCHirePurchase.lua")
     world:load("src/business/ShowDealers.lua")
     world:load("src/events/TCShowDealersEvent.lua")
+    world:load("src/events/TCShowDealerBuyEvent.lua")
+    -- No FS25_HirePurchasing unless a test puts it in (installHirePurchase).
+    g_modIsLoaded = {}
+    world.storeItems = {}
+    for _, candidate in ipairs(CANDIDATES) do
+        world.storeItems[candidate.xmlFilename] = { xmlFilename = candidate.xmlFilename }
+    end
+    g_storeManager = { getItemByXMLFilename = function(_, xml) return world.storeItems[xml] end }
+    StoreItemUtil = { getIsLeasable = function(storeItem) return not storeItem.notLeasable end }
 
     local tc = g_currentMission.TheContractor
     world.scene = makeScene(halfU, halfV)
@@ -115,6 +125,10 @@ local function setup(halfU, halfV)
             return "parking"
         end,
         deleteVehicle = function(vehicleId) table.insert(world.deleted, vehicleId) end,
+        -- Hire purchase through the real wrapper, on installHirePurchase's mod.
+        canFinance = TheContractorShowDealers.ENGINE.canFinance,
+        newDeal = TheContractorShowDealers.ENGINE.newDeal,
+        registerDeal = TheContractorShowDealers.ENGINE.registerDeal,
     }
     -- random(n) -> world.pick or 1, randomInt(a, b) -> world.percent or a.
     world.pick = 1
@@ -547,4 +561,302 @@ test("a replaced tractor keeps its stand; a deleted farm's buy leaves the stand 
     dealers:forgetFarm(1)
     assertEquals(dealers.stands[1].soldTo, 0)
     assertTrue(TheContractorShowDealers.isSold(dealers.stands[1]))
+end)
+
+-- Hire purchase (196) -------------------------------------------------------------------------------------------
+
+-- FS25_HirePurchasing as far as we use it: its LeaseDeal (its own rate and
+-- payments), its NewLeaseDealEvent and g_currentMission.LeasingOptions.
+-- Its classes are reached through LeasingOptions' functions' environment,
+-- this file's globals here.
+local function installHirePurchase(world)
+    g_modIsLoaded["FS25_HirePurchasing"] = true
+    world.leaseDeals = {}
+    LeaseDeal = { TYPE = { HIRE_PURCHASE = 1 } }
+    LeaseDeal.__index = LeaseDeal
+    function LeaseDeal.new(dealType, baseCost, deposit, durationMonths, finalFee, monthsPaid)
+        return setmetatable({ dealType = dealType, baseCost = baseCost, deposit = deposit,
+            durationMonths = durationMonths, finalFee = finalFee, monthsPaid = monthsPaid, farmId = -1,
+            objectId = -1, vehicle = "" }, LeaseDeal)
+    end
+    function LeaseDeal:getInterestRate()
+        return self.deposit / self.baseCost <= 0.051 and 0.05 or 0.025
+    end
+    function LeaseDeal:getMonthlyPayment()
+        return (self.baseCost - self.deposit - self.finalFee) * (1 + self:getInterestRate()) / self.durationMonths
+    end
+    function LeaseDeal:getTotalCost()
+        return self:getMonthlyPayment() * self.durationMonths + self.finalFee + self.deposit
+    end
+    NewLeaseDealEvent = { new = function(deal) return { leaseDeal = deal, isLeaseEvent = true } end }
+    g_currentMission.LeasingOptions = {
+        registerLeaseDeal = function(_, deal) table.insert(world.leaseDeals, deal) end,
+        generateId = function() return "id" end,
+        checkObjectIds = function() world.objectIdsChecked = true end,
+    }
+end
+
+local function leaseEvents(world)
+    local list = {}
+    for _, event in ipairs(world.events) do
+        if event.isLeaseEvent then
+            table.insert(list, event)
+        end
+    end
+    return list
+end
+
+test("hire purchase terms come from the show price and the indices picked; a deposit's offered only if it can be paid", function()
+    setup()
+    local terms = TCShowDealers.getFinanceTerms(80000, { deposit = 2, years = 4, plan = 3 })
+    assertEquals(terms.deposit, 8000)
+    assertEquals(terms.months, 120)
+    assertEquals(terms.finalFee, 16000)
+    terms = TCShowDealers.getFinanceTerms(80000, { deposit = 1, years = 1, plan = 1 })
+    assertEquals(terms.deposit, 4000)
+    assertEquals(terms.months, 36)
+    assertEquals(terms.finalFee, 0)
+    assertEquals(TCShowDealers.getFinanceTerms(80000, { deposit = 7, years = 1, plan = 1 }), nil)
+    assertEquals(TCShowDealers.getFinanceTerms(80000, { deposit = 1, years = 0, plan = 1 }), nil)
+    assertEquals(TCShowDealers.getFinanceTerms(80000, { deposit = 1, years = 1, plan = 5 }), nil)
+    assertEquals(TCShowDealers.getFinanceTerms(80000, nil), nil)
+
+    local options = TCShowDealers.getDepositOptions(80000, 16000)
+    assertEquals(#options, 3, "5, 10 and 20% fit the bank; 30% doesn't")
+    assertEquals(options[3].index, 3)
+    assertEquals(options[3].amount, 16000)
+    assertEquals(#TCShowDealers.getDepositOptions(80000, 3999), 0)
+end)
+
+test("hire purchase is there only with the mod and everything we use of it; a tractor the shop wouldn't lease isn't offered it", function()
+    local world = setup()
+    assertTrue(not TCHirePurchase.isAvailable(), "no mod")
+    assertEquals(TCHirePurchase.newDeal(1000, 100, 36, 0), nil)
+    installHirePurchase(world)
+    assertTrue(TCHirePurchase.isAvailable())
+    g_modIsLoaded["FS25_HirePurchasing"] = false
+    assertTrue(not TCHirePurchase.isAvailable(), "the mod not in this game")
+    g_modIsLoaded["FS25_HirePurchasing"] = true
+    NewLeaseDealEvent = nil
+    assertTrue(not TCHirePurchase.isAvailable(), "a piece of it missing")
+    installHirePurchase(world)
+    g_currentMission.LeasingOptions = nil
+    assertTrue(not TCHirePurchase.isAvailable(), "its game state not there")
+
+    installHirePurchase(world)
+    setOut(world)
+    local stand = world.dealers.stands[1]
+    assertTrue(TCHirePurchase.isLeasable(stand.xmlFilename))
+    world.storeItems[stand.xmlFilename].notLeasable = true
+    assertTrue(not TCHirePurchase.isLeasable(stand.xmlFilename))
+
+    local quote = TCHirePurchase.getQuote(80000, 4000, 36, 8000)
+    local deal = LeaseDeal.new(1, 80000, 4000, 36, 8000, 0)
+    assertNear(quote.rate, deal:getInterestRate(), 1e-9)
+    assertNear(quote.monthly, deal:getMonthlyPayment(), 1e-9)
+    assertNear(quote.total, deal:getTotalCost(), 1e-9)
+    assertEquals(quote.finalFee, 8000)
+end)
+
+test("bought on hire purchase: only the deposit's charged, as the shop charges, and the show price is financed on the mod's deal on the tractor", function()
+    local world = setup()
+    installHirePurchase(world)
+    setOut(world)
+    local dealers = world.dealers
+    local stand = dealers.stands[1]
+    local tractor = world.spawned[1].tractor
+    local answer, paid = dealers:handleBuy(1, 1, nil, { deposit = 2, years = 3, plan = 2 })
+    local terms = TCShowDealers.getFinanceTerms(stand.price, { deposit = 2, years = 3, plan = 2 })
+    assertEquals(answer, A.BOUGHT)
+    assertEquals(paid, terms.deposit)
+    assertEquals(#world.money, 1)
+    assertEquals(world.money[1].amount, -terms.deposit)
+    assertEquals(world.money[1].moneyType, MoneyType.SHOP_VEHICLE_BUY)
+    assertEquals(tractor.farmId, 1, "the farm's own")
+    assertEquals(stand.soldTo, 1)
+    assertTrue(stand.financed)
+
+    assertEquals(#world.leaseDeals, 1, "registered with the mod on the server")
+    local deal = world.leaseDeals[1]
+    assertEquals(deal.dealType, LeaseDeal.TYPE.HIRE_PURCHASE)
+    assertEquals(deal.baseCost, stand.price)
+    assertEquals(deal.deposit, terms.deposit)
+    assertEquals(deal.durationMonths, 60)
+    assertEquals(deal.finalFee, terms.finalFee)
+    assertEquals(deal.monthsPaid, 0)
+    assertEquals(deal.farmId, 1)
+    assertEquals(deal.objectId, tractor.id)
+    assertEquals(deal.vehicle, tractor.uniqueId)
+    assertTrue(world.objectIdsChecked)
+    local sent = leaseEvents(world)
+    assertEquals(#sent, 1, "and sent to every client")
+    assertEquals(sent[1].leaseDeal, deal)
+
+    assertEquals(dealers:handleBuy(2, 1, nil, { deposit = 1, years = 1, plan = 1 }), A.SOLD)
+    assertEquals(#world.leaseDeals, 1)
+end)
+
+test("hire purchase needs only the deposit in the bank; refused, nothing charged or financed: no mod, not leasable, terms that aren't ours, too little for the deposit", function()
+    local world = setup()
+    setOut(world)
+    local dealers = world.dealers
+    local stand = dealers.stands[1]
+    local finance = { deposit = 3, years = 2, plan = 1 }
+    assertEquals(dealers:handleBuy(1, 1, nil, finance), A.NO_FINANCE, "no mod")
+    installHirePurchase(world)
+    world.storeItems[stand.xmlFilename].notLeasable = true
+    assertEquals(dealers:handleBuy(1, 1, nil, finance), A.NO_FINANCE, "not leasable")
+    world.storeItems[stand.xmlFilename].notLeasable = nil
+    assertEquals(dealers:handleBuy(1, 1, nil, { deposit = 9, years = 2, plan = 1 }), A.NO_FINANCE)
+    local deposit = TCShowDealers.getFinanceTerms(stand.price, finance).deposit
+    world.balance = deposit - 1
+    assertEquals(dealers:handleBuy(1, 1, nil, finance), A.CANT_AFFORD)
+    world.open = false
+    assertEquals(dealers:handleBuy(1, 1, nil, finance), A.CLOSED)
+    world.open = true
+    world.noPermission = true
+    assertEquals(dealers:handleBuy(1, 1, nil, finance), A.NO_PERMISSION)
+    world.noPermission = false
+    assertEquals(#world.money, 0)
+    assertEquals(#world.leaseDeals, 0)
+    assertEquals(world.spawned[1].tractor.farmId, 0)
+    assertTrue(not stand.financed)
+
+    world.balance = deposit
+    assertTrue(deposit < stand.price)
+    assertEquals(dealers:handleBuy(1, 1, nil, finance), A.BOUGHT, "the deposit's enough")
+    assertEquals(world.balance, 0)
+end)
+
+test("a buy request carries its hire purchase terms to the server; one without, none", function()
+    local world = setup()
+    installHirePurchase(world)
+    setOut(world)
+    local received
+    world.dealers.handleBuy = function(_, farmId, index, connection, finance)
+        received = { farmId = farmId, index = index, finance = finance }
+        return A.BOUGHT, 0
+    end
+    local connection = { getIsServer = function() return false end, sendEvent = function() end }
+    g_currentMission.connectionsToPlayer = { [connection] = { farmId = 1 } }
+    local stream = world:newStream()
+    TCShowDealerBuyEvent.newRequest(1, 2, 5, { deposit = 4, years = 3, plan = 2 }):writeStream(stream)
+    TCShowDealerBuyEvent.emptyNew():readStream(stream, connection)
+    assertEquals(received.index, 2)
+    assertEquals(received.finance.deposit, 4)
+    assertEquals(received.finance.years, 3)
+    assertEquals(received.finance.plan, 2)
+    stream = world:newStream()
+    TCShowDealerBuyEvent.newRequest(1, 2, 6):writeStream(stream)
+    TCShowDealerBuyEvent.emptyNew():readStream(stream, connection)
+    assertEquals(received.finance, nil)
+end)
+
+-- The dealer's talk on the server's own machine, in a box that behaves as
+-- vanilla's ConversationDialog (as tests/test_conversation.lua's).
+local function talk(world)
+    local dialog = { isOpen = false }
+    ConversationDialog = {
+        INSTANCE = dialog,
+        show = function(name, text, options, duration, callback)
+            dialog.options = options
+            dialog.callbackFunc = callback
+            dialog.isOpen = true
+        end,
+        hide = function() dialog.isOpen = false end,
+    }
+    world:load("src/util/TCConversation.lua")
+    world:load("src/util/TCShowDealerWorld.lua")
+    TCConversation.active = nil
+    TCConversation.answering = false
+    assertTrue(TCConversation.start({ name = "Dealer", getPosition = function() return 0, 0, 0 end }))
+    TCShowDealerWorld.visit(1)
+    -- Picks an answer, and the next line comes (held to the next frame).
+    function dialog.pick(index)
+        local callback = dialog.callbackFunc
+        dialog.callbackFunc = nil
+        callback(false, index)
+        TCConversation.update(16)
+    end
+    return dialog
+end
+
+test("the dealer offers hire purchase only with the mod; deposit, term and plan picked in the talk are what's bought", function()
+    local world = setup()
+    setOut(world)
+    local dialog = talk(world)
+    dialog.pick(2)
+    assertEquals(#dialog.options, 3, "no mod: take it, about it, just looking")
+    TCConversation.finish()
+
+    installHirePurchase(world)
+    local stand = world.dealers.stands[1]
+    -- The bank covers the 5, 10 and 20% deposits.
+    world.balance = TCShowDealers.getDeposit(stand.price, 3)
+    dialog = talk(world)
+    dialog.pick(2)
+    assertEquals(#dialog.options, 4, "take it, hire purchase, about it, just looking")
+    dialog.pick(2)
+    assertEquals(#dialog.options, 4, "the three deposits the farm can pay, and never mind")
+    dialog.pick(3)
+    assertEquals(#dialog.options, #TCShowDealers.FINANCE.YEARS + 1)
+    dialog.pick(4)
+    assertEquals(#dialog.options, #TCShowDealers.FINANCE.FINAL_FEE_PERCENTS + 1)
+    dialog.pick(3)
+    assertEquals(#dialog.options, 2, "sign, or never mind")
+    assertEquals(#world.leaseDeals, 0, "nothing bought before signing")
+    dialog.pick(1)
+    local terms = TCShowDealers.getFinanceTerms(stand.price, { deposit = 3, years = 4, plan = 3 })
+    assertEquals(#world.leaseDeals, 1)
+    assertEquals(world.leaseDeals[1].deposit, terms.deposit)
+    assertEquals(world.leaseDeals[1].durationMonths, terms.months)
+    assertEquals(world.leaseDeals[1].finalFee, terms.finalFee)
+    assertEquals(world.money[1].amount, -terms.deposit)
+    TCConversation.finish()
+end)
+
+test("backing out of hire purchase at the dealer buys nothing; no deposit the farm can pay, no choices", function()
+    local world = setup()
+    installHirePurchase(world)
+    setOut(world)
+    local stand = world.dealers.stands[1]
+    local dialog = talk(world)
+    dialog.pick(2)
+    dialog.pick(2)
+    dialog.pick(1)
+    dialog.pick(#TCShowDealers.FINANCE.YEARS + 1)
+    assertEquals(#dialog.options, 0, "never mind: the dealer's last word")
+    assertEquals(#world.money, 0)
+    assertEquals(#world.leaseDeals, 0)
+    assertEquals(stand.soldTo, nil)
+    TCConversation.finish()
+
+    world.balance = TCShowDealers.getDeposit(stand.price, 1) - 1
+    dialog = talk(world)
+    dialog.pick(2)
+    dialog.pick(2)
+    assertEquals(#dialog.options, 0, "too little for any deposit")
+    assertEquals(#world.money, 0)
+    TCConversation.finish()
+end)
+
+test("a tractor bought on hire purchase is marked so on every machine and in the save", function()
+    local world = setup(80, 30)
+    installHirePurchase(world)
+    setOut(world)
+    local dealers = world.dealers
+    dealers:handleBuy(1, 1, nil, { deposit = 1, years = 1, plan = 1 })
+    local stream = world:newStream()
+    TheContractorShowDealers.writeState(stream, dealers)
+    local client = TheContractorShowDealers.new()
+    client:applyState(TheContractorShowDealers.readState(stream))
+    assertTrue(client.stands[1].financed)
+    assertEquals(client.stands[2].financed, nil)
+    local xml = {}
+    dealers:saveToXmlFile(xml)
+    local loaded = TheContractorShowDealers.new()
+    loaded.engine = dealers.engine
+    loaded:loadFromXMLFile(xml)
+    assertTrue(loaded.stands[1].financed)
+    assertEquals(loaded.stands[2].financed, nil)
 end)

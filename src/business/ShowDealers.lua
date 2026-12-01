@@ -28,6 +28,12 @@
 --     stand) and the farm's charged, as the shop charges (its finance
 --     category, else MoneyType.SHOP_VEHICLE_BUY). One tractor a stand: once
 --     sold, the dealer's sold out.
+--   On hire purchase (196, only with FS25_HirePurchasing: TCHirePurchase,
+--     and a store item the shop would lease): the same, but the farm's
+--     charged only the deposit (the same money type) and the show price is
+--     financed on the mod's own deal, registered with it on the tractor,
+--     the terms worked out here from the indices asked for
+--     (TCShowDealers.getFinanceTerms). The mod takes the payments from then.
 --   Over (onFinished, midnight after; or called off): an unsold tractor's
 --     taken away; a bought one still on its stand is delivered to the
 --     farm (AuctionSale.deliver: a parking slot, else the shop). The
@@ -36,7 +42,7 @@
 -- A competition of the show's that places nobody (registerCompetition), for
 -- its hooks. Every machine holds the show the stands are for and the
 -- stands ({ brand, xmlFilename, discount, listPrice, price, vehicleId,
--- soldTo, absent }); saved in TheContractor.xml (.showDealers, the
+-- soldTo, financed, absent }); saved in TheContractor.xml (.showDealers, the
 -- tractors by uniqueId), in the initial client state and sent whole
 -- (TCShowDealersEvent). A buyer's farm is kept (forgetFarm); the
 -- tractors are remapped if replaced (TCVehicleReplace). Nothing's a date.
@@ -381,8 +387,10 @@ end
 
 -- Server: a farm buys a stand's tractor (by its index). connection: the
 -- player's, for their permission (nil on the server's own machine).
--- Returns an ANSWER and what was paid.
-function TheContractorShowDealers:handleBuy(farmId, index, connection)
+-- finance: nil to pay in full, else hire purchase's terms by index ({
+-- deposit, years, plan }: TCShowDealers.getFinanceTerms). Returns an
+-- ANSWER and what was paid (the deposit, on hire purchase).
+function TheContractorShowDealers:handleBuy(farmId, index, connection, finance)
     if not g_currentMission:getIsServer() or not self:isOpen() then
         return ANSWER.CLOSED, 0
     end
@@ -395,18 +403,41 @@ function TheContractorShowDealers:handleBuy(farmId, index, connection)
     if not g_currentMission:getHasPlayerPermission("buyVehicle", connection) then
         return ANSWER.NO_PERMISSION, 0
     end
+    local cost = stand.price
+    local terms, deal = nil, nil
+    if finance ~= nil then
+        terms = TCShowDealers.getFinanceTerms(stand.price, finance)
+        deal = terms ~= nil and self.engine.canFinance(stand.xmlFilename) and
+            self.engine.newDeal(stand.price, terms.deposit, terms.months, terms.finalFee) or nil
+        if deal == nil then
+            return ANSWER.NO_FINANCE, 0
+        end
+        cost = terms.deposit
+    end
     local farm = g_farmManager:getFarmById(farmId)
-    if farm == nil or farm:getBalance() < stand.price then
+    if farm == nil or farm:getBalance() < cost then
         return ANSWER.CANT_AFFORD, 0
     end
     self.engine.handOver(vehicle, farmId)
-    g_currentMission:addMoney(-stand.price, farmId, self.engine.getMoneyType(stand.xmlFilename), true, true)
+    g_currentMission:addMoney(-cost, farmId, self.engine.getMoneyType(stand.xmlFilename), true, true)
     stand.soldTo = farmId
-    TCLog.info("TheContractor: farm %d bought dealer stand %d's %s for %d (%d%% off %d)", farmId, index,
-        stand.xmlFilename, stand.price, TCShowDealers.getPercent(stand.discount), stand.listPrice or 0)
+    if deal ~= nil then
+        stand.financed = self.engine.registerDeal(deal, farmId, vehicle) == true or nil
+        TCLog.info("TheContractor: farm %d bought dealer stand %d's %s on hire purchase: %d (%d%% off %d), %d down, " ..
+            "%d months, %d at the end (%s)", farmId, index, stand.xmlFilename, stand.price,
+            TCShowDealers.getPercent(stand.discount), stand.listPrice or 0, terms.deposit, terms.months,
+            terms.finalFee, stand.financed and "registered" or "NOT registered")
+        if not stand.financed then
+            TCLog.warning("TheContractor: dealer stand %d's hire purchase deal wasn't taken by FS25_HirePurchasing",
+                index)
+        end
+    else
+        TCLog.info("TheContractor: farm %d bought dealer stand %d's %s for %d (%d%% off %d)", farmId, index,
+            stand.xmlFilename, stand.price, TCShowDealers.getPercent(stand.discount), stand.listPrice or 0)
+    end
     self.version = self.version + 1
     self:sync()
-    return ANSWER.BOUGHT, stand.price
+    return ANSWER.BOUGHT, cost
 end
 
 -- Farms and vehicles -------------------------------------------------------------------------------
@@ -451,6 +482,7 @@ function TheContractorShowDealers.writeState(streamId, state)
         streamWriteInt32(streamId, stand.price or -1)
         streamWriteInt32(streamId, stand.vehicleId or 0)
         streamWriteInt32(streamId, stand.soldTo or -1)
+        streamWriteBool(streamId, stand.financed == true)
         streamWriteBool(streamId, stand.absent == true)
     end
 end
@@ -470,6 +502,7 @@ function TheContractorShowDealers.readState(streamId)
         stand.price = price >= 0 and price or nil
         stand.vehicleId = vehicleId > 0 and vehicleId or nil
         stand.soldTo = soldTo >= 0 and soldTo or nil
+        stand.financed = streamReadBool(streamId) or nil
         stand.absent = streamReadBool(streamId) or nil
         table.insert(state.stands, stand)
     end
@@ -512,6 +545,9 @@ function TheContractorShowDealers:saveToXmlFile(xmlFile)
         if stand.soldTo ~= nil then
             setXMLInt(xmlFile, standKey .. "#soldTo", stand.soldTo)
         end
+        if stand.financed then
+            setXMLBool(xmlFile, standKey .. "#financed", true)
+        end
         setXMLBool(xmlFile, standKey .. "#absent", stand.absent == true)
         -- The farm's own once bought: vanilla saves it as theirs.
         local uniqueId = stand.vehicleId ~= nil and not TheContractorShowDealers.isSold(stand) and
@@ -545,6 +581,7 @@ function TheContractorShowDealers:loadFromXMLFile(xmlFile)
             listPrice = getXMLInt(xmlFile, standKey .. "#listPrice"),
             price = getXMLInt(xmlFile, standKey .. "#price"),
             soldTo = getXMLInt(xmlFile, standKey .. "#soldTo"),
+            financed = getXMLBool(xmlFile, standKey .. "#financed") == true or nil,
             absent = getXMLBool(xmlFile, standKey .. "#absent") == true or nil,
             savedUniqueId = readString(xmlFile, standKey .. "#uniqueId"),
         }
@@ -661,6 +698,21 @@ function ENGINE.getMoneyType(xmlFilename)
     return moneyType or MoneyType.SHOP_VEHICLE_BUY
 end
 
+-- Hire purchase (196): whether the tractor can be had on it (the mod's in
+-- and the shop would lease it), a deal (not registered) and registering
+-- it on the tractor.
+function ENGINE.canFinance(xmlFilename)
+    return TCHirePurchase.isAvailable() and TCHirePurchase.isLeasable(xmlFilename)
+end
+
+function ENGINE.newDeal(baseCost, deposit, months, finalFee)
+    return TCHirePurchase.newDeal(baseCost, deposit, months, finalFee)
+end
+
+function ENGINE.registerDeal(deal, farmId, vehicle)
+    return TCHirePurchase.register(deal, farmId, vehicle)
+end
+
 function ENGINE.deliver(farmId, vehicleIds)
     return TheContractorAuctionSale.deliver(farmId, vehicleIds)
 end
@@ -693,6 +745,9 @@ function TheContractorShowDealers:describe(farmId, context)
             state = "no room for it at the entrance"
         elseif TheContractorShowDealers.isSold(stand) then
             state = stand.soldTo > 0 and string.format("sold to farm %d", stand.soldTo) or "sold"
+            if stand.financed then
+                state = state .. " on hire purchase"
+            end
         elseif stand.vehicleId ~= nil then
             state = "on display"
         else

@@ -18,6 +18,10 @@
 --   Talking to the dealer: its stats as the shop shows them (STATS, the
 --     shop's own spec types), the list price and the show price, and the
 --     sale (ANSWER).
+--   Hire purchase (196, only with FS25_HirePurchasing: TCHirePurchase):
+--     the show price financed on the mod's own deal, its terms picked from
+--     FINANCE (getFinanceTerms) by index, so the server works the amounts
+--     out from the stand's price itself.
 --
 -- Tested in tests/test_showDealers.lua.
 
@@ -40,6 +44,17 @@ TCShowDealers.ANSWER = {
     CANT_AFFORD = 3,
     CLOSED = 4,         -- the stands aren't open
     NO_PERMISSION = 5,  -- the player may not buy vehicles for their farm
+    NO_FINANCE = 6,     -- hire purchase asked for, but not to be had (196)
+}
+
+-- Hire purchase's terms (196), each picked by its index: the deposit and
+-- the final fee in whole percents of the show price (the mod's own, from
+-- its dialog, which doesn't share them), the term in years (the user's
+-- pick for the show: fewer than the mod's 1-10, as conversation answers).
+TCShowDealers.FINANCE = {
+    DEPOSIT_PERCENTS = { 5, 10, 20, 30, 40, 50 },
+    YEARS = { 3, 4, 5, 10 },
+    FINAL_FEE_PERCENTS = { 0, 10, 20, 30 },
 }
 local ANSWER = TCShowDealers.ANSWER
 
@@ -55,6 +70,8 @@ TCShowDealers.LINES = {
     noPermission = 1,
     later = 3,
     thinking = 2,
+    boughtFinance = 2,
+    noFinance = 1,
 }
 
 function TCShowDealers.getLineKey(name, index)
@@ -73,6 +90,8 @@ function TCShowDealers.getAnswerLine(answer)
         return "noPermission"
     elseif answer == ANSWER.CLOSED then
         return "closed"
+    elseif answer == ANSWER.NO_FINANCE then
+        return "noFinance"
     end
     return nil
 end
@@ -139,4 +158,47 @@ end
 -- The discount as the dealer says it: a whole percent.
 function TCShowDealers.getPercent(discount)
     return math.floor((discount or 0) * 100 + 0.5)
+end
+
+-- A deposit (pure): percent of price, in whole money.
+function TCShowDealers.getDeposit(price, depositIndex)
+    local percent = TCShowDealers.FINANCE.DEPOSIT_PERCENTS[depositIndex or 0]
+    if percent == nil then
+        return nil
+    end
+    return math.floor((price or 0) * percent / 100 + 0.5)
+end
+
+-- The deposits a farm can put down (pure): { { index, amount, percent } }
+-- of FINANCE's, those balance covers, smallest first.
+function TCShowDealers.getDepositOptions(price, balance)
+    local options = {}
+    for index, percent in ipairs(TCShowDealers.FINANCE.DEPOSIT_PERCENTS) do
+        local amount = TCShowDealers.getDeposit(price, index)
+        if amount <= (balance or 0) then
+            table.insert(options, { index = index, amount = amount, percent = percent })
+        end
+    end
+    return options
+end
+
+-- A hire purchase deal's terms (pure) from the indices picked ({ deposit,
+-- years, plan }: FINANCE's DEPOSIT_PERCENTS, YEARS, FINAL_FEE_PERCENTS) on
+-- a show price: { deposit, months, finalFee } in whole money, or nil for
+-- an index that isn't one.
+function TCShowDealers.getFinanceTerms(price, finance)
+    if finance == nil or price == nil or price <= 0 then
+        return nil
+    end
+    local deposit = TCShowDealers.getDeposit(price, finance.deposit)
+    local years = TCShowDealers.FINANCE.YEARS[finance.years or 0]
+    local feePercent = TCShowDealers.FINANCE.FINAL_FEE_PERCENTS[finance.plan or 0]
+    if deposit == nil or years == nil or feePercent == nil then
+        return nil
+    end
+    return {
+        deposit = deposit,
+        months = years * 12,
+        finalFee = math.floor(price * feePercent / 100 + 0.5),
+    }
 end
