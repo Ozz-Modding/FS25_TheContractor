@@ -652,6 +652,40 @@ local function overlaps(a, b)
     return a.dFrom < b.dTo - 0.001 and b.dFrom < a.dTo - 0.001 and a.vFrom < b.vTo - 0.001 and b.vFrom < a.vTo - 0.001
 end
 
+test("199: the lane beside the ring narrowed where that lets a strip of breeders' pens fit past the stands and the pens", function()
+    setup()
+    local R, S = TCShowScene.RING, TCShowScene.STANDS
+    -- 120 x 80 m: with the full 10 m lanes no strip fits past the stands or
+    -- the small pens.
+    local scene = makeScene(60, 40)
+    scene.pens = 9
+    local plain = TCShowScene.getAreas(scene)
+    local fullStandV = plain.stands[1].v
+    assertNear(fullStandV, R.width * 0.5 + 10 + 2 * TCShowScene.LANE_CLEARANCE + S.depth * 0.5, 0.001,
+        "no breeders: the full lane")
+    withBreeders(scene, 8, false)
+    local areas = TCShowScene.getAreas(scene)
+    assertTrue(areas.stands[1].v < fullStandV - 0.001, "the stands nearer the ring")
+    assertTrue(areas.pens.vTo > plain.pens.vTo + 0.001, "the small pens nearer it too")
+    local sides = {}
+    for _, unit in pairs(areas.breeders) do
+        sides[unit.side] = (sides[unit.side] or 0) + 1
+        if unit.side > 0 then
+            assertTrue(unit.pen.vFrom >= areas.stands[1].v + S.depth * 0.5 - 0.001, "past the stands")
+        else
+            assertTrue(unit.pen.vTo <= areas.pens.vFrom + 0.001, "past the small pens")
+        end
+        assertTrue(math.abs(unit.pen.vFrom) <= 40 - TCShowScene.EDGE + 0.001 and
+            math.abs(unit.pen.vTo) <= 40 - TCShowScene.EDGE + 0.001, "inside the showground")
+    end
+    assertTrue((sides[1] or 0) > 0, "pens past the stands")
+    assertTrue((sides[-1] or 0) > 0, "pens past the small pens")
+    -- Each side's lane still MIN_RING_LANE wide at least.
+    for _, lane in ipairs(areas.lanes) do
+        assertTrue(2 * lane.halfWidth >= TCShowScene.MIN_RING_LANE - 0.001)
+    end
+end)
+
 test("188: breeders' pens: as many as there's room for, inside the arena, clear of the ring, pens, stands, lines and each other", function()
     setup()
     local scene, rect = makeScene(80, 50)

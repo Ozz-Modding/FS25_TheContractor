@@ -34,6 +34,42 @@ local function insideRect(rect, x, z, slack)
     return math.abs(u) <= rect.halfU + slack and math.abs(v) <= rect.halfV + slack
 end
 
+-- The clear rectangle ---------------------------------------------------------------------
+
+-- A w x h rectangle centred on (cx, cz), turned deg degrees.
+local function turnedPolygon(cx, cz, w, h, deg)
+    local a = math.rad(deg)
+    local cosA, sinA = math.cos(a), math.sin(a)
+    local polygon = {}
+    for _, c in ipairs({ { -1, -1 }, { 1, -1 }, { 1, 1 }, { -1, 1 } }) do
+        local u, v = c[1] * w / 2, c[2] * h / 2
+        table.insert(polygon, { x = cx + u * cosA - v * sinA, z = cz + u * sinA + v * cosA })
+    end
+    return polygon
+end
+
+test("a long field at an angle between the 15-degree steps: tried along its own sides, so it isn't cut short", function()
+    setup()
+    local polygon = turnedPolygon(500, 500, 320, 90, 37)
+    local sweepOnly = {}
+    for key, value in pairs(TCShowSite.RECT_LAYOUT) do
+        sweepOnly[key] = value
+    end
+    sweepOnly.edgeAngles = false
+    local before = TCAuctionCrowd.findLargestRect(polygon, sweepOnly)
+    local after = TCAuctionCrowd.findLargestRect(polygon, TCShowSite.RECT_LAYOUT)
+    assertTrue(after.area > before.area)
+    assertNear(math.deg(after.angle) % 180, 37, 0.01, "along the field")
+    -- Nearly all of it, less the inset and the grid.
+    assertTrue(2 * after.halfU >= 320 - 2 * 12)
+    assertTrue(2 * after.halfV >= 90 - 2 * 12)
+    assertTrue(TCShowSite.splitSingle(after, nil) ~= nil, "room for the showground and the plots past it")
+
+    -- Short sides and angles already tried aren't added again.
+    local angles = TCAuctionCrowd.getRectAngles(turnedPolygon(0, 0, 320, 10, 30), TCShowSite.RECT_LAYOUT)
+    assertEquals(#angles, 180 / TCShowSite.RECT_LAYOUT.angleStepDeg)
+end)
+
 -- Splitting -------------------------------------------------------------------------------
 
 test("a polygon cut along a line: the two sides make up the whole, a concave one too", function()
@@ -260,6 +296,160 @@ test("ranking: those that can hold the show first, one field before a pair, then
     assertEquals(table.concat(order, ","), "2,1,3")
 end)
 
+-- 197: the plots in a block -----------------------------------------------------------------
+
+-- Whether two plots' squares overlap or come nearer than gap.
+local function plotGapBetween(a, b)
+    local du = math.abs(a.cx - b.cx) - a.half - b.half
+    local dv = math.abs(a.cz - b.cz) - a.half - b.half
+    return math.max(du, dv)
+end
+
+test("197: a ploughing ground too short for a row takes a block of two rows, rowGap apart, the row nearer the showground first", function()
+    setup()
+    local R = TCShowSite.RULES
+    -- 100 x 80 (as the user's field 60): no row of four (170 m), room for
+    -- two rows of two along its short side (80 m), the rows across its
+    -- long side (88 m).
+    local region = { cx = 0, cz = 0, angle = 0, halfU = 50, halfV = 40 }
+    local rows = TCShowSite.layPlots(region)
+    assertEquals(#TCShowSite.pickPlots(rows), 0, "no row")
+    assertEquals(TCShowSite.countPlots(region), 4)
+
+    -- The showground off to the east (+x), beyond one row.
+    local plots, worst, isBlock = TCShowSite.choosePlots(region, nil, nil, { x = 200, z = 0 })
+    assertTrue(isBlock)
+    assertEquals(#plots, 4)
+    assertEquals(worst, 0)
+    local byRow = { {}, {} }
+    for _, plot in ipairs(plots) do
+        table.insert(byRow[plot.row], plot)
+        assertTrue(insideRect(region, plot.cx + plot.half, plot.cz + plot.half) and
+            insideRect(region, plot.cx - plot.half, plot.cz - plot.half), "inside the ground")
+    end
+    assertEquals(#byRow[1], 2)
+    assertEquals(#byRow[2], 2)
+    assertEquals(plots[1].row, 1, "the front row's first")
+    assertEquals(plots[2].row, 1)
+    assertTrue(byRow[1][1].cx > byRow[2][1].cx, "row 1 nearer the showground")
+    -- Along a row plotGap apart, the rows rowGap apart.
+    assertNear(plotGapBetween(byRow[1][1], byRow[1][2]), R.plotGap, 0.001)
+    assertNear(plotGapBetween(byRow[1][1], byRow[2][1]), R.rowGap, 0.001)
+
+    -- The showground the other way: the other row first.
+    local flipped = TCShowSite.choosePlots(region, nil, nil, { x = -200, z = 0 })
+    assertTrue(flipped[1].cx < flipped[3].cx)
+
+    -- 108 x 108 fits a block either way round: the one facing the
+    -- showground (to the north here), one row nearer it than the other.
+    local square = TCShowSite.choosePlots({ cx = 0, cz = 0, angle = 0, halfU = 54, halfV = 54 }, nil, nil,
+        { x = 0, z = 200 })
+    assertEquals(#square, 4)
+    assertTrue(square[1].cz > square[3].cz, "the rows face the showground")
+end)
+
+test("197: a row beats a block where both fit; a block's flattest wins; too small for either gets none", function()
+    setup()
+    local R = TCShowSite.RULES
+    -- 200 x 100: room for a row of four and for blocks.
+    local plots, _, isBlock = TCShowSite.choosePlots({ cx = 0, cz = 0, angle = 0, halfU = 100, halfV = 50 })
+    assertTrue(not isBlock)
+    assertEquals(#plots, 4)
+    for _, plot in ipairs(plots) do
+        assertEquals(plot.row, 1)
+    end
+
+    -- 145 x 88: no row of four, a block of 2 x 3.
+    local region = { cx = 0, cz = 0, angle = 0, halfU = 72.5, halfV = 44 }
+    local rows = TCShowSite.layPlots(region, nil, R.rowGap)
+    assertEquals(#rows, 2)
+    assertEquals(#rows[1], 3)
+    assertEquals(#TCShowSite.choosePlots(region), 6)
+    -- Up to four plots: a 2 x 2 block in either of two places, the flat one.
+    local four = {}
+    for key, value in pairs(R) do
+        four[key] = value
+    end
+    four.maxPlots = 4
+    local steep = function(plot) return plot.cx < -20 and 12 or 1 end
+    local picked, worst = TCShowSite.choosePlots(region, four, steep)
+    assertEquals(#picked, 4)
+    assertEquals(worst, 1)
+    for _, plot in ipairs(picked) do
+        assertTrue(plot.cx > -20, "off the steep end")
+    end
+
+    -- 70 x 70: no block of four.
+    local none, _, noneBlock = TCShowSite.choosePlots({ cx = 0, cz = 0, angle = 0, halfU = 35, halfV = 35 })
+    assertEquals(#none, 0)
+    assertTrue(not noneBlock)
+end)
+
+test("197: a block's plots all face across both rows, away from the showground, numbered front row first", function()
+    setup()
+    local region = { cx = 0, cz = 0, angle = math.rad(30), halfU = 50, halfV = 40 }
+    -- The block's rows are separated along the region's u: the showground
+    -- beyond one of them.
+    local showX, showZ = TCShowSite.toWorld(region, 200, 0)
+    local plots = TCShowSite.choosePlots(region, nil, nil, { x = showX, z = showZ })
+    local frames = TCShowScene.getPlotFrames({ plots = plots, cx = showX, cz = showZ })
+    assertEquals(#frames, 4)
+    -- Away from the showground: the region's -u.
+    local awayX, awayZ = TCShowSite.toWorld({ cx = 0, cz = 0, angle = region.angle }, -1, 0)
+    for i, frame in ipairs(frames) do
+        assertEquals(frame.number, i)
+        assertNear(frame.dirX, awayX, 0.001, "plot " .. i .. " faces away from the showground")
+        assertNear(frame.dirZ, awayZ, 0.001)
+    end
+    -- A row's (no row on its plots, as before 197) still faces across it.
+    local old = {}
+    for i = 1, 4 do
+        old[i] = { cx = (i - 1) * 45, cz = 0, angle = 0, half = 17.5 }
+    end
+    local oldFrames = TCShowScene.getPlotFrames({ plots = old, cx = 50, cz = 300 })
+    for _, frame in ipairs(oldFrames) do
+        assertNear(frame.dirX, 0, 0.001)
+        assertNear(frame.dirZ, -1, 0.001)
+    end
+end)
+
+test("197: round a block: the secretary and banners outside it, onlookers in the gap clear of both rows", function()
+    setup()
+    local R = TCShowSite.RULES
+    local W = TCShowSite.WATCHERS
+    -- The plots on a field of their own, north of the showground.
+    local showRect = { cx = 0, cz = -100, angle = 0, halfU = 60, halfV = 30 }
+    local polygon = rectPolygon(-60, -50, 60, 60)
+    local ploughRect = { cx = 0, cz = 5, angle = 0, halfU = 54, halfV = 49 }
+    local plots = TCShowSite.choosePlots(ploughRect, nil, nil, { x = showRect.cx, z = showRect.cz })
+    assertEquals(#plots, 4)
+    local plan = { mode = TCShowSite.MODE.PAIR, showRect = showRect, ploughRect = ploughRect, plots = plots }
+    local block = TCShowSite.getPlotRowRect(plots)
+
+    local desk = TCShowSite.pickRepSpot(plan, polygon)
+    assertTrue(desk ~= nil)
+    assertTrue(TCShowSite.rectDistance(block, desk.x, desk.z) >= TCShowSite.REP_SPOT.clear[2] - 0.001,
+        "the table outside the block")
+    for _, spot in ipairs(TCShowSite.pickBannerSpots(plan, polygon, desk)) do
+        assertTrue(TCShowSite.rectDistance(block, spot.x, spot.z) > 0, "no banner in the block or its gap")
+    end
+
+    local watchers = TCShowSite.pickWatcherSpots(plan, polygon, { desk })
+    assertEquals(#watchers, 4)
+    local inGap = 0
+    for _, spot in ipairs(watchers) do
+        for _, plot in ipairs(plots) do
+            assertTrue(TCShowSite.rectDistance(TCShowSite.plotRect(plot), spot.x, spot.z) >= W.clear[2] - 0.001,
+                "clear of every plot")
+        end
+        if TCShowSite.rectDistance(block, spot.x, spot.z) == 0 then
+            inGap = inGap + 1
+        end
+    end
+    assertEquals(inGap, 2, "the front row's groups behind it, in the gap")
+    assertTrue(R.rowGap >= 2 * W.clear[1], "the gap holds a group clear of both rows")
+end)
+
 -- The engine half ------------------------------------------------------------------------------
 
 local function setupGame()
@@ -371,6 +561,167 @@ test("candidates: a big field on its own first, a pair of smaller ones next, a v
     assertEquals(picked.fieldIds[1], best.fieldIds[1])
 end)
 
+test("the no-site analysis: the fields not tried by reason, each problem counted, the nearest misses first", function()
+    local world = setupGame()
+    -- 200 x 110 on its own: a showground but too few plots.
+    world:addField(1, rectPolygon(0, 0, 200, 110))
+    -- 380 x 110 but no road near.
+    world:addField(2, rectPolygon(0, 1000, 380, 1110))
+    -- Under a hectare.
+    world:addField(3, rectPolygon(0, 2000, 50, 2050))
+    world:addField(4, rectPolygon(0, 3000, 380, 3110), "GRAPE")
+    world:addField(5, rectPolygon(0, 4000, 380, 4110))
+    world:addField(6, rectPolygon(0, 5000, 380, 5110))
+    world.refusals[5] = "a farm owns it"
+    world.refusals[6] = "a farm owns it"
+    world.roads = { { x = 210, z = 50 } }
+
+    assertEquals(world.showSite:pickBest(), nil)
+    local analysis = world.showSite:getNoSiteAnalysis()
+    assertEquals(analysis.fieldCount, 6)
+    assertEquals(analysis.tried, 2)
+    assertEquals(analysis.pairCount, 0)
+    assertEquals(analysis.qualifying, 0)
+    assertEquals(analysis.reasonOrder[1], "a farm owns it", "the commonest reason first")
+    assertEquals(table.concat(analysis.skipped["a farm owns it"], ","), "5,6")
+    assertEquals(table.concat(analysis.skipped[TheContractorShowSite.SKIP.TOO_SMALL], ","), "3")
+    assertEquals(table.concat(analysis.skipped["it's a vine or orchard"], ","), "4")
+    assertEquals(analysis.problemCounts[TCShowSite.PROBLEM.TOO_FEW_PLOTS], 1)
+    -- 198: the two fields far apart pair up both ways round (each could
+    -- hold the showground and the other the plots), and field 2's lack of
+    -- a road fails those too.
+    assertEquals(analysis.apartCount, 2)
+    assertEquals(analysis.problemCounts[TCShowSite.PROBLEM.NO_ROAD], 3)
+    assertEquals(#analysis.nearest, 4)
+    -- One problem each: the bigger clear rectangles first (a pair's two
+    -- together), so the singles last, field 2's before field 1's.
+    assertEquals(analysis.nearest[1].mode, TCShowSite.MODE.PAIR)
+    assertEquals(analysis.nearest[3].fieldIds[1], 2)
+    assertEquals(analysis.nearest[4].fieldIds[1], 1)
+    assertTrue(world.showSite:getNoSiteReport() ~= nil)
+end)
+
+test("what one field needs either way round fits, and a little less doesn't", function()
+    setupGame()
+    local needs = TheContractorShowSite.getNeeds()
+    local R = TCShowSite.RULES
+    for _, size in ipairs(needs.single) do
+        local rect = { cx = 0, cz = 0, angle = 0, halfU = size.length / 2 + 0.01, halfV = size.width / 2 + 0.01 }
+        local split = TCShowSite.splitSingle(rect, nil)
+        assertTrue(split ~= nil)
+        assertTrue(TCShowSite.countPlots(split.ploughRect) >= R.minPlots)
+        local short = { cx = 0, cz = 0, angle = 0, halfU = size.length / 2 - 1, halfV = size.width / 2 - 1 }
+        local shortSplit = TCShowSite.splitSingle(short, nil)
+        -- 197: a field too small for a row, though, may take a block.
+        if shortSplit ~= nil and TCShowSite.countPlots(shortSplit.ploughRect) >= R.minPlots then
+            assertTrue(TCShowSite.choosePlots(shortSplit.ploughRect) ~= nil)
+            local _, _, isBlock = TCShowSite.choosePlots(shortSplit.ploughRect)
+            assertTrue(isBlock, "only as a block")
+        end
+    end
+    -- 197: a field the block's size takes one, and a little less doesn't.
+    local block = needs.singleBlock
+    local rect = { cx = 0, cz = 0, angle = 0, halfU = block.length / 2 + 0.01, halfV = block.width / 2 + 0.01 }
+    local split = TCShowSite.splitSingle(rect, nil)
+    assertTrue(split ~= nil)
+    local plots, _, isBlock = TCShowSite.choosePlots(split.ploughRect)
+    assertTrue(isBlock)
+    assertTrue(#plots >= R.minPlots)
+    local short = { cx = 0, cz = 0, angle = 0, halfU = block.length / 2 - 1, halfV = block.width / 2 - 1 }
+    local shortSplit = TCShowSite.splitSingle(short, nil)
+    assertTrue(shortSplit == nil or TCShowSite.countPlots(shortSplit.ploughRect) < R.minPlots)
+    -- A pair's plots field the block's size.
+    local pairPlots = TCShowSite.choosePlots({ cx = 0, cz = 0, angle = 0, halfU = needs.block.length / 2 + 0.01,
+        halfV = needs.block.width / 2 + 0.01 })
+    assertEquals(#pairPlots, R.minPlots)
+end)
+
+test("197: two small flat fields across a road: the showground on one, the plots in a block on the other", function()
+    local world = setupGame()
+    -- As the user's 61 and 60: 124 x 84 and 100 x 80 m clear (about 10 m
+    -- in from their edges), 21 m apart.
+    world:addField(61, rectPolygon(0, 0, 144, 104))
+    world:addField(60, rectPolygon(0, 125, 120, 225))
+    world.roads = { { x = -10, z = 50 } }
+    local candidate = TCShowSite.rankCandidates({ world.showSite:planOn(61, 60) })[1]
+    assertEquals(#candidate.problems, 0)
+    assertTrue(candidate.isBlock)
+    assertEquals(candidate.plotCount, 4)
+    assertEquals(candidate.plan.plots[1].row, 1)
+    -- Field 60's block lies with its rows side by side as seen from the
+    -- showground (only that way round fits): every plot still faces
+    -- across both rows.
+    local frames = TCShowScene.getPlotFrames({ plots = candidate.plan.plots, cx = candidate.plan.showRect.cx,
+        cz = candidate.plan.showRect.cz })
+    for _, frame in ipairs(frames) do
+        assertNear(frame.dirX, frames[1].dirX, 0.001)
+        assertNear(frame.dirZ, frames[1].dirZ, 0.001)
+    end
+
+    -- Picked on its own, too.
+    local best = world.showSite:pickBest()
+    assertTrue(best ~= nil)
+    assertEquals(best.plan.showFieldId, 61)
+    assertEquals(best.plan.ploughFieldId, 60)
+
+    -- A block's rows through the plan's save; a plan from before has none.
+    world.showSite:consolePlan(61, 60)
+    local xmlFile = {}
+    world.showSite:saveToXmlFile(xmlFile)
+    local loaded = TheContractorShowSite.new()
+    loaded:loadFromXMLFile(xmlFile)
+    assertEquals(loaded.site.plan.plots[1].row, 1)
+    assertEquals(loaded.site.plan.plots[4].row, 2)
+end)
+
+test("197: a pair's showground is the rectangle wide enough for breeders' pens where the field has one, not the biggest", function()
+    local world = setupGame()
+    local R = TCShowSite.RULES
+    -- An L: a 220 x 70 m strip (the most area) with a 130 x 112 m block
+    -- at one end (wide enough for pens beside the stands).
+    local polygon = { { x = 0, z = 0 }, { x = 220, z = 0 }, { x = 220, z = 70 }, { x = 130, z = 70 },
+        { x = 130, z = 112 }, { x = 0, z = 112 } }
+    local rects = TCAuctionCrowd.findBestRects(polygon, TCShowSite.RECT_LAYOUT,
+        { false, function(long, short) return TCShowSite.scoreShowground(long, short) end })
+    local largest, showground = rects[1], rects[2]
+    assertTrue(2 * largest.halfU > 200, "the biggest is the strip")
+    assertTrue(2 * largest.halfV < R.roomyWidth)
+    assertTrue(2 * showground.halfV >= R.roomyWidth, "the showground's the wide block")
+    assertTrue(2 * showground.halfU >= R.showgroundLength)
+    -- The margin's about 4.5 m: the block's nearly all there.
+    assertTrue(2 * showground.halfV >= 112 - 2 * 6)
+
+    -- As a pair's showground field, with the plots next door.
+    world:addField(1, polygon)
+    world:addField(2, rectPolygon(0, 130, 120, 230))
+    world.roads = { { x = -10, z = 50 } }
+    local candidate = world.showSite:planOn(1, 2)
+    assertNear(candidate.plan.showRect.halfV, showground.halfV, 0.001)
+    assertTrue(candidate.roomy)
+
+    -- The score (pure): the showground first, then wide, then long, then
+    -- the biggest.
+    local score = TCShowSite.scoreShowground
+    assertTrue(score(120, 60) > score(400, 59), "one that holds it beats a bigger one that doesn't")
+    assertTrue(score(120, 100) > score(300, 80), "wide beats long")
+    assertTrue(score(140, 60) > score(139, 99), "long beats neither")
+    assertTrue(score(150, 100) > score(140, 100))
+end)
+
+test("197: a row ranks before a block, all else equal", function()
+    setup()
+    local base = { hasShowground = true, plotCount = 4, plotSlope = 1, showgroundSlope = 1, entranceDistance = 10,
+        areaHa = 3, mode = TCShowSite.MODE.PAIR }
+    local block, row = {}, {}
+    for key, value in pairs(base) do
+        block[key], row[key] = value, value
+    end
+    block.fieldIds, row.fieldIds = { 1, 2 }, { 3, 4 }
+    block.isBlock = true
+    local ranked = TCShowSite.rankCandidates({ block, row })
+    assertEquals(ranked[1].fieldIds[1], 3)
+end)
+
 test("steep plots are passed over for flat ones, and a field steep all over can't hold it", function()
     local world = setupGame()
     -- 600 m long: room for the showground and more plots than are wanted.
@@ -456,10 +807,17 @@ test("dressing a pair: both fields grass, the plots stubble of the ploughing fie
     assertEquals(restored[3], "BARLEY")
     assertEquals(world.showSite.site, nil)
 
-    -- Fields too far apart don't pair.
+    -- 198: fields far apart pair too, the plots' field needing a road of
+    -- its own.
     world:addField(4, rectPolygon(600, 300, 800, 410))
-    local candidate = world.showSite:planOn(2, 4)
-    assertEquals(candidate, nil)
+    local candidate = TCShowSite.rankCandidates({ world.showSite:planOn(2, 4) })[1]
+    assertNear(candidate.gap, 400, 0.001)
+    assertEquals(candidate.ploughRoad, false)
+    assertEquals(candidate.problems[1], TCShowSite.PROBLEM.NO_ROAD)
+    world.roads = { { x = -10, z = 350 }, { x = 810, z = 350 } }
+    candidate = TCShowSite.rankCandidates({ world.showSite:planOn(2, 4) })[1]
+    assertEquals(#candidate.problems, 0)
+    assertEquals(candidate.plan.ploughFieldId, 4)
 end)
 
 test("the pens' ground bared on the showground's field, only once the site's dressed", function()
@@ -825,4 +1183,139 @@ test("the match's onlookers with the field's edge right behind the plots: in fro
 
     -- The field hugging the plots all round: nobody.
     assertEquals(#TCShowSite.pickWatcherSpots(plan, rectPolygon(-70, 90, 140, 130), {}), 0)
+end)
+
+-- 198: a map of small fields ---------------------------------------------------------------
+
+test("198: the user's 205 and 156, far apart: a smaller showground on one, three plots in a row on the other", function()
+    local world = setupGame()
+    local R = TCShowSite.RULES
+    -- About 147 x 57 and 132 x 51 m clear (about 4.5 m in from their
+    -- edges), 600 m apart, a road by each.
+    world:addField(205, rectPolygon(0, 0, 156, 66))
+    -- With a 40 x 50 m tab off one side, so it's over a hectare.
+    world:addField(156, { { x = 0, z = 666 }, { x = 141, z = 666 }, { x = 141, z = 726 }, { x = 40, z = 726 },
+        { x = 40, z = 776 }, { x = 0, z = 776 } })
+    world.roads = { { x = -10, z = 30 }, { x = -10, z = 700 } }
+    local ranked = world.showSite:getCandidates()
+    local best = ranked[1]
+    assertEquals(#best.problems, 0)
+    assertEquals(best.mode, TCShowSite.MODE.PAIR)
+    assertEquals(best.plan.showFieldId, 205)
+    assertEquals(best.plan.ploughFieldId, 156)
+    assertEquals(best.plotCount, R.fewestPlots)
+    assertEquals(best.isBlock, false)
+    assertTrue(best.compact, "smaller than the full showground")
+    assertTrue(best.gap > R.nearPairGap)
+    -- Neither on its own.
+    for _, candidate in ipairs(ranked) do
+        if candidate.mode == TCShowSite.MODE.SINGLE then
+            assertTrue(#candidate.problems > 0)
+        end
+    end
+    assertTrue(world.showSite:pickBest() ~= nil)
+    local _, _, _, pairCounts = world.showSite:getCandidates()
+    assertEquals(pairCounts.apart, 2, "each way round: either could hold the smaller showground")
+
+    -- With a field that holds a full match on its own, the fields apart
+    -- aren't tried (they'd rank after it).
+    world:addField(1, rectPolygon(0, 2000, 380, 2110))
+    world.roads = { { x = -10, z = 30 }, { x = -10, z = 700 }, { x = 390, z = 2050 } }
+    ranked, _, _, pairCounts = world.showSite:getCandidates()
+    assertEquals(pairCounts.apart, 0)
+    assertEquals(ranked[1].fieldIds[1], 1)
+end)
+
+test("198: three plots in a row only where neither four in a row nor a block fits", function()
+    setup()
+    local R = TCShowSite.RULES
+    local short = 3 * R.plotSize + 2 * R.plotGap
+    local plots, _, isBlock = TCShowSite.choosePlots({ cx = 0, cz = 0, angle = 0, halfU = short / 2 + 0.01,
+        halfV = R.plotSize / 2 + 0.01 })
+    assertEquals(#plots, 3)
+    assertEquals(isBlock, false)
+    assertEquals(TCShowSite.countPlots({ cx = 0, cz = 0, angle = 0, halfU = short / 2 + 0.01,
+        halfV = R.plotSize / 2 + 0.01 }), 3)
+    -- A little shorter: two, too few.
+    plots = TCShowSite.choosePlots({ cx = 0, cz = 0, angle = 0, halfU = short / 2 - 1, halfV = R.plotSize / 2 + 0.01 })
+    assertEquals(#plots, 0)
+    -- Room for three in a row and a block of four: the block.
+    local blockAcross = 2 * R.plotSize + R.rowGap
+    plots, _, isBlock = TCShowSite.choosePlots({ cx = 0, cz = 0, angle = 0, halfU = short / 2 + 0.01,
+        halfV = blockAcross / 2 + 0.01 })
+    assertTrue(#plots >= R.minPlots)
+    assertTrue(isBlock)
+    -- Three plots are enough to hold the show.
+    local problems = TCShowSite.getProblems({ hasShowground = true, plotCount = 3, entranceDistance = 1 })
+    assertEquals(#problems, 0)
+    problems = TCShowSite.getProblems({ hasShowground = true, plotCount = 2, entranceDistance = 1 })
+    assertEquals(problems[1], TCShowSite.PROBLEM.TOO_FEW_PLOTS)
+end)
+
+test("198: the showground's least and full sizes", function()
+    setup()
+    local R = TCShowSite.RULES
+    local function rect(length, width)
+        return { cx = 0, cz = 0, angle = 0, halfU = length / 2, halfV = width / 2 }
+    end
+    assertTrue(TCShowSite.isShowground(rect(R.showgroundLength, R.showgroundWidth)))
+    assertTrue(not TCShowSite.isShowground(rect(R.showgroundLength - 1, R.showgroundWidth)))
+    assertTrue(not TCShowSite.isShowground(rect(R.showgroundLength, R.showgroundWidth - 1)))
+    assertTrue(TCShowSite.isFullShowground(rect(R.fullShowgroundLength, R.fullShowgroundWidth)))
+    assertTrue(not TCShowSite.isFullShowground(rect(R.fullShowgroundLength, R.fullShowgroundWidth - 1)))
+    -- The pair's showground rectangle: a full one before a bigger smaller one.
+    local score = TCShowSite.scoreShowground
+    assertTrue(score(R.fullShowgroundLength, R.fullShowgroundWidth) > score(400, R.fullShowgroundWidth - 1))
+    assertTrue(score(R.showgroundLength, R.showgroundWidth) > score(400, R.showgroundWidth - 1))
+end)
+
+test("198: any two fields pair, those side by side marked near, nearest first", function()
+    setup()
+    local fields = {
+        { id = 3, polygon = rectPolygon(0, 0, 100, 100) },
+        { id = 1, polygon = rectPolygon(110, 0, 200, 100) },    -- 10 m east of 3
+        { id = 4, polygon = rectPolygon(500, 500, 600, 600) },  -- far from both
+    }
+    local pairs_ = TCShowSite.findPairs(fields)
+    assertEquals(#pairs_, 3)
+    assertEquals(pairs_[1].a, 1)
+    assertEquals(pairs_[1].b, 3)
+    assertTrue(pairs_[1].near)
+    assertNear(pairs_[1].gap, 10, 0.001)
+    assertTrue(not pairs_[2].near)
+    assertTrue(not pairs_[3].near)
+    assertTrue(pairs_[2].gap <= pairs_[3].gap)
+    -- Between bounding boxes: 3's corner (100, 100) to 4's (500, 500).
+    assertNear(pairs_[3].gap, math.sqrt(2) * 400, 0.001)
+end)
+
+test("198: ranking: a full match first, then one field, then side by side, the nearer, a row, a full showground", function()
+    setup()
+    local R = TCShowSite.RULES
+    local S, P = TCShowSite.MODE.SINGLE, TCShowSite.MODE.PAIR
+    local function candidate(id, mode, overrides)
+        local c = { mode = mode, fieldIds = { id, id + 100 }, hasShowground = true, plotCount = R.minPlots,
+            plotSlope = 2, showgroundSlope = 2, entranceDistance = 10, areaHa = 3 }
+        for key, value in pairs(overrides or {}) do
+            c[key] = value
+        end
+        return c
+    end
+    local ranked = TCShowSite.rankCandidates({
+        candidate(1, S, { plotCount = R.fewestPlots }),
+        candidate(2, P, { gap = 2000 }),
+        candidate(3, P, { gap = 300, compact = true }),
+        candidate(4, P, { gap = 310 }),
+        candidate(5, P, { gap = 10, isBlock = true }),
+        candidate(6, P, { gap = 20 }),
+        candidate(7, S, { compact = true }),
+    })
+    local order = {}
+    for _, c in ipairs(ranked) do
+        table.insert(order, c.fieldIds[1])
+    end
+    -- 7: one field with four plots; 6 and 5 side by side (a row before a
+    -- block); 4 and 3 in the same band (a full showground first); 2 far;
+    -- 1, three plots, last of those that can.
+    assertEquals(table.concat(order, ","), "7,6,5,4,3,2,1")
 end)

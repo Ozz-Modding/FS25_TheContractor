@@ -762,7 +762,8 @@ function TheContractorAuctionSite:startOpen(fieldId, dressing, eventId, options)
     -- 169: the show's ploughing plots, so every machine marks them out.
     scene.plots = {}
     for _, plot in ipairs(options.plots or {}) do
-        table.insert(scene.plots, { cx = plot.cx, cz = plot.cz, angle = plot.angle, half = plot.half })
+        -- 197: row, which of a block's rows it's in.
+        table.insert(scene.plots, { cx = plot.cx, cz = plot.cz, angle = plot.angle, half = plot.half, row = plot.row })
     end
     -- 182: the show's pens, one an animal (nil: TCShowScene's default).
     scene.pens = options.pens
@@ -1469,6 +1470,9 @@ function TheContractorAuctionSite.saveScene(xmlFile, key, scene)
         for _, name in ipairs(PLOT_FLOATS) do
             setXMLFloat(xmlFile, plotKey .. "#" .. name, plot[name] or 0)
         end
+        if plot.row ~= nil then
+            setXMLInt(xmlFile, plotKey .. "#row", plot.row)
+        end
     end
     -- 189: the ploughing match secretary's table.
     local desk = scene.ploughDesk
@@ -1563,6 +1567,8 @@ function TheContractorAuctionSite.loadScene(xmlFile, key)
         for _, name in ipairs(PLOT_FLOATS) do
             plot[name] = getXMLFloat(xmlFile, plotKey .. "#" .. name) or 0
         end
+        -- 197: nil from before, as a row.
+        plot.row = getXMLInt(xmlFile, plotKey .. "#row")
         table.insert(scene.plots, plot)
         i = i + 1
     end

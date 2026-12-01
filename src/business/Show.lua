@@ -337,6 +337,12 @@ function TheContractorShow:pickSite(random)
     return TheContractorShow.siteFromCandidate(candidate)
 end
 
+-- The console's: why no site would do (164's report).
+function TheContractorShow:getNoSiteReport()
+    local showSite = g_currentMission.TheContractor.ShowSite
+    return showSite ~= nil and showSite:getNoSiteReport() or nil
+end
+
 function TheContractorShow.siteFromCandidate(candidate)
     local plan = candidate.plan
     if plan == nil then
@@ -359,7 +365,7 @@ function TheContractorShow:getFieldSite(fieldId)
     end
     if candidate.plan == nil then
         return nil, string.format("Field %d is too small for the show (a showground %d x %d m and at least %d plots).",
-            fieldId, TCShowSite.RULES.showgroundLength, TCShowSite.RULES.showgroundWidth, TCShowSite.RULES.minPlots)
+            fieldId, TCShowSite.RULES.showgroundLength, TCShowSite.RULES.showgroundWidth, TCShowSite.RULES.fewestPlots)
     end
     local site = TheContractorShow.siteFromCandidate(candidate)
     if site == nil then

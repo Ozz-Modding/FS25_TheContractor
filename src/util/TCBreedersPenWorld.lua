@@ -5,7 +5,9 @@
 -- vanilla's NPC chat):
 --
 --   188: without RL (or with nothing for sale at this show), the breeder
---     greets you and says there's nothing to sell.
+--     greets you and says there's nothing to sell. 199: an exhibitor (a
+--     breeder with nothing entered) greets you as one: here to sell and be
+--     seen, not in the ring.
 --   The stock: the animals in the breeder's trailer as RL has them on this
 --     machine (BreedersPen:getCatalogue), each by its breed's own title,
 --     its age in months and its price; a sick one isn't offered. 188: one
@@ -251,15 +253,32 @@ showList = function(text)
     end)
 end
 
+-- 199: whether a breeder (index) is an exhibitor: none of their animals
+-- entered in a class (ShowLivestock's breeders' entries, every machine).
+function TCBreedersPenWorld.isExhibitor(index)
+    local livestock = getTC().ShowLivestock
+    if livestock == nil or livestock.getBreederEntries == nil then
+        return false
+    end
+    for _, entry in ipairs(livestock:getBreederEntries()) do
+        if entry.breeder == index then
+            return false
+        end
+    end
+    return true
+end
+
 -- TCShowStandsWorld.talkTo, the conversation started: the breeder's
--- (index) stock, or (188) with nothing for sale, a greeting.
+-- (index) stock, or (188) with nothing for sale, a greeting; (199) an
+-- exhibitor's greeting their own.
 function TCBreedersPenWorld.visit(index)
     TCBreedersPenWorld.breeder = index
+    local exhibitor = TCBreedersPenWorld.isExhibitor(index)
     if not getTC().BreedersPen:hasSales() then
-        sayAndFinish(line("greetNoSale"))
+        sayAndFinish(line(exhibitor and "greetExhibitNoSale" or "greetNoSale"))
         return
     end
-    showList(line("greet"))
+    showList(line(exhibitor and "greetExhibit" or "greet"))
 end
 
 -- deleteMap.

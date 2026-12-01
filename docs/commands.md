@@ -716,12 +716,14 @@ Show 1 on field 12, held by Tom Hargreaves: signsUp.
 
 ### `tcShow start [fieldId|auto] [days]`
 
-Announces one now, ignoring the season and the monthly roll. Its site is the best one `tcShow fields` lists (one farmer's field split into a showground and ploughing ground, or two fields side by side), its day 2 to 3 months ahead. The signs go up a month before the day, or at once if it's nearer. Every company farm gets the message, and every player the map marker. If the day's in this month, every company farm gets its Attend Show job at once; otherwise on the first day of the show's month.
-- `<fieldId>`: on that one field instead, split into the showground at its road end and the ploughing ground past it. No farm may own it, a farmer must hold it, it can't have a live job, and it must be big enough for the showground (120 x 60 m at least; longer, up to 160 m, when the ploughing ground keeps its plots, so the breeders' pens have room) and at least 4 plots; it doesn't need a road near or flat ground.
+Announces one now, ignoring the season and the monthly roll. Its site is the best one `tcShow fields` lists (one farmer's field split into a showground and ploughing ground, or two fields: side by side first, else any two, the nearest first), its day 2 to 3 months ahead. The signs go up a month before the day, or at once if it's nearer. Every company farm gets the message, and every player the map marker. If the day's in this month, every company farm gets its Attend Show job at once; otherwise on the first day of the show's month.
+- `<fieldId>`: on that one field instead, split into the showground at its road end and the ploughing ground past it. No farm may own it, a farmer must hold it, it can't have a live job, and it must be big enough for the showground (112 x 50 m at least, 120 x 60 m for its full size; longer, up to 160 m, when the ploughing ground keeps its plots, so the breeders' pens have room) and at least 3 plots: 4 or more in a row or, where no row fits, a block of two rows 18 m apart, or at a pinch 3 in a row; it doesn't need a road near or flat ground.
 - `auto`: the site picked as above, so `[days]` can be given without a field.
 - `[days]`: the day that many days from today (at least 1).
 
 There's only ever one public day out at a time: `start` refuses while there's a show or an auction. The show is saved, and a player joining gets it.
+
+When no site can be picked, it says why (and writes the same to the log): what a site needs (the clear rectangle one field needs either way round, or with the plots in a block, what two fields need, the short three-plot row, the slope and road limits), how many of the map's fields were never tried and why, with their numbers (a farm owns it, no farmer holds it, a live job, a vine or orchard, under 1 ha), how many fields and pairs were measured (pairs side by side, and pairings further apart) and how many hit each problem, and the nearest misses, each with its clear rectangle as `tcShow fields` lists it.
 
 ```
 tcShow start
@@ -739,7 +741,7 @@ tcShow cancel
 
 ### `tcShow fields`
 
-The fields, and pairs of fields side by side, that could hold the show, best first: what `tcShow start` picks from. The same list as `tcDebug showSite` with no arguments: for each, its area, how many ploughing plots fit and the steepest, the showground's steepest slope, how far its road is, and either "can hold the show" or what's wrong. One field comes before a pair. Server only.
+The fields, and pairs of fields, that could hold the show, best first: what `tcShow start` picks from. The same list as `tcDebug showSite` with no arguments: for each, its area, the largest clear rectangle found in it (about 4.5 m in from its edge; for a pair, the showground field's then the plots' field's, the showground's picked to be wide or long enough for breeders' pens where the field allows rather than just the biggest), how many ploughing plots fit ("in a block" when they're two rows, as they are only where no row fits) and their steepest 8 m (with the plots' highest average slope and rise), the showground's steepest 8 m (with its average slope and rise, and "smaller" when it's under its full 120 x 60 m), how far its road is (for a pair apart, the plots' field's too), and either "can hold the show" or what's wrong. A pair's line gives how far apart its fields are. A match of 4 plots or more comes first, then one field before a pair, then fields side by side (within 30 m) before fields apart, the nearer first; then plots in a row before a block, a full-size showground before a smaller one. Fields further apart are only tried when nothing nearer holds a match of 4 plots, and only where one field could hold the showground and the other the plots; their plots' field needs a road within 60 m too. Server only.
 
 ```
 tcShow fields
@@ -806,7 +808,7 @@ Farm 1: has come (the host's goodwill given); trade association: joined here; ca
 
 ### `tcShow breeder [breeder]`
 
-The show's breeders (173, 188), once they're planned when its entries close: whether they're at their pens now (08:00 to 18:00 on the day), whether anything's for sale (RealisticLivestock's API, and the spare farm id their trailers belong to), then each breeder by number: their name (a visiting breeder from out of the area, who comes once the map's farmers are all there, marked `(visiting)`), animal type, breed (193: one each), pen size in hurdles and trailers, and each of their animals by number: its subtype, age in months, whether it's `here`, `sold` or `missing` (RealisticLivestock couldn't make it), the class it's entered in and the time it's held till (not for sale before then). With RealisticLivestock, a breeder's animals for sale also show their RealisticLivestock key, weight, health, genetics, what RealisticLivestock values it at and the breeder's price; a sick one is marked as not for sale. With none planned yet, says so. Any player can run it.
+The show's breeders (173, 188), once they're planned when its entries close: whether they're at their pens now (08:00 to 18:00 on the day), whether anything's for sale (RealisticLivestock's API, and the spare farm id their trailers belong to), then each breeder by number: their name (a visiting breeder from out of the area, who comes once the map's farmers are all there, marked `(visiting)`), animal type, breed (193: one each), pen size in hurdles and trailers (199: `not showing (selling only)` for a breeder who's come to sell, with nothing entered in the ring), and each of their animals by number: its subtype, age in months, whether it's `here`, `sold` or `missing` (RealisticLivestock couldn't make it), the class it's entered in and the time it's held till (not for sale before then). With RealisticLivestock, a breeder's animals for sale also show their RealisticLivestock key, weight, health, genetics, what RealisticLivestock values it at and the breeder's price; a sick one is marked as not for sale. With none planned yet, says so. Any player can run it.
 - `[breeder]`: just that breeder, by number (all by default).
 
 ```
@@ -821,6 +823,8 @@ Show 1's breeders (at their pens now), their stock RL's on farm id 8:
     animal 2: COW_HOLSTEIN, 14 months, sold, entered in COW:female:young
   2: Gareth Price (visiting), COW (breed ANGUS), a 3 x 2 hurdle pen, 1 trailer(s):
     animal 1: COW_ANGUS, 13 months, here, entered in COW:female:young (held till 10:00)
+  3: Rhys Morgan (visiting), HORSE (breed BAY), a 3 x 2 hurdle pen, 1 trailer(s), not showing (selling only):
+    animal 1: HORSE_BAY, 60 months, here
 ```
 
 ### `tcShow dealers`

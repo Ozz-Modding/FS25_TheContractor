@@ -508,8 +508,14 @@ test("193: the breeders' plan: two or more a group, one breed each (different wh
         assertEquals(select(2, TCShowClasses.parseKey(classKey)), "female")
     end
     assertEquals(#TCBreedersPen.planBreeders(groups, {}, 6, first), 0, "no farmers, no breeders")
-    assertEquals(#TCBreedersPen.planBreeders(groups, manyFarmers(1), 6, first), 0, "one farmer: no contest")
-    assertEquals(#TCBreedersPen.planBreeders(groups, manyFarmers(9), 1, first), 0, "one pen: no breeders")
+    -- 199: one farmer, or one pen: no contest, so no competitor, but an
+    -- exhibitor with no entries.
+    for _, lone in ipairs({ TCBreedersPen.planBreeders(groups, manyFarmers(1), 6, first),
+            TCBreedersPen.planBreeders(groups, manyFarmers(9), 1, first) }) do
+        assertEquals(#lone, 1)
+        assertTrue(lone[1].exhibitOnly)
+        assertEquals(#lone[1].entries, 0)
+    end
 end)
 
 test("visiting breeders fill the pens past the farmers, the farmers first; none without makeVisitor", function()
@@ -544,10 +550,11 @@ end)
 test("193: the plan fits the ring's slots and the pens: fewer groups, then fewer classes; a group at most MAX_PER_GROUP", function()
     setup()
     local groups = makeGroups({ CATTLE, SHEEP, PIGS, HORSES })
+    -- The competitors' groups (199: past them, exhibitors fill the pens).
     local function groupsOf(breeders)
         local seen, list = {}, {}
         for _, breeder in ipairs(breeders) do
-            if not seen[breeder.group] then
+            if not breeder.exhibitOnly and not seen[breeder.group] then
                 seen[breeder.group] = true
                 table.insert(list, breeder.group)
             end
@@ -565,6 +572,20 @@ test("193: the plan fits the ring's slots and the pens: fewer groups, then fewer
     local five = TCBreedersPen.planBreeders(groups, manyFarmers(20), 16, first, nil, 5)
     assertEquals(groupsOf(five), "COW")
     assertEquals(classCount(five), 4)
+    -- 199: cattle's six competitors, then exhibitors of the other groups in
+    -- the pens left, none of them entered.
+    assertEquals(#five, 16)
+    local exhibitors = 0
+    for i, breeder in ipairs(five) do
+        if breeder.exhibitOnly then
+            exhibitors = exhibitors + 1
+            assertTrue(breeder.group ~= "COW", "cattle full with their competitors")
+            assertEquals(#breeder.entries, 0)
+        else
+            assertEquals(exhibitors, 0, "competitors first")
+        end
+    end
+    assertEquals(exhibitors, 16 - TCBreedersPen.MAX_PER_GROUP)
     -- Ten: cattle's five, then sheep's six classes cut to four and their
     -- champion.
     local ten = TCBreedersPen.planBreeders(groups, manyFarmers(20), 16, first, nil, 10)
@@ -573,7 +594,10 @@ test("193: the plan fits the ring's slots and the pens: fewer groups, then fewer
     -- Two slots: one class, no champion.
     assertEquals(classCount(TCBreedersPen.planBreeders(groups, manyFarmers(20), 16, first, nil, 2)), 2,
         "two slots: two classes and no champion to judge")
-    assertEquals(#TCBreedersPen.planBreeders(groups, manyFarmers(20), 16, first, nil, 0), 0, "no slots, no breeders")
+    -- No slots: no competitors, every pen an exhibitor's.
+    local noSlots = TCBreedersPen.planBreeders(groups, manyFarmers(20), 16, first, nil, 0)
+    assertEquals(#noSlots, 16)
+    assertEquals(groupsOf(noSlots), "")
     -- Pens: three take one group; sixteen with only cattle stop at six.
     local three = TCBreedersPen.planBreeders(groups, manyFarmers(20), 3, first)
     assertEquals(#three, 3)
@@ -718,10 +742,11 @@ test("188: planned once for the show, never the host, as many as the showground 
         assertEquals(pen.trailer, nil, "no trailer to park")
     end
 
-    -- A small showground (120 x 60 m) has room for none; a longer one
-    -- (130 m) for some, past the trailer lines, every one planned placed
-    -- (193: pens sized for their stock).
-    local small = setup(60, 30)
+    -- A small showground (120 x 48 m: 199's narrower lanes leave no room
+    -- for a strip either side) has room for none; a longer one (130 m) for
+    -- some, past the trailer lines, every one planned placed (193: pens
+    -- sized for their stock).
+    local small = setup(60, 24)
     RealisticLivestockAPI = nil
     assertEquals(#plan(small), 0)
     local longer = setup(65, 30)
@@ -744,6 +769,40 @@ test("188: planned once for the show, never the host, as many as the showground 
     for group, count in pairs(perGroup) do
         assertTrue(count >= 2, group .. ": two breeders at least")
     end
+end)
+
+test("197: short of room beside the row of small pens, the breeders are planned without it where that fits more", function()
+    local pens = 9
+    -- 124 x 68 m: no room for breeders beside the pens and the stands,
+    -- even with the lanes narrowed (199), but a strip where the pens would
+    -- be.
+    local world = setup(62, 34)
+    RealisticLivestockAPI = nil
+    local breeders, smallPens = world.pen:plan(world.event, pens)
+    assertEquals(smallPens, 0, "the row dropped")
+    assertTrue(#breeders >= 2)
+    world.scene.breeders = world.competitions.breedersPen.getBreeders(world.event)
+    world.scene.pens = 0
+    assertEquals(TCShowScene.countBreederPens(world.scene), #breeders, "every one placed without the row")
+    world.scene.pens = pens
+    assertTrue(TCShowScene.countBreederPens(world.scene) < #breeders, "fewer beside it")
+    local again, againPens = world.pen:plan(world.event, pens)
+    assertEquals(again, breeders, "planned once")
+    assertEquals(againPens, 0, "and the row stays dropped")
+
+    -- Room for them all beside the row: it stays.
+    local big = setup(120, 80)
+    RealisticLivestockAPI = nil
+    local all, bigPens = big.pen:plan(big.event, pens)
+    assertEquals(bigPens, pens)
+    assertEquals(#all, 2 * TCBreedersPen.MAX_PER_GROUP)
+
+    -- No room for any breeder either way (120 x 48 m): the row stays.
+    local small = setup(60, 24)
+    RealisticLivestockAPI = nil
+    local none, smallRow = small.pen:plan(small.event, pens)
+    assertEquals(#none, 0)
+    assertEquals(smallRow, pens)
 end)
 
 -- Setting out ----------------------------------------------------------------------------------------------
@@ -1158,4 +1217,34 @@ test("the overall genetics is RL's own Overall row, and nothing without RL's for
     TCRealisticLivestock.detect()
     assertEquals(TCRealisticLivestock.getOverall(genetics), nil, "formatter gone")
     TCRealisticLivestock.getEnv = getEnv
+end)
+
+test("199: an exhibitor enters nothing, is never trimmed, and greets you as one", function()
+    local world = setup()
+    -- Trimming keeps an exhibitor, even alone in their group, and they
+    -- don't make a lone competitor's group contested.
+    local trimmed = TCBreedersPen.trimToContested({
+        { group = "PIG", entries = { 1 }, animals = { { id = 1, classKey = "PIG:female:adult" } } },
+        { group = "PIG", exhibitOnly = true, entries = {}, animals = { { id = 1, classKey = "PIG:female:adult" } } },
+        { group = "HORSE", exhibitOnly = true, entries = {}, animals = { { id = 1, classKey = "HORSE:female:adult" } } },
+    })
+    assertEquals(#trimmed, 2, "the lone pig competitor stays away; both exhibitors stay")
+    assertTrue(trimmed[1].exhibitOnly and trimmed[2].exhibitOnly)
+
+    -- At the pen: a breeder with an entry is a competitor, one without an
+    -- exhibitor.
+    world:load("src/util/TCBreedersPenWorld.lua")
+    g_currentMission.TheContractor.ShowLivestock = {
+        getBreederEntries = function()
+            return { { breeder = 1, animal = 2, classKey = "COW:female:adult" } }
+        end,
+    }
+    assertEquals(TCBreedersPenWorld.isExhibitor(1), false)
+    assertEquals(TCBreedersPenWorld.isExhibitor(2), true)
+    -- Both greetings' keys are there.
+    for _, name in ipairs({ "greetExhibit", "greetExhibitNoSale" }) do
+        for variant = 1, TCBreedersPen.LINES[name] do
+            assertTrue(g_i18n:hasText(TCBreedersPen.getLineKey(name, variant)), name .. " " .. variant)
+        end
+    end
 end)

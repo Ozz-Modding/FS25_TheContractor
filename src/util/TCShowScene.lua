@@ -182,6 +182,11 @@ TCShowScene.TRAILER_LINES = { gap = 8, bayWidth = 5, bayLength = 16, maxBays = 8
 -- bay only with at least this many.
 TCShowScene.DISPLAY_TRAILER = { minBays = 2 }
 TCShowScene.LANE_CLEARANCE = 1       -- a lane's edge from the hurdles and stands
+-- 199: the lane down a side of the ring narrowed, RING_LANE_STEP at a time
+-- to MIN_RING_LANE, where that lets a strip of breeders' pens fit past
+-- the stands (or the small pens) on that side (getAreas).
+TCShowScene.MIN_RING_LANE = 4
+TCShowScene.RING_LANE_STEP = 2
 TCShowScene.RINGSIDE = { spacing = 2.5, standoff = 1.0, share = 0.6 }
 
 -- The sizes the show's props take on the ground (as TCAuctionScene.SIZES).
@@ -437,7 +442,8 @@ end
 -- front), alongD (its front runs along d), trailer = { d, v } or nil,
 -- holder = { d, v }, size (getBreederUnitSize) }) and the strips used ({
 -- side, front, back, from, to, laneD or laneV, ownLane }).
-local function placeBreeders(scene, frame, areas, leftOuter, rightOuter, laneRoom, lines, farCount, farFrom)
+local function placeBreeders(scene, frame, areas, leftOuter, rightOuter, leftRoom, rightRoom, lines, farCount,
+        farFrom)
     local breeders = scene.breeders
     if breeders == nil or #breeders == 0 then
         return {}, {}
@@ -484,12 +490,12 @@ local function placeBreeders(scene, frame, areas, leftOuter, rightOuter, laneRoo
     if leftOuter ~= nil then
         addSide(-1, leftOuter - B.lane, true)
     else
-        addSide(-1, ring.vFrom - laneRoom, false)
+        addSide(-1, ring.vFrom - leftRoom, false)
     end
     if rightOuter ~= nil then
         addSide(1, rightOuter + B.lane, true)
     else
-        addSide(1, ring.vTo + laneRoom, false)
+        addSide(1, ring.vTo + rightRoom, false)
     end
     local front = farFrom
     for k = 1, farCount do
@@ -630,15 +636,46 @@ function TCShowScene.getAreas(scene)
     -- (182: on a wide showground, against its edges, they were a long walk
     -- from it), the spare width outside them. A narrow one holds them in
     -- from its edges, the lane taking what's left.
-    local laneRoom = 2 * aisleHalf + 2 * clearance
-
-    -- The pens: along the -v side.
     local P = TCShowScene.PENS
+    local S = TCShowScene.STANDS
+    local B = TCShowScene.BREEDERS
     local wanted = scene.pens or P.default
     local perRow = math.min(P.perRow, math.floor(R.length / P.size))
     local penCount = math.min(perRow, wanted)
+
+    -- 199: each side's lane as wide as the aisle, or narrowed (to
+    -- MIN_RING_LANE) where that lets a strip of breeders' pens fit past
+    -- what's beside the ring there: the widest that does (the full lane
+    -- where none does, or with no breeders).
+    local stripDepth = TCShowScene.getBreederStripDepth(scene)
+    local fullLane = 2 * aisleHalf
+    local function pickLane(fits)
+        if stripDepth == nil then
+            return fullLane
+        end
+        local width = fullLane
+        while width >= TCShowScene.MIN_RING_LANE - 0.001 do
+            if fits(width + 2 * clearance) then
+                return width
+            end
+            width = width - TCShowScene.RING_LANE_STEP
+        end
+        return fullLane
+    end
+    local leftRoom = pickLane(function(room)
+        local front = ring.vFrom - room
+        if penCount >= 1 then
+            front = front - P.size - B.lane
+        end
+        return front - stripDepth >= -halfV + edge - 0.001
+    end) + 2 * clearance
+    local rightRoom = pickLane(function(room)
+        return ring.vTo + room + S.depth + B.lane + stripDepth <= halfV - edge + 0.001
+    end) + 2 * clearance
+
+    -- The pens: along the -v side.
     local minRoom = 2 * clearance + 2
-    local penOuter = math.max(-halfV + edge, ring.vFrom - laneRoom - P.size)
+    local penOuter = math.max(-halfV + edge, ring.vFrom - leftRoom - P.size)
     local penInner = penOuter + P.size
     local leftInner = -halfV + edge
     local leftOuter = nil
@@ -649,8 +686,7 @@ function TCShowScene.getAreas(scene)
     end
 
     -- The stands: along the +v side.
-    local S = TCShowScene.STANDS
-    local standInner = math.min(halfV - edge - S.depth, ring.vTo + laneRoom)
+    local standInner = math.min(halfV - edge - S.depth, ring.vTo + rightRoom)
     local rightInner = halfV - edge
     local rightOuter = nil
     if standInner - ring.vTo >= 2 * clearance + 2 then
@@ -669,14 +705,12 @@ function TCShowScene.getAreas(scene)
     -- side with nothing beside the ring has its first strip against the
     -- ring's lane, so the lane stops there.
     local L = TCShowScene.TRAILER_LINES
-    local B = TCShowScene.BREEDERS
     areas.crossD = ring.dTo + L.gap * 0.5
     areas.crossHalf = math.min(aisleHalf, L.gap * 0.5 - clearance)
     -- The far end's first strip clear of the lanes' ends at the cross aisle
     -- (the lines may come closer: their gravel's walked on).
     local farFrom = math.max(ring.dTo + L.gap, areas.crossD + aisleHalf + clearance)
     local bays = math.min(L.maxBays, math.floor((2 * (halfV - edge)) / L.bayWidth))
-    local stripDepth = TCShowScene.getBreederStripDepth(scene)
     local best = nil
     for farCount = 0, stripDepth ~= nil and B.maxStrips or 0 do
         local linesFrom = farCount > 0 and farFrom + farCount * (stripDepth + B.lane) or ring.dTo + L.gap
@@ -688,8 +722,8 @@ function TCShowScene.getAreas(scene)
         if farCount > 0 and lines == nil then
             break
         end
-        local units, strips = placeBreeders(scene, frame, areas, leftOuter, rightOuter, laneRoom, lines, farCount,
-            farFrom)
+        local units, strips = placeBreeders(scene, frame, areas, leftOuter, rightOuter, leftRoom, rightRoom, lines,
+            farCount, farFrom)
         local placed = 0
         for _ in pairs(units) do
             placed = placed + 1
@@ -1003,15 +1037,22 @@ end
 -- Each of the scene's plots as a frame (pure), numbered in the scene's
 -- order: { number, x, z (its near edge's middle), dirX, dirZ (facing in),
 -- size, cx, cz (its middle) }. Every plot faces the same way: across their
--- row, away from the showground's middle (the scene's). Empty for a scene
--- with none.
+-- row, away from the showground's middle (the scene's). 197: in a block of
+-- two rows, the row's direction is the first plot's to the last in its
+-- row (plot.row; a plot without one, from before, is in the first's), so
+-- every plot faces across both rows. Empty for a scene with none.
 function TCShowScene.getPlotFrames(scene)
     local plots = scene ~= nil and scene.plots or nil
     local frames = {}
     if plots == nil or #plots == 0 then
         return frames
     end
-    local first, last = plots[1], plots[#plots]
+    local first, last = plots[1], plots[1]
+    for _, plot in ipairs(plots) do
+        if plot.row == first.row then
+            last = plot
+        end
+    end
     local ax, az = last.cx - first.cx, last.cz - first.cz
     local length = math.sqrt(ax * ax + az * az)
     if length < 0.001 then

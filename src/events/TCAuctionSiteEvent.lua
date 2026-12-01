@@ -120,6 +120,8 @@ function TCAuctionSiteEvent.writeScene(streamId, scene)
         for _, key in ipairs(TCAuctionSiteEvent.PLOT_KEYS) do
             streamWriteFloat32(streamId, plot[key] or 0)
         end
+        -- 197: which of a block's rows (0: none).
+        streamWriteUInt8(streamId, plot.row or 0)
     end
     -- 182: the show's pens (188: 255 for the scene's default, so 0 is
     -- none).
@@ -204,6 +206,8 @@ function TCAuctionSiteEvent.readScene(streamId)
         for _, key in ipairs(TCAuctionSiteEvent.PLOT_KEYS) do
             plot[key] = streamReadFloat32(streamId)
         end
+        local row = streamReadUInt8(streamId)
+        plot.row = row > 0 and row or nil
         table.insert(scene.plots, plot)
     end
     local pens = streamReadUInt8(streamId)

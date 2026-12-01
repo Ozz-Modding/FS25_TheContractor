@@ -54,12 +54,17 @@ function TheContractorShowSite.new()
     self.site = nil
     -- This machine: the plan's lines drawn (the console's).
     self.debugVisible = false
+    -- This machine: the clear rectangles the console's last plan found in
+    -- its fields, drawn even when no site fits (the console's).
+    self.debugRects = nil
     return self
 end
 
 -- Measuring (server) ----------------------------------------------------------------------
 
--- A rectangle's steepest slope (percent), from terrain heights.
+-- A rectangle's steepest slope (percent, the steepest SLOPE_STEP), from
+-- terrain heights; then its average slope (percent) and its rise (m, the
+-- highest point less the lowest).
 function TheContractorShowSite.measureRectSlope(rect)
     local step = TheContractorShowSite.SLOPE_STEP
     local heights = {}
@@ -67,8 +72,8 @@ function TheContractorShowSite.measureRectSlope(rect)
         heights[point.row] = heights[point.row] or {}
         heights[point.row][point.col] = getTerrainHeightAtWorldPos(g_terrainNode, point.x, 0, point.z)
     end
-    local steepest = TCAuctionLayout.measureSlope(heights, step)
-    return steepest or 0
+    local steepest, average, rise = TCAuctionLayout.measureSlope(heights, step)
+    return steepest or 0, average or 0, rise or 0
 end
 
 local function getHolder(field)
@@ -95,38 +100,117 @@ function TheContractorShowSite.getFieldRefusal(field, forEventId)
     return nil
 end
 
--- A field's shape: { field, id, polygon, rect, areaHa, entrance }.
+-- 197: each field's rectangles, kept: [fieldId] = { key (its outline's,
+-- so a changed one's searched again), rects }. A field's outline doesn't
+-- change in a session, and the search takes a while on a big one.
+TheContractorShowSite.rectCache = {}
+
+local function copyRect(rect)
+    if not rect then
+        return nil
+    end
+    local copy = {}
+    for key, value in pairs(rect) do
+        copy[key] = value
+    end
+    return copy
+end
+
+-- A field's rectangles (findBestRects': the largest, and the best
+-- showground), from the cache where its outline's the same.
+local function getFieldRects(fieldId, polygon)
+    local parts = {}
+    for _, point in ipairs(polygon) do
+        table.insert(parts, string.format("%.1f,%.1f", point.x, point.z))
+    end
+    local key = table.concat(parts, ";")
+    local cached = TheContractorShowSite.rectCache[fieldId]
+    if cached == nil or cached.key ~= key then
+        cached = { key = key, rects = TCAuctionCrowd.findBestRects(polygon, TCShowSite.RECT_LAYOUT,
+            { false, TCShowSite.scoreShowground }) }
+        TheContractorShowSite.rectCache[fieldId] = cached
+    end
+    return copyRect(cached.rects[1]), copyRect(cached.rects[2])
+end
+
+-- A field's shape: { field, id, polygon, rect, showRect, areaHa,
+-- entrance }. rect: its largest rectangle (one field's site, split; a
+-- pair's plots); showRect (197): the rectangle best for a pair's
+-- showground (TCShowSite.scoreShowground), from the same search.
 local function measureField(field, roads)
     local polygon = TCAuctionCrowd.getFieldPolygon(field)
+    local rect, showRect = getFieldRects(field:getId(), polygon)
     return {
         field = field,
         id = field:getId(),
         polygon = polygon,
-        rect = TCAuctionCrowd.findLargestRect(polygon, TCShowSite.RECT_LAYOUT),
+        rect = rect,
+        showRect = showRect,
         areaHa = field:getAreaHa() or 0,
         entrance = TCAuctionLayout.findEntrance(polygon, roads, TCShowSite.RULES.entranceReach),
     }
 end
 
--- The plots in a ploughing ground, picked for flat ground.
-local function planPlots(region)
-    local rows = TCShowSite.layPlots(region)
-    local slopes = {}
-    local plots, worst = TCShowSite.pickPlots(rows, nil, function(plot)
-        local key = plot.row .. ":" .. plot.slot
-        if slopes[key] == nil then
-            slopes[key] = TheContractorShowSite.measureRectSlope(TCShowSite.plotRect(plot))
+-- The plots in a ploughing ground, picked for flat ground (by their
+-- steepest): a row, or (197) a block where no row fits, its row nearer the
+-- showground (showRect) first. Returns the plots, the steepest of them,
+-- (the report's) the highest of their average slopes and of their rises,
+-- and whether they're a block. cache (198, optional): the slopes measured
+-- so far, shared by every candidate of one search (a field's plots are
+-- planned with each showground it's paired with).
+local function planPlots(region, showRect, cache)
+    local measured = cache or {}
+    local function measure(plot)
+        -- By where it is: a row's and a block's layouts number theirs alike.
+        local key = string.format("plot:%.2f:%.2f", plot.cx, plot.cz)
+        if measured[key] == nil then
+            local steepest, average, rise = TheContractorShowSite.measureRectSlope(TCShowSite.plotRect(plot))
+            measured[key] = { steepest = steepest, average = average, rise = rise }
         end
-        return slopes[key]
-    end)
-    return plots, worst
+        return measured[key]
+    end
+    local toward = showRect ~= nil and { x = showRect.cx, z = showRect.cz } or nil
+    local plots, worst, isBlock = TCShowSite.choosePlots(region, nil, function(plot)
+        return measure(plot).steepest
+    end, toward)
+    local average, rise = nil, nil
+    for _, plot in ipairs(plots) do
+        local m = measure(plot)
+        average, rise = math.max(average or 0, m.average), math.max(rise or 0, m.rise)
+    end
+    return plots, worst, average, rise, isBlock
 end
 
--- A candidate on one field (its shape, measureField's).
-function TheContractorShowSite.planSingle(shape)
+-- 198: a showground's slopes (measureRectSlope's), from the cache where
+-- it's been measured in this search.
+local function measureShowground(rect, cache)
+    if cache == nil then
+        return TheContractorShowSite.measureRectSlope(rect)
+    end
+    local key = string.format("show:%.2f:%.2f:%.4f:%.2f:%.2f", rect.cx, rect.cz, rect.angle, rect.halfU, rect.halfV)
+    if cache[key] == nil then
+        local steepest, average, rise = TheContractorShowSite.measureRectSlope(rect)
+        cache[key] = { steepest, average, rise }
+    end
+    return cache[key][1], cache[key][2], cache[key][3]
+end
+
+-- A field's largest clear rectangle as { length, width } (m), or false with
+-- none: the no-site report's.
+local function getRectSize(rect)
+    if rect == nil then
+        return false
+    end
+    return { length = 2 * math.max(rect.halfU, rect.halfV), width = 2 * math.min(rect.halfU, rect.halfV) }
+end
+
+-- A candidate on one field (its shape, measureField's). cache: planPlots'.
+function TheContractorShowSite.planSingle(shape, cache)
     local candidate = {
         mode = TCShowSite.MODE.SINGLE,
         fieldIds = { shape.id },
+        rects = { shape.rect or false },
+        rectSizes = { getRectSize(shape.rect) },
         areaHa = shape.areaHa,
         hasShowground = false,
         plotCount = 0,
@@ -136,13 +220,18 @@ function TheContractorShowSite.planSingle(shape)
     if split == nil then
         return candidate
     end
-    local plots, worst = planPlots(split.ploughRect)
+    local plots, worst, plotAverage, plotRise, isBlock = planPlots(split.ploughRect, split.showRect, cache)
+    candidate.isBlock = isBlock
     candidate.hasShowground = true
     candidate.plotCount = #plots
     candidate.plotSlope = #plots > 0 and worst or nil
-    candidate.showgroundSlope = TheContractorShowSite.measureRectSlope(split.showRect)
+    candidate.plotAverage, candidate.plotRise = plotAverage, plotRise
+    candidate.showgroundSlope, candidate.showgroundAverage, candidate.showgroundRise =
+        measureShowground(split.showRect, cache)
     -- 188: room for breeders' pens.
     candidate.roomy = TCShowSite.isRoomy(split.showRect)
+    -- 198: smaller than the showground's full size.
+    candidate.compact = not TCShowSite.isFullShowground(split.showRect)
     candidate.plan = {
         mode = TCShowSite.MODE.SINGLE,
         showFieldId = shape.id,
@@ -157,28 +246,44 @@ function TheContractorShowSite.planSingle(shape)
 end
 
 -- A candidate on two fields: the showground on one, the plots on the other.
-function TheContractorShowSite.planPair(showShape, ploughShape)
+-- 197: the showground's the rectangle picked for it (showRect), wider or
+-- longer for breeders' pens where the field allows, not just the biggest.
+-- 198: gap, the fields' (TCShowSite.findPairs'); further apart than
+-- nearPairGap, the plots' field needs a road of its own. cache:
+-- planPlots'.
+function TheContractorShowSite.planPair(showShape, ploughShape, gap, cache)
+    local showRect = showShape.showRect or showShape.rect
     local candidate = {
+        gap = gap,
         mode = TCShowSite.MODE.PAIR,
         fieldIds = { showShape.id, ploughShape.id },
+        rects = { showRect or false, ploughShape.rect or false },
+        rectSizes = { getRectSize(showRect), getRectSize(ploughShape.rect) },
         areaHa = showShape.areaHa + ploughShape.areaHa,
-        hasShowground = TCShowSite.isShowground(showShape.rect),
+        hasShowground = TCShowSite.isShowground(showRect),
         plotCount = 0,
         entranceDistance = showShape.entrance ~= nil and showShape.entrance.distance or nil,
     }
+    if gap ~= nil and gap > TCShowSite.RULES.nearPairGap then
+        candidate.ploughRoad = ploughShape.entrance ~= nil and ploughShape.entrance.distance or false
+    end
     if not candidate.hasShowground or ploughShape.rect == nil then
         return candidate
     end
-    local plots, worst = planPlots(ploughShape.rect)
+    local plots, worst, plotAverage, plotRise, isBlock = planPlots(ploughShape.rect, showRect, cache)
+    candidate.isBlock = isBlock
     candidate.plotCount = #plots
     candidate.plotSlope = #plots > 0 and worst or nil
-    candidate.showgroundSlope = TheContractorShowSite.measureRectSlope(showShape.rect)
-    candidate.roomy = TCShowSite.isRoomy(showShape.rect)
+    candidate.plotAverage, candidate.plotRise = plotAverage, plotRise
+    candidate.showgroundSlope, candidate.showgroundAverage, candidate.showgroundRise =
+        measureShowground(showRect, cache)
+    candidate.roomy = TCShowSite.isRoomy(showRect)
+    candidate.compact = not TCShowSite.isFullShowground(showRect)
     candidate.plan = {
         mode = TCShowSite.MODE.PAIR,
         showFieldId = showShape.id,
         ploughFieldId = ploughShape.id,
-        showRect = showShape.rect,
+        showRect = showRect,
         ploughRect = ploughShape.rect,
         plots = plots,
         entrance = showShape.entrance,
@@ -186,31 +291,84 @@ function TheContractorShowSite.planPair(showShape, ploughShape)
     return candidate
 end
 
+-- Why a field wasn't tried at all, for the no-site report (getCandidates').
+TheContractorShowSite.SKIP = { TOO_SMALL = "tooSmall", NO_OUTLINE = "noOutline" }
+
 -- Server: every field and pair that could be a show site, ranked. Returns
--- the ranked list and how many fields were tried.
+-- the ranked list, how many fields were tried, the fields that weren't:
+-- { { id, areaHa, reason } }, reason a SKIP or getFieldRefusal's words,
+-- and (198) the pairs tried: { near (fields side by side, each tried both
+-- ways round), apart (candidates further apart: only where no one field or
+-- pair side by side holds a full match, and only where one field could
+-- hold the showground and the other the plots, as there are many) }.
 function TheContractorShowSite:getCandidates()
     local roads = TheContractorFallenTree.sampleRoads()
-    local shapes, byId = {}, {}
+    local shapes, byId, skipped = {}, {}, {}
     for _, field in ipairs(g_fieldManager:getFields()) do
-        if (field:getAreaHa() or 0) >= TheContractorShowSite.MIN_AREA_HA and
-                TheContractorShowSite.getFieldRefusal(field) == nil then
+        local areaHa = field:getAreaHa() or 0
+        local reason = nil
+        if areaHa < TheContractorShowSite.MIN_AREA_HA then
+            reason = TheContractorShowSite.SKIP.TOO_SMALL
+        else
+            reason = TheContractorShowSite.getFieldRefusal(field)
+        end
+        if reason == nil then
             local shape = measureField(field, roads)
             if #shape.polygon >= 3 then
                 table.insert(shapes, shape)
                 byId[shape.id] = shape
+            else
+                reason = TheContractorShowSite.SKIP.NO_OUTLINE
+            end
+        end
+        if reason ~= nil then
+            table.insert(skipped, { id = field:getId(), areaHa = areaHa, reason = reason })
+        end
+    end
+    local candidates, cache = {}, {}
+    for _, shape in ipairs(shapes) do
+        table.insert(candidates, TheContractorShowSite.planSingle(shape, cache))
+    end
+    -- 198: what each field could be in a pair apart (cheap, no terrain).
+    local canShow, canPlough = {}, {}
+    for _, shape in ipairs(shapes) do
+        canShow[shape.id] = TCShowSite.isShowground(shape.showRect or shape.rect)
+        canPlough[shape.id] = shape.rect ~= nil and
+            TCShowSite.countPlots(shape.rect) >= TCShowSite.RULES.fewestPlots
+    end
+    local pairCounts = { near = 0, apart = 0 }
+    local apart = {}
+    for _, pair in ipairs(TCShowSite.findPairs(shapes)) do
+        local a, b = byId[pair.a], byId[pair.b]
+        if pair.near then
+            pairCounts.near = pairCounts.near + 1
+            table.insert(candidates, TheContractorShowSite.planPair(a, b, pair.gap, cache))
+            table.insert(candidates, TheContractorShowSite.planPair(b, a, pair.gap, cache))
+        else
+            table.insert(apart, pair)
+        end
+    end
+    -- 198: fields apart only where nothing nearer holds a full match (they
+    -- rank after any that does: rankCandidates), as there are many.
+    local hasFullMatch = false
+    for _, candidate in ipairs(candidates) do
+        if #TCShowSite.getProblems(candidate) == 0 and candidate.plotCount >= TCShowSite.RULES.minPlots then
+            hasFullMatch = true
+            break
+        end
+    end
+    if not hasFullMatch then
+        for _, pair in ipairs(apart) do
+            local a, b = byId[pair.a], byId[pair.b]
+            for _, way in ipairs({ { a, b }, { b, a } }) do
+                if canShow[way[1].id] and canPlough[way[2].id] then
+                    table.insert(candidates, TheContractorShowSite.planPair(way[1], way[2], pair.gap, cache))
+                    pairCounts.apart = pairCounts.apart + 1
+                end
             end
         end
     end
-    local candidates = {}
-    for _, shape in ipairs(shapes) do
-        table.insert(candidates, TheContractorShowSite.planSingle(shape))
-    end
-    for _, pair in ipairs(TCShowSite.findPairs(shapes)) do
-        local a, b = byId[pair.a], byId[pair.b]
-        table.insert(candidates, TheContractorShowSite.planPair(a, b))
-        table.insert(candidates, TheContractorShowSite.planPair(b, a))
-    end
-    return TCShowSite.rankCandidates(candidates), #shapes
+    return TCShowSite.rankCandidates(candidates), #shapes, skipped, pairCounts
 end
 
 -- Server: the best site, or nil (165's pick).
@@ -244,12 +402,9 @@ function TheContractorShowSite:planOn(fieldId, ploughFieldId, forEventId)
     if #shapes == 1 then
         return TheContractorShowSite.planSingle(shapes[1])
     end
+    -- 198: any two fields, however far apart.
     local gap = TCShowSite.getGap(shapes[1].polygon, shapes[2].polygon)
-    if gap > TCShowSite.RULES.pairMaxGap then
-        return nil, string.format("Fields %d and %d are %.0f m apart: at most %.0f m.", fieldId, ploughFieldId, gap,
-            TCShowSite.RULES.pairMaxGap)
-    end
-    return TheContractorShowSite.planPair(shapes[1], shapes[2])
+    return TheContractorShowSite.planPair(shapes[1], shapes[2], gap)
 end
 
 -- Dressing and putting back (server) -----------------------------------------------------------
@@ -261,6 +416,7 @@ function TheContractorShowSite:setPlan(plan)
     end
     self.site = { plan = plan, dressed = false }
     self.debugVisible = false
+    self.debugRects = nil
 end
 
 -- 165: whether the show has the site (the console's spike keeps off it).
@@ -380,6 +536,7 @@ function TheContractorShowSite:clear()
     end
     self.site = nil
     self.debugVisible = false
+    self.debugRects = nil
     return text
 end
 
@@ -416,8 +573,16 @@ end
 
 -- Every frame on a machine with a client: the plan this session made.
 function TheContractorShowSite:draw()
+    if not self.debugVisible or drawDebugLine == nil then
+        return
+    end
+    for _, rect in ipairs(self.debugRects or {}) do
+        if rect then
+            drawLoop(TCShowSite.getCorners(rect), 0.2, 0.8, 1)
+        end
+    end
     local site = self.site
-    if not self.debugVisible or site == nil or drawDebugLine == nil then
+    if site == nil then
         return
     end
     local plan = site.plan
@@ -447,18 +612,41 @@ local PROBLEM_WORDS = {
     [TCShowSite.PROBLEM.NO_ROAD] = "no road near",
 }
 
+local SKIP_WORDS = {
+    [TheContractorShowSite.SKIP.TOO_SMALL] = string.format("under %d ha", TheContractorShowSite.MIN_AREA_HA),
+    [TheContractorShowSite.SKIP.NO_OUTLINE] = "no outline to measure",
+}
+
+local function describeRectSizes(candidate)
+    local sizes = {}
+    for _, size in ipairs(candidate.rectSizes or {}) do
+        table.insert(sizes, size and string.format("%.0f x %.0f", size.length, size.width) or "none")
+    end
+    return #sizes > 0 and table.concat(sizes, " + ") .. " m" or "?"
+end
+
 function TheContractorShowSite.describeCandidate(candidate)
     local problems = {}
     for _, problem in ipairs(candidate.problems or {}) do
         table.insert(problems, PROBLEM_WORDS[problem] or problem)
     end
     local fields = candidate.mode == TCShowSite.MODE.SINGLE and string.format("field %d", candidate.fieldIds[1]) or
-        string.format("fields %d (showground) + %d (plots)", candidate.fieldIds[1], candidate.fieldIds[2])
-    return string.format("  %s: %.2f ha, %d plot(s)%s, showground %s, road %s - %s", fields, candidate.areaHa,
-        candidate.plotCount or 0,
-        candidate.plotSlope ~= nil and string.format(" steepest %.1f%%", candidate.plotSlope) or "",
-        candidate.showgroundSlope ~= nil and string.format("steepest %.1f%%", candidate.showgroundSlope) or "none",
-        candidate.entranceDistance ~= nil and string.format("%.0f m away", candidate.entranceDistance) or "none",
+        string.format("fields %d (showground) + %d (plots)%s", candidate.fieldIds[1], candidate.fieldIds[2],
+            candidate.gap ~= nil and string.format(", %.0f m apart", candidate.gap) or "")
+    local showground = candidate.showgroundSlope ~= nil and string.format("%ssteepest %.1f%% (average %.1f%%, rise %.1f m)",
+        candidate.compact and "smaller, " or "", candidate.showgroundSlope, candidate.showgroundAverage or 0,
+        candidate.showgroundRise or 0) or "none"
+    local road = candidate.entranceDistance ~= nil and string.format("%.0f m away", candidate.entranceDistance) or "none"
+    if candidate.ploughRoad ~= nil then
+        road = road .. string.format(" (the plots' field %s)",
+            candidate.ploughRoad and string.format("%.0f m away", candidate.ploughRoad) or "none")
+    end
+    return string.format("  %s: %.2f ha, clear rectangle %s, %d plot(s)%s%s, showground %s, road %s - %s", fields,
+        candidate.areaHa, describeRectSizes(candidate), candidate.plotCount or 0,
+        candidate.isBlock and " in a block" or "",
+        candidate.plotSlope ~= nil and string.format(" steepest %.1f%% (average %.1f%%, rise %.1f m)", candidate.plotSlope,
+            candidate.plotAverage or 0, candidate.plotRise or 0) or "",
+        showground, road,
         #problems == 0 and "can hold the show" or table.concat(problems, ", "))
 end
 
@@ -473,7 +661,7 @@ function TheContractorShowSite:getListText()
     local R = TCShowSite.RULES
     table.insert(lines, string.format(
         "Show site candidates (a farmer's field, no live job, no vine or orchard; a showground %d x %d m and %d-%d plots of %d m, one field before a pair), best first:",
-        R.showgroundLength, R.showgroundWidth, R.minPlots, R.maxPlots, R.plotSize))
+        R.showgroundLength, R.showgroundWidth, R.fewestPlots, R.maxPlots, R.plotSize))
     for i = 1, math.min(#ranked, TheContractorShowSite.TOP_CANDIDATES) do
         table.insert(lines, TheContractorShowSite.describeCandidate(ranked[i]))
     end
@@ -485,6 +673,154 @@ function TheContractorShowSite:getListText()
     end
     table.insert(lines, string.format("%d of %d candidates can hold the show (%d fields tried), checked in %.0f ms.",
         qualifying, #ranked, fieldCount, (getTimeSec() - started) * 1000))
+    return table.concat(lines, "\n")
+end
+
+-- The near misses the no-site report lists.
+TheContractorShowSite.REPORT_NEAREST = 8
+-- The field numbers listed for each reason a field wasn't tried.
+TheContractorShowSite.REPORT_IDS = 15
+
+-- What a site needs, in metres (pure, from the rules): a row of the fewest
+-- plots, and the clear rectangle one field needs either way round (the
+-- plots' row along the field past the showground, or across it). The
+-- showground's always at an end of the rectangle's long side, so a row
+-- across needs it at least as long as it's wide. 198: shortRow, the
+-- fewestPlots' row (a short match's).
+function TheContractorShowSite.getNeeds(rules)
+    rules = rules or TCShowSite.RULES
+    local row = rules.minPlots * rules.plotSize + (rules.minPlots - 1) * rules.plotGap
+    local head = rules.showgroundLength + rules.divide
+    local acrossWidth = math.max(rules.showgroundWidth, row)
+    -- 197: the fewest plots as a block of two rows.
+    local perRow = math.ceil(rules.minPlots / 2)
+    local blockAlong = perRow * rules.plotSize + (perRow - 1) * rules.plotGap
+    local blockAcross = 2 * rules.plotSize + rules.rowGap
+    local blockLong, blockShort = math.max(blockAlong, blockAcross), math.min(blockAlong, blockAcross)
+    local shortRow = rules.fewestPlots * rules.plotSize + (rules.fewestPlots - 1) * rules.plotGap
+    return {
+        row = row,
+        shortRow = { length = shortRow, width = rules.plotSize },
+        single = {
+            { length = head + row, width = math.max(rules.showgroundWidth, rules.plotSize) },
+            { length = math.max(head + rules.plotSize, acrossWidth), width = acrossWidth },
+        },
+        singleBlock = { length = head + blockShort, width = math.max(rules.showgroundWidth, blockLong) },
+        showground = { length = rules.showgroundLength, width = rules.showgroundWidth },
+        plots = { length = row, width = rules.plotSize },
+        block = { length = blockLong, width = blockShort },
+    }
+end
+
+-- Server: why no site qualifies, as data: { fieldCount, tried, pairCount
+-- (fields side by side; each is two candidates, either way round),
+-- apartCount (198: candidates on two fields further apart),
+-- candidateCount, qualifying, skipped = { [reason] = { ids } } with reasonOrder (most
+-- first), problemCounts = { [PROBLEM] = n } (each candidate once per
+-- problem), nearest = the candidates with the fewest problems, the biggest
+-- clear rectangle first }.
+function TheContractorShowSite:getNoSiteAnalysis()
+    local ranked, tried, skippedList, pairCounts = self:getCandidates()
+    local analysis = { fieldCount = tried + #skippedList, tried = tried, pairCount = pairCounts.near,
+        apartCount = pairCounts.apart,
+        candidateCount = #ranked, qualifying = 0,
+        skipped = {}, reasonOrder = {}, problemCounts = {}, nearest = {} }
+    for _, skip in ipairs(skippedList) do
+        if analysis.skipped[skip.reason] == nil then
+            analysis.skipped[skip.reason] = {}
+            table.insert(analysis.reasonOrder, skip.reason)
+        end
+        table.insert(analysis.skipped[skip.reason], skip.id)
+    end
+    table.sort(analysis.reasonOrder, function(a, b)
+        if #analysis.skipped[a] ~= #analysis.skipped[b] then
+            return #analysis.skipped[a] > #analysis.skipped[b]
+        end
+        return a < b
+    end)
+    for _, ids in pairs(analysis.skipped) do
+        table.sort(ids)
+    end
+    local function rectArea(candidate)
+        local area = 0
+        for _, size in ipairs(candidate.rectSizes or {}) do
+            area = area + (size and size.length * size.width or 0)
+        end
+        return area
+    end
+    local misses = {}
+    for _, candidate in ipairs(ranked) do
+        if #candidate.problems == 0 then
+            analysis.qualifying = analysis.qualifying + 1
+        end
+        for _, problem in ipairs(candidate.problems) do
+            analysis.problemCounts[problem] = (analysis.problemCounts[problem] or 0) + 1
+        end
+        table.insert(misses, candidate)
+    end
+    table.sort(misses, function(a, b)
+        if #a.problems ~= #b.problems then
+            return #a.problems < #b.problems
+        end
+        local aArea, bArea = rectArea(a), rectArea(b)
+        if math.abs(aArea - bArea) > 0.01 then
+            return aArea > bArea
+        end
+        return (a.fieldIds[1] or 0) < (b.fieldIds[1] or 0)
+    end)
+    for i = 1, math.min(#misses, TheContractorShowSite.REPORT_NEAREST) do
+        analysis.nearest[i] = misses[i]
+    end
+    return analysis
+end
+
+-- Server: the console's report on why no site qualifies.
+function TheContractorShowSite:getNoSiteReport()
+    local analysis = self:getNoSiteAnalysis()
+    local R, needs = TCShowSite.RULES, TheContractorShowSite.getNeeds()
+    local lines = {
+        "Why:",
+        string.format("  Needs: a field nobody's farm owns, held by a farmer, no live job, no vine or orchard, at least %d ha.",
+            TheContractorShowSite.MIN_AREA_HA),
+        string.format("  One field: a clear rectangle (%d m in from its edge, tried every %d deg) of %.0f x %.0f m or %.0f x %.0f m (a %d x %d m showground, a %d m divide, %d plots of %d m, %d m apart, in a row).",
+            TCShowSite.RECT_LAYOUT.inset, TCShowSite.RECT_LAYOUT.angleStepDeg,
+            needs.single[1].length, needs.single[1].width, needs.single[2].length, needs.single[2].width,
+            R.showgroundLength, R.showgroundWidth, R.divide, R.minPlots, R.plotSize, R.plotGap),
+        string.format("  Or with the plots in a block of two rows %d m apart: %.0f x %.0f m.", R.rowGap,
+            needs.singleBlock.length, needs.singleBlock.width),
+        string.format("  Two fields (side by side, within %d m, first; else the nearest): %.0f x %.0f m on one, %.0f x %.0f m (a row) or %.0f x %.0f m (a block) on the other.",
+            R.nearPairGap, needs.showground.length, needs.showground.width, needs.plots.length, needs.plots.width,
+            needs.block.length, needs.block.width),
+        string.format("  At a pinch, %d plots in a row (%.0f x %.0f m), only where no site takes %d.", R.fewestPlots,
+            needs.shortRow.length, needs.shortRow.width, R.minPlots),
+        string.format("  Plots at most %d%% steep, the showground %d%%, a road within %d m of the showground's field (and of the plots' field, apart from it).",
+            R.maxPlotSlopePercent, R.maxShowgroundSlopePercent, R.entranceReach),
+        string.format("Fields on the map: %d. Not tried: %d. Tried: %d (and %d pair(s) of them side by side, each tried both ways round, and %d pairing(s) further apart).",
+            analysis.fieldCount, analysis.fieldCount - analysis.tried, analysis.tried, analysis.pairCount,
+            analysis.apartCount),
+    }
+    for _, reason in ipairs(analysis.reasonOrder) do
+        local ids = analysis.skipped[reason]
+        local shown = {}
+        for i = 1, math.min(#ids, TheContractorShowSite.REPORT_IDS) do
+            shown[i] = tostring(ids[i])
+        end
+        table.insert(lines, string.format("  %s: %d (%s%s)", SKIP_WORDS[reason] or reason, #ids,
+            table.concat(shown, ", "), #ids > #shown and ", ..." or ""))
+    end
+    if analysis.tried > 0 then
+        local counts = {}
+        for _, problem in ipairs({ TCShowSite.PROBLEM.NO_SHOWGROUND, TCShowSite.PROBLEM.TOO_FEW_PLOTS,
+                TCShowSite.PROBLEM.TOO_STEEP, TCShowSite.PROBLEM.NO_ROAD }) do
+            table.insert(counts, string.format("%s %d", PROBLEM_WORDS[problem], analysis.problemCounts[problem] or 0))
+        end
+        table.insert(lines, string.format("Of the %d candidate(s) (fields and pairs), %d qualify. Problems: %s.",
+            analysis.candidateCount, analysis.qualifying, table.concat(counts, ", ")))
+        table.insert(lines, "Nearest misses (fewest problems, then the biggest clear rectangle):")
+        for _, candidate in ipairs(analysis.nearest) do
+            table.insert(lines, TheContractorShowSite.describeCandidate(candidate))
+        end
+    end
     return table.concat(lines, "\n")
 end
 
@@ -517,15 +853,17 @@ function TheContractorShowSite:consolePlan(fieldId, ploughFieldId)
         return reason
     end
     candidate = TCShowSite.rankCandidates({ candidate })[1]
+    self.debugRects = candidate.rects
+    self.debugVisible = true
     if candidate.plan == nil then
-        return "No show site fits:\n" .. TheContractorShowSite.describeCandidate(candidate)
+        return "No show site fits:\n" .. TheContractorShowSite.describeCandidate(candidate) ..
+            "\nEach field's clear rectangle is drawn blue (this machine)."
     end
     self.site = { plan = candidate.plan, dressed = false }
-    self.debugVisible = true
     return table.concat({
         self:describe(),
         TheContractorShowSite.describeCandidate(candidate),
-        "Showground green, ploughing ground and the dividing line yellow, plots white, the entrance a yellow post (this machine). 'tcDebug showSite dress' dresses it.",
+        "Showground green, ploughing ground and the dividing line yellow, plots white, the entrance a yellow post, each field's clear rectangle blue (this machine). 'tcDebug showSite dress' dresses it.",
     }, "\n")
 end
 
@@ -577,6 +915,9 @@ function TheContractorShowSite:saveToXmlFile(xmlFile)
         for _, name in ipairs({ "cx", "cz", "angle", "half" }) do
             setXMLFloat(xmlFile, plotKey .. "#" .. name, plot[name])
         end
+        if plot.row ~= nil then
+            setXMLInt(xmlFile, plotKey .. "#row", plot.row)
+        end
     end
     local index = 0
     for fieldId, snapshot in pairs(site.snapshots or {}) do
@@ -622,6 +963,8 @@ function TheContractorShowSite:loadFromXMLFile(xmlFile)
         for _, name in ipairs({ "cx", "cz", "angle", "half" }) do
             plot[name] = getXMLFloat(xmlFile, plotKey .. "#" .. name) or 0
         end
+        -- 197: which of a block's rows (nil from before: a row).
+        plot.row = getXMLInt(xmlFile, plotKey .. "#row")
         table.insert(plan.plots, plot)
         i = i + 1
     end

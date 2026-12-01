@@ -64,12 +64,12 @@ TheContractorStaff.SALARIED_SKILL_COUNT = 2
 
 -- Tractor experience is a ladder (small -> medium -> large), rolled the way
 -- growth would have built it (see rollTierCapability): the worker's biggest
--- size comes from TOP_TIER_WEIGHTS (no tier: not certified on any, the keys
--- stay absent from tierCapability per Worker.lua's convention), and every
--- size below it is at CERTIFY_THRESHOLD or more.
+-- size comes from TOP_TIER_WEIGHTS, and every size below it is at
+-- CERTIFY_THRESHOLD or more. Every candidate can drive a small tractor, at
+-- MIN_SMALL_RATING or better (the user's call: no one is hired who can't).
+TheContractorStaff.MIN_SMALL_RATING = 3
 TheContractorStaff.TOP_TIER_WEIGHTS = {
-    { tier = nil, weight = 0.05 },
-    { tier = "small", weight = 0.25 },
+    { tier = "small", weight = 0.3 },
     { tier = "medium", weight = 0.35 },
     { tier = "large", weight = 0.35 },
 }
@@ -87,13 +87,13 @@ TheContractorStaff.TOP_TIER_WEIGHTS = {
 -- large-scale 39% / 30% / ~2.85k, small-scale 10% / 5% / ~2.61k.
 TheContractorStaff.FARMING_SCALE_TIERS = {
     small = {
-        full = { 0.05, 0.4, 0.4, 0.15 },
-        young = { 0.35, 0.5, 0.15, 0 },
+        full = { 0.45, 0.4, 0.15 },
+        young = { 0.85, 0.15, 0 },
         largeRatingRolls = 1,
     },
     large = {
-        full = { 0.03, 0.12, 0.3, 0.55 },
-        young = { 0.25, 0.35, 0.3, 0.1 },
+        full = { 0.15, 0.3, 0.55 },
+        young = { 0.6, 0.3, 0.1 },
         largeRatingRolls = 2,
     },
 }
@@ -118,8 +118,7 @@ TheContractorStaff.SPECIALISMS_MAX = 2
 TheContractorStaff.EXPERIENCE_FULL_AGE = 35
 TheContractorStaff.YOUNG_WORK_SPEED_MAX = 4
 TheContractorStaff.YOUNG_TOP_TIER_WEIGHTS = {
-    { tier = nil, weight = 0.35 },
-    { tier = "small", weight = 0.45 },
+    { tier = "small", weight = 0.8 },
     { tier = "medium", weight = 0.2 },
     { tier = "large", weight = 0 },
 }
@@ -478,7 +477,7 @@ local function rollTopTier(experience, scaleTiers)
             return entry.tier
         end
     end
-    return nil
+    return TheContractorStaff.TOP_TIER_WEIGHTS[1].tier
 end
 
 -- See TOP_TIER_WEIGHTS. Sizes below the top one are CERTIFY_THRESHOLD-10
@@ -490,9 +489,6 @@ function TheContractorStaff.rollTierCapability(experience, scale)
     local tierCapability = {}
     local scaleTiers = TheContractorStaff.FARMING_SCALE_TIERS[scale or TheContractorStaff.getFarmingScale()]
     local topTier = rollTopTier(experience or 1, scaleTiers)
-    if topTier == nil then
-        return tierCapability
-    end
     local largeRatingRolls = scaleTiers ~= nil and scaleTiers.largeRatingRolls or 1
 
     local threshold, maxRating = TheContractorStaff.CERTIFY_THRESHOLD, TheContractorWorker.MAX_SKILL
@@ -504,9 +500,10 @@ function TheContractorStaff.rollTierCapability(experience, scale)
                 cap = math.min(cap, threshold - 1)
             end
             local rolls = tier == "large" and largeRatingRolls or 1
-            local rating = 1
+            local floor = tier == TheContractorWorker.TIERS[1] and TheContractorStaff.MIN_SMALL_RATING or 1
+            local rating = floor
             for _ = 1, rolls do
-                rating = math.max(rating, math.random(1, cap))
+                rating = math.max(rating, math.random(floor, cap))
             end
             tierCapability[tier] = rating
             break
@@ -515,6 +512,20 @@ function TheContractorStaff.rollTierCapability(experience, scale)
         below = tierCapability[tier]
     end
     return tierCapability
+end
+
+-- See MIN_SMALL_RATING: raises a small rating under it (or none at all)
+-- to it, for a save from before the minimum. Whether it changed anything.
+-- A size above small needs small at CERTIFY_THRESHOLD already, so the
+-- ladder still holds.
+function TheContractorStaff.applyMinSmallRating(tierCapability)
+    local small = TheContractorWorker.TIERS[1]
+    local rating = tierCapability[small]
+    if rating ~= nil and rating >= TheContractorStaff.MIN_SMALL_RATING then
+        return false
+    end
+    tierCapability[small] = TheContractorStaff.MIN_SMALL_RATING
+    return true
 end
 
 -- 044: see SKILL_BASE_MIN/SPECIALISM_MIN above, and 157's YOUNG_ limits.
@@ -2160,6 +2171,10 @@ function TheContractorStaff.readWorkerXML(xmlFile, key, farmId)
     local tierCapability = {}
     for _, tier in ipairs(TheContractorWorker.TIERS) do
         tierCapability[tier] = getXMLInt(xmlFile, key .. "#tier" .. tier)
+    end
+    if TheContractorStaff.applyMinSmallRating(tierCapability) then
+        TCLog.info("TheContractor: worker %s raised to the small tractor minimum (%d) on load",
+            tostring(id), TheContractorStaff.MIN_SMALL_RATING)
     end
 
     -- 044: a worker saved before 044 has no skills - roll them now, as if

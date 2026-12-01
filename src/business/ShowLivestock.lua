@@ -801,7 +801,8 @@ end
 -- Server, when entries close (or at set-out or judging if that was
 -- missed): 188's breeders planned (room left for a row of pens) and their
 -- entries made, and other farmers a row's worth of single animals in the
--- classes running (their pens' animals); with no breeders, the farmers
+-- classes running (their pens' animals; 197: none when the breeders were
+-- planned without the row, to fit more); with no breeders, the farmers
 -- enter each class a player's in and a few of their own (167's). Farmers
 -- enter Best Kept Herd either way. Then the timetable.
 function TheContractorShowLivestock:drawFarmerEntries(event)
@@ -821,8 +822,11 @@ function TheContractorShowLivestock:drawFarmerEntries(event)
             table.insert(classKeys, entry.classKey)
         end
     end
-    local breeders = tc.BreedersPen ~= nil and tc.BreedersPen:plan(event, TheContractorShowLivestock.getPensPerRow(),
-        TheContractorShowLivestock.getBreederSlots(classKeys, #farmers > 0)) or {}
+    local breeders, smallPens = {}, nil
+    if tc.BreedersPen ~= nil then
+        breeders, smallPens = tc.BreedersPen:plan(event, TheContractorShowLivestock.getPensPerRow(),
+            TheContractorShowLivestock.getBreederSlots(classKeys, #farmers > 0))
+    end
     if #breeders > 0 then
         for index, breeder in ipairs(breeders) do
             local model = getBreederModel(breeder)
@@ -866,7 +870,9 @@ function TheContractorShowLivestock:drawFarmerEntries(event)
                 table.insert(running, farmerEntry.classKey)
             end
         end
-        self:addRowEntries(running, others, TheContractorShowLivestock.getPensPerRow())
+        -- 197: none where the row's dropped to give the breeders room
+        -- (their animals are only ever seen in their pens and the ring).
+        self:addRowEntries(running, others, smallPens or TheContractorShowLivestock.getPensPerRow())
     elseif #farmers > 0 then
         local others = {}
         for _, class in ipairs(TCShowClasses.listClasses(g_currentMission.animalSystem)) do

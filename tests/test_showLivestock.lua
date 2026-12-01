@@ -1622,17 +1622,17 @@ local function installBreederAPI(world)
     return api
 end
 
--- The show with its breeders: a roomy showground (160 x 100 m), the real
--- breeders on it (their stand's open in the show's hours) and, withRL,
--- their RL stock in trailers.
-local function setupBreeders(withRL)
+-- The show with its breeders: a roomy showground (160 x 100 m, or 197:
+-- halfU x halfV), the real breeders on it (their stand's open in the
+-- show's hours) and, withRL, their RL stock in trailers.
+local function setupBreeders(withRL, halfU, halfV)
     local world = setup(withRL)
     RealisticLivestockAPI = nil
     world:load("src/util/TCVehicleIds.lua")
     world:load("src/util/TCBreedersPen.lua")
     world:load("src/business/BreedersPen.lua")
     world:load("src/events/TCBreedersPenEvent.lua")
-    local rect = { cx = 100, cz = 50, angle = 0, halfU = 80, halfV = 50 }
+    local rect = { cx = 100, cz = 50, angle = 0, halfU = halfU or 80, halfV = halfV or 50 }
     local entrance = { x = rect.cx + rect.halfU + 10, z = rect.cz }
     world.scene = TCAuctionLayout.getScene(TCAuctionLayout.layOutOpenRect(rect, entrance), entrance, 99)
     world.scene.dressing = "show"
@@ -1765,8 +1765,33 @@ test("188: the breeders enter their own animals in place of the farmers' rolls, 
     assertEquals(#state.timetable, #timetable)
 end)
 
+test("197: breeders with room only where the small pens would be: the row dropped, no farmer's single animals, no pens", function()
+    -- 124 x 68 m: no room beside the small pens even with 199's narrower
+    -- lanes.
+    local world = setupBreeders(false, 62, 34)
+    local livestock = world.tc.ShowLivestock
+    local barn = addHusbandry(world, { clusters = { cluster("COW_HOLSTEIN", 1, 20, 100) } })
+    announce(world)
+    enter(world, 1, "COW:female:young", barn)
+    runToDay(world, CLOSE_DAY)
+    assertTrue(#world.pen.breeders >= 2, "breeders come")
+    assertEquals(world.pen.smallPens, 0)
+    for _, farmerEntry in ipairs(livestock.farmerEntries) do
+        assertTrue(farmerEntry.breeder ~= nil or farmerEntry.classKey == TCShowClasses.HERD_KEY,
+            "only the breeders' animals and Best Kept Herd")
+    end
+    assertEquals(livestock:assignPens(world.tc.Show:getEvent()), 0, "no pens")
+end)
+
 test("188: no room for breeders: the farmers enter as 167 had it", function()
     local world = setup(false)
+    -- 120 x 48 m: 199's narrower lanes leave no room for a strip either side.
+    local rect = { cx = 100, cz = 50, angle = 0, halfU = 60, halfV = 24 }
+    local entrance = { x = rect.cx + rect.halfU + 10, z = rect.cz }
+    world.scene = TCAuctionLayout.getScene(TCAuctionLayout.layOutOpenRect(rect, entrance), entrance, 99)
+    world.scene.dressing = "show"
+    world.plan.showRect = rect
+    world.plan.entrance = { x = entrance.x, z = entrance.z, distance = 10 }
     world:load("src/util/TCVehicleIds.lua")
     world:load("src/util/TCBreedersPen.lua")
     world:load("src/business/BreedersPen.lua")
@@ -1779,7 +1804,7 @@ test("188: no room for breeders: the farmers enter as 167 had it", function()
     announce(world)
     enter(world, 1, "COW:female:young", barn)
     runToDay(world, CLOSE_DAY)
-    assertEquals(#pen.breeders, 0, "a 120 x 60 m showground has no room")
+    assertEquals(#pen.breeders, 0, "a 120 x 48 m showground has no room")
     local rolled = 0
     for _, farmerEntry in ipairs(world.tc.ShowLivestock.farmerEntries) do
         assertEquals(farmerEntry.breeder, nil)

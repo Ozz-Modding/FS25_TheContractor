@@ -42,13 +42,13 @@ test("a school leaver rolls within the YOUNG_ limits", function()
     setup()
     local S = TheContractorStaff
     math.randomseed(7)
-    local sawNoTier, sawNoSpecialism = false, false
+    local sawNoSpecialism = false
     for _ = 1, 3000 do
         assertTrue(S.rollWorkSpeed(0) <= S.YOUNG_WORK_SPEED_MAX, "work speed")
 
         local caps = S.rollTierCapability(0)
         assertEquals(caps.large, nil, "never large")
-        sawNoTier = sawNoTier or next(caps) == nil
+        assertTrue(caps.small ~= nil and caps.small >= S.MIN_SMALL_RATING, "can drive a small tractor")
 
         local skills = S.rollSkills(0)
         local specialisms = countAbove(skills, S.YOUNG_SKILL_BASE_MAX)
@@ -58,7 +58,6 @@ test("a school leaver rolls within the YOUNG_ limits", function()
             assertTrue(skills[skill] >= S.SKILL_BASE_MIN and skills[skill] <= S.YOUNG_SPECIALISM_MAX, "skill range")
         end
     end
-    assertTrue(sawNoTier, "some have no tractor experience")
     assertTrue(sawNoSpecialism, "some have no specialism")
 end)
 

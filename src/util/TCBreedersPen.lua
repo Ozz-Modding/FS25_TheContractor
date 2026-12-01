@@ -25,6 +25,13 @@
 --       getBreederPenSize). They enter ENTRIES_PER_CLASS of their animals in
 --       each class they have stock for, and a class with fewer than two
 --       breeders' entries has none (trimToContested).
+--   199: past the competitors, exhibitors: breeders who come to sell and
+--     be seen, not to show (exhibitOnly, no entries; the user's call:
+--     plenty of breeders' pens make the day). They take the pens the
+--     competitors leave, any group a breeder can bring (shown in the ring
+--     or not) by GROUP_WEIGHTS, MAX_PER_GROUP a group counting its
+--     competitors, their stock spread over their breed's classes as a
+--     competitor's is.
 --   Selling with RealisticLivestock only (its RealisticLivestockAPI, through
 --     TCRealisticLivestock.getAPI): a base-game animal of a subtype is like
 --     any other, so there'd be nothing to sell. Without it the breeders
@@ -56,8 +63,9 @@ TCBreedersPen.MARKUP = 1.30
 TCBreedersPen.QUALITY = "premium"
 TCBreedersPen.TRIES = 4
 -- 188, 193: the breeders at a show at most (the showground's room decides
--- below it), and the most of one group.
-TCBreedersPen.MAX_BREEDERS = 16
+-- below it), and the most of one group. 199: 24 (was 16), with exhibitors
+-- the showground's room is what decides.
+TCBreedersPen.MAX_BREEDERS = 24
 TCBreedersPen.MAX_PER_GROUP = 6
 -- 193: how often a group's drawn against the others (the user's call;
 -- any group not here DEFAULT_GROUP_WEIGHT's).
@@ -123,6 +131,9 @@ TCBreedersPen.LINES = {
     enteredHeld = 1,
     -- A class winner held for its type's champion.
     enteredChampion = 1,
+    -- 199: an exhibitor's (nothing entered), with stock for sale and without.
+    greetExhibit = 2,
+    greetExhibitNoSale = 2,
 }
 
 TCBreedersPen.ANSWER_LINES = {
@@ -252,16 +263,23 @@ end
 
 -- 193 (pure): breeders' entries only in classes two or more of them have
 -- entries in, and a group with one breeder left has none at all (its
--- breeder stays away). Changes breeders; returns it, those gone left out.
+-- breeder stays away). 199: an exhibitor (exhibitOnly) enters nothing and
+-- always stays, and doesn't count towards a group's competitors. Changes
+-- breeders; returns it, those gone left out.
 function TCBreedersPen.trimToContested(breeders)
     local perGroup = {}
     for _, breeder in ipairs(breeders) do
-        local group = breeder.group or breeder.typeName or ""
-        perGroup[group] = (perGroup[group] or 0) + 1
+        if not breeder.exhibitOnly then
+            local group = breeder.group or breeder.typeName or ""
+            perGroup[group] = (perGroup[group] or 0) + 1
+        end
     end
     local kept = {}
     for _, breeder in ipairs(breeders) do
-        if perGroup[breeder.group or breeder.typeName or ""] >= 2 then
+        if breeder.exhibitOnly then
+            breeder.entries = {}
+            table.insert(kept, breeder)
+        elseif perGroup[breeder.group or breeder.typeName or ""] >= 2 then
             table.insert(kept, breeder)
         end
     end
@@ -303,7 +321,8 @@ end
 -- visitorName }) for a pen once farmers run out, none without it. Returns {
 -- { farmerId, visitorName (a visitor's), typeName, group, breed, pen = {
 -- length, depth }, animals = { { id, classKey, subTypeName, age, variation
--- } }, entries = { animal id, ... } } }.
+-- } }, entries = { animal id, ... }, exhibitOnly (199: true for an
+-- exhibitor, after the competitors) } }.
 function TCBreedersPen.planBreeders(groups, farmers, count, random, capacity, slots, makeVisitor)
     random = random or math.random
     count = math.min(count or TCBreedersPen.MAX_BREEDERS, TCBreedersPen.MAX_BREEDERS)
@@ -383,50 +402,103 @@ function TCBreedersPen.planBreeders(groups, farmers, count, random, capacity, sl
         extra = extra - 1
     end
 
+    -- 199: the pens left to exhibitors, any group a breeder can bring, by
+    -- the weights, MAX_PER_GROUP a group with its competitors; each
+    -- group's breeds in turn (after its competitors').
+    local exhibitors = {}
+    local perGroup, breedsOf, turns = {}, {}, {}
+    local taken = 0
+    for _, shown in ipairs(shownGroups) do
+        perGroup[shown.group.name] = #shown.breeders
+        breedsOf[shown.group.name] = shown.breeds
+        turns[shown.group.name] = #shown.breeders
+        taken = taken + #shown.breeders
+    end
+    local left = count - taken
+    while left > 0 and canTake(1) do
+        local open = {}
+        for _, group in ipairs(usable) do
+            if (perGroup[group.name] or 0) < TCBreedersPen.MAX_PER_GROUP then
+                table.insert(open, group)
+            end
+        end
+        if #open == 0 then
+            break
+        end
+        local group = weightedOrder(open, function(item) return getWeight(item.name) end, random)[1]
+        breedsOf[group.name] = breedsOf[group.name] or pickSome(group.breeds, #group.breeds, random)
+        local breeds = breedsOf[group.name]
+        local breed = breeds[(turns[group.name] or 0) % #breeds + 1]
+        turns[group.name] = (turns[group.name] or 0) + 1
+        perGroup[group.name] = (perGroup[group.name] or 0) + 1
+        local farmer = #pool > 0 and table.remove(pool, 1) or makeVisitor()
+        table.insert(exhibitors, { group = group, breed = breed, farmer = farmer })
+        left = left - 1
+    end
+
+    -- A breeder (nil with no stock): their animals spread over classes,
+    -- entered in each (enter) or not (an exhibitor).
+    local function makeBreeder(group, item, classes, enter)
+        local stock = TCBreedersPen.getStock(group.name, group.typeName)
+        local covered = {}
+        for _, class in ipairs(classes) do
+            if item.breed[class.sex] ~= nil then
+                table.insert(covered, class)
+            end
+        end
+        local n = math.max(random(stock.min, stock.max), #covered)
+        if capacity ~= nil then
+            n = math.min(n, capacity(group.typeName, n) or n)
+        end
+        if #covered == 0 or n <= 0 then
+            return nil
+        end
+        local classesOf = pickSome(covered, #covered, random)
+        local breeder = { farmerId = item.farmer.id, visitorName = item.farmer.visitorName,
+            typeName = group.typeName, group = group.name,
+            breed = item.breed.breed, animals = {}, entries = {} }
+        local byClass, classOrder = {}, {}
+        for id = 1, n do
+            local class = classesOf[(id - 1) % #classesOf + 1]
+            local animal = { id = id, classKey = class.key, subTypeName = item.breed[class.sex],
+                age = TCBreedersPen.rollPrimeAge(class.band, random),
+                variation = random(1, TCShowPens.MAX_VARIATION) }
+            table.insert(breeder.animals, animal)
+            if byClass[class.key] == nil then
+                byClass[class.key] = {}
+                table.insert(classOrder, class.key)
+            end
+            table.insert(byClass[class.key], animal)
+        end
+        if enter then
+            local E = TCBreedersPen.ENTRIES_PER_CLASS
+            for _, classKey in ipairs(classOrder) do
+                local list = byClass[classKey]
+                for _, animal in ipairs(pickSome(list, math.min(#list, random(E[1], E[2])), random)) do
+                    table.insert(breeder.entries, animal.id)
+                end
+            end
+            table.sort(breeder.entries)
+        else
+            breeder.exhibitOnly = true
+        end
+        breeder.pen = TCShowScene.getBreederPenSize(group.typeName, n)
+        return breeder
+    end
+
     local breeders = {}
     for _, shown in ipairs(shownGroups) do
-        local group = shown.group
-        local stock = TCBreedersPen.getStock(group.name, group.typeName)
         for _, item in ipairs(shown.breeders) do
-            local covered = {}
-            for _, class in ipairs(shown.classes) do
-                if item.breed[class.sex] ~= nil then
-                    table.insert(covered, class)
-                end
-            end
-            local n = math.max(random(stock.min, stock.max), #covered)
-            if capacity ~= nil then
-                n = math.min(n, capacity(group.typeName, n) or n)
-            end
-            if #covered > 0 and n > 0 then
-                local classesOf = pickSome(covered, #covered, random)
-                local breeder = { farmerId = item.farmer.id, visitorName = item.farmer.visitorName,
-                    typeName = group.typeName, group = group.name,
-                    breed = item.breed.breed, animals = {}, entries = {} }
-                local byClass, classOrder = {}, {}
-                for id = 1, n do
-                    local class = classesOf[(id - 1) % #classesOf + 1]
-                    local animal = { id = id, classKey = class.key, subTypeName = item.breed[class.sex],
-                        age = TCBreedersPen.rollPrimeAge(class.band, random),
-                        variation = random(1, TCShowPens.MAX_VARIATION) }
-                    table.insert(breeder.animals, animal)
-                    if byClass[class.key] == nil then
-                        byClass[class.key] = {}
-                        table.insert(classOrder, class.key)
-                    end
-                    table.insert(byClass[class.key], animal)
-                end
-                local E = TCBreedersPen.ENTRIES_PER_CLASS
-                for _, classKey in ipairs(classOrder) do
-                    local list = byClass[classKey]
-                    for _, animal in ipairs(pickSome(list, math.min(#list, random(E[1], E[2])), random)) do
-                        table.insert(breeder.entries, animal.id)
-                    end
-                end
-                table.sort(breeder.entries)
-                breeder.pen = TCShowScene.getBreederPenSize(group.typeName, n)
+            local breeder = makeBreeder(shown.group, item, shown.classes, true)
+            if breeder ~= nil then
                 table.insert(breeders, breeder)
             end
+        end
+    end
+    for _, item in ipairs(exhibitors) do
+        local breeder = makeBreeder(item.group, item, getGroupClasses(item.group, { item.breed }), false)
+        if breeder ~= nil then
+            table.insert(breeders, breeder)
         end
     end
     return TCBreedersPen.trimToContested(breeders)

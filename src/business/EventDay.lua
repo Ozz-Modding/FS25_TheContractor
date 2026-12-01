@@ -521,6 +521,12 @@ function TheContractorEventDay:pickSite(random)
     return picks[math.min(#picks, math.floor(random() * #picks) + 1)]
 end
 
+-- Server: the console's report on why pickSite found no site, or nil for a
+-- kind with none (the show's says).
+function TheContractorEventDay:getNoSiteReport()
+    return nil
+end
+
 -- Server: a given field as a site (the console's), or nil and why not.
 function TheContractorEventDay:getFieldSite(fieldId)
     local field = g_fieldManager:getFieldById(fieldId)
@@ -1095,6 +1101,18 @@ function TheContractorEventDay:consoleStart(fieldId, days)
         site, reason = self:getFieldSite(fieldId)
         if site == nil then
             return reason
+        end
+    elseif self:getOtherEvent() == nil then
+        -- Picked here, so a kind can say why none would do.
+        site = self:pickSite(math.random)
+        if site == nil then
+            local text = string.format("No field can hold the %s.", self.NAME)
+            local report = self:getNoSiteReport()
+            if report ~= nil then
+                text = text .. "\n" .. report
+                TCLog.info("TheContractor: %s", text)
+            end
+            return text
         end
     end
     local day

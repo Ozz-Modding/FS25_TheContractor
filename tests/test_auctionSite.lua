@@ -1048,6 +1048,56 @@ test("189: the ploughing match secretary's desk rides on an open site's scene: t
     assertEquals(client:getScene().ploughDesk, nil)
 end)
 
+test("197: a block's plots keep their row on the scene: to every machine, a joining client and the save; a row's have none", function()
+    local world = setup()
+    refusalWorld(world)
+    world.eventKind = "show"
+    world.auction = { id = 2, fieldId = 6 }
+    local field = { getId = function() return 6 end, getOwner = function() return 0 end }
+    g_fieldManager = { getFieldById = function(_, id) return id == 6 and field or nil end }
+    TCAuctionCrowd.getFieldPolygon = function()
+        return { { x = 0, z = 0 }, { x = 300, z = 0 }, { x = 300, z = 160 }, { x = 0, z = 160 } }
+    end
+    TheContractorFallenTree = { sampleRoads = function() return {} end }
+    local plots = {
+        { cx = 0, cz = 0, angle = 0, half = 17.5, row = 1 }, { cx = 45, cz = 0, angle = 0, half = 17.5, row = 1 },
+        { cx = 0, cz = 53, angle = 0, half = 17.5, row = 2 }, { cx = 45, cz = 53, angle = 0, half = 17.5, row = 2 },
+    }
+    world.site:startOpen(6, "show", 2, { keepGround = true, plots = plots })
+    local function rows(scene)
+        local list = {}
+        for _, plot in ipairs(scene.plots) do
+            table.insert(list, tostring(plot.row))
+        end
+        return table.concat(list, ",")
+    end
+    assertEquals(rows(world.site:getScene()), "1,1,2,2")
+
+    local stream = world:newStream()
+    world.site:writeInitialClientState(stream)
+    local client = TheContractorAuctionSite.new()
+    client:readInitialClientState(stream)
+    assertEquals(rows(client:getScene()), "1,1,2,2")
+    assertNear(client:getScene().plots[3].cz, 53, 0.001)
+
+    local xmlFile = {}
+    world.site:saveToXmlFile(xmlFile)
+    local loaded = TheContractorAuctionSite.new()
+    g_currentMission.TheContractor.AuctionSite = loaded
+    loaded:loadFromXMLFile(xmlFile)
+    assertEquals(rows(loaded:getScene()), "1,1,2,2")
+
+    -- Plots with no row (a scene from before 197) have none on the wire.
+    world.site:clear()
+    world.site:startOpen(6, "show", 2, { keepGround = true,
+        plots = { { cx = 0, cz = 0, angle = 0, half = 17.5 }, { cx = 45, cz = 0, angle = 0, half = 17.5 } } })
+    stream = world:newStream()
+    world.site:writeInitialClientState(stream)
+    client = TheContractorAuctionSite.new()
+    client:readInitialClientState(stream)
+    assertEquals(rows(client:getScene()), "nil,nil")
+end)
+
 test("192: the ploughing match sponsor's banners ride on an open site's scene: to every machine, a joining client and the save", function()
     local world = setup()
     refusalWorld(world)
