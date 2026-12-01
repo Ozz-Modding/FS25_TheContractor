@@ -219,12 +219,15 @@ function TCFieldPreparation.putDownGrass(field, area)
 end
 
 -- 164: the crop a ploughing match's stubble is of: the field's own (by
--- name, from its snapshot) if it has a cut state, else wheat's. Returns
--- the fruit type, or nil if there's neither.
+-- name, from its snapshot) if it has a cut state, else wheat's. Never a
+-- grass (a map's too): cut grass is what putDownGrass lays over the whole
+-- site, so the plots wouldn't show on a grass field. Returns the fruit
+-- type, or nil if there's neither.
 function TCFieldPreparation.getStubbleCrop(fruitTypeName)
     local fruitType = fruitTypeName ~= nil and fruitTypeName ~= "UNKNOWN" and
         g_fruitTypeManager:getFruitTypeByName(fruitTypeName) or nil
-    if fruitType ~= nil and fruitType.cutState ~= nil and fruitType.cutState > 0 then
+    if fruitType ~= nil and fruitType.cutState ~= nil and fruitType.cutState > 0 and
+            not TheContractorJobGeneration.isGrass(fruitType.index) then
         return fruitType
     end
     fruitType = g_fruitTypeManager:getFruitTypeByName("WHEAT")

@@ -4,14 +4,17 @@
 -- that sets its own settings (below) and fills in the hooks; this holds
 -- the day's life:
 --
---   The schedule (server): on the first day of each month, a roll
---     (getChanceAfter): none for MIN_GAP_MONTHS after the kind's last one
---     ended, then a chance that grows each month. A hit announces one
---     LEAD_MONTHS ahead (in months, so it scales with days per period) on a
---     day in one of EVENT_PERIODS (the game's seasonal periods). A kind
---     with no ANNOUNCE_CHANCE_BASE never rolls (the console's only). Never
---     while any kind has one (tc.PublicEvents: one at a time, whatever the
---     kind, from announcement to clear-up).
+--   The schedule (server): one roll a month (getChanceAfter): none for
+--     MIN_GAP_MONTHS after the kind's last one ended, then a chance that
+--     grows each month. A hit announces one LEAD_MONTHS ahead (in months, so
+--     it scales with days per period) on a day in one of EVENT_PERIODS (the
+--     game's seasonal periods). A kind with no ANNOUNCE_CHANCE_BASE never
+--     rolls (the console's only). Never while any kind has one
+--     (tc.PublicEvents: one at a time, whatever the kind, from announcement
+--     to clear-up). The roll's on the month's first day; one kept from it by
+--     another kind's day (or that kind's held month) is taken on the first
+--     day it can be that month instead (182, rolledPeriodIndex), so the
+--     show's long announcement doesn't cost the auction its autumn sales.
 --   The site (server) is chosen at the announcement: a field nobody's farm
 --     owns, held by a farmer (110, the host), with no live job, by the
 --     kind's pickSite. From the announcement it's protected (Jobs:
@@ -87,6 +90,11 @@ function TheContractorEventDay.new(mt)
     -- one ended or was called off (nil: none yet on this save).
     self.nextId = 1
     self.lastEndedPeriodIndex = nil
+    -- Server (182): the month (absolute period index) whose roll was last
+    -- taken, so a month's roll kept from its first day can be taken later
+    -- in it (isRollDue); nil: none yet on this save.
+    self.rolledPeriodIndex = nil
+    self.rollStateChecked = false
     -- Every machine with a map: the site's marker, rebuilt on the next
     -- update after the event changes; and the field this machine put a
     -- crowd on.
@@ -418,9 +426,24 @@ function TheContractorEventDay:onDayChanged()
         if self.event ~= nil then
             self:onNewDay(self.event)
         end
-    elseif g_currentMission.environment.currentDayInPeriod == 1 then
+    elseif self:isRollDue() then
         self:rollAnnouncement(math.random)
     end
+end
+
+-- Server (182): whether this month's roll is still to be taken. A save
+-- without rolledPeriodIndex (new, or from before 182) whose first day
+-- change this session isn't a month's first counts that month's roll as
+-- taken, as it was before.
+function TheContractorEventDay:isRollDue()
+    local periodIndex = TCCalendar.getPeriodIndex()
+    if not self.rollStateChecked then
+        self.rollStateChecked = true
+        if self.rolledPeriodIndex == nil and g_currentMission.environment.currentDayInPeriod ~= 1 then
+            self.rolledPeriodIndex = periodIndex
+        end
+    end
+    return self.rolledPeriodIndex == nil or self.rolledPeriodIndex < periodIndex
 end
 
 function TheContractorEventDay:onHourChanged()
@@ -452,17 +475,19 @@ end
 
 -- Server: the month's roll. Returns the event announced, or nil. 165: never
 -- in a month another kind holds for its own announcement (HOLDS_PERIODS).
+-- 182: the month's roll counts as taken (rolledPeriodIndex) only once
+-- neither of those kept it from rolling.
 function TheContractorEventDay:rollAnnouncement(random)
     if self.event ~= nil or self.ANNOUNCE_CHANCE_BASE == nil or self:getOtherEvent() ~= nil then
         return nil
     end
+    local periodIndex = TCCalendar.getPeriodIndex()
     local publicEvents = g_currentMission.TheContractor.PublicEvents
     if publicEvents ~= nil and publicEvents.getHoldingKind ~= nil and
-            publicEvents:getHoldingKind(self, g_currentMission.environment.currentPeriod,
-                TCCalendar.getPeriodIndex()) ~= nil then
+            publicEvents:getHoldingKind(self, g_currentMission.environment.currentPeriod, periodIndex) ~= nil then
         return nil
     end
-    local periodIndex = TCCalendar.getPeriodIndex()
+    self.rolledPeriodIndex = periodIndex
     -- A save's first: counted as if one had ended just long enough ago.
     if self.lastEndedPeriodIndex == nil then
         self.lastEndedPeriodIndex = periodIndex - self.MIN_GAP_MONTHS
@@ -998,6 +1023,9 @@ function TheContractorEventDay:saveToXmlFile(xmlFile)
     if self.lastEndedPeriodIndex ~= nil then
         setXMLInt(xmlFile, key .. "#lastEndedPeriodIndex", self.lastEndedPeriodIndex)
     end
+    if self.rolledPeriodIndex ~= nil then
+        setXMLInt(xmlFile, key .. "#rolledPeriodIndex", self.rolledPeriodIndex)
+    end
     local event = self.event
     if event == nil then
         return
@@ -1027,6 +1055,7 @@ function TheContractorEventDay:loadFromXMLFile(xmlFile)
     local key = TheContractor.SaveKey .. "." .. self.SAVE_KEY
     self.nextId = getXMLInt(xmlFile, key .. "#nextId") or 1
     self.lastEndedPeriodIndex = getXMLInt(xmlFile, key .. "#lastEndedPeriodIndex")
+    self.rolledPeriodIndex = getXMLInt(xmlFile, key .. "#rolledPeriodIndex")
     local eventKey = key .. "." .. self.SAVE_EVENT_KEY
     local id = getXMLInt(xmlFile, eventKey .. "#id")
     if id == nil then

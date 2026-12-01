@@ -285,6 +285,62 @@ test("its months are held from the auction while it's due, and no site means no 
     assertEquals(tc.Show:getEvent(), nil)
 end)
 
+test("182: the auction's month's roll kept from its first day by the show is taken once the show's gone", function()
+    local world = setup()
+    local tc = world.tc
+    tc.AuctionSite.getCandidates = function() return { { fieldId = SHOW_FIELD, problems = {} } } end
+    setDay(21)
+    assertTrue(tc.Show:rollAnnouncement(always) ~= nil)
+    -- Long enough since the last sale for a sure roll.
+    tc.Auctions.lastEndedPeriodIndex = -20
+    local realRandom = math.random
+    math.random = function(...)
+        if select("#", ...) == 0 then
+            return 0
+        end
+        return realRandom(...)
+    end
+
+    -- Period 6's first day, the show's: kept from rolling, and still due.
+    setDay(51)
+    tc.Auctions:onDayChanged()
+    assertEquals(tc.Auctions:getAuction(), nil)
+    assertTrue(tc.Auctions:isRollDue())
+
+    -- The show gone, the next day's the month's roll: a sale in autumn.
+    tc.Show:cancel(false)
+    setDay(52)
+    tc.Auctions:onDayChanged()
+    math.random = realRandom
+    local auction = tc.Auctions:getAuction()
+    assertTrue(auction ~= nil)
+    local saleIndex = TCCalendar.getDayInfo(auction.day)
+    assertTrue(saleIndex == 8 or saleIndex == 9, "sale in period " .. saleIndex)
+    assertEquals(tc.Auctions.rolledPeriodIndex, 6)
+    assertEquals(tc.Auctions:isRollDue(), false)
+end)
+
+test("182: a month's roll is taken once, and a save loaded part way through a month has had it", function()
+    local world = setup()
+    local tc = world.tc
+    tc.Show.lastEndedPeriodIndex = 0
+    tc.Auctions.lastEndedPeriodIndex = 0
+    setDay(13)
+    assertEquals(tc.Auctions:isRollDue(), false, "first day change mid-month: the month's roll counts as taken")
+    setDay(21)
+    assertTrue(tc.Auctions:isRollDue())
+    assertEquals(tc.Auctions:rollAnnouncement(function() return 0.99 end), nil, "a miss")
+    assertEquals(tc.Auctions:isRollDue(), false, "no second roll that month")
+    setDay(31)
+    assertTrue(tc.Auctions:isRollDue())
+
+    local xmlFile = {}
+    tc.Auctions:saveToXmlFile(xmlFile)
+    local loaded = TheContractorAuctions.new()
+    loaded:loadFromXMLFile(xmlFile)
+    assertEquals(loaded.rolledPeriodIndex, 3)
+end)
+
 -- The run ------------------------------------------------------------------------------------
 
 test("announced: its plan kept, both fields protected, the entry days planned, every company told", function()
