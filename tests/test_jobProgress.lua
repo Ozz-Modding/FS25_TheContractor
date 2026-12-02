@@ -241,3 +241,30 @@ test("a shallow field's progress is the share of it done", function()
     end
     assertNear(job.completionPercentage, 50, 1e-9)
 end)
+
+-- Reported: a fertilize job stayed at 0% however much was spread. A pass
+-- can raise the spray level more than one (Precision Farming's rate), so
+-- any level above the start counts, not the next one alone.
+test("a fertilize job counts every spray level above its start", function()
+    local world = setup()
+    local compares = {}
+    DensityMapFilter = {
+        new = function()
+            return {
+                setValueCompareParams = function(_, compareType, a, b)
+                    table.insert(compares, { compareType, a, b })
+                end,
+            }
+        end,
+    }
+    g_currentMission.fieldGroundSystem.getMaxValue = function() return 3 end
+    local job = addJob(world, "fertilize")
+    job.startState = 0
+
+    TCJobProgress.update(TCJobProgress.POLL_INTERVAL_MS)
+
+    assertEquals(#compares, 1)
+    assertEquals(compares[1][1], DensityValueCompareType.BETWEEN)
+    assertEquals(compares[1][2], 1)
+    assertEquals(compares[1][3], 3)
+end)

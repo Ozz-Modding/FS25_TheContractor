@@ -27,6 +27,15 @@
 -- a match. Every machine runs its own refresh from its own synced job data,
 -- same as TCJobProgress: clients check access too (WorkArea's
 -- getTypedNetworkAreas).
+--
+-- A workable job's farmland also counts as one with a mission running on it
+-- (MissionManager:getIsMissionRunningOnFarmland), which other mods ask to
+-- tell contract work apart: FS25_MoistureSystem's tedder makes hay straight
+-- away there, as vanilla's does, rather than leaving grass to dry (a tedder
+-- job counts the fresh windrow left, so it stalled), and its harvests and
+-- mowing get the crop's ideal moisture. Vanilla asks it too, refusing to buy
+-- or sell farmland with a contract running on it, so a customer's farmland
+-- can't change hands mid-job either.
 
 TCFieldAccess = {}
 
@@ -34,10 +43,13 @@ TCFieldAccess.REFRESH_INTERVAL_MS = 1000
 
 -- farmId -> { { farmlandId, boundary = { {x, z}, ... }, workAreaTypes = { [type] = true } }, ... }
 local sitesByFarm = {}
+-- farmlandId -> true, for any farm's workable job
+local jobFarmlandIds = {}
 local accumulatedMs = 0
 
 function TCFieldAccess.reset()
     sitesByFarm = {}
+    jobFarmlandIds = {}
     accumulatedMs = 0
 end
 
@@ -71,12 +83,14 @@ function TCFieldAccess.refresh()
     end
 
     local result = {}
+    local farmlandIds = {}
     for _, farm in ipairs(g_farmManager:getFarms()) do
         for _, job in ipairs(tc.Jobs:getAllJobs(farm.farmId)) do
             if TCFieldAccess.isJobWorkable(job) then
                 local field = g_fieldManager:getFieldById(job.fieldId)
                 local farmland = field ~= nil and field:getFarmland() or nil
                 if farmland ~= nil then
+                    farmlandIds[farmland.id] = true
                     result[farm.farmId] = result[farm.farmId] or {}
                     table.insert(result[farm.farmId], {
                         farmlandId = farmland.id,
@@ -88,6 +102,7 @@ function TCFieldAccess.refresh()
         end
     end
     sitesByFarm = result
+    jobFarmlandIds = farmlandIds
 end
 
 function TCFieldAccess.update(dt)
@@ -120,6 +135,12 @@ function TCFieldAccess.isJobSiteAt(farmId, x, z, workAreaType)
     return false
 end
 
+-- Any farm's workable job on this farmland (a Farmland, as vanilla's check
+-- takes).
+function TCFieldAccess.isJobFarmland(farmland)
+    return farmland ~= nil and jobFarmlandIds[farmland.id] == true
+end
+
 -- Class-level patch, same as DisableVanillaContracts' - MissionManager
 -- outlives any one savegame. Installed as the scripts are sourced and again
 -- at every mission start (TheContractor:onStartMission), once every mod has
@@ -131,18 +152,28 @@ end
 -- wrapped ours and calls through to it never loops back into itself.
 function TCFieldAccess.install()
     local current = MissionManager.getIsMissionWorkAllowed
-    if current ~= nil and current == TCFieldAccess.installedCheck then
-        return
+    if current == nil or current ~= TCFieldAccess.installedCheck then
+        local function getIsMissionWorkAllowed(self, farmId, x, z, workAreaType, vehicle)
+            if current ~= nil and current(self, farmId, x, z, workAreaType, vehicle) then
+                return true
+            end
+            return TCFieldAccess.isJobSiteAt(farmId, x, z, workAreaType)
+        end
+        TCFieldAccess.installedCheck = getIsMissionWorkAllowed
+        MissionManager.getIsMissionWorkAllowed = getIsMissionWorkAllowed
     end
 
-    local function getIsMissionWorkAllowed(self, farmId, x, z, workAreaType, vehicle)
-        if current ~= nil and current(self, farmId, x, z, workAreaType, vehicle) then
-            return true
+    local currentRunning = MissionManager.getIsMissionRunningOnFarmland
+    if currentRunning == nil or currentRunning ~= TCFieldAccess.installedRunningCheck then
+        local function getIsMissionRunningOnFarmland(self, farmland)
+            if currentRunning ~= nil and currentRunning(self, farmland) then
+                return true
+            end
+            return TCFieldAccess.isJobFarmland(farmland)
         end
-        return TCFieldAccess.isJobSiteAt(farmId, x, z, workAreaType)
+        TCFieldAccess.installedRunningCheck = getIsMissionRunningOnFarmland
+        MissionManager.getIsMissionRunningOnFarmland = getIsMissionRunningOnFarmland
     end
-    TCFieldAccess.installedCheck = getIsMissionWorkAllowed
-    MissionManager.getIsMissionWorkAllowed = getIsMissionWorkAllowed
 end
 
 TCFieldAccess.install()

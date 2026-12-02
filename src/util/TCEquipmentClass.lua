@@ -462,6 +462,29 @@ local function fitsRig(implement, vehicles, tractors)
     return false
 end
 
+-- Whether `carrier` should be offered for `implement`, with `tractors` the
+-- farm's tractors and power units: only when the implement can't go on
+-- any of them itself (a seeder that only mounts on a power harrow), or
+-- for a seeder, a cultivator it fits (a harrow it may also go on). Not
+-- every machine the implement happens to hitch to: a trailed sprayer fits
+-- the rear hitch of most of a fleet. No tractors, no carriers (the job's
+-- missing a tractor anyway).
+function TCEquipmentClass.isCarrierFor(carrier, implement, tractors)
+    if #tractors == 0 or TCEquipmentClass.isSelfPropelled(implement) or
+        not TCEquipmentClass.canCarry(carrier, implement) then
+        return false
+    end
+    if implement.spec_sowingMachine ~= nil and carrier.spec_cultivator ~= nil then
+        return true
+    end
+    for _, tractor in ipairs(tractors) do
+        if hitchesTo(tractor, implement) ~= false then
+            return false
+        end
+    end
+    return true
+end
+
 -- What part a vehicle can play in a job, or nil if none:
 -- "harvester" | "header" | "implement" | "seedTank" | "tractor". jobDef is
 -- a TheContractorJobGeneration.JOB_TYPES entry.

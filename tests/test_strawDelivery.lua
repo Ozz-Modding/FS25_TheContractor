@@ -81,7 +81,7 @@ local function setup()
             return "bale" .. index .. ".xml"
         end,
         getBaleDescByIndex = function()
-            return { diameter = 1.5, height = 0.9 }
+            return { diameter = 1.5, width = 1.2, height = 0.9 }
         end,
         getIsRoundBale = function(_, index)
             return world.bales[index].isRoundbale
@@ -257,7 +257,10 @@ local function addField(world, areaHa)
     Bale = {
         new = function()
             local bale = { fillLevel = 0 }
-            function bale:loadFromConfigXML() return true end
+            function bale:loadFromConfigXML(_, x, y, z, rx, ry, rz)
+                self.y, self.rotX, self.rotZ = y, rx, rz
+                return true
+            end
             function bale:setFillType(fillTypeIndex) self.fillType = fillTypeIndex end
             function bale:setFillLevel(level) self.fillLevel = level end
             function bale:getFillLevel() return self.fillLevel end
@@ -411,6 +414,33 @@ test("a straw delivery lays out whole straw bales owned by the job's farm", func
         assertEquals(bale.fillType, FillType.STRAW, "fill type")
         assertEquals(bale.fillLevel, STRAW_CAPACITY, "fill level")
         assertEquals(bale.ownerFarmId, 3, "owner")
+    end
+end)
+
+test("a straw delivery's round bales stand on end, square ones lie flat", function()
+    local world = setup()
+    local station = addStation(world, { name = "Dairy", price = 0.6 })
+    addField(world, 1)
+    local job = addJob(world, "strawDelivery", true)
+    TCHaulage.setDeliveryStation(job, station)
+
+    TCFieldPreparation.prepareFieldForJob(job)
+    for _, uniqueId in ipairs(job.spawnedBaleIds) do
+        local bale = world.items[uniqueId]
+        assertNear(bale.rotZ, math.pi * 0.5, 0.0001, "round bale turned onto its end")
+        assertEquals(bale.rotX, 0, "no pitch")
+        assertNear(bale.y, 0.6, 0.0001, "half its width off the ground")
+    end
+
+    world.bales = { { isRoundbale = false, fillType = FillType.STRAW, capacity = STRAW_CAPACITY } }
+    local squareJob = addJob(world, "strawDelivery", true)
+    TCHaulage.setDeliveryStation(squareJob, station)
+    TCFieldPreparation.prepareFieldForJob(squareJob)
+    assertTrue(#squareJob.spawnedBaleIds > 0, "square bales laid")
+    for _, uniqueId in ipairs(squareJob.spawnedBaleIds) do
+        local bale = world.items[uniqueId]
+        assertEquals(bale.rotZ, 0, "square bale not turned")
+        assertNear(bale.y, 0.45, 0.0001, "half its height off the ground")
     end
 end)
 

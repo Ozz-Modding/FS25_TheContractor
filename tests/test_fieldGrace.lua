@@ -19,7 +19,10 @@ local function setup()
     }
     TCVehicleIds = { saveList = function() end, loadList = function() return {} end }
     WorkAreaType = { CULTIVATOR = 1, SOWINGMACHINE = 2, PLOW = 3, BALER = 4 }
-    MissionManager = { getIsMissionWorkAllowed = function() return false end }
+    MissionManager = {
+        getIsMissionWorkAllowed = function() return false end,
+        getIsMissionRunningOnFarmland = function() return false end,
+    }
     g_currentMission.environment = { currentMonotonicDay = 10, dayTime = 0 }
 
     -- Field 7: a 100 x 100 m square on farmland 5. Farmland 5 runs on to
@@ -168,6 +171,56 @@ test("installing again over a mod that calls through to ours neither loops nor s
 
     assertTrue(canWork(1, 50, 50, WorkAreaType.CULTIVATOR))
     assertEquals(calls, 1)
+end)
+
+-- A mission running on the farmland -----------------------------------------
+
+-- Vanilla's check, as FS25_MoistureSystem's tedder and cutter ask it.
+local function isRunning(farmlandId)
+    return MissionManager.getIsMissionRunningOnFarmland({}, { id = farmlandId })
+end
+
+test("a workable job's farmland has a mission running on it", function()
+    local world, tc = setup()
+    addJob(tc, { jobType = "tedder" })
+    TCFieldAccess.refresh()
+
+    assertTrue(isRunning(5), "the job's farmland")
+    assertTrue(not isRunning(6), "another farmland")
+    assertTrue(not MissionManager.getIsMissionRunningOnFarmland({}, nil), "no farmland")
+end)
+
+test("an offer, or a completed job past its grace period, runs nothing", function()
+    local world, tc = setup()
+    local job = addJob(tc, { jobType = "tedder", state = TheContractorJob.STATE.ACCEPTED })
+    TCFieldAccess.refresh()
+    assertTrue(not isRunning(5), "accepted but not allocated")
+
+    job.state = TheContractorJob.STATE.IN_PROGRESS
+    TCFieldAccess.refresh()
+    assertTrue(isRunning(5), "in progress")
+
+    job.state = TheContractorJob.STATE.COMPLETED
+    TCFieldAccess.refresh()
+    assertTrue(not isRunning(5), "completed")
+end)
+
+test("a vanilla mission running still counts, and ours goes back on top at mission start", function()
+    local world, tc = setup()
+    TCFieldAccess.refresh()
+
+    MissionManager.getIsMissionRunningOnFarmland = function(_, farmland) return farmland.id == 6 end
+    TCFieldAccess.install()
+    assertTrue(isRunning(6), "the replaced check's answer")
+    assertTrue(not isRunning(5), "no job yet")
+
+    addJob(tc, { jobType = "tedder" })
+    TCFieldAccess.refresh()
+    assertTrue(isRunning(5), "ours")
+
+    local installed = MissionManager.getIsMissionRunningOnFarmland
+    TCFieldAccess.install()
+    assertEquals(MissionManager.getIsMissionRunningOnFarmland, installed, "a second install is a no-op")
 end)
 
 -- Who gets one --------------------------------------------------------------

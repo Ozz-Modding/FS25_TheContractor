@@ -572,8 +572,11 @@ end
 -- owner (no one, for the unowned land contracts go to), so our wrapper can
 -- work them but nobody can sell them. A straw delivery's (067) are the
 -- job's farm's: its player has to be able to load them (in MP too), and
--- the delivery tracker counts what the bale's owner sells.
-local function spawnBales(job, field, baleIndex, fruitTypeIndex, fillTypeIndex, ownerFarmId)
+-- the delivery tracker counts what the bale's owner sells. With standOnEnd
+-- (the straw delivery's) a round bale stands on a flat end rather than its
+-- side, so it can't roll away downhill; a wrap job's lie as vanilla's do,
+-- for the wrapper.
+local function spawnBales(job, field, baleIndex, fruitTypeIndex, fillTypeIndex, ownerFarmId, standOnEnd)
     if baleIndex == nil then
         finishSpawn(job, 0, "bales")
         return
@@ -595,15 +598,24 @@ local function spawnBales(job, field, baleIndex, fruitTypeIndex, fillTypeIndex, 
         local x = sx + dirX * length * fraction
         local z = sz + dirZ * length * fraction
         local rotY = MathUtil.getYRotationFromDirection(dirX, dirZ) + math.pi * 0.5
+        local rotZ = 0
         local size = baleDesc.diameter
         if not isRoundbale then
             rotY = rotY + math.pi * 0.5
             size = baleDesc.height
+        elseif standOnEnd then
+            -- A round bale's axis is its local X (its width): a quarter
+            -- turn about Z stands it up. It's round about that axis, so
+            -- its heading doesn't matter, and none keeps the turn upright
+            -- whatever order the engine applies the angles in.
+            rotY = 0
+            rotZ = math.pi * 0.5
+            size = baleDesc.width
         end
         local y = getTerrainHeightAtWorldPos(g_terrainNode, x, 0, z) + size * 0.5
 
         local bale = Bale.new(true, g_client ~= nil)
-        if bale:loadFromConfigXML(xmlFilename, x, y, z, 0, rotY, 0) then
+        if bale:loadFromConfigXML(xmlFilename, x, y, z, 0, rotY, rotZ) then
             bale:setFillType(fillTypeIndex)
             bale:setFillLevel(capacity)
             bale:setOwnerFarmId(ownerFarmId, true)
@@ -706,7 +718,7 @@ function TCFieldPreparation.prepareFieldForJob(job)
             return false
         end
         prepareCutCrop(field, fruitTypeIndex)
-        spawnBales(job, field, TCFieldPreparation.getStrawBaleIndex(), fruitTypeIndex, FillType.STRAW, job.farmId)
+        spawnBales(job, field, TCFieldPreparation.getStrawBaleIndex(), fruitTypeIndex, FillType.STRAW, job.farmId, true)
     elseif jobType == "fertilize" then
         fieldState.sprayType = FieldSprayType.NONE
         fieldState.sprayLevel = job.startState or fieldState.sprayLevel

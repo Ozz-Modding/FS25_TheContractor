@@ -211,3 +211,44 @@ test("at dispatch the seeder on a job's harrow isn't left in the yard", function
     hitch(harrow, seeder, 1)
     assertEquals(#TCJobSiteSetup.detachForeignImplements(jobWith(tractor, harrow, seeder)), 0)
 end)
+
+-- Reported: every implement on the farm was offered for a fertilize job.
+-- A trailed sprayer hitches to the rear tow hitch of most machines, and
+-- each of those was listed as its carrier. It goes on the tractor itself,
+-- so nothing carries it.
+test("an implement that goes on a tractor itself has no carriers offered", function()
+    local world = setup()
+    local tractor = addTractor(world)
+    tractor.joints[3] = { jointType = "trailer", attacherJointDirection = -1 }
+    local sprayer = addMachine(world, "Sprayer", "trailer", { { capacity = 1000, supported = { 1 } } })
+    sprayer.spec_sprayer = { fillUnitIndex = 1 }
+    sprayer.spec_attacherJoints = {}
+    local trailer = addMachine(world, "Trailer", "trailer")
+    trailer.spec_attacherJoints = {}
+    trailer.joints = { { jointType = "trailer", attacherJointDirection = -1 } }
+    assertTrue(TCEquipmentClass.canCarry(trailer, sprayer), "it would hitch to the trailer")
+
+    TCJobSupplies = { getProductFillTypes = function() return { 1 } end }
+    local job = { jobType = "fertilize", getFruitTypeIndex = function() return nil end }
+    local allocation = { isVehicleFree = function() return true end }
+    local listed = {}
+    for _, entry in ipairs(TheContractorAllocation.getEligibleImplements(allocation, 1, job)) do
+        listed[entry.vehicle] = entry.role
+    end
+    assertEquals(listed[sprayer], "implement")
+    assertEquals(listed[trailer], nil)
+end)
+
+test("a seeder that also fits the tractor still has its harrow offered", function()
+    local world = setup()
+    addTractor(world)
+    local seeder, harrow = addSeeder(world, "implement"), addHarrow(world, "implement")
+    local job = { jobType = "sow", getFruitTypeIndex = function() return WHEAT end }
+    local allocation = { isVehicleFree = function() return true end }
+    local listed = {}
+    for _, entry in ipairs(TheContractorAllocation.getEligibleImplements(allocation, 1, job)) do
+        listed[entry.vehicle] = entry.role
+    end
+    assertEquals(listed[seeder], "implement")
+    assertEquals(listed[harrow], "carrier")
+end)

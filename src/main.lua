@@ -26,6 +26,7 @@ source(TheContractor.dir .. "src/util/TCEquipmentVisibility.lua")
 source(TheContractor.dir .. "src/util/TCFieldPreparation.lua")
 source(TheContractor.dir .. "src/util/TCFieldAccess.lua")
 source(TheContractor.dir .. "src/util/TCJobFieldMask.lua")
+source(TheContractor.dir .. "src/util/TCPrecisionFarming.lua")
 source(TheContractor.dir .. "src/util/TCVehicleLock.lua")
 source(TheContractor.dir .. "src/util/TCJobSiteSetup.lua")
 source(TheContractor.dir .. "src/util/TCHitchExplain.lua")
@@ -572,6 +573,9 @@ function TheContractor:loadMap()
     -- 037: staff-driver hooks - vanilla AI Helper starts always, plus
     -- AutoDrive/Courseplay for whichever of the two is loaded.
     TheContractorDrivers.installHooks()
+
+    -- Precision Farming treats a job's field as a contract's.
+    TCPrecisionFarming.install()
 
     g_gui:loadProfiles(TheContractor.dir .. "src/gui/guiProfiles.xml")
     -- The help pages' icons (modDesc's helpLines, tcHelpIcons.<page>).

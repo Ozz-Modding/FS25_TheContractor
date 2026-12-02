@@ -174,17 +174,29 @@ local function createWindrowModifier(state, job)
     return modifier, filter
 end
 
--- Mirrors FertilizeMission:createModifier — the spray level one up from
--- where the job started (FertilizeMission.tryGenerateMission's target).
+-- After FertilizeMission:createModifier — the spray level one up from
+-- where the job started (FertilizeMission.tryGenerateMission's target),
+-- or higher: vanilla's counts that level alone, but a pass can raise it
+-- more than one (FSDensityMapUtil.updateFertilizerArea adds one per unit
+-- of sprayAmount, which Precision Farming's rate control sets), and the
+-- field was set to the start level when the job was allocated, so
+-- anything above it is the job's.
 local function createFertilizeModifier(state, job)
     if job.startState == nil then
         return nil
     end
-    local mapId, firstChannel, numChannels = g_currentMission.fieldGroundSystem:getDensityMapData(FieldDensityMap
-        .SPRAY_LEVEL)
+    local fieldGroundSystem = g_currentMission.fieldGroundSystem
+    local mapId, firstChannel, numChannels = fieldGroundSystem:getDensityMapData(FieldDensityMap.SPRAY_LEVEL)
     local modifier = DensityMapModifier.new(mapId, firstChannel, numChannels, g_terrainNode)
     local filter = DensityMapFilter.new(modifier)
-    filter:setValueCompareParams(DensityValueCompareType.EQUAL, job.startState + 1)
+    local target = job.startState + 1
+    local maxValue = fieldGroundSystem.getMaxValue ~= nil and fieldGroundSystem:getMaxValue(FieldDensityMap.SPRAY_LEVEL)
+        or nil
+    if maxValue ~= nil and maxValue > target then
+        filter:setValueCompareParams(DensityValueCompareType.BETWEEN, target, maxValue)
+    else
+        filter:setValueCompareParams(DensityValueCompareType.EQUAL, target)
+    end
     return modifier, filter
 end
 
