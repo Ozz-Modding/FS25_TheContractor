@@ -427,8 +427,8 @@ test("a straw delivery's round bales stand on end, square ones lie flat", functi
     TCFieldPreparation.prepareFieldForJob(job)
     for _, uniqueId in ipairs(job.spawnedBaleIds) do
         local bale = world.items[uniqueId]
-        assertNear(bale.rotZ, math.pi * 0.5, 0.0001, "round bale turned onto its end")
-        assertEquals(bale.rotX, 0, "no pitch")
+        assertNear(bale.rotX, math.pi * 0.5, 0.0001, "round bale tipped onto its end")
+        assertEquals(bale.rotZ, 0, "no roll about its own axis")
         assertNear(bale.y, 0.6, 0.0001, "half its width off the ground")
     end
 
@@ -439,6 +439,7 @@ test("a straw delivery's round bales stand on end, square ones lie flat", functi
     assertTrue(#squareJob.spawnedBaleIds > 0, "square bales laid")
     for _, uniqueId in ipairs(squareJob.spawnedBaleIds) do
         local bale = world.items[uniqueId]
+        assertEquals(bale.rotX, 0, "square bale not tipped")
         assertEquals(bale.rotZ, 0, "square bale not turned")
         assertNear(bale.y, 0.45, 0.0001, "half its height off the ground")
     end

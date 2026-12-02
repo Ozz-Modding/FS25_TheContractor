@@ -425,7 +425,7 @@ end
 function TCFieldPreparation.getJobWindrowFillType(job)
     local fruitTypeIndex = job:getFruitTypeIndex()
     local grassWindrows = TheContractorJobGeneration.getGrassWindrows(fruitTypeIndex)
-    if job.jobType == "tedder" then
+    if job.jobType == "tedder" or job.jobType == "mow" then
         return grassWindrows ~= nil and grassWindrows.fresh or FillType.GRASS_WINDROW
     end
     return TheContractorJobGeneration.getBaleWindrowFillType(fruitTypeIndex)
@@ -598,24 +598,25 @@ local function spawnBales(job, field, baleIndex, fruitTypeIndex, fillTypeIndex, 
         local x = sx + dirX * length * fraction
         local z = sz + dirZ * length * fraction
         local rotY = MathUtil.getYRotationFromDirection(dirX, dirZ) + math.pi * 0.5
-        local rotZ = 0
+        local rotX = 0
         local size = baleDesc.diameter
         if not isRoundbale then
             rotY = rotY + math.pi * 0.5
             size = baleDesc.height
         elseif standOnEnd then
-            -- A round bale's axis is its local X (its width): a quarter
-            -- turn about Z stands it up. It's round about that axis, so
-            -- its heading doesn't matter, and none keeps the turn upright
-            -- whatever order the engine applies the angles in.
+            -- A round bale's axis is its local Z (its width, as vanilla's
+            -- BaleManager debug box has it): a quarter turn about X stands
+            -- it up. It's round about that axis, so its heading doesn't
+            -- matter, and none keeps the turn upright whatever order the
+            -- engine applies the angles in.
             rotY = 0
-            rotZ = math.pi * 0.5
+            rotX = math.pi * 0.5
             size = baleDesc.width
         end
         local y = getTerrainHeightAtWorldPos(g_terrainNode, x, 0, z) + size * 0.5
 
         local bale = Bale.new(true, g_client ~= nil)
-        if bale:loadFromConfigXML(xmlFilename, x, y, z, 0, rotY, rotZ) then
+        if bale:loadFromConfigXML(xmlFilename, x, y, z, rotX, rotY, 0) then
             bale:setFillType(fillTypeIndex)
             bale:setFillLevel(capacity)
             bale:setOwnerFarmId(ownerFarmId, true)
@@ -982,6 +983,33 @@ TCFieldPreparation.FINISHES = {
     end,
 }
 
+-- Job types whose cut crop is the customer's to take away, so finishField
+-- clears its windrow off the field, as MowMission:getFieldFinishTask does
+-- (clearHeight). Vanilla clears every heap on the field; this clears only
+-- the job's own windrow, so a pile or spill on it (075, 106) stays. A
+-- harvest's straw stays, as vanilla's: it's what a bale job bales.
+TCFieldPreparation.CLEARS_WINDROW = { mow = true }
+
+-- The job's windrow (getJobWindrowFillType) taken off its whole field.
+local function clearWindrow(job, field)
+    local fillTypeIndex = TCFieldPreparation.getJobWindrowFillType(job)
+    local heightType = fillTypeIndex ~= nil and
+        g_densityMapHeightManager:getDensityMapHeightTypeByFillTypeIndex(fillTypeIndex) or nil
+    if heightType == nil then
+        TCLog.warning("TheContractor: job %d (%s) has no windrow to clear off field %d", job.id, job.jobType,
+            job.fieldId)
+        return
+    end
+    local task = FieldUpdateTask.new()
+    task:setField(field)
+    local ofType = DensityMapFilter.new(DensityMapHeightUtil.terrainDetailHeightId,
+        DensityMapHeightUtil.typeFirstChannel, DensityMapHeightUtil.typeNumChannels)
+    ofType:setValueCompareParams(DensityValueCompareType.EQUAL, heightType.index)
+    task:addFilter(ofType)
+    task:clearHeight()
+    g_fieldManager:addFieldUpdateTask(task, true)
+end
+
 -- Server-only. A completed job's field finished off, once any grace period
 -- (076) is over, as vanilla's contracts finish theirs (AbstractFieldMission:
 -- finishField). A job completes at its threshold (the fieldWorkDone
@@ -991,8 +1019,8 @@ TCFieldPreparation.FINISHES = {
 -- next; sown, then offered for sowing). Vanilla writes its whole sampled
 -- state back over the field; this sets only what the job's work changes, so
 -- the rest (spray, lime, weeds, the ground's angle) keeps its own patchwork
--- and windrows stay where they lie. The field's state is read again after,
--- so the next offer sees it.
+-- and windrows stay where they lie, except a mown crop's (CLEARS_WINDROW).
+-- The field's state is read again after, so the next offer sees it.
 function TCFieldPreparation.finishField(job)
     if not g_currentMission:getIsServer() then
         return false
@@ -1015,6 +1043,9 @@ function TCFieldPreparation.finishField(job)
         return false
     end
     g_fieldManager:addFieldUpdateTask(task, true)
+    if TCFieldPreparation.CLEARS_WINDROW[job.jobType] then
+        clearWindrow(job, field)
+    end
     if field.updateState ~= nil then
         field:updateState()
     end

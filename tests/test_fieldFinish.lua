@@ -19,12 +19,19 @@ local function setup()
     g_fruitTypeManager = { getFruitTypeByIndex = function(_, index) return fruits[index] end }
     FieldGroundType = { PLOWED = "PLOWED", CULTIVATED = "CULTIVATED", STUBBLE_TILLAGE = "STUBBLE_TILLAGE" }
     FieldDensityMap = { LIME_LEVEL = "LIME_LEVEL" }
-    DensityValueCompareType = { GREATER = "GREATER" }
+    DensityValueCompareType = { GREATER = "GREATER", EQUAL = "EQUAL" }
     DensityMapFilter = {
         new = function(mapId)
             return { mapId = mapId, setValueCompareParams = function(self, ...) self.compare = { ... } end }
         end,
     }
+    FillType = { GRASS_WINDROW = 31, ALFALFA_WINDROW = 32 }
+    -- Fill type -> height type, the way the density height map knows them.
+    local heightTypes = { [FillType.GRASS_WINDROW] = { index = 7 }, [FillType.ALFALFA_WINDROW] = { index = 8 } }
+    g_densityMapHeightManager = {
+        getDensityMapHeightTypeByFillTypeIndex = function(_, fillTypeIndex) return heightTypes[fillTypeIndex] end,
+    }
+    DensityMapHeightUtil = { terrainDetailHeightId = "heightMap", typeFirstChannel = 0, typeNumChannels = 5 }
     g_currentMission.fieldGroundSystem = {
         getMaxValue = function(_, map) return map == FieldDensityMap.LIME_LEVEL and LIME_MAX or nil end,
     }
@@ -64,7 +71,12 @@ local function setup()
             herbicide = {}, weed = {}, hoe = {}, stonePick = {}, tedder = {}, bale = {},
             emergencyRefuel = { offField = true },
         },
+        getGrassWindrows = function(fruitTypeIndex)
+            return world.grassWindrows[fruitTypeIndex]
+        end,
+        getBaleWindrowFillType = function() return nil end,
     }
+    world.grassWindrows = {}
     world:load("src/util/TCFieldPreparation.lua")
     return world
 end
@@ -80,9 +92,9 @@ end
 
 -- The one task finishField sent, after checking it was applied at once and
 -- the field read again.
-local function finished(world, theJob)
+local function finished(world, theJob, numTasks)
     assertTrue(TCFieldPreparation.finishField(theJob), "finished")
-    assertEquals(#world.tasks, 1, "one task")
+    assertEquals(#world.tasks, numTasks or 1, "tasks sent")
     assertEquals(world.tasks[1].immediate, true, "applied at once")
     assertEquals(world.refreshed[1], 9, "the field read again")
     return world.tasks[1].values
@@ -103,9 +115,9 @@ test("a sow job's field is its crop, just sown, all over", function()
     assertOnly(values, { setField = true, setFruit = true, setGroundType = true })
 end)
 
-test("a mow or harvest job's crop is left cut, its windrows where they lie", function()
+test("a mow or harvest job's crop is left cut", function()
     local world = setup()
-    local values = finished(world, job("mow", { fruitTypeIndex = FruitType.GRASS }))
+    local values = finished(world, job("mow", { fruitTypeIndex = FruitType.GRASS }), 2)
     assertEquals(values.setFruit[1], FruitType.GRASS)
     assertEquals(values.setFruit[2], GRASS_CUT_STATE)
     assertOnly(values, { setField = true, setFruit = true })
@@ -113,6 +125,45 @@ test("a mow or harvest job's crop is left cut, its windrows where they lie", fun
     world = setup()
     values = finished(world, job("harvest", { fruitTypeIndex = FruitType.OAT }))
     assertEquals(values.setFruit[2], OAT_CUT_STATE)
+    assertOnly(values, { setField = true, setFruit = true })
+end)
+
+-- The clearing task after a mow job's finish: its height cleared, only
+-- where the height map holds the given height type.
+local function assertClearsWindrow(world, heightTypeIndex)
+    local task = world.tasks[2]
+    assertEquals(task.immediate, true, "applied at once")
+    assertOnly(task.values, { setField = true, clearHeight = true })
+    assertTrue(task.values.clearHeight ~= nil, "height cleared")
+    assertEquals(#task.filters, 1, "one filter")
+    assertEquals(task.filters[1].mapId, "heightMap")
+    assertEquals(task.filters[1].compare[1], DensityValueCompareType.EQUAL)
+    assertEquals(task.filters[1].compare[2], heightTypeIndex)
+end
+
+test("a mow job's swaths are cleared off the field, as vanilla's mow contract does", function()
+    local world = setup()
+    finished(world, job("mow", { fruitTypeIndex = FruitType.GRASS }), 2)
+    assertClearsWindrow(world, 7)
+end)
+
+test("a map's own grass has its own fresh windrow cleared", function()
+    local world = setup()
+    FruitType.ALFALFA = 3
+    world.grassWindrows[FruitType.ALFALFA] = { fresh = FillType.ALFALFA_WINDROW, dry = 99 }
+    local alfalfa = { index = FruitType.ALFALFA, cutState = 4 }
+    local fruitByIndex = g_fruitTypeManager.getFruitTypeByIndex
+    g_fruitTypeManager.getFruitTypeByIndex = function(manager, index)
+        return index == FruitType.ALFALFA and alfalfa or fruitByIndex(manager, index)
+    end
+    finished(world, job("mow", { fruitTypeIndex = FruitType.ALFALFA }), 2)
+    assertClearsWindrow(world, 8)
+end)
+
+test("a mow job's field is still finished when its windrow has no height type", function()
+    local world = setup()
+    g_densityMapHeightManager.getDensityMapHeightTypeByFillTypeIndex = function() return nil end
+    finished(world, job("mow", { fruitTypeIndex = FruitType.GRASS }), 1)
 end)
 
 test("plow and cultivate leave bare ground of their own kind", function()

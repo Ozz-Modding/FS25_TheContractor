@@ -27,6 +27,7 @@ source(TheContractor.dir .. "src/util/TCFieldPreparation.lua")
 source(TheContractor.dir .. "src/util/TCFieldAccess.lua")
 source(TheContractor.dir .. "src/util/TCJobFieldMask.lua")
 source(TheContractor.dir .. "src/util/TCPrecisionFarming.lua")
+source(TheContractor.dir .. "src/util/TCMoistureSystem.lua")
 source(TheContractor.dir .. "src/util/TCVehicleLock.lua")
 source(TheContractor.dir .. "src/util/TCJobSiteSetup.lua")
 source(TheContractor.dir .. "src/util/TCHitchExplain.lua")
@@ -576,6 +577,8 @@ function TheContractor:loadMap()
 
     -- Precision Farming treats a job's field as a contract's.
     TCPrecisionFarming.install()
+    -- FS25_MoistureSystem doesn't rot a live job's bales.
+    TCMoistureSystem.install()
 
     g_gui:loadProfiles(TheContractor.dir .. "src/gui/guiProfiles.xml")
     -- The help pages' icons (modDesc's helpLines, tcHelpIcons.<page>).
