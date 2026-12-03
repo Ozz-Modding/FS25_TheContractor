@@ -933,7 +933,8 @@ end
 -- What finishField sets over a job type's field: each vanilla mission's
 -- getFieldFinishTask, but only the job's own work (see finishField). Each
 -- returns false when the job doesn't say enough to finish it. Types not here
--- (tedder, bales, deliveries) change no field state to finish.
+-- (tedder, bales, deliveries) change no field state to finish (a tedder
+-- job's windrows still go: CLEARS_WINDROW).
 TCFieldPreparation.FINISHES = {
     harvest = finishCutCrop,
     mow = finishCutCrop,
@@ -983,16 +984,27 @@ TCFieldPreparation.FINISHES = {
     end,
 }
 
--- Job types whose cut crop is the customer's to take away, so finishField
--- clears its windrow off the field, as MowMission:getFieldFinishTask does
--- (clearHeight). Vanilla clears every heap on the field; this clears only
--- the job's own windrow, so a pile or spill on it (075, 106) stays. A
--- harvest's straw stays, as vanilla's: it's what a bale job bales.
-TCFieldPreparation.CLEARS_WINDROW = { mow = true }
+-- The windrows a job type's crop is the customer's to take away in, so
+-- finishField clears them off the field, as MowMission and TedderMission's
+-- getFieldFinishTask do (clearHeight). Vanilla clears every heap on the
+-- field; this clears only the job's own windrows, so a pile or spill on it
+-- (075, 106) stays. A tedder job clears its hay and the fresh grass its
+-- threshold left untedded. A harvest's straw stays, as vanilla's: it's what
+-- a bale job bales.
+TCFieldPreparation.CLEARS_WINDROW = {
+    mow = function(job)
+        return { TCFieldPreparation.getJobWindrowFillType(job) }
+    end,
+    tedder = function(job)
+        local fruitTypeIndex = job:getFruitTypeIndex()
+        local grassWindrows = TheContractorJobGeneration.getGrassWindrows(fruitTypeIndex)
+        return { TCFieldPreparation.getJobWindrowFillType(job),
+            grassWindrows ~= nil and grassWindrows.dry or FillType.DRYGRASS_WINDROW }
+    end,
+}
 
--- The job's windrow (getJobWindrowFillType) taken off its whole field.
-local function clearWindrow(job, field)
-    local fillTypeIndex = TCFieldPreparation.getJobWindrowFillType(job)
+-- A windrow fill type taken off the job's whole field.
+local function clearWindrow(job, field, fillTypeIndex)
     local heightType = fillTypeIndex ~= nil and
         g_densityMapHeightManager:getDensityMapHeightTypeByFillTypeIndex(fillTypeIndex) or nil
     if heightType == nil then
@@ -1019,15 +1031,17 @@ end
 -- next; sown, then offered for sowing). Vanilla writes its whole sampled
 -- state back over the field; this sets only what the job's work changes, so
 -- the rest (spray, lime, weeds, the ground's angle) keeps its own patchwork
--- and windrows stay where they lie, except a mown crop's (CLEARS_WINDROW).
+-- and windrows stay where they lie, except a mown or tedded crop's
+-- (CLEARS_WINDROW; tedding changes no ground state, only its windrows go).
 -- The field's state is read again after, so the next offer sees it.
 function TCFieldPreparation.finishField(job)
     if not g_currentMission:getIsServer() then
         return false
     end
     local finish = TCFieldPreparation.FINISHES[job.jobType]
+    local clearsWindrows = TCFieldPreparation.CLEARS_WINDROW[job.jobType]
     local jobDef = getJobDef(job)
-    if finish == nil or jobDef == nil or jobDef.offField then
+    if (finish == nil and clearsWindrows == nil) or jobDef == nil or jobDef.offField then
         return false
     end
     local field = g_fieldManager:getFieldById(job.fieldId)
@@ -1035,16 +1049,20 @@ function TCFieldPreparation.finishField(job)
         return false
     end
 
-    local task = FieldUpdateTask.new()
-    task:setField(field)
-    if not finish(task, job) then
-        TCLog.warning("TheContractor: job %d (%s) can't say how field %d ends up, left as it is", job.id, job.jobType,
-            job.fieldId)
-        return false
+    if finish ~= nil then
+        local task = FieldUpdateTask.new()
+        task:setField(field)
+        if not finish(task, job) then
+            TCLog.warning("TheContractor: job %d (%s) can't say how field %d ends up, left as it is", job.id,
+                job.jobType, job.fieldId)
+            return false
+        end
+        g_fieldManager:addFieldUpdateTask(task, true)
     end
-    g_fieldManager:addFieldUpdateTask(task, true)
-    if TCFieldPreparation.CLEARS_WINDROW[job.jobType] then
-        clearWindrow(job, field)
+    if clearsWindrows ~= nil then
+        for _, fillTypeIndex in ipairs(clearsWindrows(job)) do
+            clearWindrow(job, field, fillTypeIndex)
+        end
     end
     if field.updateState ~= nil then
         field:updateState()

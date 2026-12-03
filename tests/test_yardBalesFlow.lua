@@ -344,6 +344,8 @@ test("accepted: the player's at once, and the telehandler comes out by the area 
     assertEquals(#tc.RepairContracts.arrivals, 0)
     assertTrue(TheContractorRepairContracts.isContractVehicle(telehandler), "not the farm's to sell or list")
     assertTrue(TheContractorRepairContracts.isContractVehicle(fork))
+    assertTrue(not TheContractorRepairContracts.isUndrivableVehicle(telehandler), "a worker may drive it")
+    assertTrue(not TheContractorRepairContracts.isUndrivableVehicle(fork))
     assertTrue(not TheContractorRepairContracts.isWorkableVehicle(telehandler, 1), "nothing for a workshop")
 end)
 

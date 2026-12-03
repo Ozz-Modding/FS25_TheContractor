@@ -420,6 +420,33 @@ function TheContractorRepairContracts.isContractVehicle(vehicle)
     return vehicleId ~= nil and TheContractorRepairContracts.getContractVehicleIds()[vehicleId] ~= nil
 end
 
+-- A customer's machine no AI helper, AutoDrive, Courseplay or Follow Me may
+-- drive: one in for repair (100, with 121's attachment) or run dry (127).
+-- A farmer's kit lent to a job (124's telehandler, 126's trailer) is a
+-- contract vehicle too, but there to be used, so a worker may drive it.
+function TheContractorRepairContracts.isUndrivableVehicle(vehicle)
+    if vehicle == nil then
+        return false
+    end
+    local vehicleId = NetworkUtil.getObjectId(vehicle)
+    local job = vehicleId ~= nil and TheContractorRepairContracts.getContractVehicleIds()[vehicleId] or nil
+    if job == nil then
+        return false
+    end
+    local workshop = job.workshop
+    if workshop ~= nil and (workshop.vehicleId == vehicleId or workshop.attachmentId == vehicleId) then
+        return true
+    end
+    if job.refuel ~= nil and TheContractorEmergencyRefuel ~= nil then
+        for _, machineId in ipairs(TheContractorEmergencyRefuel.getMachineIds(job.refuel)) do
+            if machineId == vehicleId then
+                return true
+            end
+        end
+    end
+    return false
+end
+
 -- Whether a machine is a customer's the farm can work on now: its job still
 -- open, and the machine with that farm. Workshops (vanilla's and service
 -- vehicle mods') only list vehicles that show in the vehicles overview, and

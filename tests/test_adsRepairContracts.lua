@@ -1428,6 +1428,8 @@ test("a customer's machine is kept out of the farm's own lists", function()
     local own = world:addVehicle({ name = "Our tractor" })
     assertTrue(TheContractorRepairContracts.isContractVehicle(vehicle))
     assertTrue(not TheContractorRepairContracts.isContractVehicle(own))
+    assertTrue(TheContractorRepairContracts.isUndrivableVehicle(vehicle), "no worker drives it")
+    assertTrue(not TheContractorRepairContracts.isUndrivableVehicle(own))
 
     world:load("src/business/JobGeneration.lua")
     local vehicles = TheContractorJobGeneration.getFarmVehicles(1)

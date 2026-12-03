@@ -367,8 +367,10 @@ end
 -- the tank itself has no AI markers, so with no tool on the AI won't
 -- start. Whether `vehicle` is one of those: something can hitch to it, it
 -- has no AI markers of its own, and it either takes its tool's AI
--- attributes (ai.useAttributesOfAttachedImplement) or has no work areas
--- of its own - so a sprayer with a hitch for a trailer isn't one.
+-- attributes (ai.useAttributesOfAttachedImplement) or is a spreader with
+-- no work areas of its own - so a sprayer with a hitch for a trailer isn't
+-- one, and nor is a machine that works without work areas or AI markers
+-- (a bale wrapper with a rear hitch, #29).
 function TCEquipmentClass.needsTool(vehicle)
     local spec = vehicle.spec_aiImplement
     if spec == nil or vehicle.spec_attacherJoints == nil then
@@ -383,6 +385,9 @@ function TCEquipmentClass.needsTool(vehicle)
     end
     if spec.useAttributesOfAttachedImplement then
         return true
+    end
+    if vehicle.spec_sprayer == nil then
+        return false
     end
     local workAreas = vehicle.spec_workArea ~= nil and vehicle.spec_workArea.workAreas or nil
     return workAreas == nil or #workAreas == 0

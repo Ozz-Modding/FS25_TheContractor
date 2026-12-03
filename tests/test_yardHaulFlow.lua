@@ -383,6 +383,7 @@ test("accepted: the player's at once, the trailer comes out to its spot full, an
     assertEquals(job.requiredLiters, haul.liters * TCHaulage.DELIVERY_SUCCESS_FACTOR)
     assertTrue(next(world.station.missions) ~= nil, "the tracker's at the station")
     assertTrue(TheContractorRepairContracts.isContractVehicle(trailer), "not the farm's to sell or list")
+    assertTrue(not TheContractorRepairContracts.isUndrivableVehicle(trailer), "a worker may pull it")
     assertTrue(not TheContractorRepairContracts.isWorkableVehicle(trailer, 1))
     assertEquals(#tc.RepairContracts.arrivals, 0)
 end)

@@ -238,13 +238,14 @@ function TheContractorDrivers.isContractorEquipment(vehicle)
 end
 
 -- 100: a customer's machine, anywhere in the chain - worked on, not used,
--- so no AI helper, AutoDrive, Courseplay or Follow Me.
+-- so no AI helper, AutoDrive, Courseplay or Follow Me. A farmer's kit lent
+-- to a job (124, 126) is there to be used, so it doesn't count.
 function TheContractorDrivers.isCustomerVehicle(vehicle)
     if TheContractorRepairContracts == nil then
         return false
     end
     for _, chainVehicle in pairs(getVehicleChain(vehicle)) do
-        if TheContractorRepairContracts.isContractVehicle(chainVehicle) then
+        if TheContractorRepairContracts.isUndrivableVehicle(chainVehicle) then
             return true
         end
     end

@@ -115,6 +115,33 @@ test("unflagged, a tank needs a tool only while it has no work areas of its own"
     assertTrue(not TCEquipmentClass.needsTool(tank), "nothing can hitch to it")
 end)
 
+-- #29: a bale wrapper has no AI markers and no work areas either, and
+-- some have a rear hitch, but it works by itself: it's not a tank.
+local function addWrapper(world)
+    local wrapper = addMachine(world, "Bale wrapper", "trailer")
+    wrapper.spec_baleWrapper = {}
+    wrapper.spec_attacherJoints = {}
+    wrapper.spec_aiImplement = {}
+    wrapper.joints = { { jointType = "trailer", attacherJointDirection = -1 } }
+    return wrapper
+end
+
+test("a machine that isn't a spreader never needs a tool for having no work areas", function()
+    local world = setup()
+    assertTrue(not TCEquipmentClass.needsTool(addWrapper(world)), "bale wrapper with a hitch")
+    local flagged = addWrapper(world)
+    flagged.spec_aiImplement.useAttributesOfAttachedImplement = true
+    assertTrue(TCEquipmentClass.needsTool(flagged), "anything that says it works through its tool")
+end)
+
+test("a wrap job with a wrapper and a tractor is missing nothing", function()
+    local world = setup()
+    stubTractors()
+    local missing = TCEquipmentClass.getMissingEquipment({ addTractor(world), addWrapper(world) },
+        { implementSpec = "spec_baleWrapper" })
+    assertEquals(#missing, 0)
+end)
+
 test("a slurry tank on its own is missing its tool; with the bar it's complete", function()
     local world = setup()
     stubTractors()

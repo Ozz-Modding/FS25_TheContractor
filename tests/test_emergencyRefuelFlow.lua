@@ -431,6 +431,8 @@ test("collected once it's over and nobody's near, with its header, not before", 
     assertEquals(header.attacher, machine, "the header's on")
     assertEquals(job.refuel.liters, 250)
     assertTrue(TheContractorRepairContracts.isContractVehicle(header))
+    assertTrue(TheContractorRepairContracts.isUndrivableVehicle(machine), "no worker drives it")
+    assertTrue(TheContractorRepairContracts.isUndrivableVehicle(header))
     fill(machine, 250)
     world:measure(job)
     assertEquals(job.state, TheContractorJob.STATE.COMPLETED)

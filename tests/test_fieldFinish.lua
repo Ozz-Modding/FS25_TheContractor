@@ -25,9 +25,12 @@ local function setup()
             return { mapId = mapId, setValueCompareParams = function(self, ...) self.compare = { ... } end }
         end,
     }
-    FillType = { GRASS_WINDROW = 31, ALFALFA_WINDROW = 32 }
+    FillType = { GRASS_WINDROW = 31, ALFALFA_WINDROW = 32, DRYGRASS_WINDROW = 33, DRYALFALFA_WINDROW = 34 }
     -- Fill type -> height type, the way the density height map knows them.
-    local heightTypes = { [FillType.GRASS_WINDROW] = { index = 7 }, [FillType.ALFALFA_WINDROW] = { index = 8 } }
+    local heightTypes = {
+        [FillType.GRASS_WINDROW] = { index = 7 }, [FillType.ALFALFA_WINDROW] = { index = 8 },
+        [FillType.DRYGRASS_WINDROW] = { index = 9 }, [FillType.DRYALFALFA_WINDROW] = { index = 10 },
+    }
     g_densityMapHeightManager = {
         getDensityMapHeightTypeByFillTypeIndex = function(_, fillTypeIndex) return heightTypes[fillTypeIndex] end,
     }
@@ -128,10 +131,10 @@ test("a mow or harvest job's crop is left cut", function()
     assertOnly(values, { setField = true, setFruit = true })
 end)
 
--- The clearing task after a mow job's finish: its height cleared, only
+-- A clearing task (the second sent, by default): its height cleared, only
 -- where the height map holds the given height type.
-local function assertClearsWindrow(world, heightTypeIndex)
-    local task = world.tasks[2]
+local function assertClearsWindrow(world, heightTypeIndex, taskIndex)
+    local task = world.tasks[taskIndex or 2]
     assertEquals(task.immediate, true, "applied at once")
     assertOnly(task.values, { setField = true, clearHeight = true })
     assertTrue(task.values.clearHeight ~= nil, "height cleared")
@@ -158,6 +161,36 @@ test("a map's own grass has its own fresh windrow cleared", function()
     end
     finished(world, job("mow", { fruitTypeIndex = FruitType.ALFALFA }), 2)
     assertClearsWindrow(world, 8)
+end)
+
+-- A tedder job changes no ground state: only its windrows go.
+local function tedded(world, theJob)
+    assertTrue(TCFieldPreparation.finishField(theJob), "finished")
+    assertEquals(#world.tasks, 2, "a clearing task per windrow, nothing else")
+    assertEquals(world.refreshed[1], 9, "the field read again")
+end
+
+test("a tedder job's hay and the grass it left are cleared off the field, as vanilla's tedder contract does", function()
+    local world = setup()
+    tedded(world, job("tedder", { fruitTypeIndex = FruitType.GRASS }))
+    assertClearsWindrow(world, 7, 1)
+    assertClearsWindrow(world, 9, 2)
+end)
+
+test("a tedder job from before 181, with no crop, clears grass and hay", function()
+    local world = setup()
+    tedded(world, job("tedder"))
+    assertClearsWindrow(world, 7, 1)
+    assertClearsWindrow(world, 9, 2)
+end)
+
+test("a tedder job on a map's own grass clears its own fresh and dry windrows", function()
+    local world = setup()
+    FruitType.ALFALFA = 3
+    world.grassWindrows[FruitType.ALFALFA] = { fresh = FillType.ALFALFA_WINDROW, dry = FillType.DRYALFALFA_WINDROW }
+    tedded(world, job("tedder", { fruitTypeIndex = FruitType.ALFALFA }))
+    assertClearsWindrow(world, 8, 1)
+    assertClearsWindrow(world, 10, 2)
 end)
 
 test("a mow job's field is still finished when its windrow has no height type", function()
@@ -214,7 +247,7 @@ test("weeding, hoeing and stone picking clear what they clear", function()
 end)
 
 test("jobs with no field state of their own, or no field, are left alone", function()
-    for _, theJob in ipairs({ job("tedder"), job("bale"), job("emergencyRefuel"), job("unknownType") }) do
+    for _, theJob in ipairs({ job("bale"), job("emergencyRefuel"), job("unknownType") }) do
         local world = setup()
         assertEquals(TCFieldPreparation.finishField(theJob), false, theJob.jobType)
         assertEquals(#world.tasks, 0, theJob.jobType)
