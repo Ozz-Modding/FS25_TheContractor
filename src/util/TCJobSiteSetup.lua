@@ -563,6 +563,200 @@ function TCJobSiteSetup.rigAndPlace(job)
     return operatingVehicle
 end
 
+-- Taking over a haulage job (200) -------------------------------------------------
+
+-- Metres left between the job's machine and the haulage rig, and how many
+-- times further out a side is tried when the first spot's taken.
+TCJobSiteSetup.RIG_GAP = 3
+TCJobSiteSetup.RIG_SIDE_STEPS = 3
+
+-- A vehicle's footprint, with a fallback for one that doesn't say.
+local function getSize(vehicle)
+    local size = vehicle.size or {}
+    return size.width or 3, size.length or 6, size.height or 4
+end
+
+-- Whether every corner of a width x length box centred on x, z, facing
+-- (dirX, dirZ), is inside the field's boundary.
+local function isBoxInField(boundary, x, z, dirX, dirZ, width, length)
+    local leftX, leftZ = dirZ, -dirX
+    for _, corner in ipairs({ { 1, 1 }, { 1, -1 }, { -1, 1 }, { -1, -1 } }) do
+        local cx = x + dirX * corner[1] * length * 0.5 + leftX * corner[2] * width * 0.5
+        local cz = z + dirZ * corner[1] * length * 0.5 + leftZ * corner[2] * width * 0.5
+        if not TCJoyriderRuts.isPointInside(cx, cz, boundary) then
+            return false
+        end
+    end
+    return true
+end
+
+-- Server-only. Where the haulage rig goes: the centre of a free box on the
+-- field, facing the way `anchor` (the job's machine) does, beside it on its
+-- left (where most combines' pipes are), then its right, each tried a few
+-- steps further out, then behind it. Returns x, z, dirX, dirZ, or nil.
+function TCJobSiteSetup.findRigSpot(anchor, field, width, length, height)
+    local boundary = TCJoyriderRuts.getFieldBoundary(field)
+    if #boundary < 3 then
+        return nil
+    end
+    local ax, _, az = getWorldTranslation(anchor.rootNode)
+    local dirX, _, dirZ = localDirectionToWorld(anchor.rootNode, 0, 0, 1)
+    local leftX, _, leftZ = localDirectionToWorld(anchor.rootNode, 1, 0, 0)
+    local dirLength = math.sqrt(dirX * dirX + dirZ * dirZ)
+    if dirLength < 0.001 then
+        dirX, dirZ, dirLength = 0, 1, 1
+    end
+    dirX, dirZ = dirX / dirLength, dirZ / dirLength
+    local anchorWidth, anchorLength = getSize(anchor)
+    local gap = TCJobSiteSetup.RIG_GAP
+
+    local candidates = {}
+    for _, side in ipairs({ 1, -1 }) do
+        for step = 1, TCJobSiteSetup.RIG_SIDE_STEPS do
+            local offset = side * (anchorWidth * 0.5 + width * 0.5 + gap * step)
+            table.insert(candidates, { ax + leftX * offset, az + leftZ * offset })
+        end
+    end
+    local back = anchorLength * 0.5 + length * 0.5 + gap
+    table.insert(candidates, { ax - dirX * back, az - dirZ * back })
+
+    local rotY = MathUtil.getYRotationFromDirection(dirX, dirZ)
+    for _, candidate in ipairs(candidates) do
+        local x, z = candidate[1], candidate[2]
+        if isBoxInField(boundary, x, z, dirX, dirZ, width, length) and
+            TCParking.isAreaClear(x, z, rotY, width, length, height) then
+            return x, z, dirX, dirZ
+        end
+    end
+    return nil
+end
+
+-- Server-only. A hired haulage job (035) taken over by a player: the
+-- hauler's tractor and trailer, hidden the whole job, are hitched together,
+-- put on the field beside the job's machine (findRigSpot) and shown, for
+-- the player to cart the crop. Everything's planned first: with no hitch
+-- or no free spot nothing moves, and it returns false. Anything else on
+-- the tractor that isn't the rig's (bar its weights) is left behind.
+function TCJobSiteSetup.bringOutHaulageRig(job, anchor)
+    local field = g_fieldManager:getFieldById(job.fieldId)
+    if field == nil or anchor == nil then
+        return false
+    end
+
+    local vehicles, isRigVehicle = {}, {}
+    for _, vehicleId in ipairs(job.haulageEquipmentIds) do
+        local vehicle = NetworkUtil.getObject(vehicleId)
+        if vehicle ~= nil then
+            table.insert(vehicles, vehicle)
+            isRigVehicle[vehicle] = true
+        end
+    end
+    local tractor = pickOperatingVehicle(vehicles)
+    if tractor == nil then
+        TCLog.warning("TheContractor: job %d has no haulage tractor to bring out", job.id)
+        return false
+    end
+
+    -- The trailers' hitches, the tractor first, then any trailer already
+    -- planned (a second trailer behind the first).
+    local plans = {}
+    local claimedJoints = {}
+    local attachers = { tractor }
+    for _, vehicle in ipairs(vehicles) do
+        if vehicle ~= tractor and vehicle.getInputAttacherJoints ~= nil and not vehicle:getIsAttachedTo(tractor) then
+            local plan = nil
+            for _, attacher in ipairs(attachers) do
+                plan = findJoint(attacher, vehicle, claimedJoints, isRigVehicle, job.farmId)
+                if plan ~= nil then
+                    break
+                end
+            end
+            if plan == nil then
+                TCLog.warning("TheContractor: job %d's %s won't hitch to its haulage tractor", job.id, vehicle:getName())
+                return false
+            end
+            plan.implement = vehicle
+            claimedJoints[plan.claimKey] = true
+            table.insert(plans, plan)
+            table.insert(attachers, vehicle)
+        end
+    end
+
+    local width, length, height = getSize(tractor)
+    for _, vehicle in ipairs(vehicles) do
+        if vehicle ~= tractor then
+            local vehicleWidth, vehicleLength, vehicleHeight = getSize(vehicle)
+            width = math.max(width, vehicleWidth)
+            length = length + vehicleLength
+            height = math.max(height, vehicleHeight)
+        end
+    end
+    local tractorLength = select(2, getSize(tractor))
+    local x, z, dirX, dirZ = TCJobSiteSetup.findRigSpot(anchor, field, width, length, height)
+    if x == nil then
+        TCLog.warning("TheContractor: job %d has no free spot on field %d for its haulage rig", job.id, job.fieldId)
+        return false
+    end
+
+    -- Hidden, so out of physics: back in to be moved and hitched (still
+    -- invisible until the reveal below). Weights after their machines.
+    for _, vehicle in ipairs(vehicles) do
+        vehicle:addToPhysics()
+    end
+    for _, vehicle in ipairs(vehicles) do
+        for _, weight in ipairs(TCBallast.getWeights(vehicle)) do
+            weight:addToPhysics()
+        end
+    end
+
+    -- Off the tractor: whatever isn't the rig's (bar a weight no plan
+    -- needs), and the occupants of the joints the trailers need.
+    local isNeededHitch = {}
+    for _, plan in ipairs(plans) do
+        if plan.occupant ~= nil then
+            isNeededHitch[plan.occupant] = true
+        end
+    end
+    for _, vehicle in ipairs(vehicles) do
+        if vehicle.getAttachedImplements ~= nil then
+            local foreign = {}
+            for _, attached in ipairs(vehicle:getAttachedImplements()) do
+                local object = attached.object
+                if object ~= nil and not isRigVehicle[object] and
+                    (isNeededHitch[object] or not TCBallast.isWeight(object)) then
+                    table.insert(foreign, object)
+                end
+            end
+            for _, object in ipairs(foreign) do
+                unhitch(vehicle, object)
+                if TCBallast.isWeight(object) then
+                    TCEquipmentVisibility.setVisibleEverywhere({ NetworkUtil.getObjectId(object) }, true)
+                end
+            end
+        end
+    end
+    for _, plan in ipairs(plans) do
+        local currentAttacher = plan.implement.getAttacherVehicle ~= nil and plan.implement:getAttacherVehicle() or nil
+        if currentAttacher ~= nil then
+            unhitch(currentAttacher, plan.implement)
+        end
+    end
+
+    -- The tractor at the front of the box, the trailers hitched behind it.
+    local forward = length * 0.5 - tractorLength * 0.5
+    g_currentMission:teleportVehicle(tractor, x + dirX * forward, z + dirZ * forward,
+        MathUtil.getYRotationFromDirection(dirX, dirZ))
+    for _, plan in ipairs(plans) do
+        hitch(plan, plan.implement)
+    end
+    TCJobSiteSetup.connectRig(tractor)
+
+    TCEquipmentVisibility.setVisibleEverywhere(job.haulageEquipmentIds, true)
+    TCLog.info("TheContractor: job %d haulage rig (%d machines) brought out beside %s on field %d", job.id,
+        #vehicles, anchor:getName(), job.fieldId)
+    return true
+end
+
 -- Seed choice ---------------------------------------------------------------
 
 -- Server-only. Sets each of a sow job's sowing machines to the job's crop

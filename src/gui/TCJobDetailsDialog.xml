@@ -37,6 +37,9 @@
         </GuiElement>
 
         <BoxLayout profile="fs25_dialogButtonBox" id="buttonBox">
+            <!-- 200: only while a hired crew's job can be taken over (refresh). -->
+            <Button profile="buttonExtra1" text="$l10n_tc_takeOver_button" onClick="onClickTakeOver" id="takeOverButton"/>
+            <Bitmap profile="fs25_dialogButtonBoxSeparator" id="takeOverSeparator"/>
             <!-- 094: only while the job can be unallocated (refresh). -->
             <Button profile="buttonActivate" text="$l10n_tc_unallocate_button" onClick="onClickUnallocate" id="unallocateButton"/>
             <Bitmap profile="fs25_dialogButtonBoxSeparator" id="unallocateSeparator"/>

@@ -64,6 +64,9 @@ TheContractorJob.VALID_TRANSITIONS = {
     },
     [TheContractorJob.STATE.IN_PROGRESS] = {
         [TheContractorJob.STATE.ACCEPTED] = true,
+        -- 200: taken over by a player (TheContractorJobs:takeOverJob), who
+        -- drives it on as a player-driven job, which is never in progress.
+        [TheContractorJob.STATE.ALLOCATED] = true,
         [TheContractorJob.STATE.COMPLETED] = true,
         [TheContractorJob.STATE.MISSED] = true,
     },

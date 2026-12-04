@@ -9,6 +9,10 @@
 -- 094: Unallocate, while the job has a crew to take off it, asks first
 -- (the menu's getUnallocateText says what it'll cost) and then sends
 -- TCUnallocateJobEvent and closes.
+--
+-- 200: Take over, while a hired crew's machines are out on the job's
+-- field, asks first (the menu's getTakeOverText) and then sends
+-- TCTakeOverJobEvent and closes.
 
 TCJobDetailsDialog = {}
 local TCJobDetailsDialog_mt = Class(TCJobDetailsDialog, MessageDialog)
@@ -23,7 +27,8 @@ end
 
 -- The menu's side, in `handlers`: getRows(job) returns the rows to show for
 -- the job, getUnallocateText(job) the Unallocate confirm's text, and
--- onUnallocated(job) runs once the request's sent.
+-- onUnallocated(job) runs once the request's sent. getTakeOverText(job)
+-- and onTakenOver(job) the same for Take over (200).
 function TCJobDetailsDialog.show(farmId, jobId, handlers)
     local dialog = TCJobDetailsDialog.INSTANCE
     if dialog == nil then
@@ -58,6 +63,8 @@ function TCJobDetailsDialog:onGuiSetupFinished()
     self.buttonBox = self:getDescendantById("buttonBox")
     self.unallocateButton = self:getDescendantById("unallocateButton")
     self.unallocateSeparator = self:getDescendantById("unallocateSeparator")
+    self.takeOverButton = self:getDescendantById("takeOverButton")
+    self.takeOverSeparator = self:getDescendantById("takeOverSeparator")
 end
 
 function TCJobDetailsDialog:onOpen()
@@ -92,6 +99,7 @@ end
 function TCJobDetailsDialog:refresh()
     local job = self:getJob()
     self:updateUnallocateButton(job)
+    self:updateTakeOverButton(job)
     if job == nil or self.handlers == nil then
         return
     end
@@ -129,6 +137,32 @@ function TCJobDetailsDialog:onClickUnallocate()
             handlers.onUnallocated(job)
         end
     end, self, handlers.getUnallocateText(job))
+    return false
+end
+
+function TCJobDetailsDialog:updateTakeOverButton(job)
+    local canTakeOver = TheContractorJobs.getTakeOverProblem(job) == nil
+    if self.takeOverButton:getIsVisible() ~= canTakeOver then
+        self.takeOverButton:setVisible(canTakeOver)
+        self.takeOverSeparator:setVisible(canTakeOver)
+        self.buttonBox:invalidateLayout()
+    end
+end
+
+function TCJobDetailsDialog:onClickTakeOver()
+    local job = self:getJob()
+    if TheContractorJobs.getTakeOverProblem(job) ~= nil then
+        return false
+    end
+
+    local farmId, jobId, handlers = self.farmId, self.jobId, self.handlers
+    YesNoDialog.show(function(dialog, yes)
+        if yes then
+            g_client:getServerConnection():sendEvent(TCTakeOverJobEvent.new(farmId, jobId))
+            dialog:close()
+            handlers.onTakenOver(job)
+        end
+    end, self, handlers.getTakeOverText(job))
     return false
 end
 

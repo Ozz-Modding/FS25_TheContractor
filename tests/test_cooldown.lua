@@ -126,3 +126,21 @@ test("a worker in a cooldown is expected back when it runs out", function()
     assertTrue(cooldown:isVehicleInCooldown(tractor.id), "only the server ends it")
     assertEquals(cooldown:getWorkerReturnTime(1, 3, 700), 700, "overdue on a client: any minute")
 end)
+
+-- 200: a job taken over by a player sends its crew home without the
+-- machines, which stay with the player.
+test("a crew-only cooldown holds the workers and none of the machines", function()
+    local world, cooldown = setup()
+    local tractor = world:addVehicle({})
+    world:addJob({ workerId = 3, vehicles = { tractor } })
+
+    cooldown:startCooldown(world.jobs[1], true)
+
+    assertEquals(cooldown:isVehicleInCooldown(tractor.id), false, "in cooldown")
+    assertEquals(world.hidden[tractor.id], nil, "hidden")
+    assertEquals(#world.removedFromParking, 0)
+    assertEquals(world.statuses[3], "cooldown")
+    local _, entry = next(cooldown.entriesByFarm[1])
+    assertEquals(#entry.vehicleIds, 0)
+    assertEquals(entry.jobId, nil, "so its end never washes the player's machines")
+end)

@@ -458,9 +458,10 @@ end
 -- through completeJob (forced, so a job part-way through finishes now:
 -- the AI stops, it's invoiced, the crew and machines come back) and missed
 -- through missJob (the penalty, and everything released), and accepted
--- from allocated or in progress through unallocateJob (094). Returns
--- whether the job moved.
-function TheContractorJobs:forceJobState(farmId, jobId, newState)
+-- from allocated or in progress through unallocateJob (094), and allocated
+-- from in progress through takeOverJob (200), in playerName's name.
+-- Returns whether the job moved.
+function TheContractorJobs:forceJobState(farmId, jobId, newState, playerName)
     local job = self:getJob(farmId, jobId)
     if job == nil or not job:canTransitionTo(newState) then
         return false
@@ -476,6 +477,9 @@ function TheContractorJobs:forceJobState(farmId, jobId, newState)
         job.state ~= TheContractorJob.STATE.NEGOTIATING then
         -- 094: back from allocated or in progress is an unallocate.
         return self:unallocateJob(farmId, jobId)
+    elseif newState == TheContractorJob.STATE.ALLOCATED and job.state == TheContractorJob.STATE.IN_PROGRESS then
+        -- 200: back to allocated from in progress is a player's take-over.
+        return self:takeOverJob(farmId, jobId, playerName)
     end
     return self:transitionJobState(farmId, jobId, newState)
 end
@@ -1088,6 +1092,158 @@ function TheContractorJobs:unallocateJob(farmId, jobId)
 
     -- The whole snapshot, as an allocation sends it: the crew and kit are
     -- cleared along with the state.
+    if g_server ~= nil then
+        g_server:broadcastEvent(TCJobAllocatedEvent.new(job))
+    end
+    return true
+end
+
+-- Taking over (200) ------------------------------------------------------
+
+-- The nickname of the player who typed a console command (its context), or
+-- nil.
+function TheContractorJobs.getConsolePlayerName(context)
+    local userManager = g_currentMission.userManager
+    local user = userManager ~= nil and context ~= nil and context.userId ~= nil and
+        userManager:getUserByUserId(context.userId) or nil
+    local nickname = user ~= nil and user:getNickname() or nil
+    if nickname ~= nil and nickname ~= "" then
+        return nickname
+    end
+    return nil
+end
+
+-- The job's machine on its field that a player would get into: the
+-- first self-propelled one (the combine, the tractor), else any.
+local function getFieldMachine(job)
+    local fallback = nil
+    for _, vehicleId in ipairs(job.assignedEquipmentIds) do
+        local vehicle = NetworkUtil.getObject(vehicleId)
+        if vehicle ~= nil then
+            if vehicle.spec_motorized ~= nil then
+                return vehicle
+            end
+            fallback = fallback or vehicle
+        end
+    end
+    return fallback
+end
+
+-- Whether a hired crew's machines are out on the job's field, to be taken
+-- over: none of them hidden (on the road, being rigged or in a cooldown)
+-- and its machine on the field's farmland (not back in the yard, as after
+-- a dispatch that failed before leaving). Every machine, from synced state
+-- and what it can see; on a client a machine that hasn't streamed in yet
+-- counts as not there.
+function TheContractorJobs.isKitOnField(job)
+    if job.isTravelling or #job.assignedEquipmentIds == 0 then
+        return false
+    end
+    for _, vehicleId in ipairs(job.assignedEquipmentIds) do
+        local vehicle = NetworkUtil.getObject(vehicleId)
+        if vehicle == nil or TCEquipmentVisibility.isVehicleHidden(vehicle) then
+            return false
+        end
+    end
+    local field = job.fieldId ~= nil and g_fieldManager:getFieldById(job.fieldId) or nil
+    local farmland = field ~= nil and field:getFarmland() or nil
+    local machine = getFieldMachine(job)
+    if farmland == nil or machine == nil or machine.rootNode == nil then
+        return false
+    end
+    local x, _, z = getWorldTranslation(machine.rootNode)
+    return g_farmlandManager:getFarmlandIdAtWorldPosition(x, z) == farmland.id
+end
+
+-- Why a job can't be taken over by a player right now, as an l10n key, or
+-- nil if it can: a hired crew's job, allocated or in progress, its machines
+-- out on the field. The same on every machine: the menu hides the button
+-- with it, the server re-checks with it.
+function TheContractorJobs.getTakeOverProblem(job)
+    if job == nil then
+        return "tc_takeOver_problemGone"
+    end
+    if job.state ~= TheContractorJob.STATE.ALLOCATED and job.state ~= TheContractorJob.STATE.IN_PROGRESS then
+        return "tc_takeOver_problemState"
+    end
+    if job:isPlayerDriven() then
+        return "tc_takeOver_problemPlayer"
+    end
+    if not TheContractorJobs.isKitOnField(job) then
+        return "tc_takeOver_problemNotThere"
+    end
+    return nil
+end
+
+-- Server: a player takes a hired crew's job over where it stands. The AI
+-- stops and the crew goes home through a cooldown with no machines in it;
+-- the machines stay where they are, unlocked, and the job carries on as a
+-- player-driven one (allocated, playerName's), its progress kept and
+-- nothing re-prepared. A haulage job's rig, hidden the whole job (035), is
+-- brought out beside the job's machine first, and if it can't be nothing
+-- changes. As after an unallocate (094), the crew's own carting didn't
+-- count, so the player delivers the share of the crop left on the field.
+-- No reputation lost and no fee. Returns whether it went through.
+function TheContractorJobs:takeOverJob(farmId, jobId, playerName)
+    if not g_currentMission:getIsServer() then
+        return false
+    end
+
+    local job = self:getJob(farmId, jobId)
+    if TheContractorJobs.getTakeOverProblem(job) ~= nil then
+        return false
+    end
+    if #job.haulageEquipmentIds > 0 and not TCJobSiteSetup.bringOutHaulageRig(job, getFieldMachine(job)) then
+        return false
+    end
+
+    local tc = g_currentMission.TheContractor
+    local dispatch = tc.Dispatch
+    dispatch:stopJob(job.id, AIMessageSuccessStoppedByUser.new())
+    -- A clean stop is judged as a finish (Dispatch:onAIJobStopped): a field
+    -- done enough is completed by the crew there and then, and goes home
+    -- with them as usual.
+    if job.state ~= TheContractorJob.STATE.ALLOCATED and job.state ~= TheContractorJob.STATE.IN_PROGRESS then
+        TCLog.info("TheContractor: farm %d job %d finished as its AI stopped, so it wasn't taken over", farmId, jobId)
+        return false
+    end
+
+    -- 060: who had it, while the crew's still on the job. The machines
+    -- stay, with what's in their tanks.
+    tc.Logbook:onCrewChanged(job, true)
+    dispatch:takeRanOutOfFill(job.id)
+    TCJobProgress.clearJob(job.id)
+    self:setJobSupplyStatus(job, nil, nil)
+    -- The crew alone heads home.
+    tc.Cooldown:startCooldown(job, true)
+
+    job.requiredLiters = 0
+    job.deliveredLiters = 0
+    job.harvestedLiters = nil
+
+    for _, vehicleId in ipairs(job.haulageEquipmentIds) do
+        table.insert(job.assignedEquipmentIds, vehicleId)
+    end
+    job.haulageEquipmentIds = {}
+    job.assignedWorkerId = nil
+    job.haulerWorkerId = nil
+    job.allocatedPlayerName = playerName
+    job.isTravelling = false
+    job.transportRemainingMs = nil
+    -- 045: the player's driving from here; the crew's share isn't charged.
+    job.startCondition = nil
+    if job.state == TheContractorJob.STATE.IN_PROGRESS then
+        job:transitionTo(TheContractorJob.STATE.ALLOCATED)
+    end
+
+    -- Player-driven haulage: the share left is theirs to deliver.
+    TCHaulage.resumeDelivery(job)
+    TCFieldAccess.refresh()
+    TCVehicleLock.refresh()
+
+    TCLog.info("TheContractor: farm %d job %d taken over by %s (%.0f%% done)", farmId, jobId,
+        tostring(playerName), job.completionPercentage)
+
     if g_server ~= nil then
         g_server:broadcastEvent(TCJobAllocatedEvent.new(job))
     end
@@ -2904,7 +3060,7 @@ function TheContractorJobs.registerConsoleCommands()
     TCConsole.register("job", "state", {
         args = "<jobId> <state>",
         description = "Force a job into another state (legal transitions only)",
-        run = function(farmId, args)
+        run = function(farmId, args, context)
             local jobId, state = tonumber(args[1]), args[2] ~= nil and string.lower(args[2]) or nil
             if jobId == nil then
                 return false
@@ -2930,10 +3086,37 @@ function TheContractorJobs.registerConsoleCommands()
                     table.concat(nextStates, ", "))
             end
 
-            if not g_currentMission.TheContractor.Jobs:forceJobState(farmId, jobId, state) then
+            if not g_currentMission.TheContractor.Jobs:forceJobState(farmId, jobId, state,
+                    TheContractorJobs.getConsolePlayerName(context)) then
                 return string.format("Job %d couldn't go to %s.", jobId, state)
             end
             return string.format("Job %d is now %s.", jobId, job.state)
+        end,
+    })
+
+    -- 200: the Take over button in Job details.
+    TCConsole.register("job", "takeover", {
+        args = "<jobId>",
+        description = "Take a hired crew's job over where it stands, as Job details' Take over does",
+        run = function(farmId, args, context)
+            local jobId = tonumber(args[1])
+            if jobId == nil then
+                return false
+            end
+            local jobs = g_currentMission.TheContractor.Jobs
+            local job = jobs:getJob(farmId, jobId)
+            if job == nil then
+                return string.format("Farm %d has no job %d. tcJob list shows their ids.", farmId, jobId)
+            end
+            local problem = TheContractorJobs.getTakeOverProblem(job)
+            if problem ~= nil then
+                return string.format("Job %d can't be taken over: %s", jobId, g_i18n:getText(problem))
+            end
+            if not jobs:takeOverJob(farmId, jobId, TheContractorJobs.getConsolePlayerName(context)) then
+                return string.format("Job %d couldn't be taken over: no free spot on the field for its haulage " ..
+                    "rig, or its trailer won't hitch to its tractor (the log says which).", jobId)
+            end
+            return string.format("Job %d is now yours to drive: %s.", jobId, job:getPlayerName())
         end,
     })
 

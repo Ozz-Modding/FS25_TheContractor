@@ -274,7 +274,7 @@ Forces a job into another state. Only legal transitions are allowed:
 | `negotiating` | `accepted`, `declined` |
 | `accepted` | `allocated`, `missed`, `completed` (a workshop job only) |
 | `allocated` | `in_progress`, `completed`, `missed`, `accepted` |
-| `in_progress` | `completed`, `missed`, `accepted` |
+| `in_progress` | `completed`, `missed`, `accepted`, `allocated` |
 
 `completed`, `declined` and `missed` are final.
 
@@ -283,6 +283,7 @@ Forces a job into another state. Only legal transitions are allowed:
 - **`missed`:** the usual missed-deadline reputation penalty (less whatever progress was made), and the crew and machines are released the same way.
 - A workshop job (a customer's machine in a repair zone, needs FS25_AdvancedDamageSystem) goes straight from `accepted` to `completed`: invoiced and rewarded as if ADS said the work was done. `missed` judges it as the deadline would: a machine that's worse than it came in costs double the reputation and may bring a claim. Either way the customer comes for the machine.
 - **`accepted`** (from `allocated` or `in_progress`): unallocates the job, the same as the Unallocate button in the Jobs tab's Job Details. The crew and machines come back (into cooldown if any work was done), and the job keeps its progress for whoever's allocated next. No reputation is lost.
+- **`allocated`** (from `in_progress`): you take the job over, the same as `tcJob takeover` below.
 
 Other states only change the job's state.
 
@@ -295,6 +296,24 @@ tcJob state 7
 
 ```
 Job 7 is accepted. It can go to: allocated, missed
+```
+
+### `tcJob takeover <jobId>`
+
+Takes a hired crew's job over where it stands, the same as the Take over button in the Jobs tab's Job Details. It works only once the crew's machines are out on the job's field. The AI stops and the crew heads home. Their machines stay where they are, unlocked, and the job becomes yours to drive, in your name, with its progress kept. On a harvest and haul job, the hauler's tractor and trailer are hitched and put on the field beside the combine, and you deliver the share of the crop still on the field. Nothing changes if there's no free spot on the field for them.
+
+| Argument | Meaning |
+|---|---|
+| `jobId` | The job to take over. Get ids from `tcJob list`. |
+
+If the job can't be taken over, it says why: there's no crew on it, or their machines aren't on the field yet.
+
+```
+tcJob takeover 7
+```
+
+```
+Job 7 is now yours to drive: Farmhand.
 ```
 
 ### `tcJob log [jobId]`

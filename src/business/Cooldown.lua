@@ -127,7 +127,12 @@ local hideVehicles = TCEquipmentVisibility.hideVehicles
 -- A player-driven job (no worker) has no cooldown at all: the player is
 -- already where the work finished, so their equipment is left where they
 -- left it for them to put away, never hidden or sent to the parking queue.
-function TheContractorCooldown:startCooldown(job)
+--
+-- crewOnly (200): the crew alone comes home, the job's machines staying
+-- with the player who's taken it over. The entry holds no vehicles, and
+-- no job id either: its end must never wash (or otherwise touch) the
+-- machines the player's still working with.
+function TheContractorCooldown:startCooldown(job, crewOnly)
     if not g_currentMission:getIsServer() then
         return
     end
@@ -145,9 +150,9 @@ function TheContractorCooldown:startCooldown(job)
     local entry = {
         id = id,
         farmId = job.farmId,
-        jobId = job.id,
+        jobId = not crewOnly and job.id or nil,
         workerIds = job:getWorkerIds(),
-        vehicleIds = job:getAllEquipmentIds(),
+        vehicleIds = not crewOnly and job:getAllEquipmentIds() or {},
         remainingMs = durationMs,
     }
 

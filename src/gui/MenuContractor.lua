@@ -4133,7 +4133,33 @@ function MenuContractor:onClickJobDetails()
             self:refreshJobsState(g_currentMission:getFarmId(), g_currentMission.TheContractor.Jobs)
             self:focusJobsList()
         end,
+        -- 200: the same for Take over.
+        getTakeOverText = function(detailJob)
+            return self:getTakeOverText(detailJob)
+        end,
+        onTakenOver = function()
+            self:refreshJobsState(g_currentMission:getFarmId(), g_currentMission.TheContractor.Jobs)
+            self:focusJobsList()
+        end,
     })
+end
+
+-- 200: the Take over confirm: the crew goes home, the machines stay where
+-- they are for the player to drive on. A haulage job adds that its tractor
+-- and trailer come out to the field, and that the crop left is theirs to
+-- deliver. A deadline today adds a warning.
+function MenuContractor:getTakeOverText(job)
+    local text = string.format(g_i18n:getText("tc_takeOver_confirm"), getCrewNames(job),
+        math.floor(job.completionPercentage))
+    if #job.haulageEquipmentIds > 0 then
+        text = text .. " " .. string.format(g_i18n:getText("tc_takeOver_confirmHaulage"),
+            job.deliveryStationName or g_i18n:getText("tc_takeOver_theSellingPoint"))
+    end
+    local daysLeft = job.deadlineDay ~= nil and job.deadlineDay - g_currentMission.environment.currentMonotonicDay or nil
+    if daysLeft ~= nil and daysLeft <= 0 then
+        text = text .. " " .. g_i18n:getText("tc_takeOver_dueToday")
+    end
+    return text
 end
 
 -- 094: the Unallocate confirm, saying what taking this crew off will cost,

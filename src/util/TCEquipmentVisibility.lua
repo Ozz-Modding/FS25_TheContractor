@@ -46,6 +46,13 @@ function TCEquipmentVisibility.isHidden(vehicleId)
     return hiddenVehicleIds[vehicleId] == true
 end
 
+-- Every machine (200): whether this machine has the vehicle hidden. The
+-- server's own list (isHidden) isn't sent to clients, but every machine
+-- marks a vehicle it hides (setHotspotHidden) and clears it on revealing.
+function TCEquipmentVisibility.isVehicleHidden(vehicle)
+    return vehicle ~= nil and vehicle.tcIsHotspotHidden == true
+end
+
 -- The vehicle behind an id once it's ready to hide or reveal, else nil.
 local function getReadyVehicle(vehicleId)
     local vehicle = NetworkUtil.getObject(vehicleId)

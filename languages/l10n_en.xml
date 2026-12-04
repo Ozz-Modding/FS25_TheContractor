@@ -362,6 +362,15 @@
 		<text name="tc_unallocate_problemGone" text="That job no longer exists."/>
 		<text name="tc_unallocate_problemState" text="Only an allocated or in-progress job can be unallocated."/>
 		<text name="tc_unallocate_problemSpill" text="A spill is yours to clear up: it can't be unallocated."/>
+		<text name="tc_takeOver_button" text="Take over"/>
+		<text name="tc_takeOver_confirm" text="Take this job over yourself? %s will head home, leaving their machines on the field for you to drive on. The work done so far (%d%%) stays done."/>
+		<text name="tc_takeOver_confirmHaulage" text="Their tractor and trailer are brought out beside the field machine, and the crop still on the field is yours to deliver to %s."/>
+		<text name="tc_takeOver_theSellingPoint" text="the job's selling point"/>
+		<text name="tc_takeOver_dueToday" text="This job is due today."/>
+		<text name="tc_takeOver_problemGone" text="That job no longer exists."/>
+		<text name="tc_takeOver_problemState" text="Only an allocated or in-progress job can be taken over."/>
+		<text name="tc_takeOver_problemPlayer" text="A player is already doing this job."/>
+		<text name="tc_takeOver_problemNotThere" text="The crew's machines aren't out on the field yet."/>
 		<text name="tc_logbook_earlierCrew" text="Earlier crew"/>
 		<text name="tc_logbook_grew" text="Improved"/>
 		<text name="tc_logbook_grewValue" text="%d to %d in %s"/>
@@ -2395,6 +2404,8 @@
 		<text name="tc_help_allocating_4" text="A worker who gets stuck is reset and sent off again. If that doesn't work, you're told it needs your attention. A worker's driving can't always reach every edge and corner of a field, so if they've been round the whole field and come up short, the job still counts as done at 92%, or at 85% when they're spreading fertiliser or lime (a spreader can't cover a field perfectly). Short of that they go round once more, and if it's still short, you're told it needs your attention."/>
 		<text name="tc_help_allocating_5_title" text="Unallocating"/>
 		<text name="tc_help_allocating_5" text="Unallocate in Job Details takes the crew off. The work done stays done and the job goes back to waiting for a crew. If they'd already left, they and their machines need time to come back first."/>
+		<text name="tc_help_allocating_6_title" text="Taking over"/>
+		<text name="tc_help_allocating_6" text="When a crew can't finish, Take over in Job Details hands the job to you where it stands, once their machines are out on the field. The crew heads home, and their machines stay where they are for you to get in and carry on. On a harvest and haul job, their tractor and trailer are brought out beside the combine, and the crop still on the field is yours to deliver."/>
 		<text name="tc_help_doItYourself_title" text="Doing it yourself"/>
 		<text name="tc_help_doItYourself_1" text="Choose Do It Myself when allocating to drive a job yourself, with your own choice of machines. Some jobs are for you alone, and you're treated as fully skilled and certified."/>
 		<text name="tc_help_doItYourself_2_title" text="The field"/>

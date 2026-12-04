@@ -300,6 +300,10 @@ Credits:
                     <title text="$l10n_tc_help_allocating_5_title"/>
                     <text text="$l10n_tc_help_allocating_5"/>
                 </paragraph>
+                <paragraph>
+                    <title text="$l10n_tc_help_allocating_6_title"/>
+                    <text text="$l10n_tc_help_allocating_6"/>
+                </paragraph>
             </page>
             <page title="$l10n_tc_help_doItYourself_title" iconSliceId="tcHelpIcons.doItYourself">
                 <paragraph>

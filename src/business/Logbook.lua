@@ -262,7 +262,10 @@ end
 -- From Jobs:unallocateJob (094), before the crew's taken off: their names
 -- go on the job's entry as its earlier crew. The rest of what's pending
 -- (the condition the machines set off in, supplies, the arrival) stays.
-function TheContractorLogbook:onCrewChanged(job)
+-- keepTanks (200, Jobs:takeOverJob): the machines stay on the job with the
+-- player who's taken it over, so what's in their tanks is still the job's
+-- and is only taken off when it ends.
+function TheContractorLogbook:onCrewChanged(job, keepTanks)
     if not g_currentMission:getIsServer() then
         return
     end
@@ -278,7 +281,9 @@ function TheContractorLogbook:onCrewChanged(job)
     end
     local pending = getPending(self, job)
     -- 158: what's left in the crew's tanks goes with them.
-    takeLeftInTanks(job, pending)
+    if not keepTanks then
+        takeLeftInTanks(job, pending)
+    end
     local crew = table.concat(names, ", ")
     pending.earlierCrew = pending.earlierCrew ~= nil and (pending.earlierCrew .. "; " .. crew) or crew
 end
