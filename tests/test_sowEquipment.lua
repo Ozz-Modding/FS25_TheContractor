@@ -100,6 +100,19 @@ test("a seed tank is only asked for by a machine that can do the crop", function
     assertEquals(#missing, 0, "the planter has its own hopper; the drill doesn't count")
 end)
 
+test("a cultivator that can also sow needs no seed tank to cultivate", function()
+    setup()
+    stubTractors()
+    local seedingCultivator = sowingMachine({ WHEAT }, 0)
+    seedingCultivator.spec_cultivator = {}
+    local cultivateDef = TheContractorJobGeneration.JOB_TYPES.cultivate
+    assertEquals(#TCEquipmentClass.getMissingEquipment({ seedingCultivator, tractor }, cultivateDef), 0, "alone")
+    assertEquals(#TCEquipmentClass.getMissingEquipment({ seedingCultivator, { spec_cultivator = {} }, tractor },
+        cultivateDef), 0, "beside a plain cultivator")
+    -- Sowing with it still wants the tank.
+    assertEquals(TCEquipmentClass.getMissingEquipment({ seedingCultivator, tractor }, sowDef(), WHEAT)[1], "seedTank")
+end)
+
 test("fulfillable sow fields go by each field's planned crop", function()
     setup()
     stubTractors()

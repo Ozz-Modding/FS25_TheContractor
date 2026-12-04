@@ -671,8 +671,8 @@ end
 
 -- A used lot's condition (pure), from a preset { hoursMin, hoursMax,
 -- damageMin, damageMax, wearMin, wearMax }: { hours, damage, wear,
--- ageMonths }. The age comes from the hours at hoursPerYear, as Used
--- Equipment Yards works it out, a month at least.
+-- ageMonths }. The age comes from the hours at hoursPerYear (game hours,
+-- as the preset's), a month at least.
 function TCAuctionLayout.rollCondition(preset, hoursPerYear, random)
     local function range(from, to)
         return from + random() * (to - from)

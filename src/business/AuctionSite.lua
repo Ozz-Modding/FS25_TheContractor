@@ -84,11 +84,14 @@ TheContractorAuctionSite.SLOPE_STEP = 8
 -- so the list is the same each time it's asked for.
 TheContractorAuctionSite.CANDIDATE_SEED = 135
 
--- Used Equipment Yards' MEDIUM preset, and its hours a year for the age.
+-- Used Equipment Yards' MEDIUM preset, and the hours a year for the age.
+-- The preset's hours are the game's (a busy machine shows tens, not
+-- thousands), so the hours a year are too: at a real 800 every lot was a
+-- month old. At 10, 17-28 h is 20-33 months.
 TheContractorAuctionSite.CONDITION = {
     hoursMin = 17, hoursMax = 28, damageMin = 0.15, damageMax = 0.45, wearMin = 0.2, wearMax = 0.65,
 }
-TheContractorAuctionSite.HOURS_PER_YEAR = 800
+TheContractorAuctionSite.HOURS_PER_YEAR = 10
 -- Light dirt, and a low tank: above the 10% Motorized charges a farm to
 -- fill on load (UEY's FUEL_MIN).
 TheContractorAuctionSite.DIRT = { 0.05, 0.25 }

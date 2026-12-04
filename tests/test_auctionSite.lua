@@ -1194,3 +1194,12 @@ test("the ploughing match's onlookers' spots ride on an open site's scene: to ev
     client:readInitialClientState(stream)
     assertEquals(client:getScene().ploughWatchers, nil)
 end)
+
+test("the site's lots range in age over the preset's hours, not all a month old", function()
+    setup()
+    local site = TheContractorAuctionSite
+    local youngest = TCAuctionLayout.rollCondition(site.CONDITION, site.HOURS_PER_YEAR, function() return 0 end)
+    local oldest = TCAuctionLayout.rollCondition(site.CONDITION, site.HOURS_PER_YEAR, function() return 1 end)
+    assertTrue(youngest.ageMonths > 12)
+    assertTrue(oldest.ageMonths - youngest.ageMonths >= 12)
+end)

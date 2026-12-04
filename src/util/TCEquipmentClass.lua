@@ -579,7 +579,9 @@ function TCEquipmentClass.getMissingEquipment(vehicles, jobDef, fruitTypeIndex, 
             if TCEquipmentClass.isSelfPropelled(vehicle) then
                 hasSelfPropelledImplement = true
             end
-            if vehicle.spec_sowingMachine ~= nil then
+            -- Only on a sow job: a cultivator that can also sow (Horsch's
+            -- Finer SL with its seeding option) needs no seed to cultivate.
+            if jobDef.implementSpec == "spec_sowingMachine" then
                 if TCEquipmentClass.needsSeedTank(vehicle) then
                     hasSeederNeedingTank = true
                 else
