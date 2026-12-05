@@ -2290,7 +2290,7 @@ function MenuContractor:onClickBookTemp()
         self.pendingAgency = { token = token, kind = TCAgencyEvent.KIND.BOOK, personId = candidateId,
             name = current.name, months = months, lastDay = TheContractorAgency.getLastDay(today, months) }
         self:checkPendingAgency()
-    end, prompt, g_i18n:getText("tc_agency_bookTitle"), options)
+    end, prompt, g_i18n:getText("tc_agency_bookTitle"), options, #options)
 end
 
 -- 201: offer the highlighted temp a permanent job: pick the pay (market
