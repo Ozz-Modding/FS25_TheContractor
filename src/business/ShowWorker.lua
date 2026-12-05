@@ -154,6 +154,10 @@ function TheContractorShowWorker:getEntryProblem(farmId, workerId)
     local tc = getTC()
     local event = getShowEvent()
     local worker = tc.Staff ~= nil and tc.Staff:getWorker(farmId, workerId) or nil
+    -- 201: an agency temp isn't the farm's to enter.
+    if TheContractorStaff.isTemp(worker) then
+        worker = nil
+    end
     return TCShowWorker.getEntryProblem({
         hasShow = event ~= nil,
         isOpen = event ~= nil and TheContractorShow.isEntryOpen(event, getToday()),
@@ -178,6 +182,10 @@ function TheContractorShowWorker:getLateEntryProblem(farmId, workerId)
     local event = getShowEvent()
     local match = tc.PloughingMatch
     local worker = tc.Staff ~= nil and tc.Staff:getWorker(farmId, workerId) or nil
+    -- 201: an agency temp isn't the farm's to enter.
+    if TheContractorStaff.isTemp(worker) then
+        worker = nil
+    end
     local today = getToday()
     return TCShowWorker.getLateEntryProblem({
         hasShow = event ~= nil,

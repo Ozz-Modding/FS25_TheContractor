@@ -383,6 +383,19 @@ function MenuContractor:initialize()
         self.btnHireWorker }
     self.menuButtonInfoStaffWithRosterSelection = { self.btnBack, self.btnNextPage, self.btnPrevPage,
         self.btnReleaseWorker, self.btnManageWorker }
+    -- 201: book someone from the agency; a temp has no Release (a booking
+    -- runs its length), only Manage.
+    self.btnBookTemp = {
+        inputAction = InputAction.MENU_ACTIVATE,
+        text = g_i18n:getText("tc_agency_bookButton"),
+        callback = function()
+            self:onClickBookTemp()
+        end
+    }
+    self.menuButtonInfoStaffWithAgencySelection = { self.btnBack, self.btnNextPage, self.btnPrevPage,
+        self.btnBookTemp }
+    self.menuButtonInfoStaffWithTempSelection = { self.btnBack, self.btnNextPage, self.btnPrevPage,
+        self.btnManageWorker }
 
     -- 090: an office row in the roster - hire someone into a vacancy, or
     -- release the person there and manage them (edit, train).
@@ -567,6 +580,23 @@ function MenuContractor:initialize()
     }
     self.menuButtonInfoJobsWithJob = { self.btnBack, self.btnNextPage, self.btnPrevPage,
         self.btnJobDetails }
+    -- 203: a job on one of the farm's own fields, whatever's highlighted,
+    -- and cancelling a highlighted one that's not yet allocated. Added to
+    -- the sets above by getJobsButtonInfo.
+    self.btnNewOwnJob = {
+        inputAction = InputAction.MENU_EXTRA_2,
+        text = g_i18n:getText("tc_ownJob_newButton"),
+        callback = function()
+            self:onClickNewOwnJob()
+        end
+    }
+    self.btnRemoveOwnJob = {
+        inputAction = InputAction.MENU_CANCEL,
+        text = g_i18n:getText("tc_ownJob_removeButton"),
+        callback = function()
+            self:onClickRemoveOwnJob()
+        end
+    }
     -- Same idea for allocationWorkerTable's highlighted row (035): workers
     -- are picked with a button rather than by highlighting, since a
     -- haulage job takes two of them. See onClickToggleAllocationWorker.
@@ -899,26 +929,21 @@ function MenuContractor:getMenuButtonInfo()
             return self.menuButtonInfoJobsAllocating
         end
 
-        local selectedJob = self:getSelectedJob()
-        -- 100: a workshop job has no crew to allocate, only its details.
-        -- 132: nor one whose ready day hasn't come (it has neither). 141:
-        -- nor an auction to go to (its details are on the right).
-        if selectedJob ~= nil and selectedJob.state == TheContractorJob.STATE.ACCEPTED then
-            if TheContractorAllocation.isAllocatable(selectedJob) and selectedJob:isReady() then
-                return self.menuButtonInfoJobsWithAllocatableJob
-            elseif selectedJob:isWorkshop() then
-                return self.menuButtonInfoJobsWithJob
-            end
-        elseif selectedJob ~= nil then
-            return self.menuButtonInfoJobsWithJob
-        end
+        return self:getJobsButtonInfo(self:getSelectedJob())
     end
 
     if state == MenuContractor.SUB_CATEGORY.STAFF and self:hasCompany() then
         if self.staffView == "candidates" and self.selectedCandidateId ~= nil then
             return self.menuButtonInfoStaffWithCandidateSelection
         end
+        -- 201.
+        if self.staffView == "agency" and self:getSelectedCandidate() ~= nil then
+            return self.menuButtonInfoStaffWithAgencySelection
+        end
         if self.staffView == "roster" and self.selectedRosterWorkerId ~= nil then
+            if TheContractorStaff.isTemp(self:getSelectedRosterWorker()) then
+                return self.menuButtonInfoStaffWithTempSelection
+            end
             return self.menuButtonInfoStaffWithRosterSelection
         end
         local officeRow = self:getSelectedOfficeRow()
@@ -962,6 +987,34 @@ function MenuContractor:getMenuButtonInfo()
     end
 
     return self.menuButtonInfo[state]
+end
+
+-- The Jobs tab's buttons (with a company, not allocating) for the
+-- highlighted job, if any. 100: a workshop job has no crew to allocate,
+-- only its details. 132: nor one whose ready day hasn't come (it has
+-- neither). 141: nor an auction to go to (its details are on the right).
+-- 203: New job always, and Cancel job for an own-field job not yet
+-- allocated.
+function MenuContractor:getJobsButtonInfo(selectedJob)
+    local base = self.menuButtonInfo[MenuContractor.SUB_CATEGORY.JOBS]
+    if selectedJob ~= nil and selectedJob.state == TheContractorJob.STATE.ACCEPTED then
+        if TheContractorAllocation.isAllocatable(selectedJob) and selectedJob:isReady() then
+            base = self.menuButtonInfoJobsWithAllocatableJob
+        elseif selectedJob:isWorkshop() then
+            base = self.menuButtonInfoJobsWithJob
+        end
+    elseif selectedJob ~= nil then
+        base = self.menuButtonInfoJobsWithJob
+    end
+    local buttons = {}
+    for _, button in ipairs(base) do
+        table.insert(buttons, button)
+    end
+    table.insert(buttons, self.btnNewOwnJob)
+    if TCOwnFieldJobs.getRemoveProblem(selectedJob) == nil then
+        table.insert(buttons, self.btnRemoveOwnJob)
+    end
+    return buttons
 end
 
 -- Which tabs are shown: the Workshop only with ADS (100), the Auction only
@@ -1147,6 +1200,8 @@ function MenuContractor:checkPendingResponses()
     self:checkPendingRepairQuote()
     self:checkPendingAccept()
     self:checkPendingCounterOffer()
+    self:checkPendingAgency()
+    self:checkPendingOwnJob()
 end
 
 -- Redraws the tab that's showing from the current data, keeping its view and
@@ -1452,7 +1507,7 @@ end
 -- Overview tab's salary line (036): what the roster costs every period.
 function MenuContractor:refreshSalaryBillState(farmId, staff)
     self.textSalaryBill:setText(string.format(g_i18n:getText("tc_staff_salaryBill"),
-        g_i18n:formatMoney(staff:getTotalSalary(farmId), 0, true, true), #staff:getRoster(farmId)))
+        g_i18n:formatMoney(staff:getTotalSalary(farmId), 0, true, true), #staff:getPermanentRoster(farmId)))
 end
 
 -- Overview tab's important-notices panel (038): whatever's been published
@@ -1537,14 +1592,17 @@ function MenuContractor:getCurrentJobLine(job)
 end
 
 -- The People tab's views (111), in staffViewSelector's order: the roster,
--- the candidates and the others (the farmers and the official).
-MenuContractor.STAFF_VIEWS = { "roster", "candidates", "others" }
-MenuContractor.STAFF_VIEW_STATES = { roster = 1, candidates = 2, others = 3 }
-MenuContractor.STAFF_VIEW_TEXTS = { "tc_staff_viewRoster", "tc_staff_viewCandidates", "tc_staff_viewOthers" }
+-- the candidates, the agency's people (201) and the others (the farmers and
+-- the official).
+MenuContractor.STAFF_VIEWS = { "roster", "candidates", "agency", "others" }
+MenuContractor.STAFF_VIEW_STATES = { roster = 1, candidates = 2, agency = 3, others = 4 }
+MenuContractor.STAFF_VIEW_TEXTS = { "tc_staff_viewRoster", "tc_staff_viewCandidates", "tc_staff_viewAgency",
+    "tc_staff_viewOthers" }
 -- Column 2, 4 and 5's headings per view (column 1 is always the name).
 MenuContractor.STAFF_HEADERS = {
     roster = { "tc_staff_columnWorkSpeed", "tc_staff_columnStatus", "tc_staff_columnJob" },
     candidates = { "tc_staff_columnWorkSpeed", "tc_staff_columnSalary", "tc_staff_columnBestSkills" },
+    agency = { "tc_staff_columnWorkSpeed", "tc_staff_columnSalary", "tc_staff_columnBestSkills" },
     others = { "tc_people_columnLand", "tc_people_columnFields", "tc_people_columnYard" },
 }
 -- Each column's x and width in px, per view: the roster and candidates use
@@ -1573,6 +1631,7 @@ end
 MenuContractor.STAFF_EMPTY_TEXTS = {
     roster = "tc_staff_rosterEmpty",
     candidates = "tc_staff_candidatesEmpty",
+    agency = "tc_agency_empty",
     others = "tc_people_empty",
 }
 
@@ -1590,8 +1649,13 @@ function MenuContractor:refreshStaffState(farmId, staff, jobs)
         return a.id < b.id
     end)
 
-    -- 171: never another farm's from the show's careers stand.
-    self.candidateList = staff:getCandidatePool(farmId)
+    -- 171: never another farm's from the show's careers stand. 201: the
+    -- Agency view lists the agency's people in the same place.
+    if self.staffView == "agency" then
+        self.candidateList = g_currentMission.TheContractor.Agency:getPool()
+    else
+        self.candidateList = staff:getCandidatePool(farmId)
+    end
     table.sort(self.candidateList, function(a, b)
         return a.id < b.id
     end)
@@ -1686,7 +1750,7 @@ end
 -- 090: rows in the list showing: the roster view has the office rows
 -- after the workers.
 function MenuContractor:getStaffRowCount()
-    if self.staffView == "candidates" then
+    if self.staffView == "candidates" or self.staffView == "agency" then
         return #self.candidateList
     elseif self.staffView == "others" then
         return #self.personRows
@@ -1713,7 +1777,7 @@ end
 function MenuContractor:getSelectedStaffWorker()
     if self.staffView == "roster" then
         return self:getSelectedRosterWorker()
-    elseif self.staffView == "candidates" then
+    elseif self.staffView == "candidates" or self.staffView == "agency" then
         return self:getSelectedCandidate()
     end
     return nil
@@ -1769,20 +1833,24 @@ function MenuContractor:populateStaffCell(index, cell)
         return
     end
 
-    if self.staffView == "candidates" then
+    if self.staffView == "candidates" or self.staffView == "agency" then
         local candidate = self.candidateList[index]
         if candidate == nil then
             return
         end
 
+        local isAgency = self.staffView == "agency"
         cell:getAttribute("name"):setText(candidate.name)
         cell:getAttribute("workSpeed"):setText(tostring(candidate.workSpeed))
-        cell:getAttribute("col4"):setText(g_i18n:formatMoney(TheContractorStaff.scalePay(candidate.salary), 0, true,
-            true))
+        -- 201: the agency's monthly rate, not their market value.
+        local pay = isAgency and TheContractorAgency.getMonthlyPay(candidate) or candidate.salary
+        cell:getAttribute("col4"):setText(g_i18n:formatMoney(TheContractorStaff.scalePay(pay), 0, true, true))
         cell:getAttribute("col4"):setVisible(true)
-        -- 171: one kept for the farm by the show's careers stand.
+        -- 171: one kept for the farm by the show's careers stand. (201: how
+        -- long one of the agency's is free for is in their details.)
         setChip(cell:getAttribute("statusChip"), cell:getAttribute("statusChipText"),
-            candidate.keptForFarmId ~= nil and g_i18n:getText("tc_showStands_candidateChip") or nil, "info")
+            not isAgency and candidate.keptForFarmId ~= nil and g_i18n:getText("tc_showStands_candidateChip") or nil,
+            "info")
         cell:getAttribute("col5"):setText(formatBestSkillsCell(candidate))
         setADSChip(cell, candidate)
         return
@@ -1800,7 +1868,8 @@ function MenuContractor:populateStaffCell(index, cell)
     local farmId = g_currentMission:getFarmId()
     local jobLine = self:getAssignedJobLine(farmId, g_currentMission.TheContractor.Jobs, worker.id)
 
-    cell:getAttribute("name"):setText(worker.name)
+    -- 201: a temp says so beside their name.
+    cell:getAttribute("name"):setText(TheContractorStaff.getListName(worker))
     cell:getAttribute("workSpeed"):setText(tostring(worker.workSpeed))
     -- Roster view: column 4 is the status chip, the salary text is the
     -- candidates view's.
@@ -1849,14 +1918,22 @@ function MenuContractor:updateStaffDetails()
         return
     end
 
-    self.staffDetailTitle:setText(worker.name)
+    self.staffDetailTitle:setText(TheContractorStaff.getListName(worker))
     self.staffDetailAge:setText(tostring(worker.age))
     -- Chips are plain numbers - every rating is out of 10.
     setChip(self.staffDetailWorkSpeedChip, self.staffDetailWorkSpeedChipText, tostring(worker.workSpeed),
         getTierChipTone(worker.workSpeed))
     -- 058: and, for a roster worker who wants more, what they want.
     local salaryText
-    if self.staffView == "roster" and TheContractorPayReviews.wantsMore(worker) then
+    local isTemp = TheContractorStaff.isTemp(worker)
+    if self.staffView == "agency" then
+        -- 201: the agency's rate (how long they're free has its own row).
+        salaryText = string.format(g_i18n:getText("tc_staff_detailSalary"),
+            g_i18n:formatMoney(TheContractorStaff.scalePay(TheContractorAgency.getMonthlyPay(worker)), 0, true, true))
+    elseif isTemp then
+        salaryText = string.format(g_i18n:getText("tc_agency_detailTempRate"),
+            g_i18n:formatMoney(TheContractorStaff.scalePay(worker.salary), 0, true, true))
+    elseif self.staffView == "roster" and TheContractorPayReviews.wantsMore(worker) then
         salaryText = string.format(g_i18n:getText("tc_pay_detailSalaryWants"),
             g_i18n:formatMoney(TheContractorStaff.scalePay(worker.salary), 0, true, true),
             g_i18n:formatMoney(TheContractorStaff.scalePay(worker.expectedSalary), 0, true, true))
@@ -1895,12 +1972,23 @@ function MenuContractor:updateStaffDetails()
     -- for ten rows, and they won't use it).
     local isRoster = self.staffView == "roster"
     local leavingText = isRoster and self:getLeavingLine(worker) or nil
+    -- 201: a temp's booking, where a leaver's date goes; no morale or
+    -- holiday, which they don't have.
+    local bookingText = isRoster and isTemp and self:getAgencyBookingLine(worker) or nil
+    -- 201: and in the Agency view, how long someone's free for, in the same
+    -- row.
+    local isAgency = self.staffView == "agency"
     self.staffRowStatus:setVisible(isRoster)
-    self.staffRowMorale:setVisible(isRoster)
+    self.staffRowMorale:setVisible(isRoster and not isTemp)
     self.staffRowJob:setVisible(isRoster)
-    self.staffRowRetirement:setVisible(leavingText ~= nil)
-    self.staffRowHolidayLeft:setVisible(isRoster and leavingText == nil)
-    self.staffRowHoliday:setVisible(isRoster and (worker:hasHolidayBooked() or
+    self.staffRowRetirement:setVisible(leavingText ~= nil or bookingText ~= nil or isAgency)
+    if isAgency then
+        self.staffDetailRetirementLabel:setText(g_i18n:getText("tc_agency_detailAvailableLabel"))
+        self.staffDetailRetirement:setText(string.format(g_i18n:getText("tc_agency_detailAvailable"),
+            MenuContractor.formatMonths(worker.agency ~= nil and worker.agency.availableMonths or 1)))
+    end
+    self.staffRowHolidayLeft:setVisible(isRoster and not isTemp and leavingText == nil)
+    self.staffRowHoliday:setVisible(isRoster and not isTemp and (worker:hasHolidayBooked() or
         TheContractorHolidays.findRequest(worker.farmId, worker.id) ~= nil))
 
     if isRoster then
@@ -1937,9 +2025,14 @@ function MenuContractor:updateStaffDetails()
         -- 178: when someone called back will be in, and until when they're on.
         jobLine = jobLine or self:getDutyNoteText(worker)
         self.staffDetailJob:setText(jobLine or g_i18n:getText("tc_staff_detailJobNone"))
-        self.staffDetailRetirementLabel:setText(g_i18n:getText(worker.isQuitting and "tc_detail_quitting" or
-            "tc_detail_retiring"))
-        self.staffDetailRetirement:setText(leavingText or "")
+        if bookingText ~= nil then
+            self.staffDetailRetirementLabel:setText(g_i18n:getText("tc_agency_detailBookingLabel"))
+            self.staffDetailRetirement:setText(bookingText)
+        else
+            self.staffDetailRetirementLabel:setText(g_i18n:getText(worker.isQuitting and "tc_detail_quitting" or
+                "tc_detail_retiring"))
+            self.staffDetailRetirement:setText(leavingText or "")
+        end
         self:updateHolidayDetails(worker)
     end
 
@@ -2044,6 +2137,16 @@ function MenuContractor:getCertificationNote(worker, cert)
     return string.format(g_i18n:getText("tc_training_noteReady"), price)
 end
 
+-- 201: a temp's booking: their last day, and whether they're staying on.
+function MenuContractor:getAgencyBookingLine(worker)
+    local lastDay = worker.agency.lastDay or g_currentMission.environment.currentMonotonicDay
+    if worker.agency.permanentSalary ~= nil then
+        return string.format(g_i18n:getText("tc_agency_detailJoining"), TCCalendar.formatDay(lastDay),
+            g_i18n:formatMoney(TheContractorStaff.scalePay(worker.agency.permanentSalary), 0, true, true))
+    end
+    return string.format(g_i18n:getText("tc_agency_detailUntil"), TCCalendar.formatDay(lastDay))
+end
+
 -- 039: when a worker who's handed in their notice (retiring, or 056
 -- quitting) leaves, counted from today. nil if they aren't leaving.
 function MenuContractor:getLeavingLine(worker)
@@ -2134,6 +2237,161 @@ function MenuContractor:onClickHireWorker()
         target.selectedCandidateId = nil
         target:refreshStaffState(farmId, g_currentMission.TheContractor.Staff, g_currentMission.TheContractor.Jobs)
     end, self, dialogPrompt)
+end
+
+-- 201: "1 month", "3 months".
+function MenuContractor.formatMonths(months)
+    if months == 1 then
+        return g_i18n:getText("tc_agency_oneMonth")
+    end
+    return string.format(g_i18n:getText("tc_agency_months"), months)
+end
+
+-- 201: book the highlighted agency person: pick how long (OptionDialog,
+-- each with its cost and last day), then the server checks it all again
+-- and may turn a short booking down (checkPendingAgency shows why).
+function MenuContractor:onClickBookTemp()
+    local candidate = self:getSelectedCandidate()
+    if not TheContractorAgency.isAgencyCandidate(candidate) then
+        return
+    end
+
+    local farmId = g_currentMission:getFarmId()
+    local today = g_currentMission.environment.currentMonotonicDay
+    local monthsList, options = {}, {}
+    for months = 1, candidate.agency.availableMonths or 1 do
+        table.insert(monthsList, months)
+        table.insert(options, string.format(g_i18n:getText("tc_agency_bookOption"), MenuContractor.formatMonths(months),
+            g_i18n:formatMoney(TheContractorAgency.getBookingCost(candidate, months), 0, true, true),
+            TCCalendar.formatDay(TheContractorAgency.getLastDay(today, months))))
+    end
+
+    local candidateId = candidate.id
+    local prompt = string.format(g_i18n:getText("tc_agency_bookPrompt"), candidate.name,
+        g_i18n:formatMoney(TheContractorStaff.scalePay(TheContractorAgency.getMonthlyPay(candidate)), 0, true, true),
+        MenuContractor.formatMonths(candidate.agency.availableMonths or 1))
+    OptionDialog.show(function(index)
+        local months = monthsList[index]
+        local current = g_currentMission.TheContractor.Staff:getCandidate(candidateId)
+        if months == nil or not TheContractorAgency.isAgencyCandidate(current) then
+            return
+        end
+
+        local cost = TheContractorAgency.getBookingCost(current, months)
+        local farm = g_farmManager:getFarmById(farmId)
+        if farm == nil or farm:getBalance() < cost then
+            InfoDialog.show(string.format(g_i18n:getText("tc_agency_cannotAfford"), current.name,
+                g_i18n:formatMoney(cost, 0, true, true)))
+            return
+        end
+
+        local token = g_currentMission.TheContractor.Agency:request(TCAgencyEvent.KIND.BOOK, farmId, candidateId,
+            months)
+        self.pendingAgency = { token = token, kind = TCAgencyEvent.KIND.BOOK, personId = candidateId,
+            name = current.name, months = months, lastDay = TheContractorAgency.getLastDay(today, months) }
+        self:checkPendingAgency()
+    end, prompt, g_i18n:getText("tc_agency_bookTitle"), options)
+end
+
+-- 201: offer the highlighted temp a permanent job: pick the pay (market
+-- value, or a few percent over it), confirm with the agency's fee, and the
+-- server says whether they'll stay on (checkPendingAgency). Ask as often
+-- as you like: the same offer always gets the same answer.
+function MenuContractor:onClickOfferPermanent()
+    local worker = self:getSelectedRosterWorker()
+    if not TheContractorStaff.isTemp(worker) or TheContractorAgency.isJoining(worker) then
+        return
+    end
+
+    local function money(amount)
+        return g_i18n:formatMoney(TheContractorStaff.scalePay(amount), 0, true, true)
+    end
+    local steps, options = {}, {}
+    for _, uplift in ipairs(TheContractorAgency.UPLIFT_STEPS) do
+        local salary = TheContractorAgency.getPermanentSalary(worker, uplift)
+        table.insert(steps, uplift)
+        if uplift == 0 then
+            table.insert(options, string.format(g_i18n:getText("tc_agency_offerOptionMarket"), money(salary)))
+        else
+            table.insert(options, string.format(g_i18n:getText("tc_agency_offerOptionUplift"), uplift, money(salary)))
+        end
+    end
+
+    local workerId = worker.id
+    local farmId = g_currentMission:getFarmId()
+    local lastDay = worker.agency.lastDay or g_currentMission.environment.currentMonotonicDay
+    OptionDialog.show(function(index)
+        local uplift = steps[index]
+        if uplift == nil or self.selectedRosterWorkerId ~= workerId then
+            return
+        end
+        local salary = TheContractorAgency.getPermanentSalary(worker, uplift)
+        local fee = TheContractorAgency.getTransferFee()
+        local text = string.format(g_i18n:getText("tc_agency_offerConfirm"), worker.name, money(salary),
+            TCCalendar.formatDay(lastDay), g_i18n:formatMoney(fee, 0, true, true))
+        YesNoDialog.show(function(target, clickOk)
+            if not clickOk then
+                return
+            end
+            local token = g_currentMission.TheContractor.Agency:request(TCAgencyEvent.KIND.OFFER, farmId, workerId,
+                uplift)
+            target.pendingAgency = { token = token, kind = TCAgencyEvent.KIND.OFFER, personId = workerId,
+                name = worker.name, lastDay = lastDay, fee = fee }
+            target:checkPendingAgency()
+        end, self, text)
+    end, string.format(g_i18n:getText("tc_agency_offerPrompt"), worker.name,
+        money(TheContractorPayReviews.getMarketValue(worker))), g_i18n:getText("tc_agency_offerTitle"), options)
+end
+
+-- 201: the answer to this player's booking or offer, once it's in.
+function MenuContractor:checkPendingAgency()
+    local pending = self.pendingAgency
+    if pending == nil then
+        return
+    end
+    local result = g_currentMission.TheContractor.Agency:takeAnswer(pending.token)
+    if result == nil then
+        return
+    end
+    self.pendingAgency = nil
+
+    local text = MenuContractor.getAgencyAnswerText(pending, result)
+    if pending.kind == TCAgencyEvent.KIND.BOOK and result.answer == TheContractorAgency.ANSWER.BOOKED then
+        self.selectedCandidateId = nil
+    end
+    if self:getSubCategory() == MenuContractor.SUB_CATEGORY.STAFF and self:hasCompany() then
+        self:refreshStaffState(g_currentMission:getFarmId(), g_currentMission.TheContractor.Staff,
+            g_currentMission.TheContractor.Jobs)
+    end
+    InfoDialog.show(text)
+end
+
+-- 201: what to tell the player: pending is what they asked (name, months,
+-- lastDay, fee), result the server's { answer, amount }.
+function MenuContractor.getAgencyAnswerText(pending, result)
+    local ANSWER = TheContractorAgency.ANSWER
+    local answer = result.answer
+    local variant = TheContractorAgency.getReasonVariant({ id = pending.personId })
+    if answer == ANSWER.BOOKED then
+        return string.format(g_i18n:getText("tc_agency_bookedInfo"), pending.name,
+            MenuContractor.formatMonths(pending.months), TCCalendar.formatDay(pending.lastDay),
+            g_i18n:formatMoney(result.amount, 0, true, true))
+    elseif answer == ANSWER.TOO_SHORT then
+        return string.format(g_i18n:getText("tc_agency_refuseShort_" .. variant), pending.name,
+            MenuContractor.formatMonths(pending.months))
+    elseif answer == ANSWER.GONE then
+        return string.format(g_i18n:getText("tc_agency_goneInfo"), pending.name)
+    elseif answer == ANSWER.CANNOT_AFFORD then
+        return string.format(g_i18n:getText("tc_agency_cannotAffordNow"), pending.name)
+    elseif answer == ANSWER.YES then
+        return string.format(g_i18n:getText("tc_agency_permanentYes"), pending.name,
+            g_i18n:formatMoney(TheContractorStaff.scalePay(result.amount), 0, true, true),
+            TCCalendar.formatDay(pending.lastDay), g_i18n:formatMoney(pending.fee or 0, 0, true, true))
+    elseif answer == ANSWER.NO then
+        return string.format(g_i18n:getText("tc_agency_permanentNo_" .. variant), pending.name,
+            g_i18n:formatMoney(TheContractorStaff.scalePay(result.amount), 0, true, true))
+    end
+    return string.format(g_i18n:getText("tc_agency_failedInfo"), pending.name)
 end
 
 function MenuContractor:onClickReleaseWorker()
@@ -2293,21 +2551,28 @@ function MenuContractor:onClickManageWorker()
     end
 
     local cert = MenuContractor.TRAINING_CERT
-    local actions = {
-        { text = g_i18n:getText("tc_editWorker_button"), run = self.onClickEditWorker },
-        { text = g_i18n:getText("tc_morale_bonusButton"), run = self.onClickGiveBonus },
-        { text = g_i18n:getText("tc_pay_riseButton"), run = self.onClickPayRise },
-    }
+    -- 201: a temp's pay, morale and training are the agency's; the player
+    -- can offer them a permanent job instead.
+    local isTemp = TheContractorStaff.isTemp(worker)
+    local actions = { { text = g_i18n:getText("tc_editWorker_button"), run = self.onClickEditWorker } }
+    if isTemp then
+        if not TheContractorAgency.isJoining(worker) then
+            table.insert(actions, { text = g_i18n:getText("tc_agency_offerButton"), run = self.onClickOfferPermanent })
+        end
+    else
+        table.insert(actions, { text = g_i18n:getText("tc_morale_bonusButton"), run = self.onClickGiveBonus })
+        table.insert(actions, { text = g_i18n:getText("tc_pay_riseButton"), run = self.onClickPayRise })
+    end
     -- 097: kept on after hours, or sent home.
     for _, action in ipairs(self:getDutyActions(worker)) do
         table.insert(actions, action)
     end
-    if TheContractorTraining.getBookingProblem(worker, cert) == nil then
+    if not isTemp and TheContractorTraining.getBookingProblem(worker, cert) == nil then
         table.insert(actions, { text = g_i18n:getText(TheContractorTraining.isRetake(worker, cert) and
             "tc_training_bookRetakeButton" or "tc_training_bookCourseButton"), run = self.onClickBookTraining })
     end
     -- 092: a trade course, while any can be booked.
-    if #TheContractorWorkshop.getCourseOptions(worker) > 0 then
+    if not isTemp and #TheContractorWorkshop.getCourseOptions(worker) > 0 then
         table.insert(actions, { text = g_i18n:getText("tc_workshop_trainingButton"), run = self.onClickWorkshopTraining })
     end
     -- 091: into the ADS workshop in one of their trades, or out of it.
@@ -3110,6 +3375,10 @@ function MenuContractor.getJobPriceText(job)
     if MenuContractor.isPriceToAgree(job) then
         return g_i18n:getText("tc_repair_priceToAgree")
     end
+    -- 203: the farm's own field earns nothing.
+    if job:isOwnField() then
+        return "-"
+    end
     return g_i18n:formatMoney(job:getPrice(), 0, true, true)
 end
 
@@ -3249,7 +3518,7 @@ local function getSupplyStock(job, vehicles)
     local jobDef = TheContractorJobGeneration.JOB_TYPES[job.jobType]
     local farmId = g_currentMission:getFarmId()
     local entries, modEntries, anyInStock = {}, {}, false
-    for _, fillTypeIndex in ipairs(TCJobSupplies.getRequiredFillTypes(jobDef, vehicles)) do
+    for _, fillTypeIndex in ipairs(TCJobSupplies.getRequiredFillTypes(jobDef, vehicles, job)) do
         local stock = TCJobSupplies.getFarmStock(farmId, fillTypeIndex)
         local entry = { fillTypeIndex = fillTypeIndex, stock = stock }
         if stock > 0 or not TCJobSupplies.isModProduct(fillTypeIndex) then
@@ -3643,7 +3912,7 @@ function MenuContractor:onListSelectionChanged(list, section, index)
     end
 
     if list == self.staffTable then
-        if self.staffView == "candidates" then
+        if self.staffView == "candidates" or self.staffView == "agency" then
             local candidate = self.candidateList[index]
             self.selectedCandidateId = candidate ~= nil and candidate.id or nil
         elseif self.staffView == "others" then
@@ -3897,7 +4166,8 @@ function MenuContractor:getCompletedJobCrewText(job)
     local names = {}
     for _, workerId in ipairs(workerIds) do
         local worker = staff:getWorker(job.farmId, workerId)
-        table.insert(names, worker ~= nil and worker.name or g_i18n:getText("tc_calendar_formerWorker"))
+        table.insert(names, worker ~= nil and TheContractorStaff.getListName(worker) or
+            g_i18n:getText("tc_calendar_formerWorker"))
     end
     return table.concat(names, ", ")
 end
@@ -3922,6 +4192,13 @@ function MenuContractor:updateCompletedJobReport()
         return
     end
 
+    -- 203: no pay or quality score for the farm's own field.
+    if job:isOwnField() then
+        self.jobsCompletedReport:setText(string.format(g_i18n:getText("tc_ownJob_completedReport"),
+            self:getCompletedJobCrewText(job), TheContractorJob.formatMinutes(job:getTimeTakenMinutes()),
+            g_i18n:formatMoney(job.fuelCost, 0, true, true), job.fuelUsedLiters, job.stuckInterventions))
+        return
+    end
     self.jobsCompletedReport:setText(string.format(g_i18n:getText("tc_calendar_completedReport"),
         self:getCompletedJobCrewText(job),
         job:getPaymentText(),
@@ -4144,6 +4421,171 @@ function MenuContractor:onClickJobDetails()
     })
 end
 
+-- Own-field jobs (203) ----------------------------------------------------
+
+-- A crop's name ("Wheat"), from its fill type.
+local function getCropTitle(fruitTypeIndex)
+    local fillType = fruitTypeIndex ~= nil and g_fruitTypeManager:getFillTypeByFruitTypeIndex(fruitTypeIndex) or nil
+    return fillType ~= nil and fillType.title or nil
+end
+
+-- "Field 12 (Wheat)", or "Field 12" for a bare one.
+local function getOwnFieldOptionText(field)
+    local fieldState = field:getFieldState()
+    local cropTitle = fieldState ~= nil and fieldState.fruitTypeIndex ~= FruitType.UNKNOWN and
+        getCropTitle(fieldState.fruitTypeIndex) or nil
+    if cropTitle ~= nil then
+        return string.format(g_i18n:getText("tc_ownJob_fieldOption"), field:getName(), cropTitle)
+    end
+    return string.format(g_i18n:getText("tc_ownJob_fieldOptionBare"), field:getName())
+end
+
+-- "Harvest (Wheat)", "Cultivate", and a harvest still growing's ready day.
+local function getOwnJobTypeText(option)
+    local label = TheContractorJobGeneration.getTypeLabel(option.jobType, option.fruitTypeIndex)
+    local text = g_i18n:getText("tc_jobType_" .. label)
+    local cropTitle = option.crops == nil and getCropTitle(option.fruitTypeIndex) or nil
+    if cropTitle ~= nil then
+        text = string.format("%s (%s)", text, cropTitle)
+    end
+    if option.days ~= nil and option.days.readyDay ~= nil then
+        text = string.format(g_i18n:getText("tc_ownJob_typeReady"), text, formatMonotonicDay(option.days.readyDay))
+    end
+    return text
+end
+
+-- New job: field, then job, then (sow) crop, then deadline, each an
+-- OptionDialog (Back at any step drops it), then the request.
+function MenuContractor:onClickNewOwnJob()
+    local farmId = g_currentMission:getFarmId()
+    local fields, optionsByField, texts = {}, {}, {}
+    for _, field in ipairs(TCOwnFieldJobs.getFields(farmId)) do
+        local options = TCOwnFieldJobs.getOptions(farmId, field)
+        if #options > 0 then
+            table.insert(fields, field)
+            optionsByField[field] = options
+            table.insert(texts, getOwnFieldOptionText(field))
+        end
+    end
+    if #fields == 0 then
+        InfoDialog.show(g_i18n:getText("tc_ownJob_noFields"))
+        return
+    end
+    OptionDialog.show(function(index)
+        local field = fields[index]
+        if field ~= nil then
+            self:pickOwnJobType(field, optionsByField[field])
+        end
+    end, g_i18n:getText("tc_ownJob_pickField"), g_i18n:getText("tc_ownJob_title"), texts)
+end
+
+function MenuContractor:pickOwnJobType(field, options)
+    local texts = {}
+    for _, option in ipairs(options) do
+        table.insert(texts, getOwnJobTypeText(option))
+    end
+    OptionDialog.show(function(index)
+        local option = options[index]
+        if option == nil then
+            return
+        end
+        if option.crops ~= nil then
+            self:pickOwnJobCrop(field, option)
+        else
+            self:pickOwnJobDeadline(field, option.jobType, nil, option.days)
+        end
+    end, string.format(g_i18n:getText("tc_ownJob_pickType"), field:getName()), g_i18n:getText("tc_ownJob_title"),
+        texts)
+end
+
+function MenuContractor:pickOwnJobCrop(field, option)
+    local texts = {}
+    for _, crop in ipairs(option.crops) do
+        table.insert(texts, getCropTitle(crop.fruitTypeIndex) or tostring(crop.fruitTypeIndex))
+    end
+    OptionDialog.show(function(index)
+        local crop = option.crops[index]
+        if crop ~= nil then
+            self:pickOwnJobDeadline(field, option.jobType, crop.fruitTypeIndex, crop.days)
+        end
+    end, g_i18n:getText("tc_ownJob_pickCrop"), g_i18n:getText("tc_ownJob_title"), texts)
+end
+
+function MenuContractor:pickOwnJobDeadline(field, jobType, fruitTypeIndex, days)
+    local dayList, texts, defaultIndex = {}, {}, 1
+    for day = days.firstDay, days.lastDay do
+        table.insert(dayList, day)
+        table.insert(texts, formatMonotonicDay(day))
+        if day == days.defaultDay then
+            defaultIndex = #dayList
+        end
+    end
+    local prompt = g_i18n:getText("tc_ownJob_pickDeadline")
+    if days.readyDay ~= nil then
+        prompt = prompt .. " " .. string.format(g_i18n:getText("tc_ownJob_readyNote"), formatMonotonicDay(days.readyDay))
+    end
+    OptionDialog.show(function(index)
+        local day = dayList[index]
+        if day == nil then
+            return
+        end
+        self.pendingOwnJob = TCOwnFieldJobs.request({
+            kind = TCOwnFieldJobs.KIND.CREATE,
+            farmId = g_currentMission:getFarmId(),
+            fieldId = field:getId(),
+            jobType = jobType,
+            fruitTypeName = fruitTypeIndex ~= nil and g_fruitTypeManager:getFruitTypeNameByIndex(fruitTypeIndex) or nil,
+            deadlineDay = day,
+        })
+        self:checkPendingOwnJob()
+    end, prompt, g_i18n:getText("tc_ownJob_title"), texts, defaultIndex)
+end
+
+-- Cancel the highlighted own-field job, after a confirm.
+function MenuContractor:onClickRemoveOwnJob()
+    local job = self:getSelectedJob()
+    if TCOwnFieldJobs.getRemoveProblem(job) ~= nil then
+        return
+    end
+    local jobId = job.id
+    YesNoDialog.show(function(_, yes)
+        if yes then
+            self.pendingOwnJob = TCOwnFieldJobs.request({
+                kind = TCOwnFieldJobs.KIND.REMOVE,
+                farmId = g_currentMission:getFarmId(),
+                jobId = jobId,
+            })
+            self:checkPendingOwnJob()
+        end
+    end, self, string.format(g_i18n:getText("tc_ownJob_removeConfirm"), job:getDisplayTitle(), job:getLocationText()))
+end
+
+-- The answer to this player's own-field request, once it's in: a new job
+-- highlighted, or why not.
+function MenuContractor:checkPendingOwnJob()
+    if self.pendingOwnJob == nil then
+        return
+    end
+    local answer = TCOwnFieldJobs.takeAnswer(self.pendingOwnJob)
+    if answer == nil then
+        return
+    end
+    self.pendingOwnJob = nil
+    if answer.problem ~= nil then
+        InfoDialog.show(g_i18n:getText(answer.problem))
+        return
+    end
+    local jobs = g_currentMission.TheContractor.Jobs
+    local job = answer.jobId ~= nil and jobs:getJob(g_currentMission:getFarmId(), answer.jobId) or nil
+    if job ~= nil and not job:isTerminal() then
+        self.jobsView = "all"
+        self.selectedJobId = job.id
+    end
+    if self:getSubCategory() == MenuContractor.SUB_CATEGORY.JOBS and self:hasCompany() then
+        self:refreshJobsState(g_currentMission:getFarmId(), jobs)
+    end
+end
+
 -- 200: the Take over confirm: the crew goes home, the machines stay where
 -- they are for the player to drive on. A haulage job adds that its tractor
 -- and trailer come out to the field, and that the crop left is theirs to
@@ -4227,9 +4669,12 @@ function MenuContractor:getJobDetailRows(job)
         placeKey = "tc_jobDetails_place"
     end
     add(g_i18n:getText(placeKey), job:getLocationText())
-    -- 112: none for an ADS repair contract (110).
+    -- 112: none for an ADS repair contract (110). 203: the farm itself for
+    -- its own field.
     local customer = job:getCustomer()
-    if customer ~= nil then
+    if job:isOwnField() then
+        add(g_i18n:getText("tc_jobDetails_customer"), MenuContractor.getOwnFieldText(job.farmId))
+    elseif customer ~= nil then
         add(g_i18n:getText("tc_jobDetails_customer"), MenuContractor.getCustomerText(customer))
         -- 113: its own row, since a chip sits where the value would.
         local chipText, chipTone = MenuContractor.getRelationshipChip(customer)
@@ -4293,7 +4738,7 @@ function MenuContractor:getJobDetailRows(job)
         local staff = g_currentMission.TheContractor.Staff
         local function workerName(workerId)
             local worker = staff:getWorker(job.farmId, workerId)
-            return worker ~= nil and worker.name or g_i18n:getText("tc_calendar_formerWorker")
+            return worker ~= nil and TheContractorStaff.getListName(worker) or g_i18n:getText("tc_calendar_formerWorker")
         end
         if job.haulerWorkerId ~= nil then
             add(g_i18n:getText("tc_jobDetails_operator"), workerName(job.assignedWorkerId))
@@ -4978,7 +5423,8 @@ function MenuContractor:refreshAllocationState()
     self.allocationWorkerRows = { { workerId = nil, label = g_i18n:getText("tc_allocation_myself") } }
     -- 097: not anyone who's gone home.
     for _, worker in ipairs(staff:getAvailableWorkers(farmId)) do
-        table.insert(self.allocationWorkerRows, { workerId = worker.id, label = worker.name })
+        -- 201: a temp marked as one (their last day's in the People tab).
+        table.insert(self.allocationWorkerRows, { workerId = worker.id, label = TheContractorStaff.getListName(worker) })
     end
     self.allocationHighlightedWorkerIndex = 1
     self.allocationWorkerTable:reloadData()
@@ -5753,10 +6199,20 @@ function MenuContractor:updateAttendShowDetails(job)
         T[3].toHour, T[4].hour))
 end
 
+-- 203: "Green Acres (your own field)", who an own-field job is for.
+function MenuContractor.getOwnFieldText(farmId)
+    local farm = g_farmManager:getFarmById(farmId)
+    return string.format(g_i18n:getText("tc_ownJob_customer"), farm ~= nil and farm.name or tostring(farmId))
+end
+
 -- Why there's no Allocate yet (132), and a harvest & haul's selling point
 -- (035) with how much has gone in while the player is doing the carting.
+-- 203: what the farm's own field is.
 function MenuContractor:updateJobNote(job)
     local notes = {}
+    if job:isOwnField() then
+        table.insert(notes, g_i18n:getText("tc_ownJob_note"))
+    end
     local readyDay = job.state == TheContractorJob.STATE.ACCEPTED and job:getFutureReadyDay() or nil
     if readyDay ~= nil then
         table.insert(notes, string.format(g_i18n:getText("tc_calendar_readyNote"), formatMonotonicDay(readyDay)))
@@ -7606,14 +8062,21 @@ function MenuContractor:getLogbookJobRows(entry)
     end
 
     section("tc_logbook_sectionMoney")
-    local agreed = formatMoney(entry.agreedPrice or entry.price)
-    if entry.offeredPrice ~= nil and entry.agreedPrice ~= nil and math.floor(entry.offeredPrice + 0.5) ~=
-            math.floor(entry.agreedPrice + 0.5) then
-        agreed = string.format(text("tc_logbook_agreedFromOffered"), agreed, formatMoney(entry.offeredPrice))
+    if entry.ownField then
+        -- 203: the farm's own field: no price, no invoice.
+        row(text("tc_logbook_for"), text("tc_ownJob_yourField"))
+    else
+        local agreed = formatMoney(entry.agreedPrice or entry.price)
+        if entry.offeredPrice ~= nil and entry.agreedPrice ~= nil and math.floor(entry.offeredPrice + 0.5) ~=
+                math.floor(entry.agreedPrice + 0.5) then
+            agreed = string.format(text("tc_logbook_agreedFromOffered"), agreed, formatMoney(entry.offeredPrice))
+        end
+        row(text("tc_logbook_agreedPrice"), agreed)
     end
-    row(text("tc_logbook_agreedPrice"), agreed)
 
-    if isMissed then
+    if entry.ownField then
+        -- Nothing to invoice.
+    elseif isMissed then
         row(text("tc_logbook_invoice"), text("tc_logbook_notInvoiced"))
     else
         local invoice = TheContractorLogbook.getInvoice(entry)
@@ -7652,8 +8115,15 @@ function MenuContractor:getLogbookJobRows(entry)
     end
 
     local marginChip, marginTone = getMarginChip(entry)
-    row(text(unpricedWear > 0 and "tc_logbook_marginNoAdsWear" or "tc_logbook_margin"),
-        formatMoney(TheContractorLogbook.getMargin(entry)), marginChip, marginTone)
+    if entry.ownField then
+        -- 203: earning nothing, its margin is what it cost.
+        row(text(unpricedWear > 0 and "tc_logbook_ownCostNoAdsWear" or "tc_logbook_ownCost"),
+            formatMoney(-TheContractorLogbook.getMargin(entry)), isMissed and marginChip or nil,
+            isMissed and marginTone or nil)
+    else
+        row(text(unpricedWear > 0 and "tc_logbook_marginNoAdsWear" or "tc_logbook_margin"),
+            formatMoney(TheContractorLogbook.getMargin(entry)), marginChip, marginTone)
+    end
 
     if entry.reputation ~= nil then
         row(text("tc_logbook_reputation"), string.format("%+d", entry.reputation), nil, nil)

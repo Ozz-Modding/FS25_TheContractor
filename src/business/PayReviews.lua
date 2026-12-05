@@ -235,7 +235,8 @@ function TheContractorPayReviews:onPeriodChanged()
     for _, farmWorkers in pairs(g_currentMission.TheContractor.Staff.workersByFarm) do
         local due = {}
         for _, worker in pairs(farmWorkers) do
-            if worker.hiredPeriod ~= nil and not worker:isLeaving() then
+            -- 201: not an agency temp.
+            if worker.hiredPeriod ~= nil and not worker:isLeaving() and not TheContractorStaff.isTemp(worker) then
                 local months = now - worker.hiredPeriod
                 local yearStart = worker.hiredPeriod + math.floor(months / periodsInYear) * periodsInYear
                 local isAnniversary = months > 0 and months % periodsInYear == 0
@@ -340,6 +341,10 @@ function TheContractorPayReviews:requestRise(farmId, workerId, optionKey)
     end
 
     local worker = g_currentMission.TheContractor.Staff:getWorker(farmId, workerId)
+    -- 201: an agency temp's rate was agreed with the agency.
+    if TheContractorStaff.isTemp(worker) then
+        return false
+    end
     local option = worker ~= nil and TheContractorPayReviews.findRiseOption(worker, optionKey) or nil
     if option == nil then
         return false

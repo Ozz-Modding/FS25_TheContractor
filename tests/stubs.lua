@@ -55,6 +55,10 @@ end
 local function installXML()
     -- An xmlFile is a plain table, key -> value.
     local function set(xmlFile, key, value)
+        -- The engine refuses a nil value with a script error.
+        if value == nil then
+            error("setXML: nil value for " .. tostring(key), 2)
+        end
         xmlFile[key] = value
     end
     local function get(xmlFile, key)
@@ -236,6 +240,7 @@ function stubs.install()
         end,
     }
     FarmManager = {
+        MAX_FARM_ID = 8,
         updateFarmStats = function(_, farmId, statName, delta)
             table.insert(world.farmStats, { farmId = farmId, statName = statName, delta = delta })
         end,
@@ -549,6 +554,11 @@ function stubs.install()
     -- Read by every price and pay helper. Without FS25_EconomyScale
     -- (g_currentMission.EconomyScale unset) its factor is 1.
     world:load("src/util/TCEconomyScale.lua")
+
+    -- 202: FS25_RealisticSeeder's crop seeds, read by TCJobSupplies and
+    -- TCSupplyStock. Finds none unless a test adds SEED_<crop> fill types
+    -- and a g_fruitTypeManager.
+    world:load("src/util/TCRealisticSeeder.lua")
 
     -- Every src/ file logs through it. On, so world.logs gets the info lines.
     world:load("src/util/TCLog.lua")

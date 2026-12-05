@@ -107,6 +107,15 @@ local function setup()
         getJobById = function(_, jobId)
             return world.jobs[jobId]
         end,
+        getAllJobs = function(_, farmId)
+            local jobs = {}
+            for _, job in pairs(world.jobs) do
+                if job.farmId == farmId then
+                    table.insert(jobs, job)
+                end
+            end
+            return jobs
+        end,
         applyJobDelivery = function(_, farmId, jobId, delivered, required)
             local job = world.jobs[jobId]
             job.deliveredLiters = delivered
@@ -231,6 +240,9 @@ local function addField(world, areaHa)
         getCenterOfFieldWorldPosition = function()
             return 0, 0
         end,
+        getName = function()
+            return "1"
+        end,
     }
     g_fieldManager = {
         getFieldById = function()
@@ -256,7 +268,9 @@ local function addField(world, areaHa)
     local nextUniqueId = 1
     Bale = {
         new = function()
-            local bale = { fillLevel = 0 }
+            local bale = { fillLevel = 0, nodeId = 1 }
+            function bale:getCanBeSold() return true end
+            function bale:getOwnerFarmId() return self.ownerFarmId end
             function bale:loadFromConfigXML(_, x, y, z, rx, ry, rz)
                 self.y, self.rotX, self.rotZ = y, rx, rz
                 return true
@@ -475,6 +489,155 @@ test("a map with no round straw bale lays out square ones", function()
     assertEquals(TCFieldPreparation.getStrawBaleIndex(), 1)
     world.bales = {}
     assertEquals(TCFieldPreparation.getStrawBaleIndex(), nil)
+end)
+
+-- Two straw jobs at once -----------------------------------------------------------
+
+-- A bale trigger at station, with these bales tipped into it.
+local function addBaleTrigger(station, bales)
+    return { isServer = true, target = station, balesInTrigger = bales }
+end
+
+-- BaleUnloadTrigger:update selling its first bale whole into its station,
+-- through our hook. Returns true if it went to a job.
+local function tipBale(trigger)
+    local counted
+    TCHaulage.baleTriggerUpdate(trigger, function(self)
+        local bale = self.balesInTrigger[1]
+        counted = deliverToStation(self.target, bale:getOwnerFarmId(), bale:getFillLevel(), bale.fillType)
+    end, 16)
+    return counted
+end
+
+-- Two straw deliveries at one station, laid out.
+local function addTwoDeliveries(world, station)
+    addField(world, 1)
+    local first = addJob(world, "strawDelivery", true)
+    local second = addJob(world, "strawDelivery", true)
+    for _, job in ipairs({ first, second }) do
+        TCHaulage.setDeliveryStation(job, station)
+        TCFieldPreparation.prepareFieldForJob(job)
+    end
+    return first, second
+end
+
+local function loadWarningEvent(world)
+    Event = { new = function(mt) return setmetatable({}, mt) end }
+    InitEventClass = function() end
+    world.events = {}
+    g_server = { broadcastEvent = function(_, event) table.insert(world.events, event) end }
+    world:load("src/events/TCBaleWrongStationEvent.lua")
+end
+
+test("a straw delivery's bale counts towards its own job, not the one further on", function()
+    local world = setup()
+    local station = addStation(world, { name = "Dairy", price = 0.6 })
+    local first, second = addTwoDeliveries(world, station)
+
+    -- The second job's under way, so it's ahead on completion.
+    assertTrue(tipBale(addBaleTrigger(station, { world.items[second.spawnedBaleIds[1]] })), "second's bale")
+    assertEquals(second.deliveredLiters, STRAW_CAPACITY, "second after its own bale")
+
+    assertTrue(tipBale(addBaleTrigger(station, { world.items[first.spawnedBaleIds[1]] })), "first's bale")
+    assertEquals(first.deliveredLiters, STRAW_CAPACITY, "first's bale counted for the first")
+    assertEquals(second.deliveredLiters, STRAW_CAPACITY, "second untouched")
+end)
+
+test("a job's bale beyond its terms sells, rather than counting for another job", function()
+    local world = setup()
+    local station = addStation(world, { name = "Dairy", price = 0.6 })
+    local first, second = addTwoDeliveries(world, station)
+    world.jobs[first.id].deliveredLiters = first.requiredLiters
+    TCHaulage.stopDelivery(first)
+
+    assertEquals(tipBale(addBaleTrigger(station, { world.items[first.spawnedBaleIds[2]] })), false, "sold")
+    assertEquals(second.deliveredLiters, 0, "second untouched")
+end)
+
+test("straw no job laid out goes to the older job while neither's started", function()
+    local world = setup()
+    local station = addStation(world, { name = "Dairy", price = 0.6 })
+    local first, second = addTwoDeliveries(world, station)
+
+    assertTrue(deliverToStation(station, first.farmId, STRAW_CAPACITY, FillType.STRAW), "counted")
+    assertEquals(first.deliveredLiters, STRAW_CAPACITY, "the older job")
+    assertEquals(second.deliveredLiters, 0, "not the newer")
+end)
+
+test("only the bale vanilla sells this frame steers the count", function()
+    local world = setup()
+    local station = addStation(world, { name = "Dairy", price = 0.6 })
+    local first = addTwoDeliveries(world, station)
+    local bale = world.items[first.spawnedBaleIds[1]]
+
+    assertEquals(TCHaulage.getBaleBeingSold(addBaleTrigger(station, { bale })), bale, "a loose bale")
+    bale.nodeId = 0
+    assertEquals(TCHaulage.getBaleBeingSold(addBaleTrigger(station, { bale })), nil, "a deleted bale stops it")
+    bale.nodeId = 1
+    bale.fillLevel = 0
+    assertEquals(TCHaulage.getBaleBeingSold(addBaleTrigger(station, { bale })), nil, "an empty bale")
+end)
+
+test("a job's bale is refused at another station, and its farm's told where it goes", function()
+    local world = setup()
+    loadWarningEvent(world)
+    local dairy = addStation(world, { name = "Dairy", price = 0.6 })
+    local mill = addStation(world, { name = "Mill", price = 0.5 })
+    local first, second = addTwoDeliveries(world, dairy)
+    TCHaulage.stopDelivery(second)
+    TCHaulage.setDeliveryStation(second, mill)
+    TCHaulage.startDelivery(second)
+    local supported = function()
+        return true
+    end
+    local firstBale = world.items[first.spawnedBaleIds[1]]
+
+    assertEquals(TCHaulage.getIsBaleSupportedByUnloadTrigger(addBaleTrigger(mill, {}), supported, firstBale), false,
+        "refused at the mill")
+    assertEquals(#world.notifications, 1, "the host's own notification")
+    assertEquals(#world.events, 1, "sent to everyone")
+    assertEquals(world.events[1].farmId, first.farmId)
+    assertEquals(world.events[1].jobId, first.id)
+
+    assertTrue(TCHaulage.getIsBaleSupportedByUnloadTrigger(addBaleTrigger(dairy, {}), supported, firstBale),
+        "taken at its own station")
+    assertTrue(TCHaulage.getIsBaleSupportedByUnloadTrigger(addBaleTrigger(mill, {}), supported,
+        world.items[second.spawnedBaleIds[1]]), "the mill's own job's bale")
+
+    -- A loader tipping the rest of the stack doesn't warn again at once.
+    TCHaulage.getIsBaleSupportedByUnloadTrigger(addBaleTrigger(mill, {}), supported,
+        world.items[first.spawnedBaleIds[2]])
+    assertEquals(#world.events, 1, "one warning for the stack")
+
+    -- Another farm's player hears nothing of it.
+    TCBaleWrongStationEvent.showNotification(first.farmId + 1, first.id)
+    assertEquals(#world.notifications, 1, "not for this farm")
+end)
+
+test("a job's bale goes anywhere once the job has its straw, and other straw always does", function()
+    local world = setup()
+    loadWarningEvent(world)
+    local dairy = addStation(world, { name = "Dairy", price = 0.6 })
+    local mill = addStation(world, { name = "Mill", price = 0.5 })
+    local first = addTwoDeliveries(world, dairy)
+    local supported = function()
+        return true
+    end
+
+    local ownBale = { nodeId = 1, uniqueId = "farmBale" }
+    function ownBale:getUniqueId() return self.uniqueId end
+    function ownBale:getOwnerFarmId() return first.farmId end
+    assertTrue(TCHaulage.getIsBaleSupportedByUnloadTrigger(addBaleTrigger(mill, {}), supported, ownBale),
+        "the farm's own straw")
+
+    world.jobs[first.id].deliveredLiters = first.requiredLiters
+    TCHaulage.stopDelivery(first)
+    assertTrue(TCHaulage.getIsBaleSupportedByUnloadTrigger(addBaleTrigger(mill, {}), supported,
+        world.items[first.spawnedBaleIds[1]]), "terms met")
+    assertEquals(TCHaulage.getIsBaleSupportedByUnloadTrigger(addBaleTrigger(mill, {}), function()
+        return false
+    end, ownBale), false, "vanilla's own refusal stands")
+    assertEquals(#world.events, 0, "no warnings")
 end)
 
 -- Price ---------------------------------------------------------------------------

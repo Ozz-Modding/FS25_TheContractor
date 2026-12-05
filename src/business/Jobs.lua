@@ -59,12 +59,29 @@ TheContractorJobs.FINISHED_COURSE_FIELD_THRESHOLD_PERCENTAGE = 92
 -- leniency), and players like to finish the field off. A player-driven
 -- job's field stays workable this long after it completes (TCFieldAccess),
 -- in real time while the game runs (mod updates stop while it's paused),
--- and the bales the job leaves are only cleared up once it's over.
+-- and the bales the job leaves are only cleared up once it's over. Its
+-- length is the gracePeriod setting (getGracePeriodMs); this is the
+-- default, used without Settings.
 TheContractorJobs.GRACE_PERIOD_MS = 10 * 60 * 1000
 
 -- How long the notice of a job called off because a player farm bought its
 -- field stays on the board (endJobsOnBoughtField).
 TheContractorJobs.LAND_SOLD_NOTICE_MONTHS = 1
+
+-- 203: the farm's own field is closer to home than a customer's, so the
+-- road part of a crew's trip out (Dispatch's transport wait) and back
+-- (Cooldown's buffer) is this share of the usual. Loading supplies and
+-- washing down take as long as anywhere.
+TheContractorJobs.OWN_FIELD_TRAVEL_FACTOR = 0.5
+
+-- The share of the usual road time a job's trips take (OWN_FIELD_TRAVEL_FACTOR
+-- on the farm's own field, else all of it).
+function TheContractorJobs.getTravelFactor(job)
+    if job ~= nil and job.ownField then
+        return TheContractorJobs.OWN_FIELD_TRAVEL_FACTOR
+    end
+    return 1
+end
 
 -- Quality score (029, reworked by 080), 0-100, set on completion
 -- (calculateQualityScore). A hired crew's score is the product of five
@@ -195,11 +212,13 @@ end
 -- for ready now. auctionId (141) is an attend job's auction (Job.auctionId).
 -- lotInspection (152) is an auction lot to inspect's (TCLotInspections).
 -- offerSource is what brought an hourly-roll offer (Job.offerSource).
--- dumpSite (075) is a fly-tipping job's job.dumpSite.
+-- dumpSite (075) is a fly-tipping job's job.dumpSite. ownField (203) makes
+-- it work on the farm's own field (TCOwnFieldJobs): already accepted, for
+-- nobody, a sow job's skill from its crop rather than the field's plan.
 function TheContractorJobs:createJob(farmId, jobType, fieldId, requiredSkillLevel, targetPeriod, targetDayInPeriod,
                                       price, equipmentAvailable, fruitTypeName, deadlineDay, includesHaulage,
                                       deliveryStation, startState, workshop, spill, yardDelivery, yardHaul, refuel,
-                                      readyDay, auctionId, lotInspection, offerSource, dumpSite)
+                                      readyDay, auctionId, lotInspection, offerSource, dumpSite, ownField)
     if not g_currentMission:getIsServer() then
         return nil
     end
@@ -235,8 +254,14 @@ function TheContractorJobs:createJob(farmId, jobType, fieldId, requiredSkillLeve
     job.lotInspection = lotInspection
     job.offerSource = offerSource
     job.dumpSite = dumpSite
+    if ownField then
+        job.ownField = true
+        job.state = TheContractorJob.STATE.ACCEPTED
+        job.operationSkill = TheContractorJobGeneration.getOperationSkillForCrop(jobType,
+            TheContractorJobGeneration.getFruitTypeIndexByName(fruitTypeName))
+    end
     -- 110: after workshop, spill, the yard jobs, a refuel and a lot
-    -- inspection, which decide it.
+    -- inspection, which decide it (203: and the farm's own field, nobody's).
     local farmers = g_currentMission.TheContractor.Farmers
     if farmers ~= nil then
         job.customerId = farmers:getCustomerIdForJob(job)
@@ -659,16 +684,41 @@ end
 -- Server: a farmland changed hands. Bought by a player farm (a friend's
 -- farm in multiplayer, or the job's own), its fields are no farmer's any
 -- more, so every job on them ends (endJobsOnBoughtField). Land sold back to
--- nobody leaves jobs alone: generation only offers work there anyway.
+-- nobody leaves customers' jobs alone: generation only offers work there
+-- anyway. 203: but work on a farm's own field ends once it isn't theirs
+-- (endOwnFieldJobsOnSoldField).
 function TheContractorJobs:onFarmlandOwnerChanged(farmlandId, farmId, loadFromSavegame)
-    if loadFromSavegame or farmId == nil or farmId == FarmlandManager.NO_OWNER_FARM_ID or g_fieldManager == nil then
+    if loadFromSavegame or farmId == nil or g_fieldManager == nil then
         return
     end
     for _, field in ipairs(g_fieldManager:getFields()) do
         local farmland = field.getFarmland ~= nil and field:getFarmland() or nil
         if farmland ~= nil and farmland:getId() == farmlandId then
-            self:endJobsOnBoughtField(field:getId(), farmId)
+            self:endOwnFieldJobsOnSoldField(field:getId(), farmId)
+            if farmId ~= FarmlandManager.NO_OWNER_FARM_ID then
+                self:endJobsOnBoughtField(field:getId(), farmId)
+            end
         end
+    end
+end
+
+-- Server (203): a field's new owner (nobody, or another farm). Any farm's
+-- work on it as its own field that's still live ends as a miss with
+-- nothing lost, its crew and machines brought back.
+function TheContractorJobs:endOwnFieldJobsOnSoldField(fieldId, newOwnerFarmId)
+    local jobs = {}
+    for _, farmJobs in pairs(self.jobsByFarm) do
+        for _, job in pairs(farmJobs) do
+            if job:isOwnField() and job.fieldId == fieldId and job.farmId ~= newOwnerFarmId and not job:isTerminal() then
+                table.insert(jobs, job)
+            end
+        end
+    end
+    table.sort(jobs, function(a, b) return a.id < b.id end)
+    for _, job in ipairs(jobs) do
+        TCLog.info("TheContractor: farm %d no longer owns field %d, ending its job %d (%s, %s)", job.farmId, fieldId,
+            job.id, job.jobType, job.state)
+        self:missJob(job, true)
     end
 end
 
@@ -686,8 +736,9 @@ function TheContractorJobs:endJobsOnBoughtField(fieldId, buyerFarmId)
     for _, farmJobs in pairs(self.jobsByFarm) do
         for _, job in pairs(farmJobs) do
             local jobDef = TheContractorJobGeneration.JOB_TYPES[job.jobType]
+            -- 203: work on a farm's own field ends by its own rule, above.
             if job.fieldId == fieldId and not job:isTerminal() and job.auctionId == nil and job.spill == nil and
-                    not (jobDef ~= nil and jobDef.offField) then
+                    not job:isOwnField() and not (jobDef ~= nil and jobDef.offField) then
                 table.insert(jobs, job)
             end
         end
@@ -910,7 +961,9 @@ function TheContractorJobs:missJob(job, noPenalty, quiet)
     -- %d display formatting) — floor this rather than let a partial-progress
     -- job leave a fractional score behind.
     local penalty = math.floor(TheContractorJobs.getFullMissPenalty(job) * (1 - job.completionPercentage / 100))
-    if noPenalty then
+    -- 203: the farm's own field lets nobody down.
+    local isOwnField = job:isOwnField()
+    if noPenalty or isOwnField then
         penalty = 0
     elseif job.spill ~= nil then
         -- 106: the lot, whatever was delivered.
@@ -923,9 +976,11 @@ function TheContractorJobs:missJob(job, noPenalty, quiet)
         -- 126: and far more if the load was taken.
         penalty = penalty + TheContractorYardHaul.getTheftPenalty(job)
     end
-    g_currentMission.TheContractor.Reputation:addReputation(job.farmId, -penalty)
+    if not isOwnField then
+        g_currentMission.TheContractor.Reputation:addReputation(job.farmId, -penalty)
+    end
     -- 113: the customer remembers (a workshop job has none).
-    if not noPenalty then
+    if not noPenalty and not isOwnField then
         g_currentMission.TheContractor.Relationships:onJobMissed(job)
     end
 
@@ -937,8 +992,8 @@ function TheContractorJobs:missJob(job, noPenalty, quiet)
     end
 
     -- 060: into the logbook, while its machines are still where the job
-    -- left them.
-    g_currentMission.TheContractor.Logbook:recordJobMissed(job, penalty)
+    -- left them (203: an own field's with no reputation line).
+    g_currentMission.TheContractor.Logbook:recordJobMissed(job, not isOwnField and penalty or nil)
 
     -- 106: the council clears the road, and a claim may follow (on the
     -- entry just written).
@@ -965,9 +1020,10 @@ function TheContractorJobs:missJob(job, noPenalty, quiet)
     end
 
     if not quiet then
-        TCJobMissedEvent.showNotification(job.farmId, job.jobType, job.fieldId, job:getTypeLabel())
+        TCJobMissedEvent.showNotification(job.farmId, job.jobType, job.fieldId, job:getTypeLabel(), isOwnField)
         if g_server ~= nil then
-            g_server:broadcastEvent(TCJobMissedEvent.new(job.farmId, job.jobType, job.fieldId, job:getTypeLabel()))
+            g_server:broadcastEvent(TCJobMissedEvent.new(job.farmId, job.jobType, job.fieldId, job:getTypeLabel(),
+                isOwnField))
         end
     end
 
@@ -1352,9 +1408,21 @@ end
 -- A completed job the player drove themselves, with field work to finish
 -- off. A hired worker's machines go into their cooldown and out of sight,
 -- and a job with no equipment (a straw delivery, fly-tipping) has none.
+-- Nor does any job with the gracePeriod setting at 0.
 function TheContractorJobs.getsGracePeriod(job)
     local jobDef = TheContractorJobGeneration.JOB_TYPES[job.jobType]
     return #job:getWorkerIds() == 0 and jobDef ~= nil and not jobDef.noEquipment
+        and TheContractorJobs.getGracePeriodMs() > 0
+end
+
+-- The gracePeriod setting's length in ms (GRACE_PERIOD_MS without Settings).
+function TheContractorJobs.getGracePeriodMs()
+    local tc = g_currentMission.TheContractor
+    local settings = tc ~= nil and tc.Settings or nil
+    if settings == nil or settings.getGracePeriodMs == nil then
+        return TheContractorJobs.GRACE_PERIOD_MS
+    end
+    return settings:getGracePeriodMs()
 end
 
 -- Every machine counts down its own copy, so field access ends at about
@@ -1763,26 +1831,36 @@ function TheContractorJobs:completeJob(job, isForced, courseFinished)
         return
     end
 
+    -- 203: work on the farm's own field is done for nobody: no invoice,
+    -- quality score, reputation, customer, claim or random event, but the
+    -- crew, machines, field and logbook as on any job.
+    local isOwnField = job:isOwnField()
+
     -- 049: invoiced rather than paid, unless late/unpaid invoices are
     -- switched off - see TheContractorFinances:invoiceJob. Sets
     -- job.invoiceDueDay before the completion broadcast below carries it.
     -- 124: a yard bale job's bales over the order are paid on top.
-    job.paymentAmount = job:getPrice() + TheContractorYardBales.getExcessPay(job)
-    g_currentMission.TheContractor.Finances:invoiceJob(job)
+    if not isOwnField then
+        job.paymentAmount = job:getPrice() + TheContractorYardBales.getExcessPay(job)
+        g_currentMission.TheContractor.Finances:invoiceJob(job)
+    end
 
     -- Summary (029): computed here, alongside the payout, and sent to
     -- clients in the TCJobCompletedEvent snapshot below. Quality first: the
     -- reputation reward follows it (080).
     job.completedAt = TheContractorJobs.getGameMinutes()
-    job.qualityScore = self:calculateQualityScore(job)
 
-    local reputationReward = self:calculateReputationReward(job)
-    g_currentMission.TheContractor.Reputation:addReputation(job.farmId, reputationReward)
-    -- 113: and the customer's opinion, by the same quality.
-    g_currentMission.TheContractor.Relationships:onJobCompleted(job)
-    -- 127: a farmer helped out of a hole thinks more of the farm still.
-    if job.refuel ~= nil then
-        g_currentMission.TheContractor.EmergencyRefuel:onJobCompleted(job)
+    local reputationReward = nil
+    if not isOwnField then
+        job.qualityScore = self:calculateQualityScore(job)
+        reputationReward = self:calculateReputationReward(job)
+        g_currentMission.TheContractor.Reputation:addReputation(job.farmId, reputationReward)
+        -- 113: and the customer's opinion, by the same quality.
+        g_currentMission.TheContractor.Relationships:onJobCompleted(job)
+        -- 127: a farmer helped out of a hole thinks more of the farm still.
+        if job.refuel ~= nil then
+            g_currentMission.TheContractor.EmergencyRefuel:onJobCompleted(job)
+        end
     end
 
     -- 045: extra wear from skill gaps, dirt, and whether the workers wash
@@ -1791,7 +1869,9 @@ function TheContractorJobs:completeJob(job, isForced, courseFinished)
     TCJobConsequences.applyOnCompletion(job)
 
     -- 052: whether a worker botched it, for a claim a few days later.
-    g_currentMission.TheContractor.Claims:rollForJob(job)
+    if not isOwnField then
+        g_currentMission.TheContractor.Claims:rollForJob(job)
+    end
 
     job:transitionTo(TheContractorJob.STATE.COMPLETED)
 
@@ -1819,7 +1899,7 @@ function TheContractorJobs:completeJob(job, isForced, courseFinished)
     -- up). A bale job's bales so far go now, any baled in the grace period
     -- at its end. Set before the completion broadcast, which carries it.
     if TheContractorJobs.getsGracePeriod(job) then
-        job.graceRemainingMs = TheContractorJobs.GRACE_PERIOD_MS
+        job.graceRemainingMs = TheContractorJobs.getGracePeriodMs()
         self.graceJobs[job.id] = job
         TCFieldPreparation.clearUpAtCompletion(job)
     else
@@ -1831,10 +1911,10 @@ function TheContractorJobs:completeJob(job, isForced, courseFinished)
     self:setJobSupplyStatus(job, nil, nil)
     g_currentMission.TheContractor.Inbox:removeMessagesForJob(job.farmId, job.id)
 
-    TCLog.info("TheContractor: farm %d job %d completed (%s, field %d) - billed %.0f, %+d reputation, %s taken, %.0f l fuel (%.0f), quality %d",
-        job.farmId, job.id, job.jobType, job.fieldId, job.paymentAmount, reputationReward,
-        TheContractorJob.formatMinutes(job:getTimeTakenMinutes()), job.fuelUsedLiters, job.fuelCost,
-        job.qualityScore)
+    TCLog.info("TheContractor: farm %d job %d completed (%s, field %d%s) - billed %.0f, %+d reputation, %s taken, %.0f l fuel (%.0f), quality %d",
+        job.farmId, job.id, job.jobType, job.fieldId, isOwnField and ", own field" or "", job.paymentAmount or 0,
+        reputationReward or 0, TheContractorJob.formatMinutes(job:getTimeTakenMinutes()), job.fuelUsedLiters,
+        job.fuelCost, job.qualityScore or 0)
 
     -- The host's own notification - the broadcast below doesn't loop back
     -- to it (see src/events/README.md).
@@ -1847,6 +1927,11 @@ function TheContractorJobs:completeJob(job, isForced, courseFinished)
     -- 030: the job's workers may grow from it. After the completion
     -- broadcast so the "job complete" notification comes first.
     g_currentMission.TheContractor.Staff:applyGrowthFromJob(job)
+
+    -- 203: nothing else follows work on the farm's own field.
+    if isOwnField then
+        return
+    end
 
     -- 106: whatever's left of a spill is cleared away.
     if job.spill ~= nil then
@@ -1877,6 +1962,12 @@ function TheContractorJobs.getDoneThreshold(job, courseFinished)
         return TheContractorJobs.COMPLETION_THRESHOLD_PERCENTAGE
     end
     if TheContractorJobs.isSpreadingJob(job) then
+        -- 203: on the farm's own land Precision Farming puts down only what
+        -- its maps want (TCPrecisionFarming), which may be nowhere near the
+        -- whole field, so the course driven is the job done.
+        if job.ownField then
+            return 0
+        end
         return TheContractorJobs.FINISHED_COURSE_THRESHOLD_PERCENTAGE
     end
     return TheContractorJobs.FINISHED_COURSE_FIELD_THRESHOLD_PERCENTAGE
@@ -2097,6 +2188,8 @@ function TheContractorJobs.writeJob(streamId, job)
         streamWriteFloat32(streamId, job.dumpSite.x)
         streamWriteFloat32(streamId, job.dumpSite.z)
     end
+    -- 203.
+    streamWriteBool(streamId, job.ownField == true)
 end
 
 -- 100: what a client needs of a workshop job (the uniqueIds stay on the
@@ -2303,6 +2396,7 @@ function TheContractorJobs.readJob(streamId)
     if streamReadBool(streamId) then
         job.dumpSite = { x = streamReadFloat32(streamId), z = streamReadFloat32(streamId) }
     end
+    job.ownField = streamReadBool(streamId)
 
     return job
 end
@@ -2493,6 +2587,9 @@ function TheContractorJobs:loadFromXMLFile(xmlFile)
             -- 152.
             job.lotInspection = TCLotInspections.loadFromXML(xmlFile, jobKey .. ".lotInspection")
             job.offerSource = getXMLString(xmlFile, jobKey .. "#offerSource")
+            -- 203.
+            job.ownField = Utils.getNoNil(getXMLBool(xmlFile, jobKey .. "#ownField"), false)
+            job.windrowFillTypeName = getXMLString(xmlFile, jobKey .. "#windrowFillType")
 
             self.jobsByFarm[farmId] = self.jobsByFarm[farmId] or {}
             self.jobsByFarm[farmId][id] = job
@@ -2852,6 +2949,12 @@ function TheContractorJobs:saveToXmlFile(xmlFile)
             end
             if job.offerSource ~= nil then
                 setXMLString(xmlFile, jobKey .. "#offerSource", job.offerSource)
+            end
+            if job.ownField then
+                setXMLBool(xmlFile, jobKey .. "#ownField", true)
+            end
+            if job.windrowFillTypeName ~= nil then
+                setXMLString(xmlFile, jobKey .. "#windrowFillType", job.windrowFillTypeName)
             end
 
             if job.assignedWorkerId ~= nil then

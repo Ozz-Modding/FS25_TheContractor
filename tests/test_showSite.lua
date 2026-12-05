@@ -672,6 +672,12 @@ test("197: two small flat fields across a road: the showground on one, the plots
     loaded:loadFromXMLFile(xmlFile)
     assertEquals(loaded.site.plan.plots[1].row, 1)
     assertEquals(loaded.site.plan.plots[4].row, 2)
+
+    -- The entrance keeps its edge point (the showground's site saves it).
+    local entrance = world.showSite.site.plan.entrance
+    assertTrue(entrance ~= nil and entrance.edgeX ~= nil)
+    assertNear(loaded.site.plan.entrance.edgeX, entrance.edgeX, 0.001)
+    assertNear(loaded.site.plan.entrance.edgeZ, entrance.edgeZ, 0.001)
 end)
 
 test("197: a pair's showground is the rectangle wide enough for breeders' pens where the field has one, not the biggest", function()

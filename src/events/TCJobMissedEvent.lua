@@ -21,13 +21,15 @@ function TCJobMissedEvent.emptyNew()
 end
 
 -- typeLabel: the job's TheContractorJob:getTypeLabel(), the suffix of its
--- tc_jobType_ key ("plant" for a sow job for a planted crop).
-function TCJobMissedEvent.new(farmId, jobType, fieldId, typeLabel)
+-- tc_jobType_ key ("plant" for a sow job for a planted crop). isOwnField
+-- (203): work on the farm's own field, which let nobody down.
+function TCJobMissedEvent.new(farmId, jobType, fieldId, typeLabel, isOwnField)
     local self = TCJobMissedEvent.emptyNew()
     self.farmId = farmId
     self.jobType = jobType
     self.fieldId = fieldId
     self.typeLabel = typeLabel
+    self.isOwnField = isOwnField == true
     return self
 end
 
@@ -36,6 +38,7 @@ function TCJobMissedEvent:writeStream(streamId, connection)
     streamWriteString(streamId, self.jobType)
     streamWriteInt32(streamId, self.fieldId)
     streamWriteString(streamId, self.typeLabel or self.jobType)
+    streamWriteBool(streamId, self.isOwnField == true)
 end
 
 function TCJobMissedEvent:readStream(streamId, connection)
@@ -43,19 +46,29 @@ function TCJobMissedEvent:readStream(streamId, connection)
     self.jobType = streamReadString(streamId)
     self.fieldId = streamReadInt32(streamId)
     self.typeLabel = streamReadString(streamId)
+    self.isOwnField = streamReadBool(streamId)
     self:run(connection)
 end
 
 function TCJobMissedEvent:run(connection)
-    TCJobMissedEvent.showNotification(self.farmId, self.jobType, self.fieldId, self.typeLabel)
+    TCJobMissedEvent.showNotification(self.farmId, self.jobType, self.fieldId, self.typeLabel, self.isOwnField)
 end
 
 -- Shared by run() (remote clients) and TheContractorJobs:missJob (the
 -- server/host's own local notification — see this file's header comment on
 -- why that can't just rely on the broadcast).
-function TCJobMissedEvent.showNotification(farmId, jobType, fieldId, typeLabel)
+function TCJobMissedEvent.showNotification(farmId, jobType, fieldId, typeLabel, isOwnField)
     typeLabel = typeLabel or jobType
     if farmId ~= g_currentMission:getFarmId() then
+        return
+    end
+
+    -- 203: the farm's own field: not done, but nobody let down.
+    if isOwnField then
+        local field = g_fieldManager:getFieldById(fieldId)
+        g_currentMission:addIngameNotification(FSBaseMission.INGAME_NOTIFICATION_INFO,
+            string.format(g_i18n:getText("tc_ownJob_missedNotification"), g_i18n:getText("tc_jobType_" .. typeLabel),
+                field ~= nil and field:getName() or tostring(fieldId)))
         return
     end
 

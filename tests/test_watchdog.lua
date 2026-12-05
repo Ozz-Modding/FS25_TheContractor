@@ -91,3 +91,46 @@ test("the watchdog leaves a full stone picker's job alone and starts afresh once
     assertEquals(entry.retryCount, 0, "never reset")
 end)
 
+
+-- A worker crossing worked ground (a part-done field): the field's
+-- progress stands still, but the AI's course moves on a segment at a time.
+test("a worker getting through their course isn't stuck, one that stops finishing segments is", function()
+    local world = setup()
+    world:load("src/util/TCAICourseResume.lua")
+    local tractor = world:addVehicle({ name = "Tractor" })
+    local course = { usedSegments = {} }
+    tractor.spec_aiFieldWorker = { driveStrategies = { {}, { aiFieldCourse = course } } }
+    world.stopped = 0
+    g_currentMission.TheContractor.Dispatch = {
+        getAIVehicle = function() return tractor end,
+        holdForADS = function() return false end,
+        stopJob = function() world.stopped = world.stopped + 1 end,
+        startJobForWorker = function() end,
+    }
+    g_currentMission.TheContractor.Staff = { getWorker = function() return {} end }
+    TCWatchdogInterventionEvent = { showNotification = function() end, new = function() return {} end }
+    AIMessageErrorBlockedByObject = { new = function() return {} end }
+    TheContractorDispatch = { RESTART = { FROM_CENTRE = "fromCentre" } }
+    local job = addJob(world, {})
+    job.stuckInterventions = 0
+    job.fieldId = 90
+    job.getTypeLabel = function() return "stonePick" end
+    local watchdog = TheContractorWatchdog.new()
+
+    local checksToTimeout = TheContractorWatchdog.STUCK_TIMEOUT_MINUTES * 60000 /
+        TheContractorWatchdog.CHECK_INTERVAL_MS
+    -- A segment finished every 100 checks, well inside the timeout, for
+    -- three timeouts' worth.
+    for check = 1, checksToTimeout * 3 do
+        if check % 100 == 0 then
+            course.usedSegments[check] = true
+        end
+        watchdog:checkActiveJobs()
+    end
+    assertEquals(world.stopped, 0, "never reset while getting through the course")
+
+    for _ = 1, checksToTimeout do
+        watchdog:checkActiveJobs()
+    end
+    assertEquals(world.stopped, 1, "reset once it stops finishing segments")
+end)

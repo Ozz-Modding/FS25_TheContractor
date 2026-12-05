@@ -384,6 +384,26 @@ local function measureWeedArea(field)
     return area or 0
 end
 
+-- 203: litres of a windrow fill type lying on the field right now, read
+-- the way TCJobProgress reads what's left of one (TedderMission/BaleMission:
+-- getFieldCompletion): its pixels in min-valid-litre steps. 0 for a fill
+-- type with no windrow.
+function TCFieldPreparation.measureWindrowLiters(field, fillTypeIndex)
+    local heightType = fillTypeIndex ~= nil and
+        g_densityMapHeightManager:getDensityMapHeightTypeByFillTypeIndex(fillTypeIndex) or nil
+    if field == nil or heightType == nil then
+        return 0
+    end
+    local modifier = DensityMapModifier.new(DensityMapHeightUtil.terrainDetailHeightId,
+        DensityMapHeightUtil.heightFirstChannel, DensityMapHeightUtil.heightNumChannels)
+    local filter = DensityMapFilter.new(DensityMapHeightUtil.terrainDetailHeightId,
+        DensityMapHeightUtil.typeFirstChannel, DensityMapHeightUtil.typeNumChannels)
+    filter:setValueCompareParams(DensityValueCompareType.EQUAL, heightType.index)
+    field:getDensityMapPolygon():applyToModifier(modifier)
+    local sumPixels = modifier:executeGet(filter)
+    return (sumPixels or 0) * g_densityMapHeightManager:getMinValidLiterValue(fillTypeIndex)
+end
+
 -- The weed state a weed/hoe job lays its field out at. Vanilla's weed
 -- missions take any state the tool clears to nothing, including the
 -- just-germinated ones that aren't drawn or on the map (maps_weed.xml's
@@ -423,6 +443,13 @@ end
 -- (getGrassWindrows): tedding works its fresh one, baling its dry one. A
 -- tedder job from before 181 recorded no crop, and is grass.
 function TCFieldPreparation.getJobWindrowFillType(job)
+    -- 203: an own-field bale job bales the windrow that was lying there.
+    if job.windrowFillTypeName ~= nil then
+        local fillTypeIndex = g_fillTypeManager:getFillTypeIndexByName(job.windrowFillTypeName)
+        if fillTypeIndex ~= nil then
+            return fillTypeIndex
+        end
+    end
     local fruitTypeIndex = job:getFruitTypeIndex()
     local grassWindrows = TheContractorJobGeneration.getGrassWindrows(fruitTypeIndex)
     if job.jobType == "tedder" or job.jobType == "mow" then
@@ -656,6 +683,22 @@ local function spawnBales(job, field, baleIndex, fruitTypeIndex, fillTypeIndex, 
     end)
 end
 
+-- Server-only (203): work on the farm's own field is done on the field as
+-- it is, so nothing's changed or laid out: the player's crop, windrows and
+-- weeds are the job. A job measured against a baseline gets it from what's
+-- there now: the weeds (weed, hoe) or the windrow (tedder, bale).
+function TCFieldPreparation.prepareOwnField(job, field)
+    local jobDef = getJobDef(job)
+    if jobDef.weederType ~= nil then
+        job.workTotal = measureWeedArea(field)
+    elseif jobDef.worksWindrow ~= nil then
+        job.workTotal = TCFieldPreparation.measureWindrowLiters(field, TCFieldPreparation.getJobWindrowFillType(job))
+    end
+    TCLog.info("TheContractor: left the farm's own field %d as it is for job %d (%s)%s", job.fieldId, job.id,
+        job.jobType, job.workTotal ~= nil and string.format(", %.0f to do", job.workTotal) or "")
+    return true
+end
+
 -- Server-only. Returns false (and logs) if the field or a crop it needs
 -- can't be resolved - the caller still allocates, since a best-effort job
 -- beats a silently stuck allocation.
@@ -677,6 +720,9 @@ function TCFieldPreparation.prepareFieldForJob(job)
     -- offField job's field only says where it is.
     if jobDef.rewardPerItem ~= nil or jobDef.spill or jobDef.offField then
         return true
+    end
+    if job.ownField then
+        return TCFieldPreparation.prepareOwnField(job, field)
     end
 
     -- Anything left from an earlier go (a re-prepare after a load mid-spawn).
@@ -786,7 +832,8 @@ function TCFieldPreparation.clearUpAfterJob(job)
     spawningJobIds[job.id] = nil
     deleteSpawnedBales(job)
     deleteDebris(job)
-    if job.jobType == "bale" then
+    -- 203: the bales off the farm's own field are the farm's.
+    if job.jobType == "bale" and not job.ownField then
         TCFieldPreparation.removeBaledCrop(job)
     end
 end
@@ -893,7 +940,7 @@ function TCFieldPreparation.clearUpAtCompletion(job)
     if not g_currentMission:getIsServer() then
         return
     end
-    if job.jobType == "bale" then
+    if job.jobType == "bale" and not job.ownField then
         TCFieldPreparation.removeBaledCrop(job)
     end
 end
@@ -1034,8 +1081,12 @@ end
 -- and windrows stay where they lie, except a mown or tedded crop's
 -- (CLEARS_WINDROW; tedding changes no ground state, only its windrows go).
 -- The field's state is read again after, so the next offer sees it.
+-- 203: never the farm's own field: no offer ever goes there, the strips left
+-- are the player's to see to, and the field was never laid out even, so
+-- writing one state over it (a spray level, say) could undo work already
+-- there.
 function TCFieldPreparation.finishField(job)
-    if not g_currentMission:getIsServer() then
+    if not g_currentMission:getIsServer() or job.ownField then
         return false
     end
     local finish = TCFieldPreparation.FINISHES[job.jobType]

@@ -527,7 +527,9 @@ function TheContractorOverheads:postRenewalNotice(farmId, definition, state)
         "$l10n_tc_overheads_billing_" .. TheContractorOverheads.getNextBilling(state),
     }
 
-    -- 052: an optional policy priced up for recent claims says by how much.
+    -- 052: an optional policy priced up for recent claims says by how much,
+    -- after the billing (its text's order, which notices already posted
+    -- and saved keep).
     if definition.getRenewalLoading ~= nil and not definition.mandatory then
         local claimCount, loadingPercent = definition.getRenewalLoading(farmId)
         if claimCount > 0 then

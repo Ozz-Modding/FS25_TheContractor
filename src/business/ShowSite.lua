@@ -909,6 +909,10 @@ function TheContractorShowSite:saveToXmlFile(xmlFile)
         setXMLFloat(xmlFile, key .. ".entrance#x", plan.entrance.x)
         setXMLFloat(xmlFile, key .. ".entrance#z", plan.entrance.z)
         setXMLFloat(xmlFile, key .. ".entrance#distance", plan.entrance.distance or 0)
+        if plan.entrance.edgeX ~= nil then
+            setXMLFloat(xmlFile, key .. ".entrance#edgeX", plan.entrance.edgeX)
+            setXMLFloat(xmlFile, key .. ".entrance#edgeZ", plan.entrance.edgeZ)
+        end
     end
     for i, plot in ipairs(plan.plots) do
         local plotKey = string.format("%s.plot(%d)", key, i - 1)
@@ -953,7 +957,10 @@ function TheContractorShowSite:loadFromXMLFile(xmlFile)
     end
     local entranceX = getXMLFloat(xmlFile, key .. ".entrance#x")
     if entranceX ~= nil then
+        -- The edge point: nil from a save before it was kept.
         plan.entrance = { x = entranceX, z = getXMLFloat(xmlFile, key .. ".entrance#z"),
+            edgeX = getXMLFloat(xmlFile, key .. ".entrance#edgeX"),
+            edgeZ = getXMLFloat(xmlFile, key .. ".entrance#edgeZ"),
             distance = getXMLFloat(xmlFile, key .. ".entrance#distance") or 0 }
     end
     local i = 0

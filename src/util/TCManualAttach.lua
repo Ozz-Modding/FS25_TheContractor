@@ -37,9 +37,48 @@ local function getEnv()
     return env
 end
 
+-- How many of `implement`'s hoses on its current input joint are connected,
+-- and how many it has there: vanilla's own hoses and its custom ones (a
+-- combine header's multicoupler), hose ends and targets alike. Not every
+-- hose need have a target on this attacher, so `total` can stay above
+-- `connected` on a rig that's as connected as it gets.
+function TCManualAttach.countHoses(implement)
+    local connected, total = 0, 0
+    local attachable = implement ~= nil and implement.spec_attachable or nil
+    local spec = implement ~= nil and implement.spec_connectionHoses or nil
+    if attachable == nil or spec == nil then
+        return connected, total
+    end
+    local inputIndex = attachable.inputAttacherJointDescIndex
+    if implement.getConnectionHosesByInputAttacherJoint ~= nil and implement.getIsConnectionHoseUsed ~= nil then
+        for _, hose in ipairs(implement:getConnectionHosesByInputAttacherJoint(inputIndex) or {}) do
+            total = total + 1
+            if implement:getIsConnectionHoseUsed(hose) then
+                connected = connected + 1
+            end
+        end
+    end
+    for _, byInput in ipairs({ spec.customHosesByInputAttacher, spec.customHoseTargetsByInputAttacher }) do
+        for _, custom in ipairs(byInput ~= nil and byInput[inputIndex] or {}) do
+            total = total + 1
+            if custom.isActive then
+                connected = connected + 1
+            end
+        end
+    end
+    return connected, total
+end
+
 -- Server-only. Connects the PTO and hoses Manual Attach left off after
 -- `attacher` hitched `implement`, as a player would by hand. Does nothing
--- without Manual Attach. Returns how many connections it made (0-2).
+-- without Manual Attach. Returns how many connections it made (0-2): the
+-- PTO, and the hoses if any more of them were connected.
+--
+-- The hoses are connected whenever the implement has any, even with some
+-- already on: Manual Attach counts one connected hose as "attached", so a
+-- rig left half connected would otherwise stay that way. Vanilla's hose
+-- connecting skips a hose already in use, so it's safe to repeat. The PTO
+-- isn't: vanilla queues another mounting for it each time.
 function TCManualAttach.connectAll(attacher, implement)
     local env = getEnv()
     if env == nil or attacher == nil or implement == nil then
@@ -54,13 +93,40 @@ function TCManualAttach.connectAll(attacher, implement)
         manualAttach:attachPowerTakeOff(attacher, implement)
         connected = connected + 1
     end
-    if hoses.hasConnectionHoses(implement, attacher) and not hoses.hasAttachedConnectionHoses(implement) then
-        manualAttach:attachConnectionHoses(attacher, implement)
-        connected = connected + 1
+    if hoses.hasConnectionHoses(implement, attacher) then
+        local wasAttached = hoses.hasAttachedConnectionHoses(implement)
+        local before, total = TCManualAttach.countHoses(implement)
+        if not wasAttached or before < total then
+            manualAttach:attachConnectionHoses(attacher, implement)
+            local after = TCManualAttach.countHoses(implement)
+            if not wasAttached or after > before then
+                connected = connected + 1
+            end
+        end
     end
 
     if connected > 0 then
         TCLog.info("TheContractor: Manual Attach - connected %d of PTO/hoses on '%s'", connected, implement:getName())
     end
     return connected
+end
+
+-- Server-only, for the log: `implement`'s PTO ("on", "off", or nil without
+-- one) and its hoses (connected, total), as Manual Attach sees them; nil
+-- without Manual Attach.
+function TCManualAttach.getState(attacher, implement)
+    local env = getEnv()
+    if env == nil or attacher == nil or implement == nil then
+        return nil
+    end
+    local pto = env.PowerTakeOffExtension
+    local ptoState = nil
+    if pto.hasPowerTakeOffs(implement, attacher) then
+        ptoState = pto.hasAttachedPowerTakeOffs(implement, attacher) and "on" or "off"
+    end
+    local connected, total = 0, 0
+    if env.ConnectionHosesExtension.hasConnectionHoses(implement, attacher) then
+        connected, total = TCManualAttach.countHoses(implement)
+    end
+    return { pto = ptoState, hosesConnected = connected, hosesTotal = total }
 end

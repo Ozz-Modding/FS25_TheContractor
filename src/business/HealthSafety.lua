@@ -56,7 +56,9 @@ function TheContractorHealthSafety:register(overheads)
         l10nKey = "tc_overhead_healthSafety",
         mandatory = false,
         annualCost = function(farmId)
-            return TheContractorHealthSafety.COST_PER_WORKER * #g_currentMission.TheContractor.Staff:getRoster(farmId)
+            -- 201: the farm's own staff, not the agency's temps.
+            return TheContractorHealthSafety.COST_PER_WORKER *
+                #g_currentMission.TheContractor.Staff:getPermanentRoster(farmId)
         end,
         descriptionAmounts = { TheContractorHealthSafety.COST_PER_WORKER },
     })

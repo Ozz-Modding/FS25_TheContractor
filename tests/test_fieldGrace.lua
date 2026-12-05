@@ -347,6 +347,56 @@ test("a client counts down its own copy but never clears up", function()
     assertEquals(#world.clearedUp, 0)
 end)
 
+-- The gracePeriod setting ---------------------------------------------------
+
+local function installSettings(world, minutes)
+    -- Settings.lua reads vanilla's on/off texts as it loads.
+    local getText = g_i18n.getText
+    g_i18n.getText = function(i18n, key)
+        if key == "ui_on" or key == "ui_off" then
+            return key
+        end
+        return getText(i18n, key)
+    end
+    world:load("src/business/Settings.lua")
+    g_i18n.getText = getText
+    local settings = TheContractorSettings.new()
+    if minutes ~= nil then
+        settings:set("gracePeriod", minutes)
+    end
+    g_currentMission.TheContractor.Settings = settings
+    return settings
+end
+
+test("the setting defaults to ten minutes, and its length is the one given", function()
+    local world, tc = setup()
+    installSettings(world)
+    assertEquals(TheContractorJobs.getGracePeriodMs(), 10 * 60 * 1000)
+
+    fakeCompletion(world, tc)
+    tc.Settings:set("gracePeriod", 5)
+    local job = addJob(tc, { jobType = "cultivate" })
+    job.completionPercentage = 100
+    tc.Jobs:completeJob(job)
+    assertEquals(job.graceRemainingMs, 5 * 60 * 1000)
+    assertEquals(#world.finished, 0, "waits for it")
+end)
+
+test("with the setting off, a player-driven job is finished off at once", function()
+    local world, tc = setup()
+    installSettings(world, 0)
+    fakeCompletion(world, tc)
+    local job = addJob(tc, { jobType = "bale" })
+    job.completionPercentage = 100
+
+    assertTrue(not TheContractorJobs.getsGracePeriod(job))
+    tc.Jobs:completeJob(job)
+    assertEquals(job.graceRemainingMs, nil)
+    assertEquals(#world.clearedUp, 1)
+    assertEquals(#world.finished, 1)
+    assertTrue(not tc.Jobs:isFieldProtected(7))
+end)
+
 -- Stream and save -----------------------------------------------------------
 
 test("the time left goes to clients, and a snapshot without one clears it", function()

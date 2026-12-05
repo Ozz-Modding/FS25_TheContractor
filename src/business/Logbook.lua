@@ -446,11 +446,13 @@ function TheContractorLogbook:buildJobEntry(job, outcome, reputation)
         -- 111: who it was for (110's farmer or the official), so the People
         -- tab can show what's been done for them. nil for a workshop job.
         customerId = job.customerId,
-        requiredSkillLevel = job.requiredSkillLevel,
+        -- 203: the farm's own field: for nobody, no skill asked, no price.
+        ownField = job.ownField == true or nil,
+        requiredSkillLevel = not job.ownField and job.requiredSkillLevel or nil,
         day = getToday(),
         completedAt = now,
-        offeredPrice = job:getOfferedPrice(),
-        agreedPrice = job:getPrice(),
+        offeredPrice = not job.ownField and job:getOfferedPrice() or nil,
+        agreedPrice = not job.ownField and job:getPrice() or nil,
         price = isCompleted and (job.paymentAmount or job:getPrice()) or 0,
         reputation = reputation,
         qualityScore = job.qualityScore,
@@ -592,9 +594,10 @@ function TheContractorLogbook:recordJobCompleted(job, reputationReward)
     self:recordJob(job, TheContractorLogbook.OUTCOME.COMPLETED, reputationReward)
 end
 
--- From Jobs:missJob, before its resources are released.
+-- From Jobs:missJob, before its resources are released. reputationPenalty
+-- nil (203: the farm's own field): no reputation line.
 function TheContractorLogbook:recordJobMissed(job, reputationPenalty)
-    self:recordJob(job, TheContractorLogbook.OUTCOME.MISSED, -reputationPenalty)
+    self:recordJob(job, TheContractorLogbook.OUTCOME.MISSED, reputationPenalty ~= nil and -reputationPenalty or nil)
 end
 
 function TheContractorLogbook:recordJob(job, outcome, reputation)
@@ -1081,8 +1084,12 @@ function TheContractorLogbook.getMargin(entry)
         (entry.labourCost or 0) - (entry.wearCost or 0) - TheContractorLogbook.getClaimPaid(entry)
 end
 
--- "good"/"warn"/"bad" for a job's margin chip.
+-- "good"/"warn"/"bad" for a job's margin chip; "neutral" for work on the
+-- farm's own field (203), which earns nothing, so its margin is its cost.
 function TheContractorLogbook.getMarginTone(entry)
+    if entry.ownField then
+        return "neutral"
+    end
     if entry.outcome == TheContractorLogbook.OUTCOME.MISSED then
         return "bad"
     end
@@ -1263,6 +1270,8 @@ function TheContractorLogbook.writeJobEntry(streamId, entry)
     streamWriteInt32(streamId, entry.workshopFieldId or 0)
     -- 111.
     streamWriteInt32(streamId, entry.customerId or 0)
+    -- 203.
+    streamWriteBool(streamId, entry.ownField == true)
     -- 124.
     if streamWriteBool(streamId, entry.delivery ~= nil) then
         local delivery = entry.delivery
@@ -1348,6 +1357,7 @@ function TheContractorLogbook.readJobEntry(streamId)
     entry.workshopFieldId = workshopFieldId ~= 0 and workshopFieldId or nil
     local customerId = streamReadInt32(streamId)
     entry.customerId = customerId ~= 0 and customerId or nil
+    entry.ownField = streamReadBool(streamId) or nil
     if streamReadBool(streamId) then
         entry.delivery = {
             fillTypeName = readString(streamId),
@@ -1492,6 +1502,9 @@ local function saveJobEntry(xmlFile, key, entry)
     if entry.customerId ~= nil then
         setXMLInt(xmlFile, key .. "#customerId", entry.customerId)
     end
+    if entry.ownField then
+        setXMLBool(xmlFile, key .. "#ownField", true)
+    end
     if entry.requiredSkillLevel ~= nil then
         setXMLInt(xmlFile, key .. "#requiredSkill", entry.requiredSkillLevel)
     end
@@ -1601,6 +1614,8 @@ local function loadJobEntry(xmlFile, key)
         workshopFieldId = getXMLInt(xmlFile, key .. "#workshopFieldId"),
         -- 111: nil from an older save until TheContractorFarmers:linkLogbook.
         customerId = getXMLInt(xmlFile, key .. "#customerId"),
+        -- 203.
+        ownField = getXMLBool(xmlFile, key .. "#ownField") or nil,
         requiredSkillLevel = getXMLInt(xmlFile, key .. "#requiredSkill"),
         day = Utils.getNoNil(getXMLInt(xmlFile, key .. "#day"), 0),
         completedAt = getXMLFloat(xmlFile, key .. "#completedAt"),

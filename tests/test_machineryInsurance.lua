@@ -276,6 +276,23 @@ test("the premium is a share of the fleet's value, unscaled, plus the claims loa
     assertEquals(percent, 70, "loading percent")
 end)
 
+test("a renewal notice with a claims loading renders: the loading and claims after the billing", function()
+    local world, tc = setup()
+    world:addMachine({ name = "Tractor", value = 100000 })
+    world:insure("standard")
+    local state = tc.Overheads:getState(1, "machineryInsurance")
+    tc.MachineryInsurance:applyClaimRecorded(1, { periodIndex = state.renewalPeriod - 2, amount = 1 })
+
+    -- The fake inbox formats the body as a client would: a bad order fails here.
+    g_currentMission.environment.currentPeriod = state.renewalPeriod - 1
+    tc.Overheads:onPeriodChanged()
+    local message = world.messages[#world.messages]
+    assertEquals(message.kind, TheContractorOverheads.RENEWAL_MESSAGE_KIND)
+    assertEquals(message.bodyKey, "tc_overheads_renewalBodyLoaded")
+    assertEquals(message.args[7], 35, "loading percent")
+    assertEquals(message.args[8], 1, "claim count")
+end)
+
 test("a stolen vehicle drops out of the fleet value", function()
     local world, tc = setup()
     world:addMachine({ name = "Tractor", value = 100000 })

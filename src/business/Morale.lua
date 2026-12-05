@@ -345,7 +345,18 @@ end
 -- A knock (negative delta) is scaled by each worker's temperament (118,
 -- getKnockMultiplier). notify and amount are only for the notification.
 function TheContractorMorale:adjust(farmId, workers, delta, notify, amount)
-    if not g_currentMission:getIsServer() or #workers == 0 then
+    if not g_currentMission:getIsServer() then
+        return
+    end
+    -- 201: an agency temp's morale never moves.
+    local own = {}
+    for _, worker in ipairs(workers) do
+        if not TheContractorStaff.isTemp(worker) then
+            table.insert(own, worker)
+        end
+    end
+    workers = own
+    if #workers == 0 then
         return
     end
 
@@ -434,16 +445,19 @@ function TheContractorMorale:onDayChanged()
     for farmId, farmWorkers in pairs(g_currentMission.TheContractor.Staff.workersByFarm) do
         local datedWorkers = {}
         for _, worker in pairs(farmWorkers) do
-            local status = worker.status
-            if status == STATUS.ASSIGNED or status == STATUS.COOLDOWN or status == STATUS.DRIVING then
-                worker.busyDays = worker.busyDays + 1
-            elseif status == STATUS.IDLE then
-                worker.idleDays = worker.idleDays + 1
-            end
+            -- 201: not an agency temp: no workload, no hire date.
+            if not TheContractorStaff.isTemp(worker) then
+                local status = worker.status
+                if status == STATUS.ASSIGNED or status == STATUS.COOLDOWN or status == STATUS.DRIVING then
+                    worker.busyDays = worker.busyDays + 1
+                elseif status == STATUS.IDLE then
+                    worker.idleDays = worker.idleDays + 1
+                end
 
-            if worker.hiredPeriod == nil then
-                worker.hiredPeriod = periodIndex
-                table.insert(datedWorkers, worker)
+                if worker.hiredPeriod == nil then
+                    worker.hiredPeriod = periodIndex
+                    table.insert(datedWorkers, worker)
+                end
             end
         end
 
@@ -468,9 +482,10 @@ function TheContractorMorale:onPeriodChanged()
     local staff = g_currentMission.TheContractor.Staff
     local quitters = {}
 
-    for farmId, farmWorkers in pairs(staff.workersByFarm) do
+    for farmId in pairs(staff.workersByFarm) do
         local workers = {}
-        for _, worker in pairs(farmWorkers) do
+        -- 201: the farm's own staff; an agency temp's morale never moves.
+        for _, worker in ipairs(staff:getPermanentRoster(farmId)) do
             if not worker:isLeaving() and math.random() < TheContractorMorale.getQuitChance(worker.morale) then
                 table.insert(quitters, worker)
             end
@@ -495,8 +510,8 @@ function TheContractorMorale:onPeriodChanged()
     end
 
     -- 118: after the quits, so nobody leaving starts one.
-    for _, farmWorkers in pairs(staff.workersByFarm) do
-        for _, worker in pairs(farmWorkers) do
+    for farmId in pairs(staff.workersByFarm) do
+        for _, worker in ipairs(staff:getPermanentRoster(farmId)) do
             if not worker:isLeaving() and not TheContractorMorale.isInRoughPatch(worker) and
                     math.random() < TheContractorMorale.ROUGH_PATCH_CHANCE then
                 self:startRoughPatch(worker)
@@ -516,7 +531,8 @@ end
 -- Also the tcDebug harvestBonus console command's way in. Nothing for a
 -- farm with no staff, or one already being asked.
 function TheContractorMorale:postHarvestBonus(farmId)
-    local count = #g_currentMission.TheContractor.Staff:getRoster(farmId)
+    -- 201: the farm's own staff, not the agency's temps.
+    local count = #g_currentMission.TheContractor.Staff:getPermanentRoster(farmId)
     if count == 0 or self:findHarvestMessage(farmId) ~= nil then
         return false
     end
@@ -550,7 +566,7 @@ end
 -- too), even into the red - the player chose it, and the message gave the
 -- total. "None" or no answer knocks everyone's morale.
 function TheContractorMorale:onHarvestBonusAnswered(farmId, actionKey)
-    local workers = g_currentMission.TheContractor.Staff:getRoster(farmId)
+    local workers = g_currentMission.TheContractor.Staff:getPermanentRoster(farmId)
     if #workers == 0 then
         return
     end
@@ -588,7 +604,8 @@ function TheContractorMorale:requestBonus(farmId, workerId, amount)
     end
 
     local worker = g_currentMission.TheContractor.Staff:getWorker(farmId, workerId)
-    if worker == nil or not TheContractorMorale.isBonusAmount(amount) or
+    -- 201: not an agency temp.
+    if worker == nil or TheContractorStaff.isTemp(worker) or not TheContractorMorale.isBonusAmount(amount) or
             not TheContractorMorale.canAfford(farmId, amount) then
         return false
     end

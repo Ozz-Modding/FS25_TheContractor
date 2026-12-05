@@ -365,15 +365,31 @@ test("176: a station hidden from the Prices menu is never picked", function()
     assertEquals(TCHaulage.findBaleDeliveryStation(FillType.STRAW, FARM).name, "Dairy")
 end)
 
-test("176: another farm's station only if the farm contracts for it; its own always", function()
+test("a player farm's station is never picked, its own or one it contracts for", function()
     local world = setup()
     addStation(world, { name = "Neighbour's", price = 0.95, owner = 2 })
     addStation(world, { name = "Own", price = 0.7, owner = FARM })
+    addStation(world, { name = "Own bales", price = 0.9, owner = FARM, trigger = "bale" })
     addStation(world, { name = "Elevator", price = 0.6 })
+    addStation(world, { name = "Dairy", price = 0.5, trigger = "bale" })
 
-    assertEquals(TCHaulage.findDeliveryStation(FillType.WHEAT, FARM).name, "Own")
+    assertEquals(TCHaulage.findDeliveryStation(FillType.WHEAT, FARM).name, "Elevator")
     world.contractingFor[2] = true
-    assertEquals(TCHaulage.findDeliveryStation(FillType.WHEAT, FARM).name, "Neighbour's")
+    assertEquals(TCHaulage.findDeliveryStation(FillType.WHEAT, FARM).name, "Elevator")
+    assertEquals(TCHaulage.findBaleDeliveryStation(FillType.STRAW, FARM).name, "Dairy")
+    assertEquals(TCHaulage.findDeliveryStation(FillType.WHEAT, nil).name, "Elevator", "with no farm too")
+end)
+
+test("a job pointing at its farm's own production is moved when delivery starts", function()
+    local world = setup()
+    addStation(world, { name = "Own", price = 0.95, owner = FARM })
+    addStation(world, { name = "Elevator", price = 0.6 })
+    local job = addHaulageJob(world, "harvest", "Own")
+
+    TCHaulage.resumeDelivery(job)
+
+    assertEquals(job.deliveryStationUniqueId, "Elevator")
+    assertTrue(next(world.placeables.Own.stations[1].missions) == nil, "nothing on its own")
 end)
 
 test("176: the drop point is the trigger that takes the load, not the station", function()

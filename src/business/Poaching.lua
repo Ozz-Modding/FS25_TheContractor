@@ -180,7 +180,8 @@ end
 
 -- On the roster, not leaving, not already being approached.
 function TheContractorPoaching:canBeApproached(worker)
-    return not worker:isLeaving() and self:getIncidentForWorker(worker.farmId, worker.id) == nil
+    -- 201: a rival goes to the agency for a temp.
+    return not worker:isLeaving() and not TheContractorStaff.isTemp(worker) and self:getIncidentForWorker(worker.farmId, worker.id) == nil
 end
 
 -- Those plus MIN_SERVICE_MONTHS with the farm, by id.

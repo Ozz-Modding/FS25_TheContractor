@@ -279,6 +279,10 @@ Credits:
                     <title text="$l10n_tc_help_planning_5_title"/>
                     <text text="$l10n_tc_help_planning_5"/>
                 </paragraph>
+                <paragraph>
+                    <title text="$l10n_tc_help_planning_6_title"/>
+                    <text text="$l10n_tc_help_planning_6"/>
+                </paragraph>
             </page>
             <page title="$l10n_tc_help_allocating_title" iconSliceId="tcHelpIcons.allocating">
                 <paragraph>
@@ -363,6 +367,10 @@ Credits:
                     <title text="$l10n_tc_help_supplies_5_title"/>
                     <text text="$l10n_tc_help_supplies_5"/>
                 </paragraph>
+                <paragraph>
+                    <title text="$l10n_tc_help_supplies_6_title"/>
+                    <text text="$l10n_tc_help_supplies_6"/>
+                </paragraph>
             </page>
             <page title="$l10n_tc_help_logbook_title" iconSliceId="tcHelpIcons.logbook">
                 <paragraph>
@@ -398,6 +406,27 @@ Credits:
                 <paragraph>
                     <title text="$l10n_tc_help_hiring_4_title"/>
                     <text text="$l10n_tc_help_hiring_4"/>
+                </paragraph>
+            </page>
+            <page title="$l10n_tc_help_agency_title" iconSliceId="tcHelpIcons.agency">
+                <paragraph>
+                    <text text="$l10n_tc_help_agency_1"/>
+                </paragraph>
+                <paragraph>
+                    <title text="$l10n_tc_help_agency_2_title"/>
+                    <text text="$l10n_tc_help_agency_2"/>
+                </paragraph>
+                <paragraph>
+                    <title text="$l10n_tc_help_agency_3_title"/>
+                    <text text="$l10n_tc_help_agency_3"/>
+                </paragraph>
+                <paragraph>
+                    <title text="$l10n_tc_help_agency_4_title"/>
+                    <text text="$l10n_tc_help_agency_4"/>
+                </paragraph>
+                <paragraph>
+                    <title text="$l10n_tc_help_agency_5_title"/>
+                    <text text="$l10n_tc_help_agency_5"/>
                 </paragraph>
             </page>
             <page title="$l10n_tc_help_hours_title" iconSliceId="tcHelpIcons.hours">

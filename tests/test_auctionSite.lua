@@ -1048,6 +1048,29 @@ test("189: the ploughing match secretary's desk rides on an open site's scene: t
     assertEquals(client:getScene().ploughDesk, nil)
 end)
 
+test("a show's entrance without an edge point (a plan saved before it was kept) still saves", function()
+    local world = setup()
+    refusalWorld(world)
+    world.eventKind = "show"
+    world.auction = { id = 2, fieldId = 6 }
+    local field = { getId = function() return 6 end, getOwner = function() return 0 end }
+    g_fieldManager = { getFieldById = function(_, id) return id == 6 and field or nil end }
+    TCAuctionCrowd.getFieldPolygon = function()
+        return { { x = 0, z = 0 }, { x = 300, z = 0 }, { x = 300, z = 160 }, { x = 0, z = 160 } }
+    end
+    TheContractorFallenTree = { sampleRoads = function() return {} end }
+
+    world.site:startOpen(6, "show", 2, { keepGround = true, entrance = { x = -10, z = 50, distance = 10 } })
+    local xmlFile = {}
+    world.site:saveToXmlFile(xmlFile)
+    local loaded = TheContractorAuctionSite.new()
+    g_currentMission.TheContractor.AuctionSite = loaded
+    loaded:loadFromXMLFile(xmlFile)
+    assertEquals(loaded.site.entrance.x, -10)
+    assertEquals(loaded.site.entrance.distance, 10)
+    assertEquals(loaded.site.entrance.edgeX, nil)
+end)
+
 test("197: a block's plots keep their row on the scene: to every machine, a joining client and the save; a row's have none", function()
     local world = setup()
     refusalWorld(world)

@@ -144,8 +144,9 @@ end
 function TheContractorGoodNews:hasCompletedJob(farmId)
     local jobs = g_currentMission.TheContractor.Jobs
     for _, job in ipairs(jobs:getJobsByState(farmId, TheContractorJob.STATE.COMPLETED)) do
-        -- 141: going to an auction isn't work done.
-        if not TheContractorJobs.hasNoConsequences(job) then
+        -- 141: going to an auction isn't work done. 203: nor is the farm's
+        -- own field work for anyone.
+        if not TheContractorJobs.hasNoConsequences(job) and not job.ownField then
             return true
         end
     end

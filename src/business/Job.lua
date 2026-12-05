@@ -353,7 +353,23 @@ function TheContractorJob.new(id, farmId, jobType, fieldId, requiredSkillLevel, 
     -- Saved and sent to clients.
     self.offerSource = nil
 
+    -- 203: work on the farm's own field (TCOwnFieldJobs), for nobody: no
+    -- price, customer, reputation or quality score, made already accepted.
+    -- Saved and sent to clients.
+    self.ownField = false
+
+    -- 203, server-only, saved: the windrow an own-field bale job bales, by
+    -- fill type name, the one lying on the field when it was made (hay or
+    -- straw, or fresh grass for silage). nil: the crop's own
+    -- (TCFieldPreparation.getJobWindrowFillType).
+    self.windrowFillTypeName = nil
+
     return self
+end
+
+-- 203: work on the farm's own field, for nobody.
+function TheContractorJob:isOwnField()
+    return self.ownField == true
 end
 
 -- 100: a workshop job (a customer's machine in a repair zone), not field
@@ -489,6 +505,13 @@ function TheContractorJob:getSummaryText()
         return string.format(g_i18n:getText(key), self:getDisplayTitle(), self:getLocationText())
     end
     local field = g_fieldManager:getFieldById(self.fieldId)
+    -- 203: the farm's own field has no quality score.
+    if self:isOwnField() then
+        return string.format(g_i18n:getText("tc_summary_lineOwnField"), self:getDisplayTitle(),
+            field ~= nil and field:getName() or tostring(self.fieldId),
+            TheContractorJob.formatMinutes(self:getTimeTakenMinutes()),
+            g_i18n:formatMoney(self.fuelCost, 0, true, true), self.fuelUsedLiters)
+    end
     return string.format(g_i18n:getText("tc_summary_line"), self:getDisplayTitle(),
         field ~= nil and field:getName() or tostring(self.fieldId),
         TheContractorJob.formatMinutes(self:getTimeTakenMinutes()),

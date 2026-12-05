@@ -157,8 +157,27 @@ TheContractorSettings.DEFINITIONS.autoRefill = {
     default = 1
 }
 
+-- 076: how long, in minutes, a completed player-driven job's field stays
+-- workable before it's finished off (TheContractorJobs.getGracePeriodMs).
+-- 0 finishes it off at once, as a hired crew's is. Only jobs completed
+-- after a change follow it.
+TheContractorSettings.DEFINITIONS.gracePeriod = {
+    values = { 0, 5, 10 },
+    stringKeys = { "tc_setting_gracePeriod_0", "tc_setting_gracePeriod_5", "tc_setting_gracePeriod_10" },
+    default = 3
+}
+
+-- 201: what an agency temp costs, as a multiple of their market value
+-- (TheContractorAgency). Fixed for a booking when it's made.
+TheContractorSettings.DEFINITIONS.tempWageRate = {
+    values = { 1, 1.25, 1.5, 1.75, 2, 2.5, 3 },
+    strings = { "1x", "1.25x", "1.5x", "1.75x", "2x", "2.5x", "3x" },
+    default = 3
+}
+
 TheContractorSettings.ITEMS = { "jobPayRate", "lateInvoices", "randomEvents", "nameStyle", "adsWorkshopMargin",
-    "adsFieldMargin", "farmerRetirements", "staffBreaks", "fieldWorkDone", "farmingScale", "autoRefill" }
+    "adsFieldMargin", "farmerRetirements", "staffBreaks", "fieldWorkDone", "farmingScale", "autoRefill",
+    "gracePeriod", "tempWageRate" }
 
 -- 086: whether parking slots show outside the construction menu too. A
 -- display preference, so it's a local item (below). onChanged runs on this
@@ -358,6 +377,11 @@ end
 -- Whether job tanks are filled from the farm's stock automatically.
 function TheContractorSettings:isAutoRefillOn()
     return self.values.autoRefill ~= false
+end
+
+-- 076: a completed player-driven job's grace period, in ms (0 for none).
+function TheContractorSettings:getGracePeriodMs()
+    return self.values.gracePeriod * 60 * 1000
 end
 
 -- The share of a field (0-1) a job's field work counts as done at.

@@ -351,7 +351,8 @@ function TheContractorTraining:requestBooking(farmId, workerId, cert)
     end
 
     local worker = g_currentMission.TheContractor.Staff:getWorker(farmId, workerId)
-    if worker == nil or not TheContractorTraining.isKnownCourse(cert) then
+    -- 201: an agency temp comes with whatever certificates they have.
+    if worker == nil or TheContractorStaff.isTemp(worker) or not TheContractorTraining.isKnownCourse(cert) then
         return false, nil
     end
 
@@ -592,7 +593,8 @@ end
 
 -- Ready, uncertified, nothing booked, not leaving, and not already asking.
 function TheContractorTraining:canRequest(worker, cert)
-    return TheContractorTraining.getBookingProblem(worker, cert) == nil and not worker:isLeaving() and
+    return not TheContractorStaff.isTemp(worker) and TheContractorTraining.getBookingProblem(worker, cert) == nil and
+        not worker:isLeaving() and
         self:findMessage(worker.farmId, worker.id) == nil
 end
 

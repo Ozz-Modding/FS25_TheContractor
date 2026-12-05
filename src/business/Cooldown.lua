@@ -40,12 +40,15 @@ TheContractorCooldown_mt = Class(TheContractorCooldown)
 TheContractorCooldown.MAX_BUFFER_MINUTES = 30
 TheContractorCooldown.MIN_BUFFER_MINUTES = 10
 
+-- A factor with `road = true` is time on the road, which a trip back from
+-- the farm's own field (203) takes less of (TheContractorJobs.getTravelFactor).
 TheContractorCooldown.BUFFER_FACTORS = {
     -- Worker speed (016): linear between a slowest worker's
     -- MAX_BUFFER_MINUTES and a fastest worker's (or the player's)
     -- MIN_BUFFER_MINUTES.
     {
         name = "workerSpeed",
+        road = true,
         getMinutes = function(job, worker)
             return TheContractorWorker.scaleBySpeed(worker, TheContractorCooldown.MAX_BUFFER_MINUTES,
                 TheContractorCooldown.MIN_BUFFER_MINUTES)
@@ -63,6 +66,7 @@ TheContractorCooldown.BUFFER_FACTORS = {
     -- 151: a protest still out on the farm's roads slows the trip back.
     {
         name = "protest",
+        road = true,
         getMinutes = function(job, worker)
             return TheContractorProtest.getTravelDelayMinutes(job)
         end,
@@ -93,9 +97,10 @@ end
 -- - a two-worker haulage job (035) is only back once its slower half is.
 function TheContractorCooldown.getBufferDurationMs(job)
     local worker = TheContractorJobs.getSlowestWorker(job)
+    local roadFactor = TheContractorJobs.getTravelFactor ~= nil and TheContractorJobs.getTravelFactor(job) or 1
     local minutes = 0
     for _, factor in ipairs(TheContractorCooldown.BUFFER_FACTORS) do
-        minutes = minutes + factor.getMinutes(job, worker)
+        minutes = minutes + factor.getMinutes(job, worker) * (factor.road and roadFactor or 1)
     end
     return math.max(0, minutes) * 60000
 end

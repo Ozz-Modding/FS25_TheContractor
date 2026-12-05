@@ -121,7 +121,8 @@ end
 -- Not already off, away or due to be: someone an injury could happen to.
 function TheContractorInjury.canBeInjured(worker)
     local STATUS = TheContractorWorker.STATUS
-    return worker.pendingSickDays == 0 and worker.status ~= STATUS.SICK and worker.status ~= STATUS.HOLIDAY and
+    -- 201: never an agency temp.
+    return not TheContractorStaff.isTemp(worker) and worker.pendingSickDays == 0 and worker.status ~= STATUS.SICK and worker.status ~= STATUS.HOLIDAY and
         worker.status ~= STATUS.TRAINING and worker.status ~= STATUS.SHOW
 end
 

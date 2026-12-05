@@ -131,6 +131,14 @@ TheContractorJobGeneration_mt = Class(TheContractorJobGeneration)
 --                    endWithoutConsequences), not with a missed notification
 --   noAllocation     141: never allocated: there's nobody or nothing to
 --                    put on it (the farm's players just turn up)
+--   worksWindrow     203: on the farm's own field the job works a windrow
+--                    that's already lying there (nothing's laid out for it):
+--                    "fresh" (tedder: cut grass) or "dry" (bale: hay or
+--                    straw, or fresh grass baled as silage). TCOwnFieldJobs
+--                    offers it only with one on the field.
+--   noOwnField       203: never made for the farm's own field
+--                    (TCOwnFieldJobs): bale wrap is the player's alone, so a
+--                    job of it on their own bales is no help
 --   workAreaTypes    076: the WorkAreaType names the job's field can be
 --                    worked with (TCFieldAccess), copied from the vanilla
 --                    mission's own workAreaTypes, so a cultivate job lets
@@ -195,15 +203,15 @@ TheContractorJobGeneration.JOB_TYPES = {
         seasonRule = "noWinterOrEarlySpring", rewardPerHa = 2500, reputationPerHa = 8.5, skill = "grassland",
         workAreaTypes = { "MOWER" } },
     tedder = { implementSpec = "spec_tedder", vanillaMission = TedderMission, recordsCrop = true,
-        grassWork = "standing", seasonRule = "noWinterOrEarlySpring",
+        grassWork = "standing", worksWindrow = "fresh", seasonRule = "noWinterOrEarlySpring",
         serverMeasured = true, rewardPerHa = 1500, reputationPerHa = 5.1, skill = "grassland",
         workAreaTypes = { "TEDDER" } },
     bale = { implementSpec = "spec_baler", vanillaMission = BaleMission, recordsCrop = true, grassWork = "cut",
-        seasonRule = "noWinter",
+        worksWindrow = "dry", seasonRule = "noWinter",
         serverMeasured = true, deliversBales = true, rewardPerHa = 2200, reputationPerHa = 7.5, skill = "baling",
         workAreaTypes = { "BALER" } },
     baleWrap = { implementSpec = "spec_baleWrapper", vanillaMission = BaleWrapMission, seasonRule = "noWinter",
-        serverMeasured = true, playerOnly = true, rewardPerBale = 300, skill = "baling" },
+        serverMeasured = true, playerOnly = true, noOwnField = true, rewardPerBale = 300, skill = "baling" },
     strawDelivery = { vanillaMission = BaleMission, recordsCrop = true, seasonRule = "noWinter", serverMeasured = true,
         playerOnly = true, noEquipment = true, deliversBales = true, deliveryOnly = true, reputationPerHa = 5.1,
         skill = "haulage" },
@@ -804,6 +812,19 @@ function TheContractorJobGeneration.getOperationSkill(jobType, fieldId)
         if field ~= nil and TheContractorJobGeneration.isPlantingFruitType(field:getPlannedFruitTypeIndex()) then
             return "planting"
         end
+    end
+    return jobDef.skill
+end
+
+-- 203: the same for a job whose crop is known, not the field's plan (a sow
+-- job on the farm's own field, its crop the player's pick).
+function TheContractorJobGeneration.getOperationSkillForCrop(jobType, fruitTypeIndex)
+    local jobDef = TheContractorJobGeneration.JOB_TYPES[jobType]
+    if jobDef == nil then
+        return nil
+    end
+    if jobDef.implementSpec == "spec_sowingMachine" and TheContractorJobGeneration.isPlantingFruitType(fruitTypeIndex) then
+        return "planting"
     end
     return jobDef.skill
 end
@@ -1421,11 +1442,12 @@ function TheContractorJobGeneration:getWorkWindowStart(field, jobDef)
 end
 
 -- The last day from fromDay to toDay the job is doable on every day up to
--- (isDoableOnDay), or nil if it isn't on fromDay.
-function TheContractorJobGeneration:getLastDoableDay(field, jobDef, fromDay, toDay)
+-- (isDoableOnDay), or nil if it isn't on fromDay. fruitTypeIndex: a sow
+-- job's own crop (203's own-field jobs), in place of the field's plan.
+function TheContractorJobGeneration:getLastDoableDay(field, jobDef, fromDay, toDay, fruitTypeIndex)
     local lastDoable = nil
     for day = fromDay, toDay do
-        if not self:isDoableOnDay(field, jobDef, day) then
+        if not self:isDoableOnDay(field, jobDef, day, fruitTypeIndex) then
             break
         end
         lastDoable = day
@@ -1440,7 +1462,9 @@ end
 -- SowMission checks) still plantable in that day's period, when there is
 -- one; everything else has vanilla's seasonal cut-off (seasonRule) applied
 -- to that day's season/period. Plow/cultivate have no seasonal constraint.
-function TheContractorJobGeneration:isDoableOnDay(field, jobDef, day)
+-- fruitTypeIndex: the crop a sow job sows when it isn't the field's plan
+-- (203: the farm's own field, the player's pick).
+function TheContractorJobGeneration:isDoableOnDay(field, jobDef, day, fruitTypeIndex)
     if jobDef.cropDependent then
         return TCCropPrediction.isHarvestReadyOnDay(field, day)
     end
@@ -1457,7 +1481,7 @@ function TheContractorJobGeneration:isDoableOnDay(field, jobDef, day)
     end
 
     if jobDef.implementSpec == "spec_sowingMachine" then
-        local plannedFruitTypeIndex = field:getPlannedFruitTypeIndex()
+        local plannedFruitTypeIndex = fruitTypeIndex or field:getPlannedFruitTypeIndex()
         if plannedFruitTypeIndex ~= nil and plannedFruitTypeIndex ~= FruitType.UNKNOWN then
             local fruitType = g_fruitTypeManager:getFruitTypeByIndex(plannedFruitTypeIndex)
             if fruitType ~= nil then

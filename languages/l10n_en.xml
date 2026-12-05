@@ -31,6 +31,13 @@
 		<text name="tc_setting_farmingScale_large" text="Large-scale arable"/>
 		<text name="tc_setting_autoRefill" text="Fill job tanks from stock"/>
 		<text name="tc_toolTip_autoRefill" text="On: a job's seed, fertiliser, herbicide, bale wrap and a hired worker's diesel are filled from your farm's stock as the worker sets off and topped up as they work. Off: nothing is filled for you. A job whose tank runs dry is put on hold until you fill it yourself, and a hired worker carries on a minute after it's filled."/>
+		<text name="tc_setting_gracePeriod" text="Finishing-off time"/>
+		<text name="tc_toolTip_gracePeriod" text="How long a job you drove yourself keeps its field open to you once it's done, so you can tidy up the last bits before what's left is finished off for you. Off finishes it off straight away, as a crew's job is. Only jobs finished after a change follow it."/>
+		<text name="tc_setting_gracePeriod_0" text="Off"/>
+		<text name="tc_setting_gracePeriod_5" text="5 minutes"/>
+		<text name="tc_setting_gracePeriod_10" text="10 minutes"/>
+		<text name="tc_setting_tempWageRate" text="Agency temp pay"/>
+		<text name="tc_toolTip_tempWageRate" text="What a temp from the agency costs a month, as a multiple of the market rate for their skills. The whole booking is paid when you book them, at the rate in force then. Bookings already made keep their price."/>
 		<text name="tc_setting_fieldWorkDone" text="Field work done at"/>
 		<text name="tc_toolTip_fieldWorkDone" text="How much of the field a job's field work has to cover before it counts as done and shows 100%. 98% is the base game's contract standard; lower finishes jobs sooner, leaving more of the field unworked. Jobs that count bales, pieces or deliveries aren't affected. A change applies to jobs under way too."/>
 		<text name="tc_setting_showParkingSlots" text="Show parking slots"/>
@@ -171,6 +178,38 @@
 		<text name="tc_summary_notification" text="Job complete: %s"/>
 		<text name="tc_summary_invoiced" text="Invoiced %s, expected around %s"/>
 		<text name="tc_summary_paid" text="Paid %s"/>
+		<text name="tc_summary_lineOwnField" text="%s on Field %s, %s, fuel %s (%.0f l)"/>
+		<text name="tc_ownJob_missedNotification" text="Not done: %s on your Field %s wasn't finished by its deadline."/>
+		<text name="tc_supplies_status_noStorage" text="No room in your silos for %s"/>
+		<text name="tc_ownJob_title" text="Work on your own field"/>
+		<text name="tc_ownJob_newButton" text="New job"/>
+		<text name="tc_ownJob_removeButton" text="Cancel job"/>
+		<text name="tc_ownJob_noFields" text="None of your fields has work it can take right now. A field with a job on it already can't have another."/>
+		<text name="tc_ownJob_pickField" text="Which of your fields? Your own staff and machines do the work, for no pay: nobody to invoice and nobody to let down."/>
+		<text name="tc_ownJob_pickType" text="What should be done on Field %s?"/>
+		<text name="tc_ownJob_pickCrop" text="Which crop should be sown? These can be sown this month."/>
+		<text name="tc_ownJob_pickDeadline" text="When should it be done by?"/>
+		<text name="tc_ownJob_readyNote" text="The crop should be ready from %s: it can't be allocated before then."/>
+		<text name="tc_ownJob_fieldOption" text="Field %s (%s)"/>
+		<text name="tc_ownJob_fieldOptionBare" text="Field %s"/>
+		<text name="tc_ownJob_typeReady" text="%s, ready from %s"/>
+		<text name="tc_ownJob_removeConfirm" text="Cancel %s on %s? It goes as if it had never been made."/>
+		<text name="tc_ownJob_customer" text="%s (your own field)"/>
+		<text name="tc_ownJob_yourField" text="Your own field"/>
+		<text name="tc_ownJob_note" text="Your own field: no pay and no reputation, and nothing lost if it's not done in time. A hired crew carts a harvest to your silos."/>
+		<text name="tc_ownJob_completedReport" text="Done by: %s. Your own field. Time taken %s. Fuel %s (%.0f l). Stuck resets %d."/>
+		<text name="tc_logbook_for" text="For"/>
+		<text name="tc_logbook_ownCost" text="Cost"/>
+		<text name="tc_logbook_ownCostNoAdsWear" text="Cost (excl. ADS wear)"/>
+		<text name="tc_ownJob_problemNoField" text="That field doesn't exist."/>
+		<text name="tc_ownJob_problemNotOwned" text="That field isn't yours."/>
+		<text name="tc_ownJob_problemLiveJob" text="That field already has a job on it."/>
+		<text name="tc_ownJob_problemNoCompany" text="You need a company first."/>
+		<text name="tc_ownJob_problemNotNow" text="The field can't have that job now."/>
+		<text name="tc_ownJob_problemDeadline" text="That deadline is outside the days the job can be done."/>
+		<text name="tc_ownJob_problemGone" text="That job has gone."/>
+		<text name="tc_ownJob_problemNotOwnField" text="Only a job on your own field can be cancelled."/>
+		<text name="tc_ownJob_problemRemoveState" text="Unallocate the job before taking it back."/>
 		<text name="tc_summary_line" text="%s on Field %s, %s, fuel %s (%.0f l), quality %d%%"/>
 		<text name="tc_summary_duration" text="%dh %02dm"/>
 		<text name="tc_overview_currentJobsHeading" text="Current Jobs"/>
@@ -387,6 +426,8 @@
 		<text name="finance_tcHiring" text="Staff hiring"/>
 		<text name="tc_moneyType_wages" text="Staff wages"/>
 		<text name="finance_tcWages" text="Staff wages"/>
+		<text name="tc_moneyType_agency" text="Agency staff"/>
+		<text name="finance_tcAgency" text="Agency staff"/>
 		<text name="tc_moneyType_jobPayout" text="Job payout"/>
 		<text name="finance_tcJobPayout" text="Job payout"/>
 		<text name="tc_moneyType_overheads" text="Business overheads"/>
@@ -413,6 +454,7 @@
 		<text name="finance_tcBreederStock" text="Breeding stock"/>
 		<text name="tc_staff_viewRoster" text="Your Staff"/>
 		<text name="tc_staff_viewCandidates" text="Candidates"/>
+		<text name="tc_staff_viewAgency" text="Agency"/>
 		<text name="tc_staff_viewOthers" text="Others"/>
 		<text name="tc_people_columnLand" text="Land"/>
 		<text name="tc_people_columnFields" text="Fields"/>
@@ -560,6 +602,41 @@
 		<text name="tc_staff_jobLine" text="%s (Field %s)"/>
 		<text name="tc_staff_hireConfirm" text="Hire %s for %s per month? The salary is charged at the start of every month while they're on your roster. The first month is paid now."/>
 		<text name="tc_staff_hireCannotAfford" text="You can't afford this candidate's first month of salary right now."/>
+		<text name="tc_agency_empty" text="No one's on the agency's books right now. The agency's people change often, so check back in a few days."/>
+		<text name="tc_agency_tempName" text="%s (T)"/>
+		<text name="tc_agency_oneMonth" text="1 month"/>
+		<text name="tc_agency_months" text="%d months"/>
+		<text name="tc_agency_detailAvailableLabel" text="Available"/>
+		<text name="tc_agency_detailAvailable" text="Up to %s"/>
+		<text name="tc_agency_detailTempRate" text="%s a month (agency rate, paid)"/>
+		<text name="tc_agency_detailBookingLabel" text="Agency booking"/>
+		<text name="tc_agency_detailUntil" text="Until %s"/>
+		<text name="tc_agency_detailJoining" text="Until %s, then joining your staff at %s a month"/>
+		<text name="tc_agency_bookButton" text="Book"/>
+		<text name="tc_agency_bookTitle" text="Book a temp"/>
+		<text name="tc_agency_bookPrompt" text="How long would you like %s for? The agency charges %s a month and they're free for up to %s. The whole booking is paid now, and it can't be ended early."/>
+		<text name="tc_agency_bookOption" text="%s: %s, until %s"/>
+		<text name="tc_agency_cannotAfford" text="You can't afford to book %s right now: it costs %s."/>
+		<text name="tc_agency_cannotAffordNow" text="You can't afford to book %s right now."/>
+		<text name="tc_agency_bookedInfo" text="%s is booked for %s, until %s. The agency has been paid %s."/>
+		<text name="tc_agency_goneInfo" text="%s isn't on the agency's books any more."/>
+		<text name="tc_agency_failedInfo" text="That didn't go through for %s. Have another look and try again."/>
+		<text name="tc_agency_refuseShort_1" text="%s turns down %s: &quot;If I take that, I'll struggle to find another short job straight after it. I'm after something longer.&quot;"/>
+		<text name="tc_agency_refuseShort_2" text="%s turns down %s: &quot;It's not worth my while for that long. Book me for longer and I'm yours.&quot;"/>
+		<text name="tc_agency_refuseShort_3" text="%s turns down %s: &quot;The agency has longer bookings coming up for me. I'd rather wait for one of those.&quot;"/>
+		<text name="tc_agency_offerButton" text="Offer a permanent job"/>
+		<text name="tc_agency_offerTitle" text="Offer a permanent job"/>
+		<text name="tc_agency_offerPrompt" text="What would you offer %s to join your staff once their booking ends? The market rate for their skills is %s a month. Asking costs nothing, and you can ask again."/>
+		<text name="tc_agency_offerOptionMarket" text="Market rate: %s a month"/>
+		<text name="tc_agency_offerOptionUplift" text="%d%% over: %s a month"/>
+		<text name="tc_agency_offerConfirm" text="Offer %s a permanent job at %s a month, starting when their booking ends after %s? If they say yes, the agency charges a fee of %s."/>
+		<text name="tc_agency_permanentYes" text="%s says yes to %s a month. They'll join your staff when their booking ends after %s. The agency's fee of %s has been paid."/>
+		<text name="tc_agency_permanentNo_1" text="%s turns down %s a month: &quot;Agency work suits me. I like the change of scene.&quot;"/>
+		<text name="tc_agency_permanentNo_2" text="%s turns down %s a month: &quot;It's kind of you, but I'm not after anything permanent at the moment.&quot;"/>
+		<text name="tc_agency_permanentNo_3" text="%s turns down %s a month: &quot;I'd want a bit more than that to give up the agency.&quot;"/>
+		<text name="tc_agency_leftNotification" text="%s's agency booking has ended. They've gone back to the agency."/>
+		<text name="tc_agency_joinedNotification" text="%s's agency booking has ended and they've joined your staff."/>
+		<text name="tc_agency_haltedNotification" text="%s's agency booking has ended: the %s job at %s is back on your list to allocate."/>
 		<text name="tc_staff_salaryBill" text="%s per month (%d workers)"/>
 		<text name="tc_staff_status_driving" text="Driving"/>
 		<text name="tc_staff_drivingLine" text="Driving %s"/>
@@ -1600,6 +1677,7 @@
 		<text name="tc_equipment_missing_trailer" text="a trailer or truck that takes %s"/>
 		<text name="tc_equipment_missing_trailerHitch" text="a trailer that hitches to the haulage tractor"/>
 		<text name="tc_haulage_deliveryComplete" text="Delivery done for %s - any more crop you deliver sells as normal."/>
+		<text name="tc_haulage_baleWrongStation" text="That bale is for the straw delivery at %s - it only goes to %s."/>
 		<text name="tc_haulage_unloadLocked" text="This crop belongs to the customer - it's collected from the combine, so it can't be unloaded."/>
 		<text name="tc_equipment_anyCrop" text="this crop"/>
 		<text name="tc_equipment_missing_harvester" text="a harvester"/>
@@ -1801,7 +1879,7 @@
 		<text name="tc_overheads_renewalTitle" text="Renewal due: %s"/>
 		<text name="tc_overheads_renewalBody" text="Your %s renews in %s, Year %d. Next year's price is %s paid annually (12%% less), or %s a month. If you don't reply it renews as it is (%s). You can also cancel it."/>
 		<text name="tc_overheads_renewalBodyMandatory" text="Your %s renews in %s, Year %d. It's required by law while you employ staff. Next year's price is %s paid annually (12%% less), or %s a month. If you don't reply it renews as it is (%s)."/>
-		<text name="tc_overheads_renewalBodyLoaded" text="Your %s renews in %s, Year %d. Next year's price is %s paid annually (12%% less), or %s a month. That includes a claims loading of +%d%% for %d claim(s) in the last 3 years. If you don't reply it renews as it is (%s). You can also cancel it."/>
+		<text name="tc_overheads_renewalBodyLoaded" text="Your %s renews in %s, Year %d. Next year's price is %s paid annually (12%% less), or %s a month. If you don't reply it renews as it is (%s). Next year's price includes a claims loading of +%d%% for %d claim(s) in the last 3 years. You can also cancel it."/>
 		<text name="tc_overhead_publicLiability" text="Public liability insurance"/>
 		<text name="tc_overhead_publicLiability_desc" text="Covers job damage to customers' crops or land, less a %s excess per claim. %s a year plus %s per worker, +35%% per claim in the last 3 years."/>
 		<text name="tc_claims_title" text="Compensation claim: field %d"/>
@@ -2368,7 +2446,7 @@
 		<text name="tc_help_settings_2_title" text="Business"/>
 		<text name="tc_help_settings_2" text="Job pay rate scales what new offers pay (100% is half the base game's contract pay); business costs such as insurance, training, claims and fines scale with it, but staff pay doesn't. Late/unpaid invoices switches customers paying late on or off. Random events can be Normal, Rare or Off. Field work done at sets how much of a field a job has to cover to count as finished (98% by default, as base game contracts)."/>
 		<text name="tc_help_settings_3_title" text="People"/>
-		<text name="tc_help_settings_3" text="Staff name style picks where new staff's names come from. Local farming sets how many candidates have driven large tractors: Large-scale arable suits big North American style maps, where you need them most (they ask for more pay). Farmer retirements (off by default) lets farmers retire and hand their farm on. With Advanced Damage System there are also your usual repair margins, for repair zones and field breakdowns."/>
+		<text name="tc_help_settings_3" text="Staff name style picks where new staff's names come from. Local farming sets how many candidates have driven large tractors: Large-scale arable suits big North American style maps, where you need them most (they ask for more pay). Farmer retirements (off by default) lets farmers retire and hand their farm on. Agency temp pay sets what a temp from the agency costs, as a multiple of the market rate for their skills (1.5x by default). With Advanced Damage System there are also your usual repair margins, for repair zones and field breakdowns."/>
 		<text name="tc_help_settings_4_title" text="Just for you"/>
 		<text name="tc_help_settings_4" text="Show parking slots and Job progress bars are your own preferences and aren't shared. Right Ctrl+P shows or hides the parking slot markings at any time."/>
 		<text name="tc_help_settings_5_title" text="Console"/>
@@ -2379,7 +2457,7 @@
 		<text name="tc_help_jobTypes_2_title" text="Harvest and haul"/>
 		<text name="tc_help_jobTypes_2" text="The crop belongs to the customer and has to reach the selling point named in the offer (if your farm can't unload there, or it's only scenery, it moves to the best-paying one you can). It takes two workers, one harvesting and one hauling, or you can do the lot yourself. The crop can't be unloaded anywhere but there."/>
 		<text name="tc_help_jobTypes_3_title" text="Bales"/>
-		<text name="tc_help_jobTypes_3" text="Bale and deliver means baling the straw and taking the bales to a buyer; only you can do it. Deliver straw means collecting bales already on the field and delivering them."/>
+		<text name="tc_help_jobTypes_3" text="Bale and deliver means baling the straw and taking the bales to a buyer; only you can do it. Deliver straw means collecting bales already on the field and delivering them. Those bales only count towards their own job, and only its buyer takes them: tip one anywhere else and it's left where it lands."/>
 		<text name="tc_help_jobTypes_4_title" text="Other work"/>
 		<text name="tc_help_jobTypes_4" text="Some jobs come from things that happen: clearing fly-tipping or fallen trees, plowing up a field joyriders have torn up, or helping a farmer out. These are covered in their own pages."/>
 		<text name="tc_help_jobTypes_5_title" text="Who can do it"/>
@@ -2394,6 +2472,8 @@
 		<text name="tc_help_planning_4" text="Progress is read from the field itself, whoever is driving, and reaches 100% once the share set by Field work done at (98% by default) is worked. Job progress bars on screen can be shown for your own jobs, all of them or none (Settings)."/>
 		<text name="tc_help_planning_5_title" text="Due dates"/>
 		<text name="tc_help_planning_5" text="A job not finished by the end of its due day fails. See Quality, pay and failed jobs. Changing the days per month keeps every job's date: a job due in October is still due in October."/>
+		<text name="tc_help_planning_6_title" text="Your own fields"/>
+		<text name="tc_help_planning_6" text="New job puts your own staff and machines to work on one of your own fields. Pick the field, the work it can take now (or a harvest of a crop still growing, from when it should be ready), the crop for sowing, and when it's due. It's allocated like any other job, but nobody pays and nobody's let down: no reputation, no customer and no quality score, and nothing lost if it isn't done in time. The crew gets there and back quicker, and workers still learn from it. A hired crew carts a harvest to your silos, and stops when they're full. Nothing is done to the field first: a tedder or baler job needs its windrow lying there already. Cancel job removes one that isn't allocated yet."/>
 		<text name="tc_help_allocating_title" text="Allocating a crew"/>
 		<text name="tc_help_allocating_1" text="To get a job done, highlight it on the Jobs tab and choose Allocate. Pick a worker (or Do It Myself) and the machines to take: a tractor and implement, a harvester and header, and for harvest and haul a haulage tractor and trailer, or instead a truck with its own bed that takes the crop. A slurry tank goes with the dribble bar or injector it spreads through: pick the tank and the one hitched to it comes too. Likewise a seeder that mounts on a power harrow goes with its harrow: pick either and the other comes too."/>
 		<text name="tc_help_allocating_2_title" text="Warnings"/>
@@ -2409,7 +2489,7 @@
 		<text name="tc_help_doItYourself_title" text="Doing it yourself"/>
 		<text name="tc_help_doItYourself_1" text="Choose Do It Myself when allocating to drive a job yourself, with your own choice of machines. Some jobs are for you alone, and you're treated as fully skilled and certified."/>
 		<text name="tc_help_doItYourself_2_title" text="The field"/>
-		<text name="tc_help_doItYourself_2" text="As with a base game contract, your machines only work the job's field while the job's on. Once it's finished, the field stays open to you for ten minutes so you can tidy up the last bits; after that, whatever's left undone is finished off for you, the way the base game finishes its contracts. A crew's field is finished off the moment their job's done."/>
+		<text name="tc_help_doItYourself_2" text="As with a base game contract, your machines only work the job's field while the job's on. Once it's finished, the field stays open to you for a while (ten minutes by default, the Finishing-off time setting) so you can tidy up the last bits; after that, whatever's left undone is finished off for you, the way the base game finishes its contracts. A crew's field is finished off the moment their job's done."/>
 		<text name="tc_help_doItYourself_3_title" text="Your company's drivers"/>
 		<text name="tc_help_doItYourself_3" text="With a company, a vehicle driven by an AI helper, AutoDrive, Courseplay or Follow Me needs one of your staff behind the wheel. Starting one asks you to pick an idle worker. They're already on a salary, so there's no hourly helper wage, and driving gives them experience."/>
 		<text name="tc_help_doItYourself_4_title" text="Machines on a job"/>
@@ -2434,6 +2514,8 @@
 		<text name="tc_help_supplies_4" text="With Advanced Damage System, Supplies also lists its oils, coolant, grease and parts packs, and your spare parts."/>
 		<text name="tc_help_supplies_5_title" text="Soil &amp; Fertilizer"/>
 		<text name="tc_help_supplies_5" text="With Realistic Farming's Soil &amp; Fertilizer, fertilising jobs can also use its fertilisers (UAN, urea, ammonium nitrate, compost and the rest) and lime jobs its liquid lime. They're listed in Supplies whenever you have some in stock. Its insecticides, fungicides and gypsum aren't used: they don't do the work these jobs are for."/>
+		<text name="tc_help_supplies_6_title" text="Realistic Seeder"/>
+		<text name="tc_help_supplies_6" text="With Realistic Seeder, a sowing job can also use that mod's seed for the job's own crop, from its pallets, big bags, bags and seed silos. Seed for another crop isn't used: in the hopper it would sow that crop, so the job is put on hold until it's emptied. Each crop's seed is listed in Supplies whenever you have some in stock."/>
 		<text name="tc_help_logbook_title" text="The Logbook"/>
 		<text name="tc_help_logbook_1" text="The Logbook keeps the business's records. Jobs lists every completed and failed job; Vehicles lists every machine and what it's been doing."/>
 		<text name="tc_help_logbook_2_title" text="A job's log"/>
@@ -2451,6 +2533,16 @@
 		<text name="tc_help_hiring_3" text="Work speed, tractor experience (small, medium and large), skill at each kind of work, cleanliness, and age. Younger candidates usually know less and ask for less, but have more room to grow; older ones are more likely to be good from the start."/>
 		<text name="tc_help_hiring_4_title" text="Your Staff"/>
 		<text name="tc_help_hiring_4" text="The Your Staff view shows each worker's status (idle, assigned, at home, sick, on holiday and so on), their current job, morale and pay. Manage opens everything you can do for a worker."/>
+		<text name="tc_help_agency_title" text="Agency temps"/>
+		<text name="tc_help_agency_1" text="The People tab's Agency view lists the few people on an agency's books, mostly experienced hands. They change often: most are gone within a month, with new ones in their place."/>
+		<text name="tc_help_agency_2_title" text="Booking a temp"/>
+		<text name="tc_help_agency_2" text="Book someone for 1 to 3 months, as long as they're free for. The agency charges more than the market rate (the Agency temp pay setting), and the whole booking is paid when you make it. It can't be ended early. Someone after a longer booking may turn a short one down, and won't change their mind."/>
+		<text name="tc_help_agency_3_title" text="Working with a temp"/>
+		<text name="tc_help_agency_3" text="A temp works your jobs like anyone else, and works late for overtime as usual. They never fall sick, don't get better at the job, have no holidays or training, and their morale doesn't move. They don't count towards your employer's liability or health and safety costs. A temp is marked (T) beside their name, and their last day is in their details on the People tab."/>
+		<text name="tc_help_agency_4_title" text="When the booking ends"/>
+		<text name="tc_help_agency_4" text="After their last day a temp goes back to the agency. If they're still out on a job, it's taken off them and goes back on your list to allocate, and they leave once they're back."/>
+		<text name="tc_help_agency_5_title" text="A permanent job"/>
+		<text name="tc_help_agency_5" text="Manage can offer a temp a permanent job, at the market rate or up to 10% over. Most prefer agency work. Ask as often as you like: the same offer always gets the same answer, but a better one may win them over. If they say yes, the agency charges a fee, and they join your staff when their booking ends."/>
 		<text name="tc_help_hours_title" text="Working hours and breaks"/>
 		<text name="tc_help_hours_1" text="Field staff work from 08:00 to 18:00. Outside those hours they're at home: they can't be given jobs or drive for you."/>
 		<text name="tc_help_hours_2_title" text="Overtime"/>

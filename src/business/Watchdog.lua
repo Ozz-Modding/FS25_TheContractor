@@ -55,7 +55,7 @@ function TheContractorWatchdog.new()
     setmetatable(self, TheContractorWatchdog_mt)
 
     -- jobId -> { lastPercentage, elapsedStuckMs, retryCount, needsAttention,
-    --           courseRetries, courseRetryDue }
+    --           courseRetries, courseRetryDue, lastCourseSegments }
     self.trackedByJobId = {}
     self.accumulatedMs = 0
 
@@ -140,6 +140,16 @@ function TheContractorWatchdog.isWaitingToBeEmptied(job)
     return false
 end
 
+-- How many segments of its course the job's AI has finished, or nil with
+-- no AI course running.
+function TheContractorWatchdog.getWorkedSegments(job)
+    local dispatch = g_currentMission.TheContractor.Dispatch
+    if dispatch == nil or dispatch.getAIVehicle == nil then
+        return nil
+    end
+    return TCAICourseResume.getWorkedSegmentCount(dispatch:getAIVehicle(job))
+end
+
 -- A job's tracking, started on first sight.
 function TheContractorWatchdog:getEntry(job)
     local entry = self.trackedByJobId[job.id]
@@ -168,6 +178,20 @@ function TheContractorWatchdog:checkJob(job)
         entry.lastPercentage = job.completionPercentage
         entry.elapsedStuckMs = 0
         return
+    end
+
+    -- Nor is a worker getting through their course: one crossing ground
+    -- that's worked already (a part-done field) changes nothing on it for a
+    -- while. Finishing a segment takes driving it, which a wedged machine's
+    -- jitter can't do. A restart's new course counts from where it starts.
+    local segments = TheContractorWatchdog.getWorkedSegments(job)
+    if segments ~= nil then
+        local before = entry.lastCourseSegments
+        entry.lastCourseSegments = segments
+        if before ~= nil and segments > before then
+            entry.elapsedStuckMs = 0
+            return
+        end
     end
 
     -- Already escalated and waiting on the player - keep tracking progress
@@ -226,12 +250,14 @@ function TheContractorWatchdog:handleStuckJob(job, entry)
         TheContractorWatchdog.MAX_RETRIES_PER_JOB)
 
     -- A fresh dispatch re-rigs the equipment and teleports it back to the
-    -- field's center (TCJobSiteSetup) before restarting the AI.
+    -- field's center (TCJobSiteSetup) before restarting the AI, which
+    -- carries on its course from there.
     g_currentMission.TheContractor.Dispatch:stopJob(job.id, AIMessageErrorBlockedByObject.new())
 
     local worker = g_currentMission.TheContractor.Staff:getWorker(job.farmId, job.assignedWorkerId)
     if worker ~= nil then
-        g_currentMission.TheContractor.Dispatch:startJobForWorker(job, true)
+        g_currentMission.TheContractor.Dispatch:startJobForWorker(job, true,
+            TheContractorDispatch.RESTART.FROM_CENTRE)
     end
 
     entry.elapsedStuckMs = 0
@@ -266,8 +292,10 @@ function TheContractorWatchdog:retryCourse(job, entry)
     entry.courseRetries = entry.courseRetries + 1
     entry.lastPercentage = job.completionPercentage
     entry.elapsedStuckMs = 0
+    -- A new course: the last one's every segment is worked.
     if g_currentMission.TheContractor.Staff:getWorker(job.farmId, job.assignedWorkerId) ~= nil then
-        g_currentMission.TheContractor.Dispatch:startJobForWorker(job, true)
+        g_currentMission.TheContractor.Dispatch:startJobForWorker(job, true,
+            TheContractorDispatch.RESTART.NEW_COURSE)
     end
 end
 

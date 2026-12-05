@@ -91,6 +91,11 @@ function TCSupplyStock.getSupplyFillTypes(farmId)
             addFillType(list, seen, vehicle.spec_sowingMachine.seedFillType)
         end
     end
+    -- 202: each crop's own seed (FS25_RealisticSeeder's), shown only while
+    -- the farm has some (getSupplies, TCJobSupplies.isModProduct).
+    for _, fillTypeIndex in ipairs(TCRealisticSeeder.getCropSeedFillTypes()) do
+        addFillType(list, seen, fillTypeIndex)
+    end
 
     local jobTypeKeys = {}
     for key in pairs(TheContractorJobGeneration.JOB_TYPES) do

@@ -138,6 +138,10 @@ function TheContractorShowDayOff:isDueToday(worker)
     if worker == nil or not self:isOffToday(worker.farmId) then
         return false
     end
+    -- 201: the day off is for the farm's own staff, not the agency's temps.
+    if TheContractorStaff ~= nil and TheContractorStaff.isTemp ~= nil and TheContractorStaff.isTemp(worker) then
+        return false
+    end
     if worker.isHolidayOn ~= nil and worker:isHolidayOn(getToday()) then
         return false
     end

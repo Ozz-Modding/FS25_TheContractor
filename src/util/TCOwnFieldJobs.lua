@@ -1,0 +1,510 @@
+-- 203: jobs on the farm's own field. The player picks one of their fields
+-- and a job it can take, today or (a harvest of a crop still growing) once
+-- it's ripe, and a deadline, and gets a job that's already accepted, for
+-- nobody: no price, customer, reputation, relationship, claim, quality
+-- score or random event (TheContractorJobs:completeJob/missJob), allocated
+-- like any other. It's a property of the job (job.ownField), not a job type
+-- of its own: an own-field harvest is a harvest.
+--
+-- What changes on the farm's own field, and where:
+--   - nothing's done to the field at allocation, only a baseline measured
+--     (TCFieldPreparation.prepareOwnField), and it isn't finished off after
+--     (finishField), nor are its bales taken (clearUpAfterJob)
+--   - a hired crew's harvest is carted to the farm's own silos, held when
+--     they're full (TCHaulage.storeOwnCrop, getOwnCropHold); a player's
+--     combine is theirs to empty
+--   - the road part of the trip out and back is shorter
+--     (TheContractorJobs.getTravelFactor)
+--   - Precision Farming works as it always does on the farm's land
+--     (TCPrecisionFarming), so a spreading job is done once its crew's
+--     driven the field (TheContractorJobs.getDoneThreshold)
+--   - workers grow at the base rate (Staff:rollWorkerGrowth), and it's in
+--     the logbook with no reputation, price or customer
+--
+-- Which jobs: the generated types (JOB_TYPE_KEYS) with field work and
+-- equipment, less any marked noOwnField, each by the same rules a
+-- customer's field is offered work by (TheContractorJobGeneration.
+-- isFieldEligible) except where those assume something laid out for the
+-- job: a sow job needs a bare field and the player picks its crop, from
+-- those plantable this month; a tedder or bale job (JOB_TYPES'
+-- worksWindrow) needs its windrow already lying there. Its deadline is the
+-- player's pick, from the day it can start (today, or for a harvest the
+-- crop's predicted ready day, 010) to the last day it's still doable
+-- (isDoableOnDay), at most DEADLINE_MONTHS on.
+--
+-- Made and cancelled through TCOwnFieldJobEvent (a request with a token,
+-- answered to the requester alone, as 201's agency does). Every machine can
+-- work out the options from its own field state for the menu; the server
+-- checks the request again.
+
+TCOwnFieldJobs = {}
+
+-- How far past the day the work can start a deadline can be, in months.
+TCOwnFieldJobs.DEADLINE_MONTHS = 2
+
+-- Litres of windrow it takes to be worth a tedder or bale job.
+TCOwnFieldJobs.MIN_WINDROW_LITERS = 500
+
+-- What a request asks (TCOwnFieldJobEvent).
+TCOwnFieldJobs.KIND = {
+    CREATE = 1,
+    REMOVE = 2,
+}
+
+-- Client: answers to this machine's requests, by token (takeAnswer).
+TCOwnFieldJobs.answers = {}
+TCOwnFieldJobs.nextToken = 1
+
+function TCOwnFieldJobs.reset()
+    TCOwnFieldJobs.answers = {}
+    TCOwnFieldJobs.nextToken = 1
+end
+
+local function getJobDef(jobType)
+    return TheContractorJobGeneration.JOB_TYPES[jobType]
+end
+
+-- The job types the farm's own field can have, in JOB_TYPE_KEYS' order.
+function TCOwnFieldJobs.getJobTypes()
+    local list = {}
+    for _, jobType in ipairs(TheContractorJobGeneration.JOB_TYPE_KEYS) do
+        local jobDef = getJobDef(jobType)
+        if jobDef ~= nil and not jobDef.deliveryOnly and not jobDef.noEquipment and not jobDef.noOwnField and
+            not jobDef.workshopJob then
+            table.insert(list, jobType)
+        end
+    end
+    return list
+end
+
+function TCOwnFieldJobs.isJobType(jobType)
+    for _, candidate in ipairs(TCOwnFieldJobs.getJobTypes()) do
+        if candidate == jobType then
+            return true
+        end
+    end
+    return false
+end
+
+-- Why the farm can't have a job on this field, as an l10n key, or nil: it
+-- isn't the farm's, or it has a job on it already (any farm's).
+function TCOwnFieldJobs.getFieldProblem(farmId, field)
+    if field == nil then
+        return "tc_ownJob_problemNoField"
+    end
+    if field:getOwner() ~= farmId then
+        return "tc_ownJob_problemNotOwned"
+    end
+    if g_currentMission.TheContractor.Jobs:hasLiveJob(field:getId()) then
+        return "tc_ownJob_problemLiveJob"
+    end
+    return nil
+end
+
+-- The farm's fields that could have a job, by number.
+function TCOwnFieldJobs.getFields(farmId)
+    local fields = {}
+    for _, field in ipairs(g_fieldManager:getFields()) do
+        if TCOwnFieldJobs.getFieldProblem(farmId, field) == nil then
+            table.insert(fields, field)
+        end
+    end
+    table.sort(fields, function(a, b)
+        return a:getId() < b:getId()
+    end)
+    return fields
+end
+
+-- The crops a sow job could sow on a day: every one a sowing machine can sow
+-- (allowsSeeding) that's plantable in that day's month, by fruit type index.
+function TCOwnFieldJobs.getSowableCrops(day)
+    local period = TCCalendar.getPeriodFromDay(day)
+    local growthMode = g_currentMission.missionInfo.growthMode
+    local crops = {}
+    for _, fruitType in ipairs(g_fruitTypeManager:getFruitTypes()) do
+        if fruitType.allowsSeeding and fruitType:getIsPlantableInPeriod(growthMode, period) then
+            table.insert(crops, fruitType.index)
+        end
+    end
+    return crops
+end
+
+-- The windrow a worksWindrow job would work on this field and how many
+-- litres of it lie there, or nil: tedding the crop's fresh grass; baling
+-- its hay or straw, else (grass) its fresh grass as silage.
+function TCOwnFieldJobs.findWindrow(field, jobDef, fruitTypeIndex)
+    local candidates = {}
+    local grassWindrows = TheContractorJobGeneration.getGrassWindrows(fruitTypeIndex)
+    local isGrass = TheContractorJobGeneration.isGrass(fruitTypeIndex)
+    local fresh = isGrass and (grassWindrows ~= nil and grassWindrows.fresh or FillType.GRASS_WINDROW) or nil
+    if jobDef.worksWindrow == "fresh" then
+        table.insert(candidates, fresh)
+    else
+        table.insert(candidates, TheContractorJobGeneration.getBaleWindrowFillType(fruitTypeIndex))
+        table.insert(candidates, fresh)
+    end
+    for _, fillTypeIndex in ipairs(candidates) do
+        local liters = TCFieldPreparation.measureWindrowLiters(field, fillTypeIndex)
+        if liters >= TCOwnFieldJobs.MIN_WINDROW_LITERS then
+            return fillTypeIndex, liters
+        end
+    end
+    return nil
+end
+
+-- Whether the field can have a job of this type now, by the rules above.
+-- For a worksWindrow type also the windrow it would work.
+local function getEligibility(farmId, field, jobDef)
+    if TheContractorJobGeneration.getTypeRejection(farmId, jobDef) ~= nil then
+        return false
+    end
+    local fieldState = field:getFieldState()
+    if fieldState == nil or not fieldState.isValid then
+        return false
+    end
+    if jobDef.recordsPlannedCrop then
+        return fieldState.fruitTypeIndex == FruitType.UNKNOWN
+    end
+    if jobDef.worksWindrow ~= nil then
+        if fieldState.fruitTypeIndex == FruitType.UNKNOWN then
+            return false
+        end
+        if jobDef.worksWindrow == "fresh" and not TheContractorJobGeneration.isGrass(fieldState.fruitTypeIndex) then
+            return false
+        end
+        local windrow = TCOwnFieldJobs.findWindrow(field, jobDef, fieldState.fruitTypeIndex)
+        return windrow ~= nil, windrow
+    end
+    return TheContractorJobGeneration.isFieldEligible(field, jobDef)
+end
+
+-- The days a job of this type could have as its deadline: { readyDay (nil
+-- for ready now), firstDay, lastDay, defaultDay }, or nil if it isn't
+-- doable on the first. fruitTypeIndex: a sow job's crop.
+function TCOwnFieldJobs.getDays(field, jobDef, fruitTypeIndex)
+    local jobGeneration = g_currentMission.TheContractor.JobGeneration
+    local workStart = jobGeneration:getWorkWindowStart(field, jobDef)
+    if workStart == nil then
+        return nil
+    end
+    local today = g_currentMission.environment.currentMonotonicDay
+    local firstDay = math.max(today, workStart)
+    local cap = TCCalendar.addMonths(firstDay, TCOwnFieldJobs.DEADLINE_MONTHS)
+    local lastDay = jobGeneration:getLastDoableDay(field, jobDef, firstDay, cap, fruitTypeIndex)
+    if lastDay == nil then
+        return nil
+    end
+    return {
+        readyDay = workStart > today and workStart or nil,
+        firstDay = firstDay,
+        lastDay = lastDay,
+        defaultDay = math.min(lastDay, firstDay + TheContractorJobGeneration.MAX_EXTRA_DAYS),
+    }
+end
+
+-- Vanilla only refreshes an owned field's cached state for its own NPC
+-- work, which never comes to it.
+local function refreshFieldState(field)
+    if field.updateState ~= nil then
+        field:updateState()
+    end
+end
+
+-- Every job this field could have now: { jobType, fruitTypeIndex (the
+-- crop it records), windrowFillTypeIndex (worksWindrow), days (getDays) },
+-- and for a sow job `crops` instead of days: { fruitTypeIndex, days }...
+-- for every crop it could sow. Empty for a field the farm can't have a
+-- job on (getFieldProblem).
+function TCOwnFieldJobs.getOptions(farmId, field)
+    local options = {}
+    if TCOwnFieldJobs.getFieldProblem(farmId, field) ~= nil then
+        return options
+    end
+    refreshFieldState(field)
+    local today = g_currentMission.environment.currentMonotonicDay
+    for _, jobType in ipairs(TCOwnFieldJobs.getJobTypes()) do
+        local jobDef = getJobDef(jobType)
+        local eligible, windrowFillTypeIndex = getEligibility(farmId, field, jobDef)
+        if eligible then
+            if jobDef.recordsPlannedCrop then
+                local crops = {}
+                for _, fruitTypeIndex in ipairs(TCOwnFieldJobs.getSowableCrops(today)) do
+                    local days = TCOwnFieldJobs.getDays(field, jobDef, fruitTypeIndex)
+                    if days ~= nil then
+                        table.insert(crops, { fruitTypeIndex = fruitTypeIndex, days = days })
+                    end
+                end
+                if #crops > 0 then
+                    table.insert(options, { jobType = jobType, crops = crops })
+                end
+            else
+                local days = TCOwnFieldJobs.getDays(field, jobDef)
+                if days ~= nil then
+                    table.insert(options, {
+                        jobType = jobType,
+                        fruitTypeIndex = TheContractorJobGeneration.getFruitTypeIndexByName(
+                            TheContractorJobGeneration.getRecordedFruitTypeName(field, jobDef)),
+                        windrowFillTypeIndex = windrowFillTypeIndex,
+                        days = days,
+                    })
+                end
+            end
+        end
+    end
+    return options
+end
+
+-- One job this field could have: the option (as getOptions gives it, a sow
+-- job's for its crop: fruitTypeIndex and days) or nil.
+function TCOwnFieldJobs.getOption(farmId, field, jobType, fruitTypeIndex)
+    for _, option in ipairs(TCOwnFieldJobs.getOptions(farmId, field)) do
+        if option.jobType == jobType then
+            if option.crops == nil then
+                return option
+            end
+            for _, crop in ipairs(option.crops) do
+                if crop.fruitTypeIndex == fruitTypeIndex then
+                    return { jobType = jobType, fruitTypeIndex = crop.fruitTypeIndex, days = crop.days }
+                end
+            end
+            return nil
+        end
+    end
+    return nil
+end
+
+-- Why a request for this job can't be had, as an l10n key, or nil and the
+-- option it's for (getOption).
+function TCOwnFieldJobs.getRequestProblem(farmId, fieldId, jobType, fruitTypeName, deadlineDay)
+    local tc = g_currentMission.TheContractor
+    if not tc.Company:hasCompany(farmId) then
+        return "tc_ownJob_problemNoCompany"
+    end
+    local field = g_fieldManager:getFieldById(fieldId)
+    local fieldProblem = TCOwnFieldJobs.getFieldProblem(farmId, field)
+    if fieldProblem ~= nil then
+        return fieldProblem
+    end
+    if not TCOwnFieldJobs.isJobType(jobType) then
+        return "tc_ownJob_problemNotNow"
+    end
+    local fruitTypeIndex = TheContractorJobGeneration.getFruitTypeIndexByName(fruitTypeName)
+    local option = TCOwnFieldJobs.getOption(farmId, field, jobType, fruitTypeIndex)
+    if option == nil then
+        return "tc_ownJob_problemNotNow"
+    end
+    if deadlineDay == nil or deadlineDay < option.days.firstDay or deadlineDay > option.days.lastDay then
+        return "tc_ownJob_problemDeadline"
+    end
+    return nil, option
+end
+
+-- Server: makes the job, already accepted. Returns the job, or nil and why
+-- not (getRequestProblem's key). fruitTypeName: a sow job's crop.
+function TCOwnFieldJobs.create(farmId, fieldId, jobType, fruitTypeName, deadlineDay)
+    if not g_currentMission:getIsServer() then
+        return nil, "tc_ownJob_problemNotNow"
+    end
+    local problem, option = TCOwnFieldJobs.getRequestProblem(farmId, fieldId, jobType, fruitTypeName, deadlineDay)
+    if problem ~= nil then
+        return nil, problem
+    end
+    local tc = g_currentMission.TheContractor
+    local field = g_fieldManager:getFieldById(fieldId)
+    local jobDef = getJobDef(jobType)
+    local fruitTypeIndex = option.fruitTypeIndex
+    local recordedFruitTypeName = fruitTypeIndex ~= nil and g_fruitTypeManager:getFruitTypeNameByIndex(fruitTypeIndex) or
+        nil
+    local job = tc.Jobs:createJob(farmId, jobType, fieldId, 1, TCCalendar.getPeriodFromDay(deadlineDay),
+        TCCalendar.getDayInPeriodFromDay(deadlineDay), 0, tc.JobGeneration:canFulfill(farmId, jobDef, fruitTypeIndex),
+        recordedFruitTypeName, deadlineDay, false, nil, TheContractorJobGeneration.getFieldStartState(field, jobDef),
+        nil, nil, nil, nil, nil, option.days.readyDay, nil, nil, nil, nil, true)
+    if job == nil then
+        return nil, "tc_ownJob_problemNotNow"
+    end
+    -- Server-only, read at allocation (TCFieldPreparation.prepareOwnField).
+    if option.windrowFillTypeIndex ~= nil then
+        job.windrowFillTypeName = g_fillTypeManager:getFillTypeNameByIndex(option.windrowFillTypeIndex)
+    end
+    TCLog.info("TheContractor: farm %d made its own job %d (%s%s) on field %d, due day %d%s", farmId, job.id, jobType,
+        recordedFruitTypeName ~= nil and (", " .. recordedFruitTypeName) or "", fieldId, deadlineDay,
+        option.days.readyDay ~= nil and string.format(", ready day %d", option.days.readyDay) or "")
+    return job
+end
+
+-- Why an own-field job can't be cancelled now, as an l10n key, or nil:
+-- only one not yet allocated (one with a crew is unallocated first, 094).
+function TCOwnFieldJobs.getRemoveProblem(job)
+    if job == nil then
+        return "tc_ownJob_problemGone"
+    end
+    if not job:isOwnField() then
+        return "tc_ownJob_problemNotOwnField"
+    end
+    if job.state ~= TheContractorJob.STATE.ACCEPTED then
+        return "tc_ownJob_problemRemoveState"
+    end
+    return nil
+end
+
+-- Server: takes the farm's own-field job back as if it never was. Returns
+-- nil, or why not (getRemoveProblem's key).
+function TCOwnFieldJobs.remove(farmId, jobId)
+    local jobs = g_currentMission.TheContractor.Jobs
+    local job = jobs:getJob(farmId, jobId)
+    local problem = TCOwnFieldJobs.getRemoveProblem(job)
+    if problem ~= nil then
+        return problem
+    end
+    TCLog.info("TheContractor: farm %d took back its own job %d (%s, field %d)", farmId, jobId, job.jobType,
+        job.fieldId)
+    jobs:removeJob(job)
+    return nil
+end
+
+-- Requests (every machine) ------------------------------------------------------
+
+-- Server: one request. Returns the problem key (nil: done) and the job id.
+function TCOwnFieldJobs.handleRequest(request)
+    if request.kind == TCOwnFieldJobs.KIND.CREATE then
+        local job, problem = TCOwnFieldJobs.create(request.farmId, request.fieldId, request.jobType,
+            request.fruitTypeName, request.deadlineDay)
+        return problem, job ~= nil and job.id or nil
+    elseif request.kind == TCOwnFieldJobs.KIND.REMOVE then
+        return TCOwnFieldJobs.remove(request.farmId, request.jobId), request.jobId
+    end
+    return "tc_ownJob_problemNotNow", nil
+end
+
+-- Asks the server, and returns the token its answer comes back under
+-- (takeAnswer). The host answers itself straight away. request: { kind,
+-- farmId, fieldId, jobType, fruitTypeName, deadlineDay } to make one,
+-- { kind, farmId, jobId } to take one back.
+function TCOwnFieldJobs.request(request)
+    local token = TCOwnFieldJobs.nextToken
+    TCOwnFieldJobs.nextToken = TCOwnFieldJobs.nextToken + 1
+    if g_currentMission:getIsServer() then
+        local problem, jobId = TCOwnFieldJobs.handleRequest(request)
+        TCOwnFieldJobs.onAnswer(token, problem, jobId)
+    else
+        g_client:getServerConnection():sendEvent(TCOwnFieldJobEvent.newRequest(request, token))
+    end
+    return token
+end
+
+-- Client (or host): the answer to one of this machine's requests.
+function TCOwnFieldJobs.onAnswer(token, problem, jobId)
+    TCOwnFieldJobs.answers[token] = { problem = problem, jobId = jobId }
+end
+
+-- The answer under a token, taken (nil while it's still on its way).
+function TCOwnFieldJobs.takeAnswer(token)
+    local answer = TCOwnFieldJobs.answers[token]
+    TCOwnFieldJobs.answers[token] = nil
+    return answer
+end
+
+-- Console (tcJob own) -----------------------------------------------------------
+
+local function getCropName(fruitTypeIndex)
+    local fruitType = g_fruitTypeManager:getFruitTypeByIndex(fruitTypeIndex)
+    return fruitType ~= nil and fruitType.name or tostring(fruitTypeIndex)
+end
+
+local function formatDays(days)
+    local text = string.format("due %s to %s (day %d to %d)", TCCalendar.formatDay(days.firstDay),
+        TCCalendar.formatDay(days.lastDay), days.firstDay, days.lastDay)
+    if days.readyDay ~= nil then
+        text = text .. string.format(", ready from %s", TCCalendar.formatDay(days.readyDay))
+    end
+    return text
+end
+
+-- The field's options, one line each, for the console.
+local function getOptionsText(farmId, field)
+    local options = TCOwnFieldJobs.getOptions(farmId, field)
+    if #options == 0 then
+        return string.format("Field %d has no job it can take now.", field:getId())
+    end
+    local lines = { string.format("Field %d can have (tcJob own %d <jobType> [crop] [days to the deadline]):",
+        field:getId(), field:getId()) }
+    for _, option in ipairs(options) do
+        if option.crops ~= nil then
+            local names = {}
+            for _, crop in ipairs(option.crops) do
+                table.insert(names, getCropName(crop.fruitTypeIndex))
+            end
+            table.insert(lines, string.format("  %s: %s", option.jobType, table.concat(names, ", ")))
+        else
+            table.insert(lines, string.format("  %s: %s", option.jobType, formatDays(option.days)))
+        end
+    end
+    return table.concat(lines, "\n")
+end
+
+function TCOwnFieldJobs.registerConsoleCommands()
+    TCConsole.register("job", "own", {
+        args = "<fieldId> [jobType] [crop] [days]",
+        description = "Work on your own field: what it can have, or make one (a crop for sow, days to the deadline)",
+        hints = { crop = "a crop name, as tcJob own <fieldId> lists for sow" },
+        run = function(farmId, args)
+            local fieldId = tonumber(args[1])
+            if fieldId == nil then
+                return false
+            end
+            local field = g_fieldManager:getFieldById(fieldId)
+            local fieldProblem = TCOwnFieldJobs.getFieldProblem(farmId, field)
+            if fieldProblem ~= nil then
+                return string.format("Field %d can't have a job: %s", fieldId, g_i18n:getText(fieldProblem))
+            end
+            if args[2] == nil then
+                return getOptionsText(farmId, field)
+            end
+
+            local jobType = TheContractorJobGeneration.findJobType(args[2])
+            local option = nil
+            for _, candidate in ipairs(TCOwnFieldJobs.getOptions(farmId, field)) do
+                if candidate.jobType == jobType then
+                    option = candidate
+                end
+            end
+            if option == nil then
+                return string.format("Field %d can't have a %s job now.\n%s", fieldId, args[2],
+                    getOptionsText(farmId, field))
+            end
+
+            local fruitTypeName, days, daysArg = nil, option.days, args[3]
+            if option.crops ~= nil then
+                local wanted = args[3] ~= nil and string.upper(args[3]) or nil
+                local names = {}
+                for _, crop in ipairs(option.crops) do
+                    local name = getCropName(crop.fruitTypeIndex)
+                    table.insert(names, name)
+                    if name == wanted then
+                        fruitTypeName, days = name, crop.days
+                    end
+                end
+                if fruitTypeName == nil then
+                    return string.format("Which crop? Field %d can be sown with: %s", fieldId,
+                        table.concat(names, ", "))
+                end
+                daysArg = args[4]
+            end
+
+            local deadlineDay = days.defaultDay
+            if daysArg ~= nil then
+                local count = tonumber(daysArg)
+                if count == nil then
+                    return false
+                end
+                deadlineDay = days.firstDay + math.floor(count)
+            end
+            local job, problem = TCOwnFieldJobs.create(farmId, fieldId, jobType, fruitTypeName, deadlineDay)
+            if job == nil then
+                return string.format("No job made: %s (it can be %s)", g_i18n:getText(problem), formatDays(days))
+            end
+            return string.format("Made job %d: %s on field %d, due %s.", job.id, job:getDisplayTitle(), fieldId,
+                TCCalendar.formatDay(job.deadlineDay))
+        end,
+    })
+end

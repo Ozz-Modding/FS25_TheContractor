@@ -1,0 +1,529 @@
+-- 203: jobs on the farm's own field. Which jobs a field can have and when
+-- they can be due, making one (accepted, for nobody) and taking it back,
+-- what finishing or missing one does and doesn't do, the shorter trip, a
+-- hired harvest carted to the farm's silos, the field sold from under it,
+-- and the flag kept through a save and a client's copy.
+
+local TODAY = 100
+
+local function setup()
+    local world = stubs.install()
+    TheContractor = { SaveKey = "TheContractor" }
+    FinanceStats = { statNames = {}, statNameToIndex = {} }
+    MoneyType = { LAST_ID = 0, register = function(name) return name end }
+    TheContractorNegotiation = { rollInitialEagerness = function() return 1 end }
+    TCJobConsequences = {
+        saveToXML = function() end,
+        loadFromXML = function() end,
+        writeReports = function() end,
+        readReports = function() return {} end,
+        applyOnCompletion = function() end,
+    }
+    TCVehicleIds = { saveList = function() end, loadList = function() return {} end }
+    Season = { SPRING = 1, SUMMER = 2, AUTUMN = 3, WINTER = 4 }
+    SeasonPeriod = { EARLY_SPRING = 11, MID_SPRING = 12 }
+    FruitType = { UNKNOWN = 0, GRASS = 3 }
+    FillType.GRASS_WINDROW = world:addFillType("GRASS_WINDROW", "Grass")
+    FillType.DRYGRASS_WINDROW = world:addFillType("DRYGRASS_WINDROW", "Hay")
+
+    world.calls = {}
+    local function record(name, result)
+        return function(...)
+            table.insert(world.calls, { name = name, args = { ... } })
+            return result
+        end
+    end
+    function world.count(name)
+        local count = 0
+        for _, call in ipairs(world.calls) do
+            if call.name == name then
+                count = count + 1
+            end
+        end
+        return count
+    end
+    function world.find(name)
+        for _, call in ipairs(world.calls) do
+            if call.name == name then
+                return call
+            end
+        end
+        return nil
+    end
+    world.record = record
+
+    -- Crops: wheat (plantable in months 2-4), barley (month 9 only), grass.
+    world.crops = {
+        { index = 1, name = "WHEAT", allowsSeeding = true, months = { [2] = true, [3] = true, [4] = true },
+            fillTypeIndex = FillType.WHEAT },
+        { index = 2, name = "BARLEY", allowsSeeding = true, months = { [9] = true } },
+        { index = 3, name = "GRASS", allowsSeeding = true, months = { [2] = true, [3] = true } },
+    }
+    for _, crop in ipairs(world.crops) do
+        function crop:getIsPlantableInPeriod(_, period)
+            return self.months[period] == true
+        end
+        function crop:getIsHarvestReady(growthState)
+            return growthState >= 5
+        end
+    end
+    g_fruitTypeManager = {
+        categories = {},
+        getFruitTypes = function() return world.crops end,
+        getFruitTypeByIndex = function(_, index) return world.crops[index] end,
+        getFruitTypeByName = function(_, name)
+            for _, crop in ipairs(world.crops) do
+                if crop.name == name then
+                    return crop
+                end
+            end
+            return nil
+        end,
+        getFruitTypeNameByIndex = function(_, index) return world.crops[index] ~= nil and world.crops[index].name end,
+        getFillTypeIndexByFruitTypeIndex = function(_, index)
+            return world.crops[index] ~= nil and world.crops[index].fillTypeIndex or nil
+        end,
+        getFillTypeByFruitTypeIndex = function() return nil end,
+        getWindrowFillTypeIndexByFruitTypeIndex = function() return nil end,
+    }
+    g_fillTypeManager.getConverterDataByName = function() return nil end
+
+    world:load("src/business/Job.lua")
+    world:load("src/business/Jobs.lua")
+    world:load("src/business/YardBales.lua")
+    world:load("src/business/YardHaul.lua")
+    world:load("src/business/EmergencyRefuel.lua")
+    world:load("src/util/TCLotInspections.lua")
+    world:load("src/business/CropSpill.lua")
+    world:load("src/business/JobGeneration.lua")
+    world:load("src/business/Relationships.lua")
+    TCJobProgress = { POLL_INTERVAL_MS = 3000, clearJob = record("clearProgress") }
+    world:load("src/util/TCHaulage.lua")
+    world:load("src/util/TCJobSupplies.lua")
+    world:load("src/util/TCOwnFieldJobs.lua")
+
+    -- A month is 10 days: day 100 is month 2 (today), 110 month 3.
+    TCCalendar.getPeriodFromDay = function(day) return math.floor(day / 10) - 8 end
+    TCCalendar.getDayInPeriodFromDay = function(day) return day % 10 + 1 end
+    TCCalendar.getSeasonAtDay = function() return Season.SUMMER end
+    TCCalendar.addMonths = function(day, months) return day + months * 10 end
+    TCCalendar.formatDay = function(day) return "day " .. day end
+    g_currentMission.environment = { currentMonotonicDay = TODAY, currentHour = 10, daysPerPeriod = 10, dayTime = 0 }
+    g_currentMission.missionInfo.growthMode = 1
+
+    -- What vanilla's rules say (isFieldEligible's), by job type.
+    world.eligible = { cultivate = true, plow = false, harvest = true }
+    local byDef = {}
+    for jobType, jobDef in pairs(TheContractorJobGeneration.JOB_TYPES) do
+        byDef[jobDef] = jobType
+    end
+    TheContractorJobGeneration.isFieldEligible = function(field, jobDef)
+        return world.eligible[byDef[jobDef]] == true
+    end
+    TheContractorJobGeneration.isGrass = function(fruitTypeIndex) return fruitTypeIndex == FruitType.GRASS end
+    TheContractorJobGeneration.getReputationPerHa = function() return 10 end
+    -- Windrow lying on a field, by field id and fill type.
+    world.windrows = {}
+    TCFieldPreparation = {
+        measureWindrowLiters = function(field, fillTypeIndex)
+            local byType = world.windrows[field:getId()]
+            return byType ~= nil and byType[fillTypeIndex] or 0
+        end,
+        prepareFieldForJob = record("prepareField"),
+        clearUpAfterJob = record("clearUp"),
+        clearUpAtCompletion = record("clearUpAtCompletion"),
+        finishField = record("finishField"),
+    }
+    world.prediction = nil
+    TCCropPrediction = {
+        getEstimatedHarvestReadyDate = function()
+            return world.prediction ~= nil and { absoluteDay = world.prediction } or nil
+        end,
+        isHarvestReadyOnDay = function(_, day)
+            return day <= TODAY + 30
+        end,
+    }
+
+    -- Fields: 1 farm 1's, cultivated bare; 2 farm 1's, wheat; 3 farm 2's.
+    world.fields = {}
+    local function addField(id, owner, fruitTypeIndex, growthState)
+        local field = { id = id, owner = owner, state = { isValid = true, fruitTypeIndex = fruitTypeIndex,
+            growthState = growthState or 0 } }
+        function field:getId() return self.id end
+        function field:getName() return tostring(self.id) end
+        function field:getOwner() return self.owner end
+        function field:getFieldState() return self.state end
+        function field:getAreaHa() return 2 end
+        function field:getPlannedFruitTypeIndex() return FruitType.UNKNOWN end
+        function field:getFarmland()
+            local farmlandId = self.id * 10
+            return { id = farmlandId, getId = function() return farmlandId end }
+        end
+        world.fields[id] = field
+        return field
+    end
+    addField(1, 1, FruitType.UNKNOWN)
+    addField(2, 1, 1, 5)
+    addField(3, 2, FruitType.UNKNOWN)
+    g_fieldManager = {
+        getFields = function()
+            local list = {}
+            for _, field in pairs(world.fields) do
+                table.insert(list, field)
+            end
+            return list
+        end,
+        getFieldById = function(_, id) return world.fields[id] end,
+    }
+    g_farmManager.getFarmById = function(_, farmId) return { name = "Farm " .. farmId } end
+
+    local tc = g_currentMission.TheContractor
+    tc.Jobs = TheContractorJobs.new()
+    tc.JobGeneration = setmetatable({}, { __index = TheContractorJobGeneration })
+    tc.JobGeneration.canFulfill = function() return true end
+    tc.Company = { hasCompany = function() return true end }
+    tc.Finances = { invoiceJob = record("invoice") }
+    tc.Reputation = { addReputation = record("reputation") }
+    tc.Relationships = { onJobCompleted = record("relationshipCompleted"), onJobMissed = record("relationshipMissed") }
+    tc.Claims = { rollForJob = record("claimRoll") }
+    tc.RandomEvents = { onJobCompleted = record("randomEvents") }
+    tc.Staff = { applyGrowthFromJob = record("growth"), setWorkerStatus = record("workerStatus"),
+        getWorker = function() return nil end }
+    tc.Cooldown = { startCooldown = record("cooldown") }
+    tc.Dispatch = { stopJob = record("stopJob"), takeRanOutOfFill = record("forgetRanOut"),
+        isJobActive = function() return false end }
+    tc.Parking = { returnVehicles = record("parkVehicles"), returnHiddenVehicles = record("parkHidden") }
+    tc.Inbox = { removeMessagesForJob = function() end }
+    tc.Logbook = {
+        recordJobCompleted = record("logCompleted"),
+        recordJobMissed = record("logMissed"),
+    }
+    TCJobCompletedEvent = { showNotification = record("completedNotification") }
+    TCJobMissedEvent = { showNotification = record("missedNotification") }
+    AIMessageSuccessFinishedJob = { new = function() return {} end }
+    AIMessageSuccessStoppedByUser = { new = function() return {} end }
+    TheContractorWorker = { STATUS = { IDLE = "idle" } }
+    return world, tc
+end
+
+-- An own-field job as the server makes it, on field 1 by default.
+local function makeJob(def)
+    local job = g_currentMission.TheContractor.Jobs:createJob(1, def.jobType or "cultivate", def.fieldId or 1, 1, 1, 1,
+        0, true, def.fruitTypeName, def.deadlineDay or TODAY + 5, false, nil, nil, nil, nil, nil, nil, nil, nil, nil,
+        nil, nil, nil, true)
+    job.assignedWorkerId = def.workerId
+    return job
+end
+
+local function findOption(options, jobType)
+    for _, option in ipairs(options) do
+        if option.jobType == jobType then
+            return option
+        end
+    end
+    return nil
+end
+
+-- Which jobs, which fields -----------------------------------------------------------
+
+test("field work with equipment only: no bale wrap (the player's alone) or straw delivery", function()
+    setup()
+    local types = {}
+    for _, jobType in ipairs(TCOwnFieldJobs.getJobTypes()) do
+        types[jobType] = true
+    end
+    assertTrue(types.harvest and types.cultivate and types.sow and types.tedder and types.bale, "field work")
+    assertTrue(not types.baleWrap, "no bale wrap")
+    assertTrue(not types.strawDelivery, "no straw delivery")
+end)
+
+test("only the farm's own field, and not one with a job on it already", function()
+    local world = setup()
+    assertEquals(TCOwnFieldJobs.getFieldProblem(1, world.fields[3]), "tc_ownJob_problemNotOwned")
+    assertEquals(TCOwnFieldJobs.getFieldProblem(1, world.fields[1]), nil)
+    makeJob({ fieldId = 1 })
+    assertEquals(TCOwnFieldJobs.getFieldProblem(1, world.fields[1]), "tc_ownJob_problemLiveJob")
+    assertEquals(#TCOwnFieldJobs.getOptions(1, world.fields[1]), 0, "nothing more on it")
+    local listed = TCOwnFieldJobs.getFields(1)
+    assertEquals(#listed, 1)
+    assertEquals(listed[1]:getId(), 2)
+end)
+
+test("a job the field can take now, due from today up to the last doable day", function()
+    local world = setup()
+    local options = TCOwnFieldJobs.getOptions(1, world.fields[1])
+    local cultivate = findOption(options, "cultivate")
+    assertTrue(cultivate ~= nil, "cultivate offered")
+    assertEquals(findOption(options, "plow"), nil, "not what vanilla's rules turn down")
+    assertEquals(cultivate.days.readyDay, nil, "ready now")
+    assertEquals(cultivate.days.firstDay, TODAY)
+    assertEquals(cultivate.days.lastDay, TODAY + 20, "two months on at most")
+    assertEquals(cultivate.days.defaultDay, TODAY + TheContractorJobGeneration.MAX_EXTRA_DAYS)
+end)
+
+test("a bare field can be sown with the crops plantable this month, a cropped one can't", function()
+    local world = setup()
+    local sow = findOption(TCOwnFieldJobs.getOptions(1, world.fields[1]), "sow")
+    assertTrue(sow ~= nil and sow.crops ~= nil, "sow offered with crops")
+    local names = {}
+    for _, crop in ipairs(sow.crops) do
+        table.insert(names, g_fruitTypeManager:getFruitTypeNameByIndex(crop.fruitTypeIndex))
+    end
+    assertEquals(table.concat(names, ","), "WHEAT,GRASS", "not barley, out of its month")
+    -- Wheat stays plantable to the end of month 4 (day 129).
+    assertEquals(sow.crops[1].days.lastDay, TODAY + 20)
+    assertEquals(findOption(TCOwnFieldJobs.getOptions(1, world.fields[2]), "sow"), nil, "wheat growing there")
+end)
+
+test("a tedder or bale job only with its windrow already lying on the field", function()
+    local world = setup()
+    world.fields[2].state.fruitTypeIndex = FruitType.GRASS
+    assertEquals(findOption(TCOwnFieldJobs.getOptions(1, world.fields[2]), "tedder"), nil, "nothing mown")
+    world.windrows[2] = { [FillType.GRASS_WINDROW] = 2000 }
+    local tedder = findOption(TCOwnFieldJobs.getOptions(1, world.fields[2]), "tedder")
+    assertTrue(tedder ~= nil, "tedder once it's mown")
+    assertEquals(tedder.windrowFillTypeIndex, FillType.GRASS_WINDROW)
+    local bale = findOption(TCOwnFieldJobs.getOptions(1, world.fields[2]), "bale")
+    assertEquals(bale.windrowFillTypeIndex, FillType.GRASS_WINDROW, "fresh grass baled as silage")
+    world.windrows[2][FillType.DRYGRASS_WINDROW] = 3000
+    bale = findOption(TCOwnFieldJobs.getOptions(1, world.fields[2]), "bale")
+    assertEquals(bale.windrowFillTypeIndex, FillType.DRYGRASS_WINDROW, "hay first")
+end)
+
+test("a harvest of a crop still growing is ready from its predicted day", function()
+    local world = setup()
+    world.fields[2].state.growthState = 2
+    world.prediction = TODAY + 8
+    local harvest = findOption(TCOwnFieldJobs.getOptions(1, world.fields[2]), "harvest")
+    assertTrue(harvest ~= nil, "harvest offered")
+    assertEquals(harvest.days.readyDay, TODAY + 8)
+    assertEquals(harvest.days.firstDay, TODAY + 8, "due no sooner than it's ripe")
+    assertEquals(harvest.fruitTypeIndex, 1, "the wheat")
+    world.prediction = nil
+    assertEquals(findOption(TCOwnFieldJobs.getOptions(1, world.fields[2]), "harvest"), nil, "no prediction, no job")
+end)
+
+-- Making and cancelling ---------------------------------------------------------------
+
+test("made already accepted, for nobody, at no price, with its crop and deadline", function()
+    setup()
+    local job, problem = TCOwnFieldJobs.create(1, 1, "sow", "WHEAT", TODAY + 4)
+    assertEquals(problem, nil)
+    assertEquals(job.state, TheContractorJob.STATE.ACCEPTED)
+    assertTrue(job:isOwnField(), "own field")
+    assertEquals(job.basePrice, 0)
+    assertEquals(job.customerId, nil)
+    assertEquals(job.fruitTypeName, "WHEAT")
+    assertEquals(job.deadlineDay, TODAY + 4)
+    assertEquals(job.readyDay, nil)
+end)
+
+test("the server turns down a field not the farm's, a job it can't take, or a deadline out of range", function()
+    setup()
+    local _, problem = TCOwnFieldJobs.create(1, 3, "cultivate", nil, TODAY + 2)
+    assertEquals(problem, "tc_ownJob_problemNotOwned")
+    _, problem = TCOwnFieldJobs.create(1, 1, "plow", nil, TODAY + 2)
+    assertEquals(problem, "tc_ownJob_problemNotNow")
+    _, problem = TCOwnFieldJobs.create(1, 1, "baleWrap", nil, TODAY + 2)
+    assertEquals(problem, "tc_ownJob_problemNotNow")
+    _, problem = TCOwnFieldJobs.create(1, 1, "sow", "BARLEY", TODAY + 2)
+    assertEquals(problem, "tc_ownJob_problemNotNow", "barley's out of its month")
+    _, problem = TCOwnFieldJobs.create(1, 1, "cultivate", nil, TODAY + 21)
+    assertEquals(problem, "tc_ownJob_problemDeadline")
+    _, problem = TCOwnFieldJobs.create(1, 1, "cultivate", nil, TODAY - 1)
+    assertEquals(problem, "tc_ownJob_problemDeadline")
+end)
+
+test("a bale job keeps the windrow it was made for", function()
+    local world = setup()
+    world.fields[2].state.fruitTypeIndex = FruitType.GRASS
+    world.windrows[2] = { [FillType.GRASS_WINDROW] = 2000 }
+    local job = TCOwnFieldJobs.create(1, 2, "bale", nil, TODAY + 2)
+    assertEquals(job.windrowFillTypeName, "GRASS_WINDROW")
+end)
+
+test("cancelled only while it's not allocated, and only the farm's own-field work", function()
+    setup()
+    local job = makeJob({})
+    assertEquals(TCOwnFieldJobs.getRemoveProblem(job), nil)
+    job.state = TheContractorJob.STATE.ALLOCATED
+    assertEquals(TCOwnFieldJobs.getRemoveProblem(job), "tc_ownJob_problemRemoveState")
+    local customers = TheContractorJob.new(99, 1, "cultivate", 2, 1, 1, 1, 1000)
+    customers.state = TheContractorJob.STATE.ACCEPTED
+    assertEquals(TCOwnFieldJobs.getRemoveProblem(customers), "tc_ownJob_problemNotOwnField")
+
+    job.state = TheContractorJob.STATE.ACCEPTED
+    assertEquals(TCOwnFieldJobs.remove(1, job.id), nil)
+    assertEquals(g_currentMission.TheContractor.Jobs:getJob(1, job.id), nil, "gone")
+end)
+
+test("the host's request is answered under its token", function()
+    setup()
+    local token = TCOwnFieldJobs.request({ kind = TCOwnFieldJobs.KIND.CREATE, farmId = 1, fieldId = 1,
+        jobType = "cultivate", deadlineDay = TODAY + 1 })
+    local answer = TCOwnFieldJobs.takeAnswer(token)
+    assertEquals(answer.problem, nil)
+    assertTrue(g_currentMission.TheContractor.Jobs:getJob(1, answer.jobId):isOwnField(), "the job made")
+    assertEquals(TCOwnFieldJobs.takeAnswer(token), nil, "taken once")
+end)
+
+-- Finishing and missing -------------------------------------------------------------
+
+test("done: no invoice, quality, reputation, customer, claim or random event; crew, growth and logbook as usual",
+    function()
+        local world = setup()
+        local job = makeJob({ workerId = 4 })
+        job.state = TheContractorJob.STATE.IN_PROGRESS
+        g_currentMission.TheContractor.Jobs:completeJob(job, true)
+
+        assertEquals(job.state, TheContractorJob.STATE.COMPLETED)
+        assertEquals(job.paymentAmount, nil)
+        assertEquals(job.qualityScore, nil)
+        for _, name in ipairs({ "invoice", "reputation", "relationshipCompleted", "claimRoll", "randomEvents" }) do
+            assertEquals(world.count(name), 0, name)
+        end
+        assertEquals(world.count("cooldown"), 1, "the crew comes home")
+        assertEquals(world.count("growth"), 1, "workers learn from it")
+        local logged = world.find("logCompleted")
+        assertTrue(logged ~= nil, "in the logbook")
+        assertEquals(logged.args[3], nil, "with no reputation")
+        assertEquals(world.count("completedNotification"), 1)
+    end)
+
+test("missed: no reputation or customer knock, a logbook entry, the crew released, its own notice", function()
+    local world = setup()
+    local job = makeJob({ workerId = 4 })
+    job.state = TheContractorJob.STATE.ALLOCATED
+    g_currentMission.TheContractor.Jobs:missJob(job)
+
+    assertEquals(job.state, TheContractorJob.STATE.MISSED)
+    assertEquals(world.count("reputation"), 0)
+    assertEquals(world.count("relationshipMissed"), 0)
+    local logged = world.find("logMissed")
+    assertTrue(logged ~= nil, "in the logbook")
+    assertEquals(logged.args[3], nil, "with no reputation")
+    assertEquals(world.count("stopJob"), 1, "the crew's stopped")
+    local notice = world.find("missedNotification")
+    assertEquals(notice.args[5], true, "own field's notice")
+end)
+
+test("the field sold ends the farm's own work on it with nothing lost; a customer's job carries on", function()
+    setup()
+    local jobs = g_currentMission.TheContractor.Jobs
+    local own = makeJob({ fieldId = 1 })
+    local customers = TheContractorJob.new(50, 2, "cultivate", 1, 1, 1, 1, 1000)
+    customers.state = TheContractorJob.STATE.ACCEPTED
+    jobs:registerJob(customers, false)
+    local misses = {}
+    function jobs:missJob(job, noPenalty)
+        table.insert(misses, { id = job.id, noPenalty = noPenalty })
+        job.state = TheContractorJob.STATE.MISSED
+    end
+
+    jobs:onFarmlandOwnerChanged(10, FarmlandManager.NO_OWNER_FARM_ID, false)
+
+    assertEquals(#misses, 1)
+    assertEquals(misses[1].id, own.id)
+    assertEquals(misses[1].noPenalty, true)
+    assertEquals(customers.state, TheContractorJob.STATE.ACCEPTED)
+end)
+
+test("an own-field spreading job is done once its crew's driven the field", function()
+    setup()
+    local job = makeJob({ jobType = "fertilize" })
+    assertEquals(TheContractorJobs.getDoneThreshold(job, true), 0)
+    assertEquals(TheContractorJobs.getDoneThreshold(job, false), TheContractorJobs.COMPLETION_THRESHOLD_PERCENTAGE)
+    job.ownField = false
+    assertEquals(TheContractorJobs.getDoneThreshold(job, true), TheContractorJobs.FINISHED_COURSE_THRESHOLD_PERCENTAGE)
+end)
+
+-- The trip --------------------------------------------------------------------------
+
+test("the road part of the trip out and back is shorter; loading and washing aren't", function()
+    setup()
+    TheContractorWorker.scaleBySpeed = function(_, max) return max end
+    TCJobSupplies.getLoadingMinutes = function() return 6 end
+    TheContractorProtest = { getTravelDelayMinutes = function() return 4 end }
+    TCEquipmentVisibility = { hideVehicles = function() end }
+    dofile("src/business/Dispatch.lua")
+    dofile("src/business/Cooldown.lua")
+
+    local job = makeJob({ workerId = 4 })
+    job.washMinutes = 10
+    local road = TheContractorDispatch.TRANSPORT_MAX_MINUTES + 4
+    assertEquals(TheContractorDispatch.getTransportWaitMs(job), (road * 0.5 + 6) * 60000)
+    assertEquals(TheContractorCooldown.getBufferDurationMs(job),
+        ((TheContractorCooldown.MAX_BUFFER_MINUTES + 4) * 0.5 + 10) * 60000)
+    job.ownField = false
+    assertEquals(TheContractorDispatch.getTransportWaitMs(job), (road + 6) * 60000, "a customer's: the whole trip")
+end)
+
+-- The crop -------------------------------------------------------------------------
+
+local function addSilo(world, farmId, level, capacity)
+    local storage = world:addStorage({ farmId = farmId, levels = { [FillType.WHEAT] = level }, capacity = capacity })
+    world:addPlaceable({ farmId = farmId, specs = { spec_silo = { storages = { storage } } } })
+    return storage
+end
+
+local function addCombine(world, level)
+    local combine = world:addVehicle({ name = "Combine",
+        fillUnits = { { capacity = 1000, level = level, fillType = FillType.WHEAT } } })
+    combine.spec_combine = { fillUnitIndex = 1 }
+    return combine
+end
+
+test("a hired crew's own harvest goes to the farm's silos; the crop's never the customer's", function()
+    local world = setup()
+    local silo = addSilo(world, 1, 0, 600)
+    addSilo(world, 2, 0, 100000)
+    local job = makeJob({ jobType = "harvest", fieldId = 2, fruitTypeName = "WHEAT", workerId = 4 })
+    assertTrue(not TCHaulage.isCustomerCropJob(job), "the farm's crop")
+    assertTrue(TCHaulage.isOwnCropJob(job), "carted home")
+    assertEquals(TCHaulage.getOwnCropRoom(1, FillType.WHEAT), 600, "only the farm's own silos")
+
+    local combine = addCombine(world, 800)
+    job.assignedEquipmentIds = { combine.id }
+    assertEquals(TCHaulage.storeOwnCrop(1, FillType.WHEAT, 200), 200)
+    assertEquals(silo:getFillLevel(FillType.WHEAT), 200)
+
+    TCHaulage.emptyHarvestersAfterJob(job)
+    assertEquals(silo:getFillLevel(FillType.WHEAT), 600, "as much as it'll take")
+    assertEquals(combine:getFillUnitFillLevel(1), 400, "the rest stays in the tank")
+
+    local playerJob = makeJob({ jobType = "harvest", fieldId = 2, fruitTypeName = "WHEAT" })
+    assertTrue(not TCHaulage.isOwnCropJob(playerJob) and not TCHaulage.isCustomerCropJob(playerJob),
+        "a player's combine is theirs to empty")
+end)
+
+test("held when the combine's filling and the silos are full", function()
+    local world = setup()
+    local silo = addSilo(world, 1, 0, 0)
+    local job = makeJob({ jobType = "harvest", fieldId = 2, fruitTypeName = "WHEAT", workerId = 4 })
+    local combine = addCombine(world, 500)
+    job.assignedEquipmentIds = { combine.id }
+    assertEquals(TCHaulage.getOwnCropHold(job), nil, "not full enough yet")
+    combine.fillUnits[1].level = 800
+    assertEquals(TCHaulage.getOwnCropHold(job), TCJobSupplies.STATUS.NO_STORAGE)
+    silo.capacity = 1000
+    assertEquals(TCHaulage.getOwnCropHold(job), nil, "room again")
+end)
+
+-- Save and the client's copy --------------------------------------------------------
+
+test("the flag and an own bale job's windrow survive a save, and the flag reaches clients", function()
+    setup()
+    local jobs = g_currentMission.TheContractor.Jobs
+    local job = makeJob({})
+    job.windrowFillTypeName = "GRASS_WINDROW"
+    local xmlFile = {}
+    jobs:saveToXmlFile(xmlFile)
+    jobs:loadFromXMLFile(xmlFile)
+    local loaded = jobs:getJob(1, job.id)
+    assertTrue(loaded:isOwnField(), "saved")
+    assertEquals(loaded.windrowFillTypeName, "GRASS_WINDROW")
+
+    local stream = { values = {}, position = 0 }
+    TheContractorJobs.writeJob(stream, loaded)
+    assertTrue(TheContractorJobs.readJob(stream):isOwnField(), "streamed")
+end)

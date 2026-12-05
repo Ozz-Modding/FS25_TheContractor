@@ -301,6 +301,33 @@ function TheContractorStaff:getRoster(farmId)
     return result
 end
 
+-- 201: a temp booked from the agency (TheContractorAgency).
+function TheContractorStaff.isTemp(worker)
+    return TheContractorAgency ~= nil and TheContractorAgency.isTemp(worker)
+end
+
+-- 201: a worker's name where the menu lists or labels them: "Isla
+-- Marshall (T)" for an agency temp, else just the name. Never a sentence in
+-- a data field: the details say until when.
+function TheContractorStaff.getListName(worker)
+    if TheContractorStaff.isTemp(worker) then
+        return string.format(g_i18n:getText("tc_agency_tempName"), worker.name)
+    end
+    return worker.name
+end
+
+-- 201: the roster without the agency's temps: the farm's own employees,
+-- for everything only they have (pay, morale, holidays, the headcount).
+function TheContractorStaff:getPermanentRoster(farmId)
+    local result = {}
+    for _, worker in ipairs(self:getRoster(farmId)) do
+        if not TheContractorStaff.isTemp(worker) then
+            table.insert(result, worker)
+        end
+    end
+    return result
+end
+
 -- The share of a full month's pay a month of daysPerPeriod days pays (see
 -- SHORT_MONTH_PAY).
 function TheContractorStaff.getPayFactor(daysPerPeriod)
@@ -318,10 +345,11 @@ function TheContractorStaff.scalePay(amount)
 end
 
 -- The farm's salary bill per period (036): every hired worker, whatever
--- their status, at this month's pay (scalePay).
+-- their status, at this month's pay (scalePay). 201: not the temps, whose
+-- booking was paid up front.
 function TheContractorStaff:getTotalSalary(farmId)
     local total = 0
-    for _, worker in ipairs(self:getRoster(farmId)) do
+    for _, worker in ipairs(self:getPermanentRoster(farmId)) do
         total = total + worker.salary
     end
     return TheContractorStaff.scalePay(total)
@@ -334,9 +362,9 @@ function TheContractorStaff:getPayroll(farmId)
 end
 
 -- Employees, for employer's liability (051): the roster plus the office
--- staff (057, 090).
+-- staff (057, 090). 201: the agency employs its temps.
 function TheContractorStaff:getHeadcount(farmId)
-    return #self:getRoster(farmId) + g_currentMission.TheContractor.Office:getHeadcount(farmId)
+    return #self:getPermanentRoster(farmId) + g_currentMission.TheContractor.Office:getHeadcount(farmId)
 end
 
 -- The employer's pension contribution on the payroll (051).
@@ -386,11 +414,12 @@ end
 
 -- The pool any farm can currently hire from (017's Staff UI browse list).
 -- 171: farmId (optional) leaves out the candidates kept for another farm
--- (the show's careers stand); without it, every candidate.
+-- (the show's careers stand); without it, every candidate. 201: never the
+-- agency's people (TheContractorAgency:getPool).
 function TheContractorStaff:getCandidatePool(farmId)
     local result = {}
     for _, candidate in pairs(self.candidatePool) do
-        if farmId == nil or TheContractorStaff.isCandidateFor(candidate, farmId) then
+        if candidate.agency == nil and (farmId == nil or TheContractorStaff.isCandidateFor(candidate, farmId)) then
             table.insert(result, candidate)
         end
     end
@@ -400,9 +429,10 @@ end
 -- 171: whether a farm can see and hire a candidate: one kept for a farm
 -- (keptForFarmId, from before 195) is that farm's alone. 195: one at the
 -- show (showId) is met there and hired only by talking to them
--- (hireWorker's atShow), so they're nobody's to see in the pool.
+-- (hireWorker's atShow), so they're nobody's to see in the pool. 201: the
+-- agency's people are booked, never hired.
 function TheContractorStaff.isCandidateFor(candidate, farmId)
-    if candidate.showId ~= nil then
+    if candidate.showId ~= nil or candidate.agency ~= nil then
         return false
     end
     return candidate.keptForFarmId == nil or candidate.keptForFarmId == farmId
@@ -660,14 +690,17 @@ end
 -- POOL_MAX_SIZE, nor stopped by it. 195: showId and showSpot for one met
 -- at the show (not counted either), experienceAge (their stats rolled for
 -- that age's experience, not their own) and payFactor (what they ask, of
--- their market value).
+-- their market value). 201: agency (the agency's terms, TheContractorAgency:
+-- one on its books, not counted either), experienced (a full career's
+-- experience at any age) and statRolls (the best of that many sets of
+-- stats, by market value).
 function TheContractorStaff:addCandidateToPool(options)
     if not g_currentMission:getIsServer() then
         return nil
     end
     options = options or {}
 
-    if options.keptForFarmId == nil and options.showId == nil and
+    if options.keptForFarmId == nil and options.showId == nil and options.agency == nil and
             self:getOpenPoolCount() >= TheContractorStaff.POOL_MAX_SIZE then
         return nil
     end
@@ -676,13 +709,24 @@ function TheContractorStaff:addCandidateToPool(options)
 
     -- 157: age first - the stats follow it.
     local age = options.age or TheContractorStaff.rollAge()
-    local experience = TheContractorStaff.getExperience(options.experienceAge or age)
-    local workSpeed = TheContractorStaff.rollWorkSpeed(experience)
-    local tierCapability = TheContractorStaff.rollTierCapability(experience)
-    local skills = TheContractorStaff.rollSkills(experience)
-    -- 091: only while ADS takes our staff, where they're worth something.
-    local adsSkills = TCADSWorkshop.isActive() and TheContractorWorkshop.rollSkills() or {}
-    local salary = TheContractorStaff.getSalary(workSpeed, tierCapability, skills, adsSkills)
+    local experienceAge = options.experienceAge or age
+    if options.experienced then
+        experienceAge = math.max(experienceAge, TheContractorStaff.EXPERIENCE_FULL_AGE)
+    end
+    local experience = TheContractorStaff.getExperience(experienceAge)
+    local workSpeed, tierCapability, skills, adsSkills, salary
+    for _ = 1, math.max(1, options.statRolls or 1) do
+        local rolledSpeed = TheContractorStaff.rollWorkSpeed(experience)
+        local rolledTiers = TheContractorStaff.rollTierCapability(experience)
+        local rolledSkills = TheContractorStaff.rollSkills(experience)
+        -- 091: only while ADS takes our staff, where they're worth something.
+        local rolledADS = TCADSWorkshop.isActive() and TheContractorWorkshop.rollSkills() or {}
+        local rolledSalary = TheContractorStaff.getSalary(rolledSpeed, rolledTiers, rolledSkills, rolledADS)
+        if salary == nil or rolledSalary > salary then
+            workSpeed, tierCapability, skills, adsSkills, salary = rolledSpeed, rolledTiers, rolledSkills, rolledADS,
+                rolledSalary
+        end
+    end
     if options.payFactor ~= nil then
         salary = math.floor(salary * options.payFactor + 0.5)
     end
@@ -708,15 +752,17 @@ function TheContractorStaff:addCandidateToPool(options)
     -- 195.
     candidate.showId = options.showId
     candidate.showSpot = options.showId ~= nil and options.showSpot or nil
+    -- 201.
+    candidate.agency = options.agency
     self:applyCandidateAdded(candidate)
 
     if g_server ~= nil then
         g_server:broadcastEvent(TCStaffCandidateAddedEvent.new(candidate))
     end
 
-    TCLog.info("TheContractor: staff pool gained candidate %d (%s, age %d, speed %d, potential %d, salary %.0f)",
-        candidate.id, candidate.name, candidate.age, candidate.workSpeed, candidate.growthPotential,
-        candidate.salary)
+    TCLog.info("TheContractor: staff pool gained %s %d (%s, age %d, speed %d, potential %d, salary %.0f)",
+        candidate.agency ~= nil and "agency candidate" or "candidate", candidate.id, candidate.name, candidate.age,
+        candidate.workSpeed, candidate.growthPotential, candidate.salary)
 
     return candidate
 end
@@ -736,7 +782,7 @@ end
 function TheContractorStaff:getOpenPoolCount()
     local count = 0
     for _, candidate in pairs(self.candidatePool) do
-        if candidate.keptForFarmId == nil and candidate.showId == nil then
+        if candidate.keptForFarmId == nil and candidate.showId == nil and candidate.agency == nil then
             count = count + 1
         end
     end
@@ -807,7 +853,9 @@ function TheContractorStaff:updateCandidatePool(daysPerPeriod)
     -- itself; this is for any it missed).
     local departingIds = {}
     for id, candidate in pairs(self.candidatePool) do
-        if candidate.showId ~= nil then
+        if candidate.agency ~= nil then
+            -- 201: the agency's own turnover (TheContractorAgency:updatePool).
+        elseif candidate.showId ~= nil then
             if TheContractorStaff.isShowOver(candidate.showId) then
                 table.insert(departingIds, id)
             end
@@ -845,6 +893,14 @@ end
 function TheContractorStaff:onDayChanged()
     self:updateCandidatePool(g_currentMission.environment.daysPerPeriod)
 
+    -- 201: the agency's people come and go, and temps whose booking's over
+    -- join or leave, before anything else looks at the roster.
+    local agency = g_currentMission.TheContractor.Agency
+    if agency ~= nil then
+        agency:updatePool(g_currentMission.environment.daysPerPeriod)
+        agency:onDayChanged()
+    end
+
     self:updateSickness()
 
     -- 040: holidays start, end and get booked after sickness, so a worker
@@ -869,7 +925,8 @@ end
 -- when they're next set idle. toRoll is gathered before anyone recovers, so
 -- someone who only just got better doesn't roll the same day, and anyone
 -- with sickness already pending doesn't roll again. Neither does anyone on
--- holiday (040), or at the show for the day (170).
+-- holiday (040), or at the show for the day (170). 201: temps never fall
+-- sick.
 function TheContractorStaff:updateSickness()
     local sickStatus = TheContractorWorker.STATUS.SICK
 
@@ -882,7 +939,7 @@ function TheContractorStaff:updateSickness()
                     table.insert(toRecover, workerId)
                 end
             elseif worker.pendingSickDays == 0 and worker.status ~= TheContractorWorker.STATUS.HOLIDAY and
-                    worker.status ~= TheContractorWorker.STATUS.SHOW then
+                    worker.status ~= TheContractorWorker.STATUS.SHOW and not TheContractorStaff.isTemp(worker) then
                 table.insert(toRoll, worker)
             end
         end
@@ -906,8 +963,11 @@ end
 -- inspection certain if the farm has no H&S programme, and by 104's
 -- workplace injuries, whose days are set by the injury rather than rolled
 -- and whose isInjury changes the notification ("hurt at work", not "called
--- in sick").
+-- in sick"). 201: never a temp.
 function TheContractorStaff:makeWorkerSick(farmId, worker, forceInspection, days, isInjury)
+    if TheContractorStaff.isTemp(worker) then
+        return
+    end
     days = days or
         TheContractorStaff.rollSickDays(g_currentMission.TheContractor.HealthSafety:getExtraDayChance(farmId))
     worker.isInjured = isInjury == true
@@ -1026,7 +1086,8 @@ function TheContractorStaff:ageWorkers()
     for _, worker in ipairs(hiredBirthdays) do
         local chance = TheContractorStaff.getRetirementChance(worker.age) *
             TheContractorMorale.getRetirementMultiplier(worker)
-        if not worker:isLeaving() and math.random() < chance then
+        -- 201: a temp just goes back to the agency.
+        if not worker:isLeaving() and not TheContractorStaff.isTemp(worker) and math.random() < chance then
             self:announceLeaving(worker.farmId, worker.id, TheContractorStaff.RETIREMENT_NOTICE_MONTHS, false)
         end
     end
@@ -1057,7 +1118,8 @@ function TheContractorStaff:announceLeaving(farmId, workerId, noticeMonths, isQu
     end
 
     local worker = self:getWorker(farmId, workerId)
-    if worker == nil or worker:isLeaving() then
+    -- 201: a temp has no notice to hand in; their booking ends.
+    if worker == nil or worker:isLeaving() or TheContractorStaff.isTemp(worker) then
         return
     end
 
@@ -1147,19 +1209,26 @@ function TheContractorStaff:retireWorker(farmId, workerId)
         g_server:broadcastEvent(TCWorkerRetiredEvent.new(farmId, workerId))
     end
 
+    self:onWorkerGone(farmId, workerId)
+end
+
+-- Server, once a worker's off the roster (released, retired or quit, or
+-- 201's temp back to the agency): everything about them elsewhere goes.
+function TheContractorStaff:onWorkerGone(farmId, workerId)
+    local tc = g_currentMission.TheContractor
     -- 040: any holiday they'd booked comes off the Overview.
-    g_currentMission.TheContractor.Holidays:refreshNotices(farmId)
+    tc.Holidays:refreshNotices(farmId)
     -- 089: and any holiday request leaves the inbox.
-    g_currentMission.TheContractor.Holidays:removeMessagesFor(farmId, workerId)
+    tc.Holidays:removeMessagesFor(farmId, workerId)
     -- 054: and any training message about them leaves the inbox.
-    g_currentMission.TheContractor.Training:removeMessagesFor(farmId, workerId)
+    tc.Training:removeMessagesFor(farmId, workerId)
     -- 058: and any pay review.
-    g_currentMission.TheContractor.PayReviews:removeMessagesFor(farmId, workerId)
+    tc.PayReviews:removeMessagesFor(farmId, workerId)
     -- 083: and any rival's offer.
-    g_currentMission.TheContractor.Poaching:onWorkerGone(farmId, workerId)
+    tc.Poaching:onWorkerGone(farmId, workerId)
     -- 170: and any entry in the show's ploughing match.
-    if g_currentMission.TheContractor.ShowWorker ~= nil then
-        g_currentMission.TheContractor.ShowWorker:onWorkerGone(farmId, workerId)
+    if tc.ShowWorker ~= nil then
+        tc.ShowWorker:onWorkerGone(farmId, workerId)
     end
 end
 
@@ -1263,16 +1332,7 @@ function TheContractorStaff:hireWorker(farmId, candidateId, atShow)
     -- 171: hired, they're nobody's candidate.
     candidate.keptForFarmId = nil
     candidate.keptUntilDay = nil
-    -- 040: before the broadcast, so the allowance goes out with them.
-    TheContractorHolidays.grantInitialAllowance(candidate)
-    -- 056: likewise their starting morale and hire date.
-    candidate.morale = TheContractorWorker.MORALE_START
-    candidate.hiredPeriod = TCCalendar.getPeriodIndex()
-    candidate.busyDays = 0
-    candidate.idleDays = 0
-    -- 058: paid what they asked for, and happy with it.
-    candidate.expectedSalary = candidate.salary
-    candidate.lastReviewPeriod = nil
+    self:startEmployment(candidate)
     -- 195: the show's starter wage (server-only, saved with their pay).
     candidate.starterPay = atShow ~= nil and atShow.starterPay or nil
     candidate.showId = nil
@@ -1287,6 +1347,21 @@ function TheContractorStaff:hireWorker(farmId, candidateId, atShow)
     g_currentMission.TheContractor.Overheads:ensureRequired(farmId)
 
     return candidate
+end
+
+-- Server: what starting with the farm sets up, before it's broadcast (a
+-- hire, or 201's temp joining the staff at the end of their booking).
+function TheContractorStaff:startEmployment(worker)
+    -- 040: before the broadcast, so the allowance goes out with them.
+    TheContractorHolidays.grantInitialAllowance(worker)
+    -- 056: likewise their starting morale and hire date.
+    worker.morale = TheContractorWorker.MORALE_START
+    worker.hiredPeriod = TCCalendar.getPeriodIndex()
+    worker.busyDays = 0
+    worker.idleDays = 0
+    -- 058: paid what they asked for, and happy with it.
+    worker.expectedSalary = worker.salary
+    worker.lastReviewPeriod = nil
 end
 
 -- The actual state flip (pool -> roster), run on whichever machine (server,
@@ -1413,6 +1488,10 @@ function TheContractorStaff:releaseWorker(farmId, workerId)
     if worker.status == TheContractorWorker.STATUS.DRIVING then
         return false
     end
+    -- 201: a temp's booking runs its length.
+    if TheContractorStaff.isTemp(worker) then
+        return false
+    end
 
     -- 056: what they're owed.
     local cost = TheContractorStaff.getReleaseCost(worker)
@@ -1432,20 +1511,7 @@ function TheContractorStaff:releaseWorker(farmId, workerId)
         g_server:broadcastEvent(TCWorkerReleasedEvent.new(farmId, workerId))
     end
 
-    -- 040: any holiday they'd booked comes off the Overview.
-    g_currentMission.TheContractor.Holidays:refreshNotices(farmId)
-    -- 089: and any holiday request leaves the inbox.
-    g_currentMission.TheContractor.Holidays:removeMessagesFor(farmId, workerId)
-    -- 054: and any training message about them leaves the inbox.
-    g_currentMission.TheContractor.Training:removeMessagesFor(farmId, workerId)
-    -- 058: and any pay review.
-    g_currentMission.TheContractor.PayReviews:removeMessagesFor(farmId, workerId)
-    -- 083: and any rival's offer.
-    g_currentMission.TheContractor.Poaching:onWorkerGone(farmId, workerId)
-    -- 170: and any entry in the show's ploughing match.
-    if g_currentMission.TheContractor.ShowWorker ~= nil then
-        g_currentMission.TheContractor.ShowWorker:onWorkerGone(farmId, workerId)
-    end
+    self:onWorkerGone(farmId, workerId)
 
     TCLog.info("TheContractor: farm %d released worker %d (%s) after %d year(s): %.1f weeks' notice pay (%.0f), %.1f weeks' redundancy pay (%.0f)",
         farmId, workerId, worker.name, cost.years, cost.noticeWeeks, cost.noticePay, cost.redundancyWeeks,
@@ -1486,6 +1552,13 @@ function TheContractorStaff:setWorkerStatus(farmId, workerId, status)
     local worker = self:getWorker(farmId, workerId)
     if worker ~= nil and status == TheContractorWorker.STATUS.IDLE and worker:isLeaveDue() then
         self:retireWorker(farmId, workerId)
+        return
+    end
+    -- 201: a temp back after their booking's over goes back to the agency
+    -- (or, agreed to stay on, joins the staff and carries on).
+    local agency = g_currentMission.TheContractor.Agency
+    if worker ~= nil and status == TheContractorWorker.STATUS.IDLE and agency ~= nil and
+            TheContractorStaff.isTemp(worker) and agency:onBackIdle(worker) then
         return
     end
 
@@ -1599,8 +1672,11 @@ function TheContractorStaff:rollWorkerGrowth(job, workerId, equipmentIds, isHaul
         isHauler)
     local rating = TheContractorAllocation.getWeakestRating(ratings)
 
+    -- 203: work on the farm's own field has no skill asked for and no
+    -- quality score, so it grows a worker at the base rate.
+    local isOwnField = job.ownField == true
     local stretch = 1
-    if rating ~= nil then
+    if rating ~= nil and not isOwnField then
         if rating <= job.requiredSkillLevel then
             stretch = TheContractorStaff.GROWTH_STRETCH_MULTIPLIER
         elseif rating > job.requiredSkillLevel + TheContractorStaff.GROWTH_EASY_MARGIN then
@@ -1608,7 +1684,7 @@ function TheContractorStaff:rollWorkerGrowth(job, workerId, equipmentIds, isHaul
         end
     end
 
-    local quality = TheContractorStaff.getGrowthQualityMultiplier(job.qualityScore)
+    local quality = isOwnField and 1 or TheContractorStaff.getGrowthQualityMultiplier(job.qualityScore)
     -- 056: happy staff learn a little faster.
     local morale = TheContractorMorale.getGrowthMultiplier(worker)
     self:growWorker(job.farmId, workerId, ratings.tractorTier, ratings.operationSkill,
@@ -1634,7 +1710,8 @@ end
 -- job's logbook entry (issue #16).
 function TheContractorStaff:growWorker(farmId, workerId, tier, skill, chance, jobId)
     local worker = self:getWorker(farmId, workerId)
-    if worker == nil then
+    -- 201: temps don't learn on the job.
+    if worker == nil or TheContractorStaff.isTemp(worker) then
         return
     end
 
@@ -1677,6 +1754,9 @@ end
 -- or nil if the stat's already at its maximum. `jobId` as growWorker's.
 function TheContractorStaff:boostWorker(farmId, workerId, stat, jobId)
     local worker = self:getWorker(farmId, workerId)
+    if TheContractorStaff.isTemp(worker) then
+        return nil
+    end
     local oldValue = worker ~= nil and worker:getStat(stat) or nil
     if oldValue == nil or oldValue >= TheContractorWorker.MAX_SKILL then
         return nil
@@ -2002,6 +2082,8 @@ function TheContractorStaff.writeWorker(streamId, worker)
     -- 195: a candidate at the show (0: none).
     streamWriteInt32(streamId, worker.showId or 0)
     streamWriteUInt8(streamId, worker.showSpot or 0)
+    -- 201.
+    TheContractorAgency.writeState(streamId, worker)
 end
 
 function TheContractorStaff.readWorker(streamId)
@@ -2045,6 +2127,7 @@ function TheContractorStaff.readWorker(streamId)
     local keptUntilDay = streamReadInt32(streamId)
     local showId = streamReadInt32(streamId)
     local showSpot = streamReadUInt8(streamId)
+    local agency = TheContractorAgency.readState(streamId)
 
     local worker = TheContractorWorker.new(id, farmId, name, workSpeed, tierCapability, salary, age, nil, nil, nil,
         skills, cleanliness)
@@ -2075,6 +2158,7 @@ function TheContractorStaff.readWorker(streamId)
         worker.showId = showId
         worker.showSpot = showSpot
     end
+    worker.agency = agency
 
     return worker
 end
@@ -2158,6 +2242,8 @@ function TheContractorStaff.writeWorkerXML(xmlFile, key, worker)
         setXMLInt(xmlFile, key .. "#showId", worker.showId)
         setXMLInt(xmlFile, key .. "#showSpot", worker.showSpot or 0)
     end
+    -- 201.
+    TheContractorAgency.writeXML(xmlFile, key, worker)
 end
 
 -- farmId is passed in explicitly (nil for a pool candidate) rather than read
@@ -2281,6 +2367,8 @@ function TheContractorStaff.readWorkerXML(xmlFile, key, farmId)
             worker.showSpot = getXMLInt(xmlFile, key .. "#showSpot") or 0
         end
     end
+    -- 201: on the agency's books, or a temp.
+    TheContractorAgency.readXML(xmlFile, key, worker)
 
     return worker
 end
@@ -2403,7 +2491,11 @@ function TheContractorStaff:saveToXmlFile(xmlFile)
 end
 
 function TheContractorStaff:writeInitialClientState(streamId, connection)
-    local candidates = self:getCandidatePool()
+    -- Every candidate, the agency's (201) and those kept for a farm too.
+    local candidates = {}
+    for _, candidate in pairs(self.candidatePool) do
+        table.insert(candidates, candidate)
+    end
     streamWriteInt32(streamId, #candidates)
     for _, candidate in ipairs(candidates) do
         TheContractorStaff.writeWorker(streamId, candidate)
@@ -2443,7 +2535,7 @@ function TheContractorStaff.registerConsoleCommands()
     -- The ids the other worker commands take - the Staff tab doesn't show
     -- them. Read-only, so it works on any machine.
     TCConsole.register("worker", "list", {
-        description = "Your hired workers: id, status, age, morale, crop care, spraying, holiday, leaving",
+        description = "Your hired workers: id, status, age, morale, crop care, spraying, holiday, leaving, agency booking",
         serverOnly = false,
         run = function(farmId, args)
             local roster = g_currentMission.TheContractor.Staff:getRoster(farmId)
@@ -2492,6 +2584,12 @@ function TheContractorStaff.registerConsoleCommands()
                 if worker:isLeaving() then
                     table.insert(extras, (worker.isQuitting and "quitting " or "retiring ") ..
                         TCCalendar.formatPeriodIndex(worker.leavesAtPeriod))
+                end
+                -- 201.
+                if TheContractorStaff.isTemp(worker) then
+                    table.insert(extras, string.format("agency temp until %s%s",
+                        TCCalendar.formatDay(worker.agency.lastDay or 0), worker.agency.permanentSalary ~= nil and
+                        string.format(", then staying on at %.0f", worker.agency.permanentSalary) or ""))
                 end
 
                 table.insert(lines, string.format("#%d %s - %s, age %d, morale %.0f (%s), crop care %d, spraying: %s%s",
@@ -2563,6 +2661,11 @@ function TheContractorStaff.registerConsoleCommands()
                 return string.format("%s is already leaving (%s)", worker.name,
                     TCCalendar.formatPeriodIndex(worker.leavesAtPeriod))
             end
+            -- 201.
+            if TheContractorStaff.isTemp(worker) then
+                return string.format("%s is a temp: they go back to the agency after %s", worker.name,
+                    TCCalendar.formatDay(worker.agency.lastDay or 0))
+            end
 
             g_currentMission.TheContractor.Staff:announceLeaving(farmId, worker.id, noticeMonths, false)
             return string.format("%s handed in their notice (%d month(s))", worker.name, noticeMonths)
@@ -2615,6 +2718,9 @@ function TheContractorStaff.registerConsoleCommands()
             end
             if worker.status == TheContractorWorker.STATUS.HOLIDAY then
                 return string.format("%s is on holiday", worker.name)
+            end
+            if TheContractorStaff.isTemp(worker) then
+                return string.format("%s is an agency temp: temps don't fall sick", worker.name)
             end
 
             local tc = g_currentMission.TheContractor

@@ -34,6 +34,12 @@ TheContractorDispatch_mt = Class(TheContractorDispatch)
 TheContractorDispatch.HIDDEN_MS = 500
 TheContractorDispatch.SETTLE_MS = 1000
 
+-- With Manual Attach (TCManualAttach), how long (real time) after a job's
+-- AI starts its rig's PTO and hoses are checked again: connected once more
+-- if anything has come off, and logged either way, so a bug report shows
+-- what the worker set off with.
+TheContractorDispatch.RIG_CHECK_MS = 5000
+
 -- 150: once a job held for a service (needsService) would be taken again,
 -- the worker waits this long (real time) before carrying on, so the player
 -- servicing it has time to finish (ADS's "fixed" is a threshold, not full)
@@ -63,11 +69,14 @@ TheContractorDispatch.FILL_GRACE_MS = 60000
 TheContractorDispatch.TRANSPORT_MAX_MINUTES = 24
 TheContractorDispatch.TRANSPORT_MIN_MINUTES = 8
 
+-- A factor with `road = true` is time on the road, which a trip to the
+-- farm's own field (203) takes less of (TheContractorJobs.getTravelFactor).
 TheContractorDispatch.TRANSPORT_WAIT_FACTORS = {
     -- Worker speed (016): linear between a slowest worker's
     -- TRANSPORT_MAX_MINUTES and a fastest worker's TRANSPORT_MIN_MINUTES.
     {
         name = "workerSpeed",
+        road = true,
         getMinutes = function(job, worker)
             return TheContractorWorker.scaleBySpeed(worker, TheContractorDispatch.TRANSPORT_MAX_MINUTES,
                 TheContractorDispatch.TRANSPORT_MIN_MINUTES)
@@ -86,6 +95,7 @@ TheContractorDispatch.TRANSPORT_WAIT_FACTORS = {
     -- 151: a protest out on the farm's roads slows the trip.
     {
         name = "protest",
+        road = true,
         getMinutes = function(job, worker)
             return TheContractorProtest.getTravelDelayMinutes(job)
         end,
@@ -94,9 +104,10 @@ TheContractorDispatch.TRANSPORT_WAIT_FACTORS = {
 
 function TheContractorDispatch.getTransportWaitMs(job)
     local worker = TheContractorJobs.getSlowestWorker(job)
+    local roadFactor = TheContractorJobs.getTravelFactor ~= nil and TheContractorJobs.getTravelFactor(job) or 1
     local minutes = 0
     for _, factor in ipairs(TheContractorDispatch.TRANSPORT_WAIT_FACTORS) do
-        minutes = minutes + factor.getMinutes(job, worker)
+        minutes = minutes + factor.getMinutes(job, worker) * (factor.road and roadFactor or 1)
     end
     return math.max(0, minutes) * 60000
 end
@@ -104,6 +115,21 @@ end
 TheContractorDispatch.STAGE = {
     HIDDEN = "hidden",
     RIGGED = "rigged",
+}
+
+-- How a job already out on its field starts again (startJobForWorker's
+-- skipTransport):
+--   CARRY_ON     where it stands, its course carried on (a load, a
+--                supplies or ADS restart): the field centre only if the
+--                rig needs hitching again or isn't on the field any more
+--   FROM_CENTRE  moved to the field centre, its course carried on (021's
+--                stuck retry, to get it off whatever it's wedged on)
+--   NEW_COURSE   moved to the field centre on a new course (184's second
+--                time round: the last course is all worked)
+TheContractorDispatch.RESTART = {
+    CARRY_ON = "carryOn",
+    FROM_CENTRE = "fromCentre",
+    NEW_COURSE = "newCourse",
 }
 
 function TheContractorDispatch.new()
@@ -138,6 +164,9 @@ function TheContractorDispatch.new()
     -- ourJobId -> g_time a job held for an empty tank (needsFill) was first
     -- found filled (FILL_GRACE_MS). Live only, like the one above.
     self.filledAtByJobId = {}
+    -- ourJobId -> { vehicleId, remainingMs } for a started job's rig still
+    -- to be checked (RIG_CHECK_MS). Live only, like the tables above.
+    self.rigChecksByJobId = {}
 
     return self
 end
@@ -202,7 +231,10 @@ end
 -- untouched, until the job's cooldown ends (or it's missed with no work
 -- done - see TheContractorJobs:releaseMissedJobResources), when they go to
 -- the parking return queue (062) like the rest.
-function TheContractorDispatch:startJobForWorker(job, skipTransport)
+--
+-- restart: how a job already on its field (skipTransport) starts again
+-- (RESTART, CARRY_ON if not given).
+function TheContractorDispatch:startJobForWorker(job, skipTransport, restart)
     if not g_currentMission:getIsServer() then
         return
     end
@@ -231,6 +263,13 @@ function TheContractorDispatch:startJobForWorker(job, skipTransport)
             -- Serviced, but the player gets a minute to finish up: still
             -- held, so tried again next poll.
             return
+        end
+    end
+    -- 203: nor with nowhere to cart the crop of the farm's own field.
+    if supplyStatus == nil and job.ownField then
+        local holdStatus, holdFillTypeName = TCHaulage.getOwnCropHold(job)
+        if holdStatus ~= nil then
+            supplyStatus, supplyFillTypeName = holdStatus, holdFillTypeName
         end
     end
     -- autoRefill off: filled by the player, but given a minute to finish.
@@ -286,7 +325,10 @@ function TheContractorDispatch:startJobForWorker(job, skipTransport)
             job.transportRemainingMs / 60000)
     end
 
-    self.pendingByJobId[job.id] = { stage = TheContractorDispatch.STAGE.HIDDEN, elapsedMs = 0 }
+    restart = skipTransport and (restart or TheContractorDispatch.RESTART.CARRY_ON) or nil
+    self.pendingByJobId[job.id] = { stage = TheContractorDispatch.STAGE.HIDDEN, elapsedMs = 0,
+        inPlace = restart == TheContractorDispatch.RESTART.CARRY_ON,
+        resumeCourse = restart ~= nil and restart ~= TheContractorDispatch.RESTART.NEW_COURSE }
     TCEquipmentVisibility.setVisibleEverywhere(job.assignedEquipmentIds, false)
     TCVehicleLock.refresh()
 
@@ -307,6 +349,8 @@ function TheContractorDispatch:update(dt)
         self.hasResumedAfterLoad = true
         self:resumeJobsAfterLoad()
     end
+
+    self:updateRigChecks(dt)
 
     local jobs = g_currentMission.TheContractor.Jobs
     for jobId, pending in pairs(self.pendingByJobId) do
@@ -330,7 +374,7 @@ function TheContractorDispatch:update(dt)
 
             if pending.stage == TheContractorDispatch.STAGE.HIDDEN and job.transportRemainingMs <= 0 and
                 pending.elapsedMs >= TheContractorDispatch.HIDDEN_MS then
-                local operatingVehicle, reasonKey, reasonArgs = TCJobSiteSetup.rigAndPlace(job)
+                local operatingVehicle, reasonKey, reasonArgs = TCJobSiteSetup.rigAndPlace(job, pending.inPlace)
                 if operatingVehicle == nil then
                     TCLog.warning("TheContractor: farm %d job %d equipment couldn't be rigged: %s", job.farmId,
                         job.id, tostring(reasonKey))
@@ -349,7 +393,7 @@ function TheContractorDispatch:update(dt)
                 pending.elapsedMs >= TheContractorDispatch.SETTLE_MS then
                 self:cancelPending(jobId, job)
                 TCEquipmentVisibility.setVisibleEverywhere(job.assignedEquipmentIds, true)
-                self:startAIJob(job)
+                self:startAIJob(job, pending.resumeCourse)
             end
         end
     end
@@ -399,7 +443,9 @@ end
 -- (AIJobFieldWork:getStartTaskIndex). A non-direct start would reuse the
 -- vehicle's *previous* AI job's target position (AIJobFieldWork:
 -- applyCurrentState) and drive off to whatever field that was.
-function TheContractorDispatch:startAIJob(job)
+-- resumeCourse: the same job carrying on, so the AI keeps its course's
+-- worked segments (TCAICourseResume).
+function TheContractorDispatch:startAIJob(job, resumeCourse)
     local worker = g_currentMission.TheContractor.Staff:getWorker(job.farmId, job.assignedWorkerId)
 
     local aiJob = g_currentMission.aiJobTypeManager:createJob(AIJobType.FIELDWORK)
@@ -420,6 +466,13 @@ function TheContractorDispatch:startAIJob(job)
         self:notifyDispatchFailed(job, "tc_dispatch_noVehicleReady")
         return
     end
+
+    -- Manual Attach: whatever's come off since the rigging goes back on
+    -- before the AI's asked to lower and turn anything on (it refuses
+    -- without them).
+    self:checkRig(job, vehicle, "at AI start")
+
+    TCAICourseResume.prepare(vehicle, resumeCourse)
 
     aiJob:applyCurrentState(vehicle, g_currentMission, job.farmId, true)
     aiJob:setValues()
@@ -459,9 +512,43 @@ function TheContractorDispatch:startAIJob(job)
     self.ourJobIdByAIJob[aiJob] = job.id
 
     g_currentMission.aiSystem:startJob(aiJob, job.farmId)
+    self.rigChecksByJobId[job.id] = { vehicleId = NetworkUtil.getObjectId(vehicle),
+        remainingMs = TheContractorDispatch.RIG_CHECK_MS }
 
     TCLog.info("TheContractor: farm %d job %d dispatched to AI Helper on vehicle '%s' (worker %s, %d%% field speed)",
         job.farmId, job.id, vehicle:getName(), worker ~= nil and worker.name or "?", aiJob.tcFieldSpeedFactor * 100)
+end
+
+-- Server-only. Connects anything on `vehicle`'s rig whose PTO or hoses are
+-- off (TCJobSiteSetup.connectRig), and logs the rig's state (`when` says
+-- which check this is). Nothing without Manual Attach.
+function TheContractorDispatch:checkRig(job, vehicle, when)
+    local _, connections = TCJobSiteSetup.connectRig(vehicle)
+    local state = TCJobSiteSetup.describeRig(vehicle)
+    if state ~= "" then
+        TCLog.info("TheContractor: job %d rig %s (%d reconnected): %s", job.id, when, connections, state)
+    end
+    return connections
+end
+
+-- Server-only, every frame: the rig checks due RIG_CHECK_MS after a job's
+-- AI started. Skipped once the job's AI isn't running any more, or its
+-- machine's gone (a reset brings it back under a new id).
+function TheContractorDispatch:updateRigChecks(dt)
+    if next(self.rigChecksByJobId) == nil then
+        return
+    end
+    for jobId, check in pairs(self.rigChecksByJobId) do
+        check.remainingMs = check.remainingMs - dt
+        if check.remainingMs <= 0 then
+            self.rigChecksByJobId[jobId] = nil
+            local job = g_currentMission.TheContractor.Jobs:getJobById(jobId)
+            local vehicle = check.vehicleId ~= nil and NetworkUtil.getObject(check.vehicleId) or nil
+            if job ~= nil and self.aiJobByOurJobId[jobId] ~= nil and vehicle ~= nil and not vehicle.isDeleted then
+                self:checkRig(job, vehicle, "after starting")
+            end
+        end
+    end
 end
 
 function TheContractorDispatch.getNoWagePricePerMs()
@@ -666,6 +753,7 @@ function TheContractorDispatch:forgetFarm(farmId, jobIds)
         self.ranOutOfFillJobIds[jobId] = nil
         self.serviceClearedAtByJobId[jobId] = nil
         self.filledAtByJobId[jobId] = nil
+        self.rigChecksByJobId[jobId] = nil
         for aiSystemJobId, ourJobId in pairs(self.ourJobIdByAISystemJobId) do
             if ourJobId == jobId then
                 self.ourJobIdByAISystemJobId[aiSystemJobId] = nil
@@ -676,6 +764,15 @@ end
 
 function TheContractorDispatch:isJobActive(job)
     return self.pendingByJobId[job.id] ~= nil or self.aiJobByOurJobId[job.id] ~= nil
+end
+
+-- The vehicle driving a job's running AI job, or nil.
+function TheContractorDispatch:getAIVehicle(job)
+    local aiJob = self.aiJobByOurJobId[job.id]
+    if aiJob == nil or aiJob.vehicleParameter == nil or aiJob.vehicleParameter.getVehicle == nil then
+        return nil
+    end
+    return aiJob.vehicleParameter:getVehicle()
 end
 
 -- Whether a job's AI Helper is running (past staging, actually working).

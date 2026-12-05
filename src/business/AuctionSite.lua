@@ -1197,7 +1197,9 @@ function TheContractorAuctionSite:draw()
     if entrance ~= nil then
         local y = getTerrainHeightAtWorldPos(g_terrainNode, entrance.x, 0, entrance.z)
         drawDebugLine(entrance.x, y, entrance.z, 1, 1, 0, entrance.x, y + 6, entrance.z, 1, 1, 0)
-        drawPolyline({ entrance, { x = entrance.edgeX, z = entrance.edgeZ } }, 1, 1, 0, false)
+        if entrance.edgeX ~= nil then
+            drawPolyline({ entrance, { x = entrance.edgeX, z = entrance.edgeZ } }, 1, 1, 0, false)
+        end
     end
 end
 
@@ -1376,9 +1378,13 @@ function TheContractorAuctionSite:saveToXmlFile(xmlFile)
     if site.entrance ~= nil then
         setXMLFloat(xmlFile, key .. "#entranceX", site.entrance.x)
         setXMLFloat(xmlFile, key .. "#entranceZ", site.entrance.z)
-        setXMLFloat(xmlFile, key .. "#entranceEdgeX", site.entrance.edgeX)
-        setXMLFloat(xmlFile, key .. "#entranceEdgeZ", site.entrance.edgeZ)
-        setXMLFloat(xmlFile, key .. "#entranceDistance", site.entrance.distance)
+        -- No edge point on a show's entrance from a plan saved before it
+        -- was kept.
+        if site.entrance.edgeX ~= nil then
+            setXMLFloat(xmlFile, key .. "#entranceEdgeX", site.entrance.edgeX)
+            setXMLFloat(xmlFile, key .. "#entranceEdgeZ", site.entrance.edgeZ)
+        end
+        setXMLFloat(xmlFile, key .. "#entranceDistance", site.entrance.distance or 0)
     end
     local index = 0
     for _, lot in ipairs(site.lots) do

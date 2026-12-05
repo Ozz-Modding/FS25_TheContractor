@@ -35,7 +35,7 @@ Lists your farm's hired workers with their ids. Each line shows the name, status
 - failed, retake due
 - not certified, ready or not ready
 
-If any apply, it also shows declined training requests, a booked holiday or one they've asked for (monotonic days), holiday requests refused this year (server only) and when they're leaving (retiring or quitting).
+If any apply, it also shows declined training requests, a booked holiday or one they've asked for (monotonic days), holiday requests refused this year (server only) and when they're leaving (retiring or quitting). An agency temp (201) shows the last day of their booking, and the pay they'll stay on at if they've agreed to a permanent job.
 
 ```
 Farm 1 workers (today is day 104):
@@ -54,6 +54,33 @@ Hires a candidate from the staff pool. Like `<worker>`, `<candidate>` is an id o
 ```
 tcWorker hire 3
 tcWorker hire smith
+```
+
+### `tcWorker agency`
+
+Lists the people on the agency's books (201): their id, name, work speed, what the agency charges a month for them (this month's pay at the Agency temp pay setting), how many months they're free for, the tractor sizes they can drive and their operation skills. The first line gives the setting's rate. Read-only, so it also works on a joined client.
+
+```
+Agency (rate 1.50x market value):
+#41 Dan Price - speed 8, 5120 a month, up to 2 month(s), tractors: small 9, medium 8, large 6, skills: harvesting 8, haulage 7, ...
+```
+
+### `tcWorker book <agencyPerson> <months>`
+
+Books someone from the agency for `months` (1-3, no more than they're free for), as the People tab's Book does: the whole booking is paid now, and they join your roster as a temp until the last day of the booking. Someone after a longer booking may turn a short one down, and asking again gets the same answer. `<agencyPerson>` is an id or the start of a name, from `tcWorker agency`. Prints the booking's last day and cost, or why it didn't go through (`gone`, `too_long`, `too_short`, `cannot_afford`, `no_company`).
+
+```
+tcWorker book 41 2
+tcWorker book dan 3
+```
+
+### `tcWorker offerPermanent <temp> <percent>`
+
+Offers one of your agency temps a permanent job, as Manage's Offer a permanent job does, at their market value plus `percent` (0, 2, 4, 6, 8 or 10). They say yes or no from a hidden willingness that's set when they join the agency, so the same offer always gets the same answer and only a higher one can change it. On a yes the agency's fee is charged now, and they join your staff at that pay when their booking ends. `<temp>` is their id or the start of their name, from `tcWorker list`. Prints the monthly pay offered and the answer (`yes`, `no`, `already` if they've said yes before, `not_temp`).
+
+```
+tcWorker offerPermanent 41 0
+tcWorker offerPermanent dan 6
 ```
 
 ### `tcWorker rename <worker> <new name>`
@@ -296,6 +323,22 @@ tcJob state 7
 
 ```
 Job 7 is accepted. It can go to: allocated, missed
+```
+
+### `tcJob own <fieldId> [jobType] [crop] [days]`
+
+Work on one of your own fields. With just a field, lists the jobs that field can have now and the days each could be due (for sow, the crops it can be sown with). With a job type, makes that job: already accepted, and for nobody (no pay, reputation, customer or quality score).
+
+| Argument | Meaning |
+|---|---|
+| `fieldId` | One of your fields, by its number on the map. |
+| `jobType` | A job type the field can have now (the list above). |
+| `crop` | Sow only: the crop, by name, from the list above. |
+| `days` | Days after the first possible day it's due. Default: a couple of days on, within what's doable. |
+
+```
+tcJob own 12
+tcJob own 12 sow wheat 5
 ```
 
 ### `tcJob takeover <jobId>`

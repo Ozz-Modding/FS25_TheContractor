@@ -144,9 +144,12 @@ function TheContractorHolidays:onDayChanged()
     for farmId, farmWorkers in pairs(staff.workersByFarm) do
         -- Collected first: status changes below can retire a worker, which
         -- takes them off the roster mid-loop.
+        -- 201: not the agency's temps, who have no holiday.
         local workers = {}
         for _, worker in pairs(farmWorkers) do
-            table.insert(workers, worker)
+            if not TheContractorStaff.isTemp(worker) then
+                table.insert(workers, worker)
+            end
         end
 
         for _, worker in ipairs(workers) do

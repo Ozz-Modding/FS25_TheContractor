@@ -17,6 +17,10 @@
 --                under way it can't unload the job's crop anywhere (the
 --                unloading lock below), and whatever's left goes when the
 --                job ends: the crop is the customer's, not the player's.
+--                203: on the farm's own field the crop is the farm's: a
+--                hired crew carts it to the farm's own silos instead
+--                (storeOwnCrop), held when there's no room (getOwnCropHold),
+--                and a player's combine is the player's to empty.
 --
 --   Delivery     a player-driven haulage job has to get the crop to its
 --                selling point (picked at generation, like vanilla's
@@ -67,6 +71,15 @@ local dirtyJobIds = {}
 local soldWhileDelivering = {}
 local accumulatedMs = 0
 local hasResumedAfterLoad = false
+-- The job whose laid-out bale a BaleUnloadTrigger is selling right now
+-- (whose bale below), only while vanilla's update runs.
+local routedJobId = nil
+-- jobId -> g_time of the last wrong-station warning, so a loader tipping a
+-- stack doesn't warn once a bale.
+local wrongStationWarnedAt = {}
+
+-- Time between two wrong-station warnings for the same job.
+TCHaulage.WRONG_STATION_WARNING_MS = 10000
 
 -- Issue #8: a log line each time a tracker's progress passes another
 -- LOG_STEPS'th of the job, and each SOLD_LOG_LITERS of the job's crop sold
@@ -81,6 +94,12 @@ function TCHaulage.reset()
     soldWhileDelivering = {}
     accumulatedMs = 0
     hasResumedAfterLoad = false
+    routedJobId = nil
+    wrongStationWarnedAt = {}
+end
+
+local function isActiveJob(job)
+    return job.state == TheContractorJob.STATE.ALLOCATED or job.state == TheContractorJob.STATE.IN_PROGRESS
 end
 
 -- Delivery station ------------------------------------------------------------
@@ -105,11 +124,22 @@ end
 -- extension that's not a selling point of its own, such as Geistal's farm
 -- biogas plant), since the player couldn't look its price up either. Nor
 -- one owned by another farm the job's farm can't use (canFarmAccessOtherId,
--- which allows everyone's (0), its own and a farm it contracts for).
+-- which allows everyone's (0), its own and a farm it contracts for; any
+-- player farm's is now refused below, so this is left for a mod's owner
+-- id past the player farms).
 -- Issue #10: one owned by nobody (AccessHandler.NOBODY, farm 15) is fine.
 -- That's what a placeable that comes with its farmland belongs to while
 -- nobody owns the land (Witcombe's bale points), and vanilla sells there all
 -- the same.
+-- Never one a player farm owns, the job's own included: a customer's crop
+-- goes to market, not into a player's production or silo (which would be
+-- paid for the job and keep the crop too). Map-owned (0) and nobody's (15)
+-- are the only owners left.
+local function isPlayerFarmId(farmId)
+    local maxFarmId = FarmManager ~= nil and FarmManager.MAX_FARM_ID or 8
+    return farmId >= 1 and farmId <= maxFarmId
+end
+
 local function isUsableStation(station, farmId)
     if station.hideFromPricesMenu then
         return false
@@ -121,6 +151,9 @@ local function isUsableStation(station, farmId)
     local ownerFarmId = placeable:getOwnerFarmId()
     if ownerFarmId == nil or (AccessHandler ~= nil and ownerFarmId == AccessHandler.NOBODY) then
         return true
+    end
+    if isPlayerFarmId(ownerFarmId) then
+        return false
     end
     local accessHandler = g_currentMission.accessHandler
     if farmId == nil or accessHandler == nil or accessHandler.canFarmAccessOtherId == nil then
@@ -432,6 +465,11 @@ end
 -- tracker reporting exactly 0 (nothing delivered yet) is never picked and
 -- every load sells instead - vanilla's own missions are always past 0 by
 -- then, from their field work. Hence MIN_COMPLETION.
+-- Two of a farm's jobs taking the same fill type at the same station: a
+-- bale one of them laid out goes to that job alone (routedJobId, whose
+-- bale below), whatever their progress. Anything else goes to the one
+-- furthest on, and while neither's started, the older (lower id) one:
+-- never pairs' order, which made it pot luck.
 local TCDeliveryTracker = {}
 local TCDeliveryTracker_mt = { __index = TCDeliveryTracker }
 
@@ -451,11 +489,17 @@ function TCDeliveryTracker:getJob()
 end
 
 function TCDeliveryTracker:getCompletion()
+    -- 0 is never picked (above): another job's bale passes this one by.
+    if routedJobId ~= nil and routedJobId ~= self.jobId then
+        return 0
+    end
     local job = self:getJob()
     if job == nil or job.requiredLiters <= 0 then
         return 1
     end
-    return math.max(TCHaulage.MIN_COMPLETION, job.deliveredLiters / job.requiredLiters)
+    -- Up to half as much again as MIN_COMPLETION, less for each later job.
+    local floor = TCHaulage.MIN_COMPLETION * (1 + 1 / (math.max(self.jobId, 1) + 1))
+    return math.max(floor, job.deliveredLiters / job.requiredLiters)
 end
 
 function TCDeliveryTracker:fillSold(fillDelta)
@@ -668,6 +712,140 @@ local function isOnFarmland(vehicle, farmlandId)
     return g_farmlandManager:getFarmlandIdAtWorldPosition(x, z) == farmlandId
 end
 
+-- 203: the farm's own crop, carted home -----------------------------------------
+
+local function getStorageOwner(storage)
+    if storage.getOwnerFarmId ~= nil then
+        return storage:getOwnerFarmId()
+    end
+    return storage.ownerFarmId
+end
+
+-- The farm's silo storages (a silo's, one per farm on a map's shared silo,
+-- and a silo extension's) that take this fill type, in placeable order. Not
+-- an animal shed's food store or a factory's: those are what they're fed
+-- from, not where a harvest goes.
+function TCHaulage.getOwnCropStorages(farmId, fillTypeIndex)
+    local storages = {}
+    local placeableSystem = g_currentMission.placeableSystem
+    local function consider(storage)
+        if storage ~= nil and getStorageOwner(storage) == farmId and storage.getIsFillTypeSupported ~= nil and
+            storage:getIsFillTypeSupported(fillTypeIndex) then
+            table.insert(storages, storage)
+        end
+    end
+    for _, placeable in ipairs(placeableSystem ~= nil and placeableSystem.placeables or {}) do
+        if placeable.spec_silo ~= nil then
+            for _, storage in ipairs(placeable.spec_silo.storages or {}) do
+                consider(storage)
+            end
+        end
+        if placeable.spec_siloExtension ~= nil then
+            consider(placeable.spec_siloExtension.storage)
+        end
+    end
+    return storages
+end
+
+-- How much more of the crop the farm's silos can take.
+function TCHaulage.getOwnCropRoom(farmId, fillTypeIndex)
+    local room = 0
+    for _, storage in ipairs(TCHaulage.getOwnCropStorages(farmId, fillTypeIndex)) do
+        room = room + storage:getFreeCapacity(fillTypeIndex)
+    end
+    return room
+end
+
+-- Server: up to `liters` of the crop into the farm's silos, the first with
+-- room first. Returns how much went in.
+function TCHaulage.storeOwnCrop(farmId, fillTypeIndex, liters)
+    local stored = 0
+    for _, storage in ipairs(TCHaulage.getOwnCropStorages(farmId, fillTypeIndex)) do
+        if stored >= liters then
+            break
+        end
+        local amount = math.min(storage:getFreeCapacity(fillTypeIndex), liters - stored)
+        if amount > 0 then
+            storage:setFillLevel(storage:getFillLevel(fillTypeIndex) + amount, fillTypeIndex)
+            stored = stored + amount
+        end
+    end
+    return stored
+end
+
+-- Whether a harvest job's crop is the farm's own, carted home by a hired
+-- crew (203): work on the farm's own field with a worker on the combine.
+function TCHaulage.isOwnCropJob(job)
+    local jobDef = TheContractorJobGeneration.JOB_TYPES[job.jobType]
+    return job.ownField == true and jobDef ~= nil and jobDef.cropDependent == true and job.assignedWorkerId ~= nil
+end
+
+-- 203: the job's combine with crop in it to cart home, and how much: the
+-- crop's fill type and level, or nil.
+local function getOwnCropLoad(vehicle, fillTypeIndex)
+    local spec = vehicle ~= nil and vehicle.spec_combine or nil
+    if spec == nil then
+        return nil
+    end
+    local fillUnitIndex = spec.fillUnitIndex
+    local capacity = vehicle:getFillUnitCapacity(fillUnitIndex)
+    if capacity == nil or capacity <= 0 or capacity == math.huge or
+        vehicle:getFillUnitFillType(fillUnitIndex) ~= fillTypeIndex then
+        return nil
+    end
+    return fillUnitIndex, vehicle:getFillUnitFillLevel(fillUnitIndex), capacity
+end
+
+-- Server (203): an own-field harvest's combine, emptied into the farm's
+-- silos as far as they'll take it once it's past AUTO_EMPTY_FILL_RATIO (or
+-- whatever's left, isFinal). What doesn't fit stays in the tank.
+local function cartOwnCrop(job, isFinal)
+    local fruitTypeIndex = job:getFruitTypeIndex()
+    local fillTypeIndex = fruitTypeIndex ~= nil and g_fruitTypeManager:getFillTypeIndexByFruitTypeIndex(fruitTypeIndex) or
+        nil
+    if fillTypeIndex == nil then
+        return
+    end
+    local emptyRatio = isFinal and 0 or TCHaulage.AUTO_EMPTY_FILL_RATIO
+    for _, vehicleId in ipairs(job.assignedEquipmentIds) do
+        local vehicle = NetworkUtil.getObject(vehicleId)
+        local fillUnitIndex, level, capacity = getOwnCropLoad(vehicle, fillTypeIndex)
+        if fillUnitIndex ~= nil and level >= math.max(capacity * emptyRatio, 0.001) then
+            local stored = TCHaulage.storeOwnCrop(job.farmId, fillTypeIndex, level)
+            if stored > 0 then
+                vehicle:addFillUnitFillLevel(vehicle:getOwnerFarmId(), fillUnitIndex, -stored, fillTypeIndex,
+                    ToolType.UNDEFINED, nil)
+                TCLog.info("TheContractor: job %d carted %.0f l of '%s' to the farm's silos (%.0f l left in it)",
+                    job.id, stored, vehicle:getName(), level - stored)
+            end
+        end
+    end
+end
+
+-- 203: why an own-field harvest's crew has to stop, or nil: its combine's
+-- past AUTO_EMPTY_FILL_RATIO and the farm's silos have no room for any of
+-- it. Returns TCJobSupplies' NO_STORAGE status and the crop's fill type
+-- name.
+function TCHaulage.getOwnCropHold(job)
+    if not TCHaulage.isOwnCropJob(job) then
+        return nil
+    end
+    local fruitTypeIndex = job:getFruitTypeIndex()
+    local fillTypeIndex = fruitTypeIndex ~= nil and g_fruitTypeManager:getFillTypeIndexByFruitTypeIndex(fruitTypeIndex) or
+        nil
+    if fillTypeIndex == nil then
+        return nil
+    end
+    for _, vehicleId in ipairs(job.assignedEquipmentIds) do
+        local _, level, capacity = getOwnCropLoad(NetworkUtil.getObject(vehicleId), fillTypeIndex)
+        if level ~= nil and level >= capacity * TCHaulage.AUTO_EMPTY_FILL_RATIO and
+            TCHaulage.getOwnCropRoom(job.farmId, fillTypeIndex) <= 0 then
+            return TCJobSupplies.STATUS.NO_STORAGE, g_fillTypeManager:getFillTypeNameByIndex(fillTypeIndex)
+        end
+    end
+    return nil
+end
+
 -- isFinal: the job's over (emptyHarvestersAfterJob), so whatever's left of
 -- its crop goes, however little and wherever the combine is.
 local function autoEmptyJobHarvesters(job, isFinal)
@@ -709,21 +887,22 @@ end
 -- (auto-empty), rather than the player's to deliver: every harvest job but
 -- a player-driven haulage one. A player-driven harvest without haulage
 -- included is the customer's crop too - the player only combines it.
+-- 203: never on the farm's own field, where the crop is the farm's.
 function TCHaulage.isCustomerCropJob(job)
     local jobDef = TheContractorJobGeneration.JOB_TYPES[job.jobType]
-    return jobDef ~= nil and jobDef.cropDependent == true and not job:needsPlayerDelivery()
-end
-
-local function isActiveJob(job)
-    return job.state == TheContractorJob.STATE.ALLOCATED or job.state == TheContractorJob.STATE.IN_PROGRESS
+    return jobDef ~= nil and jobDef.cropDependent == true and not job:needsPlayerDelivery() and job.ownField ~= true
 end
 
 local function autoEmptyHarvesters()
     local jobs = g_currentMission.TheContractor.Jobs
     for _, farm in ipairs(g_farmManager:getFarms()) do
         for _, job in ipairs(jobs:getAllJobs(farm.farmId)) do
-            if TCHaulage.isCustomerCropJob(job) and isActiveJob(job) then
-                autoEmptyJobHarvesters(job)
+            if isActiveJob(job) then
+                if TCHaulage.isCustomerCropJob(job) then
+                    autoEmptyJobHarvesters(job)
+                elseif TCHaulage.isOwnCropJob(job) then
+                    cartOwnCrop(job, false)
+                end
             end
         end
     end
@@ -739,6 +918,10 @@ end
 function TCHaulage.emptyHarvestersAfterJob(job)
     if TCHaulage.isCustomerCropJob(job) then
         autoEmptyJobHarvesters(job, true)
+    elseif TCHaulage.isOwnCropJob(job) then
+        -- 203: the last of the farm's own crop goes home too, as far as
+        -- there's room.
+        cartOwnCrop(job, true)
     end
 end
 
@@ -800,6 +983,115 @@ if Dischargeable ~= nil and Dischargeable.getCanDischargeToObject ~= nil and
     Dischargeable.getCanDischargeToObject = Utils.overwrittenFunction(Dischargeable.getCanDischargeToObject,
         TCHaulage.getCanDischargeToObject)
     Dischargeable.tcUnloadLockInstalled = true
+end
+
+-- Whose bale --------------------------------------------------------------------
+--
+-- A straw delivery's bales (067) are the job's own: it keeps their
+-- uniqueIds (spawnedBaleIds). Straw is only litres to a selling station, so
+-- with two straw jobs at one station a field's bales could count towards
+-- the other job, which then finished and took its own field's bales away
+-- with it (deleteSpawnedBales). So a bale a job laid out counts towards
+-- that job alone, and a bale trigger at any other station than the job's
+-- won't take it while the job still needs straw: the bale stays where it
+-- was tipped, and the job's farm is told where it goes. Straw a job didn't
+-- lay out (bale & deliver's, the farm's own) counts as before. Server-only:
+-- bale triggers only run there.
+
+-- The live job still delivering that laid this bale out, or nil.
+function TCHaulage.getBaleJob(bale)
+    local tc = g_currentMission.TheContractor
+    if bale == nil or bale.getUniqueId == nil or bale.getOwnerFarmId == nil or tc == nil or tc.Jobs == nil then
+        return nil
+    end
+    local uniqueId = bale:getUniqueId()
+    local farmId = bale:getOwnerFarmId()
+    if uniqueId == nil or farmId == nil then
+        return nil
+    end
+    -- Laid out owned by the job's farm (TCFieldPreparation).
+    for _, job in ipairs(tc.Jobs:getAllJobs(farmId)) do
+        if isActiveJob(job) and job:needsPlayerDelivery() and table.hasElement(job.spawnedBaleIds or {}, uniqueId) then
+            return job
+        end
+    end
+    return nil
+end
+
+-- The bale BaleUnloadTrigger:update takes from this frame, or nil: the
+-- first in the trigger it can sell. Vanilla's own checks, in its order: it
+-- stops at a deleted bale, and only ever takes from one bale a frame.
+function TCHaulage.getBaleBeingSold(trigger)
+    for _, bale in ipairs(trigger.balesInTrigger or {}) do
+        if bale.nodeId == 0 then
+            return nil
+        end
+        if bale:getCanBeSold() and (MountableObject == nil or
+                bale.dynamicMountType == MountableObject.MOUNT_TYPE_NONE) and
+            (trigger.deleteLitersPerMS ~= nil or bale:getFillLevel() > 0) then
+            return bale
+        end
+    end
+    return nil
+end
+
+-- The job whose bale this is, if the job's straw goes to another station
+-- than the trigger's: nil if the trigger may take it.
+function TCHaulage.getWrongStationJob(trigger, bale)
+    local job = TCHaulage.getBaleJob(bale)
+    local tracker = job ~= nil and trackersByJobId[job.id] or nil
+    if tracker == nil or trigger.target == nil or trigger.target == tracker.station then
+        return nil
+    end
+    return job
+end
+
+local function warnWrongStation(job)
+    local now = g_time or 0
+    local warnedAt = wrongStationWarnedAt[job.id]
+    if warnedAt ~= nil and now - warnedAt < TCHaulage.WRONG_STATION_WARNING_MS then
+        return
+    end
+    wrongStationWarnedAt[job.id] = now
+    TCLog.info("TheContractor: farm %d job %d: a bale of its was refused away from '%s'", job.farmId, job.id,
+        tostring(job.deliveryStationName))
+    TCBaleWrongStationEvent.showNotification(job.farmId, job.id)
+    if g_server ~= nil then
+        g_server:broadcastEvent(TCBaleWrongStationEvent.new(job.farmId, job.id))
+    end
+end
+
+function TCHaulage.getIsBaleSupportedByUnloadTrigger(trigger, superFunc, bale)
+    if not superFunc(trigger, bale) then
+        return false
+    end
+    if not g_currentMission:getIsServer() then
+        return true
+    end
+    local job = TCHaulage.getWrongStationJob(trigger, bale)
+    if job == nil then
+        return true
+    end
+    warnWrongStation(job)
+    return false
+end
+
+function TCHaulage.baleTriggerUpdate(trigger, superFunc, dt)
+    if not trigger.isServer then
+        return superFunc(trigger, dt)
+    end
+    local bale = TCHaulage.getBaleBeingSold(trigger)
+    local job = bale ~= nil and TCHaulage.getBaleJob(bale) or nil
+    routedJobId = job ~= nil and job.id or nil
+    superFunc(trigger, dt)
+    routedJobId = nil
+end
+
+if BaleUnloadTrigger ~= nil and BaleUnloadTrigger.update ~= nil and not BaleUnloadTrigger.tcBaleJobInstalled then
+    BaleUnloadTrigger.update = Utils.overwrittenFunction(BaleUnloadTrigger.update, TCHaulage.baleTriggerUpdate)
+    BaleUnloadTrigger.getIsBaleSupportedByUnloadTrigger = Utils.overwrittenFunction(
+        BaleUnloadTrigger.getIsBaleSupportedByUnloadTrigger, TCHaulage.getIsBaleSupportedByUnloadTrigger)
+    BaleUnloadTrigger.tcBaleJobInstalled = true
 end
 
 -- Harvested litres ------------------------------------------------------------
@@ -904,6 +1196,9 @@ function TCHaulage.update(dt)
     if not g_currentMission:getIsServer() then
         return
     end
+    -- Only ever set inside a bale trigger's update: one that broke off
+    -- part-way mustn't leave it steering every other load.
+    routedJobId = nil
 
     if not hasResumedAfterLoad then
         hasResumedAfterLoad = true

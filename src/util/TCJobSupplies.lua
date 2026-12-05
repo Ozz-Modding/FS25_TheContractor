@@ -10,7 +10,9 @@
 --   tanks     the fill units on the job's equipment that the work draws
 --             from: a seeder's seed hopper, or the separate seed tank
 --             (front hopper) feeding a seeder that has none of its own
---             (TCEquipmentClass.isSeedTank), a sprayer's tank (taking one of
+--             (TCEquipmentClass.isSeedTank), either taking seed or the
+--             job's crop's own (202, FS25_RealisticSeeder's - see
+--             TCRealisticSeeder), a sprayer's tank (taking one of
 --             the job's products - getProductFillTypes), and any
 --             consumable holder (Consumable spec - a baler's net/twine, a
 --             wrapper's film) on the job's implement. A hired worker's job
@@ -83,6 +85,9 @@ TCJobSupplies.STATUS = {
     NEEDS_REPAIR = "needsRepair",
     -- autoRefill off: a tank's empty and waits for the player to fill it.
     NEEDS_FILL = "needsFill",
+    -- 203: a harvest on the farm's own field with nowhere left to put the
+    -- crop (TCHaulage.getOwnCropHold); the product is the crop.
+    NO_STORAGE = "noStorage",
 }
 
 -- The autoRefill setting (on without Settings, as before it existed).
@@ -153,12 +158,16 @@ function TCJobSupplies.getProductFillTypes(jobDef)
 end
 
 -- Whether a fill type is only some job type's product from another mod
--- (modSupplyFillTypeNames), never one of a job type's own: those are only
--- named to the player when the farm has some.
+-- (modSupplyFillTypeNames), never one of a job type's own, or a crop's
+-- own seed (202, TCRealisticSeeder): those are only named to the player
+-- when the farm has some.
 function TCJobSupplies.isModProduct(fillTypeIndex)
     local name = g_fillTypeManager:getFillTypeNameByIndex(fillTypeIndex)
     if name == nil then
         return false
+    end
+    if TCRealisticSeeder.isCropSeed(fillTypeIndex) then
+        return true
     end
     local isMod = false
     for _, jobDef in pairs(TheContractorJobGeneration.JOB_TYPES) do
@@ -249,13 +258,22 @@ local function addFuelTank(tanks, vehicle)
 end
 
 -- The tanks (see file header) on `vehicles` for a job of this type.
-function TCJobSupplies.getTanks(jobDef, vehicles)
+-- fruitTypeIndex: a sow job's crop, whose own seed (202) its seed tanks
+-- take too; nil, only seed.
+function TCJobSupplies.getTanks(jobDef, vehicles, fruitTypeIndex)
     local tanks = {}
     if jobDef == nil or jobDef.cropDependent then
         return tanks
     end
 
     local productFillTypes = TCJobSupplies.getProductFillTypes(jobDef)
+    local cropSeed = TCRealisticSeeder.getCropSeedFillType(fruitTypeIndex)
+    local function getSeedFillTypes(seedFillType)
+        if cropSeed == nil or cropSeed == seedFillType then
+            return { seedFillType }
+        end
+        return { seedFillType, cropSeed }
+    end
 
     for _, vehicle in ipairs(vehicles) do
         -- A separate seed tank (front hopper) feeding a seeder with no
@@ -263,7 +281,7 @@ function TCJobSupplies.getTanks(jobDef, vehicles)
         if jobDef.implementSpec == "spec_sowingMachine" and TCEquipmentClass.isSeedTank(vehicle) then
             for fillUnitIndex in pairs(vehicle.spec_fillUnit.fillUnits) do
                 addTank(tanks, vehicle, fillUnitIndex,
-                    getSupportedOf(vehicle, fillUnitIndex, { TCEquipmentClass.SEED_TANK_FILL_TYPE }))
+                    getSupportedOf(vehicle, fillUnitIndex, getSeedFillTypes(TCEquipmentClass.SEED_TANK_FILL_TYPE)))
             end
         end
 
@@ -271,7 +289,7 @@ function TCJobSupplies.getTanks(jobDef, vehicles)
             local sowingSpec = vehicle.spec_sowingMachine
             if jobDef.implementSpec == "spec_sowingMachine" and sowingSpec ~= nil then
                 addTank(tanks, vehicle, sowingSpec.fillUnitIndex,
-                    getSupportedOf(vehicle, sowingSpec.fillUnitIndex, { sowingSpec.seedFillType }))
+                    getSupportedOf(vehicle, sowingSpec.fillUnitIndex, getSeedFillTypes(sowingSpec.seedFillType)))
             end
 
             if productFillTypes ~= nil and vehicle.spec_sprayer ~= nil then
@@ -309,11 +327,20 @@ local function resolveVehicles(ids)
     return vehicles
 end
 
+-- A sow job's crop (202's own seed), or nil.
+local function getSeedCrop(jobDef, job)
+    if jobDef == nil or jobDef.implementSpec ~= "spec_sowingMachine" then
+        return nil
+    end
+    return job:getFruitTypeIndex()
+end
+
 -- The job's tanks, plus its machines' diesel tanks if a hired worker is
 -- driving them (063) - the haulage rig's (035) included, though it never
 -- leaves the yard.
 function TCJobSupplies.getJobTanks(job)
-    local tanks = TCJobSupplies.getTanks(getJobDef(job), resolveVehicles(job.assignedEquipmentIds))
+    local jobDef = getJobDef(job)
+    local tanks = TCJobSupplies.getTanks(jobDef, resolveVehicles(job.assignedEquipmentIds), getSeedCrop(jobDef, job))
     if job.assignedWorkerId ~= nil then
         for _, vehicle in ipairs(resolveVehicles(job:getAllEquipmentIds())) do
             addFuelTank(tanks, vehicle)
@@ -324,10 +351,12 @@ end
 
 -- Whether the job needs supplies at all, going by what the farm owns that
 -- could do it - drives the Inbox's supplies line. Returns the fill types
--- the farm's eligible equipment would draw on (empty if none).
-function TCJobSupplies.getRequiredFillTypes(jobDef, vehicles)
+-- the farm's eligible equipment would draw on (empty if none). job: for a
+-- sow job's crop (getTanks), optional.
+function TCJobSupplies.getRequiredFillTypes(jobDef, vehicles, job)
     local seen, result = {}, {}
-    for _, tank in ipairs(TCJobSupplies.getTanks(jobDef, vehicles)) do
+    local fruitTypeIndex = job ~= nil and getSeedCrop(jobDef, job) or nil
+    for _, tank in ipairs(TCJobSupplies.getTanks(jobDef, vehicles, fruitTypeIndex)) do
         for _, fillTypeIndex in ipairs(tank.fillTypes) do
             if not seen[fillTypeIndex] then
                 seen[fillTypeIndex] = true
@@ -861,6 +890,18 @@ local function checkWorkerJob(job, jobs, dispatch)
             dispatch:startJobForWorker(job, job.state == TheContractorJob.STATE.IN_PROGRESS)
         end
         return
+    end
+
+    -- 203: an own-field harvest whose combine's filling with nowhere to cart
+    -- the crop to stops before it's full (the AI would only sit waiting for
+    -- a trailer), until there's room (startJobForWorker checks again).
+    if job.ownField and dispatch:isJobWorking(job) then
+        local status, fillTypeName = TCHaulage.getOwnCropHold(job)
+        if status ~= nil then
+            jobs:setJobSupplyStatus(job, status, fillTypeName)
+            dispatch:pauseForSupplies(job)
+            return
+        end
     end
 
     if dispatch:takeRanOutOfFill(job.id) then

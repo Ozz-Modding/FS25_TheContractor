@@ -2,7 +2,9 @@
 -- job's field, ready for 020's AI dispatch: workers don't drive to the
 -- field, the equipment is taken out of the yard (hidden - see
 -- TheContractorDispatch:startJobForWorker), hitched together, and
--- teleported to the field's center.
+-- teleported to the field's center. A job carrying on where it was (after
+-- a load, or a supplies restart) stays where it stands instead, if its rig
+-- is whole and on the field, so its AI picks up where it left off.
 --
 --   operating vehicle  the self-propelled piece the AI Helper drives - the
 --                      tractor, or a combine for harvest (pickOperatingVehicle)
@@ -479,26 +481,69 @@ end
 -- Server-only. Connects the PTO, hoses (and with Attach Implements
 -- Manually, top link and brakes) of everything hitched to `vehicle`, all
 -- the way down the chain, as a player would by hand. Returns how many
--- implements it went through.
+-- implements it went through, and how many connections it made.
 function TCJobSiteSetup.connectRig(vehicle)
-    local count = 0
+    local count, connections = 0, 0
     if vehicle == nil or vehicle.getAttachedImplements == nil then
-        return count
+        return count, connections
     end
     for _, attached in ipairs(vehicle:getAttachedImplements()) do
         local implement = attached.object
         if implement ~= nil then
-            TCManualAttach.connectAll(vehicle, implement)
-            TCAttachImplementsManually.connectAll(vehicle, implement)
-            count = count + 1 + TCJobSiteSetup.connectRig(implement)
+            connections = connections + TCManualAttach.connectAll(vehicle, implement) +
+                TCAttachImplementsManually.connectAll(vehicle, implement)
+            local subCount, subConnections = TCJobSiteSetup.connectRig(implement)
+            count = count + 1 + subCount
+            connections = connections + subConnections
         end
     end
-    return count
+    return count, connections
+end
+
+-- Server-only, for the log: each implement on `vehicle`'s rig, down the
+-- chain, as "'name' PTO on, hoses 2/3", joined by "; ". Empty without
+-- Manual Attach.
+function TCJobSiteSetup.describeRig(vehicle)
+    local parts = {}
+    local function visit(attacher)
+        if attacher == nil or attacher.getAttachedImplements == nil then
+            return
+        end
+        for _, attached in ipairs(attacher:getAttachedImplements()) do
+            local implement = attached.object
+            if implement ~= nil then
+                local state = TCManualAttach.getState(attacher, implement)
+                if state ~= nil then
+                    table.insert(parts, string.format("'%s' PTO %s, hoses %d/%d", implement:getName(),
+                        state.pto or "-", state.hosesConnected, state.hosesTotal))
+                end
+                visit(implement)
+            end
+        end
+    end
+    visit(vehicle)
+    return table.concat(parts, "; ")
+end
+
+-- Whether a rig can start again where it stands (Dispatch's CARRY_ON): it
+-- needs nothing hitched, and its operating vehicle is on the job's field.
+function TCJobSiteSetup.canStayInPlace(field, operatingVehicle, plans)
+    if #plans > 0 or operatingVehicle.rootNode == nil then
+        return false
+    end
+    local boundary = TCJoyriderRuts.getFieldBoundary(field)
+    if #boundary < 3 then
+        return false
+    end
+    local x, _, z = getWorldTranslation(operatingVehicle.rootNode)
+    return TCJoyriderRuts.isPointInside(x, z, boundary)
 end
 
 -- Server-only. Returns the operating vehicle on success, or nil plus the
 -- reason's l10n key and its args (TCDispatchFailedEvent.REASON_KEYS).
-function TCJobSiteSetup.rigAndPlace(job)
+-- inPlace: a job carrying on (Dispatch's RESTART.CARRY_ON) stays where it
+-- stands if it can (canStayInPlace), rather than going to the centre.
+function TCJobSiteSetup.rigAndPlace(job, inPlace)
     local field = g_fieldManager:getFieldById(job.fieldId)
     if field == nil then
         return nil, "tc_dispatch_noVehicleReady", {}
@@ -544,9 +589,13 @@ function TCJobSiteSetup.rigAndPlace(job)
         end
     end
 
-    local centerX, centerZ = field:getCenterOfFieldWorldPosition()
-    local dirX, _, dirZ = localDirectionToWorld(operatingVehicle.rootNode, 0, 0, 1)
-    g_currentMission:teleportVehicle(operatingVehicle, centerX, centerZ, MathUtil.getYRotationFromDirection(dirX, dirZ))
+    local stays = inPlace == true and TCJobSiteSetup.canStayInPlace(field, operatingVehicle, plans)
+    if not stays then
+        local centerX, centerZ = field:getCenterOfFieldWorldPosition()
+        local dirX, _, dirZ = localDirectionToWorld(operatingVehicle.rootNode, 0, 0, 1)
+        g_currentMission:teleportVehicle(operatingVehicle, centerX, centerZ,
+            MathUtil.getYRotationFromDirection(dirX, dirZ))
+    end
 
     for _, plan in ipairs(plans) do
         hitch(plan, plan.implement)
@@ -558,8 +607,8 @@ function TCJobSiteSetup.rigAndPlace(job)
     -- missing, so the fresh hitches above are left as they are.
     TCJobSiteSetup.connectRig(operatingVehicle)
 
-    TCLog.info("TheContractor: job %d equipment rigged (%d hitched) and placed on field %d", job.id, #plans,
-        job.fieldId)
+    TCLog.info("TheContractor: job %d equipment rigged (%d hitched) and %s on field %d", job.id, #plans,
+        stays and "left where it stood" or "placed in the middle", job.fieldId)
     return operatingVehicle
 end
 

@@ -27,7 +27,8 @@
 
 TCCalendarChange = {}
 
-TCCalendarChange.SUBSYSTEMS = { "Jobs", "Inbox", "Finances", "RandomEvents", "RepairContracts", "PublicEvents" }
+TCCalendarChange.SUBSYSTEMS = { "Jobs", "Inbox", "Finances", "RandomEvents", "RepairContracts", "PublicEvents",
+    "Agency" }
 
 TCCalendarChange.FIELDS = { "day", "periodIndex", "dayInPeriod", "daysPerPeriod", "plannedDaysPerPeriod" }
 
