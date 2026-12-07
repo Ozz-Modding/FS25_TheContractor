@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
 <modDesc descVersion="116">
     <author>Ozz</author>
-    <version>0.0.0.8</version>
+    <version>0.0.0.9</version>
     <iconFilename>icon_TheContractor.dds</iconFilename>
     <title>
         <en>The Contractor</en>
@@ -86,6 +86,7 @@ Credits:
         <storeItem xmlFilename="xml/parkingSlot.xml" />
         <storeItem xmlFilename="xml/parkingSlotMedium.xml" />
         <storeItem xmlFilename="xml/parkingSlotLarge.xml" />
+        <storeItem xmlFilename="xml/parkingSlotVehicleXL.xml" />
         <storeItem xmlFilename="xml/parkingSlotImplement.xml" />
         <storeItem xmlFilename="xml/parkingSlotImplementMedium.xml" />
         <storeItem xmlFilename="xml/parkingSlotImplementLarge.xml" />

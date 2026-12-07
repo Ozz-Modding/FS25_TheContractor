@@ -1310,6 +1310,7 @@
 		<text name="tc_parkingSlot_name" text="Vehicle Parking Slot"/>
 		<text name="tc_parkingSlotMedium_name" text="Vehicle Parking Slot (Medium)"/>
 		<text name="tc_parkingSlotLarge_name" text="Vehicle Parking Slot (Large)"/>
+		<text name="tc_parkingSlotVehicleXL_name" text="Vehicle Parking Slot (XL)"/>
 		<text name="tc_parkingSlotImplement_name" text="Implement Parking Slot"/>
 		<text name="tc_parkingSlotImplementMedium_name" text="Implement Parking Slot (Medium)"/>
 		<text name="tc_parkingSlotImplementLarge_name" text="Implement Parking Slot (Large)"/>
