@@ -113,7 +113,7 @@ local function setup()
     g_currentMission.missionInfo.growthMode = 1
 
     -- What vanilla's rules say (isFieldEligible's), by job type.
-    world.eligible = { cultivate = true, plow = false, harvest = true }
+    world.eligible = { cultivate = true, plow = false, harvest = true, mow = false }
     local byDef = {}
     for jobType, jobDef in pairs(TheContractorJobGeneration.JOB_TYPES) do
         byDef[jobDef] = jobType
@@ -255,7 +255,7 @@ test("a job the field can take now, due from today up to the last doable day", f
     local options = TCOwnFieldJobs.getOptions(1, world.fields[1])
     local cultivate = findOption(options, "cultivate")
     assertTrue(cultivate ~= nil, "cultivate offered")
-    assertEquals(findOption(options, "plow"), nil, "not what vanilla's rules turn down")
+    assertEquals(findOption(options, "mow"), nil, "not what vanilla's rules turn down")
     assertEquals(cultivate.days.readyDay, nil, "ready now")
     assertEquals(cultivate.days.firstDay, TODAY)
     assertEquals(cultivate.days.lastDay, TODAY + 20, "two months on at most")
@@ -304,6 +304,89 @@ test("a harvest of a crop still growing is ready from its predicted day", functi
     assertEquals(findOption(TCOwnFieldJobs.getOptions(1, world.fields[2]), "harvest"), nil, "no prediction, no job")
 end)
 
+-- Plough, cultivate, fertilise and lime whenever the work would do something.
+local SPRAY_MAX, LIME_MAX = 2, 3
+local function setupFieldLevels(world)
+    FieldGroundType = { STUBBLE_TILLAGE = 2, CULTIVATED = 3, SEEDBED = 4, PLOWED = 5, SOWN = 8, HARVEST_READY = 13 }
+    FieldSprayType = { NONE = 1, FERTILIZER = 2, LIME = 3 }
+    FieldDensityMap = { SPRAY_LEVEL = "SPRAY_LEVEL", LIME_LEVEL = "LIME_LEVEL" }
+    g_currentMission.fieldGroundSystem = {
+        getMaxValue = function(_, map)
+            return map == FieldDensityMap.SPRAY_LEVEL and SPRAY_MAX or LIME_MAX
+        end,
+    }
+    Platform = { gameplay = { useLimeCounter = true } }
+    g_currentMission.missionInfo.limeRequired = true
+    g_fieldManager.limeLevelMaxValue = LIME_MAX
+    for _, crop in ipairs(world.crops) do
+        crop.maxHarvestingGrowthState = 6
+    end
+    -- Field 2's wheat ripe, never fertilised, limed a little, sown ground.
+    local state = world.fields[2].state
+    state.groundType = FieldGroundType.HARVEST_READY
+    state.sprayType = FieldSprayType.NONE
+    state.sprayLevel = 0
+    state.limeLevel = 1
+    return state
+end
+
+test("a ripe crop can be ploughed or cultivated in; ground already worked can't be again", function()
+    local world = setup()
+    local state = setupFieldLevels(world)
+    local options = TCOwnFieldJobs.getOptions(1, world.fields[2])
+    assertTrue(findOption(options, "plow") ~= nil, "plough a ripe crop in, which vanilla's rules turn down")
+    assertTrue(findOption(options, "cultivate") ~= nil, "cultivate it in")
+    state.fruitTypeIndex = FruitType.UNKNOWN
+    state.groundType = FieldGroundType.PLOWED
+    options = TCOwnFieldJobs.getOptions(1, world.fields[2])
+    assertEquals(findOption(options, "plow"), nil, "ploughed already")
+    assertTrue(findOption(options, "cultivate") ~= nil, "a ploughed field can be cultivated")
+    state.groundType = FieldGroundType.SEEDBED
+    options = TCOwnFieldJobs.getOptions(1, world.fields[2])
+    assertEquals(findOption(options, "cultivate"), nil, "cultivated already")
+    assertTrue(findOption(options, "plow") ~= nil, "a cultivated field can be ploughed")
+end)
+
+test("fertiliser wherever it would land: below the top level, not on a ripe crop or one fertilised", function()
+    local world = setup()
+    local state = setupFieldLevels(world)
+    assertEquals(findOption(TCOwnFieldJobs.getOptions(1, world.fields[2]), "fertilize"), nil, "ripe")
+    state.growthState = 1
+    assertTrue(findOption(TCOwnFieldJobs.getOptions(1, world.fields[2]), "fertilize") ~= nil, "just sown")
+    state.fruitTypeIndex = FruitType.UNKNOWN
+    state.growthState = 0
+    assertTrue(findOption(TCOwnFieldJobs.getOptions(1, world.fields[2]), "fertilize") ~= nil, "bare")
+    state.sprayType = FieldSprayType.LIME
+    assertTrue(findOption(TCOwnFieldJobs.getOptions(1, world.fields[2]), "fertilize") ~= nil, "limed, not fertilised")
+    state.sprayType = FieldSprayType.FERTILIZER
+    assertEquals(findOption(TCOwnFieldJobs.getOptions(1, world.fields[2]), "fertilize"), nil, "fertilised already")
+    state.sprayType = FieldSprayType.NONE
+    state.sprayLevel = SPRAY_MAX
+    assertEquals(findOption(TCOwnFieldJobs.getOptions(1, world.fields[2]), "fertilize"), nil, "at the top level")
+end)
+
+test("lime wherever it would land before it runs out: bare, just sown or cut, never a growing or ripe crop",
+    function()
+        local world = setup()
+        local state = setupFieldLevels(world)
+        assertEquals(findOption(TCOwnFieldJobs.getOptions(1, world.fields[2]), "lime"), nil, "ripe")
+        state.growthState = 3
+        assertEquals(findOption(TCOwnFieldJobs.getOptions(1, world.fields[2]), "lime"), nil, "growing")
+        state.growthState = 7
+        assertTrue(findOption(TCOwnFieldJobs.getOptions(1, world.fields[2]), "lime") ~= nil,
+            "cut, and not run out yet")
+        state.growthState = 1
+        assertTrue(findOption(TCOwnFieldJobs.getOptions(1, world.fields[2]), "lime") ~= nil, "just sown")
+        state.fruitTypeIndex = FruitType.UNKNOWN
+        state.growthState = 0
+        assertTrue(findOption(TCOwnFieldJobs.getOptions(1, world.fields[2]), "lime") ~= nil, "bare")
+        state.limeLevel = LIME_MAX
+        assertEquals(findOption(TCOwnFieldJobs.getOptions(1, world.fields[2]), "lime"), nil, "fully limed")
+        state.limeLevel = 0
+        g_currentMission.missionInfo.limeRequired = false
+        assertEquals(findOption(TCOwnFieldJobs.getOptions(1, world.fields[2]), "lime"), nil, "lime's off on the save")
+    end)
+
 -- Making and cancelling ---------------------------------------------------------------
 
 test("made already accepted, for nobody, at no price, with its crop and deadline", function()
@@ -323,7 +406,7 @@ test("the server turns down a field not the farm's, a job it can't take, or a de
     setup()
     local _, problem = TCOwnFieldJobs.create(1, 3, "cultivate", nil, TODAY + 2)
     assertEquals(problem, "tc_ownJob_problemNotOwned")
-    _, problem = TCOwnFieldJobs.create(1, 1, "plow", nil, TODAY + 2)
+    _, problem = TCOwnFieldJobs.create(1, 1, "mow", nil, TODAY + 2)
     assertEquals(problem, "tc_ownJob_problemNotNow")
     _, problem = TCOwnFieldJobs.create(1, 1, "baleWrap", nil, TODAY + 2)
     assertEquals(problem, "tc_ownJob_problemNotNow")
@@ -436,6 +519,29 @@ test("an own-field spreading job is done once its crew's driven the field", func
     assertEquals(TheContractorJobs.getDoneThreshold(job, false), TheContractorJobs.COMPLETION_THRESHOLD_PERCENTAGE)
     job.ownField = false
     assertEquals(TheContractorJobs.getDoneThreshold(job, true), TheContractorJobs.FINISHED_COURSE_THRESHOLD_PERCENTAGE)
+end)
+
+test("with MoistureSystem, a tedder job on a player farm's field is done once its crew's driven it", function()
+    setup()
+    MissionManager = {}
+    dofile("src/util/TCFieldAccess.lua")
+    dofile("src/util/TCMoistureSystem.lua")
+    local env = {}
+    TheContractorDrivers = { getModEnv = function(name) return name == "FS25_MoistureSystem" and env or nil end }
+    local field = TheContractorJobs.FINISHED_COURSE_FIELD_THRESHOLD_PERCENTAGE
+
+    local job = makeJob({ jobType = "tedder" })
+    assertEquals(TheContractorJobs.getDoneThreshold(job, true), 0, "own field")
+    assertEquals(TheContractorJobs.getDoneThreshold(job, false), TheContractorJobs.COMPLETION_THRESHOLD_PERCENTAGE)
+    job.ownField = false
+    job.customerFarmId = 2
+    assertEquals(TheContractorJobs.getDoneThreshold(job, true), 0, "posted job")
+    job.customerFarmId = nil
+    assertEquals(TheContractorJobs.getDoneThreshold(job, true), field, "a customer's: tedded to hay")
+
+    job.ownField = true
+    env = nil
+    assertEquals(TheContractorJobs.getDoneThreshold(job, true), field, "no MoistureSystem: tedded to hay")
 end)
 
 -- The trip --------------------------------------------------------------------------

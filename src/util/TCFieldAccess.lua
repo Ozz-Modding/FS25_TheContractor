@@ -35,7 +35,11 @@
 -- job counts the fresh windrow left, so it stalled), and its harvests and
 -- mowing get the crop's ideal moisture. Vanilla asks it too, refusing to buy
 -- or sell farmland with a contract running on it, so a customer's farmland
--- can't change hands mid-job either.
+-- can't change hands mid-job either. Not a job on a player farm's field
+-- (203's own field, 204's posted job): the crop there is the player's, so
+-- it's harvested at the moisture it has and tedded grass dries as it would
+-- (a tedder job there is done once an AI helper, a crew's or the player's,
+-- has driven the field, TheContractorJobs.getDoneThreshold).
 
 TCFieldAccess = {}
 
@@ -76,6 +80,12 @@ function TCFieldAccess.getWorkAreaTypeSet(jobType)
     return set
 end
 
+-- A job on a player farm's field: the farm's own (203) or a posted job's
+-- (204), whose crop is that farm's.
+function TCFieldAccess.isOnPlayerField(job)
+    return job.ownField == true or job.customerFarmId ~= nil
+end
+
 function TCFieldAccess.refresh()
     local tc = g_currentMission.TheContractor
     if tc == nil or tc.Jobs == nil then
@@ -90,7 +100,9 @@ function TCFieldAccess.refresh()
                 local field = g_fieldManager:getFieldById(job.fieldId)
                 local farmland = field ~= nil and field:getFarmland() or nil
                 if farmland ~= nil then
-                    farmlandIds[farmland.id] = true
+                    if not TCFieldAccess.isOnPlayerField(job) then
+                        farmlandIds[farmland.id] = true
+                    end
                     result[farm.farmId] = result[farm.farmId] or {}
                     table.insert(result[farm.farmId], {
                         farmlandId = farmland.id,
@@ -139,8 +151,8 @@ function TCFieldAccess.isJobSiteAt(farmId, x, z, workAreaType, customersOnly)
     return false
 end
 
--- Any farm's workable job on this farmland (a Farmland, as vanilla's check
--- takes).
+-- Any farm's workable job on a customer's field on this farmland (a
+-- Farmland, as vanilla's check takes).
 function TCFieldAccess.isJobFarmland(farmland)
     return farmland ~= nil and jobFarmlandIds[farmland.id] == true
 end

@@ -360,3 +360,21 @@ test("a slow payer is likelier to be a bad debt", function()
     assertTrue(not world:invoice(1, 6).isBadDebt)
     assertTrue(world:invoice(2, 7).isBadDebt)
 end)
+
+test("a paysPromptly job type is due within the month and never late or a bad debt, even from a slow payer", function()
+    local world, tc = setupInvoices()
+    TheContractorJobGeneration.JOB_TYPES.favour = { paysPromptly = true }
+    -- Under both chances, and the longest delay on the ordinary weights.
+    world.roll = 0.999
+    local ordinary = world:invoice(1, 7)
+    world.roll = 0.01
+    local job = world:addOffer(2, 7)
+    job.jobType = "favour"
+    job.paymentAmount = 1000
+    tc.Finances:invoiceJob(job)
+    local invoice = tc.Finances:getInvoice(tc.Finances.nextInvoiceId - 1)
+    assertTrue(not invoice.isLate and not invoice.isBadDebt, "pays on time")
+    assertEquals(invoice.dueDay, invoice.paymentDay)
+    assertEquals(11, invoice.dueDay, "tomorrow, a month being a day here")
+    assertTrue(ordinary.dueDay > invoice.dueDay, "the ordinary weights wait longer")
+end)

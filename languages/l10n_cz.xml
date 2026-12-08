@@ -1677,6 +1677,7 @@
 		<text name="tc_disposalSkip_function" text="Kam se dává odpad po odklízení a staré díly vyjmuté ze stroje s pokročilým systémem poškození. Pokud do něj vložíte každý kus nebo ho hned vedle něj, bude odvezen. Za každý kus ze zakázky a za každý starý díl se platí malý poplatek za skládku." />
 		<text name="tc_logoSign_name" text="Firemní cedule" />
 		<text name="tc_logoSign_function" text="Samostatně stojící cedule s logem vaší společnosti nebo v režimu jednoho hráče s vlastním návrhem. Vložte svůj čtvercový soubor logo.dds do složky modSettings/FS25_TheContractor a návrhy jako čtvercové obrázky .dds do složky se cedulemi (viz soubor README). Znovu načtěte uložený soubor a vyberte nové návrhy." />
+		<text name="tc_logoSignLarge_name" text="Velká firemní cedule" />
 		<text name="tc_wallSign1m_name" text="Firemní nástěnná cedule (1 m)" />
 		<text name="tc_wallSign3m_name" text="Firemní nástěnná cedule (3 m)" />
 		<text name="tc_wallSign6m_name" text="Firemní nástěnná cedule (6 m)" />
@@ -2517,7 +2518,7 @@
 		<text name="tc_help_planning_5_title" text="Termíny" />
 		<text name="tc_help_planning_5" text="Úkol, který není dokončen do konce data splatnosti, selže. Viz Kvalita, plat a neúspěšné zakázky. Změna dnů v měsíci zachovává datum každé zakázky: zakázka s termínem odevzdání v říjnu má stále termín odevzdání v říjnu." />
 		<text name="tc_help_planning_6_title" text="Vaše vlastní pole" />
-		<text name="tc_help_planning_6" text="Nová zakázka nasadí vaše vlastní zaměstnance a stroje na jedno z vašich polí. Vyberte pole, práci, kterou teď potřebuje (nebo sklizeň plodiny, která ještě roste, od doby, kdy by měla dozrát), plodinu k setí a termín. Přiděluje se jako každá jiná zakázka, ale nikdo neplatí a nikdo není zklamán: žádná reputace, žádný zákazník ani hodnocení kvality a nic se neztratí, když se nestihne. Posádka je tam a zpět rychleji a pracovníci se z ní i tak učí. Najatá posádka odveze sklizeň do vašich sil a zastaví se, když jsou plná. Na poli se předem nic nedělá: obraceč nebo lis potřebuje, aby tam už ležel řádek. Zrušit zakázku odstraní zakázku, která ještě není přidělena (Spravovat zakázku, pokud by šla i nabídnout)." />
+		<text name="tc_help_planning_6" text="Nová zakázka nasadí vaše vlastní zaměstnance a stroje na jedno z vašich polí. Vyberte pole, práci, kterou teď potřebuje (nebo sklizeň plodiny, která ještě roste, od doby, kdy by měla dozrát), plodinu k setí a termín. Přiděluje se jako každá jiná zakázka, ale nikdo neplatí a nikdo není zklamán: žádná reputace, žádný zákazník ani hodnocení kvality a nic se neztratí, když se nestihne. Posádka je tam a zpět rychleji a pracovníci se z ní i tak učí. Najatá posádka odveze sklizeň do vašich sil a zastaví se, když jsou plná. Na poli se předem nic nedělá: obraceč nebo lis potřebuje, aby tam už ležel řádek. Orbu a kultivaci lze provést kdykoli, i do zralé plodiny, a hnojení nebo vápnění, dokud pole není na maximu, ale hnojivo se neuchytí na zralé plodině a vápno na rostoucí ani zralé. Zrušit zakázku odstraní zakázku, která ještě není přidělena (Spravovat zakázku, pokud by šla i nabídnout)." />
 		<text name="tc_help_planning_7_title" text="Nabízení práce ostatním společnostem" />
 		<text name="tc_help_planning_7" text="V multiplayeru můžete zakázku na vlastním poli místo toho nabídnout ostatním společnostem: zvolte to při jejím vytváření, nebo použijte Nabídnout zakázku u zakázky, která není přidělena. Cena se navrhne podle hodnoty práce a můžete chtít méně nebo více po krocích 10 %. Každá další společnost dostane nabídku do Doručené pošty, aby ji přijala nebo odmítla, bez smlouvání, a udělá ji ta, která ji přijme první. Po dokončení vám pošle fakturu a o měsíc později se peníze strhnou z vašeho účtu, bez ohledu na zůstatek. Pokud nestihne termín, nic se nedluží. Pokud ji nikdo nepřevezme (všichni odmítnou, nebo den před termínem, nebo v den, kdy dozraje ještě rostoucí plodina), dostanete zprávu a práce zůstane na vás. Stáhnout nabídku vezme zpět nabídku, kterou nikdo nepřijal. Převzetí nabídnuté zakázky jiné společnosti se platí a přináší reputaci jako každá zakázka, ale pole a úroda patří jim: nic se nepřipravuje ani neuklízí a najatá posádka odveze sklizeň do jejich sil." />
 		<text name="tc_help_allocating_title" text="Přidělení týmu" />
@@ -2560,8 +2561,8 @@
 		<text name="tc_help_supplies_4" text="V pokročilém systému poškození zobrazuje Dodávky také seznam olejů, chladicí kapaliny, maziva a balení dílů a vaše náhradní díly." />
 		<text name="tc_help_supplies_5_title" text="Půda a hnojivo" />
 		<text name="tc_help_supplies_5" text="V aplikaci Půda a hnojivo od Realistic Farming můžete při hnojení používat také hnojiva (UAN, močovinu, dusičnan amonný, kompost a zbytek) a při vápnění tekuté vápno. Jsou uvedeny v Dodávkách, kdykoli je máte skladem. Insekticidy, fungicidy a sádra se nepoužívají: nedělají práci, ke které tyto práce slouží." />
-		<text name="tc_help_supplies_6_title" text="Realistický secí stroj" />
-		<text name="tc_help_supplies_6" text="S Realistickým secím strojem může secí úloha také použít osivo dané modifikace pro vlastní plodinu úlohy, z jejích palet, velkých pytlů, pytlů a sil na osivo. Osivo pro jinou plodinu se nepoužívá: v zásobníku by se zasela tato plodina, takže úloha je pozastavena, dokud se nevyprázdní. Osivo každé plodiny je uvedeno v zásobách, kdykoli máte nějaké na skladě." />
+		<text name="tc_help_supplies_6_title" text="Realistic Seeder a Real Seeders" />
+		<text name="tc_help_supplies_6" text="S modifikací Realistic Seeder nebo Real Seeders může secí úloha také použít osivo dané modifikace pro vlastní plodinu úlohy, z jejích palet, velkých pytlů, pytlů a sil na osivo. Osivo pro jinou plodinu se nepoužívá: v zásobníku by se zasela tato plodina, takže úloha je pozastavena, dokud se nevyprázdní. Osivo každé plodiny je uvedeno v zásobách, kdykoli máte nějaké na skladě." />
 		<text name="tc_help_logbook_title" text="Kniha jízd" />
 		<text name="tc_help_logbook_1" text="Kniha jízd uchovává záznamy o podniku. V sekci Úkoly jsou uvedeny všechny dokončené a neúspěšné úkoly; v sekci Vozidla jsou uvedeny všechny stroje a jejich fungování." />
 		<text name="tc_help_logbook_2_title" text="Kniha jízd" />
@@ -2696,7 +2697,7 @@
 		<text name="tc_help_spots_4_title" text="Farmářské dvory" />
 		<text name="tc_help_spots_4" text="Umístěno na farmářský dvůr, který nevlastní žádný hráč (pouze hostitel nebo administrátor), místo nebo sedadlo je určeno pro farmáře z daného dvora." />
 		<text name="tc_help_signs_title" text="Cedule a vaše logo" />
-		<text name="tc_help_signs_1" text="Předveďte svou firmu volně stojící firemní cedulí nebo firemní nástěnnou cedulí (1,5 m nebo 3 m čtvereční, ve výšce 1, 3 nebo 6 m) z karty Dodavatel v nabídce stavby." />
+		<text name="tc_help_signs_1" text="Předveďte svou firmu volně stojící firemní cedulí (1,8 m nebo 3,6 m čtvereční) nebo firemní nástěnnou cedulí (1,5 m nebo 3 m čtvereční, ve výšce 1, 3 nebo 6 m) z karty Dodavatel v nabídce stavby." />
 		<text name="tc_help_signs_2_title" text="Vaše logo" />
 		<text name="tc_help_signs_2" text="Uložte čtvercový soubor logo.dds (nebo logo.png) do složek Dokumenty, Moje hry, FarmingSimulator2025, Nastavení modu, FS25_TheContractor. Zobrazí se v Přehledu a na vašich cedulích. Soubor README tam vysvětluje velikosti a formáty a jak dát každé uložené složce vlastní logo." />
 		<text name="tc_help_signs_3_title" text="Vaše vlastní návrhy" />
@@ -2816,7 +2817,7 @@
 		<text name="tc_help_breakdowns_2_title" text="Rozdělení polí" />
 		<text name="tc_help_breakdowns_2" text="Jděte ven a prohlédněte si to, pak si z doručené pošty vyžádejte cenovou nabídku jako na opravu v zóně. Některé závady vyžadují pouze bednu s nářadím; jiné potřebují mobilní dílnu. I bez sady to můžete udělat, ale najata mobilní dílna tuto část provede za jejich cenu." />
 		<text name="tc_help_breakdowns_3_title" text="Laskavosti" />
-		<text name="tc_help_breakdowns_3" text="Farmář vás může požádat o montáž nového dílu, například baterie nebo vzduchového filtru, do jednoho z jeho strojů. Neexistuje žádná cena, kterou byste museli domluvit: vezměte si díl ze zásob nebo si ho kupte, namontujte ho ručně před koncem dne a oni vám vrátí jeho katalogovou cenu. Dělá se to pro dobrou vůli." />
+		<text name="tc_help_breakdowns_3" text="Farmář vás může požádat o montáž nového dílu, například baterie nebo vzduchového filtru, do jednoho z jeho strojů. Neexistuje žádná cena, kterou byste museli domluvit: vezměte si díl ze zásob nebo si ho kupte, namontujte ho ručně před koncem dne a oni vám vrátí jeho katalogovou cenu, a to do měsíce a nikdy pozdě. Dělá se to pro dobrou vůli." />
 		<text name="tc_help_lotInspections_title" text="Prohlídky aukčních položek" />
 		<text name="tc_help_lotInspections_1" text="V den aukce vás farmář, který má zájem o položku, může požádat, abyste si ji prohlédli, než podá dražbu." />
 		<text name="tc_help_lotInspections_2_title" text="Jak to udělat" />

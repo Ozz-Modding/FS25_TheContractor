@@ -27,7 +27,11 @@
 -- allocated: allocation waits for the job's ready day (132), and a crop
 -- frozen before then would never ripen. Only jobs with ground work
 -- (JOB_TYPES' workAreaTypes): a yard job, a breakdown or a spill has no
--- field work to protect.
+-- field work to protect. Not a job on a player farm's field (203's own
+-- field, 204's posted job): the field and crop are the player's, so it
+-- grows, gets Precision Farming's tramlines and takes the combine's rain
+-- penalty as it would without the job (a sow job there counts its crop at
+-- any growth state, TCJobProgress).
 --
 -- Server only: growth, sowing and threshing all run there, and
 -- wasUnallocated isn't streamed. The map isn't saved (vanilla puts its own
@@ -77,7 +81,7 @@ function TCJobFieldMask.getLiveFieldIds()
     for _, farm in ipairs(g_farmManager:getFarms()) do
         for _, job in ipairs(tc.Jobs:getAllJobs(farm.farmId)) do
             if job.fieldId ~= nil and job.fieldId ~= 0 and TCJobFieldMask.hasGroundWork(job) and
-                    TCJobFieldMask.isLive(job) then
+                    not TCFieldAccess.isOnPlayerField(job) and TCJobFieldMask.isLive(job) then
                 fieldIds[job.fieldId] = true
             end
         end

@@ -23,6 +23,11 @@ TCMoistureSystem.CACHE_MS = 1000
 local cachedIds = nil
 local cachedAt = nil
 
+-- Whether FS25_MoistureSystem is loaded.
+function TCMoistureSystem.isInstalled()
+    return TheContractorDrivers.getModEnv(TCMoistureSystem.MOD_NAME) ~= nil
+end
+
 -- MoistureSystem's bale rotting class, or nil without the mod.
 function TCMoistureSystem.getBaleRottingClass()
     local env = TheContractorDrivers.getModEnv(TCMoistureSystem.MOD_NAME)

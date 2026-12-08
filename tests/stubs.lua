@@ -555,9 +555,9 @@ function stubs.install()
     -- (g_currentMission.EconomyScale unset) its factor is 1.
     world:load("src/util/TCEconomyScale.lua")
 
-    -- 202: FS25_RealisticSeeder's crop seeds, read by TCJobSupplies and
-    -- TCSupplyStock. Finds none unless a test adds SEED_<crop> fill types
-    -- and a g_fruitTypeManager.
+    -- 202: FS25_RealisticSeeder's and FS25_realSeeders' crop seeds, read by
+    -- TCJobSupplies and TCSupplyStock. Finds none unless a test adds
+    -- SEED_<crop> or <crop>_SEEDS fill types and a g_fruitTypeManager.
     world:load("src/util/TCRealisticSeeder.lua")
 
     -- Every src/ file logs through it. On, so world.logs gets the info lines.

@@ -596,6 +596,7 @@ end
 function TheContractorDispatch:onAIJobStopped(aiJob, aiMessage)
     local ourJobId = self.ourJobIdByAIJob[aiJob]
     if ourJobId == nil then
+        self:onPlayerAIStopped(aiJob, aiMessage)
         return
     end
 
@@ -659,6 +660,31 @@ function TheContractorDispatch:onAIJobStopped(aiJob, aiMessage)
             end
         end
     end
+end
+
+-- Server: an AI helper the player started themselves has stopped. One that
+-- drove its whole course on the field of one of its farm's player-driven
+-- jobs has done that job's field as a hired crew's would, so the job's
+-- judged by the same bar (Jobs.getDoneThreshold): on a player farm's field
+-- with FS25_MoistureSystem, a tedder job's fresh windrow never goes, and
+-- this is the only way it ends.
+function TheContractorDispatch:onPlayerAIStopped(aiJob, aiMessage)
+    if not g_currentMission:getIsServer() or not TheContractorDispatch.isCourseFinished(aiMessage) then
+        return
+    end
+    local vehicle = TCAINotifications.getVehicle(aiJob)
+    if vehicle == nil or vehicle.rootNode == nil or vehicle.getOwnerFarmId == nil then
+        return
+    end
+    local x, _, z = getWorldTranslation(vehicle.rootNode)
+    local jobs = g_currentMission.TheContractor.Jobs
+    local job = jobs:getPlayerDrivenJobAt(vehicle:getOwnerFarmId(), x, z)
+    if job == nil then
+        return
+    end
+    TCLog.info("TheContractor: job %d's field driven by the player's AI helper (%d%% done)", job.id,
+        job.completionPercentage)
+    jobs:completeJob(job, false, true)
 end
 
 -- 184: vanilla's stop for an AI that has driven its whole course

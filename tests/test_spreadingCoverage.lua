@@ -151,6 +151,76 @@ test("another job type's course finished well short is left to the stuck watchdo
     assertEquals(#world.courseShort, 0)
 end)
 
+-- A helper the player started on their own job -------------------------------
+
+-- A vanilla AI job the player started, its vehicle the farm's, stopped at
+-- (x, z). Field 27 is a 100 x 100 m square.
+local function stopPlayerAI(world, dispatch, x, z, aiMessage, farmId)
+    local vehicle = { rootNode = { x, z } }
+    function vehicle:getOwnerFarmId() return farmId or 1 end
+    getWorldTranslation = function(node) return node[1], 0, node[2] end
+    TCAINotifications.getVehicle = function() return vehicle end
+    dispatch:onAIJobStopped({}, aiMessage)
+end
+
+local function setupPlayerAI()
+    local world, dispatch = setupDispatch()
+    world:load("src/util/TCJoyriderRuts.lua")
+    local field = { nodes = { { 0, 0 }, { 100, 0 }, { 100, 100 }, { 0, 100 } } }
+    function field:getPolygonPoints() return self.nodes end
+    g_fieldManager = { getFieldById = function(_, fieldId) return fieldId == 27 and field or nil end }
+    local jobs = TheContractorJobs.new()
+    jobs.completeJob = g_currentMission.TheContractor.Jobs.completeJob
+    g_currentMission.TheContractor.Jobs = jobs
+    return world, dispatch, jobs
+end
+
+local function addPlayerJob(jobs, jobType, percentage)
+    local job = newJob(jobType, percentage)
+    job.assignedWorkerId = nil
+    jobs:registerJob(job, false)
+    return job
+end
+
+test("a helper the player started that drove its whole course on their job's field finishes it", function()
+    local world, dispatch, jobs = setupPlayerAI()
+    local job = addPlayerJob(jobs, "cultivate", TheContractorJobs.FINISHED_COURSE_FIELD_THRESHOLD_PERCENTAGE)
+
+    stopPlayerAI(world, dispatch, 50, 50, message(AIMessageSuccessFinishedJob, AIMessageType.OK))
+
+    assertEquals(world.completed[1].jobId, job.id)
+    assertEquals(world.completed[1].courseFinished, true)
+    assertEquals(job.state, TheContractorJob.STATE.COMPLETED)
+end)
+
+test("a player's helper switched off, off the field, another farm's or on a hired job does nothing", function()
+    local world, dispatch, jobs = setupPlayerAI()
+    local job = addPlayerJob(jobs, "cultivate", 99)
+
+    stopPlayerAI(world, dispatch, 50, 50, message(AIMessageSuccessStoppedByUser, AIMessageType.OK))
+    stopPlayerAI(world, dispatch, 150, 50, message(AIMessageSuccessFinishedJob, AIMessageType.OK))
+    stopPlayerAI(world, dispatch, 50, 50, message(AIMessageSuccessFinishedJob, AIMessageType.OK), 2)
+    job.assignedWorkerId = 3
+    stopPlayerAI(world, dispatch, 50, 50, message(AIMessageSuccessFinishedJob, AIMessageType.OK))
+
+    assertEquals(#world.completed, 0)
+    assertEquals(job.state, TheContractorJob.STATE.IN_PROGRESS)
+end)
+
+test("with MoistureSystem, the player's helper tedding their own field finishes the job", function()
+    local world, dispatch, jobs = setupPlayerAI()
+    MissionManager = {}
+    world:load("src/util/TCFieldAccess.lua")
+    world:load("src/util/TCMoistureSystem.lua")
+    TheContractorDrivers = { getModEnv = function(name) return name == "FS25_MoistureSystem" and {} or nil end }
+    local job = addPlayerJob(jobs, "tedder", 10)
+    job.ownField = true
+
+    stopPlayerAI(world, dispatch, 50, 50, message(AIMessageSuccessFinishedJob, AIMessageType.OK))
+
+    assertEquals(job.state, TheContractorJob.STATE.COMPLETED)
+end)
+
 -- The watchdog: once more round, then held -----------------------------------
 
 local function setupWatchdog()

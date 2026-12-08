@@ -33,6 +33,10 @@
 -- from the player) scales those two chances, so some farmers tend to pay
 -- late. Pursuing an invoice costs the customer's relationship.
 --
+-- A job type flagged paysPromptly (JOB_TYPES; 116's favours) is due some
+-- day within the month (PROMPT_DELAY_WEIGHTS, administrator or not) and
+-- never late or a bad debt, whatever the customer's habit.
+--
 -- With the lateInvoices setting off, invoiceJob pays on the spot (the
 -- pre-049 behaviour) and no invoice is kept. Invoices already issued still
 -- run their course.
@@ -68,6 +72,11 @@ TheContractorFinances.DELAY_WEIGHTS = {
     { periods = 1, weight = 35 },
     { periods = 2, weight = 20 },
     { periods = 3, weight = 10 },
+}
+
+-- A paysPromptly job type's delay: within the month it's done in.
+TheContractorFinances.PROMPT_DELAY_WEIGHTS = {
+    { periods = 0, weight = 1 },
 }
 
 -- Rolled at issue, hidden. A bad debt is never paid; a late payer (only
@@ -272,6 +281,12 @@ local function rollDelayPeriods(weights)
     return weights[#weights].periods
 end
 
+-- Whether a job's type is flagged paysPromptly (JOB_TYPES).
+function TheContractorFinances.paysPromptly(job)
+    local jobDef = TheContractorJobGeneration ~= nil and TheContractorJobGeneration.JOB_TYPES[job.jobType] or nil
+    return jobDef ~= nil and jobDef.paysPromptly == true
+end
+
 -- Called from TheContractorJobs:completeJob with job.paymentAmount set.
 -- Either invoices it (setting job.invoiceDueDay) or, with late/unpaid
 -- invoices switched off, pays it now.
@@ -306,12 +321,16 @@ function TheContractorFinances:invoiceJob(job)
     -- Some day in the month the delay lands in, by the calendar (161: a
     -- planned days-per-month change allowed for). At least a day, so even a
     -- prompt payer pays on a later day tick.
-    local dueFrom = TCCalendar.addMonths(today, rollDelayPeriods(administrator:getDelayWeights(job.farmId)))
+    local paysPromptly = TheContractorFinances.paysPromptly(job)
+    local delayWeights = paysPromptly and TheContractorFinances.PROMPT_DELAY_WEIGHTS or
+        administrator:getDelayWeights(job.farmId)
+    local dueFrom = TCCalendar.addMonths(today, rollDelayPeriods(delayWeights))
     local dueDay = math.max(today + 1, dueFrom + math.random(0, TCCalendar.getDaysPerPeriodOn(dueFrom) - 1))
 
     local habit = g_currentMission.TheContractor.Farmers:getPayHabit(job.customerId)
-    local isBadDebt = math.random() < administrator:getBadDebtChance(job.farmId) * habit.badDebtMultiplier
-    local isLate = not isBadDebt and
+    local isBadDebt = not paysPromptly and
+        math.random() < administrator:getBadDebtChance(job.farmId) * habit.badDebtMultiplier
+    local isLate = not paysPromptly and not isBadDebt and
         math.random() < administrator:getLatePayerChance(job.farmId) * habit.latePayerMultiplier
     local paymentDay = nil
     if isLate then

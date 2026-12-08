@@ -1,7 +1,7 @@
--- 202 (GitHub issue 31): FS25_RealisticSeeder's seed per crop. A sow job's
--- seed tanks take the job's crop's own seed beside SEEDS, are filled from
--- it, and hold the job on another crop's; the Supplies tab lists them as
--- another mod's products.
+-- 202 (GitHub issue 31): FS25_RealisticSeeder's and FS25_realSeeders' seed per
+-- crop. A sow job's seed tanks take the job's crop's own seed beside SEEDS,
+-- are filled from it, and hold the job on another crop's; the Supplies tab
+-- lists them as another mod's products.
 
 local fakes = dofile("tests/fakes.lua")
 
@@ -136,4 +136,32 @@ test("crop seeds are another mod's products: listed in Supplies only while in st
     assertEquals(listed[world.seedBarley], 2000, "barley seed in stock")
     assertEquals(listed[world.seedWheat], nil, "wheat seed, none in stock")
     assertEquals(listed[FillType.SEEDS], 0, "seeds always listed")
+end)
+
+-- FS25_realSeeders names its seeds the other way round (<crop>_SEEDS).
+test("a Real Seeders seed is found by its crop the same way", function()
+    local world = setup()
+    local seedOat = world:addFillType("OAT_SEEDS", "Oat seed")
+
+    assertEquals(TCRealisticSeeder.getCropSeedFillType(3), seedOat, "oat")
+    assertTrue(TCRealisticSeeder.isCropSeed(seedOat), "oat seed")
+    assertTrue(not TCRealisticSeeder.isCropSeed(FillType.SEEDS), "seeds")
+    assertEquals(TCRealisticSeeder.getCropSeedFillTypes()[3], seedOat, "listed with the others")
+end)
+
+test("a sow job's seeder is filled from its crop's Real Seeders seed", function()
+    local world = setup()
+    local seedOat = world:addFillType("OAT_SEEDS", "Oat seed")
+    local seeder = world:addVehicle({ name = "Seeder",
+        fillUnits = { { capacity = 3000, level = 0, supported = { FillType.SEEDS, seedOat } } } })
+    seeder.spec_sowingMachine = { fillUnitIndex = 1, seedFillType = FillType.SEEDS }
+    local job = addSowJob(world, seeder, "OAT")
+    world:addVehicle({ name = "Oat seed bag", isPallet = true,
+        fillUnits = { { capacity = 1000, level = 1000, fillType = seedOat } } })
+
+    local loaded, status = TCJobSupplies.topUp(job, false)
+
+    assertEquals(loaded, 1000, "loaded")
+    assertEquals(status, nil, "status")
+    assertEquals(seeder:getFillUnitFillType(1), seedOat, "seeder fill")
 end)

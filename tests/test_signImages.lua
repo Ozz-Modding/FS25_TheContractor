@@ -203,8 +203,8 @@ test("every sign store item offers designs and maps its logo faces to shapes", f
             assertTrue(faces > 0, xmlFilename .. " has no logo faces")
         end
     end
-    -- The company sign and six wall signs.
-    assertEquals(signs, 7)
+    -- The company sign in two sizes and six wall signs.
+    assertEquals(signs, 8)
 end)
 
 -- The README: written with createFile/fileWrite on every load, over any one already there.

@@ -136,6 +136,13 @@ TheContractorJobGeneration_mt = Class(TheContractorJobGeneration)
 --                    "fresh" (tedder: cut grass) or "dry" (bale: hay or
 --                    straw, or fresh grass baled as silage). TCOwnFieldJobs
 --                    offers it only with one on the field.
+--   ownFieldRule     on the farm's own field (TCOwnFieldJobs) the job's
+--                    offered by what the work would do there now, not by
+--                    vanilla's contract rules: "tillage" (any crop, unless
+--                    the ground's already worked to doneGroundTypes, the
+--                    FieldGroundType names its progress counts), "fertilize"
+--                    (the spray level below its top and fertiliser would
+--                    land) or "lime" (likewise the lime level)
 --   noOwnField       203: never made for the farm's own field
 --                    (TCOwnFieldJobs): bale wrap is the player's alone, so a
 --                    job of it on their own bales is no help
@@ -190,14 +197,15 @@ TheContractorJobGeneration.JOB_TYPES = {
         skill = "harvesting", offerWeight = 2,
         workAreaTypes = { "CUTTER", "COMBINECHOPPER", "COMBINESWATH", "FRUITPREPARER", "TEDDER" } },
     cultivate = { implementSpec = "spec_cultivator", excludedSpecs = { "spec_plow" }, vanillaMission = CultivateMission,
-        rewardPerHa = 2300, reputationPerHa = 7.8, skill = "tillage",
+        rewardPerHa = 2300, reputationPerHa = 7.8, skill = "tillage", ownFieldRule = "tillage",
+        doneGroundTypes = { "STUBBLE_TILLAGE", "CULTIVATED", "SEEDBED" },
         workAreaTypes = { "CULTIVATOR" } },
     sow = { implementSpec = "spec_sowingMachine", vanillaMission = SowMission, recordsPlannedCrop = true,
         rewardPerHa = 2000,
         reputationPerHa = 6.8, skill = "seeding",
         workAreaTypes = { "SOWINGMACHINE", "RIDGEMARKER" } },
     plow = { implementSpec = "spec_plow", vanillaMission = PlowMission, rewardPerHa = 2800, reputationPerHa = 9.5,
-        skill = "tillage",
+        skill = "tillage", ownFieldRule = "tillage", doneGroundTypes = { "PLOWED" },
         workAreaTypes = { "PLOW" } },
     mow = { implementSpec = "spec_mower", vanillaMission = MowMission, recordsCrop = true, grassWork = "standing",
         seasonRule = "noWinterOrEarlySpring", rewardPerHa = 2500, reputationPerHa = 8.5, skill = "grassland",
@@ -218,7 +226,7 @@ TheContractorJobGeneration.JOB_TYPES = {
     fertilize = { implementSpec = "spec_sprayer", vanillaMission = FertilizeMission, startState = "sprayLevel",
         supplyFillTypeNames = { "FERTILIZER", "LIQUIDFERTILIZER", "MANURE", "LIQUIDMANURE" },
         modSupplyFillTypeNames = TheContractorJobGeneration.SOIL_FERTILIZER_PRODUCTS.fertilize, seasonRule = "noWinter",
-        spreads = true, rewardPerHa = 1500, reputationPerHa = 5.1, skill = "cropCare",
+        spreads = true, rewardPerHa = 1500, reputationPerHa = 5.1, skill = "cropCare", ownFieldRule = "fertilize",
         workAreaTypes = { "SPRAYER" } },
     herbicide = { implementSpec = "spec_sprayer", vanillaMission = HerbicideMission, startState = "weedState",
         supplyFillTypeNames = { "HERBICIDE" }, seasonRule = "noWinter", requiresWeeds = true, needsGrowingCrop = true,
@@ -242,7 +250,7 @@ TheContractorJobGeneration.JOB_TYPES = {
     lime = { implementSpec = "spec_sprayer", supplyFillTypeNames = { "LIME" },
         modSupplyFillTypeNames = TheContractorJobGeneration.SOIL_FERTILIZER_PRODUCTS.lime, requiresLime = true,
         spreads = true, seasonRule = "noWinter", rewardPerHa = 3000, reputationPerHa = 5.1, skill = "cropCare",
-        workAreaTypes = { "SPRAYER" } },
+        ownFieldRule = "lime", workAreaTypes = { "SPRAYER" } },
     -- 075: clearing a fly-tipped pile by hand. A piece pays what a bale
     -- wrap's bale does, and earns about the reputation that pay would on
     -- a plow job (REPUTATION_PER_REWARD).
@@ -277,7 +285,8 @@ TheContractorJobGeneration.JOB_TYPES = {
     -- (TheContractorFieldBreakdowns), otherwise as 100's.
     adsBreakdown = { workshopJob = true, playerOnly = true, noEquipment = true },
     -- 116: a farmer's own machine needing a new part, fitted as a favour.
-    adsFavour = { workshopJob = true, playerOnly = true, noEquipment = true, favour = true },
+    -- Paid back within the month, never late (paysPromptly, Finances).
+    adsFavour = { workshopJob = true, playerOnly = true, noEquipment = true, favour = true, paysPromptly = true },
     -- 124: the farm's own bales to a farmer's yard (TheContractorYardBales).
     -- Its field is only the farmer's nearest one (offField: the marker's on
     -- the drop area), it's the player's as soon as it's accepted

@@ -1677,6 +1677,7 @@
 		<text name="tc_disposalSkip_function" text="Där skräp från ett röjningsjobb hamnar, och gamla delar tas bort från en maskin med Advanced Damage System. Släpp varje bit i eller precis bredvid den så tas den bort. Varje bit från ett jobb, och varje gammal del, kostar en liten tippningsavgift." />
 		<text name="tc_logoSign_name" text="Företagsskylt" />
 		<text name="tc_logoSign_function" text="En fristående skylt som visar din företagslogotyp, eller i enspelarläge en egen design. Lägg din fyrkantiga logo.dds i modSettings/FS25_TheContractor, och designerna som fyrkantiga .dds-bilder i dess skyltmapp (se README där). Ladda om sparade delar för att välja nya designer." />
+		<text name="tc_logoSignLarge_name" text="Stor företagsskylt" />
 		<text name="tc_wallSign1m_name" text="Företagsväggskylt (1 m)" />
 		<text name="tc_wallSign3m_name" text="Företagsväggskylt (3 m)" />
 		<text name="tc_wallSign6m_name" text="Företagsväggskylt (6 m)" />
@@ -2517,7 +2518,7 @@
 		<text name="tc_help_planning_5_title" text="Förfallodatum" />
 		<text name="tc_help_planning_5" text="Ett jobb som inte är klart vid slutet av dess förfallodag misslyckas. Se Kvalitet, lön och misslyckade jobb. Att ändra dagarna per månad behåller varje jobbs datum: ett jobb som förfaller i oktober förfaller fortfarande i oktober." />
 		<text name="tc_help_planning_6_title" text="Dina egna fält" />
-		<text name="tc_help_planning_6" text="Nytt jobb sätter din egen personal och dina maskiner i arbete på ett av dina egna fält. Välj fältet, arbetet det kan ta nu (eller skörd av en gröda som fortfarande växer, från när den borde vara mogen), grödan att så och när det ska vara klart. Det tilldelas som vilket annat jobb som helst, men ingen betalar och ingen blir besviken: inget rykte, ingen kund och ingen kvalitetspoäng, och inget går förlorat om det inte blir klart i tid. Arbetslaget kommer fram och tillbaka snabbare, och arbetarna lär sig ändå. Ett inhyrt arbetslag kör skörden till dina silor och stannar när de är fulla. Inget görs med fältet först: ett jobb med strängvändare eller balpress kräver att strängen redan ligger där. Avbryt jobb tar bort ett som inte är tilldelat än (Hantera jobb, när det också kan läggas ut)." />
+		<text name="tc_help_planning_6" text="Nytt jobb sätter din egen personal och dina maskiner i arbete på ett av dina egna fält. Välj fältet, arbetet det kan ta nu (eller skörd av en gröda som fortfarande växer, från när den borde vara mogen), grödan att så och när det ska vara klart. Det tilldelas som vilket annat jobb som helst, men ingen betalar och ingen blir besviken: inget rykte, ingen kund och ingen kvalitetspoäng, och inget går förlorat om det inte blir klart i tid. Arbetslaget kommer fram och tillbaka snabbare, och arbetarna lär sig ändå. Ett inhyrt arbetslag kör skörden till dina silor och stannar när de är fulla. Inget görs med fältet först: ett jobb med strängvändare eller balpress kräver att strängen redan ligger där. Plöjning och kultivering går när som helst, även ner i en mogen gröda, och gödsling eller kalkning tills fältet är fullt, men gödsel tar inte på en mogen gröda och kalk inte på en växande. Avbryt jobb tar bort ett som inte är tilldelat än (Hantera jobb, när det också kan läggas ut)." />
 		<text name="tc_help_planning_7_title" text="Lägga ut arbete till andra företag" />
 		<text name="tc_help_planning_7" text="I flerspelarläge kan ett jobb på ditt eget fält i stället läggas ut till de andra företagen: välj det när du skapar jobbet, eller använd Lägg ut jobb på ett som inte är tilldelat. Ett pris föreslås utifrån vad arbetet är värt, och du kan begära mindre eller mer i steg om 10 %. Alla andra företag får erbjudandet i sin inkorg, att tacka ja eller nej till utan prutning, och det första som tackar ja gör det. När det är klart fakturerar de dig, och en månad senare dras pengarna från ditt konto, oavsett ditt saldo. Om de missar tidsfristen är inget skyldigt. Om ingen tar det (alla tackar nej, eller en dag före tidsfristen, eller den dag en växande gröda blir mogen) får du besked och det blir ditt att göra igen. Dra tillbaka jobbet tar tillbaka ett som ingen har tackat ja till. Att ta ett annat företags utlagda jobb ger betalt och rykte som vilket jobb som helst, men deras fält och gröda är deras: inget läggs ut eller städas upp, och ett inhyrt arbetslag kör skörden till deras silor." />
 		<text name="tc_help_allocating_title" text="Tilldela en arbetsstyrka" />
@@ -2560,8 +2561,8 @@
 		<text name="tc_help_supplies_4" text="Med Avancerat skadesystem listar Material även sina oljor, kylvätska, fett och reservdelspaket, samt dina reservdelar." />
 		<text name="tc_help_supplies_5_title" text="Jord och gödselmedel" />
 		<text name="tc_help_supplies_5" text="Med Realistic Farmings jord och gödselmedel kan gödslingsjobb även använda dess gödningsmedel (UAN, urea, ammoniumnitrat, kompost och resten) och kalkjobb dess flytande kalk. De listas i Material när du har några i lager. Dess insekticider, fungicider och gips används inte: de gör inte det arbete som dessa jobb är till för." />
-		<text name="tc_help_supplies_6_title" text="Realistisk Såmaskin" />
-		<text name="tc_help_supplies_6" text="Med Realistisk Såmaskin kan ett såjobb också använda den moddens utsäde för jobbets egen gröda, från dess pallar, storsäckar, påsar och frösilos. Utsäde för en annan gröda används inte: i tratten skulle den så den grödan, så jobbet sätts på paus tills det är tömt. Varje grödas utsäde listas i Förnödenheter när du har några i lager." />
+		<text name="tc_help_supplies_6_title" text="Realistic Seeder och Real Seeders" />
+		<text name="tc_help_supplies_6" text="Med Realistic Seeder eller Real Seeders kan ett såjobb också använda den moddens utsäde för jobbets egen gröda, från dess pallar, storsäckar, påsar och frösilos. Utsäde för en annan gröda används inte: i tratten skulle den så den grödan, så jobbet sätts på paus tills det är tömt. Varje grödas utsäde listas i Förnödenheter när du har några i lager." />
 		<text name="tc_help_logbook_title" text="Loggboken" />
 		<text name="tc_help_logbook_1" text="Loggboken för företagets register. Jobb listar alla slutförda och misslyckade jobb; Fordon listar varje maskin och vad den har gjort." />
 		<text name="tc_help_logbook_2_title" text="En jobblogg" />
@@ -2696,7 +2697,7 @@
 		<text name="tc_help_spots_4_title" text="Bondgårdar" />
 		<text name="tc_help_spots_4" text="Placerad på en bondegård som ingen spelare äger (endast värd eller administratör), är en plats eller sittplats istället för den gårdens bonde." />
 		<text name="tc_help_signs_title" text="Skyltar och din logotyp" />
-		<text name="tc_help_signs_1" text="Visa upp ditt företag med den fristående företagsskylten eller en företagsväggskylt (1,5 m eller 3 m kvadratisk, på 1, 3 eller 6 m höjd), från fliken Entreprenör i byggmenyn." />
+		<text name="tc_help_signs_1" text="Visa upp ditt företag med den fristående företagsskylten (1,8 m eller 3,6 m kvadratisk) eller en företagsväggskylt (1,5 m eller 3 m kvadratisk, på 1, 3 eller 6 m höjd), från fliken Entreprenör i byggmenyn." />
 		<text name="tc_help_signs_2_title" text="Din logotyp" />
 		<text name="tc_help_signs_2" text="Spara en fyrkantig logo.dds (eller logo.png) i Dokument, Mina spel, FarmingSimulator2025, modSettings, FS25_TheContractor. Den visas på översikten och dina skyltar. README-filen där förklarar storlekar och format, och hur man ger en sparad skylt en egen logotyp." />
 		<text name="tc_help_signs_3_title" text="Dina egna designer" />
@@ -2816,7 +2817,7 @@
 		<text name="tc_help_breakdowns_2_title" text="Fältuppdelningar" />
 		<text name="tc_help_breakdowns_2" text="Gå ut och inspektera det, ge sedan en offert från inkorgen som för ett reparationsjobb i zonen. Vissa fel kräver bara en verktygslåda; andra kräver en mobil verkstad. Utan satsen kan du fortfarande ta hand om det, men en anlitad mobil verkstad gör den delen till sitt pris." />
 		<text name="tc_help_breakdowns_3_title" text="Förmåner" />
-		<text name="tc_help_breakdowns_3" text="En bonde kan be dig att montera en ny del, till exempel ett batteri eller ett luftfilter, på en av deras maskiner. Det finns inget pris att komma överens om: ta en del från ditt lager eller köp en, montera den för hand innan dagen är slut, och de betalar tillbaka listpriset. Det görs för goodwillens skull." />
+		<text name="tc_help_breakdowns_3" text="En bonde kan be dig att montera en ny del, till exempel ett batteri eller ett luftfilter, på en av deras maskiner. Det finns inget pris att komma överens om: ta en del från ditt lager eller köp en, montera den för hand innan dagen är slut, och de betalar tillbaka listpriset inom månaden, aldrig för sent. Det görs för goodwillens skull." />
 		<text name="tc_help_lotInspections_title" text="Besiktningar av auktionsobjekt" />
 		<text name="tc_help_lotInspections_1" text="På en auktions försäljningsdag kan en bonde med blicken riktad mot ett objekt be dig att titta över det innan de bjuder." />
 		<text name="tc_help_lotInspections_2_title" text="Gör det" />

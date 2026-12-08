@@ -191,6 +191,25 @@ test("a workable job's farmland has a mission running on it", function()
     assertTrue(not MissionManager.getIsMissionRunningOnFarmland({}, nil), "no farmland")
 end)
 
+test("a job on a player farm's field runs nothing, but can still be worked", function()
+    local world, tc = setup()
+    local own = addJob(tc, { id = 1, jobType = "tedder" })
+    own.ownField = true
+    TCFieldAccess.refresh()
+    assertTrue(not isRunning(5), "own field: the crop's the player's")
+    assertTrue(canWork(1, 50, 50, nil), "own field can be worked")
+
+    own.ownField = false
+    own.customerFarmId = 2
+    TCFieldAccess.refresh()
+    assertTrue(not isRunning(5), "posted job: the crop's the poster's")
+    assertTrue(canWork(1, 50, 50, nil), "posted job can be worked")
+
+    addJob(tc, { id = 3, jobType = "tedder" })
+    TCFieldAccess.refresh()
+    assertTrue(isRunning(5), "a customer's job on the same farmland")
+end)
+
 test("an offer, or a completed job past its grace period, runs nothing", function()
     local world, tc = setup()
     local job = addJob(tc, { jobType = "tedder", state = TheContractorJob.STATE.ACCEPTED })

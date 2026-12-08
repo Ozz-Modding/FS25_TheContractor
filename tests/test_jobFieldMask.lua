@@ -164,6 +164,21 @@ test("a job with no ground work, or no field, isn't masked", function()
     assertEquals(count, 0, "masked fields")
 end)
 
+test("a job on a player farm's field isn't masked: it grows as it would", function()
+    local world = setup()
+    world:addJob({ fieldId = 1 }).ownField = true
+    world:addJob({ fieldId = 2, farmId = 2 }).customerFarmId = 1
+    local unallocated = world:addJob({ fieldId = 3, state = TheContractorJob.STATE.ACCEPTED })
+    unallocated.ownField = true
+    unallocated.wasUnallocated = true
+    world:addJob({ fieldId = 4 })
+    TCJobFieldMask.refresh()
+
+    local masked, count = world:maskedFields()
+    assertTrue(masked[4], "a customer's")
+    assertEquals(count, 1, "masked fields")
+end)
+
 test("nothing on a client, or on a map with contracts off", function()
     local world = setup()
     world:addJob({ fieldId = 1 })

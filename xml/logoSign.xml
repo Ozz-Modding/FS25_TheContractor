@@ -6,7 +6,8 @@
     configuration, TCSignImages). In multiplayer the only design is the
     logo, so the picker doesn't show. The i3d comes from
     docs/tools/genLogoSignI3d.py, saved in GIANTS Editor. 087's wall signs
-    are the same placeable on a wall.
+    are the same placeable on a wall. xml/logoSignLarge.xml is the same
+    sign with its board and logo twice the size (the generator's scale 2).
 -->
 <placeable type="FS25_TheContractor.tcLogoSign">
     <storeData>

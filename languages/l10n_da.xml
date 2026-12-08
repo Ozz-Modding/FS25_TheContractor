@@ -1677,6 +1677,7 @@
 		<text name="tc_disposalSkip_function" text="Hvor ulovligt dumpet skrammel fra et rydningsjob går hen, og gamle dele tages af en maskine med Advanced Damage System. Smid hvert stykke ned i eller lige ved siden af det, og det bliver taget væk. Hvert stykke fra et job, og hver gammel del, koster et lille gebyr for tipning." />
 		<text name="tc_logoSign_name" text="Firmaskilt" />
 		<text name="tc_logoSign_function" text="Et fritstående skilt, der viser dit firmalogo, eller i singleplayer et design af dit eget. Placer dit firkantede logo.dds i modSettings/FS25_TheContractor, og design som firkantede .dds-billeder i dens skiltemappe (se README der). Genindlæs gemningen for at vælge nye designs." />
+		<text name="tc_logoSignLarge_name" text="Stort firmaskilt" />
 		<text name="tc_wallSign1m_name" text="Firmaskilt (1 m)" />
 		<text name="tc_wallSign3m_name" text="Firmaskilt (3 m)" />
 		<text name="tc_wallSign6m_name" text="Firmaskilt (6 m)" />
@@ -2517,7 +2518,7 @@
 		<text name="tc_help_planning_5_title" text="Forfaldsdatoer" />
 		<text name="tc_help_planning_5" text="Et job, der ikke er færdigt ved udgangen af dets forfaldsdato, mislykkes. Se Kvalitet, løn og mislykkede job. Ændring af dagene pr. måned bevarer datoen for hvert job: et job, der forfalder i oktober, forfalder stadig i oktober." />
 		<text name="tc_help_planning_6_title" text="Dine egne marker" />
-		<text name="tc_help_planning_6" text="Nyt job sætter dine egne medarbejdere og maskiner i gang på en af dine egne marker. Vælg marken, det arbejde, den kan få nu (eller høst af en afgrøde, der stadig vokser, fra når den burde være klar), afgrøden til såning, og hvornår det skal være færdigt. Det tildeles som ethvert andet job, men ingen betaler, og ingen bliver skuffet: intet omdømme, ingen kunde og ingen kvalitetsscore, og intet tabt, hvis det ikke bliver gjort i tide. Holdet kommer hurtigere frem og tilbage, og arbejderne lærer stadig af det. Et hyret mandskab kører høsten til dine siloer og stopper, når de er fulde. Der gøres intet ved marken først: et job med vender eller ballepresser kræver, at skåret allerede ligger der. Annuller job fjerner et, der endnu ikke er tildelt (Administrer job, når det også kan udbydes)." />
+		<text name="tc_help_planning_6" text="Nyt job sætter dine egne medarbejdere og maskiner i gang på en af dine egne marker. Vælg marken, det arbejde, den kan få nu (eller høst af en afgrøde, der stadig vokser, fra når den burde være klar), afgrøden til såning, og hvornår det skal være færdigt. Det tildeles som ethvert andet job, men ingen betaler, og ingen bliver skuffet: intet omdømme, ingen kunde og ingen kvalitetsscore, og intet tabt, hvis det ikke bliver gjort i tide. Holdet kommer hurtigere frem og tilbage, og arbejderne lærer stadig af det. Et hyret mandskab kører høsten til dine siloer og stopper, når de er fulde. Der gøres intet ved marken først: et job med vender eller ballepresser kræver, at skåret allerede ligger der. Pløjning og kultivering kan udføres når som helst, også ned i en moden afgrøde, og gødskning eller kalkning indtil marken er fyldt op, men gødning virker ikke på en moden afgrøde og kalk ikke på en voksende. Annuller job fjerner et, der endnu ikke er tildelt (Administrer job, når det også kan udbydes)." />
 		<text name="tc_help_planning_7_title" text="Udbyd arbejde til andre virksomheder" />
 		<text name="tc_help_planning_7" text="I multiplayer kan et job på din egen mark i stedet udbydes til de andre virksomheder: vælg det, når du opretter jobbet, eller brug Udbyd job på et, der ikke er tildelt. Der foreslås en pris ud fra, hvad arbejdet er værd, og du kan bede om mindre eller mere i trin på 10 %. Alle andre virksomheder får tilbuddet i deres indbakke til at acceptere eller afvise uden forhandling, og den første, der accepterer, gør det. Når det er færdigt, fakturerer de dig, og en måned senere trækkes pengene fra din konto, uanset din saldo. Hvis de overskrider fristen, skyldes der intet. Hvis ingen tager det (alle afviser, eller en dag før fristen, eller den dag en voksende afgrøde er klar), får du besked, og det er dit at gøre igen. Træk udbud tilbage tager et tilbage, som ingen har accepteret. At påtage sig en anden virksomheds udbudte job betaler og giver omdømme som ethvert job, men deres mark og afgrøde er deres: intet lægges ud eller ryddes op, og et hyret mandskab kører høsten til deres siloer." />
 		<text name="tc_help_allocating_title" text="Tildeling af et hold" />
@@ -2560,8 +2561,8 @@
 		<text name="tc_help_supplies_4" text="Med avanceret skadesystem viser Forsyninger også sine olier, kølevæske, fedt og reservedelspakker samt dine reservedele." />
 		<text name="tc_help_supplies_5_title" text="Jord og gødning" />
 		<text name="tc_help_supplies_5" text="Med Realistic Farmings Jord og gødning kan gødningsopgaver også bruge deres gødning (UAN, urinstof, ammoniumnitrat, kompost og resten), og kalkopgaver kan bruge flydende kalk. De er angivet i Forsyninger, når du har nogle på lager. Deres insekticider, fungicider og gips bruges ikke: de udfører ikke det arbejde, disse job er til." />
-		<text name="tc_help_supplies_6_title" text="Realistisk Såmaskine" />
-		<text name="tc_help_supplies_6" text="Med Realistisk Såmaskine kan et såjob også bruge den mods frø til jobbets egen afgrøde, fra dens paller, store sække, poser og frøsiloer. Frø til en anden afgrøde bruges ikke: i tragten ville den så den afgrøde, så jobbet sættes på hold, indtil det er tømt. Hver afgrødes frø er angivet i Forsyninger, når du har nogle på lager." />
+		<text name="tc_help_supplies_6_title" text="Realistic Seeder og Real Seeders" />
+		<text name="tc_help_supplies_6" text="Med Realistic Seeder eller Real Seeders kan et såjob også bruge den mods frø til jobbets egen afgrøde, fra dens paller, store sække, poser og frøsiloer. Frø til en anden afgrøde bruges ikke: i tragten ville den så den afgrøde, så jobbet sættes på hold, indtil det er tømt. Hver afgrødes frø er angivet i Forsyninger, når du har nogle på lager." />
 		<text name="tc_help_logbook_title" text="Logbogen" />
 		<text name="tc_help_logbook_1" text="Logbogen indeholder virksomhedens optegnelser. Job viser alle fuldførte og mislykkede job; Køretøjer viser alle maskiner og hvad de har lavet." />
 		<text name="tc_help_logbook_2_title" text="En jobs log" />
@@ -2696,7 +2697,7 @@
 		<text name="tc_help_spots_4_title" text="Landmænds gårdspladser" />
 		<text name="tc_help_spots_4" text="Placeret i en landmands gårdsplads, som ingen spiller ejer (kun vært eller administrator), er en plads eller siddeplads i stedet til den gårds landmand." />
 		<text name="tc_help_signs_title" text="Skilte og dit logo" />
-		<text name="tc_help_signs_1" text="Vis din virksomhed frem med det fritstående firmaskilt eller et firmaskilt (1,5 m eller 3 m kvadratisk, i en højde på 1, 3 eller 6 m) fra fanen Entreprenør i byggemenuen." />
+		<text name="tc_help_signs_1" text="Vis din virksomhed frem med det fritstående firmaskilt (1,8 m eller 3,6 m kvadratisk) eller et firmaskilt (1,5 m eller 3 m kvadratisk, i en højde på 1, 3 eller 6 m) fra fanen Entreprenør i byggemenuen." />
 		<text name="tc_help_signs_2_title" text="Dit logo" />
 		<text name="tc_help_signs_2" text="Gem en firkantet logo.dds (eller logo.png) i Dokumenter, Mine Spil, FarmingSimulator2025, modSettings, FS25_TheContractor. Den vises i Oversigten og på dine skilte. README-filen der forklarer størrelser og formater, og hvordan man giver en gemt spiller sit eget logo." />
 		<text name="tc_help_signs_3_title" text="Dine egne designs" />
@@ -2816,7 +2817,7 @@
 		<text name="tc_help_breakdowns_2_title" text="Marknedbrydninger" />
 		<text name="tc_help_breakdowns_2" text="Gå ud og inspicer det, og giv derefter et tilbud fra indbakken som for et reparationsjob i en zone. Nogle fejl kræver kun en værktøjskasse; andre kræver et mobilt værksted. Uden sættet kan du stadig klare det, men et lejet mobilt værksted klarer den del til deres pris." />
 		<text name="tc_help_breakdowns_3_title" text="Favoritter" />
-		<text name="tc_help_breakdowns_3" text="En landmand kan bede dig om at montere en ny del, såsom et batteri eller et luftfilter, på en af deres maskiner. Der er ingen pris at aftale: tag en del fra dit lager eller køb en, monter den i hånden, inden dagen er omme, og de betaler dens listepris tilbage. Det gøres for goodwillens skyld." />
+		<text name="tc_help_breakdowns_3" text="En landmand kan bede dig om at montere en ny del, såsom et batteri eller et luftfilter, på en af deres maskiner. Der er ingen pris at aftale: tag en del fra dit lager eller køb en, monter den i hånden, inden dagen er omme, og de betaler dens listepris tilbage inden for måneden, aldrig for sent. Det gøres for goodwillens skyld." />
 		<text name="tc_help_lotInspections_title" text="Inspektioner af auktionslod" />
 		<text name="tc_help_lotInspections_1" text="På en auktionssalgsdag kan en landmand med øje på et lot bede dig om at se det igennem, før de byder." />
 		<text name="tc_help_lotInspections_2_title" text="Gør det" />

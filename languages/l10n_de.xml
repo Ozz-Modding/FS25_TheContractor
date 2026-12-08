@@ -1677,6 +1677,7 @@
 		<text name="tc_disposalSkip_function" text="Für illegal abgelagerten Müll aus Aufträgen und ausgebaute ADS-Altteile. Lege jedes Stück in oder direkt neben den Container. Pro Fundstück und Altteil fällt eine kleine Entsorgungsgebühr an." />
 		<text name="tc_logoSign_name" text="Firmenschild" />
 		<text name="tc_logoSign_function" text="Freistehendes Schild mit Firmenlogo oder im Einzelspieler mit eigenem Motiv. Lege die quadratische logo.dds in modSettings/FS25_TheContractor ab. Quadratische DDS-Motive gehören in den Unterordner signs (siehe README). Lade den Spielstand neu, um neue Motive auszuwählen." />
+		<text name="tc_logoSignLarge_name" text="Großes Firmenschild" />
 		<text name="tc_wallSign1m_name" text="Firmenwandschild (1 m)" />
 		<text name="tc_wallSign3m_name" text="Firmenwandschild (3 m)" />
 		<text name="tc_wallSign6m_name" text="Firmenwandschild (6 m)" />
@@ -2517,7 +2518,7 @@
 		<text name="tc_help_planning_5_title" text="Fristen" />
 		<text name="tc_help_planning_5" text="Ist ein Auftrag am Ende des Fälligkeitstags offen, scheitert er. Siehe „Qualität, Vergütung und gescheiterte Aufträge“. Eine Änderung der Tage pro Monat erhält den Zielmonat. Ein Oktoberauftrag bleibt im Oktober fällig." />
 		<text name="tc_help_planning_6_title" text="Deine eigenen Felder" />
-		<text name="tc_help_planning_6" text="Mit „Neuer Auftrag“ setzt du auf deinen Feldern eigene Mitarbeiter und Maschinen ein. Wähle Feld, anstehende Arbeit, gegebenenfalls die Frucht zur Aussaat und den Termin. Eine noch wachsende Frucht kannst du für die voraussichtliche Erntereife einplanen. Die Zuteilung läuft wie gewohnt. Es gibt keinen Kunden, keine Zahlung, Rufänderung oder Qualitätswertung. Eine verpasste Frist bleibt folgenlos. Dein Team ist schneller vor Ort und zurück, sammelt aber weiterhin Erfahrung. Bei der Ernte fährt es deine Silos an und hält an, wenn sie voll sind. Das Feld wird nicht vorbereitet: Zum Wenden oder Pressen muss das Mäh- oder Schwadgut bereits liegen. Einen noch nicht zugeteilten Auftrag entfernst du über „Auftrag absagen“ (oder „Auftrag verwalten“, wenn er auch ausgeschrieben werden kann)." />
+		<text name="tc_help_planning_6" text="Mit „Neuer Auftrag“ setzt du auf deinen Feldern eigene Mitarbeiter und Maschinen ein. Wähle Feld, anstehende Arbeit, gegebenenfalls die Frucht zur Aussaat und den Termin. Eine noch wachsende Frucht kannst du für die voraussichtliche Erntereife einplanen. Die Zuteilung läuft wie gewohnt. Es gibt keinen Kunden, keine Zahlung, Rufänderung oder Qualitätswertung. Eine verpasste Frist bleibt folgenlos. Dein Team ist schneller vor Ort und zurück, sammelt aber weiterhin Erfahrung. Bei der Ernte fährt es deine Silos an und hält an, wenn sie voll sind. Das Feld wird nicht vorbereitet: Zum Wenden oder Pressen muss das Mäh- oder Schwadgut bereits liegen. Pflügen und Grubbern geht jederzeit, auch in eine reife Frucht hinein, Düngen und Kalken, bis das Feld voll versorgt ist, doch Dünger wirkt nicht auf reifer Frucht und Kalk nicht auf wachsender. Einen noch nicht zugeteilten Auftrag entfernst du über „Auftrag absagen“ (oder „Auftrag verwalten“, wenn er auch ausgeschrieben werden kann)." />
 		<text name="tc_help_planning_7_title" text="Aufträge an andere Unternehmen ausschreiben" />
 		<text name="tc_help_planning_7" text="Im Mehrspielermodus kannst du einen Auftrag auf deinem eigenen Feld stattdessen an die anderen Unternehmen ausschreiben: Wähle das beim Anlegen des Auftrags oder nutze „Auftrag ausschreiben“ bei einem nicht zugeteilten Auftrag. Der vorgeschlagene Preis richtet sich nach dem Wert der Arbeit, und du kannst in 10-%-Schritten weniger oder mehr bieten. Jedes andere Unternehmen erhält das Angebot im Posteingang und kann es ohne Verhandlung annehmen oder ablehnen. Wer zuerst annimmt, erledigt den Auftrag. Danach stellt es dir eine Rechnung, und einen Monat später wird der Betrag von deinem Konto abgebucht, unabhängig vom Kontostand. Wird die Frist verpasst, ist nichts zu zahlen. Nimmt niemand an (alle lehnen ab, einen Tag vor der Frist oder am Tag, an dem eine wachsende Frucht reif wird), erhältst du Bescheid und der Auftrag liegt wieder bei dir. „Ausschreibung zurückziehen“ nimmt eine Ausschreibung zurück, die noch niemand angenommen hat. Übernimmst du den ausgeschriebenen Auftrag eines anderen Unternehmens, bringt er Geld und Ruf wie jeder Auftrag, aber Feld und Frucht gehören dem anderen: Es wird nichts bereitgestellt oder aufgeräumt, und ein angeheuertes Team bringt das Erntegut in dessen Silos." />
 		<text name="tc_help_allocating_title" text="Ein Team zuteilen" />
@@ -2560,8 +2561,8 @@
 		<text name="tc_help_supplies_4" text="Mit ADS erscheinen auch Öle, Kühlmittel, Schmierfett, Teilepakete und Ersatzteile in der Vorratsübersicht." />
 		<text name="tc_help_supplies_5_title" text="Soil &amp; Fertilizer" />
 		<text name="tc_help_supplies_5" text="Mit Soil &amp; Fertilizer von Realistic Farming sind dessen Dünger wie AHL, Harnstoff, Ammoniumnitrat und Kompost für Düngeaufträge verwendbar, Flüssigkalk für Kalkaufträge. Vorhandene Mengen erscheinen unter „Vorräte“. Insektizide, Fungizide und Gips erfüllen diese Aufträge nicht." />
-		<text name="tc_help_supplies_6_title" text="Realistic Seeder" />
-		<text name="tc_help_supplies_6" text="Mit Realistic Seeder können Säaufträge das passende fruchtspezifische Saatgut von Paletten, aus Bigbags, Säcken und Saatgutsilos nutzen. Saatgut einer anderen Frucht wird nicht verbraucht. Liegt es in der Sämaschine, pausiert der Auftrag, bis du sie entleert hast, damit nichts Falsches gesät wird. Unter „Vorräte“ werden die Saatgutarten einzeln angezeigt, sobald du sie auf Lager hast." />
+		<text name="tc_help_supplies_6_title" text="Realistic Seeder und Real Seeders" />
+		<text name="tc_help_supplies_6" text="Mit Realistic Seeder oder Real Seeders können Säaufträge das passende fruchtspezifische Saatgut von Paletten, aus Bigbags, Säcken und Saatgutsilos nutzen. Saatgut einer anderen Frucht wird nicht verbraucht. Liegt es in der Sämaschine, pausiert der Auftrag, bis du sie entleert hast, damit nichts Falsches gesät wird. Unter „Vorräte“ werden die Saatgutarten einzeln angezeigt, sobald du sie auf Lager hast." />
 		<text name="tc_help_logbook_title" text="Das Betriebsbuch" />
 		<text name="tc_help_logbook_1" text="Unter „Aufträge“ stehen abgeschlossene und gescheiterte Einsätze. Unter „Fahrzeuge“ siehst du die Einsatzhistorie jeder Maschine." />
 		<text name="tc_help_logbook_2_title" text="Auftragsprotokoll" />
@@ -2696,7 +2697,7 @@
 		<text name="tc_help_spots_4_title" text="Bauernhöfe" />
 		<text name="tc_help_spots_4" text="Platziert ein Host oder Admin einen Steh- oder Sitzplatz auf einem Bauernhof ohne Spielereigentümer, nutzt ihn der dortige Landwirt." />
 		<text name="tc_help_signs_title" text="Firmenschilder und Logo" />
-		<text name="tc_help_signs_1" text="Im Baumenü unter „Lohnunternehmen“ findest du freistehende Firmenschilder und quadratische Wandschilder mit 1,5 oder 3 m Seitenlänge und 1, 3 oder 6 m Montagehöhe." />
+		<text name="tc_help_signs_1" text="Im Baumenü unter „Lohnunternehmen“ findest du freistehende Firmenschilder mit 1,8 oder 3,6 m Seitenlänge und quadratische Wandschilder mit 1,5 oder 3 m Seitenlänge und 1, 3 oder 6 m Montagehöhe." />
 		<text name="tc_help_signs_2_title" text="Dein Firmenlogo" />
 		<text name="tc_help_signs_2" text="Speichere eine quadratische logo.dds oder logo.png unter Dokumente/My Games/FarmingSimulator2025/modSettings/FS25_TheContractor. Sie erscheint in der Übersicht und auf deinen Schildern. Die dortige README erklärt Größen, Formate und spielstandspezifische Logos." />
 		<text name="tc_help_signs_3_title" text="Eigene Motive" />
@@ -2816,7 +2817,7 @@
 		<text name="tc_help_breakdowns_2_title" text="Pannen auf dem Feld" />
 		<text name="tc_help_breakdowns_2" text="Prüfe die Maschine vor Ort und erstelle das Angebot wie bei Werkstattaufträgen im Posteingang. Manche Arbeiten gelingen mit Werkzeugkasten, andere benötigen eine mobile Werkstatt. Fehlt sie, kannst du den Auftrag annehmen und den entsprechenden Teil zu Fremdpreisen vergeben." />
 		<text name="tc_help_breakdowns_3_title" text="Gefallen" />
-		<text name="tc_help_breakdowns_3" text="Ein Landwirt bittet etwa um eine neue Batterie oder einen Luftfilter. Der Preis steht fest. Nimm ein Teil aus dem Lager oder kaufe es und baue es noch heute von Hand ein. Erstattet wird der Listenpreis. Der Gefallen stärkt die Beziehung." />
+		<text name="tc_help_breakdowns_3" text="Ein Landwirt bittet etwa um eine neue Batterie oder einen Luftfilter. Der Preis steht fest. Nimm ein Teil aus dem Lager oder kaufe es und baue es noch heute von Hand ein. Erstattet wird der Listenpreis, innerhalb des Monats und nie verspätet. Der Gefallen stärkt die Beziehung." />
 		<text name="tc_help_lotInspections_title" text="Inspektion von Auktionslosen" />
 		<text name="tc_help_lotInspections_1" text="Am Auktionstag kann dich ein Landwirt bitten, sein Wunschlos vor der Gebotsabgabe zu prüfen." />
 		<text name="tc_help_lotInspections_2_title" text="Durchführung" />

@@ -1680,6 +1680,7 @@
 		<text name="tc_disposalSkip_function" text="Where fly-tipped junk from a clearing job goes, and old parts taken off a machine with Advanced Damage System. Drop each piece in or right next to it and it's taken away. Every piece from a job, and every old part, costs a small tipping fee."/>
 		<text name="tc_logoSign_name" text="Company Sign"/>
 		<text name="tc_logoSign_function" text="A freestanding sign showing your company logo, or in single-player a design of your own. Put your square logo.dds in modSettings/FS25_TheContractor, and designs as square .dds images in its signs folder (see the README there). Reload the save to pick new designs."/>
+		<text name="tc_logoSignLarge_name" text="Large Company Sign"/>
 		<text name="tc_wallSign1m_name" text="Company Wall Sign (1 m)"/>
 		<text name="tc_wallSign3m_name" text="Company Wall Sign (3 m)"/>
 		<text name="tc_wallSign6m_name" text="Company Wall Sign (6 m)"/>
@@ -2527,7 +2528,7 @@
 		<text name="tc_help_planning_5_title" text="Due dates"/>
 		<text name="tc_help_planning_5" text="A job not finished by the end of its due day fails. See Quality, pay and failed jobs. Changing the days per month keeps every job's date: a job due in October is still due in October."/>
 		<text name="tc_help_planning_6_title" text="Your own fields"/>
-		<text name="tc_help_planning_6" text="New job puts your own staff and machines to work on one of your own fields. Pick the field, the work it can take now (or a harvest of a crop still growing, from when it should be ready), the crop for sowing, and when it's due. It's allocated like any other job, but nobody pays and nobody's let down: no reputation, no customer and no quality score, and nothing lost if it isn't done in time. The crew gets there and back quicker, and workers still learn from it. A hired crew carts a harvest to your silos, and stops when they're full. Nothing is done to the field first: a tedder or baler job needs its windrow lying there already. Cancel job removes one that isn't allocated yet (Manage job, when it could also be posted)."/>
+		<text name="tc_help_planning_6" text="New job puts your own staff and machines to work on one of your own fields. Pick the field, the work it can take now (or a harvest of a crop still growing, from when it should be ready), the crop for sowing, and when it's due. It's allocated like any other job, but nobody pays and nobody's let down: no reputation, no customer and no quality score, and nothing lost if it isn't done in time. The crew gets there and back quicker, and workers still learn from it. A hired crew carts a harvest to your silos, and stops when they're full. Nothing is done to the field first: a tedder or baler job needs its windrow lying there already. Plowing and cultivating can be done at any time, even into a ripe crop, and fertilizing or liming until the field's topped up, though fertilizer doesn't take on a ripe crop, nor lime on a growing one. Cancel job removes one that isn't allocated yet (Manage job, when it could also be posted)."/>
 		<text name="tc_help_planning_7_title" text="Posting work to other companies"/>
 		<text name="tc_help_planning_7" text="In multiplayer, a job on your own field can be posted to the other companies instead: choose it as you make the job, or Post job on one that isn't allocated. A price is suggested from what the work is worth, and you can ask less or more in 10% steps. Every other company gets the offer in its Inbox, to accept or decline, with no haggling, and the first to accept does it. Once it's done they invoice you, and a month later the money is taken from your account, whatever your balance. If they miss the deadline, nothing is owed. If nobody takes it on (everyone declines, or a day before it's due, or the day a crop still growing is ready), you're told and it's yours to do again. Withdraw post takes back one nobody has accepted. Taking on another company's posted job pays and earns reputation as any job does, but their field and crop are theirs: nothing is laid out or cleared up, and a hired crew carts a harvest to their silos."/>
 		<text name="tc_help_allocating_title" text="Allocating a crew"/>
@@ -2570,8 +2571,8 @@
 		<text name="tc_help_supplies_4" text="With Advanced Damage System, Supplies also lists its oils, coolant, grease and parts packs, and your spare parts."/>
 		<text name="tc_help_supplies_5_title" text="Soil &amp; Fertilizer"/>
 		<text name="tc_help_supplies_5" text="With Realistic Farming's Soil &amp; Fertilizer, fertilising jobs can also use its fertilisers (UAN, urea, ammonium nitrate, compost and the rest) and lime jobs its liquid lime. They're listed in Supplies whenever you have some in stock. Its insecticides, fungicides and gypsum aren't used: they don't do the work these jobs are for."/>
-		<text name="tc_help_supplies_6_title" text="Realistic Seeder"/>
-		<text name="tc_help_supplies_6" text="With Realistic Seeder, a sowing job can also use that mod's seed for the job's own crop, from its pallets, big bags, bags and seed silos. Seed for another crop isn't used: in the hopper it would sow that crop, so the job is put on hold until it's emptied. Each crop's seed is listed in Supplies whenever you have some in stock."/>
+		<text name="tc_help_supplies_6_title" text="Realistic Seeder and Real Seeders"/>
+		<text name="tc_help_supplies_6" text="With Realistic Seeder or Real Seeders, a sowing job can also use that mod's seed for the job's own crop, from its pallets, big bags, bags and seed silos. Seed for another crop isn't used: in the hopper it would sow that crop, so the job is put on hold until it's emptied. Each crop's seed is listed in Supplies whenever you have some in stock."/>
 		<text name="tc_help_logbook_title" text="The Logbook"/>
 		<text name="tc_help_logbook_1" text="The Logbook keeps the business's records. Jobs lists every completed and failed job; Vehicles lists every machine and what it's been doing."/>
 		<text name="tc_help_logbook_2_title" text="A job's log"/>
@@ -2706,7 +2707,7 @@
 		<text name="tc_help_spots_4_title" text="Farmers' yards"/>
 		<text name="tc_help_spots_4" text="Placed in a farmer's yard that no player owns (host or admin only), a spot or seat is for that yard's farmer instead."/>
 		<text name="tc_help_signs_title" text="Signs and your logo"/>
-		<text name="tc_help_signs_1" text="Show off your company with the freestanding Company Sign or a Company Wall Sign (1.5 m or 3 m square, at 1, 3 or 6 m up), from the construction menu's Contractor tab."/>
+		<text name="tc_help_signs_1" text="Show off your company with the freestanding Company Sign (1.8 m or 3.6 m square) or a Company Wall Sign (1.5 m or 3 m square, at 1, 3 or 6 m up), from the construction menu's Contractor tab."/>
 		<text name="tc_help_signs_2_title" text="Your logo"/>
 		<text name="tc_help_signs_2" text="Save a square logo.dds (or logo.png) in Documents, My Games, FarmingSimulator2025, modSettings, FS25_TheContractor. It shows on the Overview and your signs. The README there explains sizes and formats, and how to give one save its own logo."/>
 		<text name="tc_help_signs_3_title" text="Your own designs"/>
@@ -2826,7 +2827,7 @@
 		<text name="tc_help_breakdowns_2_title" text="Field breakdowns"/>
 		<text name="tc_help_breakdowns_2" text="Go out and inspect it, then quote from the Inbox as for a repair zone job. Some faults need only a tool box; others need a mobile workshop. Without the kit you can still take it on, but a hired mobile workshop does that part at their price."/>
 		<text name="tc_help_breakdowns_3_title" text="Favours"/>
-		<text name="tc_help_breakdowns_3" text="A farmer may ask you to fit a new part, such as a battery or an air filter, to one of their machines. There's no price to agree: take a part from your stock or buy one, fit it by hand before the day's out, and they pay back its list price. It's done for the goodwill."/>
+		<text name="tc_help_breakdowns_3" text="A farmer may ask you to fit a new part, such as a battery or an air filter, to one of their machines. There's no price to agree: take a part from your stock or buy one, fit it by hand before the day's out, and they pay back its list price within the month, never late. It's done for the goodwill."/>
 		<text name="tc_help_lotInspections_title" text="Auction lot inspections"/>
 		<text name="tc_help_lotInspections_1" text="On an auction's sale day, a farmer with their eye on a lot may ask you to look it over before they bid."/>
 		<text name="tc_help_lotInspections_2_title" text="Doing it"/>

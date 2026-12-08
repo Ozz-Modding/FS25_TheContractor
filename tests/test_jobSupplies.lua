@@ -402,3 +402,41 @@ test("a machine running one of our AI jobs counts before the poll has seen it", 
     g_currentMission.TheContractor.Dispatch.isOurAIJob = function() return false end
     assertEquals(TCJobSupplies.isContractVehicle(spreader), false, "a vanilla helper of the player's")
 end)
+
+-- Seed already in a picked seeder's hopper: the job can start without any
+-- in stock, so allocation doesn't warn about it.
+local function setupSowing(world)
+    TCEquipmentClass.SEED_TANK_FILL_TYPE = FillType.SEEDS
+    TCEquipmentClass.isJobImplement = function(vehicle)
+        return vehicle.spec_sowingMachine ~= nil or vehicle.spec_sprayer ~= nil
+    end
+    TheContractorJobGeneration.JOB_TYPES.sow = { implementSpec = "spec_sowingMachine" }
+    return TheContractorJobGeneration.JOB_TYPES.sow
+end
+
+local function addSeeder(world, level, fillType)
+    local seeder = world:addVehicle({ name = "Seeder",
+        fillUnits = { { capacity = 3000, level = level, fillType = fillType,
+            supported = { FillType.SEEDS, FillType.FERTILIZER } } } })
+    seeder.spec_sowingMachine = { fillUnitIndex = 1, seedFillType = FillType.SEEDS }
+    return seeder
+end
+
+test("a seeder with seed in its hopper has its tanks filled", function()
+    local world = setup()
+    local jobDef = setupSowing(world)
+
+    assertTrue(TCJobSupplies.areTanksFilled(jobDef, { addSeeder(world, 1270, FillType.SEEDS) }), "seed in")
+    assertTrue(not TCJobSupplies.areTanksFilled(jobDef, { addSeeder(world, 0) }), "empty")
+    assertTrue(not TCJobSupplies.areTanksFilled(jobDef, { addSeeder(world, 500, FillType.FERTILIZER) }),
+        "wrong fill")
+    assertTrue(not TCJobSupplies.areTanksFilled(jobDef, {}), "no machines")
+end)
+
+test("every tank has to hold something for the tanks to count as filled", function()
+    local world = setup()
+    local jobDef = setupSowing(world)
+
+    assertTrue(not TCJobSupplies.areTanksFilled(jobDef,
+        { addSeeder(world, 1270, FillType.SEEDS), addSeeder(world, 0) }), "one empty")
+end)

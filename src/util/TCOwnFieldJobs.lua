@@ -18,6 +18,10 @@
 --   - Precision Farming works as it always does on the farm's land
 --     (TCPrecisionFarming), so a spreading job is done once its crew's
 --     driven the field (TheContractorJobs.getDoneThreshold)
+--   - no contract treatment (204's posted jobs too): it's not a contract's
+--     farmland to other mods (TCFieldAccess, so FS25_MoistureSystem leaves
+--     the crop's moisture alone) nor on the mission map (TCJobFieldMask, so
+--     it grows and takes the combine's rain penalty)
 --   - workers grow at the base rate (Staff:rollWorkerGrowth), and it's in
 --     the logbook with no reputation, price or customer
 --
@@ -27,7 +31,11 @@
 -- isFieldEligible) except where those assume something laid out for the
 -- job: a sow job needs a bare field and the player picks its crop, from
 -- those plantable this month; a tedder or bale job (JOB_TYPES'
--- worksWindrow) needs its windrow already lying there. Its deadline is the
+-- worksWindrow) needs its windrow already lying there. Work vanilla only
+-- contracts for at one stage (plough and cultivate after a harvest, lime
+-- once it's run out, fertiliser on a growing crop) is offered whenever it
+-- would do something (JOB_TYPES' ownFieldRule, OWN_FIELD_RULES): it's the
+-- player's field and crop. Its deadline is the
 -- player's pick, from the day it can start (today, or for a harvest the
 -- crop's predicted ready day, 010) to the last day it's still doable
 -- (isDoableOnDay), at most DEADLINE_MONTHS on.
@@ -157,6 +165,63 @@ function TCOwnFieldJobs.findWindrow(field, jobDef, fruitTypeIndex)
     return nil
 end
 
+-- The top of a field density map's levels, or nil.
+local function getMaxLevel(densityMap)
+    local fieldGroundSystem = g_currentMission.fieldGroundSystem
+    if fieldGroundSystem == nil or fieldGroundSystem.getMaxValue == nil or densityMap == nil then
+        return nil
+    end
+    return fieldGroundSystem:getMaxValue(densityMap)
+end
+
+-- The JOB_TYPES ownFieldRule checks: whether the work would do something on
+-- the field as it is now, whatever vanilla's contracts would ask of it. The
+-- player can plough a ripe crop in or lime a field that isn't yet out of it.
+TCOwnFieldJobs.OWN_FIELD_RULES = {
+    -- Any crop or none, unless the ground's already as the job leaves it.
+    tillage = function(fieldState, jobDef)
+        for _, name in ipairs(jobDef.doneGroundTypes or {}) do
+            if FieldGroundType ~= nil and FieldGroundType[name] ~= nil and fieldState.groundType == FieldGroundType[name] then
+                return false
+            end
+        end
+        return true
+    end,
+    -- Where FSDensityMapUtil.updateFertilizerArea raises the spray level:
+    -- below its top, not on a ripe crop, and not where a fertiliser's down
+    -- already (vanilla's own FertilizeMission check; lime's spray type
+    -- doesn't count).
+    fertilize = function(fieldState)
+        local maxLevel = getMaxLevel(FieldDensityMap ~= nil and FieldDensityMap.SPRAY_LEVEL or nil)
+        if maxLevel == nil or fieldState.sprayLevel == nil or fieldState.sprayLevel >= maxLevel then
+            return false
+        end
+        local sprayType = fieldState.sprayType
+        if sprayType ~= nil and FieldSprayType ~= nil and sprayType ~= FieldSprayType.NONE and
+            sprayType ~= FieldSprayType.LIME then
+            return false
+        end
+        local fruitType = g_fruitTypeManager:getFruitTypeByIndex(fieldState.fruitTypeIndex)
+        return fruitType == nil or fieldState.growthState == nil or not fruitType:getIsHarvestReady(fieldState.growthState)
+    end,
+    -- Where FSDensityMapUtil.updateLimeArea raises the lime level: below its
+    -- top, on bare ground, a crop just sown or one cut (or withered), never
+    -- a growing or ripe one. A crop that grows on before the job's done
+    -- (cut grass regrowing) stops it being doable: the player's call.
+    lime = function(fieldState)
+        local maxLevel = getMaxLevel(FieldDensityMap ~= nil and FieldDensityMap.LIME_LEVEL or nil)
+        if maxLevel == nil or fieldState.limeLevel == nil or fieldState.limeLevel >= maxLevel then
+            return false
+        end
+        local fruitType = g_fruitTypeManager:getFruitTypeByIndex(fieldState.fruitTypeIndex)
+        local growthState = fieldState.growthState
+        if fruitType == nil or growthState == nil or growthState <= 1 then
+            return true
+        end
+        return fruitType.maxHarvestingGrowthState ~= nil and growthState > fruitType.maxHarvestingGrowthState
+    end,
+}
+
 -- Whether the field can have a job of this type now, by the rules above.
 -- For a worksWindrow type also the windrow it would work.
 local function getEligibility(farmId, field, jobDef)
@@ -179,6 +244,10 @@ local function getEligibility(farmId, field, jobDef)
         end
         local windrow = TCOwnFieldJobs.findWindrow(field, jobDef, fieldState.fruitTypeIndex)
         return windrow ~= nil, windrow
+    end
+    local rule = jobDef.ownFieldRule ~= nil and TCOwnFieldJobs.OWN_FIELD_RULES[jobDef.ownFieldRule] or nil
+    if rule ~= nil then
+        return rule(fieldState, jobDef)
     end
     return TheContractorJobGeneration.isFieldEligible(field, jobDef)
 end

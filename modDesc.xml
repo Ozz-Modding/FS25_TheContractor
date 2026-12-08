@@ -99,6 +99,7 @@ Credits:
         <storeItem xmlFilename="xml/yardBaySmall.xml" />
         <storeItem xmlFilename="xml/disposalSkip.xml" />
         <storeItem xmlFilename="xml/logoSign.xml" />
+        <storeItem xmlFilename="xml/logoSignLarge.xml" />
         <storeItem xmlFilename="xml/wallSign1m.xml" />
         <storeItem xmlFilename="xml/wallSign3m.xml" />
         <storeItem xmlFilename="xml/wallSign6m.xml" />

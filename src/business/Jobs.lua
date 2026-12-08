@@ -1491,6 +1491,21 @@ function TheContractorJobs:checkForCompletions()
     end
 end
 
+-- The farm's player-driven job being worked (allocated or in progress) on
+-- the field at (x, z), or nil: what a vanilla AI helper the player started
+-- there is working on (Dispatch:onPlayerAIStopped).
+function TheContractorJobs:getPlayerDrivenJobAt(farmId, x, z)
+    for _, state in ipairs({ TheContractorJob.STATE.ALLOCATED, TheContractorJob.STATE.IN_PROGRESS }) do
+        for _, job in ipairs(self:getJobsByState(farmId, state)) do
+            local field = job:isPlayerDriven() and g_fieldManager:getFieldById(job.fieldId) or nil
+            if field ~= nil and TCJoyriderRuts.isPointInside(x, z, TCJoyriderRuts.getFieldBoundary(field)) then
+                return job
+            end
+        end
+    end
+    return nil
+end
+
 -- Absolute in-game minutes (monotonic across days/years) - what a job's
 -- workStartedAt/completedAt are measured in (029).
 function TheContractorJobs.getGameMinutes()
@@ -1823,8 +1838,9 @@ end
 -- ever pays less than the full negotiated price.
 -- isForced (the tcJob state console command) skips the field-done and
 -- delivered checks: everything else happens as on a real finish.
--- courseFinished (184): the hired worker's AI has driven its whole course
--- (Dispatch:onAIJobStopped), which lowers the bar (getDoneThreshold).
+-- courseFinished (184): the job's AI helper has driven its whole course
+-- (Dispatch:onAIJobStopped, or onPlayerAIStopped for one the player
+-- started), which lowers the bar (getDoneThreshold).
 function TheContractorJobs:completeJob(job, isForced, courseFinished)
     if not g_currentMission:getIsServer() then
         return
@@ -1996,8 +2012,9 @@ function TheContractorJobs.isSpreadingJob(job)
 end
 
 -- The progress (0-100, as the player sees it) a job's field work counts as
--- done at: all of it, or less once a hired worker has driven the whole
--- course (184's spreading jobs lower still).
+-- done at: all of it, or less once an AI helper has driven the whole
+-- course, a hired worker's or one the player started on their own job
+-- (Dispatch:onPlayerAIStopped) (184's spreading jobs lower still).
 function TheContractorJobs.getDoneThreshold(job, courseFinished)
     if not courseFinished then
         return TheContractorJobs.COMPLETION_THRESHOLD_PERCENTAGE
@@ -2010,6 +2027,15 @@ function TheContractorJobs.getDoneThreshold(job, courseFinished)
             return 0
         end
         return TheContractorJobs.FINISHED_COURSE_THRESHOLD_PERCENTAGE
+    end
+    -- FS25_MoistureSystem's tedder leaves grass as grass until it's dry,
+    -- except on a contract's field (TCFieldAccess), which a player farm's
+    -- isn't: the fresh windrow a tedder job counts never goes, so the
+    -- course driven is the job done.
+    local jobDef = TheContractorJobGeneration.JOB_TYPES[job.jobType]
+    if jobDef ~= nil and jobDef.worksWindrow == "fresh" and TCFieldAccess.isOnPlayerField(job) and
+        TCMoistureSystem.isInstalled() then
+        return 0
     end
     return TheContractorJobs.FINISHED_COURSE_FIELD_THRESHOLD_PERCENTAGE
 end

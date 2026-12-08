@@ -107,8 +107,17 @@ end
 -- Mirrors SowMission:createModifier, against the fruit locked into `state`
 -- by resolveTargetFruitType below. growthState 1 is SowMission's own
 -- default (freshly sown, before any real growth tick) — the same value
--- vanilla checks for a completed sow pass.
-local function createSowModifier(state)
+-- vanilla checks for a completed sow pass. On a player farm's field the
+-- crop isn't held from growing (TCJobFieldMask), and the field was bare
+-- when the job was made, so the crop at any growth state is the job's.
+local function createSowModifier(state, job)
+    if job ~= nil and TCFieldAccess.isOnPlayerField(job) then
+        local modifier, filter = createFruitStateModifier(state.fruitTypeIndex, 1)
+        if filter ~= nil then
+            filter:setValueCompareParams(DensityValueCompareType.GREATER, 0)
+        end
+        return modifier, filter
+    end
     return createFruitStateModifier(state.fruitTypeIndex, 1)
 end
 

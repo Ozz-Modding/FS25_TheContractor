@@ -590,6 +590,25 @@ local function hasFillType(fillTypes, fillTypeIndex)
     return false
 end
 
+-- Whether every tank these machines would draw on for the job already
+-- holds one of its products (seed left in a seeder's hopper): the job can
+-- start with no stock at all, and goes on hold only once one runs dry.
+-- False with no tanks. job: for a sow job's crop (getTanks), optional.
+function TCJobSupplies.areTanksFilled(jobDef, vehicles, job)
+    local fruitTypeIndex = job ~= nil and getSeedCrop(jobDef, job) or nil
+    local tanks = TCJobSupplies.getTanks(jobDef, vehicles, fruitTypeIndex)
+    if #tanks == 0 then
+        return false
+    end
+    for _, tank in ipairs(tanks) do
+        if isTankOut(tank) or
+            not hasFillType(tank.fillTypes, tank.vehicle:getFillUnitFillType(tank.fillUnitIndex)) then
+            return false
+        end
+    end
+    return true
+end
+
 -- What to fill an empty tank with: whatever was in it last, if that's one
 -- of its products and the farm has some, else the product the farm has
 -- most of.
