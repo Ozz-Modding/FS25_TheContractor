@@ -284,6 +284,10 @@ Credits:
                     <title text="$l10n_tc_help_planning_6_title"/>
                     <text text="$l10n_tc_help_planning_6"/>
                 </paragraph>
+                <paragraph>
+                    <title text="$l10n_tc_help_planning_7_title"/>
+                    <text text="$l10n_tc_help_planning_7"/>
+                </paragraph>
             </page>
             <page title="$l10n_tc_help_allocating_title" iconSliceId="tcHelpIcons.allocating">
                 <paragraph>

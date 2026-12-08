@@ -36,9 +36,20 @@
 -- With the lateInvoices setting off, invoiceJob pays on the spot (the
 -- pre-049 behaviour) and no invoice is kept. Invoices already issued still
 -- run their course.
+--
+-- 204: an invoice for another farm's posted job (TCOwnJobPosting) names
+-- that farm as its payerFarmId. It's always due exactly a month on
+-- (whatever the lateInvoices setting, with no late or bad debt roll and no
+-- administrator's say), and paid that day: the payer's money is taken
+-- (under TC_CONTRACT_WORK, whatever its balance) and the contractor paid.
+-- A payer deleted with it unpaid is liquidated (liquidate): the contractor
+-- is paid there and then, and the invoice marked liquidated.
 
 TheContractorFinances = {}
 TheContractorFinances_mt = Class(TheContractorFinances)
+
+table.insert(FinanceStats.statNames, "tcContractWork")
+FinanceStats.statNameToIndex["tcContractWork"] = #FinanceStats.statNames
 
 TheContractorFinances.STATUS = {
     OUTSTANDING = "outstanding",
@@ -102,6 +113,10 @@ function TheContractorFinances.new()
     -- disposal }
     self.yearStatsByFarm = {}
 
+    -- 204: a posting farm paying a contractor's invoice.
+    MoneyType.TC_CONTRACT_WORK = MoneyType.register("tcContractWork", "tc_moneyType_contractWork")
+    MoneyType.LAST_ID = MoneyType.LAST_ID + 1
+
     return self
 end
 
@@ -149,6 +164,21 @@ function TheContractorFinances:getSettledInvoices(farmId)
             return a.settledDay > b.settledDay
         end
         return a.id > b.id
+    end)
+    return result
+end
+
+-- 204: the unpaid invoices another farm's to pay (payerFarmId), oldest
+-- due first.
+function TheContractorFinances:getUnpaidInvoicesOwedBy(payerFarmId)
+    local result = {}
+    for _, invoice in pairs(self.invoicesById) do
+        if invoice.payerFarmId == payerFarmId and invoice.settledDay == nil then
+            table.insert(result, invoice)
+        end
+    end
+    table.sort(result, function(a, b)
+        return a.id < b.id
     end)
     return result
 end
@@ -257,6 +287,12 @@ function TheContractorFinances:invoiceJob(job)
     end
     self:addToYearStats(job.farmId, "invoiced", amount)
 
+    -- 204: another farm's posted job, on its own terms.
+    if job.customerFarmId ~= nil then
+        self:invoicePostedJob(job, amount)
+        return
+    end
+
     if not g_currentMission.TheContractor.Settings:get("lateInvoices") then
         g_currentMission:addMoney(amount, job.farmId, MoneyType.TC_JOB_PAYOUT, true, true)
         self:addToYearStats(job.farmId, "received", amount)
@@ -310,6 +346,36 @@ function TheContractorFinances:invoiceJob(job)
         isBadDebt and "bad debt" or (isLate and ("late, pays day " .. paymentDay) or "on time"), habit.key)
 end
 
+-- 204: due exactly a month on and paid that day, by the farm it was for.
+-- Server-only, from invoiceJob.
+function TheContractorFinances:invoicePostedJob(job, amount)
+    local today = g_currentMission.environment.currentMonotonicDay
+    local dueDay = math.max(today + 1, TCCalendar.addMonths(today, 1))
+    local invoice = {
+        id = self.nextInvoiceId,
+        farmId = job.farmId,
+        jobId = job.id,
+        amount = amount,
+        issuedDay = today,
+        dueDay = dueDay,
+        status = TheContractorFinances.STATUS.OUTSTANDING,
+        settledDay = nil,
+        paymentDay = dueDay,
+        isBadDebt = false,
+        isLate = false,
+        payerFarmId = job.customerFarmId,
+    }
+    self:applyInvoiceIssued(invoice)
+    job.invoiceDueDay = dueDay
+
+    if g_server ~= nil then
+        g_server:broadcastEvent(TCInvoiceIssuedEvent.new(invoice))
+    end
+
+    TCLog.info("TheContractor: farm %d invoice %d for job %d: %.0f to farm %d, due and paid day %d", invoice.farmId,
+        invoice.id, invoice.jobId, amount, invoice.payerFarmId, dueDay)
+end
+
 -- 161, every machine (TCCalendarChange): an unsettled invoice's days
 -- moved to the same dates - its due day (and the job's copy, shown in its
 -- summary), and on the server the day it'll really be paid and the day a
@@ -344,19 +410,22 @@ function TheContractorFinances:setInvoiceStatus(invoice, status)
         settledDay = g_currentMission.environment.currentMonotonicDay
     end
 
-    self:applyInvoiceStatus(invoice.id, status, settledDay, invoice.pursuitStartDay, invoice.pursuitFee)
+    self:applyInvoiceStatus(invoice.id, status, settledDay, invoice.pursuitStartDay, invoice.pursuitFee,
+        invoice.liquidated)
 
     if g_server ~= nil then
         g_server:broadcastEvent(TCInvoiceStatusChangedEvent.new(invoice.id, status, settledDay,
-            invoice.pursuitStartDay, invoice.pursuitFee))
+            invoice.pursuitStartDay, invoice.pursuitFee, invoice.liquidated))
     end
 end
 
 -- The actual status change, run on whichever machine (server, or a client
 -- receiving TCInvoiceStatusChangedEvent) is applying it. Tells the farm's
 -- player when one's paid. pursuitStartDay/pursuitFee (053) are nil for an
--- invoice that was never pursued.
-function TheContractorFinances:applyInvoiceStatus(invoiceId, status, settledDay, pursuitStartDay, pursuitFee)
+-- invoice that was never pursued. liquidated (204): paid as its payer's
+-- farm was deleted.
+function TheContractorFinances:applyInvoiceStatus(invoiceId, status, settledDay, pursuitStartDay, pursuitFee,
+                                                  liquidated)
     local invoice = self.invoicesById[invoiceId]
     if invoice == nil then
         return
@@ -366,11 +435,13 @@ function TheContractorFinances:applyInvoiceStatus(invoiceId, status, settledDay,
     invoice.settledDay = settledDay
     invoice.pursuitStartDay = pursuitStartDay
     invoice.pursuitFee = pursuitFee
+    invoice.liquidated = liquidated == true or nil
 
     if status == TheContractorFinances.STATUS.PAID and g_client ~= nil and
         g_currentMission:getFarmId() == invoice.farmId then
         g_currentMission:addIngameNotification(FSBaseMission.INGAME_NOTIFICATION_OK,
-            string.format(g_i18n:getText("tc_finances_paidNotification"), self:getInvoiceTitle(invoice),
+            string.format(g_i18n:getText(invoice.liquidated and "tc_finances_liquidatedNotification" or
+                "tc_finances_paidNotification"), self:getInvoiceTitle(invoice),
                 g_i18n:formatMoney(invoice.amount, 0, true, true)))
     end
 end
@@ -391,6 +462,13 @@ end
 function TheContractorFinances:payInvoice(invoice)
     local wasPursued = invoice.status == TheContractorFinances.STATUS.PURSUING
 
+    -- 204: the farm it was for pays it, whatever its balance (liquidated:
+    -- its farm's gone, money and all).
+    if invoice.payerFarmId ~= nil and not invoice.liquidated then
+        g_currentMission:addMoney(-invoice.amount, invoice.payerFarmId, MoneyType.TC_CONTRACT_WORK, true, true)
+        TCLog.info("TheContractor: farm %d paid farm %d's invoice %d (%.0f)", invoice.payerFarmId, invoice.farmId,
+            invoice.id, invoice.amount)
+    end
     g_currentMission:addMoney(invoice.amount, invoice.farmId, MoneyType.TC_JOB_PAYOUT, true, true)
     self:addToYearStats(invoice.farmId, "received", invoice.amount)
     self:setInvoiceStatus(invoice, TheContractorFinances.STATUS.PAID)
@@ -402,6 +480,21 @@ function TheContractorFinances:payInvoice(invoice)
             "tc_legal_recoveredTitle", "tc_legal_recoveredBody", self:getPursuitMessageArgs(invoice), nil,
             { invoiceId = invoice.id })
     end
+end
+
+-- Server (204), as a farm's deleted (TCOwnJobPosting.onFarmDeleted), before
+-- it's forgotten: every unpaid invoice it owes is paid to its contractor
+-- now, from nobody (the farm's money went with it), and marked liquidated.
+-- Returns how many.
+function TheContractorFinances:liquidate(payerFarmId)
+    local invoices = self:getUnpaidInvoicesOwedBy(payerFarmId)
+    for _, invoice in ipairs(invoices) do
+        invoice.liquidated = true
+        TCLog.info("TheContractor: farm %d was deleted owing farm %d invoice %d (%.0f), paid in liquidation",
+            payerFarmId, invoice.farmId, invoice.id, invoice.amount)
+        self:payInvoice(invoice)
+    end
+    return #invoices
 end
 
 -- Server-only. isAutomatic: written off by the daily tick rather than by
@@ -640,6 +733,9 @@ function TheContractorFinances.writeInvoice(streamId, invoice)
     streamWriteInt32(streamId, invoice.settledDay or -1)
     streamWriteInt32(streamId, invoice.pursuitStartDay or -1)
     streamWriteFloat32(streamId, invoice.pursuitFee or 0)
+    -- 204. 0 stands in for "no payer farm".
+    streamWriteInt32(streamId, invoice.payerFarmId or 0)
+    streamWriteBool(streamId, invoice.liquidated == true)
 end
 
 function TheContractorFinances.readInvoice(streamId)
@@ -655,6 +751,9 @@ function TheContractorFinances.readInvoice(streamId)
         pursuitStartDay = streamReadInt32(streamId),
         pursuitFee = streamReadFloat32(streamId),
     }
+    local payerFarmId = streamReadInt32(streamId)
+    invoice.payerFarmId = payerFarmId ~= 0 and payerFarmId or nil
+    invoice.liquidated = streamReadBool(streamId) or nil
     if invoice.settledDay < 0 then
         invoice.settledDay = nil
     end
@@ -682,11 +781,15 @@ end
 
 -- Persistence ------------------------------------------------------------------
 
--- A farm deleted in multiplayer (TCFarmDeletion), on every machine.
+-- A farm deleted in multiplayer (TCFarmDeletion), on every machine. 204:
+-- an invoice it was the payer of (already liquidated on the server) names
+-- it no more, or the next farm made with its id would look to owe it.
 function TheContractorFinances:forgetFarm(farmId)
     for id, invoice in pairs(self.invoicesById) do
         if invoice.farmId == farmId then
             self.invoicesById[id] = nil
+        elseif invoice.payerFarmId == farmId then
+            invoice.payerFarmId = nil
         end
     end
     self.yearStatsByFarm[farmId] = nil
@@ -723,6 +826,9 @@ function TheContractorFinances:loadFromXMLFile(xmlFile)
             pursuitStartDay = getXMLInt(xmlFile, key .. "#pursuitStartDay"),
             pursuitFee = getXMLFloat(xmlFile, key .. "#pursuitFee"),
             pursuitResolveDay = getXMLInt(xmlFile, key .. "#pursuitResolveDay"),
+            -- 204.
+            payerFarmId = getXMLInt(xmlFile, key .. "#payerFarmId"),
+            liquidated = getXMLBool(xmlFile, key .. "#liquidated") or nil,
         })
 
         index = index + 1
@@ -783,6 +889,13 @@ function TheContractorFinances:saveToXmlFile(xmlFile)
             end
             if invoice.pursuitResolveDay ~= nil then
                 setXMLInt(xmlFile, key .. "#pursuitResolveDay", invoice.pursuitResolveDay)
+            end
+            -- 204.
+            if invoice.payerFarmId ~= nil then
+                setXMLInt(xmlFile, key .. "#payerFarmId", invoice.payerFarmId)
+            end
+            if invoice.liquidated then
+                setXMLBool(xmlFile, key .. "#liquidated", true)
             end
             index = index + 1
         end
@@ -858,6 +971,12 @@ function TheContractorFinances.registerConsoleCommands()
                         outcome = string.format("%s; pursued since day %d (%s), resolves day %d", outcome,
                             invoice.pursuitStartDay or -1, (invoice.pursuitFee or 0) == 0 and "legal cover" or
                             string.format("solicitor, fee %.0f", invoice.pursuitFee), invoice.pursuitResolveDay or -1)
+                    end
+                    if invoice.payerFarmId ~= nil then
+                        outcome = string.format("%s; farm %d pays it", outcome, invoice.payerFarmId)
+                    end
+                    if invoice.liquidated then
+                        outcome = outcome .. "; liquidated"
                     end
                     table.insert(lines, string.format("#%d job %d: %.0f, issued day %d, due day %d, %s (%s)", invoice.id,
                         invoice.jobId, invoice.amount, invoice.issuedDay, invoice.dueDay, invoice.status, outcome))

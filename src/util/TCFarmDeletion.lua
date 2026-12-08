@@ -14,7 +14,9 @@
 --
 -- Anything new that holds state by farm adds a forgetFarm(farmId, jobIds) to
 -- its subsystem and its key to SUBSYSTEMS. jobIds is the farm's jobs' ids,
--- taken before any of them goes, for state kept by job.
+-- taken before any of them goes, for state kept by job. 204's posted jobs
+-- (TCOwnJobPosting, kept on the jobs, so no subsystem of their own) settle
+-- up first (onFarmDeleted) and forget the farm with the rest (forgetFarm).
 
 TCFarmDeletion = {}
 
@@ -45,6 +47,8 @@ function TCFarmDeletion:onFarmDeleted(farmId)
     end
 
     TCLog.info("TheContractor: farm %d was deleted, forgetting its company", farmId)
+    -- 204: what it owes paid, its posts ended, posts it took on given back.
+    TCOwnJobPosting.onFarmDeleted(farmId)
     for _, job in ipairs(tc.Jobs:getAllJobs(farmId)) do
         TCHaulage.stopDelivery(job)
         -- Bales, windrow or a pile laid out on the customer's field.
@@ -70,6 +74,7 @@ function TCFarmDeletion.forgetFarm(farmId)
         TCJobProgress.clearJob(job.id)
     end
 
+    TCOwnJobPosting.forgetFarm(farmId)
     for _, key in ipairs(TCFarmDeletion.SUBSYSTEMS) do
         local subsystem = tc[key]
         if subsystem ~= nil and subsystem.forgetFarm ~= nil then

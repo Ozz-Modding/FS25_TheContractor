@@ -213,8 +213,9 @@ end
 
 -- A job's customer id (see the file header), or nil for none.
 function TheContractorFarmers:getCustomerIdForJob(job)
-    -- 203: the farm's own field is nobody's job.
-    if job.ownField then
+    -- 203: the farm's own field is nobody's job. 204: a posted job's is a
+    -- player farm's.
+    if job.ownField or job.postedJob ~= nil or job.customerFarmId ~= nil or job.customerFarmGone then
         return nil
     end
     if job.workshop ~= nil then
@@ -609,7 +610,8 @@ end
 -- Server, at setUp (before any client joins, so nobody needs telling): a
 -- logbook entry from before 111 has no customer, so it gets one the way a
 -- job would from its field (or the official for an offField job). A
--- workshop entry (100) has none, nor (203) one for the farm's own field.
+-- workshop entry (100) has none, nor (203) one for the farm's own field,
+-- nor (204) one for another farm's posted job.
 function TheContractorFarmers:linkLogbook()
     local logbook = g_currentMission.TheContractor.Logbook
     if logbook == nil then
@@ -618,7 +620,8 @@ function TheContractorFarmers:linkLogbook()
     local count = 0
     for _, farmEntries in pairs(logbook.jobEntriesByFarm) do
         for _, entry in pairs(farmEntries) do
-            if entry.customerId == nil and entry.location == nil and not entry.ownField then
+            if entry.customerId == nil and entry.location == nil and not entry.ownField and
+                    entry.customerFarmName == nil then
                 local jobDef = TheContractorJobGeneration.JOB_TYPES[entry.jobType]
                 if jobDef ~= nil and jobDef.offField then
                     entry.customerId = self.officialId

@@ -1494,14 +1494,13 @@ function TheContractorJobGeneration:isDoableOnDay(field, jobDef, day, fruitTypeI
     return true
 end
 
--- Base price follows vanilla's own AbstractFieldMission:getReward formula
--- (rewardPerHa * areaHa * (1.3 - 0.1 * economicDifficulty)), then layers in
--- reputation, required skill and a small random spread (see the pricing
--- constants above). A straw delivery (067) swaps rewardPerHa * areaHa for
--- getStrawDeliveryReward to its deliveryStation, and a job paid per piece
--- (075's rewardPerItem) rewardPerItem * itemCount.
-function TheContractorJobGeneration:estimatePrice(field, jobDef, farmId, requiredSkillLevel, deliveryStation,
-                                                  itemCount)
+-- The work's worth before anything about the contractor: vanilla's own
+-- AbstractFieldMission:getReward formula (rewardPerHa * areaHa * (1.3 - 0.1
+-- * economicDifficulty)). A straw delivery (067) swaps rewardPerHa * areaHa
+-- for getStrawDeliveryReward to its deliveryStation, and a job paid per
+-- piece (075's rewardPerItem) rewardPerItem * itemCount. 204's posted jobs
+-- are priced from it too (TCOwnJobPosting.getSuggestedPriceFor).
+function TheContractorJobGeneration.getBasePrice(field, jobDef, deliveryStation, itemCount)
     local difficultyMultiplier = 1.3 - 0.1 * g_currentMission.missionInfo.economicDifficulty
     local reward
     if jobDef.rewardPerItem ~= nil then
@@ -1511,7 +1510,14 @@ function TheContractorJobGeneration:estimatePrice(field, jobDef, farmId, require
     else
         reward = TheContractorJobGeneration.getRewardPerHa(jobDef) * (field:getAreaHa() or 1)
     end
-    local basePrice = reward * difficultyMultiplier
+    return reward * difficultyMultiplier
+end
+
+-- Base price (getBasePrice), then layers in reputation, required skill and
+-- a small random spread (see the pricing constants above).
+function TheContractorJobGeneration:estimatePrice(field, jobDef, farmId, requiredSkillLevel, deliveryStation,
+                                                  itemCount)
+    local basePrice = TheContractorJobGeneration.getBasePrice(field, jobDef, deliveryStation, itemCount)
 
     local standing = g_currentMission.TheContractor.Reputation:getStanding(farmId)
     local reputationMultiplier = TheContractorJobGeneration.MIN_REPUTATION_PRICE_MULTIPLIER +

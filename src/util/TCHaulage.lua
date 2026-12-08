@@ -773,11 +773,14 @@ function TCHaulage.storeOwnCrop(farmId, fillTypeIndex, liters)
     return stored
 end
 
--- Whether a harvest job's crop is the farm's own, carted home by a hired
--- crew (203): work on the farm's own field with a worker on the combine.
+-- Whether a harvest job's crop is a player farm's, carted to its silos by
+-- a hired crew (203): work on the farm's own field (or, 204, another
+-- farm's posted job, whose crop is that farm's) with a worker on the
+-- combine.
 function TCHaulage.isOwnCropJob(job)
     local jobDef = TheContractorJobGeneration.JOB_TYPES[job.jobType]
-    return job.ownField == true and jobDef ~= nil and jobDef.cropDependent == true and job.assignedWorkerId ~= nil
+    return (job.ownField == true or job.customerFarmId ~= nil) and jobDef ~= nil and jobDef.cropDependent == true and
+        job.assignedWorkerId ~= nil
 end
 
 -- 203: the job's combine with crop in it to cart home, and how much: the
@@ -811,7 +814,7 @@ local function cartOwnCrop(job, isFinal)
         local vehicle = NetworkUtil.getObject(vehicleId)
         local fillUnitIndex, level, capacity = getOwnCropLoad(vehicle, fillTypeIndex)
         if fillUnitIndex ~= nil and level >= math.max(capacity * emptyRatio, 0.001) then
-            local stored = TCHaulage.storeOwnCrop(job.farmId, fillTypeIndex, level)
+            local stored = TCHaulage.storeOwnCrop(job:getFieldFarmId(), fillTypeIndex, level)
             if stored > 0 then
                 vehicle:addFillUnitFillLevel(vehicle:getOwnerFarmId(), fillUnitIndex, -stored, fillTypeIndex,
                     ToolType.UNDEFINED, nil)
@@ -824,8 +827,8 @@ end
 
 -- 203: why an own-field harvest's crew has to stop, or nil: its combine's
 -- past AUTO_EMPTY_FILL_RATIO and the farm's silos have no room for any of
--- it. Returns TCJobSupplies' NO_STORAGE status and the crop's fill type
--- name.
+-- it. Returns TCJobSupplies' NO_STORAGE status (204: NO_CUSTOMER_STORAGE,
+-- the posting farm's silos) and the crop's fill type name.
 function TCHaulage.getOwnCropHold(job)
     if not TCHaulage.isOwnCropJob(job) then
         return nil
@@ -839,8 +842,10 @@ function TCHaulage.getOwnCropHold(job)
     for _, vehicleId in ipairs(job.assignedEquipmentIds) do
         local _, level, capacity = getOwnCropLoad(NetworkUtil.getObject(vehicleId), fillTypeIndex)
         if level ~= nil and level >= capacity * TCHaulage.AUTO_EMPTY_FILL_RATIO and
-            TCHaulage.getOwnCropRoom(job.farmId, fillTypeIndex) <= 0 then
-            return TCJobSupplies.STATUS.NO_STORAGE, g_fillTypeManager:getFillTypeNameByIndex(fillTypeIndex)
+            TCHaulage.getOwnCropRoom(job:getFieldFarmId(), fillTypeIndex) <= 0 then
+            local status = job:isPostedJob() and TCJobSupplies.STATUS.NO_CUSTOMER_STORAGE or
+                TCJobSupplies.STATUS.NO_STORAGE
+            return status, g_fillTypeManager:getFillTypeNameByIndex(fillTypeIndex)
         end
     end
     return nil
@@ -887,10 +892,12 @@ end
 -- (auto-empty), rather than the player's to deliver: every harvest job but
 -- a player-driven haulage one. A player-driven harvest without haulage
 -- included is the customer's crop too - the player only combines it.
--- 203: never on the farm's own field, where the crop is the farm's.
+-- 203: never on the farm's own field, where the crop is the farm's (204:
+-- nor a posted job's, the posting farm's crop).
 function TCHaulage.isCustomerCropJob(job)
     local jobDef = TheContractorJobGeneration.JOB_TYPES[job.jobType]
-    return jobDef ~= nil and jobDef.cropDependent == true and not job:needsPlayerDelivery() and job.ownField ~= true
+    return jobDef ~= nil and jobDef.cropDependent == true and not job:needsPlayerDelivery() and
+        job.ownField ~= true and job.customerFarmId == nil
 end
 
 local function autoEmptyHarvesters()

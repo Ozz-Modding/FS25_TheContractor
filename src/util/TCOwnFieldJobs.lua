@@ -35,7 +35,9 @@
 -- Made and cancelled through TCOwnFieldJobEvent (a request with a token,
 -- answered to the requester alone, as 201's agency does). Every machine can
 -- work out the options from its own field state for the menu; the server
--- checks the request again.
+-- checks the request again. 204: the same request posts one to the other
+-- companies (POST, or CREATE with a price), or takes a post back
+-- (WITHDRAW): see TCOwnJobPosting.
 
 TCOwnFieldJobs = {}
 
@@ -49,6 +51,9 @@ TCOwnFieldJobs.MIN_WINDROW_LITERS = 500
 TCOwnFieldJobs.KIND = {
     CREATE = 1,
     REMOVE = 2,
+    -- 204.
+    POST = 3,
+    WITHDRAW = 4,
 }
 
 -- Client: answers to this machine's requests, by token (takeAnswer).
@@ -301,13 +306,24 @@ end
 
 -- Server: makes the job, already accepted. Returns the job, or nil and why
 -- not (getRequestProblem's key). fruitTypeName: a sow job's crop.
-function TCOwnFieldJobs.create(farmId, fieldId, jobType, fruitTypeName, deadlineDay)
+-- pricePercent (204): posted to the other companies as it's made, at that
+-- percentage of the suggested price (TCOwnJobPosting).
+function TCOwnFieldJobs.create(farmId, fieldId, jobType, fruitTypeName, deadlineDay, pricePercent)
     if not g_currentMission:getIsServer() then
         return nil, "tc_ownJob_problemNotNow"
     end
     local problem, option = TCOwnFieldJobs.getRequestProblem(farmId, fieldId, jobType, fruitTypeName, deadlineDay)
     if problem ~= nil then
         return nil, problem
+    end
+    if pricePercent ~= nil then
+        problem = TCOwnJobPosting.getNewPostProblem(farmId, deadlineDay, option.days.readyDay)
+        if problem == nil and not TCOwnJobPosting.isValidPercent(pricePercent) then
+            problem = "tc_postJob_problemPrice"
+        end
+        if problem ~= nil then
+            return nil, problem
+        end
     end
     local tc = g_currentMission.TheContractor
     local field = g_fieldManager:getFieldById(fieldId)
@@ -329,6 +345,13 @@ function TCOwnFieldJobs.create(farmId, fieldId, jobType, fruitTypeName, deadline
     TCLog.info("TheContractor: farm %d made its own job %d (%s%s) on field %d, due day %d%s", farmId, job.id, jobType,
         recordedFruitTypeName ~= nil and (", " .. recordedFruitTypeName) or "", fieldId, deadlineDay,
         option.days.readyDay ~= nil and string.format(", ready day %d", option.days.readyDay) or "")
+    if pricePercent ~= nil then
+        problem = TCOwnJobPosting.post(farmId, job.id, pricePercent)
+        if problem ~= nil then
+            g_currentMission.TheContractor.Jobs:removeJob(job)
+            return nil, problem
+        end
+    end
     return job
 end
 
@@ -340,6 +363,10 @@ function TCOwnFieldJobs.getRemoveProblem(job)
     end
     if not job:isOwnField() then
         return "tc_ownJob_problemNotOwnField"
+    end
+    -- 204: a post's taken back first, and one taken on is the contractor's.
+    if job:isPostedOut() then
+        return "tc_postJob_problemPosted"
     end
     if job.state ~= TheContractorJob.STATE.ACCEPTED then
         return "tc_ownJob_problemRemoveState"
@@ -368,18 +395,24 @@ end
 function TCOwnFieldJobs.handleRequest(request)
     if request.kind == TCOwnFieldJobs.KIND.CREATE then
         local job, problem = TCOwnFieldJobs.create(request.farmId, request.fieldId, request.jobType,
-            request.fruitTypeName, request.deadlineDay)
+            request.fruitTypeName, request.deadlineDay, request.pricePercent)
         return problem, job ~= nil and job.id or nil
     elseif request.kind == TCOwnFieldJobs.KIND.REMOVE then
         return TCOwnFieldJobs.remove(request.farmId, request.jobId), request.jobId
+    elseif request.kind == TCOwnFieldJobs.KIND.POST then
+        return TCOwnJobPosting.post(request.farmId, request.jobId, request.pricePercent), request.jobId
+    elseif request.kind == TCOwnFieldJobs.KIND.WITHDRAW then
+        return TCOwnJobPosting.withdraw(request.farmId, request.jobId), request.jobId
     end
     return "tc_ownJob_problemNotNow", nil
 end
 
 -- Asks the server, and returns the token its answer comes back under
 -- (takeAnswer). The host answers itself straight away. request: { kind,
--- farmId, fieldId, jobType, fruitTypeName, deadlineDay } to make one,
--- { kind, farmId, jobId } to take one back.
+-- farmId, fieldId, jobType, fruitTypeName, deadlineDay, pricePercent (204:
+-- posted as it's made) } to make one, { kind, farmId, jobId } to take one
+-- back or withdraw its post, { kind, farmId, jobId, pricePercent } to post
+-- one.
 function TCOwnFieldJobs.request(request)
     local token = TCOwnFieldJobs.nextToken
     TCOwnFieldJobs.nextToken = TCOwnFieldJobs.nextToken + 1

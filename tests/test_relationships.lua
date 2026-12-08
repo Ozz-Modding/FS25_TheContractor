@@ -34,7 +34,8 @@ local function setup()
     world.standing = 0
     tc.Reputation = { getStanding = function() return world.standing end }
     -- 129: a miss can leave the customer poor, so they complain.
-    TCCalendar.getPeriodIndex = function() return 1 end
+    world.period = 1
+    TCCalendar.getPeriodIndex = function() return world.period end
     g_fieldManager = { getFieldById = function() return nil end }
     tc.Inbox = { removeMessagesForJob = function() end, postMessage = function() end }
     tc.Jobs = TheContractorJobs.new()
@@ -150,18 +151,58 @@ test("scores are clamped, and the clients get the absolute score", function()
     assertEquals(#world.events, count, "nothing sent when nothing changes")
 end)
 
-test("every month both good and bad drift back towards neutral, and stop there", function()
+-- Months on from the last dealing, to the first that drifts.
+local function passQuietMonths(world)
+    world.period = world.period + TheContractorRelationships.QUIET_MONTHS
+end
+
+test("once left alone, both good and bad drift back towards neutral, and stop there", function()
     local world, relationships = setup()
     local step = TheContractorRelationships.DRIFT_PER_MONTH
     relationships:adjust(1, 5, 20)
     relationships:adjust(1, 6, -20)
     relationships:adjust(2, 5, step - 2)
 
+    passQuietMonths(world)
     relationships:drift()
     assertEquals(relationships:getScore(1, 5), 20 - step)
     assertEquals(relationships:getScore(1, 6), -20 + step)
     assertEquals(relationships:getScore(2, 5), 0, "not past neutral")
     assertEquals(relationships.scores[2][5], nil, "a neutral score isn't kept")
+    assertEquals(relationships:getLastDealing(2, 5), nil, "nor its last dealing")
+
+    world.period = world.period + 1
+    relationships:drift()
+    assertEquals(relationships:getScore(1, 5), 20 - 2 * step, "the drift doesn't restart the quiet months")
+end)
+
+test("a customer worked for lately keeps their opinion", function()
+    local world, relationships = setup()
+    local R = TheContractorRelationships
+    relationships:adjust(1, 5, 20)
+    relationships:adjust(1, 6, 20)
+
+    world.period = world.period + R.QUIET_MONTHS - 1
+    relationships:drift()
+    assertEquals(relationships:getScore(1, 5), 20, "not quiet long enough")
+
+    relationships:adjust(1, 5, 0, "completed")
+    world.period = world.period + 1
+    relationships:drift()
+    assertEquals(relationships:getScore(1, 5), 20, "any dealing restarts the quiet months, even one that moves nothing")
+    assertEquals(relationships:getScore(1, 6), 20 - R.DRIFT_PER_MONTH)
+end)
+
+test("a score from before dealings were kept starts its quiet months at the next drift", function()
+    local world, relationships = setup()
+    relationships.scores[1] = { [5] = 20 }
+
+    relationships:drift()
+    assertEquals(relationships:getScore(1, 5), 20)
+    assertEquals(relationships:getLastDealing(1, 5), world.period)
+    passQuietMonths(world)
+    relationships:drift()
+    assertEquals(relationships:getScore(1, 5), 20 - TheContractorRelationships.DRIFT_PER_MONTH)
 end)
 
 test("a customer who has fallen out offers no work until the drift brings them back", function()
@@ -174,6 +215,7 @@ test("a customer who has fallen out offers no work until the drift brings them b
     assertTrue(not relationships:refuses(2, 5), "only with that farm")
     assertTrue(not relationships:refuses(1, nil), "nobody never refuses")
 
+    passQuietMonths(world)
     relationships:drift()
     assertTrue(not relationships:refuses(1, 5))
     assertTrue(relationships:getOfferWeight(1, 5) > 0)
@@ -217,6 +259,7 @@ test("relationships survive a save and a client join, and a new company starts a
     local loaded = TheContractorRelationships.new()
     loaded:loadFromXMLFile(xmlFile)
     assertEquals(loaded:getScore(1, 5), 30)
+    assertEquals(loaded:getLastDealing(1, 5), world.period)
     assertEquals(loaded:getScore(1, 6), -45)
     assertEquals(loaded:getScore(2, 5), 12)
 

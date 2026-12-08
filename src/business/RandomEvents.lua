@@ -527,7 +527,8 @@ end
 -- Whether job events can happen on the job at all (JOB_TYPES' noJobEvents).
 function TheContractorRandomEvents.canHaveJobEvents(job)
     -- 203: work on the farm's own field is nobody's job to have stories of.
-    if job.ownField then
+    -- 204: nor another farm's posted job (its events are about farmers).
+    if job.ownField or job.customerFarmId ~= nil or job.customerFarmGone then
         return false
     end
     local jobDef = TheContractorJobGeneration ~= nil and TheContractorJobGeneration.JOB_TYPES[job.jobType] or nil

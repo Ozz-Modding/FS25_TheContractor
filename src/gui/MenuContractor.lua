@@ -582,7 +582,10 @@ function MenuContractor:initialize()
         self.btnJobDetails }
     -- 203: a job on one of the farm's own fields, whatever's highlighted,
     -- and cancelling a highlighted one that's not yet allocated. Added to
-    -- the sets above by getJobsButtonInfo.
+    -- the sets above by getJobsButtonInfo. 204: posting one to the other
+    -- companies or taking a post back share the cancel button's slot (the
+    -- bar's full): one action shows as itself, more as Manage job
+    -- (onClickOwnJob).
     self.btnNewOwnJob = {
         inputAction = InputAction.MENU_EXTRA_2,
         text = g_i18n:getText("tc_ownJob_newButton"),
@@ -590,11 +593,11 @@ function MenuContractor:initialize()
             self:onClickNewOwnJob()
         end
     }
-    self.btnRemoveOwnJob = {
+    self.btnOwnJob = {
         inputAction = InputAction.MENU_CANCEL,
         text = g_i18n:getText("tc_ownJob_removeButton"),
         callback = function()
-            self:onClickRemoveOwnJob()
+            self:onClickOwnJob()
         end
     }
     -- Same idea for allocationWorkerTable's highlighted row (035): workers
@@ -994,7 +997,8 @@ end
 -- only its details. 132: nor one whose ready day hasn't come (it has
 -- neither). 141: nor an auction to go to (its details are on the right).
 -- 203: New job always, and Cancel job for an own-field job not yet
--- allocated.
+-- allocated. 204: or Post job, Withdraw post, or Manage job for more than
+-- one of those (getOwnJobActions).
 function MenuContractor:getJobsButtonInfo(selectedJob)
     local base = self.menuButtonInfo[MenuContractor.SUB_CATEGORY.JOBS]
     if selectedJob ~= nil and selectedJob.state == TheContractorJob.STATE.ACCEPTED then
@@ -1011,10 +1015,39 @@ function MenuContractor:getJobsButtonInfo(selectedJob)
         table.insert(buttons, button)
     end
     table.insert(buttons, self.btnNewOwnJob)
-    if TCOwnFieldJobs.getRemoveProblem(selectedJob) == nil then
-        table.insert(buttons, self.btnRemoveOwnJob)
+    local actions = self:getOwnJobActions(selectedJob)
+    if #actions > 0 then
+        self.btnOwnJob.text = g_i18n:getText(#actions == 1 and MenuContractor.OWN_JOB_ACTION_TEXTS[actions[1]] or
+            "tc_ownJob_manageButton")
+        table.insert(buttons, self.btnOwnJob)
     end
     return buttons
+end
+
+-- 204: what can be done to an own-field job from the bar, each a key of
+-- OWN_JOB_ACTION_TEXTS: post it, withdraw its post, cancel it.
+MenuContractor.OWN_JOB_ACTION_TEXTS = {
+    post = "tc_postJob_postButton",
+    withdraw = "tc_postJob_withdrawButton",
+    remove = "tc_ownJob_removeButton",
+}
+
+function MenuContractor:getOwnJobActions(job)
+    local actions = {}
+    if job == nil or not job:isOwnField() then
+        return actions
+    end
+    local farmId = g_currentMission:getFarmId()
+    if TCOwnJobPosting.getPostProblem(farmId, job) == nil then
+        table.insert(actions, "post")
+    end
+    if TCOwnJobPosting.getWithdrawProblem(farmId, job) == nil then
+        table.insert(actions, "withdraw")
+    end
+    if TCOwnFieldJobs.getRemoveProblem(job) == nil then
+        table.insert(actions, "remove")
+    end
+    return actions
 end
 
 -- Which tabs are shown: the Workshop only with ADS (100), the Auction only
@@ -3375,8 +3408,12 @@ function MenuContractor.getJobPriceText(job)
     if MenuContractor.isPriceToAgree(job) then
         return g_i18n:getText("tc_repair_priceToAgree")
     end
-    -- 203: the farm's own field earns nothing.
+    -- 203: the farm's own field earns nothing (204: unless it's posted,
+    -- for the price asked).
     if job:isOwnField() then
+        if job:isPostedOut() then
+            return g_i18n:formatMoney(TCOwnJobPosting.getShownPrice(job), 0, true, true)
+        end
         return "-"
     end
     return g_i18n:formatMoney(job:getPrice(), 0, true, true)
@@ -4192,6 +4229,13 @@ function MenuContractor:updateCompletedJobReport()
         return
     end
 
+    -- 204: a posted job's contractor, and what it's owed.
+    local postedReport = MenuContractor.getPostedJobReport(job)
+    if postedReport ~= nil then
+        self.jobsCompletedReport:setText(postedReport)
+        return
+    end
+
     -- 203: no pay or quality score for the farm's own field.
     if job:isOwnField() then
         self.jobsCompletedReport:setText(string.format(g_i18n:getText("tc_ownJob_completedReport"),
@@ -4238,6 +4282,10 @@ end
 -- The list's chip: a job still to come says when it's ready from (132),
 -- anything else its status.
 function MenuContractor:getJobListChip(job)
+    -- 204: a post's state says more than when it's ready.
+    if job:isPostedOut() then
+        return self:getJobStatusChip(job)
+    end
     local readyDay = job.state == TheContractorJob.STATE.ACCEPTED and job:getFutureReadyDay() or nil
     if readyDay ~= nil then
         return string.format(g_i18n:getText("tc_jobs_readyChip"), formatMonotonicDay(readyDay)), "neutral"
@@ -4344,6 +4392,9 @@ function MenuContractor:getJobStatusChip(job)
             return g_i18n:getText("tc_favour_chipAtFarm"), "info"
         end
         return g_i18n:getText("tc_repair_chipInWorkshop"), "info"
+    elseif job.state == TheContractorJob.STATE.ACCEPTED and job:isPostedOut() then
+        -- 204: offered to the other companies, or one's doing it.
+        return MenuContractor.getPostingChip(job)
     elseif job.state == TheContractorJob.STATE.ACCEPTED and job.auctionId ~= nil then
         -- 141: nothing to allocate, just go along.
         return g_i18n:getText("tc_attendAuction_chip"), "info"
@@ -4529,21 +4580,191 @@ function MenuContractor:pickOwnJobDeadline(field, jobType, fruitTypeIndex, days)
         if day == nil then
             return
         end
-        self.pendingOwnJob = TCOwnFieldJobs.request({
-            kind = TCOwnFieldJobs.KIND.CREATE,
-            farmId = g_currentMission:getFarmId(),
-            fieldId = field:getId(),
-            jobType = jobType,
-            fruitTypeName = fruitTypeIndex ~= nil and g_fruitTypeManager:getFruitTypeNameByIndex(fruitTypeIndex) or nil,
-            deadlineDay = day,
-        })
-        self:checkPendingOwnJob()
+        local function make(pricePercent)
+            self.pendingOwnJob = TCOwnFieldJobs.request({
+                kind = TCOwnFieldJobs.KIND.CREATE,
+                farmId = g_currentMission:getFarmId(),
+                fieldId = field:getId(),
+                jobType = jobType,
+                fruitTypeName = fruitTypeIndex ~= nil and g_fruitTypeManager:getFruitTypeNameByIndex(fruitTypeIndex) or
+                    nil,
+                deadlineDay = day,
+                pricePercent = pricePercent,
+            })
+            self:checkPendingOwnJob()
+        end
+        -- 204: or posted to the other companies, if there are any.
+        if TCOwnJobPosting.getNewPostProblem(g_currentMission:getFarmId(), day, days.readyDay) ~= nil then
+            make(nil)
+            return
+        end
+        OptionDialog.show(function(whoIndex)
+            if whoIndex == 1 then
+                make(nil)
+            elseif whoIndex == 2 then
+                self:pickPostPrice(field, jobType, fruitTypeIndex, make)
+            end
+        end, g_i18n:getText("tc_postJob_whoPrompt"), g_i18n:getText("tc_ownJob_title"),
+            { g_i18n:getText("tc_postJob_doItOurselves"), g_i18n:getText("tc_postJob_postIt") })
     end, prompt, g_i18n:getText("tc_ownJob_title"), texts, defaultIndex)
 end
 
--- Cancel the highlighted own-field job, after a confirm.
-function MenuContractor:onClickRemoveOwnJob()
+-- 204: the price a post asks, as a share of the suggestion (the suggested
+-- one highlighted), then a confirm; onPicked(percent) once it's agreed.
+function MenuContractor:pickPostPrice(field, jobType, fruitTypeIndex, onPicked)
+    local farmId = g_currentMission:getFarmId()
+    local suggestion = TCOwnJobPosting.getSuggestedPriceFor(field, jobType)
+    local percents = TCOwnJobPosting.getPercents()
+    local texts, defaultIndex = {}, 1
+    for i, percent in ipairs(percents) do
+        local price = TCEconomyScale.scale(TCOwnJobPosting.getPriceForPercent(suggestion, percent))
+        local isSuggested = percent == TCOwnJobPosting.SUGGESTED_PERCENT
+        texts[i] = string.format(g_i18n:getText(isSuggested and "tc_postJob_priceOptionSuggested" or
+            "tc_postJob_priceOption"), g_i18n:formatMoney(price, 0, true, true), percent)
+        if isSuggested then
+            defaultIndex = i
+        end
+    end
+    local jobText = getOwnJobTypeText({ jobType = jobType, fruitTypeIndex = fruitTypeIndex })
+    OptionDialog.show(function(index)
+        local percent = percents[index]
+        if percent == nil then
+            return
+        end
+        local price = TCEconomyScale.scale(TCOwnJobPosting.getPriceForPercent(suggestion, percent))
+        YesNoDialog.show(function(_, yes)
+            if yes then
+                onPicked(percent)
+            end
+        end, self, string.format(g_i18n:getText("tc_postJob_confirm"), jobText, field:getName(),
+            g_i18n:formatMoney(price, 0, true, true), #TCOwnJobPosting.getOtherCompanies(farmId)))
+    end, string.format(g_i18n:getText("tc_postJob_pricePrompt"), jobText, field:getName()),
+        g_i18n:getText("tc_postJob_title"), texts, defaultIndex)
+end
+
+-- 204: the own-field job's button: its one action, or a list of them.
+function MenuContractor:onClickOwnJob()
     local job = self:getSelectedJob()
+    local actions = self:getOwnJobActions(job)
+    if #actions == 1 then
+        self:runOwnJobAction(job, actions[1])
+    elseif #actions > 1 then
+        local texts = {}
+        for _, action in ipairs(actions) do
+            table.insert(texts, g_i18n:getText(MenuContractor.OWN_JOB_ACTION_TEXTS[action]))
+        end
+        OptionDialog.show(function(index)
+            local action = actions[index]
+            if action ~= nil then
+                self:runOwnJobAction(job, action)
+            end
+        end, string.format(g_i18n:getText("tc_ownJob_managePrompt"), job:getDisplayTitle(), job:getLocationText()),
+            g_i18n:getText("tc_ownJob_title"), texts)
+    end
+end
+
+function MenuContractor:runOwnJobAction(job, action)
+    if action == "remove" then
+        self:onClickRemoveOwnJob(job)
+    elseif action == "post" then
+        local jobId = job.id
+        self:pickPostPrice(g_fieldManager:getFieldById(job.fieldId), job.jobType, job:getFruitTypeIndex(),
+            function(percent)
+                self.pendingOwnJob = TCOwnFieldJobs.request({
+                    kind = TCOwnFieldJobs.KIND.POST,
+                    farmId = g_currentMission:getFarmId(),
+                    jobId = jobId,
+                    pricePercent = percent,
+                })
+                self:checkPendingOwnJob()
+            end)
+    elseif action == "withdraw" then
+        local jobId = job.id
+        YesNoDialog.show(function(_, yes)
+            if yes then
+                self.pendingOwnJob = TCOwnFieldJobs.request({
+                    kind = TCOwnFieldJobs.KIND.WITHDRAW,
+                    farmId = g_currentMission:getFarmId(),
+                    jobId = jobId,
+                })
+                self:checkPendingOwnJob()
+            end
+        end, self, string.format(g_i18n:getText("tc_postJob_withdrawConfirm"), job:getDisplayTitle(),
+            job:getLocationText()))
+    end
+end
+
+-- 204: a posted job's chip: on offer, or taken on (and how far it's got).
+function MenuContractor.getPostingChip(job)
+    if job.posting.state == TCOwnJobPosting.STATE.OPEN then
+        return g_i18n:getText("tc_postJob_chipPosted"), "info"
+    end
+    local contractorJob = TCOwnJobPosting.getContractorJob(job)
+    if contractorJob ~= nil and contractorJob.completionPercentage > 0 then
+        return string.format(g_i18n:getText("tc_postJob_chipTakenProgress"),
+            math.floor(contractorJob.completionPercentage)), "good"
+    end
+    return g_i18n:getText("tc_postJob_chipTaken"), "info"
+end
+
+-- 204: the Contractor row: who's doing it, or how many have said no.
+function MenuContractor.getPostingContractorText(job)
+    local posting = job.posting
+    if posting.state == TCOwnJobPosting.STATE.TAKEN and posting.contractorFarmId ~= nil then
+        return TCOwnJobPosting.getFarmName(posting.contractorFarmId)
+    end
+    return string.format(g_i18n:getText("tc_postJob_answersValue"),
+        #posting.askedFarmIds - #TCOwnJobPosting.getUnanswered(posting), #posting.askedFarmIds)
+end
+
+-- 204: a live job's note about its post (open, taken, back with the
+-- farm), or a contractor's job's about who it's for; nil for any other.
+function MenuContractor.getPostingNote(job)
+    if job:isPostedJob() and not job:isTerminal() then
+        return string.format(g_i18n:getText("tc_postJob_noteContractor"), job:getCustomerName() or "?")
+    end
+    local posting = job.posting
+    if posting == nil or job:isTerminal() then
+        return nil
+    end
+    if posting.state == TCOwnJobPosting.STATE.OPEN then
+        return string.format(g_i18n:getText("tc_postJob_noteOpen"),
+            formatMonotonicDay(TCOwnJobPosting.getLapseDay(job, posting.postedDay)))
+    elseif posting.state == TCOwnJobPosting.STATE.TAKEN then
+        return g_i18n:getText("tc_postJob_noteTaken")
+    end
+    return g_i18n:getText("tc_postJob_noteReturned")
+end
+
+-- 204: a finished posted job's report: who did it and what it cost (the
+-- contractor's invoice, due or paid), or that they didn't. nil for any
+-- other job.
+function MenuContractor.getPostedJobReport(job)
+    local posting = job.posting
+    if posting == nil or posting.contractorFarmId == nil or not job:isTerminal() then
+        return nil
+    end
+    local contractorName = TCOwnJobPosting.getFarmName(posting.contractorFarmId)
+    if job.state ~= TheContractorJob.STATE.COMPLETED then
+        return string.format(g_i18n:getText("tc_postJob_missedReport"), contractorName)
+    end
+    local invoice = TCOwnJobPosting.getInvoice(job)
+    if invoice == nil then
+        return string.format(g_i18n:getText("tc_postJob_completedReportNoInvoice"), contractorName)
+    end
+    local money = g_i18n:formatMoney(invoice.amount, 0, true, true)
+    if invoice.settledDay ~= nil then
+        return string.format(g_i18n:getText("tc_postJob_completedReportPaid"), contractorName, money,
+            formatMonotonicDay(invoice.settledDay))
+    end
+    return string.format(g_i18n:getText("tc_postJob_completedReportDue"), contractorName, money,
+        formatMonotonicDay(invoice.dueDay))
+end
+
+-- Cancel an own-field job (the highlighted one by default), after a
+-- confirm.
+function MenuContractor:onClickRemoveOwnJob(job)
+    job = job or self:getSelectedJob()
     if TCOwnFieldJobs.getRemoveProblem(job) ~= nil then
         return
     end
@@ -6129,6 +6350,10 @@ function MenuContractor:updateJobDetails()
     if job:isWorkshop() then
         self.jobsLabelCrew:setText(g_i18n:getText("tc_repair_detailWork"))
         self.jobsDetailCrew:setText(MenuContractor.getWorkshopWorkText(job))
+    elseif job:isPostedOut() then
+        -- 204: who's doing it, or how the post's going.
+        self.jobsLabelCrew:setText(g_i18n:getText("tc_postJob_detailContractor"))
+        self.jobsDetailCrew:setText(MenuContractor.getPostingContractorText(job))
     elseif job.state == TheContractorJob.STATE.ACCEPTED then
         self.jobsLabelCrew:setText(g_i18n:getText("tc_jobDetails_sectionCrew"))
         self.jobsDetailCrew:setText(self:getJobCrewText(job))
@@ -6210,7 +6435,11 @@ end
 -- 203: what the farm's own field is.
 function MenuContractor:updateJobNote(job)
     local notes = {}
-    if job:isOwnField() then
+    local postingNote = MenuContractor.getPostingNote(job)
+    if postingNote ~= nil then
+        -- 204: a post's own say, in place of the own-field note.
+        table.insert(notes, postingNote)
+    elseif job:isOwnField() then
         table.insert(notes, g_i18n:getText("tc_ownJob_note"))
     end
     local readyDay = job.state == TheContractorJob.STATE.ACCEPTED and job:getFutureReadyDay() or nil
@@ -8066,6 +8295,10 @@ function MenuContractor:getLogbookJobRows(entry)
         -- 203: the farm's own field: no price, no invoice.
         row(text("tc_logbook_for"), text("tc_ownJob_yourField"))
     else
+        -- 204: another farm's posted job.
+        if entry.customerFarmName ~= nil then
+            row(text("tc_logbook_for"), entry.customerFarmName)
+        end
         local agreed = formatMoney(entry.agreedPrice or entry.price)
         if entry.offeredPrice ~= nil and entry.agreedPrice ~= nil and math.floor(entry.offeredPrice + 0.5) ~=
                 math.floor(entry.agreedPrice + 0.5) then

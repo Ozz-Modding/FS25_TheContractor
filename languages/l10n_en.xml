@@ -181,6 +181,7 @@
 		<text name="tc_summary_lineOwnField" text="%s on Field %s, %s, fuel %s (%.0f l)"/>
 		<text name="tc_ownJob_missedNotification" text="Not done: %s on your Field %s wasn't finished by its deadline."/>
 		<text name="tc_supplies_status_noStorage" text="No room in your silos for %s"/>
+		<text name="tc_supplies_status_noCustomerStorage" text="No room in the customer's silos for %s"/>
 		<text name="tc_ownJob_title" text="Work on your own field"/>
 		<text name="tc_ownJob_newButton" text="New job"/>
 		<text name="tc_ownJob_removeButton" text="Cancel job"/>
@@ -210,6 +211,55 @@
 		<text name="tc_ownJob_problemGone" text="That job has gone."/>
 		<text name="tc_ownJob_problemNotOwnField" text="Only a job on your own field can be cancelled."/>
 		<text name="tc_ownJob_problemRemoveState" text="Unallocate the job before taking it back."/>
+		<text name="tc_ownJob_manageButton" text="Manage job"/>
+		<text name="tc_ownJob_managePrompt" text="%s on Field %s:"/>
+		<text name="tc_postJob_title" text="Post to other companies"/>
+		<text name="tc_postJob_postButton" text="Post job"/>
+		<text name="tc_postJob_withdrawButton" text="Withdraw post"/>
+		<text name="tc_postJob_whoPrompt" text="Who should do it? You can post it to the other companies instead: the first to accept does it, and invoices you once it's done."/>
+		<text name="tc_postJob_doItOurselves" text="We'll do it ourselves"/>
+		<text name="tc_postJob_postIt" text="Post it to other companies"/>
+		<text name="tc_postJob_pricePrompt" text="What will you pay for %s on Field %s?"/>
+		<text name="tc_postJob_priceOption" text="%s (%d%%)"/>
+		<text name="tc_postJob_priceOptionSuggested" text="%s (%d%%, suggested)"/>
+		<text name="tc_postJob_confirm" text="Post %s on Field %s for %s to the other companies (%d)? The first to accept does it. Their invoice is taken from your account a month after the work's done, whatever your balance. If nobody takes it on, it's yours to do again."/>
+		<text name="tc_postJob_withdrawConfirm" text="Take back the post of %s on Field %s? The offers are withdrawn and it's yours to do again."/>
+		<text name="tc_postJob_chipPosted" text="Posted"/>
+		<text name="tc_postJob_chipTaken" text="Contracted"/>
+		<text name="tc_postJob_chipTakenProgress" text="Contracted %d%%"/>
+		<text name="tc_postJob_detailContractor" text="Contractor"/>
+		<text name="tc_postJob_answersValue" text="Not taken yet (%d of %d declined)"/>
+		<text name="tc_postJob_noteOpen" text="Posted to the other companies. If nobody takes it on by %s, it's yours to do again."/>
+		<text name="tc_postJob_noteTaken" text="Another company is doing it. They invoice you once it's done, and it's taken from your account a month later."/>
+		<text name="tc_postJob_noteReturned" text="Nobody took on your post: it's yours to do, or to post again."/>
+		<text name="tc_postJob_noteContractor" text="For %s, on their own field: nothing's laid out or taken away, and a hired crew carts a harvest to their silos. Invoiced when it's done, paid a month later."/>
+		<text name="tc_postJob_completedReportDue" text="Done by %s. Their invoice of %s is taken from your account on %s."/>
+		<text name="tc_postJob_completedReportPaid" text="Done by %s. Their invoice of %s was paid on %s."/>
+		<text name="tc_postJob_completedReportNoInvoice" text="Done by %s."/>
+		<text name="tc_postJob_missedReport" text="%s didn't finish it by its deadline. Nothing to pay."/>
+		<text name="tc_postJob_acceptButton" text="Accept"/>
+		<text name="tc_postJob_declineButton" text="Decline"/>
+		<text name="tc_postJob_acceptConfirm" text="Take on %s on Field %s for %s? It's %s's own field: their invoice is paid a month after the work's done."/>
+		<text name="tc_postJob_offerTitle" text="Work from %s"/>
+		<text name="tc_postJob_offerBody" text="%s is looking for a company to do %s on their Field %s, due by %s, for %s. The first to accept gets the work."/>
+		<text name="tc_postJob_takenTitle" text="%s took on your job"/>
+		<text name="tc_postJob_takenBody" text="%s has taken on %s on your Field %s for %s. They invoice you once it's done, and it's taken from your account a month later."/>
+		<text name="tc_postJob_notTakenTitle" text="Nobody took on your job"/>
+		<text name="tc_postJob_notTakenBodyDeclined" text="Every company turned down %s on your Field %s. It's yours to do again."/>
+		<text name="tc_postJob_notTakenBodyLapsed" text="Nobody took on %s on your Field %s in time. It's yours to do again."/>
+		<text name="tc_postJob_notTakenBodyGone" text="%s, who took on %s on your Field %s, is no longer in the game. It's yours to do again."/>
+		<text name="tc_postJob_invoicedTitle" text="%s has invoiced you"/>
+		<text name="tc_postJob_invoicedBody" text="%s has done %s on your Field %s. Their invoice of %s is taken from your account on %s."/>
+		<text name="tc_postJob_calledOffNotice" text="Called off: %s on Field %s for %s. The field's no longer theirs to have worked. Nothing's owed either way."/>
+		<text name="tc_postJob_missedNotice" text="%s didn't finish %s on your Field %s by its deadline. Nothing to pay."/>
+		<text name="tc_postJob_formerFarm" text="A farm no longer here"/>
+		<text name="tc_postJob_problemPosted" text="That job's posted to the other companies."/>
+		<text name="tc_postJob_problemAllocated" text="Only a job that isn't allocated can be posted."/>
+		<text name="tc_postJob_problemTooLate" text="It's too close to the deadline (or the crop's ready) to post it."/>
+		<text name="tc_postJob_problemNoCompanies" text="There's no other company to post it to."/>
+		<text name="tc_postJob_problemNotOpen" text="That post isn't open any more."/>
+		<text name="tc_postJob_problemNotAsked" text="That post wasn't offered to you, or you've answered it."/>
+		<text name="tc_postJob_problemPrice" text="That price isn't one of the steps offered."/>
 		<text name="tc_summary_line" text="%s on Field %s, %s, fuel %s (%.0f l), quality %d%%"/>
 		<text name="tc_summary_duration" text="%dh %02dm"/>
 		<text name="tc_overview_currentJobsHeading" text="Current Jobs"/>
@@ -430,6 +480,8 @@
 		<text name="finance_tcAgency" text="Agency staff"/>
 		<text name="tc_moneyType_jobPayout" text="Job payout"/>
 		<text name="finance_tcJobPayout" text="Job payout"/>
+		<text name="tc_moneyType_contractWork" text="Contract work"/>
+		<text name="finance_tcContractWork" text="Contract work"/>
 		<text name="tc_moneyType_overheads" text="Business overheads"/>
 		<text name="finance_tcOverheads" text="Business overheads"/>
 		<text name="tc_moneyType_claims" text="Compensation claims"/>
@@ -1832,6 +1884,7 @@
 		<text name="tc_finances_writeOffButton" text="Write off"/>
 		<text name="tc_finances_writeOffConfirm" text="Write off the invoice for %s (%s)? It will be treated as never paid."/>
 		<text name="tc_finances_paidNotification" text="Invoice paid: %s (%s)"/>
+		<text name="tc_finances_liquidatedNotification" text="Invoice paid in liquidation: %s (%s)"/>
 		<text name="tc_finances_writtenOffNotice" text="Invoice for %s (%s) written off: the customer never paid."/>
 
 		<!-- Overheads (051) -->
@@ -2474,7 +2527,9 @@
 		<text name="tc_help_planning_5_title" text="Due dates"/>
 		<text name="tc_help_planning_5" text="A job not finished by the end of its due day fails. See Quality, pay and failed jobs. Changing the days per month keeps every job's date: a job due in October is still due in October."/>
 		<text name="tc_help_planning_6_title" text="Your own fields"/>
-		<text name="tc_help_planning_6" text="New job puts your own staff and machines to work on one of your own fields. Pick the field, the work it can take now (or a harvest of a crop still growing, from when it should be ready), the crop for sowing, and when it's due. It's allocated like any other job, but nobody pays and nobody's let down: no reputation, no customer and no quality score, and nothing lost if it isn't done in time. The crew gets there and back quicker, and workers still learn from it. A hired crew carts a harvest to your silos, and stops when they're full. Nothing is done to the field first: a tedder or baler job needs its windrow lying there already. Cancel job removes one that isn't allocated yet."/>
+		<text name="tc_help_planning_6" text="New job puts your own staff and machines to work on one of your own fields. Pick the field, the work it can take now (or a harvest of a crop still growing, from when it should be ready), the crop for sowing, and when it's due. It's allocated like any other job, but nobody pays and nobody's let down: no reputation, no customer and no quality score, and nothing lost if it isn't done in time. The crew gets there and back quicker, and workers still learn from it. A hired crew carts a harvest to your silos, and stops when they're full. Nothing is done to the field first: a tedder or baler job needs its windrow lying there already. Cancel job removes one that isn't allocated yet (Manage job, when it could also be posted)."/>
+		<text name="tc_help_planning_7_title" text="Posting work to other companies"/>
+		<text name="tc_help_planning_7" text="In multiplayer, a job on your own field can be posted to the other companies instead: choose it as you make the job, or Post job on one that isn't allocated. A price is suggested from what the work is worth, and you can ask less or more in 10% steps. Every other company gets the offer in its Inbox, to accept or decline, with no haggling, and the first to accept does it. Once it's done they invoice you, and a month later the money is taken from your account, whatever your balance. If they miss the deadline, nothing is owed. If nobody takes it on (everyone declines, or a day before it's due, or the day a crop still growing is ready), you're told and it's yours to do again. Withdraw post takes back one nobody has accepted. Taking on another company's posted job pays and earns reputation as any job does, but their field and crop are theirs: nothing is laid out or cleared up, and a hired crew carts a harvest to their silos."/>
 		<text name="tc_help_allocating_title" text="Allocating a crew"/>
 		<text name="tc_help_allocating_1" text="To get a job done, highlight it on the Jobs tab and choose Allocate. Pick a worker (or Do It Myself) and the machines to take: a tractor and implement, a harvester and header, and for harvest and haul a haulage tractor and trailer, or instead a truck with its own bed that takes the crop. A slurry tank goes with the dribble bar or injector it spreads through: pick the tank and the one hitched to it comes too. Likewise a seeder that mounts on a power harrow goes with its harrow: pick either and the other comes too."/>
 		<text name="tc_help_allocating_2_title" text="Warnings"/>
@@ -2674,7 +2729,7 @@
 		<text name="tc_help_relationships_title" text="Relationships"/>
 		<text name="tc_help_relationships_1" text="Each farmer's relationship with you is their own view, from your dealings with them: Excellent, Good, Neutral, Poor or Fallen out. It decides how often they offer you work and how far they'll move when you negotiate."/>
 		<text name="tc_help_relationships_2_title" text="What moves it"/>
-		<text name="tc_help_relationships_2" text="Good work builds it, and poor work wears it down. Failed jobs, turned-down or ignored offers, walking out of a negotiation and pursuing their debts all cost you. Without repeat work it drifts back to neutral each month."/>
+		<text name="tc_help_relationships_2" text="Good work builds it, and poor work wears it down. Failed jobs, turned-down or ignored offers, walking out of a negotiation and pursuing their debts all cost you. Go a few months without dealing with them and it starts drifting back to neutral."/>
 		<text name="tc_help_relationships_3_title" text="Falling out"/>
 		<text name="tc_help_relationships_3" text="A farmer who's fallen out with you offers nothing until it mends, a little each month. They tell the neighbours, too: those nearby think less of you, and so does the trade."/>
 		<text name="tc_help_relationships_4_title" text="Complaints"/>

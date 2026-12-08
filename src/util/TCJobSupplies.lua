@@ -88,6 +88,8 @@ TCJobSupplies.STATUS = {
     -- 203: a harvest on the farm's own field with nowhere left to put the
     -- crop (TCHaulage.getOwnCropHold); the product is the crop.
     NO_STORAGE = "noStorage",
+    -- 204: the same on another farm's posted job: its silos are full.
+    NO_CUSTOMER_STORAGE = "noCustomerStorage",
 }
 
 -- The autoRefill setting (on without Settings, as before it existed).
@@ -895,7 +897,7 @@ local function checkWorkerJob(job, jobs, dispatch)
     -- 203: an own-field harvest whose combine's filling with nowhere to cart
     -- the crop to stops before it's full (the AI would only sit waiting for
     -- a trailer), until there's room (startJobForWorker checks again).
-    if job.ownField and dispatch:isJobWorking(job) then
+    if (job.ownField or job.customerFarmId ~= nil) and dispatch:isJobWorking(job) then
         local status, fillTypeName = TCHaulage.getOwnCropHold(job)
         if status ~= nil then
             jobs:setJobSupplyStatus(job, status, fillTypeName)

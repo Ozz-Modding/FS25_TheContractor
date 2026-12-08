@@ -215,10 +215,12 @@ end
 -- dumpSite (075) is a fly-tipping job's job.dumpSite. ownField (203) makes
 -- it work on the farm's own field (TCOwnFieldJobs): already accepted, for
 -- nobody, a sow job's skill from its crop rather than the field's plan.
+-- postedJob (204) makes it a contractor's copy of another farm's posted job,
+-- { farmId, jobId } (TCOwnJobPosting): already accepted, for that farm.
 function TheContractorJobs:createJob(farmId, jobType, fieldId, requiredSkillLevel, targetPeriod, targetDayInPeriod,
                                       price, equipmentAvailable, fruitTypeName, deadlineDay, includesHaulage,
                                       deliveryStation, startState, workshop, spill, yardDelivery, yardHaul, refuel,
-                                      readyDay, auctionId, lotInspection, offerSource, dumpSite, ownField)
+                                      readyDay, auctionId, lotInspection, offerSource, dumpSite, ownField, postedJob)
     if not g_currentMission:getIsServer() then
         return nil
     end
@@ -256,6 +258,13 @@ function TheContractorJobs:createJob(farmId, jobType, fieldId, requiredSkillLeve
     job.dumpSite = dumpSite
     if ownField then
         job.ownField = true
+        job.state = TheContractorJob.STATE.ACCEPTED
+        job.operationSkill = TheContractorJobGeneration.getOperationSkillForCrop(jobType,
+            TheContractorJobGeneration.getFruitTypeIndexByName(fruitTypeName))
+    end
+    if postedJob ~= nil then
+        job.postedJob = { farmId = postedJob.farmId, jobId = postedJob.jobId }
+        job.customerFarmId = postedJob.farmId
         job.state = TheContractorJob.STATE.ACCEPTED
         job.operationSkill = TheContractorJobGeneration.getOperationSkillForCrop(jobType,
             TheContractorJobGeneration.getFruitTypeIndexByName(fruitTypeName))
@@ -784,7 +793,10 @@ function TheContractorJobs:onDayChanged()
                 self:transitionJobState(farmId, job.id, TheContractorJob.STATE.DECLINED, nil,
                     TheContractorRelationships.DECLINE_REASON.LAPSED)
             elseif job.deadlineDay ~= nil and today > job.deadlineDay then
-                if isMissableState(job.state) then
+                -- 204: a job taken on by a contractor ends with theirs.
+                if job.posting ~= nil and job.posting.state == "taken" and job.state == TheContractorJob.STATE.ACCEPTED then
+                    -- Nothing.
+                elseif isMissableState(job.state) then
                     self:missJob(job)
                 elseif job.state == TheContractorJob.STATE.OFFERED or job.state == TheContractorJob.STATE.NEGOTIATING then
                     self:transitionJobState(farmId, job.id, TheContractorJob.STATE.DECLINED, nil,
@@ -952,6 +964,12 @@ function TheContractorJobs:missJob(job, noPenalty, quiet)
         self:endWithoutConsequences(job, TheContractorJob.STATE.MISSED)
         return
     end
+    -- 204: a job posted out was never the farm's to work: it ends with its
+    -- post (offers taken back, a contractor's job called off).
+    if job:isPostedOut() then
+        TCOwnJobPosting.endPosterJob(job, TheContractorJob.STATE.MISSED, true)
+        return
+    end
     -- 126: whether a farmer's load went astray, while the trailer's still
     -- where it was left.
     if job.yardHaul ~= nil and not noPenalty then
@@ -979,8 +997,9 @@ function TheContractorJobs:missJob(job, noPenalty, quiet)
     if not isOwnField then
         g_currentMission.TheContractor.Reputation:addReputation(job.farmId, -penalty)
     end
-    -- 113: the customer remembers (a workshop job has none).
-    if not noPenalty and not isOwnField then
+    -- 113: the customer remembers (a workshop job has none). 204: a posted
+    -- job's farm isn't a farmer.
+    if not noPenalty and not isOwnField and not job:isPostedJob() then
         g_currentMission.TheContractor.Relationships:onJobMissed(job)
     end
 
@@ -1029,6 +1048,12 @@ function TheContractorJobs:missJob(job, noPenalty, quiet)
 
     TCLog.info("TheContractor: farm %d job %d missed its deadline (%s, field %d, %.0f%% done, penalty -%d reputation)",
         job.farmId, job.id, job.jobType, job.fieldId, job.completionPercentage, penalty)
+
+    -- 204: a posted job missed is the poster's missed too (one called off
+    -- without penalty is the caller's to see to).
+    if job:isPostedJob() and not noPenalty then
+        TCOwnJobPosting.onContractorJobMissed(job)
+    end
 end
 
 -- Releases an allocated/in_progress job's worker and equipment on a miss.
@@ -1815,6 +1840,11 @@ function TheContractorJobs:completeJob(job, isForced, courseFinished)
         return
     end
 
+    -- 204: a job posted out ends with its contractor's (TCOwnJobPosting).
+    if job:isPostedOut() then
+        return
+    end
+
     -- A player-driven haulage job (035) isn't done until the crop has been
     -- delivered, as well as cut - or (067) the straw, as well as baled.
     if not isForced and job:needsPlayerDelivery() and job.deliveredLiters < job.requiredLiters then
@@ -1835,6 +1865,9 @@ function TheContractorJobs:completeJob(job, isForced, courseFinished)
     -- quality score, reputation, customer, claim or random event, but the
     -- crew, machines, field and logbook as on any job.
     local isOwnField = job:isOwnField()
+    -- 204: another farm's posted job is invoiced and scored, but there's no
+    -- farmer to think anything of it, bring a claim or be in an event.
+    local isPostedJob = job:isPostedJob()
 
     -- 049: invoiced rather than paid, unless late/unpaid invoices are
     -- switched off - see TheContractorFinances:invoiceJob. Sets
@@ -1856,7 +1889,9 @@ function TheContractorJobs:completeJob(job, isForced, courseFinished)
         reputationReward = self:calculateReputationReward(job)
         g_currentMission.TheContractor.Reputation:addReputation(job.farmId, reputationReward)
         -- 113: and the customer's opinion, by the same quality.
-        g_currentMission.TheContractor.Relationships:onJobCompleted(job)
+        if not isPostedJob then
+            g_currentMission.TheContractor.Relationships:onJobCompleted(job)
+        end
         -- 127: a farmer helped out of a hole thinks more of the farm still.
         if job.refuel ~= nil then
             g_currentMission.TheContractor.EmergencyRefuel:onJobCompleted(job)
@@ -1869,7 +1904,7 @@ function TheContractorJobs:completeJob(job, isForced, courseFinished)
     TCJobConsequences.applyOnCompletion(job)
 
     -- 052: whether a worker botched it, for a claim a few days later.
-    if not isOwnField then
+    if not isOwnField and not isPostedJob then
         g_currentMission.TheContractor.Claims:rollForJob(job)
     end
 
@@ -1930,6 +1965,12 @@ function TheContractorJobs:completeJob(job, isForced, courseFinished)
 
     -- 203: nothing else follows work on the farm's own field.
     if isOwnField then
+        return
+    end
+
+    -- 204: the farm it was for is told what it owes, and its job's done.
+    if isPostedJob then
+        TCOwnJobPosting.onContractorJobCompleted(job)
         return
     end
 
@@ -2190,6 +2231,8 @@ function TheContractorJobs.writeJob(streamId, job)
     end
     -- 203.
     streamWriteBool(streamId, job.ownField == true)
+    -- 204.
+    TCOwnJobPosting.writeJobStream(streamId, job)
 end
 
 -- 100: what a client needs of a workshop job (the uniqueIds stay on the
@@ -2397,6 +2440,8 @@ function TheContractorJobs.readJob(streamId)
         job.dumpSite = { x = streamReadFloat32(streamId), z = streamReadFloat32(streamId) }
     end
     job.ownField = streamReadBool(streamId)
+    -- 204.
+    TCOwnJobPosting.readJobStream(streamId, job)
 
     return job
 end
@@ -2590,6 +2635,8 @@ function TheContractorJobs:loadFromXMLFile(xmlFile)
             -- 203.
             job.ownField = Utils.getNoNil(getXMLBool(xmlFile, jobKey .. "#ownField"), false)
             job.windrowFillTypeName = getXMLString(xmlFile, jobKey .. "#windrowFillType")
+            -- 204.
+            TCOwnJobPosting.loadJobFromXML(xmlFile, jobKey, job)
 
             self.jobsByFarm[farmId] = self.jobsByFarm[farmId] or {}
             self.jobsByFarm[farmId][id] = job
@@ -2781,8 +2828,9 @@ end
 -- claim (052's, or a workshop job's tampering claim), a customer's machine
 -- still to be collected (judged as it goes), substandard parts its customer
 -- has still to find (186), a cooldown (it washes the job's
--- kit when it ends), a random event's incident (074's job events) or an
--- inbox message.
+-- kit when it ends), a random event's incident (074's job events), an
+-- inbox message, or (204) the other half of a posted job
+-- (TCOwnJobPosting.holdPartnerJobs).
 function TheContractorJobs.getHeldJobIds()
     local tc = g_currentMission.TheContractor
     local held = {}
@@ -2816,6 +2864,9 @@ function TheContractorJobs.getHeldJobIds()
     end
     for _, message in pairs(tc.Inbox.messagesById or {}) do
         hold(message.payload ~= nil and message.payload.jobId or nil)
+    end
+    if TCOwnJobPosting ~= nil then
+        TCOwnJobPosting.holdPartnerJobs(hold)
     end
     return held
 end
@@ -2956,6 +3007,8 @@ function TheContractorJobs:saveToXmlFile(xmlFile)
             if job.windrowFillTypeName ~= nil then
                 setXMLString(xmlFile, jobKey .. "#windrowFillType", job.windrowFillTypeName)
             end
+            -- 204.
+            TCOwnJobPosting.saveJobToXML(xmlFile, jobKey, job)
 
             if job.assignedWorkerId ~= nil then
                 setXMLInt(xmlFile, jobKey .. "#assignedWorkerId", job.assignedWorkerId)

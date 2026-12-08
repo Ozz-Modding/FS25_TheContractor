@@ -232,6 +232,7 @@ source(TheContractor.dir .. "src/business/ShowDealers.lua")
 source(TheContractor.dir .. "src/business/AuctionSale.lua")
 source(TheContractor.dir .. "src/business/Agency.lua")
 source(TheContractor.dir .. "src/util/TCOwnFieldJobs.lua")
+source(TheContractor.dir .. "src/util/TCOwnJobPosting.lua")
 source(TheContractor.dir .. "src/events/TCInitialClientStateEvent.lua")
 source(TheContractor.dir .. "src/events/TCSettingsEvent.lua")
 source(TheContractor.dir .. "src/events/TCCreateCompanyEvent.lua")
@@ -359,6 +360,7 @@ source(TheContractor.dir .. "src/events/TCShowDealerBuyEvent.lua")
 source(TheContractor.dir .. "src/events/TCPloughPlotEvent.lua")
 source(TheContractor.dir .. "src/events/TCAgencyEvent.lua")
 source(TheContractor.dir .. "src/events/TCOwnFieldJobEvent.lua")
+source(TheContractor.dir .. "src/events/TCJobPostingEvent.lua")
 
 -- The top-level Contractor page itself stays always-visible (see Company.lua
 -- and MenuContractor's Overview tab): "Create Company" has to live somewhere
@@ -477,6 +479,8 @@ function TheContractor:loadMap()
     self.Relationships = TheContractorRelationships.new()
     -- 129: complaints, and word getting round.
     self.Relationships:registerMessageKinds(self.Inbox)
+    -- 204: an own-field job posted to the other companies.
+    TCOwnJobPosting.registerMessageKinds(self.Inbox)
     -- 116: a farmer asking for a new part fitted to their own machine
     -- (ADS), through 100.
     self.FarmerFavours = TheContractorFarmerFavours.new()
@@ -712,6 +716,7 @@ function TheContractor:loadMap()
     TheContractorJobGeneration.registerConsoleCommands()
     TheContractorJobs.registerConsoleCommands()
     TCOwnFieldJobs.registerConsoleCommands()
+    TCOwnJobPosting.registerConsoleCommands()
     TheContractorFinances.registerConsoleCommands()
     TheContractorClaims.registerConsoleCommands()
     TheContractorReputation.registerConsoleCommands()
@@ -754,6 +759,8 @@ function TheContractor:loadMap()
 
     -- A farm deleted in multiplayer takes its company with it (server).
     TCFarmDeletion.install()
+    -- 204: posted jobs' offers lapse (server).
+    TCOwnJobPosting.install()
     -- A vehicle reset or reconfigured keeps its jobs, logbook and the rest (server).
     TCVehicleReplace.install()
 
@@ -1163,6 +1170,7 @@ function TheContractor:deleteMap()
 
     TCConsole.uninstall()
     TCFarmDeletion.uninstall()
+    TCOwnJobPosting.uninstall()
     TCVehicleReplace.uninstall()
     TCCalendarChange.uninstall()
     TCCalendarHistory.uninstall()

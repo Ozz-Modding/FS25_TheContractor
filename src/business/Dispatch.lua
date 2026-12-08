@@ -265,8 +265,9 @@ function TheContractorDispatch:startJobForWorker(job, skipTransport, restart)
             return
         end
     end
-    -- 203: nor with nowhere to cart the crop of the farm's own field.
-    if supplyStatus == nil and job.ownField then
+    -- 203: nor with nowhere to cart the crop of the farm's own field (204:
+    -- or the posting farm's).
+    if supplyStatus == nil and (job.ownField or job.customerFarmId ~= nil) then
         local holdStatus, holdFillTypeName = TCHaulage.getOwnCropHold(job)
         if holdStatus ~= nil then
             supplyStatus, supplyFillTypeName = holdStatus, holdFillTypeName

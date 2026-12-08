@@ -721,7 +721,8 @@ function TCFieldPreparation.prepareFieldForJob(job)
     if jobDef.rewardPerItem ~= nil or jobDef.spill or jobDef.offField then
         return true
     end
-    if job.ownField then
+    -- 204: nor another farm's field a posted job's on.
+    if job.ownField or job.customerFarmId ~= nil then
         return TCFieldPreparation.prepareOwnField(job, field)
     end
 
@@ -832,8 +833,9 @@ function TCFieldPreparation.clearUpAfterJob(job)
     spawningJobIds[job.id] = nil
     deleteSpawnedBales(job)
     deleteDebris(job)
-    -- 203: the bales off the farm's own field are the farm's.
-    if job.jobType == "bale" and not job.ownField then
+    -- 203: the bales off the farm's own field are the farm's (204: or the
+    -- posting farm's).
+    if job.jobType == "bale" and not job.ownField and job.customerFarmId == nil then
         TCFieldPreparation.removeBaledCrop(job)
     end
 end
@@ -940,7 +942,7 @@ function TCFieldPreparation.clearUpAtCompletion(job)
     if not g_currentMission:getIsServer() then
         return
     end
-    if job.jobType == "bale" and not job.ownField then
+    if job.jobType == "bale" and not job.ownField and job.customerFarmId == nil then
         TCFieldPreparation.removeBaledCrop(job)
     end
 end
@@ -1084,9 +1086,10 @@ end
 -- 203: never the farm's own field: no offer ever goes there, the strips left
 -- are the player's to see to, and the field was never laid out even, so
 -- writing one state over it (a spray level, say) could undo work already
--- there.
+-- there. 204: nor the field of another farm's posted job, for the same
+-- reasons.
 function TCFieldPreparation.finishField(job)
-    if not g_currentMission:getIsServer() or job.ownField then
+    if not g_currentMission:getIsServer() or job.ownField or job.customerFarmId ~= nil then
         return false
     end
     local finish = TCFieldPreparation.FINISHES[job.jobType]

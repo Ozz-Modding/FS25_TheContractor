@@ -364,12 +364,55 @@ function TheContractorJob.new(id, farmId, jobType, fieldId, requiredSkillLevel, 
     -- (TCFieldPreparation.getJobWindrowFillType).
     self.windrowFillTypeName = nil
 
+    -- 204: an own-field job posted to the other companies (TCOwnJobPosting),
+    -- nil for one that never was: { state ("open", "taken" or "returned"),
+    -- pricePercent (of the suggestion), price (unscaled), askedFarmIds,
+    -- declinedBy = { [farmId] = true }, lapseDay, contractorFarmId,
+    -- contractorJobId }. Saved and sent to clients.
+    self.posting = nil
+
+    -- 204: the contractor's copy of a posted job: the poster's job,
+    -- { farmId, jobId }, and the farm it's for (its customer, a player farm,
+    -- so customerId is nil). customerFarmId stays once postedJob is let go
+    -- (the poster's deleted); customerFarmGone says its farm's gone. Saved
+    -- and sent to clients.
+    self.postedJob = nil
+    self.customerFarmId = nil
+    self.customerFarmGone = false
+
     return self
 end
 
 -- 203: work on the farm's own field, for nobody.
 function TheContractorJob:isOwnField()
     return self.ownField == true
+end
+
+-- 204: another farm's own-field job this farm has taken on.
+function TheContractorJob:isPostedJob()
+    return self.postedJob ~= nil or self.customerFarmId ~= nil or self.customerFarmGone
+end
+
+-- 204: the job's field and crop are a player farm's, not a customer's: the
+-- farm's own field (203) or a posted job's (204). Nothing's laid out on it
+-- or cleared from it, and a hired harvest's crop goes to that farm's silos.
+function TheContractorJob:isOnPlayerField()
+    return self:isOwnField() or self:isPostedJob()
+end
+
+-- 204: the farm whose crop and field it is (isOnPlayerField), or nil.
+function TheContractorJob:getFieldFarmId()
+    if self:isOwnField() then
+        return self.farmId
+    end
+    return self.customerFarmId
+end
+
+-- 204: live and posted to the other companies, not back yet (open or
+-- taken): its own farm can't work it.
+function TheContractorJob:isPostedOut()
+    return self.posting ~= nil and (self.posting.state == "open" or self.posting.state == "taken") and
+        not self:isTerminal()
 end
 
 -- 100: a workshop job (a customer's machine in a repair zone), not field
@@ -715,7 +758,14 @@ function TheContractorJob:getCustomer()
     return tc.Farmers:getPerson(self.customerId)
 end
 
+-- 204: a posted job's is the farm it's for (its company's name).
 function TheContractorJob:getCustomerName()
+    if self.customerFarmGone then
+        return g_i18n:getText("tc_postJob_formerFarm")
+    end
+    if self.customerFarmId ~= nil then
+        return TCOwnJobPosting.getFarmName(self.customerFarmId)
+    end
     local customer = self:getCustomer()
     return customer ~= nil and customer.name or nil
 end

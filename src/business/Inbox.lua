@@ -13,6 +13,8 @@
 --       getArgs = function(message) ... end,                      -- optional, client: the args to
 --                                                                 -- render with, worked out live
 --       endsWithJob = true,                                       -- optional: see below
+--       isOfferLive = function(job) ... end,                      -- optional, with endsWithJob:
+--                                                                 -- whether its job's still on offer
 --       fromFarmer = true,                                        -- optional: from payload.farmerId
 --       onClientAction = function(message, actionKey) ... end,    -- optional, client: true if it
 --                                                                 -- handled the action on this
@@ -44,7 +46,10 @@
 -- A kind with endsWithJob (072's joyriders, 075's fly-tipping) posts offers
 -- of a job, named by payload.jobId: such a message expires with the job's
 -- deadline, and goes as soon as the job's no longer on offer (accepted,
--- declined or lapsed, completed, missed, or gone).
+-- declined or lapsed, completed, missed, or gone). 204: the job can be
+-- another farm's (payload.jobFarmId, else the message's own farm), and the
+-- kind can say when it's on offer (isOfferLive; else while it's offered or
+-- being negotiated).
 
 TheContractorInbox = {}
 TheContractorInbox_mt = Class(TheContractorInbox)
@@ -176,12 +181,12 @@ end
 
 -- 112: the job an endsWithJob message offers, on any machine, or nil.
 function TheContractorInbox:getMessageJob(message)
-    local jobId = self:getMessageJobId(message.kind, message.payload)
+    local jobId, jobFarmId = self:getMessageJobId(message.kind, message.payload, message.farmId)
     local tc = g_currentMission.TheContractor
     if jobId == nil or tc.Jobs == nil then
         return nil
     end
-    return tc.Jobs:getJob(message.farmId, jobId)
+    return tc.Jobs:getJob(jobFarmId, jobId)
 end
 
 -- 112: who an offer is from (its job's customer, 110), or nil. 129: a
@@ -288,28 +293,37 @@ end
 
 -- Job-linked messages (endsWithJob, server) -------------------------------------
 
--- Whether a job's no longer on offer: taken on, or over.
-local function isOfferOver(job)
-    return job == nil or (job.state ~= TheContractorJob.STATE.OFFERED and
-        job.state ~= TheContractorJob.STATE.NEGOTIATING)
+-- Whether a job's no longer on offer: taken on, or over (204: or as the
+-- message's kind says).
+function TheContractorInbox:isOfferOver(kind, job)
+    if job == nil then
+        return true
+    end
+    local definition = self.kinds[kind]
+    if definition ~= nil and definition.isOfferLive ~= nil then
+        return not definition.isOfferLive(job)
+    end
+    return job.state ~= TheContractorJob.STATE.OFFERED and job.state ~= TheContractorJob.STATE.NEGOTIATING
 end
 
--- The job an endsWithJob message offers, or nil (another kind, or none named).
-function TheContractorInbox:getMessageJobId(kind, payload)
+-- The job an endsWithJob message offers, or nil (another kind, or none
+-- named), and the farm it's on (204: payload.jobFarmId, else farmId, the
+-- message's own).
+function TheContractorInbox:getMessageJobId(kind, payload, farmId)
     local definition = self.kinds[kind]
     if definition == nil or not definition.endsWithJob or payload == nil then
         return nil
     end
-    return payload.jobId
+    return payload.jobId, payload.jobFarmId or farmId
 end
 
 -- An offer lapses the day after its job's deadline (Jobs:onDayChanged).
 function TheContractorInbox:getJobExpiryDay(farmId, kind, payload)
-    local jobId = self:getMessageJobId(kind, payload)
+    local jobId, jobFarmId = self:getMessageJobId(kind, payload, farmId)
     if jobId == nil then
         return nil
     end
-    local job = g_currentMission.TheContractor.Jobs:getJob(farmId, jobId)
+    local job = g_currentMission.TheContractor.Jobs:getJob(jobFarmId, jobId)
     if job == nil or job.deadlineDay == nil then
         return nil
     end
@@ -335,19 +349,33 @@ function TheContractorInbox:moveJobExpiry(farmId, jobId, oldDeadlineDay, newDead
     if oldDeadlineDay == nil or newDeadlineDay == nil then
         return
     end
-    for _, message in ipairs(self:getMessages(farmId)) do
-        if message.expiresDay == oldDeadlineDay + 1 and self:getMessageJobId(message.kind, message.payload) == jobId then
+    for _, message in ipairs(self:getMessagesForJob(farmId, jobId)) do
+        if message.expiresDay == oldDeadlineDay + 1 then
             message.expiresDay = newDeadlineDay + 1
         end
     end
 end
 
+-- Every farm's messages offering this farm's job (204: another farm's
+-- inbox can hold one), oldest first.
+function TheContractorInbox:getMessagesForJob(farmId, jobId)
+    local result = {}
+    for _, message in pairs(self.messagesById) do
+        local messageJobId, jobFarmId = self:getMessageJobId(message.kind, message.payload, message.farmId)
+        if messageJobId == jobId and jobFarmId == farmId then
+            table.insert(result, message)
+        end
+    end
+    table.sort(result, function(a, b)
+        return a.id < b.id
+    end)
+    return result
+end
+
 -- Server: the job's been taken on or is over, so its offer messages go.
 function TheContractorInbox:removeMessagesForJob(farmId, jobId)
-    for _, message in ipairs(self:getMessages(farmId)) do
-        if self:getMessageJobId(message.kind, message.payload) == jobId then
-            self:removeMessage(message.id)
-        end
+    for _, message in ipairs(self:getMessagesForJob(farmId, jobId)) do
+        self:removeMessage(message.id)
     end
 end
 
@@ -358,8 +386,8 @@ function TheContractorInbox:removeEndedJobMessages()
     local jobs = g_currentMission.TheContractor.Jobs
     local ended = {}
     for _, message in pairs(self.messagesById) do
-        local jobId = self:getMessageJobId(message.kind, message.payload)
-        if jobId ~= nil and isOfferOver(jobs:getJob(message.farmId, jobId)) then
+        local jobId, jobFarmId = self:getMessageJobId(message.kind, message.payload, message.farmId)
+        if jobId ~= nil and self:isOfferOver(message.kind, jobs:getJob(jobFarmId, jobId)) then
             table.insert(ended, message.id)
         end
     end

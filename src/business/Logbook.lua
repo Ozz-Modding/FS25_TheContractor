@@ -448,6 +448,9 @@ function TheContractorLogbook:buildJobEntry(job, outcome, reputation)
         customerId = job.customerId,
         -- 203: the farm's own field: for nobody, no skill asked, no price.
         ownField = job.ownField == true or nil,
+        -- 204: another farm's posted job: who it was for, by name as it was
+        -- (the farm may go, and its id with it).
+        customerFarmName = job:isPostedJob() and job:getCustomerName() or nil,
         requiredSkillLevel = not job.ownField and job.requiredSkillLevel or nil,
         day = getToday(),
         completedAt = now,
@@ -1272,6 +1275,8 @@ function TheContractorLogbook.writeJobEntry(streamId, entry)
     streamWriteInt32(streamId, entry.customerId or 0)
     -- 203.
     streamWriteBool(streamId, entry.ownField == true)
+    -- 204.
+    writeString(streamId, entry.customerFarmName)
     -- 124.
     if streamWriteBool(streamId, entry.delivery ~= nil) then
         local delivery = entry.delivery
@@ -1358,6 +1363,7 @@ function TheContractorLogbook.readJobEntry(streamId)
     local customerId = streamReadInt32(streamId)
     entry.customerId = customerId ~= 0 and customerId or nil
     entry.ownField = streamReadBool(streamId) or nil
+    entry.customerFarmName = readString(streamId)
     if streamReadBool(streamId) then
         entry.delivery = {
             fillTypeName = readString(streamId),
@@ -1505,6 +1511,9 @@ local function saveJobEntry(xmlFile, key, entry)
     if entry.ownField then
         setXMLBool(xmlFile, key .. "#ownField", true)
     end
+    if entry.customerFarmName ~= nil then
+        setXMLString(xmlFile, key .. "#customerFarmName", entry.customerFarmName)
+    end
     if entry.requiredSkillLevel ~= nil then
         setXMLInt(xmlFile, key .. "#requiredSkill", entry.requiredSkillLevel)
     end
@@ -1616,6 +1625,8 @@ local function loadJobEntry(xmlFile, key)
         customerId = getXMLInt(xmlFile, key .. "#customerId"),
         -- 203.
         ownField = getXMLBool(xmlFile, key .. "#ownField") or nil,
+        -- 204.
+        customerFarmName = getXMLString(xmlFile, key .. "#customerFarmName"),
         requiredSkillLevel = getXMLInt(xmlFile, key .. "#requiredSkill"),
         day = Utils.getNoNil(getXMLInt(xmlFile, key .. "#day"), 0),
         completedAt = getXMLFloat(xmlFile, key .. "#completedAt"),

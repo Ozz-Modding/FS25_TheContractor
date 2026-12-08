@@ -42,6 +42,7 @@ local function setup()
         world:load("src/business/" .. name .. ".lua")
     end
     world:load("src/util/TCFarmDeletion.lua")
+    world:load("src/util/TCOwnJobPosting.lua")
     world:load("src/events/TCFarmDeletedEvent.lua")
 
     world.cleared = { progress = {}, deliveries = {}, fields = {} }
@@ -118,6 +119,7 @@ local function setup()
         Relationships = make("TheContractorRelationships", {
             scores = { [1] = {}, [2] = {} },
             lastComplaints = { [1] = {}, [2] = {} },
+            lastDealings = { [1] = {}, [2] = {} },
         }),
         RepairContracts = make("TheContractorRepairContracts", {
             arrivals = { { farmId = 1 }, { farmId = 2 } },
@@ -273,6 +275,7 @@ test("the deleted farm's state goes and the other farm's stays", function()
     assertEquals(#tc.RandomEvents.pendingTriggers, 1, "pending triggers")
     assertEquals(tc.Relationships.scores[1], nil, "relationships")
     assertEquals(tc.Relationships.lastComplaints[1], nil, "complaints")
+    assertEquals(tc.Relationships.lastDealings[1], nil, "last dealings")
 
     assertEquals(#tc.RepairContracts.arrivals, 1, "arrivals")
     assertEquals(#tc.RepairContracts.removals, 2, "collections still go ahead")

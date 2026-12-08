@@ -20,8 +20,10 @@
 --   pursued (053)   PURSUED_LOSS (an overdue invoice handed to the lawyers)
 -- None of these touch overall reputation beyond what they already did.
 --
--- Every month each score drifts DRIFT_PER_MONTH back towards 0, both ways:
--- a grudge fades, and goodwill needs repeat work to last.
+-- Once nothing but the drift has moved a score for QUIET_MONTHS months, it
+-- drifts DRIFT_PER_MONTH back towards 0 each month, both ways: a grudge
+-- fades, and goodwill needs repeat work to last, but a regular customer
+-- keeps their opinion (lastDealings, server, saved, never streamed).
 --
 -- Effects:
 --   generation (011)   a field's customer weights its pick (getOfferWeight),
@@ -58,7 +60,10 @@ TheContractorRelationships.LAPSED_LOSS = 5
 TheContractorRelationships.WALKED_AWAY_LOSS = 3
 TheContractorRelationships.PURSUED_LOSS = 15
 
-TheContractorRelationships.DRIFT_PER_MONTH = 5
+TheContractorRelationships.DRIFT_PER_MONTH = 3
+-- Months with nothing but the drift moving a score before it drifts.
+TheContractorRelationships.QUIET_MONTHS = 3
+TheContractorRelationships.DRIFT_REASON = "drift"
 
 -- Below this a customer offers no work until the drift brings them back.
 TheContractorRelationships.REFUSES_BELOW = -40
@@ -119,6 +124,9 @@ function TheContractorRelationships.new()
     -- 129, server: farmId -> customerId -> the period index of their last
     -- complaint.
     self.lastComplaints = {}
+    -- Server: farmId -> customerId -> the period index of the last change
+    -- to their score that wasn't the drift.
+    self.lastDealings = {}
 
     return self
 end
@@ -210,6 +218,9 @@ function TheContractorRelationships:adjust(farmId, customerId, delta, reason)
         return score
     end
     local T = TheContractorRelationships
+    if reason ~= T.DRIFT_REASON then
+        self:setLastDealing(farmId, customerId, TCCalendar.getPeriodIndex())
+    end
     local rounded = delta >= 0 and math.floor(delta + 0.5) or -math.floor(-delta + 0.5)
     local newScore = math.max(T.MIN_SCORE, math.min(T.MAX_SCORE, score + rounded))
     if newScore == score then
@@ -342,18 +353,45 @@ function TheContractorRelationships:spreadWord(farmId, customerId)
         { person.name, table.concat(names, ", ") })
 end
 
--- Server: every score a step nearer 0.
+function TheContractorRelationships:getLastDealing(farmId, customerId)
+    local farmDealings = self.lastDealings[farmId]
+    return farmDealings ~= nil and farmDealings[customerId] or nil
+end
+
+function TheContractorRelationships:setLastDealing(farmId, customerId, periodIndex)
+    self.lastDealings[farmId] = self.lastDealings[farmId] or {}
+    self.lastDealings[farmId][customerId] = periodIndex
+end
+
+-- Server, each month: every score left alone for QUIET_MONTHS a step nearer
+-- 0. A score with no last dealing (a save from before it was kept) starts
+-- its quiet months now.
 function TheContractorRelationships:drift()
-    local step = TheContractorRelationships.DRIFT_PER_MONTH
+    local T = TheContractorRelationships
+    local step = T.DRIFT_PER_MONTH
+    local periodIndex = TCCalendar.getPeriodIndex()
     local changes = {}
     for farmId, farmScores in pairs(self.scores) do
         for customerId, score in pairs(farmScores) do
-            local delta = score > 0 and -math.min(step, score) or math.min(step, -score)
-            table.insert(changes, { farmId = farmId, customerId = customerId, delta = delta })
+            local last = self:getLastDealing(farmId, customerId)
+            if last == nil then
+                self:setLastDealing(farmId, customerId, periodIndex)
+            elseif periodIndex >= last + T.QUIET_MONTHS then
+                local delta = score > 0 and -math.min(step, score) or math.min(step, -score)
+                table.insert(changes, { farmId = farmId, customerId = customerId, delta = delta })
+            end
         end
     end
     for _, change in ipairs(changes) do
-        self:adjust(change.farmId, change.customerId, change.delta, "drift")
+        self:adjust(change.farmId, change.customerId, change.delta, T.DRIFT_REASON)
+    end
+    -- A neutral score has nothing to drift, so its last dealing goes.
+    for farmId, farmDealings in pairs(self.lastDealings) do
+        for customerId in pairs(farmDealings) do
+            if self:getScore(farmId, customerId) == 0 then
+                farmDealings[customerId] = nil
+            end
+        end
     end
 end
 
@@ -372,6 +410,7 @@ end
 function TheContractorRelationships:reset(farmId)
     self.scores[farmId] = nil
     self.lastComplaints[farmId] = nil
+    self.lastDealings[farmId] = nil
 end
 
 -- Every machine, when the farmers are made again (110's regenerate): the
@@ -384,10 +423,12 @@ function TheContractorRelationships:forgetMissing(people)
             end
         end
     end
-    for _, farmComplaints in pairs(self.lastComplaints) do
-        for customerId in pairs(farmComplaints) do
-            if people[customerId] == nil then
-                farmComplaints[customerId] = nil
+    for _, byCustomer in ipairs({ self.lastComplaints, self.lastDealings }) do
+        for _, farmEntries in pairs(byCustomer) do
+            for customerId in pairs(farmEntries) do
+                if people[customerId] == nil then
+                    farmEntries[customerId] = nil
+                end
             end
         end
     end
@@ -403,7 +444,8 @@ end
 
 -- Every machine, from 128's retirement: a successor starts at half the old
 -- farmer's score with each farm (they know the family's contractor, but
--- not as well), and the old farmer's scores go. Every machine holds the
+-- not as well), and the old farmer's scores go. The successor's quiet
+-- months start at their next drift, as a save's without dealings do. Every machine holds the
 -- same scores, so nothing needs sending.
 function TheContractorRelationships:inheritScores(oldId, newId)
     for _, farmScores in pairs(self.scores) do
@@ -418,6 +460,9 @@ function TheContractorRelationships:inheritScores(oldId, newId)
     for _, farmComplaints in pairs(self.lastComplaints) do
         farmComplaints[oldId] = nil
     end
+    for _, farmDealings in pairs(self.lastDealings) do
+        farmDealings[oldId] = nil
+    end
 end
 
 -- Persistence -------------------------------------------------------------------
@@ -426,12 +471,14 @@ end
 function TheContractorRelationships:forgetFarm(farmId)
     self.scores[farmId] = nil
     self.lastComplaints[farmId] = nil
+    self.lastDealings[farmId] = nil
 end
 
 function TheContractorRelationships:loadFromXMLFile(xmlFile)
     if not g_currentMission:getIsServer() then return end
 
     self.scores = {}
+    self.lastDealings = {}
     local i = 0
     while true do
         local key = string.format("%s.relationships.relationship(%d)", TheContractor.SaveKey, i)
@@ -444,6 +491,10 @@ function TheContractorRelationships:loadFromXMLFile(xmlFile)
         if farmId ~= nil and customerId ~= nil and score ~= nil and score ~= 0 then
             self.scores[farmId] = self.scores[farmId] or {}
             self.scores[farmId][customerId] = score
+            local lastDealing = getXMLInt(xmlFile, key .. "#lastDealing")
+            if lastDealing ~= nil then
+                self:setLastDealing(farmId, customerId, lastDealing)
+            end
         end
         i = i + 1
     end
@@ -471,7 +522,8 @@ function TheContractorRelationships:getSortedEntries()
     local entries = {}
     for farmId, farmScores in pairs(self.scores) do
         for customerId, score in pairs(farmScores) do
-            table.insert(entries, { farmId = farmId, customerId = customerId, score = score })
+            table.insert(entries, { farmId = farmId, customerId = customerId, score = score,
+                lastDealing = self:getLastDealing(farmId, customerId) })
         end
     end
     table.sort(entries, function(a, b)
@@ -508,6 +560,9 @@ function TheContractorRelationships:saveToXmlFile(xmlFile)
         setXMLInt(xmlFile, key .. "#farmId", entry.farmId)
         setXMLInt(xmlFile, key .. "#personId", entry.customerId)
         setXMLInt(xmlFile, key .. "#score", entry.score)
+        if entry.lastDealing ~= nil then
+            setXMLInt(xmlFile, key .. "#lastDealing", entry.lastDealing)
+        end
     end
     for i, entry in ipairs(self:getSortedComplaints()) do
         local key = string.format("%s.relationships.complaint(%d)", TheContractor.SaveKey, i - 1)

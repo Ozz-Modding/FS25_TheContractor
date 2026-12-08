@@ -633,7 +633,8 @@ end
 -- noAllocation).
 function TheContractorAllocation.isAllocatable(job)
     local jobDef = job ~= nil and TheContractorJobGeneration.JOB_TYPES[job.jobType] or nil
-    return jobDef ~= nil and job.workshop == nil and not jobDef.noAllocation
+    -- 204: nor a job posted to the other companies.
+    return jobDef ~= nil and job.workshop == nil and not jobDef.noAllocation and not job:isPostedOut()
 end
 
 -- Assigns a crew (workerIds - empty for "do it myself", per Q25's

@@ -1,6 +1,8 @@
 -- 203: a job on the farm's own field (TCOwnFieldJobs), made or taken back.
 --   REQUEST  client -> server: make one (CREATE: field, type, a sow job's
---            crop, deadline) or take one back (REMOVE: job id), with the
+--            crop, deadline, 204's price if it's posted as it's made), take
+--            one back (REMOVE: job id), or (204) post one (POST: job id,
+--            price) or withdraw its post (WITHDRAW: job id), with the
 --            client's token. The server checks it again for the player's
 --            own farm and answers that client alone. The job itself goes
 --            out as TCJobCreatedEvent / TCJobRemovedEvent.
@@ -51,6 +53,7 @@ function TCOwnFieldJobEvent:writeStream(streamId, connection)
         streamWriteString(streamId, request.fruitTypeName or "")
         streamWriteInt32(streamId, request.deadlineDay or -1)
         streamWriteInt32(streamId, request.jobId or 0)
+        streamWriteInt32(streamId, request.pricePercent or 0)
     else
         streamWriteString(streamId, self.problem or "")
         streamWriteInt32(streamId, self.jobId or 0)
@@ -72,6 +75,8 @@ function TCOwnFieldJobEvent:readStream(streamId, connection)
         local deadlineDay = streamReadInt32(streamId)
         request.deadlineDay = deadlineDay >= 0 and deadlineDay or nil
         request.jobId = streamReadInt32(streamId)
+        local pricePercent = streamReadInt32(streamId)
+        request.pricePercent = pricePercent ~= 0 and pricePercent or nil
         self.request = request
     else
         local problem = streamReadString(streamId)

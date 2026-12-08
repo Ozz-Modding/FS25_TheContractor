@@ -60,8 +60,12 @@ function TCJobHotspots.getLastDayOfMonth()
 end
 
 -- Allocated or in progress is always marked, whenever it's due: someone's
--- on it. Just accepted is marked once it's due this month.
+-- on it. Just accepted is marked once it's due this month. 204: never a job
+-- posted out to the other companies: it's not this farm's to work.
 function TCJobHotspots.isMarked(job, lastDayOfMonth)
+    if job.isPostedOut ~= nil and job:isPostedOut() then
+        return false
+    end
     if job.state == TheContractorJob.STATE.ALLOCATED or job.state == TheContractorJob.STATE.IN_PROGRESS then
         return true
     end

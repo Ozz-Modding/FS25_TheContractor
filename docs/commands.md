@@ -341,6 +341,26 @@ tcJob own 12
 tcJob own 12 sow wheat 5
 ```
 
+### `tcJob post <jobId> [percent]`
+
+Posts one of your own-field jobs (`tcJob own`) to the other companies in the game, the same as Post job in the Jobs tab. Every other farm with a company gets the offer in its Inbox; the first to accept does it and invoices you once it's done, taken from your account a month later. It has to be accepted but not allocated, with at least a day before the offers would lapse, and there has to be another company. Prints the post: its price, the day the offers lapse, and each company's answer so far.
+
+| Argument | Meaning |
+|---|---|
+| `jobId` | One of your own-field jobs. Get ids from `tcJob list`. |
+| `percent` | The price as a percentage of the suggested one: 50 to 200, in steps of 10. Default 100. |
+
+```
+tcJob post 41
+tcJob post 41 120
+```
+
+```
+Job 41 (harvest on 12): open at 120% (£14,520), lapses day 212.
+  farm 2 (Hill Contracting): not answered
+  farm 3 (Smith & Sons): not answered
+```
+
 ### `tcJob takeover <jobId>`
 
 Takes a hired crew's job over where it stands, the same as the Take over button in the Jobs tab's Job Details. It works only once the crew's machines are out on the job's field. The AI stops and the crew heads home. Their machines stay where they are, unlocked, and the job becomes yours to drive, in your name, with its progress kept. On a harvest and haul job, the hauler's tractor and trailer are hitched and put on the field beside the combine, and you deliver the share of the crop still on the field. Nothing changes if there's no free spot on the field for them.
@@ -594,7 +614,7 @@ tcFarmer regenerate 60
 
 ### `tcFarmer relationships`
 
-Your farm's relationship with each farmer and the local official (113), from -100 to 100. Everyone starts at 0. Completed jobs raise it (more for better quality, and poor work lowers it). Missed, declined and lapsed offers, a counter-offer they walked away from, and an invoice you pursue all lower it. Every month it drifts 5 back towards 0. Good relationships bring more of that customer's offers and more room to haggle. Below -40 they offer you no work at all.
+Your farm's relationship with each farmer and the local official (113), from -100 to 100. Everyone starts at 0. Completed jobs raise it (more for better quality, and poor work lowers it). Missed, declined and lapsed offers, a counter-offer they walked away from, and an invoice you pursue all lower it. Once nothing but that drift has changed it for 3 months, it drifts 3 back towards 0 each month. Good relationships bring more of that customer's offers and more room to haggle. Below -40 they offer you no work at all.
 
 When it goes bad (129): a missed job, or one done under 50% quality, that leaves a customer at `poor` (-40 to -15) gets a complaint from them in your Inbox, at most once a month each. A customer dropping below -40 tells the neighbours: every farmer with land or a yard within 500 m of theirs drops 5 with you, your reputation drops 15, and a notice names them. Their drops never spread word further.
 
