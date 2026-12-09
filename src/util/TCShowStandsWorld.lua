@@ -33,7 +33,8 @@
 --   172: the staff given the show's day off (ShowDayOff:getCrowdPlacesNow),
 --     each in their own look ringside, the crowd's figure on a spectator
 --     spot they're on standing aside (TCAuctionCrowd.setReservedSpots).
---     Not talked to: that's 130's.
+--     130: the local farm's own are talked to as on their standing spots
+--     (TCYardTalkWorld.talkToStaff, with a show line).
 --   Anyone within FACE_DISTANCE of the local player turns to face them.
 --   The prompt (one activatable): the nearest stallholder within
 --     TCShowStands.STALL_DISTANCE or farmer within TALK_DISTANCE, while the
@@ -174,7 +175,8 @@ function TCShowStandsWorld.getWanted()
             local place = entry.place
             local style = TCWorkerAppearance.getPlayerStyle(entry.person)
             if style ~= nil then
-                table.insert(wanted, { target = { kind = "staff", personId = entry.id, name = entry.person.name },
+                table.insert(wanted, { target = { kind = "staff", personId = entry.id,
+                    name = TheContractorStaff.getListName(entry.person) },
                     x = place.x, z = place.z, yaw = place.yaw, style = style })
                 table.insert(parts, string.format("s%d@%.1f,%.1f:%s", entry.id, place.x, place.z, tostring(style)))
                 if place.isCrowdSpot then
@@ -291,9 +293,13 @@ end
 -- figure, or nil.
 function TCShowStandsWorld.findNearest(x, z)
     local best, bestDistance = nil, math.huge
+    local tc = getTC()
+    local farmId = g_currentMission:getFarmId()
     for _, figure in ipairs(TCShowStandsWorld.figures or {}) do
-        -- 172: the staff aren't talked to (130's), nor (188) the judge.
-        if figure.target.kind ~= "staff" and figure.target.kind ~= "judge" then
+        -- 188: the judge isn't talked to; 172's staff only by their own
+        -- farm (130).
+        local kind = figure.target.kind
+        if kind ~= "judge" and (kind ~= "staff" or TCIdleStaff.isFarmStaff(tc, farmId, figure.target.personId)) then
             local reach = figure.target.kind == "stall" and TCShowStands.STALL_DISTANCE or TCShowStands.TALK_DISTANCE
             local distance = math.sqrt((x - figure.x) ^ 2 + (z - figure.z) ^ 2)
             if distance <= reach and distance < bestDistance then
@@ -458,6 +464,9 @@ function TCShowStandsWorld.talkTo(figure)
     end
     if target.kind == "farmer" then
         TCShowStandsWorld.talkToFarmer(target.personId)
+    elseif target.kind == "staff" then
+        -- 130: one of the farm's staff given the day off (172).
+        TCYardTalkWorld.talkToStaff(target.personId, { atShow = true })
     elseif target.kind == "candidate" then
         -- 195: a careers candidate, by the careers stand.
         TCShowCandidateWorld.visit(target.candidateId)
@@ -510,8 +519,10 @@ function TCShowStandsActivatable:getIsActivatable()
     if figure ~= self.shownFigure then
         self.shownFigure = figure
         local target = figure.target
-        if target.kind == "farmer" or target.kind == "candidate" or target.role == "breeder" then
-            -- 188: a breeder by name, as a farmer (195: and a candidate).
+        if target.kind == "farmer" or target.kind == "candidate" or target.kind == "staff" or
+                target.role == "breeder" then
+            -- 188: a breeder by name, as a farmer (195: and a candidate;
+            -- 130: and the farm's staff).
             self.activateText = string.format(getText("tc_showTalk_promptFarmer"), target.name)
         elseif target.role == TCShowScene.DEALER_ROLE then
             -- 194: a dealer by their brand.

@@ -969,6 +969,10 @@ function TheContractorFarmers:replacePersonReferences(oldId, newId)
     if tc.PublicEvents ~= nil then
         tc.PublicEvents:replaceHost(oldId, newId)
     end
+    -- 130: today's chats (the server's only).
+    if tc.YardTalk ~= nil then
+        tc.YardTalk:replacePerson(oldId, newId)
+    end
     -- 100's queue (the server's only).
     if tc.RepairContracts ~= nil then
         for _, entry in ipairs(tc.RepairContracts.arrivals or {}) do

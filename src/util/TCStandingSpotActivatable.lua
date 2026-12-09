@@ -1,15 +1,16 @@
--- The "Choose who stands here" prompt (120): one activatable for every
--- standing spot, registered at loadMap, offered while the local player is
--- on foot within ACTIVATE_DISTANCE of one of their farm's spots (the
+-- The "Choose who stands here" prompt (120), offered while the local player
+-- is on foot within ACTIVATE_DISTANCE of one of their farm's spots (the
 -- spot's whole footprint is barely bigger than the worker standing on it,
 -- so it goes by distance rather than by standing inside it). It opens 086's
 -- TCParkingSlotDialog with SPOT_ADAPTER: the farm's workers and office
--- staff, those standing on the spot now first. Built like
--- TCParkingSlotActivatable; the nearer prompt wins. A seat spot (153) is a
+-- staff, those standing on the spot now first. A seat spot (153) is a
 -- standing spot too, and says "sits" rather than "stands".
+--
+-- 130: no longer an activatable on R (R talks to whoever's on the spot,
+-- TCYardTalkWorld); TCCustomizePrompt offers it on its own key (Shift+R)
+-- from getOwnSpotNear.
 
 TCStandingSpotActivatable = {}
-local TCStandingSpotActivatable_mt = Class(TCStandingSpotActivatable)
 
 -- Metres from the stand node.
 TCStandingSpotActivatable.ACTIVATE_DISTANCE = 2
@@ -127,36 +128,6 @@ function TCStandingSpotActivatable.sanitise(farmId, filter)
     return PlaceableTCStandingSpot.newFilter(staffIds)
 end
 
-function TCStandingSpotActivatable.new()
-    local self = setmetatable({}, TCStandingSpotActivatable_mt)
-    self.activateText = g_i18n:getText("tc_standingSpot_activate")
-    -- The spot the player's next to, from getIsActivatable.
-    self.spot = nil
-    return self
-end
-
--- Registered once per load, taken away in deleteMap.
-function TCStandingSpotActivatable.install()
-    local system = g_currentMission.activatableObjectsSystem
-    if system == nil then
-        return
-    end
-    TCStandingSpotActivatable.INSTANCE = TCStandingSpotActivatable.new()
-    system:addActivatable(TCStandingSpotActivatable.INSTANCE)
-end
-
-function TCStandingSpotActivatable.uninstall()
-    local activatable = TCStandingSpotActivatable.INSTANCE
-    if activatable == nil then
-        return
-    end
-    local system = g_currentMission ~= nil and g_currentMission.activatableObjectsSystem or nil
-    if system ~= nil then
-        system:removeActivatable(activatable)
-    end
-    TCStandingSpotActivatable.INSTANCE = nil
-end
-
 -- The local farm's nearest spot within ACTIVATE_DISTANCE of x, z, or nil.
 function TCStandingSpotActivatable.getOwnSpotNear(x, z)
     local placeableSystem = g_currentMission.placeableSystem
@@ -181,33 +152,14 @@ function TCStandingSpotActivatable.getOwnSpotNear(x, z)
     return best
 end
 
-function TCStandingSpotActivatable:getIsActivatable()
-    self.spot = nil
-    local player = g_localPlayer
-    if player == nil or player.getCurrentVehicle == nil or player:getCurrentVehicle() ~= nil then
-        return false
-    end
-    local x, _, z = player:getPosition()
-    self.spot = TCStandingSpotActivatable.getOwnSpotNear(x, z)
-    if self.spot ~= nil then
-        self.activateText = g_i18n:getText(TCStandingSpotActivatable.getTextKey(self.spot, "activate"))
-    end
-    return self.spot ~= nil
-end
-
-function TCStandingSpotActivatable:getDistance(x, y, z)
+-- How far x, z is from a spot's stand node (math.huge without one).
+function TCStandingSpotActivatable.getStandDistance(spot, x, z)
     local sx, _, sz
-    if self.spot ~= nil then
-        sx, _, sz = PlaceableTCStandingSpot.getStandPose(self.spot)
+    if spot ~= nil then
+        sx, _, sz = PlaceableTCStandingSpot.getStandPose(spot)
     end
     if sx == nil then
         return math.huge
     end
     return MathUtil.vector2Length(x - sx, z - sz)
-end
-
-function TCStandingSpotActivatable:run()
-    if self.spot ~= nil then
-        TCParkingSlotDialog.show(self.spot, TCStandingSpotActivatable.SPOT_ADAPTER)
-    end
 end

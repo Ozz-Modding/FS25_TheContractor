@@ -1664,6 +1664,7 @@
 		<text name="tc_parking_slotsHidden" text="Parkeerplaatsen en wachtplekken verbergen" />
 		<text name="input_TC_TOGGLE_PARKING_SLOTS" text="Parkeerplaatsen en wachtplekken weergeven/verbergen" />
 		<text name="input_TC_OPEN_DEV_PANEL" text="Open het ontwikkelaarspaneel van de aannemer" />
+		<text name="input_TC_CUSTOMIZE" text="Wachtplek, parkeerplaats of reparatiezone instellen" />
 		<text name="tc_parkingSlot_activate" text="Parkeerplaatsfilter instellen" />
 		<text name="tc_parkingSlot_dialogTitle" text="Parkeerplaatsfilter" />
 		<text name="tc_parkingSlot_dialogHeading" text="Neemt: %s" />
@@ -2642,7 +2643,7 @@
 		<text name="tc_help_hours_3_title" text="Langer blijven en terugroepen" />
 		<text name="tc_help_hours_3" text="Vraag vanuit 'Beheer' iemand om langer te blijven tot een door jou gekozen tijdstip, of roep ze terug zodra ze naar huis zijn gegaan (ze komen ongeveer 25 minuten later aan). Op het tabblad 'Personen' zie je wanneer en tot wanneer ze aanwezig zijn. Ze krijgen overuren betaald voor elk uur dat ze langer blijven, ongeacht of je ze werk geeft of niet. 'Naar huis sturen' beëindigt het." />
 		<text name="tc_help_hours_4_title" text="Pauzes" />
-		<text name="tc_help_hours_4" text="Medewerkers nemen een pauze van 15 minuten in de ochtend, een lunchpauze van 30 minuten en een pauze van 15 minuten in de middag, telkens wanneer ze binnen het aangegeven tijdsbestek vrij zijn. Iemand die de hele dag werkt, mist deze pauzes, en gemiste pauzes, met name de lunchpauze, hebben een negatieve invloed op hun moraal. De instelling voor personeelspauzes kan de korte pauzes of alle pauzes weglaten." />
+		<text name="tc_help_hours_4" text="Medewerkers nemen een pauze van 15 minuten in de ochtend, een lunchpauze van 30 minuten en een pauze van 15 minuten in de middag, telkens wanneer ze binnen het aangegeven tijdsbestek vrij zijn. Iemand die de hele dag werkt, mist deze pauzes, en gemiste pauzes, met name de lunchpauze, hebben een negatieve invloed op hun moraal. De instelling voor personeelspauzes kan de korte pauzes of alle pauzes weglaten. Ze nemen hun pauzes op de wachtplekken en zitplaatsen op het erf." />
 		<text name="tc_help_skills_title" text="Vaardigheden, groei en training" />
 		<text name="tc_help_skills_1" text="Elke medewerker heeft een werksnelheid, ervaring met kleine, middelgrote en grote tractoren, en een vaardigheid voor elk type werk: oogsten, balen persen, grasland, grondbewerking, zaaien, planten, gewasverzorging en transport." />
 		<text name="tc_help_skills_2_title" text="Welke vaardigheid" />
@@ -2728,7 +2729,7 @@
 		<text name="tc_help_parking_title" text="Parkeerplaatsen" />
 		<text name="tc_help_parking_1" text="Machines die terugkomen van een klus worden geparkeerd in parkeerplaatsen die u aanmaakt via het tabblad 'Aannemer' in het bouwmenu. Voertuigplaatsen zijn voor tractoren, laders en zelfrijdende machines; werktuigplaatsen zijn voor werktuigen en aanhangers; oogstmachineplaatsen zijn voor oogstmachines. Ze zijn er in drie maten, plus een extra grote voor oogstmachines of werktuigen, en wijzen naar de pijl. Machines die zich al op het terrein bevinden, kunnen in één keer worden geparkeerd met 'Alles parkeren' in het voertuigoverzicht van het logboek: alles wat vrij is en nog niet in een plaats staat, losgekoppeld, elk in een plaats van het juiste type. Ballastgewichten blijven aan de machine bevestigd en worden samen met de machine geparkeerd. Wanneer een werknemer een tractor meeneemt naar een klus, wordt alles wat niet nodig is voor de klus (bijvoorbeeld een voorlader) eraf gehaald en geparkeerd als er een vrije plaats is, of blijft het staan waar het stond als dat niet het geval is; een ballastgewicht blijft eraan zitten, tenzij de klus de koppeling nodig heeft." />
 		<text name="tc_help_parking_2_title" text="Kiezen welke apparaten waar parkeren" />
-		<text name="tc_help_parking_2" text="Ga in een geplaatste parkeerplaats staan en druk op de activeringsknop om deze te reserveren voor bepaalde soorten machines of specifieke machines. Deze gaan eerst naar die parkeerplaats en worden naar een ongefilterde parkeerplaats van hetzelfde type verplaatst wanneer deze vol is." />
+		<text name="tc_help_parking_2" text="Ga in een geplaatste parkeerplaats staan en druk op Shift+R (met een controller: stel hem in bij Besturing) om deze te reserveren voor bepaalde soorten machines of specifieke machines. Deze gaan eerst naar die parkeerplaats en worden naar een ongefilterde parkeerplaats van hetzelfde type verplaatst wanneer deze vol is." />
 		<text name="tc_help_parking_3_title" text="Geen ruimte" />
 		<text name="tc_help_parking_3" text="Een machine zonder vrije parkeerplaats van dat type wacht en de inbox biedt aan om deze naar de werkplaats te sturen. Plaats meer parkeerplaatsen, maak de parkeerplaatsen die je hebt vrij of stuur de machine." />
 		<text name="tc_help_parking_4_title" text="Ze zien" />
@@ -2736,11 +2737,13 @@
 		<text name="tc_help_spots_title" text="Staanden en zitplaatsen" />
 		<text name="tc_help_spots_1" text="Inactieve medewerkers wachten op de binnenplaats op staande plekken of op zitplaatsen (een houten stoel, schommelstoel of fauteuil, te kiezen tijdens het plaatsen) via het tabblad Aannemer in het bouwmenu. Elke plek wijst naar de bijbehorende pijl." />
 		<text name="tc_help_spots_2_title" text="Een plek reserveren voor iemand" />
-		<text name="tc_help_spots_2" text="Ga bij een geplaatste plek of zitplaats staan en druk op de activeringsknop om deze voor een specifieke medewerker te reserveren. Alleen die medewerker kan er gebruik van maken en hij of zij gebruikt het als eerste." />
+		<text name="tc_help_spots_2" text="Ga bij een geplaatste plek of zitplaats staan en druk op Shift+R (met een controller: stel hem in bij Besturing) om deze voor een specifieke medewerker te reserveren. Alleen die medewerker kan er gebruik van maken en hij of zij gebruikt het als eerste." />
 		<text name="tc_help_spots_3_title" text="Weer" />
 		<text name="tc_help_spots_3" text="Bij regen, sneeuw of hagel worden alleen de plekken en zitplaatsen binnenshuis gebruikt." />
 		<text name="tc_help_spots_4_title" text="Boerenerven" />
 		<text name="tc_help_spots_4" text="Als een plek of zitplaats wordt geplaatst op een boerenerf dat niet van een speler is (alleen van de host of beheerder), is deze bestemd voor de boer van dat erf." />
+		<text name="tc_help_spots_5_title" text="Praten met je personeel" />
+		<text name="tc_help_spots_5" text="Loop naar iemand van je personeel op een plek of stoel en druk op de activeringsknop voor een praatje. Het eerste gesprek van de dag geeft het moreel van een medewerker een klein zetje; uitzendkrachten en kantoorpersoneel kletsen alleen. Op de provinciale show kun je personeel dat je een vrije dag hebt gegeven op dezelfde manier rond de ring aanspreken." />
 		<text name="tc_help_signs_title" text="Borden en uw logo" />
 		<text name="tc_help_signs_1" text="Presenteer uw bedrijf met een vrijstaand bedrijfsbord (1,8 m of 3,6 m vierkant) of een bedrijfsmuurbord (1,5 m of 3 m vierkant, op 1, 3 of 6 m hoogte), te vinden onder het tabblad Aannemer in het menu Bouw." />
 		<text name="tc_help_signs_2_title" text="Uw logo" />
@@ -2776,6 +2779,8 @@
 		<text name="tc_help_farmerYards_2" text="De host of een beheerder kan een stuk landbouwgrond markeren als erf van een boer, of juist uitsluiten, door het vakje op de in-game kaart aan te geven. Een markering voor het midden van het erf (bouwmenu) geeft aan waar het midden van het erf zich daadwerkelijk bevindt. De machinevakken op het erf (twee maten) geven aan waar de machines en aanhangers van de boer moeten worden uitgezet: een machine gaat eerst in een vrij vak waar hij in past, dus plaats ze waar je met een tractor kunt komen." />
 		<text name="tc_help_farmerYards_3_title" text="Aankleding" />
 		<text name="tc_help_farmerYards_3" text="Staanden en zitplaatsen op het erf van een boer zijn alleen voor die boer (host of beheerder)." />
+		<text name="tc_help_farmerYards_4_title" text="Praten met een boer" />
+		<text name="tc_help_farmerYards_4" text="Loop naar een boer op zijn erf, of die bij zijn machine wacht, en druk op de activeringsknop om te praten. Het eerste gesprek van elke dag verbetert zijn mening over jou een beetje, maar met kletsen alleen kom je niet verder dan Goed: daarboven kost het werk. Hij begint over een machine van hem of een klus die hij je heeft aangeboden (zeg ja om die meteen aan te nemen; voor een pech geef je nog steeds een prijs via de inbox), en je kunt één keer per dag vragen of er werk is. Een boer die ruzie met je heeft, heeft je niets te zeggen." />
 		<text name="tc_help_farmerMachines_title" text="Machines van de boer" />
 		<text name="tc_help_farmerMachines_1" text="Elke boer heeft zijn eigen machines: tractoren, een maaidorser met maaidorser, een aanhanger en, bij een erf, een verreiker en een balenvork. Deze worden alleen gebruikt als er werk is, en het is elke keer dezelfde machine, alleen iets ouder." />
 		<text name="tc_help_farmerMachines_2_title" text="Modellen wijzigen" />
@@ -2806,7 +2811,7 @@
 		<text name="tc_help_show_9_title" text="Een werker inschrijven" />
 		<text name="tc_help_show_9" text="In plaats van zelf te ploegen, kunt u tot een week voor de wedstrijd een van uw werknemers aanmelden voor het perceel van uw bedrijf: Aanmelden via het tabblad 'Wedstrijd' en vervolgens 'werknemer'. Of u kunt er een aanmelden op de dag zelf, tot 12.00 uur, bij de tafel van de wedstrijdsecretaris bij de percelen: zij krijgen het eerste beschikbare perceel en komen direct langs, dus het moet iemand zijn die op dat moment beschikbaar is (niet aan het werk). Ze moeten een redelijke vaardigheid in het bewerken van de grond hebben en ervaring met tractoren van het formaat van de tractor die voor de wedstrijd is uitgeleend, en moeten op de dag zelf beschikbaar zijn, niet ziek, op vakantie of in opleiding. Op de dag zelf zijn ze vanaf middernacht op de wedstrijd aanwezig, dus ze mogen geen ander werk krijgen (iemand die aan het werk is, gaat pas aan de beurt als ze terug zijn), en ze ploegen uw perceel voor u tijdens de wedstrijd, waarbij ze de tractor besturen. Hun score is gebaseerd op hun vaardigheid in het bewerken van de grond, hun tractorervaring, hun moraal en hoe ze het op de dag zelf doen. Als ze ziek worden, die dag afwezig zijn, vertrekken of niet op tijd aankomen voor de wedstrijd is afgelopen, wordt de inschrijving met een bericht ingetrokken en gaat hun perceel naar een boer. Een plaatsing levert uw bedrijf de prijs en reputatie op alsof u het zelf had geploegd, en verhoogt het moreel van de werknemers, een overwinning is het belangrijkste; een slechte prestatie kost hen niets." />
 		<text name="tc_help_show_11_title" text="De vrije dag van uw personeel" />
-		<text name="tc_help_show_11" text="Een paar weken voor de show vraagt de Inbox of uw personeel een vrije dag mag krijgen. Zeg ja en iedereen die die dag zou werken, gaat, ook het kantoorpersoneel, met behoud van hun normale loon: hun moreel stijgt een beetje, er kan die dag niets aan hen worden toegewezen, er is geen kantoorwerk en u zult ze in de menigte rond de ring aantreffen. Iedereen die ziek is, op vakantie is of een training volgt, blijft dat, en een werknemer die is ingeschreven voor het ploegen, ploegt nog steeds. Zeg nee, of antwoord niet vóór de dag ervoor, en ze zijn een beetje teleurgesteld." />
+		<text name="tc_help_show_11" text="Een paar weken voor de show vraagt de Inbox of uw personeel een vrije dag mag krijgen. Zeg ja en iedereen die die dag zou werken, gaat, ook het kantoorpersoneel, met behoud van hun normale loon: hun moreel stijgt een beetje, er kan die dag niets aan hen worden toegewezen, er is geen kantoorwerk en u zult ze in de menigte rond de ring aantreffen. Iedereen die ziek is, op vakantie is of een training volgt, blijft dat, en een werknemer die is ingeschreven voor het ploegen, ploegt nog steeds. Zeg nee, of antwoord niet vóór de dag ervoor, en ze zijn een beetje teleurgesteld. Loop naar een van hen toe voor een praatje." />
 		<text name="tc_help_show_12_title" text="De fokkers" />
 		<text name="tc_help_show_12" text="Boeren brengen hun beste vee naar de show. Elke fokker heeft een eigen stal op het showterrein, waar hun dieren de hele dag verblijven. Ze schrijven een aantal van hen in voor de klassen; de rozetten van de fokkers hangen aan hun stal als ze een klasse winnen. Elke fokker brengt één ras mee, en fokkers van hetzelfde dier komen minstens in paren, met verschillende rassen indien mogelijk, zodat elke klasse waaraan ze deelnemen ook daadwerkelijk wordt betwist. Rundveefokkers zijn het meest talrijk, gevolgd door schapen, varkens en paarden. Hoe groter het showterrein, hoe meer fokkers er komen, zoveel verschillende diersoorten als er op een dag in de ring passen. Daarnaast zijn er fokkers die komen om te verkopen en gezien te worden in plaats van om te showen (van welk dier dan ook, zonder dat er dieren in de ring worden ingeschreven) in de overgebleven stallen: eerst de lokale boeren, en daarna fokkers van buiten de regio voor de overgebleven stallen. Bij RealisticLivestock zijn hun dieren te koop: stamboomvee met betere genetica dan de handelaar gewoonlijk heeft, aangevoerd in de trailer van de fokker achter hun stal. Loop naar een fokker bij zijn stal en druk op de activeringsknop om de leeftijd, het gewicht, de gezondheid, de genetica en de prijs van elk dier te bekijken. Een dier dat is ingeschreven voor een klasse is pas te koop nadat de klasse is afgelopen: de fokker laat je weten wanneer je terug moet komen. Koop er direct een in een van je veetrailers op de show (in de afleverzone of vlakbij de stal van de fokker), of laat het tegen een kleine vergoeding naar een van je stallen met ruimte brengen. De prijs ligt aanzienlijk hoger dan de verkoopprijs van het dier, en alles wat niet verkocht wordt, gaat aan het einde van de dag mee naar huis. Zonder RealisticLivestock komen de fokkers nog steeds, maar verkopen ze niets." />
 		<text name="tc_help_show_13_title" text="Stands van de dealers" />
@@ -2850,7 +2855,7 @@
 		<text name="tc_help_workshopTrades_4_title" text="Onzorgvuldige werknemers" />
 		<text name="tc_help_workshopTrades_4" text="Een onzorgvuldige of ongeschoolde werknemer kan storingen veroorzaken aan de machines die hij of zij gebruikt. Een machine die aan onderhoud toe is, zal niet door een werknemer worden gebruikt totdat deze is nagekeken, en een storing die de machine van een werknemer stilzet, zorgt ervoor dat zijn of haar werk wordt onderbroken totdat de machine is gerepareerd. Zodra dat is gebeurd, geeft de werknemer u een minuut om uw werk af te ronden en uw gereedschap op te bergen voordat hij of zij verdergaat." />
 		<text name="tc_help_repairContracts_title" text="Reparatiezones en offertes" />
-		<text name="tc_help_repairContracts_1" text="Plaats reparatiezones vanuit het bouwmenu (één, drie of zes tractorplaatsen, of een oogstmachineplaats). Klanten brengen hun machines daarheen voor een reparatie of onderhoud, elk met een offerte in de inbox." />
+		<text name="tc_help_repairContracts_1" text="Plaats reparatiezones vanuit het bouwmenu (één, drie of zes tractorplaatsen, of een oogstmachineplaats). Klanten brengen hun machines daarheen voor een reparatie of onderhoud, elk met een offerte in de inbox. Ga erin staan en druk op Shift+R om te kiezen welke soorten machines hij aanneemt." />
 		<text name="tc_help_repairContracts_2_title" text="Eerst inspecteren" />
 		<text name="tc_help_repairContracts_2" text="Inspecteer de machine (een gereedschapskist volstaat, of breng hem naar de werkplaats) om te achterhalen wat er mis is. Er kan niets anders aan de machine worden gedaan totdat er een prijs is overeengekomen. Op het tabblad Werkplaats worden vervolgens alle storingen weergegeven, de manieren om ze te verhelpen, of uw kit ze dekt en uw goedkoopste plan." />
 		<text name="tc_help_repairContracts_3_title" text="Offerte" />
@@ -2906,5 +2911,91 @@
 		<text name="tc_help_news_3" text="Een tevreden boer brengt je team misschien thee en broodjes met spek, betaalt je factuur ter plekke, of een werknemer ontdekt iets en verbetert zijn werk." />
 		<text name="tc_help_news_4_title" text="Protesten" />
 		<text name="tc_help_news_4" text="Zo nu en dan protesteren de lokale bewoners een dag lang op de wegen in de buurt van uw boerderij. De lokale ambtenaar waarschuwt u de avond ervoor. Rijd rustig: de werkploegen doen er langer over om van en naar hun werk te komen tijdens de protesten." />
+		<text name="tc_yardTalk_prompt" text="Praat met %s" />
+		<text name="tc_yardTalk_optionKeepItUp" text="Ga zo door, goed werk." />
+		<text name="tc_yardTalk_optionSeeYou" text="Tot straks." />
+		<text name="tc_yardTalk_optionAsk" text="Is er werk?" />
+		<text name="tc_yardTalk_optionBye" text="Tot ziens." />
+		<text name="tc_yardTalk_optionYes" text="Ja, ik neem het aan." />
+		<text name="tc_yardTalk_optionNotYet" text="Nog niet." />
+		<text name="tc_yardTalk_staffHappy_1" text="Morgen, baas! Klaar voor alles wat je hebt." />
+		<text name="tc_yardTalk_staffHappy_2" text="Ik mag niet klagen. Beste baan die ik ooit heb gehad." />
+		<text name="tc_yardTalk_staffHappy_3" text="Alles goed hier. Zeg het maar en ik ga." />
+		<text name="tc_yardTalk_staffContent_1" text="Hoi, baas. Rustig tot nu toe." />
+		<text name="tc_yardTalk_staffContent_2" text="Niet slecht, dank je. Staat er vandaag iets op de planning?" />
+		<text name="tc_yardTalk_staffContent_3" text="Ik wacht gewoon op de volgende klus." />
+		<text name="tc_yardTalk_staffUnsettled_1" text="O, hoi. Eerlijk gezegd, het ging weleens beter." />
+		<text name="tc_yardTalk_staffUnsettled_2" text="Lange week. Komt wel goed." />
+		<text name="tc_yardTalk_staffUnsettled_3" text="Hè? Sorry, ik was even ver weg." />
+		<text name="tc_yardTalk_staffUnhappy_1" text="Wat is er nu weer?" />
+		<text name="tc_yardTalk_staffUnhappy_2" text="Vraag maar niks. Echt niet." />
+		<text name="tc_yardTalk_staffUnhappy_3" text="Ik ben er toch?" />
+		<text name="tc_yardTalk_staffTemp_1" text="Het uitzendbureau heeft me gestuurd. Zeg maar wat ik moet doen." />
+		<text name="tc_yardTalk_staffTemp_2" text="Mooi bedrijf heb je. Waar wil je me hebben?" />
+		<text name="tc_yardTalk_staffOffice_1" text="De administratie is onder controle, min of meer." />
+		<text name="tc_yardTalk_staffOffice_2" text="Even de benen strekken. De telefoon staat niet stil." />
+		<text name="tc_yardTalk_staffLate_1" text="Nog steeds hier! Vergeet niet dat het overuren zijn." />
+		<text name="tc_yardTalk_staffLate_2" text="Lange dag. Ik blijf tot je iets anders zegt." />
+		<text name="tc_yardTalk_staffShow_1" text="Bedankt voor de vrije dag! Prachtige show." />
+		<text name="tc_yardTalk_staffShow_2" text="Heb je gezien hoe groot die stier in de ring is?" />
+		<text name="tc_yardTalk_staffShow_3" text="Beste uitje van het jaar. Bedankt, baas." />
+		<text name="tc_yardTalk_staffThanks_1" text="Doe ik." />
+		<text name="tc_yardTalk_staffThanks_2" text="Bedankt, dat waardeer ik." />
+		<text name="tc_yardTalk_staffThanks_3" text="Fijn om te horen, dank je." />
+		<text name="tc_yardTalk_farmerCurt_1" text="O. Jij bent het. Ik heb je niets te zeggen." />
+		<text name="tc_yardTalk_farmerCurt_2" text="Jij durft, om je hier te laten zien." />
+		<text name="tc_yardTalk_farmerCurt_3" text="Ik heb het druk. Van mijn erf af." />
+		<text name="tc_yardTalk_farmerGood_1" text="Kijk eens wie we daar hebben! Fijn je te zien." />
+		<text name="tc_yardTalk_farmerGood_2" text="Ah, mijn favoriete loonwerker. Kom erin." />
+		<text name="tc_yardTalk_farmerGood_3" text="Morgen! Altijd een genoegen." />
+		<text name="tc_yardTalk_farmerNeutral_1" text="Morgen." />
+		<text name="tc_yardTalk_farmerNeutral_2" text="O, hallo. Wat kan ik voor je doen?" />
+		<text name="tc_yardTalk_farmerNeutral_3" text="Alles goed?" />
+		<text name="tc_yardTalk_farmerPoor_1" text="O. Hallo." />
+		<text name="tc_yardTalk_farmerPoor_2" text="Had jou hier niet verwacht." />
+		<text name="tc_yardTalk_farmerPoor_3" text="Maak het kort, wil je?" />
+		<text name="tc_yardTalk_machineFavour_1" text="Kom je voor de %s? Ik kan wel hulp gebruiken met dat onderdeel." />
+		<text name="tc_yardTalk_machineFavour_2" text="Op de %s moet dat onderdeel er nog op. Wil jij het doen?" />
+		<text name="tc_yardTalk_machineBreakdown_1" text="De %s heeft de geest gegeven. Kijk er even naar en stuur me een prijs, wil je?" />
+		<text name="tc_yardTalk_machineBreakdown_2" text="De %s wil niet. Stuur me een prijs voor de reparatie, dan zien we wel." />
+		<text name="tc_yardTalk_machineThanks_1" text="Bedankt dat je de %s aanpakt. Hij staat hier." />
+		<text name="tc_yardTalk_machineThanks_2" text="Aardig dat je de %s regelt. Ik loop je niet voor de voeten." />
+		<text name="tc_yardTalk_refuelThanks_1" text="Godzijdank. De %s viel precies hier zonder brandstof." />
+		<text name="tc_yardTalk_refuelThanks_2" text="Fijn dat je komt. Er zit geen druppel meer in de %s." />
+		<text name="tc_yardTalk_offerAsk_1" text="Heb je mijn bericht gehad? %s, bij %s. Neem je het aan?" />
+		<text name="tc_yardTalk_offerAsk_2" text="Ik heb je een klus gestuurd: %s, bij %s. Doe je mee?" />
+		<text name="tc_yardTalk_accepted_1" text="Prima. Ik laat het aan jou over." />
+		<text name="tc_yardTalk_accepted_2" text="Mooi zo. Bedankt." />
+		<text name="tc_yardTalk_cantAccept_1" text="Hm. Kijk er even naar in je inbox en regel het daar." />
+		<text name="tc_yardTalk_offerGone_1" text="O, dat is inmiddels voorbij." />
+		<text name="tc_yardTalk_thinking_1" text="Even denken..." />
+		<text name="tc_yardTalk_thinking_2" text="Werk, zeg je? Wacht even..." />
+		<text name="tc_yardTalk_offer_1" text="Toevallig wel. Ik stuur je de details." />
+		<text name="tc_yardTalk_offer_2" text="Grappig dat je het vraagt. Er is net iets binnengekomen. Ik stuur het door." />
+		<text name="tc_yardTalk_offer_3" text="Ja, ik kan wel hulp gebruiken. Kijk in je inbox." />
+		<text name="tc_yardTalk_noWork_1" text="Niet nu, maar ik zal je in gedachten houden." />
+		<text name="tc_yardTalk_noWork_2" text="Op dit moment niets, sorry." />
+		<text name="tc_yardTalk_noWork_3" text="Ik heb alles voorlopig onder controle. Vraag het een andere dag." />
+		<text name="tc_yardTalk_asked_1" text="Dat vroeg je me net al. Nog steeds niets." />
+		<text name="tc_yardTalk_asked_2" text="Zelfde antwoord als net, vrees ik." />
+		<text name="tc_yardTalk_noCompany_1" text="Werk? Zet eerst maar een echt bedrijf op voordat ik iets uitbesteed." />
+		<text name="tc_yardTalk_notYet_1" text="Goed. Laat het me weten." />
+		<text name="tc_yardTalk_notYet_2" text="Geen haast. Denk er rustig over na." />
+		<text name="tc_yardTalk_talkWet_1" text="Nat genoeg voor je?" />
+		<text name="tc_yardTalk_talkWet_2" text="Die regen houdt de hele dag aan." />
+		<text name="tc_yardTalk_talkWet_3" text="De grond wordt zacht na al dit water." />
+		<text name="tc_yardTalk_talkSpring_1" text="De velden drogen mooi op." />
+		<text name="tc_yardTalk_talkSpring_2" text="Drukke tijd van het jaar." />
+		<text name="tc_yardTalk_talkSummer_1" text="Warm, hè?" />
+		<text name="tc_yardTalk_talkSummer_2" text="Voor je het weet is het oogsttijd." />
+		<text name="tc_yardTalk_talkAutumn_1" text="De dagen worden korter." />
+		<text name="tc_yardTalk_talkAutumn_2" text="Nog genoeg te doen voordat het weer omslaat." />
+		<text name="tc_yardTalk_talkWinter_1" text="Bitterkoud vandaag." />
+		<text name="tc_yardTalk_talkWinter_2" text="Rustige tijd van het jaar. Mooi om bij te werken." />
+		<text name="tc_yardTalk_talkAuction_1" text="Ga jij naar de machineveiling?" />
+		<text name="tc_yardTalk_talkAuction_2" text="Misschien valt er op de veiling een koopje te halen." />
+		<text name="tc_yardTalk_talkShow_1" text="Ga je dit jaar naar de show?" />
+		<text name="tc_yardTalk_talkShow_2" text="Ik kijk uit naar de provinciale show." />
+		<text name="tc_yardTalk_talkOpenDay_1" text="Ga je naar de open dag?" />
 	</texts>
 </l10n>

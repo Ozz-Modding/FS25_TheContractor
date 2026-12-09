@@ -215,6 +215,21 @@ test("staff are only about during working hours", function()
     assertTrue(not at(0, 0), "midnight")
 end)
 
+-- 131: a break's taken on a spot (they're not on site for work, but about).
+test("a worker on a break stays on their spot", function()
+    setup()
+    addSpot(1, 0, 0)
+    local worker = addWorker(1, 1, TheContractorWorker.STATUS.IDLE)
+    local day = 1 * 24 * 60
+    g_currentMission.environment.dayTime = (12 * 60 + 10) * 60000
+    worker.breakUntil = day + 12 * 60 + 30
+    local now = TheContractorWorkingHours.getNow()
+    assertEquals(TheContractorWorkingHours.getState(worker, now), TheContractorWorkingHours.STATE.ON_BREAK)
+    assertTrue(not TheContractorWorkingHours.isOnSite(worker, now), "not on site for work")
+    assertTrue(TCIdleStaff.isAbout(worker, now))
+    assertTrue(TCIdleStaff.getWanted()[1] ~= nil, "on the spot for lunch")
+end)
+
 -- 097: after hours, only those kept on (once they're in). The office goes
 -- home, and anyone in a job's cooldown is still out with the machines.
 test("after hours: staff kept on stand, the rest and the office go home", function()

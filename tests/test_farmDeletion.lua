@@ -14,7 +14,7 @@ local SUBSYSTEM_FILES = {
     "Notices", "Holidays", "Finances", "Inbox", "Overheads", "Claims", "Office", "Logbook",
     "MachineryInsurance", "GoodNews", "Parking", "RandomEvents", "Relationships", "RepairContracts",
     "Dispatch", "Watchdog", "AuctionSale", "EventDay", "Show", "ShowLivestock", "PloughingMatch",
-    "ShowWorker", "ShowStands", "ShowDayOff", "ShowDealers", "ShowThrow",
+    "ShowWorker", "ShowStands", "ShowDayOff", "ShowDealers", "ShowThrow", "YardTalk",
 }
 
 local function setup()
@@ -39,6 +39,7 @@ local function setup()
     world:load("src/util/TCShowDayOff.lua")
     world:load("src/util/TCShowDealers.lua")
     world:load("src/util/TCShowThrow.lua")
+    world:load("src/util/TCYardTalk.lua")
     for _, name in ipairs(SUBSYSTEM_FILES) do
         world:load("src/business/" .. name .. ".lua")
     end
@@ -173,6 +174,9 @@ local function setup()
             { key = "u:b", name = "Ben", farmId = 2, farmerId = 0, score = 5, minute = 610, seq = 2 },
             { key = "f:7", name = "Tom", farmId = 0, farmerId = 7, score = 6, minute = 620, seq = 3 } },
             result = { seq = 1, userId = 3, name = "Amy", farmId = 1, score = 8, prize = 5, fouls = 0 } }),
+        -- 130: today's chats and asks.
+        YardTalk = make("TheContractorYardTalk", { talked = { [1] = { w5 = 3, f7 = 3 }, [2] = { f7 = 3 } },
+            asked = { [1] = { [7] = 3 }, [2] = { [7] = 3 } } }),
     }
     g_currentMission.TheContractor = tc
     return world, tc
@@ -275,6 +279,10 @@ test("the deleted farm's state goes and the other farm's stays", function()
     assertEquals(tc.ShowThrow.board[1].key, "u:b", "the other farm's player kept")
     assertEquals(tc.ShowThrow.board[2].farmerId, 7, "a farmer's entry kept")
     assertEquals(tc.ShowThrow.result, nil, "the farm's last go's result")
+    assertEquals(tc.YardTalk.talked[1], nil, "today's chats")
+    assertEquals(tc.YardTalk.asked[1], nil, "today's asks")
+    assertEquals(tc.YardTalk.talked[2].f7, 3, "the other farm's chats kept")
+    assertEquals(tc.YardTalk.asked[2][7], 3, "the other farm's asks kept")
     assertEquals(tc.Staff.candidatePool[31], nil, "the candidate kept for the farm")
     assertTrue(tc.Staff.candidatePool[32] ~= nil and tc.Staff.candidatePool[33] ~= nil, "the others kept")
     assertEquals(tc.PloughingMatch.plots[2].farmId, 2, "the other farm's plot kept")

@@ -1664,6 +1664,7 @@
 		<text name="tc_parking_slotsHidden" text="Rejtett parkolóhelyek és állóhelyek" />
 		<text name="input_TC_TOGGLE_PARKING_SLOTS" text="Parkolóhelyek és állóhelyek megjelenítése/elrejtése" />
 		<text name="input_TC_OPEN_DEV_PANEL" text="Nyisd meg a Vállalkozó fejlesztői paneljét" />
+		<text name="input_TC_CUSTOMIZE" text="Állóhely, parkolóhely vagy javítózóna beállítása" />
 		<text name="tc_parkingSlot_activate" text="Parkolóhely-szűrő beállítása" />
 		<text name="tc_parkingSlot_dialogTitle" text="Parkolóhely-szűrő" />
 		<text name="tc_parkingSlot_dialogHeading" text="Foglal: %s" />
@@ -2642,7 +2643,7 @@
 		<text name="tc_help_hours_3_title" text="Maradj későig, és hívd vissza" />
 		<text name="tc_help_hours_3" text="A Kezelés menüpontban kérd meg valakit, hogy maradjon későig egy általad választott időpontig, vagy hívd vissza, miután hazament (kb. 25 perccel később érkezik). A Személyek fülön láthatod, hogy mikor és mennyi időre érkeznek meg. Túlórát kapnak minden óráért, függetlenül attól, hogy adsz-e nekik munkát vagy sem. A Hazaküldés véget vet neki." />
 		<text name="tc_help_hours_4_title" text="Szünetek" />
-		<text name="tc_help_hours_4" text="A személyzet 15 perces reggeli, 30 perces ebéd- és 15 perces délutáni szünetet tart, mindegyiket akkor, amikor szabad, a megfelelő időkeretben. Valaki, aki egész nap kint dolgozik, lemarad róluk, és az elmulasztott szünetek, különösen az ebéd, rontják a moráljukat. A személyzeti szünetek beállításával el lehet hagyni a rövid szüneteket, vagy akár az összeset is." />
+		<text name="tc_help_hours_4" text="A személyzet 15 perces reggeli, 30 perces ebéd- és 15 perces délutáni szünetet tart, mindegyiket akkor, amikor szabad, a megfelelő időkeretben. Valaki, aki egész nap kint dolgozik, lemarad róluk, és az elmulasztott szünetek, különösen az ebéd, rontják a moráljukat. A személyzeti szünetek beállításával el lehet hagyni a rövid szüneteket, vagy akár az összeset is. A szüneteiket az udvar állóhelyein és ülésein töltik." />
 		<text name="tc_help_skills_title" text="Készségek, fejlődés és képzés" />
 		<text name="tc_help_skills_1" text="Minden munkavállalónak van egy munkasebessége, tapasztalata kis, közepes és nagy traktorokon, valamint egy készsége az egyes munkatípusokhoz: betakarítás, bálázás, gyepápolás, talajművelés, vetés, ültetés, növényápolás és szállítás." />
 		<text name="tc_help_skills_2_title" text="Milyen készség szükséges?" />
@@ -2728,7 +2729,7 @@
 		<text name="tc_help_parking_title" text="Parkolóhelyek" />
 		<text name="tc_help_parking_1" text="A munkából visszatérő gépeket a „Vállalkozó” fülön elhelyezett parkolóhelyeken lehet parkolni. A járműhelyek traktorokat, rakodókat és önjáró gépeket fogadnak; a munkagépek helyei munkagépeket és pótkocsikat; a betakarítógépek helyei betakarítógépeket. Három méretben kaphatók, plusz egy extra nagy méret betakarítógépek vagy munkagépek számára, és a nyíllal szemben helyezkednek el. A már az udvaron lévő gépeket egyszerre lehet leparkolni a Járművek nézetben található „Összes parkolás” funkcióval: bármi szabad, ami még nincs helyben, leválasztva, mindegyik a maga nemében lévő helyen. A ballasztsúlyok a gépen maradnak, és azzal együtt parkolnak. Amikor egy munkás kivisz egy traktort egy munkára, minden rajta lévő, a munkához nem használt tárgyat (például egy homlokrakodót) leveszik és leparkolják, ha van szabad hely, vagy ott hagyják, ahol volt, ha nincs; a súly rajta marad, kivéve, ha a munkához szükség van a vonóhorogra." />
 		<text name="tc_help_parking_2_title" text="Parkolóhelyek kiválasztása" />
-		<text name="tc_help_parking_2" text="Állj egy elhelyezett parkolóhelyre, és nyomd meg az aktiváló gombot, hogy megtartsd azt bizonyos típusú vagy adott gépek számára. Először oda mennek, majd egy azonos típusú, szűretlen parkolóhelyre, amikor megtelik." />
+		<text name="tc_help_parking_2" text="Állj egy elhelyezett parkolóhelyre, és nyomd meg a Shift+R-t (kontrolleren a Vezérlésben állítsd be), hogy megtartsd azt bizonyos típusú vagy adott gépek számára. Először oda mennek, majd egy azonos típusú, szűretlen parkolóhelyre, amikor megtelik." />
 		<text name="tc_help_parking_3_title" text="Nincs hely" />
 		<text name="tc_help_parking_3" text="Egy olyan gép várakozik, amelyiken nincs ilyen típusú szabad parkolóhely, és a Beérkezett üzenetek mappa felajánlja, hogy elküldi a műhelybe. Helyezz el további parkolóhelyeket, ürítsd ki a meglévőket, vagy küldd el." />
 		<text name="tc_help_parking_4_title" text="Látni őket" />
@@ -2736,11 +2737,13 @@
 		<text name="tc_help_spots_title" text="Állóhelyek és ülések" />
 		<text name="tc_help_spots_1" text="A tétlen személyzet állóhelyeken vagy üléseken (egy fa szék, hintaszék vagy karosszék, amelyet az elhelyezéskor választasz ki) várakozik az építési menü Vállalkozó fülén. Mindegyik a nyíllal néz szembe." />
 		<text name="tc_help_spots_2_title" text="Egy megtartása valakinek" />
-		<text name="tc_help_spots_2" text="Állj egy elhelyezett hely vagy ülés mellé, és nyomd meg az aktiváló gombot, hogy megtartsd az adott személyzet számára. Csak ők használják, és ők használják először." />
+		<text name="tc_help_spots_2" text="Állj egy elhelyezett hely vagy ülés mellé, és nyomd meg a Shift+R-t (kontrolleren a Vezérlésben állítsd be), hogy megtartsd az adott személyzet számára. Csak ők használják, és ők használják először." />
 		<text name="tc_help_spots_3_title" text="Időjárás" />
 		<text name="tc_help_spots_3" text="Esőben, hóban vagy jégesőben csak a beltéri helyeket és üléseket használják." />
 		<text name="tc_help_spots_4_title" text="Gazdák udvarai" />
 		<text name="tc_help_spots_4" text="Egy olyan gazda udvarába helyezve, amelyiknek nincs játékosa (csak a házigazda vagy az adminisztrátor), egy hely vagy ülés az adott udvar gazdájának jár." />
+		<text name="tc_help_spots_5_title" text="Beszélgetés a személyzettel" />
+		<text name="tc_help_spots_5" text="Menj oda valakihez a személyzetedből egy helyen vagy ülésen, és nyomd meg az aktiváló gombot, hogy válts pár szót. A nap első beszélgetése kicsit javítja egy dolgozó morálját; a kölcsönzött munkások és az irodai személyzet csak beszélgetnek. A megyei kiállításon ugyanígy beszélhetsz a ring körül azokkal, akiknek szabadnapot adtál." />
 		<text name="tc_help_signs_title" text="Táblák és logó" />
 		<text name="tc_help_signs_1" text="Mutassa be cégét a szabadon álló cégtáblával (1,8 m vagy 3,6 m négyzet alakú) vagy a cégfali táblával (1,5 m vagy 3 m négyzet alakú, 1, 3 vagy 6 m magasságban) az építési menü Vállalkozó fülén." />
 		<text name="tc_help_signs_2_title" text="Az Ön logója" />
@@ -2776,6 +2779,8 @@
 		<text name="tc_help_farmerYards_2" text="A házigazda vagy egy adminisztrátor megjelölhet egy mezőgazdasági területet gazda udvaraként, vagy kizárhat egyet a játékbeli térképen található mezőjéből. Az Udvarközpont Jelölője (építési menü) határozza meg, hogy hol van valójában az udvar közepe. A telepi gépállások (két méretben) jelzik, hogy hová kell kihajtaniuk a gazda gépeinek és pótkocsijainak: egy gép egy szabad állásba kerül, amely minden más hely előtt elfér, ezért olyan helyre kell tenni őket, ahol egy traktorral el lehet jutni." />
 		<text name="tc_help_farmerYards_3_title" text="Berendezkedés" />
 		<text name="tc_help_farmerYards_3" text="A gazda udvarában elhelyezett állóhelyek és ülések az adott gazdálkodó számára vannak (csak a házigazda vagy az adminisztrátor használhatja)." />
+		<text name="tc_help_farmerYards_4_title" text="Beszélgetés egy gazdával" />
+		<text name="tc_help_farmerYards_4" text="Menj oda egy gazdához az udvarán, vagy amikor a gépe mellett vár, és nyomd meg az aktiváló gombot a beszélgetéshez. Minden nap első beszélgetése kicsit javítja a véleményét rólad, de csak beszélgetéssel legfeljebb Jó szintig jutsz: azon túl munka kell. Szóba hozza valamelyik gépét vagy egy munkát, amit felajánlott neked (mondj igent, hogy rögtön elvállald; egy meghibásodást továbbra is a postafiókban árazol), és naponta egyszer megkérdezheted, van-e munka. Az a gazda, aki összeveszett veled, nem szól hozzád." />
 		<text name="tc_help_farmerMachines_title" text="Gazdák gépei" />
 		<text name="tc_help_farmerMachines_1" text="Minden gazdálkodónak megvannak a saját gépei: traktorok, kombájn és vágóasztal, pótkocsi, és az udvarhoz teleszkópos rakodó és bálavilla is tartozik. Csak akkor kerülnek elő, ha egy munkához szükség van rájuk, és minden alkalommal ugyanaz a gép, csak egy kicsit régebben." />
 		<text name="tc_help_farmerMachines_2_title" text="Modellváltás" />
@@ -2806,7 +2811,7 @@
 		<text name="tc_help_show_9_title" text="Munkás beírása" />
 		<text name="tc_help_show_9" text="Ahelyett, hogy magad szántanád fel, benevezhetsz egy munkást a céged parcellájára akár egy héttel a verseny előtt is: Nevezd meg a Kiállítás fülön, majd egy munkást. Vagy nevezz be egyet aznap, délig, a verseny titkárának asztalánál a parcellák mellett: ők kapják meg az első szabad parcellát, és azonnal át kell jönniük, tehát valakinek szabadnak kell lennie akkor (nem szabad munkán kívül). Megfelelő talajművelési készségre és a verseny kölcsönvett parcellájával megegyező traktorhasználati tapasztalatra van szükségük, és aznap szabadnak kell lenniük, nem lehetnek betegen, szabadságon vagy képzésen. Azon a napon, amikor éjféltől a versenyen vannak, nem kaphatnak más munkát (aki munkán kívül van, az akkor megy el, amikor visszajött), és a verseny alatt felszántják a parcelládat, vezetve a traktort. Az pontszámukat a talajművelési készségük, a traktorhasználati tapasztalatuk, a moráljuk és a napi teljesítményük alapján határozzák meg. Ha megbetegszenek, elutaznak aznap, elmennek, vagy nem érnek oda a verseny vége előtt, a nevezés egy üzenettel visszavonásra kerül, és a parcellájuk egy gazdához kerül. Egy helyezés díjat és hírnevet nyer a cégednek, mintha szántottad volna, és növeli a dolgozók morálját, ami szinte győzelem; egy gyenge futam semmibe sem kerül nekik." />
 		<text name="tc_help_show_11_title" text="A személyzet szabadnapja" />
-		<text name="tc_help_show_11" text="Néhány héttel a kiállítás előtt a Beérkezett üzenetek megkérdezik, hogy adnak-e szabadnapot a személyzetnek. Mondj igent, és mindenki, aki aznap dolgozna, elmegy, az irodai dolgozók is, a szokásos fizetésükkel: a moráljuk kicsit megemelkedik, aznap semmit sem lehet nekik kiosztani, nincs irodai munka, és a porond körüli tömegben találod őket. Aki beteg, szabadságon van vagy képzésen van, az ott is marad, és egy munkás, aki bekerült a szántásba, továbbra is szánt. Mondj nemet, vagy ne válaszolj előző nap, és kicsit csalódottak lesznek." />
+		<text name="tc_help_show_11" text="Néhány héttel a kiállítás előtt a Beérkezett üzenetek megkérdezik, hogy adnak-e szabadnapot a személyzetnek. Mondj igent, és mindenki, aki aznap dolgozna, elmegy, az irodai dolgozók is, a szokásos fizetésükkel: a moráljuk kicsit megemelkedik, aznap semmit sem lehet nekik kiosztani, nincs irodai munka, és a porond körüli tömegben találod őket. Aki beteg, szabadságon van vagy képzésen van, az ott is marad, és egy munkás, aki bekerült a szántásba, továbbra is szánt. Mondj nemet, vagy ne válaszolj előző nap, és kicsit csalódottak lesznek. Menj oda valamelyikükhöz egy kis beszélgetésre." />
 		<text name="tc_help_show_12_title" text="A tenyésztők" />
 		<text name="tc_help_show_12" text="A gazdák prémium állataikat hozzák a kiállításra, minden tenyésztőnek saját karámja van a kiállítási területen, állataik egész nap ott vannak, és néhányukat benevezik az osztályokba; a tenyésztő rozettái a győztes karámon lógnak. Minden tenyésztő egy fajtát hoz, és az azonos fajta tenyésztői legalább kettesével érkeznek, különböző fajtákon, ahol vannak, így minden osztály, amelyben indulnak, megmérettetésre kerül. A szarvasmarha-tenyésztők a leggyakoribbak, aztán a juhok, majd a sertések és a lovak. Minél nagyobb a kiállítási terület, annál több tenyésztő jön, annyi állat, amennyire a ringben van idő egy nap, és ezeken túl vannak azok a tenyésztők, akik inkább eladni és megnézni jönnek, mintsem bemutatkozni (bármilyen állatból, anélkül, hogy bármit is neveznének a ringbe) a megmaradt karámokban: először a helyi gazdák, majd a környéken kívüli tenyésztők a megmaradt karámokba. A RealisticLivestocknál az állataik eladók: törzskönyvezett, jobb genetikával rendelkező állomány, mint amilyennel a kereskedő általában rendelkezik, a tenyésztő utánfutójában, a karám mögött hozva. Menj oda egy tenyésztőhöz a karámjához, és nyomd meg az aktiváló gombot, hogy lásd az egyes állatok korát, súlyát, egészségi állapotát, genetikáját és árát. Egy osztályba benevezett állat csak az osztály befejeződésével eladó: a tenyésztő megmondja, mikor kell visszajönnöd. Vásárolj egyet közvetlenül az egyik állatszállító utánfutódba a kiállításon (a leadó zónában vagy a tenyésztő karámja közelében), vagy szállíttasd ki az egyik istállódba egy kis díj ellenében, ahol van hely. Az ár jóval meghaladja a mennyiséget, amit az állatért eladnának, és minden eladatlan a nap végén hazavihető. RealisticLivestock nélkül a tenyésztők továbbra is eljönnek, de nem adják el." />
 		<text name="tc_help_show_13_title" text="Márkakereskedések standjai" />
@@ -2850,7 +2855,7 @@
 		<text name="tc_help_workshopTrades_4_title" text="Gondatlan munkások" />
 		<text name="tc_help_workshopTrades_4" text="Egy gondatlan vagy alulképzett munkás meghibásodásokat okozhat a kivett gépeken. Egy szervizelésre váró gépet a munkás nem visz el, amíg meg nem nézik, és egy olyan meghibásodás, ami leállítja a munkás gépét, felfüggeszti a munkáját, amíg meg nem javítják. Ha ez megtörtént, a munkás egy percet ad neked, hogy befejezd a munkát és elpakold a szerszámaidat, mielőtt folytatnád." />
 		<text name="tc_help_repairContracts_title" text="Javítási zónák és árajánlatok" />
-		<text name="tc_help_repairContracts_1" text="Helyezzen el javítási zónákat az építési menüből (egy, három vagy hat traktorállás, vagy egy aratógépállás). Az ügyfelek ide hozzák el gépeiket javításra vagy szervizelésre, mindegyikre egy árajánlattal a Beérkezett üzenetek között." />
+		<text name="tc_help_repairContracts_1" text="Helyezzen el javítási zónákat az építési menüből (egy, három vagy hat traktorállás, vagy egy aratógépállás). Az ügyfelek ide hozzák el gépeiket javításra vagy szervizelésre, mindegyikre egy árajánlattal a Beérkezett üzenetek között. Állj bele, és nyomd meg a Shift+R-t, hogy kiválaszd, milyen gépeket fogad." />
 		<text name="tc_help_repairContracts_2_title" text="Először ellenőrizze" />
 		<text name="tc_help_repairContracts_2" text="Ellenőrizze a gépet (egy szerszámosláda is megteszi, vagy vigye be a műhelybe), hogy megtalálja a hibát. Semmi mást nem lehet tenni vele, amíg az árban meg nem állapodnak. A Műhely fül ezután felsorolja az egyes hibákat, a javítás módjait, hogy a készlet fedezi-e őket, és a legolcsóbb tervet." />
 		<text name="tc_help_repairContracts_3_title" text="Árajánlatkérés" />
@@ -2906,5 +2911,91 @@
 		<text name="tc_help_news_3" text="Egy elégedett gazda teát és szalonnás szendvicset hozhat a csapatodnak, azonnal kifizeti a számládat, vagy egy munkás találhat valamit, ami beválik és javíthat a helyzeten." />
 		<text name="tc_help_news_4_title" text="Tüntetések" />
 		<text name="tc_help_news_4" text="Időnként a helyiek egy napig tüntetnek a farmod közelében lévő utakon. A helyi tisztviselő előző este figyelmeztet. Ne habozz: a munkásoknak több időbe telik eljutniuk a munkahelyekre és onnan vissza, amíg tiltakoznak." />
+		<text name="tc_yardTalk_prompt" text="Beszélgetés: %s" />
+		<text name="tc_yardTalk_optionKeepItUp" text="Csak így tovább, jó munka." />
+		<text name="tc_yardTalk_optionSeeYou" text="Később találkozunk." />
+		<text name="tc_yardTalk_optionAsk" text="Van valami munka?" />
+		<text name="tc_yardTalk_optionBye" text="Viszontlátásra." />
+		<text name="tc_yardTalk_optionYes" text="Igen, elvállalom." />
+		<text name="tc_yardTalk_optionNotYet" text="Még nem." />
+		<text name="tc_yardTalk_staffHappy_1" text="Jó reggelt, főnök! Bármire készen állok." />
+		<text name="tc_yardTalk_staffHappy_2" text="Nem panaszkodhatok. A legjobb munkahelyem eddig." />
+		<text name="tc_yardTalk_staffHappy_3" text="Minden rendben. Csak szólj, és indulok." />
+		<text name="tc_yardTalk_staffContent_1" text="Szia, főnök. Eddig nyugis." />
+		<text name="tc_yardTalk_staffContent_2" text="Nem rossz, köszi. Van ma valami?" />
+		<text name="tc_yardTalk_staffContent_3" text="Csak várom a következő munkát." />
+		<text name="tc_yardTalk_staffUnsettled_1" text="Ó, szia. Őszintén szólva, voltam már jobban is." />
+		<text name="tc_yardTalk_staffUnsettled_2" text="Hosszú hét. Majd elmúlik." />
+		<text name="tc_yardTalk_staffUnsettled_3" text="Hm? Bocs, elkalandoztam." />
+		<text name="tc_yardTalk_staffUnhappy_1" text="Most meg mi van?" />
+		<text name="tc_yardTalk_staffUnhappy_2" text="Ne is kérdezd. Komolyan." />
+		<text name="tc_yardTalk_staffUnhappy_3" text="Itt vagyok, nem?" />
+		<text name="tc_yardTalk_staffTemp_1" text="Az ügynökség küldött. Csak mondd, mit csináljak." />
+		<text name="tc_yardTalk_staffTemp_2" text="Szép gazdaság. Hová kellek?" />
+		<text name="tc_yardTalk_staffOffice_1" text="A papírmunka kézben van, nagyjából." />
+		<text name="tc_yardTalk_staffOffice_2" text="Csak kinyújtóztatom a lábam. A telefon le sem áll." />
+		<text name="tc_yardTalk_staffLate_1" text="Még mindig itt! Ne felejtsd, ez túlóra." />
+		<text name="tc_yardTalk_staffLate_2" text="Hosszú nap. Maradok, amíg mást nem mondasz." />
+		<text name="tc_yardTalk_staffShow_1" text="Köszi a szabadnapot! Remek kiállítás." />
+		<text name="tc_yardTalk_staffShow_2" text="Láttad, mekkora a bika a ringben?" />
+		<text name="tc_yardTalk_staffShow_3" text="Az év legjobb kiruccanása. Köszi, főnök." />
+		<text name="tc_yardTalk_staffThanks_1" text="Úgy lesz." />
+		<text name="tc_yardTalk_staffThanks_2" text="Köszi, jólesik." />
+		<text name="tc_yardTalk_staffThanks_3" text="Jó hallani, köszi." />
+		<text name="tc_yardTalk_farmerCurt_1" text="Á. Te vagy az. Nincs mit mondanom neked." />
+		<text name="tc_yardTalk_farmerCurt_2" text="Van képed idejönni." />
+		<text name="tc_yardTalk_farmerCurt_3" text="Dolgom van. Tűnj el az udvaromról." />
+		<text name="tc_yardTalk_farmerGood_1" text="Nahát, nézd csak, ki van itt! Örülök, hogy látlak." />
+		<text name="tc_yardTalk_farmerGood_2" text="Á, a kedvenc bérvállalkozóm. Gyere csak be." />
+		<text name="tc_yardTalk_farmerGood_3" text="Jó reggelt! Mindig öröm." />
+		<text name="tc_yardTalk_farmerNeutral_1" text="Jó reggelt." />
+		<text name="tc_yardTalk_farmerNeutral_2" text="Ó, szia. Miben segíthetek?" />
+		<text name="tc_yardTalk_farmerNeutral_3" text="Hogy s mint?" />
+		<text name="tc_yardTalk_farmerPoor_1" text="Á. Szia." />
+		<text name="tc_yardTalk_farmerPoor_2" text="Nem számítottam rá, hogy itt látlak." />
+		<text name="tc_yardTalk_farmerPoor_3" text="Röviden, jó?" />
+		<text name="tc_yardTalk_machineFavour_1" text="A(z) %s miatt jöttél? Jól jönne egy kis segítség annak az alkatrésznek a beszerelésénél." />
+		<text name="tc_yardTalk_machineFavour_2" text="A(z) %s gépbe még be kell szerelni azt az alkatrészt. Megcsinálod?" />
+		<text name="tc_yardTalk_machineBreakdown_1" text="A(z) %s bedöglött. Nézd meg, és küldj egy árat, jó?" />
+		<text name="tc_yardTalk_machineBreakdown_2" text="A(z) %s nem indul. Küldj árat a javításra, aztán meglátjuk." />
+		<text name="tc_yardTalk_machineThanks_1" text="Köszönöm, hogy elvállaltad a(z) %s gépet. Itt áll." />
+		<text name="tc_yardTalk_machineThanks_2" text="Kedves tőled, hogy intézed a(z) %s gépet. Nem leszek útban." />
+		<text name="tc_yardTalk_refuelThanks_1" text="Hála istennek. A(z) %s pont ott fogyott ki, ahol áll." />
+		<text name="tc_yardTalk_refuelThanks_2" text="Jó, hogy jössz. A(z) %s gépben egy csepp sem maradt." />
+		<text name="tc_yardTalk_offerAsk_1" text="Megkaptad az üzenetem? %s, itt: %s. Elvállalod?" />
+		<text name="tc_yardTalk_offerAsk_2" text="Küldtem egy munkát: %s, itt: %s. Benne vagy?" />
+		<text name="tc_yardTalk_accepted_1" text="Remek. Rád bízom." />
+		<text name="tc_yardTalk_accepted_2" text="Nagyszerű. Köszönöm." />
+		<text name="tc_yardTalk_cantAccept_1" text="Hm. Nézd meg a postafiókban, és intézd el ott." />
+		<text name="tc_yardTalk_offerGone_1" text="Ó, az már elmúlt." />
+		<text name="tc_yardTalk_thinking_1" text="Hadd gondolkozzam..." />
+		<text name="tc_yardTalk_thinking_2" text="Munka, azt mondod? Várj csak..." />
+		<text name="tc_yardTalk_offer_1" text="Ami azt illeti, van. Küldöm a részleteket." />
+		<text name="tc_yardTalk_offer_2" text="Pont jókor kérdezed. Most jött valami. Átküldöm." />
+		<text name="tc_yardTalk_offer_3" text="Igen, jól jönne a segítség. Nézd meg a postafiókod." />
+		<text name="tc_yardTalk_noWork_1" text="Most nem, de szem előtt tartalak." />
+		<text name="tc_yardTalk_noWork_2" text="Jelenleg semmi, sajnálom." />
+		<text name="tc_yardTalk_noWork_3" text="Egyelőre minden el van intézve. Kérdezz meg máskor." />
+		<text name="tc_yardTalk_asked_1" text="Ezt már kérdezted korábban. Még mindig semmi." />
+		<text name="tc_yardTalk_asked_2" text="Ugyanaz a válasz, mint az előbb, attól tartok." />
+		<text name="tc_yardTalk_noCompany_1" text="Munka? Előbb alapíts egy rendes céget, mielőtt bármit kiadok." />
+		<text name="tc_yardTalk_notYet_1" text="Rendben. Szólj majd." />
+		<text name="tc_yardTalk_notYet_2" text="Nem sürgős. Gondold át." />
+		<text name="tc_yardTalk_talkWet_1" text="Elég nedves neked?" />
+		<text name="tc_yardTalk_talkWet_2" text="Ez az eső egész nap kitart." />
+		<text name="tc_yardTalk_talkWet_3" text="Ezek után puha lesz a talaj." />
+		<text name="tc_yardTalk_talkSpring_1" text="Szépen szikkadnak a földek." />
+		<text name="tc_yardTalk_talkSpring_2" text="Sűrű időszak ez." />
+		<text name="tc_yardTalk_talkSummer_1" text="Meleg van, mi?" />
+		<text name="tc_yardTalk_talkSummer_2" text="Itt lesz az aratás, mire észbe kapunk." />
+		<text name="tc_yardTalk_talkAutumn_1" text="Rövidülnek a napok." />
+		<text name="tc_yardTalk_talkAutumn_2" text="Sok a tennivaló, mielőtt fordul az idő." />
+		<text name="tc_yardTalk_talkWinter_1" text="Csontig hatoló hideg van ma." />
+		<text name="tc_yardTalk_talkWinter_2" text="Csendes időszak. Jó a lemaradás behozására." />
+		<text name="tc_yardTalk_talkAuction_1" text="Mész a gépárverésre?" />
+		<text name="tc_yardTalk_talkAuction_2" text="Talán akad egy jó vétel az árverésen." />
+		<text name="tc_yardTalk_talkShow_1" text="Mész idén a kiállításra?" />
+		<text name="tc_yardTalk_talkShow_2" text="Alig várom a megyei kiállítást." />
+		<text name="tc_yardTalk_talkOpenDay_1" text="Mész a nyílt napra?" />
 	</texts>
 </l10n>

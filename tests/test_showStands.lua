@@ -70,6 +70,9 @@ local function setup()
     world:load("src/business/EventDay.lua")
     world:load("src/business/Show.lua")
     world:load("src/business/ShowStands.lua")
+    -- 130: "any work going?" rolls through it.
+    world:load("src/util/TCYardTalk.lua")
+    world:load("src/business/YardTalk.lua")
     world:load("src/events/TCShowStandsEvent.lua")
     world:load("src/events/TCShowTalkEvent.lua")
 

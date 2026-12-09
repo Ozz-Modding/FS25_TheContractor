@@ -14,9 +14,10 @@
 --
 -- A worker on a break is still IDLE, but WorkingHours.getState says
 -- ON_BREAK until breakUntil, so they aren't on site: not offered for jobs
--- or driving, off the standing spots, and unavailable to ADS's workshop,
+-- or driving, and unavailable to ADS's workshop,
 -- which holds a running order needing their trade until they're back
--- (ADS_OwnWorkshop's ownWorkshopStaff progress rule).
+-- (ADS_OwnWorkshop's ownWorkshopStaff progress rule). They take it on a
+-- standing spot or seat (TCIdleStaff.isAbout), as they would idle.
 --
 -- At END_HOUR each worker's day is judged: a missed short break (either or
 -- both) is MORALE.short, a missed lunch MORALE.lunch, added together. A

@@ -35,7 +35,8 @@
 --
 -- They're only about during working hours (097, TheContractorWorkingHours,
 -- game time), or after them while they're kept on (staying late or called
--- back). Anyone else goes home as their spot
+-- back). A worker on a break (131) stays about: a break's when they'd be
+-- stood or sat on a spot. Anyone else goes home as their spot
 -- drops out of view, and turns up again the same way in the morning. The
 -- time of day is vanilla's, synced to every machine, and so is the duty
 -- that keeps someone on.
@@ -273,9 +274,15 @@ function TCIdleStaff.getWanted()
 end
 
 -- Is this worker about the yard now (097): idle and at work (working
--- hours, or kept on after them).
+-- hours, or kept on after them), or on a break (131: they take it on a
+-- spot or seat, though they're not on site for any work).
 function TCIdleStaff.isAbout(worker, now)
-    return TCIdleStaff.isStandingStatus(worker.status) and TheContractorWorkingHours.isOnSite(worker, now)
+    if not TCIdleStaff.isStandingStatus(worker.status) then
+        return false
+    end
+    now = now or TheContractorWorkingHours.getNow()
+    return TheContractorWorkingHours.isOnSite(worker, now) or
+        TheContractorWorkingHours.getState(worker, now) == TheContractorWorkingHours.STATE.ON_BREAK
 end
 
 -- Everyone of the farm's who'd be standing about, by id: workers with

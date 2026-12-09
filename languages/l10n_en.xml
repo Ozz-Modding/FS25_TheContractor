@@ -1667,6 +1667,7 @@
 		<text name="tc_parking_slotsHidden" text="Parking slots and standing spots hidden"/>
 		<text name="input_TC_TOGGLE_PARKING_SLOTS" text="Show/hide parking slots and standing spots"/>
 		<text name="input_TC_OPEN_DEV_PANEL" text="Open The Contractor's dev panel"/>
+		<text name="input_TC_CUSTOMIZE" text="Set up a standing spot, parking slot or repair zone"/>
 		<text name="tc_parkingSlot_activate" text="Set parking slot filter"/>
 		<text name="tc_parkingSlot_dialogTitle" text="Parking Slot Filter"/>
 		<text name="tc_parkingSlot_dialogHeading" text="Takes: %s"/>
@@ -2652,7 +2653,7 @@
 		<text name="tc_help_hours_3_title" text="Stay late and call back"/>
 		<text name="tc_help_hours_3" text="From Manage, ask someone to stay late until a time you choose, or call them back in once they've gone home (they arrive about 25 minutes later). The People tab shows when they'll be in and until when. They're paid overtime for every hour of it, whether you give them work or not. Send home ends it."/>
 		<text name="tc_help_hours_4_title" text="Breaks"/>
-		<text name="tc_help_hours_4" text="Staff take a 15 minute morning break, a 30 minute lunch and a 15 minute afternoon break, each when they're free within its window. Someone out working all day misses them, and missed breaks, lunch especially, hurt their morale. The Staff breaks setting can drop the short breaks, or all of them."/>
+		<text name="tc_help_hours_4" text="Staff take a 15 minute morning break, a 30 minute lunch and a 15 minute afternoon break, each when they're free within its window. Someone out working all day misses them, and missed breaks, lunch especially, hurt their morale. The Staff breaks setting can drop the short breaks, or all of them. They take their breaks on the yard's standing spots and seats."/>
 		<text name="tc_help_skills_title" text="Skills, growth and training"/>
 		<text name="tc_help_skills_1" text="Each worker has a work speed, experience on small, medium and large tractors, and a skill for each kind of work: harvesting, baling, grassland, tillage, seeding, planting, crop care and haulage."/>
 		<text name="tc_help_skills_2_title" text="What skill does"/>
@@ -2738,7 +2739,7 @@
 		<text name="tc_help_parking_title" text="Parking slots"/>
 		<text name="tc_help_parking_1" text="Machines back from a job are parked in parking slots you place from the construction menu's Contractor tab. Vehicle slots take tractors, loaders and self-propelled machines; implement slots take implements and trailers; harvester slots take harvesters. They come in three sizes, plus an extra large one for harvesters or implements, and face the arrow. Machines already about the yard can be parked at once with Park all in the Logbook's Vehicles view: anything free that isn't in a slot yet, unhitched, each in a slot of its kind. Ballast weights stay on their machine and are parked with it. When a worker takes a tractor out on a job, anything on it the job doesn't use (a front loader, say) is taken off and parked if there's a free slot, or left where it stood if not; a weight stays on unless the job needs its hitch."/>
 		<text name="tc_help_parking_2_title" text="Choosing what parks where"/>
-		<text name="tc_help_parking_2" text="Stand in a placed slot and press the activate key to keep it for some kinds of machine or particular machines. They go there first, and to an unfiltered slot of the same type when it's full."/>
+		<text name="tc_help_parking_2" text="Stand in a placed slot and press Shift+R (bind it in Controls for a gamepad) to keep it for some kinds of machine or particular machines. They go there first, and to an unfiltered slot of the same type when it's full."/>
 		<text name="tc_help_parking_3_title" text="No room"/>
 		<text name="tc_help_parking_3" text="A machine with no free slot of its kind waits, and the Inbox offers to send it to the shop instead. Place more slots, clear the ones you have, or send it."/>
 		<text name="tc_help_parking_4_title" text="Seeing them"/>
@@ -2746,11 +2747,13 @@
 		<text name="tc_help_spots_title" text="Standing spots and seats"/>
 		<text name="tc_help_spots_1" text="Idle staff wait in the yard on standing spots, or on seats (a wooden chair, rocking chair or armchair, chosen as you place it), from the construction menu's Contractor tab. Each faces its arrow."/>
 		<text name="tc_help_spots_2_title" text="Keeping one for someone"/>
-		<text name="tc_help_spots_2" text="Stand by a placed spot or seat and press the activate key to keep it for particular staff. Only they use it, and they use it first."/>
+		<text name="tc_help_spots_2" text="Stand by a placed spot or seat and press Shift+R (bind it in Controls for a gamepad) to keep it for particular staff. Only they use it, and they use it first."/>
 		<text name="tc_help_spots_3_title" text="Weather"/>
 		<text name="tc_help_spots_3" text="In rain, snow or hail only spots and seats indoors are used."/>
 		<text name="tc_help_spots_4_title" text="Farmers' yards"/>
 		<text name="tc_help_spots_4" text="Placed in a farmer's yard that no player owns (host or admin only), a spot or seat is for that yard's farmer instead."/>
+		<text name="tc_help_spots_5_title" text="Talking to your staff"/>
+		<text name="tc_help_spots_5" text="Walk up to one of your staff on a spot or seat and press the activate key to have a word. The first chat of the day lifts a worker's morale a little; agency temps and office staff just chat. At the county show, staff you've given the day off can be talked to round the ring the same way."/>
 		<text name="tc_help_signs_title" text="Signs and your logo"/>
 		<text name="tc_help_signs_1" text="Show off your company with the freestanding Company Sign (1.8 m or 3.6 m square) or a Company Wall Sign (1.5 m or 3 m square, at 1, 3 or 6 m up), from the construction menu's Contractor tab."/>
 		<text name="tc_help_signs_2_title" text="Your logo"/>
@@ -2786,6 +2789,8 @@
 		<text name="tc_help_farmerYards_2" text="The host or an admin can mark a farmland as a farmer's yard, or rule one out, from its box on the in-game map. A Yard Centre Marker (construction menu) sets where the yard's middle really is. Yard Machine Bays (two sizes) mark where the farmer's machines and trailers should come out: a machine goes in a free bay it fits before anywhere else, so put them where you can get a tractor to."/>
 		<text name="tc_help_farmerYards_3_title" text="Dressing it"/>
 		<text name="tc_help_farmerYards_3" text="Standing spots and seats placed in a farmer's yard are for that farmer (host or admin only)."/>
+		<text name="tc_help_farmerYards_4_title" text="Talking to a farmer"/>
+		<text name="tc_help_farmerYards_4" text="Walk up to a farmer in their yard, or waiting by their machine, and press the activate key to talk. The first chat each day lifts their opinion of you a little, but chatting alone only takes them as far as Good: past that it takes work. They'll bring up a machine of theirs or a job they've offered you (say yes to take it on there and then; a breakdown is still priced from the Inbox), and you can ask whether there's any work going, once each a day. A farmer who's fallen out with you has nothing to say."/>
 		<text name="tc_help_farmerMachines_title" text="Farmers' machines"/>
 		<text name="tc_help_farmerMachines_1" text="Every farmer has their own machines: tractors, a combine and header, a trailer, and with a yard a telehandler and bale fork. They only come out when a job needs them, and it's the same machine every time, a little older."/>
 		<text name="tc_help_farmerMachines_2_title" text="Changing their models"/>
@@ -2816,7 +2821,7 @@
 		<text name="tc_help_show_9_title" text="Entering a worker"/>
 		<text name="tc_help_show_9" text="Instead of ploughing yourself, you can enter one of your workers for your company's plot up to a week before the show: Enter on the Show tab, then a worker. Or enter one on the day, until noon, at the match secretary's table by the plots: they get the first free plot and come over straight away, so it has to be someone free right then (not out on a job). They need a fair tillage skill and experience of tractors the size of the match's lent one, and must be free on the day, not off sick, on holiday or training. On the day they're at the show from midnight, so they can't be given any other work (one out on a job goes when they're back), and they plough your plot for you during the match, driving its tractor. Their score comes from their tillage skill, their tractor experience, their morale and how they're going on the day. If they fall sick, are away that day, leave or don't get there before the match ends, the entry is withdrawn with a message and their plot goes to a farmer. A placing wins your company the prize and reputation as if you'd ploughed it, and lifts the worker's morale, a win most; a poor run costs them nothing."/>
 		<text name="tc_help_show_11_title" text="Your staff's day off"/>
-		<text name="tc_help_show_11" text="A few weeks before the show, the Inbox asks whether to give your staff the day off to go. Say yes and everyone who'd be working that day goes, office staff too, on their normal pay: their morale lifts a little, nothing can be allocated to them that day, there's no office work, and you'll find them in the crowd round the ring. Anyone sick, on holiday or training stays so, and a worker entered in the ploughing still ploughs. Say no, or don't answer by the day before, and they're a little disappointed."/>
+		<text name="tc_help_show_11" text="A few weeks before the show, the Inbox asks whether to give your staff the day off to go. Say yes and everyone who'd be working that day goes, office staff too, on their normal pay: their morale lifts a little, nothing can be allocated to them that day, there's no office work, and you'll find them in the crowd round the ring. Anyone sick, on holiday or training stays so, and a worker entered in the ploughing still ploughs. Say no, or don't answer by the day before, and they're a little disappointed. Walk up to one of them for a chat."/>
 		<text name="tc_help_show_12_title" text="The breeders"/>
 		<text name="tc_help_show_12" text="Farmers bring their premium stock to the show, each breeder with a pen of their own on the showground, their animals in it all day, and enter some of them in the classes; a breeder's rosettes hang on their pen as they win them. Each breeder brings one breed, and breeders of the same kind of animal come in twos at least, on different breeds where there are, so every class they enter is contested. Cattle breeders are the most common, then sheep, then pigs and horses. The bigger the showground, the more breeders come, as many kinds of animal as the ring has time for in the day, and past those, breeders who come to sell and be seen rather than to show (of any kind of animal, with nothing entered in the ring) in the pens left: the local farmers first, and breeders from out of the area for the pens left over. With RealisticLivestock their animals are for sale: pedigree stock with better genetics than the dealer usually has, brought in the breeder's trailer behind their pen. Walk up to a breeder at their pen and press the activate key to see each animal's age, weight, health, genetics and price. An animal entered in a class isn't for sale until its class is over: the breeder tells you when to come back. Buy one straight into one of your livestock trailers at the show (in the drop-off zone or near the breeder's pen), or have it delivered to one of your barns with room for a small fee. The price is well above what the animal would sell for, and anything unsold goes home at the end of the day. Without RealisticLivestock the breeders still come, but don't sell."/>
 		<text name="tc_help_show_13_title" text="Dealers' stands"/>
@@ -2860,7 +2865,7 @@
 		<text name="tc_help_workshopTrades_4_title" text="Careless workers"/>
 		<text name="tc_help_workshopTrades_4" text="A careless or under-skilled worker can cause breakdowns on the machines they take out. A machine overdue for its service won't be taken out by a worker until it's seen to, and a breakdown that stops a worker's machine puts their job on hold until it's repaired. Once it is, the worker gives you a minute to finish up and put your tools away before carrying on."/>
 		<text name="tc_help_repairContracts_title" text="Repair zones and quotes"/>
-		<text name="tc_help_repairContracts_1" text="Place repair zones from the construction menu (one, three or six tractor bays, or a harvester bay). Customers bring their machines there for a repair or a service, each with an offer in the Inbox."/>
+		<text name="tc_help_repairContracts_1" text="Place repair zones from the construction menu (one, three or six tractor bays, or a harvester bay). Customers bring their machines there for a repair or a service, each with an offer in the Inbox. Stand in one and press Shift+R to choose which kinds of machine it takes."/>
 		<text name="tc_help_repairContracts_2_title" text="Inspect first"/>
 		<text name="tc_help_repairContracts_2" text="Inspect the machine (a tool box will do, or bring it into the workshop) to find what's wrong. Nothing else can be done to it until a price is agreed. The Workshop tab then lists each fault, the ways to fix it, whether your kit covers it, and your cheapest plan."/>
 		<text name="tc_help_repairContracts_3_title" text="Quoting"/>
@@ -2916,5 +2921,91 @@
 		<text name="tc_help_news_3" text="A pleased farmer may bring your crew tea and bacon butties, pay your invoice on the spot, or a worker may find something clicks and improve."/>
 		<text name="tc_help_news_4_title" text="Protests"/>
 		<text name="tc_help_news_4" text="Once in a while, locals protest on the roads near your farm for a day. The local official warns you the evening before. Take it slowly: crews take longer to get to and from jobs while it's on."/>
+		<text name="tc_yardTalk_prompt" text="Talk to %s"/>
+		<text name="tc_yardTalk_optionKeepItUp" text="Keep up the good work."/>
+		<text name="tc_yardTalk_optionSeeYou" text="See you later."/>
+		<text name="tc_yardTalk_optionAsk" text="Any work going?"/>
+		<text name="tc_yardTalk_optionBye" text="Goodbye."/>
+		<text name="tc_yardTalk_optionYes" text="Yes, I'll take it on."/>
+		<text name="tc_yardTalk_optionNotYet" text="Not just yet."/>
+		<text name="tc_yardTalk_staffHappy_1" text="Morning, boss! Ready for whatever you've got."/>
+		<text name="tc_yardTalk_staffHappy_2" text="Can't complain. Best job I've had, this."/>
+		<text name="tc_yardTalk_staffHappy_3" text="All good here. Just say the word and I'm off."/>
+		<text name="tc_yardTalk_staffContent_1" text="Alright, boss. Quiet one so far."/>
+		<text name="tc_yardTalk_staffContent_2" text="Not bad, thanks. Anything on today?"/>
+		<text name="tc_yardTalk_staffContent_3" text="Just waiting on the next job."/>
+		<text name="tc_yardTalk_staffUnsettled_1" text="Oh, hi. Been better, if I'm honest."/>
+		<text name="tc_yardTalk_staffUnsettled_2" text="Bit of a long week. I'll be fine."/>
+		<text name="tc_yardTalk_staffUnsettled_3" text="Hmm? Sorry, miles away."/>
+		<text name="tc_yardTalk_staffUnhappy_1" text="What is it now?"/>
+		<text name="tc_yardTalk_staffUnhappy_2" text="Don't ask. Honestly, don't."/>
+		<text name="tc_yardTalk_staffUnhappy_3" text="I'm here, aren't I?"/>
+		<text name="tc_yardTalk_staffTemp_1" text="The agency sent me over. Just point me at something."/>
+		<text name="tc_yardTalk_staffTemp_2" text="Nice set-up you've got. Where do you want me?"/>
+		<text name="tc_yardTalk_staffOffice_1" text="The paperwork's under control, more or less."/>
+		<text name="tc_yardTalk_staffOffice_2" text="Just stretching my legs. The phone hasn't stopped."/>
+		<text name="tc_yardTalk_staffLate_1" text="Still here! Don't forget I'm on overtime."/>
+		<text name="tc_yardTalk_staffLate_2" text="Long day. I'm here till you say otherwise."/>
+		<text name="tc_yardTalk_staffShow_1" text="Thanks for the day off! Grand show, this."/>
+		<text name="tc_yardTalk_staffShow_2" text="Have you seen the size of the bull in the ring?"/>
+		<text name="tc_yardTalk_staffShow_3" text="Best day out all year. Cheers, boss."/>
+		<text name="tc_yardTalk_staffThanks_1" text="Will do."/>
+		<text name="tc_yardTalk_staffThanks_2" text="Cheers, I appreciate that."/>
+		<text name="tc_yardTalk_staffThanks_3" text="Nice to hear, thanks."/>
+		<text name="tc_yardTalk_farmerCurt_1" text="Oh. It's you. I've nothing to say to you."/>
+		<text name="tc_yardTalk_farmerCurt_2" text="You've a nerve, showing your face here."/>
+		<text name="tc_yardTalk_farmerCurt_3" text="I'm busy. Off my yard."/>
+		<text name="tc_yardTalk_farmerGood_1" text="Well, look who it is! Good to see you."/>
+		<text name="tc_yardTalk_farmerGood_2" text="Ah, my favourite contractor. Come on in."/>
+		<text name="tc_yardTalk_farmerGood_3" text="Morning! Always a pleasure."/>
+		<text name="tc_yardTalk_farmerNeutral_1" text="Morning."/>
+		<text name="tc_yardTalk_farmerNeutral_2" text="Oh, hello. What can I do for you?"/>
+		<text name="tc_yardTalk_farmerNeutral_3" text="Alright?"/>
+		<text name="tc_yardTalk_farmerPoor_1" text="Oh. Hello."/>
+		<text name="tc_yardTalk_farmerPoor_2" text="Didn't expect to see you here."/>
+		<text name="tc_yardTalk_farmerPoor_3" text="Make it quick, would you?"/>
+		<text name="tc_yardTalk_machineFavour_1" text="Come about the %s? I could do with a hand fitting that part."/>
+		<text name="tc_yardTalk_machineFavour_2" text="The %s still needs that part fitting. Will you do it?"/>
+		<text name="tc_yardTalk_machineBreakdown_1" text="The %s has gone and packed up. Have a look and send me a price, would you?"/>
+		<text name="tc_yardTalk_machineBreakdown_2" text="The %s won't go. Send me a price for the repair and we'll see."/>
+		<text name="tc_yardTalk_machineThanks_1" text="Thanks for taking on the %s. It's just here."/>
+		<text name="tc_yardTalk_machineThanks_2" text="Good of you to sort the %s. I'll keep out of your way."/>
+		<text name="tc_yardTalk_refuelThanks_1" text="Thank goodness. The %s ran dry right where it's sitting."/>
+		<text name="tc_yardTalk_refuelThanks_2" text="Glad you're coming. The %s hasn't a drop left."/>
+		<text name="tc_yardTalk_offerAsk_1" text="Did you get my message? %s, at %s. Will you take it on?"/>
+		<text name="tc_yardTalk_offerAsk_2" text="I sent you a job: %s, at %s. Are you up for it?"/>
+		<text name="tc_yardTalk_accepted_1" text="Grand. I'll leave it with you."/>
+		<text name="tc_yardTalk_accepted_2" text="Good stuff. Thanks."/>
+		<text name="tc_yardTalk_cantAccept_1" text="Hmm. Have a look at it in your inbox and sort it out there."/>
+		<text name="tc_yardTalk_offerGone_1" text="Oh, that's been and gone now."/>
+		<text name="tc_yardTalk_thinking_1" text="Let me think..."/>
+		<text name="tc_yardTalk_thinking_2" text="Work, you say? Hang on..."/>
+		<text name="tc_yardTalk_offer_1" text="As it happens, there is. I'll send you the details."/>
+		<text name="tc_yardTalk_offer_2" text="Funny you should ask. Something's just come up. I'll send it over."/>
+		<text name="tc_yardTalk_offer_3" text="Yes, I could use a hand. Check your inbox."/>
+		<text name="tc_yardTalk_noWork_1" text="Not just now, but I'll keep you in mind."/>
+		<text name="tc_yardTalk_noWork_2" text="Nothing at the moment, sorry."/>
+		<text name="tc_yardTalk_noWork_3" text="It's all in hand for now. Ask me another day."/>
+		<text name="tc_yardTalk_asked_1" text="You asked me that earlier. Still nothing."/>
+		<text name="tc_yardTalk_asked_2" text="Same answer as before, I'm afraid."/>
+		<text name="tc_yardTalk_noCompany_1" text="Work? You'll want a proper company set up before I hand any out."/>
+		<text name="tc_yardTalk_notYet_1" text="Right you are. Let me know."/>
+		<text name="tc_yardTalk_notYet_2" text="No rush. Think it over."/>
+		<text name="tc_yardTalk_talkWet_1" text="Wet enough for you?"/>
+		<text name="tc_yardTalk_talkWet_2" text="This rain's set in for the day."/>
+		<text name="tc_yardTalk_talkWet_3" text="The ground'll be soft after all this."/>
+		<text name="tc_yardTalk_talkSpring_1" text="The fields are drying out nicely."/>
+		<text name="tc_yardTalk_talkSpring_2" text="Busy time of year, this."/>
+		<text name="tc_yardTalk_talkSummer_1" text="Warm one, isn't it?"/>
+		<text name="tc_yardTalk_talkSummer_2" text="Harvest'll be on us before we know it."/>
+		<text name="tc_yardTalk_talkAutumn_1" text="The nights are drawing in."/>
+		<text name="tc_yardTalk_talkAutumn_2" text="Plenty to get done before the weather turns."/>
+		<text name="tc_yardTalk_talkWinter_1" text="Bitter out today."/>
+		<text name="tc_yardTalk_talkWinter_2" text="Quiet time of year. Good for catching up."/>
+		<text name="tc_yardTalk_talkAuction_1" text="Are you going to the machinery sale?"/>
+		<text name="tc_yardTalk_talkAuction_2" text="Might pick up a bargain at the auction."/>
+		<text name="tc_yardTalk_talkShow_1" text="Are you going to the show this year?"/>
+		<text name="tc_yardTalk_talkShow_2" text="Can't wait for the county show."/>
+		<text name="tc_yardTalk_talkOpenDay_1" text="Are you going to the open day?"/>
 	</texts>
 </l10n>

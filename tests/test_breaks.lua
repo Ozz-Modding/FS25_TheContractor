@@ -137,7 +137,7 @@ test("an idle worker takes each break as its window opens, and is away for it", 
     assertEquals(#tc.Staff:getAvailableWorkers(1), 0, "not offered")
     assertEquals(TheContractorWorkingHours.getDisplayStatus(worker), "onBreak", "on break")
     assertEquals(TheContractorWorkshop.getADSStatus(worker), "unavailable", "ADS holds the repair")
-    assertTrue(not TheContractorWorkingHours.isOnSite(worker), "off the standing spots")
+    assertTrue(not TheContractorWorkingHours.isOnSite(worker), "not on site for work")
 
     world:runTo(1, 10, 15)
     assertTrue(TheContractorWorkingHours.isAvailable(worker), "back at 10:15")

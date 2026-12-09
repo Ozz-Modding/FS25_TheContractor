@@ -1664,6 +1664,7 @@
 		<text name="tc_parking_slotsHidden" text="Skryta parkovací místa a stání" />
 		<text name="input_TC_TOGGLE_PARKING_SLOTS" text="Zobrazit/skrýt parkovací místa a stání" />
 		<text name="input_TC_OPEN_DEV_PANEL" text="Otevřít vývojový panel dodavatele" />
+		<text name="input_TC_CUSTOMIZE" text="Nastavit stání, parkovací místo nebo zónu oprav" />
 		<text name="tc_parkingSlot_activate" text="Nastavení filtru parkovacích míst" />
 		<text name="tc_parkingSlot_dialogTitle" text="Filtr parkovacích míst" />
 		<text name="tc_parkingSlot_dialogHeading" text="Zabere: %s" />
@@ -2642,7 +2643,7 @@
 		<text name="tc_help_hours_3_title" text="Zůstaňte déle a zavolejte zpět" />
 		<text name="tc_help_hours_3" text="V nabídce Spravovat můžete požádat někoho, aby zůstal déle do vámi zvoleného času, nebo ho zavolat zpět, jakmile odejde domů (dorazí asi o 25 minut později). Na kartě Lidé se zobrazuje, kdy a do kdy bude doma. Za každou hodinu přesčasu je jim placeno, ať už jim práci dáte, nebo ne. Možnost Odeslat domů to ukončí." />
 		<text name="tc_help_hours_4_title" text="Přestávky" />
-		<text name="tc_help_hours_4" text="Zaměstnanci si berou 15minutovou ranní přestávku, 30minutovou obědovou a 15minutovou odpolední přestávku, vždy ve svém volném čase. Někdo, kdo pracuje celý den, je postrádá a vynechané přestávky, zejména obědové, poškozují jeho morálku. Nastavení Přestávky pro zaměstnance může krátké přestávky nebo všechny vynechat." />
+		<text name="tc_help_hours_4" text="Zaměstnanci si berou 15minutovou ranní přestávku, 30minutovou obědovou a 15minutovou odpolední přestávku, vždy ve svém volném čase. Někdo, kdo pracuje celý den, je postrádá a vynechané přestávky, zejména obědové, poškozují jeho morálku. Nastavení Přestávky pro zaměstnance může krátké přestávky nebo všechny vynechat. Přestávky tráví na stáních a sedadlech na dvoře." />
 		<text name="tc_help_skills_title" text="Dovednosti, růst a školení" />
 		<text name="tc_help_skills_1" text="Každý pracovník má pracovní tempo, zkušenosti s malými, středními a velkými traktory a dovednosti pro každý druh práce: sklizeň, balíkování, travní porosty, orbu, setí, sázení, péči o plodiny a přepravu." />
 		<text name="tc_help_skills_2_title" text="Co dovednost dělá" />
@@ -2728,7 +2729,7 @@
 		<text name="tc_help_parking_title" text="Parkovací místa" />
 		<text name="tc_help_parking_1" text="Stroje vracející se z práce se parkují na parkovacích místech, která umístíte na kartě Dodavatel v nabídce stavby. Místa pro vozidla pojmou traktory, nakladače a samojízdné stroje; místa pro nářadí pojmou nářadí a přívěsy; místa pro sklízeče pojmou sklízeče. Dodávají se ve třech velikostech, plus jedna extra velká pro sklízeče nebo nářadí, a jsou otočeny směrem k šipce. Stroje, které jsou již na dvoře, lze najednou zaparkovat pomocí možnosti Zaparkovat vše v pohledu Vozidla v deníku: cokoli volného, co ještě není na žádném místě, odpojeného, každé na svém místě. Zátěžová závaží zůstávají na stroji a jsou s ním zaparkována. Když pracovník vezme traktor na práci, cokoli na něm, co práce nepoužívá (například čelní nakladač), se odmontuje a zaparkuje, pokud je volné místo, nebo se ponechá tam, kde stálo, pokud ne; závaží zůstává na místě, pokud práce nepotřebuje jeho zavěšení." />
 		<text name="tc_help_parking_2_title" text="Výběr místa pro parkování" />
-		<text name="tc_help_parking_2" text="Postavte se do umístěného slotu a stiskněte aktivační klávesu, abyste si ho ponechali pro určité typy strojů nebo konkrétní stroje. Nejprve se přesunou tam a po zaplnění do nefiltrovaného slotu stejného typu." />
+		<text name="tc_help_parking_2" text="Postavte se do umístěného slotu a stiskněte Shift+R (na gamepadu si ji nastavte v Ovládání), abyste si ho ponechali pro určité typy strojů nebo konkrétní stroje. Nejprve se přesunou tam a po zaplnění do nefiltrovaného slotu stejného typu." />
 		<text name="tc_help_parking_3_title" text="Není místo" />
 		<text name="tc_help_parking_3" text="Stroj bez volného slotu čeká a schránka vám nabídne, že ho odešle do dílny. Umístěte další sloty, vyčistěte ty, které máte, nebo ho odešlete." />
 		<text name="tc_help_parking_4_title" text="Jak je vidět" />
@@ -2736,11 +2737,13 @@
 		<text name="tc_help_spots_title" text="Místa k stání a sedadla" />
 		<text name="tc_help_spots_1" text="Nečinný personál čeká na dvoře na místech k stání nebo na sedadlech (dřevěná židle, houpací křeslo nebo křeslo, dle vašeho výběru) z karty Dodavatel v nabídce stavby. Každé místo je otočeno směrem k šipce." />
 		<text name="tc_help_spots_2_title" text="Ponechání jednoho pro někoho" />
-		<text name="tc_help_spots_2" text="Postavte se k umístěnému místu nebo sedadlu a stiskněte aktivační tlačítko, abyste si ho ponechali pro konkrétního zaměstnance. Používají ho pouze oni a používají ho jako první." />
+		<text name="tc_help_spots_2" text="Postavte se k umístěnému místu nebo sedadlu a stiskněte Shift+R (na gamepadu si ji nastavte v Ovládání), abyste si ho ponechali pro konkrétního zaměstnance. Používají ho pouze oni a používají ho jako první." />
 		<text name="tc_help_spots_3_title" text="Počasí" />
 		<text name="tc_help_spots_3" text="Za deště, sněhu nebo krupobití se používají pouze místa a sedadla uvnitř." />
 		<text name="tc_help_spots_4_title" text="Farmářské dvory" />
 		<text name="tc_help_spots_4" text="Umístěno na farmářský dvůr, který nevlastní žádný hráč (pouze hostitel nebo administrátor), místo nebo sedadlo je určeno pro farmáře z daného dvora." />
+		<text name="tc_help_spots_5_title" text="Rozhovor se zaměstnanci" />
+		<text name="tc_help_spots_5" text="Přistupte k někomu ze svých zaměstnanců na stání nebo sedadle a stiskněte aktivační klávesu, abyste prohodili pár slov. První rozhovor dne trochu zvedne pracovníkovi morálku; dočasní pracovníci z agentury a kancelářský personál si jen popovídají. Na okresní výstavě můžete stejně mluvit se zaměstnanci, kterým jste dali volno, kolem kolbiště." />
 		<text name="tc_help_signs_title" text="Cedule a vaše logo" />
 		<text name="tc_help_signs_1" text="Předveďte svou firmu volně stojící firemní cedulí (1,8 m nebo 3,6 m čtvereční) nebo firemní nástěnnou cedulí (1,5 m nebo 3 m čtvereční, ve výšce 1, 3 nebo 6 m) z karty Dodavatel v nabídce stavby." />
 		<text name="tc_help_signs_2_title" text="Vaše logo" />
@@ -2776,6 +2779,8 @@
 		<text name="tc_help_farmerYards_2" text="Hostitel nebo administrátor může označit zemědělskou půdu jako farmářský dvůr nebo ji vyloučit z jejího políčka na herní mapě. Značka středu dvora (nabídka výstavby) určuje, kde se skutečný střed dvora nachází. Stojany pro stroje na dvorku (dvě velikosti) označují, kam by měly farmářské stroje a přívěsy vyjet: stroj vjede do volného stání, kam se vejde, dříve než kamkoli jinam, takže je umístěte tam, kam se dostanete traktorem." />
 		<text name="tc_help_farmerYards_3_title" text="Úprava" />
 		<text name="tc_help_farmerYards_3" text="Místa k stání a sezení umístěná na farmářském dvoře jsou určena pro daného farmáře (pouze pro hostitele nebo administrátora)." />
+		<text name="tc_help_farmerYards_4_title" text="Rozhovor se zemědělcem" />
+		<text name="tc_help_farmerYards_4" text="Přistupte k zemědělci na jeho dvoře, nebo když čeká u svého stroje, a stiskněte aktivační klávesu, abyste si promluvili. První rozhovor každého dne trochu zlepší jeho názor na vás, ale samotným povídáním se dostanete nejvýš na úroveň Dobré: dál je potřeba práce. Zmíní některý svůj stroj nebo zakázku, kterou vám nabídl (řekněte ano a hned ji přijmete; poruchu stále oceňujete ve schránce), a vy se můžete jednou denně zeptat, jestli je nějaká práce. Zemědělec, který se s vámi rozhádal, vám nemá co říct." />
 		<text name="tc_help_farmerMachines_title" text="Farmářské stroje" />
 		<text name="tc_help_farmerMachines_1" text="Každý farmář má své vlastní stroje: traktory, kombajn s řezačkou, přívěs a s dvorem teleskopický manipulátor a vidle na balíky. Vyjíždějí pouze tehdy, když je práce potřebuje, a pokaždé je to stejný stroj, o něco starší." />
 		<text name="tc_help_farmerMachines_2_title" text="Změna jejich modelů" />
@@ -2806,7 +2811,7 @@
 		<text name="tc_help_show_9_title" text="Zadání pracovníka" />
 		<text name="tc_help_show_9" text="Místo vlastního orání můžete přihlásit jednoho ze svých pracovníků na pozemek vaší společnosti až týden před konáním soutěže: Přihlaste se na záložce Výstava a poté pracovníka. Nebo přihlaste jednoho v den soutěže, do poledne, u stolu tajemníka zápasu u pozemků: dostanou první volný pozemek a přijdou hned, takže to musí být někdo, kdo je právě teď volný (ne v práci). Potřebují slušné dovednosti v orbě a zkušenosti s traktory o velikosti traktoru zapůjčeného na zápas a musí být v den soutěže volní, ne kvůli nemoci, dovolené nebo školení. V den soutěže jsou na soutěži od půlnoci, takže jim nemůže být přidělena žádná jiná práce (kdo je v práci, odchází po návratu) a během zápasu vám orojí váš pozemek za jízdy na svém traktoru. Jejich skóre se odvíjí od jejich dovedností v orbě, zkušeností s traktorem, morálky a toho, jak se jim v daný den daří. Pokud onemocní, jsou ten den pryč, odejdou nebo se nedostaví před koncem zápasu, přihláška je stažena se zprávou a jejich pozemek připadne farmáři. Umístění vaší společnosti vynese cenu a reputaci, jako byste ji zorali, a zvedne morálku pracovníků, což je vítězství; špatný běh je nic nestojí." />
 		<text name="tc_help_show_11_title" text="Volno vašich zaměstnanců" />
-		<text name="tc_help_show_11" text="Několik týdnů před výstavou se vás v doručené poště zeptá, zda dát vašim zaměstnancům volno. Řekněte ano a všichni, kteří by ten den pracovali, odejdou, včetně kancelářských zaměstnanců, za svůj běžný plat: jejich morálka se trochu zvedne, ten den jim nic nelze přidělit, není žádná kancelářská práce a najdete je v davu kolem arény. Každý, kdo je nemocný, na dovolené nebo na školení, orá dál a pracovník, který se přihlásil do orby, stále orá. Řekněte ne nebo neodpovězte den předem a budou trochu zklamaní." />
+		<text name="tc_help_show_11" text="Několik týdnů před výstavou se vás v doručené poště zeptá, zda dát vašim zaměstnancům volno. Řekněte ano a všichni, kteří by ten den pracovali, odejdou, včetně kancelářských zaměstnanců, za svůj běžný plat: jejich morálka se trochu zvedne, ten den jim nic nelze přidělit, není žádná kancelářská práce a najdete je v davu kolem arény. Každý, kdo je nemocný, na dovolené nebo na školení, orá dál a pracovník, který se přihlásil do orby, stále orá. Řekněte ne nebo neodpovězte den předem a budou trochu zklamaní. Zajděte za některým z nich na kus řeči." />
 		<text name="tc_help_show_12_title" text="Chovatelé" />
 		<text name="tc_help_show_12" text="Farmáři přivážejí na výstavu svá prémiová zvířata, každý chovatel má na výstavišti svůj vlastní výběh, svá zvířata v něm tráví celý den a některá z nich přihlašují do tříd; na jejich výběhu visí rozeta chovatele, jakmile je vyhrají. Každý chovatel přiváží jedno plemeno a chovatelé stejného druhu zvířete přicházejí nejméně po dvou, pokud existují, na různých plemenech, takže každá třída, do které se přihlásí, je soutěžena. Nejčastěji se objevují chovatelé skotu, pak ovce, pak prasata a koně. Čím větší je výstaviště, tím více chovatelů přijíždí, tolik druhů zvířat, kolik je v kruhu za den čas, a kromě nich přicházejí chovatelé, kteří přijíždějí prodávat a být viděni, spíše než aby se vystavovali (jakýkoli druh zvířete, kterého nemá v kruhu nic přihlášeného) v zbývajících výběhech: nejprve místní farmáři a chovatelé z jiných oblastí pro zbývající výběhy. S RealisticLivestock jsou jejich zvířata na prodej: čistokrevná zvířata s lepší genetikou, než jakou má obvykle prodejce, přivezená v chovatelském přívěsu za jejich výběhem. Přistupte k chovateli u jeho ohrady a stiskněte aktivační tlačítko, abyste viděli věk, hmotnost, zdravotní stav, genetiku a cenu každého zvířete. Zvíře přihlášené do třídy není na prodej, dokud třída neskončí: chovatel vám řekne, kdy se máte vrátit. Kupte si jedno zvíře přímo do jednoho ze svých přívěsů pro hospodářská zvířata na výstavě (v zóně pro svoz zvířat nebo poblíž ohrady chovatele), nebo si ho nechte za malý poplatek dovézt do jedné ze svých stájí s místem. Cena je výrazně vyšší než by se zvíře prodalo, a vše neprodané jde na konci dne domů. Bez RealisticLivestock chovatelé stále přicházejí, ale neprodávají." />
 		<text name="tc_help_show_13_title" text="Stánky prodejců" />
@@ -2850,7 +2855,7 @@
 		<text name="tc_help_workshopTrades_4_title" text="Nedbalí pracovníci" />
 		<text name="tc_help_workshopTrades_4" text="Neopatrný nebo nedostatečně kvalifikovaný pracovník může způsobit poruchy strojů, které vyřadí. Stroj, který má zpoždění v servisním servisu, pracovník neodveze, dokud se o něj nepostará, a porucha, která zastaví pracovníkův stroj, pozastaví jeho práci, dokud nebude opraven. Jakmile je stroj opraven, pracovník vám dá minutu na to, abyste práci dokončili a uklidili si nářadí, než budete moci pokračovat." />
 		<text name="tc_help_repairContracts_title" text="Opravné zóny a cenové nabídky" />
-		<text name="tc_help_repairContracts_1" text="Umístěte opravné zóny z nabídky stavebnictví (jedna, tři nebo šest traktorových stanovišť nebo stanoviště pro sklízeč). Zákazníci tam přivezou své stroje na opravu nebo servis, každý s nabídkou ve schránce." />
+		<text name="tc_help_repairContracts_1" text="Umístěte opravné zóny z nabídky stavebnictví (jedna, tři nebo šest traktorových stanovišť nebo stanoviště pro sklízeč). Zákazníci tam přivezou své stroje na opravu nebo servis, každý s nabídkou ve schránce. Postavte se do ní a stiskněte Shift+R, abyste vybrali, jaké druhy strojů přijímá." />
 		<text name="tc_help_repairContracts_2_title" text="Nejprve prohlédněte" />
 		<text name="tc_help_repairContracts_2" text="Prohlédněte stroj (stačí krabice s nářadím nebo jej přineste do dílny), abyste zjistili, co je špatně. Nic dalšího s ním nelze dělat, dokud není dohodnuta cena. Na kartě Dílna je poté uveden seznam všech závad, způsobů jejich opravy, zda je vaše sada kryje a váš nejlevnější plán." />
 		<text name="tc_help_repairContracts_3_title" text="Cenová nabídka" />
@@ -2906,5 +2911,91 @@
 		<text name="tc_help_news_3" text="Spokojený farmář může vaší partě přinést čaj a sendviče se slaninou, zaplatit fakturu na místě, nebo pracovník může zjistit, že něco funguje a vylepšit to." />
 		<text name="tc_help_news_4_title" text="Protesty" />
 		<text name="tc_help_news_4" text="Občas místní protestují na silnicích poblíž vaší farmy celý den. Místní úředník vás varuje večer předtím. Postupujte pomalu: během aukce trvá dělníkům déle, než se dostanou na zakázku a zpět." />
+		<text name="tc_yardTalk_prompt" text="Promluvit si: %s" />
+		<text name="tc_yardTalk_optionKeepItUp" text="Jen tak dál, dobrá práce." />
+		<text name="tc_yardTalk_optionSeeYou" text="Zatím ahoj." />
+		<text name="tc_yardTalk_optionAsk" text="Máte nějakou práci?" />
+		<text name="tc_yardTalk_optionBye" text="Na shledanou." />
+		<text name="tc_yardTalk_optionYes" text="Ano, beru to." />
+		<text name="tc_yardTalk_optionNotYet" text="Ještě ne." />
+		<text name="tc_yardTalk_staffHappy_1" text="Dobré ráno, šéfe! Připraven na cokoli." />
+		<text name="tc_yardTalk_staffHappy_2" text="Nemůžu si stěžovat. Nejlepší práce, jakou jsem měl." />
+		<text name="tc_yardTalk_staffHappy_3" text="Všechno v pohodě. Stačí říct a jedu." />
+		<text name="tc_yardTalk_staffContent_1" text="Ahoj, šéfe. Zatím klid." />
+		<text name="tc_yardTalk_staffContent_2" text="Ujde to, díky. Je dnes něco?" />
+		<text name="tc_yardTalk_staffContent_3" text="Jen čekám na další zakázku." />
+		<text name="tc_yardTalk_staffUnsettled_1" text="Á, ahoj. Upřímně, bylo i líp." />
+		<text name="tc_yardTalk_staffUnsettled_2" text="Dlouhý týden. To bude dobré." />
+		<text name="tc_yardTalk_staffUnsettled_3" text="Hm? Promiň, byl jsem myšlenkami jinde." />
+		<text name="tc_yardTalk_staffUnhappy_1" text="Co je zase?" />
+		<text name="tc_yardTalk_staffUnhappy_2" text="Neptej se. Vážně." />
+		<text name="tc_yardTalk_staffUnhappy_3" text="Jsem tady, ne?" />
+		<text name="tc_yardTalk_staffTemp_1" text="Poslala mě agentura. Řekni mi, co mám dělat." />
+		<text name="tc_yardTalk_staffTemp_2" text="Pěkný podnik. Kde mě chceš?" />
+		<text name="tc_yardTalk_staffOffice_1" text="Papírování mám pod kontrolou, víceméně." />
+		<text name="tc_yardTalk_staffOffice_2" text="Jen si protahuju nohy. Telefon nepřestává zvonit." />
+		<text name="tc_yardTalk_staffLate_1" text="Pořád tady! Nezapomeň, že jsou to přesčasy." />
+		<text name="tc_yardTalk_staffLate_2" text="Dlouhý den. Zůstanu, dokud neřekneš jinak." />
+		<text name="tc_yardTalk_staffShow_1" text="Díky za volno! Skvělá výstava." />
+		<text name="tc_yardTalk_staffShow_2" text="Viděl jsi, jak velký je ten býk na kolbišti?" />
+		<text name="tc_yardTalk_staffShow_3" text="Nejlepší výlet roku. Díky, šéfe." />
+		<text name="tc_yardTalk_staffThanks_1" text="Platí." />
+		<text name="tc_yardTalk_staffThanks_2" text="Díky, vážím si toho." />
+		<text name="tc_yardTalk_staffThanks_3" text="Rád to slyším, díky." />
+		<text name="tc_yardTalk_farmerCurt_1" text="Aha. To jste vy. Nemám vám co říct." />
+		<text name="tc_yardTalk_farmerCurt_2" text="Máte odvahu se tu ukázat." />
+		<text name="tc_yardTalk_farmerCurt_3" text="Mám práci. Pryč z mého dvora." />
+		<text name="tc_yardTalk_farmerGood_1" text="No ne, koho to sem čerti nesou! Rád vás vidím." />
+		<text name="tc_yardTalk_farmerGood_2" text="Á, můj oblíbený dodavatel služeb. Pojďte dál." />
+		<text name="tc_yardTalk_farmerGood_3" text="Dobré ráno! Vždycky potěšení." />
+		<text name="tc_yardTalk_farmerNeutral_1" text="Dobré ráno." />
+		<text name="tc_yardTalk_farmerNeutral_2" text="Á, dobrý den. Co pro vás můžu udělat?" />
+		<text name="tc_yardTalk_farmerNeutral_3" text="Jak se máte?" />
+		<text name="tc_yardTalk_farmerPoor_1" text="Aha. Dobrý den." />
+		<text name="tc_yardTalk_farmerPoor_2" text="Nečekal jsem, že vás tu uvidím." />
+		<text name="tc_yardTalk_farmerPoor_3" text="Stručně, ano?" />
+		<text name="tc_yardTalk_machineFavour_1" text="Jdete kvůli stroji %s? Hodila by se mi pomoc s montáží toho dílu." />
+		<text name="tc_yardTalk_machineFavour_2" text="Na stroj %s je pořád potřeba namontovat ten díl. Uděláte to?" />
+		<text name="tc_yardTalk_machineBreakdown_1" text="Stroj %s odešel. Podívejte se na něj a pošlete mi cenu, ano?" />
+		<text name="tc_yardTalk_machineBreakdown_2" text="Stroj %s nejede. Pošlete mi cenu za opravu a uvidíme." />
+		<text name="tc_yardTalk_machineThanks_1" text="Díky, že se postaráte o stroj %s. Stojí přímo tady." />
+		<text name="tc_yardTalk_machineThanks_2" text="Hezké, že jste vzali stroj %s. Nebudu vám překážet." />
+		<text name="tc_yardTalk_refuelThanks_1" text="Zaplaťpánbůh. Stroji %s došla nafta přesně tam, kde stojí." />
+		<text name="tc_yardTalk_refuelThanks_2" text="Dobře, že jedete. Ve stroji %s nezbyla ani kapka." />
+		<text name="tc_yardTalk_offerAsk_1" text="Dostali jste mou zprávu? %s, na místě %s. Vezmete to?" />
+		<text name="tc_yardTalk_offerAsk_2" text="Poslal jsem vám zakázku: %s, na místě %s. Jdete do toho?" />
+		<text name="tc_yardTalk_accepted_1" text="Výborně. Nechám to na vás." />
+		<text name="tc_yardTalk_accepted_2" text="Dobře. Díky." />
+		<text name="tc_yardTalk_cantAccept_1" text="Hm. Podívejte se na to ve schránce a vyřešte to tam." />
+		<text name="tc_yardTalk_offerGone_1" text="Á, to už je pryč." />
+		<text name="tc_yardTalk_thinking_1" text="Nechte mě přemýšlet..." />
+		<text name="tc_yardTalk_thinking_2" text="Práce, říkáte? Moment..." />
+		<text name="tc_yardTalk_offer_1" text="Shodou okolností ano. Pošlu vám podrobnosti." />
+		<text name="tc_yardTalk_offer_2" text="Zrovna se ptáte. Právě se něco objevilo. Pošlu vám to." />
+		<text name="tc_yardTalk_offer_3" text="Ano, pomoc by se hodila. Podívejte se do schránky." />
+		<text name="tc_yardTalk_noWork_1" text="Ne hned, ale budu na vás pamatovat." />
+		<text name="tc_yardTalk_noWork_2" text="Teď nic, bohužel." />
+		<text name="tc_yardTalk_noWork_3" text="Zatím mám všechno pod kontrolou. Zeptejte se jindy." />
+		<text name="tc_yardTalk_asked_1" text="Na to jste se už dnes ptali. Pořád nic." />
+		<text name="tc_yardTalk_asked_2" text="Stejná odpověď jako předtím, obávám se." />
+		<text name="tc_yardTalk_noCompany_1" text="Práce? Nejdřív si založte pořádnou firmu, než vám něco dám." />
+		<text name="tc_yardTalk_notYet_1" text="Dobře. Dejte vědět." />
+		<text name="tc_yardTalk_notYet_2" text="Nespěchá to. Promyslete si to." />
+		<text name="tc_yardTalk_talkWet_1" text="Dost mokro, co?" />
+		<text name="tc_yardTalk_talkWet_2" text="Ten déšť vydrží celý den." />
+		<text name="tc_yardTalk_talkWet_3" text="Po tomhle všem bude půda měkká." />
+		<text name="tc_yardTalk_talkSpring_1" text="Pole pěkně osychají." />
+		<text name="tc_yardTalk_talkSpring_2" text="Rušné období roku." />
+		<text name="tc_yardTalk_talkSummer_1" text="Teplo, co?" />
+		<text name="tc_yardTalk_talkSummer_2" text="Žně tu budou, ani se nenadějeme." />
+		<text name="tc_yardTalk_talkAutumn_1" text="Dny se krátí." />
+		<text name="tc_yardTalk_talkAutumn_2" text="Hodně práce, než se počasí změní." />
+		<text name="tc_yardTalk_talkWinter_1" text="Dnes je pořádná zima." />
+		<text name="tc_yardTalk_talkWinter_2" text="Klidné období. Dobré na dohánění resty." />
+		<text name="tc_yardTalk_talkAuction_1" text="Pojedete na aukci strojů?" />
+		<text name="tc_yardTalk_talkAuction_2" text="Možná se na aukci najde nějaká výhodná koupě." />
+		<text name="tc_yardTalk_talkShow_1" text="Pojedete letos na výstavu?" />
+		<text name="tc_yardTalk_talkShow_2" text="Těším se na okresní výstavu." />
+		<text name="tc_yardTalk_talkOpenDay_1" text="Pojedete na den otevřených dveří?" />
 	</texts>
 </l10n>

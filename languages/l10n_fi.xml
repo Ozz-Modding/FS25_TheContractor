@@ -1664,6 +1664,7 @@
 		<text name="tc_parking_slotsHidden" text="Piilotetut pysäköintipaikat ja seisomapaikat" />
 		<text name="input_TC_TOGGLE_PARKING_SLOTS" text="Näytä/piilota pysäköintipaikat ja seisomapaikat" />
 		<text name="input_TC_OPEN_DEV_PANEL" text="Avaa urakoitsijan kehityspaneeli" />
+		<text name="input_TC_CUSTOMIZE" text="Aseta seisomapaikka, pysäköintipaikka tai korjausalue" />
 		<text name="tc_parkingSlot_activate" text="Aseta pysäköintipaikan suodatin" />
 		<text name="tc_parkingSlot_dialogTitle" text="Pysäköintipaikan suodatin" />
 		<text name="tc_parkingSlot_dialogHeading" text="Käyttää: %s" />
@@ -2642,7 +2643,7 @@
 		<text name="tc_help_hours_3_title" text="Jää myöhään ja soita takaisin" />
 		<text name="tc_help_hours_3" text="Hallinta-kohdasta voit pyytää jotakuta jäämään myöhään valitsemaasi aikaan asti tai kutsua hänet takaisin kotiin lähdettyään (he saapuvat noin 25 minuuttia myöhemmin). Henkilöt-välilehti näyttää, milloin he ovat kotona ja mihin asti. Heille maksetaan ylityökorvaus jokaisesta työtunnista, riippumatta siitä, annatko heille työtä vai et. Kotiin lähettäminen lopettaa sen." />
 		<text name="tc_help_hours_4_title" text="Tauot" />
-		<text name="tc_help_hours_4" text="Henkilökunta pitää 15 minuutin aamutauon, 30 minuutin lounastauon ja 15 minuutin iltapäivätauon, jokaisen ollessaan vapaa-aikanaan. Koko päivän ulkona työskentelevä jää ilman taukoja, ja taukojen, erityisesti lounaan, väliin jättäminen heikentää heidän mielialaansa. Henkilökunnan taukoasetus voi poistaa lyhyet tauot tai ne kaikki." />
+		<text name="tc_help_hours_4" text="Henkilökunta pitää 15 minuutin aamutauon, 30 minuutin lounastauon ja 15 minuutin iltapäivätauon, jokaisen ollessaan vapaa-aikanaan. Koko päivän ulkona työskentelevä jää ilman taukoja, ja taukojen, erityisesti lounaan, väliin jättäminen heikentää heidän mielialaansa. Henkilökunnan taukoasetus voi poistaa lyhyet tauot tai ne kaikki. He pitävät taukonsa pihan seisomapaikoilla ja istuimilla." />
 		<text name="tc_help_skills_title" text="Taidot, kasvu ja koulutus" />
 		<text name="tc_help_skills_1" text="Jokaisella työntekijällä on työnopeus, kokemusta pienistä, keskikokoisista ja suurista traktoreista sekä taito jokaiseen työtyyppiin: sadonkorjuu, paalaaminen, nurmi, maanmuokkaus, kylvö, istutus, sadonhoito ja kuljetus." />
 		<text name="tc_help_skills_2_title" text="Mitä taitoa" />
@@ -2728,7 +2729,7 @@
 		<text name="tc_help_parking_title" text="Pysäköintipaikat" />
 		<text name="tc_help_parking_1" text="Työmaalta palaavat koneet pysäköidään pysäköintipaikoille, jotka asetat rakennusvalikon Urakoitsija-välilehdeltä. Ajoneuvopaikat ovat traktoreille, kuormaajille ja itseliikkuville koneille; työkonepaikat työkoneille ja perävaunuille; puimurien paikat puimureille. Niitä on saatavilla kolmessa koossa, ja lisäksi yksi erittäin suuri puimureita tai työkoneita varten on nuolen suuntaan. Pihalla jo olevat koneet voidaan pysäköidä kerralla lokikirjan Ajoneuvot-näkymän Pysäköi kaikki -toiminnolla: kaikki vapaana oleva, joka ei vielä ole paikallaan, irrotettuna, jokainen omaan paikkaansa. Painolastot pysyvät koneessa ja pysäköidään sen mukana. Kun työntekijä ottaa traktorin mukaansa työhön, kaikki siinä olevat, työssä käyttämättä jäävät laitteet (esimerkiksi etukuormaaja) otetaan pois ja pysäköidään, jos vapaa paikka on olemassa, tai jätetään paikoilleen, jos ei ole; paino pysyy paikallaan, ellei työ tarvitse vetokoukkua." />
 		<text name="tc_help_parking_2_title" text="Pysäköintipaikkojen valinta" />
-		<text name="tc_help_parking_2" text="Seiso asetetun paikan päällä ja paina aktivointinäppäintä pitääksesi sen tietyntyyppisille koneille tai tietyille koneille. Ne menevät sinne ensin ja saman tyyppiseen suodattamattomaan paikkaan, kun se on täynnä." />
+		<text name="tc_help_parking_2" text="Seiso asetetun paikan päällä ja paina Shift+R (peliohjaimella määritä se Ohjaimet-valikossa) pitääksesi sen tietyntyyppisille koneille tai tietyille koneille. Ne menevät sinne ensin ja saman tyyppiseen suodattamattomaan paikkaan, kun se on täynnä." />
 		<text name="tc_help_parking_3_title" text="Ei tilaa" />
 		<text name="tc_help_parking_3" text="Kone, jossa ei ole vapaita paikkoja, odottaa, ja Saapuneet-kansio tarjoaa sen lähettämistä korjaamolle. Aseta lisää paikkoja, tyhjennä olemassa olevat tai lähetä se." />
 		<text name="tc_help_parking_4_title" text="Niiden näkeminen" />
@@ -2736,11 +2737,13 @@
 		<text name="tc_help_spots_title" text="Seisomapaikat ja istuimet" />
 		<text name="tc_help_spots_1" text="Joutilas henkilökunta odottaa pihalla seisomapaikoilla tai istuimilla (puinen tuoli, keinutuoli tai nojatuoli, jotka valitaan sitä mukaa, kun sijoitat sen) rakennusvalikon Urakoitsija-välilehdeltä. Jokainen osoittaa nuoleensa." />
 		<text name="tc_help_spots_2_title" text="Pidä yksi jollekulle" />
-		<text name="tc_help_spots_2" text="Seiso sijoitetun paikan tai istuimen vieressä ja paina aktivointinäppäintä pitääksesi sen tietylle henkilökunnalle. Vain he käyttävät sitä, ja he käyttävät sitä ensin." />
+		<text name="tc_help_spots_2" text="Seiso sijoitetun paikan tai istuimen vieressä ja paina Shift+R (peliohjaimella määritä se Ohjaimet-valikossa) pitääksesi sen tietylle henkilökunnalle. Vain he käyttävät sitä, ja he käyttävät sitä ensin." />
 		<text name="tc_help_spots_3_title" text="Sää" />
 		<text name="tc_help_spots_3" text="Sateella, lumella tai rakeilla käytetään vain sisätiloissa olevia paikkoja ja istuimia." />
 		<text name="tc_help_spots_4_title" text="Maanviljelijöiden pihat" />
 		<text name="tc_help_spots_4" text="Paikka tai istuin sijoitetaan maanviljelijän pihalle, jota kukaan pelaaja ei omista (vain isäntä tai ylläpitäjä), ja se on tarkoitettu kyseisen pihan maanviljelijälle." />
+		<text name="tc_help_spots_5_title" text="Juttele henkilökuntasi kanssa" />
+		<text name="tc_help_spots_5" text="Mene jonkun henkilökuntaasi kuuluvan luo paikalle tai istuimelle ja paina aktivointinäppäintä vaihtaaksesi pari sanaa. Päivän ensimmäinen juttutuokio nostaa työntekijän moraalia hieman; vuokratyöntekijät ja toimistohenkilökunta vain juttelevat. Maakuntanäyttelyssä voit jutella samalla tavalla kehän ympärillä niiden kanssa, joille annoit vapaapäivän." />
 		<text name="tc_help_signs_title" text="Kyltit ja logosi" />
 		<text name="tc_help_signs_1" text="Esittele yritystäsi vapaasti seisovalla yrityskyltillä (1,8 m tai 3,6 m neliö) tai yrityksen seinäkyltillä (1,5 m tai 3 m neliö, 1, 3 tai 6 metrin korkeudella) rakennusvalikon Urakoitsija-välilehdeltä." />
 		<text name="tc_help_signs_2_title" text="Logosi" />
@@ -2776,6 +2779,8 @@
 		<text name="tc_help_farmerYards_2" text="Isäntä tai ylläpitäjä voi merkitä viljelysmaan maanviljelijän pihaksi tai sulkea sellaisen pois pelin sisäisen kartan ruudusta. Pihan keskipisteen merkki (rakennusvalikko) määrittää, missä pihan keskipiste todella on. Pihakoneiden paikat (kahdessa koossa) merkitsevät, mistä maanviljelijän koneet ja perävaunut tulevat ulos: kone menee vapaaseen paikkaan, johon se mahtuu ennen muita, joten sijoita ne paikkaan, johon traktorilla pääsee." />
 		<text name="tc_help_farmerYards_3_title" text="Pukeutuminen" />
 		<text name="tc_help_farmerYards_3" text="Maanviljelijän pihalle sijoitetut seisomapaikat ja istuimet ovat kyseiselle maanviljelijälle (vain isäntä tai ylläpitäjä)." />
+		<text name="tc_help_farmerYards_4_title" text="Juttele maanviljelijän kanssa" />
+		<text name="tc_help_farmerYards_4" text="Mene maanviljelijän luo hänen pihallaan, tai kun hän odottaa koneensa vieressä, ja paina aktivointinäppäintä jutellaksesi. Jokaisen päivän ensimmäinen juttutuokio parantaa hieman hänen mielipidettään sinusta, mutta pelkällä jutustelulla pääsee korkeintaan tasolle Hyvä: sen jälkeen tarvitaan työtä. Hän ottaa puheeksi jonkin koneistaan tai työn, jota on tarjonnut sinulle (vastaa kyllä ottaaksesi sen heti; konerikko hinnoitellaan edelleen saapuneista viesteistä), ja voit kysyä kerran päivässä, onko töitä. Maanviljelijällä, joka on riitaantunut kanssasi, ei ole sinulle mitään sanottavaa." />
 		<text name="tc_help_farmerMachines_title" text="Maanviljelijöiden koneet" />
 		<text name="tc_help_farmerMachines_1" text="Jokaisella maanviljelijällä on omat koneensa: traktorit, puimuri ja leikkuupöytä, perävaunu ja pihan mukana kurottaja ja paalihaarukka. Ne tulevat esiin vain silloin, kun työ niitä tarvitsee, ja se on sama kone joka kerta, hieman vanhempi." />
 		<text name="tc_help_farmerMachines_2_title" text="Mallin vaihtaminen" />
@@ -2806,7 +2811,7 @@
 		<text name="tc_help_show_9_title" text="Työntekijän syöttäminen" />
 		<text name="tc_help_show_9" text="Sen sijaan, että kyntäisit itse, voit ilmoittaa yhden työntekijöistäsi yrityksesi palstalle jopa viikkoa ennen näyttelyä: Syötä ensin Näyttely-välilehdellä ja sitten työntekijä. Tai syötä yksi samana päivänä, klo 12:een mennessä, ottelusihteerin pöydässä palstojen vieressä: he saavat ensimmäisen vapaan palstan ja tulevat heti paikalle, joten sen on oltava joku vapaa juuri silloin (ei työssä). Heillä on oltava kohtuulliset maanmuokkaustaidot ja kokemusta ottelun lainatun traktorin kokoisista traktoreista, ja heidän on oltava vapaana kyseisenä päivänä, eivätkä he saa sairauslomaa, lomaa tai koulutusta. He ovat näyttelypäivänä keskiyöstä lähtien, joten heille ei voida antaa muuta työtä (työssä oleva lähtee, kun he ovat palanneet), ja he kyntävät palstasi puolestasi ottelun aikana ajaen sen traktoria. Heidän pisteensä muodostuvat heidän maanmuokkaustaidoistaan, traktorikokemuksestaan, moraalistaan ja siitä, miten he sujuvat päivän aikana. Jos he sairastuvat, ovat poissa sinä päivänä, lähtevät tai eivät saavu paikalle ennen ottelun loppua, ilmoittautuminen peruutetaan viestillä ja heidän palstansa menee maanviljelijälle. Sijoitus tuo yrityksellesi palkinnon ja maineen aivan kuin olisit kyntänyt sen, ja nostaa työntekijöiden moraalia, mikä on suurin voitto; huono suoritus ei maksa heille mitään." />
 		<text name="tc_help_show_11_title" text="Henkilökuntasi vapaapäivä" />
-		<text name="tc_help_show_11" text="Muutama viikko ennen näyttelyä postilaatikko kysyy, annatko henkilökunnallesi vapaapäivän lähtöä varten. Sano kyllä, ja kaikki, jotka työskentelevät sinä päivänä, menevät, myös toimistohenkilökunta, normaalilla palkallaan: heidän moraalinsa nousee hieman, heille ei voida antaa mitään sinä päivänä, ei ole toimistotyötä, ja heidät löytää väkijoukosta kehään. Jokainen, joka on sairas, lomalla tai koulutuksessa, pysyy sellaisena, ja kyntöpaikalle tullut työntekijä kyntää edelleen. Sano ei tai älä vastaa edellisenä päivänä, ja he ovat hieman pettyneitä." />
+		<text name="tc_help_show_11" text="Muutama viikko ennen näyttelyä postilaatikko kysyy, annatko henkilökunnallesi vapaapäivän lähtöä varten. Sano kyllä, ja kaikki, jotka työskentelevät sinä päivänä, menevät, myös toimistohenkilökunta, normaalilla palkallaan: heidän moraalinsa nousee hieman, heille ei voida antaa mitään sinä päivänä, ei ole toimistotyötä, ja heidät löytää väkijoukosta kehään. Jokainen, joka on sairas, lomalla tai koulutuksessa, pysyy sellaisena, ja kyntöpaikalle tullut työntekijä kyntää edelleen. Sano ei tai älä vastaa edellisenä päivänä, ja he ovat hieman pettyneitä. Mene juttelemaan jonkun heistä kanssa." />
 		<text name="tc_help_show_12_title" text="Kasvattajat" />
 		<text name="tc_help_show_12" text="Maanviljelijät tuovat näyttelyyn premium-karjansa. Jokaisella kasvattajalla on oma karsinansa näyttelyalueella, jossa heidän eläimensä ovat koko päivän, ja he ilmoittavat osan niistä luokkiin. Kasvattajan ruusukkeet roikkuvat heidän karsinassaan voittaessaan ne. Jokainen kasvattaja tuo yhden rodun, ja saman rodun kasvattajat tulevat ainakin kaksin, eri roduilla, jos niitä on, joten jokainen luokka, johon he ilmoittavat, kilpaillaan. Nautakarjankasvattajat ovat yleisimpiä, sitten lampaat, sitten siat ja hevoset. Mitä suurempi näyttelyalue, sitä enemmän kasvattajia tulee, niin monta eläinlajia kuin kehässä on aikaa päivässä, ja heidän jälkeensä kasvattajat, jotka tulevat myymään ja näyttämään mieluummin kuin esittelemään (minkä tahansa eläimen eläimiä, ilman että kehään on ilmoitettu mitään) jäljellä oleviin karsinoihin: paikalliset maanviljelijät ensin ja alueen ulkopuolelta tulevat kasvattajat jäljellä oleviin karsinoihin. RealisticLivestockilla heidän eläimet ovat myynnissä: sukutaulukarjaa, jolla on parempi genetiikka kuin jälleenmyyjällä yleensä on, tuotuna kasvattajan perävaunussa karsinansa perässä. Kävele kasvattajan luo hänen karsinaansa ja paina aktivointinäppäintä nähdäksesi kunkin eläimen iän, painon, terveydentilan, genetiikan ja hinnan. Luokkaan ilmoitettu eläin ei ole myytävänä ennen kuin sen luokka on ohi: kasvattaja kertoo sinulle, milloin sinun on palattava. Osta yksi suoraan yhteen karjavaunuistasi näyttelyssä (jättöalueella tai kasvattajan karsinaa lähellä) tai pyydä se toimitettuna johonkin tilaa tarjoavista navetoistasi pientä maksua vastaan. Hinta on selvästi korkeampi kuin mitä eläin myytäisiin, ja kaikki myymättä jäänyt menee kotiin päivän päätteeksi. Ilman RealisticLivestockia kasvattajat tulevat silti, mutta eivät myy." />
 		<text name="tc_help_show_13_title" text="Jälleenmyyjien osastot" />
@@ -2850,7 +2855,7 @@
 		<text name="tc_help_workshopTrades_4_title" text="Huolimattomat työntekijät" />
 		<text name="tc_help_workshopTrades_4" text="Huolimaton tai alikelpoinen työntekijä voi aiheuttaa rikkoutumisia koneille, joita he ottavat käyttöön. Työntekijä ei ota huoltoon myöhässä olevaa konetta pois ennen kuin se on huollettu. Koneen pysäyttävä vika keskeyttää työt, kunnes kone on korjattu. Kun korjaus on tehty, työntekijä antaa sinulle minuutin aikaa viimeistellä työ ja laittaa työkalusi pois ennen kuin jatkaa." />
 		<text name="tc_help_repairContracts_title" text="Korjausalueet ja tarjoukset" />
-		<text name="tc_help_repairContracts_1" text="Aseta korjausalueet rakennusvalikosta (yksi, kolme tai kuusi traktoripaikkaa tai puimurin paikka). Asiakkaat tuovat koneensa sinne korjattavaksi tai huollettavaksi, ja jokaisesta on tarjous Saapuneet-kansiossa." />
+		<text name="tc_help_repairContracts_1" text="Aseta korjausalueet rakennusvalikosta (yksi, kolme tai kuusi traktoripaikkaa tai puimurin paikka). Asiakkaat tuovat koneensa sinne korjattavaksi tai huollettavaksi, ja jokaisesta on tarjous Saapuneet-kansiossa. Seiso alueella ja paina Shift+R valitaksesi, millaisia koneita se ottaa vastaan." />
 		<text name="tc_help_repairContracts_2_title" text="Tarkasta ensin" />
 		<text name="tc_help_repairContracts_2" text="Tarkasta kone (työkalupakki käy tai tuo se korjaamoon) löytääksesi vian. Sille ei voida tehdä mitään muuta, ennen kuin hinnasta on sovittu. Korjaamo-välilehdellä luetellaan sitten jokainen vika, korjaustavat, kattaako korjaussarjasi sen ja halvin suunnitelmasi." />
 		<text name="tc_help_repairContracts_3_title" text="Tarjous" />
@@ -2906,5 +2911,91 @@
 		<text name="tc_help_news_3" text="Tyytyväinen maanviljelijä voi tuoda miehistöllesi teetä ja pekonisämpylöitä, maksaa laskusi paikan päällä, tai työntekijä voi löytää jotain, mikä napsahtaa ja parantaa." />
 		<text name="tc_help_news_4_title" text="Mielenosoitukset" />
 		<text name="tc_help_news_4" text="Paikalliset joskus protestoivat maatilasi lähellä olevilla teillä päivän ajan. Paikallinen virkamies varoittaa sinua edellisenä iltana. Etene rauhallisesti: työmiehillä kestää kauemmin päästä työpaikoille ja takaisin, kun se on käynnissä." />
+		<text name="tc_yardTalk_prompt" text="Juttele: %s" />
+		<text name="tc_yardTalk_optionKeepItUp" text="Jatka samaan malliin." />
+		<text name="tc_yardTalk_optionSeeYou" text="Nähdään." />
+		<text name="tc_yardTalk_optionAsk" text="Onko töitä?" />
+		<text name="tc_yardTalk_optionBye" text="Näkemiin." />
+		<text name="tc_yardTalk_optionYes" text="Kyllä, otan sen." />
+		<text name="tc_yardTalk_optionNotYet" text="En vielä." />
+		<text name="tc_yardTalk_staffHappy_1" text="Huomenta, pomo! Valmiina mihin tahansa." />
+		<text name="tc_yardTalk_staffHappy_2" text="Ei voi valittaa. Paras työpaikka, joka minulla on ollut." />
+		<text name="tc_yardTalk_staffHappy_3" text="Kaikki hyvin. Sano vain, niin lähden." />
+		<text name="tc_yardTalk_staffContent_1" text="Moi, pomo. Rauhallista tähän asti." />
+		<text name="tc_yardTalk_staffContent_2" text="Ei hassumpaa, kiitos. Onko tänään jotain?" />
+		<text name="tc_yardTalk_staffContent_3" text="Odottelen vain seuraavaa keikkaa." />
+		<text name="tc_yardTalk_staffUnsettled_1" text="Ai, hei. Rehellisesti sanottuna, ollut parempiakin päiviä." />
+		<text name="tc_yardTalk_staffUnsettled_2" text="Pitkä viikko. Kyllä tästä selvitään." />
+		<text name="tc_yardTalk_staffUnsettled_3" text="Häh? Anteeksi, olin ajatuksissani." />
+		<text name="tc_yardTalk_staffUnhappy_1" text="Mitä nyt taas?" />
+		<text name="tc_yardTalk_staffUnhappy_2" text="Älä kysy. Oikeasti." />
+		<text name="tc_yardTalk_staffUnhappy_3" text="Täällähän minä olen, vai mitä?" />
+		<text name="tc_yardTalk_staffTemp_1" text="Vuokrafirma lähetti minut. Sano vain, mitä teen." />
+		<text name="tc_yardTalk_staffTemp_2" text="Hieno tila sinulla. Minne minut haluat?" />
+		<text name="tc_yardTalk_staffOffice_1" text="Paperityöt ovat hallinnassa, suunnilleen." />
+		<text name="tc_yardTalk_staffOffice_2" text="Jaloittelen vähän. Puhelin ei ole hetkeäkään hiljaa." />
+		<text name="tc_yardTalk_staffLate_1" text="Vielä täällä! Muista, että tämä on ylityötä." />
+		<text name="tc_yardTalk_staffLate_2" text="Pitkä päivä. Olen täällä, kunnes sanot muuta." />
+		<text name="tc_yardTalk_staffShow_1" text="Kiitos vapaapäivästä! Upea näyttely." />
+		<text name="tc_yardTalk_staffShow_2" text="Näitkö, miten iso sonni kehässä on?" />
+		<text name="tc_yardTalk_staffShow_3" text="Vuoden paras retki. Kiitos, pomo." />
+		<text name="tc_yardTalk_staffThanks_1" text="Selvä." />
+		<text name="tc_yardTalk_staffThanks_2" text="Kiitos, arvostan sitä." />
+		<text name="tc_yardTalk_staffThanks_3" text="Mukava kuulla, kiitos." />
+		<text name="tc_yardTalk_farmerCurt_1" text="Ai. Sinä. Minulla ei ole sinulle mitään sanottavaa." />
+		<text name="tc_yardTalk_farmerCurt_2" text="Kehtaatkin näyttäytyä täällä." />
+		<text name="tc_yardTalk_farmerCurt_3" text="Minulla on kiire. Pois pihaltani." />
+		<text name="tc_yardTalk_farmerGood_1" text="Kas, kukas se siinä! Mukava nähdä." />
+		<text name="tc_yardTalk_farmerGood_2" text="Ah, lempiurakoitsijani. Tule sisään." />
+		<text name="tc_yardTalk_farmerGood_3" text="Huomenta! Aina ilo nähdä." />
+		<text name="tc_yardTalk_farmerNeutral_1" text="Huomenta." />
+		<text name="tc_yardTalk_farmerNeutral_2" text="Ai, hei. Mitä voin tehdä hyväksesi?" />
+		<text name="tc_yardTalk_farmerNeutral_3" text="Mitäs kuuluu?" />
+		<text name="tc_yardTalk_farmerPoor_1" text="Ai. Hei." />
+		<text name="tc_yardTalk_farmerPoor_2" text="En odottanut näkeväni sinua täällä." />
+		<text name="tc_yardTalk_farmerPoor_3" text="Tee se lyhyesti, jooko?" />
+		<text name="tc_yardTalk_machineFavour_1" text="Tulitko koneen %s takia? Tarvitsisin apua sen osan asentamisessa." />
+		<text name="tc_yardTalk_machineFavour_2" text="Koneeseen %s pitää vielä asentaa se osa. Teetkö sen?" />
+		<text name="tc_yardTalk_machineBreakdown_1" text="Kone %s hajosi. Katso sitä ja lähetä minulle hinta, jooko?" />
+		<text name="tc_yardTalk_machineBreakdown_2" text="Kone %s ei käynnisty. Lähetä hinta korjauksesta, niin katsotaan." />
+		<text name="tc_yardTalk_machineThanks_1" text="Kiitos, että hoidat koneen %s. Se on tässä." />
+		<text name="tc_yardTalk_machineThanks_2" text="Mukavaa, että otit koneen %s hoitaaksesi. En ole tiellä." />
+		<text name="tc_yardTalk_refuelThanks_1" text="Luojan kiitos. Koneesta %s loppui polttoaine juuri tähän." />
+		<text name="tc_yardTalk_refuelThanks_2" text="Hyvä, että tulet. Koneessa %s ei ole tippaakaan jäljellä." />
+		<text name="tc_yardTalk_offerAsk_1" text="Saitko viestini? %s, paikassa %s. Otatko sen?" />
+		<text name="tc_yardTalk_offerAsk_2" text="Lähetin sinulle työn: %s, paikassa %s. Lähdetkö mukaan?" />
+		<text name="tc_yardTalk_accepted_1" text="Hienoa. Jätän sen sinulle." />
+		<text name="tc_yardTalk_accepted_2" text="Hyvä juttu. Kiitos." />
+		<text name="tc_yardTalk_cantAccept_1" text="Hmm. Katso se saapuneista viesteistä ja hoida asia siellä." />
+		<text name="tc_yardTalk_offerGone_1" text="Ai, se on jo mennyttä." />
+		<text name="tc_yardTalk_thinking_1" text="Annas kun mietin..." />
+		<text name="tc_yardTalk_thinking_2" text="Töitä, sanoit? Hetkinen..." />
+		<text name="tc_yardTalk_offer_1" text="Itse asiassa on. Lähetän sinulle tiedot." />
+		<text name="tc_yardTalk_offer_2" text="Hassua, että kysyt. Jotain tuli juuri. Lähetän sen." />
+		<text name="tc_yardTalk_offer_3" text="Kyllä, apu olisi tarpeen. Katso saapuneet viestit." />
+		<text name="tc_yardTalk_noWork_1" text="Ei juuri nyt, mutta pidän sinut mielessä." />
+		<text name="tc_yardTalk_noWork_2" text="Ei mitään tällä hetkellä, valitettavasti." />
+		<text name="tc_yardTalk_noWork_3" text="Kaikki on hoidossa toistaiseksi. Kysy toisena päivänä." />
+		<text name="tc_yardTalk_asked_1" text="Kysyit sitä jo aiemmin. Ei vieläkään mitään." />
+		<text name="tc_yardTalk_asked_2" text="Sama vastaus kuin äsken, valitettavasti." />
+		<text name="tc_yardTalk_noCompany_1" text="Töitä? Perusta ensin kunnon yritys, ennen kuin annan mitään." />
+		<text name="tc_yardTalk_notYet_1" text="Selvä. Kerro sitten." />
+		<text name="tc_yardTalk_notYet_2" text="Ei kiirettä. Mieti rauhassa." />
+		<text name="tc_yardTalk_talkWet_1" text="Tarpeeksi märkää sinulle?" />
+		<text name="tc_yardTalk_talkWet_2" text="Tämä sade jatkuu koko päivän." />
+		<text name="tc_yardTalk_talkWet_3" text="Maa on pehmeää tämän kaiken jälkeen." />
+		<text name="tc_yardTalk_talkSpring_1" text="Pellot kuivuvat mukavasti." />
+		<text name="tc_yardTalk_talkSpring_2" text="Kiireistä aikaa vuodesta." />
+		<text name="tc_yardTalk_talkSummer_1" text="Lämmin päivä, eikö?" />
+		<text name="tc_yardTalk_talkSummer_2" text="Sadonkorjuu on käsillä ennen kuin huomaammekaan." />
+		<text name="tc_yardTalk_talkAutumn_1" text="Illat pimenevät." />
+		<text name="tc_yardTalk_talkAutumn_2" text="Paljon tehtävää ennen kuin sää kääntyy." />
+		<text name="tc_yardTalk_talkWinter_1" text="Purevan kylmä tänään." />
+		<text name="tc_yardTalk_talkWinter_2" text="Hiljaista aikaa vuodesta. Hyvä ottaa rästejä kiinni." />
+		<text name="tc_yardTalk_talkAuction_1" text="Oletko menossa konehuutokauppaan?" />
+		<text name="tc_yardTalk_talkAuction_2" text="Huutokaupasta voisi tehdä löydön." />
+		<text name="tc_yardTalk_talkShow_1" text="Oletko menossa näyttelyyn tänä vuonna?" />
+		<text name="tc_yardTalk_talkShow_2" text="Odotan innolla maakuntanäyttelyä." />
+		<text name="tc_yardTalk_talkOpenDay_1" text="Oletko menossa avoimiin oviin?" />
 	</texts>
 </l10n>

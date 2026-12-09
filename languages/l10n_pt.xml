@@ -1664,6 +1664,7 @@
 		<text name="tc_parking_slotsHidden" text="Ocultar vagas de estacionamento e pontos de parada" />
 		<text name="input_TC_TOGGLE_PARKING_SLOTS" text="Mostrar/ocultar vagas de estacionamento e pontos de parada" />
 		<text name="input_TC_OPEN_DEV_PANEL" text="Abra o painel de desenvolvedor do Empreiteiro" />
+		<text name="input_TC_CUSTOMIZE" text="Configurar ponto de espera, vaga de estacionamento ou zona de reparo" />
 		<text name="tc_parkingSlot_activate" text="Definir filtro de vagas de estacionamento" />
 		<text name="tc_parkingSlot_dialogTitle" text="Filtro de vagas de estacionamento" />
 		<text name="tc_parkingSlot_dialogHeading" text="Ocupa: %s" />
@@ -2642,7 +2643,7 @@
 		<text name="tc_help_hours_3_title" text="Fique até mais tarde e ligue de volta" />
 		<text name="tc_help_hours_3" text="Em Gerenciar, peça para alguém ficar até mais tarde, até o horário que você escolher, ou ligue para essa pessoa assim que ela for para casa (ela chega cerca de 25 minutos depois). A separador Pessoas mostra quando e até quando ela estará presente. Ela recebe hora extra por cada hora trabalhada, independentemente de você atribuir trabalho a ela ou não. Enviar para casa encerra o pagamento." />
 		<text name="tc_help_hours_4_title" text="Pausas" />
-		<text name="tc_help_hours_4" text="Os funcionários fazem uma pausa de 15 minutos pela manhã, uma pausa de 30 minutos para o almoço e uma pausa de 15 minutos à tarde, sempre que estiverem livres dentro do respectivo período. Se alguém estiver trabalhando o dia todo, essas pausas serão perdidas, e pausas perdidas, especialmente para o almoço, prejudicam o moral da equipa. A configuração de pausas da equipa permite eliminar as pausas curtas ou todas elas." />
+		<text name="tc_help_hours_4" text="Os funcionários fazem uma pausa de 15 minutos pela manhã, uma pausa de 30 minutos para o almoço e uma pausa de 15 minutos à tarde, sempre que estiverem livres dentro do respectivo período. Se alguém estiver trabalhando o dia todo, essas pausas serão perdidas, e pausas perdidas, especialmente para o almoço, prejudicam o moral da equipa. A configuração de pausas da equipa permite eliminar as pausas curtas ou todas elas. Eles fazem as pausas nos pontos de espera e assentos do pátio." />
 		<text name="tc_help_skills_title" text="Habilidades, crescimento e treinamento" />
 		<text name="tc_help_skills_1" text="Cada trabalhador tem uma velocidade de trabalho, experiência com tratores pequenos, médios e grandes, e uma habilidade para cada tipo de trabalho: colheita, enfardamento, pastagem, aração, semeadura, plantio, cuidado com as plantações e transporte." />
 		<text name="tc_help_skills_2_title" text="Qual habilidade" />
@@ -2728,7 +2729,7 @@
 		<text name="tc_help_parking_title" text="Vagas de estacionamento" />
 		<text name="tc_help_parking_1" text="As máquinas que retornam de um trabalho são estacionadas em vagas que você coloca na separador Empreiteiro do menu de construção. As vagas para veículos acomodam tratores, carregadeiras e máquinas autopropelidas; as vagas para implementos acomodam implementos e reboques; as vagas para colheitadeiras acomodam colheitadeiras. Elas vêm em três tamanhos, além de uma extra grande para colheitadeiras ou implementos, e ficam voltadas para a seta. As máquinas que já estão no pátio podem ser estacionadas de uma só vez com a opção Estacionar tudo na visualização Veículos do Diário de Bordo: qualquer máquina livre que ainda não esteja em uma vaga, desengatada, cada uma em uma vaga do seu tipo. Os contrapesos permanecem em suas respectivas máquinas e são estacionados com elas. Quando um trabalhador leva um trator para um trabalho, qualquer coisa nele que não seja usada no trabalho (uma carregadeira frontal, por exemplo) é removida e estacionada se houver uma vaga livre, ou deixada onde estava, caso contrário; um contrapeso permanece a menos que o trabalho precise do seu engate." />
 		<text name="tc_help_parking_2_title" text="Escolhendo onde estacionar" />
-		<text name="tc_help_parking_2" text="Posicione-se em um espaço reservado e pressione a tecla de ativação para reservá-lo para determinados tipos de máquinas ou máquinas específicas. Elas irão primeiro para esse espaço e, quando o espaço reservado estiver cheio, serão movidas para um espaço não filtrado do mesmo tipo." />
+		<text name="tc_help_parking_2" text="Posicione-se em um espaço reservado e pressione Shift+R (no controle, atribua-a em Controles) para reservá-lo para determinados tipos de máquinas ou máquinas específicas. Elas irão primeiro para esse espaço e, quando o espaço reservado estiver cheio, serão movidas para um espaço não filtrado do mesmo tipo." />
 		<text name="tc_help_parking_3_title" text="Sem espaço" />
 		<text name="tc_help_parking_3" text="Uma máquina sem espaço livre do mesmo tipo aguarda, e a Caixa de Entrada oferece a opção de enviá-la para a loja. Coloque mais espaços, limpe os que você já tem ou envie-a." />
 		<text name="tc_help_parking_4_title" text="Visualizando-as" />
@@ -2736,11 +2737,13 @@
 		<text name="tc_help_spots_title" text="Lugares para ficar em pé e assentos" />
 		<text name="tc_help_spots_1" text="Funcionários ociosos aguardam no pátio em lugares para ficar em pé ou em assentos (uma cadeira de madeira, cadeira de balanço ou poltrona, escolhida no momento da colocação), na separador Empreiteiro do menu de construção. Cada um está voltado para a sua seta." />
 		<text name="tc_help_spots_2_title" text="Reservando um para alguém" />
-		<text name="tc_help_spots_2" text="Fique perto de um lugar ou assento colocado e pressione a tecla de ativação para reservá-lo para um funcionário específico. Somente ele o usará e será o primeiro a usá-lo." />
+		<text name="tc_help_spots_2" text="Fique perto de um lugar ou assento colocado e pressione Shift+R (no controle, atribua-a em Controles) para reservá-lo para um funcionário específico. Somente ele o usará e será o primeiro a usá-lo." />
 		<text name="tc_help_spots_3_title" text="Clima" />
 		<text name="tc_help_spots_3" text="Em caso de chuva, neve ou granizo, somente os lugares e assentos internos são utilizados." />
 		<text name="tc_help_spots_4_title" text="Quintais de agricultores" />
 		<text name="tc_help_spots_4" text="Colocado em um quintal de agricultor que nenhum jogador possui (somente o anfitrião ou administrador), um espaço ou assento é destinado ao agricultor daquele quintal." />
+		<text name="tc_help_spots_5_title" text="Conversar com sua equipe" />
+		<text name="tc_help_spots_5" text="Vá até alguém da sua equipe em um ponto ou assento e pressione a tecla de ativação para trocar umas palavras. A primeira conversa do dia levanta um pouco o moral de um funcionário; temporários da agência e pessoal do escritório só batem papo. Na exposição do condado, você pode conversar do mesmo jeito com a equipe a quem deu o dia de folga, em volta da arena." />
 		<text name="tc_help_signs_title" text="Placas e seu logotipo" />
 		<text name="tc_help_signs_1" text="Exiba sua empresa com a Placa de Empresa independente (1,8 m ou 3,6 m quadrados) ou uma Placa de Parede da Empresa (1,5 m ou 3 m quadrados, a 1, 3 ou 6 m de altura), na separador Empreiteiro do menu de construção." />
 		<text name="tc_help_signs_2_title" text="Seu logotipo" />
@@ -2776,6 +2779,8 @@
 		<text name="tc_help_farmerYards_2" text="O anfitrião ou um administrador pode marcar uma área agrícola como propriedade rural ou descartá-la, a partir da caixa correspondente no mapa do jogo. Um Marcador Central do Pátio (menu de construção) define onde realmente fica o centro do pátio. Baias para Máquinas no Pátio (dois tamanhos) marcam onde as máquinas e reboques do agricultor devem sair: uma máquina entra em uma baia livre onde caiba antes de qualquer outro lugar, então coloque-as onde você possa passar com um trator." />
 		<text name="tc_help_farmerYards_3_title" text="Decorando-o" />
 		<text name="tc_help_farmerYards_3" text="Os espaços para ficar em pé e os assentos colocados no pátio de um agricultor são exclusivos para aquele agricultor (somente para o anfitrião ou administrador)." />
+		<text name="tc_help_farmerYards_4_title" text="Conversar com um agricultor" />
+		<text name="tc_help_farmerYards_4" text="Vá até um agricultor no pátio dele, ou esperando ao lado da máquina dele, e pressione a tecla de ativação para conversar. A primeira conversa de cada dia melhora um pouco a opinião dele sobre você, mas só com conversa ele chega no máximo a Bom: além disso, é preciso trabalho. Ele vai falar de uma máquina dele ou de um serviço que ofereceu a você (diga sim para aceitar na hora; uma pane continua sendo orçada pela caixa de entrada), e você pode perguntar se há trabalho, uma vez por dia. Um agricultor que rompeu com você não tem nada a dizer." />
 		<text name="tc_help_farmerMachines_title" text="Máquinas dos agricultores" />
 		<text name="tc_help_farmerMachines_1" text="Cada agricultor tem suas próprias máquinas: tratores, uma colheitadeira com plataforma de corte, um reboque e, com um pátio, um manipulador telescópico e um garfo para fardos. Elas só são usadas quando necessário para o trabalho, e é sempre a mesma máquina, um pouco mais antiga." />
 		<text name="tc_help_farmerMachines_2_title" text="Alterando os modelos" />
@@ -2806,7 +2811,7 @@
 		<text name="tc_help_show_9_title" text="Inscrevendo um trabalhador" />
 		<text name="tc_help_show_9" text="Em vez de arar você mesmo, pode inscrever um dos seus funcionários para o terreno da sua empresa até uma semana antes do evento: Inscreva-se na aba &quot;Evento&quot; e selecione &quot;Funcionário&quot;. Ou inscreva um no próprio dia, até o meio-dia, na mesa do secretário da competição, perto dos terrenos: eles recebem o primeiro terreno livre e vêm imediatamente, portanto, precisa ser alguém disponível naquele momento (não estar trabalhando em outro lugar). Eles precisam ter uma boa habilidade em aragem e experiência com tratores do porte do trator emprestado para a competição, e devem estar disponíveis no dia, não podendo estar doentes, de férias ou em treinamento. No dia do evento, eles estarão presentes a partir da meia-noite, portanto, não poderão receber nenhuma outra tarefa (um funcionário que estiver trabalhando em outro lugar volta para o seu terreno) e ararão o seu terreno durante a competição, dirigindo o trator. A pontuação deles depende da habilidade em aragem, da experiência com tratores, do moral e do desempenho no dia. Se eles ficarem doentes, estiverem ausentes naquele dia, forem embora ou não chegarem antes do término da competição, a inscrição é cancelada com uma mensagem e o terreno deles vai para um agricultor. Uma colocação garante à sua empresa o prêmio e a reputação como se você tivesse arado o terreno, e eleva o moral do trabalhador, uma vitória é a maior; uma corrida ruim não lhes custa nada." />
 		<text name="tc_help_show_11_title" text="O dia de folga da sua equipe" />
-		<text name="tc_help_show_11" text="Algumas semanas antes da exposição, a caixa de entrada pergunta se você deve dar um dia de folga para sua equipe ir. Diga que sim e todos que estariam trabalhando naquele dia irão, incluindo a equipe de escritório, com seu salário normal: o moral deles aumenta um pouco, nada pode ser alocado a eles naquele dia, não há trabalho de escritório e você os encontrará na multidão ao redor da arena. Qualquer pessoa doente, de férias ou em treinamento permanece assim, e um trabalhador inscrito na aragem ainda ara. Diga que não, ou não responda até o dia anterior, e eles ficarão um pouco decepcionados." />
+		<text name="tc_help_show_11" text="Algumas semanas antes da exposição, a caixa de entrada pergunta se você deve dar um dia de folga para sua equipe ir. Diga que sim e todos que estariam trabalhando naquele dia irão, incluindo a equipe de escritório, com seu salário normal: o moral deles aumenta um pouco, nada pode ser alocado a eles naquele dia, não há trabalho de escritório e você os encontrará na multidão ao redor da arena. Qualquer pessoa doente, de férias ou em treinamento permanece assim, e um trabalhador inscrito na aragem ainda ara. Diga que não, ou não responda até o dia anterior, e eles ficarão um pouco decepcionados. Vá até um deles para bater um papo." />
 		<text name="tc_help_show_12_title" text="Os criadores" />
 		<text name="tc_help_show_12" text="Os agricultores trazem seus animais de primeira qualidade para a exposição, cada criador com seu próprio curral no recinto, onde seus animais permanecem o dia todo, e inscrevem alguns deles nas categorias; as rosetas de cada criador são penduradas em seu curral à medida que vencem. Cada criador traz uma raça, e criadores do mesmo tipo de animal vêm em grupos de pelo menos dois, de raças diferentes quando existem, de modo que cada categoria em que se inscrevem é disputada. Os criadores de gado são os mais comuns, seguidos pelos de ovelhas, porcos e cavalos. Quanto maior o recinto da exposição, mais criadores comparecem, tantos tipos de animais quanto o ringue comportar durante o dia, e além desses, há os criadores que vêm para vender e serem vistos, em vez de exibir (de qualquer tipo de animal, sem nenhum inscrito no ringue), nos currais restantes: primeiro os agricultores locais e, em seguida, criadores de fora da região para os currais restantes. Com a RealisticLivestock, seus animais estão à venda: animais de pedigree com genética superior à que o revendedor normalmente possui, trazidos no trailer do criador atrás de seu curral. Aproxime-se de um criador em seu curral e pressione a tecla de ativação para ver a idade, o peso, a saúde, a genética e o preço de cada animal. Um animal inscrito em uma categoria não está à venda até o término da categoria: o criador informa quando você deve retornar. Compre um diretamente para um de seus caminhões de transporte de animais na exposição (na área de desembarque ou perto do curral do criador) ou peça para que seja entregue em um de seus estábulos com espaço disponível mediante uma pequena taxa. O preço é bem superior ao valor de venda do animal, e qualquer animal não vendido retorna ao seu dono no final do dia. Sem o RealisticLivestock, os criadores ainda comparecem, mas não vendem." />
 		<text name="tc_help_show_13_title" text="Estandes dos revendedores" />
@@ -2850,7 +2855,7 @@
 		<text name="tc_help_workshopTrades_4_title" text="Trabalhadores descuidados" />
 		<text name="tc_help_workshopTrades_4" text="Um trabalhador descuidado ou pouco qualificado pode causar avarias nas máquinas que retira. Uma máquina que necessite de manutenção não será retirada por um trabalhador até que seja reparada, e uma avaria que interrompa o funcionamento da máquina de um trabalhador suspende o seu trabalho até que seja reparada. Assim que for reparada, o trabalhador dá-lhe um minuto para terminar e guardar as suas ferramentas antes de continuar." />
 		<text name="tc_help_repairContracts_title" text="Zonas de reparo e orçamentos" />
-		<text name="tc_help_repairContracts_1" text="Coloque zonas de reparo a partir do menu de construção (uma, três ou seis baias para tratores ou uma baia para colheitadeiras). Os clientes trazem suas máquinas para reparo ou manutenção, cada uma com uma oferta na Caixa de Entrada." />
+		<text name="tc_help_repairContracts_1" text="Coloque zonas de reparo a partir do menu de construção (uma, três ou seis baias para tratores ou uma baia para colheitadeiras). Os clientes trazem suas máquinas para reparo ou manutenção, cada uma com uma oferta na Caixa de Entrada. Fique dentro dela e pressione Shift+R para escolher que tipos de máquina ela aceita." />
 		<text name="tc_help_repairContracts_2_title" text="Inspecionar primeiro" />
 		<text name="tc_help_repairContracts_2" text="Inspecione a máquina (uma caixa de ferramentas serve, ou leve-a para a oficina) para descobrir o problema. Nada mais pode ser feito até que um preço seja acordado. A separador Oficina lista cada defeito, as maneiras de consertá-lo, se seu kit cobre o problema e seu plano mais barato." />
 		<text name="tc_help_repairContracts_3_title" text="Orçamento" />
@@ -2906,5 +2911,91 @@
 		<text name="tc_help_news_3" text="Um agricultor satisfeito pode trazer chá e sanduíches de bacon para sua equipa, pagar sua fatura na hora, ou um trabalhador pode descobrir algo que funciona e melhorar." />
 		<text name="tc_help_news_4_title" text="Protestos" />
 		<text name="tc_help_news_4" text="De vez em quando, moradores locais protestam nas estradas perto da sua exploração agrícola por um dia. O funcionário local avisa na noite anterior. Dirija com cuidado: as equipes levam mais tempo para chegar e sair dos trabalhos enquanto o protesto estiver acontecendo." />
+		<text name="tc_yardTalk_prompt" text="Falar com %s" />
+		<text name="tc_yardTalk_optionKeepItUp" text="Continue assim, bom trabalho." />
+		<text name="tc_yardTalk_optionSeeYou" text="Até mais." />
+		<text name="tc_yardTalk_optionAsk" text="Tem algum trabalho?" />
+		<text name="tc_yardTalk_optionBye" text="Tchau." />
+		<text name="tc_yardTalk_optionYes" text="Sim, eu assumo." />
+		<text name="tc_yardTalk_optionNotYet" text="Ainda não." />
+		<text name="tc_yardTalk_staffHappy_1" text="Bom dia, chefe! Pronto para o que vier." />
+		<text name="tc_yardTalk_staffHappy_2" text="Não posso reclamar. Melhor emprego que já tive." />
+		<text name="tc_yardTalk_staffHappy_3" text="Tudo certo aqui. É só falar que eu vou." />
+		<text name="tc_yardTalk_staffContent_1" text="Oi, chefe. Tranquilo até agora." />
+		<text name="tc_yardTalk_staffContent_2" text="Nada mal, obrigado. Tem alguma coisa hoje?" />
+		<text name="tc_yardTalk_staffContent_3" text="Só esperando o próximo serviço." />
+		<text name="tc_yardTalk_staffUnsettled_1" text="Ah, oi. Já estive melhor, para ser sincero." />
+		<text name="tc_yardTalk_staffUnsettled_2" text="Semana longa. Vou ficar bem." />
+		<text name="tc_yardTalk_staffUnsettled_3" text="Hã? Desculpe, estava longe." />
+		<text name="tc_yardTalk_staffUnhappy_1" text="O que foi agora?" />
+		<text name="tc_yardTalk_staffUnhappy_2" text="Nem pergunte. Sério." />
+		<text name="tc_yardTalk_staffUnhappy_3" text="Estou aqui, não estou?" />
+		<text name="tc_yardTalk_staffTemp_1" text="A agência me mandou. É só dizer o que fazer." />
+		<text name="tc_yardTalk_staffTemp_2" text="Bela propriedade. Onde você me quer?" />
+		<text name="tc_yardTalk_staffOffice_1" text="A papelada está sob controle, mais ou menos." />
+		<text name="tc_yardTalk_staffOffice_2" text="Só esticando as pernas. O telefone não para." />
+		<text name="tc_yardTalk_staffLate_1" text="Ainda aqui! Não esqueça que é hora extra." />
+		<text name="tc_yardTalk_staffLate_2" text="Dia longo. Fico até você dizer o contrário." />
+		<text name="tc_yardTalk_staffShow_1" text="Obrigado pela folga! Que exposição." />
+		<text name="tc_yardTalk_staffShow_2" text="Você viu o tamanho do touro na arena?" />
+		<text name="tc_yardTalk_staffShow_3" text="Melhor passeio do ano. Valeu, chefe." />
+		<text name="tc_yardTalk_staffThanks_1" text="Pode deixar." />
+		<text name="tc_yardTalk_staffThanks_2" text="Obrigado, fico grato." />
+		<text name="tc_yardTalk_staffThanks_3" text="Bom ouvir isso, obrigado." />
+		<text name="tc_yardTalk_farmerCurt_1" text="Ah. É você. Não tenho nada a dizer." />
+		<text name="tc_yardTalk_farmerCurt_2" text="Você tem coragem de aparecer aqui." />
+		<text name="tc_yardTalk_farmerCurt_3" text="Estou ocupado. Fora do meu pátio." />
+		<text name="tc_yardTalk_farmerGood_1" text="Olha só quem apareceu! Bom ver você." />
+		<text name="tc_yardTalk_farmerGood_2" text="Ah, meu prestador de serviços favorito. Entre." />
+		<text name="tc_yardTalk_farmerGood_3" text="Bom dia! Sempre um prazer." />
+		<text name="tc_yardTalk_farmerNeutral_1" text="Bom dia." />
+		<text name="tc_yardTalk_farmerNeutral_2" text="Ah, olá. Em que posso ajudar?" />
+		<text name="tc_yardTalk_farmerNeutral_3" text="Tudo bem?" />
+		<text name="tc_yardTalk_farmerPoor_1" text="Ah. Olá." />
+		<text name="tc_yardTalk_farmerPoor_2" text="Não esperava ver você aqui." />
+		<text name="tc_yardTalk_farmerPoor_3" text="Seja rápido, pode ser?" />
+		<text name="tc_yardTalk_machineFavour_1" text="Veio por causa da %s? Uma ajuda para instalar aquela peça viria bem." />
+		<text name="tc_yardTalk_machineFavour_2" text="A %s ainda precisa daquela peça instalada. Você faz?" />
+		<text name="tc_yardTalk_machineBreakdown_1" text="A %s pifou. Dê uma olhada e me mande um preço, pode ser?" />
+		<text name="tc_yardTalk_machineBreakdown_2" text="A %s não pega. Me mande um preço pelo reparo e vamos ver." />
+		<text name="tc_yardTalk_machineThanks_1" text="Obrigado por cuidar da %s. Ela está bem aqui." />
+		<text name="tc_yardTalk_machineThanks_2" text="Muito gentil assumir a %s. Não vou atrapalhar." />
+		<text name="tc_yardTalk_refuelThanks_1" text="Graças a Deus. A %s ficou sem combustível bem onde está." />
+		<text name="tc_yardTalk_refuelThanks_2" text="Que bom que você vem. Não sobrou uma gota na %s." />
+		<text name="tc_yardTalk_offerAsk_1" text="Recebeu minha mensagem? %s, em %s. Vai assumir?" />
+		<text name="tc_yardTalk_offerAsk_2" text="Mandei um serviço para você: %s, em %s. Topa?" />
+		<text name="tc_yardTalk_accepted_1" text="Ótimo. Deixo com você." />
+		<text name="tc_yardTalk_accepted_2" text="Beleza. Obrigado." />
+		<text name="tc_yardTalk_cantAccept_1" text="Hmm. Veja isso na sua caixa de entrada e resolva por lá." />
+		<text name="tc_yardTalk_offerGone_1" text="Ah, isso já passou." />
+		<text name="tc_yardTalk_thinking_1" text="Deixe-me pensar..." />
+		<text name="tc_yardTalk_thinking_2" text="Trabalho, você diz? Espere..." />
+		<text name="tc_yardTalk_offer_1" text="Por acaso, tem sim. Vou mandar os detalhes." />
+		<text name="tc_yardTalk_offer_2" text="Engraçado você perguntar. Acabou de surgir uma coisa. Vou mandar." />
+		<text name="tc_yardTalk_offer_3" text="Sim, uma ajuda viria bem. Veja sua caixa de entrada." />
+		<text name="tc_yardTalk_noWork_1" text="Não agora, mas vou me lembrar de você." />
+		<text name="tc_yardTalk_noWork_2" text="Nada no momento, desculpe." />
+		<text name="tc_yardTalk_noWork_3" text="Está tudo em ordem por enquanto. Pergunte outro dia." />
+		<text name="tc_yardTalk_asked_1" text="Você já me perguntou isso mais cedo. Continua sem nada." />
+		<text name="tc_yardTalk_asked_2" text="A mesma resposta de antes, receio." />
+		<text name="tc_yardTalk_noCompany_1" text="Trabalho? Monte uma empresa de verdade antes que eu passe alguma coisa." />
+		<text name="tc_yardTalk_notYet_1" text="Tudo bem. Me avise." />
+		<text name="tc_yardTalk_notYet_2" text="Sem pressa. Pense bem." />
+		<text name="tc_yardTalk_talkWet_1" text="Molhado o bastante para você?" />
+		<text name="tc_yardTalk_talkWet_2" text="Essa chuva vai durar o dia todo." />
+		<text name="tc_yardTalk_talkWet_3" text="O chão vai ficar mole depois de tudo isso." />
+		<text name="tc_yardTalk_talkSpring_1" text="Os campos estão secando bem." />
+		<text name="tc_yardTalk_talkSpring_2" text="Época corrida do ano, essa." />
+		<text name="tc_yardTalk_talkSummer_1" text="Que calor, hein?" />
+		<text name="tc_yardTalk_talkSummer_2" text="A colheita chega antes que a gente perceba." />
+		<text name="tc_yardTalk_talkAutumn_1" text="Os dias estão ficando mais curtos." />
+		<text name="tc_yardTalk_talkAutumn_2" text="Muito a fazer antes que o tempo mude." />
+		<text name="tc_yardTalk_talkWinter_1" text="Um frio de rachar hoje." />
+		<text name="tc_yardTalk_talkWinter_2" text="Época calma. Boa para colocar as coisas em dia." />
+		<text name="tc_yardTalk_talkAuction_1" text="Você vai ao leilão de máquinas?" />
+		<text name="tc_yardTalk_talkAuction_2" text="Quem sabe sai uma pechincha no leilão." />
+		<text name="tc_yardTalk_talkShow_1" text="Você vai à exposição este ano?" />
+		<text name="tc_yardTalk_talkShow_2" text="Mal posso esperar pela exposição do condado." />
+		<text name="tc_yardTalk_talkOpenDay_1" text="Você vai ao dia aberto?" />
 	</texts>
 </l10n>

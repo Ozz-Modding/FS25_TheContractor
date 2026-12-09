@@ -1664,6 +1664,7 @@
 		<text name="tc_parking_slotsHidden" text="Locuri de parcare și locuri de așteptare ascunse" />
 		<text name="input_TC_TOGGLE_PARKING_SLOTS" text="Afișează/ascunde locurile de parcare și locurile de așteptare" />
 		<text name="input_TC_OPEN_DEV_PANEL" text="Deschideți panoul de dezvoltare al Antreprenorului" />
+		<text name="input_TC_CUSTOMIZE" text="Configurează un loc de așteptare, un loc de parcare sau o zonă de reparații" />
 		<text name="tc_parkingSlot_activate" text="Setează filtrul pentru locuri de parcare" />
 		<text name="tc_parkingSlot_dialogTitle" text="Filtru locuri de parcare" />
 		<text name="tc_parkingSlot_dialogHeading" text="Preia: %s" />
@@ -2642,7 +2643,7 @@
 		<text name="tc_help_hours_3_title" text="Stai până târziu și sună înapoi" />
 		<text name="tc_help_hours_3" text="Din Gestionare, roagă pe cineva să stea până târziu până la o oră aleasă de tine sau sună-l înapoi odată ce a plecat acasă (ajunge cu aproximativ 25 de minute mai târziu). Fila Persoane arată când și până când va fi la serviciu. Sunt plătiți pentru ore suplimentare pentru fiecare oră, indiferent dacă le dai de lucru sau nu. Opțiunea „Trimite acasă” încheie programul." />
 		<text name="tc_help_hours_4_title" text="Pauze" />
-		<text name="tc_help_hours_4" text="Angajații iau o pauză de 15 minute dimineața, o pauză de 30 de minute la prânz și o pauză de 15 minute după-amiaza, fiecare pauză atunci când sunt liberi și în intervalul orar alocat. Cineva care lucrează toată ziua îi pierde, iar pauzele pierdute, în special pauzele de prânz, le afectează moralul. Setarea Pauzelor pentru angajați poate elimina pauzele scurte sau pe toate." />
+		<text name="tc_help_hours_4" text="Angajații iau o pauză de 15 minute dimineața, o pauză de 30 de minute la prânz și o pauză de 15 minute după-amiaza, fiecare pauză atunci când sunt liberi și în intervalul orar alocat. Cineva care lucrează toată ziua îi pierde, iar pauzele pierdute, în special pauzele de prânz, le afectează moralul. Setarea Pauzelor pentru angajați poate elimina pauzele scurte sau pe toate. Își iau pauzele pe locurile de așteptare și scaunele din curte." />
 		<text name="tc_help_skills_title" text="Competențe, dezvoltare și instruire" />
 		<text name="tc_help_skills_1" text="Fiecare lucrător are o viteză de lucru, experiență pe tractoare mici, medii și mari și o competență pentru fiecare tip de muncă: recoltare, balotare, pășune, arat, semănat, plantat, îngrijirea culturilor și transport." />
 		<text name="tc_help_skills_2_title" text="Ce competență are" />
@@ -2728,7 +2729,7 @@
 		<text name="tc_help_parking_title" text="Locuri de parcare" />
 		<text name="tc_help_parking_1" text="Utilajele care se întorc de la o lucrare sunt parcate în sloturile de parcare pe care le plasați din fila Antreprenor din meniul Construcții. Sloturile pentru vehicule acceptă tractoare, încărcătoare și mașini autopropulsate; sloturile pentru unelte acceptă unelte și remorci; sloturile pentru combine de recoltat acceptă combine de recoltat. Acestea sunt disponibile în trei dimensiuni, plus una extra mare pentru combine de recoltat sau unelte și sunt orientate spre săgeată. Utilajele care sunt deja în curte pot fi parcate simultan cu opțiunea „Parcare totală” în vizualizarea Vehicule din Jurnalul de bord: orice este liber și nu este încă într-un slot, necuplat, fiecare într-un slot de felul său. Greutățile de balast rămân pe mașina lor și sunt parcate odată cu aceasta. Când un muncitor scoate un tractor la o lucrare, orice lucru de pe acesta pe care lucrarea nu îl folosește (de exemplu, un încărcător frontal) este scos și parcat dacă există un slot liber sau lăsat unde era dacă nu; o greutate rămâne pe ea, cu excepția cazului în care lucrarea are nevoie de cuplare." />
 		<text name="tc_help_parking_2_title" text="Alegerea locului de parcare" />
-		<text name="tc_help_parking_2" text="Stați într-un slot plasat și apăsați tasta de activare pentru a-l păstra pentru anumite tipuri de mașini sau anumite mașini. Acestea merg mai întâi acolo și, atunci când este plin, într-un slot nefiltrat de același tip." />
+		<text name="tc_help_parking_2" text="Stați într-un slot plasat și apăsați Shift+R (pe gamepad, atribuiți-o în Comenzi) pentru a-l păstra pentru anumite tipuri de mașini sau anumite mașini. Acestea merg mai întâi acolo și, atunci când este plin, într-un slot nefiltrat de același tip." />
 		<text name="tc_help_parking_3_title" text="Nu există loc" />
 		<text name="tc_help_parking_3" text="O mașină fără slot liber de acest fel așteaptă, iar Inbox-ul se oferă să o trimită la atelier. Plasați mai multe sloturi, goliți-le pe cele existente sau trimiteți-o." />
 		<text name="tc_help_parking_4_title" text="Vizualizarea lor" />
@@ -2736,11 +2737,13 @@
 		<text name="tc_help_spots_title" text="Locuri în picioare și scaune" />
 		<text name="tc_help_spots_1" text="Personalul inactiv așteaptă în curte pe locuri în picioare sau pe scaune (un scaun de lemn, un balansoar sau un fotoliu, ales pe măsură ce îl plasați), din fila Antreprenor din meniul de construcții. Fiecare este orientat spre săgeata sa." />
 		<text name="tc_help_spots_2_title" text="Păstrarea unui loc pentru cineva" />
-		<text name="tc_help_spots_2" text="Stați lângă un loc sau un scaun plasat și apăsați tasta de activare pentru a-l păstra pentru un anumit personal. Doar ei îl folosesc și îl folosesc primii." />
+		<text name="tc_help_spots_2" text="Stați lângă un loc sau un scaun plasat și apăsați Shift+R (pe gamepad, atribuiți-o în Comenzi) pentru a-l păstra pentru un anumit personal. Doar ei îl folosesc și îl folosesc primii." />
 		<text name="tc_help_spots_3_title" text="Vreme" />
 		<text name="tc_help_spots_3" text="Pe ploaie, zăpadă sau grindină se folosesc doar locurile și scaunele din interior." />
 		<text name="tc_help_spots_4_title" text="Curțile fermierilor" />
 		<text name="tc_help_spots_4" text="Plasat într-o curte a fermierului pe care niciun jucător nu o deține (doar gazdă sau administrator), un loc sau un scaun este pentru fermierul acelei curți." />
+		<text name="tc_help_spots_5_title" text="Vorbește cu personalul" />
+		<text name="tc_help_spots_5" text="Mergeți la cineva din personal aflat pe un loc sau scaun și apăsați tasta de activare pentru câteva vorbe. Prima discuție a zilei ridică puțin moralul unui muncitor; temporarii de la agenție și personalul de birou doar stau la taclale. La târgul județean, puteți vorbi la fel cu personalul căruia i-ați dat liber, în jurul ringului." />
 		<text name="tc_help_signs_title" text="Semne și sigla dvs." />
 		<text name="tc_help_signs_1" text="Prezintă-ți compania cu semnul independent al companiei (1,8 m sau 3,6 m pătrați) sau cu un semn de perete al companiei (1,5 m sau 3 m pătrați, la 1, 3 sau 6 m înălțime), din fila Antreprenor din meniul de construcții." />
 		<text name="tc_help_signs_2_title" text="Sigla dvs." />
@@ -2776,6 +2779,8 @@
 		<text name="tc_help_farmerYards_2" text="Gazda sau un administrator poate marca un teren agricol ca o curte de fermier sau poate exclude unul din caseta sa de pe harta din joc. Un marcaj al centrului curții (meniul de construcție) stabilește unde se află cu adevărat mijlocul curții. Compartimentele pentru mașini de teren (două dimensiuni) marchează locul unde ar trebui să iasă mașinile și remorcile fermierului: o mașină intră într-un compartiment liber în care se potrivește înainte de oriunde altundeva, așa că amplasați-le unde puteți ajunge cu un tractor." />
 		<text name="tc_help_farmerYards_3_title" text="Îmbrăcarea" />
 		<text name="tc_help_farmerYards_3" text="Locurile în picioare și scaunele amplasate în curtea unui fermier sunt pentru acel fermier (doar gazdă sau administrator)." />
+		<text name="tc_help_farmerYards_4_title" text="Vorbește cu un fermier" />
+		<text name="tc_help_farmerYards_4" text="Mergeți la un fermier în curtea lui, sau care așteaptă lângă utilajul lui, și apăsați tasta de activare pentru a vorbi. Prima discuție din fiecare zi îi îmbunătățește puțin părerea despre dvs., dar doar din vorbă ajunge cel mult la Bun: mai departe e nevoie de muncă. Vă va spune de un utilaj de-al lui sau de o lucrare pe care v-a oferit-o (spuneți da ca s-o acceptați pe loc; o defecțiune se evaluează tot din căsuța de mesaje), iar dvs. puteți întreba dacă e ceva de lucru, o dată pe zi. Un fermier certat cu dvs. nu are nimic să vă spună." />
 		<text name="tc_help_farmerMachines_title" text="Mașinile fermierilor" />
 		<text name="tc_help_farmerMachines_1" text="Fiecare fermier are propriile mașini: tractoare, o combină și o combină, o remorcă și, la o curte, un încărcător telescopic și o furcă pentru baloți. Acestea ies doar atunci când este nevoie de o lucrare și este aceeași mașină de fiecare dată, puțin mai veche." />
 		<text name="tc_help_farmerMachines_2_title" text="Schimbarea modelelor" />
@@ -2806,7 +2811,7 @@
 		<text name="tc_help_show_9_title" text="Introducerea unui muncitor" />
 		<text name="tc_help_show_9" text="În loc să lucrezi singur, poți înscrie unul dintre muncitorii tăi pentru parcela companiei tale până la o săptămână înainte de spectacol: Înscrie pe fila Spectacol, apoi un muncitor. Sau înscrie unul în ziua respectivă, până la prânz, la masa secretarului meciului, lângă parcele: primesc prima parcelă liberă și vin imediat, deci trebuie să fie cineva liber chiar atunci (nu plecat la muncă). Au nevoie de abilități de arat destul de bune și experiență cu tractoare de dimensiunea celui împrumutat al meciului și trebuie să fie liberi în ziua respectivă, nu în concediu medical, în concediu sau antrenament. În ziua în care sunt la spectacol, de la miezul nopții, deci nu li se poate da nicio altă muncă (unul plecat la muncă pleacă când se întoarce), și ară parcela pentru tine în timpul meciului, conducând tractorul acestuia. Scorul lor provine din abilitățile lor de arat, experiența lor cu tractorul, moralul lor și cum se descurcă în ziua respectivă. Dacă se îmbolnăvesc, sunt plecați în ziua respectivă, pleacă sau nu ajung acolo înainte de sfârșitul meciului, înscrierea este retrasă cu un mesaj, iar parcela lor merge la un fermier. O plasare aduce companiei tale premiul și reputația ca și cum ai fi arat-o și ridică moralul muncitorilor, o victorie maximă; o serie slabă nu îi costă nimic." />
 		<text name="tc_help_show_11_title" text="Ziua liberă a angajaților tăi" />
-		<text name="tc_help_show_11" text="Cu câteva săptămâni înainte de spectacol, Inbox-ul întreabă dacă să le acorde angajaților tăi o zi liberă pentru a pleca. Spune da și toți cei care ar lucra în ziua respectivă pleacă, inclusiv personalul de birou, cu salariul lor normal: moralul lor crește puțin, nimic nu li se poate aloca în ziua respectivă, nu există muncă de birou și îi vei găsi în mulțimea din jurul arenei. Oricine este bolnav, în vacanță sau la antrenament rămâne așa, iar un muncitor înscris la arat tot ară. Spune nu sau nu răspunzi până cu o zi înainte și sunt puțin dezamăgiți." />
+		<text name="tc_help_show_11" text="Cu câteva săptămâni înainte de spectacol, Inbox-ul întreabă dacă să le acorde angajaților tăi o zi liberă pentru a pleca. Spune da și toți cei care ar lucra în ziua respectivă pleacă, inclusiv personalul de birou, cu salariul lor normal: moralul lor crește puțin, nimic nu li se poate aloca în ziua respectivă, nu există muncă de birou și îi vei găsi în mulțimea din jurul arenei. Oricine este bolnav, în vacanță sau la antrenament rămâne așa, iar un muncitor înscris la arat tot ară. Spune nu sau nu răspunzi până cu o zi înainte și sunt puțin dezamăgiți. Mergeți la unul dintre ei pentru o vorbă." />
 		<text name="tc_help_show_12_title" text="Crescătorii" />
 		<text name="tc_help_show_12" text="Fermierii își aduc animalele premium la expoziție, fiecare crescător având propriul țarc în incinta expoziției, animalele lor stând în el toată ziua și înscriind unele dintre ele în clase; rozetele crescătorului atârnă de țarc pe măsură ce le câștigă. Fiecare crescător aduce o rasă, iar crescătorii de același tip de animal vin cel puțin câte doi, la rase diferite, acolo unde există, astfel încât fiecare clasă la care înscriu este contestată. Crescătorii de bovine sunt cei mai comuni, apoi oile, apoi porcii și caii. Cu cât incinta expoziției este mai mare, cu atât vin mai mulți crescători, atâtea tipuri de animale câte are timp arenă în timpul zilei, și pe lângă aceștia, crescătorii care vin să vândă și să fie văzuți, mai degrabă decât să expună (orice fel de animal, fără nimic înscris în arenă) în țarcurile rămase: fermierii locali în primul rând, și crescătorii din afara zonei pentru țarcurile rămase. Cu RealisticLivestock, animalele lor sunt de vânzare: animale de rasă cu o genetică mai bună decât cea pe care o are de obicei comerciantul, aduse în remorca crescătorului în spatele țarcului lor. Mergeți la un crescător la țarc și apăsați tasta de activare pentru a vedea vârsta, greutatea, sănătatea, genetica și prețul fiecărui animal. Un animal înscris într-o clasă nu este de vânzare până când clasa sa nu se termină: crescătorul vă spune când să vă întoarceți. Cumpărați unul direct în una dintre remorcile dvs. pentru animale la expoziție (în zona de livrare sau lângă țarcurile crescătorului) sau solicitați livrarea acestuia la unul dintre grajdurile dvs., cu loc de vânzare contra unei mici taxe. Prețul este cu mult peste prețul pentru care s-ar vinde animalul, iar orice animal nevândut se întoarce acasă la sfârșitul zilei. Fără RealisticLivestock, crescătorii tot vin, dar nu vând." />
 		<text name="tc_help_show_13_title" text="Standurile dealerilor" />
@@ -2850,7 +2855,7 @@
 		<text name="tc_help_workshopTrades_4_title" text="Muncitori neglijenți" />
 		<text name="tc_help_workshopTrades_4" text="Un muncitor neglijent sau subcalificat poate provoca defecțiuni la utilajele pe care le scoate din service. O utilaj care a întârziat la service nu va fi scos de un muncitor până când nu este verificată, iar o defecțiune care oprește utilajul unui muncitor pune sarcina acestuia în așteptare până când este reparată. Odată ce este reparată, muncitorul vă acordă un minut pentru a termina și a vă pune uneltele la loc înainte de a continua." />
 		<text name="tc_help_repairContracts_title" text="Zone de reparații și oferte" />
-		<text name="tc_help_repairContracts_1" text="Plasați zone de reparații din meniul de construcții (unul, trei sau șase compartimente pentru tractor sau un compartiment pentru recoltator). Clienții își aduc mașinile acolo pentru o reparație sau un service, fiecare cu o ofertă în Inbox." />
+		<text name="tc_help_repairContracts_1" text="Plasați zone de reparații din meniul de construcții (unul, trei sau șase compartimente pentru tractor sau un compartiment pentru recoltator). Clienții își aduc mașinile acolo pentru o reparație sau un service, fiecare cu o ofertă în Inbox. Stați în ea și apăsați Shift+R pentru a alege ce tipuri de utilaje primește." />
 		<text name="tc_help_repairContracts_2_title" text="Inspectați mai întâi" />
 		<text name="tc_help_repairContracts_2" text="Inspectați mașina (o trusă de scule este suficientă sau aduceți-o în atelier) pentru a afla ce este în neregulă. Nu se poate face nimic altceva până când nu se convine asupra unui preț. Fila Atelier listează apoi fiecare defecțiune, modalitățile de remediere, dacă kitul dvs. o acoperă și cel mai ieftin plan." />
 		<text name="tc_help_repairContracts_3_title" text="Ofertă" />
@@ -2906,5 +2911,91 @@
 		<text name="tc_help_news_3" text="Un fermier mulțumit poate aduce echipei tale ceai și sandvișuri cu bacon, îți poate plăti factura pe loc sau un muncitor poate găsi ceva care funcționează și îl poate îmbunătăți." />
 		<text name="tc_help_news_4_title" text="Proteste" />
 		<text name="tc_help_news_4" text="Din când în când, localnicii protestează pe drumurile din apropierea fermei tale timp de o zi. Oficialul local te avertizează cu o seară înainte. Ia-o încet: echipelor le ia mai mult timp să ajungă la și de la locurile de muncă cât timp este activ." />
+		<text name="tc_yardTalk_prompt" text="Vorbește cu %s" />
+		<text name="tc_yardTalk_optionKeepItUp" text="Ține-o tot așa, treabă bună." />
+		<text name="tc_yardTalk_optionSeeYou" text="Pe mai târziu." />
+		<text name="tc_yardTalk_optionAsk" text="Aveți ceva de lucru?" />
+		<text name="tc_yardTalk_optionBye" text="La revedere." />
+		<text name="tc_yardTalk_optionYes" text="Da, mă ocup eu." />
+		<text name="tc_yardTalk_optionNotYet" text="Nu încă." />
+		<text name="tc_yardTalk_staffHappy_1" text="Bună dimineața, șefu'! Gata de orice." />
+		<text name="tc_yardTalk_staffHappy_2" text="Nu mă plâng. Cea mai bună slujbă pe care am avut-o." />
+		<text name="tc_yardTalk_staffHappy_3" text="Totul e bine. Spune doar și plec." />
+		<text name="tc_yardTalk_staffContent_1" text="Salut, șefu'. Liniște deocamdată." />
+		<text name="tc_yardTalk_staffContent_2" text="Nu-i rău, mersi. E ceva azi?" />
+		<text name="tc_yardTalk_staffContent_3" text="Aștept doar următoarea lucrare." />
+		<text name="tc_yardTalk_staffUnsettled_1" text="A, salut. Am fost și mai bine, sincer." />
+		<text name="tc_yardTalk_staffUnsettled_2" text="Săptămână lungă. O să fie bine." />
+		<text name="tc_yardTalk_staffUnsettled_3" text="Hm? Scuze, eram dus pe gânduri." />
+		<text name="tc_yardTalk_staffUnhappy_1" text="Ce mai e acum?" />
+		<text name="tc_yardTalk_staffUnhappy_2" text="Nu întreba. Serios." />
+		<text name="tc_yardTalk_staffUnhappy_3" text="Sunt aici, nu?" />
+		<text name="tc_yardTalk_staffTemp_1" text="M-a trimis agenția. Spune-mi doar ce să fac." />
+		<text name="tc_yardTalk_staffTemp_2" text="Frumoasă fermă. Unde mă vrei?" />
+		<text name="tc_yardTalk_staffOffice_1" text="Hârțogăraia e sub control, mai mult sau mai puțin." />
+		<text name="tc_yardTalk_staffOffice_2" text="Îmi dezmorțesc picioarele. Telefonul sună întruna." />
+		<text name="tc_yardTalk_staffLate_1" text="Tot aici! Nu uita că sunt ore suplimentare." />
+		<text name="tc_yardTalk_staffLate_2" text="Zi lungă. Rămân până spui altfel." />
+		<text name="tc_yardTalk_staffShow_1" text="Mersi pentru ziua liberă! Ce târg grozav." />
+		<text name="tc_yardTalk_staffShow_2" text="Ai văzut cât de mare e taurul din ring?" />
+		<text name="tc_yardTalk_staffShow_3" text="Cea mai bună ieșire din an. Mersi, șefu'." />
+		<text name="tc_yardTalk_staffThanks_1" text="Așa voi face." />
+		<text name="tc_yardTalk_staffThanks_2" text="Mersi, apreciez." />
+		<text name="tc_yardTalk_staffThanks_3" text="Mă bucur s-aud, mersi." />
+		<text name="tc_yardTalk_farmerCurt_1" text="A. Tu ești. N-am nimic să-ți spun." />
+		<text name="tc_yardTalk_farmerCurt_2" text="Ai tupeu să te arăți pe aici." />
+		<text name="tc_yardTalk_farmerCurt_3" text="Sunt ocupat. Afară din curtea mea." />
+		<text name="tc_yardTalk_farmerGood_1" text="Ia uite cine-i aici! Mă bucur să te văd." />
+		<text name="tc_yardTalk_farmerGood_2" text="A, prestatorul meu preferat. Intră." />
+		<text name="tc_yardTalk_farmerGood_3" text="Bună dimineața! Mereu o plăcere." />
+		<text name="tc_yardTalk_farmerNeutral_1" text="Bună dimineața." />
+		<text name="tc_yardTalk_farmerNeutral_2" text="A, bună. Cu ce te pot ajuta?" />
+		<text name="tc_yardTalk_farmerNeutral_3" text="Ce mai faci?" />
+		<text name="tc_yardTalk_farmerPoor_1" text="A. Bună." />
+		<text name="tc_yardTalk_farmerPoor_2" text="Nu mă așteptam să te văd aici." />
+		<text name="tc_yardTalk_farmerPoor_3" text="Fă-o scurt, da?" />
+		<text name="tc_yardTalk_machineFavour_1" text="Ai venit pentru %s? Mi-ar prinde bine o mână de ajutor la montatul piesei." />
+		<text name="tc_yardTalk_machineFavour_2" text="La %s trebuie încă montată piesa aia. O faci tu?" />
+		<text name="tc_yardTalk_machineBreakdown_1" text="%s a cedat. Uită-te la el și trimite-mi un preț, bine?" />
+		<text name="tc_yardTalk_machineBreakdown_2" text="%s nu pornește. Trimite-mi un preț pentru reparație și vedem." />
+		<text name="tc_yardTalk_machineThanks_1" text="Mersi că te ocupi de %s. E chiar aici." />
+		<text name="tc_yardTalk_machineThanks_2" text="Frumos din partea ta că preiei %s. Nu-ți stau în cale." />
+		<text name="tc_yardTalk_refuelThanks_1" text="Slavă Domnului. %s a rămas fără motorină exact unde e." />
+		<text name="tc_yardTalk_refuelThanks_2" text="Bine că vii. În %s nu mai e nicio picătură." />
+		<text name="tc_yardTalk_offerAsk_1" text="Ai primit mesajul meu? %s, la %s. Te ocupi?" />
+		<text name="tc_yardTalk_offerAsk_2" text="Ți-am trimis o lucrare: %s, la %s. Te bagi?" />
+		<text name="tc_yardTalk_accepted_1" text="Grozav. Las totul în seama ta." />
+		<text name="tc_yardTalk_accepted_2" text="Foarte bine. Mersi." />
+		<text name="tc_yardTalk_cantAccept_1" text="Hm. Uită-te la asta în căsuța de mesaje și rezolv-o acolo." />
+		<text name="tc_yardTalk_offerGone_1" text="A, aia a trecut deja." />
+		<text name="tc_yardTalk_thinking_1" text="Stai să mă gândesc..." />
+		<text name="tc_yardTalk_thinking_2" text="De lucru, zici? Stai puțin..." />
+		<text name="tc_yardTalk_offer_1" text="Chiar este. Îți trimit detaliile." />
+		<text name="tc_yardTalk_offer_2" text="Ce coincidență că întrebi. Tocmai a apărut ceva. Ți-l trimit." />
+		<text name="tc_yardTalk_offer_3" text="Da, mi-ar prinde bine ajutorul. Uită-te în căsuța de mesaje." />
+		<text name="tc_yardTalk_noWork_1" text="Nu acum, dar te voi ține minte." />
+		<text name="tc_yardTalk_noWork_2" text="Nimic deocamdată, îmi pare rău." />
+		<text name="tc_yardTalk_noWork_3" text="Deocamdată am totul sub control. Întreabă-mă altă zi." />
+		<text name="tc_yardTalk_asked_1" text="M-ai mai întrebat asta mai devreme. Tot nimic." />
+		<text name="tc_yardTalk_asked_2" text="Același răspuns ca înainte, mă tem." />
+		<text name="tc_yardTalk_noCompany_1" text="De lucru? Fă-ți întâi o firmă ca lumea înainte să-ți dau ceva." />
+		<text name="tc_yardTalk_notYet_1" text="Bine. Anunță-mă." />
+		<text name="tc_yardTalk_notYet_2" text="Nu e grabă. Mai gândește-te." />
+		<text name="tc_yardTalk_talkWet_1" text="Destul de ud pentru tine?" />
+		<text name="tc_yardTalk_talkWet_2" text="Ploaia asta ține toată ziua." />
+		<text name="tc_yardTalk_talkWet_3" text="Pământul o să fie moale după toate astea." />
+		<text name="tc_yardTalk_talkSpring_1" text="Câmpurile se zvântă frumos." />
+		<text name="tc_yardTalk_talkSpring_2" text="Perioadă aglomerată a anului." />
+		<text name="tc_yardTalk_talkSummer_1" text="E cald, nu?" />
+		<text name="tc_yardTalk_talkSummer_2" text="Recolta vine până să ne dăm seama." />
+		<text name="tc_yardTalk_talkAutumn_1" text="Zilele se scurtează." />
+		<text name="tc_yardTalk_talkAutumn_2" text="Multe de făcut până se strică vremea." />
+		<text name="tc_yardTalk_talkWinter_1" text="E un ger cumplit azi." />
+		<text name="tc_yardTalk_talkWinter_2" text="Perioadă liniștită. Bună să recuperăm." />
+		<text name="tc_yardTalk_talkAuction_1" text="Mergi la licitația de utilaje?" />
+		<text name="tc_yardTalk_talkAuction_2" text="Poate pică vreun chilipir la licitație." />
+		<text name="tc_yardTalk_talkShow_1" text="Mergi la târg anul ăsta?" />
+		<text name="tc_yardTalk_talkShow_2" text="Abia aștept târgul județean." />
+		<text name="tc_yardTalk_talkOpenDay_1" text="Mergi la ziua porților deschise?" />
 	</texts>
 </l10n>

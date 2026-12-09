@@ -1,45 +1,13 @@
--- The "Set parking slot filter" prompt (086): one activatable for every
--- slot, registered at loadMap. It's offered while the local player is on
--- foot inside one of their farm's parking slots, and opens
+-- The "Set parking slot filter" prompt (086), offered while the local player
+-- is on foot inside one of their farm's parking slots, opening
 -- TCParkingSlotDialog for it. (Slots are only visible in the construction
 -- menu unless the player has them showing, TCParking.areSlotsShown.)
 --
--- The activatable system picks the nearest offer, so getDistance is the
--- distance to the slot's middle: in a big slot something closer (a door, a
--- vehicle's own prompt) wins.
+-- 130: no longer an activatable on R; TCCustomizePrompt offers it on its own
+-- key (Shift+R), with the nearest of a slot, a repair zone and a standing
+-- spot by getMiddleDistance, so something closer never hides it.
 
 TCParkingSlotActivatable = {}
-local TCParkingSlotActivatable_mt = Class(TCParkingSlotActivatable)
-
-function TCParkingSlotActivatable.new()
-    local self = setmetatable({}, TCParkingSlotActivatable_mt)
-    self.activateText = g_i18n:getText("tc_parkingSlot_activate")
-    -- The slot the player's standing in, from getIsActivatable.
-    self.slot = nil
-    return self
-end
-
--- Registered once per load, taken away in deleteMap.
-function TCParkingSlotActivatable.install()
-    local system = g_currentMission.activatableObjectsSystem
-    if system == nil then
-        return
-    end
-    TCParkingSlotActivatable.INSTANCE = TCParkingSlotActivatable.new()
-    system:addActivatable(TCParkingSlotActivatable.INSTANCE)
-end
-
-function TCParkingSlotActivatable.uninstall()
-    local activatable = TCParkingSlotActivatable.INSTANCE
-    if activatable == nil then
-        return
-    end
-    local system = g_currentMission ~= nil and g_currentMission.activatableObjectsSystem or nil
-    if system ~= nil then
-        system:removeActivatable(activatable)
-    end
-    TCParkingSlotActivatable.INSTANCE = nil
-end
 
 -- The local farm's slot holding x, z, or nil.
 function TCParkingSlotActivatable.getOwnSlotAt(x, z)
@@ -60,29 +28,13 @@ function TCParkingSlotActivatable.getOwnSlotAt(x, z)
     return nil
 end
 
-function TCParkingSlotActivatable:getIsActivatable()
-    self.slot = nil
-    local player = g_localPlayer
-    if player == nil or player.getCurrentVehicle == nil or player:getCurrentVehicle() ~= nil then
-        return false
-    end
-    local x, _, z = player:getPosition()
-    self.slot = TCParkingSlotActivatable.getOwnSlotAt(x, z)
-    return self.slot ~= nil
-end
-
-function TCParkingSlotActivatable:getDistance(x, y, z)
-    local area = self.slot ~= nil and PlaceableTCParkingSlot.getArea(self.slot) or nil
+-- How far x, z is from a slot's middle (math.huge without its area).
+function TCParkingSlotActivatable.getMiddleDistance(slot, x, z)
+    local area = slot ~= nil and PlaceableTCParkingSlot.getArea(slot) or nil
     if area == nil then
         return math.huge
     end
     local middleX = area.x + (area.uX * area.width + area.vX * area.length) * 0.5
     local middleZ = area.z + (area.uZ * area.width + area.vZ * area.length) * 0.5
     return MathUtil.vector2Length(x - middleX, z - middleZ)
-end
-
-function TCParkingSlotActivatable:run()
-    if self.slot ~= nil then
-        TCParkingSlotDialog.show(self.slot)
-    end
 end

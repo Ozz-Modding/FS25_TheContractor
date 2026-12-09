@@ -1664,6 +1664,7 @@
 		<text name="tc_parking_slotsHidden" text="Skjulte parkeringsbåse og ståpladser" />
 		<text name="input_TC_TOGGLE_PARKING_SLOTS" text="Vis/skjul parkeringsbåse og ståpladser" />
 		<text name="input_TC_OPEN_DEV_PANEL" text="Åbn entreprenørens udviklingspanel" />
+		<text name="input_TC_CUSTOMIZE" text="Indstil en ståplads, parkeringsbås eller reparationszone" />
 		<text name="tc_parkingSlot_activate" text="Indstil filter for parkeringsbåse" />
 		<text name="tc_parkingSlot_dialogTitle" text="Filter for parkeringsbåse" />
 		<text name="tc_parkingSlot_dialogHeading" text="Antal: %s" />
@@ -2642,7 +2643,7 @@
 		<text name="tc_help_hours_3_title" text="Bliv sent og ring tilbage" />
 		<text name="tc_help_hours_3" text="Fra Administrer kan du bede nogen om at blive sent indtil et tidspunkt, du vælger, eller ringe dem tilbage, når de er kommet hjem (de ankommer cirka 25 minutter senere). Fanen Personer viser, hvornår de vil være hjemme, og indtil hvornår. De får betalt overtid for hver time, uanset om du giver dem arbejde eller ej. Send hjem afslutter det." />
 		<text name="tc_help_hours_4_title" text="Pauser" />
-		<text name="tc_help_hours_4" text="Personalet holder en 15 minutters formiddagspause, en 30 minutters frokostpause og en 15 minutters eftermiddagspause, hver gang de har fri inden for sit tidsrum. En person, der arbejder hele dagen, går glip af dem, og mistede pauser, især frokostpauser, skader deres moral. Indstillingen for personalepauser kan fjerne de korte pauser, eller dem alle." />
+		<text name="tc_help_hours_4" text="Personalet holder en 15 minutters formiddagspause, en 30 minutters frokostpause og en 15 minutters eftermiddagspause, hver gang de har fri inden for sit tidsrum. En person, der arbejder hele dagen, går glip af dem, og mistede pauser, især frokostpauser, skader deres moral. Indstillingen for personalepauser kan fjerne de korte pauser, eller dem alle. De holder deres pauser på gårdens ståpladser og stole." />
 		<text name="tc_help_skills_title" text="Færdigheder, vækst og træning" />
 		<text name="tc_help_skills_1" text="Hver medarbejder har en arbejdshastighed, erfaring med små, mellemstore og store traktorer og en færdighed for hver type arbejde: høst, ballepresning, græsning, jordbearbejdning, såning, plantning, afgrødepleje og transport." />
 		<text name="tc_help_skills_2_title" text="Hvilken færdighed gør" />
@@ -2728,7 +2729,7 @@
 		<text name="tc_help_parking_title" text="Parkeringspladser" />
 		<text name="tc_help_parking_1" text="Maskiner, der er tilbage fra et job, parkeres i parkeringspladser, som du placerer fra fanen Entreprenør i byggemenuen. Køretøjspladser tager traktorer, læssere og selvkørende maskiner; redskabspladser tager redskaber og trailere; høstmaskinepladser tager høstmaskiner. De fås i tre størrelser plus en ekstra stor til høstmaskiner eller redskaber og vender mod pilen. Maskiner, der allerede er på gården, kan parkeres med det samme med Parker alt i logbogens Køretøjsvisning: alt, der er ledigt, men endnu ikke er i en plads, frakoblet, hver i en plads af sin slags. Ballastvægte forbliver på deres maskine og parkeres sammen med den. Når en arbejder tager en traktor ud på et job, tages alt på den, som jobbet ikke bruger (f.eks. en frontlæsser), af og parkeres, hvis der er en ledig plads, eller efterlades, hvor det stod, hvis ikke; en vægt forbliver på, medmindre jobbet har brug for sin anhængertræk." />
 		<text name="tc_help_parking_2_title" text="Valg af parkeringsplads" />
-		<text name="tc_help_parking_2" text="Stil dig i en placeret plads, og tryk på aktiveringstasten for at gemme den til visse typer maskiner eller bestemte maskiner. De går dertil først, og til en ufiltreret plads af samme type, når den er fuld." />
+		<text name="tc_help_parking_2" text="Stil dig i en placeret plads, og tryk på Shift+R (på en gamepad: tildel den under Styring) for at gemme den til visse typer maskiner eller bestemte maskiner. De går dertil først, og til en ufiltreret plads af samme type, når den er fuld." />
 		<text name="tc_help_parking_3_title" text="Ingen plads" />
 		<text name="tc_help_parking_3" text="En maskine uden en ledig plads af sin slags venter, og indbakken tilbyder at sende den til butikken i stedet. Placer flere pladser, ryd dem, du har, eller send den." />
 		<text name="tc_help_parking_4_title" text="At se dem" />
@@ -2736,11 +2737,13 @@
 		<text name="tc_help_spots_title" text="Ståpladser og siddepladser" />
 		<text name="tc_help_spots_1" text="Ledig personale venter i gården på ståpladser eller på siddepladser (en træstol, gyngestol eller lænestol, valgt som du placerer den) fra byggemenuens faneblad Entreprenør. Hver plads vender mod sin pil." />
 		<text name="tc_help_spots_2_title" text="Behold en til nogen" />
-		<text name="tc_help_spots_2" text="Stil dig ved en placeret plads eller siddeplads, og tryk på aktiveringstasten for at reservere den til et bestemt personale. Kun de bruger den, og de bruger den først." />
+		<text name="tc_help_spots_2" text="Stil dig ved en placeret plads eller siddeplads, og tryk på Shift+R (på en gamepad: tildel den under Styring) for at reservere den til et bestemt personale. Kun de bruger den, og de bruger den først." />
 		<text name="tc_help_spots_3_title" text="Vejr" />
 		<text name="tc_help_spots_3" text="I regn, sne eller hagl bruges kun pladser og siddepladser indendørs." />
 		<text name="tc_help_spots_4_title" text="Landmænds gårdspladser" />
 		<text name="tc_help_spots_4" text="Placeret i en landmands gårdsplads, som ingen spiller ejer (kun vært eller administrator), er en plads eller siddeplads i stedet til den gårds landmand." />
+		<text name="tc_help_spots_5_title" text="Snak med dit personale" />
+		<text name="tc_help_spots_5" text="Gå hen til en fra dit personale på en plads eller stol og tryk på aktiveringstasten for at få et par ord. Dagens første snak løfter en medarbejders moral lidt; vikarer fra bureauet og kontorpersonalet snakker bare. På amtsudstillingen kan du snakke på samme måde med personale, du har givet fri, rundt om ringen." />
 		<text name="tc_help_signs_title" text="Skilte og dit logo" />
 		<text name="tc_help_signs_1" text="Vis din virksomhed frem med det fritstående firmaskilt (1,8 m eller 3,6 m kvadratisk) eller et firmaskilt (1,5 m eller 3 m kvadratisk, i en højde på 1, 3 eller 6 m) fra fanen Entreprenør i byggemenuen." />
 		<text name="tc_help_signs_2_title" text="Dit logo" />
@@ -2776,6 +2779,8 @@
 		<text name="tc_help_farmerYards_2" text="Værten eller en administrator kan markere et landbrugsjord som en landmands gård eller udelukke en fra dens boks på spillets kort. En gårdsmidtemarkør (konstruktionsmenu) angiver, hvor gårdens midte virkelig er. Maskinpladser på gården (to størrelser) markerer, hvor landmandens maskiner og trailere skal ud: en maskine skal i en ledig plads, den passer ind i før andre steder, så placer dem et sted, hvor du kan få en traktor hen." />
 		<text name="tc_help_farmerYards_3_title" text="Påklædning" />
 		<text name="tc_help_farmerYards_3" text="Ståpladser og siddepladser placeret i en landmands gård er til den pågældende landmand (kun vært eller administrator)." />
+		<text name="tc_help_farmerYards_4_title" text="Snak med en landmand" />
+		<text name="tc_help_farmerYards_4" text="Gå hen til en landmand på hans gård, eller som venter ved sin maskine, og tryk på aktiveringstasten for at snakke. Dagens første snak forbedrer hans mening om dig en smule, men snak alene bringer ham højst op på God: derefter kræver det arbejde. Han nævner en af sine maskiner eller et job, han har tilbudt dig (sig ja for at tage det med det samme; et nedbrud prissættes stadig fra indbakken), og du kan spørge, om der er noget arbejde, én gang om dagen. En landmand, der er blevet uvenner med dig, har intet at sige." />
 		<text name="tc_help_farmerMachines_title" text="Landmandsmaskiner" />
 		<text name="tc_help_farmerMachines_1" text="Hver landmand har sine egne maskiner: traktorer, en mejetærsker og skærebord, en trailer, og med en gårdsplads en teleskoplæsser og ballegaffel. De kommer kun ud, når et job har brug for dem, og det er den samme maskine hver gang, lidt ældre." />
 		<text name="tc_help_farmerMachines_2_title" text="Ændring af deres modeller" />
@@ -2806,7 +2811,7 @@
 		<text name="tc_help_show_9_title" text="Indtastning af en arbejder" />
 		<text name="tc_help_show_9" text="I stedet for at pløje selv, kan du tilmelde en af dine arbejdere til din virksomheds jordlod op til en uge før showet: Tilmeld dig på Show-fanen, derefter en arbejder. Eller tilmeld en på dagen, indtil middag, ved konkurrencesekretærens bord ved jordlodderne: de får den første ledige jordlod og kommer med det samme, så det skal være en ledig lige på det tidspunkt (ikke ude på arbejde). De skal have rimelig erfaring med jordbearbejdning og erfaring med traktorer på størrelse med kampens udlånte, og de skal være fri på dagen, ikke sygemeldte, på ferie eller træning. På dagen er de på showet fra midnat, så de kan ikke få andet arbejde (én ude på arbejde går, når de er tilbage), og de pløjer din jordlod for dig under showet og kører sin traktor. Deres score kommer fra deres jordbearbejdningsfærdigheder, deres traktorerfaring, deres moral og hvordan de klarer sig på dagen. Hvis de bliver syge, er væk den dag, tager afsted eller ikke når frem, før kampen slutter, trækkes tilmeldingen tilbage med en besked, og deres plads går til en landmand. En placering giver din virksomhed præmien og omdømmet, som om du havde pløjet den, og løfter arbejderens moral, en sejrsgevinst; et dårligt løb koster dem ingenting." />
 		<text name="tc_help_show_11_title" text="Dine medarbejderes fridag" />
-		<text name="tc_help_show_11" text="Et par uger før showet spørger indbakken, om de skal give dine medarbejdere fri til at tage afsted. Sig ja, og alle, der ville arbejde den dag, går, kontorpersonalet også, på deres normale løn: deres moral stiger lidt, intet kan tildeles dem den dag, der er intet kontorarbejde, og du finder dem i mængden omkring ringen. Enhver, der er syg, på ferie eller træning, forbliver syg, og en arbejder, der er tilmeldt pløjningen, pløjer stadig. Sig nej, eller svar ikke dagen før, og de bliver lidt skuffede." />
+		<text name="tc_help_show_11" text="Et par uger før showet spørger indbakken, om de skal give dine medarbejdere fri til at tage afsted. Sig ja, og alle, der ville arbejde den dag, går, kontorpersonalet også, på deres normale løn: deres moral stiger lidt, intet kan tildeles dem den dag, der er intet kontorarbejde, og du finder dem i mængden omkring ringen. Enhver, der er syg, på ferie eller træning, forbliver syg, og en arbejder, der er tilmeldt pløjningen, pløjer stadig. Sig nej, eller svar ikke dagen før, og de bliver lidt skuffede. Gå hen til en af dem for en snak." />
 		<text name="tc_help_show_12_title" text="Opdrætterne" />
 		<text name="tc_help_show_12" text="Landmændene medbringer deres præmiedyr til udstillingen, hver opdrætter med sin egen sti på udstillingspladsen, deres dyr er i den hele dagen, og de tilmelder nogle af dem i klasserne; en opdrætters rosetter hænger på deres sti, når de vinder dem. Hver opdrætter medbringer én race, og opdrættere af samme slags dyr kommer mindst to og to, på forskellige racer, hvor der er, så hver klasse, de deltager i, er konkurrencepræget. Kvægavlere er de mest almindelige, derefter får, så grise og heste. Jo større udstillingspladsen er, jo flere opdrættere kommer, så mange slags dyr, som ringen har tid til i løbet af dagen, og ud over dem kommer opdrættere for at sælge og blive set snarere end for at vise (af nogen form for dyr, uden at noget er tilmeldt ringen) i de tilbageværende stier: de lokale landmænd først, og opdrættere uden for området for de tilbageværende stier. Med RealisticLivestock er deres dyr til salg: stamtavledyr med bedre genetik end forhandleren normalt har, bragt ind i opdrætterens trailer bag deres sti. Gå hen til en opdrætter ved deres sti, og tryk på aktiveringsknappen for at se hvert dyrs alder, vægt, helbred, genetik og pris. Et dyr, der er tilmeldt en klasse, er ikke til salg, før dets klasse er slut: opdrætteren fortæller dig, hvornår du skal komme tilbage. Køb et dyr direkte ind i en af dine dyretrailere på udstillingen (i afleveringszonen eller i nærheden af opdrætterens sti), eller få det leveret til en af dine stalde med plads mod et mindre gebyr. Prisen er et godt stykke over, hvad dyret ville sælges for, og alt usolgt går hjem i slutningen af dagen. Uden RealisticLivestock kommer opdrætterne stadig, men sælger ikke." />
 		<text name="tc_help_show_13_title" text="Forhandlernes stande" />
@@ -2850,7 +2855,7 @@
 		<text name="tc_help_workshopTrades_4_title" text="Uforsigtige arbejdere" />
 		<text name="tc_help_workshopTrades_4" text="En uforsigtig eller underuddannet arbejder kan forårsage nedbrud på de maskiner, de tager ud. En maskine, der trænger til service, bliver ikke taget ud af en arbejder, før den er blevet repareret, og et nedbrud, der stopper en arbejders maskine, sætter arbejdet på pause, indtil den er repareret. Når det er tilfældet, giver arbejderen dig et minut til at afslutte arbejdet og lægge dit værktøj væk, før du fortsætter." />
 		<text name="tc_help_repairContracts_title" text="Reparationszoner og tilbud" />
-		<text name="tc_help_repairContracts_1" text="Placer reparationszoner fra konstruktionsmenuen (en, tre eller seks traktorbåse eller en høstmaskinebås). Kunder bringer deres maskiner dertil for at få en reparation eller en service, hver med et tilbud i indbakken." />
+		<text name="tc_help_repairContracts_1" text="Placer reparationszoner fra konstruktionsmenuen (en, tre eller seks traktorbåse eller en høstmaskinebås). Kunder bringer deres maskiner dertil for at få en reparation eller en service, hver med et tilbud i indbakken. Stil dig i den og tryk Shift+R for at vælge, hvilke slags maskiner den tager imod." />
 		<text name="tc_help_repairContracts_2_title" text="Inspicer først" />
 		<text name="tc_help_repairContracts_2" text="Inspicer maskinen (en værktøjskasse er tilstrækkelig, eller tag den med til værkstedet) for at finde ud af, hvad der er galt. Intet andet kan gøres ved den, før en pris er aftalt. Fanen Værksted viser derefter hver fejl, måder at reparere den på, om dit sæt dækker den, og din billigste plan." />
 		<text name="tc_help_repairContracts_3_title" text="Tilbud" />
@@ -2906,5 +2911,91 @@
 		<text name="tc_help_news_3" text="En tilfreds landmand bringer måske te og baconboller til dit mandskab, betaler din faktura på stedet, eller en arbejder finder måske noget, der passer, og forbedrer sig." />
 		<text name="tc_help_news_4_title" text="Protester" />
 		<text name="tc_help_news_4" text="En gang imellem protesterer lokale på vejene i nærheden af din gård i en dag. Den lokale embedsmand advarer dig aftenen før. Tag det roligt: mandskab tager længere tid at komme til og fra arbejde, mens det står på." />
+		<text name="tc_yardTalk_prompt" text="Tal med %s" />
+		<text name="tc_yardTalk_optionKeepItUp" text="Bliv ved med det gode arbejde." />
+		<text name="tc_yardTalk_optionSeeYou" text="Vi ses." />
+		<text name="tc_yardTalk_optionAsk" text="Er der noget arbejde?" />
+		<text name="tc_yardTalk_optionBye" text="Farvel." />
+		<text name="tc_yardTalk_optionYes" text="Ja, jeg tager den." />
+		<text name="tc_yardTalk_optionNotYet" text="Ikke endnu." />
+		<text name="tc_yardTalk_staffHappy_1" text="Godmorgen, chef! Klar til hvad som helst." />
+		<text name="tc_yardTalk_staffHappy_2" text="Kan ikke klage. Bedste job, jeg har haft." />
+		<text name="tc_yardTalk_staffHappy_3" text="Alt er godt. Sig til, så kører jeg." />
+		<text name="tc_yardTalk_staffContent_1" text="Hej, chef. Stille indtil videre." />
+		<text name="tc_yardTalk_staffContent_2" text="Ikke dårligt, tak. Er der noget i dag?" />
+		<text name="tc_yardTalk_staffContent_3" text="Venter bare på næste opgave." />
+		<text name="tc_yardTalk_staffUnsettled_1" text="Åh, hej. Har haft det bedre, for at være ærlig." />
+		<text name="tc_yardTalk_staffUnsettled_2" text="Lang uge. Det skal nok gå." />
+		<text name="tc_yardTalk_staffUnsettled_3" text="Hva'? Undskyld, jeg var helt væk." />
+		<text name="tc_yardTalk_staffUnhappy_1" text="Hvad er der nu?" />
+		<text name="tc_yardTalk_staffUnhappy_2" text="Lad være med at spørge. Seriøst." />
+		<text name="tc_yardTalk_staffUnhappy_3" text="Jeg er her da, ikke?" />
+		<text name="tc_yardTalk_staffTemp_1" text="Bureauet sendte mig. Bare sig, hvad jeg skal." />
+		<text name="tc_yardTalk_staffTemp_2" text="Flot sted, du har. Hvor vil du have mig?" />
+		<text name="tc_yardTalk_staffOffice_1" text="Papirarbejdet er under kontrol, mere eller mindre." />
+		<text name="tc_yardTalk_staffOffice_2" text="Strækker bare benene. Telefonen ringer konstant." />
+		<text name="tc_yardTalk_staffLate_1" text="Stadig her! Glem ikke, at det er overarbejde." />
+		<text name="tc_yardTalk_staffLate_2" text="Lang dag. Jeg bliver, til du siger andet." />
+		<text name="tc_yardTalk_staffShow_1" text="Tak for fridagen! Herlig udstilling." />
+		<text name="tc_yardTalk_staffShow_2" text="Har du set, hvor stor tyren i ringen er?" />
+		<text name="tc_yardTalk_staffShow_3" text="Årets bedste udflugt. Tak, chef." />
+		<text name="tc_yardTalk_staffThanks_1" text="Det skal jeg nok." />
+		<text name="tc_yardTalk_staffThanks_2" text="Tak, det sætter jeg pris på." />
+		<text name="tc_yardTalk_staffThanks_3" text="Dejligt at høre, tak." />
+		<text name="tc_yardTalk_farmerCurt_1" text="Nå. Det er dig. Jeg har ikke noget at sige til dig." />
+		<text name="tc_yardTalk_farmerCurt_2" text="Du har mod til at vise dig her." />
+		<text name="tc_yardTalk_farmerCurt_3" text="Jeg har travlt. Væk fra min gård." />
+		<text name="tc_yardTalk_farmerGood_1" text="Se lige, hvem der er her! Godt at se dig." />
+		<text name="tc_yardTalk_farmerGood_2" text="Ah, min yndlingsmaskinstation. Kom indenfor." />
+		<text name="tc_yardTalk_farmerGood_3" text="Godmorgen! Altid en fornøjelse." />
+		<text name="tc_yardTalk_farmerNeutral_1" text="Morn." />
+		<text name="tc_yardTalk_farmerNeutral_2" text="Åh, hej. Hvad kan jeg gøre for dig?" />
+		<text name="tc_yardTalk_farmerNeutral_3" text="Hvordan går det?" />
+		<text name="tc_yardTalk_farmerPoor_1" text="Nå. Hej." />
+		<text name="tc_yardTalk_farmerPoor_2" text="Havde ikke ventet at se dig her." />
+		<text name="tc_yardTalk_farmerPoor_3" text="Gør det kort, ikke?" />
+		<text name="tc_yardTalk_machineFavour_1" text="Kommer du for %s? Jeg kunne godt bruge en hånd med at montere den del." />
+		<text name="tc_yardTalk_machineFavour_2" text="Delen skal stadig monteres på %s. Vil du gøre det?" />
+		<text name="tc_yardTalk_machineBreakdown_1" text="%s er gået i stykker. Kig på den og send mig en pris, vil du?" />
+		<text name="tc_yardTalk_machineBreakdown_2" text="%s vil ikke køre. Send mig en pris på reparationen, så ser vi." />
+		<text name="tc_yardTalk_machineThanks_1" text="Tak, fordi du tager dig af %s. Den står lige her." />
+		<text name="tc_yardTalk_machineThanks_2" text="Pænt af dig at ordne %s. Jeg holder mig væk." />
+		<text name="tc_yardTalk_refuelThanks_1" text="Gudskelov. %s løb tør lige der, hvor den står." />
+		<text name="tc_yardTalk_refuelThanks_2" text="Godt, du kommer. Der er ikke en dråbe tilbage i %s." />
+		<text name="tc_yardTalk_offerAsk_1" text="Fik du min besked? %s, ved %s. Tager du den?" />
+		<text name="tc_yardTalk_offerAsk_2" text="Jeg sendte dig et job: %s, ved %s. Er du med?" />
+		<text name="tc_yardTalk_accepted_1" text="Fint. Så overlader jeg det til dig." />
+		<text name="tc_yardTalk_accepted_2" text="Godt. Tak." />
+		<text name="tc_yardTalk_cantAccept_1" text="Hm. Se på det i din indbakke og klar det der." />
+		<text name="tc_yardTalk_offerGone_1" text="Åh, det er allerede overstået." />
+		<text name="tc_yardTalk_thinking_1" text="Lad mig tænke..." />
+		<text name="tc_yardTalk_thinking_2" text="Arbejde, siger du? Øjeblik..." />
+		<text name="tc_yardTalk_offer_1" text="Faktisk, ja. Jeg sender dig detaljerne." />
+		<text name="tc_yardTalk_offer_2" text="Sjovt, du spørger. Der er lige dukket noget op. Jeg sender det." />
+		<text name="tc_yardTalk_offer_3" text="Ja, jeg kunne godt bruge en hånd. Tjek din indbakke." />
+		<text name="tc_yardTalk_noWork_1" text="Ikke lige nu, men jeg skal huske dig." />
+		<text name="tc_yardTalk_noWork_2" text="Ikke noget lige nu, desværre." />
+		<text name="tc_yardTalk_noWork_3" text="Alt er klaret for nu. Spørg en anden dag." />
+		<text name="tc_yardTalk_asked_1" text="Det spurgte du mig om tidligere. Stadig ingenting." />
+		<text name="tc_yardTalk_asked_2" text="Samme svar som før, desværre." />
+		<text name="tc_yardTalk_noCompany_1" text="Arbejde? Få styr på et rigtigt firma, før jeg giver dig noget." />
+		<text name="tc_yardTalk_notYet_1" text="Fint nok. Sig til." />
+		<text name="tc_yardTalk_notYet_2" text="Ingen hast. Tænk over det." />
+		<text name="tc_yardTalk_talkWet_1" text="Vådt nok til dig?" />
+		<text name="tc_yardTalk_talkWet_2" text="Den regn holder hele dagen." />
+		<text name="tc_yardTalk_talkWet_3" text="Jorden bliver blød efter alt det her." />
+		<text name="tc_yardTalk_talkSpring_1" text="Markerne tørrer fint op." />
+		<text name="tc_yardTalk_talkSpring_2" text="Travl tid på året." />
+		<text name="tc_yardTalk_talkSummer_1" text="Varmt i dag, hva'?" />
+		<text name="tc_yardTalk_talkSummer_2" text="Høsten er over os, før vi ved af det." />
+		<text name="tc_yardTalk_talkAutumn_1" text="Aftenerne bliver mørkere." />
+		<text name="tc_yardTalk_talkAutumn_2" text="Meget at nå, før vejret slår om." />
+		<text name="tc_yardTalk_talkWinter_1" text="Bidende koldt i dag." />
+		<text name="tc_yardTalk_talkWinter_2" text="Stille tid på året. God til at nå at indhente." />
+		<text name="tc_yardTalk_talkAuction_1" text="Skal du til maskinauktionen?" />
+		<text name="tc_yardTalk_talkAuction_2" text="Måske kan man gøre et kup på auktionen." />
+		<text name="tc_yardTalk_talkShow_1" text="Skal du til udstillingen i år?" />
+		<text name="tc_yardTalk_talkShow_2" text="Jeg glæder mig til amtsudstillingen." />
+		<text name="tc_yardTalk_talkOpenDay_1" text="Skal du til åbent hus?" />
 	</texts>
 </l10n>

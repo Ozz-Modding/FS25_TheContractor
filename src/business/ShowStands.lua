@@ -420,15 +420,9 @@ function TheContractorShowStands:ask(farmId, personId)
     visit.asked[personId] = true
     self:talk(farmId, personId)
     self:sync()
-    local score = relationships ~= nil and relationships:getScore(farmId, personId) or 0
-    local chance = TCShowStands.getOfferChance(score, false)
-    local roll = self.random()
-    local job = nil
-    if roll < chance and tc.JobGeneration ~= nil then
-        job = tc.JobGeneration:generateForFarm(farmId, TheContractorShowStands.OFFER_SOURCE, personId)
-    end
-    TCLog.info("TheContractor: farm %d asked farmer %d for work at the show: roll %.2f against %.2f, %s", farmId,
-        personId, roll, chance, job ~= nil and string.format("job %d offered", job.id) or "nothing")
+    -- 130: the same roll as in their yard.
+    local job = TheContractorYardTalk.rollOffer(farmId, personId, TheContractorShowStands.OFFER_SOURCE, self.random,
+        "at the show")
     if job == nil then
         return ANSWER.NO_WORK, 0
     end
