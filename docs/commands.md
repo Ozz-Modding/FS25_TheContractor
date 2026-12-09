@@ -869,7 +869,7 @@ Show 1's ploughing match (on), 5 plots:
 
 ### `tcShow people`
 
-The show's stalls and the farmers at it (171). On the show's day, from 08:00 to 18:00 with the showground out: each farmer there (the host first) by id and name, whether your company has talked to them or asked them for work, and where they're standing now with how far that is from you; then where the trade association's and the careers stand's stallholders are, the ploughing match secretary's table by the plots (where you can take a plot or enter a worker on the day), and the livestock steward's table by the drop-off zone (where you can enter animals from a trailer parked there); then the careers candidates still to be hired (195), by id and name, with their age, the pay a month they're asking (this month's) and, on the day, where they're standing under the gazebos either side of the careers stand. Before the day, the farmers who'll be there (the candidates come when the showground's set out, at midnight before). Last, what your company's done at this show: whether it's come (the host's goodwill), joined the association there (or is a member) and visited the careers stand. Takes no arguments, and any player can run it.
+The show's stalls and the farmers at it (171). On the show's day, from 08:00 to 18:00 with the showground out: each farmer there (the host first) by id and name, whether your company has talked to them or asked them for work, and where they're standing now with how far that is from you; then where the trade association's, the careers stand's and the ball-throwing stall's (205) stallholders are, the ploughing match secretary's table by the plots (where you can take a plot or enter a worker on the day), and the livestock steward's table by the drop-off zone (where you can enter animals from a trailer parked there); then the careers candidates still to be hired (195), by id and name, with their age, the pay a month they're asking (this month's) and, on the day, where they're standing under the gazebos either side of the careers stand. Before the day, the farmers who'll be there (the candidates come when the showground's set out, at midnight before). Last, what your company's done at this show: whether it's come (the host's goodwill), joined the association there (or is a member) and visited the careers stand. Takes no arguments, and any player can run it.
 
 ```
 tcShow people
@@ -879,6 +879,7 @@ tcShow people
 Show 1 is open: the stalls and these farmers are on the showground.
   7 Tom Hargreaves (the host, talked to, at 412, 88, 6 m from you)
   9 Bob Oakes (asked for work, at 398, 61, 31 m from you)
+  The ball-throwing stall, at 431, 77, 6 m from you.
   The trade association's stall, at 430, 70, 20 m from you.
   The careers stall, at 430, 84, 19 m from you.
   The ploughing match secretary's table, by the plots, at 455, 140, 62 m from you.
@@ -922,6 +923,25 @@ The dealers' stands at show 1 (open now):
   1. Fendt: Fendt 300 Vario, £96,212, 18% off £117,332 (on display), 41 m away
   2. Massey Ferguson: Massey Ferguson 5S, £81,600, 15% off £96,000 (sold to farm 1 on hire purchase), 50 m away
   3. John Deere: John Deere 6M, 20% off (no room for it at the entrance)
+```
+
+### `tcShow throw`
+
+The show's ball-throwing stall (205), on the first stand along the ring. Whether it's open now (the show's day, from 07:30 until 16:00, when it stops taking goes) and the price of a go, and on the day where its table is and how far that is from you; then who's having a go now (a player's name and farm), each of their three balls (on the table, in the air, or done with its points, and whether it was thrown from over the line) and the score so far; the last go's score (and what it won back); then the day's leaderboard, best first: each person's name, whether they're a player's farm, a farmer or a visitor, their best score and when they got it (a tie goes to whoever got there first). After the show, until the next one's announced, the last show's leaderboard. Takes no arguments, and any player can run it.
+
+```
+tcShow throw
+```
+
+```
+Show 1's ball-throwing stall is open until 16:00: 3 balls for £2.
+  The stall's table is at 431, 77, 6 m from you.
+  Sam (farm 1) is having a go: ball 1 done (3), ball 2 in the air, ball 3 on the table; 3 so far.
+  The last go: Jo scored 7, winning £5 back.
+  The leaderboard:
+    1. Tom Hargreaves (farmer 7): 7, at 11:42
+    2. Jo (farm 2): 7, at 13:05
+    3. Gareth Price (a visitor): 5, at 09:15
 ```
 
 ## Log — `tcLog`

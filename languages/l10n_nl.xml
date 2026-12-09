@@ -502,6 +502,8 @@
 		<text name="finance_tcAuctionPurchase" text="Machineveilingen" />
 		<text name="tc_moneyType_showPrizes" text="Showprijzen" />
 		<text name="finance_tcShowPrizes" text="Showprijzen" />
+		<text name="tc_moneyType_showGames" text="Kermisspellen" />
+		<text name="finance_tcShowGames" text="Kermisspellen" />
 		<text name="tc_moneyType_breederStock" text="Fokdieren" />
 		<text name="finance_tcBreederStock" text="Fokdieren" />
 		<text name="tc_staff_viewRoster" text="Uw personeel" />
@@ -710,6 +712,9 @@
 		<text name="tc_drivers_noCompany" text="Kon geen chauffeur toewijzen aan %s: u heeft geen bedrijf." />
 		<text name="tc_drivers_alreadyHasDriver" text="%s heeft al een chauffeur." />
 		<text name="tc_drivers_workerUnavailable" text="Kon geen chauffeur toewijzen aan %s: die werknemer is niet meer beschikbaar." />
+		<text name="tc_drivers_picker_myself" text="Ikzelf" />
+		<text name="tc_drivers_notInCab" text="Kon geen chauffeur toewijzen aan %s: je moet in de cabine zitten om zelf te rijden." />
+		<text name="tc_drivers_selfLeftCab" text="%s gestopt: je hebt de cabine verlaten." />
 		<text name="tc_allocation_title" text="Toewijzen: %s" />
 		<text name="tc_allocation_myself" text="Mijzelf" />
 		<text name="tc_allocation_crew" text="Bemanning: %s" />
@@ -1160,6 +1165,46 @@
 		<text name="tc_showTalk_stewardRefused_1" text="Sorry, die kan ik niet aannemen. %s" />
 		<text name="tc_showTalk_stewardLater_1" text="Geen probleem. Ik blijf hier tot de laatste klasse is opgeroepen." />
 		<text name="tc_showTalk_stewardLater_2" text="Dat klopt. Veel succes vandaag!" />
+		<text name="tc_show_throw" text="Topscore ballengooien" />
+		<text name="tc_showStands_name_throw" text="Kraamhouder" />
+		<text name="tc_showTalk_prompt_throw" text="De ballengooikraam bezoeken" />
+		<text name="tc_showTalk_throwGreet_1" text="Kom erbij, kom erbij! Drie ballen voor %s: gooi ze in de emmers, en hoe verder naar achteren de emmer, hoe meer hij waard is." />
+		<text name="tc_showTalk_throwGreet_2" text="Durf je het aan? Drie ballen voor %s, één, twee of drie punten per emmer." />
+		<text name="tc_showTalk_throwGreet_3" text="Drie ballen, %s per beurt! Niemand gaat weg zonder het te proberen." />
+		<text name="tc_showTalk_throwBest_1" text="De beste score vandaag is %d, van %s." />
+		<text name="tc_showTalk_throwNoBest_1" text="Vandaag heeft nog niemand gescoord, dus alles ligt nog open." />
+		<text name="tc_showTalk_throwHowTo_1" text="Pak een bal van de tafel, houd ingedrukt om harder te gooien en laat los om te gooien. Blijf wel aan jouw kant van de tafel: wie eroverheen leunt, telt niet. Met %d punten of meer krijg je wat geld terug, en de beste score van de dag om %d:00 wint een prijs." />
+		<text name="tc_showTalk_throwStarted_1" text="Alsjeblieft, drie ballen op tafel. Houd ingedrukt om harder te gooien, laat los om te gooien, en blijf aan jouw kant van de tafel!" />
+		<text name="tc_showTalk_throwStarted_2" text="Drie ballen, allemaal voor jou. Pak er een, houd ingedrukt voor een hardere worp en laat los. Succes!" />
+		<text name="tc_showTalk_throwBusy_1" text="Wacht even, %s is aan de beurt. Jij bent de volgende!" />
+		<text name="tc_showTalk_throwBusy_2" text="Momentje, %s is aan het gooien. Kijk en leer!" />
+		<text name="tc_showTalk_throwYours_1" text="Je ballen liggen op tafel, ga je gang!" />
+		<text name="tc_showTalk_throwClosed_1" text="Ik ben helaas dicht voor vandaag: de prijzen worden uitgereikt." />
+		<text name="tc_showTalk_throwCantAfford_1" text="Sorry, je komt net te kort voor een beurt." />
+		<text name="tc_showTalk_throwLater_1" text="Kom later terug voor een beurt!" />
+		<text name="tc_showTalk_throwLater_2" text="Geen probleem. De emmers staan er straks nog." />
+		<text name="tc_showTalk_throwResultNone_1" text="Niet jouw dag, niets in de emmers. Volgende keer beter!" />
+		<text name="tc_showTalk_throwResultNone_2" text="Oei, bijna! Geen enkel punt, helaas." />
+		<text name="tc_showTalk_throwResult_1" text="%d punten, helemaal niet slecht!" />
+		<text name="tc_showTalk_throwResult_2" text="Dat is %d punten. Mooi gegooid!" />
+		<text name="tc_showTalk_throwResultPrize_1" text="%d punten, dat is een prijs! Hier is %s terug." />
+		<text name="tc_showTalk_throwResultPrize_2" text="Kijk eens aan, %d punten! %s terug voor jou." />
+		<text name="tc_showTalk_throwResultFoul_1" text="Let wel, bij %d ervan stond je over de lijn, en die tellen niet." />
+		<text name="tc_showTalk_throwResultBest_1" text="En dat is de beste van vandaag!" />
+		<text name="tc_showTalk_throwResultBest_2" text="Bovenaan het bord, zeg!" />
+		<text name="tc_showTalk_throwResultBehind_1" text="De beste score vandaag is %d, van %s." />
+		<text name="tc_showThrow_optionGo" text="Een beurt spelen (%s)" />
+		<text name="tc_showThrow_optionHowTo" text="Hoe speel je het?" />
+		<text name="tc_showThrow_someone" text="iemand" />
+		<text name="tc_showThrow_ballIn" text="Raak! %d punten" />
+		<text name="tc_showThrow_ballMissed" text="Mis!" />
+		<text name="tc_showThrow_ballFoul" text="Over de lijn: die worp telt niet" />
+		<text name="tc_showThrow_section" text="Ballengooikraam" />
+		<text name="tc_showThrow_note" text="%s per beurt, tot %d:00" />
+		<text name="tc_showThrow_tip" text="Drie ballen per beurt op de emmers op de achterste tafel: voorste rij 1 punt, achterste 2, de middelste achteraan 3. Met %d punten of meer krijg je wat geld terug; de beste score van de dag om %d:00 wint een prijs." />
+		<text name="tc_showThrow_noScores" text="Vandaag heeft nog niemand gescoord" />
+		<text name="tc_showThrow_row" text="%d. %s" />
+		<text name="tc_showThrow_points" text="%d ptn" />
 		<text name="tc_breedersPen_title" text="Fokkers" />
 		<text name="tc_breeder_greet_1" text="Goedemorgen. Stamboomdieren, stuk voor stuk, van de beste lijnen die ik heb. Kijk maar eens." />
 		<text name="tc_breeder_greet_2" text="Je vindt nergens betere bij een dealer. Ze staan hier allemaal in de stal. Wat valt je op?" />
@@ -2538,7 +2583,7 @@
 		<text name="tc_help_doItYourself_2_title" text="Het veld" />
 		<text name="tc_help_doItYourself_2" text="Net als bij een contract in het basisspel werken jouw machines alleen op het veld van de klus zolang de klus loopt. Zodra de klus is afgerond, blijft het veld nog een tijdje voor je open (standaard tien minuten, de instelling voor de afwerkingstijd) zodat je de laatste dingen kunt opruimen; daarna wordt alles wat nog niet gedaan is voor je afgemaakt, zoals het basisspel zijn contracten afhandelt. Het veld van een ploeg is afgewerkt zodra hun klus klaar is." />
 		<text name="tc_help_doItYourself_3_title" text="De chauffeurs van je bedrijf" />
-		<text name="tc_help_doItYourself_3" text="Bij een bedrijf heeft een voertuig dat wordt bestuurd door een AI-helper, AutoDrive, Courseplay of Follow Me een van je medewerkers achter het stuur nodig. Bij het starten van een dergelijke klus moet je een inactieve medewerker kiezen. Deze medewerkers hebben al een vast salaris, dus er is geen uurloon voor helpers, en rijden levert ze ervaring op." />
+		<text name="tc_help_doItYourself_3" text="Bij een bedrijf heeft een voertuig dat wordt bestuurd door een AI-helper, AutoDrive, Courseplay of Follow Me een van je medewerkers achter het stuur nodig. Bij het starten van een dergelijke klus moet je een inactieve medewerker kiezen. Deze medewerkers hebben al een vast salaris, dus er is geen uurloon voor helpers, en rijden levert ze ervaring op. Zit je in de cabine, dan kun je in plaats daarvan Ikzelf kiezen: de AI rijdt met jou aan boord, gratis, en stopt zodra je uitstapt." />
 		<text name="tc_help_doItYourself_4_title" text="Machines aan het werk" />
 		<text name="tc_help_doItYourself_4" text="Machines die op pad zijn voor een contractklus kunnen niet worden bestuurd door AI-helpers, AutoDrive, Courseplay of Follow Me totdat ze terug zijn." />
 		<text name="tc_help_quality_title" text="Kwaliteit, betaling en mislukte opdrachten" />
@@ -2769,7 +2814,9 @@
 		<text name="tc_help_show_4_title" text="Prijzen" />
 		<text name="tc_help_show_4" text="Plaatsingen leveren een klein prijzengeld op en, nuttiger nog, reputatie en de goodwill van de gastboer, vooral de opperkampioen; een eervolle vermelding levert alleen de rozet op. De resultaten komen via de inbox, met een melding van de rozet en een melding op het scherm voor elke plaatsing (voor het vee, aangezien elke klasse in de ring wordt geplaatst)." />
 		<text name="tc_help_show_10_title" text="Stands en boeren" />
-		<text name="tc_help_show_10" text="Twee van de stands langs de ring hebben iemand achter een tafel: loop ernaartoe en druk op de activeringsknop. Bij de branchevereniging kan een bedrijf dat geen lid is, zich op de dag zelf aanmelden met 25% korting op het eerste jaar (leden krijgen een kopje thee). Bij de carrièrestand wijst de adviseur je naar de jongeren die net van hun opleiding komen en onder de partytenten aan weerszijden van de stand wachten. Loop naar een van hen toe en vraag wat voor auto ze mogen rijden, waar ze goed in zijn, welke certificaten ze hebben en welk salaris ze willen verdienen: als ze een opleiding aan een hogeschool hebben gevolgd, zijn ze bekwamer dan hun leeftijd doet vermoeden, en ze beginnen onder het gangbare tarief en blijven tevreden met die korting, waarbij ze pas om meer vragen naarmate ze beter worden (totdat de korting die de vaste medewerkers sowieso al accepteren groter is). Neem er direct een aan (hun eerste maandsalaris wordt dan uitbetaald, zoals te zien is in het tabblad Personeel); elk bedrijf kan solliciteren, wie het eerst komt, het eerst maalt, en degenen die niet worden aangenomen, gaan naar huis als de show voorbij is. Ze staan nooit in de kandidatenlijst van het tabblad Personeel. Ook enkele boeren lopen over het showterrein, waaronder de gastheer; Loop naar een van hen toe om een praatje te maken. Het eerste gesprek met elk van hen verbetert hun mening over jou een beetje, en als je vraagt of er werk is, bieden ze je misschien een baan aan op hun land, één keer per show." />
+		<text name="tc_help_show_10" text="Drie van de stands langs de ring hebben iemand achter een tafel: loop ernaartoe en druk op de activeringsknop. Bij de branchevereniging kan een bedrijf dat geen lid is, zich op de dag zelf aanmelden met 25% korting op het eerste jaar (leden krijgen een kopje thee). Bij de carrièrestand wijst de adviseur je naar de jongeren die net van hun opleiding komen en onder de partytenten aan weerszijden van de stand wachten. Loop naar een van hen toe en vraag wat voor auto ze mogen rijden, waar ze goed in zijn, welke certificaten ze hebben en welk salaris ze willen verdienen: als ze een opleiding aan een hogeschool hebben gevolgd, zijn ze bekwamer dan hun leeftijd doet vermoeden, en ze beginnen onder het gangbare tarief en blijven tevreden met die korting, waarbij ze pas om meer vragen naarmate ze beter worden (totdat de korting die de vaste medewerkers sowieso al accepteren groter is). Neem er direct een aan (hun eerste maandsalaris wordt dan uitbetaald, zoals te zien is in het tabblad Personeel); elk bedrijf kan solliciteren, wie het eerst komt, het eerst maalt, en degenen die niet worden aangenomen, gaan naar huis als de show voorbij is. Ze staan nooit in de kandidatenlijst van het tabblad Personeel. Ook enkele boeren lopen over het showterrein, waaronder de gastheer; Loop naar een van hen toe om een praatje te maken. Het eerste gesprek met elk van hen verbetert hun mening over jou een beetje, en als je vraagt of er werk is, bieden ze je misschien een baan aan op hun land, één keer per show." />
+		<text name="tc_help_show_14_title" text="De ballengooikraam" />
+		<text name="tc_help_show_14" text="De derde stand met iemand achter een tafel, aan het eind van de rij het dichtst bij de ingang, is een kermiskraam: drie ballen per beurt om in de emmers op de tafel achter in de kraam te gooien: de voorste rij 1 punt, de achterste 2 en de middelste achteraan 3. Elke speler kan een beurt nemen, met of zonder bedrijf. Praat met de kraamhouder om te betalen en de ballen worden op tafel gelegd: pak er een, houd Gooien ingedrukt om harder te gooien (een cirkel vult zich terwijl je vasthoudt) en laat los om te gooien. Gooi vanaf jouw kant van de tafel: een worp van over de tafel telt niet. Een goede score levert meteen wat geld terug op. De boeren en bezoekers nemen gedurende de dag ook hun beurt, en het tabblad Landbouwshow houdt het klassement van de dag bij, met jouw beste beurt erop; de beste score om 16:00 wint een prijs bij de uitslagen van de show. Eén beurt tegelijk, en de kraam sluit om 16:00." />
 		<text name="tc_help_show_5_title" text="Meedoen" />
 		<text name="tc_help_show_5" text="Elk bedrijf wordt uitgenodigd om mee te doen, als een 'Deelnemen aan de show'-taak op het tabblad 'Werk' voor de showdag. Het is voldoende om ergens op het terrein te verschijnen tijdens de showuren, en je wint daarmee een beetje goodwill van de gastheer; afwezig zijn kost niets. Als het land van de boer van eigenaar wisselt, wordt de show geannuleerd." />
 		<text name="tc_help_cat_auctions" text="Machineveilingen" />

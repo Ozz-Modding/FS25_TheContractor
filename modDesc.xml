@@ -848,6 +848,10 @@ Credits:
                     <text text="$l10n_tc_help_show_10"/>
                 </paragraph>
                 <paragraph>
+                    <title text="$l10n_tc_help_show_14_title"/>
+                    <text text="$l10n_tc_help_show_14"/>
+                </paragraph>
+                <paragraph>
                     <title text="$l10n_tc_help_show_12_title"/>
                     <text text="$l10n_tc_help_show_12"/>
                 </paragraph>

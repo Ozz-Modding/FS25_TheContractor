@@ -1,6 +1,7 @@
 -- Vanilla's AI restart after a load: skipped for a contract job's vehicle
 -- (Dispatch resumes the job itself), left alone for a staff driver's
--- helper and anyone else's. AIFieldWorker is cut down to the restart in
+-- helper and anyone else's. 206: skipped for a vehicle the player was
+-- driving themselves when it was saved. AIFieldWorker is cut down to the restart in
 -- its onUpdate, as in ../Reference/FS25_Lua.
 
 local function setup()
@@ -26,6 +27,7 @@ local function setup()
 
     world.workers = {}
     world.bindings = {}
+    world.selfDriven = {}
     world.jobs = {}
     -- Saved equipment is only turned into object ids when something asks
     -- for a binding (Drivers:getBinding -> resolveSavedVehicles), as on the
@@ -45,6 +47,9 @@ local function setup()
                 end
                 world.unresolved = {}
                 return world.bindings[vehicle.id]
+            end,
+            wasSelfDrivenAtSave = function(_, vehicle)
+                return world.selfDriven[vehicle.id] == true
             end,
         },
         Jobs = {
@@ -113,6 +118,17 @@ test("a staff driver's helper restarts as vanilla does", function()
     AIFieldWorker.onUpdate(vehicle, 16)
 
     assertEquals(#world.startRequests, 1)
+end)
+
+test("a vehicle the player was driving themselves isn't restarted", function()
+    local world = setup()
+    local vehicle = addVehicle(world)
+    world.selfDriven[vehicle.id] = true
+
+    AIFieldWorker.onUpdate(vehicle, 16)
+
+    assertEquals(#world.startRequests, 0)
+    assertEquals(vehicle.spec_aiFieldWorker.pendingAIFieldWorkerStart, false, "not tried again next frame")
 end)
 
 test("a helper on a vehicle that's on no job restarts as vanilla does", function()

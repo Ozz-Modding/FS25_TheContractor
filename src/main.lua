@@ -126,11 +126,15 @@ source(TheContractor.dir .. "src/util/TCShowCandidates.lua")
 source(TheContractor.dir .. "src/util/TCShowCandidateWorld.lua")
 source(TheContractor.dir .. "src/util/TCPloughRepWorld.lua")
 source(TheContractor.dir .. "src/util/TCShowStewardWorld.lua")
+source(TheContractor.dir .. "src/util/TCShowThrow.lua")
+source(TheContractor.dir .. "src/util/TCShowBall.lua")
+source(TheContractor.dir .. "src/util/TCShowThrowWorld.lua")
 source(TheContractor.dir .. "src/util/TCAuctionAttendance.lua")
 source(TheContractor.dir .. "src/util/TCLotInspections.lua")
 source(TheContractor.dir .. "src/util/TCAuctionLotHud.lua")
 source(TheContractor.dir .. "src/util/TCProtestLayout.lua")
 source(TheContractor.dir .. "src/util/TCProtestCrowd.lua")
+source(TheContractor.dir .. "src/util/TCCrowdSound.lua")
 source(TheContractor.dir .. "src/util/TCFallenTreeBlocks.lua")
 source(TheContractor.dir .. "src/util/TCJobHotspots.lua")
 source(TheContractor.dir .. "src/util/TCJobHud.lua")
@@ -229,6 +233,7 @@ source(TheContractor.dir .. "src/business/ShowStands.lua")
 source(TheContractor.dir .. "src/business/ShowDayOff.lua")
 source(TheContractor.dir .. "src/business/BreedersPen.lua")
 source(TheContractor.dir .. "src/business/ShowDealers.lua")
+source(TheContractor.dir .. "src/business/ShowThrow.lua")
 source(TheContractor.dir .. "src/business/AuctionSale.lua")
 source(TheContractor.dir .. "src/business/Agency.lua")
 source(TheContractor.dir .. "src/util/TCOwnFieldJobs.lua")
@@ -356,6 +361,7 @@ source(TheContractor.dir .. "src/events/TCShowTalkEvent.lua")
 source(TheContractor.dir .. "src/events/TCBreedersPenEvent.lua")
 source(TheContractor.dir .. "src/events/TCBreederBuyEvent.lua")
 source(TheContractor.dir .. "src/events/TCShowDealersEvent.lua")
+source(TheContractor.dir .. "src/events/TCShowThrowEvent.lua")
 source(TheContractor.dir .. "src/events/TCShowDealerBuyEvent.lua")
 source(TheContractor.dir .. "src/events/TCPloughPlotEvent.lua")
 source(TheContractor.dir .. "src/events/TCAgencyEvent.lua")
@@ -543,6 +549,10 @@ function TheContractor:loadMap()
     -- has the first.
     self.ShowDealers = TheContractorShowDealers.new()
     self.ShowDealers:register(self.Show)
+    -- 205: the ball-throwing stall, its leaderboard a competition (last,
+    -- so its prize comes after the show's own classes).
+    self.ShowThrow = TheContractorShowThrow.new()
+    self.ShowThrow:register(self.Show)
     -- 139: bids and the sale.
     self.AuctionSale = TheContractorAuctionSale.new()
     self.AuctionSale:register(self.Inbox)
@@ -729,6 +739,7 @@ function TheContractor:loadMap()
     TCIdleStaff.registerConsoleCommands()
     TCDebris.registerConsoleCommands()
     TCAuctionCrowd.registerConsoleCommands()
+    TCCrowdSound.registerConsoleCommands()
     TheContractorProtest.registerConsoleCommands()
     TheContractorAuctionSite.registerConsoleCommands()
     TheContractorAuctionSigns.registerConsoleCommands()
@@ -743,6 +754,7 @@ function TheContractor:loadMap()
     TheContractorShowDayOff.registerConsoleCommands()
     TheContractorBreedersPen.registerConsoleCommands()
     TheContractorShowDealers.registerConsoleCommands()
+    TheContractorShowThrow.registerConsoleCommands()
     TCShowAnimals.registerConsoleCommands()
     -- 168: the ploughing match's scoring spike.
     TCPloughTrial.registerConsoleCommands()
@@ -834,6 +846,7 @@ function TheContractor:loadFromXMLFile()
     self.ShowDayOff:loadFromXMLFile(xmlFile)
     self.BreedersPen:loadFromXMLFile(xmlFile)
     self.ShowDealers:loadFromXMLFile(xmlFile)
+    self.ShowThrow:loadFromXMLFile(xmlFile)
     self.AuctionSale:loadFromXMLFile(xmlFile)
     TCCalendarChange.loadFromXMLFile(xmlFile)
     TCCalendarHistory.loadFromXMLFile(xmlFile)
@@ -947,6 +960,7 @@ function TheContractor:saveToXmlFile()
     tc.ShowDayOff:saveToXmlFile(xmlFile)
     tc.BreedersPen:saveToXmlFile(xmlFile)
     tc.ShowDealers:saveToXmlFile(xmlFile)
+    tc.ShowThrow:saveToXmlFile(xmlFile)
     tc.AuctionSale:saveToXmlFile(xmlFile)
     TCCalendarChange.saveToXmlFile(xmlFile)
     TCCalendarHistory.saveToXmlFile(xmlFile)
@@ -1038,6 +1052,10 @@ function TheContractor:deleteMap()
     end
     if self.BreedersPen ~= nil then
         self.BreedersPen:delete()
+    end
+    -- 205: a go's balls.
+    if self.ShowThrow ~= nil then
+        self.ShowThrow:delete()
     end
 
     if self.JobGeneration ~= nil then
@@ -1165,6 +1183,8 @@ function TheContractor:deleteMap()
     TCShowAnimalAnimation.reset()
     -- 151: a protest's people, placards, blocks and markers.
     TCProtestCrowd.reset()
+    -- The crowd's noise (the site's and protests').
+    TCCrowdSound.reset()
     -- 107: the traffic blocks on fallen trees' roads.
     TCFallenTreeBlocks.reset()
 
@@ -1293,6 +1313,11 @@ function TheContractor:update(dt)
     if self.ShowLivestock ~= nil and g_currentMission:getIsServer() then
         self.ShowLivestock:update(dt)
     end
+    -- 205: the ball-throwing stall's go and its farmers' and visitors'
+    -- goes (server).
+    if self.ShowThrow ~= nil and g_currentMission:getIsServer() then
+        self.ShowThrow:update(dt)
+    end
     -- The drop-off zone's parked trailer, following the scene (server).
     TCShowDisplayTrailer.update(dt)
     -- 169: the ploughing match's path, kit and painting (server), its
@@ -1335,12 +1360,14 @@ function TheContractor:update(dt)
     end
     -- 134: an auction crowd, if one's up (clients only).
     TCAuctionCrowd.update(dt)
-    -- 140: the auction site's props and crowd sound, following its scene
+    -- 140: the auction site's props, following its scene
     -- (every machine; a server without a client loads only what collides).
     TCAuctionProps.update(dt)
     -- 151: a protest's people and placards (clients), blocks (every
     -- machine) and markers (its farm's players).
     TCProtestCrowd.update(dt)
+    -- The crowd's noise round the site and protests (clients only).
+    TCCrowdSound.update(dt)
 
     -- 088: map markers on the fields of jobs due this month.
     TCJobHotspots.update(dt)

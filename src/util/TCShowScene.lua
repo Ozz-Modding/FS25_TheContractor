@@ -20,7 +20,10 @@
 --     and a stallholder behind it (layOut's stalls), the visitors stood
 --     wider so a player can reach the table. 195: the gazebos either side
 --     of the careers stand (getCandidateStands) hold its candidates
---     (layOut's candidates), two each, with no visitors in front.
+--     (layOut's candidates), two each, with no visitors in front. 205: the
+--     first is the ball-throwing stall (layOutThrowStall): its table at the
+--     front, buckets inside, the stallholder to one side and a chalkboard
+--     beside it.
 --   171's farmers' spots (layOut's mingles): the ringside places the
 --     spectators didn't take, where farmers at the show stand.
 --   182's results board: the auction's chalkboard with a RESULTS face, in
@@ -206,6 +209,8 @@ TCShowScene.SIZES = {
     board = { width = 1.4, length = 0.7 },
     -- 192: the sponsor's banner (its pole and the banner beside it).
     sponsorBanner = { width = 1.5, length = 0.3 },
+    -- 205: a bucket at the ball-throwing stall (its rim's width).
+    throwBucket = { width = 0.3, length = 0.3 },
 }
 
 -- 182: the results board, the auction's chalkboard (i3d/auctionBoard.i3d)
@@ -244,8 +249,42 @@ TCShowScene.DROP_OFF_SIGN = { out = 1.0, back = 0.5 }
 -- behind it, the stallholder. Its visitors stand this much further apart
 -- than at another stand, so there's room at the table.
 TCShowScene.STALL = { tableIn = 0.5, holderIn = 1.3, visitorSpread = 2.3 }
--- The stalls, in the order they're given stands.
-TCShowScene.STALL_ROLES = { "association", "careers" }
+-- The stalls, in the order they're given stands. 205: the ball-throwing
+-- stall last, on the first stand (getStallStands).
+TCShowScene.STALL_ROLES = { "association", "careers", "throw" }
+-- 205: the ball-throwing stall's role.
+TCShowScene.THROW_ROLE = "throw"
+-- 205: inside the ball-throwing stall's gazebo (layOutThrowStall), metres
+-- `along` the row (d) from its middle and `in` from its front edge, as the
+-- other stalls' table and holder (STALL). The stallholder stands to one
+-- side behind the table, clear of the buckets. The throwing line is the
+-- front table's front edge (lineIn). Three balls are put on the table at
+-- `balls` (dropped from ballDrop above the table's ground, onto it). The
+-- buckets stand on the gazebo's own trestle table at its back (raise: its
+-- top, genAuctionPropsI3d.py's gazeboShapes; on the stand's ground: the
+-- user's call, 2026-12-09, all on the table), two rows of three: the
+-- front row worth 1, the back row 2, the middle one at the back 3. The
+-- chalkboard (the model's board09: the price
+-- and how to play) stands beside the gazebo towards the entrance, facing
+-- the lane.
+TCShowScene.THROW_STALL = {
+    holderAlong = 1.15,
+    holderIn = 1.3,
+    lineIn = 0.05,
+    balls = { along = { -0.3, 0, 0.3 }, ["in"] = 0.5 },
+    ballDrop = 1.1,
+    targets = {
+        { points = 1, along = -0.5, ["in"] = 2.02, raise = 0.76, onStand = true },
+        { points = 1, along = 0, ["in"] = 2.02, raise = 0.76, onStand = true },
+        { points = 1, along = 0.5, ["in"] = 2.02, raise = 0.76, onStand = true },
+        { points = 2, along = -0.5, ["in"] = 2.38, raise = 0.76, onStand = true },
+        { points = 3, along = 0, ["in"] = 2.38, raise = 0.76, onStand = true },
+        { points = 2, along = 0.5, ["in"] = 2.38, raise = 0.76, onStand = true },
+    },
+    boardAlong = -2.4,
+    boardIn = 0.2,
+    board = 9,
+}
 -- 195: the careers stand's candidates (layOut's candidates), under the
 -- gazebos either side of it: perStand of them a gazebo, `apart` metres
 -- side by side, `inFromFront` in from its front edge, facing the lane.
@@ -1353,9 +1392,11 @@ end
 -- 171: which of count stands (by their index along the row) are stalls
 -- (pure): role -> index. The second and fourth of four or more, so they're
 -- spread down the row, else the first ones; a role with no stand left is
--- missing.
+-- missing. 205: the ball-throwing stall on the first of four or more (the
+-- one nothing else uses: 195's candidates are either side of the
+-- careers stand), none with fewer.
 function TCShowScene.getStallStands(count)
-    local indices = count >= 4 and { 2, 4 } or { 1, 2 }
+    local indices = count >= 4 and { 2, 4, 1 } or { 1, 2 }
     local stalls = {}
     for i, role in ipairs(TCShowScene.STALL_ROLES) do
         local index = indices[i]
@@ -1813,13 +1854,60 @@ function TCShowScene.layOutRingBales(scene, areas, result)
     end
 end
 
--- Lays the arena out (pure). Returns { props, spots, sounds, stalls,
+-- 205: the ball-throwing stall inside its gazebo (pure): its stallholder
+-- to one side (result.stalls), its buckets (props "throwBucket", each with
+-- its points, `raise` above its ground and, for the one on the gazebo's
+-- trestle table, baseOf: the stand's footprint, whose ground the gazebo
+-- stands on), its chalkboard beside it, and result.throw = {
+--   line = { x, z, nx, nz }: the throwing line (the front table's front
+--     edge) and the way out of the stall to the lane, a unit vector,
+--   targets = { { points, x, z, prop } } (prop: the bucket's),
+--   balls = { { x, z } }: where each ball's put on the table,
+--   tableProp: the front table's prop (its ground the balls' too),
+--   x, z: the front table's middle,
+-- }.
+function TCShowScene.layOutThrowStall(scene, frame, stand, frontEdge, facing, standProp, tableProp, result)
+    local T = TCShowScene.THROW_STALL
+    local size = TCShowScene.SIZES.throwBucket
+    local function at(along, inFromFront)
+        return toWorld(scene, frame.uAt(stand.d + along), frontEdge + inFromFront)
+    end
+    local hx, hz = at(T.holderAlong, T.holderIn)
+    table.insert(result.stalls, { role = TCShowScene.THROW_ROLE, x = hx, z = hz, yaw = facing })
+    local lx, lz = at(0, T.lineIn)
+    local ox, oz = at(0, T.lineIn - 1)
+    local throw = { line = { x = lx, z = lz, nx = ox - lx, nz = oz - lz }, targets = {}, balls = {},
+        tableProp = tableProp, x = tableProp.x, z = tableProp.z }
+    for _, target in ipairs(T.targets) do
+        local x, z = at(target.along, target["in"])
+        local prop = { kind = "throwBucket", x = x, z = z, yaw = facing, width = size.width, length = size.length,
+            points = target.points, raise = target.raise }
+        if target.onStand then
+            prop.baseOf = { x = standProp.x, z = standProp.z, yaw = standProp.yaw, width = standProp.width,
+                length = standProp.length }
+        end
+        table.insert(result.props, prop)
+        table.insert(throw.targets, { points = target.points, x = x, z = z, prop = prop })
+    end
+    for _, along in ipairs(T.balls.along) do
+        local x, z = at(along, T.balls["in"])
+        table.insert(throw.balls, { x = x, z = z })
+    end
+    local bx, bz = at(T.boardAlong, T.boardIn)
+    local board = TCShowScene.SIZES.board
+    table.insert(result.props, { kind = "board", x = bx, z = bz, yaw = facing, width = board.width,
+        length = board.length, board = T.board })
+    result.throw = throw
+end
+
+-- Lays the arena out (pure). Returns { props, spots, stalls,
 -- mingles }, empty for a scene that isn't the show's. 171: stalls { role,
 -- x, z, yaw (the stallholder, facing the lane) }, mingles { x, z, yaw }
 -- (farmers' spots, kept off the crowd's). 195: candidates { x, z, yaw }
--- (the careers stand's candidates' places, by their showSpot).
+-- (the careers stand's candidates' places, by their showSpot). 205: throw
+-- (the ball-throwing stall's, layOutThrowStall), or nil without one.
 function TCShowScene.layOut(scene)
-    local result = { props = {}, spots = {}, sounds = {}, stalls = {}, mingles = {}, candidates = {} }
+    local result = { props = {}, spots = {}, stalls = {}, mingles = {}, candidates = {} }
     if not TCShowScene.isShowDressing(scene) then
         return result
     end
@@ -1954,9 +2042,13 @@ function TCShowScene.layOut(scene)
         local facing = yawOf(scene, 0, -1)
         local role = stallIndices[i]
         -- 182: a stall's gazebo carries its sign (TCAuctionProps.setStandSign).
-        add("stand", stand.d, stand.v, facing, { stall = role })
+        local standProp = add("stand", stand.d, stand.v, facing, { stall = role })
         local frontEdge = stand.v - TCShowScene.STANDS.depth * 0.5
-        if role ~= nil then
+        if role == TCShowScene.THROW_ROLE then
+            -- 205: the ball-throwing stall.
+            local tableProp = add("standTable", stand.d, frontEdge + S.tableIn, facing, { stall = role })
+            TCShowScene.layOutThrowStall(scene, frame, stand, frontEdge, facing, standProp, tableProp, result)
+        elseif role ~= nil then
             add("standTable", stand.d, frontEdge + S.tableIn, facing, { stall = role })
             local x, z = toWorld(scene, frame.uAt(stand.d), frontEdge + S.holderIn)
             table.insert(result.stalls, { role = role, x = x, z = z, yaw = facing })
@@ -2023,9 +2115,5 @@ function TCShowScene.layOut(scene)
             end
         end
     end
-
-    -- The murmur, from the ring.
-    local mx, mz = toWorld(scene, frame.uAt((ring.dFrom + ring.dTo) * 0.5), 0)
-    table.insert(result.sounds, { x = mx, z = mz })
     return result
 end

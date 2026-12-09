@@ -130,6 +130,15 @@ function TCAutoDrive.onUpdateTick(vehicle, superFunc, dt, ...)
         return superFunc(vehicle, dt, ...)
     end
 
+    -- 206: autostart resuming a vehicle the player was driving themselves
+    -- when saved, with nobody in the cab now. Stopped quietly.
+    if drivers:wasSelfDrivenAtSave(vehicle) then
+        TCLog.info("TheContractor: stopped AutoDrive on '%s', its player isn't in the cab", vehicle:getFullName())
+        vehicle.ad.isStoppingWithError = true
+        vehicle:stopAutoDrive()
+        return superFunc(vehicle, dt, ...)
+    end
+
     local refusal = drivers:getServerStartRefusal(vehicle)
     if refusal ~= nil then
         TCLog.info("TheContractor: stopped AutoDrive on '%s' (%s)", vehicle:getFullName(), refusal)

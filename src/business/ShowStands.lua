@@ -273,7 +273,8 @@ end
 -- personId: the farmer, for TALK and ASK. Returns an ANSWER and a value
 -- (the offer's job id, what joining cost, how many candidates came; 0 for
 -- none).
--- extra (190): { classKey, animalKey } for an animal's entry.
+-- extra (190): { classKey, animalKey } for an animal's entry; 205: and
+-- connection, the asking player's (nil for the host's own).
 function TheContractorShowStands:handleRequest(farmId, request, personId, extra)
     if not g_currentMission:getIsServer() then
         return ANSWER.CLOSED, 0
@@ -297,6 +298,13 @@ function TheContractorShowStands:handleRequest(farmId, request, personId, extra)
         return self:visitCareers(farmId)
     elseif request == REQUEST.HIRE then
         return self:hireCandidate(farmId, personId)
+    elseif request == REQUEST.THROW then
+        -- 205: a go at the ball-throwing stall, for the player asking.
+        local stall = getTC().ShowThrow
+        if stall == nil then
+            return ANSWER.CLOSED, 0
+        end
+        return stall:startGo(farmId, extra ~= nil and extra.connection or nil)
     elseif request == REQUEST.TAKE_PLOT then
         return self:takePlot(farmId, personId)
     elseif request == REQUEST.ENTER_WORKER then
@@ -745,6 +753,7 @@ function TheContractorShowStands:describe(farmId, context)
             #notes > 0 and (" (" .. table.concat(notes, ", ") .. ")") or ""))
     end
     local stallNames = { association = "The trade association's stall", careers = "The careers stall",
+        [TCShowScene.THROW_ROLE] = "The ball-throwing stall",
         [TCShowScene.PLOUGH_DESK_ROLE] = "The ploughing match secretary's table, by the plots",
         [TCShowScene.LIVESTOCK_DESK_ROLE] = "The livestock steward's table, by the drop-off zone" }
     for _, stall in ipairs(stalls) do

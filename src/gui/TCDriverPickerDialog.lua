@@ -5,6 +5,10 @@
 -- highlighted row, so it's up/down plus accept on a gamepad. Assign sends
 -- TCAssignDriverEvent, then runs the start that was held back. Same
 -- MessageDialog shape as TCAdvertisingDialog.
+--
+-- 206: when the player starting it is in the vehicle, "Myself" is the first
+-- row: the AI drives with them in the cab. It's offered even with no staff
+-- free.
 
 TCDriverPickerDialog = {}
 local TCDriverPickerDialog_mt = Class(TCDriverPickerDialog, MessageDialog)
@@ -15,8 +19,29 @@ function TCDriverPickerDialog.register()
     TCDriverPickerDialog.INSTANCE = dialog
 end
 
+-- The picker's rows: "Myself" first if the local player's in the vehicle
+-- (206), then the available workers by name.
+function TCDriverPickerDialog.getRows(vehicle, workers)
+    local rows = {}
+    if TheContractorDrivers.isLocalPlayerIn(vehicle) then
+        table.insert(rows, { isSelf = true })
+    end
+    local sorted = {}
+    for _, worker in ipairs(workers) do
+        table.insert(sorted, worker)
+    end
+    table.sort(sorted, function(a, b)
+        return a.name < b.name
+    end)
+    for _, worker in ipairs(sorted) do
+        table.insert(rows, { worker = worker })
+    end
+    return rows
+end
+
 -- vehicle is the root vehicle; onPicked() runs the held-back start once the
--- assign request is on its way. With no idle staff it's refused outright.
+-- assign request is on its way. With no idle staff, and no "Myself", it's
+-- refused outright.
 function TCDriverPickerDialog.show(vehicle, onPicked)
     local dialog = TCDriverPickerDialog.INSTANCE
     if dialog == nil then
@@ -26,8 +51,8 @@ function TCDriverPickerDialog.show(vehicle, onPicked)
     local farmId = vehicle:getOwnerFarmId()
     -- 097: not anyone who's gone home.
     local staff = g_currentMission.TheContractor.Staff
-    local workers = staff:getAvailableWorkers(farmId)
-    if #workers == 0 then
+    local rows = TCDriverPickerDialog.getRows(vehicle, staff:getAvailableWorkers(farmId))
+    if #rows == 0 then
         local idle = staff:getIdleWorkers(farmId)
         local backFirst = TheContractorBreaks.getFirstBack(idle, TheContractorWorkingHours.getNow())
         if backFirst ~= nil then
@@ -39,13 +64,10 @@ function TCDriverPickerDialog.show(vehicle, onPicked)
         end
         return
     end
-    table.sort(workers, function(a, b)
-        return a.name < b.name
-    end)
 
     dialog.vehicle = vehicle
     dialog.farmId = farmId
-    dialog.workers = workers
+    dialog.rows = rows
     dialog.onPicked = onPicked
     g_gui:showDialog("TCDriverPickerDialog")
 end
@@ -55,7 +77,7 @@ function TCDriverPickerDialog.new(target, customMt)
 
     self.vehicle = nil
     self.farmId = nil
-    self.workers = {}
+    self.rows = {}
     self.onPicked = nil
     self.selectedIndex = 1
 
@@ -96,19 +118,27 @@ function TCDriverPickerDialog:onClose()
     TCDriverPickerDialog:superClass().onClose(self)
 
     self.vehicle = nil
-    self.workers = {}
+    self.rows = {}
     self.onPicked = nil
 end
 
 function TCDriverPickerDialog:getNumberOfItemsInSection(list, section)
-    return #self.workers
+    return #self.rows
 end
 
 function TCDriverPickerDialog:populateCellForItemInSection(list, section, index, cell)
-    local worker = self.workers[index]
-    if worker == nil then
+    local row = self.rows[index]
+    if row == nil then
         return
     end
+    if row.isSelf then
+        cell:getAttribute("name"):setText(g_i18n:getText("tc_drivers_picker_myself"))
+        cell:getAttribute("workSpeed"):setText("-")
+        cell:getAttribute("tier"):setText("-")
+        return
+    end
+
+    local worker = row.worker
 
     cell:getAttribute("name"):setText(worker.name)
     cell:getAttribute("workSpeed"):setText(tostring(worker.workSpeed))
@@ -126,15 +156,19 @@ function TCDriverPickerDialog:onListSelectionChanged(list, section, index)
 end
 
 function TCDriverPickerDialog:onClickOk()
-    local worker = self.workers[self.selectedIndex]
-    if worker == nil or self.vehicle == nil then
+    local row = self.rows[self.selectedIndex]
+    if row == nil or self.vehicle == nil then
         return true
     end
 
     local vehicleId = TheContractorDrivers.getVehicleKey(self.vehicle)
     local onPicked = self.onPicked
 
-    g_client:getServerConnection():sendEvent(TCAssignDriverEvent.new(self.farmId, worker.id, vehicleId))
+    if row.isSelf then
+        g_client:getServerConnection():sendEvent(TCAssignDriverEvent.new(self.farmId, nil, vehicleId, true))
+    else
+        g_client:getServerConnection():sendEvent(TCAssignDriverEvent.new(self.farmId, row.worker.id, vehicleId))
+    end
 
     self:close()
     if onPicked ~= nil then

@@ -1,7 +1,8 @@
 -- A player at the show (171) talks to a farmer, asks them for work, joins
 -- the association at its stall or leaves their details at the careers
--- stand: client -> server as a request, the server's answer back to that
--- client alone (as TCConsoleEvent's). The server checks everything again
+-- stand (205: or has a go at the ball-throwing stall): client -> server as
+-- a request, the server's answer back to that client alone (as
+-- TCConsoleEvent's). The server checks everything again
 -- (ShowStands:handleRequest); the visits themselves reach every machine in
 -- TCShowStandsEvent. The host's own requests never come through here
 -- (TCShowStandsWorld.request calls the server directly).
@@ -101,6 +102,7 @@ function TCShowTalkEvent:run(connection)
         return
     end
     local answer, value = tc.ShowStands:handleRequest(self.farmId, self.request,
-        self.personId > 0 and self.personId or nil, { classKey = self.classKey, animalKey = self.animalKey })
+        self.personId > 0 and self.personId or nil, { classKey = self.classKey, animalKey = self.animalKey,
+            connection = connection })
     connection:sendEvent(TCShowTalkEvent.newAnswer(self.request, self.token, answer, value))
 end

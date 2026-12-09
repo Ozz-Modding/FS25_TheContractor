@@ -502,6 +502,8 @@
 		<text name="finance_tcAuctionPurchase" text="Maskinauktioner" />
 		<text name="tc_moneyType_showPrizes" text="Udstillingspræmier" />
 		<text name="finance_tcShowPrizes" text="Udstillingspræmier" />
+		<text name="tc_moneyType_showGames" text="Tivolispil" />
+		<text name="finance_tcShowGames" text="Tivolispil" />
 		<text name="tc_moneyType_breederStock" text="Avlsdyr" />
 		<text name="finance_tcBreederStock" text="Avlsdyr" />
 		<text name="tc_staff_viewRoster" text="Dine medarbejdere" />
@@ -710,6 +712,9 @@
 		<text name="tc_drivers_noCompany" text="Kunne ikke tildele en chauffør til %s: Du har ikke et firma." />
 		<text name="tc_drivers_alreadyHasDriver" text="%s har allerede en chauffør." />
 		<text name="tc_drivers_workerUnavailable" text="Kunne ikke tildele en chauffør til %s: Den arbejder er ikke længere ledig." />
+		<text name="tc_drivers_picker_myself" text="Mig selv" />
+		<text name="tc_drivers_notInCab" text="Kunne ikke tildele en chauffør til %s: Du skal sidde i førerhuset for selv at køre den." />
+		<text name="tc_drivers_selfLeftCab" text="%s stoppede: Du forlod førerhuset." />
 		<text name="tc_allocation_title" text="Alloker: %s" />
 		<text name="tc_allocation_myself" text="Mig selv" />
 		<text name="tc_allocation_crew" text="Besætning: %s" />
@@ -1160,6 +1165,46 @@
 		<text name="tc_showTalk_stewardRefused_1" text="Beklager, jeg kan ikke tage det. %s" />
 		<text name="tc_showTalk_stewardLater_1" text="Ingen problemer. Jeg er her, indtil den sidste klasse er tilmeldt." />
 		<text name="tc_showTalk_stewardLater_2" text="Du har ret. Held og lykke i dag!" />
+		<text name="tc_show_throw" text="Rekord i boldkast" />
+		<text name="tc_showStands_name_throw" text="Standholder" />
+		<text name="tc_showTalk_prompt_throw" text="Besøg boldkaststanden" />
+		<text name="tc_showTalk_throwGreet_1" text="Kom nærmere, kom nærmere! Tre bolde for %s: få dem i spandene, og jo længere tilbage spanden står, jo mere er den værd." />
+		<text name="tc_showTalk_throwGreet_2" text="Tør du prøve? Tre bolde for %s, et, to eller tre point pr. spand." />
+		<text name="tc_showTalk_throwGreet_3" text="Tre bolde, %s pr. omgang! Ingen går herfra uden at prøve." />
+		<text name="tc_showTalk_throwBest_1" text="Dagens bedste er %d, af %s." />
+		<text name="tc_showTalk_throwNoBest_1" text="Ingen har scoret endnu i dag, så alt er åbent." />
+		<text name="tc_showTalk_throwHowTo_1" text="Tag en bold fra bordet, hold inde for at kaste hårdere og slip for at kaste. Bliv på din side af bordet: læner du dig ind over det, tæller det ikke. Med %d point eller mere får du lidt penge tilbage, og dagens bedste kl. %d:00 vinder en præmie." />
+		<text name="tc_showTalk_throwStarted_1" text="Værsgo, tre bolde på bordet. Hold inde for at kaste hårdere, slip for at kaste, og bliv på din side af bordet!" />
+		<text name="tc_showTalk_throwStarted_2" text="Tre bolde, alle sammen dine. Tag en, hold inde for et hårdere kast og slip. Held og lykke!" />
+		<text name="tc_showTalk_throwBusy_1" text="Vent lidt, %s er i gang. Du er den næste!" />
+		<text name="tc_showTalk_throwBusy_2" text="Et øjeblik, %s kaster. Se og lær!" />
+		<text name="tc_showTalk_throwYours_1" text="Dine bolde ligger på bordet, kom bare i gang!" />
+		<text name="tc_showTalk_throwClosed_1" text="Jeg har desværre lukket for i dag: præmierne bliver uddelt." />
+		<text name="tc_showTalk_throwCantAfford_1" text="Beklager, du mangler lidt til en omgang." />
+		<text name="tc_showTalk_throwLater_1" text="Kom tilbage og prøv senere!" />
+		<text name="tc_showTalk_throwLater_2" text="Ingen problemer. Spandene står her stadig." />
+		<text name="tc_showTalk_throwResultNone_1" text="Ikke din dag, intet i spandene. Bedre held næste gang!" />
+		<text name="tc_showTalk_throwResultNone_2" text="Åh, tæt på! Desværre ikke et eneste point." />
+		<text name="tc_showTalk_throwResult_1" text="%d point, slet ikke dårligt!" />
+		<text name="tc_showTalk_throwResult_2" text="Det giver %d point. Flot kastet!" />
+		<text name="tc_showTalk_throwResultPrize_1" text="%d point, det giver præmie! Her er %s tilbage." />
+		<text name="tc_showTalk_throwResultPrize_2" text="Se lige der, %d point! %s tilbage til dig." />
+		<text name="tc_showTalk_throwResultFoul_1" text="Men du var over stregen ved %d af dem, og de tæller ikke." />
+		<text name="tc_showTalk_throwResultBest_1" text="Og det er dagens bedste!" />
+		<text name="tc_showTalk_throwResultBest_2" text="Øverst på tavlen, minsandten!" />
+		<text name="tc_showTalk_throwResultBehind_1" text="Dagens bedste er %d, af %s." />
+		<text name="tc_showThrow_optionGo" text="Tag en omgang (%s)" />
+		<text name="tc_showThrow_optionHowTo" text="Hvordan spiller man?" />
+		<text name="tc_showThrow_someone" text="nogen" />
+		<text name="tc_showThrow_ballIn" text="I! %d point" />
+		<text name="tc_showThrow_ballMissed" text="Forbi!" />
+		<text name="tc_showThrow_ballFoul" text="Over stregen: det kast tæller ikke" />
+		<text name="tc_showThrow_section" text="Boldkaststand" />
+		<text name="tc_showThrow_note" text="%s pr. omgang, indtil kl. %d:00" />
+		<text name="tc_showThrow_tip" text="Tre bolde pr. omgang mod spandene på det bageste bord: forreste række 1 point, bagerste 2, den midterste bagerst 3. Med %d point eller mere får du lidt penge tilbage; dagens bedste kl. %d:00 vinder en præmie." />
+		<text name="tc_showThrow_noScores" text="Ingen har scoret endnu i dag" />
+		<text name="tc_showThrow_row" text="%d. %s" />
+		<text name="tc_showThrow_points" text="%d p" />
 		<text name="tc_breedersPen_title" text="Opdrættere" />
 		<text name="tc_breeder_greet_1" text="Godmorgen. Stamtavle, hver og en af dem, fra de bedste linjer, jeg har. Se lige." />
 		<text name="tc_breeder_greet_2" text="Du finder ikke bedre hos nogen forhandler. De er alle i folden her. Hvad fanger dit øje?" />
@@ -2538,7 +2583,7 @@
 		<text name="tc_help_doItYourself_2_title" text="Marken" />
 		<text name="tc_help_doItYourself_2" text="Ligesom med en basisspilskontrakt arbejder dine maskiner kun på jobbets mark, mens jobbet er i gang. Når det er færdigt, forbliver marken åben for dig i et stykke tid (ti minutter som standard, indstillingen for færdiggørelsestid), så du kan rydde op i de sidste bidder; derefter afsluttes det, der ikke er gjort, for dig, på samme måde som basisspillet afslutter sine kontrakter. Et holds mark afsluttes, i det øjeblik deres job er færdigt." />
 		<text name="tc_help_doItYourself_3_title" text="Din virksomheds chauffører" />
-		<text name="tc_help_doItYourself_3" text="Med en virksomhed kræver et køretøj, der køres af en AI-hjælper, AutoDrive, Courseplay eller Follow Me, at en af dine medarbejdere sidder bag rattet. Når du starter en, skal du vælge en ledig arbejder. De har allerede løn, så der er ingen timeløn for hjælpere, og kørsel giver dem erfaring." />
+		<text name="tc_help_doItYourself_3" text="Med en virksomhed kræver et køretøj, der køres af en AI-hjælper, AutoDrive, Courseplay eller Follow Me, at en af dine medarbejdere sidder bag rattet. Når du starter en, skal du vælge en ledig arbejder. De har allerede løn, så der er ingen timeløn for hjælpere, og kørsel giver dem erfaring. Sidder du i førerhuset, kan du i stedet vælge Mig selv: AI'en kører med dig om bord, gratis, og stopper, så snart du stiger ud." />
 		<text name="tc_help_doItYourself_4_title" text="Maskiner på et job" />
 		<text name="tc_help_doItYourself_4" text="Maskiner, der er ude på et kontraktjob, kan ikke køres af AI-hjælpere, AutoDrive, Courseplay eller Follow Me, før de er tilbage." />
 		<text name="tc_help_quality_title" text="Kvalitet, løn og mislykkede job" />
@@ -2769,7 +2814,9 @@
 		<text name="tc_help_show_4_title" text="Præmier" />
 		<text name="tc_help_show_4" text="Placeringer vinder en lille præmiepenge og, mere nyttigt, omdømme og værtslandmandens velvilje, en suveræn mester frem for alt; højt roste vinder kun rosetten. Resultaterne kommer via indbakke, med en rosetmeddelelse og en meddelelse på skærmen for hver placering (for husdyrene, da hver klasse placeres i ringen)." />
 		<text name="tc_help_show_10_title" text="Stande og landmænd" />
-		<text name="tc_help_show_10" text="To af standene langs manegepladsen har en person bag et bord: gå hen og tryk på aktiveringsknappen. Hos brancheforeningen kan en virksomhed, der ikke er medlem, blive medlem på dagen med 25% rabat på det første år (medlemmer får en kop te). Ved karrierestanden viser vejlederen dig de unge, der lige har afsluttet deres kurser, og venter under pavillonerne på hver side af den. Gå hen til en af dem og spørg, hvad de kan køre, hvad de er gode til, hvilke certifikater de har, og hvilken løn de søger: de er universitetsuddannede, de er dygtigere end deres år, og de starter under den almindelige løn og holder sig tilfredse med den rabat, idet de kun beder om mere, efterhånden som de bliver bedre (indtil den rabat, som mangeårige medarbejdere alligevel accepterer, er større). Ansæt en på stedet (deres første månedsløn udbetales derefter, fra Personale-fanen); alle virksomheder kan, efter først til mølle, og dem, som ingen ansætter, går hjem, når showet er slut. De er aldrig blandt kandidaterne under Personale-fanen. Nogle landmænd går også rundt på showpladsen, værten blandt dem; Gå hen til en for at tale. Den første snak med hver især løfter deres mening om dig lidt, og hvis du spørger, om der er noget arbejde i gang, kan de tilbyde dig et job på deres jord, én gang hver på en udstilling." />
+		<text name="tc_help_show_10" text="Tre af standene langs manegepladsen har en person bag et bord: gå hen og tryk på aktiveringsknappen. Hos brancheforeningen kan en virksomhed, der ikke er medlem, blive medlem på dagen med 25% rabat på det første år (medlemmer får en kop te). Ved karrierestanden viser vejlederen dig de unge, der lige har afsluttet deres kurser, og venter under pavillonerne på hver side af den. Gå hen til en af dem og spørg, hvad de kan køre, hvad de er gode til, hvilke certifikater de har, og hvilken løn de søger: de er universitetsuddannede, de er dygtigere end deres år, og de starter under den almindelige løn og holder sig tilfredse med den rabat, idet de kun beder om mere, efterhånden som de bliver bedre (indtil den rabat, som mangeårige medarbejdere alligevel accepterer, er større). Ansæt en på stedet (deres første månedsløn udbetales derefter, fra Personale-fanen); alle virksomheder kan, efter først til mølle, og dem, som ingen ansætter, går hjem, når showet er slut. De er aldrig blandt kandidaterne under Personale-fanen. Nogle landmænd går også rundt på showpladsen, værten blandt dem; Gå hen til en for at tale. Den første snak med hver især løfter deres mening om dig lidt, og hvis du spørger, om der er noget arbejde i gang, kan de tilbyde dig et job på deres jord, én gang hver på en udstilling." />
+		<text name="tc_help_show_14_title" text="Boldkaststanden" />
+		<text name="tc_help_show_14" text="Den tredje stand med en person bag et bord, for enden af rækken nærmest indgangen, er en tivolistand: tre bolde pr. omgang, der skal kastes i spandene på bordet bagest i standen: forreste række 1 point, bagerste 2 og den midterste bagerst 3. Alle spillere kan prøve, med eller uden firma. Tal med standholderen for at betale, så lægges boldene på bordet: tag en, hold Kast inde for at kaste hårdere (en cirkel fyldes, mens du holder) og slip for at kaste. Kast fra din side af bordet: et kast ind over det tæller ikke. En god score giver lidt penge tilbage med det samme. Landmændene og de besøgende tager også deres omgange i løbet af dagen, og fanen Dyrskue holder dagens resultattavle med din bedste omgang; den bedste score kl. 16:00 vinder en præmie sammen med dyrskuets resultater. Én omgang ad gangen, og standen lukker kl. 16:00." />
 		<text name="tc_help_show_5_title" text="Deltager" />
 		<text name="tc_help_show_5" text="Alle virksomheder bliver bedt om at deltage som et &quot;Deltag i udstilling&quot;-job på fanen &quot;Job&quot; for udstillingsdagen. Det kræver kun at dukke op et hvilket som helst sted på stedet i udstillingens åbningstider, og det vinder dig lidt af værtens velvilje; det koster ingenting at gå glip af det. Hvis landmandens jord skifter hænder, aflyses udstillingen." />
 		<text name="tc_help_cat_auctions" text="Maskinauktioner" />

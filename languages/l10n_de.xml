@@ -502,6 +502,8 @@
 		<text name="finance_tcAuctionPurchase" text="Maschinenauktionen" />
 		<text name="tc_moneyType_showPrizes" text="Schauprämien" />
 		<text name="finance_tcShowPrizes" text="Schauprämien" />
+		<text name="tc_moneyType_showGames" text="Jahrmarktspiele" />
+		<text name="finance_tcShowGames" text="Jahrmarktspiele" />
 		<text name="tc_moneyType_breederStock" text="Zuchttiere" />
 		<text name="finance_tcBreederStock" text="Zuchttiere" />
 		<text name="tc_staff_viewRoster" text="Dein Personal" />
@@ -710,6 +712,9 @@
 		<text name="tc_drivers_noCompany" text="Für %s konnte kein Fahrer zugewiesen werden. Du hast kein Unternehmen." />
 		<text name="tc_drivers_alreadyHasDriver" text="%s hat bereits einen Fahrer." />
 		<text name="tc_drivers_workerUnavailable" text="Für %s konnte kein Fahrer zugewiesen werden. Die Arbeitskraft ist inzwischen belegt." />
+		<text name="tc_drivers_picker_myself" text="Ich selbst" />
+		<text name="tc_drivers_notInCab" text="Für %s konnte kein Fahrer zugewiesen werden. Um selbst zu fahren, musst du in der Kabine sitzen." />
+		<text name="tc_drivers_selfLeftCab" text="%s angehalten: Du hast die Kabine verlassen." />
 		<text name="tc_allocation_title" text="Zuteilen: %s" />
 		<text name="tc_allocation_myself" text="Ich selbst" />
 		<text name="tc_allocation_crew" text="Team: %s" />
@@ -1160,6 +1165,46 @@
 		<text name="tc_showTalk_stewardRefused_1" text="Die Meldung kann ich leider nicht annehmen. %s" />
 		<text name="tc_showTalk_stewardLater_1" text="Kein Problem. Ich bin hier, bis die letzte Klasse aufgerufen wird." />
 		<text name="tc_showTalk_stewardLater_2" text="Alles klar. Viel Glück heute!" />
+		<text name="tc_show_throw" text="Ballwurf-Höchstpunktzahl" />
+		<text name="tc_showStands_name_throw" text="Standbetreiber" />
+		<text name="tc_showTalk_prompt_throw" text="Ballwurfstand besuchen" />
+		<text name="tc_showTalk_throwGreet_1" text="Hereinspaziert! Drei Bälle für %s: Triff die Eimer, und je weiter hinten der Eimer, desto mehr ist er wert." />
+		<text name="tc_showTalk_throwGreet_2" text="Traust du dich? Drei Bälle für %s, ein, zwei oder drei Punkte pro Eimer." />
+		<text name="tc_showTalk_throwGreet_3" text="Drei Bälle, %s pro Runde! Keiner geht, ohne es zu versuchen." />
+		<text name="tc_showTalk_throwBest_1" text="Bestwert heute: %d, von %s." />
+		<text name="tc_showTalk_throwNoBest_1" text="Heute hat noch keiner getroffen, also ist alles offen." />
+		<text name="tc_showTalk_throwHowTo_1" text="Nimm einen Ball vom Tisch, halte gedrückt, um fester zu werfen, und lass los, um zu werfen. Bleib aber auf deiner Seite des Tisches: Wer sich darüber lehnt, dessen Wurf zählt nicht. Ab %d Punkten gibt es etwas Geld zurück, und die Bestleistung des Tages um %d:00 Uhr gewinnt einen Preis." />
+		<text name="tc_showTalk_throwStarted_1" text="Bitte schön, drei Bälle auf dem Tisch. Gedrückt halten, um fester zu werfen, loslassen zum Werfen, und bleib auf deiner Seite des Tisches!" />
+		<text name="tc_showTalk_throwStarted_2" text="Drei Bälle, alle für dich. Nimm einen, halte für einen festeren Wurf gedrückt und lass los. Viel Glück!" />
+		<text name="tc_showTalk_throwBusy_1" text="Moment, %s ist gerade dran. Du bist als Nächstes dran!" />
+		<text name="tc_showTalk_throwBusy_2" text="Einen Augenblick, %s wirft gerade. Schau zu und lerne!" />
+		<text name="tc_showTalk_throwYours_1" text="Deine Bälle liegen auf dem Tisch, los geht's!" />
+		<text name="tc_showTalk_throwClosed_1" text="Für heute habe ich leider geschlossen: Die Preise werden gerade verliehen." />
+		<text name="tc_showTalk_throwCantAfford_1" text="Tut mir leid, für eine Runde reicht dein Geld nicht ganz." />
+		<text name="tc_showTalk_throwLater_1" text="Komm später auf eine Runde vorbei!" />
+		<text name="tc_showTalk_throwLater_2" text="Kein Problem. Die Eimer laufen nicht weg." />
+		<text name="tc_showTalk_throwResultNone_1" text="Nicht dein Tag, nichts in den Eimern. Viel Glück beim nächsten Mal!" />
+		<text name="tc_showTalk_throwResultNone_2" text="Oh, knapp daneben! Leider kein Punkt." />
+		<text name="tc_showTalk_throwResult_1" text="%d Punkte, gar nicht schlecht!" />
+		<text name="tc_showTalk_throwResult_2" text="Das sind %d Punkte. Gut geworfen!" />
+		<text name="tc_showTalk_throwResultPrize_1" text="%d Punkte, das ist ein Gewinn! Hier sind %s zurück." />
+		<text name="tc_showTalk_throwResultPrize_2" text="Sieh mal an, %d Punkte! %s zurück für dich." />
+		<text name="tc_showTalk_throwResultFoul_1" text="Aber bei %d davon warst du über der Linie, und die zählen nicht." />
+		<text name="tc_showTalk_throwResultBest_1" text="Und das ist der Bestwert des Tages!" />
+		<text name="tc_showTalk_throwResultBest_2" text="Damit stehst du ganz oben auf der Tafel!" />
+		<text name="tc_showTalk_throwResultBehind_1" text="Bestwert heute: %d, von %s." />
+		<text name="tc_showThrow_optionGo" text="Eine Runde spielen (%s)" />
+		<text name="tc_showThrow_optionHowTo" text="Wie spielt man?" />
+		<text name="tc_showThrow_someone" text="jemand" />
+		<text name="tc_showThrow_ballIn" text="Treffer! %d Punkte" />
+		<text name="tc_showThrow_ballMissed" text="Daneben!" />
+		<text name="tc_showThrow_ballFoul" text="Über der Linie: Dieser Wurf zählt nicht" />
+		<text name="tc_showThrow_section" text="Ballwurfstand" />
+		<text name="tc_showThrow_note" text="%s pro Runde, bis %d:00 Uhr" />
+		<text name="tc_showThrow_tip" text="Drei Bälle pro Runde auf die Eimer auf dem hinteren Tisch: vordere Reihe 1 Punkt, hintere 2, der mittlere hinten 3. Ab %d Punkten gibt es etwas Geld zurück; die Bestleistung des Tages um %d:00 Uhr gewinnt einen Preis." />
+		<text name="tc_showThrow_noScores" text="Heute hat noch keiner Punkte" />
+		<text name="tc_showThrow_row" text="%d. %s" />
+		<text name="tc_showThrow_points" text="%d Pkt." />
 		<text name="tc_breedersPen_title" text="Zuchtbetriebe" />
 		<text name="tc_breeder_greet_1" text="Morgen. Alles reinrassige Zuchttiere aus meinen besten Linien. Schau dich um." />
 		<text name="tc_breeder_greet_2" text="Bessere findest du bei keinem Händler. Sie stehen alle hier im Pferch. Welches interessiert dich?" />
@@ -2538,7 +2583,7 @@
 		<text name="tc_help_doItYourself_2_title" text="Auf dem Feld" />
 		<text name="tc_help_doItYourself_2" text="Wie bei einem Standardauftrag können deine Maschinen das fremde Feld während des Auftrags bearbeiten. Nach dem Abschluss bleibt es zum Nacharbeiten noch kurz zugänglich. Unter „Zeit für Nacharbeiten“ sind zehn Minuten voreingestellt. Danach erledigt das Spiel die Restfläche automatisch. Bei Mitarbeiteraufträgen geschieht das sofort nach Abschluss." />
 		<text name="tc_help_doItYourself_3_title" text="Fahrpersonal des Unternehmens" />
-		<text name="tc_help_doItYourself_3" text="Für KI-Helfer, AutoDrive, Courseplay und Follow Me benötigt ein Firmenfahrzeug eigenes Personal. Beim Start wählst du eine freie Arbeitskraft. Durch das Monatsgehalt entfällt der stündliche Helferlohn. Fahrten bringen Erfahrung." />
+		<text name="tc_help_doItYourself_3" text="Für KI-Helfer, AutoDrive, Courseplay und Follow Me benötigt ein Firmenfahrzeug eigenes Personal. Beim Start wählst du eine freie Arbeitskraft. Durch das Monatsgehalt entfällt der stündliche Helferlohn. Fahrten bringen Erfahrung. Sitzt du in der Kabine, kannst du stattdessen „Ich selbst“ wählen: Die KI fährt mit dir an Bord, kostenlos, und hält an, sobald du aussteigst." />
 		<text name="tc_help_doItYourself_4_title" text="Maschinen im Auftrag" />
 		<text name="tc_help_doItYourself_4" text="Während eines Auftrags können KI-Helfer, AutoDrive, Courseplay und Follow Me die eingesetzten Maschinen erst nach der Rückkehr übernehmen." />
 		<text name="tc_help_quality_title" text="Qualität, Vergütung und gescheiterte Aufträge" />
@@ -2769,7 +2814,9 @@
 		<text name="tc_help_show_4_title" text="Preise" />
 		<text name="tc_help_show_4" text="Platzierungen bringen ein kleines Preisgeld, Rufpunkte und Ansehen beim Gastgeber. Am meisten zählt ein Gesamtsieg. Für eine ehrenvolle Erwähnung gibt es ausschließlich die Preisschleife. Ergebnisse und Schleifenmeldungen landen im Posteingang. Jede Platzierung erscheint auch auf dem Bildschirm, bei Tieren direkt nach der Bewertung der Klasse." />
 		<text name="tc_help_show_10_title" text="Stände und Landwirte" />
-		<text name="tc_help_show_10" text="An zwei Ständen am Ring kannst du die Personen hinter dem Tisch per Aktionstaste ansprechen. Beim Berufsverband gibt es für neue Mitglieder am Schautag 25 % Rabatt im ersten Jahr, für Mitglieder eine Tasse Tee. Die Berufsberatung weist dir den Weg zu den Absolventen unter den benachbarten Pavillons. Frag nach Traktorerfahrung, Fähigkeiten, Nachweisen und Lohnwunsch. Dank ihrer Ausbildung können sie für ihr Alter schon viel. Sie starten unter Marktlohn und verlangen erst bei wachsendem Können mehr. Der anfängliche Lohnabschlag bleibt, bis der für langjährige Mitarbeiter übliche Abschlag höher ist. Du kannst sie direkt einstellen, der erste Monatslohn wird wie bei der Einstellung im Personalmenü sofort fällig. Alle Unternehmen können zugreifen, solange die Person verfügbar ist. Unvermittelte Absolventen gehen abends heim und erscheinen nicht in der normalen Bewerberliste. Auch der Gastgeber und andere Landwirte sind auf dem Platz unterwegs. Das erste Gespräch mit jedem verbessert eure Beziehung leicht. Frag nach Arbeit, vielleicht bietet dir der Landwirt einen Auftrag auf seinem Land an. Das geht einmal je Landwirt und Schau." />
+		<text name="tc_help_show_10" text="An drei Ständen am Ring kannst du die Personen hinter dem Tisch per Aktionstaste ansprechen. Beim Berufsverband gibt es für neue Mitglieder am Schautag 25 % Rabatt im ersten Jahr, für Mitglieder eine Tasse Tee. Die Berufsberatung weist dir den Weg zu den Absolventen unter den benachbarten Pavillons. Frag nach Traktorerfahrung, Fähigkeiten, Nachweisen und Lohnwunsch. Dank ihrer Ausbildung können sie für ihr Alter schon viel. Sie starten unter Marktlohn und verlangen erst bei wachsendem Können mehr. Der anfängliche Lohnabschlag bleibt, bis der für langjährige Mitarbeiter übliche Abschlag höher ist. Du kannst sie direkt einstellen, der erste Monatslohn wird wie bei der Einstellung im Personalmenü sofort fällig. Alle Unternehmen können zugreifen, solange die Person verfügbar ist. Unvermittelte Absolventen gehen abends heim und erscheinen nicht in der normalen Bewerberliste. Auch der Gastgeber und andere Landwirte sind auf dem Platz unterwegs. Das erste Gespräch mit jedem verbessert eure Beziehung leicht. Frag nach Arbeit, vielleicht bietet dir der Landwirt einen Auftrag auf seinem Land an. Das geht einmal je Landwirt und Schau." />
+		<text name="tc_help_show_14_title" text="Der Ballwurfstand" />
+		<text name="tc_help_show_14" text="Der dritte Stand mit jemandem hinter einem Tisch, am Ende der Reihe nahe dem Eingang, ist ein Jahrmarktstand: drei Bälle pro Runde, die in die Eimer auf dem Tisch hinten im Stand geworfen werden: Die vordere Reihe ist 1 Punkt wert, die hintere 2 und der mittlere Eimer hinten 3. Jeder Spieler kann mitmachen, mit oder ohne Firma. Sprich mit dem Standbetreiber, um zu bezahlen, und die Bälle werden auf den Tisch gelegt: Nimm einen, halte Werfen gedrückt, um fester zu werfen (ein Kreis füllt sich, während du hältst), und lass los, um zu werfen. Wirf von deiner Seite des Tisches: Ein Wurf über den Tisch hinweg zählt nicht. Eine gute Punktzahl bringt sofort etwas Geld zurück. Auch die Landwirte und Besucher spielen im Laufe des Tages, und der Reiter Landwirtschaftsschau führt die Bestenliste des Tages mit deiner besten Runde; die beste Punktzahl um 16:00 Uhr gewinnt mit den Ergebnissen der Schau einen Preis. Es spielt immer nur einer, und der Stand schließt um 16:00 Uhr." />
 		<text name="tc_help_show_5_title" text="Die Schau besuchen" />
 		<text name="tc_help_show_5" text="Alle Unternehmen werden über den Auftrag „Landwirtschaftsschau besuchen“ für den Schautag eingeladen. Während der Öffnungszeiten reicht es, irgendwo auf dem Gelände zu erscheinen. Das verbessert dein Ansehen beim Gastgeber ein wenig. Fernbleiben bleibt folgenlos. Wechselt das Land des Gastgebers den Besitzer, fällt die Schau aus." />
 		<text name="tc_help_cat_auctions" text="Maschinenauktionen" />

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+
+<i3D name="showThrowBall" version="1.6" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://i3d.giants.ch/schema/i3d-1.6.xsd">
+  <Asset>
+    <Export program="i3dConverter" version="1.0"/>
+  </Asset>
+
+  <Files>
+  </Files>
+
+
+  <Materials>
+    <Material name="showThrowBall_mat" materialId="1" diffuseColor="0.721569 0.0705882 0.0509804 1">
+    </Material>
+  </Materials>
+
+
+  <Shapes externalShapesFile="showThrowBall.i3d.shapes">
+  </Shapes>
+
+  <Scene>
+    <Shape name="showThrowBall" shapeId="1" dynamic="true" collisionFilterGroup="0x40000" collisionFilterMask="0xfe3ffb83" restitution="0.15" staticFriction="0.9" dynamicFriction="0.8" linearDamping="0.05" angularDamping="0.6" clipDistance="80" nodeId="5" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1">
+      <Shape name="visual" shapeId="2" nodeId="6" castsShadows="true" receiveShadows="true" materialIds="1"/>
+    </Shape>
+  </Scene>
+
+</i3D>

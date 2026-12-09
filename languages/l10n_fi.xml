@@ -502,6 +502,8 @@
 		<text name="finance_tcAuctionPurchase" text="Konehuutokaupat" />
 		<text name="tc_moneyType_showPrizes" text="Näyttelypalkinnot" />
 		<text name="finance_tcShowPrizes" text="Näyttelypalkinnot" />
+		<text name="tc_moneyType_showGames" text="Tivolipelit" />
+		<text name="finance_tcShowGames" text="Tivolipelit" />
 		<text name="tc_moneyType_breederStock" text="Siitoskarja" />
 		<text name="finance_tcBreederStock" text="Siitoskarja" />
 		<text name="tc_staff_viewRoster" text="Henkilökuntasi" />
@@ -710,6 +712,9 @@
 		<text name="tc_drivers_noCompany" text="Kuljettajaa ei voitu määrittää käyttäjälle %s: sinulla ei ole yritystä." />
 		<text name="tc_drivers_alreadyHasDriver" text="%s:lla on jo kuljettaja." />
 		<text name="tc_drivers_workerUnavailable" text="Kuljettajaa ei voitu määrittää käyttäjälle %s: kyseinen työntekijä ei ole enää vapaa." />
+		<text name="tc_drivers_picker_myself" text="Minä itse" />
+		<text name="tc_drivers_notInCab" text="Kuljettajaa ei voitu määrittää ajoneuvolle %s: sinun on oltava ohjaamossa ajaaksesi itse." />
+		<text name="tc_drivers_selfLeftCab" text="%s pysähtyi: poistuit ohjaamosta." />
 		<text name="tc_allocation_title" text="Varaa: %s" />
 		<text name="tc_allocation_myself" text="Itse" />
 		<text name="tc_allocation_crew" text="Miehistö: %s" />
@@ -1160,6 +1165,46 @@
 		<text name="tc_showTalk_stewardRefused_1" text="Anteeksi, en voi ottaa sitä vastaan. %s" />
 		<text name="tc_showTalk_stewardLater_1" text="Ei hätää. Olen täällä, kunnes viimeinen luokka on kutsuttu." />
 		<text name="tc_showTalk_stewardLater_2" text="Aivan oikein. Onnea tänään!" />
+		<text name="tc_show_throw" text="Pallonheiton ennätys" />
+		<text name="tc_showStands_name_throw" text="Kojun pitäjä" />
+		<text name="tc_showTalk_prompt_throw" text="Käy pallonheittokojulla" />
+		<text name="tc_showTalk_throwGreet_1" text="Tulkaa, tulkaa! Kolme palloa hintaan %s: heitä ne ämpäreihin, ja mitä kauempana ämpäri on, sitä enemmän se on arvoinen." />
+		<text name="tc_showTalk_throwGreet_2" text="Uskallatko yrittää? Kolme palloa hintaan %s, yksi, kaksi tai kolme pistettä ämpäriltä." />
+		<text name="tc_showTalk_throwGreet_3" text="Kolme palloa, %s kierros! Kukaan ei lähde yrittämättä." />
+		<text name="tc_showTalk_throwBest_1" text="Päivän paras on %d, tehnyt %s." />
+		<text name="tc_showTalk_throwNoBest_1" text="Kukaan ei ole vielä tänään saanut pisteitä, joten kaikki on auki." />
+		<text name="tc_showTalk_throwHowTo_1" text="Ota pallo pöydältä, pidä painettuna heittääksesi kovempaa ja päästä irti heittääksesi. Pysy kuitenkin omalla puolellasi pöytää: jos kurotat sen yli, heitto ei lasketa. Vähintään %d pisteellä saat vähän rahaa takaisin, ja päivän paras klo %d:00 voittaa palkinnon." />
+		<text name="tc_showTalk_throwStarted_1" text="Olkaa hyvä, kolme palloa pöydällä. Pidä painettuna heittääksesi kovempaa, päästä irti heittääksesi ja pysy omalla puolellasi pöytää!" />
+		<text name="tc_showTalk_throwStarted_2" text="Kolme palloa, kaikki sinun. Ota yksi, pidä painettuna kovempaa heittoa varten ja päästä irti. Onnea!" />
+		<text name="tc_showTalk_throwBusy_1" text="Hetkinen, %s heittää nyt. Sinä olet seuraava!" />
+		<text name="tc_showTalk_throwBusy_2" text="Pieni hetki, %s on vuorossa. Katso ja opi!" />
+		<text name="tc_showTalk_throwYours_1" text="Pallosi ovat pöydällä, anna mennä!" />
+		<text name="tc_showTalk_throwClosed_1" text="Olen valitettavasti sulkenut tältä päivältä: palkintoja jaetaan." />
+		<text name="tc_showTalk_throwCantAfford_1" text="Valitettavasti rahasi eivät ihan riitä kierrokseen." />
+		<text name="tc_showTalk_throwLater_1" text="Tule myöhemmin heittämään!" />
+		<text name="tc_showTalk_throwLater_2" text="Ei hätää. Ämpärit ovat täällä vielä myöhemminkin." />
+		<text name="tc_showTalk_throwResultNone_1" text="Ei ollut päiväsi, ämpärit tyhjinä. Parempaa onnea ensi kerralla!" />
+		<text name="tc_showTalk_throwResultNone_2" text="Voi, niin läheltä! Ei yhtään pistettä, valitettavasti." />
+		<text name="tc_showTalk_throwResult_1" text="%d pistettä, ei hassumpaa!" />
+		<text name="tc_showTalk_throwResult_2" text="Siitä tulee %d pistettä. Hyvä heitto!" />
+		<text name="tc_showTalk_throwResultPrize_1" text="%d pistettä, siitä saa palkinnon! Tässä %s takaisin." />
+		<text name="tc_showTalk_throwResultPrize_2" text="Katso nyt, %d pistettä! %s takaisin sinulle." />
+		<text name="tc_showTalk_throwResultFoul_1" text="Muista, olit viivan yli %d heitossa, eikä niitä lasketa." />
+		<text name="tc_showTalk_throwResultBest_1" text="Ja se on päivän paras!" />
+		<text name="tc_showTalk_throwResultBest_2" text="Taulun kärjessä, ei huono!" />
+		<text name="tc_showTalk_throwResultBehind_1" text="Päivän paras on %d, tehnyt %s." />
+		<text name="tc_showThrow_optionGo" text="Heitä kierros (%s)" />
+		<text name="tc_showThrow_optionHowTo" text="Miten tätä pelataan?" />
+		<text name="tc_showThrow_someone" text="joku" />
+		<text name="tc_showThrow_ballIn" text="Sisään! %d pistettä" />
+		<text name="tc_showThrow_ballMissed" text="Ohi!" />
+		<text name="tc_showThrow_ballFoul" text="Viivan yli: heittoa ei lasketa" />
+		<text name="tc_showThrow_section" text="Pallonheittokoju" />
+		<text name="tc_showThrow_note" text="%s kierros, klo %d:00 asti" />
+		<text name="tc_showThrow_tip" text="Kolme palloa kierroksella takapöydän ämpäreihin: eturivi 1 piste, takarivi 2, takarivin keskimmäinen 3. Vähintään %d pisteellä saat vähän rahaa takaisin; päivän paras klo %d:00 voittaa palkinnon." />
+		<text name="tc_showThrow_noScores" text="Kukaan ei ole vielä tänään saanut pisteitä" />
+		<text name="tc_showThrow_row" text="%d. %s" />
+		<text name="tc_showThrow_points" text="%d p" />
 		<text name="tc_breedersPen_title" text="Kasvattajat" />
 		<text name="tc_breeder_greet_1" text="Huomenta. Sukupolvikoiraa, jokainen niistä, parhaista linjoistani. Katsokaa." />
 		<text name="tc_breeder_greet_2" text="Et löydä parempaa miltään jälleenmyyjältä. He kaikki ovat täällä kynässä. Mikä pistää silmään?" />
@@ -2538,7 +2583,7 @@
 		<text name="tc_help_doItYourself_2_title" text="Pelto" />
 		<text name="tc_help_doItYourself_2" text="Kuten peruspelin sopimuksessa, koneesi työskentelevät vain työn pellolla työn ollessa käynnissä. Kun työ on valmis, pelto pysyy avoinna sinulle jonkin aikaa (oletuksena kymmenen minuuttia, Viimeistelyaika-asetus), jotta voit siivota viimeisetkin osat; sen jälkeen kaikki tekemättä jäänyt viimeistellään puolestasi, samalla tavalla kuin peruspeli viimeistelee sopimuksensa. Työryhmän pelto viimeistellään heti, kun heidän työnsä on valmis." />
 		<text name="tc_help_doItYourself_3_title" text="Yrityksesi kuljettajat" />
-		<text name="tc_help_doItYourself_3" text="Yrityksessä tekoälyapulaisen, AutoDriven, Courseplayn tai Follow Me:n ajama ajoneuvo tarvitsee yhden työntekijöistäsi ratin taakse. Aloittaessasi sinua pyydetään valitsemaan vapaa työntekijä. Heillä on jo palkkaa, joten tuntipalkkaa ei ole, ja ajaminen antaa heille kokemusta." />
+		<text name="tc_help_doItYourself_3" text="Yrityksessä tekoälyapulaisen, AutoDriven, Courseplayn tai Follow Me:n ajama ajoneuvo tarvitsee yhden työntekijöistäsi ratin taakse. Aloittaessasi sinua pyydetään valitsemaan vapaa työntekijä. Heillä on jo palkkaa, joten tuntipalkkaa ei ole, ja ajaminen antaa heille kokemusta. Jos olet ohjaamossa, voit valita sen sijaan Minä itse: tekoäly ajaa sinun ollessasi kyydissä, ilmaiseksi, ja pysähtyy heti, kun nouset ulos." />
 		<text name="tc_help_doItYourself_4_title" text="Koneet työssä" />
 		<text name="tc_help_doItYourself_4" text="Sopimustyössä olevia koneita eivät voi ajaa tekoälyapulaiset, AutoDrive, Courseplay tai Follow Me, ennen kuin he ovat palanneet." />
 		<text name="tc_help_quality_title" text="Laatu, palkka ja epäonnistuneet työt" />
@@ -2769,7 +2814,9 @@
 		<text name="tc_help_show_4_title" text="Palkinnot" />
 		<text name="tc_help_show_4" text="Sijoituksista saa pienen palkintorahasumman ja, mikä hyödyllisempää, maineen ja isäntämaanviljelijän hyvän tahdon, ennen kaikkea ylivertaisen mestarin; erittäin kiitetyt voittavat vain ruusukkeen. Tulokset tulevat postilaatikkoon, ruusukeilmoituksen ja näytölle ilmestyvän ilmoituksen kera jokaisesta sijoituksesta (karjalle, kun jokainen luokka sijoittuu kehään)." />
 		<text name="tc_help_show_10_title" text="Viljelijät ja maanviljelijät" />
-		<text name="tc_help_show_10" text="Kahdessa kehän varrella olevassa kojussa on joku pöydän takana: kävele paikalle ja paina aktivointinäppäintä. Ammattiliiton toimistolla yritys, joka ei ole jäsen, voi liittyä paikalle samana päivänä 25 % alennuksella ensimmäisestä vuodestaan (jäsenet saavat kupin teetä). Urakojulla neuvoja ohjaa sinut nuorten luokse, jotka ovat aivan kurssiensa ulkopuolella ja odottavat huvimajojen alla pöydän molemmin puolin. Kävele yhden luo ja kysy, mitä he osaavat ajaa, missä he ovat hyviä, mitä todistuksia heillä on ja mitä palkkaa he tavoittelevat: heillä on korkeakoulututkinto, he ovat kyvykkäämpiä kuin heidän vuosikurssinsa, ja he aloittavat alle normaalin palkan ja tyytyvät tähän alennukseen, pyytäen lisää vain kehittyessään (kunnes pitkään palvelleen henkilökunnan hyväksymä alennus on suurempi). Palkkaa yksi paikan päällä (heidän ensimmäisen kuukauden palkkansa maksetaan silloin, kuten Henkilökunta-välilehdeltä); mikä tahansa yritys voi palkata, ensin tulleet, ja ne, joita kukaan ei palkkaa, menevät kotiin näyttelyn päätyttyä. He eivät ole koskaan Henkilökunta-välilehden ehdokkaiden joukossa. Jotkut maanviljelijät kävelevät myös näyttelyalueella, isäntä heidän joukossaan; Kävele jonkun luo juttelemaan. Ensimmäinen keskustelu jokaisen kanssa kohottaa heidän mielipidettään sinusta hieman, ja jos kysyt, onko töitä meneillään, he saattavat tarjota sinulle työtä maallaan, kukin kerran näyttelyssä." />
+		<text name="tc_help_show_10" text="Kolmessa kehän varrella olevassa kojussa on joku pöydän takana: kävele paikalle ja paina aktivointinäppäintä. Ammattiliiton toimistolla yritys, joka ei ole jäsen, voi liittyä paikalle samana päivänä 25 % alennuksella ensimmäisestä vuodestaan (jäsenet saavat kupin teetä). Urakojulla neuvoja ohjaa sinut nuorten luokse, jotka ovat aivan kurssiensa ulkopuolella ja odottavat huvimajojen alla pöydän molemmin puolin. Kävele yhden luo ja kysy, mitä he osaavat ajaa, missä he ovat hyviä, mitä todistuksia heillä on ja mitä palkkaa he tavoittelevat: heillä on korkeakoulututkinto, he ovat kyvykkäämpiä kuin heidän vuosikurssinsa, ja he aloittavat alle normaalin palkan ja tyytyvät tähän alennukseen, pyytäen lisää vain kehittyessään (kunnes pitkään palvelleen henkilökunnan hyväksymä alennus on suurempi). Palkkaa yksi paikan päällä (heidän ensimmäisen kuukauden palkkansa maksetaan silloin, kuten Henkilökunta-välilehdeltä); mikä tahansa yritys voi palkata, ensin tulleet, ja ne, joita kukaan ei palkkaa, menevät kotiin näyttelyn päätyttyä. He eivät ole koskaan Henkilökunta-välilehden ehdokkaiden joukossa. Jotkut maanviljelijät kävelevät myös näyttelyalueella, isäntä heidän joukossaan; Kävele jonkun luo juttelemaan. Ensimmäinen keskustelu jokaisen kanssa kohottaa heidän mielipidettään sinusta hieman, ja jos kysyt, onko töitä meneillään, he saattavat tarjota sinulle työtä maallaan, kukin kerran näyttelyssä." />
+		<text name="tc_help_show_14_title" text="Pallonheittokoju" />
+		<text name="tc_help_show_14" text="Kolmas koju, jossa joku on pöydän takana, rivin päässä lähimpänä sisäänkäyntiä, on tivolikoju: kolme palloa kierroksella heitettäväksi kojun takaosan pöydällä oleviin ämpäreihin: eturivi 1 piste, takarivi 2 ja takarivin keskimmäinen 3. Kuka tahansa pelaaja voi kokeilla, yrityksen kanssa tai ilman. Puhu kojun pitäjälle maksaaksesi, ja pallot asetetaan pöydälle: ota yksi, pidä Heitä painettuna heittääksesi kovempaa (ympyrä täyttyy, kun pidät) ja päästä irti heittääksesi. Heitä omalta puoleltasi pöytää: pöydän yli tehty heitto ei lasketa. Hyvällä tuloksella saat heti vähän rahaa takaisin. Viljelijät ja vierailijat heittävät myös päivän mittaan, ja Näyttely-välilehti pitää päivän tulostaulua, jossa on paras kierroksesi; paras tulos klo 16:00 voittaa palkinnon näyttelyn tulosten yhteydessä. Yksi kierros kerrallaan, ja koju sulkeutuu klo 16:00." />
 		<text name="tc_help_show_5_title" text="Mukana" />
 		<text name="tc_help_show_5" text="Jokainen yritys pyydetään mukaan Osallistu näyttelyyn -työpaikkana Työpaikat-välilehdellä näyttelypäivänä. Riittää, kun ilmestyt paikalle mihin tahansa näyttelyn aukioloaikoina, ja saat hieman isännän hyvää tahtoa; poissaolo ei maksa mitään. Jos maanviljelijän maa vaihtaa omistajaa, näyttely perutaan." />
 		<text name="tc_help_cat_auctions" text="Konehuutokaupat" />

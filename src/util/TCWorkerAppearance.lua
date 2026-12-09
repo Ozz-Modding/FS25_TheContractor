@@ -463,6 +463,10 @@ function TCWorkerAppearance.getWorkerOnVehicle(vehicle)
 
     local binding = tc.Drivers ~= nil and tc.Drivers:getBinding(vehicle) or nil
     if binding ~= nil then
+        -- 206: the player's driving it themselves.
+        if binding.workerId == nil then
+            return nil
+        end
         return tc.Staff:getWorker(binding.farmId, binding.workerId), false
     end
 
@@ -490,6 +494,12 @@ function TCWorkerAppearance.setRandomVehicleCharacter(vehicle, superFunc, helper
     local ploughman = TCPloughAI ~= nil and TCPloughAI.getCabStyle(vehicle) or nil
     if ploughman ~= nil and vehicle.spec_enterable.vehicleCharacter ~= nil then
         vehicle:setVehicleCharacter(ploughman)
+        return
+    end
+    -- 206: the player driving it themselves stays in the seat.
+    local tc = g_currentMission ~= nil and g_currentMission.TheContractor or nil
+    local binding = tc ~= nil and tc.Drivers ~= nil and tc.Drivers:getBinding(vehicle) or nil
+    if binding ~= nil and binding.userId ~= nil then
         return
     end
     local worker = TCWorkerAppearance.getWorkerOnVehicle(vehicle)

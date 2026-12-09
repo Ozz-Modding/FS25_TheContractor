@@ -502,6 +502,8 @@
 		<text name="finance_tcAuctionPurchase" text="Gépárverések" />
 		<text name="tc_moneyType_showPrizes" text="Kiállítási díjak" />
 		<text name="finance_tcShowPrizes" text="Kiállítási díjak" />
+		<text name="tc_moneyType_showGames" text="Vásári játékok" />
+		<text name="finance_tcShowGames" text="Vásári játékok" />
 		<text name="tc_moneyType_breederStock" text="Tenyészállatok" />
 		<text name="finance_tcBreederStock" text="Tenyészállatok" />
 		<text name="tc_staff_viewRoster" text="Az Ön munkatársai" />
@@ -710,6 +712,9 @@
 		<text name="tc_drivers_noCompany" text="Nem sikerült sofőrt rendelni a %s-hoz: nincs céged." />
 		<text name="tc_drivers_alreadyHasDriver" text="%s-nak már van sofőrje." />
 		<text name="tc_drivers_workerUnavailable" text="Nem sikerült sofőrt rendelni a %s-hoz: ez a dolgozó már nem szabad." />
+		<text name="tc_drivers_picker_myself" text="Én magam" />
+		<text name="tc_drivers_notInCab" text="Nem sikerült sofőrt rendelni a %s-hoz: a saját vezetéshez a fülkében kell ülnöd." />
+		<text name="tc_drivers_selfLeftCab" text="%s leállt: elhagytad a fülkét." />
 		<text name="tc_allocation_title" text="Kiosztás: %s" />
 		<text name="tc_allocation_myself" text="Én" />
 		<text name="tc_allocation_crew" text="Legénység: %s" />
@@ -1160,6 +1165,46 @@
 		<text name="tc_showTalk_stewardRefused_1" text="Sajnálom, ezt nem tudom elfogadni. %s" />
 		<text name="tc_showTalk_stewardLater_1" text="Semmi gond. Itt vagyok, amíg az utolsó osztályt be nem hirdetik." />
 		<text name="tc_showTalk_stewardLater_2" text="Igazad van. Sok szerencsét mára!" />
+		<text name="tc_show_throw" text="Labdadobás csúcseredmény" />
+		<text name="tc_showStands_name_throw" text="Vásáros" />
+		<text name="tc_showTalk_prompt_throw" text="A labdadobó stand meglátogatása" />
+		<text name="tc_showTalk_throwGreet_1" text="Tessék, tessék! Három labda, ára %s: dobd őket a vödrökbe, és minél hátrébb van a vödör, annál többet ér." />
+		<text name="tc_showTalk_throwGreet_2" text="Kipróbálod a szerencséd? Három labda ára %s, egy, kettő vagy három pont vödrönként." />
+		<text name="tc_showTalk_throwGreet_3" text="Három labda, %s egy kör! Senki sem megy el próbálkozás nélkül." />
+		<text name="tc_showTalk_throwBest_1" text="A mai legjobb %d, %s dobta." />
+		<text name="tc_showTalk_throwNoBest_1" text="Ma még senki sem szerzett pontot, úgyhogy bárkié lehet." />
+		<text name="tc_showTalk_throwHowTo_1" text="Vegyél fel egy labdát az asztalról, tartsd nyomva az erősebb dobáshoz, és engedd el a dobáshoz. De maradj az asztal saját oldalán: ha áthajolsz fölötte, nem számít. %d pont vagy több esetén visszakapsz egy kis pénzt, és a nap legjobbja %d:00-kor díjat nyer." />
+		<text name="tc_showTalk_throwStarted_1" text="Tessék, három labda az asztalon. Tartsd nyomva az erősebb dobáshoz, engedd el a dobáshoz, és maradj az asztal saját oldalán!" />
+		<text name="tc_showTalk_throwStarted_2" text="Három labda, mind a tiéd. Vegyél fel egyet, tartsd nyomva az erősebb dobáshoz, és engedd el. Sok szerencsét!" />
+		<text name="tc_showTalk_throwBusy_1" text="Várj, most %s dob. Te jössz utána!" />
+		<text name="tc_showTalk_throwBusy_2" text="Egy pillanat, %s dob éppen. Figyelj és tanulj!" />
+		<text name="tc_showTalk_throwYours_1" text="A labdáid az asztalon vannak, rajta!" />
+		<text name="tc_showTalk_throwClosed_1" text="Sajnos mára bezártam: most adják át a díjakat." />
+		<text name="tc_showTalk_throwCantAfford_1" text="Sajnálom, egy körre nem elég a pénzed." />
+		<text name="tc_showTalk_throwLater_1" text="Gyere vissza később dobni!" />
+		<text name="tc_showTalk_throwLater_2" text="Semmi gond. A vödrök később is itt lesznek." />
+		<text name="tc_showTalk_throwResultNone_1" text="Nem a te napod, semmi sincs a vödrökben. Legközelebb több szerencsét!" />
+		<text name="tc_showTalk_throwResultNone_2" text="Ó, majdnem! Sajnos egy pont sem." />
+		<text name="tc_showTalk_throwResult_1" text="%d pont, egyáltalán nem rossz!" />
+		<text name="tc_showTalk_throwResult_2" text="Ez %d pont. Szép dobás!" />
+		<text name="tc_showTalk_throwResultPrize_1" text="%d pont, ez díjat ér! Itt van %s vissza." />
+		<text name="tc_showTalk_throwResultPrize_2" text="Nézd csak, %d pont! %s vissza neked." />
+		<text name="tc_showTalk_throwResultFoul_1" text="Csak vigyázz, %d dobásnál átléptél a vonalon, és azok nem számítanak." />
+		<text name="tc_showTalk_throwResultBest_1" text="És ez a mai legjobb!" />
+		<text name="tc_showTalk_throwResultBest_2" text="A tábla élén, bizony!" />
+		<text name="tc_showTalk_throwResultBehind_1" text="A mai legjobb %d, %s dobta." />
+		<text name="tc_showThrow_optionGo" text="Dobok egy kört (%s)" />
+		<text name="tc_showThrow_optionHowTo" text="Hogy kell játszani?" />
+		<text name="tc_showThrow_someone" text="valaki" />
+		<text name="tc_showThrow_ballIn" text="Benne! %d pont" />
+		<text name="tc_showThrow_ballMissed" text="Mellé!" />
+		<text name="tc_showThrow_ballFoul" text="A vonalon túl: ez a dobás nem számít" />
+		<text name="tc_showThrow_section" text="Labdadobó stand" />
+		<text name="tc_showThrow_note" text="%s egy kör, %d:00-ig" />
+		<text name="tc_showThrow_tip" text="Három labda körönként a hátsó asztal vödreibe: első sor 1 pont, hátsó 2, a hátsó középső 3. %d pont vagy több esetén visszakapsz egy kis pénzt; a nap legjobbja %d:00-kor díjat nyer." />
+		<text name="tc_showThrow_noScores" text="Ma még senki sem szerzett pontot" />
+		<text name="tc_showThrow_row" text="%d. %s" />
+		<text name="tc_showThrow_points" text="%d pont" />
 		<text name="tc_breedersPen_title" text="Tenyésztők" />
 		<text name="tc_breeder_greet_1" text="Jó reggelt. Törzskönyvi állomány, mindegyik, a legjobb vonalaimból. Nézd meg." />
 		<text name="tc_breeder_greet_2" text="Jobbat egyik kereskedőnél sem találsz. Itt mind a tollban vannak. Mi ragadta meg a figyelmedet?" />
@@ -2538,7 +2583,7 @@
 		<text name="tc_help_doItYourself_2_title" text="A szántóföld" />
 		<text name="tc_help_doItYourself_2" text="Az alapjátékbeli szerződésekhez hasonlóan a gépeid csak a munkaterületen dolgoznak, amíg a munka folyamatban van. Miután befejeződött, a mező egy ideig nyitva marad számodra (alapértelmezés szerint tíz percig, ez a Befejezési idő beállítás), hogy rendbe tudd tenni az utolsó részeket; ezután a félbehagyott munkát befejezik számodra, ahogyan az alapjáték befejezi a szerződéseit. Egy csapat mezője abban a pillanatban befejeződik, ahogy a munkájuk befejeződött." />
 		<text name="tc_help_doItYourself_3_title" text="A céged sofőrjei" />
-		<text name="tc_help_doItYourself_3" text="Egy cégnél egy MI-segítő, az AutoDrive, a Courseplay vagy a Follow Me által vezetett járműhöz az egyik alkalmazottadnak kell a volán mögött lennie. Egy ilyen indításához ki kell választanod egy tétlen munkást. Ők már fizetésben vannak, így nincs órabér a segítőknek, és a vezetés tapasztalatot ad nekik." />
+		<text name="tc_help_doItYourself_3" text="Egy cégnél egy MI-segítő, az AutoDrive, a Courseplay vagy a Follow Me által vezetett járműhöz az egyik alkalmazottadnak kell a volán mögött lennie. Egy ilyen indításához ki kell választanod egy tétlen munkást. Ők már fizetésben vannak, így nincs órabér a segítőknek, és a vezetés tapasztalatot ad nekik. Ha a fülkében ülsz, választhatod helyette az Én magam lehetőséget: az MI veled a fedélzeten vezet, ingyen, és leáll, amint kiszállsz." />
 		<text name="tc_help_doItYourself_4_title" text="Gépek munkában" />
 		<text name="tc_help_doItYourself_4" text="A szerződéses munkán részt vevő gépeket nem vezethetik MI-segítők, az AutoDrive, a Courseplay vagy a Follow Me, amíg vissza nem térnek." />
 		<text name="tc_help_quality_title" text="Minőség, fizetés és sikertelen munkák" />
@@ -2769,7 +2814,9 @@
 		<text name="tc_help_show_4_title" text="Díjak" />
 		<text name="tc_help_show_4" text="A helyezésekkel egy kis pénzdíjjal és – ami még hasznosabb – hírnévvel és a házigazda jóindulatával jár, aki mindenekelőtt a legfőbb bajnok; a magasan dicsért traktorok csak a rozettát nyerik. Az eredmények a Beérkezett üzeneteken keresztül érkeznek, rozetta-értesítéssel és képernyőn megjelenő értesítéssel minden helyezésről (az állatállomány esetében, amint minden osztály helyezést ér a ringben)." />
 		<text name="tc_help_show_10_title" text="Standok és gazdálkodók" />
-		<text name="tc_help_show_10" text="A porondon két standnál is van valaki egy asztal mögött: menj oda, és nyomd meg az aktiváló gombot. A szakmai szövetségnél egy olyan cég, amelyik nem tag, 25% kedvezménnyel csatlakozhat aznap az első évében (a tagok egy csésze teát kapnak). A karrierstandnál a tanácsadó megmutatja a fiatalokat, akik közvetlenül a kurzusuk után várakoznak a pavilonok alatt, a stand két oldalán. Menj oda az egyikhez, és kérdezd meg, mit tudnak vezetni, miben jók, milyen bizonyítványaik vannak, és mennyi fizetést szeretnének: főiskolai végzettségűek, jobban tudnak dolgozni, mint korábban, és a szokásos fizetés alatt kezdik, és megelégszenek ezzel a kedvezménnyel, csak akkor kérnek többet, ahogy jobbak lesznek (amíg a régóta szolgálatban lévő alkalmazottak által amúgy is elfogadott kedvezmény nagyobb nem lesz). Bérelj fel egyet azonnal (az első havi fizetésüket akkor fizetik ki, mint a Személyzeti fül alatt); bármelyik cég jelentkezhet, érkezési sorrendben, és akiket senki sem vesz fel, hazamehetnek, amikor véget ér a kiállítás. Soha nem szerepelnek a Személyzeti fül jelöltjei között. Néhány gazda is sétál a kiállítási területen, köztük a házigazda is; Menj oda az egyikhez beszélgetni. Az első beszélgetés mindegyikükkel egy kicsit javít a rólad alkotott véleményükön, és ha megkérdezed, hogy van-e folyik munka, felajánlhatnak egy munkát a földjükön, mindegyikük egyszer egy műsorban." />
+		<text name="tc_help_show_10" text="A porondon három standnál is van valaki egy asztal mögött: menj oda, és nyomd meg az aktiváló gombot. A szakmai szövetségnél egy olyan cég, amelyik nem tag, 25% kedvezménnyel csatlakozhat aznap az első évében (a tagok egy csésze teát kapnak). A karrierstandnál a tanácsadó megmutatja a fiatalokat, akik közvetlenül a kurzusuk után várakoznak a pavilonok alatt, a stand két oldalán. Menj oda az egyikhez, és kérdezd meg, mit tudnak vezetni, miben jók, milyen bizonyítványaik vannak, és mennyi fizetést szeretnének: főiskolai végzettségűek, jobban tudnak dolgozni, mint korábban, és a szokásos fizetés alatt kezdik, és megelégszenek ezzel a kedvezménnyel, csak akkor kérnek többet, ahogy jobbak lesznek (amíg a régóta szolgálatban lévő alkalmazottak által amúgy is elfogadott kedvezmény nagyobb nem lesz). Bérelj fel egyet azonnal (az első havi fizetésüket akkor fizetik ki, mint a Személyzeti fül alatt); bármelyik cég jelentkezhet, érkezési sorrendben, és akiket senki sem vesz fel, hazamehetnek, amikor véget ér a kiállítás. Soha nem szerepelnek a Személyzeti fül jelöltjei között. Néhány gazda is sétál a kiállítási területen, köztük a házigazda is; Menj oda az egyikhez beszélgetni. Az első beszélgetés mindegyikükkel egy kicsit javít a rólad alkotott véleményükön, és ha megkérdezed, hogy van-e folyik munka, felajánlhatnak egy munkát a földjükön, mindegyikük egyszer egy műsorban." />
+		<text name="tc_help_show_14_title" text="A labdadobó stand" />
+		<text name="tc_help_show_14" text="A harmadik stand, ahol valaki egy asztal mögött áll, a sor végén a bejárathoz legközelebb, egy vásári stand: három labda körönként, amelyeket a stand hátsó asztalán álló vödrökbe kell dobni: az első sor 1 pontot ér, a hátsó 2-t, a hátsó középső pedig 3-at. Bármelyik játékos kipróbálhatja, céggel vagy anélkül. Beszélj a vásárossal a fizetéshez, és a labdák az asztalra kerülnek: vegyél fel egyet, tartsd nyomva a Dobás gombot az erősebb dobáshoz (egy kör telik meg, amíg nyomva tartod), és engedd el a dobáshoz. Az asztal saját oldaláról dobj: az asztal fölött áthajolva tett dobás nem számít. Egy jó eredményért azonnal visszakapsz egy kis pénzt. A gazdák és a látogatók is dobnak a nap folyamán, és a Kiállítás fül vezeti a nap ranglistáját a legjobb köröddel; a legjobb eredmény 16:00-kor díjat nyer a kiállítás eredményeivel együtt. Egyszerre egy kör, és a stand 16:00-kor bezár." />
 		<text name="tc_help_show_5_title" text="Belépni" />
 		<text name="tc_help_show_5" text="Minden céget meghívnak a „Kilépni a műsorba” álláshirdetésként a műsor napján a „Munkák” fülön. Elég, ha a műsor nyitvatartási idejében bárhol megjelenel a helyszínen, és máris nyersz egy kicsit a házigazda jóindulatából; a kimaradás semmibe sem kerül. Ha a gazda földje gazdát cserél, a műsor elmarad." />
 		<text name="tc_help_cat_auctions" text="Gépárverések" />

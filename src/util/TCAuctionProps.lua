@@ -2,8 +2,8 @@
 -- TCAuctionScene lays out from the site's synced scene (AuctionSite:
 -- getScene) and takes them away when the site goes: the car park, the food
 -- van, picnic benches, bins, toilets, the sale office, bunting, straw
--- bales, the site signs and the chalkboards. Plus the crowd's murmur (a
--- local sound) while people are about.
+-- bales, the site signs and the chalkboards. The crowd's noise is
+-- TCCrowdSound's, over the box round all of it (crowdBox).
 --
 -- Plain models, never placeables or vehicles (nothing saved, sold or in
 -- the construction menu), loaded with vanilla's shared i3d loads, one at
@@ -100,6 +100,12 @@ TCAuctionProps.MODELS = {
     -- up, the sponsor's logo on both faces (setUp: setBannerLogo). Its
     -- origin at the pole's foot, the banner along its +x, facing +z.
     sponsorBanner = { filename = "i3d/showSponsorBanner.i3d", isMod = true, originX = 0.65, collision = true },
+    -- 205: a bucket at the ball-throwing stall (TCShowScene.
+    -- layOutThrowStall), ours (genShowPropsI3d.py), the user's to swap: a
+    -- galvanised pail open at the top, its collision its walls and floor
+    -- so a ball dropped in stays in. Its origin at its foot's middle; one
+    -- stands on the gazebo's trestle table (the prop's raise and baseOf).
+    throwBucket = { filename = "i3d/showThrowBucket.i3d", isMod = true, collision = true },
 }
 -- The rosette's colours (genShowPropsI3d.py): colours (0) > one per entry,
 -- in this order.
@@ -107,7 +113,7 @@ TCAuctionProps.ROSETTE_FACES = { "first", "second", "third", "commended", "champ
 -- 182: the stands' fascia faces (genShowPropsI3d.py's showStand): sign (3)
 -- > faces (1) > one per entry, in this order, by the stall's role
 -- (TCShowScene.STALL_ROLES).
-TCAuctionProps.STAND_SIGN_FACES = { "association", "careers" }
+TCAuctionProps.STAND_SIGN_FACES = { "association", "careers", "throw" }
 -- The bale's straw (vanilla's straw bale texture, as Bale's STRAW fill type).
 TCAuctionProps.BALE_STRAW = "$data/objects/bales/squarebales/squarebale120/fillTypes/straw_diffuse.dds"
 
@@ -115,16 +121,6 @@ TCAuctionProps.BALE_STRAW = "$data/objects/bales/squarebales/squarebale120/fillT
 -- > one per FACES entry, in this order; visuals > digits (3) > six slots
 -- (0-5) of the digits 0-9, and the dash (6).
 TCAuctionProps.SIGN_FACES = { "hours", "food", "parking", "toilets", "lots" }
-
--- The crowd's murmur: vanilla's farmers' market (mapUS), a loop at each of
--- the scene's sound spots, as loud as the share of the crowd that's there.
-TCAuctionProps.SOUND = {
-    filename = "$data/sounds/placeables/productions/farmersMarketIndoor.ogg",
-    radius = 80,
-    innerRadius = 20,
-    volume = 1.5,
-    height = 1.6,
-}
 
 -- Live state (this machine only): the scene's seed the props are for, and
 -- each prop { prop, node, requestId }.
@@ -496,6 +492,13 @@ local function getBaseHeight(prop)
     return lowest
 end
 
+-- Where a prop's model stands (every machine): the lowest ground under its
+-- footprint (205: or under baseOf's, a footprint it stands on, as a bucket
+-- on the stall gazebo's table), raise above that.
+function TCAuctionProps.getPropBaseHeight(prop)
+    return getBaseHeight(prop.baseOf or prop) + (prop.raise or 0)
+end
+
 -- Puts a loaded model on its prop's spot.
 local function place(node, prop, model)
     local yaw = prop.yaw + (model.yawOffset or 0)
@@ -542,7 +545,7 @@ local function place(node, prop, model)
     end
     -- A stacked prop (the bales) sits its level's height up.
     local stacked = (prop.level or 0) * (model.stackHeight or 0)
-    setTranslation(node, x, getBaseHeight(prop) + (model.heightOffset or 0) + stacked, z)
+    setTranslation(node, x, TCAuctionProps.getPropBaseHeight(prop) + (model.heightOffset or 0) + stacked, z)
     setRotation(node, 0, yaw, 0)
 end
 
@@ -745,8 +748,8 @@ function TCAuctionProps.build(scene)
         generation = TCAuctionProps.generation,
         entries = {},
         next = 1,
-        sounds = {},
         dressed = dressed,
+        crowdBox = TCCrowdSound.getSiteBox(scene, dressed),
     }
     for _, prop in ipairs(dressed.props) do
         if isWanted(prop) then
@@ -754,13 +757,12 @@ function TCAuctionProps.build(scene)
         end
     end
     TCAuctionProps.active = active
-    TCAuctionProps.addSounds(active, dressed.sounds)
     TCLog.info("TheContractor: auction site dressing: %d props (%d cars) to load", #active.entries,
         dressed.carCount or 0)
     loadNext(active)
 end
 
--- Takes every prop and sound away. A load still on its way deletes itself
+-- Takes every prop away. A load still on its way deletes itself
 -- when it lands (its generation's gone).
 function TCAuctionProps.clear()
     local active = TCAuctionProps.active
@@ -779,74 +781,7 @@ function TCAuctionProps.clear()
             end
         end
     end
-    for _, sound in ipairs(active.sounds) do
-        if sound.isOn then
-            stopSample(sound.sample, 0, 0)
-        end
-        if entityExists(sound.node) then
-            delete(sound.node)
-        end
-    end
     TCAuctionProps.active = nil
-end
-
--- Sound ----------------------------------------------------------------------------------
-
--- The murmur at each of the scene's sound spots (a machine with a client).
-function TCAuctionProps.addSounds(active, spots)
-    if g_dedicatedServer ~= nil or not g_currentMission:getIsClient() or createAudioSource == nil then
-        return
-    end
-    local config = TCAuctionProps.SOUND
-    local filename = Utils.getFilename(config.filename, nil)
-    if not fileExists(filename) then
-        TCLog.info("TheContractor: auction crowd sound '%s' not found", filename)
-        return
-    end
-    for i, spot in ipairs(spots or {}) do
-        local holder = createTransformGroup("tcAuctionCrowdSound")
-        link(getRootNode(), holder)
-        local y = getTerrainHeightAtWorldPos(g_terrainNode, spot.x, 0, spot.z) + config.height
-        setTranslation(holder, spot.x, y, spot.z)
-        local source = createAudioSource("tcAuctionCrowd" .. i, filename, config.radius, config.innerRadius,
-            config.volume, 0)
-        if source ~= nil and source ~= 0 then
-            link(holder, source)
-            local sample = getAudioSourceSample(source)
-            if sample ~= nil and sample ~= 0 then
-                setSampleGroup(sample, AudioGroup.ENVIRONMENT)
-                table.insert(active.sounds, { node = holder, source = source, sample = sample, isOn = false })
-            else
-                delete(holder)
-            end
-        else
-            delete(holder)
-        end
-    end
-end
-
--- The murmur on (a looped sample, played and stopped) while people are
--- about, as loud as the share of them there (TCAuctionCrowd's hours; full
--- for a crowd without them).
-local function updateSounds(active)
-    local crowd = TCAuctionCrowd.active
-    local share = crowd ~= nil and (crowd.share or 1) or 0
-    local isOn = share > 0.1
-    local volume = TCAuctionProps.SOUND.volume * math.min(1, share)
-    for _, sound in ipairs(active.sounds) do
-        if sound.isOn ~= isOn then
-            sound.isOn = isOn
-            if isOn then
-                playSample(sound.sample, 0, volume, 0, 0, 0)
-            else
-                stopSample(sound.sample, 0, 0)
-            end
-        end
-        if isOn and math.abs((sound.volume or 0) - volume) > 0.01 then
-            sound.volume = volume
-            setSampleVolume(sound.sample, volume)
-        end
-    end
 end
 
 -- Late props (182) ------------------------------------------------------------------------
@@ -951,7 +886,6 @@ function TCAuctionProps.update(dt)
     if active ~= nil then
         updateLateProps(active, scene)
         loadNext(active)
-        updateSounds(active)
     end
 end
 
@@ -967,8 +901,7 @@ function TCAuctionProps.describe()
             loaded = loaded + 1
         end
     end
-    return string.format("Auction site dressing: %d of %d props loaded, %d crowd sounds.", loaded,
-        #active.entries, #active.sounds)
+    return string.format("Auction site dressing: %d of %d props loaded.", loaded, #active.entries)
 end
 
 -- deleteMap.

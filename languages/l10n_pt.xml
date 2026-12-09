@@ -502,6 +502,8 @@
 		<text name="finance_tcAuctionPurchase" text="Leilões de máquinas" />
 		<text name="tc_moneyType_showPrizes" text="Prêmios de exposição" />
 		<text name="finance_tcShowPrizes" text="Prêmios de exposição" />
+		<text name="tc_moneyType_showGames" text="Jogos de feira" />
+		<text name="finance_tcShowGames" text="Jogos de feira" />
 		<text name="tc_moneyType_breederStock" text="Reprodutores" />
 		<text name="finance_tcBreederStock" text="Reprodutores" />
 		<text name="tc_staff_viewRoster" text="Sua equipa" />
@@ -710,6 +712,9 @@
 		<text name="tc_drivers_noCompany" text="Não foi possível atribuir um condutor a %s: você não tem uma empresa." />
 		<text name="tc_drivers_alreadyHasDriver" text="%s já tem um condutor." />
 		<text name="tc_drivers_workerUnavailable" text="Não foi possível atribuir um condutor a %s: esse funcionário não está mais disponível." />
+		<text name="tc_drivers_picker_myself" text="Eu mesmo" />
+		<text name="tc_drivers_notInCab" text="Não foi possível atribuir um condutor a %s: você precisa estar na cabine para dirigir você mesmo." />
+		<text name="tc_drivers_selfLeftCab" text="%s parou: você saiu da cabine." />
 		<text name="tc_allocation_title" text="Alocar: %s" />
 		<text name="tc_allocation_myself" text="Eu mesmo" />
 		<text name="tc_allocation_crew" text="Equipa: %s" />
@@ -1160,6 +1165,46 @@
 		<text name="tc_showTalk_stewardRefused_1" text="Desculpe, não posso aceitar. %s" />
 		<text name="tc_showTalk_stewardLater_1" text="Sem problemas. Estarei aqui até a última classe ser chamada." />
 		<text name="tc_showTalk_stewardLater_2" text="Certo. Boa sorte hoje!" />
+		<text name="tc_show_throw" text="Recorde do lançamento de bolas" />
+		<text name="tc_showStands_name_throw" text="Feirante" />
+		<text name="tc_showTalk_prompt_throw" text="Visitar a barraca de lançamento de bolas" />
+		<text name="tc_showTalk_throwGreet_1" text="Cheguem-se, cheguem-se! Três bolas por %s: acertem nos baldes, e quanto mais atrás estiver o balde, mais vale." />
+		<text name="tc_showTalk_throwGreet_2" text="Quer tentar a sorte? Três bolas por %s, um, dois ou três pontos por balde." />
+		<text name="tc_showTalk_throwGreet_3" text="Três bolas, %s por jogada! Ninguém sai sem tentar." />
+		<text name="tc_showTalk_throwBest_1" text="A melhor pontuação de hoje é %d, de %s." />
+		<text name="tc_showTalk_throwNoBest_1" text="Ainda ninguém pontuou hoje, por isso está tudo em aberto." />
+		<text name="tc_showTalk_throwHowTo_1" text="Pegue numa bola da mesa, mantenha premido para lançar com mais força e solte para lançar. Mas fique do seu lado da mesa: se se inclinar por cima dela, não conta. Com %d pontos ou mais recebe algum dinheiro de volta, e a melhor pontuação do dia às %d:00 ganha um prémio." />
+		<text name="tc_showTalk_throwStarted_1" text="Aqui tem, três bolas na mesa. Mantenha premido para lançar com mais força, solte para lançar e fique do seu lado da mesa!" />
+		<text name="tc_showTalk_throwStarted_2" text="Três bolas, todas suas. Pegue numa, mantenha premido para um lançamento mais forte e solte. Boa sorte!" />
+		<text name="tc_showTalk_throwBusy_1" text="Espere, %s está a jogar. É o próximo!" />
+		<text name="tc_showTalk_throwBusy_2" text="Só um minuto, %s está a lançar. Veja e aprenda!" />
+		<text name="tc_showTalk_throwYours_1" text="As suas bolas estão na mesa, força!" />
+		<text name="tc_showTalk_throwClosed_1" text="Receio que já tenha fechado por hoje: estão a entregar os prémios." />
+		<text name="tc_showTalk_throwCantAfford_1" text="Lamento, falta-lhe um pouco para uma jogada." />
+		<text name="tc_showTalk_throwLater_1" text="Volte mais tarde para jogar!" />
+		<text name="tc_showTalk_throwLater_2" text="Não faz mal. Os baldes continuam aqui." />
+		<text name="tc_showTalk_throwResultNone_1" text="Não é o seu dia, nada nos baldes. Mais sorte para a próxima!" />
+		<text name="tc_showTalk_throwResultNone_2" text="Ui, foi por pouco! Nem um ponto, receio." />
+		<text name="tc_showTalk_throwResult_1" text="%d pontos, nada mau!" />
+		<text name="tc_showTalk_throwResult_2" text="São %d pontos. Bom lançamento!" />
+		<text name="tc_showTalk_throwResultPrize_1" text="%d pontos, isso dá prémio! Aqui tem %s de volta." />
+		<text name="tc_showTalk_throwResultPrize_2" text="Olhe só, %d pontos! %s de volta para si." />
+		<text name="tc_showTalk_throwResultFoul_1" text="Atenção, em %d delas estava para lá da linha, e essas não contam." />
+		<text name="tc_showTalk_throwResultBest_1" text="E é a melhor de hoje!" />
+		<text name="tc_showTalk_throwResultBest_2" text="No topo do quadro!" />
+		<text name="tc_showTalk_throwResultBehind_1" text="A melhor pontuação de hoje é %d, de %s." />
+		<text name="tc_showThrow_optionGo" text="Fazer uma jogada (%s)" />
+		<text name="tc_showThrow_optionHowTo" text="Como se joga?" />
+		<text name="tc_showThrow_someone" text="alguém" />
+		<text name="tc_showThrow_ballIn" text="Dentro! %d pontos" />
+		<text name="tc_showThrow_ballMissed" text="Falhou!" />
+		<text name="tc_showThrow_ballFoul" text="Para lá da linha: esse lançamento não conta" />
+		<text name="tc_showThrow_section" text="Barraca de lançamento de bolas" />
+		<text name="tc_showThrow_note" text="%s por jogada, até às %d:00" />
+		<text name="tc_showThrow_tip" text="Três bolas por jogada para os baldes na mesa do fundo: 1 ponto a fila da frente, 2 a de trás, 3 o do meio atrás. Com %d pontos ou mais recebe algum dinheiro de volta; a melhor pontuação do dia às %d:00 ganha um prémio." />
+		<text name="tc_showThrow_noScores" text="Ainda ninguém pontuou hoje" />
+		<text name="tc_showThrow_row" text="%d. %s" />
+		<text name="tc_showThrow_points" text="%d pts" />
 		<text name="tc_breedersPen_title" text="Criadores" />
 		<text name="tc_breeder_greet_1" text="Bom dia. Todos os animais são de linhagem pura, das melhores que tenho. Dê uma olhada." />
 		<text name="tc_breeder_greet_2" text="Você não encontrará melhor em nenhuma concessionária. Todas estão aqui no curral. Qual delas lhe chama a atenção?" />
@@ -2538,7 +2583,7 @@
 		<text name="tc_help_doItYourself_2_title" text="O campo" />
 		<text name="tc_help_doItYourself_2" text="Assim como em um contrato do jogo base, suas máquinas trabalham no campo apenas enquanto o trabalho estiver em andamento. Depois de concluído, o campo permanece aberto para você por um tempo (dez minutos por padrão, a configuração de tempo de finalização) para que você possa finalizar os últimos detalhes; depois disso, o que estiver pendente é finalizado para você, da mesma forma que o jogo base finaliza seus contratos. O campo de uma equipe é finalizado no momento em que o trabalho é concluído." />
 		<text name="tc_help_doItYourself_3_title" text="Condutores da sua empresa" />
-		<text name="tc_help_doItYourself_3" text="Em uma empresa, um veículo dirigido por um assistente de IA, AutoDrive, Courseplay ou Follow Me precisa de um dos seus funcionários ao volante. Ao iniciar um, você precisa escolher um funcionário ocioso. Eles já recebem um salário, então não há pagamento por hora para o assistente, e dirigir lhes dá experiência." />
+		<text name="tc_help_doItYourself_3" text="Em uma empresa, um veículo dirigido por um assistente de IA, AutoDrive, Courseplay ou Follow Me precisa de um dos seus funcionários ao volante. Ao iniciar um, você precisa escolher um funcionário ocioso. Eles já recebem um salário, então não há pagamento por hora para o assistente, e dirigir lhes dá experiência. Se você estiver na cabine, pode escolher Eu mesmo: a IA dirige com você a bordo, de graça, e para assim que você sai." />
 		<text name="tc_help_doItYourself_4_title" text="Máquinas em serviço" />
 		<text name="tc_help_doItYourself_4" text="Máquinas em serviço por contrato não podem ser dirigidas por assistentes de IA, AutoDrive, Courseplay ou Follow Me até que retornem." />
 		<text name="tc_help_quality_title" text="Qualidade, pagamento e trabalhos reprovados" />
@@ -2769,7 +2814,9 @@
 		<text name="tc_help_show_4_title" text="Prêmios" />
 		<text name="tc_help_show_4" text="Os classificados ganham um pequeno prêmio em dinheiro e, mais útil, reputação e a boa vontade do fazendeiro anfitrião, sendo o campeão supremo o mais importante; os altamente recomendados ganham apenas a roseta. Os resultados chegam por caixa de entrada, com um aviso de roseta e uma notificação na tela para cada classificação (para o gado, já que cada classe é colocada no ringue)." />
 		<text name="tc_help_show_10_title" text="Estandes e agricultores" />
-		<text name="tc_help_show_10" text="Em dois dos estandes ao longo da arena, há alguém atrás de uma mesa: aproxime-se e pressione a tecla de ativação. No estande da associação comercial, uma empresa que não seja membro pode se associar no dia com 25% de desconto no primeiro ano (os membros ganham uma xícara de chá). No estande de carreiras, o consultor indica os jovens recém-formados, que aguardam sob os gazebos de cada lado. Aproxime-se de um deles e pergunte que tipo de carro eles dirigem, em que são bons, quais certificados possuem e qual a pretensão salarial: com formação superior, eles são mais capazes do que a idade sugere e começam ganhando menos do que o mercado, contentando-se com esse desconto e pedindo mais apenas à medida que melhoram (até que o desconto que os funcionários mais antigos já aceitam seja maior). Contrate um deles na hora (o salário do primeiro mês é pago imediatamente, conforme a aba &quot;Funcionários&quot;); qualquer empresa pode contratar, por ordem de chegada, e aqueles que não forem contratados voltam para casa ao final do evento. Eles nunca aparecem na lista de candidatos da aba &quot;Funcionários&quot;. Alguns fazendeiros também passeiam pelo recinto da feira, incluindo o anfitrião; aproxime-se de um deles para conversar. O primeiro bate-papo com cada um melhora um pouco a opinião que eles têm de você e, se você perguntar se há algum trabalho disponível, eles podem lhe oferecer um emprego em suas terras, uma vez por feira." />
+		<text name="tc_help_show_10" text="Em três dos estandes ao longo da arena, há alguém atrás de uma mesa: aproxime-se e pressione a tecla de ativação. No estande da associação comercial, uma empresa que não seja membro pode se associar no dia com 25% de desconto no primeiro ano (os membros ganham uma xícara de chá). No estande de carreiras, o consultor indica os jovens recém-formados, que aguardam sob os gazebos de cada lado. Aproxime-se de um deles e pergunte que tipo de carro eles dirigem, em que são bons, quais certificados possuem e qual a pretensão salarial: com formação superior, eles são mais capazes do que a idade sugere e começam ganhando menos do que o mercado, contentando-se com esse desconto e pedindo mais apenas à medida que melhoram (até que o desconto que os funcionários mais antigos já aceitam seja maior). Contrate um deles na hora (o salário do primeiro mês é pago imediatamente, conforme a aba &quot;Funcionários&quot;); qualquer empresa pode contratar, por ordem de chegada, e aqueles que não forem contratados voltam para casa ao final do evento. Eles nunca aparecem na lista de candidatos da aba &quot;Funcionários&quot;. Alguns fazendeiros também passeiam pelo recinto da feira, incluindo o anfitrião; aproxime-se de um deles para conversar. O primeiro bate-papo com cada um melhora um pouco a opinião que eles têm de você e, se você perguntar se há algum trabalho disponível, eles podem lhe oferecer um emprego em suas terras, uma vez por feira." />
+		<text name="tc_help_show_14_title" text="A barraca de lançamento de bolas" />
+		<text name="tc_help_show_14" text="O terceiro estande com alguém atrás de uma mesa, no fim da fila mais perto da entrada, é uma barraca de feira: três bolas por jogada para lançar para os baldes na mesa ao fundo da barraca: 1 ponto a fila da frente, 2 a de trás e 3 o do meio atrás. Qualquer jogador pode jogar, com ou sem empresa. Fale com o feirante para pagar e as bolas são postas na mesa: pegue numa, mantenha Lançar premido para lançar com mais força (um círculo enche enquanto mantém) e solte para lançar. Lance do seu lado da mesa: um lançamento por cima dela não conta. Uma boa pontuação devolve-lhe logo algum dinheiro. Os agricultores e visitantes também jogam ao longo do dia, e a aba Exposição mantém a classificação do dia, com a sua melhor jogada; a melhor pontuação às 16:00 ganha um prémio com os resultados da exposição. Uma jogada de cada vez, e a barraca fecha às 16:00." />
 		<text name="tc_help_show_5_title" text="Participando" />
 		<text name="tc_help_show_5" text="Todas as empresas são convidadas a participar, como um trabalho &quot;Participar da Feira&quot; na aba &quot;Empregos&quot; para o dia da feira. Basta aparecer em qualquer lugar do local durante o horário da feira e você conquista um pouco da boa vontade do anfitrião; faltar não custa nada. Se as terras do fazendeiro mudarem de mãos, a feira é cancelada." />
 		<text name="tc_help_cat_auctions" text="Leilões de máquinas" />

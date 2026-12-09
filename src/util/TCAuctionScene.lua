@@ -430,7 +430,6 @@ end
 -- Lays the scene out. scene: TCAuctionLayout.getScene's. Returns {
 --   props = { prop, ... },
 --   spots = { { x, z, yaw, category, group } },
---   sounds = { { x, z } },
 --   lane = { vFrom, vTo }, usableDepth,
 -- }.
 -- The entrance space's plan (pure): its frame, how deep it's usable
@@ -510,7 +509,7 @@ function TCAuctionScene.getInwardYaw(scene, frame)
 end
 
 function TCAuctionScene.layOut(scene)
-    local result = { props = {}, spots = {}, sounds = {} }
+    local result = { props = {}, spots = {} }
     if scene == nil or scene.reserve == nil then
         return result
     end
@@ -652,8 +651,6 @@ function TCAuctionScene.layOut(scene)
                 end
             end
         end
-        local sx, sz = toWorld(scene, frame.uAt(math.min(usable, 12)), sideV(side, a0 + 8))
-        table.insert(result.sounds, { x = sx, z = sz })
     end
 
     -- The toilets in a row facing in, and their sign.
@@ -761,15 +758,10 @@ function TCAuctionScene.layOut(scene)
         end
     end
 
-    -- The murmur: the food area's, and the middle of the lots.
-    local midU = (scene.nearEdge + scene.farEdge) * 0.5
-    local mx, mz = toWorld(scene, midU, (reserve.vFrom + reserve.vTo) * 0.5)
-    table.insert(result.sounds, { x = mx, z = mz })
-
     -- 165: the show's arena (TCShowScene), past the entrance space.
     if TCShowScene ~= nil and TCShowScene.isShowDressing(scene) then
         local show = TCShowScene.layOut(scene)
-        for _, key in ipairs({ "props", "spots", "sounds" }) do
+        for _, key in ipairs({ "props", "spots" }) do
             for _, item in ipairs(show[key]) do
                 table.insert(result[key], item)
             end

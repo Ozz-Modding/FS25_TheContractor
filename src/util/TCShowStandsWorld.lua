@@ -16,6 +16,8 @@
 --     own look on their spot for this part of the day (TCShowStands.
 --     getPlaces). One waiting by a machine of theirs (TCYardFarmers) is
 --     there instead.
+--   205: the ball-throwing stall's stallholder is one, to one side
+--     behind its table; talking to them is TCShowThrowWorld's.
 --   195: the careers candidates still to be hired, each in their own look
 --     at their place under a gazebo either side of the careers stand
 --     (ShowStands:getCandidatesAtShow); talking to them is
@@ -216,6 +218,8 @@ end
 -- Every frame on a machine with a client.
 function TCShowStandsWorld.update(dt)
     TCConversation.update(dt)
+    -- 205: the ball-throwing stall's thrower told how their go went.
+    TCShowThrowWorld.update(dt)
     if TCFigures.getUnavailableReason() ~= nil then
         return
     end
@@ -468,6 +472,9 @@ function TCShowStandsWorld.talkTo(figure)
     elseif target.role == TCShowScene.DEALER_ROLE then
         -- 194: a dealer, at their stand by the entrance.
         TCShowDealerWorld.visit(target.dealer)
+    elseif target.role == TCShowScene.THROW_ROLE then
+        -- 205: the ball-throwing stall's stallholder.
+        TCShowThrowWorld.visit()
     elseif target.role == "association" then
         TCShowStandsWorld.visitAssociation()
     else
@@ -554,4 +561,5 @@ function TCShowStandsWorld.uninstall()
     TCBreedersPenWorld.reset()
     TCShowDealerWorld.reset()
     TCShowCandidateWorld.reset()
+    TCShowThrowWorld.reset()
 end

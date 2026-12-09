@@ -5,7 +5,7 @@
 --
 --   Open: on the show's day, from the gates opening to their closing
 --     (isOpen), on a showground laid out with the show's dressing.
---   The stalls: TCShowScene's two stands with a table and a stallholder, the
+--   The stalls: TCShowScene's stands with a table and a stallholder, the
 --     trade association's (an offer to join on the day at a discount on the
 --     first term, JOIN_DISCOUNT; a member gets a cup of tea) and the careers
 --     stand, whose adviser points a visitor to the young candidates under
@@ -24,6 +24,8 @@
 --   190: the livestock steward, a stall of its own by the drop-off zone
 --     (TCShowScene.layOutLivestockDesk): enter an animal from one of the
 --     farm's trailers parked there (167's ShowLivestock:enter).
+--   205: the ball-throwing stall, on the first stand: a go of three balls
+--     at its buckets (TCShowThrow, TheContractorShowThrow).
 --   189: the ploughing match secretary, a stall of its own by the plots
 --     (TCShowScene.layOutPloughDesk): take a free plot (169's takePlot), or
 --     until TCShowWorker.LATE_ENTRY_HOUR enter a worker free to go now
@@ -78,6 +80,8 @@ TCShowStands.REQUEST = {
     ENTER_ANIMAL = 8,   -- enter an animal from a trailer in the drop-off zone (the person: the trailer's id)
     -- 195: a careers candidate under a gazebo by the careers stand.
     HIRE = 9,           -- hire them (the person: the candidate's id)
+    -- 205: the ball-throwing stall.
+    THROW = 10,         -- a go (TheContractorShowThrow:startGo)
 }
 
 -- The server's answer.
@@ -107,6 +111,10 @@ TCShowStands.ANSWER = {
     -- 195: a careers candidate's.
     HIRED = 22,         -- value: the new worker's id
     CANDIDATE_GONE = 23, -- hired by someone else, or gone home
+    -- 205: the ball-throwing stall's.
+    THROW_STARTED = 24, -- value: the balls put on the table
+    THROW_BUSY = 25,    -- someone else is having a go
+    THROW_YOURS = 26,   -- the asker's go is on already
 }
 
 -- How many variants each line has (tc_showTalk_<line>_<n>). Text only: a
@@ -171,6 +179,23 @@ TCShowStands.LINES = {
     stewardNotInZone = 1,
     stewardRefused = 1,     -- %s: the problem
     stewardLater = 2,
+    -- 205: the ball-throwing stall's stallholder.
+    throwGreet = 3,         -- %s: the price
+    throwBest = 1,          -- %d: the day's best score, %s: who holds it
+    throwNoBest = 1,
+    throwHowTo = 1,
+    throwStarted = 2,
+    throwBusy = 2,          -- %s: who's having a go
+    throwYours = 1,
+    throwClosed = 1,
+    throwCantAfford = 1,
+    throwLater = 2,
+    throwResultNone = 2,
+    throwResult = 2,        -- %d: the score
+    throwResultPrize = 2,   -- %d: the score, %s: what's won back
+    throwResultFoul = 1,    -- %d: how many were over the line
+    throwResultBest = 2,
+    throwResultBehind = 1,  -- %d: the day's best score, %s: who holds it
 }
 
 -- Queries (pure) ---------------------------------------------------------------------------------

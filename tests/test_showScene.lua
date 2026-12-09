@@ -81,7 +81,6 @@ test("the arena: a ring with a gateway, a row of pens, stands and trailer lines,
         assertTrue(math.abs(u) <= rect.halfU and math.abs(v) <= rect.halfV, prop.kind .. " in the showground")
         assertTrue(u < scene.nearEdge + 0.01, prop.kind .. " past the entrance space")
     end
-    assertTrue(#dressed.sounds == 1, "the ring's murmur")
 end)
 
 test("on a wide showground the pens and stands sit just past the lanes, not out at its edges", function()
@@ -1124,7 +1123,13 @@ test("182: a stall's stand carries its role for its sign, the other stands none"
     for role in pairs(stalls) do
         assertTrue(roles[role], "a signed stand for " .. role)
     end
-    assertEquals(plain, #byKind(dressed.props, "stand") - 2)
+    local stallCount = 0
+    for _ in pairs(stalls) do
+        stallCount = stallCount + 1
+    end
+    -- 205: three stalls on five stands (the ball-throwing stall's the third).
+    assertEquals(stallCount, 3)
+    assertEquals(plain, #byKind(dressed.props, "stand") - stallCount)
 end)
 
 -- The drop-off boards: one past each end of the lines, halfway along the

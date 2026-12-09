@@ -42,18 +42,19 @@
   </Shapes>
 
   <Scene>
-    <TransformGroup name="showStand" clipDistance="250" nodeId="13">
-      <Shape name="poles" shapeId="1" nodeId="14" castsShadows="true" receiveShadows="true" materialIds="2"/>
-      <Shape name="canvas" shapeId="2" nodeId="15" castsShadows="true" receiveShadows="true" materialIds="3"/>
-      <Shape name="table" shapeId="3" nodeId="16" castsShadows="true" receiveShadows="true" materialIds="1"/>
-      <TransformGroup name="sign" nodeId="17">
-        <Shape name="board" shapeId="4" nodeId="18" castsShadows="true" receiveShadows="true" materialIds="1"/>
-        <TransformGroup name="faces" nodeId="19">
-          <Shape name="face0" shapeId="5" nodeId="20" castsShadows="false" receiveShadows="true" materialIds="4"/>
-          <Shape name="face1" shapeId="6" nodeId="21" castsShadows="false" receiveShadows="true" materialIds="4"/>
+    <TransformGroup name="showStand" clipDistance="250" nodeId="14">
+      <Shape name="poles" shapeId="1" nodeId="15" castsShadows="true" receiveShadows="true" materialIds="2"/>
+      <Shape name="canvas" shapeId="2" nodeId="16" castsShadows="true" receiveShadows="true" materialIds="3"/>
+      <Shape name="table" shapeId="3" nodeId="17" castsShadows="true" receiveShadows="true" materialIds="1"/>
+      <TransformGroup name="sign" nodeId="18">
+        <Shape name="board" shapeId="4" nodeId="19" castsShadows="true" receiveShadows="true" materialIds="1"/>
+        <TransformGroup name="faces" nodeId="20">
+          <Shape name="face0" shapeId="5" nodeId="21" castsShadows="false" receiveShadows="true" materialIds="4"/>
+          <Shape name="face1" shapeId="6" nodeId="22" castsShadows="false" receiveShadows="true" materialIds="4"/>
+          <Shape name="face2" shapeId="7" nodeId="23" castsShadows="false" receiveShadows="true" materialIds="4"/>
         </TransformGroup>
       </TransformGroup>
-      <Shape name="col" shapeId="7" static="true" collisionFilterGroup="0x3e" collisionFilterMask="0xfffffbff" density="0.0001" nodeId="22" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1"/>
+      <Shape name="col" shapeId="8" static="true" collisionFilterGroup="0x3e" collisionFilterMask="0xfffffbff" density="0.0001" nodeId="24" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1"/>
     </TransformGroup>
   </Scene>
 

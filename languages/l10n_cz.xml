@@ -502,6 +502,8 @@
 		<text name="finance_tcAuctionPurchase" text="Aukce strojů" />
 		<text name="tc_moneyType_showPrizes" text="Ceny výstavy" />
 		<text name="finance_tcShowPrizes" text="Ceny výstavy" />
+		<text name="tc_moneyType_showGames" text="Pouťové hry" />
+		<text name="finance_tcShowGames" text="Pouťové hry" />
 		<text name="tc_moneyType_breederStock" text="Chovný dobytek" />
 		<text name="finance_tcBreederStock" text="Chovný dobytek" />
 		<text name="tc_staff_viewRoster" text="Vaši zaměstnanci" />
@@ -710,6 +712,9 @@
 		<text name="tc_drivers_noCompany" text="%s se nepodařilo přiřadit řidiče: nemáte firmu." />
 		<text name="tc_drivers_alreadyHasDriver" text="%s již řidiče má." />
 		<text name="tc_drivers_workerUnavailable" text="%s se nepodařilo přiřadit řidiče: tento pracovník již není volný." />
+		<text name="tc_drivers_picker_myself" text="Já sám" />
+		<text name="tc_drivers_notInCab" text="%s se nepodařilo přiřadit řidiče: abyste řídili sami, musíte sedět v kabině." />
+		<text name="tc_drivers_selfLeftCab" text="%s zastaveno: opustili jste kabinu." />
 		<text name="tc_allocation_title" text="Přidělit: %s" />
 		<text name="tc_allocation_myself" text="Já" />
 		<text name="tc_allocation_crew" text="Posádka: %s" />
@@ -1160,6 +1165,46 @@
 		<text name="tc_showTalk_stewardRefused_1" text="Promiňte, tohle nemůžu přijmout. %s" />
 		<text name="tc_showTalk_stewardLater_1" text="Nevadí. Jsem tu, dokud nebude vyhlášena poslední třída." />
 		<text name="tc_showTalk_stewardLater_2" text="Máte pravdu. Hodně štěstí dnes!" />
+		<text name="tc_show_throw" text="Rekord v házení míčků" />
+		<text name="tc_showStands_name_throw" text="Stánkař" />
+		<text name="tc_showTalk_prompt_throw" text="Navštívit stánek s házením míčků" />
+		<text name="tc_showTalk_throwGreet_1" text="Pojďte blíž, pojďte blíž! Tři míčky za %s: trefte je do kbelíků, a čím dál je kbelík, tím víc má cenu." />
+		<text name="tc_showTalk_throwGreet_2" text="Zkusíte štěstí? Tři míčky za %s, jeden, dva nebo tři body za kbelík." />
+		<text name="tc_showTalk_throwGreet_3" text="Tři míčky, %s za hru! Nikdo neodejde, aniž by to zkusil." />
+		<text name="tc_showTalk_throwBest_1" text="Dnešní nejlepší výsledek je %d, od %s." />
+		<text name="tc_showTalk_throwNoBest_1" text="Dnes ještě nikdo neskóroval, takže je to otevřené." />
+		<text name="tc_showTalk_throwHowTo_1" text="Vezměte míček ze stolu, podržte pro silnější hod a pusťte pro hod. Zůstaňte ale na své straně stolu: když se přes něj nakloníte, nepočítá se to. Za %d bodů a víc dostanete trochu peněz zpět a nejlepší výsledek dne v %d:00 vyhrává cenu." />
+		<text name="tc_showTalk_throwStarted_1" text="Tady máte, tři míčky na stole. Podržte pro silnější hod, pusťte pro hod a zůstaňte na své straně stolu!" />
+		<text name="tc_showTalk_throwStarted_2" text="Tři míčky, všechny vaše. Vezměte jeden, podržte pro silnější hod a pusťte. Hodně štěstí!" />
+		<text name="tc_showTalk_throwBusy_1" text="Moment, právě hraje %s. Vy jste další!" />
+		<text name="tc_showTalk_throwBusy_2" text="Chvilku, právě hází %s. Dívejte se a učte se!" />
+		<text name="tc_showTalk_throwYours_1" text="Vaše míčky jsou na stole, do toho!" />
+		<text name="tc_showTalk_throwClosed_1" text="Bohužel už mám pro dnešek zavřeno: rozdávají se ceny." />
+		<text name="tc_showTalk_throwCantAfford_1" text="Promiňte, na hru vám trochu chybí." />
+		<text name="tc_showTalk_throwLater_1" text="Přijďte si zahrát později!" />
+		<text name="tc_showTalk_throwLater_2" text="Nevadí. Kbelíky tu budou i potom." />
+		<text name="tc_showTalk_throwResultNone_1" text="Dnes to nevyšlo, v kbelících nic. Příště víc štěstí!" />
+		<text name="tc_showTalk_throwResultNone_2" text="Jé, to bylo těsně! Bohužel ani bod." />
+		<text name="tc_showTalk_throwResult_1" text="%d bodů, vůbec ne špatné!" />
+		<text name="tc_showTalk_throwResult_2" text="To je %d bodů. Pěkný hod!" />
+		<text name="tc_showTalk_throwResultPrize_1" text="%d bodů, to je výhra! Tady je %s zpět." />
+		<text name="tc_showTalk_throwResultPrize_2" text="No podívejme, %d bodů! %s zpět pro vás." />
+		<text name="tc_showTalk_throwResultFoul_1" text="Pozor, u %d z nich jste byli za čarou, a ty se nepočítají." />
+		<text name="tc_showTalk_throwResultBest_1" text="A to je dnešní nejlepší výsledek!" />
+		<text name="tc_showTalk_throwResultBest_2" text="Na prvním místě tabule!" />
+		<text name="tc_showTalk_throwResultBehind_1" text="Dnešní nejlepší výsledek je %d, od %s." />
+		<text name="tc_showThrow_optionGo" text="Zahrát si (%s)" />
+		<text name="tc_showThrow_optionHowTo" text="Jak se to hraje?" />
+		<text name="tc_showThrow_someone" text="někdo" />
+		<text name="tc_showThrow_ballIn" text="Trefa! %d bodů" />
+		<text name="tc_showThrow_ballMissed" text="Vedle!" />
+		<text name="tc_showThrow_ballFoul" text="Za čarou: tento hod se nepočítá" />
+		<text name="tc_showThrow_section" text="Stánek s házením míčků" />
+		<text name="tc_showThrow_note" text="%s za hru, do %d:00" />
+		<text name="tc_showThrow_tip" text="Tři míčky za hru do kbelíků na zadním stole: přední řada 1 bod, zadní 2, prostřední vzadu 3. Za %d bodů a víc dostanete trochu peněz zpět; nejlepší výsledek dne v %d:00 vyhrává cenu." />
+		<text name="tc_showThrow_noScores" text="Dnes ještě nikdo neskóroval" />
+		<text name="tc_showThrow_row" text="%d. %s" />
+		<text name="tc_showThrow_points" text="%d b." />
 		<text name="tc_breedersPen_title" text="Chovatelé" />
 		<text name="tc_breeder_greet_1" text="Dobré ráno. Rodokmen, každý jeden z nich, z nejlepších linií, které mám. Podívejte se." />
 		<text name="tc_breeder_greet_2" text="Lepší nenajdete u žádného prodejce. Všechny jsou tady v kotci. Co vás zaujalo?" />
@@ -2538,7 +2583,7 @@
 		<text name="tc_help_doItYourself_2_title" text="Pole" />
 		<text name="tc_help_doItYourself_2" text="Stejně jako u smlouvy v základní hře, vaše stroje obdělávají pole zakázky pouze během jejího trvání. Jakmile je práce hotová, pole vám zůstane na chvíli otevřené (standardně deset minut, nastavení doby dokončení), abyste mohli uklidit poslední kousky; poté se vše, co zůstane nedokončené, dokončí za vás, stejně jako základní hra dokončuje své smlouvy. Pole posádky je dokončeno v okamžiku, kdy je jejich práce hotová." />
 		<text name="tc_help_doItYourself_3_title" text="Řidiči vaší společnosti" />
-		<text name="tc_help_doItYourself_3" text="Ve firmě, vozidlo řízené pomocníkem s umělou inteligencí, AutoDrive, Courseplay nebo Follow Me potřebuje za volantem jednoho z vašich zaměstnanců. Zahájení práce vyžaduje, abyste si vybrali nečinného pracovníka. Ten již pobírá plat, takže se pro pomocníka neplatí hodinová mzda a řízení mu dává zkušenosti." />
+		<text name="tc_help_doItYourself_3" text="Ve firmě, vozidlo řízené pomocníkem s umělou inteligencí, AutoDrive, Courseplay nebo Follow Me potřebuje za volantem jednoho z vašich zaměstnanců. Zahájení práce vyžaduje, abyste si vybrali nečinného pracovníka. Ten již pobírá plat, takže se pro pomocníka neplatí hodinová mzda a řízení mu dává zkušenosti. Pokud sedíte v kabině, můžete místo toho zvolit Já sám: umělá inteligence jede s vámi na palubě, zdarma, a zastaví, jakmile vystoupíte." />
 		<text name="tc_help_doItYourself_4_title" text="Stroje na zakázce" />
 		<text name="tc_help_doItYourself_4" text="Stroje na zakázce nemohou být řízeny pomocníky s umělou inteligencí, AutoDrive, Courseplay nebo Follow Me, dokud se nevrátí." />
 		<text name="tc_help_quality_title" text="Kvalita, plat a neúspěšné zakázky" />
@@ -2769,7 +2814,9 @@
 		<text name="tc_help_show_4_title" text="Ceny" />
 		<text name="tc_help_show_4" text="Umístění vyhrávají malou odměnu a, co je užitečnější, reputaci a dobrou vůli hostitelského farmáře, především nejvyššího šampiona; vysoce chválení vyhrávají pouze rozetu. Výsledky přicházejí do schránky s oznámením na rozetě a oznámením na obrazovce pro každé umístění (pro hospodářská zvířata, jak je každá třída umístěna v kruhu)." />
 		<text name="tc_help_show_10_title" text="Stánky a farmáři" />
-		<text name="tc_help_show_10" text="Dva stánky podél kruhu mají někoho za stolem: přistupte k nim a stiskněte aktivační tlačítko. U stánku obchodní asociace se může firma, která není členem, připojit v den konání akce s 25% slevou na první rok (členové dostanou šálek čaje). U stánku s nabídkou práce vás poradce odkáže na mladé lidi hned po absolvování kurzů, kteří čekají pod altány po obou stranách. Přistupte k jednomu z nich a zeptejte se, co umí řídit, v čem jsou dobří, jaké mají certifikáty a jaký plat chtějí: mají vysokoškolské vzdělání, jsou schopnější, než by odpovídalo jejich věku, začínají pod běžnou sazbou a s touto slevou se spokojí, jen když se zlepšují (dokud sleva, kterou dlouholetí zaměstnanci stejně akceptují, není větší). Najměte si někoho na místě (tehdy se jim vyplácí první měsíční mzda, jako by byla ze záložky Zaměstnanci); může to udělat jakákoli firma, kdo dřív přijde, a ti, které nikdo nenajme, jdou domů, až výstava skončí. Nikdy nejsou v kandidátech na záložce Zaměstnanci. Po výstavišti chodí i někteří farmáři, mezi nimi i hostitel; Přistupte k jednomu z nich a promluvte si. První rozhovor s každým z nich trochu pozvedne jejich názor na vás a pokud se zeptáte, zda se tam dělá nějaká práce, mohou vám nabídnout práci na svém pozemku, jednou za každou show." />
+		<text name="tc_help_show_10" text="Tři stánky podél kruhu mají někoho za stolem: přistupte k nim a stiskněte aktivační tlačítko. U stánku obchodní asociace se může firma, která není členem, připojit v den konání akce s 25% slevou na první rok (členové dostanou šálek čaje). U stánku s nabídkou práce vás poradce odkáže na mladé lidi hned po absolvování kurzů, kteří čekají pod altány po obou stranách. Přistupte k jednomu z nich a zeptejte se, co umí řídit, v čem jsou dobří, jaké mají certifikáty a jaký plat chtějí: mají vysokoškolské vzdělání, jsou schopnější, než by odpovídalo jejich věku, začínají pod běžnou sazbou a s touto slevou se spokojí, jen když se zlepšují (dokud sleva, kterou dlouholetí zaměstnanci stejně akceptují, není větší). Najměte si někoho na místě (tehdy se jim vyplácí první měsíční mzda, jako by byla ze záložky Zaměstnanci); může to udělat jakákoli firma, kdo dřív přijde, a ti, které nikdo nenajme, jdou domů, až výstava skončí. Nikdy nejsou v kandidátech na záložce Zaměstnanci. Po výstavišti chodí i někteří farmáři, mezi nimi i hostitel; Přistupte k jednomu z nich a promluvte si. První rozhovor s každým z nich trochu pozvedne jejich názor na vás a pokud se zeptáte, zda se tam dělá nějaká práce, mohou vám nabídnout práci na svém pozemku, jednou za každou show." />
+		<text name="tc_help_show_14_title" text="Stánek s házením míčků" />
+		<text name="tc_help_show_14" text="Třetí stánek s někým za stolem, na konci řady nejblíže vchodu, je pouťový stánek: tři míčky za hru, které házíte do kbelíků na stole vzadu ve stánku: přední řada za 1 bod, zadní za 2 a prostřední vzadu za 3. Zahrát si může každý hráč, s firmou i bez ní. Promluvte se stánkařem, zaplaťte a míčky se položí na stůl: vezměte jeden, podržte Hodit pro silnější hod (při držení se plní kruh) a pusťte pro hod. Házejte ze své strany stolu: hod přes stůl se nepočítá. Dobrý výsledek vám hned vrátí trochu peněz. Farmáři a návštěvníci hrají během dne také a záložka Výstava vede denní žebříček s vaší nejlepší hrou; nejlepší výsledek v 16:00 vyhrává cenu spolu s výsledky výstavy. Hraje vždy jen jeden a stánek zavírá v 16:00." />
 		<text name="tc_help_show_5_title" text="Účast" />
 		<text name="tc_help_show_5" text="Každá firma je pozvána k účasti, jako pracovní nabídka v sekci Práce v den show. Stačí se objevit kdekoli na webu během doby show a získáte si trochu přízně hostitele; její absence nic nestojí. Pokud se farmářův pozemek zřídí, show se zruší." />
 		<text name="tc_help_cat_auctions" text="Aukce strojů" />

@@ -1086,7 +1086,7 @@ function TCAuctionCrowd.registerConsoleCommands()
         serverOnly = false,
         run = function(_, args)
             if args[1] == nil then
-                return TCAuctionCrowd.describe() .. "\n" .. TCAuctionProps.describe()
+                return TCAuctionCrowd.describe() .. "\n" .. TCAuctionProps.describe() .. "\n" .. TCCrowdSound.describe()
             end
             if string.lower(args[1]) == "off" then
                 return TCAuctionCrowd.stop() and "Crowd removed." or "There's no crowd up."

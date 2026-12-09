@@ -22,6 +22,13 @@
 -- getPricePerMs override Dispatch's contract jobs use. Driving time adds up
 -- across the whole chain and buys a growth roll (030) every hour.
 --
+-- 206: the player in the cab can pick themselves ("Myself") instead. A
+-- self binding has the player's userId and no workerId: it's a driver
+-- everywhere hasDriver asks (no wage, no picker on a hand-off), but no
+-- worker's status, growth or logbook session. The player's own character
+-- stays in the seat (TCWorkerAppearance), and leaving the cab stops the
+-- vehicle (onPlayerLeaveVehicle).
+--
 -- Everything mod-specific lives in TCAutoDrive/TCCourseplay/TCFollowMe, each
 -- installed only if its mod is loaded; this subsystem owns the bindings,
 -- the release tick, growth, save/load and initial client state. Bindings
@@ -62,11 +69,17 @@ function TheContractorDrivers.new()
     setmetatable(self, TheContractorDrivers_mt)
 
     -- vehicleId (root vehicle's network object id) -> { vehicleId, farmId,
-    -- workerId, activeMs, idleMs, graceMs }. The timers are server-only.
+    -- workerId, userId, activeMs, idleMs, graceMs }: workerId for a staff
+    -- driver, userId (206) for the player driving it themselves. The timers
+    -- are server-only.
     self.bindingsByVehicleId = {}
     -- Server: bindings read from the save, by vehicle uniqueId, waiting for
     -- vehicles to exist (see resolveLoadedBindings). Set to nil once done.
     self.loadedBindings = {}
+    -- Server (206): vehicleId -> ms left. Self-driven when saved, so the AI
+    -- vanilla or AutoDrive would resume after the load isn't: nobody's in
+    -- the cab.
+    self.selfDrivenAtLoad = {}
 
     return self
 end
@@ -113,6 +126,28 @@ function TheContractorDrivers.installHooks()
         end)
         Connection.tcDriverHookInstalled = true
     end
+end
+
+-- 206 (server): a player leaving a vehicle they're driving themselves
+-- stops it. Runs on a leave, a switch to another vehicle and a disconnect
+-- (Player:delete). The user id is read before vanilla clears it.
+function TheContractorDrivers.onPlayerLeaveVehicle(vehicle, superFunc, ...)
+    local spec = vehicle.spec_enterable
+    local userId = spec ~= nil and spec.controllerUserId or nil
+    superFunc(vehicle, ...)
+
+    local drivers = TheContractorDrivers.getInstance()
+    if drivers ~= nil and vehicle.isServer and userId ~= nil then
+        drivers:onPlayerLeftVehicle(vehicle, userId)
+    end
+end
+
+-- Hooked at module scope, guarded so it can't stack: vehicle types pick up
+-- Enterable's functions when they're finalized, after mods' sources run.
+if Enterable ~= nil and not Enterable.tcSelfDriverHookInstalled then
+    Enterable.onPlayerLeaveVehicle = Utils.overwrittenFunction(Enterable.onPlayerLeaveVehicle,
+        TheContractorDrivers.onPlayerLeaveVehicle)
+    Enterable.tcSelfDriverHookInstalled = true
 end
 
 local function isPlayerAIStartRequest(connection, event)
@@ -293,6 +328,41 @@ function TheContractorDrivers:hasDriver(vehicle)
     return self:getBinding(vehicle) ~= nil
 end
 
+-- 206: the player's driving it themselves.
+function TheContractorDrivers.isSelfBinding(binding)
+    return binding ~= nil and binding.userId ~= nil
+end
+
+-- 206 (server): saved self-driven, a moment ago, and nobody's driving it
+-- since. Vanilla's AI restart and AutoDrive's autostart leave it be.
+function TheContractorDrivers:wasSelfDrivenAtSave(vehicle)
+    self:resolveLoadedBindings()
+    local vehicleId = vehicle ~= nil and TheContractorDrivers.getVehicleKey(vehicle) or nil
+    return vehicleId ~= nil and self.selfDrivenAtLoad[vehicleId] ~= nil and self.bindingsByVehicleId[vehicleId] == nil
+end
+
+-- 206: whether userId is in the vehicle's cab (any enterable in its chain).
+function TheContractorDrivers.isUserInVehicle(vehicle, userId)
+    if vehicle == nil or userId == nil then
+        return false
+    end
+    for _, chainVehicle in pairs(getVehicleChain(vehicle)) do
+        local spec = chainVehicle.spec_enterable
+        if spec ~= nil and spec.isControlled and spec.controllerUserId == userId then
+            return true
+        end
+    end
+    return false
+end
+
+-- 206 (client): the local player is in this vehicle, so may drive it
+-- themselves.
+function TheContractorDrivers.isLocalPlayerIn(vehicle)
+    local player = g_localPlayer
+    local current = player ~= nil and player.getCurrentVehicle ~= nil and player:getCurrentVehicle() or nil
+    return current ~= nil and vehicle ~= nil and getRootVehicle(current) == getRootVehicle(vehicle)
+end
+
 -- The vehicle a DRIVING worker is out in, or nil.
 function TheContractorDrivers:getVehicleDrivenBy(farmId, workerId)
     local worker = g_currentMission.TheContractor.Staff:getWorker(farmId, workerId)
@@ -354,8 +424,9 @@ end
 
 -- Assigning (server-authoritative) ------------------------------------------
 
--- nil if workerId can drive vehicle for farmId, else an l10n key.
-function TheContractorDrivers:getAssignError(farmId, workerId, vehicle)
+-- nil if workerId (or userId themselves, 206) can drive vehicle for
+-- farmId, else an l10n key.
+function TheContractorDrivers:getAssignError(farmId, workerId, vehicle, userId)
     if vehicle == nil or vehicle.getOwnerFarmId == nil or vehicle:getOwnerFarmId() ~= farmId then
         return "tc_drivers_notYourVehicle"
     end
@@ -372,6 +443,12 @@ function TheContractorDrivers:getAssignError(farmId, workerId, vehicle)
     if self:hasDriver(vehicle) then
         return "tc_drivers_alreadyHasDriver"
     end
+    if userId ~= nil then
+        if not TheContractorDrivers.isUserInVehicle(vehicle, userId) then
+            return "tc_drivers_notInCab"
+        end
+        return nil
+    end
     local worker = g_currentMission.TheContractor.Staff:getWorker(farmId, workerId)
     -- 097: and not gone home.
     if worker == nil or not TheContractorWorkingHours.isAvailable(worker) then
@@ -383,39 +460,50 @@ end
 -- From TCAssignDriverEvent. The start the player asked for follows straight
 -- behind it on the same connection, so the binding gets the usual grace to
 -- see it arrive (and is freed if it never does, e.g. AD had nowhere to go).
-function TheContractorDrivers:assignDriver(farmId, workerId, vehicle)
+-- userId (206): the player asking to drive it themselves, workerId nil.
+function TheContractorDrivers:assignDriver(farmId, workerId, vehicle, userId)
     if not g_currentMission:getIsServer() then
         return false
     end
 
-    local errorKey = self:getAssignError(farmId, workerId, vehicle)
+    local errorKey = self:getAssignError(farmId, workerId, vehicle, userId)
     if errorKey ~= nil then
-        TCLog.info("TheContractor: farm %d couldn't assign worker %d as a driver (%s)", farmId, workerId, errorKey)
-        self:notify(farmId, errorKey, vehicle)
+        TCLog.info("TheContractor: farm %d couldn't assign %s as a driver (%s)", farmId,
+            userId ~= nil and ("user " .. tostring(userId)) or ("worker " .. tostring(workerId)), errorKey)
+        if userId ~= nil then
+            self:notifyUser(userId, farmId, errorKey, vehicle)
+        else
+            self:notify(farmId, errorKey, vehicle)
+        end
         return false
     end
 
     self:bindDriver(TheContractorDrivers.getVehicleKey(vehicle), farmId, workerId, 0,
-        TheContractorDrivers.RELEASE_GRACE_MS)
+        TheContractorDrivers.RELEASE_GRACE_MS, userId)
     return true
 end
 
-function TheContractorDrivers:bindDriver(vehicleId, farmId, workerId, activeMs, graceMs)
-    local binding = self:applyBindingSet(vehicleId, farmId, workerId)
+function TheContractorDrivers:bindDriver(vehicleId, farmId, workerId, activeMs, graceMs, userId)
+    local binding = self:applyBindingSet(vehicleId, farmId, workerId, userId)
     binding.activeMs = activeMs
     binding.idleMs = 0
     binding.graceMs = graceMs
-
-    g_currentMission.TheContractor.Staff:setWorkerStatus(farmId, workerId, TheContractorWorker.STATUS.DRIVING)
-    -- 060: the start of their stint, for the vehicle's logbook.
-    g_currentMission.TheContractor.Logbook:onDriverBound(vehicleId, farmId, workerId)
+    self.selfDrivenAtLoad[vehicleId] = nil
 
     local vehicle = NetworkUtil.getObject(vehicleId)
-    TCLog.info("TheContractor: farm %d worker %d now driving '%s'", farmId, workerId,
-        vehicle ~= nil and vehicle:getFullName() or tostring(vehicleId))
+    if userId ~= nil then
+        TCLog.info("TheContractor: farm %d user %d now driving '%s' themselves", farmId, userId,
+            vehicle ~= nil and vehicle:getFullName() or tostring(vehicleId))
+    else
+        g_currentMission.TheContractor.Staff:setWorkerStatus(farmId, workerId, TheContractorWorker.STATUS.DRIVING)
+        -- 060: the start of their stint, for the vehicle's logbook.
+        g_currentMission.TheContractor.Logbook:onDriverBound(vehicleId, farmId, workerId)
+        TCLog.info("TheContractor: farm %d worker %d now driving '%s'", farmId, workerId,
+            vehicle ~= nil and vehicle:getFullName() or tostring(vehicleId))
+    end
 
     if g_server ~= nil then
-        g_server:broadcastEvent(TCDriverBindingEvent.new(vehicleId, farmId, workerId, true))
+        g_server:broadcastEvent(TCDriverBindingEvent.new(vehicleId, farmId, workerId, true, userId))
     end
 end
 
@@ -425,6 +513,16 @@ end
 function TheContractorDrivers:releaseDriver(vehicleId, vehicle)
     local binding = self:applyBindingCleared(vehicleId)
     if binding == nil then
+        return
+    end
+
+    -- 206: nobody's growth, status or logbook session to close.
+    if TheContractorDrivers.isSelfBinding(binding) then
+        TCLog.info("TheContractor: farm %d user %d finished driving themselves (%.0f in-game min)", binding.farmId,
+            binding.userId, binding.activeMs / 60000)
+        if g_server ~= nil then
+            g_server:broadcastEvent(TCDriverBindingEvent.new(vehicleId, binding.farmId, nil, false, binding.userId))
+        end
         return
     end
 
@@ -452,18 +550,19 @@ end
 -- The actual state flips, run on whichever machine (server, or a client
 -- receiving TCDriverBindingEvent/initial client state) is applying them.
 
-function TheContractorDrivers:applyBindingSet(vehicleId, farmId, workerId)
+function TheContractorDrivers:applyBindingSet(vehicleId, farmId, workerId, userId)
     local binding = {
         vehicleId = vehicleId,
         farmId = farmId,
         workerId = workerId,
+        userId = userId,
         activeMs = 0,
         idleMs = 0,
         graceMs = TheContractorDrivers.RELEASE_GRACE_MS,
     }
     self.bindingsByVehicleId[vehicleId] = binding
 
-    local worker = g_currentMission.TheContractor.Staff:getWorker(farmId, workerId)
+    local worker = workerId ~= nil and g_currentMission.TheContractor.Staff:getWorker(farmId, workerId) or nil
     if worker ~= nil then
         worker.drivingVehicleId = vehicleId
     end
@@ -480,7 +579,8 @@ function TheContractorDrivers:applyBindingCleared(vehicleId)
 
     self.bindingsByVehicleId[vehicleId] = nil
 
-    local worker = g_currentMission.TheContractor.Staff:getWorker(binding.farmId, binding.workerId)
+    local worker = binding.workerId ~= nil and
+        g_currentMission.TheContractor.Staff:getWorker(binding.farmId, binding.workerId) or nil
     if worker ~= nil and worker.drivingVehicleId == vehicleId then
         worker.drivingVehicleId = nil
     end
@@ -500,6 +600,11 @@ function TheContractorDrivers:update(dt)
 
     self:resolveLoadedBindings()
 
+    for vehicleId, msLeft in pairs(self.selfDrivenAtLoad) do
+        msLeft = msLeft - dt
+        self.selfDrivenAtLoad[vehicleId] = msLeft > 0 and msLeft or nil
+    end
+
     if next(self.bindingsByVehicleId) == nil then
         return
     end
@@ -514,8 +619,10 @@ function TheContractorDrivers:update(dt)
             local hourMs = TheContractorDrivers.DRIVER_GROWTH_HOUR_MS
             local hoursBefore = math.floor(binding.activeMs / hourMs)
             binding.activeMs = binding.activeMs + gameDt
-            for _ = hoursBefore + 1, math.floor(binding.activeMs / hourMs) do
-                self:rollDrivingGrowth(binding, vehicle, 1)
+            if not TheContractorDrivers.isSelfBinding(binding) then
+                for _ = hoursBefore + 1, math.floor(binding.activeMs / hourMs) do
+                    self:rollDrivingGrowth(binding, vehicle, 1)
+                end
             end
             -- 060: AutoDrive, Courseplay or a plain AI helper, for the log.
             g_currentMission.TheContractor.Logbook:noteDriverActivity(vehicleId, vehicle)
@@ -562,6 +669,53 @@ function TheContractorDrivers:notify(farmId, textKey, vehicle)
     end
 end
 
+-- 206 (server): tells one player, on their own machine. Nothing if
+-- they've gone (a disconnect).
+function TheContractorDrivers:notifyUser(userId, farmId, textKey, vehicle)
+    local vehicleName = vehicle ~= nil and vehicle.getFullName ~= nil and vehicle:getFullName() or ""
+    if userId == g_currentMission.playerUserId then
+        TCDriverNoticeEvent.showNotification(farmId, textKey, vehicleName)
+        return
+    end
+    local userManager = g_currentMission.userManager
+    local user = userManager ~= nil and userManager:getUserByUserId(userId) or nil
+    local connection = user ~= nil and user.getConnection ~= nil and user:getConnection() or nil
+    if connection ~= nil then
+        connection:sendEvent(TCDriverNoticeEvent.new(farmId, textKey, vehicleName))
+    end
+end
+
+-- 206 (server): stops whatever's driving the vehicle, AutoDrive or an AI
+-- job (vanilla's, Courseplay's, Follow Me's).
+function TheContractorDrivers.stopDriving(vehicle)
+    local root = getRootVehicle(vehicle)
+    if TCAutoDrive.isDriving(root) and root.stopAutoDrive ~= nil then
+        root:stopAutoDrive()
+    end
+    for _, chainVehicle in pairs(getVehicleChain(root)) do
+        if chainVehicle.getIsAIActive ~= nil and chainVehicle:getIsAIActive() and
+                chainVehicle.stopCurrentAIJob ~= nil then
+            chainVehicle:stopCurrentAIJob(AIMessageSuccessStoppedByUser.new())
+        end
+    end
+end
+
+-- 206 (server): userId has just left the vehicle. If they were driving it
+-- themselves, it stops and the binding goes at once.
+function TheContractorDrivers:onPlayerLeftVehicle(vehicle, userId)
+    local binding = self:getBinding(vehicle)
+    if binding == nil or binding.userId ~= userId then
+        return
+    end
+
+    local root = getRootVehicle(vehicle)
+    TCLog.info("TheContractor: user %d left '%s', which they were driving themselves - stopped", userId,
+        root:getFullName())
+    TheContractorDrivers.stopDriving(root)
+    self:releaseDriver(binding.vehicleId, root)
+    self:notifyUser(userId, binding.farmId, "tc_drivers_selfLeftCab", root)
+end
+
 -- Persistence ------------------------------------------------------------------
 --
 -- Saved by vehicle uniqueId (network object ids don't survive a reload)
@@ -574,14 +728,19 @@ end
 -- object keeps its driver, if the release tick hasn't let them go while
 -- the copy loaded (a reset that deletes the old one first).
 function TheContractorDrivers:remapVehicle(oldId, newId)
+    -- 206: reset while waiting out the load's grace.
+    TCVehicleIds.replaceKey(self.selfDrivenAtLoad, oldId, newId)
+
     local binding = self.bindingsByVehicleId[oldId]
     if binding == nil then
         return
     end
     TCVehicleIds.replaceKey(self.bindingsByVehicleId, oldId, newId)
     binding.vehicleId = newId
-    local worker = g_currentMission.TheContractor.Staff:getWorker(binding.farmId, binding.workerId)
-    TCVehicleIds.replaceField(worker, "drivingVehicleId", oldId, newId)
+    if binding.workerId ~= nil then
+        local worker = g_currentMission.TheContractor.Staff:getWorker(binding.farmId, binding.workerId)
+        TCVehicleIds.replaceField(worker, "drivingVehicleId", oldId, newId)
+    end
 end
 
 -- A farm deleted in multiplayer (TCFarmDeletion), on every machine.
@@ -598,6 +757,7 @@ function TheContractorDrivers:loadFromXMLFile(xmlFile)
 
     self.bindingsByVehicleId = {}
     self.loadedBindings = {}
+    self.selfDrivenAtLoad = {}
 
     local rootKey = string.format("%s.drivers", TheContractor.SaveKey)
     local index = 0
@@ -612,16 +772,23 @@ function TheContractorDrivers:loadFromXMLFile(xmlFile)
             farmId = getXMLInt(xmlFile, key .. "#farmId"),
             workerId = getXMLInt(xmlFile, key .. "#workerId"),
             activeMs = Utils.getNoNil(getXMLFloat(xmlFile, key .. "#activeMs"), 0),
+            isSelf = Utils.getNoNil(getXMLBool(xmlFile, key .. "#self"), false),
         })
 
         index = index + 1
     end
 end
 
+-- workerId nil (206): driven by a player themselves, saved only so it
+-- isn't resumed after the load.
 local function writeBindingXML(xmlFile, key, uniqueId, farmId, workerId, activeMs)
     setXMLString(xmlFile, key .. "#vehicleUniqueId", uniqueId)
     setXMLInt(xmlFile, key .. "#farmId", farmId)
-    setXMLInt(xmlFile, key .. "#workerId", workerId)
+    if workerId ~= nil then
+        setXMLInt(xmlFile, key .. "#workerId", workerId)
+    else
+        setXMLBool(xmlFile, key .. "#self", true)
+    end
     setXMLFloat(xmlFile, key .. "#activeMs", activeMs)
 end
 
@@ -644,7 +811,17 @@ function TheContractorDrivers:saveToXmlFile(xmlFile)
     for _, entry in ipairs(self.loadedBindings or {}) do
         if entry.uniqueId ~= nil then
             writeBindingXML(xmlFile, string.format("%s.binding(%d)", rootKey, index), entry.uniqueId,
-                entry.farmId, entry.workerId, entry.activeMs)
+                entry.farmId, not entry.isSelf and entry.workerId or nil, entry.activeMs)
+            index = index + 1
+        end
+    end
+
+    -- 206: and saved again before its AI could have been resumed.
+    for vehicleId in pairs(self.selfDrivenAtLoad) do
+        local vehicle = NetworkUtil.getObject(vehicleId)
+        if vehicle ~= nil and vehicle.getUniqueId ~= nil and self.bindingsByVehicleId[vehicleId] == nil then
+            writeBindingXML(xmlFile, string.format("%s.binding(%d)", rootKey, index), vehicle:getUniqueId(),
+                vehicle:getOwnerFarmId(), nil, 0)
             index = index + 1
         end
     end
@@ -675,9 +852,12 @@ function TheContractorDrivers:resolveLoadedBindings()
         local vehicle = entry.uniqueId ~= nil and
             g_currentMission.vehicleSystem:getVehicleByUniqueId(entry.uniqueId) or nil
         local vehicleId = vehicle ~= nil and TheContractorDrivers.getVehicleKey(vehicle) or nil
-        local worker = staff:getWorker(entry.farmId, entry.workerId)
+        local worker = not entry.isSelf and staff:getWorker(entry.farmId, entry.workerId) or nil
 
-        if vehicleId ~= nil and worker ~= nil and self.bindingsByVehicleId[vehicleId] == nil then
+        -- 206: nobody's in the cab after a load, so it isn't resumed.
+        if entry.isSelf and vehicleId ~= nil then
+            self.selfDrivenAtLoad[vehicleId] = TheContractorDrivers.LOAD_RELEASE_GRACE_MS
+        elseif vehicleId ~= nil and worker ~= nil and self.bindingsByVehicleId[vehicleId] == nil then
             self:bindDriver(vehicleId, entry.farmId, entry.workerId, entry.activeMs,
                 TheContractorDrivers.LOAD_RELEASE_GRACE_MS)
         end
@@ -705,8 +885,26 @@ function TheContractorDrivers:writeInitialClientState(streamId, connection)
     for _, binding in ipairs(bindings) do
         streamWriteInt32(streamId, binding.vehicleId)
         streamWriteInt32(streamId, binding.farmId)
-        streamWriteInt32(streamId, binding.workerId)
+        TheContractorDrivers.writeDriverStream(streamId, binding.workerId, binding.userId)
     end
+end
+
+-- A binding's driver on the wire: a worker id, or (206) a user id.
+function TheContractorDrivers.writeDriverStream(streamId, workerId, userId)
+    streamWriteBool(streamId, userId ~= nil)
+    if userId ~= nil then
+        streamWriteInt32(streamId, userId)
+    else
+        streamWriteInt32(streamId, workerId or 0)
+    end
+end
+
+-- Returns workerId, userId (one of them nil).
+function TheContractorDrivers.readDriverStream(streamId)
+    if streamReadBool(streamId) then
+        return nil, streamReadInt32(streamId)
+    end
+    return streamReadInt32(streamId), nil
 end
 
 function TheContractorDrivers:readInitialClientState(streamId, connection)
@@ -714,7 +912,7 @@ function TheContractorDrivers:readInitialClientState(streamId, connection)
     for _ = 1, count do
         local vehicleId = streamReadInt32(streamId)
         local farmId = streamReadInt32(streamId)
-        local workerId = streamReadInt32(streamId)
-        self:applyBindingSet(vehicleId, farmId, workerId)
+        local workerId, userId = TheContractorDrivers.readDriverStream(streamId)
+        self:applyBindingSet(vehicleId, farmId, workerId, userId)
     end
 end

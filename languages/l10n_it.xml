@@ -502,6 +502,8 @@
 		<text name="finance_tcAuctionPurchase" text="Aste di macchinari" />
 		<text name="tc_moneyType_showPrizes" text="Premi della mostra" />
 		<text name="finance_tcShowPrizes" text="Premi della mostra" />
+		<text name="tc_moneyType_showGames" text="Giochi della fiera" />
+		<text name="finance_tcShowGames" text="Giochi della fiera" />
 		<text name="tc_moneyType_breederStock" text="Animali da riproduzione" />
 		<text name="finance_tcBreederStock" text="Animali da riproduzione" />
 		<text name="tc_staff_viewRoster" text="Il tuo personale" />
@@ -710,6 +712,9 @@
 		<text name="tc_drivers_noCompany" text="Impossibile assegnare un autista a %s: non hai un'azienda." />
 		<text name="tc_drivers_alreadyHasDriver" text="%s ha già un autista." />
 		<text name="tc_drivers_workerUnavailable" text="Impossibile assegnare un autista a %s: quel lavoratore non è più disponibile." />
+		<text name="tc_drivers_picker_myself" text="Io stesso" />
+		<text name="tc_drivers_notInCab" text="Impossibile assegnare un autista a %s: devi essere in cabina per guidarlo tu stesso." />
+		<text name="tc_drivers_selfLeftCab" text="%s si è fermato: sei uscito dalla cabina." />
 		<text name="tc_allocation_title" text="Assegna: %s" />
 		<text name="tc_allocation_myself" text="Me stesso" />
 		<text name="tc_allocation_crew" text="Squadra: %s" />
@@ -1160,6 +1165,46 @@
 		<text name="tc_showTalk_stewardRefused_1" text="Mi dispiace, non posso accettare l'iscrizione. %s" />
 		<text name="tc_showTalk_stewardLater_1" text="Nessun problema. Rimango qui fino all'ultima chiamata." />
 		<text name="tc_showTalk_stewardLater_2" text="Prego. Buona fortuna oggi!" />
+		<text name="tc_show_throw" text="Record del lancio delle palline" />
+		<text name="tc_showStands_name_throw" text="Giostraio" />
+		<text name="tc_showTalk_prompt_throw" text="Visita il banco del lancio delle palline" />
+		<text name="tc_showTalk_throwGreet_1" text="Avanti, avanti! Tre palline per %s: mandatele nei secchi, e più il secchio è lontano, più vale." />
+		<text name="tc_showTalk_throwGreet_2" text="Ti senti fortunato? Tre palline per %s, uno, due o tre punti a secchio." />
+		<text name="tc_showTalk_throwGreet_3" text="Tre palline, %s a partita! Nessuno se ne va senza provare." />
+		<text name="tc_showTalk_throwBest_1" text="Il migliore di oggi è %d, di %s." />
+		<text name="tc_showTalk_throwNoBest_1" text="Oggi non ha ancora segnato nessuno, quindi è tutto aperto." />
+		<text name="tc_showTalk_throwHowTo_1" text="Prendi una pallina dal tavolo, tieni premuto per lanciare più forte e rilascia per lanciare. Resta però dalla tua parte del tavolo: se ti sporgi oltre, non vale. Con %d punti o più ti restituisco un po' di soldi, e il miglior punteggio del giorno alle %d:00 vince un premio." />
+		<text name="tc_showTalk_throwStarted_1" text="Ecco qua, tre palline sul tavolo. Tieni premuto per lanciare più forte, rilascia per lanciare, e resta dalla tua parte del tavolo!" />
+		<text name="tc_showTalk_throwStarted_2" text="Tre palline, tutte tue. Prendine una, tieni premuto per un lancio più forte e rilascia. Buona fortuna!" />
+		<text name="tc_showTalk_throwBusy_1" text="Aspetta, sta giocando %s. Tu sei il prossimo!" />
+		<text name="tc_showTalk_throwBusy_2" text="Un attimo, sta lanciando %s. Guarda e impara!" />
+		<text name="tc_showTalk_throwYours_1" text="Le tue palline sono sul tavolo, vai!" />
+		<text name="tc_showTalk_throwClosed_1" text="Per oggi ho chiuso, mi spiace: stanno consegnando i premi." />
+		<text name="tc_showTalk_throwCantAfford_1" text="Mi spiace, non ti bastano i soldi per una partita." />
+		<text name="tc_showTalk_throwLater_1" text="Torna a fare una partita più tardi!" />
+		<text name="tc_showTalk_throwLater_2" text="Nessun problema. I secchi saranno ancora qui." />
+		<text name="tc_showTalk_throwResultNone_1" text="Non è la tua giornata, niente nei secchi. Sarà per la prossima volta!" />
+		<text name="tc_showTalk_throwResultNone_2" text="Oh, per un pelo! Nemmeno un punto, mi spiace." />
+		<text name="tc_showTalk_throwResult_1" text="%d punti, niente male!" />
+		<text name="tc_showTalk_throwResult_2" text="Fanno %d punti. Bel lancio!" />
+		<text name="tc_showTalk_throwResultPrize_1" text="%d punti, hai vinto! Ecco %s indietro." />
+		<text name="tc_showTalk_throwResultPrize_2" text="Guarda un po', %d punti! %s per te." />
+		<text name="tc_showTalk_throwResultFoul_1" text="Attenzione, per %d di loro eri oltre la linea, e quelli non valgono." />
+		<text name="tc_showTalk_throwResultBest_1" text="Ed è il migliore di oggi!" />
+		<text name="tc_showTalk_throwResultBest_2" text="In cima alla classifica!" />
+		<text name="tc_showTalk_throwResultBehind_1" text="Il migliore di oggi è %d, di %s." />
+		<text name="tc_showThrow_optionGo" text="Fai una partita (%s)" />
+		<text name="tc_showThrow_optionHowTo" text="Come si gioca?" />
+		<text name="tc_showThrow_someone" text="qualcuno" />
+		<text name="tc_showThrow_ballIn" text="Dentro! %d punti" />
+		<text name="tc_showThrow_ballMissed" text="Mancato!" />
+		<text name="tc_showThrow_ballFoul" text="Oltre la linea: quel lancio non vale" />
+		<text name="tc_showThrow_section" text="Banco del lancio delle palline" />
+		<text name="tc_showThrow_note" text="%s a partita, fino alle %d:00" />
+		<text name="tc_showThrow_tip" text="Tre palline a partita nei secchi sul tavolo in fondo: 1 punto la fila davanti, 2 quella dietro, 3 quello al centro dietro. Con %d punti o più riavrai un po' di soldi; il miglior punteggio del giorno alle %d:00 vince un premio." />
+		<text name="tc_showThrow_noScores" text="Oggi non ha ancora segnato nessuno" />
+		<text name="tc_showThrow_row" text="%d. %s" />
+		<text name="tc_showThrow_points" text="%d pt" />
 		<text name="tc_breedersPen_title" text="Allevatori" />
 		<text name="tc_breeder_greet_1" text="Buongiorno. Allevatori di razza, tutti quanti, delle migliori linee che ho. Date un'occhiata." />
 		<text name="tc_breeder_greet_2" text="Non troverai di meglio da nessun altro rivenditore. Sono tutti qui nel recinto. Cosa ti interessa?" />
@@ -2538,7 +2583,7 @@
 		<text name="tc_help_doItYourself_2_title" text="Il campo" />
 		<text name="tc_help_doItYourself_2" text="Come per un contratto del gioco base, le tue macchine lavorano sul campo assegnato solo finché il lavoro è in corso. Una volta terminato, il campo rimane a tua disposizione per un certo periodo (dieci minuti per impostazione predefinita, secondo l'impostazione &quot;Tempo di completamento&quot;) in modo che tu possa sistemare gli ultimi dettagli; dopodiché, tutto ciò che è rimasto incompiuto viene completato per te, come avviene nel gioco base per la conclusione dei contratti. Il campo di una squadra viene completato nel momento stesso in cui il loro lavoro è terminato." />
 		<text name="tc_help_doItYourself_3_title" text="Gli autisti della tua azienda" />
-		<text name="tc_help_doItYourself_3" text="Con un'azienda, un veicolo guidato da un assistente IA, AutoDrive, Courseplay o Follow Me necessita di un membro del tuo staff al volante. Avviarne uno ti chiede di selezionare un lavoratore inattivo. Essendo già stipendiato, non è previsto alcun compenso orario aggiuntivo e la guida gli conferisce esperienza." />
+		<text name="tc_help_doItYourself_3" text="Con un'azienda, un veicolo guidato da un assistente IA, AutoDrive, Courseplay o Follow Me necessita di un membro del tuo staff al volante. Avviarne uno ti chiede di selezionare un lavoratore inattivo. Essendo già stipendiato, non è previsto alcun compenso orario aggiuntivo e la guida gli conferisce esperienza. Se sei in cabina, puoi scegliere Io stesso: l'IA guida con te a bordo, gratis, e si ferma appena scendi." />
 		<text name="tc_help_doItYourself_4_title" text="Macchine in missione" />
 		<text name="tc_help_doItYourself_4" text="Le macchine impegnate in una missione a contratto non possono essere guidate da assistenti IA, AutoDrive, Courseplay o Follow Me finché non rientrano." />
 		<text name="tc_help_quality_title" text="Qualità, pagamento e lavori falliti" />
@@ -2769,7 +2814,9 @@
 		<text name="tc_help_show_4_title" text="Premi" />
 		<text name="tc_help_show_4" text="I piazzamenti permettono di vincere un piccolo premio in denaro e, cosa più utile, reputazione e la benevolenza dell'agricoltore ospitante, soprattutto il campione assoluto; chi si aggiudica una menzione speciale riceve solo la coccarda. I risultati vengono inviati tramite posta in arrivo, con una notifica della coccarda e una notifica a schermo per ogni piazzamento (per il bestiame, man mano che ogni categoria viene classificata nell'arena)." />
 		<text name="tc_help_show_10_title" text="Stand e agricoltori" />
-		<text name="tc_help_show_10" text="Due degli stand lungo il cerchio hanno qualcuno dietro un tavolo: avvicinati e premi il tasto di attivazione. Presso lo stand dell'associazione di categoria, un'azienda non iscritta può iscriversi il giorno stesso con uno sconto del 25% sul primo anno (i membri ricevono una tazza di tè). Allo stand delle opportunità di carriera, il consulente ti indica i giovani che hanno appena terminato i corsi, in attesa sotto i gazebo ai lati. Avvicinati a uno di loro e chiedi che tipo di patente sanno guidare, in cosa sono bravi, quali certificazioni hanno e quale stipendio desiderano: con una formazione universitaria, sono più capaci della loro età e iniziano con una retribuzione inferiore alla media, accontentandosi di quello sconto e chiedendo di più solo quando migliorano (fino a quando lo sconto che il personale di lunga data accetta comunque non diventa maggiore). Assumine uno sul posto (il primo stipendio viene pagato subito, come dalla scheda Personale); qualsiasi azienda può farlo, chi prima arriva, e chi non viene assunto torna a casa alla fine della fiera. Non compaiono mai tra i candidati nella scheda Personale. Anche alcuni agricoltori si aggirano per il quartiere fieristico, tra cui l'organizzatore; avvicinati a uno di loro per parlare. La prima chiacchierata con ognuno di loro migliorerà un po' la loro opinione su di te e, se chiedi se c'è lavoro disponibile, potrebbero offrirti un incarico sulla loro proprietà, una volta per fiera." />
+		<text name="tc_help_show_10" text="Tre degli stand lungo il cerchio hanno qualcuno dietro un tavolo: avvicinati e premi il tasto di attivazione. Presso lo stand dell'associazione di categoria, un'azienda non iscritta può iscriversi il giorno stesso con uno sconto del 25% sul primo anno (i membri ricevono una tazza di tè). Allo stand delle opportunità di carriera, il consulente ti indica i giovani che hanno appena terminato i corsi, in attesa sotto i gazebo ai lati. Avvicinati a uno di loro e chiedi che tipo di patente sanno guidare, in cosa sono bravi, quali certificazioni hanno e quale stipendio desiderano: con una formazione universitaria, sono più capaci della loro età e iniziano con una retribuzione inferiore alla media, accontentandosi di quello sconto e chiedendo di più solo quando migliorano (fino a quando lo sconto che il personale di lunga data accetta comunque non diventa maggiore). Assumine uno sul posto (il primo stipendio viene pagato subito, come dalla scheda Personale); qualsiasi azienda può farlo, chi prima arriva, e chi non viene assunto torna a casa alla fine della fiera. Non compaiono mai tra i candidati nella scheda Personale. Anche alcuni agricoltori si aggirano per il quartiere fieristico, tra cui l'organizzatore; avvicinati a uno di loro per parlare. La prima chiacchierata con ognuno di loro migliorerà un po' la loro opinione su di te e, se chiedi se c'è lavoro disponibile, potrebbero offrirti un incarico sulla loro proprietà, una volta per fiera." />
+		<text name="tc_help_show_14_title" text="Il banco del lancio delle palline" />
+		<text name="tc_help_show_14" text="Il terzo stand con qualcuno dietro un tavolo, in fondo alla fila più vicino all'ingresso, è un banco da fiera: tre palline a partita da lanciare nei secchi sul tavolo in fondo al banco: 1 punto la fila davanti, 2 quella dietro e 3 quello al centro dietro. Qualsiasi giocatore può provare, con o senza azienda. Parla con il giostraio per pagare e le palline vengono messe sul tavolo: prendine una, tieni premuto Lancia per lanciare più forte (un cerchio si riempie mentre tieni premuto) e rilascia per lanciare. Lancia dalla tua parte del tavolo: un lancio da sopra il tavolo non vale. Un buon punteggio ti fa riavere subito un po' di soldi. Anche gli agricoltori e i visitatori giocano durante la giornata, e la scheda Mostra tiene la classifica del giorno, con la tua partita migliore; il miglior punteggio alle 16:00 vince un premio con i risultati della mostra. Una partita alla volta, e il banco chiude alle 16:00." />
 		<text name="tc_help_show_5_title" text="Partecipare" />
 		<text name="tc_help_show_5" text="Tutte le aziende sono invitate a partecipare, come incarico &quot;Partecipa alla fiera&quot; nella scheda &quot;Lavori&quot; per il giorno della fiera. È sufficiente presentarsi in qualsiasi punto del sito durante gli orari della fiera e ti farà guadagnare un po' di benevolenza da parte dell'organizzatore; mancare non costa nulla. Se la proprietà del terreno dell'agricoltore cambia, la fiera viene annullata." />
 		<text name="tc_help_cat_auctions" text="Aste di macchinari" />

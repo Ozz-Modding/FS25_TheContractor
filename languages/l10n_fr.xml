@@ -502,6 +502,8 @@
 		<text name="finance_tcAuctionPurchase" text="Ventes aux enchères de machines" />
 		<text name="tc_moneyType_showPrizes" text="Prix d'exposition" />
 		<text name="finance_tcShowPrizes" text="Prix d'exposition" />
+		<text name="tc_moneyType_showGames" text="Jeux de foire" />
+		<text name="finance_tcShowGames" text="Jeux de foire" />
 		<text name="tc_moneyType_breederStock" text="Reproducteurs" />
 		<text name="finance_tcBreederStock" text="Reproducteurs" />
 		<text name="tc_staff_viewRoster" text="Votre personnel" />
@@ -710,6 +712,9 @@
 		<text name="tc_drivers_noCompany" text="Impossible d'affecter un conducteur à %s : vous n'avez pas d'entreprise." />
 		<text name="tc_drivers_alreadyHasDriver" text="%s a déjà un conducteur." />
 		<text name="tc_drivers_workerUnavailable" text="Impossible d'affecter un conducteur à %s : ce conducteur n'est plus disponible." />
+		<text name="tc_drivers_picker_myself" text="Moi-même" />
+		<text name="tc_drivers_notInCab" text="Impossible d'affecter un conducteur à %s : vous devez être dans la cabine pour le conduire vous-même." />
+		<text name="tc_drivers_selfLeftCab" text="%s s'est arrêté : vous avez quitté la cabine." />
 		<text name="tc_allocation_title" text="Affecter : %s" />
 		<text name="tc_allocation_myself" text="Moi-même" />
 		<text name="tc_allocation_crew" text="Équipe : %s" />
@@ -1160,6 +1165,46 @@
 		<text name="tc_showTalk_stewardRefused_1" text="Désolé, je ne peux pas prendre celui-ci. %s" />
 		<text name="tc_showTalk_stewardLater_1" text="Pas de souci. Je suis là jusqu'à la fin de la dernière classe." />
 		<text name="tc_showTalk_stewardLater_2" text="Tout à fait. Bonne chance aujourd'hui !" />
+		<text name="tc_show_throw" text="Meilleur score au lancer de balles" />
+		<text name="tc_showStands_name_throw" text="Forain" />
+		<text name="tc_showTalk_prompt_throw" text="Visiter le stand de lancer de balles" />
+		<text name="tc_showTalk_throwGreet_1" text="Approchez, approchez ! Trois balles pour %s : mettez-les dans les seaux, et plus le seau est loin, plus il rapporte." />
+		<text name="tc_showTalk_throwGreet_2" text="Vous tentez votre chance ? Trois balles pour %s, un, deux ou trois points le seau." />
+		<text name="tc_showTalk_throwGreet_3" text="Trois balles, %s la partie ! Personne ne repart sans essayer." />
+		<text name="tc_showTalk_throwBest_1" text="Le meilleur score du jour est de %d, par %s." />
+		<text name="tc_showTalk_throwNoBest_1" text="Personne n'a encore marqué aujourd'hui, tout reste à faire." />
+		<text name="tc_showTalk_throwHowTo_1" text="Prenez une balle sur la table, maintenez pour lancer plus fort et relâchez pour lancer. Restez bien de votre côté de la table : si vous vous penchez par-dessus, ça ne compte pas. À partir de %d points, vous récupérez un peu d'argent, et le meilleur score du jour à %d h remporte un prix." />
+		<text name="tc_showTalk_throwStarted_1" text="Voilà, trois balles sur la table. Maintenez pour lancer plus fort, relâchez pour lancer, et restez de votre côté de la table !" />
+		<text name="tc_showTalk_throwStarted_2" text="Trois balles, rien que pour vous. Prenez-en une, maintenez pour un lancer plus fort et relâchez. Bonne chance !" />
+		<text name="tc_showTalk_throwBusy_1" text="Un instant, %s est en train de jouer. Vous êtes le suivant !" />
+		<text name="tc_showTalk_throwBusy_2" text="Une minute, %s est en train de lancer. Regardez et apprenez !" />
+		<text name="tc_showTalk_throwYours_1" text="Vos balles sont sur la table, allez-y !" />
+		<text name="tc_showTalk_throwClosed_1" text="J'ai bien peur d'avoir fermé pour aujourd'hui : on remet les prix." />
+		<text name="tc_showTalk_throwCantAfford_1" text="Désolé, il vous manque un peu pour une partie." />
+		<text name="tc_showTalk_throwLater_1" text="Revenez faire une partie plus tard !" />
+		<text name="tc_showTalk_throwLater_2" text="Pas de souci. Les seaux ne vont pas s'envoler." />
+		<text name="tc_showTalk_throwResultNone_1" text="Pas votre jour, rien dans les seaux. Plus de chance la prochaine fois !" />
+		<text name="tc_showTalk_throwResultNone_2" text="Oh, c'était tout près ! Pas un point, hélas." />
+		<text name="tc_showTalk_throwResult_1" text="%d points, pas mal du tout !" />
+		<text name="tc_showTalk_throwResult_2" text="Ça fait %d points. Bien lancé !" />
+		<text name="tc_showTalk_throwResultPrize_1" text="%d points, c'est gagné ! Voici %s en retour." />
+		<text name="tc_showTalk_throwResultPrize_2" text="Regardez-moi ça, %d points ! %s pour vous." />
+		<text name="tc_showTalk_throwResultFoul_1" text="Attention, vous étiez au-delà de la ligne pour %d d'entre elles, et celles-là ne comptent pas." />
+		<text name="tc_showTalk_throwResultBest_1" text="Et c'est le meilleur score du jour !" />
+		<text name="tc_showTalk_throwResultBest_2" text="En tête du tableau, rien que ça !" />
+		<text name="tc_showTalk_throwResultBehind_1" text="Le meilleur score du jour est de %d, par %s." />
+		<text name="tc_showThrow_optionGo" text="Faire une partie (%s)" />
+		<text name="tc_showThrow_optionHowTo" text="Comment on joue ?" />
+		<text name="tc_showThrow_someone" text="quelqu'un" />
+		<text name="tc_showThrow_ballIn" text="Dedans ! %d points" />
+		<text name="tc_showThrow_ballMissed" text="Raté !" />
+		<text name="tc_showThrow_ballFoul" text="Au-delà de la ligne : ce lancer ne compte pas" />
+		<text name="tc_showThrow_section" text="Stand de lancer de balles" />
+		<text name="tc_showThrow_note" text="%s la partie, jusqu'à %d h" />
+		<text name="tc_showThrow_tip" text="Trois balles par partie à lancer dans les seaux de la table du fond : 1 point au premier rang, 2 au second, 3 pour celui du milieu au fond. À partir de %d points, vous récupérez un peu d'argent ; le meilleur score du jour à %d h remporte un prix." />
+		<text name="tc_showThrow_noScores" text="Personne n'a encore marqué aujourd'hui" />
+		<text name="tc_showThrow_row" text="%d. %s" />
+		<text name="tc_showThrow_points" text="%d pts" />
 		<text name="tc_breedersPen_title" text="Éleveurs" />
 		<text name="tc_breeder_greet_1" text="Bonjour. Des animaux de pure race, tous issus des meilleures lignées que je possède. Jetez un œil." />
 		<text name="tc_breeder_greet_2" text="Vous ne trouverez pas mieux chez aucun concessionnaire. Ils sont tous dans l'enclos. Lequel attire votre attention ?" />
@@ -2538,7 +2583,7 @@
 		<text name="tc_help_doItYourself_2_title" text="Le terrain" />
 		<text name="tc_help_doItYourself_2" text="Comme pour un contrat du jeu de base, vos machines travaillent uniquement sur le champ pendant la durée de la mission. Une fois celle-ci terminée, le champ reste accessible pendant un certain temps (dix minutes par défaut, le paramètre « Durée de finition ») afin que vous puissiez effectuer les dernières retouches ; ensuite, le travail restant est terminé pour vous, de la même manière que dans le jeu de base. Le champ d'une équipe est considéré comme terminé dès que sa tâche est accomplie." />
 		<text name="tc_help_doItYourself_3_title" text="Les chauffeurs de votre entreprise" />
-		<text name="tc_help_doItYourself_3" text="Au sein d'une entreprise, un véhicule conduit par un assistant IA, AutoDrive, Courseplay ou Follow Me nécessite la présence d'un membre de votre personnel au volant. Pour en créer un, vous devez sélectionner un employé disponible. Ce dernier perçoit déjà un salaire, il n'y a donc pas de rémunération horaire pour l'assistant, et la conduite lui permet de gagner de l'expérience." />
+		<text name="tc_help_doItYourself_3" text="Au sein d'une entreprise, un véhicule conduit par un assistant IA, AutoDrive, Courseplay ou Follow Me nécessite la présence d'un membre de votre personnel au volant. Pour en créer un, vous devez sélectionner un employé disponible. Ce dernier perçoit déjà un salaire, il n'y a donc pas de rémunération horaire pour l'assistant, et la conduite lui permet de gagner de l'expérience. Si vous êtes dans la cabine, vous pouvez choisir Moi-même : l'IA conduit avec vous à bord, gratuitement, et s'arrête dès que vous descendez." />
 		<text name="tc_help_doItYourself_4_title" text="Machines en mission" />
 		<text name="tc_help_doItYourself_4" text="Les machines en mission ne peuvent être conduites par des assistants IA, AutoDrive, Courseplay ou Follow Me qu'à leur retour." />
 		<text name="tc_help_quality_title" text="Qualité, rémunération et missions non abouties" />
@@ -2769,7 +2814,9 @@
 		<text name="tc_help_show_4_title" text="Prix" />
 		<text name="tc_help_show_4" text="Les classements permettent de gagner une petite somme d’argent et, plus utilement, de la réputation et la reconnaissance de l’agriculteur hôte, surtout pour le grand champion ; les mentions spéciales ne donnent droit qu’à la rosette. Les résultats sont envoyés par messagerie, avec une notification de rosette et une notification à l’écran pour chaque classement (pour le bétail, chaque catégorie étant placée sur le ring)." />
 		<text name="tc_help_show_10_title" text="Stands et agriculteurs" />
-		<text name="tc_help_show_10" text="Deux stands situés le long du ring disposent d'un interlocuteur derrière une table : approchez-vous et appuyez sur le bouton d'activation. Au stand de l'association professionnelle, une entreprise non membre peut adhérer le jour même et bénéficier de 25 % de réduction sur sa première année (les membres reçoivent une tasse de thé). Au stand des carrières, le conseiller vous oriente vers les jeunes diplômés qui attendent sous les tonnelles de part et d'autre. Abordez-en un et demandez-lui quel est son permis de conduire, ses points forts, ses certifications et le salaire qu'il souhaite : formés en école supérieure, ils sont plus compétents que leur âge et acceptent un salaire inférieur au tarif courant, se contentant de cette réduction et ne demandant une augmentation qu'à mesure qu'ils progressent (jusqu'à ce que la réduction que les employés expérimentés acceptent de toute façon devienne plus importante). Embauchez-en un sur place (son premier salaire est versé immédiatement, comme indiqué dans l'onglet « Personnel ») ; toute entreprise peut postuler, premier arrivé, premier servi, et les candidats non retenus repartent après le salon. Ils ne figurent jamais parmi les candidats de l'onglet « Personnel ». Certains agriculteurs parcourent également le site de l'exposition, l'organisateur parmi eux ; n'hésitez pas à aborder l'un d'eux. Une première conversation avec chacun d'eux améliorera leur opinion à votre égard, et si vous leur demandez s'ils ont du travail à vous proposer, ils pourraient vous offrir un emploi sur leurs terres, une fois par exposition." />
+		<text name="tc_help_show_10" text="Trois stands situés le long du ring disposent d'un interlocuteur derrière une table : approchez-vous et appuyez sur le bouton d'activation. Au stand de l'association professionnelle, une entreprise non membre peut adhérer le jour même et bénéficier de 25 % de réduction sur sa première année (les membres reçoivent une tasse de thé). Au stand des carrières, le conseiller vous oriente vers les jeunes diplômés qui attendent sous les tonnelles de part et d'autre. Abordez-en un et demandez-lui quel est son permis de conduire, ses points forts, ses certifications et le salaire qu'il souhaite : formés en école supérieure, ils sont plus compétents que leur âge et acceptent un salaire inférieur au tarif courant, se contentant de cette réduction et ne demandant une augmentation qu'à mesure qu'ils progressent (jusqu'à ce que la réduction que les employés expérimentés acceptent de toute façon devienne plus importante). Embauchez-en un sur place (son premier salaire est versé immédiatement, comme indiqué dans l'onglet « Personnel ») ; toute entreprise peut postuler, premier arrivé, premier servi, et les candidats non retenus repartent après le salon. Ils ne figurent jamais parmi les candidats de l'onglet « Personnel ». Certains agriculteurs parcourent également le site de l'exposition, l'organisateur parmi eux ; n'hésitez pas à aborder l'un d'eux. Une première conversation avec chacun d'eux améliorera leur opinion à votre égard, et si vous leur demandez s'ils ont du travail à vous proposer, ils pourraient vous offrir un emploi sur leurs terres, une fois par exposition." />
+		<text name="tc_help_show_14_title" text="Le stand de lancer de balles" />
+		<text name="tc_help_show_14" text="Le troisième stand où quelqu'un se tient derrière une table, au bout de la rangée près de l'entrée, est un stand de foire : trois balles par partie à lancer dans les seaux posés sur la table au fond du stand : 1 point au premier rang, 2 au second et 3 pour celui du milieu au fond. Tout joueur peut tenter sa chance, avec ou sans entreprise. Parlez au forain pour payer et les balles sont posées sur la table : prenez-en une, maintenez Lancer pour lancer plus fort (un cercle se remplit pendant que vous maintenez) et relâchez pour lancer. Lancez de votre côté de la table : un lancer par-dessus ne compte pas. Un bon score vous rend un peu d'argent sur-le-champ. Les agriculteurs et les visiteurs jouent aussi au fil de la journée, et l'onglet « Concours » tient le classement du jour, avec votre meilleure partie ; le meilleur score à 16 h remporte un prix avec les résultats du concours. Une seule partie à la fois, et le stand ferme à 16 h." />
 		<text name="tc_help_show_5_title" text="Participation" />
 		<text name="tc_help_show_5" text="Chaque entreprise est invitée à participer, via l'onglet « Emplois » de l'exposition, pour le jour J. Il suffit de se présenter n'importe où sur le site pendant les heures d'ouverture pour gagner un peu de la bienveillance de l'organisateur ; être absent n'a aucune conséquence. Si les terres de l'agriculteur changent de propriétaire, l'exposition est annulée." />
 		<text name="tc_help_cat_auctions" text="Ventes aux enchères de machines agricoles" />

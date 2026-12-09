@@ -53,6 +53,8 @@ TCI18NExtension.theContractorTexts = {
     ["finance_tcAuctionPurchase"] = true,
     ["tc_moneyType_showPrizes"] = true,
     ["finance_tcShowPrizes"] = true,
+    ["tc_moneyType_showGames"] = true,
+    ["finance_tcShowGames"] = true,
     ["tc_moneyType_breederStock"] = true,
     ["finance_tcBreederStock"] = true,
 }

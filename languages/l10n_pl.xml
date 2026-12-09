@@ -502,6 +502,8 @@
 		<text name="finance_tcAuctionPurchase" text="Aukcje maszyn" />
 		<text name="tc_moneyType_showPrizes" text="Nagrody z wystawy" />
 		<text name="finance_tcShowPrizes" text="Nagrody z wystawy" />
+		<text name="tc_moneyType_showGames" text="Gry jarmarczne" />
+		<text name="finance_tcShowGames" text="Gry jarmarczne" />
 		<text name="tc_moneyType_breederStock" text="Zwierzęta hodowlane" />
 		<text name="finance_tcBreederStock" text="Zwierzęta hodowlane" />
 		<text name="tc_staff_viewRoster" text="Twoi pracownicy" />
@@ -710,6 +712,9 @@
 		<text name="tc_drivers_noCompany" text="Nie można przypisać kierowcy do %s: nie masz firmy." />
 		<text name="tc_drivers_alreadyHasDriver" text="%s ma już kierowcę." />
 		<text name="tc_drivers_workerUnavailable" text="Nie można przypisać kierowcy do %s: ten pracownik nie jest już wolny." />
+		<text name="tc_drivers_picker_myself" text="Ja sam" />
+		<text name="tc_drivers_notInCab" text="Nie można przypisać kierowcy do %s: aby prowadzić samodzielnie, musisz być w kabinie." />
+		<text name="tc_drivers_selfLeftCab" text="%s zatrzymany: opuściłeś kabinę." />
 		<text name="tc_allocation_title" text="Przydziel: %s" />
 		<text name="tc_allocation_myself" text="Ja" />
 		<text name="tc_allocation_crew" text="Załoga: %s" />
@@ -1160,6 +1165,46 @@
 		<text name="tc_showTalk_stewardRefused_1" text="Przepraszam, nie mogę tego przyjąć. %s" />
 		<text name="tc_showTalk_stewardLater_1" text="Nie ma sprawy. Jestem tu do odwołania ostatniej klasy." />
 		<text name="tc_showTalk_stewardLater_2" text="Masz rację. Powodzenia dzisiaj!" />
+		<text name="tc_show_throw" text="Rekord w rzucaniu piłkami" />
+		<text name="tc_showStands_name_throw" text="Właściciel stoiska" />
+		<text name="tc_showTalk_prompt_throw" text="Odwiedź stoisko z rzucaniem piłkami" />
+		<text name="tc_showTalk_throwGreet_1" text="Podchodźcie, podchodźcie! Trzy piłki za %s: trafcie do wiader, a im dalej stoi wiadro, tym więcej jest warte." />
+		<text name="tc_showTalk_throwGreet_2" text="Spróbujesz szczęścia? Trzy piłki za %s, jeden, dwa lub trzy punkty za wiadro." />
+		<text name="tc_showTalk_throwGreet_3" text="Trzy piłki, %s za rundę! Nikt nie odchodzi bez próby." />
+		<text name="tc_showTalk_throwBest_1" text="Najlepszy wynik dnia to %d, autor: %s." />
+		<text name="tc_showTalk_throwNoBest_1" text="Dziś jeszcze nikt nie zdobył punktów, więc wszystko jest otwarte." />
+		<text name="tc_showTalk_throwHowTo_1" text="Weź piłkę ze stołu, przytrzymaj, aby rzucić mocniej, i puść, aby rzucić. Tylko zostań po swojej stronie stołu: jeśli się nad nim przechylisz, rzut się nie liczy. Za %d punktów lub więcej oddam ci trochę pieniędzy, a najlepszy wynik dnia o %d:00 wygrywa nagrodę." />
+		<text name="tc_showTalk_throwStarted_1" text="Proszę bardzo, trzy piłki na stole. Przytrzymaj, aby rzucić mocniej, puść, aby rzucić, i zostań po swojej stronie stołu!" />
+		<text name="tc_showTalk_throwStarted_2" text="Trzy piłki, wszystkie twoje. Weź jedną, przytrzymaj dla mocniejszego rzutu i puść. Powodzenia!" />
+		<text name="tc_showTalk_throwBusy_1" text="Chwileczkę, teraz gra %s. Ty jesteś następny!" />
+		<text name="tc_showTalk_throwBusy_2" text="Moment, teraz rzuca %s. Patrz i ucz się!" />
+		<text name="tc_showTalk_throwYours_1" text="Twoje piłki są na stole, śmiało!" />
+		<text name="tc_showTalk_throwClosed_1" text="Niestety na dziś już zamknięte: właśnie wręczają nagrody." />
+		<text name="tc_showTalk_throwCantAfford_1" text="Przykro mi, brakuje ci trochę na rundę." />
+		<text name="tc_showTalk_throwLater_1" text="Wróć później zagrać!" />
+		<text name="tc_showTalk_throwLater_2" text="Nie ma sprawy. Wiadra nigdzie nie uciekną." />
+		<text name="tc_showTalk_throwResultNone_1" text="To nie twój dzień, w wiadrach pusto. Więcej szczęścia następnym razem!" />
+		<text name="tc_showTalk_throwResultNone_2" text="Och, tak blisko! Niestety ani punktu." />
+		<text name="tc_showTalk_throwResult_1" text="%d punktów, wcale nieźle!" />
+		<text name="tc_showTalk_throwResult_2" text="To daje %d punktów. Ładny rzut!" />
+		<text name="tc_showTalk_throwResultPrize_1" text="%d punktów, to nagroda! Oto %s z powrotem." />
+		<text name="tc_showTalk_throwResultPrize_2" text="No proszę, %d punktów! %s z powrotem dla ciebie." />
+		<text name="tc_showTalk_throwResultFoul_1" text="Uwaga, przy %d z nich byłeś za linią, a te się nie liczą." />
+		<text name="tc_showTalk_throwResultBest_1" text="I to najlepszy wynik dnia!" />
+		<text name="tc_showTalk_throwResultBest_2" text="Na samej górze tablicy!" />
+		<text name="tc_showTalk_throwResultBehind_1" text="Najlepszy wynik dnia to %d, autor: %s." />
+		<text name="tc_showThrow_optionGo" text="Zagraj rundę (%s)" />
+		<text name="tc_showThrow_optionHowTo" text="Jak się gra?" />
+		<text name="tc_showThrow_someone" text="ktoś" />
+		<text name="tc_showThrow_ballIn" text="Trafione! %d pkt" />
+		<text name="tc_showThrow_ballMissed" text="Pudło!" />
+		<text name="tc_showThrow_ballFoul" text="Za linią: ten rzut się nie liczy" />
+		<text name="tc_showThrow_section" text="Stoisko z rzucaniem piłkami" />
+		<text name="tc_showThrow_note" text="%s za rundę, do %d:00" />
+		<text name="tc_showThrow_tip" text="Trzy piłki na rundę do wiader na tylnym stole: przedni rząd 1 punkt, tylny 2, środkowe z tyłu 3. Za %d punktów lub więcej odzyskasz trochę pieniędzy; najlepszy wynik dnia o %d:00 wygrywa nagrodę." />
+		<text name="tc_showThrow_noScores" text="Dziś jeszcze nikt nie zdobył punktów" />
+		<text name="tc_showThrow_row" text="%d. %s" />
+		<text name="tc_showThrow_points" text="%d pkt" />
 		<text name="tc_breedersPen_title" text="Hodowcy" />
 		<text name="tc_breeder_greet_1" text="Dzień dobry. Wszystkie konie z rodowodem, z najlepszych linii, jakie mam. Zerknij." />
 		<text name="tc_breeder_greet_2" text="Lepszego nie znajdziesz u żadnego dealera. Wszystkie są tutaj w zagrodzie. Co przykuło Twoją uwagę?" />
@@ -2538,7 +2583,7 @@
 		<text name="tc_help_doItYourself_2_title" text="Pole" />
 		<text name="tc_help_doItYourself_2" text="Podobnie jak w przypadku kontraktu z gry podstawowej, Twoje maszyny pracują na polu tylko wtedy, gdy zadanie jest wykonywane. Po jego zakończeniu pole pozostaje otwarte dla Ciebie przez jakiś czas (domyślnie dziesięć minut, ustawienie czasu zakończenia), abyś mógł posprzątać ostatnie rzeczy; potem wszystko, co pozostało, zostaje dokończone za Ciebie, tak jak kończy się kontrakty w grze podstawowej. Pole załogi jest dokończone w momencie zakończenia zadania." />
 		<text name="tc_help_doItYourself_3_title" text="Kierowcy Twojej firmy" />
-		<text name="tc_help_doItYourself_3" text="W firmie, pojazd prowadzony przez asystenta AI, AutoDrive, Courseplay lub Follow Me wymaga obecności jednego z Twoich pracowników za kierownicą. Rozpoczęcie pracy wymaga wybrania bezczynnego pracownika. Pracownicy ci otrzymują już pensję, więc nie ma stawki godzinowej, a prowadzenie pojazdu daje im doświadczenie." />
+		<text name="tc_help_doItYourself_3" text="W firmie, pojazd prowadzony przez asystenta AI, AutoDrive, Courseplay lub Follow Me wymaga obecności jednego z Twoich pracowników za kierownicą. Rozpoczęcie pracy wymaga wybrania bezczynnego pracownika. Pracownicy ci otrzymują już pensję, więc nie ma stawki godzinowej, a prowadzenie pojazdu daje im doświadczenie. Jeśli jesteś w kabinie, możesz zamiast tego wybrać Ja sam: AI prowadzi z tobą na pokładzie, za darmo, i zatrzymuje się, gdy tylko wysiądziesz." />
 		<text name="tc_help_doItYourself_4_title" text="Maszyny na zleceniu" />
 		<text name="tc_help_doItYourself_4" text="Maszyny na zleceniu nie mogą być prowadzone przez asystentów AI, AutoDrive, Courseplay lub Follow Me, dopóki nie wrócą." />
 		<text name="tc_help_quality_title" text="Jakość, wynagrodzenie i nieudane zlecenia" />
@@ -2769,7 +2814,9 @@
 		<text name="tc_help_show_4_title" text="Nagrody" />
 		<text name="tc_help_show_4" text="Za zajęcie miejsc wygrywasz niewielką nagrodę pieniężną, a co bardziej przydatne, reputację i przychylność gospodarza, a przede wszystkim mistrza; za zajęcie wysokich miejsc wygrywasz tylko rozetę. Wyniki są wysyłane do skrzynki odbiorczej, z powiadomieniem o rozecie i powiadomieniem na ekranie o każdym zajęciu miejsca (dla zwierząt gospodarskich, ponieważ każda klasa jest umieszczana na ringu)." />
 		<text name="tc_help_show_10_title" text="Stoiska i rolnicy" />
-		<text name="tc_help_show_10" text="Dwa ze stoisk wzdłuż ringu mają kogoś za stołem: podejdź i naciśnij przycisk aktywacji. W stowarzyszeniu branżowym firma, która nie jest członkiem, może dołączyć w dniu szkolenia z 25% zniżką na pierwszy rok (członkowie dostają filiżankę herbaty). W stoisku z ofertami pracy doradca wskazuje młodych ludzi, którzy właśnie skończyli kursy, czekających pod altanami po obu stronach. Podejdź do jednego z nich i zapytaj, czym potrafią jeździć, w czym są dobrzy, jakie mają certyfikaty i jakiego wynagrodzenia oczekują: po studiach, są bardziej zdolni niż na swój wiek, zaczynają poniżej stawki rynkowej i zadowalają się tą zniżką, prosząc o więcej tylko w miarę jak stają się lepsi (aż zniżka, którą i tak akceptują długoletni pracownicy, stanie się większa). Zatrudnij kogoś na miejscu (wtedy wypłacana jest im pierwsza pensja, z zakładki „Pracownicy”); każda firma może, kto pierwszy, a ci, których nikt nie zatrudni, wracają do domu po zakończeniu pokazu. Nigdy nie są na liście kandydatów w zakładce „Pracownicy”. Niektórzy rolnicy również przechadzają się po terenie targów, w tym gospodarz; podejdź do jednego z nich, żeby porozmawiać. Pierwsza rozmowa z każdym z nich nieco podniesie ich opinię o tobie, a jeśli zapytasz, czy jest jakaś praca, mogą zaoferować ci pracę na swojej ziemi, raz na targi." />
+		<text name="tc_help_show_10" text="Trzy ze stoisk wzdłuż ringu mają kogoś za stołem: podejdź i naciśnij przycisk aktywacji. W stowarzyszeniu branżowym firma, która nie jest członkiem, może dołączyć w dniu szkolenia z 25% zniżką na pierwszy rok (członkowie dostają filiżankę herbaty). W stoisku z ofertami pracy doradca wskazuje młodych ludzi, którzy właśnie skończyli kursy, czekających pod altanami po obu stronach. Podejdź do jednego z nich i zapytaj, czym potrafią jeździć, w czym są dobrzy, jakie mają certyfikaty i jakiego wynagrodzenia oczekują: po studiach, są bardziej zdolni niż na swój wiek, zaczynają poniżej stawki rynkowej i zadowalają się tą zniżką, prosząc o więcej tylko w miarę jak stają się lepsi (aż zniżka, którą i tak akceptują długoletni pracownicy, stanie się większa). Zatrudnij kogoś na miejscu (wtedy wypłacana jest im pierwsza pensja, z zakładki „Pracownicy”); każda firma może, kto pierwszy, a ci, których nikt nie zatrudni, wracają do domu po zakończeniu pokazu. Nigdy nie są na liście kandydatów w zakładce „Pracownicy”. Niektórzy rolnicy również przechadzają się po terenie targów, w tym gospodarz; podejdź do jednego z nich, żeby porozmawiać. Pierwsza rozmowa z każdym z nich nieco podniesie ich opinię o tobie, a jeśli zapytasz, czy jest jakaś praca, mogą zaoferować ci pracę na swojej ziemi, raz na targi." />
+		<text name="tc_help_show_14_title" text="Stoisko z rzucaniem piłkami" />
+		<text name="tc_help_show_14" text="Trzecie stoisko z kimś za stołem, na końcu rzędu najbliżej wejścia, to stoisko jarmarczne: trzy piłki na rundę do wrzucenia do wiader na stole z tyłu stoiska: przedni rząd za 1 punkt, tylny za 2, a środkowe z tyłu za 3. Zagrać może każdy gracz, z firmą lub bez. Porozmawiaj z właścicielem stoiska, aby zapłacić, a piłki zostaną położone na stole: weź jedną, przytrzymaj Rzuć, aby rzucić mocniej (podczas trzymania wypełnia się okrąg), i puść, aby rzucić. Rzucaj ze swojej strony stołu: rzut znad stołu się nie liczy. Dobry wynik od razu zwraca ci trochę pieniędzy. Rolnicy i goście też grają w ciągu dnia, a zakładka „Wystawa” prowadzi ranking dnia z twoją najlepszą rundą; najlepszy wynik o 16:00 wygrywa nagrodę razem z wynikami wystawy. Jedna runda naraz, a stoisko zamyka się o 16:00." />
 		<text name="tc_help_show_5_title" text="Udział" />
 		<text name="tc_help_show_5" text="Każda firma jest zapraszana do udziału, jako praca „Uczestnictwo w targach” w zakładce „Praca” na dzień targów. Wystarczy pojawić się w dowolnym miejscu na terenie targów w godzinach ich trwania i zyskać trochę życzliwości gospodarza; nieobecność nic nie kosztuje. Jeśli ziemia rolnika zmieni właściciela, targi zostaną odwołane." />
 		<text name="tc_help_cat_auctions" text="Aukcje maszyn" />

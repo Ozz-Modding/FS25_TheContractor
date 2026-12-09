@@ -13,6 +13,11 @@
 
 TCAIRestart = {}
 
+function TCAIRestart.wasSelfDriven(vehicle)
+    local tc = g_currentMission ~= nil and g_currentMission.TheContractor or nil
+    return tc ~= nil and tc.Drivers ~= nil and tc.Drivers:wasSelfDrivenAtSave(vehicle)
+end
+
 function TCAIRestart.onFieldWorkerUpdate(vehicle, superFunc, ...)
     local spec = vehicle.spec_aiFieldWorker
     if vehicle.isServer and spec ~= nil and spec.pendingAIFieldWorkerStart then
@@ -26,6 +31,11 @@ function TCAIRestart.onFieldWorkerUpdate(vehicle, superFunc, ...)
         elseif worker ~= nil and isContract then
             spec.pendingAIFieldWorkerStart = false
             TCLog.info("TheContractor: skipped vanilla's AI restart on '%s', its contract job resumes itself",
+                vehicle:getFullName())
+        elseif TCAIRestart.wasSelfDriven(vehicle) then
+            -- 206: the player was driving it themselves, and isn't in the cab now.
+            spec.pendingAIFieldWorkerStart = false
+            TCLog.info("TheContractor: skipped vanilla's AI restart on '%s', its player isn't in the cab",
                 vehicle:getFullName())
         end
     end

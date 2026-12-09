@@ -502,6 +502,8 @@
 		<text name="finance_tcAuctionPurchase" text="Maskinauktioner" />
 		<text name="tc_moneyType_showPrizes" text="Utställningspriser" />
 		<text name="finance_tcShowPrizes" text="Utställningspriser" />
+		<text name="tc_moneyType_showGames" text="Tivolispel" />
+		<text name="finance_tcShowGames" text="Tivolispel" />
 		<text name="tc_moneyType_breederStock" text="Avelsdjur" />
 		<text name="finance_tcBreederStock" text="Avelsdjur" />
 		<text name="tc_staff_viewRoster" text="Din personal" />
@@ -710,6 +712,9 @@
 		<text name="tc_drivers_noCompany" text="Kunde inte tilldela en förare till %s: du har inget företag." />
 		<text name="tc_drivers_alreadyHasDriver" text="%s har redan en förare." />
 		<text name="tc_drivers_workerUnavailable" text="Kunde inte tilldela en förare till %s: den arbetaren är inte längre ledig." />
+		<text name="tc_drivers_picker_myself" text="Jag själv" />
+		<text name="tc_drivers_notInCab" text="Kunde inte tilldela en förare till %s: du måste sitta i hytten för att köra själv." />
+		<text name="tc_drivers_selfLeftCab" text="%s stannade: du lämnade hytten." />
 		<text name="tc_allocation_title" text="Tilldela: %s" />
 		<text name="tc_allocation_myself" text="Mig själv" />
 		<text name="tc_allocation_crew" text="Besättning: %s" />
@@ -1160,6 +1165,46 @@
 		<text name="tc_showTalk_stewardRefused_1" text="Tyvärr, jag kan inte ta emot det. %s" />
 		<text name="tc_showTalk_stewardLater_1" text="Inga problem. Jag är här tills sista klassen är utkallad." />
 		<text name="tc_showTalk_stewardLater_2" text="Du har rätt. Lycka till idag!" />
+		<text name="tc_show_throw" text="Rekord i bollkastning" />
+		<text name="tc_showStands_name_throw" text="Ståndare" />
+		<text name="tc_showTalk_prompt_throw" text="Besök bollkastningsståndet" />
+		<text name="tc_showTalk_throwGreet_1" text="Kom fram, kom fram! Tre bollar för %s: få dem i hinkarna, och ju längre bak hinken står, desto mer är den värd." />
+		<text name="tc_showTalk_throwGreet_2" text="Vågar du försöka? Tre bollar för %s, en, två eller tre poäng per hink." />
+		<text name="tc_showTalk_throwGreet_3" text="Tre bollar, %s per omgång! Ingen går härifrån utan att försöka." />
+		<text name="tc_showTalk_throwBest_1" text="Dagens bästa är %d, av %s." />
+		<text name="tc_showTalk_throwNoBest_1" text="Ingen har fått poäng än i dag, så allt är öppet." />
+		<text name="tc_showTalk_throwHowTo_1" text="Ta en boll från bordet, håll in för att kasta hårdare och släpp för att kasta. Stanna på din sida av bordet, bara: lutar du dig över det räknas det inte. Med %d poäng eller mer får du lite pengar tillbaka, och dagens bästa klockan %d:00 vinner ett pris." />
+		<text name="tc_showTalk_throwStarted_1" text="Varsågod, tre bollar på bordet. Håll in för att kasta hårdare, släpp för att kasta, och stanna på din sida av bordet!" />
+		<text name="tc_showTalk_throwStarted_2" text="Tre bollar, alla dina. Ta en, håll in för ett hårdare kast och släpp. Lycka till!" />
+		<text name="tc_showTalk_throwBusy_1" text="Vänta lite, %s kastar nu. Du är näst på tur!" />
+		<text name="tc_showTalk_throwBusy_2" text="Ett ögonblick, %s kastar. Titta och lär!" />
+		<text name="tc_showTalk_throwYours_1" text="Dina bollar ligger på bordet, sätt igång!" />
+		<text name="tc_showTalk_throwClosed_1" text="Jag har tyvärr stängt för i dag: priserna delas ut." />
+		<text name="tc_showTalk_throwCantAfford_1" text="Tyvärr, pengarna räcker inte riktigt till en omgång." />
+		<text name="tc_showTalk_throwLater_1" text="Kom tillbaka och kasta senare!" />
+		<text name="tc_showTalk_throwLater_2" text="Inga problem. Hinkarna står kvar." />
+		<text name="tc_showTalk_throwResultNone_1" text="Inte din dag, inget i hinkarna. Bättre lycka nästa gång!" />
+		<text name="tc_showTalk_throwResultNone_2" text="Oj, så nära! Inte en enda poäng, tyvärr." />
+		<text name="tc_showTalk_throwResult_1" text="%d poäng, inte illa alls!" />
+		<text name="tc_showTalk_throwResult_2" text="Det blir %d poäng. Snyggt kastat!" />
+		<text name="tc_showTalk_throwResultPrize_1" text="%d poäng, det blir pris! Här får du %s tillbaka." />
+		<text name="tc_showTalk_throwResultPrize_2" text="Titta där, %d poäng! %s tillbaka till dig." />
+		<text name="tc_showTalk_throwResultFoul_1" text="Men du var över linjen på %d av dem, och de räknas inte." />
+		<text name="tc_showTalk_throwResultBest_1" text="Och det är dagens bästa!" />
+		<text name="tc_showTalk_throwResultBest_2" text="Överst på tavlan, minsann!" />
+		<text name="tc_showTalk_throwResultBehind_1" text="Dagens bästa är %d, av %s." />
+		<text name="tc_showThrow_optionGo" text="Kasta en omgång (%s)" />
+		<text name="tc_showThrow_optionHowTo" text="Hur spelar man?" />
+		<text name="tc_showThrow_someone" text="någon" />
+		<text name="tc_showThrow_ballIn" text="I! %d poäng" />
+		<text name="tc_showThrow_ballMissed" text="Miss!" />
+		<text name="tc_showThrow_ballFoul" text="Över linjen: det kastet räknas inte" />
+		<text name="tc_showThrow_section" text="Bollkastningsstånd" />
+		<text name="tc_showThrow_note" text="%s per omgång, till kl. %d:00" />
+		<text name="tc_showThrow_tip" text="Tre bollar per omgång mot hinkarna på det bakre bordet: främre raden 1 poäng, bakre 2, den mittersta längst bak 3. Med %d poäng eller mer får du lite pengar tillbaka; dagens bästa klockan %d:00 vinner ett pris." />
+		<text name="tc_showThrow_noScores" text="Ingen har fått poäng än i dag" />
+		<text name="tc_showThrow_row" text="%d. %s" />
+		<text name="tc_showThrow_points" text="%d p" />
 		<text name="tc_breedersPen_title" text="Uppfödare" />
 		<text name="tc_breeder_greet_1" text="God morgon. Stamtavla, varenda en av dem, från de bästa linjerna jag har. Ta en titt." />
 		<text name="tc_breeder_greet_2" text="Du hittar inte bättre hos någon återförsäljare. De finns alla i registret här. Vad fångar din uppmärksamhet?" />
@@ -2538,7 +2583,7 @@
 		<text name="tc_help_doItYourself_2_title" text="Fältet" />
 		<text name="tc_help_doItYourself_2" text="Precis som med ett grundspelskontrakt arbetar dina maskiner bara med jobbets fält medan jobbet pågår. När det är klart förblir fältet öppet för dig ett tag (tio minuter som standard, inställningen för slutförandetid) så att du kan städa upp de sista bitarna; därefter avslutas det som lämnas ogjort åt dig, på samma sätt som grundspelet avslutar sina kontrakt. Ett arbetslags fält avslutas i samma ögonblick som deras jobb är klart." />
 		<text name="tc_help_doItYourself_3_title" text="Ditt företags förare" />
-		<text name="tc_help_doItYourself_3" text="Med ett företag behöver ett fordon som körs av en AI-hjälpare, AutoDrive, Courseplay eller Follow Me en av dina anställda bakom ratten. Att starta ett fordon ber dig att välja en ledig arbetare. De har redan lön, så det finns ingen timlön för hjälpare, och körning ger dem erfarenhet." />
+		<text name="tc_help_doItYourself_3" text="Med ett företag behöver ett fordon som körs av en AI-hjälpare, AutoDrive, Courseplay eller Follow Me en av dina anställda bakom ratten. Att starta ett fordon ber dig att välja en ledig arbetare. De har redan lön, så det finns ingen timlön för hjälpare, och körning ger dem erfarenhet. Sitter du i hytten kan du i stället välja Jag själv: AI:n kör med dig ombord, gratis, och stannar så fort du kliver ur." />
 		<text name="tc_help_doItYourself_4_title" text="Maskiner på ett kontrakt" />
 		<text name="tc_help_doItYourself_4" text="Maskiner som är ute på ett kontraktsjobb kan inte köras av AI-hjälpare, AutoDrive, Courseplay eller Follow Me förrän de är tillbaka." />
 		<text name="tc_help_quality_title" text="Kvalitet, lön och misslyckade jobb" />
@@ -2769,7 +2814,9 @@
 		<text name="tc_help_show_4_title" text="Priser" />
 		<text name="tc_help_show_4" text="Placeringar vinner lite prispengar och, ännu mer användbart, rykte och värdbondens välvilja, en suverän mästare framför allt; högt berömda vinner bara rosetten. Resultaten kommer via inkorgen, med ett rosettmeddelande och en avisering på skärmen för varje placering (för boskapen, eftersom varje klass placeras i ringen)." />
 		<text name="tc_help_show_10_title" text="Montrar och lantbrukare" />
-		<text name="tc_help_show_10" text="Två av montrarna längs ringringen har någon bakom ett bord: gå fram och tryck på aktiveringsknappen. Hos branschorganisationen kan ett företag som inte är medlem gå med samma dag med 25 % rabatt på sitt första år (medlemmar får en kopp te). Vid karriärmontern hänvisar rådgivaren dig till de unga som precis avslutat sina kurser och väntar under lusthusen på var sida om den. Gå fram till en och fråga vad de kan köra, vad de är bra på, vilka certifikat de har och vilken lön de är ute efter: högskoleutbildade, de är mer skickliga än sina år, och de börjar under gängse pris och nöjer sig med den rabatten, bara ber om mer allt eftersom de blir bättre (tills rabatten som långtidsanställd personal ändå accepterar är större). Anställ en på plats (deras första månadslön betalas då, från Personal-fliken); alla företag kan, först till kvarn, och de som ingen anställer går hem när mässan är slut. De är aldrig bland kandidaterna under Personal-fliken. Vissa bönder går också runt mässområdet, värden bland dem; Gå fram till en för att prata. Den första pratstunden med var och en höjer deras uppfattning om dig lite, och om du frågar om det finns något arbete på gång kan de erbjuda dig ett jobb på deras mark, en gång per utställning." />
+		<text name="tc_help_show_10" text="Tre av montrarna längs ringringen har någon bakom ett bord: gå fram och tryck på aktiveringsknappen. Hos branschorganisationen kan ett företag som inte är medlem gå med samma dag med 25 % rabatt på sitt första år (medlemmar får en kopp te). Vid karriärmontern hänvisar rådgivaren dig till de unga som precis avslutat sina kurser och väntar under lusthusen på var sida om den. Gå fram till en och fråga vad de kan köra, vad de är bra på, vilka certifikat de har och vilken lön de är ute efter: högskoleutbildade, de är mer skickliga än sina år, och de börjar under gängse pris och nöjer sig med den rabatten, bara ber om mer allt eftersom de blir bättre (tills rabatten som långtidsanställd personal ändå accepterar är större). Anställ en på plats (deras första månadslön betalas då, från Personal-fliken); alla företag kan, först till kvarn, och de som ingen anställer går hem när mässan är slut. De är aldrig bland kandidaterna under Personal-fliken. Vissa bönder går också runt mässområdet, värden bland dem; Gå fram till en för att prata. Den första pratstunden med var och en höjer deras uppfattning om dig lite, och om du frågar om det finns något arbete på gång kan de erbjuda dig ett jobb på deras mark, en gång per utställning." />
+		<text name="tc_help_show_14_title" text="Bollkastningsståndet" />
+		<text name="tc_help_show_14" text="Det tredje ståndet med någon bakom ett bord, i slutet av raden närmast ingången, är ett tivolistånd: tre bollar per omgång att kasta i hinkarna på bordet längst bak i ståndet: främre raden 1 poäng, bakre 2 och den mittersta längst bak 3. Alla spelare kan försöka, med eller utan företag. Prata med ståndaren för att betala så läggs bollarna på bordet: ta en, håll in Kasta för att kasta hårdare (en cirkel fylls medan du håller) och släpp för att kasta. Kasta från din sida av bordet: ett kast in över det räknas inte. Ett bra resultat ger lite pengar tillbaka direkt. Lantbrukarna och besökarna kastar också under dagen, och fliken Utställning visar dagens topplista med din bästa omgång; det bästa resultatet klockan 16:00 vinner ett pris tillsammans med utställningens resultat. En omgång i taget, och ståndet stänger klockan 16:00." />
 		<text name="tc_help_show_5_title" text="Följer med" />
 		<text name="tc_help_show_5" text="Varje företag blir tillfrågat om att delta i utställningen, som ett &quot;Delta i utställningen&quot;-jobb på fliken Jobb för utställningsdagen. Att dyka upp var som helst på platsen under utställningens öppettider är allt som krävs, och du får lite av värdens välvilja; att missa det kostar ingenting. Om bondens mark byter ägare ställs utställningen in." />
 		<text name="tc_help_cat_auctions" text="Maskinauktioner" />

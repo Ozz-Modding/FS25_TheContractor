@@ -119,6 +119,21 @@ test("182: the stand and the drop-off board have their models in the mod, and ev
     end
 end)
 
+test("205: the stall's bucket has its model in the mod; one on the gazebo's table stands its raise above the gazebo's ground", function()
+    setupShow()
+    local model = TCAuctionProps.MODELS.throwBucket
+    assertTrue(model ~= nil and model.isMod and model.collision and exists(model.filename))
+    -- The gazebo's footprint runs down a slope: its lowest corner's ground.
+    getTerrainHeightAtWorldPos = function(_, x, _, z)
+        return x * 0.1
+    end
+    local stand = { x = 10, z = 0, yaw = 0, width = 3.2, length = 3.2 }
+    local onTable = { x = 10.5, z = 0.5, yaw = 0, width = 0.3, length = 0.3, raise = 0.76, baseOf = stand }
+    assertNear(TCAuctionProps.getPropBaseHeight(onTable), (10 - 1.6) * 0.1 + 0.76, 0.0001)
+    local onFloor = { x = 10.5, z = 0.5, yaw = 0, width = 0.3, length = 0.3 }
+    assertNear(TCAuctionProps.getPropBaseHeight(onFloor), (10.5 - 0.15) * 0.1, 0.0001)
+end)
+
 test("182: a stall's stand shows its sign and its own face; any other stand hides the sign", function()
     setupShow()
     local function node(name, children)

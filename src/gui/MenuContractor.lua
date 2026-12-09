@@ -9408,6 +9408,7 @@ function MenuContractor:refreshShowState()
     self:addShowPloughRows(rows, event)
     self:addShowDayOffRows(rows, event)
     self:addShowStandsRows(rows, event, today)
+    self:addShowThrowRows(rows, event, today)
     self.showTimetableRows = rows
     self.showTimetableTable:reloadData()
 
@@ -9553,6 +9554,41 @@ function MenuContractor:addShowStandsRows(rows, event, today)
             table.insert(rows, { stand = { text = string.format(g_i18n:getText("tc_showStands_rowFarmer"), person.name),
                 chip = chip, tone = tone } })
         end
+    end
+end
+
+-- 205: on the show's day: the ball-throwing stall's price and the day's
+-- leaderboard (its top LEADERBOARD_ROWS), the local player's own entry
+-- marked.
+MenuContractor.THROW_LEADERBOARD_ROWS = 10
+
+function MenuContractor:addShowThrowRows(rows, event, today)
+    local stall = g_currentMission.TheContractor.ShowThrow
+    if stall == nil or event == nil or today < event.day or stall.showId ~= event.id then
+        return
+    end
+    table.insert(rows, { section = g_i18n:getText("tc_showThrow_section") })
+    local price = g_i18n:formatMoney(TheContractorShowThrow.getPrice(), 0, true, true)
+    table.insert(rows, { note = string.format(g_i18n:getText("tc_showThrow_note"), price, TCShowThrow.CLOSE_HOUR),
+        tipTitle = g_i18n:getText("tc_showThrow_section"),
+        tip = string.format(g_i18n:getText("tc_showThrow_tip"), TCShowThrow.PRIZE_SCORE) })
+    local board = stall:getShowBoard(event)
+    if #board == 0 then
+        table.insert(rows, { note = g_i18n:getText("tc_showThrow_noScores") })
+        return
+    end
+    local farmId = g_currentMission:getFarmId()
+    local nickname = g_currentMission.playerNickname
+    for i, entry in ipairs(board) do
+        if i > MenuContractor.THROW_LEADERBOARD_ROWS then
+            break
+        end
+        local mine = entry.farmId == farmId and farmId > 0 and entry.name == nickname
+        table.insert(rows, { stand = {
+            text = string.format(g_i18n:getText("tc_showThrow_row"), i, TheContractorShowThrow.getEntryName(entry)),
+            chip = string.format(g_i18n:getText("tc_showThrow_points"), entry.score),
+            tone = mine and "good" or "neutral",
+        } })
     end
 end
 

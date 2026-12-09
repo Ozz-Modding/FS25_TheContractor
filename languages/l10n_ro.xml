@@ -502,6 +502,8 @@
 		<text name="finance_tcAuctionPurchase" text="Licitații utilaje" />
 		<text name="tc_moneyType_showPrizes" text="Premii la expoziție" />
 		<text name="finance_tcShowPrizes" text="Premii la expoziție" />
+		<text name="tc_moneyType_showGames" text="Jocuri de bâlci" />
+		<text name="finance_tcShowGames" text="Jocuri de bâlci" />
 		<text name="tc_moneyType_breederStock" text="Animale de reproducție" />
 		<text name="finance_tcBreederStock" text="Animale de reproducție" />
 		<text name="tc_staff_viewRoster" text="Personalul dvs." />
@@ -710,6 +712,9 @@
 		<text name="tc_drivers_noCompany" text="Nu s-a putut atribui un șofer la %s: nu aveți o companie." />
 		<text name="tc_drivers_alreadyHasDriver" text="%s are deja un șofer." />
 		<text name="tc_drivers_workerUnavailable" text="Nu s-a putut atribui un șofer la %s: acel lucrător nu mai este liber." />
+		<text name="tc_drivers_picker_myself" text="Eu însumi" />
+		<text name="tc_drivers_notInCab" text="Nu s-a putut atribui un șofer la %s: trebuie să fii în cabină ca să conduci chiar tu." />
+		<text name="tc_drivers_selfLeftCab" text="%s s-a oprit: ai părăsit cabina." />
 		<text name="tc_allocation_title" text="Alocare: %s" />
 		<text name="tc_allocation_myself" text="Eu însumi" />
 		<text name="tc_allocation_crew" text="Echipaj: %s" />
@@ -1160,6 +1165,46 @@
 		<text name="tc_showTalk_stewardRefused_1" text="Îmi pare rău, nu pot lua asta. %s" />
 		<text name="tc_showTalk_stewardLater_1" text="Nicio deranjare. Sunt aici până se strigă ultima cursă." />
 		<text name="tc_showTalk_stewardLater_2" text="Ai dreptate. Mult succes astăzi!" />
+		<text name="tc_show_throw" text="Recordul la aruncarea mingilor" />
+		<text name="tc_showStands_name_throw" text="Negustor" />
+		<text name="tc_showTalk_prompt_throw" text="Vizitați standul de aruncat mingi" />
+		<text name="tc_showTalk_throwGreet_1" text="Poftiți, poftiți! Trei mingi pentru %s: nimeriți gălețile, iar cu cât găleata e mai în spate, cu atât valorează mai mult." />
+		<text name="tc_showTalk_throwGreet_2" text="Vă încercați norocul? Trei mingi pentru %s, unu, doi sau trei puncte pe găleată." />
+		<text name="tc_showTalk_throwGreet_3" text="Trei mingi, %s runda! Nimeni nu pleacă fără să încerce." />
+		<text name="tc_showTalk_throwBest_1" text="Cel mai bun scor de azi e %d, al lui %s." />
+		<text name="tc_showTalk_throwNoBest_1" text="Nimeni n-a marcat încă azi, deci totul e deschis." />
+		<text name="tc_showTalk_throwHowTo_1" text="Luați o minge de pe masă, țineți apăsat ca să aruncați mai tare și dați drumul ca să aruncați. Dar rămâneți de partea dumneavoastră a mesei: dacă vă aplecați peste ea, nu se pune. Cu %d puncte sau mai mult primiți niște bani înapoi, iar cel mai bun scor al zilei la %d:00 câștigă un premiu." />
+		<text name="tc_showTalk_throwStarted_1" text="Poftim, trei mingi pe masă. Țineți apăsat ca să aruncați mai tare, dați drumul ca să aruncați și rămâneți de partea dumneavoastră a mesei!" />
+		<text name="tc_showTalk_throwStarted_2" text="Trei mingi, toate ale dumneavoastră. Luați una, țineți apăsat pentru o aruncare mai puternică și dați drumul. Baftă!" />
+		<text name="tc_showTalk_throwBusy_1" text="Stați puțin, acum joacă %s. Urmați dumneavoastră!" />
+		<text name="tc_showTalk_throwBusy_2" text="Un minut, acum aruncă %s. Priviți și învățați!" />
+		<text name="tc_showTalk_throwYours_1" text="Mingile dumneavoastră sunt pe masă, haideți!" />
+		<text name="tc_showTalk_throwClosed_1" text="Mă tem că am închis pentru azi: se dau premiile." />
+		<text name="tc_showTalk_throwCantAfford_1" text="Îmi pare rău, nu vă ajung banii pentru o rundă." />
+		<text name="tc_showTalk_throwLater_1" text="Reveniți mai târziu pentru o rundă!" />
+		<text name="tc_showTalk_throwLater_2" text="Nicio problemă. Gălețile rămân aici." />
+		<text name="tc_showTalk_throwResultNone_1" text="Nu e ziua dumneavoastră, nimic în găleți. Mai mult noroc data viitoare!" />
+		<text name="tc_showTalk_throwResultNone_2" text="Oh, la mustață! Niciun punct, din păcate." />
+		<text name="tc_showTalk_throwResult_1" text="%d puncte, deloc rău!" />
+		<text name="tc_showTalk_throwResult_2" text="Asta înseamnă %d puncte. Frumoasă aruncare!" />
+		<text name="tc_showTalk_throwResultPrize_1" text="%d puncte, asta e premiu! Poftim %s înapoi." />
+		<text name="tc_showTalk_throwResultPrize_2" text="Ia te uită, %d puncte! %s înapoi pentru dumneavoastră." />
+		<text name="tc_showTalk_throwResultFoul_1" text="Atenție, la %d dintre ele ați fost peste linie, iar acelea nu se pun." />
+		<text name="tc_showTalk_throwResultBest_1" text="Și ăsta e cel mai bun scor de azi!" />
+		<text name="tc_showTalk_throwResultBest_2" text="În fruntea tablei!" />
+		<text name="tc_showTalk_throwResultBehind_1" text="Cel mai bun scor de azi e %d, al lui %s." />
+		<text name="tc_showThrow_optionGo" text="Jucați o rundă (%s)" />
+		<text name="tc_showThrow_optionHowTo" text="Cum se joacă?" />
+		<text name="tc_showThrow_someone" text="cineva" />
+		<text name="tc_showThrow_ballIn" text="Înăuntru! %d puncte" />
+		<text name="tc_showThrow_ballMissed" text="Ratat!" />
+		<text name="tc_showThrow_ballFoul" text="Peste linie: aruncarea nu se pune" />
+		<text name="tc_showThrow_section" text="Standul de aruncat mingi" />
+		<text name="tc_showThrow_note" text="%s runda, până la %d:00" />
+		<text name="tc_showThrow_tip" text="Trei mingi pe rundă în gălețile de pe masa din spate: rândul din față 1 punct, cel din spate 2, cea din mijloc din spate 3. Cu %d puncte sau mai mult primiți niște bani înapoi; cel mai bun scor al zilei la %d:00 câștigă un premiu." />
+		<text name="tc_showThrow_noScores" text="Nimeni n-a marcat încă azi" />
+		<text name="tc_showThrow_row" text="%d. %s" />
+		<text name="tc_showThrow_points" text="%d pct." />
 		<text name="tc_breedersPen_title" text="Reproducători" />
 		<text name="tc_breeder_greet_1" text="Dimineața. Cale de rasă, fiecare, din cele mai bune linii pe care le am. Aruncați o privire." />
 		<text name="tc_breeder_greet_2" text="Nu veți găsi ceva mai bun la niciun dealer. Toate sunt în țarc aici. Ce vă atrage atenția?" />
@@ -2538,7 +2583,7 @@
 		<text name="tc_help_doItYourself_2_title" text="Câmpul" />
 		<text name="tc_help_doItYourself_2" text="Ca și în cazul unui contract de joc de bază, utilajele tale lucrează câmpul lucrării doar cât timp aceasta este în desfășurare. Odată ce este terminată, câmpul îți rămâne deschis pentru o perioadă (zece minute în mod implicit, setarea Timp de finalizare), astfel încât să poți curăța ultimele părți; după aceea, tot ce a mai rămas neterminat este finalizat pentru tine, așa cum jocul de bază își termină contractele. Câmpul unei echipe este finalizat în momentul în care lucrarea lor este finalizată." />
 		<text name="tc_help_doItYourself_3_title" text="Șoferii companiei dvs." />
-		<text name="tc_help_doItYourself_3" text="În cazul unei companii, un vehicul condus de un asistent AI, AutoDrive, Courseplay sau Follow Me necesită ca unul dintre angajații dvs. să fie la volan. Pornirea unuia vă cere să alegeți un lucrător neocupat. Aceștia primesc deja un salariu, deci nu există un salariu orar pentru asistent, iar condusul le oferă experiență." />
+		<text name="tc_help_doItYourself_3" text="În cazul unei companii, un vehicul condus de un asistent AI, AutoDrive, Courseplay sau Follow Me necesită ca unul dintre angajații dvs. să fie la volan. Pornirea unuia vă cere să alegeți un lucrător neocupat. Aceștia primesc deja un salariu, deci nu există un salariu orar pentru asistent, iar condusul le oferă experiență. Dacă ești în cabină, poți alege în schimb Eu însumi: AI-ul conduce cu tine la bord, gratuit, și se oprește imediat ce cobori." />
 		<text name="tc_help_doItYourself_4_title" text="Mașini la un loc de muncă" />
 		<text name="tc_help_doItYourself_4" text="Mașinile aflate la un contract de muncă nu pot fi conduse de ajutoare AI, AutoDrive, Courseplay sau Follow Me până când nu se întorc." />
 		<text name="tc_help_quality_title" text="Calitate, plată și locuri de muncă nereușite" />
@@ -2769,7 +2814,9 @@
 		<text name="tc_help_show_4_title" text="Premii" />
 		<text name="tc_help_show_4" text="Clasările câștigă un mic premiu în bani și, mai util, reputație și bunăvoința fermierului gazdă, mai ales un campion suprem; cei cu recomandări mari câștigă doar rozeta. Rezultatele vin prin Inbox, cu o notificare privind rozeta și o notificare pe ecran pentru fiecare plasare (pentru animale, deoarece fiecare clasă este plasată în ring)." />
 		<text name="tc_help_show_10_title" text="Standuri și fermieri" />
-		<text name="tc_help_show_10" text="Două dintre standurile de-a lungul arenei au pe cineva în spatele unei mese: mergeți și apăsați tasta de activare. La asociația comercială, o companie care nu este membră se poate alătura în ziua respectivă cu o reducere de 25% în primul an (membrii primesc o ceașcă de ceai). La standul de carieră, consilierul vă îndrumă către tinerii care au ieșit de pe traseele lor, așteptând sub foișoarele de o parte și de alta a acestuia. Mergeți la unul și întrebați-l ce poate conduce, la ce se pricepe, ce certificate are și ce salariu își dorește: absolvenți de facultate, sunt mai capabili decât anii lor, încep sub prețul curent și se mulțumesc cu acea reducere, cerând mai mult doar pe măsură ce se perfecționează (până când reducerea pe care o acceptă oricum personalul cu vechime este mai mare). Angajați pe cineva pe loc (prima lor lună de salariu este plătită atunci, din secțiunea Personal); orice companie poate, primul venit, iar cei pe care nu îi angajează nimeni pleacă acasă când se termină expoziția. Nu sunt niciodată în candidații din secțiunea Personal. Și unii fermieri se plimbă pe terenul expoziției, printre ei și gazda; Apropiați-vă de unul dintre ei ca să vorbiți. Prima discuție cu fiecare dintre ei le îmbunătățește puțin părerea despre dumneavoastră și, dacă îi întrebați dacă se lucrează, v-ar putea oferi un loc de muncă pe terenul lor, o dată la fiecare expoziție." />
+		<text name="tc_help_show_10" text="Trei dintre standurile de-a lungul arenei au pe cineva în spatele unei mese: mergeți și apăsați tasta de activare. La asociația comercială, o companie care nu este membră se poate alătura în ziua respectivă cu o reducere de 25% în primul an (membrii primesc o ceașcă de ceai). La standul de carieră, consilierul vă îndrumă către tinerii care au ieșit de pe traseele lor, așteptând sub foișoarele de o parte și de alta a acestuia. Mergeți la unul și întrebați-l ce poate conduce, la ce se pricepe, ce certificate are și ce salariu își dorește: absolvenți de facultate, sunt mai capabili decât anii lor, încep sub prețul curent și se mulțumesc cu acea reducere, cerând mai mult doar pe măsură ce se perfecționează (până când reducerea pe care o acceptă oricum personalul cu vechime este mai mare). Angajați pe cineva pe loc (prima lor lună de salariu este plătită atunci, din secțiunea Personal); orice companie poate, primul venit, iar cei pe care nu îi angajează nimeni pleacă acasă când se termină expoziția. Nu sunt niciodată în candidații din secțiunea Personal. Și unii fermieri se plimbă pe terenul expoziției, printre ei și gazda; Apropiați-vă de unul dintre ei ca să vorbiți. Prima discuție cu fiecare dintre ei le îmbunătățește puțin părerea despre dumneavoastră și, dacă îi întrebați dacă se lucrează, v-ar putea oferi un loc de muncă pe terenul lor, o dată la fiecare expoziție." />
+		<text name="tc_help_show_14_title" text="Standul de aruncat mingi" />
+		<text name="tc_help_show_14" text="Al treilea stand cu cineva în spatele unei mese, la capătul rândului cel mai aproape de intrare, este un stand de bâlci: trei mingi pe rundă de aruncat în gălețile de pe masa din spatele standului: rândul din față 1 punct, cel din spate 2, iar găleata din mijloc din spate 3. Orice jucător poate încerca, cu sau fără firmă. Vorbiți cu negustorul ca să plătiți, iar mingile sunt puse pe masă: luați una, țineți apăsat Aruncă pentru a arunca mai tare (un cerc se umple cât timp țineți) și dați drumul pentru a arunca. Aruncați din partea dumneavoastră a mesei: o aruncare peste masă nu se pune. Un scor bun vă aduce pe loc niște bani înapoi. Fermierii și vizitatorii joacă și ei pe parcursul zilei, iar fila Expoziție ține clasamentul zilei, cu cea mai bună rundă a dumneavoastră; cel mai bun scor la 16:00 câștigă un premiu odată cu rezultatele expoziției. O singură rundă pe rând, iar standul se închide la 16:00." />
 		<text name="tc_help_show_5_title" text="Participare" />
 		<text name="tc_help_show_5" text="Fiecare companie este invitată să participe, ca job „Participă la Expoziție” în fila „Joburi” pentru ziua expoziției. Este suficient să vă prezentați oriunde pe șantier în timpul orelor de program și vă câștigă puțin din bunăvoința gazdei; ratarea nu costă nimic. Dacă terenul fermierului își schimbă proprietarul, expoziția este anulată." />
 		<text name="tc_help_cat_auctions" text="Licitații de utilaje" />
