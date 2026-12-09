@@ -1632,11 +1632,11 @@
 		<text name="tc_refuel_offerBody_forgot" text="Min %s er løbet tør på mark %s. Jeg glemte helt at fylde den op i går aftes, og jeg har ingen mulighed for at få diesel herud selv. Kan du bringe mig noget i dag? %s får mig hjem. Jeg betaler for dieselen og dit besvær. Tak, %s" />
 		<text name="tc_refuel_machineUnknown" text="maskine" />
 		<text name="tc_refuel_detailValue" text="%s, %s diesel" />
-		<text name="tc_fieldSold_eventName" text="En landmand udlejer jord" />
-		<text name="tc_fieldSold_title" text="%s har udlejet %s" />
-		<text name="tc_fieldSold_body_retiring" text="%s skærer ned på arbejdet, efterhånden som årene indhenter det, og %s er gået til %s. Nyt arbejde der vil komme fra dem; alt, hvad du allerede har aftalt for det, er stadig for den gamle ejer." />
-		<text name="tc_fieldSold_body_selling" text="%s har solgt %s til %s, en nabo, der har ønsket mere jord i årevis. Nyt arbejde der vil komme fra dem; alt, hvad du allerede har aftalt, er stadig for den gamle ejer." />
-		<text name="tc_fieldSold_body_bereavement" text="Efter et dødsfald i familien har %s ladet %s gå til %s. Nyt arbejde der vil komme fra dem; alt, hvad du allerede har aftalt, er stadig for den gamle ejer." />
+		<text name="tc_fieldSold_eventName" text="En landmand sælger jord" />
+		<text name="tc_fieldSold_title" text="%s har solgt %s" />
+		<text name="tc_fieldSold_body_retiring" text="%s er ved at blive ældre og driver mindre, så %s tilhører nu %s. Fremover kommer nyt arbejde der fra den nye ejer. Opgaver, du allerede har aftalt der, udføres stadig for den gamle ejer." />
+		<text name="tc_fieldSold_body_selling" text="%s har solgt %s til %s, en nabo, der i årevis har ønsket mere jord. Fremover kommer nyt arbejde der fra den nye ejer. Opgaver, du allerede har aftalt der, udføres stadig for den gamle ejer." />
+		<text name="tc_fieldSold_body_bereavement" text="Efter et dødsfald i familien har %s solgt %s til %s. Fremover kommer nyt arbejde der fra den nye ejer. Opgaver, du allerede har aftalt der, udføres stadig for den gamle ejer." />
 		<text name="tc_fieldSold_placeField" text="Mark %s" />
 		<text name="tc_fieldSold_placeFarmland" text="Landbrugsjord %s" />
 		<text name="tc_farmerRetirement_eventName" text="En landmand går på pension" />

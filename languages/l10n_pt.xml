@@ -1632,11 +1632,11 @@
 		<text name="tc_refuel_offerBody_forgot" text="Meu %s ficou sem combustível no Campo %s. Eu esqueci completamente de abastecer ontem à noite e não tenho como conseguir diesel aqui. Você poderia me trazer um pouco hoje? %s me levará para casa. Eu pago pelo diesel e pelo seu incômodo. Obrigado, %s" />
 		<text name="tc_refuel_machineUnknown" text="máquina" />
 		<text name="tc_refuel_detailValue" text="%s, %s de diesel" />
-		<text name="tc_fieldSold_eventName" text="Um agricultor deixa a terra ir embora" />
-		<text name="tc_fieldSold_title" text="%s deixou %s ir embora" />
-		<text name="tc_fieldSold_body_retiring" text="%s está reduzindo a produção à medida que os anos avançam, e %s foi para %s. Novos trabalhos virão deles; qualquer coisa que você já tenha combinado ainda é para o antigo proprietário." />
-		<text name="tc_fieldSold_body_selling" text="%s vendeu %s para %s, um vizinho que queria mais terreno há anos. Novos trabalhos lá virão deles; qualquer coisa que você já tenha acordado para o terreno ainda pertence ao antigo proprietário." />
-		<text name="tc_fieldSold_body_bereavement" text="Após um falecimento na família, %s cedeu %s para %s. Novos trabalhos lá virão deles; qualquer coisa que você já tenha acordado para o terreno ainda pertence ao antigo proprietário." />
+		<text name="tc_fieldSold_eventName" text="Um agricultor vende terras" />
+		<text name="tc_fieldSold_title" text="%s vendeu %s" />
+		<text name="tc_fieldSold_body_retiring" text="%s está ficando mais velho e trabalha menos, então %s agora pertence a %s. De agora em diante, novos trabalhos lá virão do novo proprietário. Os trabalhos que você já combinou lá continuam sendo para o antigo proprietário." />
+		<text name="tc_fieldSold_body_selling" text="%s vendeu %s para %s, um vizinho que queria mais terra há anos. De agora em diante, novos trabalhos lá virão do novo proprietário. Os trabalhos que você já combinou lá continuam sendo para o antigo proprietário." />
+		<text name="tc_fieldSold_body_bereavement" text="Após uma morte na família, %s vendeu %s para %s. De agora em diante, novos trabalhos lá virão do novo proprietário. Os trabalhos que você já combinou lá continuam sendo para o antigo proprietário." />
 		<text name="tc_fieldSold_placeField" text="Campo %s" />
 		<text name="tc_fieldSold_placeFarmland" text="Terra agrícola %s" />
 		<text name="tc_farmerRetirement_eventName" text="Um agricultor se aposenta" />

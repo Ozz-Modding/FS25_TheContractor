@@ -1632,11 +1632,11 @@
 		<text name="tc_refuel_offerBody_forgot" text="Il mio %s è rimasto senza carburante sul campo %s. Ieri sera mi sono completamente dimenticato di fare il pieno e non ho modo di procurarmi il gasolio qui. Potresti portarmene un po' oggi? %s mi basteranno per tornare a casa. Pagherò io il gasolio e il disturbo. Grazie, %s" />
 		<text name="tc_refuel_machineUnknown" text="macchina" />
 		<text name="tc_refuel_detailValue" text="%s, %s di gasolio" />
-		<text name="tc_fieldSold_eventName" text="Un agricoltore lascia andare il terreno" />
-		<text name="tc_fieldSold_title" text="%s ha lasciato andare %s" />
-		<text name="tc_fieldSold_body_retiring" text="%s sta riducendo l'attività con l'avanzare dell'età e %s è andato a %s. I nuovi lavori lì arriveranno da loro; tutto ciò che hai già concordato per quel terreno è ancora per il vecchio proprietario." />
-		<text name="tc_fieldSold_body_selling" text="%s ha venduto %s a %s, un vicino che desiderava da anni un terreno più grande. I nuovi lavori su quel terreno saranno affidati a loro; tutto ciò che avevi già concordato per quel terreno rimane comunque di competenza del vecchio proprietario." />
-		<text name="tc_fieldSold_body_bereavement" text="A seguito di un lutto in famiglia, %s ha ceduto %s a %s. I nuovi lavori su quel terreno saranno affidati a loro; tutto ciò che avevi già concordato per quel terreno rimane comunque di competenza del vecchio proprietario." />
+		<text name="tc_fieldSold_eventName" text="Un agricoltore vende terreni" />
+		<text name="tc_fieldSold_title" text="%s ha venduto %s" />
+		<text name="tc_fieldSold_body_retiring" text="%s invecchia e lavora meno, quindi %s ora appartiene a %s. D'ora in poi i nuovi lavori lì arriveranno dal nuovo proprietario. I lavori già concordati lì restano per il vecchio proprietario." />
+		<text name="tc_fieldSold_body_selling" text="%s ha venduto %s a %s, un vicino che da anni voleva più terra. D'ora in poi i nuovi lavori lì arriveranno dal nuovo proprietario. I lavori già concordati lì restano per il vecchio proprietario." />
+		<text name="tc_fieldSold_body_bereavement" text="Dopo un lutto in famiglia, %s ha venduto %s a %s. D'ora in poi i nuovi lavori lì arriveranno dal nuovo proprietario. I lavori già concordati lì restano per il vecchio proprietario." />
 		<text name="tc_fieldSold_placeField" text="Campo %s" />
 		<text name="tc_fieldSold_placeFarmland" text="Terreno agricolo %s" />
 		<text name="tc_farmerRetirement_eventName" text="Un agricoltore va in pensione" />

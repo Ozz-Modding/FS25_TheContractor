@@ -1632,11 +1632,11 @@
 		<text name="tc_refuel_offerBody_forgot" text="Min %s har gått tom på fält %s. Jag glömde helt att tanka den igår kväll, och jag har inget sätt att få ut diesel här själv. Kan du ta med lite till mig idag? %s tar mig hem. Jag betalar för dieseln och ditt besvär. Tack, %s" />
 		<text name="tc_refuel_machineUnknown" text="maskin" />
 		<text name="tc_refuel_detailValue" text="%s, %s diesel" />
-		<text name="tc_fieldSold_eventName" text="En bonde hyr ut mark" />
-		<text name="tc_fieldSold_title" text="%s har hyrt ut %s" />
-		<text name="tc_fieldSold_body_retiring" text="%s skär ner på arbetet allt eftersom åren hinner ikapp, och %s har gått till %s. Nytt arbete där kommer från dem; allt du redan har kommit överens om är fortfarande för den gamla ägaren." />
-		<text name="tc_fieldSold_body_selling" text="%s har sålt %s till %s, en granne som velat ha mer mark i åratal. Nytt arbete där kommer från dem; allt du redan har avtalat om ligger fortfarande hos den gamla ägaren." />
-		<text name="tc_fieldSold_body_bereavement" text="Efter ett dödsfall i familjen har %s släppt %s till %s. Nytt arbete där kommer från dem; allt du redan har avtalat om ligger fortfarande hos den gamla ägaren." />
+		<text name="tc_fieldSold_eventName" text="En bonde säljer mark" />
+		<text name="tc_fieldSold_title" text="%s har sålt %s" />
+		<text name="tc_fieldSold_body_retiring" text="%s börjar bli äldre och brukar mindre, så %s tillhör nu %s. Från och med nu kommer nytt arbete där från den nya ägaren. Arbeten du redan kommit överens om där görs fortfarande åt den gamla ägaren." />
+		<text name="tc_fieldSold_body_selling" text="%s har sålt %s till %s, en granne som velat ha mer mark i åratal. Från och med nu kommer nytt arbete där från den nya ägaren. Arbeten du redan kommit överens om där görs fortfarande åt den gamla ägaren." />
+		<text name="tc_fieldSold_body_bereavement" text="Efter ett dödsfall i familjen har %s sålt %s till %s. Från och med nu kommer nytt arbete där från den nya ägaren. Arbeten du redan kommit överens om där görs fortfarande åt den gamla ägaren." />
 		<text name="tc_fieldSold_placeField" text="Fält %s" />
 		<text name="tc_fieldSold_placeFarmland" text="Jordbruksmark %s" />
 		<text name="tc_farmerRetirement_eventName" text="En bonde går i pension" />
@@ -2761,7 +2761,7 @@
 		<text name="tc_help_people_4_title" text="Redigering" />
 		<text name="tc_help_people_4" text="Byt namn på en bonde eller ändra deras utseende med Redigera, och ändra deras maskiner med Maskiner. Ändringarna gäller alla på servern." />
 		<text name="tc_help_people_5_title" text="Gemenskapen förändras" />
-		<text name="tc_help_people_5" text="Då och då låter en bonde gå ett fält till en granne. Med Bondepensionering aktiverad kan en bonde också gå i pension och lämna över allt till en efterträdare, som börjar med hälften av det förtroende du byggt upp." />
+		<text name="tc_help_people_5" text="Då och då säljer en bonde ett fält till en granne. Med Bondepensionering aktiverad kan en bonde också gå i pension och lämna över allt till en efterträdare, som börjar med hälften av det förtroende du byggt upp." />
 		<text name="tc_help_relationships_title" text="Relationer" />
 		<text name="tc_help_relationships_1" text="Varje bondes relation med dig är deras egen synvinkel, utifrån dina kontakter med dem: Utmärkt, Bra, Neutral, Dålig eller Försämrad. Det avgör hur ofta de erbjuder dig arbete och hur långt de kommer att röra sig när du förhandlar." />
 		<text name="tc_help_relationships_2_title" text="Vad som rör det" />

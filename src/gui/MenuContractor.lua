@@ -9571,7 +9571,8 @@ function MenuContractor:addShowThrowRows(rows, event, today)
     local price = g_i18n:formatMoney(TheContractorShowThrow.getPrice(), 0, true, true)
     table.insert(rows, { note = string.format(g_i18n:getText("tc_showThrow_note"), price, TCShowThrow.CLOSE_HOUR),
         tipTitle = g_i18n:getText("tc_showThrow_section"),
-        tip = string.format(g_i18n:getText("tc_showThrow_tip"), TCShowThrow.PRIZE_SCORE) })
+        tip = string.format(g_i18n:getText("tc_showThrow_tip"), TCShowThrow.PRIZE_SCORE,
+            TCShowThrow.CLOSE_HOUR) })
     local board = stall:getShowBoard(event)
     if #board == 0 then
         table.insert(rows, { note = g_i18n:getText("tc_showThrow_noScores") })

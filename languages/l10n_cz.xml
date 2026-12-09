@@ -1632,11 +1632,11 @@
 		<text name="tc_refuel_offerBody_forgot" text="Moje %s vyčerpala palivo na poli %s. Včera večer jsem úplně zapomněl natankovat a nemám tu šanci sehnat naftu. Mohl byste mi dnes nějakou přivézt? %s mě dostanou domů. Zaplatím za naftu i za vaši práci. Díky, %s" />
 		<text name="tc_refuel_machineUnknown" text="stroj" />
 		<text name="tc_refuel_detailValue" text="%s, %s nafty" />
-		<text name="tc_fieldSold_eventName" text="Farmář propouští půdu" />
-		<text name="tc_fieldSold_title" text="%s propustil %s" />
-		<text name="tc_fieldSold_body_retiring" text="%s snižuje náklady, jak roky dohánějí, a %s přešlo na %s. Nová práce tam bude od nich; cokoli, na čem jste se už dohodli, je stále pro starého majitele." />
-		<text name="tc_fieldSold_body_selling" text="%s prodal(a) %s sousedovi %s, který už léta chce více pozemku. Nová práce tam bude od nich; vše, na čem jste se již dohodli, je stále pro starého majitele." />
-		<text name="tc_fieldSold_body_bereavement" text="Po úmrtí v rodině %s nechal(a) %s jít %s. Nová práce tam bude od nich; vše, na čem jste se již dohodli, je stále pro starého majitele." />
+		<text name="tc_fieldSold_eventName" text="Farmář prodává půdu" />
+		<text name="tc_fieldSold_title" text="%s prodal(a) %s" />
+		<text name="tc_fieldSold_body_retiring" text="%s už stárne a hospodaří méně, takže %s teď patří %s. Nové zakázky tam od teď zadává nový majitel. Práce, na kterých jste se už dohodli, dokončíte pro původního majitele." />
+		<text name="tc_fieldSold_body_selling" text="%s prodal(a) %s sousedovi %s, který už léta chtěl víc půdy. Nové zakázky tam od teď zadává nový majitel. Práce, na kterých jste se už dohodli, dokončíte pro původního majitele." />
+		<text name="tc_fieldSold_body_bereavement" text="Po úmrtí v rodině %s prodal(a) %s sousedovi %s. Nové zakázky tam od teď zadává nový majitel. Práce, na kterých jste se už dohodli, dokončíte pro původního majitele." />
 		<text name="tc_fieldSold_placeField" text="Pole %s" />
 		<text name="tc_fieldSold_placeFarmland" text="Zemědělská půda %s" />
 		<text name="tc_farmerRetirement_eventName" text="Farmář odchází do důchodu" />

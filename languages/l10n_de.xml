@@ -1632,11 +1632,11 @@
 		<text name="tc_refuel_offerBody_forgot" text="Mein %s steht mit leerem Tank auf Feld %s. Gestern habe ich das Tanken vergessen. Ich kann selbst keinen Diesel herbringen. Schaffst du das heute? Mit %s komme ich heim. Ich zahle Kraftstoff und Anfahrt. Danke, %s" />
 		<text name="tc_refuel_machineUnknown" text="Maschine" />
 		<text name="tc_refuel_detailValue" text="%s, %s Diesel" />
-		<text name="tc_fieldSold_eventName" text="Ein Landwirt gibt Fläche ab" />
-		<text name="tc_fieldSold_title" text="%s hat %s abgegeben" />
-		<text name="tc_fieldSold_body_retiring" text="%s tritt altersbedingt kürzer und hat %s an %s abgegeben. Neue Aufträge kommen vom neuen Eigentümer. Bereits vereinbarte Arbeiten bleiben beim bisherigen Kunden." />
-		<text name="tc_fieldSold_body_selling" text="%s verkauft %s an %s. Der Nachbar wollte seit Jahren mehr Land. Neue Aufträge kommen vom neuen Eigentümer. Bereits vereinbarte Arbeiten bleiben beim bisherigen Kunden." />
-		<text name="tc_fieldSold_body_bereavement" text="Nach einem Todesfall in der Familie hat %s die Fläche %s an %s abgegeben. Neue Aufträge kommen vom neuen Eigentümer. Bereits vereinbarte Arbeiten bleiben beim bisherigen Kunden." />
+		<text name="tc_fieldSold_eventName" text="Ein Landwirt verkauft Land" />
+		<text name="tc_fieldSold_title" text="%s hat %s verkauft" />
+		<text name="tc_fieldSold_body_retiring" text="%s wird älter und tritt kürzer, deshalb gehört %s jetzt %s. Neue Aufträge dort kommen ab jetzt vom neuen Eigentümer. Bereits vereinbarte Arbeiten dort laufen weiter für den bisherigen Eigentümer." />
+		<text name="tc_fieldSold_body_selling" text="%s hat %s an %s verkauft, einen Nachbarn, der seit Jahren mehr Land wollte. Neue Aufträge dort kommen ab jetzt vom neuen Eigentümer. Bereits vereinbarte Arbeiten dort laufen weiter für den bisherigen Eigentümer." />
+		<text name="tc_fieldSold_body_bereavement" text="Nach einem Todesfall in der Familie hat %s %s an %s verkauft. Neue Aufträge dort kommen ab jetzt vom neuen Eigentümer. Bereits vereinbarte Arbeiten dort laufen weiter für den bisherigen Eigentümer." />
 		<text name="tc_fieldSold_placeField" text="Feld %s" />
 		<text name="tc_fieldSold_placeFarmland" text="Flurstück %s" />
 		<text name="tc_farmerRetirement_eventName" text="Ein Landwirt geht in Rente" />

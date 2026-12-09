@@ -1632,11 +1632,11 @@
 		<text name="tc_refuel_offerBody_forgot" text="Polttoaineeni %s on loppunut pellolla %s. Unohdin ihan kokonaan tankata sen eilen illalla, enkä saa itse dieseliä täältä. Voisitko tuoda minulle tänään? %s vie minut kotiin. Maksan dieselin ja vaivannäkösi. Kiitos, %s" />
 		<text name="tc_refuel_machineUnknown" text="kone" />
 		<text name="tc_refuel_detailValue" text="%s, %s dieseliä" />
-		<text name="tc_fieldSold_eventName" text="Maanviljelijä vuokraa maata" />
-		<text name="tc_fieldSold_title" text="%s on antanut %s mennä" />
-		<text name="tc_fieldSold_body_retiring" text="%s vähentää vuosien vieriessä, ja %s on mennyt %s:een. Uusi työ siellä tulee heiltä; kaikki, mistä olet jo sopinut, on edelleen vanhalle omistajalle." />
-		<text name="tc_fieldSold_body_selling" text="%s on myynyt kohteen %s naapurille %s, joka on halunnut lisää maata vuosia. Uusi työ sinne tulee heiltä; kaikki, mistä olet jo sopinut, kuuluu edelleen vanhalle omistajalle." />
-		<text name="tc_fieldSold_body_bereavement" text="Perheenjäsenen kuoleman jälkeen %s on luovuttanut kohteen %s kohteen %s:lle. Uusi työ sinne tulee heiltä; kaikki, mistä olet jo sopinut, kuuluu edelleen vanhalle omistajalle." />
+		<text name="tc_fieldSold_eventName" text="Viljelijä myy maata" />
+		<text name="tc_fieldSold_title" text="%s on myynyt kohteen %s" />
+		<text name="tc_fieldSold_body_retiring" text="%s ikääntyy ja viljelee vähemmän, joten %s kuuluu nyt viljelijälle %s. Tästä lähtien uudet työt siellä tulevat uudelta omistajalta. Jo sovitut työt siellä tehdään edelleen vanhalle omistajalle." />
+		<text name="tc_fieldSold_body_selling" text="%s on myynyt kohteen %s naapurille %s, joka on halunnut lisää maata vuosia. Tästä lähtien uudet työt siellä tulevat uudelta omistajalta. Jo sovitut työt siellä tehdään edelleen vanhalle omistajalle." />
+		<text name="tc_fieldSold_body_bereavement" text="Perheessä sattuneen kuolemantapauksen jälkeen %s on myynyt kohteen %s viljelijälle %s. Tästä lähtien uudet työt siellä tulevat uudelta omistajalta. Jo sovitut työt siellä tehdään edelleen vanhalle omistajalle." />
 		<text name="tc_fieldSold_placeField" text="Pelto %s" />
 		<text name="tc_fieldSold_placeFarmland" text="viljelysmaa %s" />
 		<text name="tc_farmerRetirement_eventName" text="Maanviljelijä jää eläkkeelle" />

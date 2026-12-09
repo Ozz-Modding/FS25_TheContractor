@@ -1632,11 +1632,11 @@
 		<text name="tc_refuel_offerBody_forgot" text="%s-ul meu s-a golit pe Câmpul %s. Am uitat să-l umplu aseară și nu am cum să aduc motorină aici. Poți să-mi aduci niște azi? %s mă duc acasă. Plătesc eu pentru motorină și deranjul tău. Mulțumesc, %s" />
 		<text name="tc_refuel_machineUnknown" text="mașină" />
 		<text name="tc_refuel_detailValue" text="%s, %s de motorină" />
-		<text name="tc_fieldSold_eventName" text="Un fermier dă drumul la teren" />
-		<text name="tc_fieldSold_title" text="%s a dat drumul la %s" />
-		<text name="tc_fieldSold_body_retiring" text="%s reduce pe măsură ce anii ajung din urmă, iar %s a trecut la %s. Vor veni noi lucrări de acolo de la ei; orice ai convenit deja este încă pentru vechiul proprietar." />
-		<text name="tc_fieldSold_body_selling" text="%s a vândut %s către %s, un vecin care își dorea mai mult teren de ani de zile. Vor veni lucrări noi de acolo de la ei; orice ați convenit deja este încă pentru vechiul proprietar." />
-		<text name="tc_fieldSold_body_bereavement" text="După un deces în familie, %s a închiriat %s către %s. Vor veni lucrări noi de acolo de la ei; orice ați convenit deja este încă pentru vechiul proprietar." />
+		<text name="tc_fieldSold_eventName" text="Un fermier vinde teren" />
+		<text name="tc_fieldSold_title" text="%s a vândut %s" />
+		<text name="tc_fieldSold_body_retiring" text="%s îmbătrânește și lucrează mai puțin, așa că %s îi aparține acum lui %s. De acum, lucrările noi de acolo vin de la noul proprietar. Lucrările deja convenite acolo rămân pentru vechiul proprietar." />
+		<text name="tc_fieldSold_body_selling" text="%s a vândut %s lui %s, un vecin care își dorea de ani de zile mai mult teren. De acum, lucrările noi de acolo vin de la noul proprietar. Lucrările deja convenite acolo rămân pentru vechiul proprietar." />
+		<text name="tc_fieldSold_body_bereavement" text="După un deces în familie, %s a vândut %s lui %s. De acum, lucrările noi de acolo vin de la noul proprietar. Lucrările deja convenite acolo rămân pentru vechiul proprietar." />
 		<text name="tc_fieldSold_placeField" text="Câmp %s" />
 		<text name="tc_fieldSold_placeFarmland" text="teren agricol %s" />
 		<text name="tc_farmerRetirement_eventName" text="Un fermier se pensionează" />

@@ -1632,11 +1632,11 @@
 		<text name="tc_refuel_offerBody_forgot" text="Mon %s est à sec sur le champ %s. J'ai complètement oublié de faire le plein hier soir, et je n'ai aucun moyen de me procurer du diesel moi-même. Pourriez-vous m'en apporter aujourd'hui ? %s me permettra de rentrer. Je paierai le diesel et le désagrément. Merci, %s" />
 		<text name="tc_refuel_machineUnknown" text="machine" />
 		<text name="tc_refuel_detailValue" text="%s, %s de diesel" />
-		<text name="tc_fieldSold_eventName" text="Un agriculteur laisse ses terres en friche" />
-		<text name="tc_fieldSold_title" text="%s a laissé %s en friche" />
-		<text name="tc_fieldSold_body_retiring" text="%s réduit progressivement son activité avec l'âge, et %s est passé à %s. Les nouveaux travaux viendront d'eux ; tout ce que vous avez déjà convenu reste pour l'ancien propriétaire." />
-		<text name="tc_fieldSold_body_selling" text="%s a vendu %s à %s, un voisin qui souhaitait acquérir plus de terrain depuis des années. Les nouveaux travaux proviendront de ce voisin ; tout accord déjà conclu reste valable pour l'ancien propriétaire." />
-		<text name="tc_fieldSold_body_bereavement" text="Suite à un décès dans la famille, %s a cédé %s à %s. Les nouveaux travaux proviendront de ce voisin ; tout accord déjà conclu reste valable pour l'ancien propriétaire." />
+		<text name="tc_fieldSold_eventName" text="Un agriculteur vend des terres" />
+		<text name="tc_fieldSold_title" text="%s a vendu %s" />
+		<text name="tc_fieldSold_body_retiring" text="%s prend de l'âge et réduit son activité : %s appartient désormais à %s. Désormais, les nouveaux travaux sur place viendront du nouveau propriétaire. Les travaux déjà convenus restent pour l'ancien propriétaire." />
+		<text name="tc_fieldSold_body_selling" text="%s a vendu %s à %s, un voisin qui voulait plus de terres depuis des années. Désormais, les nouveaux travaux sur place viendront du nouveau propriétaire. Les travaux déjà convenus restent pour l'ancien propriétaire." />
+		<text name="tc_fieldSold_body_bereavement" text="Après un décès dans la famille, %s a vendu %s à %s. Désormais, les nouveaux travaux sur place viendront du nouveau propriétaire. Les travaux déjà convenus restent pour l'ancien propriétaire." />
 		<text name="tc_fieldSold_placeField" text="Champ %s" />
 		<text name="tc_fieldSold_placeFarmland" text="Terres agricoles %s" />
 		<text name="tc_farmerRetirement_eventName" text="Un agriculteur prend sa retraite" />

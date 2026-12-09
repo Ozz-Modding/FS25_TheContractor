@@ -1632,11 +1632,11 @@
 		<text name="tc_refuel_offerBody_forgot" text="A %s-om kifogyott a %s-es mezőn. Teljesen elfelejtettem tankolni tegnap este, és sehogy sem tudok dízelt szerezni. Tudnál hozni nekem ma egy kis olajat? %s hazavisz. Én fizetem a dízelt és a fáradozásodat. Köszönöm, %s" />
 		<text name="tc_refuel_machineUnknown" text="gép" />
 		<text name="tc_refuel_detailValue" text="%s, %s dízel" />
-		<text name="tc_fieldSold_eventName" text="Egy gazda eladja a földjét" />
-		<text name="tc_fieldSold_title" text="%s elengedte %s-t" />
-		<text name="tc_fieldSold_body_retiring" text="%s visszafogja a termelést, ahogy telnek az évek, és %s elment %s-ra. Új munka jönni fog tőlük; bármi, amiben már megállapodtatok, az továbbra is a régi tulajdonosé." />
-		<text name="tc_fieldSold_body_selling" text="%s eladta a %s-t %s-nak, egy szomszédnak, aki évek óta több földet akart. Tőlük fognak érkezni az új munkák; bármi, amiben már megállapodtál, továbbra is a régi tulajdonosé." />
-		<text name="tc_fieldSold_body_bereavement" text="Családi haláleset után %s eladta a %s-t %s-nak. Tőlük fognak érkezni az új munkák; bármi, amiben már megállapodtál, továbbra is a régi tulajdonosé." />
+		<text name="tc_fieldSold_eventName" text="Egy gazda földet ad el" />
+		<text name="tc_fieldSold_title" text="%s eladta: %s" />
+		<text name="tc_fieldSold_body_retiring" text="%s idősödik és kevesebbet gazdálkodik, így %s mostantól %s tulajdona. Mostantól az új munkák ott az új tulajdonostól jönnek. A már egyeztetett munkákat továbbra is a régi tulajdonosnak végzed." />
+		<text name="tc_fieldSold_body_selling" text="%s eladta: %s, a vevő %s, egy szomszéd, aki évek óta több földet szeretett volna. Mostantól az új munkák ott az új tulajdonostól jönnek. A már egyeztetett munkákat továbbra is a régi tulajdonosnak végzed." />
+		<text name="tc_fieldSold_body_bereavement" text="Egy családi haláleset után %s eladta: %s, a vevő %s. Mostantól az új munkák ott az új tulajdonostól jönnek. A már egyeztetett munkákat továbbra is a régi tulajdonosnak végzed." />
 		<text name="tc_fieldSold_placeField" text="Mező %s" />
 		<text name="tc_fieldSold_placeFarmland" text="termőföld %s" />
 		<text name="tc_farmerRetirement_eventName" text="Egy gazda nyugdíjba vonul" />

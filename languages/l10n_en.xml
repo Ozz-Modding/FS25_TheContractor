@@ -1635,11 +1635,11 @@
 		<text name="tc_refuel_offerBody_forgot" text="My %s has run dry on Field %s. I clean forgot to fill it up last night, and I've no way of getting diesel out here myself. Could you bring me some today? %s will get me home. I'll pay for the diesel and your trouble. Thanks, %s"/>
 		<text name="tc_refuel_machineUnknown" text="machine"/>
 		<text name="tc_refuel_detailValue" text="%s, %s of diesel"/>
-		<text name="tc_fieldSold_eventName" text="A farmer lets land go"/>
-		<text name="tc_fieldSold_title" text="%s has let %s go"/>
-		<text name="tc_fieldSold_body_retiring" text="%s is cutting back as the years catch up, and %s has gone to %s. New work there will come from them; anything you've already agreed for it is still for the old owner."/>
-		<text name="tc_fieldSold_body_selling" text="%s has sold %s to %s, a neighbour who's wanted more ground for years. New work there will come from them; anything you've already agreed for it is still for the old owner."/>
-		<text name="tc_fieldSold_body_bereavement" text="After a death in the family, %s has let %s go to %s. New work there will come from them; anything you've already agreed for it is still for the old owner."/>
+		<text name="tc_fieldSold_eventName" text="A farmer sells land"/>
+		<text name="tc_fieldSold_title" text="%s has sold %s"/>
+		<text name="tc_fieldSold_body_retiring" text="%s is getting on and farming less, so %s now belongs to %s. From now on, new work there will come from the new owner. Jobs you've already agreed there still go ahead for the old owner."/>
+		<text name="tc_fieldSold_body_selling" text="%s has sold %s to %s, a neighbour who's wanted more land for years. From now on, new work there will come from the new owner. Jobs you've already agreed there still go ahead for the old owner."/>
+		<text name="tc_fieldSold_body_bereavement" text="After a death in the family, %s has sold %s to %s. From now on, new work there will come from the new owner. Jobs you've already agreed there still go ahead for the old owner."/>
 		<text name="tc_fieldSold_placeField" text="Field %s"/>
 		<text name="tc_fieldSold_placeFarmland" text="farmland %s"/>
 		<text name="tc_farmerRetirement_eventName" text="A farmer retires"/>
@@ -2771,7 +2771,7 @@
 		<text name="tc_help_people_4_title" text="Editing"/>
 		<text name="tc_help_people_4" text="Rename a farmer or change their look with Edit, and change their machines with Machines. Changes are for everyone on the server."/>
 		<text name="tc_help_people_5_title" text="The community changes"/>
-		<text name="tc_help_people_5" text="Now and then a farmer lets a field go to a neighbour. With the Farmer retirements setting on, a farmer may also retire and hand everything to a successor, who starts out with half the trust you'd built."/>
+		<text name="tc_help_people_5" text="Now and then a farmer sells a field to a neighbour. With the Farmer retirements setting on, a farmer may also retire and hand everything to a successor, who starts out with half the trust you'd built."/>
 		<text name="tc_help_relationships_title" text="Relationships"/>
 		<text name="tc_help_relationships_1" text="Each farmer's relationship with you is their own view, from your dealings with them: Excellent, Good, Neutral, Poor or Fallen out. It decides how often they offer you work and how far they'll move when you negotiate."/>
 		<text name="tc_help_relationships_2_title" text="What moves it"/>

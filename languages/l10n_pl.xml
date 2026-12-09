@@ -1633,10 +1633,10 @@
 		<text name="tc_refuel_machineUnknown" text="maszyna" />
 		<text name="tc_refuel_detailValue" text="%s, %s oleju napędowego" />
 		<text name="tc_fieldSold_eventName" text="Rolnik sprzedaje ziemię" />
-		<text name="tc_fieldSold_title" text="%s sprzedał %s" />
-		<text name="tc_fieldSold_body_retiring" text="%s ogranicza produkcję, bo lata nadrabiają zaległości, a %s zmieniło się w %s. Nowa praca tam się pojawi; wszystko, na co się już zgodziłeś, nadal jest dla starego właściciela." />
-		<text name="tc_fieldSold_body_selling" text="%s sprzedał %s sąsiadowi %s, który od lat chciał więcej ziemi. Nowa praca tam się pojawi; wszystko, na co się zgodziłeś, nadal należy do starego właściciela." />
-		<text name="tc_fieldSold_body_bereavement" text="Po śmierci członka rodziny %s pozwolił %s odejść %s. Nowa praca tam się pojawi; wszystko, na co się zgodziłeś, nadal należy do starego właściciela." />
+		<text name="tc_fieldSold_title" text="%s sprzedał(a) %s" />
+		<text name="tc_fieldSold_body_retiring" text="%s się starzeje i gospodaruje mniej, więc %s należy teraz do: %s. Od teraz nowe zlecenia stamtąd będą od nowego właściciela. Prace, które już uzgodniłeś, nadal wykonujesz dla starego właściciela." />
+		<text name="tc_fieldSold_body_selling" text="%s sprzedał(a) %s sąsiadowi (%s), który od lat chciał więcej ziemi. Od teraz nowe zlecenia stamtąd będą od nowego właściciela. Prace, które już uzgodniłeś, nadal wykonujesz dla starego właściciela." />
+		<text name="tc_fieldSold_body_bereavement" text="Po śmierci w rodzinie %s sprzedał(a) %s sąsiadowi (%s). Od teraz nowe zlecenia stamtąd będą od nowego właściciela. Prace, które już uzgodniłeś, nadal wykonujesz dla starego właściciela." />
 		<text name="tc_fieldSold_placeField" text="Pole %s" />
 		<text name="tc_fieldSold_placeFarmland" text="Grunt rolny %s" />
 		<text name="tc_farmerRetirement_eventName" text="Rolnik przechodzi na emeryturę" />

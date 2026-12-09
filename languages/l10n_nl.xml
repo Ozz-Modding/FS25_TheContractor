@@ -1632,11 +1632,11 @@
 		<text name="tc_refuel_offerBody_forgot" text="Mijn %s is leeg op veld %s. Ik ben helemaal vergeten hem gisteravond bij te vullen, en ik kan hier zelf geen diesel krijgen. Zou je me vandaag wat kunnen brengen? %s brengt me naar huis. Ik betaal voor de diesel en de moeite. Bedankt, %s" />
 		<text name="tc_refuel_machineUnknown" text="machine" />
 		<text name="tc_refuel_detailValue" text="%s, %s diesel" />
-		<text name="tc_fieldSold_eventName" text="Een boer laat land gaan" />
-		<text name="tc_fieldSold_title" text="%s heeft %s laten gaan" />
-		<text name="tc_fieldSold_body_retiring" text="%s doet het rustiger aan nu de jaren verstrijken, en %s is naar %s gegaan. Nieuw werk daar zal van hen komen; alles wat je er al voor hebt afgesproken, blijft voor de oude eigenaar." />
-		<text name="tc_fieldSold_body_selling" text="%s heeft %s verkocht aan %s, een buurman die al jaren meer grond wilde. Nieuw werk daar zal van hen komen; alles wat je er al voor hebt afgesproken, blijft voor de oude eigenaar." />
-		<text name="tc_fieldSold_body_bereavement" text="Na een sterfgeval in de familie heeft %s %s aan %s laten gaan. Nieuw werk daar zal van hen komen; alles wat je er al voor hebt afgesproken, blijft voor de oude eigenaar." />
+		<text name="tc_fieldSold_eventName" text="Een boer verkoopt grond" />
+		<text name="tc_fieldSold_title" text="%s heeft %s verkocht" />
+		<text name="tc_fieldSold_body_retiring" text="%s wordt ouder en doet het rustiger aan, dus %s is nu van %s. Voortaan komt nieuw werk daar van de nieuwe eigenaar. Werk dat je daar al hebt afgesproken, doe je nog voor de oude eigenaar." />
+		<text name="tc_fieldSold_body_selling" text="%s heeft %s verkocht aan %s, een buurman die al jaren meer grond wilde. Voortaan komt nieuw werk daar van de nieuwe eigenaar. Werk dat je daar al hebt afgesproken, doe je nog voor de oude eigenaar." />
+		<text name="tc_fieldSold_body_bereavement" text="Na een sterfgeval in de familie heeft %s %s verkocht aan %s. Voortaan komt nieuw werk daar van de nieuwe eigenaar. Werk dat je daar al hebt afgesproken, doe je nog voor de oude eigenaar." />
 		<text name="tc_fieldSold_placeField" text="Veld %s" />
 		<text name="tc_fieldSold_placeFarmland" text="Landbouwgrond %s" />
 		<text name="tc_farmerRetirement_eventName" text="Een boer gaat met pensioen" />
@@ -2761,7 +2761,7 @@
 		<text name="tc_help_people_4_title" text="Bewerken" />
 		<text name="tc_help_people_4" text="Hernoem een boer of verander zijn uiterlijk met Bewerken, en verander zijn machines met Machines. Wijzigingen zijn zichtbaar voor iedereen op de server." />
 		<text name="tc_help_people_5_title" text="De community verandert" />
-		<text name="tc_help_people_5" text="Af en toe laat een boer een veld aan een buurman afstaan. Met de instelling 'Boeren met pensioen' ingeschakeld, kan een boer ook met pensioen gaan en alles overdragen aan een opvolger, die begint met de helft van het vertrouwen dat je hebt opgebouwd." />
+		<text name="tc_help_people_5" text="Af en toe verkoopt een boer een veld aan een buurman. Met de instelling 'Boeren met pensioen' ingeschakeld, kan een boer ook met pensioen gaan en alles overdragen aan een opvolger, die begint met de helft van het vertrouwen dat je hebt opgebouwd." />
 		<text name="tc_help_relationships_title" text="Relaties" />
 		<text name="tc_help_relationships_1" text="De relatie van elke boer met jou is hun eigen beoordeling, gebaseerd op jouw omgang met hen: Uitstekend, Goed, Neutraal, Slecht of Ruzie. Het bepaalt hoe vaak ze je werk aanbieden en hoe ver ze bereid zijn te gaan tijdens onderhandelingen." />
 		<text name="tc_help_relationships_2_title" text="Wat het in beweging zet" />
