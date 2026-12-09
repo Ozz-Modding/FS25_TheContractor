@@ -190,7 +190,9 @@
 		<text name="tc_ownJob_pickType" text="Co by se mělo udělat na poli %s?" />
 		<text name="tc_ownJob_pickCrop" text="Které plodiny by se měly zasít? Tyto lze zasít tento měsíc." />
 		<text name="tc_ownJob_pickDeadline" text="Do kdy by to mělo být hotovo?" />
-		<text name="tc_ownJob_readyNote" text="Plodina by měla být připravena od %s: dříve ji nelze přidělit." />
+		<text name="tc_ownJob_readyNote" text="Před %s ji nelze přidělit." />
+		<text name="tc_ownJob_pickStart" text="Odkdy se na ní může začít?" />
+		<text name="tc_ownJob_earliestNote" text="Nejdříve ji lze udělat %s." />
 		<text name="tc_ownJob_fieldOption" text="Pole %s (%s)" />
 		<text name="tc_ownJob_fieldOptionBare" text="Pole %s" />
 		<text name="tc_ownJob_typeReady" text="%s, připraveno od %s" />
@@ -208,6 +210,7 @@
 		<text name="tc_ownJob_problemNoCompany" text="Nejdřív potřebujete firmu." />
 		<text name="tc_ownJob_problemNotNow" text="V oboru teď tu práci nemůžete mít." />
 		<text name="tc_ownJob_problemDeadline" text="Ten termín je mimo dny, kdy lze práci udělat." />
+		<text name="tc_ownJob_problemStart" text="Tento začátek je mimo dny, kdy lze zakázku udělat, nebo až po termínu." />
 		<text name="tc_ownJob_problemGone" text="Ta úloha je pryč." />
 		<text name="tc_ownJob_problemNotOwnField" text="Zrušit lze pouze úlohu na vašem vlastním poli." />
 		<text name="tc_ownJob_problemRemoveState" text="Před opětovným převzetím úlohy zrušte její přidělení." />
@@ -229,7 +232,7 @@
 		<text name="tc_postJob_chipTakenProgress" text="Zadáno %d%%" />
 		<text name="tc_postJob_detailContractor" text="Dodavatel" />
 		<text name="tc_postJob_answersValue" text="Zatím nepřevzato (odmítlo %d z %d)" />
-		<text name="tc_postJob_noteOpen" text="Nabídnuto ostatním společnostem. Pokud ji nikdo nepřevezme do %s, zůstane práce na vás." />
+		<text name="tc_postJob_noteOpen" text="Nabídnuto ostatním společnostem. Pokud ji nikdo nepřevezme do %s %s, zůstane práce na vás." />
 		<text name="tc_postJob_noteTaken" text="Dělá ji jiná společnost. Po dokončení vám pošle fakturu a částka se strhne z vašeho účtu o měsíc později." />
 		<text name="tc_postJob_noteReturned" text="Vaši nabídku nikdo nepřevzal: práci můžete udělat sami, nebo ji nabídnout znovu." />
 		<text name="tc_postJob_noteContractor" text="Pro %s, na jejich vlastním poli: nic se nepřipravuje ani neodváží a najatá posádka odveze sklizeň do jejich sil. Fakturuje se po dokončení, platí se o měsíc později." />
@@ -255,7 +258,9 @@
 		<text name="tc_postJob_formerFarm" text="Farma, která už tu není" />
 		<text name="tc_postJob_problemPosted" text="Tato zakázka je nabídnuta ostatním společnostem." />
 		<text name="tc_postJob_problemAllocated" text="Nabídnout lze jen zakázku, která není přidělena." />
-		<text name="tc_postJob_problemTooLate" text="Do termínu zbývá příliš málo času (nebo je úroda zralá), aby šla nabídnout." />
+		<text name="tc_postJob_problemTooLate" text="Do termínu zbývá příliš málo času, aby šla nabídnout." />
+		<text name="tc_postJob_deadlineTooSoon" text="%s (příliš brzy na nabídnutí)" />
+		<text name="tc_postJob_deadlineNote" text="Ostatním společnostem ji lze nabídnout do %s v den termínu." />
 		<text name="tc_postJob_problemNoCompanies" text="Není žádná jiná společnost, které by šla nabídnout." />
 		<text name="tc_postJob_problemNotOpen" text="Tato nabídka už není otevřená." />
 		<text name="tc_postJob_problemNotAsked" text="Tato nabídka vám nebyla určena, nebo jste na ni už odpověděli." />
@@ -1409,6 +1414,7 @@
 		<text name="tc_parkingSlotImplementMedium_name" text="Parkovací místo pro nářadí (střední)" />
 		<text name="tc_parkingSlotImplementLarge_name" text="Parkovací místo pro nářadí (velké)" />
 		<text name="tc_parkingSlotImplementXL_name" text="Parkovací místo pro nářadí (XL)" />
+		<text name="tc_parkingSlotImplementXXLLong_name" text="Parkovací místo pro nářadí (XXL dlouhé)" />
 		<text name="tc_parkingSlotHarvester_name" text="Parkovací místo pro sklízecí stroj" />
 		<text name="tc_parkingSlotVehicle_function" text="Označuje parkovací místo pro vozidla (traktory, nakladače, samojízdné stroje) vracející se ze smluvních prací, směrem k šipce. Nářadí se umisťuje do parkovacích slotů pro nářadí a sklízeče do parkovacích slotů pro sklízeče. Postavte se do umístěného slotu a vyberte si, co si vezmete. Viditelné pouze v nabídce konstrukce, pokud nezapnete Zobrazit parkovací sloty (pravý Ctrl+P)." />
 		<text name="tc_parkingSlotHarvester_function" text="Označuje parkovací místo pro samojízdný sklízeč (kombajn, řezačku nebo řepný sklízeč) vracející se ze smluvních prací, čelem k šipce. Jeho žací lišta se umisťuje do parkovacího slotu pro nářadí. Postavte se do umístěného slotu a vyberte si, co si vezmete. Viditelné pouze v nabídce konstrukce, pokud nezapnete Zobrazit parkovací sloty (pravý Ctrl+P)." />
@@ -2564,9 +2570,9 @@
 		<text name="tc_help_planning_5_title" text="Termíny" />
 		<text name="tc_help_planning_5" text="Úkol, který není dokončen do konce data splatnosti, selže. Viz Kvalita, plat a neúspěšné zakázky. Změna dnů v měsíci zachovává datum každé zakázky: zakázka s termínem odevzdání v říjnu má stále termín odevzdání v říjnu." />
 		<text name="tc_help_planning_6_title" text="Vaše vlastní pole" />
-		<text name="tc_help_planning_6" text="Nová zakázka nasadí vaše vlastní zaměstnance a stroje na jedno z vašich polí. Vyberte pole, práci, kterou teď potřebuje (nebo sklizeň plodiny, která ještě roste, od doby, kdy by měla dozrát), plodinu k setí a termín. Přiděluje se jako každá jiná zakázka, ale nikdo neplatí a nikdo není zklamán: žádná reputace, žádný zákazník ani hodnocení kvality a nic se neztratí, když se nestihne. Posádka je tam a zpět rychleji a pracovníci se z ní i tak učí. Najatá posádka odveze sklizeň do vašich sil a zastaví se, když jsou plná. Na poli se předem nic nedělá: obraceč nebo lis potřebuje, aby tam už ležel řádek. Orbu a kultivaci lze provést kdykoli, i do zralé plodiny, a hnojení nebo vápnění, dokud pole není na maximu, ale hnojivo se neuchytí na zralé plodině a vápno na rostoucí ani zralé. Zrušit zakázku odstraní zakázku, která ještě není přidělena (Spravovat zakázku, pokud by šla i nabídnout)." />
+		<text name="tc_help_planning_6" text="Nová zakázka nasadí vaše vlastní zaměstnance a stroje na jedno z vašich polí. Vyberte pole, práci (cokoli, co může mít během příštího roku: setí v měsících dané plodiny, sklizeň ještě rostoucí plodiny od doby, kdy by měla dozrát), plodinu k setí, nejdřívější začátek a termín. Přiděluje se jako každá jiná zakázka, ale nikdo neplatí a nikdo není zklamán: žádná reputace, žádný zákazník ani hodnocení kvality a nic se neztratí, když se nestihne. Posádka je tam a zpět rychleji a pracovníci se z ní i tak učí. Najatá posádka odveze sklizeň do vašich sil a zastaví se, když jsou plná. Na poli se předem nic nedělá: obraceč nebo lis potřebuje, aby tam už ležel řádek. Orbu a kultivaci lze provést kdykoli, i do zralé plodiny, a hnojení nebo vápnění, dokud pole není na maximu, ale hnojivo se neuchytí na zralé plodině a vápno na rostoucí ani zralé. Zrušit zakázku odstraní zakázku, která ještě není přidělena (Spravovat zakázku, pokud by šla i nabídnout)." />
 		<text name="tc_help_planning_7_title" text="Nabízení práce ostatním společnostem" />
-		<text name="tc_help_planning_7" text="V multiplayeru můžete zakázku na vlastním poli místo toho nabídnout ostatním společnostem: zvolte to při jejím vytváření, nebo použijte Nabídnout zakázku u zakázky, která není přidělena. Cena se navrhne podle hodnoty práce a můžete chtít méně nebo více po krocích 10 %. Každá další společnost dostane nabídku do Doručené pošty, aby ji přijala nebo odmítla, bez smlouvání, a udělá ji ta, která ji přijme první. Po dokončení vám pošle fakturu a o měsíc později se peníze strhnou z vašeho účtu, bez ohledu na zůstatek. Pokud nestihne termín, nic se nedluží. Pokud ji nikdo nepřevezme (všichni odmítnou, nebo den před termínem, nebo v den, kdy dozraje ještě rostoucí plodina), dostanete zprávu a práce zůstane na vás. Stáhnout nabídku vezme zpět nabídku, kterou nikdo nepřijal. Převzetí nabídnuté zakázky jiné společnosti se platí a přináší reputaci jako každá zakázka, ale pole a úroda patří jim: nic se nepřipravuje ani neuklízí a najatá posádka odveze sklizeň do jejich sil." />
+		<text name="tc_help_planning_7" text="V multiplayeru můžete zakázku na vlastním poli místo toho nabídnout ostatním společnostem: zvolte to při jejím vytváření, nebo použijte Nabídnout zakázku u zakázky, která není přidělena. Cena se navrhne podle hodnoty práce a můžete chtít méně nebo více po krocích 10 %. Každá další společnost dostane nabídku do Doručené pošty, aby ji přijala nebo odmítla, bez smlouvání, a udělá ji ta, která ji přijme první. Po dokončení vám pošle fakturu a o měsíc později se peníze strhnou z vašeho účtu, bez ohledu na zůstatek. Pokud nestihne termín, nic se nedluží. Pokud ji nikdo nepřevezme (všichni odmítnou, nebo ji nikdo nepřevezme do poledne v den termínu), dostanete zprávu a práce zůstane na vás. Stáhnout nabídku vezme zpět nabídku, kterou nikdo nepřijal. Převzetí nabídnuté zakázky jiné společnosti se platí a přináší reputaci jako každá zakázka, ale pole a úroda patří jim: nic se nepřipravuje ani neuklízí a najatá posádka odveze sklizeň do jejich sil." />
 		<text name="tc_help_allocating_title" text="Přidělení týmu" />
 		<text name="tc_help_allocating_1" text="Chcete-li práci provést, označte ji na kartě Práce a zvolte Přidělit. Vyberte pracovníka (nebo možnost Udělej si sám) a stroje, které si chcete vzít: traktor s nářadím, sklízeč s adaptérem a pro sklizeň a přepravu traktor s přívěsem, nebo místo toho nákladní automobil s vlastním korbou, který sváže plodinu. Cisterna na kejdu jde s rozmetacím zařízením nebo injektorem, kterým se plodina rozstřikuje: vyberte si nádrž a ten, který je k ní připojen, jde s ní. Podobně secí stroj, který se montuje na rotační brány, jde s jeho bránami: vyberte si jeden a druhý jde s ním." />
 		<text name="tc_help_allocating_2_title" text="Varování" />
@@ -2727,7 +2733,7 @@
 		<text name="tc_help_association_3" text="Vymáhá faktury po splatnosti zdarma s větší šancí na vymáhání peněz než právník. Vstup do sdružení nebo jeho odchod z něj mění cenu po zbytek roku." />
 		<text name="tc_help_cat_yard" text="Váš dvůr" />
 		<text name="tc_help_parking_title" text="Parkovací místa" />
-		<text name="tc_help_parking_1" text="Stroje vracející se z práce se parkují na parkovacích místech, která umístíte na kartě Dodavatel v nabídce stavby. Místa pro vozidla pojmou traktory, nakladače a samojízdné stroje; místa pro nářadí pojmou nářadí a přívěsy; místa pro sklízeče pojmou sklízeče. Dodávají se ve třech velikostech, plus jedna extra velká pro sklízeče nebo nářadí, a jsou otočeny směrem k šipce. Stroje, které jsou již na dvoře, lze najednou zaparkovat pomocí možnosti Zaparkovat vše v pohledu Vozidla v deníku: cokoli volného, co ještě není na žádném místě, odpojeného, každé na svém místě. Zátěžová závaží zůstávají na stroji a jsou s ním zaparkována. Když pracovník vezme traktor na práci, cokoli na něm, co práce nepoužívá (například čelní nakladač), se odmontuje a zaparkuje, pokud je volné místo, nebo se ponechá tam, kde stálo, pokud ne; závaží zůstává na místě, pokud práce nepotřebuje jeho zavěšení." />
+		<text name="tc_help_parking_1" text="Stroje vracející se z práce se parkují na parkovacích místech, která umístíte na kartě Dodavatel v nabídce stavby. Místa pro vozidla pojmou traktory, nakladače a samojízdné stroje; místa pro nářadí pojmou nářadí a přívěsy; místa pro sklízeče pojmou sklízeče. Dodávají se ve třech velikostech, plus jedna extra velká pro sklízeče nebo nářadí a jedna extra dlouhá pro dlouhé nářadí, a jsou otočeny směrem k šipce. Stroje, které jsou již na dvoře, lze najednou zaparkovat pomocí možnosti Zaparkovat vše v pohledu Vozidla v deníku: cokoli volného, co ještě není na žádném místě, odpojeného, každé na svém místě. Zátěžová závaží zůstávají na stroji a jsou s ním zaparkována. Když pracovník vezme traktor na práci, cokoli na něm, co práce nepoužívá (například čelní nakladač), se odmontuje a zaparkuje, pokud je volné místo, nebo se ponechá tam, kde stálo, pokud ne; závaží zůstává na místě, pokud práce nepotřebuje jeho zavěšení." />
 		<text name="tc_help_parking_2_title" text="Výběr místa pro parkování" />
 		<text name="tc_help_parking_2" text="Postavte se do umístěného slotu a stiskněte Shift+R (na gamepadu si ji nastavte v Ovládání), abyste si ho ponechali pro určité typy strojů nebo konkrétní stroje. Nejprve se přesunou tam a po zaplnění do nefiltrovaného slotu stejného typu." />
 		<text name="tc_help_parking_3_title" text="Není místo" />

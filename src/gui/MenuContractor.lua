@@ -4505,8 +4505,9 @@ local function getOwnJobTypeText(option)
     return text
 end
 
--- New job: field, then job, then (sow) crop, then deadline, each an
--- OptionDialog (Back at any step drops it), then the request.
+-- New job: field, then job, then (sow) crop, then the earliest start, then
+-- the deadline, each an OptionDialog (Back at any step drops it), then the
+-- request.
 function MenuContractor:onClickNewOwnJob()
     local farmId = g_currentMission:getFarmId()
     local fields, optionsByField, texts = {}, {}, {}
@@ -4543,7 +4544,7 @@ function MenuContractor:pickOwnJobType(field, options)
         if option.crops ~= nil then
             self:pickOwnJobCrop(field, option)
         else
-            self:pickOwnJobDeadline(field, option.jobType, nil, option.days)
+            self:pickOwnJobStart(field, option.jobType, nil, option.days)
         end
     end, string.format(g_i18n:getText("tc_ownJob_pickType"), field:getName()), g_i18n:getText("tc_ownJob_title"),
         texts)
@@ -4552,61 +4553,143 @@ end
 function MenuContractor:pickOwnJobCrop(field, option)
     local texts = {}
     for _, crop in ipairs(option.crops) do
-        table.insert(texts, getCropTitle(crop.fruitTypeIndex) or tostring(crop.fruitTypeIndex))
+        local text = getCropTitle(crop.fruitTypeIndex) or tostring(crop.fruitTypeIndex)
+        if crop.days.readyDay ~= nil then
+            text = string.format(g_i18n:getText("tc_ownJob_typeReady"), text, formatMonotonicDay(crop.days.readyDay))
+        end
+        table.insert(texts, text)
     end
     OptionDialog.show(function(index)
         local crop = option.crops[index]
         if crop ~= nil then
-            self:pickOwnJobDeadline(field, option.jobType, crop.fruitTypeIndex, crop.days)
+            self:pickOwnJobStart(field, option.jobType, crop.fruitTypeIndex, crop.days)
         end
     end, g_i18n:getText("tc_ownJob_pickCrop"), g_i18n:getText("tc_ownJob_title"), texts)
 end
 
-function MenuContractor:pickOwnJobDeadline(field, jobType, fruitTypeIndex, days)
-    local dayList, texts, defaultIndex = {}, {}, 1
-    for day = days.firstDay, days.lastDay do
-        table.insert(dayList, day)
-        table.insert(texts, formatMonotonicDay(day))
-        if day == days.defaultDay then
-            defaultIndex = #dayList
+-- A day from firstDay to lastDay (getLabel's text for each), as one list,
+-- or, when that spans months with more than one day in them, its month
+-- first and then the day, so a year ahead is never a list of hundreds.
+function MenuContractor:pickOwnJobDay(prompt, firstDay, lastDay, defaultDay, getLabel, onPicked)
+    local title = g_i18n:getText("tc_ownJob_title")
+    local months, byPeriodIndex, manyDays = {}, {}, false
+    for day = firstDay, lastDay do
+        local periodIndex = TCCalendar.getDayInfo(day)
+        local month = byPeriodIndex[periodIndex]
+        if month == nil then
+            month = { periodIndex = periodIndex, days = {} }
+            byPeriodIndex[periodIndex] = month
+            table.insert(months, month)
         end
+        table.insert(month.days, day)
+        manyDays = manyDays or #month.days > 1
     end
-    local prompt = g_i18n:getText("tc_ownJob_pickDeadline")
-    if days.readyDay ~= nil then
-        prompt = prompt .. " " .. string.format(g_i18n:getText("tc_ownJob_readyNote"), formatMonotonicDay(days.readyDay))
+    local function pickFrom(days)
+        local texts, defaultIndex = {}, 1
+        for i, day in ipairs(days) do
+            texts[i] = getLabel(day)
+            if day == defaultDay then
+                defaultIndex = i
+            end
+        end
+        OptionDialog.show(function(index)
+            local day = days[index]
+            if day ~= nil then
+                onPicked(day)
+            end
+        end, prompt, title, texts, defaultIndex)
+    end
+    if #months < 2 or not manyDays then
+        local days = {}
+        for day = firstDay, lastDay do
+            table.insert(days, day)
+        end
+        pickFrom(days)
+        return
+    end
+    local texts, defaultIndex = {}, 1
+    for i, month in ipairs(months) do
+        local period = (month.periodIndex - 1) % Environment.PERIODS_IN_YEAR + 1
+        texts[i] = g_i18n:getText("ui_month" .. TCCalendar.getMonth(period))
+        if defaultDay >= month.days[1] and defaultDay <= month.days[#month.days] then
+            defaultIndex = i
+        end
     end
     OptionDialog.show(function(index)
-        local day = dayList[index]
-        if day == nil then
-            return
+        local month = months[index]
+        if month ~= nil then
+            pickFrom(month.days)
         end
-        local function make(pricePercent)
-            self.pendingOwnJob = TCOwnFieldJobs.request({
-                kind = TCOwnFieldJobs.KIND.CREATE,
-                farmId = g_currentMission:getFarmId(),
-                fieldId = field:getId(),
-                jobType = jobType,
-                fruitTypeName = fruitTypeIndex ~= nil and g_fruitTypeManager:getFruitTypeNameByIndex(fruitTypeIndex) or
-                    nil,
-                deadlineDay = day,
-                pricePercent = pricePercent,
-            })
-            self:checkPendingOwnJob()
+    end, prompt, title, texts, defaultIndex)
+end
+
+-- The earliest the job may be allocated, from the first day it's doable;
+-- skipped when that's its only day.
+function MenuContractor:pickOwnJobStart(field, jobType, fruitTypeIndex, days)
+    if days.firstDay == days.lastDay then
+        self:pickOwnJobDeadline(field, jobType, fruitTypeIndex, days, days.firstDay)
+        return
+    end
+    local prompt = g_i18n:getText("tc_ownJob_pickStart")
+    if days.readyDay ~= nil then
+        prompt = prompt .. " " .. string.format(g_i18n:getText("tc_ownJob_earliestNote"),
+            formatMonotonicDay(days.firstDay))
+    end
+    self:pickOwnJobDay(prompt, days.firstDay, days.lastDay, days.firstDay, formatMonotonicDay, function(startDay)
+        self:pickOwnJobDeadline(field, jobType, fruitTypeIndex, days, startDay)
+    end)
+end
+
+function MenuContractor:pickOwnJobDeadline(field, jobType, fruitTypeIndex, days, startDay)
+    local farmId = g_currentMission:getFarmId()
+    local readyDay = startDay > g_currentMission.environment.currentMonotonicDay and startDay or nil
+    -- 204: with anyone to post to, a deadline too soon to post is marked.
+    local canPost = TCOwnJobPosting.hasOtherCompanies(farmId)
+    local function getLabel(day)
+        local text = formatMonotonicDay(day)
+        if canPost and TCOwnJobPosting.getNewPostProblem(farmId, day, readyDay) ~= nil then
+            text = string.format(g_i18n:getText("tc_postJob_deadlineTooSoon"), text)
         end
-        -- 204: or posted to the other companies, if there are any.
-        if TCOwnJobPosting.getNewPostProblem(g_currentMission:getFarmId(), day, days.readyDay) ~= nil then
-            make(nil)
-            return
-        end
-        OptionDialog.show(function(whoIndex)
-            if whoIndex == 1 then
-                make(nil)
-            elseif whoIndex == 2 then
-                self:pickPostPrice(field, jobType, fruitTypeIndex, make)
+        return text
+    end
+    local prompt = g_i18n:getText("tc_ownJob_pickDeadline")
+    if readyDay ~= nil then
+        prompt = prompt .. " " .. string.format(g_i18n:getText("tc_ownJob_readyNote"), formatMonotonicDay(readyDay))
+    end
+    if canPost then
+        prompt = prompt .. " " .. string.format(g_i18n:getText("tc_postJob_deadlineNote"),
+            string.format("%02d:00", TCOwnJobPosting.LAPSE_HOUR))
+    end
+    self:pickOwnJobDay(prompt, startDay, days.lastDay, TCOwnFieldJobs.getDefaultDeadline(startDay, days.lastDay),
+        getLabel, function(day)
+            local function make(pricePercent)
+                self.pendingOwnJob = TCOwnFieldJobs.request({
+                    kind = TCOwnFieldJobs.KIND.CREATE,
+                    farmId = farmId,
+                    fieldId = field:getId(),
+                    jobType = jobType,
+                    fruitTypeName = fruitTypeIndex ~= nil and
+                        g_fruitTypeManager:getFruitTypeNameByIndex(fruitTypeIndex) or nil,
+                    startDay = startDay,
+                    deadlineDay = day,
+                    pricePercent = pricePercent,
+                })
+                self:checkPendingOwnJob()
             end
-        end, g_i18n:getText("tc_postJob_whoPrompt"), g_i18n:getText("tc_ownJob_title"),
-            { g_i18n:getText("tc_postJob_doItOurselves"), g_i18n:getText("tc_postJob_postIt") })
-    end, prompt, g_i18n:getText("tc_ownJob_title"), texts, defaultIndex)
+            -- 204: or posted to the other companies, if there are any.
+            if TCOwnJobPosting.getNewPostProblem(farmId, day, readyDay) ~= nil then
+                make(nil)
+                return
+            end
+            OptionDialog.show(function(whoIndex)
+                if whoIndex == 1 then
+                    make(nil)
+                elseif whoIndex == 2 then
+                    self:pickPostPrice(field, jobType, fruitTypeIndex, make)
+                end
+            end, g_i18n:getText("tc_postJob_whoPrompt"), g_i18n:getText("tc_ownJob_title"),
+                { g_i18n:getText("tc_postJob_doItOurselves"), g_i18n:getText("tc_postJob_postIt") })
+        end)
 end
 
 -- 204: the price a post asks, as a share of the suggestion (the suggested
@@ -4729,7 +4812,8 @@ function MenuContractor.getPostingNote(job)
     end
     if posting.state == TCOwnJobPosting.STATE.OPEN then
         return string.format(g_i18n:getText("tc_postJob_noteOpen"),
-            formatMonotonicDay(TCOwnJobPosting.getLapseDay(job, posting.postedDay)))
+            formatMonotonicDay(TCOwnJobPosting.getLapseDay(job, posting.postedDay)),
+            string.format("%02d:00", TCOwnJobPosting.LAPSE_HOUR))
     elseif posting.state == TCOwnJobPosting.STATE.TAKEN then
         return g_i18n:getText("tc_postJob_noteTaken")
     end

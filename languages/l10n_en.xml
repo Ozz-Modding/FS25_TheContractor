@@ -190,7 +190,9 @@
 		<text name="tc_ownJob_pickType" text="What should be done on Field %s?"/>
 		<text name="tc_ownJob_pickCrop" text="Which crop should be sown? These can be sown this month."/>
 		<text name="tc_ownJob_pickDeadline" text="When should it be done by?"/>
-		<text name="tc_ownJob_readyNote" text="The crop should be ready from %s: it can't be allocated before then."/>
+		<text name="tc_ownJob_readyNote" text="It can't be allocated before %s."/>
+		<text name="tc_ownJob_pickStart" text="When can it start?"/>
+		<text name="tc_ownJob_earliestNote" text="The earliest it can be done is %s."/>
 		<text name="tc_ownJob_fieldOption" text="Field %s (%s)"/>
 		<text name="tc_ownJob_fieldOptionBare" text="Field %s"/>
 		<text name="tc_ownJob_typeReady" text="%s, ready from %s"/>
@@ -208,6 +210,7 @@
 		<text name="tc_ownJob_problemNoCompany" text="You need a company first."/>
 		<text name="tc_ownJob_problemNotNow" text="The field can't have that job now."/>
 		<text name="tc_ownJob_problemDeadline" text="That deadline is outside the days the job can be done."/>
+		<text name="tc_ownJob_problemStart" text="That start is outside the days the job can be done, or after its deadline."/>
 		<text name="tc_ownJob_problemGone" text="That job has gone."/>
 		<text name="tc_ownJob_problemNotOwnField" text="Only a job on your own field can be cancelled."/>
 		<text name="tc_ownJob_problemRemoveState" text="Unallocate the job before taking it back."/>
@@ -229,7 +232,7 @@
 		<text name="tc_postJob_chipTakenProgress" text="Contracted %d%%"/>
 		<text name="tc_postJob_detailContractor" text="Contractor"/>
 		<text name="tc_postJob_answersValue" text="Not taken yet (%d of %d declined)"/>
-		<text name="tc_postJob_noteOpen" text="Posted to the other companies. If nobody takes it on by %s, it's yours to do again."/>
+		<text name="tc_postJob_noteOpen" text="Posted to the other companies. If nobody takes it on by %s at %s, it's yours to do again."/>
 		<text name="tc_postJob_noteTaken" text="Another company is doing it. They invoice you once it's done, and it's taken from your account a month later."/>
 		<text name="tc_postJob_noteReturned" text="Nobody took on your post: it's yours to do, or to post again."/>
 		<text name="tc_postJob_noteContractor" text="For %s, on their own field: nothing's laid out or taken away, and a hired crew carts a harvest to their silos. Invoiced when it's done, paid a month later."/>
@@ -255,7 +258,9 @@
 		<text name="tc_postJob_formerFarm" text="A farm no longer here"/>
 		<text name="tc_postJob_problemPosted" text="That job's posted to the other companies."/>
 		<text name="tc_postJob_problemAllocated" text="Only a job that isn't allocated can be posted."/>
-		<text name="tc_postJob_problemTooLate" text="It's too close to the deadline (or the crop's ready) to post it."/>
+		<text name="tc_postJob_problemTooLate" text="It's too close to the deadline to post it."/>
+		<text name="tc_postJob_deadlineTooSoon" text="%s (too soon to post)"/>
+		<text name="tc_postJob_deadlineNote" text="It can be posted to the other companies until %s on the day it's due."/>
 		<text name="tc_postJob_problemNoCompanies" text="There's no other company to post it to."/>
 		<text name="tc_postJob_problemNotOpen" text="That post isn't open any more."/>
 		<text name="tc_postJob_problemNotAsked" text="That post wasn't offered to you, or you've answered it."/>
@@ -1412,6 +1417,7 @@
 		<text name="tc_parkingSlotImplementMedium_name" text="Implement Parking Slot (Medium)"/>
 		<text name="tc_parkingSlotImplementLarge_name" text="Implement Parking Slot (Large)"/>
 		<text name="tc_parkingSlotImplementXL_name" text="Implement Parking Slot (XL)"/>
+		<text name="tc_parkingSlotImplementXXLLong_name" text="Implement Parking Slot (XXL Long)"/>
 		<text name="tc_parkingSlotHarvester_name" text="Harvester Parking Slot"/>
 		<text name="tc_parkingSlotVehicle_function" text="Marks a parking space for vehicles (tractors, loaders, self-propelled machines) coming back from contract jobs, facing the arrow. Implements go in implement parking slots and harvesters in harvester parking slots. Stand in a placed slot to choose what it takes. Only visible in the construction menu, unless you turn on Show parking slots (Right Ctrl+P)."/>
 		<text name="tc_parkingSlotHarvester_function" text="Marks a parking space for a self-propelled harvester (combine, forage or beet harvester) coming back from contract jobs, facing the arrow. Its header goes in an implement parking slot. Stand in a placed slot to choose what it takes. Only visible in the construction menu, unless you turn on Show parking slots (Right Ctrl+P)."/>
@@ -2574,9 +2580,9 @@
 		<text name="tc_help_planning_5_title" text="Due dates"/>
 		<text name="tc_help_planning_5" text="A job not finished by the end of its due day fails. See Quality, pay and failed jobs. Changing the days per month keeps every job's date: a job due in October is still due in October."/>
 		<text name="tc_help_planning_6_title" text="Your own fields"/>
-		<text name="tc_help_planning_6" text="New job puts your own staff and machines to work on one of your own fields. Pick the field, the work it can take now (or a harvest of a crop still growing, from when it should be ready), the crop for sowing, and when it's due. It's allocated like any other job, but nobody pays and nobody's let down: no reputation, no customer and no quality score, and nothing lost if it isn't done in time. The crew gets there and back quicker, and workers still learn from it. A hired crew carts a harvest to your silos, and stops when they're full. Nothing is done to the field first: a tedder or baler job needs its windrow lying there already. Plowing and cultivating can be done at any time, even into a ripe crop, and fertilizing or liming until the field's topped up, though fertilizer doesn't take on a ripe crop, nor lime on a growing one. Cancel job removes one that isn't allocated yet (Manage job, when it could also be posted)."/>
+		<text name="tc_help_planning_6" text="New job puts your own staff and machines to work on one of your own fields. Pick the field, the work (anything it can have in the next year: sowing in the crop's months, a harvest of a crop still growing from when it should be ready), the crop for sowing, the earliest it can start, and when it's due. It's allocated like any other job, but nobody pays and nobody's let down: no reputation, no customer and no quality score, and nothing lost if it isn't done in time. The crew gets there and back quicker, and workers still learn from it. A hired crew carts a harvest to your silos, and stops when they're full. Nothing is done to the field first: a tedder or baler job needs its windrow lying there already. Plowing and cultivating can be done at any time, even into a ripe crop, and fertilizing or liming until the field's topped up, though fertilizer doesn't take on a ripe crop, nor lime on a growing one. Cancel job removes one that isn't allocated yet (Manage job, when it could also be posted)."/>
 		<text name="tc_help_planning_7_title" text="Posting work to other companies"/>
-		<text name="tc_help_planning_7" text="In multiplayer, a job on your own field can be posted to the other companies instead: choose it as you make the job, or Post job on one that isn't allocated. A price is suggested from what the work is worth, and you can ask less or more in 10% steps. Every other company gets the offer in its Inbox, to accept or decline, with no haggling, and the first to accept does it. Once it's done they invoice you, and a month later the money is taken from your account, whatever your balance. If they miss the deadline, nothing is owed. If nobody takes it on (everyone declines, or a day before it's due, or the day a crop still growing is ready), you're told and it's yours to do again. Withdraw post takes back one nobody has accepted. Taking on another company's posted job pays and earns reputation as any job does, but their field and crop are theirs: nothing is laid out or cleared up, and a hired crew carts a harvest to their silos."/>
+		<text name="tc_help_planning_7" text="In multiplayer, a job on your own field can be posted to the other companies instead: choose it as you make the job, or Post job on one that isn't allocated. A price is suggested from what the work is worth, and you can ask less or more in 10% steps. Every other company gets the offer in its Inbox, to accept or decline, with no haggling, and the first to accept does it. Once it's done they invoice you, and a month later the money is taken from your account, whatever your balance. If they miss the deadline, nothing is owed. If nobody takes it on (everyone declines, or nobody has by midday on the day it's due), you're told and it's yours to do again. Withdraw post takes back one nobody has accepted. Taking on another company's posted job pays and earns reputation as any job does, but their field and crop are theirs: nothing is laid out or cleared up, and a hired crew carts a harvest to their silos."/>
 		<text name="tc_help_allocating_title" text="Allocating a crew"/>
 		<text name="tc_help_allocating_1" text="To get a job done, highlight it on the Jobs tab and choose Allocate. Pick a worker (or Do It Myself) and the machines to take: a tractor and implement, a harvester and header, and for harvest and haul a haulage tractor and trailer, or instead a truck with its own bed that takes the crop. A slurry tank goes with the dribble bar or injector it spreads through: pick the tank and the one hitched to it comes too. Likewise a seeder that mounts on a power harrow goes with its harrow: pick either and the other comes too."/>
 		<text name="tc_help_allocating_2_title" text="Warnings"/>
@@ -2737,7 +2743,7 @@
 		<text name="tc_help_association_3" text="Pursues overdue invoices for free, with better odds of recovering the money than a solicitor. Joining or leaving the association reprices it for the rest of the year."/>
 		<text name="tc_help_cat_yard" text="Your yard"/>
 		<text name="tc_help_parking_title" text="Parking slots"/>
-		<text name="tc_help_parking_1" text="Machines back from a job are parked in parking slots you place from the construction menu's Contractor tab. Vehicle slots take tractors, loaders and self-propelled machines; implement slots take implements and trailers; harvester slots take harvesters. They come in three sizes, plus an extra large one for harvesters or implements, and face the arrow. Machines already about the yard can be parked at once with Park all in the Logbook's Vehicles view: anything free that isn't in a slot yet, unhitched, each in a slot of its kind. Ballast weights stay on their machine and are parked with it. When a worker takes a tractor out on a job, anything on it the job doesn't use (a front loader, say) is taken off and parked if there's a free slot, or left where it stood if not; a weight stays on unless the job needs its hitch."/>
+		<text name="tc_help_parking_1" text="Machines back from a job are parked in parking slots you place from the construction menu's Contractor tab. Vehicle slots take tractors, loaders and self-propelled machines; implement slots take implements and trailers; harvester slots take harvesters. They come in three sizes, plus an extra large one for harvesters or implements and an extra long one for long implements, and face the arrow. Machines already about the yard can be parked at once with Park all in the Logbook's Vehicles view: anything free that isn't in a slot yet, unhitched, each in a slot of its kind. Ballast weights stay on their machine and are parked with it. When a worker takes a tractor out on a job, anything on it the job doesn't use (a front loader, say) is taken off and parked if there's a free slot, or left where it stood if not; a weight stays on unless the job needs its hitch."/>
 		<text name="tc_help_parking_2_title" text="Choosing what parks where"/>
 		<text name="tc_help_parking_2" text="Stand in a placed slot and press Shift+R (bind it in Controls for a gamepad) to keep it for some kinds of machine or particular machines. They go there first, and to an unfiltered slot of the same type when it's full."/>
 		<text name="tc_help_parking_3_title" text="No room"/>

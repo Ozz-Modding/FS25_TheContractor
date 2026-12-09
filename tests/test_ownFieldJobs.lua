@@ -250,7 +250,7 @@ test("only the farm's own field, and not one with a job on it already", function
     assertEquals(listed[1]:getId(), 2)
 end)
 
-test("a job the field can take now, due from today up to the last doable day", function()
+test("a job the field can take now, from today up to the end of the year's last month ahead", function()
     local world = setup()
     local options = TCOwnFieldJobs.getOptions(1, world.fields[1])
     local cultivate = findOption(options, "cultivate")
@@ -258,11 +258,12 @@ test("a job the field can take now, due from today up to the last doable day", f
     assertEquals(findOption(options, "mow"), nil, "not what vanilla's rules turn down")
     assertEquals(cultivate.days.readyDay, nil, "ready now")
     assertEquals(cultivate.days.firstDay, TODAY)
-    assertEquals(cultivate.days.lastDay, TODAY + 20, "two months on at most")
+    assertEquals(cultivate.days.lastDay, TODAY + 119, "to the end of the 11th month after this")
     assertEquals(cultivate.days.defaultDay, TODAY + TheContractorJobGeneration.MAX_EXTRA_DAYS)
 end)
 
-test("a bare field can be sown with the crops plantable this month, a cropped one can't", function()
+test("a bare field can be sown with any crop plantable in the year ahead, from its month; a cropped one can't",
+    function()
     local world = setup()
     local sow = findOption(TCOwnFieldJobs.getOptions(1, world.fields[1]), "sow")
     assertTrue(sow ~= nil and sow.crops ~= nil, "sow offered with crops")
@@ -270,9 +271,14 @@ test("a bare field can be sown with the crops plantable this month, a cropped on
     for _, crop in ipairs(sow.crops) do
         table.insert(names, g_fruitTypeManager:getFruitTypeNameByIndex(crop.fruitTypeIndex))
     end
-    assertEquals(table.concat(names, ","), "WHEAT,GRASS", "not barley, out of its month")
+    assertEquals(table.concat(names, ","), "WHEAT,BARLEY,GRASS")
     -- Wheat stays plantable to the end of month 4 (day 129).
-    assertEquals(sow.crops[1].days.lastDay, TODAY + 20)
+    assertEquals(sow.crops[1].days.readyDay, nil, "wheat now")
+    assertEquals(sow.crops[1].days.lastDay, TODAY + 29)
+    -- Barley only in month 9 (days 170 to 179).
+    assertEquals(sow.crops[2].days.readyDay, 170, "barley from its month")
+    assertEquals(sow.crops[2].days.firstDay, 170)
+    assertEquals(sow.crops[2].days.lastDay, 179)
     assertEquals(findOption(TCOwnFieldJobs.getOptions(1, world.fields[2]), "sow"), nil, "wheat growing there")
 end)
 
@@ -402,6 +408,26 @@ test("made already accepted, for nobody, at no price, with its crop and deadline
     assertEquals(job.readyDay, nil)
 end)
 
+test("made to start later: not ready till its start, which must be doable and by its deadline", function()
+    setup()
+    local _, problem = TCOwnFieldJobs.create(1, 1, "cultivate", nil, TODAY + 50, nil, TODAY + 51)
+    assertEquals(problem, "tc_ownJob_problemStart", "after its deadline")
+    _, problem = TCOwnFieldJobs.create(1, 1, "sow", "BARLEY", TODAY + 75, nil, TODAY + 60)
+    assertEquals(problem, "tc_ownJob_problemStart", "before barley can go in")
+
+    local job = TCOwnFieldJobs.create(1, 1, "cultivate", nil, TODAY + 50, nil, TODAY + 40)
+    assertEquals(job.readyDay, TODAY + 40)
+    assertEquals(job.deadlineDay, TODAY + 50)
+    assertTrue(not job:isReady(), "not allocated before its start")
+    g_currentMission.TheContractor.Jobs:removeJob(job)
+
+    job = TCOwnFieldJobs.create(1, 1, "sow", "BARLEY", TODAY + 75)
+    assertEquals(job.readyDay, 170, "no start given: the first day it's doable")
+    g_currentMission.TheContractor.Jobs:removeJob(job)
+    job = TCOwnFieldJobs.create(1, 1, "cultivate", nil, TODAY + 5, nil, TODAY)
+    assertEquals(job.readyDay, nil, "starting today")
+end)
+
 test("the server turns down a field not the farm's, a job it can't take, or a deadline out of range", function()
     setup()
     local _, problem = TCOwnFieldJobs.create(1, 3, "cultivate", nil, TODAY + 2)
@@ -411,8 +437,8 @@ test("the server turns down a field not the farm's, a job it can't take, or a de
     _, problem = TCOwnFieldJobs.create(1, 1, "baleWrap", nil, TODAY + 2)
     assertEquals(problem, "tc_ownJob_problemNotNow")
     _, problem = TCOwnFieldJobs.create(1, 1, "sow", "BARLEY", TODAY + 2)
-    assertEquals(problem, "tc_ownJob_problemNotNow", "barley's out of its month")
-    _, problem = TCOwnFieldJobs.create(1, 1, "cultivate", nil, TODAY + 21)
+    assertEquals(problem, "tc_ownJob_problemDeadline", "barley's not till month 9")
+    _, problem = TCOwnFieldJobs.create(1, 1, "cultivate", nil, TODAY + 120)
     assertEquals(problem, "tc_ownJob_problemDeadline")
     _, problem = TCOwnFieldJobs.create(1, 1, "cultivate", nil, TODAY - 1)
     assertEquals(problem, "tc_ownJob_problemDeadline")

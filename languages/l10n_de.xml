@@ -190,7 +190,9 @@
 		<text name="tc_ownJob_pickType" text="Welche Arbeit steht auf Feld %s an?" />
 		<text name="tc_ownJob_pickCrop" text="Welche Frucht möchtest du säen? Diese Früchte haben diesen Monat Aussaatzeit." />
 		<text name="tc_ownJob_pickDeadline" text="Bis wann soll die Arbeit erledigt sein?" />
-		<text name="tc_ownJob_readyNote" text="Die Frucht ist voraussichtlich ab %s reif. Erst dann kannst du den Auftrag zuteilen." />
+		<text name="tc_ownJob_readyNote" text="Vor dem %s kannst du den Auftrag nicht zuteilen." />
+		<text name="tc_ownJob_pickStart" text="Ab wann kann die Arbeit beginnen?" />
+		<text name="tc_ownJob_earliestNote" text="Frühestens möglich ab %s." />
 		<text name="tc_ownJob_fieldOption" text="Feld %s (%s)" />
 		<text name="tc_ownJob_fieldOptionBare" text="Feld %s" />
 		<text name="tc_ownJob_typeReady" text="%s, bereit ab %s" />
@@ -208,6 +210,7 @@
 		<text name="tc_ownJob_problemNoCompany" text="Gründe zuerst ein Unternehmen." />
 		<text name="tc_ownJob_problemNotNow" text="Diese Arbeit ist auf dem Feld derzeit nicht möglich." />
 		<text name="tc_ownJob_problemDeadline" text="Der gewählte Termin liegt außerhalb des möglichen Arbeitszeitraums." />
+		<text name="tc_ownJob_problemStart" text="Dieser Beginn liegt außerhalb der Tage, an denen der Auftrag möglich ist, oder nach der Frist." />
 		<text name="tc_ownJob_problemGone" text="Dieser Auftrag ist nicht mehr verfügbar." />
 		<text name="tc_ownJob_problemNotOwnField" text="Nur Aufträge auf eigenen Feldern lassen sich zurücknehmen." />
 		<text name="tc_ownJob_problemRemoveState" text="Hebe zuerst die Zuteilung des Auftrags auf." />
@@ -229,7 +232,7 @@
 		<text name="tc_postJob_chipTakenProgress" text="Vergeben %d%%" />
 		<text name="tc_postJob_detailContractor" text="Auftragnehmer" />
 		<text name="tc_postJob_answersValue" text="Noch nicht vergeben (%d von %d abgelehnt)" />
-		<text name="tc_postJob_noteOpen" text="An die anderen Unternehmen ausgeschrieben. Nimmt bis %s niemand an, liegt der Auftrag wieder bei dir." />
+		<text name="tc_postJob_noteOpen" text="An die anderen Unternehmen ausgeschrieben. Nimmt bis %s, %s Uhr, niemand an, liegt der Auftrag wieder bei dir." />
 		<text name="tc_postJob_noteTaken" text="Ein anderes Unternehmen erledigt den Auftrag. Es stellt dir nach Abschluss eine Rechnung, die einen Monat später von deinem Konto abgebucht wird." />
 		<text name="tc_postJob_noteReturned" text="Niemand hat deine Ausschreibung angenommen: Du kannst den Auftrag selbst erledigen oder erneut ausschreiben." />
 		<text name="tc_postJob_noteContractor" text="Für %s auf deren eigenem Feld: Es wird nichts bereitgestellt oder abgeräumt, und ein angeheuertes Team bringt das Erntegut in deren Silos. Abrechnung nach Abschluss, Zahlung einen Monat später." />
@@ -255,7 +258,9 @@
 		<text name="tc_postJob_formerFarm" text="Ein nicht mehr bestehender Hof" />
 		<text name="tc_postJob_problemPosted" text="Dieser Auftrag ist an die anderen Unternehmen ausgeschrieben." />
 		<text name="tc_postJob_problemAllocated" text="Nur ein nicht zugeteilter Auftrag kann ausgeschrieben werden." />
-		<text name="tc_postJob_problemTooLate" text="Die Frist ist zu nah (oder die Frucht ist reif), um den Auftrag auszuschreiben." />
+		<text name="tc_postJob_problemTooLate" text="Die Frist ist zu nah, um den Auftrag auszuschreiben." />
+		<text name="tc_postJob_deadlineTooSoon" text="%s (zu früh zum Ausschreiben)" />
+		<text name="tc_postJob_deadlineNote" text="Bis %s Uhr am Tag der Frist kann der Auftrag an die anderen Unternehmen ausgeschrieben werden." />
 		<text name="tc_postJob_problemNoCompanies" text="Es gibt kein anderes Unternehmen für eine Ausschreibung." />
 		<text name="tc_postJob_problemNotOpen" text="Diese Ausschreibung ist nicht mehr offen." />
 		<text name="tc_postJob_problemNotAsked" text="Diese Ausschreibung ging nicht an dich, oder du hast schon geantwortet." />
@@ -1409,6 +1414,7 @@
 		<text name="tc_parkingSlotImplementMedium_name" text="Gerätestellplatz (mittel)" />
 		<text name="tc_parkingSlotImplementLarge_name" text="Gerätestellplatz (groß)" />
 		<text name="tc_parkingSlotImplementXL_name" text="Gerätestellplatz (XL)" />
+		<text name="tc_parkingSlotImplementXXLLong_name" text="Gerätestellplatz (XXL lang)" />
 		<text name="tc_parkingSlotHarvester_name" text="Erntemaschinenstellplatz" />
 		<text name="tc_parkingSlotVehicle_function" text="Stellplatz für heimkehrende Traktoren, Lader und Selbstfahrer. Der Pfeil gibt die Parkrichtung an. Geräte und Erntemaschinen haben eigene Stellplätze. Betritt den Platz, um den Filter zu setzen. Markierungen siehst du im Baumenü oder über „Stellplätze anzeigen“ (Strg rechts + P)." />
 		<text name="tc_parkingSlotHarvester_function" text="Stellplatz für heimkehrende Mähdrescher, Feldhäcksler und Rübenroder. Der Pfeil gibt die Parkrichtung an. Das Schneidwerk kommt auf einen Gerätestellplatz. Betritt den Platz für den Filter. Markierungen siehst du im Baumenü oder über „Stellplätze anzeigen“ (Strg rechts + P)." />
@@ -2564,9 +2570,9 @@
 		<text name="tc_help_planning_5_title" text="Fristen" />
 		<text name="tc_help_planning_5" text="Ist ein Auftrag am Ende des Fälligkeitstags offen, scheitert er. Siehe „Qualität, Vergütung und gescheiterte Aufträge“. Eine Änderung der Tage pro Monat erhält den Zielmonat. Ein Oktoberauftrag bleibt im Oktober fällig." />
 		<text name="tc_help_planning_6_title" text="Deine eigenen Felder" />
-		<text name="tc_help_planning_6" text="Mit „Neuer Auftrag“ setzt du auf deinen Feldern eigene Mitarbeiter und Maschinen ein. Wähle Feld, anstehende Arbeit, gegebenenfalls die Frucht zur Aussaat und den Termin. Eine noch wachsende Frucht kannst du für die voraussichtliche Erntereife einplanen. Die Zuteilung läuft wie gewohnt. Es gibt keinen Kunden, keine Zahlung, Rufänderung oder Qualitätswertung. Eine verpasste Frist bleibt folgenlos. Dein Team ist schneller vor Ort und zurück, sammelt aber weiterhin Erfahrung. Bei der Ernte fährt es deine Silos an und hält an, wenn sie voll sind. Das Feld wird nicht vorbereitet: Zum Wenden oder Pressen muss das Mäh- oder Schwadgut bereits liegen. Pflügen und Grubbern geht jederzeit, auch in eine reife Frucht hinein, Düngen und Kalken, bis das Feld voll versorgt ist, doch Dünger wirkt nicht auf reifer Frucht und Kalk nicht auf wachsender. Einen noch nicht zugeteilten Auftrag entfernst du über „Auftrag absagen“ (oder „Auftrag verwalten“, wenn er auch ausgeschrieben werden kann)." />
+		<text name="tc_help_planning_6" text="Mit „Neuer Auftrag“ setzt du auf deinen Feldern eigene Mitarbeiter und Maschinen ein. Wähle Feld, Arbeit (alles, was im kommenden Jahr ansteht: Aussaat in den Monaten der Frucht, die Ernte einer noch wachsenden Frucht ab ihrer voraussichtlichen Reife), gegebenenfalls die Frucht zur Aussaat, den frühesten Beginn und den Termin. Die Zuteilung läuft wie gewohnt. Es gibt keinen Kunden, keine Zahlung, Rufänderung oder Qualitätswertung. Eine verpasste Frist bleibt folgenlos. Dein Team ist schneller vor Ort und zurück, sammelt aber weiterhin Erfahrung. Bei der Ernte fährt es deine Silos an und hält an, wenn sie voll sind. Das Feld wird nicht vorbereitet: Zum Wenden oder Pressen muss das Mäh- oder Schwadgut bereits liegen. Pflügen und Grubbern geht jederzeit, auch in eine reife Frucht hinein, Düngen und Kalken, bis das Feld voll versorgt ist, doch Dünger wirkt nicht auf reifer Frucht und Kalk nicht auf wachsender. Einen noch nicht zugeteilten Auftrag entfernst du über „Auftrag absagen“ (oder „Auftrag verwalten“, wenn er auch ausgeschrieben werden kann)." />
 		<text name="tc_help_planning_7_title" text="Aufträge an andere Unternehmen ausschreiben" />
-		<text name="tc_help_planning_7" text="Im Mehrspielermodus kannst du einen Auftrag auf deinem eigenen Feld stattdessen an die anderen Unternehmen ausschreiben: Wähle das beim Anlegen des Auftrags oder nutze „Auftrag ausschreiben“ bei einem nicht zugeteilten Auftrag. Der vorgeschlagene Preis richtet sich nach dem Wert der Arbeit, und du kannst in 10-%-Schritten weniger oder mehr bieten. Jedes andere Unternehmen erhält das Angebot im Posteingang und kann es ohne Verhandlung annehmen oder ablehnen. Wer zuerst annimmt, erledigt den Auftrag. Danach stellt es dir eine Rechnung, und einen Monat später wird der Betrag von deinem Konto abgebucht, unabhängig vom Kontostand. Wird die Frist verpasst, ist nichts zu zahlen. Nimmt niemand an (alle lehnen ab, einen Tag vor der Frist oder am Tag, an dem eine wachsende Frucht reif wird), erhältst du Bescheid und der Auftrag liegt wieder bei dir. „Ausschreibung zurückziehen“ nimmt eine Ausschreibung zurück, die noch niemand angenommen hat. Übernimmst du den ausgeschriebenen Auftrag eines anderen Unternehmens, bringt er Geld und Ruf wie jeder Auftrag, aber Feld und Frucht gehören dem anderen: Es wird nichts bereitgestellt oder aufgeräumt, und ein angeheuertes Team bringt das Erntegut in dessen Silos." />
+		<text name="tc_help_planning_7" text="Im Mehrspielermodus kannst du einen Auftrag auf deinem eigenen Feld stattdessen an die anderen Unternehmen ausschreiben: Wähle das beim Anlegen des Auftrags oder nutze „Auftrag ausschreiben“ bei einem nicht zugeteilten Auftrag. Der vorgeschlagene Preis richtet sich nach dem Wert der Arbeit, und du kannst in 10-%-Schritten weniger oder mehr bieten. Jedes andere Unternehmen erhält das Angebot im Posteingang und kann es ohne Verhandlung annehmen oder ablehnen. Wer zuerst annimmt, erledigt den Auftrag. Danach stellt es dir eine Rechnung, und einen Monat später wird der Betrag von deinem Konto abgebucht, unabhängig vom Kontostand. Wird die Frist verpasst, ist nichts zu zahlen. Nimmt niemand an (alle lehnen ab, bis zum Mittag am Tag der Frist), erhältst du Bescheid und der Auftrag liegt wieder bei dir. „Ausschreibung zurückziehen“ nimmt eine Ausschreibung zurück, die noch niemand angenommen hat. Übernimmst du den ausgeschriebenen Auftrag eines anderen Unternehmens, bringt er Geld und Ruf wie jeder Auftrag, aber Feld und Frucht gehören dem anderen: Es wird nichts bereitgestellt oder aufgeräumt, und ein angeheuertes Team bringt das Erntegut in dessen Silos." />
 		<text name="tc_help_allocating_title" text="Ein Team zuteilen" />
 		<text name="tc_help_allocating_1" text="Markiere den Auftrag unter „Aufträge“ und wähle „Zuteilen“. Bestimme die Arbeitskraft oder fahre selbst. Wähle Traktor und Gerät oder Erntemaschine und Vorsatz. Für Ernte mit Abtransport brauchst du zusätzlich einen Traktor mit Anhänger oder einen Lkw mit eigener Ladefläche für die Frucht. Beim Güllefass wird der angekuppelte Verteiler oder Injektor mit ausgewählt. Eine auf der Kreiselegge montierte Sämaschine wird ebenfalls gemeinsam mit ihrem Trägergerät zugeteilt, unabhängig davon, welches Gerät du zuerst auswählst." />
 		<text name="tc_help_allocating_2_title" text="Warnungen" />
@@ -2727,7 +2733,7 @@
 		<text name="tc_help_association_3" text="Überfällige Rechnungen werden kostenlos und mit besseren Erfolgsaussichten als beim einzelnen Anwaltsauftrag eingetrieben. Verbandsbeitritt oder -austritt ändert den Beitrag für das restliche Jahr." />
 		<text name="tc_help_cat_yard" text="Dein Betriebshof" />
 		<text name="tc_help_parking_title" text="Stellplätze" />
-		<text name="tc_help_parking_1" text="Baue im Baumenü unter „Lohnunternehmen“ passende Stellplätze. Fahrzeugplätze sind für Traktoren, Lader und Selbstfahrer, Geräteplätze für Geräte und Anhänger, Erntemaschinenplätze für Erntemaschinen. Es gibt drei Größen sowie XL für Geräte oder Erntemaschinen. Der Pfeil gibt die Parkrichtung an. „Alle einparken“ unter „Betriebsbuch“ → „Fahrzeuge“ parkt freie Maschinen einzeln und koppelt Geräte ab. Ballastgewichte bleiben angebaut. Vor Auftragsbeginn legt das Personal unbenötigte Geräte wie Frontlader auf freien Plätzen oder direkt vor Ort ab. Gewichte bleiben angebaut, solange ihre Kupplung nicht benötigt wird." />
+		<text name="tc_help_parking_1" text="Baue im Baumenü unter „Lohnunternehmen“ passende Stellplätze. Fahrzeugplätze sind für Traktoren, Lader und Selbstfahrer, Geräteplätze für Geräte und Anhänger, Erntemaschinenplätze für Erntemaschinen. Es gibt drei Größen sowie XL für Geräte oder Erntemaschinen und XXL lang für lange Geräte. Der Pfeil gibt die Parkrichtung an. „Alle einparken“ unter „Betriebsbuch“ → „Fahrzeuge“ parkt freie Maschinen einzeln und koppelt Geräte ab. Ballastgewichte bleiben angebaut. Vor Auftragsbeginn legt das Personal unbenötigte Geräte wie Frontlader auf freien Plätzen oder direkt vor Ort ab. Gewichte bleiben angebaut, solange ihre Kupplung nicht benötigt wird." />
 		<text name="tc_help_parking_2_title" text="Stellplatz zuweisen" />
 		<text name="tc_help_parking_2" text="Betritt den Platz und drücke Umschalt+R (am Gamepad in der Steuerung belegen). Reserviere ihn für Kategorien oder einzelne Maschinen. Diese bevorzugen ihn und weichen bei Belegung auf einen ungefilterten Platz derselben Art aus." />
 		<text name="tc_help_parking_3_title" text="Kein Platz" />

@@ -190,7 +190,9 @@
 		<text name="tc_ownJob_pickType" text="Mitä pitäisi tehdä pellolla %s?" />
 		<text name="tc_ownJob_pickCrop" text="Mikä sato pitäisi kylvää? Nämä voidaan kylvää tässä kuussa." />
 		<text name="tc_ownJob_pickDeadline" text="Milloin se pitäisi olla valmis?" />
-		<text name="tc_ownJob_readyNote" text="Sadon pitäisi olla valmis %s:sta lähtien: sitä ei voida kohdistaa ennen sitä." />
+		<text name="tc_ownJob_readyNote" text="Sitä ei voi kohdistaa ennen %s." />
+		<text name="tc_ownJob_pickStart" text="Milloin sen voi aloittaa?" />
+		<text name="tc_ownJob_earliestNote" text="Aikaisintaan sen voi tehdä %s." />
 		<text name="tc_ownJob_fieldOption" text="Pelto %s (%s)" />
 		<text name="tc_ownJob_fieldOptionBare" text="Pelto %s" />
 		<text name="tc_ownJob_typeReady" text="%s, valmis %s:sta lähtien" />
@@ -208,6 +210,7 @@
 		<text name="tc_ownJob_problemNoCompany" text="Tarvitset ensin yrityksen." />
 		<text name="tc_ownJob_problemNotNow" text="Pelto ei voi ottaa sitä työtä nyt." />
 		<text name="tc_ownJob_problemDeadline" text="Tuo määräaika on työn tekemiseen tarkoitettujen päivien ulkopuolella." />
+		<text name="tc_ownJob_problemStart" text="Tämä aloitus on päivien ulkopuolella, joina työn voi tehdä, tai määräajan jälkeen." />
 		<text name="tc_ownJob_problemGone" text="Tuo työ on mennyt." />
 		<text name="tc_ownJob_problemNotOwnField" text="Vain omalla pellollasi olevan työn voi peruuttaa." />
 		<text name="tc_ownJob_problemRemoveState" text="Poista työn varaus ennen sen takaisin ottamista." />
@@ -229,7 +232,7 @@
 		<text name="tc_postJob_chipTakenProgress" text="Urakoitu %d%%" />
 		<text name="tc_postJob_detailContractor" text="Urakoitsija" />
 		<text name="tc_postJob_answersValue" text="Ei vielä otettu (%d/%d kieltäytyi)" />
-		<text name="tc_postJob_noteOpen" text="Tarjottu muille yrityksille. Jos kukaan ei ota sitä viimeistään %s, työ palaa sinulle." />
+		<text name="tc_postJob_noteOpen" text="Tarjottu muille yrityksille. Jos kukaan ei ota sitä viimeistään %s klo %s, työ palaa sinulle." />
 		<text name="tc_postJob_noteTaken" text="Toinen yritys tekee sen. Se laskuttaa sinua, kun työ on valmis, ja summa veloitetaan tililtäsi kuukautta myöhemmin." />
 		<text name="tc_postJob_noteReturned" text="Kukaan ei ottanut tarjoustasi: voit tehdä työn itse tai tarjota sen uudelleen." />
 		<text name="tc_postJob_noteContractor" text="Asiakkaalle %s, heidän omalla pellollaan: mitään ei tuoda tai viedä pois, ja palkattu työryhmä ajaa sadon heidän siiloihinsa. Laskutetaan valmistuttua, maksetaan kuukautta myöhemmin." />
@@ -255,7 +258,9 @@
 		<text name="tc_postJob_formerFarm" text="Tila, jota ei enää ole" />
 		<text name="tc_postJob_problemPosted" text="Tämä työ on tarjottu muille yrityksille." />
 		<text name="tc_postJob_problemAllocated" text="Vain työn, jota ei ole kohdennettu, voi tarjota." />
-		<text name="tc_postJob_problemTooLate" text="Määräaika on liian lähellä (tai sato on valmis) tarjottavaksi." />
+		<text name="tc_postJob_problemTooLate" text="Määräaika on liian lähellä tarjottavaksi." />
+		<text name="tc_postJob_deadlineTooSoon" text="%s (liian pian tarjottavaksi)" />
+		<text name="tc_postJob_deadlineNote" text="Sen voi tarjota muille yrityksille määräpäivänä klo %s asti." />
 		<text name="tc_postJob_problemNoCompanies" text="Ei ole muita yrityksiä, joille sen voisi tarjota." />
 		<text name="tc_postJob_problemNotOpen" text="Tämä tarjous ei ole enää avoinna." />
 		<text name="tc_postJob_problemNotAsked" text="Tätä tarjousta ei tehty sinulle, tai olet jo vastannut siihen." />
@@ -1409,6 +1414,7 @@
 		<text name="tc_parkingSlotImplementMedium_name" text="Työkoneen pysäköintipaikka (keskikokoinen)" />
 		<text name="tc_parkingSlotImplementLarge_name" text="Työkoneen pysäköintipaikka (suuri)" />
 		<text name="tc_parkingSlotImplementXL_name" text="Työkoneen pysäköintipaikka (XL)" />
+		<text name="tc_parkingSlotImplementXXLLong_name" text="Työkoneen pysäköintipaikka (XXL pitkä)" />
 		<text name="tc_parkingSlotHarvester_name" text="Leikkuupuimurin pysäköintipaikka" />
 		<text name="tc_parkingSlotVehicle_function" text="Merkitsee pysäköintipaikan urakkatöistä palaaville ajoneuvoille (traktorit, kuormaajat, itseliikkuvat koneet) nuolen suuntaan. Työkoneet menevät työkoneiden pysäköintipaikoille ja puimurit puimureiden pysäköintipaikoille. Seiso asetetun paikan päällä valitaksesi, mitä se ottaa. Näkyvissä vain rakennusvalikossa, ellet ota käyttöön Näytä pysäköintipaikat -toimintoa (Oikea Ctrl+P)." />
 		<text name="tc_parkingSlotHarvester_function" text="Merkitsee pysäköintipaikan itseliikkuvalle puimurille (puimuri, rehu- tai juurikaskorjuukone), joka palaa urakkatöistä nuolen suuntaan. Sen pääty menee työkoneen pysäköintipaikkaan. Seiso asetetun paikan päällä valitaksesi, mitä se ottaa. Näkyvissä vain rakennusvalikossa, ellet ota käyttöön Näytä pysäköintipaikat -toimintoa (Oikea Ctrl+P)." />
@@ -2564,9 +2570,9 @@
 		<text name="tc_help_planning_5_title" text="Eräpäivät" />
 		<text name="tc_help_planning_5" text="Työ, jota ei ole valmis eräpäivän loppuun mennessä, epäonnistuu. Katso Laatu, palkka ja epäonnistuneet työt. Päivien muuttaminen kuukaudessa säilyttää jokaisen työn päivämäärän: lokakuussa erääntyvä työ on edelleen erääntymässä lokakuussa." />
 		<text name="tc_help_planning_6_title" text="Omat peltosi" />
-		<text name="tc_help_planning_6" text="Uusi työ laittaa oman henkilökuntasi ja koneesi töihin jollekin omista pelloistasi. Valitse pelto, työ, jonka se voi nyt ottaa (tai vielä kasvavan kasvin sadonkorjuu siitä alkaen, kun sen pitäisi olla valmis), kylvettävä kasvi ja määräaika. Se kohdennetaan kuten mikä tahansa työ, mutta kukaan ei maksa eikä ketään petetä: ei mainetta, ei asiakasta eikä laatupisteitä, eikä mitään menetetä, jos sitä ei tehdä ajoissa. Työryhmä pääsee perille ja takaisin nopeammin, ja työntekijät oppivat silti. Palkattu työryhmä ajaa sadon siiloihisi ja pysähtyy, kun ne ovat täynnä. Peltoa ei valmistella ensin: pöyhintä- tai paalaustyö tarvitsee karhon valmiiksi pellolle. Kyntää ja kultivoida voi milloin tahansa, myös kypsän kasvuston, ja lannoittaa tai kalkita, kunnes pelto on täynnä, mutta lannoite ei tartu kypsään kasvustoon eikä kalkki kasvavaan. Peruuta työ poistaa työn, jota ei ole vielä kohdennettu (Hallitse työtä, jos sen voisi myös tarjota)." />
+		<text name="tc_help_planning_6" text="Uusi työ laittaa oman henkilökuntasi ja koneesi töihin jollekin omista pelloistasi. Valitse pelto, työ (mikä tahansa, jonka se voi saada seuraavan vuoden aikana: kylvö kasvin kuukausina, vielä kasvavan kasvin sadonkorjuu siitä alkaen, kun sen pitäisi olla valmis), kylvettävä kasvi, aikaisin aloitus ja määräaika. Se kohdennetaan kuten mikä tahansa työ, mutta kukaan ei maksa eikä ketään petetä: ei mainetta, ei asiakasta eikä laatupisteitä, eikä mitään menetetä, jos sitä ei tehdä ajoissa. Työryhmä pääsee perille ja takaisin nopeammin, ja työntekijät oppivat silti. Palkattu työryhmä ajaa sadon siiloihisi ja pysähtyy, kun ne ovat täynnä. Peltoa ei valmistella ensin: pöyhintä- tai paalaustyö tarvitsee karhon valmiiksi pellolle. Kyntää ja kultivoida voi milloin tahansa, myös kypsän kasvuston, ja lannoittaa tai kalkita, kunnes pelto on täynnä, mutta lannoite ei tartu kypsään kasvustoon eikä kalkki kasvavaan. Peruuta työ poistaa työn, jota ei ole vielä kohdennettu (Hallitse työtä, jos sen voisi myös tarjota)." />
 		<text name="tc_help_planning_7_title" text="Töiden tarjoaminen muille yrityksille" />
-		<text name="tc_help_planning_7" text="Moninpelissä oman pellon työn voi tarjota muille yrityksille: valitse se työtä luodessa tai käytä Tarjoa työ -toimintoa työlle, jota ei ole kohdennettu. Hinta ehdotetaan työn arvon mukaan, ja voit pyytää vähemmän tai enemmän 10 prosentin portain. Jokainen muu yritys saa tarjouksen Saapuneet-kansioonsa hyväksyttäväksi tai hylättäväksi ilman tinkimistä, ja ensimmäinen hyväksyjä tekee työn. Kun työ on valmis, se laskuttaa sinua, ja kuukautta myöhemmin rahat veloitetaan tililtäsi saldostasi riippumatta. Jos se ylittää määräajan, mitään ei ole maksettavaa. Jos kukaan ei ota työtä (kaikki kieltäytyvät, tai päivää ennen määräaikaa, tai päivänä, jona kasvava kasvi on valmis), saat tiedon ja työ palaa sinulle. Peru tarjous ottaa takaisin tarjouksen, jota kukaan ei ole hyväksynyt. Toisen yrityksen tarjoaman työn ottaminen tuo rahaa ja mainetta kuten mikä tahansa työ, mutta pelto ja sato ovat heidän: mitään ei tuoda tai siivota, ja palkattu työryhmä ajaa sadon heidän siiloihinsa." />
+		<text name="tc_help_planning_7" text="Moninpelissä oman pellon työn voi tarjota muille yrityksille: valitse se työtä luodessa tai käytä Tarjoa työ -toimintoa työlle, jota ei ole kohdennettu. Hinta ehdotetaan työn arvon mukaan, ja voit pyytää vähemmän tai enemmän 10 prosentin portain. Jokainen muu yritys saa tarjouksen Saapuneet-kansioonsa hyväksyttäväksi tai hylättäväksi ilman tinkimistä, ja ensimmäinen hyväksyjä tekee työn. Kun työ on valmis, se laskuttaa sinua, ja kuukautta myöhemmin rahat veloitetaan tililtäsi saldostasi riippumatta. Jos se ylittää määräajan, mitään ei ole maksettavaa. Jos kukaan ei ota työtä (kaikki kieltäytyvät, tai kukaan ei ole ottanut sitä määräpäivän puoleenpäivään mennessä), saat tiedon ja työ palaa sinulle. Peru tarjous ottaa takaisin tarjouksen, jota kukaan ei ole hyväksynyt. Toisen yrityksen tarjoaman työn ottaminen tuo rahaa ja mainetta kuten mikä tahansa työ, mutta pelto ja sato ovat heidän: mitään ei tuoda tai siivota, ja palkattu työryhmä ajaa sadon heidän siiloihinsa." />
 		<text name="tc_help_allocating_title" text="Työryhmän allokointi" />
 		<text name="tc_help_allocating_1" text="Saat työn tehtyä korostamalla sen Työt-välilehdellä ja valitsemalla Kohdista. Valitse työntekijä (tai Tee se itse) ja koneet, jotka se ottaa mukaan: traktori ja työkone, puimuri ja leikkuupöytä, ja sadonkorjuuta ja kuljetusta varten kuljetustraktori ja perävaunu tai kuorma-auto, jossa on oma lava, joka ottaa sadon vastaan. Lietesäiliöön kuuluu levitystanko tai injektori, jonka läpi se levittyy: valitse säiliö, niin siihen kiinnitetty kone tulee mukaan. Samoin maanmuokkauskoneeseen kiinnitetty kylvökone tulee äkeensä kanssa: valitse jompikumpi, niin toinen tulee mukaan." />
 		<text name="tc_help_allocating_2_title" text="Varoitukset" />
@@ -2727,7 +2733,7 @@
 		<text name="tc_help_association_3" text="Perii erääntyneitä laskuja maksutta ja tarjoaa paremmat mahdollisuudet saada rahat takaisin kuin asianajaja. Yhdistykseen liittyminen tai siitä eroaminen muuttaa vakuutusmaksua loppuvuodeksi." />
 		<text name="tc_help_cat_yard" text="Oma pihasi" />
 		<text name="tc_help_parking_title" text="Pysäköintipaikat" />
-		<text name="tc_help_parking_1" text="Työmaalta palaavat koneet pysäköidään pysäköintipaikoille, jotka asetat rakennusvalikon Urakoitsija-välilehdeltä. Ajoneuvopaikat ovat traktoreille, kuormaajille ja itseliikkuville koneille; työkonepaikat työkoneille ja perävaunuille; puimurien paikat puimureille. Niitä on saatavilla kolmessa koossa, ja lisäksi yksi erittäin suuri puimureita tai työkoneita varten on nuolen suuntaan. Pihalla jo olevat koneet voidaan pysäköidä kerralla lokikirjan Ajoneuvot-näkymän Pysäköi kaikki -toiminnolla: kaikki vapaana oleva, joka ei vielä ole paikallaan, irrotettuna, jokainen omaan paikkaansa. Painolastot pysyvät koneessa ja pysäköidään sen mukana. Kun työntekijä ottaa traktorin mukaansa työhön, kaikki siinä olevat, työssä käyttämättä jäävät laitteet (esimerkiksi etukuormaaja) otetaan pois ja pysäköidään, jos vapaa paikka on olemassa, tai jätetään paikoilleen, jos ei ole; paino pysyy paikallaan, ellei työ tarvitse vetokoukkua." />
+		<text name="tc_help_parking_1" text="Työmaalta palaavat koneet pysäköidään pysäköintipaikoille, jotka asetat rakennusvalikon Urakoitsija-välilehdeltä. Ajoneuvopaikat ovat traktoreille, kuormaajille ja itseliikkuville koneille; työkonepaikat työkoneille ja perävaunuille; puimurien paikat puimureille. Niitä on saatavilla kolmessa koossa, ja lisäksi yksi erittäin suuri puimureita tai työkoneita varten ja yksi erittäin pitkä pitkille työkoneille on nuolen suuntaan. Pihalla jo olevat koneet voidaan pysäköidä kerralla lokikirjan Ajoneuvot-näkymän Pysäköi kaikki -toiminnolla: kaikki vapaana oleva, joka ei vielä ole paikallaan, irrotettuna, jokainen omaan paikkaansa. Painolastot pysyvät koneessa ja pysäköidään sen mukana. Kun työntekijä ottaa traktorin mukaansa työhön, kaikki siinä olevat, työssä käyttämättä jäävät laitteet (esimerkiksi etukuormaaja) otetaan pois ja pysäköidään, jos vapaa paikka on olemassa, tai jätetään paikoilleen, jos ei ole; paino pysyy paikallaan, ellei työ tarvitse vetokoukkua." />
 		<text name="tc_help_parking_2_title" text="Pysäköintipaikkojen valinta" />
 		<text name="tc_help_parking_2" text="Seiso asetetun paikan päällä ja paina Shift+R (peliohjaimella määritä se Ohjaimet-valikossa) pitääksesi sen tietyntyyppisille koneille tai tietyille koneille. Ne menevät sinne ensin ja saman tyyppiseen suodattamattomaan paikkaan, kun se on täynnä." />
 		<text name="tc_help_parking_3_title" text="Ei tilaa" />

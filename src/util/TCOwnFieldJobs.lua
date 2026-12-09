@@ -35,10 +35,11 @@
 -- contracts for at one stage (plough and cultivate after a harvest, lime
 -- once it's run out, fertiliser on a growing crop) is offered whenever it
 -- would do something (JOB_TYPES' ownFieldRule, OWN_FIELD_RULES): it's the
--- player's field and crop. Its deadline is the
--- player's pick, from the day it can start (today, or for a harvest the
--- crop's predicted ready day, 010) to the last day it's still doable
--- (isDoableOnDay), at most DEADLINE_MONTHS on.
+-- player's field and crop. Its start and deadline are the player's picks,
+-- anywhere in the next MAX_MONTHS (getLastBookableDay), from the first day
+-- it's doable (isDoableOnDay: in season, a sow job's crop plantable, a
+-- harvest's crop predicted ripe, 010) to the last one before it stops
+-- being. A start after today is the job's readyDay: not allocated before.
 --
 -- Made and cancelled through TCOwnFieldJobEvent (a request with a token,
 -- answered to the requester alone, as 201's agency does). Every machine can
@@ -49,8 +50,10 @@
 
 TCOwnFieldJobs = {}
 
--- How far past the day the work can start a deadline can be, in months.
-TCOwnFieldJobs.DEADLINE_MONTHS = 2
+-- How far ahead a job can be booked: this month and the months after it,
+-- up to the end of the one before this comes round again (so no month's
+-- name stands for two).
+TCOwnFieldJobs.MAX_MONTHS = 12
 
 -- Litres of windrow it takes to be worth a tedder or bale job.
 TCOwnFieldJobs.MIN_WINDROW_LITERS = 500
@@ -128,18 +131,24 @@ function TCOwnFieldJobs.getFields(farmId)
     return fields
 end
 
--- The crops a sow job could sow on a day: every one a sowing machine can sow
--- (allowsSeeding) that's plantable in that day's month, by fruit type index.
-function TCOwnFieldJobs.getSowableCrops(day)
-    local period = TCCalendar.getPeriodFromDay(day)
-    local growthMode = g_currentMission.missionInfo.growthMode
+-- The crops a sow job could sow: every one a sowing machine can sow
+-- (allowsSeeding), by fruit type index. Which months it's plantable in is
+-- getDays' (isDoableOnDay).
+function TCOwnFieldJobs.getSeedableCrops()
     local crops = {}
     for _, fruitType in ipairs(g_fruitTypeManager:getFruitTypes()) do
-        if fruitType.allowsSeeding and fruitType:getIsPlantableInPeriod(growthMode, period) then
+        if fruitType.allowsSeeding then
             table.insert(crops, fruitType.index)
         end
     end
     return crops
+end
+
+-- The last day a job can be booked for (MAX_MONTHS).
+function TCOwnFieldJobs.getLastBookableDay()
+    local today = g_currentMission.environment.currentMonotonicDay
+    local startOfMonth = today - (TCCalendar.getDayInPeriodFromDay(today) - 1)
+    return TCCalendar.addMonths(startOfMonth, TCOwnFieldJobs.MAX_MONTHS) - 1
 end
 
 -- The windrow a worksWindrow job would work on this field and how many
@@ -252,9 +261,11 @@ local function getEligibility(farmId, field, jobDef)
     return TheContractorJobGeneration.isFieldEligible(field, jobDef)
 end
 
--- The days a job of this type could have as its deadline: { readyDay (nil
--- for ready now), firstDay, lastDay, defaultDay }, or nil if it isn't
--- doable on the first. fruitTypeIndex: a sow job's crop.
+-- The days a job of this type could be done on: { readyDay (firstDay if
+-- it's after today, else nil), firstDay, lastDay, defaultDay (a deadline
+-- for a start on firstDay) }, or nil if it's doable on none before
+-- getLastBookableDay. Its start and deadline are picked from firstDay to
+-- lastDay. fruitTypeIndex: a sow job's crop.
 function TCOwnFieldJobs.getDays(field, jobDef, fruitTypeIndex)
     local jobGeneration = g_currentMission.TheContractor.JobGeneration
     local workStart = jobGeneration:getWorkWindowStart(field, jobDef)
@@ -262,18 +273,29 @@ function TCOwnFieldJobs.getDays(field, jobDef, fruitTypeIndex)
         return nil
     end
     local today = g_currentMission.environment.currentMonotonicDay
-    local firstDay = math.max(today, workStart)
-    local cap = TCCalendar.addMonths(firstDay, TCOwnFieldJobs.DEADLINE_MONTHS)
-    local lastDay = jobGeneration:getLastDoableDay(field, jobDef, firstDay, cap, fruitTypeIndex)
-    if lastDay == nil then
+    local cap = TCOwnFieldJobs.getLastBookableDay()
+    local firstDay = nil
+    for day = math.max(today, workStart), cap do
+        if jobGeneration:isDoableOnDay(field, jobDef, day, fruitTypeIndex) then
+            firstDay = day
+            break
+        end
+    end
+    if firstDay == nil then
         return nil
     end
+    local lastDay = jobGeneration:getLastDoableDay(field, jobDef, firstDay, cap, fruitTypeIndex)
     return {
-        readyDay = workStart > today and workStart or nil,
+        readyDay = firstDay > today and firstDay or nil,
         firstDay = firstDay,
         lastDay = lastDay,
-        defaultDay = math.min(lastDay, firstDay + TheContractorJobGeneration.MAX_EXTRA_DAYS),
+        defaultDay = TCOwnFieldJobs.getDefaultDeadline(firstDay, lastDay),
     }
+end
+
+-- The deadline offered first for a start on this day.
+function TCOwnFieldJobs.getDefaultDeadline(startDay, lastDay)
+    return math.min(lastDay, startDay + TheContractorJobGeneration.MAX_EXTRA_DAYS)
 end
 
 -- Vanilla only refreshes an owned field's cached state for its own NPC
@@ -302,7 +324,7 @@ function TCOwnFieldJobs.getOptions(farmId, field)
         if eligible then
             if jobDef.recordsPlannedCrop then
                 local crops = {}
-                for _, fruitTypeIndex in ipairs(TCOwnFieldJobs.getSowableCrops(today)) do
+                for _, fruitTypeIndex in ipairs(TCOwnFieldJobs.getSeedableCrops()) do
                     local days = TCOwnFieldJobs.getDays(field, jobDef, fruitTypeIndex)
                     if days ~= nil then
                         table.insert(crops, { fruitTypeIndex = fruitTypeIndex, days = days })
@@ -347,9 +369,10 @@ function TCOwnFieldJobs.getOption(farmId, field, jobType, fruitTypeIndex)
     return nil
 end
 
--- Why a request for this job can't be had, as an l10n key, or nil and the
--- option it's for (getOption).
-function TCOwnFieldJobs.getRequestProblem(farmId, fieldId, jobType, fruitTypeName, deadlineDay)
+-- Why a request for this job can't be had, as an l10n key, or nil, the
+-- option it's for (getOption) and its start (startDay, or nil for the
+-- first day it's doable).
+function TCOwnFieldJobs.getRequestProblem(farmId, fieldId, jobType, fruitTypeName, deadlineDay, startDay)
     local tc = g_currentMission.TheContractor
     if not tc.Company:hasCompany(farmId) then
         return "tc_ownJob_problemNoCompany"
@@ -370,23 +393,31 @@ function TCOwnFieldJobs.getRequestProblem(farmId, fieldId, jobType, fruitTypeNam
     if deadlineDay == nil or deadlineDay < option.days.firstDay or deadlineDay > option.days.lastDay then
         return "tc_ownJob_problemDeadline"
     end
-    return nil, option
+    startDay = startDay or option.days.firstDay
+    if startDay < option.days.firstDay or startDay > deadlineDay then
+        return "tc_ownJob_problemStart"
+    end
+    return nil, option, startDay
 end
 
 -- Server: makes the job, already accepted. Returns the job, or nil and why
 -- not (getRequestProblem's key). fruitTypeName: a sow job's crop.
 -- pricePercent (204): posted to the other companies as it's made, at that
--- percentage of the suggested price (TCOwnJobPosting).
-function TCOwnFieldJobs.create(farmId, fieldId, jobType, fruitTypeName, deadlineDay, pricePercent)
+-- percentage of the suggested price (TCOwnJobPosting). startDay: the
+-- earliest it may be allocated (nil: the first day it's doable).
+function TCOwnFieldJobs.create(farmId, fieldId, jobType, fruitTypeName, deadlineDay, pricePercent, startDay)
     if not g_currentMission:getIsServer() then
         return nil, "tc_ownJob_problemNotNow"
     end
-    local problem, option = TCOwnFieldJobs.getRequestProblem(farmId, fieldId, jobType, fruitTypeName, deadlineDay)
+    local problem, option
+    problem, option, startDay = TCOwnFieldJobs.getRequestProblem(farmId, fieldId, jobType, fruitTypeName, deadlineDay,
+        startDay)
     if problem ~= nil then
         return nil, problem
     end
+    local readyDay = startDay > g_currentMission.environment.currentMonotonicDay and startDay or nil
     if pricePercent ~= nil then
-        problem = TCOwnJobPosting.getNewPostProblem(farmId, deadlineDay, option.days.readyDay)
+        problem = TCOwnJobPosting.getNewPostProblem(farmId, deadlineDay, readyDay)
         if problem == nil and not TCOwnJobPosting.isValidPercent(pricePercent) then
             problem = "tc_postJob_problemPrice"
         end
@@ -403,7 +434,7 @@ function TCOwnFieldJobs.create(farmId, fieldId, jobType, fruitTypeName, deadline
     local job = tc.Jobs:createJob(farmId, jobType, fieldId, 1, TCCalendar.getPeriodFromDay(deadlineDay),
         TCCalendar.getDayInPeriodFromDay(deadlineDay), 0, tc.JobGeneration:canFulfill(farmId, jobDef, fruitTypeIndex),
         recordedFruitTypeName, deadlineDay, false, nil, TheContractorJobGeneration.getFieldStartState(field, jobDef),
-        nil, nil, nil, nil, nil, option.days.readyDay, nil, nil, nil, nil, true)
+        nil, nil, nil, nil, nil, readyDay, nil, nil, nil, nil, true)
     if job == nil then
         return nil, "tc_ownJob_problemNotNow"
     end
@@ -413,7 +444,7 @@ function TCOwnFieldJobs.create(farmId, fieldId, jobType, fruitTypeName, deadline
     end
     TCLog.info("TheContractor: farm %d made its own job %d (%s%s) on field %d, due day %d%s", farmId, job.id, jobType,
         recordedFruitTypeName ~= nil and (", " .. recordedFruitTypeName) or "", fieldId, deadlineDay,
-        option.days.readyDay ~= nil and string.format(", ready day %d", option.days.readyDay) or "")
+        readyDay ~= nil and string.format(", ready day %d", readyDay) or "")
     if pricePercent ~= nil then
         problem = TCOwnJobPosting.post(farmId, job.id, pricePercent)
         if problem ~= nil then
@@ -464,7 +495,7 @@ end
 function TCOwnFieldJobs.handleRequest(request)
     if request.kind == TCOwnFieldJobs.KIND.CREATE then
         local job, problem = TCOwnFieldJobs.create(request.farmId, request.fieldId, request.jobType,
-            request.fruitTypeName, request.deadlineDay, request.pricePercent)
+            request.fruitTypeName, request.deadlineDay, request.pricePercent, request.startDay)
         return problem, job ~= nil and job.id or nil
     elseif request.kind == TCOwnFieldJobs.KIND.REMOVE then
         return TCOwnFieldJobs.remove(request.farmId, request.jobId), request.jobId
@@ -478,8 +509,8 @@ end
 
 -- Asks the server, and returns the token its answer comes back under
 -- (takeAnswer). The host answers itself straight away. request: { kind,
--- farmId, fieldId, jobType, fruitTypeName, deadlineDay, pricePercent (204:
--- posted as it's made) } to make one, { kind, farmId, jobId } to take one
+-- farmId, fieldId, jobType, fruitTypeName, startDay, deadlineDay,
+-- pricePercent (204: posted as it's made) } to make one, { kind, farmId, jobId } to take one
 -- back or withdraw its post, { kind, farmId, jobId, pricePercent } to post
 -- one.
 function TCOwnFieldJobs.request(request)
@@ -526,7 +557,7 @@ end
 local function getOptionsText(farmId, field)
     local options = TCOwnFieldJobs.getOptions(farmId, field)
     if #options == 0 then
-        return string.format("Field %d has no job it can take now.", field:getId())
+        return string.format("Field %d has no job it can take in the year ahead.", field:getId())
     end
     local lines = { string.format("Field %d can have (tcJob own %d <jobType> [crop] [days to the deadline]):",
         field:getId(), field:getId()) }
@@ -571,7 +602,7 @@ function TCOwnFieldJobs.registerConsoleCommands()
                 end
             end
             if option == nil then
-                return string.format("Field %d can't have a %s job now.\n%s", fieldId, args[2],
+                return string.format("Field %d can't have a %s job in the year ahead.\n%s", fieldId, args[2],
                     getOptionsText(farmId, field))
             end
 

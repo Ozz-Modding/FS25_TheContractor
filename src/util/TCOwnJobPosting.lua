@@ -159,15 +159,22 @@ end
 
 -- When the offers lapse ----------------------------------------------------------------
 
--- The day a post's offers lapse: a harvest still growing as it was posted
--- goes back on its ready day; anything else a day before its deadline
--- (there has to be time to do it). Open while the day's still to come.
--- postedDay: the day it was (or would be) posted.
+-- The day a post's offers lapse, at LAPSE_HOUR: its deadline day, whatever
+-- its start (the user's call: the contractor gets the rest of that day,
+-- and a job booked months ahead stays on offer until then). postedDay:
+-- the day it was (or would be) posted.
+TCOwnJobPosting.LAPSE_HOUR = 12
+
 function TCOwnJobPosting.getLapseDay(job, postedDay)
-    if job.readyDay ~= nil and job.readyDay > postedDay then
-        return math.min(job.readyDay, job.deadlineDay - 1)
-    end
-    return job.deadlineDay - 1
+    return job.deadlineDay
+end
+
+-- Whether the offers have lapsed by this day and hour (now if not given).
+function TCOwnJobPosting.hasLapsed(job, postedDay, day, hour)
+    day = day or getToday()
+    hour = hour or g_currentMission.environment.currentHour or 0
+    local lapseDay = TCOwnJobPosting.getLapseDay(job, postedDay)
+    return lapseDay < day or (lapseDay == day and hour >= TCOwnJobPosting.LAPSE_HOUR)
 end
 
 -- Problems (every machine, the server checks again) ----------------------------------------
@@ -189,7 +196,7 @@ function TCOwnJobPosting.getPostProblem(farmId, job)
     if job.state ~= TheContractorJob.STATE.ACCEPTED then
         return "tc_postJob_problemAllocated"
     end
-    if job.deadlineDay == nil or TCOwnJobPosting.getLapseDay(job, getToday()) <= getToday() then
+    if job.deadlineDay == nil or TCOwnJobPosting.hasLapsed(job, getToday()) then
         return "tc_postJob_problemTooLate"
     end
     if not TCOwnJobPosting.hasOtherCompanies(farmId) then
@@ -201,8 +208,7 @@ end
 -- The same for a job about to be made (TCOwnFieldJobs.create with a
 -- price): its deadline and ready day (nil: ready now).
 function TCOwnJobPosting.getNewPostProblem(farmId, deadlineDay, readyDay)
-    local lapseDay = TCOwnJobPosting.getLapseDay({ deadlineDay = deadlineDay, readyDay = readyDay }, getToday())
-    if lapseDay <= getToday() then
+    if TCOwnJobPosting.hasLapsed({ deadlineDay = deadlineDay, readyDay = readyDay }, getToday()) then
         return "tc_postJob_problemTooLate"
     end
     if not TCOwnJobPosting.hasOtherCompanies(farmId) then
@@ -235,7 +241,7 @@ function TCOwnJobPosting.getAnswerProblem(farmId, job)
     if not getTC().Company:hasCompany(farmId) then
         return "tc_ownJob_problemNoCompany"
     end
-    if TCOwnJobPosting.getLapseDay(job, posting.postedDay) <= getToday() then
+    if TCOwnJobPosting.hasLapsed(job, posting.postedDay) then
         return "tc_postJob_problemTooLate"
     end
     return nil
@@ -543,15 +549,14 @@ function TCOwnJobPosting.onContractorJobMissed(contractorJob)
         TCOwnJobPosting.NOTICE_MONTHS)
 end
 
--- Daily (server): open posts whose offers have lapsed come back.
-function TCOwnJobPosting.onDayChanged()
-    local today = getToday()
+-- Hourly (server): open posts whose offers have lapsed come back.
+function TCOwnJobPosting.onHourChanged()
     local lapsed = {}
     for _, farmJobs in pairs(getTC().Jobs.jobsByFarm) do
         for _, job in pairs(farmJobs) do
             local posting = job.posting
             if posting ~= nil and posting.state == TCOwnJobPosting.STATE.OPEN and not job:isTerminal() and
-                    TCOwnJobPosting.getLapseDay(job, posting.postedDay) <= today then
+                    TCOwnJobPosting.hasLapsed(job, posting.postedDay) then
                 table.insert(lapsed, job)
             end
         end
@@ -564,7 +569,7 @@ end
 
 function TCOwnJobPosting.install()
     if isServer() then
-        g_messageCenter:subscribe(MessageType.DAY_CHANGED, TCOwnJobPosting.onDayChanged, TCOwnJobPosting)
+        g_messageCenter:subscribe(MessageType.HOUR_CHANGED, TCOwnJobPosting.onHourChanged, TCOwnJobPosting)
     end
 end
 
@@ -853,10 +858,10 @@ local function describePost(job)
     if posting == nil then
         return string.format("Job %d isn't posted.", job.id)
     end
-    local lines = { string.format("Job %d (%s on %s): %s at %d%% (%s), lapses day %d.", job.id, job.jobType,
+    local lines = { string.format("Job %d (%s on %s): %s at %d%% (%s), lapses day %d at %02d:00.", job.id, job.jobType,
         job:getLocationText(), posting.state, posting.pricePercent,
         g_i18n:formatMoney(TCOwnJobPosting.getShownPrice(job), 0, true, true),
-        TCOwnJobPosting.getLapseDay(job, posting.postedDay)) }
+        TCOwnJobPosting.getLapseDay(job, posting.postedDay), TCOwnJobPosting.LAPSE_HOUR) }
     for _, farmId in ipairs(posting.askedFarmIds) do
         local answer = posting.declinedBy[farmId] and "declined" or "not answered"
         if posting.contractorFarmId == farmId then

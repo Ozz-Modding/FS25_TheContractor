@@ -327,12 +327,12 @@ Job 7 is accepted. It can go to: allocated, missed
 
 ### `tcJob own <fieldId> [jobType] [crop] [days]`
 
-Work on one of your own fields. With just a field, lists the jobs that field can have now and the days each could be due (for sow, the crops it can be sown with). With a job type, makes that job: already accepted, and for nobody (no pay, reputation, customer or quality score).
+Work on one of your own fields. With just a field, lists the jobs that field can have in the year ahead and the days each could be done on (for sow, the crops it can be sown with). With a job type, makes that job: already accepted, and for nobody (no pay, reputation, customer or quality score). It can start on the first of those days (the New job button in the Jobs tab also lets you pick a later start).
 
 | Argument | Meaning |
 |---|---|
 | `fieldId` | One of your fields, by its number on the map. |
-| `jobType` | A job type the field can have now (the list above). |
+| `jobType` | A job type the field can have (the list above). |
 | `crop` | Sow only: the crop, by name, from the list above. |
 | `days` | Days after the first possible day it's due. Default: a couple of days on, within what's doable. |
 
@@ -343,7 +343,7 @@ tcJob own 12 sow wheat 5
 
 ### `tcJob post <jobId> [percent]`
 
-Posts one of your own-field jobs (`tcJob own`) to the other companies in the game, the same as Post job in the Jobs tab. Every other farm with a company gets the offer in its Inbox; the first to accept does it and invoices you once it's done, taken from your account a month later. It has to be accepted but not allocated, with at least a day before the offers would lapse, and there has to be another company. Prints the post: its price, the day the offers lapse, and each company's answer so far.
+Posts one of your own-field jobs (`tcJob own`) to the other companies in the game, the same as Post job in the Jobs tab. Every other farm with a company gets the offer in its Inbox; the first to accept does it and invoices you once it's done, taken from your account a month later. It has to be accepted but not allocated, before its offers would lapse (midday on its deadline day), and there has to be another company. Prints the post: its price, the day the offers lapse, and each company's answer so far.
 
 | Argument | Meaning |
 |---|---|
@@ -356,7 +356,7 @@ tcJob post 41 120
 ```
 
 ```
-Job 41 (harvest on 12): open at 120% (£14,520), lapses day 212.
+Job 41 (harvest on 12): open at 120% (£14,520), lapses day 212 at 12:00.
   farm 2 (Hill Contracting): not answered
   farm 3 (Smith & Sons): not answered
 ```

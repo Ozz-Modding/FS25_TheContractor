@@ -128,15 +128,19 @@ function TCCropPrediction.isHarvestReadyOnDay(field, absoluteDay)
         return false
     end
 
-    for day = today + 1, absoluteDay do
-        if TCCalendar.getDayInPeriodFromDay(day) == 1 then
-            local periodInfo = growthData.periods[TCCalendar.getPeriodFromDay(day - 1)]
-            local nextState = periodInfo ~= nil and periodInfo.growthMapping ~= nil and periodInfo.growthMapping[state] or nil
-            if nextState == nil then
-                return false
-            end
-            state = nextState
+    -- Each month that ends before the day applies its own mapping, as the
+    -- next begins: a walk by month, not by day (204's own jobs ask about
+    -- every day of a year ahead).
+    local todayPeriodIndex = TCCalendar.getDayInfo(today)
+    local targetPeriodIndex = TCCalendar.getDayInfo(absoluteDay)
+    for periodIndex = todayPeriodIndex, targetPeriodIndex - 1 do
+        local period = (periodIndex - 1) % Environment.PERIODS_IN_YEAR + 1
+        local periodInfo = growthData.periods[period]
+        local nextState = periodInfo ~= nil and periodInfo.growthMapping ~= nil and periodInfo.growthMapping[state] or nil
+        if nextState == nil then
+            return false
         end
+        state = nextState
     end
 
     return fruitType:getIsHarvestReady(state)

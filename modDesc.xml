@@ -91,6 +91,7 @@ Credits:
         <storeItem xmlFilename="xml/parkingSlotImplementMedium.xml" />
         <storeItem xmlFilename="xml/parkingSlotImplementLarge.xml" />
         <storeItem xmlFilename="xml/parkingSlotImplementXL.xml" />
+        <storeItem xmlFilename="xml/parkingSlotImplementXXLLong.xml" />
         <storeItem xmlFilename="xml/parkingSlotHarvester.xml" />
         <storeItem xmlFilename="xml/standingSpot.xml" />
         <storeItem xmlFilename="xml/seatSpot.xml" />

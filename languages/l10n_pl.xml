@@ -190,7 +190,9 @@
 		<text name="tc_ownJob_pickType" text="Co należy zrobić na polu %s?" />
 		<text name="tc_ownJob_pickCrop" text="Jakie rośliny należy zasiać? Można je zasiać w tym miesiącu." />
 		<text name="tc_ownJob_pickDeadline" text="Do kiedy powinno to być zrobione?" />
-		<text name="tc_ownJob_readyNote" text="Uprawa powinna być gotowa z %s: nie można jej przydzielić wcześniej." />
+		<text name="tc_ownJob_readyNote" text="Nie można go przydzielić przed %s." />
+		<text name="tc_ownJob_pickStart" text="Od kiedy można zacząć?" />
+		<text name="tc_ownJob_earliestNote" text="Najwcześniej można to zrobić %s." />
 		<text name="tc_ownJob_fieldOption" text="Pole %s (%s)" />
 		<text name="tc_ownJob_fieldOptionBare" text="Pole %s" />
 		<text name="tc_ownJob_typeReady" text="%s, gotowe z %s" />
@@ -208,6 +210,7 @@
 		<text name="tc_ownJob_problemNoCompany" text="Najpierw potrzebujesz firmy." />
 		<text name="tc_ownJob_problemNotNow" text="W tym polu nie ma teraz tego zlecenia." />
 		<text name="tc_ownJob_problemDeadline" text="Ten termin przypada poza dniami, w których zlecenie może zostać wykonane." />
+		<text name="tc_ownJob_problemStart" text="Ten start wypada poza dniami, w których można wykonać zadanie, albo po terminie." />
 		<text name="tc_ownJob_problemGone" text="To zadanie zostało anulowane." />
 		<text name="tc_ownJob_problemNotOwnField" text="Można anulować tylko zadanie na własnym polu." />
 		<text name="tc_ownJob_problemRemoveState" text="Cofnij przydział zadania przed jego odzyskaniem." />
@@ -229,7 +232,7 @@
 		<text name="tc_postJob_chipTakenProgress" text="Przyjęte %d%%" />
 		<text name="tc_postJob_detailContractor" text="Wykonawca" />
 		<text name="tc_postJob_answersValue" text="Jeszcze nieprzyjęte (%d z %d odmówiło)" />
-		<text name="tc_postJob_noteOpen" text="Zlecone innym firmom. Jeśli nikt go nie przyjmie do %s, znów będzie twoje." />
+		<text name="tc_postJob_noteOpen" text="Zlecone innym firmom. Jeśli nikt go nie przyjmie do %s, godz. %s, znów będzie twoje." />
 		<text name="tc_postJob_noteTaken" text="Wykonuje je inna firma. Po zakończeniu wystawi ci fakturę, a kwota zostanie pobrana z twojego konta miesiąc później." />
 		<text name="tc_postJob_noteReturned" text="Nikt nie przyjął twojego zlecenia: możesz wykonać je sam albo zlecić ponownie." />
 		<text name="tc_postJob_noteContractor" text="Dla %s, na ich własnym polu: nic nie jest rozkładane ani zabierane, a wynajęta ekipa wozi plony do ich silosów. Fakturowane po zakończeniu, płatne miesiąc później." />
@@ -255,7 +258,9 @@
 		<text name="tc_postJob_formerFarm" text="Gospodarstwo, którego już nie ma" />
 		<text name="tc_postJob_problemPosted" text="To zadanie jest zlecone innym firmom." />
 		<text name="tc_postJob_problemAllocated" text="Zlecić można tylko zadanie, które nie jest przydzielone." />
-		<text name="tc_postJob_problemTooLate" text="Do terminu zostało za mało czasu (albo plon jest gotowy), by je zlecić." />
+		<text name="tc_postJob_problemTooLate" text="Do terminu zostało za mało czasu, by je zlecić." />
+		<text name="tc_postJob_deadlineTooSoon" text="%s (za wcześnie, by zlecić)" />
+		<text name="tc_postJob_deadlineNote" text="Można je zlecić innym firmom do godz. %s w dniu terminu." />
 		<text name="tc_postJob_problemNoCompanies" text="Nie ma innej firmy, której można by je zlecić." />
 		<text name="tc_postJob_problemNotOpen" text="To zlecenie nie jest już otwarte." />
 		<text name="tc_postJob_problemNotAsked" text="To zlecenie nie było skierowane do ciebie albo już na nie odpowiedziałeś." />
@@ -1409,6 +1414,7 @@
 		<text name="tc_parkingSlotImplementMedium_name" text="Miejsce parkingowe dla narzędzi (średnie)" />
 		<text name="tc_parkingSlotImplementLarge_name" text="Miejsce parkingowe dla narzędzi (duże)" />
 		<text name="tc_parkingSlotImplementXL_name" text="Miejsce parkingowe dla narzędzi (XL)" />
+		<text name="tc_parkingSlotImplementXXLLong_name" text="Miejsce parkingowe dla narzędzi (XXL długie)" />
 		<text name="tc_parkingSlotHarvester_name" text="Miejsce parkingowe dla kombajnu" />
 		<text name="tc_parkingSlotVehicle_function" text="Oznacza miejsce parkingowe dla pojazdów (traktorów, ładowarek, maszyn samojezdnych) wracających z prac kontraktowych, zwróconych w stronę strzałki. Narzędzia wjeżdżają na miejsca parkingowe dla narzędzi, a kombajny na miejsca parkingowe dla kombajnów. Stań na wyznaczonym miejscu, aby wybrać miejsce parkingowe. Widoczne tylko w menu budowy, chyba że włączysz opcję „Pokaż miejsca parkingowe” (Prawy Ctrl+P)." />
 		<text name="tc_parkingSlotHarvester_function" text="Oznacza miejsce parkingowe dla samojezdnego kombajnu zbożowego (kombajnu zbożowego, sieczkarni lub kombajnu do buraków) wracającego z prac kontraktowych, zwróconego w stronę strzałki. Jego nagłówek trafia na miejsce parkingowe dla narzędzi. Stań w wyznaczonym miejscu, aby wybrać, co ma być użyte. Widoczne tylko w menu budowy, chyba że włączysz opcję „Pokaż miejsca parkingowe” (Prawy Ctrl+P)." />
@@ -2564,9 +2570,9 @@
 		<text name="tc_help_planning_5_title" text="Terminy" />
 		<text name="tc_help_planning_5" text="Zadanie nieukończone do końca terminu kończy się niepowodzeniem. Zobacz Jakość, wynagrodzenie i nieudane zlecenia. Zmiana dni w miesiącu zachowuje datę każdego zlecenia: zlecenie z terminem wykonania w październiku nadal będzie z terminem wykonania w październiku." />
 		<text name="tc_help_planning_6_title" text="Twoje własne pola" />
-		<text name="tc_help_planning_6" text="Nowe zadanie kieruje twoich pracowników i maszyny do pracy na jednym z twoich pól. Wybierz pole, pracę, którą można na nim teraz wykonać (lub zbiór uprawy, która jeszcze rośnie, od kiedy powinna być gotowa), uprawę do siewu i termin. Przydziela się je jak każde inne zadanie, ale nikt nie płaci i nikt nie jest zawiedziony: bez reputacji, bez klienta i bez oceny jakości, a nic nie tracisz, jeśli nie zostanie wykonane na czas. Ekipa szybciej dojeżdża i wraca, a pracownicy i tak się uczą. Wynajęta ekipa wozi plony do twoich silosów i zatrzymuje się, gdy są pełne. Na polu nic nie jest robione wcześniej: przetrząsacz lub prasa wymagają, by pokos już tam leżał. Orać i kultywatorować można w każdej chwili, nawet dojrzałą uprawę, a nawozić lub wapnować, dopóki pole nie jest na maksimum, ale nawóz nie działa na dojrzałą uprawę, a wapno na rosnącą. Anuluj zadanie usuwa zadanie, które nie zostało jeszcze przydzielone (Zarządzaj zadaniem, gdy można je też zlecić)." />
+		<text name="tc_help_planning_6" text="Nowe zadanie kieruje twoich pracowników i maszyny do pracy na jednym z twoich pól. Wybierz pole, pracę (wszystko, co można na nim wykonać w ciągu najbliższego roku: siew w miesiącach danej uprawy, zbiór uprawy, która jeszcze rośnie, od kiedy powinna być gotowa), uprawę do siewu, najwcześniejszy start i termin. Przydziela się je jak każde inne zadanie, ale nikt nie płaci i nikt nie jest zawiedziony: bez reputacji, bez klienta i bez oceny jakości, a nic nie tracisz, jeśli nie zostanie wykonane na czas. Ekipa szybciej dojeżdża i wraca, a pracownicy i tak się uczą. Wynajęta ekipa wozi plony do twoich silosów i zatrzymuje się, gdy są pełne. Na polu nic nie jest robione wcześniej: przetrząsacz lub prasa wymagają, by pokos już tam leżał. Orać i kultywatorować można w każdej chwili, nawet dojrzałą uprawę, a nawozić lub wapnować, dopóki pole nie jest na maksimum, ale nawóz nie działa na dojrzałą uprawę, a wapno na rosnącą. Anuluj zadanie usuwa zadanie, które nie zostało jeszcze przydzielone (Zarządzaj zadaniem, gdy można je też zlecić)." />
 		<text name="tc_help_planning_7_title" text="Zlecanie pracy innym firmom" />
-		<text name="tc_help_planning_7" text="W trybie wieloosobowym zadanie na własnym polu można zamiast tego zlecić innym firmom: wybierz to przy tworzeniu zadania albo użyj Zleć zadanie przy zadaniu, które nie jest przydzielone. Cena jest sugerowana na podstawie wartości pracy, a możesz żądać mniej lub więcej w krokach po 10%. Każda inna firma dostaje ofertę do skrzynki odbiorczej, by ją przyjąć lub odrzucić, bez targowania się, a wykonuje ją pierwsza, która przyjmie. Po zakończeniu wystawia ci fakturę, a miesiąc później pieniądze są pobierane z twojego konta, niezależnie od salda. Jeśli nie zdąży przed terminem, nic nie jest należne. Jeśli nikt go nie przyjmie (wszyscy odmówią, albo dzień przed terminem, albo w dniu, gdy rosnąca uprawa będzie gotowa), dostaniesz wiadomość, a zadanie znów będzie twoje. Wycofaj zlecenie cofa zlecenie, którego nikt nie przyjął. Przyjęcie zlecenia innej firmy jest płatne i daje reputację jak każde zadanie, ale ich pole i uprawa należą do nich: nic nie jest rozkładane ani sprzątane, a wynajęta ekipa wozi plony do ich silosów." />
+		<text name="tc_help_planning_7" text="W trybie wieloosobowym zadanie na własnym polu można zamiast tego zlecić innym firmom: wybierz to przy tworzeniu zadania albo użyj Zleć zadanie przy zadaniu, które nie jest przydzielone. Cena jest sugerowana na podstawie wartości pracy, a możesz żądać mniej lub więcej w krokach po 10%. Każda inna firma dostaje ofertę do skrzynki odbiorczej, by ją przyjąć lub odrzucić, bez targowania się, a wykonuje ją pierwsza, która przyjmie. Po zakończeniu wystawia ci fakturę, a miesiąc później pieniądze są pobierane z twojego konta, niezależnie od salda. Jeśli nie zdąży przed terminem, nic nie jest należne. Jeśli nikt go nie przyjmie (wszyscy odmówią, albo nikt go nie przyjmie do południa w dniu terminu), dostaniesz wiadomość, a zadanie znów będzie twoje. Wycofaj zlecenie cofa zlecenie, którego nikt nie przyjął. Przyjęcie zlecenia innej firmy jest płatne i daje reputację jak każde zadanie, ale ich pole i uprawa należą do nich: nic nie jest rozkładane ani sprzątane, a wynajęta ekipa wozi plony do ich silosów." />
 		<text name="tc_help_allocating_title" text="Przydzielanie załogi" />
 		<text name="tc_help_allocating_1" text="Aby wykonać zadanie, zaznacz je na karcie Zadania i wybierz Przydziel. Wybierz pracownika (lub Zrób to sam) i maszyny do wykonania: ciągnik z narzędziem, kombajn i heder, a do zbioru i transportu ciągnik transportowy z przyczepą lub ciężarówkę z własną platformą, która zabiera plon. Zbiornik na gnojowicę jest wyposażony w listwę dozującą lub inżektor, przez który jest rozprowadzany: wybierz zbiornik, a ten do niego dołączony również. Podobnie siewnik montowany na bronie wirnikowej jest wyposażony w bronę: wybierz jeden z nich, a drugi również." />
 		<text name="tc_help_allocating_2_title" text="Ostrzeżenia" />
@@ -2727,7 +2733,7 @@
 		<text name="tc_help_association_3" text="Bezpłatne dochodzenie zaległych faktur, z większymi szansami na odzyskanie pieniędzy niż w przypadku usług prawnika. Dołączenie do stowarzyszenia lub opuszczenie go powoduje zmianę jego cennika na resztę roku." />
 		<text name="tc_help_cat_yard" text="Twoje podwórze" />
 		<text name="tc_help_parking_title" text="Miejsca parkingowe" />
-		<text name="tc_help_parking_1" text="Maszyny wracające z pracy są parkowane na miejscach parkingowych, które ustawia się w zakładce „Zleceniodawca” w menu budowy. Miejsca na pojazdy to traktory, ładowarki i maszyny samojezdne; miejsca na narzędzia to narzędzia i przyczepy; miejsca na kombajny to kombajny. Dostępne są w trzech rozmiarach, plus jeden bardzo duży, przeznaczony dla kombajnów lub narzędzi, i są skierowane w stronę strzałki. Maszyny, które już znajdują się na placu budowy, można zaparkować jednocześnie za pomocą opcji „Zaparkuj wszystkie” w widoku „Pojazdy” w dzienniku pokładowym: wszystko, co jest wolne, a co nie jest jeszcze w miejscu, odczepione, każde w swoim rodzaju miejscu. Obciążniki balastowe pozostają na maszynie i są parkowane razem z nią. Kiedy pracownik wyjeżdża ciągnikiem na zadanie, wszystko, czego nie używa (np. ładowacz czołowy), jest zdejmowane i parkowane, jeśli jest wolne miejsce, lub pozostawiane na swoim miejscu, jeśli nie; obciążnik pozostaje na maszynie, chyba że zadanie wymaga zaczepienia." />
+		<text name="tc_help_parking_1" text="Maszyny wracające z pracy są parkowane na miejscach parkingowych, które ustawia się w zakładce „Zleceniodawca” w menu budowy. Miejsca na pojazdy to traktory, ładowarki i maszyny samojezdne; miejsca na narzędzia to narzędzia i przyczepy; miejsca na kombajny to kombajny. Dostępne są w trzech rozmiarach, plus jeden bardzo duży, przeznaczony dla kombajnów lub narzędzi, i jeden bardzo długi dla długich narzędzi, i są skierowane w stronę strzałki. Maszyny, które już znajdują się na placu budowy, można zaparkować jednocześnie za pomocą opcji „Zaparkuj wszystkie” w widoku „Pojazdy” w dzienniku pokładowym: wszystko, co jest wolne, a co nie jest jeszcze w miejscu, odczepione, każde w swoim rodzaju miejscu. Obciążniki balastowe pozostają na maszynie i są parkowane razem z nią. Kiedy pracownik wyjeżdża ciągnikiem na zadanie, wszystko, czego nie używa (np. ładowacz czołowy), jest zdejmowane i parkowane, jeśli jest wolne miejsce, lub pozostawiane na swoim miejscu, jeśli nie; obciążnik pozostaje na maszynie, chyba że zadanie wymaga zaczepienia." />
 		<text name="tc_help_parking_2_title" text="Wybieranie miejsc parkingowych" />
 		<text name="tc_help_parking_2" text="Stań w wyznaczonym miejscu i naciśnij Shift+R (na padzie przypisz go w Sterowaniu), aby zachować je dla niektórych typów maszyn lub konkretnych maszyn. Maszyny te są tam umieszczane jako pierwsze, a następnie, gdy są zapełnione, trafiają do niefiltrowanego miejsca tego samego typu." />
 		<text name="tc_help_parking_3_title" text="Brak miejsca" />

@@ -190,7 +190,9 @@
 		<text name="tc_ownJob_pickType" text="Hvad skal der gøres på mark %s?" />
 		<text name="tc_ownJob_pickCrop" text="Hvilken afgrøde skal sås? Disse kan sås i denne måned." />
 		<text name="tc_ownJob_pickDeadline" text="Hvornår skal det være færdigt?" />
-		<text name="tc_ownJob_readyNote" text="Afgrøden skal være klar fra %s: den kan ikke allokeres før da." />
+		<text name="tc_ownJob_readyNote" text="Det kan ikke allokeres før %s." />
+		<text name="tc_ownJob_pickStart" text="Hvornår kan det begynde?" />
+		<text name="tc_ownJob_earliestNote" text="Det kan tidligst gøres %s." />
 		<text name="tc_ownJob_fieldOption" text="Mark %s (%s)" />
 		<text name="tc_ownJob_fieldOptionBare" text="Mark %s" />
 		<text name="tc_ownJob_typeReady" text="%s, klar fra %s" />
@@ -208,6 +210,7 @@
 		<text name="tc_ownJob_problemNoCompany" text="Du har brug for et firma først." />
 		<text name="tc_ownJob_problemNotNow" text="Feltet kan ikke have det job nu." />
 		<text name="tc_ownJob_problemDeadline" text="Den deadline ligger uden for de dage, jobbet kan udføres." />
+		<text name="tc_ownJob_problemStart" text="Den start ligger uden for de dage, jobbet kan udføres, eller efter fristen." />
 		<text name="tc_ownJob_problemGone" text="Det job er væk." />
 		<text name="tc_ownJob_problemNotOwnField" text="Kun et job på din egen mark kan annulleres." />
 		<text name="tc_ownJob_problemRemoveState" text="Fjern allokeringen af jobbet, før du tager det tilbage." />
@@ -229,7 +232,7 @@
 		<text name="tc_postJob_chipTakenProgress" text="Overdraget %d%%" />
 		<text name="tc_postJob_detailContractor" text="Entreprenør" />
 		<text name="tc_postJob_answersValue" text="Ikke taget endnu (%d af %d har afvist)" />
-		<text name="tc_postJob_noteOpen" text="Udbudt til de andre virksomheder. Hvis ingen tager det inden %s, er det dit at gøre igen." />
+		<text name="tc_postJob_noteOpen" text="Udbudt til de andre virksomheder. Hvis ingen tager det inden %s kl. %s, er det dit at gøre igen." />
 		<text name="tc_postJob_noteTaken" text="En anden virksomhed udfører det. De fakturerer dig, når det er færdigt, og beløbet trækkes fra din konto en måned senere." />
 		<text name="tc_postJob_noteReturned" text="Ingen tog dit udbud: det er dit at gøre eller udbyde igen." />
 		<text name="tc_postJob_noteContractor" text="For %s, på deres egen mark: intet lægges ud eller fjernes, og et hyret mandskab kører høsten til deres siloer. Faktureres, når det er færdigt, og betales en måned senere." />
@@ -255,7 +258,9 @@
 		<text name="tc_postJob_formerFarm" text="En gård, der ikke længere findes" />
 		<text name="tc_postJob_problemPosted" text="Det job er udbudt til de andre virksomheder." />
 		<text name="tc_postJob_problemAllocated" text="Kun et job, der ikke er tildelt, kan udbydes." />
-		<text name="tc_postJob_problemTooLate" text="Det er for tæt på fristen (eller afgrøden er klar) til at udbyde det." />
+		<text name="tc_postJob_problemTooLate" text="Det er for tæt på fristen til at udbyde det." />
+		<text name="tc_postJob_deadlineTooSoon" text="%s (for tidligt til at udbyde)" />
+		<text name="tc_postJob_deadlineNote" text="Det kan udbydes til de andre virksomheder indtil kl. %s på fristens dag." />
 		<text name="tc_postJob_problemNoCompanies" text="Der er ingen anden virksomhed at udbyde det til." />
 		<text name="tc_postJob_problemNotOpen" text="Det udbud er ikke længere åbent." />
 		<text name="tc_postJob_problemNotAsked" text="Det udbud blev ikke tilbudt dig, eller du har allerede svaret." />
@@ -1409,6 +1414,7 @@
 		<text name="tc_parkingSlotImplementMedium_name" text="Parkeringsplads til redskab (mellem)" />
 		<text name="tc_parkingSlotImplementLarge_name" text="Parkeringsplads til redskab (stor)" />
 		<text name="tc_parkingSlotImplementXL_name" text="Parkeringsplads til redskab (XL)" />
+		<text name="tc_parkingSlotImplementXXLLong_name" text="Parkeringsplads til redskab (XXL lang)" />
 		<text name="tc_parkingSlotHarvester_name" text="Parkeringsplads til høstmaskine" />
 		<text name="tc_parkingSlotVehicle_function" text="Markerer en parkeringsplads til køretøjer (traktorer, læssere, selvkørende maskiner), der kommer tilbage fra kontraktarbejde, vendt mod pilen. Redskaber skal ind i redskabsparkeringspladser, og høstmaskiner skal ind i høstmaskinens parkeringspladser. Stil dig i en placeret plads for at vælge, hvad den skal bruge. Kun synlig i byggemenuen, medmindre du aktiverer Vis parkeringspladser (Højre Ctrl+P)." />
 		<text name="tc_parkingSlotHarvester_function" text="Markerer en parkeringsplads til en selvkørende høstmaskine (mejetærsker, foder- eller roeoptager), der kommer tilbage fra kontraktarbejde og vender mod pilen. Dens skærebord skal ind i en redskabsparkeringsplads. Stil dig i en placeret plads for at vælge, hvad den skal bruge. Kun synlig i byggemenuen, medmindre du aktiverer Vis parkeringspladser (Højre Ctrl+P)." />
@@ -2564,9 +2570,9 @@
 		<text name="tc_help_planning_5_title" text="Forfaldsdatoer" />
 		<text name="tc_help_planning_5" text="Et job, der ikke er færdigt ved udgangen af dets forfaldsdato, mislykkes. Se Kvalitet, løn og mislykkede job. Ændring af dagene pr. måned bevarer datoen for hvert job: et job, der forfalder i oktober, forfalder stadig i oktober." />
 		<text name="tc_help_planning_6_title" text="Dine egne marker" />
-		<text name="tc_help_planning_6" text="Nyt job sætter dine egne medarbejdere og maskiner i gang på en af dine egne marker. Vælg marken, det arbejde, den kan få nu (eller høst af en afgrøde, der stadig vokser, fra når den burde være klar), afgrøden til såning, og hvornår det skal være færdigt. Det tildeles som ethvert andet job, men ingen betaler, og ingen bliver skuffet: intet omdømme, ingen kunde og ingen kvalitetsscore, og intet tabt, hvis det ikke bliver gjort i tide. Holdet kommer hurtigere frem og tilbage, og arbejderne lærer stadig af det. Et hyret mandskab kører høsten til dine siloer og stopper, når de er fulde. Der gøres intet ved marken først: et job med vender eller ballepresser kræver, at skåret allerede ligger der. Pløjning og kultivering kan udføres når som helst, også ned i en moden afgrøde, og gødskning eller kalkning indtil marken er fyldt op, men gødning virker ikke på en moden afgrøde og kalk ikke på en voksende. Annuller job fjerner et, der endnu ikke er tildelt (Administrer job, når det også kan udbydes)." />
+		<text name="tc_help_planning_6" text="Nyt job sætter dine egne medarbejdere og maskiner i gang på en af dine egne marker. Vælg marken, arbejdet (alt, hvad den kan få inden for det næste år: såning i afgrødens måneder, høst af en afgrøde, der stadig vokser, fra når den burde være klar), afgrøden til såning, hvornår det tidligst kan begynde, og hvornår det skal være færdigt. Det tildeles som ethvert andet job, men ingen betaler, og ingen bliver skuffet: intet omdømme, ingen kunde og ingen kvalitetsscore, og intet tabt, hvis det ikke bliver gjort i tide. Holdet kommer hurtigere frem og tilbage, og arbejderne lærer stadig af det. Et hyret mandskab kører høsten til dine siloer og stopper, når de er fulde. Der gøres intet ved marken først: et job med vender eller ballepresser kræver, at skåret allerede ligger der. Pløjning og kultivering kan udføres når som helst, også ned i en moden afgrøde, og gødskning eller kalkning indtil marken er fyldt op, men gødning virker ikke på en moden afgrøde og kalk ikke på en voksende. Annuller job fjerner et, der endnu ikke er tildelt (Administrer job, når det også kan udbydes)." />
 		<text name="tc_help_planning_7_title" text="Udbyd arbejde til andre virksomheder" />
-		<text name="tc_help_planning_7" text="I multiplayer kan et job på din egen mark i stedet udbydes til de andre virksomheder: vælg det, når du opretter jobbet, eller brug Udbyd job på et, der ikke er tildelt. Der foreslås en pris ud fra, hvad arbejdet er værd, og du kan bede om mindre eller mere i trin på 10 %. Alle andre virksomheder får tilbuddet i deres indbakke til at acceptere eller afvise uden forhandling, og den første, der accepterer, gør det. Når det er færdigt, fakturerer de dig, og en måned senere trækkes pengene fra din konto, uanset din saldo. Hvis de overskrider fristen, skyldes der intet. Hvis ingen tager det (alle afviser, eller en dag før fristen, eller den dag en voksende afgrøde er klar), får du besked, og det er dit at gøre igen. Træk udbud tilbage tager et tilbage, som ingen har accepteret. At påtage sig en anden virksomheds udbudte job betaler og giver omdømme som ethvert job, men deres mark og afgrøde er deres: intet lægges ud eller ryddes op, og et hyret mandskab kører høsten til deres siloer." />
+		<text name="tc_help_planning_7" text="I multiplayer kan et job på din egen mark i stedet udbydes til de andre virksomheder: vælg det, når du opretter jobbet, eller brug Udbyd job på et, der ikke er tildelt. Der foreslås en pris ud fra, hvad arbejdet er værd, og du kan bede om mindre eller mere i trin på 10 %. Alle andre virksomheder får tilbuddet i deres indbakke til at acceptere eller afvise uden forhandling, og den første, der accepterer, gør det. Når det er færdigt, fakturerer de dig, og en måned senere trækkes pengene fra din konto, uanset din saldo. Hvis de overskrider fristen, skyldes der intet. Hvis ingen tager det (alle afviser, eller ingen har taget det inden middag på fristens dag), får du besked, og det er dit at gøre igen. Træk udbud tilbage tager et tilbage, som ingen har accepteret. At påtage sig en anden virksomheds udbudte job betaler og giver omdømme som ethvert job, men deres mark og afgrøde er deres: intet lægges ud eller ryddes op, og et hyret mandskab kører høsten til deres siloer." />
 		<text name="tc_help_allocating_title" text="Tildeling af et hold" />
 		<text name="tc_help_allocating_1" text="For at få et job udført skal du markere det på fanen Job og vælge Alloker. Vælg en arbejder (eller Gør det selv) og de maskiner, der skal tages: en traktor og redskab, en mejetærsker og skærebord, og til høst og transport en transporttraktor og trailer, eller i stedet en lastbil med eget lad, der tager afgrøden. En gylletank følger med den dryppebjælke eller nedsprøjtningsdyse, den spreder igennem: vælg tanken, og den, der er koblet til den, kommer også. Ligeledes følger en såmaskine, der er monteret på en rotorharve, med sin harve: vælg den ene, og den anden kommer også." />
 		<text name="tc_help_allocating_2_title" text="Advarsler" />
@@ -2727,7 +2733,7 @@
 		<text name="tc_help_association_3" text="Forfølger forfaldne fakturaer gratis, med bedre chancer for at få pengene inddrevet end en advokat. Indmeldelse eller udmeldelse af foreningen ændrer prisen for resten af året." />
 		<text name="tc_help_cat_yard" text="Din gård" />
 		<text name="tc_help_parking_title" text="Parkeringspladser" />
-		<text name="tc_help_parking_1" text="Maskiner, der er tilbage fra et job, parkeres i parkeringspladser, som du placerer fra fanen Entreprenør i byggemenuen. Køretøjspladser tager traktorer, læssere og selvkørende maskiner; redskabspladser tager redskaber og trailere; høstmaskinepladser tager høstmaskiner. De fås i tre størrelser plus en ekstra stor til høstmaskiner eller redskaber og vender mod pilen. Maskiner, der allerede er på gården, kan parkeres med det samme med Parker alt i logbogens Køretøjsvisning: alt, der er ledigt, men endnu ikke er i en plads, frakoblet, hver i en plads af sin slags. Ballastvægte forbliver på deres maskine og parkeres sammen med den. Når en arbejder tager en traktor ud på et job, tages alt på den, som jobbet ikke bruger (f.eks. en frontlæsser), af og parkeres, hvis der er en ledig plads, eller efterlades, hvor det stod, hvis ikke; en vægt forbliver på, medmindre jobbet har brug for sin anhængertræk." />
+		<text name="tc_help_parking_1" text="Maskiner, der er tilbage fra et job, parkeres i parkeringspladser, som du placerer fra fanen Entreprenør i byggemenuen. Køretøjspladser tager traktorer, læssere og selvkørende maskiner; redskabspladser tager redskaber og trailere; høstmaskinepladser tager høstmaskiner. De fås i tre størrelser plus en ekstra stor til høstmaskiner eller redskaber og en ekstra lang til lange redskaber og vender mod pilen. Maskiner, der allerede er på gården, kan parkeres med det samme med Parker alt i logbogens Køretøjsvisning: alt, der er ledigt, men endnu ikke er i en plads, frakoblet, hver i en plads af sin slags. Ballastvægte forbliver på deres maskine og parkeres sammen med den. Når en arbejder tager en traktor ud på et job, tages alt på den, som jobbet ikke bruger (f.eks. en frontlæsser), af og parkeres, hvis der er en ledig plads, eller efterlades, hvor det stod, hvis ikke; en vægt forbliver på, medmindre jobbet har brug for sin anhængertræk." />
 		<text name="tc_help_parking_2_title" text="Valg af parkeringsplads" />
 		<text name="tc_help_parking_2" text="Stil dig i en placeret plads, og tryk på Shift+R (på en gamepad: tildel den under Styring) for at gemme den til visse typer maskiner eller bestemte maskiner. De går dertil først, og til en ufiltreret plads af samme type, når den er fuld." />
 		<text name="tc_help_parking_3_title" text="Ingen plads" />

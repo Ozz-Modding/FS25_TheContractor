@@ -272,7 +272,13 @@ test("refused with no other company, an allocated job or no time left; never for
 
     g_currentMission.TheContractor.Jobs:removeJob(job)
     local late = makeOwnJob(TODAY + 1)
-    assertEquals(TCOwnJobPosting.post(1, late.id, 100), "tc_postJob_problemTooLate", "lapses today")
+    setDay(TODAY + 1)
+    g_currentMission.environment.currentHour = TCOwnJobPosting.LAPSE_HOUR
+    assertEquals(TCOwnJobPosting.post(1, late.id, 100), "tc_postJob_problemTooLate", "midday on its deadline")
+    assertTrue(TCOwnJobPosting.getNewPostProblem(1, TODAY + 1, nil) ~= nil, "nor made and posted")
+    g_currentMission.environment.currentHour = TCOwnJobPosting.LAPSE_HOUR - 1
+    assertEquals(TCOwnJobPosting.getNewPostProblem(1, TODAY + 1, nil), nil, "the morning it's due")
+    assertEquals(TCOwnJobPosting.post(1, late.id, 100), nil, "the morning it's due")
 end)
 
 test("made and posted at once, or not made at all", function()
@@ -347,21 +353,25 @@ test("every company declining brings it back, the poster told; it's theirs to al
     assertEquals(TCOwnJobPosting.getPostProblem(1, job), nil, "and can be posted again")
 end)
 
-test("offers lapse a day before the deadline, or on a growing harvest's ready day", function()
+test("offers lapse at midday on the deadline, whenever it starts", function()
     local _, tc = setup()
     local job = makePost(100, TODAY + 5)
-    setDay(TODAY + 3)
-    TCOwnJobPosting.onDayChanged()
-    assertEquals(job.posting.state, TCOwnJobPosting.STATE.OPEN)
-    setDay(TODAY + 4)
-    TCOwnJobPosting.onDayChanged()
+    setDay(TODAY + 5)
+    g_currentMission.environment.currentHour = TCOwnJobPosting.LAPSE_HOUR - 1
+    TCOwnJobPosting.onHourChanged()
+    assertEquals(job.posting.state, TCOwnJobPosting.STATE.OPEN, "the morning it's due")
+    assertEquals(TCOwnJobPosting.getAnswerProblem(2, job), nil, "still to be answered")
+    g_currentMission.environment.currentHour = TCOwnJobPosting.LAPSE_HOUR
+    assertEquals(TCOwnJobPosting.getAnswerProblem(2, job), "tc_postJob_problemTooLate")
+    TCOwnJobPosting.onHourChanged()
     assertEquals(job.posting.state, TCOwnJobPosting.STATE.RETURNED)
     assertEquals(messagesOf(tc, 1, TCOwnJobPosting.NOT_TAKEN_KIND)[1].bodyKey, "tc_postJob_notTakenBodyLapsed")
     assertEquals(#messagesOf(tc, 2, TCOwnJobPosting.OFFER_KIND), 0, "offers gone")
 
-    local harvest = { deadlineDay = TODAY + 20, readyDay = TODAY + 8 }
-    assertEquals(TCOwnJobPosting.getLapseDay(harvest, TODAY), TODAY + 8)
-    assertEquals(TCOwnJobPosting.getLapseDay(harvest, TODAY + 9), TODAY + 19, "posted once ripe")
+    local later = { deadlineDay = TODAY + 20, readyDay = TODAY + 8 }
+    assertEquals(TCOwnJobPosting.getLapseDay(later, TODAY), TODAY + 20)
+    assertTrue(not TCOwnJobPosting.hasLapsed(later, TODAY, TODAY + 8, TCOwnJobPosting.LAPSE_HOUR), "on its start")
+    assertTrue(TCOwnJobPosting.hasLapsed(later, TODAY, TODAY + 20, TCOwnJobPosting.LAPSE_HOUR))
 end)
 
 test("withdrawn while it's open, not once it's taken", function()

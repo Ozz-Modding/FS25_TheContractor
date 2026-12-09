@@ -190,7 +190,9 @@
 		<text name="tc_ownJob_pickType" text="Mit kell tenni a %s mezőn?" />
 		<text name="tc_ownJob_pickCrop" text="Melyik növényt kell vetni? Ezeket ebben a hónapban el lehet vetni." />
 		<text name="tc_ownJob_pickDeadline" text="Mikorra kell elkészülnie?" />
-		<text name="tc_ownJob_readyNote" text="A termésnek %s-től készen kell lennie: addig nem lehet kiosztani." />
+		<text name="tc_ownJob_readyNote" text="%s előtt nem osztható ki." />
+		<text name="tc_ownJob_pickStart" text="Mikortól kezdhető?" />
+		<text name="tc_ownJob_earliestNote" text="Legkorábban ekkor végezhető el: %s." />
 		<text name="tc_ownJob_fieldOption" text="%s (%s) mező" />
 		<text name="tc_ownJob_fieldOptionBare" text="Mező %s" />
 		<text name="tc_ownJob_typeReady" text="%s, készen áll %s-től" />
@@ -208,6 +210,7 @@
 		<text name="tc_ownJob_problemNoCompany" text="Először egy cégre van szükséged." />
 		<text name="tc_ownJob_problemNotNow" text="A terep most nem tudja elvenni azt a munkát." />
 		<text name="tc_ownJob_problemDeadline" text="Ez a határidő kívül esik a munka elvégzésére rendelkezésre álló napokon." />
+		<text name="tc_ownJob_problemStart" text="Ez a kezdés kívül esik azokon a napokon, amikor a feladat elvégezhető, vagy a határidő utánra esik." />
 		<text name="tc_ownJob_problemGone" text="Ez a munka elment." />
 		<text name="tc_ownJob_problemNotOwnField" text="Csak a saját földeden végzett munka törölhető." />
 		<text name="tc_ownJob_problemRemoveState" text="Visszavétel előtt vond vissza a munka hozzárendelését." />
@@ -229,7 +232,7 @@
 		<text name="tc_postJob_chipTakenProgress" text="Kiadva %d%%" />
 		<text name="tc_postJob_detailContractor" text="Vállalkozó" />
 		<text name="tc_postJob_answersValue" text="Még nem vállalta senki (%d / %d elutasította)" />
-		<text name="tc_postJob_noteOpen" text="Meghirdetve a többi cégnek. Ha %s-ig senki sem vállalja, újra a tiéd." />
+		<text name="tc_postJob_noteOpen" text="Meghirdetve a többi cégnek. Ha %s %s-ig senki sem vállalja, újra a tiéd." />
 		<text name="tc_postJob_noteTaken" text="Egy másik cég végzi. A munka végén kiszámlázza neked, és egy hónappal később levonják a számládról." />
 		<text name="tc_postJob_noteReturned" text="Senki sem vállalta a meghirdetésedet: elvégezheted magad, vagy újra meghirdetheted." />
 		<text name="tc_postJob_noteContractor" text="%s részére, a saját földjén: semmit sem kell kihelyezni vagy elszállítani, és egy bérelt csapat az ő silóiba szállítja a termést. Elkészültekor számlázva, egy hónappal később fizetve." />
@@ -255,7 +258,9 @@
 		<text name="tc_postJob_formerFarm" text="Egy már nem létező gazdaság" />
 		<text name="tc_postJob_problemPosted" text="Ez a feladat meg van hirdetve a többi cégnek." />
 		<text name="tc_postJob_problemAllocated" text="Csak ki nem osztott feladatot lehet meghirdetni." />
-		<text name="tc_postJob_problemTooLate" text="Túl közel a határidő (vagy beérett a termény) a meghirdetéshez." />
+		<text name="tc_postJob_problemTooLate" text="Túl közel a határidő a meghirdetéshez." />
+		<text name="tc_postJob_deadlineTooSoon" text="%s (túl korai a meghirdetéshez)" />
+		<text name="tc_postJob_deadlineNote" text="A többi cégnek a határidő napján %s-ig hirdethető meg." />
 		<text name="tc_postJob_problemNoCompanies" text="Nincs másik cég, amelynek meg lehetne hirdetni." />
 		<text name="tc_postJob_problemNotOpen" text="Ez a meghirdetés már nem él." />
 		<text name="tc_postJob_problemNotAsked" text="Ezt a meghirdetést nem neked ajánlották, vagy már válaszoltál rá." />
@@ -1409,6 +1414,7 @@
 		<text name="tc_parkingSlotImplementMedium_name" text="Munkagép parkolóhely (közepes)" />
 		<text name="tc_parkingSlotImplementLarge_name" text="Munkagép parkolóhely (nagy)" />
 		<text name="tc_parkingSlotImplementXL_name" text="Munkagép parkolóhely (XL)" />
+		<text name="tc_parkingSlotImplementXXLLong_name" text="Munkagép parkolóhely (XXL hosszú)" />
 		<text name="tc_parkingSlotHarvester_name" text="Aratógép parkolóhely" />
 		<text name="tc_parkingSlotVehicle_function" text="Parkolóhelyet jelöl a szerződéses munkákról visszatérő járművek (traktorok, rakodók, önjáró gépek) számára, a nyíllal szemben. A munkagépek a munkagép parkolóhelyekre, a betakarítógépek pedig a betakarítógép parkolóhelyeire kerülnek. Álljon egy elhelyezett helyre, hogy kiválassza, mit visz magával. Csak az építési menüben látható, kivéve, ha bekapcsolja a Parkolóhelyek megjelenítése (Jobb Ctrl+P) funkciót." />
 		<text name="tc_parkingSlotHarvester_function" text="Parkolóhelyet jelöl egy önjáró betakarítógépnek (kombájn, takarmánybetakarító vagy répabetakarító), amely a nyíllal szemben tér vissza a szerződéses munkákról. A fejléce egy munkagép parkolóhelyre kerül. Álljon egy elhelyezett helyre, hogy kiválassza, mit visz magával. Csak az építési menüben látható, kivéve, ha bekapcsolja a Parkolóhelyek megjelenítése (Jobb Ctrl+P) funkciót." />
@@ -2564,9 +2570,9 @@
 		<text name="tc_help_planning_5_title" text="Határidők" />
 		<text name="tc_help_planning_5" text="A határidő végéig be nem fejezett munka sikertelen. Lásd a Minőség, fizetés és sikertelen munkák című részt. A napok havi számának módosítása minden munka dátumát megtartja: egy októberben esedékes munka továbbra is októberben esedékes." />
 		<text name="tc_help_planning_6_title" text="Saját földjeid" />
-		<text name="tc_help_planning_6" text="Az Új feladat a saját személyzetedet és gépeidet állítja munkába az egyik saját földeden. Válaszd ki a földet, a most elvégezhető munkát (vagy egy még növő termény betakarítását attól kezdve, hogy be kellene érnie), a vetendő terményt és a határidőt. Úgy osztod ki, mint bármely más feladatot, de senki sem fizet, és senkit sem hagysz cserben: nincs hírnév, nincs ügyfél és nincs minőségi pontszám, és semmi sem vész el, ha nem készül el időben. A csapat gyorsabban ér oda és vissza, és a dolgozók így is tanulnak belőle. Egy bérelt csapat a silóidba szállítja a termést, és megáll, ha megteltek. A földön előtte semmit sem végeznek el: egy rendterítő vagy bálázó feladathoz a rendnek már ott kell feküdnie. Szántani és kultivátorozni bármikor lehet, akár érett terménybe is, trágyázni vagy meszezni pedig, amíg a föld nincs a maximumon, de a trágya nem hat érett terményen, a mész pedig növő terményen. A Munka lemondása eltávolítja a még ki nem osztott feladatot (Feladat kezelése, ha meg is lehetne hirdetni)." />
+		<text name="tc_help_planning_6" text="Az Új feladat a saját személyzetedet és gépeidet állítja munkába az egyik saját földeden. Válaszd ki a földet, a munkát (bármit, ami a következő évben elvégezhető rajta: vetést a termény hónapjaiban, egy még növő termény betakarítását attól kezdve, hogy be kellene érnie), a vetendő terményt, a legkorábbi kezdést és a határidőt. Úgy osztod ki, mint bármely más feladatot, de senki sem fizet, és senkit sem hagysz cserben: nincs hírnév, nincs ügyfél és nincs minőségi pontszám, és semmi sem vész el, ha nem készül el időben. A csapat gyorsabban ér oda és vissza, és a dolgozók így is tanulnak belőle. Egy bérelt csapat a silóidba szállítja a termést, és megáll, ha megteltek. A földön előtte semmit sem végeznek el: egy rendterítő vagy bálázó feladathoz a rendnek már ott kell feküdnie. Szántani és kultivátorozni bármikor lehet, akár érett terménybe is, trágyázni vagy meszezni pedig, amíg a föld nincs a maximumon, de a trágya nem hat érett terményen, a mész pedig növő terményen. A Munka lemondása eltávolítja a még ki nem osztott feladatot (Feladat kezelése, ha meg is lehetne hirdetni)." />
 		<text name="tc_help_planning_7_title" text="Munka meghirdetése más cégeknek" />
-		<text name="tc_help_planning_7" text="Többjátékos módban a saját földeden lévő feladatot meghirdetheted a többi cégnek: válaszd ezt a feladat létrehozásakor, vagy használd a Feladat meghirdetése gombot egy ki nem osztott feladaton. A javasolt ár a munka értékén alapul, és 10 százalékos lépésekben kérhetsz kevesebbet vagy többet. Minden más cég megkapja az ajánlatot a Beérkezett üzenetek közé, alku nélkül elfogadhatja vagy elutasíthatja, és az végzi el, aki elsőként elfogadja. Ha kész, kiszámlázza neked, és egy hónappal később levonják a pénzt a számládról, egyenlegedtől függetlenül. Ha lekési a határidőt, nincs mit fizetni. Ha senki sem vállalja (mindenki elutasítja, vagy a határidő előtti napon, vagy azon a napon, amikor egy még növő termény beérik), értesítést kapsz, és a munka újra a tiéd. A Meghirdetés visszavonása visszavon egy olyat, amelyet még senki sem fogadott el. Egy másik cég meghirdetett feladatának elvállalása úgy fizet és ad hírnevet, mint bármely feladat, de a föld és a termény az övék: semmit sem helyeznek ki vagy takarítanak el, és egy bérelt csapat az ő silóiba szállítja a termést." />
+		<text name="tc_help_planning_7" text="Többjátékos módban a saját földeden lévő feladatot meghirdetheted a többi cégnek: válaszd ezt a feladat létrehozásakor, vagy használd a Feladat meghirdetése gombot egy ki nem osztott feladaton. A javasolt ár a munka értékén alapul, és 10 százalékos lépésekben kérhetsz kevesebbet vagy többet. Minden más cég megkapja az ajánlatot a Beérkezett üzenetek közé, alku nélkül elfogadhatja vagy elutasíthatja, és az végzi el, aki elsőként elfogadja. Ha kész, kiszámlázza neked, és egy hónappal később levonják a pénzt a számládról, egyenlegedtől függetlenül. Ha lekési a határidőt, nincs mit fizetni. Ha senki sem vállalja (mindenki elutasítja, vagy a határidő napján délig senki sem vállalja), értesítést kapsz, és a munka újra a tiéd. A Meghirdetés visszavonása visszavon egy olyat, amelyet még senki sem fogadott el. Egy másik cég meghirdetett feladatának elvállalása úgy fizet és ad hírnevet, mint bármely feladat, de a föld és a termény az övék: semmit sem helyeznek ki vagy takarítanak el, és egy bérelt csapat az ő silóiba szállítja a termést." />
 		<text name="tc_help_allocating_title" text="Csapat kiosztása" />
 		<text name="tc_help_allocating_1" text="Egy feladat elvégzéséhez jelöld ki azt a Feladatok fülön, és válaszd a Kiosztás lehetőséget. Válassz ki egy munkást (vagy a „Csináld magam” lehetőséget) és a gépeket, amelyeket el kell vinni: egy traktort és egy munkagépet, egy betakarító gépet és egy vágóasztalt, a betakarításhoz és szállításhoz pedig egy szállító traktort és egy pótkocsit, vagy ehelyett egy saját platóval rendelkező teherautót, amely a terményt szállítja. A hígtrágyatartályhoz tartozik a csepegtető rúd vagy az injektor, amelyen keresztül szór: válaszd ki a tartályt, és a hozzá csatlakoztatott gép is jön. Hasonlóképpen, egy forgóboronára szerelt vetőgéphez a borona is megy: válaszd ki az egyiket, és a másik is jön." />
 		<text name="tc_help_allocating_2_title" text="Figyelmeztetések" />
@@ -2727,7 +2733,7 @@
 		<text name="tc_help_association_3" text="Ingyenesen követeli a lejárt számlákat, nagyobb eséllyel a pénz behajtására, mint egy ügyvéd. A szövetséghez való csatlakozás vagy kilépés az év hátralévő részére átárazza azt." />
 		<text name="tc_help_cat_yard" text="Az udvarod" />
 		<text name="tc_help_parking_title" text="Parkolóhelyek" />
-		<text name="tc_help_parking_1" text="A munkából visszatérő gépeket a „Vállalkozó” fülön elhelyezett parkolóhelyeken lehet parkolni. A járműhelyek traktorokat, rakodókat és önjáró gépeket fogadnak; a munkagépek helyei munkagépeket és pótkocsikat; a betakarítógépek helyei betakarítógépeket. Három méretben kaphatók, plusz egy extra nagy méret betakarítógépek vagy munkagépek számára, és a nyíllal szemben helyezkednek el. A már az udvaron lévő gépeket egyszerre lehet leparkolni a Járművek nézetben található „Összes parkolás” funkcióval: bármi szabad, ami még nincs helyben, leválasztva, mindegyik a maga nemében lévő helyen. A ballasztsúlyok a gépen maradnak, és azzal együtt parkolnak. Amikor egy munkás kivisz egy traktort egy munkára, minden rajta lévő, a munkához nem használt tárgyat (például egy homlokrakodót) leveszik és leparkolják, ha van szabad hely, vagy ott hagyják, ahol volt, ha nincs; a súly rajta marad, kivéve, ha a munkához szükség van a vonóhorogra." />
+		<text name="tc_help_parking_1" text="A munkából visszatérő gépeket a „Vállalkozó” fülön elhelyezett parkolóhelyeken lehet parkolni. A járműhelyek traktorokat, rakodókat és önjáró gépeket fogadnak; a munkagépek helyei munkagépeket és pótkocsikat; a betakarítógépek helyei betakarítógépeket. Három méretben kaphatók, plusz egy extra nagy méret betakarítógépek vagy munkagépek számára és egy extra hosszú a hosszú munkagépeknek, és a nyíllal szemben helyezkednek el. A már az udvaron lévő gépeket egyszerre lehet leparkolni a Járművek nézetben található „Összes parkolás” funkcióval: bármi szabad, ami még nincs helyben, leválasztva, mindegyik a maga nemében lévő helyen. A ballasztsúlyok a gépen maradnak, és azzal együtt parkolnak. Amikor egy munkás kivisz egy traktort egy munkára, minden rajta lévő, a munkához nem használt tárgyat (például egy homlokrakodót) leveszik és leparkolják, ha van szabad hely, vagy ott hagyják, ahol volt, ha nincs; a súly rajta marad, kivéve, ha a munkához szükség van a vonóhorogra." />
 		<text name="tc_help_parking_2_title" text="Parkolóhelyek kiválasztása" />
 		<text name="tc_help_parking_2" text="Állj egy elhelyezett parkolóhelyre, és nyomd meg a Shift+R-t (kontrolleren a Vezérlésben állítsd be), hogy megtartsd azt bizonyos típusú vagy adott gépek számára. Először oda mennek, majd egy azonos típusú, szűretlen parkolóhelyre, amikor megtelik." />
 		<text name="tc_help_parking_3_title" text="Nincs hely" />

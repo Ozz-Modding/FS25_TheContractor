@@ -190,7 +190,9 @@
 		<text name="tc_ownJob_pickType" text="Vad ska göras på fält %s?" />
 		<text name="tc_ownJob_pickCrop" text="Vilken gröda ska sås? Dessa kan sås denna månad." />
 		<text name="tc_ownJob_pickDeadline" text="När ska det vara klart?" />
-		<text name="tc_ownJob_readyNote" text="Grödan ska vara klar från %s: den kan inte fördelas innan dess." />
+		<text name="tc_ownJob_readyNote" text="Det kan inte fördelas före %s." />
+		<text name="tc_ownJob_pickStart" text="När kan det börja?" />
+		<text name="tc_ownJob_earliestNote" text="Det kan tidigast göras %s." />
 		<text name="tc_ownJob_fieldOption" text="Fält %s (%s)" />
 		<text name="tc_ownJob_fieldOptionBare" text="Fält %s" />
 		<text name="tc_ownJob_typeReady" text="%s, klar från %s" />
@@ -208,6 +210,7 @@
 		<text name="tc_ownJob_problemNoCompany" text="Du behöver ett företag först." />
 		<text name="tc_ownJob_problemNotNow" text="Fältet kan inte ha det jobbet nu." />
 		<text name="tc_ownJob_problemDeadline" text="Den deadline ligger utanför de dagar då jobbet kan utföras." />
+		<text name="tc_ownJob_problemStart" text="Den starten ligger utanför de dagar jobbet kan göras, eller efter tidsfristen." />
 		<text name="tc_ownJob_problemGone" text="Det jobbet är borta." />
 		<text name="tc_ownJob_problemNotOwnField" text="Endast ett jobb på ditt eget fält kan avbrytas." />
 		<text name="tc_ownJob_problemRemoveState" text="Avallokera jobbet innan du tar tillbaka det." />
@@ -229,7 +232,7 @@
 		<text name="tc_postJob_chipTakenProgress" text="Entreprenad %d%%" />
 		<text name="tc_postJob_detailContractor" text="Entreprenör" />
 		<text name="tc_postJob_answersValue" text="Inte taget än (%d av %d har tackat nej)" />
-		<text name="tc_postJob_noteOpen" text="Utlagt till de andra företagen. Om ingen tar det senast %s blir det ditt att göra igen." />
+		<text name="tc_postJob_noteOpen" text="Utlagt till de andra företagen. Om ingen tar det senast %s kl. %s blir det ditt att göra igen." />
 		<text name="tc_postJob_noteTaken" text="Ett annat företag gör det. De fakturerar dig när det är klart, och beloppet dras från ditt konto en månad senare." />
 		<text name="tc_postJob_noteReturned" text="Ingen tog ditt jobb: det är ditt att göra eller lägga ut igen." />
 		<text name="tc_postJob_noteContractor" text="För %s, på deras eget fält: inget läggs ut eller tas bort, och ett inhyrt arbetslag kör skörden till deras silor. Faktureras när det är klart, betalas en månad senare." />
@@ -255,7 +258,9 @@
 		<text name="tc_postJob_formerFarm" text="En gård som inte längre finns" />
 		<text name="tc_postJob_problemPosted" text="Det jobbet är utlagt till de andra företagen." />
 		<text name="tc_postJob_problemAllocated" text="Bara ett jobb som inte är tilldelat kan läggas ut." />
-		<text name="tc_postJob_problemTooLate" text="Det är för nära tidsfristen (eller grödan är mogen) för att lägga ut det." />
+		<text name="tc_postJob_problemTooLate" text="Det är för nära tidsfristen för att lägga ut det." />
+		<text name="tc_postJob_deadlineTooSoon" text="%s (för snart för att lägga ut)" />
+		<text name="tc_postJob_deadlineNote" text="Det kan läggas ut till de andra företagen fram till kl. %s på tidsfristens dag." />
 		<text name="tc_postJob_problemNoCompanies" text="Det finns inget annat företag att lägga ut det till." />
 		<text name="tc_postJob_problemNotOpen" text="Det jobbet är inte längre öppet." />
 		<text name="tc_postJob_problemNotAsked" text="Det jobbet erbjöds inte dig, eller så har du redan svarat." />
@@ -1409,6 +1414,7 @@
 		<text name="tc_parkingSlotImplementMedium_name" text="Redskapsparkeringsplats (Medium)" />
 		<text name="tc_parkingSlotImplementLarge_name" text="Redskapsparkeringsplats (Stor)" />
 		<text name="tc_parkingSlotImplementXL_name" text="Redskapsparkeringsplats (XL)" />
+		<text name="tc_parkingSlotImplementXXLLong_name" text="Redskapsparkeringsplats (XXL lång)" />
 		<text name="tc_parkingSlotHarvester_name" text="Skördemaskinsparkeringsplats" />
 		<text name="tc_parkingSlotVehicle_function" text="Markerar en parkeringsplats för fordon (traktorer, lastare, självgående maskiner) som kommer tillbaka från entreprenadarbeten, vänd mot pilen. Redskap placeras i redskapsparkeringsplatser och skördare i skördarparkeringsplatser. Stå i en placerad plats för att välja vad den tar. Endast synlig i byggmenyn, om du inte aktiverar Visa parkeringsplatser (Höger Ctrl+P)." />
 		<text name="tc_parkingSlotHarvester_function" text="Markerar en parkeringsplats för en självgående skördare (tröska, grovfoder eller betskördare) som kommer tillbaka från kontraktsjobb, vänd mot pilen. Dess skärbord placeras i en redskapsparkeringsplats. Stå i en placerad plats för att välja vad den tar. Endast synlig i byggmenyn, om du inte aktiverar Visa parkeringsplatser (Höger Ctrl+P)." />
@@ -2564,9 +2570,9 @@
 		<text name="tc_help_planning_5_title" text="Förfallodatum" />
 		<text name="tc_help_planning_5" text="Ett jobb som inte är klart vid slutet av dess förfallodag misslyckas. Se Kvalitet, lön och misslyckade jobb. Att ändra dagarna per månad behåller varje jobbs datum: ett jobb som förfaller i oktober förfaller fortfarande i oktober." />
 		<text name="tc_help_planning_6_title" text="Dina egna fält" />
-		<text name="tc_help_planning_6" text="Nytt jobb sätter din egen personal och dina maskiner i arbete på ett av dina egna fält. Välj fältet, arbetet det kan ta nu (eller skörd av en gröda som fortfarande växer, från när den borde vara mogen), grödan att så och när det ska vara klart. Det tilldelas som vilket annat jobb som helst, men ingen betalar och ingen blir besviken: inget rykte, ingen kund och ingen kvalitetspoäng, och inget går förlorat om det inte blir klart i tid. Arbetslaget kommer fram och tillbaka snabbare, och arbetarna lär sig ändå. Ett inhyrt arbetslag kör skörden till dina silor och stannar när de är fulla. Inget görs med fältet först: ett jobb med strängvändare eller balpress kräver att strängen redan ligger där. Plöjning och kultivering går när som helst, även ner i en mogen gröda, och gödsling eller kalkning tills fältet är fullt, men gödsel tar inte på en mogen gröda och kalk inte på en växande. Avbryt jobb tar bort ett som inte är tilldelat än (Hantera jobb, när det också kan läggas ut)." />
+		<text name="tc_help_planning_6" text="Nytt jobb sätter din egen personal och dina maskiner i arbete på ett av dina egna fält. Välj fältet, arbetet (allt det kan få under det kommande året: sådd under grödans månader, skörd av en gröda som fortfarande växer från när den borde vara mogen), grödan att så, tidigaste start och när det ska vara klart. Det tilldelas som vilket annat jobb som helst, men ingen betalar och ingen blir besviken: inget rykte, ingen kund och ingen kvalitetspoäng, och inget går förlorat om det inte blir klart i tid. Arbetslaget kommer fram och tillbaka snabbare, och arbetarna lär sig ändå. Ett inhyrt arbetslag kör skörden till dina silor och stannar när de är fulla. Inget görs med fältet först: ett jobb med strängvändare eller balpress kräver att strängen redan ligger där. Plöjning och kultivering går när som helst, även ner i en mogen gröda, och gödsling eller kalkning tills fältet är fullt, men gödsel tar inte på en mogen gröda och kalk inte på en växande. Avbryt jobb tar bort ett som inte är tilldelat än (Hantera jobb, när det också kan läggas ut)." />
 		<text name="tc_help_planning_7_title" text="Lägga ut arbete till andra företag" />
-		<text name="tc_help_planning_7" text="I flerspelarläge kan ett jobb på ditt eget fält i stället läggas ut till de andra företagen: välj det när du skapar jobbet, eller använd Lägg ut jobb på ett som inte är tilldelat. Ett pris föreslås utifrån vad arbetet är värt, och du kan begära mindre eller mer i steg om 10 %. Alla andra företag får erbjudandet i sin inkorg, att tacka ja eller nej till utan prutning, och det första som tackar ja gör det. När det är klart fakturerar de dig, och en månad senare dras pengarna från ditt konto, oavsett ditt saldo. Om de missar tidsfristen är inget skyldigt. Om ingen tar det (alla tackar nej, eller en dag före tidsfristen, eller den dag en växande gröda blir mogen) får du besked och det blir ditt att göra igen. Dra tillbaka jobbet tar tillbaka ett som ingen har tackat ja till. Att ta ett annat företags utlagda jobb ger betalt och rykte som vilket jobb som helst, men deras fält och gröda är deras: inget läggs ut eller städas upp, och ett inhyrt arbetslag kör skörden till deras silor." />
+		<text name="tc_help_planning_7" text="I flerspelarläge kan ett jobb på ditt eget fält i stället läggas ut till de andra företagen: välj det när du skapar jobbet, eller använd Lägg ut jobb på ett som inte är tilldelat. Ett pris föreslås utifrån vad arbetet är värt, och du kan begära mindre eller mer i steg om 10 %. Alla andra företag får erbjudandet i sin inkorg, att tacka ja eller nej till utan prutning, och det första som tackar ja gör det. När det är klart fakturerar de dig, och en månad senare dras pengarna från ditt konto, oavsett ditt saldo. Om de missar tidsfristen är inget skyldigt. Om ingen tar det (alla tackar nej, eller ingen har tagit det före middag på tidsfristens dag) får du besked och det blir ditt att göra igen. Dra tillbaka jobbet tar tillbaka ett som ingen har tackat ja till. Att ta ett annat företags utlagda jobb ger betalt och rykte som vilket jobb som helst, men deras fält och gröda är deras: inget läggs ut eller städas upp, och ett inhyrt arbetslag kör skörden till deras silor." />
 		<text name="tc_help_allocating_title" text="Tilldela en arbetsstyrka" />
 		<text name="tc_help_allocating_1" text="För att få ett jobb gjort, markera det på fliken Jobb och välj Allokera. Välj en arbetare (eller Gör det själv) och de maskiner som ska tas: en traktor och redskap, en skördare och skärbord, och för skörd och transport en transporttraktor och släpvagn, eller istället en lastbil med eget flak som tar grödan. En slamtank följer med droppbalken eller injektorn som den sprider genom: plocka upp tanken så kommer den som är kopplad till den också. På samma sätt följer en såmaskin som monteras på en rotorharv med sin harv: plocka upp endera så kommer den andra också." />
 		<text name="tc_help_allocating_2_title" text="Varningar" />
@@ -2727,7 +2733,7 @@
 		<text name="tc_help_association_3" text="Söker efter förfallna fakturor gratis, med bättre chanser att få tillbaka pengarna än en advokat. Att gå med i eller lämna föreningen ändrar prissättningen för resten av året." />
 		<text name="tc_help_cat_yard" text="Din gård" />
 		<text name="tc_help_parking_title" text="Parkeringsplatser" />
-		<text name="tc_help_parking_1" text="Maskiner som kommer tillbaka från ett jobb parkeras i parkeringsplatser som du placerar från fliken Entreprenör i byggmenyn. Fordonsplatser tar traktorer, lastare och självgående maskiner; redskapsplatser tar redskap och släpvagnar; skördarplatser tar skördare. De finns i tre storlekar, plus en extra stor för skördare eller redskap, och är vända mot pilen. Maskiner som redan finns på gården kan parkeras samtidigt med Parkera alla i loggbokens fordonsvy: allt ledigt som ännu inte finns i en plats, frånkopplat, var och en i en plats av sitt slag. Ballastvikter stannar kvar på maskinen och parkeras med den. När en arbetare tar ut en traktor på ett jobb tas allt på den som jobbet inte använder (t.ex. en frontlastare) av och parkeras om det finns en ledig plats, eller lämnas där det stod om inte; en vikt stannar kvar om inte jobbet behöver sin koppling." />
+		<text name="tc_help_parking_1" text="Maskiner som kommer tillbaka från ett jobb parkeras i parkeringsplatser som du placerar från fliken Entreprenör i byggmenyn. Fordonsplatser tar traktorer, lastare och självgående maskiner; redskapsplatser tar redskap och släpvagnar; skördarplatser tar skördare. De finns i tre storlekar, plus en extra stor för skördare eller redskap och en extra lång för långa redskap, och är vända mot pilen. Maskiner som redan finns på gården kan parkeras samtidigt med Parkera alla i loggbokens fordonsvy: allt ledigt som ännu inte finns i en plats, frånkopplat, var och en i en plats av sitt slag. Ballastvikter stannar kvar på maskinen och parkeras med den. När en arbetare tar ut en traktor på ett jobb tas allt på den som jobbet inte använder (t.ex. en frontlastare) av och parkeras om det finns en ledig plats, eller lämnas där det stod om inte; en vikt stannar kvar om inte jobbet behöver sin koppling." />
 		<text name="tc_help_parking_2_title" text="Välja vad som parkeras var" />
 		<text name="tc_help_parking_2" text="Stå i en placerad plats och tryck på Skift+R (på handkontroll: tilldela den under Kontroller) för att spara den för vissa typer av maskiner eller specifika maskiner. De går dit först, och till en ofiltrerad plats av samma typ när den är full." />
 		<text name="tc_help_parking_3_title" text="Inget utrymme" />
