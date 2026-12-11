@@ -8,8 +8,8 @@
 --   The stalls: TCShowScene's stands with a table and a stallholder, the
 --     trade association's (an offer to join on the day at a discount on the
 --     first term, JOIN_DISCOUNT; a member gets a cup of tea) and the careers
---     stand, whose adviser points a visitor to the young candidates under
---     the gazebos either side (195, CAREERS: TCShowCandidates).
+--     stand, whose adviser points a visitor to the young candidates standing
+--     round its gazebo (195, CAREERS: TCShowCandidates).
 --   Farmers at the show: the host and up to FARMERS_AT_SHOW others, picked
 --     from the show's id (pickFarmers), never one ploughing a plot (169).
 --     Each stands at one of the scene's farmers' spots (TCShowScene's
@@ -78,7 +78,7 @@ TCShowStands.REQUEST = {
     ENTER_WORKER = 7,   -- enter a worker on the day (the request's person: their id)
     -- 190: at the livestock steward's table.
     ENTER_ANIMAL = 8,   -- enter an animal from a trailer in the drop-off zone (the person: the trailer's id)
-    -- 195: a careers candidate under a gazebo by the careers stand.
+    -- 195: a careers candidate by the careers stand.
     HIRE = 9,           -- hire them (the person: the candidate's id)
     -- 205: the ball-throwing stall.
     THROW = 10,         -- a go (TheContractorShowThrow:startGo)

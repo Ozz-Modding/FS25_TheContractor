@@ -1088,9 +1088,9 @@
 		<text name="tc_showTalk_associationLater_2" text="W porządku. I tak weź ulotkę." />
 		<text name="tc_showTalk_associationCantAfford_1" text="Obawiam się, że to nie zostało jeszcze rozpatrzone. Może następnym razem." />
 		<text name="tc_showTalk_associationNoCompany_1" text="Jesteśmy dla wykonawców. Wróć, jak będziesz miał własną firmę." />
-		<text name="tc_showTalk_careersPoint_1" text="Mamy tu dziś kilku młodych ludzi, którzy właśnie skończyli kursy i szukają pracy. Są pod altanami po obu stronach: podejdź i pogadaj z nimi." />
-		<text name="tc_showTalk_careersPoint_2" text="Szukasz pracowników? Nasi studenci mieszkają tuż obok, po obu stronach. Są chętni i nie będą kosztować tyle, co doświadczeni wyjadacze." />
-		<text name="tc_showTalk_careersPoint_3" text="Cześć! Chłopaki i dziewczyny z tegorocznych kursów są pod altanami po obu stronach. Powiedzcie mi coś: wszyscy chcą gdzieś zacząć." />
+		<text name="tc_showTalk_careersPoint_1" text="Mamy tu dziś kilku młodych ludzi, którzy właśnie skończyli kursy i szukają pracy. Stoją tu wokół stoiska: podejdź i pogadaj z nimi." />
+		<text name="tc_showTalk_careersPoint_2" text="Szukasz pracowników? Nasi kursanci kręcą się wokół stoiska, po bokach i z tyłu. Są chętni i nie będą kosztować tyle, co doświadczeni wyjadacze." />
+		<text name="tc_showTalk_careersPoint_3" text="Cześć! Chłopaki i dziewczyny z tegorocznych kursów kręcą się wokół stoiska. Pogadaj z nimi: wszyscy chcą gdzieś zacząć." />
 		<text name="tc_showTalk_careersNone_1" text="Wszyscy już dziś znaleźli sobie miejsce. Przyjdźcie zobaczyć nas na przyszłorocznych targach." />
 		<text name="tc_showTalk_careersNone_2" text="Obawiam się, że wszystkie zostały już zajęte. Dobrze dla nich!" />
 		<text name="tc_showTalk_candidateGreet_1" text="Cześć! Jestem %s. Jestem %d i właśnie skończyłem studia rolnicze." />
@@ -2247,7 +2247,7 @@
 		<text name="tc_office_hireButton" text="Zatrudnij" />
 		<text name="tc_office_hireConfirm_administrator" text="Zatrudnij administratora biura za %s miesięcznie? Pierwszy miesiąc jest już opłacony. Klienci zapłacą szybciej, a mniej osób zapłaci z opóźnieniem lub wcale." />
 		<text name="tc_office_cannotAfford" text="Nie stać cię teraz na %s: pensja za pierwszy miesiąc wynosi %s." />
-		<text name="tc_office_releaseConfirmNotice" text="Zwolnić %s, swoje %s? Po %d pełnych latach służby zapłacisz im %s zamiast %s tygodni wypowiedzenia. Tego nie można cofnąć." />
+		<text name="tc_office_releaseConfirmNotice" text="Zwolnić %s (%s)? Po %s pracy zapłacisz %s za %s. Tego nie można cofnąć." />
 		<text name="tc_office_releaseConfirmRedundancy" text="Zwolnić %s, swoje %s? Po %d pełnych latach służby zapłacisz im %s: %s zamiast %s tygodni wypowiedzenia i %s odprawy. Tego nie można cofnąć." />
 		<text name="tc_office_trainButton" text="Szkolenie do poziomu %d" />
 		<text name="tc_office_trainConfirm" text="Wysłać %s na kurs do poziomu %d? Kosztuje %s, opłacone teraz, a oni są nieobecni przez %d dni, więc warsztat nie będzie ich obsługiwał do czasu powrotu." />
@@ -2309,10 +2309,15 @@
 		<text name="tc_morale_quitNotice" text="%s zrezygnował i odszedł na początku %s." />
 		<text name="tc_morale_quitAnnounced" text="%s jest niezadowolony i złożył wypowiedzenie. Odchodzi na początku %s." />
 		<text name="tc_morale_quitLeft" text="%s opuścił Twój skład" />
-		<text name="tc_staff_releaseConfirmNotice" text="Zwolnić %s z Twojego składu? Po %d pełnych latach służby zapłacisz mu %s zamiast %s tygodni wypowiedzenia. Reszta Twojego personelu nie będzie zadowolona. Tego nie da się cofnąć." />
+		<text name="tc_staff_releaseConfirmNotice" text="Zwolnić %s? Po %s pracy zapłacisz %s za %s. Reszcie personelu się to nie spodoba. Tego nie można cofnąć." />
 		<text name="tc_staff_releaseConfirmRedundancy" text="Zwolnić %s z Twojego składu? Po %d pełnych latach służby zapłacisz mu %s: %s zamiast %s tygodni wypowiedzenia i %s odprawy. Reszta Twojego personelu nie będzie zadowolona. Tego nie da się cofnąć." />
-		<text name="tc_staff_releaseConfirmLeaving" text="Zwolnić %s teraz? Już odchodzą, więc zapłacisz tylko %s za %s tygodniowy(e) okres wypowiedzenia. Reszta personelu się z tego nie ucieszy. Tego nie da się cofnąć." />
+		<text name="tc_staff_releaseConfirmLeaving" text="Zwolnić %s teraz? I tak odchodzi, więc zapłacisz tylko %s za pozostałe wypowiedzenie (%s). Reszcie personelu się to nie spodoba. Tego nie można cofnąć." />
 		<text name="tc_staff_releaseConfirmLeavingNow" text="Zwolnić %s teraz? Odchodzą, jak tylko wrócą, więc nie ma już nic do zapłaty. Reszta personelu się z tego nie ucieszy. Tego nie da się cofnąć." />
+		<text name="tc_staff_serviceUnderYear" text="niecałym roku" />
+		<text name="tc_staff_serviceYear" text="roku" />
+		<text name="tc_staff_serviceYears" text="%d latach" />
+		<text name="tc_staff_noticeWeek" text="1 tydzień wypowiedzenia" />
+		<text name="tc_staff_noticeWeeks" text="%s tyg. wypowiedzenia" />
 		<text name="tc_strike_title" text="Upomnienie dla %s?" />
 		<text name="tc_strike_body_botch" text="%s spartaczył zlecenie %s na polu %s, a klient złożył roszczenie. Dać upomnienie? Ma ich na razie %s, a przy %s można go zwolnić bez żadnej zapłaty. Upomnienie wygasa po roku." />
 		<text name="tc_strike_body_roadAccident" text="%s spowodował wypadek drogowy w drodze powrotnej z pola %s. Dać upomnienie? Ma ich na razie %s, a przy %s można go zwolnić bez żadnej zapłaty. Upomnienie wygasa po roku." />
@@ -2849,7 +2854,7 @@
 		<text name="tc_help_show_4_title" text="Nagrody" />
 		<text name="tc_help_show_4" text="Za zajęcie miejsc wygrywasz niewielką nagrodę pieniężną, a co bardziej przydatne, reputację i przychylność gospodarza, a przede wszystkim mistrza; za zajęcie wysokich miejsc wygrywasz tylko rozetę. Wyniki są wysyłane do skrzynki odbiorczej, z powiadomieniem o rozecie i powiadomieniem na ekranie o każdym zajęciu miejsca (dla zwierząt gospodarskich, ponieważ każda klasa jest umieszczana na ringu)." />
 		<text name="tc_help_show_10_title" text="Stoiska i rolnicy" />
-		<text name="tc_help_show_10" text="Trzy ze stoisk wzdłuż ringu mają kogoś za stołem: podejdź i naciśnij przycisk aktywacji. W stowarzyszeniu branżowym firma, która nie jest członkiem, może dołączyć w dniu szkolenia z 25% zniżką na pierwszy rok (członkowie dostają filiżankę herbaty). W stoisku z ofertami pracy doradca wskazuje młodych ludzi, którzy właśnie skończyli kursy, czekających pod altanami po obu stronach. Podejdź do jednego z nich i zapytaj, czym potrafią jeździć, w czym są dobrzy, jakie mają certyfikaty i jakiego wynagrodzenia oczekują: po studiach, są bardziej zdolni niż na swój wiek, zaczynają poniżej stawki rynkowej i zadowalają się tą zniżką, prosząc o więcej tylko w miarę jak stają się lepsi (aż zniżka, którą i tak akceptują długoletni pracownicy, stanie się większa). Zatrudnij kogoś na miejscu (wtedy wypłacana jest im pierwsza pensja, z zakładki „Pracownicy”); każda firma może, kto pierwszy, a ci, których nikt nie zatrudni, wracają do domu po zakończeniu pokazu. Nigdy nie są na liście kandydatów w zakładce „Pracownicy”. Niektórzy rolnicy również przechadzają się po terenie targów, w tym gospodarz; podejdź do jednego z nich, żeby porozmawiać. Pierwsza rozmowa z każdym z nich nieco podniesie ich opinię o tobie, a jeśli zapytasz, czy jest jakaś praca, mogą zaoferować ci pracę na swojej ziemi, raz na targi." />
+		<text name="tc_help_show_10" text="Trzy ze stoisk wzdłuż ringu mają kogoś za stołem: podejdź i naciśnij przycisk aktywacji. W stowarzyszeniu branżowym firma, która nie jest członkiem, może dołączyć w dniu szkolenia z 25% zniżką na pierwszy rok (członkowie dostają filiżankę herbaty). W stoisku z ofertami pracy doradca wskazuje młodych ludzi, którzy właśnie skończyli kursy, czekających wokół stoiska. Podejdź do jednego z nich i zapytaj, czym potrafią jeździć, w czym są dobrzy, jakie mają certyfikaty i jakiego wynagrodzenia oczekują: po studiach, są bardziej zdolni niż na swój wiek, zaczynają poniżej stawki rynkowej i zadowalają się tą zniżką, prosząc o więcej tylko w miarę jak stają się lepsi (aż zniżka, którą i tak akceptują długoletni pracownicy, stanie się większa). Zatrudnij kogoś na miejscu (wtedy wypłacana jest im pierwsza pensja, z zakładki „Pracownicy”); każda firma może, kto pierwszy, a ci, których nikt nie zatrudni, wracają do domu po zakończeniu pokazu. Nigdy nie są na liście kandydatów w zakładce „Pracownicy”. Niektórzy rolnicy również przechadzają się po terenie targów, w tym gospodarz; podejdź do jednego z nich, żeby porozmawiać. Pierwsza rozmowa z każdym z nich nieco podniesie ich opinię o tobie, a jeśli zapytasz, czy jest jakaś praca, mogą zaoferować ci pracę na swojej ziemi, raz na targi." />
 		<text name="tc_help_show_14_title" text="Stoisko z rzucaniem piłkami" />
 		<text name="tc_help_show_14" text="Trzecie stoisko z kimś za stołem, na końcu rzędu najbliżej wejścia, to stoisko jarmarczne: trzy piłki na rundę do wrzucenia do wiader na stole z tyłu stoiska: przedni rząd za 1 punkt, tylny za 2, a środkowe z tyłu za 3. Zagrać może każdy gracz, z firmą lub bez. Porozmawiaj z właścicielem stoiska, aby zapłacić, a piłki zostaną położone na stole: weź jedną, przytrzymaj Rzuć, aby rzucić mocniej (podczas trzymania wypełnia się okrąg), i puść, aby rzucić. Rzucaj ze swojej strony stołu: rzut znad stołu się nie liczy. Dobry wynik od razu zwraca ci trochę pieniędzy. Rolnicy i goście też grają w ciągu dnia, a zakładka „Wystawa” prowadzi ranking dnia z twoją najlepszą rundą; najlepszy wynik o 16:00 wygrywa nagrodę razem z wynikami wystawy. Jedna runda naraz, a stoisko zamyka się o 16:00." />
 		<text name="tc_help_show_5_title" text="Udział" />
@@ -2975,11 +2980,11 @@
 		<text name="tc_yardTalk_optionLetGo" text="Musimy porozmawiać..." />
 		<text name="tc_yardTalk_optionLetGoYes" text="Zwalniam cię." />
 		<text name="tc_yardTalk_optionLetGoNo" text="Nieważne." />
-		<text name="tc_yardTalk_letGoNotice_1" text="Zwalniasz mnie? Po %s pełnym(ch) roku(latach) tutaj jesteś mi winien %s za %s tydzień(tygodni) wypowiedzenia." />
-		<text name="tc_yardTalk_letGoNotice_2" text="To już koniec? Jestem tu od %s roku(lat). To %s za %s tydzień(tygodni) wypowiedzenia." />
+		<text name="tc_yardTalk_letGoNotice_1" text="Zwalniasz mnie? Po %s tutaj jesteś mi winien %s za %s." />
+		<text name="tc_yardTalk_letGoNotice_2" text="To już koniec? Po %s tutaj? To %s za %s." />
 		<text name="tc_yardTalk_letGoRedundancy_1" text="Po %s latach? To jesteś mi winien %s: %s tygodni wypowiedzenia i %s odprawy." />
 		<text name="tc_yardTalk_letGoRedundancy_2" text="Dałem ci %s lat. To %s, z %s tygodniami wypowiedzenia i %s odprawy." />
-		<text name="tc_yardTalk_letGoLeaving_1" text="I tak odchodzę. Zwolnisz mnie teraz, to %s za %s tydzień(tygodni) wypowiedzenia, który mi został." />
+		<text name="tc_yardTalk_letGoLeaving_1" text="I tak odchodzę. Zwolnisz mnie teraz, to %s za pozostałe wypowiedzenie (%s)." />
 		<text name="tc_yardTalk_letGoLeavingNow_1" text="I tak kończę. Nic więcej mi nie jesteś winien." />
 		<text name="tc_yardTalk_letGoDismissed_1" text="Trzy upomnienia, co? Wiem. Nie będę się kłócił." />
 		<text name="tc_yardTalk_letGoDismissed_2" text="Chyba sam się o to prosiłem. To nic mi nie jesteś winien." />

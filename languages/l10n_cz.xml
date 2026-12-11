@@ -1088,9 +1088,9 @@
 		<text name="tc_showTalk_associationLater_2" text="To je fér. Každopádně si vezměte leták." />
 		<text name="tc_showTalk_associationCantAfford_1" text="Obávám se, že to neprošlo. Možná příště." />
 		<text name="tc_showTalk_associationNoCompany_1" text="Jsme pro dodavatele. Vraťte se, až budete mít vlastní firmu." />
-		<text name="tc_showTalk_careersPoint_1" text="Dnes tu máme pár mladých lidí, kteří právě dokončili kurzy a hledají práci. Jsou pod altány po obou stranách od nás: jděte si s nimi promluvit." />
-		<text name="tc_showTalk_careersPoint_2" text="Hledáte zaměstnance? Naši studenti jsou hned vedle, po obou stranách od nás. Jsou nadšení a nebudou vás stát tolik, kolik by vás stáli staříci." />
-		<text name="tc_showTalk_careersPoint_3" text="Ahoj! Kluci a holky z letošních kurzů jsou pod altány po obou stranách. Povězte nám: všichni někde hledají začátek." />
+		<text name="tc_showTalk_careersPoint_1" text="Dnes tu máme pár mladých lidí, kteří právě dokončili kurzy a hledají práci. Stojí tady kolem stánku: jděte si s nimi promluvit." />
+		<text name="tc_showTalk_careersPoint_2" text="Hledáte zaměstnance? Naši studenti postávají kolem stánku, po stranách a vzadu. Jsou nadšení a nebudou vás stát tolik, co ostřílený praktik." />
+		<text name="tc_showTalk_careersPoint_3" text="Dobrý den! Kluci a holky z letošních kurzů postávají kolem stánku. Promluvte si s nimi: všichni někde hledají první místo." />
 		<text name="tc_showTalk_careersNone_1" text="Všichni už dnes našli místo. Přijďte se na nás podívat na příští ročník." />
 		<text name="tc_showTalk_careersNone_2" text="Obávám se, že už jsou všichni obsazeni. Dobrá práce!" />
 		<text name="tc_showTalk_candidateGreet_1" text="Ahoj! Jsem %s. Jsem %d a právě jsem dokončil studium na zemědělské škole." />
@@ -2247,7 +2247,7 @@
 		<text name="tc_office_hireButton" text="Najmout" />
 		<text name="tc_office_hireConfirm_administrator" text="Najmutí administrátora kanceláře na %s měsíčně? První měsíc je zaplacen nyní. Zákazníci budou platit dříve a méně jich bude platit pozdě nebo vůbec." />
 		<text name="tc_office_cannotAfford" text="%s si teď nemůžete dovolit: plat za první měsíc je %s." />
-		<text name="tc_office_releaseConfirmNotice" text="Uvolnění %s, váš %s? Po %d celých letech služby jim vyplatíte %s místo %s týdnů výpovědní lhůty. Toto nelze vrátit zpět." />
+		<text name="tc_office_releaseConfirmNotice" text="Propustit %s (%s)? Po %s služby zaplatíte %s za %s. Nelze vrátit zpět." />
 		<text name="tc_office_releaseConfirmRedundancy" text="Uvolnění %s, váš %s? Po %d celých letech služby jim vyplatíte %s: %s místo %s týdnů výpovědní lhůty a %s odstupného. Toto nelze vrátit zpět." />
 		<text name="tc_office_trainButton" text="Vyškolit na úroveň %d" />
 		<text name="tc_office_trainConfirm" text="Poslat %s na kurz na úroveň %d? Stojí to %s, zaplaceno hned a jsou pryč %d dní, takže workshop proběhne bez jejich pomoci, dokud se nevrátí." />
@@ -2309,10 +2309,15 @@
 		<text name="tc_morale_quitNotice" text="%s dal(a) výpověď a odchází na začátku %s." />
 		<text name="tc_morale_quitAnnounced" text="%s je nespokojený(á) a podal(a) výpověď. Odchází na začátku %s." />
 		<text name="tc_morale_quitLeft" text="%s opustil(a) váš seznam zaměstnanců" />
-		<text name="tc_staff_releaseConfirmNotice" text="Uvolnit %s ze seznamu zaměstnanců? Po %d celých letech služby mu/jí vyplatíte %s místo %s týdnů výpovědní lhůty. Zbytku vašich zaměstnanců se to nebude líbit. Toto nelze vrátit zpět." />
+		<text name="tc_staff_releaseConfirmNotice" text="Propustit %s? Po %s služby zaplatíte %s za %s. Ostatním zaměstnancům se to nebude líbit. Nelze vrátit zpět." />
 		<text name="tc_staff_releaseConfirmRedundancy" text="Uvolnit %s ze seznamu zaměstnanců? Po %d celých letech služby mu/jí vyplatíte %s: %s místo %s týdnů výpovědní lhůty a %s odstupného. Zbytku vašich zaměstnanců se to nebude líbit. Toto nelze vrátit zpět." />
-		<text name="tc_staff_releaseConfirmLeaving" text="Uvolnit %s nyní? Už odcházejí, takže zaplatíte pouze %s za %s týdenní výpovědní lhůtu. Zbytku vašich zaměstnanců se to nebude líbit. To nelze vrátit zpět." />
+		<text name="tc_staff_releaseConfirmLeaving" text="Propustit %s hned? Stejně odchází, takže zaplatíte jen %s za zbývající výpovědní lhůtu (%s). Ostatním zaměstnancům se to nebude líbit. Nelze vrátit zpět." />
 		<text name="tc_staff_releaseConfirmLeavingNow" text="Uvolnit %s nyní? Odcházejí, jakmile se vrátí, takže už není co platit. Zbytku vašich zaměstnanců se to nebude líbit. To nelze vrátit zpět." />
+		<text name="tc_staff_serviceUnderYear" text="necelém roce" />
+		<text name="tc_staff_serviceYear" text="roce" />
+		<text name="tc_staff_serviceYears" text="%d letech" />
+		<text name="tc_staff_noticeWeek" text="1 týden výpovědní lhůty" />
+		<text name="tc_staff_noticeWeeks" text="%s týd. výpovědní lhůty" />
 		<text name="tc_strike_title" text="Napomenutí pro %s?" />
 		<text name="tc_strike_body_botch" text="%s zpackal zakázku %s na poli %s a zákazník si stěžoval. Udělit napomenutí? Zatím má %s, a při %s ho lze propustit bez jakékoli platby. Napomenutí vyprší po roce." />
 		<text name="tc_strike_body_roadAccident" text="%s zavinil dopravní nehodu cestou zpět z pole %s. Udělit napomenutí? Zatím má %s, a při %s ho lze propustit bez jakékoli platby. Napomenutí vyprší po roce." />
@@ -2849,7 +2854,7 @@
 		<text name="tc_help_show_4_title" text="Ceny" />
 		<text name="tc_help_show_4" text="Umístění vyhrávají malou odměnu a, co je užitečnější, reputaci a dobrou vůli hostitelského farmáře, především nejvyššího šampiona; vysoce chválení vyhrávají pouze rozetu. Výsledky přicházejí do schránky s oznámením na rozetě a oznámením na obrazovce pro každé umístění (pro hospodářská zvířata, jak je každá třída umístěna v kruhu)." />
 		<text name="tc_help_show_10_title" text="Stánky a farmáři" />
-		<text name="tc_help_show_10" text="Tři stánky podél kruhu mají někoho za stolem: přistupte k nim a stiskněte aktivační tlačítko. U stánku obchodní asociace se může firma, která není členem, připojit v den konání akce s 25% slevou na první rok (členové dostanou šálek čaje). U stánku s nabídkou práce vás poradce odkáže na mladé lidi hned po absolvování kurzů, kteří čekají pod altány po obou stranách. Přistupte k jednomu z nich a zeptejte se, co umí řídit, v čem jsou dobří, jaké mají certifikáty a jaký plat chtějí: mají vysokoškolské vzdělání, jsou schopnější, než by odpovídalo jejich věku, začínají pod běžnou sazbou a s touto slevou se spokojí, jen když se zlepšují (dokud sleva, kterou dlouholetí zaměstnanci stejně akceptují, není větší). Najměte si někoho na místě (tehdy se jim vyplácí první měsíční mzda, jako by byla ze záložky Zaměstnanci); může to udělat jakákoli firma, kdo dřív přijde, a ti, které nikdo nenajme, jdou domů, až výstava skončí. Nikdy nejsou v kandidátech na záložce Zaměstnanci. Po výstavišti chodí i někteří farmáři, mezi nimi i hostitel; Přistupte k jednomu z nich a promluvte si. První rozhovor s každým z nich trochu pozvedne jejich názor na vás a pokud se zeptáte, zda se tam dělá nějaká práce, mohou vám nabídnout práci na svém pozemku, jednou za každou show." />
+		<text name="tc_help_show_10" text="Tři stánky podél kruhu mají někoho za stolem: přistupte k nim a stiskněte aktivační tlačítko. U stánku obchodní asociace se může firma, která není členem, připojit v den konání akce s 25% slevou na první rok (členové dostanou šálek čaje). U stánku s nabídkou práce vás poradce odkáže na mladé lidi hned po absolvování kurzů, kteří čekají kolem stánku. Přistupte k jednomu z nich a zeptejte se, co umí řídit, v čem jsou dobří, jaké mají certifikáty a jaký plat chtějí: mají vysokoškolské vzdělání, jsou schopnější, než by odpovídalo jejich věku, začínají pod běžnou sazbou a s touto slevou se spokojí, jen když se zlepšují (dokud sleva, kterou dlouholetí zaměstnanci stejně akceptují, není větší). Najměte si někoho na místě (tehdy se jim vyplácí první měsíční mzda, jako by byla ze záložky Zaměstnanci); může to udělat jakákoli firma, kdo dřív přijde, a ti, které nikdo nenajme, jdou domů, až výstava skončí. Nikdy nejsou v kandidátech na záložce Zaměstnanci. Po výstavišti chodí i někteří farmáři, mezi nimi i hostitel; Přistupte k jednomu z nich a promluvte si. První rozhovor s každým z nich trochu pozvedne jejich názor na vás a pokud se zeptáte, zda se tam dělá nějaká práce, mohou vám nabídnout práci na svém pozemku, jednou za každou show." />
 		<text name="tc_help_show_14_title" text="Stánek s házením míčků" />
 		<text name="tc_help_show_14" text="Třetí stánek s někým za stolem, na konci řady nejblíže vchodu, je pouťový stánek: tři míčky za hru, které házíte do kbelíků na stole vzadu ve stánku: přední řada za 1 bod, zadní za 2 a prostřední vzadu za 3. Zahrát si může každý hráč, s firmou i bez ní. Promluvte se stánkařem, zaplaťte a míčky se položí na stůl: vezměte jeden, podržte Hodit pro silnější hod (při držení se plní kruh) a pusťte pro hod. Házejte ze své strany stolu: hod přes stůl se nepočítá. Dobrý výsledek vám hned vrátí trochu peněz. Farmáři a návštěvníci hrají během dne také a záložka Výstava vede denní žebříček s vaší nejlepší hrou; nejlepší výsledek v 16:00 vyhrává cenu spolu s výsledky výstavy. Hraje vždy jen jeden a stánek zavírá v 16:00." />
 		<text name="tc_help_show_5_title" text="Účast" />
@@ -2975,11 +2980,11 @@
 		<text name="tc_yardTalk_optionLetGo" text="Musíme si promluvit..." />
 		<text name="tc_yardTalk_optionLetGoYes" text="Propouštím tě." />
 		<text name="tc_yardTalk_optionLetGoNo" text="Zapomeň na to." />
-		<text name="tc_yardTalk_letGoNotice_1" text="Propouštíš mě? Po %s celém(ých) roce(letech) tady mi dlužíš %s za %s týden(týdny) výpovědní lhůty." />
-		<text name="tc_yardTalk_letGoNotice_2" text="Tak to je konec? Jsem tu %s rok(y). To dělá %s za %s týden(týdny) výpovědní lhůty." />
+		<text name="tc_yardTalk_letGoNotice_1" text="Propouštíš mě? Po %s tady mi dlužíš %s za %s." />
+		<text name="tc_yardTalk_letGoNotice_2" text="Tak to je konec? Po %s tady? To dělá %s za %s." />
 		<text name="tc_yardTalk_letGoRedundancy_1" text="Po %s letech? Pak mi dlužíš %s: %s týdnů výpovědní lhůty a %s odstupného." />
 		<text name="tc_yardTalk_letGoRedundancy_2" text="%s let jsem ti dal. To dělá %s, s %s týdny výpovědní lhůty a %s odstupného." />
-		<text name="tc_yardTalk_letGoLeaving_1" text="Stejně odcházím. Když mě propustíš teď, je to %s za %s týden(týdny) výpovědní lhůty, co mi zbývá." />
+		<text name="tc_yardTalk_letGoLeaving_1" text="Stejně odcházím. Když mě propustíš teď, je to %s za zbývající výpovědní lhůtu (%s)." />
 		<text name="tc_yardTalk_letGoLeavingNow_1" text="Stejně končím. Nic dalšího mi nedlužíš." />
 		<text name="tc_yardTalk_letGoDismissed_1" text="Tři napomenutí, co? Já vím. Nebudu se hádat." />
 		<text name="tc_yardTalk_letGoDismissed_2" text="Asi jsem si o to řekl. Tak mi nic nedlužíš." />

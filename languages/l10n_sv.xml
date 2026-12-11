@@ -1088,9 +1088,9 @@
 		<text name="tc_showTalk_associationLater_2" text="Det är okej. Ta med en broschyr ändå." />
 		<text name="tc_showTalk_associationCantAfford_1" text="Jag är rädd att den inte har gått igenom. Kanske nästa gång." />
 		<text name="tc_showTalk_associationNoCompany_1" text="Vi är för entreprenörer. Kom tillbaka när du har ett eget företag." />
-		<text name="tc_showTalk_careersPoint_1" text="Vi har några ungdomar här idag, precis avslutat sina kurser och letar efter arbete. De är under lusthusen på var sida om oss: gå och prata med dem." />
-		<text name="tc_showTalk_careersPoint_2" text="Letar du efter personal? Våra elever bor grannar, på vardera sidan om oss. De är ivriga, och de kostar dig inte vad en gammal ryttare skulle göra." />
-		<text name="tc_showTalk_careersPoint_3" text="Hej! Grabbarna och tjejerna från årets kurser finns under lusthusen på vardera sidan. Hör av dig: de letar alla efter en plats någonstans." />
+		<text name="tc_showTalk_careersPoint_1" text="Vi har några ungdomar här idag, som precis avslutat sina kurser och letar efter arbete. De står här runt montern: gå och prata med dem." />
+		<text name="tc_showTalk_careersPoint_2" text="Letar du efter personal? Våra elever står runt montern, vid sidorna och bakom. De är ivriga, och de kostar dig inte vad en gammal räv skulle göra." />
+		<text name="tc_showTalk_careersPoint_3" text="Hej! Grabbarna och tjejerna från årets kurser står runt montern. Prata med dem: de letar alla efter en plats någonstans." />
 		<text name="tc_showTalk_careersNone_1" text="De har alla hittat platser redan idag. Kom och träffa oss på nästa års mässa." />
 		<text name="tc_showTalk_careersNone_2" text="Jag är rädd att de alla har blivit säkrade. Bra gjort!" />
 		<text name="tc_showTalk_candidateGreet_1" text="Hej! Jag heter %s. Jag heter %d, och jag har precis avslutat min kurs på lantbrukshögskolan." />
@@ -2247,7 +2247,7 @@
 		<text name="tc_office_hireButton" text="Anställ" />
 		<text name="tc_office_hireConfirm_administrator" text="Anställ en kontorsadministratör för %s i månaden? Den första månaden betalas nu. Kunderna kommer att betala tidigare, och färre kommer att betala sent eller inte alls." />
 		<text name="tc_office_cannotAfford" text="Du har inte råd med en %s just nu: den första månadens lön är %s." />
-		<text name="tc_office_releaseConfirmNotice" text="Avgång %s, din %s? Efter %d hela års anställning betalar du dem %s istället för %s veckors uppsägningstid. Detta kan inte ångras." />
+		<text name="tc_office_releaseConfirmNotice" text="Säga upp %s, din %s? Efter %s i tjänst betalar du %s för %s. Kan inte ångras." />
 		<text name="tc_office_releaseConfirmRedundancy" text="Avgång %s, din %s? Efter %d hela års anställning betalar du dem %s: %s istället för %s veckors uppsägningstid och %s avgångsvederlag. Detta kan inte ångras." />
 		<text name="tc_office_trainButton" text="Utbilda till nivå %d" />
 		<text name="tc_office_trainConfirm" text="Skicka %s på en kurs till nivå %d? Det kostar %s, betalt nu, och de är borta i %d dag(ar), så workshopen går utan deras hjälp tills de är tillbaka." />
@@ -2309,10 +2309,15 @@
 		<text name="tc_morale_quitNotice" text="%s har slutat och slutar i början av %s." />
 		<text name="tc_morale_quitAnnounced" text="%s är missnöjd och har sagt upp sig. De slutar i början av %s." />
 		<text name="tc_morale_quitLeft" text="%s har lämnat din arbetslista" />
-		<text name="tc_staff_releaseConfirmNotice" text="Vill du säga upp %s från din arbetslista? Efter %d hela års tjänstgöring betalar du %s istället för %s veckors uppsägningstid. Resten av din personal kommer inte att gilla det. Detta kan inte ångras." />
+		<text name="tc_staff_releaseConfirmNotice" text="Säga upp %s? Efter %s i tjänst betalar du %s för %s. Resten av personalen kommer inte att gilla det. Kan inte ångras." />
 		<text name="tc_staff_releaseConfirmRedundancy" text="Vill du säga upp %s från din arbetslista? Efter %d hela års tjänstgöring betalar du %s: %s istället för %s veckors uppsägningstid och %s avgångsvederlag. Resten av din personal kommer inte att gilla det. Detta kan inte ångras." />
-		<text name="tc_staff_releaseConfirmLeaving" text="Säg upp %s nu? De slutar redan, så du betalar bara %s för de %s veckors uppsägningstid de har kvar. Resten av din personal kommer inte att gilla det. Detta kan inte ångras." />
+		<text name="tc_staff_releaseConfirmLeaving" text="Säga upp %s nu? De slutar redan, så du betalar bara %s för den återstående uppsägningstiden (%s). Resten av personalen kommer inte att gilla det. Kan inte ångras." />
 		<text name="tc_staff_releaseConfirmLeavingNow" text="Säg upp %s nu? De slutar så fort de är tillbaka, så det finns inget mer att betala. Resten av din personal kommer inte att gilla det. Detta kan inte ångras." />
+		<text name="tc_staff_serviceUnderYear" text="mindre än ett år" />
+		<text name="tc_staff_serviceYear" text="1 år" />
+		<text name="tc_staff_serviceYears" text="%d år" />
+		<text name="tc_staff_noticeWeek" text="1 veckas uppsägningstid" />
+		<text name="tc_staff_noticeWeeks" text="%s veckors uppsägningstid" />
 		<text name="tc_strike_title" text="Varning för %s?" />
 		<text name="tc_strike_body_botch" text="%s slarvade med jobbet %s på fält %s, och kunden har krävt ersättning. Ge en varning? De har %s hittills, och vid %s kan de sägas upp utan att du betalar något. En varning upphör efter ett år." />
 		<text name="tc_strike_body_roadAccident" text="%s var vållande till en trafikolycka på vägen tillbaka från fält %s. Ge en varning? De har %s hittills, och vid %s kan de sägas upp utan att du betalar något. En varning upphör efter ett år." />
@@ -2849,7 +2854,7 @@
 		<text name="tc_help_show_4_title" text="Priser" />
 		<text name="tc_help_show_4" text="Placeringar vinner lite prispengar och, ännu mer användbart, rykte och värdbondens välvilja, en suverän mästare framför allt; högt berömda vinner bara rosetten. Resultaten kommer via inkorgen, med ett rosettmeddelande och en avisering på skärmen för varje placering (för boskapen, eftersom varje klass placeras i ringen)." />
 		<text name="tc_help_show_10_title" text="Montrar och lantbrukare" />
-		<text name="tc_help_show_10" text="Tre av montrarna längs ringringen har någon bakom ett bord: gå fram och tryck på aktiveringsknappen. Hos branschorganisationen kan ett företag som inte är medlem gå med samma dag med 25 % rabatt på sitt första år (medlemmar får en kopp te). Vid karriärmontern hänvisar rådgivaren dig till de unga som precis avslutat sina kurser och väntar under lusthusen på var sida om den. Gå fram till en och fråga vad de kan köra, vad de är bra på, vilka certifikat de har och vilken lön de är ute efter: högskoleutbildade, de är mer skickliga än sina år, och de börjar under gängse pris och nöjer sig med den rabatten, bara ber om mer allt eftersom de blir bättre (tills rabatten som långtidsanställd personal ändå accepterar är större). Anställ en på plats (deras första månadslön betalas då, från Personal-fliken); alla företag kan, först till kvarn, och de som ingen anställer går hem när mässan är slut. De är aldrig bland kandidaterna under Personal-fliken. Vissa bönder går också runt mässområdet, värden bland dem; Gå fram till en för att prata. Den första pratstunden med var och en höjer deras uppfattning om dig lite, och om du frågar om det finns något arbete på gång kan de erbjuda dig ett jobb på deras mark, en gång per utställning." />
+		<text name="tc_help_show_10" text="Tre av montrarna längs ringringen har någon bakom ett bord: gå fram och tryck på aktiveringsknappen. Hos branschorganisationen kan ett företag som inte är medlem gå med samma dag med 25 % rabatt på sitt första år (medlemmar får en kopp te). Vid karriärmontern hänvisar rådgivaren dig till de unga som precis avslutat sina kurser och väntar runt montern. Gå fram till en och fråga vad de kan köra, vad de är bra på, vilka certifikat de har och vilken lön de är ute efter: högskoleutbildade, de är mer skickliga än sina år, och de börjar under gängse pris och nöjer sig med den rabatten, bara ber om mer allt eftersom de blir bättre (tills rabatten som långtidsanställd personal ändå accepterar är större). Anställ en på plats (deras första månadslön betalas då, från Personal-fliken); alla företag kan, först till kvarn, och de som ingen anställer går hem när mässan är slut. De är aldrig bland kandidaterna under Personal-fliken. Vissa bönder går också runt mässområdet, värden bland dem; Gå fram till en för att prata. Den första pratstunden med var och en höjer deras uppfattning om dig lite, och om du frågar om det finns något arbete på gång kan de erbjuda dig ett jobb på deras mark, en gång per utställning." />
 		<text name="tc_help_show_14_title" text="Bollkastningsståndet" />
 		<text name="tc_help_show_14" text="Det tredje ståndet med någon bakom ett bord, i slutet av raden närmast ingången, är ett tivolistånd: tre bollar per omgång att kasta i hinkarna på bordet längst bak i ståndet: främre raden 1 poäng, bakre 2 och den mittersta längst bak 3. Alla spelare kan försöka, med eller utan företag. Prata med ståndaren för att betala så läggs bollarna på bordet: ta en, håll in Kasta för att kasta hårdare (en cirkel fylls medan du håller) och släpp för att kasta. Kasta från din sida av bordet: ett kast in över det räknas inte. Ett bra resultat ger lite pengar tillbaka direkt. Lantbrukarna och besökarna kastar också under dagen, och fliken Utställning visar dagens topplista med din bästa omgång; det bästa resultatet klockan 16:00 vinner ett pris tillsammans med utställningens resultat. En omgång i taget, och ståndet stänger klockan 16:00." />
 		<text name="tc_help_show_5_title" text="Följer med" />
@@ -2975,11 +2980,11 @@
 		<text name="tc_yardTalk_optionLetGo" text="Vi behöver prata..." />
 		<text name="tc_yardTalk_optionLetGoYes" text="Jag måste säga upp dig." />
 		<text name="tc_yardTalk_optionLetGoNo" text="Glöm det." />
-		<text name="tc_yardTalk_letGoNotice_1" text="Säger du upp mig? Efter %s hela år här är du skyldig mig %s för %s veckors uppsägningstid." />
-		<text name="tc_yardTalk_letGoNotice_2" text="Var det allt, då? %s år har jag varit här. Det blir %s för %s veckors uppsägningstid." />
+		<text name="tc_yardTalk_letGoNotice_1" text="Säger du upp mig? Efter %s här är du skyldig mig %s för %s." />
+		<text name="tc_yardTalk_letGoNotice_2" text="Var det allt, då? Efter %s här? Det blir %s för %s." />
 		<text name="tc_yardTalk_letGoRedundancy_1" text="Efter %s år? Då är du skyldig mig %s: %s veckors uppsägningstid och %s i avgångsvederlag." />
 		<text name="tc_yardTalk_letGoRedundancy_2" text="%s år har jag gett dig. Det blir %s, med %s veckors uppsägningstid och %s i avgångsvederlag." />
-		<text name="tc_yardTalk_letGoLeaving_1" text="Jag slutar ändå. Låter du mig gå nu blir det %s för de %s veckors uppsägningstid jag har kvar." />
+		<text name="tc_yardTalk_letGoLeaving_1" text="Jag slutar ändå. Låter du mig gå nu blir det %s för den återstående uppsägningstiden (%s)." />
 		<text name="tc_yardTalk_letGoLeavingNow_1" text="Jag slutar ändå. Du är inte skyldig mig något mer." />
 		<text name="tc_yardTalk_letGoDismissed_1" text="Tre varningar, va? Jag vet. Jag tänker inte bråka." />
 		<text name="tc_yardTalk_letGoDismissed_2" text="Jag hade det väl kommande. Då är du inte skyldig mig något." />

@@ -2479,14 +2479,14 @@ function MenuContractor.getReleasePrompt(worker)
             return string.format(g_i18n:getText("tc_staff_releaseConfirmLeavingNow"), worker.name)
         end
         return string.format(g_i18n:getText("tc_staff_releaseConfirmLeaving"), worker.name, money(cost.total),
-            formatWeeks(cost.noticeWeeks))
+            TheContractorStaff.formatNotice(cost.noticeWeeks))
     end
     if cost.redundancyPay > 0 then
         return string.format(g_i18n:getText("tc_staff_releaseConfirmRedundancy"), worker.name, cost.years,
             money(cost.total), money(cost.noticePay), formatWeeks(cost.noticeWeeks), money(cost.redundancyPay))
     end
-    return string.format(g_i18n:getText("tc_staff_releaseConfirmNotice"), worker.name, cost.years,
-        money(cost.total), formatWeeks(cost.noticeWeeks))
+    return string.format(g_i18n:getText("tc_staff_releaseConfirmNotice"), worker.name,
+        TheContractorStaff.formatService(cost.years), money(cost.total), TheContractorStaff.formatNotice(cost.noticeWeeks))
 end
 
 -- 056: pick an amount (OptionDialog - a gamepad-friendly option picker),
@@ -7755,8 +7755,9 @@ function MenuContractor:onClickReleaseOffice()
             formatMoney(cost.total), formatMoney(cost.noticePay), formatWeeks(cost.noticeWeeks),
             formatMoney(cost.redundancyPay))
     else
-        prompt = string.format(g_i18n:getText("tc_office_releaseConfirmNotice"), member.name, noun, cost.years,
-            formatMoney(cost.total), formatWeeks(cost.noticeWeeks))
+        prompt = string.format(g_i18n:getText("tc_office_releaseConfirmNotice"), member.name, noun,
+            TheContractorStaff.formatService(cost.years), formatMoney(cost.total),
+            TheContractorStaff.formatNotice(cost.noticeWeeks))
     end
 
     local role = row.role

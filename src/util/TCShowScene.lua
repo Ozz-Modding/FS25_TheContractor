@@ -18,9 +18,9 @@
 --     at each. 171: two of them are stalls (getStallStands: the trade
 --     association's and the careers stand), each with a table at its front
 --     and a stallholder behind it (layOut's stalls), the visitors stood
---     wider so a player can reach the table. 195: the gazebos either side
---     of the careers stand (getCandidateStands) hold its candidates
---     (layOut's candidates), two each, with no visitors in front. 205: the
+--     wider so a player can reach the table. 195: the careers stand's
+--     candidates (layOut's candidates) scattered round its gazebo, beside
+--     and behind the adviser (CANDIDATES). 205: the
 --     first is the ball-throwing stall (layOutThrowStall): its table at the
 --     front, buckets inside, the stallholder to one side and a chalkboard
 --     beside it.
@@ -285,10 +285,26 @@ TCShowScene.THROW_STALL = {
     boardIn = 0.2,
     board = 9,
 }
--- 195: the careers stand's candidates (layOut's candidates), under the
--- gazebos either side of it: perStand of them a gazebo, `apart` metres
--- side by side, `inFromFront` in from its front edge, facing the lane.
-TCShowScene.CANDIDATES = { perStand = 2, apart = 1.6, inFromFront = 1.0 }
+-- 195: the careers stand's candidates (layOut's candidates), a loose
+-- scatter round the careers stand's own gazebo (the user's call: the
+-- gazebos either side of it are ordinary stands again), one a place:
+-- `along` the row (d) from its middle and `in` from its front edge
+-- (metres), so beside it (clear of its poles, in the gap to the next
+-- gazebo) or just behind its back (its own trestle table's inside), never
+-- in front of the adviser's table. Each faces (faceAlong, faceIn), the
+-- way along and in: the ones beside it the lane, the ones behind out past
+-- its sides, where a visitor comes round. Each is moved up to `jitter`
+-- either way and turned up to `turn` (radians), from the scene's seed.
+TCShowScene.CANDIDATES = {
+    places = {
+        { along = -2.6, ["in"] = 1.2, faceAlong = 0, faceIn = -1 },
+        { along = 2.5, ["in"] = 2.1, faceAlong = 0.3, faceIn = -1 },
+        { along = -1.5, ["in"] = 4.0, faceAlong = -1, faceIn = -0.5 },
+        { along = 1.2, ["in"] = 4.2, faceAlong = 1, faceIn = -0.3 },
+    },
+    jitter = 0.25,
+    turn = 0.3,
+}
 
 -- 194: a dealer's stand in the entrance space (getDealerStands), one of
 -- TCAuctionScene's blocks beside the gate's lane, `width` along it,
@@ -1392,9 +1408,8 @@ end
 -- 171: which of count stands (by their index along the row) are stalls
 -- (pure): role -> index. The second and fourth of four or more, so they're
 -- spread down the row, else the first ones; a role with no stand left is
--- missing. 205: the ball-throwing stall on the first of four or more (the
--- one nothing else uses: 195's candidates are either side of the
--- careers stand), none with fewer.
+-- missing. 205: the ball-throwing stall on the first of four or more,
+-- none with fewer.
 function TCShowScene.getStallStands(count)
     local indices = count >= 4 and { 2, 4, 1 } or { 1, 2 }
     local stalls = {}
@@ -1405,26 +1420,6 @@ function TCShowScene.getStallStands(count)
         end
     end
     return stalls
-end
-
--- 195: which of count stands hold the careers stand's candidates (pure):
--- the ones either side of it that aren't stalls, in order along the row.
-function TCShowScene.getCandidateStands(count)
-    local stalls = TCShowScene.getStallStands(count)
-    local careers = stalls.careers
-    local taken = {}
-    for _, index in pairs(stalls) do
-        taken[index] = true
-    end
-    local indices = {}
-    if careers ~= nil then
-        for _, index in ipairs({ careers - 1, careers + 1 }) do
-            if index >= 1 and index <= count and not taken[index] then
-                table.insert(indices, index)
-            end
-        end
-    end
-    return indices
 end
 
 -- 182: each pen (pure), numbered as ShowLivestock's pens are: from the
@@ -2032,11 +2027,6 @@ function TCShowScene.layOut(scene)
         stallIndices[index] = role
     end
     local S = TCShowScene.STALL
-    -- 195: the careers stand's candidates under the gazebos beside it.
-    local candidateStands = {}
-    for _, index in ipairs(TCShowScene.getCandidateStands(#areas.stands)) do
-        candidateStands[index] = true
-    end
     local C = TCShowScene.CANDIDATES
     for i, stand in ipairs(areas.stands) do
         local facing = yawOf(scene, 0, -1)
@@ -2053,24 +2043,26 @@ function TCShowScene.layOut(scene)
             local x, z = toWorld(scene, frame.uAt(stand.d), frontEdge + S.holderIn)
             table.insert(result.stalls, { role = role, x = x, z = z, yaw = facing })
         end
-        if candidateStands[i] then
-            -- 195: the candidates are the people there (no visitors in
-            -- front, so a player can walk up to them).
-            for p = 1, C.perStand do
-                local offset = (p - (C.perStand + 1) * 0.5) * C.apart
-                local x, z = toWorld(scene, frame.uAt(stand.d + offset), frontEdge + C.inFromFront)
-                table.insert(result.candidates, { x = x, z = z, yaw = facing })
+        if role == "careers" then
+            -- 195: the candidates scattered round the careers gazebo.
+            for p, place in ipairs(C.places) do
+                local d = stand.d + place.along + (TCAuctionScene.hash(seed, 98, p, 1) - 0.5) * 2 * C.jitter
+                local v = frontEdge + place["in"] + (TCAuctionScene.hash(seed, 98, p, 2) - 0.5) * 2 * C.jitter
+                local yaw = yawOf(scene, frame.inSign * place.faceAlong, place.faceIn)
+                    + (TCAuctionScene.hash(seed, 98, p, 3) - 0.5) * 2 * C.turn
+                local x, z = toWorld(scene, frame.uAt(d), v)
+                table.insert(result.candidates, { x = x, z = z, yaw = yaw })
             end
-        else
-            groupCount = groupCount + 1
-            local front = frontEdge - 1.2
-            local spread = role ~= nil and S.visitorSpread or 1.4
-            for p = 1, 2 do
-                local offset = (p - 1.5) * spread + (TCAuctionScene.hash(seed, 50, i, p) - 0.5) * 0.4
-                local x, z = toWorld(scene, frame.uAt(stand.d + offset), front)
-                table.insert(result.spots, { x = x, z = z, yaw = yawOf(scene, 0, 1),
-                    category = TCShowScene.SPOT.STAND, group = groupCount })
-            end
+        end
+        -- A couple of visitors in front of every stand.
+        groupCount = groupCount + 1
+        local front = frontEdge - 1.2
+        local spread = role ~= nil and S.visitorSpread or 1.4
+        for p = 1, 2 do
+            local offset = (p - 1.5) * spread + (TCAuctionScene.hash(seed, 50, i, p) - 0.5) * 0.4
+            local x, z = toWorld(scene, frame.uAt(stand.d + offset), front)
+            table.insert(result.spots, { x = x, z = z, yaw = yawOf(scene, 0, 1),
+                category = TCShowScene.SPOT.STAND, group = groupCount })
         end
     end
 

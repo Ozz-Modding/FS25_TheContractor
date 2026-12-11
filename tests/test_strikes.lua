@@ -354,3 +354,16 @@ test("the console lists a worker's strikes, asks about one and clears them", fun
     world.debugConsole({ "clearStrikes", "1" })
     assertEquals(TheContractorStrikes.getCount(amy), 0)
 end)
+
+-- Years and weeks in the release texts (with 210's chat) ---------------------------------------
+
+test("service and notice in the release texts are singular or plural as the numbers are", function()
+    setup()
+    assertEquals(TheContractorStaff.getServiceKey(0), "tc_staff_serviceUnderYear")
+    assertEquals(TheContractorStaff.getServiceKey(1), "tc_staff_serviceYear")
+    assertEquals(TheContractorStaff.getServiceKey(2), "tc_staff_serviceYears")
+    assertEquals(TheContractorStaff.getNoticeKey(1), "tc_staff_noticeWeek")
+    assertEquals(TheContractorStaff.getNoticeKey(1.02), "tc_staff_noticeWeek", "shown as 1")
+    assertEquals(TheContractorStaff.getNoticeKey(4.33), "tc_staff_noticeWeeks")
+    assertEquals(TheContractorStaff.getNoticeKey(0.5), "tc_staff_noticeWeeks")
+end)

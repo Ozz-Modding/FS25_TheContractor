@@ -1088,9 +1088,9 @@
 		<text name="tc_showTalk_associationLater_2" text="Rendben. Mindenesetre vigyél egy szórólapot." />
 		<text name="tc_showTalk_associationCantAfford_1" text="Attól tartok, ez még nem ment át. Talán legközelebb." />
 		<text name="tc_showTalk_associationNoCompany_1" text="Vállalkozóknak vagyunk. Gyere vissza, ha lesz saját vállalkozásod." />
-		<text name="tc_showTalk_careersPoint_1" text="Ma vannak itt fiatalok, pont a tanfolyamuk után, és munkát keresnek. A pavilonok alatt vannak mindkét oldalunkon: menj és beszélgess velük." />
-		<text name="tc_showTalk_careersPoint_2" text="Személyzetet keresel? A diákjaink a szomszédban vannak, mindkét oldalon. Lelkesek, és nem fognak annyiba kerülni, mint egy öregember." />
-		<text name="tc_showTalk_careersPoint_3" text="Üdvözlöm! Az idei tanfolyamok fiúi és lányai a pavilonok alatt vannak kétoldalt. Mondjuk: mindannyian valahol el akarnak kezdeni." />
+		<text name="tc_showTalk_careersPoint_1" text="Ma vannak itt fiatalok, épp most végezték el a tanfolyamukat, és munkát keresnek. Itt állnak a stand körül: menj és beszélgess velük." />
+		<text name="tc_showTalk_careersPoint_2" text="Személyzetet keresel? A diákjaink a stand körül vannak, oldalt és hátul. Lelkesek, és nem kerülnek annyiba, mint egy öreg róka." />
+		<text name="tc_showTalk_careersPoint_3" text="Üdvözlöm! Az idei tanfolyamok fiúi és lányai a stand körül vannak. Beszéljen velük: mindannyian valahol el akarnak kezdeni." />
 		<text name="tc_showTalk_careersNone_1" text="Ma már mindannyian találtak helyet. Gyertek el, és nézzetek meg minket a jövő évi kiállításon." />
 		<text name="tc_showTalk_careersNone_2" text="Attól tartok, hogy mindannyiukat elkapkodták. Jó nekik!" />
 		<text name="tc_showTalk_candidateGreet_1" text="Üdvözlöm! %s vagyok. %d vagyok, és most fejeztem be a mezőgazdasági főiskolát." />
@@ -2247,7 +2247,7 @@
 		<text name="tc_office_hireButton" text="Felvétel" />
 		<text name="tc_office_hireConfirm_administrator" text="Felvennél egy irodai adminisztrátort havi %s-ért? Az első hónap most fizetve van. Az ügyfelek hamarabb fognak fizetni, és kevesebben fognak késve vagy egyáltalán nem." />
 		<text name="tc_office_cannotAfford" text="Nem engedheted meg magadnak a %s-t most: az első havi fizetés %s." />
-		<text name="tc_office_releaseConfirmNotice" text="Felmentés %s, a te %s-ed? %d teljes szolgálati év(ek) után %s-ot fizetsz nekik %s hét felmondási idő helyett. Ez nem vonható vissza." />
+		<text name="tc_office_releaseConfirmNotice" text="Elbocsátod: %s (%s)? Szolgálati idő: %s. Fizetendő: %s (%s). Nem vonható vissza." />
 		<text name="tc_office_releaseConfirmRedundancy" text="Felmentés %s, a te %s-ed? %d teljes szolgálati év(ek) után %s-ot fizetsz nekik: %s-ot %s hét felmondási idő és %s végkielégítés helyett. Ez nem vonható vissza." />
 		<text name="tc_office_trainButton" text="Képzés a(z) %d. szintre" />
 		<text name="tc_office_trainConfirm" text="Elküldöd %s-t egy %d szintre tartó tanfolyamra? %s-ba kerül, most kifizetve, és %d napig vannak távol, így a workshop a segítségük nélkül megy, amíg vissza nem térnek." />
@@ -2309,10 +2309,15 @@
 		<text name="tc_morale_quitNotice" text="%s felmondott és %s elején távozik." />
 		<text name="tc_morale_quitAnnounced" text="%s elégedetlen és benyújtotta a felmondását. %s elején távozik." />
 		<text name="tc_morale_quitLeft" text="%s kilépett a névsorából" />
-		<text name="tc_staff_releaseConfirmNotice" text="Felmented %s-et a névsorából? %d teljes szolgálati év(ek) után %s-ot fizetsz neki %s hét felmondási idő helyett. A többi alkalmazottadnak ez nem fog tetszeni. Ez nem vonható vissza." />
+		<text name="tc_staff_releaseConfirmNotice" text="Elbocsátod: %s? Szolgálati idő: %s. Fizetendő: %s (%s). A többi dolgozónak nem fog tetszeni. Nem vonható vissza." />
 		<text name="tc_staff_releaseConfirmRedundancy" text="Felmented %s-et a névsorából? %d teljes szolgálati év(ek) után %s-ot fizetsz neki: %s-ot %s hét felmondási idő és %s végkielégítés helyett. A többi alkalmazottadnak ez nem fog tetszeni. Ez nem vonható vissza." />
-		<text name="tc_staff_releaseConfirmLeaving" text="Most felmentik %s? Már mennek, így csak %s-t kell fizetni a hátralévő %s hét felmondási időért. A többi alkalmazottnak nem fog tetszeni. Ez nem vonható vissza." />
+		<text name="tc_staff_releaseConfirmLeaving" text="Most elbocsátod: %s? Úgyis távozik, így csak a hátralévő időt fizeted: %s (%s). A többi dolgozónak nem fog tetszeni. Nem vonható vissza." />
 		<text name="tc_staff_releaseConfirmLeavingNow" text="Most felmentik %s-t? Amint visszajönnek, azonnal távoznak, így nincs több fizetnivaló. A többi alkalmazottnak nem fog tetszeni. Ez nem vonható vissza." />
+		<text name="tc_staff_serviceUnderYear" text="kevesebb mint egy év" />
+		<text name="tc_staff_serviceYear" text="1 év" />
+		<text name="tc_staff_serviceYears" text="%d év" />
+		<text name="tc_staff_noticeWeek" text="1 hét felmondási idő" />
+		<text name="tc_staff_noticeWeeks" text="%s hét felmondási idő" />
 		<text name="tc_strike_title" text="Figyelmeztetés: %s?" />
 		<text name="tc_strike_body_botch" text="%s elrontotta a(z) %s munkát a(z) %s. táblán, és a megrendelő kártérítést követel. Kap figyelmeztetést? Eddig %s van neki, és %s után fizetés nélkül elbocsátható. Egy figyelmeztetés egy év után lejár." />
 		<text name="tc_strike_body_roadAccident" text="%s okozott egy közúti balesetet a(z) %s. tábláról visszafelé. Kap figyelmeztetést? Eddig %s van neki, és %s után fizetés nélkül elbocsátható. Egy figyelmeztetés egy év után lejár." />
@@ -2849,7 +2854,7 @@
 		<text name="tc_help_show_4_title" text="Díjak" />
 		<text name="tc_help_show_4" text="A helyezésekkel egy kis pénzdíjjal és – ami még hasznosabb – hírnévvel és a házigazda jóindulatával jár, aki mindenekelőtt a legfőbb bajnok; a magasan dicsért traktorok csak a rozettát nyerik. Az eredmények a Beérkezett üzeneteken keresztül érkeznek, rozetta-értesítéssel és képernyőn megjelenő értesítéssel minden helyezésről (az állatállomány esetében, amint minden osztály helyezést ér a ringben)." />
 		<text name="tc_help_show_10_title" text="Standok és gazdálkodók" />
-		<text name="tc_help_show_10" text="A porondon három standnál is van valaki egy asztal mögött: menj oda, és nyomd meg az aktiváló gombot. A szakmai szövetségnél egy olyan cég, amelyik nem tag, 25% kedvezménnyel csatlakozhat aznap az első évében (a tagok egy csésze teát kapnak). A karrierstandnál a tanácsadó megmutatja a fiatalokat, akik közvetlenül a kurzusuk után várakoznak a pavilonok alatt, a stand két oldalán. Menj oda az egyikhez, és kérdezd meg, mit tudnak vezetni, miben jók, milyen bizonyítványaik vannak, és mennyi fizetést szeretnének: főiskolai végzettségűek, jobban tudnak dolgozni, mint korábban, és a szokásos fizetés alatt kezdik, és megelégszenek ezzel a kedvezménnyel, csak akkor kérnek többet, ahogy jobbak lesznek (amíg a régóta szolgálatban lévő alkalmazottak által amúgy is elfogadott kedvezmény nagyobb nem lesz). Bérelj fel egyet azonnal (az első havi fizetésüket akkor fizetik ki, mint a Személyzeti fül alatt); bármelyik cég jelentkezhet, érkezési sorrendben, és akiket senki sem vesz fel, hazamehetnek, amikor véget ér a kiállítás. Soha nem szerepelnek a Személyzeti fül jelöltjei között. Néhány gazda is sétál a kiállítási területen, köztük a házigazda is; Menj oda az egyikhez beszélgetni. Az első beszélgetés mindegyikükkel egy kicsit javít a rólad alkotott véleményükön, és ha megkérdezed, hogy van-e folyik munka, felajánlhatnak egy munkát a földjükön, mindegyikük egyszer egy műsorban." />
+		<text name="tc_help_show_10" text="A porondon három standnál is van valaki egy asztal mögött: menj oda, és nyomd meg az aktiváló gombot. A szakmai szövetségnél egy olyan cég, amelyik nem tag, 25% kedvezménnyel csatlakozhat aznap az első évében (a tagok egy csésze teát kapnak). A karrierstandnál a tanácsadó megmutatja a fiatalokat, akik közvetlenül a kurzusuk után várakoznak a stand körül. Menj oda az egyikhez, és kérdezd meg, mit tudnak vezetni, miben jók, milyen bizonyítványaik vannak, és mennyi fizetést szeretnének: főiskolai végzettségűek, jobban tudnak dolgozni, mint korábban, és a szokásos fizetés alatt kezdik, és megelégszenek ezzel a kedvezménnyel, csak akkor kérnek többet, ahogy jobbak lesznek (amíg a régóta szolgálatban lévő alkalmazottak által amúgy is elfogadott kedvezmény nagyobb nem lesz). Bérelj fel egyet azonnal (az első havi fizetésüket akkor fizetik ki, mint a Személyzeti fül alatt); bármelyik cég jelentkezhet, érkezési sorrendben, és akiket senki sem vesz fel, hazamehetnek, amikor véget ér a kiállítás. Soha nem szerepelnek a Személyzeti fül jelöltjei között. Néhány gazda is sétál a kiállítási területen, köztük a házigazda is; Menj oda az egyikhez beszélgetni. Az első beszélgetés mindegyikükkel egy kicsit javít a rólad alkotott véleményükön, és ha megkérdezed, hogy van-e folyik munka, felajánlhatnak egy munkát a földjükön, mindegyikük egyszer egy műsorban." />
 		<text name="tc_help_show_14_title" text="A labdadobó stand" />
 		<text name="tc_help_show_14" text="A harmadik stand, ahol valaki egy asztal mögött áll, a sor végén a bejárathoz legközelebb, egy vásári stand: három labda körönként, amelyeket a stand hátsó asztalán álló vödrökbe kell dobni: az első sor 1 pontot ér, a hátsó 2-t, a hátsó középső pedig 3-at. Bármelyik játékos kipróbálhatja, céggel vagy anélkül. Beszélj a vásárossal a fizetéshez, és a labdák az asztalra kerülnek: vegyél fel egyet, tartsd nyomva a Dobás gombot az erősebb dobáshoz (egy kör telik meg, amíg nyomva tartod), és engedd el a dobáshoz. Az asztal saját oldaláról dobj: az asztal fölött áthajolva tett dobás nem számít. Egy jó eredményért azonnal visszakapsz egy kis pénzt. A gazdák és a látogatók is dobnak a nap folyamán, és a Kiállítás fül vezeti a nap ranglistáját a legjobb köröddel; a legjobb eredmény 16:00-kor díjat nyer a kiállítás eredményeivel együtt. Egyszerre egy kör, és a stand 16:00-kor bezár." />
 		<text name="tc_help_show_5_title" text="Belépni" />
@@ -2975,11 +2980,11 @@
 		<text name="tc_yardTalk_optionLetGo" text="Beszélnünk kell..." />
 		<text name="tc_yardTalk_optionLetGoYes" text="Elbocsátalak." />
 		<text name="tc_yardTalk_optionLetGoNo" text="Felejtsd el." />
-		<text name="tc_yardTalk_letGoNotice_1" text="Elbocsátasz? %s teljes év után itt %s-tal tartozol %s hét felmondási időért." />
-		<text name="tc_yardTalk_letGoNotice_2" text="Ennyi volt? %s éve vagyok itt. Az %s, %s hét felmondási időért." />
+		<text name="tc_yardTalk_letGoNotice_1" text="Elbocsátasz? Itt töltött idő: %s. Tartozol: %s (%s)." />
+		<text name="tc_yardTalk_letGoNotice_2" text="Ennyi volt? Itt töltött idő: %s. Az összeg: %s (%s)." />
 		<text name="tc_yardTalk_letGoRedundancy_1" text="%s év után? Akkor %s-tal tartozol: %s hét felmondási idő és %s végkielégítés." />
 		<text name="tc_yardTalk_letGoRedundancy_2" text="%s évet adtam neked. Az %s, %s hét felmondási idővel és %s végkielégítéssel." />
-		<text name="tc_yardTalk_letGoLeaving_1" text="Úgyis megyek. Ha most elengedsz, az %s a hátralévő %s hét felmondási időért." />
+		<text name="tc_yardTalk_letGoLeaving_1" text="Úgyis megyek. Ha most elengedsz, a hátralévő időért %s jár (%s)." />
 		<text name="tc_yardTalk_letGoLeavingNow_1" text="Úgyis befejezem. Nem tartozol nekem többel." />
 		<text name="tc_yardTalk_letGoDismissed_1" text="Három figyelmeztetés, mi? Tudom. Nem vitatkozom." />
 		<text name="tc_yardTalk_letGoDismissed_2" text="Azt hiszem, megérdemeltem. Akkor nem tartozol semmivel." />

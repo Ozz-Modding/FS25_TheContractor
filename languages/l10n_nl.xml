@@ -1088,9 +1088,9 @@
 		<text name="tc_showTalk_associationLater_2" text="Prima. Neem toch maar een folder mee." />
 		<text name="tc_showTalk_associationCantAfford_1" text="Die is helaas niet aangekomen. Misschien de volgende keer." />
 		<text name="tc_showTalk_associationNoCompany_1" text="We zijn er voor aannemers. Kom terug als je een eigen bedrijf hebt." />
-		<text name="tc_showTalk_careersPoint_1" text="We hebben vandaag een paar jongeren hier, net afgestudeerd en op zoek naar werk. Ze staan onder de partytenten aan weerszijden van ons: ga eens met ze praten." />
-		<text name="tc_showTalk_careersPoint_2" text="Op zoek naar personeel? Onze studenten zitten naast ons, aan weerszijden. Ze zijn enthousiast en kosten je niet zoveel als een ervaren professional." />
-		<text name="tc_showTalk_careersPoint_3" text="Hallo! De jongens en meisjes van de cursussen van dit jaar staan onder de partytenten aan weerszijden. Spreek ze gerust aan: ze willen allemaal ergens beginnen." />
+		<text name="tc_showTalk_careersPoint_1" text="We hebben vandaag een paar jongeren hier, net klaar met hun opleiding en op zoek naar werk. Ze staan hier rond de stand: ga eens met ze praten." />
+		<text name="tc_showTalk_careersPoint_2" text="Op zoek naar personeel? Onze studenten staan rond de stand, aan de zijkanten en erachter. Ze zijn enthousiast en kosten je niet zoveel als een ouwe rot." />
+		<text name="tc_showTalk_careersPoint_3" text="Hallo! De jongens en meisjes van de cursussen van dit jaar staan rond de stand. Spreek ze gerust aan: ze willen allemaal ergens beginnen." />
 		<text name="tc_showTalk_careersNone_1" text="Ze hebben vandaag allemaal al een plekje gevonden. Kom ons volgend jaar bezoeken op de beurs." />
 		<text name="tc_showTalk_careersNone_2" text="Helaas zijn ze allemaal al weg. Goed voor ze!" />
 		<text name="tc_showTalk_candidateGreet_1" text="Hallo! Ik ben %s. Ik ben %d en ik heb net mijn opleiding aan de landbouwschool afgerond." />
@@ -2247,7 +2247,7 @@
 		<text name="tc_office_hireButton" text="Inhuren" />
 		<text name="tc_office_hireConfirm_administrator" text="Een administratief medewerker inhuren voor %s per maand? De eerste maand wordt nu betaald. Klanten betalen sneller en minder klanten betalen te laat of helemaal niet." />
 		<text name="tc_office_cannotAfford" text="Je kunt je momenteel geen %s veroorloven: het salaris voor de eerste maand is %s." />
-		<text name="tc_office_releaseConfirmNotice" text="Vrijgave %s, uw %s? Na %d volledige dienstjaren betaalt u hen %s in plaats van %s opzegtermijn. Dit kan niet ongedaan gemaakt worden." />
+		<text name="tc_office_releaseConfirmNotice" text="%s, je %s, ontslaan? Na %s in dienst betaal je %s voor %s. Dit kan niet ongedaan worden gemaakt." />
 		<text name="tc_office_releaseConfirmRedundancy" text="Vrijgave %s, uw %s? Na %d volledige dienstjaren betaalt u hen %s: %s in plaats van %s opzegtermijn en %s ontslagvergoeding. Dit kan niet ongedaan gemaakt worden." />
 		<text name="tc_office_trainButton" text="Trainen naar niveau %d" />
 		<text name="tc_office_trainConfirm" text="Stuur %s op een cursus naar niveau %d? Het kost %s, nu betaald, en ze zijn %d dag(en) weg, dus de workshop gaat zonder hun hulp door tot ze terug zijn." />
@@ -2309,10 +2309,15 @@
 		<text name="tc_morale_quitNotice" text="%s heeft ontslag genomen en vertrekt aan het begin van %s." />
 		<text name="tc_morale_quitAnnounced" text="%s is ontevreden en heeft zijn ontslag ingediend. Hij vertrekt aan het begin van %s." />
 		<text name="tc_morale_quitLeft" text="%s heeft uw rooster verlaten" />
-		<text name="tc_staff_releaseConfirmNotice" text="%s van uw rooster verwijderen? Na %d volledige dienstjaren betaalt u hen %s in plaats van %s opzegtermijn. De rest van uw personeel zal dit niet leuk vinden. Dit kan niet ongedaan gemaakt worden." />
+		<text name="tc_staff_releaseConfirmNotice" text="%s ontslaan? Na %s in dienst betaal je %s voor %s. De rest van je personeel zal het niet leuk vinden. Dit kan niet ongedaan worden gemaakt." />
 		<text name="tc_staff_releaseConfirmRedundancy" text="%s van uw rooster verwijderen? Na %d volledige dienstjaren betaalt u hen %s: %s in plaats van %s opzegtermijn en %s ontslagvergoeding. De rest van uw personeel zal dit niet leuk vinden. Dit kan niet ongedaan gemaakt worden." />
-		<text name="tc_staff_releaseConfirmLeaving" text="Nu vrijgeven %s? Ze vertrekken toch al, dus je betaalt slechts %s voor de resterende %s week(en) opzegtermijn. De rest van je personeel zal dit niet leuk vinden. Dit kan niet ongedaan gemaakt worden." />
+		<text name="tc_staff_releaseConfirmLeaving" text="%s nu ontslaan? Hij vertrekt al, dus je betaalt alleen %s voor de resterende opzegtermijn (%s). De rest van je personeel zal het niet leuk vinden. Dit kan niet ongedaan worden gemaakt." />
 		<text name="tc_staff_releaseConfirmLeavingNow" text="Nu vrijgeven %s? Ze vertrekken zodra ze terug zijn, dus er hoeft niets meer betaald te worden. De rest van je personeel zal dit niet leuk vinden. Dit kan niet ongedaan gemaakt worden." />
+		<text name="tc_staff_serviceUnderYear" text="minder dan een jaar" />
+		<text name="tc_staff_serviceYear" text="1 jaar" />
+		<text name="tc_staff_serviceYears" text="%d jaar" />
+		<text name="tc_staff_noticeWeek" text="1 week opzegtermijn" />
+		<text name="tc_staff_noticeWeeks" text="%s weken opzegtermijn" />
 		<text name="tc_strike_title" text="Waarschuwing voor %s?" />
 		<text name="tc_strike_body_botch" text="%s heeft de klus %s op veld %s verknoeid, en de klant heeft een claim ingediend. Een waarschuwing geven? Tot nu toe heeft hij er %s, en bij %s kan hij zonder betaling worden ontslagen. Een waarschuwing vervalt na een jaar." />
 		<text name="tc_strike_body_roadAccident" text="%s was schuldig aan een verkeersongeluk op de terugweg van veld %s. Een waarschuwing geven? Tot nu toe heeft hij er %s, en bij %s kan hij zonder betaling worden ontslagen. Een waarschuwing vervalt na een jaar." />
@@ -2849,7 +2854,7 @@
 		<text name="tc_help_show_4_title" text="Prijzen" />
 		<text name="tc_help_show_4" text="Plaatsingen leveren een klein prijzengeld op en, nuttiger nog, reputatie en de goodwill van de gastboer, vooral de opperkampioen; een eervolle vermelding levert alleen de rozet op. De resultaten komen via de inbox, met een melding van de rozet en een melding op het scherm voor elke plaatsing (voor het vee, aangezien elke klasse in de ring wordt geplaatst)." />
 		<text name="tc_help_show_10_title" text="Stands en boeren" />
-		<text name="tc_help_show_10" text="Drie van de stands langs de ring hebben iemand achter een tafel: loop ernaartoe en druk op de activeringsknop. Bij de branchevereniging kan een bedrijf dat geen lid is, zich op de dag zelf aanmelden met 25% korting op het eerste jaar (leden krijgen een kopje thee). Bij de carrièrestand wijst de adviseur je naar de jongeren die net van hun opleiding komen en onder de partytenten aan weerszijden van de stand wachten. Loop naar een van hen toe en vraag wat voor auto ze mogen rijden, waar ze goed in zijn, welke certificaten ze hebben en welk salaris ze willen verdienen: als ze een opleiding aan een hogeschool hebben gevolgd, zijn ze bekwamer dan hun leeftijd doet vermoeden, en ze beginnen onder het gangbare tarief en blijven tevreden met die korting, waarbij ze pas om meer vragen naarmate ze beter worden (totdat de korting die de vaste medewerkers sowieso al accepteren groter is). Neem er direct een aan (hun eerste maandsalaris wordt dan uitbetaald, zoals te zien is in het tabblad Personeel); elk bedrijf kan solliciteren, wie het eerst komt, het eerst maalt, en degenen die niet worden aangenomen, gaan naar huis als de show voorbij is. Ze staan nooit in de kandidatenlijst van het tabblad Personeel. Ook enkele boeren lopen over het showterrein, waaronder de gastheer; Loop naar een van hen toe om een praatje te maken. Het eerste gesprek met elk van hen verbetert hun mening over jou een beetje, en als je vraagt of er werk is, bieden ze je misschien een baan aan op hun land, één keer per show." />
+		<text name="tc_help_show_10" text="Drie van de stands langs de ring hebben iemand achter een tafel: loop ernaartoe en druk op de activeringsknop. Bij de branchevereniging kan een bedrijf dat geen lid is, zich op de dag zelf aanmelden met 25% korting op het eerste jaar (leden krijgen een kopje thee). Bij de carrièrestand wijst de adviseur je naar de jongeren die net van hun opleiding komen en rond de stand wachten. Loop naar een van hen toe en vraag wat voor auto ze mogen rijden, waar ze goed in zijn, welke certificaten ze hebben en welk salaris ze willen verdienen: als ze een opleiding aan een hogeschool hebben gevolgd, zijn ze bekwamer dan hun leeftijd doet vermoeden, en ze beginnen onder het gangbare tarief en blijven tevreden met die korting, waarbij ze pas om meer vragen naarmate ze beter worden (totdat de korting die de vaste medewerkers sowieso al accepteren groter is). Neem er direct een aan (hun eerste maandsalaris wordt dan uitbetaald, zoals te zien is in het tabblad Personeel); elk bedrijf kan solliciteren, wie het eerst komt, het eerst maalt, en degenen die niet worden aangenomen, gaan naar huis als de show voorbij is. Ze staan nooit in de kandidatenlijst van het tabblad Personeel. Ook enkele boeren lopen over het showterrein, waaronder de gastheer; Loop naar een van hen toe om een praatje te maken. Het eerste gesprek met elk van hen verbetert hun mening over jou een beetje, en als je vraagt of er werk is, bieden ze je misschien een baan aan op hun land, één keer per show." />
 		<text name="tc_help_show_14_title" text="De ballengooikraam" />
 		<text name="tc_help_show_14" text="De derde stand met iemand achter een tafel, aan het eind van de rij het dichtst bij de ingang, is een kermiskraam: drie ballen per beurt om in de emmers op de tafel achter in de kraam te gooien: de voorste rij 1 punt, de achterste 2 en de middelste achteraan 3. Elke speler kan een beurt nemen, met of zonder bedrijf. Praat met de kraamhouder om te betalen en de ballen worden op tafel gelegd: pak er een, houd Gooien ingedrukt om harder te gooien (een cirkel vult zich terwijl je vasthoudt) en laat los om te gooien. Gooi vanaf jouw kant van de tafel: een worp van over de tafel telt niet. Een goede score levert meteen wat geld terug op. De boeren en bezoekers nemen gedurende de dag ook hun beurt, en het tabblad Landbouwshow houdt het klassement van de dag bij, met jouw beste beurt erop; de beste score om 16:00 wint een prijs bij de uitslagen van de show. Eén beurt tegelijk, en de kraam sluit om 16:00." />
 		<text name="tc_help_show_5_title" text="Meedoen" />
@@ -2975,11 +2980,11 @@
 		<text name="tc_yardTalk_optionLetGo" text="We moeten praten..." />
 		<text name="tc_yardTalk_optionLetGoYes" text="Ik laat je gaan." />
 		<text name="tc_yardTalk_optionLetGoNo" text="Laat maar." />
-		<text name="tc_yardTalk_letGoNotice_1" text="Ontsla je me? Na %s volle ja(a)r(en) hier ben je me %s schuldig voor %s week/weken opzegtermijn." />
-		<text name="tc_yardTalk_letGoNotice_2" text="Was dat het dan? Ik ben hier %s jaar. Dat is %s, voor %s week/weken opzegtermijn." />
+		<text name="tc_yardTalk_letGoNotice_1" text="Ontsla je me? Na %s hier ben je me %s schuldig voor %s." />
+		<text name="tc_yardTalk_letGoNotice_2" text="Was dat het dan? Na %s hier? Dat is %s, voor %s." />
 		<text name="tc_yardTalk_letGoRedundancy_1" text="Na %s jaar? Dan ben je me %s schuldig: %s weken opzegtermijn en %s ontslagvergoeding." />
 		<text name="tc_yardTalk_letGoRedundancy_2" text="%s jaar heb ik voor je gewerkt. Dat is %s, met %s weken opzegtermijn en %s ontslagvergoeding." />
-		<text name="tc_yardTalk_letGoLeaving_1" text="Ik ga toch al. Laat je me nu gaan, dan is het %s voor de %s week/weken opzegtermijn die ik nog heb." />
+		<text name="tc_yardTalk_letGoLeaving_1" text="Ik ga toch al. Laat je me nu gaan, dan is het %s voor de opzegtermijn die ik nog heb (%s)." />
 		<text name="tc_yardTalk_letGoLeavingNow_1" text="Ik stop toch al. Je bent me niets meer schuldig." />
 		<text name="tc_yardTalk_letGoDismissed_1" text="Drie waarschuwingen, hè? Ik weet het. Ik ga niet in discussie." />
 		<text name="tc_yardTalk_letGoDismissed_2" text="Ik had het zeker verdiend. Dan ben je me niets schuldig." />

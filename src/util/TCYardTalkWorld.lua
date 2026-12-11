@@ -224,14 +224,16 @@ function TCYardTalkWorld.getLetGoText(worker)
     local function money(amount)
         return g_i18n:formatMoney(amount, 0, true, true)
     end
-    local weeks = TheContractorStaff.formatWeeks(cost.noticeWeeks)
     local args = {}
     if name == "letGoNotice" then
-        args = { tostring(cost.years), money(cost.total), weeks }
+        args = { TheContractorStaff.formatService(cost.years), money(cost.total),
+            TheContractorStaff.formatNotice(cost.noticeWeeks) }
     elseif name == "letGoRedundancy" then
-        args = { tostring(cost.years), money(cost.total), weeks, money(cost.redundancyPay) }
+        -- Always two years or more, so always plural.
+        args = { tostring(cost.years), money(cost.total), TheContractorStaff.formatWeeks(cost.noticeWeeks),
+            money(cost.redundancyPay) }
     elseif name == "letGoLeaving" then
-        args = { money(cost.total), weeks }
+        args = { money(cost.total), TheContractorStaff.formatNotice(cost.noticeWeeks) }
     end
     return string.format(line(name), unpack(args))
 end

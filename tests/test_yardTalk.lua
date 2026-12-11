@@ -37,6 +37,8 @@ local function setup()
         getListName = function(worker) return worker.name end,
         getReleaseCost = function() return world.releaseCost end,
         formatWeeks = function(weeks) return tostring(weeks) end,
+        formatService = function(years) return tostring(years) end,
+        formatNotice = function(weeks) return tostring(weeks) end,
     }
     TheContractorWorkingHours = {
         getNow = function() return world.now or 600 end,

@@ -1088,9 +1088,9 @@
 		<text name="tc_showTalk_associationLater_2" text="Hyvä niin. Ota esite joka tapauksessa." />
 		<text name="tc_showTalk_associationCantAfford_1" text="Pelkään, ettei sitä ole vielä lähetetty. Ehkä ensi kerralla." />
 		<text name="tc_showTalk_associationNoCompany_1" text="Olemme urakoitsijoita varten. Tule takaisin, kun sinulla on oma yritys." />
-		<text name="tc_showTalk_careersPoint_1" text="Meillä on täällä tänään nuoria, juuri kurssin ulkopuolella ja etsimässä työtä. He ovat huvimajan alla molemmin puolin meitä: mene juttelemaan heidän kanssaan." />
-		<text name="tc_showTalk_careersPoint_2" text="Etsitkö henkilökuntaa? Opiskelijamme ovat naapurissamme, molemmin puolin. He ovat innokkaita, eivätkä he maksa sinulle sen verran kuin kokenut konkari maksaisi." />
-		<text name="tc_showTalk_careersPoint_3" text="Hei! Tämän vuoden kurssien pojat ja tytöt ovat huvimajojen alla molemmin puolin. Sanottakoon: he kaikki haluavat aloittaa jostain." />
+		<text name="tc_showTalk_careersPoint_1" text="Meillä on täällä tänään nuoria, juuri kurssinsa päättäneitä ja töitä etsimässä. He ovat tässä osaston ympärillä: mene juttelemaan heidän kanssaan." />
+		<text name="tc_showTalk_careersPoint_2" text="Etsitkö henkilökuntaa? Opiskelijamme ovat osaston ympärillä, sivuilla ja takana. He ovat innokkaita, eivätkä he maksa sinulle sitä mitä kokenut konkari." />
+		<text name="tc_showTalk_careersPoint_3" text="Hei! Tämän vuoden kurssien pojat ja tytöt pyörivät osaston ympärillä. Juttele heidän kanssaan: he kaikki haluavat aloittaa jostain." />
 		<text name="tc_showTalk_careersNone_1" text="He ovat kaikki löytäneet paikat jo tänään. Tulkaa katsomaan meitä ensi vuoden näyttelyssä." />
 		<text name="tc_showTalk_careersNone_2" text="Pelkäänpä, että heidät on kaikki näytetty. Hyvä heille!" />
 		<text name="tc_showTalk_candidateGreet_1" text="Hei! Olen %s. Olen %d, ja olen juuri suorittanut maatalousopiston opintoni." />
@@ -2247,7 +2247,7 @@
 		<text name="tc_office_hireButton" text="Palkkaa" />
 		<text name="tc_office_hireConfirm_administrator" text="Palkkaa toimistopäällikkö hintaan %s kuukaudessa? Ensimmäinen kuukausi maksetaan nyt. Asiakkaat maksavat nopeammin, ja harvemmat maksavat myöhässä tai eivät maksa ollenkaan." />
 		<text name="tc_office_cannotAfford" text="Et voi varaa %s:een juuri nyt: ensimmäisen kuukauden palkka on %s." />
-		<text name="tc_office_releaseConfirmNotice" text="Vapautatko %s:n, sinun %s:si? Kun olet ollut töissä koko vuoden, maksat heille %d:n %s:n %s:n viikon/viikkojen irtisanomisajan sijaan. Tätä ei voi perua." />
+		<text name="tc_office_releaseConfirmNotice" text="Irtisanotaanko %s (%s)? Palvelusaika %s. Maksat %s korvauksena (%s). Tätä ei voi perua." />
 		<text name="tc_office_releaseConfirmRedundancy" text="Irtisanominen %s, sinun %s? %d täyden palvelusvuoden jälkeen maksat heille %s: %s %s viikon irtisanomisajan ja %s irtisanomiskorvauksen sijasta. Tätä ei voi perua." />
 		<text name="tc_office_trainButton" text="Kouluta tasolle %d" />
 		<text name="tc_office_trainConfirm" text="Lähetä %s kurssille tasolle %d? Se maksaa %s, maksettu nyt, ja he ovat poissa %d päivää, joten työpaja toimii ilman heidän apuaan, kunnes he ovat palanneet." />
@@ -2309,10 +2309,15 @@
 		<text name="tc_morale_quitNotice" text="%s on lopettanut ja lähtee %s:n alussa." />
 		<text name="tc_morale_quitAnnounced" text="%s on tyytymätön ja on irtisanoutunut. He lähtevät %s:n alussa." />
 		<text name="tc_morale_quitLeft" text="%s on poistunut rosteristasi" />
-		<text name="tc_staff_releaseConfirmNotice" text="Vapautatko %s:n listaltasi? Kun %d on palvellut kokonaisia vuosia, maksat heille %s:n %s:n viikon/viikkojen irtisanomisajan sijaan. Muu henkilökuntasi ei pidä siitä. Tätä ei voi perua." />
+		<text name="tc_staff_releaseConfirmNotice" text="Irtisanotaanko %s? Palvelusaika %s. Maksat %s korvauksena (%s). Muu henkilöstö ei pidä tästä. Tätä ei voi perua." />
 		<text name="tc_staff_releaseConfirmRedundancy" text="Irtisanotaanko %s? Täysiä palvelusvuosia on %d. Maksat yhteensä %s: irtisanomisajan palkkaa %s (%s viikkoa) ja erokorvausta %s. Muun henkilöstön mieliala laskee. Päätös on lopullinen." />
-		<text name="tc_staff_releaseConfirmLeaving" text="Vapautatko %s nyt? He ovat jo lähdössä, joten maksat vain %s jäljellä olevasta %s viikon irtisanomisajasta. Muu henkilökuntasi ei pidä siitä. Tätä ei voi perua." />
+		<text name="tc_staff_releaseConfirmLeaving" text="Irtisanotaanko %s nyt? Hän on jo lähdössä, joten maksat vain %s jäljellä olevasta ajasta (%s). Muu henkilöstö ei pidä tästä. Tätä ei voi perua." />
 		<text name="tc_staff_releaseConfirmLeavingNow" text="Vapautatko %s nyt? He lähtevät heti palattuaan, joten ei ole enää mitään maksettavaa. Muu henkilökuntasi ei pidä siitä. Tätä ei voi perua." />
+		<text name="tc_staff_serviceUnderYear" text="alle vuosi" />
+		<text name="tc_staff_serviceYear" text="1 vuosi" />
+		<text name="tc_staff_serviceYears" text="%d vuotta" />
+		<text name="tc_staff_noticeWeek" text="1 viikon irtisanomisaika" />
+		<text name="tc_staff_noticeWeeks" text="%s viikon irtisanomisaika" />
 		<text name="tc_strike_title" text="Varoitus: %s?" />
 		<text name="tc_strike_body_botch" text="%s sotki työn %s pellolla %s, ja asiakas on vaatinut korvausta. Annetaanko varoitus? Hänellä on niitä nyt %s, ja %s varoituksen jälkeen hänet voi irtisanoa maksamatta mitään. Varoitus raukeaa vuoden kuluttua." />
 		<text name="tc_strike_body_roadAccident" text="%s aiheutti liikenneonnettomuuden palatessaan pellolta %s. Annetaanko varoitus? Hänellä on niitä nyt %s, ja %s varoituksen jälkeen hänet voi irtisanoa maksamatta mitään. Varoitus raukeaa vuoden kuluttua." />
@@ -2849,7 +2854,7 @@
 		<text name="tc_help_show_4_title" text="Palkinnot" />
 		<text name="tc_help_show_4" text="Sijoituksista saa pienen palkintorahasumman ja, mikä hyödyllisempää, maineen ja isäntämaanviljelijän hyvän tahdon, ennen kaikkea ylivertaisen mestarin; erittäin kiitetyt voittavat vain ruusukkeen. Tulokset tulevat postilaatikkoon, ruusukeilmoituksen ja näytölle ilmestyvän ilmoituksen kera jokaisesta sijoituksesta (karjalle, kun jokainen luokka sijoittuu kehään)." />
 		<text name="tc_help_show_10_title" text="Viljelijät ja maanviljelijät" />
-		<text name="tc_help_show_10" text="Kolmessa kehän varrella olevassa kojussa on joku pöydän takana: kävele paikalle ja paina aktivointinäppäintä. Ammattiliiton toimistolla yritys, joka ei ole jäsen, voi liittyä paikalle samana päivänä 25 % alennuksella ensimmäisestä vuodestaan (jäsenet saavat kupin teetä). Urakojulla neuvoja ohjaa sinut nuorten luokse, jotka ovat aivan kurssiensa ulkopuolella ja odottavat huvimajojen alla pöydän molemmin puolin. Kävele yhden luo ja kysy, mitä he osaavat ajaa, missä he ovat hyviä, mitä todistuksia heillä on ja mitä palkkaa he tavoittelevat: heillä on korkeakoulututkinto, he ovat kyvykkäämpiä kuin heidän vuosikurssinsa, ja he aloittavat alle normaalin palkan ja tyytyvät tähän alennukseen, pyytäen lisää vain kehittyessään (kunnes pitkään palvelleen henkilökunnan hyväksymä alennus on suurempi). Palkkaa yksi paikan päällä (heidän ensimmäisen kuukauden palkkansa maksetaan silloin, kuten Henkilökunta-välilehdeltä); mikä tahansa yritys voi palkata, ensin tulleet, ja ne, joita kukaan ei palkkaa, menevät kotiin näyttelyn päätyttyä. He eivät ole koskaan Henkilökunta-välilehden ehdokkaiden joukossa. Jotkut maanviljelijät kävelevät myös näyttelyalueella, isäntä heidän joukossaan; Kävele jonkun luo juttelemaan. Ensimmäinen keskustelu jokaisen kanssa kohottaa heidän mielipidettään sinusta hieman, ja jos kysyt, onko töitä meneillään, he saattavat tarjota sinulle työtä maallaan, kukin kerran näyttelyssä." />
+		<text name="tc_help_show_10" text="Kolmessa kehän varrella olevassa kojussa on joku pöydän takana: kävele paikalle ja paina aktivointinäppäintä. Ammattiliiton toimistolla yritys, joka ei ole jäsen, voi liittyä paikalle samana päivänä 25 % alennuksella ensimmäisestä vuodestaan (jäsenet saavat kupin teetä). Urakojulla neuvoja ohjaa sinut nuorten luokse, jotka ovat aivan kurssiensa ulkopuolella ja odottavat osaston ympärillä. Kävele yhden luo ja kysy, mitä he osaavat ajaa, missä he ovat hyviä, mitä todistuksia heillä on ja mitä palkkaa he tavoittelevat: heillä on korkeakoulututkinto, he ovat kyvykkäämpiä kuin heidän vuosikurssinsa, ja he aloittavat alle normaalin palkan ja tyytyvät tähän alennukseen, pyytäen lisää vain kehittyessään (kunnes pitkään palvelleen henkilökunnan hyväksymä alennus on suurempi). Palkkaa yksi paikan päällä (heidän ensimmäisen kuukauden palkkansa maksetaan silloin, kuten Henkilökunta-välilehdeltä); mikä tahansa yritys voi palkata, ensin tulleet, ja ne, joita kukaan ei palkkaa, menevät kotiin näyttelyn päätyttyä. He eivät ole koskaan Henkilökunta-välilehden ehdokkaiden joukossa. Jotkut maanviljelijät kävelevät myös näyttelyalueella, isäntä heidän joukossaan; Kävele jonkun luo juttelemaan. Ensimmäinen keskustelu jokaisen kanssa kohottaa heidän mielipidettään sinusta hieman, ja jos kysyt, onko töitä meneillään, he saattavat tarjota sinulle työtä maallaan, kukin kerran näyttelyssä." />
 		<text name="tc_help_show_14_title" text="Pallonheittokoju" />
 		<text name="tc_help_show_14" text="Kolmas koju, jossa joku on pöydän takana, rivin päässä lähimpänä sisäänkäyntiä, on tivolikoju: kolme palloa kierroksella heitettäväksi kojun takaosan pöydällä oleviin ämpäreihin: eturivi 1 piste, takarivi 2 ja takarivin keskimmäinen 3. Kuka tahansa pelaaja voi kokeilla, yrityksen kanssa tai ilman. Puhu kojun pitäjälle maksaaksesi, ja pallot asetetaan pöydälle: ota yksi, pidä Heitä painettuna heittääksesi kovempaa (ympyrä täyttyy, kun pidät) ja päästä irti heittääksesi. Heitä omalta puoleltasi pöytää: pöydän yli tehty heitto ei lasketa. Hyvällä tuloksella saat heti vähän rahaa takaisin. Viljelijät ja vierailijat heittävät myös päivän mittaan, ja Näyttely-välilehti pitää päivän tulostaulua, jossa on paras kierroksesi; paras tulos klo 16:00 voittaa palkinnon näyttelyn tulosten yhteydessä. Yksi kierros kerrallaan, ja koju sulkeutuu klo 16:00." />
 		<text name="tc_help_show_5_title" text="Mukana" />
@@ -2975,11 +2980,11 @@
 		<text name="tc_yardTalk_optionLetGo" text="Meidän pitää puhua..." />
 		<text name="tc_yardTalk_optionLetGoYes" text="Joudun irtisanomaan sinut." />
 		<text name="tc_yardTalk_optionLetGoNo" text="Unohda se." />
-		<text name="tc_yardTalk_letGoNotice_1" text="Irtisanotko minut? %s täyden vuoden jälkeen olet minulle velkaa %s, %s viikon irtisanomisajasta." />
-		<text name="tc_yardTalk_letGoNotice_2" text="Tähänkö se jäi? %s vuotta olen ollut täällä. Se tekee %s, %s viikon irtisanomisajasta." />
+		<text name="tc_yardTalk_letGoNotice_1" text="Irtisanotko minut? Palvelusaikaa %s, joten olet minulle velkaa %s (%s)." />
+		<text name="tc_yardTalk_letGoNotice_2" text="Tähänkö se jäi? Palvelusaikaa %s. Se tekee %s (%s)." />
 		<text name="tc_yardTalk_letGoRedundancy_1" text="%s vuoden jälkeen? Sitten olet minulle velkaa %s: %s viikon irtisanomisaika ja %s erorahaa." />
 		<text name="tc_yardTalk_letGoRedundancy_2" text="%s vuotta olen antanut sinulle. Se tekee %s, %s viikon irtisanomisajalla ja %s erorahalla." />
-		<text name="tc_yardTalk_letGoLeaving_1" text="Lähden joka tapauksessa. Jos päästät minut nyt, se on %s jäljellä olevasta %s viikon irtisanomisajasta." />
+		<text name="tc_yardTalk_letGoLeaving_1" text="Lähden joka tapauksessa. Jos päästät minut nyt, se on %s jäljellä olevasta ajasta (%s)." />
 		<text name="tc_yardTalk_letGoLeavingNow_1" text="Lopettelen joka tapauksessa. Et ole minulle enää mitään velkaa." />
 		<text name="tc_yardTalk_letGoDismissed_1" text="Kolme varoitusta, vai? Tiedän. En väitä vastaan." />
 		<text name="tc_yardTalk_letGoDismissed_2" text="Kai minä sen ansaitsin. Et ole sitten mitään velkaa." />

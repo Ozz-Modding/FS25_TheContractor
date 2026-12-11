@@ -1088,9 +1088,9 @@
 		<text name="tc_showTalk_associationLater_2" text="Destul de bine. Ia un pliant, oricum." />
 		<text name="tc_showTalk_associationCantAfford_1" text="Mă tem că nu a fost trimis. Poate data viitoare." />
 		<text name="tc_showTalk_associationNoCompany_1" text="Suntem pentru contractori. Revino când ai propria afacere." />
-		<text name="tc_showTalk_careersPoint_1" text="Avem niște tineri aici astăzi, care tocmai au terminat cursurile și caută de lucru. Sunt sub foișoare de o parte și de alta a noastră: du-te și stai de vorbă cu ei." />
-		<text name="tc_showTalk_careersPoint_2" text="Cauți personal? Studenții noștri sunt alături, de o parte și de alta a noastră. Sunt pasionați și nu te vor costa cât ar costa un veteran." />
-		<text name="tc_showTalk_careersPoint_3" text="Salut! Băieții și fetele de la cursurile din acest an sunt sub foișoarele de o parte și de alta. Spuneți-mi ceva: toți își doresc un loc." />
+		<text name="tc_showTalk_careersPoint_1" text="Avem niște tineri aici astăzi, care tocmai au terminat cursurile și caută de lucru. Sunt chiar aici, în jurul standului: du-te și stai de vorbă cu ei." />
+		<text name="tc_showTalk_careersPoint_2" text="Cauți personal? Studenții noștri sunt în jurul standului, pe laterale și în spate. Sunt pasionați și nu te vor costa cât un veteran." />
+		<text name="tc_showTalk_careersPoint_3" text="Salut! Băieții și fetele de la cursurile din acest an sunt pe aici, în jurul standului. Stai de vorbă cu ei: toți își caută un început." />
 		<text name="tc_showTalk_careersNone_1" text="Toți și-au găsit deja locuri astăzi. Veniți să ne vedeți la expoziția de anul viitor." />
 		<text name="tc_showTalk_careersNone_2" text="Mă tem că toți au fost ocupați. Bravo lor!" />
 		<text name="tc_showTalk_candidateGreet_1" text="Salut! Sunt %s. Sunt %d și tocmai mi-am terminat cursurile la facultatea de agricultură." />
@@ -2247,7 +2247,7 @@
 		<text name="tc_office_hireButton" text="Angajare" />
 		<text name="tc_office_hireConfirm_administrator" text="Angajați un administrator de birou pentru %s pe lună? Prima lună este plătită acum. Clienții vor plăti mai devreme, iar mai puțini vor plăti cu întârziere sau deloc." />
 		<text name="tc_office_cannotAfford" text="Nu vă puteți permite un %s acum: salariul primei luni este de %s." />
-		<text name="tc_office_releaseConfirmNotice" text="Eliberare %s, %s? După %d an(i) întreg(i) de serviciu, îi veți plăti %s în loc de %s săptămână(i) de preaviz. Această acțiune nu poate fi anulată." />
+		<text name="tc_office_releaseConfirmNotice" text="Îl concediezi pe %s, %s? După %s de serviciu, îi plătești %s pentru %s. Nu se poate anula." />
 		<text name="tc_office_releaseConfirmRedundancy" text="Eliberați %s, %s-ul dumneavoastră? După %d ani întregi de serviciu, le veți plăti %s: %s în loc de %s preaviz și %s indemnizație de concediere. Această acțiune nu poate fi anulată." />
 		<text name="tc_office_trainButton" text="Instruiește la nivelul %d" />
 		<text name="tc_office_trainConfirm" text="Trimiteți %s la un curs la nivelul %d? Costă %s, plătit acum, și sunt plecați timp de %d zi(le), deci atelierul se desfășoară fără ajutorul lor până la întoarcerea lor." />
@@ -2309,10 +2309,15 @@
 		<text name="tc_morale_quitNotice" text="%s a demisionat și pleacă la începutul lui %s." />
 		<text name="tc_morale_quitAnnounced" text="%s este nemulțumit și și-a dat demisia. Pleacă la începutul lui %s" />
 		<text name="tc_morale_quitLeft" text="%s a părăsit lista dvs." />
-		<text name="tc_staff_releaseConfirmNotice" text="Eliberați %s din lista dvs.? După %d ani întregi de serviciu, îi veți plăti %s în loc de %s săptămâni de preaviz. Restului personalului dvs. nu le va plăcea. Această acțiune nu poate fi anulată." />
+		<text name="tc_staff_releaseConfirmNotice" text="Îl concediezi pe %s? După %s de serviciu, îi plătești %s pentru %s. Restului personalului nu-i va plăcea. Nu se poate anula." />
 		<text name="tc_staff_releaseConfirmRedundancy" text="Eliberați %s din lista dvs.? După %d ani întregi de serviciu, îi veți plăti %s: %s în loc de %s săptămâni de preaviz și %s indemnizație de concediere. Restului personalului dvs. nu le va plăcea. Această acțiune nu poate fi anulată." />
-		<text name="tc_staff_releaseConfirmLeaving" text="Eliberați %s acum? Ei deja pleacă, așa că vei plăti doar %s pentru preavizul de %s săptămână (săptămâni) pe care l-au avut plecat. Restului personalului tău nu-i va plăcea. Această acțiune nu poate fi anulată." />
+		<text name="tc_staff_releaseConfirmLeaving" text="Îl concediezi pe %s acum? Oricum pleacă, deci plătești doar %s pentru preavizul rămas (%s). Restului personalului nu-i va plăcea. Nu se poate anula." />
 		<text name="tc_staff_releaseConfirmLeavingNow" text="Eliberează %s acum? Pleacă imediat ce se întorc, deci nu mai este nimic de plătit. Restului personalului tău nu-i va plăcea. Această acțiune nu poate fi anulată." />
+		<text name="tc_staff_serviceUnderYear" text="mai puțin de un an" />
+		<text name="tc_staff_serviceYear" text="1 an" />
+		<text name="tc_staff_serviceYears" text="%d ani" />
+		<text name="tc_staff_noticeWeek" text="1 săptămână de preaviz" />
+		<text name="tc_staff_noticeWeeks" text="%s săptămâni de preaviz" />
 		<text name="tc_strike_title" text="Avertisment pentru %s?" />
 		<text name="tc_strike_body_botch" text="%s a făcut prost lucrarea de %s pe câmpul %s, iar clientul a cerut despăgubiri. Îi dai un avertisment? Are %s până acum, iar la %s poate fi concediat fără să plătești nimic. Un avertisment expiră după un an." />
 		<text name="tc_strike_body_roadAccident" text="%s a fost vinovat de un accident rutier la întoarcerea de pe câmpul %s. Îi dai un avertisment? Are %s până acum, iar la %s poate fi concediat fără să plătești nimic. Un avertisment expiră după un an." />
@@ -2849,7 +2854,7 @@
 		<text name="tc_help_show_4_title" text="Premii" />
 		<text name="tc_help_show_4" text="Clasările câștigă un mic premiu în bani și, mai util, reputație și bunăvoința fermierului gazdă, mai ales un campion suprem; cei cu recomandări mari câștigă doar rozeta. Rezultatele vin prin Inbox, cu o notificare privind rozeta și o notificare pe ecran pentru fiecare plasare (pentru animale, deoarece fiecare clasă este plasată în ring)." />
 		<text name="tc_help_show_10_title" text="Standuri și fermieri" />
-		<text name="tc_help_show_10" text="Trei dintre standurile de-a lungul arenei au pe cineva în spatele unei mese: mergeți și apăsați tasta de activare. La asociația comercială, o companie care nu este membră se poate alătura în ziua respectivă cu o reducere de 25% în primul an (membrii primesc o ceașcă de ceai). La standul de carieră, consilierul vă îndrumă către tinerii care au ieșit de pe traseele lor, așteptând sub foișoarele de o parte și de alta a acestuia. Mergeți la unul și întrebați-l ce poate conduce, la ce se pricepe, ce certificate are și ce salariu își dorește: absolvenți de facultate, sunt mai capabili decât anii lor, încep sub prețul curent și se mulțumesc cu acea reducere, cerând mai mult doar pe măsură ce se perfecționează (până când reducerea pe care o acceptă oricum personalul cu vechime este mai mare). Angajați pe cineva pe loc (prima lor lună de salariu este plătită atunci, din secțiunea Personal); orice companie poate, primul venit, iar cei pe care nu îi angajează nimeni pleacă acasă când se termină expoziția. Nu sunt niciodată în candidații din secțiunea Personal. Și unii fermieri se plimbă pe terenul expoziției, printre ei și gazda; Apropiați-vă de unul dintre ei ca să vorbiți. Prima discuție cu fiecare dintre ei le îmbunătățește puțin părerea despre dumneavoastră și, dacă îi întrebați dacă se lucrează, v-ar putea oferi un loc de muncă pe terenul lor, o dată la fiecare expoziție." />
+		<text name="tc_help_show_10" text="Trei dintre standurile de-a lungul arenei au pe cineva în spatele unei mese: mergeți și apăsați tasta de activare. La asociația comercială, o companie care nu este membră se poate alătura în ziua respectivă cu o reducere de 25% în primul an (membrii primesc o ceașcă de ceai). La standul de carieră, consilierul vă îndrumă către tinerii care au ieșit de pe traseele lor, așteptând în jurul standului. Mergeți la unul și întrebați-l ce poate conduce, la ce se pricepe, ce certificate are și ce salariu își dorește: absolvenți de facultate, sunt mai capabili decât anii lor, încep sub prețul curent și se mulțumesc cu acea reducere, cerând mai mult doar pe măsură ce se perfecționează (până când reducerea pe care o acceptă oricum personalul cu vechime este mai mare). Angajați pe cineva pe loc (prima lor lună de salariu este plătită atunci, din secțiunea Personal); orice companie poate, primul venit, iar cei pe care nu îi angajează nimeni pleacă acasă când se termină expoziția. Nu sunt niciodată în candidații din secțiunea Personal. Și unii fermieri se plimbă pe terenul expoziției, printre ei și gazda; Apropiați-vă de unul dintre ei ca să vorbiți. Prima discuție cu fiecare dintre ei le îmbunătățește puțin părerea despre dumneavoastră și, dacă îi întrebați dacă se lucrează, v-ar putea oferi un loc de muncă pe terenul lor, o dată la fiecare expoziție." />
 		<text name="tc_help_show_14_title" text="Standul de aruncat mingi" />
 		<text name="tc_help_show_14" text="Al treilea stand cu cineva în spatele unei mese, la capătul rândului cel mai aproape de intrare, este un stand de bâlci: trei mingi pe rundă de aruncat în gălețile de pe masa din spatele standului: rândul din față 1 punct, cel din spate 2, iar găleata din mijloc din spate 3. Orice jucător poate încerca, cu sau fără firmă. Vorbiți cu negustorul ca să plătiți, iar mingile sunt puse pe masă: luați una, țineți apăsat Aruncă pentru a arunca mai tare (un cerc se umple cât timp țineți) și dați drumul pentru a arunca. Aruncați din partea dumneavoastră a mesei: o aruncare peste masă nu se pune. Un scor bun vă aduce pe loc niște bani înapoi. Fermierii și vizitatorii joacă și ei pe parcursul zilei, iar fila Expoziție ține clasamentul zilei, cu cea mai bună rundă a dumneavoastră; cel mai bun scor la 16:00 câștigă un premiu odată cu rezultatele expoziției. O singură rundă pe rând, iar standul se închide la 16:00." />
 		<text name="tc_help_show_5_title" text="Participare" />
@@ -2975,11 +2980,11 @@
 		<text name="tc_yardTalk_optionLetGo" text="Trebuie să vorbim..." />
 		<text name="tc_yardTalk_optionLetGoYes" text="Te las să pleci." />
 		<text name="tc_yardTalk_optionLetGoNo" text="Las-o baltă." />
-		<text name="tc_yardTalk_letGoNotice_1" text="Mă concediezi? După %s an(i) întreg(i) aici, îmi datorezi %s pentru %s săptămână(i) de preaviz." />
-		<text name="tc_yardTalk_letGoNotice_2" text="Asta a fost? Sunt aici de %s an(i). Asta înseamnă %s, pentru %s săptămână(i) de preaviz." />
+		<text name="tc_yardTalk_letGoNotice_1" text="Mă concediezi? După %s aici, îmi datorezi %s pentru %s." />
+		<text name="tc_yardTalk_letGoNotice_2" text="Asta a fost? După %s aici? Asta înseamnă %s, pentru %s." />
 		<text name="tc_yardTalk_letGoRedundancy_1" text="După %s ani? Atunci îmi datorezi %s: %s săptămâni de preaviz și %s compensație." />
 		<text name="tc_yardTalk_letGoRedundancy_2" text="Ți-am dat %s ani. Asta înseamnă %s, cu %s săptămâni de preaviz și %s compensație." />
-		<text name="tc_yardTalk_letGoLeaving_1" text="Oricum plec. Dacă mă lași să plec acum, e %s pentru cele %s săptămână(i) de preaviz care mi-au rămas." />
+		<text name="tc_yardTalk_letGoLeaving_1" text="Oricum plec. Dacă mă lași să plec acum, e %s pentru preavizul rămas (%s)." />
 		<text name="tc_yardTalk_letGoLeavingNow_1" text="Oricum termin. Nu-mi mai datorezi nimic." />
 		<text name="tc_yardTalk_letGoDismissed_1" text="Trei avertismente, nu? Știu. Nu mă cert." />
 		<text name="tc_yardTalk_letGoDismissed_2" text="Cred că mi-am căutat-o. Nu-mi datorezi nimic, atunci." />

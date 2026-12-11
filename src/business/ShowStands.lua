@@ -8,7 +8,7 @@
 --     membership through tc.Overheads:startPolicy, priced through
 --     Settings:scaleCost as any overhead). A member gets a cup of tea.
 --   The careers stand (195): its adviser points a visitor to the young
---     candidates under the gazebos either side of it. They're rolled as
+--     candidates standing round its gazebo. They're rolled as
 --     the show's set out (onSetOut: one a place, TCShowStands.CAREERS),
 --     candidates of the shared pool met only here (Staff's showId: not in
 --     the Staff tab, nobody's to hire from it), and any farm can hire one

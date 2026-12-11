@@ -1088,9 +1088,9 @@
 		<text name="tc_showTalk_associationLater_2" text="Alles klar. Nimm dir wenigstens ein Faltblatt mit." />
 		<text name="tc_showTalk_associationCantAfford_1" text="Das hat leider nicht geklappt. Vielleicht beim nächsten Mal." />
 		<text name="tc_showTalk_associationNoCompany_1" text="Unser Verband ist für Lohnunternehmen. Komm wieder, wenn du dein eigenes gegründet hast." />
-		<text name="tc_showTalk_careersPoint_1" text="Heute sind ein paar junge Leute hier, frisch mit der Ausbildung fertig und auf Arbeitssuche. Du findest sie unter den Pavillons links und rechts von uns. Sprich sie einfach an." />
-		<text name="tc_showTalk_careersPoint_2" text="Suchst du Personal? Unsere Absolventen stehen gleich nebenan auf beiden Seiten. Sie sind motiviert und kosten weniger als alte Hasen." />
-		<text name="tc_showTalk_careersPoint_3" text="Hallo! Die Absolventen des diesjährigen Jahrgangs stehen unter den Pavillons links und rechts. Sprich sie an. Sie suchen alle ihren ersten Betrieb." />
+		<text name="tc_showTalk_careersPoint_1" text="Heute sind ein paar junge Leute hier, frisch mit der Ausbildung fertig und auf Arbeitssuche. Sie stehen hier rund um den Stand. Sprich sie einfach an." />
+		<text name="tc_showTalk_careersPoint_2" text="Suchst du Personal? Unsere Absolventen stehen rund um den Stand, an den Seiten und dahinter. Sie sind motiviert und kosten weniger als alte Hasen." />
+		<text name="tc_showTalk_careersPoint_3" text="Hallo! Die Absolventen des diesjährigen Jahrgangs stehen rund um den Stand. Sprich sie an. Sie suchen alle ihren ersten Betrieb." />
 		<text name="tc_showTalk_careersNone_1" text="Heute haben schon alle eine Stelle gefunden. Komm nächstes Jahr wieder bei uns vorbei." />
 		<text name="tc_showTalk_careersNone_2" text="Leider sind schon alle untergekommen. Freut mich für sie!" />
 		<text name="tc_showTalk_candidateGreet_1" text="Hallo! Ich heiße %s, bin %d und gerade mit meiner Ausbildung an der Landwirtschaftsschule fertig." />
@@ -2247,7 +2247,7 @@
 		<text name="tc_office_hireButton" text="Einstellen" />
 		<text name="tc_office_hireConfirm_administrator" text="Bürokraft für %s monatlich einstellen? Der erste Monat ist sofort fällig. Kunden zahlen schneller und seltener verspätet oder gar nicht." />
 		<text name="tc_office_cannotAfford" text="Für die Stelle %s fehlt das Geld. Erstes Monatsgehalt: %s." />
-		<text name="tc_office_releaseConfirmNotice" text="%s aus der Funktion %s entlassen? Nach %d vollen Dienstjahren sind %s als Ausgleich für %s Wochen Kündigungsfrist fällig. Die Entscheidung ist endgültig." />
+		<text name="tc_office_releaseConfirmNotice" text="%s aus der Funktion %s entlassen? Nach %s im Betrieb sind %s als Ausgleich für %s fällig. Die Entscheidung ist endgültig." />
 		<text name="tc_office_releaseConfirmRedundancy" text="%s aus der Funktion %s entlassen? Nach %d vollen Dienstjahren sind %s fällig: %s für %s Wochen Kündigungsfrist und %s Abfindung. Die Entscheidung ist endgültig." />
 		<text name="tc_office_trainButton" text="Auf Stufe %d schulen" />
 		<text name="tc_office_trainConfirm" text="%s auf einen Kurs für Stufe %d schicken? Kosten: %s sofort. Die Unterstützung in der Werkstatt entfällt für %d Tag(e)." />
@@ -2309,10 +2309,15 @@
 		<text name="tc_morale_quitNotice" text="%s hat gekündigt und geht Anfang %s." />
 		<text name="tc_morale_quitAnnounced" text="%s hat aus Unzufriedenheit gekündigt. Austritt Anfang %s." />
 		<text name="tc_morale_quitLeft" text="%s ist aus dem Betrieb ausgeschieden." />
-		<text name="tc_staff_releaseConfirmNotice" text="%s entlassen? Nach %d vollen Dienstjahren zahlst du %s als Ausgleich für %s Wochen Kündigungsfrist. Die Belegschaft reagiert negativ. Die Entscheidung ist endgültig." />
+		<text name="tc_staff_releaseConfirmNotice" text="%s entlassen? Nach %s im Betrieb zahlst du %s als Ausgleich für %s. Die Belegschaft reagiert negativ. Die Entscheidung ist endgültig." />
 		<text name="tc_staff_releaseConfirmRedundancy" text="%s entlassen? Nach %d vollen Dienstjahren zahlst du %s: %s für %s Wochen Kündigungsfrist und %s Abfindung. Die Belegschaft reagiert negativ. Die Entscheidung ist endgültig." />
-		<text name="tc_staff_releaseConfirmLeaving" text="%s sofort entlassen? Die Kündigung liegt bereits vor. Für die restliche Frist zahlst du %s (%s Wochen). Die Belegschaft reagiert negativ. Die Entscheidung ist endgültig." />
+		<text name="tc_staff_releaseConfirmLeaving" text="%s sofort entlassen? Die Kündigung liegt bereits vor, du zahlst also nur %s für die restliche Frist (%s). Die Belegschaft reagiert negativ. Die Entscheidung ist endgültig." />
 		<text name="tc_staff_releaseConfirmLeavingNow" text="%s sofort entlassen? Der Austritt ist für die Rückkehr vorgesehen. Es entstehen keine weiteren Kosten. Die Belegschaft reagiert negativ. Die Entscheidung ist endgültig." />
+		<text name="tc_staff_serviceUnderYear" text="weniger als einem Jahr" />
+		<text name="tc_staff_serviceYear" text="einem Jahr" />
+		<text name="tc_staff_serviceYears" text="%d Jahren" />
+		<text name="tc_staff_noticeWeek" text="eine Woche Kündigungsfrist" />
+		<text name="tc_staff_noticeWeeks" text="%s Wochen Kündigungsfrist" />
 		<text name="tc_strike_title" text="Verwarnung für %s?" />
 		<text name="tc_strike_body_botch" text="%s hat den Auftrag %s auf Feld %s verpfuscht, und der Kunde hat Schadenersatz gefordert. Eine Verwarnung erteilen? Bisher sind es %s, und bei %s ist eine Entlassung ohne Zahlung möglich. Eine Verwarnung verfällt nach einem Jahr." />
 		<text name="tc_strike_body_roadAccident" text="%s hat auf dem Rückweg von Feld %s einen Verkehrsunfall verschuldet. Eine Verwarnung erteilen? Bisher sind es %s, und bei %s ist eine Entlassung ohne Zahlung möglich. Eine Verwarnung verfällt nach einem Jahr." />
@@ -2849,7 +2854,7 @@
 		<text name="tc_help_show_4_title" text="Preise" />
 		<text name="tc_help_show_4" text="Platzierungen bringen ein kleines Preisgeld, Rufpunkte und Ansehen beim Gastgeber. Am meisten zählt ein Gesamtsieg. Für eine ehrenvolle Erwähnung gibt es ausschließlich die Preisschleife. Ergebnisse und Schleifenmeldungen landen im Posteingang. Jede Platzierung erscheint auch auf dem Bildschirm, bei Tieren direkt nach der Bewertung der Klasse." />
 		<text name="tc_help_show_10_title" text="Stände und Landwirte" />
-		<text name="tc_help_show_10" text="An drei Ständen am Ring kannst du die Personen hinter dem Tisch per Aktionstaste ansprechen. Beim Berufsverband gibt es für neue Mitglieder am Schautag 25 % Rabatt im ersten Jahr, für Mitglieder eine Tasse Tee. Die Berufsberatung weist dir den Weg zu den Absolventen unter den benachbarten Pavillons. Frag nach Traktorerfahrung, Fähigkeiten, Nachweisen und Lohnwunsch. Dank ihrer Ausbildung können sie für ihr Alter schon viel. Sie starten unter Marktlohn und verlangen erst bei wachsendem Können mehr. Der anfängliche Lohnabschlag bleibt, bis der für langjährige Mitarbeiter übliche Abschlag höher ist. Du kannst sie direkt einstellen, der erste Monatslohn wird wie bei der Einstellung im Personalmenü sofort fällig. Alle Unternehmen können zugreifen, solange die Person verfügbar ist. Unvermittelte Absolventen gehen abends heim und erscheinen nicht in der normalen Bewerberliste. Auch der Gastgeber und andere Landwirte sind auf dem Platz unterwegs. Das erste Gespräch mit jedem verbessert eure Beziehung leicht. Frag nach Arbeit, vielleicht bietet dir der Landwirt einen Auftrag auf seinem Land an. Das geht einmal je Landwirt und Schau." />
+		<text name="tc_help_show_10" text="An drei Ständen am Ring kannst du die Personen hinter dem Tisch per Aktionstaste ansprechen. Beim Berufsverband gibt es für neue Mitglieder am Schautag 25 % Rabatt im ersten Jahr, für Mitglieder eine Tasse Tee. Die Berufsberatung weist dir den Weg zu den Absolventen, die rund um den Stand warten. Frag nach Traktorerfahrung, Fähigkeiten, Nachweisen und Lohnwunsch. Dank ihrer Ausbildung können sie für ihr Alter schon viel. Sie starten unter Marktlohn und verlangen erst bei wachsendem Können mehr. Der anfängliche Lohnabschlag bleibt, bis der für langjährige Mitarbeiter übliche Abschlag höher ist. Du kannst sie direkt einstellen, der erste Monatslohn wird wie bei der Einstellung im Personalmenü sofort fällig. Alle Unternehmen können zugreifen, solange die Person verfügbar ist. Unvermittelte Absolventen gehen abends heim und erscheinen nicht in der normalen Bewerberliste. Auch der Gastgeber und andere Landwirte sind auf dem Platz unterwegs. Das erste Gespräch mit jedem verbessert eure Beziehung leicht. Frag nach Arbeit, vielleicht bietet dir der Landwirt einen Auftrag auf seinem Land an. Das geht einmal je Landwirt und Schau." />
 		<text name="tc_help_show_14_title" text="Der Ballwurfstand" />
 		<text name="tc_help_show_14" text="Der dritte Stand mit jemandem hinter einem Tisch, am Ende der Reihe nahe dem Eingang, ist ein Jahrmarktstand: drei Bälle pro Runde, die in die Eimer auf dem Tisch hinten im Stand geworfen werden: Die vordere Reihe ist 1 Punkt wert, die hintere 2 und der mittlere Eimer hinten 3. Jeder Spieler kann mitmachen, mit oder ohne Firma. Sprich mit dem Standbetreiber, um zu bezahlen, und die Bälle werden auf den Tisch gelegt: Nimm einen, halte Werfen gedrückt, um fester zu werfen (ein Kreis füllt sich, während du hältst), und lass los, um zu werfen. Wirf von deiner Seite des Tisches: Ein Wurf über den Tisch hinweg zählt nicht. Eine gute Punktzahl bringt sofort etwas Geld zurück. Auch die Landwirte und Besucher spielen im Laufe des Tages, und der Reiter Landwirtschaftsschau führt die Bestenliste des Tages mit deiner besten Runde; die beste Punktzahl um 16:00 Uhr gewinnt mit den Ergebnissen der Schau einen Preis. Es spielt immer nur einer, und der Stand schließt um 16:00 Uhr." />
 		<text name="tc_help_show_5_title" text="Die Schau besuchen" />
@@ -2975,11 +2980,11 @@
 		<text name="tc_yardTalk_optionLetGo" text="Wir müssen reden ..." />
 		<text name="tc_yardTalk_optionLetGoYes" text="Ich muss dich entlassen." />
 		<text name="tc_yardTalk_optionLetGoNo" text="Vergiss es." />
-		<text name="tc_yardTalk_letGoNotice_1" text="Du entlässt mich? Nach %s vollen Jahr(en) hier schuldest du mir %s für %s Woche(n) Kündigungsfrist." />
-		<text name="tc_yardTalk_letGoNotice_2" text="Das war's also? %s Jahr(e) bin ich hier. Macht %s für %s Woche(n) Kündigungsfrist." />
+		<text name="tc_yardTalk_letGoNotice_1" text="Du entlässt mich? Nach %s hier schuldest du mir %s für %s." />
+		<text name="tc_yardTalk_letGoNotice_2" text="Das war's also? Nach %s hier? Das macht %s, für %s." />
 		<text name="tc_yardTalk_letGoRedundancy_1" text="Nach %s Jahren? Dann schuldest du mir %s: %s Wochen Kündigungsfrist und %s Abfindung." />
 		<text name="tc_yardTalk_letGoRedundancy_2" text="%s Jahre habe ich für dich gearbeitet. Das sind %s, mit %s Wochen Kündigungsfrist und %s Abfindung." />
-		<text name="tc_yardTalk_letGoLeaving_1" text="Ich gehe sowieso. Entlässt du mich jetzt, sind es %s für die %s Woche(n) Kündigungsfrist, die mir noch bleiben." />
+		<text name="tc_yardTalk_letGoLeaving_1" text="Ich gehe sowieso. Entlässt du mich jetzt, sind es %s für die restliche Frist (%s)." />
 		<text name="tc_yardTalk_letGoLeavingNow_1" text="Ich höre sowieso auf. Du schuldest mir nichts mehr." />
 		<text name="tc_yardTalk_letGoDismissed_1" text="Dreimal verwarnt, was? Ich weiß. Ich widerspreche nicht." />
 		<text name="tc_yardTalk_letGoDismissed_2" text="Ich hab's wohl verdient. Dann schuldest du mir nichts." />

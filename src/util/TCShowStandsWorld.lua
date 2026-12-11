@@ -19,7 +19,7 @@
 --   205: the ball-throwing stall's stallholder is one, to one side
 --     behind its table; talking to them is TCShowThrowWorld's.
 --   195: the careers candidates still to be hired, each in their own look
---     at their place under a gazebo either side of the careers stand
+--     at their place round the careers stand's gazebo
 --     (ShowStands:getCandidatesAtShow); talking to them is
 --     TCShowCandidateWorld's. The careers adviser points visitors to them.
 --   194: the dealers, each in front of their stand's tractor by the
@@ -137,7 +137,7 @@ function TCShowStandsWorld.getWanted()
             x = holder.x, z = holder.z, yaw = holder.yaw })
         table.insert(parts, string.format("dealer%d:%s", item.index, item.stand.brand))
     end
-    -- 195: the careers candidates under the gazebos by the careers stand,
+    -- 195: the careers candidates round the careers stand's gazebo,
     -- each in their own look (the key has their id: one hired goes).
     for _, item in ipairs(TCShowCandidates.getPlaces(stands:getCandidates(), candidatePlaces or {})) do
         local candidate, place = item.candidate, item.place
@@ -438,8 +438,8 @@ function TCShowStandsWorld.visitAssociation()
     end)
 end
 
--- 195: the careers adviser points a visitor to the candidates under the
--- gazebos either side (or says they've all gone). The visit's noted on
+-- 195: the careers adviser points a visitor to the candidates round the
+-- stand (or says they've all gone). The visit's noted on
 -- the server (the Show tab's "Visited"); nothing waits for it.
 function TCShowStandsWorld.visitCareers()
     local tc = getTC()

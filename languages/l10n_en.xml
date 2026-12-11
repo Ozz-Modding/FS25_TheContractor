@@ -1091,9 +1091,9 @@
 		<text name="tc_showTalk_associationLater_2" text="Fair enough. Take a leaflet, anyway."/>
 		<text name="tc_showTalk_associationCantAfford_1" text="I'm afraid that's not gone through. Maybe next time."/>
 		<text name="tc_showTalk_associationNoCompany_1" text="We're for contractors. Come back when you've a business of your own."/>
-		<text name="tc_showTalk_careersPoint_1" text="We've some young people here today, just off their courses and looking for work. They're under the gazebos either side of us: go and have a chat with them."/>
-		<text name="tc_showTalk_careersPoint_2" text="Looking for staff? Our students are next door, either side of us. They're keen, and they won't cost you what an old hand would."/>
-		<text name="tc_showTalk_careersPoint_3" text="Hello! The lads and lasses from this year's courses are under the gazebos either side. Have a word: they're all after a start somewhere."/>
+		<text name="tc_showTalk_careersPoint_1" text="We've some young people here today, just off their courses and looking for work. They're just round the stand here: go and have a chat with them."/>
+		<text name="tc_showTalk_careersPoint_2" text="Looking for staff? Our students are about the stand, round the sides and the back. They're keen, and they won't cost you what an old hand would."/>
+		<text name="tc_showTalk_careersPoint_3" text="Hello! The lads and lasses from this year's courses are hanging about round the stand. Have a word: they're all after a start somewhere."/>
 		<text name="tc_showTalk_careersNone_1" text="They've all found places already today. Come and see us at next year's show."/>
 		<text name="tc_showTalk_careersNone_2" text="I'm afraid they've all been snapped up. Good for them!"/>
 		<text name="tc_showTalk_candidateGreet_1" text="Hello! I'm %s. I'm %d, and I've just finished my course at agricultural college."/>
@@ -2255,7 +2255,7 @@
 		<text name="tc_office_hireButton" text="Hire"/>
 		<text name="tc_office_hireConfirm_administrator" text="Hire an office administrator for %s a month? The first month is paid now. Customers will pay sooner, and fewer will pay late or not at all."/>
 		<text name="tc_office_cannotAfford" text="You can't afford a %s right now: the first month's salary is %s."/>
-		<text name="tc_office_releaseConfirmNotice" text="Release %s, your %s? After %d full year(s) of service, you'll pay them %s in lieu of %s week(s)' notice. This cannot be undone."/>
+		<text name="tc_office_releaseConfirmNotice" text="Release %s, your %s? After %s of service, you'll pay them %s in lieu of %s. This cannot be undone."/>
 		<text name="tc_office_releaseConfirmRedundancy" text="Release %s, your %s? After %d full years of service, you'll pay them %s: %s in lieu of %s weeks' notice and %s redundancy pay. This cannot be undone."/>
 		<text name="tc_office_trainButton" text="Train to level %d"/>
 		<text name="tc_office_trainConfirm" text="Send %s on a course to level %d? It costs %s, paid now, and they're away for %d day(s), so the workshop goes without their help until they're back."/>
@@ -2318,10 +2318,15 @@
 		<text name="tc_morale_quitNotice" text="%s has quit and leaves at the start of %s."/>
 		<text name="tc_morale_quitAnnounced" text="%s is unhappy and has handed in their notice. They leave at the start of %s"/>
 		<text name="tc_morale_quitLeft" text="%s has left your roster"/>
-		<text name="tc_staff_releaseConfirmNotice" text="Release %s from your roster? After %d full year(s) of service, you'll pay them %s in lieu of %s week(s)' notice. The rest of your staff won't like it. This cannot be undone."/>
+		<text name="tc_staff_releaseConfirmNotice" text="Release %s from your roster? After %s of service, you'll pay them %s in lieu of %s. The rest of your staff won't like it. This cannot be undone."/>
 		<text name="tc_staff_releaseConfirmRedundancy" text="Release %s from your roster? After %d full years of service, you'll pay them %s: %s in lieu of %s weeks' notice and %s redundancy pay. The rest of your staff won't like it. This cannot be undone."/>
-		<text name="tc_staff_releaseConfirmLeaving" text="Release %s now? They're already leaving, so you'll only pay %s for the %s week(s)' notice they have left. The rest of your staff won't like it. This cannot be undone."/>
+		<text name="tc_staff_releaseConfirmLeaving" text="Release %s now? They're already leaving, so you'll only pay %s for the %s they have left. The rest of your staff won't like it. This cannot be undone."/>
 		<text name="tc_staff_releaseConfirmLeavingNow" text="Release %s now? They're leaving as soon as they're back, so there's nothing more to pay. The rest of your staff won't like it. This cannot be undone."/>
+		<text name="tc_staff_serviceUnderYear" text="less than a year"/>
+		<text name="tc_staff_serviceYear" text="1 year"/>
+		<text name="tc_staff_serviceYears" text="%d years"/>
+		<text name="tc_staff_noticeWeek" text="1 week's notice"/>
+		<text name="tc_staff_noticeWeeks" text="%s weeks' notice"/>
 		<text name="tc_strike_title" text="Strike for %s?"/>
 		<text name="tc_strike_body_botch" text="%s botched the %s job on field %s, and the customer has claimed for it. Give them a strike? They have %s so far, and %s means they can be let go with nothing to pay. A strike lapses after a year."/>
 		<text name="tc_strike_body_roadAccident" text="%s was at fault in a road accident on the way back from field %s. Give them a strike? They have %s so far, and %s means they can be let go with nothing to pay. A strike lapses after a year."/>
@@ -2859,7 +2864,7 @@
 		<text name="tc_help_show_4_title" text="Prizes"/>
 		<text name="tc_help_show_4" text="Placings win a little prize money and, more usefully, reputation and the host farmer's goodwill, a supreme champion most of all; highly commended wins only the rosette. Results come by Inbox, with a rosette notice and an on-screen notification for each placing (for the livestock, as each class is placed in the ring)."/>
 		<text name="tc_help_show_10_title" text="Stands and farmers"/>
-		<text name="tc_help_show_10" text="Three of the stands along the ring have someone behind a table: walk up and press the activate key. At the trade association's, a company that isn't a member can join on the day with 25% off its first year (members get a cup of tea). At the careers stand, the adviser points you to the young people just off their courses, waiting under the gazebos either side of it. Walk up to one and ask what they can drive, what they're good at, what certificates they have and what pay they're after: college-trained, they're more able than their years, and they start below the going rate and stay content with that discount, only asking for more as they get better (until the discount long-serving staff accept anyway is bigger). Hire one on the spot (their first month's pay is paid then, as from the Staff tab); any company can, first come, and those nobody hires go home when the show's over. They're never in the Staff tab's candidates. Some farmers walk the showground too, the host among them; walk up to one to talk. The first chat with each lifts their opinion of you a little, and if you ask whether there's any work going, they might offer you a job on their land, once each a show."/>
+		<text name="tc_help_show_10" text="Three of the stands along the ring have someone behind a table: walk up and press the activate key. At the trade association's, a company that isn't a member can join on the day with 25% off its first year (members get a cup of tea). At the careers stand, the adviser points you to the young people just off their courses, waiting round the stand. Walk up to one and ask what they can drive, what they're good at, what certificates they have and what pay they're after: college-trained, they're more able than their years, and they start below the going rate and stay content with that discount, only asking for more as they get better (until the discount long-serving staff accept anyway is bigger). Hire one on the spot (their first month's pay is paid then, as from the Staff tab); any company can, first come, and those nobody hires go home when the show's over. They're never in the Staff tab's candidates. Some farmers walk the showground too, the host among them; walk up to one to talk. The first chat with each lifts their opinion of you a little, and if you ask whether there's any work going, they might offer you a job on their land, once each a show."/>
 		<text name="tc_help_show_14_title" text="The ball-throwing stall"/>
 		<text name="tc_help_show_14" text="The third stand with someone behind a table, at the end of the row nearest the entrance, is a fairground stall: three balls a go to throw into the buckets on the table at the back of the stall, worth 1 point in the front row, 2 in the back row and 3 for the middle one at the back. Any player can have a go, company or not. Talk to the stallholder to pay and the balls are put on the table: pick one up, hold Throw to throw harder (a circle fills as you hold it) and let go to throw. Throw from your side of the table: a throw from over it doesn't count. A good score wins some money back on the spot. The farmers and visitors have their goes through the day too, and the Show tab keeps the day's leaderboard, with your best go on it; the best score at 16:00 wins a prize with the show's results. One go at a time, and the stall closes at 16:00."/>
 		<text name="tc_help_show_5_title" text="Going along"/>
@@ -2985,11 +2990,11 @@
 		<text name="tc_yardTalk_optionLetGo" text="We need to talk..."/>
 		<text name="tc_yardTalk_optionLetGoYes" text="I'm letting you go."/>
 		<text name="tc_yardTalk_optionLetGoNo" text="Forget it."/>
-		<text name="tc_yardTalk_letGoNotice_1" text="Letting me go? After %s full year(s) here, you'll owe me %s for %s week(s)' notice."/>
-		<text name="tc_yardTalk_letGoNotice_2" text="Is that it, then? %s year(s) I've been here. That's %s, for %s week(s)' notice."/>
+		<text name="tc_yardTalk_letGoNotice_1" text="Letting me go? After %s here, you'll owe me %s for %s."/>
+		<text name="tc_yardTalk_letGoNotice_2" text="Is that it, then? After %s here? That's %s, for %s."/>
 		<text name="tc_yardTalk_letGoRedundancy_1" text="After %s years? Then you'll owe me %s: %s weeks' notice and %s redundancy."/>
 		<text name="tc_yardTalk_letGoRedundancy_2" text="%s years I've given you. That's %s, with %s weeks' notice and %s redundancy pay."/>
-		<text name="tc_yardTalk_letGoLeaving_1" text="I'm going anyway. Let me go now and it's %s for the %s week(s)' notice I've got left."/>
+		<text name="tc_yardTalk_letGoLeaving_1" text="I'm going anyway. Let me go now and it's %s for the %s I've got left."/>
 		<text name="tc_yardTalk_letGoLeavingNow_1" text="I'm finishing up anyway. You don't owe me anything more."/>
 		<text name="tc_yardTalk_letGoDismissed_1" text="Three strikes, is it? I know. I won't argue."/>
 		<text name="tc_yardTalk_letGoDismissed_2" text="I suppose I had it coming. Nothing owed, then."/>

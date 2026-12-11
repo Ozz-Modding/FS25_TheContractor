@@ -1088,9 +1088,9 @@
 		<text name="tc_showTalk_associationLater_2" text="Tudo bem. Pegue um folheto, de qualquer forma." />
 		<text name="tc_showTalk_associationCantAfford_1" text="Receio que não tenha sido processado. Talvez da próxima vez." />
 		<text name="tc_showTalk_associationNoCompany_1" text="Somos para empreiteiros. Volte quando tiver seu próprio negócio." />
-		<text name="tc_showTalk_careersPoint_1" text="Temos alguns jovens aqui hoje, recém-formados e procurando emprego. Eles estão sob os gazebos de cada lado: vá conversar com eles." />
-		<text name="tc_showTalk_careersPoint_2" text="Procurando por funcionários? Nossos alunos estão aqui do lado, dos dois lados. Eles estão interessados e não vão te custar o que um veterano custaria." />
-		<text name="tc_showTalk_careersPoint_3" text="Olá! Os rapazes e moças dos cursos deste ano estão sob os gazebos, dos dois lados. Converse com eles: todos estão procurando emprego." />
+		<text name="tc_showTalk_careersPoint_1" text="Temos alguns jovens aqui hoje, recém-formados e procurando emprego. Eles estão aqui em volta do estande: vá conversar com eles." />
+		<text name="tc_showTalk_careersPoint_2" text="Procurando funcionários? Nossos alunos estão em volta do estande, dos lados e atrás. Eles são dedicados e não vão te custar o que um veterano custaria." />
+		<text name="tc_showTalk_careersPoint_3" text="Olá! Os rapazes e moças dos cursos deste ano estão em volta do estande. Converse com eles: todos estão procurando emprego." />
 		<text name="tc_showTalk_careersNone_1" text="Todos eles já encontraram vagas hoje. Venha nos visitar na feira do ano que vem." />
 		<text name="tc_showTalk_careersNone_2" text="Receio que todos já tenham sido contratados. Que bom para eles!" />
 		<text name="tc_showTalk_candidateGreet_1" text="Olá! Eu sou %s. Eu sou %d e acabei de terminar meu curso na faculdade de agronomia." />
@@ -2247,7 +2247,7 @@
 		<text name="tc_office_hireButton" text="Contratar" />
 		<text name="tc_office_hireConfirm_administrator" text="Contratar um administrador de escritório por %s por mês? O primeiro mês é pago agora. Os clientes pagarão mais cedo e menos atrasos ou falta de pagamento." />
 		<text name="tc_office_cannotAfford" text="Você não pode pagar um %s agora: o salário do primeiro mês é %s." />
-		<text name="tc_office_releaseConfirmNotice" text="Dispensa %s, seu %s? Após %d ano(s) completo(s) de serviço, você pagará a eles %s em substituição a %s semana(s) de aviso prévio. Isso não pode ser desfeito." />
+		<text name="tc_office_releaseConfirmNotice" text="Dispensar %s, seu %s? Depois de %s de serviço, você vai pagar %s por %s. Não pode ser desfeito." />
 		<text name="tc_office_releaseConfirmRedundancy" text="Dispensa %s, seu %s? Após %d ano(s) completo(s) de serviço, você pagará a eles %s: %s em substituição a %s semana(s) de aviso prévio e %s indenização por demissão. Isso não pode ser desfeito." />
 		<text name="tc_office_trainButton" text="Treinar para o nível %d" />
 		<text name="tc_office_trainConfirm" text="Enviar %s para um curso para o nível %d? Custa %s, pago agora, e eles ficarão ausentes por %d dia(s), então a oficina continuará sem a ajuda deles até que retornem." />
@@ -2309,10 +2309,15 @@
 		<text name="tc_morale_quitNotice" text="%s pediu demissão e sai no início de %s." />
 		<text name="tc_morale_quitAnnounced" text="%s está insatisfeito e entregou o aviso prévio. Eles saem no início de %s." />
 		<text name="tc_morale_quitLeft" text="%s deixou sua lista de funcionários" />
-		<text name="tc_staff_releaseConfirmNotice" text="Demitir %s da sua lista de funcionários? Após %d ano(s) completo(s) de serviço, você pagará a ele(s) %s em vez de %s semana(s) de aviso prévio. O restante da sua equipa não gostará disso. Esta decisão é irreversível." />
+		<text name="tc_staff_releaseConfirmNotice" text="Dispensar %s da equipe? Depois de %s de serviço, você vai pagar %s por %s. O resto da equipe não vai gostar. Não pode ser desfeito." />
 		<text name="tc_staff_releaseConfirmRedundancy" text="Demitir %s da sua lista de funcionários? Após %d ano(s) completo(s) de serviço, você pagará a ele(s) %s: %s em vez de %s semana(s) de aviso prévio e %s indenização por demissão. O restante da sua equipa não gostará disso. Esta decisão é irreversível." />
-		<text name="tc_staff_releaseConfirmLeaving" text="Demitir %s agora? Eles já estão saindo, então você só pagará %s pelo aviso prévio de %s semana(s) que eles deixaram. O restante da sua equipa não vai gostar disso. Isso não pode ser desfeito." />
+		<text name="tc_staff_releaseConfirmLeaving" text="Dispensar %s agora? Já está de saída, então você só paga %s pelo aviso prévio restante (%s). O resto da equipe não vai gostar. Não pode ser desfeito." />
 		<text name="tc_staff_releaseConfirmLeavingNow" text="Demitir %s agora? Eles sairão assim que voltarem, então não há mais nada a pagar. O restante da sua equipa não vai gostar disso. Isso não pode ser desfeito." />
+		<text name="tc_staff_serviceUnderYear" text="menos de um ano" />
+		<text name="tc_staff_serviceYear" text="1 ano" />
+		<text name="tc_staff_serviceYears" text="%d anos" />
+		<text name="tc_staff_noticeWeek" text="1 semana de aviso prévio" />
+		<text name="tc_staff_noticeWeeks" text="%s semanas de aviso prévio" />
 		<text name="tc_strike_title" text="Advertência para %s?" />
 		<text name="tc_strike_body_botch" text="%s fez mal o trabalho de %s no campo %s, e o cliente fez uma reclamação. Dar uma advertência? Até agora são %s, e com %s ele pode ser dispensado sem pagar nada. Uma advertência expira depois de um ano." />
 		<text name="tc_strike_body_roadAccident" text="%s causou um acidente de trânsito na volta do campo %s. Dar uma advertência? Até agora são %s, e com %s ele pode ser dispensado sem pagar nada. Uma advertência expira depois de um ano." />
@@ -2849,7 +2854,7 @@
 		<text name="tc_help_show_4_title" text="Prêmios" />
 		<text name="tc_help_show_4" text="Os classificados ganham um pequeno prêmio em dinheiro e, mais útil, reputação e a boa vontade do fazendeiro anfitrião, sendo o campeão supremo o mais importante; os altamente recomendados ganham apenas a roseta. Os resultados chegam por caixa de entrada, com um aviso de roseta e uma notificação na tela para cada classificação (para o gado, já que cada classe é colocada no ringue)." />
 		<text name="tc_help_show_10_title" text="Estandes e agricultores" />
-		<text name="tc_help_show_10" text="Em três dos estandes ao longo da arena, há alguém atrás de uma mesa: aproxime-se e pressione a tecla de ativação. No estande da associação comercial, uma empresa que não seja membro pode se associar no dia com 25% de desconto no primeiro ano (os membros ganham uma xícara de chá). No estande de carreiras, o consultor indica os jovens recém-formados, que aguardam sob os gazebos de cada lado. Aproxime-se de um deles e pergunte que tipo de carro eles dirigem, em que são bons, quais certificados possuem e qual a pretensão salarial: com formação superior, eles são mais capazes do que a idade sugere e começam ganhando menos do que o mercado, contentando-se com esse desconto e pedindo mais apenas à medida que melhoram (até que o desconto que os funcionários mais antigos já aceitam seja maior). Contrate um deles na hora (o salário do primeiro mês é pago imediatamente, conforme a aba &quot;Funcionários&quot;); qualquer empresa pode contratar, por ordem de chegada, e aqueles que não forem contratados voltam para casa ao final do evento. Eles nunca aparecem na lista de candidatos da aba &quot;Funcionários&quot;. Alguns fazendeiros também passeiam pelo recinto da feira, incluindo o anfitrião; aproxime-se de um deles para conversar. O primeiro bate-papo com cada um melhora um pouco a opinião que eles têm de você e, se você perguntar se há algum trabalho disponível, eles podem lhe oferecer um emprego em suas terras, uma vez por feira." />
+		<text name="tc_help_show_10" text="Em três dos estandes ao longo da arena, há alguém atrás de uma mesa: aproxime-se e pressione a tecla de ativação. No estande da associação comercial, uma empresa que não seja membro pode se associar no dia com 25% de desconto no primeiro ano (os membros ganham uma xícara de chá). No estande de carreiras, o consultor indica os jovens recém-formados, que aguardam em volta do estande. Aproxime-se de um deles e pergunte que tipo de carro eles dirigem, em que são bons, quais certificados possuem e qual a pretensão salarial: com formação superior, eles são mais capazes do que a idade sugere e começam ganhando menos do que o mercado, contentando-se com esse desconto e pedindo mais apenas à medida que melhoram (até que o desconto que os funcionários mais antigos já aceitam seja maior). Contrate um deles na hora (o salário do primeiro mês é pago imediatamente, conforme a aba &quot;Funcionários&quot;); qualquer empresa pode contratar, por ordem de chegada, e aqueles que não forem contratados voltam para casa ao final do evento. Eles nunca aparecem na lista de candidatos da aba &quot;Funcionários&quot;. Alguns fazendeiros também passeiam pelo recinto da feira, incluindo o anfitrião; aproxime-se de um deles para conversar. O primeiro bate-papo com cada um melhora um pouco a opinião que eles têm de você e, se você perguntar se há algum trabalho disponível, eles podem lhe oferecer um emprego em suas terras, uma vez por feira." />
 		<text name="tc_help_show_14_title" text="A barraca de lançamento de bolas" />
 		<text name="tc_help_show_14" text="O terceiro estande com alguém atrás de uma mesa, no fim da fila mais perto da entrada, é uma barraca de feira: três bolas por jogada para lançar para os baldes na mesa ao fundo da barraca: 1 ponto a fila da frente, 2 a de trás e 3 o do meio atrás. Qualquer jogador pode jogar, com ou sem empresa. Fale com o feirante para pagar e as bolas são postas na mesa: pegue numa, mantenha Lançar premido para lançar com mais força (um círculo enche enquanto mantém) e solte para lançar. Lance do seu lado da mesa: um lançamento por cima dela não conta. Uma boa pontuação devolve-lhe logo algum dinheiro. Os agricultores e visitantes também jogam ao longo do dia, e a aba Exposição mantém a classificação do dia, com a sua melhor jogada; a melhor pontuação às 16:00 ganha um prémio com os resultados da exposição. Uma jogada de cada vez, e a barraca fecha às 16:00." />
 		<text name="tc_help_show_5_title" text="Participando" />
@@ -2975,11 +2980,11 @@
 		<text name="tc_yardTalk_optionLetGo" text="Precisamos conversar..." />
 		<text name="tc_yardTalk_optionLetGoYes" text="Vou te dispensar." />
 		<text name="tc_yardTalk_optionLetGoNo" text="Esquece." />
-		<text name="tc_yardTalk_letGoNotice_1" text="Vai me dispensar? Depois de %s ano(s) completo(s) aqui, você me deve %s por %s semana(s) de aviso prévio." />
-		<text name="tc_yardTalk_letGoNotice_2" text="Então é isso? Estou aqui há %s ano(s). São %s, por %s semana(s) de aviso prévio." />
+		<text name="tc_yardTalk_letGoNotice_1" text="Vai me dispensar? Depois de %s aqui, você me deve %s por %s." />
+		<text name="tc_yardTalk_letGoNotice_2" text="Então é isso? Depois de %s aqui? São %s, por %s." />
 		<text name="tc_yardTalk_letGoRedundancy_1" text="Depois de %s anos? Então você me deve %s: %s semanas de aviso prévio e %s de indenização." />
 		<text name="tc_yardTalk_letGoRedundancy_2" text="%s anos eu te dei. São %s, com %s semanas de aviso prévio e %s de indenização." />
-		<text name="tc_yardTalk_letGoLeaving_1" text="Vou embora de qualquer jeito. Se me dispensar agora, são %s pelas %s semana(s) de aviso prévio que me restam." />
+		<text name="tc_yardTalk_letGoLeaving_1" text="Vou embora de qualquer jeito. Se me dispensar agora, são %s pelo aviso prévio que me resta (%s)." />
 		<text name="tc_yardTalk_letGoLeavingNow_1" text="Já estou terminando mesmo. Você não me deve mais nada." />
 		<text name="tc_yardTalk_letGoDismissed_1" text="Três advertências, é? Eu sei. Não vou discutir." />
 		<text name="tc_yardTalk_letGoDismissed_2" text="Acho que eu mereci. Então você não me deve nada." />

@@ -1,7 +1,7 @@
 -- The careers stand's candidates at the show (195): the pure half, every
 -- machine. TheContractorShowStands rolls them when the show's set out and
--- hires one on the server; TCShowCandidateWorld puts them under the gazebos
--- either side of the careers stand and runs the talk with them.
+-- hires one on the server; TCShowCandidateWorld puts them round the careers
+-- stand's gazebo and runs the talk with them.
 --
 -- A candidate tells a player about themselves in words, not the Staff
 -- tab's numbers: what this works out is which words, from what every

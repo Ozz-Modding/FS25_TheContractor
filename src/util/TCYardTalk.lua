@@ -75,9 +75,9 @@ TCYardTalk.LINES = {
     staffShow = 3,          -- ringside on the show's day off (172)
     staffThanks = 3,        -- after "keep up the good work"
     -- Letting a worker go (210), what they're owed (getLetGoLine's).
-    letGoNotice = 2,        -- %s: years, %s: the total, %s: weeks' notice
+    letGoNotice = 2,        -- %s: service (Staff.formatService), %s: the total, %s: notice (formatNotice)
     letGoRedundancy = 2,    -- %s: years, %s: the total, %s: weeks' notice, %s: redundancy pay
-    letGoLeaving = 1,       -- %s: the total, %s: weeks' notice left
+    letGoLeaving = 1,       -- %s: the total, %s: the notice left (formatNotice)
     letGoLeavingNow = 1,    -- nothing to pay
     letGoDismissed = 2,     -- a third strike (211): nothing to pay
     letGoWait = 1,          -- after Yes, until the server answers (a client)

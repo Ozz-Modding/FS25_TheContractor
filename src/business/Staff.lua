@@ -1434,6 +1434,32 @@ function TheContractorStaff.formatWeeks(weeks)
     return string.format("%.1f", weeks)
 end
 
+-- Years of service for the player, singular or plural (0: "less than a
+-- year"), for the release texts' "after ..." slot. getServiceKey picks the
+-- text.
+function TheContractorStaff.getServiceKey(years)
+    if years < 1 then
+        return "tc_staff_serviceUnderYear"
+    elseif years == 1 then
+        return "tc_staff_serviceYear"
+    end
+    return "tc_staff_serviceYears"
+end
+
+function TheContractorStaff.formatService(years)
+    return string.format(g_i18n:getText(TheContractorStaff.getServiceKey(years)), years)
+end
+
+-- Weeks of notice for the player, singular or plural: "1 week's notice",
+-- "4.3 weeks' notice". getNoticeKey picks the text.
+function TheContractorStaff.getNoticeKey(weeks)
+    return TheContractorStaff.formatWeeks(weeks) == "1" and "tc_staff_noticeWeek" or "tc_staff_noticeWeeks"
+end
+
+function TheContractorStaff.formatNotice(weeks)
+    return string.format(g_i18n:getText(TheContractorStaff.getNoticeKey(weeks)), TheContractorStaff.formatWeeks(weeks))
+end
+
 -- What releasing the worker today costs. Every machine works it out the
 -- same way, so the confirm dialog shows what the server will charge.
 -- Returns { years, noticeWeeks, noticePay, redundancyWeeks, redundancyPay,

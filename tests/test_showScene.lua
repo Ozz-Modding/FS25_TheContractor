@@ -138,10 +138,10 @@ test("ringside spectators face the ring, and the stands have people at them", fu
         end
     end
     assertTrue(ring > 0)
-    -- Two at each of the five stands but the two beside the careers stand
-    -- (195: its candidates are the people there).
-    assertEquals(stand, 6)
-    assertEquals(#dressed.candidates, 4)
+    -- Two at each of the five stands (195: the careers stand's
+    -- candidates are round it, not at the stands beside it).
+    assertEquals(stand, 10)
+    assertEquals(#dressed.candidates, #TCShowScene.CANDIDATES.places)
 end)
 
 test("the scene's dressing: the show's gate sign and arena, nothing of the auction's", function()
@@ -972,9 +972,7 @@ test("188: a breeder's pen: hurdles all round, bare ground and straw under it, a
             spots = spots + 1
         end
     end
-    -- (195: none at the gazebos beside the careers stand.)
-    local candidateStands = #TCShowScene.getCandidateStands(#areas.stands)
-    assertEquals(spots, (#areas.stands - candidateStands) * 2 + 2 * 2)
+    assertEquals(spots, #areas.stands * 2 + 2 * 2)
 end)
 
 test("188: a breeder's animals each in a place of their own inside the pen, off the bale's corner, the same on every machine", function()

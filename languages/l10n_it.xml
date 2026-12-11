@@ -1088,9 +1088,9 @@
 		<text name="tc_showTalk_associationLater_2" text="Va bene. Prenda comunque un volantino." />
 		<text name="tc_showTalk_associationCantAfford_1" text="Mi dispiace, ma non è stato registrato. Magari la prossima volta." />
 		<text name="tc_showTalk_associationNoCompany_1" text="Siamo per imprenditori. Torni quando avrà un'attività in proprio." />
-		<text name="tc_showTalk_careersPoint_1" text="Oggi abbiamo qui dei giovani, appena usciti dai corsi e in cerca di lavoro. Sono sotto i gazebo ai lati: vada a fare due chiacchiere con loro." />
-		<text name="tc_showTalk_careersPoint_2" text="Cercate personale? I nostri studenti sono qui accanto, ai lati. Sono entusiasti e non vi costeranno quanto un veterano." />
-		<text name="tc_showTalk_careersPoint_3" text="Salve! I ragazzi e le ragazze dei corsi di quest'anno sono sotto i gazebo ai lati. Parlate con loro: sono tutti alla ricerca di un'opportunità." />
+		<text name="tc_showTalk_careersPoint_1" text="Oggi abbiamo qui dei giovani, appena usciti dai corsi e in cerca di lavoro. Sono qui intorno allo stand: vada a fare due chiacchiere con loro." />
+		<text name="tc_showTalk_careersPoint_2" text="Cercate personale? I nostri studenti sono intorno allo stand, ai lati e dietro. Sono entusiasti e non vi costeranno quanto un veterano." />
+		<text name="tc_showTalk_careersPoint_3" text="Salve! I ragazzi e le ragazze dei corsi di quest'anno sono qui intorno allo stand. Parlate con loro: sono tutti alla ricerca di un'opportunità." />
 		<text name="tc_showTalk_careersNone_1" text="Hanno già trovato lavoro oggi stesso. Venite a trovarci alla fiera del prossimo anno." />
 		<text name="tc_showTalk_careersNone_2" text="Temo che siano già stati tutti assunti. Bene per loro!" />
 		<text name="tc_showTalk_candidateGreet_1" text="Salve! Sono %s. Sono %d e ho appena finito il mio corso alla scuola agraria." />
@@ -2247,7 +2247,7 @@
 		<text name="tc_office_hireButton" text="Assumi" />
 		<text name="tc_office_hireConfirm_administrator" text="Assumere un amministratore d'ufficio per %s al mese? Il primo mese è già pagato. I clienti pagheranno prima e ci saranno meno ritardi o mancati pagamenti." />
 		<text name="tc_office_cannotAfford" text="Non puoi permetterti un %s in questo momento: lo stipendio del primo mese è di %s." />
-		<text name="tc_office_releaseConfirmNotice" text="Licenziamento %s, il tuo %s? Dopo %d anni di servizio, pagherai loro %s in sostituzione di %s settimane di preavviso. Questa operazione è irreversibile." />
+		<text name="tc_office_releaseConfirmNotice" text="Licenziare %s, il tuo %s? Dopo %s di servizio, gli pagherai %s per %s. Non si può annullare." />
 		<text name="tc_office_releaseConfirmRedundancy" text="Licenziamento %s, il tuo %s? Dopo %d anni di servizio, pagherai loro %s: %s in sostituzione di %s settimane di preavviso e %s indennità di licenziamento. Questa operazione è irreversibile." />
 		<text name="tc_office_trainButton" text="Forma al livello %d" />
 		<text name="tc_office_trainConfirm" text="Mandare %s a un corso per raggiungere il livello %d? Costa %s, da pagare ora, e saranno via per %d giorni, quindi l'officina rimarrà senza il loro aiuto fino al loro ritorno." />
@@ -2309,10 +2309,15 @@
 		<text name="tc_morale_quitNotice" text="%s si è licenziato e se ne va all'inizio di %s." />
 		<text name="tc_morale_quitAnnounced" text="%s è insoddisfatto e ha dato le dimissioni. Se ne va all'inizio di %s." />
 		<text name="tc_morale_quitLeft" text="%s ha lasciato il tuo organico" />
-		<text name="tc_staff_releaseConfirmNotice" text="Licenziare %s dal tuo organico? Dopo %d anni di servizio, dovrai pagargli %s in sostituzione di %s settimane di preavviso. Il resto del personale non ne sarà contento. Questa operazione è irreversibile." />
+		<text name="tc_staff_releaseConfirmNotice" text="Licenziare %s? Dopo %s di servizio, gli pagherai %s per %s. Al resto del personale non piacerà. Non si può annullare." />
 		<text name="tc_staff_releaseConfirmRedundancy" text="Licenziare %s dal tuo organico? Dopo %d anni di servizio, dovrai pagargli %s: %s in sostituzione di %s settimane di preavviso e %s indennità di licenziamento. Il resto del personale non ne sarà contento. Questa operazione è irreversibile." />
-		<text name="tc_staff_releaseConfirmLeaving" text="Licenziare %s ora? Se ne andrà subito, quindi pagherai solo %s per il preavviso di %s settimane. Il resto del personale non ne sarà contento. Questa operazione non può essere annullata." />
+		<text name="tc_staff_releaseConfirmLeaving" text="Licenziare %s ora? Se ne sta già andando, quindi pagherai solo %s per il preavviso che resta (%s). Al resto del personale non piacerà. Non si può annullare." />
 		<text name="tc_staff_releaseConfirmLeavingNow" text="Licenziare %s ora? Se ne andrà non appena tornerà, quindi non ci sarà altro da pagare. Il resto del personale non ne sarà contento. Questa operazione non può essere annullata." />
+		<text name="tc_staff_serviceUnderYear" text="meno di un anno" />
+		<text name="tc_staff_serviceYear" text="1 anno" />
+		<text name="tc_staff_serviceYears" text="%d anni" />
+		<text name="tc_staff_noticeWeek" text="1 settimana di preavviso" />
+		<text name="tc_staff_noticeWeeks" text="%s settimane di preavviso" />
 		<text name="tc_strike_title" text="Richiamo per %s?" />
 		<text name="tc_strike_body_botch" text="%s ha fatto male il lavoro di %s sul campo %s, e il cliente ha chiesto un risarcimento. Dargli un richiamo? Finora ne ha %s, e con %s può essere licenziato senza pagare nulla. Un richiamo scade dopo un anno." />
 		<text name="tc_strike_body_roadAccident" text="%s ha causato un incidente stradale tornando dal campo %s. Dargli un richiamo? Finora ne ha %s, e con %s può essere licenziato senza pagare nulla. Un richiamo scade dopo un anno." />
@@ -2849,7 +2854,7 @@
 		<text name="tc_help_show_4_title" text="Premi" />
 		<text name="tc_help_show_4" text="I piazzamenti permettono di vincere un piccolo premio in denaro e, cosa più utile, reputazione e la benevolenza dell'agricoltore ospitante, soprattutto il campione assoluto; chi si aggiudica una menzione speciale riceve solo la coccarda. I risultati vengono inviati tramite posta in arrivo, con una notifica della coccarda e una notifica a schermo per ogni piazzamento (per il bestiame, man mano che ogni categoria viene classificata nell'arena)." />
 		<text name="tc_help_show_10_title" text="Stand e agricoltori" />
-		<text name="tc_help_show_10" text="Tre degli stand lungo il cerchio hanno qualcuno dietro un tavolo: avvicinati e premi il tasto di attivazione. Presso lo stand dell'associazione di categoria, un'azienda non iscritta può iscriversi il giorno stesso con uno sconto del 25% sul primo anno (i membri ricevono una tazza di tè). Allo stand delle opportunità di carriera, il consulente ti indica i giovani che hanno appena terminato i corsi, in attesa sotto i gazebo ai lati. Avvicinati a uno di loro e chiedi che tipo di patente sanno guidare, in cosa sono bravi, quali certificazioni hanno e quale stipendio desiderano: con una formazione universitaria, sono più capaci della loro età e iniziano con una retribuzione inferiore alla media, accontentandosi di quello sconto e chiedendo di più solo quando migliorano (fino a quando lo sconto che il personale di lunga data accetta comunque non diventa maggiore). Assumine uno sul posto (il primo stipendio viene pagato subito, come dalla scheda Personale); qualsiasi azienda può farlo, chi prima arriva, e chi non viene assunto torna a casa alla fine della fiera. Non compaiono mai tra i candidati nella scheda Personale. Anche alcuni agricoltori si aggirano per il quartiere fieristico, tra cui l'organizzatore; avvicinati a uno di loro per parlare. La prima chiacchierata con ognuno di loro migliorerà un po' la loro opinione su di te e, se chiedi se c'è lavoro disponibile, potrebbero offrirti un incarico sulla loro proprietà, una volta per fiera." />
+		<text name="tc_help_show_10" text="Tre degli stand lungo il cerchio hanno qualcuno dietro un tavolo: avvicinati e premi il tasto di attivazione. Presso lo stand dell'associazione di categoria, un'azienda non iscritta può iscriversi il giorno stesso con uno sconto del 25% sul primo anno (i membri ricevono una tazza di tè). Allo stand delle opportunità di carriera, il consulente ti indica i giovani che hanno appena terminato i corsi, in attesa intorno allo stand. Avvicinati a uno di loro e chiedi che tipo di patente sanno guidare, in cosa sono bravi, quali certificazioni hanno e quale stipendio desiderano: con una formazione universitaria, sono più capaci della loro età e iniziano con una retribuzione inferiore alla media, accontentandosi di quello sconto e chiedendo di più solo quando migliorano (fino a quando lo sconto che il personale di lunga data accetta comunque non diventa maggiore). Assumine uno sul posto (il primo stipendio viene pagato subito, come dalla scheda Personale); qualsiasi azienda può farlo, chi prima arriva, e chi non viene assunto torna a casa alla fine della fiera. Non compaiono mai tra i candidati nella scheda Personale. Anche alcuni agricoltori si aggirano per il quartiere fieristico, tra cui l'organizzatore; avvicinati a uno di loro per parlare. La prima chiacchierata con ognuno di loro migliorerà un po' la loro opinione su di te e, se chiedi se c'è lavoro disponibile, potrebbero offrirti un incarico sulla loro proprietà, una volta per fiera." />
 		<text name="tc_help_show_14_title" text="Il banco del lancio delle palline" />
 		<text name="tc_help_show_14" text="Il terzo stand con qualcuno dietro un tavolo, in fondo alla fila più vicino all'ingresso, è un banco da fiera: tre palline a partita da lanciare nei secchi sul tavolo in fondo al banco: 1 punto la fila davanti, 2 quella dietro e 3 quello al centro dietro. Qualsiasi giocatore può provare, con o senza azienda. Parla con il giostraio per pagare e le palline vengono messe sul tavolo: prendine una, tieni premuto Lancia per lanciare più forte (un cerchio si riempie mentre tieni premuto) e rilascia per lanciare. Lancia dalla tua parte del tavolo: un lancio da sopra il tavolo non vale. Un buon punteggio ti fa riavere subito un po' di soldi. Anche gli agricoltori e i visitatori giocano durante la giornata, e la scheda Mostra tiene la classifica del giorno, con la tua partita migliore; il miglior punteggio alle 16:00 vince un premio con i risultati della mostra. Una partita alla volta, e il banco chiude alle 16:00." />
 		<text name="tc_help_show_5_title" text="Partecipare" />
@@ -2975,11 +2980,11 @@
 		<text name="tc_yardTalk_optionLetGo" text="Dobbiamo parlare..." />
 		<text name="tc_yardTalk_optionLetGoYes" text="Ti lascio andare." />
 		<text name="tc_yardTalk_optionLetGoNo" text="Lascia perdere." />
-		<text name="tc_yardTalk_letGoNotice_1" text="Mi licenzi? Dopo %s anno/i pieno/i qui, mi devi %s per %s settimana/e di preavviso." />
-		<text name="tc_yardTalk_letGoNotice_2" text="Quindi è finita? Sono qui da %s anno/i. Fanno %s, per %s settimana/e di preavviso." />
+		<text name="tc_yardTalk_letGoNotice_1" text="Mi licenzi? Dopo %s qui, mi devi %s per %s." />
+		<text name="tc_yardTalk_letGoNotice_2" text="Quindi è finita? Dopo %s qui? Fanno %s, per %s." />
 		<text name="tc_yardTalk_letGoRedundancy_1" text="Dopo %s anni? Allora mi devi %s: %s settimane di preavviso e %s di indennità." />
 		<text name="tc_yardTalk_letGoRedundancy_2" text="Ti ho dato %s anni. Fanno %s, con %s settimane di preavviso e %s di indennità di licenziamento." />
-		<text name="tc_yardTalk_letGoLeaving_1" text="Me ne vado comunque. Se mi lasci andare ora sono %s per le %s settimana/e di preavviso che mi restano." />
+		<text name="tc_yardTalk_letGoLeaving_1" text="Me ne vado comunque. Se mi lasci andare ora sono %s per il preavviso che mi resta (%s)." />
 		<text name="tc_yardTalk_letGoLeavingNow_1" text="Stavo finendo comunque. Non mi devi altro." />
 		<text name="tc_yardTalk_letGoDismissed_1" text="Tre richiami, eh? Lo so. Non discuto." />
 		<text name="tc_yardTalk_letGoDismissed_2" text="Me la sono cercata, immagino. Non mi devi nulla, allora." />

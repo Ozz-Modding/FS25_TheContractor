@@ -1088,9 +1088,9 @@
 		<text name="tc_showTalk_associationLater_2" text="Fair nok. Tag en folder med alligevel." />
 		<text name="tc_showTalk_associationCantAfford_1" text="Jeg er bange for, at den ikke er gået igennem. Måske næste gang." />
 		<text name="tc_showTalk_associationNoCompany_1" text="Vi er for entreprenører. Kom tilbage, når du har din egen virksomhed." />
-		<text name="tc_showTalk_careersPoint_1" text="Vi har nogle unge mennesker her i dag, lige afsluttet deres kurser og leder efter arbejde. De er under pavillonerne på hver side af os: gå hen og snak med dem." />
-		<text name="tc_showTalk_careersPoint_2" text="Leder du efter personale? Vores elever bor lige ved siden af os, på hver side af os. De er ivrige, og de koster dig ikke, hvad en gammel mand ville gøre." />
-		<text name="tc_showTalk_careersPoint_3" text="Hej! Drengene og pigerne fra årets kurser er under lysthusene på hver side. Lad os sige det lige: de leder alle efter en plads et sted." />
+		<text name="tc_showTalk_careersPoint_1" text="Vi har nogle unge mennesker her i dag, lige færdige med deres kurser og på udkig efter arbejde. De står lige rundt om standen her: gå hen og snak med dem." />
+		<text name="tc_showTalk_careersPoint_2" text="Leder du efter personale? Vores elever står rundt om standen, ved siderne og bagved. De er ivrige, og de koster dig ikke det, en gammel rotte ville." />
+		<text name="tc_showTalk_careersPoint_3" text="Hej! Drengene og pigerne fra årets kurser hænger ud rundt om standen. Tag en snak med dem: de leder alle efter en plads et sted." />
 		<text name="tc_showTalk_careersNone_1" text="De har alle fundet en plads i dag. Kom og se os på næste års udstilling." />
 		<text name="tc_showTalk_careersNone_2" text="Jeg er bange for, at de alle er blevet optaget. Godt gået!" />
 		<text name="tc_showTalk_candidateGreet_1" text="Hej! Jeg hedder %s. Jeg hedder %d, og jeg har lige afsluttet mit kursus på landbrugsskolen." />
@@ -2247,7 +2247,7 @@
 		<text name="tc_office_hireButton" text="Ansæt" />
 		<text name="tc_office_hireConfirm_administrator" text="Ansæt en kontoradministrator for %s om måneden? Den første måned betales nu. Kunderne vil betale hurtigere, og færre vil betale sent eller slet ikke." />
 		<text name="tc_office_cannotAfford" text="Du har ikke råd til en %s lige nu: den første måneds løn er %s." />
-		<text name="tc_office_releaseConfirmNotice" text="Afskedigelse %s, din %s? Efter %d hele års ansættelse betaler du dem %s i stedet for %s ugers opsigelse. Dette kan ikke fortrydes." />
+		<text name="tc_office_releaseConfirmNotice" text="Afskedige %s, din %s? Efter %s i tjeneste betaler du %s for %s. Kan ikke fortrydes." />
 		<text name="tc_office_releaseConfirmRedundancy" text="Afskedigelse %s, din %s? Efter %d hele års ansættelse betaler du dem %s: %s i stedet for %s ugers opsigelse og %s fratrædelsesgodtgørelse. Dette kan ikke fortrydes." />
 		<text name="tc_office_trainButton" text="Uddan til niveau %d" />
 		<text name="tc_office_trainConfirm" text="Send %s på et kursus til niveau %d? Det koster %s, betalt nu, og de er væk i %d dag(e), så workshoppen går uden deres hjælp, indtil de er tilbage." />
@@ -2309,10 +2309,15 @@
 		<text name="tc_morale_quitNotice" text="%s har sagt op og forlader virksomheden i starten af %s." />
 		<text name="tc_morale_quitAnnounced" text="%s er utilfreds og har opsagt sin stilling. De forlader virksomheden i starten af %s." />
 		<text name="tc_morale_quitLeft" text="%s har forladt din vagtplan" />
-		<text name="tc_staff_releaseConfirmNotice" text="Vil du afskedige %s fra din vagtplan? Efter %d hele års ansættelse betaler du dem %s i stedet for %s ugers varsel. Resten af dine medarbejdere vil ikke bryde sig om det. Dette kan ikke fortrydes." />
+		<text name="tc_staff_releaseConfirmNotice" text="Afskedige %s? Efter %s i tjeneste betaler du %s for %s. Resten af dit personale vil ikke bryde sig om det. Kan ikke fortrydes." />
 		<text name="tc_staff_releaseConfirmRedundancy" text="Vil du afskedige %s fra din vagtplan? Efter %d hele års ansættelse betaler du dem %s: %s i stedet for %s ugers varsel og %s fratrædelsesgodtgørelse. Resten af dine medarbejdere vil ikke bryde sig om det. Dette kan ikke fortrydes." />
-		<text name="tc_staff_releaseConfirmLeaving" text="Skal %s afskediges nu? De går allerede, så du betaler kun %s for de %s ugers varsel, de har tilbage. Resten af dine medarbejdere vil ikke bryde sig om det. Dette kan ikke fortrydes." />
+		<text name="tc_staff_releaseConfirmLeaving" text="Afskedige %s nu? De går allerede, så du betaler kun %s for den resterende opsigelse (%s). Resten af dit personale vil ikke bryde sig om det. Kan ikke fortrydes." />
 		<text name="tc_staff_releaseConfirmLeavingNow" text="Skal %s afskediges nu? De går, så snart de er tilbage, så der er ikke mere at betale. Resten af dine medarbejdere vil ikke bryde sig om det. Dette kan ikke fortrydes." />
+		<text name="tc_staff_serviceUnderYear" text="under et år" />
+		<text name="tc_staff_serviceYear" text="1 år" />
+		<text name="tc_staff_serviceYears" text="%d år" />
+		<text name="tc_staff_noticeWeek" text="1 uges opsigelse" />
+		<text name="tc_staff_noticeWeeks" text="%s ugers opsigelse" />
 		<text name="tc_strike_title" text="Advarsel til %s?" />
 		<text name="tc_strike_body_botch" text="%s sjuskede med opgaven %s på mark %s, og kunden har rejst krav. Give en advarsel? De har %s indtil videre, og ved %s kan de afskediges uden at betale noget. En advarsel udløber efter et år." />
 		<text name="tc_strike_body_roadAccident" text="%s var skyld i en trafikulykke på vej tilbage fra mark %s. Give en advarsel? De har %s indtil videre, og ved %s kan de afskediges uden at betale noget. En advarsel udløber efter et år." />
@@ -2849,7 +2854,7 @@
 		<text name="tc_help_show_4_title" text="Præmier" />
 		<text name="tc_help_show_4" text="Placeringer vinder en lille præmiepenge og, mere nyttigt, omdømme og værtslandmandens velvilje, en suveræn mester frem for alt; højt roste vinder kun rosetten. Resultaterne kommer via indbakke, med en rosetmeddelelse og en meddelelse på skærmen for hver placering (for husdyrene, da hver klasse placeres i ringen)." />
 		<text name="tc_help_show_10_title" text="Stande og landmænd" />
-		<text name="tc_help_show_10" text="Tre af standene langs manegepladsen har en person bag et bord: gå hen og tryk på aktiveringsknappen. Hos brancheforeningen kan en virksomhed, der ikke er medlem, blive medlem på dagen med 25% rabat på det første år (medlemmer får en kop te). Ved karrierestanden viser vejlederen dig de unge, der lige har afsluttet deres kurser, og venter under pavillonerne på hver side af den. Gå hen til en af dem og spørg, hvad de kan køre, hvad de er gode til, hvilke certifikater de har, og hvilken løn de søger: de er universitetsuddannede, de er dygtigere end deres år, og de starter under den almindelige løn og holder sig tilfredse med den rabat, idet de kun beder om mere, efterhånden som de bliver bedre (indtil den rabat, som mangeårige medarbejdere alligevel accepterer, er større). Ansæt en på stedet (deres første månedsløn udbetales derefter, fra Personale-fanen); alle virksomheder kan, efter først til mølle, og dem, som ingen ansætter, går hjem, når showet er slut. De er aldrig blandt kandidaterne under Personale-fanen. Nogle landmænd går også rundt på showpladsen, værten blandt dem; Gå hen til en for at tale. Den første snak med hver især løfter deres mening om dig lidt, og hvis du spørger, om der er noget arbejde i gang, kan de tilbyde dig et job på deres jord, én gang hver på en udstilling." />
+		<text name="tc_help_show_10" text="Tre af standene langs manegepladsen har en person bag et bord: gå hen og tryk på aktiveringsknappen. Hos brancheforeningen kan en virksomhed, der ikke er medlem, blive medlem på dagen med 25% rabat på det første år (medlemmer får en kop te). Ved karrierestanden viser vejlederen dig de unge, der lige har afsluttet deres kurser, og venter rundt om standen. Gå hen til en af dem og spørg, hvad de kan køre, hvad de er gode til, hvilke certifikater de har, og hvilken løn de søger: de er universitetsuddannede, de er dygtigere end deres år, og de starter under den almindelige løn og holder sig tilfredse med den rabat, idet de kun beder om mere, efterhånden som de bliver bedre (indtil den rabat, som mangeårige medarbejdere alligevel accepterer, er større). Ansæt en på stedet (deres første månedsløn udbetales derefter, fra Personale-fanen); alle virksomheder kan, efter først til mølle, og dem, som ingen ansætter, går hjem, når showet er slut. De er aldrig blandt kandidaterne under Personale-fanen. Nogle landmænd går også rundt på showpladsen, værten blandt dem; Gå hen til en for at tale. Den første snak med hver især løfter deres mening om dig lidt, og hvis du spørger, om der er noget arbejde i gang, kan de tilbyde dig et job på deres jord, én gang hver på en udstilling." />
 		<text name="tc_help_show_14_title" text="Boldkaststanden" />
 		<text name="tc_help_show_14" text="Den tredje stand med en person bag et bord, for enden af rækken nærmest indgangen, er en tivolistand: tre bolde pr. omgang, der skal kastes i spandene på bordet bagest i standen: forreste række 1 point, bagerste 2 og den midterste bagerst 3. Alle spillere kan prøve, med eller uden firma. Tal med standholderen for at betale, så lægges boldene på bordet: tag en, hold Kast inde for at kaste hårdere (en cirkel fyldes, mens du holder) og slip for at kaste. Kast fra din side af bordet: et kast ind over det tæller ikke. En god score giver lidt penge tilbage med det samme. Landmændene og de besøgende tager også deres omgange i løbet af dagen, og fanen Dyrskue holder dagens resultattavle med din bedste omgang; den bedste score kl. 16:00 vinder en præmie sammen med dyrskuets resultater. Én omgang ad gangen, og standen lukker kl. 16:00." />
 		<text name="tc_help_show_5_title" text="Deltager" />
@@ -2975,11 +2980,11 @@
 		<text name="tc_yardTalk_optionLetGo" text="Vi er nødt til at snakke..." />
 		<text name="tc_yardTalk_optionLetGoYes" text="Jeg er nødt til at afskedige dig." />
 		<text name="tc_yardTalk_optionLetGoNo" text="Glem det." />
-		<text name="tc_yardTalk_letGoNotice_1" text="Afskediger du mig? Efter %s hele år her skylder du mig %s for %s ugers opsigelse." />
-		<text name="tc_yardTalk_letGoNotice_2" text="Er det så det? %s år har jeg været her. Det er %s for %s ugers opsigelse." />
+		<text name="tc_yardTalk_letGoNotice_1" text="Afskediger du mig? Efter %s her skylder du mig %s for %s." />
+		<text name="tc_yardTalk_letGoNotice_2" text="Er det så det? Efter %s her? Det er %s for %s." />
 		<text name="tc_yardTalk_letGoRedundancy_1" text="Efter %s år? Så skylder du mig %s: %s ugers opsigelse og %s i fratrædelsesgodtgørelse." />
 		<text name="tc_yardTalk_letGoRedundancy_2" text="%s år har jeg givet dig. Det er %s, med %s ugers opsigelse og %s i fratrædelsesgodtgørelse." />
-		<text name="tc_yardTalk_letGoLeaving_1" text="Jeg går alligevel. Lader du mig gå nu, er det %s for de %s ugers opsigelse, jeg har tilbage." />
+		<text name="tc_yardTalk_letGoLeaving_1" text="Jeg går alligevel. Lader du mig gå nu, er det %s for den resterende opsigelse (%s)." />
 		<text name="tc_yardTalk_letGoLeavingNow_1" text="Jeg stopper alligevel. Du skylder mig ikke mere." />
 		<text name="tc_yardTalk_letGoDismissed_1" text="Tre advarsler, hva'? Jeg ved det. Jeg vil ikke diskutere." />
 		<text name="tc_yardTalk_letGoDismissed_2" text="Jeg havde det vel fortjent. Så skylder du mig ikke noget." />

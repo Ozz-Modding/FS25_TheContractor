@@ -1,6 +1,6 @@
 -- The careers stand's candidates at the show (195), on each machine with a
--- client: the talk with one. TCShowStandsWorld puts each candidate under a
--- gazebo beside the careers stand (kind "candidate") and hands a player
+-- client: the talk with one. TCShowStandsWorld puts each candidate round the
+-- careers stand's gazebo (kind "candidate") and hands a player
 -- who walks up to them here. One conversation (TCConversation, vanilla's
 -- NPC chat), all of it said from the synced candidate (the pool's, as any
 -- candidate's stats are) in words, never the Staff tab's numbers

@@ -221,48 +221,54 @@ test("the showground has the two stalls at stands, a table at each, and farmers'
     assertEquals(again.candidates[1].x, layout.candidates[1].x)
 end)
 
-test("the careers candidates' places: under the gazebos either side of the careers stand, nobody in front", function()
+test("the careers candidates' places: scattered beside and behind the careers gazebo, clear of every gazebo and the visitors", function()
     local world = setup()
-    assertEquals(table.concat(TCShowScene.getCandidateStands(5), ","), "3,5")
-    assertEquals(table.concat(TCShowScene.getCandidateStands(4), ","), "3", "the association's isn't one")
-    assertEquals(table.concat(TCShowScene.getCandidateStands(3), ","), "3")
-    assertEquals(#TCShowScene.getCandidateStands(2), 0, "no room beside it")
-
     local layout = TCShowScene.layOut(world.scene)
     local areas = TCShowScene.getAreas(world.scene)
     assertEquals(#areas.stands, 5)
-    assertEquals(#layout.candidates, 2 * TCShowScene.CANDIDATES.perStand)
-    local stands = {}
+    assertEquals(#layout.candidates, #TCShowScene.CANDIDATES.places)
+    local stands, careersStand = {}, nil
     for _, prop in ipairs(layout.props) do
         if prop.kind == "stand" then
             table.insert(stands, prop)
-        end
-    end
-    local careers
-    for _, stall in ipairs(layout.stalls) do
-        if stall.role == "careers" then
-            careers = stall
-        end
-    end
-    for _, place in ipairs(layout.candidates) do
-        -- Under a gazebo (within its half-width of its middle) that isn't a stall.
-        local under = nil
-        for _, stand in ipairs(stands) do
-            if math.abs(place.x - stand.x) < 1.6 and math.abs(place.z - stand.z) < 1.6 then
-                under = stand
+            if prop.stall == "careers" then
+                careersStand = prop
             end
         end
-        assertTrue(under ~= nil and under.stall == nil, "under a plain gazebo")
-        local distance = math.sqrt((place.x - careers.x) ^ 2 + (place.z - careers.z) ^ 2)
-        assertTrue(distance < TCShowScene.STANDS.spacing + 2, "beside the careers stand")
-        assertEquals(place.yaw, careers.yaw, "facing the lane, as the adviser")
+    end
+    -- In a stand's own frame: out towards the lane it faces, and across.
+    local function inFrame(stand, x, z)
+        local dx, dz = x - stand.x, z - stand.z
+        local fx, fz = math.sin(stand.yaw), math.cos(stand.yaw)
+        return dx * fx + dz * fz, dx * fz - dz * fx
+    end
+    local half = TCShowScene.STANDS.depth * 0.5
+    local sides, behind = 0, 0
+    for i, place in ipairs(layout.candidates) do
+        for _, stand in ipairs(stands) do
+            local out, across = inFrame(stand, place.x, place.z)
+            assertTrue(math.abs(out) > half + 0.2 or math.abs(across) > half + 0.2, "under no gazebo")
+        end
+        local out, across = inFrame(careersStand, place.x, place.z)
+        assertTrue(out < half, "never in front of the careers gazebo")
+        assertTrue(math.abs(across) < TCShowScene.STANDS.spacing * 0.5, "by it, not the next one")
+        if out < -half then
+            behind = behind + 1
+        else
+            sides = sides + 1
+        end
+        for j, other in ipairs(layout.candidates) do
+            if j ~= i then
+                assertTrue(math.sqrt((place.x - other.x) ^ 2 + (place.z - other.z) ^ 2) > 1, "apart")
+            end
+        end
         for _, spot in ipairs(layout.spots) do
             if spot.category == TCShowScene.SPOT.STAND then
-                assertTrue(math.sqrt((place.x - spot.x) ^ 2 + (place.z - spot.z) ^ 2) > 2.5,
-                    "no visitors in front of them")
+                assertTrue(math.sqrt((place.x - spot.x) ^ 2 + (place.z - spot.z) ^ 2) > 1.5, "clear of the visitors")
             end
         end
     end
+    assertTrue(sides > 0 and behind > 0, "beside it and behind it")
 end)
 
 test("who's at the show: the host and five others, never a ploughing farmer, the same on every machine", function()

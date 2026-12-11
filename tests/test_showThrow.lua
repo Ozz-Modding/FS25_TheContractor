@@ -211,15 +211,13 @@ end
 
 -- The showground ------------------------------------------------------------------------------------
 
-test("the stall's on the first stand; the association, careers and candidates keep theirs; fewer than four stands have none", function()
+test("the stall's on the first stand; the association and careers keep theirs; fewer than four stands have none", function()
     setup()
     local stalls = TCShowScene.getStallStands(5)
     assertEquals(stalls.throw, 1)
     assertEquals(stalls.association, 2)
     assertEquals(stalls.careers, 4)
-    assertEquals(table.concat(TCShowScene.getCandidateStands(5), ","), "3,5")
     assertEquals(TCShowScene.getStallStands(4).throw, 1)
-    assertEquals(table.concat(TCShowScene.getCandidateStands(4), ","), "3")
     assertEquals(TCShowScene.getStallStands(3).throw, nil, "no stand spare")
     assertEquals(TCShowScene.getStallStands(2).throw, nil)
 end)
