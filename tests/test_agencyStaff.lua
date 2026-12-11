@@ -405,7 +405,7 @@ test("overtime builds up as usual and is paid as a temp leaves", function()
     local temp = tc.Staff:getWorker(1, 5)
     local rate = TheContractorWorkingHours.getHourlyRate(temp)
     assertNear(rate, TheContractorStaff.scalePay(temp.salary) /
-        (g_currentMission.environment.daysPerPeriod * TheContractorWorkingHours.HOURS_PER_DAY) *
+        (g_currentMission.environment.daysPerPeriod * TheContractorWorkingHours.getHoursPerDay()) *
         TheContractorWorkingHours.OVERTIME_RATE, 1e-6, "on their temp pay")
     temp.overtimeOwed, temp.overtimeMinutes = 12.4, 60
 

@@ -24,6 +24,10 @@
 		<text name="tc_setting_staffBreaks_all" text="Zapnuto" />
 		<text name="tc_setting_staffBreaks_lunch" text="Pouze oběd" />
 		<text name="tc_setting_staffBreaks_none" text="Vypnuto" />
+		<text name="tc_setting_workStartHour" text="Začátek pracovní doby" />
+		<text name="tc_toolTip_workStartHour" text="Kdy terénní a kancelářští zaměstnanci začínají pracovat. Do té doby jsou doma, pokud někoho nepovoláte zpět, což se platí jako přesčas." />
+		<text name="tc_setting_workEndHour" text="Konec pracovní doby" />
+		<text name="tc_toolTip_workEndHour" text="Kdy terénní a kancelářští zaměstnanci odcházejí domů. Tým, který je ještě na práci, ji dokončí přesčas. Kratší den znamená vyšší sazbu za přesčas, protože měsíční mzda se rozloží do méně hodin." />
 		<text name="tc_setting_farmingScale" text="Místní zemědělství" />
 		<text name="tc_toolTip_farmingScale" text="Druh zemědělské země, ze které vaši kandidáti pocházejí. Velkoplošná orná půda (jako na velkých severoamerických mapách) přivádí mnohem více lidí, kteří řídili velké traktory a jsou v nich lepší, takže žádají o vyšší plat. Maloplošná orná půda přináší více řidičů malých a středních traktorů a méně řidičů velkých traktorů. Změnu následují pouze noví kandidáti." />
 		<text name="tc_setting_farmingScale_small" text="Maloplošná orná půda" />
@@ -2650,9 +2654,9 @@
 		<text name="tc_help_agency_5_title" text="Trvalá práce" />
 		<text name="tc_help_agency_5" text="Manažer může dočasnému zaměstnanci nabídnout trvalou práci za tržní cenu nebo až o 10 % vyšší. Většina preferuje agenturní práci. Ptejte se, jak často chcete: stejná nabídka vždy dostane stejnou odpověď, ale lepší je může přesvědčit. Pokud řeknou ano, agentura si účtuje poplatek a po skončení rezervace se připojí k vašim zaměstnancům." />
 		<text name="tc_help_hours_title" text="Pracovní doba a přestávky" />
-		<text name="tc_help_hours_1" text="Terénní zaměstnanci pracují od 8:00 do 18:00. Mimo tuto dobu jsou doma: nemohou dostávat práci ani pro vás řídit." />
+		<text name="tc_help_hours_1" text="Terénní zaměstnanci pracují od 8:00 do 18:00, pokud to nezměníte v nastavení Začátek a Konec pracovní doby. Mimo tuto dobu jsou doma: nemohou dostávat práci ani pro vás řídit." />
 		<text name="tc_help_hours_2_title" text="Přesčasy" />
-		<text name="tc_help_hours_2" text="Tým, který je stále na práci v 18:00, ji dokončí, a to za přesčas za jedenapůlnásobek jejich hodinové mzdy. Platí se z platů za následující měsíc." />
+		<text name="tc_help_hours_2" text="Tým, který je na konci dne stále na práci, ji dokončí, a to za přesčas za jedenapůlnásobek jejich hodinové mzdy. Platí se z platů za následující měsíc." />
 		<text name="tc_help_hours_3_title" text="Zůstaňte déle a zavolejte zpět" />
 		<text name="tc_help_hours_3" text="V nabídce Spravovat můžete požádat někoho, aby zůstal déle do vámi zvoleného času, nebo ho zavolat zpět, jakmile odejde domů (dorazí asi o 25 minut později). Na kartě Lidé se zobrazuje, kdy a do kdy bude doma. Za každou hodinu přesčasu je jim placeno, ať už jim práci dáte, nebo ne. Možnost Odeslat domů to ukončí." />
 		<text name="tc_help_hours_4_title" text="Přestávky" />

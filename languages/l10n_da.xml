@@ -24,6 +24,10 @@
 		<text name="tc_setting_staffBreaks_all" text="Til" />
 		<text name="tc_setting_staffBreaks_lunch" text="Kun frokost" />
 		<text name="tc_setting_staffBreaks_none" text="Fra" />
+		<text name="tc_setting_workStartHour" text="Arbejdsdagen starter" />
+		<text name="tc_toolTip_workStartHour" text="Hvornår mark- og kontorpersonale møder ind. Før da er de hjemme, medmindre du har kaldt nogen tilbage, hvilket betales som overarbejde." />
+		<text name="tc_setting_workEndHour" text="Arbejdsdagen slutter" />
+		<text name="tc_toolTip_workEndHour" text="Hvornår mark- og kontorpersonale går hjem. Et hold, der stadig er ude på et job, afslutter det med overarbejde. En kortere dag giver en højere overarbejdssats, da månedslønnen fordeles på færre timer." />
 		<text name="tc_setting_farmingScale" text="Lokalt landbrug" />
 		<text name="tc_toolTip_farmingScale" text="Den slags landbrugsland, dine kandidater kommer fra. Storskala landbrug (som på store nordamerikanske kort) tiltrækker mange flere mennesker, der har kørt store traktorer, og som er bedre til dem, så de beder om mere løn. Småskala giver flere små og mellemstore traktorførere og færre store. Kun nye kandidater følger en forandring." />
 		<text name="tc_setting_farmingScale_small" text="Småskala" />
@@ -2650,9 +2654,9 @@
 		<text name="tc_help_agency_5_title" text="Et fast job" />
 		<text name="tc_help_agency_5" text="Administratoren kan tilbyde en vikar et fast job til markedspris eller op til 10% mere. De fleste foretrækker vikararbejde. Spørg så ofte du vil: det samme tilbud får altid det samme svar, men et bedre tilbud kan vinde dem over. Hvis de siger ja, opkræver bureauet et gebyr, og de slutter sig til dit personale, når deres booking slutter." />
 		<text name="tc_help_hours_title" text="Arbejdstider og pauser" />
-		<text name="tc_help_hours_1" text="Feltpersonale arbejder fra 08:00 til 18:00. Uden for disse timer er de hjemme: de kan ikke få job eller køre for dig." />
+		<text name="tc_help_hours_1" text="Feltpersonale arbejder fra 08:00 til 18:00, medmindre indstillingerne Arbejdsdagen starter og Arbejdsdagen slutter ændrer det. Uden for disse timer er de hjemme: de kan ikke få job eller køre for dig." />
 		<text name="tc_help_hours_2_title" text="Overarbejde" />
-		<text name="tc_help_hours_2" text="Et hold, der stadig er ude på et job kl. 18:00, afslutter det med overarbejde til halvanden gange deres timeløn. Det betales med den næste måneds løn." />
+		<text name="tc_help_hours_2" text="Et hold, der stadig er ude på et job ved dagens slutning, afslutter det med overarbejde til halvanden gange deres timeløn. Det betales med den næste måneds løn." />
 		<text name="tc_help_hours_3_title" text="Bliv sent og ring tilbage" />
 		<text name="tc_help_hours_3" text="Fra Administrer kan du bede nogen om at blive sent indtil et tidspunkt, du vælger, eller ringe dem tilbage, når de er kommet hjem (de ankommer cirka 25 minutter senere). Fanen Personer viser, hvornår de vil være hjemme, og indtil hvornår. De får betalt overtid for hver time, uanset om du giver dem arbejde eller ej. Send hjem afslutter det." />
 		<text name="tc_help_hours_4_title" text="Pauser" />

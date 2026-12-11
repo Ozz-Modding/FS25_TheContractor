@@ -24,6 +24,10 @@
 		<text name="tc_setting_staffBreaks_all" text="Aan" />
 		<text name="tc_setting_staffBreaks_lunch" text="Alleen lunch" />
 		<text name="tc_setting_staffBreaks_none" text="Uit" />
+		<text name="tc_setting_workStartHour" text="Begin werkdag" />
+		<text name="tc_toolTip_workStartHour" text="Wanneer veld- en kantoorpersoneel begint. Daarvoor zijn ze thuis, tenzij u iemand terugroept, wat als overuren wordt betaald." />
+		<text name="tc_setting_workEndHour" text="Einde werkdag" />
+		<text name="tc_toolTip_workEndHour" text="Wanneer veld- en kantoorpersoneel naar huis gaat. Een team dat nog aan een klus werkt, maakt die af in overuren. Een kortere dag betekent een hoger overurentarief, omdat het maandloon over minder uren wordt verdeeld." />
 		<text name="tc_setting_farmingScale" text="Lokale landbouw" />
 		<text name="tc_toolTip_farmingScale" text="Het soort landbouwgebied waar uw kandidaten vandaan komen. Grootschalige akkerbouw (zoals op grote Noord-Amerikaanse kaarten) trekt veel meer mensen aan die grote tractoren hebben bestuurd, en daar ook beter in zijn, dus vragen ze om een hoger salaris. Kleinschalige landbouw trekt meer bestuurders van kleine en middelgrote tractoren aan en minder van grote. Alleen nieuwe kandidaten volgen een verandering." />
 		<text name="tc_setting_farmingScale_small" text="Kleinschalig" />
@@ -2650,9 +2654,9 @@
 		<text name="tc_help_agency_5_title" text="Een vaste baan" />
 		<text name="tc_help_agency_5" text="De manager kan een uitzendkracht een vaste baan aanbieden, tegen het marktconforme tarief of tot 10% daarboven. De meeste uitzendkrachten geven de voorkeur aan uitzendwerk. Vraag het zo vaak als je wilt: hetzelfde aanbod levert altijd hetzelfde antwoord op, maar een beter aanbod kan ze over de streep trekken. Als ze ja zeggen, brengt het uitzendbureau een vergoeding in rekening en komen ze bij je in dienst zodra hun boeking is afgelopen." />
 		<text name="tc_help_hours_title" text="Werktijden en pauzes" />
-		<text name="tc_help_hours_1" text="Medewerkers in het veld werken van 08:00 tot 18:00 uur. Buiten deze uren zijn ze thuis: ze kunnen geen taken krijgen of voor u rijden." />
+		<text name="tc_help_hours_1" text="Medewerkers in het veld werken van 08:00 tot 18:00 uur, tenzij de instellingen Begin werkdag en Einde werkdag dat veranderen. Buiten deze uren zijn ze thuis: ze kunnen geen taken krijgen of voor u rijden." />
 		<text name="tc_help_hours_2_title" text="Overuren" />
-		<text name="tc_help_hours_2" text="Een team dat om 18:00 uur nog steeds aan een klus werkt, maakt deze af met overuren tegen anderhalf keer hun uurloon. Dit wordt betaald met de salarissen van de volgende maand." />
+		<text name="tc_help_hours_2" text="Een team dat aan het einde van de werkdag nog aan een klus werkt, maakt deze af met overuren tegen anderhalf keer hun uurloon. Dit wordt betaald met de salarissen van de volgende maand." />
 		<text name="tc_help_hours_3_title" text="Langer blijven en terugroepen" />
 		<text name="tc_help_hours_3" text="Vraag vanuit 'Beheer' iemand om langer te blijven tot een door jou gekozen tijdstip, of roep ze terug zodra ze naar huis zijn gegaan (ze komen ongeveer 25 minuten later aan). Op het tabblad 'Personen' zie je wanneer en tot wanneer ze aanwezig zijn. Ze krijgen overuren betaald voor elk uur dat ze langer blijven, ongeacht of je ze werk geeft of niet. 'Naar huis sturen' beëindigt het." />
 		<text name="tc_help_hours_4_title" text="Pauzes" />

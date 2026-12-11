@@ -24,6 +24,10 @@
 		<text name="tc_setting_staffBreaks_all" text="Encendido" />
 		<text name="tc_setting_staffBreaks_lunch" text="Solo almuerzo" />
 		<text name="tc_setting_staffBreaks_none" text="Apagado" />
+		<text name="tc_setting_workStartHour" text="Inicio de la jornada" />
+		<text name="tc_toolTip_workStartHour" text="Cuándo empieza a trabajar el personal de campo y de oficina. Antes están en casa, salvo que llames a alguien, lo que se paga como horas extra." />
+		<text name="tc_setting_workEndHour" text="Fin de la jornada" />
+		<text name="tc_toolTip_workEndHour" text="Cuándo se va a casa el personal de campo y de oficina. Un equipo que siga en un trabajo lo termina con horas extra. Una jornada más corta implica una tarifa de horas extra más alta, ya que el sueldo del mes se reparte en menos horas." />
 		<text name="tc_setting_farmingScale" text="Agricultura local" />
 		<text name="tc_toolTip_farmingScale" text="El tipo de región agrícola de donde provienen sus candidatos. La agricultura a gran escala (como en los grandes mapas de Norteamérica) atrae a muchas más personas que han conducido tractores grandes y con mayor habilidad, por lo que solicitan un salario más alto. La agricultura a pequeña escala atrae a más conductores de tractores pequeños y medianos y menos de tractores grandes. Solo los nuevos candidatos siguen un cambio." />
 		<text name="tc_setting_farmingScale_small" text="Pequeña escala" />
@@ -2650,9 +2654,9 @@
 		<text name="tc_help_agency_5_title" text="Un trabajo fijo" />
 		<text name="tc_help_agency_5" text="El administrador puede ofrecer a un empleado temporal un trabajo fijo, al salario de mercado o hasta un 10 % más. La mayoría prefiere trabajar a través de una agencia. Puedes preguntar tantas veces como quieras: la misma oferta siempre obtiene la misma respuesta, pero una mejor puede convencerlo. Si acepta, la agencia cobra una comisión y se incorpora a tu plantilla cuando finaliza su reserva." />
 		<text name="tc_help_hours_title" text="Horario laboral y descansos" />
-		<text name="tc_help_hours_1" text="El personal de campo trabaja de 08:00 a 18:00. Fuera de ese horario, están en casa: no se les pueden asignar trabajos ni conducir para ti." />
+		<text name="tc_help_hours_1" text="El personal de campo trabaja de 08:00 a 18:00, salvo que lo cambien los ajustes Inicio de la jornada y Fin de la jornada. Fuera de ese horario, están en casa: no se les pueden asignar trabajos ni conducir para ti." />
 		<text name="tc_help_hours_2_title" text="Horas extras" />
-		<text name="tc_help_hours_2" text="Un equipo que aún esté trabajando a las 18:00 finaliza su trabajo, cobrando horas extras a una vez y media su salario por hora. Se paga con el sueldo del mes siguiente." />
+		<text name="tc_help_hours_2" text="Un equipo que aún esté trabajando al final de la jornada finaliza su trabajo, cobrando horas extras a una vez y media su salario por hora. Se paga con el sueldo del mes siguiente." />
 		<text name="tc_help_hours_3_title" text="Quedarse hasta tarde y volver a llamar" />
 		<text name="tc_help_hours_3" text="Desde Gestionar, pídale a alguien que se quede hasta la hora que usted elija, o llámelo de vuelta una vez que se haya ido a casa (llegará unos 25 minutos después). La pestaña Personas muestra cuándo estará presente y hasta cuándo. Se le paga hora extra por cada hora trabajada, independientemente de si le asigna trabajo o no. Enviar a casa finaliza el pago." />
 		<text name="tc_help_hours_4_title" text="Descansos" />

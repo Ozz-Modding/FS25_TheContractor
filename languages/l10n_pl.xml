@@ -24,6 +24,10 @@
 		<text name="tc_setting_staffBreaks_all" text="Włączone" />
 		<text name="tc_setting_staffBreaks_lunch" text="Tylko lunch" />
 		<text name="tc_setting_staffBreaks_none" text="Wyłączone" />
+		<text name="tc_setting_workStartHour" text="Początek dnia pracy" />
+		<text name="tc_toolTip_workStartHour" text="Kiedy pracownicy terenowi i biurowi zaczynają pracę. Wcześniej są w domu, chyba że kogoś wezwiesz, co jest płatne jako nadgodziny." />
+		<text name="tc_setting_workEndHour" text="Koniec dnia pracy" />
+		<text name="tc_toolTip_workEndHour" text="Kiedy pracownicy terenowi i biurowi idą do domu. Ekipa, która wciąż pracuje, kończy zlecenie w nadgodzinach. Krótszy dzień oznacza wyższą stawkę za nadgodziny, bo miesięczna pensja rozkłada się na mniej godzin." />
 		<text name="tc_setting_farmingScale" text="Lokalne rolnictwo" />
 		<text name="tc_toolTip_farmingScale" text="Rodzaj kraju rolniczego, z którego pochodzą Twoi kandydaci. Rolnictwo na dużą skalę (jak na dużych mapach Ameryki Północnej) przyciąga znacznie więcej osób, które jeździły dużymi traktorami i lepiej się nimi posługiwały, więc żądają wyższego wynagrodzenia. Rolnictwo na małą skalę przyciąga więcej kierowców małych i średnich traktorów, a mniej dużych. Tylko nowi kandydaci podążają za zmianami." />
 		<text name="tc_setting_farmingScale_small" text="Rolnictwo na małą skalę" />
@@ -2650,9 +2654,9 @@
 		<text name="tc_help_agency_5_title" text="Stała praca" />
 		<text name="tc_help_agency_5" text="Zarządzający może zaoferować pracownikowi tymczasowemu stałą pracę po stawce rynkowej lub z dopłatą do 10%. Większość osób preferuje pracę w agencji. Pytaj tak często, jak chcesz: ta sama oferta zawsze kończy się tą samą odpowiedzią, ale lepsza może ich przekonać. Jeśli się zgodzą, agencja pobiera opłatę, a pracownik dołącza do Twojego zespołu po zakończeniu rezerwacji." />
 		<text name="tc_help_hours_title" text="Godziny pracy i przerwy" />
-		<text name="tc_help_hours_1" text="Pracownicy terenowi pracują od 8:00 do 18:00. Poza tymi godzinami są w domu: nie można im przydzielać zadań ani prowadzić samochodu." />
+		<text name="tc_help_hours_1" text="Pracownicy terenowi pracują od 8:00 do 18:00, chyba że zmienią to ustawienia Początek i Koniec dnia pracy. Poza tymi godzinami są w domu: nie można im przydzielać zadań ani prowadzić samochodu." />
 		<text name="tc_help_hours_2_title" text="Nadgodziny" />
-		<text name="tc_help_hours_2" text="Ekipa, która o 18:00 nadal pracuje, kończy pracę, pobierając nadgodziny w wysokości półtorakrotności stawki godzinowej. Płaci się z pensji za kolejny miesiąc." />
+		<text name="tc_help_hours_2" text="Ekipa, która pod koniec dnia pracy nadal pracuje, kończy pracę, pobierając nadgodziny w wysokości półtorakrotności stawki godzinowej. Płaci się z pensji za kolejny miesiąc." />
 		<text name="tc_help_hours_3_title" text="Zostań po godzinach i oddzwoń" />
 		<text name="tc_help_hours_3" text="W zakładce Zarządzaj poproś kogoś o pozostanie po godzinach do wybranej godziny lub oddzwoń do niego po powrocie do domu (pojawi się około 25 minut później). W zakładce Ludzie zobaczysz, kiedy i do kiedy będzie w pracy. Za każdą godzinę nadgodziny są opłacane, niezależnie od tego, czy im zlecisz pracę, czy nie. Odeślij do domu – koniec przerwy." />
 		<text name="tc_help_hours_4_title" text="Przerwy" />

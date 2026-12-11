@@ -1,4 +1,4 @@
--- Working hours (097): at work 08:00-18:00 and at home otherwise, Stay
+-- Working hours (097): at work 08:00-18:00 (or the set hours) and at home otherwise, Stay
 -- late / Call back / Send home, who allocation and the driver picker take,
 -- overtime (for work running on, and for a duty whether it's used or not),
 -- paying it with the salaries or when someone leaves, the save, the stream,
@@ -138,6 +138,65 @@ test("working hours are 08:00 to 18:00", function()
     assertTrue(TheContractorWorkingHours.isWorkingTime(world:at(1, 17, 59)), "17:59")
     assertTrue(not TheContractorWorkingHours.isWorkingTime(world:at(1, 18, 0)), "18:00")
     assertEquals(TheContractorWorkingHours.formatTime(world:at(3, 7, 5)), "07:05", "formatted")
+end)
+
+test("the working day follows the start and end settings", function()
+    local world, tc = setup()
+    assertEquals(TheContractorWorkingHours.getStartHour(), 8, "default start")
+    assertEquals(TheContractorWorkingHours.getEndHour(), 18, "default end")
+    tc.Settings:set("workStartHour", 6)
+    tc.Settings:set("workEndHour", 17)
+    assertTrue(not TheContractorWorkingHours.isWorkingTime(world:at(1, 5, 59)), "05:59")
+    assertTrue(TheContractorWorkingHours.isWorkingTime(world:at(1, 6, 0)), "06:00")
+    assertTrue(TheContractorWorkingHours.isWorkingTime(world:at(1, 16, 59)), "16:59")
+    assertTrue(not TheContractorWorkingHours.isWorkingTime(world:at(1, 17, 0)), "17:00")
+    assertEquals(TheContractorWorkingHours.getHoursPerDay(), 11, "an 11 hour day")
+    assertEquals(TheContractorWorkingHours.getNextMorning(world:at(1, 20, 0)), 2 * DAY + 6 * 60, "next morning")
+    assertEquals(TheContractorWorkingHours.getOutOfHoursMinutes(DAY, 2 * DAY), 13 * 60, "13 hours out of a day")
+
+    -- An unoffered hour snaps to the nearest option.
+    tc.Settings:set("workStartHour", 10)
+    assertEquals(TheContractorWorkingHours.getStartHour(), 9, "10 isn't offered")
+end)
+
+test("overtime starts at the set end of the day, at a rate over its length", function()
+    local world, tc = setup()
+    tc.Settings:set("workStartHour", 9)
+    tc.Settings:set("workEndHour", 17)
+    local worker = addWorker(tc, 1, TheContractorWorker.STATUS.ASSIGNED)
+    table.insert(world.jobs, { id = 7, assignedWorkerId = 1, state = "in_progress" })
+    world.activeJobs[7] = true
+    -- 2000 a month, 28 days of 8 hours.
+    assertNear(TheContractorWorkingHours.getHourlyRate(worker), 2000 / 224 * 1.5, 1e-6, "rate")
+    world:runTo(1, 16, 0)
+    world:runTo(1, 18, 0)
+    assertEquals(worker.overtimeMinutes, 60, "17:00 to 18:00")
+end)
+
+test("stay late and call back follow the set hours", function()
+    local world, tc = setup()
+    tc.Settings:set("workStartHour", 6)
+    local worker = addWorker(tc, 1)
+    local options = TheContractorWorkingHours.getUntilOptions(worker, world:at(2, 3, 0))
+    assertEquals(#options, 1, "only 06:00 before the day starts")
+    assertEquals(options[1], 2 * DAY + 6 * 60, "06:00")
+    assertEquals(tc.WorkingHours:requestDuty(1, 1, "call", 2 * DAY + 8 * 60), "badTime", "past the morning")
+
+    tc.Settings:set("workEndHour", 19)
+    local stay = TheContractorWorkingHours.getUntilOptions(worker, world:at(2, 12, 0))
+    assertEquals(stay[1], 2 * DAY + 20 * 60, "an hour after 19:00 at the earliest")
+end)
+
+test("the hour settings are saved and loaded", function()
+    local _, tc = setup()
+    tc.Settings:set("workStartHour", 7)
+    tc.Settings:set("workEndHour", 19)
+    local xmlFile = {}
+    tc.Settings:saveToXmlFile(xmlFile)
+    local loaded = TheContractorSettings.new()
+    loaded:loadFromXMLFile(xmlFile)
+    assertEquals(loaded:get("workStartHour"), 7, "start")
+    assertEquals(loaded:get("workEndHour"), 19, "end")
 end)
 
 test("out-of-hours minutes across days", function()

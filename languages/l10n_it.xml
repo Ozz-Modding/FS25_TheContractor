@@ -24,6 +24,10 @@
 		<text name="tc_setting_staffBreaks_all" text="Sì" />
 		<text name="tc_setting_staffBreaks_lunch" text="Solo pranzo" />
 		<text name="tc_setting_staffBreaks_none" text="No" />
+		<text name="tc_setting_workStartHour" text="Inizio giornata lavorativa" />
+		<text name="tc_toolTip_workStartHour" text="Quando il personale sul campo e d'ufficio inizia a lavorare. Prima è a casa, a meno che tu non richiami qualcuno, cosa pagata come straordinario." />
+		<text name="tc_setting_workEndHour" text="Fine giornata lavorativa" />
+		<text name="tc_toolTip_workEndHour" text="Quando il personale sul campo e d'ufficio torna a casa. Una squadra ancora impegnata in un lavoro lo termina in straordinario. Una giornata più corta significa una tariffa di straordinario più alta, perché la paga del mese si distribuisce su meno ore." />
 		<text name="tc_setting_farmingScale" text="Agricoltura locale" />
 		<text name="tc_toolTip_farmingScale" text="Il tipo di paese agricolo da cui provengono i candidati. L'agricoltura su larga scala (come nelle grandi mappe del Nord America) porta molte più persone che hanno guidato trattori di grandi dimensioni e sono più brave a farlo, quindi chiedono una paga maggiore. L'agricoltura su piccola scala porta più conducenti di trattori di piccole e medie dimensioni e meno di trattori di grandi dimensioni. Solo i nuovi candidati seguono un cambiamento." />
 		<text name="tc_setting_farmingScale_small" text="Agricoltura su piccola scala" />
@@ -2650,9 +2654,9 @@
 		<text name="tc_help_agency_5_title" text="Un lavoro a tempo indeterminato" />
 		<text name="tc_help_agency_5" text="Il responsabile può offrire a un lavoratore temporaneo un lavoro a tempo indeterminato, alla tariffa di mercato o fino al 10% in più. La maggior parte preferisce lavorare tramite agenzia. Chiedilo tutte le volte che vuoi: la stessa offerta riceve sempre la stessa risposta, ma un'offerta migliore potrebbe convincerli. Se accettano, l'agenzia addebita una commissione e il lavoratore entra a far parte del tuo staff al termine dell'incarico." />
 		<text name="tc_help_hours_title" text="Orario di lavoro e pause" />
-		<text name="tc_help_hours_1" text="Il personale sul campo lavora dalle 08:00 alle 18:00. Al di fuori di queste ore, il personale è a casa: non è possibile assegnare loro incarichi o farli guidare per conto dell'azienda." />
+		<text name="tc_help_hours_1" text="Il personale sul campo lavora dalle 08:00 alle 18:00, a meno che le impostazioni Inizio e Fine giornata lavorativa non lo cambino. Al di fuori di queste ore, il personale è a casa: non è possibile assegnare loro incarichi o farli guidare per conto dell'azienda." />
 		<text name="tc_help_hours_2_title" text="Straordinari" />
-		<text name="tc_help_hours_2" text="Una squadra ancora impegnata in un lavoro alle 18:00 lo termina con gli straordinari, pagati con una maggiorazione del 50% rispetto alla paga oraria. Gli straordinari vengono pagati con gli stipendi del mese successivo." />
+		<text name="tc_help_hours_2" text="Una squadra ancora impegnata in un lavoro a fine giornata lo termina con gli straordinari, pagati con una maggiorazione del 50% rispetto alla paga oraria. Gli straordinari vengono pagati con gli stipendi del mese successivo." />
 		<text name="tc_help_hours_3_title" text="Resta oltre e richiama" />
 		<text name="tc_help_hours_3" text="Dalla sezione Gestisci, chiedi a qualcuno di rimanere oltre l'orario che preferisci, oppure richiamalo una volta che è andato a casa (arriva circa 25 minuti dopo). La scheda Persone mostra quando sarà presente e fino a che ora. Riceverà il pagamento degli straordinari per ogni ora di lavoro extra, indipendentemente dal fatto che gli venga assegnato del lavoro o meno. Mandandolo a casa, la richiesta termina." />
 		<text name="tc_help_hours_4_title" text="Pause" />

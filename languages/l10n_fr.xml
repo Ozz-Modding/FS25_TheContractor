@@ -24,6 +24,10 @@
 		<text name="tc_setting_staffBreaks_all" text="Activé" />
 		<text name="tc_setting_staffBreaks_lunch" text="Déjeuner uniquement" />
 		<text name="tc_setting_staffBreaks_none" text="Désactivé" />
+		<text name="tc_setting_workStartHour" text="Début de journée" />
+		<text name="tc_toolTip_workStartHour" text="Heure à laquelle le personnel de terrain et de bureau commence. Avant, il est à domicile, sauf si vous rappelez quelqu'un, ce qui est payé en heures supplémentaires." />
+		<text name="tc_setting_workEndHour" text="Fin de journée" />
+		<text name="tc_toolTip_workEndHour" text="Heure à laquelle le personnel de terrain et de bureau rentre chez lui. Une équipe encore sur une mission la termine en heures supplémentaires. Une journée plus courte augmente le taux des heures supplémentaires, le salaire du mois étant réparti sur moins d'heures." />
 		<text name="tc_setting_farmingScale" text="Agriculture locale" />
 		<text name="tc_toolTip_farmingScale" text="Le type de région agricole d'où proviennent vos candidats. Les grandes cultures (comme sur les grandes cartes d'Amérique du Nord) attirent beaucoup plus de personnes qui ont l'habitude de conduire de gros tracteurs, et qui les maîtrisent mieux ; elles demandent donc une meilleure rémunération. Les petites exploitations attirent davantage de conducteurs de petits et moyens tracteurs et moins de gros. Seuls les nouveaux candidats suivent ce changement." />
 		<text name="tc_setting_farmingScale_small" text="Petites exploitations" />
@@ -2650,9 +2654,9 @@
 		<text name="tc_help_agency_5_title" text="CDI" />
 		<text name="tc_help_agency_5" text="Le responsable peut proposer un CDI à un intérimaire, au tarif du marché ou jusqu'à 10 % de plus. La plupart préfèrent travailler en agence. N'hésitez pas à leur proposer plusieurs fois : une même offre obtient toujours la même réponse, mais une meilleure proposition pourrait les convaincre. S'ils acceptent, l'agence facture des frais, et l'intérimaire rejoint votre équipe à la fin de sa mission." />
 		<text name="tc_help_hours_title" text="Horaires de travail et pauses" />
-		<text name="tc_help_hours_1" text="Le personnel de terrain travaille de 8 h à 18 h. En dehors de ces horaires, il est à domicile : il ne peut pas se voir attribuer de tâches ni conduire pour vous." />
+		<text name="tc_help_hours_1" text="Le personnel de terrain travaille de 8 h à 18 h, sauf si les paramètres Début de journée et Fin de journée le modifient. En dehors de ces horaires, il est à domicile : il ne peut pas se voir attribuer de tâches ni conduire pour vous." />
 		<text name="tc_help_hours_2_title" text="Heures supplémentaires" />
-		<text name="tc_help_hours_2" text="Une équipe encore sur le terrain à 18 h termine sa mission et est rémunérée en heures supplémentaires à une fois et demie son taux horaire. Le paiement est effectué avec les salaires du mois suivant." />
+		<text name="tc_help_hours_2" text="Une équipe encore sur le terrain en fin de journée termine sa mission et est rémunérée en heures supplémentaires à une fois et demie son taux horaire. Le paiement est effectué avec les salaires du mois suivant." />
 		<text name="tc_help_hours_3_title" text="Rester tard et rappeler" />
 		<text name="tc_help_hours_3" text="Dans le menu Gérer, demandez à un employé de rester tard jusqu'à l'heure de votre choix, ou rappelez-le une fois qu'il est rentré chez lui (il arrive environ 25 minutes plus tard). L'onglet Personnel indique ses heures de présence et de fin. Les heures supplémentaires sont payées, qu'il s'agisse de travail ou non. L'option « Renvoyer chez soi » met fin à la prolongation." />
 		<text name="tc_help_hours_4_title" text="Pauses" />

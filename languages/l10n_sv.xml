@@ -24,6 +24,10 @@
 		<text name="tc_setting_staffBreaks_all" text="På" />
 		<text name="tc_setting_staffBreaks_lunch" text="Endast lunch" />
 		<text name="tc_setting_staffBreaks_none" text="Av" />
+		<text name="tc_setting_workStartHour" text="Arbetsdagen börjar" />
+		<text name="tc_toolTip_workStartHour" text="När fält- och kontorspersonal börjar arbeta. Innan dess är de hemma, om du inte kallar tillbaka någon, vilket betalas som övertid." />
+		<text name="tc_setting_workEndHour" text="Arbetsdagen slutar" />
+		<text name="tc_toolTip_workEndHour" text="När fält- och kontorspersonal går hem. En arbetsgrupp som fortfarande är ute på ett jobb avslutar det på övertid. En kortare dag ger en högre övertidsersättning, eftersom månadslönen fördelas på färre timmar." />
 		<text name="tc_setting_farmingScale" text="Lokalt jordbruk" />
 		<text name="tc_toolTip_farmingScale" text="Den typ av jordbruksland dina kandidater kommer ifrån. Storskalig åkerbruk (som på stora nordamerikanska kartor) lockar många fler människor som har kört stora traktorer, och bättre på dem, så de ber om mer lön. Småskalighet ger fler små och medelstora traktorförare och färre stora. Endast nya kandidater följer en förändring." />
 		<text name="tc_setting_farmingScale_small" text="Småskalighet" />
@@ -2650,9 +2654,9 @@
 		<text name="tc_help_agency_5_title" text="Ett fast jobb" />
 		<text name="tc_help_agency_5" text="Administratören kan erbjuda en tillfällig anställning ett fast jobb, till marknadspris eller upp till 10 % högre. De flesta föredrar bemanningsarbete. Fråga så ofta du vill: samma erbjudande får alltid samma svar, men ett bättre kan vinna över dem. Om de säger ja tar agenturen ut en avgift, och de går med i din personal när deras bokning slutar." />
 		<text name="tc_help_hours_title" text="Arbetstider och raster" />
-		<text name="tc_help_hours_1" text="Fältpersonal arbetar från 08:00 till 18:00. Utanför dessa timmar är de hemma: de kan inte få jobb eller köra åt dig." />
+		<text name="tc_help_hours_1" text="Fältpersonal arbetar från 08:00 till 18:00, om inte inställningarna Arbetsdagen börjar och Arbetsdagen slutar ändrar det. Utanför dessa timmar är de hemma: de kan inte få jobb eller köra åt dig." />
 		<text name="tc_help_hours_2_title" text="Övertid" />
-		<text name="tc_help_hours_2" text="En arbetsgrupp som fortfarande är ute på ett jobb klockan 18:00 avslutar det, på övertid till en och en halv gånger deras timlön. Det betalas med nästa månadslöner." />
+		<text name="tc_help_hours_2" text="En arbetsgrupp som fortfarande är ute på ett jobb när arbetsdagen slutar avslutar det, på övertid till en och en halv gånger deras timlön. Det betalas med nästa månadslöner." />
 		<text name="tc_help_hours_3_title" text="Stanna sent och ring tillbaka" />
 		<text name="tc_help_hours_3" text="Från Hantera, be någon att stanna sent till en tid du väljer, eller ring tillbaka dem när de har gått hem (de anländer cirka 25 minuter senare). Fliken Personer visar när de kommer att vara hemma och fram till när. De får betalt övertid för varje timme, oavsett om du ger dem arbete eller inte. Skicka hem avslutar det." />
 		<text name="tc_help_hours_4_title" text="Raster" />

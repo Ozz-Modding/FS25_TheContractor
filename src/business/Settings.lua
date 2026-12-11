@@ -118,6 +118,22 @@ TheContractorSettings.DEFINITIONS.staffBreaks = {
     default = 1
 }
 
+-- When field and office staff's working day starts and ends
+-- (TheContractorWorkingHours.getStartHour/getEndHour): outside it they're
+-- at home, and anyone kept on is on overtime. Values are the hour.
+local function hourOptions(hours, defaultHour)
+    local strings, defaultIndex = {}, 1
+    for i, hour in ipairs(hours) do
+        strings[i] = string.format("%02d:00", hour)
+        if hour == defaultHour then
+            defaultIndex = i
+        end
+    end
+    return { values = hours, strings = strings, default = defaultIndex }
+end
+TheContractorSettings.DEFINITIONS.workStartHour = hourOptions({ 6, 7, 8, 9 }, 8)
+TheContractorSettings.DEFINITIONS.workEndHour = hourOptions({ 17, 18, 19 }, 18)
+
 -- How much of a field a job's field work has to cover to count as done
 -- (TCJobProgress): 98% is vanilla's AbstractMission.SUCCESS_FACTOR, the bar
 -- before this setting. 100% isn't offered: full coverage pixel for pixel is
@@ -176,8 +192,8 @@ TheContractorSettings.DEFINITIONS.tempWageRate = {
 }
 
 TheContractorSettings.ITEMS = { "jobPayRate", "lateInvoices", "randomEvents", "nameStyle", "adsWorkshopMargin",
-    "adsFieldMargin", "farmerRetirements", "staffBreaks", "fieldWorkDone", "farmingScale", "autoRefill",
-    "gracePeriod", "tempWageRate" }
+    "adsFieldMargin", "farmerRetirements", "staffBreaks", "workStartHour", "workEndHour", "fieldWorkDone",
+    "farmingScale", "autoRefill", "gracePeriod", "tempWageRate" }
 
 -- 086: whether parking slots show outside the construction menu too. A
 -- display preference, so it's a local item (below). onChanged runs on this

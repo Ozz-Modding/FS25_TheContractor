@@ -24,6 +24,10 @@
 		<text name="tc_setting_staffBreaks_all" text="Activat" />
 		<text name="tc_setting_staffBreaks_lunch" text="Doar prânzul" />
 		<text name="tc_setting_staffBreaks_none" text="Oprit" />
+		<text name="tc_setting_workStartHour" text="Începutul zilei de lucru" />
+		<text name="tc_toolTip_workStartHour" text="Când personalul de teren și de birou începe lucrul. Înainte de asta sunt acasă, cu excepția cazului în care chemați pe cineva înapoi, ceea ce se plătește ca ore suplimentare." />
+		<text name="tc_setting_workEndHour" text="Sfârșitul zilei de lucru" />
+		<text name="tc_toolTip_workEndHour" text="Când personalul de teren și de birou pleacă acasă. O echipă aflată încă la o lucrare o termină în ore suplimentare. O zi mai scurtă înseamnă un tarif mai mare pentru orele suplimentare, deoarece salariul lunii se împarte la mai puține ore." />
 		<text name="tc_setting_farmingScale" text="Agricultură locală" />
 		<text name="tc_toolTip_farmingScale" text="Tipul de țară agricolă din care provin candidații dumneavoastră. Culturile arabile la scară largă (ca pe hărțile mari ale Americii de Nord) aduc mult mai mulți oameni care au condus tractoare mari și sunt mai avantajați, așa că cer salarii mai mari. Culturile la scară mică aduc mai mulți șoferi de tractoare mici și mijlocii și mai puține tractoare mari. Doar candidații noi urmează o schimbare." />
 		<text name="tc_setting_farmingScale_small" text="Culturi la scară mică" />
@@ -2650,9 +2654,9 @@
 		<text name="tc_help_agency_5_title" text="Un loc de muncă permanent" />
 		<text name="tc_help_agency_5" text="Managerul poate oferi unui angajat temporar un loc de muncă permanent, la prețul pieței sau cu până la 10% mai mult. Majoritatea preferă munca prin agenție. Întrebați cât de des doriți: aceeași ofertă primește întotdeauna același răspuns, dar una mai bună îi poate câștiga. Dacă spun da, agenția percepe o taxă, iar angajatul se alătură personalului dvs. când se termină rezervarea." />
 		<text name="tc_help_hours_title" text="Program de lucru și pauze" />
-		<text name="tc_help_hours_1" text="Personalul de teren lucrează între orele 08:00 și 18:00. În afara acestor ore, sunt acasă: nu li se pot da locuri de muncă sau nu pot conduce pentru tine." />
+		<text name="tc_help_hours_1" text="Personalul de teren lucrează între orele 08:00 și 18:00, cu excepția cazului în care setările Începutul și Sfârșitul zilei de lucru schimbă asta. În afara acestor ore, sunt acasă: nu li se pot da locuri de muncă sau nu pot conduce pentru tine." />
 		<text name="tc_help_hours_2_title" text="Ore suplimentare" />
-		<text name="tc_help_hours_2" text="O echipă care este încă plecată la un loc de muncă la ora 18:00 o termină, lucrând ore suplimentare la o oră și jumătate mai mare decât salariul lor orar. Acestea sunt plătite din salariile lunii următoare." />
+		<text name="tc_help_hours_2" text="O echipă care este încă plecată la o lucrare la sfârșitul zilei de lucru o termină, lucrând ore suplimentare plătite cu o dată și jumătate salariul lor orar. Acestea sunt plătite din salariile lunii următoare." />
 		<text name="tc_help_hours_3_title" text="Stai până târziu și sună înapoi" />
 		<text name="tc_help_hours_3" text="Din Gestionare, roagă pe cineva să stea până târziu până la o oră aleasă de tine sau sună-l înapoi odată ce a plecat acasă (ajunge cu aproximativ 25 de minute mai târziu). Fila Persoane arată când și până când va fi la serviciu. Sunt plătiți pentru ore suplimentare pentru fiecare oră, indiferent dacă le dai de lucru sau nu. Opțiunea „Trimite acasă” încheie programul." />
 		<text name="tc_help_hours_4_title" text="Pauze" />

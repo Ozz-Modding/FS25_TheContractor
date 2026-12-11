@@ -1,4 +1,7 @@
--- Working hours (097). Field staff work START_HOUR to END_HOUR (game time).
+-- Working hours (097). Field staff work from getStartHour() to getEndHour()
+-- (game time): the workStartHour and workEndHour settings, 08:00 to 18:00
+-- by default. Read them live, never keep them: a change takes effect at
+-- once on every machine (settings are synced).
 -- Outside those hours an idle worker is at home: they aren't offered for a
 -- job or as a staff driver (037), aren't on a standing spot (065), and the
 -- ADS workshop (091) sees them as unavailable. The office staff (090) are
@@ -12,7 +15,8 @@
 --
 -- The player can also keep someone on (Manage worker):
 --   Stay late   while they're at work (or still working after hours): on
---               duty until a time the player picks, up to 08:00.
+--               duty until a time the player picks, up to the
+--               next start of the day.
 --   Call back   once they've gone home: in CALL_BACK_MINUTES after the call,
 --               then on duty until the time picked.
 --   Send home   ends either straight away.
@@ -23,7 +27,7 @@
 --
 -- Overtime is OVERTIME_RATE times their hourly pay: this month's pay
 -- (TheContractorStaff.scalePay) over the month's working hours (days per
--- period x HOURS_PER_DAY), so it costs the same share of pay whatever days
+-- period x getHoursPerDay()), so it costs the same share of pay whatever days
 -- per period is set to. It builds up on the worker (overtimeMinutes,
 -- overtimeOwed) and is paid with the month's salaries (Staff:paySalaries),
 -- or when they leave.
@@ -44,16 +48,16 @@
 TheContractorWorkingHours = {}
 TheContractorWorkingHours_mt = Class(TheContractorWorkingHours)
 
-TheContractorWorkingHours.START_HOUR = 8
-TheContractorWorkingHours.END_HOUR = 18
-TheContractorWorkingHours.HOURS_PER_DAY = TheContractorWorkingHours.END_HOUR - TheContractorWorkingHours.START_HOUR
+-- Without Settings (tests, or before it's made).
+TheContractorWorkingHours.DEFAULT_START_HOUR = 8
+TheContractorWorkingHours.DEFAULT_END_HOUR = 18
 TheContractorWorkingHours.OVERTIME_RATE = 1.5
 -- In-game minutes from a call back to the worker being there.
 TheContractorWorkingHours.CALL_BACK_MINUTES = 25
 
 -- The times offered for Stay late / Call back: the first MAX_OPTIONS of
 -- these hours at least MIN_DUTY_MINUTES after the end of the day (or the
--- worker turning up), and never past the next START_HOUR.
+-- worker turning up), and never past the next start of the day.
 TheContractorWorkingHours.UNTIL_HOURS = { 20, 22, 0, 2, 4, 6, 8 }
 TheContractorWorkingHours.MAX_OPTIONS = 3
 TheContractorWorkingHours.MIN_DUTY_MINUTES = 60
@@ -103,6 +107,28 @@ end
 
 -- Time (every machine) ------------------------------------------------------------
 
+local function getSetting(id, default)
+    local tc = g_currentMission ~= nil and g_currentMission.TheContractor or nil
+    local settings = tc ~= nil and tc.Settings or nil
+    local value = settings ~= nil and settings.get ~= nil and settings:get(id) or nil
+    return value or default
+end
+
+-- The hour the working day starts (the workStartHour setting).
+function TheContractorWorkingHours.getStartHour()
+    return getSetting("workStartHour", TheContractorWorkingHours.DEFAULT_START_HOUR)
+end
+
+-- The hour it ends (the workEndHour setting).
+function TheContractorWorkingHours.getEndHour()
+    return getSetting("workEndHour", TheContractorWorkingHours.DEFAULT_END_HOUR)
+end
+
+-- Its length in hours, for the hourly rate.
+function TheContractorWorkingHours.getHoursPerDay()
+    return TheContractorWorkingHours.getEndHour() - TheContractorWorkingHours.getStartHour()
+end
+
 -- Absolute game minutes, whole.
 function TheContractorWorkingHours.getNow()
     local environment = g_currentMission.environment
@@ -119,7 +145,7 @@ end
 
 function TheContractorWorkingHours.isWorkingTime(minutes)
     local minute = getMinuteOfDay(minutes)
-    return minute >= TheContractorWorkingHours.START_HOUR * 60 and minute < TheContractorWorkingHours.END_HOUR * 60
+    return minute >= TheContractorWorkingHours.getStartHour() * 60 and minute < TheContractorWorkingHours.getEndHour() * 60
 end
 
 -- Minutes of [fromMinutes, toMinutes) that fall outside working hours.
@@ -127,8 +153,8 @@ function TheContractorWorkingHours.getOutOfHoursMinutes(fromMinutes, toMinutes)
     if toMinutes <= fromMinutes then
         return 0
     end
-    local startMinute = TheContractorWorkingHours.START_HOUR * 60
-    local endMinute = TheContractorWorkingHours.END_HOUR * 60
+    local startMinute = TheContractorWorkingHours.getStartHour() * 60
+    local endMinute = TheContractorWorkingHours.getEndHour() * 60
     local total = toMinutes - fromMinutes
     local inHours = 0
     local day = getDayStart(fromMinutes)
@@ -154,7 +180,7 @@ end
 -- The next start of the working day after `minutes` (tomorrow's, during
 -- working hours).
 function TheContractorWorkingHours.getNextMorning(minutes)
-    return getNextAt(minutes + 1, TheContractorWorkingHours.START_HOUR)
+    return getNextAt(minutes + 1, TheContractorWorkingHours.getStartHour())
 end
 
 -- "22:00".
@@ -254,7 +280,7 @@ end
 -- Overtime pay for an hour, at this month's pay and days per period.
 function TheContractorWorkingHours.getHourlyRate(worker)
     local daysPerPeriod = math.max(1, g_currentMission.environment.daysPerPeriod or 1)
-    return TheContractorStaff.scalePay(worker.salary) / (daysPerPeriod * TheContractorWorkingHours.HOURS_PER_DAY) *
+    return TheContractorStaff.scalePay(worker.salary) / (daysPerPeriod * TheContractorWorkingHours.getHoursPerDay()) *
         TheContractorWorkingHours.OVERTIME_RATE
 end
 
@@ -288,7 +314,7 @@ end
 local function getDutyBounds(worker, action, now)
     local base = now
     if TheContractorWorkingHours.isWorkingTime(now) then
-        base = getDayStart(now) + TheContractorWorkingHours.END_HOUR * 60
+        base = getDayStart(now) + TheContractorWorkingHours.getEndHour() * 60
     elseif action == TheContractorWorkingHours.ACTION.CALL then
         base = now + TheContractorWorkingHours.CALL_BACK_MINUTES
     end
@@ -649,8 +675,8 @@ function TheContractorWorkingHours.registerConsoleCommands()
         run = function(farmId)
             local now = TheContractorWorkingHours.getNow()
             local lines = { string.format("Farm %d, %s: working hours %02d:00-%02d:00, %s", farmId,
-                TheContractorWorkingHours.formatTime(now), TheContractorWorkingHours.START_HOUR,
-                TheContractorWorkingHours.END_HOUR,
+                TheContractorWorkingHours.formatTime(now), TheContractorWorkingHours.getStartHour(),
+                TheContractorWorkingHours.getEndHour(),
                 TheContractorWorkingHours.isWorkingTime(now) and "at work" or "outside them") }
             local roster = g_currentMission.TheContractor.Staff:getRoster(farmId)
             table.sort(roster, function(a, b) return a.id < b.id end)

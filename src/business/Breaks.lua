@@ -19,8 +19,8 @@
 -- (ADS_OwnWorkshop's ownWorkshopStaff progress rule). They take it on a
 -- standing spot or seat (TCIdleStaff.isAbout), as they would idle.
 --
--- At END_HOUR each worker's day is judged: a missed short break (either or
--- both) is MORALE.short, a missed lunch MORALE.lunch, added together. A
+-- At the end of the working day each worker's day is judged: a missed
+-- short break (either or both) is MORALE.short, a missed lunch MORALE.lunch, added together. A
 -- break whose window closed while they were away (sick, on holiday,
 -- training) or before they were hired is excused, not missed.
 --
@@ -240,7 +240,7 @@ function TheContractorBreaks:update(dt)
     local staff = g_currentMission.TheContractor.Staff
     -- The end of the working day since we last looked: judged before a new
     -- day's record replaces it.
-    local endMinute = TheContractorWorkingHours.END_HOUR * 60
+    local endMinute = TheContractorWorkingHours.getEndHour() * 60
     local dayEnd = math.floor(now / MINUTES_PER_DAY) * MINUTES_PER_DAY + endMinute
     if dayEnd > now then
         dayEnd = dayEnd - MINUTES_PER_DAY

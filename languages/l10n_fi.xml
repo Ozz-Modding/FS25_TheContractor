@@ -24,6 +24,10 @@
 		<text name="tc_setting_staffBreaks_all" text="Päällä" />
 		<text name="tc_setting_staffBreaks_lunch" text="Vain lounas" />
 		<text name="tc_setting_staffBreaks_none" text="Pois" />
+		<text name="tc_setting_workStartHour" text="Työpäivä alkaa" />
+		<text name="tc_toolTip_workStartHour" text="Milloin kenttä- ja toimistohenkilökunta aloittaa työt. Sitä ennen he ovat kotona, ellet kutsu jotakuta takaisin, mistä maksetaan ylityönä." />
+		<text name="tc_setting_workEndHour" text="Työpäivä päättyy" />
+		<text name="tc_toolTip_workEndHour" text="Milloin kenttä- ja toimistohenkilökunta lähtee kotiin. Työssä vielä oleva työryhmä viimeistelee työn ylityönä. Lyhyempi päivä nostaa ylityön tuntihintaa, koska kuukausipalkka jakautuu harvemmille tunneille." />
 		<text name="tc_setting_farmingScale" text="Paikallinen maatalous" />
 		<text name="tc_toolTip_farmingScale" text="Maatalousmaa, josta ehdokkaasi tulevat. Laajamittainen peltoviljely (kuten Pohjois-Amerikan suurilla kartoilla) tuo paljon enemmän ihmisiä, jotka ovat ajaneet suuria traktoreita, ja heillä on paremmat mahdollisuudet, joten he pyytävät enemmän palkkaa. Pienimuotoinen viljely tuo enemmän pieniä ja keskisuuria traktorinkuljettajia ja vähemmän suuria. Vain uudet ehdokkaat seuraavat muutosta." />
 		<text name="tc_setting_farmingScale_small" text="Pienimuotoinen" />
@@ -2650,9 +2654,9 @@
 		<text name="tc_help_agency_5_title" text="Vakituinen työpaikka" />
 		<text name="tc_help_agency_5" text="Johto voi tarjota väliaikaiselle työntekijälle vakituisen työpaikan markkinahintaan tai jopa 10 % yli. Useimmat suosivat toimistotyötä. Kysy niin usein kuin haluat: samaan tarjoukseen vastataan aina samalla hinnalla, mutta parempi tarjous voi voittaa heidät puolelleen. Jos he sanovat kyllä, toimisto veloittaa maksun, ja he liittyvät henkilökuntaasi, kun heidän varauksensa päättyy." />
 		<text name="tc_help_hours_title" text="Työajat ja tauot" />
-		<text name="tc_help_hours_1" text="Kenttähenkilökunta työskentelee klo 8.00–18.00. Näiden aikojen ulkopuolella he ovat kotona: heille ei voida antaa töitä tai ajaa puolestasi." />
+		<text name="tc_help_hours_1" text="Kenttähenkilökunta työskentelee klo 8.00–18.00, ellei asetuksia Työpäivä alkaa ja Työpäivä päättyy muuteta. Näiden aikojen ulkopuolella he ovat kotona: heille ei voida antaa töitä tai ajaa puolestasi." />
 		<text name="tc_help_hours_2_title" text="Ylityöt" />
-		<text name="tc_help_hours_2" text="Työryhmä, joka on vielä työssä klo 18.00, viimeistelee sen ylityöllä puolitoistakertaisella tuntipalkalla. Ylityöt maksetaan seuraavan kuukauden palkkojen yhteydessä." />
+		<text name="tc_help_hours_2" text="Työryhmä, joka on vielä työssä työpäivän päättyessä, viimeistelee sen ylityöllä puolitoistakertaisella tuntipalkalla. Ylityöt maksetaan seuraavan kuukauden palkkojen yhteydessä." />
 		<text name="tc_help_hours_3_title" text="Jää myöhään ja soita takaisin" />
 		<text name="tc_help_hours_3" text="Hallinta-kohdasta voit pyytää jotakuta jäämään myöhään valitsemaasi aikaan asti tai kutsua hänet takaisin kotiin lähdettyään (he saapuvat noin 25 minuuttia myöhemmin). Henkilöt-välilehti näyttää, milloin he ovat kotona ja mihin asti. Heille maksetaan ylityökorvaus jokaisesta työtunnista, riippumatta siitä, annatko heille työtä vai et. Kotiin lähettäminen lopettaa sen." />
 		<text name="tc_help_hours_4_title" text="Tauot" />

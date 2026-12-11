@@ -24,6 +24,10 @@
 		<text name="tc_setting_staffBreaks_all" text="Be" />
 		<text name="tc_setting_staffBreaks_lunch" text="Csak ebéd" />
 		<text name="tc_setting_staffBreaks_none" text="Ki" />
+		<text name="tc_setting_workStartHour" text="Munkaidő kezdete" />
+		<text name="tc_toolTip_workStartHour" text="Mikor kezd dolgozni a terepi és az irodai személyzet. Előtte otthon vannak, hacsak vissza nem hív valakit, amit túlóraként fizet." />
+		<text name="tc_setting_workEndHour" text="Munkaidő vége" />
+		<text name="tc_toolTip_workEndHour" text="Mikor megy haza a terepi és az irodai személyzet. A még munkán lévő csapat túlórában fejezi be. A rövidebb nap magasabb túlóradíjat jelent, mert a havi bér kevesebb órára oszlik el." />
 		<text name="tc_setting_farmingScale" text="Helyi gazdálkodás" />
 		<text name="tc_toolTip_farmingScale" text="Az a fajta mezőgazdasági ország, ahonnan a jelölteid származnak. A nagyüzemi szántóföldi gazdálkodás (mint a nagy észak-amerikai térképeken) sokkal több olyan embert vonz, akik nagy traktort vezettek, és jobbak is rajtuk, ezért több fizetést kérnek. A kisüzemi gazdálkodás több kis- és közepes traktorvezetőt, és kevesebb nagy traktorost hoz. Csak az új jelöltek követik a változást." />
 		<text name="tc_setting_farmingScale_small" text="Kisüzemi" />
@@ -2650,9 +2654,9 @@
 		<text name="tc_help_agency_5_title" text="Állandó munka" />
 		<text name="tc_help_agency_5" text="A vezetőség állandó munkát kínálhat egy ideiglenes munkásnak, piaci áron vagy akár 10%-kal magasabb áron. A legtöbben az ügynökségi munkát részesítik előnyben. Kérdezz annyiszor, ahányszor csak szeretnél: ugyanarra az ajánlatra mindig ugyanaz a válasz, de egy jobb ajánlattal megnyerheted őket. Ha igent mondanak, az ügynökség díjat számít fel, és a munkás csatlakozik a csapatodhoz, amikor a foglalásuk lejár." />
 		<text name="tc_help_hours_title" text="Munkaidő és szünetek" />
-		<text name="tc_help_hours_1" text="A terepen dolgozók 08:00 és 18:00 óra között dolgoznak. Ezen az időszakon kívül otthon vannak: nem kaphatnak munkát, és nem tudnak vezetni Önnek." />
+		<text name="tc_help_hours_1" text="A terepen dolgozók 08:00 és 18:00 óra között dolgoznak, hacsak a Munkaidő kezdete és Munkaidő vége beállítás mást nem ír elő. Ezen az időszakon kívül otthon vannak: nem kaphatnak munkát, és nem tudnak vezetni Önnek." />
 		<text name="tc_help_hours_2_title" text="Túlóra" />
-		<text name="tc_help_hours_2" text="Egy 18:00-kor még mindig kint lévő csapat befejezi a munkát, túlórázva, órabérük másfélszeresével. Ezt a következő havi fizetéssel együtt fizetik ki." />
+		<text name="tc_help_hours_2" text="A munkaidő végén még kint lévő csapat befejezi a munkát, túlórázva, órabérük másfélszeresével. Ezt a következő havi fizetéssel együtt fizetik ki." />
 		<text name="tc_help_hours_3_title" text="Maradj későig, és hívd vissza" />
 		<text name="tc_help_hours_3" text="A Kezelés menüpontban kérd meg valakit, hogy maradjon későig egy általad választott időpontig, vagy hívd vissza, miután hazament (kb. 25 perccel később érkezik). A Személyek fülön láthatod, hogy mikor és mennyi időre érkeznek meg. Túlórát kapnak minden óráért, függetlenül attól, hogy adsz-e nekik munkát vagy sem. A Hazaküldés véget vet neki." />
 		<text name="tc_help_hours_4_title" text="Szünetek" />

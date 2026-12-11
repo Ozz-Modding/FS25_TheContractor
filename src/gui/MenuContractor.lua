@@ -2681,7 +2681,7 @@ function MenuContractor:onClickKeepOn()
     local prompt = isCall and
         string.format(g_i18n:getText("tc_hours_callBackPrompt"), worker.name, TheContractorWorkingHours.CALL_BACK_MINUTES) or
         string.format(g_i18n:getText("tc_hours_stayLatePrompt"), worker.name,
-            string.format("%02d:00", TheContractorWorkingHours.END_HOUR))
+            string.format("%02d:00", TheContractorWorkingHours.getEndHour()))
 
     local workerId = worker.id
     OptionDialog.show(function(index)

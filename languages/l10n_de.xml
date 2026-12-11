@@ -24,6 +24,10 @@
 		<text name="tc_setting_staffBreaks_all" text="Ein" />
 		<text name="tc_setting_staffBreaks_lunch" text="Nur Mittagspause" />
 		<text name="tc_setting_staffBreaks_none" text="Aus" />
+		<text name="tc_setting_workStartHour" text="Arbeitsbeginn" />
+		<text name="tc_toolTip_workStartHour" text="Wann Feld- und Büropersonal mit der Arbeit beginnt. Davor ist es zu Hause, außer du rufst jemanden zurück; das wird als Überstunden bezahlt." />
+		<text name="tc_setting_workEndHour" text="Feierabend" />
+		<text name="tc_toolTip_workEndHour" text="Wann Feld- und Büropersonal nach Hause geht. Wer noch im Einsatz ist, beendet den Auftrag mit Überstunden. Ein kürzerer Arbeitstag bedeutet einen höheren Überstundensatz, da sich der Monatslohn auf weniger Stunden verteilt." />
 		<text name="tc_setting_farmingScale" text="Landwirtschaft in der Region" />
 		<text name="tc_toolTip_farmingScale" text="Die Betriebsstruktur prägt neue Bewerber. In Regionen mit großflächigem Ackerbau, etwa auf großen nordamerikanischen Karten, haben mehr Bewerber Erfahrung mit Großtraktoren und verlangen entsprechend mehr Gehalt. In kleinstrukturierten Regionen überwiegen Fahrer kleiner und mittlerer Traktoren. Änderungen gelten für neue Bewerber." />
 		<text name="tc_setting_farmingScale_small" text="Kleinstrukturierte Landwirtschaft" />
@@ -2650,9 +2654,9 @@
 		<text name="tc_help_agency_5_title" text="Festanstellung" />
 		<text name="tc_help_agency_5" text="Unter „Verwalten“ kannst du einer Zeitarbeitskraft eine Festanstellung zum Marktlohn oder bis zu 10 % darüber anbieten. Viele bleiben lieber bei der Agentur. Du kannst erneut fragen. Dasselbe Angebot erhält dieselbe Antwort, eine bessere Bezahlung kann überzeugen. Bei Zusage zahlst du eine Vermittlungsgebühr und die Festanstellung beginnt nach Ende des gebuchten Einsatzes." />
 		<text name="tc_help_hours_title" text="Arbeitszeiten und Pausen" />
-		<text name="tc_help_hours_1" text="Feldpersonal arbeitet von 08:00 bis 18:00 Uhr. Außerhalb der Arbeitszeit ist es zu Hause und steht regulär weder für Aufträge noch für Fahrten bereit." />
+		<text name="tc_help_hours_1" text="Feldpersonal arbeitet von 08:00 bis 18:00 Uhr, sofern die Einstellungen Arbeitsbeginn und Feierabend nichts anderes festlegen. Außerhalb der Arbeitszeit ist es zu Hause und steht regulär weder für Aufträge noch für Fahrten bereit." />
 		<text name="tc_help_hours_2_title" text="Überstunden" />
-		<text name="tc_help_hours_2" text="Wer um 18:00 Uhr noch im Einsatz ist, beendet den Auftrag. Für zusätzliche Stunden gilt der 1,5-fache Stundenlohn. Auszahlung mit dem nächsten Monatsgehalt." />
+		<text name="tc_help_hours_2" text="Wer bei Feierabend noch im Einsatz ist, beendet den Auftrag. Für zusätzliche Stunden gilt der 1,5-fache Stundenlohn. Auszahlung mit dem nächsten Monatsgehalt." />
 		<text name="tc_help_hours_3_title" text="Schicht verlängern und zurückrufen" />
 		<text name="tc_help_hours_3" text="Unter „Verwalten“ kannst du die Schicht bis zur gewählten Uhrzeit verlängern oder Personal nach Feierabend zurückrufen. Die Anfahrt dauert etwa 25 Minuten. Unter „Personen“ stehen Ankunft und Dienstende. Jede zusätzliche Stunde wird bezahlt, auch ohne Auftrag. „Nach Hause schicken“ beendet den Einsatz." />
 		<text name="tc_help_hours_4_title" text="Pausen" />

@@ -640,7 +640,7 @@ function TCIdleStaff.describe(farmId)
     local now = TheContractorWorkingHours.getNow()
     if not TheContractorWorkingHours.isWorkingTime(now) then
         table.insert(lines, string.format("Outside working hours (%02d:00-%02d:00): only staff kept on are about",
-            TheContractorWorkingHours.START_HOUR, TheContractorWorkingHours.END_HOUR))
+            TheContractorWorkingHours.getStartHour(), TheContractorWorkingHours.getEndHour()))
     end
     local roster = mission.TheContractor.Staff:getRoster(farmId)
     table.sort(roster, function(a, b) return a.id < b.id end)

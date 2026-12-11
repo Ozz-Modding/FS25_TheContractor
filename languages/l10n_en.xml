@@ -24,6 +24,10 @@
 		<text name="tc_setting_staffBreaks_all" text="On"/>
 		<text name="tc_setting_staffBreaks_lunch" text="Lunch only"/>
 		<text name="tc_setting_staffBreaks_none" text="Off"/>
+		<text name="tc_setting_workStartHour" text="Working day starts"/>
+		<text name="tc_toolTip_workStartHour" text="When field and office staff start work. Before then they're at home, unless you've called someone back, which is paid as overtime."/>
+		<text name="tc_setting_workEndHour" text="Working day ends"/>
+		<text name="tc_toolTip_workEndHour" text="When field and office staff go home. A crew still out on a job finishes it on overtime. A shorter day means a higher overtime rate, as the month's pay is spread over fewer hours."/>
 		<text name="tc_setting_farmingScale" text="Local farming"/>
 		<text name="tc_toolTip_farmingScale" text="The kind of farming country your candidates come from. Large-scale arable (as on big North American maps) brings many more people who've driven large tractors, and better on them, so they ask for more pay. Small-scale brings more small and medium tractor drivers and fewer large. Only new candidates follow a change."/>
 		<text name="tc_setting_farmingScale_small" text="Small-scale"/>
@@ -2660,9 +2664,9 @@
 		<text name="tc_help_agency_5_title" text="A permanent job"/>
 		<text name="tc_help_agency_5" text="Manage can offer a temp a permanent job, at the market rate or up to 10% over. Most prefer agency work. Ask as often as you like: the same offer always gets the same answer, but a better one may win them over. If they say yes, the agency charges a fee, and they join your staff when their booking ends."/>
 		<text name="tc_help_hours_title" text="Working hours and breaks"/>
-		<text name="tc_help_hours_1" text="Field staff work from 08:00 to 18:00. Outside those hours they're at home: they can't be given jobs or drive for you."/>
+		<text name="tc_help_hours_1" text="Field staff work from 08:00 to 18:00, unless the Working day starts and Working day ends settings change it. Outside those hours they're at home: they can't be given jobs or drive for you."/>
 		<text name="tc_help_hours_2_title" text="Overtime"/>
-		<text name="tc_help_hours_2" text="A crew still out on a job at 18:00 finishes it, on overtime at one and a half times their hourly pay. It's paid with the next month's salaries."/>
+		<text name="tc_help_hours_2" text="A crew still out on a job at the end of the day finishes it, on overtime at one and a half times their hourly pay. It's paid with the next month's salaries."/>
 		<text name="tc_help_hours_3_title" text="Stay late and call back"/>
 		<text name="tc_help_hours_3" text="From Manage, ask someone to stay late until a time you choose, or call them back in once they've gone home (they arrive about 25 minutes later). The People tab shows when they'll be in and until when. They're paid overtime for every hour of it, whether you give them work or not. Send home ends it."/>
 		<text name="tc_help_hours_4_title" text="Breaks"/>
