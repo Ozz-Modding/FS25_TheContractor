@@ -863,6 +863,42 @@ function TCFieldPreparation.prepareOwnField(job, field)
     return true
 end
 
+-- 209: a roll or mulch job's field is left as found: only the level the
+-- work's measured by is set over the whole field, as lime's is (the roller
+-- level to its top, "needs rolling"; the stubble-shred level to 0), since
+-- vanilla's own farmers never set either. The crop is never put back to
+-- suit the job: a job whose field the month's growth took past the work
+-- ends instead (Jobs:endJobsMovedOn), and an allocated job's field doesn't
+-- grow (TCJobFieldMask). One found unworkable here all the same is logged
+-- and left to its crew.
+local function prepareLevelJob(job, field)
+    local isRoll = job.jobType == "roll"
+    local fieldState = field:getFieldState()
+    local workable = fieldState ~= nil
+    if workable then
+        if isRoll then
+            workable = TheContractorJobGeneration.needsRolling(fieldState)
+        else
+            workable = TheContractorJobGeneration.needsMulching(fieldState)
+        end
+    end
+    if not workable then
+        TCLog.warning("TheContractor: job %d (%s) allocated on field %d, which has moved on (crop %s, growth %s)",
+            job.id, job.jobType, job.fieldId, tostring(fieldState ~= nil and fieldState.fruitTypeIndex or nil),
+            tostring(fieldState ~= nil and fieldState.growthState or nil))
+    end
+
+    local task = FieldUpdateTask.new()
+    task:setField(field)
+    if isRoll then
+        task:setRollerLevel(g_currentMission.fieldGroundSystem:getMaxValue(FieldDensityMap.ROLLER_LEVEL))
+    else
+        task:setStubbleShredLevel(0)
+    end
+    g_fieldManager:addFieldUpdateTask(task, true)
+    return true
+end
+
 -- Server-only. Returns false (and logs) if the field or a crop it needs
 -- can't be resolved - the caller still allocates, since a best-effort job
 -- beats a silently stuck allocation.
@@ -964,6 +1000,8 @@ function TCFieldPreparation.prepareFieldForJob(job)
         -- whole field, whatever was limed since the offer.
         fieldState.limeLevel = 0
         applyFieldState(field, fieldState)
+    elseif jobType == "roll" or jobType == "mulch" then
+        ok = prepareLevelJob(job, field)
     elseif jobType == "weed" or jobType == "hoe" then
         if job.startState ~= nil and job.startState > 0 then
             fieldState.weedState = TCFieldPreparation.getVisibleWeedState(g_currentMission.weedSystem,
@@ -1289,6 +1327,37 @@ TCFieldPreparation.FINISHES = {
     hoe = finishWeeds,
     stonePick = function(task)
         task:setStoneLevel(0)
+        return true
+    end,
+    -- 209: only the strips still needing rolling, which get the roller's
+    -- lines (a task sets its ground before its roller level, so the filter
+    -- still holds for both).
+    roll = function(task)
+        local fieldGroundSystem = g_currentMission.fieldGroundSystem
+        local mapId, firstChannel, numChannels = fieldGroundSystem:getDensityMapData(FieldDensityMap.ROLLER_LEVEL)
+        local unrolled = DensityMapFilter.new(mapId, firstChannel, numChannels)
+        unrolled:setValueCompareParams(DensityValueCompareType.GREATER, 0)
+        task:addFilter(unrolled)
+        task:setGroundType(FieldGroundType.ROLLER_LINES)
+        task:setRollerLevel(0)
+        return true
+    end,
+    -- 209: only the strips not yet mulched, which get the job's crop at its
+    -- mulched state and the level a mulcher adds (a task sets its crop
+    -- before its stubble-shred level, so the filter still holds for both).
+    mulch = function(task, job)
+        local fruitTypeIndex, fruitType = getJobCrop(job)
+        if fruitType == nil then
+            return false
+        end
+        local fieldGroundSystem = g_currentMission.fieldGroundSystem
+        local mapId, firstChannel, numChannels = fieldGroundSystem:getDensityMapData(
+            FieldDensityMap.STUBBLE_SHRED_LEVEL)
+        local unmulched = DensityMapFilter.new(mapId, firstChannel, numChannels)
+        unmulched:setValueCompareParams(DensityValueCompareType.EQUAL, 0)
+        task:addFilter(unmulched)
+        task:setFruit(fruitTypeIndex, fruitType.mulchedState or 0)
+        task:setStubbleShredLevel(1)
         return true
     end,
 }

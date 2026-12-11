@@ -137,6 +137,8 @@
 		<text name="tc_equipment_need_implement_hoe" text="Sachador" />
 		<text name="tc_equipment_need_implement_stonePick" text="Coletor de pedras" />
 		<text name="tc_equipment_need_implement_lime" text="Espalhador de calcário" />
+		<text name="tc_equipment_need_implement_roll" text="Rolo" />
+		<text name="tc_equipment_need_implement_mulch" text="Triturador" />
 		<text name="tc_equipment_need_baleTransport" text="Equipamento para transportar fardos (carregador de fardos, reboque, pá carregadeira)" />
 		<text name="tc_equipment_need_disposalSkip" text="Caçamba para descarte de peças (separador Empreiteiro do menu de construção)" />
 		<text name="tc_equipment_need_chainsaw" text="Motosserra" />
@@ -354,6 +356,8 @@
 		<text name="tc_jobType_hoe" text="Sachar" />
 		<text name="tc_jobType_stonePick" text="Recolher pedras" />
 		<text name="tc_jobType_lime" text="Espalhar cal" />
+		<text name="tc_jobType_roll" text="Rolar" />
+		<text name="tc_jobType_mulch" text="Triturar" />
 		<text name="tc_inbox_empty" text="Nada na sua caixa de entrada no momento — volte mais tarde ou compre anúncios para atrair mais visitantes." />
 		<text name="tc_inbox_columnType" text="Tipo" />
 		<text name="tc_inbox_columnMessage" text="Mensagem" />
@@ -472,6 +476,7 @@
 		<text name="tc_logbook_grewChip" text="Aprimoramento de habilidade" />
 		<text name="tc_job_missedNotification" text="Trabalho falhou: %s no Campo %s não foi concluído dentro do prazo." />
 		<text name="tc_job_landSoldNotice" text="Trabalho cancelado: %s no Campo %s. %s comprou o terreno, portanto o trabalho não é mais necessário. Nenhuma das partes perdeu nada." />
+		<text name="tc_job_movedOnNotice" text="Trabalho cancelado: %s no Campo %s. A cultura cresceu além do ponto em que o trabalho podia ser feito. Nenhuma das partes perdeu nada." />
 		<text name="tc_dispatch_noVehicleReady" text="Nenhum dos equipamentos alocados pode ser operado pelo trabalhador (está disponível e pode realizar este trabalho?)." />
 		<text name="tc_dispatch_failedNotification" text="Não foi possível despachar %s no Campo %s: %s" />
 		<text name="tc_watchdog_retriedNotification" text="Seu trabalhador ficou preso em uma tarefa %s no Campo %s - reiniciado e despachado novamente." />
@@ -1799,6 +1804,8 @@
 		<text name="tc_equipment_missing_implement_hoe" text="uma enxada mecânica" />
 		<text name="tc_equipment_missing_implement_stonePick" text="um coletor de pedras" />
 		<text name="tc_equipment_missing_implement_lime" text="um espalhador de calcário" />
+		<text name="tc_equipment_missing_implement_roll" text="um rolo" />
+		<text name="tc_equipment_missing_implement_mulch" text="um triturador" />
 		<text name="tc_equipment_missing_seedTank" text="um tanque de sementes (reservatório frontal) - a semeadeira não possui reservatório próprio" />
 		<text name="tc_equipment_missing_seedTankHitch" text="um tanque de sementes compatível com o trator (um reservatório frontal requer engate dianteiro)" />
 		<text name="tc_equipment_missing_tool" text="a ferramenta que o tanque usa para espalhar (selecione a barra de distribuição ou o injetor também)" />
@@ -2550,7 +2557,7 @@
 		<text name="tc_help_settings_5" text="Digite tcHelp no console do desenvolvedor para ver os comandos do mod e personalizar seu jogo. Eles estão listados na documentação do mod." />
 		<text name="tc_help_cat_jobs" text="Trabalhos" />
 		<text name="tc_help_jobTypes_title" text="Tipos de trabalho" />
-		<text name="tc_help_jobTypes_1" text="As ofertas cobrem todo o trabalho de campo do jogo base: colheita, ceifa, espalhamento, enfardamento, embalagem, cultivo, aragem, semeadura e plantio, fertilização, pulverização de herbicida, capina, sachamento, coleta de pedras e aplicação de cal. As gramíneas próprias do mapa, como alfafa e trevo, são ceifadas, espalhadas e enfardadas como grama, nunca colhidas." />
+		<text name="tc_help_jobTypes_1" text="As ofertas cobrem todo o trabalho de campo do jogo base: colheita, ceifa, espalhamento, enfardamento, embalagem, cultivo, aragem, semeadura e plantio, fertilização, pulverização de herbicida, capina, sachamento, coleta de pedras, aplicação de cal, rolagem e trituração. A rolagem é oferecida numa cultura acabada de semear, antes de nascer, e a trituração no restolho após uma colheita ou numa cultura de cobertura. As gramíneas próprias do mapa, como alfafa e trevo, são ceifadas, espalhadas e enfardadas como grama, nunca colhidas." />
 		<text name="tc_help_jobTypes_2_title" text="Colheita e transporte" />
 		<text name="tc_help_jobTypes_2" text="A colheita pertence ao cliente e precisa chegar ao ponto de venda indicado na oferta (se sua exploração agrícola não puder descarregar lá, ou se for apenas cenário, ela será movida para o ponto mais lucrativo que você puder). São necessários dois trabalhadores, um para a colheita e outro para o transporte, ou você pode fazer tudo sozinho. A colheita não pode ser descarregada em nenhum outro lugar além desse ponto." />
 		<text name="tc_help_jobTypes_3_title" text="Fardos" />

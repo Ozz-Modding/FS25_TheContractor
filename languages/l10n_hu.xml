@@ -137,6 +137,8 @@
 		<text name="tc_equipment_need_implement_hoe" text="Sorközművelő kultivátor" />
 		<text name="tc_equipment_need_implement_stonePick" text="Kőszedő" />
 		<text name="tc_equipment_need_implement_lime" text="Mészszóró" />
+		<text name="tc_equipment_need_implement_roll" text="Henger" />
+		<text name="tc_equipment_need_implement_mulch" text="Szárzúzó" />
 		<text name="tc_equipment_need_baleTransport" text="Bármivel, amivel bálákat mozgatsz (bálarakodó, pótkocsi, homlokrakodó)" />
 		<text name="tc_equipment_need_disposalSkip" text="Egy hulladéktároló konténer a darabok szállításához (az építési menü Vállalkozó füle)" />
 		<text name="tc_equipment_need_chainsaw" text="Láncfűrész" />
@@ -354,6 +356,8 @@
 		<text name="tc_jobType_hoe" text="Sorközművelés" />
 		<text name="tc_jobType_stonePick" text="Kőgyűjtés" />
 		<text name="tc_jobType_lime" text="Meszezés" />
+		<text name="tc_jobType_roll" text="Hengerezés" />
+		<text name="tc_jobType_mulch" text="Szárzúzás" />
 		<text name="tc_inbox_empty" text="Jelenleg nincs semmi a postaládájában - nézzen vissza később, vagy vásároljon hirdetést, hogy több üzenetet hozzon." />
 		<text name="tc_inbox_columnType" text="Típus" />
 		<text name="tc_inbox_columnMessage" text="Üzenet" />
@@ -472,6 +476,7 @@
 		<text name="tc_logbook_grewChip" text="Képességfejlesztés" />
 		<text name="tc_job_missedNotification" text="Sikertelen munka: %s a %s terepen nem készült el határidőre." />
 		<text name="tc_job_landSoldNotice" text="A munkás lemondta a következő feladatot: %s a %s mezőn. %s megvette a földet, így a munkára már nincs szükség. Semmi sem veszett el egyik oldalon sem." />
+		<text name="tc_job_movedOnNotice" text="Feladat lemondva: %s a %s mezőn. A növény túlnőtt azon a fázison, amikor a munkát el lehetett végezni. Semmi sem veszett el egyik oldalon sem." />
 		<text name="tc_dispatch_noVehicleReady" text="A kiosztott berendezések egyikét sem tudja a munkás vezetni (szabad-e, és el tudja-e végezni ezt a munkát?)." />
 		<text name="tc_dispatch_failedNotification" text="Nem sikerült a %s-t a %s mezőn indítani: %s" />
 		<text name="tc_watchdog_retriedNotification" text="A munkásod elakadt egy %s feladaton a %s mezőn - visszaállítottad és újraindítottad." />
@@ -1799,6 +1804,8 @@
 		<text name="tc_equipment_missing_implement_hoe" text="kapa" />
 		<text name="tc_equipment_missing_implement_stonePick" text="kőszedő" />
 		<text name="tc_equipment_missing_implement_lime" text="mészszóró" />
+		<text name="tc_equipment_missing_implement_roll" text="henger" />
+		<text name="tc_equipment_missing_implement_mulch" text="szárzúzó" />
 		<text name="tc_equipment_missing_seedTank" text="vetőmagtartály (elülső tartály) - a vetőgépnek nincs saját tartálya" />
 		<text name="tc_equipment_missing_seedTankHitch" text="traktorra illeszkedő vetőmagtartály (elülső tartályhoz első emelőmű szükséges)" />
 		<text name="tc_equipment_missing_tool" text="a tartályon keresztül szór (válassza ki a csepegtető rúdját vagy az injektorát is)" />
@@ -2550,7 +2557,7 @@
 		<text name="tc_help_settings_5" text="Írd be a tcHelp parancsot a fejlesztői konzolba a mod parancsainak eléréséhez, amelyekkel testre szabhatod a játékodat. Ezek a mod dokumentációjában vannak felsorolva." />
 		<text name="tc_help_cat_jobs" text="Megbízások" />
 		<text name="tc_help_jobTypes_title" text="Munkafajták" />
-		<text name="tc_help_jobTypes_1" text="Az ajánlatok az alapjáték összes terepi munkáját lefedik: betakarítás, kaszálás, rendforgatás, bálázás, csomagolás, talajművelés, szántás, vetés és ültetés, trágyázás, gyomirtó permetezés, gyomlálás, kapálás, kőszedés és mészszórás. A térkép saját fűféléket, például a lucernát és a lóherét, a füvekhez hasonlóan kaszálják, rendforgatják és bálázzák, soha nem aratják le." />
+		<text name="tc_help_jobTypes_1" text="Az ajánlatok az alapjáték összes terepi munkáját lefedik: betakarítás, kaszálás, rendforgatás, bálázás, csomagolás, talajművelés, szántás, vetés és ültetés, trágyázás, gyomirtó permetezés, gyomlálás, kapálás, kőszedés, mészszórás, hengerezés és szárzúzás. Hengerezést frissen vetett, még ki nem kelt növényre kínálnak, szárzúzást pedig aratás utáni tarlóra vagy takarónövényre. A térkép saját fűféléket, például a lucernát és a lóherét, a füvekhez hasonlóan kaszálják, rendforgatják és bálázzák, soha nem aratják le." />
 		<text name="tc_help_jobTypes_2_title" text="Betakarítás és szállítás" />
 		<text name="tc_help_jobTypes_2" text="A termény a vevőé, és el kell érnie az ajánlatban megnevezett értékesítési pontot (ha a gazdaságod nem tudja ott kirakodni a terményt, vagy csak a tájról van szó, akkor a legjobban fizető helyre kell költöztetni). Két munkás kell hozzá, egy betakarító és egy fuvarozó, vagy te magad is elvégezheted a munkát. A terményt csak ott lehet kirakodni." />
 		<text name="tc_help_jobTypes_3_title" text="Bálák" />

@@ -137,6 +137,8 @@
 		<text name="tc_equipment_need_implement_hoe" text="Radrenser" />
 		<text name="tc_equipment_need_implement_stonePick" text="Stensamler" />
 		<text name="tc_equipment_need_implement_lime" text="Kalkspreder" />
+		<text name="tc_equipment_need_implement_roll" text="Tromle" />
+		<text name="tc_equipment_need_implement_mulch" text="Mulcher" />
 		<text name="tc_equipment_need_baleTransport" text="Uanset hvad du flytter baller med (ballelæsser, trailer, frontlæsser)" />
 		<text name="tc_equipment_need_disposalSkip" text="En container til at transportere delene til (fanen Entreprenør i byggemenuen)" />
 		<text name="tc_equipment_need_chainsaw" text="Motorsav" />
@@ -354,6 +356,8 @@
 		<text name="tc_jobType_hoe" text="Radrensning" />
 		<text name="tc_jobType_stonePick" text="Stenopsamling" />
 		<text name="tc_jobType_lime" text="Kalkspredning" />
+		<text name="tc_jobType_roll" text="Tromling" />
+		<text name="tc_jobType_mulch" text="Mulching" />
 		<text name="tc_inbox_empty" text="Intet i din indbakke lige nu — tjek tilbage senere, eller køb noget reklame for at få mere ind." />
 		<text name="tc_inbox_columnType" text="Type" />
 		<text name="tc_inbox_columnMessage" text="Besked" />
@@ -472,6 +476,7 @@
 		<text name="tc_logbook_grewChip" text="Opgradering af færdigheder" />
 		<text name="tc_job_missedNotification" text="Job mislykkedes: %s på felt %s blev ikke færdiggjort inden deadline." />
 		<text name="tc_job_landSoldNotice" text="Job aflyst: %s på mark %s. %s har købt jorden, så arbejdet er ikke længere ønsket. Intet er tabt på nogen af siderne." />
+		<text name="tc_job_movedOnNotice" text="Job aflyst: %s på mark %s. Afgrøden er vokset forbi det punkt, hvor arbejdet kunne udføres. Intet er tabt på nogen af siderne." />
 		<text name="tc_dispatch_noVehicleReady" text="Intet af det tildelte udstyr kan køres af arbejderen (er det ledigt, og kan det udføre dette job?)." />
 		<text name="tc_dispatch_failedNotification" text="Kunne ikke sende %s på mark %s: %s" />
 		<text name="tc_watchdog_retriedNotification" text="Din arbejder sad fast i et %s job på mark %s - nulstillet og sendt igen." />
@@ -1799,6 +1804,8 @@
 		<text name="tc_equipment_missing_implement_hoe" text="en hakke" />
 		<text name="tc_equipment_missing_implement_stonePick" text="en stensamler" />
 		<text name="tc_equipment_missing_implement_lime" text="en kalkspreder" />
+		<text name="tc_equipment_missing_implement_roll" text="en tromle" />
+		<text name="tc_equipment_missing_implement_mulch" text="en mulcher" />
 		<text name="tc_equipment_missing_seedTank" text="en såtank (fronttank) - såmaskinen har ingen egen tank" />
 		<text name="tc_equipment_missing_seedTankHitch" text="en såtank, der passer til traktoren (en fronttank kræver frontlift)" />
 		<text name="tc_equipment_missing_tool" text="redskabet, tanken spreder igennem (vælg også dens drypbjælke eller injektor)" />
@@ -2550,7 +2557,7 @@
 		<text name="tc_help_settings_5" text="Skriv tcHelp i udviklerkonsollen for mod'ens kommandoer for at skræddersy dit spil. De er angivet i mod'ens dokumentation." />
 		<text name="tc_help_cat_jobs" text="Opgaver" />
 		<text name="tc_help_jobTypes_title" text="Arbejdstyper" />
-		<text name="tc_help_jobTypes_1" text="Tilbud dækker alt basisspillets markarbejde: høst, slåning, høvdning, ballepresning, indpakning, dyrkning, pløjning, såning og plantning, gødning, sprøjtning med herbicider, lugning, hakning, stensamling og spredning af kalk. Et korts egne græsser, såsom lucerne og kløver, slås, høvdes og balles som græs, der aldrig høstes." />
+		<text name="tc_help_jobTypes_1" text="Tilbud dækker alt basisspillets markarbejde: høst, slåning, høvdning, ballepresning, indpakning, dyrkning, pløjning, såning og plantning, gødning, sprøjtning med herbicider, lugning, hakning, stensamling, spredning af kalk, tromling og mulching. Tromling tilbydes på en nysået afgrøde, før den spirer frem, og mulching på stub efter høst eller på en efterafgrøde. Et korts egne græsser, såsom lucerne og kløver, slås, høvdes og balles som græs, der aldrig høstes." />
 		<text name="tc_help_jobTypes_2_title" text="Høst og indsamling" />
 		<text name="tc_help_jobTypes_2" text="Afgrøden tilhører kunden og skal nå det salgspunkt, der er nævnt i tilbuddet (hvis din gård ikke kan losse der, eller det kun er landskab, flyttes den til den bedst betalende, du kan). Det kræver to arbejdere, en høster og en transporterer, eller du kan klare det hele selv. Afgrøden kan ikke losses andre steder end der." />
 		<text name="tc_help_jobTypes_3_title" text="Baller" />

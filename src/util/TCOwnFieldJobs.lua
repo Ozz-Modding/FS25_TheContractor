@@ -230,6 +230,18 @@ TCOwnFieldJobs.OWN_FIELD_RULES = {
         end
         return fruitType.maxHarvestingGrowthState ~= nil and growthState > fruitType.maxHarvestingGrowthState
     end,
+    -- 209: a crop just sown that the player's seeder marked as needing
+    -- rolling (the roller level above 0). Nothing's set up on the farm's own
+    -- field, so the level's read here, unlike a customer's.
+    roll = function(fieldState)
+        return fieldState.rollerLevel ~= nil and fieldState.rollerLevel > 0 and
+            TheContractorJobGeneration.needsRolling(fieldState)
+    end,
+    -- 209: stubble or a catch crop a mulcher would work, not mulched since
+    -- the last harvest (the stubble-shred level 0).
+    mulch = function(fieldState)
+        return fieldState.stubbleShredLevel == 0 and TheContractorJobGeneration.needsMulching(fieldState)
+    end,
 }
 
 -- Whether the field can have a job of this type now, by the rules above.

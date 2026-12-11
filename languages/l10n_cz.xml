@@ -137,6 +137,8 @@
 		<text name="tc_equipment_need_implement_hoe" text="Plečka" />
 		<text name="tc_equipment_need_implement_stonePick" text="Sběrač kamenů" />
 		<text name="tc_equipment_need_implement_lime" text="Rozmetadlo vápna" />
+		<text name="tc_equipment_need_implement_roll" text="Válec" />
+		<text name="tc_equipment_need_implement_mulch" text="Mulčovač" />
 		<text name="tc_equipment_need_baleTransport" text="Cokoli, čím přemisťujete balíky (nakladač balíků, přívěs, čelní nakladač)" />
 		<text name="tc_equipment_need_disposalSkip" text="Kontejner na odpad pro přepravu kusů (záložka Dodavatel v nabídce stavby)" />
 		<text name="tc_equipment_need_chainsaw" text="Řetězová pila" />
@@ -354,6 +356,8 @@
 		<text name="tc_jobType_hoe" text="Plečkování" />
 		<text name="tc_jobType_stonePick" text="Sběr kamenů" />
 		<text name="tc_jobType_lime" text="Vápnění" />
+		<text name="tc_jobType_roll" text="Válení" />
+		<text name="tc_jobType_mulch" text="Mulčování" />
 		<text name="tc_inbox_empty" text="Momentálně nemáte nic ve své schránce – zkuste to později nebo si kupte reklamu, abyste přilákali více." />
 		<text name="tc_inbox_columnType" text="Typ" />
 		<text name="tc_inbox_columnMessage" text="Zpráva" />
@@ -472,6 +476,7 @@
 		<text name="tc_logbook_grewChip" text="Zvyšování dovedností" />
 		<text name="tc_job_missedNotification" text="Úloha selhala: %s na poli %s nebyla dokončena v termínu." />
 		<text name="tc_job_landSoldNotice" text="Úkol zrušen: %s na poli %s. %s koupil pozemek, takže práce již není žádoucí. Ani jedna strana nic neztratila." />
+		<text name="tc_job_movedOnNotice" text="Úkol zrušen: %s na poli %s. Plodina mezitím přerostla fázi, kdy šlo práci udělat. Ani jedna strana nic neztratila." />
 		<text name="tc_dispatch_noVehicleReady" text="Žádné z přidělených zařízení nemůže pracovník řídit (je zdarma a může tuto práci vykonávat?)." />
 		<text name="tc_dispatch_failedNotification" text="Nelze vyslat %s na poli %s: %s" />
 		<text name="tc_watchdog_retriedNotification" text="Váš pracovník uvízl na úkolu %s na poli %s - reset a opětovné vyslání." />
@@ -1799,6 +1804,8 @@
 		<text name="tc_equipment_missing_implement_hoe" text="motyka" />
 		<text name="tc_equipment_missing_implement_stonePick" text="sběrač kamenů" />
 		<text name="tc_equipment_missing_implement_lime" text="rozmetadlo vápna" />
+		<text name="tc_equipment_missing_implement_roll" text="válec" />
+		<text name="tc_equipment_missing_implement_mulch" text="mulčovač" />
 		<text name="tc_equipment_missing_seedTank" text="zásobník osiva (přední zásobník) - secí stroj nemá vlastní zásobník" />
 		<text name="tc_equipment_missing_seedTankHitch" text="zásobník osiva, který se vejde do traktoru (přední zásobník vyžaduje přední závěs)" />
 		<text name="tc_equipment_missing_tool" text="nářadí, kterým se nádrž rozprostírá (vyberte si také jeho driplingovou lištu nebo injektor)" />
@@ -2550,7 +2557,7 @@
 		<text name="tc_help_settings_5" text="Zadejte tcHelp do konzole pro vývojáře a zobrazí se vám příkazy modu pro přizpůsobení hry vašim potřebám. Jsou uvedeny v dokumentaci k modu." />
 		<text name="tc_help_cat_jobs" text="Zakázky" />
 		<text name="tc_help_jobTypes_title" text="Druhy prací" />
-		<text name="tc_help_jobTypes_1" text="Nabídky pokrývají veškerou polní práci v základní hře: sklizeň, sečení, obracení, balíkování, balení, kultivaci, orbu, setí a sázení, hnojení, postřik herbicidy, pletí, okopávání, sbírání kamenů a rozmetání vápna. Vlastní trávy mapy, jako je vojtěška a jetel, se sekají, obracejí a balí jako tráva, nikdy se nesklízejí." />
+		<text name="tc_help_jobTypes_1" text="Nabídky pokrývají veškerou polní práci v základní hře: sklizeň, sečení, obracení, balíkování, balení, kultivaci, orbu, setí a sázení, hnojení, postřik herbicidy, pletí, okopávání, sbírání kamenů, rozmetání vápna, válení a mulčování. Válení se nabízí na čerstvě zaseté plodině, než vzejde, a mulčování na strništi po sklizni nebo na meziplodině. Vlastní trávy mapy, jako je vojtěška a jetel, se sekají, obracejí a balí jako tráva, nikdy se nesklízejí." />
 		<text name="tc_help_jobTypes_2_title" text="Sklizeň a odvoz" />
 		<text name="tc_help_jobTypes_2" text="Úroda patří zákazníkovi a musí dosáhnout prodejního místa uvedeného v nabídce (pokud vaše farma nemůže vyložit úrodu tam, nebo je to jen scenérie, přesune se k nejlépe platícímu, které můžete). Vyžadují to dva pracovníky, jednoho sklízejícího a jednoho odvážejícího, nebo si můžete vše udělat sami. Úrodu nelze vyložit nikde jinde než tam." />
 		<text name="tc_help_jobTypes_3_title" text="Balíky" />

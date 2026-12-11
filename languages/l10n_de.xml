@@ -137,6 +137,8 @@
 		<text name="tc_equipment_need_implement_hoe" text="Hackgerät" />
 		<text name="tc_equipment_need_implement_stonePick" text="Steinsammler" />
 		<text name="tc_equipment_need_implement_lime" text="Kalkstreuer" />
+		<text name="tc_equipment_need_implement_roll" text="Walze" />
+		<text name="tc_equipment_need_implement_mulch" text="Mulcher" />
 		<text name="tc_equipment_need_baleTransport" text="Ausrüstung für den Ballentransport (Ballensammelwagen, Anhänger oder Frontlader)" />
 		<text name="tc_equipment_need_disposalSkip" text="Abfallcontainer für die Fundstücke (Baumenü, Kategorie „Lohnunternehmen“)" />
 		<text name="tc_equipment_need_chainsaw" text="Motorsäge" />
@@ -354,6 +356,8 @@
 		<text name="tc_jobType_hoe" text="Hacken" />
 		<text name="tc_jobType_stonePick" text="Steine sammeln" />
 		<text name="tc_jobType_lime" text="Kalk streuen" />
+		<text name="tc_jobType_roll" text="Walzen" />
+		<text name="tc_jobType_mulch" text="Mulchen" />
 		<text name="tc_inbox_empty" text="Dein Posteingang ist leer. Schau später wieder vorbei oder schalte Werbung, um mehr Anfragen zu erhalten." />
 		<text name="tc_inbox_columnType" text="Art" />
 		<text name="tc_inbox_columnMessage" text="Nachricht" />
@@ -472,6 +476,7 @@
 		<text name="tc_logbook_grewChip" text="Fähigkeit verbessert" />
 		<text name="tc_job_missedNotification" text="Frist überschritten: %s auf Feld %s wurde nicht rechtzeitig erledigt." />
 		<text name="tc_job_landSoldNotice" text="Auftrag aufgehoben: %s auf Feld %s. %s hat die Fläche gekauft und braucht die Arbeit nicht mehr. Für beide Seiten entstehen keine Nachteile." />
+		<text name="tc_job_movedOnNotice" text="Auftrag aufgehoben: %s auf Feld %s. Die Kultur ist inzwischen über den Zeitpunkt hinausgewachsen, zu dem die Arbeit möglich war. Für beide Seiten entstehen keine Nachteile." />
 		<text name="tc_dispatch_noVehicleReady" text="Das Personal kann keine der zugeteilten Maschinen fahren. Prüfe Verfügbarkeit und Eignung." />
 		<text name="tc_dispatch_failedNotification" text="Einsatz %s auf Feld %s konnte nicht starten: %s" />
 		<text name="tc_watchdog_retriedNotification" text="Deine Arbeitskraft hat sich bei „%s“ auf Feld %s festgefahren. Sie wurde zurückgesetzt und erneut losgeschickt." />
@@ -1799,6 +1804,8 @@
 		<text name="tc_equipment_missing_implement_hoe" text="ein Hackgerät" />
 		<text name="tc_equipment_missing_implement_stonePick" text="ein Steinsammler" />
 		<text name="tc_equipment_missing_implement_lime" text="ein Kalkstreuer" />
+		<text name="tc_equipment_missing_implement_roll" text="eine Walze" />
+		<text name="tc_equipment_missing_implement_mulch" text="ein Mulcher" />
 		<text name="tc_equipment_missing_seedTank" text="ein Saatguttank (Fronttank), da die Sämaschine keinen eigenen Behälter hat" />
 		<text name="tc_equipment_missing_seedTankHitch" text="ein passender Saatguttank (Fronttank benötigt Fronthubwerk)" />
 		<text name="tc_equipment_missing_tool" text="das Ausbringgerät am Fass (auch den zugehörigen Schleppschuhverteiler oder Injektor auswählen)" />
@@ -2550,7 +2557,7 @@
 		<text name="tc_help_settings_5" text="Gib tcHelp in die Entwicklerkonsole ein, um die Befehle zur Spielanpassung anzuzeigen. Sie sind auch in der Moddokumentation aufgeführt." />
 		<text name="tc_help_cat_jobs" text="Aufträge" />
 		<text name="tc_help_jobTypes_title" text="Arbeitsarten" />
-		<text name="tc_help_jobTypes_1" text="Angeboten werden alle Feldarbeiten des Grundspiels: Ernten, Mähen, Wenden, Pressen, Wickeln, Grubbern, Pflügen, Säen und Pflanzen, Düngen, Herbizid spritzen, Striegeln, Hacken, Steine sammeln und Kalk streuen. Karteneigene Futterpflanzen wie Luzerne und Klee werden wie Gras gemäht, gewendet und gepresst, nicht gedroschen." />
+		<text name="tc_help_jobTypes_1" text="Angeboten werden alle Feldarbeiten des Grundspiels: Ernten, Mähen, Wenden, Pressen, Wickeln, Grubbern, Pflügen, Säen und Pflanzen, Düngen, Herbizid spritzen, Striegeln, Hacken, Steine sammeln, Kalk streuen, Walzen und Mulchen. Walzen wird für frisch gesäte Kulturen angeboten, bevor sie aufgehen, Mulchen für Stoppeln nach der Ernte oder für Zwischenfrüchte. Karteneigene Futterpflanzen wie Luzerne und Klee werden wie Gras gemäht, gewendet und gepresst, nicht gedroschen." />
 		<text name="tc_help_jobTypes_2_title" text="Ernten und abfahren" />
 		<text name="tc_help_jobTypes_2" text="Das Erntegut gehört dem Kunden. Liefere es an die angegebene Verkaufsstelle. Ist sie nur Dekoration oder für deinen Hof unzugänglich, wird die erreichbare Stelle mit dem besten Preis gewählt. Zwei Arbeitskräfte übernehmen Ernte und Transport, alternativ erledigst du beides selbst. Abladen ist nur am Ziel möglich." />
 		<text name="tc_help_jobTypes_3_title" text="Ballen" />

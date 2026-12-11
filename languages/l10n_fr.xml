@@ -137,6 +137,8 @@
 		<text name="tc_equipment_need_implement_hoe" text="Bineuse" />
 		<text name="tc_equipment_need_implement_stonePick" text="Ramasse-pierres" />
 		<text name="tc_equipment_need_implement_lime" text="Épandeur de chaux" />
+		<text name="tc_equipment_need_implement_roll" text="Rouleau" />
+		<text name="tc_equipment_need_implement_mulch" text="Broyeur" />
 		<text name="tc_equipment_need_baleTransport" text="Matériel de manutention des balles (chargeuse à balles, remorque, chargeuse frontale)" />
 		<text name="tc_equipment_need_disposalSkip" text="Benne à déchets pour transporter les matériaux (onglet Entrepreneur du menu Construction)" />
 		<text name="tc_equipment_need_chainsaw" text="Tronçonneuse" />
@@ -354,6 +356,8 @@
 		<text name="tc_jobType_hoe" text="Biner" />
 		<text name="tc_jobType_stonePick" text="Ramasser les pierres" />
 		<text name="tc_jobType_lime" text="Épandre de la chaux" />
+		<text name="tc_jobType_roll" text="Rouler" />
+		<text name="tc_jobType_mulch" text="Broyer" />
 		<text name="tc_inbox_empty" text="Votre boîte de réception est vide pour le moment. Veuillez réessayer plus tard ou acheter de la publicité pour recevoir plus de messages." />
 		<text name="tc_inbox_columnType" text="Type" />
 		<text name="tc_inbox_columnMessage" text="Message" />
@@ -472,6 +476,7 @@
 		<text name="tc_logbook_grewChip" text="Amélioration des compétences" />
 		<text name="tc_job_missedNotification" text="Travail non terminé : %s sur le terrain %s n'a pas respecté les délais." />
 		<text name="tc_job_landSoldNotice" text="Travail annulé : %s sur le terrain %s. %s a racheté le terrain, le travail n'est donc plus nécessaire. Rien n'est perdu pour personne." />
+		<text name="tc_job_movedOnNotice" text="Travail annulé : %s sur le terrain %s. La culture a dépassé le stade où le travail pouvait être fait. Rien n'est perdu pour personne." />
 		<text name="tc_dispatch_noVehicleReady" text="Aucun des équipements alloués ne peut être conduit par l'ouvrier (est-il disponible et adapté à cette tâche ?)." />
 		<text name="tc_dispatch_failedNotification" text="Impossible d'envoyer %s sur le champ %s : %s" />
 		<text name="tc_watchdog_retriedNotification" text="Votre opérateur est bloqué sur une tâche %s sur le champ %s ; il a été réinitialisé et renvoyé." />
@@ -1799,6 +1804,8 @@
 		<text name="tc_equipment_missing_implement_hoe" text="une houe" />
 		<text name="tc_equipment_missing_implement_stonePick" text="Un ramasse-pierres" />
 		<text name="tc_equipment_missing_implement_lime" text="Un épandeur de chaux" />
+		<text name="tc_equipment_missing_implement_roll" text="Un rouleau" />
+		<text name="tc_equipment_missing_implement_mulch" text="Un broyeur" />
 		<text name="tc_equipment_missing_seedTank" text="Une trémie à semences (trémie avant) - le semoir n'a pas de trémie intégrée" />
 		<text name="tc_equipment_missing_seedTankHitch" text="Une trémie à semences adaptée au tracteur (une trémie avant nécessite un relevage avant)" />
 		<text name="tc_equipment_missing_tool" text="L'outil par lequel le réservoir épand le produit (choisissez également sa rampe d'épandage ou son injecteur)." />
@@ -2550,7 +2557,7 @@
 		<text name="tc_help_settings_5" text="Tapez tcHelp dans la console de développement pour accéder aux commandes du mod et personnaliser votre expérience de jeu. Ces commandes sont répertoriées dans la documentation du mod." />
 		<text name="tc_help_cat_jobs" text="Chantiers" />
 		<text name="tc_help_jobTypes_title" text="Types de travaux" />
-		<text name="tc_help_jobTypes_1" text="Les offres couvrent tous les travaux agricoles du jeu de base : récolte, fauche, fanage, pressage, enrubannage, culture, labour, semis et plantation, fertilisation, pulvérisation d'herbicide, désherbage, binage, ramassage de pierres et épandage de chaux. Les graminées spécifiques à une carte, comme la luzerne et le trèfle, sont fauchées, fanées et pressées comme de l'herbe, mais jamais récoltées." />
+		<text name="tc_help_jobTypes_1" text="Les offres couvrent tous les travaux agricoles du jeu de base : récolte, fauche, fanage, pressage, enrubannage, culture, labour, semis et plantation, fertilisation, pulvérisation d'herbicide, désherbage, binage, ramassage de pierres, épandage de chaux, roulage et broyage. Le roulage est proposé sur une culture tout juste semée, avant la levée, et le broyage sur les chaumes après une récolte ou sur une culture intermédiaire. Les graminées spécifiques à une carte, comme la luzerne et le trèfle, sont fauchées, fanées et pressées comme de l'herbe, mais jamais récoltées." />
 		<text name="tc_help_jobTypes_2_title" text="Récolte et transport" />
 		<text name="tc_help_jobTypes_2" text="La récolte appartient au client et doit être acheminée jusqu'au point de vente indiqué dans l'offre (si votre ferme ne peut pas y décharger, ou si ce n'est qu'un lieu de décor, la récolte sera acheminée vers le point de vente le plus rémunérateur possible). Deux ouvriers sont nécessaires : un pour la récolte et un pour le transport. Vous pouvez également effectuer toutes les tâches vous-même. La récolte ne peut être déchargée qu'à cet endroit." />
 		<text name="tc_help_jobTypes_3_title" text="Balles" />

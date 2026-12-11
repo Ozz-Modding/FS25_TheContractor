@@ -137,6 +137,8 @@
 		<text name="tc_equipment_need_implement_hoe" text="Hoe"/>
 		<text name="tc_equipment_need_implement_stonePick" text="Stone picker"/>
 		<text name="tc_equipment_need_implement_lime" text="Lime spreader"/>
+		<text name="tc_equipment_need_implement_roll" text="Roller"/>
+		<text name="tc_equipment_need_implement_mulch" text="Mulcher"/>
 		<text name="tc_equipment_need_baleTransport" text="Whatever you move bales with (bale loader, trailer, front loader)"/>
 		<text name="tc_equipment_need_disposalSkip" text="A disposal skip to carry the pieces to (Contractor tab of the construction menu)"/>
 		<text name="tc_equipment_need_chainsaw" text="Chainsaw"/>
@@ -354,6 +356,8 @@
 		<text name="tc_jobType_hoe" text="Hoe"/>
 		<text name="tc_jobType_stonePick" text="Pick Stones"/>
 		<text name="tc_jobType_lime" text="Spread Lime"/>
+		<text name="tc_jobType_roll" text="Roll"/>
+		<text name="tc_jobType_mulch" text="Mulch"/>
 		<text name="tc_inbox_empty" text="Nothing in your inbox right now — check back later, or buy some advertising to bring more in."/>
 		<text name="tc_inbox_columnType" text="Type"/>
 		<text name="tc_inbox_columnMessage" text="Message"/>
@@ -472,6 +476,7 @@
 		<text name="tc_logbook_grewChip" text="Skill up"/>
 		<text name="tc_job_missedNotification" text="Job failed: %s on Field %s wasn't done by its deadline."/>
 		<text name="tc_job_landSoldNotice" text="Job called off: %s on Field %s. %s has bought the land, so the work's no longer wanted. Nothing's lost on either side."/>
+		<text name="tc_job_movedOnNotice" text="Job called off: %s on Field %s. The crop has grown past the point where the work can be done. Nothing's lost on either side."/>
 		<text name="tc_dispatch_noVehicleReady" text="None of the allocated equipment can be driven by the worker (is it free, and can it do this job?)."/>
 		<text name="tc_dispatch_failedNotification" text="Could not dispatch %s on Field %s: %s"/>
 		<text name="tc_watchdog_retriedNotification" text="Your worker got stuck on a %s job on Field %s - reset and dispatched again."/>
@@ -1803,6 +1808,8 @@
 		<text name="tc_equipment_missing_implement_hoe" text="a hoe"/>
 		<text name="tc_equipment_missing_implement_stonePick" text="a stone picker"/>
 		<text name="tc_equipment_missing_implement_lime" text="a lime spreader"/>
+		<text name="tc_equipment_missing_implement_roll" text="a roller"/>
+		<text name="tc_equipment_missing_implement_mulch" text="a mulcher"/>
 		<text name="tc_equipment_missing_seedTank" text="a seed tank (front hopper) - the seeder has no hopper of its own"/>
 		<text name="tc_equipment_missing_seedTankHitch" text="a seed tank that fits the tractor (a front hopper needs front linkage)"/>
 		<text name="tc_equipment_missing_tool" text="the tool the tank spreads through (pick its dribble bar or injector too)"/>
@@ -2560,7 +2567,7 @@
 		<text name="tc_help_settings_5" text="Type tcHelp in the developer console for the mod's commands, for tailoring your game. They're listed in the mod's documentation."/>
 		<text name="tc_help_cat_jobs" text="Jobs"/>
 		<text name="tc_help_jobTypes_title" text="Kinds of work"/>
-		<text name="tc_help_jobTypes_1" text="Offers cover all the base game's field work: harvesting, mowing, tedding, baling, wrapping, cultivating, plowing, sowing and planting, fertilising, spraying herbicide, weeding, hoeing, stone picking and spreading lime. A map's own grasses, such as alfalfa and clover, are mown, tedded and baled like grass, never harvested."/>
+		<text name="tc_help_jobTypes_1" text="Offers cover all the base game's field work: harvesting, mowing, tedding, baling, wrapping, cultivating, plowing, sowing and planting, fertilising, spraying herbicide, weeding, hoeing, stone picking, spreading lime, rolling and mulching. Rolling is offered on a crop just sown, before it's up, and mulching on stubble after a harvest or on a catch crop. A map's own grasses, such as alfalfa and clover, are mown, tedded and baled like grass, never harvested."/>
 		<text name="tc_help_jobTypes_2_title" text="Harvest and haul"/>
 		<text name="tc_help_jobTypes_2" text="The crop belongs to the customer and has to reach the selling point named in the offer (if your farm can't unload there, or it's only scenery, it moves to the best-paying one you can). It takes two workers, one harvesting and one hauling, or you can do the lot yourself. The crop can't be unloaded anywhere but there."/>
 		<text name="tc_help_jobTypes_3_title" text="Bales"/>

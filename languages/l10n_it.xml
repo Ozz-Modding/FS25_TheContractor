@@ -137,6 +137,8 @@
 		<text name="tc_equipment_need_implement_hoe" text="Sarchiatrice" />
 		<text name="tc_equipment_need_implement_stonePick" text="Raccoglipietre" />
 		<text name="tc_equipment_need_implement_lime" text="Spandicalce" />
+		<text name="tc_equipment_need_implement_roll" text="Rullo" />
+		<text name="tc_equipment_need_implement_mulch" text="Trinciatrice" />
 		<text name="tc_equipment_need_baleTransport" text="Qualsiasi mezzo per spostare le balle (caricatore di balle, rimorchio, caricatore frontale)" />
 		<text name="tc_equipment_need_disposalSkip" text="Un cassone per rifiuti per trasportare i pezzi (scheda Appaltatore del menu Costruzione)" />
 		<text name="tc_equipment_need_chainsaw" text="Motosega" />
@@ -354,6 +356,8 @@
 		<text name="tc_jobType_hoe" text="Sarchiare" />
 		<text name="tc_jobType_stonePick" text="Raccogliere pietre" />
 		<text name="tc_jobType_lime" text="Distribuire calce" />
+		<text name="tc_jobType_roll" text="Rullare" />
+		<text name="tc_jobType_mulch" text="Trinciare" />
 		<text name="tc_inbox_empty" text="Al momento non hai nulla nella tua casella di posta: riprova più tardi o acquista spazi pubblicitari per riceverne di più." />
 		<text name="tc_inbox_columnType" text="Tipo" />
 		<text name="tc_inbox_columnMessage" text="Messaggio" />
@@ -472,6 +476,7 @@
 		<text name="tc_logbook_grewChip" text="Miglioramento delle competenze" />
 		<text name="tc_job_missedNotification" text="Lavoro fallito: %s sul campo %s non è stato completato entro la scadenza." />
 		<text name="tc_job_landSoldNotice" text="Lavoro annullato: %s sul campo %s. %s ha acquistato il terreno, quindi il lavoro non è più richiesto. Nessuna delle due parti ha subito perdite." />
+		<text name="tc_job_movedOnNotice" text="Lavoro annullato: %s sul campo %s. La coltura è cresciuta oltre il momento in cui il lavoro si poteva fare. Nessuna delle due parti ha subito perdite." />
 		<text name="tc_dispatch_noVehicleReady" text="Nessuna delle attrezzature assegnate può essere guidata dall'operaio (è libera e può svolgere questo lavoro?)." />
 		<text name="tc_dispatch_failedNotification" text="Impossibile assegnare l'incarico %s sul campo %s: %s" />
 		<text name="tc_watchdog_retriedNotification" text="Il tuo lavoratore è bloccato sull'incarico %s sul campo %s - riavvialo e riassegnalo." />
@@ -1799,6 +1804,8 @@
 		<text name="tc_equipment_missing_implement_hoe" text="una zappa" />
 		<text name="tc_equipment_missing_implement_stonePick" text="un raccoglitore di pietre" />
 		<text name="tc_equipment_missing_implement_lime" text="uno spandiconcime" />
+		<text name="tc_equipment_missing_implement_roll" text="un rullo" />
+		<text name="tc_equipment_missing_implement_mulch" text="una trinciatrice" />
 		<text name="tc_equipment_missing_seedTank" text="una cisterna per semi (tramoggia anteriore) - la seminatrice non ha una tramoggia propria" />
 		<text name="tc_equipment_missing_seedTankHitch" text="una cisterna per semi compatibile con il trattore (una tramoggia anteriore richiede un attacco anteriore)" />
 		<text name="tc_equipment_missing_tool" text="L'attrezzo attraverso cui viene distribuito il materiale dal serbatoio (seleziona anche la barra di distribuzione o l'iniettore)" />
@@ -2550,7 +2557,7 @@
 		<text name="tc_help_settings_5" text="Digita tcHelp nella console per sviluppatori per visualizzare i comandi della mod e personalizzare il gioco. Sono elencati nella documentazione della mod." />
 		<text name="tc_help_cat_jobs" text="Lavori" />
 		<text name="tc_help_jobTypes_title" text="Tipi di lavoro" />
-		<text name="tc_help_jobTypes_1" text="Le offerte coprono tutti i lavori agricoli del gioco base: raccolta, falciatura, aratura, imballaggio, avvolgimento, coltivazione, aratura, semina e trapianto, fertilizzazione, irrorazione di erbicidi, diserbo, zappatura, rimozione di pietre e spargimento di calce. Le erbe presenti sulla mappa, come l'erba medica e il trifoglio, vengono falciate, arate e imballate come l'erba, mai raccolte." />
+		<text name="tc_help_jobTypes_1" text="Le offerte coprono tutti i lavori agricoli del gioco base: raccolta, falciatura, aratura, imballaggio, avvolgimento, coltivazione, aratura, semina e trapianto, fertilizzazione, irrorazione di erbicidi, diserbo, zappatura, rimozione di pietre, spargimento di calce, rullatura e trinciatura. La rullatura è offerta su una coltura appena seminata, prima che spunti, e la trinciatura sulle stoppie dopo un raccolto o su una coltura intercalare. Le erbe presenti sulla mappa, come l'erba medica e il trifoglio, vengono falciate, arate e imballate come l'erba, mai raccolte." />
 		<text name="tc_help_jobTypes_2_title" text="Raccolta e trasporto" />
 		<text name="tc_help_jobTypes_2" text="Il raccolto appartiene al cliente e deve raggiungere il punto vendita indicato nell'offerta (se la tua fattoria non può scaricare lì, o se si tratta solo di un elemento scenografico, il raccolto viene spostato al punto vendita più redditizio disponibile). Sono necessari due lavoratori, uno per la raccolta e uno per il trasporto, oppure puoi fare tutto da solo. Il raccolto non può essere scaricato in nessun altro luogo." />
 		<text name="tc_help_jobTypes_3_title" text="Balle" />

@@ -195,7 +195,7 @@ end
 -- Whether `vehicle` is the implement a non-harvest job type needs (032):
 -- it carries the job's implementSpec and none of its excludedSpecs (a plow
 -- with a packer isn't a cultivator), and on top of that a weeder has to be
--- able to do the job (canWeed), and a
+-- able to do the job (canWeed), a roller has to roll soil (209), and a
 -- sprayer has to take one of the job's products (fertilizer, herbicide or
 -- lime - the same sprayer spec covers fertilizer and lime spreaders, manure
 -- spreaders and slurry tankers). A sowing machine has to take the job's crop
@@ -219,6 +219,12 @@ function TCEquipmentClass.isJobImplement(vehicle, jobDef, fruitTypeIndex, standi
 
     if jobDef.implementSpec == "spec_baler" then
         return TCEquipmentClass.canBaleFruit(vehicle, fruitTypeIndex)
+    end
+
+    -- 209: a soil roller; a grass-only roller (Roller's isGrassRoller
+    -- without isSoilRoller) never touches the roller level.
+    if jobDef.implementSpec == "spec_roller" then
+        return vehicle.spec_roller.isSoilRoller ~= false
     end
 
     if jobDef.weederType ~= nil then
@@ -698,6 +704,10 @@ TCEquipmentClass.OPERATION_SKILL_SPECS = {
     { spec = "spec_sowingMachine", skill = "seeding" },
     { spec = "spec_sprayer", skill = "cropCare" },
     { spec = "spec_weeder", skill = "cropCare" },
+    -- 209: after the drill and cultivator, so one carrying a roller is
+    -- still their work.
+    { spec = "spec_roller", skill = "tillage" },
+    { spec = "spec_mulcher", skill = "tillage" },
     { spec = "spec_trailer", skill = "haulage" },
 }
 

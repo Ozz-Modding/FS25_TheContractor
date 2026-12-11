@@ -67,6 +67,9 @@ TheContractorJobs.GRACE_PERIOD_MS = 10 * 60 * 1000
 -- How long the notice of a job called off because a player farm bought its
 -- field stays on the board (endJobsOnBoughtField).
 TheContractorJobs.LAND_SOLD_NOTICE_MONTHS = 1
+-- 209: and of one called off because the month's growth took its field
+-- past the work (endJobsMovedOn).
+TheContractorJobs.MOVED_ON_NOTICE_MONTHS = 1
 
 -- 203: the farm's own field is closer to home than a customer's, so the
 -- road part of a crew's trip out (Dispatch's transport wait) and back
@@ -476,7 +479,7 @@ function TheContractorJobs:onJobDeclined(job, reason)
     g_currentMission.TheContractor.Relationships:onJobDeclined(job, reason)
     local jobDef = TheContractorJobGeneration.JOB_TYPES[job.jobType]
     if jobDef ~= nil and jobDef.declineReputation ~= nil and
-            reason ~= TheContractorRelationships.DECLINE_REASON.LAND_SOLD then
+            not TheContractorRelationships.isBlameless(reason) then
         g_currentMission.TheContractor.Reputation:addReputation(job.farmId, -jobDef.declineReputation)
     end
     TCFieldPreparation.clearUpAfterJob(job)
@@ -683,11 +686,66 @@ function TheContractorJobs:startDailyTick()
 
     g_messageCenter:subscribe(MessageType.DAY_CHANGED, self.onDayChanged, self)
     g_messageCenter:subscribe(MessageType.FARMLAND_OWNER_CHANGED, self.onFarmlandOwnerChanged, self)
+    g_messageCenter:subscribe(MessageType.FINISHED_GROWTH_PERIOD, self.onGrowthFinished, self)
 end
 
 function TheContractorJobs:stopDailyTick()
     g_messageCenter:unsubscribe(MessageType.DAY_CHANGED, self)
     g_messageCenter:unsubscribe(MessageType.FARMLAND_OWNER_CHANGED, self)
+    g_messageCenter:unsubscribe(MessageType.FINISHED_GROWTH_PERIOD, self)
+end
+
+-- Server (209): vanilla's growth for the new month is done
+-- (GrowthSystem's FINISHED_GROWTH_PERIOD, hasPendingGrowth false once the
+-- last of it has run). Growth is spread over frames after PERIOD_CHANGED,
+-- so the fields are only read once it's all in.
+function TheContractorJobs:onGrowthFinished(_, hasPendingGrowth)
+    if hasPendingGrowth then
+        return
+    end
+    self:endJobsMovedOn()
+end
+
+-- Server (209): every endsIfFieldMovesOn job whose field grew this month
+-- (not yet allocated: an allocated job's field doesn't grow, TCJobFieldMask)
+-- and is no longer one its type is offered for ends with nothing lost on
+-- either side, as on land sold: an offer withdrawn (declined, MOVED_ON),
+-- a job taken on called off as a quiet miss without penalty, with a notice.
+-- Vanilla's own fieldwork is kept off the field while the job's live (034),
+-- so growth is all that moves it. Not the farm's own field (203) or another
+-- farm's posted job (204): the field and its timing are the player's.
+function TheContractorJobs:endJobsMovedOn()
+    local STATE = TheContractorJob.STATE
+    local jobs = {}
+    for _, farmJobs in pairs(self.jobsByFarm) do
+        for _, job in pairs(farmJobs) do
+            local jobDef = TheContractorJobGeneration.JOB_TYPES[job.jobType]
+            local grows = job.state == STATE.OFFERED or job.state == STATE.NEGOTIATING or
+                (job.state == STATE.ACCEPTED and not job.wasUnallocated)
+            if grows and jobDef ~= nil and jobDef.endsIfFieldMovesOn and not job:isOwnField() and
+                    job.customerFarmId == nil then
+                table.insert(jobs, job)
+            end
+        end
+    end
+    table.sort(jobs, function(a, b) return a.id < b.id end)
+
+    for _, job in ipairs(jobs) do
+        local field = g_fieldManager:getFieldById(job.fieldId)
+        if not TheContractorJobGeneration.isStillDue(job, field) then
+            TCLog.info("TheContractor: farm %d job %d (%s) on field %d no longer due after the month's growth (%s)",
+                job.farmId, job.id, job.jobType, job.fieldId, job.state)
+            if job.state == STATE.OFFERED or job.state == STATE.NEGOTIATING then
+                self:transitionJobState(job.farmId, job.id, STATE.DECLINED, nil,
+                    TheContractorRelationships.DECLINE_REASON.MOVED_ON)
+            else
+                self:missJob(job, true, true)
+                g_currentMission.TheContractor.Notices:publish(job.farmId, string.format(
+                    g_i18n:getText("tc_job_movedOnNotice"), g_i18n:getText("tc_jobType_" .. job:getTypeLabel()),
+                    job:getLocationText()), TheContractorJobs.MOVED_ON_NOTICE_MONTHS)
+            end
+        end
+    end
 end
 
 -- Server: a farmland changed hands. Bought by a player farm (a friend's

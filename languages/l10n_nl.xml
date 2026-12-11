@@ -137,6 +137,8 @@
 		<text name="tc_equipment_need_implement_hoe" text="Schoffelmachine" />
 		<text name="tc_equipment_need_implement_stonePick" text="Steenraapmachine" />
 		<text name="tc_equipment_need_implement_lime" text="Kalkstrooier" />
+		<text name="tc_equipment_need_implement_roll" text="Rol" />
+		<text name="tc_equipment_need_implement_mulch" text="Klepelmaaier" />
 		<text name="tc_equipment_need_baleTransport" text="Wat je ook gebruikt om balen te verplaatsen (balenlader, aanhanger, voorlader)" />
 		<text name="tc_equipment_need_disposalSkip" text="Een afvalcontainer om de stukken naartoe te brengen (tabblad Aannemer in het bouwmenu)" />
 		<text name="tc_equipment_need_chainsaw" text="Kettingzaag" />
@@ -354,6 +356,8 @@
 		<text name="tc_jobType_hoe" text="Schoffelen" />
 		<text name="tc_jobType_stonePick" text="Stenen rapen" />
 		<text name="tc_jobType_lime" text="Kalk strooien" />
+		<text name="tc_jobType_roll" text="Rollen" />
+		<text name="tc_jobType_mulch" text="Klepelen" />
 		<text name="tc_inbox_empty" text="Momenteel niets in je inbox — kom later terug, of koop advertenties om meer e-mails te ontvangen." />
 		<text name="tc_inbox_columnType" text="Type" />
 		<text name="tc_inbox_columnMessage" text="Bericht" />
@@ -472,6 +476,7 @@
 		<text name="tc_logbook_grewChip" text="Vaardigheden verbeteren" />
 		<text name="tc_job_missedNotification" text="Taak mislukt: %s op veld %s is niet op tijd afgerond." />
 		<text name="tc_job_landSoldNotice" text="Taak afgezegd: %s op veld %s. %s heeft het land gekocht, dus de werkzaamheden zijn niet langer nodig. Er is aan beide kanten niets verloren." />
+		<text name="tc_job_movedOnNotice" text="Taak afgezegd: %s op veld %s. Het gewas is gegroeid voorbij het moment waarop het werk kon worden gedaan. Er is aan beide kanten niets verloren." />
 		<text name="tc_dispatch_noVehicleReady" text="Geen van de toegewezen machines kan door de werknemer worden bestuurd (is deze vrij en kan deze de klus klaren?)." />
 		<text name="tc_dispatch_failedNotification" text="Kon taak %s op veld %s niet verzenden: %s" />
 		<text name="tc_watchdog_retriedNotification" text="Uw medewerker is vastgelopen op een taak %s op veld %s - gereset en opnieuw verzonden." />
@@ -1799,6 +1804,8 @@
 		<text name="tc_equipment_missing_implement_hoe" text="een schoffel" />
 		<text name="tc_equipment_missing_implement_stonePick" text="een steenraapmachine" />
 		<text name="tc_equipment_missing_implement_lime" text="een kalkstrooier" />
+		<text name="tc_equipment_missing_implement_roll" text="een rol" />
+		<text name="tc_equipment_missing_implement_mulch" text="een klepelmaaier" />
 		<text name="tc_equipment_missing_seedTank" text="een zaadtank (voorste trechter) - de zaaimachine heeft geen eigen trechter" />
 		<text name="tc_equipment_missing_seedTankHitch" text="een zaadtank die op de tractor past (een voorste trechter vereist een fronthefinrichting)" />
 		<text name="tc_equipment_missing_tool" text="het gereedschap waarmee de tank verspreidt (kies ook de druppelbalk of injector)" />
@@ -2550,7 +2557,7 @@
 		<text name="tc_help_settings_5" text="Typ tcHelp in de ontwikkelaarsconsole voor de commando's van de mod om je spel aan te passen. Deze staan vermeld in de documentatie van de mod." />
 		<text name="tc_help_cat_jobs" text="Opdrachten" />
 		<text name="tc_help_jobTypes_title" text="Soorten werk" />
-		<text name="tc_help_jobTypes_1" text="Aanbiedingen omvatten al het veldwerk van het basisspel: oogsten, maaien, schudden, balen persen, inpakken, cultiveren, ploegen, zaaien en planten, bemesten, herbicide spuiten, wieden, schoffelen, stenen rapen en kalk strooien. De eigen grassen van een kaart, zoals alfalfa en klaver, worden gemaaid, geschud en gebalen zoals gras, nooit geoogst." />
+		<text name="tc_help_jobTypes_1" text="Aanbiedingen omvatten al het veldwerk van het basisspel: oogsten, maaien, schudden, balen persen, inpakken, cultiveren, ploegen, zaaien en planten, bemesten, herbicide spuiten, wieden, schoffelen, stenen rapen, kalk strooien, rollen en klepelen. Rollen wordt aangeboden op een pas gezaaid gewas, voordat het opkomt, en klepelen op stoppels na een oogst of op een vanggewas. De eigen grassen van een kaart, zoals alfalfa en klaver, worden gemaaid, geschud en gebalen zoals gras, nooit geoogst." />
 		<text name="tc_help_jobTypes_2_title" text="Oogsten en vervoeren" />
 		<text name="tc_help_jobTypes_2" text="De oogst behoort toe aan de klant en moet het in de aanbieding genoemde verkooppunt bereiken (als uw boerderij daar niet kan lossen, of als het alleen voor de sier is, wordt de oogst naar het best betalende verkooppunt gebracht). Er zijn twee werknemers nodig, één voor de oogst en één voor het transport, of u kunt alles zelf doen. De oogst kan nergens anders dan daar worden gelost." />
 		<text name="tc_help_jobTypes_3_title" text="Balen" />

@@ -137,6 +137,8 @@
 		<text name="tc_equipment_need_implement_hoe" text="Pielnik" />
 		<text name="tc_equipment_need_implement_stonePick" text="Zbieracz kamieni" />
 		<text name="tc_equipment_need_implement_lime" text="Rozsiewacz wapna" />
+		<text name="tc_equipment_need_implement_roll" text="Wał" />
+		<text name="tc_equipment_need_implement_mulch" text="Mulczer" />
 		<text name="tc_equipment_need_baleTransport" text="Czymkolwiek transportujesz bele (ładowarka do bel, przyczepa, ładowacz czołowy)" />
 		<text name="tc_equipment_need_disposalSkip" text="Kontener do transportu części (zakładka Wykonawca w menu budowy)" />
 		<text name="tc_equipment_need_chainsaw" text="Piła łańcuchowa" />
@@ -354,6 +356,8 @@
 		<text name="tc_jobType_hoe" text="Pielenie międzyrzędzi" />
 		<text name="tc_jobType_stonePick" text="Zbieranie kamieni" />
 		<text name="tc_jobType_lime" text="Wapnowanie" />
+		<text name="tc_jobType_roll" text="Wałowanie" />
+		<text name="tc_jobType_mulch" text="Mulczowanie" />
 		<text name="tc_inbox_empty" text="Nic nie ma w Twojej skrzynce odbiorczej — sprawdź później lub wykup reklamę, aby przyciągnąć więcej osób." />
 		<text name="tc_inbox_columnType" text="Typ" />
 		<text name="tc_inbox_columnMessage" text="Wiadomość" />
@@ -472,6 +476,7 @@
 		<text name="tc_logbook_grewChip" text="Rozwój umiejętności" />
 		<text name="tc_job_missedNotification" text="Zadanie nieudane: %s na Polu %s nie zostało wykonane przed terminem." />
 		<text name="tc_job_landSoldNotice" text="Zadanie odwołane: %s na Polu %s. %s kupił ziemię, więc praca nie jest już potrzebna. Żadna ze stron nic nie traci." />
+		<text name="tc_job_movedOnNotice" text="Zadanie odwołane: %s na Polu %s. Uprawa urosła poza moment, w którym można było wykonać pracę. Żadna ze stron nic nie traci." />
 		<text name="tc_dispatch_noVehicleReady" text="Żaden z przydzielonych sprzętów nie może być obsługiwany przez pracownika (czy jest darmowy i czy może wykonać tę pracę?)." />
 		<text name="tc_dispatch_failedNotification" text="Nie udało się wysłać %s na pole %s: %s" />
 		<text name="tc_watchdog_retriedNotification" text="Twój pracownik utknął na zleceniu %s na polu %s - zresetuj i wyślij ponownie." />
@@ -1799,6 +1804,8 @@
 		<text name="tc_equipment_missing_implement_hoe" text="motyka" />
 		<text name="tc_equipment_missing_implement_stonePick" text="zbieracz kamieni" />
 		<text name="tc_equipment_missing_implement_lime" text="rozsiewacz wapna" />
+		<text name="tc_equipment_missing_implement_roll" text="wał" />
+		<text name="tc_equipment_missing_implement_mulch" text="mulczer" />
 		<text name="tc_equipment_missing_seedTank" text="zbiornik nasion (przedni zbiornik) – siewnik nie ma własnego zbiornika" />
 		<text name="tc_equipment_missing_seedTankHitch" text="zbiornik nasion pasujący do ciągnika (przedni zbiornik wymaga przedniego podnośnika)" />
 		<text name="tc_equipment_missing_tool" text="narzędzie, przez które rozprowadzany jest materiał ze zbiornika (wybierz również jego listwę dozującą lub wtryskiwacz)" />
@@ -2550,7 +2557,7 @@
 		<text name="tc_help_settings_5" text="Wpisz tcHelp w konsoli programisty, aby uzyskać polecenia moda, które pomogą Ci dostosować grę. Są one wymienione w dokumentacji moda." />
 		<text name="tc_help_cat_jobs" text="Zlecenia" />
 		<text name="tc_help_jobTypes_title" text="Rodzaje pracy" />
-		<text name="tc_help_jobTypes_1" text="Oferty obejmują wszystkie prace polowe w grze podstawowej: zbiory, koszenie, przetrząsanie, belowanie, owijanie, uprawę, orkę, siew i sadzenie, nawożenie, opryskiwanie herbicydami, pielenie, pielenie, zbieranie kamieni i rozrzucanie wapna. Trawy danej mapy, takie jak lucerna i koniczyna, są koszone, przetrząsane i belowane jak trawa, ale nigdy nie są zbierane." />
+		<text name="tc_help_jobTypes_1" text="Oferty obejmują wszystkie prace polowe w grze podstawowej: zbiory, koszenie, przetrząsanie, belowanie, owijanie, uprawę, orkę, siew i sadzenie, nawożenie, opryskiwanie herbicydami, pielenie, pielenie, zbieranie kamieni, rozrzucanie wapna, wałowanie i mulczowanie. Wałowanie jest oferowane na świeżo zasianej uprawie, zanim wzejdzie, a mulczowanie na ściernisku po zbiorach lub na międzyplonie. Trawy danej mapy, takie jak lucerna i koniczyna, są koszone, przetrząsane i belowane jak trawa, ale nigdy nie są zbierane." />
 		<text name="tc_help_jobTypes_2_title" text="Zbiór i transport" />
 		<text name="tc_help_jobTypes_2" text="Plon należy do klienta i musi dotrzeć do punktu sprzedaży wskazanego w ofercie (jeśli Twoje gospodarstwo nie może tam rozładować słomy lub jest to tylko miejsce docelowe, słoma zostaje przeniesiona do punktu oferującego najlepsze warunki). Wymaga to dwóch pracowników – jednego do zbioru i jednego do transportu – lub możesz to zrobić samodzielnie. Plonu nie można rozładować nigdzie indziej." />
 		<text name="tc_help_jobTypes_3_title" text="Bele" />

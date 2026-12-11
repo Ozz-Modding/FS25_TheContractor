@@ -137,6 +137,8 @@
 		<text name="tc_equipment_need_implement_hoe" text="Escardadora" />
 		<text name="tc_equipment_need_implement_stonePick" text="Recolector de piedras" />
 		<text name="tc_equipment_need_implement_lime" text="Esparcidor de cal" />
+		<text name="tc_equipment_need_implement_roll" text="Rodillo" />
+		<text name="tc_equipment_need_implement_mulch" text="Trituradora" />
 		<text name="tc_equipment_need_baleTransport" text="Vehículo para mover pacas (cargador de pacas, remolque, cargador frontal)" />
 		<text name="tc_equipment_need_disposalSkip" text="Contenedor de desechos para transportar los restos (pestaña Contratista del menú de construcción)" />
 		<text name="tc_equipment_need_chainsaw" text="Motosierra" />
@@ -354,6 +356,8 @@
 		<text name="tc_jobType_hoe" text="Escardar entre líneas" />
 		<text name="tc_jobType_stonePick" text="Recoger piedras" />
 		<text name="tc_jobType_lime" text="Esparcir cal" />
+		<text name="tc_jobType_roll" text="Pasar el rodillo" />
+		<text name="tc_jobType_mulch" text="Triturar" />
 		<text name="tc_inbox_empty" text="No hay nada en tu bandeja de entrada ahora mismo; vuelve a consultar más tarde o compra publicidad para recibir más mensajes." />
 		<text name="tc_inbox_columnType" text="Tipo" />
 		<text name="tc_inbox_columnMessage" text="Mensaje" />
@@ -472,6 +476,7 @@
 		<text name="tc_logbook_grewChip" text="Mejora de habilidades" />
 		<text name="tc_job_missedNotification" text="Trabajo fallido: %s en el Campo %s no se terminó a tiempo." />
 		<text name="tc_job_landSoldNotice" text="Trabajo cancelado: %s en el Campo %s. %s compró el terreno, por lo que ya no se necesita el trabajo. No hay pérdidas para ninguna de las partes." />
+		<text name="tc_job_movedOnNotice" text="Trabajo cancelado: %s en el Campo %s. El cultivo ha crecido más allá del punto en que se podía hacer el trabajo. No hay pérdidas para ninguna de las partes." />
 		<text name="tc_dispatch_noVehicleReady" text="Ninguno de los equipos asignados puede ser manejado por el trabajador (¿es gratuito y puede realizar este trabajo?)." />
 		<text name="tc_dispatch_failedNotification" text="No se pudo asignar la tarea %s en el campo %s: %s" />
 		<text name="tc_watchdog_retriedNotification" text="Su trabajador se quedó atascado en la tarea %s del campo %s. Se reinició y se volvió a asignar." />
@@ -1799,6 +1804,8 @@
 		<text name="tc_equipment_missing_implement_hoe" text="Azada" />
 		<text name="tc_equipment_missing_implement_stonePick" text="Recolector de piedras" />
 		<text name="tc_equipment_missing_implement_lime" text="Esparcidora de cal" />
+		<text name="tc_equipment_missing_implement_roll" text="un rodillo" />
+		<text name="tc_equipment_missing_implement_mulch" text="una trituradora" />
 		<text name="tc_equipment_missing_seedTank" text="Depósito de semillas (tolva delantera) - la sembradora no tiene tolva propia" />
 		<text name="tc_equipment_missing_seedTankHitch" text="Depósito de semillas compatible con el tractor (la tolva delantera requiere enganche delantero)" />
 		<text name="tc_equipment_missing_tool" text="La herramienta por donde se distribuye el tanque (seleccione también su barra de goteo o inyector)." />
@@ -2550,7 +2557,7 @@
 		<text name="tc_help_settings_5" text="Escribe tcHelp en la consola de desarrollador para acceder a los comandos del mod y personalizar tu juego. Se encuentran en la documentación del mod." />
 		<text name="tc_help_cat_jobs" text="Encargos" />
 		<text name="tc_help_jobTypes_title" text="Tipos de trabajo" />
-		<text name="tc_help_jobTypes_1" text="Las ofertas cubren todas las labores agrícolas del juego base: cosecha, siega, henificación, empacado, envoltura, cultivo, arado, siembra y plantación, fertilización, aplicación de herbicidas, deshierbe, escarda, recogida de piedras y esparcimiento de cal. Los pastos propios del mapa, como la alfalfa y el trébol, se siegan, henifican y empacan como el pasto, nunca se cosechan." />
+		<text name="tc_help_jobTypes_1" text="Las ofertas cubren todas las labores agrícolas del juego base: cosecha, siega, henificación, empacado, envoltura, cultivo, arado, siembra y plantación, fertilización, aplicación de herbicidas, deshierbe, escarda, recogida de piedras, esparcimiento de cal, rulado y triturado. El rulado se ofrece en un cultivo recién sembrado, antes de que nazca, y el triturado en el rastrojo tras una cosecha o en un cultivo de cobertura. Los pastos propios del mapa, como la alfalfa y el trébol, se siegan, henifican y empacan como el pasto, nunca se cosechan." />
 		<text name="tc_help_jobTypes_2_title" text="Cosecha y transporte" />
 		<text name="tc_help_jobTypes_2" text="La cosecha pertenece al cliente y debe llegar al punto de venta indicado en la oferta (si tu granja no puede descargar allí, o si solo es parte del paisaje, se traslada al punto de venta que mejor pague). Se necesitan dos trabajadores, uno para la cosecha y otro para el transporte, o puedes hacerlo todo tú solo. La cosecha solo se puede descargar allí." />
 		<text name="tc_help_jobTypes_3_title" text="Pacas" />

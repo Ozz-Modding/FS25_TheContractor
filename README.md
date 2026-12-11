@@ -46,7 +46,7 @@ The mod has its own pages in the in-game menu's **Help**, covering every part of
 
 ### Jobs
 - Vanilla contracts are switched off and replaced by the mod's own job offers, from the farmers whose land it is
-- Every vanilla field job type: harvesting, mowing, tedding, baling, wrapping, cultivating, ploughing, sowing and planting, fertilising, spraying, weeding, hoeing, stone picking, plus spreading lime
+- Every vanilla field job type: harvesting, mowing, tedding, baling, wrapping, cultivating, ploughing, sowing and planting, fertilising, spraying, weeding, hoeing, stone picking, plus spreading lime, rolling and mulching
 - **Harvest & haul** (a harvester and a hauler, with the crop going to the customer's selling point) and **straw bale delivery** jobs
 - Offers are matched to the machines you own, and some are booked ahead for crops that aren't ready yet
 - **Price negotiation**: counter-offer, but push too hard and the customer walks away. A customer who thinks well of you gives more ground

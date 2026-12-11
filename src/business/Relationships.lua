@@ -103,7 +103,17 @@ TheContractorRelationships.DECLINE_REASON = {
     -- A player farm bought the field: the farmer can't want the work any
     -- more, and nobody's to blame (Jobs:endJobsOnBoughtField).
     LAND_SOLD = "landSold",
+    -- 209: the month's growth took the field past the work (a crop come up
+    -- before it was rolled): nobody's to blame (Jobs:endJobsMovedOn).
+    MOVED_ON = "movedOn",
 }
+
+-- Whether an offer ending this way is nobody's fault: no knock to the
+-- customer or the farm's reputation.
+function TheContractorRelationships.isBlameless(reason)
+    local T = TheContractorRelationships
+    return reason == T.DECLINE_REASON.LAND_SOLD or reason == T.DECLINE_REASON.MOVED_ON
+end
 
 -- The bands shown on the chip, highest first: the first whose minScore the
 -- score reaches. The last is the refusing band (below REFUSES_BELOW).
@@ -276,7 +286,7 @@ end
 -- Server, from Jobs:onJobDeclined. reason: a DECLINE_REASON (nil: declined).
 function TheContractorRelationships:onJobDeclined(job, reason)
     local T = TheContractorRelationships
-    if reason == T.DECLINE_REASON.LAND_SOLD then
+    if T.isBlameless(reason) then
         return
     end
     local loss = T.DECLINED_LOSS

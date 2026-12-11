@@ -137,6 +137,8 @@
 		<text name="tc_equipment_need_implement_hoe" text="Radhacka" />
 		<text name="tc_equipment_need_implement_stonePick" text="Stenplockare" />
 		<text name="tc_equipment_need_implement_lime" text="Kalkspridare" />
+		<text name="tc_equipment_need_implement_roll" text="Vält" />
+		<text name="tc_equipment_need_implement_mulch" text="Slagklippare" />
 		<text name="tc_equipment_need_baleTransport" text="Vad du än flyttar balar med (ballastare, släpvagn, frontlastare)" />
 		<text name="tc_equipment_need_disposalSkip" text="En container för att bära delarna till (fliken Entreprenör i byggmenyn)" />
 		<text name="tc_equipment_need_chainsaw" text="Motorsåg" />
@@ -354,6 +356,8 @@
 		<text name="tc_jobType_hoe" text="Radhackning" />
 		<text name="tc_jobType_stonePick" text="Stenplockning" />
 		<text name="tc_jobType_lime" text="Kalkspridning" />
+		<text name="tc_jobType_roll" text="Vältning" />
+		<text name="tc_jobType_mulch" text="Slagklippning" />
 		<text name="tc_inbox_empty" text="Ingenting i din inkorg just nu — kom tillbaka senare eller köp lite reklam för att få in mer." />
 		<text name="tc_inbox_columnType" text="Typ" />
 		<text name="tc_inbox_columnMessage" text="Meddelande" />
@@ -472,6 +476,7 @@
 		<text name="tc_logbook_grewChip" text="Färdighetsförbättring" />
 		<text name="tc_job_missedNotification" text="Jobbet misslyckades: %s på fält %s var inte klart inom tidsfristen." />
 		<text name="tc_job_landSoldNotice" text="Jobb avbrutet: %s på Fält %s. %s har köpt marken, så arbetet behövs inte längre. Ingenting går förlorat på någon av sidorna." />
+		<text name="tc_job_movedOnNotice" text="Jobb avbrutet: %s på Fält %s. Grödan har vuxit förbi den punkt där arbetet kunde göras. Ingenting går förlorat på någon av sidorna." />
 		<text name="tc_dispatch_noVehicleReady" text="Ingen av de tilldelade utrustningarna kan köras av arbetaren (är den ledig, och kan den utföra detta jobb?)." />
 		<text name="tc_dispatch_failedNotification" text="Kunde inte skicka %s på Fält %s: %s" />
 		<text name="tc_watchdog_retriedNotification" text="Din arbetare fastnade i ett %s jobb på Fält %s - återställdes och skickades igen." />
@@ -1799,6 +1804,8 @@
 		<text name="tc_equipment_missing_implement_hoe" text="en hacka" />
 		<text name="tc_equipment_missing_implement_stonePick" text="en stenplockare" />
 		<text name="tc_equipment_missing_implement_lime" text="en kalkspridare" />
+		<text name="tc_equipment_missing_implement_roll" text="en vält" />
+		<text name="tc_equipment_missing_implement_mulch" text="en slagklippare" />
 		<text name="tc_equipment_missing_seedTank" text="en såtank (frontbehållare) - såmaskinen har ingen egen behållare" />
 		<text name="tc_equipment_missing_seedTankHitch" text="en såtank som passar traktorn (en frontbehållare behöver frontlyft)" />
 		<text name="tc_equipment_missing_tool" text="redskapet som tanken sprider genom (välj dess droppbalk eller injektor också)" />
@@ -2550,7 +2557,7 @@
 		<text name="tc_help_settings_5" text="Skriv tcHelp i utvecklarkonsolen för moddens kommandon, för att skräddarsy ditt spel. De listas i moddens dokumentation." />
 		<text name="tc_help_cat_jobs" text="Uppdrag" />
 		<text name="tc_help_jobTypes_title" text="Typer av arbete" />
-		<text name="tc_help_jobTypes_1" text="Erbjudanden täcker allt grundspelets fältarbete: skörd, slåtter, hövding, balning, inplastning, odling, plöjning, sådd och plantering, gödsling, sprutning av ogräs, hackning, stenplockning och spridning av kalk. En kartas egna gräs, som alfalfa och klöver, klipps, hövding och balning som gräs, aldrig skördat." />
+		<text name="tc_help_jobTypes_1" text="Erbjudanden täcker allt grundspelets fältarbete: skörd, slåtter, hövding, balning, inplastning, odling, plöjning, sådd och plantering, gödsling, sprutning av ogräs, hackning, stenplockning, spridning av kalk, vältning och slagklippning. Vältning erbjuds på en nysådd gröda innan den kommit upp, och slagklippning på stubb efter skörd eller på en fånggröda. En kartas egna gräs, som alfalfa och klöver, klipps, hövding och balning som gräs, aldrig skördat." />
 		<text name="tc_help_jobTypes_2_title" text="Skörd och upptagning" />
 		<text name="tc_help_jobTypes_2" text="Grödan tillhör kunden och måste nå den försäljningspunkt som anges i erbjudandet (om din gård inte kan lossa där, eller om det bara är landskap, flyttas den till den bäst betalda du kan). Det krävs två arbetare, en som skördar och en som transporterar, eller så kan du göra allt själv. Grödan kan inte lossas någon annanstans än där." />
 		<text name="tc_help_jobTypes_3_title" text="Balar" />

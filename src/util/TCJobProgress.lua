@@ -220,6 +220,30 @@ local function createLimeModifier()
     return modifier, filter
 end
 
+-- 209: rolled ground, the roller level a roller leaves (0,
+-- FSDensityMapUtil.updateRollerArea). Field preparation sets it to its top
+-- over the whole field first.
+local function createRollModifier()
+    local fieldGroundSystem = g_currentMission.fieldGroundSystem
+    local mapId, firstChannel, numChannels = fieldGroundSystem:getDensityMapData(FieldDensityMap.ROLLER_LEVEL)
+    local modifier = DensityMapModifier.new(mapId, firstChannel, numChannels, g_terrainNode)
+    local filter = DensityMapFilter.new(modifier)
+    filter:setValueCompareParams(DensityValueCompareType.EQUAL, 0)
+    return modifier, filter
+end
+
+-- 209: mulched ground, where a mulcher has raised the stubble-shred level
+-- (FSDensityMapUtil.updateMulcherArea). Field preparation sets it to 0
+-- over the whole field first.
+local function createMulchModifier()
+    local fieldGroundSystem = g_currentMission.fieldGroundSystem
+    local mapId, firstChannel, numChannels = fieldGroundSystem:getDensityMapData(FieldDensityMap.STUBBLE_SHRED_LEVEL)
+    local modifier = DensityMapModifier.new(mapId, firstChannel, numChannels, g_terrainNode)
+    local filter = DensityMapFilter.new(modifier)
+    filter:setValueCompareParams(DensityValueCompareType.GREATER, 0)
+    return modifier, filter
+end
+
 -- Mirrors HerbicideMission:createModifier — the weed state herbicide turns
 -- the starting weeds into (the weed system's herbicide replacements), over
 -- all weeded area.
@@ -398,6 +422,8 @@ local JOB_TYPE_HANDLERS = {
     hoe = { createModifier = createWeedModifier, measure = "remainingArea" },
     stonePick = { createModifier = createStonePickModifier },
     lime = { createModifier = createLimeModifier },
+    roll = { createModifier = createRollModifier },
+    mulch = { createModifier = createMulchModifier },
 }
 
 local function resolveTargetFruitType(field, source)

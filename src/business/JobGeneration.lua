@@ -78,7 +78,23 @@ TheContractorJobGeneration_mt = Class(TheContractorJobGeneration)
 --                    so no vanillaMission: only on a save that needs lime
 --                    (getLimeRequired), and the field by our own rule
 --                    (needsLime).
---   spreads          184: a spreader throws its product in a cone, so the AI
+--   requiresRolling  209: rolling a crop just sown, which vanilla has no
+--                    contract for: only where the platform uses rolling
+--                    (Platform.gameplay.useRolling), the field by needsRolling.
+--   requiresStubbleShred  209: mulching stubble or a catch crop, likewise:
+--                    only where the platform keeps a stubble-shred level
+--                    (useStubbleShred), the field by needsMulching.
+--   withinMonth      209: due by the end of the month it's offered in, never
+--                    later (isDoableOnDay): the month's growth would take
+--                    the field past the work (a roller only works a crop
+--                    not yet up).
+--   endsIfFieldMovesOn  209: once the month's growth is done, a job of this
+--                    type that isn't allocated yet (so its field grew) ends
+--                    if the field's no longer one it's offered for
+--                    (isStillDue, Jobs:endJobsMovedOn): an offer withdrawn,
+--                    a job taken on called off, nobody at fault. Its field
+--                    is never put back to suit it.
+--   spreads         184: a spreader throws its product in a cone, so the AI
 --                    leaves gaps it never fills: a hired worker's job is done
 --                    at a lower share once its AI has driven the whole course
 --                    (TheContractorJobs.getDoneThreshold).
@@ -251,6 +267,20 @@ TheContractorJobGeneration.JOB_TYPES = {
         modSupplyFillTypeNames = TheContractorJobGeneration.SOIL_FERTILIZER_PRODUCTS.lime, requiresLime = true,
         spreads = true, seasonRule = "noWinter", rewardPerHa = 3000, reputationPerHa = 5.1, skill = "cropCare",
         ownFieldRule = "lime", workAreaTypes = { "SPRAYER" } },
+    -- 209: a soil roller over a crop just sown, before it's up (the only
+    -- rolling vanilla's harvest counts). A drill or cultivator that carries
+    -- a roller does other work, so it isn't one. Quick work with a wide
+    -- machine, so paid well under cultivate.
+    roll = { implementSpec = "spec_roller", excludedSpecs = { "spec_sowingMachine", "spec_cultivator", "spec_plow" },
+        recordsCrop = true, requiresRolling = true, withinMonth = true, endsIfFieldMovesOn = true,
+        seasonRule = "noWinter", rewardPerHa = 1200,
+        reputationPerHa = 4.1, skill = "tillage", ownFieldRule = "roll", workAreaTypes = { "ROLLER" } },
+    -- 209: a mulcher over harvested stubble, or a catch crop, about
+    -- cultivate's work. A catch crop grows on with the months, so it can
+    -- move past the work too.
+    mulch = { implementSpec = "spec_mulcher", recordsCrop = true, requiresStubbleShred = true,
+        endsIfFieldMovesOn = true, seasonRule = "noWinter", rewardPerHa = 2000, reputationPerHa = 6.8,
+        skill = "tillage", ownFieldRule = "mulch", workAreaTypes = { "MULCHER" } },
     -- 075: clearing a fly-tipped pile by hand. A piece pays what a bale
     -- wrap's bale does, and earns about the reputation that pay would on
     -- a plow job (REPUTATION_PER_REWARD).
@@ -329,7 +359,7 @@ TheContractorJobGeneration.JOB_TYPES = {
         allocateOnAccept = true, noJobEvents = true, reputationReward = 2 },
 }
 TheContractorJobGeneration.JOB_TYPE_KEYS = { "harvest", "cultivate", "sow", "plow", "mow", "tedder", "bale",
-    "baleWrap", "strawDelivery", "fertilize", "herbicide", "weed", "hoe", "stonePick", "lime" }
+    "baleWrap", "strawDelivery", "fertilize", "herbicide", "weed", "hoe", "stonePick", "lime", "roll", "mulch" }
 
 -- Reputation per unit of rewardPerHa, from plow's anchor above - for job
 -- types without a fixed reputationPerHa (bale wrap, whose rewardPerHa is
@@ -1097,6 +1127,8 @@ TheContractorJobGeneration.TYPE_REJECTION_TEXTS = {
     weedsOff = "weeds are off for this save or map",
     stonesOff = "stones are switched off for this save",
     limeOff = "lime isn't required on this save",
+    rollingOff = "this platform doesn't use rolling",
+    stubbleShredOff = "this platform doesn't use mulching",
     noStrawBuyer = "no selling point on this map takes straw bales from this farm",
 }
 
@@ -1109,6 +1141,12 @@ function TheContractorJobGeneration.getTypeRejection(farmId, jobDef)
     end
     if jobDef.requiresLime and not TheContractorJobGeneration.getLimeRequired() then
         return "limeOff"
+    end
+    if jobDef.requiresRolling and not TheContractorJobGeneration.getPlatformUses("useRolling") then
+        return "rollingOff"
+    end
+    if jobDef.requiresStubbleShred and not TheContractorJobGeneration.getPlatformUses("useStubbleShred") then
+        return "stubbleShredOff"
     end
     if jobDef.deliveryOnly and TCHaulage.findBaleDeliveryStation(FillType.STRAW, farmId) == nil then
         return "noStrawBuyer"
@@ -1189,6 +1227,12 @@ function TheContractorJobGeneration.isFieldEligible(field, jobDef)
     end
     if jobDef.requiresLime then
         return TheContractorJobGeneration.needsLime(fieldState)
+    end
+    if jobDef.requiresRolling then
+        return TheContractorJobGeneration.needsRolling(fieldState)
+    end
+    if jobDef.requiresStubbleShred then
+        return TheContractorJobGeneration.needsMulching(fieldState)
     end
     if jobDef.needsGrowingCrop and not TheContractorJobGeneration.isCropGrowing(fieldState) then
         return false
@@ -1284,6 +1328,79 @@ function TheContractorJobGeneration.needsLime(fieldState)
     end
     local growthState = fieldState.growthState
     return growthState ~= nil and fruitType:getIsCut(growthState) and growthState > fruitType.maxHarvestingGrowthState
+end
+
+-- 209: whether the platform has a gameplay feature on (vanilla's
+-- Platform.gameplay flags: useRolling, useStubbleShred, off on mobile).
+function TheContractorJobGeneration.getPlatformUses(flag)
+    return Platform ~= nil and Platform.gameplay ~= nil and Platform.gameplay[flag] == true
+end
+
+-- 209: the growth state a roller works a crop at: just sown, not yet up
+-- (FSDensityMapUtil.updateRollerArea's first growth state filter).
+TheContractorJobGeneration.ROLLING_GROWTH_STATE = 1
+
+-- 209: a field due rolling: a crop just sown that needs it (the fruit
+-- type's needsRolling, vanilla's default), not grass or a catch crop. The
+-- roller level isn't read: vanilla's own farmers never set it, so it only
+-- says "needs rolling" where a player's seeder went. The job sets it at
+-- allocation (TCFieldPreparation).
+function TheContractorJobGeneration.needsRolling(fieldState)
+    local fruitType = g_fruitTypeManager:getFruitTypeByIndex(fieldState.fruitTypeIndex)
+    if fruitType == nil or fruitType.needsRolling == false or fruitType:getIsCatchCrop() or
+        TheContractorJobGeneration.isGrass(fruitType.index) then
+        return false
+    end
+    return fieldState.growthState == TheContractorJobGeneration.ROLLING_GROWTH_STATE
+end
+
+-- 209: whether a mulcher works this crop at this growth state and the
+-- job's for it: harvested stubble of a crop that's cultivated in, or a
+-- catch crop anywhere a mulcher takes it. Vanilla's mulcher
+-- (FSDensityMapUtil.updateMulcherArea) works states 2 to the cut state,
+-- leaving the mulched state, so a growing cash crop would be mulched too:
+-- never offered.
+function TheContractorJobGeneration.isMulchable(fruitType, growthState)
+    if fruitType == nil or growthState == nil or fruitType.isCultivationAllowed == false or fruitType.cutState == nil or
+        TheContractorJobGeneration.isGrass(fruitType.index) then
+        return false
+    end
+    if growthState == (fruitType.mulchedState or 0) then
+        return false
+    end
+    if fruitType:getIsCatchCrop() then
+        return growthState >= 2 and growthState <= fruitType.cutState
+    end
+    return growthState == fruitType.cutState
+end
+
+-- 209: whether a job's field is still one its type is offered for, the
+-- job's own crop on it (endsIfFieldMovesOn). Reads the field afresh: its
+-- cached state is only one sample, refreshed when vanilla's own passes run.
+function TheContractorJobGeneration.isStillDue(job, field)
+    local jobDef = TheContractorJobGeneration.JOB_TYPES[job.jobType]
+    if jobDef == nil or field == nil then
+        return false
+    end
+    if field.updateState ~= nil then
+        field:updateState()
+    end
+    local fieldState = field:getFieldState()
+    if fieldState == nil or not fieldState.isValid then
+        return false
+    end
+    local fruitTypeIndex = job:getFruitTypeIndex()
+    if fruitTypeIndex ~= nil and fieldState.fruitTypeIndex ~= fruitTypeIndex then
+        return false
+    end
+    return TheContractorJobGeneration.isFieldEligible(field, jobDef)
+end
+
+-- 209: a field due mulching. As with rolling, the stubble-shred level isn't
+-- read (vanilla's farmers never set it); the job sets it at allocation.
+function TheContractorJobGeneration.needsMulching(fieldState)
+    local fruitType = g_fruitTypeManager:getFruitTypeByIndex(fieldState.fruitTypeIndex)
+    return TheContractorJobGeneration.isMulchable(fruitType, fieldState.growthState)
 end
 
 -- Grass by vanilla's own definition: what its mow contracts cut (grass),
@@ -1476,6 +1593,10 @@ end
 function TheContractorJobGeneration:isDoableOnDay(field, jobDef, day, fruitTypeIndex)
     if jobDef.cropDependent then
         return TCCropPrediction.isHarvestReadyOnDay(field, day)
+    end
+
+    if jobDef.withinMonth and TCCalendar.getDayInfo(day) ~= TCCalendar.getPeriodIndex() then
+        return false
     end
 
     if jobDef.seasonRule ~= nil then

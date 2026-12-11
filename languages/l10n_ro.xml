@@ -137,6 +137,8 @@
 		<text name="tc_equipment_need_implement_hoe" text="Prășitoare" />
 		<text name="tc_equipment_need_implement_stonePick" text="Mașină de scos pietre" />
 		<text name="tc_equipment_need_implement_lime" text="Distribuitor de var" />
+		<text name="tc_equipment_need_implement_roll" text="Tăvălug" />
+		<text name="tc_equipment_need_implement_mulch" text="Tocător" />
 		<text name="tc_equipment_need_baleTransport" text="Orice folosiți pentru a muta baloți (încărcător de baloți, remorcă, încărcător frontal)" />
 		<text name="tc_equipment_need_disposalSkip" text="Un container pentru a transporta piesele la (fila Antreprenor din meniul de construcții)" />
 		<text name="tc_equipment_need_chainsaw" text="Drujbă" />
@@ -354,6 +356,8 @@
 		<text name="tc_jobType_hoe" text="Prășit" />
 		<text name="tc_jobType_stonePick" text="Adunarea pietrelor" />
 		<text name="tc_jobType_lime" text="Împrăștierea varului" />
+		<text name="tc_jobType_roll" text="Tăvălugire" />
+		<text name="tc_jobType_mulch" text="Tocare" />
 		<text name="tc_inbox_empty" text="Nu există nimic în căsuța dvs. poștală în acest moment - reveniți mai târziu sau cumpărați reclame pentru a atrage mai multe." />
 		<text name="tc_inbox_columnType" text="Tip" />
 		<text name="tc_inbox_columnMessage" text="Mesaj" />
@@ -472,6 +476,7 @@
 		<text name="tc_logbook_grewChip" text="Îmbunătățiți abilitățile" />
 		<text name="tc_job_missedNotification" text="Sarcină eșuată: %s pe Câmpul %s nu a fost finalizată până la termenul limită." />
 		<text name="tc_job_landSoldNotice" text="Sarcină anulată: %s pe Câmpul %s. %s a cumpărat terenul, deci lucrarea nu mai este dorită. Nu se pierde nimic de nicio parte." />
+		<text name="tc_job_movedOnNotice" text="Sarcină anulată: %s pe Câmpul %s. Cultura a crescut dincolo de momentul în care lucrarea mai putea fi făcută. Nu se pierde nimic de nicio parte." />
 		<text name="tc_dispatch_noVehicleReady" text="Niciunul dintre echipamentele alocate nu poate fi condus de către lucrător (este liber și poate face această sarcină?)." />
 		<text name="tc_dispatch_failedNotification" text="Nu s-a putut expedia %s pe Câmpul %s: %s" />
 		<text name="tc_watchdog_retriedNotification" text="Lucrătorul dumneavoastră a rămas blocat la o sarcină %s pe Câmpul %s - resetat și expediat din nou." />
@@ -1799,6 +1804,8 @@
 		<text name="tc_equipment_missing_implement_hoe" text="o sapă" />
 		<text name="tc_equipment_missing_implement_stonePick" text="o mașină de scos pietre" />
 		<text name="tc_equipment_missing_implement_lime" text="un distribuitor de var" />
+		<text name="tc_equipment_missing_implement_roll" text="un tăvălug" />
+		<text name="tc_equipment_missing_implement_mulch" text="un tocător" />
 		<text name="tc_equipment_missing_seedTank" text="un rezervor de semințe (buncăr frontal) - Semănătoarea nu are buncăr propriu" />
 		<text name="tc_equipment_missing_seedTankHitch" text="un rezervor de semințe potrivit pentru tractor (un buncăr frontal necesită ridicător frontal)" />
 		<text name="tc_equipment_missing_tool" text="unealta prin care este împrăștiat rezervorul (alegeți și bara de drenaj sau injectorul)" />
@@ -2550,7 +2557,7 @@
 		<text name="tc_help_settings_5" text="Tastează tcHelp în consola dezvoltatorului pentru comenzile modului, pentru personalizarea jocului tău. Acestea sunt listate în documentația modului." />
 		<text name="tc_help_cat_jobs" text="Lucrări" />
 		<text name="tc_help_jobTypes_title" text="Tipuri de muncă" />
-		<text name="tc_help_jobTypes_1" text="Ofertele acoperă toate lucrările de câmp ale jocului de bază: recoltarea, cositul, înfășurarea terenului, balotarea, înfășurarea, cultivarea, aratul, semănatul și plantarea, fertilizarea, pulverizarea erbicidelor, plivirea, prășirea, scoaterea pietrelor și împrăștierea varului. Ierburile proprii unei hărți, cum ar fi lucerna și trifoiul, sunt cosite, înfășurate și balotate ca iarba, niciodată recoltate." />
+		<text name="tc_help_jobTypes_1" text="Ofertele acoperă toate lucrările de câmp ale jocului de bază: recoltarea, cositul, înfășurarea terenului, balotarea, înfășurarea, cultivarea, aratul, semănatul și plantarea, fertilizarea, pulverizarea erbicidelor, plivirea, prășirea, scoaterea pietrelor, împrăștierea varului, tăvălugirea și tocarea resturilor. Tăvălugirea este oferită pentru o cultură abia semănată, înainte să răsară, iar tocarea pe miriște după recoltare sau pe o cultură intermediară. Ierburile proprii unei hărți, cum ar fi lucerna și trifoiul, sunt cosite, înfășurate și balotate ca iarba, niciodată recoltate." />
 		<text name="tc_help_jobTypes_2_title" text="Recoltare și transport" />
 		<text name="tc_help_jobTypes_2" text="Recolta aparține clientului și trebuie să ajungă la punctul de vânzare menționat în ofertă (dacă ferma ta nu poate descărca acolo sau este doar un decor, se mută la cea mai bine plătită). Este nevoie de doi muncitori, unul la recoltare și unul la transport, sau poți face totul singur. Recolta nu poate fi descărcată în altă parte decât acolo." />
 		<text name="tc_help_jobTypes_3_title" text="Baloturi" />

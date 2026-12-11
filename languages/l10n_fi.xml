@@ -137,6 +137,8 @@
 		<text name="tc_equipment_need_implement_hoe" text="Rivivälihara" />
 		<text name="tc_equipment_need_implement_stonePick" text="Kivienkerääjä" />
 		<text name="tc_equipment_need_implement_lime" text="Kalkinlevitin" />
+		<text name="tc_equipment_need_implement_roll" text="Jyrä" />
+		<text name="tc_equipment_need_implement_mulch" text="Murskain" />
 		<text name="tc_equipment_need_baleTransport" text="Millä tahansa, jolla siirrät paaleja (paalikuormaaja, perävaunu, etukuormaaja)" />
 		<text name="tc_equipment_need_disposalSkip" text="Jäteastia kappaleiden kuljettamiseen (Urakoitsija-välilehti rakennusvalikossa)" />
 		<text name="tc_equipment_need_chainsaw" text="Moottorisaha" />
@@ -354,6 +356,8 @@
 		<text name="tc_jobType_hoe" text="Riviväliharaus" />
 		<text name="tc_jobType_stonePick" text="Kivien keruu" />
 		<text name="tc_jobType_lime" text="Kalkitus" />
+		<text name="tc_jobType_roll" text="Jyräys" />
+		<text name="tc_jobType_mulch" text="Murskaus" />
 		<text name="tc_inbox_empty" text="Ei mitään postilaatikossasi juuri nyt – katso uudelleen myöhemmin tai osta mainoksia saadaksesi lisää." />
 		<text name="tc_inbox_columnType" text="Tyyppi" />
 		<text name="tc_inbox_columnMessage" text="Viesti" />
@@ -472,6 +476,7 @@
 		<text name="tc_logbook_grewChip" text="Paranna taitojasi" />
 		<text name="tc_job_missedNotification" text="Työ epäonnistui: %s pellolla %s ei tehty määräaikaan mennessä." />
 		<text name="tc_job_landSoldNotice" text="Työ peruttu: %s pellolla %s. %s on ostanut maan, joten työtä ei enää tarvita. Mitään ei ole menetetty kummallakaan puolella." />
+		<text name="tc_job_movedOnNotice" text="Työ peruttu: %s pellolla %s. Kasvusto on kasvanut ohi vaiheen, jossa työ olisi voitu tehdä. Mitään ei ole menetetty kummallakaan puolella." />
 		<text name="tc_dispatch_noVehicleReady" text="Työntekijä ei voi ajaa mitään varatuista laitteista (onko se vapaa ja voiko se tehdä tämän työn?)." />
 		<text name="tc_dispatch_failedNotification" text="Laitetta %s ei voitu lähettää pellolla %s: %s" />
 		<text name="tc_watchdog_retriedNotification" text="Työntekijäsi juuttui %s työhön pellolla %s - nollattu ja lähetetty uudelleen." />
@@ -1799,6 +1804,8 @@
 		<text name="tc_equipment_missing_implement_hoe" text="kuokka" />
 		<text name="tc_equipment_missing_implement_stonePick" text="kivenkeräyskone" />
 		<text name="tc_equipment_missing_implement_lime" text="kalkinlevitin" />
+		<text name="tc_equipment_missing_implement_roll" text="jyrä" />
+		<text name="tc_equipment_missing_implement_mulch" text="murskain" />
 		<text name="tc_equipment_missing_seedTank" text="siemensäiliö (etusäiliö) - kylvökoneella ei ole omaa säiliötä" />
 		<text name="tc_equipment_missing_seedTankHitch" text="traktoriin sopiva siemensäiliö (etusäiliö vaatii etunostolaitteen)" />
 		<text name="tc_equipment_missing_tool" text="työkalu, jonka läpi säiliö levittää (valitse myös sen ruiskutuspalkki tai injektori)" />
@@ -2550,7 +2557,7 @@
 		<text name="tc_help_settings_5" text="Kirjoita kehittäjäkonsoliin tcHelp saadaksesi modin komennot pelin mukauttamiseksi. Ne on lueteltu modin dokumentaatiossa." />
 		<text name="tc_help_cat_jobs" text="Urakat" />
 		<text name="tc_help_jobTypes_title" text="Työtyypit" />
-		<text name="tc_help_jobTypes_1" text="Tarjoukset kattavat kaikki peruspelin peltotyöt: sadonkorjuun, niiton, heinänkorjuun, paalauksen, käärimisen, viljelyn, kyntämisen, kylvön ja istutuksen, lannoituksen, rikkakasvien torjunnan, kitkemisen, kuokkimisen, kivien poiminnan ja kalkin levityksen. Kartan omat heinät, kuten sinimailasen ja apilan, niitetään, heinätään ja paalataan kuten heinä, eikä niitä koskaan korjata." />
+		<text name="tc_help_jobTypes_1" text="Tarjoukset kattavat kaikki peruspelin peltotyöt: sadonkorjuun, niiton, heinänkorjuun, paalauksen, käärimisen, viljelyn, kyntämisen, kylvön ja istutuksen, lannoituksen, rikkakasvien torjunnan, kitkemisen, kuokkimisen, kivien poiminnan, kalkin levityksen, jyräyksen ja murskauksen. Jyräystä tarjotaan juuri kylvetylle kasville ennen sen orastumista ja murskausta sängelle sadonkorjuun jälkeen tai kerääjäkasville. Kartan omat heinät, kuten sinimailasen ja apilan, niitetään, heinätään ja paalataan kuten heinä, eikä niitä koskaan korjata." />
 		<text name="tc_help_jobTypes_2_title" text="Sadonkorjuu ja metsästys" />
 		<text name="tc_help_jobTypes_2" text="Sato kuuluu asiakkaalle ja sen on saavutettava tarjouksessa mainittuun myyntipisteeseen (jos tilasi ei voi purkaa sitä siellä tai se on vain maisemaa, se siirtyy parhaiten palkattuun pisteeseen). Työhön tarvitaan kaksi työntekijää, yksi sadonkorjuuseen ja yksi kuljetukseen, tai voit tehdä koko kuorman itse. Satoa ei voi purkaa muualle kuin sinne." />
 		<text name="tc_help_jobTypes_3_title" text="Paalit" />
