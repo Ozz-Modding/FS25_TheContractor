@@ -2313,6 +2313,19 @@
 		<text name="tc_staff_releaseConfirmRedundancy" text="Zwolnić %s z Twojego składu? Po %d pełnych latach służby zapłacisz mu %s: %s zamiast %s tygodni wypowiedzenia i %s odprawy. Reszta Twojego personelu nie będzie zadowolona. Tego nie da się cofnąć." />
 		<text name="tc_staff_releaseConfirmLeaving" text="Zwolnić %s teraz? Już odchodzą, więc zapłacisz tylko %s za %s tygodniowy(e) okres wypowiedzenia. Reszta personelu się z tego nie ucieszy. Tego nie da się cofnąć." />
 		<text name="tc_staff_releaseConfirmLeavingNow" text="Zwolnić %s teraz? Odchodzą, jak tylko wrócą, więc nie ma już nic do zapłaty. Reszta personelu się z tego nie ucieszy. Tego nie da się cofnąć." />
+		<text name="tc_strike_title" text="Upomnienie dla %s?" />
+		<text name="tc_strike_body_botch" text="%s spartaczył zlecenie %s na polu %s, a klient złożył roszczenie. Dać upomnienie? Ma ich na razie %s, a przy %s można go zwolnić bez żadnej zapłaty. Upomnienie wygasa po roku." />
+		<text name="tc_strike_body_roadAccident" text="%s spowodował wypadek drogowy w drodze powrotnej z pola %s. Dać upomnienie? Ma ich na razie %s, a przy %s można go zwolnić bez żadnej zapłaty. Upomnienie wygasa po roku." />
+		<text name="tc_strike_body_tippedTrailer" text="%s przewrócił przyczepę na polu %s. Dać upomnienie? Ma ich na razie %s, a przy %s można go zwolnić bez żadnej zapłaty. Upomnienie wygasa po roku." />
+		<text name="tc_strike_body_sprayDrift" text="Skarga na znoszenie oprysku przy pracy %s na polu %s została uznana. Dać upomnienie? Ma ich na razie %s, a przy %s można go zwolnić bez żadnej zapłaty. Upomnienie wygasa po roku." />
+		<text name="tc_strike_body_quality" text="%s: zlecenie %s w %s uzyskało tylko %s%% jakości. Dać upomnienie? Ma ich na razie %s, a przy %s można go zwolnić bez żadnej zapłaty. Upomnienie wygasa po roku." />
+		<text name="tc_strike_giveButton" text="Daj upomnienie" />
+		<text name="tc_strike_letGoButton" text="Odpuść" />
+		<text name="tc_strike_chip" text="Upomn. %d/%d" />
+		<text name="tc_strike_askedNotice" text="%s może dostać upomnienie: zajrzyj do skrzynki odbiorczej." />
+		<text name="tc_strike_givenNotice" text="%s dostał upomnienie (%d z %d)." />
+		<text name="tc_strike_finalNotice" text="%s dostał upomnienie (%d z %d): teraz można go zwolnić bez żadnej zapłaty." />
+		<text name="tc_staff_releaseConfirmDismissed" text="Zwolnić %s? Ma %d upomnienia, więc nie ma nic do zapłaty, a reszcie personelu to nie przeszkadza. Tego nie można cofnąć." />
 		<text name="tc_pay_requestTitle" text="Przegląd płac: %s" />
 		<text name="tc_pay_requestBody" text="%s chciałby podwyżki. Otrzymują %s miesięcznie i chcieliby %s po %d pełnych latach pracy z Tobą. Możesz się zgodzić, spotkać się w połowie stawki o %s lub odmówić. Odmowa lub brak odpowiedzi będzie źle się skończyć, a pracownicy, którym zapłacono mniej niż oczekiwano, będą niezadowoleni. Podwyżka zaczyna się od następnej wypłaty." />
 		<text name="tc_pay_agreeButton" text="Zgadzam się" />
@@ -2694,7 +2707,7 @@
 		<text name="tc_help_leaving_4_title" text="Rywale" />
 		<text name="tc_help_leaving_4" text="W okresie poprzedzającym żniwa konkurencyjny wykonawca może zaoferować jednemu z Twoich najlepszych pracowników więcej pieniędzy. Jeśli dorównasz ofercie, zostanie, albo nic nie zrobisz, a najprawdopodobniej ją przyjmie." />
 		<text name="tc_help_leaving_5_title" text="Zwolnienie pracownika" />
-		<text name="tc_help_leaving_5" text="Zwolnienie oznacza natychmiastowe zakończenie stosunku pracy. Płacisz okres wypowiedzenia, a także po dwóch latach odprawy, w obu przypadkach zależnie od stażu pracy. Reszta personelu nie będzie z tego zadowolona." />
+		<text name="tc_help_leaving_5" text="Zwolnienie oznacza natychmiastowe zakończenie stosunku pracy. Płacisz okres wypowiedzenia, a także po dwóch latach odprawy, w obu przypadkach zależnie od stażu pracy. Reszta personelu nie będzie z tego zadowolona. Pracownik, który nawali (spartaczone zlecenie, wypadek drogowy z jego winy, przewrócona przyczepa, uznana skarga na znoszenie oprysku lub zlecenie poniżej 80% jakości), może dostać upomnienie ze skrzynki odbiorczej, co obniża jego morale; odpuszczenie trochę je podnosi. Upomnienie wygasa po roku. Przy trzech zwolnienie nic nie kosztuje, a pozostałym to nie przeszkadza." />
 		<text name="tc_help_office_title" text="Administrator biura" />
 		<text name="tc_help_office_1" text="Administrator biura zajmuje się fakturowaniem i kontrolą kredytową. Zatrudnij takiego z zakładki „Pracownicy”: otrzymuje miesięczną pensję, jak każdy inny pracownik, ale nigdy nie wychodzi do pracy." />
 		<text name="tc_help_office_2_title" text="Czym się zajmują" />
@@ -2760,7 +2773,7 @@
 		<text name="tc_help_spots_4_title" text="Podwórka rolnika" />
 		<text name="tc_help_spots_4" text="Umieszczone na podwórku rolnika, którego nie posiada żaden gracz (tylko gospodarz lub administrator), miejsce lub siedzenie jest przeznaczone dla rolnika tego podwórka." />
 		<text name="tc_help_spots_5_title" text="Rozmowa z pracownikami" />
-		<text name="tc_help_spots_5" text="Podejdź do kogoś ze swoich pracowników na miejscu lub krześle i naciśnij klawisz aktywacji, żeby zamienić parę słów. Pierwsza rozmowa danego dnia trochę podnosi morale pracownika; pracownicy tymczasowi i personel biurowy tylko gawędzą. Na wystawie powiatowej możesz tak samo porozmawiać z pracownikami, którym dałeś wolne, wokół ringu." />
+		<text name="tc_help_spots_5" text="Podejdź do kogoś ze swoich pracowników na miejscu lub krześle i naciśnij klawisz aktywacji, żeby zamienić parę słów. Pierwsza rozmowa danego dnia trochę podnosi morale pracownika; pracownicy tymczasowi i personel biurowy tylko gawędzą. Na wystawie powiatowej możesz tak samo porozmawiać z pracownikami, którym dałeś wolne, wokół ringu. Na podwórzu możesz też zwolnić pracownika: powie ci, ile byłbyś mu winien, jak przy Zwolnij." />
 		<text name="tc_help_signs_title" text="Szyldy i Twoje logo" />
 		<text name="tc_help_signs_1" text="Wyeksponuj swoją firmę za pomocą wolnostojącego szyldu firmowego (o wymiarach 1,8 m lub 3,6 m kwadratowych) lub szyldu ściennego firmowego (o wymiarach 1,5 m lub 3 m kwadratowych, w wysokości 1, 3 lub 6 m), dostępnego w zakładce „Wykonawca” w menu „Budowa”." />
 		<text name="tc_help_signs_2_title" text="Twoje logo" />
@@ -2959,6 +2972,24 @@
 		<text name="tc_yardTalk_staffThanks_1" text="Jasne." />
 		<text name="tc_yardTalk_staffThanks_2" text="Dzięki, doceniam." />
 		<text name="tc_yardTalk_staffThanks_3" text="Miło słyszeć, dzięki." />
+		<text name="tc_yardTalk_optionLetGo" text="Musimy porozmawiać..." />
+		<text name="tc_yardTalk_optionLetGoYes" text="Zwalniam cię." />
+		<text name="tc_yardTalk_optionLetGoNo" text="Nieważne." />
+		<text name="tc_yardTalk_letGoNotice_1" text="Zwalniasz mnie? Po %s pełnym(ch) roku(latach) tutaj jesteś mi winien %s za %s tydzień(tygodni) wypowiedzenia." />
+		<text name="tc_yardTalk_letGoNotice_2" text="To już koniec? Jestem tu od %s roku(lat). To %s za %s tydzień(tygodni) wypowiedzenia." />
+		<text name="tc_yardTalk_letGoRedundancy_1" text="Po %s latach? To jesteś mi winien %s: %s tygodni wypowiedzenia i %s odprawy." />
+		<text name="tc_yardTalk_letGoRedundancy_2" text="Dałem ci %s lat. To %s, z %s tygodniami wypowiedzenia i %s odprawy." />
+		<text name="tc_yardTalk_letGoLeaving_1" text="I tak odchodzę. Zwolnisz mnie teraz, to %s za %s tydzień(tygodni) wypowiedzenia, który mi został." />
+		<text name="tc_yardTalk_letGoLeavingNow_1" text="I tak kończę. Nic więcej mi nie jesteś winien." />
+		<text name="tc_yardTalk_letGoDismissed_1" text="Trzy upomnienia, co? Wiem. Nie będę się kłócił." />
+		<text name="tc_yardTalk_letGoDismissed_2" text="Chyba sam się o to prosiłem. To nic mi nie jesteś winien." />
+		<text name="tc_yardTalk_letGoWait_1" text="No dobrze..." />
+		<text name="tc_yardTalk_letGoDone_1" text="W porządku. Zabiorę swoje rzeczy." />
+		<text name="tc_yardTalk_letGoDone_2" text="Nie spodziewałem się tego. No to powodzenia." />
+		<text name="tc_yardTalk_letGoDone_3" text="Twoja strata. Idę." />
+		<text name="tc_yardTalk_letGoCant_1" text="Nie teraz. Załatw to z biura." />
+		<text name="tc_yardTalk_letGoKept_1" text="Uff. Ale mnie wystraszyłeś." />
+		<text name="tc_yardTalk_letGoKept_2" text="No dobrze... to wracam do pracy." />
 		<text name="tc_yardTalk_farmerCurt_1" text="A. To ty. Nie mam ci nic do powiedzenia." />
 		<text name="tc_yardTalk_farmerCurt_2" text="Masz tupet, żeby się tu pokazywać." />
 		<text name="tc_yardTalk_farmerCurt_3" text="Jestem zajęty. Precz z mojego podwórza." />

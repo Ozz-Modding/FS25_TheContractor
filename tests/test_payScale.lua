@@ -12,6 +12,7 @@ local function setup(daysPerPeriod)
         end,
     }
     world:load("src/business/Staff.lua")
+    world:load("src/business/Strikes.lua")
     world:load("src/business/Office.lua")
 
     g_currentMission.environment = { daysPerPeriod = daysPerPeriod }

@@ -91,8 +91,9 @@ function TheContractorClaims.new()
     setmetatable(self, TheContractorClaims_mt)
 
     -- pendingClaims[i] = { farmId, jobId, jobType, typeLabel, fieldId,
-    -- workerName, cause, amount, insured, reputationPenalty, notifyDay } -
-    -- server-only. typeLabel is the job's getTypeLabel(), what the message
+    -- workerId, workerName, cause, amount, insured, reputationPenalty,
+    -- notifyDay } - server-only. workerId (211: who's asked about a strike
+    -- when it arrives) is nil on a claim saved before it. typeLabel is the job's getTypeLabel(), what the message
     -- calls it ("plant" for a planted crop's sow job).
     self.pendingClaims = {}
 
@@ -219,6 +220,7 @@ function TheContractorClaims:createPendingClaim(job, worker, delayDays)
         jobType = job.jobType,
         typeLabel = job:getTypeLabel(),
         fieldId = job.fieldId,
+        workerId = worker.id,
         workerName = worker.name,
         cause = causes[math.random(#causes)],
         amount = g_currentMission.TheContractor.Settings:scaleCost(areaHa * TheContractorClaims.CLAIM_PER_HA * factor),
@@ -339,6 +341,12 @@ function TheContractorClaims:deliverClaim(claim)
     TCLog.info("TheContractor: farm %d claim for job %d delivered: %.0f claimed, %.0f paid (%s), -%d reputation",
         claim.farmId, claim.jobId, claim.amount, paid, claim.insured and "insured" or "uninsured",
         claim.reputationPenalty)
+
+    -- 211: a strike for whoever botched it?
+    if claim.workerId ~= nil and tc.Strikes ~= nil then
+        tc.Strikes:onMessUp(claim.farmId, claim.workerId, TheContractorStrikes.REASON.BOTCH,
+            { "$l10n_tc_jobType_" .. (claim.typeLabel or claim.jobType), claim.fieldId })
+    end
 end
 
 -- Wire serialization ----------------------------------------------------------------
@@ -386,6 +394,7 @@ function TheContractorClaims:loadFromXMLFile(xmlFile)
             jobType = Utils.getNoNil(getXMLString(xmlFile, key .. "#jobType"), "cultivate"),
             typeLabel = getXMLString(xmlFile, key .. "#typeLabel"),
             fieldId = Utils.getNoNil(getXMLInt(xmlFile, key .. "#fieldId"), 0),
+            workerId = getXMLInt(xmlFile, key .. "#workerId"),
             workerName = Utils.getNoNil(getXMLString(xmlFile, key .. "#workerName"), "?"),
             cause = Utils.getNoNil(getXMLString(xmlFile, key .. "#cause"), "ruts"),
             amount = Utils.getNoNil(getXMLFloat(xmlFile, key .. "#amount"), 0),
@@ -429,6 +438,9 @@ function TheContractorClaims:saveToXmlFile(xmlFile)
             setXMLString(xmlFile, key .. "#typeLabel", claim.typeLabel)
         end
         setXMLInt(xmlFile, key .. "#fieldId", claim.fieldId)
+        if claim.workerId ~= nil then
+            setXMLInt(xmlFile, key .. "#workerId", claim.workerId)
+        end
         setXMLString(xmlFile, key .. "#workerName", claim.workerName)
         setXMLString(xmlFile, key .. "#cause", claim.cause)
         setXMLFloat(xmlFile, key .. "#amount", claim.amount)

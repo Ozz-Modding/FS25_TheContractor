@@ -2313,6 +2313,19 @@
 		<text name="tc_staff_releaseConfirmRedundancy" text="Felmented %s-et a névsorából? %d teljes szolgálati év(ek) után %s-ot fizetsz neki: %s-ot %s hét felmondási idő és %s végkielégítés helyett. A többi alkalmazottadnak ez nem fog tetszeni. Ez nem vonható vissza." />
 		<text name="tc_staff_releaseConfirmLeaving" text="Most felmentik %s? Már mennek, így csak %s-t kell fizetni a hátralévő %s hét felmondási időért. A többi alkalmazottnak nem fog tetszeni. Ez nem vonható vissza." />
 		<text name="tc_staff_releaseConfirmLeavingNow" text="Most felmentik %s-t? Amint visszajönnek, azonnal távoznak, így nincs több fizetnivaló. A többi alkalmazottnak nem fog tetszeni. Ez nem vonható vissza." />
+		<text name="tc_strike_title" text="Figyelmeztetés: %s?" />
+		<text name="tc_strike_body_botch" text="%s elrontotta a(z) %s munkát a(z) %s. táblán, és a megrendelő kártérítést követel. Kap figyelmeztetést? Eddig %s van neki, és %s után fizetés nélkül elbocsátható. Egy figyelmeztetés egy év után lejár." />
+		<text name="tc_strike_body_roadAccident" text="%s okozott egy közúti balesetet a(z) %s. tábláról visszafelé. Kap figyelmeztetést? Eddig %s van neki, és %s után fizetés nélkül elbocsátható. Egy figyelmeztetés egy év után lejár." />
+		<text name="tc_strike_body_tippedTrailer" text="%s felborított egy pótkocsit a(z) %s. táblán. Kap figyelmeztetést? Eddig %s van neki, és %s után fizetés nélkül elbocsátható. Egy figyelmeztetés egy év után lejár." />
+		<text name="tc_strike_body_sprayDrift" text="A(z) %s munkájával kapcsolatos elsodródási panaszt a(z) %s. táblán jogosnak ítélték. Kap figyelmeztetést? Eddig %s van neki, és %s után fizetés nélkül elbocsátható. Egy figyelmeztetés egy év után lejár." />
+		<text name="tc_strike_body_quality" text="%s: a(z) %s munka itt: %s, csak %s%% minőséget ért el. Kap figyelmeztetést? Eddig %s van neki, és %s után fizetés nélkül elbocsátható. Egy figyelmeztetés egy év után lejár." />
+		<text name="tc_strike_giveButton" text="Figyelmeztetés" />
+		<text name="tc_strike_letGoButton" text="Elnézem" />
+		<text name="tc_strike_chip" text="Figyelm. %d/%d" />
+		<text name="tc_strike_askedNotice" text="%s figyelmeztetést kaphat: lásd a beérkezett üzeneteket." />
+		<text name="tc_strike_givenNotice" text="%s figyelmeztetést kapott (%d / %d)." />
+		<text name="tc_strike_finalNotice" text="%s figyelmeztetést kapott (%d / %d): most már fizetés nélkül elbocsátható." />
+		<text name="tc_staff_releaseConfirmDismissed" text="Elbocsátod: %s? %d figyelmeztetése van, így nincs mit fizetni, és a többi dolgozó sem bánja. Nem vonható vissza." />
 		<text name="tc_pay_requestTitle" text="Fizetési felülvizsgálat: %s" />
 		<text name="tc_pay_requestBody" text="%s fizetésemelést szeretne. Havi %s-t keresnek, és %s-t szeretnének, miután %d teljes évet eltöltöttek Önnél. Egyetérthetsz, félúton találkozhatsz velük %s-kor, vagy visszautasíthatod. A visszautasítás, vagy a válaszadás hiánya rosszul fog süllyedni, és a vártnál kevesebbet fizetett alkalmazottak elégedetlenné válnak. Az emelés a következő fizetési sorozattól kezdődik." />
 		<text name="tc_pay_agreeButton" text="Egyetértek" />
@@ -2694,7 +2707,7 @@
 		<text name="tc_help_leaving_4_title" text="Riválisok" />
 		<text name="tc_help_leaving_4" text="A betakarítás előtti időszakban egy rivális vállalkozó több pénzt ajánlhat az egyik legjobb munkásodnak. Ha megduplázod az ajánlatot, marad, vagy nem teszel semmit, valószínűleg elfogadja." />
 		<text name="tc_help_leaving_5_title" text="Elbocsátani valakit" />
-		<text name="tc_help_leaving_5" text="Az elbocsátás azonnal véget vet a munkás munkaviszonyának. Felmondasz, és két év szolgálati idő után szintén elbocsátasz, mindkettőt a szolgálati idő hosszával arányosan. A többi alkalmazottnak ez nem fog tetszeni." />
+		<text name="tc_help_leaving_5" text="Az elbocsátás azonnal véget vet a munkás munkaviszonyának. Felmondasz, és két év szolgálati idő után szintén elbocsátasz, mindkettőt a szolgálati idő hosszával arányosan. A többi alkalmazottnak ez nem fog tetszeni. Az a dolgozó, aki hibázik (elrontott munka, általa okozott közúti baleset, felborított pótkocsi, jogosnak ítélt elsodródási panasz vagy 80% minőség alatti munka), a beérkezett üzenetekből figyelmeztetést kaphat, ami rontja a morálját; ha elnézed, kicsit javul. Egy figyelmeztetés egy év után lejár. Háromnál az elbocsátás nem kerül semmibe, és a többiek sem bánják." />
 		<text name="tc_help_office_title" text="Az irodai adminisztrátor" />
 		<text name="tc_help_office_1" text="Az irodai adminisztrátor kezeli a számlázást és a hitelkezelést. Alkalmazz egyet a Személyek fülről: havi fizetést kapnak, mint bármelyik munkás, de soha nem mennek el munkából." />
 		<text name="tc_help_office_2_title" text="Mit csinálnak" />
@@ -2760,7 +2773,7 @@
 		<text name="tc_help_spots_4_title" text="Gazdák udvarai" />
 		<text name="tc_help_spots_4" text="Egy olyan gazda udvarába helyezve, amelyiknek nincs játékosa (csak a házigazda vagy az adminisztrátor), egy hely vagy ülés az adott udvar gazdájának jár." />
 		<text name="tc_help_spots_5_title" text="Beszélgetés a személyzettel" />
-		<text name="tc_help_spots_5" text="Menj oda valakihez a személyzetedből egy helyen vagy ülésen, és nyomd meg az aktiváló gombot, hogy válts pár szót. A nap első beszélgetése kicsit javítja egy dolgozó morálját; a kölcsönzött munkások és az irodai személyzet csak beszélgetnek. A megyei kiállításon ugyanígy beszélhetsz a ring körül azokkal, akiknek szabadnapot adtál." />
+		<text name="tc_help_spots_5" text="Menj oda valakihez a személyzetedből egy helyen vagy ülésen, és nyomd meg az aktiváló gombot, hogy válts pár szót. A nap első beszélgetése kicsit javítja egy dolgozó morálját; a kölcsönzött munkások és az irodai személyzet csak beszélgetnek. A megyei kiállításon ugyanígy beszélhetsz a ring körül azokkal, akiknek szabadnapot adtál. Az udvaron el is bocsáthatsz egy dolgozót: megmondja, mennyivel tartoznál neki, mint az Elbocsátásnál." />
 		<text name="tc_help_signs_title" text="Táblák és logó" />
 		<text name="tc_help_signs_1" text="Mutassa be cégét a szabadon álló cégtáblával (1,8 m vagy 3,6 m négyzet alakú) vagy a cégfali táblával (1,5 m vagy 3 m négyzet alakú, 1, 3 vagy 6 m magasságban) az építési menü Vállalkozó fülén." />
 		<text name="tc_help_signs_2_title" text="Az Ön logója" />
@@ -2959,6 +2972,24 @@
 		<text name="tc_yardTalk_staffThanks_1" text="Úgy lesz." />
 		<text name="tc_yardTalk_staffThanks_2" text="Köszi, jólesik." />
 		<text name="tc_yardTalk_staffThanks_3" text="Jó hallani, köszi." />
+		<text name="tc_yardTalk_optionLetGo" text="Beszélnünk kell..." />
+		<text name="tc_yardTalk_optionLetGoYes" text="Elbocsátalak." />
+		<text name="tc_yardTalk_optionLetGoNo" text="Felejtsd el." />
+		<text name="tc_yardTalk_letGoNotice_1" text="Elbocsátasz? %s teljes év után itt %s-tal tartozol %s hét felmondási időért." />
+		<text name="tc_yardTalk_letGoNotice_2" text="Ennyi volt? %s éve vagyok itt. Az %s, %s hét felmondási időért." />
+		<text name="tc_yardTalk_letGoRedundancy_1" text="%s év után? Akkor %s-tal tartozol: %s hét felmondási idő és %s végkielégítés." />
+		<text name="tc_yardTalk_letGoRedundancy_2" text="%s évet adtam neked. Az %s, %s hét felmondási idővel és %s végkielégítéssel." />
+		<text name="tc_yardTalk_letGoLeaving_1" text="Úgyis megyek. Ha most elengedsz, az %s a hátralévő %s hét felmondási időért." />
+		<text name="tc_yardTalk_letGoLeavingNow_1" text="Úgyis befejezem. Nem tartozol nekem többel." />
+		<text name="tc_yardTalk_letGoDismissed_1" text="Három figyelmeztetés, mi? Tudom. Nem vitatkozom." />
+		<text name="tc_yardTalk_letGoDismissed_2" text="Azt hiszem, megérdemeltem. Akkor nem tartozol semmivel." />
+		<text name="tc_yardTalk_letGoWait_1" text="Na jó..." />
+		<text name="tc_yardTalk_letGoDone_1" text="Rendben. Összeszedem a cuccaimat." />
+		<text name="tc_yardTalk_letGoDone_2" text="Erre nem számítottam. Hát, sok sikert." />
+		<text name="tc_yardTalk_letGoDone_3" text="A te veszteséged. Megyek." />
+		<text name="tc_yardTalk_letGoCant_1" text="Most ne. Intézd el az irodából." />
+		<text name="tc_yardTalk_letGoKept_1" text="Fú. Megijesztettél." />
+		<text name="tc_yardTalk_letGoKept_2" text="Na jó... akkor visszamegyek dolgozni." />
 		<text name="tc_yardTalk_farmerCurt_1" text="Á. Te vagy az. Nincs mit mondanom neked." />
 		<text name="tc_yardTalk_farmerCurt_2" text="Van képed idejönni." />
 		<text name="tc_yardTalk_farmerCurt_3" text="Dolgom van. Tűnj el az udvaromról." />

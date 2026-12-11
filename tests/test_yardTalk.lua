@@ -2,7 +2,8 @@
 -- day's morale lift for a worker (none for temps and office staff), the
 -- day's opinion lift for a farmer up to the chat ceiling, a curt farmer,
 -- "any work going?" once a day, taking on a favour or offer in a
--- conversation, the save, a deleted farm and a retired farmer; the lines a
+-- conversation, letting a worker go in one (210), the save, a deleted farm
+-- and a retired farmer; the lines a
 -- conversation picks (by key) and what it asks the server; the request
 -- event; and what Shift+R sets up.
 --
@@ -29,9 +30,13 @@ local function setup()
 
     TheContractorWorker = { STATUS = { IDLE = "idle", ASSIGNED = "assigned", SHOW = "atShow" } }
     TheContractorJob = { STATE = { OFFERED = 1, NEGOTIATING = 2, ACCEPTED = 3, DECLINED = 4 } }
+    world.releaseCost = { years = 1, noticeWeeks = 1, noticePay = 300, redundancyWeeks = 0, redundancyPay = 0,
+        total = 300 }
     TheContractorStaff = {
         isTemp = function(worker) return worker.agency ~= nil end,
         getListName = function(worker) return worker.name end,
+        getReleaseCost = function() return world.releaseCost end,
+        formatWeeks = function(weeks) return tostring(weeks) end,
     }
     TheContractorWorkingHours = {
         getNow = function() return world.now or 600 end,
@@ -68,11 +73,27 @@ local function setup()
     world:addRelationships()
     world.companies = { [1] = true }
     tc.Company = { hasCompany = function(_, farmId) return world.companies[farmId] == true end }
+    local function isLeaving(worker) return worker.leaving == true end
     world.workers = {
-        [WORKER_ID] = { id = WORKER_ID, farmId = 1, name = "Worker", status = "idle", morale = 60 },
-        [TEMP_ID] = { id = TEMP_ID, farmId = 1, name = "Temp", status = "idle", morale = 60, agency = {} },
+        [WORKER_ID] = { id = WORKER_ID, farmId = 1, name = "Worker", status = "idle", morale = 60,
+            isLeaving = isLeaving },
+        [TEMP_ID] = { id = TEMP_ID, farmId = 1, name = "Temp", status = "idle", morale = 60, agency = {},
+            isLeaving = isLeaving },
     }
-    tc.Staff = { workersByFarm = { [1] = world.workers } }
+    -- 210: let go as Staff:releaseWorker does (refusing temps and drivers).
+    world.released = {}
+    tc.Staff = {
+        workersByFarm = { [1] = world.workers },
+        releaseWorker = function(_, farmId, workerId)
+            local worker = world.workers[workerId]
+            if farmId ~= 1 or worker == nil or worker.agency ~= nil or worker.status == "driving" then
+                return false
+            end
+            table.insert(world.released, { farmId = farmId, workerId = workerId })
+            world.workers[workerId] = nil
+            return true
+        end,
+    }
     tc.Office = {
         getMemberById = function(_, farmId, id)
             return (farmId == 1 and id == OFFICE_ID) and { id = OFFICE_ID, name = "Office" } or nil
@@ -159,6 +180,23 @@ test("temps and office staff chat for nothing; someone not about, or another far
     world.workers[WORKER_ID].status = "atShow"
     assertEquals(yardTalk:handleRequest(1, R.STAFF, WORKER_ID), A.OK)
     assertEquals(#world.moraleLifts, 1)
+end)
+
+test("letting a worker go in a chat lets them go on the server; temps, office staff, drivers and other farms' can't be", function()
+    local world = setup()
+    local yardTalk = world.yardTalk
+    assertEquals(yardTalk:handleRequest(1, R.RELEASE, TEMP_ID), A.CANT_RELEASE, "a temp's booking runs its length")
+    assertEquals(yardTalk:handleRequest(1, R.RELEASE, OFFICE_ID), A.NOT_HERE, "office staff aren't workers")
+    assertEquals(yardTalk:handleRequest(2, R.RELEASE, WORKER_ID), A.NOT_HERE, "another farm's")
+    world.workers[WORKER_ID].status = "driving"
+    assertEquals(yardTalk:handleRequest(1, R.RELEASE, WORKER_ID), A.CANT_RELEASE, "out driving")
+    assertEquals(#world.released, 0)
+    world.workers[WORKER_ID].status = "idle"
+    assertEquals(yardTalk:handleRequest(1, R.RELEASE, WORKER_ID), A.RELEASED)
+    assertEquals(#world.released, 1)
+    assertEquals(world.released[1].workerId, WORKER_ID)
+    assertEquals(world.released[1].farmId, 1)
+    assertEquals(yardTalk:handleRequest(1, R.RELEASE, WORKER_ID), A.NOT_HERE, "gone")
 end)
 
 -- Farmers ----------------------------------------------------------------------------------------------
@@ -325,6 +363,23 @@ test("a greeting for the staff member's mood or place, and a farmer's for how th
         "talkAutumn,talkAuction")
 end)
 
+test("a permanent worker in the yard can be let go, quoting what they're owed as the release dialog does", function()
+    setup()
+    assertEquals(TCYardTalk.canLetGo({}), true)
+    assertEquals(TCYardTalk.canLetGo({ isLate = true }), true, "kept on after hours")
+    assertEquals(TCYardTalk.canLetGo({ isTemp = true }), false)
+    assertEquals(TCYardTalk.canLetGo({ isOffice = true }), false)
+    assertEquals(TCYardTalk.canLetGo({ atShow = true }), false)
+
+    assertEquals(TCYardTalk.getLetGoLine(false, { total = 300, redundancyPay = 0 }), "letGoNotice")
+    assertEquals(TCYardTalk.getLetGoLine(false, { total = 900, redundancyPay = 600 }), "letGoRedundancy")
+    assertEquals(TCYardTalk.getLetGoLine(true, { total = 200, redundancyPay = 0 }), "letGoLeaving")
+    assertEquals(TCYardTalk.getLetGoLine(true, { total = 0, redundancyPay = 0 }), "letGoLeavingNow")
+    -- 211: on a third strike, whether leaving or not.
+    assertEquals(TCYardTalk.getLetGoLine(false, { total = 0, redundancyPay = 0, dismissed = true }), "letGoDismissed")
+    assertEquals(TCYardTalk.getLetGoLine(true, { total = 0, redundancyPay = 0, dismissed = true }), "letGoDismissed")
+end)
+
 test("every line a conversation can say has its text", function()
     local world = setup()
     for name, count in pairs(TCYardTalk.LINES) do
@@ -337,7 +392,7 @@ test("every line a conversation can say has its text", function()
         assertTrue(TCYardTalk.LINES[name] ~= nil, name)
     end
     for _, key in ipairs({ "prompt", "optionKeepItUp", "optionSeeYou", "optionAsk", "optionBye", "optionYes",
-        "optionNotYet" }) do
+        "optionNotYet", "optionLetGo", "optionLetGoYes", "optionLetGoNo" }) do
         assertTrue(world.texts["tc_yardTalk_" .. key] ~= nil, key)
     end
 end)
@@ -393,7 +448,7 @@ test("a worker's greeting is their mood's and the chat's noted; Keep it up gets 
     TCYardTalkWorld.talkToStaff(WORKER_ID)
     assertEquals(world.requests[1].request, R.STAFF)
     assertEquals(last(world).text, "tc_yardTalk_staffHappy_1")
-    assertEquals(#last(world).options, 2)
+    assertEquals(#last(world).options, 3, "and letting them go")
     last(world).onAnswer(1)
     assertEquals(last(world).text, "tc_yardTalk_staffThanks_1")
     assertEquals(#world.moraleLifts, 1)
@@ -402,6 +457,46 @@ test("a worker's greeting is their mood's and the chat's noted; Keep it up gets 
     assertEquals(last(world).text, "tc_yardTalk_staffOffice_1")
     TCYardTalkWorld.talkToStaff(WORKER_ID, { atShow = true })
     assertEquals(last(world).text, "tc_yardTalk_staffShow_1")
+end)
+
+test("a permanent worker's chat offers letting them go: they quote what they're owed, Yes lets them go, Forget it doesn't", function()
+    local world = setupConversation()
+    -- Temps, office staff and the show's ringside: Keep it up and See you only.
+    TCYardTalkWorld.talkToStaff(TEMP_ID)
+    assertEquals(#last(world).options, 2)
+    TCYardTalkWorld.talkToStaff(OFFICE_ID)
+    assertEquals(#last(world).options, 2)
+    TCYardTalkWorld.talkToStaff(WORKER_ID, { atShow = true })
+    assertEquals(#last(world).options, 2)
+
+    TCYardTalkWorld.talkToStaff(WORKER_ID)
+    assertEquals(last(world).options[3], "tc_yardTalk_optionLetGo")
+    last(world).onAnswer(3)
+    assertEquals(last(world).text, "tc_yardTalk_letGoNotice_1")
+    assertEquals(last(world).options[1], "tc_yardTalk_optionLetGoYes")
+    last(world).onAnswer(2)
+    assertEquals(last(world).text, "tc_yardTalk_letGoKept_1")
+    assertEquals(#world.released, 0, "Forget it lets nobody go")
+
+    -- Owed redundancy, and already leaving: their own quotes.
+    world.releaseCost = { years = 3, noticeWeeks = 3, noticePay = 900, redundancyWeeks = 3, redundancyPay = 900,
+        total = 1800 }
+    TCYardTalkWorld.talkToStaff(WORKER_ID)
+    last(world).onAnswer(3)
+    assertEquals(last(world).text, "tc_yardTalk_letGoRedundancy_1")
+    world.workers[WORKER_ID].leaving = true
+    world.releaseCost = { years = 3, noticeWeeks = 0, noticePay = 0, redundancyWeeks = 0, redundancyPay = 0,
+        total = 0 }
+    TCYardTalkWorld.talkToStaff(WORKER_ID)
+    last(world).onAnswer(3)
+    assertEquals(last(world).text, "tc_yardTalk_letGoLeavingNow_1")
+
+    local before = #world.requests
+    last(world).onAnswer(1)
+    assertEquals(world.requests[before + 1].request, R.RELEASE)
+    assertEquals(world.requests[before + 1].personId, WORKER_ID)
+    assertEquals(#world.released, 1)
+    assertEquals(last(world).text, "tc_yardTalk_letGoDone_1")
 end)
 
 test("a fallen-out farmer is curt; one with nothing to raise offers Any work going, which asks the server", function()

@@ -80,6 +80,7 @@ local function setup()
     world:load("src/business/Settings.lua")
     world:load("src/business/RandomEvents.lua")
     world:load("src/business/Claims.lua")
+    world:load("src/business/Strikes.lua")
     world:load("src/business/SprayDrift.lua")
 
     world.workers, world.messages, world.notices, world.removedNotices = {}, {}, {}, {}
@@ -120,6 +121,13 @@ local function setup()
             for _, worker in ipairs(workers) do
                 table.insert(world.morale, { workerId = worker.id, delta = delta })
             end
+        end,
+    }
+    -- 211: the strike questions asked.
+    world.messUps = {}
+    tc.Strikes = {
+        onMessUp = function(_, farmId, workerId, reason, args)
+            table.insert(world.messUps, { farmId = farmId, workerId = workerId, reason = reason, args = args })
         end,
     }
     tc.Logbook = {
@@ -316,6 +324,7 @@ test("cleared: the notice comes down, nothing else", function()
     assertEquals(#world.money, 0)
     assertEquals(#world.reputation, 0)
     assertEquals(#world.morale, 0)
+    assertEquals(#world.messUps, 0, "no strike for a complaint cleared")
     assertEquals(#world.logClaims, 0)
     assertEquals(#world.removedNotices, 1)
     assertEquals(world.messages[2].bodyKey, "tc_sprayDrift_clearedBodyCalm")
@@ -350,6 +359,9 @@ test("upheld, insured: the excess, on the history and logbook, reputation and mo
     assertEquals(tc.Claims:getRecentClaimCount(1), 1)
     assertEquals(world.reputation[1], -12)
     assertEquals(world.morale[1].delta, TheContractorSprayDrift.MORALE_UPHELD)
+    -- 211: and the farm's asked about a strike for the sprayer.
+    assertEquals(#world.messUps, 1)
+    assertEquals(world.messUps[1].reason, TheContractorStrikes.REASON.SPRAY_DRIFT)
     assertEquals(world.logClaims[1].claim.cause, "sprayDrift")
     assertEquals(world.messages[2].bodyKey, "tc_sprayDrift_upheldBodyInsured")
 end)

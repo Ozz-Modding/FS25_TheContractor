@@ -11,6 +11,8 @@
 --     "Any work going?" rolls once a farm per farmer per day (rollOffer, 171's
 --     roll too), and Yes to their favour or offer accepts it as the Inbox
 --     does.
+--   Letting go (210): a worker of the farm's let go as the Staff tab does
+--     (Staff:releaseWorker, which refuses temps and anyone driving).
 --
 -- Server only: talked = { farmId -> { personKey ("w<id>"/"f<id>") -> day } },
 -- asked = { farmId -> { farmerId -> day } }, days monotonic. Only today's
@@ -117,6 +119,8 @@ function TheContractorYardTalk:handleRequest(farmId, request, personId, extra)
         return self:ask(farmId, personId)
     elseif request == REQUEST.ACCEPT then
         return self:accept(farmId, personId, extra.jobId, extra.playerName)
+    elseif request == REQUEST.RELEASE then
+        return self:release(farmId, personId), 0
     end
     return ANSWER.NOT_HERE, 0
 end
@@ -151,6 +155,23 @@ function TheContractorYardTalk:talkToStaff(farmId, personId)
         TCLog.info("TheContractor: farm %d talked to worker %d (%s), first today", farmId, worker.id, worker.name)
     end
     return ANSWER.OK
+end
+
+-- 210: lets a worker of the farm's go, as the Staff tab does (what they're
+-- owed worked out again now, so a quote gone stale charges today's). Office
+-- staff aren't workers: not here.
+function TheContractorYardTalk:release(farmId, personId)
+    local tc = getTC()
+    local farmWorkers = tc.Staff.workersByFarm[farmId]
+    local worker = farmWorkers ~= nil and farmWorkers[personId] or nil
+    if worker == nil then
+        return ANSWER.NOT_HERE
+    end
+    if TheContractorStaff.isTemp(worker) or not tc.Staff:releaseWorker(farmId, personId) then
+        return ANSWER.CANT_RELEASE
+    end
+    TCLog.info("TheContractor: farm %d let worker %d go in a chat", farmId, personId)
+    return ANSWER.RELEASED
 end
 
 function TheContractorYardTalk:talkToFarmer(farmId, personId)

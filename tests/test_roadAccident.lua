@@ -76,6 +76,7 @@ local function setup()
     world:load("src/business/Settings.lua")
     world:load("src/business/RandomEvents.lua")
     world:load("src/business/Claims.lua")
+    world:load("src/business/Strikes.lua")
     world:load("src/business/RoadAccident.lua")
 
     world.workers, world.messages, world.notices, world.removedNotices = {}, {}, {}, {}
@@ -128,6 +129,13 @@ local function setup()
             for _, worker in ipairs(workers) do
                 table.insert(world.morale, { workerId = worker.id, delta = delta })
             end
+        end,
+    }
+    -- 211: the strike questions asked.
+    world.messUps = {}
+    tc.Strikes = {
+        onMessUp = function(_, farmId, workerId, reason, args)
+            table.insert(world.messUps, { farmId = farmId, workerId = workerId, reason = reason, args = args })
         end,
     }
     tc.Logbook = {
@@ -378,6 +386,10 @@ test("our fault, insured: damage, morale, reputation now; the excess later, on t
     assertTrue(incident.data.atFault)
     assertTrue(trailer.damage > 0, "the trailer's damaged")
     assertEquals(world.morale[1].delta, TheContractorRoadAccident.MORALE_AT_FAULT)
+    -- 211: and the farm's asked about a strike for the driver.
+    assertEquals(#world.messUps, 1)
+    assertEquals(world.messUps[1].reason, TheContractorStrikes.REASON.ROAD_ACCIDENT)
+    assertEquals(world.messUps[1].workerId, world.morale[1].workerId)
     assertEquals(world.reputation[1], -12)
     assertEquals(#world.money, 0, "the claim isn't in yet")
     assertEquals(world.messages[1].bodyKey, "tc_roadAccident_" .. incident.data.scenario .. "_atFaultBody")
@@ -435,6 +447,7 @@ test("their fault: no money until it's paid, then exactly the estimate; no moral
     assertTrue(trailer.damage > 0, "the trailer's damaged")
     assertEquals(#world.morale, 0)
     assertEquals(#world.reputation, 0)
+    assertEquals(#world.messUps, 0, "no strike for someone else's fault")
     assertEquals(incident.stage, "assessed")
 
     world:nextDay()

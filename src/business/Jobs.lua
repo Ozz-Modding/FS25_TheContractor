@@ -1981,6 +1981,10 @@ function TheContractorJobs:completeJob(job, isForced, courseFinished)
     if not isOwnField and not isPostedJob then
         g_currentMission.TheContractor.Claims:rollForJob(job)
     end
+    -- 211: a crew whose work fell short may be in for a strike.
+    if not isOwnField and g_currentMission.TheContractor.Strikes ~= nil then
+        g_currentMission.TheContractor.Strikes:onJobCompleted(job)
+    end
 
     job:transitionTo(TheContractorJob.STATE.COMPLETED)
 

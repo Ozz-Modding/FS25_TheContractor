@@ -104,6 +104,7 @@ local function setup()
     world:load("src/business/Inbox.lua")
     world:load("src/business/Worker.lua")
     world:load("src/business/Staff.lua")
+    world:load("src/business/Strikes.lua")
     world:load("src/business/Training.lua")
     world:load("src/business/Holidays.lua")
     world:load("src/business/WorkingHours.lua")
@@ -519,7 +520,7 @@ test("withdrawn on its own before the day: off sick through it, a holiday on it,
     tc.WorkingHours = TheContractorWorkingHours.new()
     tc.Finances = { recordWages = function() end }
     local noop = { refreshNotices = function() end, removeMessagesFor = function() end, onWorkerGone = function() end }
-    tc.Holidays, tc.Training, tc.PayReviews, tc.Poaching = noop, noop, noop, noop
+    tc.Holidays, tc.Training, tc.PayReviews, tc.Poaching, tc.Strikes = noop, noop, noop, noop, noop
     TCWorkerRetiredEvent = { new = function() return {} end, showNotification = function() end }
     tc.Staff:retireWorker(2, 3)
     assertEquals(tc.Staff:getWorker(2, 3), nil)

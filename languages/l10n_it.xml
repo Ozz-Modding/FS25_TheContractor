@@ -2313,6 +2313,19 @@
 		<text name="tc_staff_releaseConfirmRedundancy" text="Licenziare %s dal tuo organico? Dopo %d anni di servizio, dovrai pagargli %s: %s in sostituzione di %s settimane di preavviso e %s indennità di licenziamento. Il resto del personale non ne sarà contento. Questa operazione è irreversibile." />
 		<text name="tc_staff_releaseConfirmLeaving" text="Licenziare %s ora? Se ne andrà subito, quindi pagherai solo %s per il preavviso di %s settimane. Il resto del personale non ne sarà contento. Questa operazione non può essere annullata." />
 		<text name="tc_staff_releaseConfirmLeavingNow" text="Licenziare %s ora? Se ne andrà non appena tornerà, quindi non ci sarà altro da pagare. Il resto del personale non ne sarà contento. Questa operazione non può essere annullata." />
+		<text name="tc_strike_title" text="Richiamo per %s?" />
+		<text name="tc_strike_body_botch" text="%s ha fatto male il lavoro di %s sul campo %s, e il cliente ha chiesto un risarcimento. Dargli un richiamo? Finora ne ha %s, e con %s può essere licenziato senza pagare nulla. Un richiamo scade dopo un anno." />
+		<text name="tc_strike_body_roadAccident" text="%s ha causato un incidente stradale tornando dal campo %s. Dargli un richiamo? Finora ne ha %s, e con %s può essere licenziato senza pagare nulla. Un richiamo scade dopo un anno." />
+		<text name="tc_strike_body_tippedTrailer" text="%s ha ribaltato un rimorchio sul campo %s. Dargli un richiamo? Finora ne ha %s, e con %s può essere licenziato senza pagare nulla. Un richiamo scade dopo un anno." />
+		<text name="tc_strike_body_sprayDrift" text="Un reclamo per deriva dell'irrorazione sul lavoro di %s sul campo %s è stato accolto. Dargli un richiamo? Finora ne ha %s, e con %s può essere licenziato senza pagare nulla. Un richiamo scade dopo un anno." />
+		<text name="tc_strike_body_quality" text="%s: il lavoro di %s a %s ha ottenuto solo il %s%% di qualità. Dargli un richiamo? Finora ne ha %s, e con %s può essere licenziato senza pagare nulla. Un richiamo scade dopo un anno." />
+		<text name="tc_strike_giveButton" text="Dai un richiamo" />
+		<text name="tc_strike_letGoButton" text="Lascia correre" />
+		<text name="tc_strike_chip" text="Richiami %d/%d" />
+		<text name="tc_strike_askedNotice" text="%s può ricevere un richiamo: vedi la posta in arrivo." />
+		<text name="tc_strike_givenNotice" text="%s ha ricevuto un richiamo (%d di %d)." />
+		<text name="tc_strike_finalNotice" text="%s ha ricevuto un richiamo (%d di %d): ora può essere licenziato senza pagare nulla." />
+		<text name="tc_staff_releaseConfirmDismissed" text="Licenziare %s? Ha %d richiami, quindi non c'è nulla da pagare e il resto del personale non avrà da ridire. Non si può annullare." />
 		<text name="tc_pay_requestTitle" text="Revisione salariale: %s" />
 		<text name="tc_pay_requestBody" text="%s vorrebbe un aumento di stipendio. Attualmente viene pagato %s al mese e vorrebbe %s dopo %d anni di servizio. Potresti accettare, venirgli incontro a %s, oppure rifiutare. Rifiutare o non rispondere non sarà ben accolto e i dipendenti pagati meno di quanto si aspettano saranno insoddisfatti. L'aumento decorre dal prossimo ciclo di pagamenti." />
 		<text name="tc_pay_agreeButton" text="Accetta" />
@@ -2694,7 +2707,7 @@
 		<text name="tc_help_leaving_4_title" text="Rivali" />
 		<text name="tc_help_leaving_4" text="In vista del raccolto, un appaltatore concorrente potrebbe offrire uno stipendio più alto a uno dei vostri migliori dipendenti. Pareggiate l'offerta e rimarranno, altrimenti non fate nulla e molto probabilmente accetteranno." />
 		<text name="tc_help_leaving_5_title" text="Licenziamento" />
-		<text name="tc_help_leaving_5" text="Il licenziamento pone fine al rapporto di lavoro di un dipendente immediatamente. Dovrete pagare il preavviso e, dopo due anni di servizio, anche l'indennità di licenziamento, entrambe calcolate in base all'anzianità di servizio. Il resto del personale non ne sarà contento." />
+		<text name="tc_help_leaving_5" text="Il licenziamento pone fine al rapporto di lavoro di un dipendente immediatamente. Dovrete pagare il preavviso e, dopo due anni di servizio, anche l'indennità di licenziamento, entrambe calcolate in base all'anzianità di servizio. Il resto del personale non ne sarà contento. Un lavoratore che sbaglia (un lavoro fatto male, un incidente stradale causato da lui, un rimorchio ribaltato, un reclamo per deriva accolto o un lavoro sotto l'80% di qualità) può ricevere un richiamo dalla posta in arrivo, che ne abbassa il morale; lasciar correre lo alza un po'. Un richiamo scade dopo un anno. Con tre, licenziarlo non costa nulla e agli altri non importa." />
 		<text name="tc_help_office_title" text="L'amministratore d'ufficio" />
 		<text name="tc_help_office_1" text="Un amministratore d'ufficio si occupa della fatturazione e del controllo del credito. Assumetene uno dalla scheda Persone: riceverà uno stipendio mensile come qualsiasi altro dipendente, ma non dovrà mai recarsi sul posto di lavoro." />
 		<text name="tc_help_office_2_title" text="Cosa fanno" />
@@ -2760,7 +2773,7 @@
 		<text name="tc_help_spots_4_title" text="Cortili degli agricoltori" />
 		<text name="tc_help_spots_4" text="Se posizionato nel cortile di un agricoltore non di proprietà di alcun giocatore (solo host o amministratore), un posto o una sedia è destinato all'agricoltore di quel cortile." />
 		<text name="tc_help_spots_5_title" text="Parlare con il personale" />
-		<text name="tc_help_spots_5" text="Avvicinati a qualcuno del tuo personale su un posto o una sedia e premi il tasto di attivazione per scambiare due parole. La prima chiacchierata del giorno alza un po' il morale di un operaio; i lavoratori interinali e il personale d'ufficio chiacchierano e basta. Alla fiera della contea puoi parlare allo stesso modo con il personale a cui hai dato il giorno libero, intorno al ring." />
+		<text name="tc_help_spots_5" text="Avvicinati a qualcuno del tuo personale su un posto o una sedia e premi il tasto di attivazione per scambiare due parole. La prima chiacchierata del giorno alza un po' il morale di un operaio; i lavoratori interinali e il personale d'ufficio chiacchierano e basta. Alla fiera della contea puoi parlare allo stesso modo con il personale a cui hai dato il giorno libero, intorno al ring. Nel cortile puoi anche licenziare un lavoratore: ti dice quanto gli dovresti, come con Licenzia." />
 		<text name="tc_help_signs_title" text="Insegne e il tuo logo" />
 		<text name="tc_help_signs_1" text="Metti in mostra la tua azienda con l'insegna aziendale autoportante (1,8 m o 3,6 m quadrati) o l'insegna aziendale a parete (1,5 m o 3 m quadrati, a 1, 3 o 6 m di altezza), disponibili nella scheda &quot;Appaltatore&quot; del menu &quot;Costruzione&quot;." />
 		<text name="tc_help_signs_2_title" text="Il tuo logo" />
@@ -2959,6 +2972,24 @@
 		<text name="tc_yardTalk_staffThanks_1" text="Senz'altro." />
 		<text name="tc_yardTalk_staffThanks_2" text="Grazie, lo apprezzo." />
 		<text name="tc_yardTalk_staffThanks_3" text="Fa piacere sentirlo, grazie." />
+		<text name="tc_yardTalk_optionLetGo" text="Dobbiamo parlare..." />
+		<text name="tc_yardTalk_optionLetGoYes" text="Ti lascio andare." />
+		<text name="tc_yardTalk_optionLetGoNo" text="Lascia perdere." />
+		<text name="tc_yardTalk_letGoNotice_1" text="Mi licenzi? Dopo %s anno/i pieno/i qui, mi devi %s per %s settimana/e di preavviso." />
+		<text name="tc_yardTalk_letGoNotice_2" text="Quindi è finita? Sono qui da %s anno/i. Fanno %s, per %s settimana/e di preavviso." />
+		<text name="tc_yardTalk_letGoRedundancy_1" text="Dopo %s anni? Allora mi devi %s: %s settimane di preavviso e %s di indennità." />
+		<text name="tc_yardTalk_letGoRedundancy_2" text="Ti ho dato %s anni. Fanno %s, con %s settimane di preavviso e %s di indennità di licenziamento." />
+		<text name="tc_yardTalk_letGoLeaving_1" text="Me ne vado comunque. Se mi lasci andare ora sono %s per le %s settimana/e di preavviso che mi restano." />
+		<text name="tc_yardTalk_letGoLeavingNow_1" text="Stavo finendo comunque. Non mi devi altro." />
+		<text name="tc_yardTalk_letGoDismissed_1" text="Tre richiami, eh? Lo so. Non discuto." />
+		<text name="tc_yardTalk_letGoDismissed_2" text="Me la sono cercata, immagino. Non mi devi nulla, allora." />
+		<text name="tc_yardTalk_letGoWait_1" text="Va bene..." />
+		<text name="tc_yardTalk_letGoDone_1" text="D'accordo. Prendo le mie cose." />
+		<text name="tc_yardTalk_letGoDone_2" text="Non me l'aspettavo. Buona fortuna, allora." />
+		<text name="tc_yardTalk_letGoDone_3" text="Peggio per te. Me ne vado." />
+		<text name="tc_yardTalk_letGoCant_1" text="Non ora. Sistemalo dall'ufficio." />
+		<text name="tc_yardTalk_letGoKept_1" text="Uff. Mi hai fatto preoccupare." />
+		<text name="tc_yardTalk_letGoKept_2" text="Va bene... torno al lavoro, allora." />
 		<text name="tc_yardTalk_farmerCurt_1" text="Ah. Sei tu. Non ho niente da dirti." />
 		<text name="tc_yardTalk_farmerCurt_2" text="Hai un bel coraggio a farti vedere qui." />
 		<text name="tc_yardTalk_farmerCurt_3" text="Ho da fare. Fuori dalla mia aia." />

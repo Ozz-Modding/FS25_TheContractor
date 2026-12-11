@@ -1010,6 +1010,8 @@ function TheContractorStaff:onPeriodChanged()
     -- 058: anniversary pay reviews, after the drift (which ran on last
     -- month's pay) and the quit rolls, so nobody leaving asks.
     g_currentMission.TheContractor.PayReviews:onPeriodChanged()
+    -- 211: strikes a year old lapse.
+    g_currentMission.TheContractor.Strikes:onPeriodChanged()
     -- 054: ready workers may ask for training.
     g_currentMission.TheContractor.Training:onPeriodChanged()
 end
@@ -1224,6 +1226,8 @@ function TheContractorStaff:onWorkerGone(farmId, workerId)
     tc.Training:removeMessagesFor(farmId, workerId)
     -- 058: and any pay review.
     tc.PayReviews:removeMessagesFor(farmId, workerId)
+    -- 211: and any strike question.
+    tc.Strikes:removeMessagesFor(farmId, workerId)
     -- 083: and any rival's offer.
     tc.Poaching:onWorkerGone(farmId, workerId)
     -- 170: and any entry in the show's ploughing match.
@@ -1422,12 +1426,25 @@ function TheContractorStaff.getWeeklyPay(worker)
         Environment.PERIODS_IN_YEAR / TheContractorStaff.WEEKS_PER_YEAR
 end
 
+-- 056: weeks of notice for the player, "4" or "4.3".
+function TheContractorStaff.formatWeeks(weeks)
+    if math.abs(weeks - math.floor(weeks + 0.5)) < 0.05 then
+        return string.format("%d", math.floor(weeks + 0.5))
+    end
+    return string.format("%.1f", weeks)
+end
+
 -- What releasing the worker today costs. Every machine works it out the
 -- same way, so the confirm dialog shows what the server will charge.
 -- Returns { years, noticeWeeks, noticePay, redundancyWeeks, redundancyPay,
--- total }, pay in whole money.
+-- total, dismissed }, pay in whole money. 211: a worker on their last
+-- strike (TheContractorStrikes.isDismissable) is dismissed for nothing.
 function TheContractorStaff.getReleaseCost(worker)
     local years = TheContractorStaff.getYearsOfService(worker)
+    if TheContractorStrikes.isDismissable(worker) then
+        return { years = years, noticeWeeks = 0, noticePay = 0, redundancyWeeks = 0, redundancyPay = 0, total = 0,
+            dismissed = true }
+    end
     local weeklyPay = TheContractorStaff.getWeeklyPay(worker)
     local noticeWeeks = math.max(TheContractorStaff.NOTICE_MIN_WEEKS, math.min(TheContractorStaff.NOTICE_MAX_WEEKS,
         years))
@@ -1517,8 +1534,11 @@ function TheContractorStaff:releaseWorker(farmId, workerId)
         farmId, workerId, worker.name, cost.years, cost.noticeWeeks, cost.noticePay, cost.redundancyWeeks,
         cost.redundancyPay)
 
-    -- 056: the rest of the staff don't like seeing it.
-    g_currentMission.TheContractor.Morale:onColleagueReleased(farmId)
+    -- 056: the rest of the staff don't like seeing it, unless it was a
+    -- third strike (211).
+    if not cost.dismissed then
+        g_currentMission.TheContractor.Morale:onColleagueReleased(farmId)
+    end
 
     return true
 end
@@ -2072,6 +2092,8 @@ function TheContractorStaff.writeWorker(streamId, worker)
     TheContractorMorale.writeState(streamId, worker)
     -- 058.
     TheContractorPayReviews.writeState(streamId, worker)
+    -- 211.
+    TheContractorStrikes.writeState(streamId, worker)
     -- 091.
     TheContractorWorkshop.writeState(streamId, worker)
     -- 097.
@@ -2120,6 +2142,7 @@ function TheContractorStaff.readWorker(streamId)
     local trainingState = TheContractorTraining.readState(streamId)
     local morale, hiredPeriod = TheContractorMorale.readState(streamId)
     local expectedSalary = TheContractorPayReviews.readState(streamId)
+    local strikes = TheContractorStrikes.readState(streamId)
     local adsSkills, workshopRole = TheContractorWorkshop.readState(streamId)
     local dutyFrom, dutyArrive, dutyUntil, overtimeMinutes, overtimeOwed, breakUntil =
         TheContractorWorkingHours.readState(streamId)
@@ -2141,6 +2164,7 @@ function TheContractorStaff.readWorker(streamId)
     worker.morale = morale
     worker.hiredPeriod = hiredPeriod
     worker.expectedSalary = expectedSalary
+    worker.strikes = strikes
     worker.adsSkills = adsSkills
     worker.workshopRole = workshopRole
     worker.dutyFrom, worker.dutyArrive, worker.dutyUntil = dutyFrom, dutyArrive, dutyUntil
@@ -2228,6 +2252,8 @@ function TheContractorStaff.writeWorkerXML(xmlFile, key, worker)
     TheContractorMorale.writeXML(xmlFile, key, worker)
     -- 058.
     TheContractorPayReviews.writeXML(xmlFile, key, worker)
+    -- 211.
+    TheContractorStrikes.writeXML(xmlFile, key, worker)
     -- 091.
     TheContractorWorkshop.writeXML(xmlFile, key, worker)
     -- 097.
@@ -2353,6 +2379,8 @@ function TheContractorStaff.readWorkerXML(xmlFile, key, farmId)
     TheContractorMorale.readXML(xmlFile, key, worker)
     -- 058.
     TheContractorPayReviews.readXML(xmlFile, key, worker)
+    -- 211.
+    TheContractorStrikes.readXML(xmlFile, key, worker)
     -- 097.
     TheContractorWorkingHours.readXML(xmlFile, key, worker)
     -- 171: a candidate kept for a farm.

@@ -637,6 +637,8 @@ function TheContractorTippedTrailer:onTipped(incident)
     local worker = tc.Staff:getWorker(farmId, data.workerId)
     if worker ~= nil then
         tc.Morale:adjust(farmId, { worker }, TheContractorTippedTrailer.MORALE_PENALTY)
+        -- 211: a strike for it?
+        tc.Strikes:onMessUp(farmId, worker.id, TheContractorStrikes.REASON.TIPPED_TRAILER, { data.fieldId })
     end
     tc.Reputation:addReputation(farmId, -data.reputationPenalty)
 

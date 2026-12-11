@@ -2313,6 +2313,19 @@
 		<text name="tc_staff_releaseConfirmRedundancy" text="%s entlassen? Nach %d vollen Dienstjahren zahlst du %s: %s für %s Wochen Kündigungsfrist und %s Abfindung. Die Belegschaft reagiert negativ. Die Entscheidung ist endgültig." />
 		<text name="tc_staff_releaseConfirmLeaving" text="%s sofort entlassen? Die Kündigung liegt bereits vor. Für die restliche Frist zahlst du %s (%s Wochen). Die Belegschaft reagiert negativ. Die Entscheidung ist endgültig." />
 		<text name="tc_staff_releaseConfirmLeavingNow" text="%s sofort entlassen? Der Austritt ist für die Rückkehr vorgesehen. Es entstehen keine weiteren Kosten. Die Belegschaft reagiert negativ. Die Entscheidung ist endgültig." />
+		<text name="tc_strike_title" text="Verwarnung für %s?" />
+		<text name="tc_strike_body_botch" text="%s hat den Auftrag %s auf Feld %s verpfuscht, und der Kunde hat Schadenersatz gefordert. Eine Verwarnung erteilen? Bisher sind es %s, und bei %s ist eine Entlassung ohne Zahlung möglich. Eine Verwarnung verfällt nach einem Jahr." />
+		<text name="tc_strike_body_roadAccident" text="%s hat auf dem Rückweg von Feld %s einen Verkehrsunfall verschuldet. Eine Verwarnung erteilen? Bisher sind es %s, und bei %s ist eine Entlassung ohne Zahlung möglich. Eine Verwarnung verfällt nach einem Jahr." />
+		<text name="tc_strike_body_tippedTrailer" text="%s hat auf Feld %s einen Anhänger umgekippt. Eine Verwarnung erteilen? Bisher sind es %s, und bei %s ist eine Entlassung ohne Zahlung möglich. Eine Verwarnung verfällt nach einem Jahr." />
+		<text name="tc_strike_body_sprayDrift" text="Einer Beschwerde über Abdrift bei der Arbeit von %s auf Feld %s wurde stattgegeben. Eine Verwarnung erteilen? Bisher sind es %s, und bei %s ist eine Entlassung ohne Zahlung möglich. Eine Verwarnung verfällt nach einem Jahr." />
+		<text name="tc_strike_body_quality" text="%s: Der Auftrag %s bei %s erreichte nur %s%% Qualität. Eine Verwarnung erteilen? Bisher sind es %s, und bei %s ist eine Entlassung ohne Zahlung möglich. Eine Verwarnung verfällt nach einem Jahr." />
+		<text name="tc_strike_giveButton" text="Verwarnung erteilen" />
+		<text name="tc_strike_letGoButton" text="Durchgehen lassen" />
+		<text name="tc_strike_chip" text="Verwarn. %d/%d" />
+		<text name="tc_strike_askedNotice" text="%s könnte eine Verwarnung bekommen: siehe Posteingang." />
+		<text name="tc_strike_givenNotice" text="%s hat eine Verwarnung erhalten (%d von %d)." />
+		<text name="tc_strike_finalNotice" text="%s hat eine Verwarnung erhalten (%d von %d): Eine Entlassung ist jetzt ohne Zahlung möglich." />
+		<text name="tc_staff_releaseConfirmDismissed" text="%s entlassen? Mit %d Verwarnungen gibt es nichts zu zahlen, und dein übriges Personal hat nichts dagegen. Das kann nicht rückgängig gemacht werden." />
 		<text name="tc_pay_requestTitle" text="Gehaltsgespräch: %s" />
 		<text name="tc_pay_requestBody" text="%s bittet um eine Gehaltserhöhung von derzeit %s monatlich auf %s nach %d vollen Dienstjahren. Du kannst zustimmen, %s als Kompromiss bieten oder ablehnen. Ablehnung, Schweigen und dauerhafte Unterbezahlung senken die Arbeitsmoral. Eine Erhöhung gilt ab der nächsten Abrechnung." />
 		<text name="tc_pay_agreeButton" text="Zustimmen" />
@@ -2694,7 +2707,7 @@
 		<text name="tc_help_leaving_4_title" text="Konkurrenz" />
 		<text name="tc_help_leaving_4" text="Vor der Ernte kann ein anderes Lohnunternehmen deinen besten Kräften mehr Gehalt bieten. Ziehst du gleich, bleiben sie. Ohne Gegenangebot nehmen sie meist an." />
 		<text name="tc_help_leaving_5_title" text="Entlassung" />
-		<text name="tc_help_leaving_5" text="„Entlassen“ beendet das Arbeitsverhältnis sofort. Du zahlst die Kündigungsfrist aus. Ab zwei Jahren Betriebszugehörigkeit kommt eine Abfindung hinzu. Beide Beträge richten sich nach der Dienstzeit. Die Stimmung im Team sinkt." />
+		<text name="tc_help_leaving_5" text="„Entlassen“ beendet das Arbeitsverhältnis sofort. Du zahlst die Kündigungsfrist aus. Ab zwei Jahren Betriebszugehörigkeit kommt eine Abfindung hinzu. Beide Beträge richten sich nach der Dienstzeit. Die Stimmung im Team sinkt. Ein Mitarbeiter, der Mist baut (ein verpfuschter Auftrag, ein selbst verschuldeter Verkehrsunfall, ein umgekippter Anhänger, eine berechtigte Abdrift-Beschwerde oder ein Auftrag unter 80% Qualität), kann über den Posteingang eine Verwarnung bekommen, was seine Moral senkt; es durchgehen zu lassen hebt sie etwas. Eine Verwarnung verfällt nach einem Jahr. Bei drei kostet das Entlassen nichts, und die anderen stört es nicht." />
 		<text name="tc_help_office_title" text="Die Bürokraft" />
 		<text name="tc_help_office_1" text="Die Bürokraft übernimmt Abrechnung und Forderungsmanagement. Du stellst sie unter „Personen“ gegen Monatsgehalt ein. Sie fährt keine Außeneinsätze." />
 		<text name="tc_help_office_2_title" text="Aufgaben" />
@@ -2760,7 +2773,7 @@
 		<text name="tc_help_spots_4_title" text="Bauernhöfe" />
 		<text name="tc_help_spots_4" text="Platziert ein Host oder Admin einen Steh- oder Sitzplatz auf einem Bauernhof ohne Spielereigentümer, nutzt ihn der dortige Landwirt." />
 		<text name="tc_help_spots_5_title" text="Mit deinem Personal reden" />
-		<text name="tc_help_spots_5" text="Geh zu jemandem von deinem Personal auf einem Platz oder Sitz und drücke die Aktivierungstaste für ein paar Worte. Das erste Gespräch des Tages hebt die Moral eines Mitarbeiters ein wenig; Leiharbeiter und Büropersonal plaudern nur. Auf der Landwirtschaftsschau kannst du Personal, dem du freigegeben hast, genauso rund um den Ring ansprechen." />
+		<text name="tc_help_spots_5" text="Geh zu jemandem von deinem Personal auf einem Platz oder Sitz und drücke die Aktivierungstaste für ein paar Worte. Das erste Gespräch des Tages hebt die Moral eines Mitarbeiters ein wenig; Leiharbeiter und Büropersonal plaudern nur. Auf der Landwirtschaftsschau kannst du Personal, dem du freigegeben hast, genauso rund um den Ring ansprechen. Auf dem Hof kannst du auch einen Mitarbeiter entlassen: Er sagt dir, was du ihm schuldest, wie beim Entlassen im Menü." />
 		<text name="tc_help_signs_title" text="Firmenschilder und Logo" />
 		<text name="tc_help_signs_1" text="Im Baumenü unter „Lohnunternehmen“ findest du freistehende Firmenschilder mit 1,8 oder 3,6 m Seitenlänge und quadratische Wandschilder mit 1,5 oder 3 m Seitenlänge und 1, 3 oder 6 m Montagehöhe." />
 		<text name="tc_help_signs_2_title" text="Dein Firmenlogo" />
@@ -2959,6 +2972,24 @@
 		<text name="tc_yardTalk_staffThanks_1" text="Mach ich." />
 		<text name="tc_yardTalk_staffThanks_2" text="Danke, das freut mich." />
 		<text name="tc_yardTalk_staffThanks_3" text="Schön zu hören, danke." />
+		<text name="tc_yardTalk_optionLetGo" text="Wir müssen reden ..." />
+		<text name="tc_yardTalk_optionLetGoYes" text="Ich muss dich entlassen." />
+		<text name="tc_yardTalk_optionLetGoNo" text="Vergiss es." />
+		<text name="tc_yardTalk_letGoNotice_1" text="Du entlässt mich? Nach %s vollen Jahr(en) hier schuldest du mir %s für %s Woche(n) Kündigungsfrist." />
+		<text name="tc_yardTalk_letGoNotice_2" text="Das war's also? %s Jahr(e) bin ich hier. Macht %s für %s Woche(n) Kündigungsfrist." />
+		<text name="tc_yardTalk_letGoRedundancy_1" text="Nach %s Jahren? Dann schuldest du mir %s: %s Wochen Kündigungsfrist und %s Abfindung." />
+		<text name="tc_yardTalk_letGoRedundancy_2" text="%s Jahre habe ich für dich gearbeitet. Das sind %s, mit %s Wochen Kündigungsfrist und %s Abfindung." />
+		<text name="tc_yardTalk_letGoLeaving_1" text="Ich gehe sowieso. Entlässt du mich jetzt, sind es %s für die %s Woche(n) Kündigungsfrist, die mir noch bleiben." />
+		<text name="tc_yardTalk_letGoLeavingNow_1" text="Ich höre sowieso auf. Du schuldest mir nichts mehr." />
+		<text name="tc_yardTalk_letGoDismissed_1" text="Dreimal verwarnt, was? Ich weiß. Ich widerspreche nicht." />
+		<text name="tc_yardTalk_letGoDismissed_2" text="Ich hab's wohl verdient. Dann schuldest du mir nichts." />
+		<text name="tc_yardTalk_letGoWait_1" text="Na gut ..." />
+		<text name="tc_yardTalk_letGoDone_1" text="Schon gut. Ich hole meine Sachen." />
+		<text name="tc_yardTalk_letGoDone_2" text="Das habe ich nicht kommen sehen. Viel Glück dann." />
+		<text name="tc_yardTalk_letGoDone_3" text="Dein Verlust. Ich bin weg." />
+		<text name="tc_yardTalk_letGoCant_1" text="Nicht jetzt. Kläre das im Büro." />
+		<text name="tc_yardTalk_letGoKept_1" text="Puh. Du hast mir einen Schreck eingejagt." />
+		<text name="tc_yardTalk_letGoKept_2" text="Na gut ... dann mache ich weiter." />
 		<text name="tc_yardTalk_farmerCurt_1" text="Ach. Du bist’s. Ich hab dir nichts zu sagen." />
 		<text name="tc_yardTalk_farmerCurt_2" text="Du traust dich was, dich hier blicken zu lassen." />
 		<text name="tc_yardTalk_farmerCurt_3" text="Ich hab zu tun. Runter von meinem Hof." />

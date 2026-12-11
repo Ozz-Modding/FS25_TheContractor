@@ -618,11 +618,14 @@
                         <Text profile="tc_chipText" id="staffDetailStatusChipText" position="170px -7px"/>
                         <Bitmap profile="tc_detailRowDivider"/>
                     </GuiElement>
-                    <!-- 056: morale band (happy/content/unsettled/unhappy). -->
+                    <!-- 056: morale band (happy/content/unsettled/unhappy); 211's strikes beside it. -->
                     <GuiElement profile="tc_detailRow" id="staffRowMorale" size="480px 34px">
                         <Text profile="tc_detailLabel" text="$l10n_tc_detail_morale" position="0px 0px" size="170px 34px"/>
                         <RoundCorner profile="tc_chip" id="staffDetailMoraleChip" position="170px -7px"/>
                         <Text profile="tc_chipText" id="staffDetailMoraleChipText" position="170px -7px"/>
+                        <!-- 211: strikes, when there are any. -->
+                        <RoundCorner profile="tc_chip" id="staffDetailStrikesChip" position="300px -7px"/>
+                        <Text profile="tc_chipText" id="staffDetailStrikesChipText" position="300px -7px"/>
                         <Bitmap profile="tc_detailRowDivider"/>
                     </GuiElement>
                     <GuiElement profile="tc_detailRow" id="staffRowJob" size="480px 34px">

@@ -2313,6 +2313,19 @@
 		<text name="tc_staff_releaseConfirmRedundancy" text="¿Descartar a %s de tu plantilla? Tras %d años completos de servicio, deberás pagarle %s: %s en lugar de %s semanas de preaviso y %s de indemnización por despido. Al resto de tu personal no le gustará. Esta decisión es irreversible." />
 		<text name="tc_staff_releaseConfirmLeaving" text="¿Liberar a %s ahora? Ya se va, así que solo pagarás %s por las %s semanas de preaviso que le quedan. Al resto de tu personal no le gustará. Esto no se puede deshacer." />
 		<text name="tc_staff_releaseConfirmLeavingNow" text="¿Liberar a %s ahora? Se irá en cuanto regrese, así que no hay nada más que pagar. Al resto de tu personal no le gustará. Esto no se puede deshacer." />
+		<text name="tc_strike_title" text="¿Amonestación para %s?" />
+		<text name="tc_strike_body_botch" text="%s hizo mal el trabajo de %s en la parcela %s, y el cliente ha reclamado. ¿Le das una amonestación? Lleva %s por ahora, y con %s se le puede despedir sin pagar nada. Una amonestación caduca al cabo de un año." />
+		<text name="tc_strike_body_roadAccident" text="%s tuvo la culpa de un accidente de tráfico al volver de la parcela %s. ¿Le das una amonestación? Lleva %s por ahora, y con %s se le puede despedir sin pagar nada. Una amonestación caduca al cabo de un año." />
+		<text name="tc_strike_body_tippedTrailer" text="%s volcó un remolque en la parcela %s. ¿Le das una amonestación? Lleva %s por ahora, y con %s se le puede despedir sin pagar nada. Una amonestación caduca al cabo de un año." />
+		<text name="tc_strike_body_sprayDrift" text="Se ha admitido una queja por deriva de pulverización sobre el trabajo de %s en la parcela %s. ¿Le das una amonestación? Lleva %s por ahora, y con %s se le puede despedir sin pagar nada. Una amonestación caduca al cabo de un año." />
+		<text name="tc_strike_body_quality" text="%s: el trabajo de %s en %s solo obtuvo un %s%% de calidad. ¿Le das una amonestación? Lleva %s por ahora, y con %s se le puede despedir sin pagar nada. Una amonestación caduca al cabo de un año." />
+		<text name="tc_strike_giveButton" text="Amonestar" />
+		<text name="tc_strike_letGoButton" text="Dejarlo pasar" />
+		<text name="tc_strike_chip" text="Amonest. %d/%d" />
+		<text name="tc_strike_askedNotice" text="%s puede recibir una amonestación: mira la bandeja de entrada." />
+		<text name="tc_strike_givenNotice" text="%s ha recibido una amonestación (%d de %d)." />
+		<text name="tc_strike_finalNotice" text="%s ha recibido una amonestación (%d de %d): ya se le puede despedir sin pagar nada." />
+		<text name="tc_staff_releaseConfirmDismissed" text="¿Despedir a %s? Tiene %d amonestaciones, así que no hay nada que pagar y al resto de tu personal no le importará. No se puede deshacer." />
 		<text name="tc_pay_requestTitle" text="Revisión salarial: %s" />
 		<text name="tc_pay_requestBody" text="%s desea un aumento de sueldo. Cobran %s al mes y desean %s después de %d años completos con usted. Puede aceptar, llegar a un acuerdo intermedio en %s o negarse. Negarse o no responder tendrá consecuencias negativas, y los empleados que ganan menos de lo esperado se sentirán insatisfechos. El aumento comienza con la siguiente nómina." />
 		<text name="tc_pay_agreeButton" text="Aceptar" />
@@ -2694,7 +2707,7 @@
 		<text name="tc_help_leaving_4_title" text="Rivales" />
 		<text name="tc_help_leaving_4" text="En la recta final de la cosecha, un contratista rival podría ofrecerle más dinero a uno de tus mejores trabajadores. Iguala la oferta y se quedarán; si no haces nada, probablemente la aceptarán." />
 		<text name="tc_help_leaving_5_title" text="Despido" />
-		<text name="tc_help_leaving_5" text="El despido finaliza el contrato de un trabajador de inmediato. Debes pagar el preaviso y, tras dos años de servicio, también la indemnización por despido, ambas según la antigüedad. Al resto de tu personal no le gustará." />
+		<text name="tc_help_leaving_5" text="El despido finaliza el contrato de un trabajador de inmediato. Debes pagar el preaviso y, tras dos años de servicio, también la indemnización por despido, ambas según la antigüedad. Al resto de tu personal no le gustará. A un trabajador que mete la pata (un trabajo mal hecho, un accidente de tráfico por su culpa, un remolque volcado, una queja por deriva admitida o un trabajo por debajo del 80% de calidad) se le puede amonestar desde la bandeja de entrada, lo que baja su moral; dejarlo pasar la sube un poco. Una amonestación caduca al cabo de un año. Con tres, despedirle no cuesta nada y a los demás no les importa." />
 		<text name="tc_help_office_title" text="El administrador de oficina" />
 		<text name="tc_help_office_1" text="Un administrador de oficina se encarga de la facturación y el control de crédito. Contrátalo desde la pestaña &quot;Personas&quot;: recibirá un salario mensual como cualquier otro trabajador, pero nunca saldrá a realizar trabajos fuera de la oficina." />
 		<text name="tc_help_office_2_title" text="Qué hacen" />
@@ -2760,7 +2773,7 @@
 		<text name="tc_help_spots_4_title" text="Patios de granjeros" />
 		<text name="tc_help_spots_4" text="Si se coloca en el patio de un granjero que no pertenece a ningún jugador (solo al anfitrión o administrador), un espacio o asiento se asignará al granjero de ese patio." />
 		<text name="tc_help_spots_5_title" text="Hablar con tu personal" />
-		<text name="tc_help_spots_5" text="Acércate a alguien de tu personal en un punto o asiento y pulsa la tecla de activación para hablar un momento. La primera charla del día sube un poco la moral de un trabajador; los temporales de agencia y el personal de oficina solo charlan. En la feria del condado puedes hablar igual con el personal al que diste el día libre, alrededor del ring." />
+		<text name="tc_help_spots_5" text="Acércate a alguien de tu personal en un punto o asiento y pulsa la tecla de activación para hablar un momento. La primera charla del día sube un poco la moral de un trabajador; los temporales de agencia y el personal de oficina solo charlan. En la feria del condado puedes hablar igual con el personal al que diste el día libre, alrededor del ring. En el patio también puedes despedir a un trabajador: te dice lo que le deberías, como con Despedir." />
 		<text name="tc_help_signs_title" text="Letreros y su logotipo" />
 		<text name="tc_help_signs_1" text="Promocione su empresa con el letrero corporativo independiente (1,8 m o 3,6 m cuadrados) o un letrero de pared corporativo (1,5 m o 3 m cuadrados, a 1, 3 o 6 m de altura), desde la pestaña Contratista del menú de construcción." />
 		<text name="tc_help_signs_2_title" text="Su logotipo" />
@@ -2959,6 +2972,24 @@
 		<text name="tc_yardTalk_staffThanks_1" text="Así lo haré." />
 		<text name="tc_yardTalk_staffThanks_2" text="Gracias, se agradece." />
 		<text name="tc_yardTalk_staffThanks_3" text="Me alegra oírlo, gracias." />
+		<text name="tc_yardTalk_optionLetGo" text="Tenemos que hablar..." />
+		<text name="tc_yardTalk_optionLetGoYes" text="Voy a prescindir de ti." />
+		<text name="tc_yardTalk_optionLetGoNo" text="Olvídalo." />
+		<text name="tc_yardTalk_letGoNotice_1" text="¿Me despides? Tras %s año(s) completo(s) aquí, me debes %s por %s semana(s) de preaviso." />
+		<text name="tc_yardTalk_letGoNotice_2" text="¿Así que se acabó? Llevo %s año(s) aquí. Son %s, por %s semana(s) de preaviso." />
+		<text name="tc_yardTalk_letGoRedundancy_1" text="¿Después de %s años? Entonces me debes %s: %s semanas de preaviso y %s de indemnización." />
+		<text name="tc_yardTalk_letGoRedundancy_2" text="%s años te he dado. Son %s, con %s semanas de preaviso y %s de indemnización." />
+		<text name="tc_yardTalk_letGoLeaving_1" text="Me voy de todos modos. Si me despides ahora, son %s por las %s semana(s) de preaviso que me quedan." />
+		<text name="tc_yardTalk_letGoLeavingNow_1" text="Ya me iba de todos modos. No me debes nada más." />
+		<text name="tc_yardTalk_letGoDismissed_1" text="Tres amonestaciones, ¿no? Lo sé. No voy a discutir." />
+		<text name="tc_yardTalk_letGoDismissed_2" text="Supongo que me lo he buscado. No me debes nada, entonces." />
+		<text name="tc_yardTalk_letGoWait_1" text="Vale..." />
+		<text name="tc_yardTalk_letGoDone_1" text="Está bien. Recogeré mis cosas." />
+		<text name="tc_yardTalk_letGoDone_2" text="No me lo esperaba. Suerte, entonces." />
+		<text name="tc_yardTalk_letGoDone_3" text="Tú te lo pierdes. Me voy." />
+		<text name="tc_yardTalk_letGoCant_1" text="Ahora no. Arréglalo desde la oficina." />
+		<text name="tc_yardTalk_letGoKept_1" text="Uf. Me habías asustado." />
+		<text name="tc_yardTalk_letGoKept_2" text="Vale... vuelvo al trabajo, entonces." />
 		<text name="tc_yardTalk_farmerCurt_1" text="Ah. Eres tú. No tengo nada que decirte." />
 		<text name="tc_yardTalk_farmerCurt_2" text="Tienes valor para dejarte ver por aquí." />
 		<text name="tc_yardTalk_farmerCurt_3" text="Estoy ocupado. Fuera de mi granja." />

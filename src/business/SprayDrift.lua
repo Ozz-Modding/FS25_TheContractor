@@ -323,6 +323,8 @@ function TheContractorSprayDrift:onFindings(incident)
     local worker = tc.Staff:getWorker(farmId, data.workerId)
     if worker ~= nil then
         tc.Morale:adjust(farmId, { worker }, TheContractorSprayDrift.MORALE_UPHELD)
+        -- 211: a strike for it?
+        tc.Strikes:onMessUp(farmId, worker.id, TheContractorStrikes.REASON.SPRAY_DRIFT, { data.fieldId })
     end
     tc.Claims:addToJobLog(farmId, data.jobId, { cause = "sprayDrift", amount = data.claimAmount, paid = paid,
         insured = data.insured, reputationPenalty = data.reputationPenalty })

@@ -2313,6 +2313,19 @@
 		<text name="tc_staff_releaseConfirmRedundancy" text="Licencier %s de votre équipe ? Après %d années de service, vous lui verserez %s : %s en lieu et place d'un préavis de %s semaines et %s d'indemnités de licenciement. Le reste de votre équipe sera mécontent. Cette décision est irrévocable." />
 		<text name="tc_staff_releaseConfirmLeaving" text="Libérer %s maintenant ? Ils partent déjà, vous ne paierez donc que %s pour les %s semaines de préavis. Le reste de votre personnel ne sera pas content. Cette action est irréversible." />
 		<text name="tc_staff_releaseConfirmLeavingNow" text="Libérer %s maintenant ? Ils repartent dès leur retour, il n'y a donc rien d'autre à payer. Le reste de votre personnel ne sera pas content. Cette action est irréversible." />
+		<text name="tc_strike_title" text="Avertissement pour %s ?" />
+		<text name="tc_strike_body_botch" text="%s a bâclé le travail %s sur le champ %s, et le client a fait une réclamation. Lui donner un avertissement ? Il en a %s pour l'instant, et à %s il peut être licencié sans rien payer. Un avertissement expire au bout d'un an." />
+		<text name="tc_strike_body_roadAccident" text="%s était en tort dans un accident de la route au retour du champ %s. Lui donner un avertissement ? Il en a %s pour l'instant, et à %s il peut être licencié sans rien payer. Un avertissement expire au bout d'un an." />
+		<text name="tc_strike_body_tippedTrailer" text="%s a renversé une remorque sur le champ %s. Lui donner un avertissement ? Il en a %s pour l'instant, et à %s il peut être licencié sans rien payer. Un avertissement expire au bout d'un an." />
+		<text name="tc_strike_body_sprayDrift" text="Une plainte pour dérive de pulvérisation concernant le travail de %s sur le champ %s a été retenue. Lui donner un avertissement ? Il en a %s pour l'instant, et à %s il peut être licencié sans rien payer. Un avertissement expire au bout d'un an." />
+		<text name="tc_strike_body_quality" text="%s : le travail %s à %s n'a obtenu que %s%% en qualité. Lui donner un avertissement ? Il en a %s pour l'instant, et à %s il peut être licencié sans rien payer. Un avertissement expire au bout d'un an." />
+		<text name="tc_strike_giveButton" text="Donner un avertissement" />
+		<text name="tc_strike_letGoButton" text="Passer l'éponge" />
+		<text name="tc_strike_chip" text="Avertis. %d/%d" />
+		<text name="tc_strike_askedNotice" text="%s peut recevoir un avertissement : voir la boîte de réception." />
+		<text name="tc_strike_givenNotice" text="%s a reçu un avertissement (%d sur %d)." />
+		<text name="tc_strike_finalNotice" text="%s a reçu un avertissement (%d sur %d) : il peut maintenant être licencié sans rien payer." />
+		<text name="tc_staff_releaseConfirmDismissed" text="Licencier %s ? Avec %d avertissements, il n'y a rien à payer, et le reste de votre personnel ne s'en formalisera pas. Cette action est irréversible." />
 		<text name="tc_pay_requestTitle" text="Révision salariale : %s" />
 		<text name="tc_pay_requestBody" text="%s souhaite une augmentation de salaire. Ils sont payés %s par mois et souhaiteraient %s après %d années complètes au sein de votre entreprise. Vous pouvez accepter, trouver un compromis à %s, ou refuser. Un refus, ou l'absence de réponse, sera mal perçu et les employés moins bien payés que prévu seront mécontents. L'augmentation prendra effet à la prochaine paie." />
 		<text name="tc_pay_agreeButton" text="Accepter" />
@@ -2694,7 +2707,7 @@
 		<text name="tc_help_leaving_4_title" text="Concurrents" />
 		<text name="tc_help_leaving_4" text="À l'approche des récoltes, un entrepreneur concurrent pourrait proposer une meilleure rémunération à l'un de vos meilleurs employés. Alignez-vous sur son offre et il restera ; sinon, ne faites rien et il acceptera probablement." />
 		<text name="tc_help_leaving_5_title" text="Licencier un employé" />
-		<text name="tc_help_leaving_5" text="Un licenciement met fin immédiatement au contrat d'un employé. Vous devez verser un préavis, puis une indemnité de départ après deux ans d'ancienneté, calculée en fonction de l'ancienneté. Le reste de votre personnel risque de ne pas apprécier." />
+		<text name="tc_help_leaving_5" text="Un licenciement met fin immédiatement au contrat d'un employé. Vous devez verser un préavis, puis une indemnité de départ après deux ans d'ancienneté, calculée en fonction de l'ancienneté. Le reste de votre personnel risque de ne pas apprécier. Un employé qui commet une faute (un travail bâclé, un accident de la route dont il est responsable, une remorque renversée, une plainte pour dérive de pulvérisation retenue ou un travail sous 80% de qualité) peut recevoir un avertissement depuis la boîte de réception, ce qui baisse son moral ; passer l'éponge le remonte un peu. Un avertissement expire au bout d'un an. Avec trois, le licenciement ne coûte rien et les autres ne s'en formalisent pas." />
 		<text name="tc_help_office_title" text="L'assistant administratif" />
 		<text name="tc_help_office_1" text="L'assistant administratif gère la facturation et le recouvrement. Vous pouvez en recruter un via l'onglet « Personnel » : il perçoit un salaire mensuel comme tout autre employé, mais n'effectue jamais de missions." />
 		<text name="tc_help_office_2_title" text="Leurs fonctions" />
@@ -2760,7 +2773,7 @@
 		<text name="tc_help_spots_4_title" text="Cours des fermiers" />
 		<text name="tc_help_spots_4" text="Placé dans une cour de fermier n'appartenant à aucun joueur (réservée à l'hôte ou à l'administrateur), un emplacement ou un siège est réservé au fermier de cette cour." />
 		<text name="tc_help_spots_5_title" text="Parler à votre personnel" />
-		<text name="tc_help_spots_5" text="Approchez-vous d'un membre de votre personnel sur un emplacement ou un siège et appuyez sur la touche d'activation pour échanger quelques mots. La première discussion de la journée remonte un peu le moral d'un ouvrier ; les intérimaires et le personnel de bureau ne font que bavarder. Au concours départemental, vous pouvez parler de la même façon au personnel à qui vous avez donné congé, autour du ring." />
+		<text name="tc_help_spots_5" text="Approchez-vous d'un membre de votre personnel sur un emplacement ou un siège et appuyez sur la touche d'activation pour échanger quelques mots. La première discussion de la journée remonte un peu le moral d'un ouvrier ; les intérimaires et le personnel de bureau ne font que bavarder. Au concours départemental, vous pouvez parler de la même façon au personnel à qui vous avez donné congé, autour du ring. Dans la cour, vous pouvez aussi licencier un employé : il vous dit ce que vous lui devez, comme avec Licencier." />
 		<text name="tc_help_signs_title" text="Enseignes et votre logo" />
 		<text name="tc_help_signs_1" text="Mettez en valeur votre entreprise avec l'enseigne autoportante (1,8 m ou 3,6 m de côté) ou l'enseigne murale (1,5 m ou 3 m de côté, à 1, 3 ou 6 m de hauteur), disponibles dans l'onglet « Entreprise » du menu « Construction »." />
 		<text name="tc_help_signs_2_title" text="Votre logo" />
@@ -2959,6 +2972,24 @@
 		<text name="tc_yardTalk_staffThanks_1" text="Comptez sur moi." />
 		<text name="tc_yardTalk_staffThanks_2" text="Merci, ça fait plaisir." />
 		<text name="tc_yardTalk_staffThanks_3" text="Content de l'entendre, merci." />
+		<text name="tc_yardTalk_optionLetGo" text="Il faut qu'on parle..." />
+		<text name="tc_yardTalk_optionLetGoYes" text="Je vous laisse partir." />
+		<text name="tc_yardTalk_optionLetGoNo" text="Laissez tomber." />
+		<text name="tc_yardTalk_letGoNotice_1" text="Vous me licenciez ? Après %s année(s) complète(s) ici, vous me devez %s pour %s semaine(s) de préavis." />
+		<text name="tc_yardTalk_letGoNotice_2" text="C'est fini, alors ? %s année(s) que je suis là. Ça fait %s, pour %s semaine(s) de préavis." />
+		<text name="tc_yardTalk_letGoRedundancy_1" text="Après %s ans ? Alors vous me devez %s : %s semaines de préavis et %s d'indemnité de licenciement." />
+		<text name="tc_yardTalk_letGoRedundancy_2" text="%s ans que je travaille pour vous. Ça fait %s, avec %s semaines de préavis et %s d'indemnité." />
+		<text name="tc_yardTalk_letGoLeaving_1" text="Je pars de toute façon. Si vous me laissez partir maintenant, c'est %s pour les %s semaine(s) de préavis qu'il me reste." />
+		<text name="tc_yardTalk_letGoLeavingNow_1" text="Je finis de toute façon. Vous ne me devez plus rien." />
+		<text name="tc_yardTalk_letGoDismissed_1" text="Trois avertissements, c'est ça ? Je sais. Je ne discuterai pas." />
+		<text name="tc_yardTalk_letGoDismissed_2" text="Je l'ai sans doute cherché. Vous ne me devez rien, alors." />
+		<text name="tc_yardTalk_letGoWait_1" text="Bon..." />
+		<text name="tc_yardTalk_letGoDone_1" text="Très bien. Je vais chercher mes affaires." />
+		<text name="tc_yardTalk_letGoDone_2" text="Je ne l'avais pas vu venir. Bonne chance, alors." />
+		<text name="tc_yardTalk_letGoDone_3" text="Tant pis pour vous. Je m'en vais." />
+		<text name="tc_yardTalk_letGoCant_1" text="Pas maintenant. Réglez ça depuis le bureau." />
+		<text name="tc_yardTalk_letGoKept_1" text="Ouf. Vous m'avez fait peur." />
+		<text name="tc_yardTalk_letGoKept_2" text="Bon... je retourne au travail, alors." />
 		<text name="tc_yardTalk_farmerCurt_1" text="Ah. C'est vous. Je n'ai rien à vous dire." />
 		<text name="tc_yardTalk_farmerCurt_2" text="Vous avez du culot de vous montrer ici." />
 		<text name="tc_yardTalk_farmerCurt_3" text="Je suis occupé. Sortez de ma cour." />

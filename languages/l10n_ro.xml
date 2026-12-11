@@ -2313,6 +2313,19 @@
 		<text name="tc_staff_releaseConfirmRedundancy" text="Eliberați %s din lista dvs.? După %d ani întregi de serviciu, îi veți plăti %s: %s în loc de %s săptămâni de preaviz și %s indemnizație de concediere. Restului personalului dvs. nu le va plăcea. Această acțiune nu poate fi anulată." />
 		<text name="tc_staff_releaseConfirmLeaving" text="Eliberați %s acum? Ei deja pleacă, așa că vei plăti doar %s pentru preavizul de %s săptămână (săptămâni) pe care l-au avut plecat. Restului personalului tău nu-i va plăcea. Această acțiune nu poate fi anulată." />
 		<text name="tc_staff_releaseConfirmLeavingNow" text="Eliberează %s acum? Pleacă imediat ce se întorc, deci nu mai este nimic de plătit. Restului personalului tău nu-i va plăcea. Această acțiune nu poate fi anulată." />
+		<text name="tc_strike_title" text="Avertisment pentru %s?" />
+		<text name="tc_strike_body_botch" text="%s a făcut prost lucrarea de %s pe câmpul %s, iar clientul a cerut despăgubiri. Îi dai un avertisment? Are %s până acum, iar la %s poate fi concediat fără să plătești nimic. Un avertisment expiră după un an." />
+		<text name="tc_strike_body_roadAccident" text="%s a fost vinovat de un accident rutier la întoarcerea de pe câmpul %s. Îi dai un avertisment? Are %s până acum, iar la %s poate fi concediat fără să plătești nimic. Un avertisment expiră după un an." />
+		<text name="tc_strike_body_tippedTrailer" text="%s a răsturnat o remorcă pe câmpul %s. Îi dai un avertisment? Are %s până acum, iar la %s poate fi concediat fără să plătești nimic. Un avertisment expiră după un an." />
+		<text name="tc_strike_body_sprayDrift" text="O plângere privind deriva stropirii la lucrarea lui %s pe câmpul %s a fost admisă. Îi dai un avertisment? Are %s până acum, iar la %s poate fi concediat fără să plătești nimic. Un avertisment expiră după un an." />
+		<text name="tc_strike_body_quality" text="%s: lucrarea de %s la %s a obținut doar %s%% la calitate. Îi dai un avertisment? Are %s până acum, iar la %s poate fi concediat fără să plătești nimic. Un avertisment expiră după un an." />
+		<text name="tc_strike_giveButton" text="Dă un avertisment" />
+		<text name="tc_strike_letGoButton" text="Treci cu vederea" />
+		<text name="tc_strike_chip" text="Avert. %d/%d" />
+		<text name="tc_strike_askedNotice" text="%s poate primi un avertisment: vezi căsuța de mesaje." />
+		<text name="tc_strike_givenNotice" text="%s a primit un avertisment (%d din %d)." />
+		<text name="tc_strike_finalNotice" text="%s a primit un avertisment (%d din %d): acum poate fi concediat fără să plătești nimic." />
+		<text name="tc_staff_releaseConfirmDismissed" text="Îl concediezi pe %s? Are %d avertismente, deci nu e nimic de plătit, iar restului personalului nu-i pasă. Nu se poate anula." />
 		<text name="tc_pay_requestTitle" text="Revizuirea salariilor: %s" />
 		<text name="tc_pay_requestBody" text="%s ar dori o mărire de salariu. Sunt plătiți cu %s pe lună și ar dori %s, după %d an (ani) întregi petrecuți cu tine. Ai putea fi de acord, să te întâlnești cu ei la jumătatea drumului la %s sau să refuzi. Refuzul sau lipsa de răspuns vor fi primite cu dispreț, iar personalul plătit mai puțin decât se așteaptă va deveni nemulțumit. O creștere salarială începe de la următoarea creștere salarială." />
 		<text name="tc_pay_agreeButton" text="Sunt de acord" />
@@ -2694,7 +2707,7 @@
 		<text name="tc_help_leaving_4_title" text="Rivali" />
 		<text name="tc_help_leaving_4" text="În perioada premergătoare recoltei, un antreprenor rival poate oferi unuia dintre cei mai buni angajați ai tăi mai mulți bani. Egalează oferta și vor rămâne, sau nu fac nimic și cel mai probabil o vor accepta." />
 		<text name="tc_help_leaving_5_title" text="Concedierea cuiva" />
-		<text name="tc_help_leaving_5" text="Concedierea pune capăt imediat locului de muncă al unui lucrător. Plătești preaviz, iar după doi ani de serviciu, ambele date sunt concediate și în funcție de vechimea în muncă. Restului personalului tău nu-i va plăcea." />
+		<text name="tc_help_leaving_5" text="Concedierea pune capăt imediat locului de muncă al unui lucrător. Plătești preaviz, iar după doi ani de serviciu, ambele date sunt concediate și în funcție de vechimea în muncă. Restului personalului tău nu-i va plăcea. Un lucrător care greșește (o lucrare făcută prost, un accident rutier din vina lui, o remorcă răsturnată, o plângere de derivă admisă sau o lucrare sub 80% calitate) poate primi un avertisment din căsuța de mesaje, care îi scade moralul; dacă treci cu vederea, crește puțin. Un avertisment expiră după un an. La trei, concedierea nu costă nimic, iar celorlalți nu le pasă." />
 		<text name="tc_help_office_title" text="Administratorul de birou" />
 		<text name="tc_help_office_1" text="Un administrator de birou se ocupă de facturare și controlul creditelor. Angajează-l din fila Persoane: primește un salariu lunar ca orice alt lucrător, dar nu pleacă niciodată la serviciu." />
 		<text name="tc_help_office_2_title" text="Ce fac" />
@@ -2760,7 +2773,7 @@
 		<text name="tc_help_spots_4_title" text="Curțile fermierilor" />
 		<text name="tc_help_spots_4" text="Plasat într-o curte a fermierului pe care niciun jucător nu o deține (doar gazdă sau administrator), un loc sau un scaun este pentru fermierul acelei curți." />
 		<text name="tc_help_spots_5_title" text="Vorbește cu personalul" />
-		<text name="tc_help_spots_5" text="Mergeți la cineva din personal aflat pe un loc sau scaun și apăsați tasta de activare pentru câteva vorbe. Prima discuție a zilei ridică puțin moralul unui muncitor; temporarii de la agenție și personalul de birou doar stau la taclale. La târgul județean, puteți vorbi la fel cu personalul căruia i-ați dat liber, în jurul ringului." />
+		<text name="tc_help_spots_5" text="Mergeți la cineva din personal aflat pe un loc sau scaun și apăsați tasta de activare pentru câteva vorbe. Prima discuție a zilei ridică puțin moralul unui muncitor; temporarii de la agenție și personalul de birou doar stau la taclale. La târgul județean, puteți vorbi la fel cu personalul căruia i-ați dat liber, în jurul ringului. În curte poți și concedia un lucrător: îți spune cât i-ai datora, ca la Concediază." />
 		<text name="tc_help_signs_title" text="Semne și sigla dvs." />
 		<text name="tc_help_signs_1" text="Prezintă-ți compania cu semnul independent al companiei (1,8 m sau 3,6 m pătrați) sau cu un semn de perete al companiei (1,5 m sau 3 m pătrați, la 1, 3 sau 6 m înălțime), din fila Antreprenor din meniul de construcții." />
 		<text name="tc_help_signs_2_title" text="Sigla dvs." />
@@ -2959,6 +2972,24 @@
 		<text name="tc_yardTalk_staffThanks_1" text="Așa voi face." />
 		<text name="tc_yardTalk_staffThanks_2" text="Mersi, apreciez." />
 		<text name="tc_yardTalk_staffThanks_3" text="Mă bucur s-aud, mersi." />
+		<text name="tc_yardTalk_optionLetGo" text="Trebuie să vorbim..." />
+		<text name="tc_yardTalk_optionLetGoYes" text="Te las să pleci." />
+		<text name="tc_yardTalk_optionLetGoNo" text="Las-o baltă." />
+		<text name="tc_yardTalk_letGoNotice_1" text="Mă concediezi? După %s an(i) întreg(i) aici, îmi datorezi %s pentru %s săptămână(i) de preaviz." />
+		<text name="tc_yardTalk_letGoNotice_2" text="Asta a fost? Sunt aici de %s an(i). Asta înseamnă %s, pentru %s săptămână(i) de preaviz." />
+		<text name="tc_yardTalk_letGoRedundancy_1" text="După %s ani? Atunci îmi datorezi %s: %s săptămâni de preaviz și %s compensație." />
+		<text name="tc_yardTalk_letGoRedundancy_2" text="Ți-am dat %s ani. Asta înseamnă %s, cu %s săptămâni de preaviz și %s compensație." />
+		<text name="tc_yardTalk_letGoLeaving_1" text="Oricum plec. Dacă mă lași să plec acum, e %s pentru cele %s săptămână(i) de preaviz care mi-au rămas." />
+		<text name="tc_yardTalk_letGoLeavingNow_1" text="Oricum termin. Nu-mi mai datorezi nimic." />
+		<text name="tc_yardTalk_letGoDismissed_1" text="Trei avertismente, nu? Știu. Nu mă cert." />
+		<text name="tc_yardTalk_letGoDismissed_2" text="Cred că mi-am căutat-o. Nu-mi datorezi nimic, atunci." />
+		<text name="tc_yardTalk_letGoWait_1" text="Bine..." />
+		<text name="tc_yardTalk_letGoDone_1" text="Bine atunci. Îmi iau lucrurile." />
+		<text name="tc_yardTalk_letGoDone_2" text="N-am văzut asta venind. Baftă, atunci." />
+		<text name="tc_yardTalk_letGoDone_3" text="Pierderea ta. Am plecat." />
+		<text name="tc_yardTalk_letGoCant_1" text="Nu acum. Rezolvă asta de la birou." />
+		<text name="tc_yardTalk_letGoKept_1" text="Uf. M-ai speriat." />
+		<text name="tc_yardTalk_letGoKept_2" text="Bine... mă întorc la treabă, atunci." />
 		<text name="tc_yardTalk_farmerCurt_1" text="A. Tu ești. N-am nimic să-ți spun." />
 		<text name="tc_yardTalk_farmerCurt_2" text="Ai tupeu să te arăți pe aici." />
 		<text name="tc_yardTalk_farmerCurt_3" text="Sunt ocupat. Afară din curtea mea." />

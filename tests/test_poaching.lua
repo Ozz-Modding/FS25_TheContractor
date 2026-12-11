@@ -44,6 +44,7 @@ local function setup()
     world:load("src/business/RandomEvents.lua")
     world:load("src/business/Worker.lua")
     world:load("src/business/Staff.lua")
+    world:load("src/business/Strikes.lua")
     world:load("src/business/Morale.lua")
     world:load("src/business/PayReviews.lua")
     world:load("src/business/Poaching.lua")
@@ -81,6 +82,7 @@ local function setup()
     tc.Company = { companyNames = { [1] = "Test Contracting" } }
     tc.Staff = setmetatable({ workersByFarm = {}, candidatePool = {} }, TheContractorStaff_mt)
     tc.PayReviews = TheContractorPayReviews.new()
+    tc.Strikes = TheContractorStrikes.new()
     tc.WorkingHours = TheContractorWorkingHours.new()
     tc.Notices = {
         publish = function() return 1 end,

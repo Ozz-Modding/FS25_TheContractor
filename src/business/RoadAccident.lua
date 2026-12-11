@@ -361,6 +361,8 @@ function TheContractorRoadAccident:onReport(incident)
     local worker = tc.Staff:getWorker(farmId, data.workerId)
     if worker ~= nil then
         tc.Morale:adjust(farmId, { worker }, TheContractorRoadAccident.MORALE_AT_FAULT)
+        -- 211: a strike for it?
+        tc.Strikes:onMessUp(farmId, worker.id, TheContractorStrikes.REASON.ROAD_ACCIDENT, { data.fieldId })
     end
     tc.Reputation:addReputation(farmId, -data.reputationPenalty)
     return TheContractorRoadAccident.STAGE.CLAIM

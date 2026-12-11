@@ -2031,6 +2031,9 @@ function MenuContractor:updateStaffDetails()
         -- 056.
         local moraleText, moraleTone = TheContractorMorale.getChip(worker.morale)
         setChip(self.staffDetailMoraleChip, self.staffDetailMoraleChipText, moraleText, moraleTone)
+        -- 211: their strikes, beside it, if they have any.
+        local strikesText, strikesTone = TheContractorStrikes.getChip(worker)
+        setChip(self.staffDetailStrikesChip, self.staffDetailStrikesChipText, strikesText, strikesTone)
 
         local farmId = g_currentMission:getFarmId()
         local jobLine = self:getAssignedJobLine(farmId, g_currentMission.TheContractor.Jobs, worker.id)
@@ -2455,10 +2458,7 @@ end
 
 -- 056: "4" or "4.3" weeks.
 local function formatWeeks(weeks)
-    if math.abs(weeks - math.floor(weeks + 0.5)) < 0.05 then
-        return string.format("%d", math.floor(weeks + 0.5))
-    end
-    return string.format("%.1f", weeks)
+    return TheContractorStaff.formatWeeks(weeks)
 end
 
 -- 056: the release confirmation, with what it costs (the same sum the
@@ -2469,6 +2469,11 @@ function MenuContractor.getReleasePrompt(worker)
         return g_i18n:formatMoney(amount, 0, true, true)
     end
 
+    -- 211: a third strike: nothing to pay.
+    if cost.dismissed then
+        return string.format(g_i18n:getText("tc_staff_releaseConfirmDismissed"), worker.name,
+            TheContractorStrikes.MAX_STRIKES)
+    end
     if worker:isLeaving() then
         if cost.total <= 0 then
             return string.format(g_i18n:getText("tc_staff_releaseConfirmLeavingNow"), worker.name)

@@ -2322,6 +2322,19 @@
 		<text name="tc_staff_releaseConfirmRedundancy" text="Release %s from your roster? After %d full years of service, you'll pay them %s: %s in lieu of %s weeks' notice and %s redundancy pay. The rest of your staff won't like it. This cannot be undone."/>
 		<text name="tc_staff_releaseConfirmLeaving" text="Release %s now? They're already leaving, so you'll only pay %s for the %s week(s)' notice they have left. The rest of your staff won't like it. This cannot be undone."/>
 		<text name="tc_staff_releaseConfirmLeavingNow" text="Release %s now? They're leaving as soon as they're back, so there's nothing more to pay. The rest of your staff won't like it. This cannot be undone."/>
+		<text name="tc_strike_title" text="Strike for %s?"/>
+		<text name="tc_strike_body_botch" text="%s botched the %s job on field %s, and the customer has claimed for it. Give them a strike? They have %s so far, and %s means they can be let go with nothing to pay. A strike lapses after a year."/>
+		<text name="tc_strike_body_roadAccident" text="%s was at fault in a road accident on the way back from field %s. Give them a strike? They have %s so far, and %s means they can be let go with nothing to pay. A strike lapses after a year."/>
+		<text name="tc_strike_body_tippedTrailer" text="%s tipped a trailer over on field %s. Give them a strike? They have %s so far, and %s means they can be let go with nothing to pay. A strike lapses after a year."/>
+		<text name="tc_strike_body_sprayDrift" text="A spray drift complaint about %s's work on field %s has been upheld. Give them a strike? They have %s so far, and %s means they can be let go with nothing to pay. A strike lapses after a year."/>
+		<text name="tc_strike_body_quality" text="%s's %s job at %s scored only %s%% for quality. Give them a strike? They have %s so far, and %s means they can be let go with nothing to pay. A strike lapses after a year."/>
+		<text name="tc_strike_giveButton" text="Give a strike"/>
+		<text name="tc_strike_letGoButton" text="Let it go"/>
+		<text name="tc_strike_chip" text="Strikes %d/%d"/>
+		<text name="tc_strike_askedNotice" text="%s is eligible for a strike: see the Inbox."/>
+		<text name="tc_strike_givenNotice" text="%s has been given a strike (%d of %d)."/>
+		<text name="tc_strike_finalNotice" text="%s has been given a strike (%d of %d): they can now be let go with nothing to pay."/>
+		<text name="tc_staff_releaseConfirmDismissed" text="Let %s go? They're on %d strikes, so there's nothing to pay, and the rest of your staff won't mind. This cannot be undone."/>
 		<text name="tc_pay_requestTitle" text="Pay review: %s"/>
 		<text name="tc_pay_requestBody" text="%s would like a pay rise. They're paid %s a month and would like %s, after %d full year(s) with you. You could agree, meet them halfway at %s, or refuse. Refusing, or not answering, will go down badly, and staff paid less than they expect grow unhappy. A rise starts from the next salary run."/>
 		<text name="tc_pay_agreeButton" text="Agree"/>
@@ -2704,7 +2717,7 @@
 		<text name="tc_help_leaving_4_title" text="Rivals"/>
 		<text name="tc_help_leaving_4" text="In the run-up to harvest, a rival contractor may offer one of your best workers more money. Match the offer and they stay, or do nothing and they'll most likely take it."/>
 		<text name="tc_help_leaving_5_title" text="Letting someone go"/>
-		<text name="tc_help_leaving_5" text="Release ends a worker's job straight away. You pay notice, and after two years' service redundancy too, both by length of service. The rest of your staff won't like it."/>
+		<text name="tc_help_leaving_5" text="Release ends a worker's job straight away. You pay notice, and after two years' service redundancy too, both by length of service. The rest of your staff won't like it. A worker who messes up (a botched job, a road accident they caused, a tipped trailer, an upheld spray drift complaint, or a job under 80% quality) can be given a strike from the Inbox, which lowers their morale; letting it go lifts it a little. A strike lapses after a year. With three, Release costs nothing and the others don't mind."/>
 		<text name="tc_help_office_title" text="The office administrator"/>
 		<text name="tc_help_office_1" text="An office administrator handles invoicing and credit control. Hire one from the People tab: they're paid a monthly salary like any worker, but they never go out on jobs."/>
 		<text name="tc_help_office_2_title" text="What they do"/>
@@ -2770,7 +2783,7 @@
 		<text name="tc_help_spots_4_title" text="Farmers' yards"/>
 		<text name="tc_help_spots_4" text="Placed in a farmer's yard that no player owns (host or admin only), a spot or seat is for that yard's farmer instead."/>
 		<text name="tc_help_spots_5_title" text="Talking to your staff"/>
-		<text name="tc_help_spots_5" text="Walk up to one of your staff on a spot or seat and press the activate key to have a word. The first chat of the day lifts a worker's morale a little; agency temps and office staff just chat. At the county show, staff you've given the day off can be talked to round the ring the same way."/>
+		<text name="tc_help_spots_5" text="Walk up to one of your staff on a spot or seat and press the activate key to have a word. The first chat of the day lifts a worker's morale a little; agency temps and office staff just chat. At the county show, staff you've given the day off can be talked to round the ring the same way. In the yard, you can also let a worker go: they tell you what you'd owe them, as Release does."/>
 		<text name="tc_help_signs_title" text="Signs and your logo"/>
 		<text name="tc_help_signs_1" text="Show off your company with the freestanding Company Sign (1.8 m or 3.6 m square) or a Company Wall Sign (1.5 m or 3 m square, at 1, 3 or 6 m up), from the construction menu's Contractor tab."/>
 		<text name="tc_help_signs_2_title" text="Your logo"/>
@@ -2969,6 +2982,24 @@
 		<text name="tc_yardTalk_staffThanks_1" text="Will do."/>
 		<text name="tc_yardTalk_staffThanks_2" text="Cheers, I appreciate that."/>
 		<text name="tc_yardTalk_staffThanks_3" text="Nice to hear, thanks."/>
+		<text name="tc_yardTalk_optionLetGo" text="We need to talk..."/>
+		<text name="tc_yardTalk_optionLetGoYes" text="I'm letting you go."/>
+		<text name="tc_yardTalk_optionLetGoNo" text="Forget it."/>
+		<text name="tc_yardTalk_letGoNotice_1" text="Letting me go? After %s full year(s) here, you'll owe me %s for %s week(s)' notice."/>
+		<text name="tc_yardTalk_letGoNotice_2" text="Is that it, then? %s year(s) I've been here. That's %s, for %s week(s)' notice."/>
+		<text name="tc_yardTalk_letGoRedundancy_1" text="After %s years? Then you'll owe me %s: %s weeks' notice and %s redundancy."/>
+		<text name="tc_yardTalk_letGoRedundancy_2" text="%s years I've given you. That's %s, with %s weeks' notice and %s redundancy pay."/>
+		<text name="tc_yardTalk_letGoLeaving_1" text="I'm going anyway. Let me go now and it's %s for the %s week(s)' notice I've got left."/>
+		<text name="tc_yardTalk_letGoLeavingNow_1" text="I'm finishing up anyway. You don't owe me anything more."/>
+		<text name="tc_yardTalk_letGoDismissed_1" text="Three strikes, is it? I know. I won't argue."/>
+		<text name="tc_yardTalk_letGoDismissed_2" text="I suppose I had it coming. Nothing owed, then."/>
+		<text name="tc_yardTalk_letGoWait_1" text="Right..."/>
+		<text name="tc_yardTalk_letGoDone_1" text="Fair enough. I'll get my things."/>
+		<text name="tc_yardTalk_letGoDone_2" text="Didn't see that coming. Good luck, then."/>
+		<text name="tc_yardTalk_letGoDone_3" text="Your loss. I'll be off."/>
+		<text name="tc_yardTalk_letGoCant_1" text="Not now. Sort it out from the office."/>
+		<text name="tc_yardTalk_letGoKept_1" text="Phew. You had me worried there."/>
+		<text name="tc_yardTalk_letGoKept_2" text="Right... I'll get back to it, then."/>
 		<text name="tc_yardTalk_farmerCurt_1" text="Oh. It's you. I've nothing to say to you."/>
 		<text name="tc_yardTalk_farmerCurt_2" text="You've a nerve, showing your face here."/>
 		<text name="tc_yardTalk_farmerCurt_3" text="I'm busy. Off my yard."/>

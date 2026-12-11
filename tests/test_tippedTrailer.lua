@@ -109,6 +109,7 @@ local function setup()
     world:load("src/business/Settings.lua")
     world:load("src/business/RandomEvents.lua")
     world:load("src/business/RoadAccident.lua")
+    world:load("src/business/Strikes.lua")
     world:load("src/business/TippedTrailer.lua")
     world:load("src/business/CropSpill.lua")
     world:load("src/util/TCJoyriderRuts.lua")
@@ -216,6 +217,13 @@ local function setup()
             for _, worker in ipairs(workers) do
                 table.insert(world.morale, { workerId = worker.id, delta = delta })
             end
+        end,
+    }
+    -- 211: the strike questions asked.
+    world.messUps = {}
+    tc.Strikes = {
+        onMessUp = function(_, farmId, workerId, reason, args)
+            table.insert(world.messUps, { farmId = farmId, workerId = workerId, reason = reason, args = args })
         end,
     }
     tc.CourtesyVehicle = {
@@ -535,6 +543,10 @@ test("tipping: out of the cooldown, unhitched, put down, both damaged, morale an
     assertEquals(#tractor.breakdowns, 1, "an ADS breakdown on the ADS tractor")
     assertEquals(world.morale[1].workerId, 2)
     assertEquals(world.morale[1].delta, -5)
+    -- 211: and the farm's asked about a strike for the driver.
+    assertEquals(#world.messUps, 1)
+    assertEquals(world.messUps[1].reason, TheContractorStrikes.REASON.TIPPED_TRAILER)
+    assertEquals(world.messUps[1].workerId, 2)
     assertEquals(world.reputation[1], -15, "half the job's reputation")
     assertEquals(#world.notices, 1)
 

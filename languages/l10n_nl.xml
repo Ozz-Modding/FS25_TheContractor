@@ -2313,6 +2313,19 @@
 		<text name="tc_staff_releaseConfirmRedundancy" text="%s van uw rooster verwijderen? Na %d volledige dienstjaren betaalt u hen %s: %s in plaats van %s opzegtermijn en %s ontslagvergoeding. De rest van uw personeel zal dit niet leuk vinden. Dit kan niet ongedaan gemaakt worden." />
 		<text name="tc_staff_releaseConfirmLeaving" text="Nu vrijgeven %s? Ze vertrekken toch al, dus je betaalt slechts %s voor de resterende %s week(en) opzegtermijn. De rest van je personeel zal dit niet leuk vinden. Dit kan niet ongedaan gemaakt worden." />
 		<text name="tc_staff_releaseConfirmLeavingNow" text="Nu vrijgeven %s? Ze vertrekken zodra ze terug zijn, dus er hoeft niets meer betaald te worden. De rest van je personeel zal dit niet leuk vinden. Dit kan niet ongedaan gemaakt worden." />
+		<text name="tc_strike_title" text="Waarschuwing voor %s?" />
+		<text name="tc_strike_body_botch" text="%s heeft de klus %s op veld %s verknoeid, en de klant heeft een claim ingediend. Een waarschuwing geven? Tot nu toe heeft hij er %s, en bij %s kan hij zonder betaling worden ontslagen. Een waarschuwing vervalt na een jaar." />
+		<text name="tc_strike_body_roadAccident" text="%s was schuldig aan een verkeersongeluk op de terugweg van veld %s. Een waarschuwing geven? Tot nu toe heeft hij er %s, en bij %s kan hij zonder betaling worden ontslagen. Een waarschuwing vervalt na een jaar." />
+		<text name="tc_strike_body_tippedTrailer" text="%s heeft op veld %s een aanhanger omgegooid. Een waarschuwing geven? Tot nu toe heeft hij er %s, en bij %s kan hij zonder betaling worden ontslagen. Een waarschuwing vervalt na een jaar." />
+		<text name="tc_strike_body_sprayDrift" text="Een klacht over drift bij het werk van %s op veld %s is gegrond verklaard. Een waarschuwing geven? Tot nu toe heeft hij er %s, en bij %s kan hij zonder betaling worden ontslagen. Een waarschuwing vervalt na een jaar." />
+		<text name="tc_strike_body_quality" text="%s: de klus %s bij %s scoorde maar %s%% voor kwaliteit. Een waarschuwing geven? Tot nu toe heeft hij er %s, en bij %s kan hij zonder betaling worden ontslagen. Een waarschuwing vervalt na een jaar." />
+		<text name="tc_strike_giveButton" text="Waarschuwing geven" />
+		<text name="tc_strike_letGoButton" text="Laat maar" />
+		<text name="tc_strike_chip" text="Waarsch. %d/%d" />
+		<text name="tc_strike_askedNotice" text="%s komt in aanmerking voor een waarschuwing: zie het postvak." />
+		<text name="tc_strike_givenNotice" text="%s heeft een waarschuwing gekregen (%d van %d)." />
+		<text name="tc_strike_finalNotice" text="%s heeft een waarschuwing gekregen (%d van %d): hij kan nu zonder betaling worden ontslagen." />
+		<text name="tc_staff_releaseConfirmDismissed" text="%s ontslaan? Met %d waarschuwingen hoef je niets te betalen, en de rest van je personeel vindt het niet erg. Dit kan niet ongedaan worden gemaakt." />
 		<text name="tc_pay_requestTitle" text="Salarisherziening: %s" />
 		<text name="tc_pay_requestBody" text="%s wil graag een salarisverhoging. Ze krijgen %s per maand betaald en willen graag %s, na %d jaar bij jou in dienst te zijn geweest. Je kunt akkoord gaan, een compromis sluiten van %s, of weigeren. Weigeren of niet reageren zal slecht vallen en medewerkers die minder betaald krijgen dan ze verwachten, zullen ontevreden zijn. Een loonsverhoging gaat in vanaf de volgende salarisbetaling." />
 		<text name="tc_pay_agreeButton" text="Akkoord gaan" />
@@ -2694,7 +2707,7 @@
 		<text name="tc_help_leaving_4_title" text="Concurrenten" />
 		<text name="tc_help_leaving_4" text="In de aanloop naar de oogst kan een concurrerende aannemer een van je beste werknemers meer geld bieden. Ga mee met het bod en ze blijven, of doe niets en ze zullen het hoogstwaarschijnlijk accepteren." />
 		<text name="tc_help_leaving_5_title" text="Iemand ontslaan" />
-		<text name="tc_help_leaving_5" text="Ontslag beëindigt de baan van een werknemer direct. Je betaalt een opzegtermijn en na twee jaar dienstverband ook een ontslagvergoeding, beide gebaseerd op de diensttijd. De rest van je personeel zal er niet blij mee zijn." />
+		<text name="tc_help_leaving_5" text="Ontslag beëindigt de baan van een werknemer direct. Je betaalt een opzegtermijn en na twee jaar dienstverband ook een ontslagvergoeding, beide gebaseerd op de diensttijd. De rest van je personeel zal er niet blij mee zijn. Een medewerker die de fout ingaat (een verknoeide klus, een verkeersongeluk door zijn schuld, een omgegooide aanhanger, een gegronde driftklacht of een klus onder 80% kwaliteit) kan via het postvak een waarschuwing krijgen, wat zijn moreel verlaagt; het laten gaan verhoogt het wat. Een waarschuwing vervalt na een jaar. Bij drie kost ontslaan niets en vinden de anderen het niet erg." />
 		<text name="tc_help_office_title" text="De administratief medewerker" />
 		<text name="tc_help_office_1" text="Een administratief medewerker verzorgt de facturering en het debiteurenbeheer. Neem er een aan via het tabblad Personeel: ze ontvangen een maandelijks salaris zoals elke andere werknemer, maar ze gaan nooit op pad voor klussen." />
 		<text name="tc_help_office_2_title" text="Wat ze doen" />
@@ -2760,7 +2773,7 @@
 		<text name="tc_help_spots_4_title" text="Boerenerven" />
 		<text name="tc_help_spots_4" text="Als een plek of zitplaats wordt geplaatst op een boerenerf dat niet van een speler is (alleen van de host of beheerder), is deze bestemd voor de boer van dat erf." />
 		<text name="tc_help_spots_5_title" text="Praten met je personeel" />
-		<text name="tc_help_spots_5" text="Loop naar iemand van je personeel op een plek of stoel en druk op de activeringsknop voor een praatje. Het eerste gesprek van de dag geeft het moreel van een medewerker een klein zetje; uitzendkrachten en kantoorpersoneel kletsen alleen. Op de provinciale show kun je personeel dat je een vrije dag hebt gegeven op dezelfde manier rond de ring aanspreken." />
+		<text name="tc_help_spots_5" text="Loop naar iemand van je personeel op een plek of stoel en druk op de activeringsknop voor een praatje. Het eerste gesprek van de dag geeft het moreel van een medewerker een klein zetje; uitzendkrachten en kantoorpersoneel kletsen alleen. Op de provinciale show kun je personeel dat je een vrije dag hebt gegeven op dezelfde manier rond de ring aanspreken. Op het erf kun je ook een medewerker laten gaan: die vertelt je wat je hem schuldig bent, zoals bij Ontslaan." />
 		<text name="tc_help_signs_title" text="Borden en uw logo" />
 		<text name="tc_help_signs_1" text="Presenteer uw bedrijf met een vrijstaand bedrijfsbord (1,8 m of 3,6 m vierkant) of een bedrijfsmuurbord (1,5 m of 3 m vierkant, op 1, 3 of 6 m hoogte), te vinden onder het tabblad Aannemer in het menu Bouw." />
 		<text name="tc_help_signs_2_title" text="Uw logo" />
@@ -2959,6 +2972,24 @@
 		<text name="tc_yardTalk_staffThanks_1" text="Doe ik." />
 		<text name="tc_yardTalk_staffThanks_2" text="Bedankt, dat waardeer ik." />
 		<text name="tc_yardTalk_staffThanks_3" text="Fijn om te horen, dank je." />
+		<text name="tc_yardTalk_optionLetGo" text="We moeten praten..." />
+		<text name="tc_yardTalk_optionLetGoYes" text="Ik laat je gaan." />
+		<text name="tc_yardTalk_optionLetGoNo" text="Laat maar." />
+		<text name="tc_yardTalk_letGoNotice_1" text="Ontsla je me? Na %s volle ja(a)r(en) hier ben je me %s schuldig voor %s week/weken opzegtermijn." />
+		<text name="tc_yardTalk_letGoNotice_2" text="Was dat het dan? Ik ben hier %s jaar. Dat is %s, voor %s week/weken opzegtermijn." />
+		<text name="tc_yardTalk_letGoRedundancy_1" text="Na %s jaar? Dan ben je me %s schuldig: %s weken opzegtermijn en %s ontslagvergoeding." />
+		<text name="tc_yardTalk_letGoRedundancy_2" text="%s jaar heb ik voor je gewerkt. Dat is %s, met %s weken opzegtermijn en %s ontslagvergoeding." />
+		<text name="tc_yardTalk_letGoLeaving_1" text="Ik ga toch al. Laat je me nu gaan, dan is het %s voor de %s week/weken opzegtermijn die ik nog heb." />
+		<text name="tc_yardTalk_letGoLeavingNow_1" text="Ik stop toch al. Je bent me niets meer schuldig." />
+		<text name="tc_yardTalk_letGoDismissed_1" text="Drie waarschuwingen, hè? Ik weet het. Ik ga niet in discussie." />
+		<text name="tc_yardTalk_letGoDismissed_2" text="Ik had het zeker verdiend. Dan ben je me niets schuldig." />
+		<text name="tc_yardTalk_letGoWait_1" text="Goed..." />
+		<text name="tc_yardTalk_letGoDone_1" text="Prima. Ik pak mijn spullen." />
+		<text name="tc_yardTalk_letGoDone_2" text="Dat zag ik niet aankomen. Succes dan." />
+		<text name="tc_yardTalk_letGoDone_3" text="Jouw verlies. Ik ben weg." />
+		<text name="tc_yardTalk_letGoCant_1" text="Nu niet. Regel het vanuit het kantoor." />
+		<text name="tc_yardTalk_letGoKept_1" text="Pfoe. Je liet me even schrikken." />
+		<text name="tc_yardTalk_letGoKept_2" text="Goed... dan ga ik maar weer aan de slag." />
 		<text name="tc_yardTalk_farmerCurt_1" text="O. Jij bent het. Ik heb je niets te zeggen." />
 		<text name="tc_yardTalk_farmerCurt_2" text="Jij durft, om je hier te laten zien." />
 		<text name="tc_yardTalk_farmerCurt_3" text="Ik heb het druk. Van mijn erf af." />

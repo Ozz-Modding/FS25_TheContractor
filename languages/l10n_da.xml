@@ -2313,6 +2313,19 @@
 		<text name="tc_staff_releaseConfirmRedundancy" text="Vil du afskedige %s fra din vagtplan? Efter %d hele års ansættelse betaler du dem %s: %s i stedet for %s ugers varsel og %s fratrædelsesgodtgørelse. Resten af dine medarbejdere vil ikke bryde sig om det. Dette kan ikke fortrydes." />
 		<text name="tc_staff_releaseConfirmLeaving" text="Skal %s afskediges nu? De går allerede, så du betaler kun %s for de %s ugers varsel, de har tilbage. Resten af dine medarbejdere vil ikke bryde sig om det. Dette kan ikke fortrydes." />
 		<text name="tc_staff_releaseConfirmLeavingNow" text="Skal %s afskediges nu? De går, så snart de er tilbage, så der er ikke mere at betale. Resten af dine medarbejdere vil ikke bryde sig om det. Dette kan ikke fortrydes." />
+		<text name="tc_strike_title" text="Advarsel til %s?" />
+		<text name="tc_strike_body_botch" text="%s sjuskede med opgaven %s på mark %s, og kunden har rejst krav. Give en advarsel? De har %s indtil videre, og ved %s kan de afskediges uden at betale noget. En advarsel udløber efter et år." />
+		<text name="tc_strike_body_roadAccident" text="%s var skyld i en trafikulykke på vej tilbage fra mark %s. Give en advarsel? De har %s indtil videre, og ved %s kan de afskediges uden at betale noget. En advarsel udløber efter et år." />
+		<text name="tc_strike_body_tippedTrailer" text="%s væltede en vogn på mark %s. Give en advarsel? De har %s indtil videre, og ved %s kan de afskediges uden at betale noget. En advarsel udløber efter et år." />
+		<text name="tc_strike_body_sprayDrift" text="En klage over afdrift fra %ss arbejde på mark %s er blevet givet medhold. Give en advarsel? De har %s indtil videre, og ved %s kan de afskediges uden at betale noget. En advarsel udløber efter et år." />
+		<text name="tc_strike_body_quality" text="%s: opgaven %s ved %s fik kun %s%% i kvalitet. Give en advarsel? De har %s indtil videre, og ved %s kan de afskediges uden at betale noget. En advarsel udløber efter et år." />
+		<text name="tc_strike_giveButton" text="Giv en advarsel" />
+		<text name="tc_strike_letGoButton" text="Lad det passere" />
+		<text name="tc_strike_chip" text="Advarsler %d/%d" />
+		<text name="tc_strike_askedNotice" text="%s kan få en advarsel: se indbakken." />
+		<text name="tc_strike_givenNotice" text="%s har fået en advarsel (%d af %d)." />
+		<text name="tc_strike_finalNotice" text="%s har fået en advarsel (%d af %d): de kan nu afskediges uden at betale noget." />
+		<text name="tc_staff_releaseConfirmDismissed" text="Afskedige %s? Med %d advarsler er der intet at betale, og resten af dit personale har ikke noget imod det. Kan ikke fortrydes." />
 		<text name="tc_pay_requestTitle" text="Lønvurdering: %s" />
 		<text name="tc_pay_requestBody" text="%s ønsker en lønforhøjelse. De får %s om måneden og ønsker %s efter %d hele år hos dig. Du kan blive enig, møde dem halvvejs ved %s, eller nægte. At nægte eller ikke svare vil gå dårligt, og personale, der får mindre i løn end forventet, bliver utilfredse. En lønforhøjelse starter fra den næste lønperiode." />
 		<text name="tc_pay_agreeButton" text="Accepter" />
@@ -2694,7 +2707,7 @@
 		<text name="tc_help_leaving_4_title" text="Rivaler" />
 		<text name="tc_help_leaving_4" text="I tiden op til høsten kan en rivaliserende entreprenør tilbyde en af dine bedste arbejdere flere penge. Match tilbuddet, og de bliver, eller gør ingenting, og de vil højst sandsynligt tage imod det." />
 		<text name="tc_help_leaving_5_title" text="At afskedige nogen" />
-		<text name="tc_help_leaving_5" text="Afskedigelse afslutter en arbejders job med det samme. Du giver opsigelse, og efter to års anciennitet også afskedigelse, begge dele efter anciennitet. Resten af dine medarbejdere vil ikke kunne lide det." />
+		<text name="tc_help_leaving_5" text="Afskedigelse afslutter en arbejders job med det samme. Du giver opsigelse, og efter to års anciennitet også afskedigelse, begge dele efter anciennitet. Resten af dine medarbejdere vil ikke kunne lide det. En medarbejder, der laver fejl (en sjusket opgave, en trafikulykke de var skyld i, en væltet vogn, en klage over afdrift med medhold eller en opgave under 80% kvalitet), kan få en advarsel fra indbakken, hvilket sænker deres moral; at lade det passere hæver den lidt. En advarsel udløber efter et år. Med tre koster det intet at afskedige, og de andre har ikke noget imod det." />
 		<text name="tc_help_office_title" text="Kontoradministratoren" />
 		<text name="tc_help_office_1" text="En kontoradministrator håndterer fakturering og kreditkontrol. Ansæt en fra fanen Personer: de får en månedsløn som enhver anden arbejder, men de går aldrig ud på job." />
 		<text name="tc_help_office_2_title" text="Hvad de laver" />
@@ -2760,7 +2773,7 @@
 		<text name="tc_help_spots_4_title" text="Landmænds gårdspladser" />
 		<text name="tc_help_spots_4" text="Placeret i en landmands gårdsplads, som ingen spiller ejer (kun vært eller administrator), er en plads eller siddeplads i stedet til den gårds landmand." />
 		<text name="tc_help_spots_5_title" text="Snak med dit personale" />
-		<text name="tc_help_spots_5" text="Gå hen til en fra dit personale på en plads eller stol og tryk på aktiveringstasten for at få et par ord. Dagens første snak løfter en medarbejders moral lidt; vikarer fra bureauet og kontorpersonalet snakker bare. På amtsudstillingen kan du snakke på samme måde med personale, du har givet fri, rundt om ringen." />
+		<text name="tc_help_spots_5" text="Gå hen til en fra dit personale på en plads eller stol og tryk på aktiveringstasten for at få et par ord. Dagens første snak løfter en medarbejders moral lidt; vikarer fra bureauet og kontorpersonalet snakker bare. På amtsudstillingen kan du snakke på samme måde med personale, du har givet fri, rundt om ringen. På gården kan du også afskedige en medarbejder: de fortæller dig, hvad du skylder dem, som med Afskedig." />
 		<text name="tc_help_signs_title" text="Skilte og dit logo" />
 		<text name="tc_help_signs_1" text="Vis din virksomhed frem med det fritstående firmaskilt (1,8 m eller 3,6 m kvadratisk) eller et firmaskilt (1,5 m eller 3 m kvadratisk, i en højde på 1, 3 eller 6 m) fra fanen Entreprenør i byggemenuen." />
 		<text name="tc_help_signs_2_title" text="Dit logo" />
@@ -2959,6 +2972,24 @@
 		<text name="tc_yardTalk_staffThanks_1" text="Det skal jeg nok." />
 		<text name="tc_yardTalk_staffThanks_2" text="Tak, det sætter jeg pris på." />
 		<text name="tc_yardTalk_staffThanks_3" text="Dejligt at høre, tak." />
+		<text name="tc_yardTalk_optionLetGo" text="Vi er nødt til at snakke..." />
+		<text name="tc_yardTalk_optionLetGoYes" text="Jeg er nødt til at afskedige dig." />
+		<text name="tc_yardTalk_optionLetGoNo" text="Glem det." />
+		<text name="tc_yardTalk_letGoNotice_1" text="Afskediger du mig? Efter %s hele år her skylder du mig %s for %s ugers opsigelse." />
+		<text name="tc_yardTalk_letGoNotice_2" text="Er det så det? %s år har jeg været her. Det er %s for %s ugers opsigelse." />
+		<text name="tc_yardTalk_letGoRedundancy_1" text="Efter %s år? Så skylder du mig %s: %s ugers opsigelse og %s i fratrædelsesgodtgørelse." />
+		<text name="tc_yardTalk_letGoRedundancy_2" text="%s år har jeg givet dig. Det er %s, med %s ugers opsigelse og %s i fratrædelsesgodtgørelse." />
+		<text name="tc_yardTalk_letGoLeaving_1" text="Jeg går alligevel. Lader du mig gå nu, er det %s for de %s ugers opsigelse, jeg har tilbage." />
+		<text name="tc_yardTalk_letGoLeavingNow_1" text="Jeg stopper alligevel. Du skylder mig ikke mere." />
+		<text name="tc_yardTalk_letGoDismissed_1" text="Tre advarsler, hva'? Jeg ved det. Jeg vil ikke diskutere." />
+		<text name="tc_yardTalk_letGoDismissed_2" text="Jeg havde det vel fortjent. Så skylder du mig ikke noget." />
+		<text name="tc_yardTalk_letGoWait_1" text="Nå..." />
+		<text name="tc_yardTalk_letGoDone_1" text="Fair nok. Jeg henter mine ting." />
+		<text name="tc_yardTalk_letGoDone_2" text="Det så jeg ikke komme. Held og lykke så." />
+		<text name="tc_yardTalk_letGoDone_3" text="Dit tab. Jeg smutter." />
+		<text name="tc_yardTalk_letGoCant_1" text="Ikke nu. Klar det fra kontoret." />
+		<text name="tc_yardTalk_letGoKept_1" text="Puha. Du gjorde mig nervøs." />
+		<text name="tc_yardTalk_letGoKept_2" text="Nå... så går jeg i gang igen." />
 		<text name="tc_yardTalk_farmerCurt_1" text="Nå. Det er dig. Jeg har ikke noget at sige til dig." />
 		<text name="tc_yardTalk_farmerCurt_2" text="Du har mod til at vise dig her." />
 		<text name="tc_yardTalk_farmerCurt_3" text="Jeg har travlt. Væk fra min gård." />

@@ -8,7 +8,9 @@
 --     member's, or one kept on after hours; sometimes some small talk. The
 --     first chat of the day lifts a permanent worker's morale STAFF_MORALE.
 --     172's staff ringside on the show's day off are talked to the same way,
---     with a show line.
+--     with a show line. A permanent worker in the yard can be let go there
+--     (210): they quote what they're owed (056's getReleaseCost, through
+--     getLetGoLine) and Yes lets them go on the server (releaseWorker).
 --   A farmer in their yard (114) or by their machine (116, 123, 127): curt
 --     if fallen out (113's refuses); otherwise a greeting for how they feel
 --     about the farm, sometimes small talk, then what they've got: their
@@ -40,6 +42,7 @@ TCYardTalk.REQUEST = {
     FARMER = 2,         -- chatted to a farmer
     ASK = 3,            -- "any work going?"
     ACCEPT = 4,         -- took on their offer or favour (the job: its id)
+    RELEASE = 5,        -- let a worker go (210; the person: their id)
 }
 
 -- The server's answer.
@@ -54,6 +57,8 @@ TCYardTalk.ANSWER = {
     CANT_ACCEPT = 8,    -- it can't be taken on as it stands (the Inbox says why)
     GONE = 9,           -- the offer's over
     NOT_HERE = 10,      -- nobody to talk to (not the farm's, not about)
+    RELEASED = 11,      -- RELEASE: they've been let go
+    CANT_RELEASE = 12,  -- RELEASE: refused (a temp, or out driving)
 }
 
 -- How many variants each line has (tc_yardTalk_<line>_<n>). Text only: a
@@ -69,6 +74,16 @@ TCYardTalk.LINES = {
     staffLate = 2,          -- kept on after hours (097)
     staffShow = 3,          -- ringside on the show's day off (172)
     staffThanks = 3,        -- after "keep up the good work"
+    -- Letting a worker go (210), what they're owed (getLetGoLine's).
+    letGoNotice = 2,        -- %s: years, %s: the total, %s: weeks' notice
+    letGoRedundancy = 2,    -- %s: years, %s: the total, %s: weeks' notice, %s: redundancy pay
+    letGoLeaving = 1,       -- %s: the total, %s: weeks' notice left
+    letGoLeavingNow = 1,    -- nothing to pay
+    letGoDismissed = 2,     -- a third strike (211): nothing to pay
+    letGoWait = 1,          -- after Yes, until the server answers (a client)
+    letGoDone = 3,          -- let go
+    letGoCant = 1,          -- refused
+    letGoKept = 2,          -- after "forget it"
     -- Farmers.
     farmerCurt = 3,         -- fallen out
     farmerGood = 3,         -- greeting, on good terms or better
@@ -132,6 +147,30 @@ function TCYardTalk.getStaffGreeting(who, band)
     return lines[band] or "staffContent"
 end
 
+-- Whether a member of staff can be let go in a chat (210): a permanent
+-- worker in the yard, never a temp (201: their booking runs its length),
+-- office staff or one ringside at the show (172). who: getStaffGreeting's.
+function TCYardTalk.canLetGo(who)
+    return not who.isOffice and not who.isTemp and not who.atShow
+end
+
+-- The line a worker quotes what they're owed in (210), as 056's release
+-- dialog words it: isLeaving (retiring or quitting already), cost:
+-- TheContractorStaff.getReleaseCost's.
+function TCYardTalk.getLetGoLine(isLeaving, cost)
+    -- 211: on their third strike.
+    if cost.dismissed then
+        return "letGoDismissed"
+    end
+    if isLeaving then
+        return cost.total <= 0 and "letGoLeavingNow" or "letGoLeaving"
+    end
+    if cost.redundancyPay > 0 then
+        return "letGoRedundancy"
+    end
+    return "letGoNotice"
+end
+
 -- A farmer's greeting line for their score (113's bands: good and
 -- excellent, neutral, poor; a farmer who's fallen out is curt instead).
 function TCYardTalk.getFarmerGreeting(score)
@@ -162,7 +201,7 @@ function TCYardTalk.getSmallTalk(context)
     return lines
 end
 
--- The line to say after an answer to ASK or ACCEPT (nil: none of its own).
+-- The line to say after an answer to ASK, ACCEPT or RELEASE (nil: none of its own).
 TCYardTalk.ANSWER_LINES = {
     [TCYardTalk.ANSWER.OFFER] = "offer",
     [TCYardTalk.ANSWER.NO_WORK] = "noWork",
@@ -172,6 +211,8 @@ TCYardTalk.ANSWER_LINES = {
     [TCYardTalk.ANSWER.ACCEPTED] = "accepted",
     [TCYardTalk.ANSWER.CANT_ACCEPT] = "cantAccept",
     [TCYardTalk.ANSWER.GONE] = "offerGone",
+    [TCYardTalk.ANSWER.RELEASED] = "letGoDone",
+    [TCYardTalk.ANSWER.CANT_RELEASE] = "letGoCant",
 }
 
 function TCYardTalk.getAnswerLine(answer)

@@ -11,8 +11,10 @@
 --     TCYardTalk.TALK_DISTANCE. 172's staff ringside at the show are
 --     TCShowStandsWorld's figures, its prompt sending them here (talkToStaff).
 --   Staff: a greeting for their mood (TCYardTalk.getStaffGreeting), maybe
---     small talk, "Keep up the good work" (a thanks) or "See you later".
---     The chat's noted on the server (STAFF: the day's morale lift).
+--     small talk, "Keep up the good work" (a thanks) or "See you later",
+--     and for a permanent worker in the yard "We need to talk..." (210):
+--     they say what they're owed, and Yes lets them go (RELEASE). The
+--     chat's noted on the server (STAFF: the day's morale lift).
 --   Farmers: curt if fallen out. Otherwise a greeting for how they feel
 --     about the farm, maybe small talk, and the first of: their machine
 --     (a favour on offer: Yes takes it on; a breakdown on offer: price it in
@@ -163,12 +165,13 @@ local function answerIn(session, onAnswered)
     end
 end
 
--- Asks and, until the answer, a line of the farmer's thinking it over (none
--- on the server: the answer's there at once).
-local function askAndWait(request, personId, jobId, onAnswered)
+-- Asks and, until the answer, a line of the farmer's thinking it over
+-- (waitLine, "thinking" by default; none on the server: the answer's there
+-- at once).
+local function askAndWait(request, personId, jobId, onAnswered, waitLine)
     local session = TCConversation.getSession()
     if not g_currentMission:getIsServer() then
-        sayAndFinish(line("thinking"))
+        sayAndFinish(line(waitLine or "thinking"))
     end
     TCYardTalkWorld.request(request, personId, jobId, answerIn(session, onAnswered))
 end
@@ -197,10 +200,52 @@ function TCYardTalkWorld.talkToStaff(personId, options)
     local band = worker ~= nil and TheContractorMorale.getBand(worker.morale) or nil
     -- At the show, the show's the talk.
     local text = line(TCYardTalk.getStaffGreeting(who, band)) .. (who.atShow and "" or TCYardTalkWorld.getSmallTalk())
-    TCConversation.say(text, { getText("tc_yardTalk_optionKeepItUp"), getText("tc_yardTalk_optionSeeYou") },
-        function(index)
+    local options = { getText("tc_yardTalk_optionKeepItUp"), getText("tc_yardTalk_optionSeeYou") }
+    local canLetGo = worker ~= nil and TCYardTalk.canLetGo(who)
+    if canLetGo then
+        table.insert(options, getText("tc_yardTalk_optionLetGo"))
+    end
+    TCConversation.say(text, options, function(index)
+        if index == 1 then
+            sayAndFinish(line("staffThanks"))
+        elseif index == 3 and canLetGo then
+            TCYardTalkWorld.offerLetGo(worker)
+        else
+            TCConversation.finish()
+        end
+    end)
+end
+
+-- 210: what the worker's owed, as the Staff tab's release dialog works it
+-- out (TheContractorStaff.getReleaseCost), as the line's args.
+function TCYardTalkWorld.getLetGoText(worker)
+    local cost = TheContractorStaff.getReleaseCost(worker)
+    local name = TCYardTalk.getLetGoLine(worker:isLeaving(), cost)
+    local function money(amount)
+        return g_i18n:formatMoney(amount, 0, true, true)
+    end
+    local weeks = TheContractorStaff.formatWeeks(cost.noticeWeeks)
+    local args = {}
+    if name == "letGoNotice" then
+        args = { tostring(cost.years), money(cost.total), weeks }
+    elseif name == "letGoRedundancy" then
+        args = { tostring(cost.years), money(cost.total), weeks, money(cost.redundancyPay) }
+    elseif name == "letGoLeaving" then
+        args = { money(cost.total), weeks }
+    end
+    return string.format(line(name), unpack(args))
+end
+
+-- 210: "We need to talk...": they say what they're owed; Yes lets them go
+-- on the server (it works the cost out again), "Forget it" ends it.
+function TCYardTalkWorld.offerLetGo(worker)
+    local workerId = worker.id
+    TCConversation.say(TCYardTalkWorld.getLetGoText(worker),
+        { getText("tc_yardTalk_optionLetGoYes"), getText("tc_yardTalk_optionLetGoNo") }, function(index)
             if index == 1 then
-                sayAndFinish(line("staffThanks"))
+                askAndWait(REQUEST.RELEASE, workerId, nil, nil, "letGoWait")
+            elseif index == 2 then
+                sayAndFinish(line("letGoKept"))
             else
                 TCConversation.finish()
             end

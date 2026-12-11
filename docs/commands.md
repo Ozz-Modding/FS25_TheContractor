@@ -143,6 +143,22 @@ Prints, for example:
 Amy Hall: paid 2500, market value 2985, expects 2910 (-14.1%), loyalty 0.95 after 1 year(s), morale target -9.1, last review March, Year 3
 ```
 
+### `tcWorker strikes <worker>`
+
+Lists one of your hired workers' live strikes (211): what each was for, the month it was given and the month it lapses (a year later). With three live strikes, letting them go costs nothing. `<worker>` is their id or the start of their name, from `tcWorker list`. Read-only, so it also works on a joined client.
+
+```
+tcWorker strikes 2
+```
+
+Prints, for example:
+
+```
+Amy Hall: 2 of 3 strike(s)
+  roadAccident, given March, Year 2, lapses March, Year 3
+  quality, given May, Year 2, lapses May, Year 3
+```
+
 ### `tcWorker train <worker> [daysFromNow] [pass|fail|mechanic|electrician|bodyworker]`
 
 Books one of your hired workers on spraying training, or on an Advanced Damage System workshop trade course (092), for free, skipping the readiness check.
