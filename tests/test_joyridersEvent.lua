@@ -33,11 +33,17 @@ local function setup()
 
     FarmlandManager = { NO_OWNER_FARM_ID = 0 }
     FruitType = { UNKNOWN = 0, GRASS = 1, WHEAT = 2 }
-    FieldGroundType = { STUBBLE_TILLAGE = 2, CULTIVATED = 3, PLOWED = 5 }
+    FieldGroundType = { STUBBLE_TILLAGE = 2, CULTIVATED = 3, PLOWED = 5,
+        getValueByType = function(groundType) return groundType end }
     local fruitNames = { [FruitType.GRASS] = "GRASS", [FruitType.WHEAT] = "WHEAT" }
     g_fruitTypeManager = {
         getFruitTypeNameByIndex = function(_, index)
             return fruitNames[index]
+        end,
+        -- Growing, never cut or withered.
+        getFruitTypeByIndex = function(_, index)
+            return fruitNames[index] ~= nil and { index = index, getIsCut = function() return false end,
+                getIsWithered = function() return false end } or nil
         end,
         getFruitTypeByName = function(_, name)
             for index, fruitName in pairs(fruitNames) do
@@ -114,6 +120,11 @@ local function setup()
     world:load("src/business/RandomEvents.lua")
     world:load("src/business/JobGeneration.lua")
     world:load("src/util/TCFieldPreparation.lua")
+    -- 208: the share of a field ploughed already (done for a plow job).
+    world.ploughedShare = 0
+    TCFieldPreparation.measureGroundShare = function()
+        return world.ploughedShare
+    end
     world:load("src/business/Joyriders.lua")
     -- For its text rendering only (getCustomerNamedArgs, 112); the inbox
     -- itself is faked below.
@@ -301,14 +312,18 @@ test("allocating a joyrider plow job leaves the field as it is, unless the grass
     assertEquals(TCFieldPreparation.prepareFieldForJob(job), true)
     assertEquals(#world.fieldTasks, 0, "no field update: ruts and grass stay")
 
-    -- Someone's cultivated it since: back to the usual stubble, so their
-    -- work can't count as ours.
+    -- Someone's ploughed it since: back to the usual stubble, so their
+    -- work can't count as ours (208: as any plow job's field that's moved
+    -- on).
     field.fieldState.fruitTypeIndex = FruitType.UNKNOWN
+    world.ploughedShare = 0.5
     TCFieldPreparation.prepareFieldForJob(job)
     assertEquals(#world.fieldTasks, 1, "prepared as usual")
 
-    -- An ordinary plow job is prepared as usual.
+    -- An ordinary plow job is prepared as usual (208: on growing grass,
+    -- it can't be worked as it's found).
     field.fieldState.fruitTypeIndex = FruitType.GRASS
+    world.ploughedShare = 0
     local ordinary = tc.Jobs:createJob(1, "plow", 12, 3, 5, 1, 1000)
     TCFieldPreparation.prepareFieldForJob(ordinary)
     assertEquals(#world.fieldTasks, 2)

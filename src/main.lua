@@ -27,6 +27,7 @@ source(TheContractor.dir .. "src/util/TCFieldPreparation.lua")
 source(TheContractor.dir .. "src/util/TCFieldAccess.lua")
 source(TheContractor.dir .. "src/util/TCJobFieldMask.lua")
 source(TheContractor.dir .. "src/util/TCPrecisionFarming.lua")
+source(TheContractor.dir .. "src/util/TCSoilFertilizer.lua")
 source(TheContractor.dir .. "src/util/TCMoistureSystem.lua")
 source(TheContractor.dir .. "src/util/TCVehicleLock.lua")
 source(TheContractor.dir .. "src/util/TCJobSiteSetup.lua")
@@ -571,6 +572,7 @@ function TheContractor:loadMap()
 
     -- Module-level caches outlive a savegame; start each load clean.
     TCFieldAccess.reset()
+    TCSoilFertilizer.reset()
     TCJobFieldMask.reset()
     TCEquipmentVisibility.reset()
     TCVehicleLock.reset()
@@ -611,6 +613,8 @@ function TheContractor:loadMap()
 
     -- Precision Farming treats a job's field as a contract's.
     TCPrecisionFarming.install()
+    -- 207: and Soil & Fertilizer's sprayer controls stand down on one.
+    TCSoilFertilizer.install()
     -- FS25_MoistureSystem doesn't rot a live job's bales.
     TCMoistureSystem.install()
 
@@ -1221,6 +1225,7 @@ function TheContractor:update(dt)
     TCJobProgress.update(dt)
     TCEquipmentVisibility.update(dt)
     TCFieldAccess.update(dt)
+    TCSoilFertilizer.update(dt)
     -- Live jobs' fields on vanilla's mission map: no growth or tramlines.
     TCJobFieldMask.update(dt)
     TCVehicleLock.update(dt)

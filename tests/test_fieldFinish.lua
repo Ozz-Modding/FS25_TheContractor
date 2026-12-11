@@ -1,11 +1,13 @@
 -- A completed job's field finished off (TCFieldPreparation.finishField), as
 -- vanilla's contracts finish theirs: only what the job's work changes, over
--- the whole field, then the field's state read again so the next offer sees
+-- the whole field (208: plough, cultivate and sow only where their work
+-- didn't reach), then the field's state read again so the next offer sees
 -- the work done, not the strip the threshold left at its centre.
 
 local GRASS_CUT_STATE = 5
 local OAT_CUT_STATE = 10
 local LIME_MAX = 3
+local ROLLER_MAX = 1
 
 local function setup()
     local world = stubs.install()
@@ -13,18 +15,23 @@ local function setup()
     FruitType = { UNKNOWN = 0, GRASS = 1, OAT = 2 }
     local fruits = {
         [FruitType.GRASS] = { index = FruitType.GRASS, cutState = GRASS_CUT_STATE },
-        [FruitType.OAT] = { index = FruitType.OAT, cutState = OAT_CUT_STATE,
+        [FruitType.OAT] = { index = FruitType.OAT, cutState = OAT_CUT_STATE, needsRolling = true,
+            terrainDataPlaneId = "oatPlane", startStateChannel = 0, numStateChannels = 4,
             getDefaultSowingGroundType = function() return "SOWN" end },
     }
+    world.fruits = fruits
     g_fruitTypeManager = { getFruitTypeByIndex = function(_, index) return fruits[index] end }
-    FieldGroundType = { PLOWED = "PLOWED", CULTIVATED = "CULTIVATED", STUBBLE_TILLAGE = "STUBBLE_TILLAGE" }
-    FieldDensityMap = { LIME_LEVEL = "LIME_LEVEL" }
-    DensityValueCompareType = { GREATER = "GREATER", EQUAL = "EQUAL" }
+    local groundValues = { STUBBLE_TILLAGE = 2, CULTIVATED = 3, SEEDBED = 4, PLOWED = 5 }
+    FieldGroundType = { PLOWED = "PLOWED", CULTIVATED = "CULTIVATED", STUBBLE_TILLAGE = "STUBBLE_TILLAGE",
+        SEEDBED = "SEEDBED", getValueByType = function(groundType) return groundValues[groundType] end }
+    FieldDensityMap = { LIME_LEVEL = "LIME_LEVEL", ROLLER_LEVEL = "ROLLER_LEVEL", GROUND_TYPE = "GROUND_TYPE" }
+    DensityValueCompareType = { GREATER = "GREATER", EQUAL = "EQUAL", BETWEEN = "BETWEEN" }
     DensityMapFilter = {
         new = function(mapId)
             return { mapId = mapId, setValueCompareParams = function(self, ...) self.compare = { ... } end }
         end,
     }
+    Platform = { gameplay = { useRolling = true } }
     FillType = { GRASS_WINDROW = 31, ALFALFA_WINDROW = 32, DRYGRASS_WINDROW = 33, DRYALFALFA_WINDROW = 34 }
     -- Fill type -> height type, the way the density height map knows them.
     local heightTypes = {
@@ -36,7 +43,13 @@ local function setup()
     }
     DensityMapHeightUtil = { terrainDetailHeightId = "heightMap", typeFirstChannel = 0, typeNumChannels = 5 }
     g_currentMission.fieldGroundSystem = {
-        getMaxValue = function(_, map) return map == FieldDensityMap.LIME_LEVEL and LIME_MAX or nil end,
+        getMaxValue = function(_, map)
+            if map == FieldDensityMap.LIME_LEVEL then
+                return LIME_MAX
+            end
+            return map == FieldDensityMap.ROLLER_LEVEL and ROLLER_MAX or nil
+        end,
+        getDensityMapData = function(_, map) return map == FieldDensityMap.GROUND_TYPE and "groundMap" or nil, 0, 4 end,
     }
     g_currentMission.weedSystem = {
         getHerbicideReplacements = function() return { weed = { replacements = { [2] = 6, [3] = 7 } } } end,
@@ -70,7 +83,10 @@ local function setup()
 
     TheContractorJobGeneration = {
         JOB_TYPES = {
-            harvest = {}, mow = {}, sow = {}, plow = {}, cultivate = {}, fertilize = {}, lime = {},
+            harvest = {}, mow = {}, sow = {},
+            plow = { doneGroundTypes = { "PLOWED" } },
+            cultivate = { doneGroundTypes = { "STUBBLE_TILLAGE", "CULTIVATED", "SEEDBED" } },
+            fertilize = {}, lime = {},
             herbicide = {}, weed = {}, hoe = {}, stonePick = {}, tedder = {}, bale = {},
             emergencyRefuel = { offField = true },
         },
@@ -81,6 +97,15 @@ local function setup()
     }
     world.grassWindrows = {}
     world:load("src/util/TCFieldPreparation.lua")
+    -- 208: how much of the field is each ground type value, by value.
+    world.groundShares = {}
+    TCFieldPreparation.measureGroundShare = function(_, firstValue, lastValue)
+        local share = 0
+        for value = firstValue, lastValue do
+            share = share + (world.groundShares[value] or 0)
+        end
+        return share
+    end
     return world
 end
 
@@ -109,13 +134,44 @@ local function assertOnly(values, expected)
     end
 end
 
-test("a sow job's field is its crop, just sown, all over", function()
+-- 208: a sow job finishes only where its crop's plane has nothing: the
+-- ground and roller level first, then the crop, both under that filter.
+local function assertUnsownFilter(task)
+    assertEquals(#task.filters, 1, "one filter")
+    assertEquals(task.filters[1].mapId, "oatPlane", "the crop's own plane")
+    assertEquals(task.filters[1].compare[1], DensityValueCompareType.EQUAL)
+    assertEquals(task.filters[1].compare[2], 0, "nothing on it yet")
+end
+
+test("a sow job's unsown strips get its crop, just sown, on its own sowing ground", function()
     local world = setup()
-    local values = finished(world, job("sow", { fruitTypeIndex = FruitType.OAT }))
-    assertEquals(values.setFruit[1], FruitType.OAT)
-    assertEquals(values.setFruit[2], TCFieldPreparation.SOWN_GROWTH_STATE)
-    assertEquals(values.setGroundType[1], "SOWN", "the crop's own sowing ground")
-    assertOnly(values, { setField = true, setFruit = true, setGroundType = true })
+    local values = finished(world, job("sow", { fruitTypeIndex = FruitType.OAT }), 2)
+    assertEquals(values.setGroundType[1], "SOWN", "the crop's own sowing ground, first")
+    assertOnly(values, { setField = true, setGroundType = true, setRollerLevel = true })
+    assertUnsownFilter(world.tasks[1])
+
+    local crop = world.tasks[2]
+    assertEquals(crop.immediate, true)
+    assertEquals(crop.values.setFruit[1], FruitType.OAT)
+    assertEquals(crop.values.setFruit[2], TCFieldPreparation.SOWN_GROWTH_STATE)
+    assertOnly(crop.values, { setField = true, setFruit = true })
+    assertUnsownFilter(crop)
+end)
+
+test("a sow job's unsown strips need rolling only when the crop does and the game rolls", function()
+    local world = setup()
+    local values = finished(world, job("sow", { fruitTypeIndex = FruitType.OAT }), 2)
+    assertEquals(values.setRollerLevel[1], ROLLER_MAX, "needs rolling, as the seeder leaves it")
+
+    world = setup()
+    world.fruits[FruitType.OAT].needsRolling = false
+    values = finished(world, job("sow", { fruitTypeIndex = FruitType.OAT }), 2)
+    assertEquals(values.setRollerLevel[1], 0, "a crop that needs no rolling")
+
+    world = setup()
+    Platform.gameplay.useRolling = false
+    values = finished(world, job("sow", { fruitTypeIndex = FruitType.OAT }), 2)
+    assertEquals(values.setRollerLevel, nil, "no rolling in this game: left alone")
 end)
 
 test("a mow or harvest job's crop is left cut", function()
@@ -199,16 +255,48 @@ test("a mow job's field is still finished when its windrow has no height type", 
     finished(world, job("mow", { fruitTypeIndex = FruitType.GRASS }), 1)
 end)
 
-test("plow and cultivate leave bare ground of their own kind", function()
+-- 208: a tillage pass: no crop and the given ground, only where the
+-- ground type compares as given.
+local function assertTillagePass(task, groundType, compare)
+    assertEquals(task.immediate, true, "applied at once")
+    assertEquals(task.values.setFruit[1], FruitType.UNKNOWN)
+    assertEquals(task.values.setGroundType[1], groundType)
+    assertOnly(task.values, { setField = true, setFruit = true, setGroundType = true })
+    assertEquals(#task.filters, 1, "one filter")
+    assertEquals(task.filters[1].mapId, "groundMap")
+    for i, value in ipairs(compare) do
+        assertEquals(task.filters[1].compare[i], value)
+    end
+end
+
+test("plow finishes only the ground it didn't plough", function()
     local world = setup()
-    local values = finished(world, job("plow"))
-    assertEquals(values.setFruit[1], FruitType.UNKNOWN)
-    assertEquals(values.setGroundType[1], FieldGroundType.PLOWED)
-    assertOnly(values, { setField = true, setFruit = true, setGroundType = true })
+    world.groundShares[5] = 0.9
+    finished(world, job("plow"), 2)
+    assertTillagePass(world.tasks[1], FieldGroundType.PLOWED, { DensityValueCompareType.BETWEEN, 0, 4 })
+    assertTillagePass(world.tasks[2], FieldGroundType.PLOWED, { DensityValueCompareType.GREATER, 5 })
+end)
+
+test("cultivate finishes the strips it missed with the tillage it left most of", function()
+    local world = setup()
+    world.groundShares[2] = 0.2
+    world.groundShares[3] = 0.1
+    world.groundShares[4] = 0.65
+    finished(world, job("cultivate"), 2)
+    assertTillagePass(world.tasks[1], FieldGroundType.SEEDBED, { DensityValueCompareType.BETWEEN, 0, 1 })
+    assertTillagePass(world.tasks[2], FieldGroundType.SEEDBED, { DensityValueCompareType.GREATER, 4 })
 
     world = setup()
-    values = finished(world, job("cultivate"))
-    assertEquals(values.setGroundType[1], FieldGroundType.CULTIVATED)
+    world.groundShares[2] = 0.9
+    finished(world, job("cultivate"), 2)
+    assertEquals(world.tasks[1].values.setGroundType[1], FieldGroundType.STUBBLE_TILLAGE, "shallow cultivation")
+end)
+
+test("cultivate with no worked ground to go by leaves it cultivated", function()
+    local world = setup()
+    finished(world, job("cultivate"), 2)
+    assertEquals(world.tasks[1].values.setGroundType[1], FieldGroundType.CULTIVATED)
+    assertEquals(world.tasks[2].values.setGroundType[1], FieldGroundType.CULTIVATED)
 end)
 
 test("spreading jobs set only their own level", function()

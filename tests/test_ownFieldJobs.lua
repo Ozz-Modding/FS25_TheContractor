@@ -538,12 +538,15 @@ test("the field sold ends the farm's own work on it with nothing lost; a custome
     assertEquals(customers.state, TheContractorJob.STATE.ACCEPTED)
 end)
 
-test("an own-field spreading job is done once its crew's driven the field", function()
+test("a spreading job on a player farm's field is done once its crew's driven the field", function()
     setup()
     local job = makeJob({ jobType = "fertilize" })
     assertEquals(TheContractorJobs.getDoneThreshold(job, true), 0)
     assertEquals(TheContractorJobs.getDoneThreshold(job, false), TheContractorJobs.COMPLETION_THRESHOLD_PERCENTAGE)
     job.ownField = false
+    job.customerFarmId = 2
+    assertEquals(TheContractorJobs.getDoneThreshold(job, true), 0, "posted job (207)")
+    job.customerFarmId = nil
     assertEquals(TheContractorJobs.getDoneThreshold(job, true), TheContractorJobs.FINISHED_COURSE_THRESHOLD_PERCENTAGE)
 end)
 

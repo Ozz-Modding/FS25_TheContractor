@@ -108,8 +108,9 @@ function TCFieldAccess.refresh()
                         farmlandId = farmland.id,
                         boundary = TCJoyriderRuts.getFieldBoundary(field),
                         workAreaTypes = TCFieldAccess.getWorkAreaTypeSet(job.jobType),
-                        -- 203: the farm's own field, not a customer's.
-                        isOwnField = job.ownField == true,
+                        -- 203, 204: a player farm's field (the farm's own, or
+                        -- a posted job's), not a customer's.
+                        isPlayerField = TCFieldAccess.isOnPlayerField(job),
                     })
                 end
             end
@@ -129,8 +130,10 @@ function TCFieldAccess.update(dt)
     TCFieldAccess.refresh()
 end
 
--- customersOnly (203): only a job on a customer's field, not the farm's own
--- (Precision Farming's contract work, TCPrecisionFarming).
+-- customersOnly (203, 207): only a job on a customer's field, not a player
+-- farm's (the farm's own, or a posted job's): Precision Farming's contract
+-- work (TCPrecisionFarming) and FS25_SoilFertilizer's standard rate
+-- (TCSoilFertilizer).
 function TCFieldAccess.isJobSiteAt(farmId, x, z, workAreaType, customersOnly)
     local sites = sitesByFarm[farmId]
     if sites == nil then
@@ -144,7 +147,7 @@ function TCFieldAccess.isJobSiteAt(farmId, x, z, workAreaType, customersOnly)
 
     for _, site in ipairs(sites) do
         if site.farmlandId == farmlandId and (workAreaType == nil or site.workAreaTypes[workAreaType]) and
-            not (customersOnly and site.isOwnField) and TCJoyriderRuts.isPointInside(x, z, site.boundary) then
+            not (customersOnly and site.isPlayerField) and TCJoyriderRuts.isPointInside(x, z, site.boundary) then
             return true
         end
     end

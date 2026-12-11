@@ -114,6 +114,24 @@ test("only the job's field, not the rest of its farmland, and only for its farm"
     assertTrue(not canWork(2, 50, 50, WorkAreaType.CULTIVATOR), "another farm")
 end)
 
+test("customersOnly leaves out a player farm's field: the farm's own and a posted job's", function()
+    local world, tc = setup()
+    local job = addJob(tc, { jobType = "cultivate" })
+    TCFieldAccess.refresh()
+    assertTrue(TCFieldAccess.isJobSiteAt(1, 50, 50, nil, true), "a customer's field")
+
+    job.ownField = true
+    TCFieldAccess.refresh()
+    assertTrue(TCFieldAccess.isJobSiteAt(1, 50, 50, nil, false), "own field, any site")
+    assertTrue(not TCFieldAccess.isJobSiteAt(1, 50, 50, nil, true), "own field, customers only")
+
+    job.ownField = nil
+    job.customerFarmId = 2
+    TCFieldAccess.refresh()
+    assertTrue(TCFieldAccess.isJobSiteAt(1, 50, 50, nil, false), "posted job, any site")
+    assertTrue(not TCFieldAccess.isJobSiteAt(1, 50, 50, nil, true), "posted job, customers only")
+end)
+
 test("a job with no ground work allows none, and an offer allows nothing", function()
     local world, tc = setup()
     addJob(tc, { id = 1, jobType = "baleWrap" })

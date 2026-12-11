@@ -2020,10 +2020,12 @@ function TheContractorJobs.getDoneThreshold(job, courseFinished)
         return TheContractorJobs.COMPLETION_THRESHOLD_PERCENTAGE
     end
     if TheContractorJobs.isSpreadingJob(job) then
-        -- 203: on the farm's own land Precision Farming puts down only what
-        -- its maps want (TCPrecisionFarming), which may be nowhere near the
-        -- whole field, so the course driven is the job done.
-        if job.ownField then
+        -- 203: on a player farm's land (its own, or 204's posted job's)
+        -- Precision Farming (TCPrecisionFarming) and FS25_SoilFertilizer's
+        -- sensors (TCSoilFertilizer, 207) put down only what their maps
+        -- want, which may be nowhere near the whole field, so the course
+        -- driven is the job done.
+        if job:isOnPlayerField() then
             return 0
         end
         return TheContractorJobs.FINISHED_COURSE_THRESHOLD_PERCENTAGE

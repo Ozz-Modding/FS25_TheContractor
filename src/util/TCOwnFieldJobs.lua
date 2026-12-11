@@ -15,9 +15,10 @@
 --     combine is theirs to empty
 --   - the road part of the trip out and back is shorter
 --     (TheContractorJobs.getTravelFactor)
---   - Precision Farming works as it always does on the farm's land
---     (TCPrecisionFarming), so a spreading job is done once its crew's
---     driven the field (TheContractorJobs.getDoneThreshold)
+--   - Precision Farming and Soil & Fertilizer's sprayer controls work as
+--     they always do on the farm's land (TCPrecisionFarming,
+--     TCSoilFertilizer; 204's posted jobs too), so a spreading job is done
+--     once its crew's driven the field (TheContractorJobs.getDoneThreshold)
 --   - no contract treatment (204's posted jobs too): it's not a contract's
 --     farmland to other mods (TCFieldAccess, so FS25_MoistureSystem leaves
 --     the crop's moisture alone) nor on the mission map (TCJobFieldMask, so

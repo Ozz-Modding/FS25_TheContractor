@@ -15,9 +15,10 @@
 --
 -- So after PF reads that, a machine on one of its farm's workable job sites
 -- (TCFieldAccess, the same test that lets it work the field) is given a
--- stand-in mission. Not on a job on the farm's own field (203): that's
--- the farm's land, where the player wants PF's own rates and statistics, so
--- a spreading job there is done once the crew's driven the field
+-- stand-in mission. Not on a job on a player farm's field (203's own,
+-- 204's posted job's, 207): that's the farm's land, where its player wants
+-- PF's own rates and statistics, so a spreading job there is done once the
+-- crew's driven the field
 -- (TheContractorJobs.getDoneThreshold). PF only ever asks whether its mission is nil, so the
 -- stand-in is a bare table. PrecisionFarmingStatistic.onUpdateTick is an
 -- event listener, looked up on the class each time it's raised, so it can
@@ -47,7 +48,7 @@ function TCPrecisionFarming.afterStatisticUpdate(vehicle, spec)
         return
     end
     local x, _, z = getWorldTranslation(vehicle.rootNode)
-    -- 203: on the farm's own field PF works as it always does there.
+    -- 203, 207: on a player farm's field PF works as it always does there.
     if TCFieldAccess.isJobSiteAt(vehicle:getActiveFarm(), x, z, nil, true) then
         spec.mission = TCPrecisionFarming.JOB_MISSION
     end

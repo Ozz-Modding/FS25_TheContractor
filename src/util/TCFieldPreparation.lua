@@ -26,8 +26,10 @@
 
 TCFieldPreparation = {}
 
--- Ground state a job type's work starts from - chosen so none of them
--- already satisfy TCJobProgress's "done" filter for that job type:
+-- Ground state a job type's work starts from, on a field that's moved on
+-- since the offer (208: one that can still be worked is left as it's
+-- found, isUsableAsFound) - chosen so none of them already satisfy
+-- TCJobProgress's "done" filter for that job type:
 --   plow       harvested stubble (not PLOWED)
 --   cultivate  plowed (outside STUBBLE_TILLAGE..SEEDBED)
 --   sow        cultivated, nothing growing
@@ -103,6 +105,137 @@ local function prepareStandingCrop(job, field)
     task:setGroundType(fruitType:getDefaultSowingGroundType())
     g_fieldManager:addFieldUpdateTask(task, true)
     return true
+end
+
+-- 208: a plough, cultivate or sow job's field is left as it's found when
+-- at most this share of it is already done for the job (or, for a sow,
+-- has a crop on it or ground a seeder won't take). Progress (019) is the
+-- share of the field that looks done, not measured from where the job
+-- started, so whatever's done already is paid for without being worked.
+TCFieldPreparation.AS_FOUND_MAX_SHARE = 0.02
+
+-- 208: the share (0-1) of the field's pixels on a density map whose value
+-- passes a compare, read over the whole field at once. nil for a field
+-- with no pixels.
+function TCFieldPreparation.measureShare(field, mapId, firstChannel, numChannels, compareType, value1, value2)
+    local modifier = DensityMapModifier.new(mapId, firstChannel, numChannels, g_terrainNode)
+    local filter = DensityMapFilter.new(modifier)
+    if value2 ~= nil then
+        filter:setValueCompareParams(compareType, value1, value2)
+    else
+        filter:setValueCompareParams(compareType, value1)
+    end
+    field:getDensityMapPolygon():applyToModifier(modifier)
+    local _, area, totalArea = modifier:executeGet(filter)
+    if totalArea == nil or totalArea <= 0 then
+        return nil
+    end
+    return (area or 0) / totalArea
+end
+
+-- 208: the share of the field whose ground type value is from firstValue
+-- to lastValue.
+function TCFieldPreparation.measureGroundShare(field, firstValue, lastValue)
+    local mapId, firstChannel, numChannels = g_currentMission.fieldGroundSystem:getDensityMapData(
+        FieldDensityMap.GROUND_TYPE)
+    return TCFieldPreparation.measureShare(field, mapId, firstChannel, numChannels, DensityValueCompareType.BETWEEN,
+        firstValue, lastValue)
+end
+
+-- 208: the share of the field with any crop on it, at any state (withered
+-- and cut ones too): each fruit density plane read once.
+function TCFieldPreparation.measureCropShare(field)
+    local share = 0
+    local seen = {}
+    for _, fruitType in pairs(g_fruitTypeManager:getFruitTypes()) do
+        local planeId = fruitType.terrainDataPlaneId
+        local key = planeId ~= nil and (tostring(planeId) .. ":" .. tostring(fruitType.startStateChannel)) or nil
+        if key ~= nil and not seen[key] then
+            seen[key] = true
+            local planeShare = TCFieldPreparation.measureShare(field, planeId, fruitType.startStateChannel,
+                fruitType.numStateChannels, DensityValueCompareType.GREATER, 0)
+            if planeShare == nil then
+                return nil
+            end
+            share = share + planeShare
+        end
+    end
+    return math.min(share, 1)
+end
+
+-- 208: the ground type values a job type's work leaves (JOB_TYPES
+-- doneGroundTypes, which TCJobProgress counts as done): lowest, highest,
+-- and each name with its value. nil for a type with none.
+function TCFieldPreparation.getDoneGroundValues(jobDef)
+    if jobDef == nil or jobDef.doneGroundTypes == nil then
+        return nil
+    end
+    local firstValue, lastValue = nil, nil
+    local values = {}
+    for _, name in ipairs(jobDef.doneGroundTypes) do
+        local groundType = FieldGroundType[name]
+        local value = groundType ~= nil and FieldGroundType.getValueByType(groundType) or nil
+        if value ~= nil then
+            table.insert(values, { name = name, groundType = groundType, value = value })
+            firstValue = firstValue == nil and value or math.min(firstValue, value)
+            lastValue = lastValue == nil and value or math.max(lastValue, value)
+        end
+    end
+    if firstValue == nil then
+        return nil
+    end
+    return firstValue, lastValue, values
+end
+
+-- 208: a crop vanilla's plough and cultivate contracts would work into
+-- (Plow/CultivateMission.isAvailableForField): none, cut or withered. A
+-- growing one means the field's been sown since the offer.
+local function isTillableCrop(fieldState)
+    if fieldState == nil or fieldState.fruitTypeIndex == nil or fieldState.fruitTypeIndex == FruitType.UNKNOWN then
+        return true
+    end
+    local fruitType = g_fruitTypeManager:getFruitTypeByIndex(fieldState.fruitTypeIndex)
+    if fruitType == nil then
+        return true
+    end
+    local growthState = fieldState.growthState or 0
+    return (fruitType.getIsCut ~= nil and fruitType:getIsCut(growthState)) or
+        (fruitType.getIsWithered ~= nil and fruitType:getIsWithered(growthState)) or false
+end
+
+-- 208: whether a plough, cultivate or sow job's field can be worked as
+-- it's found, without being laid out first. Server.
+--   plough, cultivate  no growing crop, and at most AS_FOUND_MAX_SHARE of
+--                      its ground already the work's (doneGroundTypes)
+--   sow                at most that share with any crop, or with ground
+--                      outside vanilla's sowable range
+-- Returns whether, and the shares read (for the log).
+function TCFieldPreparation.isUsableAsFound(job, field)
+    local maxShare = TCFieldPreparation.AS_FOUND_MAX_SHARE
+    if job.jobType == "sow" then
+        local cropShare = TCFieldPreparation.measureCropShare(field)
+        local firstSowable, lastSowable = g_currentMission.fieldGroundSystem:getSowableRange()
+        local sowableShare = firstSowable ~= nil and
+            TCFieldPreparation.measureGroundShare(field, firstSowable, lastSowable) or nil
+        if cropShare == nil or sowableShare == nil then
+            return false, "unread"
+        end
+        local readings = string.format("crop %.1f%%, sowable %.1f%%", cropShare * 100, sowableShare * 100)
+        return cropShare <= maxShare and sowableShare >= 1 - maxShare, readings
+    end
+
+    local firstValue, lastValue = TCFieldPreparation.getDoneGroundValues(getJobDef(job))
+    if firstValue == nil then
+        return false, "no done ground"
+    end
+    if not isTillableCrop(field:getFieldState()) then
+        return false, "growing crop"
+    end
+    local doneShare = TCFieldPreparation.measureGroundShare(field, firstValue, lastValue)
+    if doneShare == nil then
+        return false, "unread"
+    end
+    return doneShare <= maxShare, string.format("done %.1f%%", doneShare * 100)
 end
 
 -- Bare ground (plow, cultivate, sow).
@@ -517,19 +650,49 @@ local function finishSpawn(job, total, what)
     TCHaulage.startDelivery(job)
 end
 
+-- 208: tedding's grass lies spread as it's mown, the way TedderMission
+-- lays it: lanes this far apart, the grass this wide along each, round
+-- one headland (vanilla leaves its headland bare; ours is covered too).
+TCFieldPreparation.SPREAD_COURSE_WIDTH = 4
+TCFieldPreparation.SPREAD_DROP_WIDTH = 3
+TCFieldPreparation.SPREAD_HEADLANDS = 1
+-- A windrow's width along its line.
+TCFieldPreparation.WINDROW_DROP_WIDTH = 1
+
+-- How a job's cut crop is laid along the field course (spawnWindrow):
+-- spread (208, a tedder job's fresh grass, as mown) or in windrows. A
+-- windrow puts the field's worth of crop (area * windrowLiterPerSqm) along
+-- the course; spread grass lies at that rate where it's dropped, raised to
+-- the least the height map shows, as TedderMission does. Returns the
+-- course settings, the drop width and the litres per metre of course.
+function TCFieldPreparation.getWindrowLayout(areaHa, litersPerSqm, isSpread, minLitersPerSqm)
+    local settings = FieldCourseSettings.new()
+    if isSpread then
+        settings.implementWidth = TCFieldPreparation.SPREAD_COURSE_WIDTH
+        settings.numHeadlands = TCFieldPreparation.SPREAD_HEADLANDS
+        local rate = math.max(litersPerSqm, minLitersPerSqm or 0)
+        return settings, TCFieldPreparation.SPREAD_DROP_WIDTH, rate * TCFieldPreparation.SPREAD_DROP_WIDTH
+    end
+    settings.implementWidth = areaHa > TCFieldPreparation.WINDROW_COURSE_LARGE_FIELD_HA and
+        TCFieldPreparation.WINDROW_COURSE_WIDTH_LARGE or TCFieldPreparation.WINDROW_COURSE_WIDTH
+    settings.numHeadlands = TCFieldPreparation.COURSE_HEADLANDS
+    return settings, TCFieldPreparation.WINDROW_DROP_WIDTH, nil
+end
+
 -- A windrow along the field course, the way BaleMission:update lays one:
 -- the field's worth of cut crop (area * windrowLiterPerSqm) spread evenly
--- over the course's length, tipped along each segment.
-local function spawnWindrow(job, field, fruitTypeIndex, fillTypeIndex)
+-- over the course's length, tipped along each segment. isSpread (208):
+-- spread wide instead, as mown (getWindrowLayout).
+local function spawnWindrow(job, field, fruitTypeIndex, fillTypeIndex, isSpread)
     local fruitType = g_fruitTypeManager:getFruitTypeByIndex(fruitTypeIndex)
     local litersPerSqm = fruitType.windrowLiterPerSqm or fruitType.literPerSqm
     local areaHa = field:getAreaHa()
     local totalLiters = MathUtil.haToSqm(areaHa) * litersPerSqm
-
-    local settings = FieldCourseSettings.new()
-    settings.implementWidth = areaHa > TCFieldPreparation.WINDROW_COURSE_LARGE_FIELD_HA and
-        TCFieldPreparation.WINDROW_COURSE_WIDTH_LARGE or TCFieldPreparation.WINDROW_COURSE_WIDTH
-    settings.numHeadlands = TCFieldPreparation.COURSE_HEADLANDS
+    local minLitersPerSqm = g_densityMapHeightManager.getMinValidLiterValuePerSqm ~= nil and
+        g_densityMapHeightManager:getMinValidLiterValuePerSqm(fillTypeIndex) or 0
+    local settings, dropWidth, litersPerMetre = TCFieldPreparation.getWindrowLayout(areaHa, litersPerSqm, isSpread,
+        minLitersPerSqm)
+    local radius = dropWidth / 2
 
     local spawnedLiters = 0
     local x, z = field:getCenterOfFieldWorldPosition()
@@ -538,9 +701,10 @@ local function spawnWindrow(job, field, fruitTypeIndex, fillTypeIndex)
         if spawningJobIds[job.id] ~= token or courseLength == nil or courseLength <= 0 then
             return
         end
-        local liters = MathUtil.vector2Length(ex - sx, ez - sz) * totalLiters / courseLength
+        local length = MathUtil.vector2Length(ex - sx, ez - sz)
+        local liters = litersPerMetre ~= nil and length * litersPerMetre or length * totalLiters / courseLength
         local dropped = DensityMapHeightUtil.tipToGroundAroundLine(nil, liters, fillTypeIndex, sx, 0, sz, ex, 0, ez,
-            0.5, 0.5, 0, false, nil, false, true)
+            radius, radius, 0, false, nil, false, true)
         spawnedLiters = spawnedLiters + (dropped or 0)
     end, function()
         if spawningJobIds[job.id] == token then
@@ -745,6 +909,15 @@ function TCFieldPreparation.prepareFieldForJob(job)
     if jobType == "harvest" or jobType == "mow" then
         ok = prepareStandingCrop(job, field)
     elseif TCFieldPreparation.GROUND_TYPE_BY_JOB_TYPE[jobType] ~= nil then
+        -- 208: a field that can still be worked as it is stays as it is.
+        local usable, readings = TCFieldPreparation.isUsableAsFound(job, field)
+        if usable then
+            TCLog.info("TheContractor: left field %d as found for job %d (%s): %s", job.fieldId, job.id, jobType,
+                readings)
+            return true
+        end
+        TCLog.info("TheContractor: field %d has moved on for job %d (%s): %s", job.fieldId, job.id, jobType,
+            readings)
         ok = prepareGround(job, field)
     elseif jobType == "tedder" or jobType == "bale" then
         local fruitTypeIndex = getJobFruitTypeIndex(job)
@@ -755,7 +928,8 @@ function TCFieldPreparation.prepareFieldForJob(job)
             return false
         end
         prepareCutCrop(field, fruitTypeIndex)
-        spawnWindrow(job, field, fruitTypeIndex, fillTypeIndex)
+        -- 208: fresh grass (a tedder's) lies spread as it's mown.
+        spawnWindrow(job, field, fruitTypeIndex, fillTypeIndex, jobDef.worksWindrow == "fresh")
     elseif jobType == "baleWrap" then
         prepareCutCrop(field, FruitType.GRASS)
         spawnBales(job, field, getWrapBaleIndex(job), FruitType.GRASS, FillType.GRASS_WINDROW, field:getOwner())
@@ -966,12 +1140,88 @@ local function finishCutCrop(task, job)
     return true
 end
 
+-- groundType: the ground left where the pass's filters say (208:
+-- getTillagePasses' choice), else the job type's own.
 local function finishGround(groundType)
-    return function(task)
+    return function(task, _, pass)
         task:setFruit(FruitType.UNKNOWN, 0)
-        task:setGroundType(groundType)
+        task:setGroundType(pass ~= nil and pass.groundType or groundType)
         return true
     end
+end
+
+-- 208: the roller level a crop's seeder leaves (FSDensityMapUtil.
+-- updateSowingArea): the top level ("needs rolling") for a crop that needs
+-- rolling, else 0. nil when the game doesn't use rolling.
+function TCFieldPreparation.getSownRollerLevel(fruitType)
+    if Platform == nil or Platform.gameplay == nil or not Platform.gameplay.useRolling then
+        return nil
+    end
+    if not fruitType.needsRolling then
+        return 0
+    end
+    return g_currentMission.fieldGroundSystem:getMaxValue(FieldDensityMap.ROLLER_LEVEL)
+end
+
+-- 208: the done ground type (getDoneGroundValues) that covers most of the
+-- field: the kind of tillage the job's work left. nil if there's none.
+function TCFieldPreparation.getMostWorkedGroundType(field, values)
+    local best, bestShare = nil, 0
+    for _, entry in ipairs(values) do
+        local share = TCFieldPreparation.measureGroundShare(field, entry.value, entry.value)
+        if share ~= nil and share > bestShare then
+            best, bestShare = entry.groundType, share
+        end
+    end
+    return best
+end
+
+local function newGroundFilter(compareType, value1, value2)
+    local mapId, firstChannel, numChannels = g_currentMission.fieldGroundSystem:getDensityMapData(
+        FieldDensityMap.GROUND_TYPE)
+    local filter = DensityMapFilter.new(mapId, firstChannel, numChannels)
+    if value2 ~= nil then
+        filter:setValueCompareParams(compareType, value1, value2)
+    else
+        filter:setValueCompareParams(compareType, value1)
+    end
+    return filter
+end
+
+-- 208: plough and cultivate finish only the ground their work didn't
+-- reach (outside the job's done range: below it, then above it, as the
+-- engine has no "not between"), with the done type that covers most of
+-- the field, so the work's own (stubble tillage, seedbed) is kept.
+local function getTillagePasses(job, field, defaultGroundType)
+    local firstValue, lastValue, values = TCFieldPreparation.getDoneGroundValues(getJobDef(job))
+    if firstValue == nil then
+        return nil
+    end
+    local groundType = TCFieldPreparation.getMostWorkedGroundType(field, values) or defaultGroundType
+    local passes = {}
+    if firstValue > 0 then
+        table.insert(passes, { groundType = groundType,
+            filters = { newGroundFilter(DensityValueCompareType.BETWEEN, 0, firstValue - 1) } })
+    end
+    table.insert(passes, { groundType = groundType,
+        filters = { newGroundFilter(DensityValueCompareType.GREATER, lastValue) } })
+    return passes
+end
+
+-- 208: a sow job finishes only where the job's crop's density plane has
+-- nothing, so rolled and direct-sown strips keep their look. The ground
+-- (and roller level) goes first and the crop after, both under that one
+-- filter: a task sets its crop before its ground, and once the crop's in
+-- the filter no longer matches.
+local function getSowPasses(job)
+    local _, fruitType = getJobCrop(job)
+    if fruitType == nil or fruitType.terrainDataPlaneId == nil then
+        return nil
+    end
+    local unsown = DensityMapFilter.new(fruitType.terrainDataPlaneId, fruitType.startStateChannel,
+        fruitType.numStateChannels)
+    unsown:setValueCompareParams(DensityValueCompareType.EQUAL, 0)
+    return { { part = "ground", filters = { unsown } }, { part = "crop", filters = { unsown } } }
 end
 
 local function finishWeeds(task)
@@ -987,13 +1237,23 @@ end
 TCFieldPreparation.FINISHES = {
     harvest = finishCutCrop,
     mow = finishCutCrop,
-    sow = function(task, job)
+    -- 208: in getSowPasses' two parts, the roller level as the seeder
+    -- leaves it.
+    sow = function(task, job, pass)
         local fruitTypeIndex, fruitType = getJobCrop(job)
         if fruitType == nil then
             return false
         end
-        task:setFruit(fruitTypeIndex, TCFieldPreparation.SOWN_GROWTH_STATE)
-        task:setGroundType(fruitType:getDefaultSowingGroundType())
+        if pass == nil or pass.part ~= "ground" then
+            task:setFruit(fruitTypeIndex, TCFieldPreparation.SOWN_GROWTH_STATE)
+        end
+        if pass == nil or pass.part ~= "crop" then
+            task:setGroundType(fruitType:getDefaultSowingGroundType())
+            local rollerLevel = TCFieldPreparation.getSownRollerLevel(fruitType)
+            if rollerLevel ~= nil then
+                task:setRollerLevel(rollerLevel)
+            end
+        end
         return true
     end,
     plow = finishGround(FieldGroundType.PLOWED),
@@ -1031,6 +1291,20 @@ TCFieldPreparation.FINISHES = {
         task:setStoneLevel(0)
         return true
     end,
+}
+
+-- 208: job types whose finish is done in passes, each its own task with
+-- its own filters, so only what the job's work didn't reach is painted.
+-- (job, field) -> a list of passes ({ filters, ... } handed to the
+-- FINISHES entry), or nil when the job can't say.
+TCFieldPreparation.FINISH_PASSES = {
+    plow = function(job, field)
+        return getTillagePasses(job, field, FieldGroundType.PLOWED)
+    end,
+    cultivate = function(job, field)
+        return getTillagePasses(job, field, FieldGroundType.CULTIVATED)
+    end,
+    sow = getSowPasses,
 }
 
 -- The windrows a job type's crop is the customer's to take away in, so
@@ -1082,6 +1356,8 @@ end
 -- the rest (spray, lime, weeds, the ground's angle) keeps its own patchwork
 -- and windrows stay where they lie, except a mown or tedded crop's
 -- (CLEARS_WINDROW; tedding changes no ground state, only its windrows go).
+-- 208: plough, cultivate and sow paint only the strips their work didn't
+-- reach (FINISH_PASSES), so the worked ground keeps its own look.
 -- The field's state is read again after, so the next offer sees it.
 -- 203: never the farm's own field: no offer ever goes there, the strips left
 -- are the player's to see to, and the field was never laid out even, so
@@ -1104,14 +1380,35 @@ function TCFieldPreparation.finishField(job)
     end
 
     if finish ~= nil then
-        local task = FieldUpdateTask.new()
-        task:setField(field)
-        if not finish(task, job) then
+        -- 208: in passes where the job type has them, else once over the
+        -- whole field. Every task's built before any is applied, so a job
+        -- that can't say leaves the field untouched.
+        local passes = { {} }
+        local getPasses = TCFieldPreparation.FINISH_PASSES[job.jobType]
+        if getPasses ~= nil then
+            passes = getPasses(job, field)
+        end
+        local tasks = {}
+        for _, pass in ipairs(passes or {}) do
+            local task = FieldUpdateTask.new()
+            task:setField(field)
+            if not finish(task, job, getPasses ~= nil and pass or nil) then
+                tasks = {}
+                break
+            end
+            for _, filter in ipairs(pass.filters or {}) do
+                task:addFilter(filter)
+            end
+            table.insert(tasks, task)
+        end
+        if #tasks == 0 then
             TCLog.warning("TheContractor: job %d (%s) can't say how field %d ends up, left as it is", job.id,
                 job.jobType, job.fieldId)
             return false
         end
-        g_fieldManager:addFieldUpdateTask(task, true)
+        for _, task in ipairs(tasks) do
+            g_fieldManager:addFieldUpdateTask(task, true)
+        end
     end
     if clearsWindrows ~= nil then
         for _, fillTypeIndex in ipairs(clearsWindrows(job)) do
