@@ -1623,7 +1623,7 @@
 		<text name="tc_breakdown_location" text="%s, Veld %s" />
 		<text name="tc_breakdown_kit_toolBox" text="Gereedschapskist of mobiele werkplaats" />
 		<text name="tc_breakdown_kit_mobile" text="Mobiele werkplaats" />
-		<text name="tc_breakdown_mobileNote" text="Een storing op het veld kan altijd ter plekke worden verholpen. Een mobiele werkplaats is een bepaald stuk uitrusting dat het werkplaatsscherm opent: de gereedschapskist en de serviceaanhanger van Advanced Damage System zijn geen mobiele werkplaatsen. The Contractor verkoopt een eigen Mobiele werkplaatskist, of probeer een mod zoals Portable Service Kit of Field Service Trailer." />
+		<text name="tc_breakdown_mobileNote" text="Een storing op het veld kan altijd ter plekke worden verholpen. Een mobiele werkplaats is een bepaald stuk uitrusting dat het werkplaatsscherm opent: de gereedschapskist en de serviceaanhanger van Advanced Damage System zijn geen mobiele werkplaatsen. The Contractor verkoopt een eigen Mobiele werkplaatskist, of probeer de mod FST99 Service Trailer." />
 		<text name="tc_mobileWorkshop_name" text="Mobiele werkplaatskist" />
 		<text name="tc_mobileWorkshop_function" text="Opent het werkplaatsscherm voor de machines eromheen, waar je hem ook neerzet. Telt als mobiele werkplaats bij storingen op het veld." />
 		<text name="tc_breakdown_chipBrokenDown" text="Defect" />

@@ -1626,7 +1626,7 @@
 		<text name="tc_breakdown_location" text="%s, поле %s"/>
 		<text name="tc_breakdown_kit_toolBox" text="Ящик с инструментами или передвижная мастерская"/>
 		<text name="tc_breakdown_kit_mobile" text="Передвижная мастерская"/>
-		<text name="tc_breakdown_mobileNote" text="Поломку в поле всегда можно устранить на месте. Передвижная мастерская — особое оборудование, открывающее экран мастерской: ящик с инструментами и сервисный прицеп Advanced Damage System передвижными мастерскими не являются. The Contractor продаёт свой «Ящик передвижной мастерской», или попробуйте мод вроде Portable Service Kit или Field Service Trailer."/>
+		<text name="tc_breakdown_mobileNote" text="Поломку в поле всегда можно устранить на месте. Передвижная мастерская — особое оборудование, открывающее экран мастерской: ящик с инструментами и сервисный прицеп Advanced Damage System передвижными мастерскими не являются. The Contractor продаёт свой «Ящик передвижной мастерской», или попробуйте мод FST99 Service Trailer."/>
 		<text name="tc_mobileWorkshop_name" text="Ящик передвижной мастерской"/>
 		<text name="tc_mobileWorkshop_function" text="Открывает экран мастерской для машин вокруг, где бы вы его ни поставили. Считается передвижной мастерской для поломок в поле."/>
 		<text name="tc_breakdown_chipBrokenDown" text="Сломана"/>

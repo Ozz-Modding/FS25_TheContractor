@@ -1623,7 +1623,7 @@
 		<text name="tc_breakdown_location" text="%s, Champ %s" />
 		<text name="tc_breakdown_kit_toolBox" text="Boîte à outils ou atelier mobile" />
 		<text name="tc_breakdown_kit_mobile" text="Atelier mobile" />
-		<text name="tc_breakdown_mobileNote" text="Une panne au champ peut toujours être réparée sur place. Un atelier mobile est un équipement précis qui ouvre l'écran de l'atelier : la boîte à outils et la remorque de service d'Advanced Damage System ne sont pas des ateliers mobiles. The Contractor vend sa propre Caisse d'atelier mobile, ou essayez un mod comme Portable Service Kit ou Field Service Trailer." />
+		<text name="tc_breakdown_mobileNote" text="Une panne au champ peut toujours être réparée sur place. Un atelier mobile est un équipement précis qui ouvre l'écran de l'atelier : la boîte à outils et la remorque de service d'Advanced Damage System ne sont pas des ateliers mobiles. The Contractor vend sa propre Caisse d'atelier mobile, ou essayez le mod FST99 Service Trailer." />
 		<text name="tc_mobileWorkshop_name" text="Caisse d'atelier mobile" />
 		<text name="tc_mobileWorkshop_function" text="Ouvre l'écran de l'atelier pour les machines autour d'elle, où que vous la posiez. Compte comme un atelier mobile pour les pannes au champ." />
 		<text name="tc_breakdown_chipBrokenDown" text="En panne" />

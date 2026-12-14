@@ -1623,7 +1623,7 @@
 		<text name="tc_breakdown_location" text="%s, Fält %s" />
 		<text name="tc_breakdown_kit_toolBox" text="Verktygslåda eller mobil verkstad" />
 		<text name="tc_breakdown_kit_mobile" text="Mobil verkstad" />
-		<text name="tc_breakdown_mobileNote" text="Ett haveri på fältet kan alltid lagas där maskinen står. En mobil verkstad är en viss utrustning som öppnar verkstadsskärmen: Advanced Damage Systems verktygslåda och servicesläp är inte mobila verkstäder. The Contractor säljer en egen Mobil verkstadslåda, eller prova en mod som Portable Service Kit eller Field Service Trailer." />
+		<text name="tc_breakdown_mobileNote" text="Ett haveri på fältet kan alltid lagas där maskinen står. En mobil verkstad är en viss utrustning som öppnar verkstadsskärmen: Advanced Damage Systems verktygslåda och servicesläp är inte mobila verkstäder. The Contractor säljer en egen Mobil verkstadslåda, eller prova modden FST99 Service Trailer." />
 		<text name="tc_mobileWorkshop_name" text="Mobil verkstadslåda" />
 		<text name="tc_mobileWorkshop_function" text="Öppnar verkstadsskärmen för maskinerna runt den, var du än ställer den. Räknas som en mobil verkstad vid haverier på fältet." />
 		<text name="tc_breakdown_chipBrokenDown" text="Haveri" />

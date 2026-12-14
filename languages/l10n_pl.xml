@@ -1623,7 +1623,7 @@
 		<text name="tc_breakdown_location" text="%s, Teren %s" />
 		<text name="tc_breakdown_kit_toolBox" text="Skrzynka narzędziowa lub warsztat mobilny" />
 		<text name="tc_breakdown_kit_mobile" text="Warsztat mobilny" />
-		<text name="tc_breakdown_mobileNote" text="Awarię na polu zawsze da się naprawić na miejscu. Warsztat mobilny to konkretny sprzęt, który otwiera ekran warsztatu: skrzynka narzędziowa i przyczepa serwisowa z Advanced Damage System nie są warsztatami mobilnymi. The Contractor sprzedaje własną Skrzynkę warsztatu mobilnego, możesz też wypróbować moda takiego jak Portable Service Kit lub Field Service Trailer." />
+		<text name="tc_breakdown_mobileNote" text="Awarię na polu zawsze da się naprawić na miejscu. Warsztat mobilny to konkretny sprzęt, który otwiera ekran warsztatu: skrzynka narzędziowa i przyczepa serwisowa z Advanced Damage System nie są warsztatami mobilnymi. The Contractor sprzedaje własną Skrzynkę warsztatu mobilnego, możesz też wypróbować mod FST99 Service Trailer." />
 		<text name="tc_mobileWorkshop_name" text="Skrzynka warsztatu mobilnego" />
 		<text name="tc_mobileWorkshop_function" text="Otwiera ekran warsztatu dla maszyn wokół niej, gdziekolwiek ją postawisz. Liczy się jako warsztat mobilny przy awariach na polu." />
 		<text name="tc_breakdown_chipBrokenDown" text="Awaria" />

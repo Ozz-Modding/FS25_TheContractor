@@ -1623,7 +1623,7 @@
 		<text name="tc_breakdown_location" text="%s, Feld %s" />
 		<text name="tc_breakdown_kit_toolBox" text="Werkzeugkasten oder mobile Werkstatt" />
 		<text name="tc_breakdown_kit_mobile" text="Mobile Werkstatt" />
-		<text name="tc_breakdown_mobileNote" text="Eine Panne auf dem Feld lässt sich immer vor Ort beheben. Eine mobile Werkstatt ist ein bestimmtes Ausrüstungsstück, das den Werkstattbildschirm öffnet: Werkzeugkasten und Serviceanhänger von Advanced Damage System sind keine mobilen Werkstätten. The Contractor verkauft einen eigenen Werkstatt-Werkzeugkasten, oder probiere eine Mod wie Portable Service Kit oder Field Service Trailer." />
+		<text name="tc_breakdown_mobileNote" text="Eine Panne auf dem Feld lässt sich immer vor Ort beheben. Eine mobile Werkstatt ist ein bestimmtes Ausrüstungsstück, das den Werkstattbildschirm öffnet: Werkzeugkasten und Serviceanhänger von Advanced Damage System sind keine mobilen Werkstätten. The Contractor verkauft einen eigenen Werkstatt-Werkzeugkasten, oder probiere die Mod FST99 Service Trailer." />
 		<text name="tc_mobileWorkshop_name" text="Werkstatt-Werkzeugkasten" />
 		<text name="tc_mobileWorkshop_function" text="Öffnet den Werkstattbildschirm für die Maschinen in der Nähe, wo immer du ihn abstellst. Gilt bei Pannen auf dem Feld als mobile Werkstatt." />
 		<text name="tc_breakdown_chipBrokenDown" text="Liegen geblieben" />

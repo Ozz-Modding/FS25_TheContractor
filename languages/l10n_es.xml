@@ -1623,7 +1623,7 @@
 		<text name="tc_breakdown_location" text="%s, Campo %s" />
 		<text name="tc_breakdown_kit_toolBox" text="Caja de herramientas o taller móvil" />
 		<text name="tc_breakdown_kit_mobile" text="Taller móvil" />
-		<text name="tc_breakdown_mobileNote" text="Una avería en el campo siempre se puede reparar donde está. Un taller móvil es un equipo concreto que abre la pantalla del taller: la caja de herramientas y el remolque de servicio de Advanced Damage System no son talleres móviles. The Contractor vende su propia Caja de taller móvil, o prueba un mod como Portable Service Kit o Field Service Trailer." />
+		<text name="tc_breakdown_mobileNote" text="Una avería en el campo siempre se puede reparar donde está. Un taller móvil es un equipo concreto que abre la pantalla del taller: la caja de herramientas y el remolque de servicio de Advanced Damage System no son talleres móviles. The Contractor vende su propia Caja de taller móvil, o prueba el mod FST99 Service Trailer." />
 		<text name="tc_mobileWorkshop_name" text="Caja de taller móvil" />
 		<text name="tc_mobileWorkshop_function" text="Abre la pantalla del taller para las máquinas a su alrededor, dondequiera que la dejes. Cuenta como taller móvil para las averías en el campo." />
 		<text name="tc_breakdown_chipBrokenDown" text="Avería" />

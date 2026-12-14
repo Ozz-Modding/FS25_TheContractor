@@ -1623,7 +1623,7 @@
 		<text name="tc_breakdown_location" text="%s, Campo %s" />
 		<text name="tc_breakdown_kit_toolBox" text="Caixa de ferramentas ou oficina móvel" />
 		<text name="tc_breakdown_kit_mobile" text="Oficina móvel" />
-		<text name="tc_breakdown_mobileNote" text="Uma avaria no campo pode sempre ser reparada no local. Uma oficina móvel é um equipamento específico que abre o ecrã da oficina: a caixa de ferramentas e o reboque de serviço do Advanced Damage System não são oficinas móveis. O The Contractor vende a sua própria Caixa de oficina móvel, ou experimente um mod como Portable Service Kit ou Field Service Trailer." />
+		<text name="tc_breakdown_mobileNote" text="Uma avaria no campo pode sempre ser reparada no local. Uma oficina móvel é um equipamento específico que abre o ecrã da oficina: a caixa de ferramentas e o reboque de serviço do Advanced Damage System não são oficinas móveis. O The Contractor vende a sua própria Caixa de oficina móvel, ou experimente o mod FST99 Service Trailer." />
 		<text name="tc_mobileWorkshop_name" text="Caixa de oficina móvel" />
 		<text name="tc_mobileWorkshop_function" text="Abre o ecrã da oficina para as máquinas à sua volta, onde quer que a pouse. Conta como oficina móvel para avarias no campo." />
 		<text name="tc_breakdown_chipBrokenDown" text="Avariado" />

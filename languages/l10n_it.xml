@@ -1623,7 +1623,7 @@
 		<text name="tc_breakdown_location" text="%s, Campo %s" />
 		<text name="tc_breakdown_kit_toolBox" text="Cassetta degli attrezzi o officina mobile" />
 		<text name="tc_breakdown_kit_mobile" text="Officina mobile" />
-		<text name="tc_breakdown_mobileNote" text="Un guasto nel campo si può sempre riparare sul posto. Un'officina mobile è un'attrezzatura precisa che apre la schermata dell'officina: la cassetta degli attrezzi e il rimorchio di servizio di Advanced Damage System non sono officine mobili. The Contractor vende la propria Cassetta officina mobile, oppure prova una mod come Portable Service Kit o Field Service Trailer." />
+		<text name="tc_breakdown_mobileNote" text="Un guasto nel campo si può sempre riparare sul posto. Un'officina mobile è un'attrezzatura precisa che apre la schermata dell'officina: la cassetta degli attrezzi e il rimorchio di servizio di Advanced Damage System non sono officine mobili. The Contractor vende la propria Cassetta officina mobile, oppure prova la mod FST99 Service Trailer." />
 		<text name="tc_mobileWorkshop_name" text="Cassetta officina mobile" />
 		<text name="tc_mobileWorkshop_function" text="Apre la schermata dell'officina per le macchine intorno, ovunque la posi. Conta come officina mobile per i guasti nel campo." />
 		<text name="tc_breakdown_chipBrokenDown" text="Guasto" />

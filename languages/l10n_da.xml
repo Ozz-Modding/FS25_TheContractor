@@ -1623,7 +1623,7 @@
 		<text name="tc_breakdown_location" text="%s, Felt %s" />
 		<text name="tc_breakdown_kit_toolBox" text="Værktøjskasse eller mobilt værksted" />
 		<text name="tc_breakdown_kit_mobile" text="Mobilt værksted" />
-		<text name="tc_breakdown_mobileNote" text="Et nedbrud i marken kan altid repareres, hvor maskinen står. Et mobilt værksted er et bestemt stykke udstyr, der åbner værkstedsskærmen: Advanced Damage Systems værktøjskasse og servicetrailer er ikke mobile værksteder. The Contractor sælger sin egen Mobil værkstedskasse, eller prøv en mod som Portable Service Kit eller Field Service Trailer." />
+		<text name="tc_breakdown_mobileNote" text="Et nedbrud i marken kan altid repareres, hvor maskinen står. Et mobilt værksted er et bestemt stykke udstyr, der åbner værkstedsskærmen: Advanced Damage Systems værktøjskasse og servicetrailer er ikke mobile værksteder. The Contractor sælger sin egen Mobil værkstedskasse, eller prøv modden FST99 Service Trailer." />
 		<text name="tc_mobileWorkshop_name" text="Mobil værkstedskasse" />
 		<text name="tc_mobileWorkshop_function" text="Åbner værkstedsskærmen for maskinerne omkring den, uanset hvor du stiller den. Tæller som et mobilt værksted ved nedbrud i marken." />
 		<text name="tc_breakdown_chipBrokenDown" text="Nedbrudt" />

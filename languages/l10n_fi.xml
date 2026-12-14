@@ -1623,7 +1623,7 @@
 		<text name="tc_breakdown_location" text="%s, Pelto %s" />
 		<text name="tc_breakdown_kit_toolBox" text="Työkalupakki tai mobiilikorjaamo" />
 		<text name="tc_breakdown_kit_mobile" text="Mobilkorjaamo" />
-		<text name="tc_breakdown_mobileNote" text="Pellolla hajonneen koneen voi aina korjata paikan päällä. Liikkuva korjaamo on tietty varuste, joka avaa korjaamonäkymän: Advanced Damage Systemin työkalupakki ja huoltoperävaunu eivät ole liikkuvia korjaamoja. The Contractor myy omaa Liikkuvan korjaamon työkalupakkia, tai kokeile modia kuten Portable Service Kit tai Field Service Trailer." />
+		<text name="tc_breakdown_mobileNote" text="Pellolla hajonneen koneen voi aina korjata paikan päällä. Liikkuva korjaamo on tietty varuste, joka avaa korjaamonäkymän: Advanced Damage Systemin työkalupakki ja huoltoperävaunu eivät ole liikkuvia korjaamoja. The Contractor myy omaa Liikkuvan korjaamon työkalupakkia, tai kokeile FST99 Service Trailer -modia." />
 		<text name="tc_mobileWorkshop_name" text="Liikkuvan korjaamon työkalupakki" />
 		<text name="tc_mobileWorkshop_function" text="Avaa korjaamonäkymän ympärillään oleville koneille, minne tahansa sen lasket. Lasketaan liikkuvaksi korjaamoksi pellolla hajonneille koneille." />
 		<text name="tc_breakdown_chipBrokenDown" text="Hajonnut" />

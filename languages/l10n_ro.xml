@@ -1623,7 +1623,7 @@
 		<text name="tc_breakdown_location" text="%s, Câmp %s" />
 		<text name="tc_breakdown_kit_toolBox" text="Cutie de scule sau atelier mobil" />
 		<text name="tc_breakdown_kit_mobile" text="Atelier mobil" />
-		<text name="tc_breakdown_mobileNote" text="O defecțiune pe câmp poate fi reparată întotdeauna pe loc. Un atelier mobil este un anumit echipament care deschide ecranul atelierului: trusa de scule și remorca de service din Advanced Damage System nu sunt ateliere mobile. The Contractor vinde propria Trusă de atelier mobil, sau încearcă un mod precum Portable Service Kit sau Field Service Trailer." />
+		<text name="tc_breakdown_mobileNote" text="O defecțiune pe câmp poate fi reparată întotdeauna pe loc. Un atelier mobil este un anumit echipament care deschide ecranul atelierului: trusa de scule și remorca de service din Advanced Damage System nu sunt ateliere mobile. The Contractor vinde propria Trusă de atelier mobil, sau încearcă modul FST99 Service Trailer." />
 		<text name="tc_mobileWorkshop_name" text="Trusă de atelier mobil" />
 		<text name="tc_mobileWorkshop_function" text="Deschide ecranul atelierului pentru utilajele din jurul ei, oriunde o pui. Contează ca atelier mobil la defecțiunile de pe câmp." />
 		<text name="tc_breakdown_chipBrokenDown" text="Depanare" />

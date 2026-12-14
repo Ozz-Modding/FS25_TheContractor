@@ -1623,7 +1623,7 @@
 		<text name="tc_breakdown_location" text="%s, Pole %s" />
 		<text name="tc_breakdown_kit_toolBox" text="Krabice s nářadím nebo mobilní dílna" />
 		<text name="tc_breakdown_kit_mobile" text="Mobilní dílna" />
-		<text name="tc_breakdown_mobileNote" text="Porucha na poli se dá vždy opravit na místě. Mobilní dílna je konkrétní vybavení, které otevírá obrazovku Dílna: bedna s nářadím a servisní přívěs z Advanced Damage System mobilní dílny nejsou. The Contractor prodává vlastní Bednu mobilní dílny, nebo zkuste mód jako Portable Service Kit či Field Service Trailer." />
+		<text name="tc_breakdown_mobileNote" text="Porucha na poli se dá vždy opravit na místě. Mobilní dílna je konkrétní vybavení, které otevírá obrazovku Dílna: bedna s nářadím a servisní přívěs z Advanced Damage System mobilní dílny nejsou. The Contractor prodává vlastní Bednu mobilní dílny, nebo zkuste mód FST99 Service Trailer." />
 		<text name="tc_mobileWorkshop_name" text="Bedna mobilní dílny" />
 		<text name="tc_mobileWorkshop_function" text="Otevírá obrazovku Dílna pro stroje kolem sebe, ať ji položíte kamkoli. Počítá se jako mobilní dílna pro poruchy na poli." />
 		<text name="tc_breakdown_chipBrokenDown" text="Rozklad" />

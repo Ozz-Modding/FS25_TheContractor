@@ -1623,7 +1623,7 @@
 		<text name="tc_breakdown_location" text="%s, Terep %s" />
 		<text name="tc_breakdown_kit_toolBox" text="Szerszámosláda vagy mobil műhely" />
 		<text name="tc_breakdown_kit_mobile" text="Mobil műhely" />
-		<text name="tc_breakdown_mobileNote" text="A mezőn lerobbant gép mindig megjavítható a helyszínen. A mobil műhely egy konkrét felszerelés, amely megnyitja a Műhely képernyőt: az Advanced Damage System szerszámosládája és szervizutánfutója nem mobil műhely. A The Contractor saját Mobil műhely szerszámosládát árul, vagy próbálj ki egy modot, például a Portable Service Kitet vagy a Field Service Trailert." />
+		<text name="tc_breakdown_mobileNote" text="A mezőn lerobbant gép mindig megjavítható a helyszínen. A mobil műhely egy konkrét felszerelés, amely megnyitja a Műhely képernyőt: az Advanced Damage System szerszámosládája és szervizutánfutója nem mobil műhely. A The Contractor saját Mobil műhely szerszámosládát árul, vagy próbáld ki az FST99 Service Trailer modot." />
 		<text name="tc_mobileWorkshop_name" text="Mobil műhely szerszámosláda" />
 		<text name="tc_mobileWorkshop_function" text="Megnyitja a Műhely képernyőt a körülötte lévő gépekhez, bárhová is teszed le. Mobil műhelynek számít a mezei lerobbanásoknál." />
 		<text name="tc_breakdown_chipBrokenDown" text="Lerobbanva" />

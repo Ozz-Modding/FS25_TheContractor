@@ -1626,7 +1626,7 @@
 		<text name="tc_breakdown_location" text="%s, Field %s"/>
 		<text name="tc_breakdown_kit_toolBox" text="Tool box or mobile workshop"/>
 		<text name="tc_breakdown_kit_mobile" text="Mobile workshop"/>
-		<text name="tc_breakdown_mobileNote" text="A field breakdown can always be fixed where it stands. A mobile workshop is a particular piece of equipment that opens the Workshop screen: Advanced Damage System's tool box and field service trailer are not mobile workshops. The Contractor sells its own Mobile Workshop Tool Box, or try a mod such as Portable Service Kit or Field Service Trailer."/>
+		<text name="tc_breakdown_mobileNote" text="A field breakdown can always be fixed where it stands. A mobile workshop is a particular piece of equipment that opens the Workshop screen: Advanced Damage System's tool box and field service trailer are not mobile workshops. The Contractor sells its own Mobile Workshop Tool Box, or try the FST99 Service Trailer mod."/>
 		<text name="tc_mobileWorkshop_name" text="Mobile Workshop Tool Box"/>
 		<text name="tc_mobileWorkshop_function" text="Opens the Workshop screen for the machines around it, wherever you put it down. Counts as a mobile workshop for field breakdowns."/>
 		<text name="tc_breakdown_chipBrokenDown" text="Broken down"/>
