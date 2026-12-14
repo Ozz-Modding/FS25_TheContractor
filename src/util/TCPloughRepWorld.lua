@@ -202,7 +202,7 @@ function TCPloughRepWorld.pickWorker()
     local options = {}
     for i, worker in ipairs(workers) do
         options[i] = string.format(getText("tc_ploughRep_optionWorker"), worker.name, worker:getSkill("tillage"),
-            tostring(worker:getTierCapability(tier) or "-"))
+            tostring(worker:getTierCapability(tier)))
     end
     table.insert(options, getText("tc_ploughRep_optionNeverMind"))
     TCConversation.say(line("ploughPickWorker"), options, function(index)

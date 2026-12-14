@@ -38,12 +38,25 @@
 -- or when the offer is declined or runs out.
 --
 -- On a field the pile goes on the flattest of the spots planDumpSite could
--- pick (pickFlattestSite, the gate's winning a tie).
+-- pick (orderSites, the gate's winning a tie).
+--
+-- The pile settling (issue 40): before anything's offered the pile is
+-- dropped as a trial (its pieces aren't saved, TCDebris:getNeedsSaving)
+-- and given SETTLE_MS. If a piece has rolled off, or sunk through the
+-- ground, it's all taken away and tried on the next spot (a field's next
+-- flattest, or another verge away from those tried), up to
+-- SETTLE_ATTEMPTS; with none that stays put there's no event. Only the
+-- spot that's kept gets its ruts. Saved mid-trial, the incident's still
+-- on its dump stage, and starts a new trial after the load. Verges come
+-- from road samples well inside the map (TCMapBounds), since the roads run
+-- on past its edge.
 --
 -- The pile stays put (update, server, every DRIFT_CHECK_MS): a job piece
 -- lying on the ground more than DRIFT_DISTANCE from its dump site
 -- (job.dumpSite, saved and sent to clients) with no vehicle near has
 -- rolled off, and goes back on the pile, up to MAX_RETURNS times a session.
+-- One that's fallen through the ground goes back wherever it is, and once
+-- it's out of returns it's lost (deleted, and off the job's list).
 -- One a player has held or strapped this session (handledIds, polled every
 -- HANDLED_CHECK_MS) has been moved on purpose, and is left alone. The dump
 -- site also has vanilla's contract circle on the map (TCJobHotspots) while
@@ -122,6 +135,21 @@ TheContractorFlyTipping.NEAR_VEHICLE_DISTANCE = 12
 TheContractorFlyTipping.MAX_RETURNS = 5
 -- Dropped back this far up, as spawnPileAt drops a piece.
 TheContractorFlyTipping.RETURN_HEIGHT = 0.6
+-- A piece this far under the ground has fallen through the world: it's
+-- put back wherever it is, and once it's been put back MAX_RETURNS times
+-- it's lost, and leaves the job.
+TheContractorFlyTipping.FALLEN_DEPTH = 10
+
+-- The pile settling (issue 40, see the header): real-time ms it's given,
+-- how far from the spot a piece may end up (well inside DRIFT_DISTANCE, so
+-- the drift check doesn't start on it at once) or under the ground, how
+-- many spots are tried, and how far from a tried verge the next is looked
+-- for. Metres.
+TheContractorFlyTipping.SETTLE_MS = 8000
+TheContractorFlyTipping.SETTLE_RADIUS = 10
+TheContractorFlyTipping.SETTLE_SINK = 1
+TheContractorFlyTipping.SETTLE_ATTEMPTS = 3
+TheContractorFlyTipping.TRIED_DISTANCE = 100
 
 table.insert(FinanceStats.statNames, "tcWasteDisposal")
 FinanceStats.statNameToIndex["tcWasteDisposal"] = #FinanceStats.statNames
@@ -140,12 +168,15 @@ function TheContractorFlyTipping.new()
     self.returnCounts = {}
     self.driftMs = 0
     self.handledMs = 0
+    -- The pile settling (server, this session only): incident id -> trial.
+    self.trials = {}
 
     return self
 end
 
 -- Every machine, at load, before the save loads (068).
 function TheContractorFlyTipping:register(randomEvents, inbox)
+    self.randomEvents = randomEvents
     randomEvents:registerEventType(TheContractorFlyTipping.EVENT_TYPE, {
         l10nKey = "tc_flyTipping_eventName",
         cooldownPeriods = TheContractorFlyTipping.COOLDOWN_PERIODS,
@@ -290,23 +321,35 @@ function TheContractorFlyTipping.getSlopeTier(x, z)
     return nil
 end
 
--- A field's dump site (paintDumpSite's chooseSite): the first of the sites
--- (the gate's leads) in the flattest tier, or the least steep if none is
--- within SLOPE_LIMITS (the farmer still gets their pile; it's put back if
--- it rolls).
-function TheContractorFlyTipping.pickFlattestSite(sites)
-    local best, bestTier, leastSteep, leastSlope = nil, math.huge, nil, math.huge
-    for _, site in ipairs(sites) do
+-- A field's dump sites in the order they're tried (the pile settling): the
+-- flattest tier first, each tier in the sites' own order (the gate's lead),
+-- then any steeper than SLOPE_LIMITS, the least steep first (the farmer
+-- still gets their pile if it stays put).
+function TheContractorFlyTipping.orderSites(sites)
+    local ranked = {}
+    for i, site in ipairs(sites) do
         local tier = TheContractorFlyTipping.getSlopeTier(site.x, site.z)
-        if tier ~= nil and tier < bestTier then
-            best, bestTier = site, tier
-        end
-        local slope = TheContractorFlyTipping.getGroundSlope(site.x, site.z)
-        if slope < leastSlope then
-            leastSteep, leastSlope = site, slope
-        end
+        table.insert(ranked, { site = site, index = i, tier = tier or math.huge,
+            slope = tier == nil and TheContractorFlyTipping.getGroundSlope(site.x, site.z) or 0 })
     end
-    return best or leastSteep
+    table.sort(ranked, function(a, b)
+        if a.tier ~= b.tier then
+            return a.tier < b.tier
+        elseif a.slope ~= b.slope then
+            return a.slope < b.slope
+        end
+        return a.index < b.index
+    end)
+    local ordered = {}
+    for _, entry in ipairs(ranked) do
+        table.insert(ordered, entry.site)
+    end
+    return ordered
+end
+
+-- The first site orderSites would try.
+function TheContractorFlyTipping.pickFlattestSite(sites)
+    return TheContractorFlyTipping.orderSites(sites)[1]
 end
 
 -- Whether nothing's in the pile's way: static objects, buildings, trees,
@@ -342,8 +385,9 @@ local function isNearAny(x, z, points, distance)
 end
 
 -- A verge that will do (see the header), as { x, z, fieldId }, or nil.
+-- avoid (optional): { x, z } spots already tried, kept TRIED_DISTANCE from.
 -- random is for the tests.
-function TheContractorFlyTipping.findRoadsideSpot(random)
+function TheContractorFlyTipping.findRoadsideSpot(random, avoid)
     local T = TheContractorFlyTipping
     local samples = TheContractorFallenTree.sampleRoads()
     local order = {}
@@ -380,6 +424,7 @@ function TheContractorFlyTipping.findRoadsideSpot(random)
         if math.abs(roadY - sample.y) <= T.MAX_ROAD_HEIGHT_GAP and
                 math.abs(vergeY - roadY) <= T.MAX_VERGE_STEP and
                 not isNearAny(x, z, players, T.MIN_PLAYER_DISTANCE) and
+                not isNearAny(x, z, avoid or {}, T.TRIED_DISTANCE) and
                 T.getRoadDistance(x, z, samples) >= T.MIN_ROAD_DISTANCE then
             tier = T.getSlopeTier(x, z)
         end
@@ -432,6 +477,11 @@ end
 
 -- Stages (server) ---------------------------------------------------------------------
 
+-- The dump (issue 40): the pile's dropped on the first spot as a trial
+-- (its pieces aren't saved) and the stage waits. update gives it SETTLE_MS;
+-- if every piece is still on the spot it's the job's pile (offerPile), else
+-- it's taken away and the next spot tried, up to SETTLE_ATTEMPTS, and with
+-- none left that stays put there's no event.
 function TheContractorFlyTipping:onDump(incident)
     local tc = g_currentMission.TheContractor
     local data = incident.data
@@ -446,34 +496,192 @@ function TheContractorFlyTipping:onDump(incident)
             incident.farmId, incident.id, data.fieldId)
         return TheContractorRandomEvents.DONE
     end
+    if not self:startTrial(incident) then
+        return TheContractorRandomEvents.DONE
+    end
+    return TheContractorRandomEvents.WAIT
+end
 
-    local count = math.random(TheContractorFlyTipping.MIN_PIECES, TheContractorFlyTipping.MAX_PIECES)
-    local x, z
-    if data.roadside then
-        -- 148: on the verge, as found. No ruts.
-        x, z = data.x, data.z
-    else
-        local site = TCSiteClearance.paintDumpSite(field, nil, TheContractorFlyTipping.pickFlattestSite)
-        if site ~= nil then
-            x, z = site.x, site.z
-        else
-            x, z = TheContractorFlyTipping.getDumpSpot(field)
+-- Server: a new trial for the incident, its first pile down. False if
+-- there's nowhere to put it or nothing was dropped.
+function TheContractorFlyTipping:startTrial(incident)
+    local trial = {
+        count = math.random(TheContractorFlyTipping.MIN_PIECES, TheContractorFlyTipping.MAX_PIECES),
+        attempt = 0,
+        tried = {},
+        elapsedMs = 0,
+        pieces = {},
+    }
+    if not incident.data.roadside then
+        local field = g_fieldManager:getFieldById(incident.data.fieldId)
+        trial.sites = TheContractorFlyTipping.orderSites(TCSiteClearance.planDumpSites(field))
+        if #trial.sites == 0 then
+            -- No boundary: in from the gate.
+            local x, z = TheContractorFlyTipping.getDumpSpot(field)
+            trial.sites = { { x = x, z = z, isGateSpot = true } }
         end
     end
-    local pieces = TCDebris.spawnPileAt(x, z, count, incident.farmId)
-    if #pieces == 0 then
-        return TheContractorRandomEvents.DONE
+    self.trials[incident.id] = trial
+    if not self:dropTrialPile(incident, trial) then
+        self.trials[incident.id] = nil
+        return false
+    end
+    return true
+end
+
+-- The next spot to try, as { x, z, ... }, or nil: a field's from its list,
+-- a verge the one rolled first and then another found away from those tried
+-- (the incident's data follows it: its spot and the field naming it).
+function TheContractorFlyTipping:nextTrialSite(incident, trial)
+    local data = incident.data
+    if not data.roadside then
+        return trial.sites[trial.attempt]
+    end
+    if trial.attempt == 1 then
+        return { x = data.x, z = data.z }
+    end
+    local spot = TheContractorFlyTipping.findRoadsideSpot(math.random, trial.tried)
+    if spot == nil then
+        return nil
+    end
+    data.x, data.z, data.fieldId = spot.x, spot.z, spot.fieldId
+    return spot
+end
+
+-- Drops the trial's pile on the next spot. False with no spot left, no
+-- attempt left, or nothing dropped.
+function TheContractorFlyTipping:dropTrialPile(incident, trial)
+    trial.attempt = trial.attempt + 1
+    if trial.attempt > TheContractorFlyTipping.SETTLE_ATTEMPTS then
+        return false
+    end
+    local site = self:nextTrialSite(incident, trial)
+    if site == nil then
+        return false
+    end
+    table.insert(trial.tried, { x = site.x, z = site.z })
+    trial.site = site
+    trial.elapsedMs = 0
+    trial.pieces = TCDebris.spawnPileAt(site.x, site.z, trial.count, incident.farmId)
+    for _, debris in ipairs(trial.pieces) do
+        debris.isTrial = true
+    end
+    TCLog.info("TheContractor: farm %d incident %d: trying a pile of %d at (%.0f, %.0f), try %d of %d",
+        incident.farmId, incident.id, #trial.pieces, site.x, site.z, trial.attempt,
+        TheContractorFlyTipping.SETTLE_ATTEMPTS)
+    return #trial.pieces > 0
+end
+
+local function deletePieces(pieces)
+    for _, debris in ipairs(pieces) do
+        if not debris.isDeleted then
+            debris:delete()
+        end
+    end
+end
+
+-- Whether every piece has stayed on the spot (x, z): none gone, none
+-- further than SETTLE_RADIUS from it, none sunk into the ground.
+function TheContractorFlyTipping.isPileSettled(pieces, x, z)
+    local T = TheContractorFlyTipping
+    for _, debris in ipairs(pieces) do
+        if debris.isDeleted or debris.nodeId == nil or debris.nodeId == 0 then
+            return false
+        end
+        local px, py, pz = getWorldTranslation(debris.nodeId)
+        local dx, dz = px - x, pz - z
+        if dx * dx + dz * dz > T.SETTLE_RADIUS * T.SETTLE_RADIUS then
+            return false
+        end
+        if py < getTerrainHeightAtWorldPos(g_terrainNode, px, 0, pz) - T.SETTLE_SINK then
+            return false
+        end
+    end
+    return true
+end
+
+-- Server, every frame from update: each trial's pile judged once it's had
+-- SETTLE_MS. An incident waiting on its dump with no trial (a load since:
+-- the trial's pieces weren't saved) gets a new one.
+function TheContractorFlyTipping:updateTrials(dt)
+    local randomEvents = self.randomEvents
+    if randomEvents == nil then
+        return
+    end
+    for id, trial in pairs(self.trials) do
+        local incident = randomEvents.incidents[id]
+        if incident == nil then
+            -- Closed some other way (its farm deleted).
+            deletePieces(trial.pieces)
+            self.trials[id] = nil
+        else
+            trial.elapsedMs = trial.elapsedMs + dt
+            if trial.elapsedMs >= TheContractorFlyTipping.SETTLE_MS then
+                self:judgeTrial(incident, trial)
+            end
+        end
+    end
+    for _, incident in pairs(randomEvents.incidents) do
+        if incident.eventType == TheContractorFlyTipping.EVENT_TYPE and incident.stage == "dump" and
+                self.trials[incident.id] == nil then
+            TCLog.info("TheContractor: farm %d incident %d: its pile was still settling at the save, trying again",
+                incident.farmId, incident.id)
+            if not self:startTrial(incident) then
+                randomEvents:closeIncident(incident)
+            end
+        end
+    end
+end
+
+-- The pile's had its time: the job's if it stayed put, else the next spot.
+function TheContractorFlyTipping:judgeTrial(incident, trial)
+    local site = trial.site
+    if TheContractorFlyTipping.isPileSettled(trial.pieces, site.x, site.z) then
+        self.trials[incident.id] = nil
+        for _, debris in ipairs(trial.pieces) do
+            debris.isTrial = nil
+        end
+        self:offerPile(incident, trial)
+        self.randomEvents:closeIncident(incident)
+        return
+    end
+    TCLog.info("TheContractor: farm %d incident %d: the pile at (%.0f, %.0f) didn't stay put",
+        incident.farmId, incident.id, site.x, site.z)
+    deletePieces(trial.pieces)
+    trial.pieces = {}
+    if not self:dropTrialPile(incident, trial) then
+        deletePieces(trial.pieces)
+        self.trials[incident.id] = nil
+        TCLog.info("TheContractor: farm %d incident %d: nowhere the pile stays put, no fly-tipping",
+            incident.farmId, incident.id)
+        self.randomEvents:closeIncident(incident)
+    end
+end
+
+-- A settled pile becomes the job: a field's site gets its ruts, and the
+-- offer goes out.
+function TheContractorFlyTipping:offerPile(incident, trial)
+    local tc = g_currentMission.TheContractor
+    local data = incident.data
+    local field = g_fieldManager:getFieldById(data.fieldId)
+    local pieces = trial.pieces
+    local x, z = trial.site.x, trial.site.z
+    if field == nil or tc.Jobs:isFieldProtected(data.fieldId) then
+        -- Taken for something else while it settled.
+        deletePieces(pieces)
+        return
+    end
+    if not data.roadside and not trial.site.isGateSpot then
+        TCSiteClearance.paintPlannedDumpSite(field, trial.site)
     end
 
     local jobType = data.roadside and TheContractorFlyTipping.ROADSIDE_JOB_TYPE or TheContractorFlyTipping.JOB_TYPE
     local job = tc.JobGeneration:createJobOnField(incident.farmId, jobType, field, true, #pieces, { x = x, z = z })
     if job == nil then
-        for _, debris in ipairs(pieces) do
-            debris:delete()
-        end
+        deletePieces(pieces)
         TCLog.info("TheContractor: farm %d incident %d: fly-tipping by field %d, but no job could be dated",
             incident.farmId, incident.id, data.fieldId)
-        return TheContractorRandomEvents.DONE
+        return
     end
     for _, debris in ipairs(pieces) do
         table.insert(job.debrisIds, debris:getUniqueId())
@@ -489,7 +697,6 @@ function TheContractorFlyTipping:onDump(incident)
         { incidentId = incident.id, jobId = job.id })
     TCLog.info("TheContractor: farm %d incident %d: %d pieces fly-tipped %s field %d, job %d offered",
         incident.farmId, incident.id, #pieces, data.roadside and "on the verge by" or "on", data.fieldId, job.id)
-    return TheContractorRandomEvents.DONE
 end
 
 -- Disposal (server) -------------------------------------------------------------------
@@ -565,6 +772,7 @@ function TheContractorFlyTipping:update(dt)
     if not g_currentMission:getIsServer() then
         return
     end
+    self:updateTrials(dt)
     local T = TheContractorFlyTipping
     self.handledMs = self.handledMs + dt
     self.driftMs = self.driftMs + dt
@@ -583,7 +791,7 @@ function TheContractorFlyTipping:update(dt)
         if checkHandled then
             self:noteHandled(piece.debris)
         end
-        if checkDrift then
+        if checkDrift and not self:loseIfFallenThrough(piece.job, piece.debris) then
             self:returnIfDrifted(piece.job, piece.debris)
         end
     end
@@ -647,6 +855,12 @@ function TheContractorFlyTipping:hasDrifted(job, debris)
     if uniqueId == nil or self.handledIds[uniqueId] or (self.returnCounts[uniqueId] or 0) >= T.MAX_RETURNS then
         return false
     end
+    if TCDebris.isHeld(debris) or not debris:getIsFree() then
+        return false
+    end
+    if T.hasFallenThrough(debris) then
+        return true
+    end
     local x, y, z = getWorldTranslation(debris.nodeId)
     local dx, dz = x - job.dumpSite.x, z - job.dumpSite.z
     if dx * dx + dz * dz <= T.DRIFT_DISTANCE * T.DRIFT_DISTANCE then
@@ -655,10 +869,40 @@ function TheContractorFlyTipping:hasDrifted(job, debris)
     if y - getTerrainHeightAtWorldPos(g_terrainNode, x, 0, z) > T.ON_GROUND_HEIGHT then
         return false
     end
-    if TCDebris.isHeld(debris) or not debris:getIsFree() then
+    return not T.isVehicleNear(x, z, T.NEAR_VEHICLE_DISTANCE)
+end
+
+-- Whether a piece is FALLEN_DEPTH or more under the ground: through it,
+-- and falling.
+function TheContractorFlyTipping.hasFallenThrough(debris)
+    local x, y, z = getWorldTranslation(debris.nodeId)
+    return y < getTerrainHeightAtWorldPos(g_terrainNode, x, 0, z) - TheContractorFlyTipping.FALLEN_DEPTH
+end
+
+-- A piece that's fallen through the world (hasFallenThrough)
+-- and been put back as often as it will be is lost: it's deleted and
+-- leaves the job, so the rest can still finish it (TCJobProgress counts
+-- only the pieces there are).
+function TheContractorFlyTipping:loseIfFallenThrough(job, debris)
+    local T = TheContractorFlyTipping
+    local uniqueId = debris:getUniqueId()
+    if uniqueId == nil or (self.returnCounts[uniqueId] or 0) < T.MAX_RETURNS then
         return false
     end
-    return not T.isVehicleNear(x, z, T.NEAR_VEHICLE_DISTANCE)
+    if not T.hasFallenThrough(debris) then
+        return false
+    end
+    local x, _, z = getWorldTranslation(debris.nodeId)
+    for i, id in ipairs(job.debrisIds) do
+        if id == uniqueId then
+            table.remove(job.debrisIds, i)
+            break
+        end
+    end
+    debris:delete()
+    TCLog.warning("TheContractor: farm %d job %d: debris %s fell through the world at (%.0f, %.0f), lost (%d left)",
+        job.farmId, job.id, tostring(uniqueId), x, z, #job.debrisIds)
+    return true
 end
 
 -- Puts a piece that's rolled off back on its pile, dropped as spawnPileAt

@@ -22,7 +22,7 @@ Features:
 - Placeable parking slots for machines back from jobs, standing spots and seats for idle staff, company signs with your own logo, and a disposal skip
 - Random events: theft, road accidents, spray drift, tipped trailers, fly-tipping, fallen trees, protests and the odd bit of good news
 - Machinery auctions on farmers' fields, with a crowd, lots to view and sealed bids
-- Advanced Damage System support: your staff run its workshop, customers bring their machines in for repair, and farmers call you out to breakdowns
+- Advanced Damage System support: your staff run its workshop, customers bring their machines in for repair, and farmers call you out to breakdowns, with a mobile workshop tool box of your own to take out to them
 - Works with FS25_EconomyScale, AutoDrive, Courseplay and Follow Me
 - Full multiplayer support, with every farm running its own company
 
@@ -82,6 +82,15 @@ Credits:
             <specialization name="tcRepairZone" />
         </type>
     </placeableTypes>
+    <!-- The mod's own mobile workshop, a tool box (src/vehicles/TCVehicleWorkshop.lua). -->
+    <specializations>
+        <specialization name="vehicleWorkshop" className="TCVehicleWorkshop" filename="src/vehicles/TCVehicleWorkshop.lua" />
+    </specializations>
+    <vehicleTypes>
+        <type name="tcMobileWorkshop" parent="base" className="Vehicle" filename="$dataS/scripts/vehicles/Vehicle.lua">
+            <specialization name="vehicleWorkshop" />
+        </type>
+    </vehicleTypes>
     <storeItems>
         <storeItem xmlFilename="xml/parkingSlot.xml" />
         <storeItem xmlFilename="xml/parkingSlotMedium.xml" />
@@ -111,6 +120,7 @@ Credits:
         <storeItem xmlFilename="xml/repairZoneMedium.xml" />
         <storeItem xmlFilename="xml/repairZoneLarge.xml" />
         <storeItem xmlFilename="xml/repairZoneHarvester.xml" />
+        <storeItem xmlFilename="xml/mobileWorkshop.xml" />
     </storeItems>
 
     <constructionCategories>

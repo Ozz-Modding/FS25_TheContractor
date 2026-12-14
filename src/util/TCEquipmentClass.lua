@@ -78,6 +78,25 @@ function TCEquipmentClass.isTractor(vehicle)
     return TCEquipmentClass.getSizeTier(vehicle) ~= nil
 end
 
+-- Whether a crop is harvested as itself: a harvest job's customer wants
+-- their crop, not what a fruit type converter makes of it (a forage
+-- harvester's chaff). Only a crop vanilla never contracts out
+-- (useForFieldMissions false: poplar, which only ever comes off as
+-- woodchips) may come off converted - it's only ever on a player's own
+-- field (203), where whatever comes off is theirs. nil (any crop) and
+-- anything we can't read count as needing the crop itself.
+function TCEquipmentClass.mayHarvestConverted(fruitTypeIndex)
+    if fruitTypeIndex == nil or g_fruitTypeManager == nil then
+        return false
+    end
+    local fruitType = g_fruitTypeManager:getFruitTypeByIndex(fruitTypeIndex)
+    return fruitType ~= nil and fruitType.useForFieldMissions == false
+end
+
+-- Whether a cutter cuts the crop: it's in its list and, unless
+-- mayHarvestConverted, the cutter doesn't convert it (Cutter:
+-- spec.fruitTypeConverters) - a forage harvester's direct-cut or maize
+-- header, making chaff, is no use on a soybean job.
 -- fruitTypeIndex nil means "any crop" — used where a harvest job's crop
 -- isn't known (e.g. the tcJob availability per-type summary).
 function TCEquipmentClass.canCutFruit(vehicle, fruitTypeIndex)
@@ -85,11 +104,10 @@ function TCEquipmentClass.canCutFruit(vehicle, fruitTypeIndex)
     if spec == nil or spec.fruitTypeIndices == nil then
         return false
     end
-    if fruitTypeIndex == nil then
-        return #spec.fruitTypeIndices > 0
-    end
+    local converters = spec.fruitTypeConverters or {}
+    local converted = TCEquipmentClass.mayHarvestConverted(fruitTypeIndex)
     for _, index in ipairs(spec.fruitTypeIndices) do
-        if index == fruitTypeIndex then
+        if (fruitTypeIndex == nil or index == fruitTypeIndex) and (converted or converters[index] == nil) then
             return true
         end
     end
@@ -104,11 +122,13 @@ end
 -- the cutter cuts it (canCutFruit); a combine without one cuts nothing
 -- itself, so what it can harvest is what its tank takes, which is what
 -- Cutter:isAttachAllowed checks (Combine:getIsCutterCompatible) before
--- letting a header hitch on. A header puts out the crop's own fill type, or
--- what a fruit type converter makes of it (a forage header's chaff), so the
--- tank has to take one of those: a grain combine takes wheat and maize but
--- not cotton. Anything we can't read counts as taking it - better a
--- harvester shown that can't do the job than one hidden that can.
+-- letting a header hitch on. The tank has to take the crop's own fill
+-- type: a grain combine takes wheat and maize but not cotton, and a forage
+-- harvester, whose tank takes only what a converter makes of the crop
+-- (chaff), takes none - the customer wants their crop, not silage. For a
+-- crop that mayHarvestConverted, a converter's output counts too.
+-- Anything we can't read counts as taking it - better a harvester shown
+-- that can't do the job than one hidden that can.
 function TCEquipmentClass.canHarvestFruit(vehicle, fruitTypeIndex)
     if not TCEquipmentClass.isHarvester(vehicle) then
         return false
@@ -125,6 +145,9 @@ function TCEquipmentClass.canHarvestFruit(vehicle, fruitTypeIndex)
     local fillTypeIndex = g_fruitTypeManager:getFillTypeIndexByFruitTypeIndex(fruitTypeIndex)
     if fillTypeIndex ~= nil and vehicle:getFillUnitSupportsFillType(fillUnitIndex, fillTypeIndex) then
         return true
+    end
+    if not TCEquipmentClass.mayHarvestConverted(fruitTypeIndex) then
+        return fillTypeIndex == nil
     end
     for _, converter in pairs(g_fruitTypeManager.fruitTypeConverters or {}) do
         local conversion = converter[fruitTypeIndex]
@@ -339,8 +362,13 @@ end
 -- in the same rig with a fill unit that takes the seed
 -- (SowingMachine:onStateChange -> FillUnit.addFillTypeSources), so that's
 -- what counts as a seed tank here: something hitchable, not itself a
--- seeder, trailer or pallet, with a fill unit that takes SEED_TANK_FILL_TYPE.
-TCEquipmentClass.SEED_TANK_FILL_TYPE = FillType.SEEDS
+-- seeder, trailer or pallet, with a fill unit that takes
+-- getSeedTankFillType(). Read at each use: vanilla fills FillType in only
+-- as the map loads, after our scripts are sourced, so a copy taken at
+-- source time is nil and no tank ever counted.
+function TCEquipmentClass.getSeedTankFillType()
+    return FillType.SEEDS
+end
 
 -- Whether a seeder has no hopper of its own to sow from (a seeder that uses
 -- up a consumable instead - a tree planter's saplings - doesn't count).
@@ -359,7 +387,7 @@ function TCEquipmentClass.isSeedTank(vehicle)
         return false
     end
     for _, fillUnit in pairs(vehicle.spec_fillUnit.fillUnits) do
-        if fillUnit.capacity > 0 and fillUnit.supportedFillTypes[TCEquipmentClass.SEED_TANK_FILL_TYPE] then
+        if fillUnit.capacity > 0 and fillUnit.supportedFillTypes[TCEquipmentClass.getSeedTankFillType()] then
             return true
         end
     end

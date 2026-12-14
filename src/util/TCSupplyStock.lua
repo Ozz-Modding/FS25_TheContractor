@@ -85,7 +85,7 @@ function TCSupplyStock.getSupplyFillTypes(farmId)
     for _, fillTypeIndex in ipairs(TCJobSupplies.getDieselFillTypes()) do
         addFillType(list, seen, fillTypeIndex)
     end
-    addFillType(list, seen, TCEquipmentClass.SEED_TANK_FILL_TYPE)
+    addFillType(list, seen, TCEquipmentClass.getSeedTankFillType())
     for _, vehicle in ipairs(machines) do
         if vehicle.spec_sowingMachine ~= nil then
             addFillType(list, seen, vehicle.spec_sowingMachine.seedFillType)

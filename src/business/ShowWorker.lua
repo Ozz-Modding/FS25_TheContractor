@@ -168,7 +168,6 @@ function TheContractorShowWorker:getEntryProblem(farmId, workerId)
         isSick = worker ~= nil and (worker.status == TheContractorWorker.STATUS.SICK or
             (worker.pendingSickDays or 0) > 0),
         isAway = worker ~= nil and event ~= nil and isAwayOn(worker, event.day),
-        kitTier = TheContractorShowWorker.getKitTier(),
     })
 end
 
@@ -203,7 +202,6 @@ function TheContractorShowWorker:getLateEntryProblem(farmId, workerId)
             (worker.pendingSickDays or 0) > 0),
         isAway = worker ~= nil and isAwayOn(worker, today),
         isBusy = worker ~= nil and not worker:isIdle(),
-        kitTier = TheContractorShowWorker.getKitTier(),
     })
 end
 
@@ -452,7 +450,7 @@ function TheContractorShowWorker:rollRun(farmId)
         return nil
     end
     local tillage = worker:getSkill("tillage")
-    local tractor = worker:getTierCapability(TheContractorShowWorker.getKitTier()) or 1
+    local tractor = worker:getTierCapability(TheContractorShowWorker.getKitTier())
     local moraleFactor = 1
     if TheContractorMorale ~= nil and TheContractorMorale.getQualityMultiplierFor ~= nil and worker.morale ~= nil then
         moraleFactor = TheContractorMorale.getQualityMultiplierFor(worker.morale)

@@ -33,7 +33,6 @@ local function setup()
     world.seedWheat = world:addFillType("SEED_WHEAT", "Wheat seed")
     world.seedBarley = world:addFillType("SEED_BARLEY", "Barley seed")
 
-    TCEquipmentClass.SEED_TANK_FILL_TYPE = FillType.SEEDS
     TCEquipmentClass.isJobImplement = function(vehicle)
         return vehicle.spec_sowingMachine ~= nil
     end

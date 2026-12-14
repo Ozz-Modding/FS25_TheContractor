@@ -1,7 +1,7 @@
 -- TheContractorAllocation:assignCrewRoles (035, 044): on a two-worker
 -- harvest & haul job, who drives the combine and who hauls. Field work
--- decides, unless one of the pairings leaves someone on a tractor size
--- they aren't certified for.
+-- decides, unless one of the pairings leaves someone without a certificate
+-- they need. 213: a tractor size never blocks, so it never decides.
 
 local function setup()
     local world = stubs.install()
@@ -27,7 +27,7 @@ local function setup()
 end
 
 -- skills: { harvesting = n, haulage = n }; tiers: { medium = rating, ... }
--- (a size missing from tiers is one they aren't certified for).
+-- (a size missing from tiers is at the floor, as the real Worker has it).
 local function addWorker(world, id, skills, tiers)
     world.workers[id] = {
         id = id,
@@ -35,7 +35,10 @@ local function addWorker(world, id, skills, tiers)
             return skills[skill]
         end,
         getTierCapability = function(_, tier)
-            return tiers[tier]
+            if tier == nil then
+                return nil
+            end
+            return tiers[tier] or 1
         end,
         hasCertification = function()
             return true
@@ -82,10 +85,8 @@ test("the order they were picked in doesn't matter", function()
     assertEquals(operatorId, strong)
 end)
 
-test("someone who can't drive the haul tractor's size isn't put on it", function()
+test("the large-tractor driver hauls when that's the way round harvesting skill picks", function()
     local world, allocation = setup()
-    -- Only the weaker harvester can drive the large haul tractor - which
-    -- is also the way round harvesting skill picks.
     local bigTractorDriver = addWorker(world, 1, { harvesting = 4, haulage = 5 }, { large = 5 })
     local harvester = addWorker(world, 2, { harvesting = 8, haulage = 5 }, { medium = 5 })
     local combine = addMachine(world, nil)
@@ -95,13 +96,13 @@ test("someone who can't drive the haul tractor's size isn't put on it", function
         { bigTractorDriver, harvester }, { combine }, { haulTractor })
     assertEquals(operatorId, harvester)
     assertEquals(haulerId, bigTractorDriver)
-    assertTrue(capability ~= TheContractorAllocation.CAPABILITY.BLOCKED, "a workable crew")
+    assertEquals(capability, TheContractorAllocation.CAPABILITY.OK)
 end)
 
-test("the haul tractor's size beats harvesting skill", function()
+test("213: the haul tractor's size doesn't decide the roles, it warns", function()
     local world, allocation = setup()
-    -- Only the better harvester can drive the large haul tractor, so they
-    -- haul and the weaker one combines.
+    -- The weaker harvester has barely driven a large tractor: they still
+    -- haul (the better harvester combines), with a warning.
     local weak = addWorker(world, 1, { harvesting = 4, haulage = 5 }, { medium = 5 })
     local strong = addWorker(world, 2, { harvesting = 7, haulage = 5 }, { medium = 5, large = 5 })
     local combine = addMachine(world, nil)
@@ -109,20 +110,9 @@ test("the haul tractor's size beats harvesting skill", function()
 
     local operatorId, haulerId, capability = allocation:assignCrewRoles(1, harvestJob(), { strong, weak },
         { combine }, { haulTractor })
-    assertEquals(operatorId, weak)
-    assertEquals(haulerId, strong)
-    assertTrue(capability ~= TheContractorAllocation.CAPABILITY.BLOCKED, "a workable crew")
-end)
-
-test("nobody can drive the haul tractor: blocked either way", function()
-    local world, allocation = setup()
-    local a = addWorker(world, 1, { harvesting = 4, haulage = 5 }, { medium = 5 })
-    local b = addWorker(world, 2, { harvesting = 7, haulage = 5 }, { medium = 5 })
-    local combine = addMachine(world, nil)
-    local haulTractor = addMachine(world, "large")
-
-    local _, _, capability = allocation:assignCrewRoles(1, harvestJob(), { a, b }, { combine }, { haulTractor })
-    assertEquals(capability, TheContractorAllocation.CAPABILITY.BLOCKED)
+    assertEquals(operatorId, strong)
+    assertEquals(haulerId, weak)
+    assertEquals(capability, TheContractorAllocation.CAPABILITY.WARN)
 end)
 
 test("equal harvesters: the better hauler hauls", function()
@@ -151,7 +141,7 @@ test("roles the player chose are kept, even the weaker way round", function()
     assertEquals(capability, TheContractorAllocation.CAPABILITY.WARN, "under-qualified, but allowed")
 end)
 
-test("chosen roles that leave someone on a tractor they can't drive are blocked", function()
+test("213: chosen roles that put someone on a tractor size they've barely driven only warn", function()
     local world, allocation = setup()
     local bigTractorDriver = addWorker(world, 1, { harvesting = 4, haulage = 5 }, { large = 5 })
     local harvester = addWorker(world, 2, { harvesting = 8, haulage = 5 }, { medium = 5 })
@@ -160,5 +150,5 @@ test("chosen roles that leave someone on a tractor they can't drive are blocked"
 
     local _, _, capability = allocation:assignCrewRoles(1, harvestJob(), { bigTractorDriver, harvester },
         { combine }, { haulTractor }, true)
-    assertEquals(capability, TheContractorAllocation.CAPABILITY.BLOCKED)
+    assertEquals(capability, TheContractorAllocation.CAPABILITY.WARN)
 end)

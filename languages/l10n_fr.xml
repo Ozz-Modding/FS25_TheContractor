@@ -271,6 +271,17 @@
 		<text name="tc_postJob_problemNotOpen" text="Cette offre n'est plus ouverte." />
 		<text name="tc_postJob_problemNotAsked" text="Cette offre ne vous a pas été proposée, ou vous y avez déjà répondu." />
 		<text name="tc_postJob_problemPrice" text="Ce prix ne fait pas partie des paliers proposés." />
+		<text name="tc_postJob_callOffButton" text="Annuler" />
+		<text name="tc_postJob_handBackButton" text="Rendre" />
+		<text name="tc_postJob_callOffConfirm" text="Annuler %s sur le champ %s ? %s en a fait %d%%. Vous leur payez maintenant %s pour le travail fait et des frais de %s pour le reste, et la tâche vous revient." />
+		<text name="tc_postJob_handBackConfirm" text="Rendre %s sur le champ %s à %s ? Vous leur payez maintenant des frais de %s, ne touchez rien pour le travail fait et perdez de la réputation comme si vous l'aviez manquée." />
+		<text name="tc_postJob_noteTakenCallOff" text="Une autre entreprise s'en charge. Tant qu'elle n'en a pas fait %d%%, vous pouvez annuler en payant le travail fait et %d%% du reste. Elle vous facture une fois le travail terminé, et le montant est prélevé sur votre compte un mois plus tard." />
+		<text name="tc_postJob_calledOffByPosterNotice" text="%s a annulé %s sur son champ %s et vous a payé %s." />
+		<text name="tc_postJob_handedBackTitle" text="%s vous a rendu votre tâche" />
+		<text name="tc_postJob_handedBackBody" text="%s a rendu %s sur votre champ %s et vous a payé des frais de %s. La tâche vous revient." />
+		<text name="tc_postJob_problemNotTaken" text="Cette tâche n'est pas confiée à une autre entreprise." />
+		<text name="tc_postJob_problemTooFar" text="Elle est trop avancée pour être annulée maintenant." />
+		<text name="tc_postJob_problemNotPosted" text="Ce n'est plus une tâche proposée par une autre entreprise." />
 		<text name="tc_summary_line" text="%s sur le terrain %s, %s, carburant %s (%.0f l), qualité %d%%" />
 		<text name="tc_summary_duration" text="%dh %02dm" />
 		<text name="tc_overview_currentJobsHeading" text="Travaux en cours" />
@@ -496,6 +507,8 @@
 		<text name="finance_tcJobPayout" text="Paiement des travaux" />
 		<text name="tc_moneyType_contractWork" text="Travaux sous-traités" />
 		<text name="finance_tcContractWork" text="Travaux sous-traités" />
+		<text name="tc_moneyType_callOffFee" text="Frais d'annulation" />
+		<text name="finance_tcCallOffFee" text="Frais d'annulation" />
 		<text name="tc_moneyType_overheads" text="Frais généraux de l'entreprise" />
 		<text name="finance_tcOverheads" text="Frais généraux de l'entreprise" />
 		<text name="tc_moneyType_claims" text="Demandes d'indemnisation" />
@@ -644,7 +657,6 @@
 		<text name="tc_staff_detailComingIn" text="Présent le %s, en service jusqu'au %s" />
 		<text name="tc_staff_detailOnUntil" text="En service jusqu'au %s" />
 		<text name="tc_growth_improved" text="Amélioration du %s : du %s au %d à %d" />
-		<text name="tc_growth_certified" text="Le %s est maintenant certifié le %s" />
 		<text name="tc_growth_stat_workSpeed" text="Travail Vitesse" />
 		<text name="tc_growth_stat_small" text="Petits tracteurs" />
 		<text name="tc_growth_stat_medium" text="Tracteurs moyens" />
@@ -994,7 +1006,6 @@
 		<text name="tc_showWorker_problemAway" text="Cet employé est en congé ou en formation le jour du concours." />
 		<text name="tc_showWorker_problemLeaving" text="Cet employé a démissionné." />
 		<text name="tc_showWorker_problemSkill" text="Cet employé n'est pas suffisamment compétent en labour pour participer à un concours." />
-		<text name="tc_showWorker_problemTractor" text="Cet employé n'a aucune expérience des tracteurs de la taille de celui prêté pour le concours." />
 		<text name="tc_showWorker_problemNotEntered" text="Vous n'avez pas inscrit d'ouvrier." />
 		<text name="tc_showWorker_problemLateClosed" text="Les inscriptions pour aujourd'hui sont closes : un ouvrier doit commencer avant midi pour que son horaire soit respecté." />
 		<text name="tc_showWorker_problemHasPlot" text="Votre entreprise dispose déjà d'une parcelle : une parcelle par entreprise." />
@@ -1612,6 +1623,9 @@
 		<text name="tc_breakdown_location" text="%s, Champ %s" />
 		<text name="tc_breakdown_kit_toolBox" text="Boîte à outils ou atelier mobile" />
 		<text name="tc_breakdown_kit_mobile" text="Atelier mobile" />
+		<text name="tc_breakdown_mobileNote" text="Une panne au champ peut toujours être réparée sur place. Un atelier mobile est un équipement précis qui ouvre l'écran de l'atelier : la boîte à outils et la remorque de service d'Advanced Damage System ne sont pas des ateliers mobiles. The Contractor vend sa propre Caisse d'atelier mobile, ou essayez un mod comme Portable Service Kit ou Field Service Trailer." />
+		<text name="tc_mobileWorkshop_name" text="Caisse d'atelier mobile" />
+		<text name="tc_mobileWorkshop_function" text="Ouvre l'écran de l'atelier pour les machines autour d'elle, où que vous la posiez. Compte comme un atelier mobile pour les pannes au champ." />
 		<text name="tc_breakdown_chipBrokenDown" text="En panne" />
 		<text name="tc_breakdown_acceptedInfo" text="Le client a donné son accord : %s contre %s. La machine se trouve à %s, indiqué sur la carte. Réparez-la avant la fin de la journée : l’onglet Atelier contient une liste de contrôle." />
 		<text name="tc_breakdown_missedNotification" text="Intervention manquée : la machine en panne d’un client n’a pas pu être réparée à temps et a dû être remorquée." />
@@ -1824,7 +1838,6 @@
 		<text name="tc_supplies_or" text=" ou " />
 		<text name="tc_supplies_noticeOne" text="En rupture de stock (%s) : une tâche est suspendue jusqu'à réapprovisionnement." />
 		<text name="tc_supplies_noticeMany" text="En rupture de stock de %s : les commandes de %d sont suspendues jusqu'à réapprovisionnement." />
-		<text name="tc_allocation_blockedWarning" text="%s n'est pas certifié sur %s." />
 		<text name="tc_allocation_notCertifiedWarning" text="%s ne possède pas de certificat %s. Inscrivez-le à une formation depuis l'onglet Personnel." />
 		<text name="tc_allocation_filledHarvesterWarning" text="%s a encore du %s dans son réservoir. Vidangez-le avant son départ en mission." />
 		<text name="tc_allocation_needsServiceWarning" text="%s nécessite une révision avant d'être utilisé." />
@@ -2601,7 +2614,7 @@
 		<text name="tc_help_planning_6_title" text="Vos propres champs" />
 		<text name="tc_help_planning_6" text="Nouvelle tâche met votre propre personnel et vos machines au travail sur l'un de vos champs. Choisissez le champ, le travail (tout ce qu'il peut recevoir dans l'année à venir : le semis pendant les mois de la culture, la récolte d'une culture encore en croissance à partir de sa maturité prévue), la culture à semer, le début au plus tôt et l'échéance. Elle s'affecte comme n'importe quelle autre tâche, mais personne ne paie et personne n'est déçu : ni réputation, ni client, ni note de qualité, et rien n'est perdu si elle n'est pas faite à temps. L'équipe fait l'aller-retour plus vite, et les ouvriers continuent d'apprendre. Une équipe embauchée transporte la récolte jusqu'à vos silos et s'arrête lorsqu'ils sont pleins. Rien n'est fait au préalable sur le champ : pour faner ou presser, l'andain doit déjà être en place. Labourer et déchaumer sont possibles à tout moment, même dans une culture mûre, et fertiliser ou chauler tant que le champ n'est pas au maximum, mais l'engrais ne prend pas sur une culture mûre, ni la chaux sur une culture en croissance. Annuler la tâche supprime une tâche pas encore affectée (Gérer la tâche, quand elle pourrait aussi être proposée)." />
 		<text name="tc_help_planning_7_title" text="Proposer du travail aux autres entreprises" />
-		<text name="tc_help_planning_7" text="En multijoueur, une tâche sur votre propre champ peut être proposée aux autres entreprises : choisissez-le en créant la tâche, ou utilisez Proposer la tâche sur une tâche non affectée. Un prix est suggéré selon la valeur du travail, et vous pouvez demander moins ou plus par paliers de 10 %. Chaque autre entreprise reçoit l'offre dans sa boîte de réception, pour l'accepter ou la refuser, sans négociation, et la première qui accepte s'en charge. Une fois le travail terminé, elle vous facture, et un mois plus tard l'argent est prélevé sur votre compte, quel que soit votre solde. Si elle manque l'échéance, rien n'est dû. Si personne ne l'accepte (tout le monde refuse, ou personne ne l'a acceptée à midi le jour de l'échéance), vous êtes prévenu et la tâche vous revient. Retirer l'offre reprend une offre que personne n'a acceptée. Accepter la tâche proposée par une autre entreprise rapporte de l'argent et de la réputation comme toute tâche, mais son champ et sa culture lui appartiennent : rien n'est installé ni nettoyé, et une équipe embauchée transporte la récolte jusqu'à ses silos." />
+		<text name="tc_help_planning_7" text="En multijoueur, une tâche sur votre propre champ peut être proposée aux autres entreprises : choisissez-le en créant la tâche, ou utilisez Proposer la tâche sur une tâche non affectée. Un prix est suggéré selon la valeur du travail, et vous pouvez demander moins ou plus par paliers de 10 %. Chaque autre entreprise reçoit l'offre dans sa boîte de réception, pour l'accepter ou la refuser, sans négociation, et la première qui accepte s'en charge. Une fois le travail terminé, elle vous facture, et un mois plus tard l'argent est prélevé sur votre compte, quel que soit votre solde. Si elle manque l'échéance, rien n'est dû. Si personne ne l'accepte (tout le monde refuse, ou personne ne l'a acceptée à midi le jour de l'échéance), vous êtes prévenu et la tâche vous revient. Retirer l'offre reprend une offre que personne n'a acceptée. Accepter la tâche proposée par une autre entreprise rapporte de l'argent et de la réputation comme toute tâche, mais son champ et sa culture lui appartiennent : rien n'est installé ni nettoyé, et une équipe embauchée transporte la récolte jusqu'à ses silos. Une fois acceptée, vous pouvez l'annuler tant que 5 pour cent n'en sont pas faits, en payant le travail fait et un quart du reste ; ensuite, vous êtes engagé. L'entreprise qui s'en charge peut la rendre à tout moment : elle vous paie 15 pour cent du prix, perd de la réputation comme si elle l'avait manquée et ne touche rien pour le travail fait. Dans les deux cas, la tâche vous revient." />
 		<text name="tc_help_allocating_title" text="Affectation d'une équipe" />
 		<text name="tc_help_allocating_1" text="Pour effectuer une tâche, sélectionnez-la dans l'onglet « Tâches » et choisissez « Attribuer ». Choisissez un opérateur (ou « Faire le travail moi-même ») et les machines à utiliser : un tracteur et son outil, une moissonneuse-batteuse et sa barre de coupe, et pour la récolte et le transport, un tracteur et sa remorque, ou un camion avec sa propre benne pour transporter la récolte. Une cuve à lisier est associée à la rampe d'épandage ou à l'injecteur : sélectionnez la cuve, et l'outil qui y est attelé sera également sélectionné. De même, un semoir monté sur une herse rotative est associé à sa herse : sélectionnez l'un, et l'autre sera également sélectionné." />
 		<text name="tc_help_allocating_2_title" text="Avertissements" />
@@ -2615,7 +2628,7 @@
 		<text name="tc_help_allocating_6_title" text="Prise de relais" />
 		<text name="tc_help_allocating_6" text="Lorsqu'une équipe ne peut pas terminer sa tâche, l'option « Prendre le relais » dans les détails de la mission vous la confie, une fois que leurs machines sont aux champs. L'équipe rentre chez elle et leurs machines restent sur place pour que vous puissiez prendre le relais et poursuivre le travail. Pour une mission de récolte et de transport, leur tracteur et leur remorque sont amenés à côté de la moissonneuse-batteuse, et la récolte restante aux champs est à votre charge." />
 		<text name="tc_help_doItYourself_title" text="Gestion autonome" />
-		<text name="tc_help_doItYourself_1" text="Choisissez « Gérer moi-même » lors de l'affectation pour effectuer une tâche vous-même, avec les machines de votre choix. Certaines tâches vous sont exclusivement réservées et vous êtes considéré comme un opérateur qualifié et certifié." />
+		<text name="tc_help_doItYourself_1" text="Choisissez « Gérer moi-même » lors de l'affectation pour effectuer une tâche vous-même, avec les machines de votre choix. Certaines tâches vous sont exclusivement réservées et vous êtes considéré comme un opérateur qualifié et certifié. Si votre personnel conduit ses machines à votre place, la tâche est jugée sur lui pour le temps où il a conduit." />
 		<text name="tc_help_doItYourself_2_title" text="Le terrain" />
 		<text name="tc_help_doItYourself_2" text="Comme pour un contrat du jeu de base, vos machines travaillent uniquement sur le champ pendant la durée de la mission. Une fois celle-ci terminée, le champ reste accessible pendant un certain temps (dix minutes par défaut, le paramètre « Durée de finition ») afin que vous puissiez effectuer les dernières retouches ; ensuite, le travail restant est terminé pour vous, de la même manière que dans le jeu de base. Le champ d'une équipe est considéré comme terminé dès que sa tâche est accomplie." />
 		<text name="tc_help_doItYourself_3_title" text="Les chauffeurs de votre entreprise" />
@@ -2682,7 +2695,7 @@
 		<text name="tc_help_skills_title" text="Compétences, progression et formation" />
 		<text name="tc_help_skills_1" text="Chaque ouvrier possède une vitesse de travail, une expérience sur les petits, moyens et grands tracteurs, ainsi qu'une compétence pour chaque type de tâche : récolte, pressage, entretien des prairies, labour, semis, plantation, entretien des cultures et transport." />
 		<text name="tc_help_skills_2_title" text="Quelle compétence ?" />
-		<text name="tc_help_skills_2" text="Les compétences déterminent la vitesse d'exécution, la qualité du travail et l'usure des machines. Un ouvrier moins qualifié peut effectuer une tâche, mais la qualité sera moindre et l'usure des machines plus importante." />
+		<text name="tc_help_skills_2" text="Les compétences déterminent la vitesse d'exécution, la qualité du travail et l'usure des machines. Un ouvrier moins qualifié peut effectuer une tâche, mais la qualité sera moindre et l'usure des machines plus importante. Tout le monde peut conduire un tracteur de n'importe quelle taille, mais celui qui en a rarement conduit de cette taille y est mal noté. Devenir bon sur une taille donne une longueur d'avance sur la suivante." />
 		<text name="tc_help_skills_3_title" text="Développement" />
 		<text name="tc_help_skills_3" text="Les employés progressent avec l'expérience, que ce soit dans leurs tâches quotidiennes ou lorsqu'ils conduisent pour votre entreprise, jusqu'à atteindre leur plein potentiel. Les jeunes employés progressent le plus ; après 40 ans, leur progression est minime. Un personnel satisfait progresse plus rapidement." />
 		<text name="tc_help_skills_4_title" text="Certificat de pulvérisation" />
@@ -2902,7 +2915,7 @@
 		<text name="tc_help_breakdowns_title" text="Dépannages et interventions rapides" />
 		<text name="tc_help_breakdowns_1" text="Il arrive qu'une machine agricole tombe en panne dans un champ ou dans la cour, et le propriétaire souhaite qu'elle soit réparée sur place, le jour même. L'emplacement est indiqué sur votre carte." />
 		<text name="tc_help_breakdowns_2_title" text="Pannes sur le terrain" />
-		<text name="tc_help_breakdowns_2" text="Allez inspecter le matériel, puis établissez un devis à partir de votre boîte de réception pour une réparation à domicile. Certaines pannes ne nécessitent qu'une boîte à outils ; d'autres requièrent un atelier mobile. Sans l'équipement nécessaire, vous pouvez tout de même effectuer la réparation, mais un atelier mobile prendra en charge cette partie du travail à son tarif." />
+		<text name="tc_help_breakdowns_2" text="Allez inspecter le matériel, puis établissez un devis à partir de votre boîte de réception pour une réparation à domicile. Certaines pannes ne nécessitent qu'une boîte à outils ; d'autres requièrent un atelier mobile. Sans l'équipement nécessaire, vous pouvez tout de même effectuer la réparation, mais un atelier mobile prendra en charge cette partie du travail à son tarif. Un atelier mobile est un équipement qui ouvre l'écran de l'atelier : la boîte à outils et la remorque de service d'Advanced Damage System n'en sont pas, mais la Caisse d'atelier mobile du magasin en est un." />
 		<text name="tc_help_breakdowns_3_title" text="Services rendus" />
 		<text name="tc_help_breakdowns_3" text="Un agriculteur peut vous demander d'installer une nouvelle pièce, comme une batterie ou un filtre à air, sur l'une de ses machines. Il n'y a pas de prix à convenir : prenez une pièce de votre stock ou achetez-en une, installez-la vous-même avant la fin de la journée, et il vous remboursera son prix catalogue dans le mois, jamais en retard. C'est un service rendu par pure amitié." />
 		<text name="tc_help_lotInspections_title" text="Inspections de lots de vente aux enchères" />

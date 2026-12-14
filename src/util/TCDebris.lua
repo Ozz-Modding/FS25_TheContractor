@@ -273,6 +273,12 @@ function TCDebris:saveToXMLFile(xmlFile, key)
 end
 
 -- Tension belts (vanilla's TensionBelts:getTensionBeltObjectCanBeMounted).
+-- ItemSystem's save asks: a piece of a pile still being tried (075's
+-- settling, isTrial) is left out, and the trial runs again after a load.
+function TCDebris:getNeedsSaving()
+    return not self.isTrial
+end
+
 function TCDebris:getSupportsTensionBelts()
     return true
 end

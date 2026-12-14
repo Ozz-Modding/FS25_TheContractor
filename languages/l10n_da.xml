@@ -271,6 +271,17 @@
 		<text name="tc_postJob_problemNotOpen" text="Det udbud er ikke længere åbent." />
 		<text name="tc_postJob_problemNotAsked" text="Det udbud blev ikke tilbudt dig, eller du har allerede svaret." />
 		<text name="tc_postJob_problemPrice" text="Den pris er ikke et af de tilbudte trin." />
+		<text name="tc_postJob_callOffButton" text="Aflys" />
+		<text name="tc_postJob_handBackButton" text="Giv tilbage" />
+		<text name="tc_postJob_callOffConfirm" text="Aflys %s på mark %s? %s har udført %d%% af det. Du betaler dem nu %s for det udførte arbejde og et gebyr på %s for resten, og det er dit at gøre igen." />
+		<text name="tc_postJob_handBackConfirm" text="Giv %s på mark %s tilbage til %s? Du betaler dem nu et gebyr på %s, får intet for det udførte arbejde og mister omdømme, som om du havde misset det." />
+		<text name="tc_postJob_noteTakenCallOff" text="En anden virksomhed udfører det. Indtil de har udført %d%%, kan du aflyse det og betale for det udførte arbejde og %d%% af resten. De fakturerer dig, når det er færdigt, og beløbet trækkes fra din konto en måned senere." />
+		<text name="tc_postJob_calledOffByPosterNotice" text="%s aflyste %s på deres mark %s og betalte dig %s." />
+		<text name="tc_postJob_handedBackTitle" text="%s gav dit job tilbage" />
+		<text name="tc_postJob_handedBackBody" text="%s gav %s på din mark %s tilbage og betalte dig et gebyr på %s. Det er dit at gøre igen." />
+		<text name="tc_postJob_problemNotTaken" text="Det job udføres ikke af en anden virksomhed." />
+		<text name="tc_postJob_problemTooFar" text="Det er for langt fremme til at aflyse nu." />
+		<text name="tc_postJob_problemNotPosted" text="Det er ikke længere en anden virksomheds udbudte job." />
 		<text name="tc_summary_line" text="%s på mark %s, %s, brændstof %s (%.0f l), kvalitet %d%%" />
 		<text name="tc_summary_duration" text="%dt %02dm" />
 		<text name="tc_overview_currentJobsHeading" text="Aktuelle job" />
@@ -496,6 +507,8 @@
 		<text name="finance_tcJobPayout" text="Jobudbetaling" />
 		<text name="tc_moneyType_contractWork" text="Entreprenørarbejde" />
 		<text name="finance_tcContractWork" text="Entreprenørarbejde" />
+		<text name="tc_moneyType_callOffFee" text="Aflysningsgebyrer" />
+		<text name="finance_tcCallOffFee" text="Aflysningsgebyrer" />
 		<text name="tc_moneyType_overheads" text="Forretningsomkostninger" />
 		<text name="finance_tcOverheads" text="Forretningsomkostninger" />
 		<text name="tc_moneyType_claims" text="Erstatningskrav" />
@@ -644,7 +657,6 @@
 		<text name="tc_staff_detailComingIn" text="Indtil %s, aktiv indtil %s" />
 		<text name="tc_staff_detailOnUntil" text="Aktiv indtil %s" />
 		<text name="tc_growth_improved" text="%s forbedret: %s %d til %d" />
-		<text name="tc_growth_certified" text="%s er nu certificeret på %s" />
 		<text name="tc_growth_stat_workSpeed" text="arbejde hastighed" />
 		<text name="tc_growth_stat_small" text="små traktorer" />
 		<text name="tc_growth_stat_medium" text="mellemstore traktorer" />
@@ -994,7 +1006,6 @@
 		<text name="tc_showWorker_problemAway" text="Den arbejder er på ferie eller i træning på showdagen." />
 		<text name="tc_showWorker_problemLeaving" text="Den arbejder har afgivet sin opsigelse." />
 		<text name="tc_showWorker_problemSkill" text="Den arbejder er ikke dygtig nok til jordbearbejdning til at pløje i en konkurrence." />
-		<text name="tc_showWorker_problemTractor" text="Den arbejder har ingen erfaring med traktorer på størrelse med den traktor, der er udlånt af konkurrencen." />
 		<text name="tc_showWorker_problemNotEntered" text="Du har ikke tilmeldt en arbejder." />
 		<text name="tc_showWorker_problemLateClosed" text="Tilmeldinger på dagen er lukket: en arbejder skal starte inden middag for at have sin tid." />
 		<text name="tc_showWorker_problemHasPlot" text="Din virksomhed har allerede en grund: én grund pr. virksomhed." />
@@ -1612,6 +1623,9 @@
 		<text name="tc_breakdown_location" text="%s, Felt %s" />
 		<text name="tc_breakdown_kit_toolBox" text="Værktøjskasse eller mobilt værksted" />
 		<text name="tc_breakdown_kit_mobile" text="Mobilt værksted" />
+		<text name="tc_breakdown_mobileNote" text="Et nedbrud i marken kan altid repareres, hvor maskinen står. Et mobilt værksted er et bestemt stykke udstyr, der åbner værkstedsskærmen: Advanced Damage Systems værktøjskasse og servicetrailer er ikke mobile værksteder. The Contractor sælger sin egen Mobil værkstedskasse, eller prøv en mod som Portable Service Kit eller Field Service Trailer." />
+		<text name="tc_mobileWorkshop_name" text="Mobil værkstedskasse" />
+		<text name="tc_mobileWorkshop_function" text="Åbner værkstedsskærmen for maskinerne omkring den, uanset hvor du stiller den. Tæller som et mobilt værksted ved nedbrud i marken." />
 		<text name="tc_breakdown_chipBrokenDown" text="Nedbrudt" />
 		<text name="tc_breakdown_acceptedInfo" text="Kunden har aftalt: %s for %s. Det er ved %s, markeret på kortet. Reparer det der, inden dagen er omme: fanen Værksted har en tjekliste." />
 		<text name="tc_breakdown_missedNotification" text="Job mislykkedes: en kundes nedbrudte maskine blev ikke repareret i tide, og de har fået den bjærget." />
@@ -1824,7 +1838,6 @@
 		<text name="tc_supplies_or" text=" eller " />
 		<text name="tc_supplies_noticeOne" text="Ud af %s: et job er sat på hold, indtil du genopfylder lageret." />
 		<text name="tc_supplies_noticeMany" text="Ud af %s: %d job er sat på hold, indtil du genopfylder lageret." />
-		<text name="tc_allocation_blockedWarning" text="%s er ikke certificeret på %s." />
 		<text name="tc_allocation_notCertifiedWarning" text="%s har ikke et %s certifikat. Book dem på et kursus fra fanen Personale." />
 		<text name="tc_allocation_filledHarvesterWarning" text="%s har stadig %s i tanken. Tøm den, før den tager ud på et job." />
 		<text name="tc_allocation_needsServiceWarning" text="%s skal serviceres, før en arbejder tager den ud." />
@@ -2601,7 +2614,7 @@
 		<text name="tc_help_planning_6_title" text="Dine egne marker" />
 		<text name="tc_help_planning_6" text="Nyt job sætter dine egne medarbejdere og maskiner i gang på en af dine egne marker. Vælg marken, arbejdet (alt, hvad den kan få inden for det næste år: såning i afgrødens måneder, høst af en afgrøde, der stadig vokser, fra når den burde være klar), afgrøden til såning, hvornår det tidligst kan begynde, og hvornår det skal være færdigt. Det tildeles som ethvert andet job, men ingen betaler, og ingen bliver skuffet: intet omdømme, ingen kunde og ingen kvalitetsscore, og intet tabt, hvis det ikke bliver gjort i tide. Holdet kommer hurtigere frem og tilbage, og arbejderne lærer stadig af det. Et hyret mandskab kører høsten til dine siloer og stopper, når de er fulde. Der gøres intet ved marken først: et job med vender eller ballepresser kræver, at skåret allerede ligger der. Pløjning og kultivering kan udføres når som helst, også ned i en moden afgrøde, og gødskning eller kalkning indtil marken er fyldt op, men gødning virker ikke på en moden afgrøde og kalk ikke på en voksende. Annuller job fjerner et, der endnu ikke er tildelt (Administrer job, når det også kan udbydes)." />
 		<text name="tc_help_planning_7_title" text="Udbyd arbejde til andre virksomheder" />
-		<text name="tc_help_planning_7" text="I multiplayer kan et job på din egen mark i stedet udbydes til de andre virksomheder: vælg det, når du opretter jobbet, eller brug Udbyd job på et, der ikke er tildelt. Der foreslås en pris ud fra, hvad arbejdet er værd, og du kan bede om mindre eller mere i trin på 10 %. Alle andre virksomheder får tilbuddet i deres indbakke til at acceptere eller afvise uden forhandling, og den første, der accepterer, gør det. Når det er færdigt, fakturerer de dig, og en måned senere trækkes pengene fra din konto, uanset din saldo. Hvis de overskrider fristen, skyldes der intet. Hvis ingen tager det (alle afviser, eller ingen har taget det inden middag på fristens dag), får du besked, og det er dit at gøre igen. Træk udbud tilbage tager et tilbage, som ingen har accepteret. At påtage sig en anden virksomheds udbudte job betaler og giver omdømme som ethvert job, men deres mark og afgrøde er deres: intet lægges ud eller ryddes op, og et hyret mandskab kører høsten til deres siloer." />
+		<text name="tc_help_planning_7" text="I multiplayer kan et job på din egen mark i stedet udbydes til de andre virksomheder: vælg det, når du opretter jobbet, eller brug Udbyd job på et, der ikke er tildelt. Der foreslås en pris ud fra, hvad arbejdet er værd, og du kan bede om mindre eller mere i trin på 10 %. Alle andre virksomheder får tilbuddet i deres indbakke til at acceptere eller afvise uden forhandling, og den første, der accepterer, gør det. Når det er færdigt, fakturerer de dig, og en måned senere trækkes pengene fra din konto, uanset din saldo. Hvis de overskrider fristen, skyldes der intet. Hvis ingen tager det (alle afviser, eller ingen har taget det inden middag på fristens dag), får du besked, og det er dit at gøre igen. Træk udbud tilbage tager et tilbage, som ingen har accepteret. At påtage sig en anden virksomheds udbudte job betaler og giver omdømme som ethvert job, men deres mark og afgrøde er deres: intet lægges ud eller ryddes op, og et hyret mandskab kører høsten til deres siloer. Når det er taget, kan du aflyse det, indtil de har udført 5 procent, og betale for det udførte arbejde og en fjerdedel af resten; derefter er du bundet. Virksomheden, der udfører det, kan give det tilbage når som helst: de betaler dig 15 procent af prisen, mister omdømme, som om de havde misset det, og får intet for det udførte arbejde. Uanset hvad er det dit at gøre igen." />
 		<text name="tc_help_allocating_title" text="Tildeling af et hold" />
 		<text name="tc_help_allocating_1" text="For at få et job udført skal du markere det på fanen Job og vælge Alloker. Vælg en arbejder (eller Gør det selv) og de maskiner, der skal tages: en traktor og redskab, en mejetærsker og skærebord, og til høst og transport en transporttraktor og trailer, eller i stedet en lastbil med eget lad, der tager afgrøden. En gylletank følger med den dryppebjælke eller nedsprøjtningsdyse, den spreder igennem: vælg tanken, og den, der er koblet til den, kommer også. Ligeledes følger en såmaskine, der er monteret på en rotorharve, med sin harve: vælg den ene, og den anden kommer også." />
 		<text name="tc_help_allocating_2_title" text="Advarsler" />
@@ -2615,7 +2628,7 @@
 		<text name="tc_help_allocating_6_title" text="Overtagelse" />
 		<text name="tc_help_allocating_6" text="Når et hold ikke kan afslutte, overdrager Overtagelse i Jobdetaljer jobbet til dig, hvor det er, når deres maskiner er ude på marken. Holdet tager hjem, og deres maskiner bliver, hvor de er, så du kan komme ind og fortsætte. På et høst- og transportjob bringes deres traktor og trailer ud ved siden af mejetærskeren, og afgrøden, der stadig er på marken, er din at levere." />
 		<text name="tc_help_doItYourself_title" text="Gør det selv" />
-		<text name="tc_help_doItYourself_1" text="Vælg Gør det selv, når du tildeler at køre et job selv med dit eget valg af maskiner. Nogle job er kun for dig, og du behandles som fuldt uddannet og certificeret." />
+		<text name="tc_help_doItYourself_1" text="Vælg Gør det selv, når du tildeler at køre et job selv med dit eget valg af maskiner. Nogle job er kun for dig, og du behandles som fuldt uddannet og certificeret. Hvis dine medarbejdere kører dets maskiner for dig, bedømmes jobbet på dem for den tid, de kørte." />
 		<text name="tc_help_doItYourself_2_title" text="Marken" />
 		<text name="tc_help_doItYourself_2" text="Ligesom med en basisspilskontrakt arbejder dine maskiner kun på jobbets mark, mens jobbet er i gang. Når det er færdigt, forbliver marken åben for dig i et stykke tid (ti minutter som standard, indstillingen for færdiggørelsestid), så du kan rydde op i de sidste bidder; derefter afsluttes det, der ikke er gjort, for dig, på samme måde som basisspillet afslutter sine kontrakter. Et holds mark afsluttes, i det øjeblik deres job er færdigt." />
 		<text name="tc_help_doItYourself_3_title" text="Din virksomheds chauffører" />
@@ -2682,7 +2695,7 @@
 		<text name="tc_help_skills_title" text="Færdigheder, vækst og træning" />
 		<text name="tc_help_skills_1" text="Hver medarbejder har en arbejdshastighed, erfaring med små, mellemstore og store traktorer og en færdighed for hver type arbejde: høst, ballepresning, græsning, jordbearbejdning, såning, plantning, afgrødepleje og transport." />
 		<text name="tc_help_skills_2_title" text="Hvilken færdighed gør" />
-		<text name="tc_help_skills_2" text="Færdigheder angiver, hvor hurtigt de arbejder, den kvalitet, de opnår, og hvor hårdt de er ved maskinerne. En medarbejder under den færdighed, et job kræver, kan stadig udføre det, men forvente lavere kvalitet og ekstra slid." />
+		<text name="tc_help_skills_2" text="Færdigheder angiver, hvor hurtigt de arbejder, den kvalitet, de opnår, og hvor hårdt de er ved maskinerne. En medarbejder under den færdighed, et job kræver, kan stadig udføre det, men forvente lavere kvalitet og ekstra slid. Alle kan køre en traktor af enhver størrelse, men den, der næsten aldrig har kørt en af den størrelse, er vurderet lavt på den. At blive god til én størrelse giver et forspring på den næste." />
 		<text name="tc_help_skills_3_title" text="Vækst" />
 		<text name="tc_help_skills_3" text="Arbejdere forbedrer sig med erfaring, på job og når de kører for dig, op til deres potentiale. Unge arbejdere vokser mest; efter middelalderen vokser de næsten slet ikke. Glade medarbejdere vokser hurtigere." />
 		<text name="tc_help_skills_4_title" text="Sprøjtecertifikat" />
@@ -2902,7 +2915,7 @@
 		<text name="tc_help_breakdowns_title" text="Nedbrud og tjenester" />
 		<text name="tc_help_breakdowns_1" text="En landmands maskine kan gå i stykker ude på en mark eller i deres gård, og de vil have den repareret, hvor den står, i dag. Det er markeret på dit kort." />
 		<text name="tc_help_breakdowns_2_title" text="Marknedbrydninger" />
-		<text name="tc_help_breakdowns_2" text="Gå ud og inspicer det, og giv derefter et tilbud fra indbakken som for et reparationsjob i en zone. Nogle fejl kræver kun en værktøjskasse; andre kræver et mobilt værksted. Uden sættet kan du stadig klare det, men et lejet mobilt værksted klarer den del til deres pris." />
+		<text name="tc_help_breakdowns_2" text="Gå ud og inspicer det, og giv derefter et tilbud fra indbakken som for et reparationsjob i en zone. Nogle fejl kræver kun en værktøjskasse; andre kræver et mobilt værksted. Uden sættet kan du stadig klare det, men et lejet mobilt værksted klarer den del til deres pris. Et mobilt værksted er udstyr, der åbner værkstedsskærmen: Advanced Damage Systems værktøjskasse og servicetrailer er ikke et, men Mobil værkstedskasse fra butikken er." />
 		<text name="tc_help_breakdowns_3_title" text="Favoritter" />
 		<text name="tc_help_breakdowns_3" text="En landmand kan bede dig om at montere en ny del, såsom et batteri eller et luftfilter, på en af deres maskiner. Der er ingen pris at aftale: tag en del fra dit lager eller køb en, monter den i hånden, inden dagen er omme, og de betaler dens listepris tilbage inden for måneden, aldrig for sent. Det gøres for goodwillens skyld." />
 		<text name="tc_help_lotInspections_title" text="Inspektioner af auktionslod" />

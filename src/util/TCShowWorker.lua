@@ -5,9 +5,10 @@
 --   Entering (getEntryProblem): a company farm's worker, while the show's
 --     entries are open, one a farm (the farm's one plot, 169). They must be
 --     free on the show's day (not off sick now, not on holiday or training
---     that day, not leaving), with at least MIN_TILLAGE in tillage (044) and
---     experience of the kit's tractor size (check.kitTier, 187: the
---     sponsor's tractor's; KIT_TIER before it's known).
+--     that day, not leaving), with at least MIN_TILLAGE in tillage (044).
+--     213: no tractor experience is asked for - everyone's rated on the
+--     kit's size (187: the sponsor's tractor's; KIT_TIER before it's
+--     known), and a low rating only shows in the score.
 --   The score (rollScore): from the worker's tillage skill and tractor
 --     experience, scaled by their morale (TheContractorMorale's job quality
 --     factor, passed in), give or take FORM for the day. Never from the
@@ -53,7 +54,6 @@ TCShowWorker.PROBLEM = {
     away = "tc_showWorker_problemAway",
     leaving = "tc_showWorker_problemLeaving",
     skill = "tc_showWorker_problemSkill",
-    tractor = "tc_showWorker_problemTractor",
     notEntered = "tc_showWorker_problemNotEntered",
     -- 189: a late entry, at the match secretary's table on the day.
     lateClosed = "tc_showWorker_problemLateClosed",
@@ -66,7 +66,7 @@ local PROBLEM = TCShowWorker.PROBLEM
 -- 189: the problems in a fixed order, so one travels as a number
 -- (TCShowTalkEvent's answer value): getProblemIndex/getProblemByIndex.
 TCShowWorker.PROBLEM_ORDER = { "noShow", "closed", "noCompany", "noWorker", "entered", "sick", "away", "leaving",
-    "skill", "tractor", "notEntered", "lateClosed", "hasPlot", "full", "busy" }
+    "skill", "notEntered", "lateClosed", "hasPlot", "full", "busy" }
 
 function TCShowWorker.getProblemIndex(problem)
     for i, name in ipairs(TCShowWorker.PROBLEM_ORDER) do
@@ -131,9 +131,6 @@ local function getWorkerProblem(check)
     end
     if (worker.skills ~= nil and worker.skills.tillage or 0) < TCShowWorker.MIN_TILLAGE then
         return PROBLEM.skill
-    end
-    if worker.tierCapability == nil or worker.tierCapability[check.kitTier or TCShowWorker.KIT_TIER] == nil then
-        return PROBLEM.tractor
     end
     return nil
 end

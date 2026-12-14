@@ -271,6 +271,17 @@
 		<text name="tc_postJob_problemNotOpen" text="That post isn't open any more."/>
 		<text name="tc_postJob_problemNotAsked" text="That post wasn't offered to you, or you've answered it."/>
 		<text name="tc_postJob_problemPrice" text="That price isn't one of the steps offered."/>
+		<text name="tc_postJob_callOffButton" text="Call off"/>
+		<text name="tc_postJob_handBackButton" text="Hand back"/>
+		<text name="tc_postJob_callOffConfirm" text="Call off %s on Field %s? %s has done %d%% of it. You pay them %s for the work done and a fee of %s for the rest, now, and it's yours to do again."/>
+		<text name="tc_postJob_handBackConfirm" text="Hand %s on Field %s back to %s? You pay them a fee of %s now, get nothing for the work done, and lose reputation as if you'd missed it."/>
+		<text name="tc_postJob_noteTakenCallOff" text="Another company is doing it. Until they've done %d%% you can call it off, paying for the work done and %d%% of the rest. They invoice you once it's done, and it's taken from your account a month later."/>
+		<text name="tc_postJob_calledOffByPosterNotice" text="%s called off %s on their Field %s and paid you %s."/>
+		<text name="tc_postJob_handedBackTitle" text="%s handed back your job"/>
+		<text name="tc_postJob_handedBackBody" text="%s handed back %s on your Field %s and paid you a fee of %s. It's yours to do again."/>
+		<text name="tc_postJob_problemNotTaken" text="That job isn't being done by another company."/>
+		<text name="tc_postJob_problemTooFar" text="It's too far along to call off now."/>
+		<text name="tc_postJob_problemNotPosted" text="That isn't another company's posted job any more."/>
 		<text name="tc_summary_line" text="%s on Field %s, %s, fuel %s (%.0f l), quality %d%%"/>
 		<text name="tc_summary_duration" text="%dh %02dm"/>
 		<text name="tc_overview_currentJobsHeading" text="Current Jobs"/>
@@ -496,6 +507,8 @@
 		<text name="finance_tcJobPayout" text="Job payout"/>
 		<text name="tc_moneyType_contractWork" text="Contract work"/>
 		<text name="finance_tcContractWork" text="Contract work"/>
+		<text name="tc_moneyType_callOffFee" text="Call-off fees"/>
+		<text name="finance_tcCallOffFee" text="Call-off fees"/>
 		<text name="tc_moneyType_overheads" text="Business overheads"/>
 		<text name="finance_tcOverheads" text="Business overheads"/>
 		<text name="tc_moneyType_claims" text="Compensation claims"/>
@@ -645,7 +658,6 @@
 		<text name="tc_staff_detailComingIn" text="In at %s, on until %s"/>
 		<text name="tc_staff_detailOnUntil" text="On until %s"/>
 		<text name="tc_growth_improved" text="%s improved: %s %d to %d"/>
-		<text name="tc_growth_certified" text="%s is now certified on %s"/>
 		<text name="tc_growth_stat_workSpeed" text="work speed"/>
 		<text name="tc_growth_stat_small" text="small tractors"/>
 		<text name="tc_growth_stat_medium" text="medium tractors"/>
@@ -997,7 +1009,6 @@
 		<text name="tc_showWorker_problemAway" text="That worker is on holiday or training on the show's day."/>
 		<text name="tc_showWorker_problemLeaving" text="That worker has handed in their notice."/>
 		<text name="tc_showWorker_problemSkill" text="That worker isn't skilled enough at tillage to plough in a match."/>
-		<text name="tc_showWorker_problemTractor" text="That worker has no experience of tractors the size of the match's lent one."/>
 		<text name="tc_showWorker_problemNotEntered" text="You haven't entered a worker."/>
 		<text name="tc_showWorker_problemLateClosed" text="Entries on the day have closed: a worker has to start by noon to have their time."/>
 		<text name="tc_showWorker_problemHasPlot" text="Your company has a plot already: one plot a company."/>
@@ -1615,6 +1626,9 @@
 		<text name="tc_breakdown_location" text="%s, Field %s"/>
 		<text name="tc_breakdown_kit_toolBox" text="Tool box or mobile workshop"/>
 		<text name="tc_breakdown_kit_mobile" text="Mobile workshop"/>
+		<text name="tc_breakdown_mobileNote" text="A field breakdown can always be fixed where it stands. A mobile workshop is a particular piece of equipment that opens the Workshop screen: Advanced Damage System's tool box and field service trailer are not mobile workshops. The Contractor sells its own Mobile Workshop Tool Box, or try a mod such as Portable Service Kit or Field Service Trailer."/>
+		<text name="tc_mobileWorkshop_name" text="Mobile Workshop Tool Box"/>
+		<text name="tc_mobileWorkshop_function" text="Opens the Workshop screen for the machines around it, wherever you put it down. Counts as a mobile workshop for field breakdowns."/>
 		<text name="tc_breakdown_chipBrokenDown" text="Broken down"/>
 		<text name="tc_breakdown_acceptedInfo" text="The customer's agreed: %s for %s. It's at %s, marked on the map. Fix it there before the day's out: the Workshop tab has a checklist."/>
 		<text name="tc_breakdown_missedNotification" text="Job failed: a customer's broken-down machine wasn't fixed in time, and they've had it recovered."/>
@@ -1828,7 +1842,6 @@
 		<text name="tc_supplies_or" text=" or "/>
 		<text name="tc_supplies_noticeOne" text="Out of %s: a job is on hold until you restock."/>
 		<text name="tc_supplies_noticeMany" text="Out of %s: %d jobs are on hold until you restock."/>
-		<text name="tc_allocation_blockedWarning" text="%s isn't certified on %s."/>
 		<text name="tc_allocation_notCertifiedWarning" text="%s doesn't hold a %s certificate. Book them on a course from the Staff tab."/>
 		<text name="tc_allocation_filledHarvesterWarning" text="%s still has %s in its tank. Empty it before it goes out on a job."/>
 		<text name="tc_allocation_needsServiceWarning" text="%s needs a service before a worker will take it out."/>
@@ -2611,7 +2624,7 @@
 		<text name="tc_help_planning_6_title" text="Your own fields"/>
 		<text name="tc_help_planning_6" text="New job puts your own staff and machines to work on one of your own fields. Pick the field, the work (anything it can have in the next year: sowing in the crop's months, a harvest of a crop still growing from when it should be ready), the crop for sowing, the earliest it can start, and when it's due. It's allocated like any other job, but nobody pays and nobody's let down: no reputation, no customer and no quality score, and nothing lost if it isn't done in time. The crew gets there and back quicker, and workers still learn from it. A hired crew carts a harvest to your silos, and stops when they're full. Nothing is done to the field first: a tedder or baler job needs its windrow lying there already. Plowing and cultivating can be done at any time, even into a ripe crop, and fertilizing or liming until the field's topped up, though fertilizer doesn't take on a ripe crop, nor lime on a growing one. Cancel job removes one that isn't allocated yet (Manage job, when it could also be posted)."/>
 		<text name="tc_help_planning_7_title" text="Posting work to other companies"/>
-		<text name="tc_help_planning_7" text="In multiplayer, a job on your own field can be posted to the other companies instead: choose it as you make the job, or Post job on one that isn't allocated. A price is suggested from what the work is worth, and you can ask less or more in 10% steps. Every other company gets the offer in its Inbox, to accept or decline, with no haggling, and the first to accept does it. Once it's done they invoice you, and a month later the money is taken from your account, whatever your balance. If they miss the deadline, nothing is owed. If nobody takes it on (everyone declines, or nobody has by midday on the day it's due), you're told and it's yours to do again. Withdraw post takes back one nobody has accepted. Taking on another company's posted job pays and earns reputation as any job does, but their field and crop are theirs: nothing is laid out or cleared up, and a hired crew carts a harvest to their silos."/>
+		<text name="tc_help_planning_7" text="In multiplayer, a job on your own field can be posted to the other companies instead: choose it as you make the job, or Post job on one that isn't allocated. A price is suggested from what the work is worth, and you can ask less or more in 10% steps. Every other company gets the offer in its Inbox, to accept or decline, with no haggling, and the first to accept does it. Once it's done they invoice you, and a month later the money is taken from your account, whatever your balance. If they miss the deadline, nothing is owed. If nobody takes it on (everyone declines, or nobody has by midday on the day it's due), you're told and it's yours to do again. Withdraw post takes back one nobody has accepted. Taking on another company's posted job pays and earns reputation as any job does, but their field and crop are theirs: nothing is laid out or cleared up, and a hired crew carts a harvest to their silos. Once it's taken on, you can call it off until they've done 5% of it, paying for the work done and a quarter of the rest; after that you're committed. The company doing it can hand it back at any point: they pay you 15% of the price, lose reputation as if they'd missed it and get nothing for the work done. Either way the job is yours to do again."/>
 		<text name="tc_help_allocating_title" text="Allocating a crew"/>
 		<text name="tc_help_allocating_1" text="To get a job done, highlight it on the Jobs tab and choose Allocate. Pick a worker (or Do It Myself) and the machines to take: a tractor and implement, a harvester and header, and for harvest and haul a haulage tractor and trailer, or instead a truck with its own bed that takes the crop. A slurry tank goes with the dribble bar or injector it spreads through: pick the tank and the one hitched to it comes too. Likewise a seeder that mounts on a power harrow goes with its harrow: pick either and the other comes too."/>
 		<text name="tc_help_allocating_2_title" text="Warnings"/>
@@ -2625,7 +2638,7 @@
 		<text name="tc_help_allocating_6_title" text="Taking over"/>
 		<text name="tc_help_allocating_6" text="When a crew can't finish, Take over in Job Details hands the job to you where it stands, once their machines are out on the field. The crew heads home, and their machines stay where they are for you to get in and carry on. On a harvest and haul job, their tractor and trailer are brought out beside the combine, and the crop still on the field is yours to deliver."/>
 		<text name="tc_help_doItYourself_title" text="Doing it yourself"/>
-		<text name="tc_help_doItYourself_1" text="Choose Do It Myself when allocating to drive a job yourself, with your own choice of machines. Some jobs are for you alone, and you're treated as fully skilled and certified."/>
+		<text name="tc_help_doItYourself_1" text="Choose Do It Myself when allocating to drive a job yourself, with your own choice of machines. Some jobs are for you alone, and you're treated as fully skilled and certified. If your staff drive the job's machines for you, it's judged on them for the time they drove."/>
 		<text name="tc_help_doItYourself_2_title" text="The field"/>
 		<text name="tc_help_doItYourself_2" text="As with a base game contract, your machines only work the job's field while the job's on. Once it's finished, the field stays open to you for a while (ten minutes by default, the Finishing-off time setting) so you can tidy up the last bits; after that, whatever's left undone is finished off for you, the way the base game finishes its contracts. A crew's field is finished off the moment their job's done."/>
 		<text name="tc_help_doItYourself_3_title" text="Your company's drivers"/>
@@ -2692,7 +2705,7 @@
 		<text name="tc_help_skills_title" text="Skills, growth and training"/>
 		<text name="tc_help_skills_1" text="Each worker has a work speed, experience on small, medium and large tractors, and a skill for each kind of work: harvesting, baling, grassland, tillage, seeding, planting, crop care and haulage."/>
 		<text name="tc_help_skills_2_title" text="What skill does"/>
-		<text name="tc_help_skills_2" text="Skill sets how fast they work, the quality they reach and how hard they are on the machines. A worker below the skill a job needs can still do it, but expect lower quality and extra wear."/>
+		<text name="tc_help_skills_2" text="Skill sets how fast they work, the quality they reach and how hard they are on the machines. A worker below the skill a job needs can still do it, but expect lower quality and extra wear. Anyone can drive any size of tractor, but someone who's hardly driven one that size is rated low on it. Getting good on a size gives a head start on the next one up."/>
 		<text name="tc_help_skills_3_title" text="Growth"/>
 		<text name="tc_help_skills_3" text="Workers improve with experience, on jobs and when driving for you, up to their potential. Young workers grow most; past middle age they barely grow at all. Happy staff grow faster."/>
 		<text name="tc_help_skills_4_title" text="Spraying certificate"/>
@@ -2912,7 +2925,7 @@
 		<text name="tc_help_breakdowns_title" text="Breakdowns and favours"/>
 		<text name="tc_help_breakdowns_1" text="A farmer's machine can break down out on a field or in their yard, and they want it fixed where it stands, today. It's marked on your map."/>
 		<text name="tc_help_breakdowns_2_title" text="Field breakdowns"/>
-		<text name="tc_help_breakdowns_2" text="Go out and inspect it, then quote from the Inbox as for a repair zone job. Some faults need only a tool box; others need a mobile workshop. Without the kit you can still take it on, but a hired mobile workshop does that part at their price."/>
+		<text name="tc_help_breakdowns_2" text="Go out and inspect it, then quote from the Inbox as for a repair zone job. Some faults need only a tool box; others need a mobile workshop. Without the kit you can still take it on, but a hired mobile workshop does that part at their price. A mobile workshop is equipment that opens the Workshop screen: Advanced Damage System's tool box and field service trailer aren't one, but the Mobile Workshop Tool Box in the shop is."/>
 		<text name="tc_help_breakdowns_3_title" text="Favours"/>
 		<text name="tc_help_breakdowns_3" text="A farmer may ask you to fit a new part, such as a battery or an air filter, to one of their machines. There's no price to agree: take a part from your stock or buy one, fit it by hand before the day's out, and they pay back its list price within the month, never late. It's done for the goodwill."/>
 		<text name="tc_help_lotInspections_title" text="Auction lot inspections"/>

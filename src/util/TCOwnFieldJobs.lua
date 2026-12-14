@@ -47,7 +47,8 @@
 -- work out the options from its own field state for the menu; the server
 -- checks the request again. 204: the same request posts one to the other
 -- companies (POST, or CREATE with a price), or takes a post back
--- (WITHDRAW): see TCOwnJobPosting.
+-- (WITHDRAW), and (212) calls off a taken post (CALL_OFF) or hands a
+-- contractor's copy back (HAND_BACK): see TCOwnJobPosting.
 
 TCOwnFieldJobs = {}
 
@@ -66,6 +67,10 @@ TCOwnFieldJobs.KIND = {
     -- 204.
     POST = 3,
     WITHDRAW = 4,
+    -- 212: the poster calls off a taken post; the contractor hands its
+    -- copy back (its own job, so its own farm's request too).
+    CALL_OFF = 5,
+    HAND_BACK = 6,
 }
 
 -- Client: answers to this machine's requests, by token (takeAnswer).
@@ -516,6 +521,10 @@ function TCOwnFieldJobs.handleRequest(request)
         return TCOwnJobPosting.post(request.farmId, request.jobId, request.pricePercent), request.jobId
     elseif request.kind == TCOwnFieldJobs.KIND.WITHDRAW then
         return TCOwnJobPosting.withdraw(request.farmId, request.jobId), request.jobId
+    elseif request.kind == TCOwnFieldJobs.KIND.CALL_OFF then
+        return TCOwnJobPosting.callOff(request.farmId, request.jobId), request.jobId
+    elseif request.kind == TCOwnFieldJobs.KIND.HAND_BACK then
+        return TCOwnJobPosting.handBack(request.farmId, request.jobId), request.jobId
     end
     return "tc_ownJob_problemNotNow", nil
 end
@@ -524,7 +533,7 @@ end
 -- (takeAnswer). The host answers itself straight away. request: { kind,
 -- farmId, fieldId, jobType, fruitTypeName, startDay, deadlineDay,
 -- pricePercent (204: posted as it's made) } to make one, { kind, farmId, jobId } to take one
--- back or withdraw its post, { kind, farmId, jobId, pricePercent } to post
+-- back, withdraw its post, call it off or hand it back (212), { kind, farmId, jobId, pricePercent } to post
 -- one.
 function TCOwnFieldJobs.request(request)
     local token = TCOwnFieldJobs.nextToken

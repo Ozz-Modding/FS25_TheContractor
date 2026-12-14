@@ -271,6 +271,17 @@
 		<text name="tc_postJob_problemNotOpen" text="Tämä tarjous ei ole enää avoinna." />
 		<text name="tc_postJob_problemNotAsked" text="Tätä tarjousta ei tehty sinulle, tai olet jo vastannut siihen." />
 		<text name="tc_postJob_problemPrice" text="Hinta ei ole mikään tarjotuista portaista." />
+		<text name="tc_postJob_callOffButton" text="Peru työ" />
+		<text name="tc_postJob_handBackButton" text="Palauta" />
+		<text name="tc_postJob_callOffConfirm" text="Perutaanko %s pellolla %s? %s on tehnyt siitä %d%%. Maksat heille nyt %s tehdystä työstä ja %s peruutusmaksun loppuosasta, ja työ palaa sinulle." />
+		<text name="tc_postJob_handBackConfirm" text="Palautetaanko %s pellolla %s yritykselle %s? Maksat heille nyt %s peruutusmaksun, et saa mitään tehdystä työstä ja menetät mainetta kuin olisit myöhästynyt siitä." />
+		<text name="tc_postJob_noteTakenCallOff" text="Toinen yritys tekee sen. Kunnes se on tehnyt %d%%, voit perua työn ja maksaa tehdystä työstä sekä %d%% loppuosasta. Se laskuttaa sinua, kun työ on valmis, ja summa veloitetaan tililtäsi kuukautta myöhemmin." />
+		<text name="tc_postJob_calledOffByPosterNotice" text="%s perui työn %s pellollaan %s ja maksoi sinulle %s." />
+		<text name="tc_postJob_handedBackTitle" text="%s palautti työsi" />
+		<text name="tc_postJob_handedBackBody" text="%s palautti työn %s pellollasi %s ja maksoi sinulle %s peruutusmaksun. Työ palaa sinulle." />
+		<text name="tc_postJob_problemNotTaken" text="Tätä työtä ei tee toinen yritys." />
+		<text name="tc_postJob_problemTooFar" text="Työ on liian pitkällä peruttavaksi." />
+		<text name="tc_postJob_problemNotPosted" text="Tämä ei ole enää toisen yrityksen tarjoama työ." />
 		<text name="tc_summary_line" text="%s pellolla %s, %s, polttoaine %s (%.0f l), laatu %d%%" />
 		<text name="tc_summary_duration" text="%dh %02dm" />
 		<text name="tc_overview_currentJobsHeading" text="Nykyiset työt" />
@@ -496,6 +507,8 @@
 		<text name="finance_tcJobPayout" text="Työkorvaus" />
 		<text name="tc_moneyType_contractWork" text="Urakointityöt" />
 		<text name="finance_tcContractWork" text="Urakointityöt" />
+		<text name="tc_moneyType_callOffFee" text="Peruutusmaksut" />
+		<text name="finance_tcCallOffFee" text="Peruutusmaksut" />
 		<text name="tc_moneyType_overheads" text="Liiketoiminnan yleiskulut" />
 		<text name="finance_tcOverheads" text="Liiketoiminnan yleiskulut" />
 		<text name="tc_moneyType_claims" text="Korvausvaatimukset" />
@@ -644,7 +657,6 @@
 		<text name="tc_staff_detailComingIn" text="Sisään %s asti, päällä %s asti" />
 		<text name="tc_staff_detailOnUntil" text="Päällä %s asti" />
 		<text name="tc_growth_improved" text="%s parannettu: %s %d arvoon %d" />
-		<text name="tc_growth_certified" text="%s on nyt sertifioitu %s" />
 		<text name="tc_growth_stat_workSpeed" text="työssä nopeus" />
 		<text name="tc_growth_stat_small" text="pienet traktorit" />
 		<text name="tc_growth_stat_medium" text="keskikokoiset traktorit" />
@@ -994,7 +1006,6 @@
 		<text name="tc_showWorker_problemAway" text="Tuo työntekijä on lomalla tai koulutuksessa näyttelypäivänä." />
 		<text name="tc_showWorker_problemLeaving" text="Tuo työntekijä on irtisanoutunut." />
 		<text name="tc_showWorker_problemSkill" text="Tuo työntekijä ei ole tarpeeksi taitava maanmuokkauksessa kyntääkseen ottelussa." />
-		<text name="tc_showWorker_problemTractor" text="Tuolla työntekijällä ei ole kokemusta ottelun lainaaman traktorin kokoisista traktoreista." />
 		<text name="tc_showWorker_problemNotEntered" text="Et ole syöttänyt työntekijää." />
 		<text name="tc_showWorker_problemLateClosed" text="Päivän ilmoitusten teko on päättynyt: työntekijän on aloitettava klo 12 mennessä, jotta hänellä on oma aikansa." />
 		<text name="tc_showWorker_problemHasPlot" text="Yritykselläsi on jo tontti: yksi tontti yritystä kohden." />
@@ -1612,6 +1623,9 @@
 		<text name="tc_breakdown_location" text="%s, Pelto %s" />
 		<text name="tc_breakdown_kit_toolBox" text="Työkalupakki tai mobiilikorjaamo" />
 		<text name="tc_breakdown_kit_mobile" text="Mobilkorjaamo" />
+		<text name="tc_breakdown_mobileNote" text="Pellolla hajonneen koneen voi aina korjata paikan päällä. Liikkuva korjaamo on tietty varuste, joka avaa korjaamonäkymän: Advanced Damage Systemin työkalupakki ja huoltoperävaunu eivät ole liikkuvia korjaamoja. The Contractor myy omaa Liikkuvan korjaamon työkalupakkia, tai kokeile modia kuten Portable Service Kit tai Field Service Trailer." />
+		<text name="tc_mobileWorkshop_name" text="Liikkuvan korjaamon työkalupakki" />
+		<text name="tc_mobileWorkshop_function" text="Avaa korjaamonäkymän ympärillään oleville koneille, minne tahansa sen lasket. Lasketaan liikkuvaksi korjaamoksi pellolla hajonneille koneille." />
 		<text name="tc_breakdown_chipBrokenDown" text="Hajonnut" />
 		<text name="tc_breakdown_acceptedInfo" text="Asiakkaan sopimus: %s %s:lle. Se on kohdassa %s, merkittynä kartalle. Korjaa se siellä ennen päivän päättymistä: Korjaamo-välilehdellä on tarkistuslista." />
 		<text name="tc_breakdown_missedNotification" text="Työ epäonnistui: asiakkaan hajonnutta konetta ei korjattu ajoissa, ja he ovat saaneet sen korjattua." />
@@ -1824,7 +1838,6 @@
 		<text name="tc_supplies_or" text=" tai " />
 		<text name="tc_supplies_noticeOne" text="Loppuun %s: työ on odotustilassa, kunnes täydennät varastoa." />
 		<text name="tc_supplies_noticeMany" text="Loppuun %s: %d työ on odotustilassa, kunnes täydennät varastoa." />
-		<text name="tc_allocation_blockedWarning" text="%s ei ole sertifioitu %s:n mukaan." />
 		<text name="tc_allocation_notCertifiedWarning" text="%s:lla ei ole %s-sertifikaattia. Varaa heille kurssi Henkilökunta-välilehdeltä." />
 		<text name="tc_allocation_filledHarvesterWarning" text="%s:lla on vielä %s säiliössään. Tyhjennä se ennen kuin se lähtee työmatkalle." />
 		<text name="tc_allocation_needsServiceWarning" text="%s tarvitsee huoltoa ennen kuin työntekijä ottaa sen pois." />
@@ -2601,7 +2614,7 @@
 		<text name="tc_help_planning_6_title" text="Omat peltosi" />
 		<text name="tc_help_planning_6" text="Uusi työ laittaa oman henkilökuntasi ja koneesi töihin jollekin omista pelloistasi. Valitse pelto, työ (mikä tahansa, jonka se voi saada seuraavan vuoden aikana: kylvö kasvin kuukausina, vielä kasvavan kasvin sadonkorjuu siitä alkaen, kun sen pitäisi olla valmis), kylvettävä kasvi, aikaisin aloitus ja määräaika. Se kohdennetaan kuten mikä tahansa työ, mutta kukaan ei maksa eikä ketään petetä: ei mainetta, ei asiakasta eikä laatupisteitä, eikä mitään menetetä, jos sitä ei tehdä ajoissa. Työryhmä pääsee perille ja takaisin nopeammin, ja työntekijät oppivat silti. Palkattu työryhmä ajaa sadon siiloihisi ja pysähtyy, kun ne ovat täynnä. Peltoa ei valmistella ensin: pöyhintä- tai paalaustyö tarvitsee karhon valmiiksi pellolle. Kyntää ja kultivoida voi milloin tahansa, myös kypsän kasvuston, ja lannoittaa tai kalkita, kunnes pelto on täynnä, mutta lannoite ei tartu kypsään kasvustoon eikä kalkki kasvavaan. Peruuta työ poistaa työn, jota ei ole vielä kohdennettu (Hallitse työtä, jos sen voisi myös tarjota)." />
 		<text name="tc_help_planning_7_title" text="Töiden tarjoaminen muille yrityksille" />
-		<text name="tc_help_planning_7" text="Moninpelissä oman pellon työn voi tarjota muille yrityksille: valitse se työtä luodessa tai käytä Tarjoa työ -toimintoa työlle, jota ei ole kohdennettu. Hinta ehdotetaan työn arvon mukaan, ja voit pyytää vähemmän tai enemmän 10 prosentin portain. Jokainen muu yritys saa tarjouksen Saapuneet-kansioonsa hyväksyttäväksi tai hylättäväksi ilman tinkimistä, ja ensimmäinen hyväksyjä tekee työn. Kun työ on valmis, se laskuttaa sinua, ja kuukautta myöhemmin rahat veloitetaan tililtäsi saldostasi riippumatta. Jos se ylittää määräajan, mitään ei ole maksettavaa. Jos kukaan ei ota työtä (kaikki kieltäytyvät, tai kukaan ei ole ottanut sitä määräpäivän puoleenpäivään mennessä), saat tiedon ja työ palaa sinulle. Peru tarjous ottaa takaisin tarjouksen, jota kukaan ei ole hyväksynyt. Toisen yrityksen tarjoaman työn ottaminen tuo rahaa ja mainetta kuten mikä tahansa työ, mutta pelto ja sato ovat heidän: mitään ei tuoda tai siivota, ja palkattu työryhmä ajaa sadon heidän siiloihinsa." />
+		<text name="tc_help_planning_7" text="Moninpelissä oman pellon työn voi tarjota muille yrityksille: valitse se työtä luodessa tai käytä Tarjoa työ -toimintoa työlle, jota ei ole kohdennettu. Hinta ehdotetaan työn arvon mukaan, ja voit pyytää vähemmän tai enemmän 10 prosentin portain. Jokainen muu yritys saa tarjouksen Saapuneet-kansioonsa hyväksyttäväksi tai hylättäväksi ilman tinkimistä, ja ensimmäinen hyväksyjä tekee työn. Kun työ on valmis, se laskuttaa sinua, ja kuukautta myöhemmin rahat veloitetaan tililtäsi saldostasi riippumatta. Jos se ylittää määräajan, mitään ei ole maksettavaa. Jos kukaan ei ota työtä (kaikki kieltäytyvät, tai kukaan ei ole ottanut sitä määräpäivän puoleenpäivään mennessä), saat tiedon ja työ palaa sinulle. Peru tarjous ottaa takaisin tarjouksen, jota kukaan ei ole hyväksynyt. Toisen yrityksen tarjoaman työn ottaminen tuo rahaa ja mainetta kuten mikä tahansa työ, mutta pelto ja sato ovat heidän: mitään ei tuoda tai siivota, ja palkattu työryhmä ajaa sadon heidän siiloihinsa. Kun työ on otettu vastaan, voit perua sen, kunnes siitä on tehty 5 prosenttia, ja maksat tehdystä työstä sekä neljänneksen loppuosasta; sen jälkeen olet sitoutunut. Työn tekevä yritys voi palauttaa sen milloin tahansa: se maksaa sinulle 15 prosenttia hinnasta, menettää mainetta kuin olisi myöhästynyt ja jää ilman maksua tehdystä työstä. Kummassakin tapauksessa työ palaa sinulle." />
 		<text name="tc_help_allocating_title" text="Työryhmän allokointi" />
 		<text name="tc_help_allocating_1" text="Saat työn tehtyä korostamalla sen Työt-välilehdellä ja valitsemalla Kohdista. Valitse työntekijä (tai Tee se itse) ja koneet, jotka se ottaa mukaan: traktori ja työkone, puimuri ja leikkuupöytä, ja sadonkorjuuta ja kuljetusta varten kuljetustraktori ja perävaunu tai kuorma-auto, jossa on oma lava, joka ottaa sadon vastaan. Lietesäiliöön kuuluu levitystanko tai injektori, jonka läpi se levittyy: valitse säiliö, niin siihen kiinnitetty kone tulee mukaan. Samoin maanmuokkauskoneeseen kiinnitetty kylvökone tulee äkeensä kanssa: valitse jompikumpi, niin toinen tulee mukaan." />
 		<text name="tc_help_allocating_2_title" text="Varoitukset" />
@@ -2615,7 +2628,7 @@
 		<text name="tc_help_allocating_6_title" text="Haltuunotto" />
 		<text name="tc_help_allocating_6" text="Kun työryhmä ei saa työtä valmiiksi, työtietojen Haltuunotto-toiminto luovuttaa sen sinulle siinä tilassa, missä se on, kun heidän koneensa ovat pellolla. Työryhmä palaa kotiin, ja heidän koneensa pysyvät paikoillaan, jotta voit nousta sisään ja jatkaa matkaa. Sadonkorjuu- ja kuljetustyössä traktori ja perävaunu tuodaan puimurin viereen, ja pellolla oleva sato on sinun toimitettavanasi." />
 		<text name="tc_help_doItYourself_title" text="Tee se itse" />
-		<text name="tc_help_doItYourself_1" text="Valitse Tee se itse, kun varaat ajaaksesi työtä itse valitsemillasi koneilla. Jotkut työt ovat vain sinua varten, ja sinua kohdellaan täysin ammattitaitoisena ja sertifioituna." />
+		<text name="tc_help_doItYourself_1" text="Valitse Tee se itse, kun varaat ajaaksesi työtä itse valitsemillasi koneilla. Jotkut työt ovat vain sinua varten, ja sinua kohdellaan täysin ammattitaitoisena ja sertifioituna. Jos henkilökuntasi ajaa sen koneita puolestasi, työ arvioidaan heidän mukaansa siltä ajalta, jonka he ajoivat." />
 		<text name="tc_help_doItYourself_2_title" text="Pelto" />
 		<text name="tc_help_doItYourself_2" text="Kuten peruspelin sopimuksessa, koneesi työskentelevät vain työn pellolla työn ollessa käynnissä. Kun työ on valmis, pelto pysyy avoinna sinulle jonkin aikaa (oletuksena kymmenen minuuttia, Viimeistelyaika-asetus), jotta voit siivota viimeisetkin osat; sen jälkeen kaikki tekemättä jäänyt viimeistellään puolestasi, samalla tavalla kuin peruspeli viimeistelee sopimuksensa. Työryhmän pelto viimeistellään heti, kun heidän työnsä on valmis." />
 		<text name="tc_help_doItYourself_3_title" text="Yrityksesi kuljettajat" />
@@ -2682,7 +2695,7 @@
 		<text name="tc_help_skills_title" text="Taidot, kasvu ja koulutus" />
 		<text name="tc_help_skills_1" text="Jokaisella työntekijällä on työnopeus, kokemusta pienistä, keskikokoisista ja suurista traktoreista sekä taito jokaiseen työtyyppiin: sadonkorjuu, paalaaminen, nurmi, maanmuokkaus, kylvö, istutus, sadonhoito ja kuljetus." />
 		<text name="tc_help_skills_2_title" text="Mitä taitoa" />
-		<text name="tc_help_skills_2" text="Taito määrittää, kuinka nopeasti he työskentelevät, minkä laadun he saavuttavat ja kuinka kovaa he käyttävät koneita. Työntekijä, jonka taitotaso ei ole riittävä, voi silti tehdä työtä, mutta odottaa heikompaa laatua ja ylimääräistä kulumista." />
+		<text name="tc_help_skills_2" text="Taito määrittää, kuinka nopeasti he työskentelevät, minkä laadun he saavuttavat ja kuinka kovaa he käyttävät koneita. Työntekijä, jonka taitotaso ei ole riittävä, voi silti tehdä työtä, mutta odottaa heikompaa laatua ja ylimääräistä kulumista. Kuka tahansa voi ajaa minkä kokoista traktoria tahansa, mutta se, joka on tuskin ajanut sen kokoista, on sille arvioitu heikosti. Hyväksi tuleminen yhdessä koossa antaa etumatkaa seuraavaan." />
 		<text name="tc_help_skills_3_title" text="Kasvu" />
 		<text name="tc_help_skills_3" text="Työntekijät kehittyvät kokemuksen myötä, työssä ja ajaessaan sinulle, saavuttaen potentiaalinsa. Nuoret työntekijät kasvavat eniten; keski-iän jälkeen he eivät juurikaan kasva. Tyytyväinen henkilökunta kasvaa nopeammin." />
 		<text name="tc_help_skills_4_title" text="Ruiskutustodistus" />
@@ -2902,7 +2915,7 @@
 		<text name="tc_help_breakdowns_title" text="Viat ja palvelukset" />
 		<text name="tc_help_breakdowns_1" text="Maanviljelijän kone voi hajota pellolla tai pihalla, ja he haluavat sen korjattavan siihen paikkaan, missä se on, tänään. Se on merkitty karttaasi." />
 		<text name="tc_help_breakdowns_2_title" text="Rikkoutumiset pellolla" />
-		<text name="tc_help_breakdowns_2" text="Mene paikan päälle tarkastamaan se ja pyydä sitten tarjous Saapuneet-kansiosta korjaustyön hinnaksi. Jotkut viat tarvitsevat vain työkalupakin, toiset taas liikkuvan korjaamon. Ilman sarjaa voit silti ottaa sen hoitaaksesi, mutta palkattu liikkuva korjaamo tekee kyseisen osan omaan hintaansa." />
+		<text name="tc_help_breakdowns_2" text="Mene paikan päälle tarkastamaan se ja pyydä sitten tarjous Saapuneet-kansiosta korjaustyön hinnaksi. Jotkut viat tarvitsevat vain työkalupakin, toiset taas liikkuvan korjaamon. Ilman sarjaa voit silti ottaa sen hoitaaksesi, mutta palkattu liikkuva korjaamo tekee kyseisen osan omaan hintaansa. Liikkuva korjaamo on varuste, joka avaa korjaamonäkymän: Advanced Damage Systemin työkalupakki ja huoltoperävaunu eivät ole sellaisia, mutta kaupan Liikkuvan korjaamon työkalupakki on." />
 		<text name="tc_help_breakdowns_3_title" text="Suosikit" />
 		<text name="tc_help_breakdowns_3" text="Maanviljelijä saattaa pyytää sinua asentamaan uuden osan, kuten akun tai ilmansuodattimen, johonkin koneistaan. Hintaa ei tarvitse sopia: ota osa varastostasi tai osta sellainen, asenna se käsin ennen päivän päättymistä, ja he maksavat takaisin sen listahinnan saman kuukauden aikana, eivätkä koskaan myöhässä. Se tehdään hyvän tahdon vuoksi." />
 		<text name="tc_help_lotInspections_title" text="Huutokauppaerän tarkastukset" />

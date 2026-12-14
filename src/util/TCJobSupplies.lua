@@ -283,7 +283,7 @@ function TCJobSupplies.getTanks(jobDef, vehicles, fruitTypeIndex)
         if jobDef.implementSpec == "spec_sowingMachine" and TCEquipmentClass.isSeedTank(vehicle) then
             for fillUnitIndex in pairs(vehicle.spec_fillUnit.fillUnits) do
                 addTank(tanks, vehicle, fillUnitIndex,
-                    getSupportedOf(vehicle, fillUnitIndex, getSeedFillTypes(TCEquipmentClass.SEED_TANK_FILL_TYPE)))
+                    getSupportedOf(vehicle, fillUnitIndex, getSeedFillTypes(TCEquipmentClass.getSeedTankFillType())))
             end
         end
 

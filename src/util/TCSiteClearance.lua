@@ -249,32 +249,54 @@ function TCSiteClearance.paintDumpSite(field, random, chooseSite)
     if not g_currentMission:getIsServer() or field == nil then
         return nil
     end
-    local boundary = TCJoyriderRuts.getFieldBoundary(field)
-    local gateX, gateZ = nil, nil
-    if field.getTeleportPosition ~= nil then
-        gateX, gateZ = field:getTeleportPosition()
-    end
     local site
     if chooseSite ~= nil then
-        local sites = TCJoyriderRuts.planDumpSites(boundary, gateX, gateZ, random)
+        local sites = TCSiteClearance.planDumpSites(field, random)
         site = #sites > 0 and chooseSite(sites) or nil
     else
-        site = TCJoyriderRuts.planDumpSite(boundary, gateX, gateZ, random)
+        local gateX, gateZ = nil, nil
+        if field.getTeleportPosition ~= nil then
+            gateX, gateZ = field:getTeleportPosition()
+        end
+        site = TCJoyriderRuts.planDumpSite(TCJoyriderRuts.getFieldBoundary(field), gateX, gateZ, random)
     end
     if site == nil then
         return nil
     end
+    TCSiteClearance.paintPlannedDumpSite(field, site, random)
+    return site
+end
 
+-- 075: every spot paintDumpSite could pick on the field
+-- (TCJoyriderRuts.planDumpSites, the gate's first), nothing painted yet:
+-- the pile's tried on each in turn until one stays put, and only that one's
+-- painted (paintPlannedDumpSite).
+function TCSiteClearance.planDumpSites(field, random)
+    if field == nil then
+        return {}
+    end
+    local gateX, gateZ = nil, nil
+    if field.getTeleportPosition ~= nil then
+        gateX, gateZ = field:getTeleportPosition()
+    end
+    return TCJoyriderRuts.planDumpSites(TCJoyriderRuts.getFieldBoundary(field), gateX, gateZ, random)
+end
+
+-- 075: clears one of planDumpSites' spots for the crop, with the van's ruts
+-- in to it. Sets the site's treatment.
+function TCSiteClearance.paintPlannedDumpSite(field, site, random)
+    if not g_currentMission:getIsServer() or field == nil or site == nil then
+        return
+    end
     -- A van doesn't harvest: a ripe crop's run over like a growing one.
     site.treatment = TCSiteClearance.getTreatment(field)
     if site.treatment == TCSiteClearance.TREATMENT.CUT then
         site.treatment = TCSiteClearance.TREATMENT.FLATTEN
     end
     local patch = TCSiteClearance.getPilePatch(site.x, site.z, site.heading, random)
-    local pieceCount = paintSite(field, boundary, site.points, patch, site.treatment)
+    local pieceCount = paintSite(field, TCJoyriderRuts.getFieldBoundary(field), site.points, patch, site.treatment)
     TCLog.info("TheContractor: fly-tipping site on field %s: %.1f m in from the edge at (%.0f, %.0f), %s, %d pieces",
         tostring(field:getId()), site.depth, site.edgeX, site.edgeZ, site.treatment, pieceCount)
-    return site
 end
 
 -- 101, 127: a machine's spot on the field (its centre x, z, facing heading,

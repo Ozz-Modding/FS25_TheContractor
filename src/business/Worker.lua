@@ -9,10 +9,8 @@
 -- implicitly max-capable/unrestricted (Q13), so there is no equivalent
 -- Worker for "the player."
 --
--- tierCapability follows the same "presence IS the fact" convention as
--- Company.lua's companyNames: a tier key absent from the table means "not
--- certified" on that tractor size, not a separate boolean/sentinel string.
--- skills is the opposite: every worker has every key, 1-10 - a low rating
+-- tierCapability and skills both hold every key, 1-10 (213: every worker
+-- has driven every tractor size, at TIER_FLOOR at worst) - a low rating
 -- never stops a worker being allocated, it just costs reward/quality.
 
 TheContractorWorker = {}
@@ -37,6 +35,9 @@ TheContractorWorker.STATUS = {
 }
 
 TheContractorWorker.TIERS = { "small", "medium", "large" }
+-- 213: the least anyone is rated on a tractor size (small has its own,
+-- higher, TheContractorStaff.MIN_SMALL_RATING).
+TheContractorWorker.TIER_FLOOR = 1
 
 -- 044: operation skills, in display order. Which one a job uses is decided
 -- by TheContractorJobGeneration.getOperationSkill (the hauler on a haulage
@@ -94,8 +95,7 @@ function TheContractorWorker.new(id, farmId, name, workSpeed, tierCapability, sa
     self.farmId = farmId
     self.name = name
     self.workSpeed = workSpeed
-    -- { small = 1-10, medium = 1-10, large = 1-10 }, keys absent for tiers
-    -- this worker isn't certified on.
+    -- { small = 1-10, medium = 1-10, large = 1-10 }.
     self.tierCapability = tierCapability or {}
     -- 044: { harvesting = 1-10, baling = 1-10, ... }, every SKILLS key.
     self.skills = skills or {}
@@ -267,19 +267,13 @@ function TheContractorWorker:isLeaveDue()
     return self.leavesAtPeriod ~= nil and self.leavesAtPeriod <= TCCalendar.getPeriodIndex()
 end
 
--- nil tier means the job doesn't require a tractor at all (e.g. a job whose
--- equipment doesn't carry a size tier per 009) — every worker can do that.
-function TheContractorWorker:isCapableOfTier(tier)
-    if tier == nil then
-        return true
-    end
-
-    return self.tierCapability[tier] ~= nil
-end
-
--- Returns the 1-10 rating for that tier, or nil if not certified.
+-- The 1-10 rating for that tractor size (TIER_FLOOR if somehow unset), or
+-- nil for no size at all (equipment with no size tier, 009).
 function TheContractorWorker:getTierCapability(tier)
-    return self.tierCapability[tier]
+    if tier == nil then
+        return nil
+    end
+    return self.tierCapability[tier] or TheContractorWorker.TIER_FLOOR
 end
 
 -- 044: the 1-10 rating for an operation skill (MIN_SKILL if somehow unset).
@@ -307,15 +301,14 @@ function TheContractorWorker:isIdle()
 end
 
 -- Growth (030) reads/writes one stat by name: "workSpeed", a tier key
--- ("small"/"medium"/"large") or a skill key (044). A tier stat is nil while
--- uncertified.
+-- ("small"/"medium"/"large") or a skill key (044).
 function TheContractorWorker:getStat(stat)
     if stat == "workSpeed" then
         return self.workSpeed
     elseif TheContractorWorker.IS_SKILL[stat] then
         return self.skills[stat]
     end
-    return self.tierCapability[stat]
+    return self:getTierCapability(stat)
 end
 
 function TheContractorWorker:setStat(stat, value)

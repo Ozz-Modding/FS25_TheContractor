@@ -271,6 +271,17 @@
 		<text name="tc_postJob_problemNotOpen" text="Diese Ausschreibung ist nicht mehr offen." />
 		<text name="tc_postJob_problemNotAsked" text="Diese Ausschreibung ging nicht an dich, oder du hast schon geantwortet." />
 		<text name="tc_postJob_problemPrice" text="Dieser Preis ist keine der angebotenen Stufen." />
+		<text name="tc_postJob_callOffButton" text="Absagen" />
+		<text name="tc_postJob_handBackButton" text="Zurückgeben" />
+		<text name="tc_postJob_callOffConfirm" text="%s auf Feld %s absagen? %s hat %d%% davon erledigt. Du zahlst ihnen jetzt %s für die geleistete Arbeit und eine Gebühr von %s für den Rest, und der Auftrag liegt wieder bei dir." />
+		<text name="tc_postJob_handBackConfirm" text="%s auf Feld %s an %s zurückgeben? Du zahlst ihnen jetzt eine Gebühr von %s, bekommst nichts für die geleistete Arbeit und verlierst Ansehen, als hättest du ihn versäumt." />
+		<text name="tc_postJob_noteTakenCallOff" text="Ein anderes Unternehmen erledigt den Auftrag. Bis es %d%% geschafft hat, kannst du ihn absagen und zahlst die geleistete Arbeit und %d%% des Rests. Es stellt dir nach Abschluss eine Rechnung, die einen Monat später von deinem Konto abgebucht wird." />
+		<text name="tc_postJob_calledOffByPosterNotice" text="%s hat %s auf ihrem Feld %s abgesagt und dir %s gezahlt." />
+		<text name="tc_postJob_handedBackTitle" text="%s hat deinen Auftrag zurückgegeben" />
+		<text name="tc_postJob_handedBackBody" text="%s hat %s auf deinem Feld %s zurückgegeben und dir eine Gebühr von %s gezahlt. Der Auftrag liegt wieder bei dir." />
+		<text name="tc_postJob_problemNotTaken" text="Diesen Auftrag erledigt kein anderes Unternehmen." />
+		<text name="tc_postJob_problemTooFar" text="Der Auftrag ist schon zu weit fortgeschritten, um ihn abzusagen." />
+		<text name="tc_postJob_problemNotPosted" text="Das ist kein ausgeschriebener Auftrag eines anderen Unternehmens mehr." />
 		<text name="tc_summary_line" text="%s auf Feld %s, %s, Kraftstoff %s (%.0f l), Qualität %d%%" />
 		<text name="tc_summary_duration" text="%d Std. %02d Min." />
 		<text name="tc_overview_currentJobsHeading" text="Aktuelle Aufträge" />
@@ -496,6 +507,8 @@
 		<text name="finance_tcJobPayout" text="Auftragserlös" />
 		<text name="tc_moneyType_contractWork" text="Lohnarbeiten" />
 		<text name="finance_tcContractWork" text="Lohnarbeiten" />
+		<text name="tc_moneyType_callOffFee" text="Stornogebühren" />
+		<text name="finance_tcCallOffFee" text="Stornogebühren" />
 		<text name="tc_moneyType_overheads" text="Betriebliche Fixkosten" />
 		<text name="finance_tcOverheads" text="Betriebliche Fixkosten" />
 		<text name="tc_moneyType_claims" text="Schadenersatz" />
@@ -644,7 +657,6 @@
 		<text name="tc_staff_detailComingIn" text="Beginn %s, Dienst bis %s" />
 		<text name="tc_staff_detailOnUntil" text="Dienst bis %s" />
 		<text name="tc_growth_improved" text="%s hat sich verbessert: %s von %d auf %d" />
-		<text name="tc_growth_certified" text="%s hat jetzt einen Nachweis für %s" />
 		<text name="tc_growth_stat_workSpeed" text="Arbeitstempo" />
 		<text name="tc_growth_stat_small" text="Kleintraktoren" />
 		<text name="tc_growth_stat_medium" text="mittelgroße Traktoren" />
@@ -994,7 +1006,6 @@
 		<text name="tc_showWorker_problemAway" text="Diese Arbeitskraft ist am Schautag im Urlaub oder in einer Fortbildung." />
 		<text name="tc_showWorker_problemLeaving" text="Diese Arbeitskraft hat bereits gekündigt." />
 		<text name="tc_showWorker_problemSkill" text="Für das Wettpflügen fehlt dieser Arbeitskraft Erfahrung in der Bodenbearbeitung." />
-		<text name="tc_showWorker_problemTractor" text="Diese Arbeitskraft hat keine Erfahrung mit Traktoren in der Größenklasse des Leihtraktors." />
 		<text name="tc_showWorker_problemNotEntered" text="Du hast keine Arbeitskraft gemeldet." />
 		<text name="tc_showWorker_problemLateClosed" text="Die Anmeldung vor Ort ist geschlossen. Arbeitskräfte müssen bis 12:00 Uhr anfangen, um die volle Arbeitszeit zu haben." />
 		<text name="tc_showWorker_problemHasPlot" text="Dein Unternehmen hat bereits seine einzige Parzelle erhalten." />
@@ -1612,6 +1623,9 @@
 		<text name="tc_breakdown_location" text="%s, Feld %s" />
 		<text name="tc_breakdown_kit_toolBox" text="Werkzeugkasten oder mobile Werkstatt" />
 		<text name="tc_breakdown_kit_mobile" text="Mobile Werkstatt" />
+		<text name="tc_breakdown_mobileNote" text="Eine Panne auf dem Feld lässt sich immer vor Ort beheben. Eine mobile Werkstatt ist ein bestimmtes Ausrüstungsstück, das den Werkstattbildschirm öffnet: Werkzeugkasten und Serviceanhänger von Advanced Damage System sind keine mobilen Werkstätten. The Contractor verkauft einen eigenen Werkstatt-Werkzeugkasten, oder probiere eine Mod wie Portable Service Kit oder Field Service Trailer." />
+		<text name="tc_mobileWorkshop_name" text="Werkstatt-Werkzeugkasten" />
+		<text name="tc_mobileWorkshop_function" text="Öffnet den Werkstattbildschirm für die Maschinen in der Nähe, wo immer du ihn abstellst. Gilt bei Pannen auf dem Feld als mobile Werkstatt." />
 		<text name="tc_breakdown_chipBrokenDown" text="Liegen geblieben" />
 		<text name="tc_breakdown_acceptedInfo" text="Angebot angenommen: %s für %s. Standort: %s (siehe Karte). Erledige die Reparatur noch heute. Die Checkliste steht unter „Werkstatt“." />
 		<text name="tc_breakdown_missedNotification" text="Auftrag gescheitert: Die Kundenmaschine wurde nicht rechtzeitig repariert und inzwischen geborgen." />
@@ -1824,7 +1838,6 @@
 		<text name="tc_supplies_or" text=" oder " />
 		<text name="tc_supplies_noticeOne" text="%s aufgebraucht: Ein Auftrag wartet auf Nachschub." />
 		<text name="tc_supplies_noticeMany" text="%s aufgebraucht: %d Aufträge warten auf Nachschub." />
-		<text name="tc_allocation_blockedWarning" text="%s hat keinen Nachweis für %s." />
 		<text name="tc_allocation_notCertifiedWarning" text="%s fehlt der Nachweis für %s. Buche unter „Personal“ einen Kurs." />
 		<text name="tc_allocation_filledHarvesterWarning" text="%s hat noch %s im Tank. Vor dem Einsatz entleeren." />
 		<text name="tc_allocation_needsServiceWarning" text="%s muss gewartet werden, bevor das Personal damit ausrückt." />
@@ -2601,7 +2614,7 @@
 		<text name="tc_help_planning_6_title" text="Deine eigenen Felder" />
 		<text name="tc_help_planning_6" text="Mit „Neuer Auftrag“ setzt du auf deinen Feldern eigene Mitarbeiter und Maschinen ein. Wähle Feld, Arbeit (alles, was im kommenden Jahr ansteht: Aussaat in den Monaten der Frucht, die Ernte einer noch wachsenden Frucht ab ihrer voraussichtlichen Reife), gegebenenfalls die Frucht zur Aussaat, den frühesten Beginn und den Termin. Die Zuteilung läuft wie gewohnt. Es gibt keinen Kunden, keine Zahlung, Rufänderung oder Qualitätswertung. Eine verpasste Frist bleibt folgenlos. Dein Team ist schneller vor Ort und zurück, sammelt aber weiterhin Erfahrung. Bei der Ernte fährt es deine Silos an und hält an, wenn sie voll sind. Das Feld wird nicht vorbereitet: Zum Wenden oder Pressen muss das Mäh- oder Schwadgut bereits liegen. Pflügen und Grubbern geht jederzeit, auch in eine reife Frucht hinein, Düngen und Kalken, bis das Feld voll versorgt ist, doch Dünger wirkt nicht auf reifer Frucht und Kalk nicht auf wachsender. Einen noch nicht zugeteilten Auftrag entfernst du über „Auftrag absagen“ (oder „Auftrag verwalten“, wenn er auch ausgeschrieben werden kann)." />
 		<text name="tc_help_planning_7_title" text="Aufträge an andere Unternehmen ausschreiben" />
-		<text name="tc_help_planning_7" text="Im Mehrspielermodus kannst du einen Auftrag auf deinem eigenen Feld stattdessen an die anderen Unternehmen ausschreiben: Wähle das beim Anlegen des Auftrags oder nutze „Auftrag ausschreiben“ bei einem nicht zugeteilten Auftrag. Der vorgeschlagene Preis richtet sich nach dem Wert der Arbeit, und du kannst in 10-%-Schritten weniger oder mehr bieten. Jedes andere Unternehmen erhält das Angebot im Posteingang und kann es ohne Verhandlung annehmen oder ablehnen. Wer zuerst annimmt, erledigt den Auftrag. Danach stellt es dir eine Rechnung, und einen Monat später wird der Betrag von deinem Konto abgebucht, unabhängig vom Kontostand. Wird die Frist verpasst, ist nichts zu zahlen. Nimmt niemand an (alle lehnen ab, bis zum Mittag am Tag der Frist), erhältst du Bescheid und der Auftrag liegt wieder bei dir. „Ausschreibung zurückziehen“ nimmt eine Ausschreibung zurück, die noch niemand angenommen hat. Übernimmst du den ausgeschriebenen Auftrag eines anderen Unternehmens, bringt er Geld und Ruf wie jeder Auftrag, aber Feld und Frucht gehören dem anderen: Es wird nichts bereitgestellt oder aufgeräumt, und ein angeheuertes Team bringt das Erntegut in dessen Silos." />
+		<text name="tc_help_planning_7" text="Im Mehrspielermodus kannst du einen Auftrag auf deinem eigenen Feld stattdessen an die anderen Unternehmen ausschreiben: Wähle das beim Anlegen des Auftrags oder nutze „Auftrag ausschreiben“ bei einem nicht zugeteilten Auftrag. Der vorgeschlagene Preis richtet sich nach dem Wert der Arbeit, und du kannst in 10-%-Schritten weniger oder mehr bieten. Jedes andere Unternehmen erhält das Angebot im Posteingang und kann es ohne Verhandlung annehmen oder ablehnen. Wer zuerst annimmt, erledigt den Auftrag. Danach stellt es dir eine Rechnung, und einen Monat später wird der Betrag von deinem Konto abgebucht, unabhängig vom Kontostand. Wird die Frist verpasst, ist nichts zu zahlen. Nimmt niemand an (alle lehnen ab, bis zum Mittag am Tag der Frist), erhältst du Bescheid und der Auftrag liegt wieder bei dir. „Ausschreibung zurückziehen“ nimmt eine Ausschreibung zurück, die noch niemand angenommen hat. Übernimmst du den ausgeschriebenen Auftrag eines anderen Unternehmens, bringt er Geld und Ruf wie jeder Auftrag, aber Feld und Frucht gehören dem anderen: Es wird nichts bereitgestellt oder aufgeräumt, und ein angeheuertes Team bringt das Erntegut in dessen Silos. Sobald er angenommen ist, kannst du ihn absagen, bis 5 Prozent erledigt sind, und zahlst die geleistete Arbeit und ein Viertel des Rests; danach bist du gebunden. Das ausführende Unternehmen kann ihn jederzeit zurückgeben: Es zahlt dir 15 Prozent des Preises, verliert Ansehen wie bei einem versäumten Auftrag und bekommt nichts für die geleistete Arbeit. In beiden Fällen liegt der Auftrag wieder bei dir." />
 		<text name="tc_help_allocating_title" text="Ein Team zuteilen" />
 		<text name="tc_help_allocating_1" text="Markiere den Auftrag unter „Aufträge“ und wähle „Zuteilen“. Bestimme die Arbeitskraft oder fahre selbst. Wähle Traktor und Gerät oder Erntemaschine und Vorsatz. Für Ernte mit Abtransport brauchst du zusätzlich einen Traktor mit Anhänger oder einen Lkw mit eigener Ladefläche für die Frucht. Beim Güllefass wird der angekuppelte Verteiler oder Injektor mit ausgewählt. Eine auf der Kreiselegge montierte Sämaschine wird ebenfalls gemeinsam mit ihrem Trägergerät zugeteilt, unabhängig davon, welches Gerät du zuerst auswählst." />
 		<text name="tc_help_allocating_2_title" text="Warnungen" />
@@ -2615,7 +2628,7 @@
 		<text name="tc_help_allocating_6_title" text="Einen Auftrag selbst übernehmen" />
 		<text name="tc_help_allocating_6" text="Kann dein Team nicht fertig werden, wähle in den Auftragsdetails „Selbst übernehmen“, sobald die Maschinen auf dem Feld stehen. Dein Team fährt heim. Du steigst in die Maschinen ein und arbeitest beim erreichten Fortschritt weiter. Bei Ernte mit Abtransport stehen Traktor und Anhänger neben dem Drescher. Die restliche Ernte lieferst du selbst ab." />
 		<text name="tc_help_doItYourself_title" text="Selbst fahren" />
-		<text name="tc_help_doItYourself_1" text="Wähle beim Zuteilen „Selbst übernehmen“, um mit Maschinen deiner Wahl zu fahren. Einige Arbeiten kannst nur du erledigen. Du giltst als voll qualifiziert und verfügst über alle Nachweise." />
+		<text name="tc_help_doItYourself_1" text="Wähle beim Zuteilen „Selbst übernehmen“, um mit Maschinen deiner Wahl zu fahren. Einige Arbeiten kannst nur du erledigen. Du giltst als voll qualifiziert und verfügst über alle Nachweise. Fahren deine Leute die Maschinen für dich, wird der Auftrag für die Zeit, in der sie fuhren, nach ihnen bewertet." />
 		<text name="tc_help_doItYourself_2_title" text="Auf dem Feld" />
 		<text name="tc_help_doItYourself_2" text="Wie bei einem Standardauftrag können deine Maschinen das fremde Feld während des Auftrags bearbeiten. Nach dem Abschluss bleibt es zum Nacharbeiten noch kurz zugänglich. Unter „Zeit für Nacharbeiten“ sind zehn Minuten voreingestellt. Danach erledigt das Spiel die Restfläche automatisch. Bei Mitarbeiteraufträgen geschieht das sofort nach Abschluss." />
 		<text name="tc_help_doItYourself_3_title" text="Fahrpersonal des Unternehmens" />
@@ -2682,7 +2695,7 @@
 		<text name="tc_help_skills_title" text="Fähigkeiten, Entwicklung und Schulung" />
 		<text name="tc_help_skills_1" text="Jede Arbeitskraft hat ein Arbeitstempo, Erfahrung mit drei Traktorklassen und Fähigkeiten in Ernte, Ballenpressen, Grünland, Bodenbearbeitung, Aussaat, Pflanzen, Pflanzenpflege und Transport." />
 		<text name="tc_help_skills_2_title" text="Wirkung der Fähigkeiten" />
-		<text name="tc_help_skills_2" text="Das Können bestimmt Tempo, Qualität und Maschinenverschleiß. Unterqualifiziertes Personal kann den Auftrag übernehmen, liefert aber schlechtere Arbeit und verursacht höheren Verschleiß." />
+		<text name="tc_help_skills_2" text="Das Können bestimmt Tempo, Qualität und Maschinenverschleiß. Unterqualifiziertes Personal kann den Auftrag übernehmen, liefert aber schlechtere Arbeit und verursacht höheren Verschleiß. Jeder darf Traktoren jeder Größe fahren, wer aber kaum einen dieser Größe gefahren ist, ist darauf schwach bewertet. Wer auf einer Größe gut wird, hat auf der nächstgrößeren einen Vorsprung." />
 		<text name="tc_help_skills_3_title" text="Entwicklung" />
 		<text name="tc_help_skills_3" text="Einsätze und Fahrten verbessern die Fähigkeiten bis zur persönlichen Potenzialgrenze. Jüngere lernen am meisten, jenseits des mittleren Alters gibt es kaum Fortschritt. Zufriedenes Personal lernt schneller." />
 		<text name="tc_help_skills_4_title" text="Pflanzenschutznachweis" />
@@ -2902,7 +2915,7 @@
 		<text name="tc_help_breakdowns_title" text="Pannen und Gefallen" />
 		<text name="tc_help_breakdowns_1" text="Eine Kundenmaschine kann auf dem Feld oder Hof liegen bleiben. Repariere sie noch am selben Tag vor Ort. Der Standort ist auf der Karte markiert." />
 		<text name="tc_help_breakdowns_2_title" text="Pannen auf dem Feld" />
-		<text name="tc_help_breakdowns_2" text="Prüfe die Maschine vor Ort und erstelle das Angebot wie bei Werkstattaufträgen im Posteingang. Manche Arbeiten gelingen mit Werkzeugkasten, andere benötigen eine mobile Werkstatt. Fehlt sie, kannst du den Auftrag annehmen und den entsprechenden Teil zu Fremdpreisen vergeben." />
+		<text name="tc_help_breakdowns_2" text="Prüfe die Maschine vor Ort und erstelle das Angebot wie bei Werkstattaufträgen im Posteingang. Manche Arbeiten gelingen mit Werkzeugkasten, andere benötigen eine mobile Werkstatt. Fehlt sie, kannst du den Auftrag annehmen und den entsprechenden Teil zu Fremdpreisen vergeben. Eine mobile Werkstatt ist Ausrüstung, die den Werkstattbildschirm öffnet: Werkzeugkasten und Serviceanhänger von Advanced Damage System zählen nicht, der Werkstatt-Werkzeugkasten aus dem Shop schon." />
 		<text name="tc_help_breakdowns_3_title" text="Gefallen" />
 		<text name="tc_help_breakdowns_3" text="Ein Landwirt bittet etwa um eine neue Batterie oder einen Luftfilter. Der Preis steht fest. Nimm ein Teil aus dem Lager oder kaufe es und baue es noch heute von Hand ein. Erstattet wird der Listenpreis, innerhalb des Monats und nie verspätet. Der Gefallen stärkt die Beziehung." />
 		<text name="tc_help_lotInspections_title" text="Inspektion von Auktionslosen" />

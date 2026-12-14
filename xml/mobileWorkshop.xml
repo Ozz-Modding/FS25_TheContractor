@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<!--
+    The mod's own mobile workshop: a tool box (src/vehicles/TCVehicleWorkshop.lua)
+    that opens the Workshop screen as a mobile workshop for the machines
+    round it, set up as FS25_MobileServiceKit's (refs/). Carried by hand,
+    or put on a trailer or a pickup's bed and strapped down. The i3d, its
+    texture and the store image come from dev/tools/genMobileWorkshopI3d.py.
+-->
+<vehicle type="FS25_TheContractor.tcMobileWorkshop">
+    <storeData>
+        <name>$l10n_tc_mobileWorkshop_name</name>
+        <functions>
+            <function>$l10n_tc_mobileWorkshop_function</function>
+        </functions>
+        <specs>
+        </specs>
+        <image>images/store/mobileWorkshop.dds</image>
+        <price>500</price>
+        <allowLeasing>false</allowLeasing>
+        <canBeSold>true</canBeSold>
+        <showInStore>true</showInStore>
+        <rotation>0</rotation>
+        <shopHeight>2</shopHeight>
+        <brand>LIZARD</brand>
+        <category>misc objectMisc</category>
+        <financeCategory>SHOP_HANDTOOL_BUY</financeCategory>
+        <storeIconRendering>
+            <settings cameraXRot="-15" cameraYRot="25"/>
+        </storeIconRendering>
+    </storeData>
+
+    <base>
+        <typeDesc>$l10n_typeDesc_pallet</typeDesc>
+        <filename>i3d/mobileWorkshop.i3d</filename>
+        <size width="0.65" length="0.35" height="0.4"/>
+        <supportsRadio>false</supportsRadio>
+        <supportsPickup>true</supportsPickup>
+        <input allowed="true"/>
+        <canBeReset>true</canBeReset>
+        <components maxMass="100">
+            <component centerOfMass="0 0.1 0" solverIterationCount="10" mass="25"/>
+        </components>
+        <showInVehicleMenu>true</showInVehicleMenu>
+        <mapHotspot type="OTHER"/>
+    </base>
+
+    <dynamicMount triggerNode="dynamicMountTrigger" triggerForceAcceleration="5" additionalMountDistance="1.5" jointTransY="0.11" jointLimitToRotY="true"/>
+
+    <tensionBeltObject>
+        <meshNodes>
+            <meshNode node="visual"/>
+        </meshNodes>
+    </tensionBeltObject>
+
+    <vehicleWorkshop>
+        <sellingPoint playerTriggerNode="playerTrigger" iconNode="markerWrench" sellTriggerNode="vehicleTrigger" ownWorkshop="true" mobileWorkshop="true"/>
+    </vehicleWorkshop>
+
+    <i3dMappings>
+        <i3dMapping id="mobileWorkshopComponent" node="0>"/>
+        <i3dMapping id="visual" node="0>0"/>
+        <i3dMapping id="dynamicMountTrigger" node="0>1|0"/>
+        <i3dMapping id="markerWrench" node="0>2|0"/>
+        <i3dMapping id="vehicleTrigger" node="0>2|1"/>
+        <i3dMapping id="playerTrigger" node="0>2|2"/>
+    </i3dMappings>
+</vehicle>

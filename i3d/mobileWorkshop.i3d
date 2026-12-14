@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+
+<i3D name="mobileWorkshop" version="1.6" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://i3d.giants.ch/schema/i3d-1.6.xsd">
+  <Asset>
+    <Export program="i3dConverter" version="1.0"/>
+  </Asset>
+
+  <Files>
+  </Files>
+
+
+  <Materials>
+    <Material name="Inset_enamel" materialId="1" diffuseColor="0.203922 0.0117647 0.00784314 1" specularColor="0.568627 1 0.4">
+    </Material>
+    <Material name="Rubber_grip_and_feet" materialId="2" diffuseColor="0.0117647 0.0156863 0.0156863 1" specularColor="0.239216 1 0">
+    </Material>
+    <Material name="Satin_nickel_plated_hardware" materialId="3" diffuseColor="0.407843 0.439216 0.454902 1" specularColor="0.690196 1 0.85098">
+    </Material>
+    <Material name="Worn_vermilion_enamel" materialId="4" diffuseColor="0.333333 0.0235294 0.0156863 1" specularColor="0.65098 1 0.419608">
+    </Material>
+  </Materials>
+
+
+  <Shapes externalShapesFile="mobileWorkshop.i3d.shapes">
+  </Shapes>
+
+  <Scene>
+    <Shape name="mobileWorkshopComponent" shapeId="1" dynamic="true" compound="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" staticFriction="1" dynamicFriction="1" density="0.07" nodeId="11" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1">
+      <Shape name="visual" shapeId="2" clipDistance="60" nodeId="12" castsShadows="true" receiveShadows="true" materialIds="1,2,3,4"/>
+      <TransformGroup name="triggers" nodeId="13">
+        <Shape name="dynamicMountTrigger" shapeId="3" kinematic="true" trigger="true" collisionFilterGroup="0x20000000" collisionFilterMask="0x20000" nodeId="14" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1"/>
+      </TransformGroup>
+      <TransformGroup name="workshop" nodeId="15">
+        <TransformGroup name="markerWrench" nodeId="16"/>
+        <Shape name="vehicleTrigger" shapeId="4" kinematic="true" trigger="true" collisionFilterGroup="0x20000000" collisionFilterMask="0x10000" nodeId="17" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1"/>
+        <Shape name="playerTrigger" shapeId="5" kinematic="true" trigger="true" collisionFilterGroup="0x20000000" collisionFilterMask="0x110000" nodeId="18" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1"/>
+      </TransformGroup>
+    </Shape>
+  </Scene>
+
+</i3D>

@@ -19,6 +19,11 @@
 --     invoicePostedJob), due exactly a month on and paid that day whatever
 --     the poster's balance; the poster's job ends with it. Missed, nothing's
 --     paid and the poster's job is missed too.
+--   - 212: taken, either side can get out of it, never free. The poster
+--     calls it off (callOff) up to MAX_CALL_OFF_PERCENT done, paying for
+--     the work done and a fee on the rest; the contractor hands it back
+--     (handBack) at any point, losing reputation as on a miss and paying
+--     the poster a fee. Either way the poster's job is its own again now.
 --
 -- The price: a suggestion (getSuggestedPrice: vanilla's reward for the
 -- work at the job pay rate, none of the contractor's reputation, skill or
@@ -54,6 +59,15 @@ TCOwnJobPosting.DECLINE_ACTION = { key = "decline", textKey = "tc_postJob_declin
 
 -- How long a called-off or missed post's notice stays on the board.
 TCOwnJobPosting.NOTICE_MONTHS = 1
+
+-- 212: getting out of a taken post. The poster can call it off until its
+-- contractor's done more than MAX_CALL_OFF_PERCENT, paying for the work
+-- done and POSTER_FEE_PERCENT of the rest; the contractor can hand it back
+-- at any point, losing reputation as on a miss, paid nothing for the work
+-- and paying the poster CONTRACTOR_FEE_PERCENT of the price.
+TCOwnJobPosting.MAX_CALL_OFF_PERCENT = 5
+TCOwnJobPosting.POSTER_FEE_PERCENT = 25
+TCOwnJobPosting.CONTRACTOR_FEE_PERCENT = 15
 
 local function getTC()
     return g_currentMission.TheContractor
@@ -228,6 +242,63 @@ function TCOwnJobPosting.getWithdrawProblem(farmId, job)
     return nil
 end
 
+-- 212: why the poster can't call off its taken post (job: the poster's
+-- job), or nil: it's taken, its contractor's job still live and no more
+-- than MAX_CALL_OFF_PERCENT done.
+function TCOwnJobPosting.getCallOffProblem(farmId, job)
+    if job == nil then
+        return "tc_ownJob_problemGone"
+    end
+    if job.farmId ~= farmId or job.posting == nil or job.posting.state ~= TCOwnJobPosting.STATE.TAKEN or
+            job:isTerminal() then
+        return "tc_postJob_problemNotTaken"
+    end
+    local contractorJob = TCOwnJobPosting.getContractorJob(job)
+    if contractorJob == nil or contractorJob:isTerminal() then
+        return "tc_postJob_problemNotTaken"
+    end
+    if (contractorJob.completionPercentage or 0) > TCOwnJobPosting.MAX_CALL_OFF_PERCENT then
+        return "tc_postJob_problemTooFar"
+    end
+    return nil
+end
+
+-- 212: what calling off a taken post costs its poster, at the price level
+-- now: the work done, and the fee on the rest.
+function TCOwnJobPosting.getCallOffCost(job)
+    local contractorJob = TCOwnJobPosting.getContractorJob(job)
+    if contractorJob == nil then
+        return 0, 0
+    end
+    local price = contractorJob:getPrice()
+    local work = math.floor(price * (contractorJob.completionPercentage or 0) / 100)
+    local fee = math.floor((price - work) * TCOwnJobPosting.POSTER_FEE_PERCENT / 100)
+    return work, fee
+end
+
+-- 212: why the contractor can't hand a posted job back (job: the
+-- contractor's job), or nil: it's live and still the poster's taken post.
+function TCOwnJobPosting.getHandBackProblem(farmId, job)
+    if job == nil or job:isTerminal() then
+        return "tc_ownJob_problemGone"
+    end
+    if job.farmId ~= farmId or job.postedJob == nil then
+        return "tc_postJob_problemNotPosted"
+    end
+    local posterJob = TCOwnJobPosting.getPosterJob(job)
+    if posterJob == nil or posterJob:isTerminal() or posterJob.posting == nil or
+            posterJob.posting.state ~= TCOwnJobPosting.STATE.TAKEN or posterJob.posting.contractorJobId ~= job.id then
+        return "tc_postJob_problemNotPosted"
+    end
+    return nil
+end
+
+-- 212: what handing a posted job back costs its contractor, at the price
+-- level now.
+function TCOwnJobPosting.getHandBackFee(job)
+    return math.floor(job:getPrice() * TCOwnJobPosting.CONTRACTOR_FEE_PERCENT / 100)
+end
+
 -- Why a company can't answer a post, or nil: it's open, the company was
 -- asked and hasn't answered, and there's still time.
 function TCOwnJobPosting.getAnswerProblem(farmId, job)
@@ -395,17 +466,89 @@ end
 
 -- Server: nobody's taking it (all declined, the offers lapsed, or the
 -- contractor's farm is gone): it's the poster's to do again, and they're
--- told. bodyKey: the message saying why.
-function TCOwnJobPosting.returnPost(job, bodyKey, args)
+-- told. bodyKey: the message saying why (212: nil for none, the poster's
+-- own call-off), titleKey its title if not "nobody took it on".
+function TCOwnJobPosting.returnPost(job, bodyKey, args, titleKey)
     local posting = job.posting
     posting.state = TCOwnJobPosting.STATE.RETURNED
     posting.contractorFarmId = nil
     posting.contractorJobId = nil
     sendPosting(job)
     getTC().Inbox:removeMessagesForJob(job.farmId, job.id)
-    getTC().Inbox:postMessage(job.farmId, TCOwnJobPosting.NOT_TAKEN_KIND, "tc_postJob_notTakenTitle", bodyKey,
-        args or { "$l10n_tc_jobType_" .. job:getTypeLabel(), job:getLocationText() })
-    TCLog.info("TheContractor: farm %d's post of job %d came back (%s)", job.farmId, job.id, bodyKey)
+    if bodyKey ~= nil then
+        getTC().Inbox:postMessage(job.farmId, TCOwnJobPosting.NOT_TAKEN_KIND, titleKey or "tc_postJob_notTakenTitle",
+            bodyKey, args or { "$l10n_tc_jobType_" .. job:getTypeLabel(), job:getLocationText() })
+    end
+    TCLog.info("TheContractor: farm %d's post of job %d came back (%s)", job.farmId, job.id,
+        bodyKey or "called off")
+end
+
+-- 212: money between the two farms of a called-off post, whatever either's
+-- balance (as 204's invoice).
+local function payBetween(fromFarmId, toFarmId, amount, fromMoneyType, toMoneyType)
+    if amount <= 0 then
+        return
+    end
+    g_currentMission:addMoney(-amount, fromFarmId, fromMoneyType, true, true)
+    g_currentMission:addMoney(amount, toFarmId, toMoneyType, true, true)
+end
+
+-- Server (212): the poster calls off its taken post, paying the contractor
+-- for the work done and the fee on the rest now. The contractor's job ends
+-- without penalty, and the poster's is its own again. Returns nil, or why
+-- not.
+function TCOwnJobPosting.callOff(farmId, jobId)
+    if not isServer() then
+        return "tc_ownJob_problemNotNow"
+    end
+    local tc = getTC()
+    local job = tc.Jobs:getJob(farmId, jobId)
+    local problem = TCOwnJobPosting.getCallOffProblem(farmId, job)
+    if problem ~= nil then
+        return problem
+    end
+    local contractorJob = TCOwnJobPosting.getContractorJob(job)
+    local work, fee = TCOwnJobPosting.getCallOffCost(job)
+    payBetween(farmId, contractorJob.farmId, work, MoneyType.TC_CONTRACT_WORK, MoneyType.TC_JOB_PAYOUT)
+    payBetween(farmId, contractorJob.farmId, fee, MoneyType.TC_CALL_OFF_FEE, MoneyType.TC_CALL_OFF_FEE)
+    tc.Finances:addToYearStats(contractorJob.farmId, "received", work + fee)
+
+    -- The post first, so the contractor's job ending finds it no longer
+    -- the poster's live one.
+    TCOwnJobPosting.returnPost(job, nil)
+    tc.Jobs:missJob(contractorJob, true, true)
+    tc.Notices:publish(contractorJob.farmId, string.format(g_i18n:getText("tc_postJob_calledOffByPosterNotice"),
+        TCOwnJobPosting.getFarmName(farmId), contractorJob:getTypeText(), contractorJob:getLocationText(),
+        g_i18n:formatMoney(work + fee, 0, true, true)), TCOwnJobPosting.NOTICE_MONTHS)
+    TCLog.info("TheContractor: farm %d called off its posted job %d (farm %d's job %d, %.0f%% done): paid %d + %d",
+        farmId, jobId, contractorJob.farmId, contractorJob.id, contractorJob.completionPercentage or 0, work, fee)
+    return nil
+end
+
+-- Server (212): the contractor hands a posted job back: reputation lost as
+-- on a miss, nothing for the work done, and the fee paid to the poster,
+-- whose job is its own again now. Returns nil, or why not.
+function TCOwnJobPosting.handBack(farmId, jobId)
+    if not isServer() then
+        return "tc_ownJob_problemNotNow"
+    end
+    local tc = getTC()
+    local job = tc.Jobs:getJob(farmId, jobId)
+    local problem = TCOwnJobPosting.getHandBackProblem(farmId, job)
+    if problem ~= nil then
+        return problem
+    end
+    local posterJob = TCOwnJobPosting.getPosterJob(job)
+    local fee = TCOwnJobPosting.getHandBackFee(job)
+    payBetween(farmId, posterJob.farmId, fee, MoneyType.TC_CALL_OFF_FEE, MoneyType.TC_CALL_OFF_FEE)
+
+    TCOwnJobPosting.returnPost(posterJob, "tc_postJob_handedBackBody",
+        { TCOwnJobPosting.getFarmName(farmId), "$l10n_tc_jobType_" .. posterJob:getTypeLabel(),
+            posterJob:getLocationText(), "$money_" .. fee }, "tc_postJob_handedBackTitle")
+    tc.Jobs:missJob(job, false, true)
+    TCLog.info("TheContractor: farm %d handed back its job %d (farm %d's posted job %d, %.0f%% done): paid %d",
+        farmId, jobId, posterJob.farmId, posterJob.id, job.completionPercentage or 0, fee)
+    return nil
 end
 
 -- Server: a company takes the post on. Returns nil and the contractor's new
@@ -541,6 +684,10 @@ end
 function TCOwnJobPosting.onContractorJobMissed(contractorJob)
     local posterJob = TCOwnJobPosting.getPosterJob(contractorJob)
     if posterJob == nil or posterJob:isTerminal() then
+        return
+    end
+    -- 212: handed back, the post's already the poster's again.
+    if posterJob.posting == nil or posterJob.posting.contractorJobId ~= contractorJob.id then
         return
     end
     TCOwnJobPosting.endPosterJob(posterJob, TheContractorJob.STATE.MISSED, false)
@@ -895,8 +1042,9 @@ function TCOwnJobPosting.registerConsoleCommands()
     })
 
     TCConsole.register("debug", "post", {
-        args = "<jobId> [accept|decline] [farmId]",
-        description = "A posted job's answers, or answer it as another farm (the first not to have, by default)",
+        args = "<jobId> [accept|decline|progress|handback] [farmId|percent]",
+        description = "A posted job's answers, answer it as another farm (the first not to have, by default), " ..
+            "set its contractor's progress, or hand it back as its contractor",
         hints = { farmId = "a farm the post went to (tcDebug post <jobId> lists them)" },
         run = function(farmId, args)
             local jobId = tonumber(args[1])
@@ -910,6 +1058,31 @@ function TCOwnJobPosting.registerConsoleCommands()
             local answer = args[2]
             if answer == nil then
                 return describePost(job)
+            end
+            -- 212: the contractor's side, for testing calling off.
+            if answer == "progress" or answer == "handback" then
+                local contractorJob = TCOwnJobPosting.getContractorJob(job)
+                if contractorJob == nil or contractorJob:isTerminal() then
+                    return string.format("Job %d isn't taken on by anyone.\n%s", job.id, describePost(job))
+                end
+                if answer == "handback" then
+                    local problem = TCOwnJobPosting.handBack(contractorJob.farmId, contractorJob.id)
+                    if problem ~= nil then
+                        return string.format("Farm %d can't hand it back: %s", contractorJob.farmId,
+                            g_i18n:getText(problem))
+                    end
+                    return describePost(job)
+                end
+                local percent = tonumber(args[3])
+                if percent == nil or percent < 0 or percent > 99 then
+                    return false
+                end
+                contractorJob.completionPercentage = percent
+                if g_server ~= nil then
+                    g_server:broadcastEvent(TCJobProgressEvent.new(contractorJob.farmId, contractorJob.id, percent))
+                end
+                return string.format("Farm %d's job %d is %d%% done (it can be called off up to %d%%).",
+                    contractorJob.farmId, contractorJob.id, percent, TCOwnJobPosting.MAX_CALL_OFF_PERCENT)
             end
             if answer ~= "accept" and answer ~= "decline" then
                 return false

@@ -271,6 +271,17 @@
 		<text name="tc_postJob_problemNotOpen" text="To zlecenie nie jest już otwarte." />
 		<text name="tc_postJob_problemNotAsked" text="To zlecenie nie było skierowane do ciebie albo już na nie odpowiedziałeś." />
 		<text name="tc_postJob_problemPrice" text="Ta cena nie jest jednym z oferowanych progów." />
+		<text name="tc_postJob_callOffButton" text="Odwołaj" />
+		<text name="tc_postJob_handBackButton" text="Oddaj" />
+		<text name="tc_postJob_callOffConfirm" text="Odwołać %s na polu %s? Firma %s wykonała %d%%. Płacisz jej teraz %s za wykonaną pracę i opłatę %s za resztę, a zadanie znów będzie twoje." />
+		<text name="tc_postJob_handBackConfirm" text="Oddać %s na polu %s firmie %s? Płacisz jej teraz opłatę %s, nie dostajesz nic za wykonaną pracę i tracisz reputację, jakbyś nie zdążył." />
+		<text name="tc_postJob_noteTakenCallOff" text="Wykonuje je inna firma. Dopóki nie wykona %d%%, możesz je odwołać, płacąc za wykonaną pracę i %d%% reszty. Po zakończeniu wystawi ci fakturę, a kwota zostanie pobrana z twojego konta miesiąc później." />
+		<text name="tc_postJob_calledOffByPosterNotice" text="Firma %s odwołała %s na swoim polu %s i zapłaciła ci %s." />
+		<text name="tc_postJob_handedBackTitle" text="Firma %s oddała twoje zlecenie" />
+		<text name="tc_postJob_handedBackBody" text="Firma %s oddała %s na twoim polu %s i zapłaciła ci opłatę %s. Znów jest twoje." />
+		<text name="tc_postJob_problemNotTaken" text="Tego zadania nie wykonuje inna firma." />
+		<text name="tc_postJob_problemTooFar" text="Zadanie jest już zbyt zaawansowane, by je odwołać." />
+		<text name="tc_postJob_problemNotPosted" text="To nie jest już zlecenie innej firmy." />
 		<text name="tc_summary_line" text="%s na polu %s, %s, paliwo %s (%.0f l), jakość %d%%" />
 		<text name="tc_summary_duration" text="%dh %02dm" />
 		<text name="tc_overview_currentJobsHeading" text="Aktualne zlecenia" />
@@ -496,6 +507,8 @@
 		<text name="finance_tcJobPayout" text="Zapłata za zlecenia" />
 		<text name="tc_moneyType_contractWork" text="Usługi zlecone" />
 		<text name="finance_tcContractWork" text="Usługi zlecone" />
+		<text name="tc_moneyType_callOffFee" text="Opłaty za odwołanie" />
+		<text name="finance_tcCallOffFee" text="Opłaty za odwołanie" />
 		<text name="tc_moneyType_overheads" text="Koszty ogólne działalności" />
 		<text name="finance_tcOverheads" text="Koszty ogólne działalności" />
 		<text name="tc_moneyType_claims" text="Roszczenia odszkodowawcze" />
@@ -644,7 +657,6 @@
 		<text name="tc_staff_detailComingIn" text="W %s, do %s" />
 		<text name="tc_staff_detailOnUntil" text="Do %s" />
 		<text name="tc_growth_improved" text="Ulepszono %s: %s %d do %d" />
-		<text name="tc_growth_certified" text="%s jest teraz certyfikowany na %s" />
 		<text name="tc_growth_stat_workSpeed" text="praca prędkość" />
 		<text name="tc_growth_stat_small" text="małe ciągniki" />
 		<text name="tc_growth_stat_medium" text="średnie ciągniki" />
@@ -994,7 +1006,6 @@
 		<text name="tc_showWorker_problemAway" text="Ten pracownik jest na urlopie lub szkoleniu w dniu pokazu." />
 		<text name="tc_showWorker_problemLeaving" text="Ten pracownik złożył wypowiedzenie." />
 		<text name="tc_showWorker_problemSkill" text="Ten pracownik nie ma wystarczających umiejętności w uprawie roli, aby zaorać zapałkę." />
-		<text name="tc_showWorker_problemTractor" text="Ten pracownik nie ma doświadczenia z traktorami o wielkości tego, który wypożyczył do zapałek." />
 		<text name="tc_showWorker_problemNotEntered" text="Nie wprowadziłeś pracownika." />
 		<text name="tc_showWorker_problemLateClosed" text="Wpisy na dany dzień zostały zamknięte: pracownik musi zacząć pracę do południa, żeby mieć swój czas." />
 		<text name="tc_showWorker_problemHasPlot" text="Twoja firma ma już działkę: jedna działka na firmę." />
@@ -1612,6 +1623,9 @@
 		<text name="tc_breakdown_location" text="%s, Teren %s" />
 		<text name="tc_breakdown_kit_toolBox" text="Skrzynka narzędziowa lub warsztat mobilny" />
 		<text name="tc_breakdown_kit_mobile" text="Warsztat mobilny" />
+		<text name="tc_breakdown_mobileNote" text="Awarię na polu zawsze da się naprawić na miejscu. Warsztat mobilny to konkretny sprzęt, który otwiera ekran warsztatu: skrzynka narzędziowa i przyczepa serwisowa z Advanced Damage System nie są warsztatami mobilnymi. The Contractor sprzedaje własną Skrzynkę warsztatu mobilnego, możesz też wypróbować moda takiego jak Portable Service Kit lub Field Service Trailer." />
+		<text name="tc_mobileWorkshop_name" text="Skrzynka warsztatu mobilnego" />
+		<text name="tc_mobileWorkshop_function" text="Otwiera ekran warsztatu dla maszyn wokół niej, gdziekolwiek ją postawisz. Liczy się jako warsztat mobilny przy awariach na polu." />
 		<text name="tc_breakdown_chipBrokenDown" text="Awaria" />
 		<text name="tc_breakdown_acceptedInfo" text="Klient się zgodził: %s za %s. Jest to %s, zaznaczone na mapie. Napraw to tam, zanim skończy się dzień: w zakładce Warsztat znajduje się lista kontrolna." />
 		<text name="tc_breakdown_missedNotification" text="Zadanie nieudane: zepsuta maszyna klienta nie została naprawiona na czas i została odzyskana." />
@@ -1824,7 +1838,6 @@
 		<text name="tc_supplies_or" text=" lub " />
 		<text name="tc_supplies_noticeOne" text="Z %s: zadanie jest wstrzymane do czasu uzupełnienia zapasów." />
 		<text name="tc_supplies_noticeMany" text="Z %s: %d zadania są wstrzymane do czasu uzupełnienia zapasów." />
-		<text name="tc_allocation_blockedWarning" text="%s nie posiada certyfikatu %s." />
 		<text name="tc_allocation_notCertifiedWarning" text="%s nie posiada certyfikatu %s. Zarezerwuj im kurs w zakładce Personel." />
 		<text name="tc_allocation_filledHarvesterWarning" text="%s ma jeszcze %s w zbiorniku. Opróżnij go przed wyruszeniem na zadanie." />
 		<text name="tc_allocation_needsServiceWarning" text="%s wymaga przeglądu, zanim pracownik go wyjmie." />
@@ -2601,7 +2614,7 @@
 		<text name="tc_help_planning_6_title" text="Twoje własne pola" />
 		<text name="tc_help_planning_6" text="Nowe zadanie kieruje twoich pracowników i maszyny do pracy na jednym z twoich pól. Wybierz pole, pracę (wszystko, co można na nim wykonać w ciągu najbliższego roku: siew w miesiącach danej uprawy, zbiór uprawy, która jeszcze rośnie, od kiedy powinna być gotowa), uprawę do siewu, najwcześniejszy start i termin. Przydziela się je jak każde inne zadanie, ale nikt nie płaci i nikt nie jest zawiedziony: bez reputacji, bez klienta i bez oceny jakości, a nic nie tracisz, jeśli nie zostanie wykonane na czas. Ekipa szybciej dojeżdża i wraca, a pracownicy i tak się uczą. Wynajęta ekipa wozi plony do twoich silosów i zatrzymuje się, gdy są pełne. Na polu nic nie jest robione wcześniej: przetrząsacz lub prasa wymagają, by pokos już tam leżał. Orać i kultywatorować można w każdej chwili, nawet dojrzałą uprawę, a nawozić lub wapnować, dopóki pole nie jest na maksimum, ale nawóz nie działa na dojrzałą uprawę, a wapno na rosnącą. Anuluj zadanie usuwa zadanie, które nie zostało jeszcze przydzielone (Zarządzaj zadaniem, gdy można je też zlecić)." />
 		<text name="tc_help_planning_7_title" text="Zlecanie pracy innym firmom" />
-		<text name="tc_help_planning_7" text="W trybie wieloosobowym zadanie na własnym polu można zamiast tego zlecić innym firmom: wybierz to przy tworzeniu zadania albo użyj Zleć zadanie przy zadaniu, które nie jest przydzielone. Cena jest sugerowana na podstawie wartości pracy, a możesz żądać mniej lub więcej w krokach po 10%. Każda inna firma dostaje ofertę do skrzynki odbiorczej, by ją przyjąć lub odrzucić, bez targowania się, a wykonuje ją pierwsza, która przyjmie. Po zakończeniu wystawia ci fakturę, a miesiąc później pieniądze są pobierane z twojego konta, niezależnie od salda. Jeśli nie zdąży przed terminem, nic nie jest należne. Jeśli nikt go nie przyjmie (wszyscy odmówią, albo nikt go nie przyjmie do południa w dniu terminu), dostaniesz wiadomość, a zadanie znów będzie twoje. Wycofaj zlecenie cofa zlecenie, którego nikt nie przyjął. Przyjęcie zlecenia innej firmy jest płatne i daje reputację jak każde zadanie, ale ich pole i uprawa należą do nich: nic nie jest rozkładane ani sprzątane, a wynajęta ekipa wozi plony do ich silosów." />
+		<text name="tc_help_planning_7" text="W trybie wieloosobowym zadanie na własnym polu można zamiast tego zlecić innym firmom: wybierz to przy tworzeniu zadania albo użyj Zleć zadanie przy zadaniu, które nie jest przydzielone. Cena jest sugerowana na podstawie wartości pracy, a możesz żądać mniej lub więcej w krokach po 10%. Każda inna firma dostaje ofertę do skrzynki odbiorczej, by ją przyjąć lub odrzucić, bez targowania się, a wykonuje ją pierwsza, która przyjmie. Po zakończeniu wystawia ci fakturę, a miesiąc później pieniądze są pobierane z twojego konta, niezależnie od salda. Jeśli nie zdąży przed terminem, nic nie jest należne. Jeśli nikt go nie przyjmie (wszyscy odmówią, albo nikt go nie przyjmie do południa w dniu terminu), dostaniesz wiadomość, a zadanie znów będzie twoje. Wycofaj zlecenie cofa zlecenie, którego nikt nie przyjął. Przyjęcie zlecenia innej firmy jest płatne i daje reputację jak każde zadanie, ale ich pole i uprawa należą do nich: nic nie jest rozkładane ani sprzątane, a wynajęta ekipa wozi plony do ich silosów. Gdy zostanie przyjęte, możesz je odwołać, dopóki nie wykonano 5 procent, płacąc za wykonaną pracę i jedną czwartą reszty; potem jesteś zobowiązany. Firma, która je wykonuje, może je oddać w każdej chwili: płaci ci 15 procent ceny, traci reputację jak za niewykonane zlecenie i nie dostaje nic za wykonaną pracę. Tak czy inaczej, zadanie znów jest twoje." />
 		<text name="tc_help_allocating_title" text="Przydzielanie załogi" />
 		<text name="tc_help_allocating_1" text="Aby wykonać zadanie, zaznacz je na karcie Zadania i wybierz Przydziel. Wybierz pracownika (lub Zrób to sam) i maszyny do wykonania: ciągnik z narzędziem, kombajn i heder, a do zbioru i transportu ciągnik transportowy z przyczepą lub ciężarówkę z własną platformą, która zabiera plon. Zbiornik na gnojowicę jest wyposażony w listwę dozującą lub inżektor, przez który jest rozprowadzany: wybierz zbiornik, a ten do niego dołączony również. Podobnie siewnik montowany na bronie wirnikowej jest wyposażony w bronę: wybierz jeden z nich, a drugi również." />
 		<text name="tc_help_allocating_2_title" text="Ostrzeżenia" />
@@ -2615,7 +2628,7 @@
 		<text name="tc_help_allocating_6_title" text="Przejęcie" />
 		<text name="tc_help_allocating_6" text="Gdy załoga nie może dokończyć zadania, opcja „Przejmij” w szczegółach zadania przekazuje zadanie na miejscu, gdy maszyny są już na polu. Załoga wraca do domu, a maszyny pozostają na miejscu, abyś mógł wsiąść i kontynuować pracę. W przypadku zadania „Zbiór i transport” ciągnik z przyczepą są podstawiane obok kombajnu, a plony, które pozostały na polu, należą do Ciebie." />
 		<text name="tc_help_doItYourself_title" text="Zrób to sam" />
-		<text name="tc_help_doItYourself_1" text="Wybierz opcję „Zrób to sam”, przydzielając zadanie do samodzielnego wykonania, z wykorzystaniem własnych maszyn. Niektóre zadania są przeznaczone tylko dla Ciebie i jesteś traktowany jako w pełni wykwalifikowany i certyfikowany." />
+		<text name="tc_help_doItYourself_1" text="Wybierz opcję „Zrób to sam”, przydzielając zadanie do samodzielnego wykonania, z wykorzystaniem własnych maszyn. Niektóre zadania są przeznaczone tylko dla Ciebie i jesteś traktowany jako w pełni wykwalifikowany i certyfikowany. Jeśli maszyny prowadzą za Ciebie Twoi pracownicy, zadanie jest oceniane według nich za czas, w którym prowadzili." />
 		<text name="tc_help_doItYourself_2_title" text="Pole" />
 		<text name="tc_help_doItYourself_2" text="Podobnie jak w przypadku kontraktu z gry podstawowej, Twoje maszyny pracują na polu tylko wtedy, gdy zadanie jest wykonywane. Po jego zakończeniu pole pozostaje otwarte dla Ciebie przez jakiś czas (domyślnie dziesięć minut, ustawienie czasu zakończenia), abyś mógł posprzątać ostatnie rzeczy; potem wszystko, co pozostało, zostaje dokończone za Ciebie, tak jak kończy się kontrakty w grze podstawowej. Pole załogi jest dokończone w momencie zakończenia zadania." />
 		<text name="tc_help_doItYourself_3_title" text="Kierowcy Twojej firmy" />
@@ -2682,7 +2695,7 @@
 		<text name="tc_help_skills_title" text="Umiejętności, rozwój i szkolenia" />
 		<text name="tc_help_skills_1" text="Każdy pracownik ma określone tempo pracy, doświadczenie w obsłudze małych, średnich i dużych ciągników oraz umiejętności do każdego rodzaju pracy: zbioru, belowania, pracy na użytkach zielonych, uprawy roli, siewu, sadzenia, pielęgnacji upraw i transportu." />
 		<text name="tc_help_skills_2_title" text="Jakie umiejętności?" />
-		<text name="tc_help_skills_2" text="Umiejętności określają, jak szybko pracują, jaką jakość osiągają i jak mocno obciążają maszyny. Pracownik o umiejętnościach poniżej wymagań danego stanowiska nadal może wykonywać swoją pracę, ale należy się liczyć z niższą jakością i większym zużyciem." />
+		<text name="tc_help_skills_2" text="Umiejętności określają, jak szybko pracują, jaką jakość osiągają i jak mocno obciążają maszyny. Pracownik o umiejętnościach poniżej wymagań danego stanowiska nadal może wykonywać swoją pracę, ale należy się liczyć z niższą jakością i większym zużyciem. Każdy może prowadzić ciągnik dowolnej wielkości, ale ktoś, kto prawie nie jeździł ciągnikiem tej wielkości, ma na nim niską ocenę. Dobra ocena na jednej wielkości daje przewagę na następnej." />
 		<text name="tc_help_skills_3_title" text="Wzrost" />
 		<text name="tc_help_skills_3" text="Pracownicy rozwijają się wraz z doświadczeniem, na stanowiskach i podczas jazdy dla Ciebie, wykorzystując swój potencjał. Młodzi pracownicy rozwijają się najszybciej; po osiągnięciu wieku średniego prawie wcale nie rosną. Szczęśliwi pracownicy rozwijają się szybciej." />
 		<text name="tc_help_skills_4_title" text="Certyfikat opryskiwania" />
@@ -2902,7 +2915,7 @@
 		<text name="tc_help_breakdowns_title" text="Awarie i usterki" />
 		<text name="tc_help_breakdowns_1" text="Maszyna rolnika może zepsuć się na polu lub podwórku, a on chce, żeby została naprawiona tam, gdzie stoi, już dziś. Jest to zaznaczone na mapie." />
 		<text name="tc_help_breakdowns_2_title" text="Awarie w polu" />
-		<text name="tc_help_breakdowns_2" text="Wyjdź i sprawdź, a następnie wyceń z skrzynki odbiorczej jako naprawę w strefie. Niektóre usterki wymagają jedynie skrzynki narzędziowej; inne wymagają mobilnego warsztatu. Bez zestawu nadal możesz się tym zająć, ale wynajęty mobilny warsztat wykona tę część po swojej cenie." />
+		<text name="tc_help_breakdowns_2" text="Wyjdź i sprawdź, a następnie wyceń z skrzynki odbiorczej jako naprawę w strefie. Niektóre usterki wymagają jedynie skrzynki narzędziowej; inne wymagają mobilnego warsztatu. Bez zestawu nadal możesz się tym zająć, ale wynajęty mobilny warsztat wykona tę część po swojej cenie. Warsztat mobilny to sprzęt, który otwiera ekran warsztatu: skrzynka narzędziowa i przyczepa serwisowa z Advanced Damage System nim nie są, ale Skrzynka warsztatu mobilnego ze sklepu tak." />
 		<text name="tc_help_breakdowns_3_title" text="Przysługi" />
 		<text name="tc_help_breakdowns_3" text="Rolnik może poprosić Cię o zamontowanie nowej części, takiej jak akumulator lub filtr powietrza, w jednej z jego maszyn. Nie ma ceny do uzgodnienia: weź część ze swojego magazynu lub kup nową, zamontuj ją ręcznie przed końcem dnia, a oni zapłacą Ci cenę katalogową w ciągu miesiąca, nigdy z opóźnieniem. Robi się to z dobrej woli." />
 		<text name="tc_help_lotInspections_title" text="Inspekcje partii aukcyjnych" />

@@ -271,6 +271,17 @@
 		<text name="tc_postJob_problemNotOpen" text="Dat aanbod staat niet meer open." />
 		<text name="tc_postJob_problemNotAsked" text="Dat aanbod is niet aan jou gedaan, of je hebt al geantwoord." />
 		<text name="tc_postJob_problemPrice" text="Die prijs is geen van de aangeboden stappen." />
+		<text name="tc_postJob_callOffButton" text="Afzeggen" />
+		<text name="tc_postJob_handBackButton" text="Teruggeven" />
+		<text name="tc_postJob_callOffConfirm" text="%s op veld %s afzeggen? %s heeft er %d%% van gedaan. Je betaalt ze nu %s voor het gedane werk en %s afzegkosten voor de rest, en het is weer aan jou." />
+		<text name="tc_postJob_handBackConfirm" text="%s op veld %s teruggeven aan %s? Je betaalt ze nu %s afzegkosten, krijgt niets voor het gedane werk en verliest reputatie alsof je het had gemist." />
+		<text name="tc_postJob_noteTakenCallOff" text="Een ander bedrijf doet het. Tot ze %d%% gedaan hebben kun je het afzeggen, en betaal je het gedane werk en %d%% van de rest. Ze sturen je een factuur zodra het klaar is, en die wordt een maand later van je rekening afgeschreven." />
+		<text name="tc_postJob_calledOffByPosterNotice" text="%s heeft %s op hun veld %s afgezegd en je %s betaald." />
+		<text name="tc_postJob_handedBackTitle" text="%s heeft je klus teruggegeven" />
+		<text name="tc_postJob_handedBackBody" text="%s heeft %s op je veld %s teruggegeven en je %s afzegkosten betaald. Het is weer aan jou." />
+		<text name="tc_postJob_problemNotTaken" text="Dat werk wordt niet door een ander bedrijf gedaan." />
+		<text name="tc_postJob_problemTooFar" text="Het is te ver gevorderd om nu af te zeggen." />
+		<text name="tc_postJob_problemNotPosted" text="Dat is geen aangeboden klus van een ander bedrijf meer." />
 		<text name="tc_summary_line" text="%s op locatie %s, %s, brandstof %s (%.0f l), kwaliteit %d%%" />
 		<text name="tc_summary_duration" text="%du %02dm" />
 		<text name="tc_overview_currentJobsHeading" text="Lopende taken" />
@@ -496,6 +507,8 @@
 		<text name="finance_tcJobPayout" text="Opdrachtbetalingen" />
 		<text name="tc_moneyType_contractWork" text="Loonwerk" />
 		<text name="finance_tcContractWork" text="Loonwerk" />
+		<text name="tc_moneyType_callOffFee" text="Afzegkosten" />
+		<text name="finance_tcCallOffFee" text="Afzegkosten" />
 		<text name="tc_moneyType_overheads" text="Bedrijfskosten" />
 		<text name="finance_tcOverheads" text="Bedrijfskosten" />
 		<text name="tc_moneyType_claims" text="Schadeclaims" />
@@ -644,7 +657,6 @@
 		<text name="tc_staff_detailComingIn" text="In dienst op %s, aan het werk tot %s" />
 		<text name="tc_staff_detailOnUntil" text="Aan het werk tot %s" />
 		<text name="tc_growth_improved" text="%s verbeterd: %s %d tot %d" />
-		<text name="tc_growth_certified" text="%s is nu gecertificeerd op %s" />
 		<text name="tc_growth_stat_workSpeed" text="werksnelheid" />
 		<text name="tc_growth_stat_small" text="kleine tractoren" />
 		<text name="tc_growth_stat_medium" text="middelgrote tractoren" />
@@ -994,7 +1006,6 @@
 		<text name="tc_showWorker_problemAway" text="Die werknemer is op vakantie of in opleiding op de dag van de voorstelling." />
 		<text name="tc_showWorker_problemLeaving" text="Die werknemer heeft ontslag genomen." />
 		<text name="tc_showWorker_problemSkill" text="Die werknemer is niet bekwaam genoeg in het bewerken van de grond om te ploegen tijdens een wedstrijd." />
-		<text name="tc_showWorker_problemTractor" text="Die werknemer heeft geen ervaring met tractoren van het formaat van de tractor die voor de wedstrijd is uitgeleend." />
 		<text name="tc_showWorker_problemNotEntered" text="Je hebt geen werknemer ingeschreven." />
 		<text name="tc_showWorker_problemLateClosed" text="Inschrijvingen voor vandaag zijn gesloten: een werknemer moet vóór 12.00 uur beginnen om zijn/haar uren te kunnen gebruiken." />
 		<text name="tc_showWorker_problemHasPlot" text="Je bedrijf heeft al een perceel: één perceel per bedrijf." />
@@ -1612,6 +1623,9 @@
 		<text name="tc_breakdown_location" text="%s, Veld %s" />
 		<text name="tc_breakdown_kit_toolBox" text="Gereedschapskist of mobiele werkplaats" />
 		<text name="tc_breakdown_kit_mobile" text="Mobiele werkplaats" />
+		<text name="tc_breakdown_mobileNote" text="Een storing op het veld kan altijd ter plekke worden verholpen. Een mobiele werkplaats is een bepaald stuk uitrusting dat het werkplaatsscherm opent: de gereedschapskist en de serviceaanhanger van Advanced Damage System zijn geen mobiele werkplaatsen. The Contractor verkoopt een eigen Mobiele werkplaatskist, of probeer een mod zoals Portable Service Kit of Field Service Trailer." />
+		<text name="tc_mobileWorkshop_name" text="Mobiele werkplaatskist" />
+		<text name="tc_mobileWorkshop_function" text="Opent het werkplaatsscherm voor de machines eromheen, waar je hem ook neerzet. Telt als mobiele werkplaats bij storingen op het veld." />
 		<text name="tc_breakdown_chipBrokenDown" text="Defect" />
 		<text name="tc_breakdown_acceptedInfo" text="De klant heeft ingestemd: %s voor %s. Het is bij %s, aangegeven op de kaart. Repareer het daar voor het einde van de dag: het tabblad Werkplaats heeft een checklist." />
 		<text name="tc_breakdown_missedNotification" text="Klus mislukt: de kapotte machine van een klant is niet op tijd gerepareerd en is weggehaald." />
@@ -1824,7 +1838,6 @@
 		<text name="tc_supplies_or" text=" of " />
 		<text name="tc_supplies_noticeOne" text="Geen voorraad van %s: een taak staat in de wacht totdat u de voorraad aanvult." />
 		<text name="tc_supplies_noticeMany" text="Geen voorraad van %s: %d taken staan in de wacht totdat u de voorraad aanvult." />
-		<text name="tc_allocation_blockedWarning" text="%s is niet gecertificeerd voor %s." />
 		<text name="tc_allocation_notCertifiedWarning" text="%s heeft geen %s-certificaat. Schrijf ze in voor een cursus via het tabblad Personeel." />
 		<text name="tc_allocation_filledHarvesterWarning" text="%s heeft nog %s in de tank. Leeg deze voordat hij op pad gaat." />
 		<text name="tc_allocation_needsServiceWarning" text="%s heeft een onderhoudsbeurt nodig voordat een werknemer hem mee kan nemen." />
@@ -2601,7 +2614,7 @@
 		<text name="tc_help_planning_6_title" text="Je eigen velden" />
 		<text name="tc_help_planning_6" text="Nieuwe taak zet je eigen personeel en machines aan het werk op een van je eigen velden. Kies het veld, het werk (alles wat het het komende jaar kan krijgen: zaaien in de maanden van het gewas, de oogst van een gewas dat nog groeit vanaf wanneer het rijp zou moeten zijn), het gewas om te zaaien, de vroegste start en wanneer het klaar moet zijn. Het wordt toegewezen zoals elke andere taak, maar niemand betaalt en niemand wordt teleurgesteld: geen reputatie, geen klant en geen kwaliteitsscore, en niets verloren als het niet op tijd klaar is. De ploeg is sneller heen en terug, en de werknemers leren er toch van. Een ingehuurde ploeg brengt de oogst naar je silo's en stopt als ze vol zijn. Er wordt vooraf niets aan het veld gedaan: voor een schudder- of balenperstaak moet het zwad er al liggen. Ploegen en cultiveren kan altijd, ook een rijp gewas onder, en bemesten of bekalken tot het veld op peil is, al werkt mest niet op een rijp gewas en kalk niet op een groeiend gewas. Taak annuleren verwijdert een taak die nog niet is toegewezen (Taak beheren, als die ook kan worden aangeboden)." />
 		<text name="tc_help_planning_7_title" text="Werk aanbieden aan andere bedrijven" />
-		<text name="tc_help_planning_7" text="In multiplayer kan een taak op je eigen veld in plaats daarvan aan de andere bedrijven worden aangeboden: kies dat bij het maken van de taak, of gebruik Taak aanbieden bij een taak die niet is toegewezen. Er wordt een prijs voorgesteld op basis van wat het werk waard is, en je kunt in stappen van 10% minder of meer vragen. Elk ander bedrijf krijgt het aanbod in zijn inbox, om zonder onderhandelen te accepteren of te weigeren, en wie het eerst accepteert, doet het. Zodra het klaar is, sturen ze je een factuur, en een maand later wordt het geld van je rekening afgeschreven, wat je saldo ook is. Missen ze de deadline, dan is er niets verschuldigd. Neemt niemand het aan (iedereen weigert, of niemand heeft het vóór de middag op de dag van de deadline aangenomen), dan krijg je bericht en is het weer aan jou. Aanbod intrekken trekt een aanbod in dat nog niemand heeft aangenomen. Het aangeboden werk van een ander bedrijf aannemen betaalt en levert reputatie op zoals elke taak, maar hun veld en gewas zijn van hen: er wordt niets klaargezet of opgeruimd, en een ingehuurde ploeg brengt de oogst naar hun silo's." />
+		<text name="tc_help_planning_7" text="In multiplayer kan een taak op je eigen veld in plaats daarvan aan de andere bedrijven worden aangeboden: kies dat bij het maken van de taak, of gebruik Taak aanbieden bij een taak die niet is toegewezen. Er wordt een prijs voorgesteld op basis van wat het werk waard is, en je kunt in stappen van 10% minder of meer vragen. Elk ander bedrijf krijgt het aanbod in zijn inbox, om zonder onderhandelen te accepteren of te weigeren, en wie het eerst accepteert, doet het. Zodra het klaar is, sturen ze je een factuur, en een maand later wordt het geld van je rekening afgeschreven, wat je saldo ook is. Missen ze de deadline, dan is er niets verschuldigd. Neemt niemand het aan (iedereen weigert, of niemand heeft het vóór de middag op de dag van de deadline aangenomen), dan krijg je bericht en is het weer aan jou. Aanbod intrekken trekt een aanbod in dat nog niemand heeft aangenomen. Het aangeboden werk van een ander bedrijf aannemen betaalt en levert reputatie op zoals elke taak, maar hun veld en gewas zijn van hen: er wordt niets klaargezet of opgeruimd, en een ingehuurde ploeg brengt de oogst naar hun silo's. Zodra het is aangenomen, kun je het afzeggen tot 5 procent gedaan is, en betaal je het gedane werk en een kwart van de rest; daarna zit je eraan vast. Het bedrijf dat het doet kan het op elk moment teruggeven: het betaalt je 15 procent van de prijs, verliest reputatie alsof het was gemist en krijgt niets voor het gedane werk. Hoe dan ook is het weer aan jou." />
 		<text name="tc_help_allocating_title" text="Een team toewijzen" />
 		<text name="tc_help_allocating_1" text="Om een taak te laten uitvoeren, selecteer je deze op het tabblad Taken en kies je Toewijzen. Kies een werknemer (of Doe het zelf) en de machines die je wilt gebruiken: een tractor met werktuig, een oogstmachine met maaidorser, en voor oogsten en transport een transporttrekker met aanhanger, of een vrachtwagen met eigen laadbak die het gewas vervoert. Een mesttank hoort bij de sproeibalk of injector waarmee deze wordt verspreid: selecteer de tank en de eraan gekoppelde tank hoort er ook bij. Evenzo hoort een zaaimachine die op een rotorkopeg wordt gemonteerd bij de rotorkopeg: selecteer er een en de andere hoort er ook bij." />
 		<text name="tc_help_allocating_2_title" text="Waarschuwingen" />
@@ -2615,7 +2628,7 @@
 		<text name="tc_help_allocating_6_title" text="Overnemen" />
 		<text name="tc_help_allocating_6" text="Wanneer een ploeg de klus niet kan afmaken, geeft 'Overnemen' in de taakdetails de klus aan jou over, zodra hun machines op het veld staan. De ploeg gaat naar huis en hun machines blijven staan zodat jij de klus kunt overnemen en verder kunt gaan. Bij een oogst- en transportklus worden hun tractor en aanhanger naast de maaidorser gezet en is het gewas dat nog op het veld staat van jou om af te leveren." />
 		<text name="tc_help_doItYourself_title" text="Zelf doen" />
-		<text name="tc_help_doItYourself_1" text="Kies 'Zelf doen' bij het toewijzen om zelf een taak uit te voeren met uw eigen machines. Sommige taken zijn exclusief voor u, en u wordt behandeld als volledig gekwalificeerd en gecertificeerd." />
+		<text name="tc_help_doItYourself_1" text="Kies 'Zelf doen' bij het toewijzen om zelf een taak uit te voeren met uw eigen machines. Sommige taken zijn exclusief voor u, en u wordt behandeld als volledig gekwalificeerd en gecertificeerd. Rijden je medewerkers de machines voor je, dan wordt de klus voor de tijd dat zij reden op hen beoordeeld." />
 		<text name="tc_help_doItYourself_2_title" text="Het veld" />
 		<text name="tc_help_doItYourself_2" text="Net als bij een contract in het basisspel werken jouw machines alleen op het veld van de klus zolang de klus loopt. Zodra de klus is afgerond, blijft het veld nog een tijdje voor je open (standaard tien minuten, de instelling voor de afwerkingstijd) zodat je de laatste dingen kunt opruimen; daarna wordt alles wat nog niet gedaan is voor je afgemaakt, zoals het basisspel zijn contracten afhandelt. Het veld van een ploeg is afgewerkt zodra hun klus klaar is." />
 		<text name="tc_help_doItYourself_3_title" text="De chauffeurs van je bedrijf" />
@@ -2682,7 +2695,7 @@
 		<text name="tc_help_skills_title" text="Vaardigheden, groei en training" />
 		<text name="tc_help_skills_1" text="Elke medewerker heeft een werksnelheid, ervaring met kleine, middelgrote en grote tractoren, en een vaardigheid voor elk type werk: oogsten, balen persen, grasland, grondbewerking, zaaien, planten, gewasverzorging en transport." />
 		<text name="tc_help_skills_2_title" text="Welke vaardigheid" />
-		<text name="tc_help_skills_2" text="Vaardigheden bepalen hoe snel ze werken, de kwaliteit die ze bereiken en hoe zwaar ze de machines belasten. Een medewerker met een lager vaardigheidsniveau dan vereist voor een bepaalde taak kan deze nog steeds uitvoeren, maar verwacht een lagere kwaliteit en extra slijtage." />
+		<text name="tc_help_skills_2" text="Vaardigheden bepalen hoe snel ze werken, de kwaliteit die ze bereiken en hoe zwaar ze de machines belasten. Een medewerker met een lager vaardigheidsniveau dan vereist voor een bepaalde taak kan deze nog steeds uitvoeren, maar verwacht een lagere kwaliteit en extra slijtage. Iedereen mag een trekker van elke grootte rijden, maar wie er nauwelijks een van die grootte heeft gereden, scoort daar laag op. Goed worden op een grootte geeft een voorsprong op de volgende." />
 		<text name="tc_help_skills_3_title" text="Groei" />
 		<text name="tc_help_skills_3" text="Werknemers verbeteren door ervaring, zowel op het werk zelf als tijdens het rijden voor u, tot hun volledige potentieel. Jonge werknemers groeien het meest; na de middelbare leeftijd groeien ze nauwelijks meer. Tevreden personeel groeit sneller." />
 		<text name="tc_help_skills_4_title" text="Spuitcertificaat" />
@@ -2902,7 +2915,7 @@
 		<text name="tc_help_breakdowns_title" text="Pechgevallen en gunsten" />
 		<text name="tc_help_breakdowns_1" text="De machine van een boer kan op een veld of op zijn erf kapot gaan, en hij wil dat deze vandaag nog ter plekke wordt gerepareerd. Dit staat aangegeven op uw kaart." />
 		<text name="tc_help_breakdowns_2_title" text="Storingen in het veld" />
-		<text name="tc_help_breakdowns_2" text="Ga eropuit en inspecteer het, en geef vervolgens een offerte uit de inbox alsof het een reparatieklus is. Sommige storingen vereisen alleen een gereedschapskist; andere vereisen een mobiele werkplaats. Zonder gereedschapskist kun je de klus nog steeds klaren, maar een gehuurde mobiele werkplaats doet dat deel tegen hun eigen prijs." />
+		<text name="tc_help_breakdowns_2" text="Ga eropuit en inspecteer het, en geef vervolgens een offerte uit de inbox alsof het een reparatieklus is. Sommige storingen vereisen alleen een gereedschapskist; andere vereisen een mobiele werkplaats. Zonder gereedschapskist kun je de klus nog steeds klaren, maar een gehuurde mobiele werkplaats doet dat deel tegen hun eigen prijs. Een mobiele werkplaats is uitrusting die het werkplaatsscherm opent: de gereedschapskist en de serviceaanhanger van Advanced Damage System zijn er geen, de Mobiele werkplaatskist uit de winkel wel." />
 		<text name="tc_help_breakdowns_3_title" text="Gunsten" />
 		<text name="tc_help_breakdowns_3" text="Een boer kan je vragen om een nieuw onderdeel, zoals een accu of een luchtfilter, in een van zijn machines te monteren. Er is geen prijs af te spreken: neem een onderdeel uit je voorraad of koop er een, monteer het met de hand vóór het einde van de dag, en hij betaalt de catalogusprijs binnen de maand terug, nooit te laat. Het wordt gedaan uit goede wil." />
 		<text name="tc_help_lotInspections_title" text="Inspecties van veilingkavels" />

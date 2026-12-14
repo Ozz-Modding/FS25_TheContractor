@@ -237,7 +237,7 @@ end
 -- The size tier (009) a set of chosen equipment ids implies, for the worker
 -- capability check below — the first tractor among them, or nil if none of
 -- them is one (e.g. a harvest job's self-propelled combine alone), in which
--- case Worker:isCapableOfTier(nil) already treats every worker as qualified.
+-- case there's no tractor rating to judge.
 function TheContractorAllocation:getRequiredTier(equipmentIds)
     for _, vehicleId in ipairs(equipmentIds) do
         local vehicle = NetworkUtil.getObject(vehicleId)
@@ -252,10 +252,10 @@ function TheContractorAllocation:getRequiredTier(equipmentIds)
 end
 
 -- 044: the two ratings a worker is judged on for their part of a job -
--- tractor experience for the tractor among equipmentIds (tractorTier nil if
--- there's no tractor, e.g. a self-propelled combine; tractorRating nil if
--- they aren't certified on it), and the operation skill the work uses (the
--- job's own, or haulage for the hauler on a haulage job, 035).
+-- tractor experience for the tractor among equipmentIds (tractorTier and
+-- tractorRating nil if there's no tractor, e.g. a self-propelled combine),
+-- and the operation skill the work uses (the job's own, or haulage for the
+-- hauler on a haulage job, 035).
 function TheContractorAllocation:getWorkerJobRatings(worker, job, equipmentIds, isHauler)
     local tractorTier = self:getRequiredTier(equipmentIds)
     local operationSkill = isHauler and "haulage" or job:getOperationSkill()
@@ -267,12 +267,12 @@ function TheContractorAllocation:getWorkerJobRatings(worker, job, equipmentIds, 
     }
 end
 
--- The lower of the ratings that apply (an uncertified tractor counts as 0),
--- and which stat it is (a tier or skill key) - nil, nil if neither applies.
+-- The lower of the ratings that apply, and which stat it is (a tier or
+-- skill key) - nil, nil if neither applies.
 function TheContractorAllocation.getWeakestRating(ratings)
     local rating, stat = nil, nil
-    if ratings.tractorTier ~= nil then
-        rating, stat = ratings.tractorRating or 0, ratings.tractorTier
+    if ratings.tractorRating ~= nil then
+        rating, stat = ratings.tractorRating, ratings.tractorTier
     end
     if ratings.operationRating ~= nil and (rating == nil or ratings.operationRating < rating) then
         rating, stat = ratings.operationRating, ratings.operationSkill
@@ -311,14 +311,14 @@ function TheContractorAllocation.getMissingCertification(worker, job, isHauler)
     return nil
 end
 
--- Worker capability check (016 vs. 018's design decision): a worker with no
--- rating at all for the equipment's tractor tier is blocked outright, as is
--- one without a certificate the job needs (054); a
--- worker whose tractor rating or operation skill (044) falls short of the
--- job's requiredSkillLevel is merely warned about (still allowed — reduced
+-- Worker capability check (016 vs. 018's design decision): a worker without
+-- a certificate the job needs (054) is blocked outright; one whose tractor
+-- rating or operation skill (044) falls short of the job's
+-- requiredSkillLevel is merely warned about (still allowed — reduced
 -- reputation reward is 022's concern, extra wear 045's, not enforced
--- here). Operation skills never block. No worker at all (the player doing
--- it themselves, always unrestricted per Q13) always comes back "ok".
+-- here). Ratings never block (213: not even a tractor size they've barely
+-- driven). No worker at all (the player doing it themselves, always
+-- unrestricted per Q13) always comes back "ok".
 function TheContractorAllocation:previewWorkerCapability(worker, job, equipmentIds, isHauler)
     if worker == nil then
         return TheContractorAllocation.CAPABILITY.OK
@@ -328,12 +328,8 @@ function TheContractorAllocation:previewWorkerCapability(worker, job, equipmentI
         return TheContractorAllocation.CAPABILITY.BLOCKED
     end
 
-    local ratings = self:getWorkerJobRatings(worker, job, equipmentIds, isHauler)
-    if ratings.tractorTier ~= nil and ratings.tractorRating == nil then
-        return TheContractorAllocation.CAPABILITY.BLOCKED
-    end
-
-    local rating = TheContractorAllocation.getWeakestRating(ratings)
+    local rating = TheContractorAllocation.getWeakestRating(self:getWorkerJobRatings(worker, job, equipmentIds,
+        isHauler))
     if rating ~= nil and rating < job.requiredSkillLevel then
         return TheContractorAllocation.CAPABILITY.WARN
     end
@@ -455,9 +451,9 @@ end
 -- Which of two workers operates the field equipment and which hauls, each
 -- judged against their own equipment's tier and their own operation skill
 -- (the hauler on haulage, 044). A pairing where either can't do their part
--- (an uncertified tractor size, a missing certificate) loses to one where
--- both can, so a worker only certified for the haul tractor's size ends up
--- hauling. Otherwise the field work decides: the better-rated operator for
+-- (a missing certificate) loses to one where both can, so a worker without
+-- the field work's certificate ends up hauling. Otherwise the field work
+-- decides: the better-rated operator for
 -- it (the better harvester on the combine), then the better hauler. Returns
 -- operatorId, haulerId, capability. A one-worker (or no-worker) crew just
 -- gets its operator checked. With fixedRoles the player has chosen the

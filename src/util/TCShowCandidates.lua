@@ -48,12 +48,13 @@ function TCShowCandidates.getBand(rating, bands)
     return bands[#bands].key
 end
 
--- Each tractor size they're rated on: { { tier, band } }, small first.
+-- Each tractor size they've driven more than barely (213: over the floor
+-- everyone has): { { tier, band } }, small first.
 function TCShowCandidates.getTractors(tierCapability)
     local tractors = {}
     for _, tier in ipairs(TheContractorWorker.TIERS) do
         local rating = (tierCapability or {})[tier]
-        if rating ~= nil then
+        if rating ~= nil and rating > TheContractorWorker.TIER_FLOOR then
             table.insert(tractors, { tier = tier, band = TCShowCandidates.getBand(rating, TCShowCandidates.TRACTOR_BANDS) })
         end
     end

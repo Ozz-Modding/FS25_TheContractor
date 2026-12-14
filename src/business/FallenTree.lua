@@ -9,8 +9,9 @@
 -- the weather clears in the morning, else between TRIGGER_HOURS that
 -- morning or the next. Never while the farm has one already.
 --
--- Where (findRoadSpots): points on AI road splines anywhere on the map, in
--- random order, the first tree's anywhere and the rest within MAX_SPREAD
+-- Where (findRoadSpots): points on AI road splines anywhere on the map
+-- (sampleRoads: well inside its edge, TCMapBounds, since the roads run on
+-- past it where there's no ground), in random order, the first tree's anywhere and the rest within MAX_SPREAD
 -- of it, every tree's road at least TREE_SEPARATION from any other (this
 -- incident's or another open one's). Each tree's base is BASE_OFFSET off the road's middle on
 -- one side, and it falls across the road at right angles, ROOM_LENGTH long.
@@ -359,7 +360,8 @@ end
 
 -- Finding a spot (server) --------------------------------------------------------------
 
--- Every road spline point, as { x, y, z, dirX, dirZ } with the direction
+-- Every road spline point well inside the map (TCMapBounds: the splines
+-- run on past its edge), as { x, y, z, dirX, dirZ } with the direction
 -- flat and normalised. Server only (vanilla only keeps the splines there).
 function TheContractorFallenTree.sampleRoads()
     local samples = {}
@@ -377,7 +379,7 @@ function TheContractorFallenTree.sampleRoads()
                 local x, y, z = getSplinePosition(spline, t)
                 local dirX, _, dirZ = getSplineDirection(spline, t)
                 local dirLength = math.sqrt(dirX * dirX + dirZ * dirZ)
-                if dirLength > 0.001 then
+                if dirLength > 0.001 and TCMapBounds.isInside(x, z) then
                     table.insert(samples, { x = x, y = y, z = z, dirX = dirX / dirLength, dirZ = dirZ / dirLength })
                 end
             end

@@ -26,6 +26,9 @@ function fakes.installContractor(world)
         isSeedTank = function()
             return false
         end,
+        getSeedTankFillType = function()
+            return FillType.SEEDS
+        end,
         isJobImplement = function()
             return false
         end,

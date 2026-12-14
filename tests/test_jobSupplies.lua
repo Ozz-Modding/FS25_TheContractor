@@ -406,7 +406,6 @@ end)
 -- Seed already in a picked seeder's hopper: the job can start without any
 -- in stock, so allocation doesn't warn about it.
 local function setupSowing(world)
-    TCEquipmentClass.SEED_TANK_FILL_TYPE = FillType.SEEDS
     TCEquipmentClass.isJobImplement = function(vehicle)
         return vehicle.spec_sowingMachine ~= nil or vehicle.spec_sprayer ~= nil
     end

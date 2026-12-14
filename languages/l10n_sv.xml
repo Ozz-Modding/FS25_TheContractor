@@ -271,6 +271,17 @@
 		<text name="tc_postJob_problemNotOpen" text="Det jobbet är inte längre öppet." />
 		<text name="tc_postJob_problemNotAsked" text="Det jobbet erbjöds inte dig, eller så har du redan svarat." />
 		<text name="tc_postJob_problemPrice" text="Det priset är inte ett av de erbjudna stegen." />
+		<text name="tc_postJob_callOffButton" text="Avbeställ" />
+		<text name="tc_postJob_handBackButton" text="Lämna tillbaka" />
+		<text name="tc_postJob_callOffConfirm" text="Avbeställ %s på fält %s? %s har gjort %d%% av det. Du betalar dem nu %s för det utförda arbetet och en avgift på %s för resten, och det blir ditt att göra igen." />
+		<text name="tc_postJob_handBackConfirm" text="Lämna tillbaka %s på fält %s till %s? Du betalar dem nu en avgift på %s, får inget för det utförda arbetet och förlorar rykte som om du hade missat det." />
+		<text name="tc_postJob_noteTakenCallOff" text="Ett annat företag gör det. Tills de har gjort %d%% kan du avbeställa det och betala för det utförda arbetet och %d%% av resten. De fakturerar dig när det är klart, och beloppet dras från ditt konto en månad senare." />
+		<text name="tc_postJob_calledOffByPosterNotice" text="%s avbeställde %s på sitt fält %s och betalade dig %s." />
+		<text name="tc_postJob_handedBackTitle" text="%s lämnade tillbaka ditt jobb" />
+		<text name="tc_postJob_handedBackBody" text="%s lämnade tillbaka %s på ditt fält %s och betalade dig en avgift på %s. Det är ditt att göra igen." />
+		<text name="tc_postJob_problemNotTaken" text="Det jobbet görs inte av ett annat företag." />
+		<text name="tc_postJob_problemTooFar" text="Det har kommit för långt för att avbeställas nu." />
+		<text name="tc_postJob_problemNotPosted" text="Det är inte längre ett annat företags utlagda jobb." />
 		<text name="tc_summary_line" text="%s på fält %s, %s, bränsle %s (%.0f l), kvalitet %d%%" />
 		<text name="tc_summary_duration" text="%dh %02dm" />
 		<text name="tc_overview_currentJobsHeading" text="Nuvarande jobb" />
@@ -496,6 +507,8 @@
 		<text name="finance_tcJobPayout" text="Jobbutbetalning" />
 		<text name="tc_moneyType_contractWork" text="Entreprenadarbete" />
 		<text name="finance_tcContractWork" text="Entreprenadarbete" />
+		<text name="tc_moneyType_callOffFee" text="Avbeställningsavgifter" />
+		<text name="finance_tcCallOffFee" text="Avbeställningsavgifter" />
 		<text name="tc_moneyType_overheads" text="Omkostnader för verksamheten" />
 		<text name="finance_tcOverheads" text="Omkostnader för verksamheten" />
 		<text name="tc_moneyType_claims" text="Ersättningskrav" />
@@ -644,7 +657,6 @@
 		<text name="tc_staff_detailComingIn" text="Inne vid %s, på till %s" />
 		<text name="tc_staff_detailOnUntil" text="På till %s" />
 		<text name="tc_growth_improved" text="%s förbättrad: %s %d till %d" />
-		<text name="tc_growth_certified" text="%s är nu certifierad på %s" />
 		<text name="tc_growth_stat_workSpeed" text="arbete hastighet" />
 		<text name="tc_growth_stat_small" text="små traktorer" />
 		<text name="tc_growth_stat_medium" text="medelstora traktorer" />
@@ -994,7 +1006,6 @@
 		<text name="tc_showWorker_problemAway" text="Den arbetaren är på semester eller utbildning på mässans dag." />
 		<text name="tc_showWorker_problemLeaving" text="Den arbetaren har lämnat in sin uppsägning." />
 		<text name="tc_showWorker_problemSkill" text="Den arbetaren är inte tillräckligt skicklig på jordbearbetning för att plöja i en match." />
-		<text name="tc_showWorker_problemTractor" text="Den arbetaren har ingen erfarenhet av traktorer av den storlek som matchens utlånade traktor." />
 		<text name="tc_showWorker_problemNotEntered" text="Du har inte angett någon arbetare." />
 		<text name="tc_showWorker_problemLateClosed" text="Anmälningarna för dagen har stängts: en arbetare måste börja vid middagstid för att få sin tid." />
 		<text name="tc_showWorker_problemHasPlot" text="Ditt företag har redan en tomt: en tomt per företag." />
@@ -1612,6 +1623,9 @@
 		<text name="tc_breakdown_location" text="%s, Fält %s" />
 		<text name="tc_breakdown_kit_toolBox" text="Verktygslåda eller mobil verkstad" />
 		<text name="tc_breakdown_kit_mobile" text="Mobil verkstad" />
+		<text name="tc_breakdown_mobileNote" text="Ett haveri på fältet kan alltid lagas där maskinen står. En mobil verkstad är en viss utrustning som öppnar verkstadsskärmen: Advanced Damage Systems verktygslåda och servicesläp är inte mobila verkstäder. The Contractor säljer en egen Mobil verkstadslåda, eller prova en mod som Portable Service Kit eller Field Service Trailer." />
+		<text name="tc_mobileWorkshop_name" text="Mobil verkstadslåda" />
+		<text name="tc_mobileWorkshop_function" text="Öppnar verkstadsskärmen för maskinerna runt den, var du än ställer den. Räknas som en mobil verkstad vid haverier på fältet." />
 		<text name="tc_breakdown_chipBrokenDown" text="Haveri" />
 		<text name="tc_breakdown_acceptedInfo" text="Kunden har gått med på: %s för %s. Det är vid %s, markerat på kartan. Fixa det där innan dagen är slut: fliken Verkstad har en checklista." />
 		<text name="tc_breakdown_missedNotification" text="Jobbet misslyckades: en kunds trasiga maskin lagades inte i tid, och de har fått den återställd." />
@@ -1824,7 +1838,6 @@
 		<text name="tc_supplies_or" text=" eller " />
 		<text name="tc_supplies_noticeOne" text="Av %s: ett jobb är pausat tills du fyller på lagret." />
 		<text name="tc_supplies_noticeMany" text="Av %s: %d jobb är pausade tills du fyller på lagret." />
-		<text name="tc_allocation_blockedWarning" text="%s är inte certifierad på %s." />
 		<text name="tc_allocation_notCertifiedWarning" text="%s har inte ett %s-certifikat. Boka dem på en kurs från fliken Personal." />
 		<text name="tc_allocation_filledHarvesterWarning" text="%s har fortfarande %s i sin tank. Töm den innan den ger sig ut på ett jobb." />
 		<text name="tc_allocation_needsServiceWarning" text="%s behöver service innan en arbetare tar ut den." />
@@ -2601,7 +2614,7 @@
 		<text name="tc_help_planning_6_title" text="Dina egna fält" />
 		<text name="tc_help_planning_6" text="Nytt jobb sätter din egen personal och dina maskiner i arbete på ett av dina egna fält. Välj fältet, arbetet (allt det kan få under det kommande året: sådd under grödans månader, skörd av en gröda som fortfarande växer från när den borde vara mogen), grödan att så, tidigaste start och när det ska vara klart. Det tilldelas som vilket annat jobb som helst, men ingen betalar och ingen blir besviken: inget rykte, ingen kund och ingen kvalitetspoäng, och inget går förlorat om det inte blir klart i tid. Arbetslaget kommer fram och tillbaka snabbare, och arbetarna lär sig ändå. Ett inhyrt arbetslag kör skörden till dina silor och stannar när de är fulla. Inget görs med fältet först: ett jobb med strängvändare eller balpress kräver att strängen redan ligger där. Plöjning och kultivering går när som helst, även ner i en mogen gröda, och gödsling eller kalkning tills fältet är fullt, men gödsel tar inte på en mogen gröda och kalk inte på en växande. Avbryt jobb tar bort ett som inte är tilldelat än (Hantera jobb, när det också kan läggas ut)." />
 		<text name="tc_help_planning_7_title" text="Lägga ut arbete till andra företag" />
-		<text name="tc_help_planning_7" text="I flerspelarläge kan ett jobb på ditt eget fält i stället läggas ut till de andra företagen: välj det när du skapar jobbet, eller använd Lägg ut jobb på ett som inte är tilldelat. Ett pris föreslås utifrån vad arbetet är värt, och du kan begära mindre eller mer i steg om 10 %. Alla andra företag får erbjudandet i sin inkorg, att tacka ja eller nej till utan prutning, och det första som tackar ja gör det. När det är klart fakturerar de dig, och en månad senare dras pengarna från ditt konto, oavsett ditt saldo. Om de missar tidsfristen är inget skyldigt. Om ingen tar det (alla tackar nej, eller ingen har tagit det före middag på tidsfristens dag) får du besked och det blir ditt att göra igen. Dra tillbaka jobbet tar tillbaka ett som ingen har tackat ja till. Att ta ett annat företags utlagda jobb ger betalt och rykte som vilket jobb som helst, men deras fält och gröda är deras: inget läggs ut eller städas upp, och ett inhyrt arbetslag kör skörden till deras silor." />
+		<text name="tc_help_planning_7" text="I flerspelarläge kan ett jobb på ditt eget fält i stället läggas ut till de andra företagen: välj det när du skapar jobbet, eller använd Lägg ut jobb på ett som inte är tilldelat. Ett pris föreslås utifrån vad arbetet är värt, och du kan begära mindre eller mer i steg om 10 %. Alla andra företag får erbjudandet i sin inkorg, att tacka ja eller nej till utan prutning, och det första som tackar ja gör det. När det är klart fakturerar de dig, och en månad senare dras pengarna från ditt konto, oavsett ditt saldo. Om de missar tidsfristen är inget skyldigt. Om ingen tar det (alla tackar nej, eller ingen har tagit det före middag på tidsfristens dag) får du besked och det blir ditt att göra igen. Dra tillbaka jobbet tar tillbaka ett som ingen har tackat ja till. Att ta ett annat företags utlagda jobb ger betalt och rykte som vilket jobb som helst, men deras fält och gröda är deras: inget läggs ut eller städas upp, och ett inhyrt arbetslag kör skörden till deras silor. När det har tagits kan du avbeställa det tills de har gjort 5 procent, och betalar då för det utförda arbetet och en fjärdedel av resten; därefter är du bunden. Företaget som gör det kan lämna tillbaka det när som helst: de betalar dig 15 procent av priset, förlorar rykte som om de hade missat det och får inget för det utförda arbetet. Hur som helst blir det ditt att göra igen." />
 		<text name="tc_help_allocating_title" text="Tilldela en arbetsstyrka" />
 		<text name="tc_help_allocating_1" text="För att få ett jobb gjort, markera det på fliken Jobb och välj Allokera. Välj en arbetare (eller Gör det själv) och de maskiner som ska tas: en traktor och redskap, en skördare och skärbord, och för skörd och transport en transporttraktor och släpvagn, eller istället en lastbil med eget flak som tar grödan. En slamtank följer med droppbalken eller injektorn som den sprider genom: plocka upp tanken så kommer den som är kopplad till den också. På samma sätt följer en såmaskin som monteras på en rotorharv med sin harv: plocka upp endera så kommer den andra också." />
 		<text name="tc_help_allocating_2_title" text="Varningar" />
@@ -2615,7 +2628,7 @@
 		<text name="tc_help_allocating_6_title" text="Övertagande" />
 		<text name="tc_help_allocating_6" text="När ett arbetslag inte kan avsluta, lämnar Övertagande i Jobbdetaljer över jobbet till dig där det står, när deras maskiner är ute på fältet. Arbetslaget åker hem, och deras maskiner stannar där de är så att du kan komma in och fortsätta. Vid ett skörde- och transportjobb tas deras traktor och släpvagn ut bredvid skördetröskan, och grödan som fortfarande finns på fältet är din att leverera." />
 		<text name="tc_help_doItYourself_title" text="Gör det själv" />
-		<text name="tc_help_doItYourself_1" text="Välj Gör det själv när du tilldelar att köra ett jobb själv, med ditt eget val av maskiner. Vissa jobb är enbart för dig, och du behandlas som fullt utbildad och certifierad." />
+		<text name="tc_help_doItYourself_1" text="Välj Gör det själv när du tilldelar att köra ett jobb själv, med ditt eget val av maskiner. Vissa jobb är enbart för dig, och du behandlas som fullt utbildad och certifierad. Om din personal kör dess maskiner åt dig bedöms jobbet efter dem för den tid de körde." />
 		<text name="tc_help_doItYourself_2_title" text="Fältet" />
 		<text name="tc_help_doItYourself_2" text="Precis som med ett grundspelskontrakt arbetar dina maskiner bara med jobbets fält medan jobbet pågår. När det är klart förblir fältet öppet för dig ett tag (tio minuter som standard, inställningen för slutförandetid) så att du kan städa upp de sista bitarna; därefter avslutas det som lämnas ogjort åt dig, på samma sätt som grundspelet avslutar sina kontrakt. Ett arbetslags fält avslutas i samma ögonblick som deras jobb är klart." />
 		<text name="tc_help_doItYourself_3_title" text="Ditt företags förare" />
@@ -2682,7 +2695,7 @@
 		<text name="tc_help_skills_title" text="Färdigheter, utveckling och utbildning" />
 		<text name="tc_help_skills_1" text="Varje arbetare har en arbetshastighet, erfarenhet av små, medelstora och stora traktorer och en färdighet för varje typ av arbete: skörd, balning, gräsbevuxen mark, jordbearbetning, sådd, plantering, grödvård och transport." />
 		<text name="tc_help_skills_2_title" text="Vilken färdighet gör" />
-		<text name="tc_help_skills_2" text="Färdigheter anger hur snabbt de arbetar, vilken kvalitet de uppnår och hur hårt de arbetar med maskinerna. En arbetare under den kompetens som ett jobb kräver kan fortfarande göra det, men förvänta sig lägre kvalitet och extra slitage." />
+		<text name="tc_help_skills_2" text="Färdigheter anger hur snabbt de arbetar, vilken kvalitet de uppnår och hur hårt de arbetar med maskinerna. En arbetare under den kompetens som ett jobb kräver kan fortfarande göra det, men förvänta sig lägre kvalitet och extra slitage. Alla kan köra en traktor av vilken storlek som helst, men den som knappt har kört en av den storleken har ett lågt betyg på den. Att bli bra på en storlek ger ett försprång på nästa." />
 		<text name="tc_help_skills_3_title" text="Tillväxt" />
 		<text name="tc_help_skills_3" text="Arbetare förbättras med erfarenhet, på jobb och när de kör för dig, upp till sin potential. Unga arbetare växer mest; efter medelåldern växer de knappt alls. Nöjd personal växer snabbare." />
 		<text name="tc_help_skills_4_title" text="Sprutningscertifikat" />
@@ -2902,7 +2915,7 @@
 		<text name="tc_help_breakdowns_title" text="Haverier och förmåner" />
 		<text name="tc_help_breakdowns_1" text="En bondes maskin kan gå sönder ute på ett fält eller på sin gård, och de vill att den ska repareras där den står, idag. Det är markerat på din karta." />
 		<text name="tc_help_breakdowns_2_title" text="Fältuppdelningar" />
-		<text name="tc_help_breakdowns_2" text="Gå ut och inspektera det, ge sedan en offert från inkorgen som för ett reparationsjobb i zonen. Vissa fel kräver bara en verktygslåda; andra kräver en mobil verkstad. Utan satsen kan du fortfarande ta hand om det, men en anlitad mobil verkstad gör den delen till sitt pris." />
+		<text name="tc_help_breakdowns_2" text="Gå ut och inspektera det, ge sedan en offert från inkorgen som för ett reparationsjobb i zonen. Vissa fel kräver bara en verktygslåda; andra kräver en mobil verkstad. Utan satsen kan du fortfarande ta hand om det, men en anlitad mobil verkstad gör den delen till sitt pris. En mobil verkstad är utrustning som öppnar verkstadsskärmen: Advanced Damage Systems verktygslåda och servicesläp räknas inte, men Mobil verkstadslåda från butiken gör det." />
 		<text name="tc_help_breakdowns_3_title" text="Förmåner" />
 		<text name="tc_help_breakdowns_3" text="En bonde kan be dig att montera en ny del, till exempel ett batteri eller ett luftfilter, på en av deras maskiner. Det finns inget pris att komma överens om: ta en del från ditt lager eller köp en, montera den för hand innan dagen är slut, och de betalar tillbaka listpriset inom månaden, aldrig för sent. Det görs för goodwillens skull." />
 		<text name="tc_help_lotInspections_title" text="Besiktningar av auktionsobjekt" />

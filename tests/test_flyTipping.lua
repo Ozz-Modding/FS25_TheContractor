@@ -57,7 +57,14 @@ local function setup()
     -- its middle at (20, 0).
     world.fields, world.protected = {}, {}
     local squareNodes = { { 0, -20 }, { 40, -20 }, { 40, 20 }, { 0, 20 } }
+    -- A piece's node (a number) is where world.positions has it: where it
+    -- landed until a test moves it.
+    world.positions = {}
     getWorldTranslation = function(node)
+        if type(node) == "number" then
+            local p = world.positions[node]
+            return p[1], p[2], p[3]
+        end
         return node[1], 0, node[2]
     end
     function world:addField(def)
@@ -152,6 +159,7 @@ local function setup()
         end
         world.items[debris.uniqueId] = debris
         world.nodeObjects[debris.nodeId] = debris
+        world.positions[debris.nodeId] = { x, 0.2, z }
         TCDebris.instances[debris] = true
         table.insert(world.spawned, debris)
         return debris
@@ -260,6 +268,12 @@ local function setup()
     return world, tc
 end
 
+-- Gives the trial pile its time to settle (it lies where it landed unless
+-- a test moves it), so the job's offered.
+local function settle(tc)
+    tc.FlyTipping:update(TheContractorFlyTipping.SETTLE_MS)
+end
+
 -- A fly-tipping job on field 12, from the real event. Its pile is 8.
 local function dump(world, tc, fieldDef)
     world:addField(fieldDef or { id = 12 })
@@ -276,6 +290,7 @@ local function dump(world, tc, fieldDef)
     end
     local incident = tc.RandomEvents:triggerEvent(1, "flyTipping")
     math.random = random
+    settle(tc)
     local job = tc.Jobs:getAllJobs(1)[1]
     return incident, job
 end
@@ -312,7 +327,7 @@ test("the pile lands 4-7 m in from the edge by the gate, with ruts in to it, and
     local world, tc = setup()
     local incident, job = dump(world, tc)
     assertTrue(incident ~= nil)
-    assertEquals(#tc.RandomEvents:getIncidents(1), 0, "done in one stage")
+    assertEquals(#tc.RandomEvents:getIncidents(1), 0, "done once the pile's settled")
 
     -- The gate's at (-5, 0): straight in over the left edge at (0, 0).
     local spread = TCDebris.PILE_SPREAD / 2 + 1e-9
@@ -631,6 +646,7 @@ test("the offer message expires with the job, and goes once the job's taken on o
     local _, job = dump(world, tc)
     local message = tc.Inbox:getMessages(1)[1]
     assertEquals(message.expiresDay, job.deadlineDay + 1, "the day the offer lapses")
+    assertEquals(TheContractorInbox.getReplyByDay(message), job.deadlineDay, "reply by the job's deadline")
 
     -- Turned down: gone straight away.
     tc.Jobs:transitionJobState(1, job.id, TheContractorJob.STATE.DECLINED)
@@ -852,6 +868,7 @@ local function trigger(tc, roll)
     end
     local incident = tc.RandomEvents:triggerEvent(1, "flyTipping")
     math.random = random
+    settle(tc)
     return incident, tc.Jobs:getAllJobs(1)[1]
 end
 
@@ -1131,16 +1148,12 @@ end)
 -- The pieces as physics objects: world.positions[nodeId] = { x, y, z }, and
 -- vehicles standing about (world:addVehicleAt).
 local function physics(world)
-    world.positions = {}
     local polygonTranslation = getWorldTranslation
     getWorldTranslation = function(node)
         if type(node) == "table" and node.vehicleAt ~= nil then
             return node.vehicleAt.x, 0, node.vehicleAt.z
-        elseif type(node) == "table" then
-            return polygonTranslation(node)
         end
-        local p = world.positions[node]
-        return p[1], p[2], p[3]
+        return polygonTranslation(node)
     end
     getWorldQuaternion = function() return 0, 0, 0, 1 end
     setLinearVelocity = function() end
@@ -1150,7 +1163,6 @@ local function physics(world)
         table.insert(g_currentMission.vehicleSystem.vehicles, { rootNode = { vehicleAt = { x = x, z = z } } })
     end
     for _, debris in ipairs(world.spawned) do
-        world.positions[debris.nodeId] = { debris.x, 0.2, debris.z }
         function debris:setWorldPositionQuaternion(x, y, z)
             world.positions[self.nodeId] = { x, y, z }
             self.returned = (self.returned or 0) + 1
@@ -1260,4 +1272,186 @@ test("the dump site has the map's circle from the offer, instead of its field's"
     job.state = TheContractorJob.STATE.ACCEPTED
     job.dumpSite = nil
     assertEquals(TCJobHotspots.getMarkedFieldIds(1)[12], true)
+end)
+
+-- The pile settling (issue 40) --------------------------------------------------------
+
+-- Rolls the event as dump does, its pile of 8, but leaves it to settle.
+local function rollPile(world, tc, fieldDef)
+    world:addField(fieldDef or { id = 12 })
+    local random = math.random
+    math.random = function(low, high)
+        if low == TheContractorFlyTipping.MIN_PIECES then
+            return 8
+        elseif low == nil then
+            return random()
+        elseif high == nil then
+            return random(low)
+        end
+        return high
+    end
+    local incident = tc.RandomEvents:triggerEvent(1, "flyTipping")
+    math.random = random
+    return incident
+end
+
+-- Every live piece (spawned and not deleted).
+local function livePieces(world)
+    local pieces = {}
+    for _, debris in ipairs(world.spawned) do
+        if not debris.isDeleted then
+            table.insert(pieces, debris)
+        end
+    end
+    return pieces
+end
+
+-- One live piece rolls well off where it landed.
+local function rollOne(world)
+    local debris = livePieces(world)[1]
+    local p = world.positions[debris.nodeId]
+    world.positions[debris.nodeId] = { p[1] + TheContractorFlyTipping.SETTLE_RADIUS + 5, 0.2, p[3] }
+end
+
+test("the pile's a trial first: nothing offered or saved until it's settled", function()
+    local world, tc = setup()
+    local incident = rollPile(world, tc)
+    assertEquals(#world.spawned, 8)
+    assertEquals(#tc.Jobs:getAllJobs(1), 0, "no job while it settles")
+    assertEquals(#world.messages, 0)
+    assertEquals(#world.painted, 0, "no ruts yet")
+    assertEquals(tc.RandomEvents:getIncident(incident.id).stage, "dump", "waiting on its dump")
+    for _, debris in ipairs(world.spawned) do
+        assertEquals(debris.isTrial, true)
+        assertEquals(TCDebris.getNeedsSaving(debris), false)
+    end
+
+    tc.FlyTipping:update(TheContractorFlyTipping.SETTLE_MS - 1)
+    assertEquals(#tc.Jobs:getAllJobs(1), 0, "not yet")
+    tc.FlyTipping:update(1)
+    local job = tc.Jobs:getAllJobs(1)[1]
+    assertTrue(job ~= nil)
+    assertEquals(#job.debrisIds, 8)
+    assertEquals(#world.spawned, 8, "the same pile")
+    assertTrue(#world.painted > 0, "the ruts once it's kept")
+    assertEquals(tc.RandomEvents:getIncident(incident.id), nil)
+    for _, debris in ipairs(world.spawned) do
+        assertEquals(debris.isTrial, nil)
+        assertEquals(TCDebris.getNeedsSaving(debris), true)
+    end
+end)
+
+test("a pile that doesn't stay put is taken away and tried on the next spot", function()
+    local world, tc = setup()
+    rollPile(world, tc)
+    local firstX = world.spawned[1].x
+    rollOne(world)
+    settle(tc)
+    assertEquals(#tc.Jobs:getAllJobs(1), 0)
+    for i = 1, 8 do
+        assertEquals(world.spawned[i].isDeleted, true, "the first pile's gone")
+    end
+    assertEquals(#livePieces(world), 8, "a new pile")
+
+    settle(tc)
+    local job = tc.Jobs:getAllJobs(1)[1]
+    assertTrue(job ~= nil)
+    assertEquals(job.debrisIds[1], world.spawned[9].uniqueId, "the second pile's")
+    assertTrue(math.abs(job.dumpSite.x - firstX) > TCDebris.PILE_SPREAD or
+        math.abs(job.dumpSite.z - world.spawned[1].z) > TCDebris.PILE_SPREAD, "somewhere else")
+end)
+
+test("a pile that sinks through the ground isn't kept either", function()
+    local world, tc = setup()
+    rollPile(world, tc)
+    local debris = world.spawned[1]
+    local p = world.positions[debris.nodeId]
+    world.positions[debris.nodeId] = { p[1], -50, p[3] }
+    settle(tc)
+    assertEquals(#tc.Jobs:getAllJobs(1), 0)
+    assertEquals(debris.isDeleted, true)
+end)
+
+test("with nowhere the pile stays put there's no event, and nothing's left lying about", function()
+    local world, tc = setup()
+    local incident = rollPile(world, tc)
+    for _ = 1, TheContractorFlyTipping.SETTLE_ATTEMPTS do
+        rollOne(world)
+        settle(tc)
+    end
+    assertEquals(#tc.Jobs:getAllJobs(1), 0)
+    assertEquals(#world.messages, 0)
+    assertEquals(#livePieces(world), 0)
+    assertEquals(#world.spawned, 8 * TheContractorFlyTipping.SETTLE_ATTEMPTS, "tried that often")
+    assertEquals(tc.RandomEvents:getIncident(incident.id), nil)
+end)
+
+test("a verge that doesn't hold its pile gives way to another verge, which names the job", function()
+    local world, tc = setup()
+    world:addField({ id = 12 })
+    -- A long straight road along z = 0, sampled every 20 m.
+    for i = 0, 40 do
+        table.insert(world.roads, { x = i * 20, y = 0, z = 0, dirX = 1, dirZ = 0 })
+    end
+    tc.FlyTipping.consoleSite = "road"
+    local incident = rollPile(world, tc, { id = 13 })
+    tc.FlyTipping.consoleSite = nil
+    assertEquals(incident.data.roadside, true)
+    local firstX = world.spawned[1].x
+    rollOne(world)
+    settle(tc)
+    settle(tc)
+    local job = tc.Jobs:getAllJobs(1)[1]
+    assertTrue(job ~= nil)
+    assertEquals(job.jobType, "flyTippingRoadside")
+    assertTrue(math.abs(job.dumpSite.x - firstX) >= TheContractorFlyTipping.TRIED_DISTANCE - TCDebris.PILE_SPREAD,
+        "away from the first")
+    assertEquals(job.dumpSite.x, incident.data.x, "the incident follows it")
+end)
+
+test("saved while it settled: the trial's pieces weren't saved, and it starts again", function()
+    local world, tc = setup()
+    local incident = rollPile(world, tc)
+    -- The load: the session's trial and its unsaved pieces gone, the
+    -- incident still waiting on its dump.
+    for _, debris in ipairs(livePieces(world)) do
+        debris:delete()
+    end
+    tc.FlyTipping.trials = {}
+    tc.FlyTipping:update(0)
+    assertTrue(#livePieces(world) >= TheContractorFlyTipping.MIN_PIECES, "a new pile, its size rolled again")
+    settle(tc)
+    local job = tc.Jobs:getAllJobs(1)[1]
+    assertTrue(job ~= nil)
+    assertEquals(tc.RandomEvents:getIncident(incident.id), nil)
+end)
+
+test("a trial whose incident closes some other way takes its pile with it", function()
+    local world, tc = setup()
+    local incident = rollPile(world, tc)
+    tc.RandomEvents:closeIncident(incident)
+    tc.FlyTipping:update(0)
+    assertEquals(#livePieces(world), 0)
+    assertEquals(next(tc.FlyTipping.trials), nil)
+end)
+
+test("a piece fallen through the world goes back however close, then is lost and off the job", function()
+    local world, tc = setup()
+    local _, job = dump(world, tc)
+    physics(world)
+    local fallen = world.spawned[1]
+    for _ = 1, TheContractorFlyTipping.MAX_RETURNS do
+        moveTo(world, fallen, job.dumpSite.x, -500, job.dumpSite.z)
+        run(tc, TheContractorFlyTipping.DRIFT_CHECK_MS)
+    end
+    assertEquals(fallen.returned, TheContractorFlyTipping.MAX_RETURNS, "put back though it's under the pile")
+    assertEquals(fallen.isDeleted, nil)
+
+    moveTo(world, fallen, job.dumpSite.x, -500, job.dumpSite.z)
+    run(tc, TheContractorFlyTipping.DRIFT_CHECK_MS)
+    assertEquals(fallen.isDeleted, true, "lost")
+    assertEquals(#job.debrisIds, 7)
+    for _, id in ipairs(job.debrisIds) do
+        assertTrue(id ~= fallen.uniqueId)
+    end
 end)

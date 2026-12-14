@@ -26,6 +26,9 @@ test("each tractor size they're rated on, small first, with how at home they are
     assertEquals(tractors[3].tier, "large")
     assertEquals(tractors[3].band, "some")
     assertEquals(#TCShowCandidates.getTractors({}), 0, "never driven")
+    -- 213: a size at the floor everyone has isn't worth a mention.
+    assertEquals(#TCShowCandidates.getTractors({ small = 6, medium = TheContractorWorker.TIER_FLOOR,
+        large = TheContractorWorker.TIER_FLOOR }), 1, "only small")
     assertEquals(TCShowCandidates.getTractors({ small = 3 })[1].band, "some", "a band's top")
     assertEquals(TCShowCandidates.getTractors({ small = 4 })[1].band, "fair", "the next band's bottom")
 end)

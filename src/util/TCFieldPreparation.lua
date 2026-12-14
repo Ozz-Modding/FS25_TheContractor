@@ -570,6 +570,24 @@ function TCFieldPreparation.getVisibleWeedState(weedSystem, weedState, isHoe)
     return best or lowest
 end
 
+-- The growth state a weed/hoe job's crop goes back to, or nil to leave it.
+-- Vanilla's weeders (FSDensityMapUtil.updateWeederArea) only clear weeds in
+-- a crop up to its last weedable state (maxWeederState, or maxWeederHoeState
+-- for a hoe) or one that's been cut, while the offer was made by vanilla's
+-- rule on the crop as it was then. One that's grown past it since (ripe,
+-- withered) could never be weeded, so it goes back to that last state, as
+-- 179 does for herbicide.
+function TCFieldPreparation.getWeederGrowthState(fruitType, growthState, isHoe)
+    if fruitType == nil or growthState == nil or growthState == 0 or growthState == fruitType.cutState then
+        return nil
+    end
+    local maxState = isHoe and fruitType.maxWeederHoeState or fruitType.maxWeederState
+    if maxState == nil or maxState < 1 or growthState <= maxState then
+        return nil
+    end
+    return maxState
+end
+
 -- Windrow the job's crop leaves once cut: straw, or for grass hay-to-be
 -- (DRYGRASS_WINDROW) - BaleMission:setFruitType. Tedding works fresh grass.
 -- 181: a map's own grass (alfalfa, clover) has its own windrows
@@ -1006,6 +1024,14 @@ function TCFieldPreparation.prepareFieldForJob(job)
         if job.startState ~= nil and job.startState > 0 then
             fieldState.weedState = TCFieldPreparation.getVisibleWeedState(g_currentMission.weedSystem,
                 job.startState, jobType == "hoe") or job.startState
+        end
+        local growthState = TCFieldPreparation.getWeederGrowthState(
+            g_fruitTypeManager:getFruitTypeByIndex(fieldState.fruitTypeIndex), fieldState.growthState,
+            jobDef.weederType == "hoe")
+        if growthState ~= nil then
+            TCLog.info("TheContractor: job %d's crop on field %d had moved on (growth %d), back to %d to %s",
+                job.id, job.fieldId, fieldState.growthState, growthState, jobType)
+            fieldState.growthState = growthState
         end
         applyFieldState(field, fieldState)
         job.workTotal = measureWeedArea(field)

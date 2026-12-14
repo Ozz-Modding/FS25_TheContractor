@@ -330,6 +330,16 @@ function TheContractorInbox:getJobExpiryDay(farmId, kind, payload)
     return job.deadlineDay + 1
 end
 
+-- The last day a message can be answered (its "reply by" date), or nil for
+-- no expiry. expiresDay is the day it's gone (onDayChanged), so the day
+-- before: a job offer's is its job's deadline.
+function TheContractorInbox.getReplyByDay(message)
+    if message.expiresDay == nil then
+        return nil
+    end
+    return message.expiresDay - 1
+end
+
 -- 161, every machine (TCCalendarChange): every message's expiry moved to the
 -- same date. A message is gone on its expiry day, so it's the last day it's
 -- there that keeps its date (to the end of its share of the month). A job

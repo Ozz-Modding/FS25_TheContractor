@@ -66,19 +66,14 @@ end
 
 -- Level-up notification for the worker's own farm. Shared by run() (remote
 -- clients) and rollWorkerGrowth (the host's own copy, since the broadcast
--- doesn't loop back to it). oldValue is nil for a new tier certification.
+-- doesn't loop back to it).
 function TCWorkerGrewEvent.showNotification(worker, stat, oldValue, newValue)
     if worker.farmId ~= g_currentMission:getFarmId() then
         return
     end
 
     local statName = g_i18n:getText("tc_growth_stat_" .. stat)
-    local text
-    if oldValue == nil then
-        text = string.format(g_i18n:getText("tc_growth_certified"), worker.name, statName)
-    else
-        text = string.format(g_i18n:getText("tc_growth_improved"), worker.name, statName, oldValue, newValue)
-    end
+    local text = string.format(g_i18n:getText("tc_growth_improved"), worker.name, statName, oldValue, newValue)
 
     g_currentMission:addIngameNotification(FSBaseMission.INGAME_NOTIFICATION_OK, text)
 end

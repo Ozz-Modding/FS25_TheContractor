@@ -29,6 +29,7 @@ local function setup()
         releaseSharedI3DFile = function() end,
     }
 
+    world:load("src/util/TCMapBounds.lua")
     world:load("src/business/FallenTree.lua")
     world:load("src/util/TCFallenTreeBlocks.lua")
     TCFallenTreeBlocks.reset()

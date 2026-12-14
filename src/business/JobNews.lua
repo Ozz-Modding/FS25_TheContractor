@@ -185,8 +185,7 @@ end
 
 -- A worker's weakest rating for their part of the job (the tractor tier
 -- they drove or the operation skill it used), and which stat it is - nil if
--- neither applies. An uncertified tier doesn't count: there's nothing to
--- raise.
+-- neither applies.
 function TheContractorJobNews.getWeakestStat(worker, job, equipmentIds, isHauler)
     local ratings = g_currentMission.TheContractor.Allocation:getWorkerJobRatings(worker, job, equipmentIds,
         isHauler)

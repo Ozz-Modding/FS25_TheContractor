@@ -338,7 +338,7 @@ test("entering: a company's worker, free on the day, with the tillage and the ki
     local showWorker = world.showWorker
     world:addWorker({ id = 1 })
     world:addWorker({ id = 2, tillage = TCShowWorker.MIN_TILLAGE - 1 })
-    world:addWorker({ id = 3, tiers = { small = 8, large = 7 } })
+    world:addWorker({ id = 3, tiers = { small = 8, medium = 1, large = 7 } })
     world:addWorker({ id = 4, status = STATUS.SICK })
     local onHoliday = world:addWorker({ id = 5 })
     local leaving = world:addWorker({ id = 6 })
@@ -352,7 +352,8 @@ test("entering: a company's worker, free on the day, with the tillage and the ki
     assertEquals(showWorker:getEntryProblem(3, 20), P.noCompany)
     assertEquals(showWorker:getEntryProblem(1, 99), P.noWorker)
     assertEquals(showWorker:getEntryProblem(1, 2), P.skill)
-    assertEquals(showWorker:getEntryProblem(1, 3), P.tractor, "no mid-size experience")
+    -- 213: a size they've barely driven doesn't stop them.
+    assertEquals(showWorker:getEntryProblem(1, 3), nil, "medium at the floor")
     assertEquals(showWorker:getEntryProblem(1, 4), P.sick)
     assertEquals(showWorker:getEntryProblem(1, 5), P.away, "on holiday on the day")
     assertEquals(showWorker:getEntryProblem(1, 6), P.leaving)
@@ -364,9 +365,8 @@ test("entering: a company's worker, free on the day, with the tillage and the ki
     local oldStore = g_storeManager
     g_storeManager = { getItemByXMLFilename = function(_, xmlFilename) return storeItems[xmlFilename] end }
     assertEquals(world.match:getKitTier(), "large")
-    assertEquals(showWorker:getEntryProblem(1, 3), nil, "large experience for a large kit")
     storeItems["bigTractor.xml"].categoryName = "TRACTORSM"
-    assertEquals(showWorker:getEntryProblem(1, 3), P.tractor)
+    assertEquals(world.match:getKitTier(), "medium")
     g_storeManager = oldStore
     world.match.kitModels = nil
 

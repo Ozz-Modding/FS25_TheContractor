@@ -6,7 +6,6 @@ local fakes = dofile("tests/fakes.lua")
 local function setup()
     local world = stubs.install()
     fakes.installContractor(world)
-    TCEquipmentClass.SEED_TANK_FILL_TYPE = FillType.SEEDS
     TheContractorJobGeneration.JOB_TYPES = {
         fertilize = { implementSpec = "spec_sprayer",
             supplyFillTypeNames = { "FERTILIZER", "LIQUIDFERTILIZER", "MANURE", "LIQUIDMANURE" } },

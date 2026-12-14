@@ -271,6 +271,17 @@
 		<text name="tc_postJob_problemNotOpen" text="Ez a meghirdetés már nem él." />
 		<text name="tc_postJob_problemNotAsked" text="Ezt a meghirdetést nem neked ajánlották, vagy már válaszoltál rá." />
 		<text name="tc_postJob_problemPrice" text="Ez az ár nem a felajánlott lépcsők egyike." />
+		<text name="tc_postJob_callOffButton" text="Lemondás" />
+		<text name="tc_postJob_handBackButton" text="Visszaadás" />
+		<text name="tc_postJob_callOffConfirm" text="Lemondod ezt: %s, %s mező? %s %d%%-át már elvégezte. Most kifizetsz neki %s összeget az elvégzett munkáért és %s díjat a maradékért, és a munka újra a tiéd." />
+		<text name="tc_postJob_handBackConfirm" text="Visszaadod ezt: %s, %s mező, neki: %s? Most kifizetsz neki %s díjat, semmit nem kapsz az elvégzett munkáért, és hírnevet veszítesz, mintha elmulasztottad volna." />
+		<text name="tc_postJob_noteTakenCallOff" text="Egy másik cég végzi. Amíg %d%%-ánál nem tart, lemondhatod, és kifizeted az elvégzett munkát és a maradék %d%%-át. A munka végén kiszámlázza neked, és egy hónappal később levonják a számládról." />
+		<text name="tc_postJob_calledOffByPosterNotice" text="%s lemondta ezt: %s a(z) %s mezőjén, és kifizetett neked %s összeget." />
+		<text name="tc_postJob_handedBackTitle" text="%s visszaadta a munkádat" />
+		<text name="tc_postJob_handedBackBody" text="%s visszaadta ezt: %s a(z) %s meződön, és kifizetett neked %s díjat. Újra a tiéd." />
+		<text name="tc_postJob_problemNotTaken" text="Ezt a munkát nem egy másik cég végzi." />
+		<text name="tc_postJob_problemTooFar" text="Már túl előrehaladott ahhoz, hogy lemondd." />
+		<text name="tc_postJob_problemNotPosted" text="Ez már nem egy másik cég meghirdetett munkája." />
 		<text name="tc_summary_line" text="%s a terepen %s, %s, üzemanyag %s (%.0f l), minőség %d%%" />
 		<text name="tc_summary_duration" text="%dó %02dp" />
 		<text name="tc_overview_currentJobsHeading" text="Jelenlegi munkák" />
@@ -496,6 +507,8 @@
 		<text name="finance_tcJobPayout" text="Munkadíjak" />
 		<text name="tc_moneyType_contractWork" text="Bérmunka" />
 		<text name="finance_tcContractWork" text="Bérmunka" />
+		<text name="tc_moneyType_callOffFee" text="Lemondási díjak" />
+		<text name="finance_tcCallOffFee" text="Lemondási díjak" />
 		<text name="tc_moneyType_overheads" text="Üzleti általános költségek" />
 		<text name="finance_tcOverheads" text="Üzleti általános költségek" />
 		<text name="tc_moneyType_claims" text="Kártérítési igények" />
@@ -644,7 +657,6 @@
 		<text name="tc_staff_detailComingIn" text="Bekapcsolva %s-kor, bekapcsolva %s-ig" />
 		<text name="tc_staff_detailOnUntil" text="Bekapcsolva %s-ig" />
 		<text name="tc_growth_improved" text="%s javítva: %s %d - %d" />
-		<text name="tc_growth_certified" text="%s mostantól %s-on tanúsított" />
 		<text name="tc_growth_stat_workSpeed" text="munka sebesség" />
 		<text name="tc_growth_stat_small" text="kistraktorok" />
 		<text name="tc_growth_stat_medium" text="közepes traktorok" />
@@ -994,7 +1006,6 @@
 		<text name="tc_showWorker_problemAway" text="Az a munkás szabadságon vagy képzésen van a műsor napján." />
 		<text name="tc_showWorker_problemLeaving" text="Az a munkás beadta a felmondását." />
 		<text name="tc_showWorker_problemSkill" text="Az a munkás nem elég képzett a talajművelésben ahhoz, hogy egy meccsen szántson." />
-		<text name="tc_showWorker_problemTractor" text="Az a munkás nincs tapasztalata akkora traktorokkal, mint amilyen a meccsen kölcsönvett." />
 		<text name="tc_showWorker_problemNotEntered" text="Nem adtál meg munkást." />
 		<text name="tc_showWorker_problemLateClosed" text="A napi nevezés lezárult: egy munkásnak délig kell elkezdenie a munkát, hogy megkapja az idejét." />
 		<text name="tc_showWorker_problemHasPlot" text="A cégednek már van egy parcellája: egy parcella cégenként." />
@@ -1612,6 +1623,9 @@
 		<text name="tc_breakdown_location" text="%s, Terep %s" />
 		<text name="tc_breakdown_kit_toolBox" text="Szerszámosláda vagy mobil műhely" />
 		<text name="tc_breakdown_kit_mobile" text="Mobil műhely" />
+		<text name="tc_breakdown_mobileNote" text="A mezőn lerobbant gép mindig megjavítható a helyszínen. A mobil műhely egy konkrét felszerelés, amely megnyitja a Műhely képernyőt: az Advanced Damage System szerszámosládája és szervizutánfutója nem mobil műhely. A The Contractor saját Mobil műhely szerszámosládát árul, vagy próbálj ki egy modot, például a Portable Service Kitet vagy a Field Service Trailert." />
+		<text name="tc_mobileWorkshop_name" text="Mobil műhely szerszámosláda" />
+		<text name="tc_mobileWorkshop_function" text="Megnyitja a Műhely képernyőt a körülötte lévő gépekhez, bárhová is teszed le. Mobil műhelynek számít a mezei lerobbanásoknál." />
 		<text name="tc_breakdown_chipBrokenDown" text="Lerobbanva" />
 		<text name="tc_breakdown_acceptedInfo" text="Az ügyfél megegyezett: %s a %s-ért. A térképen a %s-nál van jelölve. Javítsd meg ott a nap vége előtt: a Műhely fülön van egy ellenőrzőlista." />
 		<text name="tc_breakdown_missedNotification" text="A munka sikertelen volt: az ügyfél lerobbant gépét nem javították meg időben, és máris visszaszerezték." />
@@ -1824,7 +1838,6 @@
 		<text name="tc_supplies_or" text=" vagy " />
 		<text name="tc_supplies_noticeOne" text="%s-ból: a munka várakozik, amíg fel nem tölti a készletet." />
 		<text name="tc_supplies_noticeMany" text="%s-n kívül: A %d megrendelések várakoznak, amíg fel nem tölti a készletet." />
-		<text name="tc_allocation_blockedWarning" text="%s nem rendelkezik %s tanúsítvánnyal." />
 		<text name="tc_allocation_notCertifiedWarning" text="%s nem rendelkezik %s tanúsítvánnyal. Foglald le őket egy tanfolyamra a Személyzet fülön." />
 		<text name="tc_allocation_filledHarvesterWarning" text="%s tartályában még van %s. Ürítsd ki, mielőtt munkába megy." />
 		<text name="tc_allocation_needsServiceWarning" text="%s szervizelésre szorul, mielőtt egy munkás kiviszi." />
@@ -2601,7 +2614,7 @@
 		<text name="tc_help_planning_6_title" text="Saját földjeid" />
 		<text name="tc_help_planning_6" text="Az Új feladat a saját személyzetedet és gépeidet állítja munkába az egyik saját földeden. Válaszd ki a földet, a munkát (bármit, ami a következő évben elvégezhető rajta: vetést a termény hónapjaiban, egy még növő termény betakarítását attól kezdve, hogy be kellene érnie), a vetendő terményt, a legkorábbi kezdést és a határidőt. Úgy osztod ki, mint bármely más feladatot, de senki sem fizet, és senkit sem hagysz cserben: nincs hírnév, nincs ügyfél és nincs minőségi pontszám, és semmi sem vész el, ha nem készül el időben. A csapat gyorsabban ér oda és vissza, és a dolgozók így is tanulnak belőle. Egy bérelt csapat a silóidba szállítja a termést, és megáll, ha megteltek. A földön előtte semmit sem végeznek el: egy rendterítő vagy bálázó feladathoz a rendnek már ott kell feküdnie. Szántani és kultivátorozni bármikor lehet, akár érett terménybe is, trágyázni vagy meszezni pedig, amíg a föld nincs a maximumon, de a trágya nem hat érett terményen, a mész pedig növő terményen. A Munka lemondása eltávolítja a még ki nem osztott feladatot (Feladat kezelése, ha meg is lehetne hirdetni)." />
 		<text name="tc_help_planning_7_title" text="Munka meghirdetése más cégeknek" />
-		<text name="tc_help_planning_7" text="Többjátékos módban a saját földeden lévő feladatot meghirdetheted a többi cégnek: válaszd ezt a feladat létrehozásakor, vagy használd a Feladat meghirdetése gombot egy ki nem osztott feladaton. A javasolt ár a munka értékén alapul, és 10 százalékos lépésekben kérhetsz kevesebbet vagy többet. Minden más cég megkapja az ajánlatot a Beérkezett üzenetek közé, alku nélkül elfogadhatja vagy elutasíthatja, és az végzi el, aki elsőként elfogadja. Ha kész, kiszámlázza neked, és egy hónappal később levonják a pénzt a számládról, egyenlegedtől függetlenül. Ha lekési a határidőt, nincs mit fizetni. Ha senki sem vállalja (mindenki elutasítja, vagy a határidő napján délig senki sem vállalja), értesítést kapsz, és a munka újra a tiéd. A Meghirdetés visszavonása visszavon egy olyat, amelyet még senki sem fogadott el. Egy másik cég meghirdetett feladatának elvállalása úgy fizet és ad hírnevet, mint bármely feladat, de a föld és a termény az övék: semmit sem helyeznek ki vagy takarítanak el, és egy bérelt csapat az ő silóiba szállítja a termést." />
+		<text name="tc_help_planning_7" text="Többjátékos módban a saját földeden lévő feladatot meghirdetheted a többi cégnek: válaszd ezt a feladat létrehozásakor, vagy használd a Feladat meghirdetése gombot egy ki nem osztott feladaton. A javasolt ár a munka értékén alapul, és 10 százalékos lépésekben kérhetsz kevesebbet vagy többet. Minden más cég megkapja az ajánlatot a Beérkezett üzenetek közé, alku nélkül elfogadhatja vagy elutasíthatja, és az végzi el, aki elsőként elfogadja. Ha kész, kiszámlázza neked, és egy hónappal később levonják a pénzt a számládról, egyenlegedtől függetlenül. Ha lekési a határidőt, nincs mit fizetni. Ha senki sem vállalja (mindenki elutasítja, vagy a határidő napján délig senki sem vállalja), értesítést kapsz, és a munka újra a tiéd. A Meghirdetés visszavonása visszavon egy olyat, amelyet még senki sem fogadott el. Egy másik cég meghirdetett feladatának elvállalása úgy fizet és ad hírnevet, mint bármely feladat, de a föld és a termény az övék: semmit sem helyeznek ki vagy takarítanak el, és egy bérelt csapat az ő silóiba szállítja a termést. Ha valaki elvállalta, lemondhatod, amíg 5 százaléka nincs kész, és kifizeted az elvégzett munkát és a maradék negyedét; utána már kötelezettséged van. A munkát végző cég bármikor visszaadhatja: kifizeti neked az ár 15 százalékát, hírnevet veszít, mintha elmulasztotta volna, és semmit nem kap az elvégzett munkáért. Így vagy úgy, a munka újra a tiéd." />
 		<text name="tc_help_allocating_title" text="Csapat kiosztása" />
 		<text name="tc_help_allocating_1" text="Egy feladat elvégzéséhez jelöld ki azt a Feladatok fülön, és válaszd a Kiosztás lehetőséget. Válassz ki egy munkást (vagy a „Csináld magam” lehetőséget) és a gépeket, amelyeket el kell vinni: egy traktort és egy munkagépet, egy betakarító gépet és egy vágóasztalt, a betakarításhoz és szállításhoz pedig egy szállító traktort és egy pótkocsit, vagy ehelyett egy saját platóval rendelkező teherautót, amely a terményt szállítja. A hígtrágyatartályhoz tartozik a csepegtető rúd vagy az injektor, amelyen keresztül szór: válaszd ki a tartályt, és a hozzá csatlakoztatott gép is jön. Hasonlóképpen, egy forgóboronára szerelt vetőgéphez a borona is megy: válaszd ki az egyiket, és a másik is jön." />
 		<text name="tc_help_allocating_2_title" text="Figyelmeztetések" />
@@ -2615,7 +2628,7 @@
 		<text name="tc_help_allocating_6_title" text="Átvétel" />
 		<text name="tc_help_allocating_6" text="Amikor egy csapat nem tudja befejezni a munkát, a Munka részleteiben található Átvétel funkció átadja neked a munkát, amint a gépeik kiértek a mezőre. A csapat hazamegy, és a gépeik ott maradnak, ahol vannak, hogy te beszállhass és folytathasd a munkát. Aratás és szállítás során a traktort és a pótkocsit a kombájn mellé viszik, és a mezőn maradt terményt a tiéd, hogy elszállítsd." />
 		<text name="tc_help_doItYourself_title" text="Saját kezűleg csináld" />
-		<text name="tc_help_doItYourself_1" text="Válaszd a „Csináld magad” lehetőséget, amikor egy munkát saját kezűleg végzel, a saját gépeid közül választhatsz. Néhány munka csak rád vár, és úgy kezelnek, mintha teljesen képzett és minősített lennél." />
+		<text name="tc_help_doItYourself_1" text="Válaszd a „Csináld magad” lehetőséget, amikor egy munkát saját kezűleg végzel, a saját gépeid közül választhatsz. Néhány munka csak rád vár, és úgy kezelnek, mintha teljesen képzett és minősített lennél. Ha az alkalmazottaid vezetik helyetted a gépeit, a munkát az általuk vezetett időre az ő teljesítményük alapján ítélik meg." />
 		<text name="tc_help_doItYourself_2_title" text="A szántóföld" />
 		<text name="tc_help_doItYourself_2" text="Az alapjátékbeli szerződésekhez hasonlóan a gépeid csak a munkaterületen dolgoznak, amíg a munka folyamatban van. Miután befejeződött, a mező egy ideig nyitva marad számodra (alapértelmezés szerint tíz percig, ez a Befejezési idő beállítás), hogy rendbe tudd tenni az utolsó részeket; ezután a félbehagyott munkát befejezik számodra, ahogyan az alapjáték befejezi a szerződéseit. Egy csapat mezője abban a pillanatban befejeződik, ahogy a munkájuk befejeződött." />
 		<text name="tc_help_doItYourself_3_title" text="A céged sofőrjei" />
@@ -2682,7 +2695,7 @@
 		<text name="tc_help_skills_title" text="Készségek, fejlődés és képzés" />
 		<text name="tc_help_skills_1" text="Minden munkavállalónak van egy munkasebessége, tapasztalata kis, közepes és nagy traktorokon, valamint egy készsége az egyes munkatípusokhoz: betakarítás, bálázás, gyepápolás, talajművelés, vetés, ültetés, növényápolás és szállítás." />
 		<text name="tc_help_skills_2_title" text="Milyen készség szükséges?" />
-		<text name="tc_help_skills_2" text="A készség meghatározza, hogy milyen gyorsan dolgoznak, milyen minőséget érnek el, és mennyire bánnak a gépekkel. Egy olyan munkavállaló is elvégezheti a munkát, akinek a készségei nem felelnek meg a megkövetelt szintnek, de alacsonyabb minőségre és nagyobb kopásra számíthat." />
+		<text name="tc_help_skills_2" text="A készség meghatározza, hogy milyen gyorsan dolgoznak, milyen minőséget érnek el, és mennyire bánnak a gépekkel. Egy olyan munkavállaló is elvégezheti a munkát, akinek a készségei nem felelnek meg a megkövetelt szintnek, de alacsonyabb minőségre és nagyobb kopásra számíthat. Bárki vezethet bármilyen méretű traktort, de aki alig vezetett ilyen méretűt, annak alacsony rá az értékelése. Ha valaki jó lesz egy méreten, előnnyel indul a következőn." />
 		<text name="tc_help_skills_3_title" text="Növekedés" />
 		<text name="tc_help_skills_3" text="A munkavállalók a tapasztalattal, a munkájukkal és a vezetéssel fejlődnek, a bennük rejlő lehetőségekhez mérten. A fiatal munkavállalók fejlődnek a legtöbbet; középkor után alig fejlődnek. A boldog alkalmazottak gyorsabban fejlődnek." />
 		<text name="tc_help_skills_4_title" text="Permetezési bizonyítvány" />
@@ -2902,7 +2915,7 @@
 		<text name="tc_help_breakdowns_title" text="Meghibásodások és szívességek" />
 		<text name="tc_help_breakdowns_1" text="Egy gazda gépe lerobbanhat a szántóföldön vagy az udvarán, és azt szeretnék, hogy ott megjavíttassák, ahol van, még ma. Ez meg van jelölve a térképen." />
 		<text name="tc_help_breakdowns_2_title" text="Terepi lebontások" />
-		<text name="tc_help_breakdowns_2" text="Menj ki, nézd meg, majd kérj árajánlatot a postaládádból, mint egy javítási munkára. Néhány hibához csak egy szerszámosláda kell; másoknak mobil műhelyre van szükségük. Készlet nélkül is elvállalhatod, de egy bérelt mobil műhely elvégzi azt az alkatrészt az áráért." />
+		<text name="tc_help_breakdowns_2" text="Menj ki, nézd meg, majd kérj árajánlatot a postaládádból, mint egy javítási munkára. Néhány hibához csak egy szerszámosláda kell; másoknak mobil műhelyre van szükségük. Készlet nélkül is elvállalhatod, de egy bérelt mobil műhely elvégzi azt az alkatrészt az áráért. A mobil műhely olyan felszerelés, amely megnyitja a Műhely képernyőt: az Advanced Damage System szerszámosládája és szervizutánfutója nem az, de a bolt Mobil műhely szerszámosládája igen." />
 		<text name="tc_help_breakdowns_3_title" text="Kedvezmények" />
 		<text name="tc_help_breakdowns_3" text="Egy gazda megkérhet, hogy szerelj fel egy új alkatrészt, például egy akkumulátort vagy egy légszűrőt az egyik gépére. Nincs megállapodni való ár: vedd ki az alkatrészt a készletedből, vagy vegyél egyet, szereld fel kézzel a nap vége előtt, és ők a hónapon belül visszafizetik a listaárat, sosem késve. Ez a jó hírnévért történik." />
 		<text name="tc_help_lotInspections_title" text="Árverési tételek ellenőrzése" />

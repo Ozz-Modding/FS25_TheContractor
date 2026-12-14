@@ -116,6 +116,8 @@ TheContractorJobs.QUALITY_FORM_RANGE = 0.12
 -- for their own part: the combine driver counts for OPERATOR_SCORE_WEIGHT
 -- of it, the hauler the rest. The field work matters more.
 TheContractorJobs.OPERATOR_SCORE_WEIGHT = 0.6
+-- 213: job.staffDriving's roles (getStaffDrivenFactor).
+TheContractorJobs.DRIVING_ROLES = { "field", "haul" }
 
 local function isMissableState(state)
     return state == TheContractorJob.STATE.ACCEPTED or state == TheContractorJob.STATE.ALLOCATED or
@@ -1787,8 +1789,12 @@ end
 -- The crew's skill factor (080): getWorkerSkillFactor for the operator, and
 -- on a two-worker haulage job (035) the hauler too, each judged against
 -- their own equipment's tier and their own operation skill (haulage for the
--- hauler), blended by OPERATOR_SCORE_WEIGHT.
+-- hauler), blended by OPERATOR_SCORE_WEIGHT. 213: a job the player took
+-- on themselves is judged on whoever drove it (getStaffDrivenFactor).
 function TheContractorJobs:getCrewSkillFactor(job)
+    if job.assignedWorkerId == nil and job.haulerWorkerId == nil then
+        return TheContractorJobs.getStaffDrivenFactor(job)
+    end
     local factor = self:getWorkerSkillFactor(job, job.assignedWorkerId, job.assignedEquipmentIds, false)
     if job.haulerWorkerId ~= nil then
         local haulerFactor = self:getWorkerSkillFactor(job, job.haulerWorkerId, job.haulageEquipmentIds, true)
@@ -1814,17 +1820,37 @@ function TheContractorJobs:getWorkerSkillFactor(job, workerId, equipmentIds, isH
 
     local ratings = g_currentMission.TheContractor.Allocation:getWorkerJobRatings(worker, job, equipmentIds,
         isHauler)
-    -- Allocation never lets an uncertified worker take the tractor, so a
-    -- missing tractor rating here means nothing to judge, not a zero.
-    if ratings.tractorRating == nil then
-        ratings.tractorTier = nil
-    end
-
     local rating = TheContractorAllocation.getWeakestRating(ratings)
     if rating == nil then
         return 1
     end
     return TheContractorJobs.getSkillFactorFor(rating, job.requiredSkillLevel)
+end
+
+-- 213: a player-driven job's skill factor from TCStaffDrivenJobs' record
+-- of who drove it (job.staffDriving: per role, "field" and "haul", the
+-- game ms driven by anyone, ms by staff drivers, and every ms times its
+-- driver's factor, the player's at 1). A role no staff driver drove is
+-- the player's own, 1; with both roles driven by someone, the field work
+-- counts for OPERATOR_SCORE_WEIGHT, as a crew's does.
+function TheContractorJobs.getRoleDrivenFactor(record)
+    if record == nil or (record.staffMs or 0) <= 0 or (record.ms or 0) <= 0 then
+        return 1
+    end
+    return record.weightedMs / record.ms
+end
+
+function TheContractorJobs.getStaffDrivenFactor(job)
+    local driving = job.staffDriving
+    if driving == nil then
+        return 1
+    end
+    local field = TheContractorJobs.getRoleDrivenFactor(driving.field)
+    if driving.haul == nil or (driving.haul.ms or 0) <= 0 then
+        return field
+    end
+    local weight = TheContractorJobs.OPERATOR_SCORE_WEIGHT
+    return weight * field + (1 - weight) * TheContractorJobs.getRoleDrivenFactor(driving.haul)
 end
 
 -- QUALITY_SKILL_BY_MARGIN for a rating at or over the requirement (capped
@@ -2668,6 +2694,16 @@ function TheContractorJobs:loadFromXMLFile(xmlFile)
             job.fuelCost = Utils.getNoNil(getXMLFloat(xmlFile, jobKey .. ".summary#fuelCost"), 0)
             job.stuckInterventions = Utils.getNoNil(getXMLInt(xmlFile, jobKey .. ".summary#stuckInterventions"), 0)
             job.qualityScore = getXMLInt(xmlFile, jobKey .. ".summary#qualityScore")
+            for _, role in ipairs(TheContractorJobs.DRIVING_ROLES) do
+                local roleKey = jobKey .. ".staffDriving." .. role
+                local ms = getXMLFloat(xmlFile, roleKey .. "#ms")
+                if ms ~= nil then
+                    job.staffDriving = job.staffDriving or {}
+                    job.staffDriving[role] = { ms = ms,
+                        staffMs = Utils.getNoNil(getXMLFloat(xmlFile, roleKey .. "#staffMs"), 0),
+                        weightedMs = Utils.getNoNil(getXMLFloat(xmlFile, roleKey .. "#weightedMs"), ms) }
+                end
+            end
             job.startState = getXMLInt(xmlFile, jobKey .. "#startState")
             job.keepFieldState = Utils.getNoNil(getXMLBool(xmlFile, jobKey .. "#keepFieldState"), false)
             job.followOnSow = Utils.getNoNil(getXMLBool(xmlFile, jobKey .. "#followOnSow"), false)
@@ -3155,6 +3191,14 @@ function TheContractorJobs:saveToXmlFile(xmlFile)
                 if job.qualityScore ~= nil then
                     setXMLInt(xmlFile, jobKey .. ".summary#qualityScore", job.qualityScore)
                 end
+            end
+
+            -- 213: server-only, never streamed.
+            for role, record in pairs(job.staffDriving or {}) do
+                local roleKey = jobKey .. ".staffDriving." .. role
+                setXMLFloat(xmlFile, roleKey .. "#ms", record.ms)
+                setXMLFloat(xmlFile, roleKey .. "#staffMs", record.staffMs)
+                setXMLFloat(xmlFile, roleKey .. "#weightedMs", record.weightedMs)
             end
 
             jobIndex = jobIndex + 1

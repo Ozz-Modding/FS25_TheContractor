@@ -271,6 +271,17 @@
 		<text name="tc_postJob_problemNotOpen" text="Esa publicación ya no está abierta." />
 		<text name="tc_postJob_problemNotAsked" text="Esa publicación no se te ofreció, o ya has respondido." />
 		<text name="tc_postJob_problemPrice" text="Ese precio no es uno de los escalones ofrecidos." />
+		<text name="tc_postJob_callOffButton" text="Cancelar" />
+		<text name="tc_postJob_handBackButton" text="Devolver" />
+		<text name="tc_postJob_callOffConfirm" text="¿Cancelar %s en el campo %s? %s ha hecho el %d%%. Les pagas ahora %s por el trabajo hecho y una penalización de %s por el resto, y vuelve a ser tuyo." />
+		<text name="tc_postJob_handBackConfirm" text="¿Devolver %s en el campo %s a %s? Les pagas ahora una penalización de %s, no cobras nada por el trabajo hecho y pierdes reputación como si no lo hubieras cumplido." />
+		<text name="tc_postJob_noteTakenCallOff" text="Otra empresa lo está haciendo. Hasta que haya hecho el %d%% puedes cancelarlo, pagando el trabajo hecho y el %d%% del resto. Te factura cuando termine y se cobra de tu cuenta un mes después." />
+		<text name="tc_postJob_calledOffByPosterNotice" text="%s canceló %s en su campo %s y te pagó %s." />
+		<text name="tc_postJob_handedBackTitle" text="%s te devolvió tu trabajo" />
+		<text name="tc_postJob_handedBackBody" text="%s devolvió %s en tu campo %s y te pagó una penalización de %s. Vuelve a ser tuyo." />
+		<text name="tc_postJob_problemNotTaken" text="Ese trabajo no lo está haciendo otra empresa." />
+		<text name="tc_postJob_problemTooFar" text="Está demasiado avanzado para cancelarlo ahora." />
+		<text name="tc_postJob_problemNotPosted" text="Ese ya no es un trabajo publicado por otra empresa." />
 		<text name="tc_summary_line" text="%s en el campo %s, %s, combustible %s (%.0f l), calidad %d%%" />
 		<text name="tc_summary_duration" text="%d h %02d m" />
 		<text name="tc_overview_currentJobsHeading" text="Trabajos actuales" />
@@ -496,6 +507,8 @@
 		<text name="finance_tcJobPayout" text="Pago por trabajo" />
 		<text name="tc_moneyType_contractWork" text="Trabajos contratados" />
 		<text name="finance_tcContractWork" text="Trabajos contratados" />
+		<text name="tc_moneyType_callOffFee" text="Penalizaciones por cancelación" />
+		<text name="finance_tcCallOffFee" text="Penalizaciones por cancelación" />
 		<text name="tc_moneyType_overheads" text="Gastos generales de la empresa" />
 		<text name="finance_tcOverheads" text="Gastos generales de la empresa" />
 		<text name="tc_moneyType_claims" text="Reclamaciones de indemnización" />
@@ -644,7 +657,6 @@
 		<text name="tc_staff_detailComingIn" text="En %s, hasta %s" />
 		<text name="tc_staff_detailOnUntil" text="Hasta %s" />
 		<text name="tc_growth_improved" text="%s mejorado: %s %d a %d" />
-		<text name="tc_growth_certified" text="%s ahora está certificado en %s." />
 		<text name="tc_growth_stat_workSpeed" text="Velocidad de trabajo" />
 		<text name="tc_growth_stat_small" text="Tractores pequeños" />
 		<text name="tc_growth_stat_medium" text="Tractores medianos" />
@@ -994,7 +1006,6 @@
 		<text name="tc_showWorker_problemAway" text="Ese trabajador está de vacaciones o en capacitación el día del evento." />
 		<text name="tc_showWorker_problemLeaving" text="Ese trabajador ha presentado su renuncia." />
 		<text name="tc_showWorker_problemSkill" text="Ese trabajador no tiene la suficiente habilidad para arar en una competencia." />
-		<text name="tc_showWorker_problemTractor" text="Ese trabajador no tiene experiencia con tractores del tamaño del que se presta para la competencia." />
 		<text name="tc_showWorker_problemNotEntered" text="No has registrado a ningún trabajador." />
 		<text name="tc_showWorker_problemLateClosed" text="Las inscripciones del día han finalizado: un trabajador debe empezar antes del mediodía para que se le asigne su turno." />
 		<text name="tc_showWorker_problemHasPlot" text="Tu empresa ya tiene una parcela: una parcela por empresa." />
@@ -1612,6 +1623,9 @@
 		<text name="tc_breakdown_location" text="%s, Campo %s" />
 		<text name="tc_breakdown_kit_toolBox" text="Caja de herramientas o taller móvil" />
 		<text name="tc_breakdown_kit_mobile" text="Taller móvil" />
+		<text name="tc_breakdown_mobileNote" text="Una avería en el campo siempre se puede reparar donde está. Un taller móvil es un equipo concreto que abre la pantalla del taller: la caja de herramientas y el remolque de servicio de Advanced Damage System no son talleres móviles. The Contractor vende su propia Caja de taller móvil, o prueba un mod como Portable Service Kit o Field Service Trailer." />
+		<text name="tc_mobileWorkshop_name" text="Caja de taller móvil" />
+		<text name="tc_mobileWorkshop_function" text="Abre la pantalla del taller para las máquinas a su alrededor, dondequiera que la dejes. Cuenta como taller móvil para las averías en el campo." />
 		<text name="tc_breakdown_chipBrokenDown" text="Avería" />
 		<text name="tc_breakdown_acceptedInfo" text="El cliente aceptó: %s por %s. Está en %s, marcado en el mapa. Arréglalo allí antes de que termine el día: la pestaña Taller tiene una lista de verificación." />
 		<text name="tc_breakdown_missedNotification" text="Trabajo fallido: la máquina averiada de un cliente no se reparó a tiempo y la han recuperado." />
@@ -1824,7 +1838,6 @@
 		<text name="tc_supplies_or" text=" o " />
 		<text name="tc_supplies_noticeOne" text="De %s: un trabajo está en espera hasta que reponga el stock." />
 		<text name="tc_supplies_noticeMany" text="De %s: %d trabajos están en espera hasta que reponga el stock." />
-		<text name="tc_allocation_blockedWarning" text="%s no está certificado en %s." />
 		<text name="tc_allocation_notCertifiedWarning" text="%s no tiene el certificado %s. Inscríbelo en un curso desde la pestaña Personal." />
 		<text name="tc_allocation_filledHarvesterWarning" text="%s todavía tiene %s en su tanque. Vacíalo antes de que salga a trabajar." />
 		<text name="tc_allocation_needsServiceWarning" text="%s necesita mantenimiento antes de que un trabajador lo saque." />
@@ -2601,7 +2614,7 @@
 		<text name="tc_help_planning_6_title" text="Sus propios campos" />
 		<text name="tc_help_planning_6" text="Nuevo trabajo pone a tu propio personal y maquinaria a trabajar en uno de tus campos. Elige el campo, el trabajo (cualquiera que admita en el próximo año: la siembra en los meses del cultivo, la cosecha de un cultivo que aún crece a partir de cuando debería estar listo), el cultivo para sembrar, el inicio más temprano y la fecha límite. Se asigna como cualquier otro trabajo, pero nadie paga y nadie queda defraudado: sin reputación, sin cliente y sin puntuación de calidad, y no se pierde nada si no se hace a tiempo. El equipo va y vuelve más rápido, y los trabajadores siguen aprendiendo. Un equipo contratado lleva la cosecha a tus silos y se detiene cuando están llenos. No se prepara nada en el campo antes: para un trabajo de henificadora o empacadora, la hilera ya debe estar en el suelo. Arar y cultivar se puede en cualquier momento, incluso sobre un cultivo maduro, y fertilizar o encalar hasta que el campo esté al máximo, aunque el fertilizante no actúa sobre un cultivo maduro ni la cal sobre uno en crecimiento. Cancelar trabajo elimina uno que aún no está asignado (Gestionar trabajo, cuando también podría publicarse)." />
 		<text name="tc_help_planning_7_title" text="Publicar trabajos para otras empresas" />
-		<text name="tc_help_planning_7" text="En multijugador, un trabajo en tu propio campo puede publicarse para las demás empresas: elígelo al crear el trabajo, o usa Publicar trabajo en uno que no esté asignado. Se sugiere un precio según lo que vale el trabajo, y puedes pedir menos o más en pasos del 10 %. Todas las demás empresas reciben la oferta en su bandeja de entrada para aceptarla o rechazarla, sin regateo, y la hace la primera que acepte. Cuando termina te factura, y un mes después el dinero se cobra de tu cuenta, sea cual sea tu saldo. Si no cumple la fecha límite, no se debe nada. Si nadie lo acepta (todos lo rechazan, o nadie lo ha aceptado al mediodía del día límite), se te avisa y vuelve a ser tuyo. Retirar publicación retira una que nadie ha aceptado. Aceptar el trabajo publicado de otra empresa paga y da reputación como cualquier trabajo, pero el campo y el cultivo son suyos: no se prepara ni se recoge nada, y un equipo contratado lleva la cosecha a sus silos." />
+		<text name="tc_help_planning_7" text="En multijugador, un trabajo en tu propio campo puede publicarse para las demás empresas: elígelo al crear el trabajo, o usa Publicar trabajo en uno que no esté asignado. Se sugiere un precio según lo que vale el trabajo, y puedes pedir menos o más en pasos del 10 %. Todas las demás empresas reciben la oferta en su bandeja de entrada para aceptarla o rechazarla, sin regateo, y la hace la primera que acepte. Cuando termina te factura, y un mes después el dinero se cobra de tu cuenta, sea cual sea tu saldo. Si no cumple la fecha límite, no se debe nada. Si nadie lo acepta (todos lo rechazan, o nadie lo ha aceptado al mediodía del día límite), se te avisa y vuelve a ser tuyo. Retirar publicación retira una que nadie ha aceptado. Aceptar el trabajo publicado de otra empresa paga y da reputación como cualquier trabajo, pero el campo y el cultivo son suyos: no se prepara ni se recoge nada, y un equipo contratado lleva la cosecha a sus silos. Una vez aceptado, puedes cancelarlo hasta que lleven hecho un 5 por ciento, pagando el trabajo hecho y una cuarta parte del resto; después ya estás comprometido. La empresa que lo hace puede devolverlo en cualquier momento: te paga el 15 por ciento del precio, pierde reputación como si no lo hubiera cumplido y no cobra nada por el trabajo hecho. En ambos casos vuelve a ser tuyo." />
 		<text name="tc_help_allocating_title" text="Asignación de un equipo" />
 		<text name="tc_help_allocating_1" text="Para realizar un trabajo, selecciónelo en la pestaña Trabajos y elija Asignar. Elija un trabajador (o Hágalo yo mismo) y las máquinas que se utilizarán: un tractor con implemento, una cosechadora con cabezal, y para cosechar y transportar, un tractor de transporte con remolque, o bien un camión con su propia plataforma para transportar la cosecha. Un tanque de purín se utiliza con la barra de goteo o inyector por donde lo distribuye: seleccione el tanque y el que está enganchado a él también se utilizará. Del mismo modo, una sembradora montada en una grada rotativa se utiliza con su grada: seleccione una y la otra también se utilizará." />
 		<text name="tc_help_allocating_2_title" text="Advertencias" />
@@ -2615,7 +2628,7 @@
 		<text name="tc_help_allocating_6_title" text="Tomar el relevo" />
 		<text name="tc_help_allocating_6" text="Cuando un equipo no puede terminar, la opción Tomar el relevo en Detalles del trabajo te asigna el trabajo tal como está, una vez que sus máquinas están en el campo. El equipo regresa a casa y sus máquinas permanecen donde están para que puedas subirte y continuar. En un trabajo de cosecha y transporte, su tractor y remolque se colocan junto a la cosechadora, y la cosecha que aún está en el campo es tuya para entregar." />
 		<text name="tc_help_doItYourself_title" text="Hacerlo usted mismo" />
-		<text name="tc_help_doItYourself_1" text="Seleccione &quot;Hacerlo yo mismo&quot; al asignar un trabajo para realizarlo usted mismo, con las máquinas que prefiera. Algunos trabajos son exclusivamente para usted, y se le considera un trabajador totalmente cualificado y certificado." />
+		<text name="tc_help_doItYourself_1" text="Seleccione &quot;Hacerlo yo mismo&quot; al asignar un trabajo para realizarlo usted mismo, con las máquinas que prefiera. Algunos trabajos son exclusivamente para usted, y se le considera un trabajador totalmente cualificado y certificado. Si tu personal conduce sus máquinas por ti, el trabajo se valora según ellos durante el tiempo que condujeron." />
 		<text name="tc_help_doItYourself_2_title" text="El campo" />
 		<text name="tc_help_doItYourself_2" text="Al igual que con un contrato del juego base, tus máquinas solo trabajan en el campo mientras el trabajo está en curso. Una vez terminado, el campo permanece abierto para ti durante un tiempo (diez minutos por defecto, según la configuración de Tiempo de finalización) para que puedas terminar los últimos detalles; después, lo que quede pendiente se termina automáticamente, como en el juego base. El campo de un equipo se da por terminado en el momento en que su trabajo finaliza." />
 		<text name="tc_help_doItYourself_3_title" text="Conductores de tu empresa" />
@@ -2682,7 +2695,7 @@
 		<text name="tc_help_skills_title" text="Habilidades, crecimiento y capacitación" />
 		<text name="tc_help_skills_1" text="Cada trabajador tiene una velocidad de trabajo, experiencia con tractores pequeños, medianos y grandes, y una habilidad para cada tipo de trabajo: cosecha, empacado, pastizales, labranza, siembra, plantación, cuidado de cultivos y transporte." />
 		<text name="tc_help_skills_2_title" text="¿Qué habilidad determina?" />
-		<text name="tc_help_skills_2" text="La habilidad determina la velocidad de trabajo, la calidad que se alcanza y el desgaste de las máquinas. Un trabajador con menos habilidad que la requerida para un trabajo aún puede realizarlo, pero con menor calidad y mayor desgaste." />
+		<text name="tc_help_skills_2" text="La habilidad determina la velocidad de trabajo, la calidad que se alcanza y el desgaste de las máquinas. Un trabajador con menos habilidad que la requerida para un trabajo aún puede realizarlo, pero con menor calidad y mayor desgaste. Cualquiera puede conducir un tractor de cualquier tamaño, pero quien apenas ha conducido uno de ese tamaño tiene una valoración baja en él. Ser bueno en un tamaño da ventaja en el siguiente." />
 		<text name="tc_help_skills_3_title" text="Crecimiento" />
 		<text name="tc_help_skills_3" text="Los trabajadores mejoran con la experiencia, tanto en el trabajo como al conducir para usted, hasta alcanzar su máximo potencial. Los trabajadores jóvenes son los que más crecen; después de la mediana edad, apenas crecen. El personal satisfecho crece más rápido." />
 		<text name="tc_help_skills_4_title" text="Certificado de fumigación" />
@@ -2902,7 +2915,7 @@
 		<text name="tc_help_breakdowns_title" text="Averías y favores" />
 		<text name="tc_help_breakdowns_1" text="La máquina de un agricultor puede averiarse en el campo o en su patio, y querrá que se repare allí mismo, hoy. Queda marcada en tu mapa." />
 		<text name="tc_help_breakdowns_2_title" text="Desglose de campos" />
-		<text name="tc_help_breakdowns_2" text="Salga a inspeccionarlo y luego cotice desde la bandeja de entrada como si fuera un trabajo de reparación. Algunas averías solo requieren una caja de herramientas; otras, un taller móvil. Sin el kit, aún puede encargarse, pero un taller móvil contratado se encarga de esa parte por su propio precio." />
+		<text name="tc_help_breakdowns_2" text="Salga a inspeccionarlo y luego cotice desde la bandeja de entrada como si fuera un trabajo de reparación. Algunas averías solo requieren una caja de herramientas; otras, un taller móvil. Sin el kit, aún puede encargarse, pero un taller móvil contratado se encarga de esa parte por su propio precio. Un taller móvil es un equipo que abre la pantalla del taller: la caja de herramientas y el remolque de servicio de Advanced Damage System no lo son, pero la Caja de taller móvil de la tienda sí." />
 		<text name="tc_help_breakdowns_3_title" text="Favores" />
 		<text name="tc_help_breakdowns_3" text="Un agricultor puede pedirle que instale una pieza nueva, como una batería o un filtro de aire, en una de sus máquinas. No hay precio fijo: tome una pieza de su inventario o compre una, instálela manualmente antes de que termine el día y le devolverán el precio de lista dentro del mes, nunca con retraso. Se hace por buena voluntad." />
 		<text name="tc_help_lotInspections_title" text="Inspecciones de lotes de subasta" />

@@ -497,6 +497,116 @@ test("the field sold calls both off: no invoice and nothing lost either side", f
     assertEquals(world2.count("logMissed"), 0, "no logbook entry: never the poster's to work")
 end)
 
+-- 212: calling it off --------------------------------------------------------------------
+
+-- The amounts moved between two farms under a money type.
+local function moneyOf(world, farmId, moneyType)
+    local total = 0
+    for _, entry in ipairs(world.money) do
+        if entry.farmId == farmId and entry.moneyType == moneyType then
+            total = total + entry.amount
+        end
+    end
+    return total
+end
+
+test("the poster calls off a taken post: the work done and a quarter of the rest, no penalty, its own again", function()
+    local world, tc = setup()
+    local job, contractorJob = takeOn(tc)
+    contractorJob.completionPercentage = 4
+    local price = contractorJob:getPrice()
+    local work = math.floor(price * 4 / 100)
+    local fee = math.floor((price - work) * 25 / 100)
+    assertEquals(TCOwnJobPosting.callOff(1, job.id), nil)
+
+    assertEquals(moneyOf(world, 1, MoneyType.TC_CONTRACT_WORK), -work)
+    assertEquals(moneyOf(world, 2, MoneyType.TC_JOB_PAYOUT), work)
+    assertEquals(moneyOf(world, 1, MoneyType.TC_CALL_OFF_FEE), -fee)
+    assertEquals(moneyOf(world, 2, MoneyType.TC_CALL_OFF_FEE), fee)
+    assertEquals(world.balances[1], 1000 - work - fee)
+    assertEquals(tc.Finances:getYearStats(2).received, work + fee)
+
+    assertEquals(contractorJob.state, TheContractorJob.STATE.MISSED)
+    assertEquals(world.find("reputation").args[3], 0, "no penalty for the contractor")
+    assertEquals(world.find("notice").args[2], 2, "the contractor told")
+    assertEquals(tc.Finances:getInvoiceForJob(2, contractorJob.id), nil, "no invoice")
+    assertEquals(job.state, TheContractorJob.STATE.ACCEPTED, "the poster's job still live")
+    assertEquals(job.posting.state, TCOwnJobPosting.STATE.RETURNED)
+    assertTrue(TheContractorAllocation.isAllocatable(job), "and its own to do")
+    assertEquals(#messagesOf(tc, 1, TCOwnJobPosting.NOT_TAKEN_KIND), 0, "no message: it was the poster's call")
+end)
+
+test("calling off: allowed at 5% done, not past it", function()
+    local _, tc = setup()
+    local job, contractorJob = takeOn(tc)
+    contractorJob.completionPercentage = 5
+    assertEquals(TCOwnJobPosting.getCallOffProblem(1, job), nil)
+    contractorJob.completionPercentage = 6
+    assertEquals(TCOwnJobPosting.getCallOffProblem(1, job), "tc_postJob_problemTooFar")
+    assertEquals(TCOwnJobPosting.callOff(1, job.id), "tc_postJob_problemTooFar")
+    assertEquals(job.posting.state, TCOwnJobPosting.STATE.TAKEN, "still taken")
+end)
+
+test("calling off: only the poster, only a taken post with its contractor's job live", function()
+    local _, tc = setup()
+    local open = makePost()
+    assertEquals(TCOwnJobPosting.getCallOffProblem(1, open), "tc_postJob_problemNotTaken")
+
+    local _, tc2 = setup()
+    local job, contractorJob = takeOn(tc2)
+    assertEquals(TCOwnJobPosting.getCallOffProblem(2, job), "tc_postJob_problemNotTaken", "not the contractor")
+    tc2.Jobs:completeJob(contractorJob, true)
+    assertEquals(TCOwnJobPosting.getCallOffProblem(1, job), "tc_postJob_problemNotTaken", "not once it's done")
+end)
+
+test("the contractor hands it back: reputation as a miss, nothing for the work, 15% to the poster, its own again", function()
+    local world, tc = setup()
+    local job, contractorJob = takeOn(tc)
+    contractorJob.completionPercentage = 50
+    local fee = math.floor(contractorJob:getPrice() * 15 / 100)
+    assertEquals(TCOwnJobPosting.handBack(2, contractorJob.id), nil)
+
+    assertEquals(moneyOf(world, 2, MoneyType.TC_CALL_OFF_FEE), -fee)
+    assertEquals(moneyOf(world, 1, MoneyType.TC_CALL_OFF_FEE), fee)
+    assertEquals(#world.money, 2, "nothing for the work done")
+    assertTrue(world.find("reputation").args[3] < 0, "a penalty")
+    assertEquals(world.count("relationshipMissed"), 0)
+    assertEquals(contractorJob.state, TheContractorJob.STATE.MISSED)
+
+    assertEquals(job.state, TheContractorJob.STATE.ACCEPTED, "the poster's job not missed")
+    assertEquals(job.posting.state, TCOwnJobPosting.STATE.RETURNED)
+    assertTrue(TheContractorAllocation.isAllocatable(job))
+    local told = messagesOf(tc, 1, TCOwnJobPosting.NOT_TAKEN_KIND)
+    assertEquals(#told, 1)
+    assertEquals(told[1].titleKey, "tc_postJob_handedBackTitle")
+    assertEquals(told[1].bodyKey, "tc_postJob_handedBackBody")
+    assertEquals(told[1].args[4], "$money_" .. fee)
+end)
+
+test("handing back: only the contractor's own live copy of a taken post", function()
+    local _, tc = setup()
+    local job, contractorJob = takeOn(tc)
+    assertEquals(TCOwnJobPosting.getHandBackProblem(1, contractorJob), "tc_postJob_problemNotPosted", "not the poster")
+    assertEquals(TCOwnJobPosting.getHandBackProblem(2, job), "tc_postJob_problemNotPosted", "not the poster's job")
+    assertEquals(TCOwnJobPosting.callOff(1, job.id), nil)
+    assertEquals(TCOwnJobPosting.getHandBackProblem(2, contractorJob), "tc_ownJob_problemGone", "not once called off")
+end)
+
+test("calling off and handing back go through the own-field request", function()
+    local _, tc = setup()
+    local job, contractorJob = takeOn(tc)
+    local problem = TCOwnFieldJobs.handleRequest({ kind = TCOwnFieldJobs.KIND.HAND_BACK, farmId = 2,
+        jobId = contractorJob.id })
+    assertEquals(problem, nil)
+    assertEquals(job.posting.state, TCOwnJobPosting.STATE.RETURNED)
+
+    local _, tc2 = setup()
+    local job2 = takeOn(tc2)
+    problem = TCOwnFieldJobs.handleRequest({ kind = TCOwnFieldJobs.KIND.CALL_OFF, farmId = 1, jobId = job2.id })
+    assertEquals(problem, nil)
+    assertEquals(job2.posting.state, TCOwnJobPosting.STATE.RETURNED)
+end)
+
 -- Farms deleted ----------------------------------------------------------------------------
 
 test("the poster deleted owing: its contractor's paid at once, the invoice liquidated", function()

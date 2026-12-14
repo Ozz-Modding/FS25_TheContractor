@@ -2,7 +2,9 @@
 --   REQUEST  client -> server: make one (CREATE: field, type, a sow job's
 --            crop, start, deadline, 204's price if it's posted as it's made), take
 --            one back (REMOVE: job id), or (204) post one (POST: job id,
---            price) or withdraw its post (WITHDRAW: job id), with the
+--            price) or withdraw its post (WITHDRAW: job id), or (212) call
+--            off a taken post (CALL_OFF) or hand a contractor's copy back
+--            (HAND_BACK: the contractor's own job id), with the
 --            client's token. The server checks it again for the player's
 --            own farm and answers that client alone. The job itself goes
 --            out as TCJobCreatedEvent / TCJobRemovedEvent.

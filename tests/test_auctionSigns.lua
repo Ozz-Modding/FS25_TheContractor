@@ -382,6 +382,7 @@ local function setupGame()
     g_server = { broadcastEvent = function(_, event) table.insert(world.events, event) end }
     getTimeSec = function() return 0 end
     installModelEngine(world)
+    world:load("src/util/TCMapBounds.lua")
     world:load("src/business/AuctionSigns.lua")
     world:load("src/events/TCAuctionSignsEvent.lua")
     local signs = TheContractorAuctionSigns.new()
@@ -542,6 +543,37 @@ local function pickWithGround(world)
     }
     return TCAuctionSigns.pick(TheContractorAuctionSigns.sampleRoads(), TheContractorAuctionSigns.isSpotClear)
 end
+
+test("issue 40: a road's stretches off the map's edge are left out, a road leaving and coming back being two", function()
+    local world = setupGame()
+    installRoadsAndField(world)
+    -- The main road (x -400 to 400) runs into a 900 m map's margin at both
+    -- ends; the lane (to z 300) is well inside.
+    g_currentMission.mapWidth, g_currentMission.mapHeight = 900, 900
+    local edge = 450 - TCMapBounds.EDGE_MARGIN
+    local splines = TheContractorAuctionSigns.sampleRoads()
+    for _, points in ipairs(splines) do
+        assertTrue(#points > 0)
+        for _, point in ipairs(points) do
+            assertTrue(math.abs(point.x) <= edge, "inside the margin")
+        end
+    end
+    assertEquals(#splines, 2, "both roads, the main one cut short")
+
+    -- A road out over the edge and back again: its two stretches.
+    g_currentMission.aiSystem = { getRoadSplines = function() return { [{ 0, 0, 0, 0 }] = true } end }
+    getSplineLength = function() return 300 end
+    getSplinePosition = function(_, t)
+        return 0, 10, 450 * math.sin(t * math.pi * 2)
+    end
+    splines = TheContractorAuctionSigns.sampleRoads()
+    assertTrue(#splines >= 2, "split where it left")
+    for _, points in ipairs(splines) do
+        for _, point in ipairs(points) do
+            assertTrue(TCMapBounds.isInside(point.x, point.z))
+        end
+    end
+end)
 
 test("a spot on something other than the ground is passed over: a road's or an island's mesh", function()
     local world = setupGame()

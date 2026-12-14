@@ -47,7 +47,7 @@ test("a school leaver rolls within the YOUNG_ limits", function()
         assertTrue(S.rollWorkSpeed(0) <= S.YOUNG_WORK_SPEED_MAX, "work speed")
 
         local caps = S.rollTierCapability(0)
-        assertEquals(caps.large, nil, "never large")
+        assertEquals(caps.large, TheContractorWorker.TIER_FLOOR, "never large")
         assertTrue(caps.small ~= nil and caps.small >= S.MIN_SMALL_RATING, "can drive a small tractor")
 
         local skills = S.rollSkills(0)
@@ -68,7 +68,7 @@ test("full experience rolls the whole range, as before 157", function()
     local topSpeed, sawLarge, topSkill = 0, false, 0
     for _ = 1, 3000 do
         topSpeed = math.max(topSpeed, S.rollWorkSpeed(1))
-        sawLarge = sawLarge or S.rollTierCapability(1).large ~= nil
+        sawLarge = sawLarge or S.rollTierCapability(1).large > TheContractorWorker.TIER_FLOOR
 
         local skills = S.rollSkills()
         local specialisms = countAbove(skills, S.SKILL_BASE_MAX)

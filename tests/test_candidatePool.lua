@@ -124,7 +124,7 @@ local function market(scale)
     for i = 1, rolls do
         local experience = S.getExperience(S.rollAge())
         local tiers = S.rollTierCapability(experience, scale)
-        if tiers.large ~= nil then
+        if tiers.large > TheContractorWorker.TIER_FLOOR then
             anyLarge = anyLarge + 1
             if tiers.large >= 5 then
                 goodLarge = goodLarge + 1
@@ -158,10 +158,10 @@ test("the ladder holds in large-scale country, and some school leavers have driv
     local youngLarge = false
     for _ = 1, 3000 do
         local tiers = S.rollTierCapability(0, "large")
-        youngLarge = youngLarge or tiers.large ~= nil
+        youngLarge = youngLarge or tiers.large > TheContractorWorker.TIER_FLOOR
         tiers = S.rollTierCapability(1, "large")
-        if tiers.large ~= nil then
-            assertTrue(tiers.medium >= S.CERTIFY_THRESHOLD, "medium at the threshold below large")
+        if tiers.large > TheContractorWorker.TIER_FLOOR then
+            assertTrue(tiers.medium >= S.HEAD_START_THRESHOLD, "medium at the threshold below large")
             assertTrue(tiers.large <= tiers.medium, "large no better than medium")
         end
     end

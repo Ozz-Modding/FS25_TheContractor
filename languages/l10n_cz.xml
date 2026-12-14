@@ -271,6 +271,17 @@
 		<text name="tc_postJob_problemNotOpen" text="Tato nabídka už není otevřená." />
 		<text name="tc_postJob_problemNotAsked" text="Tato nabídka vám nebyla určena, nebo jste na ni už odpověděli." />
 		<text name="tc_postJob_problemPrice" text="Tato cena není jedním z nabízených stupňů." />
+		<text name="tc_postJob_callOffButton" text="Odvolat" />
+		<text name="tc_postJob_handBackButton" text="Vrátit" />
+		<text name="tc_postJob_callOffConfirm" text="Odvolat %s na poli %s? %s z ní udělala %d%%. Teď jí zaplatíte %s za odvedenou práci a poplatek %s za zbytek a práce zůstane na vás." />
+		<text name="tc_postJob_handBackConfirm" text="Vrátit %s na poli %s společnosti %s? Teď jí zaplatíte poplatek %s, za odvedenou práci nedostanete nic a ztratíte pověst, jako byste ji nestihli." />
+		<text name="tc_postJob_noteTakenCallOff" text="Dělá ji jiná společnost. Dokud neudělá %d%%, můžete ji odvolat a zaplatit odvedenou práci a %d%% zbytku. Po dokončení vám pošle fakturu a částka se strhne z vašeho účtu o měsíc později." />
+		<text name="tc_postJob_calledOffByPosterNotice" text="%s odvolala %s na svém poli %s a zaplatila vám %s." />
+		<text name="tc_postJob_handedBackTitle" text="%s vrátila vaši práci" />
+		<text name="tc_postJob_handedBackBody" text="%s vrátila %s na vašem poli %s a zaplatila vám poplatek %s. Práce zůstává na vás." />
+		<text name="tc_postJob_problemNotTaken" text="Tuto práci nedělá jiná společnost." />
+		<text name="tc_postJob_problemTooFar" text="Práce je už příliš daleko, aby se dala odvolat." />
+		<text name="tc_postJob_problemNotPosted" text="Tohle už není nabídnutá práce jiné společnosti." />
 		<text name="tc_summary_line" text="%s na poli %s, %s, palivo %s (%.0f l), kvalita %d%%" />
 		<text name="tc_summary_duration" text="%dh %02dm" />
 		<text name="tc_overview_currentJobsHeading" text="Aktuální zakázky" />
@@ -496,6 +507,8 @@
 		<text name="finance_tcJobPayout" text="Platby za zakázky" />
 		<text name="tc_moneyType_contractWork" text="Smluvní práce" />
 		<text name="finance_tcContractWork" text="Smluvní práce" />
+		<text name="tc_moneyType_callOffFee" text="Poplatky za odvolání" />
+		<text name="finance_tcCallOffFee" text="Poplatky za odvolání" />
 		<text name="tc_moneyType_overheads" text="Provozní režie" />
 		<text name="finance_tcOverheads" text="Provozní režie" />
 		<text name="tc_moneyType_claims" text="Nároky na odškodnění" />
@@ -644,7 +657,6 @@
 		<text name="tc_staff_detailComingIn" text="Vstup v %s, zapnuto do %s" />
 		<text name="tc_staff_detailOnUntil" text="Zapnuto do %s" />
 		<text name="tc_growth_improved" text="%s vylepšeno: z %s %d na %d" />
-		<text name="tc_growth_certified" text="%s je nyní certifikován/a na %s" />
 		<text name="tc_growth_stat_workSpeed" text="práce rychlost" />
 		<text name="tc_growth_stat_small" text="malé traktory" />
 		<text name="tc_growth_stat_medium" text="střední traktory" />
@@ -994,7 +1006,6 @@
 		<text name="tc_showWorker_problemAway" text="Ten pracovník má v den konání soutěže dovolenou nebo školení." />
 		<text name="tc_showWorker_problemLeaving" text="Ten pracovník podal výpověď." />
 		<text name="tc_showWorker_problemSkill" text="Ten pracovník není dostatečně zručný v orbě, aby mohl orat v zápase." />
-		<text name="tc_showWorker_problemTractor" text="Ten pracovník nemá zkušenosti s traktory velikosti traktoru, který si na zápas pronajal." />
 		<text name="tc_showWorker_problemNotEntered" text="Nezadali jste žádného pracovníka." />
 		<text name="tc_showWorker_problemLateClosed" text="Záznamy pro daný den jsou uzavřeny: pracovník musí začít v poledne, aby měl svůj čas." />
 		<text name="tc_showWorker_problemHasPlot" text="Vaše společnost již má parcelu: jedna parcela na společnost." />
@@ -1612,6 +1623,9 @@
 		<text name="tc_breakdown_location" text="%s, Pole %s" />
 		<text name="tc_breakdown_kit_toolBox" text="Krabice s nářadím nebo mobilní dílna" />
 		<text name="tc_breakdown_kit_mobile" text="Mobilní dílna" />
+		<text name="tc_breakdown_mobileNote" text="Porucha na poli se dá vždy opravit na místě. Mobilní dílna je konkrétní vybavení, které otevírá obrazovku Dílna: bedna s nářadím a servisní přívěs z Advanced Damage System mobilní dílny nejsou. The Contractor prodává vlastní Bednu mobilní dílny, nebo zkuste mód jako Portable Service Kit či Field Service Trailer." />
+		<text name="tc_mobileWorkshop_name" text="Bedna mobilní dílny" />
+		<text name="tc_mobileWorkshop_function" text="Otevírá obrazovku Dílna pro stroje kolem sebe, ať ji položíte kamkoli. Počítá se jako mobilní dílna pro poruchy na poli." />
 		<text name="tc_breakdown_chipBrokenDown" text="Rozklad" />
 		<text name="tc_breakdown_acceptedInfo" text="Zákazník souhlasil: %s za %s. Je to v %s, vyznačeno na mapě. Opravte to tam, než skončí den: záložka Dílna má kontrolní seznam." />
 		<text name="tc_breakdown_missedNotification" text="Zakázka se nezdařila: porouchaný stroj zákazníka nebyl včas opraven a byl odvezen." />
@@ -1824,7 +1838,6 @@
 		<text name="tc_supplies_or" text=" nebo " />
 		<text name="tc_supplies_noticeOne" text="Zbývá %s: úloha je pozastavena, dokud nedoplníte zásoby." />
 		<text name="tc_supplies_noticeMany" text="Zbývá %s: %d úloh je pozastaveno, dokud nedoplníte zásoby." />
-		<text name="tc_allocation_blockedWarning" text="%s nemá certifikát %s." />
 		<text name="tc_allocation_notCertifiedWarning" text="%s nemá certifikát %s. Zapište ho do kurzu na kartě Zaměstnanci." />
 		<text name="tc_allocation_filledHarvesterWarning" text="%s má stále v nádrži %s. Vyprázdněte ji, než vyrazí na práci." />
 		<text name="tc_allocation_needsServiceWarning" text="%s potřebuje servis, než ho pracovník vynese." />
@@ -2601,7 +2614,7 @@
 		<text name="tc_help_planning_6_title" text="Vaše vlastní pole" />
 		<text name="tc_help_planning_6" text="Nová zakázka nasadí vaše vlastní zaměstnance a stroje na jedno z vašich polí. Vyberte pole, práci (cokoli, co může mít během příštího roku: setí v měsících dané plodiny, sklizeň ještě rostoucí plodiny od doby, kdy by měla dozrát), plodinu k setí, nejdřívější začátek a termín. Přiděluje se jako každá jiná zakázka, ale nikdo neplatí a nikdo není zklamán: žádná reputace, žádný zákazník ani hodnocení kvality a nic se neztratí, když se nestihne. Posádka je tam a zpět rychleji a pracovníci se z ní i tak učí. Najatá posádka odveze sklizeň do vašich sil a zastaví se, když jsou plná. Na poli se předem nic nedělá: obraceč nebo lis potřebuje, aby tam už ležel řádek. Orbu a kultivaci lze provést kdykoli, i do zralé plodiny, a hnojení nebo vápnění, dokud pole není na maximu, ale hnojivo se neuchytí na zralé plodině a vápno na rostoucí ani zralé. Zrušit zakázku odstraní zakázku, která ještě není přidělena (Spravovat zakázku, pokud by šla i nabídnout)." />
 		<text name="tc_help_planning_7_title" text="Nabízení práce ostatním společnostem" />
-		<text name="tc_help_planning_7" text="V multiplayeru můžete zakázku na vlastním poli místo toho nabídnout ostatním společnostem: zvolte to při jejím vytváření, nebo použijte Nabídnout zakázku u zakázky, která není přidělena. Cena se navrhne podle hodnoty práce a můžete chtít méně nebo více po krocích 10 %. Každá další společnost dostane nabídku do Doručené pošty, aby ji přijala nebo odmítla, bez smlouvání, a udělá ji ta, která ji přijme první. Po dokončení vám pošle fakturu a o měsíc později se peníze strhnou z vašeho účtu, bez ohledu na zůstatek. Pokud nestihne termín, nic se nedluží. Pokud ji nikdo nepřevezme (všichni odmítnou, nebo ji nikdo nepřevezme do poledne v den termínu), dostanete zprávu a práce zůstane na vás. Stáhnout nabídku vezme zpět nabídku, kterou nikdo nepřijal. Převzetí nabídnuté zakázky jiné společnosti se platí a přináší reputaci jako každá zakázka, ale pole a úroda patří jim: nic se nepřipravuje ani neuklízí a najatá posádka odveze sklizeň do jejich sil." />
+		<text name="tc_help_planning_7" text="V multiplayeru můžete zakázku na vlastním poli místo toho nabídnout ostatním společnostem: zvolte to při jejím vytváření, nebo použijte Nabídnout zakázku u zakázky, která není přidělena. Cena se navrhne podle hodnoty práce a můžete chtít méně nebo více po krocích 10 %. Každá další společnost dostane nabídku do Doručené pošty, aby ji přijala nebo odmítla, bez smlouvání, a udělá ji ta, která ji přijme první. Po dokončení vám pošle fakturu a o měsíc později se peníze strhnou z vašeho účtu, bez ohledu na zůstatek. Pokud nestihne termín, nic se nedluží. Pokud ji nikdo nepřevezme (všichni odmítnou, nebo ji nikdo nepřevezme do poledne v den termínu), dostanete zprávu a práce zůstane na vás. Stáhnout nabídku vezme zpět nabídku, kterou nikdo nepřijal. Převzetí nabídnuté zakázky jiné společnosti se platí a přináší reputaci jako každá zakázka, ale pole a úroda patří jim: nic se nepřipravuje ani neuklízí a najatá posádka odveze sklizeň do jejich sil. Jakmile ji někdo převezme, můžete ji odvolat, dokud není hotových 5 procent, a zaplatíte odvedenou práci a čtvrtinu zbytku; potom jste vázáni. Společnost, která ji dělá, ji může kdykoli vrátit: zaplatí vám 15 procent ceny, ztratí pověst, jako by ji nestihla, a za odvedenou práci nedostane nic. V obou případech práce zůstává na vás." />
 		<text name="tc_help_allocating_title" text="Přidělení týmu" />
 		<text name="tc_help_allocating_1" text="Chcete-li práci provést, označte ji na kartě Práce a zvolte Přidělit. Vyberte pracovníka (nebo možnost Udělej si sám) a stroje, které si chcete vzít: traktor s nářadím, sklízeč s adaptérem a pro sklizeň a přepravu traktor s přívěsem, nebo místo toho nákladní automobil s vlastním korbou, který sváže plodinu. Cisterna na kejdu jde s rozmetacím zařízením nebo injektorem, kterým se plodina rozstřikuje: vyberte si nádrž a ten, který je k ní připojen, jde s ní. Podobně secí stroj, který se montuje na rotační brány, jde s jeho bránami: vyberte si jeden a druhý jde s ním." />
 		<text name="tc_help_allocating_2_title" text="Varování" />
@@ -2615,7 +2628,7 @@
 		<text name="tc_help_allocating_6_title" text="Převzetí" />
 		<text name="tc_help_allocating_6" text="Když posádka nemůže dokončit práci, funkce Převzetí v Podrobnostich o zakázce vám ji předá tam, kde je, jakmile jsou její stroje na poli. Posádka se vrátí domů a její stroje zůstanou tam, kde jsou, abyste se do nich mohli dostat a pokračovat. Při sklizni a přepravě je jejich traktor a přívěs přistaven vedle kombajnu a plodina, která je stále na poli, je vaše k dodání." />
 		<text name="tc_help_doItYourself_title" text="Udělej si to sám" />
-		<text name="tc_help_doItYourself_1" text="Při přidělování práce k vlastnímu řízení s vámi vybranými stroji zvolte možnost Udělej si to sám. Některé práce jsou určeny pouze pro vás a jste považováni za plně kvalifikované a certifikované." />
+		<text name="tc_help_doItYourself_1" text="Při přidělování práce k vlastnímu řízení s vámi vybranými stroji zvolte možnost Udělej si to sám. Některé práce jsou určeny pouze pro vás a jste považováni za plně kvalifikované a certifikované. Pokud za vás jeho stroje řídí vaši zaměstnanci, práce se po dobu, kdy řídili, hodnotí podle nich." />
 		<text name="tc_help_doItYourself_2_title" text="Pole" />
 		<text name="tc_help_doItYourself_2" text="Stejně jako u smlouvy v základní hře, vaše stroje obdělávají pole zakázky pouze během jejího trvání. Jakmile je práce hotová, pole vám zůstane na chvíli otevřené (standardně deset minut, nastavení doby dokončení), abyste mohli uklidit poslední kousky; poté se vše, co zůstane nedokončené, dokončí za vás, stejně jako základní hra dokončuje své smlouvy. Pole posádky je dokončeno v okamžiku, kdy je jejich práce hotová." />
 		<text name="tc_help_doItYourself_3_title" text="Řidiči vaší společnosti" />
@@ -2682,7 +2695,7 @@
 		<text name="tc_help_skills_title" text="Dovednosti, růst a školení" />
 		<text name="tc_help_skills_1" text="Každý pracovník má pracovní tempo, zkušenosti s malými, středními a velkými traktory a dovednosti pro každý druh práce: sklizeň, balíkování, travní porosty, orbu, setí, sázení, péči o plodiny a přepravu." />
 		<text name="tc_help_skills_2_title" text="Co dovednost dělá" />
-		<text name="tc_help_skills_2" text="Dovednosti určují, jak rychle pracují, jakou kvalitu dosahují a jak namáhají stroje. Pracovník s nedostatečnou dovedností, než je daná práce, ji stále může vykonávat, ale očekává nižší kvalitu a větší opotřebení." />
+		<text name="tc_help_skills_2" text="Dovednosti určují, jak rychle pracují, jakou kvalitu dosahují a jak namáhají stroje. Pracovník s nedostatečnou dovedností, než je daná práce, ji stále může vykonávat, ale očekává nižší kvalitu a větší opotřebení. Kdokoli může řídit traktor jakékoli velikosti, ale kdo traktor dané velikosti skoro neřídil, má na něj nízké hodnocení. Dobré hodnocení na jedné velikosti dává náskok na té další." />
 		<text name="tc_help_skills_3_title" text="Růst" />
 		<text name="tc_help_skills_3" text="Pracovníci se zlepšují se zkušenostmi, v práci i při řízení pro vás, až na jejich potenciál. Mladí pracovníci rostou nejvíce; po dosažení středního věku téměř vůbec nerostou. Spokojení zaměstnanci rostou rychleji." />
 		<text name="tc_help_skills_4_title" text="Osvědčení o práci s postřikem" />
@@ -2902,7 +2915,7 @@
 		<text name="tc_help_breakdowns_title" text="Poruchy a služby" />
 		<text name="tc_help_breakdowns_1" text="Zemědělci se může porouchat stroj na poli nebo na dvoře a farmář ho chce opravit tam, kde stojí, a to ještě dnes. Je to vyznačeno na vaší mapě." />
 		<text name="tc_help_breakdowns_2_title" text="Rozdělení polí" />
-		<text name="tc_help_breakdowns_2" text="Jděte ven a prohlédněte si to, pak si z doručené pošty vyžádejte cenovou nabídku jako na opravu v zóně. Některé závady vyžadují pouze bednu s nářadím; jiné potřebují mobilní dílnu. I bez sady to můžete udělat, ale najata mobilní dílna tuto část provede za jejich cenu." />
+		<text name="tc_help_breakdowns_2" text="Jděte ven a prohlédněte si to, pak si z doručené pošty vyžádejte cenovou nabídku jako na opravu v zóně. Některé závady vyžadují pouze bednu s nářadím; jiné potřebují mobilní dílnu. I bez sady to můžete udělat, ale najata mobilní dílna tuto část provede za jejich cenu. Mobilní dílna je vybavení, které otevírá obrazovku Dílna: bedna s nářadím a servisní přívěs z Advanced Damage System jí nejsou, Bedna mobilní dílny z obchodu ano." />
 		<text name="tc_help_breakdowns_3_title" text="Laskavosti" />
 		<text name="tc_help_breakdowns_3" text="Farmář vás může požádat o montáž nového dílu, například baterie nebo vzduchového filtru, do jednoho z jeho strojů. Neexistuje žádná cena, kterou byste museli domluvit: vezměte si díl ze zásob nebo si ho kupte, namontujte ho ručně před koncem dne a oni vám vrátí jeho katalogovou cenu, a to do měsíce a nikdy pozdě. Dělá se to pro dobrou vůli." />
 		<text name="tc_help_lotInspections_title" text="Prohlídky aukčních položek" />

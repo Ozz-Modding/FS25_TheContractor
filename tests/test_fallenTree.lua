@@ -264,6 +264,7 @@ local function setup()
     world:load("src/business/Allocation.lua")
     world:load("src/business/Settings.lua")
     world:load("src/business/RandomEvents.lua")
+    world:load("src/util/TCMapBounds.lua")
     world:load("src/business/FallenTree.lua")
     TCJobProgress = { POLL_INTERVAL_MS = 3000, clearJob = function() end }
     world:load("src/util/TCHaulage.lua")
@@ -420,6 +421,29 @@ test("the tree's base is on the verge and it falls across the road", function()
     assertNear(placement.roadZ, 8, 1e-9)
     assertNear(placement.x, -6, 1e-9, "from their left")
     assertNear(placement.dirX, 1, 1e-9)
+end)
+
+test("issue 40: road samples stop well short of the map's edge, where the roads run on off it", function()
+    local world = setup()
+    -- A 2 km map: a road from its middle to 400 m past its east edge.
+    g_currentMission.mapWidth, g_currentMission.mapHeight, g_currentMission.terrainSize = 2000, 2000, 2048
+    table.insert(world.splines, { x1 = 0, z1 = 0, x2 = 1400, z2 = 0 })
+    local samples = TheContractorFallenTree.sampleRoads()
+    assertTrue(#samples > 0)
+    local furthest = 0
+    for _, sample in ipairs(samples) do
+        furthest = math.max(furthest, sample.x)
+    end
+    assertTrue(furthest <= 1000 - TCMapBounds.EDGE_MARGIN, "none within the margin or past the edge")
+    assertTrue(furthest >= 1000 - TCMapBounds.EDGE_MARGIN - TheContractorFallenTree.ROAD_SAMPLE_STEP,
+        "right up to it")
+
+    -- The map's size inside the terrain, and nothing refused before it's known.
+    g_currentMission.mapWidth, g_currentMission.mapHeight = 4096, 4096
+    assertEquals(TCMapBounds.isInside(1024 - TCMapBounds.EDGE_MARGIN + 1, 0), false, "the terrain's smaller")
+    assertEquals(TCMapBounds.isInside(1024 - TCMapBounds.EDGE_MARGIN, 0), true)
+    g_currentMission.mapWidth, g_currentMission.mapHeight, g_currentMission.terrainSize = nil, nil, 1
+    assertEquals(TCMapBounds.isInside(1e6, 1e6), true)
 end)
 
 test("a road spot needs room, flat ground, no bridge, nobody about and a field nearby", function()

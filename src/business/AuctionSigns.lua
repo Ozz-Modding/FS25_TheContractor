@@ -263,7 +263,9 @@ end
 -- Finding spots (server) -----------------------------------------------------------------------
 
 -- Every AI road spline as its points every sampleStep metres, in order, {
--- x, y, z }. Server only (vanilla only keeps the splines there).
+-- x, y, z }. Server only (vanilla only keeps the splines there). Only the
+-- stretches well inside the map (TCMapBounds: the splines run on past its
+-- edge), a spline that leaves and comes back being two.
 function TheContractorAuctionSigns.sampleRoads()
     local splines = {}
     local aiSystem = g_currentMission.aiSystem
@@ -278,9 +280,18 @@ function TheContractorAuctionSigns.sampleRoads()
             local points = {}
             for i = 0, count do
                 local x, y, z = getSplinePosition(spline, i / count)
-                table.insert(points, { x = x, y = y, z = z })
+                if TCMapBounds.isInside(x, z) then
+                    table.insert(points, { x = x, y = y, z = z })
+                else
+                    if #points > 0 then
+                        table.insert(splines, points)
+                    end
+                    points = {}
+                end
             end
-            table.insert(splines, points)
+            if #points > 0 then
+                table.insert(splines, points)
+            end
         end
     end
     return splines

@@ -17,10 +17,12 @@ source(TheContractor.dir .. "src/extensions/TCI18NExtension.lua")
 source(TheContractor.dir .. "src/util/DisableVanillaContracts.lua")
 source(TheContractor.dir .. "src/util/TCFreezeNPCFieldwork.lua")
 source(TheContractor.dir .. "src/util/TCFarmlandOwner.lua")
+source(TheContractor.dir .. "src/util/TCMapBounds.lua")
 source(TheContractor.dir .. "src/util/TCEquipmentClass.lua")
 source(TheContractor.dir .. "src/util/TCBallast.lua")
 source(TheContractor.dir .. "src/util/TCCropPrediction.lua")
 source(TheContractor.dir .. "src/util/TCJobProgress.lua")
+source(TheContractor.dir .. "src/util/TCStaffDrivenJobs.lua")
 source(TheContractor.dir .. "src/util/TCJobFuel.lua")
 source(TheContractor.dir .. "src/util/TCEquipmentVisibility.lua")
 source(TheContractor.dir .. "src/util/TCFieldPreparation.lua")
@@ -1256,6 +1258,8 @@ function TheContractor:update(dt)
     if self.Jobs ~= nil then
         self.Jobs:update(dt)
     end
+    -- 213: who's driving player-driven jobs (server).
+    TCStaffDrivenJobs.update(dt)
 
     -- 160/161: the first update after a load checks the calendar (server),
     -- after Jobs has filled in an old save's missing deadlines.

@@ -71,7 +71,7 @@ local function formatMonotonicDay(day)
     return formatTargetDate(TCCalendar.getPeriodFromDay(day), TCCalendar.getDayInPeriodFromDay(day))
 end
 
--- Compact per-tier tractor rating for a list cell (e.g. "S5 M- L8"), as
+-- Compact per-tier tractor rating for a list cell (e.g. "S5 M1 L8"), as
 -- opposed to Staff.lua's own formatTierCapability (console/log), which
 -- spells out each tier name in full. The Staff tab's own list dropped this
 -- column (044 follow-up) - the details panel's tractor chips show it.
@@ -79,8 +79,7 @@ local TIER_ABBREVIATIONS = { small = "S", medium = "M", large = "L" }
 local function formatTierListCell(tierCapability)
     local parts = {}
     for _, tier in ipairs(TheContractorWorker.TIERS) do
-        local rating = tierCapability[tier]
-        table.insert(parts, TIER_ABBREVIATIONS[tier] .. (rating ~= nil and tostring(rating) or "-"))
+        table.insert(parts, TIER_ABBREVIATIONS[tier] .. tostring(tierCapability[tier] or TheContractorWorker.TIER_FLOOR))
     end
     return table.concat(parts, " ")
 end
@@ -998,7 +997,8 @@ end
 -- neither). 141: nor an auction to go to (its details are on the right).
 -- 203: New job always, and Cancel job for an own-field job not yet
 -- allocated. 204: or Post job, Withdraw post, or Manage job for more than
--- one of those (getOwnJobActions).
+-- one of those (getOwnJobActions). 212: Call off a taken post, or Hand back
+-- another company's posted job.
 function MenuContractor:getJobsButtonInfo(selectedJob)
     local base = self.menuButtonInfo[MenuContractor.SUB_CATEGORY.JOBS]
     if selectedJob ~= nil and selectedJob.state == TheContractorJob.STATE.ACCEPTED then
@@ -1025,19 +1025,31 @@ function MenuContractor:getJobsButtonInfo(selectedJob)
 end
 
 -- 204: what can be done to an own-field job from the bar, each a key of
--- OWN_JOB_ACTION_TEXTS: post it, withdraw its post, cancel it.
+-- OWN_JOB_ACTION_TEXTS: post it, withdraw its post, cancel it. 212: call
+-- off a taken post, or (another company's posted job) hand it back.
 MenuContractor.OWN_JOB_ACTION_TEXTS = {
     post = "tc_postJob_postButton",
     withdraw = "tc_postJob_withdrawButton",
     remove = "tc_ownJob_removeButton",
+    callOff = "tc_postJob_callOffButton",
+    handBack = "tc_postJob_handBackButton",
 }
 
 function MenuContractor:getOwnJobActions(job)
     local actions = {}
-    if job == nil or not job:isOwnField() then
+    if job == nil then
         return actions
     end
     local farmId = g_currentMission:getFarmId()
+    if job:isPostedJob() then
+        if TCOwnJobPosting.getHandBackProblem(farmId, job) == nil then
+            table.insert(actions, "handBack")
+        end
+        return actions
+    end
+    if not job:isOwnField() then
+        return actions
+    end
     if TCOwnJobPosting.getPostProblem(farmId, job) == nil then
         table.insert(actions, "post")
     end
@@ -1046,6 +1058,9 @@ function MenuContractor:getOwnJobActions(job)
     end
     if TCOwnFieldJobs.getRemoveProblem(job) == nil then
         table.insert(actions, "remove")
+    end
+    if TCOwnJobPosting.getCallOffProblem(farmId, job) == nil then
+        table.insert(actions, "callOff")
     end
     return actions
 end
@@ -1985,12 +2000,11 @@ function MenuContractor:updateStaffDetails()
         tostring(worker.cleanliness),
         getTierChipTone(worker.cleanliness))
 
-    -- One chip per tier: "Small 7", "Medium -", ...
+    -- One chip per tier: "Small 7", "Medium 1", ...
     for i, tier in ipairs(TheContractorWorker.TIERS) do
-        local rating = worker.tierCapability[tier]
+        local rating = worker:getTierCapability(tier)
         setChip(self["staffDetailTierChip" .. i], self["staffDetailTierChipText" .. i],
-            string.format("%s %s", g_i18n:getText("tc_staff_tier_" .. tier), rating ~= nil and tostring(rating) or "-"),
-            getTierChipTone(rating))
+            string.format("%s %d", g_i18n:getText("tc_staff_tier_" .. tier), rating), getTierChipTone(rating))
     end
 
     -- 044: one chip per operation skill: "Harvesting 3", "Baling 8", ...
@@ -3132,7 +3146,7 @@ function MenuContractor:updateInboxMessageDetails()
     self.inboxMessageRowExpires:setVisible(message.expiresDay ~= nil)
     self.inboxMessageRowPortraitSpacer:setVisible(customer ~= nil and message.expiresDay == nil)
     if message.expiresDay ~= nil then
-        self.inboxMessageExpires:setText(TCCalendar.formatDay(message.expiresDay))
+        self.inboxMessageExpires:setText(TCCalendar.formatDay(TheContractorInbox.getReplyByDay(message)))
     end
     self.inboxMessageBody:setText(TheContractorInbox.getBody(message))
     self.inboxMessageRows:invalidateLayout()
@@ -3321,6 +3335,7 @@ function MenuContractor:updateInboxDetails()
 
     self:updateInboxSupplies(job)
     self:updateInboxEquipment(job)
+    self.inboxKitNoteBox:setVisible(false)
 
     local history = self.negotiationHistory[job.id]
     local latestMessage = history ~= nil and history[#history] or nil
@@ -3364,6 +3379,11 @@ function MenuContractor:updateInboxWorkshopDetails(job)
 
     self.inboxEquipHeading:setText(g_i18n:getText("tc_repair_kitHeading"))
     self:updateInboxWorkshopKit(job)
+    -- A breakdown that needs a mobile workshop says what counts as one: ADS's
+    -- tool box and service trailer don't, ours and some mods' do.
+    local noteKey = MenuContractor.getBreakdownKitNoteKey(job)
+    self.inboxKitNoteBox:setVisible(noteKey ~= nil)
+    self.inboxKitNote:setText(noteKey ~= nil and g_i18n:getText(noteKey) or "")
 
     local history = self.negotiationHistory[job.id]
     local latestMessage = history ~= nil and history[#history] or nil
@@ -3451,6 +3471,16 @@ function MenuContractor.getFaultChecklistRows(farmPlan)
         end
     end
     return rows
+end
+
+-- The note under a field breakdown's kit that says what a mobile workshop
+-- is, for one that needs one, or nil.
+function MenuContractor.getBreakdownKitNoteKey(job)
+    if not TheContractorRepairContracts.isBreakdownJob(job) or
+            TheContractorRepairContracts.getBreakdownKitKey(job.workshop.serviceLevel) ~= "mobile" then
+        return nil
+    end
+    return "tc_breakdown_mobileNote"
 end
 
 -- 102: a workshop offer's Inspection section (one row) and its Kit
@@ -4779,7 +4809,35 @@ function MenuContractor:runOwnJobAction(job, action)
             end
         end, self, string.format(g_i18n:getText("tc_postJob_withdrawConfirm"), job:getDisplayTitle(),
             job:getLocationText()))
+    elseif action == "callOff" then
+        local contractorJob = TCOwnJobPosting.getContractorJob(job)
+        local work, fee = TCOwnJobPosting.getCallOffCost(job)
+        self:confirmOwnJobRequest(job, TCOwnFieldJobs.KIND.CALL_OFF,
+            string.format(g_i18n:getText("tc_postJob_callOffConfirm"), job:getDisplayTitle(), job:getLocationText(),
+                TCOwnJobPosting.getFarmName(job.posting.contractorFarmId),
+                math.floor(contractorJob ~= nil and contractorJob.completionPercentage or 0),
+                g_i18n:formatMoney(work, 0, true, true), g_i18n:formatMoney(fee, 0, true, true)))
+    elseif action == "handBack" then
+        self:confirmOwnJobRequest(job, TCOwnFieldJobs.KIND.HAND_BACK,
+            string.format(g_i18n:getText("tc_postJob_handBackConfirm"), job:getDisplayTitle(), job:getLocationText(),
+                job:getCustomerName() or "?",
+                g_i18n:formatMoney(TCOwnJobPosting.getHandBackFee(job), 0, true, true)))
     end
+end
+
+-- 212: asks to confirm, then sends the request for the job.
+function MenuContractor:confirmOwnJobRequest(job, kind, text)
+    local jobId = job.id
+    YesNoDialog.show(function(_, yes)
+        if yes then
+            self.pendingOwnJob = TCOwnFieldJobs.request({
+                kind = kind,
+                farmId = g_currentMission:getFarmId(),
+                jobId = jobId,
+            })
+            self:checkPendingOwnJob()
+        end
+    end, self, text)
 end
 
 -- 204: a posted job's chip: on offer, or taken on (and how far it's got).
@@ -4820,6 +4878,11 @@ function MenuContractor.getPostingNote(job)
             formatMonotonicDay(TCOwnJobPosting.getLapseDay(job, posting.postedDay)),
             string.format("%02d:00", TCOwnJobPosting.LAPSE_HOUR))
     elseif posting.state == TCOwnJobPosting.STATE.TAKEN then
+        -- 212: while it can still be called off.
+        if TCOwnJobPosting.getCallOffProblem(job.farmId, job) == nil then
+            return string.format(g_i18n:getText("tc_postJob_noteTakenCallOff"), TCOwnJobPosting.MAX_CALL_OFF_PERCENT,
+                TCOwnJobPosting.POSTER_FEE_PERCENT)
+        end
         return g_i18n:getText("tc_postJob_noteTaken")
     end
     return g_i18n:getText("tc_postJob_noteReturned")
@@ -5977,9 +6040,10 @@ function MenuContractor:populateAllocationWorkerCell(index, cell)
     cell:getAttribute("name"):setText(row.label)
 end
 
--- A tractor size against the picked workers: good if any of them is
--- certified on it (assignCrewRoles puts that one on it), bad if none is,
--- plain info while it's the player alone.
+-- A tractor size against the picked workers: good if the best of them on
+-- it is rated at the job's required level (assignCrewRoles puts that one
+-- on it), a warning if not (213: a size never blocks), plain info while
+-- it's the player alone.
 function MenuContractor:getAllocationTierTone(tier)
     local workerIds = self.allocationSelectedWorkerIds
     if #workerIds == 0 then
@@ -5987,13 +6051,16 @@ function MenuContractor:getAllocationTierTone(tier)
     end
     local staff = g_currentMission.TheContractor.Staff
     local farmId = g_currentMission:getFarmId()
+    local job = self.allocatingJobId ~= nil and g_currentMission.TheContractor.Jobs:getJob(farmId, self.allocatingJobId)
+        or nil
+    local required = job ~= nil and job.requiredSkillLevel or 1
     for _, workerId in ipairs(workerIds) do
         local worker = staff:getWorker(farmId, workerId)
-        if worker ~= nil and worker:getTierCapability(tier) ~= nil then
+        if worker ~= nil and worker:getTierCapability(tier) >= required then
             return "good"
         end
     end
-    return "bad"
+    return "warn"
 end
 
 function MenuContractor:populateAllocationEquipmentCell(index, cell)
@@ -6096,9 +6163,8 @@ function MenuContractor:getAllocationProblem(job)
 end
 
 -- 044: the allocation warning for a crew that's blocked or under-qualified,
--- naming who and what - an uncertified tractor size first ("Amy Hall isn't
--- certified on large tractors."), else the weakest rating that falls short
--- ("Amy Hall: Planting 3, the job needs 6 - ...").
+-- naming who and what - a missing certificate first, else the weakest
+-- rating that falls short ("Amy Hall: Planting 3, the job needs 6 - ...").
 function MenuContractor:getCrewWeaknessText(job, operatorId, haulerId, equipmentIds, haulageIds)
     local farmId = g_currentMission:getFarmId()
     local staff = g_currentMission.TheContractor.Staff
@@ -6120,10 +6186,6 @@ function MenuContractor:getCrewWeaknessText(job, operatorId, haulerId, equipment
                     TheContractorTraining.getCertName(missingCert))
             end
             local ratings = allocation:getWorkerJobRatings(worker, job, member.equipmentIds, member.isHauler)
-            if ratings.tractorTier ~= nil and ratings.tractorRating == nil then
-                return string.format(g_i18n:getText("tc_allocation_blockedWarning"), worker.name,
-                    g_i18n:getText("tc_growth_stat_" .. ratings.tractorTier))
-            end
             local rating, stat = TheContractorAllocation.getWeakestRating(ratings)
             if rating ~= nil and (weakest == nil or rating < weakest.rating) then
                 weakest = { worker = worker, rating = rating, stat = stat }
@@ -10054,9 +10116,8 @@ function MenuContractor:pickShowWorker()
     end
     local options = {}
     for _, worker in ipairs(roster) do
-        local tractor = worker:getTierCapability(TheContractorShowWorker.getKitTier())
         table.insert(options, string.format(g_i18n:getText("tc_showWorker_workerOption"), worker.name,
-            worker:getSkill("tillage"), tractor ~= nil and tostring(tractor) or "-"))
+            worker:getSkill("tillage"), tostring(worker:getTierCapability(TheContractorShowWorker.getKitTier()))))
     end
     OptionDialog.show(function(index)
         local worker = roster[index]

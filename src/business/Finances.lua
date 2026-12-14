@@ -54,6 +54,9 @@ TheContractorFinances_mt = Class(TheContractorFinances)
 
 table.insert(FinanceStats.statNames, "tcContractWork")
 FinanceStats.statNameToIndex["tcContractWork"] = #FinanceStats.statNames
+-- 212: a fee for calling off a posted job, paid by one farm to the other.
+table.insert(FinanceStats.statNames, "tcCallOffFee")
+FinanceStats.statNameToIndex["tcCallOffFee"] = #FinanceStats.statNames
 
 TheContractorFinances.STATUS = {
     OUTSTANDING = "outstanding",
@@ -124,6 +127,9 @@ function TheContractorFinances.new()
 
     -- 204: a posting farm paying a contractor's invoice.
     MoneyType.TC_CONTRACT_WORK = MoneyType.register("tcContractWork", "tc_moneyType_contractWork")
+    MoneyType.LAST_ID = MoneyType.LAST_ID + 1
+    -- 212: a fee for calling off a posted job (TCOwnJobPosting).
+    MoneyType.TC_CALL_OFF_FEE = MoneyType.register("tcCallOffFee", "tc_moneyType_callOffFee")
     MoneyType.LAST_ID = MoneyType.LAST_ID + 1
 
     return self

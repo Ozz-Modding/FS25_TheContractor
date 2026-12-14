@@ -271,6 +271,17 @@
 		<text name="tc_postJob_problemNotOpen" text="Quell'offerta non è più aperta." />
 		<text name="tc_postJob_problemNotAsked" text="Quell'offerta non era rivolta a te, o hai già risposto." />
 		<text name="tc_postJob_problemPrice" text="Quel prezzo non è uno dei livelli proposti." />
+		<text name="tc_postJob_callOffButton" text="Annulla" />
+		<text name="tc_postJob_handBackButton" text="Restituisci" />
+		<text name="tc_postJob_callOffConfirm" text="Annullare %s sul campo %s? %s ne ha fatto il %d%%. Paghi subito %s per il lavoro fatto e una penale di %s per il resto, e il lavoro torna a te." />
+		<text name="tc_postJob_handBackConfirm" text="Restituire %s sul campo %s a %s? Paghi subito una penale di %s, non ricevi nulla per il lavoro fatto e perdi reputazione come se l'avessi mancato." />
+		<text name="tc_postJob_noteTakenCallOff" text="Se ne occupa un'altra azienda. Finché non ne ha fatto il %d%% puoi annullarlo, pagando il lavoro fatto e il %d%% del resto. Ti manda la fattura a lavoro finito, e l'importo viene addebitato sul tuo conto un mese dopo." />
+		<text name="tc_postJob_calledOffByPosterNotice" text="%s ha annullato %s sul suo campo %s e ti ha pagato %s." />
+		<text name="tc_postJob_handedBackTitle" text="%s ti ha restituito il lavoro" />
+		<text name="tc_postJob_handedBackBody" text="%s ha restituito %s sul tuo campo %s e ti ha pagato una penale di %s. Torna a te." />
+		<text name="tc_postJob_problemNotTaken" text="Quel lavoro non lo sta facendo un'altra azienda." />
+		<text name="tc_postJob_problemTooFar" text="È troppo avanti per annullarlo ora." />
+		<text name="tc_postJob_problemNotPosted" text="Non è più un lavoro offerto da un'altra azienda." />
 		<text name="tc_summary_line" text="%s sul campo %s, %s, carburante %s (%.0f l), qualità %d%%" />
 		<text name="tc_summary_duration" text="%dh %02dm" />
 		<text name="tc_overview_currentJobsHeading" text="Lavori in corso" />
@@ -496,6 +507,8 @@
 		<text name="finance_tcJobPayout" text="Pagamento del lavoro" />
 		<text name="tc_moneyType_contractWork" text="Lavori contoterzi" />
 		<text name="finance_tcContractWork" text="Lavori contoterzi" />
+		<text name="tc_moneyType_callOffFee" text="Penali di annullamento" />
+		<text name="finance_tcCallOffFee" text="Penali di annullamento" />
 		<text name="tc_moneyType_overheads" text="Spese generali aziendali" />
 		<text name="finance_tcOverheads" text="Spese generali aziendali" />
 		<text name="tc_moneyType_claims" text="Richieste di risarcimento" />
@@ -644,7 +657,6 @@
 		<text name="tc_staff_detailComingIn" text="Inizio al %s, inizio al %s" />
 		<text name="tc_staff_detailOnUntil" text="Inizio al %s" />
 		<text name="tc_growth_improved" text="%s migliorato: %s %d a %d" />
-		<text name="tc_growth_certified" text="%s ora certificato al %s" />
 		<text name="tc_growth_stat_workSpeed" text="lavoro velocità" />
 		<text name="tc_growth_stat_small" text="trattori piccoli" />
 		<text name="tc_growth_stat_medium" text="trattori medi" />
@@ -994,7 +1006,6 @@
 		<text name="tc_showWorker_problemAway" text="Quel lavoratore è in ferie o in formazione il giorno della manifestazione." />
 		<text name="tc_showWorker_problemLeaving" text="Quel lavoratore ha dato le dimissioni." />
 		<text name="tc_showWorker_problemSkill" text="Quel lavoratore non è abbastanza esperto nella lavorazione del terreno per arare un campo da competizione." />
-		<text name="tc_showWorker_problemTractor" text="Quel lavoratore non ha esperienza con trattori delle dimensioni di quello prestato per la competizione." />
 		<text name="tc_showWorker_problemNotEntered" text="Non hai ancora registrato un lavoratore." />
 		<text name="tc_showWorker_problemLateClosed" text="Le iscrizioni per la giornata sono chiuse: un lavoratore deve iniziare entro mezzogiorno per poter usufruire del proprio orario." />
 		<text name="tc_showWorker_problemHasPlot" text="La tua azienda ha già un lotto: un lotto per azienda." />
@@ -1612,6 +1623,9 @@
 		<text name="tc_breakdown_location" text="%s, Campo %s" />
 		<text name="tc_breakdown_kit_toolBox" text="Cassetta degli attrezzi o officina mobile" />
 		<text name="tc_breakdown_kit_mobile" text="Officina mobile" />
+		<text name="tc_breakdown_mobileNote" text="Un guasto nel campo si può sempre riparare sul posto. Un'officina mobile è un'attrezzatura precisa che apre la schermata dell'officina: la cassetta degli attrezzi e il rimorchio di servizio di Advanced Damage System non sono officine mobili. The Contractor vende la propria Cassetta officina mobile, oppure prova una mod come Portable Service Kit o Field Service Trailer." />
+		<text name="tc_mobileWorkshop_name" text="Cassetta officina mobile" />
+		<text name="tc_mobileWorkshop_function" text="Apre la schermata dell'officina per le macchine intorno, ovunque la posi. Conta come officina mobile per i guasti nel campo." />
 		<text name="tc_breakdown_chipBrokenDown" text="Guasto" />
 		<text name="tc_breakdown_acceptedInfo" text="Il cliente ha concordato: %s per %s. Si trova a %s, indicato sulla mappa. Riparalo lì prima della fine della giornata: la scheda Officina contiene una checklist." />
 		<text name="tc_breakdown_missedNotification" text="Lavoro fallito: la macchina guasta di un cliente non è stata riparata in tempo ed è stata recuperata." />
@@ -1824,7 +1838,6 @@
 		<text name="tc_supplies_or" text=" o " />
 		<text name="tc_supplies_noticeOne" text="Su %s: un lavoro è in sospeso finché non rifornisci le scorte." />
 		<text name="tc_supplies_noticeMany" text="Su %s: %d lavori sono in sospeso finché non rifornisci le scorte." />
-		<text name="tc_allocation_blockedWarning" text="%s non è certificato per %s." />
 		<text name="tc_allocation_notCertifiedWarning" text="%s non possiede la certificazione per %s. Prenota un corso per lui/lei dalla scheda Personale." />
 		<text name="tc_allocation_filledHarvesterWarning" text="%s ha ancora %s nel serbatoio. Svuotalo prima di mandarlo/a a lavorare." />
 		<text name="tc_allocation_needsServiceWarning" text="%s necessita di manutenzione prima che un operatore possa utilizzarlo." />
@@ -2601,7 +2614,7 @@
 		<text name="tc_help_planning_6_title" text="I tuoi campi" />
 		<text name="tc_help_planning_6" text="Nuovo lavoro mette il tuo personale e i tuoi macchinari al lavoro su uno dei tuoi campi. Scegli il campo, il lavoro (qualsiasi cosa possa ricevere nel prossimo anno: la semina nei mesi della coltura, il raccolto di una coltura ancora in crescita da quando dovrebbe essere pronta), la coltura da seminare, il primo giorno in cui può iniziare e la scadenza. Si assegna come qualsiasi altro lavoro, ma nessuno paga e nessuno resta deluso: niente reputazione, nessun cliente e nessun punteggio di qualità, e non si perde nulla se non viene fatto in tempo. La squadra va e torna più in fretta, e i lavoratori imparano comunque. Una squadra assunta porta il raccolto ai tuoi silos e si ferma quando sono pieni. Sul campo non si fa nulla prima: un lavoro di voltafieno o di pressatura richiede che l'andana sia già a terra. Arare e coltivare si può in qualsiasi momento, anche in una coltura matura, e concimare o spargere calce finché il campo non è al massimo, ma il fertilizzante non agisce su una coltura matura né la calce su una in crescita. Annulla lavoro rimuove un lavoro non ancora assegnato (Gestisci lavoro, quando potrebbe anche essere offerto)." />
 		<text name="tc_help_planning_7_title" text="Offrire lavori alle altre aziende" />
-		<text name="tc_help_planning_7" text="In multigiocatore, un lavoro sul tuo campo può essere offerto alle altre aziende: sceglilo quando crei il lavoro, oppure usa Offri lavoro su uno non assegnato. Viene suggerito un prezzo in base al valore del lavoro, e puoi chiedere meno o di più a passi del 10%. Ogni altra azienda riceve l'offerta nella posta in arrivo, da accettare o rifiutare senza trattativa, e lo fa la prima che accetta. A lavoro finito ti manda la fattura, e un mese dopo il denaro viene addebitato sul tuo conto, qualunque sia il tuo saldo. Se manca la scadenza, non si deve nulla. Se nessuno lo accetta (tutti rifiutano, oppure nessuno lo accetta entro mezzogiorno del giorno di scadenza), vieni avvisato e il lavoro torna a te. Ritira offerta ritira un'offerta che nessuno ha accettato. Accettare il lavoro offerto da un'altra azienda paga e dà reputazione come qualsiasi lavoro, ma il campo e la coltura sono suoi: non si prepara né si pulisce nulla, e una squadra assunta porta il raccolto ai suoi silos." />
+		<text name="tc_help_planning_7" text="In multigiocatore, un lavoro sul tuo campo può essere offerto alle altre aziende: sceglilo quando crei il lavoro, oppure usa Offri lavoro su uno non assegnato. Viene suggerito un prezzo in base al valore del lavoro, e puoi chiedere meno o di più a passi del 10%. Ogni altra azienda riceve l'offerta nella posta in arrivo, da accettare o rifiutare senza trattativa, e lo fa la prima che accetta. A lavoro finito ti manda la fattura, e un mese dopo il denaro viene addebitato sul tuo conto, qualunque sia il tuo saldo. Se manca la scadenza, non si deve nulla. Se nessuno lo accetta (tutti rifiutano, oppure nessuno lo accetta entro mezzogiorno del giorno di scadenza), vieni avvisato e il lavoro torna a te. Ritira offerta ritira un'offerta che nessuno ha accettato. Accettare il lavoro offerto da un'altra azienda paga e dà reputazione come qualsiasi lavoro, ma il campo e la coltura sono suoi: non si prepara né si pulisce nulla, e una squadra assunta porta il raccolto ai suoi silos. Una volta accettato, puoi annullarlo finché non ne è stato fatto il 5 per cento, pagando il lavoro fatto e un quarto del resto; dopo sei vincolato. L'azienda che lo fa può restituirlo in qualsiasi momento: ti paga il 15 per cento del prezzo, perde reputazione come se l'avesse mancato e non riceve nulla per il lavoro fatto. In entrambi i casi il lavoro torna a te." />
 		<text name="tc_help_allocating_title" text="Assegnazione di una squadra" />
 		<text name="tc_help_allocating_1" text="Per eseguire un lavoro, evidenzialo nella scheda Lavori e scegli Assegna. Scegli un operatore (o Fai da te) e le macchine da utilizzare: un trattore con attrezzo, una mietitrebbia con testata e, per la raccolta e il trasporto, un trattore da trasporto con rimorchio, oppure un camion con cassone proprio per il trasporto del raccolto. Una cisterna per liquami va con la barra di distribuzione o l'iniettore attraverso cui viene sparso: seleziona la cisterna e verrà agganciata anche quella. Allo stesso modo, una seminatrice montata su un erpice rotante va con il suo erpice: seleziona uno dei due e verrà agganciato anche l'altro." />
 		<text name="tc_help_allocating_2_title" text="Avvisi" />
@@ -2615,7 +2628,7 @@
 		<text name="tc_help_allocating_6_title" text="Assunzione del controllo" />
 		<text name="tc_help_allocating_6" text="Quando una squadra non riesce a terminare il lavoro, l'opzione &quot;Assunzione del controllo&quot; nei Dettagli lavoro ti assegna il lavoro così com'è, una volta che le loro macchine sono sul campo. La squadra torna a casa e le loro macchine rimangono sul posto, pronte per essere utilizzate e continuare il lavoro. In un lavoro di raccolta e trasporto, il trattore e il rimorchio vengono portati accanto alla mietitrebbia e il raccolto ancora sul campo è tuo da consegnare." />
 		<text name="tc_help_doItYourself_title" text="Lavoro in proprio" />
-		<text name="tc_help_doItYourself_1" text="Seleziona &quot;Lavora in proprio&quot; quando assegni un operatore per guidare un lavoro in autonomia, scegliendo le macchine che preferisci. Alcuni lavori sono riservati esclusivamente a te, e verrai considerato pienamente qualificato e certificato." />
+		<text name="tc_help_doItYourself_1" text="Seleziona &quot;Lavora in proprio&quot; quando assegni un operatore per guidare un lavoro in autonomia, scegliendo le macchine che preferisci. Alcuni lavori sono riservati esclusivamente a te, e verrai considerato pienamente qualificato e certificato. Se è il tuo personale a guidarne le macchine per te, il lavoro viene giudicato su di loro per il tempo in cui hanno guidato." />
 		<text name="tc_help_doItYourself_2_title" text="Il campo" />
 		<text name="tc_help_doItYourself_2" text="Come per un contratto del gioco base, le tue macchine lavorano sul campo assegnato solo finché il lavoro è in corso. Una volta terminato, il campo rimane a tua disposizione per un certo periodo (dieci minuti per impostazione predefinita, secondo l'impostazione &quot;Tempo di completamento&quot;) in modo che tu possa sistemare gli ultimi dettagli; dopodiché, tutto ciò che è rimasto incompiuto viene completato per te, come avviene nel gioco base per la conclusione dei contratti. Il campo di una squadra viene completato nel momento stesso in cui il loro lavoro è terminato." />
 		<text name="tc_help_doItYourself_3_title" text="Gli autisti della tua azienda" />
@@ -2682,7 +2695,7 @@
 		<text name="tc_help_skills_title" text="Competenze, crescita e formazione" />
 		<text name="tc_help_skills_1" text="Ogni lavoratore ha una velocità di lavoro, esperienza su trattori di piccole, medie e grandi dimensioni e una competenza specifica per ogni tipo di lavoro: raccolta, imballaggio, pascolo, lavorazione del terreno, semina, piantagione, cura delle colture e trasporto." />
 		<text name="tc_help_skills_2_title" text="Cosa fa una competenza" />
-		<text name="tc_help_skills_2" text="La competenza determina la velocità di lavoro, la qualità raggiunta e l'intensità di utilizzo delle macchine. Un lavoratore con un livello di competenza inferiore a quello richiesto per un lavoro può comunque svolgerlo, ma con una qualità inferiore e un'usura maggiore." />
+		<text name="tc_help_skills_2" text="La competenza determina la velocità di lavoro, la qualità raggiunta e l'intensità di utilizzo delle macchine. Un lavoratore con un livello di competenza inferiore a quello richiesto per un lavoro può comunque svolgerlo, ma con una qualità inferiore e un'usura maggiore. Chiunque può guidare un trattore di qualsiasi dimensione, ma chi ne ha guidati pochissimi di quella dimensione ha un punteggio basso. Diventare bravi su una dimensione dà un vantaggio sulla successiva." />
 		<text name="tc_help_skills_3_title" text="Crescita" />
 		<text name="tc_help_skills_3" text="I lavoratori migliorano con l'esperienza, sia sul lavoro che alla guida per conto dell'azienda, fino a raggiungere il loro pieno potenziale. I lavoratori più giovani crescono maggiormente; superata la mezza età, la crescita è pressoché nulla. I dipendenti soddisfatti crescono più velocemente." />
 		<text name="tc_help_skills_4_title" text="Certificato di irrorazione" />
@@ -2902,7 +2915,7 @@
 		<text name="tc_help_breakdowns_title" text="Guasti e favori" />
 		<text name="tc_help_breakdowns_1" text="La macchina di un agricoltore può guastarsi in un campo o nel suo cortile, e il proprietario desidera che venga riparata sul posto, oggi stesso. Il punto di riparazione è indicato sulla mappa." />
 		<text name="tc_help_breakdowns_2_title" text="Suddivisioni di campo" />
-		<text name="tc_help_breakdowns_2" text="Esci e ispeziona il macchinario, poi invia un preventivo dalla casella di posta come per un lavoro di riparazione in zona. Alcuni guasti richiedono solo una cassetta degli attrezzi; altri necessitano di un'officina mobile. Senza l'attrezzatura puoi comunque occupartene, ma un'officina mobile a noleggio si occuperà di quella parte a un prezzo concordato." />
+		<text name="tc_help_breakdowns_2" text="Esci e ispeziona il macchinario, poi invia un preventivo dalla casella di posta come per un lavoro di riparazione in zona. Alcuni guasti richiedono solo una cassetta degli attrezzi; altri necessitano di un'officina mobile. Senza l'attrezzatura puoi comunque occupartene, ma un'officina mobile a noleggio si occuperà di quella parte a un prezzo concordato. Un'officina mobile è un'attrezzatura che apre la schermata dell'officina: la cassetta degli attrezzi e il rimorchio di servizio di Advanced Damage System non lo sono, ma la Cassetta officina mobile del negozio sì." />
 		<text name="tc_help_breakdowns_3_title" text="Favori" />
 		<text name="tc_help_breakdowns_3" text="Un agricoltore potrebbe chiederti di montare un nuovo pezzo, come una batteria o un filtro dell'aria, su una delle sue macchine. Non c'è un prezzo da concordare: prendi un pezzo dal tuo magazzino o comprane uno, montalo a mano entro la fine della giornata e lui ti rimborserà il prezzo di listino entro il mese, mai in ritardo. È un gesto di cortesia." />
 		<text name="tc_help_lotInspections_title" text="Ispezioni di lotti all'asta" />

@@ -65,8 +65,12 @@ TheContractorStaff.SALARIED_SKILL_COUNT = 2
 -- Tractor experience is a ladder (small -> medium -> large), rolled the way
 -- growth would have built it (see rollTierCapability): the worker's biggest
 -- size comes from TOP_TIER_WEIGHTS, and every size below it is at
--- CERTIFY_THRESHOLD or more. Every candidate can drive a small tractor, at
--- MIN_SMALL_RATING or better (the user's call: no one is hired who can't).
+-- HEAD_START_THRESHOLD or more. Every candidate is rated on every size
+-- (213: a size never blocks, a low rating only costs quality and wear), at
+-- getTierFloor or better: small at MIN_SMALL_RATING (the user's call: no
+-- one is hired who can't drive one), the others at
+-- TheContractorWorker.TIER_FLOOR, or HEAD_START_RATING over a size at
+-- HEAD_START_THRESHOLD.
 TheContractorStaff.MIN_SMALL_RATING = 3
 TheContractorStaff.TOP_TIER_WEIGHTS = {
     { tier = "small", weight = 0.3 },
@@ -167,11 +171,10 @@ TheContractorStaff.GROWTH_POTENTIAL_MIN_ROLL = 0.4
 -- than GROWTH_EASY_MARGIN above it is easy work. A successful roll spends
 -- one growthPotential point on one stat, picked by GROWTH_WEIGHTS among
 -- those that can still move: +1 workSpeed, +1 on the operation skill used
--- (044) or +1 on the tractor tier driven. A tier reaching CERTIFY_THRESHOLD
--- also certifies the worker on the next tier up, starting at
--- CERTIFY_START_RATING, as part of the same growth (it's the same kind of
--- machine, only bigger). certify is only for a worker rolled before that
--- rule, already past the threshold with nothing above it.
+-- (044) or +1 on the tractor tier driven. A tier reaching
+-- HEAD_START_THRESHOLD also lifts the next tier up to HEAD_START_RATING if
+-- it's under that, as part of the same growth (it's the same kind of
+-- machine, only bigger: 213's head start).
 -- The stat is picked first, and the roll's chance is then multiplied by
 -- GROWTH_LEVEL_MULTIPLIERS for that stat's current value (capped at
 -- GROWTH_MAX_CHANCE), so the basics come quickly and the top of the scale
@@ -182,8 +185,7 @@ TheContractorStaff.GROWTH_POTENTIAL_MIN_ROLL = 0.4
 -- basics up.
 TheContractorStaff.GROWTH_BASE_CHANCE = 0.3
 TheContractorStaff.GROWTH_MAX_CHANCE = 0.9
--- Indexed by the stat's current value (growing from 1 is [1]). A new
--- certification (certify) has no current value and uses 1.
+-- Indexed by the stat's current value (growing from 1 is [1]).
 TheContractorStaff.GROWTH_LEVEL_MULTIPLIERS = { 3, 2.5, 1.8, 1.3, 1, 0.8, 0.6, 0.45, 0.3 }
 TheContractorStaff.GROWTH_FREE_BELOW = 3
 TheContractorStaff.GROWTH_QUALITY_REFERENCE = 0.85
@@ -191,13 +193,12 @@ TheContractorStaff.GROWTH_QUALITY_MAX = 1.15
 TheContractorStaff.GROWTH_STRETCH_MULTIPLIER = 1.5
 TheContractorStaff.GROWTH_EASY_MULTIPLIER = 0.5
 TheContractorStaff.GROWTH_EASY_MARGIN = 2
-TheContractorStaff.CERTIFY_THRESHOLD = 7
-TheContractorStaff.CERTIFY_START_RATING = 2
+TheContractorStaff.HEAD_START_THRESHOLD = 7
+TheContractorStaff.HEAD_START_RATING = 2
 TheContractorStaff.GROWTH_WEIGHTS = {
     skill = 0.35,
     tier = 0.3,
     workSpeed = 0.2,
-    certify = 0.15,
 }
 
 -- Sickness (031). Every worker gets a hidden 0-1 sicknessPropensity at
@@ -400,18 +401,6 @@ function TheContractorStaff:getAvailableWorkers(farmId)
     return result
 end
 
--- tier is "small"/"medium"/"large" (009), or nil for jobs whose equipment
--- carries no size tier at all (every worker qualifies then).
-function TheContractorStaff:getWorkersCapableOfTier(farmId, tier)
-    local result = {}
-    for _, worker in ipairs(self:getRoster(farmId)) do
-        if worker:isCapableOfTier(tier) then
-            table.insert(result, worker)
-        end
-    end
-    return result
-end
-
 -- The pool any farm can currently hire from (017's Staff UI browse list).
 -- 171: farmId (optional) leaves out the candidates kept for another farm
 -- (the show's careers stand); without it, every candidate. 201: never the
@@ -510,52 +499,79 @@ local function rollTopTier(experience, scaleTiers)
     return TheContractorStaff.TOP_TIER_WEIGHTS[1].tier
 end
 
--- See TOP_TIER_WEIGHTS. Sizes below the top one are CERTIFY_THRESHOLD-10
--- (reaching the threshold is what qualified them for the next). The top
+-- See TOP_TIER_WEIGHTS. Sizes below the top one are HEAD_START_THRESHOLD-10
+-- (reaching the threshold is what gave them a start on the next). The top
 -- one is no better than the size below it, and under the threshold unless
--- it's the biggest there is - reaching it would have qualified them for the
--- next size up. 175: scale is a farmingScale key (the setting's if nil).
+-- it's the biggest there is. Sizes above the top one are at their floor
+-- (213, getTierFloor). 175: scale is a farmingScale key (the setting's if
+-- nil).
 function TheContractorStaff.rollTierCapability(experience, scale)
     local tierCapability = {}
     local scaleTiers = TheContractorStaff.FARMING_SCALE_TIERS[scale or TheContractorStaff.getFarmingScale()]
     local topTier = rollTopTier(experience or 1, scaleTiers)
     local largeRatingRolls = scaleTiers ~= nil and scaleTiers.largeRatingRolls or 1
 
-    local threshold, maxRating = TheContractorStaff.CERTIFY_THRESHOLD, TheContractorWorker.MAX_SKILL
+    local threshold, maxRating = TheContractorStaff.HEAD_START_THRESHOLD, TheContractorWorker.MAX_SKILL
     local below = nil
+    local aboveTop = false
     for _, tier in ipairs(TheContractorWorker.TIERS) do
-        if tier == topTier then
+        if aboveTop then
+            tierCapability[tier] = TheContractorStaff.getTierFloor(tierCapability, tier)
+        elseif tier == topTier then
             local cap = below or maxRating
             if TheContractorStaff.getNextTier(tier) ~= nil then
                 cap = math.min(cap, threshold - 1)
             end
             local rolls = tier == "large" and largeRatingRolls or 1
-            local floor = tier == TheContractorWorker.TIERS[1] and TheContractorStaff.MIN_SMALL_RATING or 1
+            local floor = TheContractorStaff.getTierFloor(tierCapability, tier)
             local rating = floor
             for _ = 1, rolls do
                 rating = math.max(rating, math.random(floor, cap))
             end
             tierCapability[tier] = rating
-            break
+            aboveTop = true
+        else
+            tierCapability[tier] = math.random(threshold, maxRating)
+            below = tierCapability[tier]
         end
-        tierCapability[tier] = math.random(threshold, maxRating)
-        below = tierCapability[tier]
     end
     return tierCapability
 end
 
--- See MIN_SMALL_RATING: raises a small rating under it (or none at all)
--- to it, for a save from before the minimum. Whether it changed anything.
--- A size above small needs small at CERTIFY_THRESHOLD already, so the
--- ladder still holds.
-function TheContractorStaff.applyMinSmallRating(tierCapability)
-    local small = TheContractorWorker.TIERS[1]
-    local rating = tierCapability[small]
-    if rating ~= nil and rating >= TheContractorStaff.MIN_SMALL_RATING then
-        return false
+-- 213: the least a worker can be rated on `tier`, given their ratings on
+-- the sizes below it: MIN_SMALL_RATING for small, HEAD_START_RATING over a
+-- size at HEAD_START_THRESHOLD or more, else TheContractorWorker.TIER_FLOOR.
+function TheContractorStaff.getTierFloor(tierCapability, tier)
+    local tiers = TheContractorWorker.TIERS
+    if tier == tiers[1] then
+        return TheContractorStaff.MIN_SMALL_RATING
     end
-    tierCapability[small] = TheContractorStaff.MIN_SMALL_RATING
-    return true
+    for i, t in ipairs(tiers) do
+        if t == tier then
+            local below = tierCapability[tiers[i - 1]]
+            if below ~= nil and below >= TheContractorStaff.HEAD_START_THRESHOLD then
+                return TheContractorStaff.HEAD_START_RATING
+            end
+            break
+        end
+    end
+    return TheContractorWorker.TIER_FLOOR
+end
+
+-- 213: raises every size under its floor (getTierFloor, smallest first so
+-- a raised size's head start counts), or with no rating at all, to it -
+-- for a save from before the floors. Whether it changed anything.
+function TheContractorStaff.applyTierFloors(tierCapability)
+    local changed = false
+    for _, tier in ipairs(TheContractorWorker.TIERS) do
+        local floor = TheContractorStaff.getTierFloor(tierCapability, tier)
+        local rating = tierCapability[tier]
+        if rating == nil or rating < floor then
+            tierCapability[tier] = floor
+            changed = true
+        end
+    end
+    return changed
 end
 
 -- 044: see SKILL_BASE_MIN/SPECIALISM_MIN above, and 157's YOUNG_ limits.
@@ -618,9 +634,10 @@ function TheContractorStaff.getSalary(workSpeed, tierCapability, skills, adsSkil
     local exponent = TheContractorStaff.SALARY_RATING_EXPONENT
     local salary = TheContractorStaff.BASE_SALARY + workSpeed ^ exponent * TheContractorStaff.SALARY_PER_WORK_SPEED
 
+    -- 213: a size at the floor everyone has is worth nothing.
     for _, tier in ipairs(TheContractorWorker.TIERS) do
         local rating = tierCapability[tier]
-        if rating ~= nil then
+        if rating ~= nil and rating > TheContractorWorker.TIER_FLOOR then
             salary = salary + rating ^ exponent * TheContractorStaff.SALARY_PER_TIER_POINT
         end
     end
@@ -662,8 +679,7 @@ end
 function TheContractorStaff.formatTierCapability(tierCapability)
     local parts = {}
     for _, tier in ipairs(TheContractorWorker.TIERS) do
-        local rating = tierCapability[tier]
-        table.insert(parts, tier .. "=" .. (rating ~= nil and tostring(rating) or "none"))
+        table.insert(parts, tier .. "=" .. tostring(tierCapability[tier] or TheContractorWorker.TIER_FLOOR))
     end
     return table.concat(parts, ", ")
 end
@@ -1812,14 +1828,17 @@ function TheContractorStaff:boostWorker(farmId, workerId, stat, jobId)
 end
 
 -- Sets a grown stat and tells everyone. A tier reaching the threshold
--- qualifies them on the next one up too, for the same point (see
+-- lifts the next one up to its head start too, for the same point (see
 -- GROWTH_WEIGHTS above). `jobId` as growWorker's.
 function TheContractorStaff:raiseWorkerStat(farmId, worker, stat, value, jobId)
     self:announceGrowth(farmId, worker, stat, value, jobId)
 
     local nextTier = TheContractorStaff.getNextTier(stat)
-    if nextTier ~= nil and value >= TheContractorStaff.CERTIFY_THRESHOLD and not worker:isCapableOfTier(nextTier) then
-        self:announceGrowth(farmId, worker, nextTier, TheContractorStaff.CERTIFY_START_RATING, jobId)
+    if nextTier ~= nil then
+        local floor = TheContractorStaff.getTierFloor(worker.tierCapability, nextTier)
+        if worker:getTierCapability(nextTier) < floor then
+            self:announceGrowth(farmId, worker, nextTier, floor, jobId)
+        end
     end
 end
 
@@ -1862,17 +1881,8 @@ function TheContractorStaff.pickGrowth(worker, tier, rating, skill, freeOnly)
         table.insert(options, { stat = skill, value = worker:getSkill(skill) + 1, weight = weights.skill })
     end
 
-    if rating ~= nil then
-        if rating < TheContractorWorker.MAX_WORK_SPEED then
-            table.insert(options, { stat = tier, value = rating + 1, weight = weights.tier })
-        end
-
-        local nextTier = TheContractorStaff.getNextTier(tier)
-        if rating >= TheContractorStaff.CERTIFY_THRESHOLD and nextTier ~= nil and
-                not worker:isCapableOfTier(nextTier) then
-            table.insert(options, { stat = nextTier, value = TheContractorStaff.CERTIFY_START_RATING,
-                weight = weights.certify })
-        end
+    if rating ~= nil and rating < TheContractorWorker.MAX_SKILL then
+        table.insert(options, { stat = tier, value = rating + 1, weight = weights.tier })
     end
 
     if freeOnly then
@@ -2098,12 +2108,9 @@ function TheContractorStaff.writeWorker(streamId, worker)
     streamWriteString(streamId, worker.gender)
     TCWorkerAppearance.writeStream(streamId, worker.appearance)
 
+    -- 213: every worker has every size.
     for _, tier in ipairs(TheContractorWorker.TIERS) do
-        local rating = worker.tierCapability[tier]
-        streamWriteBool(streamId, rating ~= nil)
-        if rating ~= nil then
-            streamWriteInt32(streamId, rating)
-        end
+        streamWriteUInt8(streamId, worker:getTierCapability(tier))
     end
 
     -- 044: every worker has every skill.
@@ -2155,9 +2162,7 @@ function TheContractorStaff.readWorker(streamId)
 
     local tierCapability = {}
     for _, tier in ipairs(TheContractorWorker.TIERS) do
-        if streamReadBool(streamId) then
-            tierCapability[tier] = streamReadInt32(streamId)
-        end
+        tierCapability[tier] = streamReadUInt8(streamId)
     end
 
     local skills = {}
@@ -2262,10 +2267,7 @@ function TheContractorStaff.writeWorkerXML(xmlFile, key, worker)
     end
 
     for _, tier in ipairs(TheContractorWorker.TIERS) do
-        local rating = worker.tierCapability[tier]
-        if rating ~= nil then
-            setXMLInt(xmlFile, key .. "#tier" .. tier, rating)
-        end
+        setXMLInt(xmlFile, key .. "#tier" .. tier, worker:getTierCapability(tier))
     end
 
     for _, skill in ipairs(TheContractorWorker.SKILLS) do
@@ -2310,9 +2312,9 @@ function TheContractorStaff.readWorkerXML(xmlFile, key, farmId)
     for _, tier in ipairs(TheContractorWorker.TIERS) do
         tierCapability[tier] = getXMLInt(xmlFile, key .. "#tier" .. tier)
     end
-    if TheContractorStaff.applyMinSmallRating(tierCapability) then
-        TCLog.info("TheContractor: worker %s raised to the small tractor minimum (%d) on load",
-            tostring(id), TheContractorStaff.MIN_SMALL_RATING)
+    if TheContractorStaff.applyTierFloors(tierCapability) then
+        TCLog.info("TheContractor: worker %s raised to the tractor size floors on load (%s)", tostring(id),
+            TheContractorStaff.formatTierCapability(tierCapability))
     end
 
     -- 044: a worker saved before 044 has no skills - roll them now, as if

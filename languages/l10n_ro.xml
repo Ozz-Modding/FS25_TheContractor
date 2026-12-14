@@ -271,6 +271,17 @@
 		<text name="tc_postJob_problemNotOpen" text="Oferta nu mai este deschisă." />
 		<text name="tc_postJob_problemNotAsked" text="Oferta nu ți-a fost făcută ție sau ai răspuns deja." />
 		<text name="tc_postJob_problemPrice" text="Prețul nu este unul dintre treptele oferite." />
+		<text name="tc_postJob_callOffButton" text="Anulează" />
+		<text name="tc_postJob_handBackButton" text="Returnează" />
+		<text name="tc_postJob_callOffConfirm" text="Anulezi %s pe câmpul %s? %s a făcut %d%% din ea. Le plătești acum %s pentru munca făcută și o taxă de %s pentru rest, iar lucrarea revine la tine." />
+		<text name="tc_postJob_handBackConfirm" text="Returnezi %s pe câmpul %s către %s? Le plătești acum o taxă de %s, nu primești nimic pentru munca făcută și pierzi reputație ca și cum ai fi ratat-o." />
+		<text name="tc_postJob_noteTakenCallOff" text="O altă companie o face. Până face %d%%, o poți anula, plătind munca făcută și %d%% din rest. Îți trimite factura după ce termină, iar suma se ia din contul tău o lună mai târziu." />
+		<text name="tc_postJob_calledOffByPosterNotice" text="%s a anulat %s pe câmpul său %s și ți-a plătit %s." />
+		<text name="tc_postJob_handedBackTitle" text="%s ți-a returnat lucrarea" />
+		<text name="tc_postJob_handedBackBody" text="%s a returnat %s pe câmpul tău %s și ți-a plătit o taxă de %s. Revine la tine." />
+		<text name="tc_postJob_problemNotTaken" text="Lucrarea nu este făcută de altă companie." />
+		<text name="tc_postJob_problemTooFar" text="Este prea avansată ca să mai fie anulată." />
+		<text name="tc_postJob_problemNotPosted" text="Nu mai este o lucrare publicată de altă companie." />
 		<text name="tc_summary_line" text="%s pe teren %s, %s, combustibil %s (%.0f l), calitate %d%%" />
 		<text name="tc_summary_duration" text="%dh %02dm" />
 		<text name="tc_overview_currentJobsHeading" text="Lucrări curente" />
@@ -496,6 +507,8 @@
 		<text name="finance_tcJobPayout" text="Plata lucrărilor" />
 		<text name="tc_moneyType_contractWork" text="Lucrări contractate" />
 		<text name="finance_tcContractWork" text="Lucrări contractate" />
+		<text name="tc_moneyType_callOffFee" text="Taxe de anulare" />
+		<text name="finance_tcCallOffFee" text="Taxe de anulare" />
 		<text name="tc_moneyType_overheads" text="Cheltuieli generale de afaceri" />
 		<text name="finance_tcOverheads" text="Cheltuieli generale de afaceri" />
 		<text name="tc_moneyType_claims" text="Cereri de despăgubire" />
@@ -644,7 +657,6 @@
 		<text name="tc_staff_detailComingIn" text="În timpul %s, activ până la %s" />
 		<text name="tc_staff_detailOnUntil" text="Activ până la %s" />
 		<text name="tc_growth_improved" text="%s îmbunătățit: %s %d până la %d" />
-		<text name="tc_growth_certified" text="%s este acum certificat pe %s" />
 		<text name="tc_growth_stat_workSpeed" text="viteză de lucru" />
 		<text name="tc_growth_stat_small" text="tractoare mici" />
 		<text name="tc_growth_stat_medium" text="tractoare medii" />
@@ -994,7 +1006,6 @@
 		<text name="tc_showWorker_problemAway" text="Muncitorul respectiv este în concediu sau în curs de instruire în ziua spectacolului." />
 		<text name="tc_showWorker_problemLeaving" text="Muncitorul respectiv și-a depus demisia." />
 		<text name="tc_showWorker_problemSkill" text="Muncitorul respectiv nu este suficient de priceput la aratul solului pentru a ara într-un meci." />
-		<text name="tc_showWorker_problemTractor" text="Muncitorul respectiv nu are experiență cu tractoare de mărimea celui împrumutat pentru meci." />
 		<text name="tc_showWorker_problemNotEntered" text="Nu ați introdus niciun lucrător." />
 		<text name="tc_showWorker_problemLateClosed" text="Înregistrările pentru ziua respectivă s-au închis: un lucrător trebuie să înceapă lucrul până la prânz pentru a-și primi timpul." />
 		<text name="tc_showWorker_problemHasPlot" text="Compania dumneavoastră are deja o parcelă: o parcelă o companie." />
@@ -1612,6 +1623,9 @@
 		<text name="tc_breakdown_location" text="%s, Câmp %s" />
 		<text name="tc_breakdown_kit_toolBox" text="Cutie de scule sau atelier mobil" />
 		<text name="tc_breakdown_kit_mobile" text="Atelier mobil" />
+		<text name="tc_breakdown_mobileNote" text="O defecțiune pe câmp poate fi reparată întotdeauna pe loc. Un atelier mobil este un anumit echipament care deschide ecranul atelierului: trusa de scule și remorca de service din Advanced Damage System nu sunt ateliere mobile. The Contractor vinde propria Trusă de atelier mobil, sau încearcă un mod precum Portable Service Kit sau Field Service Trailer." />
+		<text name="tc_mobileWorkshop_name" text="Trusă de atelier mobil" />
+		<text name="tc_mobileWorkshop_function" text="Deschide ecranul atelierului pentru utilajele din jurul ei, oriunde o pui. Contează ca atelier mobil la defecțiunile de pe câmp." />
 		<text name="tc_breakdown_chipBrokenDown" text="Depanare" />
 		<text name="tc_breakdown_acceptedInfo" text="Clientul a fost de acord: %s pentru %s. Este la %s, marcat pe hartă. Reparați-l acolo înainte de sfârșitul zilei: fila Atelier are o listă de verificare." />
 		<text name="tc_breakdown_missedNotification" text="Lucrare eșuată: utilajul defect al unui client nu a fost reparat la timp și a fost recuperat." />
@@ -1824,7 +1838,6 @@
 		<text name="tc_supplies_or" text=" sau " />
 		<text name="tc_supplies_noticeOne" text="Din %s: o lucrare este în așteptare până când reaprovizionați." />
 		<text name="tc_supplies_noticeMany" text="Din %s: %d lucrările sunt în așteptare până când reaprovizionați." />
-		<text name="tc_allocation_blockedWarning" text="%s nu este certificat pe %s." />
 		<text name="tc_allocation_notCertifiedWarning" text="%s nu deține un certificat %s. Înscrie-l la un curs din secțiunea Personal." />
 		<text name="tc_allocation_filledHarvesterWarning" text="%s încă are %s în rezervor. Golește-l înainte de a pleca la serviciu." />
 		<text name="tc_allocation_needsServiceWarning" text="%s are nevoie de o revizie înainte ca un muncitor să-l scoată." />
@@ -2601,7 +2614,7 @@
 		<text name="tc_help_planning_6_title" text="Propriile tale câmpuri" />
 		<text name="tc_help_planning_6" text="Lucrare nouă îți pune personalul și utilajele la lucru pe unul dintre câmpurile tale. Alege câmpul, lucrarea (orice poate primi în următorul an: semănatul în lunile culturii, recoltarea unei culturi care încă crește de când ar trebui să fie gata), cultura de semănat, cel mai devreme început și termenul. Se alocă la fel ca orice altă lucrare, dar nimeni nu plătește și nimeni nu e dezamăgit: fără reputație, fără client și fără scor de calitate, și nu se pierde nimic dacă nu e gata la timp. Echipa ajunge și se întoarce mai repede, iar muncitorii tot învață. O echipă angajată duce recolta la silozurile tale și se oprește când sunt pline. Pe câmp nu se face nimic înainte: o lucrare cu întorcătorul de fân sau cu presa de balotat are nevoie ca brazda să fie deja acolo. Aratul și cultivatorul se pot face oricând, chiar și peste o cultură coaptă, iar fertilizarea sau amendarea cu var până când câmpul e la maxim, deși îngrășământul nu prinde pe o cultură coaptă, nici varul pe una în creștere. Anulați lucrarea elimină una care nu este încă alocată (Gestionează lucrarea, când ar putea fi și oferită)." />
 		<text name="tc_help_planning_7_title" text="Oferirea lucrărilor altor companii" />
-		<text name="tc_help_planning_7" text="În multiplayer, o lucrare pe propriul câmp poate fi oferită celorlalte companii: alege asta când creezi lucrarea sau folosește Oferă lucrarea pentru una care nu este alocată. Prețul este sugerat după cât valorează lucrarea și poți cere mai puțin sau mai mult în pași de 10%. Fiecare altă companie primește oferta în Inbox, ca să o accepte sau să o refuze, fără negociere, iar o face prima care acceptă. După ce termină îți trimite factura, iar o lună mai târziu banii se iau din contul tău, indiferent de sold. Dacă ratează termenul, nu se datorează nimic. Dacă nimeni nu o preia (toți refuză, sau nimeni nu o preia până la prânz în ziua termenului), ești anunțat și lucrarea revine la tine. Retrage oferta retrage una pe care nimeni nu a acceptat-o. Preluarea lucrării oferite de altă companie aduce bani și reputație ca orice lucrare, dar câmpul și cultura sunt ale lor: nu se pregătește și nu se curăță nimic, iar o echipă angajată duce recolta la silozurile lor." />
+		<text name="tc_help_planning_7" text="În multiplayer, o lucrare pe propriul câmp poate fi oferită celorlalte companii: alege asta când creezi lucrarea sau folosește Oferă lucrarea pentru una care nu este alocată. Prețul este sugerat după cât valorează lucrarea și poți cere mai puțin sau mai mult în pași de 10%. Fiecare altă companie primește oferta în Inbox, ca să o accepte sau să o refuze, fără negociere, iar o face prima care acceptă. După ce termină îți trimite factura, iar o lună mai târziu banii se iau din contul tău, indiferent de sold. Dacă ratează termenul, nu se datorează nimic. Dacă nimeni nu o preia (toți refuză, sau nimeni nu o preia până la prânz în ziua termenului), ești anunțat și lucrarea revine la tine. Retrage oferta retrage una pe care nimeni nu a acceptat-o. Preluarea lucrării oferite de altă companie aduce bani și reputație ca orice lucrare, dar câmpul și cultura sunt ale lor: nu se pregătește și nu se curăță nimic, iar o echipă angajată duce recolta la silozurile lor. Odată preluată, o poți anula până se face 5 la sută din ea, plătind munca făcută și un sfert din rest; după aceea ești angajat. Compania care o face o poate returna oricând: îți plătește 15 la sută din preț, pierde reputație ca și cum ar fi ratat-o și nu primește nimic pentru munca făcută. Oricum ar fi, lucrarea revine la tine." />
 		<text name="tc_help_allocating_title" text="Alocarea unei echipe" />
 		<text name="tc_help_allocating_1" text="Pentru a finaliza o sarcină, evidențiați-o în fila Lucrări și alegeți Alocare. Alegeți un muncitor (sau Do It Myself) și mașinile pe care le veți lua: un tractor și un utilaj, o combină de recoltat și un heder, iar pentru recoltare și transport, un tractor și o remorcă de transport sau, în schimb, un camion cu propria platformă care preia recolta. Un rezervor de îngrășământ este prevăzut cu bara de împrăștiere sau injectorul prin care este împrăștiat: alegeți rezervorul și cel atașat la acesta vine și el. În mod similar, o semănătoare care se montează pe o grapă rotativă este prevăzută cu grapa sa: alegeți oricare dintre ele și vine și cealaltă." />
 		<text name="tc_help_allocating_2_title" text="Avertismente" />
@@ -2615,7 +2628,7 @@
 		<text name="tc_help_allocating_6_title" text="Preluare" />
 		<text name="tc_help_allocating_6" text="Când o echipă nu poate termina, secțiunea Preluare din Detalii Lucrare îți predă lucrarea acolo unde se află, odată ce utilajele lor sunt pe câmp. Echipa se îndreaptă spre casă, iar utilajele lor rămân acolo unde sunt pentru ca tu să poți urca și să continui. Într-o lucrare de recoltare și transport, tractorul și remorca lor sunt aduse lângă combină, iar recolta încă pe câmp este a ta pentru a o livra." />
 		<text name="tc_help_doItYourself_title" text="Fă-o singur" />
-		<text name="tc_help_doItYourself_1" text="Alege „Fă-o singur” atunci când aloci munca pentru a conduce un job singur, cu propria ta alegere de mașini. Unele joburi sunt doar pentru tine și ești tratat ca fiind complet calificat și certificat." />
+		<text name="tc_help_doItYourself_1" text="Alege „Fă-o singur” atunci când aloci munca pentru a conduce un job singur, cu propria ta alegere de mașini. Unele joburi sunt doar pentru tine și ești tratat ca fiind complet calificat și certificat. Dacă angajații tăi conduc utilajele în locul tău, jobul este judecat după ei pentru timpul cât au condus." />
 		<text name="tc_help_doItYourself_2_title" text="Câmpul" />
 		<text name="tc_help_doItYourself_2" text="Ca și în cazul unui contract de joc de bază, utilajele tale lucrează câmpul lucrării doar cât timp aceasta este în desfășurare. Odată ce este terminată, câmpul îți rămâne deschis pentru o perioadă (zece minute în mod implicit, setarea Timp de finalizare), astfel încât să poți curăța ultimele părți; după aceea, tot ce a mai rămas neterminat este finalizat pentru tine, așa cum jocul de bază își termină contractele. Câmpul unei echipe este finalizat în momentul în care lucrarea lor este finalizată." />
 		<text name="tc_help_doItYourself_3_title" text="Șoferii companiei dvs." />
@@ -2682,7 +2695,7 @@
 		<text name="tc_help_skills_title" text="Competențe, dezvoltare și instruire" />
 		<text name="tc_help_skills_1" text="Fiecare lucrător are o viteză de lucru, experiență pe tractoare mici, medii și mari și o competență pentru fiecare tip de muncă: recoltare, balotare, pășune, arat, semănat, plantat, îngrijirea culturilor și transport." />
 		<text name="tc_help_skills_2_title" text="Ce competență are" />
-		<text name="tc_help_skills_2" text="Competența stabilește cât de repede lucrează, calitatea pe care o ating și cât de mult solicită utilajele. Un lucrător sub nivelul de calificare necesar pentru o sarcină o poate face în continuare, dar se așteaptă la o calitate mai scăzută și la o uzură suplimentară." />
+		<text name="tc_help_skills_2" text="Competența stabilește cât de repede lucrează, calitatea pe care o ating și cât de mult solicită utilajele. Un lucrător sub nivelul de calificare necesar pentru o sarcină o poate face în continuare, dar se așteaptă la o calitate mai scăzută și la o uzură suplimentară. Oricine poate conduce un tractor de orice mărime, dar cine abia a condus unul de acea mărime are un calificativ mic pe el. Dacă devine bun pe o mărime, pornește cu un avans pe următoarea." />
 		<text name="tc_help_skills_3_title" text="Creștere" />
 		<text name="tc_help_skills_3" text="Lucrătorii se îmbunătățesc odată cu experiența, la locul de muncă și atunci când conduc pentru dumneavoastră, până la potențialul lor. Tinerii muncitori cresc cel mai mult; după vârsta mijlocie, abia dacă cresc deloc. Personalul fericit crește mai repede." />
 		<text name="tc_help_skills_4_title" text="Certificat de pulverizare" />
@@ -2902,7 +2915,7 @@
 		<text name="tc_help_breakdowns_title" text="Defecțiuni și avantaje" />
 		<text name="tc_help_breakdowns_1" text="Mașina unui fermier se poate defecta pe un câmp sau în curtea sa, iar acesta dorește să fie reparată acolo unde se află, astăzi. Este marcată pe harta ta." />
 		<text name="tc_help_breakdowns_2_title" text="Defecțiuni pe câmp" />
-		<text name="tc_help_breakdowns_2" text="Ieșiți și inspectați-l, apoi faceți o estimare din Inbox ca pentru o lucrare în zonă de reparații. Unele defecțiuni necesită doar o trusă de scule; altele necesită un atelier mobil. Puteți totuși să preluați trusa, dar un atelier mobil angajat face acea piesă la prețul lor." />
+		<text name="tc_help_breakdowns_2" text="Ieșiți și inspectați-l, apoi faceți o estimare din Inbox ca pentru o lucrare în zonă de reparații. Unele defecțiuni necesită doar o trusă de scule; altele necesită un atelier mobil. Puteți totuși să preluați trusa, dar un atelier mobil angajat face acea piesă la prețul lor. Un atelier mobil este un echipament care deschide ecranul atelierului: trusa de scule și remorca de service din Advanced Damage System nu sunt, dar Trusa de atelier mobil din magazin este." />
 		<text name="tc_help_breakdowns_3_title" text="Favoruri" />
 		<text name="tc_help_breakdowns_3" text="Un fermier vă poate cere să montați o piesă nouă, cum ar fi o baterie sau un filtru de aer, pe una dintre mașinile lor. Nu există un preț de convenit: luați o piesă din stocul dvs. sau cumpărați una, montați-o manual înainte de sfârșitul zilei și vă vor rambursa prețul de listă în cursul lunii, niciodată cu întârziere. Se face pentru bunăvoință." />
 		<text name="tc_help_lotInspections_title" text="Inspecții ale lotului de licitație" />
