@@ -1,8 +1,8 @@
 -- 113: each farm's relationship with each customer (110's farmers and the
--- official) - what moves it through the real Jobs (declined, lapsed, walked
--- away in negotiation, completed by quality, missed), pursuing an invoice,
+-- official) - what moves it through the real Jobs (declined, lapsed, a
+-- quote refused (214), completed by quality, missed), pursuing an invoice,
 -- the monthly drift, the clamp, the save and the stream; what it changes
--- (014's tolerance, 011's field weights and refusals); and a customer's
+-- (214's expectation, 011's field weights and refusals); and a customer's
 -- hidden pay habit on the real Finances' invoices.
 
 local function setup()
@@ -26,7 +26,6 @@ local function setup()
     g_currentMission.environment = { currentMonotonicDay = 10, daysPerPeriod = 1, plannedDaysPerPeriod = 1,
         currentYear = 1, currentPeriod = 1, currentDayInPeriod = 1 }
 
-    world:load("src/business/Negotiation.lua")
     world:load("src/business/Job.lua")
     world:load("src/business/Jobs.lua")
 
@@ -42,13 +41,14 @@ local function setup()
     local relationships = world:addRelationships()
 
     -- An offer from customer 5 (or customerId, 0 for nobody) on field 4,
-    -- due on day 12.
+    -- due on day 12, its customer expecting the going rate and paying up to
+    -- 10% over it (214).
     function world:addOffer(id, customerId)
         local job = TheContractorJob.new(id, 1, "plow", 4, 1, 1, 1, 1000)
         customerId = customerId or 5
         job.customerId = customerId ~= 0 and customerId or nil
         job.deadlineDay = 12
-        job.eagerness = 100
+        job.quote = { expectation = 0, ceiling = 0.10, read = 0, urgency = {} }
         tc.Jobs.jobsByFarm[1] = tc.Jobs.jobsByFarm[1] or {}
         tc.Jobs.jobsByFarm[1][id] = job
         return job
@@ -57,7 +57,7 @@ local function setup()
     return world, relationships, tc
 end
 
-test("declining, letting an offer lapse and walking away in negotiation cost different amounts", function()
+test("declining, letting an offer lapse and a refused quote cost different amounts", function()
     local world, relationships, tc = setup()
     local R = TheContractorRelationships
 
@@ -70,11 +70,10 @@ test("declining, letting an offer lapse and walking away in negotiation cost dif
     tc.Jobs:onDayChanged()
     assertEquals(relationships:getScore(1, 5), -R.DECLINED_LOSS - R.LAPSED_LOSS, "left to lapse")
 
+    -- 214: 15 points over what they expected: 3 steps of the knock.
     world:addOffer(3)
-    local outcome = tc.Jobs:proposeCounterOffer(1, 3, 5000)
-    assertEquals(outcome, TheContractorNegotiation.OUTCOME.REJECTED)
-    assertEquals(relationships:getScore(1, 5), -R.DECLINED_LOSS - R.LAPSED_LOSS - R.WALKED_AWAY_LOSS,
-        "they walked away")
+    assertEquals(tc.Jobs:proposeQuote(1, 3, 0.15), TheContractorQuotes.OUTCOME.REFUSED)
+    assertEquals(relationships:getScore(1, 5), -R.DECLINED_LOSS - R.LAPSED_LOSS - 3, "refused, by the gap")
     assertEquals(relationships:getScore(2, 5), 0, "another farm's is untouched")
 end)
 
@@ -233,19 +232,18 @@ test("good relationships weigh a customer's fields up, poor ones down", function
         0.0001)
 end)
 
-test("a good relationship leaves more room for a counter-offer, a poor one less", function()
+test("214: a good relationship raises what a customer expects to pay, a poor one lowers it", function()
     local world, relationships = setup()
-    -- Standing 0, full eagerness: +5% on the 1000 offer when neutral.
-    local neutral = world:addOffer(1, 5)
-    local good = world:addOffer(2, 6)
-    local poor = world:addOffer(3, 7)
     relationships:adjust(1, 6, 100)
     relationships:adjust(1, 7, -100)
-
-    local OUTCOME = TheContractorNegotiation.OUTCOME
-    assertEquals((TheContractorNegotiation.resolveCounterOffer(neutral, 1070)), OUTCOME.COUNTERED)
-    assertEquals((TheContractorNegotiation.resolveCounterOffer(good, 1070)), OUTCOME.ACCEPTED)
-    assertEquals((TheContractorNegotiation.resolveCounterOffer(poor, 1070)), OUTCOME.REJECTED)
+    local function expects(customerId)
+        local job = world:addOffer(customerId, customerId)
+        TheContractorQuotes.setUpOffer(job, function() return 0.5 end)
+        return job.quote.expectation
+    end
+    local neutral, good, poor = expects(5), expects(6), expects(7)
+    assertNear(good - neutral, TheContractorQuotes.RELATIONSHIP_SWING, 0.0001, "the best")
+    assertNear(neutral - poor, TheContractorQuotes.RELATIONSHIP_SWING, 0.0001, "the worst")
 end)
 
 test("relationships survive a save and a client join, and a new company starts afresh", function()

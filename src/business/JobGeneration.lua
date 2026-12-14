@@ -172,8 +172,12 @@ TheContractorJobGeneration_mt = Class(TheContractorJobGeneration)
 --                    ground work (bale wrap, deliveries, fly-tipping).
 --   favour           116: a workshop job on a farmer's own machine, a part
 --                    to fit as a favour (TheContractorFarmerFavours):
---                    accepted as it stands, never negotiated, the farmer
+--                    accepted as it stands, never quoted for, the farmer
 --                    its customer.
+--   fixedPrice       214: accepted or declined as it stands, never quoted
+--                    for (TheContractorQuotes.isQuotedJob): council work, a
+--                    favour, a yard job, a refuel, an inspection's fee, a
+--                    spill of the farm's own.
 --   yardDelivery     a job in a farmer's yard, the farmer its customer: 124's
 --                    bales taken there and put down in a marked area
 --                    (job.yardDelivery, TheContractorYardBales), or 126's
@@ -289,12 +293,12 @@ TheContractorJobGeneration.JOB_TYPES = {
     -- 148: the same on a road's verge, for the council (the local
     -- official, as an offField job). Its field only names where it is.
     flyTippingRoadside = { serverMeasured = true, playerOnly = true, noEquipment = true, offField = true,
-        rewardPerItem = 300, reputationPerItem = 1, declineReputation = 3,
+        rewardPerItem = 300, reputationPerItem = 1, declineReputation = 3, fixedPrice = true,
         locationKey = "tc_flyTipping_roadsideLocation" },
     -- 106: a tipped trailer's load off the road and to the customer's
     -- selling point, by the end of tomorrow, for nothing.
     spillRecovery = { serverMeasured = true, playerOnly = true, noEquipment = true, deliveryOnly = true,
-        spill = true, noReward = true, noJobEvents = true, skill = "haulage" },
+        spill = true, noReward = true, noJobEvents = true, skill = "haulage", fixedPrice = true },
     -- 107: trees down across roads after bad weather, for the council
     -- (TheContractorFallenTree). Its field is only the one nearest the
     -- first tree, to say where they are (offField: nothing's done to it,
@@ -304,7 +308,7 @@ TheContractorJobGeneration.JOB_TYPES = {
     -- clear.
     fallenTree = { serverMeasured = true, playerOnly = true, noEquipment = true, offField = true,
         allocateOnAccept = true, noJobEvents = true, reputationReward = 10, locationKey = "tc_fallenTree_location",
-        equipmentNeed = "chainsaw" },
+        equipmentNeed = "chainsaw", fixedPrice = true },
     -- 100: a customer's machine in a repair zone, for a repair or a
     -- service with FS25_AdvancedDamageSystem (TheContractorRepairContracts).
     -- No field (fieldId 0), crew or kit of ours: priced from ADS's quote,
@@ -316,27 +320,29 @@ TheContractorJobGeneration.JOB_TYPES = {
     adsBreakdown = { workshopJob = true, playerOnly = true, noEquipment = true },
     -- 116: a farmer's own machine needing a new part, fitted as a favour.
     -- Paid back within the month, never late (paysPromptly, Finances).
-    adsFavour = { workshopJob = true, playerOnly = true, noEquipment = true, favour = true, paysPromptly = true },
+    adsFavour = { workshopJob = true, playerOnly = true, noEquipment = true, favour = true, paysPromptly = true,
+        fixedPrice = true },
     -- 124: the farm's own bales to a farmer's yard (TheContractorYardBales).
     -- Its field is only the farmer's nearest one (offField: the marker's on
     -- the drop area), it's the player's as soon as it's accepted
     -- (allocateOnAccept), and it earns per bale asked for (job.workTotal).
     yardBales = { serverMeasured = true, playerOnly = true, noEquipment = true, offField = true,
-        allocateOnAccept = true, yardDelivery = true, reputationPerItem = 1, skill = "haulage" },
+        allocateOnAccept = true, yardDelivery = true, reputationPerItem = 1, skill = "haulage", fixedPrice = true },
     -- 126: a farmer's own trailer, full, from their yard to a selling point
     -- (TheContractorYardHaul): 035's haulage and nothing else (deliveryOnly),
     -- offField and allocateOnAccept as 124's, and a straw delivery's sort of
     -- reward for its one load.
     yardHaul = { serverMeasured = true, playerOnly = true, noEquipment = true, offField = true,
         allocateOnAccept = true, yardDelivery = true, deliveryOnly = true, reputationReward = 10, skill = "haulage",
-        equipmentNeed = "trailerTractor" },
+        equipmentNeed = "trailerTractor", fixedPrice = true },
     -- 127: a farmer's machine run dry on their field, filled from the farm's
     -- own diesel (TheContractorEmergencyRefuel). Its field only says where
     -- the machine is (offField: the marker's on the machine), it's due the
     -- same day (allocateOnAccept), and like a favour (116) it earns a little
     -- reputation and more of the farmer's goodwill.
     emergencyRefuel = { serverMeasured = true, playerOnly = true, noEquipment = true, offField = true,
-        allocateOnAccept = true, noJobEvents = true, reputationReward = 2, equipmentNeed = "diesel" },
+        allocateOnAccept = true, noJobEvents = true, reputationReward = 2, equipmentNeed = "diesel",
+        fixedPrice = true },
     -- 141: go to the machinery auction (137) on its sale day
     -- (TCAuctionAttendance). Made, already accepted, for every company farm
     -- as the sale's month begins; done by turning up, and missing it costs
@@ -356,7 +362,7 @@ TheContractorJobGeneration.JOB_TYPES = {
     -- done when ADS's log shows it, and due by the lot's closing time. A
     -- fixed fee and a little reputation.
     lotInspection = { serverMeasured = true, playerOnly = true, noEquipment = true, offField = true,
-        allocateOnAccept = true, noJobEvents = true, reputationReward = 2 },
+        allocateOnAccept = true, noJobEvents = true, reputationReward = 2, fixedPrice = true },
 }
 TheContractorJobGeneration.JOB_TYPE_KEYS = { "harvest", "cultivate", "sow", "plow", "mow", "tedder", "bale",
     "baleWrap", "strawDelivery", "fertilize", "herbicide", "weed", "hoe", "stonePick", "lime", "roll", "mulch" }
@@ -437,15 +443,12 @@ TheContractorJobGeneration.MIN_HOURS_LEFT_TODAY = 8
 TheContractorJobGeneration.MAX_EXTRA_DAYS = 2
 
 -- Pricing (026): rewardPerHa (above) scaled by the same economicDifficulty
--- curve vanilla's AbstractFieldMission:getReward uses, then by reputation
--- (linear on Reputation:getStanding: a brand new company gets lowballed at
--- MIN, a prestigious one gets a premium at MAX), then by a premium for the
--- job's required skill level (SKILL_PRICE_PREMIUM per level above 1 - a
--- job that needs a better operator pays for one), then a small random
--- spread so offers don't all land on the exact same number for a given
--- field size.
-TheContractorJobGeneration.MIN_REPUTATION_PRICE_MULTIPLIER = 0.75
-TheContractorJobGeneration.MAX_REPUTATION_PRICE_MULTIPLIER = 1.25
+-- curve vanilla's AbstractFieldMission:getReward uses, then by a premium
+-- for the job's required skill level (SKILL_PRICE_PREMIUM per level above
+-- 1 - a job that needs a better operator pays for one), then a small
+-- random spread so offers don't all land on the exact same number for a
+-- given field size. That's the going rate (214): reputation no longer
+-- scales it, only what a customer will pay over it (TheContractorQuotes).
 TheContractorJobGeneration.SKILL_PRICE_PREMIUM = 0.04
 TheContractorJobGeneration.MIN_PRICE_VARIANCE = 0.9
 TheContractorJobGeneration.MAX_PRICE_VARIANCE = 1.1
@@ -1643,16 +1646,12 @@ function TheContractorJobGeneration.getBasePrice(field, jobDef, deliveryStation,
     return reward * difficultyMultiplier
 end
 
--- Base price (getBasePrice), then layers in reputation, required skill and
--- a small random spread (see the pricing constants above).
+-- The going rate (214): base price (getBasePrice), then layers in required
+-- skill and a small random spread (see the pricing constants above). farmId
+-- is unused since 214 took reputation out.
 function TheContractorJobGeneration:estimatePrice(field, jobDef, farmId, requiredSkillLevel, deliveryStation,
                                                   itemCount)
     local basePrice = TheContractorJobGeneration.getBasePrice(field, jobDef, deliveryStation, itemCount)
-
-    local standing = g_currentMission.TheContractor.Reputation:getStanding(farmId)
-    local reputationMultiplier = TheContractorJobGeneration.MIN_REPUTATION_PRICE_MULTIPLIER +
-        standing * (TheContractorJobGeneration.MAX_REPUTATION_PRICE_MULTIPLIER -
-            TheContractorJobGeneration.MIN_REPUTATION_PRICE_MULTIPLIER)
 
     local skillMultiplier = 1 + (requiredSkillLevel - 1) * TheContractorJobGeneration.SKILL_PRICE_PREMIUM
 
@@ -1661,7 +1660,7 @@ function TheContractorJobGeneration:estimatePrice(field, jobDef, farmId, require
 
     local payMultiplier = g_currentMission.TheContractor.Settings:getJobPayMultiplier()
 
-    return math.floor(basePrice * reputationMultiplier * skillMultiplier * randomMultiplier * payMultiplier)
+    return math.floor(basePrice * skillMultiplier * randomMultiplier * payMultiplier)
 end
 
 -- The job type's rewardPerHa, or for bale wrap (paid per bale in vanilla,

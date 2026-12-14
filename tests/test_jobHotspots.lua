@@ -6,7 +6,6 @@
 local function setup()
     local world = stubs.install()
     TheContractor = { SaveKey = "TheContractor" }
-    TheContractorNegotiation = { rollInitialEagerness = function() return 1 end }
     TheContractorJobGeneration = { JOB_TYPES = {} }
     FarmManager.SPECTATOR_FARM_ID = 0
     world:load("src/business/Job.lua")

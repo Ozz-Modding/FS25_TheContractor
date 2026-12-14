@@ -37,7 +37,6 @@ local function setup()
     }
     g_farmManager.getFarmById = function(_, farmId) return { farmId = farmId } end
     world.dieselPrice = 1.6
-    TheContractorNegotiation = { rollInitialEagerness = function() return 1 end }
     TCJobConsequences = {
         saveToXML = function() end,
         loadFromXML = function() end,

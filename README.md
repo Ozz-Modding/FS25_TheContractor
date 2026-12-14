@@ -17,7 +17,7 @@ Check the in game help menu for more information.
 
 1. Open the in-game menu and go to the new **Contractor** page.
 2. On the **Overview** tab, create your company and give it a name.
-3. Job offers arrive in the **Inbox**. Accept, decline or negotiate them, then on the **Jobs** tab choose who does each job and with which machines.
+3. Job offers arrive in the **Inbox**. Quote your price for them or decline them, then on the **Jobs** tab choose who does each job and with which machines.
 4. Hire workers from the **People** tab, or do the work yourself.
 5. Place **parking slots** and **standing spots** or **seats** from the construction menu (Contractor tab), so machines coming back from jobs and idle staff have somewhere to go.
 6. Keep seed, fertiliser, herbicide, lime and diesel in stock: jobs draw on your own farm's supplies.
@@ -26,7 +26,7 @@ The mod has its own pages in the in-game menu's **Help**, covering every part of
 
 ## Top features
 
-- **A real contracting business**: vanilla contracts are switched off and work comes from the area's farmers instead, priced, negotiated, invoiced and paid late (or never)
+- **A real contracting business**: vanilla contracts are switched off and work comes from the area's farmers instead, quoted for, invoiced and paid late (or never)
 - **Staff who actually do the work**: hired workers drive the vanilla AI helper to the field, work it and come home, with their own skills, growth, pay, morale, working hours, breaks, holidays, sickness and a live 3D portrait
 - **Farmers with lives of their own**: the land you don't own belongs to named farmers with their own yards, machines and opinion of you, and they talk to each other
 - **Running costs and risk**: insurance, overheads, compensation claims, legal cover and a cash forecast
@@ -49,7 +49,7 @@ The mod has its own pages in the in-game menu's **Help**, covering every part of
 - Every vanilla field job type: harvesting, mowing, tedding, baling, wrapping, cultivating, ploughing, sowing and planting, fertilising, spraying, weeding, hoeing, stone picking, plus spreading lime, rolling and mulching
 - **Harvest & haul** (a harvester and a hauler, with the crop going to the customer's selling point) and **straw bale delivery** jobs
 - Offers are matched to the machines you own, and some are booked ahead for crops that aren't ready yet
-- **Price negotiation**: counter-offer, but push too hard and the customer walks away. A customer who thinks well of you gives more ground
+- **Quotes**: you name the price, from 15% under the market rate to 30% over it. Each customer has their own idea of a fair price, and you only get a read of how they'll see yours: the better you know them, the truer it is. Push too far and they go elsewhere and remember it; a bargain earns reputation and goodwill
 - A **Jobs** tab of everything you've taken on, work that's ready now by due date and upcoming work by the day it can start. Choose who does each job (a worker or you) and with which machines, with a warning for anything wrong, and take a crew off again with Unallocate
 - Due jobs are marked on the map, and the farmer leaves the field alone while you're on it
 - Progress is read from the field itself, whoever's driving, with optional on-screen progress bars

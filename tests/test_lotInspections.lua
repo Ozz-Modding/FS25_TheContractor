@@ -32,7 +32,6 @@ local function setup()
     g_messageCenter = { subscribe = function() end, unsubscribeAll = function() end }
     world.events = {}
     g_server = { broadcastEvent = function(_, event) table.insert(world.events, event) end }
-    TheContractorNegotiation = { rollInitialEagerness = function() return 1 end }
     TCJobConsequences = {
         saveToXML = function() end,
         loadFromXML = function() end,

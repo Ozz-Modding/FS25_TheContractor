@@ -198,8 +198,7 @@ local function isMachineJobOpen(job)
             state == TheContractorJob.STATE.IN_PROGRESS
     end
     return (TheContractorRepairContracts.isFavourJob(job) or TheContractorRepairContracts.isBreakdownJob(job)) and
-        (state == TheContractorJob.STATE.OFFERED or state == TheContractorJob.STATE.NEGOTIATING or
-        state == TheContractorJob.STATE.ACCEPTED)
+        (state == TheContractorJob.STATE.OFFERED or state == TheContractorJob.STATE.ACCEPTED)
 end
 
 -- A machine job's machine, if it's on this machine's map.

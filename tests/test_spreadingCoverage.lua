@@ -13,7 +13,6 @@ local function loadJobs(world)
     MessageType = { DAY_CHANGED = 1, HOUR_CHANGED = 2, FARMLAND_OWNER_CHANGED = 3 }
     Event = { new = function(mt) return setmetatable({}, mt) end }
     InitEventClass = function() end
-    TheContractorNegotiation = { rollInitialEagerness = function() return 1 end }
     world:load("src/business/Job.lua")
     world:load("src/business/Jobs.lua")
     world:load("src/business/JobGeneration.lua")

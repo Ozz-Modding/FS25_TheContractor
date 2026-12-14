@@ -42,7 +42,6 @@ local function setup()
     }
 
     TCJobProgress = { POLL_INTERVAL_MS = 3000, clearJob = function() end }
-    TheContractorNegotiation = { rollInitialEagerness = function() return 1 end }
     world:load("src/business/Job.lua")
     world:load("src/business/JobGeneration.lua")
     world:load("src/util/TCHaulage.lua")

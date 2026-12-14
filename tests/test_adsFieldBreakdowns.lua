@@ -47,7 +47,6 @@ local function setup(def)
     g_currentMission.getIsClient = function() return false end
     g_currentMission.placeableSystem = { placeables = {} }
 
-    TheContractorNegotiation = { rollInitialEagerness = function() return 1 end, MAX_ROUNDS = 3 }
     TheContractorJobGeneration = {
         JOB_TYPES = {},
         getOperationSkill = function() return nil end,
@@ -561,7 +560,7 @@ test("without a tool box or a van for a tool box job, or a van for a mobile one,
     assertEquals(TheContractorJobs.getAcceptProblem(job), nil, "a hired mobile workshop can always go out")
     assertTrue(TheContractorRepairContracts.getToolsWarning(job) ~= nil, "warned")
     assertEquals(#TheContractorRepairContracts.getMissingKit(job).names, 2, "a tool box or a van would do")
-    assertEquals(tc.Jobs:proposeCounterOffer(1, job.id, 900), nil, "priced through a quote instead")
+    assertEquals(tc.Jobs:proposeQuote(1, job.id, 0.123), nil, "only the stepper's steps")
     world.farmPlaces = { "ownWorkshop" }
     assertTrue(TheContractorRepairContracts.getToolsWarning(job) ~= nil, "the workshop can't go out to it")
     world.farmPlaces = { "player" }
@@ -575,8 +574,9 @@ test("without a tool box or a van for a tool box job, or a van for a mobile one,
     world.farmPlaces = { "ownMobile" }
     assertEquals(TheContractorRepairContracts.getToolsWarning(job), nil)
     assertEquals(TheContractorRepairContracts.getMissingKit(job), nil)
-    assertEquals(tc.RepairContracts:proposeQuote(1, job.id, 0.5), "accepted", "priced against the field benchmark")
-    assertNear(job.workshop.benchmarkMargin, 0.5, 0.0001)
+    assertEquals(tc.Jobs:proposeQuote(1, job.id, 0), "accepted", "the going rate")
+    assertNear(job.workshop.benchmarkMargin, 0.5, 0.0001, "priced against the field benchmark")
+    assertEquals(job.basePrice, job.baseOfferedPrice, "agreed at the going rate")
 end)
 
 test("fewer breakdowns while the farm's known for overcharging", function()

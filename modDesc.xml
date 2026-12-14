@@ -13,7 +13,7 @@ Open the new Contractor page in the in-game menu and create your company on the 
 
 Features:
 - Job offers for every kind of field work, plus harvest & haul, straw bale delivery and lime spreading, matched to the machines you own
-- Negotiate prices, invoice your customers, and chase the ones who pay late
+- Quote your own prices, invoice your customers, and chase the ones who pay late
 - Reputation and advertising: good work brings more and bigger jobs
 - Hire staff who drive the AI helper to the field, do the work and come home, each with their own skills, growth, pay, morale, working hours, breaks, holidays and live 3D portrait
 - Named farmers own the land you don't, each with their own yard, machines and opinion of you, and they talk to each other
@@ -222,16 +222,33 @@ Credits:
                     <text text="$l10n_tc_help_offers_2"/>
                 </paragraph>
                 <paragraph>
-                    <title text="$l10n_tc_help_offers_3_title"/>
-                    <text text="$l10n_tc_help_offers_3"/>
-                </paragraph>
-                <paragraph>
                     <title text="$l10n_tc_help_offers_4_title"/>
                     <text text="$l10n_tc_help_offers_4"/>
                 </paragraph>
                 <paragraph>
                     <title text="$l10n_tc_help_offers_5_title"/>
                     <text text="$l10n_tc_help_offers_5"/>
+                </paragraph>
+            </page>
+            <page title="$l10n_tc_help_pricing_title" iconSliceId="tcHelpIcons.pricing">
+                <paragraph>
+                    <text text="$l10n_tc_help_pricing_1"/>
+                </paragraph>
+                <paragraph>
+                    <title text="$l10n_tc_help_pricing_2_title"/>
+                    <text text="$l10n_tc_help_pricing_2"/>
+                </paragraph>
+                <paragraph>
+                    <title text="$l10n_tc_help_pricing_3_title"/>
+                    <text text="$l10n_tc_help_pricing_3"/>
+                </paragraph>
+                <paragraph>
+                    <title text="$l10n_tc_help_pricing_4_title"/>
+                    <text text="$l10n_tc_help_pricing_4"/>
+                </paragraph>
+                <paragraph>
+                    <title text="$l10n_tc_help_pricing_5_title"/>
+                    <text text="$l10n_tc_help_pricing_5"/>
                 </paragraph>
             </page>
             <page title="$l10n_tc_help_settings_title" iconSliceId="tcHelpIcons.settings">

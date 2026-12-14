@@ -19,11 +19,6 @@ end
 
 local function setup()
     local world = stubs.install()
-    TheContractorNegotiation = {
-        rollInitialEagerness = function()
-            return 1
-        end,
-    }
     FruitType = FruitType or {}
     FruitType.UNKNOWN = 0
     -- Base game stages: wheat weeds to 5, hoes to 3; sugar beet weeds to 3,

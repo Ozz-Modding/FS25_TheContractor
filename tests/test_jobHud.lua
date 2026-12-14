@@ -7,7 +7,6 @@
 local function setup()
     local world = stubs.install()
     TheContractor = { SaveKey = "TheContractor" }
-    TheContractorNegotiation = { rollInitialEagerness = function() return 1 end }
     TheContractorJobGeneration = {
         JOB_TYPES = { cultivate = {}, harvest = {}, strawDelivery = { deliveryOnly = true } },
         getTypeLabel = function(jobType) return jobType end,

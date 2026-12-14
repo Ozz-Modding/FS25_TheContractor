@@ -1,5 +1,5 @@
 -- Farm-scoped job list — the central per-job state (008). Generation (011),
--- inbox (013), negotiation (014), calendar (015), allocation (018),
+-- inbox (013), quotes (214), calendar (015), allocation (018),
 -- progress (019), and completion/missed handling (022/024) all read/write
 -- through this subsystem rather than touching TheContractorJob directly,
 -- so creation and state transitions stay server-authoritative and
@@ -131,6 +131,8 @@ function TheContractorJobs.new()
     -- jobsByFarm[farmId][jobId] = TheContractorJob
     self.jobsByFarm = {}
     self.nextJobId = 1
+    -- 214, server: tcDebug quoteOutcome's answer to the next quote, once.
+    self.forcedQuoteOutcome = nil
 
     -- 022: reuses TCJobProgress's own poll cadence for the completion sweep
     -- below - no benefit checking more often than completionPercentage
@@ -280,6 +282,11 @@ function TheContractorJobs:createJob(farmId, jobType, fieldId, requiredSkillLeve
     if farmers ~= nil then
         job.customerId = farmers:getCustomerIdForJob(job)
     end
+    -- 214: an offer priced by quote gets its customer's numbers, once its
+    -- customer's known.
+    if job.state == TheContractorJob.STATE.OFFERED and TheContractorQuotes.isQuotedJob(job) then
+        TheContractorQuotes.setUpOffer(job)
+    end
     self:registerJob(job)
 
     if g_server ~= nil then
@@ -326,68 +333,73 @@ function TheContractorJobs:registerJob(job, isNewArrival)
     end
 end
 
--- Resolves one round of price negotiation (014) for an offered/negotiating
--- job: transitions offered -> negotiating on the first counter, resolves
--- the counter via TheContractorNegotiation, degrades eagerness, then either
--- accepts (price locked in, job -> accepted), rejects (job -> declined —
--- also forced here on hitting the hard round cap or eagerness bottoming
--- out, per the ticket's "not silently stuck in negotiating" criterion), or
--- counters back (price updated, stays negotiating). Only the server may
--- resolve negotiation; eagerness/round state must stay server-authoritative
--- so a client can't just retry a rejected counter until it sticks.
--- Returns outcome, resultingPrice (nil, nil if the job/state was invalid).
-function TheContractorJobs:proposeCounterOffer(farmId, jobId, counterPrice)
+-- 214, server: the player's quote on an offer, a share over its going rate
+-- (TheContractorQuotes' steps). The customer answers once: at or under
+-- their ceiling the job's accepted at that price, over it they go
+-- elsewhere and remember how far over their expectation it was. A workshop
+-- job (102) can only be quoted once it's inspected. Returns the outcome
+-- (TheContractorQuotes.OUTCOME), or nil if the quote was refused out of
+-- hand (not a quotable offer of the farm's, or not one of the steps).
+function TheContractorJobs:proposeQuote(farmId, jobId, percent)
     if not g_currentMission:getIsServer() then
         return nil
     end
-
     local job = self:getJob(farmId, jobId)
-    if job == nil then
+    percent = tonumber(percent)
+    if job == nil or job.farmId ~= farmId or not TheContractorQuotes.isQuotable(job) or
+            not TheContractorQuotes.isStep(percent) or TheContractorJobs.getAcceptProblem(job) ~= nil then
+        return nil
+    end
+    if job.workshop ~= nil and not TheContractorRepairContracts.isReadyToQuote(job) then
         return nil
     end
 
-    if job.state ~= TheContractorJob.STATE.OFFERED and job.state ~= TheContractorJob.STATE.NEGOTIATING then
-        return nil
+    local OUTCOME = TheContractorQuotes.OUTCOME
+    local outcome = TheContractorQuotes.isAcceptable(job, percent) and OUTCOME.ACCEPTED or OUTCOME.REFUSED
+    if self.forcedQuoteOutcome ~= nil then
+        outcome = self.forcedQuoteOutcome
+        self.forcedQuoteOutcome = nil
     end
+    TCLog.info("TheContractor: farm %d job %d: quoted %+.1f%% (expects %+.1f%%, ceiling %+.1f%%) - %s", farmId, jobId,
+        percent * 100, (job.quote.expectation or 0) * 100, (job.quote.ceiling or 0) * 100, outcome)
 
-    -- 102: a workshop job's price is agreed through its own quote
-    -- (RepairContracts:proposeQuote), not 014's rounds.
-    if TheContractorRepairContracts.isWorkshopJob(job) or TheContractorJobs.getAcceptProblem(job) ~= nil then
-        return nil
-    end
-
-    if job.state == TheContractorJob.STATE.OFFERED then
-        job:transitionTo(TheContractorJob.STATE.NEGOTIATING)
-    end
-
-    job.negotiationRounds = job.negotiationRounds + 1
-
-    local outcome, resultPrice = TheContractorNegotiation.resolveCounterOffer(job, counterPrice)
-    TheContractorNegotiation.degradeEagerness(job)
-
-    local roundCapHit = job.negotiationRounds >= TheContractorNegotiation.MAX_ROUNDS
-    local eagernessBottomedOut = job.eagerness <= 0
-
-    if outcome == TheContractorNegotiation.OUTCOME.ACCEPTED then
-        job:setPrice(resultPrice)
-        job:transitionTo(TheContractorJob.STATE.ACCEPTED)
-        self:onJobAccepted(job)
-    elseif outcome == TheContractorNegotiation.OUTCOME.REJECTED or roundCapHit or eagernessBottomedOut then
-        outcome = TheContractorNegotiation.OUTCOME.REJECTED
-        job:transitionTo(TheContractorJob.STATE.DECLINED)
-        self:onJobDeclined(job, TheContractorRelationships.DECLINE_REASON.WALKED_AWAY)
+    if outcome == OUTCOME.ACCEPTED then
+        job.quote.agreed = percent
+        job.basePrice = TheContractorQuotes.getBasePriceAt(job, percent)
+        if g_server ~= nil then
+            g_server:broadcastEvent(TCJobNegotiationUpdatedEvent.new(job))
+        end
+        self:transitionJobState(farmId, jobId, TheContractorJob.STATE.ACCEPTED)
     else
-        job:setPrice(resultPrice)
+        job.quote.refused = percent
+        self:transitionJobState(farmId, jobId, TheContractorJob.STATE.DECLINED, nil,
+            TheContractorRelationships.DECLINE_REASON.QUOTE_REFUSED)
     end
+    return outcome
+end
 
-    TCLog.info("TheContractor: farm %d job %d negotiation round %d -> %s ($%.0f)", farmId, jobId,
-        job.negotiationRounds, outcome, job:getPrice())
-
-    if g_server ~= nil then
-        g_server:broadcastEvent(TCJobNegotiationUpdatedEvent.new(job))
+-- 214, server, once after a load (TheContractor:resolveSavedVehicles,
+-- before any client joins, so nobody needs telling): an offer from before
+-- quotes gets its customer's numbers, and a workshop job agreed at 102's
+-- margin over cost has that as a share over its going rate.
+function TheContractorJobs:setUpSavedQuotes()
+    for _, farmJobs in pairs(self.jobsByFarm) do
+        for _, job in pairs(farmJobs) do
+            if job.quote == nil and TheContractorQuotes.isQuotedJob(job) then
+                local margin = job.workshop ~= nil and job.workshop.margin or nil
+                if job.state == TheContractorJob.STATE.OFFERED then
+                    TheContractorQuotes.setUpOffer(job)
+                elseif margin ~= nil then
+                    local benchmark = TheContractorRepairContracts.getJobBenchmark(job)
+                    job.quote = { read = 0, urgency = {}, agreed = (1 + margin) / (1 + benchmark) - 1 }
+                end
+            end
+            if job.workshop ~= nil then
+                job.workshop.margin = nil
+                job.workshop.refusalMargin = nil
+            end
+        end
     end
-
-    return outcome, job:getPrice()
 end
 
 -- Validates the transition against the job's state machine, applies
@@ -435,13 +447,17 @@ function TheContractorJobs.getAcceptProblem(job)
     return TheContractorRepairContracts.getAcceptProblem(job)
 end
 
--- Server: an offer's just been accepted. 100: a customer's machine that's
+-- Server: an offer's just been accepted. 214: one taken as it stands was
+-- agreed at the going rate. 100: a customer's machine that's
 -- already been put right counts at once (ADS only says when it changes).
 -- 102: ADS lets the work start (proposeQuote has already; this covers
 -- tcJob state, and costs nothing twice). 107: a job that's allocated to
 -- the farm's players as it's taken on (allocateOnAccept) is, under the
 -- name of whoever accepted it (nil: "A player").
 function TheContractorJobs:onJobAccepted(job, playerName)
+    if job.quote ~= nil and job.quote.agreed == nil then
+        job.quote.agreed = 0
+    end
     -- The offer's message (a fallen tree's, a farmer's call) has done its job.
     g_currentMission.TheContractor.Inbox:removeMessagesForJob(job.farmId, job.id)
     local jobDef = TheContractorJobGeneration.JOB_TYPES[job.jobType]
@@ -471,7 +487,7 @@ function TheContractorJobs:onJobAccepted(job, playerName)
     end
 end
 
--- Server: an offer turned down, run out or walked away from in negotiation.
+-- Server: an offer turned down, run out or lost on a quote (214).
 -- Anything laid out for it before it was even taken (075's fly-tipped pile)
 -- goes - the farmer has found someone else. reason (113): a
 -- TheContractorRelationships.DECLINE_REASON, nil for a plain decline; the
@@ -512,8 +528,7 @@ function TheContractorJobs:forceJobState(farmId, jobId, newState, playerName)
     elseif newState == TheContractorJob.STATE.MISSED then
         self:missJob(job)
         return true
-    elseif newState == TheContractorJob.STATE.ACCEPTED and job.state ~= TheContractorJob.STATE.OFFERED and
-        job.state ~= TheContractorJob.STATE.NEGOTIATING then
+    elseif newState == TheContractorJob.STATE.ACCEPTED and job.state ~= TheContractorJob.STATE.OFFERED then
         -- 094: back from allocated or in progress is an unallocate.
         return self:unallocateJob(farmId, jobId)
     elseif newState == TheContractorJob.STATE.ALLOCATED and job.state == TheContractorJob.STATE.IN_PROGRESS then
@@ -722,7 +737,7 @@ function TheContractorJobs:endJobsMovedOn()
     for _, farmJobs in pairs(self.jobsByFarm) do
         for _, job in pairs(farmJobs) do
             local jobDef = TheContractorJobGeneration.JOB_TYPES[job.jobType]
-            local grows = job.state == STATE.OFFERED or job.state == STATE.NEGOTIATING or
+            local grows = job.state == STATE.OFFERED or
                 (job.state == STATE.ACCEPTED and not job.wasUnallocated)
             if grows and jobDef ~= nil and jobDef.endsIfFieldMovesOn and not job:isOwnField() and
                     job.customerFarmId == nil then
@@ -737,7 +752,7 @@ function TheContractorJobs:endJobsMovedOn()
         if not TheContractorJobGeneration.isStillDue(job, field) then
             TCLog.info("TheContractor: farm %d job %d (%s) on field %d no longer due after the month's growth (%s)",
                 job.farmId, job.id, job.jobType, job.fieldId, job.state)
-            if job.state == STATE.OFFERED or job.state == STATE.NEGOTIATING then
+            if job.state == STATE.OFFERED then
                 self:transitionJobState(job.farmId, job.id, STATE.DECLINED, nil,
                     TheContractorRelationships.DECLINE_REASON.MOVED_ON)
             else
@@ -819,7 +834,7 @@ function TheContractorJobs:endJobsOnBoughtField(fieldId, buyerFarmId)
     for _, job in ipairs(jobs) do
         TCLog.info("TheContractor: farm %d bought field %d, ending farm %d job %d (%s, %s)", buyerFarmId, fieldId,
             job.farmId, job.id, job.jobType, job.state)
-        if job.state == TheContractorJob.STATE.OFFERED or job.state == TheContractorJob.STATE.NEGOTIATING then
+        if job.state == TheContractorJob.STATE.OFFERED then
             self:transitionJobState(job.farmId, job.id, TheContractorJob.STATE.DECLINED, nil,
                 TheContractorRelationships.DECLINE_REASON.LAND_SOLD)
         else
@@ -837,7 +852,7 @@ end
 -- year, per 008's Q23) read any job due next calendar year — e.g. a harvest
 -- predicted for spring, generated in autumn — as already overdue.
 --
--- Offers nobody answered (offered/negotiating) lapse at the same point,
+-- Offers nobody answered lapse at the same point,
 -- quietly flipping to declined: the player never committed, so there's no
 -- reputation hit (only the customer's relationship, 113), and it stops a stale offer being accepted only to fail
 -- at the very next day change.
@@ -846,7 +861,7 @@ function TheContractorJobs:onDayChanged()
 
     for farmId, farmJobs in pairs(self.jobsByFarm) do
         for _, job in pairs(farmJobs) do
-            local isOffer = job.state == TheContractorJob.STATE.OFFERED or job.state == TheContractorJob.STATE.NEGOTIATING
+            local isOffer = job.state == TheContractorJob.STATE.OFFERED
             if isOffer and job.workshop ~= nil and job.workshop.offerExpiresDay ~= nil and
                     today > job.workshop.offerExpiresDay then
                 -- 100: a workshop offer lapses before its job would be due.
@@ -858,7 +873,7 @@ function TheContractorJobs:onDayChanged()
                     -- Nothing.
                 elseif isMissableState(job.state) then
                     self:missJob(job)
-                elseif job.state == TheContractorJob.STATE.OFFERED or job.state == TheContractorJob.STATE.NEGOTIATING then
+                elseif job.state == TheContractorJob.STATE.OFFERED then
                     self:transitionJobState(farmId, job.id, TheContractorJob.STATE.DECLINED, nil,
                         TheContractorRelationships.DECLINE_REASON.LAPSED)
                 end
@@ -1749,9 +1764,10 @@ end
 -- REPUTATION_ZERO_QUALITY) loses reputation instead, with no minimum or
 -- bonus. The player driving personally always scores 100, so earns in full.
 -- A workshop job (100) also earns more for being done quickly
--- (TheContractorRepairContracts.getSpeedFactor), and by the margin it was
--- priced at (102, getMarginFactor): a factor at or below 0 makes it a loss
--- of that share of the base, whatever the quality and speed.
+-- (TheContractorRepairContracts.getSpeedFactor). 214: any quoted job earns
+-- by the price agreed (TheContractorQuotes.getReputationFactor): a factor
+-- at or below 0 makes it a loss of that share of the base, whatever the
+-- quality and speed.
 function TheContractorJobs:calculateReputationReward(job)
     -- 106: putting right your own spill earns nothing.
     local jobDef = TheContractorJobGeneration.JOB_TYPES[job.jobType]
@@ -1760,13 +1776,16 @@ function TheContractorJobs:calculateReputationReward(job)
     end
     local factor = TheContractorJobs.getQualityReputationFactor(job.qualityScore or 100)
     local reward = TheContractorJobs.getBaseReputationReward(job) * factor
-    if factor > 0 and job.workshop ~= nil then
-        local marginFactor = TheContractorRepairContracts.getMarginFactor(job)
-        if marginFactor <= 0 then
-            factor = marginFactor
-            reward = TheContractorJobs.getBaseReputationReward(job) * marginFactor
+    if factor > 0 then
+        local priceFactor = TheContractorQuotes.getReputationFactor(job)
+        if priceFactor <= 0 then
+            factor = priceFactor
+            reward = TheContractorJobs.getBaseReputationReward(job) * priceFactor
         else
-            reward = reward * TheContractorRepairContracts.getSpeedFactor(job) * marginFactor
+            if job.workshop ~= nil then
+                reward = reward * TheContractorRepairContracts.getSpeedFactor(job)
+            end
+            reward = reward * priceFactor
         end
     end
     if factor <= 0 then
@@ -1909,7 +1928,7 @@ function TheContractorJobs:calculateQualityScore(job, random)
     return math.floor(math.max(0, math.min(1, score)) * 100 + 1e-6)
 end
 
--- Bills the full negotiated price (an invoice since 049) and awards scaled
+-- Bills the full agreed price (an invoice since 049) and awards scaled
 -- reputation once a job's
 -- field work has actually finished (019's completionPercentage crossing
 -- COMPLETION_THRESHOLD_PERCENTAGE) - that check doubles as the "cross-
@@ -1919,7 +1938,7 @@ end
 -- already `completed`, which canTransitionTo rejects). No payment reduction
 -- for an under-qualified operator (022's design decision) - that's the
 -- reputation reward's job, not the price's; only the missed-job case (024)
--- ever pays less than the full negotiated price.
+-- ever pays less than the full agreed price.
 -- isForced (the tcJob state console command) skips the field-done and
 -- delivered checks: everything else happens as on a real finish.
 -- courseFinished (184): the job's AI helper has driven its whole course
@@ -2216,8 +2235,11 @@ function TheContractorJobs:completeWorkshopJob(job)
 
     job:transitionTo(TheContractorJob.STATE.COMPLETED)
     g_currentMission.TheContractor.Logbook:recordJobCompleted(job, reputationReward)
-    -- 102: far over the benchmark, word gets round.
+    -- 102: far over the going rate, word gets round.
     g_currentMission.TheContractor.RepairContracts:onJobCompleted(job)
+    -- 214: a farmer's own machine (121): the price against what they
+    -- expected (a stranger's machine has no customer, so nothing).
+    TheContractorQuotes.onJobCompleted(job)
     -- 186: cheap parts the customer may find out about.
     g_currentMission.TheContractor.RepairContracts:judgeParts(job)
     g_currentMission.TheContractor.Inbox:removeMessagesForJob(job.farmId, job.id)
@@ -2250,9 +2272,8 @@ function TheContractorJobs.writeJob(streamId, job)
     streamWriteString(streamId, job.state)
     streamWriteFloat32(streamId, job.completionPercentage)
     streamWriteBool(streamId, job.equipmentAvailable)
-    -- eagerness (014) isn't sent: it's hidden and only the server
-    -- negotiates with it.
-    streamWriteInt32(streamId, job.negotiationRounds)
+    -- 214: the customer's expectation and ceiling stay on the server.
+    TheContractorQuotes.writeStream(streamId, job.quote)
     streamWriteString(streamId, job.fruitTypeName or "")
     streamWriteInt32(streamId, job.deadlineDay or -1)
 
@@ -2372,13 +2393,12 @@ function TheContractorJobs.writeWorkshop(streamId, workshop)
     streamWriteInt32(streamId, workshop.fieldId or 0)
     streamWriteFloat32(streamId, workshop.partsCost or -1)
     streamWriteFloat32(streamId, workshop.acceptedAt or -1)
-    -- 102: the cost and margins for the Negotiate dialog and the completed
-    -- view. The customer's ceiling (refusalMargin) stays on the server.
+    -- 102: the cost and the benchmark margin for the Quote dialog and the
+    -- completed view (214: the price agreed is the job's quote).
     streamWriteFloat32(streamId, workshop.baseParts or -1)
     streamWriteFloat32(streamId, workshop.baseLabour or -1)
     streamWriteFloat32(streamId, workshop.laborHours or -1)
     streamWriteFloat32(streamId, workshop.benchmarkMargin or -1)
-    streamWriteFloat32(streamId, workshop.margin or -1)
     streamWriteBool(streamId, workshop.reputationReward ~= nil)
     if workshop.reputationReward ~= nil then
         streamWriteInt32(streamId, workshop.reputationReward)
@@ -2435,7 +2455,6 @@ function TheContractorJobs.readWorkshop(streamId)
     workshop.baseLabour = readOptionalFloat(streamId)
     workshop.laborHours = readOptionalFloat(streamId)
     workshop.benchmarkMargin = readOptionalFloat(streamId)
-    workshop.margin = readOptionalFloat(streamId)
     if streamReadBool(streamId) then
         workshop.reputationReward = streamReadInt32(streamId)
     end
@@ -2462,7 +2481,7 @@ function TheContractorJobs.readJob(streamId)
     local state = streamReadString(streamId)
     local completionPercentage = streamReadFloat32(streamId)
     local equipmentAvailable = streamReadBool(streamId)
-    local negotiationRounds = streamReadInt32(streamId)
+    local quote = TheContractorQuotes.readStream(streamId)
     local fruitTypeName = streamReadString(streamId)
     local deadlineDay = streamReadInt32(streamId)
 
@@ -2471,7 +2490,7 @@ function TheContractorJobs.readJob(streamId)
     job.state = state
     job.completionPercentage = completionPercentage
     job.equipmentAvailable = equipmentAvailable
-    job.negotiationRounds = negotiationRounds
+    job.quote = quote
     if fruitTypeName ~= "" then
         job.fruitTypeName = fruitTypeName
     end
@@ -2656,8 +2675,14 @@ function TheContractorJobs:loadFromXMLFile(xmlFile)
             job.state = Utils.getNoNil(getXMLString(xmlFile, jobKey .. "#state"), job.state)
             job.completionPercentage = Utils.getNoNil(getXMLFloat(xmlFile, jobKey .. "#completionPercentage"), 0)
             job.equipmentAvailable = Utils.getNoNil(getXMLBool(xmlFile, jobKey .. "#equipmentAvailable"), true)
-            job.eagerness = Utils.getNoNil(getXMLInt(xmlFile, jobKey .. "#eagerness"), job.eagerness)
-            job.negotiationRounds = Utils.getNoNil(getXMLInt(xmlFile, jobKey .. "#negotiationRounds"), 0)
+            -- 214: a save from 014's haggling can have an offer mid-way: it's
+            -- an offer again at the going rate (its numbers come with
+            -- setUpSavedQuotes).
+            if job.state == "negotiating" then
+                job.state = TheContractorJob.STATE.OFFERED
+                job.basePrice = job.baseOfferedPrice
+            end
+            job.quote = TheContractorQuotes.loadFromXML(xmlFile, jobKey .. ".quote")
             job.fruitTypeName = getXMLString(xmlFile, jobKey .. "#fruitType")
             -- nil for saves from before deadlineDay existed — filled in by
             -- resolveLegacyDeadlines on the first update, once the
@@ -2807,6 +2832,8 @@ function TheContractorJobs.loadWorkshop(xmlFile, key)
         baseLabour = getXMLFloat(xmlFile, key .. "#baseLabour"),
         laborHours = getXMLFloat(xmlFile, key .. "#laborHours"),
         benchmarkMargin = getXMLFloat(xmlFile, key .. "#benchmarkMargin"),
+        -- 214: from before quotes, turned into the job's quote by
+        -- setUpSavedQuotes (102's margin over cost and customer's ceiling).
         refusalMargin = getXMLFloat(xmlFile, key .. "#refusalMargin"),
         margin = getXMLFloat(xmlFile, key .. "#margin"),
         reputationReward = getXMLInt(xmlFile, key .. "#reputationReward"),
@@ -2859,7 +2886,7 @@ function TheContractorJobs.saveWorkshop(xmlFile, key, workshop)
         setXMLInt(xmlFile, key .. "#fieldId", workshop.fieldId)
     end
     -- 102.
-    for _, name in ipairs({ "baseParts", "baseLabour", "laborHours", "benchmarkMargin", "refusalMargin", "margin" }) do
+    for _, name in ipairs({ "baseParts", "baseLabour", "laborHours", "benchmarkMargin" }) do
         if workshop[name] ~= nil then
             setXMLFloat(xmlFile, key .. "#" .. name, workshop[name])
         end
@@ -3053,8 +3080,7 @@ function TheContractorJobs:saveToXmlFile(xmlFile)
             setXMLString(xmlFile, jobKey .. "#state", job.state)
             setXMLFloat(xmlFile, jobKey .. "#completionPercentage", job.completionPercentage)
             setXMLBool(xmlFile, jobKey .. "#equipmentAvailable", job.equipmentAvailable)
-            setXMLInt(xmlFile, jobKey .. "#eagerness", job.eagerness)
-            setXMLInt(xmlFile, jobKey .. "#negotiationRounds", job.negotiationRounds)
+            TheContractorQuotes.saveToXML(xmlFile, jobKey .. ".quote", job.quote)
             if job.fruitTypeName ~= nil then
                 setXMLString(xmlFile, jobKey .. "#fruitType", job.fruitTypeName)
             end
@@ -3433,6 +3459,64 @@ function TheContractorJobs.registerConsoleCommands()
             end
             jobs:removeJob(job)
             return string.format("Job %d removed.", jobId)
+        end,
+    })
+
+    -- 214 (from 102's, for repairs only): the customer's answer to the next
+    -- quote, whatever the price.
+    TCConsole.register("debug", "quoteOutcome", {
+        args = "<accepted|refused|clear>",
+        description = "Force the customer's answer to the next quote, or clear it",
+        run = function(farmId, args)
+            local jobs = g_currentMission.TheContractor.Jobs
+            local name = args[1] ~= nil and string.lower(args[1]) or nil
+            if name == "clear" then
+                jobs.forcedQuoteOutcome = nil
+                return "The next quote will be judged as usual."
+            end
+            for _, outcome in pairs(TheContractorQuotes.OUTCOME) do
+                if outcome == name then
+                    jobs.forcedQuoteOutcome = outcome
+                    return string.format("The next quote will be %s, whatever the price.", outcome)
+                end
+            end
+            return false
+        end,
+    })
+
+    -- 214: an offer's hidden numbers.
+    TCConsole.register("debug", "quoteNumbers", {
+        args = "<jobId>",
+        description = "A quoted job's hidden numbers: what the customer expects, their ceiling, the read, " ..
+            "frugality and urgency",
+        run = function(farmId, args)
+            local tc = g_currentMission.TheContractor
+            local job = tonumber(args[1]) ~= nil and tc.Jobs:getJob(farmId, tonumber(args[1])) or nil
+            if job == nil then
+                return false
+            end
+            local quote = job.quote
+            if quote == nil then
+                return string.format("Job %d (%s) has a fixed price: no quote.", job.id, job.jobType)
+            end
+            local function percent(value)
+                return value ~= nil and string.format("%+.1f%%", value * 100) or "-"
+            end
+            local frugality = job.customerId ~= nil and tc.Farmers ~= nil and
+                tc.Farmers:getFrugality(job.customerId) or "rolled for this offer"
+            local lines = {
+                string.format("Job %d (%s, %s): going rate %s, price %s", job.id, job.jobType, job.state,
+                    g_i18n:formatMoney(job:getOfferedPrice(), 0, true, true),
+                    g_i18n:formatMoney(job:getPrice(), 0, true, true)),
+                string.format("Expects %s, ceiling %s (headroom %s), read as %s (%s)", percent(quote.expectation),
+                    percent(quote.ceiling), quote.ceiling ~= nil and quote.expectation ~= nil and
+                    percent(quote.ceiling - quote.expectation) or "-", percent(quote.read),
+                    tostring(quote.familiarity)),
+                string.format("Customer %s, frugality %s, urgency: %s", tostring(job.customerId), tostring(frugality),
+                    #(quote.urgency or {}) > 0 and table.concat(quote.urgency, ", ") or "none"),
+                string.format("Agreed %s, refused %s", percent(quote.agreed), percent(quote.refused)),
+            }
+            return table.concat(lines, "\n")
         end,
     })
 end

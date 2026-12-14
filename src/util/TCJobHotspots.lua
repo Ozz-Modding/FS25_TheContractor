@@ -14,7 +14,7 @@
 -- Client-side and visual only: every machine works its markers out from
 -- the job state it already has (deadlineDay is streamed with the job), so
 -- there's no saving and no events. Job state changes along many paths
--- (negotiation, allocation, completion, missing, a client's snapshots), so
+-- (a quote, allocation, completion, missing, a client's snapshots), so
 -- rather than hooking each one this re-reads the jobs every
 -- CHECK_INTERVAL_MS and adds or removes markers to match. One marker per
 -- field, however many jobs are due on it.
@@ -118,8 +118,7 @@ function TCJobHotspots.getBreakdownMachines(farmId)
         local state = job.state
         -- 116: and each favour's, wherever the farmer's machine stands.
         if (TheContractorRepairContracts.isBreakdownJob(job) or TheContractorRepairContracts.isFavourJob(job)) and
-                (state == TheContractorJob.STATE.OFFERED or
-                state == TheContractorJob.STATE.NEGOTIATING or state == TheContractorJob.STATE.ACCEPTED) then
+                (state == TheContractorJob.STATE.OFFERED or state == TheContractorJob.STATE.ACCEPTED) then
             local vehicle = TheContractorRepairContracts.getVehicle(job)
             if vehicle ~= nil and vehicle.rootNode ~= nil then
                 machines[job.id] = vehicle

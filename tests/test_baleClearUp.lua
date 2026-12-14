@@ -19,7 +19,6 @@ local function setup()
             return index == FruitType.WHEAT and FillType.STRAW or nil
         end,
     }
-    TheContractorNegotiation = { rollInitialEagerness = function() return 1 end }
     world:load("src/business/Job.lua")
     world:load("src/business/JobGeneration.lua")
     world:load("src/util/TCFieldPreparation.lua")

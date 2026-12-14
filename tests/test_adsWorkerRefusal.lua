@@ -169,7 +169,6 @@ local function setupAllocation()
     TheContractor = { SaveKey = "TheContractor" }
     FinanceStats = { statNames = {}, statNameToIndex = {} }
     MoneyType = { LAST_ID = 0, register = function(name) return name end }
-    TheContractorNegotiation = { rollInitialEagerness = function() return 1 end }
     TCJobConsequences = {
         saveToXML = function() end,
         loadFromXML = function() end,
@@ -256,7 +255,6 @@ end)
 
 local function setupDispatch()
     local world = stubs.install()
-    TheContractorNegotiation = { rollInitialEagerness = function() return 1 end }
     world:load("src/business/Job.lua")
     TCAINotifications = { getVehicle = function(aiJob) return aiJob.vehicleParameter:getVehicle() end }
     world:load("src/business/Dispatch.lua")

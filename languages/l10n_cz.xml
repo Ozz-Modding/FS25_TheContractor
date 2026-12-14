@@ -15,8 +15,8 @@
 		<text name="tc_setting_adsWorkshopMargin" text="Marže v zóně opravy" />
 		<text name="tc_setting_adsFieldMargin" text="Marže u poruch na poli" />
 		<text name="tc_toolTip_nameStyle" text="Odkud pocházejí jména nových kandidátů na zaměstnání a administrátorů kanceláře. Evropský mix a smíšený styl vybírají pro každou osobu jiný styl. Zaměstnanci, které již máte, si ponechávají svá jména." />
-		<text name="tc_toolTip_adsWorkshopMargin" text="Vaše obvyklá marže za opravy a služby Advanced Damage System ve vašich zónách opravy, navíc k nákladům na nejlevnější opravu (díly a práce). Zde začíná dialog pro vyjednávání a zákazníci podle ní posuzují vaši cenu: méně znamená více reputace, mnohem více stojí reputaci." />
-		<text name="tc_toolTip_adsFieldMargin" text="Vaše obvyklá marže za poruchy Advanced Damage System v terénu, navíc k nákladům na nejlevnější opravu (díly a práce). Zde začíná dialog Vyjednávání a zákazníci posuzují vaši cenu na základě ní: méně znamená více reputace, mnohem více reputace stojí." />
+		<text name="tc_toolTip_adsWorkshopMargin" text="Vaše obvyklá marže na opravy a servis Advanced Damage System ve vašich opravárenských zónách, navíc k ceně nejlevnější opravy (díly a práce). Spolu s náklady tvoří tržní cenu, od které se odvíjejí vaše nabídky." />
+		<text name="tc_toolTip_adsFieldMargin" text="Vaše obvyklá marže na poruchy Advanced Damage System venku na poli, navíc k ceně nejlevnější opravy (díly a práce). Spolu s náklady tvoří tržní cenu, od které se odvíjejí vaše nabídky." />
 		<text name="tc_setting_farmerRetirements" text="Odchody farmářů do důchodu" />
 		<text name="tc_toolTip_farmerRetirements" text="Zapnuto: Občas farmář odejde do důchodu a nový člověk převezme jeho farmu s jejími pozemky, dvorem, stroji a vašimi volnými pracovními místy, za polovinu vašeho vztahu se starým farmářem. Farmáři, které jste přejmenovali nebo upravili, mohou také odejít do důchodu a jsou nahrazeni nadobro. Vypnuto: farmáři nikdy neodejdou do důchodu sami." />
 		<text name="tc_setting_staffBreaks" text="Přestávky pro zaměstnance" />
@@ -63,7 +63,7 @@
 		<text name="tc_nameStyle_polish" text="Polské" />
 		<text name="tc_nameStyle_european" text="Mix evropských her" />
 		<text name="tc_nameStyle_all" text="Smíšené" />
-		<text name="tc_toolTip_jobPayRate" text="Upravuje výši odměny v nových smlouvách. 100 % je polovina odměny v základní hře. Již nabízené nebo přijaté pracovní pozice si svou cenu udržují. Náklady na podnikání (pojištění, členské příspěvky, školení, pojistné události a pokuty) se s ní zvyšují; platy zaměstnanců nikoli." />
+		<text name="tc_toolTip_jobPayRate" text="Upravuje výši odměny v nových smlouvách. 100 % je 80 % odměny v základní hře. Již nabízené nebo přijaté pracovní pozice si svou cenu udržují. Náklady na podnikání (pojištění, členské příspěvky, školení, pojistné události a pokuty) se s ní zvyšují; platy zaměstnanců nikoli." />
 		<text name="tc_header_inbox" text="Doručená pošta" />
 		<text name="tc_header_jobs" text="Zakázky" />
 		<text name="tc_header_staff" text="Lidé" />
@@ -82,7 +82,6 @@
 		<text name="tc_logoTip_readme" text="%s v první složce vysvětluje velikosti obrázků, formáty a návrhy cedulí." />
 		<text name="tc_logoTip_showing" text="Zobrazeno nyní: %s" />
 		<text name="tc_logoTip_placeholder" text="zástupné logo" />
-		<text name="tc_inbox_negotiationHeading" text="Vyjednávání" />
 		<text name="tc_detail_nextRank" text="Další umístění" />
 		<text name="tc_detail_advertising" text="Reklama" />
 		<text name="tc_detail_salaryBill" text="Výplatní list" />
@@ -387,6 +386,7 @@
 		<text name="tc_inbox_columnEquipment" text="Vybavení" />
 		<text name="tc_inbox_acceptButton" text="Přijmout" />
 		<text name="tc_inbox_declineButton" text="Odmítnout" />
+		<text name="tc_inbox_quoteButton" text="Nacenit" />
 		<text name="tc_inbox_chip_message" text="Zpráva" />
 		<text name="tc_inbox_chip_job" text="Zakázka" />
 		<text name="tc_inbox_chip_feedback" text="Zpětná vazba" />
@@ -400,15 +400,8 @@
 		<text name="tc_inbox_chip_admin" text="Administrativa" />
 		<text name="tc_inbox_equipmentYes" text="Ano" />
 		<text name="tc_inbox_equipmentNo" text="Ne" />
-		<text name="tc_inbox_counterButton" text="Protinabídka" />
-		<text name="tc_inbox_counterPrompt" text="Nabídli %s. Zadejte cenu protiúčtu:" />
-		<text name="tc_inbox_counterInvalid" text="Zadejte platnou cenu pro protiúčet." />
-		<text name="tc_inbox_negotiationAccepted" text="Dohoda! Přijali %s." />
-		<text name="tc_inbox_negotiationDeclined" text="Odstoupili od vyjednávání." />
-		<text name="tc_inbox_negotiationCountered" text="Neudělají %s, ale udělají %s." />
-		<text name="tc_inbox_negotiationHolding" text="Nepůjdou výše než %s." />
 		<text name="tc_inbox_jobAcceptedInfo" text="Zakázka přijata: %s na poli %s za %s." />
-		<text name="tc_inbox_jobRejectedInfo" text="Vyjednávání selhalo: odstoupili od %s na poli %s." />
+		<text name="tc_inbox_jobRejectedInfo" text="Odmítli vaši nabídku na %s na poli %s." />
 		<text name="tc_inbox_dismissButton" text="Zavřít" />
 		<text name="tc_calendar_yearLabel" text="Rok %d" />
 		<text name="tc_calendar_columnJobType" text="Typ" />
@@ -615,7 +608,7 @@
 		<text name="tc_wordGetsRound_bodyNoNeighbours" text="%s se s vámi pohádal a říká to každému, kdo je ochoten poslouchat. Zvěst se roznesla v oboru." />
 		<text name="tc_reputationTip_title" text="Pověst a vztahy" />
 		<text name="tc_reputationTip_reputation" text="Pověst je to, co si o vaší společnosti myslí okolí. Dobrá práce ji buduje, ale zmeškané zakázky, reklamace a nehody ji srážejí zpět. Nevybledne. Přináší více nabídek, větší pole a lepší sazby a odemyká větší inzeráty." />
-		<text name="tc_reputationTip_relationship" text="Vztah je to, co si o vás myslí jeden zákazník na základě vašeho vlastního jednání s ním. Dobrá práce ji buduje, ale zmeškané zakázky a odmítnuté nebo ignorované nabídky ji snižují. Bez opakované práce se vrátí do neutrálního stavu. Rozhoduje o tom, jak často vám budou nabízet práci a jak daleko se při vyjednávání posunou. Zákazník, který se s vámi pohádal, nenabízí nic, dokud se to nespraví." />
+		<text name="tc_reputationTip_relationship" text="Vztah je to, co si o vás myslí jeden zákazník na základě vašeho vlastního jednání s ním. Dobrá práce ho buduje, zmeškané zakázky, odmítnuté nebo ignorované nabídky a ceny hodně nad jeho očekáváním ho snižují. Bez opakované práce se vrátí do neutrálního stavu. Rozhoduje o tom, jak často vám nabízí práci a kolik čeká, že zaplatí. Zákazník, který se s vámi pohádal, nenabízí nic, dokud se to nespraví." />
 		<text name="tc_staff_columnName" text="Jméno" />
 		<text name="tc_staff_columnWorkSpeed" text="Rychlost" />
 		<text name="tc_staff_columnBestSkills" text="Nejlepší dovednost" />
@@ -1462,7 +1455,6 @@
 		<text name="tc_repair_acceptedInfo" text="Zákazník souhlasil: %s za %s. Opravte to v dílně: záložka Dílna obsahuje kontrolní seznam toho, co zbývá." />
 		<text name="tc_repair_acceptedInfo_maintenance" text="Zákazník souhlasil: %s za %s. Opravte to v dílně: záložka Dílna obsahuje kontrolní seznam toho, co zbývá." />
 		<text name="tc_repair_rejectedInfo" text="Zákazník odmítl vaši nabídku a %s si vzal jinam." />
-		<text name="tc_repair_negotiateButton" text="Vyjednávat" />
 		<text name="tc_repair_priceToAgree" text="Souhlasit" />
 		<text name="tc_repair_inspectionHeading" text="Inspekce" />
 		<text name="tc_repair_kitHeading" text="Sada" />
@@ -1504,9 +1496,9 @@
 		<text name="tc_repair_subcontractWarning" text="Chybějící sada: %s. Závady, pro které je potřeba, by šly k prodejci za jejich cenu." />
 		<text name="tc_repair_replaceOnlyWarning" text="Vyměňovat pouze bez %s: tyto závady nelze opravit vaší sadou, takže jejich díly stojí více než nejlevnější oprava." />
 		<text name="tc_breakdown_noKitWarning" text="Chybějící sada: %s. Najatá mobilní dílna by ji musela opravit za jejich cenu." />
-		<text name="tc_repair_pendingInspect" text="Prohlédněte stroj, abyste zjistili, co je špatně: postačí vám bedna s nářadím, nebo si ho přineste do dílny. Nic dalšího s ním nelze dělat, dokud zákazník nedohodne cenu. Poté v doručené poště vyberte možnost Vyjednat nabídku." />
-		<text name="tc_repair_pendingInspect_breakdown" text="Jděte ven a prohlédněte si ho tam, kde stojí, abyste zjistili, co je špatně. Nic dalšího s ním nelze dělat, dokud zákazník nedohodne cenu. Poté v doručené poště vyberte možnost Vyjednat nabídku." />
-		<text name="tc_repair_pendingInspected" text="Prohlédnuto. Níže: každá závada, každý způsob, jak ji opravit, a zda ji vaše sada pokrývá, a poté váš nejlevnější plán. Chcete-li zákazníkovi poskytnout cenovou nabídku, vyberte v doručené poště možnost Vyjednat nabídku." />
+		<text name="tc_repair_pendingInspect" text="Prohlédněte stroj a zjistěte, co mu je: stačí kufr s nářadím, nebo ho přivezte do dílny. Dokud zákazník nesouhlasí s cenou, nic dalšího s ním nejde dělat. Pak u nabídky v doručené poště zvolte Nacenit." />
+		<text name="tc_repair_pendingInspect_breakdown" text="Vyjeďte a prohlédněte stroj na místě, abyste zjistili, co mu je. Dokud zákazník nesouhlasí s cenou, nic dalšího s ním nejde dělat. Pak u nabídky v doručené poště zvolte Nacenit, ještě než den skončí." />
+		<text name="tc_repair_pendingInspected" text="Prohlédnuto. Níže: každá závada, všechny způsoby opravy a zda na ně máte vybavení, pak váš nejlevnější plán. Chcete-li ji vzít, zvolte u nabídky v doručené poště Nacenit." />
 		<text name="tc_repair_hours" text="%.1f h" />
 		<text name="tc_repair_handTools" text="Ruční nářadí" />
 		<text name="tc_repair_optionPart" text="díl %s" />
@@ -1519,17 +1511,12 @@
 		<text name="tc_repair_planSubcontract" text="Subdodávka" />
 		<text name="tc_repair_planMissing" text="Vše udělat interně" />
 		<text name="tc_repair_planCost" text="Náhradní díly a mzdy" />
-		<text name="tc_repair_planBenchmarkPrice" text="Cena za vaši obvyklou %d%%" />
-		<text name="tc_repair_planBenchmarkProfit" text="Zisk za vaši obvyklou %d%%" />
 		<text name="tc_repair_planAgreedPrice" text="Dohodnutá cena" />
 		<text name="tc_repair_planAgreedProfit" text="Zisk za dohodnutou cenu" />
-		<text name="tc_repair_reactionShort_fair" text="férová cena" />
-		<text name="tc_repair_reactionShort_steep" text="vysoká cena" />
-		<text name="tc_repair_reactionShort_ripOff" text="podvod" />
+		<text name="tc_repair_planGoingRateProfit" text="Zisk při tržní ceně" />
 		<text name="tc_repair_overchargingNotice" text="Říká se, že si za opravy účtujete přemrštěné ceny. V příštích %d měsících vám své stroje přinese méně zákazníků." />
 		<text name="tc_repairQuote_titleDefault" text="Nabídka" />
 		<text name="tc_repairQuote_title" text="Nabídka: %s" />
-		<text name="tc_repairQuote_marginLabel" text="Marže" />
 		<text name="tc_repairQuote_sectionWork" text="Práce" />
 		<text name="tc_repairQuote_wagesLabel" text="Mzda" />
 		<text name="tc_repairQuote_wagesValue" text="%s (%.1f h při %s/h)" />
@@ -1550,12 +1537,36 @@
 		<text name="tc_repairQuote_profitLabel" text="Odhad zisk" />
 		<text name="tc_repairQuote_profitValue" text="%s (před mzdou)" />
 		<text name="tc_repairQuote_customerLabel" text="Zákazník" />
-		<text name="tc_repairQuote_reactionValue" text="Vaše obvyklá marže je %d%%" />
-		<text name="tc_repairQuote_reaction_minimum" text="Slušné" />
-		<text name="tc_repairQuote_reaction_fair" text="Slušné" />
-		<text name="tc_repairQuote_reaction_steep" text="Strmé" />
-		<text name="tc_repairQuote_reaction_ripOff" text="Ošizení" />
 		<text name="tc_repairQuote_send" text="Cenová nabídka" />
+		<text name="tc_quote_goingRateLabel" text="Tržní cena" />
+		<text name="tc_quote_goingRateRepair" text="%s (náklady + %d%%)" />
+		<text name="tc_quote_stepLabel" text="Vaše cena" />
+		<text name="tc_quote_urgencyLabel" text="Naléhavost" />
+		<text name="tc_quote_urgencyNone" text="Žádná" />
+		<text name="tc_quote_urgentChip" text="Naléhavé" />
+		<text name="tc_quote_urgency_breakdown" text="Porucha uprostřed práce" />
+		<text name="tc_quote_urgency_deadline" text="Potřeba brzy" />
+		<text name="tc_quote_familiarity_newCustomer" text="Nový zákazník" />
+		<text name="tc_quote_familiarity_known" text="Znáte ho" />
+		<text name="tc_quote_familiarity_regular" text="Stálý zákazník" />
+		<text name="tc_quote_read_bargain" text="Asi výhodná" />
+		<text name="tc_quote_read_fair" text="Asi férová" />
+		<text name="tc_quote_read_firm" text="Asi pevná" />
+		<text name="tc_quote_read_steep" text="Asi přemrštěná" />
+		<text name="tc_quote_read_ripOff" text="Asi zlodějina" />
+		<text name="tc_quote_band_bargain" text="Výhodná" />
+		<text name="tc_quote_band_fair" text="Férová" />
+		<text name="tc_quote_band_firm" text="Pevná" />
+		<text name="tc_quote_band_steep" text="Přemrštěná" />
+		<text name="tc_quote_band_ripOff" text="Zlodějina" />
+		<text name="tc_quote_bandTip_title" text="Jak zákazníci vidí cenu" />
+		<text name="tc_quote_bandTip_line" text="%s: %s" />
+		<text name="tc_quote_bandTip_bargain" text="hluboko pod jejich očekáváním. Vždy přijata, potěší je a přinese nejvíc reputace." />
+		<text name="tc_quote_bandTip_fair" text="zhruba podle očekávání. Vždy přijata." />
+		<text name="tc_quote_bandTip_firm" text="trochu nad. Obvykle přijata, ale všimnou si." />
+		<text name="tc_quote_bandTip_steep" text="hodně nad. Klidně odmítnou a v každém případě si to zapamatují." />
+		<text name="tc_quote_bandTip_ripOff" text="daleko nad. Málokdo zaplatí, stojí vás to reputaci a zkazí to vztah." />
+		<text name="tc_quote_bandTip_read" text="Štítek je váš odhad tohoto zákazníka a nikdy nelichotí: čím lépe ho znáte, tím je přesnější. Spěchající zákazník zaplatí víc, než by chtěl." />
 		<text name="tc_repair_detailMachine" text="Stroj" />
 		<text name="tc_repair_detailWork" text="Práce" />
 		<text name="tc_repair_detailTools" text="Zařízení" />
@@ -1579,8 +1590,7 @@
 		<text name="tc_workshop_emptyPending" text="Žádné čekající nabídky. Zákazníci přivážejí své stroje do vašich opravárenských zón a poruchy přicházejí z polí." />
 		<text name="tc_workshop_sectionOptions" text="Způsoby, jak to opravit" />
 		<text name="tc_workshop_sectionPlan" text="Váš nejlevnější plán" />
-		<text name="tc_workshop_margin" text="Marže" />
-		<text name="tc_workshop_marginValue" text="%d%% (obvykle %d%%): %s" />
+		<text name="tc_workshop_margin" text="Oproti tržní ceně" />
 		<text name="tc_workshop_priceReputation" text="Reputace za danou cenu" />
 		<text name="tc_workshop_reputation" text="Reputace" />
 		<text name="tc_workshop_sectionChecklist" text="Kontrolní seznam" />
@@ -2464,7 +2474,7 @@
 		<text name="tc_logbook_used" text="Použité" />
 		<text name="tc_logbook_usedValue" text="%s (%s)" />
 		<text name="tc_logbook_agreedPrice" text="Dohodnutá cena" />
-		<text name="tc_logbook_agreedFromOffered" text="%s (nabízeno %s)" />
+		<text name="tc_logbook_agreedFromOffered" text="%s (tržní cena %s)" />
 		<text name="tc_logbook_invoice" text="Faktura" />
 		<text name="tc_logbook_notInvoiced" text="Nefakturováno" />
 		<text name="tc_logbook_fuel" text="Palivo" />
@@ -2573,17 +2583,25 @@
 		<text name="tc_help_offers_title" text="Nabídky práce a doručená pošta" />
 		<text name="tc_help_offers_1" text="Nabídky práce přicházejí do složky Doručená pošta s oznámením. Každá z nich ukazuje pole, co je třeba udělat, kdy to má být provedeno, cenu a zákazníka. Nabídky jsou přiřazeny ke strojům, které vlastníte, a seznam potřebného vybavení ukazuje, zda je máte k dispozici. Sklizeň je častější než jiné práce, protože je třeba sklidit úrodu." />
 		<text name="tc_help_offers_2_title" text="Odpověď na nabídku" />
-		<text name="tc_help_offers_2" text="Přijměte ji, odmítněte ji nebo podejte protinabídku. Nechání nabídky proběhnout nebo její odmítnutí oslabuje váš vztah s daným zákazníkem." />
-		<text name="tc_help_offers_3_title" text="Vyjednávání" />
-		<text name="tc_help_offers_3" text="Protinabídku lze přijmout, setkat se s vlastní protinabídkou nebo ukončit jednání. Pokud na ně budete tlačit příliš silně, odejdou. Zákazník, který si o vás myslí dobře, vám dá větší prostor." />
+		<text name="tc_help_offers_2" text="Zvolte Nacenit a nabídněte svou cenu (viz Ceny a nabídky), nebo ji odmítněte. Práce s pevnou cenou se přijímá tak, jak je. Když nabídku necháte vypršet nebo ji odmítnete, zhorší se váš vztah s tím zákazníkem." />
 		<text name="tc_help_offers_4_title" text="Nabídky předem" />
 		<text name="tc_help_offers_4" text="Některé nabídky se týkají plodin, které ještě nejsou připravené, například sklizně. Ukazují den, kdy může práce začít, a nelze je přidělit dříve." />
 		<text name="tc_help_offers_5_title" text="Zprávy" />
 		<text name="tc_help_offers_5" text="Zprávy se vás na něco ptají: na obnovení pojištění, žádost o dovolenou, kontrolu platu, reklamaci. Každá z nich má svá vlastní tlačítka. Většina z nich má datum odpovědi; ponechání nezodpovězené má svůj vlastní výsledek, který zpráva vysvětluje." />
+		<text name="tc_help_pricing_title" text="Ceny a nabídky" />
+		<text name="tc_help_pricing_1" text="Každá nabídka přichází s tržní cenou, tedy s tím, kolik práce obvykle stojí, ale cenu nabízíte vy: zvolte Nacenit a určete ji, od 15 % pod tržní cenou do 30 % nad ní, a zákazník odpoví jednou: ano, nebo jde jinam. Samotná tržní cena mu vždy připadá férová. Opravu naceníte po prohlídce. Práce pro obec, laskavosti, práce na dvoře, dotankování a prohlídky mají pevnou cenu, kterou přijmete nebo odmítnete." />
+		<text name="tc_help_pricing_2_title" text="Jak to vidí" />
+		<text name="tc_help_pricing_2" text="Každý zákazník má vlastní představu o férové ceně a tu vaši vůči ní vidí jako Výhodnou, Férovou, Pevnou, Přemrštěnou nebo Zlodějinu. Výhodná a Férová jsou vždy přijaty. Pevná obvykle ano, Přemrštěná klidně ne a Zlodějinu zaplatí málokdo. Šetrný farmář čeká, že zaplatí méně než ten velkorysý, a dobré jméno v oboru nebo u něj zvyšuje, kolik očekává." />
+		<text name="tc_help_pricing_3_title" text="Odhad zákazníka" />
+		<text name="tc_help_pricing_3" text="Štítek v okně nabídky je váš odhad, jak zákazník vaši cenu uvidí. Čím lépe ho znáte, z prací pro něj a dobrého vztahu, tím je přesnější. Cenu může podcenit, ale nikdy jí nelichotí." />
+		<text name="tc_help_pricing_4_title" text="Ve spěchu" />
+		<text name="tc_help_pricing_4" text="Štítek Naléhavé znamená, že jsou v úzkých: porucha uprostřed práce nebo práce je potřeba brzy. Zaplatí víc, než by chtěli, ale zapamatují si, kolik jste si řekli." />
+		<text name="tc_help_pricing_5_title" text="Co cena způsobí" />
+		<text name="tc_help_pricing_5" text="Reputace se řídí vaší cenou vůči tržní ceně: výhodná cena přinese až o polovinu víc, zlodějina vás stojí. Názor zákazníka na vás se řídí vaší cenou vůči tomu, co čekal, ať ji přijal, nebo odmítl. Pověst předražování v dílně navíc znamená na čas méně zákazníků." />
 		<text name="tc_help_settings_title" text="Nastavení" />
 		<text name="tc_help_settings_1" text="Nastavení modu je na stránce Nastavení hry v části Dodavatel. Většinu z nich může změnit pouze hostitel nebo administrátor a vztahují se na všechny na serveru." />
 		<text name="tc_help_settings_2_title" text="Obchod" />
-		<text name="tc_help_settings_2" text="Sazba platu za práci se škáluje podle toho, co platí nové nabídky (100 % je polovina smluvní odměny v základní hře); obchodní náklady, jako je pojištění, školení, reklamace a pokuty, se škálují s ní, ale odměna zaměstnanců nikoli. Pozdní/nezaplacené faktury zapínají nebo vypínají zákazníky, kteří platí pozdě. Náhodné události mohou být Normální, Vzácné nebo Mimo. Práce na poli provedená v určuje, jak velkou plochu pole musí práce pokrýt, aby se považovala za dokončenou (ve výchozím nastavení 98 %, jako smlouvy v základní hře)." />
+		<text name="tc_help_settings_2" text="Sazba platu za práci se škáluje podle toho, co platí nové nabídky (100 % je 80 % smluvní odměny v základní hře); obchodní náklady, jako je pojištění, školení, reklamace a pokuty, se škálují s ní, ale odměna zaměstnanců nikoli. Pozdní/nezaplacené faktury zapínají nebo vypínají zákazníky, kteří platí pozdě. Náhodné události mohou být Normální, Vzácné nebo Mimo. Práce na poli provedená v určuje, jak velkou plochu pole musí práce pokrýt, aby se považovala za dokončenou (ve výchozím nastavení 98 %, jako smlouvy v základní hře)." />
 		<text name="tc_help_settings_3_title" text="Lidé" />
 		<text name="tc_help_settings_3" text="Styl jmen zaměstnanců vybírá, odkud pocházejí jména nových zaměstnanců. Místní zemědělství určuje, kolik kandidátů řídilo velké traktory: Velkoplošná orná půda se hodí pro velké mapy severoamerického stylu, kde je nejvíce potřebujete (žádají o vyšší plat). Odchod farmářů do důchodu (ve výchozím nastavení vypnuto) umožňuje farmářům odejít do důchodu a předat svou farmu dál. Plat dočasného zaměstnance agentury určuje, kolik stojí dočasný zaměstnanec z agentury, jako násobek tržní sazby za jejich dovednosti (ve výchozím nastavení 1,5x). S pokročilým systémem poškození jsou zde také vaše obvyklé opravné marže pro opravárenské zóny a poruchy polí." />
 		<text name="tc_help_settings_4_title" text="Jen pro vás" />
@@ -2814,9 +2832,9 @@
 		<text name="tc_help_people_5_title" text="Změny v komunitě" />
 		<text name="tc_help_people_5" text="Občas farmář přenechá pole sousedovi. S nástupem odchodu farmářů do důchodu může farmář také odejít do důchodu a předat vše nástupci, který začíná s polovinou důvěry, kterou jste si vybudovali." />
 		<text name="tc_help_relationships_title" text="Vztahy" />
-		<text name="tc_help_relationships_1" text="Vztah každého farmáře k vám je jeho vlastním pohledem, z vašeho jednání s ním: Vynikající, Dobrý, Neutrální, Špatný nebo Neshoda. Rozhoduje o tom, jak často vám nabídnou práci a jak daleko se při vyjednávání posunou." />
+		<text name="tc_help_relationships_1" text="Vztah každého farmáře k vám je jeho vlastní pohled, podle vašich jednání s ním: Vynikající, Dobré, Neutrální, Špatné nebo Pohádali se. Určuje, jak často vám nabízí práci a kolik čeká, že zaplatí." />
 		<text name="tc_help_relationships_2_title" text="Co to posouvá" />
-		<text name="tc_help_relationships_2" text="Dobrá práce to buduje a špatná práce to oslabuje. Neúspěšné zakázky, odmítnuté nebo ignorované nabídky, odstoupení od vyjednávání a vymáhání dluhů, to vše vás něco stojí. Když s nimi několik měsíců nic neřešíte, začne se to vracet do neutrální polohy." />
+		<text name="tc_help_relationships_2" text="Dobrá práce ho buduje, špatná ho opotřebovává. Nezvládnuté zakázky, odmítnuté nebo ignorované nabídky, ceny hodně nad jejich očekáváním a vymáhání dluhů vás stojí a výhodná cena je potěší. Pár měsíců bez jednání a vztah se začne vracet k neutrálnímu." />
 		<text name="tc_help_relationships_3_title" text="Hádky" />
 		<text name="tc_help_relationships_3" text="Farmář, který se s vámi pohádá, nic nenabízí, dokud se to nespraví, každý měsíc trochu. Řeknou to i sousedům: ti v okolí si vás méně váží, a stejně tak i obchod." />
 		<text name="tc_help_relationships_4_title" text="Stížnosti" />
@@ -2828,7 +2846,7 @@
 		<text name="tc_help_farmerYards_3_title" text="Úprava" />
 		<text name="tc_help_farmerYards_3" text="Místa k stání a sezení umístěná na farmářském dvoře jsou určena pro daného farmáře (pouze pro hostitele nebo administrátora)." />
 		<text name="tc_help_farmerYards_4_title" text="Rozhovor se zemědělcem" />
-		<text name="tc_help_farmerYards_4" text="Přistupte k zemědělci na jeho dvoře, nebo když čeká u svého stroje, a stiskněte aktivační klávesu, abyste si promluvili. První rozhovor každého dne trochu zlepší jeho názor na vás, ale samotným povídáním se dostanete nejvýš na úroveň Dobré: dál je potřeba práce. Zmíní některý svůj stroj nebo zakázku, kterou vám nabídl (řekněte ano a hned ji přijmete; poruchu stále oceňujete ve schránce), a vy se můžete jednou denně zeptat, jestli je nějaká práce. Zemědělec, který se s vámi rozhádal, vám nemá co říct." />
+		<text name="tc_help_farmerYards_4" text="Přistupte k zemědělci na jeho dvoře, nebo když čeká u svého stroje, a stiskněte aktivační klávesu, abyste si promluvili. První rozhovor každého dne trochu zlepší jeho názor na vás, ale samotným povídáním se dostanete nejvýš na úroveň Dobré: dál je potřeba práce. Zmíní některý svůj stroj nebo zakázku, kterou vám nabídl (laskavost nebo práci na dvoře přijmete hned, když řeknete ano; práci na poli a poruchy naceňujete ve schránce), a vy se můžete jednou denně zeptat, jestli je nějaká práce. Zemědělec, který se s vámi rozhádal, vám nemá co říct." />
 		<text name="tc_help_farmerMachines_title" text="Farmářské stroje" />
 		<text name="tc_help_farmerMachines_1" text="Každý farmář má své vlastní stroje: traktory, kombajn s řezačkou, přívěs a s dvorem teleskopický manipulátor a vidle na balíky. Vyjíždějí pouze tehdy, když je práce potřebuje, a pokaždé je to stejný stroj, o něco starší." />
 		<text name="tc_help_farmerMachines_2_title" text="Změna jejich modelů" />
@@ -2907,7 +2925,7 @@
 		<text name="tc_help_repairContracts_2_title" text="Nejprve prohlédněte" />
 		<text name="tc_help_repairContracts_2" text="Prohlédněte stroj (stačí krabice s nářadím nebo jej přineste do dílny), abyste zjistili, co je špatně. Nic dalšího s ním nelze dělat, dokud není dohodnuta cena. Na kartě Dílna je poté uveden seznam všech závad, způsobů jejich opravy, zda je vaše sada kryje a váš nejlevnější plán." />
 		<text name="tc_help_repairContracts_3_title" text="Cenová nabídka" />
-		<text name="tc_help_repairContracts_3" text="Vyberte možnost Vyjednat nabídku a vyberte si svou marži. Zákazník řekne ano nebo si stroj odveze. Spravedlivá cena získá více reputace; Drahý stroj něco stojí a název pro přeplácení znamená na chvíli méně zákazníků." />
+		<text name="tc_help_repairContracts_3" text="Po prohlídce zvolte u nabídky Nacenit a určete svou cenu, jako u každé práce (viz Ceny a nabídky): tržní cena jsou náklady plus vaše obvyklá marže. Zákazník řekne ano, nebo si stroj odveze. Pověst předražování znamená na čas méně zákazníků." />
 		<text name="tc_help_repairContracts_4_title" text="Práce" />
 		<text name="tc_help_repairContracts_4" text="Kontrolní seznam na záložce Dílna ukazuje, co zbývá. Práce je hotová a zaplacená, jakmile je každá závada, se kterou byla opravena (nebo vše na seznamu servisních úkonů provedeno) před datem splatnosti, a majitel si ji přijde pro hodinu později. Za stroj, který je zanechán v horším stavu, než jaký byl, se nezaplatí a majitel si ji může reklamovat. Zkontrolují ho znovu, když ho odvážejí: stroj, který je po dokončení demontován, stojí stejnou reputaci a možná i reklamaci, i když platba zůstává. Montáž použitých nebo aftermarket dílů, nebo levnějších olejů, filtrů a baterií, než s jakými byl stroj dodán, se může zjistit až o několik dní později a stojí určitou reputaci." />
 		<text name="tc_help_repairContracts_5_title" text="Staré díly" />

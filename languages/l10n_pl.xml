@@ -15,8 +15,8 @@
 		<text name="tc_setting_adsWorkshopMargin" text="Margines strefy napraw" />
 		<text name="tc_setting_adsFieldMargin" text="Marża za awarie w polu" />
 		<text name="tc_toolTip_nameStyle" text="Skąd pochodzą nazwiska nowych kandydatów do pracy i administratorów biur. Mieszany europejski i mieszany – wybierz inny styl dla każdej osoby. Pracownicy, których już masz, zachowują swoje nazwiska." />
-		<text name="tc_toolTip_adsWorkshopMargin" text="Twoja standardowa marża za naprawy i usługi Advanced Damage System w Twoich strefach napraw, oprócz kosztów najtańszej naprawy (części i robocizna). Tutaj rozpoczyna się dialog negocjacyjny, a klienci oceniają Twoją cenę na podstawie niej: mniej zarabia więcej reputacji, znacznie więcej kosztuje reputację." />
-		<text name="tc_toolTip_adsFieldMargin" text="Twoja zwykła marża na awarie systemu Advanced Damage System w terenie, oprócz kosztów najtańszej naprawy (części i robocizna). Tutaj rozpoczyna się dialog negocjacyjny, a klienci oceniają Twoją cenę pod kątem niej: mniej daje więcej reputacji, znacznie więcej kosztuje reputację." />
+		<text name="tc_toolTip_adsWorkshopMargin" text="Twoja zwykła marża na naprawy i serwisy Advanced Damage System w strefach napraw, ponad koszt najtańszej naprawy (części i robocizna). Razem z kosztem daje cenę rynkową, od której zaczynają się twoje wyceny." />
+		<text name="tc_toolTip_adsFieldMargin" text="Twoja zwykła marża na awarie Advanced Damage System w polu, ponad koszt najtańszej naprawy (części i robocizna). Razem z kosztem daje cenę rynkową, od której zaczynają się twoje wyceny." />
 		<text name="tc_setting_farmerRetirements" text="Emerytury rolników" />
 		<text name="tc_toolTip_farmerRetirements" text="Włączone: od czasu do czasu rolnik przechodzi na emeryturę, a jego gospodarstwo, z ziemią, podwórzem, maszynami i Twoimi wolnymi miejscami pracy, przejmuje nowa osoba, co stanowi połowę relacji z poprzednim rolnikiem. Rolnicy, których nazwiska zmieniłeś lub edytowałeś, również mogą przejść na emeryturę i są zastępowani na stałe. Wyłączone: rolnicy nigdy nie przechodzą na emeryturę sami." />
 		<text name="tc_setting_staffBreaks" text="Przerwy dla pracowników" />
@@ -63,7 +63,7 @@
 		<text name="tc_nameStyle_polish" text="Polskie" />
 		<text name="tc_nameStyle_european" text="Mieszane europejskie" />
 		<text name="tc_nameStyle_all" text="Mieszane" />
-		<text name="tc_toolTip_jobPayRate" text="Skaluje, ile płacą nowe kontrakty. 100% to połowa płacy z kontraktu w grze podstawowej. Zadania, które zostały już zaoferowane lub przyjęte, zachowują swoją cenę. Koszty prowadzenia działalności (ubezpieczenia, członkostwa, szkolenia, roszczenia i kary) rosną wraz z tym wzrostem, natomiast wynagrodzenia pracowników nie." />
+		<text name="tc_toolTip_jobPayRate" text="Skaluje, ile płacą nowe kontrakty. 100% to 80% płacy z kontraktu w grze podstawowej. Zadania, które zostały już zaoferowane lub przyjęte, zachowują swoją cenę. Koszty prowadzenia działalności (ubezpieczenia, członkostwa, szkolenia, roszczenia i kary) rosną wraz z tym wzrostem, natomiast wynagrodzenia pracowników nie." />
 		<text name="tc_header_inbox" text="Skrzynka odbiorcza" />
 		<text name="tc_header_jobs" text="Zlecenia" />
 		<text name="tc_header_staff" text="Ludzie" />
@@ -82,7 +82,6 @@
 		<text name="tc_logoTip_readme" text="%s w pierwszym folderze wyjaśnia rozmiary obrazów, formaty i wzory znaków." />
 		<text name="tc_logoTip_showing" text="Aktualnie wyświetlane: %s" />
 		<text name="tc_logoTip_placeholder" text="logo zastępcze" />
-		<text name="tc_inbox_negotiationHeading" text="Negocjacje" />
 		<text name="tc_detail_nextRank" text="Następna ranga" />
 		<text name="tc_detail_advertising" text="Reklama" />
 		<text name="tc_detail_salaryBill" text="Rachunek za wynagrodzenie" />
@@ -387,6 +386,7 @@
 		<text name="tc_inbox_columnEquipment" text="Wyposażenie" />
 		<text name="tc_inbox_acceptButton" text="Akceptuj" />
 		<text name="tc_inbox_declineButton" text="Odrzuć" />
+		<text name="tc_inbox_quoteButton" text="Wyceń" />
 		<text name="tc_inbox_chip_message" text="Wiadomość" />
 		<text name="tc_inbox_chip_job" text="Zlecenie" />
 		<text name="tc_inbox_chip_feedback" text="Opinia" />
@@ -400,15 +400,8 @@
 		<text name="tc_inbox_chip_admin" text="Administracja" />
 		<text name="tc_inbox_equipmentYes" text="Tak" />
 		<text name="tc_inbox_equipmentNo" text="Nie" />
-		<text name="tc_inbox_counterButton" text="Kontroferta" />
-		<text name="tc_inbox_counterPrompt" text="Zaoferowali %s. Wprowadź cenę wywoławczą:" />
-		<text name="tc_inbox_counterInvalid" text="Wprowadź prawidłową cenę wywoławczą." />
-		<text name="tc_inbox_negotiationAccepted" text="Umowa! Zaakceptowali %s." />
-		<text name="tc_inbox_negotiationDeclined" text="Zrezygnowali z negocjacji." />
-		<text name="tc_inbox_negotiationCountered" text="Nie zaakceptują %s, ale zaakceptują %s." />
-		<text name="tc_inbox_negotiationHolding" text="Nie zaoferują ceny wyższej niż %s." />
 		<text name="tc_inbox_jobAcceptedInfo" text="Zaakceptowano zlecenie: %s na polu %s za %s." />
-		<text name="tc_inbox_jobRejectedInfo" text="Negocjacje nie powiodły się: zrezygnowali z %s na polu %s." />
+		<text name="tc_inbox_jobRejectedInfo" text="Odrzucili twoją wycenę na %s na polu %s." />
 		<text name="tc_inbox_dismissButton" text="Odrzuć" />
 		<text name="tc_calendar_yearLabel" text="Rok %d" />
 		<text name="tc_calendar_columnJobType" text="Typ" />
@@ -615,7 +608,7 @@
 		<text name="tc_wordGetsRound_bodyNoNeighbours" text="%s pokłócił się z tobą i opowiadał o tym każdemu, kto chciał słuchać. Wieść rozeszła się po branży." />
 		<text name="tc_reputationTip_title" text="Reputacja i relacje" />
 		<text name="tc_reputationTip_reputation" text="Reputacja to opinia otoczenia o twojej firmie. Dobra praca ją buduje, a stracone zlecenia, roszczenia i wypadki ją psują. Reputacja nie blaknie. Przynosi więcej ofert, większe pole do popisu i lepsze stawki, a także otwiera drogę do większych ogłoszeń." />
-		<text name="tc_reputationTip_relationship" text="Relacja to opinia klienta na twój temat, wyrobiona na podstawie twoich własnych doświadczeń z nim. Dobra praca ją buduje, a stracone zlecenia i odrzucone lub zignorowane oferty ją niszczą. Bez powtarzania pracy relacja wraca do neutralnej formy. Decyduje o tym, jak często klient oferuje ci pracę i jak daleko się posunie w negocjacjach. Klient, który się z tobą pokłócił, nic nie oferuje, dopóki sytuacja się nie poprawi." />
+		<text name="tc_reputationTip_relationship" text="Relacja to zdanie jednego klienta o tobie, wynikające z waszych interesów. Dobra praca ją buduje, a przegapione zlecenia, odrzucone lub zignorowane oferty i wyceny wyraźnie ponad jego oczekiwania ją niszczą. Bez kolejnych zleceń wraca do neutralnej. Decyduje, jak często oferuje ci pracę i ile spodziewa się zapłacić. Klient, z którym się poróżniłeś, nic nie oferuje, dopóki się to nie naprawi." />
 		<text name="tc_staff_columnName" text="Nazwa" />
 		<text name="tc_staff_columnWorkSpeed" text="Prędkość" />
 		<text name="tc_staff_columnBestSkills" text="Najlepsza umiejętność" />
@@ -1462,7 +1455,6 @@
 		<text name="tc_repair_acceptedInfo" text="Klient wyraził zgodę: %s za %s. Naprawa w warsztacie: w zakładce Warsztat znajduje się lista kontrolna pozostałych czynności." />
 		<text name="tc_repair_acceptedInfo_maintenance" text="Klient wyraził zgodę: %s za %s. Naprawa w warsztacie: w zakładce Warsztat znajduje się lista kontrolna pozostałych czynności." />
 		<text name="tc_repair_rejectedInfo" text="Klient odrzucił Twoją ofertę i kupił %s gdzie indziej." />
-		<text name="tc_repair_negotiateButton" text="Negocjuj" />
 		<text name="tc_repair_priceToAgree" text="Do uzgodnienia" />
 		<text name="tc_repair_inspectionHeading" text="Inspekcja" />
 		<text name="tc_repair_kitHeading" text="Zestaw" />
@@ -1504,9 +1496,9 @@
 		<text name="tc_repair_subcontractWarning" text="Brakujący zestaw: %s. Usterki, do których jest potrzebny, zostaną naprawione u dealera, po jego cenie." />
 		<text name="tc_repair_replaceOnlyWarning" text="Wymień tylko bez %s: tych usterek nie da się naprawić za pomocą zestawu, więc ich części kosztują więcej niż najtańsza naprawa." />
 		<text name="tc_breakdown_noKitWarning" text="Brakujący zestaw: %s. Wynajęty warsztat mobilny musiałby to naprawić, po cenie, jaką oferuje." />
-		<text name="tc_repair_pendingInspect" text="Sprawdź maszynę, aby znaleźć przyczynę usterki: wystarczy skrzynka narzędziowa, albo przywieź ją do warsztatu. Nic więcej nie można z nią zrobić, dopóki klient nie uzgodni ceny. Następnie wybierz opcję „Negocjuj” w ofercie w skrzynce odbiorczej." />
-		<text name="tc_repair_pendingInspect_breakdown" text="Wyjdź i sprawdź maszynę na miejscu, aby znaleźć przyczynę usterki. Nic więcej nie można z nią zrobić, dopóki klient nie uzgodni ceny. Następnie wybierz opcję „Negocjuj” w ofercie w skrzynce odbiorczej, zanim skończy się dzień." />
-		<text name="tc_repair_pendingInspected" text="Sprawdzono. Poniżej: każda usterka, wszystkie sposoby jej naprawy i informacja, czy zestaw naprawczy ją obejmuje, a następnie najtańszy plan. Aby przedstawić klientowi wycenę, wybierz opcję „Negocjuj” w ofercie w skrzynce odbiorczej." />
+		<text name="tc_repair_pendingInspect" text="Sprawdź maszynę, aby ustalić usterkę: wystarczy skrzynka z narzędziami albo przywieź ją do warsztatu. Nic więcej nie da się zrobić, dopóki klient nie zgodzi się na cenę. Następnie wybierz Wyceń przy ofercie w skrzynce odbiorczej." />
+		<text name="tc_repair_pendingInspect_breakdown" text="Pojedź i sprawdź ją na miejscu, aby ustalić usterkę. Nic więcej nie da się zrobić, dopóki klient nie zgodzi się na cenę. Następnie wybierz Wyceń przy ofercie w skrzynce odbiorczej, zanim dzień się skończy." />
+		<text name="tc_repair_pendingInspected" text="Sprawdzono. Poniżej: każda usterka, wszystkie sposoby naprawy i czy masz do nich sprzęt, potem twój najtańszy plan. Aby przyjąć zlecenie, wybierz Wyceń przy ofercie w skrzynce odbiorczej." />
 		<text name="tc_repair_hours" text="%.1f h" />
 		<text name="tc_repair_handTools" text="Narzędzia ręczne" />
 		<text name="tc_repair_optionPart" text="część %s" />
@@ -1519,17 +1511,12 @@
 		<text name="tc_repair_planSubcontract" text="Podwykonawstwo" />
 		<text name="tc_repair_planMissing" text="Aby zrobić wszystko u siebie" />
 		<text name="tc_repair_planCost" text="Części i płace" />
-		<text name="tc_repair_planBenchmarkPrice" text="Cena standardowa %d%%" />
-		<text name="tc_repair_planBenchmarkProfit" text="Zysk standardowy %d%%" />
 		<text name="tc_repair_planAgreedPrice" text="Cena uzgodniona" />
 		<text name="tc_repair_planAgreedProfit" text="Zysk uzgodniony" />
-		<text name="tc_repair_reactionShort_fair" text="uczciwa" />
-		<text name="tc_repair_reactionShort_steep" text="wysoka" />
-		<text name="tc_repair_reactionShort_ripOff" text="zdzierstwo" />
+		<text name="tc_repair_planGoingRateProfit" text="Zysk przy cenie rynkowej" />
 		<text name="tc_repair_overchargingNotice" text="Rozeszła się wieść, że zawyżacie ceny za naprawy. Przez następne %d miesiące mniej klientów będzie do Was przywozić swoje maszyny." />
 		<text name="tc_repairQuote_titleDefault" text="Cytat" />
 		<text name="tc_repairQuote_title" text="Cytat: %s" />
-		<text name="tc_repairQuote_marginLabel" text="Marża" />
 		<text name="tc_repairQuote_sectionWork" text="Praca" />
 		<text name="tc_repairQuote_wagesLabel" text="Wynagrodzenie" />
 		<text name="tc_repairQuote_wagesValue" text="%s (%.1f godz. przy %s/godz.)" />
@@ -1550,12 +1537,36 @@
 		<text name="tc_repairQuote_profitLabel" text="Szac. zysk" />
 		<text name="tc_repairQuote_profitValue" text="%s (przed wynagrodzeniem)" />
 		<text name="tc_repairQuote_customerLabel" text="Klient" />
-		<text name="tc_repairQuote_reactionValue" text="Twoja zwykła marża to %d%%" />
-		<text name="tc_repairQuote_reaction_minimum" text="Uczciwie" />
-		<text name="tc_repairQuote_reaction_fair" text="Uczciwie" />
-		<text name="tc_repairQuote_reaction_steep" text="Wysoki" />
-		<text name="tc_repairQuote_reaction_ripOff" text="Oszustwo" />
 		<text name="tc_repairQuote_send" text="Wystaw wycenę" />
+		<text name="tc_quote_goingRateLabel" text="Cena rynkowa" />
+		<text name="tc_quote_goingRateRepair" text="%s (koszt + %d%%)" />
+		<text name="tc_quote_stepLabel" text="Twoja wycena" />
+		<text name="tc_quote_urgencyLabel" text="Pilność" />
+		<text name="tc_quote_urgencyNone" text="Brak" />
+		<text name="tc_quote_urgentChip" text="Pilne" />
+		<text name="tc_quote_urgency_breakdown" text="Awaria w trakcie pracy" />
+		<text name="tc_quote_urgency_deadline" text="Potrzebne wkrótce" />
+		<text name="tc_quote_familiarity_newCustomer" text="Nowy klient" />
+		<text name="tc_quote_familiarity_known" text="Znany" />
+		<text name="tc_quote_familiarity_regular" text="Stały klient" />
+		<text name="tc_quote_read_bargain" text="Chyba okazja" />
+		<text name="tc_quote_read_fair" text="Chyba uczciwa" />
+		<text name="tc_quote_read_firm" text="Chyba wysoka" />
+		<text name="tc_quote_read_steep" text="Chyba wygórowana" />
+		<text name="tc_quote_read_ripOff" text="Chyba zdzierstwo" />
+		<text name="tc_quote_band_bargain" text="Okazja" />
+		<text name="tc_quote_band_fair" text="Uczciwa" />
+		<text name="tc_quote_band_firm" text="Wysoka" />
+		<text name="tc_quote_band_steep" text="Wygórowana" />
+		<text name="tc_quote_band_ripOff" text="Zdzierstwo" />
+		<text name="tc_quote_bandTip_title" text="Jak klienci widzą cenę" />
+		<text name="tc_quote_bandTip_line" text="%s: %s" />
+		<text name="tc_quote_bandTip_bargain" text="wyraźnie poniżej oczekiwań. Zawsze przyjmowana, cieszy ich i daje najwięcej reputacji." />
+		<text name="tc_quote_bandTip_fair" text="mniej więcej zgodna z oczekiwaniami. Zawsze przyjmowana." />
+		<text name="tc_quote_bandTip_firm" text="nieco powyżej. Zwykle przyjmowana, ale zauważą." />
+		<text name="tc_quote_bandTip_steep" text="wyraźnie powyżej. Mogą odmówić, a tak czy inaczej zapamiętają to." />
+		<text name="tc_quote_bandTip_ripOff" text="daleko powyżej. Mało kto zapłaci, kosztuje to reputację i psuje relacje." />
+		<text name="tc_quote_bandTip_read" text="Etykieta to twoja ocena tego klienta i nigdy nie schlebia: im lepiej go znasz, tym jest trafniejsza. Klient w pośpiechu zapłaci więcej, niż by chciał." />
 		<text name="tc_repair_detailMachine" text="Maszyna" />
 		<text name="tc_repair_detailWork" text="Praca" />
 		<text name="tc_repair_detailTools" text="Sprzęt" />
@@ -1579,8 +1590,7 @@
 		<text name="tc_workshop_emptyPending" text="Brak ofert. Klienci przywożą swoje maszyny do Twoich punktów napraw, a awarie zgłaszane są z terenu." />
 		<text name="tc_workshop_sectionOptions" text="Sposoby naprawy" />
 		<text name="tc_workshop_sectionPlan" text="Twój najtańszy plan" />
-		<text name="tc_workshop_margin" text="Marża" />
-		<text name="tc_workshop_marginValue" text="%d%% (zwykle %d%%): %s" />
+		<text name="tc_workshop_margin" text="Względem ceny rynkowej" />
 		<text name="tc_workshop_priceReputation" text="Reputacja a cena" />
 		<text name="tc_workshop_reputation" text="Reputacja" />
 		<text name="tc_workshop_sectionChecklist" text="Lista kontrolna" />
@@ -2464,7 +2474,7 @@
 		<text name="tc_logbook_used" text="Używany" />
 		<text name="tc_logbook_usedValue" text="%s (%s)" />
 		<text name="tc_logbook_agreedPrice" text="Cena uzgodniona" />
-		<text name="tc_logbook_agreedFromOffered" text="%s (oferowane %s)" />
+		<text name="tc_logbook_agreedFromOffered" text="%s (cena rynkowa %s)" />
 		<text name="tc_logbook_invoice" text="Faktura" />
 		<text name="tc_logbook_notInvoiced" text="Nie wystawiono faktury" />
 		<text name="tc_logbook_fuel" text="Paliwo" />
@@ -2573,17 +2583,25 @@
 		<text name="tc_help_offers_title" text="Oferty pracy i skrzynka odbiorcza" />
 		<text name="tc_help_offers_1" text="Oferty pracy pojawiają się w Skrzynce odbiorczej wraz z powiadomieniem. Każda z nich zawiera pole, zakres prac, termin, cenę i klienta. Oferty są dopasowywane do posiadanych maszyn, a lista Potrzebnego sprzętu zawiera informację o tym, czy posiadasz każdą z nich. Zbiory pojawiają się częściej niż inne prace, gdy trzeba zebrać plony." />
 		<text name="tc_help_offers_2_title" text="Odpowiadanie na ofertę" />
-		<text name="tc_help_offers_2" text="Zaakceptuj ją, odrzuć lub złóż kontrpropozycję. Pozostawienie oferty do wygaśnięcia lub jej odrzucenie osłabia relacje z klientem." />
-		<text name="tc_help_offers_3_title" text="Negocjacje" />
-		<text name="tc_help_offers_3" text="Kontrofertę można zaakceptować, przedstawić własną ofertę lub zakończyć rozmowy. Zbytnia presja może skutkować odejściem klienta. Klient, który dobrze o Tobie myśli, daje Ci więcej pola do popisu." />
+		<text name="tc_help_offers_2" text="Wybierz Wyceń, aby zaproponować swoją cenę (zobacz Ceny i wyceny), albo ją odrzuć. Zlecenie o stałej cenie przyjmuje się takim, jakie jest. Pozwolenie, by oferta wygasła, lub jej odrzucenie psuje relację z tym klientem." />
 		<text name="tc_help_offers_4_title" text="Rezerwacja z wyprzedzeniem" />
 		<text name="tc_help_offers_4" text="Niektóre oferty dotyczą upraw, które nie są jeszcze gotowe, na przykład zbiorów. Wskazują one dzień, w którym prace mogą się rozpocząć i nie można ich przydzielić przed tym terminem." />
 		<text name="tc_help_offers_5_title" text="Wiadomości" />
 		<text name="tc_help_offers_5" text="Wiadomości pytają o coś: o odnowienie ubezpieczenia, o urlop, o przegląd wynagrodzenia, o roszczenie. Każda z nich ma swój własny przycisk. Większość ma termin odpowiedzi; brak odpowiedzi ma swój własny wynik, co wyjaśnia wiadomość." />
+		<text name="tc_help_pricing_title" text="Ceny i wyceny" />
+		<text name="tc_help_pricing_1" text="Każda oferta przychodzi z ceną rynkową, czyli tyle, ile praca zwykle jest warta, ale cenę proponujesz ty: wybierz Wyceń i podaj ją, od 15% poniżej ceny rynkowej do 30% powyżej, a klient odpowie raz: tak albo pójdzie gdzie indziej. Sama cena rynkowa zawsze wydaje mu się uczciwa. Naprawę wyceniasz po sprawdzeniu. Prace dla gminy, przysługi, prace w obejściu, tankowania i przeglądy mają stałą cenę, do przyjęcia lub odrzucenia." />
+		<text name="tc_help_pricing_2_title" text="Jak to widzą" />
+		<text name="tc_help_pricing_2" text="Każdy klient ma własne wyobrażenie o uczciwej cenie i na jego tle widzi twoją jako Okazję, Uczciwą, Wysoką, Wygórowaną lub Zdzierstwo. Okazja i Uczciwa są zawsze przyjmowane. Wysoka zwykle tak, Wygórowana niekoniecznie, a Zdzierstwo zapłaci niewielu. Oszczędny rolnik oczekuje, że zapłaci mniej niż hojny, a dobra opinia w branży lub u niego podnosi jego oczekiwania." />
+		<text name="tc_help_pricing_3_title" text="Ocena klienta" />
+		<text name="tc_help_pricing_3" text="Etykieta w oknie wyceny to twoja ocena, jak klient zobaczy twoją cenę. Im lepiej go znasz, dzięki wykonanym pracom i dobrej relacji, tym jest trafniejsza. Może zaniżyć ocenę ceny, ale nigdy jej nie schlebia." />
+		<text name="tc_help_pricing_4_title" text="W pośpiechu" />
+		<text name="tc_help_pricing_4" text="Etykieta Pilne oznacza, że są w potrzebie: awaria w trakcie pracy albo praca jest potrzebna wkrótce. Zapłacą więcej, niż by chcieli, ale zapamiętają, ile policzyłeś." />
+		<text name="tc_help_pricing_5_title" text="Co robi twoja cena" />
+		<text name="tc_help_pricing_5" text="Reputacja zależy od twojej ceny względem rynkowej: okazja daje nawet o połowę więcej, a zdzierstwo cię kosztuje. Opinia klienta o tobie zależy od twojej ceny względem jego oczekiwań, czy ją przyjął, czy odrzucił. Opinia zawyżającego ceny w warsztacie oznacza też na jakiś czas mniej klientów." />
 		<text name="tc_help_settings_title" text="Ustawienia" />
 		<text name="tc_help_settings_1" text="Ustawienia moda znajdują się na stronie Ustawienia gry, w sekcji „Zleceniobiorca”. Tylko gospodarz lub administrator może zmienić większość z nich i dotyczą one wszystkich na serwerze." />
 		<text name="tc_help_settings_2_title" text="Biznes" />
-		<text name="tc_help_settings_2" text="Stawki wynagrodzenia za pracę określają, ile płacą nowi pracownicy (100% to połowa wynagrodzenia kontraktowego w grze podstawowej); koszty biznesowe, takie jak ubezpieczenie, szkolenia, roszczenia i grzywny, są skalowane, ale wynagrodzenia pracowników nie. Spóźnione/niezapłacone faktury włączają lub wyłączają klientów płacących z opóźnieniem. Zdarzenia losowe mogą być normalne, rzadkie lub wyłączone. Praca w terenie określa, ile terenu musi objąć praca, aby została uznana za ukończoną (domyślnie 98%, jak w przypadku kontraktów w grze podstawowej)." />
+		<text name="tc_help_settings_2" text="Stawki wynagrodzenia za pracę określają, ile płacą nowi pracownicy (100% to 80% wynagrodzenia kontraktowego w grze podstawowej); koszty biznesowe, takie jak ubezpieczenie, szkolenia, roszczenia i grzywny, są skalowane, ale wynagrodzenia pracowników nie. Spóźnione/niezapłacone faktury włączają lub wyłączają klientów płacących z opóźnieniem. Zdarzenia losowe mogą być normalne, rzadkie lub wyłączone. Praca w terenie określa, ile terenu musi objąć praca, aby została uznana za ukończoną (domyślnie 98%, jak w przypadku kontraktów w grze podstawowej)." />
 		<text name="tc_help_settings_3_title" text="Ludzie" />
 		<text name="tc_help_settings_3" text="Styl nazw pracowników określa, skąd pochodzą nazwiska nowych pracowników. Lokalne rolnictwo określa, ilu kandydatów prowadziło duże ciągniki: Duże pola uprawne pasują do dużych map w stylu północnoamerykańskim, gdzie są najbardziej potrzebni (żądają wyższego wynagrodzenia). Emerytury rolników (domyślnie wyłączone) pozwalają rolnikom przejść na emeryturę i przekazać swoje gospodarstwo. Płaca tymczasowa w agencji określa koszt pracy tymczasowej pracownika z agencji, jako wielokrotność stawki rynkowej za ich umiejętności (domyślnie 1,5x). Dzięki zaawansowanemu systemowi uszkodzeń dostępne są również standardowe marże na naprawy, na strefy napraw i awarie pól." />
 		<text name="tc_help_settings_4_title" text="Tylko dla Ciebie" />
@@ -2814,9 +2832,9 @@
 		<text name="tc_help_people_5_title" text="Zmiany w społeczności" />
 		<text name="tc_help_people_5" text="Od czasu do czasu rolnik oddaje pole sąsiadowi. Wraz z rozpoczęciem programu emerytalnego dla rolników, rolnik może również przejść na emeryturę i przekazać wszystko następcy, który zaczyna z połową zaufania, jakie udało mu się zbudować." />
 		<text name="tc_help_relationships_title" text="Relacje" />
-		<text name="tc_help_relationships_1" text="Relacje każdego rolnika z Tobą zależą od jego własnego punktu widzenia, na podstawie Twoich relacji z nim: Doskonałe, Dobre, Neutralne, Słabe lub Porażka. To decyduje, jak często oferuje Ci pracę i jak daleko posunie się w negocjacjach." />
+		<text name="tc_help_relationships_1" text="Relacja każdego rolnika z tobą to jego własne zdanie, wynikające z waszych interesów: Doskonale, Dobrze, Neutralnie, Słabo lub Wypadłem. Decyduje, jak często oferuje ci pracę i ile spodziewa się zapłacić." />
 		<text name="tc_help_relationships_2_title" text="Co ją napędza?" />
-		<text name="tc_help_relationships_2" text="Dobra praca ją buduje, a słaba niszczy. Nieudane zlecenia, odrzucone lub zignorowane oferty, wycofanie się z negocjacji i dochodzenie swoich długów – wszystko to Cię kosztuje. Po kilku miesiącach bez kontaktów z nimi relacja zaczyna wracać do neutralnej." />
+		<text name="tc_help_relationships_2" text="Dobra praca ją buduje, słaba niszczy. Nieudane zlecenia, odrzucone lub zignorowane oferty, wyceny wyraźnie ponad ich oczekiwania i ściąganie długów kosztują cię, a okazja ich cieszy. Kilka miesięcy bez interesów i zaczyna wracać do neutralnej." />
 		<text name="tc_help_relationships_3_title" text="Porażka" />
 		<text name="tc_help_relationships_3" text="Rolnik, który się z tobą pokłócił, nie oferuje nic, dopóki sytuacja się nie poprawi, stopniowo co miesiąc. Mówią też sąsiadom: sąsiedzi mają o tobie gorsze zdanie, podobnie jak i sam interes." />
 		<text name="tc_help_relationships_4_title" text="Skargi" />
@@ -2828,7 +2846,7 @@
 		<text name="tc_help_farmerYards_3_title" text="Udekorowanie" />
 		<text name="tc_help_farmerYards_3" text="Miejsca stojące i siedzenia umieszczone na podwórzu rolnika są przeznaczone dla danego rolnika (tylko dla gospodarza lub administratora)." />
 		<text name="tc_help_farmerYards_4_title" text="Rozmowa z rolnikiem" />
-		<text name="tc_help_farmerYards_4" text="Podejdź do rolnika w jego zagrodzie albo czekającego przy swojej maszynie i naciśnij klawisz aktywacji, żeby porozmawiać. Pierwsza rozmowa każdego dnia trochę poprawia jego opinię o tobie, ale samymi rozmowami dojdziesz najwyżej do poziomu Dobrze: dalej trzeba pracy. Wspomni o swojej maszynie albo o zleceniu, które ci zaproponował (powiedz tak, żeby od razu je przyjąć; awarię nadal wyceniasz w skrzynce odbiorczej), a ty możesz raz dziennie zapytać, czy jest jakaś praca. Rolnik, który się z tobą pokłócił, nie ma ci nic do powiedzenia." />
+		<text name="tc_help_farmerYards_4" text="Podejdź do rolnika w jego zagrodzie albo czekającego przy swojej maszynie i naciśnij klawisz aktywacji, żeby porozmawiać. Pierwsza rozmowa każdego dnia trochę poprawia jego opinię o tobie, ale samymi rozmowami dojdziesz najwyżej do poziomu Dobrze: dalej trzeba pracy. Wspomni o swojej maszynie albo o zleceniu, które ci zaproponował (powiedz tak, żeby od razu przyjąć przysługę albo pracę w obejściu; prace polowe i awarie wyceniasz w skrzynce odbiorczej), a ty możesz raz dziennie zapytać, czy jest jakaś praca. Rolnik, który się z tobą pokłócił, nie ma ci nic do powiedzenia." />
 		<text name="tc_help_farmerMachines_title" text="Maszyny rolnicze" />
 		<text name="tc_help_farmerMachines_1" text="Każdy rolnik ma swoje maszyny: traktory, kombajn z hederem, przyczepę, a wraz z podwórzem także ładowarkę teleskopową i widły do bel. Wyciąga się je tylko wtedy, gdy są potrzebne do wykonania zadania, i za każdym razem jest to ta sama maszyna, tylko trochę starsza." />
 		<text name="tc_help_farmerMachines_2_title" text="Zmiana modeli" />
@@ -2907,7 +2925,7 @@
 		<text name="tc_help_repairContracts_2_title" text="Najpierw sprawdź" />
 		<text name="tc_help_repairContracts_2" text="Sprawdź maszynę (wystarczy skrzynka narzędziowa lub przynieś ją do warsztatu), aby znaleźć przyczynę usterki. Nic więcej nie można z nią zrobić, dopóki nie zostanie ustalona cena. W zakładce Warsztat wyświetlana jest lista usterek, sposoby ich naprawy, informacje o tym, czy zestaw naprawczy obejmuje daną usterkę, oraz najtańszy plan." />
 		<text name="tc_help_repairContracts_3_title" text="Wycena" />
-		<text name="tc_help_repairContracts_3" text="Wybierz opcję Negocjuj ofertę i określ swoją marżę. Klient zgadza się lub odbiera maszynę. Uczciwa cena zwiększa reputację; wysoka cena kosztuje, a sława zawyżania cen oznacza mniej klientów przez jakiś czas." />
+		<text name="tc_help_repairContracts_3" text="Po sprawdzeniu wybierz przy ofercie Wyceń i podaj swoją cenę, jak przy każdym zleceniu (zobacz Ceny i wyceny): cena rynkowa to koszt plus twoja zwykła marża. Klient się zgodzi albo zabierze maszynę. Opinia zawyżającego ceny oznacza na jakiś czas mniej klientów." />
 		<text name="tc_help_repairContracts_4_title" text="Wykonanie pracy" />
 		<text name="tc_help_repairContracts_4" text="Lista kontrolna w zakładce Warsztat pokazuje, co pozostało. Robota jest wykonana i opłacona, gdy wszystkie usterki, z którymi została dostarczona, zostaną naprawione (lub wszystkie elementy z listy serwisowej) przed terminem, a właściciel przychodzi po nią godzinę później. Maszyna pozostawiona w gorszym stanie niż była, nie jest opłacana i właściciel może zgłosić roszczenie. Sprawdzają ją ponownie przy odbiorze: rozebrana po naprawie kosztuje tyle samo, a może i roszczenie, choć wynagrodzenie pozostaje. Montaż używanych lub zamienny części, albo tańszych olejów, filtrów i akumulatorów niż te, z którymi została dostarczona, może zostać wykryty kilka dni później i kosztuje trochę reputacji." />
 		<text name="tc_help_repairContracts_5_title" text="Stare części" />

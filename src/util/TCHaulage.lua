@@ -692,7 +692,7 @@ local function resumeDeliveriesAfterLoad()
                 (job.state == TheContractorJob.STATE.ALLOCATED or job.state == TheContractorJob.STATE.IN_PROGRESS) then
                 registerTracker(job)
             elseif job.deliveryStationUniqueId ~= nil and (job.state == TheContractorJob.STATE.OFFERED or
-                job.state == TheContractorJob.STATE.NEGOTIATING or job.state == TheContractorJob.STATE.ACCEPTED) then
+                job.state == TheContractorJob.STATE.ACCEPTED) then
                 -- 176: an offer or a job not yet started that points at
                 -- scenery moves now, not only once its delivery starts, so
                 -- its name and map marker are right from the start.

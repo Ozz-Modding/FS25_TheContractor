@@ -9,7 +9,6 @@
 local function setup()
     local world = stubs.install()
     TheContractor = { SaveKey = "TheContractor" }
-    TheContractorNegotiation = { rollInitialEagerness = function() return 1 end }
     TheContractorJobGeneration = { JOB_TYPES = { plow = {} } }
     -- 080's factor, as Jobs has it (0 at 50).
     TheContractorJobs = {

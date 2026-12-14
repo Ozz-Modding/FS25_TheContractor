@@ -1,8 +1,8 @@
 -- Relationships (113): how each farmer, and the local official (110), feel
 -- about working with a farm. Overall reputation (007) is the farm's standing
 -- in the trade, what people who don't know it have heard; a relationship is
--- one customer's own history with it, and decides who offers work and how
--- they haggle.
+-- one customer's own history with it, and decides who offers work and what
+-- they'll pay.
 --
 -- A score per farm and customer, MIN_SCORE..MAX_SCORE, 0 to start (nothing
 -- stored). Server-authoritative like reputation: adjust() clamps, applies
@@ -11,12 +11,15 @@
 -- What moves it (the job's customer, job.customerId; a workshop job has
 -- none, so nothing does):
 --   completed       COMPLETED_GAIN times the quality factor (080), as
---                   reputation, so poor work loses it
+--                   reputation, so poor work loses it; and (214) the
+--                   agreed price against what they expected
+--                   (TheContractorQuotes.onJobCompleted)
 --   missed (024)    MISSED_LOSS, less the share already done, never less
 --                   than MIN_MISSED_LOSS
 --   declined        DECLINED_LOSS
 --   lapsed          LAPSED_LOSS (left unanswered to its deadline)
---   walked away     WALKED_AWAY_LOSS (014: they refused the counter-offer)
+--   quote refused   214: by how far the quote was over what they expected
+--                   (TheContractorQuotes.getRelationshipChange)
 --   pursued (053)   PURSUED_LOSS (an overdue invoice handed to the lawyers)
 -- None of these touch overall reputation beyond what they already did.
 --
@@ -28,8 +31,9 @@
 -- Effects:
 --   generation (011)   a field's customer weights its pick (getOfferWeight),
 --                      and one below REFUSES_BELOW offers nothing (refuses)
---   negotiation (014)  a good relationship gives more room on a counter-offer
---                      (getToleranceFactor)
+--   quotes (214)       a good relationship raises what they expect to pay,
+--                      and makes them easier to read
+--                      (TheContractorQuotes.setUpOffer)
 -- The People tab's Others view and an offer's From and Customer rows show
 -- the band (getBand) as a chip.
 --
@@ -57,7 +61,6 @@ TheContractorRelationships.MISSED_LOSS = 30
 TheContractorRelationships.MIN_MISSED_LOSS = 10
 TheContractorRelationships.DECLINED_LOSS = 3
 TheContractorRelationships.LAPSED_LOSS = 5
-TheContractorRelationships.WALKED_AWAY_LOSS = 3
 TheContractorRelationships.PURSUED_LOSS = 15
 
 TheContractorRelationships.DRIFT_PER_MONTH = 3
@@ -72,9 +75,6 @@ TheContractorRelationships.REFUSES_BELOW = -40
 -- 1 at 0 to MAX_OFFER_WEIGHT at MAX_SCORE.
 TheContractorRelationships.MIN_OFFER_WEIGHT = 0.25
 TheContractorRelationships.MAX_OFFER_WEIGHT = 3
-
--- Negotiation tolerance (014) is scaled by 1 +/- this at MAX/MIN_SCORE.
-TheContractorRelationships.TOLERANCE_SWING = 0.5
 
 -- 129: a job completed under this quality score (080) can bring a complaint.
 TheContractorRelationships.COMPLAINT_QUALITY = 50
@@ -99,7 +99,8 @@ TheContractorRelationships.WORD_KIND = "wordGetsRound"
 TheContractorRelationships.DECLINE_REASON = {
     DECLINED = "declined",
     LAPSED = "lapsed",
-    WALKED_AWAY = "walkedAway",
+    -- 214: the customer turned the player's quote down.
+    QUOTE_REFUSED = "quoteRefused",
     -- A player farm bought the field: the farmer can't want the work any
     -- more, and nobody's to blame (Jobs:endJobsOnBoughtField).
     LAND_SOLD = "landSold",
@@ -212,12 +213,6 @@ function TheContractorRelationships:getOfferWeight(farmId, customerId)
     return 1 + score / -T.MIN_SCORE * (1 - T.MIN_OFFER_WEIGHT)
 end
 
--- 014's tolerance for a job is multiplied by this.
-function TheContractorRelationships:getToleranceFactor(job)
-    local score = self:getScore(job.farmId, job.customerId)
-    return 1 + score / TheContractorRelationships.MAX_SCORE * TheContractorRelationships.TOLERANCE_SWING
-end
-
 -- Changes (server) ---------------------------------------------------------------
 
 -- Server: moves a farm's relationship with a customer by delta (rounded,
@@ -270,6 +265,7 @@ end
 function TheContractorRelationships:onJobCompleted(job)
     local factor = TheContractorJobs.getQualityReputationFactor(job.qualityScore or 100)
     self:adjust(job.farmId, job.customerId, TheContractorRelationships.COMPLETED_GAIN * factor, "completed")
+    TheContractorQuotes.onJobCompleted(job)
     if (job.qualityScore or 100) < TheContractorRelationships.COMPLAINT_QUALITY then
         self:checkComplaint(job, TheContractorRelationships.COMPLAINT_CAUSE.POOR_WORK)
     end
@@ -289,11 +285,20 @@ function TheContractorRelationships:onJobDeclined(job, reason)
     if T.isBlameless(reason) then
         return
     end
+    -- 214: personal, by how far over their expectation the quote was, and
+    -- never word getting round (129).
+    if reason == T.DECLINE_REASON.QUOTE_REFUSED then
+        local quote = job.quote
+        if quote ~= nil and quote.refused ~= nil and quote.expectation ~= nil then
+            local change = TheContractorQuotes.getRelationshipChange(
+                TheContractorQuotes.getOverExpectation(job, quote.refused))
+            self:adjust(job.farmId, job.customerId, math.min(change, 0), T.WORD_REASON)
+        end
+        return
+    end
     local loss = T.DECLINED_LOSS
     if reason == T.DECLINE_REASON.LAPSED then
         loss = T.LAPSED_LOSS
-    elseif reason == T.DECLINE_REASON.WALKED_AWAY then
-        loss = T.WALKED_AWAY_LOSS
     end
     self:adjust(job.farmId, job.customerId, -loss, reason or T.DECLINE_REASON.DECLINED)
 end

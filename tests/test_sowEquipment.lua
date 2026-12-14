@@ -8,7 +8,6 @@ local WHEAT, PARSNIP, POTATO = 2, 3, 4
 
 local function setup()
     local world = stubs.install()
-    TheContractorNegotiation = { rollInitialEagerness = function() return 1 end }
     FruitType = { UNKNOWN = 0, WHEAT = WHEAT, PARSNIP = PARSNIP, POTATO = POTATO }
     world:load("src/business/Job.lua")
     world:load("src/business/JobGeneration.lua")

@@ -209,11 +209,6 @@ end)
 
 local function setupDriving()
     local world, staff = setup()
-    TheContractorNegotiation = {
-        rollInitialEagerness = function()
-            return 1
-        end,
-    }
     world:load("src/business/Job.lua")
     TheContractorJobGeneration = { JOB_TYPES = { plough = {}, attend = { noConsequences = true } } }
     TCEquipmentClass = {

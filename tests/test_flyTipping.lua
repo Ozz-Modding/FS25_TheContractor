@@ -20,7 +20,6 @@ local function setup()
     InitObjectClass = function() end
     g_currentModName = "FS25_TheContractor"
     g_xmlManager = { addInitSchemaFunction = function() end }
-    TheContractorNegotiation = { rollInitialEagerness = function() return 1 end }
     TCEquipmentClass = { getMissingEquipment = function() return {} end }
     TCJobConsequences = { saveToXML = function() end, loadFromXML = function() end }
     TCVehicleIds = { saveList = function() end, loadList = function() return {} end }

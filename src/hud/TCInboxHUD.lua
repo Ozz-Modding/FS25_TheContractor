@@ -8,13 +8,11 @@
 -- (see src/events/README.md) — it's just "which currently-offered job ids
 -- has *this* client already looked at in the Inbox tab," reset to nothing
 -- at map load. There's no need to synchronise it, and it self-corrects the
--- moment a job leaves the offered state (accepted/declined/negotiating),
+-- moment a job leaves the offered state (accepted or declined),
 -- since the unread count is always recomputed against Jobs:getJobsByState
 -- rather than tracked as a running counter.
 --
--- Only offered-state jobs count towards the badge/sound (not negotiating —
--- 014's territory, and a job already being negotiated isn't news to the
--- player). Sound only fires for genuinely new arrivals (TheContractorJobs:
+-- Only offered-state jobs count towards the badge/sound. Sound only fires for genuinely new arrivals (TheContractorJobs:
 -- registerJob's isNewArrival flag), never for the historical jobs replayed
 -- into a newly joining client via TCInitialClientStateEvent.
 --

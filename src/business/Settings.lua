@@ -80,8 +80,8 @@ end
 
 -- 100/102: the benchmark margin over a repair contract's cost (the cheapest
 -- fix's parts and labour): one for jobs in a repair zone, one for 101's
--- field breakdowns. The Negotiate dialog starts there, and reputation is
--- judged against it (TheContractorRepairContracts.getMarginFactor).
+-- field breakdowns. With the cost it makes the going rate (214), which a
+-- quote is a share over (TheContractorQuotes).
 -- isShown keeps them off the menu without ADS; they're still
 -- saved and synced like the rest. They replaced 100's adsMargin (a margin
 -- over the whole quote, labour included), so an old save's value is ignored.

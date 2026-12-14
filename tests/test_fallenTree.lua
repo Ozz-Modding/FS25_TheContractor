@@ -32,7 +32,6 @@ local function setup()
     g_farmManager.getFarmByUserId = function() return { farmId = 1 } end
     world.farms = { { farmId = 1 } }
     g_currentMission.playerNickname = "Sam"
-    TheContractorNegotiation = { rollInitialEagerness = function() return 1 end }
     TCJobConsequences = {
         saveToXML = function() end,
         loadFromXML = function() end,

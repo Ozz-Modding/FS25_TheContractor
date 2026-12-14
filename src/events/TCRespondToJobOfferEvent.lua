@@ -1,12 +1,11 @@
--- Client requests accept/decline on an offered (or negotiating) job from the
+-- Client requests accept/decline on an offered job from the
 -- Inbox (013). Server re-validates the job belongs to the requesting farm
 -- and is still in a respondable state, then drives the transition through
 -- TheContractorJobs:transitionJobState — which already owns the state-machine
 -- check, local apply, and TCJobStateChangedEvent broadcast to other clients
--- (TCCreateCompanyEvent has the same request/validate shape). No
--- negotiation here (014's territory) — accept
--- always requests STATE.ACCEPTED directly, per Job.lua's offered->accepted
--- shortcut transition. See src/events/README.md for the general event
+-- (TCCreateCompanyEvent has the same request/validate shape). Accept takes
+-- a fixed-price job as it stands; any other is only ever quoted for
+-- (TCQuoteEvent, 214), though it can be declined here. See src/events/README.md for the general event
 -- conventions.
 
 TCRespondToJobOfferEvent = {}
@@ -50,11 +49,10 @@ function TCRespondToJobOfferEvent:run(connection)
         return
     end
 
-    -- 102: a workshop job is only taken on at a price the customer's
-    -- agreed (TCRepairQuoteEvent); it can still be turned down here. 116:
-    -- a favour has nothing to agree, so it's accepted as it stands.
-    if self.accept and TheContractorRepairContracts.isWorkshopJob(job) and
-            not TheContractorRepairContracts.isFavourJob(job) then
+    -- 214: the player names a quoted job's price (a field job, or 102's
+    -- workshop job once inspected); it's never taken as offered. 116's
+    -- favour has a fixed price, so it's accepted as it stands.
+    if self.accept and TheContractorQuotes.isQuotedJob(job) then
         return
     end
 

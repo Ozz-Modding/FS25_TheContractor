@@ -5,11 +5,6 @@
 
 local function setup()
     local world = stubs.install()
-    TheContractorNegotiation = {
-        rollInitialEagerness = function()
-            return 1
-        end,
-    }
     world:load("src/business/Job.lua")
     world:load("src/business/JobGeneration.lua")
     TCFieldPreparation = { isPreparing = function() return false end }

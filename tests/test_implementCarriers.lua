@@ -8,7 +8,6 @@ local WHEAT = 2
 
 local function setup()
     local world = stubs.install()
-    TheContractorNegotiation = { rollInitialEagerness = function() return 1 end }
     FruitType = { UNKNOWN = 0, WHEAT = WHEAT }
     AttacherJoints = {
         getAttacherJointCompatibility = function() return true end,

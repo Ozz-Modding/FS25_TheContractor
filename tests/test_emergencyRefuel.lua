@@ -12,7 +12,6 @@
 local function setup()
     local world = stubs.install()
     TheContractor = { SaveKey = "TheContractor" }
-    TheContractorNegotiation = { rollInitialEagerness = function() return 1 end }
     TheContractorRandomEvents = { DONE = "done", WAIT = "wait" }
     TheContractorJobGeneration = { JOB_TYPES = { emergencyRefuel = { offField = true } } }
     MathUtil = { getYRotationFromDirection = function(x, z) return math.atan2(x, z) end }

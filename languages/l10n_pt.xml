@@ -15,8 +15,8 @@
 		<text name="tc_setting_adsWorkshopMargin" text="Margem da zona de reparo" />
 		<text name="tc_setting_adsFieldMargin" text="Margem de avarias no campo" />
 		<text name="tc_toolTip_nameStyle" text="De onde vêm os nomes de novos candidatos a emprego e administradores de escritório. Os estilos &quot;Misto Europeu&quot; e &quot;Misto&quot; escolhem um estilo diferente para cada pessoa. Os funcionários que você já possui mantêm seus nomes." />
-		<text name="tc_toolTip_adsWorkshopMargin" text="Sua margem usual em reparos e serviços do Sistema Avançado de Danos em suas zonas de reparo, além do custo do conserto mais barato (peças e mão de obra). O diálogo de Negociação começa aqui, e os clientes avaliam seu preço com base nele: menos gera mais reputação, muito acima disso custa reputação." />
-		<text name="tc_toolTip_adsFieldMargin" text="Sua margem usual para avarias do Sistema Avançado de Danos em campo, além do custo do conserto mais barato (peças e mão de obra). O diálogo de Negociação começa aqui, e os clientes avaliam seu preço com base nele: menos gera mais reputação, muito acima disso custa reputação." />
+		<text name="tc_toolTip_adsWorkshopMargin" text="A sua margem habitual em reparações e manutenções Advanced Damage System nas suas zonas de reparação, além do custo da reparação mais barata (peças e mão de obra). Com o custo forma o preço de mercado, de onde partem os seus orçamentos." />
+		<text name="tc_toolTip_adsFieldMargin" text="A sua margem habitual em avarias Advanced Damage System no campo, além do custo da reparação mais barata (peças e mão de obra). Com o custo forma o preço de mercado, de onde partem os seus orçamentos." />
 		<text name="tc_setting_farmerRetirements" text="Aposentadorias de agricultores" />
 		<text name="tc_toolTip_farmerRetirements" text="Ativado: de vez em quando, um agricultor se aposenta e uma nova pessoa assume sua exploração agrícola, com suas terras, pátio, máquinas e seus trabalhos disponíveis para ela, com metade do seu relacionamento com o antigo agricultor. Agricultores que você renomeou ou editou também podem se aposentar e são substituídos definitivamente. Desativado: os agricultores nunca se aposentam por conta própria." />
 		<text name="tc_setting_staffBreaks" text="Pausas da equipa" />
@@ -63,7 +63,7 @@
 		<text name="tc_nameStyle_polish" text="Polonês" />
 		<text name="tc_nameStyle_european" text="Misto europeu" />
 		<text name="tc_nameStyle_all" text="Misto" />
-		<text name="tc_toolTip_jobPayRate" text="Ajusta o pagamento oferecido em novos contratos. 100% é metade do pagamento do contrato base do jogo. Trabalhos já oferecidos ou aceitos mantêm seu preço. Os custos operacionais (seguros, filiações, treinamentos, indenizações e multas) acompanham o crescimento; a remuneração dos funcionários, não." />
+		<text name="tc_toolTip_jobPayRate" text="Ajusta o pagamento oferecido em novos contratos. 100% é 80% do pagamento do contrato base do jogo. Trabalhos já oferecidos ou aceitos mantêm seu preço. Os custos operacionais (seguros, filiações, treinamentos, indenizações e multas) acompanham o crescimento; a remuneração dos funcionários, não." />
 		<text name="tc_header_inbox" text="Caixa de entrada" />
 		<text name="tc_header_jobs" text="Trabalhos" />
 		<text name="tc_header_staff" text="Pessoas" />
@@ -82,7 +82,6 @@
 		<text name="tc_logoTip_readme" text="%s na primeira pasta explica tamanhos de imagem, formatos e designs de sinalização." />
 		<text name="tc_logoTip_showing" text="Exibindo agora: %s" />
 		<text name="tc_logoTip_placeholder" text="Logotipo provisório" />
-		<text name="tc_inbox_negotiationHeading" text="Negociação" />
 		<text name="tc_detail_nextRank" text="Próxima classificação" />
 		<text name="tc_detail_advertising" text="Publicidade" />
 		<text name="tc_detail_salaryBill" text="Folha de pagamento" />
@@ -387,6 +386,7 @@
 		<text name="tc_inbox_columnEquipment" text="Equip." />
 		<text name="tc_inbox_acceptButton" text="Aceitar" />
 		<text name="tc_inbox_declineButton" text="Recusar" />
+		<text name="tc_inbox_quoteButton" text="Orçamentar" />
 		<text name="tc_inbox_chip_message" text="Mensagem" />
 		<text name="tc_inbox_chip_job" text="Trabalho" />
 		<text name="tc_inbox_chip_feedback" text="Feedback" />
@@ -400,15 +400,8 @@
 		<text name="tc_inbox_chip_admin" text="Administração" />
 		<text name="tc_inbox_equipmentYes" text="Sim" />
 		<text name="tc_inbox_equipmentNo" text="Não" />
-		<text name="tc_inbox_counterButton" text="Contraproposta" />
-		<text name="tc_inbox_counterPrompt" text="Eles ofereceram %s. Insira sua contraproposta:" />
-		<text name="tc_inbox_counterInvalid" text="Insira um preço válido para contrapropor." />
-		<text name="tc_inbox_negotiationAccepted" text="Fechado! Eles aceitaram %s." />
-		<text name="tc_inbox_negotiationDeclined" text="Eles desistiram da negociação." />
-		<text name="tc_inbox_negotiationCountered" text="Eles não aceitarão %s, mas aceitarão %s." />
-		<text name="tc_inbox_negotiationHolding" text="Eles não aumentarão o preço para além de %s." />
 		<text name="tc_inbox_jobAcceptedInfo" text="Trabalho aceito: %s no Campo %s por %s." />
-		<text name="tc_inbox_jobRejectedInfo" text="Negociação falhou: eles desistiram de %s no Campo %s." />
+		<text name="tc_inbox_jobRejectedInfo" text="Recusaram o seu orçamento para %s no campo %s." />
 		<text name="tc_inbox_dismissButton" text="Dispensar" />
 		<text name="tc_calendar_yearLabel" text="Ano %d" />
 		<text name="tc_calendar_columnJobType" text="Tipo" />
@@ -615,7 +608,7 @@
 		<text name="tc_wordGetsRound_bodyNoNeighbours" text="%s se desentendeu com você e está contando para todo mundo que quer ouvir. A notícia se espalhou pelo ramo." />
 		<text name="tc_reputationTip_title" text="Reputação e relacionamentos" />
 		<text name="tc_reputationTip_reputation" text="Reputação é o que a região pensa da sua empresa. Bons trabalhos a constroem, e trabalhos perdidos, reclamações e acidentes a prejudicam. Ela não desaparece. Ela traz mais ofertas, campos maiores e melhores taxas, e desbloqueia anúncios maiores." />
-		<text name="tc_reputationTip_relationship" text="Um relacionamento é o que um cliente pensa de você, com base nas suas próprias negociações com ele. Bons trabalhos o constroem, e trabalhos perdidos e ofertas recusadas ou ignoradas o desgastam. Sem trabalho recorrente, ele volta a ficar neutro. Ele decide com que frequência o cliente lhe oferece trabalho e até onde ele está disposto a ir quando você negocia. Um cliente que se desentendeu com você não oferece nada até que a situação se resolva." />
+		<text name="tc_reputationTip_relationship" text="Uma relação é o que um cliente pensa de si, a partir dos vossos negócios. O bom trabalho constrói-a, e trabalhos falhados, ofertas recusadas ou ignoradas e orçamentos muito acima do que esperava desgastam-na. Sem trabalho repetido volta ao neutro. Decide com que frequência lhe oferece trabalho e quanto espera pagar. Um cliente desentendido consigo não oferece nada até que se resolva." />
 		<text name="tc_staff_columnName" text="Nome" />
 		<text name="tc_staff_columnWorkSpeed" text="Velocidade" />
 		<text name="tc_staff_columnBestSkills" text="Melhor habilidade" />
@@ -1462,7 +1455,6 @@
 		<text name="tc_repair_acceptedInfo" text="O cliente concordou: %s por %s. Conserte na oficina: a separador Oficina tem uma lista de verificação do que falta." />
 		<text name="tc_repair_acceptedInfo_maintenance" text="O cliente concordou: %s por %s. Faça a manutenção na oficina: a separador Oficina tem uma lista de verificação do que falta." />
 		<text name="tc_repair_rejectedInfo" text="O cliente rejeitou seu orçamento e levou o %s para outro lugar." />
-		<text name="tc_repair_negotiateButton" text="Negociar" />
 		<text name="tc_repair_priceToAgree" text="Acordar" />
 		<text name="tc_repair_inspectionHeading" text="Inspeção" />
 		<text name="tc_repair_kitHeading" text="Kit" />
@@ -1504,9 +1496,9 @@
 		<text name="tc_repair_subcontractWarning" text="Kit ausente: %s. Os defeitos para os quais ele é necessário seriam resolvidos em uma concessionária, pelo preço deles." />
 		<text name="tc_repair_replaceOnlyWarning" text="Substituir apenas sem %s: esses defeitos não podem ser reparados com o seu kit, portanto, as peças deles custam mais do que o conserto mais barato." />
 		<text name="tc_breakdown_noKitWarning" text="Kit em falta: %s. Uma oficina móvel alugada teria que consertá-lo, pelo preço deles." />
-		<text name="tc_repair_pendingInspect" text="Inspecione a máquina para encontrar o problema: uma caixa de ferramentas serve, ou leve-a para sua oficina. Nada mais pode ser feito até que o cliente concorde com o preço. Em seguida, selecione Negociar na oferta na Caixa de Entrada." />
-		<text name="tc_repair_pendingInspect_breakdown" text="Vá até o local e inspecione-a para encontrar o problema. Nada mais pode ser feito até que o cliente concorde com o preço. Em seguida, selecione Negociar na oferta na Caixa de Entrada, antes do final do dia." />
-		<text name="tc_repair_pendingInspected" text="Inspecionada. Abaixo: cada defeito, todas as maneiras de consertá-lo e se o seu kit o cobre, e então o seu plano mais barato. Para fazer um orçamento ao cliente, selecione Negociar na oferta na Caixa de Entrada." />
+		<text name="tc_repair_pendingInspect" text="Inspecione a máquina para ver o que tem: basta uma caixa de ferramentas, ou traga-a para a sua oficina. Nada mais pode ser feito até o cliente aceitar um preço. Depois escolha Orçamentar na oferta na Caixa de entrada." />
+		<text name="tc_repair_pendingInspect_breakdown" text="Vá inspecioná-la onde está para ver o que tem. Nada mais pode ser feito até o cliente aceitar um preço. Depois escolha Orçamentar na oferta na Caixa de entrada, antes que o dia acabe." />
+		<text name="tc_repair_pendingInspected" text="Inspecionada. Abaixo: cada avaria, todas as formas de a reparar e se o seu equipamento chega, depois o seu plano mais barato. Para aceitar o trabalho, escolha Orçamentar na oferta na Caixa de entrada." />
 		<text name="tc_repair_hours" text="%.1f h" />
 		<text name="tc_repair_handTools" text="Ferramentas manuais" />
 		<text name="tc_repair_optionPart" text="peça %s" />
@@ -1519,17 +1511,12 @@
 		<text name="tc_repair_planSubcontract" text="Subcontratado" />
 		<text name="tc_repair_planMissing" text="Fazer tudo internamente" />
 		<text name="tc_repair_planCost" text="Peças e Salários" />
-		<text name="tc_repair_planBenchmarkPrice" text="Preço de acordo com seu %d%% habitual" />
-		<text name="tc_repair_planBenchmarkProfit" text="Lucro de acordo com seu %d%% habitual" />
 		<text name="tc_repair_planAgreedPrice" text="Preço acordado" />
 		<text name="tc_repair_planAgreedProfit" text="Lucro de acordo com o preço acordado" />
-		<text name="tc_repair_reactionShort_fair" text="Justo" />
-		<text name="tc_repair_reactionShort_steep" text="Excessivo" />
-		<text name="tc_repair_reactionShort_ripOff" text="Um roubo" />
+		<text name="tc_repair_planGoingRateProfit" text="Lucro ao preço de mercado" />
 		<text name="tc_repair_overchargingNotice" text="Correu a notícia de que você cobra caro pelos reparos. Menos clientes trarão suas máquinas para você nos próximos %d meses." />
 		<text name="tc_repairQuote_titleDefault" text="Orçamento" />
 		<text name="tc_repairQuote_title" text="Orçamento: %s" />
-		<text name="tc_repairQuote_marginLabel" text="Margem" />
 		<text name="tc_repairQuote_sectionWork" text="O trabalho" />
 		<text name="tc_repairQuote_wagesLabel" text="Salário" />
 		<text name="tc_repairQuote_wagesValue" text="%s (%.1f h a %s/h)" />
@@ -1550,12 +1537,36 @@
 		<text name="tc_repairQuote_profitLabel" text="Est. Lucro" />
 		<text name="tc_repairQuote_profitValue" text="%s (antes dos salários)" />
 		<text name="tc_repairQuote_customerLabel" text="Cliente" />
-		<text name="tc_repairQuote_reactionValue" text="Sua margem usual é %d%%" />
-		<text name="tc_repairQuote_reaction_minimum" text="Justo" />
-		<text name="tc_repairQuote_reaction_fair" text="Justo" />
-		<text name="tc_repairQuote_reaction_steep" text="Alto" />
-		<text name="tc_repairQuote_reaction_ripOff" text="Abusivo" />
 		<text name="tc_repairQuote_send" text="Emitir orçamento" />
+		<text name="tc_quote_goingRateLabel" text="Preço de mercado" />
+		<text name="tc_quote_goingRateRepair" text="%s (custo + %d%%)" />
+		<text name="tc_quote_stepLabel" text="O seu orçamento" />
+		<text name="tc_quote_urgencyLabel" text="Urgência" />
+		<text name="tc_quote_urgencyNone" text="Nenhuma" />
+		<text name="tc_quote_urgentChip" text="Urgente" />
+		<text name="tc_quote_urgency_breakdown" text="Avariado a meio do trabalho" />
+		<text name="tc_quote_urgency_deadline" text="Necessário em breve" />
+		<text name="tc_quote_familiarity_newCustomer" text="Novo para si" />
+		<text name="tc_quote_familiarity_known" text="Conhecido" />
+		<text name="tc_quote_familiarity_regular" text="Cliente habitual" />
+		<text name="tc_quote_read_bargain" text="Talvez uma pechincha" />
+		<text name="tc_quote_read_fair" text="Talvez justo" />
+		<text name="tc_quote_read_firm" text="Talvez firme" />
+		<text name="tc_quote_read_steep" text="Talvez caro" />
+		<text name="tc_quote_read_ripOff" text="Talvez um roubo" />
+		<text name="tc_quote_band_bargain" text="Pechincha" />
+		<text name="tc_quote_band_fair" text="Justo" />
+		<text name="tc_quote_band_firm" text="Firme" />
+		<text name="tc_quote_band_steep" text="Caro" />
+		<text name="tc_quote_band_ripOff" text="Um roubo" />
+		<text name="tc_quote_bandTip_title" text="Como os clientes veem um preço" />
+		<text name="tc_quote_bandTip_line" text="%s: %s" />
+		<text name="tc_quote_bandTip_bargain" text="bem abaixo do que esperavam. Sempre aceite, agrada-lhes e dá mais reputação." />
+		<text name="tc_quote_bandTip_fair" text="mais ou menos o que esperavam. Sempre aceite." />
+		<text name="tc_quote_bandTip_firm" text="um pouco acima. Normalmente aceite, mas eles reparam." />
+		<text name="tc_quote_bandTip_steep" text="bem acima. Podem recusar, e de qualquer forma vão lembrar-se." />
+		<text name="tc_quote_bandTip_ripOff" text="muito acima. Poucos o pagarão, custa-lhe reputação e azeda-os." />
+		<text name="tc_quote_bandTip_read" text="A etiqueta é a sua leitura deste cliente, e nunca lisonjeia: quanto melhor o conhece, mais certa é. Um cliente com pressa paga mais do que gostaria." />
 		<text name="tc_repair_detailMachine" text="Máquina" />
 		<text name="tc_repair_detailWork" text="Trabalho" />
 		<text name="tc_repair_detailTools" text="Equipamento" />
@@ -1579,8 +1590,7 @@
 		<text name="tc_workshop_emptyPending" text="Sem espera por ofertas. Os clientes trazem suas máquinas para suas zonas de reparo e as avarias chegam do campo." />
 		<text name="tc_workshop_sectionOptions" text="Maneiras de corrigir" />
 		<text name="tc_workshop_sectionPlan" text="Seu plano mais barato" />
-		<text name="tc_workshop_margin" text="Margem" />
-		<text name="tc_workshop_marginValue" text="%d%% (geralmente %d%%): %s" />
+		<text name="tc_workshop_margin" text="Face ao preço de mercado" />
 		<text name="tc_workshop_priceReputation" text="Reputação pelo preço" />
 		<text name="tc_workshop_reputation" text="Reputação" />
 		<text name="tc_workshop_sectionChecklist" text="Lista de verificação" />
@@ -2464,7 +2474,7 @@
 		<text name="tc_logbook_used" text="Usado" />
 		<text name="tc_logbook_usedValue" text="%s (%s)" />
 		<text name="tc_logbook_agreedPrice" text="Preço acordado" />
-		<text name="tc_logbook_agreedFromOffered" text="%s (oferecido %s)" />
+		<text name="tc_logbook_agreedFromOffered" text="%s (preço de mercado %s)" />
 		<text name="tc_logbook_invoice" text="Fatura" />
 		<text name="tc_logbook_notInvoiced" text="Não faturado" />
 		<text name="tc_logbook_fuel" text="Combustível" />
@@ -2573,17 +2583,25 @@
 		<text name="tc_help_offers_title" text="Ofertas de trabalho e a Caixa de Entrada" />
 		<text name="tc_help_offers_1" text="As ofertas de trabalho chegam na Caixa de Entrada, com uma notificação. Cada uma mostra o campo, o que precisa ser feito, quando deve ser entregue, o preço e o cliente. As ofertas são combinadas com as máquinas que você possui, e a lista de Equipamentos necessários indica se você tem cada um deles. A colheita aparece com mais frequência do que outros trabalhos enquanto houver plantações para colher." />
 		<text name="tc_help_offers_2_title" text="Respondendo a uma oferta" />
-		<text name="tc_help_offers_2" text="Aceitá-la, recusá-la ou fazer uma contraproposta. Deixar uma oferta expirar ou recusá-la desgasta o relacionamento com o cliente." />
-		<text name="tc_help_offers_3_title" text="Negociando" />
-		<text name="tc_help_offers_3" text="Uma contraproposta pode ser aceita, respondida com uma contraproposta própria ou as negociações podem ser encerradas. Se você insistir demais, eles desistirão. Um cliente que tem uma boa impressão de você cederá mais." />
+		<text name="tc_help_offers_2" text="Escolha Orçamentar para oferecer o seu preço (veja Preços e orçamentos), ou recuse-a. Um trabalho de preço fixo aceita-se tal como está. Deixar uma oferta expirar, ou recusá-la, desgasta a sua relação com esse cliente." />
 		<text name="tc_help_offers_4_title" text="Reservado com antecedência" />
 		<text name="tc_help_offers_4" text="Algumas ofertas são para safras que ainda não estão prontas, como uma colheita. Elas mostram o dia em que o trabalho pode começar e não podem ser alocadas antes disso." />
 		<text name="tc_help_offers_5_title" text="Mensagens" />
 		<text name="tc_help_offers_5" text="As mensagens solicitam algo: uma renovação de seguro, um pedido de férias, uma revisão salarial, uma reclamação. Cada uma tem seus próprios botões. A maioria tem uma data limite para resposta; deixar uma mensagem sem resposta tem uma consequência própria, que a mensagem explica." />
+		<text name="tc_help_pricing_title" text="Preços e orçamentos" />
+		<text name="tc_help_pricing_1" text="Cada oferta chega com o preço de mercado, o que o trabalho costuma valer, mas o preço é você que o oferece: escolha Orçamentar e indique-o, de 15% abaixo do preço de mercado a 30% acima, e o cliente responde uma só vez: sim, ou vai a outro lado. O preço de mercado em si parece-lhe sempre justo. Uma reparação orçamenta-se depois de inspecionada. Os trabalhos municipais, favores, trabalhos no pátio, abastecimentos e inspeções têm preço fixo, para aceitar ou recusar." />
+		<text name="tc_help_pricing_2_title" text="Como o veem" />
+		<text name="tc_help_pricing_2" text="Cada cliente tem a sua ideia de um preço justo e vê o seu, face a ela, como Pechincha, Justo, Firme, Caro ou Um roubo. Pechincha e Justo são sempre aceites. Firme normalmente é, Caro talvez não, e poucos pagarão Um roubo. Um agricultor poupado espera pagar menos do que um descontraído, e um bom nome no setor ou junto dele aumenta o que espera." />
+		<text name="tc_help_pricing_3_title" text="Ler o cliente" />
+		<text name="tc_help_pricing_3" text="A etiqueta na janela de orçamento é a sua leitura de como vão ver o seu preço. Quanto melhor os conhece, pelos trabalhos feitos para eles e por uma boa relação, mais certa é. Pode subestimar um preço, mas nunca o lisonjeia." />
+		<text name="tc_help_pricing_4_title" text="Com pressa" />
+		<text name="tc_help_pricing_4" text="A etiqueta Urgente significa que estão desesperados: avariados a meio do trabalho, ou o trabalho é necessário em breve. Pagarão mais do que gostariam, mas lembram-se do que lhes cobrou." />
+		<text name="tc_help_pricing_5_title" text="O que o seu preço faz" />
+		<text name="tc_help_pricing_5" text="A reputação depende do seu preço face ao de mercado: uma pechincha dá até metade mais, e um roubo custa-lhe. A opinião do cliente sobre si depende do seu preço face ao que esperava, quer o tenha aceitado quer recusado. Fama de cobrar a mais na oficina também significa menos clientes durante algum tempo." />
 		<text name="tc_help_settings_title" text="Configurações" />
 		<text name="tc_help_settings_1" text="As configurações do mod estão na página de Configurações do jogo, em O Contratante. Somente o host ou um administrador pode alterar a maioria deles, e eles se aplicam a todos no servidor." />
 		<text name="tc_help_settings_2_title" text="Negócios" />
-		<text name="tc_help_settings_2" text="A taxa de pagamento do trabalho ajusta o que as novas ofertas pagam (100% é metade do pagamento do contrato do jogo base); os custos comerciais, como seguro, treinamento, reclamações e multas, são ajustados com ela, mas o pagamento da equipa não. Faturas atrasadas/não pagas ativam ou desativam os clientes que pagam com atraso. Eventos aleatórios podem ser Normais, Raros ou Desativados. O trabalho de campo realizado define a porcentagem de um campo que um trabalho precisa cobrir para ser considerado concluído (98% por padrão, como nos contratos do jogo base)." />
+		<text name="tc_help_settings_2" text="A taxa de pagamento do trabalho ajusta o que as novas ofertas pagam (100% é 80% do pagamento do contrato do jogo base); os custos comerciais, como seguro, treinamento, reclamações e multas, são ajustados com ela, mas o pagamento da equipa não. Faturas atrasadas/não pagas ativam ou desativam os clientes que pagam com atraso. Eventos aleatórios podem ser Normais, Raros ou Desativados. O trabalho de campo realizado define a porcentagem de um campo que um trabalho precisa cobrir para ser considerado concluído (98% por padrão, como nos contratos do jogo base)." />
 		<text name="tc_help_settings_3_title" text="Pessoas" />
 		<text name="tc_help_settings_3" text="O estilo de nome da equipe escolhe a origem dos nomes dos novos funcionários. A agricultura local define quantos candidatos dirigiram tratores grandes: a agricultura em grande escala é adequada para mapas grandes no estilo norte-americano, onde você mais precisa deles (eles pedem um pagamento maior). A aposentadoria dos agricultores (desativada por padrão) permite que os agricultores se aposentem e passem sua fazenda adiante. O pagamento de temporários da agência define quanto custa um temporário da agência, como um múltiplo da taxa de mercado para suas habilidades (1,5x por padrão). Com o Sistema Avançado de Danos, também existem as margens de reparo usuais, para zonas de reparo e quebras no campo." />
 		<text name="tc_help_settings_4_title" text="Exclusivo para você" />
@@ -2814,9 +2832,9 @@
 		<text name="tc_help_people_5_title" text="Mudanças na comunidade" />
 		<text name="tc_help_people_5" text="De vez em quando, um agricultor cede um campo para um vizinho. Com a ativação das aposentadorias de agricultores, um agricultor também pode se aposentar e entregar tudo a um sucessor, que começa com metade da confiança que você construiu." />
 		<text name="tc_help_relationships_title" text="Relacionamentos" />
-		<text name="tc_help_relationships_1" text="O relacionamento de cada agricultor com você é a visão que ele tem de você, com base nas suas interações: Excelente, Bom, Neutro, Ruim ou Rompido. Isso determina a frequência com que eles lhe oferecem trabalho e até onde estão dispostos a ceder em uma negociação." />
+		<text name="tc_help_relationships_1" text="A relação de cada agricultor consigo é a opinião dele, a partir dos vossos negócios: Excelente, Bom, Neutro, Ruim ou Desentendimento. Decide com que frequência lhe oferece trabalho e quanto espera pagar." />
 		<text name="tc_help_relationships_2_title" text="O que o influencia" />
-		<text name="tc_help_relationships_2" text="Um bom trabalho fortalece o relacionamento, enquanto um trabalho ruim o desgasta. Trabalhos malsucedidos, ofertas recusadas ou ignoradas, abandono de uma negociação e cobrança de dívidas são fatores que lhe custam caro. Depois de alguns meses sem negócios com eles, o relacionamento começa a voltar ao neutro." />
+		<text name="tc_help_relationships_2" text="O bom trabalho constrói-a e o mau desgasta-a. Trabalhos falhados, ofertas recusadas ou ignoradas, orçamentos muito acima do que esperavam e cobrar as dívidas deles custam-lhe, e uma pechincha agrada-lhes. Uns meses sem negócios e começa a voltar ao neutro." />
 		<text name="tc_help_relationships_3_title" text="Rompendo relações" />
 		<text name="tc_help_relationships_3" text="Um agricultor que se desentendeu com você não oferece nada até que a situação se resolva, um pouco a cada mês. Ele também conta aos vizinhos: aqueles que moram perto passam a ter uma má impressão de você, e o comércio também." />
 		<text name="tc_help_relationships_4_title" text="Reclamações" />
@@ -2828,7 +2846,7 @@
 		<text name="tc_help_farmerYards_3_title" text="Decorando-o" />
 		<text name="tc_help_farmerYards_3" text="Os espaços para ficar em pé e os assentos colocados no pátio de um agricultor são exclusivos para aquele agricultor (somente para o anfitrião ou administrador)." />
 		<text name="tc_help_farmerYards_4_title" text="Conversar com um agricultor" />
-		<text name="tc_help_farmerYards_4" text="Vá até um agricultor no pátio dele, ou esperando ao lado da máquina dele, e pressione a tecla de ativação para conversar. A primeira conversa de cada dia melhora um pouco a opinião dele sobre você, mas só com conversa ele chega no máximo a Bom: além disso, é preciso trabalho. Ele vai falar de uma máquina dele ou de um serviço que ofereceu a você (diga sim para aceitar na hora; uma pane continua sendo orçada pela caixa de entrada), e você pode perguntar se há trabalho, uma vez por dia. Um agricultor que rompeu com você não tem nada a dizer." />
+		<text name="tc_help_farmerYards_4" text="Vá até um agricultor no pátio dele, ou esperando ao lado da máquina dele, e pressione a tecla de ativação para conversar. A primeira conversa de cada dia melhora um pouco a opinião dele sobre você, mas só com conversa ele chega no máximo a Bom: além disso, é preciso trabalho. Ele vai falar de uma máquina dele ou de um serviço que ofereceu a você (diga sim para aceitar na hora um favor ou um trabalho no pátio; o trabalho no campo e as panes são orçados pela caixa de entrada), e você pode perguntar se há trabalho, uma vez por dia. Um agricultor que rompeu com você não tem nada a dizer." />
 		<text name="tc_help_farmerMachines_title" text="Máquinas dos agricultores" />
 		<text name="tc_help_farmerMachines_1" text="Cada agricultor tem suas próprias máquinas: tratores, uma colheitadeira com plataforma de corte, um reboque e, com um pátio, um manipulador telescópico e um garfo para fardos. Elas só são usadas quando necessário para o trabalho, e é sempre a mesma máquina, um pouco mais antiga." />
 		<text name="tc_help_farmerMachines_2_title" text="Alterando os modelos" />
@@ -2907,7 +2925,7 @@
 		<text name="tc_help_repairContracts_2_title" text="Inspecionar primeiro" />
 		<text name="tc_help_repairContracts_2" text="Inspecione a máquina (uma caixa de ferramentas serve, ou leve-a para a oficina) para descobrir o problema. Nada mais pode ser feito até que um preço seja acordado. A separador Oficina lista cada defeito, as maneiras de consertá-lo, se seu kit cobre o problema e seu plano mais barato." />
 		<text name="tc_help_repairContracts_3_title" text="Orçamento" />
-		<text name="tc_help_repairContracts_3" text="Escolha Negociar na oferta e defina sua margem. O cliente diz sim ou leva a máquina embora. Um preço justo gera mais reputação; um preço alto custa caro, e uma reputação de cobrar a mais significa menos clientes por um tempo." />
+		<text name="tc_help_repairContracts_3" text="Depois de inspecionada, escolha Orçamentar na oferta e indique o seu preço, como em qualquer trabalho (veja Preços e orçamentos): o preço de mercado é o custo mais a sua margem habitual. O cliente diz que sim ou leva a máquina. Fama de cobrar a mais significa menos clientes durante algum tempo." />
 		<text name="tc_help_repairContracts_4_title" text="Executando o trabalho" />
 		<text name="tc_help_repairContracts_4" text="A lista de verificação na aba Oficina mostra o que falta. O trabalho é concluído e pago assim que todas as falhas com que a máquina chegou forem corrigidas (ou tudo na lista de serviços for feito) antes do prazo e o proprietário vier buscá-la uma hora depois. Uma máquina deixada em pior estado do que quando foi entregue não é paga e o proprietário pode reclamar. Eles verificam novamente quando a levam embora: uma máquina desmontada após a conclusão do serviço custa a mesma reputação e pode resultar em uma reclamação, embora o pagamento seja mantido. A instalação de peças usadas ou de reposição, ou óleos, filtros e baterias mais baratos do que os originais, pode ser descoberta alguns dias depois e custa um pouco de reputação." />
 		<text name="tc_help_repairContracts_5_title" text="Peças antigas" />

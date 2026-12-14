@@ -15,8 +15,8 @@
 		<text name="tc_setting_adsWorkshopMargin" text="Margen for reparationszone" />
 		<text name="tc_setting_adsFieldMargin" text="Margen på nedbrud i marken" />
 		<text name="tc_toolTip_nameStyle" text="Hvor navnene på nye jobkandidater og kontoradministratorer kommer fra. Europæisk blanding og blandet vælg en forskellig stil for hver person. Personale, du allerede har, beholder deres navne." />
-		<text name="tc_toolTip_adsWorkshopMargin" text="Din sædvanlige margen på reparationer og tjenester fra Advanced Damage System i dine reparationszoner, oven i hvad den billigste reparation koster (reservedele og arbejdsløn). Forhandlingsdialogen starter her, og kunderne vurderer din pris ud fra den: mindre giver mere omdømme, langt over det koster omdømme." />
-		<text name="tc_toolTip_adsFieldMargin" text="Din sædvanlige margen på Advanced Damage System fordeles ude i marken, oven i hvad den billigste reparation koster (reservedele og arbejdsløn). Forhandlingsdialogen starter her, og kunderne vurderer din pris ud fra den: mindre giver mere omdømme, langt mere koster omdømme." />
+		<text name="tc_toolTip_adsWorkshopMargin" text="Din sædvanlige avance på Advanced Damage System-reparationer og -service i dine reparationszoner, oven i hvad den billigste reparation koster (dele og arbejde). Med omkostningen giver den markedsprisen, som dine tilbud tager udgangspunkt i." />
+		<text name="tc_toolTip_adsFieldMargin" text="Din sædvanlige avance på Advanced Damage System-nedbrud ude på marken, oven i hvad den billigste reparation koster (dele og arbejde). Med omkostningen giver den markedsprisen, som dine tilbud tager udgangspunkt i." />
 		<text name="tc_setting_farmerRetirements" text="Landmænd går på pension" />
 		<text name="tc_toolTip_farmerRetirements" text="Til: nu og da går en landmand på pension, og en ny person overtager deres gård med dens jord, have, maskiner og dine ledige job, til halvdelen af dit forhold til den gamle landmand. Landmænd, du har omdøbt eller redigeret, kan også gå på pension og bliver erstattet permanent. Fra: Landmænd går aldrig på pension alene." />
 		<text name="tc_setting_staffBreaks" text="Personalepauser" />
@@ -63,7 +63,7 @@
 		<text name="tc_nameStyle_polish" text="Polsk" />
 		<text name="tc_nameStyle_european" text="Europæisk mix" />
 		<text name="tc_nameStyle_all" text="Blandet" />
-		<text name="tc_toolTip_jobPayRate" text="Skalerer, hvad den nye kontrakt tilbyder løn. 100% er halvdelen af grundspillets kontraktløn. Allerede tilbudte eller accepterede job beholder deres pris. Virksomhedens omkostninger (forsikring, medlemskaber, træning, erstatningskrav og bøder) stiger med det; medarbejderlønnen gør ikke." />
+		<text name="tc_toolTip_jobPayRate" text="Skalerer, hvad den nye kontrakt tilbyder løn. 100% er 80% af grundspillets kontraktløn. Allerede tilbudte eller accepterede job beholder deres pris. Virksomhedens omkostninger (forsikring, medlemskaber, træning, erstatningskrav og bøder) stiger med det; medarbejderlønnen gør ikke." />
 		<text name="tc_header_inbox" text="Indbakke" />
 		<text name="tc_header_jobs" text="Opgaver" />
 		<text name="tc_header_staff" text="Personer" />
@@ -82,7 +82,6 @@
 		<text name="tc_logoTip_readme" text="%s i den første mappe forklarer billedstørrelser, formater og skiltedesign." />
 		<text name="tc_logoTip_showing" text="Viser nu: %s" />
 		<text name="tc_logoTip_placeholder" text="pladsholderlogoet" />
-		<text name="tc_inbox_negotiationHeading" text="Forhandling" />
 		<text name="tc_detail_nextRank" text="Næste rang" />
 		<text name="tc_detail_advertising" text="Annoncering" />
 		<text name="tc_detail_salaryBill" text="Lønregning" />
@@ -387,6 +386,7 @@
 		<text name="tc_inbox_columnEquipment" text="Udstyr." />
 		<text name="tc_inbox_acceptButton" text="Accepter" />
 		<text name="tc_inbox_declineButton" text="Afvis" />
+		<text name="tc_inbox_quoteButton" text="Giv tilbud" />
 		<text name="tc_inbox_chip_message" text="Besked" />
 		<text name="tc_inbox_chip_job" text="Opgave" />
 		<text name="tc_inbox_chip_feedback" text="Feedback" />
@@ -400,15 +400,8 @@
 		<text name="tc_inbox_chip_admin" text="Admin" />
 		<text name="tc_inbox_equipmentYes" text="Ja" />
 		<text name="tc_inbox_equipmentNo" text="Nej" />
-		<text name="tc_inbox_counterButton" text="Modtilbud" />
-		<text name="tc_inbox_counterPrompt" text="De tilbød %s. Indtast din modpris:" />
-		<text name="tc_inbox_counterInvalid" text="Indtast en gyldig pris at modregne med." />
-		<text name="tc_inbox_negotiationAccepted" text="Aftal! De accepterede %s." />
-		<text name="tc_inbox_negotiationDeclined" text="De har trukket sig fra forhandlingen." />
-		<text name="tc_inbox_negotiationCountered" text="De vil ikke gøre %s, men de vil gøre %s." />
-		<text name="tc_inbox_negotiationHolding" text="De vil ikke gå højere end %s." />
 		<text name="tc_inbox_jobAcceptedInfo" text="Opgave accepteret: %s på felt %s for %s." />
-		<text name="tc_inbox_jobRejectedInfo" text="Forhandlingen mislykkedes: de gik væk fra %s på felt %s." />
+		<text name="tc_inbox_jobRejectedInfo" text="De afslog dit tilbud på %s på mark %s." />
 		<text name="tc_inbox_dismissButton" text="Luk" />
 		<text name="tc_calendar_yearLabel" text="År %d" />
 		<text name="tc_calendar_columnJobType" text="Type" />
@@ -615,7 +608,7 @@
 		<text name="tc_wordGetsRound_bodyNoNeighbours" text="%s er kommet i konflikt med dig og har fortalt det til alle, der vil lytte. Rygtet har spredt sig." />
 		<text name="tc_reputationTip_title" text="Omdømme og relationer" />
 		<text name="tc_reputationTip_reputation" text="Omdømme er, hvad området tænker om din virksomhed. Godt arbejde opbygger det, og mistede job, skader og ulykker slår det tilbage. Det falmer ikke. Det bringer flere tilbud, større felter og bedre priser og låser op for større annoncer." />
-		<text name="tc_reputationTip_relationship" text="Et forhold er, hvad én kunde tænker om dig ud fra dine egne forhold til dem. Godt arbejde opbygger det, og mistede job og afviste eller ignorerede tilbud slider det ned. Uden gentaget arbejde glider det tilbage til neutral. Det bestemmer, hvor ofte de tilbyder dig arbejde, og hvor langt de vil bevæge sig, når du forhandler. En kunde, der er kommet i konflikt med dig, tilbyder ingenting, før det bliver bedre." />
+		<text name="tc_reputationTip_relationship" text="Et forhold er, hvad én kunde synes om dig, ud fra jeres egne handler. Godt arbejde opbygger det, og forsømte jobs, afviste eller ignorerede tilbud og priser langt over det forventede slider på det. Uden gentagne jobs glider det tilbage mod neutralt. Det afgør, hvor ofte de tilbyder dig arbejde, og hvad de forventer at betale. En kunde, der er faldet ud med dig, tilbyder intet, før det er bedret." />
 		<text name="tc_staff_columnName" text="Navn" />
 		<text name="tc_staff_columnWorkSpeed" text="Hastighed" />
 		<text name="tc_staff_columnBestSkills" text="Bedste færdighed" />
@@ -1462,7 +1455,6 @@
 		<text name="tc_repair_acceptedInfo" text="Kunden har accepteret: %s for %s. Reparer det i værkstedet: fanen Værksted har en tjekliste over, hvad der er tilbage." />
 		<text name="tc_repair_acceptedInfo_maintenance" text="Kunden har accepteret: %s for %s. Service det i værkstedet: fanen Værksted har en tjekliste over, hvad der er tilbage." />
 		<text name="tc_repair_rejectedInfo" text="Kunden afslog dit tilbud og har taget %s et andet sted hen." />
-		<text name="tc_repair_negotiateButton" text="Forhandle" />
 		<text name="tc_repair_priceToAgree" text="Aftale" />
 		<text name="tc_repair_inspectionHeading" text="Inspektion" />
 		<text name="tc_repair_kitHeading" text="Sæt" />
@@ -1504,9 +1496,9 @@
 		<text name="tc_repair_subcontractWarning" text="Manglende sæt: %s. De fejl, det er nødvendigt for, ville gå til en forhandler til deres pris." />
 		<text name="tc_repair_replaceOnlyWarning" text="Udskift kun uden %s: disse fejl kan ikke repareres med dit sæt, så deres dele koster mere end den billigste reparation." />
 		<text name="tc_breakdown_noKitWarning" text="Manglende sæt: %s. Et hyret mobilt værksted ville være nødt til at reparere det til deres pris." />
-		<text name="tc_repair_pendingInspect" text="Undersøg maskinen for at finde ud af, hvad der er galt: en værktøjskasse er nok, eller tag den med til dit værksted. Der kan ikke gøres mere ved den, før kunden har aftalt en pris. Vælg derefter Forhandl på tilbuddet i indbakken." />
-		<text name="tc_repair_pendingInspect_breakdown" text="Gå ud og undersøg den, hvor den står, for at finde ud af, hvad der er galt. Der kan ikke gøres mere ved den, før kunden har aftalt en pris. Vælg derefter Forhandl på tilbuddet i indbakken, inden dagen er omme." />
-		<text name="tc_repair_pendingInspected" text="Inspiceret. Nedenfor: hver fejl, alle måder at løse den på, og om dit sæt dækker den, derefter din billigste plan. For at give kunden et tilbud skal du vælge Forhandl på tilbuddet i indbakken." />
+		<text name="tc_repair_pendingInspect" text="Undersøg maskinen for at finde fejlen: en værktøjskasse kan gøre det, eller tag den ind på dit værksted. Intet andet kan gøres ved den, før kunden har godkendt en pris. Vælg derefter Giv tilbud på tilbuddet i indbakken." />
+		<text name="tc_repair_pendingInspect_breakdown" text="Kør ud og undersøg den, hvor den står, for at finde fejlen. Intet andet kan gøres ved den, før kunden har godkendt en pris. Vælg derefter Giv tilbud på tilbuddet i indbakken, inden dagen er omme." />
+		<text name="tc_repair_pendingInspected" text="Undersøgt. Nedenfor: hver fejl, alle måder at rette den på og om dit udstyr dækker den, derefter din billigste plan. Vælg Giv tilbud på tilbuddet i indbakken for at tage den." />
 		<text name="tc_repair_hours" text="%.1f t" />
 		<text name="tc_repair_handTools" text="Håndværktøj" />
 		<text name="tc_repair_optionPart" text="reservedel %s" />
@@ -1519,17 +1511,12 @@
 		<text name="tc_repair_planSubcontract" text="Underleverandør" />
 		<text name="tc_repair_planMissing" text="Gør det hele internt" />
 		<text name="tc_repair_planCost" text="Reservedele og lønninger" />
-		<text name="tc_repair_planBenchmarkPrice" text="Pris til din sædvanlige %d%%" />
-		<text name="tc_repair_planBenchmarkProfit" text="Profit til din sædvanlige %d%%" />
 		<text name="tc_repair_planAgreedPrice" text="Aftalt pris" />
 		<text name="tc_repair_planAgreedProfit" text="Profit til den aftalte pris" />
-		<text name="tc_repair_reactionShort_fair" text="rimelig" />
-		<text name="tc_repair_reactionShort_steep" text="stejl" />
-		<text name="tc_repair_reactionShort_ripOff" text="et svindelnummer" />
+		<text name="tc_repair_planGoingRateProfit" text="Fortjeneste ved markedspris" />
 		<text name="tc_repair_overchargingNotice" text="Rygtet går om, at I opkræver for meget for reparationer. Færre kunder vil bringe deres maskiner til jer de næste %d måneder." />
 		<text name="tc_repairQuote_titleDefault" text="Tilbud" />
 		<text name="tc_repairQuote_title" text="Tilbud: %s" />
-		<text name="tc_repairQuote_marginLabel" text="Margin" />
 		<text name="tc_repairQuote_sectionWork" text="Arbejdet" />
 		<text name="tc_repairQuote_wagesLabel" text="Lønninger" />
 		<text name="tc_repairQuote_wagesValue" text="%s (%.1f t ved %s/t)" />
@@ -1550,12 +1537,36 @@
 		<text name="tc_repairQuote_profitLabel" text="Estimeret profit" />
 		<text name="tc_repairQuote_profitValue" text="%s (før løn)" />
 		<text name="tc_repairQuote_customerLabel" text="Kunde" />
-		<text name="tc_repairQuote_reactionValue" text="Din sædvanlige margin er %d%%" />
-		<text name="tc_repairQuote_reaction_minimum" text="Fair" />
-		<text name="tc_repairQuote_reaction_fair" text="Fair" />
-		<text name="tc_repairQuote_reaction_steep" text="Stejl" />
-		<text name="tc_repairQuote_reaction_ripOff" text="Svindel" />
 		<text name="tc_repairQuote_send" text="Udsted tilbud" />
+		<text name="tc_quote_goingRateLabel" text="Markedspris" />
+		<text name="tc_quote_goingRateRepair" text="%s (omkostning + %d%%)" />
+		<text name="tc_quote_stepLabel" text="Dit tilbud" />
+		<text name="tc_quote_urgencyLabel" text="Hast" />
+		<text name="tc_quote_urgencyNone" text="Ingen" />
+		<text name="tc_quote_urgentChip" text="Haster" />
+		<text name="tc_quote_urgency_breakdown" text="Brudt ned midt i arbejdet" />
+		<text name="tc_quote_urgency_deadline" text="Skal bruges snart" />
+		<text name="tc_quote_familiarity_newCustomer" text="Ny for dig" />
+		<text name="tc_quote_familiarity_known" text="Kendt af dig" />
+		<text name="tc_quote_familiarity_regular" text="Fast kunde" />
+		<text name="tc_quote_read_bargain" text="Nok et kup" />
+		<text name="tc_quote_read_fair" text="Nok rimelig" />
+		<text name="tc_quote_read_firm" text="Nok stiv" />
+		<text name="tc_quote_read_steep" text="Nok dyr" />
+		<text name="tc_quote_read_ripOff" text="Nok åger" />
+		<text name="tc_quote_band_bargain" text="Kup" />
+		<text name="tc_quote_band_fair" text="Rimelig" />
+		<text name="tc_quote_band_firm" text="Stiv" />
+		<text name="tc_quote_band_steep" text="Dyr" />
+		<text name="tc_quote_band_ripOff" text="Åger" />
+		<text name="tc_quote_bandTip_title" text="Sådan ser kunder en pris" />
+		<text name="tc_quote_bandTip_line" text="%s: %s" />
+		<text name="tc_quote_bandTip_bargain" text="et godt stykke under det forventede. Tages altid, glæder dem og giver mest omdømme." />
+		<text name="tc_quote_bandTip_fair" text="omtrent det forventede. Tages altid." />
+		<text name="tc_quote_bandTip_firm" text="lidt over. Tages som regel, men de bemærker det." />
+		<text name="tc_quote_bandTip_steep" text="et godt stykke over. De afslår måske, og de husker det under alle omstændigheder." />
+		<text name="tc_quote_bandTip_ripOff" text="langt over. Få vil betale, det koster omdømme, og det gør dem sure." />
+		<text name="tc_quote_bandTip_read" text="Mærket er din vurdering af kunden, og den smigrer aldrig: jo bedre du kender dem, jo mere præcis er den. En kunde med travlt betaler mere, end de bryder sig om." />
 		<text name="tc_repair_detailMachine" text="Maskine" />
 		<text name="tc_repair_detailWork" text="Arbejde" />
 		<text name="tc_repair_detailTools" text="Udstyr" />
@@ -1579,8 +1590,7 @@
 		<text name="tc_workshop_emptyPending" text="Ingen tilbud venter. Kunder bringer deres maskiner til dine reparationszoner, og nedbrud kommer ind fra markerne." />
 		<text name="tc_workshop_sectionOptions" text="Måder at løse det på" />
 		<text name="tc_workshop_sectionPlan" text="Din billigste plan" />
-		<text name="tc_workshop_margin" text="Margin" />
-		<text name="tc_workshop_marginValue" text="%d%% (normal %d%%): %s" />
+		<text name="tc_workshop_margin" text="I forhold til markedspris" />
 		<text name="tc_workshop_priceReputation" text="Omdømme for prisen" />
 		<text name="tc_workshop_reputation" text="Omdømme" />
 		<text name="tc_workshop_sectionChecklist" text="Tjekliste" />
@@ -2464,7 +2474,7 @@
 		<text name="tc_logbook_used" text="Brugt" />
 		<text name="tc_logbook_usedValue" text="%s (%s)" />
 		<text name="tc_logbook_agreedPrice" text="Aftalt pris" />
-		<text name="tc_logbook_agreedFromOffered" text="%s (tilbudt %s)" />
+		<text name="tc_logbook_agreedFromOffered" text="%s (markedspris %s)" />
 		<text name="tc_logbook_invoice" text="Faktura" />
 		<text name="tc_logbook_notInvoiced" text="Ikke faktureret" />
 		<text name="tc_logbook_fuel" text="Brændstof" />
@@ -2573,17 +2583,25 @@
 		<text name="tc_help_offers_title" text="Jobtilbud og indbakken" />
 		<text name="tc_help_offers_1" text="Jobtilbud ankommer til indbakken med en notifikation. Hvert tilbud viser marken, hvad der skal gøres, hvornår det skal leveres, prisen og kunden. Tilbuddene matches med de maskiner, du ejer, og listen over nødvendigt udstyr angiver, om du har hver enkelt. Høst optræder oftere end andet arbejde, mens der er afgrøder at bringe ind." />
 		<text name="tc_help_offers_2_title" text="Besvarelse af et tilbud" />
-		<text name="tc_help_offers_2" text="Accepter det, afvis det, eller giv et modtilbud. At lade et tilbud udløbe eller afvise det slider på dit forhold til den kunde." />
-		<text name="tc_help_offers_3_title" text="Forhandling" />
-		<text name="tc_help_offers_3" text="Et modtilbud kan accepteres, mødes med deres eget modtilbud eller afslutte samtalerne. Hvis du presser for hårdt, går de væk. En kunde, der har gode tanker om dig, giver mere plads." />
+		<text name="tc_help_offers_2" text="Vælg Giv tilbud for at byde din pris (se Priser og tilbud), eller afvis det. Et job med fast pris accepteres, som det er. At lade et tilbud udløbe eller afvise det slider på dit forhold til kunden." />
 		<text name="tc_help_offers_4_title" text="Booket på forhånd" />
 		<text name="tc_help_offers_4" text="Nogle tilbud er for afgrøder, der ikke er klar endnu, såsom en høst. De viser den dag, arbejdet kan starte, og kan ikke allokeres før da." />
 		<text name="tc_help_offers_5_title" text="Beskeder" />
 		<text name="tc_help_offers_5" text="Beskeder spørger dig om noget: en forsikringsfornyelse, en ferieanmodning, en løngennemgang, et krav. Hver har sine egne knapper. De fleste har en svarfrist; at lade en ubesvaret har sit eget resultat, som beskeden forklarer." />
+		<text name="tc_help_pricing_title" text="Priser og tilbud" />
+		<text name="tc_help_pricing_1" text="Hvert tilbud kommer med markedsprisen, hvad arbejdet normalt er værd, men det er dig, der byder prisen: vælg Giv tilbud og sæt den, fra 15 % under markedsprisen til 30 % over, og kunden svarer én gang: ja, eller de går et andet sted hen. Selve markedsprisen ser altid rimelig ud for dem. En reparation gives der tilbud på, når den er undersøgt. Kommunearbejde, tjenester, gårdjobs, tankning og inspektioner har en fast pris, som du accepterer eller afviser." />
+		<text name="tc_help_pricing_2_title" text="Sådan ser de det" />
+		<text name="tc_help_pricing_2" text="Hver kunde har sin egen idé om en rimelig pris og ser din som et Kup, Rimelig, Stiv, Dyr eller Åger i forhold til den. Kup og Rimelig tages altid. Stiv som regel, Dyr måske ikke, og få betaler Åger. En sparsommelig landmand forventer at betale mindre end en gavmild, og et godt navn i branchen eller hos dem hæver, hvad de forventer." />
+		<text name="tc_help_pricing_3_title" text="At læse kunden" />
+		<text name="tc_help_pricing_3" text="Mærket i tilbudsvinduet er din vurdering af, hvordan de vil se din pris. Jo bedre du kender dem, fra udførte jobs og et godt forhold, jo mere præcis er den. Den kan undervurdere en pris, men smigrer den aldrig." />
+		<text name="tc_help_pricing_4_title" text="Når det haster" />
+		<text name="tc_help_pricing_4" text="Mærket Haster betyder, at de er desperate: brudt ned midt i arbejdet, eller arbejdet skal bruges snart. De betaler mere, end de bryder sig om, men de husker, hvad de blev opkrævet." />
+		<text name="tc_help_pricing_5_title" text="Hvad din pris gør" />
+		<text name="tc_help_pricing_5" text="Omdømme følger din pris i forhold til markedsprisen: et kup giver op til halvanden gang så meget, og åger koster dig. Kundens mening om dig følger din pris i forhold til, hvad de forventede, uanset om de tog den eller afslog. Et ry for at tage overpris i værkstedet betyder også færre kunder en tid." />
 		<text name="tc_help_settings_title" text="Indstillinger" />
 		<text name="tc_help_settings_1" text="Mod'ens indstillinger findes på spillets egen indstillingsside under Entreprenøren. Kun værten eller en administrator kan ændre de fleste af dem, og de gælder for alle på serveren." />
 		<text name="tc_help_settings_2_title" text="Erhverv" />
-		<text name="tc_help_settings_2" text="Jobløn skalerer, hvad nye tilbud betaler (100% er halvdelen af basisspillets kontraktløn); forretningsomkostninger såsom forsikring, træning, krav og bøder skaleres med det, men personaleløn gør ikke. Forsinkede/ubetalte fakturaer slår kunder, der betaler sent, til eller fra. Tilfældige begivenheder kan være Normal, Sjælden eller Fra. Markarbejde udført på angiver, hvor meget af en mark et job skal dække for at tælle som færdigt (98% som standard, som basisspillets kontrakter)." />
+		<text name="tc_help_settings_2" text="Jobløn skalerer, hvad nye tilbud betaler (100% er 80% af basisspillets kontraktløn); forretningsomkostninger såsom forsikring, træning, krav og bøder skaleres med det, men personaleløn gør ikke. Forsinkede/ubetalte fakturaer slår kunder, der betaler sent, til eller fra. Tilfældige begivenheder kan være Normal, Sjælden eller Fra. Markarbejde udført på angiver, hvor meget af en mark et job skal dække for at tælle som færdigt (98% som standard, som basisspillets kontrakter)." />
 		<text name="tc_help_settings_3_title" text="Personer" />
 		<text name="tc_help_settings_3" text="Navnestilen for nye medarbejdere vælger, hvor navnene på deres nye medarbejdere kommer fra. Lokalt landbrug bestemmer, hvor mange kandidater der har kørt store traktorer: Storskala agerbrug passer til store nordamerikanske kort, hvor du har mest brug for dem (de beder om mere løn). Pensionering af landmænd (deaktiveret som standard) lader landmænd gå på pension og overdrage deres gård. Midlertidig løn fra et agentur fastsætter, hvad en vikar fra agenturet koster, som et multiplum af markedsprisen for deres færdigheder (1,5x som standard). Med Advanced Damage System er der også dine sædvanlige reparationsmarginer for reparationszoner og marknedbrud." />
 		<text name="tc_help_settings_4_title" text="Kun til dig" />
@@ -2814,9 +2832,9 @@
 		<text name="tc_help_people_5_title" text="Fællesskabet ændrer sig" />
 		<text name="tc_help_people_5" text="Nu og da overdrager en landmand en mark til en nabo. Når &quot;Landmandspensioneringer&quot; er aktiveret, kan en landmand også gå på pension og overdrage alt til en efterfølger, som starter med halvdelen af den tillid, du havde opbygget." />
 		<text name="tc_help_relationships_title" text="Relationer" />
-		<text name="tc_help_relationships_1" text="Hver landmands forhold til dig er deres eget synspunkt, ud fra dine forhold til dem: Fremragende, Godt, Neutralt, Dårligt eller Faldet ud. Det bestemmer, hvor ofte de tilbyder dig arbejde, og hvor langt de vil bevæge sig, når du forhandler." />
+		<text name="tc_help_relationships_1" text="Hver landmands forhold til dig er deres eget syn, ud fra jeres handler: Fremragende, God, Neutral, Dårlig eller Faldet ud. Det afgør, hvor ofte de tilbyder dig arbejde, og hvad de forventer at betale." />
 		<text name="tc_help_relationships_2_title" text="Hvad bevæger det" />
-		<text name="tc_help_relationships_2" text="Godt arbejde opbygger det, og dårligt arbejde slider det ned. Mislykkede job, afviste eller ignorerede tilbud, at træde ud af en forhandling og forfølge deres gæld koster dig alt sammen. Går der et par måneder uden noget med dem, begynder det at glide tilbage til neutral." />
+		<text name="tc_help_relationships_2" text="Godt arbejde opbygger det, og dårligt arbejde slider på det. Mislykkede jobs, afviste eller ignorerede tilbud, priser langt over det forventede og inddrivelse af gæld koster dig alle, og et kup glæder dem. Gå et par måneder uden handel med dem, og det begynder at glide tilbage mod neutralt." />
 		<text name="tc_help_relationships_3_title" text="At falde fra hinanden" />
 		<text name="tc_help_relationships_3" text="En landmand, der er kommet i konflikt med dig, tilbyder ingenting, før det bliver bedre, lidt hver måned. De fortæller det også til naboerne: dem i nærheden synes mindre om dig, og det gør handlen også." />
 		<text name="tc_help_relationships_4_title" text="Klager" />
@@ -2828,7 +2846,7 @@
 		<text name="tc_help_farmerYards_3_title" text="Påklædning" />
 		<text name="tc_help_farmerYards_3" text="Ståpladser og siddepladser placeret i en landmands gård er til den pågældende landmand (kun vært eller administrator)." />
 		<text name="tc_help_farmerYards_4_title" text="Snak med en landmand" />
-		<text name="tc_help_farmerYards_4" text="Gå hen til en landmand på hans gård, eller som venter ved sin maskine, og tryk på aktiveringstasten for at snakke. Dagens første snak forbedrer hans mening om dig en smule, men snak alene bringer ham højst op på God: derefter kræver det arbejde. Han nævner en af sine maskiner eller et job, han har tilbudt dig (sig ja for at tage det med det samme; et nedbrud prissættes stadig fra indbakken), og du kan spørge, om der er noget arbejde, én gang om dagen. En landmand, der er blevet uvenner med dig, har intet at sige." />
+		<text name="tc_help_farmerYards_4" text="Gå hen til en landmand på hans gård, eller som venter ved sin maskine, og tryk på aktiveringstasten for at snakke. Dagens første snak forbedrer hans mening om dig en smule, men snak alene bringer ham højst op på God: derefter kræver det arbejde. Han nævner en af sine maskiner eller et job, han har tilbudt dig (sig ja for at tage en tjeneste eller et gårdjob med det samme; markarbejde og nedbrud gives der tilbud på fra indbakken), og du kan spørge, om der er noget arbejde, én gang om dagen. En landmand, der er blevet uvenner med dig, har intet at sige." />
 		<text name="tc_help_farmerMachines_title" text="Landmandsmaskiner" />
 		<text name="tc_help_farmerMachines_1" text="Hver landmand har sine egne maskiner: traktorer, en mejetærsker og skærebord, en trailer, og med en gårdsplads en teleskoplæsser og ballegaffel. De kommer kun ud, når et job har brug for dem, og det er den samme maskine hver gang, lidt ældre." />
 		<text name="tc_help_farmerMachines_2_title" text="Ændring af deres modeller" />
@@ -2907,7 +2925,7 @@
 		<text name="tc_help_repairContracts_2_title" text="Inspicer først" />
 		<text name="tc_help_repairContracts_2" text="Inspicer maskinen (en værktøjskasse er tilstrækkelig, eller tag den med til værkstedet) for at finde ud af, hvad der er galt. Intet andet kan gøres ved den, før en pris er aftalt. Fanen Værksted viser derefter hver fejl, måder at reparere den på, om dit sæt dækker den, og din billigste plan." />
 		<text name="tc_help_repairContracts_3_title" text="Tilbud" />
-		<text name="tc_help_repairContracts_3" text="Vælg Forhandle på tilbuddet, og vælg din margen. Kunden siger ja eller tager maskinen væk. En fair pris giver mere omdømme; en høj pris koster noget, og et ry for at have for meget på prisen betyder færre kunder i et stykke tid." />
+		<text name="tc_help_repairContracts_3" text="Når den er undersøgt, så vælg Giv tilbud og sæt din pris, som for ethvert job (se Priser og tilbud): markedsprisen er omkostningen plus din sædvanlige avance. Kunden siger ja eller tager maskinen med. Et ry for overpriser betyder færre kunder en tid." />
 		<text name="tc_help_repairContracts_4_title" text="Udfører arbejdet" />
 		<text name="tc_help_repairContracts_4" text="Tjeklisten under Værkstedsfanen viser, hvad der er tilbage. Jobbet er udført og betalt, når alle fejl, det leverede med, er rettet (eller alt på en serviceliste er udført) før forfaldsdatoen, og ejeren kommer og henter det en time senere. En maskine, der efterlades dårligere, end den kom, betales ikke for, og ejeren kan gøre krav på det. De tjekker det igen, når de tager det væk: en maskine, der er afmonteret efter den er færdig, koster det samme omdømme og måske et krav, selvom betalingen står fast. Montering af brugte eller eftermarkedsdele eller billigere olier, filtre og batterier, end den kom med, kan blive fundet et par dage senere og koster noget af omdømmet." />
 		<text name="tc_help_repairContracts_5_title" text="Gamle dele" />

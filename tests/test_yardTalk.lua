@@ -63,7 +63,10 @@ local function setup()
     TheContractorRepairContracts = {
         isWorkshopJob = function(job) return job.workshop ~= nil end,
         isFavourJob = function(job) return job.workshop ~= nil and job.workshop.favour == true end,
+        isReadyToQuote = function(job) return job.workshop ~= nil and job.workshop.inspected == true end,
     }
+    -- 214: a favour has a fixed price; field work and repairs are quoted for.
+    TheContractorJobGeneration = { JOB_TYPES = { adsFavour = { favour = true, fixedPrice = true } } }
 
     world:load("src/util/TCShowStands.lua")
     world:load("src/util/TCYardTalk.lua")
@@ -141,7 +144,8 @@ end
 -- A job of the farm's from the farmer: def { id, state, workshop, refuel }.
 local function addJob(world, def)
     local job = { id = def.id, farmId = 1, customerId = def.customerId or FARMER_ID,
-        state = def.state or TheContractorJob.STATE.OFFERED, workshop = def.workshop, refuel = def.refuel }
+        state = def.state or TheContractorJob.STATE.OFFERED, workshop = def.workshop, refuel = def.refuel,
+        jobType = def.workshop ~= nil and def.workshop.favour and "adsFavour" or "plow" }
     function job:getTypeText() return "type" end
     function job:getLocationText() return "place" end
     world.jobs[job.id] = job
@@ -259,13 +263,13 @@ test("any work going: once a farm per farmer per day, the show's roll, an offer 
     assertEquals(yardTalk:handleRequest(1, R.ASK, 8), A.NO_COMPANY)
 end)
 
-test("Yes to a favour or an offer takes it on; a breakdown needs its price agreed; a gone offer is gone", function()
+test("Yes takes on a favour; never a field job or a repair, which are quoted for; a gone offer is gone", function()
     local world = setup()
     local yardTalk = world.yardTalk
     local STATE = TheContractorJob.STATE
     addJob(world, { id = 1, workshop = { favour = true } })
     addJob(world, { id = 2, workshop = {} })
-    addJob(world, { id = 3, state = STATE.NEGOTIATING })
+    addJob(world, { id = 3, workshop = { inspected = true } })
     addJob(world, { id = 4, state = STATE.ACCEPTED })
     addJob(world, { id = 5, customerId = 8 })
     addJob(world, { id = 6 })
@@ -275,14 +279,15 @@ test("Yes to a favour or an offer takes it on; a breakdown needs its price agree
     assertEquals(value, 1)
     assertEquals(world.transitions[1].state, STATE.ACCEPTED)
     assertEquals(world.transitions[1].playerName, "Me")
-    assertEquals(yardTalk:handleRequest(1, R.ACCEPT, FARMER_ID, { jobId = 2 }), A.CANT_ACCEPT, "priced in the Inbox")
-    assertEquals(yardTalk:handleRequest(1, R.ACCEPT, FARMER_ID, { jobId = 3 }), A.ACCEPTED, "mid-negotiation")
+    assertEquals(yardTalk:handleRequest(1, R.ACCEPT, FARMER_ID, { jobId = 2 }), A.CANT_ACCEPT, "not inspected yet")
+    assertEquals(yardTalk:handleRequest(1, R.ACCEPT, FARMER_ID, { jobId = 3 }), A.CANT_ACCEPT, "inspected: still quoted for")
     assertEquals(yardTalk:handleRequest(1, R.ACCEPT, FARMER_ID, { jobId = 4 }), A.GONE, "taken on already")
     assertEquals(yardTalk:handleRequest(1, R.ACCEPT, FARMER_ID, { jobId = 5 }), A.GONE, "another farmer's")
     assertEquals(yardTalk:handleRequest(1, R.ACCEPT, FARMER_ID, { jobId = 77 }), A.GONE)
+    assertEquals(yardTalk:handleRequest(1, R.ACCEPT, FARMER_ID, { jobId = 6 }), A.CANT_ACCEPT, "a field job: quote it")
     world.acceptProblem = "no tools"
     assertEquals(yardTalk:handleRequest(1, R.ACCEPT, FARMER_ID, { jobId = 6 }), A.CANT_ACCEPT)
-    assertEquals(#world.transitions, 2)
+    assertEquals(#world.transitions, 1)
 end)
 
 -- Kept ---------------------------------------------------------------------------------------------------
@@ -522,7 +527,7 @@ test("a fallen-out farmer is curt; one with nothing to raise offers Any work goi
     assertEquals(#last(world).options, 0, "no company: nothing to ask")
 end)
 
-test("a farmer raises their favour (Yes takes it on), their breakdown (priced in the Inbox) or their offer", function()
+test("a farmer raises their favour (Yes takes it on) or their breakdown (priced in the Inbox), never a field offer", function()
     local world = setupConversation()
     local STATE = TheContractorJob.STATE
     local favour = addJob(world, { id = 1, workshop = { favour = true } })
@@ -547,15 +552,15 @@ test("a farmer raises their favour (Yes takes it on), their breakdown (priced in
     assertEquals(last(world).text, "tc_yardTalk_farmerNeutral_1 tc_yardTalk_machineBreakdown_1")
     assertEquals(last(world).options[1], "tc_yardTalk_optionAsk", "no Yes: it's priced in the Inbox")
 
-    -- No machine: their offer, Not yet leaves it.
+    -- No machine: a field offer is quoted for in the Inbox (214), so it
+    -- isn't raised.
     world.machineJob = nil
     breakdown.state = STATE.DECLINED
     local offer = addJob(world, { id = 3 })
     TCYardTalkWorld.talkToFarmer(FARMER_ID)
-    assertEquals(last(world).text, "tc_yardTalk_farmerNeutral_1 tc_yardTalk_offerAsk_1")
-    last(world).onAnswer(2)
+    assertEquals(last(world).text, "tc_yardTalk_farmerNeutral_1")
+    assertEquals(last(world).options[1], "tc_yardTalk_optionAsk")
     assertEquals(offer.state, STATE.OFFERED)
-    assertEquals(last(world).text, "tc_yardTalk_notYet_1")
 
     -- Another farm's machine job isn't raised with this one.
     world.machineJob = { id = 9, farmId = 2, customerId = FARMER_ID, state = STATE.OFFERED }

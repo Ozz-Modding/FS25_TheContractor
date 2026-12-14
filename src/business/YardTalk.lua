@@ -223,20 +223,15 @@ end
 -- Whether a job's an offer still open to answer.
 function TheContractorYardTalk.isOpenOffer(job)
     local STATE = TheContractorJob.STATE
-    return job ~= nil and (job.state == STATE.OFFERED or job.state == STATE.NEGOTIATING)
+    return job ~= nil and job.state == STATE.OFFERED
 end
 
--- Whether a job can be taken on in a conversation: an open offer, never a
--- repair contract that needs a price agreed first (102; 116's favour has
--- none), and nothing in the way (TheContractorJobs.getAcceptProblem).
+-- Whether a job can be taken on in a conversation: an open offer with a
+-- fixed price (116's favour, a yard job), never one that's quoted for in the
+-- Inbox (214: field work, a repair contract), and nothing in the way
+-- (TheContractorJobs.getAcceptProblem).
 function TheContractorYardTalk.canAcceptInConversation(job)
-    if not TheContractorYardTalk.isOpenOffer(job) then
-        return false
-    end
-    if TheContractorRepairContracts.isWorkshopJob(job) and not TheContractorRepairContracts.isFavourJob(job) then
-        return false
-    end
-    return true
+    return TheContractorYardTalk.isOpenOffer(job) and not TheContractorQuotes.isQuotedJob(job)
 end
 
 -- Yes to a farmer's favour or offer: accepted as the Inbox would

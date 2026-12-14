@@ -8,7 +8,6 @@ local TODAY = 40
 local function setup()
     local world = stubs.install()
     g_currentMission.environment = { currentMonotonicDay = TODAY }
-    TheContractorNegotiation = { rollInitialEagerness = function() return 1 end }
     world:load("src/business/Job.lua")
     world:load("src/util/TCJobList.lua")
     return world
@@ -38,11 +37,11 @@ test("only taken-on jobs are listed", function()
     setup()
     local S = TheContractorJob.STATE
     local jobs = {}
-    for i, state in ipairs({ S.OFFERED, S.NEGOTIATING, S.ACCEPTED, S.ALLOCATED, S.IN_PROGRESS, S.COMPLETED,
-        S.DECLINED, S.MISSED }) do
+    for i, state in ipairs({ S.OFFERED, S.ACCEPTED, S.ALLOCATED, S.IN_PROGRESS, S.COMPLETED, S.DECLINED,
+        S.MISSED }) do
         table.insert(jobs, job({ id = i, state = state, deadline = TODAY + i }))
     end
-    assertEquals(ids(TCJobList.build(jobs, "all")), "3,4,5")
+    assertEquals(ids(TCJobList.build(jobs, "all")), "2,3,4")
 end)
 
 test("ready now first by deadline, then upcoming by ready day", function()

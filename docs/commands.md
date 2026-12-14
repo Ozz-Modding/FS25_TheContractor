@@ -229,7 +229,7 @@ Lists your farm's jobs with their ids, for the other job commands. Each line sho
 
 | Argument | Meaning |
 |---|---|
-| `state` | Optional. With no argument it lists open jobs (not yet completed, declined or missed). Give a state to list only that one (`offered`, `negotiating`, `accepted`, `allocated`, `in_progress`, `completed`, `declined`, `missed`), or `all` for every job. |
+| `state` | Optional. With no argument it lists open jobs (not yet completed, declined or missed). Give a state to list only that one (`offered`, `accepted`, `allocated`, `in_progress`, `completed`, `declined`, `missed`), or `all` for every job. |
 
 ```
 tcJob list
@@ -313,8 +313,7 @@ Forces a job into another state. Only legal transitions are allowed:
 
 | From | To |
 |---|---|
-| `offered` | `negotiating`, `accepted`, `declined` |
-| `negotiating` | `accepted`, `declined` |
+| `offered` | `accepted`, `declined` |
 | `accepted` | `allocated`, `missed`, `completed` (a workshop job only) |
 | `allocated` | `in_progress`, `completed`, `missed`, `accepted` |
 | `in_progress` | `completed`, `missed`, `accepted`, `allocated` |
@@ -630,7 +629,7 @@ tcFarmer regenerate 60
 
 ### `tcFarmer relationships`
 
-Your farm's relationship with each farmer and the local official (113), from -100 to 100. Everyone starts at 0. Completed jobs raise it (more for better quality, and poor work lowers it). Missed, declined and lapsed offers, a counter-offer they walked away from, and an invoice you pursue all lower it. Once nothing but that drift has changed it for 3 months, it drifts 3 back towards 0 each month. Good relationships bring more of that customer's offers and more room to haggle. Below -40 they offer you no work at all.
+Your farm's relationship with each farmer and the local official (113), from -100 to 100. Everyone starts at 0. Completed jobs raise it (more for better quality, and poor work lowers it). Missed, declined and lapsed offers, an invoice you pursue, and a quote well over what they expected (whether they took it or turned it down, 214) all lower it, and a quote well under it raises it a little. Once nothing but that drift has changed it for 3 months, it drifts 3 back towards 0 each month. Good relationships bring more of that customer's offers and raise what they expect to pay. Below -40 they offer you no work at all.
 
 When it goes bad (129): a missed job, or one done under 50% quality, that leaves a customer at `poor` (-40 to -15) gets a complaint from them in your Inbox, at most once a month each. A customer dropping below -40 tells the neighbours: every farmer with land or a yard within 500 m of theirs drops 5 with you, your reputation drops 15, and a notice names them. Their drops never spread word further.
 

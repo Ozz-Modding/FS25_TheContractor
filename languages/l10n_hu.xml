@@ -15,8 +15,8 @@
 		<text name="tc_setting_adsWorkshopMargin" text="Javítási zóna árrése" />
 		<text name="tc_setting_adsFieldMargin" text="Szántóföldi meghibásodások árrése" />
 		<text name="tc_toolTip_nameStyle" text="Innen származnak az új állásra jelöltek és az irodai adminisztrátorok nevei. Az európai mix és a vegyes stílusok minden személynek más stílust választanak. A már meglévő személyzet megtartja a nevét." />
-		<text name="tc_toolTip_adsWorkshopMargin" text="A szokásos haszonkulcs a Fejlett Sebzés Rendszer javításaira és szervizelésére a javítási zónáidban, a legolcsóbb javítás költségén felül (alkatrészek és munkadíj). Itt kezdődik az Alkudozás párbeszéd, és az ügyfelek ehhez viszonyítva ítélik meg az árat: kevesebb több hírnevet szerez, jóval több, mint amennyi hírnévbe kerül." />
-		<text name="tc_toolTip_adsFieldMargin" text="A Fejlett Sebzés Rendszer szokásos haszonkulcsa a terepen bomlik le, a legolcsóbb javítás költségén felül (alkatrészek és munkadíj). Az Alkudozás párbeszéd itt kezdődik, és az ügyfelek ehhez mérik az árat: kevesebb több hírnevet szerez, jóval több hírnévbe kerül." />
+		<text name="tc_toolTip_adsWorkshopMargin" text="A szokásos árrésed az Advanced Damage System javításokon és szervizeken a javítózónáidban, a legolcsóbb javítás költségén (alkatrész és munka) felül. A költséggel együtt ez adja a piaci árat, amelyből az árajánlataid indulnak." />
+		<text name="tc_toolTip_adsFieldMargin" text="A szokásos árrésed az Advanced Damage System kinti, táblán történt meghibásodásain, a legolcsóbb javítás költségén (alkatrész és munka) felül. A költséggel együtt ez adja a piaci árat, amelyből az árajánlataid indulnak." />
 		<text name="tc_setting_farmerRetirements" text="Gazdák nyugdíjba vonulása" />
 		<text name="tc_toolTip_farmerRetirements" text="Be: időnként egy gazda nyugdíjba vonul, és egy új személy veszi át a gazdaságát, a földjével, udvarával, gépeivel és a nyitott álláslehetőségeivel együtt, fele arányban a régi gazdával. Az átnevezett vagy szerkesztett gazdák is nyugdíjba vonulhatnak, és végleg lecserélik őket. Ki: a gazdák soha nem mennek nyugdíjba egyedül." />
 		<text name="tc_setting_staffBreaks" text="Személyzeti szünetek" />
@@ -63,7 +63,7 @@
 		<text name="tc_nameStyle_polish" text="Lengyel" />
 		<text name="tc_nameStyle_european" text="Európai vegyes" />
 		<text name="tc_nameStyle_all" text="Vegyes" />
-		<text name="tc_toolTip_jobPayRate" text="Meghatározza az új szerződés által kínált fizetést. A 100% az alapjátékbeli szerződéses fizetés fele. A már felajánlott vagy elfogadott állások ára változatlan marad. Az üzleti költségek (biztosítás, tagságok, képzések, kárigények és bírságok) ezzel együtt arányosak; az alkalmazottak bére nem." />
+		<text name="tc_toolTip_jobPayRate" text="Meghatározza az új szerződés által kínált fizetést. A 100% az alapjátékbeli szerződéses fizetés 80%-a. A már felajánlott vagy elfogadott állások ára változatlan marad. Az üzleti költségek (biztosítás, tagságok, képzések, kárigények és bírságok) ezzel együtt arányosak; az alkalmazottak bére nem." />
 		<text name="tc_header_inbox" text="Beérkezett üzenetek" />
 		<text name="tc_header_jobs" text="Megbízások" />
 		<text name="tc_header_staff" text="Személyek" />
@@ -82,7 +82,6 @@
 		<text name="tc_logoTip_readme" text="Az első mappában található %s a képméreteket, formátumokat és a táblakialakításokat ismerteti." />
 		<text name="tc_logoTip_showing" text="Most látható: %s" />
 		<text name="tc_logoTip_placeholder" text="a helykitöltő logó" />
-		<text name="tc_inbox_negotiationHeading" text="Tárgyalás" />
 		<text name="tc_detail_nextRank" text="Következő helyezés" />
 		<text name="tc_detail_advertising" text="Hirdetés" />
 		<text name="tc_detail_salaryBill" text="Fizetésszámla" />
@@ -387,6 +386,7 @@
 		<text name="tc_inbox_columnEquipment" text="Felszerelés" />
 		<text name="tc_inbox_acceptButton" text="Elfogadom" />
 		<text name="tc_inbox_declineButton" text="Elutasítom" />
+		<text name="tc_inbox_quoteButton" text="Árajánlat" />
 		<text name="tc_inbox_chip_message" text="Üzenet" />
 		<text name="tc_inbox_chip_job" text="Megbízás" />
 		<text name="tc_inbox_chip_feedback" text="Visszajelzés" />
@@ -400,15 +400,8 @@
 		<text name="tc_inbox_chip_admin" text="Adminisztráció" />
 		<text name="tc_inbox_equipmentYes" text="Igen" />
 		<text name="tc_inbox_equipmentNo" text="Nem" />
-		<text name="tc_inbox_counterButton" text="Ellenajánlat" />
-		<text name="tc_inbox_counterPrompt" text="%s-t ajánlottak. Add meg az ellenárat:" />
-		<text name="tc_inbox_counterInvalid" text="Add meg az érvényes ellenárat." />
-		<text name="tc_inbox_negotiationAccepted" text="Megállapodás! Elfogadták a %s-t." />
-		<text name="tc_inbox_negotiationDeclined" text="Felhagytak a tárgyalással." />
-		<text name="tc_inbox_negotiationCountered" text="Nem fogják megtenni a %s-t, de megtehetik a %s-t." />
-		<text name="tc_inbox_negotiationHolding" text="Nem mennek feljebb, mint %s." />
 		<text name="tc_inbox_jobAcceptedInfo" text="Elfogadott munka: %s a %s mezőn %s-ért." />
-		<text name="tc_inbox_jobRejectedInfo" text="A tárgyalás sikertelen volt: felhagytak a %s-vel a %s mezőn." />
+		<text name="tc_inbox_jobRejectedInfo" text="Elutasították az árajánlatodat: %s, %s. tábla." />
 		<text name="tc_inbox_dismissButton" text="Elvetés" />
 		<text name="tc_calendar_yearLabel" text="Év %d" />
 		<text name="tc_calendar_columnJobType" text="Típus" />
@@ -615,7 +608,7 @@
 		<text name="tc_wordGetsRound_bodyNoNeighbours" text="%s összeveszett veled, és mindenkinek elmondta, aki hajlandó meghallgatni. A híre bejárta a szakmát." />
 		<text name="tc_reputationTip_title" text="Hírnév és kapcsolatok" />
 		<text name="tc_reputationTip_reputation" text="A hírnév az, amit a környékbeliek gondolnak a cégedről. A jó munka építi, az elmulasztott munkák, a kárigények és a balesetek pedig visszavetik. Nem múlik el. Több ajánlatot, nagyobb mezőket és jobb árakat hoz, és nagyobb hirdetéseket tesz elérhetővé." />
-		<text name="tc_reputationTip_relationship" text="A kapcsolat az, amit egy ügyfél gondol rólad, a vele folytatott saját kapcsolataid alapján. A jó munka építi, az elmulasztott munkák és az elutasított vagy figyelmen kívül hagyott ajánlatok pedig lehúzzák. Ismételt munka nélkül visszasodródik a semleges kerékvágásba. Ez dönti el, hogy milyen gyakran ajánlanak neked munkát, és meddig hajlandóak elmozdulni, amikor tárgyalsz. Egy ügyfél, aki összeveszett veled, addig nem kínál semmit, amíg a helyzet helyre nem áll." />
+		<text name="tc_reputationTip_relationship" text="A kapcsolat az, amit egy ügyfél gondol rólad a saját közös ügyleteitek alapján. A jó munka építi, az elmulasztott munkák, elutasított vagy figyelmen kívül hagyott ajánlatok és a várakozásánál jóval magasabb árak rombolják. Ismétlődő munka nélkül visszatér semlegesre. Ez dönti el, milyen gyakran ajánl munkát, és mennyit vár fizetni. Az az ügyfél, akivel összevesztél, semmit sem ajánl, amíg ez rendbe nem jön." />
 		<text name="tc_staff_columnName" text="Név" />
 		<text name="tc_staff_columnWorkSpeed" text="Sebesség" />
 		<text name="tc_staff_columnBestSkills" text="Legjobb képesség" />
@@ -1462,7 +1455,6 @@
 		<text name="tc_repair_acceptedInfo" text="Az ügyfél beleegyezett: %s a %s-ért. Javítsd meg a műhelyben: a Műhely fülön található egy ellenőrzőlista a hátralévő dolgokról." />
 		<text name="tc_repair_acceptedInfo_maintenance" text="Az ügyfél beleegyezett: %s a %s-ért. Szervizeld meg a műhelyben: a Műhely fülön található egy ellenőrzőlista a hátralévő dolgokról." />
 		<text name="tc_repair_rejectedInfo" text="Az ügyfél elutasította az árajánlatot, és máshol kérte a %s-et." />
-		<text name="tc_repair_negotiateButton" text="Tárgyalás" />
 		<text name="tc_repair_priceToAgree" text="Megállapodás" />
 		<text name="tc_repair_inspectionHeading" text="Ellenőrzés" />
 		<text name="tc_repair_kitHeading" text="Készlet" />
@@ -1504,9 +1496,9 @@
 		<text name="tc_repair_subcontractWarning" text="Hiányzó készlet: %s. A szükséges hibákat a márkakereskedőhöz kellene eladni, az ő árán." />
 		<text name="tc_repair_replaceOnlyWarning" text="Csak csere %s nélkül: ezeket a hibákat nem lehet megjavítani a készleteddel, így az alkatrészeik többe kerülnek, mint a legolcsóbb javítás." />
 		<text name="tc_breakdown_noKitWarning" text="Hiányzó készlet: %s. Egy bérelt mobil műhelynek kellene megjavítania, az ő árán." />
-		<text name="tc_repair_pendingInspect" text="Vizsgálja meg a gépet, hogy megtalálja a hibát: egy szerszámosláda megteszi, vagy vigye be a műhelyébe. Semmi mást nem lehet tenni vele, amíg az ügyfél meg nem egyezett az árban. Ezután válassza az Ajánlatkérés lehetőséget a Beérkezett üzenetek között." />
-		<text name="tc_repair_pendingInspect_breakdown" text="Menjen ki, és vizsgálja meg a gépet jelenlegi állapotában, hogy megtalálja a hibát. Semmi mást nem lehet tenni vele, amíg az ügyfél meg nem egyezett az árban. Ezután válassza az Ajánlatkérés lehetőséget a Beérkezett üzenetek között, még a munkanap előtt." />
-		<text name="tc_repair_pendingInspected" text="Ellenőrizve. Lent: minden hiba, minden javítási mód, és hogy a készlet fedezi-e, majd a legolcsóbb terv. Az ügyfélnek történő árajánlatkéréshez válassza az Ajánlatkérés lehetőséget a Beérkezett üzenetek között." />
+		<text name="tc_repair_pendingInspect" text="Vizsgáld át a gépet, hogy kiderüljön, mi a baja: elég egy szerszámosláda, vagy hozd be a műhelyedbe. Amíg az ügyfél el nem fogad egy árat, semmi mást nem lehet vele csinálni. Utána válaszd az ajánlatnál a Beérkezett üzenetekben az Árajánlat lehetőséget." />
+		<text name="tc_repair_pendingInspect_breakdown" text="Menj ki, és vizsgáld át ott, ahol áll, hogy kiderüljön, mi a baja. Amíg az ügyfél el nem fogad egy árat, semmi mást nem lehet vele csinálni. Utána válaszd az ajánlatnál a Beérkezett üzenetekben az Árajánlat lehetőséget, még a nap vége előtt." />
+		<text name="tc_repair_pendingInspected" text="Átvizsgálva. Lent: minden hiba, minden javítási mód és hogy a felszerelésed elég-e hozzá, utána a legolcsóbb terved. A munka vállalásához válaszd az ajánlatnál a Beérkezett üzenetekben az Árajánlat lehetőséget." />
 		<text name="tc_repair_hours" text="%.1f h" />
 		<text name="tc_repair_handTools" text="Kéziszerszámok" />
 		<text name="tc_repair_optionPart" text="alkatrész %s" />
@@ -1519,17 +1511,12 @@
 		<text name="tc_repair_planSubcontract" text="Alvállalkozásba" />
 		<text name="tc_repair_planMissing" text="Mindent házon belül elvégezni" />
 		<text name="tc_repair_planCost" text="Alkatrészek és bérek" />
-		<text name="tc_repair_planBenchmarkPrice" text="A szokásos áron %d%%" />
-		<text name="tc_repair_planBenchmarkProfit" text="A szokásos áron %d%%" />
 		<text name="tc_repair_planAgreedPrice" text="Megállapodott ár" />
 		<text name="tc_repair_planAgreedProfit" text="Megállapodott áron elérhető nyereség" />
-		<text name="tc_repair_reactionShort_fair" text="tisztességes" />
-		<text name="tc_repair_reactionShort_steep" text="magas" />
-		<text name="tc_repair_reactionShort_ripOff" text="átverés" />
+		<text name="tc_repair_planGoingRateProfit" text="Haszon piaci áron" />
 		<text name="tc_repair_overchargingNotice" text="Azt beszélik, hogy túl magas javítási árat számít fel. Kevesebb ügyfél fogja Önhöz hozni a gépét a következő %d hónapban." />
 		<text name="tc_repairQuote_titleDefault" text="Árajánlat" />
 		<text name="tc_repairQuote_title" text="Árajánlat: %s" />
-		<text name="tc_repairQuote_marginLabel" text="Haszonkulcs" />
 		<text name="tc_repairQuote_sectionWork" text="A munka" />
 		<text name="tc_repairQuote_wagesLabel" text="Bérek" />
 		<text name="tc_repairQuote_wagesValue" text="%s (%.1f óra %s/h sebességgel)" />
@@ -1550,12 +1537,36 @@
 		<text name="tc_repairQuote_profitLabel" text="Becsült profit" />
 		<text name="tc_repairQuote_profitValue" text="%s (bérek előtt)" />
 		<text name="tc_repairQuote_customerLabel" text="Vevő" />
-		<text name="tc_repairQuote_reactionValue" text="A szokásos haszonkulcsa %d%%" />
-		<text name="tc_repairQuote_reaction_minimum" text="Közepes" />
-		<text name="tc_repairQuote_reaction_fair" text="Közepes" />
-		<text name="tc_repairQuote_reaction_steep" text="Meredek" />
-		<text name="tc_repairQuote_reaction_ripOff" text="Lehúzás" />
 		<text name="tc_repairQuote_send" text="Hibaajánlat" />
+		<text name="tc_quote_goingRateLabel" text="Piaci ár" />
+		<text name="tc_quote_goingRateRepair" text="%s (költség + %d%%)" />
+		<text name="tc_quote_stepLabel" text="Az ajánlatod" />
+		<text name="tc_quote_urgencyLabel" text="Sürgősség" />
+		<text name="tc_quote_urgencyNone" text="Nincs" />
+		<text name="tc_quote_urgentChip" text="Sürgős" />
+		<text name="tc_quote_urgency_breakdown" text="Munka közben lerobbant" />
+		<text name="tc_quote_urgency_deadline" text="Hamarosan kell" />
+		<text name="tc_quote_familiarity_newCustomer" text="Új ügyfél" />
+		<text name="tc_quote_familiarity_known" text="Ismerős" />
+		<text name="tc_quote_familiarity_regular" text="Törzsügyfél" />
+		<text name="tc_quote_read_bargain" text="Valószínűleg olcsó" />
+		<text name="tc_quote_read_fair" text="Valószínűleg korrekt" />
+		<text name="tc_quote_read_firm" text="Valószínűleg borsos" />
+		<text name="tc_quote_read_steep" text="Valószínűleg drága" />
+		<text name="tc_quote_read_ripOff" text="Valószínűleg rablás" />
+		<text name="tc_quote_band_bargain" text="Olcsó" />
+		<text name="tc_quote_band_fair" text="Korrekt" />
+		<text name="tc_quote_band_firm" text="Borsos" />
+		<text name="tc_quote_band_steep" text="Drága" />
+		<text name="tc_quote_band_ripOff" text="Rablás" />
+		<text name="tc_quote_bandTip_title" text="Hogyan látják az ügyfelek az árat" />
+		<text name="tc_quote_bandTip_line" text="%s: %s" />
+		<text name="tc_quote_bandTip_bargain" text="jóval a várakozásuk alatt. Mindig elfogadják, örülnek neki, és ez hozza a legtöbb hírnevet." />
+		<text name="tc_quote_bandTip_fair" text="nagyjából a várakozás szerint. Mindig elfogadják." />
+		<text name="tc_quote_bandTip_firm" text="kicsit felette. Általában elfogadják, de feltűnik nekik." />
+		<text name="tc_quote_bandTip_steep" text="jóval felette. Könnyen elutasíthatják, és így vagy úgy megjegyzik." />
+		<text name="tc_quote_bandTip_ripOff" text="messze felette. Kevesen fizetik ki, hírnevedbe kerül, és megharagszanak." />
+		<text name="tc_quote_bandTip_read" text="A címke a te benyomásod az ügyfélről, és sosem hízeleg: minél jobban ismered, annál pontosabb. A siető ügyfél többet fizet, mint szeretne." />
 		<text name="tc_repair_detailMachine" text="Gép" />
 		<text name="tc_repair_detailWork" text="Munka" />
 		<text name="tc_repair_detailTools" text="Berendezés" />
@@ -1579,8 +1590,7 @@
 		<text name="tc_workshop_emptyPending" text="Nincsenek várakozó ajánlatok. Az ügyfelek a javítási zónáidba hozzák a gépeiket, a meghibásodások pedig a terepről érkeznek." />
 		<text name="tc_workshop_sectionOptions" text="Javítási módok" />
 		<text name="tc_workshop_sectionPlan" text="A legolcsóbb csomagod" />
-		<text name="tc_workshop_margin" text="Haszonkulcs" />
-		<text name="tc_workshop_marginValue" text="%d%% (szokásos %d%%): %s" />
+		<text name="tc_workshop_margin" text="A piaci árhoz képest" />
 		<text name="tc_workshop_priceReputation" text="Az árához képest jó hírnév" />
 		<text name="tc_workshop_reputation" text="Hírnév" />
 		<text name="tc_workshop_sectionChecklist" text="Ellenőrzőlista" />
@@ -2464,7 +2474,7 @@
 		<text name="tc_logbook_used" text="Használt" />
 		<text name="tc_logbook_usedValue" text="%s (%s)" />
 		<text name="tc_logbook_agreedPrice" text="Megállapodott ár" />
-		<text name="tc_logbook_agreedFromOffered" text="%s (felajánlott %s)" />
+		<text name="tc_logbook_agreedFromOffered" text="%s (piaci ár %s)" />
 		<text name="tc_logbook_invoice" text="Számla" />
 		<text name="tc_logbook_notInvoiced" text="Nincs számlázva" />
 		<text name="tc_logbook_fuel" text="Üzemanyag" />
@@ -2573,17 +2583,25 @@
 		<text name="tc_help_offers_title" text="Állásajánlatok és a Beérkezett üzenetek" />
 		<text name="tc_help_offers_1" text="Az állásajánlatok a Beérkezett üzenetek mappába érkeznek, értesítéssel együtt. Mindegyik mutatja a szántóföldet, a teendőket, a határidőt, az árat és az ügyfelet. Az ajánlatok a tulajdonodban lévő gépekhez vannak illesztve, és a Szükséges Felszerelések listája feljegyzi, hogy rendelkezel-e mindegyikkel. A betakarítás gyakrabban merül fel, mint más munkák, amíg van betakarítandó termés." />
 		<text name="tc_help_offers_2_title" text="Ajánlat megválaszolása" />
-		<text name="tc_help_offers_2" text="Elfogadja, elutasítja, vagy viszontajánlatot tesz. Az ajánlat kihagyása vagy visszautasítása rontja a kapcsolatot az adott ügyféllel." />
-		<text name="tc_help_offers_3_title" text="Tárgyalás" />
-		<text name="tc_help_offers_3" text="Az ellenajánlatot el lehet fogadni, saját ellenajánlattal lehet válaszolni, vagy le lehet zárni a tárgyalásokat. Ha túl erősen erőlteted magad, elsétálnak. Egy jó véleménnyel lévő ügyfél nagyobb teret enged." />
+		<text name="tc_help_offers_2" text="Válaszd az Árajánlatot, hogy megajánld az áradat (lásd Árak és árajánlatok), vagy utasítsd el. A rögzített árú munkát úgy fogadod el, ahogy van. Ha hagyod lejárni vagy elutasítod, romlik a kapcsolatod az ügyféllel." />
 		<text name="tc_help_offers_4_title" text="Előre lefoglalva" />
 		<text name="tc_help_offers_4" text="Néhány ajánlat olyan terményre vonatkozik, amely még nem kész, például aratásra. Megjeleníti a munka megkezdésének napját, és addig nem lehet kiosztani." />
 		<text name="tc_help_offers_5_title" text="Üzenetek" />
 		<text name="tc_help_offers_5" text="Az üzenetek kérdeznek valamit: biztosítás megújítása, szabadságkérés, fizetésfelülvizsgálat, kárigény. Mindegyiknek megvannak a saját gombjai. A legtöbbnek van válaszadási határideje; ha egyet megválaszolatlanul hagysz, annak saját eredménye van, amelyet az üzenet elmagyaráz." />
+		<text name="tc_help_pricing_title" text="Árak és árajánlatok" />
+		<text name="tc_help_pricing_1" text="Minden ajánlat a piaci árral érkezik, vagyis azzal, amennyit a munka általában ér, de az árat te ajánlod: válaszd az Árajánlatot, és add meg, a piaci ár alatt 15%-kal és felette 30%-kal között, az ügyfél pedig egyszer válaszol: igen, vagy máshoz megy. Maga a piaci ár mindig korrektnek tűnik neki. A javításra átvizsgálás után adsz árajánlatot. Az önkormányzati munkák, szívességek, udvari munkák, tankolások és átvizsgálások ára rögzített: elfogadod vagy elutasítod." />
+		<text name="tc_help_pricing_2_title" text="Hogyan látják" />
+		<text name="tc_help_pricing_2" text="Minden ügyfélnek megvan a saját elképzelése a korrekt árról, és a te áradat ehhez képest Olcsónak, Korrektnek, Borsosnak, Drágának vagy Rablásnak látja. Az Olcsót és a Korrektet mindig elfogadják. A Borsosat általában, a Drágát könnyen nem, a Rablást pedig kevesen fizetik ki. A spórolós gazda kevesebbet vár fizetni, mint a nagyvonalú, és a jó hírnév a szakmában vagy nála növeli, mennyit vár." />
+		<text name="tc_help_pricing_3_title" text="Az ügyfél kiismerése" />
+		<text name="tc_help_pricing_3" text="Az árajánlat ablak címkéje a te becslésed arról, hogyan látja majd az ügyfél az áradat. Minél jobban ismered, a neki végzett munkák és a jó kapcsolat révén, annál pontosabb. Alábecsülheti az árat, de sosem hízeleg neki." />
+		<text name="tc_help_pricing_4_title" text="Sietve" />
+		<text name="tc_help_pricing_4" text="A Sürgős címke azt jelenti, hogy szorult helyzetben vannak: munka közben lerobbantak, vagy hamarosan kell a munka. Többet fizetnek, mint szeretnének, de emlékezni fognak, mennyit kértél." />
+		<text name="tc_help_pricing_5_title" text="Mit okoz az árad" />
+		<text name="tc_help_pricing_5" text="A hírnév az árad és a piaci ár viszonyán múlik: az olcsó akár másfélszeres hírnevet hoz, a rablás hírnevedbe kerül. Az ügyfél véleménye rólad az árad és a várakozása viszonyán múlik, akár elfogadta, akár elutasította. A műhelyben szerzett túlárazó hírnév ráadásul egy ideig kevesebb ügyfelet jelent." />
 		<text name="tc_help_settings_title" text="Beállítások" />
 		<text name="tc_help_settings_1" text="A mod beállításai a játék saját Beállítások oldalán találhatók, A Vállalkozó alatt. Csak a host vagy egy adminisztrátor módosíthatja a legtöbbjüket, és ezek a szerver minden tagjára vonatkoznak." />
 		<text name="tc_help_settings_2_title" text="Üzleti" />
-		<text name="tc_help_settings_2" text="A munkabér mértéke befolyásolja az új ajánlatok fizetését (100% az alapjáték szerződéses fizetésének fele); az üzleti költségek, mint például a biztosítás, a képzés, a kárigények és a bírságok, ezzel együtt változnak, de a személyzeti fizetés nem. A késedelmes/kifizetetlen számlák be- vagy kikapcsolják a késedelmes fizetést az ügyfelek számára. A véletlenszerű események lehetnek Normál, Ritka vagy Ki. A terepmunka elvégzése határozza meg, hogy egy munkának mekkora területet kell lefednie ahhoz, hogy befejezettnek minősüljön (alapértelmezés szerint 98%, az alapjáték szerződései szerint)." />
+		<text name="tc_help_settings_2" text="A munkabér mértéke befolyásolja az új ajánlatok fizetését (100% az alapjáték szerződéses fizetésének 80%-a); az üzleti költségek, mint például a biztosítás, a képzés, a kárigények és a bírságok, ezzel együtt változnak, de a személyzeti fizetés nem. A késedelmes/kifizetetlen számlák be- vagy kikapcsolják a késedelmes fizetést az ügyfelek számára. A véletlenszerű események lehetnek Normál, Ritka vagy Ki. A terepmunka elvégzése határozza meg, hogy egy munkának mekkora területet kell lefednie ahhoz, hogy befejezettnek minősüljön (alapértelmezés szerint 98%, az alapjáték szerződései szerint)." />
 		<text name="tc_help_settings_3_title" text="Emberek" />
 		<text name="tc_help_settings_3" text="A személyzeti névstílus a személyzet új nevének forrását választja. A helyi gazdálkodás határozza meg, hogy hány jelölt vezetett már nagy traktort: A nagyméretű szántóföldek a nagy észak-amerikai stílusú térképekhez illenek, ahol a legnagyobb szükség van rájuk (több fizetést kérnek). A gazdálkodók nyugdíjba vonulása (alapértelmezés szerint kikapcsolva) lehetővé teszi a gazdálkodók számára, hogy nyugdíjba vonuljanak és átadják a gazdaságukat. Az ügynökségi ideiglenes fizetés meghatározza, hogy mennyibe kerül egy ideiglenes munka az ügynökségtől, a képességeik piaci árának többszöröseként (alapértelmezés szerint 1,5-szerese). A Fejlett Sebzésrendszerrel a szokásos javítási ráfordítások is rendelkezésre állnak a javítási zónák és a terepi lebontások esetén." />
 		<text name="tc_help_settings_4_title" text="Csak neked" />
@@ -2814,9 +2832,9 @@
 		<text name="tc_help_people_5_title" text="A közösség változásai" />
 		<text name="tc_help_people_5" text="Időnként egy gazda átadja a földjét a szomszédjának. A Gazdák nyugdíjba vonulásának beállításával a gazda nyugdíjba is vonulhat, és mindent átadhat egy utódjának, aki a felépített bizalom felével kezd." />
 		<text name="tc_help_relationships_title" text="Kapcsolatok" />
-		<text name="tc_help_relationships_1" text="Minden gazda kapcsolata veled a saját nézőpontja, a velük való kapcsolataid alapján: Kiváló, Jó, Semleges, Gyenge vagy Elveszett. Ez dönti el, hogy milyen gyakran ajánlanak fel neked munkát, és meddig hajlandóak elmozdulni, amikor alkudozol." />
+		<text name="tc_help_relationships_1" text="Minden gazda kapcsolata veled a saját nézőpontja a közös ügyleteitek alapján: Kiváló, Jó, Semleges, Gyenge vagy Össze vagyok zavarodva. Ez dönti el, milyen gyakran ajánl neked munkát, és mennyit vár fizetni." />
 		<text name="tc_help_relationships_2_title" text="Mi mozdítja el?" />
-		<text name="tc_help_relationships_2" text="A jó munka épít, a rossz munka pedig elhasználja. A kudarcba fulladt munkák, az elutasított vagy figyelmen kívül hagyott ajánlatok, a tárgyalásokból való kilépés és az adósságok behajtása mind-mind áldozatot követelnek. Ha néhány hónapig nincs dolgod velük, elkezd visszasodródni a semleges felé." />
+		<text name="tc_help_relationships_2" text="A jó munka építi, a rossz rombolja. A félresikerült munkák, elutasított vagy figyelmen kívül hagyott ajánlatok, a várakozásuknál jóval magasabb árak és a tartozásaik behajtása mind sokba kerülnek, az olcsó ár viszont örömet szerez. Néhány hónap üzlet nélkül, és visszafelé sodródik semlegesre." />
 		<text name="tc_help_relationships_3_title" text="Összevesznek" />
 		<text name="tc_help_relationships_3" text="Egy farmer, aki összeveszett veled, nem ajánl fel semmit, amíg a helyzet helyre nem áll, havonta egy kicsit. A szomszédoknak is ezt mondják: a közelben élők kevesebbre becsülnek téged, és a kereskedelem is." />
 		<text name="tc_help_relationships_4_title" text="Panaszok" />
@@ -2828,7 +2846,7 @@
 		<text name="tc_help_farmerYards_3_title" text="Berendezkedés" />
 		<text name="tc_help_farmerYards_3" text="A gazda udvarában elhelyezett állóhelyek és ülések az adott gazdálkodó számára vannak (csak a házigazda vagy az adminisztrátor használhatja)." />
 		<text name="tc_help_farmerYards_4_title" text="Beszélgetés egy gazdával" />
-		<text name="tc_help_farmerYards_4" text="Menj oda egy gazdához az udvarán, vagy amikor a gépe mellett vár, és nyomd meg az aktiváló gombot a beszélgetéshez. Minden nap első beszélgetése kicsit javítja a véleményét rólad, de csak beszélgetéssel legfeljebb Jó szintig jutsz: azon túl munka kell. Szóba hozza valamelyik gépét vagy egy munkát, amit felajánlott neked (mondj igent, hogy rögtön elvállald; egy meghibásodást továbbra is a postafiókban árazol), és naponta egyszer megkérdezheted, van-e munka. Az a gazda, aki összeveszett veled, nem szól hozzád." />
+		<text name="tc_help_farmerYards_4" text="Menj oda egy gazdához az udvarán, vagy amikor a gépe mellett vár, és nyomd meg az aktiváló gombot a beszélgetéshez. Minden nap első beszélgetése kicsit javítja a véleményét rólad, de csak beszélgetéssel legfeljebb Jó szintig jutsz: azon túl munka kell. Szóba hozza valamelyik gépét vagy egy munkát, amit felajánlott neked (mondj igent, hogy egy szívességet vagy udvari munkát rögtön elvállalj; a földmunkára és a meghibásodásokra a postafiókban adsz árajánlatot), és naponta egyszer megkérdezheted, van-e munka. Az a gazda, aki összeveszett veled, nem szól hozzád." />
 		<text name="tc_help_farmerMachines_title" text="Gazdák gépei" />
 		<text name="tc_help_farmerMachines_1" text="Minden gazdálkodónak megvannak a saját gépei: traktorok, kombájn és vágóasztal, pótkocsi, és az udvarhoz teleszkópos rakodó és bálavilla is tartozik. Csak akkor kerülnek elő, ha egy munkához szükség van rájuk, és minden alkalommal ugyanaz a gép, csak egy kicsit régebben." />
 		<text name="tc_help_farmerMachines_2_title" text="Modellváltás" />
@@ -2907,7 +2925,7 @@
 		<text name="tc_help_repairContracts_2_title" text="Először ellenőrizze" />
 		<text name="tc_help_repairContracts_2" text="Ellenőrizze a gépet (egy szerszámosláda is megteszi, vagy vigye be a műhelybe), hogy megtalálja a hibát. Semmi mást nem lehet tenni vele, amíg az árban meg nem állapodnak. A Műhely fül ezután felsorolja az egyes hibákat, a javítás módjait, hogy a készlet fedezi-e őket, és a legolcsóbb tervet." />
 		<text name="tc_help_repairContracts_3_title" text="Árajánlatkérés" />
-		<text name="tc_help_repairContracts_3" text="Válassza az ajánlat tárgyalása lehetőséget, és válassza ki a haszonkulcsot. Az ügyfél igent mond, vagy elviszi a gépet. A korrekt ár nagyobb hírnevet szerez; Egy meredekebb hiba elég sokba kerül, és a túlszámlázás elnevezése egy ideig kevesebb ügyfelet jelent." />
+		<text name="tc_help_repairContracts_3" text="Átvizsgálás után válaszd az ajánlatnál az Árajánlatot, és add meg az áradat, mint bármely munkánál (lásd Árak és árajánlatok): a piaci ár a költség plusz a szokásos árrésed. Az ügyfél igent mond vagy elviszi a gépet. A túlárazó hírnév egy ideig kevesebb ügyfelet jelent." />
 		<text name="tc_help_repairContracts_4_title" text="Munka elvégzése" />
 		<text name="tc_help_repairContracts_4" text="A Műhely fül ellenőrzőlistája mutatja, hogy mi maradt. A munka elvégezve van és kifizetve, ha minden hibát, amivel érkezett, kijavítottak (vagy mindent elvégeztek a szervizlistán szereplőn) a határidő előtt, és a tulajdonos egy órával később érte jön. Egy olyan gépért, ami rosszabb állapotban van, mint amilyen érkezett, nem fizetnek ki, és a tulajdonos kárigényt nyújthat be. Újra ellenőrzik, miközben elszállítják: egy elvégzés után szétszerelt gép ugyanannyiba kerül, és esetleg kárigényt is felvehet, bár a fizetés megmarad. Használt vagy utángyártott alkatrészek beszerelése, vagy olcsóbb olajok, szűrők és akkumulátorok, mint amilyennel érkezett, néhány nappal később kiderülhet, és némi hírnévbe kerül." />
 		<text name="tc_help_repairContracts_5_title" text="Régi alkatrészek" />

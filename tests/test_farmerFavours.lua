@@ -44,10 +44,10 @@ local function setup(def)
     g_currentMission.getIsClient = function() return false end
     g_currentMission.placeableSystem = { placeables = {} }
 
-    TheContractorNegotiation = { rollInitialEagerness = function() return 1 end, MAX_ROUNDS = 3 }
     -- The favour's own entry, as JobGeneration has it.
     TheContractorJobGeneration = {
-        JOB_TYPES = { adsFavour = { workshopJob = true, playerOnly = true, noEquipment = true, favour = true } },
+        JOB_TYPES = { adsFavour = { workshopJob = true, playerOnly = true, noEquipment = true, favour = true,
+            fixedPrice = true } },
         getOperationSkill = function() return nil end,
         getFruitTypeIndexByName = function() return nil end,
         getTypeLabel = function(jobType) return jobType end,
@@ -581,7 +581,8 @@ test("a machine without one of the parts gets the other; with neither, no favour
     local job = makeOffer(world, tc)
     assertEquals(job.workshop.targetId, "airFilter")
     assertEquals(job.workshop.partGrade, "M", "the size this machine takes")
-    assertEquals(tc.Jobs:proposeCounterOffer(1, job.id, 100), nil, "nothing to haggle over")
+    assertEquals(job.quote, nil, "a fixed price: nothing to quote")
+    assertEquals(tc.Jobs:proposeQuote(1, job.id, 0), nil, "nothing to quote")
 
     world, tc = setup()
     world.notFitted.battery, world.notFitted.airFilter = true, true

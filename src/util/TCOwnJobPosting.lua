@@ -7,7 +7,7 @@
 --     accepted it, "returned" once nobody has (it's an ordinary own-field
 --     job again). Open or taken it can't be allocated (isPostedOut).
 --   - each company asked gets an offer in its inbox (OFFER_KIND), Accept or
---     Decline, no negotiating. The first to accept gets the job.
+--     Decline, no quoting. The first to accept gets the job.
 --   - the contractor's copy is an ordinary accepted job of the same type,
 --     field, crop and dates, at the posted price, whose customer is the
 --     posting farm (job.postedJob, job.customerFarmId): reputation and a

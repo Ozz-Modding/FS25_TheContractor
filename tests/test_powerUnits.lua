@@ -6,7 +6,6 @@
 
 local function setup()
     local world = stubs.install()
-    TheContractorNegotiation = { rollInitialEagerness = function() return 1 end }
     FruitType = { UNKNOWN = 0 }
     AttacherJoints = {
         getAttacherJointCompatibility = function() return true end,

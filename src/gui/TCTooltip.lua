@@ -17,9 +17,13 @@ TCTooltip.WIDTH_PX = 640
 TCTooltip.WRAP_SLACK = 0.97
 
 -- elements: { box, surface, title, divider, text }, from the page's ids.
-function TCTooltip.new(elements)
+-- inDialog (214): the tooltip's in a dialog (its own XML, updated by the
+-- dialog), so it shows while that dialog's open; a page's hides whenever
+-- any dialog is.
+function TCTooltip.new(elements, inDialog)
     local self = setmetatable({}, TCTooltip_mt)
     self.elements = elements
+    self.inDialog = inDialog == true
     self.targets = {}
     self.hovered = nil
     self.elapsed = 0
@@ -87,7 +91,7 @@ end
 
 function TCTooltip:update(dt)
     local target = nil
-    if g_inputBinding:getShowMouseCursor() and not g_gui:getIsDialogVisible() then
+    if g_inputBinding:getShowMouseCursor() and (self.inDialog or not g_gui:getIsDialogVisible()) then
         target = self:getHoveredTarget()
     end
     if target == nil then

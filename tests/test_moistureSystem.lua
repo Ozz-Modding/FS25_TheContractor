@@ -10,7 +10,6 @@
 local function setup(env)
     local world = stubs.install()
     TheContractor = { SaveKey = "TheContractor" }
-    TheContractorNegotiation = { rollInitialEagerness = function() return 1 end }
     TheContractorJobGeneration = { JOB_TYPES = {} }
     TheContractorRandomEvents = { DONE = "done", WAIT = "wait" }
     TCParking = { DEFAULT_HEIGHT = 4 }

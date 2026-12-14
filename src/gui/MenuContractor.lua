@@ -289,18 +289,6 @@ function MenuContractor:initialize()
         end
     }
 
-    -- Negotiation (014) — counter-offer a price on the selected job. Same
-    -- bottom-bar pattern as accept/decline; available whenever a job is
-    -- selected since the Inbox only ever lists offered/negotiating jobs
-    -- (see refreshInboxState).
-    self.btnCounterOffer = {
-        inputAction = InputAction.MENU_EXTRA_2,
-        text = g_i18n:getText("tc_inbox_counterButton"),
-        callback = function()
-            self:onClickCounterOffer()
-        end
-    }
-
     self.menuButtonInfoDefault = { self.btnBack, self.btnNextPage, self.btnPrevPage }
     for _, category in pairs(MenuContractor.SUB_CATEGORY) do
         self.menuButtonInfo[category] = self.menuButtonInfoDefault
@@ -317,21 +305,20 @@ function MenuContractor:initialize()
     self.menuButtonInfoOverviewWithCompany = { self.btnBack, self.btnNextPage, self.btnPrevPage,
         self.btnBuyAdvertising }
 
-    self.menuButtonInfoInboxWithSelection = { self.btnBack, self.btnNextPage, self.btnPrevPage,
-        self.btnAcceptJob, self.btnDeclineJob, self.btnCounterOffer }
-    -- 102: an ADS repair contract is priced through the Negotiate dialog
-    -- (once it's been inspected), never accepted as it stands.
-    self.btnNegotiateRepair = {
+    -- 214: a quoted job (field work, a repair contract) is only ever
+    -- quoted for, in the Quote dialog: Quote takes Accept's place.
+    self.btnQuote = {
         inputAction = InputAction.MENU_ACTIVATE,
-        text = g_i18n:getText("tc_repair_negotiateButton"),
+        text = g_i18n:getText("tc_inbox_quoteButton"),
         callback = function()
-            self:onClickNegotiateRepair()
+            self:onClickQuote()
         end
     }
-    self.menuButtonInfoInboxWorkshop = { self.btnBack, self.btnNextPage, self.btnPrevPage,
-        self.btnNegotiateRepair, self.btnDeclineJob }
-    -- 116: a farmer's favour is taken on or not, never haggled over.
-    self.menuButtonInfoInboxFavour = { self.btnBack, self.btnNextPage, self.btnPrevPage,
+    self.menuButtonInfoInboxQuote = { self.btnBack, self.btnNextPage, self.btnPrevPage,
+        self.btnQuote, self.btnDeclineJob }
+    -- 214: a job with a fixed price (116's favour, council work, a yard
+    -- job) is taken on or not, never quoted for.
+    self.menuButtonInfoInboxFixedPrice = { self.btnBack, self.btnNextPage, self.btnPrevPage,
         self.btnAcceptJob, self.btnDeclineJob }
 
     -- Inbox messages (050): one button per action of the highlighted
@@ -654,11 +641,6 @@ function MenuContractor:initialize()
     -- two is selected at a time: whichever table has focus.
     self.inboxMessages = {}
     self.selectedInboxMessageId = nil
-    -- Client-side-only transcript of negotiation exchanges, keyed by job id —
-    -- flavor text derived from each round's outcome, not synced/persisted
-    -- (same "not tracked as durable state" treatment 013 gives the HUD's
-    -- unread-job tracking). Resets each session.
-    self.negotiationHistory = {}
 
     -- Staff (017): staffTable is reused for both the Roster and Candidates
     -- views (see onClickStaffView/refreshStaffState) rather than two
@@ -908,14 +890,14 @@ function MenuContractor:getMenuButtonInfo()
     end
 
     if state == MenuContractor.SUB_CATEGORY.INBOX and self.selectedInboxJobId ~= nil then
-        -- 102: a workshop job is priced through its own Negotiate dialog.
+        -- 214: a quoted job is quoted for (102: a workshop job once it's
+        -- inspected, which Quote says when pressed); anything else has a
+        -- fixed price, accepted or declined.
         local job = self:getSelectedInboxJob()
-        if TheContractorRepairContracts.isFavourJob(job) then
-            return self.menuButtonInfoInboxFavour
-        elseif TheContractorRepairContracts.isWorkshopJob(job) then
-            return self.menuButtonInfoInboxWorkshop
+        if TheContractorQuotes.isQuotedJob(job) then
+            return self.menuButtonInfoInboxQuote
         end
-        return self.menuButtonInfoInboxWithSelection
+        return self.menuButtonInfoInboxFixedPrice
     end
 
     if state == MenuContractor.SUB_CATEGORY.JOBS and not self:hasCompany() then
@@ -1245,9 +1227,8 @@ end
 -- Answers to this player's own requests: at once on the host, a moment later
 -- on a remote client, so each is kept until it's in.
 function MenuContractor:checkPendingResponses()
-    self:checkPendingRepairQuote()
+    self:checkPendingQuote()
     self:checkPendingAccept()
-    self:checkPendingCounterOffer()
     self:checkPendingAgency()
     self:checkPendingOwnJob()
 end
@@ -3058,7 +3039,7 @@ function MenuContractor:confirmWorkshopCourse(worker, role)
     end, self, dialogPrompt)
 end
 
--- Rebuilds the Inbox job list (offered/negotiating, newest first by job id —
+-- Rebuilds the Inbox job list (offers, newest first by job id —
 -- the ticket leaves the exact ordering as a non-architectural decision) and
 -- refreshes the selected job's detail panel. Called on frame open, tab
 -- switch (updateContent), and after accept/decline locally applies.
@@ -3069,9 +3050,6 @@ function MenuContractor:refreshInboxState(farmId, jobs)
 
     self.inboxJobs = {}
     for _, job in ipairs(jobs:getJobsByState(farmId, TheContractorJob.STATE.OFFERED)) do
-        table.insert(self.inboxJobs, job)
-    end
-    for _, job in ipairs(jobs:getJobsByState(farmId, TheContractorJob.STATE.NEGOTIATING)) do
         table.insert(self.inboxJobs, job)
     end
     table.sort(self.inboxJobs, function(a, b)
@@ -3295,6 +3273,7 @@ function MenuContractor:updateInboxDetails()
     self.inboxDetailReadyDate:setText(readyDay ~= nil and formatMonotonicDay(readyDay) or "")
     self.inboxDetailTargetDate:setText(formatTargetDate(job.targetPeriod, job.targetDayInPeriod))
     self.inboxDetailPrice:setText(g_i18n:formatMoney(job:getPrice(), 0, true, true))
+    self:setInboxUrgentChip(job)
     self.inboxDetailCrew:setText(self:getJobCrewText(job))
     -- 075: a job type with no operation skill (fly-tipping, carried by
     -- hand) has no level to meet either.
@@ -3337,18 +3316,31 @@ function MenuContractor:updateInboxDetails()
     self:updateInboxEquipment(job)
     self.inboxKitNoteBox:setVisible(false)
 
-    local history = self.negotiationHistory[job.id]
-    local latestMessage = history ~= nil and history[#history] or nil
-    self.inboxNegotiationLog:setText(latestMessage or "")
-    self.inboxNegotiationBox:setVisible(latestMessage ~= nil)
-
     self.inboxDetailRows:invalidateLayout()
+end
+
+-- 214: a quoted offer's price is the market rate, a starting point for the
+-- player's quote, so it's labelled as one.
+function MenuContractor.getPriceLabelKey(job)
+    if TheContractorQuotes.isQuotable(job) then
+        return "tc_quote_goingRateLabel"
+    end
+    return "tc_detail_price"
+end
+
+-- 214: an Urgent chip on an offer's price while its customer's in a hurry
+-- (the Quote dialog says why), and the price's label.
+function MenuContractor:setInboxUrgentChip(job)
+    self.inboxLabelPrice:setText(g_i18n:getText(MenuContractor.getPriceLabelKey(job)))
+    local isUrgent = job.quote ~= nil and #(job.quote.urgency or {}) > 0
+    setChip(self.inboxDetailUrgentChip, self.inboxDetailUrgentChipText,
+        isUrgent and g_i18n:getText("tc_quote_urgentChip") or nil, "warn")
 end
 
 -- 100: a workshop job's panel, in the field job's rows: the machine and
 -- its hours, the work, and (102) whether it's been inspected and what the
 -- farm's own kit can do (live, so an inspection or new kit shows at once).
--- The price is agreed through Negotiate, so it isn't shown.
+-- The going rate's shown only once it's inspected (getJobPriceText).
 function MenuContractor:updateInboxWorkshopDetails(job)
     local workshop = job.workshop
     local isBreakdown = TheContractorRepairContracts.isBreakdownJob(job)
@@ -3373,6 +3365,7 @@ function MenuContractor:updateInboxWorkshopDetails(job)
     self.inboxRowReady:setVisible(false)
     self.inboxDetailTargetDate:setText(formatTargetDate(job.targetPeriod, job.targetDayInPeriod))
     self.inboxDetailPrice:setText(MenuContractor.getJobPriceText(job))
+    self:setInboxUrgentChip(job)
     self.inboxDetailCrew:setText(MenuContractor.getWorkshopWorkText(job))
     self.inboxRowDelivery:setVisible(false)
     self.inboxRowSupplies:setVisible(false)
@@ -3384,11 +3377,6 @@ function MenuContractor:updateInboxWorkshopDetails(job)
     local noteKey = MenuContractor.getBreakdownKitNoteKey(job)
     self.inboxKitNoteBox:setVisible(noteKey ~= nil)
     self.inboxKitNote:setText(noteKey ~= nil and g_i18n:getText(noteKey) or "")
-
-    local history = self.negotiationHistory[job.id]
-    local latestMessage = history ~= nil and history[#history] or nil
-    self.inboxNegotiationLog:setText(latestMessage or "")
-    self.inboxNegotiationBox:setVisible(latestMessage ~= nil)
 
     self.inboxDetailRows:invalidateLayout()
 end
@@ -3418,16 +3406,16 @@ function MenuContractor.getWorkshopWorkText(job)
     return g_i18n:getText("tc_repair_work_" .. TheContractorRepairContracts.getWorkKey(job))
 end
 
--- 102: whether a job's price is still the player's to quote: a workshop
--- offer, but never a favour (116).
+-- 102: whether a job's price can't be shown yet: a workshop offer whose
+-- machine hasn't been inspected (its going rate would give the hidden
+-- faults away), but never a favour (116).
 function MenuContractor.isPriceToAgree(job)
     return job:isWorkshop() and not TheContractorRepairContracts.isFavourJob(job) and
-        (job.state == TheContractorJob.STATE.OFFERED or job.state == TheContractorJob.STATE.NEGOTIATING)
+        job.state == TheContractorJob.STATE.OFFERED and not TheContractorRepairContracts.isReadyToQuote(job)
 end
 
--- 102: a workshop offer's price, or "To agree" while it's still an offer
--- (the price is the player's quote, and the stored one would give the
--- hidden faults away).
+-- A job's price: an offer's going rate (214), or what's agreed. 102: "To
+-- agree" for a workshop offer not yet inspected.
 function MenuContractor.getJobPriceText(job)
     -- 116: a favour's price is the part, known from the start.
     if MenuContractor.isPriceToAgree(job) then
@@ -4395,12 +4383,10 @@ function MenuContractor:getJobStatusChip(job)
             job.state == TheContractorJob.STATE.IN_PROGRESS) then
         -- 124: how much is in the farmer's drop area.
         return TheContractorYardBales.getStatusText(job), "good"
-    elseif TheContractorRepairContracts.isFavourJob(job) and (job.state == TheContractorJob.STATE.OFFERED or
-            job.state == TheContractorJob.STATE.NEGOTIATING) then
+    elseif TheContractorRepairContracts.isFavourJob(job) and job.state == TheContractorJob.STATE.OFFERED then
         -- 116: asked, not to be priced.
         return g_i18n:getText("tc_favour_chipAsked"), "info"
-    elseif job:isWorkshop() and (job.state == TheContractorJob.STATE.OFFERED or
-            job.state == TheContractorJob.STATE.NEGOTIATING) then
+    elseif job:isWorkshop() and job.state == TheContractorJob.STATE.OFFERED then
         -- 102: an offer's first to be inspected, then priced.
         local vehicle = TheContractorRepairContracts.getVehicle(job)
         if vehicle ~= nil and TCADSRepairContracts.isInspected(vehicle) then
@@ -5064,10 +5050,11 @@ function MenuContractor:getJobDetailRows(job)
     end
     add(g_i18n:getText("tc_jobDetails_due"), formatTargetDate(job.targetPeriod, job.targetDayInPeriod))
     if MenuContractor.isPriceToAgree(job) then
-        -- 102: no price until the customer's agreed one.
+        -- 102: no price until the machine's inspected.
         add(g_i18n:getText("tc_jobDetails_price"), "", g_i18n:getText("tc_repair_priceToAgree"), "warn")
     else
-        add(g_i18n:getText("tc_jobDetails_price"), MenuContractor.getJobPriceText(job))
+        add(g_i18n:getText(TheContractorQuotes.isQuotable(job) and "tc_quote_goingRateLabel" or "tc_jobDetails_price"),
+            MenuContractor.getJobPriceText(job))
     end
     local chipText, chipTone = self:getJobStatusChip(job)
     add(g_i18n:getText("tc_jobDetails_status"), "", chipText, chipTone)
@@ -5308,16 +5295,14 @@ function MenuContractor:addWorkshopPlanRows(job, farmPlan, add, addSection)
     end
 
     -- The price, and what's left of it after the plan's parts and
-    -- subcontracting: at the usual margin while it's still to price, else
-    -- at the agreed price.
+    -- subcontracting: at the going rate (214) while it's still to price,
+    -- else at the agreed price.
     local price, priceLabel, profitLabel
-    if job.state == TheContractorJob.STATE.OFFERED or job.state == TheContractorJob.STATE.NEGOTIATING then
-        local benchmark = TheContractorRepairContracts.getJobBenchmark(job)
-        local percent = math.floor(benchmark * 100 + 0.5)
+    if job.state == TheContractorJob.STATE.OFFERED then
         add(g_i18n:getText("tc_repair_planCost"), money(TheContractorRepairContracts.getJobBaseCost(job) * factor))
-        price = TheContractorRepairContracts.getPriceForMargin(job, benchmark)
-        priceLabel = string.format(g_i18n:getText("tc_repair_planBenchmarkPrice"), percent)
-        profitLabel = string.format(g_i18n:getText("tc_repair_planBenchmarkProfit"), percent)
+        price = job:getOfferedPrice()
+        priceLabel = g_i18n:getText("tc_quote_goingRateLabel")
+        profitLabel = g_i18n:getText("tc_repair_planGoingRateProfit")
     else
         price = job:getPrice()
         priceLabel = g_i18n:getText("tc_repair_planAgreedPrice")
@@ -5332,7 +5317,7 @@ end
 -- What a workshop job needs before it's paid, in a sentence or three.
 -- 102: an offer's, what to do before it can be priced.
 function MenuContractor.getWorkshopDoneWhenText(job)
-    if job.state == TheContractorJob.STATE.OFFERED or job.state == TheContractorJob.STATE.NEGOTIATING then
+    if job.state == TheContractorJob.STATE.OFFERED then
         return MenuContractor.getWorkshopPendingText(job)
     end
     if TheContractorRepairContracts.isFavourJob(job) then
@@ -5450,8 +5435,8 @@ function MenuContractor:buildWorkshopJobs(farmId)
     end
 
     -- 102: the Pending view is the offers, the Current one what's agreed.
-    local states = self.workshopView == "pending" and
-        { TheContractorJob.STATE.OFFERED, TheContractorJob.STATE.NEGOTIATING } or { TheContractorJob.STATE.ACCEPTED }
+    local states = self.workshopView == "pending" and { TheContractorJob.STATE.OFFERED } or
+        { TheContractorJob.STATE.ACCEPTED }
     for _, state in ipairs(states) do
         for _, job in ipairs(jobs:getJobsByState(farmId, state)) do
             if job:isWorkshop() then
@@ -5619,19 +5604,19 @@ function MenuContractor:getCompletedWorkshopRows(job)
         end
         add(g_i18n:getText("tc_workshop_turnaround"), text)
     end
-    -- 102: the margin it was priced at, and what that did to reputation.
-    if job.workshop.margin ~= nil then
-        local benchmark = TheContractorRepairContracts.getJobBenchmark(job)
-        if TheContractorRepairContracts.isJobMinimumCharge(job) then
+    -- 214: the price agreed against the going rate, and what that did to
+    -- reputation.
+    local agreed = job.quote ~= nil and job.quote.agreed or nil
+    if agreed ~= nil then
+        if TheContractorQuotes.isMinimumCharge(job, agreed) then
             add(g_i18n:getText("tc_workshop_margin"), g_i18n:getText("tc_repairQuote_minimumCharge"))
+        elseif math.abs(agreed) < 0.0001 then
+            add(g_i18n:getText("tc_workshop_margin"), g_i18n:getText("tc_quote_goingRateLabel"))
         else
-            add(g_i18n:getText("tc_workshop_margin"), string.format(g_i18n:getText("tc_workshop_marginValue"),
-                math.floor(job.workshop.margin * 100 + 0.5), math.floor(benchmark * 100 + 0.5),
-                g_i18n:getText("tc_repair_reactionShort_" .. TheContractorRepairContracts.getReaction(job.workshop.margin,
-                    benchmark))))
+            add(g_i18n:getText("tc_workshop_margin"), TCQuoteDialog.formatPercent(agreed))
         end
         add(g_i18n:getText("tc_workshop_priceReputation"), string.format("x%.2f",
-            TheContractorRepairContracts.getMarginFactor(job)))
+            TheContractorQuotes.getReputationFactor(job)))
     end
     if job.workshop.reputationReward ~= nil then
         add(g_i18n:getText("tc_workshop_reputation"), string.format("%+d", job.workshop.reputationReward))
@@ -5684,8 +5669,8 @@ function MenuContractor:updateWorkshopJobDetails()
     end
 end
 
--- 102: a pending offer's paragraph: inspect it, then Negotiate from the
--- Inbox.
+-- 102: a pending offer's paragraph: inspect it, then Accept or Quote from
+-- the Inbox.
 function MenuContractor.getWorkshopPendingText(job)
     -- 116: a favour's taken on as it stands.
     if TheContractorRepairContracts.isFavourJob(job) then
@@ -6617,10 +6602,9 @@ function MenuContractor:updateJobNote(job)
 end
 
 function MenuContractor:onClickAcceptJob()
-    -- 100: a workshop job the farm hasn't the tools for.
-    local problem = TheContractorJobs.getAcceptProblem(self:getSelectedInboxJob())
-    if problem ~= nil then
-        InfoDialog.show(problem)
+    -- A fixed-price job (214): 116's favour whose machine has gone says so.
+    local job = self:getSelectedInboxJob()
+    if not self:checkCanPrice(job) then
         return
     end
     self:respondToSelectedInboxJob(true)
@@ -6630,50 +6614,61 @@ function MenuContractor:onClickDeclineJob()
     self:respondToSelectedInboxJob(false)
 end
 
--- 102: price an ADS repair contract, once its machine's been inspected
--- (the Negotiate dialog). Before then, says what to do first.
-function MenuContractor:onClickNegotiateRepair()
-    local job = self:getSelectedInboxJob()
+-- Whether an offer can be taken on or quoted for now, or (false) says why
+-- not: something in the way (a workshop job's machine gone), or (102) a
+-- workshop job not yet inspected, which says what to do first.
+function MenuContractor:checkCanPrice(job)
     if job == nil then
-        return
+        return false
     end
     local problem = TheContractorJobs.getAcceptProblem(job)
     if problem ~= nil then
         InfoDialog.show(problem)
-        return
+        return false
     end
-    if not TheContractorRepairContracts.isReadyToQuote(job) then
+    if job:isWorkshop() and not TheContractorRepairContracts.isFavourJob(job) and
+            not TheContractorRepairContracts.isReadyToQuote(job) then
         InfoDialog.show(MenuContractor.getWorkshopPendingText(job))
+        return false
+    end
+    return true
+end
+
+-- 214: a price of the player's own for the selected offer (the Quote
+-- dialog).
+function MenuContractor:onClickQuote()
+    local job = self:getSelectedInboxJob()
+    if not TheContractorQuotes.isQuotable(job) or not self:checkCanPrice(job) then
         return
     end
-    TCRepairQuoteDialog.show(job.farmId, job.id, function(target, jobId)
-        target:onRepairQuoteSent(jobId)
+    TCQuoteDialog.show(job, function(target, jobId)
+        target:onQuoteSent(jobId)
     end, self)
 end
 
 -- The customer's answer comes back as the job's state (accepted or
 -- declined), at once on the host and a moment later on a remote client, so
--- the menu watches for it (onDataUpdated, checkPendingRepairQuote).
-function MenuContractor:onRepairQuoteSent(jobId)
-    self.pendingRepairQuoteJobId = jobId
+-- the menu watches for it (onDataUpdated, checkPendingQuote).
+function MenuContractor:onQuoteSent(jobId)
+    self.pendingQuoteJobId = jobId
     self.selectedInboxJobId = nil
-    self:checkPendingRepairQuote()
+    self:checkPendingQuote()
     self:refreshInboxState(g_currentMission:getFarmId(), g_currentMission.TheContractor.Jobs)
 end
 
-function MenuContractor:checkPendingRepairQuote()
-    local jobId = self.pendingRepairQuoteJobId
+function MenuContractor:checkPendingQuote()
+    local jobId = self.pendingQuoteJobId
     if jobId == nil then
         return
     end
     local job = g_currentMission.TheContractor.Jobs:getJob(g_currentMission:getFarmId(), jobId)
     if job == nil then
-        self.pendingRepairQuoteJobId = nil
+        self.pendingQuoteJobId = nil
     elseif job.state == TheContractorJob.STATE.ACCEPTED then
-        self.pendingRepairQuoteJobId = nil
+        self.pendingQuoteJobId = nil
         self:showJobAcceptedNotification(job)
     elseif job.state == TheContractorJob.STATE.DECLINED then
-        self.pendingRepairQuoteJobId = nil
+        self.pendingQuoteJobId = nil
         self:showJobRejectedNotification(job)
     end
 end
@@ -6706,8 +6701,7 @@ function MenuContractor:checkPendingAccept()
         return
     end
     local job = g_currentMission.TheContractor.Jobs:getJob(g_currentMission:getFarmId(), jobId)
-    if job ~= nil and (job.state == TheContractorJob.STATE.OFFERED or
-            job.state == TheContractorJob.STATE.NEGOTIATING) then
+    if job ~= nil and job.state == TheContractorJob.STATE.OFFERED then
         return
     end
     self.pendingAcceptJobId = nil
@@ -6717,11 +6711,9 @@ function MenuContractor:checkPendingAccept()
 end
 
 -- Same "job just landed in accepted" notice whether it got there via a
--- plain accept (above) or a counter offer the NPC agreed to (see
--- sendCounterOffer) — the negotiation transcript line is a client-side
--- flavor-text nicety, this InfoDialog is the actual can't-miss-it
--- confirmation (mirrors FS25_RedTape's InfoDialog.show usage for
--- one-button confirmations).
+-- plain accept (above) or a quote the customer agreed to (214) — the
+-- actual can't-miss-it confirmation (mirrors FS25_RedTape's InfoDialog.show
+-- usage for one-button confirmations).
 function MenuContractor:showJobAcceptedNotification(job)
     -- 100: a workshop job is the machine, not a field.
     if TheContractorRepairContracts.isFavourJob(job) then
@@ -6747,11 +6739,10 @@ function MenuContractor:showJobAcceptedNotification(job)
         job:getTypeText(), fieldLabel, g_i18n:formatMoney(job:getPrice(), 0, true, true)))
 end
 
--- Counterpart to showJobAcceptedNotification for the other terminal outcome
--- of a counter offer — the NPC walking away rather than accepting. Same
--- "transcript line is a flavor-text nicety, this InfoDialog is the actual
--- can't-miss-it notice" reasoning; a plain Decline click doesn't get one
--- since that's the player's own deliberate action, not a surprise result.
+-- Counterpart to showJobAcceptedNotification for the other outcome of a
+-- quote (214) — the customer turning it down. A plain Decline click doesn't
+-- get one since that's the player's own deliberate action, not a surprise
+-- result.
 function MenuContractor:showJobRejectedNotification(job)
     if job:isWorkshop() then
         InfoDialog.show(string.format(g_i18n:getText("tc_repair_rejectedInfo"), job:getDisplayTitle()))
@@ -6761,133 +6752,6 @@ function MenuContractor:showJobRejectedNotification(job)
 
     InfoDialog.show(string.format(g_i18n:getText("tc_inbox_jobRejectedInfo"),
         job:getTypeText(), fieldLabel))
-end
-
--- Negotiation (014): prompts for a counter price, then hands off to the
--- server via TCCounterOfferEvent. Reuses TextInputDialog (no numeric-input
--- dialog exists anywhere in this codebase) and parses the entered text as a
--- number rather than inventing a second input widget for one field.
-function MenuContractor:onClickCounterOffer()
-    local job = self:getSelectedInboxJob()
-    if job == nil then
-        return
-    end
-    local problem = TheContractorJobs.getAcceptProblem(job)
-    if problem ~= nil then
-        InfoDialog.show(problem)
-        return
-    end
-
-    self:showCounterOfferDialog(job.id, tostring(math.floor(job:getPrice())))
-end
-
--- Reopens with the same (invalid) text on a bad entry rather than just
--- notifying and dropping the player back at the Inbox — an InfoDialog with
--- no follow-up read as "your input vanished, try the whole flow again" one
--- click short of retrying. defaultText carries the previously entered text
--- back into the reopened dialog so a typo is easy to fix in place.
-function MenuContractor:showCounterOfferDialog(jobId, defaultText)
-    local farmId = g_currentMission:getFarmId()
-    local job = g_currentMission.TheContractor.Jobs:getJob(farmId, jobId)
-    if job == nil then
-        return
-    end
-
-    local dialogPrompt = string.format(g_i18n:getText("tc_inbox_counterPrompt"),
-        g_i18n:formatMoney(job:getPrice(), 0, true, true))
-
-    TextInputDialog.show(function(target, text, clickOk)
-        if not clickOk then
-            return
-        end
-
-        local counterPrice = tonumber(text)
-        if counterPrice == nil or counterPrice <= 0 then
-            InfoDialog.show(g_i18n:getText("tc_inbox_counterInvalid"), function(dialogTarget)
-                dialogTarget:showCounterOfferDialog(jobId, text)
-            end, target)
-            return
-        end
-
-        target:sendCounterOffer(jobId, counterPrice)
-    end, self, defaultText, dialogPrompt, dialogPrompt, 10, g_i18n:getText("tc_inbox_counterButton"))
-end
-
--- Sends the counter offer, keeping the job's price, rounds and state as
--- they were, then diffs the job against them once the answer's in to derive
--- a flavor-text response for the transcript (see negotiationHistory) —
--- there's no separate response payload coming back from the server, just
--- the updated job snapshot (TCJobNegotiationUpdatedEvent). On the host
--- that's already happened as sendEvent returns; on a remote client it's
--- when the snapshot lands (onDataUpdated).
-function MenuContractor:sendCounterOffer(jobId, counterPrice)
-    local farmId = g_currentMission:getFarmId()
-    local jobs = g_currentMission.TheContractor.Jobs
-
-    local previousJob = jobs:getJob(farmId, jobId)
-    if previousJob == nil then
-        return
-    end
-    self.pendingCounterOffer = {
-        jobId = jobId,
-        price = previousJob:getPrice(),
-        rounds = previousJob.negotiationRounds,
-        state = previousJob.state,
-        counterPrice = counterPrice,
-    }
-
-    g_client:getServerConnection():sendEvent(TCCounterOfferEvent.new(farmId, jobId, counterPrice))
-
-    self:refreshInboxState(farmId, jobs)
-    self:checkPendingCounterOffer()
-end
-
--- A counter offer this player sent, answered once the server has counted
--- the round (or the offer's moved on another way).
-function MenuContractor:checkPendingCounterOffer()
-    local pending = self.pendingCounterOffer
-    if pending == nil then
-        return
-    end
-    local job = g_currentMission.TheContractor.Jobs:getJob(g_currentMission:getFarmId(), pending.jobId)
-    if job ~= nil and job.negotiationRounds <= pending.rounds and job.state == pending.state then
-        return
-    end
-    self.pendingCounterOffer = nil
-    if job == nil then
-        return
-    end
-
-    local message = self:describeNegotiationOutcome(pending.price, pending.rounds, job, pending.counterPrice)
-    if message ~= nil then
-        self.negotiationHistory[job.id] = self.negotiationHistory[job.id] or {}
-        table.insert(self.negotiationHistory[job.id], message)
-        self:updateInboxDetails()
-    end
-
-    if job.state == TheContractorJob.STATE.ACCEPTED then
-        self:showJobAcceptedNotification(job)
-    elseif job.state == TheContractorJob.STATE.DECLINED then
-        self:showJobRejectedNotification(job)
-    end
-end
-
-function MenuContractor:describeNegotiationOutcome(previousPrice, previousRounds, job, counterPrice)
-    if job.state == TheContractorJob.STATE.ACCEPTED then
-        return string.format(g_i18n:getText("tc_inbox_negotiationAccepted"),
-            g_i18n:formatMoney(job:getPrice(), 0, true, true))
-    elseif job.state == TheContractorJob.STATE.DECLINED then
-        return g_i18n:getText("tc_inbox_negotiationDeclined")
-    elseif job:getPrice() ~= previousPrice then
-        return string.format(g_i18n:getText("tc_inbox_negotiationCountered"),
-            g_i18n:formatMoney(counterPrice, 0, true, true), g_i18n:formatMoney(job:getPrice(), 0, true, true))
-    elseif job.negotiationRounds > previousRounds then
-        -- Countered at the price they'd already offered (026's negotiation
-        -- never lets their counter drop) - they're holding firm.
-        return string.format(g_i18n:getText("tc_inbox_negotiationHolding"),
-            g_i18n:formatMoney(job:getPrice(), 0, true, true))
-    end
-    return nil
 end
 
 -- Active-ad status line. Purchase gating lives in TCAdvertisingDialog now

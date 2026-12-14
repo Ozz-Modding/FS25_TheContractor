@@ -262,7 +262,6 @@ test("completeJob scores quality before the reward, so a poor job loses reputati
     TCFieldPreparation = { clearUpAfterJob = function() end, finishField = function() end }
     TCJobCompletedEvent = { showNotification = function() end }
     AIMessageSuccessFinishedJob = { new = function() return {} end }
-    TheContractorNegotiation = { rollInitialEagerness = function() return 1 end }
     g_currentMission.environment = { currentMonotonicDay = 10, dayTime = 0 }
     tc.Jobs.calculateQualityScore = function()
         return 44

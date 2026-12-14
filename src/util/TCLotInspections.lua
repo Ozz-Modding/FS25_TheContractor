@@ -60,7 +60,7 @@ local function isTakenOn(job)
 end
 
 local function isOffer(job)
-    return job.state == TheContractorJob.STATE.OFFERED or job.state == TheContractorJob.STATE.NEGOTIATING
+    return job.state == TheContractorJob.STATE.OFFERED
 end
 
 -- Every machine, at load, before the save loads.

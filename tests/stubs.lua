@@ -9,8 +9,8 @@
 -- ../Reference/FS25_Lua where it matters - not the game itself. A test
 -- that passes here can still be wrong in-game.
 --
--- Mod modules a test doesn't load (TheContractorNegotiation, Jobs,
--- Dispatch, ...) are faked in the test file itself, not here.
+-- Mod modules a test doesn't load (Jobs, Dispatch, ...) are faked in the
+-- test file itself, not here.
 
 local stubs = {}
 
@@ -555,6 +555,10 @@ function stubs.install()
     -- Read by every price and pay helper. Without FS25_EconomyScale
     -- (g_currentMission.EconomyScale unset) its factor is 1.
     world:load("src/util/TCEconomyScale.lua")
+    -- 214: an offer's quote, set up by Jobs:createJob and read by
+    -- Relationships and the reputation reward. Plain logic, nil-checking
+    -- the subsystems it reads.
+    world:load("src/business/Quotes.lua")
 
     -- 202: FS25_RealisticSeeder's and FS25_realSeeders' crop seeds, read by
     -- TCJobSupplies and TCSupplyStock. Finds none unless a test adds

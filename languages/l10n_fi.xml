@@ -15,8 +15,8 @@
 		<text name="tc_setting_adsWorkshopMargin" text="Korjausalueen kate" />
 		<text name="tc_setting_adsFieldMargin" text="Pellolla rikkoutumisten kate" />
 		<text name="tc_toolTip_nameStyle" text="Mistä uusien työpaikanhakijoiden ja toimiston hallintovirkamiesten nimet tulevat. Eurooppalainen sekoitus ja Mixed valitsevat jokaiselle henkilölle eri tyylin. Jo olemassa oleva henkilökunta pitää nimensä." />
-		<text name="tc_toolTip_adsWorkshopMargin" text="Tavanomainen katteesi Advanced Damage System -korjauksista ja -palveluista korjausalueillasi halvimman korjauksen hinnan (osat ja työ) lisäksi. Neuvottelukeskustelu alkaa tästä, ja asiakkaat arvioivat hintaasi sen perusteella: vähemmän ansaitsee enemmän mainetta, reilusti enemmän kuin se maksaa mainetta." />
-		<text name="tc_toolTip_adsFieldMargin" text="Tavanomainen katteesi Advanced Damage System -korjauksista jakautuu pellolla halvimman korjauksen hinnan (osat ja työ) lisäksi. Neuvotteludialogi alkaa tästä, ja asiakkaat arvioivat hintaasi sen perusteella: vähemmällä saa enemmän mainetta, reilusti ylimääräisellä mainetta." />
+		<text name="tc_toolTip_adsWorkshopMargin" text="Tavallinen katteesi Advanced Damage System -korjauksissa ja -huolloissa korjausalueillasi halvimman korjauksen kulujen (osat ja työ) päälle. Kulujen kanssa se muodostaa markkinahinnan, josta tarjouksesi lähtevät." />
+		<text name="tc_toolTip_adsFieldMargin" text="Tavallinen katteesi Advanced Damage System -rikoissa pellolla halvimman korjauksen kulujen (osat ja työ) päälle. Kulujen kanssa se muodostaa markkinahinnan, josta tarjouksesi lähtevät." />
 		<text name="tc_setting_farmerRetirements" text="Viljelijöiden eläkkeelle jääminen" />
 		<text name="tc_toolTip_farmerRetirements" text="Päällä: silloin tällöin viljelijä jää eläkkeelle ja uusi henkilö ottaa hänen tilansa haltuunsa maa-alueineen, pihoineen, koneineen ja avoimine työpaikkoineen, puolet sinun suhteestasi vanhaan viljelijään. Myös nimeämäsi tai muokkaamasi viljelijät voivat jäädä eläkkeelle, ja heidät korvataan pysyvästi. Pois: viljelijät eivät koskaan jää eläkkeelle yksin." />
 		<text name="tc_setting_staffBreaks" text="Henkilökunnan tauot" />
@@ -63,7 +63,7 @@
 		<text name="tc_nameStyle_polish" text="Puolalainen" />
 		<text name="tc_nameStyle_european" text="Eurooppalainen sekoitus" />
 		<text name="tc_nameStyle_all" text="Sekoitus" />
-		<text name="tc_toolTip_jobPayRate" text="Skaalaa uuden sopimuksen tarjoaman palkan. 100 % on puolet peruspelin sopimuspalkasta. Jo tarjottujen tai hyväksyttyjen työpaikkojen hinta pysyy samana. Liiketoiminnan kulut (vakuutukset, jäsenyydet, koulutus, korvausvaatimukset ja sakot) skaalautuvat sen mukana; henkilöstön palkat eivät." />
+		<text name="tc_toolTip_jobPayRate" text="Skaalaa uuden sopimuksen tarjoaman palkan. 100 % on 80 % peruspelin sopimuspalkasta. Jo tarjottujen tai hyväksyttyjen työpaikkojen hinta pysyy samana. Liiketoiminnan kulut (vakuutukset, jäsenyydet, koulutus, korvausvaatimukset ja sakot) skaalautuvat sen mukana; henkilöstön palkat eivät." />
 		<text name="tc_header_inbox" text="Saapuneet" />
 		<text name="tc_header_jobs" text="Urakat" />
 		<text name="tc_header_staff" text="Henkilöt" />
@@ -82,7 +82,6 @@
 		<text name="tc_logoTip_readme" text="Ensimmäisessä kansiossa oleva %s selittää kuvien koot, formaatit ja kylttien mallit." />
 		<text name="tc_logoTip_showing" text="Näytetään nyt: %s" />
 		<text name="tc_logoTip_placeholder" text="paikkamerkkilogo" />
-		<text name="tc_inbox_negotiationHeading" text="Neuvottelu" />
 		<text name="tc_detail_nextRank" text="Seuraava sijoitus" />
 		<text name="tc_detail_advertising" text="Mainonta" />
 		<text name="tc_detail_salaryBill" text="Palkkalasku" />
@@ -387,6 +386,7 @@
 		<text name="tc_inbox_columnEquipment" text="Laitteisto" />
 		<text name="tc_inbox_acceptButton" text="Hyväksy" />
 		<text name="tc_inbox_declineButton" text="Hylkää" />
+		<text name="tc_inbox_quoteButton" text="Tee tarjous" />
 		<text name="tc_inbox_chip_message" text="Viesti" />
 		<text name="tc_inbox_chip_job" text="Urakka" />
 		<text name="tc_inbox_chip_feedback" text="Palaute" />
@@ -400,15 +400,8 @@
 		<text name="tc_inbox_chip_admin" text="Ylläpitäjä" />
 		<text name="tc_inbox_equipmentYes" text="Kyllä" />
 		<text name="tc_inbox_equipmentNo" text="Ei" />
-		<text name="tc_inbox_counterButton" text="Vastatarjous" />
-		<text name="tc_inbox_counterPrompt" text="He tarjosivat %s. Syötä vastahintasi:" />
-		<text name="tc_inbox_counterInvalid" text="Syötä kelvollinen vastahinta." />
-		<text name="tc_inbox_negotiationAccepted" text="Sopimus! He hyväksyivät %s." />
-		<text name="tc_inbox_negotiationDeclined" text="He ovat keskeyttäneet neuvottelut." />
-		<text name="tc_inbox_negotiationCountered" text="He eivät tee %s, mutta he tekevät %s." />
-		<text name="tc_inbox_negotiationHolding" text="He eivät mene korkeammalle kuin %s." />
 		<text name="tc_inbox_jobAcceptedInfo" text="Työ hyväksytty: %s pellolla %s hintaan %s." />
-		<text name="tc_inbox_jobRejectedInfo" text="Neuvottelu epäonnistui: he ovat keskeyttäneet %s pellolla %s." />
+		<text name="tc_inbox_jobRejectedInfo" text="Tarjouksesi työstä %s pellolla %s hylättiin." />
 		<text name="tc_inbox_dismissButton" text="Hylkää" />
 		<text name="tc_calendar_yearLabel" text="Vuosi %d" />
 		<text name="tc_calendar_columnJobType" text="Tyyppi" />
@@ -615,7 +608,7 @@
 		<text name="tc_wordGetsRound_bodyNoNeighbours" text="%s on riidannut kanssasi ja on kertonut siitä kaikille, jotka kuuntelevat. Sana on levinnyt alan halki." />
 		<text name="tc_reputationTip_title" text="Maine ja ihmissuhteet" />
 		<text name="tc_reputationTip_reputation" text="Maine on sitä, mitä alueella ajatellaan yrityksestäsi. Hyvä työ rakentaa sitä, ja menetetyt työpaikat, korvausvaatimukset ja onnettomuudet heikentävät sitä. Se ei haalistu. Se tuo lisää tarjouksia, suurempia peltoja ja parempia hintoja sekä avaa suurempia ilmoituksia." />
-		<text name="tc_reputationTip_relationship" text="Suhde on sitä, mitä yksi asiakas ajattelee sinusta omien kanssakäymistesi perusteella. Hyvä työ rakentaa sitä, ja menetetyt työpaikat ja hylätyt tai huomiotta jätetyt tarjoukset kuluttavat sitä. Ilman toistuvaa työtä se ajautuu takaisin neutraaliin tilaan. Se päättää, kuinka usein he tarjoavat sinulle työtä ja kuinka pitkälle he menevät, kun neuvottelet. Asiakas, joka on riidannut kanssasi, ei tarjoa mitään, ennen kuin se korjaantuu." />
+		<text name="tc_reputationTip_relationship" text="Suhde on se, mitä yksi asiakas ajattelee sinusta omien kauppojenne perusteella. Hyvä työ rakentaa sitä, ja laiminlyödyt työt, hylätyt tai huomiotta jätetyt tarjoukset ja odotukset reilusti ylittävät hinnat kuluttavat sitä. Ilman toistuvaa työtä se palaa neutraaliksi. Se ratkaisee, kuinka usein hän tarjoaa sinulle työtä ja mitä hän odottaa maksavansa. Asiakas, jonka kanssa välit ovat poikki, ei tarjoa mitään ennen kuin ne korjaantuvat." />
 		<text name="tc_staff_columnName" text="Nimi" />
 		<text name="tc_staff_columnWorkSpeed" text="Nopeus" />
 		<text name="tc_staff_columnBestSkills" text="Paras taito" />
@@ -1462,7 +1455,6 @@
 		<text name="tc_repair_acceptedInfo" text="Asiakas on hyväksynyt: %s kohdassa %s. Korjaa se korjaamossa: Korjaamo-välilehdellä on tarkistuslista jäljellä olevista osista." />
 		<text name="tc_repair_acceptedInfo_maintenance" text="Asiakas on hyväksynyt: %s kohdassa %s. Huolla se korjaamossa: Korjaamo-välilehdellä on tarkistuslista jäljellä olevista osista." />
 		<text name="tc_repair_rejectedInfo" text="Asiakas hylkäsi tarjouksesi ja on käyttänyt %s:n muualla." />
-		<text name="tc_repair_negotiateButton" text="Neuvotella" />
 		<text name="tc_repair_priceToAgree" text="Sovitaan" />
 		<text name="tc_repair_inspectionHeading" text="Tarkastus" />
 		<text name="tc_repair_kitHeading" text="Sarja" />
@@ -1504,9 +1496,9 @@
 		<text name="tc_repair_subcontractWarning" text="Puuttuva sarja: %s. Tarvittavat viat menisivät jälleenmyyjälle heidän hintaansa." />
 		<text name="tc_repair_replaceOnlyWarning" text="Vaihda vain ilman %s: näitä vikoja ei voida korjata sarjallasi, joten niiden osat maksavat enemmän kuin halvin korjaus." />
 		<text name="tc_breakdown_noKitWarning" text="Puuttuva sarja: %s. Palkatun liikkuvan korjaamon olisi korjattava se heidän hintaansa." />
-		<text name="tc_repair_pendingInspect" text="Tarkasta kone löytääksesi vian: työkalupakki riittää, tai tuo se työpajaasi. Sille ei voida tehdä mitään muuta, ennen kuin asiakas on sopinut hinnasta. Valitse sitten Neuvottele tarjouksesta Saapuneet-kansiossa." />
-		<text name="tc_repair_pendingInspect_breakdown" text="Mene paikan päälle ja tarkasta kone löytääksesi vian. Sille ei voida tehdä mitään muuta, ennen kuin asiakas on sopinut hinnasta. Valitse sitten Neuvottele tarjouksesta Saapuneet-kansiossa ennen päivän päättymistä." />
-		<text name="tc_repair_pendingInspected" text="Tarkastettu. Alla: jokainen vika, kaikki korjaustavat ja kattaako sarjasi sen, sekä halvin suunnitelmasi. Pyydä tarjous asiakkaalta valitsemalla Neuvottele tarjouksesta Saapuneet-kansiossa." />
+		<text name="tc_repair_pendingInspect" text="Tarkasta kone löytääksesi vian: työkalulaatikko riittää, tai tuo se korjaamollesi. Mitään muuta ei voi tehdä ennen kuin asiakas on hyväksynyt hinnan. Valitse sitten tarjouksesta Saapuneet-kansiossa Tee tarjous." />
+		<text name="tc_repair_pendingInspect_breakdown" text="Mene tarkastamaan kone sen seisomapaikalla löytääksesi vian. Mitään muuta ei voi tehdä ennen kuin asiakas on hyväksynyt hinnan. Valitse sitten tarjouksesta Saapuneet-kansiossa Tee tarjous ennen päivän loppua." />
+		<text name="tc_repair_pendingInspected" text="Tarkastettu. Alla: jokainen vika, kaikki korjaustavat ja kattavatko varusteesi ne, sitten halvin suunnitelmasi. Ottaaksesi työn valitse tarjouksesta Saapuneet-kansiossa Tee tarjous." />
 		<text name="tc_repair_hours" text="%.1f h" />
 		<text name="tc_repair_handTools" text="Käsityökalut" />
 		<text name="tc_repair_optionPart" text="osa %s" />
@@ -1519,17 +1511,12 @@
 		<text name="tc_repair_planSubcontract" text="Alihankinta" />
 		<text name="tc_repair_planMissing" text="Kaiken tekeminen itse" />
 		<text name="tc_repair_planCost" text="Osat ja palkat" />
-		<text name="tc_repair_planBenchmarkPrice" text="Hinta normaalilla hinnalla %d%%" />
-		<text name="tc_repair_planBenchmarkProfit" text="Voitto normaalilla hinnalla %d%%" />
 		<text name="tc_repair_planAgreedPrice" text="Sovittu hinta" />
 		<text name="tc_repair_planAgreedProfit" text="Voitto sovitulla hinnalla" />
-		<text name="tc_repair_reactionShort_fair" text="kohtuullinen" />
-		<text name="tc_repair_reactionShort_steep" text="kova" />
-		<text name="tc_repair_reactionShort_ripOff" text="huijaus" />
+		<text name="tc_repair_planGoingRateProfit" text="Voitto markkinahinnalla" />
 		<text name="tc_repair_overchargingNotice" text="Huhu on kiertänyt, että veloitat korjauksista liikaa. Yhä harvemmat asiakkaat tuovat koneitaan sinulle seuraavan %d kuukauden aikana." />
 		<text name="tc_repairQuote_titleDefault" text="Tarjous" />
 		<text name="tc_repairQuote_title" text="Tarjous: %s" />
-		<text name="tc_repairQuote_marginLabel" text="Kate" />
 		<text name="tc_repairQuote_sectionWork" text="Työ" />
 		<text name="tc_repairQuote_wagesLabel" text="Palkat" />
 		<text name="tc_repairQuote_wagesValue" text="%s (%.1f h nopeudella %s/h)" />
@@ -1550,12 +1537,36 @@
 		<text name="tc_repairQuote_profitLabel" text="Arv. voitto" />
 		<text name="tc_repairQuote_profitValue" text="%s (ennen palkkoja)" />
 		<text name="tc_repairQuote_customerLabel" text="Asiakas" />
-		<text name="tc_repairQuote_reactionValue" text="Tavallinen katteesi on %d%%" />
-		<text name="tc_repairQuote_reaction_minimum" text="Kohtalainen" />
-		<text name="tc_repairQuote_reaction_fair" text="Kohtalainen" />
-		<text name="tc_repairQuote_reaction_steep" text="Jyrkkä" />
-		<text name="tc_repairQuote_reaction_ripOff" text="Rip-off" />
 		<text name="tc_repairQuote_send" text="Lainaus" />
+		<text name="tc_quote_goingRateLabel" text="Markkinahinta" />
+		<text name="tc_quote_goingRateRepair" text="%s (kulut + %d%%)" />
+		<text name="tc_quote_stepLabel" text="Tarjouksesi" />
+		<text name="tc_quote_urgencyLabel" text="Kiireellisyys" />
+		<text name="tc_quote_urgencyNone" text="Ei kiirettä" />
+		<text name="tc_quote_urgentChip" text="Kiireellinen" />
+		<text name="tc_quote_urgency_breakdown" text="Hajonnut kesken työn" />
+		<text name="tc_quote_urgency_deadline" text="Tarvitaan pian" />
+		<text name="tc_quote_familiarity_newCustomer" text="Uusi asiakas" />
+		<text name="tc_quote_familiarity_known" text="Tuttu" />
+		<text name="tc_quote_familiarity_regular" text="Vakioasiakas" />
+		<text name="tc_quote_read_bargain" text="Luultavasti edullinen" />
+		<text name="tc_quote_read_fair" text="Luultavasti reilu" />
+		<text name="tc_quote_read_firm" text="Luultavasti tiukka" />
+		<text name="tc_quote_read_steep" text="Luultavasti kallis" />
+		<text name="tc_quote_read_ripOff" text="Luultavasti kiskontaa" />
+		<text name="tc_quote_band_bargain" text="Edullinen" />
+		<text name="tc_quote_band_fair" text="Reilu" />
+		<text name="tc_quote_band_firm" text="Tiukka" />
+		<text name="tc_quote_band_steep" text="Kallis" />
+		<text name="tc_quote_band_ripOff" text="Kiskontaa" />
+		<text name="tc_quote_bandTip_title" text="Miten asiakkaat näkevät hinnan" />
+		<text name="tc_quote_bandTip_line" text="%s: %s" />
+		<text name="tc_quote_bandTip_bargain" text="selvästi odotettua alempi. Hyväksytään aina, ilahduttaa ja tuo eniten mainetta." />
+		<text name="tc_quote_bandTip_fair" text="suunnilleen odotettu. Hyväksytään aina." />
+		<text name="tc_quote_bandTip_firm" text="hieman yli. Yleensä hyväksytään, mutta se huomataan." />
+		<text name="tc_quote_bandTip_steep" text="selvästi yli. He voivat kieltäytyä, ja joka tapauksessa he muistavat sen." />
+		<text name="tc_quote_bandTip_ripOff" text="reilusti yli. Harva maksaa, se maksaa mainetta ja hapattaa välit." />
+		<text name="tc_quote_bandTip_read" text="Merkki on arviosi tästä asiakkaasta, eikä se koskaan imartele: mitä paremmin tunnet hänet, sitä osuvampi se on. Kiireinen asiakas maksaa enemmän kuin haluaisi." />
 		<text name="tc_repair_detailMachine" text="Kone" />
 		<text name="tc_repair_detailWork" text="Työ" />
 		<text name="tc_repair_detailTools" text="Laitteet" />
@@ -1579,8 +1590,7 @@
 		<text name="tc_workshop_emptyPending" text="Ei odottavia tarjouksia. Asiakkaat tuovat koneensa korjausalueillesi, ja viat tulevat pelloilta." />
 		<text name="tc_workshop_sectionOptions" text="Korjauskeinoja" />
 		<text name="tc_workshop_sectionPlan" text="Halvin sopimuksesi" />
-		<text name="tc_workshop_margin" text="Kate" />
-		<text name="tc_workshop_marginValue" text="%d%% (tavallinen %d%%): %s" />
+		<text name="tc_workshop_margin" text="Markkinahintaan nähden" />
 		<text name="tc_workshop_priceReputation" text="Maine hinnalle" />
 		<text name="tc_workshop_reputation" text="Maine" />
 		<text name="tc_workshop_sectionChecklist" text="Tarkistuslista" />
@@ -2464,7 +2474,7 @@
 		<text name="tc_logbook_used" text="Käytetty" />
 		<text name="tc_logbook_usedValue" text="%s (%s)" />
 		<text name="tc_logbook_agreedPrice" text="Sovittu hinta" />
-		<text name="tc_logbook_agreedFromOffered" text="%s (tarjottu %s)" />
+		<text name="tc_logbook_agreedFromOffered" text="%s (markkinahinta %s)" />
 		<text name="tc_logbook_invoice" text="Lasku" />
 		<text name="tc_logbook_notInvoiced" text="Ei laskutettu" />
 		<text name="tc_logbook_fuel" text="Polttoaine" />
@@ -2573,17 +2583,25 @@
 		<text name="tc_help_offers_title" text="Työtarjoukset ja Saapuneet" />
 		<text name="tc_help_offers_1" text="Työtarjoukset saapuvat postilaatikkoon ilmoituksen kera. Jokainen näyttää pellon, tehtävät asiat, eräpäivän, hinnan ja asiakkaan. Tarjoukset yhdistetään omistamiisi koneisiin, ja tarvittavien laitteiden luettelo kertoo, onko sinulla kutakin konetta. Sadonkorjuu on yleisempää kuin muut työt, kun on satoa korjattavana." />
 		<text name="tc_help_offers_2_title" text="Tarjoukseen vastaaminen" />
-		<text name="tc_help_offers_2" text="Tarjouksen hyväksyminen, hylkääminen tai vastatarjouksen tekeminen. Tarjouksen jättäminen odottamaan tai siitä kieltäytyminen kuluttaa suhdettasi kyseiseen asiakkaaseen." />
-		<text name="tc_help_offers_3_title" text="Neuvottelu" />
-		<text name="tc_help_offers_3" text="Vastatarjous voidaan hyväksyä, vastata omalla vastatarjouksella tai lopettaa keskustelut. Jos painostat liikaa, he kävelevät pois. Asiakas, joka ajattelee sinusta hyvää, antaa enemmän tilaa." />
+		<text name="tc_help_offers_2" text="Valitse Tee tarjous tarjotaksesi hintasi (katso Hinnat ja tarjoukset) tai hylkää se. Kiinteähintainen työ hyväksytään sellaisenaan. Tarjouksen raukeaminen tai hylkääminen heikentää suhdettasi asiakkaaseen." />
 		<text name="tc_help_offers_4_title" text="Varattu etukäteen" />
 		<text name="tc_help_offers_4" text="Jotkut tarjoukset koskevat satoja, jotka eivät ole vielä valmiita, kuten sadonkorjuuta. Ne näyttävät päivän, jolloin työt voivat alkaa, eikä niitä voida kohdentaa ennen sitä." />
 		<text name="tc_help_offers_5_title" text="Viestit" />
 		<text name="tc_help_offers_5" text="Viesteissä kysytään sinulta jotakin: vakuutuksen uusimista, lomapyyntöä, palkantarkistusta, korvausvaatimusta. Jokaisella on omat painikkeensa. Useimmilla on vastauspäivämäärä; vastaamattomalla pyynnöllä on oma seurauksensa, jonka viesti selittää." />
+		<text name="tc_help_pricing_title" text="Hinnat ja tarjoukset" />
+		<text name="tc_help_pricing_1" text="Jokainen tarjous tulee markkinahinnan kanssa, eli sen kanssa, mitä työ tavallisesti maksaa, mutta hinnan tarjoat sinä: valitse Tee tarjous ja anna hinta, 15 % markkinahinnan alle tai jopa 30 % yli, ja asiakas vastaa kerran: kyllä, tai hän menee muualle. Markkinahinta itse näyttää hänestä aina reilulta. Korjauksesta tehdään tarjous tarkastuksen jälkeen. Kunnan töillä, palveluksilla, pihatöillä, tankkauksilla ja tarkastuksilla on kiinteä hinta, jonka hyväksyt tai hylkäät." />
+		<text name="tc_help_pricing_2_title" text="Miten he sen näkevät" />
+		<text name="tc_help_pricing_2" text="Jokaisella asiakkaalla on oma käsityksensä reilusta hinnasta, ja hän näkee sinun hintasi sitä vasten Edullisena, Reiluna, Tiukkana, Kalliina tai Kiskontana. Edullinen ja Reilu hyväksytään aina. Tiukka yleensä, Kallis ei välttämättä, ja Kiskontaa maksaa harva. Tarkka viljelijä odottaa maksavansa vähemmän kuin huoleton, ja hyvä maine alalla tai hänen silmissään nostaa hänen odotuksiaan." />
+		<text name="tc_help_pricing_3_title" text="Asiakkaan arviointi" />
+		<text name="tc_help_pricing_3" text="Tarjousikkunan merkki on arviosi siitä, miten asiakas näkee hintasi. Mitä paremmin tunnet hänet, tehdyistä töistä ja hyvästä suhteesta, sitä osuvampi se on. Se voi aliarvioida hinnan, mutta ei koskaan imartele sitä." />
+		<text name="tc_help_pricing_4_title" text="Kiireessä" />
+		<text name="tc_help_pricing_4" text="Kiireellinen-merkki tarkoittaa, että he ovat hädässä: kone hajosi kesken työn tai työ tarvitaan pian. He maksavat enemmän kuin haluaisivat, mutta muistavat, mitä heiltä veloitettiin." />
+		<text name="tc_help_pricing_5_title" text="Mitä hintasi tekee" />
+		<text name="tc_help_pricing_5" text="Maine määräytyy hintasi mukaan markkinahintaan nähden: edullinen tuo jopa puolet enemmän, kiskonta maksaa sinulle. Asiakkaan mielipide sinusta määräytyy hintasi mukaan suhteessa hänen odotukseensa, hyväksyi hän sen tai ei. Ylihinnoittelijan maine korjaamolla tarkoittaa myös vähemmän asiakkaita hetken aikaa." />
 		<text name="tc_help_settings_title" text="Asetukset" />
 		<text name="tc_help_settings_1" text="Modin asetukset ovat pelin omalla Asetukset-sivulla kohdassa Urakoitsija. Vain isäntä tai ylläpitäjä voi muuttaa useimpia niistä, ja ne koskevat kaikkia palvelimella." />
 		<text name="tc_help_settings_2_title" text="Liiketoiminta" />
-		<text name="tc_help_settings_2" text="Työn palkkaprosentti skaalaa uusien tarjousten palkkaa (100 % on puolet peruspelin sopimuspalkasta); liiketoiminnan kulut, kuten vakuutukset, koulutus, korvausvaatimukset ja sakot, skaalautuvat sen mukana, mutta henkilökunnan palkka ei skaalaudu. Myöhässä/maksamatta jääneet laskut kytkevät myöhässä maksavat asiakkaat päälle tai pois päältä. Satunnaiset tapahtumat voivat olla Normaali, Harvinainen tai Pois päältä. Tehty peltotyö määrittää, kuinka suuri osa pellosta työn on katettava, jotta se lasketaan valmiiksi (oletuksena 98 %, kuten peruspelin sopimuksissa)." />
+		<text name="tc_help_settings_2" text="Työn palkkaprosentti skaalaa uusien tarjousten palkkaa (100 % on 80 % peruspelin sopimuspalkasta); liiketoiminnan kulut, kuten vakuutukset, koulutus, korvausvaatimukset ja sakot, skaalautuvat sen mukana, mutta henkilökunnan palkka ei skaalaudu. Myöhässä/maksamatta jääneet laskut kytkevät myöhässä maksavat asiakkaat päälle tai pois päältä. Satunnaiset tapahtumat voivat olla Normaali, Harvinainen tai Pois päältä. Tehty peltotyö määrittää, kuinka suuri osa pellosta työn on katettava, jotta se lasketaan valmiiksi (oletuksena 98 %, kuten peruspelin sopimuksissa)." />
 		<text name="tc_help_settings_3_title" text="Ihmiset" />
 		<text name="tc_help_settings_3" text="Henkilökunnan nimityyli valitsee uusien henkilökunnan nimien alkuperän. Paikallinen maatalous määrittää, kuinka moni ehdokas on ajanut suuria traktoreita: Laajamittainen pelto sopii suurille pohjoisamerikkalaisille kartoille, joissa niitä eniten tarvitaan (he pyytävät enemmän palkkaa). Viljelijöiden eläkkeelle jääminen (oletusarvoisesti pois päältä) antaa viljelijöille mahdollisuuden jäädä eläkkeelle ja luovuttaa tilansa eteenpäin. Välitystoimiston maksama välitystoimiston tarjoama välitystyö maksaa taitojensa markkinahinnan kerrannaisena (oletusarvoisesti 1,5-kertainen). Edistyneessä vahinkojärjestelmässä on myös tavalliset korjauskatteet korjausalueille ja peltojen erittelyille." />
 		<text name="tc_help_settings_4_title" text="Vain sinulle" />
@@ -2814,9 +2832,9 @@
 		<text name="tc_help_people_5_title" text="Yhteisö muuttuu" />
 		<text name="tc_help_people_5" text="Ajoittain maanviljelijä luovuttaa pellon naapurilleen. Kun maanviljelijöiden eläkkeelle jääminen on käytössä, maanviljelijä voi myös jäädä eläkkeelle ja luovuttaa kaiken seuraajalleen, joka aloittaa puolella rakentamastasi luottamuksesta." />
 		<text name="tc_help_relationships_title" text="Suhteet" />
-		<text name="tc_help_relationships_1" text="Jokaisen maanviljelijän suhde sinuun on hänen oma näkemyksensä, sinun kanssakäymisestäsi heidän kanssaan: Erinomainen, Hyvä, Neutraali, Huono tai Heikentynyt. Se päättää, kuinka usein he tarjoavat sinulle työtä ja kuinka pitkälle he ovat valmiita menemään, kun neuvottelet." />
+		<text name="tc_help_relationships_1" text="Kunkin viljelijän suhde sinuun on hänen oma näkemyksensä kaupoistanne: Erinomainen, Hyvä, Neutraali, Huono tai Pettynyt. Se ratkaisee, kuinka usein hän tarjoaa sinulle työtä ja mitä hän odottaa maksavansa." />
 		<text name="tc_help_relationships_2_title" text="Mikä sitä liikuttaa" />
-		<text name="tc_help_relationships_2" text="Hyvä työ rakentaa sitä ja huono työ kuluttaa sitä. Epäonnistuneet työpaikat, hylätyt tai huomiotta jätetyt tarjoukset, neuvotteluista vetäytyminen ja velkojen perimys maksavat kaikki sinulle. Jos et ole tekemisissä heidän kanssaan muutamaan kuukauteen, se alkaa ajautua takaisin neutraaliksi." />
+		<text name="tc_help_relationships_2" text="Hyvä työ rakentaa sitä ja huono työ kuluttaa. Epäonnistuneet työt, hylätyt tai huomiotta jätetyt tarjoukset, odotukset reilusti ylittävät hinnat ja velkojen periminen maksavat sinulle, ja edullinen hinta ilahduttaa. Muutama kuukausi ilman kauppoja, niin suhde alkaa palata neutraaliksi." />
 		<text name="tc_help_relationships_3_title" text="Riitautuminen" />
 		<text name="tc_help_relationships_3" text="Maanviljelijä, joka on riitaantunut kanssasi, ei tarjoa mitään ennen kuin se korjaantuu, vähän joka kuukausi. He kertovat myös naapureille: lähellä olevat arvostavat sinua vähemmän, ja niin tekee kauppakin." />
 		<text name="tc_help_relationships_4_title" text="Valitukset" />
@@ -2828,7 +2846,7 @@
 		<text name="tc_help_farmerYards_3_title" text="Pukeutuminen" />
 		<text name="tc_help_farmerYards_3" text="Maanviljelijän pihalle sijoitetut seisomapaikat ja istuimet ovat kyseiselle maanviljelijälle (vain isäntä tai ylläpitäjä)." />
 		<text name="tc_help_farmerYards_4_title" text="Juttele maanviljelijän kanssa" />
-		<text name="tc_help_farmerYards_4" text="Mene maanviljelijän luo hänen pihallaan, tai kun hän odottaa koneensa vieressä, ja paina aktivointinäppäintä jutellaksesi. Jokaisen päivän ensimmäinen juttutuokio parantaa hieman hänen mielipidettään sinusta, mutta pelkällä jutustelulla pääsee korkeintaan tasolle Hyvä: sen jälkeen tarvitaan työtä. Hän ottaa puheeksi jonkin koneistaan tai työn, jota on tarjonnut sinulle (vastaa kyllä ottaaksesi sen heti; konerikko hinnoitellaan edelleen saapuneista viesteistä), ja voit kysyä kerran päivässä, onko töitä. Maanviljelijällä, joka on riitaantunut kanssasi, ei ole sinulle mitään sanottavaa." />
+		<text name="tc_help_farmerYards_4" text="Mene maanviljelijän luo hänen pihallaan, tai kun hän odottaa koneensa vieressä, ja paina aktivointinäppäintä jutellaksesi. Jokaisen päivän ensimmäinen juttutuokio parantaa hieman hänen mielipidettään sinusta, mutta pelkällä jutustelulla pääsee korkeintaan tasolle Hyvä: sen jälkeen tarvitaan työtä. Hän ottaa puheeksi jonkin koneistaan tai työn, jota on tarjonnut sinulle (vastaa kyllä ottaaksesi palveluksen tai pihatyön heti; peltotöistä ja konerikoista tehdään tarjous saapuneista viesteistä), ja voit kysyä kerran päivässä, onko töitä. Maanviljelijällä, joka on riitaantunut kanssasi, ei ole sinulle mitään sanottavaa." />
 		<text name="tc_help_farmerMachines_title" text="Maanviljelijöiden koneet" />
 		<text name="tc_help_farmerMachines_1" text="Jokaisella maanviljelijällä on omat koneensa: traktorit, puimuri ja leikkuupöytä, perävaunu ja pihan mukana kurottaja ja paalihaarukka. Ne tulevat esiin vain silloin, kun työ niitä tarvitsee, ja se on sama kone joka kerta, hieman vanhempi." />
 		<text name="tc_help_farmerMachines_2_title" text="Mallin vaihtaminen" />
@@ -2907,7 +2925,7 @@
 		<text name="tc_help_repairContracts_2_title" text="Tarkasta ensin" />
 		<text name="tc_help_repairContracts_2" text="Tarkasta kone (työkalupakki käy tai tuo se korjaamoon) löytääksesi vian. Sille ei voida tehdä mitään muuta, ennen kuin hinnasta on sovittu. Korjaamo-välilehdellä luetellaan sitten jokainen vika, korjaustavat, kattaako korjaussarjasi sen ja halvin suunnitelmasi." />
 		<text name="tc_help_repairContracts_3_title" text="Tarjous" />
-		<text name="tc_help_repairContracts_3" text="Valitse Neuvottele tarjouksesta ja valitse katteesi. Asiakas sanoo kyllä tai ottaa koneen pois. Kohtuullinen hinta ansaitsee enemmän mainetta; Jyrkkä lasku maksaa jonkin verran, ja ylihinnoittelun nimi tarkoittaa vähäisempää asiakasmäärää joksikin aikaa." />
+		<text name="tc_help_repairContracts_3" text="Kun kone on tarkastettu, valitse Tee tarjous ja anna hintasi, kuten missä tahansa työssä (katso Hinnat ja tarjoukset): markkinahinta on kulut plus tavallinen katteesi. Asiakas sanoo kyllä tai vie koneen pois. Ylihinnoittelijan maine tarkoittaa vähemmän asiakkaita hetken aikaa." />
 		<text name="tc_help_repairContracts_4_title" text="Työn tekeminen" />
 		<text name="tc_help_repairContracts_4" text="Korjaamo-välilehden tarkistuslista näyttää, mitä on jäljellä. Työ on tehty ja maksettu, kun kaikki sen mukana tulleet viat on korjattu (tai kaikki huoltolistalla olevat asiat tehty) ennen määräaikaa ja omistaja tulee hakemaan koneen tunnin kuluttua. Koneesta, joka on jätetty huonompaan kuntoon kuin se tuli, ei makseta, ja omistaja voi tehdä korvausvaatimuksen. He tarkistavat sen uudelleen viedessään sen pois: kone, joka on purettu sen jälkeen, maksaa saman maineen ja ehkä jopa korvausvaatimuksen, vaikka palkkio pysyy voimassa. Käytettyjen tai jälkimarkkinaosien tai halvempien öljyjen, suodattimien ja akkujen asentaminen kuin se tuli, voi paljastua muutaman päivän kuluttua ja maksaa jonkin verran mainetta." />
 		<text name="tc_help_repairContracts_5_title" text="Vanhat osat" />

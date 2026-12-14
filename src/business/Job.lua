@@ -1,13 +1,13 @@
 -- Single job entity and its state machine. Central data structure that
--- generation (011), inbox (013), negotiation (014), calendar (015),
+-- generation (011), inbox (013), quotes (214), calendar (015),
 -- allocation (018), progress tracking (019), and completion/missed
 -- handling (022/024) all attach to — this file only owns the shape and the
 -- legal state transitions, not anything that creates or drives jobs (see
 -- TheContractorJobs in Jobs.lua for that).
 --
 -- targetDate (targetPeriod + targetDayInPeriod) is fixed once the job is
--- created (Q23) — only price is renegotiable (014), and that's not enforced
--- here either, just a plain field later tickets read/write through
+-- created (Q23) — only price can be agreed (214's quote), and that's not
+-- enforced here either, just a plain field later tickets read/write through
 -- TheContractorJobs. Acceptance and allocation are decoupled (Q25): an
 -- `accepted` job has a committed targetDate but assignedWorkerId/
 -- assignedEquipmentIds stay nil/empty until allocation (018) happens,
@@ -18,7 +18,6 @@ TheContractorJob_mt = Class(TheContractorJob)
 
 TheContractorJob.STATE = {
     OFFERED = "offered",
-    NEGOTIATING = "negotiating",
     ACCEPTED = "accepted",
     ALLOCATED = "allocated",
     IN_PROGRESS = "in_progress",
@@ -28,17 +27,12 @@ TheContractorJob.STATE = {
 }
 
 -- Legal transitions, keyed by current state -> set of allowed next states.
--- offered can go straight to accepted (accepting an offer with no
--- negotiation) or via negotiating first; accepted/allocated/in_progress can
+-- offered goes to accepted (taken at the going rate, or at a quote the
+-- customer agreed, 214) or declined; accepted/allocated/in_progress can
 -- all be knocked into missed (hard deadline at end of target day, Q26).
 -- completed/declined/missed are terminal — no way out.
 TheContractorJob.VALID_TRANSITIONS = {
     [TheContractorJob.STATE.OFFERED] = {
-        [TheContractorJob.STATE.NEGOTIATING] = true,
-        [TheContractorJob.STATE.ACCEPTED] = true,
-        [TheContractorJob.STATE.DECLINED] = true,
-    },
-    [TheContractorJob.STATE.NEGOTIATING] = {
         [TheContractorJob.STATE.ACCEPTED] = true,
         [TheContractorJob.STATE.DECLINED] = true,
     },
@@ -91,8 +85,8 @@ function TheContractorJob.new(id, farmId, jobType, fieldId, requiredSkillLevel, 
     -- hasn't been paid yet follows that mod's setting the way a vanilla
     -- contract's reward does. paymentAmount fixes it at completion.
     self.basePrice = price
-    -- The price as first offered, before any negotiation (026): the
-    -- baseline TheContractorNegotiation measures counters against.
+    -- The price as first offered: 214's going rate, which a quote is a
+    -- share over (TheContractorQuotes).
     self.baseOfferedPrice = price
 
     self.state = TheContractorJob.STATE.OFFERED
@@ -107,16 +101,10 @@ function TheContractorJob.new(id, farmId, jobType, fieldId, requiredSkillLevel, 
     -- invoices switched off, or a job from before invoices existed).
     self.invoiceDueDay = nil
 
-    -- Hidden per-job negotiation mechanic (014) — never shown to the player.
-    -- Degrades each negotiation round; hitting 0 means the NPC walks away
-    -- regardless of the counter offered. See TheContractorNegotiation for
-    -- the starting range and degradation curve.
-    self.eagerness = TheContractorNegotiation.rollInitialEagerness()
-    -- Rounds of counter-offers made so far, enforced against
-    -- TheContractorNegotiation.MAX_ROUNDS regardless of eagerness (Q12's
-    -- hard safety cap, keeping the negotiation finite even if the
-    -- eagerness math never bottoms out).
-    self.negotiationRounds = 0
+    -- 214: a quoted job's customer and price (TheContractorQuotes: what
+    -- they expect, their ceiling, the player's read of them, what's making
+    -- them urgent, the share agreed). nil for a fixed-price job.
+    self.quote = nil
 
     -- Whether the farm's currently-owned equipment can fulfill this job,
     -- per 009's classification. Set by whoever creates the job (011's
@@ -570,8 +558,8 @@ function TheContractorJob:getOfferedPrice()
     return TCEconomyScale.scale(self.baseOfferedPrice)
 end
 
--- Sets the price from an amount at the current price level (a counter
--- offer the player typed, say).
+-- Sets the price from an amount at the current price level (a price the
+-- player typed, say).
 function TheContractorJob:setPrice(price)
     self.basePrice = price / TCEconomyScale.getFactor()
 end

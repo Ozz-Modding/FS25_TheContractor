@@ -15,8 +15,8 @@
 		<text name="tc_setting_adsWorkshopMargin" text="Marge reparatiezone" />
 		<text name="tc_setting_adsFieldMargin" text="Marge storingen in het veld" />
 		<text name="tc_toolTip_nameStyle" text="Waar de namen van nieuwe sollicitanten en kantooradministrateurs vandaan komen. Europese mix en Gemengd kiezen een andere stijl voor elke persoon. Medewerkers die u al in dienst hebt, behouden hun namen." />
-		<text name="tc_toolTip_adsWorkshopMargin" text="Uw gebruikelijke marge op reparaties en onderhoud van geavanceerde schadesystemen in uw reparatiezones, bovenop de kosten van de goedkoopste reparatie (onderdelen en arbeid). Het onderhandelingsdialoog begint hier en klanten beoordelen uw prijs hieraan: minder levert meer reputatie op, veel meer kost reputatie." />
-		<text name="tc_toolTip_adsFieldMargin" text="Uw gebruikelijke marge op storingen van geavanceerde schadesystemen in het veld, bovenop de kosten van de goedkoopste reparatie (onderdelen en arbeid). Het onderhandelingsdialoog begint hier, en klanten beoordelen uw prijs hieraan: minder levert meer reputatie op, veel meer kost reputatie." />
+		<text name="tc_toolTip_adsWorkshopMargin" text="Uw gebruikelijke marge op reparaties en onderhoud met Advanced Damage System in uw reparatiezones, bovenop wat de goedkoopste reparatie kost (onderdelen en arbeid). Met de kosten vormt die de marktprijs, waar uw offertes van uitgaan." />
+		<text name="tc_toolTip_adsFieldMargin" text="Uw gebruikelijke marge op pech met Advanced Damage System buiten op het veld, bovenop wat de goedkoopste reparatie kost (onderdelen en arbeid). Met de kosten vormt die de marktprijs, waar uw offertes van uitgaan." />
 		<text name="tc_setting_farmerRetirements" text="Pensioen van boeren" />
 		<text name="tc_toolTip_farmerRetirements" text="Aan: zo nu en dan gaat een boer met pensioen en neemt een nieuwe persoon zijn boerderij over, inclusief land, erf, machines en uw openstaande opdrachten, tegen de helft van uw relatie met de oude boer. Boeren die u hernoemd of bewerkt heeft, kunnen ook met pensioen gaan en worden definitief vervangen. Uit: boeren gaan nooit uit zichzelf met pensioen." />
 		<text name="tc_setting_staffBreaks" text="Personeelspauzes" />
@@ -63,7 +63,7 @@
 		<text name="tc_nameStyle_polish" text="Pools" />
 		<text name="tc_nameStyle_european" text="Europese mix" />
 		<text name="tc_nameStyle_all" text="Gemengd" />
-		<text name="tc_toolTip_jobPayRate" text="Schaalt de beloning van nieuwe contractaanbiedingen. 100% is de helft van de beloning van het basiscontract. Reeds aangeboden of geaccepteerde banen behouden hun prijs. De bedrijfskosten (verzekeringen, lidmaatschappen, trainingen, schadeclaims en boetes) stijgen mee; de salarissen van het personeel niet." />
+		<text name="tc_toolTip_jobPayRate" text="Schaalt de beloning van nieuwe contractaanbiedingen. 100% is 80% van de beloning van het basiscontract. Reeds aangeboden of geaccepteerde banen behouden hun prijs. De bedrijfskosten (verzekeringen, lidmaatschappen, trainingen, schadeclaims en boetes) stijgen mee; de salarissen van het personeel niet." />
 		<text name="tc_header_inbox" text="Inbox" />
 		<text name="tc_header_jobs" text="Opdrachten" />
 		<text name="tc_header_staff" text="Mensen" />
@@ -82,7 +82,6 @@
 		<text name="tc_logoTip_readme" text="%s in de eerste map worden de afmetingen, formaten en ontwerpen van afbeeldingen uitgelegd." />
 		<text name="tc_logoTip_showing" text="Nu weergegeven: %s" />
 		<text name="tc_logoTip_placeholder" text="Het placeholder-logo" />
-		<text name="tc_inbox_negotiationHeading" text="Onderhandeling" />
 		<text name="tc_detail_nextRank" text="Volgende rang" />
 		<text name="tc_detail_advertising" text="Reclame" />
 		<text name="tc_detail_salaryBill" text="Salaris" />
@@ -387,6 +386,7 @@
 		<text name="tc_inbox_columnEquipment" text="Uitrusting" />
 		<text name="tc_inbox_acceptButton" text="Accepteren" />
 		<text name="tc_inbox_declineButton" text="Weigeren" />
+		<text name="tc_inbox_quoteButton" text="Offerte" />
 		<text name="tc_inbox_chip_message" text="Bericht" />
 		<text name="tc_inbox_chip_job" text="Opdracht" />
 		<text name="tc_inbox_chip_feedback" text="Feedback" />
@@ -400,15 +400,8 @@
 		<text name="tc_inbox_chip_admin" text="Beheerder" />
 		<text name="tc_inbox_equipmentYes" text="Ja" />
 		<text name="tc_inbox_equipmentNo" text="Nee" />
-		<text name="tc_inbox_counterButton" text="Tegenbod" />
-		<text name="tc_inbox_counterPrompt" text="Ze boden %s aan. Voer uw tegenbod in:" />
-		<text name="tc_inbox_counterInvalid" text="Voer een geldig tegenbod in." />
-		<text name="tc_inbox_negotiationAccepted" text="Akkoord! Ze hebben %s geaccepteerd." />
-		<text name="tc_inbox_negotiationDeclined" text="Ze hebben de onderhandeling afgebroken." />
-		<text name="tc_inbox_negotiationCountered" text="Ze willen %s niet doen, maar wel %s." />
-		<text name="tc_inbox_negotiationHolding" text="Ze willen niet hoger dan %s." />
 		<text name="tc_inbox_jobAcceptedInfo" text="Opdracht geaccepteerd: %s op veld %s voor %s." />
-		<text name="tc_inbox_jobRejectedInfo" text="Onderhandeling mislukt: ze hebben %s op veld %s afgebroken." />
+		<text name="tc_inbox_jobRejectedInfo" text="Ze hebben uw offerte voor %s op veld %s afgewezen." />
 		<text name="tc_inbox_dismissButton" text="Afwijzen" />
 		<text name="tc_calendar_yearLabel" text="Jaar %d" />
 		<text name="tc_calendar_columnJobType" text="Type" />
@@ -615,7 +608,7 @@
 		<text name="tc_wordGetsRound_bodyNoNeighbours" text="%s heeft ruzie met je gekregen en vertelt het aan iedereen die het maar wil horen. Het gerucht heeft zich door de hele branche verspreid." />
 		<text name="tc_reputationTip_title" text="Reputatie en relaties" />
 		<text name="tc_reputationTip_reputation" text="Reputatie is wat de regio van je bedrijf vindt. Goed werk bouwt het op, terwijl gemiste opdrachten, claims en ongelukken het schaden. Het vervaagt niet. Het levert meer aanbiedingen, grotere werkgebieden en betere tarieven op, en maakt grotere advertenties mogelijk." />
-		<text name="tc_reputationTip_relationship" text="Een relatie is wat een klant van je vindt, gebaseerd op je eigen contacten met die klant. Goed werk bouwt het op, terwijl gemiste opdrachten en afgewezen of genegeerde aanbiedingen het afbreken. Zonder herhaalde opdrachten zakt het terug naar een neutrale status. Het bepaalt hoe vaak ze je werk aanbieden en hoe ver ze bereid zijn te gaan tijdens onderhandelingen. Een klant met wie je ruzie hebt, biedt niets aan totdat het weer goed is." />
+		<text name="tc_reputationTip_relationship" text="Een relatie is wat één klant van u vindt, op basis van uw eigen zaken met hen. Goed werk bouwt die op, en gemiste klussen, afgewezen of genegeerde aanbiedingen en offertes ver boven wat ze verwachtten ondermijnen hem. Zonder herhaalwerk zakt hij terug naar neutraal. Hij bepaalt hoe vaak ze u werk aanbieden en wat ze verwachten te betalen. Een klant met wie u ruzie hebt, biedt niets aan tot het is bijgelegd." />
 		<text name="tc_staff_columnName" text="Naam" />
 		<text name="tc_staff_columnWorkSpeed" text="Snelheid" />
 		<text name="tc_staff_columnBestSkills" text="Beste vaardigheid" />
@@ -1462,7 +1455,6 @@
 		<text name="tc_repair_acceptedInfo" text="De klant gaat akkoord: %s voor %s. Repareer het in de werkplaats: op het tabblad Werkplaats vindt u een checklist van wat er nog moet gebeuren." />
 		<text name="tc_repair_acceptedInfo_maintenance" text="De klant gaat akkoord: %s voor %s. Onderhoud het in de werkplaats: op het tabblad Werkplaats vindt u een checklist van wat er nog moet gebeuren." />
 		<text name="tc_repair_rejectedInfo" text="De klant heeft uw offerte afgewezen en heeft de %s elders afgenomen." />
-		<text name="tc_repair_negotiateButton" text="Onderhandelen" />
 		<text name="tc_repair_priceToAgree" text="Overeenkomen" />
 		<text name="tc_repair_inspectionHeading" text="Inspectie" />
 		<text name="tc_repair_kitHeading" text="Kit" />
@@ -1504,9 +1496,9 @@
 		<text name="tc_repair_subcontractWarning" text="Ontbrekende kit: %s. De defecten waarvoor deze nodig is, moeten door een dealer worden gerepareerd, tegen hun prijs." />
 		<text name="tc_repair_replaceOnlyWarning" text="Alleen vervangen zonder %s: deze defecten kunnen niet met uw kit worden gerepareerd, dus hun onderdelen kosten meer dan de goedkoopste reparatie." />
 		<text name="tc_breakdown_noKitWarning" text="Ontbrekende kit: %s. Een gehuurde mobiele werkplaats moet het repareren, tegen hun prijs." />
-		<text name="tc_repair_pendingInspect" text="Inspecteer de machine om te achterhalen wat er mis is: een gereedschapskist volstaat, of breng de machine naar uw werkplaats. Er kan niets anders aan gedaan worden totdat de klant akkoord is gegaan met de prijs. Kies vervolgens 'Onderhandelen over het bod' in uw inbox." />
-		<text name="tc_repair_pendingInspect_breakdown" text="Ga naar buiten en inspecteer de machine ter plaatse om te achterhalen wat er mis is. Er kan niets anders aan gedaan worden totdat de klant akkoord is gegaan met de prijs. Kies vervolgens 'Onderhandelen over het bod' in uw inbox, vóór het einde van de dag." />
-		<text name="tc_repair_pendingInspected" text="Geïnspecteerd. Hieronder: elke fout, elke mogelijke oplossing en of uw reparatieset de fout dekt, en vervolgens uw voordeligste plan. Om de klant een offerte te sturen, kiest u 'Onderhandelen over het bod' in uw inbox." />
+		<text name="tc_repair_pendingInspect" text="Inspecteer de machine om te zien wat er mis is: een gereedschapskist volstaat, of breng hem naar uw werkplaats. Er kan niets anders aan gebeuren tot de klant met een prijs heeft ingestemd. Kies daarna Offerte bij het aanbod in de Inbox." />
+		<text name="tc_repair_pendingInspect_breakdown" text="Ga erheen en inspecteer hem ter plekke om te zien wat er mis is. Er kan niets anders aan gebeuren tot de klant met een prijs heeft ingestemd. Kies daarna Offerte bij het aanbod in de Inbox, voor de dag om is." />
+		<text name="tc_repair_pendingInspected" text="Geïnspecteerd. Hieronder: elk defect, elke manier om het te verhelpen en of uw uitrusting volstaat, daarna uw goedkoopste plan. Om het aan te nemen, kiest u Offerte bij het aanbod in de Inbox." />
 		<text name="tc_repair_hours" text="%.1f h" />
 		<text name="tc_repair_handTools" text="Handgereedschap" />
 		<text name="tc_repair_optionPart" text="onderdeel %s" />
@@ -1519,17 +1511,12 @@
 		<text name="tc_repair_planSubcontract" text="Uitbesteed" />
 		<text name="tc_repair_planMissing" text="Alles zelf doen" />
 		<text name="tc_repair_planCost" text="Onderdelen &amp; Loonkosten" />
-		<text name="tc_repair_planBenchmarkPrice" text="Prijs volgens uw gebruikelijke %d%%" />
-		<text name="tc_repair_planBenchmarkProfit" text="Winst volgens uw gebruikelijke %d%%" />
 		<text name="tc_repair_planAgreedPrice" text="Afgesproken prijs" />
 		<text name="tc_repair_planAgreedProfit" text="Winst volgens de afgesproken prijs" />
-		<text name="tc_repair_reactionShort_fair" text="Redelijk" />
-		<text name="tc_repair_reactionShort_steep" text="Te hoog" />
-		<text name="tc_repair_reactionShort_ripOff" text="Oplichting" />
+		<text name="tc_repair_planGoingRateProfit" text="Winst bij marktprijs" />
 		<text name="tc_repair_overchargingNotice" text="Het gerucht gaat dat u te veel rekent voor reparaties. Minder klanten zullen de komende %d maanden hun machines bij u brengen." />
 		<text name="tc_repairQuote_titleDefault" text="Offerte" />
 		<text name="tc_repairQuote_title" text="Offerte: %s" />
-		<text name="tc_repairQuote_marginLabel" text="Marge" />
 		<text name="tc_repairQuote_sectionWork" text="Het werk" />
 		<text name="tc_repairQuote_wagesLabel" text="Loon" />
 		<text name="tc_repairQuote_wagesValue" text="%s (%.1f uur à %s/uur)" />
@@ -1550,12 +1537,36 @@
 		<text name="tc_repairQuote_profitLabel" text="Geschat winst" />
 		<text name="tc_repairQuote_profitValue" text="%s (vóór lonen)" />
 		<text name="tc_repairQuote_customerLabel" text="Klant" />
-		<text name="tc_repairQuote_reactionValue" text="Uw gebruikelijke marge is %d%%" />
-		<text name="tc_repairQuote_reaction_minimum" text="Redelijk" />
-		<text name="tc_repairQuote_reaction_fair" text="Redelijk" />
-		<text name="tc_repairQuote_reaction_steep" text="Te hoog" />
-		<text name="tc_repairQuote_reaction_ripOff" text="Oplichting" />
 		<text name="tc_repairQuote_send" text="Offerte uitgeven" />
+		<text name="tc_quote_goingRateLabel" text="Marktprijs" />
+		<text name="tc_quote_goingRateRepair" text="%s (kosten + %d%%)" />
+		<text name="tc_quote_stepLabel" text="Uw offerte" />
+		<text name="tc_quote_urgencyLabel" text="Urgentie" />
+		<text name="tc_quote_urgencyNone" text="Geen" />
+		<text name="tc_quote_urgentChip" text="Dringend" />
+		<text name="tc_quote_urgency_breakdown" text="Midden in het werk kapot" />
+		<text name="tc_quote_urgency_deadline" text="Snel nodig" />
+		<text name="tc_quote_familiarity_newCustomer" text="Nieuw voor u" />
+		<text name="tc_quote_familiarity_known" text="Bekend" />
+		<text name="tc_quote_familiarity_regular" text="Vaste klant" />
+		<text name="tc_quote_read_bargain" text="Waarschijnlijk koopje" />
+		<text name="tc_quote_read_fair" text="Waarschijnlijk redelijk" />
+		<text name="tc_quote_read_firm" text="Waarschijnlijk stevig" />
+		<text name="tc_quote_read_steep" text="Waarschijnlijk pittig" />
+		<text name="tc_quote_read_ripOff" text="Waarschijnlijk afzetterij" />
+		<text name="tc_quote_band_bargain" text="Koopje" />
+		<text name="tc_quote_band_fair" text="Redelijk" />
+		<text name="tc_quote_band_firm" text="Stevig" />
+		<text name="tc_quote_band_steep" text="Pittig" />
+		<text name="tc_quote_band_ripOff" text="Afzetterij" />
+		<text name="tc_quote_bandTip_title" text="Hoe klanten een prijs zien" />
+		<text name="tc_quote_bandTip_line" text="%s: %s" />
+		<text name="tc_quote_bandTip_bargain" text="ruim onder wat ze verwachtten. Altijd aangenomen, ze zijn er blij mee en het levert de meeste reputatie op." />
+		<text name="tc_quote_bandTip_fair" text="ongeveer wat ze verwachtten. Altijd aangenomen." />
+		<text name="tc_quote_bandTip_firm" text="iets erboven. Meestal aangenomen, maar het valt op." />
+		<text name="tc_quote_bandTip_steep" text="ruim erboven. Ze kunnen best weigeren, en hoe dan ook onthouden ze het." />
+		<text name="tc_quote_bandTip_ripOff" text="ver erboven. Weinigen betalen het, het kost reputatie en het zet kwaad bloed." />
+		<text name="tc_quote_bandTip_read" text="Het label is uw inschatting van deze klant, en die vleit nooit: hoe beter u ze kent, hoe juister. Een klant met haast betaalt meer dan ze zouden willen." />
 		<text name="tc_repair_detailMachine" text="Machine" />
 		<text name="tc_repair_detailWork" text="Werk" />
 		<text name="tc_repair_detailTools" text="Apparatuur" />
@@ -1579,8 +1590,7 @@
 		<text name="tc_workshop_emptyPending" text="Geen wachtende offertes. Klanten brengen hun machines naar uw reparatiezones en storingen komen rechtstreeks vanuit het veld binnen." />
 		<text name="tc_workshop_sectionOptions" text="Oplossingen" />
 		<text name="tc_workshop_sectionPlan" text="Uw goedkoopste plan" />
-		<text name="tc_workshop_margin" text="Marge" />
-		<text name="tc_workshop_marginValue" text="%d%% (normaal %d%%): %s" />
+		<text name="tc_workshop_margin" text="Tegenover marktprijs" />
 		<text name="tc_workshop_priceReputation" text="Reputatie voor de prijs" />
 		<text name="tc_workshop_reputation" text="Reputatie" />
 		<text name="tc_workshop_sectionChecklist" text="Checklist" />
@@ -2464,7 +2474,7 @@
 		<text name="tc_logbook_used" text="Gebruikt" />
 		<text name="tc_logbook_usedValue" text="%s (%s)" />
 		<text name="tc_logbook_agreedPrice" text="Afgesproken prijs" />
-		<text name="tc_logbook_agreedFromOffered" text="%s (aangeboden %s)" />
+		<text name="tc_logbook_agreedFromOffered" text="%s (marktprijs %s)" />
 		<text name="tc_logbook_invoice" text="Factuur" />
 		<text name="tc_logbook_notInvoiced" text="Niet gefactureerd" />
 		<text name="tc_logbook_fuel" text="Brandstof" />
@@ -2573,17 +2583,25 @@
 		<text name="tc_help_offers_title" text="Werkaanbiedingen en de Inbox" />
 		<text name="tc_help_offers_1" text="Werkaanbiedingen komen binnen in de Inbox, met een melding. Elke aanbieding toont het veld, wat er moet gebeuren, wanneer het moet worden voltooid, de prijs en de klant. Aanbiedingen worden afgestemd op de machines die u bezit, en de lijst met benodigde apparatuur geeft aan of u elk type machine hebt. Oogsten komt vaker voor dan ander werk wanneer er gewassen moeten worden binnengehaald." />
 		<text name="tc_help_offers_2_title" text="Een bod beantwoorden" />
-		<text name="tc_help_offers_2" text="Accepteer het, wijs het af of doe een tegenbod. Een bod laten verlopen of afwijzen schaadt de relatie met die klant." />
-		<text name="tc_help_offers_3_title" text="Onderhandelen" />
-		<text name="tc_help_offers_3" text="Een tegenbod kan worden geaccepteerd, beantwoord met een eigen tegenbod, of de gesprekken kunnen worden beëindigd. Als je te veel druk uitoefent, haken ze af. Een klant die een goede indruk van je heeft, geeft meer toe." />
+		<text name="tc_help_offers_2" text="Kies Offerte om uw prijs te bieden (zie Prijzen en offertes), of wijs het af. Een klus met een vaste prijs wordt aangenomen zoals hij is. Een aanbod laten verlopen of afwijzen schaadt uw relatie met die klant." />
 		<text name="tc_help_offers_4_title" text="Vooraf geboekt" />
 		<text name="tc_help_offers_4" text="Sommige aanbiedingen zijn voor gewassen die nog niet klaar zijn, zoals een oogst. Ze geven de startdatum van het werk aan en kunnen niet eerder worden toegewezen." />
 		<text name="tc_help_offers_5_title" text="Berichten" />
 		<text name="tc_help_offers_5" text="Berichten vragen je iets: een verzekeringsverlenging, een vakantieaanvraag, een loonherziening, een claim. Elk bericht heeft zijn eigen knoppen. De meeste berichten hebben een uiterste antwoorddatum; het niet beantwoorden van een bericht heeft gevolgen, die in het bericht worden uitgelegd." />
+		<text name="tc_help_pricing_title" text="Prijzen en offertes" />
+		<text name="tc_help_pricing_1" text="Elk aanbod komt met de marktprijs, wat het werk normaal waard is, maar de prijs biedt u zelf: kies Offerte en noem hem, van 15% onder de marktprijs tot 30% erboven, en de klant antwoordt één keer: ja, of ze gaan ergens anders heen. De marktprijs zelf lijkt hun altijd redelijk. Voor een reparatie geeft u na de inspectie een offerte. Werk voor de gemeente, gunsten, erfklussen, tankbeurten en keuringen hebben een vaste prijs, die u accepteert of afwijst." />
+		<text name="tc_help_pricing_2_title" text="Hoe zij het zien" />
+		<text name="tc_help_pricing_2" text="Elke klant heeft een eigen idee van een redelijke prijs, en ziet de uwe daartegen als Koopje, Redelijk, Stevig, Pittig of Afzetterij. Koopje en Redelijk worden altijd aangenomen. Stevig meestal, Pittig misschien niet, en weinigen betalen Afzetterij. Een zuinige boer verwacht minder te betalen dan een gemakkelijke, en een goede naam in het vak of bij hen verhoogt wat ze verwachten." />
+		<text name="tc_help_pricing_3_title" text="De klant inschatten" />
+		<text name="tc_help_pricing_3" text="Het label in het offertevenster is uw inschatting van hoe ze uw prijs zullen zien. Hoe beter u ze kent, van werk voor hen en een goede relatie, hoe juister. Het kan een prijs onderschatten, maar vleit hem nooit." />
+		<text name="tc_help_pricing_4_title" text="Haast" />
+		<text name="tc_help_pricing_4" text="Het label Dringend betekent dat ze om verlegen zitten: midden in het werk kapot, of het werk is snel nodig. Ze betalen meer dan ze zouden willen, maar onthouden wat u ze rekende." />
+		<text name="tc_help_pricing_5_title" text="Wat uw prijs doet" />
+		<text name="tc_help_pricing_5" text="Reputatie hangt af van uw prijs tegenover de marktprijs: een koopje levert tot de helft meer op, afzetterij kost u. Wat de klant van u vindt, hangt af van uw prijs tegenover wat ze verwachtten, of ze hem nu aannamen of afwezen. Een naam als afzetter in de werkplaats betekent ook een tijd minder klanten." />
 		<text name="tc_help_settings_title" text="Instellingen" />
 		<text name="tc_help_settings_1" text="De instellingen van de mod vind je op de instellingenpagina van het spel, onder De Aannemer. Alleen de host of een beheerder kan de meeste instellingen wijzigen, en ze gelden voor iedereen op de server." />
 		<text name="tc_help_settings_2_title" text="Bedrijf" />
-		<text name="tc_help_settings_2" text="Het salaris per baan bepaalt hoeveel nieuwe aanbiedingen betalen (100% is de helft van het contractloon in het basisspel); bedrijfskosten zoals verzekeringen, trainingen, claims en boetes schalen mee, maar het personeelssalaris niet. Te late/onbetaalde facturen schakelt klanten die te laat betalen in of uit. Willekeurige gebeurtenissen kunnen Normaal, Zeldzaam of Uit zijn. Veldwerk bepaalt hoeveel van een veld een klus moet bewerken om als voltooid te tellen (standaard 98%, net als in de contracten van het basisspel)." />
+		<text name="tc_help_settings_2" text="Het salaris per baan bepaalt hoeveel nieuwe aanbiedingen betalen (100% is 80% van het contractloon in het basisspel); bedrijfskosten zoals verzekeringen, trainingen, claims en boetes schalen mee, maar het personeelssalaris niet. Te late/onbetaalde facturen schakelt klanten die te laat betalen in of uit. Willekeurige gebeurtenissen kunnen Normaal, Zeldzaam of Uit zijn. Veldwerk bepaalt hoeveel van een veld een klus moet bewerken om als voltooid te tellen (standaard 98%, net als in de contracten van het basisspel)." />
 		<text name="tc_help_settings_3_title" text="Mensen" />
 		<text name="tc_help_settings_3" text="De stijl van de personeelsnamen bepaalt waar de namen van nieuwe medewerkers vandaan komen. Lokale landbouw bepaalt hoeveel kandidaten grote tractoren hebben bestuurd: grootschalige akkerbouw past bij grote kaarten in Noord-Amerikaanse stijl, waar je ze het meest nodig hebt (ze vragen meer loon). Pensioenregeling voor boeren (standaard uitgeschakeld) stelt boeren in staat met pensioen te gaan en hun boerderij over te dragen. De loonregeling voor uitzendkrachten bepaalt wat een uitzendkracht van het uitzendbureau kost, als een veelvoud van het marktconform tarief voor hun vaardigheden (standaard 1,5x). Met het geavanceerde schadesysteem zijn er ook de gebruikelijke reparatiemarges voor reparatiezones en veldstoringen." />
 		<text name="tc_help_settings_4_title" text="Speciaal voor jou" />
@@ -2814,9 +2832,9 @@
 		<text name="tc_help_people_5_title" text="De community verandert" />
 		<text name="tc_help_people_5" text="Af en toe verkoopt een boer een veld aan een buurman. Met de instelling 'Boeren met pensioen' ingeschakeld, kan een boer ook met pensioen gaan en alles overdragen aan een opvolger, die begint met de helft van het vertrouwen dat je hebt opgebouwd." />
 		<text name="tc_help_relationships_title" text="Relaties" />
-		<text name="tc_help_relationships_1" text="De relatie van elke boer met jou is hun eigen beoordeling, gebaseerd op jouw omgang met hen: Uitstekend, Goed, Neutraal, Slecht of Ruzie. Het bepaalt hoe vaak ze je werk aanbieden en hoe ver ze bereid zijn te gaan tijdens onderhandelingen." />
+		<text name="tc_help_relationships_1" text="De relatie van elke boer met u is hun eigen kijk, op basis van uw zaken met hen: Uitstekend, Goed, Neutraal, Slecht of Ruzie. Het bepaalt hoe vaak ze u werk aanbieden en wat ze verwachten te betalen." />
 		<text name="tc_help_relationships_2_title" text="Wat het in beweging zet" />
-		<text name="tc_help_relationships_2" text="Goed werk bouwt het op, en slecht werk slijt het af. Mislukte opdrachten, afgewezen of genegeerde aanbiedingen, weglopen van een onderhandeling en het innen van openstaande schulden kosten je allemaal geld. Heb je een paar maanden niets met ze te maken, dan zakt het langzaam terug naar neutraal." />
+		<text name="tc_help_relationships_2" text="Goed werk bouwt het op, slecht werk ondermijnt het. Mislukte klussen, afgewezen of genegeerde aanbiedingen, offertes ver boven wat ze verwachtten en het innen van hun schulden kosten u, en een koopje maakt ze blij. Een paar maanden zonder zaken en het zakt terug naar neutraal." />
 		<text name="tc_help_relationships_3_title" text="Ruzie maken" />
 		<text name="tc_help_relationships_3" text="Een boer die ruzie met je heeft, biedt niets aan totdat het weer goed is, een beetje elke maand. Ze vertellen het ook aan de buren: de buren denken minder van je, en dat geldt ook voor de handel." />
 		<text name="tc_help_relationships_4_title" text="Klachten" />
@@ -2828,7 +2846,7 @@
 		<text name="tc_help_farmerYards_3_title" text="Aankleding" />
 		<text name="tc_help_farmerYards_3" text="Staanden en zitplaatsen op het erf van een boer zijn alleen voor die boer (host of beheerder)." />
 		<text name="tc_help_farmerYards_4_title" text="Praten met een boer" />
-		<text name="tc_help_farmerYards_4" text="Loop naar een boer op zijn erf, of die bij zijn machine wacht, en druk op de activeringsknop om te praten. Het eerste gesprek van elke dag verbetert zijn mening over jou een beetje, maar met kletsen alleen kom je niet verder dan Goed: daarboven kost het werk. Hij begint over een machine van hem of een klus die hij je heeft aangeboden (zeg ja om die meteen aan te nemen; voor een pech geef je nog steeds een prijs via de inbox), en je kunt één keer per dag vragen of er werk is. Een boer die ruzie met je heeft, heeft je niets te zeggen." />
+		<text name="tc_help_farmerYards_4" text="Loop naar een boer op zijn erf, of die bij zijn machine wacht, en druk op de activeringsknop om te praten. Het eerste gesprek van elke dag verbetert zijn mening over jou een beetje, maar met kletsen alleen kom je niet verder dan Goed: daarboven kost het werk. Hij begint over een machine van hem of een klus die hij je heeft aangeboden (zeg ja om een gunst of erfklus meteen aan te nemen; voor veldwerk en pech geef je een offerte via de inbox), en je kunt één keer per dag vragen of er werk is. Een boer die ruzie met je heeft, heeft je niets te zeggen." />
 		<text name="tc_help_farmerMachines_title" text="Machines van de boer" />
 		<text name="tc_help_farmerMachines_1" text="Elke boer heeft zijn eigen machines: tractoren, een maaidorser met maaidorser, een aanhanger en, bij een erf, een verreiker en een balenvork. Deze worden alleen gebruikt als er werk is, en het is elke keer dezelfde machine, alleen iets ouder." />
 		<text name="tc_help_farmerMachines_2_title" text="Modellen wijzigen" />
@@ -2907,7 +2925,7 @@
 		<text name="tc_help_repairContracts_2_title" text="Eerst inspecteren" />
 		<text name="tc_help_repairContracts_2" text="Inspecteer de machine (een gereedschapskist volstaat, of breng hem naar de werkplaats) om te achterhalen wat er mis is. Er kan niets anders aan de machine worden gedaan totdat er een prijs is overeengekomen. Op het tabblad Werkplaats worden vervolgens alle storingen weergegeven, de manieren om ze te verhelpen, of uw kit ze dekt en uw goedkoopste plan." />
 		<text name="tc_help_repairContracts_3_title" text="Offerte" />
-		<text name="tc_help_repairContracts_3" text="Kies 'Onderhandelen' over de offerte en kies uw marge. De klant gaat akkoord of neemt de machine mee. Een eerlijke prijs levert meer reputatie op; een hoge prijs kost wat, en een reputatie voor woekerprijzen betekent tijdelijk minder klanten." />
+		<text name="tc_help_repairContracts_3" text="Na de inspectie kiest u Offerte bij het aanbod en noemt u uw prijs, zoals bij elke klus (zie Prijzen en offertes): de marktprijs is de kosten plus uw gebruikelijke marge. De klant zegt ja of neemt de machine mee. Een naam als afzetter betekent een tijd minder klanten." />
 		<text name="tc_help_repairContracts_4_title" text="Het werk doen" />
 		<text name="tc_help_repairContracts_4" text="De checklist op het tabblad Werkplaats laat zien wat er nog moet gebeuren. De klus is geklaard en betaald zodra alle gebreken waarmee de machine binnenkwam zijn verholpen (of alles op de servicelijst is gedaan) vóór de vervaldatum, en de eigenaar de machine een uur later komt ophalen. Een machine die in slechtere staat wordt achtergelaten dan waarin hij binnenkwam, wordt niet betaald en de eigenaar kan een claim indienen. Ze controleren de machine opnieuw wanneer ze hem meenemen: een machine die na de klus is gestript, kost dezelfde reputatie en mogelijk een claim, hoewel de betaling blijft staan. Het monteren van gebruikte of aftermarket onderdelen, of goedkopere oliën, filters en accu's dan waarmee de machine binnenkwam, kan een paar dagen later worden ontdekt en kost wat reputatie." />
 		<text name="tc_help_repairContracts_5_title" text="Oude onderdelen" />

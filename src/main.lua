@@ -159,7 +159,7 @@ source(TheContractor.dir .. "src/gui/TCWardrobe.lua")
 source(TheContractor.dir .. "src/gui/TCEditPersonDialog.lua")
 source(TheContractor.dir .. "src/gui/TCParkingSlotDialog.lua")
 source(TheContractor.dir .. "src/gui/TCJobDetailsDialog.lua")
-source(TheContractor.dir .. "src/gui/TCRepairQuoteDialog.lua")
+source(TheContractor.dir .. "src/gui/TCQuoteDialog.lua")
 source(TheContractor.dir .. "src/gui/TCAuctionLotDialog.lua")
 source(TheContractor.dir .. "src/gui/TCShowEntryDialog.lua")
 source(TheContractor.dir .. "src/gui/TCDevDialog.lua")
@@ -167,7 +167,7 @@ source(TheContractor.dir .. "src/gui/TCFaceAgeDialog.lua")
 source(TheContractor.dir .. "src/hud/TCInboxHUD.lua")
 source(TheContractor.dir .. "src/business/Settings.lua")
 source(TheContractor.dir .. "src/business/Reputation.lua")
-source(TheContractor.dir .. "src/business/Negotiation.lua")
+source(TheContractor.dir .. "src/business/Quotes.lua")
 source(TheContractor.dir .. "src/business/Job.lua")
 source(TheContractor.dir .. "src/business/Jobs.lua")
 source(TheContractor.dir .. "src/business/JobGeneration.lua")
@@ -266,7 +266,6 @@ source(TheContractor.dir .. "src/events/TCCalendarChangedEvent.lua")
 source(TheContractor.dir .. "src/events/TCCalendarHistoryEvent.lua")
 source(TheContractor.dir .. "src/events/TCConsoleEvent.lua")
 source(TheContractor.dir .. "src/events/TCRespondToJobOfferEvent.lua")
-source(TheContractor.dir .. "src/events/TCCounterOfferEvent.lua")
 source(TheContractor.dir .. "src/events/TCJobNegotiationUpdatedEvent.lua")
 source(TheContractor.dir .. "src/events/TCPurchaseAdvertisingEvent.lua")
 source(TheContractor.dir .. "src/events/TCAdvertisingStateChangedEvent.lua")
@@ -339,7 +338,7 @@ source(TheContractor.dir .. "src/events/TCBaleWrongStationEvent.lua")
 source(TheContractor.dir .. "src/events/TCParkingSlotFilterEvent.lua")
 source(TheContractor.dir .. "src/events/TCRepairZoneFilterEvent.lua")
 source(TheContractor.dir .. "src/events/TCStandingSpotFilterEvent.lua")
-source(TheContractor.dir .. "src/events/TCRepairQuoteEvent.lua")
+source(TheContractor.dir .. "src/events/TCQuoteEvent.lua")
 source(TheContractor.dir .. "src/events/TCRandomEventIncidentEvent.lua")
 source(TheContractor.dir .. "src/events/TCYardOverrideEvent.lua")
 source(TheContractor.dir .. "src/events/TCYardSpotsEvent.lua")
@@ -650,7 +649,7 @@ function TheContractor:loadMap()
     -- 093: the Jobs tab's Job details.
     TCJobDetailsDialog.register()
     -- 102: pricing an inspected ADS repair contract.
-    TCRepairQuoteDialog.register()
+    TCQuoteDialog.register()
     -- 138: an auction lot's card.
     TCAuctionLotDialog.register()
     -- 167: the show's entry form.
@@ -921,6 +920,9 @@ function TheContractor:resolveSavedVehicles()
     -- 114: the yards' standing spots, worked out on the server and synced.
     self.Yards:setUp()
     self.Farmers:setUp()
+    -- 214: after Farmers, whose customers and frugality an offer's numbers
+    -- come from.
+    self.Jobs:setUpSavedQuotes()
 end
 
 -- Appended onto FSBaseMission.saveSavegame (see installSaveHook below), so

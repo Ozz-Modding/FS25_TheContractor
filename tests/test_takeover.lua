@@ -11,7 +11,6 @@ local function setup()
     TheContractor = { SaveKey = "TheContractor" }
     FinanceStats = { statNames = {}, statNameToIndex = {} }
     MoneyType = { LAST_ID = 0, register = function(name) return name end }
-    TheContractorNegotiation = { rollInitialEagerness = function() return 1 end }
     TCJobConsequences = {
         saveToXML = function() end,
         loadFromXML = function() end,

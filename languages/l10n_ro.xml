@@ -15,8 +15,8 @@
 		<text name="tc_setting_adsWorkshopMargin" text="Marginea zonei de reparații" />
 		<text name="tc_setting_adsFieldMargin" text="Marja pentru defecțiuni pe câmp" />
 		<text name="tc_toolTip_nameStyle" text="De unde provin numele candidaților la locuri de muncă noi și ale administratorilor de birou. Mix european și Mixt alegeți un stil diferit pentru fiecare persoană. Personalul pe care îl aveți deja își păstrează numele." />
-		<text name="tc_toolTip_adsWorkshopMargin" text="Marja dvs. obișnuită pentru reparațiile și serviciile Sistemului Avansat de Daune în zonele dvs. de reparații, pe lângă costul celei mai ieftine reparații (piese și manoperă). Dialogul de Negociere începe aici, iar clienții vă evaluează prețul în funcție de acesta: mai puțin câștigă mai multă reputație, mult peste costul reputației." />
-		<text name="tc_toolTip_adsFieldMargin" text="Marja dvs. obișnuită pentru Sistemul Avansat de Daune se defalcă pe teren, pe lângă costul celei mai ieftine reparații (piese și manoperă). Dialogul de Negociere începe aici, iar clienții vă evaluează prețul în funcție de acesta: mai puțin câștigă mai multă reputație, mult peste costul reputației." />
+		<text name="tc_toolTip_adsWorkshopMargin" text="Marja ta obișnuită la reparațiile și reviziile Advanced Damage System din zonele tale de reparații, peste costul celei mai ieftine reparații (piese și manoperă). Împreună cu costul formează prețul pieței, de la care pornesc ofertele tale." />
+		<text name="tc_toolTip_adsFieldMargin" text="Marja ta obișnuită la defecțiunile Advanced Damage System de pe câmp, peste costul celei mai ieftine reparații (piese și manoperă). Împreună cu costul formează prețul pieței, de la care pornesc ofertele tale." />
 		<text name="tc_setting_farmerRetirements" text="Pensionarea fermierilor" />
 		<text name="tc_toolTip_farmerRetirements" text="Activat: din când în când, un fermier se pensionează, iar o persoană nouă preia ferma sa, cu terenul, curtea, utilajele și locurile de muncă disponibile pentru ea, la jumătate din relația dvs. cu vechiul fermier. Fermierii pe care i-ați redenumit sau editat se pot pensiona și sunt înlocuiți definitiv. Dezactivat: fermierii nu se pensionează niciodată singuri." />
 		<text name="tc_setting_staffBreaks" text="Pauze pentru personal" />
@@ -63,7 +63,7 @@
 		<text name="tc_nameStyle_polish" text="Polonez" />
 		<text name="tc_nameStyle_european" text="Mix european" />
 		<text name="tc_nameStyle_all" text="Mixt" />
-		<text name="tc_toolTip_jobPayRate" text="Scalează salariul oferit de noul contract. 100% este jumătate din salariul contractual de bază. Locurile de muncă deja oferite sau acceptate își păstrează prețul. Costurile de afaceri (asigurări, abonamente, instruire, daune și amenzi) se scalează odată cu acesta; salariile personalului nu." />
+		<text name="tc_toolTip_jobPayRate" text="Scalează salariul oferit de noul contract. 100% este 80% din salariul contractual de bază. Locurile de muncă deja oferite sau acceptate își păstrează prețul. Costurile de afaceri (asigurări, abonamente, instruire, daune și amenzi) se scalează odată cu acesta; salariile personalului nu." />
 		<text name="tc_header_inbox" text="Inbox" />
 		<text name="tc_header_jobs" text="Lucrări" />
 		<text name="tc_header_staff" text="Persoane" />
@@ -82,7 +82,6 @@
 		<text name="tc_logoTip_readme" text="%s în primul folder explică dimensiunile imaginilor, formatele și designul semnelor." />
 		<text name="tc_logoTip_showing" text="Se afișează acum: %s" />
 		<text name="tc_logoTip_placeholder" text="sigla substituentă" />
-		<text name="tc_inbox_negotiationHeading" text="Negociere" />
 		<text name="tc_detail_nextRank" text="Următorul rang" />
 		<text name="tc_detail_advertising" text="Publicitate" />
 		<text name="tc_detail_salaryBill" text="Factură salarială" />
@@ -387,6 +386,7 @@
 		<text name="tc_inbox_columnEquipment" text="Echipament." />
 		<text name="tc_inbox_acceptButton" text="Acceptă" />
 		<text name="tc_inbox_declineButton" text="Refuzează" />
+		<text name="tc_inbox_quoteButton" text="Ofertează" />
 		<text name="tc_inbox_chip_message" text="Mesaj" />
 		<text name="tc_inbox_chip_job" text="Lucrare" />
 		<text name="tc_inbox_chip_feedback" text="Feedback" />
@@ -400,15 +400,8 @@
 		<text name="tc_inbox_chip_admin" text="Administrator" />
 		<text name="tc_inbox_equipmentYes" text="Da" />
 		<text name="tc_inbox_equipmentNo" text="Nu" />
-		<text name="tc_inbox_counterButton" text="Contraofertă" />
-		<text name="tc_inbox_counterPrompt" text="Au oferit %s. Introduceți prețul contraofertei:" />
-		<text name="tc_inbox_counterInvalid" text="Introduceți un preț valid pentru contraofertă." />
-		<text name="tc_inbox_negotiationAccepted" text="Ofertă! Au acceptat %s." />
-		<text name="tc_inbox_negotiationDeclined" text="Au renunțat la negociere." />
-		<text name="tc_inbox_negotiationCountered" text="Nu vor face %s, dar vor face %s." />
-		<text name="tc_inbox_negotiationHolding" text="Nu vor merge mai sus de %s." />
 		<text name="tc_inbox_jobAcceptedInfo" text="Loc de muncă acceptat: %s pe Câmpul %s pentru %s." />
-		<text name="tc_inbox_jobRejectedInfo" text="Negocierea a eșuat: au renunțat la %s pe Câmpul %s." />
+		<text name="tc_inbox_jobRejectedInfo" text="Au refuzat oferta ta pentru %s pe câmpul %s." />
 		<text name="tc_inbox_dismissButton" text="Închide" />
 		<text name="tc_calendar_yearLabel" text="An %d" />
 		<text name="tc_calendar_columnJobType" text="Tip" />
@@ -615,7 +608,7 @@
 		<text name="tc_wordGetsRound_bodyNoNeighbours" text="%s s-a certat cu tine și a spus oricui vrea să asculte. Zvonul s-a răspândit în industrie." />
 		<text name="tc_reputationTip_title" text="Reputație și relații" />
 		<text name="tc_reputationTip_reputation" text="Reputația este ceea ce crede zona despre compania ta. Munca bună o construiește, iar locurile de muncă ratate, cererile de despăgubire și accidentele o slăbesc. Nu se estompează. Aduce mai multe oferte, câmpuri de producție mai mari și tarife mai bune și deblochează anunțuri mai importante." />
-		<text name="tc_reputationTip_relationship" text="O relație este ceea ce crede un client despre tine, din propriile tale interacțiuni cu el. Munca bună o construiește, iar locurile de muncă ratate și ofertele refuzate sau ignorate o epuizează. Fără repetiții, aceasta se întoarce la neutru. Aceasta decide cât de des îți oferă de lucru și cât de departe vor merge atunci când negociezi. Un client care s-a certat cu tine nu oferă nimic până când situația nu se repară." />
+		<text name="tc_reputationTip_relationship" text="O relație este ce crede un client despre tine, din afacerile voastre. Munca bună o clădește, iar lucrările ratate, ofertele refuzate sau ignorate și prețurile mult peste ce aștepta o rod. Fără lucrări repetate revine la neutru. Ea decide cât de des îți oferă de lucru și cât se așteaptă să plătească. Un client cu care te-ai certat nu oferă nimic până nu se repară." />
 		<text name="tc_staff_columnName" text="Nume" />
 		<text name="tc_staff_columnWorkSpeed" text="Viteză" />
 		<text name="tc_staff_columnBestSkills" text="Cea mai bună abilitate" />
@@ -1462,7 +1455,6 @@
 		<text name="tc_repair_acceptedInfo" text="Clientul este de acord: %s pentru %s. Reparați-o în atelier: fila Atelier are o listă de verificare cu ceea ce a mai rămas." />
 		<text name="tc_repair_acceptedInfo_maintenance" text="Clientul este de acord: %s pentru %s. Reparați-o în atelier: fila Atelier are o listă de verificare cu ceea ce a mai rămas." />
 		<text name="tc_repair_rejectedInfo" text="Clientul a refuzat oferta dvs. și a luat %s în altă parte." />
-		<text name="tc_repair_negotiateButton" text="Negociere" />
 		<text name="tc_repair_priceToAgree" text="A fi de acord" />
 		<text name="tc_repair_inspectionHeading" text="Inspecție" />
 		<text name="tc_repair_kitHeading" text="Kit" />
@@ -1504,9 +1496,9 @@
 		<text name="tc_repair_subcontractWarning" text="Kit lipsă: %s. Defecțiunile pentru care este necesar ar merge la un dealer, la prețul lor." />
 		<text name="tc_repair_replaceOnlyWarning" text="Înlocuiți doar fără %s: acele defecțiuni nu pot fi reparate cu kitul dvs., așa că piesele lor costă mai mult decât cea mai ieftină reparație." />
 		<text name="tc_breakdown_noKitWarning" text="Kit lipsă: %s. Un atelier mobil angajat ar trebui să îl repare, la prețul lor." />
-		<text name="tc_repair_pendingInspect" text="Inspectați mașina pentru a afla ce este în neregulă: o trusă de scule este suficientă sau aduceți-o în atelierul dvs. Nimic altceva nu se poate face până când clientul nu a convenit asupra unui preț. Apoi alegeți Negociere pe oferta din Inbox." />
-		<text name="tc_repair_pendingInspect_breakdown" text="Mergeți și inspectați-o acolo unde se află pentru a afla ce este în neregulă. Nimic altceva nu se poate face până când clientul nu a convenit asupra unui preț. Apoi alegeți Negociere pe oferta din Inbox, înainte de sfârșitul zilei." />
-		<text name="tc_repair_pendingInspected" text="Inspectată. Mai jos: fiecare defecțiune, toate modalitățile de remediere și dacă kitul dvs. o acoperă, apoi cel mai ieftin plan al dvs. Pentru a oferi clientului o ofertă, alegeți Negociază oferta din Inbox." />
+		<text name="tc_repair_pendingInspect" text="Inspectează utilajul ca să afli ce are: ajunge o trusă de scule sau adu-l în atelier. Nu se poate face nimic altceva până când clientul nu acceptă un preț. Apoi alege Ofertează la oferta din Inbox." />
+		<text name="tc_repair_pendingInspect_breakdown" text="Mergi și inspectează-l pe loc ca să afli ce are. Nu se poate face nimic altceva până când clientul nu acceptă un preț. Apoi alege Ofertează la oferta din Inbox, înainte să se termine ziua." />
+		<text name="tc_repair_pendingInspected" text="Inspectat. Mai jos: fiecare defect, toate modurile de reparare și dacă echipamentul tău le acoperă, apoi planul tău cel mai ieftin. Ca să preiei lucrarea, alege Ofertează la oferta din Inbox." />
 		<text name="tc_repair_hours" text="%.1f h" />
 		<text name="tc_repair_handTools" text="Scule manuale" />
 		<text name="tc_repair_optionPart" text="piesă %s" />
@@ -1519,17 +1511,12 @@
 		<text name="tc_repair_planSubcontract" text="Subcontractat" />
 		<text name="tc_repair_planMissing" text="Să facem totul intern" />
 		<text name="tc_repair_planCost" text="Piese și salarii" />
-		<text name="tc_repair_planBenchmarkPrice" text="Preț la prețul obișnuit %d%%" />
-		<text name="tc_repair_planBenchmarkProfit" text="Profit la prețul obișnuit %d%%" />
 		<text name="tc_repair_planAgreedPrice" text="Preț convenit" />
 		<text name="tc_repair_planAgreedProfit" text="Profit la prețul convenit" />
-		<text name="tc_repair_reactionShort_fair" text="corect" />
-		<text name="tc_repair_reactionShort_steep" text="piperat" />
-		<text name="tc_repair_reactionShort_ripOff" text="o înșelătorie" />
+		<text name="tc_repair_planGoingRateProfit" text="Profit la prețul pieței" />
 		<text name="tc_repair_overchargingNotice" text="Se zvonește că taxați prea mult pentru reparații. Tot mai puțini clienți își vor aduce mașinile la dumneavoastră în următoarele %d luni." />
 		<text name="tc_repairQuote_titleDefault" text="Cotație" />
 		<text name="tc_repairQuote_title" text="Cotație: %s" />
-		<text name="tc_repairQuote_marginLabel" text="Marjă" />
 		<text name="tc_repairQuote_sectionWork" text="Lucrarea" />
 		<text name="tc_repairQuote_wagesLabel" text="Salarii" />
 		<text name="tc_repairQuote_wagesValue" text="%s (%.1f h la %s/h)" />
@@ -1550,12 +1537,36 @@
 		<text name="tc_repairQuote_profitLabel" text="Est. profit" />
 		<text name="tc_repairQuote_profitValue" text="%s (înainte de salarii)" />
 		<text name="tc_repairQuote_customerLabel" text="Client" />
-		<text name="tc_repairQuote_reactionValue" text="Marja dvs. obișnuită este %d%%" />
-		<text name="tc_repairQuote_reaction_minimum" text="Corect" />
-		<text name="tc_repairQuote_reaction_fair" text="Corect" />
-		<text name="tc_repairQuote_reaction_steep" text="Abrupt" />
-		<text name="tc_repairQuote_reaction_ripOff" text="Escrocherie" />
 		<text name="tc_repairQuote_send" text="Cotație de preț" />
+		<text name="tc_quote_goingRateLabel" text="Prețul pieței" />
+		<text name="tc_quote_goingRateRepair" text="%s (cost + %d%%)" />
+		<text name="tc_quote_stepLabel" text="Oferta ta" />
+		<text name="tc_quote_urgencyLabel" text="Urgență" />
+		<text name="tc_quote_urgencyNone" text="Niciuna" />
+		<text name="tc_quote_urgentChip" text="Urgent" />
+		<text name="tc_quote_urgency_breakdown" text="Defect în mijlocul lucrului" />
+		<text name="tc_quote_urgency_deadline" text="Necesar curând" />
+		<text name="tc_quote_familiarity_newCustomer" text="Client nou" />
+		<text name="tc_quote_familiarity_known" text="Cunoscut" />
+		<text name="tc_quote_familiarity_regular" text="Client fidel" />
+		<text name="tc_quote_read_bargain" text="Probabil chilipir" />
+		<text name="tc_quote_read_fair" text="Probabil corect" />
+		<text name="tc_quote_read_firm" text="Probabil ferm" />
+		<text name="tc_quote_read_steep" text="Probabil piperat" />
+		<text name="tc_quote_read_ripOff" text="Probabil jaf" />
+		<text name="tc_quote_band_bargain" text="Chilipir" />
+		<text name="tc_quote_band_fair" text="Corect" />
+		<text name="tc_quote_band_firm" text="Ferm" />
+		<text name="tc_quote_band_steep" text="Piperat" />
+		<text name="tc_quote_band_ripOff" text="Jaf" />
+		<text name="tc_quote_bandTip_title" text="Cum văd clienții un preț" />
+		<text name="tc_quote_bandTip_line" text="%s: %s" />
+		<text name="tc_quote_bandTip_bargain" text="mult sub ce se așteptau. Mereu acceptat, îi bucură și aduce cea mai multă reputație." />
+		<text name="tc_quote_bandTip_fair" text="cam cât se așteptau. Mereu acceptat." />
+		<text name="tc_quote_bandTip_firm" text="puțin peste. De obicei acceptat, dar observă." />
+		<text name="tc_quote_bandTip_steep" text="mult peste. Pot refuza, și oricum își vor aminti." />
+		<text name="tc_quote_bandTip_ripOff" text="mult prea mult. Puțini vor plăti, te costă reputație și îi supără." />
+		<text name="tc_quote_bandTip_read" text="Eticheta este impresia ta despre acest client și nu flatează niciodată: cu cât îl cunoști mai bine, cu atât e mai exactă. Un client grăbit plătește mai mult decât ar vrea." />
 		<text name="tc_repair_detailMachine" text="Mașină" />
 		<text name="tc_repair_detailWork" text="Lucrare" />
 		<text name="tc_repair_detailTools" text="Echipament" />
@@ -1579,8 +1590,7 @@
 		<text name="tc_workshop_emptyPending" text="Nicio ofertă nu așteaptă. Clienții își aduc mașinile în zonele de reparații, iar defecțiunile vin de pe câmpuri." />
 		<text name="tc_workshop_sectionOptions" text="Modalități de a repara problema" />
 		<text name="tc_workshop_sectionPlan" text="Planul tău cel mai ieftin" />
-		<text name="tc_workshop_margin" text="Marjă" />
-		<text name="tc_workshop_marginValue" text="%d%% (obișnuit %d%%): %s" />
+		<text name="tc_workshop_margin" text="Față de prețul pieței" />
 		<text name="tc_workshop_priceReputation" text="Reputație pentru preț" />
 		<text name="tc_workshop_reputation" text="Reputație" />
 		<text name="tc_workshop_sectionChecklist" text="Listă de verificare" />
@@ -2464,7 +2474,7 @@
 		<text name="tc_logbook_used" text="Folosit" />
 		<text name="tc_logbook_usedValue" text="%s (%s)" />
 		<text name="tc_logbook_agreedPrice" text="Preț convenit" />
-		<text name="tc_logbook_agreedFromOffered" text="%s (oferit %s)" />
+		<text name="tc_logbook_agreedFromOffered" text="%s (prețul pieței %s)" />
 		<text name="tc_logbook_invoice" text="Factură" />
 		<text name="tc_logbook_notInvoiced" text="Nefacturat" />
 		<text name="tc_logbook_fuel" text="Combustibil" />
@@ -2573,17 +2583,25 @@
 		<text name="tc_help_offers_title" text="Oferte de muncă și Inbox-ul" />
 		<text name="tc_help_offers_1" text="Ofertele de muncă ajung în Inbox, cu o notificare. Fiecare arată câmpul, ce trebuie făcut, când este scadent, prețul și clientul. Ofertele sunt potrivite cu mașinile pe care le dețineți, iar lista Echipamente necesare indică dacă le aveți pe fiecare. Recoltarea apare mai des decât alte lucrări cât timp există culturi de adunat." />
 		<text name="tc_help_offers_2_title" text="Răspunsul la o ofertă" />
-		<text name="tc_help_offers_2" text="Acceptarea, refuzarea sau o contraofertă. Lăsarea unei oferte să expire sau refuzarea ei distruge relația cu clientul respectiv." />
-		<text name="tc_help_offers_3_title" text="Negocierea" />
-		<text name="tc_help_offers_3" text="O contraofertă poate fi acceptată, întâmpinată cu o contraofertă proprie sau se poate încheia discuțiile. Dacă insisti prea tare, ei pleacă. Un client care are o părere bună despre tine cedează mai mult teren." />
+		<text name="tc_help_offers_2" text="Alege Ofertează ca să-ți propui prețul (vezi Prețuri și oferte) sau refuz-o. O lucrare cu preț fix se acceptă așa cum e. Dacă lași o ofertă să expire sau o refuzi, relația cu acel client are de suferit." />
 		<text name="tc_help_offers_4_title" text="Rezervat din timp" />
 		<text name="tc_help_offers_4" text="Unele oferte sunt pentru culturi care nu sunt încă gata, cum ar fi o recoltă. Acestea arată ziua în care poate începe lucrul și nu pot fi alocate înainte de această dată." />
 		<text name="tc_help_offers_5_title" text="Mesaje" />
 		<text name="tc_help_offers_5" text="Mesajele te întreabă ceva: o reînnoire a asigurării, o cerere de concediu, o revizuire a salariului, o reclamație. Fiecare are propriile butoane. Majoritatea au o dată limită de răspuns; lăsarea uneia fără răspuns are un rezultat propriu, pe care mesajul îl explică." />
+		<text name="tc_help_pricing_title" text="Prețuri și oferte" />
+		<text name="tc_help_pricing_1" text="Fiecare ofertă vine cu prețul pieței, cât valorează de obicei lucrarea, dar prețul îl oferi tu: alege Ofertează și spune-l, de la 15% sub prețul pieței până la 30% peste, iar clientul răspunde o singură dată: da sau merge în altă parte. Prețul pieței în sine i se pare mereu corect. O reparație se ofertează după inspecție. Lucrările pentru primărie, favorurile, lucrările din curte, alimentările și inspecțiile au preț fix, de acceptat sau de refuzat." />
+		<text name="tc_help_pricing_2_title" text="Cum o văd" />
+		<text name="tc_help_pricing_2" text="Fiecare client are propria idee despre un preț corect și îl vede pe al tău, față de ea, ca Chilipir, Corect, Ferm, Piperat sau Jaf. Chilipirul și Corectul sunt mereu acceptate. Fermul de obicei, Piperatul poate nu, iar Jaful îl plătesc puțini. Un fermier zgârcit se așteaptă să plătească mai puțin decât unul darnic, iar un nume bun în breaslă sau la el ridică ce așteaptă." />
+		<text name="tc_help_pricing_3_title" text="Citirea clientului" />
+		<text name="tc_help_pricing_3" text="Eticheta din fereastra de ofertă este impresia ta despre cum îți vor vedea prețul. Cu cât îi cunoști mai bine, din lucrări făcute pentru ei și o relație bună, cu atât e mai exactă. Poate subaprecia un preț, dar nu-l flatează niciodată." />
+		<text name="tc_help_pricing_4_title" text="Grăbiți" />
+		<text name="tc_help_pricing_4" text="Eticheta Urgent înseamnă că sunt la ananghie: defect în mijlocul lucrului sau lucrarea e necesară curând. Vor plăti mai mult decât ar vrea, dar își amintesc cât le-ai cerut." />
+		<text name="tc_help_pricing_5_title" text="Ce face prețul tău" />
+		<text name="tc_help_pricing_5" text="Reputația depinde de prețul tău față de prețul pieței: un chilipir aduce până la jumătate în plus, iar un jaf te costă. Părerea clientului despre tine depinde de prețul tău față de ce aștepta, fie că l-a acceptat, fie că l-a refuzat. Faima de a cere prea mult în atelier înseamnă și mai puțini clienți o vreme." />
 		<text name="tc_help_settings_title" text="Setări" />
 		<text name="tc_help_settings_1" text="Setările modului se află pe pagina de Setări a jocului, sub Antreprenorul. Doar gazda sau un administrator le poate modifica pe majoritatea și se aplică tuturor celor de pe server." />
 		<text name="tc_help_settings_2_title" text="Afaceri" />
-		<text name="tc_help_settings_2" text="Rata de plată a locurilor de muncă se modifică conform ofertelor noi (100% este jumătate din salariul contractual din jocul de bază); costurile de afaceri, cum ar fi asigurarea, instruirea, daunele și amenzile, se modifică odată cu aceasta, dar salariile personalului nu. Facturile întârziate/neplătite activează sau dezactivează plățile întârziate ale clienților. Evenimentele aleatorii pot fi Normale, Rare sau Dezactivate. Munca pe teren efectuată la [numele] setează cât de mult din câmp trebuie acoperit de o lucrare pentru a fi considerată finalizată (98% în mod implicit, conform contractelor din jocul de bază)." />
+		<text name="tc_help_settings_2" text="Rata de plată a locurilor de muncă se modifică conform ofertelor noi (100% este 80% din salariul contractual din jocul de bază); costurile de afaceri, cum ar fi asigurarea, instruirea, daunele și amenzile, se modifică odată cu aceasta, dar salariile personalului nu. Facturile întârziate/neplătite activează sau dezactivează plățile întârziate ale clienților. Evenimentele aleatorii pot fi Normale, Rare sau Dezactivate. Munca pe teren efectuată la [numele] setează cât de mult din câmp trebuie acoperit de o lucrare pentru a fi considerată finalizată (98% în mod implicit, conform contractelor din jocul de bază)." />
 		<text name="tc_help_settings_3_title" text="Oameni" />
 		<text name="tc_help_settings_3" text="Stilul numelor personalului alege de unde provin numele noilor angajați. Agricultura locală stabilește câți candidați au condus tractoare mari: Terenurile arabile la scară largă se potrivesc hărților mari în stil nord-american, unde aveți cea mai mare nevoie de ele (cer salarii mai mari). Pensionarea fermierilor (dezactivată în mod implicit) permite fermierilor să se pensioneze și să-și predea ferma. Plata temporară a agenției stabilește costul unui angajat temporar de la agenție, ca multiplu al ratei de piață pentru abilitățile sale (1,5x în mod implicit). Cu Sistemul Avansat de Daune există și marjele obișnuite de reparații, pentru zonele de reparații și defecțiunile pe câmp." />
 		<text name="tc_help_settings_4_title" text="Doar pentru tine" />
@@ -2814,9 +2832,9 @@
 		<text name="tc_help_people_5_title" text="Comunitatea se schimbă" />
 		<text name="tc_help_people_5" text="Din când în când, un fermier lasă un câmp unui vecin. Cu setarea „Pensionare fermieri” activată, un fermier se poate pensiona și preda totul unui succesor, care începe cu jumătate din încrederea pe care ai construit-o tu." />
 		<text name="tc_help_relationships_title" text="Relații" />
-		<text name="tc_help_relationships_1" text="Relația fiecărui fermier cu tine este propria lor perspectivă, bazată pe relațiile tale cu ei: Excelentă, Bună, Neutră, Slabă sau Dezamăgită. Aceasta decide cât de des îți oferă de lucru și cât de departe vor avansa atunci când negociezi." />
+		<text name="tc_help_relationships_1" text="Relația fiecărui fermier cu tine este propria lui părere, din afacerile voastre: Excelent, Bun, Neutru, Slab sau Nu s-au descurcat. Ea decide cât de des îți oferă de lucru și cât se așteaptă să plătească." />
 		<text name="tc_help_relationships_2_title" text="Ce o mișcă" />
-		<text name="tc_help_relationships_2" text="Munca bună o construiește, iar munca slabă o epuizează. Locurile de muncă eșuate, ofertele refuzate sau ignorate, ieșirea dintr-o negociere și urmărirea datoriilor, toate te costă. Dacă treci câteva luni fără să ai de-a face cu ei, începe să revină la neutru." />
+		<text name="tc_help_relationships_2" text="Munca bună o clădește, cea slabă o roade. Lucrările ratate, ofertele refuzate sau ignorate, prețurile mult peste ce așteptau și urmărirea datoriilor lor te costă, iar un chilipir îi bucură. Câteva luni fără afaceri și începe să revină spre neutru." />
 		<text name="tc_help_relationships_3_title" text="Certuri" />
 		<text name="tc_help_relationships_3" text="Un fermier care s-a certat cu tine nu oferă nimic până când situația nu se repară, câte puțin în fiecare lună. Le spune și vecinilor: cei din apropiere te consideră mai puțin bun, la fel și comerțul." />
 		<text name="tc_help_relationships_4_title" text="Reclamații" />
@@ -2828,7 +2846,7 @@
 		<text name="tc_help_farmerYards_3_title" text="Îmbrăcarea" />
 		<text name="tc_help_farmerYards_3" text="Locurile în picioare și scaunele amplasate în curtea unui fermier sunt pentru acel fermier (doar gazdă sau administrator)." />
 		<text name="tc_help_farmerYards_4_title" text="Vorbește cu un fermier" />
-		<text name="tc_help_farmerYards_4" text="Mergeți la un fermier în curtea lui, sau care așteaptă lângă utilajul lui, și apăsați tasta de activare pentru a vorbi. Prima discuție din fiecare zi îi îmbunătățește puțin părerea despre dvs., dar doar din vorbă ajunge cel mult la Bun: mai departe e nevoie de muncă. Vă va spune de un utilaj de-al lui sau de o lucrare pe care v-a oferit-o (spuneți da ca s-o acceptați pe loc; o defecțiune se evaluează tot din căsuța de mesaje), iar dvs. puteți întreba dacă e ceva de lucru, o dată pe zi. Un fermier certat cu dvs. nu are nimic să vă spună." />
+		<text name="tc_help_farmerYards_4" text="Mergeți la un fermier în curtea lui, sau care așteaptă lângă utilajul lui, și apăsați tasta de activare pentru a vorbi. Prima discuție din fiecare zi îi îmbunătățește puțin părerea despre dvs., dar doar din vorbă ajunge cel mult la Bun: mai departe e nevoie de muncă. Vă va spune de un utilaj de-al lui sau de o lucrare pe care v-a oferit-o (spuneți da ca să acceptați pe loc un favor sau o lucrare în curte; pentru lucrările pe câmp și defecțiuni faceți o ofertă din căsuța de mesaje), iar dvs. puteți întreba dacă e ceva de lucru, o dată pe zi. Un fermier certat cu dvs. nu are nimic să vă spună." />
 		<text name="tc_help_farmerMachines_title" text="Mașinile fermierilor" />
 		<text name="tc_help_farmerMachines_1" text="Fiecare fermier are propriile mașini: tractoare, o combină și o combină, o remorcă și, la o curte, un încărcător telescopic și o furcă pentru baloți. Acestea ies doar atunci când este nevoie de o lucrare și este aceeași mașină de fiecare dată, puțin mai veche." />
 		<text name="tc_help_farmerMachines_2_title" text="Schimbarea modelelor" />
@@ -2907,7 +2925,7 @@
 		<text name="tc_help_repairContracts_2_title" text="Inspectați mai întâi" />
 		<text name="tc_help_repairContracts_2" text="Inspectați mașina (o trusă de scule este suficientă sau aduceți-o în atelier) pentru a afla ce este în neregulă. Nu se poate face nimic altceva până când nu se convine asupra unui preț. Fila Atelier listează apoi fiecare defecțiune, modalitățile de remediere, dacă kitul dvs. o acoperă și cel mai ieftin plan." />
 		<text name="tc_help_repairContracts_3_title" text="Ofertă" />
-		<text name="tc_help_repairContracts_3" text="Alegeți Negociere la ofertă și alegeți marja. Clientul spune da sau ia mașina. Un preț corect câștigă mai multă reputație; unul mare costă pe unii, iar o reputație pentru supraprețuire înseamnă mai puțini clienți pentru o perioadă." />
+		<text name="tc_help_repairContracts_3" text="După inspecție, alege Ofertează la ofertă și spune-ți prețul, ca la orice lucrare (vezi Prețuri și oferte): prețul pieței este costul plus marja ta obișnuită. Clientul spune da sau își ia utilajul. Faima de a cere prea mult înseamnă mai puțini clienți o vreme." />
 		<text name="tc_help_repairContracts_4_title" text="Lucrarea se face" />
 		<text name="tc_help_repairContracts_4" text="Lista de verificare a filei Atelier arată ce a mai rămas. Lucrarea este terminată și plătită odată ce fiecare defecțiune cu care a venit este reparată (sau tot ce este pe o listă de service este reparat) înainte de data scadenței, iar proprietarul vine să o recupereze o oră mai târziu. O mașină lăsată mai proastă decât a venit nu este plătită și proprietarul poate face o reclamație. O verifică din nou pe măsură ce o iau: una demontată după ce este terminată costă aceeași reputație și poate o reclamație, deși plata este menținută. Montarea de piese uzate sau aftermarket, sau uleiuri, filtre și baterii mai ieftine decât cele cu care a venit, poate fi descoperită câteva zile mai târziu și costă o oarecare reputație." />
 		<text name="tc_help_repairContracts_5_title" text="Piese vechi" />

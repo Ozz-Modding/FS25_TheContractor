@@ -13,28 +13,26 @@
 -- up. Nothing runs while the queue is empty. Of the arrivals, KIND_WEIGHTS'
 -- share are a parts service: ADS's service kind with 116's targets (the
 -- battery and/or the air filter, entry.stockParts), otherwise an ordinary
--- service job, inspected, negotiated and charged for its labour.
+-- service job, inspected, quoted for and charged for its labour.
 --
--- 102: inspect, negotiate, then accept. ADS keeps the machine in its
+-- 102: inspect, then accept or quote (214). ADS keeps the machine in its
 -- inspection stage (inspections only) until we authorize it. Once it's
--- been inspected (TCADSRepairContracts.isInspected) the player picks a
--- margin in the Negotiate dialog: the price is the cheapest fix's cost
--- (ADS's parts plus its labour hours at LABOUR_RATE, getBaseCost) plus the
--- margin, never under MIN_PRICE (every margin that comes to MIN_PRICE is
--- one "minimum charge" option, which the customer always accepts and which
--- never costs reputation or counts as overcharging). The customer answers
--- once (proposeQuote): at or under their ceiling (rolled per offer) the
--- job's accepted at that price and ADS authorizes the work; over it they
--- take the machine away.
--- The margin against the setting (the benchmark) scales the completion
--- reputation (getMarginFactor), and finishing one far over it marks the
--- farm as overcharging for OVERCHARGE_MONTHS, which slows its workshop
--- arrivals. Missing tools never block anything: the dealer can always do
--- the work, at a price.
+-- been inspected (TCADSRepairContracts.isInspected) the player can take it
+-- at the going rate, the cheapest fix's cost (ADS's parts plus its labour
+-- hours at LABOUR_RATE, getBaseCost) plus the benchmark margin setting,
+-- never under MIN_PRICE, or quote a share over or under that like any job
+-- (TheContractorQuotes; every share that comes to MIN_PRICE is one "minimum
+-- charge" option, which the customer always accepts and which never costs
+-- reputation or counts as overcharging). Once it's agreed ADS authorizes
+-- the work; a refused quote and they take the machine away.
+-- Finishing one agreed over the top of Steep marks the farm as
+-- overcharging for OVERCHARGE_MONTHS, which slows its workshop arrivals.
+-- Missing tools never block anything: the dealer can always do the work,
+-- at a price.
 --
 -- The job (Jobs, job.workshop): fieldId 0 (a breakdown's field is
--- workshop.fieldId), no crew, offered -> accepted (through proposeQuote
--- only) -> completed or missed. It completes when ADS says done (its listener, plus a
+-- workshop.fieldId), no crew, offered -> accepted (once inspected) ->
+-- completed or missed. It completes when ADS says done (its listener, plus a
 -- pass after load and every day, since ADS's listener never fires for a
 -- status reached before the save). An accepted job that can't be worked
 -- after a load (machine gone, no ADS, no contract) ends then with no
@@ -120,7 +118,7 @@ TheContractorRepairContracts.ARRIVAL_CHANCE = 0.25
 TheContractorRepairContracts.ARRIVAL_HOURS = { 8, 15 }
 -- "parts" is a service of only ADS's stock parts (the battery and/or the
 -- air filter, as 116's favours are), but an ordinary service job otherwise:
--- inspected to find which, negotiated, labour charged. Without ADS's
+-- inspected to find which, quoted for, labour charged. Without ADS's
 -- targets or stock parts its share goes to the other two.
 TheContractorRepairContracts.PARTS_KIND = "parts"
 TheContractorRepairContracts.KIND_WEIGHTS = { repair = 50, maintenance = 30, parts = 20 }
@@ -137,36 +135,21 @@ TheContractorRepairContracts.FULL_DUE_DAYS_PER_PERIOD = 5
 -- 102: the price. The cost is the cheapest fix's, the one ADS's quote
 -- prices (a repair wherever one's allowed): its parts and materials, plus
 -- its labour hours at LABOUR_RATE (1x UK, scaleCost), since a repair in ADS
--- is labour only. The player adds a margin from 0 to MARGIN_MAX in
--- MARGIN_STEP steps, starting at the adsWorkshopMargin setting or
--- adsFieldMargin for a field breakdown (the benchmark). The quote itself
--- (the dealer's whole bill) is never shown.
+-- is labour only. The going rate (214) is that plus the adsWorkshopMargin
+-- setting, or adsFieldMargin for a field breakdown (the benchmark), and a
+-- quote is a share over or under it (TheContractorQuotes). The quote
+-- itself (the dealer's whole bill) is never shown.
 TheContractorRepairContracts.LABOUR_RATE = 60
-TheContractorRepairContracts.MARGIN_MAX = 2.0
-TheContractorRepairContracts.MARGIN_STEP = 0.05
 -- The least a job pays (base, before FS25_EconomyScale's factor): an
 -- inspection alone takes a couple of hours, however few the parts.
 TheContractorRepairContracts.MIN_PRICE = 750
--- The customer's ceiling, rolled per offer and never shown: this range
--- times the benchmark margin (80-120% at a 40% benchmark).
-TheContractorRepairContracts.REFUSAL_FACTOR = { 2.0, 3.0 }
--- Reputation by margin (getMarginFactor): { margin as a multiple of the
--- benchmark, reputation factor }, straight lines between, flat past the
--- last. Below 0 the job costs that share of its base reputation.
-TheContractorRepairContracts.MARGIN_FACTOR_POINTS = { { 0, 1.25 }, { 1, 1.0 }, { 2, 0 }, { 3, -0.5 } }
--- The least the benchmark counts as, so a 0% setting still has a curve.
-TheContractorRepairContracts.MIN_BENCHMARK = 0.05
--- What the Negotiate dialog calls a margin: fair up to the benchmark,
--- steep up to OVERCHARGE_MARGIN_FACTOR times it, a rip-off beyond.
--- Overcharging: a job finished at or over OVERCHARGE_MARGIN_FACTOR times
--- the benchmark marks the farm for OVERCHARGE_MONTHS (restarted by each
--- one), and while it lasts the farm's workshop arrivals (repair zones and
--- 101's breakdowns) come OVERCHARGE_ARRIVAL_FACTOR as often.
-TheContractorRepairContracts.OVERCHARGE_MARGIN_FACTOR = 1.75
+-- Overcharging: a job finished at a price over the top of Steep
+-- (TheContractorQuotes.isOvercharge) marks the farm for OVERCHARGE_MONTHS
+-- (restarted by each one), and while it lasts the farm's workshop arrivals
+-- (repair zones and 101's breakdowns) come OVERCHARGE_ARRIVAL_FACTOR as
+-- often.
 TheContractorRepairContracts.OVERCHARGE_MONTHS = 3
 TheContractorRepairContracts.OVERCHARGE_ARRIVAL_FACTOR = 0.5
--- tcDebug quoteOutcome's forced answers.
-TheContractorRepairContracts.QUOTE_OUTCOME = { ACCEPTED = "accepted", REFUSED = "refused" }
 
 -- Base reputation for a finished job, by kind and severity (1-3), before
 -- quality and speed: a service is routine, a repair more, and a field
@@ -259,8 +242,6 @@ function TheContractorRepairContracts.new()
     -- 102, server, saved: farmId -> { untilDay, noticeId } while the farm's
     -- known for overcharging.
     self.overcharged = {}
-    -- 102, server: tcDebug quoteOutcome's answer for the next quote, or nil.
-    self.forcedQuoteOutcome = nil
 
     -- zoneType -> { model, ... }, built on first use per session.
     self.modelCache = {}
@@ -601,8 +582,7 @@ end
 -- 102: whether the job's ready to be priced: an offer whose machine's been
 -- inspected. Any machine.
 function TheContractorRepairContracts.isReadyToQuote(job)
-    if not TheContractorRepairContracts.isWorkshopJob(job) or (job.state ~= TheContractorJob.STATE.OFFERED and
-            job.state ~= TheContractorJob.STATE.NEGOTIATING) then
+    if not TheContractorRepairContracts.isWorkshopJob(job) or job.state ~= TheContractorJob.STATE.OFFERED then
         return false
     end
     local vehicle = TheContractorRepairContracts.getVehicle(job)
@@ -1765,16 +1745,10 @@ function TheContractorRepairContracts.getJobBaseCost(job)
     return (workshop.baseParts or workshop.partsCost or 0) + (workshop.baseLabour or 0)
 end
 
--- The job's base price at a margin: the cost plus the margin, never under
--- MIN_PRICE.
+-- The job's going rate (base): the cost plus the benchmark margin, never
+-- under MIN_PRICE.
 function TheContractorRepairContracts.getBasePrice(baseCost, margin)
     return math.max(baseCost * (1 + margin), TheContractorRepairContracts.MIN_PRICE)
-end
-
--- The price at a margin as it's shown and charged now (the factor applied).
-function TheContractorRepairContracts.getPriceForMargin(job, margin)
-    return TCEconomyScale.scale(TheContractorRepairContracts.getBasePrice(
-        TheContractorRepairContracts.getJobBaseCost(job), margin))
 end
 
 -- The benchmark margin for a new offer: the repair zone setting, or a field
@@ -1788,118 +1762,7 @@ function TheContractorRepairContracts.getJobBenchmark(job)
     if benchmark == nil then
         benchmark = TheContractorRepairContracts.getBenchmarkMargin(TheContractorRepairContracts.isBreakdownJob(job))
     end
-    return math.max(benchmark, TheContractorRepairContracts.MIN_BENCHMARK)
-end
-
--- The customer's ceiling for a new offer, as a margin.
-function TheContractorRepairContracts.rollRefusalMargin(benchmark, random)
-    local range = TheContractorRepairContracts.REFUSAL_FACTOR
-    local factor = range[1] + (random or math.random)() * (range[2] - range[1])
-    return math.max(benchmark, TheContractorRepairContracts.MIN_BENCHMARK) * factor
-end
-
--- The stepper's margins: 0, MARGIN_STEP, ... MARGIN_MAX.
-function TheContractorRepairContracts.getMarginSteps()
-    local steps = {}
-    local count = math.floor(TheContractorRepairContracts.MARGIN_MAX / TheContractorRepairContracts.MARGIN_STEP + 0.5)
-    for i = 0, count do
-        table.insert(steps, i * TheContractorRepairContracts.MARGIN_STEP)
-    end
-    return steps
-end
-
--- Whether a margin on this cost (base) comes to MIN_PRICE anyway: the
--- minimum charge, which the customer always takes and never holds against
--- the farm, however steep a margin it works out at.
-function TheContractorRepairContracts.isMinimumCharge(baseCost, margin)
-    return baseCost * (1 + margin) <= TheContractorRepairContracts.MIN_PRICE + 0.01
-end
-
--- The same for a job, at a margin or its agreed one (false without either).
-function TheContractorRepairContracts.isJobMinimumCharge(job, margin)
-    margin = margin or (job.workshop ~= nil and job.workshop.margin or nil)
-    if margin == nil then
-        return false
-    end
-    return TheContractorRepairContracts.isMinimumCharge(TheContractorRepairContracts.getJobBaseCost(job), margin)
-end
-
--- The Negotiate dialog's options for a cost (base): every step that comes
--- to MIN_PRICE folded into one minimum charge (at the highest of them),
--- then each step over it. { margin, isMinimum } each.
-function TheContractorRepairContracts.getQuoteOptions(baseCost)
-    local options = {}
-    for _, margin in ipairs(TheContractorRepairContracts.getMarginSteps()) do
-        if TheContractorRepairContracts.isMinimumCharge(baseCost, margin) then
-            if options[1] == nil then
-                options[1] = { margin = margin, isMinimum = true }
-            else
-                options[1].margin = margin
-            end
-        else
-            table.insert(options, { margin = margin, isMinimum = false })
-        end
-    end
-    return options
-end
-
--- The reputation factor for a margin against a benchmark
--- (MARGIN_FACTOR_POINTS).
-function TheContractorRepairContracts.getMarginFactorFor(margin, benchmark)
-    local ratio = margin / math.max(benchmark, TheContractorRepairContracts.MIN_BENCHMARK)
-    local points = TheContractorRepairContracts.MARGIN_FACTOR_POINTS
-    if ratio <= points[1][1] then
-        return points[1][2]
-    end
-    for i = 2, #points do
-        local low, high = points[i - 1], points[i]
-        if ratio <= high[1] then
-            return low[2] + (high[2] - low[2]) * (ratio - low[1]) / (high[1] - low[1])
-        end
-    end
-    return points[#points][2]
-end
-
--- A workshop job's reputation factor for its agreed margin: 1 without one
--- (agreed before 102, or forced through the console). A minimum charge is
--- never less than 1.
-function TheContractorRepairContracts.getMarginFactor(job)
-    local margin = job.workshop ~= nil and job.workshop.margin or nil
-    if margin == nil then
-        return 1
-    end
-    local factor = TheContractorRepairContracts.getMarginFactorFor(margin, TheContractorRepairContracts.getJobBenchmark(job))
-    if TheContractorRepairContracts.isJobMinimumCharge(job, margin) then
-        return math.max(factor, 1)
-    end
-    return factor
-end
-
--- How a customer will see a margin: "fair" up to the benchmark, "steep" up
--- to OVERCHARGE_MARGIN_FACTOR times it, "ripOff" past that. Never from the
--- customer's hidden ceiling.
-function TheContractorRepairContracts.getReaction(margin, benchmark)
-    local ratio = margin / math.max(benchmark, TheContractorRepairContracts.MIN_BENCHMARK)
-    if ratio <= 1 + 1e-6 then
-        return "fair"
-    elseif ratio < TheContractorRepairContracts.OVERCHARGE_MARGIN_FACTOR - 1e-6 then
-        return "steep"
-    end
-    return "ripOff"
-end
-
-function TheContractorRepairContracts.isOverchargeMargin(margin, benchmark)
-    return TheContractorRepairContracts.getReaction(margin, benchmark) == "ripOff"
-end
-
--- A job's reaction at a margin (or its agreed one): "minimum" for a
--- minimum charge, else getReaction's.
-function TheContractorRepairContracts.getJobReaction(job, margin)
-    margin = margin or job.workshop.margin
-    if TheContractorRepairContracts.isJobMinimumCharge(job, margin) then
-        return "minimum"
-    end
-    return TheContractorRepairContracts.getReaction(margin, TheContractorRepairContracts.getJobBenchmark(job))
+    return benchmark
 end
 
 -- MIN_DUE_DAYS at 1 day per period, rising evenly to MAX_DUE_DAYS at
@@ -1915,8 +1778,9 @@ end
 function TheContractorRepairContracts:createOffer(entry, vehicle, quote, attachment)
     local today = g_currentMission.environment.currentMonotonicDay
     local partsCost = math.max(tonumber(quote.partsCost) or 0, 0)
-    -- 102: the price isn't agreed yet. The job holds the benchmark price
-    -- until the player's quote is accepted; it's never shown before then.
+    -- 102: the price isn't agreed yet. The job holds the going rate (214)
+    -- until it's taken or a quote's agreed; it's never shown before the
+    -- machine's inspected.
     local baseParts, baseLabour = TheContractorRepairContracts.getBaseCost(partsCost, quote.laborHours)
     local isBreakdown = entry.kind == TCADSRepairContracts.KIND.BREAKDOWN
     local benchmark = TheContractorRepairContracts.getBenchmarkMargin(isBreakdown)
@@ -1948,13 +1812,11 @@ function TheContractorRepairContracts:createOffer(entry, vehicle, quote, attachm
         fieldId = entry.fieldId,
         -- 123: a breakdown in the farmer's yard.
         yardFarmlandId = entry.yardFarmlandId,
-        -- 102: the cheapest fix's cost (base), the benchmark margin, and the
-        -- customer's ceiling (server only, never streamed).
+        -- 102: the cheapest fix's cost (base) and the benchmark margin.
         baseParts = baseParts,
         baseLabour = baseLabour,
         laborHours = tonumber(quote.laborHours) or 0,
         benchmarkMargin = benchmark,
-        refusalMargin = TheContractorRepairContracts.rollRefusalMargin(benchmark),
         -- 121: a farmer's own machine (the farmer's the customer).
         farmerId = entry.farmerId,
         machineId = entry.machineId,
@@ -1971,61 +1833,9 @@ function TheContractorRepairContracts:createOffer(entry, vehicle, quote, attachm
         return
     end
     TheContractorFarmerFleet.onOffered(job, quote)
-    TCLog.info("TheContractor: farm %d job %d: %s in for %s, quoted %.0f (parts %.0f, %.1f h), %.0f at the %.0f%% benchmark, ceiling %.0f%%",
+    TCLog.info("TheContractor: farm %d job %d: %s in for %s, quoted %.0f (parts %.0f, %.1f h), %.0f at the %.0f%% benchmark",
         entry.farmId, job.id, workshop.vehicleName, entry.kind, quote.price, partsCost, workshop.laborHours,
-        job:getPrice(), benchmark * 100, workshop.refusalMargin * 100)
-end
-
--- 102, server: the player's quote on an inspected offer, at a margin over
--- the cheapest fix's cost. The customer answers once: at or under their
--- ceiling the job's accepted at that price and ADS lets the work start;
--- over it they take the machine elsewhere. Returns the outcome
--- (QUOTE_OUTCOME), or nil if the quote was refused out of hand (not an
--- inspected offer of the farm's, or a margin out of range).
-function TheContractorRepairContracts:proposeQuote(farmId, jobId, margin)
-    if not g_currentMission:getIsServer() then
-        return nil
-    end
-    local jobs = g_currentMission.TheContractor.Jobs
-    local job = jobs:getJob(farmId, jobId)
-    margin = tonumber(margin)
-    if job == nil or job.farmId ~= farmId or margin == nil or margin < -1e-6 or
-            margin > TheContractorRepairContracts.MARGIN_MAX + 1e-6 or
-            not TheContractorRepairContracts.isReadyToQuote(job) or TheContractorJobs.getAcceptProblem(job) ~= nil then
-        return nil
-    end
-    margin = math.max(0, margin)
-
-    local workshop = job.workshop
-    local benchmark = TheContractorRepairContracts.getJobBenchmark(job)
-    local ceiling = workshop.refusalMargin
-    if ceiling == nil then
-        ceiling = TheContractorRepairContracts.rollRefusalMargin(benchmark)
-        workshop.refusalMargin = ceiling
-    end
-    local isAcceptable = margin <= ceiling + 1e-6 or TheContractorRepairContracts.isJobMinimumCharge(job, margin)
-    local outcome = isAcceptable and TheContractorRepairContracts.QUOTE_OUTCOME.ACCEPTED or
-        TheContractorRepairContracts.QUOTE_OUTCOME.REFUSED
-    if self.forcedQuoteOutcome ~= nil then
-        outcome = self.forcedQuoteOutcome
-        self.forcedQuoteOutcome = nil
-    end
-
-    local vehicle = TheContractorRepairContracts.getVehicle(job)
-    if outcome == TheContractorRepairContracts.QUOTE_OUTCOME.ACCEPTED then
-        workshop.margin = margin
-        job:setPrice(TheContractorRepairContracts.getPriceForMargin(job, margin))
-        if g_server ~= nil then
-            g_server:broadcastEvent(TCJobNegotiationUpdatedEvent.new(job))
-        end
-        TCADSRepairContracts.authorize(vehicle)
-        jobs:transitionJobState(farmId, jobId, TheContractorJob.STATE.ACCEPTED)
-    else
-        jobs:transitionJobState(farmId, jobId, TheContractorJob.STATE.DECLINED)
-    end
-    TCLog.info("TheContractor: farm %d job %d: quoted at a %.0f%% margin (benchmark %.0f%%, ceiling %.0f%%) - %s",
-        farmId, jobId, margin * 100, benchmark * 100, ceiling * 100, outcome)
-    return outcome
+        job:getPrice(), benchmark * 100)
 end
 
 -- Overcharging (102, server) -------------------------------------------------------------
@@ -2042,16 +1852,16 @@ function TheContractorRepairContracts:getArrivalFactor(farmId)
     return 1
 end
 
--- Jobs:completeWorkshopJob: a job finished far over the benchmark marks the
--- farm (again) for OVERCHARGE_MONTHS, with an Overview notice until then.
+-- Jobs:completeWorkshopJob: a job finished at an overcharge (214's price
+-- over the top of Steep) marks the farm (again) for OVERCHARGE_MONTHS,
+-- with an Overview notice until then.
 function TheContractorRepairContracts:onJobCompleted(job)
     -- 116: a favour has no margin, only a grateful farmer.
     if TheContractorRepairContracts.isFavourJob(job) then
         TheContractorFarmerFavours.onCompleted(job)
         return
     end
-    local margin = job.workshop ~= nil and job.workshop.margin or nil
-    if margin == nil or TheContractorRepairContracts.getJobReaction(job, margin) ~= "ripOff" then
+    if not TheContractorQuotes.isOvercharge(job) then
         return
     end
     local untilDay = TCCalendar.addMonths(g_currentMission.environment.currentMonotonicDay,
@@ -2064,8 +1874,8 @@ function TheContractorRepairContracts:onJobCompleted(job)
     local noticeId = notices:publish(job.farmId, string.format(g_i18n:getText("tc_repair_overchargingNotice"),
         TheContractorRepairContracts.OVERCHARGE_MONTHS))
     self.overcharged[job.farmId] = { untilDay = untilDay, noticeId = noticeId }
-    TCLog.info("TheContractor: farm %d job %d finished at a %.0f%% margin: known for overcharging until day %d",
-        job.farmId, job.id, margin * 100, untilDay)
+    TCLog.info("TheContractor: farm %d job %d finished at %+.1f%% on the going rate: known for overcharging until day %d",
+        job.farmId, job.id, job.quote.agreed * 100, untilDay)
 end
 
 -- 161, server (TCCalendarChange): overcharging's end moved to the same
@@ -3011,38 +2821,18 @@ function TheContractorRepairContracts.registerConsoleCommands()
                         job.workshop.vehicleName or "?", job.state,
                         vehicle ~= nil and tostring(TCADSRepairContracts.getStage(vehicle)) or "no machine",
                         vehicle ~= nil and TCADSRepairContracts.isInspected(vehicle) and "inspected" or "not inspected",
-                        job.workshop.margin ~= nil and string.format("agreed at a %.0f%% margin",
-                            job.workshop.margin * 100) or "no price agreed"))
+                        job.quote ~= nil and job.quote.agreed ~= nil and string.format("agreed at %+.1f%% on the " ..
+                            "going rate", job.quote.agreed * 100) or "no price agreed"))
                 end
             end
             local overcharged = repairContracts.overcharged[farmId]
             if overcharged ~= nil then
                 table.insert(lines, string.format("Known for overcharging until day %d", overcharged.untilDay))
             end
-            if repairContracts.forcedQuoteOutcome ~= nil then
-                table.insert(lines, "The next quote will be " .. repairContracts.forcedQuoteOutcome)
+            if g_currentMission.TheContractor.Jobs.forcedQuoteOutcome ~= nil then
+                table.insert(lines, "The next quote will be " .. g_currentMission.TheContractor.Jobs.forcedQuoteOutcome)
             end
             return table.concat(lines, "\n")
-        end,
-    })
-
-    TCConsole.register("debug", "quoteOutcome", {
-        args = "<accepted|refused|clear>",
-        description = "Force the customer's answer to the next repair quote (Negotiate), or clear it",
-        run = function(farmId, args)
-            local repairContracts = g_currentMission.TheContractor.RepairContracts
-            local name = args[1] ~= nil and string.lower(args[1]) or nil
-            if name == "clear" then
-                repairContracts.forcedQuoteOutcome = nil
-                return "The next quote will be judged as usual."
-            end
-            for _, outcome in pairs(TheContractorRepairContracts.QUOTE_OUTCOME) do
-                if outcome == name then
-                    repairContracts.forcedQuoteOutcome = outcome
-                    return string.format("The next repair quote will be %s, whatever the margin.", outcome)
-                end
-            end
-            return false
         end,
     })
 

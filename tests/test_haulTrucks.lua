@@ -7,7 +7,6 @@ local WHEAT, FILL_WHEAT, FILL_POTATO = 1, 11, 14
 
 local function setup()
     local world = stubs.install()
-    TheContractorNegotiation = { rollInitialEagerness = function() return 1 end }
     Class = Class or function()
         return {}
     end

@@ -181,7 +181,7 @@
             </GuiElement>
 
             <!-- Inbox details (043): one BoxLayout, so optional rows (delivery,
-                 supplies, unused equipment slots, negotiation) close up when
+                 supplies, unused equipment slots) close up when
                  hidden - updateInboxDetails calls invalidateLayout. Equipment
                  rows are fixed slots filled in order by getInboxEquipmentRows. -->
             <GuiElement id="inboxDetailsBox" position="680px -20px">
@@ -222,8 +222,11 @@
                         <Bitmap profile="tc_detailRowDivider"/>
                     </GuiElement>
                     <GuiElement profile="tc_detailRow" size="752px 34px">
-                        <Text profile="tc_detailLabel" text="$l10n_tc_detail_price" position="0px 0px"/>
-                        <Text profile="tc_detailValue" id="inboxDetailPrice" text="" position="220px 0px" size="410px 34px"/>
+                        <Text profile="tc_detailLabel" id="inboxLabelPrice" text="$l10n_tc_detail_price" position="0px 0px"/>
+                        <Text profile="tc_detailValue" id="inboxDetailPrice" text="" position="220px 0px" size="200px 34px"/>
+                        <!-- 214: a customer in a hurry (the Quote dialog says why). -->
+                        <RoundCorner profile="tc_chip" id="inboxDetailUrgentChip" position="430px -7px" size="96px 20px"/>
+                        <Text profile="tc_chipText" id="inboxDetailUrgentChipText" position="430px -7px" size="96px 20px"/>
                         <Bitmap profile="tc_detailRowDivider"/>
                     </GuiElement>
                     <GuiElement profile="tc_detailRow" size="752px 34px">
@@ -307,12 +310,6 @@
                     <!-- A field breakdown that needs a mobile workshop: what counts as one. -->
                     <GuiElement profile="tc_detailRow" id="inboxKitNoteBox" size="752px 112px">
                         <Text profile="tc_panelNote" id="inboxKitNote" text="" position="0px -8px" size="752px 100px" textMaxNumLines="5"/>
-                    </GuiElement>
-
-                    <GuiElement profile="tc_detailRow" id="inboxNegotiationBox" size="752px 130px">
-                        <Text profile="tc_sectionTitle" text="$l10n_tc_inbox_negotiationHeading" position="0px -14px" size="752px 24px"/>
-                        <Bitmap profile="tc_divider" position="0px -42px" size="752px 1px"/>
-                        <Text profile="tc_panelNote" id="inboxNegotiationLog" text="" position="0px -50px" size="752px 80px" textMaxNumLines="4"/>
                     </GuiElement>
                 </BoxLayout>
             </GuiElement>

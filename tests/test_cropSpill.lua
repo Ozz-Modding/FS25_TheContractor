@@ -25,7 +25,6 @@ local function setup()
     }
     g_farmManager.getFarmById = function(_, farmId) return { farmId = farmId } end
     world.farms = { { farmId = 1 }, { farmId = 2 } }
-    TheContractorNegotiation = { rollInitialEagerness = function() return 1 end }
     TCJobConsequences = {
         saveToXML = function() end,
         loadFromXML = function() end,

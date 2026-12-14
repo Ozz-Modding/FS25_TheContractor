@@ -42,6 +42,9 @@
 -- 113: each farmer also has a pay habit (PAY_HABITS), rolled as they're
 -- made and never shown or streamed: it only changes how their invoices
 -- (049) are paid, on the server. The official is always AVERAGE_PAY_HABIT.
+-- 214: and a frugality (TheContractorQuotes.FRUGALITY), likewise hidden
+-- and server only: how far their idea of a fair price sits from
+-- everyone's. The official has none (rolled per offer).
 -- Relationships with them are TheContractorRelationships'.
 --
 -- 128: the community moves on by itself, through
@@ -205,6 +208,29 @@ function TheContractorFarmers:ensurePayHabits()
     for _, farmer in ipairs(self:getFarmers()) do
         if TheContractorFarmers.findPayHabit(farmer.payHabit) == nil then
             farmer.payHabit = TheContractorFarmers.rollPayHabit()
+            count = count + 1
+        end
+    end
+    return count
+end
+
+-- 214 (server): a farmer's frugality key, or nil for the official, nobody
+-- or a farmer without one.
+function TheContractorFarmers:getFrugality(customerId)
+    local person = self:getPerson(customerId)
+    if person == nil or person.isOfficial or TheContractorQuotes.findFrugality(person.frugality) == nil then
+        return nil
+    end
+    return person.frugality
+end
+
+-- 214 (server): farmers from before frugality, or with one no longer in
+-- FRUGALITY, get one. Returns how many did.
+function TheContractorFarmers:ensureFrugality()
+    local count = 0
+    for _, farmer in ipairs(self:getFarmers()) do
+        if TheContractorQuotes.findFrugality(farmer.frugality) == nil then
+            farmer.frugality = TheContractorQuotes.rollFrugality()
             count = count + 1
         end
     end
@@ -576,6 +602,7 @@ function TheContractorFarmers:generate(targetAcres, seed)
         farmer.yardFarmlandId = share.yardFarmlandId
         farmer.targetAcres = share.target
         farmer.payHabit = TheContractorFarmers.rollPayHabit()
+        farmer.frugality = TheContractorQuotes.rollFrugality()
         self.people[farmer.id] = farmer
     end
     self.seed = seed
@@ -599,6 +626,7 @@ function TheContractorFarmers:setUp()
     else
         self:reconcileLand()
         self:ensurePayHabits()
+        self:ensureFrugality()
     end
     -- 121: everyone's fleet, made or filled in.
     TheContractorFarmerFleet.ensureAll()
@@ -902,6 +930,7 @@ function TheContractorFarmers:retireFarmer(farmerId)
     successor.targetAcres = farmer.targetAcres
     successor.machines = farmer.machines
     successor.payHabit = TheContractorFarmers.rollPayHabit()
+    successor.frugality = TheContractorQuotes.rollFrugality()
     TCLog.info("TheContractor: farmer #%d (%s) retired, farmer #%d (%s) takes over", farmer.id, farmer.name,
         successor.id, successor.name)
 
@@ -1109,6 +1138,7 @@ function TheContractorFarmers:loadFromXMLFile(xmlFile)
                 yardFarmlandId = getXMLInt(xmlFile, key .. "#yard"),
                 targetAcres = getXMLFloat(xmlFile, key .. "#targetAcres") or 0,
                 payHabit = getXMLString(xmlFile, key .. "#payHabit"),
+                frugality = getXMLString(xmlFile, key .. "#frugality"),
                 machines = TheContractorFarmers.loadMachines(xmlFile, key),
             }
             self.people[id] = person
@@ -1150,6 +1180,9 @@ function TheContractorFarmers:saveToXmlFile(xmlFile)
             setXMLFloat(xmlFile, key .. "#targetAcres", person.targetAcres)
             if person.payHabit ~= nil then
                 setXMLString(xmlFile, key .. "#payHabit", person.payHabit)
+            end
+            if person.frugality ~= nil then
+                setXMLString(xmlFile, key .. "#frugality", person.frugality)
             end
             if person.yardFarmlandId ~= nil then
                 setXMLInt(xmlFile, key .. "#yard", person.yardFarmlandId)

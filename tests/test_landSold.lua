@@ -7,7 +7,6 @@
 local function setup()
     local world = stubs.install()
     FinanceStats = { statNames = {}, statNameToIndex = {} }
-    TheContractorNegotiation = { rollInitialEagerness = function() return 1 end }
     dofile("src/business/Job.lua")
     dofile("src/business/Jobs.lua")
     dofile("src/business/Relationships.lua")
@@ -66,7 +65,7 @@ test("a bought field's offers are withdrawn and its taken-on jobs called off, an
     local world, jobs, calls, addJob = setup()
     local STATE = TheContractorJob.STATE
     addJob(1, 2, "harvest", 1, STATE.OFFERED)
-    addJob(2, 2, "plow", 2, STATE.NEGOTIATING)
+    addJob(2, 2, "plow", 2, STATE.OFFERED)
     addJob(3, 2, "harvest", 1, STATE.IN_PROGRESS)
     addJob(4, 1, "plow", 2, STATE.ACCEPTED)
 

@@ -15,8 +15,8 @@
 		<text name="tc_setting_adsWorkshopMargin" text="Repair zone margin"/>
 		<text name="tc_setting_adsFieldMargin" text="Field breakdown margin"/>
 		<text name="tc_toolTip_nameStyle" text="Where the names of new job candidates and office administrators come from. European mix and Mixed pick a different style for each person. Staff you already have keep their names."/>
-		<text name="tc_toolTip_adsWorkshopMargin" text="Your usual margin on Advanced Damage System repairs and services in your repair zones, on top of what the cheapest fix costs (parts and labour). The Negotiate dialog starts here, and customers judge your price against it: less earns more reputation, well over it costs reputation."/>
-		<text name="tc_toolTip_adsFieldMargin" text="Your usual margin on Advanced Damage System breakdowns out in the field, on top of what the cheapest fix costs (parts and labour). The Negotiate dialog starts here, and customers judge your price against it: less earns more reputation, well over it costs reputation."/>
+		<text name="tc_toolTip_adsWorkshopMargin" text="Your usual margin on Advanced Damage System repairs and services in your repair zones, on top of what the cheapest fix costs (parts and labour). With the cost it makes the market rate, where your quotes start."/>
+		<text name="tc_toolTip_adsFieldMargin" text="Your usual margin on Advanced Damage System breakdowns out in the field, on top of what the cheapest fix costs (parts and labour). With the cost it makes the market rate, where your quotes start."/>
 		<text name="tc_setting_farmerRetirements" text="Farmer retirements"/>
 		<text name="tc_toolTip_farmerRetirements" text="On: now and then a farmer retires and a new person takes over their farm, with its land, yard, machines and your open jobs for them, at half your relationship with the old farmer. Farmers you've renamed or edited can retire too, and are replaced for good. Off: farmers never retire on their own."/>
 		<text name="tc_setting_staffBreaks" text="Staff breaks"/>
@@ -63,7 +63,7 @@
 		<text name="tc_nameStyle_polish" text="Polish"/>
 		<text name="tc_nameStyle_european" text="European mix"/>
 		<text name="tc_nameStyle_all" text="Mixed"/>
-		<text name="tc_toolTip_jobPayRate" text="Scales what new contract offers pay. 100% is half of base-game contract pay. Jobs already offered or accepted keep their price. Business costs (insurance, memberships, training, claims and fines) scale with it; staff pay doesn't."/>
+		<text name="tc_toolTip_jobPayRate" text="Scales what new contract offers pay. 100% is 80% of base-game contract pay. Jobs already offered or accepted keep their price. Business costs (insurance, memberships, training, claims and fines) scale with it; staff pay doesn't."/>
 		<text name="tc_header_inbox" text="Inbox"/>
 		<text name="tc_header_jobs" text="Jobs"/>
 		<text name="tc_header_staff" text="People"/>
@@ -82,7 +82,6 @@
 		<text name="tc_logoTip_readme" text="%s in the first folder explains image sizes, formats and sign designs."/>
 		<text name="tc_logoTip_showing" text="Showing now: %s"/>
 		<text name="tc_logoTip_placeholder" text="the placeholder logo"/>
-		<text name="tc_inbox_negotiationHeading" text="Negotiation"/>
 		<text name="tc_detail_nextRank" text="Next rank"/>
 		<text name="tc_detail_advertising" text="Advertising"/>
 		<text name="tc_detail_salaryBill" text="Salary bill"/>
@@ -387,6 +386,7 @@
 		<text name="tc_inbox_columnEquipment" text="Equip."/>
 		<text name="tc_inbox_acceptButton" text="Accept"/>
 		<text name="tc_inbox_declineButton" text="Decline"/>
+		<text name="tc_inbox_quoteButton" text="Quote"/>
 		<text name="tc_inbox_chip_message" text="Message"/>
 		<text name="tc_inbox_chip_job" text="Job"/>
 		<text name="tc_inbox_chip_feedback" text="Feedback"/>
@@ -400,15 +400,8 @@
 		<text name="tc_inbox_chip_admin" text="Admin"/>
 		<text name="tc_inbox_equipmentYes" text="Yes"/>
 		<text name="tc_inbox_equipmentNo" text="No"/>
-		<text name="tc_inbox_counterButton" text="Counter Offer"/>
-		<text name="tc_inbox_counterPrompt" text="They offered %s. Enter your counter price:"/>
-		<text name="tc_inbox_counterInvalid" text="Enter a valid price to counter with."/>
-		<text name="tc_inbox_negotiationAccepted" text="Deal! They accepted %s."/>
-		<text name="tc_inbox_negotiationDeclined" text="They've walked away from the negotiation."/>
-		<text name="tc_inbox_negotiationCountered" text="They won't do %s, but they'll do %s."/>
-		<text name="tc_inbox_negotiationHolding" text="They won't go any higher than %s."/>
 		<text name="tc_inbox_jobAcceptedInfo" text="Job accepted: %s on Field %s for %s."/>
-		<text name="tc_inbox_jobRejectedInfo" text="Negotiation failed: they walked away from %s on Field %s."/>
+		<text name="tc_inbox_jobRejectedInfo" text="They turned down your quote for %s on Field %s."/>
 		<text name="tc_inbox_dismissButton" text="Dismiss"/>
 		<text name="tc_calendar_yearLabel" text="Year %d"/>
 		<text name="tc_calendar_columnJobType" text="Type"/>
@@ -616,7 +609,7 @@
 		<text name="tc_wordGetsRound_bodyNoNeighbours" text="%s has fallen out with you, and has been telling anyone who'll listen. Word has got round the trade."/>
 		<text name="tc_reputationTip_title" text="Reputation and relationships"/>
 		<text name="tc_reputationTip_reputation" text="Reputation is what the area thinks of your company. Good work builds it, and missed jobs, claims and accidents knock it back. It doesn't fade. It brings more offers, bigger fields and better rates, and unlocks bigger adverts."/>
-		<text name="tc_reputationTip_relationship" text="A relationship is what one customer thinks of you, from your own dealings with them. Good work builds it, and missed jobs and turned-down or ignored offers wear it down. Without repeat work it drifts back to neutral. It decides how often they offer you work and how far they'll move when you negotiate. A customer who has fallen out with you offers nothing until it mends."/>
+		<text name="tc_reputationTip_relationship" text="A relationship is what one customer thinks of you, from your own dealings with them. Good work builds it, and missed jobs, turned-down or ignored offers and quotes well over what they expected wear it down. Without repeat work it drifts back to neutral. It decides how often they offer you work and what they expect to pay. A customer who has fallen out with you offers nothing until it mends."/>
 		<text name="tc_staff_columnName" text="Name"/>
 		<text name="tc_staff_columnWorkSpeed" text="Speed"/>
 		<text name="tc_staff_columnBestSkills" text="Best skill"/>
@@ -1465,7 +1458,6 @@
 		<text name="tc_repair_acceptedInfo" text="The customer's agreed: %s for %s. Fix it in the workshop: the Workshop tab has a checklist of what's left."/>
 		<text name="tc_repair_acceptedInfo_maintenance" text="The customer's agreed: %s for %s. Service it in the workshop: the Workshop tab has a checklist of what's left."/>
 		<text name="tc_repair_rejectedInfo" text="The customer turned your quote down and has taken the %s elsewhere."/>
-		<text name="tc_repair_negotiateButton" text="Negotiate"/>
 		<text name="tc_repair_priceToAgree" text="To agree"/>
 		<text name="tc_repair_inspectionHeading" text="Inspection"/>
 		<text name="tc_repair_kitHeading" text="Kit"/>
@@ -1507,9 +1499,9 @@
 		<text name="tc_repair_subcontractWarning" text="Missing kit: %s. The faults it's needed for would go to a dealer, at their price."/>
 		<text name="tc_repair_replaceOnlyWarning" text="Replace only without %s: those faults can't be repaired with your kit, so their parts cost more than the cheapest fix."/>
 		<text name="tc_breakdown_noKitWarning" text="Missing kit: %s. A hired mobile workshop would have to fix it, at their price."/>
-		<text name="tc_repair_pendingInspect" text="Inspect the machine to find what's wrong: a tool box will do, or bring it into your workshop. Nothing else can be done to it until the customer's agreed a price. Then choose Negotiate on the offer in the Inbox."/>
-		<text name="tc_repair_pendingInspect_breakdown" text="Go out and inspect it where it stands to find what's wrong. Nothing else can be done to it until the customer's agreed a price. Then choose Negotiate on the offer in the Inbox, before the day's out."/>
-		<text name="tc_repair_pendingInspected" text="Inspected. Below: each fault, every way to fix it and whether your kit covers it, then your cheapest plan. To quote the customer, choose Negotiate on the offer in the Inbox."/>
+		<text name="tc_repair_pendingInspect" text="Inspect the machine to find what's wrong: a tool box will do, or bring it into your workshop. Nothing else can be done to it until the customer's agreed a price. Then choose Quote on the offer in the Inbox."/>
+		<text name="tc_repair_pendingInspect_breakdown" text="Go out and inspect it where it stands to find what's wrong. Nothing else can be done to it until the customer's agreed a price. Then choose Quote on the offer in the Inbox, before the day's out."/>
+		<text name="tc_repair_pendingInspected" text="Inspected. Below: each fault, every way to fix it and whether your kit covers it, then your cheapest plan. To take it on, choose Quote on the offer in the Inbox."/>
 		<text name="tc_repair_hours" text="%.1f h"/>
 		<text name="tc_repair_handTools" text="Hand tools"/>
 		<text name="tc_repair_optionPart" text="part %s"/>
@@ -1522,17 +1514,12 @@
 		<text name="tc_repair_planSubcontract" text="Subcontracted"/>
 		<text name="tc_repair_planMissing" text="To do it all in-house"/>
 		<text name="tc_repair_planCost" text="Parts &amp; Wages"/>
-		<text name="tc_repair_planBenchmarkPrice" text="Price at your usual %d%%"/>
-		<text name="tc_repair_planBenchmarkProfit" text="Profit at your usual %d%%"/>
 		<text name="tc_repair_planAgreedPrice" text="Agreed price"/>
 		<text name="tc_repair_planAgreedProfit" text="Profit at the agreed price"/>
-		<text name="tc_repair_reactionShort_fair" text="fair"/>
-		<text name="tc_repair_reactionShort_steep" text="steep"/>
-		<text name="tc_repair_reactionShort_ripOff" text="a rip-off"/>
+		<text name="tc_repair_planGoingRateProfit" text="Profit at the market rate"/>
 		<text name="tc_repair_overchargingNotice" text="Word's got round that you overcharge for repairs. Fewer customers will bring their machines to you for the next %d months."/>
 		<text name="tc_repairQuote_titleDefault" text="Quote"/>
 		<text name="tc_repairQuote_title" text="Quote: %s"/>
-		<text name="tc_repairQuote_marginLabel" text="Margin"/>
 		<text name="tc_repairQuote_sectionWork" text="The work"/>
 		<text name="tc_repairQuote_wagesLabel" text="Wages"/>
 		<text name="tc_repairQuote_wagesValue" text="%s (%.1f h at %s/h)"/>
@@ -1553,12 +1540,36 @@
 		<text name="tc_repairQuote_profitLabel" text="Est. profit"/>
 		<text name="tc_repairQuote_profitValue" text="%s (before wages)"/>
 		<text name="tc_repairQuote_customerLabel" text="Customer"/>
-		<text name="tc_repairQuote_reactionValue" text="Your usual margin is %d%%"/>
-		<text name="tc_repairQuote_reaction_minimum" text="Fair"/>
-		<text name="tc_repairQuote_reaction_fair" text="Fair"/>
-		<text name="tc_repairQuote_reaction_steep" text="Steep"/>
-		<text name="tc_repairQuote_reaction_ripOff" text="Rip-off"/>
 		<text name="tc_repairQuote_send" text="Issue quote"/>
+		<text name="tc_quote_goingRateLabel" text="Market rate"/>
+		<text name="tc_quote_goingRateRepair" text="%s (cost + %d%%)"/>
+		<text name="tc_quote_stepLabel" text="Your quote"/>
+		<text name="tc_quote_urgencyLabel" text="Urgency"/>
+		<text name="tc_quote_urgencyNone" text="None"/>
+		<text name="tc_quote_urgentChip" text="Urgent"/>
+		<text name="tc_quote_urgency_breakdown" text="Broken down mid-job"/>
+		<text name="tc_quote_urgency_deadline" text="Needed soon"/>
+		<text name="tc_quote_familiarity_newCustomer" text="New to you"/>
+		<text name="tc_quote_familiarity_known" text="Known to you"/>
+		<text name="tc_quote_familiarity_regular" text="A regular"/>
+		<text name="tc_quote_read_bargain" text="Probably a bargain"/>
+		<text name="tc_quote_read_fair" text="Probably fair"/>
+		<text name="tc_quote_read_firm" text="Probably firm"/>
+		<text name="tc_quote_read_steep" text="Probably steep"/>
+		<text name="tc_quote_read_ripOff" text="Probably a rip-off"/>
+		<text name="tc_quote_band_bargain" text="Bargain"/>
+		<text name="tc_quote_band_fair" text="Fair"/>
+		<text name="tc_quote_band_firm" text="Firm"/>
+		<text name="tc_quote_band_steep" text="Steep"/>
+		<text name="tc_quote_band_ripOff" text="Rip-off"/>
+		<text name="tc_quote_bandTip_title" text="How customers see a price"/>
+		<text name="tc_quote_bandTip_line" text="%s: %s"/>
+		<text name="tc_quote_bandTip_bargain" text="well under what they expected. Always taken, it pleases them and earns the most reputation."/>
+		<text name="tc_quote_bandTip_fair" text="about what they expected. Always taken."/>
+		<text name="tc_quote_bandTip_firm" text="a bit over. Usually taken, but they notice."/>
+		<text name="tc_quote_bandTip_steep" text="well over. They may well refuse, and either way they'll remember it."/>
+		<text name="tc_quote_bandTip_ripOff" text="far over. Few will pay it, it costs you reputation, and it sours them."/>
+		<text name="tc_quote_bandTip_read" text="The chip is your read of this customer, and it never flatters: the better you know them, the truer it is. A customer in a hurry pays more than they'd like."/>
 		<text name="tc_repair_detailMachine" text="Machine"/>
 		<text name="tc_repair_detailWork" text="Work"/>
 		<text name="tc_repair_detailTools" text="Equipment"/>
@@ -1582,8 +1593,7 @@
 		<text name="tc_workshop_emptyPending" text="No offers waiting. Customers bring their machines to your repair zones, and breakdowns come in from the fields."/>
 		<text name="tc_workshop_sectionOptions" text="Ways to fix it"/>
 		<text name="tc_workshop_sectionPlan" text="Your cheapest plan"/>
-		<text name="tc_workshop_margin" text="Margin"/>
-		<text name="tc_workshop_marginValue" text="%d%% (usual %d%%): %s"/>
+		<text name="tc_workshop_margin" text="Against the market rate"/>
 		<text name="tc_workshop_priceReputation" text="Reputation for the price"/>
 		<text name="tc_workshop_reputation" text="Reputation"/>
 		<text name="tc_workshop_sectionChecklist" text="Checklist"/>
@@ -2473,7 +2483,7 @@
 		<text name="tc_logbook_used" text="Used"/>
 		<text name="tc_logbook_usedValue" text="%s (%s)"/>
 		<text name="tc_logbook_agreedPrice" text="Agreed price"/>
-		<text name="tc_logbook_agreedFromOffered" text="%s (offered %s)"/>
+		<text name="tc_logbook_agreedFromOffered" text="%s (market rate %s)"/>
 		<text name="tc_logbook_invoice" text="Invoice"/>
 		<text name="tc_logbook_notInvoiced" text="Not invoiced"/>
 		<text name="tc_logbook_fuel" text="Fuel"/>
@@ -2583,17 +2593,25 @@
 		<text name="tc_help_offers_title" text="Job offers and the Inbox"/>
 		<text name="tc_help_offers_1" text="Job offers arrive in the Inbox, with a notification. Each shows the field, what's to be done, when it's due, the price and the customer. Offers are matched to the machines you own, and the Equipment needed list says whether you have each one. Harvesting comes up more often than other work while there are crops to bring in."/>
 		<text name="tc_help_offers_2_title" text="Answering an offer"/>
-		<text name="tc_help_offers_2" text="Accept it, Decline it, or make a Counter Offer. Leaving an offer to run out, or turning it down, wears down your relationship with that customer."/>
-		<text name="tc_help_offers_3_title" text="Negotiating"/>
-		<text name="tc_help_offers_3" text="A counter offer can be accepted, met with a counter of their own, or end the talks. Push too hard and they walk away. A customer who thinks well of you gives more ground."/>
+		<text name="tc_help_offers_2" text="Choose Quote to offer your price for it (see Pricing and quotes), or Decline it. A job with a fixed price is accepted as it stands. Leaving an offer to run out, or turning it down, wears down your relationship with that customer."/>
 		<text name="tc_help_offers_4_title" text="Booked ahead"/>
 		<text name="tc_help_offers_4" text="Some offers are for crops that aren't ready yet, such as a harvest. They show the day the work can start, and can't be allocated before then."/>
 		<text name="tc_help_offers_5_title" text="Messages"/>
 		<text name="tc_help_offers_5" text="Messages ask you something: an insurance renewal, a holiday request, a pay review, a claim. Each has its own buttons. Most have a reply-by date; leaving one unanswered has a result of its own, which the message explains."/>
+		<text name="tc_help_pricing_title" text="Pricing and quotes"/>
+		<text name="tc_help_pricing_1" text="Every offer comes with the market rate, what the work's normally worth, but the price is yours to offer: choose Quote and name it, from 15% under the market rate to 30% over, and the customer answers once: yes, or they go elsewhere. The market rate itself always looks fair to them. A repair is quoted for once it's inspected. Council work, favours, yard jobs, refuels and inspections have a fixed price, to accept or decline."/>
+		<text name="tc_help_pricing_2_title" text="How they see it"/>
+		<text name="tc_help_pricing_2" text="Each customer has their own idea of a fair price, and sees yours as a Bargain, Fair, Firm, Steep or a Rip-off against it. Bargain and Fair are always taken. Firm usually is, Steep may well not be, and few will pay a Rip-off. A tight farmer expects to pay less than an easy-going one, and a good name in the trade or with them raises what they expect."/>
+		<text name="tc_help_pricing_3_title" text="Reading the customer"/>
+		<text name="tc_help_pricing_3" text="The chip in the Quote dialog is your read of how they'll see your price. The better you know them, from jobs done for them and a good relationship, the truer it is. It can undersell a price but never flatters one."/>
+		<text name="tc_help_pricing_4_title" text="In a hurry"/>
+		<text name="tc_help_pricing_4" text="An Urgent chip means they're desperate: broken down mid-job, or the work's needed soon. They'll pay more than they'd like, but they remember being charged it."/>
+		<text name="tc_help_pricing_5_title" text="What your price does"/>
+		<text name="tc_help_pricing_5" text="Reputation goes by your price against the market rate: a bargain earns up to half as much again, and a rip-off costs you. The customer's opinion of you goes by your price against what they expected, whether they took it or turned it down. A name for overcharging in the workshop also means fewer customers for a while."/>
 		<text name="tc_help_settings_title" text="Settings"/>
 		<text name="tc_help_settings_1" text="The mod's settings are in the game's own Settings page, under The Contractor. Only the host or an admin can change most of them, and they apply to everyone on the server."/>
 		<text name="tc_help_settings_2_title" text="Business"/>
-		<text name="tc_help_settings_2" text="Job pay rate scales what new offers pay (100% is half the base game's contract pay); business costs such as insurance, training, claims and fines scale with it, but staff pay doesn't. Late/unpaid invoices switches customers paying late on or off. Random events can be Normal, Rare or Off. Field work done at sets how much of a field a job has to cover to count as finished (98% by default, as base game contracts)."/>
+		<text name="tc_help_settings_2" text="Job pay rate scales what new offers pay (100% is 80% of the base game's contract pay); business costs such as insurance, training, claims and fines scale with it, but staff pay doesn't. Late/unpaid invoices switches customers paying late on or off. Random events can be Normal, Rare or Off. Field work done at sets how much of a field a job has to cover to count as finished (98% by default, as base game contracts)."/>
 		<text name="tc_help_settings_3_title" text="People"/>
 		<text name="tc_help_settings_3" text="Staff name style picks where new staff's names come from. Local farming sets how many candidates have driven large tractors: Large-scale arable suits big North American style maps, where you need them most (they ask for more pay). Farmer retirements (off by default) lets farmers retire and hand their farm on. Agency temp pay sets what a temp from the agency costs, as a multiple of the market rate for their skills (1.5x by default). With Advanced Damage System there are also your usual repair margins, for repair zones and field breakdowns."/>
 		<text name="tc_help_settings_4_title" text="Just for you"/>
@@ -2824,9 +2842,9 @@
 		<text name="tc_help_people_5_title" text="The community changes"/>
 		<text name="tc_help_people_5" text="Now and then a farmer sells a field to a neighbour. With the Farmer retirements setting on, a farmer may also retire and hand everything to a successor, who starts out with half the trust you'd built."/>
 		<text name="tc_help_relationships_title" text="Relationships"/>
-		<text name="tc_help_relationships_1" text="Each farmer's relationship with you is their own view, from your dealings with them: Excellent, Good, Neutral, Poor or Fallen out. It decides how often they offer you work and how far they'll move when you negotiate."/>
+		<text name="tc_help_relationships_1" text="Each farmer's relationship with you is their own view, from your dealings with them: Excellent, Good, Neutral, Poor or Fallen out. It decides how often they offer you work and what they expect to pay."/>
 		<text name="tc_help_relationships_2_title" text="What moves it"/>
-		<text name="tc_help_relationships_2" text="Good work builds it, and poor work wears it down. Failed jobs, turned-down or ignored offers, walking out of a negotiation and pursuing their debts all cost you. Go a few months without dealing with them and it starts drifting back to neutral."/>
+		<text name="tc_help_relationships_2" text="Good work builds it, and poor work wears it down. Failed jobs, turned-down or ignored offers, quotes well over what they expected and pursuing their debts all cost you, and a bargain pleases them. Go a few months without dealing with them and it starts drifting back to neutral."/>
 		<text name="tc_help_relationships_3_title" text="Falling out"/>
 		<text name="tc_help_relationships_3" text="A farmer who's fallen out with you offers nothing until it mends, a little each month. They tell the neighbours, too: those nearby think less of you, and so does the trade."/>
 		<text name="tc_help_relationships_4_title" text="Complaints"/>
@@ -2838,7 +2856,7 @@
 		<text name="tc_help_farmerYards_3_title" text="Dressing it"/>
 		<text name="tc_help_farmerYards_3" text="Standing spots and seats placed in a farmer's yard are for that farmer (host or admin only)."/>
 		<text name="tc_help_farmerYards_4_title" text="Talking to a farmer"/>
-		<text name="tc_help_farmerYards_4" text="Walk up to a farmer in their yard, or waiting by their machine, and press the activate key to talk. The first chat each day lifts their opinion of you a little, but chatting alone only takes them as far as Good: past that it takes work. They'll bring up a machine of theirs or a job they've offered you (say yes to take it on there and then; a breakdown is still priced from the Inbox), and you can ask whether there's any work going, once each a day. A farmer who's fallen out with you has nothing to say."/>
+		<text name="tc_help_farmerYards_4" text="Walk up to a farmer in their yard, or waiting by their machine, and press the activate key to talk. The first chat each day lifts their opinion of you a little, but chatting alone only takes them as far as Good: past that it takes work. They'll bring up a machine of theirs or a job they've offered you (say yes to take a favour or a yard job on there and then; field work and breakdowns are quoted for from the Inbox), and you can ask whether there's any work going, once each a day. A farmer who's fallen out with you has nothing to say."/>
 		<text name="tc_help_farmerMachines_title" text="Farmers' machines"/>
 		<text name="tc_help_farmerMachines_1" text="Every farmer has their own machines: tractors, a combine and header, a trailer, and with a yard a telehandler and bale fork. They only come out when a job needs them, and it's the same machine every time, a little older."/>
 		<text name="tc_help_farmerMachines_2_title" text="Changing their models"/>
@@ -2917,7 +2935,7 @@
 		<text name="tc_help_repairContracts_2_title" text="Inspect first"/>
 		<text name="tc_help_repairContracts_2" text="Inspect the machine (a tool box will do, or bring it into the workshop) to find what's wrong. Nothing else can be done to it until a price is agreed. The Workshop tab then lists each fault, the ways to fix it, whether your kit covers it, and your cheapest plan."/>
 		<text name="tc_help_repairContracts_3_title" text="Quoting"/>
-		<text name="tc_help_repairContracts_3" text="Choose Negotiate on the offer and pick your margin. The customer says yes or takes the machine away. A fair price earns more reputation; a steep one costs some, and a name for overcharging means fewer customers for a while."/>
+		<text name="tc_help_repairContracts_3" text="Once it's inspected, choose Quote on the offer and name your price, as for any job (see Pricing and quotes): the market rate is the cost plus your usual margin. The customer says yes or takes the machine away. A name for overcharging means fewer customers for a while."/>
 		<text name="tc_help_repairContracts_4_title" text="Doing the work"/>
 		<text name="tc_help_repairContracts_4" text="The Workshop tab's checklist shows what's left. The job's done, and paid, once every fault it came in with is fixed (or everything on a service list done) before its due day, and the owner comes for it an hour later. A machine left worse than it came isn't paid for, and the owner may claim. They check it again as they take it away: one stripped after it's done costs the same reputation, and maybe a claim, though the pay stands. Fitting used or aftermarket parts, or cheaper oils, filters and batteries than it came in with, may be found out a few days later, and costs some reputation."/>
 		<text name="tc_help_repairContracts_5_title" text="Old parts"/>

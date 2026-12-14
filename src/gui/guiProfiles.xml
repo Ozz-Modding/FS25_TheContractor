@@ -360,6 +360,14 @@
     <Profile name="tc_repairQuoteCanvas" extends="emptyPanel" with="anchorTopCenter">
         <size value="700px 480px" />
     </Profile>
+    <!-- 214: the Quote dialog's canvases, a field job's (the quote card
+         alone) and a workshop job's (the work card above it). -->
+    <Profile name="tc_quoteCanvas" extends="tc_repairQuoteCanvas">
+        <size value="700px 270px" />
+    </Profile>
+    <Profile name="tc_quoteCanvasWorkshop" extends="tc_repairQuoteCanvas">
+        <size value="700px 548px" />
+    </Profile>
     <!-- tc_detailRow is unanchored (it's for BoxLayouts); these rows are
          placed by hand, so their offsets need a top-left anchor. -->
     <Profile name="tc_repairQuoteRow" extends="tc_detailRow" with="anchorTopLeft"/>

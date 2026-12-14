@@ -24,7 +24,7 @@
 --
 -- Everything else is 100's (TheContractorRepairContracts): the arrivals
 -- queue, the job (adsFavour, a workshop job with the farmer as its customer
--- and no negotiation: accept or decline), completion when ADS says done,
+-- and no quote: accept or decline), completion when ADS says done,
 -- tampering, collection.
 --
 -- The odds: RATE_PER_PERIOD a month for a farm with a company, one at a time

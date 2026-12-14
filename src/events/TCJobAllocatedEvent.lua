@@ -5,7 +5,7 @@
 -- TCJobCreatedEvent/TCJobNegotiationUpdatedEvent) rather than a
 -- partial-field update, since state/assignedWorkerId/assignedEquipmentIds
 -- all move together. Applied via the existing registerJob (isNewArrival =
--- false, same as a negotiation update) since an allocation is never a "new
+-- false, same as an agreed quote) since an allocation is never a "new
 -- offer" for HUD purposes. See src/events/README.md for the general event
 -- conventions.
 

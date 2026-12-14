@@ -17,7 +17,6 @@ local function setup(map)
     TheContractor = { SaveKey = "TheContractor" }
     FinanceStats = { statNames = {}, statNameToIndex = {} }
     MoneyType = { LAST_ID = 0, register = function(name) return name end }
-    TheContractorNegotiation = { rollInitialEagerness = function() return 1 end }
     FruitType = { UNKNOWN = 0, WHEAT = 2, GRASS = 3, ALFALFA = 4, CLOVER = 5, GREENRYE = 6 }
     Season = { SPRING = 0, SUMMER = 1, AUTUMN = 2, WINTER = 3 }
     SeasonPeriod = { EARLY_SPRING = 1, MID_SPRING = 2, LATE_SPRING = 3, EARLY_SUMMER = 4 }

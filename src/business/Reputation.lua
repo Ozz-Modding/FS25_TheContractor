@@ -87,8 +87,8 @@ function TheContractorReputation:getProgress(farmId)
 end
 
 -- Standing (026): reputation as a 0-1 curve, shared by everything that
--- scales with reputation (offer frequency, pay, negotiation room, required
--- skill) so they all move together with the tier the player can see. Each
+-- scales with reputation (offer frequency, what customers expect to pay,
+-- required skill) so they all move together with the tier the player can see. Each
 -- tier step is an equal share of the curve, interpolated by progress
 -- through the current tier: 0 at unknownContractor, 1 at
 -- prestigiousContractor. A raw linear score ratio would leave most of the

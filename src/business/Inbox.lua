@@ -48,8 +48,7 @@
 -- deadline, and goes as soon as the job's no longer on offer (accepted,
 -- declined or lapsed, completed, missed, or gone). 204: the job can be
 -- another farm's (payload.jobFarmId, else the message's own farm), and the
--- kind can say when it's on offer (isOfferLive; else while it's offered or
--- being negotiated).
+-- kind can say when it's on offer (isOfferLive; else while it's offered).
 
 TheContractorInbox = {}
 TheContractorInbox_mt = Class(TheContractorInbox)
@@ -303,7 +302,7 @@ function TheContractorInbox:isOfferOver(kind, job)
     if definition ~= nil and definition.isOfferLive ~= nil then
         return not definition.isOfferLive(job)
     end
-    return job.state ~= TheContractorJob.STATE.OFFERED and job.state ~= TheContractorJob.STATE.NEGOTIATING
+    return job.state ~= TheContractorJob.STATE.OFFERED
 end
 
 -- The job an endsWithJob message offers, or nil (another kind, or none

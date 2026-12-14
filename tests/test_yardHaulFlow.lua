@@ -36,7 +36,6 @@ local function setup()
         getDayInPeriodFromDay = function(_, day) return day - 20 end,
     }
     g_farmManager.getFarmById = function(_, farmId) return { farmId = farmId } end
-    TheContractorNegotiation = { rollInitialEagerness = function() return 1 end }
     TCJobConsequences = {
         saveToXML = function() end,
         loadFromXML = function() end,

@@ -4,8 +4,7 @@
 --
 -- Loaded for real: Job.lua, TCJobFuel, TCJobSupplies, Notices.
 -- Faked (just enough for those): Jobs, Dispatch, Logbook, TheContractorProtest,
--- TheContractorNegotiation, TheContractorJobGeneration, TCEquipmentClass,
--- TCJobProgress.
+-- TheContractorJobGeneration, TCEquipmentClass, TCJobProgress.
 
 local fakes = {}
 
@@ -16,11 +15,6 @@ fakes.JOB_TYPES = {
 
 function fakes.installContractor(world)
     TheContractor = { SaveKey = "TheContractor" }
-    TheContractorNegotiation = {
-        rollInitialEagerness = function()
-            return 1
-        end,
-    }
     TheContractorJobGeneration = { JOB_TYPES = fakes.JOB_TYPES }
     TCEquipmentClass = {
         isSeedTank = function()

@@ -26,7 +26,6 @@ local function setup()
     MoneyType = { LAST_ID = 0, register = function(name) return name end }
     MessageType = { DAY_CHANGED = "dayChanged", PERIOD_LENGTH_CHANGED = "periodLengthChanged" }
     g_messageCenter = { subscribe = function() end, unsubscribeAll = function() end }
-    TheContractorNegotiation = { rollInitialEagerness = function() return 1 end }
     TCJobConsequences = {
         saveToXML = function() end,
         loadFromXML = function() end,
