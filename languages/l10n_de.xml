@@ -356,6 +356,7 @@
 		<text name="tc_jobType_strawDelivery" text="Stroh liefern" />
 		<text name="tc_jobType_spillRecovery" text="Verschüttetes Erntegut beseitigen" />
 		<text name="tc_jobType_fallenTree" text="Umgestürzte Bäume räumen" />
+		<text name="tc_jobType_roadsideVerge" text="Bankette mähen" />
 		<text name="tc_jobType_yardBales" text="Ballen liefern" />
 		<text name="tc_jobType_yardHaul" text="Anhängerladung verkaufen" />
 		<text name="tc_jobType_emergencyRefuel" text="Kraftstoff-Nothilfe" />
@@ -1450,6 +1451,8 @@
 		<text name="tc_jobType_adsBreakdown" text="Panne auf dem Feld" />
 		<text name="tc_jobType_adsFavour" text="Nachbarschaftshilfe" />
 		<text name="tc_jobDetails_machine" text="Maschine" />
+		<text name="tc_jobDetails_vergeRoad" text="Straße" />
+		<text name="tc_jobDetails_vergeSections" text="Abschnitte übrig" />
 		<text name="tc_repair_problemGone" text="Die Kundenmaschine ist nicht mehr vor Ort." />
 		<text name="tc_repair_problemNoADS" text="Advanced Damage System ist nicht geladen. Dieser Auftrag kann nicht angenommen werden." />
 		<text name="tc_repair_summaryLine" text="%s an der Maschine %s" />
@@ -2164,6 +2167,11 @@
 		<text name="tc_fallenTree_location" text="Straßen rund um Feld %s" />
 		<text name="tc_fallenTree_offerTitle" text="Bäume blockieren Straßen bei Feld %s" />
 		<text name="tc_fallenTree_offerBody" text="Das Unwetter hat bei Feld %s insgesamt %s große Buchen umgeworfen. Sie blockieren Straßen bei den Feldern %s. Die Gemeinde bietet für die heutige Räumung %s. Nach Zusage erscheint jeder Baum auf der Karte. Zersäge die Bäume und räume die Fahrbahn. Das Holz kannst du behalten oder verkaufen. Bei Absage übernimmt der Bauhof, doch die Gemeinde merkt sich die Absage." />
+		<text name="tc_verge_location" text="Bankette bei Feld %s" />
+		<text name="tc_verge_offerTitle" text="Bankettmahd bei Feld %s" />
+		<text name="tc_verge_offerBody" text="Die Bankette bei Feld %s müssen gemäht werden: %s Straße, beide Seiten, auf deiner Karte eingezeichnet. Die Gemeinde zahlt %s, wenn sie bis Monatsende gemäht sind. Mähe sie selbst, mit einem beliebigen Mähwerk; das Schnittgut kann liegen bleiben. %s von der Gemeinde wartet auf deine Antwort." />
+		<text name="tc_verge_hudText" text="%s, noch %s Abschnitte" />
+		<text name="tc_verge_sectionsValue" text="%s von %s" />
 		<text name="tc_injury_title" text="%s bei der Arbeit verletzt" />
 		<text name="tc_injury_body" text="%s %s. Keine Knochenbrüche, aber einschließlich heute %d Tag(e) arbeitsunfähig: %s." />
 		<text name="tc_injury_bodyOnJob" text="%s %s. Nach der Erstversorgung wird der Auftrag beendet. Anschließend folgen %d Krankheitstage." />
@@ -3020,6 +3028,8 @@
 		<text name="tc_help_clearing_4" text="Wird die Grasnarbe eines Kunden zerfahren, bekommst du das Pflügen angeboten. Anschließend kann ein Auftrag zur Grasaussaat folgen. Auf deinem eigenen Feld trägst du den Schaden selbst." />
 		<text name="tc_help_clearing_5_title" text="Auftrag ablehnen" />
 		<text name="tc_help_clearing_5" text="Gemeinde und Landwirte merken sich Ablehnungen solcher Arbeiten." />
+		<text name="tc_help_clearing_6_title" text="Bankettmahd" />
+		<text name="tc_help_clearing_6" text="Jeden Mai und Oktober bietet die Gemeinde das Mähen der Bankette an einigen ihrer Straßen an. Im Mehrspieler wird es jeder Firma angeboten, und wer zuerst annimmt, bekommt den Auftrag. Jeder Abschnitt ist auf deiner Karte entlang seiner Straße eingezeichnet und wird grün, sobald er gemäht ist. Mähe ihn selbst, mit einem beliebigen Mähwerk, bis Monatsende; bezahlt wird pro Meter Straße." />
 		<text name="tc_help_news_title" text="Beschwerden, Proteste und gute Nachrichten" />
 		<text name="tc_help_news_1" text="Es gibt auch erfreuliche Ereignisse." />
 		<text name="tc_help_news_2_title" text="Gute Nachrichten" />

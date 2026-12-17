@@ -356,6 +356,7 @@
 		<text name="tc_jobType_strawDelivery" text="Stro leveren" />
 		<text name="tc_jobType_spillRecovery" text="Gemorst stro opruimen Oogst" />
 		<text name="tc_jobType_fallenTree" text="Omgevallen bomen opruimen" />
+		<text name="tc_jobType_roadsideVerge" text="Bermen maaien" />
 		<text name="tc_jobType_yardBales" text="Balen afleveren" />
 		<text name="tc_jobType_yardHaul" text="Een lading verkopen" />
 		<text name="tc_jobType_emergencyRefuel" text="Noodtankbeurt" />
@@ -1450,6 +1451,8 @@
 		<text name="tc_jobType_adsBreakdown" text="Pech op het veld" />
 		<text name="tc_jobType_adsFavour" text="Gunst van de boer" />
 		<text name="tc_jobDetails_machine" text="Machine" />
+		<text name="tc_jobDetails_vergeRoad" text="Weg" />
+		<text name="tc_jobDetails_vergeSections" text="Stukken over" />
 		<text name="tc_repair_problemGone" text="De machine van de klant is er niet meer." />
 		<text name="tc_repair_problemNoADS" text="Het geavanceerde schadesysteem is niet geladen, dus deze taak kan niet worden aangenomen." />
 		<text name="tc_repair_summaryLine" text="%s op de %s" />
@@ -2164,6 +2167,11 @@
 		<text name="tc_fallenTree_location" text="Wegen rondom Veld %s" />
 		<text name="tc_fallenTree_offerTitle" text="Omgevallen bomen op de wegen rondom Veld %s" />
 		<text name="tc_fallenTree_offerBody" text="Door het slechte weer zijn er bomen omgevallen over de wegen rond Veld %s: %s grote beuken, bij Velden %s, die elk een weg blokkeren. Het wegenbouwteam van de gemeente wil ze vandaag allemaal opruimen en betaalt %s. Neem de klus aan en elke boom wordt op je kaart gemarkeerd. Zaag ze om met een kettingzaag en verwijder ze van de wegen; het hout is van jou om te houden of te verkopen. Weiger je de klus, dan zal hun eigen ploeg ze opruimen, maar ze zullen zich herinneren dat je het niet gedaan hebt." />
+		<text name="tc_verge_location" text="Bermen bij Veld %s" />
+		<text name="tc_verge_offerTitle" text="Bermen maaien bij Veld %s" />
+		<text name="tc_verge_offerBody" text="De bermen bij Veld %s moeten gemaaid worden: %s weg, aan beide kanten, ingetekend op je kaart. De gemeente betaalt %s als ze voor het eind van de maand gemaaid zijn. Maai ze zelf, met elke maaier; het maaisel mag blijven liggen. %s van de gemeente wacht op je antwoord." />
+		<text name="tc_verge_hudText" text="%s, nog %s stukken" />
+		<text name="tc_verge_sectionsValue" text="%s van %s" />
 		<text name="tc_injury_title" text="%s gewond op het werk" />
 		<text name="tc_injury_body" text="%s %s. Er is niets gebroken, maar ze zijn %d dag(en) afwezig, vandaag meegerekend: %s." />
 		<text name="tc_injury_bodyOnJob" text="%s %s. Ze zijn behandeld en maken de klus af, maar ze zullen %d dag(en) vrij zijn als ze terug zijn." />
@@ -3020,6 +3028,8 @@
 		<text name="tc_help_clearing_4" text="Joyriders vernielen een grasveld. Op een boerenveld krijg je aangeboden om te ploegen en word je mogelijk gevraagd om het weer in te zaaien. Op je eigen veld heb je gewoon pech." />
 		<text name="tc_help_clearing_5_title" text="Afwijzen" />
 		<text name="tc_help_clearing_5" text="De gemeente en de boeren onthouden het als je dit soort werk afwijst." />
+		<text name="tc_help_clearing_6_title" text="Bermen maaien" />
+		<text name="tc_help_clearing_6" text="Elke mei en oktober biedt de gemeente het maaien van de bermen langs een aantal van haar wegen aan. In multiplayer krijgt elk bedrijf het aangeboden, en wie het eerst accepteert krijgt de klus. Elk stuk staat op je kaart langs zijn weg en wordt groen zodra het gemaaid is. Maai het zelf, met elke maaier, voor het eind van de maand; je wordt per meter weg betaald." />
 		<text name="tc_help_news_title" text="Klachten, protesten en goed nieuws" />
 		<text name="tc_help_news_1" text="Niet alles wat er gebeurt is slecht." />
 		<text name="tc_help_news_2_title" text="Goed nieuws" />

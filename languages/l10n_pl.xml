@@ -356,6 +356,7 @@
 		<text name="tc_jobType_strawDelivery" text="Dostawa Słoma" />
 		<text name="tc_jobType_spillRecovery" text="Usuń rozsypane zboże" />
 		<text name="tc_jobType_fallenTree" text="Usuń powalone drzewa" />
+		<text name="tc_jobType_roadsideVerge" text="Koszenie poboczy" />
 		<text name="tc_jobType_yardBales" text="Dostarcz bele" />
 		<text name="tc_jobType_yardHaul" text="Sprzedaj ładunek" />
 		<text name="tc_jobType_emergencyRefuel" text="Awaryjne tankowanie" />
@@ -1450,6 +1451,8 @@
 		<text name="tc_jobType_adsBreakdown" text="Awaria w terenie" />
 		<text name="tc_jobType_adsFavour" text="Ulubieniec rolnika" />
 		<text name="tc_jobDetails_machine" text="Maszyna" />
+		<text name="tc_jobDetails_vergeRoad" text="Droga" />
+		<text name="tc_jobDetails_vergeSections" text="Pozostałe odcinki" />
 		<text name="tc_repair_problemGone" text="Maszyny klienta już nie ma." />
 		<text name="tc_repair_problemNoADS" text="Zaawansowany system uszkodzeń nie jest załadowany, więc nie można podjąć się tego zadania." />
 		<text name="tc_repair_summaryLine" text="%s na %s" />
@@ -2164,6 +2167,11 @@
 		<text name="tc_fallenTree_location" text="Drogi wokół pola %s" />
 		<text name="tc_fallenTree_offerTitle" text="Powalone drzewa na drogach wokół pola %s" />
 		<text name="tc_fallenTree_offerBody" text="Zła pogoda powaliła drzewa na drogach wokół Pola %s: %s duże buki, przy Polach %s, każdy blokujący drogę. Zespół ds. dróg w radzie chce, żeby wszystkie zostały dziś usunięte i zapłaci %s. Podejmij się tego, a każde drzewo zostanie zaznaczone na twojej mapie. Potnij je piłą łańcuchową i usuń z dróg; drewno jest twoje, możesz je zatrzymać lub sprzedać. Odrzuć to, a ich własna ekipa się nimi zajmie, ale zapamiętają, że ty tego nie zrobiłeś." />
+		<text name="tc_verge_location" text="Pobocza przy polu %s" />
+		<text name="tc_verge_offerTitle" text="Koszenie poboczy przy polu %s" />
+		<text name="tc_verge_offerBody" text="Pobocza przy polu %s czekają na koszenie: %s drogi, po obu stronach, zaznaczone na twojej mapie. Gmina zapłaci %s, jeśli zostaną skoszone do końca miesiąca. Skoś je sam, dowolną kosiarką; skoszona trawa może zostać na miejscu. %s z gminy czeka na twoją odpowiedź." />
+		<text name="tc_verge_hudText" text="%s, zostało odcinków: %s" />
+		<text name="tc_verge_sectionsValue" text="%s z %s" />
 		<text name="tc_injury_title" text="%s ranny w pracy" />
 		<text name="tc_injury_body" text="%s %s. Nic nie jest uszkodzone, ale są zwolnieni z pracy na %d dni, licząc dzisiaj: %s." />
 		<text name="tc_injury_bodyOnJob" text="%s %s. Zostali załatani i dotrzymują kroku, ale po powrocie będą mieli %d dni wolnego." />
@@ -3020,6 +3028,8 @@
 		<text name="tc_help_clearing_4" text="Jeźdźcy niszczą trawę na polu. Na polu rolnika oferuje się ci zaoranie, a następnie możesz zostać poproszony o zasianie trawy. Na własnym polu to po prostu pech." />
 		<text name="tc_help_clearing_5_title" text="Odrzucenie" />
 		<text name="tc_help_clearing_5" text="Rada i rolnicy pamiętają, kiedy odrzucasz tego typu zlecenia." />
+		<text name="tc_help_clearing_6_title" text="Koszenie poboczy" />
+		<text name="tc_help_clearing_6" text="Co roku w maju i październiku gmina zleca koszenie poboczy wzdłuż niektórych swoich dróg. W trybie wieloosobowym oferta trafia do każdej firmy, a zlecenie dostaje ta, która przyjmie je pierwsza. Każdy odcinek jest zaznaczony na mapie wzdłuż swojej drogi i zmienia kolor na zielony po skoszeniu. Skoś go sam, dowolną kosiarką, do końca miesiąca; płatne za metr drogi." />
 		<text name="tc_help_news_title" text="Skargi, protesty i dobre wieści" />
 		<text name="tc_help_news_1" text="Nie wszystko, co się dzieje, jest złe." />
 		<text name="tc_help_news_2_title" text="Dobre wieści" />

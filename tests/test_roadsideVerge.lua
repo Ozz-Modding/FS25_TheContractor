@@ -1,0 +1,663 @@
+-- 222: the council's roadside verge cutting (TheContractorRoadsideVerges):
+-- which scanned verges count, segments and the area picked, sections, the
+-- cells measured and when a section and the job are done, where the job's
+-- farm may mow, the price, the offer to every company (the first to accept
+-- takes it), when it's made, and the verge through the wire and a save.
+-- The roads are made up: a road along +x at z = 0, a sample every 10 m.
+
+local GRASS, WHEAT = 1, 2
+
+local function setup()
+    local world = stubs.install()
+    TheContractor = { SaveKey = "TheContractor" }
+    world:load("src/util/TCVergeScan.lua")
+    world:load("src/business/RoadsideVerges.lua")
+    TheContractorInbox = { getCustomerNamedArgs = function(message) return message.args end }
+    TheContractorJobGeneration = { isGrass = function(index) return index == GRASS end }
+    TheContractorJob = { STATE = { OFFERED = "offered", ACCEPTED = "accepted" } }
+    -- The fieldWorkDone setting at its default.
+    TCJobProgress = { getSuccessFactor = function() return 0.98 end }
+
+    -- What grows where: world.ground(x, z) -> fruitIndex, growthState.
+    -- State 3 is ready to cut, 1 is cut, 2 still growing.
+    world.ground = function() return GRASS, 3 end
+    FSDensityMapUtil = { getFruitTypeIndexAtWorldPos = function(x, z) return world.ground(x, z) end }
+    g_fruitTypeManager = { getFruitTypeByIndex = function(_, index)
+        return {
+            getIsHarvestable = function(_, state) return state == 3 end,
+            getIsCut = function(_, state) return state == 1 end,
+        }
+    end }
+    return world
+end
+
+-- A scanned sample at x along the road, with a band on each side given
+-- (sides = { [-1] = band or nil, [1] = band or nil }).
+local function sample(x, splineIndex, sides, extra)
+    local s = { x = x, y = 0, z = 0, dirX = 1, dirZ = 0, splineIndex = splineIndex or 1, sides = {} }
+    for _, side in ipairs(TCVergeScan.SIDES) do
+        s.sides[side] = { cells = {}, unmowable = {}, band = sides ~= nil and sides[side] or nil }
+    end
+    for key, value in pairs(extra or {}) do
+        s[key] = value
+    end
+    return s
+end
+
+local function band(land, cuttable, count)
+    return { inner = 4, outer = 7, width = 3, count = count or 6, cuttable = cuttable or 6, fruits = { [GRASS] = 6 },
+        land = land or TCVergeScan.LAND_UNOWNED }
+end
+
+-- n samples along the road from x0, each with a band on side 1.
+local function road(n, x0, splineIndex, makeBand)
+    local samples = {}
+    for i = 0, n - 1 do
+        table.insert(samples, sample((x0 or 0) + i * 10, splineIndex, { [1] = (makeBand or band)() }))
+    end
+    return samples
+end
+
+-- A verge of one straight segment: n points from x0, bands 4-7 m out on
+-- side 1, or on each side listed (sides), split into sections. edit(points)
+-- can change the points before they're split.
+local function verge(n, x0, sides, edit)
+    local points = {}
+    for i = 0, n - 1 do
+        local bands = {}
+        for _, side in ipairs(sides or { 1 }) do
+            bands[side] = { inner = 4, outer = 7 }
+        end
+        table.insert(points, { x = (x0 or 0) + i * 10, z = 0, dirX = 1, dirZ = 0, bands = bands })
+    end
+    if edit ~= nil then
+        edit(points)
+    end
+    local sections = TheContractorRoadsideVerges.splitSections({ { points = points, length = (n - 1) * 10 } })
+    return { offerId = 1, metres = (n - 1) * 10, sections = sections }
+end
+
+-- Which verge counts ---------------------------------------------------------------
+
+test("a band counts only on unowned land or none, and mostly ready to cut", function()
+    setup()
+    local RV = TheContractorRoadsideVerges
+    assertTrue(RV.isEligibleBand(band(TCVergeScan.LAND_UNOWNED)), "unowned")
+    assertTrue(RV.isEligibleBand(band(TCVergeScan.LAND_NONE)), "no farmland")
+    assertTrue(not RV.isEligibleBand(band(TCVergeScan.LAND_OWNED)), "a farm's")
+    assertTrue(not RV.isEligibleBand(band(TCVergeScan.LAND_NOT_BUYABLE)), "not buyable")
+    assertTrue(RV.isEligibleBand(band(nil, 5, 6)), "5 of 6 ready")
+    assertTrue(not RV.isEligibleBand(band(nil, 4, 6)), "4 of 6 ready")
+    assertTrue(not RV.isEligibleBand(nil), "no band")
+end)
+
+test("a segment is a road piece's run of verge, a gateway let through, at least 50 m", function()
+    setup()
+    local RV = TheContractorRoadsideVerges
+    local samples = road(6, 0, 1)
+    -- A gateway (one sample), then more verge: one segment.
+    table.insert(samples, sample(60, 1, nil))
+    for _, s in ipairs(road(3, 70, 1)) do
+        table.insert(samples, s)
+    end
+    -- Two without: the segment ends; a short run after it is too short.
+    table.insert(samples, sample(100, 1, nil))
+    table.insert(samples, sample(110, 1, nil))
+    for _, s in ipairs(road(4, 120, 1)) do
+        table.insert(samples, s)
+    end
+    local segments = RV.buildSegments(samples)
+    assertEquals(1, #segments)
+    assertEquals(90, segments[1].length)
+    assertEquals(10, #segments[1].points)
+    assertEquals(nil, segments[1].points[7].bands)
+    assertEquals(4 + TheContractorRoadsideVerges.MAX_BAND_WIDTH, segments[1].points[1].bands[1].outer)
+    assertEquals(nil, segments[1].points[1].bands[-1])
+end)
+
+test("bridges, a road's second lane and another spline break a segment", function()
+    setup()
+    local RV = TheContractorRoadsideVerges
+    local samples = road(8, 0, 1)
+    samples[4].bridge = true
+    samples[5].duplicate = true
+    for _, s in ipairs(road(7, 0, 2)) do
+        table.insert(samples, s)
+    end
+    local segments = RV.buildSegments(samples)
+    -- 0-20 m is too short; 50-70 m too; spline 2 is its own 60 m.
+    assertEquals(1, #segments)
+    assertEquals(2, segments[1].splineIndex)
+    assertEquals(60, segments[1].length)
+end)
+
+-- The area ----------------------------------------------------------------------------
+
+local function segmentAt(x, length, splineIndex)
+    local points = {}
+    for i = 0, length / 10 do
+        table.insert(points, { x = x + i * 10, z = 0, dirX = 1, dirZ = 0, bands = { [1] = { inner = 4, outer = 7 } } })
+    end
+    return { splineIndex = splineIndex, points = points, length = length }
+end
+
+test("the area takes the nearest segments within its radius until the total, the last cut short", function()
+    setup()
+    local RV = TheContractorRoadsideVerges
+    local segments = {
+        segmentAt(0, 300, 1),
+        segmentAt(1000, 300, 2),
+        segmentAt(500, 300, 3),
+        segmentAt(RV.AREA_RADIUS + 500, 1000, 4),
+    }
+    local chosen, metres = RV.pickArea(segments, 0, 0, 700)
+    assertEquals(700, metres)
+    assertEquals(3, #chosen)
+    assertEquals(1, chosen[1].splineIndex)
+    assertEquals(3, chosen[2].splineIndex)
+    assertEquals(2, chosen[3].splineIndex)
+    assertEquals(100, chosen[3].length)
+end)
+
+test("too little verge near the point is no area; a remainder under 50 m isn't taken", function()
+    setup()
+    local RV = TheContractorRoadsideVerges
+    assertEquals(nil, RV.pickArea({ segmentAt(0, 300, 1) }, 0, 0, 1000))
+    local chosen, metres = RV.pickArea({ segmentAt(0, 300, 1), segmentAt(400, 300, 2) }, 0, 0, 640)
+    assertEquals(600, metres)
+    assertEquals(2, #chosen)
+end)
+
+test("the total is 500 m to 2 km in 50 m steps; the last area's middle is tried last", function()
+    setup()
+    local RV = TheContractorRoadsideVerges
+    assertEquals(RV.MIN_TOTAL, RV.rollTarget(function() return 0 end))
+    assertEquals(RV.MAX_TOTAL, RV.rollTarget(function() return 0.9999 end))
+    assertEquals(0, RV.rollTarget(function() return 0.37 end) % RV.TOTAL_STEP)
+
+    local segments = { segmentAt(0, 100, 1), segmentAt(5000, 100, 2) }
+    local order = RV.getCentreOrder(segments, { x = 0, z = 0 }, function() return 0 end)
+    assertEquals(2, #order)
+    assertEquals(5050, order[1].x)
+    assertEquals(50, order[2].x)
+end)
+
+-- Sections and cells --------------------------------------------------------------------
+
+test("each side of a segment is its own sections, its run kept through a gateway, a short one left out", function()
+    setup()
+    local RV = TheContractorRoadsideVerges
+    -- Side 1 the whole 60 m; side -1 from 0 to 20 m, then 50 to 60 m (too
+    -- short); a gateway point at 30 m with no bands at all.
+    local v = verge(7, 0, { -1, 1 }, function(points)
+        points[4].bands = nil
+        points[5].bands[-1] = nil
+        points[6].bands[-1] = nil
+    end)
+    local bySide = { [-1] = {}, [1] = {} }
+    for _, section in ipairs(v.sections) do
+        table.insert(bySide[section.side], section)
+    end
+    assertEquals(1, #bySide[-1])
+    assertEquals(3, #bySide[-1][1].points)
+    assertEquals(1, #bySide[1])
+    assertEquals(7, #bySide[1][1].points)
+    assertEquals(nil, bySide[1][1].points[4].bands)
+end)
+
+test("a segment splits into 50 m sections sharing their ends, the last taking a short remainder", function()
+    setup()
+    local RV = TheContractorRoadsideVerges
+    -- 130 m: 0-50, 50-100, then 30 m left: its own section.
+    local sections = RV.splitSections({ segmentAt(0, 130, 1) })
+    assertEquals(3, #sections)
+    assertEquals(6, #sections[1].points)
+    assertEquals(50, sections[2].points[1].x)
+    assertEquals(130, sections[3].points[#sections[3].points].x)
+    -- 110 m: 0-50, then 50-110 (10 m alone would be too short).
+    sections = RV.splitSections({ segmentAt(0, 110, 1) })
+    assertEquals(2, #sections)
+    assertEquals(7, #sections[2].points)
+    assertTrue(not sections[1].done, "not done")
+end)
+
+test("cells lie across each band, every 2 m along and 0.5 m across, the same every time", function()
+    setup()
+    local RV = TheContractorRoadsideVerges
+    local section = verge(3).sections[1]
+    local cells = RV.getCellPositions(section)
+    -- 20 m: 10 along, 6 across (4.25 to 6.75), on the section's one side.
+    assertEquals(60, #cells)
+    for _, cell in ipairs(cells) do
+        assertTrue(cell.z > 4 and cell.z < 7, "inside the band, on its side")
+        assertTrue(cell.x > 0 and cell.x < 20, "along the stretch")
+    end
+    assertEquals(60, #RV.getCellPositions(section))
+    assertEquals(cells[1].x, RV.getCellPositions(section)[1].x)
+end)
+
+test("ready grass is to cut, anything else isn't, and a section's done at 70% of it", function()
+    local world = setup()
+    local RV = TheContractorRoadsideVerges
+    local v = verge(3)
+    local section = v.sections[1]
+    -- Wheat on the far side (z < 0): nothing to do there.
+    world.ground = function(x, z)
+        if z < 0 then
+            return WHEAT, 3
+        end
+        return GRASS, 3
+    end
+    RV.classifySection(section, false)
+    local targets, done = RV.countSection(section)
+    assertEquals(60, targets)
+    assertEquals(0, done)
+    assertTrue(not RV.isSectionDone(section), "nothing cut")
+
+    -- Cut some of its cells, leaving the rest standing.
+    local positions = RV.getCellPositions(section)
+    local function cutAllBut(spare)
+        local spared = {}
+        for i, state in ipairs(section.cells) do
+            if state == RV.CELL_TARGET and #spared < spare then
+                spared[#spared + 1] = positions[i]
+            end
+        end
+        world.ground = function(x, z)
+            for _, cell in ipairs(spared) do
+                if x == cell.x and z == cell.z then
+                    return GRASS, 3
+                end
+            end
+            return GRASS, 1
+        end
+        RV.checkSection(section)
+    end
+    cutAllBut(19)
+    assertEquals(41, select(2, RV.countSection(section)))
+    assertTrue(not RV.isSectionDone(section), "41 of 60")
+    cutAllBut(18)
+    assertEquals(42, select(2, RV.countSection(section)))
+    assertTrue(RV.isSectionDone(section), "42 of 60")
+
+    -- Grown back afterwards: still cut.
+    world.ground = function() return GRASS, 3 end
+    RV.checkSection(section)
+    assertEquals(42, select(2, RV.countSection(section)))
+end)
+
+test("the job's progress is its sections done, 95% of them reading as all at the setting's default", function()
+    setup()
+    local RV = TheContractorRoadsideVerges
+    local v = { sections = {} }
+    for i = 1, 20 do
+        v.sections[i] = { done = i <= 18 }
+    end
+    -- 18 of 20 against 95% of 20 (19).
+    assertNear(18 / 19, RV.getCompletion(v, 0.98), 0.0001)
+    v.sections[19].done = true
+    assertEquals(1, RV.getCompletion(v, 0.98))
+    -- A lower field work setting lowers it in proportion: at 90%, 18 do.
+    v.sections[19].done = false
+    assertNear(RV.JOB_DONE_SHARE * 0.9 / 0.98, RV.getJobDoneShare(0.9), 0.0001)
+    assertEquals(1, RV.getCompletion(v, 0.9))
+    -- Never more than all of them, whatever the setting.
+    assertEquals(1, RV.getJobDoneShare(1.2))
+    assertTrue(RV.isSectionDone({ cells = { "-", "-" } }), "nothing to cut")
+    assertEquals(1, RV.getCompletion({ sections = {} }))
+end)
+
+test("progress looks at a few undone sections at a time and tells every machine as one's done", function()
+    local world = setup()
+    local RV = TheContractorRoadsideVerges
+    RV.SECTIONS_PER_POLL = 2
+    local v = verge(31)
+    assertEquals(6, #v.sections)
+    for _, section in ipairs(v.sections) do
+        RV.classifySection(section, false)
+    end
+    local job = { farmId = 1, id = 9, verge = v }
+    g_currentMission.TheContractor.Jobs = { getJob = function() return job end }
+    local sent = {}
+    g_server = { broadcastEvent = function(_, event) table.insert(sent, event) end }
+    TCVergeSectionEvent = { new = function(farmId, jobId, index) return { farmId = farmId, jobId = jobId, index = index } end }
+
+    -- The first two sections cut.
+    world.ground = function(x) return GRASS, x < 100 and 1 or 3 end
+    RV.getJobCompletion(job)
+    assertTrue(v.sections[1].done and v.sections[2].done, "first two done")
+    assertEquals(2, #sent)
+    assertEquals(2, sent[2].index)
+    -- Next time it moves on to the next two.
+    RV.getJobCompletion(job)
+    assertEquals(4, v.pollIndex)
+    assertEquals(2, #sent)
+    local left, total = RV.getSectionsLeft(v)
+    assertEquals(4, left)
+    assertEquals(6, total)
+end)
+
+-- Where the farm may mow --------------------------------------------------------------
+
+test("the job's verge is beside its road out to the band's edge, on a side with a band, along its sections", function()
+    setup()
+    local RV = TheContractorRoadsideVerges
+    -- Side -1's verge stops at 30 m.
+    local v = verge(8, 0, { -1, 1 }, function(points)
+        for i = 5, 8 do
+            points[i].bands[-1] = nil
+        end
+    end)
+    assertTrue(RV.isOnVerge(v, 5, 6), "on the verge")
+    assertTrue(RV.isOnVerge(v, 5, -6), "the other side's verge")
+    assertTrue(RV.isOnVerge(v, 5, 1), "from the road")
+    assertTrue(RV.isOnVerge(v, 5, 7.8), "within the margin")
+    assertTrue(not RV.isOnVerge(v, 5, 9), "past the band")
+    assertTrue(not RV.isOnVerge(v, 45, -6), "a side with no band")
+    assertTrue(RV.isOnVerge(v, 45, 6), "the side with one")
+    assertTrue(not RV.isOnVerge(v, 80, 6), "past the end")
+    assertTrue(not RV.isOnVerge(v, -5, 6), "before the start")
+end)
+
+test("the marker's on the nearest section still to cut", function()
+    setup()
+    local RV = TheContractorRoadsideVerges
+    local v = verge(16)
+    assertEquals(3, #v.sections)
+    v.sections[3].done = true
+    local spot = RV.getSpotFor(v, 200, 0)
+    assertEquals(70, spot.x)
+    assertEquals(RV.SPOT_RADIUS, spot.radius)
+    assertEquals(20, RV.getSpotFor(v, nil, nil).x)
+    v.sections[1].done, v.sections[2].done = true, true
+    assertEquals(20, RV.getSpotFor(v, 200, 0).x)
+end)
+
+-- Price ---------------------------------------------------------------------------------
+
+test("it pays by the metre of road, never under the minimum, by the job pay setting", function()
+    setup()
+    local RV = TheContractorRoadsideVerges
+    assertEquals(RV.MIN_PAY, RV.getPrice(100, 1))
+    assertEquals(RV.RATE_PER_METRE * 1200, RV.getPrice(1200, 1))
+    assertEquals(math.floor(RV.RATE_PER_METRE * 1200 * 1.5), RV.getPrice(1200, 1.5))
+end)
+
+-- The offer -----------------------------------------------------------------------------
+
+local function offerSetup()
+    local world = setup()
+    local RV = TheContractorRoadsideVerges
+    local tc = g_currentMission.TheContractor
+    world.farms = { { farmId = 1 }, { farmId = 2 }, { farmId = 3 } }
+    world.companies = { [1] = true, [2] = true }
+    tc.Company = { hasCompany = function(_, farmId) return world.companies[farmId] == true end }
+    tc.Settings = { getJobPayMultiplier = function() return 1 end }
+    world.created, world.messages, world.removed = {}, {}, {}
+    world.jobs = {}
+    tc.Jobs = {
+        createJob = function(_, farmId, jobType, fieldId, skill, period, day, price, equipment, crop, deadlineDay, ...)
+            local args = { ... }
+            local job = { id = #world.created + 1, farmId = farmId, jobType = jobType, fieldId = fieldId,
+                price = price, deadlineDay = deadlineDay, verge = args[16], state = TheContractorJob.STATE.OFFERED,
+                getPrice = function(self) return self.price end }
+            table.insert(world.created, job)
+            world.jobs[farmId] = world.jobs[farmId] or {}
+            table.insert(world.jobs[farmId], job)
+            return job
+        end,
+        getAllJobs = function(_, farmId) return world.jobs[farmId] or {} end,
+        removeJob = function(_, job) table.insert(world.removed, job) end,
+    }
+    tc.Inbox = { postMessage = function(_, farmId, kind, titleKey, bodyKey, args, actions, payload)
+        table.insert(world.messages, { farmId = farmId, kind = kind, bodyKey = bodyKey, args = args, payload = payload })
+    end }
+    g_currentMission.environment = { currentMonotonicDay = 100, daysPerPeriod = 3, currentDayInPeriod = 1,
+        currentPeriod = 3 }
+    TCCalendar = {
+        getPeriodFromDay = function() return 3 end,
+        getDayInPeriodFromDay = function() return 3 end,
+        getMonth = function(period) return period + 2 end,
+        getPeriodIndex = function() return world.periodIndex or 3 end,
+    }
+    RV.findNearestField = function() return { getId = function() return 12 end, getName = function() return "12" end } end
+    -- 1,200 m of verge along one road.
+    TCVergeScan.scan = function() return road(121, 0, 1) end
+    tc.RoadsideVerges = RV.new()
+    return world, tc
+end
+
+test("one offer goes to every company, each its own copy of the same verge, due at the month's end", function()
+    local world, tc = offerSetup()
+    local RV = TheContractorRoadsideVerges
+    local text, offered = tc.RoadsideVerges:makeOffer(function() return 0.5 end)
+    assertTrue(offered, text)
+    assertEquals(2, #world.created)
+    local a, b = world.created[1], world.created[2]
+    assertEquals(1, a.farmId)
+    assertEquals(2, b.farmId)
+    assertEquals(RV.JOB_TYPE, a.jobType)
+    assertEquals(12, a.fieldId)
+    assertEquals(102, a.deadlineDay)
+    assertEquals(a.verge.offerId, b.verge.offerId)
+    assertTrue(a.verge ~= b.verge and a.verge.sections[1].cells ~= b.verge.sections[1].cells, "copies")
+    assertEquals(a.verge.metres, a.workTotal)
+    assertEquals(RV.getPrice(a.verge.metres, 1), a.price)
+    assertTrue(a.verge.metres >= RV.MIN_TOTAL and a.verge.metres <= RV.MAX_TOTAL, "a total in range")
+    assertEquals(2, #world.messages)
+    assertEquals(RV.MESSAGE_KIND, world.messages[1].kind)
+    assertEquals("tc_verge_offerBody", world.messages[1].bodyKey)
+    assertEquals("$distance_" .. a.verge.metres, world.messages[1].args[2])
+    assertEquals("$money_" .. a.price, world.messages[1].args[3])
+    assertEquals(b.id, world.messages[2].payload.jobId)
+    assertEquals(2, tc.RoadsideVerges.nextOfferId)
+end)
+
+test("no verge, or no company, is no offer", function()
+    local world, tc = offerSetup()
+    TCVergeScan.scan = function() return road(30, 0, 1) end
+    local _, offered = tc.RoadsideVerges:makeOffer()
+    assertTrue(not offered, "300 m isn't enough")
+    world.companies = {}
+    TCVergeScan.scan = function() return road(121, 0, 1) end
+    _, offered = tc.RoadsideVerges:makeOffer()
+    assertTrue(not offered, "nobody to offer it to")
+    assertEquals(0, #world.created)
+end)
+
+test("the first company to accept takes it, and the others' copies go", function()
+    local world, tc = offerSetup()
+    world.companies[3] = true
+    tc.RoadsideVerges:makeOffer()
+    local first = world.created[2]
+    first.state = TheContractorJob.STATE.ACCEPTED
+    tc.RoadsideVerges:onJobAccepted(first)
+    assertEquals(2, #world.removed)
+    assertEquals(1, world.removed[1].farmId)
+    assertEquals(3, world.removed[2].farmId)
+end)
+
+test("the offer comes on the first day of May and October, once a month", function()
+    local world, tc = offerSetup()
+    local env = g_currentMission.environment
+    local count = 0
+    tc.RoadsideVerges.makeOffer = function() count = count + 1 return "", true end
+    -- Period 3 is May.
+    env.currentDayInPeriod = 2
+    tc.RoadsideVerges:onDayChanged()
+    assertEquals(0, count)
+    env.currentDayInPeriod = 1
+    tc.RoadsideVerges:onDayChanged()
+    tc.RoadsideVerges:onDayChanged()
+    assertEquals(1, count)
+    -- June: nothing.
+    env.currentPeriod, world.periodIndex = 4, 4
+    tc.RoadsideVerges:onDayChanged()
+    assertEquals(1, count)
+    -- October.
+    env.currentPeriod, world.periodIndex = 8, 8
+    tc.RoadsideVerges:onDayChanged()
+    assertEquals(2, count)
+end)
+
+-- Wire and save -----------------------------------------------------------------------
+
+test("a verge streams its points, bands and done sections, never its cells", function()
+    local world = setup()
+    local RV = TheContractorRoadsideVerges
+    local v = verge(11, 0, { -1, 1 })
+    v.sections[2].done = true
+    for _, section in ipairs(v.sections) do
+        RV.classifySection(section, false)
+    end
+    local stream = world:newStream()
+    RV.writeStream(stream, v)
+    RV.writeStream(stream, nil)
+    local read = RV.readStream(stream)
+    assertEquals(nil, RV.readStream(stream))
+    assertEquals(v.offerId, read.offerId)
+    assertEquals(v.metres, read.metres)
+    assertEquals(4, #read.sections)
+    assertTrue(read.sections[2].done and not read.sections[1].done, "done flags")
+    assertEquals(-1, read.sections[1].side)
+    assertEquals(1, read.sections[3].side)
+    assertEquals(6, #read.sections[1].points)
+    assertNear(7, read.sections[1].points[2].bands[-1].outer, 0.001)
+    assertEquals(nil, read.sections[1].cells)
+end)
+
+test("a save keeps the verge and its cells; cells that no longer fit are read from the ground", function()
+    local world = setup()
+    local RV = TheContractorRoadsideVerges
+    local v = verge(11)
+    for _, section in ipairs(v.sections) do
+        RV.classifySection(section, false)
+    end
+    v.sections[1].cells[1] = RV.CELL_DONE
+    v.sections[2].done = true
+    local xml = {}
+    RV.saveToXML(xml, "job.verge", v)
+    assertEquals(nil, RV.loadFromXML(xml, "job.other"))
+    local loaded = RV.loadFromXML(xml, "job.verge")
+    assertEquals(v.metres, loaded.metres)
+    assertEquals(2, #loaded.sections)
+    assertTrue(loaded.sections[2].done, "done kept")
+    assertEquals(1, loaded.sections[1].side)
+    RV.ensureCells(loaded)
+    assertEquals(RV.CELL_DONE, loaded.sections[1].cells[1])
+    assertEquals(#v.sections[1].cells, #loaded.sections[1].cells)
+
+    -- A saved string of the wrong length: cut grass reads as done.
+    local again = RV.loadFromXML(xml, "job.verge")
+    again.sections[1].savedCells = "tt"
+    world.ground = function() return GRASS, 1 end
+    RV.ensureCells(again)
+    assertEquals(RV.CELL_DONE, again.sections[1].cells[1])
+end)
+
+test("the subsystem saves its next offer id and the last offer's month and middle", function()
+    setup()
+    local RV = TheContractorRoadsideVerges
+    local verges = RV.new()
+    verges.nextOfferId, verges.lastPeriodIndex, verges.lastCentre = 4, 15, { x = 10, z = -20 }
+    local xml = {}
+    verges:saveToXmlFile(xml)
+    local loaded = RV.new()
+    loaded:loadFromXMLFile(xml)
+    assertEquals(4, loaded.nextOfferId)
+    assertEquals(15, loaded.lastPeriodIndex)
+    assertEquals(-20, loaded.lastCentre.z)
+end)
+
+-- Field access and the mission map ---------------------------------------------------
+
+test("the job's farm may mow its verge while it's taken on, nothing else and nowhere else", function()
+    local world = setup()
+    local RV = TheContractorRoadsideVerges
+    TheContractorJobGeneration.JOB_TYPES = { [RV.JOB_TYPE] = { offField = true, workAreaTypes = { "MOWER" } } }
+    WorkAreaType = { MOWER = 7, SOWINGMACHINE = 3 }
+    MissionManager = {}
+    world:load("src/business/Job.lua")
+    world:load("src/util/TCFieldAccess.lua")
+    world:load("src/util/TCJobFieldMask.lua")
+    g_farmlandManager = { getFarmlandIdAtWorldPosition = function() return 0 end }
+    -- The field it's named by: never worked for it.
+    g_fieldManager = { getFieldById = function() error("the named field was looked at") end }
+
+    local job = TheContractorJob.new(5, 1, RV.JOB_TYPE, 12, 1, 1, 1, 1500)
+    job.verge = verge(6)
+    local jobs = { job }
+    g_currentMission.TheContractor.Jobs = { getAllJobs = function(_, farmId)
+        return farmId == 1 and jobs or {}
+    end }
+
+    job.state = TheContractorJob.STATE.OFFERED
+    TCFieldAccess.refresh()
+    assertTrue(not TCFieldAccess.isJobSiteAt(1, 5, 6, WorkAreaType.MOWER), "not before it's taken on")
+
+    job.state = TheContractorJob.STATE.ALLOCATED
+    TCFieldAccess.refresh()
+    assertTrue(TCFieldAccess.isJobSiteAt(1, 5, 6, WorkAreaType.MOWER), "mowing its verge")
+    assertTrue(not TCFieldAccess.isJobSiteAt(1, 5, 6, WorkAreaType.SOWINGMACHINE), "nothing but mowing")
+    assertTrue(not TCFieldAccess.isJobSiteAt(1, 5, 12, WorkAreaType.MOWER), "off the verge")
+    assertTrue(not TCFieldAccess.isJobSiteAt(2, 5, 6, WorkAreaType.MOWER), "another farm")
+    assertTrue(not TCFieldAccess.isJobSiteAt(1, 5, 6, WorkAreaType.MOWER, true), "not a customer's field's work")
+
+    -- Its named field is never put on the mission map.
+    g_server = {}
+    g_missionManager = { missionMap = {}, missionMapNumChannels = 4,
+        setMissionMapActiveMissionId = function() error("the named field was masked") end }
+    TCJobFieldMask.refresh()
+end)
+
+test("the map draws each side's line down the middle of its band, and none where a side has none", function()
+    local world = setup()
+    world:load("src/util/TCVergeMap.lua")
+    local section = { points = {
+        { x = 0, z = 0, dirX = 1, dirZ = 0, bands = { [1] = { inner = 4, outer = 8 } } },
+        { x = 10, z = 0, dirX = 1, dirZ = 0 },
+        { x = 20, z = 0, dirX = 1, dirZ = 0, bands = { [1] = { inner = 4, outer = 8 }, [-1] = { inner = 3, outer = 5 } } },
+    } }
+    local lines = TCVergeMap.getSectionLines(section)
+    -- Side 1 on both stretches; side -1 only on the second, where the
+    -- gateway point takes its neighbour's bands. None on the first's side -1.
+    assertEquals(3, #lines)
+    assertEquals(6, lines[1].z1)
+    assertEquals(-4, lines[2].z1)
+    assertEquals(-4, lines[2].z2)
+    assertEquals(6, lines[3].z2)
+    assertEquals(20, lines[3].x2)
+end)
+
+test("a verge starting far out isn't the road's, and a wide one is cut down to a mower pass or two", function()
+    setup()
+    local RV = TheContractorRoadsideVerges
+    local wide = band()
+    wide.inner, wide.outer = 5, 15
+    local far = band()
+    far.inner, far.outer = RV.MAX_BAND_INNER + 1, RV.MAX_BAND_INNER + 3
+    local bands = RV.getSampleBands(sample(0, 1, { [1] = wide, [-1] = far }))
+    assertEquals(5, bands[1].inner)
+    assertEquals(5 + RV.MAX_BAND_WIDTH, bands[1].outer)
+    assertEquals(nil, bands[-1])
+end)
+
+test("the guide draws the nearest section still to cut within reach, one line down the middle of each side's strip", function()
+    local world = setup()
+    world:load("src/util/TCVergeMap.lua")
+    world:load("src/util/TCVergeGuide.lua")
+    local v = verge(16)
+    local job = { verge = v }
+    -- 3 sections: 0-50, 50-100, 100-150 m.
+    assertEquals(v.sections[2], TCVergeGuide.pickSection({ job }, 70, 20))
+    v.sections[2].done = true
+    assertEquals(v.sections[1], TCVergeGuide.pickSection({ job }, 70, 20))
+    assertEquals(nil, TCVergeGuide.pickSection({ job }, 70, TCVergeGuide.GUIDE_DISTANCE + 10))
+
+    local lines = TCVergeGuide.getLines(v.sections[1])
+    -- 5 stretches of 10 m, 5 pieces each, on the section's side, down the
+    -- middle of its band (4 to 7 m out).
+    assertEquals(25, #lines)
+    assertEquals(5.5, lines[1].a.z)
+    assertEquals(2, lines[1].b.x)
+end)

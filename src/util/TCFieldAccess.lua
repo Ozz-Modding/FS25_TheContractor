@@ -21,6 +21,10 @@
 -- while after it completes (TheContractorJobs.GRACE_PERIOD_MS), so the
 -- player can finish the strip the completion threshold left.
 --
+-- 222: a roadside verge job's site is its verges
+-- (TheContractorRoadsideVerges.isOnVerge), on whatever land they're on
+-- (often no farmland at all), never the field it's named by.
+--
 -- Looked up from a cache rebuilt every REFRESH_INTERVAL_MS rather than
 -- walking every job on every call - work areas query this many times per
 -- frame - with the cheap farmland lookup first and the polygon test only on
@@ -96,7 +100,14 @@ function TCFieldAccess.refresh()
     local farmlandIds = {}
     for _, farm in ipairs(g_farmManager:getFarms()) do
         for _, job in ipairs(tc.Jobs:getAllJobs(farm.farmId)) do
-            if TCFieldAccess.isJobWorkable(job) then
+            if TCFieldAccess.isJobWorkable(job) and job.verge ~= nil then
+                -- 222: the job's verges, not its field (which only names it).
+                result[farm.farmId] = result[farm.farmId] or {}
+                table.insert(result[farm.farmId], {
+                    vergeJob = job,
+                    workAreaTypes = TCFieldAccess.getWorkAreaTypeSet(job.jobType),
+                })
+            elseif TCFieldAccess.isJobWorkable(job) then
                 local field = g_fieldManager:getFieldById(job.fieldId)
                 local farmland = field ~= nil and field:getFarmland() or nil
                 if farmland ~= nil then
@@ -141,13 +152,17 @@ function TCFieldAccess.isJobSiteAt(farmId, x, z, workAreaType, customersOnly)
     end
 
     local farmlandId = g_farmlandManager:getFarmlandIdAtWorldPosition(x, z)
-    if farmlandId == nil then
-        return false
-    end
 
     for _, site in ipairs(sites) do
-        if site.farmlandId == farmlandId and (workAreaType == nil or site.workAreaTypes[workAreaType]) and
-            not (customersOnly and site.isPlayerField) and TCJoyriderRuts.isPointInside(x, z, site.boundary) then
+        -- 222: a verge job's verges, on any land (often no farmland at all).
+        if site.vergeJob ~= nil then
+            if (workAreaType == nil or site.workAreaTypes[workAreaType]) and not customersOnly and
+                    TheContractorRoadsideVerges.isJobSiteAt(site.vergeJob, x, z) then
+                return true
+            end
+        elseif farmlandId ~= nil and site.farmlandId == farmlandId and
+                (workAreaType == nil or site.workAreaTypes[workAreaType]) and
+                not (customersOnly and site.isPlayerField) and TCJoyriderRuts.isPointInside(x, z, site.boundary) then
             return true
         end
     end

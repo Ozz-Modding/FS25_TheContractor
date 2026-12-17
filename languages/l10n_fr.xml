@@ -356,6 +356,7 @@
 		<text name="tc_jobType_strawDelivery" text="Livraison de paille" />
 		<text name="tc_jobType_spillRecovery" text="Nettoyage des déversements Récolte" />
 		<text name="tc_jobType_fallenTree" text="Déblaiement des arbres tombés" />
+		<text name="tc_jobType_roadsideVerge" text="Faucher les accotements" />
 		<text name="tc_jobType_yardBales" text="Livraison des balles de foin" />
 		<text name="tc_jobType_yardHaul" text="Vente d'une cargaison" />
 		<text name="tc_jobType_emergencyRefuel" text="Ravitaillement d'urgence" />
@@ -1450,6 +1451,8 @@
 		<text name="tc_jobType_adsBreakdown" text="Dépannage sur le terrain" />
 		<text name="tc_jobType_adsFavour" text="Service après-vente" />
 		<text name="tc_jobDetails_machine" text="Machine" />
+		<text name="tc_jobDetails_vergeRoad" text="Route" />
+		<text name="tc_jobDetails_vergeSections" text="Sections restantes" />
 		<text name="tc_repair_problemGone" text="La machine du client n'est plus présente." />
 		<text name="tc_repair_problemNoADS" text="Le système de gestion des dommages avancé n'est pas chargé. Cette intervention est donc impossible." />
 		<text name="tc_repair_summaryLine" text="%s sur %s" />
@@ -2164,6 +2167,11 @@
 		<text name="tc_fallenTree_location" text="Routes autour du champ %s" />
 		<text name="tc_fallenTree_offerTitle" text="Arbres tombés sur les routes autour du champ %s" />
 		<text name="tc_fallenTree_offerBody" text="Le mauvais temps a fait tomber des arbres sur les routes autour du Champ %s : %s grands hêtres, près des Champs %s, chacun bloquant une route. L'équipe des routes du conseil municipal veut les dégager aujourd'hui et vous paiera %s. Acceptez la tâche ; chaque arbre est indiqué sur votre carte. Découpez-les à la tronçonneuse et dégagez les routes ; le bois est à vous, vous pouvez le garder ou le vendre. Refusez, et leur équipe s'en chargera, mais ils se souviendront que vous ne l'avez pas fait." />
+		<text name="tc_verge_location" text="Accotements près du champ %s" />
+		<text name="tc_verge_offerTitle" text="Fauchage des accotements près du champ %s" />
+		<text name="tc_verge_offerBody" text="Les accotements près du champ %s doivent être fauchés : %s de route, des deux côtés, tracés sur votre carte. La mairie paiera %s s'ils sont fauchés d'ici la fin du mois. Fauchez-les vous-même, avec n'importe quelle faucheuse ; l'herbe coupée peut rester sur place. %s, à la mairie, attend votre réponse." />
+		<text name="tc_verge_hudText" text="%s, %s sections restantes" />
+		<text name="tc_verge_sectionsValue" text="%s sur %s" />
 		<text name="tc_injury_title" text="%s blessé au travail" />
 		<text name="tc_injury_body" text="%s %s. Rien de cassé, mais il/elle est en arrêt de travail pour %d jour(s), en comptant aujourd'hui : %s." />
 		<text name="tc_injury_bodyOnJob" text="%s %s. Ils ont été soignés et poursuivent le travail, mais ils seront en arrêt de travail pendant %d jours à leur retour." />
@@ -3020,6 +3028,8 @@
 		<text name="tc_help_clearing_4" text="Les voitures de chasse saccagent les champs. Si le champ d'un agriculteur vous est proposé, on vous proposera de le labourer, puis de le réensemencer. Si c'est votre propre champ, c'est simplement de la malchance." />
 		<text name="tc_help_clearing_5_title" text="Refuser" />
 		<text name="tc_help_clearing_5" text="La mairie et les agriculteurs se souviennent quand vous refusez ce genre de travail." />
+		<text name="tc_help_clearing_6_title" text="Fauchage des accotements" />
+		<text name="tc_help_clearing_6" text="Chaque mai et chaque octobre, la mairie propose le fauchage des accotements le long de certaines de ses routes. En multijoueur, chaque entreprise se le voit proposer, et la première à accepter obtient le travail. Chaque tronçon est tracé sur votre carte le long de sa route et passe au vert une fois fauché. Fauchez-le vous-même, avec n'importe quelle faucheuse, avant la fin du mois ; c'est payé au mètre de route." />
 		<text name="tc_help_news_title" text="Plaintes, protestations et bonnes nouvelles" />
 		<text name="tc_help_news_1" text="Tout n'est pas forcément négatif." />
 		<text name="tc_help_news_2_title" text="Bonnes nouvelles" />

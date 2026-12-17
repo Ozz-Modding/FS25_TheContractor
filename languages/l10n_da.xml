@@ -356,6 +356,7 @@
 		<text name="tc_jobType_strawDelivery" text="Levering af halm" />
 		<text name="tc_jobType_spillRecovery" text="Ryd spild Afgrøde" />
 		<text name="tc_jobType_fallenTree" text="Ryd væltede træer" />
+		<text name="tc_jobType_roadsideVerge" text="Slå rabatter" />
 		<text name="tc_jobType_yardBales" text="Lever baller" />
 		<text name="tc_jobType_yardHaul" text="Sælg en last" />
 		<text name="tc_jobType_emergencyRefuel" text="Nødoptankning" />
@@ -1450,6 +1451,8 @@
 		<text name="tc_jobType_adsBreakdown" text="Marknedbrud" />
 		<text name="tc_jobType_adsFavour" text="Landmandens favorisering" />
 		<text name="tc_jobDetails_machine" text="Maskine" />
+		<text name="tc_jobDetails_vergeRoad" text="Vej" />
+		<text name="tc_jobDetails_vergeSections" text="Stykker tilbage" />
 		<text name="tc_repair_problemGone" text="Kundens maskine er der ikke længere." />
 		<text name="tc_repair_problemNoADS" text="Advanced Damage System er ikke indlæst, så dette job kan ikke påtages." />
 		<text name="tc_repair_summaryLine" text="%s på %s" />
@@ -2164,6 +2167,11 @@
 		<text name="tc_fallenTree_location" text="Veje omkring mark %s" />
 		<text name="tc_fallenTree_offerTitle" text="Træer nede på vejene omkring mark %s" />
 		<text name="tc_fallenTree_offerBody" text="Det dårlige vejr har fældet træer på tværs af vejene omkring Mark %s: %s store bøgetræer ved Mark %s, der hver især blokerer en vej. Kommunens vejteam vil have dem alle ryddet i dag og vil betale %s. Tag det på, og hvert træ er markeret på dit kort. Skær dem op med en motorsav og få dem væk fra vejene; træet er dit at beholde eller sælge. Smid det ned, og deres eget mandskab vil tage sig af dem, men de vil huske, at du ikke gjorde det." />
+		<text name="tc_verge_location" text="Rabatter ved mark %s" />
+		<text name="tc_verge_offerTitle" text="Rabatslåning ved mark %s" />
+		<text name="tc_verge_offerBody" text="Rabatterne ved mark %s skal slås: %s vej, begge sider, tegnet ind på dit kort. Kommunen betaler %s, hvis de er slået inden månedens udgang. Slå dem selv, med en hvilken som helst skårlægger; det afslåede græs kan blive liggende. %s fra kommunen venter på dit svar." />
+		<text name="tc_verge_hudText" text="%s, %s stykker tilbage" />
+		<text name="tc_verge_sectionsValue" text="%s af %s" />
 		<text name="tc_injury_title" text="%s skadet på arbejdet" />
 		<text name="tc_injury_body" text="%s %s. Intet er i stykker, men de har fri fra arbejde i %d dag(e), tæller i dag: %s." />
 		<text name="tc_injury_bodyOnJob" text="%s %s. De er blevet lappet sammen og er i gang med at klare arbejdet, men de vil have fri fra arbejde i %d dag(e), når de er tilbage." />
@@ -3020,6 +3028,8 @@
 		<text name="tc_help_clearing_4" text="Joyriders river en græsmark op. På en landmands mark bliver du tilbudt at pløje, og du kan derefter blive bedt om at så det tilbage til græs. På din egen mark er det bare uheld." />
 		<text name="tc_help_clearing_5_title" text="Afslag" />
 		<text name="tc_help_clearing_5" text="Kommunen og landmændene husker, når du afslår den slags arbejde." />
+		<text name="tc_help_clearing_6_title" text="Rabatslåning" />
+		<text name="tc_help_clearing_6" text="Hver maj og oktober tilbyder kommunen slåning af rabatterne langs nogle af sine veje. I multiplayer får alle firmaer tilbuddet, og det første, der siger ja, får opgaven. Hvert stykke er tegnet ind på dit kort langs sin vej og bliver grønt, når det er slået. Slå det selv, med en hvilken som helst skårlægger, inden månedens udgang; der betales pr. meter vej." />
 		<text name="tc_help_news_title" text="Klager, protester og gode nyheder" />
 		<text name="tc_help_news_1" text="Ikke alt, der sker, er dårligt." />
 		<text name="tc_help_news_2_title" text="Gode nyheder" />

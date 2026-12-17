@@ -356,6 +356,7 @@
 		<text name="tc_jobType_strawDelivery" text="Deliver Straw"/>
 		<text name="tc_jobType_spillRecovery" text="Clear Spilt Crop"/>
 		<text name="tc_jobType_fallenTree" text="Clear Fallen Trees"/>
+		<text name="tc_jobType_roadsideVerge" text="Cut Verges"/>
 		<text name="tc_jobType_yardBales" text="Deliver Bales"/>
 		<text name="tc_jobType_yardHaul" text="Sell a Load"/>
 		<text name="tc_jobType_emergencyRefuel" text="Emergency Refuel"/>
@@ -1453,6 +1454,8 @@
 		<text name="tc_jobType_adsBreakdown" text="Field Breakdown"/>
 		<text name="tc_jobType_adsFavour" text="Farmer's Favour"/>
 		<text name="tc_jobDetails_machine" text="Machine"/>
+		<text name="tc_jobDetails_vergeRoad" text="Road"/>
+		<text name="tc_jobDetails_vergeSections" text="Sections left"/>
 		<text name="tc_repair_problemGone" text="The customer's machine isn't there any more."/>
 		<text name="tc_repair_problemNoADS" text="Advanced Damage System isn't loaded, so this job can't be taken on."/>
 		<text name="tc_repair_summaryLine" text="%s on the %s"/>
@@ -2172,6 +2175,11 @@
 		<text name="tc_fallenTree_location" text="Roads around Field %s"/>
 		<text name="tc_fallenTree_offerTitle" text="Trees down on the roads around Field %s"/>
 		<text name="tc_fallenTree_offerBody" text="The bad weather has brought trees down across the roads around Field %s: %s big beeches, by Fields %s, each one blocking a road. The council's highways team want them all cleared today and will pay %s. Take it on and each tree is marked on your map. Cut them up with a chainsaw and get them off the roads; the wood's yours to keep or sell. Turn it down and their own crew will deal with them, but they'll remember you didn't."/>
+		<text name="tc_verge_location" text="Verges near Field %s"/>
+		<text name="tc_verge_offerTitle" text="Verge cutting near Field %s"/>
+		<text name="tc_verge_offerBody" text="The verges near Field %s are due their cut: %s of road, both sides, drawn on your map. The council will pay %s if they're cut by the end of the month. Mow them yourself, with any mower; the cuttings can stay where they fall. %s at the council is waiting to hear from you."/>
+		<text name="tc_verge_hudText" text="%s, %s sections left"/>
+		<text name="tc_verge_sectionsValue" text="%s of %s"/>
 		<text name="tc_injury_title" text="%s hurt at work"/>
 		<text name="tc_injury_body" text="%s %s. Nothing's broken, but they're off work for %d day(s), counting today: %s."/>
 		<text name="tc_injury_bodyOnJob" text="%s %s. They've been patched up and are seeing the job through, but they'll be off work for %d day(s) once they're back."/>
@@ -3030,6 +3038,8 @@
 		<text name="tc_help_clearing_4" text="Joyriders tear up a grass field. On a farmer's field you're offered the plowing, and may then be asked to sow it back to grass. On your own field, it's just bad luck."/>
 		<text name="tc_help_clearing_5_title" text="Turning it down"/>
 		<text name="tc_help_clearing_5" text="The council and the farmers remember when you turn this kind of work down."/>
+		<text name="tc_help_clearing_6_title" text="Verge cutting"/>
+		<text name="tc_help_clearing_6" text="Every May and October the council offers the cutting of the verges along some of its roads. In multiplayer every company is offered it, and the first to accept gets the job. Each stretch is drawn on your map along its road, and turns green once it's cut. Mow it yourself, with any mower, by the end of the month; it pays by the metre of road."/>
 		<text name="tc_help_news_title" text="Complaints, protests and good news"/>
 		<text name="tc_help_news_1" text="Not everything that happens is bad."/>
 		<text name="tc_help_news_2_title" text="Good news"/>

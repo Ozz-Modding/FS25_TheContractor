@@ -190,7 +190,7 @@ TheContractorJobGeneration_mt = Class(TheContractorJobGeneration)
 --                    among a dozen with work in autumn, yet the work players
 --                    most want.
 -- A type left out of JOB_TYPE_KEYS (flyTipping, flyTippingRoadside, spillRecovery,
--- attendAuction, lotInspection, ...) is never
+-- attendAuction, lotInspection, roadsideVerge, ...) is never
 -- generated, shown by the availability snapshot or created by tcJob: only
 -- its random event makes one (075 with createJobOnField, 106 with
 -- createJob).
@@ -309,6 +309,15 @@ TheContractorJobGeneration.JOB_TYPES = {
     fallenTree = { serverMeasured = true, playerOnly = true, noEquipment = true, offField = true,
         allocateOnAccept = true, noJobEvents = true, reputationReward = 10, locationKey = "tc_fallenTree_location",
         equipmentNeed = "chainsaw", fixedPrice = true },
+    -- 222: the council's verge cutting every May and October
+    -- (TheContractorRoadsideVerges): the road's verges near its field
+    -- (offField: the field only names it), mown by the player with any
+    -- mower, paid per metre of road (its price set by the offer) and earning
+    -- per metre (job.workTotal).
+    roadsideVerge = { serverMeasured = true, playerOnly = true, noEquipment = true, offField = true,
+        allocateOnAccept = true, noJobEvents = true, reputationPerItem = 0.01, declineReputation = 3,
+        fixedPrice = true, locationKey = "tc_verge_location", workAreaTypes = { "MOWER" },
+        equipmentNeed = "implement_mow" },
     -- 100: a customer's machine in a repair zone, for a repair or a
     -- service with FS25_AdvancedDamageSystem (TheContractorRepairContracts).
     -- No field (fieldId 0), crew or kit of ours: priced from ADS's quote,

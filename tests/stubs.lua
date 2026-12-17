@@ -226,6 +226,9 @@ function stubs.install()
         formatVolume = function(_, liters)
             return string.format("%d l", math.floor(liters))
         end,
+        formatDistance = function(_, metres)
+            return string.format("%d m", math.floor(metres))
+        end,
         formatNumber = function(_, number)
             return tostring(number)
         end,

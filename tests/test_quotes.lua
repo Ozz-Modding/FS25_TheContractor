@@ -34,6 +34,7 @@ local function setup()
         saveJobToXML = function() end, loadJobFromXML = function() end }
     TCLotInspections, TCOwnJobPosting, TheContractorCropSpill = noSave, noSave, noSave
     TheContractorEmergencyRefuel, TheContractorYardBales, TheContractorYardHaul = noSave, noSave, noSave
+    TheContractorRoadsideVerges = noSave
     world:load("src/util/TCVehicleIds.lua")
     TCJobStateChangedEvent = { new = function() return {} end }
     TCJobCreatedEvent = { new = function() return {} end }

@@ -1,0 +1,1151 @@
+-- 222: roadside verge cutting. On the first day of every May and October
+-- the local official (110) offers the council's verge cutting to every
+-- company: a set of verge segments within AREA_RADIUS of one point, MIN_TOTAL
+-- to MAX_TOTAL of road in all. One offer, a copy in each company's inbox
+-- (each an ordinary offered job of type roadsideVerge, the copies sharing
+-- verge.offerId); the first to accept takes it and the others' copies go
+-- (onJobAccepted). Paid RATE_PER_METRE of road, at least MIN_PAY, due by the
+-- month's end, player only, never quoted (fixedPrice).
+--
+-- Where: TCVergeScan's walk of the roads (222's spike), counting grass only
+-- (TheContractorJobGeneration.isGrass) ready to cut, on land nobody owns or
+-- no farmland at all (vanilla never lets contract work on not-buyable land,
+-- and a player farm's verge isn't the council's). A segment is a road
+-- piece's run of such verge, either side, a lane of a road only once
+-- (TCVergeScan.markLaneDuplicates), MIN_SEGMENT at least. Road pieces aren't
+-- joined: a job is a total, and the map's lines show every segment.
+--
+-- What's done: each segment is split into sections of about SECTION_SAMPLES
+-- of the scan's samples (50 m). At the offer the server lays cells over
+-- each section's verge (CELL_ALONG by CELL_ACROSS) and keeps those with
+-- grass ready to cut; a cell's done (for good) once it isn't any more, as
+-- after a mower's been over it. Measuring a verge is rough (its edges, a
+-- post, a bend), so a section's done at SECTION_DONE_SHARE of its cells
+-- (green on the map), and the job at JOB_DONE_SHARE of its sections, scaled
+-- by the fieldWorkDone setting as a field's share is (getJobDoneShare: the
+-- default 98% gives 95%). The cells are
+-- the server's (saved as a string per section); clients hold each section's
+-- points and bands (for the map's lines and TCFieldAccess, which every
+-- machine checks) and whether it's done (TCVergeSectionEvent).
+--
+-- Working it: TCFieldAccess lets the job's farm mow (MOWER) on the
+-- sections' verge, out to its band's outer edge, nowhere else. The job's
+-- named field (the nearest to the area's middle) only says where it is
+-- (offField): never worked, protected, masked or circled for it.
+
+TheContractorRoadsideVerges = {}
+local TheContractorRoadsideVerges_mt = Class(TheContractorRoadsideVerges)
+
+local RV = TheContractorRoadsideVerges
+
+RV.JOB_TYPE = "roadsideVerge"
+RV.MESSAGE_KIND = "roadsideVerge"
+RV.NAMED_BODY_KEYS = { tc_verge_offerBody = true }
+
+-- Calendar months (TCCalendar.getMonth) with an offer on their first day.
+RV.OFFER_MONTHS = { [5] = true, [10] = true }
+
+-- Metres of road.
+RV.MIN_SEGMENT = 50
+RV.MIN_TOTAL = 500
+RV.MAX_TOTAL = 2000
+RV.TOTAL_STEP = 50
+-- How far from the area's middle a segment may be.
+RV.AREA_RADIUS = 2000
+-- Middles tried before giving up on an offer.
+RV.CENTRE_TRIES = 10
+
+RV.RATE_PER_METRE = 3
+RV.MIN_PAY = 1500
+
+-- The scan's samples a section spans (its points are one more), and the
+-- fewest left over for a section of its own (else the last takes them).
+-- A section is one side of the road; a side's run of verge shorter than
+-- MIN_SIDE_SAMPLES isn't one.
+RV.SECTION_SAMPLES = 5
+RV.MIN_LAST_SECTION_SAMPLES = 2
+RV.MIN_SIDE_SAMPLES = 2
+
+-- The share of a band's cells ready to cut for it to count, of a
+-- section's cells cut for it to be done, and of the job's sections done
+-- for it to be (at the fieldWorkDone setting's default).
+RV.MIN_READY_SHARE = 0.75
+-- How far from the road's middle a side's verge may start, and how wide it
+-- may be from there, its edge nearest the road (metres): past that it's a
+-- meadow beside the road, not its verge, more than a mower's pass.
+RV.MAX_BAND_INNER = 8
+RV.MAX_BAND_WIDTH = 2.5
+RV.SECTION_DONE_SHARE = 0.7
+RV.JOB_DONE_SHARE = 0.95
+
+-- Metres between cells along the road and across the verge.
+RV.CELL_ALONG = 2
+RV.CELL_ACROSS = 0.5
+-- Sections checked each time the job's progress is read (every 3 s).
+RV.SECTIONS_PER_POLL = 6
+-- Metres past the band's outer edge, and past a section's ends, a mower's
+-- work area still works.
+RV.ACCESS_MARGIN = 1
+-- The map marker's circle (metres).
+RV.SPOT_RADIUS = 20
+
+-- A cell's state: grass to cut, cut, or nothing to do there.
+RV.CELL_TARGET = "t"
+RV.CELL_DONE = "d"
+RV.CELL_NONE = "-"
+
+-- Sides of the road, as TCVergeScan's (-1, 1), by save name.
+RV.SIDE_NAMES = { [-1] = "a", [1] = "b" }
+
+function RV.new()
+    local self = setmetatable({}, TheContractorRoadsideVerges_mt)
+    self.nextOfferId = 1
+    -- The period index (TCCalendar.getPeriodIndex) last offered in, and
+    -- where (the area's middle), kept away from next time.
+    self.lastPeriodIndex = nil
+    self.lastCentre = nil
+    return self
+end
+
+function RV:register(inbox)
+    inbox:registerMessageKind(RV.MESSAGE_KIND, {
+        category = "job",
+        endsWithJob = true,
+        getArgs = function(message)
+            return TheContractorInbox.getCustomerNamedArgs(message, RV.NAMED_BODY_KEYS)
+        end,
+    })
+end
+
+-- Pure ------------------------------------------------------------------------------
+
+local function round(value, places)
+    local factor = 10 ^ places
+    return math.floor(value * factor + 0.5) / factor
+end
+
+function RV.isOfferMonth(month)
+    return RV.OFFER_MONTHS[month] == true
+end
+
+-- The price for so many metres of road, before TCEconomyScale.
+function RV.getPrice(metres, payMultiplier)
+    return math.floor(math.max(RV.MIN_PAY, RV.RATE_PER_METRE * metres) * (payMultiplier or 1))
+end
+
+-- Whether a scanned band (TCVergeScan.profileSide's) is the council's to
+-- cut: on no farmland or unowned land, and mostly ready to cut.
+function RV.isEligibleBand(band)
+    if band == nil or (band.count or 0) == 0 then
+        return false
+    end
+    if band.land ~= TCVergeScan.LAND_NONE and band.land ~= TCVergeScan.LAND_UNOWNED then
+        return false
+    end
+    return band.cuttable / band.count >= RV.MIN_READY_SHARE
+end
+
+-- A sample's eligible bands, { [side] = { inner, outer } }, or nil.
+function RV.getSampleBands(sample)
+    if sample.bridge or sample.duplicate or sample.sides == nil then
+        return nil
+    end
+    local bands = nil
+    for _, side in ipairs(TCVergeScan.SIDES) do
+        local profile = sample.sides[side]
+        local band = profile ~= nil and profile.band or nil
+        if RV.isEligibleBand(band) and band.inner <= RV.MAX_BAND_INNER then
+            bands = bands or {}
+            bands[side] = { inner = round(band.inner, 1),
+                outer = round(math.min(band.outer, band.inner + RV.MAX_BAND_WIDTH), 1) }
+        end
+    end
+    return bands
+end
+
+local function makePoint(sample, bands)
+    return { x = round(sample.x, 2), z = round(sample.z, 2), dirX = round(sample.dirX, 4),
+        dirZ = round(sample.dirZ, 4), bands = bands }
+end
+
+local function getLength(points)
+    return math.max(0, #points - 1) * TCVergeScan.SAMPLE_STEP
+end
+
+-- Segments from scanned samples in road order: each a road piece's run of
+-- samples with an eligible band on either side, a gap of up to
+-- TCVergeScan.GAP_SAMPLES let through (a gateway), at least MIN_SEGMENT.
+-- { splineIndex, points = { { x, z, dirX, dirZ, bands } }, length }.
+function RV.buildSegments(samples)
+    local segments = {}
+    local open, misses = nil, 0
+    local function close()
+        if open ~= nil then
+            while #open.points > 0 and open.points[#open.points].bands == nil do
+                table.remove(open.points)
+            end
+            open.length = getLength(open.points)
+            if open.length >= RV.MIN_SEGMENT then
+                table.insert(segments, open)
+            end
+        end
+        open, misses = nil, 0
+    end
+    for _, sample in ipairs(samples) do
+        if open ~= nil and sample.splineIndex ~= open.splineIndex then
+            close()
+        end
+        local bands = RV.getSampleBands(sample)
+        if bands ~= nil then
+            open = open or { splineIndex = sample.splineIndex, points = {} }
+            table.insert(open.points, makePoint(sample, bands))
+            misses = 0
+        elseif open ~= nil then
+            misses = misses + 1
+            if misses > TCVergeScan.GAP_SAMPLES then
+                close()
+            else
+                table.insert(open.points, makePoint(sample, nil))
+            end
+        end
+    end
+    close()
+    return segments
+end
+
+-- The distance from (x, z) to a segment's nearest point.
+function RV.getSegmentDistance(segment, x, z)
+    local best = math.huge
+    for _, point in ipairs(segment.points) do
+        local dx, dz = point.x - x, point.z - z
+        best = math.min(best, math.sqrt(dx * dx + dz * dz))
+    end
+    return best
+end
+
+-- The segment cut down to at most `length` metres from its start, or nil
+-- if what's left is under MIN_SEGMENT.
+function RV.trimSegment(segment, length)
+    local points = {}
+    local count = math.floor(length / TCVergeScan.SAMPLE_STEP) + 1
+    for i = 1, math.min(count, #segment.points) do
+        points[i] = segment.points[i]
+    end
+    while #points > 0 and points[#points].bands == nil do
+        table.remove(points)
+    end
+    local trimmed = { splineIndex = segment.splineIndex, points = points, length = getLength(points) }
+    return trimmed.length >= RV.MIN_SEGMENT and trimmed or nil
+end
+
+-- The segments within AREA_RADIUS of (x, z), nearest first, until `target`
+-- metres (the last cut short to fit). Returns the segments and their
+-- metres, or nil if they come to less than MIN_TOTAL.
+function RV.pickArea(segments, x, z, target)
+    local candidates = {}
+    for index, segment in ipairs(segments) do
+        local distance = RV.getSegmentDistance(segment, x, z)
+        if distance <= RV.AREA_RADIUS then
+            table.insert(candidates, { segment = segment, distance = distance, index = index })
+        end
+    end
+    table.sort(candidates, function(a, b)
+        if a.distance ~= b.distance then
+            return a.distance < b.distance
+        end
+        return a.index < b.index
+    end)
+    local chosen, metres = {}, 0
+    for _, candidate in ipairs(candidates) do
+        local remaining = target - metres
+        if remaining < RV.MIN_SEGMENT then
+            break
+        end
+        local segment = candidate.segment
+        if segment.length > remaining then
+            segment = RV.trimSegment(segment, remaining)
+        end
+        if segment ~= nil then
+            table.insert(chosen, segment)
+            metres = metres + segment.length
+        end
+    end
+    if metres < RV.MIN_TOTAL then
+        return nil
+    end
+    return chosen, metres
+end
+
+-- A segment's middle point (where an area can be centred).
+function RV.getSegmentMiddle(segment)
+    local point = segment.points[math.floor((#segment.points + 1) / 2)]
+    return point.x, point.z
+end
+
+-- The total to aim for, MIN_TOTAL to MAX_TOTAL in TOTAL_STEP steps.
+function RV.rollTarget(random)
+    local steps = math.floor((RV.MAX_TOTAL - RV.MIN_TOTAL) / RV.TOTAL_STEP)
+    return RV.MIN_TOTAL + math.min(steps, math.floor((random or math.random)() * (steps + 1))) * RV.TOTAL_STEP
+end
+
+-- The middles to try, in order: shuffled, those at least AREA_RADIUS from
+-- the last offer's middle first.
+function RV.getCentreOrder(segments, lastCentre, random)
+    random = random or math.random
+    local far, near = {}, {}
+    for _, segment in ipairs(segments) do
+        local x, z = RV.getSegmentMiddle(segment)
+        local isNear = lastCentre ~= nil and math.sqrt((x - lastCentre.x) ^ 2 + (z - lastCentre.z) ^ 2) < RV.AREA_RADIUS
+        table.insert(isNear and near or far, { x = x, z = z })
+    end
+    local function shuffle(list)
+        for i = #list, 2, -1 do
+            local j = math.min(i, math.floor(random() * i) + 1)
+            list[i], list[j] = list[j], list[i]
+        end
+    end
+    shuffle(far)
+    shuffle(near)
+    for _, centre in ipairs(near) do
+        table.insert(far, centre)
+    end
+    return far
+end
+
+-- The segments split into sections, { points, side, done = false }: each
+-- one side of the road (so a side mown is done whatever the other's like),
+-- SECTION_SAMPLES of the scan's samples long (sharing their end points),
+-- the last taking any short remainder. A side's run is its points with a
+-- band on that side, a gap point (no bands at all, a gateway) kept inside
+-- it; one under MIN_SIDE_SAMPLES long is left out.
+function RV.splitSections(segments)
+    local sections = {}
+    local function chunk(points, side)
+        local first = 1
+        while first < #points do
+            local last = math.min(first + RV.SECTION_SAMPLES, #points)
+            if #points - last < RV.MIN_LAST_SECTION_SAMPLES then
+                last = #points
+            end
+            local section = { points = {}, side = side, done = false }
+            for i = first, last do
+                table.insert(section.points, points[i])
+            end
+            table.insert(sections, section)
+            first = last
+        end
+    end
+    for _, segment in ipairs(segments) do
+        for _, side in ipairs(TCVergeScan.SIDES) do
+            local run = {}
+            local function flush()
+                while #run > 0 and run[#run].bands == nil do
+                    table.remove(run)
+                end
+                if #run - 1 >= RV.MIN_SIDE_SAMPLES then
+                    chunk(run, side)
+                end
+                run = {}
+            end
+            for _, point in ipairs(segment.points) do
+                if point.bands == nil then
+                    if #run > 0 then
+                        table.insert(run, point)
+                    end
+                elseif point.bands[side] ~= nil then
+                    table.insert(run, point)
+                else
+                    flush()
+                end
+            end
+            flush()
+        end
+    end
+    return sections
+end
+
+-- The sides of the road a section covers: its own (a section from before
+-- sections were one side each covers both).
+function RV.getSectionSides(section)
+    if section.side ~= nil then
+        return { section.side }
+    end
+    return TCVergeScan.SIDES
+end
+
+-- A point's bands, or the next one's (a gap point has none).
+local function getBands(a, b, t)
+    if t < 0.5 then
+        return a.bands or b.bands
+    end
+    return b.bands or a.bands
+end
+
+-- A stretch's band on one side at each of its ends (a gap point taking its
+-- neighbour's), or nil for a side with none at either end: what the map's
+-- lines and the in-world guide draw.
+function RV.getStretchBands(a, b, side)
+    local bandA = (a.bands or b.bands or {})[side]
+    local bandB = (b.bands or a.bands or {})[side]
+    if bandA == nil or bandB == nil then
+        return nil, nil
+    end
+    return bandA, bandB
+end
+
+-- Where a section's cells are, { { x, z, side, offset } } (offset from the
+-- road's middle), the same every time for the
+-- same points: CELL_ALONG apart along each stretch between points,
+-- CELL_ACROSS apart across each side's band.
+function RV.getCellPositions(section)
+    local cells = {}
+    local points = section.points
+    for i = 1, #points - 1 do
+        local a, b = points[i], points[i + 1]
+        local dx, dz = b.x - a.x, b.z - a.z
+        local length = math.sqrt(dx * dx + dz * dz)
+        local count = math.max(1, math.floor(length / RV.CELL_ALONG + 0.5))
+        for k = 0, count - 1 do
+            local t = (k + 0.5) / count
+            local px, pz = a.x + dx * t, a.z + dz * t
+            local bands = getBands(a, b, t)
+            for _, side in ipairs(RV.getSectionSides(section)) do
+                local band = bands ~= nil and bands[side] or nil
+                if band ~= nil then
+                    local across = 0
+                    local offset = band.inner + RV.CELL_ACROSS * 0.5
+                    while offset < band.outer do
+                        table.insert(cells, { x = px - a.dirZ * side * offset, z = pz + a.dirX * side * offset,
+                            side = side, offset = offset })
+                        across = across + 1
+                        offset = band.inner + RV.CELL_ACROSS * (across + 0.5)
+                    end
+                end
+            end
+        end
+    end
+    return cells
+end
+
+-- A section's cells to cut and cut, from its states.
+function RV.countSection(section)
+    local targets, done = 0, 0
+    for _, state in ipairs(section.cells or {}) do
+        if state == RV.CELL_TARGET then
+            targets = targets + 1
+        elseif state == RV.CELL_DONE then
+            targets = targets + 1
+            done = done + 1
+        end
+    end
+    return targets, done
+end
+
+function RV.isSectionDone(section)
+    local targets, done = RV.countSection(section)
+    return targets == 0 or done >= targets * RV.SECTION_DONE_SHARE
+end
+
+-- The share of its sections a job's done at: JOB_DONE_SHARE, scaled by
+-- the fieldWorkDone setting against vanilla's 98% (fieldWorkDoneFactor, as
+-- TCJobProgress.getSuccessFactor gives it), never over all of them.
+function RV.getJobDoneShare(fieldWorkDoneFactor)
+    return math.min(1, RV.JOB_DONE_SHARE * (fieldWorkDoneFactor or 0.98) / 0.98)
+end
+
+-- 0-1: the job's sections done, getJobDoneShare of them reading as all.
+function RV.getCompletion(verge, fieldWorkDoneFactor)
+    local total = #verge.sections
+    if total == 0 then
+        return 1
+    end
+    local done = total - RV.getSectionsLeft(verge)
+    return math.min(1, done / (total * RV.getJobDoneShare(fieldWorkDoneFactor)))
+end
+
+-- Sections not yet done, and how many there are.
+function RV.getSectionsLeft(verge)
+    local left = 0
+    for _, section in ipairs(verge.sections) do
+        if not section.done then
+            left = left + 1
+        end
+    end
+    return left, #verge.sections
+end
+
+-- A section's points' bounding box, out to its widest band and the margin.
+function RV.getBox(section)
+    if section.box == nil then
+        local reach = RV.ACCESS_MARGIN
+        local box = { minX = math.huge, maxX = -math.huge, minZ = math.huge, maxZ = -math.huge }
+        for _, point in ipairs(section.points) do
+            for _, band in pairs(point.bands or {}) do
+                reach = math.max(reach, band.outer + RV.ACCESS_MARGIN)
+            end
+            box.minX, box.maxX = math.min(box.minX, point.x), math.max(box.maxX, point.x)
+            box.minZ, box.maxZ = math.min(box.minZ, point.z), math.max(box.maxZ, point.z)
+        end
+        box.minX, box.maxX = box.minX - reach, box.maxX + reach
+        box.minZ, box.maxZ = box.minZ - reach, box.maxZ + reach
+        section.box = box
+    end
+    return section.box
+end
+
+-- Whether (x, z) is on the job's verge: beside one of its stretches, on a
+-- side with a band, no further out than the band's outer edge (and the
+-- margin). Anywhere from the road's middle out, so a mower working the
+-- verge from the road works it to its inner edge.
+function RV.isOnVerge(verge, x, z)
+    local margin = RV.ACCESS_MARGIN
+    for _, section in ipairs(verge.sections) do
+        local box = RV.getBox(section)
+        if x >= box.minX and x <= box.maxX and z >= box.minZ and z <= box.maxZ then
+            local points = section.points
+            for i = 1, #points - 1 do
+                local a, b = points[i], points[i + 1]
+                local dx, dz = b.x - a.x, b.z - a.z
+                local length = math.sqrt(dx * dx + dz * dz)
+                if length > 0.001 then
+                    local along = ((x - a.x) * dx + (z - a.z) * dz) / length
+                    if along >= -margin and along <= length + margin then
+                        local t = math.max(0, math.min(1, along / length))
+                        local px, pz = a.x + dx * t, a.z + dz * t
+                        local signed = (x - px) * -a.dirZ + (z - pz) * a.dirX
+                        local side = signed < 0 and -1 or 1
+                        local bands = getBands(a, b, t)
+                        local band = bands ~= nil and (section.side == nil or section.side == side) and bands[side] or
+                            nil
+                        if band ~= nil and math.abs(signed) <= band.outer + margin then
+                            return true
+                        end
+                    end
+                end
+            end
+        end
+    end
+    return false
+end
+
+-- A section's middle point.
+function RV.getSectionMiddle(section)
+    local point = section.points[math.floor((#section.points + 1) / 2)]
+    return point.x, point.z
+end
+
+-- The map marker: the middle of the undone section nearest (x, z) (the
+-- first undone one with no position), or the first section's once they're
+-- all done.
+function RV.getSpotFor(verge, x, z)
+    local best, bestDistance = nil, math.huge
+    for _, section in ipairs(verge.sections) do
+        if not section.done then
+            local sx, sz = RV.getSectionMiddle(section)
+            local distance = x ~= nil and ((sx - x) ^ 2 + (sz - z) ^ 2) or 0
+            if best == nil or distance < bestDistance then
+                best, bestDistance = { x = sx, z = sz }, distance
+            end
+        end
+    end
+    if best == nil and verge.sections[1] ~= nil then
+        local sx, sz = RV.getSectionMiddle(verge.sections[1])
+        best = { x = sx, z = sz }
+    end
+    if best ~= nil then
+        best.radius = RV.SPOT_RADIUS
+    end
+    return best
+end
+
+-- A copy of a verge for another company's offer (its own cells).
+function RV.copyVerge(verge)
+    local copy = { offerId = verge.offerId, metres = verge.metres, sections = {} }
+    for i, section in ipairs(verge.sections) do
+        local cells = nil
+        if section.cells ~= nil then
+            cells = {}
+            for j, state in ipairs(section.cells) do
+                cells[j] = state
+            end
+        end
+        copy.sections[i] = { points = section.points, side = section.side, done = section.done, cells = cells }
+    end
+    return copy
+end
+
+function RV.encodeCells(cells)
+    return table.concat(cells or {})
+end
+
+function RV.decodeCells(text)
+    local cells = {}
+    for i = 1, #(text or "") do
+        cells[i] = string.sub(text, i, i)
+    end
+    return cells
+end
+
+-- Engine side (server) -------------------------------------------------------------
+
+-- What's at a cell now: "ready" (grass ready to cut), "cut" (grass in a cut
+-- state) or nil.
+function RV.readCell(x, z)
+    local fruitIndex, growthState = FSDensityMapUtil.getFruitTypeIndexAtWorldPos(x, z)
+    if fruitIndex == nil or growthState == nil or not TheContractorJobGeneration.isGrass(fruitIndex) then
+        return nil
+    end
+    local desc = g_fruitTypeManager:getFruitTypeByIndex(fruitIndex)
+    if desc == nil then
+        return nil
+    end
+    if desc:getIsHarvestable(growthState) then
+        return "ready"
+    end
+    if desc.getIsCut ~= nil and desc:getIsCut(growthState) then
+        return "cut"
+    end
+    return nil
+end
+
+-- A section's cells from the ground: ready grass to cut, and (asCut, for a
+-- save whose cells no longer match) grass already cut as done.
+function RV.classifySection(section, asCut)
+    section.cells = {}
+    for i, cell in ipairs(RV.getCellPositions(section)) do
+        local reading = RV.readCell(cell.x, cell.z)
+        if reading == "ready" then
+            section.cells[i] = RV.CELL_TARGET
+        elseif reading == "cut" and asCut then
+            section.cells[i] = RV.CELL_DONE
+        else
+            section.cells[i] = RV.CELL_NONE
+        end
+    end
+end
+
+-- The job's cells in place: from the save where they match the cells'
+-- positions, else read from the ground.
+function RV.ensureCells(verge)
+    for _, section in ipairs(verge.sections) do
+        if section.cells == nil then
+            local saved = section.savedCells
+            section.savedCells = nil
+            if saved ~= nil and #saved == #RV.getCellPositions(section) then
+                section.cells = RV.decodeCells(saved)
+            else
+                RV.classifySection(section, true)
+            end
+        end
+    end
+end
+
+-- Cells to cut in a section looked at again: done once their grass isn't
+-- ready to cut any more.
+function RV.checkSection(section)
+    local positions = RV.getCellPositions(section)
+    for i, state in ipairs(section.cells) do
+        if state == RV.CELL_TARGET and positions[i] ~= nil and RV.readCell(positions[i].x, positions[i].z) ~= "ready" then
+            section.cells[i] = RV.CELL_DONE
+        end
+    end
+end
+
+-- TCJobProgress (server, every 3 s while the job's taken on): up to
+-- SECTIONS_PER_POLL undone sections looked at, in turn; one newly done
+-- goes to every machine.
+function RV.getJobCompletion(job)
+    local verge = job.verge
+    if verge == nil or #verge.sections == 0 then
+        return 0
+    end
+    RV.ensureCells(verge)
+    local count = #verge.sections
+    local checked = 0
+    for _ = 1, count do
+        if checked >= RV.SECTIONS_PER_POLL then
+            break
+        end
+        verge.pollIndex = (verge.pollIndex or 0) % count + 1
+        local section = verge.sections[verge.pollIndex]
+        if not section.done then
+            RV.checkSection(section)
+            checked = checked + 1
+            if RV.isSectionDone(section) then
+                RV.applySectionDone(job.farmId, job.id, verge.pollIndex)
+                if g_server ~= nil then
+                    g_server:broadcastEvent(TCVergeSectionEvent.new(job.farmId, job.id, verge.pollIndex))
+                end
+            end
+        end
+    end
+    return RV.getCompletion(verge, TCJobProgress.getSuccessFactor())
+end
+
+-- Every machine (TCVergeSectionEvent on a client).
+function RV.applySectionDone(farmId, jobId, sectionIndex)
+    local tc = g_currentMission.TheContractor
+    local job = tc ~= nil and tc.Jobs ~= nil and tc.Jobs:getJob(farmId, jobId) or nil
+    local section = job ~= nil and job.verge ~= nil and job.verge.sections[sectionIndex] or nil
+    if section ~= nil and not section.done then
+        section.done = true
+        TCLog.info("TheContractor: farm %d job %d: verge section %d of %d cut", farmId, jobId, sectionIndex,
+            #job.verge.sections)
+    end
+end
+
+-- TCFieldAccess (every machine).
+function RV.isJobSiteAt(job, x, z)
+    return job.verge ~= nil and RV.isOnVerge(job.verge, x, z)
+end
+
+-- TCJobHotspots (every machine): its marker, while it's on offer or taken
+-- on, on the nearest section still to cut.
+function RV.getSpot(job)
+    if job.verge == nil or job:isTerminal() then
+        return nil
+    end
+    local x, z = nil, nil
+    if g_localPlayer ~= nil and g_localPlayer.getPosition ~= nil then
+        local px, _, pz = g_localPlayer:getPosition()
+        x, z = px, pz
+    end
+    return RV.getSpotFor(job.verge, x, z)
+end
+
+-- The companies an offer goes to.
+function RV.getCompanies()
+    local company = g_currentMission.TheContractor.Company
+    local farmIds = {}
+    for _, farm in ipairs(g_farmManager:getFarms()) do
+        local farmId = farm.farmId
+        if farmId ~= FarmManager.SPECTATOR_FARM_ID and company:hasCompany(farmId) then
+            table.insert(farmIds, farmId)
+        end
+    end
+    table.sort(farmIds)
+    return farmIds
+end
+
+-- The field nearest (x, z), to name the job by, or nil.
+function RV.findNearestField(x, z)
+    local best, bestDistance = nil, math.huge
+    for _, field in ipairs(g_fieldManager:getFields()) do
+        if field:getId() ~= nil then
+            local fx, fz = field:getCenterOfFieldWorldPosition()
+            local distance = (fx - x) ^ 2 + (fz - z) ^ 2
+            if distance < bestDistance then
+                best, bestDistance = field, distance
+            end
+        end
+    end
+    return best
+end
+
+-- The verge for an offer from the roads now, or nil and why not.
+function RV:findVerge(random)
+    local samples = TCVergeScan.scan(TheContractorJobGeneration.isGrass)
+    TCVergeScan.markLaneDuplicates(samples)
+    local segments = RV.buildSegments(samples)
+    if #segments == 0 then
+        return nil, "no verge of grass ready to cut"
+    end
+    local target = RV.rollTarget(random)
+    local centres = RV.getCentreOrder(segments, self.lastCentre, random)
+    for i = 1, math.min(RV.CENTRE_TRIES, #centres) do
+        local centre = centres[i]
+        local chosen, metres = RV.pickArea(segments, centre.x, centre.z, target)
+        if chosen ~= nil then
+            local sections = RV.splitSections(chosen)
+            for _, section in ipairs(sections) do
+                RV.classifySection(section, false)
+                section.done = RV.isSectionDone(section)
+            end
+            return { metres = metres, sections = sections, centre = centre, segmentCount = #chosen }
+        end
+    end
+    return nil, string.format("no %d m of verge within %d m of a point", RV.MIN_TOTAL, RV.AREA_RADIUS)
+end
+
+-- Server: the council's offer to every company. Returns the text to log
+-- (or print), and whether it went out.
+function RV:makeOffer(random)
+    local tc = g_currentMission.TheContractor
+    local farmIds = RV.getCompanies()
+    if #farmIds == 0 then
+        return "Verge cutting: no company to offer it to", false
+    end
+    local found, reason = self:findVerge(random)
+    if found == nil then
+        return "Verge cutting: no offer, " .. reason, false
+    end
+    local field = RV.findNearestField(found.centre.x, found.centre.z)
+    if field == nil then
+        return "Verge cutting: no offer, no field to name it by", false
+    end
+
+    local environment = g_currentMission.environment
+    local deadlineDay = environment.currentMonotonicDay + environment.daysPerPeriod - environment.currentDayInPeriod
+    local price = RV.getPrice(found.metres, tc.Settings:getJobPayMultiplier())
+    local offerId = self.nextOfferId
+    self.nextOfferId = self.nextOfferId + 1
+    self.lastCentre = { x = found.centre.x, z = found.centre.z }
+
+    local verge = { offerId = offerId, metres = found.metres, sections = found.sections }
+    local jobIds = {}
+    for i, farmId in ipairs(farmIds) do
+        local job = tc.Jobs:createJob(farmId, RV.JOB_TYPE, field:getId(), 1, TCCalendar.getPeriodFromDay(deadlineDay),
+            TCCalendar.getDayInPeriodFromDay(deadlineDay), price, true, nil, deadlineDay, false, nil, nil, nil, nil,
+            nil, nil, nil, nil, nil, nil, nil, nil, false, nil, i == 1 and verge or RV.copyVerge(verge))
+        if job ~= nil then
+            job.workTotal = found.metres
+            tc.Inbox:postMessage(farmId, RV.MESSAGE_KIND, "tc_verge_offerTitle", "tc_verge_offerBody",
+                { field:getName(), "$distance_" .. found.metres, "$money_" .. math.floor(job:getPrice()) }, nil,
+                { jobId = job.id })
+            table.insert(jobIds, string.format("%d:%d", farmId, job.id))
+        end
+    end
+    local text = string.format("Verge cutting offered (offer %d): %d m of road in %d sections (%d segments) near field %s, around (%.0f, %.0f), %.0f, due day %d, jobs %s",
+        offerId, found.metres, #found.sections, found.segmentCount, field:getName(), found.centre.x, found.centre.z,
+        price, deadlineDay, table.concat(jobIds, ", "))
+    TCLog.info("TheContractor: %s", text)
+    return text, true
+end
+
+function RV:startDailyTick()
+    if not g_currentMission:getIsServer() then
+        return
+    end
+    g_messageCenter:subscribe(MessageType.DAY_CHANGED, self.onDayChanged, self)
+end
+
+function RV:stopDailyTick()
+    g_messageCenter:unsubscribe(MessageType.DAY_CHANGED, self)
+end
+
+-- Server, at midnight: an offer on the first day of an offer month, once a
+-- month.
+function RV:onDayChanged()
+    local environment = g_currentMission.environment
+    if environment.currentDayInPeriod ~= 1 or not RV.isOfferMonth(TCCalendar.getMonth(environment.currentPeriod)) then
+        return
+    end
+    local periodIndex = TCCalendar.getPeriodIndex()
+    if self.lastPeriodIndex == periodIndex then
+        return
+    end
+    self.lastPeriodIndex = periodIndex
+    local text, offered = self:makeOffer()
+    if not offered then
+        TCLog.info("TheContractor: %s", text)
+    end
+end
+
+-- Server: one company's taken the offer on, so the others' copies go.
+function RV:onJobAccepted(job)
+    if job.verge == nil then
+        return
+    end
+    local jobs = g_currentMission.TheContractor.Jobs
+    local others = {}
+    for _, farm in ipairs(g_farmManager:getFarms()) do
+        for _, other in ipairs(jobs:getAllJobs(farm.farmId)) do
+            if other ~= job and other.verge ~= nil and other.verge.offerId == job.verge.offerId and
+                    other.state == TheContractorJob.STATE.OFFERED then
+                table.insert(others, other)
+            end
+        end
+    end
+    for _, other in ipairs(others) do
+        jobs:removeJob(other)
+    end
+    if #others > 0 then
+        TCLog.info("TheContractor: farm %d took verge offer %d; %d other companies' copies withdrawn", job.farmId,
+            job.verge.offerId, #others)
+    end
+end
+
+-- Wire ------------------------------------------------------------------------------
+
+local function writeOffset(streamId, value)
+    streamWriteUInt8(streamId, math.max(0, math.min(255, math.floor(value * 10 + 0.5))))
+end
+
+local function readOffset(streamId)
+    return streamReadUInt8(streamId) / 10
+end
+
+function RV.writeStream(streamId, verge)
+    if not streamWriteBool(streamId, verge ~= nil) then
+        return
+    end
+    streamWriteInt32(streamId, verge.offerId or 0)
+    streamWriteInt32(streamId, verge.metres or 0)
+    streamWriteUInt16(streamId, #verge.sections)
+    for _, section in ipairs(verge.sections) do
+        streamWriteBool(streamId, section.done == true)
+        -- 0: both sides (a section from before they were one side each).
+        streamWriteInt8(streamId, section.side or 0)
+        streamWriteUInt8(streamId, #section.points)
+        for _, point in ipairs(section.points) do
+            streamWriteFloat32(streamId, point.x)
+            streamWriteFloat32(streamId, point.z)
+            streamWriteFloat32(streamId, point.dirX)
+            streamWriteFloat32(streamId, point.dirZ)
+            for _, side in ipairs(TCVergeScan.SIDES) do
+                local band = point.bands ~= nil and point.bands[side] or nil
+                if streamWriteBool(streamId, band ~= nil) then
+                    writeOffset(streamId, band.inner)
+                    writeOffset(streamId, band.outer)
+                end
+            end
+        end
+    end
+end
+
+function RV.readStream(streamId)
+    if not streamReadBool(streamId) then
+        return nil
+    end
+    local verge = { offerId = streamReadInt32(streamId), metres = streamReadInt32(streamId), sections = {} }
+    local sectionCount = streamReadUInt16(streamId)
+    for i = 1, sectionCount do
+        local section = { done = streamReadBool(streamId), points = {} }
+        local side = streamReadInt8(streamId)
+        section.side = side ~= 0 and side or nil
+        local pointCount = streamReadUInt8(streamId)
+        for j = 1, pointCount do
+            local point = { x = streamReadFloat32(streamId), z = streamReadFloat32(streamId),
+                dirX = streamReadFloat32(streamId), dirZ = streamReadFloat32(streamId) }
+            for _, side in ipairs(TCVergeScan.SIDES) do
+                if streamReadBool(streamId) then
+                    point.bands = point.bands or {}
+                    point.bands[side] = { inner = readOffset(streamId), outer = readOffset(streamId) }
+                end
+            end
+            section.points[j] = point
+        end
+        verge.sections[i] = section
+    end
+    return verge
+end
+
+-- Save ------------------------------------------------------------------------------
+
+function RV.saveToXML(xmlFile, key, verge)
+    if verge == nil then
+        return
+    end
+    setXMLInt(xmlFile, key .. "#offerId", verge.offerId or 0)
+    setXMLInt(xmlFile, key .. "#metres", verge.metres or 0)
+    for i, section in ipairs(verge.sections) do
+        local sectionKey = string.format("%s.section(%d)", key, i - 1)
+        setXMLBool(xmlFile, sectionKey .. "#done", section.done == true)
+        if section.side ~= nil then
+            setXMLInt(xmlFile, sectionKey .. "#side", section.side)
+        end
+        local cells = section.cells ~= nil and RV.encodeCells(section.cells) or section.savedCells
+        if cells ~= nil then
+            setXMLString(xmlFile, sectionKey .. "#cells", cells)
+        end
+        for j, point in ipairs(section.points) do
+            local pointKey = string.format("%s.point(%d)", sectionKey, j - 1)
+            setXMLFloat(xmlFile, pointKey .. "#x", point.x)
+            setXMLFloat(xmlFile, pointKey .. "#z", point.z)
+            setXMLFloat(xmlFile, pointKey .. "#dirX", point.dirX)
+            setXMLFloat(xmlFile, pointKey .. "#dirZ", point.dirZ)
+            for side, name in pairs(RV.SIDE_NAMES) do
+                local band = point.bands ~= nil and point.bands[side] or nil
+                if band ~= nil then
+                    setXMLFloat(xmlFile, pointKey .. "#" .. name .. "Inner", band.inner)
+                    setXMLFloat(xmlFile, pointKey .. "#" .. name .. "Outer", band.outer)
+                end
+            end
+        end
+    end
+end
+
+function RV.loadFromXML(xmlFile, key)
+    if not hasXMLProperty(xmlFile, key) then
+        return nil
+    end
+    local verge = { offerId = getXMLInt(xmlFile, key .. "#offerId") or 0,
+        metres = getXMLInt(xmlFile, key .. "#metres") or 0, sections = {} }
+    local i = 0
+    while true do
+        local sectionKey = string.format("%s.section(%d)", key, i)
+        if not hasXMLProperty(xmlFile, sectionKey) then
+            break
+        end
+        local section = { done = getXMLBool(xmlFile, sectionKey .. "#done") == true, points = {},
+            savedCells = getXMLString(xmlFile, sectionKey .. "#cells"), side = getXMLInt(xmlFile, sectionKey .. "#side") }
+        local j = 0
+        while true do
+            local pointKey = string.format("%s.point(%d)", sectionKey, j)
+            local x = getXMLFloat(xmlFile, pointKey .. "#x")
+            local z = getXMLFloat(xmlFile, pointKey .. "#z")
+            if x == nil or z == nil then
+                break
+            end
+            local point = { x = x, z = z, dirX = getXMLFloat(xmlFile, pointKey .. "#dirX") or 1,
+                dirZ = getXMLFloat(xmlFile, pointKey .. "#dirZ") or 0 }
+            for side, name in pairs(RV.SIDE_NAMES) do
+                local inner = getXMLFloat(xmlFile, pointKey .. "#" .. name .. "Inner")
+                local outer = getXMLFloat(xmlFile, pointKey .. "#" .. name .. "Outer")
+                if inner ~= nil and outer ~= nil then
+                    point.bands = point.bands or {}
+                    point.bands[side] = { inner = inner, outer = outer }
+                end
+            end
+            table.insert(section.points, point)
+            j = j + 1
+        end
+        if #section.points >= 2 then
+            table.insert(verge.sections, section)
+        end
+        i = i + 1
+    end
+    return verge
+end
+
+-- The subsystem's own: the next offer id, and the last offer's month and
+-- middle.
+function RV:saveToXmlFile(xmlFile)
+    local key = TheContractor.SaveKey .. ".roadsideVerges"
+    setXMLInt(xmlFile, key .. "#nextOfferId", self.nextOfferId)
+    if self.lastPeriodIndex ~= nil then
+        setXMLInt(xmlFile, key .. "#lastPeriodIndex", self.lastPeriodIndex)
+    end
+    if self.lastCentre ~= nil then
+        setXMLFloat(xmlFile, key .. "#lastX", self.lastCentre.x)
+        setXMLFloat(xmlFile, key .. "#lastZ", self.lastCentre.z)
+    end
+end
+
+function RV:loadFromXMLFile(xmlFile)
+    local key = TheContractor.SaveKey .. ".roadsideVerges"
+    if not hasXMLProperty(xmlFile, key) then
+        return
+    end
+    self.nextOfferId = getXMLInt(xmlFile, key .. "#nextOfferId") or 1
+    self.lastPeriodIndex = getXMLInt(xmlFile, key .. "#lastPeriodIndex")
+    local x = getXMLFloat(xmlFile, key .. "#lastX")
+    local z = getXMLFloat(xmlFile, key .. "#lastZ")
+    if x ~= nil and z ~= nil then
+        self.lastCentre = { x = x, z = z }
+    end
+end
+
+-- Nothing of the subsystem's own goes to clients (the jobs carry their
+-- verges).
+function RV:writeInitialClientState(streamId, connection)
+end
+
+function RV:readInitialClientState(streamId, connection)
+end
+
+-- Console ---------------------------------------------------------------------------
+
+local function getFruitName(fruitIndex)
+    local desc = fruitIndex ~= nil and g_fruitTypeManager:getFruitTypeByIndex(fruitIndex) or nil
+    return desc ~= nil and desc.name or tostring(fruitIndex)
+end
+
+-- tcDebug vergeHere: the farm's verge section nearest (x, z), measured now,
+-- where its cells still to cut are, and the ground across the road there.
+function RV.consoleHere(farmId, x, z)
+    local tc = g_currentMission.TheContractor
+    local best, bestJob, bestIndex, bestPoint, bestDistance = nil, nil, nil, nil, math.huge
+    for _, job in ipairs(tc.Jobs:getAllJobs(farmId)) do
+        if job.verge ~= nil and not job:isTerminal() then
+            for index, section in ipairs(job.verge.sections) do
+                for _, point in ipairs(section.points) do
+                    local distance = (point.x - x) ^ 2 + (point.z - z) ^ 2
+                    if distance < bestDistance then
+                        best, bestJob, bestIndex, bestPoint, bestDistance = section, job, index, point, distance
+                    end
+                end
+            end
+        end
+    end
+    if best == nil then
+        return "vergeHere: your farm has no verge job on"
+    end
+    RV.ensureCells(bestJob.verge)
+    RV.checkSection(best)
+    local targets, done = RV.countSection(best)
+    local lines = {}
+    local sideText = best.side == nil and "both sides" or ("side " .. (best.side < 0 and "A" or "B"))
+    table.insert(lines, string.format("Job %d, section %d of %d (%s, %s): %d of %d cells cut (%d%%, done at %d%%), its nearest point %.0f m away at (%.0f, %.0f)",
+        bestJob.id, bestIndex, #bestJob.verge.sections, sideText, best.done and "done" or "to cut", done, targets,
+        targets > 0 and math.floor(done * 100 / targets) or 100, math.floor(RV.SECTION_DONE_SHARE * 100),
+        math.sqrt(bestDistance), bestPoint.x, bestPoint.z))
+    -- Cells by side and offset: still to cut / to cut.
+    local positions = RV.getCellPositions(best)
+    for _, side in ipairs(TCVergeScan.SIDES) do
+        local byOffset, offsets = {}, {}
+        for i, cell in ipairs(positions) do
+            local state = best.cells[i]
+            if cell.side == side and state ~= RV.CELL_NONE then
+                local key = string.format("%.2f", cell.offset)
+                if byOffset[key] == nil then
+                    byOffset[key] = { left = 0, total = 0 }
+                    table.insert(offsets, key)
+                end
+                byOffset[key].total = byOffset[key].total + 1
+                if state == RV.CELL_TARGET then
+                    byOffset[key].left = byOffset[key].left + 1
+                end
+            end
+        end
+        table.sort(offsets, function(a, b) return tonumber(a) < tonumber(b) end)
+        local parts = {}
+        for _, key in ipairs(offsets) do
+            table.insert(parts, string.format("%s m %d/%d", key, byOffset[key].left, byOffset[key].total))
+        end
+        local band = bestPoint.bands ~= nil and bestPoint.bands[side] or nil
+        table.insert(lines, string.format("Side %s: band here %s; still to cut by offset: %s", side < 0 and "A" or "B",
+            band ~= nil and string.format("%.1f-%.1f m", band.inner, band.outer) or "none",
+            #parts > 0 and table.concat(parts, ", ") or "nothing"))
+        -- The ground across at the nearest point, from the road's middle out.
+        local ground = {}
+        for offset = 0.5, 10, 0.5 do
+            local gx, gz = bestPoint.x - bestPoint.dirZ * side * offset, bestPoint.z + bestPoint.dirX * side * offset
+            local fruitIndex, growthState = FSDensityMapUtil.getFruitTypeIndexAtWorldPos(gx, gz)
+            local reading = RV.readCell(gx, gz)
+            table.insert(ground, string.format("%.1f %s", offset, fruitIndex ~= nil and
+                string.format("%s:%s%s", getFruitName(fruitIndex), tostring(growthState),
+                    reading == "ready" and "*" or "") or "-"))
+        end
+        table.insert(lines, "  ground: " .. table.concat(ground, ", "))
+    end
+    table.insert(lines, "(offset from the road's middle; still to cut/to cut; crop:growth state, * ready to cut)")
+    return table.concat(lines, "\n")
+end
+
+function RV.registerConsoleCommands()
+    TCConsole.register("debug", "vergeOffer", {
+        args = "",
+        description = "222: the council's verge cutting offered now, as on the first of May or October",
+        run = function(farmId, args)
+            if #args > 0 then
+                return false
+            end
+            local text = g_currentMission.TheContractor.RoadsideVerges:makeOffer()
+            return text
+        end,
+    })
+    TCConsole.register("debug", "vergeHere", {
+        args = "",
+        description = "222: your verge job's section nearest you, measured now, and the ground across the road there",
+        run = function(farmId, args, context)
+            if #args > 0 then
+                return false
+            end
+            if not TCConsole.hasPosition(context) then
+                return "vergeHere looks at the section nearest you, so it needs a player in the game"
+            end
+            return RV.consoleHere(farmId, context.x, context.z)
+        end,
+    })
+end

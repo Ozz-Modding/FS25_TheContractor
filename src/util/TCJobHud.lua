@@ -90,6 +90,11 @@ end
 -- "Harvest, Field 12", or the job's own place where it has one (a yard,
 -- 107's roads).
 function TCJobHud.getText(job)
+    -- 222: the verge sections still to cut.
+    if job.verge ~= nil then
+        return string.format(g_i18n:getText("tc_verge_hudText"), job:getTypeText(),
+            (TheContractorRoadsideVerges.getSectionsLeft(job.verge)))
+    end
     local location = job:getLocationText()
     local jobDef = TheContractorJobGeneration.JOB_TYPES[job.jobType]
     if not job:isYardJob() and not (jobDef ~= nil and jobDef.locationKey ~= nil) then

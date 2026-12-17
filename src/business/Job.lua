@@ -254,6 +254,11 @@ function TheContractorJob.new(id, farmId, jobType, fieldId, requiredSkillLevel, 
     -- clients; nil for every other job, and for a pile from before it was
     -- kept.
     self.dumpSite = nil
+    -- 222: roadside verge cutting's verges (TheContractorRoadsideVerges):
+    -- { offerId, metres, sections }. Saved and sent to clients (their
+    -- geometry and which are done; the cells measured are the server's).
+    -- nil for every other job.
+    self.verge = nil
 
     -- 076: real-time ms left in a completed player-driven job's grace
     -- period (TheContractorJobs.GRACE_PERIOD_MS), while its field can still

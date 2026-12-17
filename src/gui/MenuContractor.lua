@@ -5161,6 +5161,13 @@ function MenuContractor:getJobDetailRows(job)
     if job.lotInspection ~= nil then
         add(g_i18n:getText("tc_jobDetails_machine"), TCLotInspections.getDetailText(job))
     end
+    -- 222: the road the verges run along, and the sections still to cut.
+    if job.verge ~= nil then
+        add(g_i18n:getText("tc_jobDetails_vergeRoad"), g_i18n:formatDistance(job.verge.metres or 0, 0))
+        local left, total = TheContractorRoadsideVerges.getSectionsLeft(job.verge)
+        add(g_i18n:getText("tc_jobDetails_vergeSections"),
+            string.format(g_i18n:getText("tc_verge_sectionsValue"), left, total))
+    end
 
     table.insert(rows, { section = g_i18n:getText("tc_jobDetails_sectionCrew") })
     if job:isPlayerDriven() then

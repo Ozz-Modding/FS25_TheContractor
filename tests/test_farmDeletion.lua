@@ -45,6 +45,8 @@ local function setup()
     end
     world:load("src/util/TCFarmDeletion.lua")
     world:load("src/util/TCOwnJobPosting.lua")
+    world:load("src/util/TCVergeScan.lua")
+    world:load("src/business/RoadsideVerges.lua")
     world:load("src/events/TCFarmDeletedEvent.lua")
 
     world.cleared = { progress = {}, deliveries = {}, fields = {} }

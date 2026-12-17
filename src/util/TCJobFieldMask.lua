@@ -68,7 +68,8 @@ end
 
 function TCJobFieldMask.hasGroundWork(job)
     local jobDef = TheContractorJobGeneration.JOB_TYPES[job.jobType]
-    return jobDef ~= nil and jobDef.workAreaTypes ~= nil and #jobDef.workAreaTypes > 0
+    -- 222: an offField job's work (a verge's) is off its field.
+    return jobDef ~= nil and not jobDef.offField and jobDef.workAreaTypes ~= nil and #jobDef.workAreaTypes > 0
 end
 
 -- fieldId -> true for every field with a live job with ground work, any farm.

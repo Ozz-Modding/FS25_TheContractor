@@ -356,6 +356,7 @@
 		<text name="tc_jobType_strawDelivery" text="Livrare paie" />
 		<text name="tc_jobType_spillRecovery" text="Curățare recoltă vărsată" />
 		<text name="tc_jobType_fallenTree" text="Curățare copaci căzuți" />
+		<text name="tc_jobType_roadsideVerge" text="Cosit acostamente" />
 		<text name="tc_jobType_yardBales" text="Livrare baloți" />
 		<text name="tc_jobType_yardHaul" text="Vindere încărcătură" />
 		<text name="tc_jobType_emergencyRefuel" text="Realimentare de urgență" />
@@ -1450,6 +1451,8 @@
 		<text name="tc_jobType_adsBreakdown" text="Depanare teren" />
 		<text name="tc_jobType_adsFavour" text="Favoarea fermierului" />
 		<text name="tc_jobDetails_machine" text="Mașină" />
+		<text name="tc_jobDetails_vergeRoad" text="Drum" />
+		<text name="tc_jobDetails_vergeSections" text="Porțiuni rămase" />
 		<text name="tc_repair_problemGone" text="Mașina clientului nu mai este acolo." />
 		<text name="tc_repair_problemNoADS" text="Sistemul avansat de daune nu este încărcat, deci această lucrare nu poate fi preluată." />
 		<text name="tc_repair_summaryLine" text="%s pe %s" />
@@ -2164,6 +2167,11 @@
 		<text name="tc_fallenTree_location" text="Drumuri din jurul câmpului %s" />
 		<text name="tc_fallenTree_offerTitle" text="Copaci doborâți pe drumurile din jurul câmpului %s" />
 		<text name="tc_fallenTree_offerBody" text="Vremea rea a doborât copaci de pe drumurile din jurul câmpului %s: %s fagi mari, lângă câmpurile %s, fiecare blocând un drum. Echipa de autostrăzi a consiliului vrea să fie defrișați astăzi și va plăti %s. Acceptă-l și fiecare copac va fi marcat pe harta ta. Taie-i cu un ferăstrău cu motoferăstrău și scoate-i de pe drumuri; lemnul este al tău, poți să-l păstrezi sau să-l vinzi. Refuză și propria lor echipă se va ocupa de ei, dar își vor aminti că tu nu ai făcut-o." />
+		<text name="tc_verge_location" text="Acostamente lângă câmpul %s" />
+		<text name="tc_verge_offerTitle" text="Cositul acostamentelor lângă câmpul %s" />
+		<text name="tc_verge_offerBody" text="Acostamentele de lângă câmpul %s trebuie cosite: %s de drum, pe ambele părți, marcate pe harta ta. Consiliul va plăti %s dacă sunt cosite până la sfârșitul lunii. Cosește-le tu, cu orice cositoare; iarba tăiată poate rămâne unde cade. %s de la consiliu așteaptă răspunsul tău." />
+		<text name="tc_verge_hudText" text="%s, au mai rămas %s porțiuni" />
+		<text name="tc_verge_sectionsValue" text="%s din %s" />
 		<text name="tc_injury_title" text="%s rănit la muncă" />
 		<text name="tc_injury_body" text="%s %s. Nimic nu este rupt, dar sunt în concediu de la muncă timp de %d zi(le), numărând astăzi: %s." />
 		<text name="tc_injury_bodyOnJob" text="%s %s. Au fost cârpiți și își duc treaba până la capăt, dar vor lipsi de la muncă timp de %d zi(le) odată ce se întorc." />
@@ -3020,6 +3028,8 @@
 		<text name="tc_help_clearing_4" text="Joyriders distrug un câmp cu iarbă. Pe câmpul unui fermier ți se oferă să arați și apoi ți se poate cere să semeni iarbă. Pe propriul tău câmp, este doar ghinion." />
 		<text name="tc_help_clearing_5_title" text="Refuzul" />
 		<text name="tc_help_clearing_5" text="Consiliul și fermierii își amintesc când refuzi acest tip de muncă." />
+		<text name="tc_help_clearing_6_title" text="Cositul acostamentelor" />
+		<text name="tc_help_clearing_6" text="În fiecare mai și octombrie, consiliul oferă cositul acostamentelor de-a lungul unora dintre drumurile sale. În multiplayer, oferta merge la fiecare firmă, iar prima care acceptă primește lucrarea. Fiecare porțiune apare pe hartă de-a lungul drumului ei și devine verde după ce e cosită. Cosește-o tu, cu orice cositoare, până la sfârșitul lunii; se plătește pe metru de drum." />
 		<text name="tc_help_news_title" text="Reclamații, proteste și vești bune" />
 		<text name="tc_help_news_1" text="Nu tot ce se întâmplă este rău." />
 		<text name="tc_help_news_2_title" text="Vești bune" />

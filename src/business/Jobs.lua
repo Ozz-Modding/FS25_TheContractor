@@ -224,10 +224,13 @@ end
 -- nobody, a sow job's skill from its crop rather than the field's plan.
 -- postedJob (204) makes it a contractor's copy of another farm's posted job,
 -- { farmId, jobId } (TCOwnJobPosting): already accepted, for that farm.
+-- verge (222) is a roadside verge job's job.verge
+-- (TheContractorRoadsideVerges).
 function TheContractorJobs:createJob(farmId, jobType, fieldId, requiredSkillLevel, targetPeriod, targetDayInPeriod,
                                       price, equipmentAvailable, fruitTypeName, deadlineDay, includesHaulage,
                                       deliveryStation, startState, workshop, spill, yardDelivery, yardHaul, refuel,
-                                      readyDay, auctionId, lotInspection, offerSource, dumpSite, ownField, postedJob)
+                                      readyDay, auctionId, lotInspection, offerSource, dumpSite, ownField, postedJob,
+                                      verge)
     if not g_currentMission:getIsServer() then
         return nil
     end
@@ -263,6 +266,7 @@ function TheContractorJobs:createJob(farmId, jobType, fieldId, requiredSkillLeve
     job.lotInspection = lotInspection
     job.offerSource = offerSource
     job.dumpSite = dumpSite
+    job.verge = verge
     if ownField then
         job.ownField = true
         job.state = TheContractorJob.STATE.ACCEPTED
@@ -484,6 +488,10 @@ function TheContractorJobs:onJobAccepted(job, playerName)
     -- 127: and their machine, run dry on the field.
     if job.refuel ~= nil then
         g_currentMission.TheContractor.EmergencyRefuel:onJobAccepted(job)
+    end
+    -- 222: the council's verges, taken by this company: the others' copies go.
+    if job.verge ~= nil then
+        g_currentMission.TheContractor.RoadsideVerges:onJobAccepted(job)
     end
 end
 
@@ -1718,12 +1726,13 @@ end
 -- Whether any farm has a job on the field that isn't over (on offer, taken
 -- on or under way), whatever else protects it. 141: a job to attend an
 -- auction isn't work on its field (it's the sale's own), so it never keeps
--- the field from being the site; nor (152) is inspecting one of its lots.
+-- the field from being the site; nor (152) is inspecting one of its lots,
+-- or (222) cutting the verges near it (the field only names the job).
 function TheContractorJobs:hasLiveJob(fieldId)
     for _, farmJobs in pairs(self.jobsByFarm) do
         for _, job in pairs(farmJobs) do
             if job.fieldId == fieldId and not job:isTerminal() and job.auctionId == nil and
-                    job.lotInspection == nil then
+                    job.lotInspection == nil and job.verge == nil then
                 return true
             end
         end
@@ -2377,6 +2386,8 @@ function TheContractorJobs.writeJob(streamId, job)
     streamWriteBool(streamId, job.ownField == true)
     -- 204.
     TCOwnJobPosting.writeJobStream(streamId, job)
+    -- 222.
+    TheContractorRoadsideVerges.writeStream(streamId, job.verge)
 end
 
 -- 100: what a client needs of a workshop job (the uniqueIds stay on the
@@ -2585,6 +2596,8 @@ function TheContractorJobs.readJob(streamId)
     job.ownField = streamReadBool(streamId)
     -- 204.
     TCOwnJobPosting.readJobStream(streamId, job)
+    -- 222.
+    job.verge = TheContractorRoadsideVerges.readStream(streamId)
 
     return job
 end
@@ -2798,6 +2811,8 @@ function TheContractorJobs:loadFromXMLFile(xmlFile)
             job.windrowFillTypeName = getXMLString(xmlFile, jobKey .. "#windrowFillType")
             -- 204.
             TCOwnJobPosting.loadJobFromXML(xmlFile, jobKey, job)
+            -- 222.
+            job.verge = TheContractorRoadsideVerges.loadFromXML(xmlFile, jobKey .. ".verge")
 
             self.jobsByFarm[farmId] = self.jobsByFarm[farmId] or {}
             self.jobsByFarm[farmId][id] = job
@@ -3171,6 +3186,8 @@ function TheContractorJobs:saveToXmlFile(xmlFile)
             end
             -- 204.
             TCOwnJobPosting.saveJobToXML(xmlFile, jobKey, job)
+            -- 222.
+            TheContractorRoadsideVerges.saveToXML(xmlFile, jobKey .. ".verge", job.verge)
 
             if job.assignedWorkerId ~= nil then
                 setXMLInt(xmlFile, jobKey .. "#assignedWorkerId", job.assignedWorkerId)

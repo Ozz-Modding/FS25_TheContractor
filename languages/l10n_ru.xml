@@ -356,6 +356,7 @@
 		<text name="tc_jobType_strawDelivery" text="Доставка соломы"/>
 		<text name="tc_jobType_spillRecovery" text="Уборка просыпи"/>
 		<text name="tc_jobType_fallenTree" text="Уборка упавших деревьев"/>
+		<text name="tc_jobType_roadsideVerge" text="Покос обочин"/>
 		<text name="tc_jobType_yardBales" text="Доставка тюков"/>
 		<text name="tc_jobType_yardHaul" text="Продажа груза"/>
 		<text name="tc_jobType_emergencyRefuel" text="Экстренная заправка"/>
@@ -1453,6 +1454,8 @@
 		<text name="tc_jobType_adsBreakdown" text="Поломка в поле"/>
 		<text name="tc_jobType_adsFavour" text="Услуга фермеру"/>
 		<text name="tc_jobDetails_machine" text="Машина"/>
+		<text name="tc_jobDetails_vergeRoad" text="Дорога"/>
+		<text name="tc_jobDetails_vergeSections" text="Осталось участков"/>
 		<text name="tc_repair_problemGone" text="Машины заказчика больше нет."/>
 		<text name="tc_repair_problemNoADS" text="Advanced Damage System не загружен, поэтому этот заказ взять нельзя."/>
 		<text name="tc_repair_summaryLine" text="%s: %s"/>
@@ -2172,6 +2175,11 @@
 		<text name="tc_fallenTree_location" text="Дороги у поля %s"/>
 		<text name="tc_fallenTree_offerTitle" text="Деревья на дорогах у поля %s"/>
 		<text name="tc_fallenTree_offerBody" text="Непогода повалила деревья на дороги у поля %s: большие буки (%s) у полей %s, каждый перегораживает дорогу. Дорожная служба совета хочет убрать все сегодня и заплатит %s. Возьмётесь — каждое дерево отметят на карте. Распилите их бензопилой и уберите с дорог; древесину можно оставить себе или продать. Откажетесь — справится их собственная бригада, но вам это запомнят."/>
+		<text name="tc_verge_location" text="Обочины у поля %s"/>
+		<text name="tc_verge_offerTitle" text="Покос обочин у поля %s"/>
+		<text name="tc_verge_offerBody" text="Обочины у поля %s пора косить: %s дороги, с обеих сторон, отмечены на вашей карте. Совет заплатит %s, если их скосят до конца месяца. Скосите их сами, любой косилкой; скошенная трава может остаться на месте. %s из совета ждёт вашего ответа."/>
+		<text name="tc_verge_hudText" text="%s, осталось участков: %s"/>
+		<text name="tc_verge_sectionsValue" text="%s из %s"/>
 		<text name="tc_injury_title" text="%s: травма на работе"/>
 		<text name="tc_injury_body" text="%s: %s. Переломов нет, но работник отсутствует (дней: %d, включая сегодня): %s."/>
 		<text name="tc_injury_bodyOnJob" text="%s: %s. Работника подлатали, и он доводит заказ до конца, но после возвращения будет отсутствовать (дней: %d)."/>
@@ -3030,6 +3038,8 @@
 		<text name="tc_help_clearing_4" text="Лихачи изрывают травяное поле. На поле фермера вам предложат вспашку, а потом, возможно, засеять его обратно травой. На вашем поле это просто невезение."/>
 		<text name="tc_help_clearing_5_title" text="Отказ"/>
 		<text name="tc_help_clearing_5" text="Совет и фермеры запоминают, когда вы отказываетесь от такой работы."/>
+		<text name="tc_help_clearing_6_title" text="Покос обочин"/>
+		<text name="tc_help_clearing_6" text="Каждый май и октябрь совет предлагает скосить обочины вдоль некоторых своих дорог. В сетевой игре предложение получает каждая компания, а работа достаётся той, что первой его примет. Каждый участок показан на карте вдоль своей дороги и становится зелёным, когда скошен. Скосите его сами, любой косилкой, до конца месяца; оплата за метр дороги."/>
 		<text name="tc_help_news_title" text="Жалобы, протесты и хорошие новости"/>
 		<text name="tc_help_news_1" text="Не всё, что случается, плохо."/>
 		<text name="tc_help_news_2_title" text="Хорошие новости"/>

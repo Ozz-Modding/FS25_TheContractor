@@ -356,6 +356,7 @@
 		<text name="tc_jobType_strawDelivery" text="Szalma kiszállítása" />
 		<text name="tc_jobType_spillRecovery" text="Kiömlött anyag eltakarítása Termény" />
 		<text name="tc_jobType_fallenTree" text="Kidőlt fák eltávolítása" />
+		<text name="tc_jobType_roadsideVerge" text="Útpadka kaszálása" />
 		<text name="tc_jobType_yardBales" text="Bálák kiszállítása" />
 		<text name="tc_jobType_yardHaul" text="Rakomány eladása" />
 		<text name="tc_jobType_emergencyRefuel" text="Sürgősségi üzemanyag-feltöltés" />
@@ -1450,6 +1451,8 @@
 		<text name="tc_jobType_adsBreakdown" text="Terepi lebontás" />
 		<text name="tc_jobType_adsFavour" text="Gazda kedvence" />
 		<text name="tc_jobDetails_machine" text="Gép" />
+		<text name="tc_jobDetails_vergeRoad" text="Út" />
+		<text name="tc_jobDetails_vergeSections" text="Hátralévő szakaszok" />
 		<text name="tc_repair_problemGone" text="Az ügyfél gépe már nincs meg." />
 		<text name="tc_repair_problemNoADS" text="A Speciális Sebzésrendszer nincs betöltve, ezért ezt a munkát nem lehet elvállalni." />
 		<text name="tc_repair_summaryLine" text="%s a %s-on" />
@@ -2164,6 +2167,11 @@
 		<text name="tc_fallenTree_location" text="Utak a %s mező körül" />
 		<text name="tc_fallenTree_offerTitle" text="Kidőlt fák az utakon a %s mező körül" />
 		<text name="tc_fallenTree_offerBody" text="A rossz időjárás fákat döntött ki az utakon a %s. mező környékén: %s nagy bükkfát a %s. mező mellett, mindegyik eltorlaszol egy utat. A tanács autópálya-csapata ma szeretné mindet eltakarítani, és %s-t fizet. Vállald el, és minden fa be lesz jelölve a térképeden. Vágd fel őket láncfűrészel, és szedd le az utakról; a fa a tiéd, megtarthatod vagy eladhatod. Hagyd abba, és a saját csapatuk foglalkozik velük, de emlékezni fognak rá, hogy nem te tetted." />
+		<text name="tc_verge_location" text="Útpadkák a %s mező közelében" />
+		<text name="tc_verge_offerTitle" text="Útpadka-kaszálás a %s mező közelében" />
+		<text name="tc_verge_offerBody" text="A %s mező közelében lévő útpadkákat le kell kaszálni: %s út, mindkét oldalon, a térképeden megjelölve. A tanács %s összeget fizet, ha a hónap végéig lekaszálod őket. Kaszáld le magad, bármilyen kaszával; a levágott fű ott maradhat, ahol leesik. %s a tanácstól várja a válaszodat." />
+		<text name="tc_verge_hudText" text="%s, hátralévő szakaszok: %s" />
+		<text name="tc_verge_sectionsValue" text="%s / %s" />
 		<text name="tc_injury_title" text="%s munkahelyi sérülés" />
 		<text name="tc_injury_body" text="%s %s. Semmi sem tört el, de %d napig nem dolgoznak, a mai napot is számítva: %s." />
 		<text name="tc_injury_bodyOnJob" text="%s %s. Összefoltozták őket, és elvégzik a munkát, de miután visszatértek, %d napig nem dolgozhatnak." />
@@ -3020,6 +3028,8 @@
 		<text name="tc_help_clearing_4" text="A joyriderek feltépnek egy füves területet. Egy gazda földjén felajánlják a szántást, majd megkérhetnek, hogy vesse vissza fűvé. A saját földeden ez csak balszerencse." />
 		<text name="tc_help_clearing_5_title" text="Elutasítás" />
 		<text name="tc_help_clearing_5" text="A tanács és a gazdák emlékeznek, amikor elutasítod az ilyen jellegű munkát." />
+		<text name="tc_help_clearing_6_title" text="Útpadka-kaszálás" />
+		<text name="tc_help_clearing_6" text="Minden májusban és októberben a tanács felajánlja néhány útja mentén az útpadkák kaszálását. Többjátékos módban minden cég megkapja az ajánlatot, és aki elsőként elfogadja, azé a munka. Minden szakasz az útja mentén látszik a térképeden, és lekaszálás után zöldre vált. Kaszáld le magad, bármilyen kaszával, a hónap végéig; az út méterei után fizetnek." />
 		<text name="tc_help_news_title" text="Panaszok, tiltakozások és jó hírek" />
 		<text name="tc_help_news_1" text="Nem minden, ami történik, rossz." />
 		<text name="tc_help_news_2_title" text="Jó hírek" />

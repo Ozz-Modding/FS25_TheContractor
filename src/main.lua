@@ -101,6 +101,9 @@ source(TheContractor.dir .. "src/util/TCRideAlong.lua")
 source(TheContractor.dir .. "src/util/TCPassengerSeats.lua")
 source(TheContractor.dir .. "src/util/TCSeatEditor.lua")
 source(TheContractor.dir .. "src/util/TCAuctionCrowd.lua")
+source(TheContractor.dir .. "src/util/TCVergeScan.lua")
+source(TheContractor.dir .. "src/util/TCVergeMap.lua")
+source(TheContractor.dir .. "src/util/TCVergeGuide.lua")
 source(TheContractor.dir .. "src/util/TCSeatTypes.lua")
 source(TheContractor.dir .. "src/util/TCSeatedFigure.lua")
 source(TheContractor.dir .. "src/util/TCAuctionLayout.lua")
@@ -221,6 +224,7 @@ source(TheContractor.dir .. "src/business/SprayDrift.lua")
 source(TheContractor.dir .. "src/business/Poaching.lua")
 source(TheContractor.dir .. "src/business/Injury.lua")
 source(TheContractor.dir .. "src/business/FallenTree.lua")
+source(TheContractor.dir .. "src/business/RoadsideVerges.lua")
 source(TheContractor.dir .. "src/business/Protest.lua")
 source(TheContractor.dir .. "src/business/CourtesyVehicle.lua")
 source(TheContractor.dir .. "src/business/RepairContracts.lua")
@@ -265,6 +269,7 @@ source(TheContractor.dir .. "src/events/TCJobStateChangedEvent.lua")
 source(TheContractor.dir .. "src/events/TCJobTravellingEvent.lua")
 source(TheContractor.dir .. "src/events/TCJobDeliveryEvent.lua")
 source(TheContractor.dir .. "src/events/TCJobProgressEvent.lua")
+source(TheContractor.dir .. "src/events/TCVergeSectionEvent.lua")
 source(TheContractor.dir .. "src/events/TCJobSupplyStatusEvent.lua")
 source(TheContractor.dir .. "src/events/TCJobServicedEvent.lua")
 source(TheContractor.dir .. "src/events/TCJobMissedEvent.lua")
@@ -493,6 +498,9 @@ function TheContractor:loadMap()
     -- 107: a tree down across a road after bad weather.
     self.FallenTree = TheContractorFallenTree.new()
     self.FallenTree:register(self.RandomEvents, self.Inbox)
+    -- 222: the council's verge cutting, every May and October.
+    self.RoadsideVerges = TheContractorRoadsideVerges.new()
+    self.RoadsideVerges:register(self.Inbox)
     -- 151: locals protesting on the roads by the farm for a day.
     self.Protest = TheContractorProtest.new()
     self.Protest:register(self.RandomEvents, self.Inbox)
@@ -607,6 +615,7 @@ function TheContractor:loadMap()
     TCPassengerSeats.reset()
     TCSeatEditor.reset()
     TCJobHotspots.reset()
+    TCVergeGuide.reset()
     TCJobHud.reset()
     TheContractorRepairContracts.clearCache()
     TheContractorFarmerFleet.clearCatalog()
@@ -723,6 +732,7 @@ function TheContractor:loadMap()
 
     self.JobGeneration:startHourlyTick()
     self.Advertising:startDailyTick()
+    self.RoadsideVerges:startDailyTick()
     self.Jobs:startDailyTick()
     self.Staff:startDailyTick()
     self.Dispatch:startListening()
@@ -807,6 +817,8 @@ function TheContractor:loadMap()
     TCDevDialog.registerConsoleCommands()
     TCFaceAgeDialog.registerConsoleCommands()
     TCJobReport.registerConsoleCommands()
+    TCVergeScan.registerConsoleCommands()
+    TheContractorRoadsideVerges.registerConsoleCommands()
     TCConsole.install()
 
     -- A farm deleted in multiplayer takes its company with it (server).
@@ -848,6 +860,7 @@ function TheContractor:loadFromXMLFile()
     self.Cooldown:loadFromXMLFile(xmlFile)
     self.Company:loadFromXMLFile(xmlFile)
     self.Advertising:loadFromXMLFile(xmlFile)
+    self.RoadsideVerges:loadFromXMLFile(xmlFile)
     self.Drivers:loadFromXMLFile(xmlFile)
     -- After Notices, so it can drop notice ids no longer on the board.
     self.Holidays:loadFromXMLFile(xmlFile)
@@ -969,6 +982,7 @@ function TheContractor:saveToXmlFile()
     tc.Cooldown:saveToXmlFile(xmlFile)
     tc.Company:saveToXmlFile(xmlFile)
     tc.Advertising:saveToXmlFile(xmlFile)
+    tc.RoadsideVerges:saveToXmlFile(xmlFile)
     tc.Drivers:saveToXmlFile(xmlFile)
     tc.Notices:saveToXmlFile(xmlFile)
     tc.Holidays:saveToXmlFile(xmlFile)
@@ -1115,6 +1129,10 @@ function TheContractor:deleteMap()
         self.Advertising:stopDailyTick()
     end
 
+    if self.RoadsideVerges ~= nil then
+        self.RoadsideVerges:stopDailyTick()
+    end
+
     if self.Jobs ~= nil then
         self.Jobs:stopDailyTick()
     end
@@ -1223,6 +1241,7 @@ function TheContractor:deleteMap()
     TCPassengerSeats.reset()
     -- 088: the due jobs' map markers.
     TCJobHotspots.reset()
+    TCVergeGuide.reset()
     -- Live jobs' fields on the mission map (it goes with the map).
     TCJobFieldMask.reset()
     -- Player-driven jobs' HUD progress bars.
@@ -1440,6 +1459,8 @@ function TheContractor:update(dt)
 
     -- 088: map markers on the fields of jobs due this month.
     TCJobHotspots.update(dt)
+    -- 222: the verge section to cut nearest the player, to draw.
+    TCVergeGuide.update(dt)
     -- Progress bars for jobs allocated to a player.
     TCJobHud.update(dt)
 end
@@ -1465,6 +1486,8 @@ function TheContractor:draw()
     end
     -- 151: tcDebug protestShow's block outlines.
     TCProtestCrowd.draw()
+    -- 222: that verge section, on the ground.
+    TCVergeGuide.draw()
     -- 168: a ploughing trial's plot and path.
     TCPloughTrial.draw()
 end

@@ -356,6 +356,7 @@
 		<text name="tc_jobType_strawDelivery" text="Consegna paglia" />
 		<text name="tc_jobType_spillRecovery" text="Separazione trasparente Raccolta" />
 		<text name="tc_jobType_fallenTree" text="Rimozione alberi caduti" />
+		<text name="tc_jobType_roadsideVerge" text="Sfalciare banchine" />
 		<text name="tc_jobType_yardBales" text="Consegna balle" />
 		<text name="tc_jobType_yardHaul" text="Vendita di un carico" />
 		<text name="tc_jobType_emergencyRefuel" text="Rifornimento di emergenza" />
@@ -1450,6 +1451,8 @@
 		<text name="tc_jobType_adsBreakdown" text="Guasto sul campo" />
 		<text name="tc_jobType_adsFavour" text="Favore dell'agricoltore" />
 		<text name="tc_jobDetails_machine" text="Macchina" />
+		<text name="tc_jobDetails_vergeRoad" text="Strada" />
+		<text name="tc_jobDetails_vergeSections" text="Tratti rimasti" />
 		<text name="tc_repair_problemGone" text="La macchina del cliente non è più presente." />
 		<text name="tc_repair_problemNoADS" text="Il sistema di gestione danni avanzato non è caricato, quindi non è possibile accettare questo incarico." />
 		<text name="tc_repair_summaryLine" text="%s su %s" />
@@ -2164,6 +2167,11 @@
 		<text name="tc_fallenTree_location" text="Strade intorno al Campo %s" />
 		<text name="tc_fallenTree_offerTitle" text="Alberi caduti sulle strade intorno al Campo %s" />
 		<text name="tc_fallenTree_offerBody" text="Il maltempo ha fatto cadere degli alberi che ostruiscono le strade intorno al Campo %s: %s grandi faggi, vicino al Campo %s, ognuno dei quali blocca una strada. La squadra addetta alla manutenzione stradale del comune vuole che vengano rimossi tutti oggi e pagherà %s. Accetta l'incarico e ogni albero è segnato sulla tua mappa. Tagliali con una motosega e rimuovili dalle strade; il legno è tuo e puoi tenerlo o venderlo. Se rifiuti, se ne occuperà la loro squadra, ma si ricorderanno che non l'hai fatto." />
+		<text name="tc_verge_location" text="Banchine vicino al Campo %s" />
+		<text name="tc_verge_offerTitle" text="Sfalcio delle banchine vicino al Campo %s" />
+		<text name="tc_verge_offerBody" text="Le banchine vicino al Campo %s vanno sfalciate: %s di strada, su entrambi i lati, segnati sulla tua mappa. Il comune pagherà %s se saranno sfalciate entro la fine del mese. Sfalciale tu stesso, con qualsiasi falciatrice; l'erba tagliata può restare dove cade. %s del comune aspetta una tua risposta." />
+		<text name="tc_verge_hudText" text="%s, %s tratti rimasti" />
+		<text name="tc_verge_sectionsValue" text="%s di %s" />
 		<text name="tc_injury_title" text="%s Infortunato sul lavoro" />
 		<text name="tc_injury_body" text="%s %s. Non si sono rotti, ma saranno assenti dal lavoro per %d giorni, a partire da oggi: %s." />
 		<text name="tc_injury_bodyOnJob" text="%s %s. Sono stati medicati e stanno portando a termine il lavoro, ma saranno assenti per %d giorni al loro ritorno." />
@@ -3020,6 +3028,8 @@
 		<text name="tc_help_clearing_4" text="I motociclisti spericolati distruggono un campo d'erba. Nel campo di un agricoltore ti viene offerto di arare e potresti poi essere incaricato di riseminare. Nel tuo campo, invece, è solo sfortuna." />
 		<text name="tc_help_clearing_5_title" text="Rifiutare un lavoro" />
 		<text name="tc_help_clearing_5" text="Il consiglio comunale e gli agricoltori si ricordano quando si rifiuta un lavoro di questo tipo." />
+		<text name="tc_help_clearing_6_title" text="Sfalcio delle banchine" />
+		<text name="tc_help_clearing_6" text="Ogni maggio e ottobre il comune offre lo sfalcio delle banchine lungo alcune delle sue strade. In multigiocatore viene offerto a ogni impresa, e la prima ad accettare ottiene il lavoro. Ogni tratto è segnato sulla tua mappa lungo la sua strada e diventa verde una volta sfalciato. Sfalcialo tu stesso, con qualsiasi falciatrice, entro la fine del mese; è pagato al metro di strada." />
 		<text name="tc_help_news_title" text="Reclami, proteste e buone notizie" />
 		<text name="tc_help_news_1" text="Non tutto ciò che accade è negativo." />
 		<text name="tc_help_news_2_title" text="Buone notizie" />

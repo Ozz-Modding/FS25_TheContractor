@@ -356,6 +356,7 @@
 		<text name="tc_jobType_strawDelivery" text="Oljen toimitus" />
 		<text name="tc_jobType_spillRecovery" text="Läikkyneiden aineiden poistaminen Sato" />
 		<text name="tc_jobType_fallenTree" text="Kaatuneiden puiden raivaus" />
+		<text name="tc_jobType_roadsideVerge" text="Pientareiden niitto" />
 		<text name="tc_jobType_yardBales" text="Paalien toimitus" />
 		<text name="tc_jobType_yardHaul" text="Kuorman myyminen" />
 		<text name="tc_jobType_emergencyRefuel" text="Hätätankkaus" />
@@ -1450,6 +1451,8 @@
 		<text name="tc_jobType_adsBreakdown" text="Peltohavainto" />
 		<text name="tc_jobType_adsFavour" text="Maanviljelijän suosikki" />
 		<text name="tc_jobDetails_machine" text="Kone" />
+		<text name="tc_jobDetails_vergeRoad" text="Tie" />
+		<text name="tc_jobDetails_vergeSections" text="Osuuksia jäljellä" />
 		<text name="tc_repair_problemGone" text="Asiakkaan konetta ei ole enää." />
 		<text name="tc_repair_problemNoADS" text="Edistynyttä vauriojärjestelmää ei ole ladattu, joten tätä työtä ei voida ottaa vastaan." />
 		<text name="tc_repair_summaryLine" text="%s kohdassa %s" />
@@ -2164,6 +2167,11 @@
 		<text name="tc_fallenTree_location" text="Tiet Fieldin %s ympärillä" />
 		<text name="tc_fallenTree_offerTitle" text="Kaatuneet puut Fieldin %s ympärillä olevilla teillä" />
 		<text name="tc_fallenTree_offerBody" text="Huono sää on kaatanut puita teille pellon %s ympärillä: %s isoa pyökkiä pellon %s vieressä, jokainen tukkii tien. Kunnan tietyöryhmä haluaa niiden kaikkien raivattavan tänään ja maksaa %s. Ota tehtävä vastaan, niin jokainen puu merkitään karttaasi. Sahaa ne moottorisahalla ja poista ne teiltä; puu on sinun pidettäväksesi tai myytäväksesi. Hylkää tehtävä, niin heidän oma miehistönsä hoitaa ne, mutta he muistavat, ettet tehnyt niin." />
+		<text name="tc_verge_location" text="Pientareet Fieldin %s lähellä" />
+		<text name="tc_verge_offerTitle" text="Pientareiden niitto Fieldin %s lähellä" />
+		<text name="tc_verge_offerBody" text="Fieldin %s lähellä olevat pientareet on niitettävä: %s tietä, molemmilta puolilta, merkittynä karttaasi. Kunta maksaa %s, jos ne on niitetty kuun loppuun mennessä. Niitä ne itse, millä tahansa niittokoneella; niitetty ruoho voi jäädä paikalleen. %s kunnasta odottaa vastaustasi." />
+		<text name="tc_verge_hudText" text="%s, %s osuutta jäljellä" />
+		<text name="tc_verge_sectionsValue" text="%s / %s" />
 		<text name="tc_injury_title" text="%s loukkaantui työssä" />
 		<text name="tc_injury_body" text="%s %s. Mikään ei ole rikki, mutta he ovat poissa töistä %d päivää, tästä päivästä lukien: %s." />
 		<text name="tc_injury_bodyOnJob" text="%s %s. Heidät on paikattu ja he tekevät työtä, mutta he ovat poissa töistä %d päivää palattuaan." />
@@ -3020,6 +3028,8 @@
 		<text name="tc_help_clearing_4" text="Huolimattomat ajajat repivät nurmikentän. Maanviljelijän pellolla sinulle tarjotaan kyntömahdollisuutta, ja sinua voidaan sitten pyytää kylvämään se takaisin nurmikolle. Omalla pellollasi se on vain huonoa onnea." />
 		<text name="tc_help_clearing_5_title" text="Kieltäytyminen" />
 		<text name="tc_help_clearing_5" text="Kunta ja maanviljelijät muistavat, kun kieltäydyt tällaisesta työstä." />
+		<text name="tc_help_clearing_6_title" text="Pientareiden niitto" />
+		<text name="tc_help_clearing_6" text="Joka touko- ja lokakuu kunta tarjoaa joidenkin teidensä pientareiden niittoa. Moninpelissä sitä tarjotaan jokaiselle yritykselle, ja ensimmäinen hyväksyjä saa työn. Jokainen osuus näkyy kartallasi tiensä varrella ja muuttuu vihreäksi, kun se on niitetty. Niitä se itse, millä tahansa niittokoneella, kuun loppuun mennessä; maksu on tiemetriltä." />
 		<text name="tc_help_news_title" text="Valituksia, protesteja ja hyviä uutisia" />
 		<text name="tc_help_news_1" text="Kaikki ei ole pahaa." />
 		<text name="tc_help_news_2_title" text="Hyviä uutisia" />

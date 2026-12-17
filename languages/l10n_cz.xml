@@ -356,6 +356,7 @@
 		<text name="tc_jobType_strawDelivery" text="Dodání slámy" />
 		<text name="tc_jobType_spillRecovery" text="Vyčistit rozsypaný materiál Plodina" />
 		<text name="tc_jobType_fallenTree" text="Odklízení padlých stromů" />
+		<text name="tc_jobType_roadsideVerge" text="Sečení krajnic" />
 		<text name="tc_jobType_yardBales" text="Dodání balíků" />
 		<text name="tc_jobType_yardHaul" text="Prodej nákladu" />
 		<text name="tc_jobType_emergencyRefuel" text="Nouzové doplnění paliva" />
@@ -1450,6 +1451,8 @@
 		<text name="tc_jobType_adsBreakdown" text="Porucha pole" />
 		<text name="tc_jobType_adsFavour" text="Farmářská služba" />
 		<text name="tc_jobDetails_machine" text="Stroj" />
+		<text name="tc_jobDetails_vergeRoad" text="Silnice" />
+		<text name="tc_jobDetails_vergeSections" text="Zbývající úseky" />
 		<text name="tc_repair_problemGone" text="Stroj zákazníka již není k dispozici." />
 		<text name="tc_repair_problemNoADS" text="Pokročilý systém poškození není načten, takže tuto úlohu nelze převzít." />
 		<text name="tc_repair_summaryLine" text="%s na %s" />
@@ -2164,6 +2167,11 @@
 		<text name="tc_fallenTree_location" text="Silnice kolem pole %s" />
 		<text name="tc_fallenTree_offerTitle" text="Stromy spadlé na silnicích kolem pole %s" />
 		<text name="tc_fallenTree_offerBody" text="Špatné počasí srovnalo stromy na silnicích kolem pole %s: %s velké buky, u polí %s, každý blokuje silnici. Tým dálnic chce, aby byly dnes všechny vyklizeny, a zaplatí %s. Vezměte si to a každý strom bude označen na vaší mapě. Pořežte je motorovou pilou a odstraňte je ze silnic; dřevo je vaše, můžete si ho nechat nebo prodat. Ztlumte to a jejich vlastní četa se s nimi vypořádá, ale budou si pamatovat, že jste to neudělali vy." />
+		<text name="tc_verge_location" text="Krajnice u pole %s" />
+		<text name="tc_verge_offerTitle" text="Sečení krajnic u pole %s" />
+		<text name="tc_verge_offerBody" text="Krajnice u pole %s je potřeba posekat: %s silnice, po obou stranách, vyznačené na tvé mapě. Obec zaplatí %s, pokud budou posečené do konce měsíce. Poseč je sám, jakoukoli sekačkou; posečená tráva může zůstat ležet. %s z obce čeká na tvou odpověď." />
+		<text name="tc_verge_hudText" text="%s, zbývá úseků: %s" />
+		<text name="tc_verge_sectionsValue" text="%s z %s" />
 		<text name="tc_injury_title" text="%s zraněn v práci" />
 		<text name="tc_injury_body" text="%s %s. Nic není rozbité, ale jsou %d dny mimo práci, počítáno dnes: %s." />
 		<text name="tc_injury_bodyOnJob" text="%s %s. Jsou zalátáni a práci dovádějí do konce, ale po návratu budou mít %d dny neschopnosti práce." />
@@ -3020,6 +3028,8 @@
 		<text name="tc_help_clearing_4" text="Joyrideři ničí travnaté pole. Na farmářském poli vám nabídnou zorat a pak vás mohou požádat, abyste ho zaseli zpět na trávu. Na vašem vlastním poli je to jen smůla." />
 		<text name="tc_help_clearing_5_title" text="Odmítnutí" />
 		<text name="tc_help_clearing_5" text="Rada a farmáři si pamatují, když tento druh práce odmítnete." />
+		<text name="tc_help_clearing_6_title" text="Sečení krajnic" />
+		<text name="tc_help_clearing_6" text="Každý květen a říjen nabízí obec sečení krajnic podél některých svých silnic. Ve hře pro více hráčů ho dostane nabídnuto každá firma a zakázku získá ta, která ji přijme první. Každý úsek je vyznačený na mapě podél své silnice a po posečení zezelená. Poseč ho sám, jakoukoli sekačkou, do konce měsíce; platí se za metr silnice." />
 		<text name="tc_help_news_title" text="Stížnosti, protesty a dobré zprávy" />
 		<text name="tc_help_news_1" text="Ne všechno, co se stane, je špatné." />
 		<text name="tc_help_news_2_title" text="Dobré zprávy" />

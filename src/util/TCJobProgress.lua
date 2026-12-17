@@ -430,6 +430,10 @@ local JOB_TYPE_HANDLERS = {
     emergencyRefuel = { getCompletion = function(job)
         return TheContractorEmergencyRefuel.getCompletion(job)
     end },
+    -- 222: the council's verges, cut.
+    roadsideVerge = { getCompletion = function(job)
+        return TheContractorRoadsideVerges.getJobCompletion(job)
+    end },
     -- 152: an auction lot, inspected in ADS.
     lotInspection = { getCompletion = function(job)
         return TCLotInspections.getCompletion(job)

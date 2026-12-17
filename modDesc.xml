@@ -1051,6 +1051,10 @@ Credits:
                     <text text="$l10n_tc_help_clearing_4"/>
                 </paragraph>
                 <paragraph>
+                    <title text="$l10n_tc_help_clearing_6_title"/>
+                    <text text="$l10n_tc_help_clearing_6"/>
+                </paragraph>
+                <paragraph>
                     <title text="$l10n_tc_help_clearing_5_title"/>
                     <text text="$l10n_tc_help_clearing_5"/>
                 </paragraph>

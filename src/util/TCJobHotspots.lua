@@ -33,6 +33,8 @@
 -- fly-tipped pile gets one on its dump site (job.dumpSite) from its offer
 -- until the job's over, instead of its field's (a pile from before the
 -- site was kept still has its field's).
+-- 222: a roadside verge job gets one on the middle of its nearest verge
+-- section still to cut (the map draws the verges themselves, TCVergeMap).
 
 TCJobHotspots = {}
 
@@ -164,6 +166,11 @@ function TCJobHotspots.getSpotPositions(farmId)
         elseif job.lotInspection ~= nil then
             -- 152: on the auction lot to inspect.
             positions[job.id] = TCLotInspections.getSpot(job)
+        elseif job.verge ~= nil then
+            -- 222: on the nearest verge section still to cut, while it's on
+            -- offer or taken on (the map draws the verges themselves,
+            -- TCVergeMap).
+            positions[job.id] = TheContractorRoadsideVerges.getSpot(job)
         elseif job.dumpSite ~= nil then
             -- 075: on the fly-tipped pile, while it's on offer or taken on.
             if not job:isTerminal() then
