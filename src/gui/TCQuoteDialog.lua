@@ -275,11 +275,12 @@ end
 
 -- 102's plan and profit: what the farm's own cheapest plan costs it (ADS's
 -- checkFarmTools, with anything it can't do subcontracted at the dealer's
--- price), and what's left of the price.
+-- price; a field breakdown at its field kit only), and what's left of the
+-- price.
 function TCQuoteDialog:refreshPlan(job, price)
     local cheapestParts = (job.workshop.baseParts or job.workshop.partsCost or 0) * TCEconomyScale.getFactor()
     local vehicle = TheContractorRepairContracts.getVehicle(job)
-    local farmPlan = vehicle ~= nil and TCADSRepairContracts.getFarmPlan(vehicle, job.farmId) or nil
+    local farmPlan = TheContractorRepairContracts.getFarmPlan(job, vehicle)
     local plan = farmPlan ~= nil and farmPlan.plan or nil
     if plan == nil then
         self:setRow("plan", g_i18n:getText("tc_repairQuote_planUnknown"), g_i18n:getText("tc_repair_chipUnknown"),

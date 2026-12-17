@@ -378,9 +378,14 @@ end
 -- every fault ADS knows of, found or not, so they're only given once
 -- isInspected: before then a total would give the hidden faults away.
 -- Costs are ADS's, at the price level of the day the contract was prepared.
-function TCADSRepairContracts.getFarmPlan(vehicle, farmId)
+-- placeIds (optional, a list of PLACE ids): judge the farm's kit at those
+-- places only (a field breakdown's, which the own workshop can't reach).
+function TCADSRepairContracts.getFarmPlan(vehicle, farmId, placeIds)
     local quote = TCADSRepairContracts.getQuote(vehicle)
     local check = quote ~= nil and TCADSRepairContracts.checkFarmTools(vehicle, farmId) or nil
+    if check ~= nil and placeIds ~= nil then
+        check = TCADSRepairContracts.restrictToPlaces(check, quote, farmId, placeIds)
+    end
     local doneById = check ~= nil and getDoneById(vehicle) or nil
     if doneById == nil then
         return nil
@@ -430,6 +435,112 @@ function TCADSRepairContracts.getFarmPlan(vehicle, farmId)
             end
         end
         result.repairNeeds = needs
+    end
+    return result
+end
+
+local function getMissingTools(have, need)
+    local set, missing = {}, {}
+    for _, tool in ipairs(have) do
+        set[tool] = true
+    end
+    for _, tool in ipairs(need or {}) do
+        if not set[tool] then
+            table.insert(missing, tool)
+        end
+    end
+    return missing
+end
+
+-- checkFarmTools' answer judged again at the given places only, by ADS's
+-- own rules: an option's doable when one place has all its tools (missing:
+-- what the best place lacks); the plan takes each fault's doable option with
+-- the lowest parts, then labour, and subcontracts a fault with none at the
+-- reference price; missing is what those faults need, each its option
+-- needing least. Everything else (inspection, consumables) keeps its quote
+-- cost.
+function TCADSRepairContracts.restrictToPlaces(check, quote, farmId, placeIds)
+    local allowed = {}
+    for _, placeId in ipairs(placeIds) do
+        allowed[placeId] = true
+    end
+    local farmTools = api ~= nil and api.getFarmTools(farmId) or nil
+    local places, allTools, seenTool = {}, {}, {}
+    for _, place in ipairs(type(farmTools) == "table" and farmTools.places or {}) do
+        if allowed[place.id] then
+            table.insert(places, place)
+            for _, tool in ipairs(place.tools or {}) do
+                if not seenTool[tool] then
+                    seenTool[tool] = true
+                    table.insert(allTools, tool)
+                end
+            end
+        end
+    end
+
+    local result = { canDo = true, farmId = check.farmId, missing = {}, items = {},
+        plan = { canDo = true, partsCost = 0, laborHours = 0, subcontractCost = 0 } }
+    local plan = result.plan
+    local checkById = {}
+    for _, item in ipairs(check.items or {}) do
+        checkById[tostring(item.id)] = item
+    end
+    local seenMissing = {}
+    for _, item in ipairs(quote.items or {}) do
+        local checked = checkById[tostring(item.id)] or {}
+        if item.kind == "fault" then
+            local entry = { id = item.id, kind = item.kind, canDo = false,
+                subcontractPrice = checked.subcontractPrice or item.price, options = {} }
+            local best, leastMissing = nil, nil
+            for _, option in ipairs(checked.options or {}) do
+                local judged = { operation = option.operation, tools = option.tools or {}, canDo = false,
+                    partsCost = tonumber(option.partsCost) or 0, laborHours = tonumber(option.laborHours) or 0 }
+                for _, place in ipairs(places) do
+                    local missing = getMissingTools(place.tools or {}, judged.tools)
+                    if #missing == 0 and not judged.canDo then
+                        judged.canDo, judged.place = true, place.id
+                    end
+                    if judged.missing == nil or #missing < #judged.missing then
+                        judged.missing = missing
+                    end
+                end
+                if judged.canDo then
+                    judged.missing = {}
+                elseif judged.missing == nil then
+                    judged.missing = getMissingTools({}, judged.tools)
+                end
+                table.insert(entry.options, judged)
+                if judged.canDo and not entry.canDo then
+                    entry.canDo, entry.place, entry.operation = true, judged.place, judged.operation
+                end
+                if judged.canDo and (best == nil or judged.partsCost < best.partsCost or
+                        (judged.partsCost == best.partsCost and judged.laborHours < best.laborHours)) then
+                    best = judged
+                end
+                local lacking = getMissingTools(allTools, judged.tools)
+                if leastMissing == nil or #lacking < #leastMissing then
+                    leastMissing = lacking
+                end
+            end
+            if best ~= nil then
+                plan.partsCost = plan.partsCost + best.partsCost
+                plan.laborHours = plan.laborHours + best.laborHours
+            else
+                plan.subcontractCost = plan.subcontractCost + (tonumber(entry.subcontractPrice) or 0)
+                plan.canDo, result.canDo = false, false
+                for _, tool in ipairs(leastMissing or {}) do
+                    if not seenMissing[tool] then
+                        seenMissing[tool] = true
+                        table.insert(result.missing, tool)
+                    end
+                end
+            end
+            table.insert(result.items, entry)
+        else
+            plan.partsCost = plan.partsCost + (tonumber(item.partsCost) or 0)
+            plan.laborHours = plan.laborHours + (tonumber(item.laborHours) or 0)
+            table.insert(result.items, checked)
+        end
     end
     return result
 end

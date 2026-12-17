@@ -3549,7 +3549,7 @@ function MenuContractor:updateInboxWorkshopKit(job)
         table.insert(rows, { name = g_i18n:getText("tc_repair_kitRowUnknown"),
             chip = g_i18n:getText("tc_repair_chipUnknown"), tone = "info" })
     else
-        local farmPlan = TCADSRepairContracts.getFarmPlan(vehicle, job.farmId)
+        local farmPlan = TheContractorRepairContracts.getFarmPlan(job, vehicle)
         for _, entry in ipairs(MenuContractor.getFaultChecklistRows(farmPlan)) do
             local faultName = TCADSRepairContracts.getText(entry.fault.nameKey)
             if entry.row == nil then
@@ -3950,7 +3950,7 @@ function MenuContractor:populateCellForItemInSection(list, section, index, cell)
         end
         -- Replace-only for want of an upgrade: "Part".
         local coverage = vehicle ~= nil and not TheContractorRepairContracts.isBreakdownJob(job) and
-            MenuContractor.getKitCoverage(TCADSRepairContracts.getFarmPlan(vehicle, job.farmId)) or nil
+            MenuContractor.getKitCoverage(TheContractorRepairContracts.getFarmPlan(job, vehicle)) or nil
         if coverage == "partial" and TheContractorJobs.getAcceptProblem(job) == nil then
             setChip(chip, chipText, g_i18n:getText("tc_repair_chipPartial"), "warn")
             return
@@ -5265,7 +5265,7 @@ function MenuContractor:addWorkshopDetailRows(job, add, addSection)
         add(g_i18n:getText("tc_repair_detailTampered"), string.format(g_i18n:getText("tc_repair_tamperedValue"),
             #(findings or {})), g_i18n:getText("tc_repair_chipTampered"), "bad")
     end
-    local farmPlan = TCADSRepairContracts.getFarmPlan(vehicle, job.farmId)
+    local farmPlan = TheContractorRepairContracts.getFarmPlan(job, vehicle)
     addSection("tc_workshop_sectionChecklist")
     self:addWorkshopProgressRows(vehicle, isService, add, farmPlan, isFavour)
     if not isFavour then

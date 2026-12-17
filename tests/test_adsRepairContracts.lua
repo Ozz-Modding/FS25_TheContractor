@@ -1755,6 +1755,56 @@ test("each found fault as a checklist: repair needs an upgrade, replace is avail
     assertEquals(rows[2].status, "available")
 end)
 
+-- The farm has a tool box and its own workshop with machining: ADS's
+-- checkFarmTools counts both, so it says the turbo can be repaired.
+local function giveWorkshopMachining(world, vehicle)
+    world.farmTools[vehicle.id].items[1].options[1] = { operation = "repair", tools = { "machining" }, canDo = true,
+        place = "ownWorkshop", missing = {}, partsCost = 0, laborHours = 3 }
+    world.farmTools[vehicle.id].plan = { canDo = true, partsCost = 0, laborHours = 3.5, subcontractCost = 0 }
+    world.adsEnv.ADS_RepairContracts.getFarmTools = function(farmId)
+        return { farmId = farmId, places = {
+            { id = "player", tools = { "hand", "jack", "scanner" } },
+            { id = "ownWorkshop", tools = { "hand", "jack", "scanner", "machining" } },
+        } }
+    end
+    vehicle.quote.items[1].partsCost, vehicle.quote.items[1].laborHours = 10, 0.5
+end
+
+test("a field breakdown's plan counts only the field kit, not the own workshop's", function()
+    local world, tc = setup()
+    local job, vehicle = makeFaultOffer(world, tc)
+    findFault(vehicle)
+    giveWorkshopMachining(world, vehicle)
+
+    -- In a bay: the machine can go into the own workshop, so a repair it is.
+    local plan = TheContractorRepairContracts.getFarmPlan(job)
+    assertEquals(TCADSRepairContracts.getFaultChecklist(plan.faults[1])[1].status, "available")
+    assertEquals(plan.plan.partsCost, 0)
+
+    -- In a field: only the tool box can reach it, and it has no machining.
+    job.workshop.kind, job.workshop.serviceLevel = TCADSRepairContracts.KIND.BREAKDOWN, "player"
+    plan = TheContractorRepairContracts.getFarmPlan(job)
+    local rows = TCADSRepairContracts.getFaultChecklist(plan.faults[1])
+    assertEquals(rows[1].status, "missing")
+    assertEquals(rows[1].missing[1], "machining")
+    assertEquals(rows[2].status, "available")
+    assertEquals(rows[2].place, "player")
+    assertEquals(plan.plan.partsCost, 1210, "the replacement's part, plus the inspection's material")
+    assertNear(plan.plan.laborHours, 2, 0.001)
+    assertTrue(plan.plan.canDo)
+    assertEquals(plan.repairNeeds[1], "machining")
+
+    -- A mobile breakdown needs the farm's own van: without one, all subcontracted.
+    job.workshop.serviceLevel = "mobile"
+    plan = TheContractorRepairContracts.getFarmPlan(job)
+    rows = TCADSRepairContracts.getFaultChecklist(plan.faults[1])
+    assertEquals(rows[2].status, "missing")
+    assertTrue(not plan.plan.canDo)
+    assertEquals(plan.plan.subcontractCost, 600)
+    assertEquals(plan.plan.partsCost, 10, "only the inspection's material")
+    assertEquals(#plan.missing, 0, "the replacement needs nothing but a place to work from")
+end)
+
 test("tools are named as the upgrades that bring them, once each", function()
     setup()
     assertEquals(#TCADSRepairContracts.getUpgradeNameList({ "machining" }), 1)

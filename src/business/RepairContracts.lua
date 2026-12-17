@@ -314,6 +314,21 @@ function TheContractorRepairContracts.hasBreakdownKit(farmId, fieldService)
     return false
 end
 
+-- 102: the farm's plan for a job's machine (TCADSRepairContracts.getFarmPlan),
+-- or nil. A breakdown's judged at its field places only: the machine's fixed
+-- where it stands, so the own workshop's kit doesn't count.
+function TheContractorRepairContracts.getFarmPlan(job, vehicle)
+    vehicle = vehicle or TheContractorRepairContracts.getVehicle(job)
+    if vehicle == nil then
+        return nil
+    end
+    local placeIds = nil
+    if TheContractorRepairContracts.isBreakdownJob(job) then
+        placeIds = TheContractorRepairContracts.getBreakdownPlaces(job.workshop.serviceLevel)
+    end
+    return TCADSRepairContracts.getFarmPlan(vehicle, job.farmId, placeIds)
+end
+
 -- The l10n suffix for what a breakdown needs: "toolBox" (a tool box or a
 -- van) or "mobile" (a van).
 function TheContractorRepairContracts.getBreakdownKitKey(fieldService)
@@ -532,7 +547,7 @@ function TheContractorRepairContracts.getToolsWarning(job)
         return TheContractorRepairContracts.getBreakdownProblem(job)
     end
     local vehicle = TheContractorRepairContracts.getVehicle(job)
-    local plan = vehicle ~= nil and TCADSRepairContracts.getFarmPlan(vehicle, job.farmId) or nil
+    local plan = TheContractorRepairContracts.getFarmPlan(job, vehicle)
     if plan == nil or plan.plan == nil then
         return nil
     end
@@ -564,7 +579,7 @@ function TheContractorRepairContracts.getMissingKit(job)
         return { names = names, noteKey = "tc_repairQuote_kitNote_breakdown_" .. key }
     end
     local vehicle = TheContractorRepairContracts.getVehicle(job)
-    local plan = vehicle ~= nil and TCADSRepairContracts.getFarmPlan(vehicle, job.farmId) or nil
+    local plan = TheContractorRepairContracts.getFarmPlan(job, vehicle)
     if plan == nil or plan.plan == nil then
         return nil
     end
