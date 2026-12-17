@@ -1787,10 +1787,12 @@ end
 -- { { option, gain } } for addGrowthProgress. `operatorRatings` is
 -- Allocation:getWorkerJobRatings' for the operator; `chance` the step
 -- before the gap bonus (GROWTH_BASE_CHANCE x quality x morale).
-function TheContractorStaff.getObserverGains(observer, operatorRatings, chance)
+-- `ignorePotential`: as if they had potential to spend (221's preview:
+-- potential is hidden, and clients don't hold it).
+function TheContractorStaff.getObserverGains(observer, operatorRatings, chance, ignorePotential)
     local tier, skill = operatorRatings.tractorTier, operatorRatings.operationSkill
     local rating = tier ~= nil and observer:getTierCapability(tier) or nil
-    local freeOnly = observer.growthPotential <= 0
+    local freeOnly = not ignorePotential and observer.growthPotential <= 0
     -- The shares a crew step would split between these stats.
     local options = TheContractorStaff.getGrowthOptions(observer, tier, rating, skill, freeOnly)
     local totalWeight = 0
@@ -1821,6 +1823,24 @@ function TheContractorStaff.getObserverGains(observer, operatorRatings, chance)
         end
     end
     return gains
+end
+
+-- 221: what watching an operator rated `operatorRatings` (Allocation:
+-- getWorkerJobRatings') would add to the observer's progress on a job of
+-- ordinary quality, as { { stat, percent } } in whole percent of a point
+-- (the staff details' "Progress: 27%"), at least 1 for anything learnt.
+-- Their morale counts (it's on show); their potential doesn't (hidden), so
+-- it's what they'd learn while they have some. Empty: nothing to learn.
+function TheContractorStaff.getObserverPreview(observer, operatorRatings)
+    local chance = TheContractorStaff.GROWTH_BASE_CHANCE * TheContractorMorale.getGrowthMultiplier(observer)
+    local preview = {}
+    for _, entry in ipairs(TheContractorStaff.getObserverGains(observer, operatorRatings, chance, true)) do
+        if entry.gain > 0 then
+            table.insert(preview, { stat = entry.option.stat,
+                percent = math.max(1, math.floor(entry.gain * 100 + 0.5)) })
+        end
+    end
+    return preview
 end
 
 -- 216: one observer's learning from a completed job. Nothing if the

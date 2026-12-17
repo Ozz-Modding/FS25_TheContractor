@@ -555,3 +555,50 @@ test("nothing learnt with the operator gone", function()
     staff:applyObserverGrowth(job, 2)
     assertEquals(observer:getGrowthProgress("baling"), 0)
 end)
+
+-- 221: the allocation screen's and Job details' preview of what watching
+-- teaches, in whole percent of a point.
+local function previewByStat(observer, operator)
+    local ratings = g_currentMission.TheContractor.Allocation:getWorkerJobRatings(operator)
+    local byStat = {}
+    for _, entry in ipairs(TheContractorStaff.getObserverPreview(observer, ratings)) do
+        byStat[entry.stat] = entry.percent
+    end
+    return byStat
+end
+
+test("the preview is what a job of ordinary quality teaches", function()
+    local _, staff = setupStaff()
+    local operator = addStaffWorker(staff, 1, 8, 7)
+    local observer = addStaffWorker(staff, 2, 3, 3)
+    local preview = previewByStat(observer, operator)
+
+    -- 85 is the reference quality: the growth multiplier's 1.
+    local job = addCompletedJob(1, { 2 })
+    staff:applyObserverGrowth(job, 2)
+    assertEquals(preview.baling, math.floor(observer:getGrowthProgress("baling") * 100 + 0.5), "baling")
+    assertEquals(preview.small, math.floor(observer:getGrowthProgress("small") * 100 + 0.5), "small")
+    assertEquals(preview.workSpeed, nil, "work speed isn't learnt by watching")
+end)
+
+test("the preview leaves potential out, since it's hidden", function()
+    local _, staff = setupStaff()
+    local operator = addStaffWorker(staff, 1, 9, 9)
+    local observer = addStaffWorker(staff, 2, 2, 5, 0)
+    assertTrue(previewByStat(observer, operator).baling > 0, "shown as if they had some")
+    assertEquals(observer.growthPotential, 0, "and none spent")
+end)
+
+test("the preview is empty with nothing to learn, and never rounds a gain to nothing", function()
+    local _, staff = setupStaff()
+    local operator = addStaffWorker(staff, 1, 4, 5)
+    local observer = addStaffWorker(staff, 2, 4, 4)
+    assertEquals(next(previewByStat(observer, operator)), nil, "one point better isn't enough")
+
+    -- An 8 watching a 10 learns slowly, but it still shows.
+    operator = addStaffWorker(staff, 3, 10, 10)
+    observer = addStaffWorker(staff, 4, 8, 8)
+    local preview = previewByStat(observer, operator)
+    assertTrue(preview.baling >= 1, "baling")
+    assertTrue(preview.small >= 1, "small")
+end)

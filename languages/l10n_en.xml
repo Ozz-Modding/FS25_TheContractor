@@ -2748,12 +2748,17 @@
 		<text name="tc_help_skills_title" text="Skills, growth and training"/>
 		<text name="tc_help_skills_1" text="Each worker has a work speed, experience on small, medium and large tractors, and a skill for each kind of work: harvesting, baling, grassland, tillage, seeding, planting, crop care and haulage."/>
 		<text name="tc_help_skills_2_title" text="What skill does"/>
-		<text name="tc_help_skills_2" text="Skill sets how fast they work, the quality they reach and how hard they are on the machines. A worker below the skill a job needs can still do it, but expect lower quality and extra wear. Anyone can drive any size of tractor, but someone who's hardly driven one that size is rated low on it. Getting good on a size gives a head start on the next one up."/>
+		<text name="tc_help_skills_2" text="Skill sets how fast they work, the quality they reach and how hard they are on the machines. A worker below the skill a job needs can still do it, but expect lower quality and extra wear. Anyone can drive any size of tractor, but someone who's hardly driven one that size is rated low on it. Getting good on a size gives a head start on the next one up. Each job shows the skill it expects in its details. On the allocation screen, the highlighted worker's ratings are shown against it, and the same level counts for the size of tractor."/>
 		<text name="tc_help_skills_3_title" text="Growth"/>
 		<text name="tc_help_skills_3" text="Workers improve with experience, on jobs and when driving for you, up to their potential. Young workers grow most; past middle age they barely grow at all. Happy staff grow faster. Each job takes them a little closer to their next point; with a mouse, point at a rating in their details to see how far along it is."/>
 		<text name="tc_help_skills_4_title" text="Spraying certificate"/>
 		<text name="tc_help_skills_4" text="Herbicide work needs a spraying certificate. Once a worker's crop care is good enough, book them a course from Manage, or say yes when they ask. It costs money and days away, then an assessment; a fail can be retaken. Trade association members get a discount."/>
 		<text name="tc_jobDetails_observers" text="Observers"/>
+		<text name="tc_jobDetails_observerLearns" text="Learns per job"/>
+		<text name="tc_jobDetails_observerLearnsNothing" text="Nothing"/>
+		<text name="tc_observers_gain" text="%s +%d%%"/>
+		<text name="tc_allocation_observerLearns" text="As an observer, watching %s (%s): %s progress a job."/>
+		<text name="tc_allocation_observerLearnsNothing" text="As an observer, watching %s (%s): nothing to learn. The operator needs to be at least two points better."/>
 		<text name="tc_staff_status_observing" text="Observing"/>
 		<text name="tc_logbook_role_observer" text="Observer"/>
 		<text name="tc_observers_button" text="Observers"/>
@@ -2771,7 +2776,7 @@
 		<text name="tc_allocation_workerRoleRatings" text="On this job: %s"/>
 		<text name="tc_allocation_observerName" text="%s (observer)"/>
 		<text name="tc_help_skills_5_title" text="Observers"/>
-		<text name="tc_help_skills_5" text="Observers are free staff sent along with a hired crew to watch and learn, one per job. On the allocation screen, select someone after the crew and choose As an observer; until work starts, change them from Job Details. They're busy for the whole job and come back with the crew. On a completed job they learn a share of what the operator knows, in the job's skill and tractor size, wherever the operator is at least two points better. Temps can't observe, and nothing is learnt from a job that's missed, unallocated or taken over. While the work's going on, they ride in the tractor's passenger seat if it has a free one, and otherwise stand at the edge of the field and watch."/>
+		<text name="tc_help_skills_5" text="Observers are free staff sent along with a hired crew to watch and learn, one per job. On the allocation screen, select someone after the crew and choose As an observer; until work starts, change them from Job Details. They're busy for the whole job and come back with the crew. On a completed job they learn a share of what the operator knows, in the job's skill and tractor size, wherever the operator is at least two points better. Temps can't observe, and nothing is learnt from a job that's missed, unallocated or taken over. While the work's going on, they ride in the tractor's passenger seat if it has a free one, and otherwise stand at the edge of the field and watch. For anyone who could observe, the allocation screen shows how much one job of ordinary quality would add to their progress towards the next point, while they have potential left."/>
 		<text name="tc_help_skills_6_title" text="Passenger seats"/>
 		<text name="tc_help_skills_6" text="Most tractors have no passenger seat, and some sit their passenger too high. On foot by one of your vehicles that's free (nobody in it, not on a job), Right Shift + P adds a seat to one that has none, or sets up its own. A panel opens with the mouse on it, and you sit in the seat so you can see where it is: the - and + buttons move it left and right, up and down, forward and back (click for a centimetre, hold to keep moving). Hold the right mouse button to look around. Reset puts it back, Remove seat takes an added seat out and Save keeps it. It's saved for every vehicle of that model, and observers and Ride along use it."/>
 		<text name="tc_help_morale_title" text="Morale, bonuses and pay"/>

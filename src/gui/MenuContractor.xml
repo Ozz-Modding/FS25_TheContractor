@@ -418,7 +418,7 @@
 
                 <!-- The highlighted job: what the list's row has no room for. -->
                 <GuiElement id="jobsDetailContainer" position="24px -68px">
-                    <BoxLayout profile="tc_detailRows" id="jobsDetailRows" position="0px 0px" size="752px 180px">
+                    <BoxLayout profile="tc_detailRows" id="jobsDetailRows" position="0px 0px" size="752px 214px">
                         <GuiElement profile="tc_detailRow" size="752px 34px">
                             <Text profile="tc_detailLabel" id="jobsLabelPlace" text="$l10n_tc_jobDetails_field" position="0px 0px"/>
                             <Text profile="tc_detailValue" id="jobsDetailPlace" text="" position="220px 0px" size="532px 34px"/>
@@ -427,6 +427,15 @@
                         <GuiElement profile="tc_detailRow" size="752px 34px">
                             <Text profile="tc_detailLabel" id="jobsLabelCrew" text="$l10n_tc_jobDetails_sectionCrew" position="0px 0px"/>
                             <Text profile="tc_detailValue" id="jobsDetailCrew" text="" position="220px 0px" size="532px 34px"/>
+                            <Bitmap profile="tc_detailRowDivider"/>
+                        </GuiElement>
+                        <!-- 221: the skill it expects, as the inbox shows it. -->
+                        <GuiElement profile="tc_detailRow" id="jobsRowSkill" size="752px 34px">
+                            <Text profile="tc_detailLabel" text="$l10n_tc_detail_skill" position="0px 0px"/>
+                            <RoundCorner profile="tc_chip" id="jobsDetailSkillChip" position="220px -7px" size="170px 20px"/>
+                            <Text profile="tc_chipText" id="jobsDetailSkillChipText" position="220px -7px" size="170px 20px"/>
+                            <RoundCorner profile="tc_chip" id="jobsDetailHaulSkillChip" position="398px -7px" size="170px 20px"/>
+                            <Text profile="tc_chipText" id="jobsDetailHaulSkillChipText" position="398px -7px" size="170px 20px"/>
                             <Bitmap profile="tc_detailRowDivider"/>
                         </GuiElement>
                         <GuiElement profile="tc_detailRow" size="752px 34px">
@@ -447,7 +456,7 @@
                     </BoxLayout>
                     <!-- Why it can't be allocated yet (132), and a harvest and
                          haul's selling point (035). -->
-                    <Text profile="tc_panelNote" id="jobsDetailNote" text="" position="0px -188px" size="752px 48px" textMaxNumLines="2"/>
+                    <Text profile="tc_panelNote" id="jobsDetailNote" text="" position="0px -212px" size="752px 40px" textMaxNumLines="2"/>
                 </GuiElement>
 
                 <!-- Allocation (018): swapped in for jobsDetailContainer while
@@ -464,7 +473,7 @@
                     <Text profile="tc_panelNote" id="allocationCrewText" text="" position="0px -36px" size="752px 24px"/>
 
                     <Text profile="tc_detailLabel" id="allocationWorkerLabel" text="" position="0px -66px" size="240px 30px"/>
-                    <SmoothList id="allocationWorkerTable" profile="tc_table" selectedWithoutFocus="false" position="0px -100px" size="240px 270px">
+                    <SmoothList id="allocationWorkerTable" profile="tc_table" selectedWithoutFocus="false" position="0px -100px" size="240px 236px">
                         <ListItem profile="tc_tableListItem">
                             <RoundCorner profile="tc_tableRowSurface"/>
                             <Bitmap profile="tc_tableRowAccent"/>
@@ -474,7 +483,7 @@
                     </SmoothList>
 
                     <Text profile="tc_detailLabel" id="allocationEquipmentLabel" text="$l10n_tc_allocation_equipmentHeading" position="264px -66px" size="488px 30px"/>
-                    <SmoothList id="allocationEquipmentTable" profile="tc_table" selectedWithoutFocus="false" position="264px -100px" size="488px 270px">
+                    <SmoothList id="allocationEquipmentTable" profile="tc_table" selectedWithoutFocus="false" position="264px -100px" size="488px 236px">
                         <ListItem profile="tc_tableListItem">
                             <RoundCorner profile="tc_tableRowSurface"/>
                             <Bitmap profile="tc_tableRowAccent"/>
@@ -490,7 +499,32 @@
                         </ListItem>
                     </SmoothList>
 
-                    <Text profile="tc_panelText" id="allocationWarningText" text="" position="0px -385px" size="752px 100px" textMaxNumLines="4"/>
+                    <!-- 221: the skill the job expects, the highlighted
+                         worker's ratings against it, and what they'd learn
+                         as an observer (updateAllocationWorkerInfo). -->
+                    <BoxLayout profile="tc_detailRows" id="allocationSkillRows" position="0px -344px" size="752px 68px">
+                        <GuiElement profile="tc_detailRow" id="allocationSkillRow" size="752px 34px">
+                            <Text profile="tc_detailLabel" text="$l10n_tc_detail_skill" position="0px 0px"/>
+                            <RoundCorner profile="tc_chip" id="allocationSkillChip1" position="220px -7px" size="170px 20px"/>
+                            <Text profile="tc_chipText" id="allocationSkillChipText1" position="220px -7px" size="170px 20px"/>
+                            <RoundCorner profile="tc_chip" id="allocationSkillChip2" position="398px -7px" size="170px 20px"/>
+                            <Text profile="tc_chipText" id="allocationSkillChipText2" position="398px -7px" size="170px 20px"/>
+                            <Bitmap profile="tc_detailRowDivider"/>
+                        </GuiElement>
+                        <GuiElement profile="tc_detailRow" id="allocationRatingsRow" size="752px 34px">
+                            <Text profile="tc_detailLabel" id="allocationRatingsLabel" text="" position="0px 0px" size="212px 34px"/>
+                            <RoundCorner profile="tc_chip" id="allocationRatingChip1" position="220px -7px" size="170px 20px"/>
+                            <Text profile="tc_chipText" id="allocationRatingChipText1" position="220px -7px" size="170px 20px"/>
+                            <RoundCorner profile="tc_chip" id="allocationRatingChip2" position="398px -7px" size="170px 20px"/>
+                            <Text profile="tc_chipText" id="allocationRatingChipText2" position="398px -7px" size="170px 20px"/>
+                            <RoundCorner profile="tc_chip" id="allocationRatingChip3" position="576px -7px" size="170px 20px"/>
+                            <Text profile="tc_chipText" id="allocationRatingChipText3" position="576px -7px" size="170px 20px"/>
+                            <Bitmap profile="tc_detailRowDivider"/>
+                        </GuiElement>
+                    </BoxLayout>
+                    <Text profile="tc_panelNote" id="allocationObserverText" text="" position="0px -420px" size="752px 36px" textMaxNumLines="2"/>
+
+                    <Text profile="tc_panelText" id="allocationWarningText" text="" position="0px -462px" size="752px 80px" textMaxNumLines="4"/>
                 </GuiElement>
             </GuiElement>
 

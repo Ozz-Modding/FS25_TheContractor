@@ -3599,6 +3599,23 @@ end
 -- (035) unless the player hauls, or the player alone for work the AI
 -- helper can't do (032's playerOnly, bale wrapping, and 067's bales to
 -- deliver).
+-- 221: the skill a job expects ("Baling 6", as the inbox shows it), and
+-- for a harvest and haul a crew can do, the hauler's ("Haulage 6"). Both
+-- nil where nothing's expected: no operation skill (075), a workshop job,
+-- or the farm's own field (203).
+function MenuContractor.getExpectedSkillTexts(job)
+    local skillText = job:getOperationSkillText()
+    if skillText == nil or job:isWorkshop() or job:isOwnField() then
+        return nil, nil
+    end
+    local format = g_i18n:getText("tc_inbox_skillValue")
+    local haulText = nil
+    if job.includesHaulage and not TheContractorJobGeneration.isPlayerOnly(job) then
+        haulText = string.format(format, g_i18n:getText("tc_skill_haulage"), job.requiredSkillLevel)
+    end
+    return string.format(format, skillText, job.requiredSkillLevel), haulText
+end
+
 function MenuContractor:getJobCrewText(job)
     if TheContractorJobGeneration.isPlayerOnly(job) then
         return g_i18n:getText("tc_inbox_crewPlayerOnly")
@@ -3987,6 +4004,11 @@ function MenuContractor:onListSelectionChanged(list, section, index)
     if list == self.allocationWorkerTable then
         self.allocationHighlightedWorkerIndex = index
         self:updateAllocationWorkerToggleButton()
+        -- 221: their ratings under the pickers (no reload, so safe here).
+        local job = self:getAllocatingJob()
+        if job ~= nil then
+            self:updateAllocationWorkerInfo(job)
+        end
         return
     end
 
@@ -5093,6 +5115,11 @@ function MenuContractor:getJobDetailRows(job)
         add(g_i18n:getText("tc_jobDetails_readyFrom"), formatMonotonicDay(readyDay))
     end
     add(g_i18n:getText("tc_jobDetails_due"), formatTargetDate(job.targetPeriod, job.targetDayInPeriod))
+    -- 221: the skill it expects.
+    local skillText, haulSkillText = MenuContractor.getExpectedSkillTexts(job)
+    if skillText ~= nil then
+        add(g_i18n:getText("tc_detail_skill"), haulSkillText ~= nil and (skillText .. ", " .. haulSkillText) or skillText)
+    end
     if MenuContractor.isPriceToAgree(job) then
         -- 102: no price until the machine's inspected.
         add(g_i18n:getText("tc_jobDetails_price"), "", g_i18n:getText("tc_repair_priceToAgree"), "warn")
@@ -5157,6 +5184,18 @@ function MenuContractor:getJobDetailRows(job)
         end
         if #observerNames > 0 then
             add(g_i18n:getText("tc_jobDetails_observers"), table.concat(observerNames, ", "))
+        end
+        -- 221: what watching will teach them, until it's done.
+        local operator = job.assignedWorkerId ~= nil and staff:getWorker(job.farmId, job.assignedWorkerId) or nil
+        if operator ~= nil and not job:isTerminal() then
+            for _, observerId in ipairs(job:getObserverIds()) do
+                local observer = staff:getWorker(job.farmId, observerId)
+                if observer ~= nil then
+                    add(g_i18n:getText("tc_jobDetails_observerLearns"),
+                        MenuContractor.getObserverGainText(observer, operator, job, job.assignedEquipmentIds) or
+                        g_i18n:getText("tc_jobDetails_observerLearnsNothing"))
+                end
+            end
         end
     end
 
@@ -6004,6 +6043,11 @@ function MenuContractor:pickAllocationWorkerRole(job, workerId, roles)
     local text = string.format(g_i18n:getText("tc_allocation_workerRolePrompt"), worker.name) .. "\n\n" ..
         string.format(g_i18n:getText("tc_allocation_workerRoleRatings"),
             self:getObserverRatingsText(worker, job, self:getSelectedAllocationEquipmentIds(false)))
+    -- 221: what they'd learn watching.
+    local observerNote = self:getAllocationObserverNote(job, workerId)
+    if observerNote ~= nil then
+        text = text .. "\n" .. observerNote
+    end
     local jobId = job.id
     OptionDialog.show(function(index)
         local role = roles[index]
@@ -6040,6 +6084,122 @@ function MenuContractor:getObserverRatingsText(worker, job, equipmentIds)
             g_i18n:getText("tc_staff_tierTractor_" .. ratings.tractorTier), ratings.tractorRating))
     end
     return #parts > 0 and table.concat(parts, ", ") or "-"
+end
+
+-- 221: a rating's name, a skill's ("Baling") or a tractor size's
+-- ("Large tractors").
+local function getStatTitle(stat)
+    if TheContractorWorker.IS_SKILL[stat] then
+        return g_i18n:getText("tc_skill_" .. stat)
+    end
+    return g_i18n:getText("tc_staff_tierTractor_" .. stat)
+end
+
+-- 221: "Baling +5%, Large tractors +3%", what an observer adds to their
+-- progress (the staff details' "Progress: 27%") on each rating from one
+-- job of ordinary quality watching `operator` with `equipmentIds`
+-- (TheContractorStaff.getObserverPreview), or nil if nothing.
+function MenuContractor.getObserverGainText(observer, operator, job, equipmentIds)
+    local ratings = g_currentMission.TheContractor.Allocation:getWorkerJobRatings(operator, job, equipmentIds, false)
+    local parts = {}
+    for _, entry in ipairs(TheContractorStaff.getObserverPreview(observer, ratings)) do
+        table.insert(parts, string.format(g_i18n:getText("tc_observers_gain"), getStatTitle(entry.stat), entry.percent))
+    end
+    return #parts > 0 and table.concat(parts, ", ") or nil
+end
+
+-- 221: who the highlighted worker would watch as an observer, and what
+-- they'd learn, as a note ("Watching Bob Smith (Baling 8, Large tractors
+-- 6): Baling +5%, ..."), or nil if they can't observe here. The operator's
+-- the one the rest of the crew would put on the field work.
+function MenuContractor:getAllocationObserverNote(job, workerId)
+    local isObserver = table.hasElement(self.allocationObserverIds or {}, workerId)
+    local roles = self:getAllocationWorkerRoles(job, workerId)
+    if not isObserver and (roles == nil or not table.hasElement(roles, "observer")) then
+        return nil
+    end
+    local farmId = g_currentMission:getFarmId()
+    local staff = g_currentMission.TheContractor.Staff
+    local crew = {}
+    for _, id in ipairs(self.allocationSelectedWorkerIds) do
+        if id ~= workerId then
+            table.insert(crew, id)
+        end
+    end
+    local equipmentIds = self:getSelectedAllocationEquipmentIds(false)
+    local operatorId = g_currentMission.TheContractor.Allocation:assignCrewRoles(farmId, job, crew, equipmentIds,
+        self:getSelectedAllocationEquipmentIds(true))
+    local operator = operatorId ~= nil and staff:getWorker(farmId, operatorId) or nil
+    local observer = staff:getWorker(farmId, workerId)
+    if operator == nil or observer == nil then
+        return nil
+    end
+    local operatorText = self:getObserverRatingsText(operator, job, equipmentIds)
+    local gainText = MenuContractor.getObserverGainText(observer, operator, job, equipmentIds)
+    if gainText == nil then
+        return string.format(g_i18n:getText("tc_allocation_observerLearnsNothing"), operator.name, operatorText)
+    end
+    return string.format(g_i18n:getText("tc_allocation_observerLearns"), operator.name, operatorText, gainText)
+end
+
+-- 221: one rating as a chip, toned against the job's expected level ("info"
+-- where nothing's expected: the farm's own field, 203).
+local function setRatingChip(chip, chipText, stat, rating, required)
+    if stat == nil or rating == nil then
+        setChip(chip, chipText, nil)
+        return
+    end
+    local tone = "info"
+    if required ~= nil then
+        tone = rating >= required and "good" or "warn"
+    end
+    setChip(chip, chipText, string.format(g_i18n:getText("tc_observers_rating"), getStatTitle(stat), rating), tone)
+end
+
+-- 221: under the pickers, the skill the job expects, the highlighted
+-- worker's ratings for their part of it (the hauler's if the crew puts
+-- them there; for anyone not on the crew, the field work's, plus haulage on
+-- a harvest and haul) and, if they could watch, what they'd learn.
+function MenuContractor:updateAllocationWorkerInfo(job)
+    local skillText, haulSkillText = MenuContractor.getExpectedSkillTexts(job)
+    self.allocationSkillRow:setVisible(skillText ~= nil)
+    setChip(self.allocationSkillChip1, self.allocationSkillChipText1, skillText, "info")
+    setChip(self.allocationSkillChip2, self.allocationSkillChipText2, haulSkillText, "info")
+
+    local farmId = g_currentMission:getFarmId()
+    local row = self.allocationWorkerRows ~= nil and self.allocationWorkerRows[self.allocationHighlightedWorkerIndex]
+        or nil
+    local worker = row ~= nil and row.workerId ~= nil and
+        g_currentMission.TheContractor.Staff:getWorker(farmId, row.workerId) or nil
+    self.allocationRatingsRow:setVisible(worker ~= nil)
+    self.allocationSkillRows:invalidateLayout()
+    if worker == nil then
+        self.allocationObserverText:setText("")
+        return
+    end
+
+    local allocation = g_currentMission.TheContractor.Allocation
+    local equipmentIds = self:getSelectedAllocationEquipmentIds(false)
+    local haulageIds = self:getSelectedAllocationEquipmentIds(true)
+    local isHauler = false
+    if table.hasElement(self.allocationSelectedWorkerIds, worker.id) then
+        local _, haulerId = allocation:assignCrewRoles(farmId, job, self.allocationSelectedWorkerIds, equipmentIds,
+            haulageIds)
+        isHauler = haulerId == worker.id
+    end
+    local ratings = allocation:getWorkerJobRatings(worker, job, isHauler and haulageIds or equipmentIds, isHauler)
+    local required = skillText ~= nil and job.requiredSkillLevel or nil
+    local haulSkill, haulRating = nil, nil
+    if haulSkillText ~= nil and not isHauler then
+        haulSkill, haulRating = "haulage", worker:getSkill("haulage")
+    end
+    self.allocationRatingsLabel:setText(TheContractorStaff.getListName(worker))
+    setRatingChip(self.allocationRatingChip1, self.allocationRatingChipText1, ratings.operationSkill,
+        ratings.operationRating, required)
+    setRatingChip(self.allocationRatingChip2, self.allocationRatingChipText2, haulSkill, haulRating, required)
+    setRatingChip(self.allocationRatingChip3, self.allocationRatingChipText3, ratings.tractorTier,
+        ratings.tractorRating, required)
+    self.allocationObserverText:setText(self:getAllocationObserverNote(job, worker.id) or "")
 end
 
 -- After any change to the crew or observer picks: no crew left, no one to
@@ -6370,6 +6530,8 @@ function MenuContractor:updateAllocationWarning()
         self.allocationWarningText:setText("")
         return
     end
+    -- 221: the picks change who'd operate and on what size of tractor.
+    self:updateAllocationWorkerInfo(job)
 
     local allocation = g_currentMission.TheContractor.Allocation
     local cropTitle = job:getCropTitle()
@@ -6722,6 +6884,12 @@ function MenuContractor:updateJobDetails()
         self.jobsDetailCrew:setText(self:getCompletedJobCrewText(job))
     end
 
+    -- 221: the skill it expects.
+    local skillText, haulSkillText = MenuContractor.getExpectedSkillTexts(job)
+    self.jobsRowSkill:setVisible(skillText ~= nil)
+    setChip(self.jobsDetailSkillChip, self.jobsDetailSkillChipText, skillText, "info")
+    setChip(self.jobsDetailHaulSkillChip, self.jobsDetailHaulSkillChipText, haulSkillText, "info")
+
     self.jobsDetailPrice:setText(MenuContractor.getJobPriceText(job))
 
     -- 132: a future harvest's ready day.
@@ -6752,6 +6920,7 @@ function MenuContractor:updateAttendAuctionDetails(job)
     self.jobsDetailPrice:setText(job:getCustomerName() or "-")
 
     self.jobsRowReady:setVisible(false)
+    self.jobsRowSkill:setVisible(false)
     self.jobsLabelDue:setText(g_i18n:getText("tc_attendAuction_detailSaleDay"))
     self.jobsDetailDue:setText(formatDueWithDaysLeft(job))
     self.jobsDetailRows:invalidateLayout()
@@ -6775,6 +6944,7 @@ function MenuContractor:updateAttendShowDetails(job)
     self.jobsDetailPrice:setText(job:getCustomerName() or "-")
 
     self.jobsRowReady:setVisible(false)
+    self.jobsRowSkill:setVisible(false)
     self.jobsLabelDue:setText(g_i18n:getText("tc_attendShow_detailShowDay"))
     self.jobsDetailDue:setText(formatDueWithDaysLeft(job))
     self.jobsDetailRows:invalidateLayout()
