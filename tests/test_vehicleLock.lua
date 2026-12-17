@@ -57,6 +57,7 @@ local function setup()
         end,
     }
 
+    world:load("src/util/TCEquipmentVisibility.lua")
     world:load("src/util/TCVehicleLock.lua")
     TCVehicleLock.reset()
     return world
@@ -312,7 +313,7 @@ local function addPlayer(world)
     return player
 end
 
-test("a hired worker's machine can't be got into, driver's seat or passenger's", function()
+test("a hired worker's machine can't be driven, nor ridden in while it's hidden", function()
     local world = setup()
     local tractor = addEnterable(world, "Tractor")
     addJob(world, STATE.IN_PROGRESS, 7, { tractor })
@@ -320,10 +321,41 @@ test("a hired worker's machine can't be got into, driver's seat or passenger's",
     local player = addPlayer(world)
 
     player:requestToEnterVehicle(tractor)
+    tractor.tcIsHotspotHidden = true
     player:requestToEnterVehicleAsPassenger(tractor, 1)
 
     assertEquals(#world.entered, 0, "refused")
     assertEquals(#world.warnings, 2, "told why each time")
+end)
+
+test("219: a hired worker's machine out and shown can be ridden in", function()
+    local world = setup()
+    local tractor = addEnterable(world, "Tractor")
+    addJob(world, STATE.IN_PROGRESS, 7, { tractor })
+    TCVehicleLock.refresh()
+    local player = addPlayer(world)
+
+    player:requestToEnterVehicleAsPassenger(tractor, 1)
+
+    assertEquals(table.concat(world.entered, ","), tostring(tractor.id), "let in")
+    assertEquals(#world.warnings, 0)
+end)
+
+test("219: a passenger stays in a shown job machine, and is put out once it's hidden", function()
+    local world = setup()
+    local tractor = addEnterable(world, "Tractor")
+    local player = addPlayer(world)
+    player.userId = 3
+    player.vehicle = tractor
+    function tractor:getPassengerSeatIndexByPlayer(userId) return userId == 3 and 1 or nil end
+    addJob(world, STATE.IN_PROGRESS, 7, { tractor })
+
+    TCVehicleLock.refresh()
+    assertEquals(player.left, 0, "riding along")
+
+    tractor.tcIsHotspotHidden = true
+    TCVehicleLock.refresh()
+    assertEquals(player.left, 1, "put out")
 end)
 
 test("a free machine and a player's own job's get in as normal", function()

@@ -162,6 +162,15 @@ test("a crop just sown that needs rolling is due it, nothing else", function()
     assertEquals(candidateIds("roll"), "1")
 end)
 
+test("a field rolled already, its crop still just sown, isn't due rolling again", function()
+    local world = setup()
+    FieldGroundType = { ROLLER_LINES = "ROLLER_LINES", SOWN = "SOWN" }
+    world:addField(1, { fruitTypeIndex = FruitType.WHEAT, growthState = 1, groundType = "SOWN" })
+    world:addField(2, { fruitTypeIndex = FruitType.WHEAT, growthState = 1, groundType = "ROLLER_LINES" })
+
+    assertEquals(candidateIds("roll"), "1")
+end)
+
 test("harvested stubble or a catch crop is due mulching, never a growing crop", function()
     local world = setup()
     world:addField(1, { fruitTypeIndex = FruitType.WHEAT, growthState = WHEAT_CUT })
@@ -230,18 +239,26 @@ end)
 
 -- The share of the job's field TCJobProgress reads as done, and the filter
 -- it read it by.
-local function measure(world, jobType)
+-- areas: map id -> the area its filters match (default: half the field's
+-- 100). compared: what each filter compared by, in order, with its map.
+local function measure(world, jobType, areas, fruitTypeIndex)
     installDensityMaps(world)
     local compared = {}
-    local modifier = {}
-    function modifier:setPolygonClipRegion() end
-    function modifier:getPolygonMinMaxZ() return 0, 1 end
-    -- Half the field done.
-    function modifier:executeGet() return 50, 50, 100 end
-    DensityMapModifier = { new = function(mapId) modifier.mapId = mapId return modifier end }
-    DensityMapFilter = { new = function()
-        return { setValueCompareParams = function(_, compareType, value)
-            table.insert(compared, { compareType, value })
+    local modifiers = {}
+    DensityMapModifier = { new = function(mapId)
+        local modifier = { mapId = mapId }
+        function modifier:setPolygonClipRegion() end
+        function modifier:getPolygonMinMaxZ() return 0, 1 end
+        function modifier:executeGet()
+            local area = areas ~= nil and areas[self.mapId] or 50
+            return area, area, 100
+        end
+        table.insert(modifiers, modifier)
+        return modifier
+    end }
+    DensityMapFilter = { new = function(modifier)
+        return { setValueCompareParams = function(_, compareType, value1, value2)
+            table.insert(compared, { compareType, value1, value2, mapId = modifier.mapId })
         end }
     end }
     g_terrainNode = 1
@@ -258,9 +275,11 @@ local function measure(world, jobType)
 
     local theJob = TheContractorJob.new(1, 1, jobType, 1, 1, 1, 1, 1000)
     theJob.state = TheContractorJob.STATE.IN_PROGRESS
+    -- The crop the job recorded (mulch's recordsCrop).
+    function theJob:getFruitTypeIndex() return fruitTypeIndex end
     g_currentMission.TheContractor.Jobs.getAllJobs = function() return { theJob } end
     TCJobProgress.update(TCJobProgress.POLL_INTERVAL_MS)
-    return theJob.completionPercentage, compared, modifier.mapId
+    return theJob.completionPercentage, compared, modifiers[1] ~= nil and modifiers[1].mapId or nil
 end
 
 test("rolling's measured by the ground with no roller level left", function()
@@ -273,14 +292,35 @@ test("rolling's measured by the ground with no roller level left", function()
     assertNear(done, 50, 1e-9)
 end)
 
-test("mulching's measured by the ground a mulcher's raised the stubble-shred level on", function()
+-- Against the mulched ground plus the job's crop still to mulch, not the
+-- field: a mulcher raises the level only where there's crop, so ground with
+-- none (Precision Farming's tramlines) never counts either way.
+test("mulching's measured by the ground mulched against that and the crop still to mulch", function()
     local world = setup()
-    local done, compared, mapId = measure(world, "mulch")
+    world.crops[FruitType.WHEAT].terrainDataPlaneId = "wheatPlane"
+    -- 60 of the field mulched, 30 still standing, 10 tramlines with neither.
+    local done, compared, mapId = measure(world, "mulch",
+        { [FieldDensityMap.STUBBLE_SHRED_LEVEL] = 60, wheatPlane = 30 }, FruitType.WHEAT)
     assertEquals(mapId, FieldDensityMap.STUBBLE_SHRED_LEVEL)
-    assertEquals(#compared, 1)
+    assertEquals(#compared, 3)
+    assertEquals(compared[1].mapId, FieldDensityMap.STUBBLE_SHRED_LEVEL)
     assertEquals(compared[1][1], DensityValueCompareType.GREATER)
     assertEquals(compared[1][2], 0)
-    assertNear(done, 50, 1e-9)
+    assertEquals(compared[2].mapId, "wheatPlane")
+    assertEquals(compared[2][1], DensityValueCompareType.BETWEEN, "what a mulcher works")
+    assertEquals(compared[2][2], 2)
+    assertEquals(compared[2][3], WHEAT_CUT)
+    assertEquals(compared[3][1], DensityValueCompareType.NOTEQUAL, "not mulched already")
+    assertEquals(compared[3][2], WHEAT_MULCHED)
+    assertNear(done, 100 * 60 / 90, 1e-9)
+end)
+
+test("a field mulched end to end is done, tramlines and all", function()
+    local world = setup()
+    world.crops[FruitType.WHEAT].terrainDataPlaneId = "wheatPlane"
+    local done = measure(world, "mulch", { [FieldDensityMap.STUBBLE_SHRED_LEVEL] = 90, wheatPlane = 0 },
+        FruitType.WHEAT)
+    assertNear(done, 100, 1e-9)
 end)
 
 test("taken on, a field just sown is left as found, all of it needing rolling", function()

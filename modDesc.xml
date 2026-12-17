@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
 <modDesc descVersion="116">
     <author>Ozz</author>
-    <version>0.0.1.0</version>
+    <version>0.0.1.1</version>
     <iconFilename>icon_TheContractor.dds</iconFilename>
     <title>
         <en>The Contractor</en>
@@ -137,6 +137,17 @@ Credits:
         <!-- 130: on foot, sets up the standing spot, parking slot or repair zone the player's at
              (TCCustomizePrompt), leaving R for talking. Keyboard only: a gamepad player binds it. -->
         <action name="TC_CUSTOMIZE" category="ONFOOT" axisType="HALF" ignoreComboMask="false" />
+        <!-- 220: on foot by one of the farm's vehicles, adds or sets up its passenger seat (TCSeatEditor),
+             whose panel takes the mouse. The rest are the panel's buttons as actions, active only while it's
+             open and with no default binding: for a gamepad player to bind. -->
+        <action name="TC_SEAT_SETUP" category="ONFOOT" axisType="HALF" ignoreComboMask="false" />
+        <action name="TC_SEAT_MOVE_X" category="ONFOOT" axisType="FULL" ignoreComboMask="false" />
+        <action name="TC_SEAT_MOVE_Y" category="ONFOOT" axisType="FULL" ignoreComboMask="false" />
+        <action name="TC_SEAT_MOVE_Z" category="ONFOOT" axisType="FULL" ignoreComboMask="false" />
+        <action name="TC_SEAT_NEXT" category="ONFOOT" axisType="HALF" ignoreComboMask="false" />
+        <action name="TC_SEAT_RESET" category="ONFOOT" axisType="HALF" ignoreComboMask="false" />
+        <action name="TC_SEAT_REMOVE" category="ONFOOT" axisType="HALF" ignoreComboMask="false" />
+        <action name="TC_SEAT_SAVE" category="ONFOOT" axisType="HALF" ignoreComboMask="false" />
     </actions>
     <inputBinding>
         <actionBinding action="TC_TOGGLE_PARKING_SLOTS">
@@ -144,6 +155,9 @@ Credits:
         </actionBinding>
         <actionBinding action="TC_CUSTOMIZE">
             <binding device="KB_MOUSE_DEFAULT" input="KEY_lshift KEY_r" />
+        </actionBinding>
+        <actionBinding action="TC_SEAT_SETUP">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_rshift KEY_p" />
         </actionBinding>
     </inputBinding>
     <!-- In-game help (Help in the in-game menu): text in languages/l10n_en.xml (tc_help_*),
@@ -501,6 +515,14 @@ Credits:
                 <paragraph>
                     <title text="$l10n_tc_help_skills_4_title"/>
                     <text text="$l10n_tc_help_skills_4"/>
+                </paragraph>
+                <paragraph>
+                    <title text="$l10n_tc_help_skills_5_title"/>
+                    <text text="$l10n_tc_help_skills_5"/>
+                </paragraph>
+                <paragraph>
+                    <title text="$l10n_tc_help_skills_6_title"/>
+                    <text text="$l10n_tc_help_skills_6"/>
                 </paragraph>
             </page>
             <page title="$l10n_tc_help_morale_title" iconSliceId="tcHelpIcons.morale">

@@ -662,6 +662,8 @@
 		<text name="tc_growth_stat_planting" text="piantagione" />
 		<text name="tc_growth_stat_cropCare" text="cura delle colture" />
 		<text name="tc_growth_stat_haulage" text="trasporto" />
+		<text name="tc_staff_skillProgress" text="Progresso: %d%%" />
+		<text name="tc_staff_skillMaxed" text="Al massimo" />
 		<text name="tc_consequences_extraWear" text="Usura extra dovuta alle lacune di abilità di %s: %s" />
 		<text name="tc_consequences_unknownWorker" text="Un ex lavoratore" />
 		<text name="tc_sickness_offSick" text="%s si è dato malato e non può prendere lavori" />
@@ -1704,6 +1706,29 @@
 		<text name="input_TC_TOGGLE_PARKING_SLOTS" text="Mostra/nascondi posti auto e parcheggi disponibili" />
 		<text name="input_TC_OPEN_DEV_PANEL" text="Apri il pannello di sviluppo dell'appaltatore" />
 		<text name="input_TC_CUSTOMIZE" text="Configura un posto di attesa, un parcheggio o una zona riparazioni" />
+		<text name="input_TC_SEAT_SETUP" text="Aggiungi o regola il sedile del passeggero di un veicolo" />
+		<text name="input_TC_SEAT_MOVE_X" text="Sedile passeggero: sinistra/destra" />
+		<text name="input_TC_SEAT_MOVE_Y" text="Sedile passeggero: su/giù" />
+		<text name="input_TC_SEAT_MOVE_Z" text="Sedile passeggero: avanti/indietro" />
+		<text name="input_TC_SEAT_NEXT" text="Sedile passeggero: sedile successivo" />
+		<text name="input_TC_SEAT_RESET" text="Sedile passeggero: torna alla sua posizione" />
+		<text name="input_TC_SEAT_REMOVE" text="Sedile passeggero: rimuovi il sedile aggiunto" />
+		<text name="input_TC_SEAT_SAVE" text="Sedile passeggero: salva" />
+		<text name="tc_seatSetup_prompt" text="Regola sedile passeggero" />
+		<text name="tc_seatSetup_promptAdd" text="Aggiungi sedile passeggero" />
+		<text name="tc_seatSetup_cancel" text="Annulla regolazione sedile" />
+		<text name="tc_seatSetup_saved" text="Sedile passeggero salvato per ogni veicolo di questo modello" />
+		<text name="tc_seatSetup_title" text="Sedile passeggero" />
+		<text name="tc_seatSetup_addedSeat" text="Sedile aggiunto" />
+		<text name="tc_seatSetup_seat" text="Sedile %d di %d" />
+		<text name="tc_seatSetup_left" text="Sinistra" />
+		<text name="tc_seatSetup_up" text="Su" />
+		<text name="tc_seatSetup_forward" text="Avanti" />
+		<text name="tc_seatSetup_save" text="Salva" />
+		<text name="tc_seatSetup_reset" text="Ripristina" />
+		<text name="tc_seatSetup_remove" text="Rimuovi sedile" />
+		<text name="tc_seatSetup_next" text="Sedile successivo" />
+		<text name="tc_seatSetup_lookHint" text="Tieni premuto il tasto destro del mouse per guardarti intorno" />
 		<text name="tc_parkingSlot_activate" text="Imposta filtro posti auto" />
 		<text name="tc_parkingSlot_dialogTitle" text="Filtro posti auto" />
 		<text name="tc_parkingSlot_dialogHeading" text="Occupa: %s" />
@@ -2622,7 +2647,7 @@
 		<text name="tc_help_planning_title" text="La scheda &quot;Lavori&quot;" />
 		<text name="tc_help_planning_1" text="La scheda &quot;Lavori&quot; elenca tutti gli incarichi che hai accettato. &quot;Pronti ora&quot; mostra i lavori che possono essere eseguiti oggi, con la data di scadenza più vicina per prima. &quot;Prossimi&quot; mostra i lavori che non sono ancora pronti, come ad esempio la raccolta, con la data di inizio prevista." />
 		<text name="tc_help_planning_2_title" text="Dettagli lavoro" />
-		<text name="tc_help_planning_2" text="La colonna &quot;Dettagli lavoro&quot; mostra la squadra, le attrezzature, lo stato e l'avanzamento del lavoro. La colonna &quot;Assegnazione&quot; mostra chi è assegnato a ciascun lavoro." />
+		<text name="tc_help_planning_2" text="La colonna &quot;Dettagli lavoro&quot; mostra la squadra, le attrezzature, lo stato e l'avanzamento del lavoro. La colonna &quot;Assegnazione&quot; mostra chi è assegnato a ciascun lavoro. Mentre una squadra assunta lavora a un lavoro senza osservatori, Sali a bordo ti fa sedere sul sedile del passeggero del trattore, se ce n'è uno libero." />
 		<text name="tc_help_planning_3_title" text="Sulla mappa" />
 		<text name="tc_help_planning_3" text="Un lavoro in scadenza è indicato dal cerchio lampeggiante del contratto sul campo, in modo da poterlo individuare. Una consegna effettuata personalmente viene visualizzata con un cerchio più piccolo nel punto esatto di scarico, poiché l'icona sulla mappa di un punto vendita può trovarsi in un punto di scarico diverso (ad esempio, la fossa del grano del mercato anziché il punto di scarico delle balle). Mentre il tuo lavoro si trova in un campo, il contadino te lo lascia." />
 		<text name="tc_help_planning_4_title" text="Avanzamento" />
@@ -2715,9 +2740,30 @@
 		<text name="tc_help_skills_2_title" text="Cosa fa una competenza" />
 		<text name="tc_help_skills_2" text="La competenza determina la velocità di lavoro, la qualità raggiunta e l'intensità di utilizzo delle macchine. Un lavoratore con un livello di competenza inferiore a quello richiesto per un lavoro può comunque svolgerlo, ma con una qualità inferiore e un'usura maggiore. Chiunque può guidare un trattore di qualsiasi dimensione, ma chi ne ha guidati pochissimi di quella dimensione ha un punteggio basso. Diventare bravi su una dimensione dà un vantaggio sulla successiva." />
 		<text name="tc_help_skills_3_title" text="Crescita" />
-		<text name="tc_help_skills_3" text="I lavoratori migliorano con l'esperienza, sia sul lavoro che alla guida per conto dell'azienda, fino a raggiungere il loro pieno potenziale. I lavoratori più giovani crescono maggiormente; superata la mezza età, la crescita è pressoché nulla. I dipendenti soddisfatti crescono più velocemente." />
+		<text name="tc_help_skills_3" text="I lavoratori migliorano con l'esperienza, sia sul lavoro che alla guida per conto dell'azienda, fino a raggiungere il loro pieno potenziale. I lavoratori più giovani crescono maggiormente; superata la mezza età, la crescita è pressoché nulla. I dipendenti soddisfatti crescono più velocemente. Ogni lavoro li avvicina un po' al punto successivo; con il mouse, passa su un valore nei loro dettagli per vedere a che punto sono." />
 		<text name="tc_help_skills_4_title" text="Certificato di irrorazione" />
 		<text name="tc_help_skills_4" text="Per i lavori di irrorazione con erbicidi è necessario un certificato. Una volta che un lavoratore ha acquisito una sufficiente competenza nella cura delle colture, è possibile prenotare un corso tramite Manage o acconsentire alla sua richiesta. Il corso ha un costo e comporta alcuni giorni di assenza dal lavoro, seguiti da una valutazione; in caso di esito negativo, è possibile ripetere l'esame. I membri delle associazioni di categoria hanno diritto a uno sconto." />
+		<text name="tc_jobDetails_observers" text="Osservatori" />
+		<text name="tc_staff_status_observing" text="Osserva" />
+		<text name="tc_logbook_role_observer" text="Osservatore" />
+		<text name="tc_observers_button" text="Osservatori" />
+		<text name="tc_rideAlong_button" text="Sali a bordo" />
+		<text name="tc_observers_title" text="Osservatori" />
+		<text name="tc_observers_prompt" text="Gli osservatori vanno con la squadra e imparano dall'operatore dove è più bravo di loro. Fino a %d per lavoro, finché il lavoro non inizia." />
+		<text name="tc_observers_removeOption" text="Togli: %s" />
+		<text name="tc_observers_addOption" text="Manda %s (%s)" />
+		<text name="tc_observers_rating" text="%s %d" />
+		<text name="tc_allocation_workerRole_crew" text="In squadra" />
+		<text name="tc_allocation_workerRole_observer" text="Come osservatore" />
+		<text name="tc_allocation_workerRole_none" text="Non va" />
+		<text name="tc_allocation_workerRoleTitle" text="Squadra o osservatore" />
+		<text name="tc_allocation_workerRolePrompt" text="Come va %s su questo lavoro? Un osservatore accompagna l'operatore per guardarlo lavorare e impara dove l'operatore è più bravo." />
+		<text name="tc_allocation_workerRoleRatings" text="Su questo lavoro: %s" />
+		<text name="tc_allocation_observerName" text="%s (osservatore)" />
+		<text name="tc_help_skills_5_title" text="Osservatori" />
+		<text name="tc_help_skills_5" text="Gli osservatori sono dipendenti liberi mandati con una squadra assunta a guardare e imparare, uno per lavoro. Nella schermata di assegnazione, seleziona qualcuno dopo la squadra e scegli Come osservatore; finché il lavoro non inizia, puoi cambiarli da Dettagli lavoro. Sono occupati per tutto il lavoro e tornano con la squadra. Su un lavoro completato imparano una parte di ciò che sa l'operatore, nell'abilità del lavoro e nella taglia del trattore, dove l'operatore è più bravo di almeno due punti. I temporanei non possono osservare, e non si impara nulla da un lavoro mancato, tolto o rilevato. Durante il lavoro, siedono sul sedile del passeggero del trattore, se ce n'è uno libero; altrimenti guardano in piedi al bordo del campo." />
+		<text name="tc_help_skills_6_title" text="Sedili passeggero" />
+		<text name="tc_help_skills_6" text="La maggior parte dei trattori non ha un sedile passeggero, e alcuni fanno sedere il passeggero troppo in alto. A piedi vicino a uno dei tuoi veicoli liberi (nessuno a bordo, non in un lavoro), Maiusc destro + P aggiunge un sedile a uno che non ne ha, o regola il suo. Si apre un pannello con il mouse sopra, e sei seduto nel sedile per vedere dov'è: i pulsanti - e + lo spostano a sinistra e a destra, su e giù, avanti e indietro (un clic per un centimetro, tieni premuto per continuare). Tieni premuto il tasto destro del mouse per guardarti intorno. Ripristina lo rimette a posto, Rimuovi sedile toglie un sedile aggiunto e Salva lo tiene. Viene salvato per ogni veicolo di quel modello, e gli osservatori e Sali a bordo lo usano." />
 		<text name="tc_help_morale_title" text="Morale, bonus e retribuzione" />
 		<text name="tc_help_morale_1" text="Ogni lavoratore ha un livello di morale, che può essere Felice, Soddisfatto, Insoddisfatto o Infelice. Un morale basso si traduce in un lavoro di qualità inferiore e, nel peggiore dei casi, in un lavoratore che si licenzia. Un morale alto significa che i lavoratori imparano più velocemente." />
 		<text name="tc_help_morale_2_title" text="Cosa lo influenza" />

@@ -56,6 +56,7 @@ local function setup()
             table.insert(world.grown, { workerId = worker.id, stat = stat, oldValue = oldValue, value = value })
         end,
     }
+    TCWorkerProgressEvent = { new = function() return {} end }
     g_server = { broadcastEvent = function() end }
 
     local tc = g_currentMission.TheContractor

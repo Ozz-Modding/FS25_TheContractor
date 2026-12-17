@@ -662,6 +662,8 @@
 		<text name="tc_growth_stat_planting" text="ültetés" />
 		<text name="tc_growth_stat_cropCare" text="növényápolás" />
 		<text name="tc_growth_stat_haulage" text="szállítás" />
+		<text name="tc_staff_skillProgress" text="Haladás: %d%%" />
+		<text name="tc_staff_skillMaxed" text="A legjobb szinten" />
 		<text name="tc_consequences_extraWear" text="Extra kopás %s képességbeli hiányosságai miatt: %s" />
 		<text name="tc_consequences_unknownWorker" text="Egy korábbi munkás" />
 		<text name="tc_sickness_offSick" text="%s beteget jelentett és nem tud munkát vállalni" />
@@ -1704,6 +1706,29 @@
 		<text name="input_TC_TOGGLE_PARKING_SLOTS" text="Parkolóhelyek és állóhelyek megjelenítése/elrejtése" />
 		<text name="input_TC_OPEN_DEV_PANEL" text="Nyisd meg a Vállalkozó fejlesztői paneljét" />
 		<text name="input_TC_CUSTOMIZE" text="Állóhely, parkolóhely vagy javítózóna beállítása" />
+		<text name="input_TC_SEAT_SETUP" text="Jármű utasülésének hozzáadása vagy beállítása" />
+		<text name="input_TC_SEAT_MOVE_X" text="Utasülés: balra/jobbra" />
+		<text name="input_TC_SEAT_MOVE_Y" text="Utasülés: fel/le" />
+		<text name="input_TC_SEAT_MOVE_Z" text="Utasülés: előre/hátra" />
+		<text name="input_TC_SEAT_NEXT" text="Utasülés: következő ülés" />
+		<text name="input_TC_SEAT_RESET" text="Utasülés: vissza a saját helyére" />
+		<text name="input_TC_SEAT_REMOVE" text="Utasülés: a hozzáadott ülés eltávolítása" />
+		<text name="input_TC_SEAT_SAVE" text="Utasülés: mentés" />
+		<text name="tc_seatSetup_prompt" text="Utasülés beállítása" />
+		<text name="tc_seatSetup_promptAdd" text="Utasülés hozzáadása" />
+		<text name="tc_seatSetup_cancel" text="Ülésbeállítás megszakítása" />
+		<text name="tc_seatSetup_saved" text="Utasülés mentve e modell minden járművéhez" />
+		<text name="tc_seatSetup_title" text="Utasülés" />
+		<text name="tc_seatSetup_addedSeat" text="Hozzáadott ülés" />
+		<text name="tc_seatSetup_seat" text="%d. ülés / %d" />
+		<text name="tc_seatSetup_left" text="Balra" />
+		<text name="tc_seatSetup_up" text="Fel" />
+		<text name="tc_seatSetup_forward" text="Előre" />
+		<text name="tc_seatSetup_save" text="Mentés" />
+		<text name="tc_seatSetup_reset" text="Visszaállítás" />
+		<text name="tc_seatSetup_remove" text="Ülés eltávolítása" />
+		<text name="tc_seatSetup_next" text="Következő ülés" />
+		<text name="tc_seatSetup_lookHint" text="Tartsd lenyomva a jobb egérgombot a körülnézéshez" />
 		<text name="tc_parkingSlot_activate" text="Parkolóhely-szűrő beállítása" />
 		<text name="tc_parkingSlot_dialogTitle" text="Parkolóhely-szűrő" />
 		<text name="tc_parkingSlot_dialogHeading" text="Foglal: %s" />
@@ -2622,7 +2647,7 @@
 		<text name="tc_help_planning_title" text="A Munkák fül" />
 		<text name="tc_help_planning_1" text="A Munkák fül mindent felsorol, amit elvállalt. A Kész most a ma elvégezhető munkákat mutatja, a leghamarabb esedékeseket előre. A Közelgőben lévőket mutatja, amelyek még nem készek, például egy betakarítás, a kezdés napjáig." />
 		<text name="tc_help_planning_2_title" text="Munka részletei" />
-		<text name="tc_help_planning_2" text="A Munka részletei a munka személyzetét, felszerelését, állapotát és előrehaladását mutatják. Az Elosztás oszlop azt mutatja, hogy kik dolgoznak az egyes munkákon." />
+		<text name="tc_help_planning_2" text="A Munka részletei a munka személyzetét, felszerelését, állapotát és előrehaladását mutatják. Az Elosztás oszlop azt mutatja, hogy kik dolgoznak az egyes munkákon. Amíg egy bérelt személyzet olyan munkán dolgozik, amelyet senki sem figyel, a Beszállás a traktor utasülésére ültet, ha van szabad." />
 		<text name="tc_help_planning_3_title" text="A térképen" />
 		<text name="tc_help_planning_3" text="A határidős munkáknál a játék villogó szerződéses köre látható a szántóföldjükön, így könnyen megtalálhatod őket. A saját magad által elvégzett szállítások egy kisebb kört kapnak a kirakodás pontos helyén, mivel egy értékesítési pont saját térképi ikonja egy másik kirakodási ponton is lehet (egy piac gabonagödörében, nem pedig a bálalerakóhelyen). Amíg a munkád a szántóföldön van, a gazda rád hagyja azt." />
 		<text name="tc_help_planning_4_title" text="Haladás" />
@@ -2715,9 +2740,30 @@
 		<text name="tc_help_skills_2_title" text="Milyen készség szükséges?" />
 		<text name="tc_help_skills_2" text="A készség meghatározza, hogy milyen gyorsan dolgoznak, milyen minőséget érnek el, és mennyire bánnak a gépekkel. Egy olyan munkavállaló is elvégezheti a munkát, akinek a készségei nem felelnek meg a megkövetelt szintnek, de alacsonyabb minőségre és nagyobb kopásra számíthat. Bárki vezethet bármilyen méretű traktort, de aki alig vezetett ilyen méretűt, annak alacsony rá az értékelése. Ha valaki jó lesz egy méreten, előnnyel indul a következőn." />
 		<text name="tc_help_skills_3_title" text="Növekedés" />
-		<text name="tc_help_skills_3" text="A munkavállalók a tapasztalattal, a munkájukkal és a vezetéssel fejlődnek, a bennük rejlő lehetőségekhez mérten. A fiatal munkavállalók fejlődnek a legtöbbet; középkor után alig fejlődnek. A boldog alkalmazottak gyorsabban fejlődnek." />
+		<text name="tc_help_skills_3" text="A munkavállalók a tapasztalattal, a munkájukkal és a vezetéssel fejlődnek, a bennük rejlő lehetőségekhez mérten. A fiatal munkavállalók fejlődnek a legtöbbet; középkor után alig fejlődnek. A boldog alkalmazottak gyorsabban fejlődnek. Minden munka kicsit közelebb viszi őket a következő ponthoz; egérrel mutass egy értékre a részleteiknél, hogy lásd, hol tartanak." />
 		<text name="tc_help_skills_4_title" text="Permetezési bizonyítvány" />
 		<text name="tc_help_skills_4" text="A gyomirtó munkához permetezési bizonyítvány szükséges. Amint egy munkavállaló növénygondozása elég jó, foglaljon neki egy tanfolyamot a Vezetőségtől, vagy mondjon igent, amikor kéri. Pénzbe és napokba kerül, majd egy értékelés; a sikertelen vizsgát meg lehet ismételni. A szakmai szövetség tagjai kedvezményt kapnak." />
+		<text name="tc_jobDetails_observers" text="Megfigyelők" />
+		<text name="tc_staff_status_observing" text="Megfigyel" />
+		<text name="tc_logbook_role_observer" text="Megfigyelő" />
+		<text name="tc_observers_button" text="Megfigyelők" />
+		<text name="tc_rideAlong_button" text="Beszállás" />
+		<text name="tc_observers_title" text="Megfigyelők" />
+		<text name="tc_observers_prompt" text="A megfigyelők a csapattal mennek, és az üzemeltetőtől tanulnak ott, ahol ő jobb náluk. Feladatonként legfeljebb %d, a munka kezdetéig." />
+		<text name="tc_observers_removeOption" text="Levétel: %s" />
+		<text name="tc_observers_addOption" text="%s küldése (%s)" />
+		<text name="tc_observers_rating" text="%s %d" />
+		<text name="tc_allocation_workerRole_crew" text="Csapattagként" />
+		<text name="tc_allocation_workerRole_observer" text="Megfigyelőként" />
+		<text name="tc_allocation_workerRole_none" text="Nem megy" />
+		<text name="tc_allocation_workerRoleTitle" text="Csapat vagy megfigyelő" />
+		<text name="tc_allocation_workerRolePrompt" text="Hogyan menjen %s erre a feladatra? A megfigyelő elkíséri az üzemeltetőt, nézi a munkáját, és ott tanul, ahol az üzemeltető jobb." />
+		<text name="tc_allocation_workerRoleRatings" text="Ezen a feladaton: %s" />
+		<text name="tc_allocation_observerName" text="%s (megfigyelő)" />
+		<text name="tc_help_skills_5_title" text="Megfigyelők" />
+		<text name="tc_help_skills_5" text="A megfigyelők szabad dolgozók, akiket egy felbérelt csapattal küldesz el, hogy nézzenek és tanuljanak, munkánként egyet. A hozzárendelés képernyőn a csapat után válassz ki valakit, és válaszd a Megfigyelőként lehetőséget; a munka kezdetéig a Feladat részletei alatt módosíthatod őket. Az egész feladat alatt foglaltak, és a csapattal térnek vissza. Egy befejezett feladaton megtanulják annak egy részét, amit az üzemeltető tud, a feladat készségében és a traktorméretben, ahol az üzemeltető legalább két ponttal jobb. Az ügynökségi dolgozók nem lehetnek megfigyelők, és semmit nem tanulnak egy elmulasztott, visszavont vagy átvett feladatból. Munka közben a traktor utasülésén ülnek, ha van szabad, különben a tábla szélén állva figyelnek." />
+		<text name="tc_help_skills_6_title" text="Utasülések" />
+		<text name="tc_help_skills_6" text="A legtöbb traktornak nincs utasülése, és egyesek túl magasra ültetik az utast. Gyalog az egyik szabad járműved mellett (senki sincs benne, nincs munkán) a jobb Shift + P ülést ad egy ülés nélküli járműhöz, vagy beállítja a sajátját. Megnyílik egy panel, rajta az egérrel, és te ülsz az ülésben, hogy lásd, hol van: a - és + gombok balra és jobbra, fel és le, előre és hátra mozgatják (kattintás egy centiméter, nyomva tartva tovább). Tartsd lenyomva a jobb egérgombot a körülnézéshez. A Visszaállítás visszateszi, az Ülés eltávolítása kiveszi a hozzáadott ülést, a Mentés pedig megtartja. A modell minden járművére érvényes, és a megfigyelők és a Beszállás is ezt használják." />
 		<text name="tc_help_morale_title" text="Morál, bónuszok és fizetés" />
 		<text name="tc_help_morale_1" text="Minden munkavállalónak van morálja, amely boldog, elégedett, bizonytalan vagy boldogtalan kategóriákban nyilvánul meg. Az alacsony morál rosszabb munkát és legrosszabb esetben felmondó munkavállalót jelent. A magas morál azt jelenti, hogy gyorsabban tanulnak." />
 		<text name="tc_help_morale_2_title" text="Mi mozgatja?" />

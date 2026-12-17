@@ -522,13 +522,15 @@ local function getChain(vehicle)
 end
 
 -- Whether anything in the vehicle's combination is being used: someone in
--- it, a helper, AutoDrive or a staff driver on it, or it's locked (out on a
--- job, in a cooldown or the queue, stolen, an auction lot).
+-- it (219: a passenger too), a helper, AutoDrive or a staff driver on it,
+-- or it's locked (out on a job, in a cooldown or the queue, stolen, an
+-- auction lot).
 function TheContractorParking.isChainBusy(vehicle)
     local drivers = g_currentMission.TheContractor.Drivers
     for _, chainVehicle in pairs(getChain(vehicle)) do
         if TCVehicleLock.isLocked(chainVehicle) or
             (chainVehicle.getIsControlled ~= nil and chainVehicle:getIsControlled()) or
+            TCRideAlong.hasPassenger(chainVehicle) or
             TheContractorDrivers.isVehicleDriven(chainVehicle) or
             (drivers ~= nil and drivers:hasDriver(chainVehicle)) then
             return true

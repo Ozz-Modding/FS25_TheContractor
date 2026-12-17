@@ -38,19 +38,16 @@ local function addWorker(staff, workSpeed, baling, potential)
     return worker
 end
 
--- Average growth rolls (at `chance`) to take baling from `from` to from + 1.
-local function rollsToGrow(staff, from, chance)
-    local total, trials = 0, 2000
-    for _ = 1, trials do
-        local worker = addWorker(staff, 10, from, 10)
-        local rolls = 0
-        while worker:getSkill("baling") == from do
-            rolls = rolls + 1
-            staff:growWorker(1, worker.id, nil, "baling", chance)
-        end
-        total = total + rolls
+-- Growth steps (at `chance`) to take baling from `from` to from + 1. 215:
+-- progress builds up the same every time, so one run is the answer.
+local function stepsToGrow(staff, from, chance)
+    local worker = addWorker(staff, 10, from, 10)
+    local steps = 0
+    while worker:getSkill("baling") == from do
+        steps = steps + 1
+        staff:growWorker(1, worker.id, nil, "baling", chance)
     end
-    return total / trials
+    return steps
 end
 
 test("growth chance falls as the stat rises, and is capped", function()
@@ -68,12 +65,13 @@ end)
 
 test("a low skill moves up in a few jobs, a high one takes many", function()
     local _, staff = setup()
-    math.randomseed(7)
     -- workSpeed 10 is maxed, so baling is the only stat that can grow.
     local chance = TheContractorStaff.GROWTH_BASE_CHANCE * TheContractorStaff.GROWTH_STRETCH_MULTIPLIER
-    local low, high = rollsToGrow(staff, 1, chance), rollsToGrow(staff, 8, chance)
-    assertTrue(low < 1.5, "1 -> 2 in about a job, took " .. low)
-    assertTrue(high > 3 * low, "8 -> 9 several times slower, took " .. high)
+    local low, high = stepsToGrow(staff, 1, chance), stepsToGrow(staff, 8, chance)
+    -- 1 -> 2 builds up 0.9 a job; 8 -> 9 0.45 x 0.45.
+    assertEquals(low, 2, "1 -> 2")
+    assertEquals(high, 5, "8 -> 9")
+    assertEquals(stepsToGrow(staff, 1, chance), low, "the same every time")
 end)
 
 test("growing the basics spends no potential, and works with none left", function()

@@ -31,8 +31,9 @@ function TCTooltip.new(elements, inDialog)
 end
 
 -- getContent() returns the title and the body text, worked out as the
--- tooltip opens. The body can use "\n"; long words (paths) are broken at
--- "/" to fit.
+-- tooltip opens, or nil for nothing to show over the element right now
+-- (215: a candidate's skill has no progress). The body can use "\n"; long
+-- words (paths) are broken at "/" to fit.
 function TCTooltip:addTarget(element, getContent)
     table.insert(self.targets, { element = element, getContent = getContent })
 end
@@ -116,6 +117,9 @@ end
 function TCTooltip:show(target)
     local e = self.elements
     local title, body = target.getContent()
+    if title == nil then
+        return
+    end
     local width = getNormalizedScreenValues(TCTooltip.WIDTH_PX, 0)
     local padding = GuiUtils.getNormalizedScreenValues("20px 16px")
     local inset = GuiUtils.getNormalizedScreenValues("2px 2px")

@@ -650,7 +650,8 @@ function TheContractorDrivers:rollDrivingGrowth(binding, vehicle, hours)
         chance = chance * TheContractorMorale.getGrowthMultiplier(worker)
     end
 
-    -- growWorker rolls it, scaled for the stat it picks (030's level curve).
+    -- growWorker builds it up as progress on each stat it can move, scaled
+    -- by 030's level curve (215).
     g_currentMission.TheContractor.Staff:growWorker(binding.farmId, binding.workerId,
         TheContractorDrivers.getVehicleTier(vehicle), TheContractorDrivers.getVehicleOperationSkill(vehicle), chance)
 end

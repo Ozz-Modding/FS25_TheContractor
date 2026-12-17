@@ -160,6 +160,8 @@ local STATUS_CHIP_TONES = {
     onBreak = "info",
     -- Idle, but busy on an ADS workshop job (TCADSWorkshop.isWorking).
     inWorkshop = "good",
+    -- 216: out on a job to watch, not as crew.
+    observing = "info",
 }
 
 local function getWorkerStatusTone(status)
@@ -1358,6 +1360,19 @@ function MenuContractor:getPageTooltips()
 
         local staff = newTooltip("staff")
         staff:addTarget(self.staffPersonRelationshipChip, MenuContractor.getReputationTooltipContent)
+        -- 215: each stat's progress towards its next point.
+        local function addProgressTarget(element, stat)
+            staff:addTarget(element, function()
+                return self:getStatProgressTooltipContent(stat)
+            end)
+        end
+        addProgressTarget(self.staffDetailWorkSpeedChip, "workSpeed")
+        for i, tier in ipairs(TheContractorWorker.TIERS) do
+            addProgressTarget(self["staffDetailTierChip" .. i], tier)
+        end
+        for i, skill in ipairs(TheContractorWorker.SKILLS) do
+            addProgressTarget(self["staffDetailSkillChip" .. i], skill)
+        end
 
         -- The year's invoiced and received count different invoices (a
         -- payment in for last year's work is this year's), so say so.
@@ -1378,6 +1393,29 @@ function MenuContractor:getPageTooltips()
         self.pageTooltips = { overview, inbox, staff, finances, show }
     end
     return self.pageTooltips
+end
+
+-- 215: the selected roster worker's progress on `stat`, titled as its
+-- chip reads ("Baling 6"), or nil for no tooltip: a candidate or a temp,
+-- who don't build any up.
+function MenuContractor:getStatProgressTooltipContent(stat)
+    local worker = self.staffView == "roster" and self:getSelectedStaffWorker() or nil
+    if worker == nil or TheContractorStaff.isTemp(worker) then
+        return nil
+    end
+    local title
+    if stat == "workSpeed" then
+        title = string.format("%s %d", g_i18n:getText("tc_detail_workSpeed"), worker.workSpeed)
+    elseif TheContractorWorker.IS_SKILL[stat] then
+        title = formatSkill(stat, worker:getSkill(stat))
+    else
+        title = string.format("%s %d", g_i18n:getText("tc_staff_tier_" .. stat), worker:getTierCapability(stat))
+    end
+    local percent = TheContractorStaff.getProgressPercent(worker, stat)
+    if percent == nil then
+        return title, g_i18n:getText("tc_staff_skillMaxed")
+    end
+    return title, string.format(g_i18n:getText("tc_staff_skillProgress"), percent)
 end
 
 -- What the year's invoiced and received each count, the same on both.
@@ -1826,7 +1864,8 @@ end
 -- whether operating or hauling (035).
 function MenuContractor:getAssignedJobLine(farmId, jobs, workerId)
     for _, job in ipairs(jobs:getAllJobs(farmId)) do
-        if (job.assignedWorkerId == workerId or job.haulerWorkerId == workerId) and
+        -- 216: or observing on it (the status chip says which).
+        if (job.assignedWorkerId == workerId or job.haulerWorkerId == workerId or job:isObserver(workerId)) and
             (job.state == TheContractorJob.STATE.ALLOCATED or job.state == TheContractorJob.STATE.IN_PROGRESS) then
             return string.format(g_i18n:getText("tc_staff_jobLine"), job:getTypeText(),
                 job:getLocationText())
@@ -4490,6 +4529,11 @@ function MenuContractor:onClickJobDetails()
             self:refreshJobsState(g_currentMission:getFarmId(), g_currentMission.TheContractor.Jobs)
             self:focusJobsList()
         end,
+        -- 216: over the details dialog, which follows the job's new list
+        -- when the server's snapshot lands.
+        onObservers = function(detailJob)
+            self:pickJobObservers(detailJob)
+        end,
     })
 end
 
@@ -5105,6 +5149,14 @@ function MenuContractor:getJobDetailRows(job)
             add(g_i18n:getText("tc_jobDetails_hauler"), workerName(job.haulerWorkerId))
         else
             add(g_i18n:getText("tc_jobDetails_worker"), workerName(job.assignedWorkerId))
+        end
+        -- 216.
+        local observerNames = {}
+        for _, observerId in ipairs(job:getObserverIds()) do
+            table.insert(observerNames, workerName(observerId))
+        end
+        if #observerNames > 0 then
+            add(g_i18n:getText("tc_jobDetails_observers"), table.concat(observerNames, ", "))
         end
     end
 
@@ -5728,6 +5780,8 @@ function MenuContractor:onClickOpenAllocation()
 
     self.allocatingJobId = job.id
     self.allocationSelectedWorkerIds = {}
+    -- 216: staff picked to go along and watch.
+    self.allocationObserverIds = {}
     self.allocationSelectedEquipmentKeys = {}
     self:refreshAllocationState()
     -- Focus stays wherever it was (the tab bar, or the job list that's just
@@ -5881,11 +5935,20 @@ function MenuContractor:onClickToggleAllocationWorker()
         return
     end
 
+    -- 216: crew or observer, when both can be.
+    local roles = row.workerId ~= nil and self:getAllocationWorkerRoles(job, row.workerId) or nil
+    if roles ~= nil then
+        self:pickAllocationWorkerRole(job, row.workerId, roles)
+        return
+    end
+
     local selected = self.allocationSelectedWorkerIds
     if row.workerId == nil then
         selected = {}
     elseif table.hasElement(selected, row.workerId) then
         table.removeElement(selected, row.workerId)
+    elseif table.hasElement(self.allocationObserverIds, row.workerId) then
+        table.removeElement(self.allocationObserverIds, row.workerId)
     else
         table.insert(selected, row.workerId)
         if #selected > TheContractorAllocation.getRequiredWorkerCount(job) then
@@ -5893,7 +5956,98 @@ function MenuContractor:onClickToggleAllocationWorker()
         end
     end
     self.allocationSelectedWorkerIds = selected
+    self:onAllocationWorkersChanged(job)
+end
 
+-- 216: the roles a worker row's pick can put them in other than the one
+-- they're in, when that's more than plain on or off: { "crew", "observer",
+-- "none" } as they apply. nil: the button just toggles them on the crew.
+-- Observers need someone else on the crew to watch, and room.
+function MenuContractor:getAllocationWorkerRoles(job, workerId)
+    local crew = self.allocationSelectedWorkerIds
+    local observers = self.allocationObserverIds
+    local otherCrew = {}
+    for _, id in ipairs(crew) do
+        if id ~= workerId then
+            table.insert(otherCrew, id)
+        end
+    end
+    local isObserver = table.hasElement(observers, workerId)
+    local worker = g_currentMission.TheContractor.Staff:getWorker(g_currentMission:getFarmId(), workerId)
+    local canObserve = #otherCrew > 0 and TheContractorObservers.canHaveObservers(job, otherCrew[1]) and
+        TheContractorObservers.isEligible(job, worker, otherCrew, observers) and
+        (isObserver or #observers < TheContractorObservers.MAX_OBSERVERS)
+    if isObserver then
+        return { "crew", "none" }
+    end
+    if not canObserve then
+        return nil
+    end
+    if table.hasElement(crew, workerId) then
+        return { "observer", "none" }
+    end
+    return { "crew", "observer" }
+end
+
+-- 216: asks which (OptionDialog), with the worker's ratings on the job's
+-- operation skill and the picked tractor's size, for choosing whom to
+-- send to watch.
+function MenuContractor:pickAllocationWorkerRole(job, workerId, roles)
+    local worker = g_currentMission.TheContractor.Staff:getWorker(g_currentMission:getFarmId(), workerId)
+    if worker == nil then
+        return
+    end
+    local options = {}
+    for i, role in ipairs(roles) do
+        options[i] = g_i18n:getText("tc_allocation_workerRole_" .. role)
+    end
+    local text = string.format(g_i18n:getText("tc_allocation_workerRolePrompt"), worker.name) .. "\n\n" ..
+        string.format(g_i18n:getText("tc_allocation_workerRoleRatings"),
+            self:getObserverRatingsText(worker, job, self:getSelectedAllocationEquipmentIds(false)))
+    local jobId = job.id
+    OptionDialog.show(function(index)
+        local role = roles[index]
+        -- Still allocating the same job: the panel could have closed meanwhile.
+        if role == nil or self.allocatingJobId ~= jobId then
+            return
+        end
+        local crew = self.allocationSelectedWorkerIds
+        table.removeElement(crew, workerId)
+        table.removeElement(self.allocationObserverIds, workerId)
+        if role == "crew" then
+            table.insert(crew, workerId)
+            if #crew > TheContractorAllocation.getRequiredWorkerCount(job) then
+                table.remove(crew, 1)
+            end
+        elseif role == "observer" then
+            table.insert(self.allocationObserverIds, workerId)
+        end
+        self:onAllocationWorkersChanged(job)
+    end, text, g_i18n:getText("tc_allocation_workerRoleTitle"), options)
+end
+
+-- 216: "Harvesting 4, Large tractors 3", a worker's ratings on the job's
+-- operation skill and on the size of tractor equipmentIds need.
+function MenuContractor:getObserverRatingsText(worker, job, equipmentIds)
+    local ratings = g_currentMission.TheContractor.Allocation:getWorkerJobRatings(worker, job, equipmentIds, false)
+    local parts = {}
+    if ratings.operationSkill ~= nil and ratings.operationRating ~= nil then
+        table.insert(parts, string.format(g_i18n:getText("tc_observers_rating"),
+            g_i18n:getText("tc_skill_" .. ratings.operationSkill), ratings.operationRating))
+    end
+    if ratings.tractorTier ~= nil and ratings.tractorRating ~= nil then
+        table.insert(parts, string.format(g_i18n:getText("tc_observers_rating"),
+            g_i18n:getText("tc_staff_tierTractor_" .. ratings.tractorTier), ratings.tractorRating))
+    end
+    return #parts > 0 and table.concat(parts, ", ") or "-"
+end
+
+-- After any change to the crew or observer picks: no crew left, no one to
+-- watch (216); then the lists and warnings follow.
+function MenuContractor:onAllocationWorkersChanged(job)
+    if #self.allocationSelectedWorkerIds == 0 then
+        self.allocationObserverIds = {}
+    end
     self.allocationWorkerTable:reloadData()
     self:rebuildAllocationEquipmentRows(job)
     self:updateAllocationWorkerHeading(job)
@@ -5917,7 +6071,8 @@ function MenuContractor:isAllocationWorkerRowSelected(row)
     if row.workerId == nil then
         return #self.allocationSelectedWorkerIds == 0
     end
-    return table.hasElement(self.allocationSelectedWorkerIds, row.workerId)
+    return table.hasElement(self.allocationSelectedWorkerIds, row.workerId) or
+        table.hasElement(self.allocationObserverIds or {}, row.workerId)
 end
 
 function MenuContractor:updateAllocationWorkerToggleButton()
@@ -6022,7 +6177,12 @@ function MenuContractor:populateAllocationWorkerCell(index, cell)
         return
     end
     setAllocationCheckBox(cell:getAttribute("checkBox"), self:isAllocationWorkerRowSelected(row))
-    cell:getAttribute("name"):setText(row.label)
+    -- 216: an observer says so beside their name.
+    local label = row.label
+    if row.workerId ~= nil and table.hasElement(self.allocationObserverIds or {}, row.workerId) then
+        label = string.format(g_i18n:getText("tc_allocation_observerName"), label)
+    end
+    cell:getAttribute("name"):setText(label)
 end
 
 -- A tractor size against the picked workers: good if the best of them on
@@ -6306,7 +6466,15 @@ function MenuContractor:getAllocationWorkshopNote(farmId)
     end
     local staff = g_currentMission.TheContractor.Staff
     local lines = {}
+    -- 216: an observer leaves it too.
+    local workerIds = {}
     for _, workerId in ipairs(self.allocationSelectedWorkerIds) do
+        table.insert(workerIds, workerId)
+    end
+    for _, workerId in ipairs(self.allocationObserverIds or {}) do
+        table.insert(workerIds, workerId)
+    end
+    for _, workerId in ipairs(workerIds) do
         local worker = staff:getWorker(farmId, workerId)
         if worker ~= nil and worker.workshopRole ~= nil then
             local roleName = string.lower(TheContractorWorkshop.getRoleName(worker.workshopRole))
@@ -6435,14 +6603,67 @@ end
 
 function MenuContractor:sendAllocation(job, workerIds, equipmentIds, haulageIds, fixedRoles)
     local farmId = g_currentMission:getFarmId()
+    -- 216: none with the player alone.
+    local observerIds = #workerIds > 0 and self.allocationObserverIds or {}
     g_client:getServerConnection():sendEvent(TCAllocateJobEvent.new(farmId, job.id, workerIds, equipmentIds,
-        haulageIds, fixedRoles))
+        haulageIds, fixedRoles, observerIds))
 
     self.allocatingJobId = nil
     -- Already applied on the host; a remote client redraws when the
     -- server's answer lands (onDataUpdated).
     self:refreshJobsState(farmId, g_currentMission.TheContractor.Jobs)
     self:focusJobsList()
+end
+
+-- 216: Job details' Observers: an OptionDialog of who can be taken off
+-- and who can be sent (with their ratings on the job), one change a pick,
+-- sent to the server as the job's new list (TCSetObserversEvent).
+function MenuContractor:pickJobObservers(job)
+    if not TheContractorObservers.canChangeObservers(job) then
+        return
+    end
+    local staff = g_currentMission.TheContractor.Staff
+    local current = job:getObserverIds()
+    local choices = {}
+    local options = {}
+    for _, workerId in ipairs(current) do
+        local worker = staff:getWorker(job.farmId, workerId)
+        local name = worker ~= nil and TheContractorStaff.getListName(worker) or g_i18n:getText("tc_calendar_formerWorker")
+        table.insert(choices, { remove = workerId })
+        table.insert(options, string.format(g_i18n:getText("tc_observers_removeOption"), name))
+    end
+    if #current < TheContractorObservers.MAX_OBSERVERS then
+        for _, worker in ipairs(TheContractorObservers.getEligibleWorkers(job.farmId, job, job:getWorkerIds(), current)) do
+            if not table.hasElement(current, worker.id) then
+                table.insert(choices, { add = worker.id })
+                table.insert(options, string.format(g_i18n:getText("tc_observers_addOption"),
+                    TheContractorStaff.getListName(worker),
+                    self:getObserverRatingsText(worker, job, job.assignedEquipmentIds)))
+            end
+        end
+    end
+    if #choices == 0 then
+        return
+    end
+
+    local farmId, jobId = job.farmId, job.id
+    OptionDialog.show(function(index)
+        local choice = choices[index]
+        if choice == nil then
+            return
+        end
+        local ids = {}
+        for _, workerId in ipairs(current) do
+            if workerId ~= choice.remove then
+                table.insert(ids, workerId)
+            end
+        end
+        if choice.add ~= nil then
+            table.insert(ids, choice.add)
+        end
+        g_client:getServerConnection():sendEvent(TCSetObserversEvent.new(farmId, jobId, ids))
+    end, string.format(g_i18n:getText("tc_observers_prompt"), TheContractorObservers.MAX_OBSERVERS),
+        g_i18n:getText("tc_observers_title"), options)
 end
 
 -- The highlighted job's details in the right-hand panel: what the list's
@@ -7822,8 +8043,15 @@ local function getCrewName(member)
 end
 
 -- The jobs list's crew column: just how many (the details name them).
+-- 216: observers aren't crew.
 local function getCrewText(entry)
-    return #entry.crew > 0 and tostring(#entry.crew) or "-"
+    local count = 0
+    for _, member in ipairs(entry.crew) do
+        if member.role ~= TheContractorLogbook.ROLE.OBSERVER then
+            count = count + 1
+        end
+    end
+    return count > 0 and tostring(count) or "-"
 end
 
 -- Who a vehicle history entry was: the driver, "Stolen" for a theft (069),

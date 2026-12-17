@@ -54,6 +54,51 @@ function TCPrecisionFarming.afterStatisticUpdate(vehicle, spec)
     end
 end
 
+-- Reads a field's state afresh (vanilla's Field:updateState, one sample at
+-- the field's label point). PF gives every unowned field tramlines
+-- (TramlineMap:onFarmlandStateChanged) and keeps the crop off them, so
+-- where that point lands on one the field reads as bare: a ripe field was
+-- offered for sowing, and never for harvest. With PF, a point reading no
+-- crop is checked against two more, SAMPLE_OFFSET metres away at right
+-- angles to each other, so whichever way the tramlines run one of them is
+-- off the strip; the first with a crop on the same farmland is the
+-- reading. Tramlines only ever take a crop away, so a crop at the label
+-- point is never second-guessed. Without PF, vanilla's one sample.
+TCPrecisionFarming.SAMPLE_OFFSET = 5
+
+function TCPrecisionFarming.updateFieldState(field)
+    if field.updateState == nil then
+        return
+    end
+    -- What a single update would leave as the last reading (its growth
+    -- state only counts for the same crop): each extra sample would move
+    -- it along again.
+    local fieldState = field.fieldState
+    local lastFruitTypeIndex = fieldState ~= nil and fieldState.fruitTypeIndex or nil
+    local lastGrowthState = fieldState ~= nil and fieldState.growthState or nil
+    field:updateState()
+    if g_modIsLoaded == nil or not g_modIsLoaded[TCPrecisionFarming.MOD_NAME] or fieldState == nil or
+        not fieldState.isValid or fieldState.fruitTypeIndex ~= FruitType.UNKNOWN or field.posX == nil or
+        (field.currentMission ~= nil and field.currentMission:getIsRunning()) then
+        return
+    end
+    local x, z = field.posX, field.posZ
+    local farmlandId = fieldState.farmlandId
+    local function sample(px, pz)
+        fieldState:update(px, pz)
+        fieldState.lastFruitTypeIndex = lastFruitTypeIndex
+        fieldState.lastGrowthState = fieldState.fruitTypeIndex == lastFruitTypeIndex and lastGrowthState or 0
+    end
+    local offset = TCPrecisionFarming.SAMPLE_OFFSET
+    for _, point in ipairs({ { x + offset, z }, { x, z + offset } }) do
+        sample(point[1], point[2])
+        if fieldState.fruitTypeIndex ~= FruitType.UNKNOWN and fieldState.farmlandId == farmlandId then
+            return
+        end
+    end
+    sample(x, z)
+end
+
 -- Once per game session (flagged on PF's class).
 function TCPrecisionFarming.install()
     local class = TCPrecisionFarming.getStatisticClass()

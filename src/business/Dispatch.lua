@@ -499,7 +499,11 @@ function TheContractorDispatch:startAIJob(job, resumeCourse)
     -- having to fake up a connection for a farm that may not even have a
     -- client attached to it (dedicated server, or the player simply not
     -- looking at this vehicle).
-    local isStartable, startError = aiJob:getIsStartable(nil)
+    -- 219: asked with the passenger seats off, so a player riding along
+    -- isn't "in use" (vanilla's getIsInUse counts passengers).
+    local isStartable, startError = TCRideAlong.withSeatsOff(vehicle, function()
+        return aiJob:getIsStartable(nil)
+    end)
     if not isStartable then
         local reasonKey = TheContractorDispatch.getStartErrorKey(startError)
         TCLog.warning("TheContractor: farm %d job %d AI job not startable: %s", job.farmId, job.id,

@@ -10,7 +10,8 @@
 -- for a job's own assignedEquipmentIds. fixedRoles: the player chose who
 -- operates (workerIds[1]) and who hauls (workerIds[2]) rather than leaving
 -- it to TheContractorAllocation:assignCrewRoles. A player-driven job takes
--- the requesting player's nickname from the connection (093). See src/events/README.md
+-- the requesting player's nickname from the connection (093). observerIds
+-- (216): staff sent along to watch the operator. See src/events/README.md
 -- for the general event conventions.
 
 TCAllocateJobEvent = {}
@@ -22,7 +23,7 @@ function TCAllocateJobEvent.emptyNew()
     return Event.new(TCAllocateJobEvent_mt)
 end
 
-function TCAllocateJobEvent.new(farmId, jobId, workerIds, equipmentIds, haulageEquipmentIds, fixedRoles)
+function TCAllocateJobEvent.new(farmId, jobId, workerIds, equipmentIds, haulageEquipmentIds, fixedRoles, observerIds)
     local self = TCAllocateJobEvent.emptyNew()
     self.farmId = farmId
     self.jobId = jobId
@@ -30,6 +31,7 @@ function TCAllocateJobEvent.new(farmId, jobId, workerIds, equipmentIds, haulageE
     self.equipmentIds = equipmentIds
     self.haulageEquipmentIds = haulageEquipmentIds
     self.fixedRoles = fixedRoles == true
+    self.observerIds = observerIds or {}
     return self
 end
 
@@ -40,6 +42,7 @@ function TCAllocateJobEvent:writeStream(streamId, connection)
     streamWriteString(streamId, TheContractorJobs.encodeIdList(self.equipmentIds))
     streamWriteString(streamId, TheContractorJobs.encodeIdList(self.haulageEquipmentIds))
     streamWriteBool(streamId, self.fixedRoles)
+    streamWriteString(streamId, TheContractorJobs.encodeIdList(self.observerIds))
 end
 
 function TCAllocateJobEvent:readStream(streamId, connection)
@@ -49,6 +52,7 @@ function TCAllocateJobEvent:readStream(streamId, connection)
     self.equipmentIds = TheContractorJobs.decodeIdList(streamReadString(streamId))
     self.haulageEquipmentIds = TheContractorJobs.decodeIdList(streamReadString(streamId))
     self.fixedRoles = streamReadBool(streamId)
+    self.observerIds = TheContractorJobs.decodeIdList(streamReadString(streamId))
 
     self:run(connection)
 end
@@ -57,6 +61,6 @@ function TCAllocateJobEvent:run(connection)
     if g_currentMission:getIsServer() then
         g_currentMission.TheContractor.Allocation:allocateJob(self.farmId, self.jobId, self.workerIds,
             self.equipmentIds, self.haulageEquipmentIds, self.fixedRoles,
-            TheContractorAllocation.getConnectionPlayerName(connection))
+            TheContractorAllocation.getConnectionPlayerName(connection), self.observerIds)
     end
 end

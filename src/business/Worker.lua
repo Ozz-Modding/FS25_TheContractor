@@ -119,6 +119,9 @@ function TheContractorWorker.new(id, farmId, name, workSpeed, tierCapability, sa
     -- never sent to clients, so it stays 0 there.
     self.age = age
     self.growthPotential = growthPotential or 0
+    -- 215: progress towards each stat's next point, 0-1, by stat name (a
+    -- missing one is 0). Visible: clients get it as a whole percent.
+    self.growthProgress = {}
     -- The period (1-12) they turn a year older in - see
     -- TheContractorStaff:onPeriodChanged. Server-only, like growthPotential.
     self.birthPeriod = birthPeriod
@@ -309,6 +312,42 @@ function TheContractorWorker:getStat(stat)
         return self.skills[stat]
     end
     return self:getTierCapability(stat)
+end
+
+-- 215: every stat that grows, in a fixed order (the stream's): work speed,
+-- each tier, each operation skill.
+function TheContractorWorker.getGrowthStats()
+    local stats = { "workSpeed" }
+    for _, tier in ipairs(TheContractorWorker.TIERS) do
+        table.insert(stats, tier)
+    end
+    for _, skill in ipairs(TheContractorWorker.SKILLS) do
+        table.insert(stats, skill)
+    end
+    return stats
+end
+
+-- The most a stat can be.
+function TheContractorWorker.getStatMax(stat)
+    if stat == "workSpeed" then
+        return TheContractorWorker.MAX_WORK_SPEED
+    end
+    return TheContractorWorker.MAX_SKILL
+end
+
+-- 215: how far a stat is towards its next point, 0 to 1 (see
+-- TheContractorStaff:growWorker). Exact on the server; a client holds the
+-- whole percent it was sent.
+function TheContractorWorker:getGrowthProgress(stat)
+    return self.growthProgress[stat] or 0
+end
+
+function TheContractorWorker:setGrowthProgress(stat, value)
+    if value == nil or value <= 0 then
+        self.growthProgress[stat] = nil
+    else
+        self.growthProgress[stat] = value
+    end
 end
 
 function TheContractorWorker:setStat(stat, value)

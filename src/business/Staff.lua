@@ -164,25 +164,27 @@ TheContractorStaff.MAX_GROWTH_POTENTIAL = 12
 TheContractorStaff.GROWTH_POTENTIAL_ZERO_AGE = 55
 TheContractorStaff.GROWTH_POTENTIAL_MIN_ROLL = 0.4
 
--- Each completed job gives every worker on it one growth roll:
+-- Each completed job gives every worker on it one growth step, worth
 -- GROWTH_BASE_CHANCE x the job's quality (029, getGrowthQualityMultiplier)
 -- x how much the job stretched them. At or under the job's requiredSkillLevel on their weaker
 -- rating for the job (tractor or operation skill, 044) is a stretch; more
--- than GROWTH_EASY_MARGIN above it is easy work. A successful roll spends
--- one growthPotential point on one stat, picked by GROWTH_WEIGHTS among
--- those that can still move: +1 workSpeed, +1 on the operation skill used
--- (044) or +1 on the tractor tier driven. A tier reaching
--- HEAD_START_THRESHOLD also lifts the next tier up to HEAD_START_RATING if
--- it's under that, as part of the same growth (it's the same kind of
--- machine, only bigger: 213's head start).
--- The stat is picked first, and the roll's chance is then multiplied by
--- GROWTH_LEVEL_MULTIPLIERS for that stat's current value (capped at
--- GROWTH_MAX_CHANCE), so the basics come quickly and the top of the scale
--- is slow: on a stretching job, a skill at 1-2 moves up in ~3 jobs, one at
--- 5 in ~5-6, one at 8 in ~12 and one at 9 in ~18 (several times that on
--- easy work). Growing a stat that's still under GROWTH_FREE_BELOW doesn't
--- spend growthPotential, so even an older worker with none left picks the
--- basics up.
+-- than GROWTH_EASY_MARGIN above it is easy work. The stats a step can move
+-- are workSpeed, the operation skill used (044) and the tractor tier
+-- driven. 215: a step no longer rolls for a point; each of those stats
+-- builds up progress (0-1) by its GROWTH_WEIGHTS share of the step, times
+-- GROWTH_LEVEL_MULTIPLIERS for its current value (capped at
+-- GROWTH_MAX_CHANCE): what used to be its chance of growing, so the
+-- average pace is the old one, without the luck. At 1 the stat goes up a
+-- point, spending one growthPotential point, and the rest carries over.
+-- A tier reaching HEAD_START_THRESHOLD also lifts the next tier up to
+-- HEAD_START_RATING if it's under that, as part of the same growth (it's
+-- the same kind of machine, only bigger: 213's head start).
+-- So the basics come quickly and the top of the scale is slow: on a
+-- stretching job, a skill at 1-2 moves up in ~3 jobs, one at 5 in ~5-6,
+-- one at 8 in ~12 and one at 9 in ~18 (several times that on easy work).
+-- Growing a stat that's still under GROWTH_FREE_BELOW doesn't spend
+-- growthPotential, so even an older worker with none left picks the basics
+-- up; the rest of their stats stop building up.
 TheContractorStaff.GROWTH_BASE_CHANCE = 0.3
 TheContractorStaff.GROWTH_MAX_CHANCE = 0.9
 -- Indexed by the stat's current value (growing from 1 is [1]).
@@ -1250,6 +1252,10 @@ function TheContractorStaff:onWorkerGone(farmId, workerId)
     if tc.ShowWorker ~= nil then
         tc.ShowWorker:onWorkerGone(farmId, workerId)
     end
+    -- 216: and off any job they were observing on.
+    if TheContractorObservers ~= nil then
+        TheContractorObservers.onWorkerGone(farmId, workerId)
+    end
 end
 
 -- Worker ids are unique across the pool and every roster (one shared
@@ -1710,12 +1716,16 @@ end
 -- set. Each hired worker on the job (operator, and hauler on a haulage job,
 -- 035) gets one growth roll against their ratings for it (044: the tractor
 -- tier they drove and the operation skill the job used). A player-driven
--- job has no worker, so nothing grows.
+-- job has no worker, so nothing grows. 216: the observers first, while the
+-- operator's ratings are still the ones they worked the job on.
 function TheContractorStaff:applyGrowthFromJob(job)
     if not g_currentMission:getIsServer() then
         return
     end
 
+    for _, observerId in ipairs(job:getObserverIds()) do
+        self:applyObserverGrowth(job, observerId)
+    end
     if job.assignedWorkerId ~= nil then
         self:rollWorkerGrowth(job, job.assignedWorkerId, job.assignedEquipmentIds, false)
     end
@@ -1753,6 +1763,85 @@ function TheContractorStaff:rollWorkerGrowth(job, workerId, equipmentIds, isHaul
         TheContractorStaff.GROWTH_BASE_CHANCE * stretch * quality * morale, job.id)
 end
 
+-- 216: an observer learns OBSERVER_SHARE of the step they'd get as crew at
+-- the base rate (the job's quality and their own morale, but no stretch:
+-- they weren't the one doing it), on the stats the operator was rated on
+-- for the job (044: its operation skill and tractor size, never work speed,
+-- which isn't learnt by watching). Only where the operator's better: a stat
+-- moves only while its next point stays at or under the operator's rating
+-- less OBSERVER_CEILING_GAP. Each point of gap past the first adds
+-- OBSERVER_GAP_BONUS, up to OBSERVER_GAP_BONUS_MAX. Then the level curve
+-- (getGrowthChance) and potential as any growth (215).
+TheContractorStaff.OBSERVER_SHARE = 0.35
+TheContractorStaff.OBSERVER_CEILING_GAP = 1
+TheContractorStaff.OBSERVER_GAP_BONUS = 0.1
+TheContractorStaff.OBSERVER_GAP_BONUS_MAX = 0.5
+
+-- 216: the gap bonus's multiplier for an operator `gap` points better.
+function TheContractorStaff.getObserverGapMultiplier(gap)
+    return 1 + math.min(TheContractorStaff.OBSERVER_GAP_BONUS_MAX,
+        math.max(0, gap - 1) * TheContractorStaff.OBSERVER_GAP_BONUS)
+end
+
+-- 216: what one observation step adds to each of the observer's stats, as
+-- { { option, gain } } for addGrowthProgress. `operatorRatings` is
+-- Allocation:getWorkerJobRatings' for the operator; `chance` the step
+-- before the gap bonus (GROWTH_BASE_CHANCE x quality x morale).
+function TheContractorStaff.getObserverGains(observer, operatorRatings, chance)
+    local tier, skill = operatorRatings.tractorTier, operatorRatings.operationSkill
+    local rating = tier ~= nil and observer:getTierCapability(tier) or nil
+    local freeOnly = observer.growthPotential <= 0
+    -- The shares a crew step would split between these stats.
+    local options = TheContractorStaff.getGrowthOptions(observer, tier, rating, skill, freeOnly)
+    local totalWeight = 0
+    for _, option in ipairs(options) do
+        totalWeight = totalWeight + option.weight
+    end
+    local operatorValues = {}
+    if tier ~= nil then
+        operatorValues[tier] = operatorRatings.tractorRating
+    end
+    if skill ~= nil then
+        operatorValues[skill] = operatorRatings.operationRating
+    end
+
+    local gains = {}
+    if totalWeight <= 0 then
+        return gains
+    end
+    for _, option in ipairs(options) do
+        local operatorValue = operatorValues[option.stat]
+        local value = observer:getStat(option.stat)
+        if operatorValue ~= nil and value ~= nil and
+                option.value <= operatorValue - TheContractorStaff.OBSERVER_CEILING_GAP then
+            local stepChance = TheContractorStaff.OBSERVER_SHARE * chance *
+                TheContractorStaff.getObserverGapMultiplier(operatorValue - value)
+            table.insert(gains, { option = option,
+                gain = option.weight / totalWeight * TheContractorStaff.getGrowthChance(stepChance, value) })
+        end
+    end
+    return gains
+end
+
+-- 216: one observer's learning from a completed job. Nothing if the
+-- operator's gone (their ratings are what's learnt) or the observer has.
+function TheContractorStaff:applyObserverGrowth(job, observerId)
+    local observer = self:getWorker(job.farmId, observerId)
+    local operator = job.assignedWorkerId ~= nil and self:getWorker(job.farmId, job.assignedWorkerId) or nil
+    if observer == nil or operator == nil or TheContractorStaff.isTemp(observer) then
+        return
+    end
+    local ratings = g_currentMission.TheContractor.Allocation:getWorkerJobRatings(operator, job,
+        job.assignedEquipmentIds, false)
+    local quality = job.ownField == true and 1 or TheContractorStaff.getGrowthQualityMultiplier(job.qualityScore)
+    local chance = TheContractorStaff.GROWTH_BASE_CHANCE * quality * TheContractorMorale.getGrowthMultiplier(observer)
+    local gains = TheContractorStaff.getObserverGains(observer, ratings, chance)
+    if #gains == 0 then
+        return
+    end
+    self:addGrowthProgress(job.farmId, observer, gains, job.id)
+end
+
 -- The job's quality score (029) as a growth multiplier (080): against
 -- GROWTH_QUALITY_REFERENCE, an ordinary qualified crew's score, so a job
 -- like that grows workers at the base rate, capped at GROWTH_QUALITY_MAX.
@@ -1761,15 +1850,22 @@ function TheContractorStaff.getGrowthQualityMultiplier(qualityScore)
         (qualityScore or 100) / 100 / TheContractorStaff.GROWTH_QUALITY_REFERENCE)
 end
 
--- A growth roll, wherever it came from (a completed job above, or driving
--- under AutoDrive/Courseplay - 037's TheContractorDrivers): picks a stat
--- with pickGrowth for `tier` (nil if the equipment had no tier) and
--- operation `skill` (044, nil if the work didn't map to one), then rolls
--- `chance` x that stat's GROWTH_LEVEL_MULTIPLIERS (no `chance`: it grows).
--- A success spends one growthPotential point (none under
--- GROWTH_FREE_BELOW) and tells everyone. With no potential left, only the
--- free stats can be picked. `jobId`: the job it came from, if any, for that
--- job's logbook entry (issue #16).
+-- 215: progress a stat stops at when it reaches 1 with no potential left
+-- to spend (two stats completing on the same step with one point left):
+-- it shows as 99% and builds up no further.
+TheContractorStaff.GROWTH_PROGRESS_HELD = 0.999
+
+-- A growth step, wherever it came from (a completed job above, or driving
+-- under AutoDrive/Courseplay - 037's TheContractorDrivers), for `tier`
+-- (nil if the equipment had no tier) and operation `skill` (044, nil if
+-- the work didn't map to one). 215: each stat getGrowthOptions offers
+-- builds up its weight's share of getGrowthChance(`chance`, its value) as
+-- progress; one reaching 1 goes up a point (spending growthPotential,
+-- none under GROWTH_FREE_BELOW) and keeps the rest. With no potential
+-- left, only the free stats build up. No `chance`: one stat, picked by
+-- pickGrowth, grows a whole point at once, its progress left alone.
+-- `jobId`: the job it came from, if any, for that job's logbook entry
+-- (issue #16).
 function TheContractorStaff:growWorker(farmId, workerId, tier, skill, chance, jobId)
     local worker = self:getWorker(farmId, workerId)
     -- 201: temps don't learn on the job.
@@ -1779,22 +1875,118 @@ function TheContractorStaff:growWorker(farmId, workerId, tier, skill, chance, jo
 
     local freeOnly = worker.growthPotential <= 0
     local rating = tier ~= nil and worker:getTierCapability(tier) or nil
-    local stat, value = TheContractorStaff.pickGrowth(worker, tier, rating, skill, freeOnly)
-    if stat == nil then
-        -- Nothing left that can move (everything maxed, or no potential
-        -- and nothing basic left); any leftover potential goes unused.
+
+    if chance == nil then
+        local stat, value = TheContractorStaff.pickGrowth(worker, tier, rating, skill, freeOnly)
+        if stat == nil then
+            return
+        end
+        if not TheContractorStaff.isFreeGrowth(worker:getStat(stat)) then
+            worker.growthPotential = worker.growthPotential - 1
+        end
+        self:raiseWorkerStat(farmId, worker, stat, value, jobId)
         return
     end
 
-    local oldValue = worker:getStat(stat)
-    if chance ~= nil and math.random() >= TheContractorStaff.getGrowthChance(chance, oldValue) then
+    -- Nothing left that can move (everything maxed, or no potential and
+    -- nothing basic left): any leftover potential goes unused.
+    local options = TheContractorStaff.getGrowthOptions(worker, tier, rating, skill, freeOnly)
+    local totalWeight = 0
+    for _, option in ipairs(options) do
+        totalWeight = totalWeight + option.weight
+    end
+    if totalWeight <= 0 then
         return
     end
 
-    if not TheContractorStaff.isFreeGrowth(oldValue) then
-        worker.growthPotential = worker.growthPotential - 1
+    local gains = {}
+    for _, option in ipairs(options) do
+        table.insert(gains, { option = option,
+            gain = option.weight / totalWeight * TheContractorStaff.getGrowthChance(chance, worker:getStat(option.stat)) })
     end
-    self:raiseWorkerStat(farmId, worker, stat, value, jobId)
+    self:addGrowthProgress(farmId, worker, gains, jobId)
+end
+
+-- 215: adds each { option (getGrowthOptions'), gain } to its stat's
+-- progress. A stat reaching 1 goes up a point (spending growthPotential,
+-- none under GROWTH_FREE_BELOW) and keeps the rest; the last point of
+-- potential goes to the most overflow, and a stat with none to spend is
+-- held at GROWTH_PROGRESS_HELD. Everyone's told.
+function TheContractorStaff:addGrowthProgress(farmId, worker, gains, jobId)
+    local completed = {}
+    for _, entry in ipairs(gains) do
+        local option = entry.option
+        local progress = worker:getGrowthProgress(option.stat) + entry.gain
+        if progress >= 1 then
+            table.insert(completed, { option = option, progress = progress })
+        else
+            worker:setGrowthProgress(option.stat, progress)
+        end
+    end
+
+    -- Most overflow first, for the last point of potential.
+    table.sort(completed, function(a, b)
+        return a.progress > b.progress
+    end)
+    for _, entry in ipairs(completed) do
+        local stat = entry.option.stat
+        local isFree = TheContractorStaff.isFreeGrowth(worker:getStat(stat))
+        if isFree or worker.growthPotential > 0 then
+            if not isFree then
+                worker.growthPotential = worker.growthPotential - 1
+            end
+            worker:setGrowthProgress(stat, math.min(entry.progress - 1, TheContractorStaff.GROWTH_PROGRESS_HELD))
+            self:raiseWorkerStat(farmId, worker, stat, entry.option.value, jobId)
+        else
+            worker:setGrowthProgress(stat, TheContractorStaff.GROWTH_PROGRESS_HELD)
+        end
+    end
+
+    -- raiseWorkerStat sent the progress as each point went up; this sends
+    -- the rest (and any stat held at the end).
+    self:sendGrowthProgress(farmId, worker)
+end
+
+-- 215: a stat's progress as the whole percent players see ("Progress:
+-- 27%"), rounded down so it never reads 100, or nil for a maxed stat.
+function TheContractorStaff.getProgressPercent(worker, stat)
+    local value = worker:getStat(stat)
+    if value ~= nil and value >= TheContractorWorker.getStatMax(stat) then
+        return nil
+    end
+    -- The epsilon keeps 0.29 from reading 28.
+    return math.max(0, math.min(99, math.floor(worker:getGrowthProgress(stat) * 100 + 1e-6)))
+end
+
+-- 215: every growable stat's percent (getGrowthStats' order; 0 for a maxed
+-- one), as clients hold it.
+function TheContractorStaff.writeGrowthProgress(streamId, worker)
+    for _, stat in ipairs(TheContractorWorker.getGrowthStats()) do
+        streamWriteUInt8(streamId, TheContractorStaff.getProgressPercent(worker, stat) or 0)
+    end
+end
+
+-- Returns { [stat] = 0-1 } for applyGrowthProgress.
+function TheContractorStaff.readGrowthProgress(streamId)
+    local progress = {}
+    for _, stat in ipairs(TheContractorWorker.getGrowthStats()) do
+        progress[stat] = streamReadUInt8(streamId) / 100
+    end
+    return progress
+end
+
+function TheContractorStaff.applyGrowthProgress(worker, progress)
+    worker.growthProgress = {}
+    for stat, value in pairs(progress) do
+        worker:setGrowthProgress(stat, value)
+    end
+end
+
+-- 215: a worker's progress has changed on the server; tell everyone.
+function TheContractorStaff:sendGrowthProgress(farmId, worker)
+    if g_server ~= nil then
+        g_server:broadcastEvent(TCWorkerProgressEvent.new(farmId, worker))
+    end
 end
 
 -- A growth roll's chance for a stat currently at `currentValue` (nil for a
@@ -1829,17 +2021,23 @@ end
 
 -- Sets a grown stat and tells everyone. A tier reaching the threshold
 -- lifts the next one up to its head start too, for the same point (see
--- GROWTH_WEIGHTS above). `jobId` as growWorker's.
+-- GROWTH_WEIGHTS above), starting it again from no progress (215). A stat
+-- at its maximum has none. `jobId` as growWorker's.
 function TheContractorStaff:raiseWorkerStat(farmId, worker, stat, value, jobId)
     self:announceGrowth(farmId, worker, stat, value, jobId)
+    if value >= TheContractorWorker.getStatMax(stat) then
+        worker:setGrowthProgress(stat, nil)
+    end
 
     local nextTier = TheContractorStaff.getNextTier(stat)
     if nextTier ~= nil then
         local floor = TheContractorStaff.getTierFloor(worker.tierCapability, nextTier)
         if worker:getTierCapability(nextTier) < floor then
             self:announceGrowth(farmId, worker, nextTier, floor, jobId)
+            worker:setGrowthProgress(nextTier, nil)
         end
     end
+    self:sendGrowthProgress(farmId, worker)
 end
 
 -- Applies one stat change on the server and tells everyone. A growth from
@@ -1864,12 +2062,12 @@ function TheContractorStaff:announceGrowth(farmId, worker, stat, value, jobId)
     end
 end
 
--- Weighted pick (GROWTH_WEIGHTS) among the growths still possible for this
--- worker after a job on `tier` (nil if the equipment had no tier) using
--- operation `skill` (nil if none). `freeOnly`: only stats that would grow
--- for free (isFreeGrowth). Returns stat, newValue - or nil if none are
--- possible.
-function TheContractorStaff.pickGrowth(worker, tier, rating, skill, freeOnly)
+-- The growths still possible for this worker after a job on `tier` (nil
+-- if the equipment had no tier, `rating` their rating on it) using
+-- operation `skill` (nil if none), each { stat, value (the stat's next
+-- point), weight (GROWTH_WEIGHTS) }. `freeOnly`: only stats that would grow
+-- for free (isFreeGrowth).
+function TheContractorStaff.getGrowthOptions(worker, tier, rating, skill, freeOnly)
     local weights = TheContractorStaff.GROWTH_WEIGHTS
     local options = {}
 
@@ -1894,6 +2092,13 @@ function TheContractorStaff.pickGrowth(worker, tier, rating, skill, freeOnly)
         end
         options = free
     end
+    return options
+end
+
+-- Weighted pick (GROWTH_WEIGHTS) among getGrowthOptions'. Returns stat,
+-- newValue - or nil if none are possible.
+function TheContractorStaff.pickGrowth(worker, tier, rating, skill, freeOnly)
+    local options = TheContractorStaff.getGrowthOptions(worker, tier, rating, skill, freeOnly)
 
     local totalWeight = 0
     for _, option in ipairs(options) do
@@ -2056,8 +2261,8 @@ function TheContractorStaff:restoreLooks()
 end
 
 -- Every machine. The cached PlayerStyle goes, so the next look-up builds
--- the new one; the portrait and standing spot reload theirs. A worker in a
--- cab keeps the old look until their next trip.
+-- the new one; the portrait, standing spot and passenger seat (217) reload
+-- theirs. A worker driving keeps the old look until their next trip.
 function TheContractorStaff:applyWorkerEdited(farmId, workerId, name, gender, appearance)
     local worker, isOffice = self:getEditablePerson(farmId, workerId)
     if worker == nil then
@@ -2074,6 +2279,12 @@ function TheContractorStaff:applyWorkerEdited(farmId, workerId, name, gender, ap
     end
 
     TCIdleStaff.reloadLook(worker)
+    if TCObserverSeats ~= nil then
+        TCObserverSeats.reloadLook(worker)
+    end
+    if TCObserverEdge ~= nil then
+        TCObserverEdge.reloadLook(worker)
+    end
     local menu = g_currentMission.TheContractor.MenuContractor
     if menu ~= nil then
         menu:onWorkerEdited(workerId)
@@ -2119,6 +2330,8 @@ function TheContractorStaff.writeWorker(streamId, worker)
     end
     -- 045.
     streamWriteUInt8(streamId, worker.cleanliness)
+    -- 215.
+    TheContractorStaff.writeGrowthProgress(streamId, worker)
     -- 054.
     TheContractorTraining.writeState(streamId, worker)
     -- 056.
@@ -2170,6 +2383,7 @@ function TheContractorStaff.readWorker(streamId)
         skills[skill] = streamReadUInt8(streamId)
     end
     local cleanliness = streamReadUInt8(streamId)
+    local growthProgress = TheContractorStaff.readGrowthProgress(streamId)
     local trainingState = TheContractorTraining.readState(streamId)
     local morale, hiredPeriod = TheContractorMorale.readState(streamId)
     local expectedSalary = TheContractorPayReviews.readState(streamId)
@@ -2188,6 +2402,7 @@ function TheContractorStaff.readWorker(streamId)
     worker.status = status
     worker.gender = gender
     worker.appearance = appearance
+    TheContractorStaff.applyGrowthProgress(worker, growthProgress)
     if leavesAtPeriod > 0 then
         worker.leavesAtPeriod = leavesAtPeriod
     end
@@ -2229,6 +2444,13 @@ function TheContractorStaff.writeWorkerXML(xmlFile, key, worker)
     setXMLString(xmlFile, key .. "#status", worker.status)
     setXMLInt(xmlFile, key .. "#age", worker.age)
     setXMLInt(xmlFile, key .. "#growthPotential", worker.growthPotential)
+    -- 215: only the stats with some.
+    for _, stat in ipairs(TheContractorWorker.getGrowthStats()) do
+        local progress = worker:getGrowthProgress(stat)
+        if progress > 0 then
+            setXMLFloat(xmlFile, key .. "#progress_" .. stat, progress)
+        end
+    end
     setXMLInt(xmlFile, key .. "#birthPeriod", worker.birthPeriod)
     setXMLFloat(xmlFile, key .. "#sicknessPropensity", worker.sicknessPropensity)
     setXMLString(xmlFile, key .. "#gender", worker.gender)
@@ -2368,6 +2590,14 @@ function TheContractorStaff.readWorkerXML(xmlFile, key, farmId)
         growthPotential, birthPeriod, sicknessPropensity, skills, cleanliness)
     worker.status = Utils.getNoNil(getXMLString(xmlFile, key .. "#status"), worker.status)
     worker.adsSkills = adsSkills
+    -- 215: a worker saved before 215 starts every stat at none. A maxed
+    -- stat has none.
+    for _, stat in ipairs(TheContractorWorker.getGrowthStats()) do
+        local progress = getXMLFloat(xmlFile, key .. "#progress_" .. stat)
+        if progress ~= nil and worker:getStat(stat) < TheContractorWorker.getStatMax(stat) then
+            worker:setGrowthProgress(stat, math.min(progress, TheContractorStaff.GROWTH_PROGRESS_HELD))
+        end
+    end
     if farmId ~= nil then
         worker.workshopRole = TheContractorWorkshop.readRoleXML(xmlFile, key, adsSkills)
     end
@@ -2786,6 +3016,55 @@ function TheContractorStaff.registerConsoleCommands()
             return string.format("%s is off sick for %d day(s)%s (H&S programme %s)", worker.name, days,
                 worker.pendingSickDays > 0 and " once back from their job" or "",
                 tc.HealthSafety:isActive(farmId) and "active" or "not active - see the log for the inspection roll")
+        end,
+    })
+
+    -- 215: a worker's progress towards each next point, and setting one.
+    TCConsole.registerHint("stat", "workSpeed, a tractor size (" .. table.concat(TheContractorWorker.TIERS, ", ") ..
+        ") or a skill (" .. table.concat(TheContractorWorker.SKILLS, ", ") .. ")")
+    TCConsole.register("debug", "progress", {
+        args = "<worker> [stat] [percent]",
+        description = "Show a worker's progress towards each stat's next point, or set one stat's (0-99)",
+        run = function(farmId, args)
+            local worker, problem = TCConsole.findWorker(farmId, args[1])
+            if worker == nil then
+                return problem or false
+            end
+            local stats = TheContractorWorker.getGrowthStats()
+            if args[2] == nil then
+                local parts = {}
+                for _, stat in ipairs(stats) do
+                    local percent = TheContractorStaff.getProgressPercent(worker, stat)
+                    table.insert(parts, string.format("%s %d (%s)", stat, worker:getStat(stat),
+                        percent ~= nil and percent .. "%" or "max"))
+                end
+                return string.format("%s, %d potential left: %s", worker.name, worker.growthPotential,
+                    table.concat(parts, ", "))
+            end
+
+            local stat = nil
+            for _, name in ipairs(stats) do
+                if string.lower(name) == string.lower(args[2]) then
+                    stat = name
+                end
+            end
+            if stat == nil then
+                return string.format("Unknown stat %s: use %s", args[2], table.concat(stats, ", "))
+            end
+            local percent = tonumber(args[3])
+            if percent == nil or percent < 0 or percent > 99 then
+                return false
+            end
+            if TheContractorStaff.isTemp(worker) then
+                return string.format("%s is an agency temp: temps don't build up progress", worker.name)
+            end
+            if TheContractorStaff.getProgressPercent(worker, stat) == nil then
+                return string.format("%s's %s is at its maximum", worker.name, stat)
+            end
+            local tc = g_currentMission.TheContractor
+            worker:setGrowthProgress(stat, percent / 100)
+            tc.Staff:sendGrowthProgress(farmId, worker)
+            return string.format("%s's %s progress set to %d%%", worker.name, stat, percent)
         end,
     })
 end

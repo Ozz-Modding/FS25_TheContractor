@@ -63,7 +63,7 @@ TCConsole.GROUPS = {
     { key = "worker", command = "tcWorker", description = "Hire, list and manage your staff" },
     { key = "job", command = "tcJob", description = "List, offer, create and force jobs" },
     { key = "finance", command = "tcFinance", description = "Your claims and machinery insurance" },
-    { key = "company", command = "tcCompany", description = "Reputation, notices, the office, storages and vehicle history" },
+    { key = "company", command = "tcCompany", description = "Reputation, notices, the office, storages, vehicle history and passenger seats" },
     { key = "event", command = "tcEvent", description = "Random events: their odds, and making one happen" },
     { key = "farmer", command = "tcFarmer", description = "The map's farmers: who they are, their machines, your relationships, a new land split" },
     { key = "yard", command = "tcYard", description = "Farm yards: list them, check a farmland, mark them on the map, override detection" },

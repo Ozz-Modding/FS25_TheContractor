@@ -170,6 +170,11 @@ function TheContractorJob.new(id, farmId, jobType, fieldId, requiredSkillLevel, 
     self.haulerWorkerId = nil
     self.haulageEquipmentIds = {}
 
+    -- 216: staff sent along to watch the operator (TheContractorObservers),
+    -- by worker id. Busy for the job like the crew, but never driving or
+    -- working. Saved and sent to clients; empty for a job without any.
+    self.observerWorkerIds = {}
+
     -- 093: a player-driven job's player, by nickname: whoever allocated it
     -- (TCAllocateJobEvent's connection). In multiplayer any of the farm's
     -- players can drive it; the logbook records who did. Saved and
@@ -610,6 +615,34 @@ function TheContractorJob:getWorkerIds()
     end
     if self.haulerWorkerId ~= nil then
         table.insert(ids, self.haulerWorkerId)
+    end
+    return ids
+end
+
+-- 216: the job's observers, a copy.
+function TheContractorJob:getObserverIds()
+    local ids = {}
+    for _, id in ipairs(self.observerWorkerIds or {}) do
+        table.insert(ids, id)
+    end
+    return ids
+end
+
+function TheContractorJob:isObserver(workerId)
+    for _, id in ipairs(self.observerWorkerIds or {}) do
+        if id == workerId then
+            return true
+        end
+    end
+    return false
+end
+
+-- 216: everyone out with the job, crew first then observers: who goes
+-- busy, into the cooldown and back with it.
+function TheContractorJob:getCrewAndObserverIds()
+    local ids = self:getWorkerIds()
+    for _, id in ipairs(self.observerWorkerIds or {}) do
+        table.insert(ids, id)
     end
     return ids
 end

@@ -96,17 +96,10 @@ function TCYardFarmers.pickSpot(day, slot, personId, spots)
     return usable[pick % #usable + 1]
 end
 
--- TCIdleStaff.hash is affine in each character, so from one slot to the
--- next it moves by the same amount, and its remainder by a small spot count
--- hardly changes. Squaring (in a modulus small enough for doubles to hold
--- the square exactly) breaks that up.
-local MIX_MODULUS = 65521
+-- A spot pick's hash, mixed (TCIdleStaff.mixedHash) so a small spot count
+-- gets a new remainder from one slot to the next.
 function TCYardFarmers.hashSpot(day, slot, personId, purpose)
-    local h = TCIdleStaff.hash(string.format("yard|%s|%d|%d|%d", purpose, day, slot, personId)) % MIX_MODULUS
-    for round = 1, 3 do
-        h = (h * h + round * 7919) % MIX_MODULUS
-    end
-    return h
+    return TCIdleStaff.mixedHash(string.format("yard|%s|%d|%d|%d", purpose, day, slot, personId))
 end
 
 -- Why a farmer can't stand in their yard (at any time of day), or nil if

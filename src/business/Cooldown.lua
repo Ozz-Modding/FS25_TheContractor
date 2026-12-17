@@ -156,7 +156,8 @@ function TheContractorCooldown:startCooldown(job, crewOnly)
         id = id,
         farmId = job.farmId,
         jobId = not crewOnly and job.id or nil,
-        workerIds = job:getWorkerIds(),
+        -- 216: the observers come back with the crew.
+        workerIds = job:getCrewAndObserverIds(),
         vehicleIds = not crewOnly and job:getAllEquipmentIds() or {},
         remainingMs = durationMs,
     }

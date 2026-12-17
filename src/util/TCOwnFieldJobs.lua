@@ -319,9 +319,7 @@ end
 -- Vanilla only refreshes an owned field's cached state for its own NPC
 -- work, which never comes to it.
 local function refreshFieldState(field)
-    if field.updateState ~= nil then
-        field:updateState()
-    end
+    TCPrecisionFarming.updateFieldState(field)
 end
 
 -- Every job this field could have now: { jobType, fruitTypeIndex (the

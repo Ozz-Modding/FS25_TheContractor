@@ -94,6 +94,12 @@ source(TheContractor.dir .. "src/util/TCSiteClearance.lua")
 source(TheContractor.dir .. "src/util/TCBinBagSquash.lua")
 source(TheContractor.dir .. "src/util/TCDebris.lua")
 source(TheContractor.dir .. "src/util/TCFigures.lua")
+source(TheContractor.dir .. "src/util/TCObserverSeats.lua")
+source(TheContractor.dir .. "src/util/TCObserverEdge.lua")
+source(TheContractor.dir .. "src/util/TCRideAlong.lua")
+-- 220: passenger seats set up by the player (the vehicles, and the editor).
+source(TheContractor.dir .. "src/util/TCPassengerSeats.lua")
+source(TheContractor.dir .. "src/util/TCSeatEditor.lua")
 source(TheContractor.dir .. "src/util/TCAuctionCrowd.lua")
 source(TheContractor.dir .. "src/util/TCSeatTypes.lua")
 source(TheContractor.dir .. "src/util/TCSeatedFigure.lua")
@@ -166,6 +172,7 @@ source(TheContractor.dir .. "src/gui/TCDevDialog.lua")
 source(TheContractor.dir .. "src/gui/TCFaceAgeDialog.lua")
 source(TheContractor.dir .. "src/hud/TCInboxHUD.lua")
 source(TheContractor.dir .. "src/business/Settings.lua")
+source(TheContractor.dir .. "src/business/SeatSetup.lua")
 source(TheContractor.dir .. "src/business/Reputation.lua")
 source(TheContractor.dir .. "src/business/Quotes.lua")
 source(TheContractor.dir .. "src/business/Job.lua")
@@ -174,6 +181,7 @@ source(TheContractor.dir .. "src/business/JobGeneration.lua")
 source(TheContractor.dir .. "src/business/Worker.lua")
 source(TheContractor.dir .. "src/business/Staff.lua")
 source(TheContractor.dir .. "src/business/Allocation.lua")
+source(TheContractor.dir .. "src/business/Observers.lua")
 source(TheContractor.dir .. "src/business/Dispatch.lua")
 source(TheContractor.dir .. "src/business/Watchdog.lua")
 source(TheContractor.dir .. "src/business/Cooldown.lua")
@@ -277,9 +285,11 @@ source(TheContractor.dir .. "src/events/TCReleaseWorkerEvent.lua")
 source(TheContractor.dir .. "src/events/TCWorkerReleasedEvent.lua")
 source(TheContractor.dir .. "src/events/TCWorkerStatusChangedEvent.lua")
 source(TheContractor.dir .. "src/events/TCWorkerGrewEvent.lua")
+source(TheContractor.dir .. "src/events/TCWorkerProgressEvent.lua")
 source(TheContractor.dir .. "src/events/TCWorkersAgedEvent.lua")
 source(TheContractor.dir .. "src/events/TCAllocateJobEvent.lua")
 source(TheContractor.dir .. "src/events/TCUnallocateJobEvent.lua")
+source(TheContractor.dir .. "src/events/TCSetObserversEvent.lua")
 source(TheContractor.dir .. "src/events/TCTakeOverJobEvent.lua")
 source(TheContractor.dir .. "src/events/TCJobAllocatedEvent.lua")
 source(TheContractor.dir .. "src/events/TCJobCompletedEvent.lua")
@@ -378,6 +388,7 @@ source(TheContractor.dir .. "src/events/TCPloughPlotEvent.lua")
 source(TheContractor.dir .. "src/events/TCAgencyEvent.lua")
 source(TheContractor.dir .. "src/events/TCOwnFieldJobEvent.lua")
 source(TheContractor.dir .. "src/events/TCJobPostingEvent.lua")
+source(TheContractor.dir .. "src/events/TCSeatSetupEvent.lua")
 
 -- The top-level Contractor page itself stays always-visible (see Company.lua
 -- and MenuContractor's Overview tab): "Create Company" has to live somewhere
@@ -575,6 +586,8 @@ function TheContractor:loadMap()
     -- 152: farmers asking for auction lots to be inspected (ADS only).
     TCLotInspections.register(self.Inbox)
     self.InboxHUD = TCInboxHUD.new()
+    -- 220: passenger seats set up per vehicle model.
+    self.SeatSetup = TheContractorSeatSetup.new()
 
     -- Module-level caches outlive a savegame; start each load clean.
     TCFieldAccess.reset()
@@ -588,6 +601,11 @@ function TheContractor:loadMap()
     TCJobSupplies.reset()
     TCIdleStaff.reset()
     TCYardFarmers.reset()
+    TCObserverSeats.reset()
+    TCObserverEdge.reset()
+    TCRideAlong.reset()
+    TCPassengerSeats.reset()
+    TCSeatEditor.reset()
     TCJobHotspots.reset()
     TCJobHud.reset()
     TheContractorRepairContracts.clearCache()
@@ -732,6 +750,7 @@ function TheContractor:loadMap()
     -- Console commands: each subsystem registers its own (see TCConsole).
     TCConsole.reset()
     TheContractorStaff.registerConsoleCommands()
+    TheContractorSeatSetup.registerConsoleCommands()
     TheContractorHolidays.registerConsoleCommands()
     TheContractorTraining.registerConsoleCommands()
     TheContractorMorale.registerConsoleCommands()
@@ -744,6 +763,7 @@ function TheContractor:loadMap()
     TheContractorBreaks.registerConsoleCommands()
     TheContractorJobGeneration.registerConsoleCommands()
     TheContractorJobs.registerConsoleCommands()
+    TheContractorObservers.registerConsoleCommands()
     TCOwnFieldJobs.registerConsoleCommands()
     TCOwnJobPosting.registerConsoleCommands()
     TheContractorFinances.registerConsoleCommands()
@@ -870,6 +890,7 @@ function TheContractor:loadFromXMLFile()
     self.ShowDealers:loadFromXMLFile(xmlFile)
     self.ShowThrow:loadFromXMLFile(xmlFile)
     self.AuctionSale:loadFromXMLFile(xmlFile)
+    self.SeatSetup:loadFromXMLFile(xmlFile)
     TCCalendarChange.loadFromXMLFile(xmlFile)
     TCCalendarHistory.loadFromXMLFile(xmlFile)
 
@@ -989,6 +1010,7 @@ function TheContractor:saveToXmlFile()
     tc.ShowDealers:saveToXmlFile(xmlFile)
     tc.ShowThrow:saveToXmlFile(xmlFile)
     tc.AuctionSale:saveToXmlFile(xmlFile)
+    tc.SeatSetup:saveToXmlFile(xmlFile)
     TCCalendarChange.saveToXmlFile(xmlFile)
     TCCalendarHistory.saveToXmlFile(xmlFile)
 
@@ -1066,6 +1088,7 @@ function TheContractor:deleteMap()
     TCWardrobe.endSession()
     TCYardTalkWorld.uninstall()
     TCCustomizePrompt.reset()
+    TCSeatEditor.reset()
     TCShelter.uninstall()
     TCTippedTrailerActivatable.uninstall()
     TCAuctionLotActivatable.uninstall()
@@ -1194,6 +1217,10 @@ function TheContractor:deleteMap()
     -- 065: frees the standing workers' models.
     TCIdleStaff.reset()
     TCYardFarmers.reset()
+    TCObserverSeats.reset()
+    TCObserverEdge.reset()
+    TCRideAlong.reset()
+    TCPassengerSeats.reset()
     -- 088: the due jobs' map markers.
     TCJobHotspots.reset()
     -- Live jobs' fields on the mission map (it goes with the map).
@@ -1381,11 +1408,22 @@ function TheContractor:update(dt)
     TCIdleStaff.update(dt)
     -- 114: farmers in their yards (clients only).
     TCYardFarmers.update(dt)
+    -- 217: observers in the passenger seat (clients only).
+    TCObserverSeats.update(dt)
+    -- 218: observers who aren't seated, at the field's edge (clients only).
+    TCObserverEdge.update(dt)
+    -- 219: passenger seats on while someone rides along in a job's vehicle.
+    TCRideAlong.update(dt)
+    -- 220: every vehicle of a model given its passenger seat set-up
+    -- (every machine).
+    TCPassengerSeats.update(dt)
     -- 171: the show's stallholders and farmers, and talking to them.
     if g_currentMission:getIsClient() then
         TCShowStandsWorld.update(dt)
         -- 130: what Shift+R sets up here.
         TCCustomizePrompt.update(dt)
+        -- 220: what Right Shift + P sets up here, and its panel.
+        TCSeatEditor.update(dt)
         -- 182: a penned animal hidden in its trailer.
         TCShowPenTrailers.update(dt)
     end
@@ -1406,10 +1444,17 @@ function TheContractor:update(dt)
     TCJobHud.update(dt)
 end
 
+-- 220: the passenger seat set-up panel's buttons take the mouse while it's open.
+function TheContractor:mouseEvent(posX, posY, isDown, isUp, button)
+    TCSeatEditor.mouseEvent(posX, posY, isDown, isUp, button)
+end
+
 function TheContractor:draw()
     if self.InboxHUD ~= nil then
         self.InboxHUD:draw()
     end
+    -- 220: the passenger seat set-up panel.
+    TCSeatEditor.draw()
     -- 135: an auction site's layout, as debug lines (the server's own).
     if self.AuctionSite ~= nil then
         self.AuctionSite:draw()

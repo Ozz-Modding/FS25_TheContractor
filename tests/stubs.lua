@@ -133,6 +133,24 @@ function stubs.install()
         end
         return copy
     end
+    -- Vanilla's list helpers (a test may have set its own already).
+    table.hasElement = table.hasElement or function(list, value)
+        for _, element in ipairs(list) do
+            if element == value then
+                return true
+            end
+        end
+        return false
+    end
+    table.removeElement = table.removeElement or function(list, value)
+        for i, element in ipairs(list) do
+            if element == value then
+                table.remove(list, i)
+                return true
+            end
+        end
+        return false
+    end
 
     Utils = {
         getNoNil = function(value, default)
@@ -574,6 +592,11 @@ function stubs.install()
 
     -- Every vehicle spawned from a store item loads through it.
     world:load("src/util/TCStoreConfigurations.lua")
+
+    -- Every re-read of a field's state goes through its updateFieldState.
+    -- Without g_modIsLoaded's FS25_precisionFarming that's vanilla's one
+    -- sample.
+    world:load("src/util/TCPrecisionFarming.lua")
 
     return world
 end

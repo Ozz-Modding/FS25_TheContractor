@@ -662,6 +662,8 @@
 		<text name="tc_growth_stat_planting" text="plantering" />
 		<text name="tc_growth_stat_cropCare" text="växtvård" />
 		<text name="tc_growth_stat_haulage" text="transporter" />
+		<text name="tc_staff_skillProgress" text="Framsteg: %d %%" />
+		<text name="tc_staff_skillMaxed" text="På topp" />
 		<text name="tc_consequences_extraWear" text="Extra slitage från %ss kompetensbrister: %s" />
 		<text name="tc_consequences_unknownWorker" text="En före detta arbetare" />
 		<text name="tc_sickness_offSick" text="%s har sjukanmält sig och kan inte ta jobb" />
@@ -1704,6 +1706,29 @@
 		<text name="input_TC_TOGGLE_PARKING_SLOTS" text="Visa/dölj parkeringsplatser och ståplatser" />
 		<text name="input_TC_OPEN_DEV_PANEL" text="Öppna entreprenörens utvecklingspanel" />
 		<text name="input_TC_CUSTOMIZE" text="Ställ in en ståplats, parkeringsplats eller reparationszon" />
+		<text name="input_TC_SEAT_SETUP" text="Lägg till eller ställ in ett fordons passagerarsäte" />
+		<text name="input_TC_SEAT_MOVE_X" text="Passagerarsäte: vänster/höger" />
+		<text name="input_TC_SEAT_MOVE_Y" text="Passagerarsäte: upp/ner" />
+		<text name="input_TC_SEAT_MOVE_Z" text="Passagerarsäte: framåt/bakåt" />
+		<text name="input_TC_SEAT_NEXT" text="Passagerarsäte: nästa säte" />
+		<text name="input_TC_SEAT_RESET" text="Passagerarsäte: tillbaka till egen position" />
+		<text name="input_TC_SEAT_REMOVE" text="Passagerarsäte: ta bort det tillagda sätet" />
+		<text name="input_TC_SEAT_SAVE" text="Passagerarsäte: spara" />
+		<text name="tc_seatSetup_prompt" text="Ställ in passagerarsäte" />
+		<text name="tc_seatSetup_promptAdd" text="Lägg till passagerarsäte" />
+		<text name="tc_seatSetup_cancel" text="Avbryt inställning av säte" />
+		<text name="tc_seatSetup_saved" text="Passagerarsätet sparat för alla fordon av den här modellen" />
+		<text name="tc_seatSetup_title" text="Passagerarsäte" />
+		<text name="tc_seatSetup_addedSeat" text="Tillagt säte" />
+		<text name="tc_seatSetup_seat" text="Säte %d av %d" />
+		<text name="tc_seatSetup_left" text="Vänster" />
+		<text name="tc_seatSetup_up" text="Upp" />
+		<text name="tc_seatSetup_forward" text="Framåt" />
+		<text name="tc_seatSetup_save" text="Spara" />
+		<text name="tc_seatSetup_reset" text="Återställ" />
+		<text name="tc_seatSetup_remove" text="Ta bort säte" />
+		<text name="tc_seatSetup_next" text="Nästa säte" />
+		<text name="tc_seatSetup_lookHint" text="Håll höger musknapp för att se dig omkring" />
 		<text name="tc_parkingSlot_activate" text="Ställ in parkeringsplatsfilter" />
 		<text name="tc_parkingSlot_dialogTitle" text="Parkeringsplatsfilter" />
 		<text name="tc_parkingSlot_dialogHeading" text="Tar: %s" />
@@ -2622,7 +2647,7 @@
 		<text name="tc_help_planning_title" text="Fliken Jobb" />
 		<text name="tc_help_planning_1" text="Fliken Jobb listar allt du har tagit på dig. Klar nu visar arbete som kan göras idag, med det som ska vara klart först. Kommande visar arbete som inte är klart än, till exempel en skörd, den dag det kan börja." />
 		<text name="tc_help_planning_2_title" text="Jobbinformation" />
-		<text name="tc_help_planning_2" text="Jobbinformation visar jobbets arbetsstyrka, utrustning, status och förlopp. Kolumnen Allokering visar vem som är på varje jobb." />
+		<text name="tc_help_planning_2" text="Jobbinformation visar jobbets arbetsstyrka, utrustning, status och förlopp. Kolumnen Allokering visar vem som är på varje jobb. Medan en anlitad arbetsstyrka arbetar på ett jobb som ingen observerar sätter Åk med dig i traktorns passagerarsäte, om det finns ett ledigt." />
 		<text name="tc_help_planning_3_title" text="På kartan" />
 		<text name="tc_help_planning_3" text="Ett jobb som förfaller har spelets blinkande kontraktscirkel på sitt fält, så att du kan hitta det. En leverans du gör själv får en mindre cirkel på exakt den plats att lossa på, eftersom en försäljningsplats egen kartikon kan vara på en annan lossningspunkt (en marknadens spannmålsgrop snarare än dess balfall). Medan ditt jobb är på ett fält lämnar bonden det till dig." />
 		<text name="tc_help_planning_4_title" text="Framsteg" />
@@ -2715,9 +2740,30 @@
 		<text name="tc_help_skills_2_title" text="Vilken färdighet gör" />
 		<text name="tc_help_skills_2" text="Färdigheter anger hur snabbt de arbetar, vilken kvalitet de uppnår och hur hårt de arbetar med maskinerna. En arbetare under den kompetens som ett jobb kräver kan fortfarande göra det, men förvänta sig lägre kvalitet och extra slitage. Alla kan köra en traktor av vilken storlek som helst, men den som knappt har kört en av den storleken har ett lågt betyg på den. Att bli bra på en storlek ger ett försprång på nästa." />
 		<text name="tc_help_skills_3_title" text="Tillväxt" />
-		<text name="tc_help_skills_3" text="Arbetare förbättras med erfarenhet, på jobb och när de kör för dig, upp till sin potential. Unga arbetare växer mest; efter medelåldern växer de knappt alls. Nöjd personal växer snabbare." />
+		<text name="tc_help_skills_3" text="Arbetare förbättras med erfarenhet, på jobb och när de kör för dig, upp till sin potential. Unga arbetare växer mest; efter medelåldern växer de knappt alls. Nöjd personal växer snabbare. Varje jobb tar dem lite närmare nästa poäng; peka med musen på ett betyg i deras detaljer för att se hur långt de har kommit." />
 		<text name="tc_help_skills_4_title" text="Sprutningscertifikat" />
 		<text name="tc_help_skills_4" text="Arbete med herbicidmedel kräver ett sprutningscertifikat. När en arbetares skötsel av växter är tillräckligt bra, boka dem en kurs från Manage, eller säg ja när de frågar. Det kostar pengar och dagar bort, sedan en bedömning; ett underkänt betyg kan göras om. Branschorganisationsmedlemmar får rabatt." />
+		<text name="tc_jobDetails_observers" text="Observatörer" />
+		<text name="tc_staff_status_observing" text="Observerar" />
+		<text name="tc_logbook_role_observer" text="Observatör" />
+		<text name="tc_observers_button" text="Observatörer" />
+		<text name="tc_rideAlong_button" text="Åk med" />
+		<text name="tc_observers_title" text="Observatörer" />
+		<text name="tc_observers_prompt" text="Observatörer följer med laget och lär sig av operatören där operatören är bättre. Upp till %d per jobb, tills arbetet börjar." />
+		<text name="tc_observers_removeOption" text="Ta bort: %s" />
+		<text name="tc_observers_addOption" text="Skicka %s (%s)" />
+		<text name="tc_observers_rating" text="%s %d" />
+		<text name="tc_allocation_workerRole_crew" text="I laget" />
+		<text name="tc_allocation_workerRole_observer" text="Som observatör" />
+		<text name="tc_allocation_workerRole_none" text="Följer inte med" />
+		<text name="tc_allocation_workerRoleTitle" text="Lag eller observatör" />
+		<text name="tc_allocation_workerRolePrompt" text="Hur följer %s med på det här jobbet? En observatör följer med för att se operatören arbeta och lär sig där operatören är bättre." />
+		<text name="tc_allocation_workerRoleRatings" text="På det här jobbet: %s" />
+		<text name="tc_allocation_observerName" text="%s (observatör)" />
+		<text name="tc_help_skills_5_title" text="Observatörer" />
+		<text name="tc_help_skills_5" text="Observatörer är lediga anställda som skickas med ett anlitat lag för att titta och lära, en per jobb. På tilldelningsskärmen väljer du någon efter laget och väljer Som observatör; tills arbetet börjar ändrar du dem under Jobbdetaljer. De är upptagna hela jobbet och kommer tillbaka med laget. På ett slutfört jobb lär de sig en del av vad operatören kan, i jobbets färdighet och traktorstorlek, där operatören är minst två poäng bättre. Bemanningspersonal kan inte observera, och inget lärs av ett jobb som missas, avbokas eller tas över. Medan arbetet pågår sitter de i traktorns passagerarsäte, om det finns ett ledigt. Annars står de vid fältkanten och tittar på." />
+		<text name="tc_help_skills_6_title" text="Passagerarsäten" />
+		<text name="tc_help_skills_6" text="De flesta traktorer har inget passagerarsäte, och vissa sätter passageraren för högt. Till fots vid ett av dina lediga fordon (ingen i det, inte på ett jobb) lägger höger Shift + P till ett säte i ett fordon som saknar ett, eller ställer in dess eget. En panel öppnas med musen på, och du sitter i sätet så att du ser var det är: knapparna - och + flyttar det åt vänster och höger, upp och ner, framåt och bakåt (klicka för en centimeter, håll för att fortsätta). Håll höger musknapp för att se dig omkring. Återställ sätter tillbaka det, Ta bort säte tar bort ett tillagt säte och Spara behåller det. Det sparas för alla fordon av den modellen, och observatörer och Åk med använder det." />
 		<text name="tc_help_morale_title" text="Moral, bonusar och lön" />
 		<text name="tc_help_morale_1" text="Varje arbetare har en moral, som visas som Glad, Nöjd, Orolig eller Olycklig. Låg moral betyder sämre arbete och i värsta fall en arbetare som slutar. Hög moral betyder att de lär sig snabbare." />
 		<text name="tc_help_morale_2_title" text="Vad som påverkar det" />

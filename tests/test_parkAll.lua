@@ -66,6 +66,7 @@ local function setup()
     dofile("src/util/TCFolding.lua")
     dofile("src/util/TCEquipmentClass.lua")
     dofile("src/util/TCBallast.lua")
+    dofile("src/util/TCRideAlong.lua")
     dofile("src/business/Parking.lua")
 
     local parking = TheContractorParking.new()
@@ -146,6 +147,8 @@ test("leaves alone what's parked, busy, someone else's or not a machine", functi
     addMachine(world, { name = "Courtesy", propertyState = VehiclePropertyState.MISSION })
     addMachine(world, { name = "Neighbour's", farmId = 2 })
     addMachine(world, { name = "Staff driven" }).hasStaffDriver = true
+    -- 219: someone riding along in its passenger seat.
+    addMachine(world, { name = "Ridden" }).spec_enterablePassenger = { passengerSeats = { { isUsed = true } } }
 
     assertEquals(parking:parkAll(1), 1)
     runAll(parking)

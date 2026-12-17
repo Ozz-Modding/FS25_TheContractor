@@ -21,17 +21,20 @@ local function setup()
     }
     world.fruits = fruits
     g_fruitTypeManager = { getFruitTypeByIndex = function(_, index) return fruits[index] end }
-    local groundValues = { STUBBLE_TILLAGE = 2, CULTIVATED = 3, SEEDBED = 4, PLOWED = 5 }
+    local groundValues = { STUBBLE_TILLAGE = 2, CULTIVATED = 3, SEEDBED = 4, PLOWED = 5, RIDGE = 7, SOWN = 8,
+        DIRECT_SOWN = 9, PLANTED = 10, RIDGE_SOWN = 11 }
     FieldGroundType = { PLOWED = "PLOWED", CULTIVATED = "CULTIVATED", STUBBLE_TILLAGE = "STUBBLE_TILLAGE",
-        SEEDBED = "SEEDBED", getValueByType = function(groundType) return groundValues[groundType] end }
+        SEEDBED = "SEEDBED", RIDGE = "RIDGE", SOWN = "SOWN", DIRECT_SOWN = "DIRECT_SOWN", PLANTED = "PLANTED",
+        RIDGE_SOWN = "RIDGE_SOWN", getValueByType = function(groundType) return groundValues[groundType] end }
     FieldDensityMap = { LIME_LEVEL = "LIME_LEVEL", ROLLER_LEVEL = "ROLLER_LEVEL", GROUND_TYPE = "GROUND_TYPE" }
-    DensityValueCompareType = { GREATER = "GREATER", EQUAL = "EQUAL", BETWEEN = "BETWEEN" }
+    DensityValueCompareType = { GREATER = "GREATER", EQUAL = "EQUAL", NOTEQUAL = "NOTEQUAL", BETWEEN = "BETWEEN" }
     DensityMapFilter = {
         new = function(mapId)
             return { mapId = mapId, setValueCompareParams = function(self, ...) self.compare = { ... } end }
         end,
     }
     Platform = { gameplay = { useRolling = true } }
+    FieldSprayType = { NONE = "NONE" }
     FillType = { GRASS_WINDROW = 31, ALFALFA_WINDROW = 32, DRYGRASS_WINDROW = 33, DRYALFALFA_WINDROW = 34 }
     -- Fill type -> height type, the way the density height map knows them.
     local heightTypes = {
@@ -50,6 +53,8 @@ local function setup()
             return map == FieldDensityMap.ROLLER_LEVEL and ROLLER_MAX or nil
         end,
         getDensityMapData = function(_, map) return map == FieldDensityMap.GROUND_TYPE and "groundMap" or nil, 0, 4 end,
+        -- Stubble tillage to ridge, as vanilla's.
+        getSowableRange = function() return 2, 7 end,
     }
     g_currentMission.weedSystem = {
         getHerbicideReplacements = function() return { weed = { replacements = { [2] = 6, [3] = 7 } } } end,
@@ -60,8 +65,12 @@ local function setup()
     world.tasks = {}
     FieldUpdateTask = {
         new = function()
-            local task = { values = {}, filters = {} }
+            local task = { values = {}, filters = {}, sets = {} }
             function task:addFilter(filter) table.insert(self.filters, filter) end
+            -- Raw density map sets, in order, with their own filters.
+            function task:setValue(mapId, firstChannel, numChannels, value, ...)
+                table.insert(self.sets, { mapId = mapId, value = value, filters = { ... } })
+            end
             return setmetatable(task, { __index = function(_, method)
                 return function(self, ...) self.values[method] = { ... } end
             end })
@@ -134,8 +143,20 @@ local function assertOnly(values, expected)
     end
 end
 
--- 208: a sow job finishes only where its crop's plane has nothing: the
--- ground and roller level first, then the crop, both under that filter.
+-- 208: a sow job finishes only the strips its work didn't reach: the
+-- spray layer cleared and the roller level, then the ground, where the
+-- ground's still sowable, as vanilla's seeder writes them, then the crop
+-- where its crop's plane has nothing. Each its own task: one task writes
+-- its ground before its spray type and roller level, and sown ground no
+-- longer passes the sowable filter.
+local function assertSowableFilter(task)
+    assertEquals(#task.filters, 1, "one filter")
+    assertEquals(task.filters[1].mapId, "groundMap", "the ground, as the seeder reads it")
+    assertEquals(task.filters[1].compare[1], DensityValueCompareType.BETWEEN)
+    assertEquals(task.filters[1].compare[2], 2, "stubble tillage")
+    assertEquals(task.filters[1].compare[3], 7, "to ridge")
+end
+
 local function assertUnsownFilter(task)
     assertEquals(#task.filters, 1, "one filter")
     assertEquals(task.filters[1].mapId, "oatPlane", "the crop's own plane")
@@ -143,14 +164,20 @@ local function assertUnsownFilter(task)
     assertEquals(task.filters[1].compare[2], 0, "nothing on it yet")
 end
 
-test("a sow job's unsown strips get its crop, just sown, on its own sowing ground", function()
+test("a sow job's unsown strips get their soil, then their sowing ground, then the crop, each on its own", function()
     local world = setup()
-    local values = finished(world, job("sow", { fruitTypeIndex = FruitType.OAT }), 2)
-    assertEquals(values.setGroundType[1], "SOWN", "the crop's own sowing ground, first")
-    assertOnly(values, { setField = true, setGroundType = true, setRollerLevel = true })
-    assertUnsownFilter(world.tasks[1])
+    local soil = finished(world, job("sow", { fruitTypeIndex = FruitType.OAT }), 3)
+    assertEquals(soil.setRollerLevel[1], ROLLER_MAX, "needs rolling, as the seeder leaves it")
+    assertEquals(soil.setSprayType[1], FieldSprayType.NONE, "the lime or manure coat gone, as the seeder clears it")
+    assertOnly(soil, { setField = true, setRollerLevel = true, setSprayType = true })
+    assertSowableFilter(world.tasks[1])
 
-    local crop = world.tasks[2]
+    local ground = world.tasks[2]
+    assertEquals(ground.values.setGroundType[1], "SOWN", "the crop's own sowing ground on a field with none")
+    assertOnly(ground.values, { setField = true, setGroundType = true })
+    assertSowableFilter(ground)
+
+    local crop = world.tasks[3]
     assertEquals(crop.immediate, true)
     assertEquals(crop.values.setFruit[1], FruitType.OAT)
     assertEquals(crop.values.setFruit[2], TCFieldPreparation.SOWN_GROWTH_STATE)
@@ -158,20 +185,25 @@ test("a sow job's unsown strips get its crop, just sown, on its own sowing groun
     assertUnsownFilter(crop)
 end)
 
+test("a sow job's unsown strips get the ground the field's seeder left, not the crop's default", function()
+    local world = setup()
+    world.groundShares[8] = 0.05
+    world.groundShares[10] = 0.8
+    finished(world, job("sow", { fruitTypeIndex = FruitType.OAT }), 3)
+    assertEquals(world.tasks[2].values.setGroundType[1], "PLANTED", "a planter's, like the rest of the field")
+end)
+
 test("a sow job's unsown strips need rolling only when the crop does and the game rolls", function()
     local world = setup()
-    local values = finished(world, job("sow", { fruitTypeIndex = FruitType.OAT }), 2)
-    assertEquals(values.setRollerLevel[1], ROLLER_MAX, "needs rolling, as the seeder leaves it")
-
-    world = setup()
     world.fruits[FruitType.OAT].needsRolling = false
-    values = finished(world, job("sow", { fruitTypeIndex = FruitType.OAT }), 2)
+    local values = finished(world, job("sow", { fruitTypeIndex = FruitType.OAT }), 3)
     assertEquals(values.setRollerLevel[1], 0, "a crop that needs no rolling")
 
     world = setup()
     Platform.gameplay.useRolling = false
-    values = finished(world, job("sow", { fruitTypeIndex = FruitType.OAT }), 2)
+    values = finished(world, job("sow", { fruitTypeIndex = FruitType.OAT }), 3)
     assertEquals(values.setRollerLevel, nil, "no rolling in this game: left alone")
+    assertEquals(values.setSprayType[1], FieldSprayType.NONE, "the spray coat still cleared")
 end)
 
 test("a mow or harvest job's crop is left cut", function()
@@ -297,6 +329,188 @@ test("cultivate with no worked ground to go by leaves it cultivated", function()
     finished(world, job("cultivate"), 2)
     assertEquals(world.tasks[1].values.setGroundType[1], FieldGroundType.CULTIVATED)
     assertEquals(world.tasks[2].values.setGroundType[1], FieldGroundType.CULTIVATED)
+end)
+
+-- A map with weeds, on a save with them on unless weedsOff: the info
+-- layer's blocking flag (value 1 on channel 3) and the sparse start state 1.
+local function addWeeds(weedsOff)
+    local weedSystem = g_currentMission.weedSystem
+    weedSystem.getMapHasWeed = function() return true end
+    weedSystem.getInfoLayerData = function() return "weedInfo", 0, 4 end
+    weedSystem.getBlockingStateData = function() return 1, 3, 1 end
+    weedSystem.getSparseStartState = function() return 1 end
+    g_currentMission.missionInfo = g_currentMission.missionInfo or {}
+    g_currentMission.missionInfo.weedsEnabled = not weedsOff
+end
+
+test("plough's missed strips lose their weeds, blocked from coming back", function()
+    local world = setup()
+    addWeeds()
+    world.groundShares[5] = 0.9
+    finished(world, job("plow"), 2)
+    for _, task in ipairs(world.tasks) do
+        assertEquals(task.values.setWeedState[1], 0, "weeds gone")
+        assertEquals(#task.sets, 1, "one raw set")
+        assertEquals(task.sets[1].mapId, "weedInfo", "the blocking flag")
+        assertEquals(task.sets[1].value, 1)
+        assertTrue(task.sets[1].filters[1] == task.filters[1], "only on the pass's strips")
+    end
+end)
+
+test("cultivate's missed strips get the weeds a cultivator leaves", function()
+    local world = setup()
+    addWeeds()
+    world.groundShares[3] = 0.9
+    finished(world, job("cultivate"), 2)
+    for _, task in ipairs(world.tasks) do
+        assertEquals(task.values.setWeedState, nil, "set per blocking flag, below")
+        assertEquals(#task.sets, 2)
+        local cleared, sparse = task.sets[1], task.sets[2]
+        assertEquals(cleared.mapId, "weedMap")
+        assertEquals(cleared.value, 0, "none where blocked")
+        assertEquals(cleared.filters[2].compare[1], DensityValueCompareType.EQUAL)
+        assertEquals(sparse.mapId, "weedMap")
+        assertEquals(sparse.value, 1, "sparse start elsewhere")
+        assertEquals(sparse.filters[2].compare[1], DensityValueCompareType.NOTEQUAL)
+        assertEquals(sparse.filters[2].mapId, "weedInfo")
+        assertTrue(cleared.filters[1] == task.filters[1] and sparse.filters[1] == task.filters[1],
+            "only on the pass's strips")
+    end
+end)
+
+test("with weeds off for the save, tillage's missed strips are just cleared", function()
+    for _, jobType in ipairs({ "plow", "cultivate" }) do
+        local world = setup()
+        addWeeds(true)
+        finished(world, job(jobType), 2)
+        assertEquals(world.tasks[1].values.setWeedState[1], 0, jobType)
+        assertEquals(#world.tasks[1].sets, 0, jobType)
+    end
+end)
+
+-- A map with stones on a save with them on, unless stonesOff (mask value 1,
+-- levels 2 to 4), a spray type map, and the plough counter (top level 3).
+local function addSoil(stonesOff, noPlowCounter)
+    FieldDensityMap.SPRAY_TYPE = "SPRAY_TYPE"
+    FieldDensityMap.PLOW_LEVEL = "PLOW_LEVEL"
+    local fieldGroundSystem = g_currentMission.fieldGroundSystem
+    local getMaxValue = fieldGroundSystem.getMaxValue
+    fieldGroundSystem.getMaxValue = function(self, map)
+        if map == FieldDensityMap.PLOW_LEVEL then
+            return 3
+        end
+        return getMaxValue(self, map)
+    end
+    local mapIds = { GROUND_TYPE = "groundMap", SPRAY_TYPE = "sprayMap", PLOW_LEVEL = "plowMap" }
+    fieldGroundSystem.getDensityMapData = function(_, map) return mapIds[map], 0, 4 end
+    g_currentMission.stoneSystem = {
+        getMapHasStones = function() return true end,
+        getDensityMapData = function() return "stoneMap", 0, 3 end,
+        getMinMaxValues = function() return 2, 4 end,
+        getMaskValue = function() return 1 end,
+    }
+    g_currentMission.missionInfo = g_currentMission.missionInfo or {}
+    g_currentMission.missionInfo.stonesEnabled = not stonesOff
+    Platform.gameplay.usePlowCounter = not noPlowCounter
+end
+
+-- A task's raw sets on one map.
+local function setsOn(task, mapId)
+    local result = {}
+    for _, set in ipairs(task.sets) do
+        if set.mapId == mapId then
+            table.insert(result, set)
+        end
+    end
+    return result
+end
+
+test("plough's missed strips lose their spray, gain a stone level and don't need ploughing", function()
+    local world = setup()
+    addSoil()
+    world.groundShares[5] = 0.9
+    finished(world, job("plow"), 2)
+    for _, task in ipairs(world.tasks) do
+        local spray = setsOn(task, "sprayMap")
+        assertEquals(#spray, 1)
+        assertEquals(spray[1].value, 0, "spray type cleared")
+        assertTrue(spray[1].filters[1] == task.filters[1], "only on the pass's strips")
+        local plow = setsOn(task, "plowMap")
+        assertEquals(#plow, 1)
+        assertEquals(plow[1].value, 3, "plough level topped up")
+        assertTrue(plow[1].filters[1] == task.filters[1], "only on the pass's strips")
+        local stones = setsOn(task, "stoneMap")
+        assertEquals(#stones, 3, "mask value and the two levels below the top")
+        for i, from in ipairs({ 3, 2, 1 }) do
+            assertEquals(stones[i].filters[2].compare[1], DensityValueCompareType.EQUAL)
+            assertEquals(stones[i].filters[2].compare[2], from, "top first")
+            assertEquals(stones[i].value, from + 1, "one level more")
+            assertTrue(stones[i].filters[1] == task.filters[1], "only on the pass's strips")
+        end
+    end
+end)
+
+test("cultivate's missed strips lose their spray and gain a stone level, plough level left alone", function()
+    local world = setup()
+    addSoil()
+    world.groundShares[3] = 0.9
+    finished(world, job("cultivate"), 2)
+    for _, task in ipairs(world.tasks) do
+        assertEquals(#setsOn(task, "sprayMap"), 1)
+        assertEquals(#setsOn(task, "stoneMap"), 3)
+        assertEquals(#setsOn(task, "plowMap"), 0)
+    end
+end)
+
+test("no stones with stones off, and no plough level without the plough counter", function()
+    local world = setup()
+    addSoil(true, true)
+    finished(world, job("plow"), 2)
+    assertEquals(#setsOn(world.tasks[1], "stoneMap"), 0)
+    assertEquals(#setsOn(world.tasks[1], "plowMap"), 0)
+    assertEquals(#setsOn(world.tasks[1], "sprayMap"), 1)
+end)
+
+-- A seeder's weeds: a crop that plants them gets the sparse start state on
+-- sowable ground and the dense one (2 here) on stubble tillage, where weeds
+-- aren't blocked; any other crop's strips lose theirs. All in the soil pass,
+-- under its sowable filter, before the ground changes.
+test("a sow job's missed strips get the weeds a seeder leaves for a crop that plants them", function()
+    local world = setup()
+    addWeeds()
+    g_currentMission.weedSystem.getDenseStartState = function() return 2 end
+    world.fruits[FruitType.OAT].plantsWeed = true
+    finished(world, job("sow", { fruitTypeIndex = FruitType.OAT }), 3)
+    local soil = world.tasks[1]
+    assertEquals(#soil.sets, 2)
+    local sparse, dense = soil.sets[1], soil.sets[2]
+    assertEquals(sparse.mapId, "weedMap")
+    assertEquals(sparse.value, 1, "sparse start on sowable ground")
+    assertTrue(sparse.filters[1] == soil.filters[1], "only on the pass's sowable strips")
+    assertEquals(sparse.filters[2].mapId, "weedInfo", "where weeds aren't blocked")
+    assertEquals(sparse.filters[2].compare[1], DensityValueCompareType.NOTEQUAL)
+    assertEquals(dense.value, 2, "dense start on stubble tillage")
+    assertEquals(dense.filters[1].mapId, "groundMap")
+    assertEquals(dense.filters[1].compare[1], DensityValueCompareType.EQUAL)
+    assertEquals(dense.filters[1].compare[2], 2, "stubble tillage")
+    assertEquals(#world.tasks[2].sets, 0, "nothing raw on the ground pass")
+    assertEquals(#world.tasks[3].sets, 0, "nor on the crop pass")
+end)
+
+test("a sow job's missed strips lose their weeds for a crop that doesn't plant them, and keep them with weeds off", function()
+    local world = setup()
+    addWeeds()
+    finished(world, job("sow", { fruitTypeIndex = FruitType.OAT }), 3)
+    local soil = world.tasks[1]
+    assertEquals(#soil.sets, 1)
+    assertEquals(soil.sets[1].mapId, "weedMap")
+    assertEquals(soil.sets[1].value, 0, "weeds gone")
+    assertTrue(soil.sets[1].filters[1] == soil.filters[1], "only on the pass's sowable strips")
+
+    world = setup()
+    addWeeds(true)
+    finished(world, job("sow", { fruitTypeIndex = FruitType.OAT }), 3)
+    assertEquals(#world.tasks[1].sets, 0, "weeds off for the save: left as they are")
 end)
 
 test("spreading jobs set only their own level", function()

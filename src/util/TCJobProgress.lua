@@ -234,13 +234,31 @@ end
 
 -- 209: mulched ground, where a mulcher has raised the stubble-shred level
 -- (FSDensityMapUtil.updateMulcherArea). Field preparation sets it to 0
--- over the whole field first.
-local function createMulchModifier()
+-- over the whole field first. Measured against the mulched ground plus the
+-- job's crop still to mulch (what a mulcher works: growth state 2 to its
+-- cut state, not yet at its mulched state), not the whole field: a mulcher
+-- raises the level only where there's crop, so ground with none (Precision
+-- Farming's tramlines) never counted, and a field mulched end to end
+-- stopped short of done.
+local function createMulchModifier(state)
     local fieldGroundSystem = g_currentMission.fieldGroundSystem
     local mapId, firstChannel, numChannels = fieldGroundSystem:getDensityMapData(FieldDensityMap.STUBBLE_SHRED_LEVEL)
     local modifier = DensityMapModifier.new(mapId, firstChannel, numChannels, g_terrainNode)
     local filter = DensityMapFilter.new(modifier)
     filter:setValueCompareParams(DensityValueCompareType.GREATER, 0)
+
+    local fruitType = g_fruitTypeManager:getFruitTypeByIndex(state.fruitTypeIndex)
+    if fruitType == nil or fruitType.terrainDataPlaneId == nil or fruitType.cutState == nil then
+        return nil
+    end
+    local remainingModifier = DensityMapModifier.new(fruitType.terrainDataPlaneId, fruitType.startStateChannel,
+        fruitType.numStateChannels, g_terrainNode)
+    local mulchable = DensityMapFilter.new(remainingModifier)
+    mulchable:setValueCompareParams(DensityValueCompareType.BETWEEN, 2, fruitType.cutState)
+    local notMulched = DensityMapFilter.new(remainingModifier)
+    notMulched:setValueCompareParams(DensityValueCompareType.NOTEQUAL, fruitType.mulchedState or 0)
+    state.remainingModifier = remainingModifier
+    state.remainingFilters = { mulchable, notMulched }
     return modifier, filter
 end
 
@@ -423,7 +441,7 @@ local JOB_TYPE_HANDLERS = {
     stonePick = { createModifier = createStonePickModifier },
     lime = { createModifier = createLimeModifier },
     roll = { createModifier = createRollModifier },
-    mulch = { createModifier = createMulchModifier },
+    mulch = { createModifier = createMulchModifier, fruitTypeSource = "current" },
 }
 
 local function resolveTargetFruitType(field, source)
@@ -508,6 +526,9 @@ local function initializePartitions(state, field)
     if state.unmaskedModifier ~= nil then
         field:getDensityMapPolygon():applyToModifier(state.unmaskedModifier)
     end
+    if state.remainingModifier ~= nil then
+        field:getDensityMapPolygon():applyToModifier(state.remainingModifier)
+    end
     state.partitions = {}
 
     local minZ, maxZ = state.completionModifier:getPolygonMinMaxZ()
@@ -547,12 +568,15 @@ local function setPartitionRegion(state, partitionIndex)
         if state.unmaskedModifier ~= nil then
             state.unmaskedModifier:setPolygonClipRegion(partition.minZ, partition.maxZ)
         end
+        if state.remainingModifier ~= nil then
+            state.remainingModifier:setPolygonClipRegion(partition.minZ, partition.maxZ)
+        end
     end
 end
 
 -- Mirrors AbstractFieldMission:getPartitionCompletion, with HarvestMission/
--- HerbicideMission's override folded in for the multi-modifier case and
--- StonePickMission's for the stone mask. Returns sumPixels, area,
+-- HerbicideMission's override folded in for the multi-modifier case,
+-- StonePickMission's for the stone mask and mulch's work left (209). Returns sumPixels, area,
 -- totalArea.
 local function getPartitionCompletion(state, partitionIndex)
     setPartitionRegion(state, partitionIndex)
@@ -568,6 +592,15 @@ local function getPartitionCompletion(state, partitionIndex)
             state.maskedFilter)
         local _, unmaskedArea = state.unmaskedModifier:executeGet(state.unmaskedFilter)
         return sumPixels, area, totalArea - unmaskedArea
+    end
+
+    -- 209: done against done plus the work still there (mulch), not the
+    -- field's whole area.
+    if state.remainingModifier ~= nil then
+        local sumPixels, area = state.completionModifier:executeGet(state.completionFilter)
+        local _, remainingArea = state.remainingModifier:executeGet(state.remainingFilters[1],
+            state.remainingFilters[2])
+        return sumPixels, area, area + remainingArea
     end
 
     return state.completionModifier:executeGet(state.completionFilter)

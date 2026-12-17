@@ -1188,15 +1188,56 @@ end
 -- offered again the moment the job ended and its protection lifted. A field
 -- with a live job is skipped: its job's progress reads that state while the
 -- work goes on (TCJobProgress), and it isn't a candidate anyway. Once per
--- roll, not per job type (getCandidateFields runs once for each).
+-- roll, not per job type (getCandidateFields runs once for each). Then
+-- each bare field read is given a planned crop if it has none (planCrop).
 function TheContractorJobGeneration.refreshFieldStates()
     local jobs = g_currentMission.TheContractor.Jobs
     for _, field in ipairs(g_fieldManager:getFields()) do
         local fieldId = field:getId()
         if field.updateState ~= nil and fieldId ~= nil and not jobs:isFieldProtected(fieldId) then
-            field:updateState()
+            TCPrecisionFarming.updateFieldState(field)
+            TheContractorJobGeneration.planCrop(field)
         end
     end
+end
+
+-- A bare field nobody owns with no planned crop, given one plantable this
+-- month. Vanilla (FieldManager:updateField) only picks a field's plan at a
+-- monthly update, after the one it's cultivated or ploughed at, so until
+-- then the field has nothing to sow (SowMission wants a plan) and no sow
+-- offer. Its plan's picked as vanilla's is, from the same crops
+-- (availableFruitTypeIndices; grass on a grass-only field), but only from
+-- those plantable now, so the field's sow job can be offered today. None
+-- plantable (winter), none planned. A plan the field already has is never
+-- changed, even out of season: it waits for its crop's months, as vanilla's
+-- farmers do. Vanilla saves the plan with the field and sows it itself if
+-- no job does. Server only, as the plan is.
+function TheContractorJobGeneration.planCrop(field)
+    local fieldState = field:getFieldState()
+    if field:getOwner() ~= FarmlandManager.NO_OWNER_FARM_ID or field.isMissionAllowed == false or
+        fieldState == nil or not fieldState.isValid or fieldState.fruitTypeIndex ~= FruitType.UNKNOWN or
+        (field.plannedFruitTypeIndex ~= nil and field.plannedFruitTypeIndex ~= FruitType.UNKNOWN) then
+        return
+    end
+    local mission = g_currentMission
+    if mission.environment == nil or mission.missionInfo == nil then
+        return
+    end
+    local growthMode, period = mission.missionInfo.growthMode, mission.environment.currentPeriod
+    local choices = {}
+    local candidates = field.grassMissionOnly and { FruitType.GRASS } or g_fieldManager.availableFruitTypeIndices or {}
+    for _, fruitTypeIndex in ipairs(candidates) do
+        local fruitType = g_fruitTypeManager:getFruitTypeByIndex(fruitTypeIndex)
+        if fruitType ~= nil and fruitType:getIsPlantableInPeriod(growthMode, period) then
+            table.insert(choices, fruitTypeIndex)
+        end
+    end
+    if #choices == 0 then
+        return
+    end
+    field.plannedFruitTypeIndex = choices[math.random(1, #choices)]
+    TCLog.info("TheContractor: field %d had no planned crop, now %s", field:getId(),
+        tostring(g_fruitTypeManager:getFruitTypeNameByIndex(field.plannedFruitTypeIndex)))
 end
 
 -- Vanilla's weed missions only run with weeds switched on for the save and
@@ -1344,14 +1385,20 @@ end
 TheContractorJobGeneration.ROLLING_GROWTH_STATE = 1
 
 -- 209: a field due rolling: a crop just sown that needs it (the fruit
--- type's needsRolling, vanilla's default), not grass or a catch crop. The
--- roller level isn't read: vanilla's own farmers never set it, so it only
--- says "needs rolling" where a player's seeder went. The job sets it at
--- allocation (TCFieldPreparation).
+-- type's needsRolling, vanilla's default), not grass or a catch crop, and
+-- not rolled already: a roller leaves roller lines on the ground
+-- (FSDensityMapUtil.updateRollerArea), and so does a roll job's finish, so
+-- a field just rolled was offered again while its crop was still at the
+-- sown state. The roller level isn't read: vanilla's own farmers never set
+-- it, so it only says "needs rolling" where a player's seeder went. The
+-- job sets it at allocation (TCFieldPreparation).
 function TheContractorJobGeneration.needsRolling(fieldState)
     local fruitType = g_fruitTypeManager:getFruitTypeByIndex(fieldState.fruitTypeIndex)
     if fruitType == nil or fruitType.needsRolling == false or fruitType:getIsCatchCrop() or
         TheContractorJobGeneration.isGrass(fruitType.index) then
+        return false
+    end
+    if fieldState.groundType ~= nil and fieldState.groundType == FieldGroundType.ROLLER_LINES then
         return false
     end
     return fieldState.growthState == TheContractorJobGeneration.ROLLING_GROWTH_STATE
@@ -1385,9 +1432,7 @@ function TheContractorJobGeneration.isStillDue(job, field)
     if jobDef == nil or field == nil then
         return false
     end
-    if field.updateState ~= nil then
-        field:updateState()
-    end
+    TCPrecisionFarming.updateFieldState(field)
     local fieldState = field:getFieldState()
     if fieldState == nil or not fieldState.isValid then
         return false

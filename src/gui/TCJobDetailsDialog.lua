@@ -13,6 +13,14 @@
 -- 200: Take over, while a hired crew's machines are out on the job's
 -- field, asks first (the menu's getTakeOverText) and then sends
 -- TCTakeOverJobEvent and closes.
+--
+-- 216: Observers, while the job's allocated to a hired crew and its work
+-- hasn't started, hands over to the menu's pickObservers (an OptionDialog
+-- over this one), which sends TCSetObserversEvent.
+--
+-- 219: Ride Along, while a hired crew's working the job with nobody
+-- observing and the operator's vehicle has a free passenger seat
+-- (TCRideAlong), closes the menu and puts the player in the seat.
 
 TCJobDetailsDialog = {}
 local TCJobDetailsDialog_mt = Class(TCJobDetailsDialog, MessageDialog)
@@ -28,7 +36,8 @@ end
 -- The menu's side, in `handlers`: getRows(job) returns the rows to show for
 -- the job, getUnallocateText(job) the Unallocate confirm's text, and
 -- onUnallocated(job) runs once the request's sent. getTakeOverText(job)
--- and onTakenOver(job) the same for Take over (200).
+-- and onTakenOver(job) the same for Take over (200). onObservers(job)
+-- changes the job's observers (216).
 function TCJobDetailsDialog.show(farmId, jobId, handlers)
     local dialog = TCJobDetailsDialog.INSTANCE
     if dialog == nil then
@@ -65,6 +74,10 @@ function TCJobDetailsDialog:onGuiSetupFinished()
     self.unallocateSeparator = self:getDescendantById("unallocateSeparator")
     self.takeOverButton = self:getDescendantById("takeOverButton")
     self.takeOverSeparator = self:getDescendantById("takeOverSeparator")
+    self.observersButton = self:getDescendantById("observersButton")
+    self.observersSeparator = self:getDescendantById("observersSeparator")
+    self.rideAlongButton = self:getDescendantById("rideAlongButton")
+    self.rideAlongSeparator = self:getDescendantById("rideAlongSeparator")
 end
 
 function TCJobDetailsDialog:onOpen()
@@ -100,6 +113,8 @@ function TCJobDetailsDialog:refresh()
     local job = self:getJob()
     self:updateUnallocateButton(job)
     self:updateTakeOverButton(job)
+    self:updateObserversButton(job)
+    self:updateRideAlongButton(job)
     if job == nil or self.handlers == nil then
         return
     end
@@ -163,6 +178,54 @@ function TCJobDetailsDialog:onClickTakeOver()
             handlers.onTakenOver(job)
         end
     end, self, handlers.getTakeOverText(job))
+    return false
+end
+
+-- 216: while they can be changed, and there's someone to take off or send.
+function TCJobDetailsDialog.canChangeObservers(job)
+    if not TheContractorObservers.canChangeObservers(job) then
+        return false
+    end
+    return #job.observerWorkerIds > 0 or
+        #TheContractorObservers.getEligibleWorkers(job.farmId, job, job:getWorkerIds(), job.observerWorkerIds) > 0
+end
+
+function TCJobDetailsDialog:updateObserversButton(job)
+    local canChange = TCJobDetailsDialog.canChangeObservers(job)
+    if self.observersButton:getIsVisible() ~= canChange then
+        self.observersButton:setVisible(canChange)
+        self.observersSeparator:setVisible(canChange)
+        self.buttonBox:invalidateLayout()
+    end
+end
+
+function TCJobDetailsDialog:onClickObservers()
+    local job = self:getJob()
+    if not TCJobDetailsDialog.canChangeObservers(job) or self.handlers == nil then
+        return false
+    end
+    self.handlers.onObservers(job)
+    return false
+end
+
+function TCJobDetailsDialog:updateRideAlongButton(job)
+    local canRide = TCRideAlong.canRide(job)
+    if self.rideAlongButton:getIsVisible() ~= canRide then
+        self.rideAlongButton:setVisible(canRide)
+        self.rideAlongSeparator:setVisible(canRide)
+        self.buttonBox:invalidateLayout()
+    end
+end
+
+-- 219: out of the menu, then into the seat.
+function TCJobDetailsDialog:onClickRideAlong()
+    local job = self:getJob()
+    if not TCRideAlong.canRide(job) then
+        return false
+    end
+    self:close()
+    g_gui:changeScreen(nil)
+    TCRideAlong.ride(job)
     return false
 end
 

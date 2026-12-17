@@ -236,6 +236,11 @@ end
 -- their status.
 function TheContractorWorkingHours.getDisplayStatus(worker, now)
     if not worker:isIdle() then
+        -- 216: out on a job to watch, not as crew.
+        if worker.status == TheContractorWorker.STATUS.ASSIGNED and TheContractorObservers ~= nil and
+                TheContractorObservers.getObservedJob(worker.farmId, worker.id) ~= nil then
+            return "observing"
+        end
         return worker.status
     end
     local STATE = TheContractorWorkingHours.STATE
@@ -448,7 +453,8 @@ function TheContractorWorkingHours.isWorking(worker)
     end
     local tc = g_currentMission.TheContractor
     for _, job in ipairs(tc.Jobs:getAllJobs(worker.farmId)) do
-        if (job.assignedWorkerId == worker.id or job.haulerWorkerId == worker.id) and
+        -- 216: an observer's out with the crew.
+        if (job.assignedWorkerId == worker.id or job.haulerWorkerId == worker.id or job:isObserver(worker.id)) and
                 (job.state == TheContractorJob.STATE.ALLOCATED or job.state == TheContractorJob.STATE.IN_PROGRESS) then
             return tc.Dispatch:isJobActive(job)
         end

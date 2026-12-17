@@ -98,6 +98,20 @@ function TCIdleStaff.hash(text)
     return h
 end
 
+-- The hash mixed (114's hashSpot, 218's field edge): hash is affine in each
+-- character, so texts that differ only in a number give results that move
+-- by the same step, and a remainder by a small count hardly changes.
+-- Squaring (in a modulus small enough for doubles to hold the square
+-- exactly) breaks that up. Between 0 and MIX_MODULUS - 1.
+TCIdleStaff.MIX_MODULUS = 65521
+function TCIdleStaff.mixedHash(text)
+    local h = TCIdleStaff.hash(text) % TCIdleStaff.MIX_MODULUS
+    for round = 1, 3 do
+        h = (h * h + round * 7919) % TCIdleStaff.MIX_MODULUS
+    end
+    return h
+end
+
 function TCIdleStaff.getScore(farmId, day, workerId, spotKey)
     return TCIdleStaff.hash(string.format("%d|%d|%d|%s", farmId, day, workerId, spotKey))
 end

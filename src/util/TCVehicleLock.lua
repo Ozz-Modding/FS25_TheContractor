@@ -30,7 +30,9 @@
 -- machine puts its driver out, but only at that moment: a player who got in
 -- afterwards (FS25 puts a player back into the vehicle they were saved in,
 -- which can land after a resumed job has hidden it again) rode along
--- invisibly with the job.
+-- invisibly with the job. 219: a passenger seat of a job's machine that's
+-- out and shown is the exception (riding along), both getting in and
+-- staying in; hiding it puts them out as ever.
 
 TCVehicleLock = {}
 
@@ -196,7 +198,9 @@ function TCVehicleLock.leaveLockedVehicle()
         return
     end
     local vehicle = player:getCurrentVehicle()
-    if vehicle ~= nil and TCVehicleLock.isLocked(vehicle) then
+    if vehicle ~= nil and TCVehicleLock.isLocked(vehicle) and
+            not (TCVehicleLock.isPassengerAllowed(vehicle) and vehicle.getPassengerSeatIndexByPlayer ~= nil and
+                vehicle:getPassengerSeatIndexByPlayer(player.userId) ~= nil) then
         TCLog.info("TheContractor: put the player out of '%s', which is locked", vehicle:getFullName())
         player:leaveVehicle()
     end
@@ -221,11 +225,26 @@ function TCVehicleLock.requestToEnterVehicle(player, superFunc, vehicle, ...)
     return superFunc(player, vehicle, ...)
 end
 
+-- 219: whether a locked vehicle's passenger seats may be used: a job's
+-- machine (not an auction lot, a breeder's or a dealer's) that's out and
+-- shown here, i.e. riding along while the crew works.
+function TCVehicleLock.isPassengerAllowed(vehicle)
+    local reason = vehicle ~= nil and lockedVehicleIds[NetworkUtil.getObjectId(vehicle)] or nil
+    return reason == TCVehicleLock.REASON_BUSY and not TCEquipmentVisibility.isVehicleHidden(vehicle)
+end
+
+function TCVehicleLock.requestToEnterVehicleAsPassenger(player, superFunc, vehicle, ...)
+    if not TCVehicleLock.isPassengerAllowed(vehicle) and refuseLocked(vehicle) then
+        return
+    end
+    return superFunc(player, vehicle, ...)
+end
+
 if Player ~= nil and not Player.tcVehicleLockHookInstalled then
     Player.requestToEnterVehicle = Utils.overwrittenFunction(Player.requestToEnterVehicle,
         TCVehicleLock.requestToEnterVehicle)
     Player.requestToEnterVehicleAsPassenger = Utils.overwrittenFunction(Player.requestToEnterVehicleAsPassenger,
-        TCVehicleLock.requestToEnterVehicle)
+        TCVehicleLock.requestToEnterVehicleAsPassenger)
     Player.tcVehicleLockHookInstalled = true
 end
 

@@ -37,6 +37,12 @@
         </GuiElement>
 
         <BoxLayout profile="fs25_dialogButtonBox" id="buttonBox">
+            <!-- 216: only while the job's observers can be changed (refresh). -->
+            <Button profile="tc_buttonExtra2" text="$l10n_tc_observers_button" onClick="onClickObservers" id="observersButton"/>
+            <Bitmap profile="fs25_dialogButtonBoxSeparator" id="observersSeparator"/>
+            <!-- 219: only while the player can ride along (refresh). Observers' input: the two never show together. -->
+            <Button profile="tc_buttonExtra2" text="$l10n_tc_rideAlong_button" onClick="onClickRideAlong" id="rideAlongButton"/>
+            <Bitmap profile="fs25_dialogButtonBoxSeparator" id="rideAlongSeparator"/>
             <!-- 200: only while a hired crew's job can be taken over (refresh). -->
             <Button profile="buttonExtra1" text="$l10n_tc_takeOver_button" onClick="onClickTakeOver" id="takeOverButton"/>
             <Bitmap profile="fs25_dialogButtonBoxSeparator" id="takeOverSeparator"/>

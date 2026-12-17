@@ -8,7 +8,7 @@ You type these into the developer console. You don't need cheats on. Each group 
 | `tcWorker` | Hire, list and manage your staff |
 | `tcJob` | List, offer, create and force jobs |
 | `tcFinance` | Your claims and machinery insurance |
-| `tcCompany` | Reputation, Overview notices, the office, storages and vehicle history |
+| `tcCompany` | Reputation, Overview notices, the office, storages, vehicle history and passenger seats |
 | `tcEvent` | Random events: their odds, and making one happen |
 | `tcFarmer` | The map's farmers: who they are, their machines, your relationships, a new land split |
 | `tcYard` | Farm yards: list them, check a farmland, mark them on the map, override detection |
@@ -22,7 +22,7 @@ Type a group on its own (or with `help`) to list its subcommands and their argum
 
 - **Finding what a command takes:** nothing should need these docs to find. Under a subcommand's usage, and under a group's list, each argument that's an id or a name says where to find it, usually a list command: `<worker>` from `tcWorker list`, `<jobId>` from `tcJob list`, `<farmer>` from `tcFarmer list`, `<farmlandId>` from `tcYard list`, `<noticeId>` from `tcCompany notices`. An argument with a fixed set of values lists them, inline (`<on|off>`) or under the usage when there are many (`<jobType>`, `<eventType>`). A wrong name lists the right ones.
 - **Your farm:** every command acts on your current farm. Most need that farm to have created a company first.
-- **Server only:** commands that change something run on the server. In single player, or as the host, they run as you type them. As an admin on a joined client (a dedicated server's admins included) they're sent to the server and run there for your farm, where you're standing and the vehicle you're in, and the answer is printed when it comes back. Other players can't use them. The read-only lists `tcWorker list`, `tcWorker pool`, `tcWorker hours`, `tcJob list`, `tcJob types`, `tcJob log`, `tcFinance insurance`, `tcCompany notices`, `tcCompany office`, `tcCompany storages`, `tcCompany vehicleLog`, `tcEvent list`, `tcFarmer list`, `tcFarmer preview`, `tcFarmer show`, `tcFarmer hide`, `tcFarmer relationships`, `tcYard list`, `tcYard check`, `tcYard show` and `tcYard hide` also work on a joined client.
+- **Server only:** commands that change something run on the server. In single player, or as the host, they run as you type them. As an admin on a joined client (a dedicated server's admins included) they're sent to the server and run there for your farm, where you're standing and the vehicle you're in, and the answer is printed when it comes back. Other players can't use them. The read-only lists `tcWorker list`, `tcWorker pool`, `tcWorker hours`, `tcJob list`, `tcJob types`, `tcJob log`, `tcFinance insurance`, `tcCompany notices`, `tcCompany office`, `tcCompany storages`, `tcCompany vehicleLog`, `tcCompany seats`, `tcEvent list`, `tcFarmer list`, `tcFarmer preview`, `tcFarmer show`, `tcFarmer hide`, `tcFarmer relationships`, `tcYard list`, `tcYard check`, `tcYard show` and `tcYard hide` also work on a joined client.
 - **`<worker>`:** a hired worker's id, or the start of their first or last name. `amy`, `Hall` and `3` could all mean Amy Hall (#3). If a name matches more than one worker, the command lists them and asks for the id. `tcWorker list` shows ids and names.
 
 ## Workers — `tcWorker`
@@ -225,7 +225,7 @@ tcWorker adsSkill 7 storekeeper 1
 
 ### `tcJob list [state|all]`
 
-Lists your farm's jobs with their ids, for the other job commands. Each line shows the job, its field, state and price. Where they apply, it adds how far along it is, when it's ready from for a job that can't be worked yet (a future harvest), when it's due (date and monotonic day) and who's on it: worker names, or "you" for a job you're doing yourself. Read-only, so it also works on a joined client.
+Lists your farm's jobs with their ids, for the other job commands. Each line shows the job, its field, state and price. Where they apply, it adds how far along it is, when it's ready from for a job that can't be worked yet (a future harvest), when it's due (date and monotonic day) and who's on it: worker names, or "you" for a job you're doing yourself, and any observers sent along to watch. Read-only, so it also works on a joined client.
 
 | Argument | Meaning |
 |---|---|
@@ -284,7 +284,7 @@ Queued data/vehicles/fendt/vario900/vario900.xml (repair, severity 3) for bay 2.
 
 ### `tcJob availability`
 
-A dry run of job generation for your farm. It changes nothing. It shows the current hourly offer chance and the expected number of offers per period. For each job type it lists:
+A dry run of job generation for your farm. It offers nothing, but like a real roll it gives a bare field nobody owns with no planned crop one that can be sown this month. It shows the current hourly offer chance and the expected number of offers per period. For each job type it lists:
 
 - **eligible fields**: fields you don't own that qualify for the job type right now
 - **with target date**: eligible fields that also have a workable deadline
@@ -492,6 +492,28 @@ tcCompany storages seeds
 ```
 Seeds:
   Farm Silo [FS25_SomeMap] - 0 of 500000, 1.2 km north-east of you
+```
+
+### `tcCompany seats`
+
+Lists every vehicle model whose passenger seat has been set up with Right Shift + P: whether it has a seat added, and how far each moved seat is from its own position (left, up and forward, in centimetres). The model is the vehicle's xml path, as `tcCompany resetSeat` takes it. Read-only, so it also works on a joined client.
+
+```
+tcCompany seats
+```
+
+```
+Passenger seats set up (left, up, forward):
+  FS25_MasseyFerguson7400/xml/mf7400.xml: seat 1 +0 -6 +2 cm
+  data/vehicles/fendt/vario700/vario700.xml: seat added, seat 1 +3 -4 +0 cm
+```
+
+### `tcCompany resetSeat <model>`
+
+Puts a vehicle model's passenger seats back to the model's own, for every vehicle of it: a moved seat goes back to where it was, and a seat that was added is taken out. `<model>` is the xml path as `tcCompany seats` lists it (spaces allowed). Refused while someone's sitting in an added seat of that model.
+
+```
+tcCompany resetSeat data/vehicles/fendt/vario700/vario700.xml
 ```
 
 ## Random events — `tcEvent`

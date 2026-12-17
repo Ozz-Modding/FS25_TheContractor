@@ -662,6 +662,8 @@
 		<text name="tc_growth_stat_planting" text="Pflanzen" />
 		<text name="tc_growth_stat_cropCare" text="Pflanzenpflege" />
 		<text name="tc_growth_stat_haulage" text="Transport" />
+		<text name="tc_staff_skillProgress" text="Fortschritt: %d %%" />
+		<text name="tc_staff_skillMaxed" text="Auf dem Höchststand" />
 		<text name="tc_consequences_extraWear" text="Zusätzlicher Verschleiß durch fehlende Erfahrung von %s: %s" />
 		<text name="tc_consequences_unknownWorker" text="Eine ehemalige Arbeitskraft" />
 		<text name="tc_sickness_offSick" text="%s ist krankgemeldet und kann keine Aufträge übernehmen." />
@@ -1704,6 +1706,29 @@
 		<text name="input_TC_TOGGLE_PARKING_SLOTS" text="Stellplätze und Aufenthaltsplätze ein-/ausblenden" />
 		<text name="input_TC_OPEN_DEV_PANEL" text="Entwicklermenü von The Contractor öffnen" />
 		<text name="input_TC_CUSTOMIZE" text="Aufenthaltsplatz, Stellplatz oder Reparaturzone einrichten" />
+		<text name="input_TC_SEAT_SETUP" text="Beifahrersitz eines Fahrzeugs hinzufügen oder einrichten" />
+		<text name="input_TC_SEAT_MOVE_X" text="Beifahrersitz: links/rechts" />
+		<text name="input_TC_SEAT_MOVE_Y" text="Beifahrersitz: hoch/runter" />
+		<text name="input_TC_SEAT_MOVE_Z" text="Beifahrersitz: vor/zurück" />
+		<text name="input_TC_SEAT_NEXT" text="Beifahrersitz: nächster Sitz" />
+		<text name="input_TC_SEAT_RESET" text="Beifahrersitz: zurück auf seine Position" />
+		<text name="input_TC_SEAT_REMOVE" text="Beifahrersitz: hinzugefügten Sitz entfernen" />
+		<text name="input_TC_SEAT_SAVE" text="Beifahrersitz: speichern" />
+		<text name="tc_seatSetup_prompt" text="Beifahrersitz einrichten" />
+		<text name="tc_seatSetup_promptAdd" text="Beifahrersitz hinzufügen" />
+		<text name="tc_seatSetup_cancel" text="Sitz-Einrichtung abbrechen" />
+		<text name="tc_seatSetup_saved" text="Beifahrersitz für jedes Fahrzeug dieses Modells gespeichert" />
+		<text name="tc_seatSetup_title" text="Beifahrersitz" />
+		<text name="tc_seatSetup_addedSeat" text="Hinzugefügter Sitz" />
+		<text name="tc_seatSetup_seat" text="Sitz %d von %d" />
+		<text name="tc_seatSetup_left" text="Links" />
+		<text name="tc_seatSetup_up" text="Hoch" />
+		<text name="tc_seatSetup_forward" text="Vor" />
+		<text name="tc_seatSetup_save" text="Speichern" />
+		<text name="tc_seatSetup_reset" text="Zurücksetzen" />
+		<text name="tc_seatSetup_remove" text="Sitz entfernen" />
+		<text name="tc_seatSetup_next" text="Nächster Sitz" />
+		<text name="tc_seatSetup_lookHint" text="Rechte Maustaste halten, um dich umzusehen" />
 		<text name="tc_parkingSlot_activate" text="Stellplatzfilter setzen" />
 		<text name="tc_parkingSlot_dialogTitle" text="Stellplatzfilter" />
 		<text name="tc_parkingSlot_dialogHeading" text="Zugelassen: %s" />
@@ -2622,7 +2647,7 @@
 		<text name="tc_help_planning_title" text="Der Reiter „Aufträge“" />
 		<text name="tc_help_planning_1" text="Hier stehen alle angenommenen Aufträge. „Jetzt ausführbar“ ist nach nächster Frist sortiert. „Anstehend“ zeigt noch nicht ausführbare Arbeiten, etwa Ernten, nach frühestem Beginn." />
 		<text name="tc_help_planning_2_title" text="Auftragsdetails" />
-		<text name="tc_help_planning_2" text="Die Details zeigen Team, Ausrüstung, Status und Fortschritt. Die Spalte „Zuteilung“ nennt die zuständigen Personen." />
+		<text name="tc_help_planning_2" text="Die Details zeigen Team, Ausrüstung, Status und Fortschritt. Die Spalte „Zuteilung“ nennt die zuständigen Personen. Während ein angeheuertes Team einen Auftrag ohne Beobachter erledigt, setzt dich „Mitfahren“ auf den Beifahrersitz des Traktors, wenn einer frei ist." />
 		<text name="tc_help_planning_3_title" text="Auf der Karte" />
 		<text name="tc_help_planning_3" text="Ein fälliger Auftrag wird mit dem blinkenden Auftragskreis markiert. Bei eigenen Lieferfahrten zeigt ein kleinerer Kreis den genauen Abladepunkt. Das Symbol der Verkaufsstelle kann beispielsweise die Getreideannahme statt der Ballenannahme markieren. Bei einem aktiven Feldauftrag überlässt der Landwirt dir das Feld." />
 		<text name="tc_help_planning_4_title" text="Fortschritt" />
@@ -2715,9 +2740,30 @@
 		<text name="tc_help_skills_2_title" text="Wirkung der Fähigkeiten" />
 		<text name="tc_help_skills_2" text="Das Können bestimmt Tempo, Qualität und Maschinenverschleiß. Unterqualifiziertes Personal kann den Auftrag übernehmen, liefert aber schlechtere Arbeit und verursacht höheren Verschleiß. Jeder darf Traktoren jeder Größe fahren, wer aber kaum einen dieser Größe gefahren ist, ist darauf schwach bewertet. Wer auf einer Größe gut wird, hat auf der nächstgrößeren einen Vorsprung." />
 		<text name="tc_help_skills_3_title" text="Entwicklung" />
-		<text name="tc_help_skills_3" text="Einsätze und Fahrten verbessern die Fähigkeiten bis zur persönlichen Potenzialgrenze. Jüngere lernen am meisten, jenseits des mittleren Alters gibt es kaum Fortschritt. Zufriedenes Personal lernt schneller." />
+		<text name="tc_help_skills_3" text="Einsätze und Fahrten verbessern die Fähigkeiten bis zur persönlichen Potenzialgrenze. Jüngere lernen am meisten, jenseits des mittleren Alters gibt es kaum Fortschritt. Zufriedenes Personal lernt schneller. Jeder Einsatz bringt sie dem nächsten Punkt ein Stück näher; zeige mit der Maus auf einen Wert in ihren Details, um zu sehen, wie weit sie sind." />
 		<text name="tc_help_skills_4_title" text="Pflanzenschutznachweis" />
 		<text name="tc_help_skills_4" text="Herbizidarbeiten erfordern einen Nachweis. Bei ausreichender Pflanzenpflege-Erfahrung buchst du unter „Verwalten“ einen Kurs oder genehmigst einen Antrag. Gebühren und Ausfalltage fallen an. Nach dem Kurs folgt die Prüfung. Sie ist wiederholbar. Verbandsmitglieder erhalten Rabatt." />
+		<text name="tc_jobDetails_observers" text="Beobachter" />
+		<text name="tc_staff_status_observing" text="Beobachtet" />
+		<text name="tc_logbook_role_observer" text="Beobachter" />
+		<text name="tc_observers_button" text="Beobachter" />
+		<text name="tc_rideAlong_button" text="Mitfahren" />
+		<text name="tc_observers_title" text="Beobachter" />
+		<text name="tc_observers_prompt" text="Beobachter fahren mit der Crew und lernen vom Maschinenführer, wo dieser besser ist. Bis zu %d pro Auftrag, bis die Arbeit beginnt." />
+		<text name="tc_observers_removeOption" text="Abziehen: %s" />
+		<text name="tc_observers_addOption" text="%s schicken (%s)" />
+		<text name="tc_observers_rating" text="%s %d" />
+		<text name="tc_allocation_workerRole_crew" text="Als Crew" />
+		<text name="tc_allocation_workerRole_observer" text="Als Beobachter" />
+		<text name="tc_allocation_workerRole_none" text="Fährt nicht mit" />
+		<text name="tc_allocation_workerRoleTitle" text="Crew oder Beobachter" />
+		<text name="tc_allocation_workerRolePrompt" text="Wie fährt %s bei diesem Auftrag mit? Ein Beobachter schaut dem Maschinenführer zu und lernt dort, wo dieser besser ist." />
+		<text name="tc_allocation_workerRoleRatings" text="Bei diesem Auftrag: %s" />
+		<text name="tc_allocation_observerName" text="%s (Beobachter)" />
+		<text name="tc_help_skills_5_title" text="Beobachter" />
+		<text name="tc_help_skills_5" text="Beobachter sind freie Mitarbeiter, die mit einer angeheuerten Crew zum Zuschauen und Lernen mitfahren, einer pro Auftrag. Wähle beim Zuteilen nach der Crew eine weitere Person und dann „Als Beobachter“. Bis die Arbeit beginnt, änderst du sie unter „Auftragsdetails“. Sie sind den ganzen Auftrag über beschäftigt und kommen mit der Crew zurück. Nach einem abgeschlossenen Auftrag lernen sie einen Teil dessen, was der Maschinenführer kann, in der Fähigkeit des Auftrags und der Traktorgröße, wo dieser mindestens zwei Punkte besser ist. Zeitarbeiter können nicht beobachten. Aus verpassten, zurückgenommenen oder übernommenen Aufträgen lernt niemand etwas. Während der Arbeit sitzen sie auf dem Beifahrersitz des Traktors, wenn dort einer frei ist. Sonst stehen sie am Feldrand und schauen zu." />
+		<text name="tc_help_skills_6_title" text="Beifahrersitze" />
+		<text name="tc_help_skills_6" text="Die meisten Traktoren haben keinen Beifahrersitz, und manche setzen den Beifahrer zu hoch. Zu Fuß an einem deiner freien Fahrzeuge (niemand drin, nicht im Auftrag) fügt Rechts-Umschalt + P einem Fahrzeug ohne Sitz einen hinzu oder richtet seinen eigenen ein. Ein Fenster öffnet sich mit der Maus darauf, und du sitzt im Sitz, damit du siehst, wo er ist: Die Tasten - und + bewegen ihn nach links und rechts, hoch und runter, vor und zurück (klicken für einen Zentimeter, halten für weiter). Halte die rechte Maustaste, um dich umzusehen. Zurücksetzen stellt ihn zurück, Sitz entfernen nimmt einen hinzugefügten Sitz heraus und Speichern behält ihn. Gespeichert wird für jedes Fahrzeug dieses Modells, und Beobachter und Mitfahren nutzen ihn." />
 		<text name="tc_help_morale_title" text="Arbeitsmoral, Prämien und Gehalt" />
 		<text name="tc_help_morale_1" text="Die Stimmung reicht von sehr zufrieden über zufrieden und verunsichert bis unzufrieden. Niedrige Arbeitsmoral verschlechtert die Arbeit und kann zur Kündigung führen. Hohe Arbeitsmoral beschleunigt das Lernen." />
 		<text name="tc_help_morale_2_title" text="Einflussfaktoren" />

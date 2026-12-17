@@ -662,6 +662,8 @@
 		<text name="tc_growth_stat_planting" text="Plantation" />
 		<text name="tc_growth_stat_cropCare" text="Entretien des cultures" />
 		<text name="tc_growth_stat_haulage" text="Transport" />
+		<text name="tc_staff_skillProgress" text="Progression : %d %%" />
+		<text name="tc_staff_skillMaxed" text="À son meilleur niveau" />
 		<text name="tc_consequences_extraWear" text="Usure supplémentaire due aux lacunes de compétences de %s : %s" />
 		<text name="tc_consequences_unknownWorker" text="Un ancien employé" />
 		<text name="tc_sickness_offSick" text="%s est en arrêt maladie et ne peut pas travailler Emplois" />
@@ -1704,6 +1706,29 @@
 		<text name="input_TC_TOGGLE_PARKING_SLOTS" text="Afficher/masquer les emplacements de stationnement et d'arrêt" />
 		<text name="input_TC_OPEN_DEV_PANEL" text="Ouvrir le panneau de développement de l'entrepreneur" />
 		<text name="input_TC_CUSTOMIZE" text="Configurer un emplacement d'attente, de stationnement ou une zone de réparation" />
+		<text name="input_TC_SEAT_SETUP" text="Ajouter ou régler le siège passager d'un véhicule" />
+		<text name="input_TC_SEAT_MOVE_X" text="Siège passager : gauche/droite" />
+		<text name="input_TC_SEAT_MOVE_Y" text="Siège passager : haut/bas" />
+		<text name="input_TC_SEAT_MOVE_Z" text="Siège passager : avant/arrière" />
+		<text name="input_TC_SEAT_NEXT" text="Siège passager : siège suivant" />
+		<text name="input_TC_SEAT_RESET" text="Siège passager : retour à sa position" />
+		<text name="input_TC_SEAT_REMOVE" text="Siège passager : retirer le siège ajouté" />
+		<text name="input_TC_SEAT_SAVE" text="Siège passager : enregistrer" />
+		<text name="tc_seatSetup_prompt" text="Régler le siège passager" />
+		<text name="tc_seatSetup_promptAdd" text="Ajouter un siège passager" />
+		<text name="tc_seatSetup_cancel" text="Annuler le réglage du siège" />
+		<text name="tc_seatSetup_saved" text="Siège passager enregistré pour chaque véhicule de ce modèle" />
+		<text name="tc_seatSetup_title" text="Siège passager" />
+		<text name="tc_seatSetup_addedSeat" text="Siège ajouté" />
+		<text name="tc_seatSetup_seat" text="Siège %d sur %d" />
+		<text name="tc_seatSetup_left" text="Gauche" />
+		<text name="tc_seatSetup_up" text="Haut" />
+		<text name="tc_seatSetup_forward" text="Avant" />
+		<text name="tc_seatSetup_save" text="Enregistrer" />
+		<text name="tc_seatSetup_reset" text="Réinitialiser" />
+		<text name="tc_seatSetup_remove" text="Retirer le siège" />
+		<text name="tc_seatSetup_next" text="Siège suivant" />
+		<text name="tc_seatSetup_lookHint" text="Maintenez le clic droit pour regarder autour" />
 		<text name="tc_parkingSlot_activate" text="Définir le filtre des emplacements de stationnement" />
 		<text name="tc_parkingSlot_dialogTitle" text="Filtre des emplacements de stationnement" />
 		<text name="tc_parkingSlot_dialogHeading" text="Capacité : %s" />
@@ -2622,7 +2647,7 @@
 		<text name="tc_help_planning_title" text="Onglet « Tâches »" />
 		<text name="tc_help_planning_1" text="L'onglet « Tâches » répertorie toutes les tâches que vous avez acceptées. La section « Prêt maintenant » affiche les tâches pouvant être effectuées aujourd'hui, de la plus proche à la plus ancienne. La section « À venir » affiche les tâches qui ne sont pas encore prêtes, comme une récolte, classées par date de début possible." />
 		<text name="tc_help_planning_2_title" text="Détails de la tâche" />
-		<text name="tc_help_planning_2" text="Les détails de la tâche affichent l'équipe, le matériel, le statut et l'avancement de la tâche. La colonne « Affectation » indique qui est affecté à chaque tâche." />
+		<text name="tc_help_planning_2" text="Les détails de la tâche affichent l'équipe, le matériel, le statut et l'avancement de la tâche. La colonne « Affectation » indique qui est affecté à chaque tâche. Pendant qu'une équipe embauchée travaille sur une tâche sans observateur, Monter à bord vous installe sur le siège passager du tracteur s'il y en a un de libre." />
 		<text name="tc_help_planning_3_title" text="Sur la carte" />
 		<text name="tc_help_planning_3" text="Une tâche à effectuer est indiquée par un cercle clignotant sur le champ, facilitant ainsi sa localisation. Une livraison que vous effectuez vous-même est signalée par un cercle plus petit à l'endroit précis du déchargement, car l'icône d'un point de vente peut correspondre à un autre point de déchargement (par exemple, la fosse à grains d'un marché plutôt que son point de dépôt de balles). Tant que votre tâche est en cours dans un champ, l'agriculteur vous en laisse la charge." />
 		<text name="tc_help_planning_4_title" text="Progression" />
@@ -2715,9 +2740,30 @@
 		<text name="tc_help_skills_2_title" text="Quelle compétence ?" />
 		<text name="tc_help_skills_2" text="Les compétences déterminent la vitesse d'exécution, la qualité du travail et l'usure des machines. Un ouvrier moins qualifié peut effectuer une tâche, mais la qualité sera moindre et l'usure des machines plus importante. Tout le monde peut conduire un tracteur de n'importe quelle taille, mais celui qui en a rarement conduit de cette taille y est mal noté. Devenir bon sur une taille donne une longueur d'avance sur la suivante." />
 		<text name="tc_help_skills_3_title" text="Développement" />
-		<text name="tc_help_skills_3" text="Les employés progressent avec l'expérience, que ce soit dans leurs tâches quotidiennes ou lorsqu'ils conduisent pour votre entreprise, jusqu'à atteindre leur plein potentiel. Les jeunes employés progressent le plus ; après 40 ans, leur progression est minime. Un personnel satisfait progresse plus rapidement." />
+		<text name="tc_help_skills_3" text="Les employés progressent avec l'expérience, que ce soit dans leurs tâches quotidiennes ou lorsqu'ils conduisent pour votre entreprise, jusqu'à atteindre leur plein potentiel. Les jeunes employés progressent le plus ; après 40 ans, leur progression est minime. Un personnel satisfait progresse plus rapidement. Chaque travail les rapproche un peu de leur prochain point ; avec une souris, survolez une note dans leurs détails pour voir où ils en sont." />
 		<text name="tc_help_skills_4_title" text="Certificat de pulvérisation" />
 		<text name="tc_help_skills_4" text="L'utilisation d'herbicides nécessite un certificat de pulvérisation. Dès qu'un employé maîtrise suffisamment l'entretien des cultures, inscrivez-le à une formation auprès de Manage, ou acceptez sa demande. Cette formation représente un coût et nécessite plusieurs jours de formation, suivis d'une évaluation ; en cas d'échec, il est possible de repasser l'examen. Les membres d'une association professionnelle bénéficient d'une réduction." />
+		<text name="tc_jobDetails_observers" text="Observateurs" />
+		<text name="tc_staff_status_observing" text="Observe" />
+		<text name="tc_logbook_role_observer" text="Observateur" />
+		<text name="tc_observers_button" text="Observateurs" />
+		<text name="tc_rideAlong_button" text="Monter à bord" />
+		<text name="tc_observers_title" text="Observateurs" />
+		<text name="tc_observers_prompt" text="Les observateurs partent avec l'équipe et apprennent de l'opérateur là où il est meilleur qu'eux. Jusqu'à %d par tâche, tant que le travail n'a pas commencé." />
+		<text name="tc_observers_removeOption" text="Retirer : %s" />
+		<text name="tc_observers_addOption" text="Envoyer %s (%s)" />
+		<text name="tc_observers_rating" text="%s %d" />
+		<text name="tc_allocation_workerRole_crew" text="Dans l'équipe" />
+		<text name="tc_allocation_workerRole_observer" text="Comme observateur" />
+		<text name="tc_allocation_workerRole_none" text="Ne vient pas" />
+		<text name="tc_allocation_workerRoleTitle" text="Équipe ou observateur" />
+		<text name="tc_allocation_workerRolePrompt" text="Comment %s part-il sur cette tâche ? Un observateur accompagne l'opérateur pour le regarder travailler et apprend là où l'opérateur est meilleur." />
+		<text name="tc_allocation_workerRoleRatings" text="Sur cette tâche : %s" />
+		<text name="tc_allocation_observerName" text="%s (observateur)" />
+		<text name="tc_help_skills_5_title" text="Observateurs" />
+		<text name="tc_help_skills_5" text="Les observateurs sont des employés libres envoyés avec une équipe embauchée pour regarder et apprendre, un par tâche. À l'écran d'affectation, sélectionnez quelqu'un après l'équipe et choisissez « Comme observateur » ; tant que le travail n'a pas commencé, modifiez-les dans « Détails de la tâche ». Ils sont occupés pendant toute la tâche et reviennent avec l'équipe. Sur une tâche terminée, ils apprennent une part de ce que sait l'opérateur, dans la compétence de la tâche et la taille du tracteur, partout où l'opérateur a au moins deux points de plus. Les intérimaires ne peuvent pas observer, et rien n'est appris d'une tâche manquée, désaffectée ou reprise. Pendant le travail, ils prennent place sur le siège passager du tracteur s'il y en a un de libre ; sinon, ils regardent debout au bord du champ." />
+		<text name="tc_help_skills_6_title" text="Sièges passager" />
+		<text name="tc_help_skills_6" text="La plupart des tracteurs n'ont pas de siège passager, et certains placent le passager trop haut. À pied près d'un de vos véhicules libres (personne dedans, pas sur une tâche), Maj droite + P ajoute un siège à un véhicule qui n'en a pas, ou règle le sien. Un panneau s'ouvre avec la souris dessus, et vous êtes assis dans le siège pour voir où il est : les boutons - et + le déplacent à gauche et à droite, en haut et en bas, en avant et en arrière (un clic pour un centimètre, maintenir pour continuer). Maintenez le clic droit pour regarder autour. Réinitialiser le remet en place, Retirer le siège retire un siège ajouté et Enregistrer le garde. C'est enregistré pour chaque véhicule de ce modèle, et les observateurs et Monter à bord l'utilisent." />
 		<text name="tc_help_morale_title" text="Moral, primes et rémunération" />
 		<text name="tc_help_morale_1" text="Le moral de chaque employé peut être exprimé comme suit : heureux, satisfait, insatisfait ou malheureux. Un moral bas entraîne une baisse de la qualité du travail et, dans le pire des cas, une démission. Un moral élevé favorise un apprentissage plus rapide." />
 		<text name="tc_help_morale_2_title" text="Facteurs influençant la motivation" />

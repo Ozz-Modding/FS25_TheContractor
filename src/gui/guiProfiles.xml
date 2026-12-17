@@ -17,6 +17,12 @@
         <Preset name="tc_valueText" value="0.88 0.88 0.88 1"/>
     </Presets>
 
+    <!-- A dialog button on the third extra key: the game has buttonExtra1 but
+         no buttonExtra2 (an unknown profile draws as a plain white box). -->
+    <Profile name="tc_buttonExtra2" extends="buttonExtra1">
+        <Value name="inputAction" value="MENU_EXTRA_2"/>
+    </Profile>
+
     <Profile name="tc_panel" extends="baseReference" with="anchorTopLeft">
         <color value="$preset_tc_panelSurface"/>
         <cornerSize value="0.3"/>

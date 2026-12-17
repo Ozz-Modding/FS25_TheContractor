@@ -67,6 +67,8 @@ TheContractorLogbook.ROLE = {
     OPERATOR = "operator",
     HAULER = "hauler",
     PLAYER = "player",
+    -- 216: sent along to watch the operator; no rating, as they didn't work it.
+    OBSERVER = "observer",
 }
 
 TheContractorLogbook.SOURCE = {
@@ -509,6 +511,20 @@ function TheContractorLogbook:buildJobEntry(job, outcome, reputation)
                 workedMinutes / 60
         end
         table.insert(entry.crew, crewEntry)
+    end
+    -- 216: the observers, after the crew. Their time's on the labour too:
+    -- they were paid to be there.
+    for _, observerId in ipairs(job:getObserverIds()) do
+        local worker = staff:getWorker(job.farmId, observerId)
+        table.insert(entry.crew, {
+            workerId = observerId,
+            name = worker ~= nil and worker.name or nil,
+            role = TheContractorLogbook.ROLE.OBSERVER,
+        })
+        if worker ~= nil then
+            labour = labour + TheContractorStaff.getWeeklyPay(worker) / TheContractorLogbook.HOURS_PER_WEEK *
+                workedMinutes / 60
+        end
     end
     if #entry.crew == 0 and allocated then
         table.insert(entry.crew, { role = TheContractorLogbook.ROLE.PLAYER, name = pending.playerName })

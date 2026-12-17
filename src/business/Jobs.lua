@@ -1174,7 +1174,8 @@ function TheContractorJobs:releaseJobResources(job)
         else
             parking:returnHiddenVehicles(job.farmId, job:getAllEquipmentIds())
         end
-        for _, workerId in ipairs(job:getWorkerIds()) do
+        -- 216: the observers with them.
+        for _, workerId in ipairs(job:getCrewAndObserverIds()) do
             g_currentMission.TheContractor.Staff:setWorkerStatus(job.farmId, workerId, TheContractorWorker.STATUS.IDLE)
         end
     end
@@ -1233,6 +1234,8 @@ function TheContractorJobs:unallocateJob(farmId, jobId)
 
     job.assignedWorkerId = nil
     job.haulerWorkerId = nil
+    -- 216: picked again with the next crew, if wanted.
+    job.observerWorkerIds = {}
     job.assignedEquipmentIds = {}
     job.haulageEquipmentIds = {}
     job.allocatedPlayerName = nil
@@ -1370,8 +1373,10 @@ function TheContractorJobs:takeOverJob(farmId, jobId, playerName)
     dispatch:takeRanOutOfFill(job.id)
     TCJobProgress.clearJob(job.id)
     self:setJobSupplyStatus(job, nil, nil)
-    -- The crew alone heads home.
+    -- The crew alone heads home (216: its observers with it, having learnt
+    -- nothing).
     tc.Cooldown:startCooldown(job, true)
+    job.observerWorkerIds = {}
 
     job.requiredLiters = 0
     job.deliveredLiters = 0
@@ -2339,6 +2344,8 @@ function TheContractorJobs.writeJob(streamId, job)
 
     -- 093. "" stands in for "no player recorded".
     streamWriteString(streamId, job.allocatedPlayerName or "")
+    -- 216.
+    streamWriteString(streamId, TheContractorJobs.encodeIdList(job.observerWorkerIds))
 
     -- 100.
     TheContractorJobs.writeWorkshop(streamId, job.workshop)
@@ -2556,6 +2563,7 @@ function TheContractorJobs.readJob(streamId)
 
     local allocatedPlayerName = streamReadString(streamId)
     job.allocatedPlayerName = allocatedPlayerName ~= "" and allocatedPlayerName or nil
+    job.observerWorkerIds = TheContractorJobs.decodeIdList(streamReadString(streamId))
 
     job.workshop = TheContractorJobs.readWorkshop(streamId)
     job.spill = TheContractorCropSpill.readStream(streamId)
@@ -2706,6 +2714,8 @@ function TheContractorJobs:loadFromXMLFile(xmlFile)
             job.transportRemainingMs = getXMLFloat(xmlFile, jobKey .. "#transportRemainingMs")
             job.includesHaulage = Utils.getNoNil(getXMLBool(xmlFile, jobKey .. "#includesHaulage"), false)
             job.haulerWorkerId = getXMLInt(xmlFile, jobKey .. "#haulerWorkerId")
+            -- 216.
+            job.observerWorkerIds = TheContractorJobs.decodeIdList(getXMLString(xmlFile, jobKey .. "#observerWorkerIds"))
             job.savedHaulageUniqueIds = TCVehicleIds.loadList(xmlFile, jobKey .. ".haulageEquipment")
             job.deliveryStationUniqueId = getXMLString(xmlFile, jobKey .. ".delivery#stationUniqueId")
             job.deliveryStationIndex = getXMLInt(xmlFile, jobKey .. ".delivery#stationIndex")
@@ -3168,6 +3178,10 @@ function TheContractorJobs:saveToXmlFile(xmlFile)
             if job.allocatedPlayerName ~= nil then
                 setXMLString(xmlFile, jobKey .. "#allocatedPlayerName", job.allocatedPlayerName)
             end
+            -- 216.
+            if #job.observerWorkerIds > 0 then
+                setXMLString(xmlFile, jobKey .. "#observerWorkerIds", TheContractorJobs.encodeIdList(job.observerWorkerIds))
+            end
 
             TCVehicleIds.saveList(xmlFile, jobKey .. ".equipment", job.assignedEquipmentIds)
 
@@ -3322,6 +3336,15 @@ function TheContractorJobs.registerConsoleCommands()
                         table.insert(crew, worker ~= nil and worker.name or ("#" .. workerId))
                     end
                     table.insert(details, #crew > 0 and ("crew " .. table.concat(crew, ", ")) or "you")
+                    -- 216.
+                    local observers = {}
+                    for _, workerId in ipairs(job:getObserverIds()) do
+                        local worker = staff:getWorker(farmId, workerId)
+                        table.insert(observers, worker ~= nil and worker.name or ("#" .. workerId))
+                    end
+                    if #observers > 0 then
+                        table.insert(details, "observers " .. table.concat(observers, ", "))
+                    end
                 end
                 table.insert(lines, string.format("#%d %s, %s - %s, %s%s", job.id, job:getDisplayTitle(),
                     job:isWorkshop() and "workshop" or ("field " .. job:getLocationText()), job.state,

@@ -643,9 +643,11 @@ end
 -- shape as TheContractorStaff:hireWorker). fixedRoles: the player chose who
 -- operates and who hauls (workerIds in that order, see assignCrewRoles).
 -- playerName (093): who asked, kept on a player-driven job so the menu can
--- say who's doing it. Returns true on success.
+-- say who's doing it. observerIds (216): staff sent along to watch the
+-- operator; anyone who can't go is left behind (TheContractorObservers.
+-- filter), never refusing the allocation. Returns true on success.
 function TheContractorAllocation:allocateJob(farmId, jobId, workerIds, equipmentIds, haulageEquipmentIds, fixedRoles,
-                                             playerName)
+                                             playerName, observerIds)
     if not g_currentMission:getIsServer() then
         return false
     end
@@ -772,6 +774,11 @@ function TheContractorAllocation:allocateJob(farmId, jobId, workerIds, equipment
     job.assignedEquipmentIds = equipmentIds
     job.haulageEquipmentIds = haulageEquipmentIds
     job.allocatedPlayerName = operatorId == nil and playerName or nil
+    -- 216: none with the player alone.
+    job.observerWorkerIds = {}
+    if TheContractorObservers ~= nil then
+        TheContractorObservers.setAtAllocation(farmId, job, observerIds)
+    end
 
     -- The job has to be doable from here, whatever the field has done since
     -- it was offered - and none of its "done" state can count as our work.
@@ -804,16 +811,17 @@ function TheContractorAllocation:allocateJob(farmId, jobId, workerIds, equipment
         TCHaulage.startDelivery(job)
     end
 
-    TCLog.info("TheContractor: farm %d job %d allocated (worker=%s, hauler=%s, equipment=%s, haulage=%s)", farmId,
-        jobId, tostring(operatorId), tostring(haulerId), TheContractorJobs.encodeIdList(equipmentIds),
-        TheContractorJobs.encodeIdList(haulageEquipmentIds))
+    TCLog.info("TheContractor: farm %d job %d allocated (worker=%s, hauler=%s, equipment=%s, haulage=%s, observers=%s)",
+        farmId, jobId, tostring(operatorId), tostring(haulerId), TheContractorJobs.encodeIdList(equipmentIds),
+        TheContractorJobs.encodeIdList(haulageEquipmentIds), TheContractorJobs.encodeIdList(job.observerWorkerIds))
 
     if g_server ~= nil then
         g_server:broadcastEvent(TCJobAllocatedEvent.new(job))
     end
 
     if operatorId ~= nil then
-        for _, workerId in ipairs(job:getWorkerIds()) do
+        -- 216: the observers with them.
+        for _, workerId in ipairs(job:getCrewAndObserverIds()) do
             staff:setWorkerStatus(farmId, workerId, TheContractorWorker.STATUS.ASSIGNED)
         end
 

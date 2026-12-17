@@ -662,6 +662,8 @@
 		<text name="tc_growth_stat_planting" text="planten" />
 		<text name="tc_growth_stat_cropCare" text="gewasverzorging" />
 		<text name="tc_growth_stat_haulage" text="transport" />
+		<text name="tc_staff_skillProgress" text="Voortgang: %d%%" />
+		<text name="tc_staff_skillMaxed" text="Op zijn best" />
 		<text name="tc_consequences_extraWear" text="Extra slijtage door vaardigheidstekorten van %s: %s" />
 		<text name="tc_consequences_unknownWorker" text="Een voormalige werknemer" />
 		<text name="tc_sickness_offSick" text="%s heeft zich ziek gemeld en kan geen werk aannemen" />
@@ -1704,6 +1706,29 @@
 		<text name="input_TC_TOGGLE_PARKING_SLOTS" text="Parkeerplaatsen en wachtplekken weergeven/verbergen" />
 		<text name="input_TC_OPEN_DEV_PANEL" text="Open het ontwikkelaarspaneel van de aannemer" />
 		<text name="input_TC_CUSTOMIZE" text="Wachtplek, parkeerplaats of reparatiezone instellen" />
+		<text name="input_TC_SEAT_SETUP" text="Bijrijdersstoel van een voertuig toevoegen of instellen" />
+		<text name="input_TC_SEAT_MOVE_X" text="Bijrijdersstoel: links/rechts" />
+		<text name="input_TC_SEAT_MOVE_Y" text="Bijrijdersstoel: omhoog/omlaag" />
+		<text name="input_TC_SEAT_MOVE_Z" text="Bijrijdersstoel: vooruit/achteruit" />
+		<text name="input_TC_SEAT_NEXT" text="Bijrijdersstoel: volgende stoel" />
+		<text name="input_TC_SEAT_RESET" text="Bijrijdersstoel: terug naar eigen positie" />
+		<text name="input_TC_SEAT_REMOVE" text="Bijrijdersstoel: toegevoegde stoel verwijderen" />
+		<text name="input_TC_SEAT_SAVE" text="Bijrijdersstoel: opslaan" />
+		<text name="tc_seatSetup_prompt" text="Bijrijdersstoel instellen" />
+		<text name="tc_seatSetup_promptAdd" text="Bijrijdersstoel toevoegen" />
+		<text name="tc_seatSetup_cancel" text="Stoel instellen annuleren" />
+		<text name="tc_seatSetup_saved" text="Bijrijdersstoel opgeslagen voor elk voertuig van dit model" />
+		<text name="tc_seatSetup_title" text="Bijrijdersstoel" />
+		<text name="tc_seatSetup_addedSeat" text="Toegevoegde stoel" />
+		<text name="tc_seatSetup_seat" text="Stoel %d van %d" />
+		<text name="tc_seatSetup_left" text="Links" />
+		<text name="tc_seatSetup_up" text="Omhoog" />
+		<text name="tc_seatSetup_forward" text="Vooruit" />
+		<text name="tc_seatSetup_save" text="Opslaan" />
+		<text name="tc_seatSetup_reset" text="Herstellen" />
+		<text name="tc_seatSetup_remove" text="Stoel verwijderen" />
+		<text name="tc_seatSetup_next" text="Volgende stoel" />
+		<text name="tc_seatSetup_lookHint" text="Houd de rechtermuisknop ingedrukt om rond te kijken" />
 		<text name="tc_parkingSlot_activate" text="Parkeerplaatsfilter instellen" />
 		<text name="tc_parkingSlot_dialogTitle" text="Parkeerplaatsfilter" />
 		<text name="tc_parkingSlot_dialogHeading" text="Neemt: %s" />
@@ -2622,7 +2647,7 @@
 		<text name="tc_help_planning_title" text="Het tabblad 'Taken'" />
 		<text name="tc_help_planning_1" text="Op het tabblad 'Taken' staat alles wat je hebt aangenomen. 'Nu klaar' toont werk dat vandaag kan worden gedaan, met de eerstvolgende deadline bovenaan. 'Aankomend' toont werk dat nog niet klaar is, zoals een oogst, met de datum waarop het kan beginnen." />
 		<text name="tc_help_planning_2_title" text="Taakdetails" />
-		<text name="tc_help_planning_2" text="Taakdetails toont de bemanning, de uitrusting, de status en de voortgang van de taak. De kolom 'Toewijzing' toont wie er aan elke taak werkt." />
+		<text name="tc_help_planning_2" text="Taakdetails toont de bemanning, de uitrusting, de status en de voortgang van de taak. De kolom 'Toewijzing' toont wie er aan elke taak werkt. Terwijl een ingehuurde bemanning aan een taak zonder waarnemers werkt, zet Meerijden je op de passagiersstoel van de trekker, als er een vrij is." />
 		<text name="tc_help_planning_3_title" text="Op de kaart" />
 		<text name="tc_help_planning_3" text="Een taak die voltooid moet zijn, heeft de knipperende contractcirkel van het spel op het veld, zodat je deze kunt vinden. Een levering die je zelf doet, krijgt een kleinere cirkel op de exacte plek waar je moet lossen, omdat het kaartpictogram van een verkooppunt zich op een ander lospunt kan bevinden (bijvoorbeeld de graanput van een markt in plaats van de balenafgifte). Terwijl je taak op een veld ligt, laat de boer deze aan jou over." />
 		<text name="tc_help_planning_4_title" text="Voortgang" />
@@ -2715,9 +2740,30 @@
 		<text name="tc_help_skills_2_title" text="Welke vaardigheid" />
 		<text name="tc_help_skills_2" text="Vaardigheden bepalen hoe snel ze werken, de kwaliteit die ze bereiken en hoe zwaar ze de machines belasten. Een medewerker met een lager vaardigheidsniveau dan vereist voor een bepaalde taak kan deze nog steeds uitvoeren, maar verwacht een lagere kwaliteit en extra slijtage. Iedereen mag een trekker van elke grootte rijden, maar wie er nauwelijks een van die grootte heeft gereden, scoort daar laag op. Goed worden op een grootte geeft een voorsprong op de volgende." />
 		<text name="tc_help_skills_3_title" text="Groei" />
-		<text name="tc_help_skills_3" text="Werknemers verbeteren door ervaring, zowel op het werk zelf als tijdens het rijden voor u, tot hun volledige potentieel. Jonge werknemers groeien het meest; na de middelbare leeftijd groeien ze nauwelijks meer. Tevreden personeel groeit sneller." />
+		<text name="tc_help_skills_3" text="Werknemers verbeteren door ervaring, zowel op het werk zelf als tijdens het rijden voor u, tot hun volledige potentieel. Jonge werknemers groeien het meest; na de middelbare leeftijd groeien ze nauwelijks meer. Tevreden personeel groeit sneller. Elke klus brengt ze iets dichter bij hun volgende punt; wijs met de muis een waarde in hun details aan om te zien hoe ver ze zijn." />
 		<text name="tc_help_skills_4_title" text="Spuitcertificaat" />
 		<text name="tc_help_skills_4" text="Voor het gebruik van herbiciden is een spuitcertificaat vereist. Zodra een werknemer voldoende ervaring heeft met gewasverzorging, kunt u een cursus voor hem of haar boeken via Manage, of instemmen wanneer de werknemer erom vraagt. De cursus kost geld en vrije dagen, gevolgd door een beoordeling; bij een onvoldoende kan de beoordeling worden hervat. Leden van brancheverenigingen krijgen korting." />
+		<text name="tc_jobDetails_observers" text="Waarnemers" />
+		<text name="tc_staff_status_observing" text="Neemt waar" />
+		<text name="tc_logbook_role_observer" text="Waarnemer" />
+		<text name="tc_observers_button" text="Waarnemers" />
+		<text name="tc_rideAlong_button" text="Meerijden" />
+		<text name="tc_observers_title" text="Waarnemers" />
+		<text name="tc_observers_prompt" text="Waarnemers gaan mee met de ploeg en leren van de operator waar die beter is. Maximaal %d per taak, tot het werk begint." />
+		<text name="tc_observers_removeOption" text="Haal eraf: %s" />
+		<text name="tc_observers_addOption" text="Stuur %s (%s)" />
+		<text name="tc_observers_rating" text="%s %d" />
+		<text name="tc_allocation_workerRole_crew" text="In de ploeg" />
+		<text name="tc_allocation_workerRole_observer" text="Als waarnemer" />
+		<text name="tc_allocation_workerRole_none" text="Gaat niet mee" />
+		<text name="tc_allocation_workerRoleTitle" text="Ploeg of waarnemer" />
+		<text name="tc_allocation_workerRolePrompt" text="Hoe gaat %s mee op deze taak? Een waarnemer gaat mee om de operator te zien werken en leert waar de operator beter is." />
+		<text name="tc_allocation_workerRoleRatings" text="Op deze taak: %s" />
+		<text name="tc_allocation_observerName" text="%s (waarnemer)" />
+		<text name="tc_help_skills_5_title" text="Waarnemers" />
+		<text name="tc_help_skills_5" text="Waarnemers zijn vrije medewerkers die met een ingehuurde ploeg meegaan om te kijken en te leren, één per taak. Kies op het toewijzingsscherm na de ploeg nog iemand en kies Als waarnemer; tot het werk begint, wijzig je ze via Taakdetails. Ze zijn de hele taak bezig en komen terug met de ploeg. Bij een voltooide taak leren ze een deel van wat de operator kan, in de vaardigheid van de taak en de trekkergrootte, waar de operator minstens twee punten beter is. Uitzendkrachten kunnen niet waarnemen, en van een gemiste, vrijgegeven of overgenomen taak leert niemand iets. Tijdens het werk zitten ze op de passagiersstoel van de trekker, als er een vrij is. Anders staan ze aan de rand van het veld toe te kijken." />
+		<text name="tc_help_skills_6_title" text="Bijrijdersstoelen" />
+		<text name="tc_help_skills_6" text="De meeste trekkers hebben geen bijrijdersstoel, en sommige zetten de bijrijder te hoog. Te voet bij een van je vrije voertuigen (niemand erin, niet op een taak) voegt Rechter Shift + P een stoel toe aan een voertuig zonder, of stelt de eigen stoel in. Er opent een paneel met de muis erop, en je zit in de stoel zodat je ziet waar hij is: de knoppen - en + verplaatsen hem naar links en rechts, omhoog en omlaag, vooruit en achteruit (klik voor een centimeter, ingedrukt houden om door te gaan). Houd de rechtermuisknop ingedrukt om rond te kijken. Herstellen zet hem terug, Stoel verwijderen haalt een toegevoegde stoel weg en Opslaan houdt hem. Het wordt opgeslagen voor elk voertuig van dat model, en waarnemers en Meerijden gebruiken hem." />
 		<text name="tc_help_morale_title" text="Morale, bonussen en salaris" />
 		<text name="tc_help_morale_1" text="Elke werknemer heeft een moraal, weergegeven als Blij, Tevreden, Onrustig of Ontevreden. Een lage moraal betekent slechter werk en in het ergste geval een werknemer die ontslag neemt. Een hoge moraal betekent dat ze sneller leren." />
 		<text name="tc_help_morale_2_title" text="Wat het motiveert" />
