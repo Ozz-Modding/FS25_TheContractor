@@ -2169,7 +2169,7 @@
 		<text name="tc_fallenTree_offerBody" text="O mau tempo derrubou árvores nas estradas ao redor do Campo %s: %s grandes faias, perto dos Campos %s, cada uma bloqueando uma estrada. A equipa de manutenção de estradas da prefeitura quer que todas sejam removidas hoje e pagará %s. Aceite a tarefa e cada árvore será marcada no seu mapa. Corte-as com uma motosserra e tire-as das estradas; a madeira é sua para guardar ou vender. Recuse e a própria equipa deles cuidará delas, mas eles se lembrarão de que você não o fez." />
 		<text name="tc_verge_location" text="Bermas perto do Campo %s" />
 		<text name="tc_verge_offerTitle" text="Roçada das bermas perto do Campo %s" />
-		<text name="tc_verge_offerBody" text="As bermas perto do Campo %s precisam de ser roçadas: %s de estrada, dos dois lados, marcados no seu mapa. A prefeitura vai pagar %s se forem roçadas até ao fim do mês. Roce-as você mesmo, com qualquer segadora; a erva cortada pode ficar onde cai. %s, da prefeitura, aguarda a sua resposta." />
+		<text name="tc_verge_offerBody" text="As bermas perto do Campo %s precisam de ser roçadas: %s de estrada, dos dois lados, marcados no seu mapa. A prefeitura vai pagar %s se forem roçadas até ao fim do mês. Roce-as você mesmo, com qualquer segadora; não precisa de recolher a erva cortada, é retirada no fim do trabalho. %s, da prefeitura, aguarda a sua resposta." />
 		<text name="tc_verge_hudText" text="%s, faltam %s troços" />
 		<text name="tc_verge_sectionsValue" text="%s de %s" />
 		<text name="tc_injury_title" text="%s ferido no trabalho" />
@@ -3029,7 +3029,7 @@
 		<text name="tc_help_clearing_5_title" text="Recusando" />
 		<text name="tc_help_clearing_5" text="A prefeitura e os agricultores se lembram quando você recusa esse tipo de trabalho." />
 		<text name="tc_help_clearing_6_title" text="Roçada das bermas" />
-		<text name="tc_help_clearing_6" text="Todos os anos, em maio e outubro, a prefeitura oferece a roçada das bermas ao longo de algumas das suas estradas. No multijogador é oferecida a todas as empresas, e a primeira a aceitar fica com o trabalho. Cada troço aparece no seu mapa ao longo da sua estrada e fica verde depois de roçado. Roce-o você mesmo, com qualquer segadora, até ao fim do mês; é pago por metro de estrada." />
+		<text name="tc_help_clearing_6" text="Todos os anos, em maio e outubro, a prefeitura oferece a roçada das bermas ao longo de algumas das suas estradas. No multijogador é oferecida a todas as empresas, e a primeira a aceitar fica com o trabalho. Cada troço aparece no seu mapa ao longo da sua estrada e fica verde depois de roçado. Roce-o você mesmo, com qualquer segadora, até ao fim do mês; é pago por metro de estrada. Não precisa de recolher a erva cortada: é retirada quando o trabalho estiver concluído." />
 		<text name="tc_help_news_title" text="Reclamações, protestos e boas notícias" />
 		<text name="tc_help_news_1" text="Nem tudo que acontece é ruim." />
 		<text name="tc_help_news_2_title" text="Boas notícias" />

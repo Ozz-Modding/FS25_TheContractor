@@ -2169,7 +2169,7 @@
 		<text name="tc_fallenTree_offerBody" text="Huono sää on kaatanut puita teille pellon %s ympärillä: %s isoa pyökkiä pellon %s vieressä, jokainen tukkii tien. Kunnan tietyöryhmä haluaa niiden kaikkien raivattavan tänään ja maksaa %s. Ota tehtävä vastaan, niin jokainen puu merkitään karttaasi. Sahaa ne moottorisahalla ja poista ne teiltä; puu on sinun pidettäväksesi tai myytäväksesi. Hylkää tehtävä, niin heidän oma miehistönsä hoitaa ne, mutta he muistavat, ettet tehnyt niin." />
 		<text name="tc_verge_location" text="Pientareet Fieldin %s lähellä" />
 		<text name="tc_verge_offerTitle" text="Pientareiden niitto Fieldin %s lähellä" />
-		<text name="tc_verge_offerBody" text="Fieldin %s lähellä olevat pientareet on niitettävä: %s tietä, molemmilta puolilta, merkittynä karttaasi. Kunta maksaa %s, jos ne on niitetty kuun loppuun mennessä. Niitä ne itse, millä tahansa niittokoneella; niitetty ruoho voi jäädä paikalleen. %s kunnasta odottaa vastaustasi." />
+		<text name="tc_verge_offerBody" text="Fieldin %s lähellä olevat pientareet on niitettävä: %s tietä, molemmilta puolilta, merkittynä karttaasi. Kunta maksaa %s, jos ne on niitetty kuun loppuun mennessä. Niitä ne itse, millä tahansa niittokoneella; niitettyä ruohoa ei tarvitse kerätä, se siivotaan pois työn valmistuttua. %s kunnasta odottaa vastaustasi." />
 		<text name="tc_verge_hudText" text="%s, %s osuutta jäljellä" />
 		<text name="tc_verge_sectionsValue" text="%s / %s" />
 		<text name="tc_injury_title" text="%s loukkaantui työssä" />
@@ -3029,7 +3029,7 @@
 		<text name="tc_help_clearing_5_title" text="Kieltäytyminen" />
 		<text name="tc_help_clearing_5" text="Kunta ja maanviljelijät muistavat, kun kieltäydyt tällaisesta työstä." />
 		<text name="tc_help_clearing_6_title" text="Pientareiden niitto" />
-		<text name="tc_help_clearing_6" text="Joka touko- ja lokakuu kunta tarjoaa joidenkin teidensä pientareiden niittoa. Moninpelissä sitä tarjotaan jokaiselle yritykselle, ja ensimmäinen hyväksyjä saa työn. Jokainen osuus näkyy kartallasi tiensä varrella ja muuttuu vihreäksi, kun se on niitetty. Niitä se itse, millä tahansa niittokoneella, kuun loppuun mennessä; maksu on tiemetriltä." />
+		<text name="tc_help_clearing_6" text="Joka touko- ja lokakuu kunta tarjoaa joidenkin teidensä pientareiden niittoa. Moninpelissä sitä tarjotaan jokaiselle yritykselle, ja ensimmäinen hyväksyjä saa työn. Jokainen osuus näkyy kartallasi tiensä varrella ja muuttuu vihreäksi, kun se on niitetty. Niitä se itse, millä tahansa niittokoneella, kuun loppuun mennessä; maksu on tiemetriltä. Niitettyä ruohoa ei tarvitse kerätä: se siivotaan pois, kun työ on valmis." />
 		<text name="tc_help_news_title" text="Valituksia, protesteja ja hyviä uutisia" />
 		<text name="tc_help_news_1" text="Kaikki ei ole pahaa." />
 		<text name="tc_help_news_2_title" text="Hyviä uutisia" />

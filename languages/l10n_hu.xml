@@ -2169,7 +2169,7 @@
 		<text name="tc_fallenTree_offerBody" text="A rossz időjárás fákat döntött ki az utakon a %s. mező környékén: %s nagy bükkfát a %s. mező mellett, mindegyik eltorlaszol egy utat. A tanács autópálya-csapata ma szeretné mindet eltakarítani, és %s-t fizet. Vállald el, és minden fa be lesz jelölve a térképeden. Vágd fel őket láncfűrészel, és szedd le az utakról; a fa a tiéd, megtarthatod vagy eladhatod. Hagyd abba, és a saját csapatuk foglalkozik velük, de emlékezni fognak rá, hogy nem te tetted." />
 		<text name="tc_verge_location" text="Útpadkák a %s mező közelében" />
 		<text name="tc_verge_offerTitle" text="Útpadka-kaszálás a %s mező közelében" />
-		<text name="tc_verge_offerBody" text="A %s mező közelében lévő útpadkákat le kell kaszálni: %s út, mindkét oldalon, a térképeden megjelölve. A tanács %s összeget fizet, ha a hónap végéig lekaszálod őket. Kaszáld le magad, bármilyen kaszával; a levágott fű ott maradhat, ahol leesik. %s a tanácstól várja a válaszodat." />
+		<text name="tc_verge_offerBody" text="A %s mező közelében lévő útpadkákat le kell kaszálni: %s út, mindkét oldalon, a térképeden megjelölve. A tanács %s összeget fizet, ha a hónap végéig lekaszálod őket. Kaszáld le magad, bármilyen kaszával; a levágott füvet nem kell összeszedned, a munka végén elszállítják. %s a tanácstól várja a válaszodat." />
 		<text name="tc_verge_hudText" text="%s, hátralévő szakaszok: %s" />
 		<text name="tc_verge_sectionsValue" text="%s / %s" />
 		<text name="tc_injury_title" text="%s munkahelyi sérülés" />
@@ -3029,7 +3029,7 @@
 		<text name="tc_help_clearing_5_title" text="Elutasítás" />
 		<text name="tc_help_clearing_5" text="A tanács és a gazdák emlékeznek, amikor elutasítod az ilyen jellegű munkát." />
 		<text name="tc_help_clearing_6_title" text="Útpadka-kaszálás" />
-		<text name="tc_help_clearing_6" text="Minden májusban és októberben a tanács felajánlja néhány útja mentén az útpadkák kaszálását. Többjátékos módban minden cég megkapja az ajánlatot, és aki elsőként elfogadja, azé a munka. Minden szakasz az útja mentén látszik a térképeden, és lekaszálás után zöldre vált. Kaszáld le magad, bármilyen kaszával, a hónap végéig; az út méterei után fizetnek." />
+		<text name="tc_help_clearing_6" text="Minden májusban és októberben a tanács felajánlja néhány útja mentén az útpadkák kaszálását. Többjátékos módban minden cég megkapja az ajánlatot, és aki elsőként elfogadja, azé a munka. Minden szakasz az útja mentén látszik a térképeden, és lekaszálás után zöldre vált. Kaszáld le magad, bármilyen kaszával, a hónap végéig; az út méterei után fizetnek. A levágott füvet nem kell összeszedned: a munka végeztével elszállítják." />
 		<text name="tc_help_news_title" text="Panaszok, tiltakozások és jó hírek" />
 		<text name="tc_help_news_1" text="Nem minden, ami történik, rossz." />
 		<text name="tc_help_news_2_title" text="Jó hírek" />

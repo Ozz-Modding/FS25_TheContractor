@@ -2169,7 +2169,7 @@
 		<text name="tc_fallenTree_offerBody" text="El mal tiempo ha derribado árboles sobre las carreteras alrededor del Campo %s: %s grandes hayas, junto a los Campos %s, cada uno bloqueando una carretera. El equipo de carreteras del ayuntamiento quiere que los retiren todos hoy y pagará %s. Si aceptas el trabajo, cada árbol quedará marcado en tu mapa. Córtalos con una motosierra y quítalos de las carreteras; la madera es tuya para quedártela o venderla. Si rechazas la oferta, su propio equipo se encargará de ellos, pero recordarán que no lo hiciste." />
 		<text name="tc_verge_location" text="Cunetas cerca del Campo %s" />
 		<text name="tc_verge_offerTitle" text="Siega de cunetas cerca del Campo %s" />
-		<text name="tc_verge_offerBody" text="Las cunetas cerca del Campo %s necesitan su siega: %s de carretera, por ambos lados, marcados en tu mapa. El ayuntamiento pagará %s si están segadas antes de fin de mes. Siégalas tú mismo, con cualquier segadora; la hierba cortada puede quedarse donde cae. %s, del ayuntamiento, espera tu respuesta." />
+		<text name="tc_verge_offerBody" text="Las cunetas cerca del Campo %s necesitan su siega: %s de carretera, por ambos lados, marcados en tu mapa. El ayuntamiento pagará %s si están segadas antes de fin de mes. Siégalas tú mismo, con cualquier segadora; no hace falta recoger la hierba cortada, se retira al terminar. %s, del ayuntamiento, espera tu respuesta." />
 		<text name="tc_verge_hudText" text="%s, quedan %s tramos" />
 		<text name="tc_verge_sectionsValue" text="%s de %s" />
 		<text name="tc_injury_title" text="%s herido en el trabajo" />
@@ -3029,7 +3029,7 @@
 		<text name="tc_help_clearing_5_title" text="Rechazarlo" />
 		<text name="tc_help_clearing_5" text="El ayuntamiento y los agricultores recuerdan cuando rechazas este tipo de trabajo." />
 		<text name="tc_help_clearing_6_title" text="Siega de cunetas" />
-		<text name="tc_help_clearing_6" text="Cada mayo y cada octubre, el ayuntamiento ofrece la siega de las cunetas de algunas de sus carreteras. En multijugador se ofrece a todas las empresas, y la primera en aceptar se queda con el trabajo. Cada tramo aparece en tu mapa a lo largo de su carretera y se vuelve verde una vez segado. Siégalo tú mismo, con cualquier segadora, antes de fin de mes; se paga por metro de carretera." />
+		<text name="tc_help_clearing_6" text="Cada mayo y cada octubre, el ayuntamiento ofrece la siega de las cunetas de algunas de sus carreteras. En multijugador se ofrece a todas las empresas, y la primera en aceptar se queda con el trabajo. Cada tramo aparece en tu mapa a lo largo de su carretera y se vuelve verde una vez segado. Siégalo tú mismo, con cualquier segadora, antes de fin de mes; se paga por metro de carretera. No hace falta recoger la hierba cortada: se retira cuando el trabajo está terminado." />
 		<text name="tc_help_news_title" text="Quejas, protestas y buenas noticias" />
 		<text name="tc_help_news_1" text="No todo lo que sucede es malo." />
 		<text name="tc_help_news_2_title" text="Buenas noticias" />

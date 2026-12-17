@@ -2177,7 +2177,7 @@
 		<text name="tc_fallenTree_offerBody" text="The bad weather has brought trees down across the roads around Field %s: %s big beeches, by Fields %s, each one blocking a road. The council's highways team want them all cleared today and will pay %s. Take it on and each tree is marked on your map. Cut them up with a chainsaw and get them off the roads; the wood's yours to keep or sell. Turn it down and their own crew will deal with them, but they'll remember you didn't."/>
 		<text name="tc_verge_location" text="Verges near Field %s"/>
 		<text name="tc_verge_offerTitle" text="Verge cutting near Field %s"/>
-		<text name="tc_verge_offerBody" text="The verges near Field %s are due their cut: %s of road, both sides, drawn on your map. The council will pay %s if they're cut by the end of the month. Mow them yourself, with any mower; the cuttings can stay where they fall. %s at the council is waiting to hear from you."/>
+		<text name="tc_verge_offerBody" text="The verges near Field %s are due their cut: %s of road, both sides, drawn on your map. The council will pay %s if they're cut by the end of the month. Mow them yourself, with any mower; you needn't collect the cuttings, they're cleared away once it's done. %s at the council is waiting to hear from you."/>
 		<text name="tc_verge_hudText" text="%s, %s sections left"/>
 		<text name="tc_verge_sectionsValue" text="%s of %s"/>
 		<text name="tc_injury_title" text="%s hurt at work"/>
@@ -3039,7 +3039,7 @@
 		<text name="tc_help_clearing_5_title" text="Turning it down"/>
 		<text name="tc_help_clearing_5" text="The council and the farmers remember when you turn this kind of work down."/>
 		<text name="tc_help_clearing_6_title" text="Verge cutting"/>
-		<text name="tc_help_clearing_6" text="Every May and October the council offers the cutting of the verges along some of its roads. In multiplayer every company is offered it, and the first to accept gets the job. Each stretch is drawn on your map along its road, and turns green once it's cut. Mow it yourself, with any mower, by the end of the month; it pays by the metre of road."/>
+		<text name="tc_help_clearing_6" text="Every May and October the council offers the cutting of the verges along some of its roads. In multiplayer every company is offered it, and the first to accept gets the job. Each stretch is drawn on your map along its road, and turns green once it's cut. Mow it yourself, with any mower, by the end of the month; it pays by the metre of road. There's no need to collect the cuttings: they're cleared away once the job's done."/>
 		<text name="tc_help_news_title" text="Complaints, protests and good news"/>
 		<text name="tc_help_news_1" text="Not everything that happens is bad."/>
 		<text name="tc_help_news_2_title" text="Good news"/>

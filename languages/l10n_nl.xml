@@ -2169,7 +2169,7 @@
 		<text name="tc_fallenTree_offerBody" text="Door het slechte weer zijn er bomen omgevallen over de wegen rond Veld %s: %s grote beuken, bij Velden %s, die elk een weg blokkeren. Het wegenbouwteam van de gemeente wil ze vandaag allemaal opruimen en betaalt %s. Neem de klus aan en elke boom wordt op je kaart gemarkeerd. Zaag ze om met een kettingzaag en verwijder ze van de wegen; het hout is van jou om te houden of te verkopen. Weiger je de klus, dan zal hun eigen ploeg ze opruimen, maar ze zullen zich herinneren dat je het niet gedaan hebt." />
 		<text name="tc_verge_location" text="Bermen bij Veld %s" />
 		<text name="tc_verge_offerTitle" text="Bermen maaien bij Veld %s" />
-		<text name="tc_verge_offerBody" text="De bermen bij Veld %s moeten gemaaid worden: %s weg, aan beide kanten, ingetekend op je kaart. De gemeente betaalt %s als ze voor het eind van de maand gemaaid zijn. Maai ze zelf, met elke maaier; het maaisel mag blijven liggen. %s van de gemeente wacht op je antwoord." />
+		<text name="tc_verge_offerBody" text="De bermen bij Veld %s moeten gemaaid worden: %s weg, aan beide kanten, ingetekend op je kaart. De gemeente betaalt %s als ze voor het eind van de maand gemaaid zijn. Maai ze zelf, met elke maaier; het maaisel hoef je niet op te halen, het wordt na afloop opgeruimd. %s van de gemeente wacht op je antwoord." />
 		<text name="tc_verge_hudText" text="%s, nog %s stukken" />
 		<text name="tc_verge_sectionsValue" text="%s van %s" />
 		<text name="tc_injury_title" text="%s gewond op het werk" />
@@ -3029,7 +3029,7 @@
 		<text name="tc_help_clearing_5_title" text="Afwijzen" />
 		<text name="tc_help_clearing_5" text="De gemeente en de boeren onthouden het als je dit soort werk afwijst." />
 		<text name="tc_help_clearing_6_title" text="Bermen maaien" />
-		<text name="tc_help_clearing_6" text="Elke mei en oktober biedt de gemeente het maaien van de bermen langs een aantal van haar wegen aan. In multiplayer krijgt elk bedrijf het aangeboden, en wie het eerst accepteert krijgt de klus. Elk stuk staat op je kaart langs zijn weg en wordt groen zodra het gemaaid is. Maai het zelf, met elke maaier, voor het eind van de maand; je wordt per meter weg betaald." />
+		<text name="tc_help_clearing_6" text="Elke mei en oktober biedt de gemeente het maaien van de bermen langs een aantal van haar wegen aan. In multiplayer krijgt elk bedrijf het aangeboden, en wie het eerst accepteert krijgt de klus. Elk stuk staat op je kaart langs zijn weg en wordt groen zodra het gemaaid is. Maai het zelf, met elke maaier, voor het eind van de maand; je wordt per meter weg betaald. Het maaisel hoef je niet op te halen: het wordt opgeruimd zodra de klus klaar is." />
 		<text name="tc_help_news_title" text="Klachten, protesten en goed nieuws" />
 		<text name="tc_help_news_1" text="Niet alles wat er gebeurt is slecht." />
 		<text name="tc_help_news_2_title" text="Goed nieuws" />

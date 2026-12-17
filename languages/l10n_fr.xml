@@ -2169,7 +2169,7 @@
 		<text name="tc_fallenTree_offerBody" text="Le mauvais temps a fait tomber des arbres sur les routes autour du Champ %s : %s grands hêtres, près des Champs %s, chacun bloquant une route. L'équipe des routes du conseil municipal veut les dégager aujourd'hui et vous paiera %s. Acceptez la tâche ; chaque arbre est indiqué sur votre carte. Découpez-les à la tronçonneuse et dégagez les routes ; le bois est à vous, vous pouvez le garder ou le vendre. Refusez, et leur équipe s'en chargera, mais ils se souviendront que vous ne l'avez pas fait." />
 		<text name="tc_verge_location" text="Accotements près du champ %s" />
 		<text name="tc_verge_offerTitle" text="Fauchage des accotements près du champ %s" />
-		<text name="tc_verge_offerBody" text="Les accotements près du champ %s doivent être fauchés : %s de route, des deux côtés, tracés sur votre carte. La mairie paiera %s s'ils sont fauchés d'ici la fin du mois. Fauchez-les vous-même, avec n'importe quelle faucheuse ; l'herbe coupée peut rester sur place. %s, à la mairie, attend votre réponse." />
+		<text name="tc_verge_offerBody" text="Les accotements près du champ %s doivent être fauchés : %s de route, des deux côtés, tracés sur votre carte. La mairie paiera %s s'ils sont fauchés d'ici la fin du mois. Fauchez-les vous-même, avec n'importe quelle faucheuse ; inutile de ramasser l'herbe coupée, elle est enlevée une fois le travail fini. %s, à la mairie, attend votre réponse." />
 		<text name="tc_verge_hudText" text="%s, %s sections restantes" />
 		<text name="tc_verge_sectionsValue" text="%s sur %s" />
 		<text name="tc_injury_title" text="%s blessé au travail" />
@@ -3029,7 +3029,7 @@
 		<text name="tc_help_clearing_5_title" text="Refuser" />
 		<text name="tc_help_clearing_5" text="La mairie et les agriculteurs se souviennent quand vous refusez ce genre de travail." />
 		<text name="tc_help_clearing_6_title" text="Fauchage des accotements" />
-		<text name="tc_help_clearing_6" text="Chaque mai et chaque octobre, la mairie propose le fauchage des accotements le long de certaines de ses routes. En multijoueur, chaque entreprise se le voit proposer, et la première à accepter obtient le travail. Chaque tronçon est tracé sur votre carte le long de sa route et passe au vert une fois fauché. Fauchez-le vous-même, avec n'importe quelle faucheuse, avant la fin du mois ; c'est payé au mètre de route." />
+		<text name="tc_help_clearing_6" text="Chaque mai et chaque octobre, la mairie propose le fauchage des accotements le long de certaines de ses routes. En multijoueur, chaque entreprise se le voit proposer, et la première à accepter obtient le travail. Chaque tronçon est tracé sur votre carte le long de sa route et passe au vert une fois fauché. Fauchez-le vous-même, avec n'importe quelle faucheuse, avant la fin du mois ; c'est payé au mètre de route. Inutile de ramasser l'herbe coupée : elle est enlevée une fois le travail terminé." />
 		<text name="tc_help_news_title" text="Plaintes, protestations et bonnes nouvelles" />
 		<text name="tc_help_news_1" text="Tout n'est pas forcément négatif." />
 		<text name="tc_help_news_2_title" text="Bonnes nouvelles" />

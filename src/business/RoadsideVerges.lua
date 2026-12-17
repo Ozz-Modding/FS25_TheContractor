@@ -1,7 +1,8 @@
 -- 222: roadside verge cutting. On the first day of every May and October
 -- the local official (110) offers the council's verge cutting to every
--- company: a set of verge segments within AREA_RADIUS of one point, MIN_TOTAL
--- to MAX_TOTAL of road in all. One offer, a copy in each company's inbox
+-- company: a set of verge segments within AREA_RADIUS of one point, a total
+-- rolled from MIN_TARGET to MAX_TOTAL of road (down to MIN_TOTAL if no
+-- point has the total near it). One offer, a copy in each company's inbox
 -- (each an ordinary offered job of type roadsideVerge, the copies sharing
 -- verge.offerId); the first to accept takes it and the others' copies go
 -- (onJobAccepted). Paid RATE_PER_METRE of road, at least MIN_PAY, due by the
@@ -32,6 +33,10 @@
 -- sections' verge, out to its band's outer edge, nowhere else. The job's
 -- named field (the nearest to the area's middle) only says where it is
 -- (offField): never worked, protected, masked or circled for it.
+--
+-- Once it's done (onJobCompleted) the cuttings are tidied away: any grass
+-- windrow, fresh or dry, from the road's middle to CLEAR_MARGIN past each
+-- section's band, along each stretch and CLEAR_MARGIN past its ends.
 
 TheContractorRoadsideVerges = {}
 local TheContractorRoadsideVerges_mt = Class(TheContractorRoadsideVerges)
@@ -45,8 +50,10 @@ RV.NAMED_BODY_KEYS = { tc_verge_offerBody = true }
 -- Calendar months (TCCalendar.getMonth) with an offer on their first day.
 RV.OFFER_MONTHS = { [5] = true, [10] = true }
 
--- Metres of road.
+-- Metres of road. The total's rolled from MIN_TARGET to MAX_TOTAL; MIN_TOTAL
+-- is the least an offer settles for where no point has the total near it.
 RV.MIN_SEGMENT = 50
+RV.MIN_TARGET = 1000
 RV.MIN_TOTAL = 500
 RV.MAX_TOTAL = 2000
 RV.TOTAL_STEP = 50
@@ -86,6 +93,10 @@ RV.SECTIONS_PER_POLL = 6
 -- Metres past the band's outer edge, and past a section's ends, a mower's
 -- work area still works.
 RV.ACCESS_MARGIN = 1
+-- Metres past a band's outer edge, and past a stretch's ends, the
+-- cuttings are tidied away once the job's done (a mower throws its swath
+-- a little wider than it cuts).
+RV.CLEAR_MARGIN = 2
 -- The map marker's circle (metres).
 RV.SPOT_RADIUS = 20
 
@@ -282,10 +293,34 @@ function RV.getSegmentMiddle(segment)
     return point.x, point.z
 end
 
--- The total to aim for, MIN_TOTAL to MAX_TOTAL in TOTAL_STEP steps.
+-- The total to aim for, MIN_TARGET to MAX_TOTAL in TOTAL_STEP steps.
 function RV.rollTarget(random)
-    local steps = math.floor((RV.MAX_TOTAL - RV.MIN_TOTAL) / RV.TOTAL_STEP)
-    return RV.MIN_TOTAL + math.min(steps, math.floor((random or math.random)() * (steps + 1))) * RV.TOTAL_STEP
+    local steps = math.floor((RV.MAX_TOTAL - RV.MIN_TARGET) / RV.TOTAL_STEP)
+    return RV.MIN_TARGET + math.min(steps, math.floor((random or math.random)() * (steps + 1))) * RV.TOTAL_STEP
+end
+
+-- The area for an offer from the first CENTRE_TRIES of `centres` (in
+-- order): the first with the whole target, else the one coming nearest it
+-- (the earlier on a tie), so long as it's MIN_TOTAL (pickArea's floor).
+-- Returns the segments, their metres and the centre, or nil.
+function RV.pickBestArea(segments, centres, target)
+    local best = nil
+    for i = 1, math.min(RV.CENTRE_TRIES, #centres) do
+        local centre = centres[i]
+        local chosen, metres = RV.pickArea(segments, centre.x, centre.z, target)
+        if chosen ~= nil then
+            if metres >= target then
+                return chosen, metres, centre
+            end
+            if best == nil or metres > best.metres then
+                best = { chosen = chosen, metres = metres, centre = centre }
+            end
+        end
+    end
+    if best == nil then
+        return nil
+    end
+    return best.chosen, best.metres, best.centre
 end
 
 -- The middles to try, in order: shuffled, those at least AREA_RADIUS from
@@ -534,6 +569,149 @@ function RV.getSectionMiddle(section)
     return point.x, point.z
 end
 
+-- The ground to tidy once the job's done: for each stretch between a
+-- section's points and each side it covers with a band, a parallelogram
+-- { x0, z0, x1, z1, x2, z2 } (start, along to the end, across to the far
+-- edge) from the road's middle out to the wider end's band's outer edge
+-- plus CLEAR_MARGIN, CLEAR_MARGIN past both ends.
+function RV.getClearAreas(verge)
+    local areas = {}
+    local margin = RV.CLEAR_MARGIN
+    for _, section in ipairs(verge.sections) do
+        local points = section.points
+        for i = 1, #points - 1 do
+            local a, b = points[i], points[i + 1]
+            local dx, dz = b.x - a.x, b.z - a.z
+            local length = math.sqrt(dx * dx + dz * dz)
+            if length > 0.001 then
+                local ux, uz = dx / length, dz / length
+                local sx, sz = a.x - ux * margin, a.z - uz * margin
+                local ex, ez = b.x + ux * margin, b.z + uz * margin
+                for _, side in ipairs(RV.getSectionSides(section)) do
+                    local bandA, bandB = RV.getStretchBands(a, b, side)
+                    if bandA ~= nil then
+                        local reach = math.max(bandA.outer, bandB.outer) + margin
+                        -- Across as the cells are (the road's own direction).
+                        local nx, nz = -a.dirZ * side, a.dirX * side
+                        table.insert(areas, { x0 = sx, z0 = sz, x1 = ex, z1 = ez,
+                            x2 = sx + nx * reach, z2 = sz + nz * reach })
+                    end
+                end
+            end
+        end
+    end
+    return areas
+end
+
+-- The fill types tidied away: every grass crop's windrows, fresh and dry
+-- (TheContractorJobGeneration.getGrassWindrows), never anything else lying
+-- there.
+function RV.getCuttingFillTypes()
+    local fillTypes, seen = {}, {}
+    for _, fruitType in ipairs(g_fruitTypeManager:getFruitTypes() or {}) do
+        local windrows = TheContractorJobGeneration.getGrassWindrows(fruitType.index)
+        if windrows ~= nil then
+            for _, fillTypeIndex in ipairs({ windrows.fresh, windrows.dry }) do
+                if fillTypeIndex ~= nil and not seen[fillTypeIndex] then
+                    seen[fillTypeIndex] = true
+                    table.insert(fillTypes, fillTypeIndex)
+                end
+            end
+        end
+    end
+    return fillTypes
+end
+
+-- Engine side, replaced in the tests: one fill type's heap taken off a
+-- parallelogram, its litres. Not vanilla's removeFromGroundByArea, which
+-- clears the heap's type before its height with a filter on that type, so
+-- the height's never matched and nothing goes: here the height's cleared
+-- first, while the type still picks it out, then the type.
+local heapModifiers = nil
+function RV.removeHeap(area, fillTypeIndex)
+    local manager = g_densityMapHeightManager
+    if manager == nil or not manager:getIsValid() then
+        return 0
+    end
+    local heightType = manager:getDensityMapHeightTypeByFillTypeIndex(fillTypeIndex)
+    if heightType == nil then
+        return 0
+    end
+    if heapModifiers == nil then
+        local id = DensityMapHeightUtil.terrainDetailHeightId
+        local typeModifier = DensityMapModifier.new(id, DensityMapHeightUtil.typeFirstChannel,
+            DensityMapHeightUtil.typeNumChannels)
+        heapModifiers = {
+            height = DensityMapModifier.new(id, DensityMapHeightUtil.heightFirstChannel,
+                DensityMapHeightUtil.heightNumChannels),
+            type = typeModifier,
+            filter = DensityMapFilter.new(typeModifier),
+        }
+    end
+    local height, typeModifier, filter = heapModifiers.height, heapModifiers.type, heapModifiers.filter
+    filter:setValueCompareParams(DensityValueCompareType.EQUAL, heightType.index)
+    height:setParallelogramWorldCoords(area.x0, area.z0, area.x1, area.z1, area.x2, area.z2,
+        DensityCoordType.POINT_POINT_POINT)
+    typeModifier:setParallelogramWorldCoords(area.x0, area.z0, area.x1, area.z1, area.x2, area.z2,
+        DensityCoordType.POINT_POINT_POINT)
+    local density = height:executeSetWithStats(0, filter)
+    typeModifier:executeSet(0, filter)
+    return (density or 0) * manager:getMinValidLiterValue(fillTypeIndex)
+end
+
+-- Engine side, replaced in the tests: the fill type of a heap on a
+-- parallelogram (the first found), or nil for none.
+function RV.findHeapFillType(area)
+    local fillTypeIndex = DensityMapHeightUtil.getFillTypeAtArea(area.x0, area.z0, area.x1, area.z1, area.x2, area.z2)
+    if fillTypeIndex == nil or fillTypeIndex == FillType.UNKNOWN then
+        return nil
+    end
+    return fillTypeIndex
+end
+
+local function getFillTypeName(fillTypeIndex)
+    local name = g_fillTypeManager ~= nil and g_fillTypeManager:getFillTypeNameByIndex(fillTypeIndex) or nil
+    return name or tostring(fillTypeIndex)
+end
+
+-- Server: a verge job's cuttings tidied away. Returns what it did: the
+-- litres, the stretches, the fill types cleared and what lay there first
+-- (by fill type, stretches it was found on), for checking the ground's
+-- covered.
+function RV.tidyCuttings(job)
+    if job.verge == nil or DensityMapHeightUtil == nil then
+        return "no verge to tidy"
+    end
+    local areas = RV.getClearAreas(job.verge)
+    local fillTypes = RV.getCuttingFillTypes()
+    local found = {}
+    local removed = 0
+    for _, area in ipairs(areas) do
+        local lying = RV.findHeapFillType(area)
+        if lying ~= nil then
+            found[lying] = (found[lying] or 0) + 1
+        end
+        for _, fillTypeIndex in ipairs(fillTypes) do
+            removed = removed + RV.removeHeap(area, fillTypeIndex)
+        end
+    end
+    local names, foundText = {}, {}
+    for _, fillTypeIndex in ipairs(fillTypes) do
+        table.insert(names, getFillTypeName(fillTypeIndex))
+    end
+    for fillTypeIndex, count in pairs(found) do
+        table.insert(foundText, string.format("%s on %d", getFillTypeName(fillTypeIndex), count))
+    end
+    table.sort(foundText)
+    return string.format("%.0f l over %d stretches (clearing %s; lying there: %s)", removed, #areas,
+        #names > 0 and table.concat(names, ", ") or "none", #foundText > 0 and table.concat(foundText, ", ") or "nothing")
+end
+
+-- Server, from Jobs:completeJob: the job's cuttings tidied away.
+function RV:onJobCompleted(job)
+    TCLog.info("TheContractor: farm %d job %d: verge cuttings tidied, %s", job.farmId, job.id, RV.tidyCuttings(job))
+end
+
 -- The map marker: the middle of the undone section nearest (x, z) (the
 -- first undone one with no position), or the first section's once they're
 -- all done.
@@ -752,17 +930,14 @@ function RV:findVerge(random)
     end
     local target = RV.rollTarget(random)
     local centres = RV.getCentreOrder(segments, self.lastCentre, random)
-    for i = 1, math.min(RV.CENTRE_TRIES, #centres) do
-        local centre = centres[i]
-        local chosen, metres = RV.pickArea(segments, centre.x, centre.z, target)
-        if chosen ~= nil then
-            local sections = RV.splitSections(chosen)
-            for _, section in ipairs(sections) do
-                RV.classifySection(section, false)
-                section.done = RV.isSectionDone(section)
-            end
-            return { metres = metres, sections = sections, centre = centre, segmentCount = #chosen }
+    local chosen, metres, centre = RV.pickBestArea(segments, centres, target)
+    if chosen ~= nil then
+        local sections = RV.splitSections(chosen)
+        for _, section in ipairs(sections) do
+            RV.classifySection(section, false)
+            section.done = RV.isSectionDone(section)
         end
+        return { metres = metres, sections = sections, centre = centre, segmentCount = #chosen }
     end
     return nil, string.format("no %d m of verge within %d m of a point", RV.MIN_TOTAL, RV.AREA_RADIUS)
 end
@@ -1133,6 +1308,21 @@ function RV.registerConsoleCommands()
             end
             local text = g_currentMission.TheContractor.RoadsideVerges:makeOffer()
             return text
+        end,
+    })
+    TCConsole.register("debug", "vergeTidy", {
+        args = "",
+        description = "222: your verge job's cuttings tidied away now, as when it's done, and what lay there",
+        run = function(farmId, args)
+            if #args > 0 then
+                return false
+            end
+            for _, job in ipairs(g_currentMission.TheContractor.Jobs:getAllJobs(farmId)) do
+                if job.verge ~= nil and not job:isTerminal() then
+                    return string.format("vergeTidy: job %d, %s", job.id, RV.tidyCuttings(job))
+                end
+            end
+            return "vergeTidy: your farm has no verge job on"
         end,
     })
     TCConsole.register("debug", "vergeHere", {

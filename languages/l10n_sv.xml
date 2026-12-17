@@ -2169,7 +2169,7 @@
 		<text name="tc_fallenTree_offerBody" text="Det dåliga vädret har fällt träd över vägarna runt Fält %s: %s stora bokar, vid Fält %s, som alla blockerar en väg. Kommunens vägavdelning vill att alla träd ska röjas idag och kommer att betala %s. Ta itu med det så markeras varje träd på din karta. Såga upp dem med en motorsåg och ta bort dem från vägarna; virket är ditt att behålla eller sälja. Vänd ner det så tar deras eget team hand om dem, men de kommer ihåg att du inte gjorde det." />
 		<text name="tc_verge_location" text="Vägkanter vid Fält %s" />
 		<text name="tc_verge_offerTitle" text="Vägkantsslåtter vid Fält %s" />
-		<text name="tc_verge_offerBody" text="Vägkanterna vid Fält %s behöver slås: %s väg, båda sidor, inritade på din karta. Kommunen betalar %s om de är slagna innan månaden är slut. Slå dem själv, med valfri slåttermaskin; gräset får ligga kvar där det faller. %s på kommunen väntar på ditt svar." />
+		<text name="tc_verge_offerBody" text="Vägkanterna vid Fält %s behöver slås: %s väg, båda sidor, inritade på din karta. Kommunen betalar %s om de är slagna innan månaden är slut. Slå dem själv, med valfri slåttermaskin; gräset behöver du inte samla upp, det röjs bort när jobbet är klart. %s på kommunen väntar på ditt svar." />
 		<text name="tc_verge_hudText" text="%s, %s sträckor kvar" />
 		<text name="tc_verge_sectionsValue" text="%s av %s" />
 		<text name="tc_injury_title" text="%s skadad på jobbet" />
@@ -3029,7 +3029,7 @@
 		<text name="tc_help_clearing_5_title" text="Att tacka nej" />
 		<text name="tc_help_clearing_5" text="Kommunen och bönderna kommer ihåg när du tackar nej till den här typen av arbete." />
 		<text name="tc_help_clearing_6_title" text="Vägkantsslåtter" />
-		<text name="tc_help_clearing_6" text="Varje maj och oktober erbjuder kommunen slåtter av vägkanterna längs några av sina vägar. I flerspelarläge erbjuds alla företag uppdraget, och det första som tackar ja får det. Varje sträcka är inritad på din karta längs sin väg och blir grön när den är slagen. Slå den själv, med valfri slåttermaskin, innan månaden är slut; betalningen är per meter väg." />
+		<text name="tc_help_clearing_6" text="Varje maj och oktober erbjuder kommunen slåtter av vägkanterna längs några av sina vägar. I flerspelarläge erbjuds alla företag uppdraget, och det första som tackar ja får det. Varje sträcka är inritad på din karta längs sin väg och blir grön när den är slagen. Slå den själv, med valfri slåttermaskin, innan månaden är slut; betalningen är per meter väg. Gräset behöver du inte samla upp: det röjs bort när jobbet är klart." />
 		<text name="tc_help_news_title" text="Klagomål, protester och goda nyheter" />
 		<text name="tc_help_news_1" text="Allt som händer är inte dåligt." />
 		<text name="tc_help_news_2_title" text="Goda nyheter" />

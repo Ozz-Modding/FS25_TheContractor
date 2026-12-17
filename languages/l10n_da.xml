@@ -2169,7 +2169,7 @@
 		<text name="tc_fallenTree_offerBody" text="Det dårlige vejr har fældet træer på tværs af vejene omkring Mark %s: %s store bøgetræer ved Mark %s, der hver især blokerer en vej. Kommunens vejteam vil have dem alle ryddet i dag og vil betale %s. Tag det på, og hvert træ er markeret på dit kort. Skær dem op med en motorsav og få dem væk fra vejene; træet er dit at beholde eller sælge. Smid det ned, og deres eget mandskab vil tage sig af dem, men de vil huske, at du ikke gjorde det." />
 		<text name="tc_verge_location" text="Rabatter ved mark %s" />
 		<text name="tc_verge_offerTitle" text="Rabatslåning ved mark %s" />
-		<text name="tc_verge_offerBody" text="Rabatterne ved mark %s skal slås: %s vej, begge sider, tegnet ind på dit kort. Kommunen betaler %s, hvis de er slået inden månedens udgang. Slå dem selv, med en hvilken som helst skårlægger; det afslåede græs kan blive liggende. %s fra kommunen venter på dit svar." />
+		<text name="tc_verge_offerBody" text="Rabatterne ved mark %s skal slås: %s vej, begge sider, tegnet ind på dit kort. Kommunen betaler %s, hvis de er slået inden månedens udgang. Slå dem selv, med en hvilken som helst skårlægger; det afslåede græs skal du ikke samle op, det fjernes, når opgaven er færdig. %s fra kommunen venter på dit svar." />
 		<text name="tc_verge_hudText" text="%s, %s stykker tilbage" />
 		<text name="tc_verge_sectionsValue" text="%s af %s" />
 		<text name="tc_injury_title" text="%s skadet på arbejdet" />
@@ -3029,7 +3029,7 @@
 		<text name="tc_help_clearing_5_title" text="Afslag" />
 		<text name="tc_help_clearing_5" text="Kommunen og landmændene husker, når du afslår den slags arbejde." />
 		<text name="tc_help_clearing_6_title" text="Rabatslåning" />
-		<text name="tc_help_clearing_6" text="Hver maj og oktober tilbyder kommunen slåning af rabatterne langs nogle af sine veje. I multiplayer får alle firmaer tilbuddet, og det første, der siger ja, får opgaven. Hvert stykke er tegnet ind på dit kort langs sin vej og bliver grønt, når det er slået. Slå det selv, med en hvilken som helst skårlægger, inden månedens udgang; der betales pr. meter vej." />
+		<text name="tc_help_clearing_6" text="Hver maj og oktober tilbyder kommunen slåning af rabatterne langs nogle af sine veje. I multiplayer får alle firmaer tilbuddet, og det første, der siger ja, får opgaven. Hvert stykke er tegnet ind på dit kort langs sin vej og bliver grønt, når det er slået. Slå det selv, med en hvilken som helst skårlægger, inden månedens udgang; der betales pr. meter vej. Det afslåede græs skal du ikke samle op: det fjernes, når opgaven er færdig." />
 		<text name="tc_help_news_title" text="Klager, protester og gode nyheder" />
 		<text name="tc_help_news_1" text="Ikke alt, der sker, er dårligt." />
 		<text name="tc_help_news_2_title" text="Gode nyheder" />

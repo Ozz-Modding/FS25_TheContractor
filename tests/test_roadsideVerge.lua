@@ -1,7 +1,7 @@
 -- 222: the council's roadside verge cutting (TheContractorRoadsideVerges):
 -- which scanned verges count, segments and the area picked, sections, the
 -- cells measured and when a section and the job are done, where the job's
--- farm may mow, the price, the offer to every company (the first to accept
+-- farm may mow, the cuttings tidied once it's done, the price, the offer to every company (the first to accept
 -- takes it), when it's made, and the verge through the wire and a save.
 -- The roads are made up: a road along +x at z = 0, a sample every 10 m.
 
@@ -168,10 +168,35 @@ test("too little verge near the point is no area; a remainder under 50 m isn't t
     assertEquals(2, #chosen)
 end)
 
-test("the total is 500 m to 2 km in 50 m steps; the last area's middle is tried last", function()
+test("an offer takes the first point with the whole total, else the nearest it, down to the floor", function()
     setup()
     local RV = TheContractorRoadsideVerges
-    assertEquals(RV.MIN_TOTAL, RV.rollTarget(function() return 0 end))
+    -- 600 m round (0, 0), 900 m round (10000, 0), 1200 m round (20000, 0).
+    local segments = {
+        segmentAt(0, 600, 1),
+        segmentAt(10000, 900, 2),
+        segmentAt(20000, 1200, 3),
+    }
+    local at = function(x) return { x = x, z = 0 } end
+
+    local chosen, metres, centre = RV.pickBestArea(segments, { at(0), at(10000), at(20000) }, 1200)
+    assertEquals(1200, metres)
+    assertEquals(20000, centre.x)
+    assertEquals(3, chosen[1].splineIndex)
+
+    _, metres, centre = RV.pickBestArea(segments, { at(0), at(10000) }, 1200)
+    assertEquals(900, metres)
+    assertEquals(10000, centre.x)
+
+    local short = { segmentAt(0, 300, 1), segmentAt(10000, 450, 2) }
+    assertEquals(nil, RV.pickBestArea(short, { at(0), at(10000) }, 1200))
+end)
+
+test("the total is 1 km to 2 km in 50 m steps; the last area's middle is tried last", function()
+    setup()
+    local RV = TheContractorRoadsideVerges
+    assertTrue(RV.MIN_TOTAL < RV.MIN_TARGET, "the fallback floor is under the rolled range")
+    assertEquals(RV.MIN_TARGET, RV.rollTarget(function() return 0 end))
     assertEquals(RV.MAX_TOTAL, RV.rollTarget(function() return 0.9999 end))
     assertEquals(0, RV.rollTarget(function() return 0.37 end) % RV.TOTAL_STEP)
 
@@ -371,6 +396,66 @@ test("the marker's on the nearest section still to cut", function()
     assertEquals(20, RV.getSpotFor(v, nil, nil).x)
     v.sections[1].done, v.sections[2].done = true, true
     assertEquals(20, RV.getSpotFor(v, 200, 0).x)
+end)
+
+-- Tidying up ---------------------------------------------------------------------------
+
+test("once it's done, every grass windrow goes from the road's middle to past the band, nothing else", function()
+    local world = setup()
+    local RV = TheContractorRoadsideVerges
+    -- Grass's windrows are 10 (fresh) and 11 (dry); a second grass crop
+    -- shares the dry one; wheat has none.
+    local windrows = { [GRASS] = { fresh = 10, dry = 11 }, [3] = { fresh = 12, dry = 11 } }
+    TheContractorJobGeneration.getGrassWindrows = function(index) return windrows[index] end
+    g_fruitTypeManager.getFruitTypes = function()
+        return { { index = GRASS }, { index = WHEAT }, { index = 3 } }
+    end
+    local removed = {}
+    DensityMapHeightUtil = {}
+    RV.removeHeap = function(area, fillTypeIndex)
+        table.insert(removed, { area = area, fillTypeIndex = fillTypeIndex })
+        return 100
+    end
+    RV.findHeapFillType = function() return 10 end
+
+    -- Bands 4-7 m out on side 1 (+z) and -1 (-z), 0-20 m along.
+    local job = { id = 5, farmId = 1, verge = verge(3, 0, { -1, 1 }) }
+    local areas = RV.getClearAreas(job.verge)
+    -- Two stretches a side.
+    assertEquals(4, #areas)
+    local reach = 7 + RV.CLEAR_MARGIN
+    local sideZ = {}
+    for _, area in ipairs(areas) do
+        assertNear(0, area.z0, 0.001)
+        assertNear(area.x0, area.x2, 0.001)
+        assertNear(10 + 2 * RV.CLEAR_MARGIN, area.x1 - area.x0, 0.001)
+        sideZ[area.z2 > 0 and 1 or -1] = math.abs(area.z2)
+    end
+    assertNear(reach, sideZ[1], 0.001)
+    assertNear(reach, sideZ[-1], 0.001)
+    assertNear(-RV.CLEAR_MARGIN, areas[1].x0, 0.001)
+
+    TheContractorRoadsideVerges.new():onJobCompleted(job)
+    -- Each area once for each of the three windrows.
+    assertEquals(12, #removed)
+    local byType = {}
+    for _, call in ipairs(removed) do
+        byType[call.fillTypeIndex] = (byType[call.fillTypeIndex] or 0) + 1
+    end
+    assertEquals(4, byType[10])
+    assertEquals(4, byType[11])
+    assertEquals(4, byType[12])
+    assertEquals(nil, byType[WHEAT])
+end)
+
+test("tidying up only covers a section's own side", function()
+    setup()
+    local RV = TheContractorRoadsideVerges
+    local areas = RV.getClearAreas(verge(3, 0, { 1 }))
+    assertEquals(2, #areas)
+    for _, area in ipairs(areas) do
+        assertTrue(area.z2 > 0, "the side with verge")
+    end
 end)
 
 -- Price ---------------------------------------------------------------------------------

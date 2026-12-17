@@ -2169,7 +2169,7 @@
 		<text name="tc_fallenTree_offerBody" text="Vremea rea a doborât copaci de pe drumurile din jurul câmpului %s: %s fagi mari, lângă câmpurile %s, fiecare blocând un drum. Echipa de autostrăzi a consiliului vrea să fie defrișați astăzi și va plăti %s. Acceptă-l și fiecare copac va fi marcat pe harta ta. Taie-i cu un ferăstrău cu motoferăstrău și scoate-i de pe drumuri; lemnul este al tău, poți să-l păstrezi sau să-l vinzi. Refuză și propria lor echipă se va ocupa de ei, dar își vor aminti că tu nu ai făcut-o." />
 		<text name="tc_verge_location" text="Acostamente lângă câmpul %s" />
 		<text name="tc_verge_offerTitle" text="Cositul acostamentelor lângă câmpul %s" />
-		<text name="tc_verge_offerBody" text="Acostamentele de lângă câmpul %s trebuie cosite: %s de drum, pe ambele părți, marcate pe harta ta. Consiliul va plăti %s dacă sunt cosite până la sfârșitul lunii. Cosește-le tu, cu orice cositoare; iarba tăiată poate rămâne unde cade. %s de la consiliu așteaptă răspunsul tău." />
+		<text name="tc_verge_offerBody" text="Acostamentele de lângă câmpul %s trebuie cosite: %s de drum, pe ambele părți, marcate pe harta ta. Consiliul va plăti %s dacă sunt cosite până la sfârșitul lunii. Cosește-le tu, cu orice cositoare; nu trebuie să strângi iarba tăiată, e îndepărtată după terminarea lucrării. %s de la consiliu așteaptă răspunsul tău." />
 		<text name="tc_verge_hudText" text="%s, au mai rămas %s porțiuni" />
 		<text name="tc_verge_sectionsValue" text="%s din %s" />
 		<text name="tc_injury_title" text="%s rănit la muncă" />
@@ -3029,7 +3029,7 @@
 		<text name="tc_help_clearing_5_title" text="Refuzul" />
 		<text name="tc_help_clearing_5" text="Consiliul și fermierii își amintesc când refuzi acest tip de muncă." />
 		<text name="tc_help_clearing_6_title" text="Cositul acostamentelor" />
-		<text name="tc_help_clearing_6" text="În fiecare mai și octombrie, consiliul oferă cositul acostamentelor de-a lungul unora dintre drumurile sale. În multiplayer, oferta merge la fiecare firmă, iar prima care acceptă primește lucrarea. Fiecare porțiune apare pe hartă de-a lungul drumului ei și devine verde după ce e cosită. Cosește-o tu, cu orice cositoare, până la sfârșitul lunii; se plătește pe metru de drum." />
+		<text name="tc_help_clearing_6" text="În fiecare mai și octombrie, consiliul oferă cositul acostamentelor de-a lungul unora dintre drumurile sale. În multiplayer, oferta merge la fiecare firmă, iar prima care acceptă primește lucrarea. Fiecare porțiune apare pe hartă de-a lungul drumului ei și devine verde după ce e cosită. Cosește-o tu, cu orice cositoare, până la sfârșitul lunii; se plătește pe metru de drum. Nu trebuie să strângi iarba tăiată: e îndepărtată după ce lucrarea e gata." />
 		<text name="tc_help_news_title" text="Reclamații, proteste și vești bune" />
 		<text name="tc_help_news_1" text="Nu tot ce se întâmplă este rău." />
 		<text name="tc_help_news_2_title" text="Vești bune" />

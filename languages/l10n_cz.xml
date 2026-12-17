@@ -2169,7 +2169,7 @@
 		<text name="tc_fallenTree_offerBody" text="Špatné počasí srovnalo stromy na silnicích kolem pole %s: %s velké buky, u polí %s, každý blokuje silnici. Tým dálnic chce, aby byly dnes všechny vyklizeny, a zaplatí %s. Vezměte si to a každý strom bude označen na vaší mapě. Pořežte je motorovou pilou a odstraňte je ze silnic; dřevo je vaše, můžete si ho nechat nebo prodat. Ztlumte to a jejich vlastní četa se s nimi vypořádá, ale budou si pamatovat, že jste to neudělali vy." />
 		<text name="tc_verge_location" text="Krajnice u pole %s" />
 		<text name="tc_verge_offerTitle" text="Sečení krajnic u pole %s" />
-		<text name="tc_verge_offerBody" text="Krajnice u pole %s je potřeba posekat: %s silnice, po obou stranách, vyznačené na tvé mapě. Obec zaplatí %s, pokud budou posečené do konce měsíce. Poseč je sám, jakoukoli sekačkou; posečená tráva může zůstat ležet. %s z obce čeká na tvou odpověď." />
+		<text name="tc_verge_offerBody" text="Krajnice u pole %s je potřeba posekat: %s silnice, po obou stranách, vyznačené na tvé mapě. Obec zaplatí %s, pokud budou posečené do konce měsíce. Poseč je sám, jakoukoli sekačkou; posečenou trávu sbírat nemusíš, po dokončení se odklidí. %s z obce čeká na tvou odpověď." />
 		<text name="tc_verge_hudText" text="%s, zbývá úseků: %s" />
 		<text name="tc_verge_sectionsValue" text="%s z %s" />
 		<text name="tc_injury_title" text="%s zraněn v práci" />
@@ -3029,7 +3029,7 @@
 		<text name="tc_help_clearing_5_title" text="Odmítnutí" />
 		<text name="tc_help_clearing_5" text="Rada a farmáři si pamatují, když tento druh práce odmítnete." />
 		<text name="tc_help_clearing_6_title" text="Sečení krajnic" />
-		<text name="tc_help_clearing_6" text="Každý květen a říjen nabízí obec sečení krajnic podél některých svých silnic. Ve hře pro více hráčů ho dostane nabídnuto každá firma a zakázku získá ta, která ji přijme první. Každý úsek je vyznačený na mapě podél své silnice a po posečení zezelená. Poseč ho sám, jakoukoli sekačkou, do konce měsíce; platí se za metr silnice." />
+		<text name="tc_help_clearing_6" text="Každý květen a říjen nabízí obec sečení krajnic podél některých svých silnic. Ve hře pro více hráčů ho dostane nabídnuto každá firma a zakázku získá ta, která ji přijme první. Každý úsek je vyznačený na mapě podél své silnice a po posečení zezelená. Poseč ho sám, jakoukoli sekačkou, do konce měsíce; platí se za metr silnice. Posečenou trávu sbírat nemusíš: po dokončení zakázky se odklidí." />
 		<text name="tc_help_news_title" text="Stížnosti, protesty a dobré zprávy" />
 		<text name="tc_help_news_1" text="Ne všechno, co se stane, je špatné." />
 		<text name="tc_help_news_2_title" text="Dobré zprávy" />

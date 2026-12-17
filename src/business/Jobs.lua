@@ -2116,6 +2116,11 @@ function TheContractorJobs:completeJob(job, isForced, courseFinished)
         g_currentMission.TheContractor.CropSpill:onJobCompleted(job)
     end
 
+    -- 222: the verge's cuttings are tidied away.
+    if job.verge ~= nil then
+        g_currentMission.TheContractor.RoadsideVerges:onJobCompleted(job)
+    end
+
     -- 072: a joyrider plow job may lead to a grass sow job.
     if job.followOnSow then
         g_currentMission.TheContractor.Joyriders:onJobCompleted(job)
