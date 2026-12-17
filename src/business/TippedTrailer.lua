@@ -12,8 +12,9 @@
 --
 -- Odds are per job, from the hauler's haulage skill alone (getChance):
 -- CHANCE_AT_MIN_SKILL at 1 down to CHANCE_AT_MAX_SKILL at 10, no cooldown.
--- A hauler on about 40 harvest & haul jobs in two years tips one about once
--- in that time at skill 1, and about once in 16 years at 10.
+-- At about 20 harvest & haul jobs a year, a hauler tips one about once a
+-- year at skill 1 and about once every couple of years at 10: skill tilts
+-- the odds, but even the best hauler has one in them.
 --
 -- Both machines are damaged (vanilla damage, or an ADS breakdown, as 079's
 -- road accidents do it), the hauler's morale drops and the farm loses some
@@ -48,8 +49,8 @@ TheContractorTippedTrailer_mt = Class(TheContractorTippedTrailer)
 TheContractorTippedTrailer.EVENT_TYPE = "tippedTrailer"
 TheContractorTippedTrailer.MESSAGE_KIND = "tippedTrailer"
 
-TheContractorTippedTrailer.CHANCE_AT_MIN_SKILL = 0.025
-TheContractorTippedTrailer.CHANCE_AT_MAX_SKILL = 0.003
+TheContractorTippedTrailer.CHANCE_AT_MIN_SKILL = 0.06
+TheContractorTippedTrailer.CHANCE_AT_MAX_SKILL = 0.03
 
 -- Damage done (0-1, vanilla), or how far along an ADS breakdown starts.
 TheContractorTippedTrailer.TRAILER_DAMAGE_MIN = 0.30

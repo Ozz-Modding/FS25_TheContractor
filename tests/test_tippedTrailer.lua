@@ -374,25 +374,27 @@ end
 
 -- Odds --------------------------------------------------------------------------
 
-test("chance per job: 2.5% at haulage 1 down to 0.3% at 10, never outside that", function()
+test("chance per job: 6% at haulage 1 down to 3% at 10, never outside that", function()
     setup()
     local f = TheContractorTippedTrailer.getChance
-    assertNear(f(1), 0.025, 1e-9)
-    assertNear(f(10), 0.003, 1e-9)
-    assertNear(f(5.5), 0.014, 1e-9)
-    assertNear(f(0), 0.025, 1e-9, "clamped low")
-    assertNear(f(14), 0.003, 1e-9, "clamped high")
-    -- About 40 harvest & haul jobs in two years at skill 1 is about one.
-    assertTrue(40 * f(1) <= 1.0001, "at most about once in two years")
+    assertNear(f(1), 0.06, 1e-9)
+    assertNear(f(10), 0.03, 1e-9)
+    assertNear(f(5.5), 0.045, 1e-9)
+    assertNear(f(0), 0.06, 1e-9, "clamped low")
+    assertNear(f(14), 0.03, 1e-9, "clamped high")
+    -- About 20 harvest & haul jobs a year: at most about one a year at
+    -- skill 1, and at least one in two years at 10.
+    assertTrue(20 * f(1) <= 1.2001, "about once a year at worst")
+    assertTrue(40 * f(10) >= 1, "even the best hauler has one in them")
 end)
 
 test("the framework reads the hauler's skill, and nothing without a hired hauler", function()
     local world, tc = setup()
     local job = world:addHaulJob({ haulage = 1 })
     local definition = tc.RandomEvents:getEventType(TheContractorTippedTrailer.EVENT_TYPE)
-    assertNear(TheContractorRandomEvents.resolveJobChance(definition, 1, job), 0.025, 1e-9)
+    assertNear(TheContractorRandomEvents.resolveJobChance(definition, 1, job), 0.06, 1e-9)
     world.workers[2].skills.haulage = 10
-    assertNear(TheContractorRandomEvents.resolveJobChance(definition, 1, job), 0.003, 1e-9)
+    assertNear(TheContractorRandomEvents.resolveJobChance(definition, 1, job), 0.03, 1e-9)
     job.haulerWorkerId = nil
     assertEquals(TheContractorRandomEvents.resolveJobChance(definition, 1, job), 0)
     assertEquals(definition.cooldownPeriods, 0, "no cooldown")
