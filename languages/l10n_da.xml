@@ -2076,6 +2076,9 @@
 		<text name="tc_dieselTheft_siphonTitle" text="Maskiner stjålet natten over" />
 		<text name="tc_dieselTheft_siphonBody" text="Tyve kom ind på gården natten over og tømte dieselen fra %s af dine parkerede maskiner: cirka %s er væk. Den er blevet anmeldt til politiet, men der er ringe chance for at se den igen." />
 		<text name="tc_dieselTheft_notice" text="Diesel stjålet natten over: cirka %s" />
+		<text name="tc_dogFoiled_title" text="Ubudne gæster jaget væk" />
+		<text name="tc_dogFoiled_body" text="%s slog alarm i nat, og den, der listede rundt på gårdspladsen, stak af tomhændet. Intet er blevet taget." />
+		<text name="tc_dogFoiled_unnamed" text="Din hund" />
 		<text name="tc_goodNews_eventName" text="Gode nyheder" />
 		<text name="tc_goodNews_photoPosted_title" text="Ær, hvor den fortjener" />
 		<text name="tc_goodNews_photoPosted_body" text="Nogen har lagt et billede op af dit arbejde i den lokale landbrugsgruppe, og kommentarerne er fulde af ros. Du har opnået %s omdømme." />
@@ -3013,6 +3016,8 @@
 		<text name="tc_help_theft_3" text="Med Advanced Damage System er det mindre sandsynligt, at et køretøj udstyret med et tyverisikringssystem bliver stjålet, mere sandsynligt, at det bliver fundet, og det er billigere at forsikre." />
 		<text name="tc_help_theft_4_title" text="Dieseltyveri" />
 		<text name="tc_help_theft_4" text="Tyve kan tømme gårdens dieseltank eller tømme et par parkerede maskiner natten over. Den bliver fundet om morgenen, og dieselen er simpelthen væk." />
+		<text name="tc_help_theft_5_title" text="Vagthund" />
+		<text name="tc_help_theft_5" text="Et hundehus holder tyve væk. Maskiner parkeret inden for omkring 100 meter af det, og en dieseltank der, bliver langt sjældnere mål, og en gang imellem jager hunden ubudne gæster væk." />
 		<text name="tc_help_accidents_title" text="Ulykker og skader" />
 		<text name="tc_help_accidents_1" text="Når tingene går galt på et job, kan kunden eller en fremmed kræve erstatning fra dig. Med en ansvarsforsikring betaler du kun selvrisikoen." />
 		<text name="tc_help_accidents_2_title" text="Fejlslagne opgaver" />

@@ -2076,6 +2076,9 @@
 		<text name="tc_dieselTheft_siphonTitle" text="Utilaje sifonate peste noapte" />
 		<text name="tc_dieselTheft_siphonBody" text="Hoții au intrat în curte peste noapte și au sifonat motorina din %s dintre utilajele tale parcate: aproximativ %s dispărute. A fost raportat la poliție, dar sunt șanse mici să-l mai vedem." />
 		<text name="tc_dieselTheft_notice" text="Motorină furată peste noapte: aproximativ %s" />
+		<text name="tc_dogFoiled_title" text="Intruși alungați" />
+		<text name="tc_dogFoiled_body" text="%s a dat alarma în timpul nopții, iar cel care se furișa prin curte a fugit cu mâna goală. Nu s-a furat nimic." />
+		<text name="tc_dogFoiled_unnamed" text="Câinele tău" />
 		<text name="tc_goodNews_eventName" text="Vești bune" />
 		<text name="tc_goodNews_photoPosted_title" text="Merit acolo unde se cuvine" />
 		<text name="tc_goodNews_photoPosted_body" text="Cineva a postat o fotografie cu munca ta în cadrul grupului agricol local, iar comentariile sunt pline de laude. Ai câștigat %s reputație." />
@@ -3013,6 +3016,8 @@
 		<text name="tc_help_theft_3" text="Cu Sistemul Avansat de Daune, un vehicul echipat cu sistemul său antifurt are mai puține șanse să fie furat, este mai probabil să fie găsit și este mai ieftin de asigurat." />
 		<text name="tc_help_theft_4_title" text="Furt de motorină" />
 		<text name="tc_help_theft_4" text="Hoții pot goli rezervorul de motorină al curții sau pot sifona câteva mașini parcate peste noapte. Motorina este găsită dimineața, iar motorina pur și simplu dispare." />
+		<text name="tc_help_theft_5_title" text="Câine de pază" />
+		<text name="tc_help_theft_5" text="O cușcă de câine descurajează hoții. Utilajele parcate la cel mult aproximativ 100 de metri de ea și un rezervor de motorină de acolo sunt vizate mult mai rar, iar din când în când câinele alungă intrușii." />
 		<text name="tc_help_accidents_title" text="Accidente și daune" />
 		<text name="tc_help_accidents_1" text="Când lucrurile merg prost la o lucrare, clientul sau un străin vă poate da o cerere de despăgubire. Cu asigurarea de răspundere civilă publică, plătiți doar excesul." />
 		<text name="tc_help_accidents_2_title" text="Lucrări ratate" />

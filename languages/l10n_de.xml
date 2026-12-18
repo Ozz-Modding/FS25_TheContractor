@@ -2076,6 +2076,9 @@
 		<text name="tc_dieselTheft_siphonTitle" text="Maschinentanks nachts leergepumpt" />
 		<text name="tc_dieselTheft_siphonBody" text="Nachts haben Diebe Diesel aus %s abgestellten Maschinen abgesaugt. Etwa %s fehlen. Anzeige ist erstattet, eine Rückgabe unwahrscheinlich." />
 		<text name="tc_dieselTheft_notice" text="Nachts gestohlener Diesel: etwa %s" />
+		<text name="tc_dogFoiled_title" text="Eindringlinge vertrieben" />
+		<text name="tc_dogFoiled_body" text="%s hat in der Nacht angeschlagen, und wer auch immer über den Hof geschlichen ist, ist mit leeren Händen geflohen. Es wurde nichts gestohlen." />
+		<text name="tc_dogFoiled_unnamed" text="Dein Hund" />
 		<text name="tc_goodNews_eventName" text="Gute Nachrichten" />
 		<text name="tc_goodNews_photoPosted_title" text="Anerkennung für gute Arbeit" />
 		<text name="tc_goodNews_photoPosted_body" text="Ein Foto deiner Arbeit in der regionalen Landwirtschaftsgruppe erhält viel Lob. Dein Ruf steigt um %s." />
@@ -3013,6 +3016,8 @@
 		<text name="tc_help_theft_3" text="Mit ADS senkt eine eingebaute Diebstahlsicherung das Diebstahlrisiko und den Versicherungsbeitrag. Bei einem Diebstahl steigt die Chance, die Maschine wiederzufinden." />
 		<text name="tc_help_theft_4_title" text="Dieseldiebstahl" />
 		<text name="tc_help_theft_4" text="Nachts können Diebe den Hoftank leeren oder Diesel aus abgestellten Maschinen absaugen. Der Verlust fällt morgens auf. Der Kraftstoff ist weg." />
+		<text name="tc_help_theft_5_title" text="Wachhund" />
+		<text name="tc_help_theft_5" text="Eine Hundehütte schreckt Diebe ab. Maschinen, die im Umkreis von etwa 100 Metern abgestellt sind, und ein Dieseltank dort werden deutlich seltener zum Ziel, und ab und zu verjagt der Hund Eindringlinge." />
 		<text name="tc_help_accidents_title" text="Unfälle und Schadenersatz" />
 		<text name="tc_help_accidents_1" text="Bei Schäden im Einsatz können Kunden oder Dritte Ersatz fordern. Mit Betriebshaftpflicht zahlst du nur den Selbstbehalt." />
 		<text name="tc_help_accidents_2_title" text="Fehlerhafte Feldarbeit" />

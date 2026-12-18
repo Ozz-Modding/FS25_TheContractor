@@ -102,6 +102,7 @@ local function setup(daysPerPeriod)
     world:load("src/util/TCConsole.lua")
     world:load("src/business/Settings.lua")
     world:load("src/business/RandomEvents.lua")
+    world:load("src/util/TCDoghouse.lua")
     world:load("src/business/Theft.lua")
 
     TCRandomEventIncidentEvent = {
@@ -535,4 +536,82 @@ test("the tracker's messages: found by it, or it went dead", function()
     world:runUntilClosed()
     assertEquals(world.messages[1].bodyKey, "tc_theft_stolenBody", "unfitted: no mention")
     assertEquals(world.messages[2].bodyKey, "tc_theft_lostBody", "unfitted: no tracker")
+end)
+
+-- 223: the guard dog. Machines at x (z 0); the dog house at the origin.
+local function addDog(world)
+    getWorldTranslation = function(node)
+        return node.x, 0, node.z
+    end
+    local spawnNode = { x = 0, z = 0 }
+    local doghouse = { rootNode = spawnNode, dog = { name = "Rex" } }
+    function doghouse:getSpawnNode() return spawnNode end
+    function doghouse:getDog() return self.dog end
+    g_currentMission.getDoghouse = function(_, farmId)
+        return farmId == 1 and doghouse or nil
+    end
+    return doghouse
+end
+
+local function placeMachine(world, def, x)
+    local vehicle = world:addMachine(def)
+    vehicle.rootNode = { x = x, z = 0 }
+    return vehicle
+end
+
+test("223: a guarded vehicle counts less, the anti-theft system on top", function()
+    local world, tc = setup()
+    addDog(world)
+    placeMachine(world, { name = "yard", category = "TRACTORSM" }, 20)
+    placeMachine(world, { name = "yardFitted", category = "TRACTORSM", antiTheft = true }, 30)
+    placeMachine(world, { name = "farShed", category = "TRACTORSM" }, TCDoghouse.GUARD_RADIUS + 50)
+    local byName = {}
+    for _, candidate in ipairs(tc.Theft:getEligibleVehicles(1)) do
+        byName[candidate.vehicle.name] = candidate
+    end
+    assertNear(byName.yard.weight, 3 * TCDoghouse.GUARD_WEIGHT, 1e-9, "guarded")
+    assertTrue(byName.yard.guarded, "flagged guarded")
+    assertNear(byName.yardFitted.weight, 3 * TCDoghouse.GUARD_WEIGHT * TheContractorTheft.ANTI_THEFT_WEIGHT, 1e-9,
+        "guarded and fitted")
+    assertEquals(byName.farShed.weight, 3, "out of the dog's reach")
+    assertTrue(not byName.farShed.guarded, "not guarded")
+end)
+
+test("223: the rate falls with the guarded share of the fleet", function()
+    local world, tc = setup()
+    for i = 1, 4 do
+        placeMachine(world, { name = "tractor" .. i }, i <= 2 and 10 or 500)
+    end
+    -- Factor 0.5 + 4 / 20, no dog yet.
+    assertNear(tc.Theft:getRatePerPeriod(1), 0.02 * 0.7, 1e-9, "no dog house")
+    addDog(world)
+    assertNear(tc.Theft:getRatePerPeriod(1), 0.02 * 0.7 * (1 - TCDoghouse.DETERRENCE / 2), 1e-9, "half guarded")
+end)
+
+test("223: a guarded vehicle picked can be seen off: the dog's message and no incident or cooldown", function()
+    local world, tc = setup()
+    addDog(world)
+    local tractor = placeMachine(world, { name = "Fendt 724" }, 10)
+    TCDoghouse.forcedFoil = TCDoghouse.FOIL.ALWAYS
+    assertEquals(tc.RandomEvents:triggerEvent(1, "theft"), nil, "nothing taken")
+    assertEquals(next(tc.RandomEvents.incidents), nil, "no incident")
+    assertEquals(tc.RandomEvents:getCooldownLeft(1, "theft"), 0, "no cooldown")
+    assertTrue(not tc.Theft:isStolen(tractor.id), "still here")
+    assertEquals(#world.messages, 1, "one message")
+    assertEquals(world.messages[1].kind, TCDoghouse.MESSAGE_KIND, "the dog's")
+    assertEquals(world.messages[1].args[1], "Rex", "naming the dog")
+
+    TCDoghouse.forcedFoil = TCDoghouse.FOIL.NEVER
+    assertTrue(tc.RandomEvents:triggerEvent(1, "theft") ~= nil, "not seen off: stolen")
+    assertTrue(tc.Theft:isStolen(tractor.id), "gone")
+end)
+
+test("223: an unguarded vehicle is never seen off", function()
+    local world, tc = setup()
+    addDog(world)
+    local tractor = placeMachine(world, { name = "Fendt 724" }, TCDoghouse.GUARD_RADIUS + 1)
+    TCDoghouse.forcedFoil = TCDoghouse.FOIL.ALWAYS
+    assertTrue(tc.RandomEvents:triggerEvent(1, "theft") ~= nil, "stolen")
+    assertTrue(tc.Theft:isStolen(tractor.id), "gone")
+    assertEquals(world.messages[1].kind, TheContractorTheft.MESSAGE_KIND, "the theft's message, not the dog's")
 end)

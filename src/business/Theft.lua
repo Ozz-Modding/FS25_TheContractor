@@ -26,6 +26,12 @@
 -- it keeps enough risk that insuring a fitted fleet still makes sense.
 -- Whether it had one is judged on the day of the theft (data.antiTheft).
 --
+-- 223: a vehicle within the farm's dog's guard (TCDoghouse) counts
+-- TCDoghouse.GUARD_WEIGHT of its weight, the rate falls with the guarded
+-- share of the eligible vehicles (thieves can see a dog), and a guarded
+-- vehicle picked is seen off at TCDoghouse.FOIL_CHANCE: the dog's message
+-- and no incident.
+--
 -- The rate is per month (068): BASE_RATE_PER_PERIOD times a fleet factor
 -- from how many vehicles could be stolen, with a year's cooldown per farm.
 --
@@ -325,7 +331,7 @@ function TheContractorTheft.isInUse(vehicle)
 end
 
 -- The farm's vehicles that could be stolen right now, each with its weight
--- (096: less with an anti-theft system).
+-- (096: less with an anti-theft system; 223: less by the dog, guarded).
 function TheContractorTheft:getEligibleVehicles(farmId)
     local result = {}
     local jobVehicleIds = TheContractorTheft.getJobVehicleIds()
@@ -338,7 +344,12 @@ function TheContractorTheft:getEligibleVehicles(farmId)
             local categoryName = TCEquipmentClass.getCategory(vehicle)
             local weight = categoryName ~= nil and TheContractorTheft.CATEGORY_WEIGHTS[categoryName] or nil
             local share = TheContractorTheft.hasAntiTheft(vehicle) and TheContractorTheft.ANTI_THEFT_WEIGHT or 1
-            table.insert(result, { vehicle = vehicle, weight = (weight or TheContractorTheft.DEFAULT_WEIGHT) * share })
+            local guarded = TCDoghouse.isVehicleGuarded(farmId, vehicle)
+            if guarded then
+                share = share * TCDoghouse.GUARD_WEIGHT
+            end
+            table.insert(result, { vehicle = vehicle, guarded = guarded,
+                weight = (weight or TheContractorTheft.DEFAULT_WEIGHT) * share })
         end
     end
     return result
@@ -350,13 +361,21 @@ function TheContractorTheft.getFleetFactor(eligibleCount)
         TheContractorTheft.FLEET_FACTOR_BASE + eligibleCount / TheContractorTheft.FLEET_FACTOR_DIVISOR)
 end
 
--- Expected thefts a month (068), nothing if there's nothing to steal.
+-- Expected thefts a month (068), nothing if there's nothing to steal; less
+-- the more of it the dog guards (223).
 function TheContractorTheft:getRatePerPeriod(farmId)
     local eligible = self:getEligibleVehicles(farmId)
     if #eligible == 0 then
         return 0
     end
-    return TheContractorTheft.BASE_RATE_PER_PERIOD * TheContractorTheft.getFleetFactor(#eligible)
+    local guarded = 0
+    for _, candidate in ipairs(eligible) do
+        if candidate.guarded then
+            guarded = guarded + 1
+        end
+    end
+    return TheContractorTheft.BASE_RATE_PER_PERIOD * TheContractorTheft.getFleetFactor(#eligible) *
+        TCDoghouse.getRateFactor(guarded / #eligible)
 end
 
 -- roll (0-1) picks by weight.
@@ -378,10 +397,15 @@ function TheContractorTheft.pickWeighted(candidates, roll)
     return candidates[#candidates]
 end
 
--- canTrigger (068): the incident's starting data, or nil.
+-- canTrigger (068): the incident's starting data, or nil. 223: nil too
+-- when the dog sees the thieves off.
 function TheContractorTheft:pickVehicle(farmId)
     local picked = TheContractorTheft.pickWeighted(self:getEligibleVehicles(farmId), math.random())
     if picked == nil then
+        return nil
+    end
+    if picked.guarded and TCDoghouse.isFoiled(math.random()) then
+        TCDoghouse.postFoiled(farmId, TheContractorTheft.EVENT_TYPE)
         return nil
     end
     local vehicle = picked.vehicle

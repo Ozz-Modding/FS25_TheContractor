@@ -18,6 +18,13 @@
 -- incident's data. No cooldown: it can strike twice in quick succession.
 -- No state of its own (like Joyriders, nothing to save or stream): vanilla
 -- syncs and saves the fill levels.
+--
+-- 223: the farm's dog (TCDoghouse) guards what's near its kennel. The rate
+-- falls with the guarded share of what thieves would come for (the tank
+-- version's share if the tank's guarded, the siphon version's by its
+-- guarded machines), siphoning takes the unguarded machines first, and a
+-- guarded target (the tank, or only guarded machines to siphon) is seen off
+-- at TCDoghouse.FOIL_CHANCE: the dog's message and no incident.
 
 TheContractorDieselTheft = {}
 TheContractorDieselTheft_mt = Class(TheContractorDieselTheft)
@@ -112,7 +119,7 @@ function TheContractorDieselTheft.getTank(farmId)
 end
 
 -- The farm's parked machines that could be siphoned: { vehicle,
--- fillUnitIndex, level }...
+-- fillUnitIndex, fillType, level, guarded (223) }...
 function TheContractorDieselTheft:getSiphonable(farmId)
     local result = {}
     if self.theft == nil then
@@ -125,25 +132,52 @@ function TheContractorDieselTheft:getSiphonable(farmId)
             local level = vehicle:getFillUnitFillLevel(consumer.fillUnitIndex) or 0
             if level >= TheContractorDieselTheft.SIPHON_MIN_LITERS then
                 table.insert(result, { vehicle = vehicle, fillUnitIndex = consumer.fillUnitIndex,
-                    fillType = consumer.fillType, level = level })
+                    fillType = consumer.fillType, level = level,
+                    guarded = TCDoghouse.isVehicleGuarded(farmId, vehicle) })
             end
         end
     end
     return result
 end
 
+local function countGuarded(candidates)
+    local count = 0
+    for _, candidate in ipairs(candidates) do
+        if candidate.guarded then
+            count = count + 1
+        end
+    end
+    return count
+end
+
+-- 223: how much (0-1) of what thieves would come for the dog guards.
+function TheContractorDieselTheft:getGuardedShare(farmId)
+    local storage = TheContractorDieselTheft.getTank(farmId)
+    local tankShare = storage ~= nil and TCDoghouse.isNodeGuarded(farmId, storage.rootNode) and 1 or 0
+    local siphonable = self:getSiphonable(farmId)
+    local siphonShare = #siphonable > 0 and countGuarded(siphonable) / #siphonable or 0
+    if storage ~= nil and #siphonable > 0 then
+        return TheContractorDieselTheft.TANK_CHANCE * tankShare + (1 - TheContractorDieselTheft.TANK_CHANCE) * siphonShare
+    elseif storage ~= nil then
+        return tankShare
+    end
+    return siphonShare
+end
+
 function TheContractorDieselTheft:getRatePerPeriod(farmId)
     if TheContractorDieselTheft.getTank(farmId) == nil and #self:getSiphonable(farmId) == 0 then
         return 0
     end
-    return TheContractorDieselTheft.RATE_PER_PERIOD
+    return TheContractorDieselTheft.RATE_PER_PERIOD * TCDoghouse.getRateFactor(self:getGuardedShare(farmId))
 end
 
--- canTrigger (068): { variant }, or nil with nothing to take. roll (0-1)
--- picks when both are possible.
+-- canTrigger (068): { variant }, or nil with nothing to take, or (223) when
+-- the dog sees the thieves off. roll (0-1) picks when both are possible.
 function TheContractorDieselTheft:pickVariant(farmId, roll)
-    local hasTank = TheContractorDieselTheft.getTank(farmId) ~= nil
-    local canSiphon = #self:getSiphonable(farmId) > 0
+    local storage = TheContractorDieselTheft.getTank(farmId)
+    local siphonable = self:getSiphonable(farmId)
+    local hasTank = storage ~= nil
+    local canSiphon = #siphonable > 0
     local variant = nil
     if hasTank and canSiphon then
         variant = roll < TheContractorDieselTheft.TANK_CHANCE and TheContractorDieselTheft.VARIANT.TANK or
@@ -153,7 +187,21 @@ function TheContractorDieselTheft:pickVariant(farmId, roll)
     elseif canSiphon then
         variant = TheContractorDieselTheft.VARIANT.SIPHON
     end
-    return variant ~= nil and { variant = variant } or nil
+    if variant == nil then
+        return nil
+    end
+
+    local guarded
+    if variant == TheContractorDieselTheft.VARIANT.TANK then
+        guarded = TCDoghouse.isNodeGuarded(farmId, storage.rootNode)
+    else
+        guarded = countGuarded(siphonable) == #siphonable
+    end
+    if guarded and TCDoghouse.isFoiled(math.random()) then
+        TCDoghouse.postFoiled(farmId, TheContractorDieselTheft.EVENT_TYPE)
+        return nil
+    end
+    return { variant = variant }
 end
 
 -- Taking it (server) ----------------------------------------------------------------
@@ -176,9 +224,16 @@ function TheContractorDieselTheft:siphonVehicles(farmId)
     local wanted = math.random(TheContractorDieselTheft.SIPHON_MIN_VEHICLES,
         TheContractorDieselTheft.SIPHON_MAX_VEHICLES)
 
+    -- 223: the unguarded machines first, each lot in a random order.
+    local unguarded, guarded = {}, {}
+    for _, candidate in ipairs(candidates) do
+        table.insert(candidate.guarded and guarded or unguarded, candidate)
+    end
+
     local taken, count = 0, 0
-    while #candidates > 0 and count < wanted do
-        local candidate = table.remove(candidates, math.random(1, #candidates))
+    while (#unguarded > 0 or #guarded > 0) and count < wanted do
+        local from = #unguarded > 0 and unguarded or guarded
+        local candidate = table.remove(from, math.random(1, #from))
         local share = randomBetween(TheContractorDieselTheft.SIPHON_SHARE_MIN,
             TheContractorDieselTheft.SIPHON_SHARE_MAX)
         local applied = candidate.vehicle:addFillUnitFillLevel(farmId, candidate.fillUnitIndex,

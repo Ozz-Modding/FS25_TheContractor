@@ -2076,6 +2076,9 @@
 		<text name="tc_dieselTheft_siphonTitle" text="Koneet imettiin yön aikana" />
 		<text name="tc_dieselTheft_siphonBody" text="Varkaat pääsivät pihalle yön aikana ja imeivät dieselin %s pysäköidyistä koneistasi: noin %s poissa. Se on ilmoitettu poliisille, mutta on epätodennäköistä, että sitä nähdään uudelleen." />
 		<text name="tc_dieselTheft_notice" text="Diesel varastettiin yön aikana: noin %s" />
+		<text name="tc_dogFoiled_title" text="Tunkeilijat karkotettu" />
+		<text name="tc_dogFoiled_body" text="%s nosti yöllä hälytyksen, ja pihalla hiiviskellyt pakeni tyhjin käsin. Mitään ei viety." />
+		<text name="tc_dogFoiled_unnamed" text="Koirasi" />
 		<text name="tc_goodNews_eventName" text="Hyviä uutisia" />
 		<text name="tc_goodNews_photoPosted_title" text="Kunnia sille, kenelle se kuuluu" />
 		<text name="tc_goodNews_photoPosted_body" text="Joku on julkaissut kuvan työstäsi paikallisessa maatalousryhmässä, ja kommentit ovat täynnä kiitosta. Sait %s mainetta." />
@@ -3013,6 +3016,8 @@
 		<text name="tc_help_theft_3" text="Edistyneen vauriojärjestelmän ansiosta varkaudenestojärjestelmällä varustettu ajoneuvo varastetaan harvemmin, löydetään todennäköisemmin ja sen vakuuttaminen on halvempaa." />
 		<text name="tc_help_theft_4_title" text="Dieselvarkaus" />
 		<text name="tc_help_theft_4" text="Varkaat saattavat tyhjentää pihan dieselsäiliön tai imeä muutaman pysäköidyn koneen yön aikana. Jos se löytyy aamulla, diesel on yksinkertaisesti loppu." />
+		<text name="tc_help_theft_5_title" text="Vahtikoira" />
+		<text name="tc_help_theft_5" text="Koirankoppi pitää varkaat loitolla. Noin 100 metrin säteelle siitä pysäköidyt koneet ja siellä oleva dieselsäiliö joutuvat paljon harvemmin kohteeksi, ja silloin tällöin koira ajaa tunkeilijat pois." />
 		<text name="tc_help_accidents_title" text="Onnettomuudet ja korvausvaatimukset" />
 		<text name="tc_help_accidents_1" text="Kun työssä menee pieleen, asiakas tai tuntematon voi tehdä sinulta korvausvaatimuksen. Vastuuvakuutuksessa maksat vain omavastuun." />
 		<text name="tc_help_accidents_2_title" text="Mönkityt työt" />

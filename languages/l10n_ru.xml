@@ -2084,6 +2084,9 @@
 		<text name="tc_dieselTheft_siphonTitle" text="Ночью слили топливо из машин"/>
 		<text name="tc_dieselTheft_siphonBody" text="Ночью воры проникли во двор и слили дизель из ваших стоящих машин (%s): пропало около %s. В полицию заявлено, но шансов вернуть мало."/>
 		<text name="tc_dieselTheft_notice" text="Ночью украден дизель: около %s"/>
+		<text name="tc_dogFoiled_title" text="Незваные гости прогнаны"/>
+		<text name="tc_dogFoiled_body" text="%s ночью поднял тревогу, и тот, кто крался по двору, сбежал ни с чем. Ничего не пропало."/>
+		<text name="tc_dogFoiled_unnamed" text="Ваша собака"/>
 		<text name="tc_goodNews_eventName" text="Хорошие новости"/>
 		<text name="tc_goodNews_photoPosted_title" text="Заслуженная похвала"/>
 		<text name="tc_goodNews_photoPosted_body" text="Кто-то выложил фото вашей работы в местной фермерской группе, и комментарии полны похвал. Вы получили %s репутации."/>
@@ -3023,6 +3026,8 @@
 		<text name="tc_help_theft_3" text="С Advanced Damage System машину с его противоугонной системой реже крадут, чаще находят, и её страховка дешевле."/>
 		<text name="tc_help_theft_4_title" text="Кража дизеля"/>
 		<text name="tc_help_theft_4" text="Ночью воры могут слить дизельный бак во дворе или топливо из нескольких стоящих машин. Это обнаруживается утром, и дизель просто пропадает."/>
+		<text name="tc_help_theft_5_title" text="Сторожевая собака"/>
+		<text name="tc_help_theft_5" text="Будка с собакой отпугивает воров. Машины, стоящие в пределах примерно 100 метров от неё, и дизельный бак там гораздо реже становятся целью, а иногда собака прогоняет незваных гостей."/>
 		<text name="tc_help_accidents_title" text="Аварии и претензии"/>
 		<text name="tc_help_accidents_1" text="Когда на заказе что-то идёт не так, заказчик или посторонний может подать претензию. Со страхованием гражданской ответственности вы платите только франшизу."/>
 		<text name="tc_help_accidents_2_title" text="Испорченные заказы"/>

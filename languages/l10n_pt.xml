@@ -2076,6 +2076,9 @@
 		<text name="tc_dieselTheft_siphonTitle" text="Máquinas furtadas durante a noite" />
 		<text name="tc_dieselTheft_siphonBody" text="Ladrões invadiram o pátio durante a noite e furtaram o diesel de %s de suas máquinas estacionadas: cerca de %s sumiram. O caso foi reportado à polícia, mas há pouca chance de recuperá-las." />
 		<text name="tc_dieselTheft_notice" text="Diesel furtado durante a noite: cerca de %s" />
+		<text name="tc_dogFoiled_title" text="Intrusos afugentados" />
+		<text name="tc_dogFoiled_body" text="%s deu o alarme durante a noite e quem rondava o pátio fugiu de mãos vazias. Nada foi levado." />
+		<text name="tc_dogFoiled_unnamed" text="O seu cão" />
 		<text name="tc_goodNews_eventName" text="Boas notícias" />
 		<text name="tc_goodNews_photoPosted_title" text="Reconhecimento merecido" />
 		<text name="tc_goodNews_photoPosted_body" text="Alguém publicou uma foto do seu trabalho no grupo de agricultura local, e os comentários estão cheios de elogios. Você ganhou %s de reputação." />
@@ -3013,6 +3016,8 @@
 		<text name="tc_help_theft_3" text="Com o Sistema Avançado de Danos, um veículo equipado com seu sistema antifurto tem menos probabilidade de ser roubado, mais probabilidade de ser encontrado e o seguro é mais barato." />
 		<text name="tc_help_theft_4_title" text="Roubo de diesel" />
 		<text name="tc_help_theft_4" text="Ladrões podem drenar o tanque de diesel do pátio ou furtar o diesel de algumas máquinas estacionadas durante a noite. O veículo é encontrado pela manhã e o diesel simplesmente desapareceu." />
+		<text name="tc_help_theft_5_title" text="Cão de guarda" />
+		<text name="tc_help_theft_5" text="Uma casota de cão afasta os ladrões. As máquinas estacionadas a cerca de 100 metros dela, e um tanque de diesel ali, têm muito menos probabilidade de ser alvo, e de vez em quando o cão afugenta os intrusos." />
 		<text name="tc_help_accidents_title" text="Acidentes e sinistros" />
 		<text name="tc_help_accidents_1" text="Quando algo dá errado em um trabalho, o cliente ou um estranho pode entrar com uma ação contra você. Com o seguro de responsabilidade civil, você paga apenas a franquia." />
 		<text name="tc_help_accidents_2_title" text="Trabalhos malfeitos" />

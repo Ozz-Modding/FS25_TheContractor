@@ -82,6 +82,7 @@ local function setup(daysPerPeriod)
     world:load("src/business/Overheads.lua")
     world:load("src/business/RandomEvents.lua")
     world:load("src/business/MachineryInsurance.lua")
+    world:load("src/util/TCDoghouse.lua")
     world:load("src/business/Theft.lua")
 
     TCRandomEventIncidentEvent = { new = function() return {} end }

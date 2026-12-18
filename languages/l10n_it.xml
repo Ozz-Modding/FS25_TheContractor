@@ -2076,6 +2076,9 @@
 		<text name="tc_dieselTheft_siphonTitle" text="Macchinari rubati durante la notte" />
 		<text name="tc_dieselTheft_siphonBody" text="Dei ladri si sono introdotti nel piazzale durante la notte e hanno rubato il gasolio da %s dei vostri macchinari parcheggiati: circa %s spariti. Il furto è stato segnalato alla polizia, ma ci sono poche possibilità di rivederlo." />
 		<text name="tc_dieselTheft_notice" text="Gasolio rubato durante la notte: circa %s" />
+		<text name="tc_dogFoiled_title" text="Intrusi messi in fuga" />
+		<text name="tc_dogFoiled_body" text="%s ha dato l'allarme durante la notte e chi si aggirava nel cortile è scappato a mani vuote. Non è stato rubato nulla." />
+		<text name="tc_dogFoiled_unnamed" text="Il tuo cane" />
 		<text name="tc_goodNews_eventName" text="Buone notizie" />
 		<text name="tc_goodNews_photoPosted_title" text="Riconoscimento al merito" />
 		<text name="tc_goodNews_photoPosted_body" text="Qualcuno ha pubblicato una foto del vostro lavoro nel gruppo agricolo locale e i commenti sono pieni di elogi. Avete guadagnato %s punti reputazione." />
@@ -3013,6 +3016,8 @@
 		<text name="tc_help_theft_3" text="Grazie al sistema Advanced Damage System, un veicolo dotato di questo sistema antifurto ha meno probabilità di essere rubato, maggiori probabilità di essere ritrovato e costi assicurativi inferiori." />
 		<text name="tc_help_theft_4_title" text="Furto di gasolio" />
 		<text name="tc_help_theft_4" text="I ladri potrebbero svuotare il serbatoio del gasolio del deposito o prelevare gasolio da alcune macchine parcheggiate durante la notte. Il veicolo viene ritrovato al mattino e il gasolio è semplicemente sparito." />
+		<text name="tc_help_theft_5_title" text="Cane da guardia" />
+		<text name="tc_help_theft_5" text="Una cuccia scoraggia i ladri. Le macchine parcheggiate entro circa 100 metri e un serbatoio di gasolio lì vicino sono presi di mira molto meno spesso, e ogni tanto il cane mette in fuga gli intrusi." />
 		<text name="tc_help_accidents_title" text="Incidenti e richieste di risarcimento" />
 		<text name="tc_help_accidents_1" text="Quando qualcosa va storto durante un lavoro, il cliente o un estraneo potrebbero presentare una richiesta di risarcimento danni. Con l'assicurazione di responsabilità civile, paghi solo la franchigia." />
 		<text name="tc_help_accidents_2_title" text="Lavori eseguiti male" />

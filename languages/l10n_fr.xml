@@ -2076,6 +2076,9 @@
 		<text name="tc_dieselTheft_siphonTitle" text="Machines siphonnées pendant la nuit" />
 		<text name="tc_dieselTheft_siphonBody" text="Des voleurs se sont introduits dans votre cour pendant la nuit et ont siphonné le diesel de %s de vos machines stationnées : environ %s ont disparu. Le vol a été signalé à la police, mais il y a peu de chances de le revoir." />
 		<text name="tc_dieselTheft_notice" text="Diesel volé pendant la nuit : environ %s" />
+		<text name="tc_dogFoiled_title" text="Intrus mis en fuite" />
+		<text name="tc_dogFoiled_body" text="%s a donné l'alerte cette nuit, et la personne qui rôdait dans la cour s'est enfuie les mains vides. Rien n'a été volé." />
+		<text name="tc_dogFoiled_unnamed" text="Votre chien" />
 		<text name="tc_goodNews_eventName" text="Bonne nouvelle" />
 		<text name="tc_goodNews_photoPosted_title" text="Félicitations" />
 		<text name="tc_goodNews_photoPosted_body" text="Quelqu'un a publié une photo de votre travail dans le groupe agricole local, et les commentaires sont élogieux. Vous avez gagné %s de réputation." />
@@ -3013,6 +3016,8 @@
 		<text name="tc_help_theft_3" text="Grâce au système antivol Advanced Damage System, un véhicule équipé de ce système a moins de chances d'être volé, plus de chances d'être retrouvé et son assurance est moins chère." />
 		<text name="tc_help_theft_4_title" text="Vol de diesel" />
 		<text name="tc_help_theft_4" text="Des voleurs peuvent vider la cuve à diesel d'un dépôt ou siphonner le carburant de plusieurs machines stationnées pendant la nuit. Le lendemain matin, le diesel a tout simplement disparu." />
+		<text name="tc_help_theft_5_title" text="Chien de garde" />
+		<text name="tc_help_theft_5" text="Une niche dissuade les voleurs. Les machines garées à moins d'environ 100 mètres, et une cuve de gazole à cet endroit, sont bien moins souvent visées, et de temps en temps le chien met les intrus en fuite." />
 		<text name="tc_help_accidents_title" text="Accidents et sinistres" />
 		<text name="tc_help_accidents_1" text="En cas de problème sur un chantier, un client ou un tiers peut porter plainte contre vous. Avec une assurance responsabilité civile, vous ne payez que la franchise." />
 		<text name="tc_help_accidents_2_title" text="Travaux bâclés" />

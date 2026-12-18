@@ -2076,6 +2076,9 @@
 		<text name="tc_dieselTheft_siphonTitle" text="Machines 's nachts leeggezogen" />
 		<text name="tc_dieselTheft_siphonBody" text="Dieven hebben 's nachts het erf betreden en de diesel uit %s van uw geparkeerde machines afgetapt: ongeveer %s verdwenen. Het is bij de politie gemeld, maar de kans dat we het terugzien is klein." />
 		<text name="tc_dieselTheft_notice" text="Diesel 's nachts gestolen: ongeveer %s" />
+		<text name="tc_dogFoiled_title" text="Indringers verjaagd" />
+		<text name="tc_dogFoiled_body" text="%s sloeg vannacht alarm en wie er over het erf sloop, is met lege handen gevlucht. Er is niets meegenomen." />
+		<text name="tc_dogFoiled_unnamed" text="Je hond" />
 		<text name="tc_goodNews_eventName" text="Goed nieuws" />
 		<text name="tc_goodNews_photoPosted_title" text="Lof waar lof verschuldigd is" />
 		<text name="tc_goodNews_photoPosted_body" text="Iemand heeft een foto van uw werk in de lokale boerengroep geplaatst en de reacties zijn vol lof. U heeft %s reputatiepunten verdiend." />
@@ -3013,6 +3016,8 @@
 		<text name="tc_help_theft_3" text="Met een geavanceerd schadesysteem is de kans kleiner dat een voertuig wordt gestolen, is de kans groter dat het wordt teruggevonden en is de verzekering goedkoper." />
 		<text name="tc_help_theft_4_title" text="Dieseldiefstal" />
 		<text name="tc_help_theft_4" text="Dieven kunnen 's nachts de dieseltank van het terrein leegpompen of een paar geparkeerde machines aftappen. De volgende ochtend wordt het gevonden en is de diesel verdwenen." />
+		<text name="tc_help_theft_5_title" text="Waakhond" />
+		<text name="tc_help_theft_5" text="Een hondenhok schrikt dieven af. Machines die binnen ongeveer 100 meter ervan geparkeerd staan, en een dieseltank daar, worden veel minder vaak doelwit, en af en toe jaagt de hond indringers weg." />
 		<text name="tc_help_accidents_title" text="Ongevallen en claims" />
 		<text name="tc_help_accidents_1" text="Wanneer er iets misgaat tijdens een klus, kan de klant of een onbekende een claim tegen u indienen. Met een aansprakelijkheidsverzekering betaalt u alleen het eigen risico." />
 		<text name="tc_help_accidents_2_title" text="Foutieve klussen" />

@@ -33,6 +33,7 @@ local function setup()
     world:load("src/util/TCConsole.lua")
     world:load("src/business/Settings.lua")
     world:load("src/business/RandomEvents.lua")
+    world:load("src/util/TCDoghouse.lua")
     world:load("src/business/DieselTheft.lua")
 
     TCRandomEventIncidentEvent = {
@@ -242,4 +243,97 @@ test("with FS25_RedDiesel: a tank of red is drained and red machines siphoned, o
     assertEquals(incident2.data.vehicleCount, 1, "the red tractor")
     assertTrue(getDiesel(tractor) < 300, "taken")
     assertEquals(tractor.fillUnits[1].fillType, red2, "still red")
+end)
+
+-- 223: the guard dog. Things at x (z 0); the dog house at the origin.
+local function addDog()
+    getWorldTranslation = function(node)
+        return node.x, 0, node.z
+    end
+    local spawnNode = { x = 0, z = 0 }
+    local doghouse = { rootNode = spawnNode, dog = { name = "Rex" } }
+    function doghouse:getSpawnNode() return spawnNode end
+    function doghouse:getDog() return self.dog end
+    g_currentMission.getDoghouse = function(_, farmId)
+        return farmId == 1 and doghouse or nil
+    end
+end
+
+local FAR = 1000
+
+local function placeParked(world, def, x)
+    local vehicle = world:addParked(def)
+    vehicle.rootNode = { x = x, z = 0 }
+    return vehicle
+end
+
+local function placeTank(world, level, x)
+    local storage = world:addDieselTank(level)
+    storage.rootNode = { x = x, z = 0 }
+    return storage
+end
+
+test("223: the rate falls with the guarded share of what there is to take", function()
+    local world, tc = setup()
+    addDog()
+    placeTank(world, 2000, 10)
+    placeParked(world, { name = "near", level = 300 }, 10)
+    placeParked(world, { name = "far", level = 300 }, FAR)
+    local rate = TheContractorDieselTheft.RATE_PER_PERIOD
+    local chance = TheContractorDieselTheft.TANK_CHANCE
+    -- The tank's version guarded, half the siphon version's machines.
+    local share = chance + (1 - chance) * 0.5
+    assertNear(tc.DieselTheft:getGuardedShare(1), share, 1e-9, "share")
+    assertNear(tc.DieselTheft:getRatePerPeriod(1), rate * TCDoghouse.getRateFactor(share), 1e-9, "rate")
+
+    local world2, tc2 = setup()
+    placeTank(world2, 2000, 10)
+    assertEquals(tc2.DieselTheft:getRatePerPeriod(1), rate, "no dog house, no change")
+end)
+
+test("223: a guarded tank can be seen off, leaving the diesel and no incident", function()
+    local world, tc = setup()
+    addDog()
+    local tank = placeTank(world, 2000, 10)
+    TCDoghouse.forcedFoil = TCDoghouse.FOIL.ALWAYS
+    assertEquals(tc.RandomEvents:triggerEvent(1, "dieselTheft"), nil, "nothing taken")
+    assertEquals(tank:getFillLevel(FillType.DIESEL), 2000, "all there")
+    assertEquals(#world.messages, 1, "one message")
+    assertEquals(world.messages[1].kind, TCDoghouse.MESSAGE_KIND, "the dog's")
+
+    local world2, tc2 = setup()
+    addDog()
+    local farTank = placeTank(world2, 2000, FAR)
+    TCDoghouse.forcedFoil = TCDoghouse.FOIL.ALWAYS
+    assertTrue(tc2.RandomEvents:triggerEvent(1, "dieselTheft") ~= nil, "an unguarded tank is drained")
+    assertTrue(farTank:getFillLevel(FillType.DIESEL) < 2000, "taken")
+end)
+
+test("223: siphoning takes the unguarded machines first, and is seen off only with nothing else", function()
+    local world, tc = setup()
+    addDog()
+    local near = {}
+    for i = 1, 3 do
+        table.insert(near, placeParked(world, { name = "near" .. i, level = 400 }, 10))
+    end
+    local far = {}
+    for i = 1, 5 do
+        table.insert(far, placeParked(world, { name = "far" .. i, level = 400 }, FAR))
+    end
+    TCDoghouse.forcedFoil = TCDoghouse.FOIL.ALWAYS
+    local incident = tc.RandomEvents:triggerEvent(1, "dieselTheft")
+    assertEquals(incident.data.variant, "siphon", "siphon, not seen off")
+    for _, vehicle in ipairs(near) do
+        assertEquals(getDiesel(vehicle), 400, "a guarded machine is left while there are others")
+    end
+
+    local world2, tc2 = setup()
+    addDog()
+    local only = placeParked(world2, { name = "near", level = 400 }, 10)
+    TCDoghouse.forcedFoil = TCDoghouse.FOIL.ALWAYS
+    assertEquals(tc2.RandomEvents:triggerEvent(1, "dieselTheft"), nil, "only guarded machines: seen off")
+    assertEquals(getDiesel(only), 400, "untouched")
+    TCDoghouse.forcedFoil = TCDoghouse.FOIL.NEVER
+    assertTrue(tc2.RandomEvents:triggerEvent(1, "dieselTheft") ~= nil, "not seen off")
+    assertTrue(getDiesel(only) < 400, "siphoned")
 end)

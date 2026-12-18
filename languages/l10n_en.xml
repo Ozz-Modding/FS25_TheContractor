@@ -2084,6 +2084,9 @@
 		<text name="tc_dieselTheft_siphonTitle" text="Machines siphoned overnight"/>
 		<text name="tc_dieselTheft_siphonBody" text="Thieves got into the yard overnight and siphoned the diesel out of %s of your parked machines: about %s gone. It's been reported to the police, but there's little chance of seeing it again."/>
 		<text name="tc_dieselTheft_notice" text="Diesel stolen overnight: about %s"/>
+		<text name="tc_dogFoiled_title" text="Intruders seen off"/>
+		<text name="tc_dogFoiled_body" text="%s raised the alarm in the night, and whoever was creeping round the yard ran off empty-handed. Nothing's been taken."/>
+		<text name="tc_dogFoiled_unnamed" text="Your dog"/>
 		<text name="tc_goodNews_eventName" text="Good news"/>
 		<text name="tc_goodNews_photoPosted_title" text="Credit where it's due"/>
 		<text name="tc_goodNews_photoPosted_body" text="Someone has posted a photo of your work in the local farming group, and the comments are full of praise. You gained %s reputation."/>
@@ -3023,6 +3026,8 @@
 		<text name="tc_help_theft_3" text="With Advanced Damage System, a vehicle fitted with its anti-theft system is less likely to be taken, more likely to be found, and cheaper to insure."/>
 		<text name="tc_help_theft_4_title" text="Diesel theft"/>
 		<text name="tc_help_theft_4" text="Thieves may drain the yard's diesel tank or siphon a few parked machines overnight. It's found in the morning, and the diesel is simply gone."/>
+		<text name="tc_help_theft_5_title" text="Guard dog"/>
+		<text name="tc_help_theft_5" text="A dog house puts thieves off. Machines parked within about 100 metres of it, and a diesel tank there, are much less likely to be targeted, and now and then the dog sends intruders packing."/>
 		<text name="tc_help_accidents_title" text="Accidents and claims"/>
 		<text name="tc_help_accidents_1" text="When things go wrong on a job, the customer or a stranger may claim against you. With public liability insurance you pay only the excess."/>
 		<text name="tc_help_accidents_2_title" text="Botched jobs"/>

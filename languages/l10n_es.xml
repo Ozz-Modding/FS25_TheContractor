@@ -2076,6 +2076,9 @@
 		<text name="tc_dieselTheft_siphonTitle" text="Máquinas robadas durante la noche" />
 		<text name="tc_dieselTheft_siphonBody" text="Unos ladrones entraron al patio durante la noche y robaron el diésel de %s de sus máquinas estacionadas: aproximadamente %s desaparecidos. Se ha denunciado a la policía, pero hay pocas posibilidades de recuperarlo." />
 		<text name="tc_dieselTheft_notice" text="Diésel robado durante la noche: aproximadamente %s" />
+		<text name="tc_dogFoiled_title" text="Intrusos ahuyentados" />
+		<text name="tc_dogFoiled_body" text="%s dio la alarma por la noche y quien merodeaba por el patio huyó con las manos vacías. No se ha llevado nada." />
+		<text name="tc_dogFoiled_unnamed" text="Tu perro" />
 		<text name="tc_goodNews_eventName" text="Buenas noticias" />
 		<text name="tc_goodNews_photoPosted_title" text="Reconocimiento merecido" />
 		<text name="tc_goodNews_photoPosted_body" text="Alguien ha publicado una foto de su trabajo en el grupo agrícola local, y los comentarios están llenos de elogios. Ha ganado %s de reputación." />
@@ -3013,6 +3016,8 @@
 		<text name="tc_help_theft_3" text="Con el Sistema Avanzado de Daños, un vehículo equipado con este sistema tiene menos probabilidades de ser robado, más probabilidades de ser encontrado y su seguro es más económico." />
 		<text name="tc_help_theft_4_title" text="Robo de diésel" />
 		<text name="tc_help_theft_4" text="Los ladrones pueden vaciar el tanque de diésel del taller o extraer el combustible de algunas máquinas estacionadas durante la noche. Se encuentra por la mañana y el diésel simplemente ha desaparecido." />
+		<text name="tc_help_theft_5_title" text="Perro guardián" />
+		<text name="tc_help_theft_5" text="Una caseta de perro disuade a los ladrones. Las máquinas aparcadas a unos 100 metros de ella, y un depósito de diésel allí, tienen muchas menos probabilidades de ser objetivo, y de vez en cuando el perro ahuyenta a los intrusos." />
 		<text name="tc_help_accidents_title" text="Accidentes y reclamaciones" />
 		<text name="tc_help_accidents_1" text="Cuando algo sale mal en un trabajo, el cliente o un tercero puede presentar una reclamación. Con el seguro de responsabilidad civil, usted solo paga la franquicia." />
 		<text name="tc_help_accidents_2_title" text="Trabajos mal hechos" />

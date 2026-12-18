@@ -2076,6 +2076,9 @@
 		<text name="tc_dieselTheft_siphonTitle" text="Maskiner stulna över natten" />
 		<text name="tc_dieselTheft_siphonBody" text="Tjuvar tog sig in på gården över natten och sugde ut dieseln ur %s av dina parkerade maskiner: cirka %s borta. Den har anmälts till polisen, men det finns liten chans att se den igen." />
 		<text name="tc_dieselTheft_notice" text="Diesel stulen över natten: cirka %s" />
+		<text name="tc_dogFoiled_title" text="Inkräktare bortjagade" />
+		<text name="tc_dogFoiled_body" text="%s slog larm i natt, och den som smög runt på gårdsplanen sprang därifrån tomhänt. Inget har tagits." />
+		<text name="tc_dogFoiled_unnamed" text="Din hund" />
 		<text name="tc_goodNews_eventName" text="Goda nyheter" />
 		<text name="tc_goodNews_photoPosted_title" text="All heder och erkännande" />
 		<text name="tc_goodNews_photoPosted_body" text="Någon har lagt upp ett foto på ditt arbete i den lokala jordbruksgruppen, och kommentarerna är fulla av beröm. Du fick %s gott rykte." />
@@ -3013,6 +3016,8 @@
 		<text name="tc_help_theft_3" text="Med Advanced Damage System är det mindre sannolikt att ett fordon utrustat med stöldskyddssystem blir stulet, mer sannolikt att det hittas och billigare att försäkra." />
 		<text name="tc_help_theft_4_title" text="Dieselstöld" />
 		<text name="tc_help_theft_4" text="Tjuvar kan tömma gårdens dieseltank eller suga ut några parkerade maskiner över natten. Den hittas på morgonen och dieseln är helt enkelt borta." />
+		<text name="tc_help_theft_5_title" text="Vakthund" />
+		<text name="tc_help_theft_5" text="En hundkoja håller tjuvar borta. Maskiner som står parkerade inom ungefär 100 meter från den, och en dieseltank där, blir mycket mer sällan måltavlor, och då och då jagar hunden bort inkräktare." />
 		<text name="tc_help_accidents_title" text="Olyckor och skadeanmälningar" />
 		<text name="tc_help_accidents_1" text="När saker går fel på ett jobb kan kunden eller en främling göra anspråk mot dig. Med ansvarsförsäkring betalar du bara självrisken." />
 		<text name="tc_help_accidents_2_title" text="Misslyckade jobb" />

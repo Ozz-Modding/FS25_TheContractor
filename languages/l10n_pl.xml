@@ -2076,6 +2076,9 @@
 		<text name="tc_dieselTheft_siphonTitle" text="Maszyny skradzione w nocy" />
 		<text name="tc_dieselTheft_siphonBody" text="Złodzieje w nocy wdarli się na podwórze i wykradli olej napędowy z %s zaparkowanych maszyn: zniknęło około %s. Zgłoszono to policji, ale szanse na jego ponowne odnalezienie są nikłe." />
 		<text name="tc_dieselTheft_notice" text="Olej napędowy skradziony w nocy: około %s" />
+		<text name="tc_dogFoiled_title" text="Intruzi przepłoszeni" />
+		<text name="tc_dogFoiled_body" text="%s podniósł alarm w nocy i ktoś, kto skradał się po podwórzu, uciekł z pustymi rękami. Nic nie zostało skradzione." />
+		<text name="tc_dogFoiled_unnamed" text="Twój pies" />
 		<text name="tc_goodNews_eventName" text="Dobre wieści" />
 		<text name="tc_goodNews_photoPosted_title" text="Oddajmy honor temu, komu się należy" />
 		<text name="tc_goodNews_photoPosted_body" text="Ktoś opublikował zdjęcie Twojej pracy w lokalnej grupie rolniczej, a komentarze są pełne pochwał. Zyskałeś %s reputacji." />
@@ -3013,6 +3016,8 @@
 		<text name="tc_help_theft_3" text="Dzięki zaawansowanemu systemowi ochrony przed uszkodzeniami pojazd wyposażony w system antykradzieżowy ma mniejsze szanse na kradzież, większe szanse na jego odnalezienie i jest tańszy w ubezpieczeniu." />
 		<text name="tc_help_theft_4_title" text="Kradzież oleju napędowego" />
 		<text name="tc_help_theft_4" text="Złodzieje mogą opróżnić zbiornik oleju napędowego w warsztacie lub zatankować kilka zaparkowanych maszyn w nocy. Rano zostaną odnalezieni, a oleju napędowego po prostu nie będzie." />
+		<text name="tc_help_theft_5_title" text="Pies stróżujący" />
+		<text name="tc_help_theft_5" text="Buda dla psa odstrasza złodziei. Maszyny zaparkowane w promieniu około 100 metrów od niej i stojący tam zbiornik oleju napędowego są znacznie rzadziej celem, a od czasu do czasu pies przegania intruzów." />
 		<text name="tc_help_accidents_title" text="Wypadki i roszczenia" />
 		<text name="tc_help_accidents_1" text="Gdy podczas pracy coś pójdzie nie tak, klient lub osoba postronna może dochodzić roszczeń od Ciebie. W przypadku ubezpieczenia OC płacisz tylko udział własny." />
 		<text name="tc_help_accidents_2_title" text="Nieudolne roboty" />
