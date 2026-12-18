@@ -51,6 +51,8 @@
 		<text name="tc_setting_jobProgressBars_player" text="Alleen speler" />
 		<text name="tc_setting_jobProgressBars_all" text="Alle" />
 		<text name="tc_setting_jobProgressBars_none" text="Geen" />
+		<text name="tc_setting_showVergeGuide" text="Maailijn bermen tonen" />
+		<text name="tc_toolTip_showVergeGuide" text="Bij een aangenomen bermmaaiklus een lijn op de grond tekenen door het midden van de te maaien berm, om je maaier langs te sturen. Alleen voor jou: andere spelers kiezen zelf. Rechter Ctrl+G schakelt het standaard om." />
 		<text name="tc_nameStyle_british" text="Brits" />
 		<text name="tc_nameStyle_irish" text="Iers" />
 		<text name="tc_nameStyle_american" text="Amerikaans" />
@@ -1711,17 +1713,13 @@
 		<text name="tc_parkingSlotImplement_function" text="Markeer een parkeerplaats voor werktuigen en aanhangers die terugkomen van contractwerkzaamheden, in de richting van de pijl. Voertuigen gaan in de voertuigparkeerplaatsen. Ga in een geplaatste plaats staan om te kiezen wat erin past. Alleen zichtbaar in het bouwmenu, tenzij je 'Parkeerplaatsen weergeven' inschakelt (Rechter Ctrl+P)." />
 		<text name="tc_parking_slotsShown" text="Parkeerplaatsen en wachtplekken weergeven" />
 		<text name="tc_parking_slotsHidden" text="Parkeerplaatsen en wachtplekken verbergen" />
+		<text name="tc_vergeGuide_shown" text="Maailijn bermen getoond" />
+		<text name="tc_vergeGuide_hidden" text="Maailijn bermen verborgen" />
 		<text name="input_TC_TOGGLE_PARKING_SLOTS" text="Parkeerplaatsen en wachtplekken weergeven/verbergen" />
+		<text name="input_TC_TOGGLE_VERGE_GUIDE" text="Maailijn bermen tonen/verbergen" />
 		<text name="input_TC_OPEN_DEV_PANEL" text="Open het ontwikkelaarspaneel van de aannemer" />
 		<text name="input_TC_CUSTOMIZE" text="Wachtplek, parkeerplaats of reparatiezone instellen" />
 		<text name="input_TC_SEAT_SETUP" text="Bijrijdersstoel van een voertuig toevoegen of instellen" />
-		<text name="input_TC_SEAT_MOVE_X" text="Bijrijdersstoel: links/rechts" />
-		<text name="input_TC_SEAT_MOVE_Y" text="Bijrijdersstoel: omhoog/omlaag" />
-		<text name="input_TC_SEAT_MOVE_Z" text="Bijrijdersstoel: vooruit/achteruit" />
-		<text name="input_TC_SEAT_NEXT" text="Bijrijdersstoel: volgende stoel" />
-		<text name="input_TC_SEAT_RESET" text="Bijrijdersstoel: terug naar eigen positie" />
-		<text name="input_TC_SEAT_REMOVE" text="Bijrijdersstoel: toegevoegde stoel verwijderen" />
-		<text name="input_TC_SEAT_SAVE" text="Bijrijdersstoel: opslaan" />
 		<text name="tc_seatSetup_prompt" text="Bijrijdersstoel instellen" />
 		<text name="tc_seatSetup_promptAdd" text="Bijrijdersstoel toevoegen" />
 		<text name="tc_seatSetup_cancel" text="Stoel instellen annuleren" />
@@ -3039,7 +3037,7 @@
 		<text name="tc_help_clearing_5_title" text="Afwijzen" />
 		<text name="tc_help_clearing_5" text="De gemeente en de boeren onthouden het als je dit soort werk afwijst." />
 		<text name="tc_help_clearing_6_title" text="Bermen maaien" />
-		<text name="tc_help_clearing_6" text="Elke mei en oktober biedt de gemeente het maaien van de bermen langs een aantal van haar wegen aan. In multiplayer krijgt elk bedrijf het aangeboden, en wie het eerst accepteert krijgt de klus. Elk stuk staat op je kaart langs zijn weg en wordt groen zodra het gemaaid is. Maai het zelf, met elke maaier, voor het eind van de maand; je wordt per meter weg betaald. Het maaisel hoef je niet op te halen: het wordt opgeruimd zodra de klus klaar is." />
+		<text name="tc_help_clearing_6" text="Elke mei en oktober biedt de gemeente het maaien van de bermen langs een aantal van haar wegen aan. In multiplayer krijgt elk bedrijf het aangeboden, en wie het eerst accepteert krijgt de klus. Elk stuk staat op je kaart langs zijn weg en wordt groen zodra het gemaaid is. Maai het zelf, met elke maaier, voor het eind van de maand; je wordt per meter weg betaald. Het maaisel hoef je niet op te halen: het wordt opgeruimd zodra de klus klaar is. Bij een stuk kan een lijn op de grond laten zien waar je maaier langs moet: zet hem aan in Instellingen of met Rechter Ctrl+G." />
 		<text name="tc_help_news_title" text="Klachten, protesten en goed nieuws" />
 		<text name="tc_help_news_1" text="Niet alles wat er gebeurt is slecht." />
 		<text name="tc_help_news_2_title" text="Goed nieuws" />

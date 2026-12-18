@@ -51,6 +51,8 @@
 		<text name="tc_setting_jobProgressBars_player" text="Numai jucător" />
 		<text name="tc_setting_jobProgressBars_all" text="Toate" />
 		<text name="tc_setting_jobProgressBars_none" text="Niciuna" />
+		<text name="tc_setting_showVergeGuide" text="Afișează linia de cosit" />
+		<text name="tc_toolTip_showVergeGuide" text="Lângă o lucrare de cosit acostamente acceptată, desenează pe sol o linie pe mijlocul acostamentului de cosit, de-a lungul căreia să mergi cu cositoarea. Doar pentru tine: ceilalți jucători aleg singuri. Ctrl dreapta+G o comută implicit." />
 		<text name="tc_nameStyle_british" text="Britanic" />
 		<text name="tc_nameStyle_irish" text="Irlandez" />
 		<text name="tc_nameStyle_american" text="American" />
@@ -1711,17 +1713,13 @@
 		<text name="tc_parkingSlotImplement_function" text="Marchează un loc de parcare pentru unelte și remorci care se întorc de la lucrări contractuale, cu fața spre săgeată. Vehiculele intră în sloturile de parcare pentru vehicule. Stați într-un slot plasat pentru a alege ce ia. Vizibil doar în meniul de construcții, cu excepția cazului în care activați Afișare locuri de parcare (Ctrl dreapta+P)." />
 		<text name="tc_parking_slotsShown" text="Locuri de parcare și locuri de așteptare afișate" />
 		<text name="tc_parking_slotsHidden" text="Locuri de parcare și locuri de așteptare ascunse" />
+		<text name="tc_vergeGuide_shown" text="Linia de cosit afișată" />
+		<text name="tc_vergeGuide_hidden" text="Linia de cosit ascunsă" />
 		<text name="input_TC_TOGGLE_PARKING_SLOTS" text="Afișează/ascunde locurile de parcare și locurile de așteptare" />
+		<text name="input_TC_TOGGLE_VERGE_GUIDE" text="Afișează/ascunde linia de cosit" />
 		<text name="input_TC_OPEN_DEV_PANEL" text="Deschideți panoul de dezvoltare al Antreprenorului" />
 		<text name="input_TC_CUSTOMIZE" text="Configurează un loc de așteptare, un loc de parcare sau o zonă de reparații" />
 		<text name="input_TC_SEAT_SETUP" text="Adaugă sau reglează scaunul pasagerului unui vehicul" />
-		<text name="input_TC_SEAT_MOVE_X" text="Scaunul pasagerului: stânga/dreapta" />
-		<text name="input_TC_SEAT_MOVE_Y" text="Scaunul pasagerului: sus/jos" />
-		<text name="input_TC_SEAT_MOVE_Z" text="Scaunul pasagerului: înainte/înapoi" />
-		<text name="input_TC_SEAT_NEXT" text="Scaunul pasagerului: scaunul următor" />
-		<text name="input_TC_SEAT_RESET" text="Scaunul pasagerului: înapoi la poziția sa" />
-		<text name="input_TC_SEAT_REMOVE" text="Scaunul pasagerului: scoate scaunul adăugat" />
-		<text name="input_TC_SEAT_SAVE" text="Scaunul pasagerului: salvează" />
 		<text name="tc_seatSetup_prompt" text="Reglează scaunul pasagerului" />
 		<text name="tc_seatSetup_promptAdd" text="Adaugă scaun pentru pasager" />
 		<text name="tc_seatSetup_cancel" text="Anulează reglarea scaunului" />
@@ -3039,7 +3037,7 @@
 		<text name="tc_help_clearing_5_title" text="Refuzul" />
 		<text name="tc_help_clearing_5" text="Consiliul și fermierii își amintesc când refuzi acest tip de muncă." />
 		<text name="tc_help_clearing_6_title" text="Cositul acostamentelor" />
-		<text name="tc_help_clearing_6" text="În fiecare mai și octombrie, consiliul oferă cositul acostamentelor de-a lungul unora dintre drumurile sale. În multiplayer, oferta merge la fiecare firmă, iar prima care acceptă primește lucrarea. Fiecare porțiune apare pe hartă de-a lungul drumului ei și devine verde după ce e cosită. Cosește-o tu, cu orice cositoare, până la sfârșitul lunii; se plătește pe metru de drum. Nu trebuie să strângi iarba tăiată: e îndepărtată după ce lucrarea e gata." />
+		<text name="tc_help_clearing_6" text="În fiecare mai și octombrie, consiliul oferă cositul acostamentelor de-a lungul unora dintre drumurile sale. În multiplayer, oferta merge la fiecare firmă, iar prima care acceptă primește lucrarea. Fiecare porțiune apare pe hartă de-a lungul drumului ei și devine verde după ce e cosită. Cosește-o tu, cu orice cositoare, până la sfârșitul lunii; se plătește pe metru de drum. Nu trebuie să strângi iarba tăiată: e îndepărtată după ce lucrarea e gata. Lângă o porțiune, o linie pe sol poate arăta pe unde să treci cu cositoarea: activeaz-o din Setări sau cu Ctrl dreapta+G." />
 		<text name="tc_help_news_title" text="Reclamații, proteste și vești bune" />
 		<text name="tc_help_news_1" text="Nu tot ce se întâmplă este rău." />
 		<text name="tc_help_news_2_title" text="Vești bune" />

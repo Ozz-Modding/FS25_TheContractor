@@ -19,9 +19,8 @@
 -- again), the vehicle becoming busy, or the player leaving or getting in
 -- anything puts the vehicle back to its saved setting.
 --
--- The panel's actions are also action events with no default binding, for
--- a gamepad player to bind in Controls (there's no cursor on a gamepad).
--- Their texts stay out of the input help: the panel says what they do.
+-- The panel is its only control (the user's call): its buttons have no
+-- action events of their own.
 
 TCSeatEditor = {}
 
@@ -36,18 +35,6 @@ TCSeatEditor.STEP = 0.01
 TCSeatEditor.HOLD_SPEED = 0.08
 TCSeatEditor.HOLD_DELAY = 350
 
--- The axes: action -> offset index (x left, y up, z forward).
-TCSeatEditor.AXES = {
-    TC_SEAT_MOVE_X = 1,
-    TC_SEAT_MOVE_Y = 2,
-    TC_SEAT_MOVE_Z = 3,
-}
-TCSeatEditor.BUTTONS = {
-    TC_SEAT_NEXT = "onNext",
-    TC_SEAT_RESET = "onReset",
-    TC_SEAT_REMOVE = "onRemove",
-    TC_SEAT_SAVE = "onSave",
-}
 -- The panel's rows of - and + buttons, top to bottom.
 TCSeatEditor.AXIS_ROWS = {
     { axis = 1, key = "tc_seatSetup_left" },
@@ -84,7 +71,7 @@ TCSeatEditor.shownText = false
 TCSeatEditor.target = nil
 TCSeatEditor.targetTimer = 0
 -- The open set-up, or nil: { vehicle, added, offsets = { [seatIndex] =
--- {x, y, z} }, seatIndex, eventIds, axisInputs, holdTimes, layout (the
+-- {x, y, z} }, seatIndex, layout (the
 -- panel as last drawn), mouseX, mouseY, pressedId, mouseHold, looking }.
 TCSeatEditor.session = nil
 
@@ -374,46 +361,6 @@ local function unloadPreview(session)
     session.previewReady = false
 end
 
--- The bindable actions while it's open (none bound by default).
-
-local function registerSessionActions(session)
-    session.eventIds = {}
-    g_inputBinding:beginActionEventsModification(PlayerInputComponent.INPUT_CONTEXT_NAME)
-    for actionName in pairs(TCSeatEditor.AXES) do
-        if InputAction[actionName] ~= nil then
-            local _, eventId = g_inputBinding:registerActionEvent(InputAction[actionName], TCSeatEditor,
-                TCSeatEditor.onAxis, false, true, true, true, actionName)
-            if eventId ~= nil then
-                g_inputBinding:setActionEventTextVisibility(eventId, false)
-                table.insert(session.eventIds, eventId)
-            end
-        end
-    end
-    for actionName, method in pairs(TCSeatEditor.BUTTONS) do
-        if InputAction[actionName] ~= nil then
-            local _, eventId = g_inputBinding:registerActionEvent(InputAction[actionName], TCSeatEditor,
-                TCSeatEditor[method], false, true, false, true)
-            if eventId ~= nil then
-                g_inputBinding:setActionEventTextVisibility(eventId, false)
-                table.insert(session.eventIds, eventId)
-            end
-        end
-    end
-    g_inputBinding:endActionEventsModification()
-end
-
-local function removeSessionActions(session)
-    if session.eventIds == nil or #session.eventIds == 0 then
-        return
-    end
-    g_inputBinding:beginActionEventsModification(PlayerInputComponent.INPUT_CONTEXT_NAME)
-    for _, eventId in ipairs(session.eventIds) do
-        g_inputBinding:removeActionEvent(eventId)
-    end
-    g_inputBinding:endActionEventsModification()
-    session.eventIds = {}
-end
-
 -- Opening and closing.
 
 function TCSeatEditor.open(vehicle)
@@ -427,8 +374,7 @@ function TCSeatEditor.open(vehicle)
     end
     TCPassengerSeats.editingVehicle = vehicle
 
-    local session = { vehicle = vehicle, modelKey = modelKey, seatIndex = 1, offsets = {}, axisInputs = {},
-        holdTimes = {} }
+    local session = { vehicle = vehicle, modelKey = modelKey, seatIndex = 1, offsets = {} }
     session.added = TCPassengerSeats.hasAddedSeat(vehicle)
     if TCPassengerSeats.getSeatCount(vehicle) == 0 then
         -- Added here for the preview; only sent on Save.
@@ -443,7 +389,6 @@ function TCSeatEditor.open(vehicle)
     end
 
     TCSeatEditor.session = session
-    registerSessionActions(session)
     loadPreview(session)
     showCursor(true)
     TCLog.info("TheContractor: setting up the passenger seat of '%s'", vehicle:getName())
@@ -459,7 +404,6 @@ function TCSeatEditor.close()
     end
     TCSeatEditor.session = nil
     unloadPreview(session)
-    removeSessionActions(session)
     showCursor(false)
     TCPassengerSeats.editingVehicle = nil
     if not session.vehicle.isDeleted then
@@ -484,13 +428,6 @@ end
 
 function TCSeatEditor.onCancel()
     TCSeatEditor.close()
-end
-
-function TCSeatEditor.onAxis(_, actionName, inputValue, callbackState)
-    local session = TCSeatEditor.session
-    if session ~= nil then
-        session.axisInputs[callbackState or actionName] = inputValue
-    end
 end
 
 function TCSeatEditor.onNext()
@@ -598,21 +535,6 @@ end
 
 local function moveSeat(session, dt)
     local moved = false
-    for actionName, axis in pairs(TCSeatEditor.AXES) do
-        local inputValue = session.axisInputs[actionName] or 0
-        session.axisInputs[actionName] = 0
-        if inputValue == 0 then
-            session.holdTimes[actionName] = nil
-        else
-            local heldMs = session.holdTimes[actionName] or 0
-            local amount = TCSeatEditor.getAxisMove(inputValue, heldMs, dt)
-            session.holdTimes[actionName] = heldMs + math.max(dt, 1)
-            if amount ~= 0 then
-                moveAxis(session, axis, amount)
-                moved = true
-            end
-        end
-    end
     -- A - or + button held down, while the mouse is still on it.
     local hold = session.mouseHold
     if hold ~= nil then
@@ -774,7 +696,7 @@ end
 
 -- Registered with the player's own action events on foot only, as
 -- TCCustomizePrompt's. The event's id changes every time they're
--- registered, and an open set-up's actions go with them, so it closes.
+-- registered, so an open set-up closes.
 function TCSeatEditor.registerAction(inputComponent, context)
     if InputAction.TC_SEAT_SETUP == nil or PlayerInputComponent.INPUT_CONTEXT_NAME == nil then
         return
@@ -784,7 +706,6 @@ function TCSeatEditor.registerAction(inputComponent, context)
         return
     end
     if TCSeatEditor.session ~= nil then
-        TCSeatEditor.session.eventIds = {}
         TCSeatEditor.close()
     end
     local _, eventId = g_inputBinding:registerActionEvent(InputAction.TC_SEAT_SETUP, TCSeatEditor,
@@ -800,7 +721,6 @@ end
 -- deleteMap and loadMap.
 function TCSeatEditor.reset()
     if TCSeatEditor.session ~= nil then
-        TCSeatEditor.session.eventIds = {}
         TCSeatEditor.close()
     end
     TCSeatEditor.eventId = nil

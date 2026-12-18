@@ -51,6 +51,8 @@
 		<text name="tc_setting_jobProgressBars_player" text="Endast spelare" />
 		<text name="tc_setting_jobProgressBars_all" text="Alla" />
 		<text name="tc_setting_jobProgressBars_none" text="Ingen" />
+		<text name="tc_setting_showVergeGuide" text="Visa slåtterlinje" />
+		<text name="tc_toolTip_showVergeGuide" text="Nära ett vägkantsslåtterjobb du tagit ritas en linje på marken mitt längs vägkanten som ska slås, att köra slåttermaskinen efter. Bara för dig: andra spelare väljer själva. Höger Ctrl+G växlar som standard." />
 		<text name="tc_nameStyle_british" text="Brittisk" />
 		<text name="tc_nameStyle_irish" text="Irländsk" />
 		<text name="tc_nameStyle_american" text="Amerikansk" />
@@ -1711,17 +1713,13 @@
 		<text name="tc_parkingSlotImplement_function" text="Markerar en parkeringsplats för redskap och släpvagnar som kommer tillbaka från kontraktsjobb, vänd mot pilen. Fordon körs in i fordonsparkeringsplatser. Stå i en placerad plats för att välja vad den tar. Endast synlig i byggmenyn, om du inte aktiverar Visa parkeringsplatser (Höger Ctrl+P)." />
 		<text name="tc_parking_slotsShown" text="Parkeringsplatser och ståplatser visas" />
 		<text name="tc_parking_slotsHidden" text="Parkeringsplatser och ståplatser dolda" />
+		<text name="tc_vergeGuide_shown" text="Slåtterlinje visas" />
+		<text name="tc_vergeGuide_hidden" text="Slåtterlinje dold" />
 		<text name="input_TC_TOGGLE_PARKING_SLOTS" text="Visa/dölj parkeringsplatser och ståplatser" />
+		<text name="input_TC_TOGGLE_VERGE_GUIDE" text="Visa/dölj slåtterlinje" />
 		<text name="input_TC_OPEN_DEV_PANEL" text="Öppna entreprenörens utvecklingspanel" />
 		<text name="input_TC_CUSTOMIZE" text="Ställ in en ståplats, parkeringsplats eller reparationszon" />
 		<text name="input_TC_SEAT_SETUP" text="Lägg till eller ställ in ett fordons passagerarsäte" />
-		<text name="input_TC_SEAT_MOVE_X" text="Passagerarsäte: vänster/höger" />
-		<text name="input_TC_SEAT_MOVE_Y" text="Passagerarsäte: upp/ner" />
-		<text name="input_TC_SEAT_MOVE_Z" text="Passagerarsäte: framåt/bakåt" />
-		<text name="input_TC_SEAT_NEXT" text="Passagerarsäte: nästa säte" />
-		<text name="input_TC_SEAT_RESET" text="Passagerarsäte: tillbaka till egen position" />
-		<text name="input_TC_SEAT_REMOVE" text="Passagerarsäte: ta bort det tillagda sätet" />
-		<text name="input_TC_SEAT_SAVE" text="Passagerarsäte: spara" />
 		<text name="tc_seatSetup_prompt" text="Ställ in passagerarsäte" />
 		<text name="tc_seatSetup_promptAdd" text="Lägg till passagerarsäte" />
 		<text name="tc_seatSetup_cancel" text="Avbryt inställning av säte" />
@@ -3039,7 +3037,7 @@
 		<text name="tc_help_clearing_5_title" text="Att tacka nej" />
 		<text name="tc_help_clearing_5" text="Kommunen och bönderna kommer ihåg när du tackar nej till den här typen av arbete." />
 		<text name="tc_help_clearing_6_title" text="Vägkantsslåtter" />
-		<text name="tc_help_clearing_6" text="Varje maj och oktober erbjuder kommunen slåtter av vägkanterna längs några av sina vägar. I flerspelarläge erbjuds alla företag uppdraget, och det första som tackar ja får det. Varje sträcka är inritad på din karta längs sin väg och blir grön när den är slagen. Slå den själv, med valfri slåttermaskin, innan månaden är slut; betalningen är per meter väg. Gräset behöver du inte samla upp: det röjs bort när jobbet är klart." />
+		<text name="tc_help_clearing_6" text="Varje maj och oktober erbjuder kommunen slåtter av vägkanterna längs några av sina vägar. I flerspelarläge erbjuds alla företag uppdraget, och det första som tackar ja får det. Varje sträcka är inritad på din karta längs sin väg och blir grön när den är slagen. Slå den själv, med valfri slåttermaskin, innan månaden är slut; betalningen är per meter väg. Gräset behöver du inte samla upp: det röjs bort när jobbet är klart. Nära en sträcka kan en linje på marken visa var slåttermaskinen ska gå: slå på den i Inställningar eller med Höger Ctrl+G." />
 		<text name="tc_help_news_title" text="Klagomål, protester och goda nyheter" />
 		<text name="tc_help_news_1" text="Allt som händer är inte dåligt." />
 		<text name="tc_help_news_2_title" text="Goda nyheter" />

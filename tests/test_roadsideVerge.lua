@@ -223,27 +223,29 @@ test("each side of a segment is its own sections, its run kept through a gateway
     for _, section in ipairs(v.sections) do
         table.insert(bySide[section.side], section)
     end
-    assertEquals(1, #bySide[-1])
-    assertEquals(3, #bySide[-1][1].points)
-    assertEquals(1, #bySide[1])
-    assertEquals(7, #bySide[1][1].points)
-    assertEquals(nil, bySide[1][1].points[4].bands)
+    -- 10 m sections: side -1's 0-20 m is two, side 1's 0-60 m six, the
+    -- gateway point the end of one and the start of the next.
+    assertEquals(2, #bySide[-1])
+    assertEquals(0, bySide[-1][1].points[1].x)
+    assertEquals(20, bySide[-1][2].points[2].x)
+    assertEquals(6, #bySide[1])
+    assertEquals(60, bySide[1][6].points[2].x)
+    assertEquals(nil, bySide[1][3].points[2].bands)
+    assertEquals(nil, bySide[1][4].points[1].bands)
 end)
 
-test("a segment splits into 50 m sections sharing their ends, the last taking a short remainder", function()
+test("a segment splits into 10 m sections sharing their ends", function()
     setup()
     local RV = TheContractorRoadsideVerges
-    -- 130 m: 0-50, 50-100, then 30 m left: its own section.
-    local sections = RV.splitSections({ segmentAt(0, 130, 1) })
-    assertEquals(3, #sections)
-    assertEquals(6, #sections[1].points)
-    assertEquals(50, sections[2].points[1].x)
-    assertEquals(130, sections[3].points[#sections[3].points].x)
-    -- 110 m: 0-50, then 50-110 (10 m alone would be too short).
-    sections = RV.splitSections({ segmentAt(0, 110, 1) })
-    assertEquals(2, #sections)
-    assertEquals(7, #sections[2].points)
-    assertTrue(not sections[1].done, "not done")
+    -- 100 m: ten of 10 m, so a tree across one leaves only that one uncut.
+    local sections = RV.splitSections({ segmentAt(0, 100, 1) })
+    assertEquals(10, #sections)
+    for i, section in ipairs(sections) do
+        assertEquals(2, #section.points)
+        assertEquals((i - 1) * 10, section.points[1].x)
+        assertEquals(i * 10, section.points[2].x)
+        assertTrue(not section.done, "not done")
+    end
 end)
 
 test("cells lie across each band, every 2 m along and 0.5 m across, the same every time", function()
@@ -251,13 +253,13 @@ test("cells lie across each band, every 2 m along and 0.5 m across, the same eve
     local RV = TheContractorRoadsideVerges
     local section = verge(3).sections[1]
     local cells = RV.getCellPositions(section)
-    -- 20 m: 10 along, 6 across (4.25 to 6.75), on the section's one side.
-    assertEquals(60, #cells)
+    -- 10 m: 5 along, 6 across (4.25 to 6.75), on the section's one side.
+    assertEquals(30, #cells)
     for _, cell in ipairs(cells) do
         assertTrue(cell.z > 4 and cell.z < 7, "inside the band, on its side")
-        assertTrue(cell.x > 0 and cell.x < 20, "along the stretch")
+        assertTrue(cell.x > 0 and cell.x < 10, "along the stretch")
     end
-    assertEquals(60, #RV.getCellPositions(section))
+    assertEquals(30, #RV.getCellPositions(section))
     assertEquals(cells[1].x, RV.getCellPositions(section)[1].x)
 end)
 
@@ -275,7 +277,7 @@ test("ready grass is to cut, anything else isn't, and a section's done at 70% of
     end
     RV.classifySection(section, false)
     local targets, done = RV.countSection(section)
-    assertEquals(60, targets)
+    assertEquals(30, targets)
     assertEquals(0, done)
     assertTrue(not RV.isSectionDone(section), "nothing cut")
 
@@ -298,17 +300,17 @@ test("ready grass is to cut, anything else isn't, and a section's done at 70% of
         end
         RV.checkSection(section)
     end
-    cutAllBut(19)
-    assertEquals(41, select(2, RV.countSection(section)))
-    assertTrue(not RV.isSectionDone(section), "41 of 60")
-    cutAllBut(18)
-    assertEquals(42, select(2, RV.countSection(section)))
-    assertTrue(RV.isSectionDone(section), "42 of 60")
+    cutAllBut(10)
+    assertEquals(20, select(2, RV.countSection(section)))
+    assertTrue(not RV.isSectionDone(section), "20 of 30")
+    cutAllBut(9)
+    assertEquals(21, select(2, RV.countSection(section)))
+    assertTrue(RV.isSectionDone(section), "21 of 30")
 
     -- Grown back afterwards: still cut.
     world.ground = function() return GRASS, 3 end
     RV.checkSection(section)
-    assertEquals(42, select(2, RV.countSection(section)))
+    assertEquals(21, select(2, RV.countSection(section)))
 end)
 
 test("the job's progress is its sections done, 95% of them reading as all at the setting's default", function()
@@ -336,7 +338,7 @@ test("progress looks at a few undone sections at a time and tells every machine 
     local world = setup()
     local RV = TheContractorRoadsideVerges
     RV.SECTIONS_PER_POLL = 2
-    local v = verge(31)
+    local v = verge(7)
     assertEquals(6, #v.sections)
     for _, section in ipairs(v.sections) do
         RV.classifySection(section, false)
@@ -348,7 +350,7 @@ test("progress looks at a few undone sections at a time and tells every machine 
     TCVergeSectionEvent = { new = function(farmId, jobId, index) return { farmId = farmId, jobId = jobId, index = index } end }
 
     -- The first two sections cut.
-    world.ground = function(x) return GRASS, x < 100 and 1 or 3 end
+    world.ground = function(x) return GRASS, x < 20 and 1 or 3 end
     RV.getJobCompletion(job)
     assertTrue(v.sections[1].done and v.sections[2].done, "first two done")
     assertEquals(2, #sent)
@@ -360,6 +362,43 @@ test("progress looks at a few undone sections at a time and tells every machine 
     local left, total = RV.getSectionsLeft(v)
     assertEquals(4, left)
     assertEquals(6, total)
+end)
+
+test("the sections near a mower are looked at every time, so a stretch goes green as it's mown", function()
+    local world = setup()
+    local RV = TheContractorRoadsideVerges
+    RV.SECTIONS_PER_POLL = 1
+    -- 30 sections of 10 m, 0 to 300 m, all mown already.
+    local v = verge(31)
+    for _, section in ipairs(v.sections) do
+        RV.classifySection(section, false)
+    end
+    local job = { farmId = 1, id = 9, verge = v }
+    g_currentMission.TheContractor.Jobs = { getJob = function() return job end }
+    g_server = { broadcastEvent = function() end }
+    TCVergeSectionEvent = { new = function() return {} end }
+    world.ground = function() return GRASS, 1 end
+
+    -- A mower at 200 m, a tractor (no mower) at 50 m.
+    getWorldTranslation = function(node) return node.x, 0, node.z end
+    g_currentMission.vehicleSystem.vehicles = {
+        { spec_mower = {}, rootNode = { x = 200, z = 5 } },
+        { rootNode = { x = 50, z = 5 } },
+    }
+    RV.getJobCompletion(job)
+    -- Within 25 m of the mower: the sections from 170-180 to 220-230 m,
+    -- plus the one looked at in turn (the first).
+    local done = {}
+    for index, section in ipairs(v.sections) do
+        if section.done then
+            table.insert(done, index)
+        end
+    end
+    assertEquals(7, #done)
+    assertEquals(1, done[1])
+    assertEquals(18, done[2])
+    assertEquals(23, done[7])
+    assertTrue(not v.sections[6].done, "the tractor's no mower")
 end)
 
 -- Where the farm may mow --------------------------------------------------------------
@@ -387,15 +426,16 @@ end)
 test("the marker's on the nearest section still to cut", function()
     setup()
     local RV = TheContractorRoadsideVerges
-    local v = verge(16)
+    -- 3 sections: 0-10, 10-20, 20-30 m.
+    local v = verge(4)
     assertEquals(3, #v.sections)
     v.sections[3].done = true
     local spot = RV.getSpotFor(v, 200, 0)
-    assertEquals(70, spot.x)
+    assertEquals(10, spot.x)
     assertEquals(RV.SPOT_RADIUS, spot.radius)
-    assertEquals(20, RV.getSpotFor(v, nil, nil).x)
+    assertEquals(0, RV.getSpotFor(v, nil, nil).x)
     v.sections[1].done, v.sections[2].done = true, true
-    assertEquals(20, RV.getSpotFor(v, 200, 0).x)
+    assertEquals(0, RV.getSpotFor(v, 200, 0).x)
 end)
 
 -- Tidying up ---------------------------------------------------------------------------
@@ -602,11 +642,12 @@ test("a verge streams its points, bands and done sections, never its cells", fun
     assertEquals(nil, RV.readStream(stream))
     assertEquals(v.offerId, read.offerId)
     assertEquals(v.metres, read.metres)
-    assertEquals(4, #read.sections)
+    -- 10 a side, side -1's first.
+    assertEquals(20, #read.sections)
     assertTrue(read.sections[2].done and not read.sections[1].done, "done flags")
     assertEquals(-1, read.sections[1].side)
-    assertEquals(1, read.sections[3].side)
-    assertEquals(6, #read.sections[1].points)
+    assertEquals(1, read.sections[11].side)
+    assertEquals(2, #read.sections[1].points)
     assertNear(7, read.sections[1].points[2].bands[-1].outer, 0.001)
     assertEquals(nil, read.sections[1].cells)
 end)
@@ -625,7 +666,7 @@ test("a save keeps the verge and its cells; cells that no longer fit are read fr
     assertEquals(nil, RV.loadFromXML(xml, "job.other"))
     local loaded = RV.loadFromXML(xml, "job.verge")
     assertEquals(v.metres, loaded.metres)
-    assertEquals(2, #loaded.sections)
+    assertEquals(10, #loaded.sections)
     assertTrue(loaded.sections[2].done, "done kept")
     assertEquals(1, loaded.sections[1].side)
     RV.ensureCells(loaded)
@@ -727,22 +768,27 @@ test("a verge starting far out isn't the road's, and a wide one is cut down to a
     assertEquals(nil, bands[-1])
 end)
 
-test("the guide draws the nearest section still to cut within reach, one line down the middle of each side's strip", function()
+test("the guide draws every section still to cut within reach, one line down the middle of each side's strip", function()
     local world = setup()
     world:load("src/util/TCVergeMap.lua")
     world:load("src/util/TCVergeGuide.lua")
+    -- 15 sections of 10 m, 0 to 150 m.
     local v = verge(16)
     local job = { verge = v }
-    -- 3 sections: 0-50, 50-100, 100-150 m.
-    assertEquals(v.sections[2], TCVergeGuide.pickSection({ job }, 70, 20))
-    v.sections[2].done = true
-    assertEquals(v.sections[1], TCVergeGuide.pickSection({ job }, 70, 20))
-    assertEquals(nil, TCVergeGuide.pickSection({ job }, 70, TCVergeGuide.GUIDE_DISTANCE + 10))
+    -- 20 m off the road at 70 m: points from 30 to 110 m are within 50 m,
+    -- so the sections from 20-30 to 110-120 m.
+    local picked = TCVergeGuide.pickSections({ job }, 70, 20)
+    assertEquals(10, #picked)
+    assertEquals(v.sections[3], picked[1])
+    assertEquals(v.sections[12], picked[10])
+    v.sections[5].done = true
+    assertEquals(9, #TCVergeGuide.pickSections({ job }, 70, 20))
+    assertEquals(0, #TCVergeGuide.pickSections({ job }, 70, TCVergeGuide.GUIDE_DISTANCE + 10))
 
     local lines = TCVergeGuide.getLines(v.sections[1])
-    -- 5 stretches of 10 m, 5 pieces each, on the section's side, down the
+    -- One stretch of 10 m, 5 pieces, on the section's side, down the
     -- middle of its band (4 to 7 m out).
-    assertEquals(25, #lines)
+    assertEquals(5, #lines)
     assertEquals(5.5, lines[1].a.z)
     assertEquals(2, lines[1].b.x)
 end)

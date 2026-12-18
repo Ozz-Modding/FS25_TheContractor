@@ -34,6 +34,24 @@ function TCSettingsControls.onMenuOptionChanged(self, state, menuOption)
     g_client:getServerConnection():sendEvent(TCSettingsEvent.new())
 end
 
+-- Sets a control's state from code. A BinaryOption moves its slider a step
+-- at a time from sliderState, and only while the page updates, so a state
+-- set with the menu closed (a toggle key, 086's Right Ctrl+P), or set twice
+-- before a frame, left the slider stepping off the end and stuck on the
+-- wrong side. The slider is put where the state says instead.
+function TCSettingsMenu.setOptionState(option, index)
+    option:setState(index)
+    local slider = option.sliderElement
+    if slider == nil or BinaryOptionElement == nil or option.absSize == nil or slider.absSize == nil then
+        return
+    end
+    local steps = BinaryOptionElement.NUM_SLIDER_STATES
+    local delta = option.sliderDelta or (option.absSize[1] - slider.absSize[1]) / steps
+    option.sliderState = index == BinaryOptionElement.STATE_RIGHT and steps or 0
+    option.sliderMovingDirection = 0
+    slider:setPosition(delta * option.sliderState)
+end
+
 -- clone() copies focus ids, which have to be unique.
 local function updateFocusIds(element)
     if element == nil then
@@ -140,7 +158,8 @@ function TCSettingsMenu.addOption(settingsPage, id)
         texts = { table.unpack(definition.strings) }
     end
     option:setTexts(texts)
-    option:setState(TheContractorSettings.getValueIndex(id, g_currentMission.TheContractor.Settings:get(id)))
+    TCSettingsMenu.setOptionState(option,
+        TheContractorSettings.getValueIndex(id, g_currentMission.TheContractor.Settings:get(id)))
 
     updateFocusIds(box)
     table.insert(settingsPage.tcInjectedElements, box)
@@ -159,14 +178,14 @@ function TCSettingsMenu.refreshControls()
     for _, id in ipairs(TheContractorSettings.ITEMS) do
         local option = TCSettingsMenu.controls[id]
         if option ~= nil then
-            option:setState(TheContractorSettings.getValueIndex(id, settings:get(id)))
+            TCSettingsMenu.setOptionState(option, TheContractorSettings.getValueIndex(id, settings:get(id)))
             option:setDisabled(not canChange)
         end
     end
     for _, id in ipairs(TheContractorSettings.LOCAL_ITEMS) do
         local option = TCSettingsMenu.controls[id]
         if option ~= nil then
-            option:setState(TheContractorSettings.getValueIndex(id, settings:get(id)))
+            TCSettingsMenu.setOptionState(option, TheContractorSettings.getValueIndex(id, settings:get(id)))
             option:setDisabled(false)
         end
     end

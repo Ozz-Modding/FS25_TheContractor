@@ -51,6 +51,8 @@
 		<text name="tc_setting_jobProgressBars_player" text="Vain pelaaja" />
 		<text name="tc_setting_jobProgressBars_all" text="Kaikki" />
 		<text name="tc_setting_jobProgressBars_none" text="Ei mitään" />
+		<text name="tc_setting_showVergeGuide" text="Näytä niittolinja" />
+		<text name="tc_toolTip_showVergeGuide" text="Hyväksytyn pientareen niittotyön lähellä piirretään maahan viiva niitettävän pientareen keskelle, jota pitkin ajat niittokoneella. Vain sinulle: muut pelaajat valitsevat itse. Oletuksena oikea Ctrl+G vaihtaa sen." />
 		<text name="tc_nameStyle_british" text="Brittiläinen" />
 		<text name="tc_nameStyle_irish" text="Irlantilainen" />
 		<text name="tc_nameStyle_american" text="Amerikkalainen" />
@@ -1711,17 +1713,13 @@
 		<text name="tc_parkingSlotImplement_function" text="Merkitsee pysäköintipaikan urakkatöistä palaaville työkoneille ja perävaunuille nuolen suuntaan. Ajoneuvot ajavat ajoneuvojen pysäköintipaikoille. Seiso asetetun paikan päällä valitaksesi, mitä se vie. Näkyvissä vain rakennusvalikossa, ellet ota käyttöön Näytä pysäköintipaikat -toimintoa (Oikea Ctrl+P)." />
 		<text name="tc_parking_slotsShown" text="Näytetään pysäköintipaikat ja seisomapaikat" />
 		<text name="tc_parking_slotsHidden" text="Piilotetut pysäköintipaikat ja seisomapaikat" />
+		<text name="tc_vergeGuide_shown" text="Niittolinja näkyvissä" />
+		<text name="tc_vergeGuide_hidden" text="Niittolinja piilotettu" />
 		<text name="input_TC_TOGGLE_PARKING_SLOTS" text="Näytä/piilota pysäköintipaikat ja seisomapaikat" />
+		<text name="input_TC_TOGGLE_VERGE_GUIDE" text="Näytä/piilota niittolinja" />
 		<text name="input_TC_OPEN_DEV_PANEL" text="Avaa urakoitsijan kehityspaneeli" />
 		<text name="input_TC_CUSTOMIZE" text="Aseta seisomapaikka, pysäköintipaikka tai korjausalue" />
 		<text name="input_TC_SEAT_SETUP" text="Lisää tai säädä ajoneuvon matkustajan istuin" />
-		<text name="input_TC_SEAT_MOVE_X" text="Matkustajan istuin: vasen/oikea" />
-		<text name="input_TC_SEAT_MOVE_Y" text="Matkustajan istuin: ylös/alas" />
-		<text name="input_TC_SEAT_MOVE_Z" text="Matkustajan istuin: eteen/taakse" />
-		<text name="input_TC_SEAT_NEXT" text="Matkustajan istuin: seuraava istuin" />
-		<text name="input_TC_SEAT_RESET" text="Matkustajan istuin: takaisin omalle paikalleen" />
-		<text name="input_TC_SEAT_REMOVE" text="Matkustajan istuin: poista lisätty istuin" />
-		<text name="input_TC_SEAT_SAVE" text="Matkustajan istuin: tallenna" />
 		<text name="tc_seatSetup_prompt" text="Säädä matkustajan istuinta" />
 		<text name="tc_seatSetup_promptAdd" text="Lisää matkustajan istuin" />
 		<text name="tc_seatSetup_cancel" text="Peruuta istuimen säätö" />
@@ -3039,7 +3037,7 @@
 		<text name="tc_help_clearing_5_title" text="Kieltäytyminen" />
 		<text name="tc_help_clearing_5" text="Kunta ja maanviljelijät muistavat, kun kieltäydyt tällaisesta työstä." />
 		<text name="tc_help_clearing_6_title" text="Pientareiden niitto" />
-		<text name="tc_help_clearing_6" text="Joka touko- ja lokakuu kunta tarjoaa joidenkin teidensä pientareiden niittoa. Moninpelissä sitä tarjotaan jokaiselle yritykselle, ja ensimmäinen hyväksyjä saa työn. Jokainen osuus näkyy kartallasi tiensä varrella ja muuttuu vihreäksi, kun se on niitetty. Niitä se itse, millä tahansa niittokoneella, kuun loppuun mennessä; maksu on tiemetriltä. Niitettyä ruohoa ei tarvitse kerätä: se siivotaan pois, kun työ on valmis." />
+		<text name="tc_help_clearing_6" text="Joka touko- ja lokakuu kunta tarjoaa joidenkin teidensä pientareiden niittoa. Moninpelissä sitä tarjotaan jokaiselle yritykselle, ja ensimmäinen hyväksyjä saa työn. Jokainen osuus näkyy kartallasi tiensä varrella ja muuttuu vihreäksi, kun se on niitetty. Niitä se itse, millä tahansa niittokoneella, kuun loppuun mennessä; maksu on tiemetriltä. Niitettyä ruohoa ei tarvitse kerätä: se siivotaan pois, kun työ on valmis. Osuuden lähellä maahan piirretty viiva voi näyttää, mistä niittokone ajetaan: kytke se päälle asetuksista tai oikealla Ctrl+G." />
 		<text name="tc_help_news_title" text="Valituksia, protesteja ja hyviä uutisia" />
 		<text name="tc_help_news_1" text="Kaikki ei ole pahaa." />
 		<text name="tc_help_news_2_title" text="Hyviä uutisia" />

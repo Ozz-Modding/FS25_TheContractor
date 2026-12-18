@@ -51,6 +51,8 @@
 		<text name="tc_setting_jobProgressBars_player" text="Joueur uniquement" />
 		<text name="tc_setting_jobProgressBars_all" text="Tous" />
 		<text name="tc_setting_jobProgressBars_none" text="Aucun" />
+		<text name="tc_setting_showVergeGuide" text="Afficher la ligne de fauchage" />
+		<text name="tc_toolTip_showVergeGuide" text="Près d'un travail de fauchage d'accotements accepté, trace une ligne au sol au milieu de l'accotement à faucher, à suivre avec votre faucheuse. Rien que pour vous : les autres joueurs choisissent la leur. Ctrl droit+G l'active ou la désactive par défaut." />
 		<text name="tc_nameStyle_british" text="Britannique" />
 		<text name="tc_nameStyle_irish" text="Irlandais" />
 		<text name="tc_nameStyle_american" text="Américain" />
@@ -1711,17 +1713,13 @@
 		<text name="tc_parkingSlotImplement_function" text="Indique un emplacement de stationnement pour les outils et remorques revenant de missions, face à la flèche. Les véhicules se placent dans les emplacements prévus à cet effet. Placez-vous dans un emplacement marqué pour choisir le type de véhicule requis. Visible uniquement dans le menu Construction, sauf si l'option « Afficher les emplacements de stationnement » (Ctrl droit + P) est activée." />
 		<text name="tc_parking_slotsShown" text="Afficher les emplacements de stationnement et d'arrêt" />
 		<text name="tc_parking_slotsHidden" text="Masquer les emplacements de stationnement et d'arrêt" />
+		<text name="tc_vergeGuide_shown" text="Ligne de fauchage affichée" />
+		<text name="tc_vergeGuide_hidden" text="Ligne de fauchage masquée" />
 		<text name="input_TC_TOGGLE_PARKING_SLOTS" text="Afficher/masquer les emplacements de stationnement et d'arrêt" />
+		<text name="input_TC_TOGGLE_VERGE_GUIDE" text="Afficher/masquer la ligne de fauchage" />
 		<text name="input_TC_OPEN_DEV_PANEL" text="Ouvrir le panneau de développement de l'entrepreneur" />
 		<text name="input_TC_CUSTOMIZE" text="Configurer un emplacement d'attente, de stationnement ou une zone de réparation" />
 		<text name="input_TC_SEAT_SETUP" text="Ajouter ou régler le siège passager d'un véhicule" />
-		<text name="input_TC_SEAT_MOVE_X" text="Siège passager : gauche/droite" />
-		<text name="input_TC_SEAT_MOVE_Y" text="Siège passager : haut/bas" />
-		<text name="input_TC_SEAT_MOVE_Z" text="Siège passager : avant/arrière" />
-		<text name="input_TC_SEAT_NEXT" text="Siège passager : siège suivant" />
-		<text name="input_TC_SEAT_RESET" text="Siège passager : retour à sa position" />
-		<text name="input_TC_SEAT_REMOVE" text="Siège passager : retirer le siège ajouté" />
-		<text name="input_TC_SEAT_SAVE" text="Siège passager : enregistrer" />
 		<text name="tc_seatSetup_prompt" text="Régler le siège passager" />
 		<text name="tc_seatSetup_promptAdd" text="Ajouter un siège passager" />
 		<text name="tc_seatSetup_cancel" text="Annuler le réglage du siège" />
@@ -3039,7 +3037,7 @@
 		<text name="tc_help_clearing_5_title" text="Refuser" />
 		<text name="tc_help_clearing_5" text="La mairie et les agriculteurs se souviennent quand vous refusez ce genre de travail." />
 		<text name="tc_help_clearing_6_title" text="Fauchage des accotements" />
-		<text name="tc_help_clearing_6" text="Chaque mai et chaque octobre, la mairie propose le fauchage des accotements le long de certaines de ses routes. En multijoueur, chaque entreprise se le voit proposer, et la première à accepter obtient le travail. Chaque tronçon est tracé sur votre carte le long de sa route et passe au vert une fois fauché. Fauchez-le vous-même, avec n'importe quelle faucheuse, avant la fin du mois ; c'est payé au mètre de route. Inutile de ramasser l'herbe coupée : elle est enlevée une fois le travail terminé." />
+		<text name="tc_help_clearing_6" text="Chaque mai et chaque octobre, la mairie propose le fauchage des accotements le long de certaines de ses routes. En multijoueur, chaque entreprise se le voit proposer, et la première à accepter obtient le travail. Chaque tronçon est tracé sur votre carte le long de sa route et passe au vert une fois fauché. Fauchez-le vous-même, avec n'importe quelle faucheuse, avant la fin du mois ; c'est payé au mètre de route. Inutile de ramasser l'herbe coupée : elle est enlevée une fois le travail terminé. Près d'un tronçon, une ligne au sol peut montrer où passer votre faucheuse : activez-la dans les Paramètres ou avec Ctrl droit+G." />
 		<text name="tc_help_news_title" text="Plaintes, protestations et bonnes nouvelles" />
 		<text name="tc_help_news_1" text="Tout n'est pas forcément négatif." />
 		<text name="tc_help_news_2_title" text="Bonnes nouvelles" />

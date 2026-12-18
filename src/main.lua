@@ -1395,6 +1395,10 @@ function TheContractor:update(dt)
     if self.ShowLivestock ~= nil and g_currentMission:getIsServer() then
         self.ShowLivestock:update(dt)
     end
+    -- 224: the breeders' trailers kept on their spots (server).
+    if self.BreedersPen ~= nil and g_currentMission:getIsServer() then
+        self.BreedersPen:update(dt)
+    end
     -- 205: the ball-throwing stall's go and its farmers' and visitors'
     -- goes (server).
     if self.ShowThrow ~= nil and g_currentMission:getIsServer() then

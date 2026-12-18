@@ -556,3 +556,33 @@ end
 function TCBreedersPen.getAnswerLine(answer)
     return TCBreedersPen.ANSWER_LINES[answer]
 end
+
+-- 224: a breeder's trailer kept on its spot (issue #56: cow trailers came
+-- out tipped and thrown, the cause unknown). The server checks each one
+-- (BreedersPen:checkTrailers) SETTLE_MS after set-out and after a load,
+-- and once an in-game hour while they're out; one out of place is put back
+-- on its spot, and after MAX_SEAT_TRIES re-seats that don't hold it's
+-- hidden (its animals stay in it: a missing trailer's no great loss, the
+-- user's call). Metres; the up axis's y as 105's tipped trailer reads it.
+TCBreedersPen.SEAT_TOLERANCE = 3
+TCBreedersPen.SEAT_UPRIGHT_MIN_Y = 0.7
+TCBreedersPen.SETTLE_MS = 10000
+TCBreedersPen.MAX_SEAT_TRIES = 3
+
+-- 224 (pure): whether a trailer's on its spot: its root within
+-- SEAT_TOLERANCE of the spot across the ground and of the ground under it
+-- (groundY) up or down, and its up axis up (upY) at SEAT_UPRIGHT_MIN_Y or
+-- more. spot: TCShowScene.getBreederPens' trailer { x, z }.
+function TCBreedersPen.isTrailerSeated(x, y, z, upY, groundY, spot)
+    if x == nil or spot == nil then
+        return false
+    end
+    local tolerance = TCBreedersPen.SEAT_TOLERANCE
+    if (x - spot.x) ^ 2 + (z - spot.z) ^ 2 > tolerance * tolerance then
+        return false
+    end
+    if groundY ~= nil and y ~= nil and math.abs(y - groundY) > tolerance then
+        return false
+    end
+    return (upY or 1) >= TCBreedersPen.SEAT_UPRIGHT_MIN_Y
+end

@@ -51,6 +51,8 @@
 		<text name="tc_setting_jobProgressBars_player" text="Player only"/>
 		<text name="tc_setting_jobProgressBars_all" text="All"/>
 		<text name="tc_setting_jobProgressBars_none" text="None"/>
+		<text name="tc_setting_showVergeGuide" text="Show verge cutting line"/>
+		<text name="tc_toolTip_showVergeGuide" text="Near a verge cutting job you've taken on, draw a line on the ground down the middle of the verge to cut, to run your mower along. Just for you: other players choose their own. Right Ctrl+G switches it by default."/>
 		<text name="tc_nameStyle_british" text="British"/>
 		<text name="tc_nameStyle_irish" text="Irish"/>
 		<text name="tc_nameStyle_american" text="American"/>
@@ -1714,17 +1716,13 @@
 		<text name="tc_parkingSlotImplement_function" text="Marks a parking space for implements and trailers coming back from contract jobs, facing the arrow. Vehicles go in vehicle parking slots. Stand in a placed slot to choose what it takes. Only visible in the construction menu, unless you turn on Show parking slots (Right Ctrl+P)."/>
 		<text name="tc_parking_slotsShown" text="Parking slots and standing spots shown"/>
 		<text name="tc_parking_slotsHidden" text="Parking slots and standing spots hidden"/>
+		<text name="tc_vergeGuide_shown" text="Verge cutting line shown"/>
+		<text name="tc_vergeGuide_hidden" text="Verge cutting line hidden"/>
 		<text name="input_TC_TOGGLE_PARKING_SLOTS" text="Show/hide parking slots and standing spots"/>
+		<text name="input_TC_TOGGLE_VERGE_GUIDE" text="Show/hide verge cutting line"/>
 		<text name="input_TC_OPEN_DEV_PANEL" text="Open The Contractor's dev panel"/>
 		<text name="input_TC_CUSTOMIZE" text="Set up a standing spot, parking slot or repair zone"/>
 		<text name="input_TC_SEAT_SETUP" text="Add or set up a vehicle's passenger seat"/>
-		<text name="input_TC_SEAT_MOVE_X" text="Passenger seat: left/right"/>
-		<text name="input_TC_SEAT_MOVE_Y" text="Passenger seat: up/down"/>
-		<text name="input_TC_SEAT_MOVE_Z" text="Passenger seat: forward/back"/>
-		<text name="input_TC_SEAT_NEXT" text="Passenger seat: next seat"/>
-		<text name="input_TC_SEAT_RESET" text="Passenger seat: back to its own position"/>
-		<text name="input_TC_SEAT_REMOVE" text="Passenger seat: remove the added seat"/>
-		<text name="input_TC_SEAT_SAVE" text="Passenger seat: save"/>
 		<text name="tc_seatSetup_prompt" text="Set up passenger seat"/>
 		<text name="tc_seatSetup_promptAdd" text="Add passenger seat"/>
 		<text name="tc_seatSetup_cancel" text="Cancel seat set-up"/>
@@ -3049,7 +3047,7 @@
 		<text name="tc_help_clearing_5_title" text="Turning it down"/>
 		<text name="tc_help_clearing_5" text="The council and the farmers remember when you turn this kind of work down."/>
 		<text name="tc_help_clearing_6_title" text="Verge cutting"/>
-		<text name="tc_help_clearing_6" text="Every May and October the council offers the cutting of the verges along some of its roads. In multiplayer every company is offered it, and the first to accept gets the job. Each stretch is drawn on your map along its road, and turns green once it's cut. Mow it yourself, with any mower, by the end of the month; it pays by the metre of road. There's no need to collect the cuttings: they're cleared away once the job's done."/>
+		<text name="tc_help_clearing_6" text="Every May and October the council offers the cutting of the verges along some of its roads. In multiplayer every company is offered it, and the first to accept gets the job. Each stretch is drawn on your map along its road, and turns green once it's cut. Mow it yourself, with any mower, by the end of the month; it pays by the metre of road. There's no need to collect the cuttings: they're cleared away once the job's done. Near a stretch, a line on the ground can show where to run your mower: switch it on in Settings or with Right Ctrl+G."/>
 		<text name="tc_help_news_title" text="Complaints, protests and good news"/>
 		<text name="tc_help_news_1" text="Not everything that happens is bad."/>
 		<text name="tc_help_news_2_title" text="Good news"/>

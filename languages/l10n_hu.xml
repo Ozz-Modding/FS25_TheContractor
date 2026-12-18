@@ -51,6 +51,8 @@
 		<text name="tc_setting_jobProgressBars_player" text="Csak játékos" />
 		<text name="tc_setting_jobProgressBars_all" text="Mind" />
 		<text name="tc_setting_jobProgressBars_none" text="Egyik sem" />
+		<text name="tc_setting_showVergeGuide" text="Kaszálási vonal megjelenítése" />
+		<text name="tc_toolTip_showVergeGuide" text="Egy elfogadott útpadka-kaszálási munka közelében vonalat rajzol a talajra a lekaszálandó padka közepén, amely mentén a kaszát vezeted. Csak neked: a többi játékos maga választ. Alapértelmezés szerint a jobb Ctrl+G kapcsolja." />
 		<text name="tc_nameStyle_british" text="Brit" />
 		<text name="tc_nameStyle_irish" text="Ír" />
 		<text name="tc_nameStyle_american" text="Amerikai" />
@@ -1711,17 +1713,13 @@
 		<text name="tc_parkingSlotImplement_function" text="Parkolóhelyet jelöl a szerződéses munkákból visszatérő munkagépek és pótkocsik számára, a nyíllal szemben. A járművek a járműparkolóhelyekre állnak be. Álljon egy elhelyezett helyre, hogy kiválassza, mit vigyen magával. Csak az építési menüben látható, kivéve, ha bekapcsolja a Parkolóhelyek megjelenítése (Jobb Ctrl+P) funkciót." />
 		<text name="tc_parking_slotsShown" text="Megjelenített parkolóhelyek és állóhelyek" />
 		<text name="tc_parking_slotsHidden" text="Rejtett parkolóhelyek és állóhelyek" />
+		<text name="tc_vergeGuide_shown" text="Kaszálási vonal megjelenítve" />
+		<text name="tc_vergeGuide_hidden" text="Kaszálási vonal elrejtve" />
 		<text name="input_TC_TOGGLE_PARKING_SLOTS" text="Parkolóhelyek és állóhelyek megjelenítése/elrejtése" />
+		<text name="input_TC_TOGGLE_VERGE_GUIDE" text="Kaszálási vonal megjelenítése/elrejtése" />
 		<text name="input_TC_OPEN_DEV_PANEL" text="Nyisd meg a Vállalkozó fejlesztői paneljét" />
 		<text name="input_TC_CUSTOMIZE" text="Állóhely, parkolóhely vagy javítózóna beállítása" />
 		<text name="input_TC_SEAT_SETUP" text="Jármű utasülésének hozzáadása vagy beállítása" />
-		<text name="input_TC_SEAT_MOVE_X" text="Utasülés: balra/jobbra" />
-		<text name="input_TC_SEAT_MOVE_Y" text="Utasülés: fel/le" />
-		<text name="input_TC_SEAT_MOVE_Z" text="Utasülés: előre/hátra" />
-		<text name="input_TC_SEAT_NEXT" text="Utasülés: következő ülés" />
-		<text name="input_TC_SEAT_RESET" text="Utasülés: vissza a saját helyére" />
-		<text name="input_TC_SEAT_REMOVE" text="Utasülés: a hozzáadott ülés eltávolítása" />
-		<text name="input_TC_SEAT_SAVE" text="Utasülés: mentés" />
 		<text name="tc_seatSetup_prompt" text="Utasülés beállítása" />
 		<text name="tc_seatSetup_promptAdd" text="Utasülés hozzáadása" />
 		<text name="tc_seatSetup_cancel" text="Ülésbeállítás megszakítása" />
@@ -3039,7 +3037,7 @@
 		<text name="tc_help_clearing_5_title" text="Elutasítás" />
 		<text name="tc_help_clearing_5" text="A tanács és a gazdák emlékeznek, amikor elutasítod az ilyen jellegű munkát." />
 		<text name="tc_help_clearing_6_title" text="Útpadka-kaszálás" />
-		<text name="tc_help_clearing_6" text="Minden májusban és októberben a tanács felajánlja néhány útja mentén az útpadkák kaszálását. Többjátékos módban minden cég megkapja az ajánlatot, és aki elsőként elfogadja, azé a munka. Minden szakasz az útja mentén látszik a térképeden, és lekaszálás után zöldre vált. Kaszáld le magad, bármilyen kaszával, a hónap végéig; az út méterei után fizetnek. A levágott füvet nem kell összeszedned: a munka végeztével elszállítják." />
+		<text name="tc_help_clearing_6" text="Minden májusban és októberben a tanács felajánlja néhány útja mentén az útpadkák kaszálását. Többjátékos módban minden cég megkapja az ajánlatot, és aki elsőként elfogadja, azé a munka. Minden szakasz az útja mentén látszik a térképeden, és lekaszálás után zöldre vált. Kaszáld le magad, bármilyen kaszával, a hónap végéig; az út méterei után fizetnek. A levágott füvet nem kell összeszedned: a munka végeztével elszállítják. Egy szakasz közelében a talajon egy vonal mutathatja, merre vezesd a kaszát: kapcsold be a Beállításokban vagy a jobb Ctrl+G-vel." />
 		<text name="tc_help_news_title" text="Panaszok, tiltakozások és jó hírek" />
 		<text name="tc_help_news_1" text="Nem minden, ami történik, rossz." />
 		<text name="tc_help_news_2_title" text="Jó hírek" />

@@ -51,6 +51,8 @@
 		<text name="tc_setting_jobProgressBars_player" text="Nur Spieler" />
 		<text name="tc_setting_jobProgressBars_all" text="Alle" />
 		<text name="tc_setting_jobProgressBars_none" text="Keine" />
+		<text name="tc_setting_showVergeGuide" text="Mählinie für Bankette anzeigen" />
+		<text name="tc_toolTip_showVergeGuide" text="In der Nähe eines angenommenen Bankettmähauftrags eine Linie auf dem Boden entlang der Mitte des zu mähenden Banketts zeichnen, an der du dein Mähwerk entlangführst. Nur für dich: Andere Spieler wählen selbst. Rechte Strg+G schaltet es standardmäßig um." />
 		<text name="tc_nameStyle_british" text="Britisch" />
 		<text name="tc_nameStyle_irish" text="Irisch" />
 		<text name="tc_nameStyle_american" text="US-amerikanisch" />
@@ -1711,17 +1713,13 @@
 		<text name="tc_parkingSlotImplement_function" text="Stellplatz für Geräte und Anhänger nach der Rückkehr vom Auftrag. Der Pfeil zeigt die Parkrichtung. Fahrzeuge haben eigene Plätze. Betritt den Platz, um den Filter zu setzen. Markierungen siehst du im Baumenü oder über „Stellplätze anzeigen“ (Strg rechts + P)." />
 		<text name="tc_parking_slotsShown" text="Stellplätze und Aufenthaltsplätze eingeblendet" />
 		<text name="tc_parking_slotsHidden" text="Stellplätze und Aufenthaltsplätze ausgeblendet" />
+		<text name="tc_vergeGuide_shown" text="Mählinie für Bankette eingeblendet" />
+		<text name="tc_vergeGuide_hidden" text="Mählinie für Bankette ausgeblendet" />
 		<text name="input_TC_TOGGLE_PARKING_SLOTS" text="Stellplätze und Aufenthaltsplätze ein-/ausblenden" />
+		<text name="input_TC_TOGGLE_VERGE_GUIDE" text="Mählinie für Bankette ein-/ausblenden" />
 		<text name="input_TC_OPEN_DEV_PANEL" text="Entwicklermenü von The Contractor öffnen" />
 		<text name="input_TC_CUSTOMIZE" text="Aufenthaltsplatz, Stellplatz oder Reparaturzone einrichten" />
 		<text name="input_TC_SEAT_SETUP" text="Beifahrersitz eines Fahrzeugs hinzufügen oder einrichten" />
-		<text name="input_TC_SEAT_MOVE_X" text="Beifahrersitz: links/rechts" />
-		<text name="input_TC_SEAT_MOVE_Y" text="Beifahrersitz: hoch/runter" />
-		<text name="input_TC_SEAT_MOVE_Z" text="Beifahrersitz: vor/zurück" />
-		<text name="input_TC_SEAT_NEXT" text="Beifahrersitz: nächster Sitz" />
-		<text name="input_TC_SEAT_RESET" text="Beifahrersitz: zurück auf seine Position" />
-		<text name="input_TC_SEAT_REMOVE" text="Beifahrersitz: hinzugefügten Sitz entfernen" />
-		<text name="input_TC_SEAT_SAVE" text="Beifahrersitz: speichern" />
 		<text name="tc_seatSetup_prompt" text="Beifahrersitz einrichten" />
 		<text name="tc_seatSetup_promptAdd" text="Beifahrersitz hinzufügen" />
 		<text name="tc_seatSetup_cancel" text="Sitz-Einrichtung abbrechen" />
@@ -3039,7 +3037,7 @@
 		<text name="tc_help_clearing_5_title" text="Auftrag ablehnen" />
 		<text name="tc_help_clearing_5" text="Gemeinde und Landwirte merken sich Ablehnungen solcher Arbeiten." />
 		<text name="tc_help_clearing_6_title" text="Bankettmahd" />
-		<text name="tc_help_clearing_6" text="Jeden Mai und Oktober bietet die Gemeinde das Mähen der Bankette an einigen ihrer Straßen an. Im Mehrspieler wird es jeder Firma angeboten, und wer zuerst annimmt, bekommt den Auftrag. Jeder Abschnitt ist auf deiner Karte entlang seiner Straße eingezeichnet und wird grün, sobald er gemäht ist. Mähe ihn selbst, mit einem beliebigen Mähwerk, bis Monatsende; bezahlt wird pro Meter Straße. Das Schnittgut musst du nicht aufsammeln: Es wird weggeräumt, sobald der Auftrag erledigt ist." />
+		<text name="tc_help_clearing_6" text="Jeden Mai und Oktober bietet die Gemeinde das Mähen der Bankette an einigen ihrer Straßen an. Im Mehrspieler wird es jeder Firma angeboten, und wer zuerst annimmt, bekommt den Auftrag. Jeder Abschnitt ist auf deiner Karte entlang seiner Straße eingezeichnet und wird grün, sobald er gemäht ist. Mähe ihn selbst, mit einem beliebigen Mähwerk, bis Monatsende; bezahlt wird pro Meter Straße. Das Schnittgut musst du nicht aufsammeln: Es wird weggeräumt, sobald der Auftrag erledigt ist. In der Nähe eines Abschnitts kann eine Linie auf dem Boden zeigen, wo dein Mähwerk entlanglaufen soll: Schalte sie in den Einstellungen oder mit Rechte Strg+G ein." />
 		<text name="tc_help_news_title" text="Beschwerden, Proteste und gute Nachrichten" />
 		<text name="tc_help_news_1" text="Es gibt auch erfreuliche Ereignisse." />
 		<text name="tc_help_news_2_title" text="Gute Nachrichten" />

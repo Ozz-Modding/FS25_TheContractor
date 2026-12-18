@@ -51,6 +51,8 @@
 		<text name="tc_setting_jobProgressBars_player" text="Pouze pro hráče" />
 		<text name="tc_setting_jobProgressBars_all" text="Všechny" />
 		<text name="tc_setting_jobProgressBars_none" text="Žádné" />
+		<text name="tc_setting_showVergeGuide" text="Zobrazit čáru sečení" />
+		<text name="tc_toolTip_showVergeGuide" text="U přijaté zakázky na sečení krajnic kreslí na zemi čáru středem krajnice k posečení, podle které vedeš sekačku. Jen pro tebe: ostatní hráči si volí sami. Ve výchozím nastavení přepíná pravý Ctrl+G." />
 		<text name="tc_nameStyle_british" text="Britské" />
 		<text name="tc_nameStyle_irish" text="Irské" />
 		<text name="tc_nameStyle_american" text="Americké" />
@@ -1711,17 +1713,13 @@
 		<text name="tc_parkingSlotImplement_function" text="Označuje parkovací místo pro nářadí a přívěsy vracející se ze smluvních prací, směrem k šipce. Vozidla jezdí do parkovacích míst pro vozidla. Postavte se do umístěného místa a vyberte si, co je potřeba. Viditelné pouze v nabídce konstrukce, pokud nezapnete Zobrazit parkovací místa (pravé Ctrl+P)." />
 		<text name="tc_parking_slotsShown" text="Zobrazena parkovací místa a stání" />
 		<text name="tc_parking_slotsHidden" text="Skryta parkovací místa a stání" />
+		<text name="tc_vergeGuide_shown" text="Čára sečení zobrazena" />
+		<text name="tc_vergeGuide_hidden" text="Čára sečení skryta" />
 		<text name="input_TC_TOGGLE_PARKING_SLOTS" text="Zobrazit/skrýt parkovací místa a stání" />
+		<text name="input_TC_TOGGLE_VERGE_GUIDE" text="Zobrazit/skrýt čáru sečení" />
 		<text name="input_TC_OPEN_DEV_PANEL" text="Otevřít vývojový panel dodavatele" />
 		<text name="input_TC_CUSTOMIZE" text="Nastavit stání, parkovací místo nebo zónu oprav" />
 		<text name="input_TC_SEAT_SETUP" text="Přidat nebo nastavit sedadlo spolujezdce vozidla" />
-		<text name="input_TC_SEAT_MOVE_X" text="Sedadlo spolujezdce: vlevo/vpravo" />
-		<text name="input_TC_SEAT_MOVE_Y" text="Sedadlo spolujezdce: nahoru/dolů" />
-		<text name="input_TC_SEAT_MOVE_Z" text="Sedadlo spolujezdce: dopředu/dozadu" />
-		<text name="input_TC_SEAT_NEXT" text="Sedadlo spolujezdce: další sedadlo" />
-		<text name="input_TC_SEAT_RESET" text="Sedadlo spolujezdce: zpět na vlastní místo" />
-		<text name="input_TC_SEAT_REMOVE" text="Sedadlo spolujezdce: odebrat přidané sedadlo" />
-		<text name="input_TC_SEAT_SAVE" text="Sedadlo spolujezdce: uložit" />
 		<text name="tc_seatSetup_prompt" text="Nastavit sedadlo spolujezdce" />
 		<text name="tc_seatSetup_promptAdd" text="Přidat sedadlo spolujezdce" />
 		<text name="tc_seatSetup_cancel" text="Zrušit nastavení sedadla" />
@@ -3039,7 +3037,7 @@
 		<text name="tc_help_clearing_5_title" text="Odmítnutí" />
 		<text name="tc_help_clearing_5" text="Rada a farmáři si pamatují, když tento druh práce odmítnete." />
 		<text name="tc_help_clearing_6_title" text="Sečení krajnic" />
-		<text name="tc_help_clearing_6" text="Každý květen a říjen nabízí obec sečení krajnic podél některých svých silnic. Ve hře pro více hráčů ho dostane nabídnuto každá firma a zakázku získá ta, která ji přijme první. Každý úsek je vyznačený na mapě podél své silnice a po posečení zezelená. Poseč ho sám, jakoukoli sekačkou, do konce měsíce; platí se za metr silnice. Posečenou trávu sbírat nemusíš: po dokončení zakázky se odklidí." />
+		<text name="tc_help_clearing_6" text="Každý květen a říjen nabízí obec sečení krajnic podél některých svých silnic. Ve hře pro více hráčů ho dostane nabídnuto každá firma a zakázku získá ta, která ji přijme první. Každý úsek je vyznačený na mapě podél své silnice a po posečení zezelená. Poseč ho sám, jakoukoli sekačkou, do konce měsíce; platí se za metr silnice. Posečenou trávu sbírat nemusíš: po dokončení zakázky se odklidí. U úseku může čára na zemi ukázat, kudy vést sekačku: zapni ji v Nastavení nebo pravým Ctrl+G." />
 		<text name="tc_help_news_title" text="Stížnosti, protesty a dobré zprávy" />
 		<text name="tc_help_news_1" text="Ne všechno, co se stane, je špatné." />
 		<text name="tc_help_news_2_title" text="Dobré zprávy" />

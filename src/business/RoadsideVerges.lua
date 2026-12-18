@@ -16,8 +16,9 @@
 -- (TCVergeScan.markLaneDuplicates), MIN_SEGMENT at least. Road pieces aren't
 -- joined: a job is a total, and the map's lines show every segment.
 --
--- What's done: each segment is split into sections of about SECTION_SAMPLES
--- of the scan's samples (50 m). At the offer the server lays cells over
+-- What's done: each segment is split into sections of SECTION_SAMPLES of
+-- the scan's samples (10 m), short so a tree or a post across one stretch
+-- leaves only that bit uncut. At the offer the server lays cells over
 -- each section's verge (CELL_ALONG by CELL_ACROSS) and keeps those with
 -- grass ready to cut; a cell's done (for good) once it isn't any more, as
 -- after a mower's been over it. Measuring a verge is rough (its edges, a
@@ -68,9 +69,10 @@ RV.MIN_PAY = 1500
 -- The scan's samples a section spans (its points are one more), and the
 -- fewest left over for a section of its own (else the last takes them).
 -- A section is one side of the road; a side's run of verge shorter than
--- MIN_SIDE_SAMPLES isn't one.
-RV.SECTION_SAMPLES = 5
-RV.MIN_LAST_SECTION_SAMPLES = 2
+-- MIN_SIDE_SAMPLES isn't one. One sample: 10 m sections (a job saved with
+-- longer ones keeps them, its points saved).
+RV.SECTION_SAMPLES = 1
+RV.MIN_LAST_SECTION_SAMPLES = 1
 RV.MIN_SIDE_SAMPLES = 2
 
 -- The share of a band's cells ready to cut for it to count, of a
@@ -88,8 +90,11 @@ RV.JOB_DONE_SHARE = 0.95
 -- Metres between cells along the road and across the verge.
 RV.CELL_ALONG = 2
 RV.CELL_ACROSS = 0.5
--- Sections checked each time the job's progress is read (every 3 s).
-RV.SECTIONS_PER_POLL = 6
+-- Sections checked each time the job's progress is read (every 3 s): every
+-- undone one within MOWER_REACH metres of a mower (vanilla's spec_mower),
+-- and SECTIONS_PER_POLL more in turn.
+RV.SECTIONS_PER_POLL = 30
+RV.MOWER_REACH = 25
 -- Metres past the band's outer edge, and past a section's ends, a mower's
 -- work area still works.
 RV.ACCESS_MARGIN = 1
@@ -829,15 +834,77 @@ function RV.checkSection(section)
     end
 end
 
--- TCJobProgress (server, every 3 s while the job's taken on): up to
--- SECTIONS_PER_POLL undone sections looked at, in turn; one newly done
--- goes to every machine.
+-- Where every mower in the world is, { { x, z } } (server).
+function RV.getMowerPositions()
+    local positions = {}
+    local vehicleSystem = g_currentMission ~= nil and g_currentMission.vehicleSystem or nil
+    if vehicleSystem == nil or vehicleSystem.vehicles == nil then
+        return positions
+    end
+    for _, vehicle in ipairs(vehicleSystem.vehicles) do
+        if vehicle.spec_mower ~= nil and vehicle.rootNode ~= nil and not vehicle.isDeleted then
+            local x, _, z = getWorldTranslation(vehicle.rootNode)
+            table.insert(positions, { x = x, z = z })
+        end
+    end
+    return positions
+end
+
+-- The undone sections' indices with a point within MOWER_REACH of one of
+-- the positions.
+function RV.getSectionsNear(verge, positions)
+    local near = {}
+    if #positions == 0 then
+        return near
+    end
+    local reach = RV.MOWER_REACH ^ 2
+    for index, section in ipairs(verge.sections) do
+        if not section.done then
+            local found = false
+            for _, point in ipairs(section.points) do
+                for _, position in ipairs(positions) do
+                    if (point.x - position.x) ^ 2 + (point.z - position.z) ^ 2 <= reach then
+                        found = true
+                        break
+                    end
+                end
+                if found then
+                    break
+                end
+            end
+            if found then
+                table.insert(near, index)
+            end
+        end
+    end
+    return near
+end
+
+-- TCJobProgress (server, every 3 s while the job's taken on): the undone
+-- sections near a mower, so a stretch goes green as it's mown, then up to
+-- SECTIONS_PER_POLL more in turn (one mown with nothing we know of as a
+-- mower); one newly done goes to every machine.
 function RV.getJobCompletion(job)
     local verge = job.verge
     if verge == nil or #verge.sections == 0 then
         return 0
     end
     RV.ensureCells(verge)
+    local checkedIndices = {}
+    local function check(index)
+        checkedIndices[index] = true
+        local section = verge.sections[index]
+        RV.checkSection(section)
+        if RV.isSectionDone(section) then
+            RV.applySectionDone(job.farmId, job.id, index)
+            if g_server ~= nil then
+                g_server:broadcastEvent(TCVergeSectionEvent.new(job.farmId, job.id, index))
+            end
+        end
+    end
+    for _, index in ipairs(RV.getSectionsNear(verge, RV.getMowerPositions())) do
+        check(index)
+    end
     local count = #verge.sections
     local checked = 0
     for _ = 1, count do
@@ -845,16 +912,10 @@ function RV.getJobCompletion(job)
             break
         end
         verge.pollIndex = (verge.pollIndex or 0) % count + 1
-        local section = verge.sections[verge.pollIndex]
-        if not section.done then
-            RV.checkSection(section)
+        local index = verge.pollIndex
+        if not verge.sections[index].done and not checkedIndices[index] then
+            check(index)
             checked = checked + 1
-            if RV.isSectionDone(section) then
-                RV.applySectionDone(job.farmId, job.id, verge.pollIndex)
-                if g_server ~= nil then
-                    g_server:broadcastEvent(TCVergeSectionEvent.new(job.farmId, job.id, verge.pollIndex))
-                end
-            end
         end
     end
     return RV.getCompletion(verge, TCJobProgress.getSuccessFactor())

@@ -51,6 +51,8 @@
 		<text name="tc_setting_jobProgressBars_player" text="Только игрока"/>
 		<text name="tc_setting_jobProgressBars_all" text="Все"/>
 		<text name="tc_setting_jobProgressBars_none" text="Нет"/>
+		<text name="tc_setting_showVergeGuide" text="Показывать линию покоса"/>
+		<text name="tc_toolTip_showVergeGuide" text="Рядом с принятой работой по покосу обочин рисует на земле линию по середине обочины, которую нужно скосить, чтобы вести по ней косилку. Только для вас: другие игроки выбирают сами. По умолчанию переключается правым Ctrl+G."/>
 		<text name="tc_nameStyle_british" text="Британский"/>
 		<text name="tc_nameStyle_irish" text="Ирландский"/>
 		<text name="tc_nameStyle_american" text="Американский"/>
@@ -1714,17 +1716,13 @@
 		<text name="tc_parkingSlotImplement_function" text="Отмечает место стоянки для орудий и прицепов, возвращающихся с заказов, по направлению стрелки. Техника ставится на места для техники. Встаньте на установленное место, чтобы выбрать, что оно принимает. Видно только в меню строительства, если не включить «Показывать места стоянки» (правый Ctrl+P)."/>
 		<text name="tc_parking_slotsShown" text="Места стоянки и ожидания показаны"/>
 		<text name="tc_parking_slotsHidden" text="Места стоянки и ожидания скрыты"/>
+		<text name="tc_vergeGuide_shown" text="Линия покоса показана"/>
+		<text name="tc_vergeGuide_hidden" text="Линия покоса скрыта"/>
 		<text name="input_TC_TOGGLE_PARKING_SLOTS" text="Показать/скрыть места стоянки и ожидания"/>
+		<text name="input_TC_TOGGLE_VERGE_GUIDE" text="Показать/скрыть линию покоса"/>
 		<text name="input_TC_OPEN_DEV_PANEL" text="Открыть панель разработчика The Contractor"/>
 		<text name="input_TC_CUSTOMIZE" text="Настроить место ожидания, стоянки или зону ремонта"/>
 		<text name="input_TC_SEAT_SETUP" text="Добавить или настроить пассажирское сиденье техники"/>
-		<text name="input_TC_SEAT_MOVE_X" text="Пассажирское сиденье: влево/вправо"/>
-		<text name="input_TC_SEAT_MOVE_Y" text="Пассажирское сиденье: вверх/вниз"/>
-		<text name="input_TC_SEAT_MOVE_Z" text="Пассажирское сиденье: вперёд/назад"/>
-		<text name="input_TC_SEAT_NEXT" text="Пассажирское сиденье: следующее сиденье"/>
-		<text name="input_TC_SEAT_RESET" text="Пассажирское сиденье: вернуть на место"/>
-		<text name="input_TC_SEAT_REMOVE" text="Пассажирское сиденье: убрать добавленное сиденье"/>
-		<text name="input_TC_SEAT_SAVE" text="Пассажирское сиденье: сохранить"/>
 		<text name="tc_seatSetup_prompt" text="Настроить пассажирское сиденье"/>
 		<text name="tc_seatSetup_promptAdd" text="Добавить пассажирское сиденье"/>
 		<text name="tc_seatSetup_cancel" text="Отменить настройку сиденья"/>
@@ -3049,7 +3047,7 @@
 		<text name="tc_help_clearing_5_title" text="Отказ"/>
 		<text name="tc_help_clearing_5" text="Совет и фермеры запоминают, когда вы отказываетесь от такой работы."/>
 		<text name="tc_help_clearing_6_title" text="Покос обочин"/>
-		<text name="tc_help_clearing_6" text="Каждый май и октябрь совет предлагает скосить обочины вдоль некоторых своих дорог. В сетевой игре предложение получает каждая компания, а работа достаётся той, что первой его примет. Каждый участок показан на карте вдоль своей дороги и становится зелёным, когда скошен. Скосите его сами, любой косилкой, до конца месяца; оплата за метр дороги. Скошенную траву собирать не нужно: её уберут, когда работа будет завершена."/>
+		<text name="tc_help_clearing_6" text="Каждый май и октябрь совет предлагает скосить обочины вдоль некоторых своих дорог. В сетевой игре предложение получает каждая компания, а работа достаётся той, что первой его примет. Каждый участок показан на карте вдоль своей дороги и становится зелёным, когда скошен. Скосите его сами, любой косилкой, до конца месяца; оплата за метр дороги. Скошенную траву собирать не нужно: её уберут, когда работа будет завершена. Рядом с участком линия на земле может показать, где вести косилку: включите её в настройках или правым Ctrl+G."/>
 		<text name="tc_help_news_title" text="Жалобы, протесты и хорошие новости"/>
 		<text name="tc_help_news_1" text="Не всё, что случается, плохо."/>
 		<text name="tc_help_news_2_title" text="Хорошие новости"/>

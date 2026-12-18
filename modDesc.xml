@@ -138,16 +138,10 @@ Credits:
              (TCCustomizePrompt), leaving R for talking. Keyboard only: a gamepad player binds it. -->
         <action name="TC_CUSTOMIZE" category="ONFOOT" axisType="HALF" ignoreComboMask="false" />
         <!-- 220: on foot by one of the farm's vehicles, adds or sets up its passenger seat (TCSeatEditor),
-             whose panel takes the mouse. The rest are the panel's buttons as actions, active only while it's
-             open and with no default binding: for a gamepad player to bind. -->
+             whose panel takes the mouse and is its only control. -->
         <action name="TC_SEAT_SETUP" category="ONFOOT" axisType="HALF" ignoreComboMask="false" />
-        <action name="TC_SEAT_MOVE_X" category="ONFOOT" axisType="FULL" ignoreComboMask="false" />
-        <action name="TC_SEAT_MOVE_Y" category="ONFOOT" axisType="FULL" ignoreComboMask="false" />
-        <action name="TC_SEAT_MOVE_Z" category="ONFOOT" axisType="FULL" ignoreComboMask="false" />
-        <action name="TC_SEAT_NEXT" category="ONFOOT" axisType="HALF" ignoreComboMask="false" />
-        <action name="TC_SEAT_RESET" category="ONFOOT" axisType="HALF" ignoreComboMask="false" />
-        <action name="TC_SEAT_REMOVE" category="ONFOOT" axisType="HALF" ignoreComboMask="false" />
-        <action name="TC_SEAT_SAVE" category="ONFOOT" axisType="HALF" ignoreComboMask="false" />
+        <!-- Shows/hides the verge job's line to mow along on the ground (TCVergeGuide), on foot or driving. -->
+        <action name="TC_TOGGLE_VERGE_GUIDE" category="SYSTEM" axisType="HALF" ignoreComboMask="false" />
     </actions>
     <inputBinding>
         <actionBinding action="TC_TOGGLE_PARKING_SLOTS">
@@ -158,6 +152,9 @@ Credits:
         </actionBinding>
         <actionBinding action="TC_SEAT_SETUP">
             <binding device="KB_MOUSE_DEFAULT" input="KEY_rshift KEY_p" />
+        </actionBinding>
+        <actionBinding action="TC_TOGGLE_VERGE_GUIDE">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_rctrl KEY_g" />
         </actionBinding>
     </inputBinding>
     <!-- In-game help (Help in the in-game menu): text in languages/l10n_en.xml (tc_help_*),

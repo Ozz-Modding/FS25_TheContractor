@@ -51,6 +51,8 @@
 		<text name="tc_setting_jobProgressBars_player" text="Somente jogador" />
 		<text name="tc_setting_jobProgressBars_all" text="Todos" />
 		<text name="tc_setting_jobProgressBars_none" text="Nenhum" />
+		<text name="tc_setting_showVergeGuide" text="Mostrar linha de roçada" />
+		<text name="tc_toolTip_showVergeGuide" text="Perto de um trabalho de roçada de bermas aceite, desenha uma linha no chão pelo meio da berma a roçar, para guiar a sua segadora. Só para si: os outros jogadores escolhem a sua. Ctrl direito+G alterna por padrão." />
 		<text name="tc_nameStyle_british" text="Britânico" />
 		<text name="tc_nameStyle_irish" text="Irlandês" />
 		<text name="tc_nameStyle_american" text="Americano" />
@@ -1711,17 +1713,13 @@
 		<text name="tc_parkingSlotImplement_function" text="Marca uma vaga de estacionamento para implementos e reboques que retornam de trabalhos contratados, voltada para a seta. Os veículos entram nas vagas de estacionamento de veículos. Posicione-se em uma vaga colocada para escolher o que ela ocupa. Visível apenas no menu de construção, a menos que você ative a opção Mostrar vagas de estacionamento (Ctrl Direito + P)." />
 		<text name="tc_parking_slotsShown" text="Exibir vagas de estacionamento e pontos de parada" />
 		<text name="tc_parking_slotsHidden" text="Ocultar vagas de estacionamento e pontos de parada" />
+		<text name="tc_vergeGuide_shown" text="Linha de roçada visível" />
+		<text name="tc_vergeGuide_hidden" text="Linha de roçada oculta" />
 		<text name="input_TC_TOGGLE_PARKING_SLOTS" text="Mostrar/ocultar vagas de estacionamento e pontos de parada" />
+		<text name="input_TC_TOGGLE_VERGE_GUIDE" text="Mostrar/ocultar linha de roçada" />
 		<text name="input_TC_OPEN_DEV_PANEL" text="Abra o painel de desenvolvedor do Empreiteiro" />
 		<text name="input_TC_CUSTOMIZE" text="Configurar ponto de espera, vaga de estacionamento ou zona de reparo" />
 		<text name="input_TC_SEAT_SETUP" text="Adicionar ou ajustar o banco do passageiro de um veículo" />
-		<text name="input_TC_SEAT_MOVE_X" text="Banco do passageiro: esquerda/direita" />
-		<text name="input_TC_SEAT_MOVE_Y" text="Banco do passageiro: cima/baixo" />
-		<text name="input_TC_SEAT_MOVE_Z" text="Banco do passageiro: frente/trás" />
-		<text name="input_TC_SEAT_NEXT" text="Banco do passageiro: próximo banco" />
-		<text name="input_TC_SEAT_RESET" text="Banco do passageiro: voltar à posição original" />
-		<text name="input_TC_SEAT_REMOVE" text="Banco do passageiro: remover o banco adicionado" />
-		<text name="input_TC_SEAT_SAVE" text="Banco do passageiro: guardar" />
 		<text name="tc_seatSetup_prompt" text="Ajustar banco do passageiro" />
 		<text name="tc_seatSetup_promptAdd" text="Adicionar banco do passageiro" />
 		<text name="tc_seatSetup_cancel" text="Cancelar ajuste do banco" />
@@ -3039,7 +3037,7 @@
 		<text name="tc_help_clearing_5_title" text="Recusando" />
 		<text name="tc_help_clearing_5" text="A prefeitura e os agricultores se lembram quando você recusa esse tipo de trabalho." />
 		<text name="tc_help_clearing_6_title" text="Roçada das bermas" />
-		<text name="tc_help_clearing_6" text="Todos os anos, em maio e outubro, a prefeitura oferece a roçada das bermas ao longo de algumas das suas estradas. No multijogador é oferecida a todas as empresas, e a primeira a aceitar fica com o trabalho. Cada troço aparece no seu mapa ao longo da sua estrada e fica verde depois de roçado. Roce-o você mesmo, com qualquer segadora, até ao fim do mês; é pago por metro de estrada. Não precisa de recolher a erva cortada: é retirada quando o trabalho estiver concluído." />
+		<text name="tc_help_clearing_6" text="Todos os anos, em maio e outubro, a prefeitura oferece a roçada das bermas ao longo de algumas das suas estradas. No multijogador é oferecida a todas as empresas, e a primeira a aceitar fica com o trabalho. Cada troço aparece no seu mapa ao longo da sua estrada e fica verde depois de roçado. Roce-o você mesmo, com qualquer segadora, até ao fim do mês; é pago por metro de estrada. Não precisa de recolher a erva cortada: é retirada quando o trabalho estiver concluído. Perto de um troço, uma linha no chão pode mostrar por onde passar a segadora: ative-a nas Definições ou com Ctrl direito+G." />
 		<text name="tc_help_news_title" text="Reclamações, protestos e boas notícias" />
 		<text name="tc_help_news_1" text="Nem tudo que acontece é ruim." />
 		<text name="tc_help_news_2_title" text="Boas notícias" />

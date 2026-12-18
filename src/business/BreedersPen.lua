@@ -24,7 +24,9 @@
 --     animals as planned (createAnimal, then addAnimalsTo the trailer as the
 --     spare farm id). RL keeps nothing ticking in a trailer, saves its
 --     animals with it, and streams them to every machine, so what's for
---     sale is the trailers' contents (getAnimalsIn).
+--     sale is the trailers' contents (getAnimalsIn). 224: each trailer's
+--     kept on its spot (checkTrailers: put back when it's off it or
+--     tipped, hidden after a few tries that don't hold, saved as hidden).
 --   The day: the breeders' animals are shown in their pens while the gates
 --     are open (present, the server's say). A player at a breeder's pen can
 --     buy from them while the stands are open (handleBuy, RL only): an
@@ -86,6 +88,10 @@ function TheContractorBreedersPen.new()
     self.smallPens = nil
     -- Server: trailers loading, so a close drops them as they arrive.
     self.generation = 0
+    -- Server (224): ms till the trailers are checked on their spots (nil:
+    -- none due), and the in-game hour they were last checked in.
+    self.seatTimer = nil
+    self.seatHour = nil
     self.engine = ENGINE
     self.random = math.random
     return self
@@ -659,6 +665,8 @@ function TheContractorBreedersPen:onTrailerSpawned(vehicle, index, generation)
         return
     end
     table.insert(breeder.trailerIds, NetworkUtil.getObjectId(vehicle))
+    -- 224: checked on its spot once the last has settled.
+    self.seatTimer = TCBreedersPen.SETTLE_MS
     self.version = self.version + 1
     self:sync()
 end
@@ -743,7 +751,10 @@ function TheContractorBreedersPen:closeTrailers()
             changed = true
         end
         breeder.trailerIds = {}
+        breeder.trailerHidden = nil
+        breeder.seatTries = nil
     end
+    self.seatTimer = nil
     if self.farmId > 0 then
         changed = true
     end
@@ -781,6 +792,119 @@ function TheContractorBreedersPen:setPresent(present)
         self.version = self.version + 1
         self:sync()
     end
+end
+
+-- Keeping the trailers on their spots (224, server) ---------------------------------------------
+
+-- Server, every frame: the trailers checked once they've settled (after
+-- set-out, a load or a re-seat), and once an in-game hour while they're
+-- out.
+function TheContractorBreedersPen:update(dt)
+    if self.seatTimer ~= nil then
+        self.seatTimer = self.seatTimer - dt
+        if self.seatTimer <= 0 then
+            self.seatTimer = nil
+            self:checkTrailers()
+        end
+    end
+    local env = g_currentMission.environment
+    if env == nil or env.currentMonotonicDay == nil or env.currentHour == nil then
+        return
+    end
+    local hour = env.currentMonotonicDay * 24 + env.currentHour
+    if self.seatHour == nil then
+        self.seatHour = hour
+    elseif hour ~= self.seatHour then
+        self.seatHour = hour
+        if self.seatTimer == nil and #self:getTrailerIds() > 0 then
+            self:checkTrailers()
+        end
+    end
+end
+
+-- The trailers and their spots: { { index, breeder, trailerId, vehicle,
+-- spot } }, a placed breeder's only, a hidden one's left out unless
+-- withHidden.
+function TheContractorBreedersPen:listSeats(withHidden)
+    local list = {}
+    local pens = TCShowScene.getBreederPens(getScene())
+    for index, breeder in ipairs(self.breeders) do
+        local pen = pens[index]
+        if not breeder.absent and pen ~= nil and pen.trailer ~= nil and (withHidden or not breeder.trailerHidden) then
+            for _, trailerId in ipairs(breeder.trailerIds or {}) do
+                local vehicle = NetworkUtil.getObject(trailerId)
+                if vehicle ~= nil and not vehicle.isDeleted then
+                    table.insert(list, { index = index, breeder = breeder, trailerId = trailerId, vehicle = vehicle,
+                        spot = pen.trailer })
+                end
+            end
+        end
+    end
+    return list
+end
+
+-- Server: each trailer on its spot. One out of place (TCBreedersPen.
+-- isTrailerSeated) is put back there and checked again once it's settled;
+-- after MAX_SEAT_TRIES re-seats in a row that didn't hold, its breeder's
+-- trailers are hidden on every machine (their animals stay in them, for
+-- sale and the ring). Returns { seated, reseated, hidden } counts.
+function TheContractorBreedersPen:checkTrailers()
+    local result = { seated = 0, reseated = 0, hidden = 0 }
+    if not g_currentMission:getIsServer() or self.farmId <= 0 then
+        return result
+    end
+    local outOfPlace = {}
+    for _, seat in ipairs(self:listSeats(false)) do
+        local x, y, z, upY, groundY = self.engine.getTrailerPose(seat.vehicle)
+        if TCBreedersPen.isTrailerSeated(x, y, z, upY, groundY, seat.spot) then
+            seat.breeder.seatTries = nil
+            result.seated = result.seated + 1
+        else
+            outOfPlace[seat.index] = outOfPlace[seat.index] or {}
+            table.insert(outOfPlace[seat.index], seat)
+        end
+    end
+    for index, seats in pairs(outOfPlace) do
+        local breeder = self.breeders[index]
+        if (breeder.seatTries or 0) >= TCBreedersPen.MAX_SEAT_TRIES then
+            breeder.trailerHidden = true
+            breeder.seatTries = nil
+            self.engine.hideTrailers(breeder.trailerIds)
+            result.hidden = result.hidden + #seats
+            TCLog.info("TheContractor: breeder %d's trailer wouldn't stay on its spot: hidden", index)
+        else
+            breeder.seatTries = (breeder.seatTries or 0) + 1
+            for _, seat in ipairs(seats) do
+                self.engine.seatTrailer(seat.vehicle, seat.spot)
+                result.reseated = result.reseated + 1
+            end
+            TCLog.info("TheContractor: breeder %d's trailer off its spot: put back (try %d of %d)", index,
+                breeder.seatTries, TCBreedersPen.MAX_SEAT_TRIES)
+        end
+    end
+    if result.reseated > 0 then
+        self.seatTimer = TCBreedersPen.SETTLE_MS
+    end
+    return result
+end
+
+-- tcDebug breederTrailers: each trailer against its spot.
+function TheContractorBreedersPen:describeSeats()
+    local seats = self:listSeats(true)
+    if #seats == 0 then
+        return "No breeders' trailers are out."
+    end
+    local lines = { string.format("The breeders' trailers (a check %s):", self.seatTimer ~= nil and
+        string.format("due in %.0f s", self.seatTimer / 1000) or "each in-game hour") }
+    for _, seat in ipairs(seats) do
+        local x, y, z, upY, groundY = self.engine.getTrailerPose(seat.vehicle)
+        local away = x ~= nil and math.sqrt((x - seat.spot.x) ^ 2 + (z - seat.spot.z) ^ 2) or -1
+        table.insert(lines, string.format("  breeder %d, trailer %d: %.1f m from its spot, %.1f m off the ground, up %.2f; %s, tries %d%s",
+            seat.index, seat.trailerId, away, (y or 0) - (groundY or 0), upY or 0,
+            TCBreedersPen.isTrailerSeated(x, y, z, upY, groundY, seat.spot) and "on its spot" or "off its spot",
+            seat.breeder.seatTries or 0, seat.breeder.trailerHidden and ", hidden" or ""))
+    end
+    return table.concat(lines, "\n")
 end
 
 -- Buying (server) -------------------------------------------------------------------------------
@@ -1001,6 +1125,10 @@ function TheContractorBreedersPen:saveToXmlFile(xmlFile)
         if breeder.model ~= nil then
             setXMLString(xmlFile, breederKey .. "#trailerModel", breeder.model.xmlFilename)
         end
+        -- 224: a trailer that wouldn't stay on its spot stays hidden.
+        if breeder.trailerHidden then
+            setXMLBool(xmlFile, breederKey .. "#trailerHidden", true)
+        end
         local t = 0
         for _, trailerId in ipairs(breeder.trailerIds or {}) do
             local uniqueId = TCVehicleIds.getUniqueId(trailerId)
@@ -1062,6 +1190,7 @@ function TheContractorBreedersPen:loadFromXMLFile(xmlFile)
             pen = { length = getXMLInt(xmlFile, breederKey .. "#penLength") or 2,
                 depth = getXMLInt(xmlFile, breederKey .. "#penDepth") or 2 },
             absent = getXMLBool(xmlFile, breederKey .. "#absent") == true or nil,
+            trailerHidden = getXMLBool(xmlFile, breederKey .. "#trailerHidden") == true or nil,
             trailerIds = {},
             savedUniqueIds = {},
             animals = {},
@@ -1171,6 +1300,20 @@ function TheContractorBreedersPen:resolveSavedVehicles()
         self:closeTrailers()
     elseif any then
         TCLog.info("TheContractor: the breeders' %d trailer(s) back from the save", #self:getTrailerIds())
+        -- 224: a hidden one hidden again (the hiding isn't saved), and the
+        -- rest checked on their spots once they've settled.
+        local hidden = {}
+        for _, breeder in ipairs(self.breeders) do
+            if breeder.trailerHidden then
+                for _, id in ipairs(breeder.trailerIds) do
+                    table.insert(hidden, id)
+                end
+            end
+        end
+        if #hidden > 0 then
+            self.engine.hideTrailers(hidden)
+        end
+        self.seatTimer = TCBreedersPen.SETTLE_MS
     end
     self.version = self.version + 1
     self:sync()
@@ -1251,6 +1394,33 @@ function ENGINE.spawnTrailer(pen, index, spot, generation)
         end
         pen:onTrailerSpawned(vehicle, index, generation)
     end, nil, nil)
+end
+
+-- 224: where a trailer is: its root's x, y, z, how far up its up axis
+-- points (-1 to 1), and the ground's height under it.
+function ENGINE.getTrailerPose(vehicle)
+    if vehicle.rootNode == nil then
+        return nil
+    end
+    local x, y, z = getWorldTranslation(vehicle.rootNode)
+    local _, upY, _ = localDirectionToWorld(vehicle.rootNode, 0, 1, 0)
+    local groundY = g_terrainNode ~= nil and getTerrainHeightAtWorldPos(g_terrainNode, x, 0, z) or nil
+    return x, y, z, upY, groundY
+end
+
+-- 224: a trailer stood back on its spot, level, just above the ground (as
+-- 105's placeUpright). Its position replicates by itself.
+function ENGINE.seatTrailer(vehicle, spot)
+    local y = getTerrainHeightAtWorldPos(g_terrainNode, spot.x, 0, spot.z) + TCParking.PLACE_HEIGHT_OFFSET
+    vehicle:removeFromPhysics()
+    vehicle:setAbsolutePosition(spot.x, y, spot.z, 0, spot.yaw, 0)
+    vehicle:addToPhysics()
+end
+
+-- 224: trailers hidden on every machine (061's hiding: a joining client
+-- has it too).
+function ENGINE.hideTrailers(vehicleIds)
+    TCEquipmentVisibility.setVisibleEverywhere(vehicleIds, false)
 end
 
 function ENGINE.deleteVehicle(vehicleId, vehicle)
@@ -1337,6 +1507,23 @@ function TheContractorBreedersPen.registerConsoleCommands()
                 return false
             end
             return g_currentMission.TheContractor.BreedersPen:describe(only ~= nil and math.floor(only) or nil)
+        end,
+    })
+    -- 224: the trailers against their spots, or checked now.
+    TCConsole.register("debug", "breederTrailers", {
+        args = "[check]",
+        description = "The show's breeders' trailers against their spots (how far off, how upright, tries, hidden); check: run the check now",
+        run = function(_, args)
+            if args[2] ~= nil or (args[1] ~= nil and args[1] ~= "check") then
+                return false
+            end
+            local pen = g_currentMission.TheContractor.BreedersPen
+            if args[1] == "check" then
+                local result = pen:checkTrailers()
+                return string.format("%d on their spots, %d put back, %d hidden.\n%s", result.seated,
+                    result.reseated, result.hidden, pen:describeSeats())
+            end
+            return pen:describeSeats()
         end,
     })
 end

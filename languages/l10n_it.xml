@@ -51,6 +51,8 @@
 		<text name="tc_setting_jobProgressBars_player" text="Solo giocatore" />
 		<text name="tc_setting_jobProgressBars_all" text="Tutti" />
 		<text name="tc_setting_jobProgressBars_none" text="Nessuno" />
+		<text name="tc_setting_showVergeGuide" text="Mostra linea di sfalcio" />
+		<text name="tc_toolTip_showVergeGuide" text="Vicino a un lavoro di sfalcio delle banchine accettato, traccia una linea a terra lungo il centro della banchina da sfalciare, da seguire con la falciatrice. Solo per te: gli altri giocatori scelgono la loro. Ctrl destro+G la attiva per impostazione predefinita." />
 		<text name="tc_nameStyle_british" text="Britannico" />
 		<text name="tc_nameStyle_irish" text="Irlandese" />
 		<text name="tc_nameStyle_american" text="Americano" />
@@ -1711,17 +1713,13 @@
 		<text name="tc_parkingSlotImplement_function" text="Segna uno spazio di parcheggio per attrezzi e rimorchi di ritorno dai lavori a contratto, rivolti verso la freccia. I veicoli vanno negli appositi spazi di parcheggio. Posizionati in uno spazio predisposto per scegliere cosa prelevare. Visibile solo nel menu di costruzione, a meno che non si attivi la visualizzazione degli spazi di parcheggio (Ctrl destro + P)." />
 		<text name="tc_parking_slotsShown" text="Posti auto e parcheggi disponibili" />
 		<text name="tc_parking_slotsHidden" text="Posti auto e parcheggi disponibili nascosti" />
+		<text name="tc_vergeGuide_shown" text="Linea di sfalcio mostrata" />
+		<text name="tc_vergeGuide_hidden" text="Linea di sfalcio nascosta" />
 		<text name="input_TC_TOGGLE_PARKING_SLOTS" text="Mostra/nascondi posti auto e parcheggi disponibili" />
+		<text name="input_TC_TOGGLE_VERGE_GUIDE" text="Mostra/nascondi linea di sfalcio" />
 		<text name="input_TC_OPEN_DEV_PANEL" text="Apri il pannello di sviluppo dell'appaltatore" />
 		<text name="input_TC_CUSTOMIZE" text="Configura un posto di attesa, un parcheggio o una zona riparazioni" />
 		<text name="input_TC_SEAT_SETUP" text="Aggiungi o regola il sedile del passeggero di un veicolo" />
-		<text name="input_TC_SEAT_MOVE_X" text="Sedile passeggero: sinistra/destra" />
-		<text name="input_TC_SEAT_MOVE_Y" text="Sedile passeggero: su/giù" />
-		<text name="input_TC_SEAT_MOVE_Z" text="Sedile passeggero: avanti/indietro" />
-		<text name="input_TC_SEAT_NEXT" text="Sedile passeggero: sedile successivo" />
-		<text name="input_TC_SEAT_RESET" text="Sedile passeggero: torna alla sua posizione" />
-		<text name="input_TC_SEAT_REMOVE" text="Sedile passeggero: rimuovi il sedile aggiunto" />
-		<text name="input_TC_SEAT_SAVE" text="Sedile passeggero: salva" />
 		<text name="tc_seatSetup_prompt" text="Regola sedile passeggero" />
 		<text name="tc_seatSetup_promptAdd" text="Aggiungi sedile passeggero" />
 		<text name="tc_seatSetup_cancel" text="Annulla regolazione sedile" />
@@ -3039,7 +3037,7 @@
 		<text name="tc_help_clearing_5_title" text="Rifiutare un lavoro" />
 		<text name="tc_help_clearing_5" text="Il consiglio comunale e gli agricoltori si ricordano quando si rifiuta un lavoro di questo tipo." />
 		<text name="tc_help_clearing_6_title" text="Sfalcio delle banchine" />
-		<text name="tc_help_clearing_6" text="Ogni maggio e ottobre il comune offre lo sfalcio delle banchine lungo alcune delle sue strade. In multigiocatore viene offerto a ogni impresa, e la prima ad accettare ottiene il lavoro. Ogni tratto è segnato sulla tua mappa lungo la sua strada e diventa verde una volta sfalciato. Sfalcialo tu stesso, con qualsiasi falciatrice, entro la fine del mese; è pagato al metro di strada. Non serve raccogliere l'erba tagliata: viene rimossa a lavoro finito." />
+		<text name="tc_help_clearing_6" text="Ogni maggio e ottobre il comune offre lo sfalcio delle banchine lungo alcune delle sue strade. In multigiocatore viene offerto a ogni impresa, e la prima ad accettare ottiene il lavoro. Ogni tratto è segnato sulla tua mappa lungo la sua strada e diventa verde una volta sfalciato. Sfalcialo tu stesso, con qualsiasi falciatrice, entro la fine del mese; è pagato al metro di strada. Non serve raccogliere l'erba tagliata: viene rimossa a lavoro finito. Vicino a un tratto, una linea a terra può mostrare dove passare con la falciatrice: attivala nelle Impostazioni o con Ctrl destro+G." />
 		<text name="tc_help_news_title" text="Reclami, proteste e buone notizie" />
 		<text name="tc_help_news_1" text="Non tutto ciò che accade è negativo." />
 		<text name="tc_help_news_2_title" text="Buone notizie" />

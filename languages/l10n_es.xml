@@ -51,6 +51,8 @@
 		<text name="tc_setting_jobProgressBars_player" text="Solo jugador" />
 		<text name="tc_setting_jobProgressBars_all" text="Todos" />
 		<text name="tc_setting_jobProgressBars_none" text="Ninguno" />
+		<text name="tc_setting_showVergeGuide" text="Mostrar línea de siega" />
+		<text name="tc_toolTip_showVergeGuide" text="Cerca de un trabajo de siega de cunetas aceptado, dibuja una línea en el suelo por el centro de la cuneta a segar, para guiar tu segadora. Solo para ti: los demás jugadores eligen la suya. Ctrl derecha+G la activa por defecto." />
 		<text name="tc_nameStyle_british" text="Británico" />
 		<text name="tc_nameStyle_irish" text="Irlandés" />
 		<text name="tc_nameStyle_american" text="Estadounidense" />
@@ -1711,17 +1713,13 @@
 		<text name="tc_parkingSlotImplement_function" text="Marca un espacio de estacionamiento para implementos y remolques que regresan de trabajos por contrato, orientado hacia la flecha. Los vehículos se estacionan en los espacios designados. Colócate en un espacio asignado para elegir qué se requiere. Solo visible en el menú de construcción, a menos que actives la opción Mostrar espacios de estacionamiento (Ctrl derecho + P)." />
 		<text name="tc_parking_slotsShown" text="Se muestran plazas de aparcamiento y de estacionamiento" />
 		<text name="tc_parking_slotsHidden" text="Se ocultan plazas de aparcamiento y de estacionamiento" />
+		<text name="tc_vergeGuide_shown" text="Línea de siega visible" />
+		<text name="tc_vergeGuide_hidden" text="Línea de siega oculta" />
 		<text name="input_TC_TOGGLE_PARKING_SLOTS" text="Mostrar/ocultar plazas de aparcamiento y de estacionamiento" />
+		<text name="input_TC_TOGGLE_VERGE_GUIDE" text="Mostrar/ocultar línea de siega" />
 		<text name="input_TC_OPEN_DEV_PANEL" text="Abrir el panel de desarrollo del Contratista" />
 		<text name="input_TC_CUSTOMIZE" text="Configurar un punto de espera, plaza de aparcamiento o zona de reparación" />
 		<text name="input_TC_SEAT_SETUP" text="Añadir o ajustar el asiento del acompañante de un vehículo" />
-		<text name="input_TC_SEAT_MOVE_X" text="Asiento del acompañante: izquierda/derecha" />
-		<text name="input_TC_SEAT_MOVE_Y" text="Asiento del acompañante: arriba/abajo" />
-		<text name="input_TC_SEAT_MOVE_Z" text="Asiento del acompañante: adelante/atrás" />
-		<text name="input_TC_SEAT_NEXT" text="Asiento del acompañante: siguiente asiento" />
-		<text name="input_TC_SEAT_RESET" text="Asiento del acompañante: volver a su posición" />
-		<text name="input_TC_SEAT_REMOVE" text="Asiento del acompañante: quitar el asiento añadido" />
-		<text name="input_TC_SEAT_SAVE" text="Asiento del acompañante: guardar" />
 		<text name="tc_seatSetup_prompt" text="Ajustar asiento del acompañante" />
 		<text name="tc_seatSetup_promptAdd" text="Añadir asiento del acompañante" />
 		<text name="tc_seatSetup_cancel" text="Cancelar ajuste del asiento" />
@@ -3039,7 +3037,7 @@
 		<text name="tc_help_clearing_5_title" text="Rechazarlo" />
 		<text name="tc_help_clearing_5" text="El ayuntamiento y los agricultores recuerdan cuando rechazas este tipo de trabajo." />
 		<text name="tc_help_clearing_6_title" text="Siega de cunetas" />
-		<text name="tc_help_clearing_6" text="Cada mayo y cada octubre, el ayuntamiento ofrece la siega de las cunetas de algunas de sus carreteras. En multijugador se ofrece a todas las empresas, y la primera en aceptar se queda con el trabajo. Cada tramo aparece en tu mapa a lo largo de su carretera y se vuelve verde una vez segado. Siégalo tú mismo, con cualquier segadora, antes de fin de mes; se paga por metro de carretera. No hace falta recoger la hierba cortada: se retira cuando el trabajo está terminado." />
+		<text name="tc_help_clearing_6" text="Cada mayo y cada octubre, el ayuntamiento ofrece la siega de las cunetas de algunas de sus carreteras. En multijugador se ofrece a todas las empresas, y la primera en aceptar se queda con el trabajo. Cada tramo aparece en tu mapa a lo largo de su carretera y se vuelve verde una vez segado. Siégalo tú mismo, con cualquier segadora, antes de fin de mes; se paga por metro de carretera. No hace falta recoger la hierba cortada: se retira cuando el trabajo está terminado. Cerca de un tramo, una línea en el suelo puede mostrar por dónde pasar la segadora: actívala en Ajustes o con Ctrl derecha+G." />
 		<text name="tc_help_news_title" text="Quejas, protestas y buenas noticias" />
 		<text name="tc_help_news_1" text="No todo lo que sucede es malo." />
 		<text name="tc_help_news_2_title" text="Buenas noticias" />

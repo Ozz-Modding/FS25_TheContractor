@@ -51,6 +51,8 @@
 		<text name="tc_setting_jobProgressBars_player" text="Kun spiller" />
 		<text name="tc_setting_jobProgressBars_all" text="Alle" />
 		<text name="tc_setting_jobProgressBars_none" text="Ingen" />
+		<text name="tc_setting_showVergeGuide" text="Vis slåningslinje" />
+		<text name="tc_toolTip_showVergeGuide" text="Nær en rabatslåningsopgave, du har taget, tegnes en linje på jorden midt ned ad rabatten, der skal slås, som du kan køre skårlæggeren efter. Kun for dig: andre spillere vælger selv. Højre Ctrl+G skifter som standard." />
 		<text name="tc_nameStyle_british" text="Britisk" />
 		<text name="tc_nameStyle_irish" text="Irsk" />
 		<text name="tc_nameStyle_american" text="Amerikansk" />
@@ -1711,17 +1713,13 @@
 		<text name="tc_parkingSlotImplement_function" text="Markerer en parkeringsplads til redskaber og trailere, der kommer tilbage fra kontraktarbejde, vendt mod pilen. Køretøjer skal parkeres i parkeringsbåse. Stil dig i en placeret plads for at vælge, hvad den skal parkere. Kun synlig i byggemenuen, medmindre du aktiverer Vis parkeringsbåse (Højre Ctrl+P)." />
 		<text name="tc_parking_slotsShown" text="Viste parkeringsbåse og ståpladser" />
 		<text name="tc_parking_slotsHidden" text="Skjulte parkeringsbåse og ståpladser" />
+		<text name="tc_vergeGuide_shown" text="Slåningslinje vist" />
+		<text name="tc_vergeGuide_hidden" text="Slåningslinje skjult" />
 		<text name="input_TC_TOGGLE_PARKING_SLOTS" text="Vis/skjul parkeringsbåse og ståpladser" />
+		<text name="input_TC_TOGGLE_VERGE_GUIDE" text="Vis/skjul slåningslinje" />
 		<text name="input_TC_OPEN_DEV_PANEL" text="Åbn entreprenørens udviklingspanel" />
 		<text name="input_TC_CUSTOMIZE" text="Indstil en ståplads, parkeringsbås eller reparationszone" />
 		<text name="input_TC_SEAT_SETUP" text="Tilføj eller indstil et køretøjs passagersæde" />
-		<text name="input_TC_SEAT_MOVE_X" text="Passagersæde: venstre/højre" />
-		<text name="input_TC_SEAT_MOVE_Y" text="Passagersæde: op/ned" />
-		<text name="input_TC_SEAT_MOVE_Z" text="Passagersæde: frem/tilbage" />
-		<text name="input_TC_SEAT_NEXT" text="Passagersæde: næste sæde" />
-		<text name="input_TC_SEAT_RESET" text="Passagersæde: tilbage til egen position" />
-		<text name="input_TC_SEAT_REMOVE" text="Passagersæde: fjern det tilføjede sæde" />
-		<text name="input_TC_SEAT_SAVE" text="Passagersæde: gem" />
 		<text name="tc_seatSetup_prompt" text="Indstil passagersæde" />
 		<text name="tc_seatSetup_promptAdd" text="Tilføj passagersæde" />
 		<text name="tc_seatSetup_cancel" text="Annuller indstilling af sæde" />
@@ -3039,7 +3037,7 @@
 		<text name="tc_help_clearing_5_title" text="Afslag" />
 		<text name="tc_help_clearing_5" text="Kommunen og landmændene husker, når du afslår den slags arbejde." />
 		<text name="tc_help_clearing_6_title" text="Rabatslåning" />
-		<text name="tc_help_clearing_6" text="Hver maj og oktober tilbyder kommunen slåning af rabatterne langs nogle af sine veje. I multiplayer får alle firmaer tilbuddet, og det første, der siger ja, får opgaven. Hvert stykke er tegnet ind på dit kort langs sin vej og bliver grønt, når det er slået. Slå det selv, med en hvilken som helst skårlægger, inden månedens udgang; der betales pr. meter vej. Det afslåede græs skal du ikke samle op: det fjernes, når opgaven er færdig." />
+		<text name="tc_help_clearing_6" text="Hver maj og oktober tilbyder kommunen slåning af rabatterne langs nogle af sine veje. I multiplayer får alle firmaer tilbuddet, og det første, der siger ja, får opgaven. Hvert stykke er tegnet ind på dit kort langs sin vej og bliver grønt, når det er slået. Slå det selv, med en hvilken som helst skårlægger, inden månedens udgang; der betales pr. meter vej. Det afslåede græs skal du ikke samle op: det fjernes, når opgaven er færdig. Nær et stykke kan en linje på jorden vise, hvor skårlæggeren skal køre: slå den til under Indstillinger eller med Højre Ctrl+G." />
 		<text name="tc_help_news_title" text="Klager, protester og gode nyheder" />
 		<text name="tc_help_news_1" text="Ikke alt, der sker, er dårligt." />
 		<text name="tc_help_news_2_title" text="Gode nyheder" />

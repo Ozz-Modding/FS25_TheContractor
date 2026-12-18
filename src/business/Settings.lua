@@ -221,12 +221,21 @@ TheContractorSettings.DEFINITIONS.jobProgressBars = {
     end
 }
 
+-- Whether a verge job's line to mow along is drawn on the ground
+-- (TCVergeGuide). A display preference, so a local item, off by default and
+-- switched by TC_TOGGLE_VERGE_GUIDE too.
+TheContractorSettings.DEFINITIONS.showVergeGuide = {
+    values = { true, false },
+    strings = { g_i18n:getText("ui_on"), g_i18n:getText("ui_off") },
+    default = 2
+}
+
 -- Local items: one value per machine (each player's own), not per savegame.
 -- Shown in the same menu section and changeable by anyone, never synced,
 -- and kept in LOCAL_FILENAME in this machine's modSettings folder rather
 -- than the savegame. Adding one: a DEFINITIONS entry, its id here and the
 -- same two l10n keys.
-TheContractorSettings.LOCAL_ITEMS = { "showParkingSlots", "jobProgressBars" }
+TheContractorSettings.LOCAL_ITEMS = { "showParkingSlots", "jobProgressBars", "showVergeGuide" }
 TheContractorSettings.LOCAL_FILENAME = "localSettings.xml"
 TheContractorSettings.LOCAL_SAVE_KEY = "TheContractorLocal"
 

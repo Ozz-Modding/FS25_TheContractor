@@ -308,7 +308,26 @@ local function setup(halfU, halfV)
         deleteVehicle = function(vehicleId)
             table.insert(world.deleted, vehicleId)
         end,
+        -- 224: a trailer stands where it was put (its spot) unless the test
+        -- moves it (trailer.pose); a re-seat puts it back unless it won't
+        -- stay (world.wontSeat).
+        getTrailerPose = function(trailer)
+            local pose = trailer.pose or { x = trailer.spot.x, y = 1, z = trailer.spot.z, upY = 1 }
+            return pose.x, pose.y, pose.z, pose.upY, 0
+        end,
+        seatTrailer = function(trailer, spot)
+            table.insert(world.reseats, trailer)
+            if not world.wontSeat then
+                trailer.pose = nil
+            end
+        end,
+        hideTrailers = function(ids)
+            for _, id in ipairs(ids) do
+                table.insert(world.hidden, id)
+            end
+        end,
     }
+    world.reseats, world.hidden = {}, {}
     -- random(n) -> 1, random(a, b) -> a.
     pen.random = function(a, b)
         if b ~= nil then
@@ -1193,6 +1212,136 @@ test("a retired breeder's successor brings their stock, and a replaced trailer k
     pen:remapVehicle(oldId, 777)
     assertEquals(pen.breeders[1].trailerIds[1], 777)
     assertTrue(not pen:isTrailer(world.trailer))
+end)
+
+-- 224: keeping the trailers on their spots ----------------------------------------------------------------
+
+test("224: a trailer's on its spot within 3 m across and up or down, and upright", function()
+    setup()
+    local spot = { x = 10, z = 20 }
+    assertTrue(TCBreedersPen.isTrailerSeated(10, 1, 20, 1, 0, spot))
+    assertTrue(TCBreedersPen.isTrailerSeated(12, 2.5, 22, 0.8, 0, spot), "2.8 m off, 2.5 m up, a little tilted")
+    assertTrue(not TCBreedersPen.isTrailerSeated(13.1, 1, 20, 1, 0, spot), "too far across")
+    assertTrue(not TCBreedersPen.isTrailerSeated(10, 3.5, 20, 1, 0, spot), "in the air")
+    assertTrue(not TCBreedersPen.isTrailerSeated(10, -3.5, 20, 1, 0, spot), "through the ground")
+    assertTrue(not TCBreedersPen.isTrailerSeated(10, 1, 20, 0.1, 0, spot), "on its side")
+    assertTrue(not TCBreedersPen.isTrailerSeated(10, 1, 20, -1, 0, spot), "on its roof")
+    assertTrue(not TCBreedersPen.isTrailerSeated(nil, nil, nil, nil, nil, spot), "no root node")
+end)
+
+-- A trailer of a breeder's thrown off its spot.
+local function throw(world, index, upY)
+    local trailer = NetworkUtil.getObject(world.pen.breeders[index].trailerIds[1])
+    trailer.pose = { x = trailer.spot.x + 200, y = 1, z = trailer.spot.z, upY = upY or 1 }
+    return trailer
+end
+
+test("224: checked once they've settled after set-out; one thrown or tipped is put back, the rest left alone", function()
+    local world = setup()
+    installAPI(world)
+    setOut(world)
+    local pen = world.pen
+    assertEquals(pen.seatTimer, TCBreedersPen.SETTLE_MS, "due once the last trailer's stocked")
+    local thrown = throw(world, 1)
+    local tipped = NetworkUtil.getObject(pen.breeders[2].trailerIds[1])
+    tipped.pose = { x = tipped.spot.x, y = 1, z = tipped.spot.z, upY = 0 }
+    pen:update(TCBreedersPen.SETTLE_MS - 1)
+    assertEquals(#world.reseats, 0, "not yet")
+    pen:update(1)
+    assertEquals(#world.reseats, 2)
+    assertTrue(world.reseats[1] == thrown or world.reseats[2] == thrown)
+    assertTrue(world.reseats[1] == tipped or world.reseats[2] == tipped)
+    assertEquals(pen.breeders[1].seatTries, 1)
+    assertEquals(pen.seatTimer, TCBreedersPen.SETTLE_MS, "checked again once they've settled")
+    -- They stayed: the tries are cleared, nothing's moved again.
+    pen:update(TCBreedersPen.SETTLE_MS)
+    assertEquals(#world.reseats, 2)
+    assertEquals(pen.breeders[1].seatTries, nil)
+    assertEquals(pen.seatTimer, nil)
+    assertEquals(#world.hidden, 0)
+end)
+
+test("224: checked each in-game hour while they're out; never with no trailers", function()
+    local world = setup()
+    installAPI(world)
+    setOut(world)
+    local pen = world.pen
+    pen:update(TCBreedersPen.SETTLE_MS)
+    local env = g_currentMission.environment
+    throw(world, 1)
+    pen:update(100)
+    assertEquals(#world.reseats, 0, "the same hour")
+    env.currentHour = env.currentHour + 1
+    pen:update(100)
+    assertEquals(#world.reseats, 1, "a new hour")
+
+    local plain = setup()
+    RealisticLivestockAPI = nil
+    setOut(plain)
+    plain.pen:update(100)
+    g_currentMission.environment.currentHour = g_currentMission.environment.currentHour + 1
+    plain.pen:update(100)
+    assertEquals(plain.pen:checkTrailers().seated, 0, "no trailers, nothing to check")
+end)
+
+test("224: after 3 re-seats that don't hold it's hidden on every machine, its animals still for sale, and stays hidden through a save", function()
+    local world = setup()
+    installAPI(world)
+    setOut(world)
+    local pen = world.pen
+    world.wontSeat = true
+    local thrown = throw(world, 1)
+    for _ = 1, TCBreedersPen.MAX_SEAT_TRIES do
+        pen:checkTrailers()
+    end
+    assertEquals(#world.reseats, TCBreedersPen.MAX_SEAT_TRIES)
+    assertEquals(#world.hidden, 0)
+    local result = pen:checkTrailers()
+    assertEquals(result.hidden, 1)
+    assertEquals(#world.reseats, TCBreedersPen.MAX_SEAT_TRIES, "not put back again")
+    assertEquals(world.hidden[1], NetworkUtil.getObjectId(thrown))
+    assertTrue(pen.breeders[1].trailerHidden)
+    assertEquals(#world.deleted, 0, "hidden, never deleted")
+    assertEquals(#pen:getCatalogue(false, 1), #pen.breeders[1].animals, "its stock's still for sale")
+    -- Hidden, it's never checked again.
+    pen:checkTrailers()
+    assertEquals(#world.hidden, 1)
+    assertEquals(#world.reseats, TCBreedersPen.MAX_SEAT_TRIES)
+
+    local xml = {}
+    pen:saveToXmlFile(xml)
+    local loaded = TheContractorBreedersPen.new()
+    loaded.engine = pen.engine
+    loaded:loadFromXMLFile(xml)
+    loaded:resolveSavedVehicles()
+    assertTrue(loaded.breeders[1].trailerHidden)
+    assertTrue(not loaded.breeders[2].trailerHidden)
+    assertEquals(#world.hidden, 2, "hidden again after the load")
+    assertEquals(world.hidden[2], NetworkUtil.getObjectId(thrown))
+    assertEquals(loaded.seatTimer, TCBreedersPen.SETTLE_MS, "the rest checked once they've settled")
+
+    -- Taken away at the show's end: nothing hidden carries over.
+    world.competitions.breedersPen.onFinished(world.event)
+    assertEquals(pen.seatTimer, nil)
+    for _, breeder in ipairs(pen.breeders) do
+        assertEquals(breeder.trailerHidden, nil)
+    end
+end)
+
+test("224: a save's trailers that came back thrown are put back once they've settled", function()
+    local world = setup()
+    installAPI(world)
+    setOut(world)
+    local xml = {}
+    world.pen:saveToXmlFile(xml)
+    local thrown = throw(world, 3, -1)
+    local loaded = TheContractorBreedersPen.new()
+    loaded.engine = world.pen.engine
+    loaded:loadFromXMLFile(xml)
+    loaded:resolveSavedVehicles()
+    loaded:update(TCBreedersPen.SETTLE_MS)
+    assertEquals(#world.reseats, 1)
+    assertTrue(world.reseats[1] == thrown)
 end)
 
 test("the overall genetics is RL's own Overall row, and nothing without RL's formatter", function()

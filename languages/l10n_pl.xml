@@ -51,6 +51,8 @@
 		<text name="tc_setting_jobProgressBars_player" text="Tylko dla graczy" />
 		<text name="tc_setting_jobProgressBars_all" text="Wszystkie" />
 		<text name="tc_setting_jobProgressBars_none" text="Brak" />
+		<text name="tc_setting_showVergeGuide" text="Pokaż linię koszenia" />
+		<text name="tc_toolTip_showVergeGuide" text="W pobliżu przyjętego zlecenia koszenia poboczy rysuje na ziemi linię środkiem pobocza do skoszenia, wzdłuż której prowadzisz kosiarkę. Tylko dla ciebie: inni gracze wybierają sami. Domyślnie przełącza prawy Ctrl+G." />
 		<text name="tc_nameStyle_british" text="Brytyjskie" />
 		<text name="tc_nameStyle_irish" text="Irlandzkie" />
 		<text name="tc_nameStyle_american" text="Amerykańskie" />
@@ -1711,17 +1713,13 @@
 		<text name="tc_parkingSlotImplement_function" text="Oznacza miejsce parkingowe dla narzędzi i przyczep wracających z prac kontraktowych, zwróconych w stronę strzałki. Pojazdy parkują na wyznaczonych miejscach parkingowych. Stań w wyznaczonym miejscu, aby wybrać, co ma być zabrane. Widoczne tylko w menu budowy, chyba że włączysz opcję „Pokaż miejsca parkingowe” (Prawy Ctrl+P)." />
 		<text name="tc_parking_slotsShown" text="Wyświetlane miejsca parkingowe i stojące" />
 		<text name="tc_parking_slotsHidden" text="Ukryte miejsca parkingowe i stojące" />
+		<text name="tc_vergeGuide_shown" text="Linia koszenia widoczna" />
+		<text name="tc_vergeGuide_hidden" text="Linia koszenia ukryta" />
 		<text name="input_TC_TOGGLE_PARKING_SLOTS" text="Pokaż/ukryj miejsca parkingowe i stojące" />
+		<text name="input_TC_TOGGLE_VERGE_GUIDE" text="Pokaż/ukryj linię koszenia" />
 		<text name="input_TC_OPEN_DEV_PANEL" text="Otwórz panel deweloperski wykonawcy" />
 		<text name="input_TC_CUSTOMIZE" text="Ustaw miejsce postoju, miejsce parkingowe lub strefę napraw" />
 		<text name="input_TC_SEAT_SETUP" text="Dodaj lub ustaw siedzenie pasażera pojazdu" />
-		<text name="input_TC_SEAT_MOVE_X" text="Siedzenie pasażera: w lewo/w prawo" />
-		<text name="input_TC_SEAT_MOVE_Y" text="Siedzenie pasażera: w górę/w dół" />
-		<text name="input_TC_SEAT_MOVE_Z" text="Siedzenie pasażera: do przodu/do tyłu" />
-		<text name="input_TC_SEAT_NEXT" text="Siedzenie pasażera: następne siedzenie" />
-		<text name="input_TC_SEAT_RESET" text="Siedzenie pasażera: powrót na własne miejsce" />
-		<text name="input_TC_SEAT_REMOVE" text="Siedzenie pasażera: usuń dodane siedzenie" />
-		<text name="input_TC_SEAT_SAVE" text="Siedzenie pasażera: zapisz" />
 		<text name="tc_seatSetup_prompt" text="Ustaw siedzenie pasażera" />
 		<text name="tc_seatSetup_promptAdd" text="Dodaj siedzenie pasażera" />
 		<text name="tc_seatSetup_cancel" text="Anuluj ustawianie siedzenia" />
@@ -3039,7 +3037,7 @@
 		<text name="tc_help_clearing_5_title" text="Odrzucenie" />
 		<text name="tc_help_clearing_5" text="Rada i rolnicy pamiętają, kiedy odrzucasz tego typu zlecenia." />
 		<text name="tc_help_clearing_6_title" text="Koszenie poboczy" />
-		<text name="tc_help_clearing_6" text="Co roku w maju i październiku gmina zleca koszenie poboczy wzdłuż niektórych swoich dróg. W trybie wieloosobowym oferta trafia do każdej firmy, a zlecenie dostaje ta, która przyjmie je pierwsza. Każdy odcinek jest zaznaczony na mapie wzdłuż swojej drogi i zmienia kolor na zielony po skoszeniu. Skoś go sam, dowolną kosiarką, do końca miesiąca; płatne za metr drogi. Skoszonej trawy nie trzeba zbierać: zostanie uprzątnięta po zakończeniu zlecenia." />
+		<text name="tc_help_clearing_6" text="Co roku w maju i październiku gmina zleca koszenie poboczy wzdłuż niektórych swoich dróg. W trybie wieloosobowym oferta trafia do każdej firmy, a zlecenie dostaje ta, która przyjmie je pierwsza. Każdy odcinek jest zaznaczony na mapie wzdłuż swojej drogi i zmienia kolor na zielony po skoszeniu. Skoś go sam, dowolną kosiarką, do końca miesiąca; płatne za metr drogi. Skoszonej trawy nie trzeba zbierać: zostanie uprzątnięta po zakończeniu zlecenia. W pobliżu odcinka linia na ziemi może pokazać, którędy prowadzić kosiarkę: włącz ją w Ustawieniach lub prawym Ctrl+G." />
 		<text name="tc_help_news_title" text="Skargi, protesty i dobre wieści" />
 		<text name="tc_help_news_1" text="Nie wszystko, co się dzieje, jest złe." />
 		<text name="tc_help_news_2_title" text="Dobre wieści" />
