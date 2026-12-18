@@ -1690,6 +1690,11 @@
 		<text name="tc_favour_chipBring" text="Ta med den" />
 		<text name="tc_favour_detailPart" text="Del" />
 		<text name="tc_favour_partSize" text="Storlek %s" />
+		<text name="tc_repair_valueJoin" text="%s, %s"/>
+		<text name="tc_repair_expectedParts" text="Förväntad delkvalitet"/>
+		<text name="tc_repair_expectedPartsValue" text="Ny %s"/>
+		<text name="tc_repair_chipSubstandard" text="Under standard"/>
+		<text name="tc_repair_fittedBelow" text="%s, inte %s"/>
 		<text name="tc_favour_partWithSize" text="%s (storlek %s)" />
 		<text name="tc_favour_chipAsked" text="Frågade" />
 		<text name="tc_favour_chipAtFarm" text="På gården" />
@@ -2986,7 +2991,7 @@
 		<text name="tc_help_repairContracts_3_title" text="Offert" />
 		<text name="tc_help_repairContracts_3" text="När den är inspekterad, välj Offert på erbjudandet och ange ditt pris, som för alla jobb (se Priser och offerter): marknadspriset är kostnaden plus din vanliga marginal. Kunden säger ja eller tar maskinen. Ett rykte om överpriser betyder färre kunder ett tag." />
 		<text name="tc_help_repairContracts_4_title" text="Utför arbetet" />
-		<text name="tc_help_repairContracts_4" text="Checklistan på fliken Verkstad visar vad som återstår. Jobbet är klart och betalt när alla fel som levererats är åtgärdade (eller allt på en servicelista gjort) före förfallodagen, och ägaren kommer och hämtar det en timme senare. En maskin som lämnats sämre än den levererades får ingen betalning, och ägaren kan göra en reklamation. De kontrollerar det igen när de tar bort det: en som demonteras efter att den är klar kostar samma rykte, och kanske en reklamation, även om lönen står kvar. Att montera begagnade eller eftermarknadsdelar, eller billigare oljor, filter och batterier än de som levererades med, kan upptäckas några dagar senare och kostar en del av ryktet." />
+		<text name="tc_help_repairContracts_4" text="Checklistan på fliken Verkstad visar vad som återstår. Titta på maskinen till fods så visas samma checklista på skärmen. Båda visar vilken kvalitet varje förbrukningsdel kom in med och varnar för allt som monterats sämre än ägaren förväntar sig. Jobbet är klart och betalt när alla fel som levererats är åtgärdade (eller allt på en servicelista gjort) före förfallodagen, och ägaren kommer och hämtar det en timme senare. En maskin som lämnats sämre än den levererades får ingen betalning, och ägaren kan göra en reklamation. De kontrollerar det igen när de tar bort det: en som demonteras efter att den är klar kostar samma rykte, och kanske en reklamation, även om lönen står kvar. Att montera begagnade eller eftermarknadsdelar, eller billigare oljor, filter och batterier än de som levererades med, kan upptäckas några dagar senare och kostar en del av ryktet." />
 		<text name="tc_help_repairContracts_5_title" text="Gamla delar" />
 		<text name="tc_help_repairContracts_5" text="Delar du tar bort hamnar i en container mot en liten avgift." />
 		<text name="tc_help_breakdowns_title" text="Haverier och förmåner" />

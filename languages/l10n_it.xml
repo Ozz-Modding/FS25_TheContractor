@@ -1690,6 +1690,11 @@
 		<text name="tc_favour_chipBring" text="Portalo" />
 		<text name="tc_favour_detailPart" text="Parte" />
 		<text name="tc_favour_partSize" text="Misura %s" />
+		<text name="tc_repair_valueJoin" text="%s, %s"/>
+		<text name="tc_repair_expectedParts" text="Qualità ricambi attesa"/>
+		<text name="tc_repair_expectedPartsValue" text="Nuovi, %s"/>
+		<text name="tc_repair_chipSubstandard" text="Inferiore"/>
+		<text name="tc_repair_fittedBelow" text="%s, non %s"/>
 		<text name="tc_favour_partWithSize" text="%s (misura %s)" />
 		<text name="tc_favour_chipAsked" text="Richiesto" />
 		<text name="tc_favour_chipAtFarm" text="Alla fattoria" />
@@ -2986,7 +2991,7 @@
 		<text name="tc_help_repairContracts_3_title" text="Preventivo" />
 		<text name="tc_help_repairContracts_3" text="Una volta ispezionata, scegli Preventivo sull'offerta e indica il tuo prezzo, come per ogni lavoro (vedi Prezzi e preventivi): il prezzo di mercato è il costo più il tuo margine abituale. Il cliente accetta o si porta via la macchina. Fama di prezzi gonfiati significa meno clienti per un po'." />
 		<text name="tc_help_repairContracts_4_title" text="Esecuzione del lavoro" />
-		<text name="tc_help_repairContracts_4" text="La checklist della scheda Officina mostra cosa resta da fare. Il lavoro è completato e pagato quando tutti i difetti con cui è arrivato il veicolo sono stati riparati (o tutto ciò che è presente in una lista di manutenzione è stato eseguito) prima della data di scadenza e il proprietario viene a ritirarlo un'ora dopo. Un veicolo lasciato in condizioni peggiori di come è stato consegnato non viene pagato e il proprietario può presentare un reclamo. Il proprietario lo controlla nuovamente prima di portarlo via: un veicolo smontato dopo il lavoro ha lo stesso costo in termini di reputazione e potrebbe comportare un reclamo, anche se il pagamento rimane valido. L'utilizzo di pezzi di ricambio usati o non originali, o di oli, filtri e batterie più economici di quelli originali, potrebbe essere scoperto qualche giorno dopo e comporta una perdita di reputazione." />
+		<text name="tc_help_repairContracts_4" text="La checklist della scheda Officina mostra cosa resta da fare. Guardando il veicolo a piedi, la stessa checklist compare sullo schermo. Entrambe mostrano la qualità con cui è arrivato ogni materiale di consumo e avvisano di tutto ciò che è montato al di sotto di quanto si aspetta il proprietario. Il lavoro è completato e pagato quando tutti i difetti con cui è arrivato il veicolo sono stati riparati (o tutto ciò che è presente in una lista di manutenzione è stato eseguito) prima della data di scadenza e il proprietario viene a ritirarlo un'ora dopo. Un veicolo lasciato in condizioni peggiori di come è stato consegnato non viene pagato e il proprietario può presentare un reclamo. Il proprietario lo controlla nuovamente prima di portarlo via: un veicolo smontato dopo il lavoro ha lo stesso costo in termini di reputazione e potrebbe comportare un reclamo, anche se il pagamento rimane valido. L'utilizzo di pezzi di ricambio usati o non originali, o di oli, filtri e batterie più economici di quelli originali, potrebbe essere scoperto qualche giorno dopo e comporta una perdita di reputazione." />
 		<text name="tc_help_repairContracts_5_title" text="Pezzi vecchi" />
 		<text name="tc_help_repairContracts_5" text="I pezzi smontati vanno gettati in un cassonetto per lo smaltimento, dietro pagamento di una piccola tariffa." />
 		<text name="tc_help_breakdowns_title" text="Guasti e favori" />

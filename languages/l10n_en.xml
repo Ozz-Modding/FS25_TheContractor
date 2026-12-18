@@ -1693,6 +1693,11 @@
 		<text name="tc_favour_chipBring" text="Bring it"/>
 		<text name="tc_favour_detailPart" text="Part"/>
 		<text name="tc_favour_partSize" text="Size %s"/>
+		<text name="tc_repair_valueJoin" text="%s, %s"/>
+		<text name="tc_repair_expectedParts" text="Expected part quality"/>
+		<text name="tc_repair_expectedPartsValue" text="New %s"/>
+		<text name="tc_repair_chipSubstandard" text="Below standard"/>
+		<text name="tc_repair_fittedBelow" text="%s, not %s"/>
 		<text name="tc_favour_partWithSize" text="%s (size %s)"/>
 		<text name="tc_favour_chipAsked" text="Asked"/>
 		<text name="tc_favour_chipAtFarm" text="At the farm"/>
@@ -2996,7 +3001,7 @@
 		<text name="tc_help_repairContracts_3_title" text="Quoting"/>
 		<text name="tc_help_repairContracts_3" text="Once it's inspected, choose Quote on the offer and name your price, as for any job (see Pricing and quotes): the market rate is the cost plus your usual margin. The customer says yes or takes the machine away. A name for overcharging means fewer customers for a while."/>
 		<text name="tc_help_repairContracts_4_title" text="Doing the work"/>
-		<text name="tc_help_repairContracts_4" text="The Workshop tab's checklist shows what's left. The job's done, and paid, once every fault it came in with is fixed (or everything on a service list done) before its due day, and the owner comes for it an hour later. A machine left worse than it came isn't paid for, and the owner may claim. They check it again as they take it away: one stripped after it's done costs the same reputation, and maybe a claim, though the pay stands. Fitting used or aftermarket parts, or cheaper oils, filters and batteries than it came in with, may be found out a few days later, and costs some reputation."/>
+		<text name="tc_help_repairContracts_4" text="The Workshop tab's checklist shows what's left. Look at the machine on foot and the same checklist shows on screen. Both show the quality each consumable came in with, and warn you of anything fitted below what the owner expects. The job's done, and paid, once every fault it came in with is fixed (or everything on a service list done) before its due day, and the owner comes for it an hour later. A machine left worse than it came isn't paid for, and the owner may claim. They check it again as they take it away: one stripped after it's done costs the same reputation, and maybe a claim, though the pay stands. Fitting used or aftermarket parts, or cheaper oils, filters and batteries than it came in with, may be found out a few days later, and costs some reputation."/>
 		<text name="tc_help_repairContracts_5_title" text="Old parts"/>
 		<text name="tc_help_repairContracts_5" text="Parts you take off go in a disposal skip, for a small fee."/>
 		<text name="tc_help_breakdowns_title" text="Breakdowns and favours"/>

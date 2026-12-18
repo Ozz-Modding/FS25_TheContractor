@@ -1690,6 +1690,11 @@
 		<text name="tc_favour_chipBring" text="Tráela" />
 		<text name="tc_favour_detailPart" text="Pieza" />
 		<text name="tc_favour_partSize" text="Talla %s" />
+		<text name="tc_repair_valueJoin" text="%s, %s"/>
+		<text name="tc_repair_expectedParts" text="Calidad de piezas esperada"/>
+		<text name="tc_repair_expectedPartsValue" text="Nuevas, %s"/>
+		<text name="tc_repair_chipSubstandard" text="Inferior"/>
+		<text name="tc_repair_fittedBelow" text="%s, no %s"/>
 		<text name="tc_favour_partWithSize" text="%s (talla %s)" />
 		<text name="tc_favour_chipAsked" text="Solicitado" />
 		<text name="tc_favour_chipAtFarm" text="En la granja" />
@@ -2986,7 +2991,7 @@
 		<text name="tc_help_repairContracts_3_title" text="Presupuestos" />
 		<text name="tc_help_repairContracts_3" text="Una vez inspeccionada, elige Presupuestar en la oferta y pon tu precio, como en cualquier trabajo (ver Precios y presupuestos): el precio de mercado es el coste más tu margen habitual. El cliente dice que sí o se lleva la máquina. Fama de cobrar de más supone menos clientes durante un tiempo." />
 		<text name="tc_help_repairContracts_4_title" text="Realizando el trabajo" />
-		<text name="tc_help_repairContracts_4" text="La lista de verificación de la pestaña Taller muestra lo que falta. El trabajo se considera terminado y pagado una vez que se hayan solucionado todos los fallos con los que llegó (o se haya completado todo lo indicado en la lista de mantenimiento) antes de la fecha de entrega, y el propietario lo recoja una hora después. Si la máquina se entrega en peores condiciones de las que se entregó, no se paga y el propietario puede presentar una reclamación. La revisan de nuevo al retirarla: si se desmonta después de terminar el trabajo, la reputación se mantiene y puede generar una reclamación, aunque el pago se mantiene. Instalar piezas usadas o de recambio, o aceites, filtros y baterías más baratos que los originales, puede descubrirse unos días después y conlleva una pérdida de reputación." />
+		<text name="tc_help_repairContracts_4" text="La lista de verificación de la pestaña Taller muestra lo que falta. Al mirar la máquina a pie, la misma lista aparece en pantalla. Ambas muestran la calidad con la que llegó cada consumible y avisan de cualquier cosa montada por debajo de lo que espera el propietario. El trabajo se considera terminado y pagado una vez que se hayan solucionado todos los fallos con los que llegó (o se haya completado todo lo indicado en la lista de mantenimiento) antes de la fecha de entrega, y el propietario lo recoja una hora después. Si la máquina se entrega en peores condiciones de las que se entregó, no se paga y el propietario puede presentar una reclamación. La revisan de nuevo al retirarla: si se desmonta después de terminar el trabajo, la reputación se mantiene y puede generar una reclamación, aunque el pago se mantiene. Instalar piezas usadas o de recambio, o aceites, filtros y baterías más baratos que los originales, puede descubrirse unos días después y conlleva una pérdida de reputación." />
 		<text name="tc_help_repairContracts_5_title" text="Piezas viejas" />
 		<text name="tc_help_repairContracts_5" text="Las piezas que retires se depositan en un contenedor de residuos, por una pequeña tarifa." />
 		<text name="tc_help_breakdowns_title" text="Averías y favores" />

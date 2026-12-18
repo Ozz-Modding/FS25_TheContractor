@@ -1690,6 +1690,11 @@
 		<text name="tc_favour_chipBring" text="Breng het" />
 		<text name="tc_favour_detailPart" text="Onderdeel" />
 		<text name="tc_favour_partSize" text="Maat %s" />
+		<text name="tc_repair_valueJoin" text="%s, %s"/>
+		<text name="tc_repair_expectedParts" text="Verwachte onderdeelkwaliteit"/>
+		<text name="tc_repair_expectedPartsValue" text="Nieuw %s"/>
+		<text name="tc_repair_chipSubstandard" text="Onder de maat"/>
+		<text name="tc_repair_fittedBelow" text="%s, niet %s"/>
 		<text name="tc_favour_partWithSize" text="%s (maat %s)" />
 		<text name="tc_favour_chipAsked" text="Gevraagd" />
 		<text name="tc_favour_chipAtFarm" text="Op de boerderij" />
@@ -2986,7 +2991,7 @@
 		<text name="tc_help_repairContracts_3_title" text="Offerte" />
 		<text name="tc_help_repairContracts_3" text="Na de inspectie kiest u Offerte bij het aanbod en noemt u uw prijs, zoals bij elke klus (zie Prijzen en offertes): de marktprijs is de kosten plus uw gebruikelijke marge. De klant zegt ja of neemt de machine mee. Een naam als afzetter betekent een tijd minder klanten." />
 		<text name="tc_help_repairContracts_4_title" text="Het werk doen" />
-		<text name="tc_help_repairContracts_4" text="De checklist op het tabblad Werkplaats laat zien wat er nog moet gebeuren. De klus is geklaard en betaald zodra alle gebreken waarmee de machine binnenkwam zijn verholpen (of alles op de servicelijst is gedaan) vóór de vervaldatum, en de eigenaar de machine een uur later komt ophalen. Een machine die in slechtere staat wordt achtergelaten dan waarin hij binnenkwam, wordt niet betaald en de eigenaar kan een claim indienen. Ze controleren de machine opnieuw wanneer ze hem meenemen: een machine die na de klus is gestript, kost dezelfde reputatie en mogelijk een claim, hoewel de betaling blijft staan. Het monteren van gebruikte of aftermarket onderdelen, of goedkopere oliën, filters en accu's dan waarmee de machine binnenkwam, kan een paar dagen later worden ontdekt en kost wat reputatie." />
+		<text name="tc_help_repairContracts_4" text="De checklist op het tabblad Werkplaats laat zien wat er nog moet gebeuren. Kijk je te voet naar de machine, dan verschijnt dezelfde checklist op je scherm. Beide tonen de kwaliteit waarmee elk verbruiksartikel binnenkwam en waarschuwen voor alles wat onder de verwachting van de eigenaar is gemonteerd. De klus is geklaard en betaald zodra alle gebreken waarmee de machine binnenkwam zijn verholpen (of alles op de servicelijst is gedaan) vóór de vervaldatum, en de eigenaar de machine een uur later komt ophalen. Een machine die in slechtere staat wordt achtergelaten dan waarin hij binnenkwam, wordt niet betaald en de eigenaar kan een claim indienen. Ze controleren de machine opnieuw wanneer ze hem meenemen: een machine die na de klus is gestript, kost dezelfde reputatie en mogelijk een claim, hoewel de betaling blijft staan. Het monteren van gebruikte of aftermarket onderdelen, of goedkopere oliën, filters en accu's dan waarmee de machine binnenkwam, kan een paar dagen later worden ontdekt en kost wat reputatie." />
 		<text name="tc_help_repairContracts_5_title" text="Oude onderdelen" />
 		<text name="tc_help_repairContracts_5" text="Onderdelen die u demonteert, gaan tegen een kleine vergoeding in een afvalcontainer." />
 		<text name="tc_help_breakdowns_title" text="Pechgevallen en gunsten" />

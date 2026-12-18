@@ -1690,6 +1690,11 @@
 		<text name="tc_favour_chipBring" text="Tuo se" />
 		<text name="tc_favour_detailPart" text="Osa" />
 		<text name="tc_favour_partSize" text="Koko %s" />
+		<text name="tc_repair_valueJoin" text="%s, %s"/>
+		<text name="tc_repair_expectedParts" text="Odotettu osien laatu"/>
+		<text name="tc_repair_expectedPartsValue" text="Uusi %s"/>
+		<text name="tc_repair_chipSubstandard" text="Alle vaatimusten"/>
+		<text name="tc_repair_fittedBelow" text="%s, ei %s"/>
 		<text name="tc_favour_partWithSize" text="%s (koko %s)" />
 		<text name="tc_favour_chipAsked" text="Kysytty" />
 		<text name="tc_favour_chipAtFarm" text="Tilalla" />
@@ -2986,7 +2991,7 @@
 		<text name="tc_help_repairContracts_3_title" text="Tarjous" />
 		<text name="tc_help_repairContracts_3" text="Kun kone on tarkastettu, valitse Tee tarjous ja anna hintasi, kuten missä tahansa työssä (katso Hinnat ja tarjoukset): markkinahinta on kulut plus tavallinen katteesi. Asiakas sanoo kyllä tai vie koneen pois. Ylihinnoittelijan maine tarkoittaa vähemmän asiakkaita hetken aikaa." />
 		<text name="tc_help_repairContracts_4_title" text="Työn tekeminen" />
-		<text name="tc_help_repairContracts_4" text="Korjaamo-välilehden tarkistuslista näyttää, mitä on jäljellä. Työ on tehty ja maksettu, kun kaikki sen mukana tulleet viat on korjattu (tai kaikki huoltolistalla olevat asiat tehty) ennen määräaikaa ja omistaja tulee hakemaan koneen tunnin kuluttua. Koneesta, joka on jätetty huonompaan kuntoon kuin se tuli, ei makseta, ja omistaja voi tehdä korvausvaatimuksen. He tarkistavat sen uudelleen viedessään sen pois: kone, joka on purettu sen jälkeen, maksaa saman maineen ja ehkä jopa korvausvaatimuksen, vaikka palkkio pysyy voimassa. Käytettyjen tai jälkimarkkinaosien tai halvempien öljyjen, suodattimien ja akkujen asentaminen kuin se tuli, voi paljastua muutaman päivän kuluttua ja maksaa jonkin verran mainetta." />
+		<text name="tc_help_repairContracts_4" text="Korjaamo-välilehden tarkistuslista näyttää, mitä on jäljellä. Kun katsot konetta jalan, sama tarkistuslista näkyy myös näytöllä. Molemmat näyttävät, minkä laatuisena kukin kulutusosa tuli, ja varoittavat kaikesta, mikä on asennettu omistajan odotuksia heikompana. Työ on tehty ja maksettu, kun kaikki sen mukana tulleet viat on korjattu (tai kaikki huoltolistalla olevat asiat tehty) ennen määräaikaa ja omistaja tulee hakemaan koneen tunnin kuluttua. Koneesta, joka on jätetty huonompaan kuntoon kuin se tuli, ei makseta, ja omistaja voi tehdä korvausvaatimuksen. He tarkistavat sen uudelleen viedessään sen pois: kone, joka on purettu sen jälkeen, maksaa saman maineen ja ehkä jopa korvausvaatimuksen, vaikka palkkio pysyy voimassa. Käytettyjen tai jälkimarkkinaosien tai halvempien öljyjen, suodattimien ja akkujen asentaminen kuin se tuli, voi paljastua muutaman päivän kuluttua ja maksaa jonkin verran mainetta." />
 		<text name="tc_help_repairContracts_5_title" text="Vanhat osat" />
 		<text name="tc_help_repairContracts_5" text="Irrotetut osat menevät kierrätysastiaan pientä maksua vastaan." />
 		<text name="tc_help_breakdowns_title" text="Viat ja palvelukset" />

@@ -1690,6 +1690,11 @@
 		<text name="tc_favour_chipBring" text="Apportez-le" />
 		<text name="tc_favour_detailPart" text="Pièce" />
 		<text name="tc_favour_partSize" text="Taille %s" />
+		<text name="tc_repair_valueJoin" text="%s, %s"/>
+		<text name="tc_repair_expectedParts" text="Qualité de pièces attendue"/>
+		<text name="tc_repair_expectedPartsValue" text="Neuves, %s"/>
+		<text name="tc_repair_chipSubstandard" text="Inférieur"/>
+		<text name="tc_repair_fittedBelow" text="%s, pas %s"/>
 		<text name="tc_favour_partWithSize" text="%s (taille %s)" />
 		<text name="tc_favour_chipAsked" text="Demandé" />
 		<text name="tc_favour_chipAtFarm" text="À la ferme" />
@@ -2986,7 +2991,7 @@
 		<text name="tc_help_repairContracts_3_title" text="Devis" />
 		<text name="tc_help_repairContracts_3" text="Une fois inspectée, choisissez Devis sur l'offre et fixez votre prix, comme pour tout travail (voir Prix et devis) : le prix du marché est le coût plus votre marge habituelle. Le client accepte ou emporte la machine. Une réputation de prix abusifs signifie moins de clients pendant un temps." />
 		<text name="tc_help_repairContracts_4_title" text="Travaux en cours" />
-		<text name="tc_help_repairContracts_4" text="La liste de contrôle de l'onglet Atelier indique les tâches restantes. Le travail est terminé et payé une fois que tous les défauts initiaux sont corrigés (ou que toutes les interventions prévues sur la liste de réparation sont effectuées) avant la date d'échéance et que le propriétaire vient récupérer le véhicule une heure plus tard. Un véhicule laissé en plus mauvais état qu'à son arrivée n'est pas payé et le propriétaire peut faire une réclamation. Un nouveau contrôle est effectué lors de la reprise du véhicule : un véhicule démonté après réparation entraîne une perte de réputation équivalente et peut donner lieu à une réclamation, même si le paiement est maintenu. L'utilisation de pièces d'occasion ou de pièces de rechange, ou de pièces de qualité inférieure (huiles, filtres, batteries) peut être découverte quelques jours plus tard et nuit à la réputation." />
+		<text name="tc_help_repairContracts_4" text="La liste de contrôle de l'onglet Atelier indique les tâches restantes. En regardant la machine à pied, la même liste s'affiche à l'écran. Les deux indiquent la qualité de chaque consommable à l'arrivée et signalent tout ce qui est monté en dessous de ce qu'attend le propriétaire. Le travail est terminé et payé une fois que tous les défauts initiaux sont corrigés (ou que toutes les interventions prévues sur la liste de réparation sont effectuées) avant la date d'échéance et que le propriétaire vient récupérer le véhicule une heure plus tard. Un véhicule laissé en plus mauvais état qu'à son arrivée n'est pas payé et le propriétaire peut faire une réclamation. Un nouveau contrôle est effectué lors de la reprise du véhicule : un véhicule démonté après réparation entraîne une perte de réputation équivalente et peut donner lieu à une réclamation, même si le paiement est maintenu. L'utilisation de pièces d'occasion ou de pièces de rechange, ou de pièces de qualité inférieure (huiles, filtres, batteries) peut être découverte quelques jours plus tard et nuit à la réputation." />
 		<text name="tc_help_repairContracts_5_title" text="Pièces usagées" />
 		<text name="tc_help_repairContracts_5" text="Les pièces démontées sont jetées dans une benne à gravats, moyennant un petit supplément." />
 		<text name="tc_help_breakdowns_title" text="Dépannages et interventions rapides" />

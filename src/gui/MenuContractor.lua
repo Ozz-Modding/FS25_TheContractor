@@ -5273,34 +5273,6 @@ function MenuContractor:addWorkshopDetailRows(job, add, addSection)
     end
 end
 
--- 102: how a fault still to do can be fixed with the farm's own kit, as a
--- chip and (when it's short of something) what for: "Repair or replace",
--- "Repair", "Replace" (with "Repair needs Machine tools" when an upgrade
--- would allow a repair) or "Subcontract" ("needs ..."). nil without ADS's
--- options for it.
-function MenuContractor.getFaultMethod(fault)
-    if fault == nil then
-        return nil
-    end
-    local rows = TCADSRepairContracts.getFaultChecklist(fault)
-    local repair, replace = rows[1], rows[2]
-    local canRepair, canReplace = repair.status == "available", replace.status == "available"
-    if canRepair and canReplace then
-        return g_i18n:getText("tc_repair_methodChip_repairOrReplace"), "good", ""
-    elseif canRepair then
-        return g_i18n:getText("tc_repair_methodChip_repair"), "good", ""
-    elseif canReplace then
-        if repair.status == "missing" and #repair.missing > 0 then
-            return g_i18n:getText("tc_repair_methodChip_replacement"), "warn",
-                string.format(g_i18n:getText("tc_repair_repairNeeds"), TCADSRepairContracts.getUpgradeNames(repair.missing))
-        end
-        return g_i18n:getText("tc_repair_methodChip_replacement"), "good", ""
-    end
-    local missing = repair.status == "missing" and repair.missing or replace.missing
-    return g_i18n:getText("tc_repair_chipSubcontract"), "bad", #missing > 0 and
-        string.format(g_i18n:getText("tc_repair_fixNeeds"), TCADSRepairContracts.getUpgradeNames(missing)) or ""
-end
-
 local function formatHours(hours)
     return string.format(g_i18n:getText("tc_repair_hours"), hours or 0)
 end
@@ -5437,22 +5409,18 @@ function MenuContractor.getWorkshopProgressText(job, vehicle)
     if progress == nil then
         return nil
     end
-    if progress.total ~= nil then
-        local key = job.workshop.kind == "maintenance" and "tc_repair_progressServiced" or "tc_repair_progressFixed"
-        return string.format(g_i18n:getText(key), progress.fixed, progress.total)
-    elseif progress.fixed > 0 then
-        return string.format(g_i18n:getText("tc_repair_progressSoFar"), progress.fixed)
-    end
-    return g_i18n:getText("tc_repair_progressNotInspected")
+    local key, args = TCRepairChecklist.getProgressSummary(progress, job.workshop.kind == "maintenance")
+    return string.format(g_i18n:getText(key), unpack(args))
 end
 
 -- The contract's progress, live from ADS: how much is done (no count while
 -- a fault is still hidden), then a checklist of every known fault or
 -- consumable, what's left first. Nothing for a fault nobody's found (099).
 -- 102: each row's chip says what to do: for a fault, how the farm's kit can
--- fix it (getFaultMethod: "Repair or replace", "Replace" with "Repair needs
--- ..."), for a consumable the service it needs; a done one, Fixed or
--- Serviced.
+-- fix it (TCRepairChecklist.getFaultMethod: "Repair or replace", "Replace" with "Repair needs
+-- ..."), for a consumable the service it needs and the tier it came in
+-- with; a done one, Fixed or Serviced, or a warning if what went in was
+-- below standard.
 function MenuContractor:addWorkshopProgressRows(vehicle, isService, add, farmPlan, allKnown)
     local progress = TCADSRepairContracts.getProgress(vehicle, allKnown)
     if progress == nil then
@@ -5468,32 +5436,15 @@ function MenuContractor:addWorkshopProgressRows(vehicle, isService, add, farmPla
         add(g_i18n:getText("tc_jobDetails_progress"), "", g_i18n:getText("tc_repair_chipNotInspected"), "warn")
     end
 
-    local faultsById = {}
-    for _, fault in ipairs(farmPlan ~= nil and farmPlan.faults or {}) do
-        faultsById[fault.id] = fault
+    -- The customer's expectations (186): new OEM parts while a
+    -- fault's to do, each consumable's tier, anything fitted below standard.
+    local expectation = TCRepairChecklist.getPartsExpectation(progress)
+    if expectation ~= nil then
+        add(g_i18n:getText(expectation.labelKey), TCRepairChecklist.getPartsExpectationText(expectation))
     end
-    for _, done in ipairs({ false, true }) do
-        for _, item in ipairs(progress.items) do
-            if item.done == done then
-                local name = TCADSRepairContracts.getText(item.nameKey)
-                if done then
-                    add(name, "", g_i18n:getText(item.kind == "consumable" and "tc_repair_chipServiced" or
-                        "tc_repair_chipFixed"), "good")
-                else
-                    local chip, tone, value = nil, "info", ""
-                    if item.kind == "fault" then
-                        chip, tone, value = MenuContractor.getFaultMethod(faultsById[item.id])
-                    end
-                    if chip == nil then
-                        chip, tone, value = g_i18n:getText("tc_repair_methodChip_" .. item.operation), "info", ""
-                    end
-                    if item.grade ~= nil then
-                        value = string.format(g_i18n:getText("tc_favour_partSize"), item.grade)
-                    end
-                    add(name, value, chip, tone)
-                end
-            end
-        end
+    for _, row in ipairs(TCRepairChecklist.getItemRows(progress, farmPlan, vehicle)) do
+        add(TCADSRepairContracts.getText(row.nameKey), TCRepairChecklist.getValueText(row, true),
+            g_i18n:getText(row.chipKey), row.tone)
     end
 end
 

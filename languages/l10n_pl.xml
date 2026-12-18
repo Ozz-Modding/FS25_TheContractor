@@ -1690,6 +1690,11 @@
 		<text name="tc_favour_chipBring" text="Przynieś" />
 		<text name="tc_favour_detailPart" text="Część" />
 		<text name="tc_favour_partSize" text="Rozmiar %s" />
+		<text name="tc_repair_valueJoin" text="%s, %s"/>
+		<text name="tc_repair_expectedParts" text="Oczekiwana jakość części"/>
+		<text name="tc_repair_expectedPartsValue" text="Nowe %s"/>
+		<text name="tc_repair_chipSubstandard" text="Poniżej standardu"/>
+		<text name="tc_repair_fittedBelow" text="%s, nie %s"/>
 		<text name="tc_favour_partWithSize" text="%s (rozmiar %s)" />
 		<text name="tc_favour_chipAsked" text="Zapytano" />
 		<text name="tc_favour_chipAtFarm" text="Na farmie" />
@@ -2986,7 +2991,7 @@
 		<text name="tc_help_repairContracts_3_title" text="Wycena" />
 		<text name="tc_help_repairContracts_3" text="Po sprawdzeniu wybierz przy ofercie Wyceń i podaj swoją cenę, jak przy każdym zleceniu (zobacz Ceny i wyceny): cena rynkowa to koszt plus twoja zwykła marża. Klient się zgodzi albo zabierze maszynę. Opinia zawyżającego ceny oznacza na jakiś czas mniej klientów." />
 		<text name="tc_help_repairContracts_4_title" text="Wykonanie pracy" />
-		<text name="tc_help_repairContracts_4" text="Lista kontrolna w zakładce Warsztat pokazuje, co pozostało. Robota jest wykonana i opłacona, gdy wszystkie usterki, z którymi została dostarczona, zostaną naprawione (lub wszystkie elementy z listy serwisowej) przed terminem, a właściciel przychodzi po nią godzinę później. Maszyna pozostawiona w gorszym stanie niż była, nie jest opłacana i właściciel może zgłosić roszczenie. Sprawdzają ją ponownie przy odbiorze: rozebrana po naprawie kosztuje tyle samo, a może i roszczenie, choć wynagrodzenie pozostaje. Montaż używanych lub zamienny części, albo tańszych olejów, filtrów i akumulatorów niż te, z którymi została dostarczona, może zostać wykryty kilka dni później i kosztuje trochę reputacji." />
+		<text name="tc_help_repairContracts_4" text="Lista kontrolna w zakładce Warsztat pokazuje, co pozostało. Gdy spojrzysz na maszynę pieszo, ta sama lista pojawi się na ekranie. Obie pokazują jakość, z jaką przyjechał każdy materiał eksploatacyjny, i ostrzegają przed wszystkim, co zamontowano poniżej oczekiwań właściciela. Robota jest wykonana i opłacona, gdy wszystkie usterki, z którymi została dostarczona, zostaną naprawione (lub wszystkie elementy z listy serwisowej) przed terminem, a właściciel przychodzi po nią godzinę później. Maszyna pozostawiona w gorszym stanie niż była, nie jest opłacana i właściciel może zgłosić roszczenie. Sprawdzają ją ponownie przy odbiorze: rozebrana po naprawie kosztuje tyle samo, a może i roszczenie, choć wynagrodzenie pozostaje. Montaż używanych lub zamienny części, albo tańszych olejów, filtrów i akumulatorów niż te, z którymi została dostarczona, może zostać wykryty kilka dni później i kosztuje trochę reputacji." />
 		<text name="tc_help_repairContracts_5_title" text="Stare części" />
 		<text name="tc_help_repairContracts_5" text="Zdjęte części trafiają do kontenera na śmieci za niewielką opłatą." />
 		<text name="tc_help_breakdowns_title" text="Awarie i usterki" />

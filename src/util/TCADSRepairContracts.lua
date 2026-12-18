@@ -328,6 +328,7 @@ function TCADSRepairContracts.getProgress(vehicle, allKnown)
                 local grade = item.kind == "consumable" and item.consumableId ~= nil and
                     TCADSRepairContracts.getPartGrade(vehicle, item.consumableId) or nil
                 table.insert(progress.items, { id = tostring(item.id), kind = item.kind, nameKey = item.nameKey,
+                    componentId = item.componentId, consumableId = item.consumableId,
                     operation = operation, grade = grade,
                     price = tonumber(item.price) or 0, done = done })
             else
@@ -694,6 +695,40 @@ function TCADSRepairContracts.getTierRank(tier)
         return nil
     end
     return tonumber(consumables.getTierIndex(tier))
+end
+
+-- the quality tier (LIZARD, ORIGINAL, PREMIUM) a consumable has now,
+-- or nil if ADS can't say (any machine: ADS streams the tiers). Read from
+-- ADS_Consumables, as getTierRank is: the contracts API only gives a tier
+-- once a different one's gone in (getFittedParts' acceptedTier).
+function TCADSRepairContracts.getConsumableTier(vehicle, consumableId)
+    local env = TCADSRepairContracts.getEnv()
+    local consumables = env ~= nil and env.ADS_Consumables or nil
+    if vehicle == nil or consumableId == nil or consumables == nil or
+            type(consumables.getConsumableState) ~= "function" or type(consumables.getStateTier) ~= "function" then
+        return nil
+    end
+    local state = consumables.getConsumableState(vehicle, consumableId)
+    return state ~= nil and consumables.getStateTier(state) or nil
+end
+
+-- ADS's l10n key for a consumable's tier: a grease type for a
+-- lubrication point ("Bearing grease"), else the quality ("Original").
+function TCADSRepairContracts.getTierKey(consumableId, tier)
+    if tier == nil then
+        return nil
+    end
+    local env = TCADSRepairContracts.getEnv()
+    local consumables = env ~= nil and env.ADS_Consumables or nil
+    local isGrease = consumables ~= nil and type(consumables.LUBRICATION_KEYS) == "table" and
+        consumables.LUBRICATION_KEYS[consumableId] == true
+    return (isGrease and "ads_grease_type_" or "ads_ws_quality_") .. string.lower(tostring(tier))
+end
+
+-- ADS's l10n key for a component part type (OEM, USED, AFTERMARKET,
+-- PREMIUM).
+function TCADSRepairContracts.getPartTypeKey(partType)
+    return "ads_spec_part_types_" .. string.lower(tostring(partType))
 end
 
 -- "Lift, Machining" from ADS tool ids, in ADS's own words.

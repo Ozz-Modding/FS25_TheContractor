@@ -1690,6 +1690,11 @@
 		<text name="tc_favour_chipBring" text="Hozd el" />
 		<text name="tc_favour_detailPart" text="Cikkszám" />
 		<text name="tc_favour_partSize" text="Méret %s" />
+		<text name="tc_repair_valueJoin" text="%s, %s"/>
+		<text name="tc_repair_expectedParts" text="Elvárt alkatrészminőség"/>
+		<text name="tc_repair_expectedPartsValue" text="Új %s"/>
+		<text name="tc_repair_chipSubstandard" text="Gyengébb minőség"/>
+		<text name="tc_repair_fittedBelow" text="%s, nem %s"/>
 		<text name="tc_favour_partWithSize" text="%s (méret %s)" />
 		<text name="tc_favour_chipAsked" text="Kérdezte" />
 		<text name="tc_favour_chipAtFarm" text="A farmon" />
@@ -2986,7 +2991,7 @@
 		<text name="tc_help_repairContracts_3_title" text="Árajánlatkérés" />
 		<text name="tc_help_repairContracts_3" text="Átvizsgálás után válaszd az ajánlatnál az Árajánlatot, és add meg az áradat, mint bármely munkánál (lásd Árak és árajánlatok): a piaci ár a költség plusz a szokásos árrésed. Az ügyfél igent mond vagy elviszi a gépet. A túlárazó hírnév egy ideig kevesebb ügyfelet jelent." />
 		<text name="tc_help_repairContracts_4_title" text="Munka elvégzése" />
-		<text name="tc_help_repairContracts_4" text="A Műhely fül ellenőrzőlistája mutatja, hogy mi maradt. A munka elvégezve van és kifizetve, ha minden hibát, amivel érkezett, kijavítottak (vagy mindent elvégeztek a szervizlistán szereplőn) a határidő előtt, és a tulajdonos egy órával később érte jön. Egy olyan gépért, ami rosszabb állapotban van, mint amilyen érkezett, nem fizetnek ki, és a tulajdonos kárigényt nyújthat be. Újra ellenőrzik, miközben elszállítják: egy elvégzés után szétszerelt gép ugyanannyiba kerül, és esetleg kárigényt is felvehet, bár a fizetés megmarad. Használt vagy utángyártott alkatrészek beszerelése, vagy olcsóbb olajok, szűrők és akkumulátorok, mint amilyennel érkezett, néhány nappal később kiderülhet, és némi hírnévbe kerül." />
+		<text name="tc_help_repairContracts_4" text="A Műhely fül ellenőrzőlistája mutatja, hogy mi maradt. Ha gyalog a gépre nézel, ugyanez a lista a képernyőn is megjelenik. Mindkettő mutatja, milyen minőségű volt az egyes fogyóeszközök érkezéskor, és figyelmeztet mindenre, ami a tulajdonos elvárásánál gyengébb. A munka elvégezve van és kifizetve, ha minden hibát, amivel érkezett, kijavítottak (vagy mindent elvégeztek a szervizlistán szereplőn) a határidő előtt, és a tulajdonos egy órával később érte jön. Egy olyan gépért, ami rosszabb állapotban van, mint amilyen érkezett, nem fizetnek ki, és a tulajdonos kárigényt nyújthat be. Újra ellenőrzik, miközben elszállítják: egy elvégzés után szétszerelt gép ugyanannyiba kerül, és esetleg kárigényt is felvehet, bár a fizetés megmarad. Használt vagy utángyártott alkatrészek beszerelése, vagy olcsóbb olajok, szűrők és akkumulátorok, mint amilyennel érkezett, néhány nappal később kiderülhet, és némi hírnévbe kerül." />
 		<text name="tc_help_repairContracts_5_title" text="Régi alkatrészek" />
 		<text name="tc_help_repairContracts_5" text="Az elszállított alkatrészek egy hulladékgyűjtő konténerbe kerülnek, kis díj ellenében." />
 		<text name="tc_help_breakdowns_title" text="Meghibásodások és szívességek" />

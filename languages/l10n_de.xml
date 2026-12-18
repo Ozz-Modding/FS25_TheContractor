@@ -1690,6 +1690,11 @@
 		<text name="tc_favour_chipBring" text="Mitbringen" />
 		<text name="tc_favour_detailPart" text="Teil" />
 		<text name="tc_favour_partSize" text="Größe %s" />
+		<text name="tc_repair_valueJoin" text="%s, %s"/>
+		<text name="tc_repair_expectedParts" text="Erwartete Teilequalität"/>
+		<text name="tc_repair_expectedPartsValue" text="Neu, %s"/>
+		<text name="tc_repair_chipSubstandard" text="Unter Standard"/>
+		<text name="tc_repair_fittedBelow" text="%s statt %s"/>
 		<text name="tc_favour_partWithSize" text="%s (Größe %s)" />
 		<text name="tc_favour_chipAsked" text="Angefragt" />
 		<text name="tc_favour_chipAtFarm" text="Auf dem Hof" />
@@ -2986,7 +2991,7 @@
 		<text name="tc_help_repairContracts_3_title" text="Angebot erstellen" />
 		<text name="tc_help_repairContracts_3" text="Nach der Untersuchung wählen Sie beim Angebot „Angebot“ und nennen Ihren Preis, wie bei jedem Auftrag (siehe Preise und Angebote): Der Marktpreis sind die Kosten plus Ihre übliche Marge. Der Kunde sagt ja oder holt die Maschine ab. Wer für überhöhte Preise bekannt ist, hat eine Zeit lang weniger Kunden." />
 		<text name="tc_help_repairContracts_4_title" text="Auftrag ausführen" />
-		<text name="tc_help_repairContracts_4" text="Die Checkliste unter „Werkstatt“ zeigt offene Punkte. Sind vor dem Fälligkeitstag alle ursprünglichen Fehler behoben oder alle Wartungspunkte erledigt, wird der Auftrag bezahlt. Der Besitzer holt die Maschine eine Stunde später ab. Ist sie in schlechterem Zustand als bei der Annahme, verweigert er die Zahlung und fordert eventuell Schadenersatz. Bei Abholung prüft er erneut. Werden nach Abschluss Teile ausgebaut, bleibt die Zahlung bestehen, aber es drohen derselbe Rufverlust und eine Forderung. Gebrauchte Teile, Zubehörteile oder minderwertigere Öle, Filter und Batterien können Tage später auffallen und Ruf kosten." />
+		<text name="tc_help_repairContracts_4" text="Die Checkliste unter „Werkstatt“ zeigt offene Punkte. Schaut man die Maschine zu Fuß an, erscheint dieselbe Checkliste auch auf dem Bildschirm. Beide zeigen die Qualität, mit der jedes Verbrauchsmaterial ankam, und warnen vor allem, was schlechter ist als vom Besitzer erwartet. Sind vor dem Fälligkeitstag alle ursprünglichen Fehler behoben oder alle Wartungspunkte erledigt, wird der Auftrag bezahlt. Der Besitzer holt die Maschine eine Stunde später ab. Ist sie in schlechterem Zustand als bei der Annahme, verweigert er die Zahlung und fordert eventuell Schadenersatz. Bei Abholung prüft er erneut. Werden nach Abschluss Teile ausgebaut, bleibt die Zahlung bestehen, aber es drohen derselbe Rufverlust und eine Forderung. Gebrauchte Teile, Zubehörteile oder minderwertigere Öle, Filter und Batterien können Tage später auffallen und Ruf kosten." />
 		<text name="tc_help_repairContracts_5_title" text="Altteile" />
 		<text name="tc_help_repairContracts_5" text="Ausgebaute Teile kannst du gegen eine kleine Gebühr im Abfallcontainer entsorgen." />
 		<text name="tc_help_breakdowns_title" text="Pannen und Gefallen" />

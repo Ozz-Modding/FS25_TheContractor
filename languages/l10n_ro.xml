@@ -1690,6 +1690,11 @@
 		<text name="tc_favour_chipBring" text="Adu-o" />
 		<text name="tc_favour_detailPart" text="Piesă" />
 		<text name="tc_favour_partSize" text="Mărime %s" />
+		<text name="tc_repair_valueJoin" text="%s, %s"/>
+		<text name="tc_repair_expectedParts" text="Calitatea pieselor așteptată"/>
+		<text name="tc_repair_expectedPartsValue" text="Noi, %s"/>
+		<text name="tc_repair_chipSubstandard" text="Sub standard"/>
+		<text name="tc_repair_fittedBelow" text="%s, nu %s"/>
 		<text name="tc_favour_partWithSize" text="%s (mărime %s)" />
 		<text name="tc_favour_chipAsked" text="Întrebat" />
 		<text name="tc_favour_chipAtFarm" text="La fermă" />
@@ -2986,7 +2991,7 @@
 		<text name="tc_help_repairContracts_3_title" text="Ofertă" />
 		<text name="tc_help_repairContracts_3" text="După inspecție, alege Ofertează la ofertă și spune-ți prețul, ca la orice lucrare (vezi Prețuri și oferte): prețul pieței este costul plus marja ta obișnuită. Clientul spune da sau își ia utilajul. Faima de a cere prea mult înseamnă mai puțini clienți o vreme." />
 		<text name="tc_help_repairContracts_4_title" text="Lucrarea se face" />
-		<text name="tc_help_repairContracts_4" text="Lista de verificare a filei Atelier arată ce a mai rămas. Lucrarea este terminată și plătită odată ce fiecare defecțiune cu care a venit este reparată (sau tot ce este pe o listă de service este reparat) înainte de data scadenței, iar proprietarul vine să o recupereze o oră mai târziu. O mașină lăsată mai proastă decât a venit nu este plătită și proprietarul poate face o reclamație. O verifică din nou pe măsură ce o iau: una demontată după ce este terminată costă aceeași reputație și poate o reclamație, deși plata este menținută. Montarea de piese uzate sau aftermarket, sau uleiuri, filtre și baterii mai ieftine decât cele cu care a venit, poate fi descoperită câteva zile mai târziu și costă o oarecare reputație." />
+		<text name="tc_help_repairContracts_4" text="Lista de verificare a filei Atelier arată ce a mai rămas. Când te uiți la mașină pe jos, aceeași listă apare și pe ecran. Ambele arată calitatea cu care a venit fiecare consumabil și te avertizează despre orice a fost montat sub așteptările proprietarului. Lucrarea este terminată și plătită odată ce fiecare defecțiune cu care a venit este reparată (sau tot ce este pe o listă de service este reparat) înainte de data scadenței, iar proprietarul vine să o recupereze o oră mai târziu. O mașină lăsată mai proastă decât a venit nu este plătită și proprietarul poate face o reclamație. O verifică din nou pe măsură ce o iau: una demontată după ce este terminată costă aceeași reputație și poate o reclamație, deși plata este menținută. Montarea de piese uzate sau aftermarket, sau uleiuri, filtre și baterii mai ieftine decât cele cu care a venit, poate fi descoperită câteva zile mai târziu și costă o oarecare reputație." />
 		<text name="tc_help_repairContracts_5_title" text="Piese vechi" />
 		<text name="tc_help_repairContracts_5" text="Piesele pe care le scoți ajung într-un container de eliminare a deșeurilor, contra unei taxe mici." />
 		<text name="tc_help_breakdowns_title" text="Defecțiuni și avantaje" />

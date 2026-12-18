@@ -1690,6 +1690,11 @@
 		<text name="tc_favour_chipBring" text="Traga-a" />
 		<text name="tc_favour_detailPart" text="Peça" />
 		<text name="tc_favour_partSize" text="Tamanho %s" />
+		<text name="tc_repair_valueJoin" text="%s, %s"/>
+		<text name="tc_repair_expectedParts" text="Qualidade de peças esperada"/>
+		<text name="tc_repair_expectedPartsValue" text="Novas, %s"/>
+		<text name="tc_repair_chipSubstandard" text="Inferior"/>
+		<text name="tc_repair_fittedBelow" text="%s, não %s"/>
 		<text name="tc_favour_partWithSize" text="%s (tamanho %s)" />
 		<text name="tc_favour_chipAsked" text="Solicitado" />
 		<text name="tc_favour_chipAtFarm" text="Na exploração agrícola" />
@@ -2986,7 +2991,7 @@
 		<text name="tc_help_repairContracts_3_title" text="Orçamento" />
 		<text name="tc_help_repairContracts_3" text="Depois de inspecionada, escolha Orçamentar na oferta e indique o seu preço, como em qualquer trabalho (veja Preços e orçamentos): o preço de mercado é o custo mais a sua margem habitual. O cliente diz que sim ou leva a máquina. Fama de cobrar a mais significa menos clientes durante algum tempo." />
 		<text name="tc_help_repairContracts_4_title" text="Executando o trabalho" />
-		<text name="tc_help_repairContracts_4" text="A lista de verificação na aba Oficina mostra o que falta. O trabalho é concluído e pago assim que todas as falhas com que a máquina chegou forem corrigidas (ou tudo na lista de serviços for feito) antes do prazo e o proprietário vier buscá-la uma hora depois. Uma máquina deixada em pior estado do que quando foi entregue não é paga e o proprietário pode reclamar. Eles verificam novamente quando a levam embora: uma máquina desmontada após a conclusão do serviço custa a mesma reputação e pode resultar em uma reclamação, embora o pagamento seja mantido. A instalação de peças usadas ou de reposição, ou óleos, filtros e baterias mais baratos do que os originais, pode ser descoberta alguns dias depois e custa um pouco de reputação." />
+		<text name="tc_help_repairContracts_4" text="A lista de verificação na aba Oficina mostra o que falta. Ao olhar para a máquina a pé, a mesma lista aparece na tela. Ambas mostram a qualidade com que cada consumível chegou e avisam sobre qualquer coisa instalada abaixo do que o proprietário espera. O trabalho é concluído e pago assim que todas as falhas com que a máquina chegou forem corrigidas (ou tudo na lista de serviços for feito) antes do prazo e o proprietário vier buscá-la uma hora depois. Uma máquina deixada em pior estado do que quando foi entregue não é paga e o proprietário pode reclamar. Eles verificam novamente quando a levam embora: uma máquina desmontada após a conclusão do serviço custa a mesma reputação e pode resultar em uma reclamação, embora o pagamento seja mantido. A instalação de peças usadas ou de reposição, ou óleos, filtros e baterias mais baratos do que os originais, pode ser descoberta alguns dias depois e custa um pouco de reputação." />
 		<text name="tc_help_repairContracts_5_title" text="Peças antigas" />
 		<text name="tc_help_repairContracts_5" text="As peças que você remover serão descartadas em uma caçamba, mediante uma pequena taxa." />
 		<text name="tc_help_breakdowns_title" text="Avarias e favores" />

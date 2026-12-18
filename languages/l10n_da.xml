@@ -1690,6 +1690,11 @@
 		<text name="tc_favour_chipBring" text="Kom med" />
 		<text name="tc_favour_detailPart" text="Del" />
 		<text name="tc_favour_partSize" text="Størrelse %s" />
+		<text name="tc_repair_valueJoin" text="%s, %s"/>
+		<text name="tc_repair_expectedParts" text="Forventet delkvalitet"/>
+		<text name="tc_repair_expectedPartsValue" text="Ny %s"/>
+		<text name="tc_repair_chipSubstandard" text="Under standard"/>
+		<text name="tc_repair_fittedBelow" text="%s, ikke %s"/>
 		<text name="tc_favour_partWithSize" text="%s (størrelse %s)" />
 		<text name="tc_favour_chipAsked" text="Spurgte" />
 		<text name="tc_favour_chipAtFarm" text="På gården" />
@@ -2986,7 +2991,7 @@
 		<text name="tc_help_repairContracts_3_title" text="Tilbud" />
 		<text name="tc_help_repairContracts_3" text="Når den er undersøgt, så vælg Giv tilbud og sæt din pris, som for ethvert job (se Priser og tilbud): markedsprisen er omkostningen plus din sædvanlige avance. Kunden siger ja eller tager maskinen med. Et ry for overpriser betyder færre kunder en tid." />
 		<text name="tc_help_repairContracts_4_title" text="Udfører arbejdet" />
-		<text name="tc_help_repairContracts_4" text="Tjeklisten under Værkstedsfanen viser, hvad der er tilbage. Jobbet er udført og betalt, når alle fejl, det leverede med, er rettet (eller alt på en serviceliste er udført) før forfaldsdatoen, og ejeren kommer og henter det en time senere. En maskine, der efterlades dårligere, end den kom, betales ikke for, og ejeren kan gøre krav på det. De tjekker det igen, når de tager det væk: en maskine, der er afmonteret efter den er færdig, koster det samme omdømme og måske et krav, selvom betalingen står fast. Montering af brugte eller eftermarkedsdele eller billigere olier, filtre og batterier, end den kom med, kan blive fundet et par dage senere og koster noget af omdømmet." />
+		<text name="tc_help_repairContracts_4" text="Tjeklisten under Værkstedsfanen viser, hvad der er tilbage. Kig på maskinen til fods, så vises den samme tjekliste på skærmen. Begge viser den kvalitet, hvert forbrugsprodukt kom med, og advarer om alt, der er monteret under det, ejeren forventer. Jobbet er udført og betalt, når alle fejl, det leverede med, er rettet (eller alt på en serviceliste er udført) før forfaldsdatoen, og ejeren kommer og henter det en time senere. En maskine, der efterlades dårligere, end den kom, betales ikke for, og ejeren kan gøre krav på det. De tjekker det igen, når de tager det væk: en maskine, der er afmonteret efter den er færdig, koster det samme omdømme og måske et krav, selvom betalingen står fast. Montering af brugte eller eftermarkedsdele eller billigere olier, filtre og batterier, end den kom med, kan blive fundet et par dage senere og koster noget af omdømmet." />
 		<text name="tc_help_repairContracts_5_title" text="Gamle dele" />
 		<text name="tc_help_repairContracts_5" text="Dele, du fjerner, går i en container mod et mindre gebyr." />
 		<text name="tc_help_breakdowns_title" text="Nedbrud og tjenester" />

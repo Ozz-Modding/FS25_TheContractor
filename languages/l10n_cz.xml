@@ -1690,6 +1690,11 @@
 		<text name="tc_favour_chipBring" text="Přineste to" />
 		<text name="tc_favour_detailPart" text="Díl" />
 		<text name="tc_favour_partSize" text="Velikost %s" />
+		<text name="tc_repair_valueJoin" text="%s, %s"/>
+		<text name="tc_repair_expectedParts" text="Očekávaná kvalita dílů"/>
+		<text name="tc_repair_expectedPartsValue" text="Nový %s"/>
+		<text name="tc_repair_chipSubstandard" text="Pod standardem"/>
+		<text name="tc_repair_fittedBelow" text="%s, ne %s"/>
 		<text name="tc_favour_partWithSize" text="%s (velikost %s)" />
 		<text name="tc_favour_chipAsked" text="Požádáno" />
 		<text name="tc_favour_chipAtFarm" text="Na farmě" />
@@ -2986,7 +2991,7 @@
 		<text name="tc_help_repairContracts_3_title" text="Cenová nabídka" />
 		<text name="tc_help_repairContracts_3" text="Po prohlídce zvolte u nabídky Nacenit a určete svou cenu, jako u každé práce (viz Ceny a nabídky): tržní cena jsou náklady plus vaše obvyklá marže. Zákazník řekne ano, nebo si stroj odveze. Pověst předražování znamená na čas méně zákazníků." />
 		<text name="tc_help_repairContracts_4_title" text="Práce" />
-		<text name="tc_help_repairContracts_4" text="Kontrolní seznam na záložce Dílna ukazuje, co zbývá. Práce je hotová a zaplacená, jakmile je každá závada, se kterou byla opravena (nebo vše na seznamu servisních úkonů provedeno) před datem splatnosti, a majitel si ji přijde pro hodinu později. Za stroj, který je zanechán v horším stavu, než jaký byl, se nezaplatí a majitel si ji může reklamovat. Zkontrolují ho znovu, když ho odvážejí: stroj, který je po dokončení demontován, stojí stejnou reputaci a možná i reklamaci, i když platba zůstává. Montáž použitých nebo aftermarket dílů, nebo levnějších olejů, filtrů a baterií, než s jakými byl stroj dodán, se může zjistit až o několik dní později a stojí určitou reputaci." />
+		<text name="tc_help_repairContracts_4" text="Kontrolní seznam na záložce Dílna ukazuje, co zbývá. Když se na stroj podíváte pěšky, stejný seznam se zobrazí i na obrazovce. Oba ukazují kvalitu, se kterou každá provozní náplň přišla, a varují před vším, co bylo namontováno pod úroveň, kterou majitel očekává. Práce je hotová a zaplacená, jakmile je každá závada, se kterou byla opravena (nebo vše na seznamu servisních úkonů provedeno) před datem splatnosti, a majitel si ji přijde pro hodinu později. Za stroj, který je zanechán v horším stavu, než jaký byl, se nezaplatí a majitel si ji může reklamovat. Zkontrolují ho znovu, když ho odvážejí: stroj, který je po dokončení demontován, stojí stejnou reputaci a možná i reklamaci, i když platba zůstává. Montáž použitých nebo aftermarket dílů, nebo levnějších olejů, filtrů a baterií, než s jakými byl stroj dodán, se může zjistit až o několik dní později a stojí určitou reputaci." />
 		<text name="tc_help_repairContracts_5_title" text="Staré díly" />
 		<text name="tc_help_repairContracts_5" text="Díly, které sundáte, putují za malý poplatek do kontejneru na skládku." />
 		<text name="tc_help_breakdowns_title" text="Poruchy a služby" />
