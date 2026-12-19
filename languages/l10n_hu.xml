@@ -611,7 +611,7 @@
 		<text name="tc_goodwill_dayOne" text="%s nap: %s jóindulat, vissza: %s"/>
 		<text name="tc_goodwill_dayMany" text="%s nap: %s jóindulat, vissza: %s"/>
 		<text name="tc_goodwill_daysPrompt" text="Mennyi időre kérnéd kölcsön %s gépét (%s)? %s jóindulatod van nála."/>
-		<text name="tc_goodwill_agreed" text="Megegyeztetek: %s %s jóindulatért, vissza %s végéig. Üzenetet kapsz, amikor elvihető."/>
+		<text name="tc_goodwill_agreed" text="Megegyeztetek: %s %s jóindulatért, vissza %s végéig. Emlékeztetőt kapsz, amikor vissza kell vinni."/>
 		<text name="tc_goodwill_refused_noCompany" text="Csak céggel rendelkező gazdaság kérhet kölcsön gépet egy gazdától."/>
 		<text name="tc_goodwill_refused_notFarmer" text="Csak gazda gépei kérhetők kölcsön."/>
 		<text name="tc_goodwill_refused_noMachine" text="Ez a gép már nincs meg."/>
@@ -627,6 +627,7 @@
 		<text name="tc_goodwill_mapName" text="A kölcsöngép helye"/>
 		<text name="tc_goodwill_ready_title" text="Elvihető"/>
 		<text name="tc_goodwill_ready_body" text="%s gépe (%s) vár rád %s. Hozd vissza ugyanoda %s végéig."/>
+		<text name="tc_goodwill_ready_notification" text="%s: %s elvihető, %s."/>
 		<text name="tc_goodwill_dueTomorrow_title" text="Holnap jár le"/>
 		<text name="tc_goodwill_dueTomorrow_body" text="%s holnap estig vissza szeretné kapni a gépét (%s). Hagyd %s."/>
 		<text name="tc_goodwill_dueToday_title" text="Ma jár le"/>

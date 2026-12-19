@@ -611,7 +611,7 @@
 		<text name="tc_goodwill_dayOne" text="%s dzień: %s przychylności, zwrot do %s"/>
 		<text name="tc_goodwill_dayMany" text="%s dni: %s przychylności, zwrot do %s"/>
 		<text name="tc_goodwill_daysPrompt" text="Na jak długo chcesz pożyczyć maszynę od %s (%s)? Masz u tej osoby %s przychylności."/>
-		<text name="tc_goodwill_agreed" text="Umowa stoi: %s za %s przychylności, zwrot do końca dnia %s. Dostaniesz wiadomość, gdy będzie gotowa do odbioru."/>
+		<text name="tc_goodwill_agreed" text="Umowa stoi: %s za %s przychylności, zwrot do końca dnia %s. Dostaniesz przypomnienie, gdy trzeba będzie ją zwrócić."/>
 		<text name="tc_goodwill_refused_noCompany" text="Tylko gospodarstwo z firmą może pożyczać maszyny od rolników."/>
 		<text name="tc_goodwill_refused_notFarmer" text="Pożyczyć można tylko maszyny rolnika."/>
 		<text name="tc_goodwill_refused_noMachine" text="Ta maszyna już nie istnieje."/>
@@ -627,6 +627,7 @@
 		<text name="tc_goodwill_mapName" text="Miejsce pożyczonej maszyny"/>
 		<text name="tc_goodwill_ready_title" text="Gotowa do odbioru"/>
 		<text name="tc_goodwill_ready_body" text="Maszyna od %s (%s) czeka na ciebie %s. Odstaw ją w to samo miejsce do końca dnia %s."/>
+		<text name="tc_goodwill_ready_notification" text="%s: %s czeka na odbiór %s."/>
 		<text name="tc_goodwill_dueTomorrow_title" text="Zwrot jutro"/>
 		<text name="tc_goodwill_dueTomorrow_body" text="%s chce odzyskać maszynę (%s) do końca jutra. Zostaw ją %s."/>
 		<text name="tc_goodwill_dueToday_title" text="Zwrot dzisiaj"/>

@@ -611,7 +611,7 @@
 		<text name="tc_goodwill_dayOne" text="%s den: %s dobré vůle, vrátit do %s"/>
 		<text name="tc_goodwill_dayMany" text="%s dní: %s dobré vůle, vrátit do %s"/>
 		<text name="tc_goodwill_daysPrompt" text="Na jak dlouho si chcete půjčit stroj od %s (%s)? U této osoby máte %s dobré vůle."/>
-		<text name="tc_goodwill_agreed" text="Domluveno: %s za %s dobré vůle, vrátit do konce dne %s. Až bude připraven k vyzvednutí, dostanete zprávu."/>
+		<text name="tc_goodwill_agreed" text="Domluveno: %s za %s dobré vůle, vrátit do konce dne %s. Před termínem vrácení dostanete připomínku."/>
 		<text name="tc_goodwill_refused_noCompany" text="Stroje od farmářů si může půjčit jen farma s firmou."/>
 		<text name="tc_goodwill_refused_notFarmer" text="Půjčit si lze jen stroje farmáře."/>
 		<text name="tc_goodwill_refused_noMachine" text="Tento stroj už nemá."/>
@@ -627,6 +627,7 @@
 		<text name="tc_goodwill_mapName" text="Místo půjčeného stroje"/>
 		<text name="tc_goodwill_ready_title" text="Připraveno k vyzvednutí"/>
 		<text name="tc_goodwill_ready_body" text="Stroj od %s (%s) na vás čeká %s. Vraťte ho na stejné místo do konce dne %s."/>
+		<text name="tc_goodwill_ready_notification" text="%s: %s je připraven k vyzvednutí %s."/>
 		<text name="tc_goodwill_dueTomorrow_title" text="Vrátit zítra"/>
 		<text name="tc_goodwill_dueTomorrow_body" text="%s chce stroj (%s) zpět do konce zítřka. Nechte ho %s."/>
 		<text name="tc_goodwill_dueToday_title" text="Vrátit dnes"/>

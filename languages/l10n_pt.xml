@@ -611,7 +611,7 @@
 		<text name="tc_goodwill_dayOne" text="%s dia: %s de boa vontade, devolver a %s"/>
 		<text name="tc_goodwill_dayMany" text="%s dias: %s de boa vontade, devolver a %s"/>
 		<text name="tc_goodwill_daysPrompt" text="Por quanto tempo quer pedir emprestada a máquina de %s (%s)? Tem %s de boa vontade com essa pessoa."/>
-		<text name="tc_goodwill_agreed" text="Combinado: %s por %s de boa vontade, a devolver até ao fim de %s. Receberá uma mensagem quando estiver pronta a recolher."/>
+		<text name="tc_goodwill_agreed" text="Combinado: %s por %s de boa vontade, a devolver até ao fim de %s. Receberá um lembrete quando for altura de a devolver."/>
 		<text name="tc_goodwill_refused_noCompany" text="Só uma quinta com empresa pode pedir emprestadas as máquinas de um agricultor."/>
 		<text name="tc_goodwill_refused_notFarmer" text="Só as máquinas de um agricultor podem ser emprestadas."/>
 		<text name="tc_goodwill_refused_noMachine" text="Já não tem essa máquina."/>
@@ -627,6 +627,7 @@
 		<text name="tc_goodwill_mapName" text="Local da máquina emprestada"/>
 		<text name="tc_goodwill_ready_title" text="Pronta a recolher"/>
 		<text name="tc_goodwill_ready_body" text="A máquina de %s (%s) está à sua espera %s. Traga-a de volta ao mesmo sítio até ao fim de %s."/>
+		<text name="tc_goodwill_ready_notification" text="%s: %s está pronta a recolher %s."/>
 		<text name="tc_goodwill_dueTomorrow_title" text="Devolver amanhã"/>
 		<text name="tc_goodwill_dueTomorrow_body" text="%s quer a máquina (%s) de volta até ao fim de amanhã. Deixe-a %s."/>
 		<text name="tc_goodwill_dueToday_title" text="Devolver hoje"/>

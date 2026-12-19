@@ -14,7 +14,8 @@ local function setup()
     TheContractorRandomEvents = { DONE = "done", WAIT = "wait" }
     MathUtil = { getYRotationFromDirection = function(x, z) return math.atan2(x, z) end }
     FarmManager.SPECTATOR_FARM_ID = 0
-    TCParking = { DEFAULT_HEIGHT = 4 }
+    TCParking = { DEFAULT_HEIGHT = 4, isAreaClear = function() return true end }
+    TheContractorRepairContracts = { CLEARANCE = 0 }
     getWorldTranslation = function(node)
         return node.x or 0, 0, node.z or 0
     end

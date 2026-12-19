@@ -612,7 +612,7 @@
 		<text name="tc_goodwill_dayOne" text="%s day: %s goodwill, back by %s"/>
 		<text name="tc_goodwill_dayMany" text="%s days: %s goodwill, back by %s"/>
 		<text name="tc_goodwill_daysPrompt" text="How long would you like to borrow %s's %s for? You have %s goodwill with them."/>
-		<text name="tc_goodwill_agreed" text="Agreed: the %s for %s goodwill, due back by the end of %s. You'll get a message when it's ready to collect."/>
+		<text name="tc_goodwill_agreed" text="Agreed: the %s for %s goodwill, due back by the end of %s. You'll get a reminder when it's due back."/>
 		<text name="tc_goodwill_refused_noCompany" text="Only a farm with a company can borrow a farmer's machines."/>
 		<text name="tc_goodwill_refused_notFarmer" text="Only a farmer's machines can be borrowed."/>
 		<text name="tc_goodwill_refused_noMachine" text="They don't have that machine any more."/>
@@ -628,6 +628,7 @@
 		<text name="tc_goodwill_mapName" text="Borrowed machine's spot"/>
 		<text name="tc_goodwill_ready_title" text="Ready to collect"/>
 		<text name="tc_goodwill_ready_body" text="%s's %s is waiting for you %s. Please bring it back to the same spot by the end of %s."/>
+		<text name="tc_goodwill_ready_notification" text="%s's %s is ready to collect %s."/>
 		<text name="tc_goodwill_dueTomorrow_title" text="Due back tomorrow"/>
 		<text name="tc_goodwill_dueTomorrow_body" text="%s would like their %s back by the end of tomorrow. Leave it %s."/>
 		<text name="tc_goodwill_dueToday_title" text="Due back today"/>

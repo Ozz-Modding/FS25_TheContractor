@@ -611,7 +611,7 @@
 		<text name="tc_goodwill_dayOne" text="%s dag: %s goodwill, terug op %s"/>
 		<text name="tc_goodwill_dayMany" text="%s dagen: %s goodwill, terug op %s"/>
 		<text name="tc_goodwill_daysPrompt" text="Hoe lang wil je de machine van %s (%s) lenen? Je hebt %s goodwill bij die persoon."/>
-		<text name="tc_goodwill_agreed" text="Afgesproken: de %s voor %s goodwill, terug vóór het einde van %s. Je krijgt een bericht als hij klaarstaat."/>
+		<text name="tc_goodwill_agreed" text="Afgesproken: de %s voor %s goodwill, terug vóór het einde van %s. Je krijgt een herinnering als hij terug moet."/>
 		<text name="tc_goodwill_refused_noCompany" text="Alleen een boerderij met een bedrijf kan machines van een boer lenen."/>
 		<text name="tc_goodwill_refused_notFarmer" text="Alleen machines van een boer kunnen worden geleend."/>
 		<text name="tc_goodwill_refused_noMachine" text="Die machine is er niet meer."/>
@@ -627,6 +627,7 @@
 		<text name="tc_goodwill_mapName" text="Plek van de geleende machine"/>
 		<text name="tc_goodwill_ready_title" text="Klaar om op te halen"/>
 		<text name="tc_goodwill_ready_body" text="De machine van %s (%s) staat %s voor je klaar. Breng hem vóór het einde van %s terug naar dezelfde plek."/>
+		<text name="tc_goodwill_ready_notification" text="%s: de %s staat klaar %s."/>
 		<text name="tc_goodwill_dueTomorrow_title" text="Morgen terug"/>
 		<text name="tc_goodwill_dueTomorrow_body" text="%s wil de machine (%s) morgen aan het eind van de dag terug. Zet hem %s."/>
 		<text name="tc_goodwill_dueToday_title" text="Vandaag terug"/>

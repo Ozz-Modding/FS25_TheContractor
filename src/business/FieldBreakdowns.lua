@@ -294,8 +294,9 @@ end
 -- 116, 123: a spot in a farmer's yard for a machine this size. 183: a free
 -- machine bay it fits in first (TCYardBays), facing the bay's way. Else one
 -- of the yard's synced standing spots (114's, the server's) facing the
--- yard's middle, with every corner of the machine on open ground too and
--- none of it in a bay, which is kept for what's coming. x, z, rotY or nil.
+-- yard's middle, with every corner of the machine on open ground too,
+-- nothing solid anywhere in its footprint and none of it in a bay, which is
+-- kept for what's coming. x, z, rotY or nil.
 function TheContractorFieldBreakdowns.pickYardSpot(farmlandId, model, random)
     local bayX, bayZ, bayRotY = TCYardBays.pickOnYard(farmlandId, model, random)
     if bayX ~= nil then
@@ -325,7 +326,11 @@ function TheContractorFieldBreakdowns.pickYardSpot(farmlandId, model, random)
                 break
             end
         end
-        if open then
+        -- The corners miss a fence or wall across the machine's middle: the
+        -- whole footprint, as its spawn will check it (100's tryPlaceArrival).
+        local clearance = TheContractorRepairContracts.CLEARANCE
+        if open and TCParking.isAreaClear(spot.x, spot.z, rotY, model.width + clearance, model.length + clearance,
+                model.height) then
             return spot.x, spot.z, rotY
         end
     end

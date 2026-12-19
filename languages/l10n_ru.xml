@@ -612,7 +612,7 @@
 		<text name="tc_goodwill_dayOne" text="%s день: %s расположения, вернуть до %s"/>
 		<text name="tc_goodwill_dayMany" text="%s дн.: %s расположения, вернуть до %s"/>
 		<text name="tc_goodwill_daysPrompt" text="На сколько вы хотите взять технику у %s (%s)? У вас %s расположения у этого человека."/>
-		<text name="tc_goodwill_agreed" text="Договорились: %s за %s расположения, вернуть до конца %s. Вы получите сообщение, когда её можно будет забрать."/>
+		<text name="tc_goodwill_agreed" text="Договорились: %s за %s расположения, вернуть до конца %s. Вы получите напоминание, когда её нужно будет вернуть."/>
 		<text name="tc_goodwill_refused_noCompany" text="Брать технику у фермеров может только ферма с компанией."/>
 		<text name="tc_goodwill_refused_notFarmer" text="Взять можно только технику фермера."/>
 		<text name="tc_goodwill_refused_noMachine" text="Этой техники у него больше нет."/>
@@ -628,6 +628,7 @@
 		<text name="tc_goodwill_mapName" text="Место одолженной техники"/>
 		<text name="tc_goodwill_ready_title" text="Можно забирать"/>
 		<text name="tc_goodwill_ready_body" text="Техника %s (%s) ждёт вас %s. Верните её на то же место до конца %s."/>
+		<text name="tc_goodwill_ready_notification" text="%s: %s можно забрать %s."/>
 		<text name="tc_goodwill_dueTomorrow_title" text="Вернуть завтра"/>
 		<text name="tc_goodwill_dueTomorrow_body" text="%s хочет получить технику (%s) обратно до конца завтрашнего дня. Оставьте её %s."/>
 		<text name="tc_goodwill_dueToday_title" text="Вернуть сегодня"/>

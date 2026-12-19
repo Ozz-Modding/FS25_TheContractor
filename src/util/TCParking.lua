@@ -89,10 +89,16 @@ end
 
 local overlapHit = false
 
+-- Anything solid but the ground is in the way, as for vanilla's
+-- FindPlaceTask: a node with no object (a map's own fences and walls) too.
+-- Only our slots and zones themselves, and triggers, aren't.
 function TCParking:onOverlap(nodeId)
+    if nodeId == 0 or nodeId == g_terrainNode or (getHasTrigger ~= nil and getHasTrigger(nodeId)) then
+        return true
+    end
     local mission = g_currentMission
     local object = mission.nodeToObject[nodeId] or mission.players[nodeId] or mission:getNodeObject(nodeId)
-    if object == nil or PlaceableTCParkingSlot.isSlot(object) or TCParking.isRepairZone(object) then
+    if object ~= nil and (PlaceableTCParkingSlot.isSlot(object) or TCParking.isRepairZone(object)) then
         return true
     end
     overlapHit = true
@@ -100,7 +106,8 @@ function TCParking:onOverlap(nodeId)
 end
 
 -- Whether a width x length x height box standing on the ground, centred on
--- x, z and facing rotY, is clear of vehicles, players and objects.
+-- x, z and facing rotY, is clear of vehicles, players, objects and the
+-- map's own buildings, walls and fences.
 local function isClear(x, z, rotY, width, length, height)
     local terrainY = getTerrainHeightAtWorldPos(g_terrainNode, x, 0, z)
     local halfHeight = (height + TCParking.HEIGHT_CLEARANCE - TCParking.GROUND_GAP) * 0.5

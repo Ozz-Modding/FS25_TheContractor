@@ -611,7 +611,7 @@
 		<text name="tc_goodwill_dayOne" text="%s dag: %s goodwill, tilbage senest %s"/>
 		<text name="tc_goodwill_dayMany" text="%s dage: %s goodwill, tilbage senest %s"/>
 		<text name="tc_goodwill_daysPrompt" text="Hvor længe vil du låne maskinen fra %s (%s)? Du har %s goodwill hos vedkommende."/>
-		<text name="tc_goodwill_agreed" text="Aftalt: %s for %s goodwill, tilbage inden udgangen af %s. Du får en besked, når den er klar til afhentning."/>
+		<text name="tc_goodwill_agreed" text="Aftalt: %s for %s goodwill, tilbage inden udgangen af %s. Du får en påmindelse, når den skal afleveres."/>
 		<text name="tc_goodwill_refused_noCompany" text="Kun en gård med et firma kan låne en landmands maskiner."/>
 		<text name="tc_goodwill_refused_notFarmer" text="Kun en landmands maskiner kan lånes."/>
 		<text name="tc_goodwill_refused_noMachine" text="Den maskine findes ikke længere."/>
@@ -627,6 +627,7 @@
 		<text name="tc_goodwill_mapName" text="Den lånte maskines plads"/>
 		<text name="tc_goodwill_ready_title" text="Klar til afhentning"/>
 		<text name="tc_goodwill_ready_body" text="Maskinen fra %s (%s) venter på dig %s. Bring den tilbage til samme sted inden udgangen af %s."/>
+		<text name="tc_goodwill_ready_notification" text="%s: %s er klar til afhentning %s."/>
 		<text name="tc_goodwill_dueTomorrow_title" text="Tilbage i morgen"/>
 		<text name="tc_goodwill_dueTomorrow_body" text="%s vil have maskinen (%s) tilbage inden udgangen af i morgen. Stil den %s."/>
 		<text name="tc_goodwill_dueToday_title" text="Tilbage i dag"/>

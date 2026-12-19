@@ -155,6 +155,30 @@ test("the overlap box is the vehicle's height, standing just off the ground", fu
     assertTrue(TCParking.findSpot(tall, 1) == nil, "blocked by a post")
 end)
 
+test("a map's own fence blocks an area, the ground, triggers and our slots don't", function()
+    setup()
+    local slot = addSlot(1, 0, PlaceableTCParkingSlot.SLOT_TYPE.VEHICLE)
+    local fence, trigger, slotNode = {}, {}, {}
+    local hits = {}
+    g_currentMission.nodeToObject = { [slotNode] = slot }
+    g_currentMission.players = {}
+    -- Map geometry: no object for its nodes.
+    function g_currentMission:getNodeObject() return nil end
+    getHasTrigger = function(node) return node == trigger end
+    overlapBox = function(x, y, z, rx, ry, rz, ex, ey, ez, callback, target)
+        for _, node in ipairs(hits) do
+            if not target[callback](target, node) then
+                return
+            end
+        end
+    end
+
+    hits = { g_terrainNode, trigger, slotNode }
+    assertTrue(TCParking.isAreaClear(0, 0, 0, 4, 10, 4), "ground, trigger and slot")
+    hits = { g_terrainNode, fence }
+    assertTrue(not TCParking.isAreaClear(0, 0, 0, 4, 10, 4), "a fence with no object")
+end)
+
 -- An implement whose hitches are at these z offsets from its origin (a
 -- hitch node is a plain table holding its z), with its footprint's centre
 -- lengthOffset ahead of its origin.

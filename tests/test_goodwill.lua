@@ -458,6 +458,31 @@ test("the messages while a loan's on can show its spot; the marker goes with the
     assertTrue(not TheContractorGoodwill.hasLoanMarker(loan.id), "forgotten")
 end)
 
+test("a machine out for collecting pops up a notification, for the borrowing farm only, once", function()
+    local world, tc, goodwill = setup()
+    goodwill:applyBalance(1, 2, 40)
+    local loan = borrowCombine(world, tc, goodwill, 1)
+    assertEquals(#world.notifications, 1, "the host's, as it comes out")
+    assertEquals(world.notifications[1].type, FSBaseMission.INGAME_NOTIFICATION_INFO)
+
+    -- A client: when its copy goes from coming to waiting, not when it
+    -- joins with one already waiting, nor for another farm's.
+    local STATE = TheContractorGoodwill.STATE
+    local function clientLoan(id, farmId, state)
+        return { id = id, farmId = farmId, farmerId = 2, machineId = 1, days = 1, cost = 4, returnDay = 11,
+            xmlFilename = loan.xmlFilename, state = state }
+    end
+    goodwill:applyLoan(clientLoan(30, 1, STATE.COMING))
+    goodwill:applyLoan(clientLoan(30, 1, STATE.WAITING))
+    assertEquals(#world.notifications, 2, "coming to waiting")
+    goodwill:applyLoan(clientLoan(30, 1, STATE.WAITING))
+    goodwill:applyLoan(clientLoan(31, 1, STATE.WAITING))
+    assertEquals(#world.notifications, 2, "never again, nor for one already waiting")
+    goodwill:applyLoan(clientLoan(32, 2, STATE.COMING))
+    goodwill:applyLoan(clientLoan(32, 2, STATE.WAITING))
+    assertEquals(#world.notifications, 2, "another farm's")
+end)
+
 test("a loan that never came out is sent for again after a load; one whose machine's gone ends", function()
     local world, tc, goodwill = setup()
     goodwill:applyBalance(1, 2, 40)

@@ -723,6 +723,7 @@ function TheContractorGoodwill:onLoanArrived(entry, vehicle, attachment)
     loan.state = STATE.WAITING
     self:broadcastLoan(loan)
     self:postLoanMessage(loan, MESSAGE.READY)
+    TheContractorGoodwill.notifyReady(loan)
     TCLog.info("TheContractor: farm %d loan %d: farmer #%d's %s is waiting at %s", loan.farmId, loan.id,
         loan.farmerId, vehicle:getFullName(), TheContractorRepairContracts.describeSpot(loan))
 end
@@ -904,8 +905,30 @@ end
 
 -- Loans on every machine -------------------------------------------------------------------
 
+-- Every machine: an in-game notification beside the Ready to collect
+-- message, for the borrowing farm's players only.
+function TheContractorGoodwill.notifyReady(loan)
+    local mission = g_currentMission
+    if mission.addIngameNotification == nil or mission:getFarmId() ~= loan.farmId then
+        return
+    end
+    local farmers = mission.TheContractor.Farmers
+    local person = farmers ~= nil and farmers:getPerson(loan.farmerId) or nil
+    mission:addIngameNotification(FSBaseMission.INGAME_NOTIFICATION_INFO,
+        string.format(g_i18n:getText("tc_goodwill_ready_notification"),
+            person ~= nil and person.name or g_i18n:getText("tc_inbox_customerUnknown"),
+            TheContractorFarmerFleet.getModelName(loan.xmlFilename or ""),
+            TheContractorGoodwill.getPlaceText(loan)))
+end
+
+-- Every machine (the server sets its own loans; this is a client's copy).
 function TheContractorGoodwill:applyLoan(loan)
     local existing = self.loans[loan.id]
+    -- Its machine's just out: the ready notification (the server's own in
+    -- onLoanArrived). A loan already waiting when this machine joined isn't.
+    if existing ~= nil and existing.state == STATE.COMING and loan.state == STATE.WAITING then
+        TheContractorGoodwill.notifyReady(loan)
+    end
     if existing ~= nil then
         for key, value in pairs(loan) do
             existing[key] = value
