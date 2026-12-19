@@ -84,6 +84,7 @@
 		<text name="tc_logoTip_readme" text="%s в первой папке описывает размеры изображений, форматы и дизайн вывесок."/>
 		<text name="tc_logoTip_showing" text="Сейчас показан: %s"/>
 		<text name="tc_logoTip_placeholder" text="логотип-заглушка"/>
+		<text name="tc_detail_rank" text="Ранг"/>
 		<text name="tc_detail_nextRank" text="След. ранг"/>
 		<text name="tc_detail_advertising" text="Реклама"/>
 		<text name="tc_detail_salaryBill" text="Фонд зарплаты"/>

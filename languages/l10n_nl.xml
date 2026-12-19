@@ -84,6 +84,7 @@
 		<text name="tc_logoTip_readme" text="%s in de eerste map worden de afmetingen, formaten en ontwerpen van afbeeldingen uitgelegd." />
 		<text name="tc_logoTip_showing" text="Nu weergegeven: %s" />
 		<text name="tc_logoTip_placeholder" text="Het placeholder-logo" />
+		<text name="tc_detail_rank" text="Rang" />
 		<text name="tc_detail_nextRank" text="Volgende rang" />
 		<text name="tc_detail_advertising" text="Reclame" />
 		<text name="tc_detail_salaryBill" text="Salaris" />

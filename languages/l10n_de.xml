@@ -84,6 +84,7 @@
 		<text name="tc_logoTip_readme" text="Hinweise zu Bildgröße, Dateiformaten und Schildergestaltung findest du in %s im ersten Ordner." />
 		<text name="tc_logoTip_showing" text="Derzeit angezeigt: %s" />
 		<text name="tc_logoTip_placeholder" text="das Platzhalterlogo" />
+		<text name="tc_detail_rank" text="Rang" />
 		<text name="tc_detail_nextRank" text="Nächster Rang" />
 		<text name="tc_detail_advertising" text="Werbung" />
 		<text name="tc_detail_salaryBill" text="Gehaltskosten" />

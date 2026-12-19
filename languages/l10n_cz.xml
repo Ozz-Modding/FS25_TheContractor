@@ -84,6 +84,7 @@
 		<text name="tc_logoTip_readme" text="%s v první složce vysvětluje velikosti obrázků, formáty a návrhy cedulí." />
 		<text name="tc_logoTip_showing" text="Zobrazeno nyní: %s" />
 		<text name="tc_logoTip_placeholder" text="zástupné logo" />
+		<text name="tc_detail_rank" text="Umístění" />
 		<text name="tc_detail_nextRank" text="Další umístění" />
 		<text name="tc_detail_advertising" text="Reklama" />
 		<text name="tc_detail_salaryBill" text="Výplatní list" />

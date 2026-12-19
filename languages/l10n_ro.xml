@@ -84,6 +84,7 @@
 		<text name="tc_logoTip_readme" text="%s în primul folder explică dimensiunile imaginilor, formatele și designul semnelor." />
 		<text name="tc_logoTip_showing" text="Se afișează acum: %s" />
 		<text name="tc_logoTip_placeholder" text="sigla substituentă" />
+		<text name="tc_detail_rank" text="Rang" />
 		<text name="tc_detail_nextRank" text="Următorul rang" />
 		<text name="tc_detail_advertising" text="Publicitate" />
 		<text name="tc_detail_salaryBill" text="Factură salarială" />

@@ -84,6 +84,7 @@
 		<text name="tc_logoTip_readme" text="%s i den første mappe forklarer billedstørrelser, formater og skiltedesign." />
 		<text name="tc_logoTip_showing" text="Viser nu: %s" />
 		<text name="tc_logoTip_placeholder" text="pladsholderlogoet" />
+		<text name="tc_detail_rank" text="Rang" />
 		<text name="tc_detail_nextRank" text="Næste rang" />
 		<text name="tc_detail_advertising" text="Annoncering" />
 		<text name="tc_detail_salaryBill" text="Lønregning" />

@@ -84,6 +84,7 @@
 		<text name="tc_logoTip_readme" text="%s nella prima cartella spiega le dimensioni delle immagini, i formati e i modelli dei cartelli." />
 		<text name="tc_logoTip_showing" text="Visualizzazione attuale: %s" />
 		<text name="tc_logoTip_placeholder" text="Logo segnaposto" />
+		<text name="tc_detail_rank" text="Grado" />
 		<text name="tc_detail_nextRank" text="Grado successivo" />
 		<text name="tc_detail_advertising" text="Pubblicità" />
 		<text name="tc_detail_salaryBill" text="Bolletta stipendi" />

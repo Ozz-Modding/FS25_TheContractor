@@ -84,6 +84,7 @@
 		<text name="tc_logoTip_readme" text="Az első mappában található %s a képméreteket, formátumokat és a táblakialakításokat ismerteti." />
 		<text name="tc_logoTip_showing" text="Most látható: %s" />
 		<text name="tc_logoTip_placeholder" text="a helykitöltő logó" />
+		<text name="tc_detail_rank" text="Helyezés" />
 		<text name="tc_detail_nextRank" text="Következő helyezés" />
 		<text name="tc_detail_advertising" text="Hirdetés" />
 		<text name="tc_detail_salaryBill" text="Fizetésszámla" />

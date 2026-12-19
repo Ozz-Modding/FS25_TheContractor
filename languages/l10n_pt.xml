@@ -84,6 +84,7 @@
 		<text name="tc_logoTip_readme" text="%s na primeira pasta explica tamanhos de imagem, formatos e designs de sinalização." />
 		<text name="tc_logoTip_showing" text="Exibindo agora: %s" />
 		<text name="tc_logoTip_placeholder" text="Logotipo provisório" />
+		<text name="tc_detail_rank" text="Classificação" />
 		<text name="tc_detail_nextRank" text="Próxima classificação" />
 		<text name="tc_detail_advertising" text="Publicidade" />
 		<text name="tc_detail_salaryBill" text="Folha de pagamento" />

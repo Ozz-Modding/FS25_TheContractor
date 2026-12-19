@@ -84,6 +84,7 @@
 		<text name="tc_logoTip_readme" text="%s in the first folder explains image sizes, formats and sign designs."/>
 		<text name="tc_logoTip_showing" text="Showing now: %s"/>
 		<text name="tc_logoTip_placeholder" text="the placeholder logo"/>
+		<text name="tc_detail_rank" text="Rank"/>
 		<text name="tc_detail_nextRank" text="Next rank"/>
 		<text name="tc_detail_advertising" text="Advertising"/>
 		<text name="tc_detail_salaryBill" text="Salary bill"/>

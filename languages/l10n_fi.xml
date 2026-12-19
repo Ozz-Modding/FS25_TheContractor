@@ -84,6 +84,7 @@
 		<text name="tc_logoTip_readme" text="Ensimmäisessä kansiossa oleva %s selittää kuvien koot, formaatit ja kylttien mallit." />
 		<text name="tc_logoTip_showing" text="Näytetään nyt: %s" />
 		<text name="tc_logoTip_placeholder" text="paikkamerkkilogo" />
+		<text name="tc_detail_rank" text="Sijoitus" />
 		<text name="tc_detail_nextRank" text="Seuraava sijoitus" />
 		<text name="tc_detail_advertising" text="Mainonta" />
 		<text name="tc_detail_salaryBill" text="Palkkalasku" />

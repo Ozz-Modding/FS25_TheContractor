@@ -84,6 +84,7 @@
 		<text name="tc_logoTip_readme" text="%s w pierwszym folderze wyjaśnia rozmiary obrazów, formaty i wzory znaków." />
 		<text name="tc_logoTip_showing" text="Aktualnie wyświetlane: %s" />
 		<text name="tc_logoTip_placeholder" text="logo zastępcze" />
+		<text name="tc_detail_rank" text="Ranga" />
 		<text name="tc_detail_nextRank" text="Następna ranga" />
 		<text name="tc_detail_advertising" text="Reklama" />
 		<text name="tc_detail_salaryBill" text="Rachunek za wynagrodzenie" />

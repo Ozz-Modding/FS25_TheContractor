@@ -84,6 +84,7 @@
 		<text name="tc_logoTip_readme" text="%s Le premier dossier explique les tailles d'image, les formats et les modèles de panneaux." />
 		<text name="tc_logoTip_showing" text="Affichage actuel : %s" />
 		<text name="tc_logoTip_placeholder" text="Logo provisoire" />
+		<text name="tc_detail_rank" text="Grade" />
 		<text name="tc_detail_nextRank" text="Prochaine promotion" />
 		<text name="tc_detail_advertising" text="Publicité" />
 		<text name="tc_detail_salaryBill" text="Fiche de paie" />

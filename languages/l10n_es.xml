@@ -84,6 +84,7 @@
 		<text name="tc_logoTip_readme" text="%s en la primera carpeta explica los tamaños, formatos y diseños de las imágenes." />
 		<text name="tc_logoTip_showing" text="Mostrando ahora: %s" />
 		<text name="tc_logoTip_placeholder" text="Logotipo de marcador de posición" />
+		<text name="tc_detail_rank" text="Rango" />
 		<text name="tc_detail_nextRank" text="Siguiente rango" />
 		<text name="tc_detail_advertising" text="Publicidad" />
 		<text name="tc_detail_salaryBill" text="Nómina" />
