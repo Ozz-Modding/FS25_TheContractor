@@ -576,6 +576,9 @@ function stubs.install()
     -- Read by every price and pay helper. Without FS25_EconomyScale
     -- (g_currentMission.EconomyScale unset) its factor is 1.
     world:load("src/util/TCEconomyScale.lua")
+    -- Issue 59: what supplies and fuel cost. With no shop or stations here
+    -- (g_storeManager, BuyingStation unset) it's getCostPerLiter's.
+    world:load("src/util/TCSupplyPrices.lua")
     -- 214: an offer's quote, set up by Jobs:createJob and read by
     -- Relationships and the reputation reward. Plain logic, nil-checking
     -- the subsystems it reads.

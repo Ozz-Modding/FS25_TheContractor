@@ -14,9 +14,9 @@
 -- use. A player-driven job has no machines of ours, so a machine on no job
 -- is charged to a player-driven job whose field it's on (getPlayerJobAt).
 --
--- Priced as the base game charges it: diesel's current cost per litre,
--- times 1.5 while the AI is driving with "helper buys fuel" on (the
--- surcharge Motorized itself applies). Counts every consumer the base game
+-- Priced at what refilling the farm's diesel tank costs (issue 59,
+-- TCSupplyPrices.getFuelPricePerLiter), times 1.5 while the AI is driving
+-- with "helper buys fuel" on (the surcharge Motorized itself applies). Counts every consumer the base game
 -- counts as fuel usage (so a little DEF, and electric/methane at the diesel
 -- price) - close enough for a summary.
 --
@@ -95,7 +95,8 @@ local function burnDrive(job, vehicleIds, miles)
                     ToolType.UNDEFINED, nil)
                 g_farmManager:updateFarmStats(job.farmId, "fuelUsage", liters)
                 job.fuelUsedLiters = job.fuelUsedLiters + liters
-                job.fuelCost = job.fuelCost + liters * mission.economyManager:getCostPerLiter(consumer.fillType)
+                job.fuelCost = job.fuelCost +
+                    liters * TCSupplyPrices.getFuelPricePerLiter(consumer.fillType, job.farmId)
             end
             if vehicle:getFillUnitFillLevel(consumer.fillUnitIndex) <= 0.001 then
                 ranDry = true
@@ -175,8 +176,8 @@ function TCJobFuel.recordUsage(vehicle, liters)
 
     -- The fuel it burns (FS25_RedDiesel's is cheaper).
     local consumer = TCJobSupplies.getDieselConsumer(vehicle)
-    local pricePerLiter = mission.economyManager:getCostPerLiter(consumer ~= nil and consumer.fillType or
-        FillType.DIESEL)
+    local pricePerLiter = TCSupplyPrices.getFuelPricePerLiter(consumer ~= nil and consumer.fillType or
+        FillType.DIESEL, job.farmId)
     if vehicle.getIsAIActive ~= nil and vehicle:getIsAIActive() and mission.missionInfo.helperBuyFuel then
         pricePerLiter = pricePerLiter * TCJobFuel.HELPER_FUEL_PRICE_MULTIPLIER
     end

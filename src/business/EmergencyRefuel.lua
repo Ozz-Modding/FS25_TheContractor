@@ -30,8 +30,8 @@
 -- (queueLoanCollection's whenUnseen). A miss is an ordinary miss: the
 -- diesel was always the player's.
 --
--- Pay: the litres at the diesel price (vanilla's, EconomyScale's already,
--- so divided back out) times PRICE_FACTOR, plus CALL_OUT_FEE at the job pay
+-- Pay: the litres at the farm's diesel price (its tank's, EconomyScale's
+-- already, so divided back out) times PRICE_FACTOR, plus CALL_OUT_FEE at the job pay
 -- rate, as a base price (scaled live as job prices are). A little
 -- reputation (JOB_TYPES' reputationReward) and RELATIONSHIP_BONUS on top of
 -- a job's relationship gain, as a favour (116) does more for the farmer
@@ -534,11 +534,11 @@ end
 
 -- Pricing (server) ----------------------------------------------------------------------
 
--- The diesel's rate per litre, as a base amount: vanilla's diesel price
--- (EconomyScale's already, so divided back out) times PRICE_FACTOR.
-function TheContractorEmergencyRefuel.getBasePricePerLiter()
-    local economyManager = g_currentMission.economyManager
-    local price = economyManager ~= nil and economyManager:getCostPerLiter(FillType.DIESEL) or 0
+-- The diesel's rate per litre, as a base amount: what refilling the farm's
+-- diesel tank costs (issue 59, TCSupplyPrices; EconomyScale's already, so
+-- divided back out) times PRICE_FACTOR.
+function TheContractorEmergencyRefuel.getBasePricePerLiter(farmId)
+    local price = TCSupplyPrices.getFuelPricePerLiter(FillType.DIESEL, farmId)
     return price * TheContractorEmergencyRefuel.PRICE_FACTOR / TCEconomyScale.getFactor()
 end
 
@@ -590,7 +590,7 @@ function TheContractorEmergencyRefuel:onAsked(incident)
 
     local environment = g_currentMission.environment
     local today = environment.currentMonotonicDay
-    local price = R.getBasePrice(liters, R.getBasePricePerLiter(), tc.Settings:getJobPayMultiplier())
+    local price = R.getBasePrice(liters, R.getBasePricePerLiter(incident.farmId), tc.Settings:getJobPayMultiplier())
     local job = tc.Jobs:createJob(incident.farmId, R.JOB_TYPE, data.fieldId, 1, environment:getPeriodFromDay(today),
         environment:getDayInPeriodFromDay(today), price, true, nil, today, false, nil, nil, nil, nil, nil, nil, refuel)
     if job == nil then

@@ -817,8 +817,7 @@ end
 function TheContractorGoodwill:finish(loan, vehicle, messageKey, extraCharge)
     local tc = g_currentMission.TheContractor
     local liters, fillType = getFuel(vehicle)
-    local price = fillType ~= nil and g_currentMission.economyManager ~= nil and
-        g_currentMission.economyManager:getCostPerLiter(fillType) or nil
+    local price = fillType ~= nil and TCSupplyPrices.getFuelPricePerLiter(fillType, loan.farmId) or nil
     local charge = math.floor(TheContractorGoodwill.getFuelCharge(loan.startFuel, liters, price) + 0.5)
     if charge > 0 then
         g_currentMission:addMoney(-charge, loan.farmId, MoneyType.TC_BORROWING, true, true)

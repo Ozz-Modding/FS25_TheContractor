@@ -348,8 +348,8 @@ end
 
 -- 158: a job's entry's supplies from what it used ({ [fillTypeName] =
 -- liters }): each product, in name order, with what it would cost to buy
--- today (vanilla's price, so never scaled again - TCEconomyScale). Less
--- than one litre or piece is nothing.
+-- today (the shop pallet's price, issue 59: TCSupplyPrices, vanilla's, so
+-- never scaled again). Less than one litre or piece is nothing.
 function TheContractorLogbook.getSuppliesUsed(supplies)
     local names = {}
     for name, liters in pairs(supplies) do
@@ -359,12 +359,10 @@ function TheContractorLogbook.getSuppliesUsed(supplies)
     end
     table.sort(names)
 
-    local economyManager = g_currentMission.economyManager
     local result = {}
     for _, name in ipairs(names) do
         local fillTypeIndex = g_fillTypeManager:getFillTypeIndexByName(name)
-        local price = fillTypeIndex ~= nil and economyManager ~= nil and
-            economyManager:getCostPerLiter(fillTypeIndex) or 0
+        local price = fillTypeIndex ~= nil and TCSupplyPrices.getSupplyPricePerLiter(fillTypeIndex) or 0
         table.insert(result, { fillTypeName = name, liters = supplies[name], cost = supplies[name] * price })
     end
     return result
