@@ -6,13 +6,15 @@
   </Asset>
 
   <Files>
-    <File fileId="1" filename="../images/auctionToilet.dds"/>
+    <File fileId="1" filename="../images/auctionToilet_diffuse.dds"/>
+    <File fileId="2" filename="../images/auctionToilet_normal.dds"/>
   </Files>
 
 
   <Materials>
     <Material name="auctionToilet_mat" materialId="1">
       <Texture fileId="1"/>
+      <Normalmap fileId="2"/>
     </Material>
   </Materials>
 
@@ -21,9 +23,12 @@
   </Shapes>
 
   <Scene>
-    <TransformGroup name="auctionToilet" clipDistance="200" nodeId="5">
-      <Shape name="visual" shapeId="1" nodeId="6" castsShadows="true" receiveShadows="true" materialIds="1"/>
-      <Shape name="col" shapeId="2" static="true" collisionFilterGroup="0x3e" collisionFilterMask="0xfffffbff" density="0.0001" nodeId="7" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1"/>
+    <TransformGroup name="auctionToilet" clipDistance="200" nodeId="6">
+      <TransformGroup name="visuals" lodDistance="0 30" nodeId="7">
+        <Shape name="lod0" shapeId="1" nodeId="8" castsShadows="true" receiveShadows="true" materialIds="1"/>
+        <Shape name="lod1" shapeId="2" nodeId="9" castsShadows="true" receiveShadows="true" materialIds="1"/>
+      </TransformGroup>
+      <Shape name="col" shapeId="3" static="true" collisionFilterGroup="0x3e" collisionFilterMask="0xfffffbff" density="0.0001" nodeId="10" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1"/>
     </TransformGroup>
   </Scene>
 

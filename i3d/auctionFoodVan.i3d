@@ -6,13 +6,17 @@
   </Asset>
 
   <Files>
-    <File fileId="1" filename="../images/auctionFoodVan.dds"/>
+    <File fileId="1" filename="../images/auctionFoodVan_diffuse.dds"/>
+    <File fileId="2" filename="../images/auctionFoodVan_normal.dds"/>
   </Files>
 
 
   <Materials>
+    <Material name="auctionFoodVan_glass_mat" materialId="2" diffuseColor="0.0588235 0.117647 0.145098 0.360784" alphaBlending="true">
+    </Material>
     <Material name="auctionFoodVan_mat" materialId="1">
       <Texture fileId="1"/>
+      <Normalmap fileId="2"/>
     </Material>
   </Materials>
 
@@ -21,9 +25,16 @@
   </Shapes>
 
   <Scene>
-    <TransformGroup name="auctionFoodVan" clipDistance="200" nodeId="5">
-      <Shape name="visual" shapeId="1" nodeId="6" castsShadows="true" receiveShadows="true" materialIds="1"/>
-      <Shape name="col" shapeId="2" static="true" collisionFilterGroup="0x3e" collisionFilterMask="0xfffffbff" density="0.0001" nodeId="7" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1"/>
+    <TransformGroup name="auctionFoodVan" clipDistance="200" nodeId="9">
+      <TransformGroup name="visuals" lodDistance="0 30" nodeId="10">
+        <Shape name="lod0" shapeId="1" nodeId="11" castsShadows="true" receiveShadows="true" materialIds="1">
+          <Shape name="lod0Glass" shapeId="2" nodeId="12" castsShadows="false" receiveShadows="true" materialIds="2"/>
+        </Shape>
+        <Shape name="lod1" shapeId="3" nodeId="13" castsShadows="true" receiveShadows="true" materialIds="1">
+          <Shape name="lod1Glass" shapeId="4" nodeId="14" castsShadows="false" receiveShadows="true" materialIds="2"/>
+        </Shape>
+      </TransformGroup>
+      <Shape name="col" shapeId="5" static="true" collisionFilterGroup="0x3e" collisionFilterMask="0xfffffbff" density="0.0001" nodeId="15" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1"/>
     </TransformGroup>
   </Scene>
 
