@@ -606,6 +606,8 @@
 		<text name="tc_fleetDialog_borrow" text="Lenen"/>
 		<text name="tc_fleetDialog_borrowed" text="Geleend"/>
 		<text name="tc_fleetDialog_dueBack" text="Terug op"/>
+		<text name="tc_fleetDialog_hours" text="Draaiuren"/>
+		<text name="tc_fleetDialog_age" text="Leeftijd"/>
 		<text name="tc_fleetDialog_goodwill" text="Jouw goodwill"/>
 		<text name="tc_goodwill_balanceNeighbour" text="%s, buur"/>
 		<text name="tc_goodwill_dayOne" text="%s dag: %s goodwill, terug op %s"/>
@@ -2985,9 +2987,11 @@
 		<text name="tc_help_farmerMachines_title" text="Machines van de boer" />
 		<text name="tc_help_farmerMachines_1" text="Elke boer heeft zijn eigen machines: tractoren, een maaidorser met maaidorser, een aanhanger en, bij een erf, een verreiker en een balenvork. Deze worden alleen gebruikt als er werk is, en het is elke keer dezelfde machine, alleen iets ouder." />
 		<text name="tc_help_farmerMachines_2_title" text="Modellen wijzigen" />
-		<text name="tc_help_farmerMachines_2" text="Via het tabblad 'Personen' bij de machines van een boer kun je het model van elk van zijn machines wijzigen. Een nieuw model is een nieuwe machine, zonder leeftijd." />
+		<text name="tc_help_farmerMachines_2" text="Via het tabblad 'Personen' bij de machines van een boer kun je het model van elk van zijn machines wijzigen. Een nieuw model is een nieuwe machine, met een paar draaiuren." />
 		<text name="tc_help_farmerMachines_3_title" text="Waar je ze zult zien" />
 		<text name="tc_help_farmerMachines_3" text="Een machine van een boer gaat kapot, heeft een onderdeel nodig, is zonder diesel of wordt aan je uitgeleend voor een klus op zijn erf. Zolang er een machine in gebruik is, kan niemand anders erom vragen." />
+		<text name="tc_help_farmerMachines_4_title" text="Slijtage en vervanging"/>
+		<text name="tc_help_farmerMachines_4" text="Hun machines maken draaiuren in de maanden dat ze werken (trekkers het hele jaar, de combine in de oogst, grondbewerkings- en grasmachines in hun seizoen) en worden elke maand ouder. Is een machine versleten, dan vervangt de boer hem door een nieuwe of gebruikte, hetzelfde model als jij het koos. Machines toont de draaiuren en leeftijd van elke machine."/>
 		<text name="tc_help_yardJobs_title" text="Een boer helpen" />
 		<text name="tc_help_yardJobs_1" text="Sommige boeren vragen je om hulp bij iets anders dan het werk op het land. Deze klussen kun je altijd zelf doen." />
 		<text name="tc_help_yardJobs_2_title" text="Balen naar het erf" />

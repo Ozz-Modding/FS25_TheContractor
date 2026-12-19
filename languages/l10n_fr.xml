@@ -606,6 +606,8 @@
 		<text name="tc_fleetDialog_borrow" text="Emprunter"/>
 		<text name="tc_fleetDialog_borrowed" text="Empruntée"/>
 		<text name="tc_fleetDialog_dueBack" text="À rendre le"/>
+		<text name="tc_fleetDialog_hours" text="Heures"/>
+		<text name="tc_fleetDialog_age" text="Âge"/>
 		<text name="tc_fleetDialog_goodwill" text="Votre bienveillance"/>
 		<text name="tc_goodwill_balanceNeighbour" text="%s, voisin"/>
 		<text name="tc_goodwill_dayOne" text="%s jour : %s de bienveillance, à rendre le %s"/>
@@ -2985,9 +2987,11 @@
 		<text name="tc_help_farmerMachines_title" text="Machines agricoles" />
 		<text name="tc_help_farmerMachines_1" text="Chaque agriculteur possède ses propres machines : tracteurs, moissonneuse-batteuse avec barre de coupe, remorque, et, pour une cour, un chariot télescopique et une fourche à balles. Elles ne sont utilisées que pour les travaux agricoles, et il s'agit toujours des mêmes machines, légèrement plus anciennes." />
 		<text name="tc_help_farmerMachines_2_title" text="Changer de modèle" />
-		<text name="tc_help_farmerMachines_2" text="Dans l'onglet « Personnes », vous pouvez modifier le modèle de chaque machine d'un agriculteur. Un nouveau modèle correspond à une machine neuve, sans indication d'âge." />
+		<text name="tc_help_farmerMachines_2" text="Dans l'onglet « Personnes », vous pouvez modifier le modèle de chaque machine d'un agriculteur. Un nouveau modèle correspond à une machine neuve, avec quelques heures au compteur." />
 		<text name="tc_help_farmerMachines_3_title" text="Où les trouver" />
 		<text name="tc_help_farmerMachines_3" text="Si la machine d'un agriculteur tombe en panne, nécessite une réparation, est à court de carburant ou vous est prêtée pour un travail dans sa ferme, personne d'autre ne peut la lui demander." />
+		<text name="tc_help_farmerMachines_4_title" text="Usure et remplacement"/>
+		<text name="tc_help_farmerMachines_4" text="Leurs machines accumulent des heures les mois où elles travaillent (les tracteurs toute l'année, la moissonneuse à la récolte, le matériel de travail du sol et de fenaison en saison) et vieillissent chaque mois. Une fois une machine usée, l'agriculteur la remplace par une neuve ou d'occasion, du même modèle si vous l'avez choisi. Machines indique les heures et l'âge de chacune."/>
 		<text name="tc_help_yardJobs_title" text="Aider un agriculteur" />
 		<text name="tc_help_yardJobs_1" text="Certains agriculteurs vous sollicitent pour des tâches autres que les travaux des champs. Ces tâches restent toujours à votre charge." />
 		<text name="tc_help_yardJobs_2_title" text="Balles à déposer à la ferme" />

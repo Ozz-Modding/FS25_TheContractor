@@ -31,9 +31,18 @@
 -- keeps their kit.
 --
 -- A machine: { id, role, attachedTo (an attachment's machine id), xmlFilename,
--- seed, hours, hoursDay, hoursPerMonth, fitted = { [part] = day } }. 116's
+-- seed, hours, ageMonths, edited, fitted = { [part] = day } }. 116's
 -- machines had no role: they get one from their store category (small,
 -- medium or large tractor) and keep everything else.
+--
+-- 229: machines age. hours (operating hours, as the HUD shows them) and
+-- ageMonths are ours: rolled at setup (ensureAge), and at each month's end
+-- (onMonthPassed) a month older, with hours added in the months the role
+-- works (WORK_PERIODS; tractors by acres; HOURS_VARIATION). They're
+-- written onto the vehicle whenever it comes out (applyToVehicle), and a
+-- loan's hours come home with it (onVehicleGone). At its REPLACE_HOURS
+-- the farmer replaces it, new or used (replaceMachine): like for like when
+-- a player chose the model (edited, 122), and never while it's out.
 --
 -- Models come from the store by role (buildCatalog), with no need for ADS,
 -- so fleets are made without it. An attachment must fit its machine: it
@@ -51,13 +60,15 @@
 --
 -- Saved on the farmer's record (TheContractorFarmers). 122: each machine's
 -- id, role, model and attachedTo go to clients (writeStream: in the
--- farmers' state, and TCFarmerFleetEvent as a fleet grows or is edited);
--- seed, age and fitted parts stay on the server.
+-- farmers' state, and TCFarmerFleetEvent as a fleet grows or is edited),
+-- and 229's hours and age (sent again for every fleet at each month's
+-- end); seed and fitted parts stay on the server.
 --
 -- 122: any farm with a company may change a machine's model, role by role
 -- (editMachine, through TCEditFarmerMachineEvent), for everyone. A changed
--- machine is a new one: a new seed, no age and nothing fitted, under the
--- same id. A combine whose header no longer fits gets one that does.
+-- machine is a new one: a new seed, a fresh start age (229) and nothing
+-- fitted, under the same id. A combine whose header no longer fits gets one
+-- that does.
 
 TheContractorFarmerFleet = {}
 
@@ -143,8 +154,61 @@ TheContractorFarmerFleet.GRASS_ROLES = { ROLE.MOWER, ROLE.TEDDER, ROLE.RAKE, ROL
 TheContractorFarmerFleet.LARGE_TRACTOR_ACRES = 50
 TheContractorFarmerFleet.LARGE_TRACTOR_SHARE = 0.1
 
--- A drivable machine's work a month: { base, per acre, most } hours (116).
-TheContractorFarmerFleet.HOURS_PER_MONTH = { 20, 0.3, 70 }
+-- 229: ageing. Every machine has operating hours (as its HUD shows them)
+-- and an age in months, both ours, the server's, sent to clients. A record
+-- from before 229 (no ageMonths) gets START_HOURS when it has no hours, 0
+-- or more than its replacement point, and an age from them (ensureAge).
+TheContractorFarmerFleet.START_HOURS = { 4, 12 }
+-- The months (periods, 1 = March) each role works; a role not listed works
+-- every month. Harvest is 127's HARVEST_PERIODS.
+local HARVEST = { [5] = true, [6] = true, [7] = true, [8] = true }
+local TILLAGE = { [1] = true, [2] = true, [7] = true, [8] = true }
+local GRASS = { [3] = true, [4] = true, [5] = true, [6] = true }
+TheContractorFarmerFleet.WORK_PERIODS = {
+    [ROLE.COMBINE] = HARVEST,
+    [ROLE.HEADER] = HARVEST,
+    [ROLE.TRAILER] = HARVEST,
+    [ROLE.CULTIVATOR] = TILLAGE,
+    [ROLE.SEED_DRILL] = TILLAGE,
+    [ROLE.PLOUGH] = TILLAGE,
+    [ROLE.MOWER] = GRASS,
+    [ROLE.TEDDER] = GRASS,
+    [ROLE.RAKE] = GRASS,
+    [ROLE.BALER] = GRASS,
+}
+-- Hours a working month; a role not listed: DEFAULT_HOURS_PER_MONTH.
+TheContractorFarmerFleet.HOURS_PER_MONTH = {
+    [ROLE.SMALL_TRACTOR] = 1,
+    [ROLE.MEDIUM_TRACTOR] = 1,
+    [ROLE.LARGE_TRACTOR] = 1.5,
+    [ROLE.TELEHANDLER] = 1.5,
+    [ROLE.BALE_FORK] = 1.5,
+    [ROLE.COMBINE] = 2,
+    [ROLE.HEADER] = 2,
+}
+TheContractorFarmerFleet.DEFAULT_HOURS_PER_MONTH = 1
+-- Tractors' hours scale with the farmer's acres against 109's target, held
+-- to this range.
+TheContractorFarmerFleet.ACRE_FACTOR = { 0.5, 1.5 }
+-- Each month's hours times a factor in this range, so they don't grow in a
+-- straight line.
+TheContractorFarmerFleet.HOURS_VARIATION = { 0.5, 1.5 }
+-- Hours at which a farmer replaces a machine; a role not listed:
+-- DEFAULT_REPLACE_HOURS (implements, the trailer).
+TheContractorFarmerFleet.REPLACE_HOURS = {
+    [ROLE.SMALL_TRACTOR] = 40,
+    [ROLE.MEDIUM_TRACTOR] = 40,
+    [ROLE.LARGE_TRACTOR] = 40,
+    [ROLE.TELEHANDLER] = 40,
+    [ROLE.BALE_FORK] = 40,
+    [ROLE.COMBINE] = 25,
+    [ROLE.HEADER] = 25,
+}
+TheContractorFarmerFleet.DEFAULT_REPLACE_HOURS = 30
+-- A replacement is new (0 h, age 0) this share of the time, else used with
+-- USED_SHARE of the replacement point's hours.
+TheContractorFarmerFleet.NEW_SHARE = 0.4
+TheContractorFarmerFleet.USED_SHARE = { 0.2, 0.5 }
 
 -- Reading -------------------------------------------------------------------------------
 
@@ -181,19 +245,95 @@ function TheContractorFarmerFleet.isDrivable(machine)
     return machine ~= nil and TheContractorFarmerFleet.DRIVABLE_ROLES[machine.role] == true
 end
 
--- A machine's operating hours on a day: its first age, plus its months of
--- work since. nil before ADS has aged it.
-function TheContractorFarmerFleet.getHours(machine, today, daysPerPeriod)
-    if machine.hours == nil then
-        return nil
-    end
-    local months = math.max(0, today - (machine.hoursDay or today)) / math.max(daysPerPeriod or 1, 1)
-    return machine.hours + months * (machine.hoursPerMonth or 0)
+-- A machine's operating hours (229: kept up month by month), or nil before
+-- it has any.
+function TheContractorFarmerFleet.getHours(machine)
+    return machine ~= nil and machine.hours or nil
 end
 
-function TheContractorFarmerFleet.getHoursPerMonth(acres)
-    local hours = TheContractorFarmerFleet.HOURS_PER_MONTH
-    return math.min(hours[1] + acres * hours[2], hours[3])
+-- Ageing (229) ---------------------------------------------------------------------------
+
+local function isTractorRole(role)
+    return role == ROLE.SMALL_TRACTOR or role == ROLE.MEDIUM_TRACTOR or role == ROLE.LARGE_TRACTOR
+end
+
+local function rollBetween(range, random)
+    return range[1] + random() * (range[2] - range[1])
+end
+
+function TheContractorFarmerFleet.getReplaceHours(role)
+    return TheContractorFarmerFleet.REPLACE_HOURS[role] or TheContractorFarmerFleet.DEFAULT_REPLACE_HOURS
+end
+
+function TheContractorFarmerFleet.worksIn(role, period)
+    local periods = TheContractorFarmerFleet.WORK_PERIODS[role]
+    return periods == nil or periods[period] == true
+end
+
+-- How many months a year a role works.
+function TheContractorFarmerFleet.getWorkMonthCount(role)
+    local periods = TheContractorFarmerFleet.WORK_PERIODS[role]
+    if periods == nil then
+        return 12
+    end
+    local count = 0
+    for _ in pairs(periods) do
+        count = count + 1
+    end
+    return count
+end
+
+-- A role's hours in a working month on a farmer's acres (tractors scale with
+-- them, ACRE_FACTOR, against 109's target), before the month's variation.
+function TheContractorFarmerFleet.getMonthlyHours(role, acres)
+    local F = TheContractorFarmerFleet
+    local hours = F.HOURS_PER_MONTH[role] or F.DEFAULT_HOURS_PER_MONTH
+    if isTractorRole(role) and acres ~= nil then
+        local target = TheContractorFarmerSplit ~= nil and TheContractorFarmerSplit.TARGET_ACRES or 50
+        hours = hours * math.max(F.ACRE_FACTOR[1], math.min(acres / target, F.ACRE_FACTOR[2]))
+    end
+    return hours
+end
+
+-- A role's age in months for these hours: hours over what it does in an
+-- average month (its working months spread over the year).
+function TheContractorFarmerFleet.deriveAgeMonths(role, hours, acres)
+    local F = TheContractorFarmerFleet
+    local perMonth = F.getMonthlyHours(role, acres) * F.getWorkMonthCount(role) / 12
+    if perMonth <= 0 or hours == nil or hours <= 0 then
+        return 0
+    end
+    return math.floor(hours / perMonth + 0.5)
+end
+
+-- A machine's hours and age when it has none of ours (ageMonths nil: from
+-- before 229, or made new by renew): kept hours (ADS's first quote) under
+-- its replacement point stay, anything else is START_HOURS; the age comes
+-- from the hours. Returns whether it changed.
+function TheContractorFarmerFleet.ensureAge(machine, acres, random)
+    local F = TheContractorFarmerFleet
+    if machine.ageMonths ~= nil then
+        return false
+    end
+    if machine.hours == nil or machine.hours <= 0 or machine.hours > F.getReplaceHours(machine.role) then
+        machine.hours = rollBetween(F.START_HOURS, random)
+    end
+    machine.ageMonths = F.deriveAgeMonths(machine.role, machine.hours, acres)
+    return true
+end
+
+-- A replaced machine's hours and age: new (0 h, 0 months) NEW_SHARE of the
+-- time, else used. Returns whether it's new.
+function TheContractorFarmerFleet.rollReplacement(machine, acres, random)
+    local F = TheContractorFarmerFleet
+    if random() < F.NEW_SHARE then
+        machine.hours = 0
+        machine.ageMonths = 0
+        return true
+    end
+    machine.hours = F.getReplaceHours(machine.role) * rollBetween(F.USED_SHARE, random)
+    machine.ageMonths = F.deriveAgeMonths(machine.role, machine.hours, acres)
+    return false
 end
 
 -- Server: whether a farmer's machine is in the world or on its way (an
@@ -854,14 +994,14 @@ local function nextMachineId(farmer)
     return id + 1
 end
 
-local function addMachine(farmer, role, model, hoursPerMonth, random, attachedTo)
+-- 229: its hours and age come from ensureFleet's ensureAge.
+local function addMachine(farmer, role, model, random, attachedTo)
     local machine = {
         id = nextMachineId(farmer),
         role = role,
         attachedTo = attachedTo,
         xmlFilename = model.xmlFilename,
         seed = TheContractorRepairContracts.rollSeed(random),
-        hoursPerMonth = attachedTo == nil and hoursPerMonth or 0,
         fitted = {},
     }
     table.insert(farmer.machines, machine)
@@ -899,6 +1039,8 @@ function TheContractorFarmerFleet.enforceManifest(farmer, catalog, random, isOut
                 else
                     F.applyEdit(farmer, machine, model.xmlFilename, catalog, random)
                 end
+                -- 229: no longer the model a player chose.
+                machine.edited = nil
                 changed = changed + 1
             end
         end
@@ -907,13 +1049,13 @@ function TheContractorFarmerFleet.enforceManifest(farmer, catalog, random, isOut
 end
 
 -- Brings one farmer's fleet up to the recipe and the manifest, adding only
--- what's missing. hasGrass (226): a field of theirs has grass. Returns how
--- many machines were added or changed.
+-- what's missing, and gives every machine hours and an age (229's
+-- ensureAge). hasGrass (226): a field of theirs has grass. Returns how many
+-- machines were added or changed.
 function TheContractorFarmerFleet.ensureFleet(farmer, catalog, isLarge, acres, random, isOut, hasGrass)
     farmer.machines = farmer.machines or {}
     TheContractorFarmerFleet.assignOldRoles(farmer)
     local changed = TheContractorFarmerFleet.enforceManifest(farmer, catalog, random, isOut)
-    local hoursPerMonth = TheContractorFarmerFleet.getHoursPerMonth(acres)
     local added = 0
     local wanted = TheContractorFarmerFleet.getWantedCounts(farmer, isLarge, random, hasGrass)
     -- ROLE_ORDER has the tractors first, so the medium tractor an
@@ -926,7 +1068,7 @@ function TheContractorFarmerFleet.ensureFleet(farmer, catalog, isLarge, acres, r
                 if model == nil then
                     break
                 end
-                addMachine(farmer, role, model, hoursPerMonth, random)
+                addMachine(farmer, role, model, random)
                 added = added + 1
             end
         end
@@ -937,10 +1079,21 @@ function TheContractorFarmerFleet.ensureFleet(farmer, catalog, isLarge, acres, r
         if attachmentRole ~= nil and TheContractorFarmerFleet.getAttachment(farmer, machine) == nil then
             local model = TheContractorFarmerFleet.pickAttachmentModel(catalog, machine.xmlFilename, random)
             if model ~= nil then
-                addMachine(farmer, attachmentRole, model, hoursPerMonth, random, machine.id)
+                addMachine(farmer, attachmentRole, model, random, machine.id)
                 added = added + 1
             end
         end
+    end
+    -- 229: hours and an age for the new ones, the renewed and the old (not
+    -- counted: an old one's are rolled at setup, before anyone's joined).
+    local aged = 0
+    for _, machine in ipairs(farmer.machines) do
+        if TheContractorFarmerFleet.ensureAge(machine, acres, random) then
+            aged = aged + 1
+        end
+    end
+    if aged > 0 then
+        TCLog.info("TheContractor: farmer #%d: %d machine(s) given hours and an age", farmer.id, aged)
     end
     return added + changed
 end
@@ -993,8 +1146,8 @@ function TheContractorFarmerFleet.ensureAll()
 end
 
 -- Server: a farmer's machine is out (RepairContracts:createOffer and
--- createFavourOffer). Its first time out sets its age (ADS's), counted on
--- from today.
+-- createFavourOffer). 229: every machine has hours of ours from setup, so
+-- ADS's are kept only by one that somehow has none.
 function TheContractorFarmerFleet.onOffered(job, quote)
     local workshop = job.workshop
     if workshop == nil or workshop.machineId == nil then
@@ -1004,7 +1157,6 @@ function TheContractorFarmerFleet.onOffered(job, quote)
     local machine = TheContractorFarmerFleet.getMachine(farmer, workshop.machineId)
     if machine ~= nil and machine.hours == nil and quote.operatingHours ~= nil then
         machine.hours = quote.operatingHours
-        machine.hoursDay = g_currentMission.environment.currentMonotonicDay
     end
 end
 
@@ -1163,13 +1315,14 @@ function TheContractorFarmerFleet.getEditProblem(farmId, person, machineId, xmlF
     return nil
 end
 
--- A machine made new as this model: a new seed, no age (ADS ages it the
--- next time it's out) and nothing fitted. Its id and work a month stay.
+-- A machine made new as this model: a new seed, no hours or age (229: the
+-- caller gives it some, ensureAge or rollReplacement) and nothing fitted.
+-- Its id stays.
 function TheContractorFarmerFleet.renew(machine, xmlFilename, random)
     machine.xmlFilename = xmlFilename
     machine.seed = TheContractorRepairContracts.rollSeed(random)
     machine.hours = nil
-    machine.hoursDay = nil
+    machine.ageMonths = nil
     machine.fitted = {}
 end
 
@@ -1191,6 +1344,195 @@ function TheContractorFarmerFleet.applyEdit(farmer, machine, xmlFilename, catalo
     end
     F.renew(attachment, model.xmlFilename, random)
     return attachment
+end
+
+-- Months passing (229) -------------------------------------------------------------------
+
+-- A farmer replacing a machine: its own model again if a player chose it
+-- (122's edit), else a new pick (the manifest's), the same model when
+-- there's none. Same id and role, a new seed, nothing fitted, new or used
+-- (rollReplacement); an attachment that no longer fits is refitted
+-- (applyEdit) and comes new or used too, and a weaker medium tractor's
+-- implements are changed (226). Returns whether it's new.
+function TheContractorFarmerFleet.replaceMachine(farmer, machine, catalog, acres, random, isOut)
+    local F = TheContractorFarmerFleet
+    local xmlFilename = machine.xmlFilename
+    if not machine.edited then
+        local model
+        if machine.attachedTo ~= nil then
+            local parent = F.getMachine(farmer, machine.attachedTo)
+            model = parent ~= nil and F.pickAttachmentModel(catalog, parent.xmlFilename, random) or nil
+        else
+            model = F.pickModel(catalog, machine.role, random, farmer)
+        end
+        xmlFilename = model ~= nil and model.xmlFilename or xmlFilename
+    end
+    local refitted = nil
+    if machine.attachedTo ~= nil then
+        F.renew(machine, xmlFilename, random)
+    else
+        refitted = F.applyEdit(farmer, machine, xmlFilename, catalog, random)
+    end
+    local isNew = F.rollReplacement(machine, acres, random)
+    if refitted ~= nil then
+        refitted.edited = nil
+        F.rollReplacement(refitted, acres, random)
+    end
+    if machine.role == ROLE.MEDIUM_TRACTOR then
+        F.enforceManifest(farmer, catalog, random, isOut)
+    end
+    for _, other in ipairs(farmer.machines) do
+        F.ensureAge(other, acres, random)
+    end
+    return isNew
+end
+
+-- A month gone by for one farmer's fleet (period: the month that's ended).
+-- Every machine is a month older; one that works that month (worksIn) and
+-- isn't out gains its hours (getMonthlyHours, times HOURS_VARIATION), as
+-- one that's out gains the hours its vehicle runs (onVehicleGone). Then
+-- each machine at its replacement point that isn't out (isOut, as
+-- isAnyOut: a machine travels with its attachment) is replaced; one that's
+-- out waits for a month it's home. Returns the replaced machines'
+-- { machine, oldXmlFilename, isNew }.
+function TheContractorFarmerFleet.ageFleet(farmer, period, acres, catalog, random, isOut)
+    local F = TheContractorFarmerFleet
+    for _, machine in ipairs(farmer.machines or {}) do
+        machine.ageMonths = (machine.ageMonths or 0) + 1
+        if F.worksIn(machine.role, period) and (isOut == nil or not isOut(farmer, machine)) then
+            machine.hours = (machine.hours or 0) +
+                F.getMonthlyHours(machine.role, acres) * rollBetween(F.HOURS_VARIATION, random)
+        end
+    end
+    local replaced = {}
+    for _, machine in ipairs(F.copy(farmer.machines or {})) do
+        if (machine.hours or 0) >= F.getReplaceHours(machine.role) and (isOut == nil or not isOut(farmer, machine)) then
+            local oldXmlFilename = machine.xmlFilename
+            local isNew = F.replaceMachine(farmer, machine, catalog, acres, random, isOut)
+            table.insert(replaced, { machine = machine, oldXmlFilename = oldXmlFilename, isNew = isNew })
+        end
+    end
+    return replaced
+end
+
+-- The month that's just ended, given the one that's begun.
+function TheContractorFarmerFleet.getEndedPeriod(period)
+    return ((period or 1) - 2) % 12 + 1
+end
+
+-- Server: a month's gone by (TheContractorFarmers' PERIOD_CHANGED): every
+-- fleet ages (ageFleet), and clients are sent every fleet (their hours).
+function TheContractorFarmerFleet.onMonthPassed()
+    local F = TheContractorFarmerFleet
+    local tc = g_currentMission.TheContractor
+    if tc.Farmers == nil or not tc.Farmers:hasGenerated() or not g_currentMission:getIsServer() then
+        return
+    end
+    local period = F.getEndedPeriod(g_currentMission.environment.currentPeriod)
+    local land = TheContractorFarmers.getLand()
+    local catalog = F.buildCatalog()
+    for _, farmer in ipairs(tc.Farmers:getFarmers()) do
+        local replaced = F.ageFleet(farmer, period, TheContractorFarmers.getAcres(farmer, land), catalog, math.random,
+            F.isAnyOut)
+        for _, entry in ipairs(replaced) do
+            TCLog.info("TheContractor: farmer #%d replaced their %s (machine %d): %s -> %s, %s (%.1f h)", farmer.id,
+                tostring(entry.machine.role), entry.machine.id, entry.oldXmlFilename, entry.machine.xmlFilename,
+                entry.isNew and "new" or "used", entry.machine.hours)
+        end
+        tc.Farmers:onFleetChanged(farmer.id)
+        if g_server ~= nil then
+            g_server:broadcastEvent(TCFarmerFleetEvent.new(farmer))
+        end
+    end
+end
+
+-- Server: tcDebug fleetAge. A farmer's fleet aged by months, from this
+-- month on, as each month's end does (replacing what reaches its point),
+-- and clients told. Returns the replaced machines (ageFleet's).
+function TheContractorFarmerFleet.ageByMonths(farmer, months)
+    local F = TheContractorFarmerFleet
+    local tc = g_currentMission.TheContractor
+    local acres = TheContractorFarmers.getAcres(farmer, TheContractorFarmers.getLand())
+    local catalog = F.buildCatalog()
+    local current = g_currentMission.environment.currentPeriod or 1
+    local replaced = {}
+    for month = 1, months do
+        local period = (current - 1 + month - 1) % 12 + 1
+        for _, entry in ipairs(F.ageFleet(farmer, period, acres, catalog, math.random, F.isAnyOut)) do
+            table.insert(replaced, entry)
+        end
+    end
+    tc.Farmers:onFleetChanged(farmer.id)
+    if g_server ~= nil then
+        g_server:broadcastEvent(TCFarmerFleetEvent.new(farmer))
+    end
+    return replaced
+end
+
+-- Server: tcDebug fleetReplace. One machine replaced now, as at its
+-- point; nil and why when it can't be.
+function TheContractorFarmerFleet.forceReplace(farmer, machineId)
+    local F = TheContractorFarmerFleet
+    local machine = F.getMachine(farmer, machineId)
+    if machine == nil then
+        return nil, "noMachine"
+    end
+    if F.isAnyOut(farmer, machine) then
+        return nil, "out"
+    end
+    local oldXmlFilename = machine.xmlFilename
+    local acres = TheContractorFarmers.getAcres(farmer, TheContractorFarmers.getLand())
+    local isNew = F.replaceMachine(farmer, machine, F.buildCatalog(), acres, math.random, F.isAnyOut)
+    g_currentMission.TheContractor.Farmers:onFleetChanged(farmer.id)
+    if g_server ~= nil then
+        g_server:broadcastEvent(TCFarmerFleetEvent.new(farmer))
+    end
+    return { machine = machine, oldXmlFilename = oldXmlFilename, isNew = isNew }
+end
+
+-- On the vehicle (229, server) -------------------------------------------------------------
+
+-- A fleet machine's hours and age written onto its vehicle as it arrives
+-- (RepairContracts' arrivals: a breakdown, a favour or a loan, and their
+-- attachments). The hours are written as loading, which ADS lets through
+-- (as 135's lots, TCADSUsedLots). A loan's vehicle is tagged, so the hours
+-- it runs come home onto the record when it's deleted (onVehicleGone).
+function TheContractorFarmerFleet.applyToVehicle(vehicle, farmerId, machineId, isLoan)
+    local tc = g_currentMission.TheContractor
+    local farmer = farmerId ~= nil and tc.Farmers ~= nil and tc.Farmers:getPerson(farmerId) or nil
+    local machine = TheContractorFarmerFleet.getMachine(farmer, machineId)
+    if vehicle == nil or machine == nil then
+        return
+    end
+    if machine.hours ~= nil and vehicle.setOperatingTime ~= nil then
+        vehicle:setOperatingTime(machine.hours * 3600000, true)
+    end
+    if machine.ageMonths ~= nil then
+        vehicle.age = machine.ageMonths
+    end
+    if isLoan then
+        vehicle.tcFleetMachine = { farmerId = farmerId, machineId = machineId,
+            startMs = vehicle.getOperatingTime ~= nil and vehicle:getOperatingTime() or 0 }
+    end
+end
+
+-- A tagged vehicle's hours since it arrived, onto its record, and the tag
+-- gone. Returns the hours added.
+function TheContractorFarmerFleet.onVehicleGone(vehicle)
+    local tag = vehicle ~= nil and vehicle.tcFleetMachine or nil
+    if tag == nil then
+        return 0
+    end
+    vehicle.tcFleetMachine = nil
+    local tc = g_currentMission.TheContractor
+    local farmer = tc.Farmers ~= nil and tc.Farmers:getPerson(tag.farmerId) or nil
+    local machine = TheContractorFarmerFleet.getMachine(farmer, tag.machineId)
+    local nowMs = vehicle.getOperatingTime ~= nil and vehicle:getOperatingTime() or 0
+    local hours = math.max(0, nowMs - tag.startMs) / 3600000
+    if machine ~= nil and hours > 0 then
+        machine.hours = (machine.hours or 0) + hours
+    end
+    return hours
 end
 
 -- Server: a farm's edit of a farmer's machine, applied and sent to every
@@ -1216,6 +1558,8 @@ function TheContractorFarmerFleet.editMachine(farmId, personId, machineId, xmlFi
             tostring(machine.role), machineId, machine.xmlFilename, xmlFilename)
         local repicked = F.applyEdit(person, machine, xmlFilename, catalog, math.random)
         repickedId = repicked ~= nil and repicked.id or nil
+        -- 229: the player's choice, kept when the farmer replaces it.
+        machine.edited = true
         -- 226: a weaker medium tractor: the implements it can't pull become
         -- ones it can (those not out; the rest at the next setup).
         if machine.role == ROLE.MEDIUM_TRACTOR then
@@ -1223,6 +1567,11 @@ function TheContractorFarmerFleet.editMachine(farmId, personId, machineId, xmlFi
             if changed > 0 then
                 TCLog.info("TheContractor: farmer #%d's new medium tractor changed %d implement(s)", personId, changed)
             end
+        end
+        -- 229: the changed machines' hours and age.
+        local acres = TheContractorFarmers.getAcres(person, TheContractorFarmers.getLand())
+        for _, other in ipairs(person.machines) do
+            F.ensureAge(other, acres, math.random)
         end
         farmers:onFleetChanged(personId)
         if g_server ~= nil then
@@ -1253,6 +1602,9 @@ function TheContractorFarmerFleet.writeStream(streamId, machines)
         streamWriteString(streamId, machine.role or "")
         streamWriteString(streamId, machine.xmlFilename)
         streamWriteInt32(streamId, machine.attachedTo or 0)
+        -- 229: its hours and age, -1 for none.
+        streamWriteFloat32(streamId, machine.hours or -1)
+        streamWriteInt32(streamId, machine.ageMonths or -1)
     end
 end
 
@@ -1270,6 +1622,10 @@ function TheContractorFarmerFleet.readStream(streamId)
         machine.xmlFilename = streamReadString(streamId)
         local attachedTo = streamReadInt32(streamId)
         machine.attachedTo = attachedTo ~= 0 and attachedTo or nil
+        local hours = streamReadFloat32(streamId)
+        machine.hours = hours >= 0 and hours or nil
+        local ageMonths = streamReadInt32(streamId)
+        machine.ageMonths = ageMonths >= 0 and ageMonths or nil
         table.insert(machines, machine)
     end
     return machines
@@ -1348,7 +1704,6 @@ local getModelName = TheContractorFarmerFleet.getModelName
 -- tcFarmer fleet [farmer]: each farmer's machines.
 function TheContractorFarmerFleet.getListText(wanted)
     local tc = g_currentMission.TheContractor
-    local environment = g_currentMission.environment
     local land = TheContractorFarmers.getLand()
     local lines = {}
     for _, farmer in ipairs(tc.Farmers:getFarmers()) do
@@ -1358,12 +1713,13 @@ function TheContractorFarmerFleet.getListText(wanted)
                 farmer.yardFarmlandId ~= nil and ("yard " .. farmer.yardFarmlandId) or "no yard",
                 #(farmer.machines or {})))
             for _, machine in ipairs(farmer.machines or {}) do
-                local hours = TheContractorFarmerFleet.getHours(machine, environment.currentMonotonicDay,
-                    environment.daysPerPeriod)
-                table.insert(lines, string.format("  %d %s: %s%s%s%s", machine.id, tostring(machine.role),
+                local hours = TheContractorFarmerFleet.getHours(machine)
+                table.insert(lines, string.format("  %d %s: %s%s%s%s%s%s", machine.id, tostring(machine.role),
                     getModelName(machine.xmlFilename),
                     machine.attachedTo ~= nil and (", on " .. machine.attachedTo) or "",
-                    hours ~= nil and string.format(", %.0f h", hours) or "",
+                    hours ~= nil and string.format(", %.1f h", hours) or "",
+                    machine.ageMonths ~= nil and string.format(", %d month(s) old", machine.ageMonths) or "",
+                    machine.edited and ", chosen model" or "",
                     TheContractorFarmerFleet.isMachineOut(farmer.id, machine.id) and ", out now" or ""))
             end
         end

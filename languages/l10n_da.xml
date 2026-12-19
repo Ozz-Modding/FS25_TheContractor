@@ -606,6 +606,8 @@
 		<text name="tc_fleetDialog_borrow" text="Lån"/>
 		<text name="tc_fleetDialog_borrowed" text="Lånt"/>
 		<text name="tc_fleetDialog_dueBack" text="Tilbage senest"/>
+		<text name="tc_fleetDialog_hours" text="Timer"/>
+		<text name="tc_fleetDialog_age" text="Alder"/>
 		<text name="tc_fleetDialog_goodwill" text="Din goodwill"/>
 		<text name="tc_goodwill_balanceNeighbour" text="%s, nabo"/>
 		<text name="tc_goodwill_dayOne" text="%s dag: %s goodwill, tilbage senest %s"/>
@@ -2985,9 +2987,11 @@
 		<text name="tc_help_farmerMachines_title" text="Landmandsmaskiner" />
 		<text name="tc_help_farmerMachines_1" text="Hver landmand har sine egne maskiner: traktorer, en mejetærsker og skærebord, en trailer, og med en gårdsplads en teleskoplæsser og ballegaffel. De kommer kun ud, når et job har brug for dem, og det er den samme maskine hver gang, lidt ældre." />
 		<text name="tc_help_farmerMachines_2_title" text="Ændring af deres modeller" />
-		<text name="tc_help_farmerMachines_2" text="Maskiner på en landmand i fanen Personer giver dig mulighed for at ændre modellen for hver af deres maskiner. En ny model er en ny maskine, uden alder." />
+		<text name="tc_help_farmerMachines_2" text="Maskiner på en landmand i fanen Personer giver dig mulighed for at ændre modellen for hver af deres maskiner. En ny model er en ny maskine med et par timer på tælleren." />
 		<text name="tc_help_farmerMachines_3_title" text="Hvor du ser dem" />
 		<text name="tc_help_farmerMachines_3" text="En landmands maskine går i stykker, skal have monteret en del, løber tør for diesel eller lånes ud til dig til et job i deres have. Mens en er ude, kan ingen andre bede om den." />
+		<text name="tc_help_farmerMachines_4_title" text="Slid og udskiftning"/>
+		<text name="tc_help_farmerMachines_4" text="Deres maskiner får timer på i de måneder, de arbejder (traktorer hele året, mejetærskeren i høsten, jordbehandlings- og græsmaskiner i deres sæson), og bliver ældre hver måned. Når en maskine er slidt op, udskifter landmanden den med en ny eller brugt, samme model hvis du valgte den. Maskiner viser hver maskines timer og alder."/>
 		<text name="tc_help_yardJobs_title" text="Hjælp til en landmand" />
 		<text name="tc_help_yardJobs_1" text="Nogle landmænd beder dig om hjælp til noget andet end markarbejde. Disse ting kan du altid selv klare." />
 		<text name="tc_help_yardJobs_2_title" text="Baller til gården" />

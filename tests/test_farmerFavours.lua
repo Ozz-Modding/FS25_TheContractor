@@ -573,7 +573,6 @@ test("a favour: the farmer's machine in their yard, one part, the farmer the cus
     assertTrue(TheContractorRepairContracts.isFavourJob(job))
     assertTrue(TheContractorRepairContracts.isContractVehicle(vehicle))
     assertEquals(machine.hours, 2400, "aged by ADS's quote")
-    assertEquals(machine.hoursDay, world.today)
 end)
 
 test("a machine without one of the parts gets the other; with neither, no favour", function()

@@ -607,6 +607,8 @@
 		<text name="tc_fleetDialog_borrow" text="Borrow"/>
 		<text name="tc_fleetDialog_borrowed" text="Borrowed"/>
 		<text name="tc_fleetDialog_dueBack" text="Due back"/>
+		<text name="tc_fleetDialog_hours" text="Hours"/>
+		<text name="tc_fleetDialog_age" text="Age"/>
 		<text name="tc_fleetDialog_goodwill" text="Your goodwill"/>
 		<text name="tc_goodwill_balanceNeighbour" text="%s, neighbour"/>
 		<text name="tc_goodwill_dayOne" text="%s day: %s goodwill, back by %s"/>
@@ -2995,9 +2997,11 @@
 		<text name="tc_help_farmerMachines_title" text="Farmers' machines"/>
 		<text name="tc_help_farmerMachines_1" text="Every farmer has their own machines: tractors, a combine and header, a trailer, and with a yard a telehandler and bale fork. They only come out when a job needs them, and it's the same machine every time, a little older."/>
 		<text name="tc_help_farmerMachines_2_title" text="Changing their models"/>
-		<text name="tc_help_farmerMachines_2" text="Machines on a farmer in the People tab lets you change the model for each of their machines. A new model is a new machine, with no age."/>
+		<text name="tc_help_farmerMachines_2" text="Machines on a farmer in the People tab lets you change the model for each of their machines. A new model is a new machine, with a few hours on the clock."/>
 		<text name="tc_help_farmerMachines_3_title" text="Where you'll see them"/>
 		<text name="tc_help_farmerMachines_3" text="A farmer's machine breaks down, needs a part fitted, runs out of diesel, or is lent to you for a job in their yard. While one is out, nobody else can ask for it."/>
+		<text name="tc_help_farmerMachines_4_title" text="Wear and replacement"/>
+		<text name="tc_help_farmerMachines_4" text="Their machines clock up hours in the months they work (tractors all year, a combine at harvest, tillage and grass machines in their seasons) and get older every month. Once a machine's worn out, the farmer replaces it with a new or used one, the same model if you chose it. Machines shows each one's hours and age."/>
 		<text name="tc_help_yardJobs_title" text="Helping a farmer out"/>
 		<text name="tc_help_yardJobs_1" text="Some farmers call on you for a hand with something other than fieldwork. These are always yours to do yourself."/>
 		<text name="tc_help_yardJobs_2_title" text="Bales to the yard"/>

@@ -606,6 +606,8 @@
 		<text name="tc_fleetDialog_borrow" text="Låna"/>
 		<text name="tc_fleetDialog_borrowed" text="Lånad"/>
 		<text name="tc_fleetDialog_dueBack" text="Åter senast"/>
+		<text name="tc_fleetDialog_hours" text="Drifttimmar"/>
+		<text name="tc_fleetDialog_age" text="Ålder"/>
 		<text name="tc_fleetDialog_goodwill" text="Din goodwill"/>
 		<text name="tc_goodwill_balanceNeighbour" text="%s, granne"/>
 		<text name="tc_goodwill_dayOne" text="%s dag: %s goodwill, åter senast %s"/>
@@ -2985,9 +2987,11 @@
 		<text name="tc_help_farmerMachines_title" text="Bondens maskiner" />
 		<text name="tc_help_farmerMachines_1" text="Varje bonde har sina egna maskiner: traktorer, en skördetröska och skärbord, en släpvagn, och med en gård en teleskoplastare och balgaffel. De kommer bara ut när ett jobb behöver dem, och det är samma maskin varje gång, lite äldre." />
 		<text name="tc_help_farmerMachines_2_title" text="Ändra deras modeller" />
-		<text name="tc_help_farmerMachines_2" text="Maskiner på en bonde i fliken Personer låter dig ändra modell för var och en av deras maskiner. En ny modell är en ny maskin, utan ålder." />
+		<text name="tc_help_farmerMachines_2" text="Maskiner på en bonde i fliken Personer låter dig ändra modell för var och en av deras maskiner. En ny modell är en ny maskin, med några timmar på mätaren." />
 		<text name="tc_help_farmerMachines_3_title" text="Var du ser dem" />
 		<text name="tc_help_farmerMachines_3" text="En bondes maskin går sönder, behöver monteras, får slut på diesel eller lånas ut till dig för ett jobb på deras gård. Medan en är ute kan ingen annan be om den." />
+		<text name="tc_help_farmerMachines_4_title" text="Slitage och utbyte"/>
+		<text name="tc_help_farmerMachines_4" text="Deras maskiner drar på sig timmar de månader de arbetar (traktorer hela året, skördetröskan vid skörd, jordbearbetnings- och vallmaskiner under sin säsong) och blir äldre varje månad. När en maskin är utsliten byter bonden ut den mot en ny eller begagnad, samma modell om du valde den. Maskiner visar varje maskins timmar och ålder."/>
 		<text name="tc_help_yardJobs_title" text="Hjälpa en bonde" />
 		<text name="tc_help_yardJobs_1" text="Vissa bönder ber dig om hjälp med något annat än fältarbete. Dessa är alltid dina att göra själv." />
 		<text name="tc_help_yardJobs_2_title" text="Balar till gården" />

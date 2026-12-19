@@ -606,6 +606,8 @@
 		<text name="tc_fleetDialog_borrow" text="Pedir emprestado"/>
 		<text name="tc_fleetDialog_borrowed" text="Emprestada"/>
 		<text name="tc_fleetDialog_dueBack" text="Devolver a"/>
+		<text name="tc_fleetDialog_hours" text="Horas"/>
+		<text name="tc_fleetDialog_age" text="Idade"/>
 		<text name="tc_fleetDialog_goodwill" text="A sua boa vontade"/>
 		<text name="tc_goodwill_balanceNeighbour" text="%s, vizinho"/>
 		<text name="tc_goodwill_dayOne" text="%s dia: %s de boa vontade, devolver a %s"/>
@@ -2985,9 +2987,11 @@
 		<text name="tc_help_farmerMachines_title" text="Máquinas dos agricultores" />
 		<text name="tc_help_farmerMachines_1" text="Cada agricultor tem suas próprias máquinas: tratores, uma colheitadeira com plataforma de corte, um reboque e, com um pátio, um manipulador telescópico e um garfo para fardos. Elas só são usadas quando necessário para o trabalho, e é sempre a mesma máquina, um pouco mais antiga." />
 		<text name="tc_help_farmerMachines_2_title" text="Alterando os modelos" />
-		<text name="tc_help_farmerMachines_2" text="As máquinas de um agricultor na separador Pessoas permitem que você altere o modelo de cada uma de suas máquinas. Um novo modelo é uma máquina nova, sem idade definida." />
+		<text name="tc_help_farmerMachines_2" text="As máquinas de um agricultor na separador Pessoas permitem que você altere o modelo de cada uma de suas máquinas. Um novo modelo é uma máquina nova, com poucas horas de uso." />
 		<text name="tc_help_farmerMachines_3_title" text="Onde você as encontrará" />
 		<text name="tc_help_farmerMachines_3" text="A máquina de um agricultor quebra, precisa de uma peça instalada, fica sem diesel ou é emprestada a você para um trabalho em sua propriedade. Enquanto uma estiver em uso, ninguém mais poderá solicitá-la." />
+		<text name="tc_help_farmerMachines_4_title" text="Desgaste e substituição"/>
+		<text name="tc_help_farmerMachines_4" text="As suas máquinas acumulam horas nos meses em que trabalham (os tratores todo o ano, a ceifeira na colheita, as de mobilização e de forragem na sua época) e envelhecem todos os meses. Quando uma máquina está gasta, o agricultor substitui-a por uma nova ou usada, do mesmo modelo se foi você a escolhê-lo. Máquinas mostra as horas e a idade de cada uma."/>
 		<text name="tc_help_yardJobs_title" text="Ajudando um agricultor" />
 		<text name="tc_help_yardJobs_1" text="Alguns agricultores pedem sua ajuda com algo além do trabalho no campo. Essas tarefas são sempre suas para serem feitas por você." />
 		<text name="tc_help_yardJobs_2_title" text="Fardos no pátio" />

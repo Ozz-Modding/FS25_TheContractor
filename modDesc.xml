@@ -828,6 +828,10 @@ Credits:
                     <title text="$l10n_tc_help_farmerMachines_3_title"/>
                     <text text="$l10n_tc_help_farmerMachines_3"/>
                 </paragraph>
+                <paragraph>
+                    <title text="$l10n_tc_help_farmerMachines_4_title"/>
+                    <text text="$l10n_tc_help_farmerMachines_4"/>
+                </paragraph>
             </page>
             <page title="$l10n_tc_help_yardJobs_title" iconSliceId="tcHelpIcons.yardJobs">
                 <paragraph>

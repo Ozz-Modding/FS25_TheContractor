@@ -956,7 +956,6 @@ end
 -- attachment } when it's a farmer's own machine (its seed and age, and its
 -- attachment's getAttachmentArrival), else nil.
 function TheContractorRepairContracts:queueBreakdownArrival(farmId, spot, model, fieldService, severity, owned)
-    local environment = g_currentMission.environment
     local entry = {
         farmId = farmId,
         fieldId = spot.fieldId,
@@ -978,8 +977,7 @@ function TheContractorRepairContracts:queueBreakdownArrival(farmId, spot, model,
         entry.farmerId = owned.farmer.id
         entry.machineId = owned.machine.id
         entry.seed = owned.machine.seed
-        entry.operatingHours = TheContractorFarmerFleet.getHours(owned.machine, environment.currentMonotonicDay,
-            environment.daysPerPeriod)
+        entry.operatingHours = TheContractorFarmerFleet.getHours(owned.machine)
         entry.attachment = owned.attachment
     end
     table.insert(self.arrivals, entry)
@@ -1008,8 +1006,7 @@ function TheContractorRepairContracts:queueFavourArrival(farmId, farmer, machine
         xmlFilename = model.xmlFilename,
         severity = TheContractorFarmerFavours.SEVERITY,
         seed = machine.seed,
-        operatingHours = TheContractorFarmerFleet.getHours(machine, environment.currentMonotonicDay,
-            environment.daysPerPeriod),
+        operatingHours = TheContractorFarmerFleet.getHours(machine),
         attachment = attachment,
         queuedDay = environment.currentMonotonicDay,
         attempts = 0,
@@ -1505,6 +1502,8 @@ function TheContractorRepairContracts:onArrivalLoaded(vehicles, loadingState, ar
         self:retryArrival(entry, zone, "loadFailed")
         return
     end
+    -- 229: a farmer's machine comes with its hours and age.
+    TheContractorFarmerFleet.applyToVehicle(vehicle, entry.farmerId, entry.machineId, entry.loan == true)
     if entry.loan then
         -- 124: hitched up and handed to its job, nothing for ADS to do.
         self:loadAttachment(entry, vehicle, function(attachment)
@@ -1622,6 +1621,10 @@ function TheContractorRepairContracts:onAttachmentLoaded(vehicles, loadingState,
         attachment:delete()
         attachment = nil
     end
+    if attachment ~= nil and entry.attachment ~= nil then
+        TheContractorFarmerFleet.applyToVehicle(attachment, entry.farmerId, entry.attachment.machineId,
+            entry.loan == true)
+    end
     args.done(attachment)
 end
 
@@ -1735,6 +1738,8 @@ end
 
 function TheContractorRepairContracts.deleteVehicle(vehicle)
     if vehicle ~= nil and not vehicle.isDeleted then
+        -- 229: a lent machine's hours home onto its farmer's record.
+        TheContractorFarmerFleet.onVehicleGone(vehicle)
         vehicle:delete()
     end
 end

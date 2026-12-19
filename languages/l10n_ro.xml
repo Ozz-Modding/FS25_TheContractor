@@ -606,6 +606,8 @@
 		<text name="tc_fleetDialog_borrow" text="Împrumută"/>
 		<text name="tc_fleetDialog_borrowed" text="Împrumutat"/>
 		<text name="tc_fleetDialog_dueBack" text="De returnat pe"/>
+		<text name="tc_fleetDialog_hours" text="Ore"/>
+		<text name="tc_fleetDialog_age" text="Vechime"/>
 		<text name="tc_fleetDialog_goodwill" text="Bunăvoința ta"/>
 		<text name="tc_goodwill_balanceNeighbour" text="%s, vecin"/>
 		<text name="tc_goodwill_dayOne" text="%s zi: %s bunăvoință, înapoi până pe %s"/>
@@ -2985,9 +2987,11 @@
 		<text name="tc_help_farmerMachines_title" text="Mașinile fermierilor" />
 		<text name="tc_help_farmerMachines_1" text="Fiecare fermier are propriile mașini: tractoare, o combină și o combină, o remorcă și, la o curte, un încărcător telescopic și o furcă pentru baloți. Acestea ies doar atunci când este nevoie de o lucrare și este aceeași mașină de fiecare dată, puțin mai veche." />
 		<text name="tc_help_farmerMachines_2_title" text="Schimbarea modelelor" />
-		<text name="tc_help_farmerMachines_2" text="Mașinile de pe un fermier din fila Persoane vă permit să schimbați modelul pentru fiecare dintre mașinile sale. Un model nou este o mașină nouă, fără vârstă." />
+		<text name="tc_help_farmerMachines_2" text="Mașinile de pe un fermier din fila Persoane vă permit să schimbați modelul pentru fiecare dintre mașinile sale. Un model nou este o mașină nouă, cu câteva ore de funcționare." />
 		<text name="tc_help_farmerMachines_3_title" text="Unde le veți vedea" />
 		<text name="tc_help_farmerMachines_3" text="Mașina unui fermier se defectează, necesită montarea unei piese, rămâne fără motorină sau vă este împrumutată pentru o lucrare în curtea sa. Cât timp una este plecată, nimeni altcineva nu o poate cere." />
+		<text name="tc_help_farmerMachines_4_title" text="Uzură și înlocuire"/>
+		<text name="tc_help_farmerMachines_4" text="Mașinile lor adună ore în lunile în care lucrează (tractoarele tot anul, combina la recoltat, utilajele de lucrat solul și de fân în sezonul lor) și îmbătrânesc în fiecare lună. Când o mașină e uzată, fermierul o înlocuiește cu una nouă sau second-hand, același model dacă l-ați ales dvs. Mașini arată orele și vechimea fiecăreia."/>
 		<text name="tc_help_yardJobs_title" text="Ajutând un fermier" />
 		<text name="tc_help_yardJobs_1" text="Unii fermieri vă cer ajutor cu altceva decât munca pe câmp. Acestea sunt întotdeauna ale dumneavoastră și le puteți face singuri." />
 		<text name="tc_help_yardJobs_2_title" text="Baloturi la curte" />

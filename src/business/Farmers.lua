@@ -34,10 +34,10 @@
 -- 116, 121: a farmer's machines (machines, their fleet, made by
 -- TheContractorFarmerFleet when they're set up and whenever land or a yard
 -- changes hands) are kept on their record: { id, role, attachedTo,
--- xmlFilename, seed, hours, hoursDay, hoursPerMonth, fitted = { [part] =
+-- xmlFilename, seed, hours, ageMonths, edited, fitted = { [part] =
 -- day } }. Saved here; 122 streams each machine's id, role, xmlFilename and
--- attachedTo (TheContractorFarmerFleet.writeStream), the rest stays on the
--- server.
+-- attachedTo (TheContractorFarmerFleet.writeStream), and 229 its hours and
+-- age; the rest stays on the server.
 --
 -- 113: each farmer also has a pay habit (PAY_HABITS), rolled as they're
 -- made and never shown or streamed: it only changes how their invoices
@@ -736,11 +736,21 @@ end
 function TheContractorFarmers:startListening()
     if g_currentMission:getIsServer() then
         g_messageCenter:subscribe(MessageType.FARMLAND_OWNER_CHANGED, self.onFarmlandOwnerChanged, self)
+        -- 229: the machines age.
+        g_messageCenter:subscribe(MessageType.PERIOD_CHANGED, self.onPeriodChanged, self)
     end
 end
 
 function TheContractorFarmers:stopListening()
     g_messageCenter:unsubscribe(MessageType.FARMLAND_OWNER_CHANGED, self)
+    g_messageCenter:unsubscribe(MessageType.PERIOD_CHANGED, self)
+end
+
+-- Server: a month's gone by (229).
+function TheContractorFarmers:onPeriodChanged()
+    if self.isSetUp then
+        TheContractorFarmerFleet.onMonthPassed()
+    end
 end
 
 function TheContractorFarmers:onFarmlandOwnerChanged(farmlandId, farmId, loadFromSavegame)
@@ -1080,8 +1090,10 @@ function TheContractorFarmers.loadMachines(xmlFile, personKey)
             xmlFilename = getXMLString(xmlFile, key .. "#xmlFilename"),
             seed = getXMLInt(xmlFile, key .. "#seed"),
             hours = getXMLFloat(xmlFile, key .. "#hours"),
-            hoursDay = getXMLInt(xmlFile, key .. "#hoursDay"),
-            hoursPerMonth = getXMLFloat(xmlFile, key .. "#hoursPerMonth") or 0,
+            -- 229 (nil before it: TheContractorFarmerFleet.ensureAge gives
+            -- one). 116's hoursDay and hoursPerMonth are no longer read.
+            ageMonths = getXMLInt(xmlFile, key .. "#ageMonths"),
+            edited = getXMLBool(xmlFile, key .. "#edited") == true or nil,
             fitted = {},
         }
         local fittedIndex = 0
@@ -1121,9 +1133,13 @@ function TheContractorFarmers.saveMachines(xmlFile, personKey, machines)
         setXMLInt(xmlFile, key .. "#seed", machine.seed)
         if machine.hours ~= nil then
             setXMLFloat(xmlFile, key .. "#hours", machine.hours)
-            setXMLInt(xmlFile, key .. "#hoursDay", machine.hoursDay or 0)
         end
-        setXMLFloat(xmlFile, key .. "#hoursPerMonth", machine.hoursPerMonth or 0)
+        if machine.ageMonths ~= nil then
+            setXMLInt(xmlFile, key .. "#ageMonths", machine.ageMonths)
+        end
+        if machine.edited then
+            setXMLBool(xmlFile, key .. "#edited", true)
+        end
         -- By part, so the save doesn't shuffle.
         local parts = {}
         for part in pairs(machine.fitted or {}) do
@@ -1481,6 +1497,76 @@ function TheContractorFarmers.registerConsoleCommands()
         description = "Each farmer's machines, or one farmer's",
         run = function(_, args)
             return TheContractorFarmerFleet.getListText(args[1] ~= nil and table.concat(args, " ") or nil)
+        end,
+    })
+
+    -- 229: ageing a fleet, for testing.
+    local function findFarmer(args, first, last)
+        local text = table.concat(args, " ", first, last)
+        local farmers = g_currentMission.TheContractor.Farmers
+        local id = tonumber(text)
+        for _, person in pairs(farmers.people) do
+            if not person.isOfficial and (person.id == id or string.lower(person.name) == string.lower(text)) then
+                return person, text
+            end
+        end
+        return nil, text
+    end
+    local function describeReplaced(entry)
+        return string.format("  machine %d (%s): %s -> %s, %s, %.1f h, %d month(s) old", entry.machine.id,
+            tostring(entry.machine.role), TheContractorFarmerFleet.getModelName(entry.oldXmlFilename),
+            TheContractorFarmerFleet.getModelName(entry.machine.xmlFilename), entry.isNew and "new" or "used",
+            entry.machine.hours or 0, entry.machine.ageMonths or 0)
+    end
+    TCConsole.register("debug", "fleetAge", {
+        args = "<farmer> [months]",
+        description = "Age a farmer's machines by months (1 by default), replacing any that wear out",
+        hints = { farmer = "a farmer's id or full name (tcFarmer list)" },
+        run = function(_, args)
+            if #args == 0 then
+                return false
+            end
+            local months = #args > 1 and tonumber(args[#args]) or nil
+            local last = months ~= nil and #args - 1 or #args
+            months = months or 1
+            if months < 1 or months ~= math.floor(months) then
+                return false
+            end
+            local farmer, name = findFarmer(args, 1, last)
+            if farmer == nil then
+                return string.format("No farmer called %s (tcFarmer list lists them).", name)
+            end
+            local replaced = TheContractorFarmerFleet.ageByMonths(farmer, months)
+            local lines = { string.format("%s's machines aged %d month(s); %d replaced%s", farmer.name, months,
+                #replaced, #replaced > 0 and ":" or ".") }
+            for _, entry in ipairs(replaced) do
+                table.insert(lines, describeReplaced(entry))
+            end
+            table.insert(lines, "tcFarmer fleet shows their hours and ages.")
+            return table.concat(lines, "\n")
+        end,
+    })
+    TCConsole.register("debug", "fleetReplace", {
+        args = "<farmer> <machine>",
+        description = "Make a farmer replace one of their machines now, as if it had worn out",
+        hints = { farmer = "a farmer's id or full name (tcFarmer list)",
+            machine = "a machine's id (tcFarmer fleet)" },
+        run = function(_, args)
+            local machineId = tonumber(args[#args])
+            if #args < 2 or machineId == nil then
+                return false
+            end
+            local farmer, name = findFarmer(args, 1, #args - 1)
+            if farmer == nil then
+                return string.format("No farmer called %s (tcFarmer list lists them).", name)
+            end
+            local entry, problem = TheContractorFarmerFleet.forceReplace(farmer, machineId)
+            if entry == nil then
+                return problem == "out" and string.format("%s's machine %d is out; try again once it's home.",
+                    farmer.name, machineId) or
+                    string.format("%s has no machine %d (tcFarmer fleet lists them).", farmer.name, machineId)
+            end
+            return string.format("%s replaced:\n%s", farmer.name, describeReplaced(entry))
         end,
     })
 

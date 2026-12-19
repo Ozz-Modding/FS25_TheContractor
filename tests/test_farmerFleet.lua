@@ -350,8 +350,10 @@ test("every farmer: a small and a medium tractor, a combine with its header and 
     local header = TheContractorFarmerFleet.getAttachment(farmer, combine)
     assertEquals(header.role, "header")
     assertEquals(header.xmlFilename, "grainHeader.xml")
-    assertEquals(header.hoursPerMonth, 0, "it doesn't drive")
-    assertTrue(combine.hoursPerMonth > 0)
+    -- 229: every machine, the header too, has hours and an age.
+    assertNear(header.hours, 11.2, 0.001, "4-12 h at 0.9")
+    assertTrue(header.ageMonths > 0)
+    assertNear(combine.hours, 11.2, 0.001)
     assertTrue(combine.seed ~= nil)
 
     assertEquals(TheContractorFarmerFleet.ensureFleets({ farmer }, world.land, TheContractorFarmerFleet.buildCatalog(),
@@ -432,15 +434,14 @@ test("116's machines get a role from their category, keep everything, and new on
     local world = setup()
     addStore(world)
     local farmer = world:addFarmer(1, 40, nil, {
-        { id = 1, xmlFilename = "small.xml", seed = 5, hours = 2000, hoursDay = 3, hoursPerMonth = 30,
-            fitted = { battery = 4 } },
+        { id = 1, xmlFilename = "small.xml", seed = 5, hours = 20, fitted = { battery = 4 } },
         { id = 5, xmlFilename = "large.xml", seed = 6, fitted = {} },
         { id = 3, xmlFilename = "gone.xml", seed = 7, fitted = {} },
     })
     TheContractorFarmerFleet.ensureFleets({ farmer }, world.land, TheContractorFarmerFleet.buildCatalog(), always(0.9))
     local small = TheContractorFarmerFleet.getMachine(farmer, 1)
     assertEquals(small.role, "smallTractor")
-    assertEquals(small.hours, 2000)
+    assertEquals(small.hours, 20, "229: ADS's hours under its point kept")
     assertEquals(small.fitted.battery, 4)
     assertEquals(TheContractorFarmerFleet.getMachine(farmer, 5).role, "largeTractor", "kept though not top 10%")
     assertEquals(TheContractorFarmerFleet.getMachine(farmer, 3).role, "mediumTractor", "a model that's gone")
@@ -494,13 +495,10 @@ end)
 
 -- Hours and footprint ---------------------------------------------------------------------
 
-test("a machine's hours: none until ADS ages it, then a month's work for every month", function()
+test("a machine's hours are its record's", function()
     setup()
-    local machine = { hoursPerMonth = 40 }
-    assertEquals(TheContractorFarmerFleet.getHours(machine, 10, 2), nil)
-    machine.hours, machine.hoursDay = 2400, 10
-    assertNear(TheContractorFarmerFleet.getHours(machine, 10, 2), 2400, 0.001)
-    assertNear(TheContractorFarmerFleet.getHours(machine, 16, 2), 2520, 0.001, "three months at 2 days each")
+    assertEquals(TheContractorFarmerFleet.getHours({}), nil)
+    assertEquals(TheContractorFarmerFleet.getHours({ hours = 7.5 }), 7.5)
 end)
 
 test("a machine and its attachment take the ground of both, its centre moved forward", function()
@@ -649,8 +647,8 @@ test("122: a changed machine is a new one under the same id; a header that still
     local world = setupEdit()
     local F = TheContractorFarmerFleet
     local small = world.small
-    small.hours, small.hoursDay, small.fitted = 2000, 4, { battery = 3 }
-    local id, seed, hoursPerMonth = small.id, small.seed, small.hoursPerMonth
+    small.hours, small.ageMonths, small.fitted = 20, 15, { battery = 3 }
+    local id, seed = small.id, small.seed
     local count = #world.farmer.machines
     math.randomseed(7)
 
@@ -658,10 +656,11 @@ test("122: a changed machine is a new one under the same id; a header that still
     assertEquals(small.xmlFilename, "small2.xml")
     assertEquals(small.id, id)
     assertTrue(small.seed ~= seed, "a new seed")
-    assertEquals(small.hours, nil, "no age: ADS ages it next time it's out")
-    assertEquals(small.hoursDay, nil)
+    -- 229: a fresh start age, and the player's choice kept.
+    assertTrue(small.hours >= 4 and small.hours <= 12, "a fresh 4-12 h")
+    assertTrue(small.ageMonths ~= 15)
+    assertTrue(small.edited)
     assertEquals(next(small.fitted), nil, "nothing fitted")
-    assertEquals(small.hoursPerMonth, hoursPerMonth)
     assertEquals(#world.farmer.machines, count, "nothing added or taken away")
     assertEquals(table.concat(world.fleetChanges, ","), "1")
     assertEquals(#world.results, 1)
@@ -674,12 +673,13 @@ test("122: a changed machine is a new one under the same id; a header that still
 
     -- A combine the grain header still fits keeps it as it was.
     local header = world.header
-    header.seed, header.hours = 77, 500
+    header.seed, header.hours, header.ageMonths = 77, 20, 30
     assertEquals(F.editMachine(1, 1, world.combine.id, "combine2.xml"), nil)
     assertEquals(world.combine.xmlFilename, "combine2.xml")
     assertEquals(header.xmlFilename, "grainHeader.xml")
     assertEquals(header.seed, 77)
-    assertEquals(header.hours, 500)
+    assertEquals(header.hours, 20)
+    assertEquals(header.ageMonths, 30)
     assertEquals(world.results[2].repickedId, nil)
 
     -- The same model again changes nothing.
@@ -694,7 +694,7 @@ test("122: a combine its header doesn't fit gets a new header, and the player's 
     local world = setupEdit()
     local F = TheContractorFarmerFleet
     local header = world.header
-    header.seed, header.hours, header.fitted = 77, 500, { knife = 2 }
+    header.seed, header.hours, header.ageMonths, header.fitted = 77, 20, 30, { knife = 2 }
     local headerId = header.id
 
     assertEquals(F.editMachine(1, 1, world.combine.id, "combine3.xml"), nil)
@@ -702,7 +702,8 @@ test("122: a combine its header doesn't fit gets a new header, and the player's 
     assertEquals(header.attachedTo, world.combine.id)
     assertEquals(header.xmlFilename, "ownHeader.xml")
     assertTrue(header.seed ~= 77)
-    assertEquals(header.hours, nil)
+    assertTrue(header.hours >= 4 and header.hours <= 12, "229: a fresh start age")
+    assertTrue(header.ageMonths ~= 30)
     assertEquals(next(header.fitted), nil)
     assertEquals(world.results[1].repickedId, headerId)
     assertEquals(world.events[2].repickedId, headerId)
@@ -777,7 +778,9 @@ test("122: an edited machine survives a save, and a joining client gets the flee
     local small = TheContractorFarmerFleet.getMachine(loaded:getPerson(1), world.small.id)
     assertEquals(small.xmlFilename, "small2.xml")
     assertEquals(small.seed, world.small.seed)
-    assertEquals(small.hours, nil)
+    assertNear(small.hours, world.small.hours, 0.001)
+    assertEquals(small.ageMonths, world.small.ageMonths)
+    assertEquals(small.edited, true, "229: the player's choice")
 
     local stream = world:newStream()
     farmers:writeInitialClientState(stream)
@@ -1140,13 +1143,229 @@ test("228: a card's link row: the machine an attachment's on, or what's on a mac
     assertEquals(TCFarmerFleetDialog.getLinkRow(world.farmer, world.small), nil)
 end)
 
-test("228: the list redraws when a machine's model or attachment changes, not otherwise", function()
+test("228: the list redraws when a machine's model, attachment, hours or age changes, not otherwise", function()
     local world = setupEdit()
     MessageDialog = { new = function(_, mt) return setmetatable({}, mt) end }
     world:load("src/gui/TCFarmerFleetDialog.lua")
     local before = TCFarmerFleetDialog.getFleetKey(world.farmer.machines)
-    world.small.hours = 50
-    assertEquals(TCFarmerFleetDialog.getFleetKey(world.farmer.machines), before, "its age is no news")
+    world.small.seed = 12345
+    world.small.fitted = { battery = 3 }
+    assertEquals(TCFarmerFleetDialog.getFleetKey(world.farmer.machines), before, "nothing it shows")
     world.small.xmlFilename = "small2.xml"
-    assertTrue(TCFarmerFleetDialog.getFleetKey(world.farmer.machines) ~= before)
+    local changed = TCFarmerFleetDialog.getFleetKey(world.farmer.machines)
+    assertTrue(changed ~= before)
+    -- 229: its hours and age are on the card's details.
+    world.small.hours = world.small.hours + 1
+    local hoursChanged = TCFarmerFleetDialog.getFleetKey(world.farmer.machines)
+    assertTrue(hoursChanged ~= changed)
+    world.small.ageMonths = world.small.ageMonths + 1
+    assertTrue(TCFarmerFleetDialog.getFleetKey(world.farmer.machines) ~= hoursChanged)
+end)
+
+-- Ageing (229) ---------------------------------------------------------------------------------
+
+local function fakeVehicle(hours)
+    local vehicle = { operatingTime = (hours or 0) * 3600000, age = 0 }
+    function vehicle:setOperatingTime(ms, isLoading)
+        self.operatingTime = ms
+        self.writtenAsLoading = isLoading
+    end
+    function vehicle:getOperatingTime()
+        return self.operatingTime
+    end
+    return vehicle
+end
+
+local function noneOut()
+    return false
+end
+
+test("229: a new fleet starts at 4-12 h with an age from its hours", function()
+    local world = setup()
+    addStore(world)
+    local farmer = world:addFarmer(1, 50)
+    TheContractorFarmerFleet.ensureFleets({ farmer }, world.land, TheContractorFarmerFleet.buildCatalog(), always(0.5))
+    for _, machine in ipairs(farmer.machines) do
+        assertNear(machine.hours, 8, 0.001, machine.role)
+        assertEquals(machine.ageMonths, TheContractorFarmerFleet.deriveAgeMonths(machine.role, 8, 50), machine.role)
+    end
+    local combine = TheContractorFarmerFleet.getMachinesByRole(farmer, "combine")[1]
+    local small = TheContractorFarmerFleet.getMachinesByRole(farmer, "smallTractor")[1]
+    assertEquals(small.ageMonths, 8, "1 h every month at the target acres")
+    assertEquals(combine.ageMonths, 12, "2 h in 4 months of the 12")
+end)
+
+test("229: an older record is given hours when it has none, 0 or more than its point; ours are kept", function()
+    setup()
+    local F = TheContractorFarmerFleet
+    local function aged(machine)
+        F.ensureAge(machine, 50, always(0.25))
+        return machine
+    end
+    assertNear(aged({ role = "smallTractor" }).hours, 6, 0.001, "none")
+    assertNear(aged({ role = "smallTractor", hours = 0 }).hours, 6, 0.001, "0")
+    assertNear(aged({ role = "combine", hours = 26 }).hours, 6, 0.001, "ADS's, past a combine's 25")
+    assertNear(aged({ role = "combine", hours = 24 }).hours, 24, 0.001, "ADS's, under it")
+    assertEquals(aged({ role = "combine", hours = 24 }).ageMonths, 36)
+    local new = { role = "smallTractor", hours = 0, ageMonths = 0 }
+    assertEquals(F.ensureAge(new, 50, always(0.25)), false, "a new replacement is ours")
+    assertEquals(new.hours, 0)
+    local worn = { role = "smallTractor", hours = 45, ageMonths = 60 }
+    assertEquals(F.ensureAge(worn, 50, always(0.25)), false, "past its point but out: replaced, not re-rolled")
+    assertEquals(worn.hours, 45)
+end)
+
+test("229: the months each role works, and its hours in one", function()
+    setup()
+    local F = TheContractorFarmerFleet
+    for period = 1, 12 do
+        assertTrue(F.worksIn("mediumTractor", period), "tractors every month")
+        assertTrue(F.worksIn("telehandler", period))
+        assertEquals(F.worksIn("combine", period), period >= 5 and period <= 8, "harvest: July to October")
+        assertEquals(F.worksIn("header", period), F.worksIn("combine", period))
+        assertEquals(F.worksIn("trailer", period), F.worksIn("combine", period))
+        assertEquals(F.worksIn("seedDrill", period), period == 1 or period == 2 or period == 7 or period == 8)
+        assertEquals(F.worksIn("baler", period), period >= 3 and period <= 6)
+    end
+    assertNear(F.getMonthlyHours("mediumTractor", 50), 1, 0.001, "the target acres")
+    assertNear(F.getMonthlyHours("mediumTractor", 40), 0.8, 0.001)
+    assertNear(F.getMonthlyHours("mediumTractor", 10), 0.5, 0.001, "held to half")
+    assertNear(F.getMonthlyHours("largeTractor", 200), 2.25, 0.001, "held to half as much again")
+    assertNear(F.getMonthlyHours("combine", 10), 2, 0.001, "only tractors go by acres")
+    assertNear(F.getMonthlyHours("telehandler", 200), 1.5, 0.001)
+    assertNear(F.getMonthlyHours("plough", 50), 1, 0.001)
+    assertEquals(F.getEndedPeriod(1), 12)
+    assertEquals(F.getEndedPeriod(6), 5)
+end)
+
+test("229: a month: everything a month older, hours only on what works then and isn't out", function()
+    local world = setupEdit()
+    local F = TheContractorFarmerFleet
+    local small, combine, header = world.small, world.combine, world.header
+    local medium = F.getMachinesByRole(world.farmer, "mediumTractor")[1]
+    local before = {}
+    for _, machine in ipairs(world.farmer.machines) do
+        before[machine.id] = { hours = machine.hours, age = machine.ageMonths }
+    end
+    local isOut = function(_, machine) return machine == medium end
+    local replaced = F.ageFleet(world.farmer, 3, 40, F.buildCatalog(), always(0.5), isOut)
+    assertEquals(#replaced, 0)
+    for _, machine in ipairs(world.farmer.machines) do
+        assertEquals(machine.ageMonths, before[machine.id].age + 1, machine.role)
+    end
+    assertNear(small.hours, before[small.id].hours + 0.8, 0.001, "40 acres, a middling month")
+    assertNear(medium.hours, before[medium.id].hours, 0.001, "out: its vehicle's hours come home with it")
+    assertNear(combine.hours, before[combine.id].hours, 0.001, "May: no harvest")
+    assertNear(header.hours, before[header.id].hours, 0.001)
+
+    F.ageFleet(world.farmer, 6, 40, F.buildCatalog(), always(0), noneOut)
+    assertNear(combine.hours, before[combine.id].hours + 1, 0.001, "August, the quietest: half of 2 h")
+    F.ageFleet(world.farmer, 6, 40, F.buildCatalog(), always(1), noneOut)
+    assertNear(combine.hours, before[combine.id].hours + 4, 0.001, "the busiest: half as much again")
+end)
+
+test("229: worn out, a machine is replaced under the same id, new or used", function()
+    local world = setupEdit()
+    local F = TheContractorFarmerFleet
+    local small = world.small
+    local id, count = small.id, #world.farmer.machines
+    small.hours, small.seed, small.fitted = 40, 5, { battery = 3 }
+    F.ageFleet(world.farmer, 3, 40, F.buildCatalog(), always(0.1), noneOut)
+    assertEquals(small.id, id)
+    assertEquals(small.role, "smallTractor")
+    assertTrue(small.seed ~= 5, "a new seed")
+    assertEquals(next(small.fitted), nil, "nothing fitted")
+    assertEquals(small.hours, 0, "new")
+    assertEquals(small.ageMonths, 0)
+    assertEquals(#world.farmer.machines, count, "nothing added or taken away")
+
+    local catalog = F.buildCatalog()
+    local isNew = F.replaceMachine(world.farmer, small, catalog, 40, always(0.5), noneOut)
+    assertEquals(isNew, false)
+    assertNear(small.hours, 40 * 0.35, 0.001, "used: 20-50% of its point")
+    assertEquals(small.ageMonths, F.deriveAgeMonths("smallTractor", small.hours, 40))
+end)
+
+test("229: a model a player chose is replaced like for like; another is a fresh pick", function()
+    local world = setupEdit()
+    local F = TheContractorFarmerFleet
+    local catalog = F.buildCatalog()
+    local small = world.small
+    small.xmlFilename, small.edited = "small2.xml", true
+    F.replaceMachine(world.farmer, small, catalog, 40, always(0), noneOut)
+    assertEquals(small.xmlFilename, "small2.xml")
+    assertTrue(small.edited, "still the player's choice")
+    small.edited = nil
+    F.replaceMachine(world.farmer, small, catalog, 40, always(0), noneOut)
+    assertEquals(small.xmlFilename, "small.xml", "the pick (the first, here)")
+end)
+
+test("229: a worn machine that's out waits until it's home", function()
+    local world = setupEdit()
+    local F = TheContractorFarmerFleet
+    local small = world.small
+    small.hours, small.seed = 45, 5
+    local out = function(_, machine) return machine == small end
+    assertEquals(#F.ageFleet(world.farmer, 3, 40, F.buildCatalog(), always(0.1), out), 0)
+    assertEquals(small.seed, 5)
+    assertNear(small.hours, 45, 0.001)
+    local replaced = F.ageFleet(world.farmer, 4, 40, F.buildCatalog(), always(0.1), noneOut)
+    assertEquals(#replaced, 1)
+    assertEquals(replaced[1].machine, small)
+    assertEquals(replaced[1].isNew, true)
+end)
+
+test("229: a replaced combine its header doesn't fit gets one that does, new or used too", function()
+    local world = setupEdit()
+    local F = TheContractorFarmerFleet
+    local combine, header = world.combine, world.header
+    combine.xmlFilename, combine.edited, combine.hours = "combine3.xml", true, 25
+    header.hours, header.ageMonths, header.seed = 10, 12, 77
+    F.ageFleet(world.farmer, 1, 40, F.buildCatalog(), always(0.5), noneOut)
+    assertEquals(combine.xmlFilename, "combine3.xml")
+    assertEquals(header.xmlFilename, "ownHeader.xml", "the one that fits")
+    assertTrue(header.seed ~= 77)
+    assertNear(header.hours, 25 * 0.35, 0.001, "used, as its combine")
+    assertEquals(header.attachedTo, combine.id)
+end)
+
+test("229: the hours and age go onto the vehicle, and a loan's hours come home with it", function()
+    local world = setupEdit()
+    local F = TheContractorFarmerFleet
+    local small = world.small
+    small.hours, small.ageMonths = 9.5, 14
+    local vehicle = fakeVehicle()
+    F.applyToVehicle(vehicle, 1, small.id, false)
+    assertEquals(vehicle.operatingTime, 9.5 * 3600000)
+    assertEquals(vehicle.writtenAsLoading, true, "past ADS's block")
+    assertEquals(vehicle.age, 14)
+    assertEquals(vehicle.tcFleetMachine, nil, "not a loan")
+    assertEquals(F.onVehicleGone(vehicle), 0)
+
+    local loan = fakeVehicle()
+    F.applyToVehicle(loan, 1, small.id, true)
+    loan.operatingTime = loan.operatingTime + 1.5 * 3600000
+    assertNear(F.onVehicleGone(loan), 1.5, 0.001)
+    assertNear(small.hours, 11, 0.001)
+    assertEquals(F.onVehicleGone(loan), 0, "once")
+
+    local stranger = fakeVehicle(3)
+    F.applyToVehicle(stranger, 1, 999, true)
+    assertEquals(stranger.operatingTime, 3 * 3600000, "not a machine of theirs: left alone")
+end)
+
+test("229: a month's end ages every fleet and sends them all", function()
+    local world = setupEdit()
+    local F = TheContractorFarmerFleet
+    local farmers = g_currentMission.TheContractor.Farmers
+    farmers.getFarmers = function() return { world.farmer } end
+    g_currentMission.getIsServer = function() return true end
+    g_currentMission.environment = g_currentMission.environment or {}
+    g_currentMission.environment.currentPeriod = 4
+    local age = world.small.ageMonths
+    F.onMonthPassed()
+    assertEquals(world.small.ageMonths, age + 1)
+    assertEquals(#world.events, 1)
+    assertEquals(world.events[1].personId, 1)
+    assertEquals(table.concat(world.fleetChanges, ","), "1")
 end)

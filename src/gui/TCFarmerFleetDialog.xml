@@ -51,6 +51,18 @@
                 <Bitmap profile="tc_auctionLotImage" id="detailImage" position="632px -16px"/>
                 <Text profile="tc_panelHeading" id="detailName" text="" position="828px -20px" size="396px 32px"/>
                 <Bitmap profile="tc_fleetDetailBrand" id="detailBrand" position="828px -64px"/>
+                <!-- 229: the machine's hours and age, beside its image. -->
+                <BoxLayout profile="tc_detailRows" id="detailAgeRows" position="828px -124px" size="396px 68px">
+                    <GuiElement profile="tc_detailRow" size="396px 34px">
+                        <Text profile="tc_detailLabel" text="$l10n_tc_fleetDialog_hours" position="0px 0px" size="130px 34px"/>
+                        <Text profile="tc_detailValue" id="detailHours" text="" position="130px 0px" size="266px 34px"/>
+                        <Bitmap profile="tc_detailRowDivider"/>
+                    </GuiElement>
+                    <GuiElement profile="tc_detailRow" size="396px 34px">
+                        <Text profile="tc_detailLabel" text="$l10n_tc_fleetDialog_age" position="0px 0px" size="130px 34px"/>
+                        <Text profile="tc_detailValue" id="detailAge" text="" position="130px 0px" size="266px 34px"/>
+                    </GuiElement>
+                </BoxLayout>
                 <Bitmap profile="tc_divider" position="632px -212px" size="592px 1px"/>
                 <BoxLayout profile="tc_detailRows" id="detailRows" position="632px -220px" size="592px 170px">
                     <GuiElement profile="tc_detailRow" size="592px 34px">

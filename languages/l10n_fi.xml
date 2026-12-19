@@ -606,6 +606,8 @@
 		<text name="tc_fleetDialog_borrow" text="Lainaa"/>
 		<text name="tc_fleetDialog_borrowed" text="Lainassa"/>
 		<text name="tc_fleetDialog_dueBack" text="Palautettava"/>
+		<text name="tc_fleetDialog_hours" text="Käyttötunnit"/>
+		<text name="tc_fleetDialog_age" text="Ikä"/>
 		<text name="tc_fleetDialog_goodwill" text="Hyvä tahtosi"/>
 		<text name="tc_goodwill_balanceNeighbour" text="%s, naapuri"/>
 		<text name="tc_goodwill_dayOne" text="%s päivä: %s hyvää tahtoa, palautus viimeistään %s"/>
@@ -2985,9 +2987,11 @@
 		<text name="tc_help_farmerMachines_title" text="Maanviljelijöiden koneet" />
 		<text name="tc_help_farmerMachines_1" text="Jokaisella maanviljelijällä on omat koneensa: traktorit, puimuri ja leikkuupöytä, perävaunu ja pihan mukana kurottaja ja paalihaarukka. Ne tulevat esiin vain silloin, kun työ niitä tarvitsee, ja se on sama kone joka kerta, hieman vanhempi." />
 		<text name="tc_help_farmerMachines_2_title" text="Mallin vaihtaminen" />
-		<text name="tc_help_farmerMachines_2" text="Maanviljelijän koneet Ihmiset-välilehdellä antavat sinun vaihtaa jokaisen koneen mallin. Uusi malli on uusi kone, jolla ei ole ikää." />
+		<text name="tc_help_farmerMachines_2" text="Maanviljelijän koneet Ihmiset-välilehdellä antavat sinun vaihtaa jokaisen koneen mallin. Uusi malli on uusi kone, jolla on muutama käyttötunti." />
 		<text name="tc_help_farmerMachines_3_title" text="Missä näet ne" />
 		<text name="tc_help_farmerMachines_3" text="Maanviljelijän kone hajoaa, tarvitsee osan asennuksen, dieseli loppuu tai se lainataan sinulle pihatöihin. Niin kauan kuin joku on poissa, kukaan muu ei voi pyytää sitä." />
+		<text name="tc_help_farmerMachines_4_title" text="Kuluminen ja vaihto"/>
+		<text name="tc_help_farmerMachines_4" text="Heidän koneisiinsa kertyy käyttötunteja kuukausina, jolloin ne ovat töissä (traktorit ympäri vuoden, puimuri sadonkorjuussa, maanmuokkaus- ja nurmikoneet kaudellaan), ja ne vanhenevat joka kuukausi. Kun kone on kulunut loppuun, viljelijä vaihtaa sen uuteen tai käytettyyn, samaan malliin, jos valitsit sen. Koneet näyttää kunkin koneen käyttötunnit ja iän."/>
 		<text name="tc_help_yardJobs_title" text="Maanviljelijän auttaminen" />
 		<text name="tc_help_yardJobs_1" text="Jotkut maanviljelijät pyytävät sinulta apua muihinkin tehtäviin kuin peltotöihin. Nämä ovat aina sinun tehtäväsi." />
 		<text name="tc_help_yardJobs_2_title" text="Paaleja pihalle" />

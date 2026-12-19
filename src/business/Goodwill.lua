@@ -825,9 +825,14 @@ function TheContractorGoodwill:finish(loan, vehicle, messageKey, extraCharge)
     end
     local person = tc.Farmers ~= nil and tc.Farmers:getPerson(loan.farmerId) or nil
     local machine = TheContractorFarmerFleet.getMachine(person, loan.machineId)
+    -- From the loan's own start (saved, so it holds across a load), not
+    -- 229's tag, which goes with it.
     local hours = math.max(0, getOperatingMs(vehicle) - (loan.startOperatingMs or 0)) / 3600000
-    if machine ~= nil and machine.hours ~= nil and hours > 0 then
-        machine.hours = machine.hours + hours
+    if vehicle ~= nil then
+        vehicle.tcFleetMachine = nil
+    end
+    if machine ~= nil and hours > 0 then
+        machine.hours = (machine.hours or 0) + hours
     end
     local vehicleIds = { loan.vehicleId, loan.attachmentVehicleId }
     tc.Parking:removeVehicles(vehicleIds)

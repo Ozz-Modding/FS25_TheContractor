@@ -519,10 +519,9 @@ test("116, 121: a farmer's machines, their roles and what's been fitted survive 
     local farmer = world.farmers:getFarmers()[1]
     local other = world.farmers:getFarmers()[2]
     farmer.machines = {
-        { id = 1, role = "combine", xmlFilename = "fendt.xml", seed = 1234, hours = 2400.5, hoursDay = 12,
-            hoursPerMonth = 40, fitted = { battery = 12, airFilter = 30 } },
-        { id = 2, role = "header", attachedTo = 1, xmlFilename = "deutz.xml", seed = 99, hoursPerMonth = 25,
-            fitted = {} },
+        { id = 1, role = "combine", xmlFilename = "fendt.xml", seed = 1234, hours = 24.5, ageMonths = 37,
+            edited = true, fitted = { battery = 12, airFilter = 30 } },
+        { id = 2, role = "header", attachedTo = 1, xmlFilename = "deutz.xml", seed = 99, fitted = {} },
     }
 
     local xmlFile = {}
@@ -537,16 +536,18 @@ test("116, 121: a farmer's machines, their roles and what's been fitted survive 
     assertEquals(machines[2].role, "header")
     assertEquals(machines[2].attachedTo, 1)
     assertEquals(machines[1].seed, 1234)
-    assertNear(machines[1].hours, 2400.5, 0.01)
-    assertEquals(machines[1].hoursDay, 12)
-    assertNear(machines[1].hoursPerMonth, 40, 0.01)
+    assertNear(machines[1].hours, 24.5, 0.01)
+    assertEquals(machines[1].ageMonths, 37)
+    assertEquals(machines[1].edited, true)
+    assertEquals(machines[2].edited, nil)
+    assertEquals(machines[2].ageMonths, nil)
     assertEquals(machines[1].fitted.battery, 12)
     assertEquals(machines[1].fitted.airFilter, 30)
     assertEquals(machines[2].hours, nil, "not aged yet")
     assertEquals(loaded:getPerson(other.id).machines, nil, "nothing in this store to give them")
 
-    -- 122: a client gets each machine's id, role, model and attachedTo, never
-    -- its seed, age or parts.
+    -- 122: a client gets each machine's id, role, model and attachedTo, 229's
+    -- hours and age, never its seed or parts.
     local stream = world:newStream()
     world.farmers:writeInitialClientState(stream)
     local client = TheContractorFarmers.new()
@@ -557,7 +558,11 @@ test("116, 121: a farmer's machines, their roles and what's been fitted survive 
     assertEquals(streamed[2].role, "header")
     assertEquals(streamed[2].attachedTo, 1)
     assertEquals(streamed[1].seed, nil)
-    assertEquals(streamed[1].hours, nil)
+    assertNear(streamed[1].hours, 24.5, 0.01)
+    assertEquals(streamed[1].ageMonths, 37)
+    assertEquals(streamed[2].hours, nil, "none goes as none")
+    assertEquals(streamed[2].ageMonths, nil)
+    assertEquals(streamed[1].edited, nil)
     assertEquals(streamed[1].fitted, nil)
     assertEquals(client:getPerson(other.id).machines, nil)
 end)

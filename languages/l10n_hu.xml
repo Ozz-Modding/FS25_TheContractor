@@ -606,6 +606,8 @@
 		<text name="tc_fleetDialog_borrow" text="Kölcsönkérés"/>
 		<text name="tc_fleetDialog_borrowed" text="Kölcsönben"/>
 		<text name="tc_fleetDialog_dueBack" text="Visszaadás"/>
+		<text name="tc_fleetDialog_hours" text="Üzemóra"/>
+		<text name="tc_fleetDialog_age" text="Kor"/>
 		<text name="tc_fleetDialog_goodwill" text="Jóindulatod"/>
 		<text name="tc_goodwill_balanceNeighbour" text="%s, szomszéd"/>
 		<text name="tc_goodwill_dayOne" text="%s nap: %s jóindulat, vissza: %s"/>
@@ -2985,9 +2987,11 @@
 		<text name="tc_help_farmerMachines_title" text="Gazdák gépei" />
 		<text name="tc_help_farmerMachines_1" text="Minden gazdálkodónak megvannak a saját gépei: traktorok, kombájn és vágóasztal, pótkocsi, és az udvarhoz teleszkópos rakodó és bálavilla is tartozik. Csak akkor kerülnek elő, ha egy munkához szükség van rájuk, és minden alkalommal ugyanaz a gép, csak egy kicsit régebben." />
 		<text name="tc_help_farmerMachines_2_title" text="Modellváltás" />
-		<text name="tc_help_farmerMachines_2" text="A gazdálkodó gépeinél az Emberek fülön módosíthatja az egyes gépek modelljét. Az új modell egy új gép, kor nélkül." />
+		<text name="tc_help_farmerMachines_2" text="A gazdálkodó gépeinél az Emberek fülön módosíthatja az egyes gépek modelljét. Az új modell egy új gép, néhány üzemórával." />
 		<text name="tc_help_farmerMachines_3_title" text="Hol láthatod őket?" />
 		<text name="tc_help_farmerMachines_3" text="Egy gazda gépe lerobban, alkatrészt kell beszerelni, kifogy a gázolajból, vagy kölcsönadják neked egy munkához a kertjében. Amíg az egyik kint van, senki más nem kérheti." />
+		<text name="tc_help_farmerMachines_4_title" text="Kopás és csere"/>
+		<text name="tc_help_farmerMachines_4" text="Gépeik azokban a hónapokban gyűjtenek üzemórát, amikor dolgoznak (a traktorok egész évben, a kombájn aratáskor, a talajművelő és gyepgépek a szezonjukban), és minden hónapban öregszenek. Ha egy gép elhasználódik, a gazdálkodó újra vagy használtra cseréli, ugyanarra a modellre, ha azt ön választotta. A Gépek mutatja mindegyik üzemóráját és korát."/>
 		<text name="tc_help_yardJobs_title" text="Gazdálkodó segítése" />
 		<text name="tc_help_yardJobs_1" text="Néhány gazda a szántóföldi munkán kívül másban is segítséget kér tőled. Ezeket mindig a tiéd, amit magadnak kell elvégezned." />
 		<text name="tc_help_yardJobs_2_title" text="Bálák az udvarra" />

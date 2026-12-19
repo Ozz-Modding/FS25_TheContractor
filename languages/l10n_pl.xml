@@ -606,6 +606,8 @@
 		<text name="tc_fleetDialog_borrow" text="Pożycz"/>
 		<text name="tc_fleetDialog_borrowed" text="Pożyczona"/>
 		<text name="tc_fleetDialog_dueBack" text="Zwrot do"/>
+		<text name="tc_fleetDialog_hours" text="Motogodziny"/>
+		<text name="tc_fleetDialog_age" text="Wiek"/>
 		<text name="tc_fleetDialog_goodwill" text="Twoja przychylność"/>
 		<text name="tc_goodwill_balanceNeighbour" text="%s, sąsiad"/>
 		<text name="tc_goodwill_dayOne" text="%s dzień: %s przychylności, zwrot do %s"/>
@@ -2985,9 +2987,11 @@
 		<text name="tc_help_farmerMachines_title" text="Maszyny rolnicze" />
 		<text name="tc_help_farmerMachines_1" text="Każdy rolnik ma swoje maszyny: traktory, kombajn z hederem, przyczepę, a wraz z podwórzem także ładowarkę teleskopową i widły do bel. Wyciąga się je tylko wtedy, gdy są potrzebne do wykonania zadania, i za każdym razem jest to ta sama maszyna, tylko trochę starsza." />
 		<text name="tc_help_farmerMachines_2_title" text="Zmiana modeli" />
-		<text name="tc_help_farmerMachines_2" text="Maszyny rolnika w zakładce Ludzie umożliwiają zmianę modelu każdej z jego maszyn. Nowy model to nowa maszyna, bez daty ważności." />
+		<text name="tc_help_farmerMachines_2" text="Maszyny rolnika w zakładce Ludzie umożliwiają zmianę modelu każdej z jego maszyn. Nowy model to nowa maszyna z kilkoma motogodzinami." />
 		<text name="tc_help_farmerMachines_3_title" text="Gdzie je zobaczysz" />
 		<text name="tc_help_farmerMachines_3" text="Maszyna rolnika się psuje, wymaga wymiany części, kończy się jej paliwo lub zostaje wypożyczona do pracy w jego gospodarstwie. Dopóki jedna nie działa, nikt inny nie może o nią poprosić." />
+		<text name="tc_help_farmerMachines_4_title" text="Zużycie i wymiana"/>
+		<text name="tc_help_farmerMachines_4" text="Ich maszyny nabijają motogodziny w miesiącach, w których pracują (ciągniki cały rok, kombajn w żniwa, maszyny do uprawy i do zielonek w swoim sezonie), i co miesiąc się starzeją. Gdy maszyna się zużyje, rolnik wymienia ją na nową lub używaną, tego samego modelu, jeśli to ty go wybrałeś. Maszyny pokazują motogodziny i wiek każdej z nich."/>
 		<text name="tc_help_yardJobs_title" text="Pomoc rolnikowi" />
 		<text name="tc_help_yardJobs_1" text="Niektórzy rolnicy proszą Cię o pomoc w czymś innym niż prace polowe. Zawsze możesz to zrobić sam." />
 		<text name="tc_help_yardJobs_2_title" text="Bele na gospodarstwo" />

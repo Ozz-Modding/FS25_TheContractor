@@ -607,6 +607,8 @@
 		<text name="tc_fleetDialog_borrow" text="Взять взаймы"/>
 		<text name="tc_fleetDialog_borrowed" text="Взята"/>
 		<text name="tc_fleetDialog_dueBack" text="Вернуть до"/>
+		<text name="tc_fleetDialog_hours" text="Моточасы"/>
+		<text name="tc_fleetDialog_age" text="Возраст"/>
 		<text name="tc_fleetDialog_goodwill" text="Ваше расположение"/>
 		<text name="tc_goodwill_balanceNeighbour" text="%s, сосед"/>
 		<text name="tc_goodwill_dayOne" text="%s день: %s расположения, вернуть до %s"/>
@@ -2995,9 +2997,11 @@
 		<text name="tc_help_farmerMachines_title" text="Техника фермеров"/>
 		<text name="tc_help_farmerMachines_1" text="У каждого фермера своя техника: тракторы, комбайн с жаткой, прицеп, а при наличии двора — телескопический погрузчик и вилы для тюков. Она выезжает только когда нужна заказу, и каждый раз это та же машина, чуть старше."/>
 		<text name="tc_help_farmerMachines_2_title" text="Смена моделей"/>
-		<text name="tc_help_farmerMachines_2" text="«Техника» у фермера на вкладке «Люди» позволяет сменить модель каждой его машины. Новая модель — новая машина, без возраста."/>
+		<text name="tc_help_farmerMachines_2" text="«Техника» у фермера на вкладке «Люди» позволяет сменить модель каждой его машины. Новая модель — новая машина с несколькими моточасами."/>
 		<text name="tc_help_farmerMachines_3_title" text="Где вы их увидите"/>
 		<text name="tc_help_farmerMachines_3" text="Машина фермера ломается, ей нужно поставить запчасть, у неё кончается дизель, или её дают вам для заказа в его дворе. Пока машина на выезде, никто другой не может её запросить."/>
+		<text name="tc_help_farmerMachines_4_title" text="Износ и замена"/>
+		<text name="tc_help_farmerMachines_4" text="Их машины набирают моточасы в те месяцы, когда работают (тракторы круглый год, комбайн в уборку, почвообрабатывающая и кормозаготовительная техника в свой сезон), и стареют каждый месяц. Когда машина изношена, фермер заменяет её новой или подержанной, той же модели, если её выбрали вы. «Техника» показывает моточасы и возраст каждой машины."/>
 		<text name="tc_help_yardJobs_title" text="Помощь фермеру"/>
 		<text name="tc_help_yardJobs_1" text="Некоторые фермеры просят помочь не с полевыми работами. Такие заказы всегда выполняете вы сами."/>
 		<text name="tc_help_yardJobs_2_title" text="Тюки во двор"/>

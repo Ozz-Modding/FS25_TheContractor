@@ -606,6 +606,8 @@
 		<text name="tc_fleetDialog_borrow" text="Půjčit si"/>
 		<text name="tc_fleetDialog_borrowed" text="Půjčeno"/>
 		<text name="tc_fleetDialog_dueBack" text="Vrátit do"/>
+		<text name="tc_fleetDialog_hours" text="Motohodiny"/>
+		<text name="tc_fleetDialog_age" text="Stáří"/>
 		<text name="tc_fleetDialog_goodwill" text="Vaše dobrá vůle"/>
 		<text name="tc_goodwill_balanceNeighbour" text="%s, soused"/>
 		<text name="tc_goodwill_dayOne" text="%s den: %s dobré vůle, vrátit do %s"/>
@@ -2985,9 +2987,11 @@
 		<text name="tc_help_farmerMachines_title" text="Farmářské stroje" />
 		<text name="tc_help_farmerMachines_1" text="Každý farmář má své vlastní stroje: traktory, kombajn s řezačkou, přívěs a s dvorem teleskopický manipulátor a vidle na balíky. Vyjíždějí pouze tehdy, když je práce potřebuje, a pokaždé je to stejný stroj, o něco starší." />
 		<text name="tc_help_farmerMachines_2_title" text="Změna jejich modelů" />
-		<text name="tc_help_farmerMachines_2" text="Stroje u farmáře na kartě Lidé vám umožňují změnit model každého z jeho strojů. Nový model je nový stroj bez stáří." />
+		<text name="tc_help_farmerMachines_2" text="Stroje u farmáře na kartě Lidé vám umožňují změnit model každého z jeho strojů. Nový model je nový stroj s několika motohodinami." />
 		<text name="tc_help_farmerMachines_3_title" text="Kde je uvidíte" />
 		<text name="tc_help_farmerMachines_3" text="Farmáři se porouchá stroj, potřebuje opravit díl, dojde mu nafta nebo vám ho půjčí na práci na zahradě. Dokud je váš stroj venku, nikdo jiný o něj nemůže požádat." />
+		<text name="tc_help_farmerMachines_4_title" text="Opotřebení a výměna"/>
+		<text name="tc_help_farmerMachines_4" text="Jejich stroje přibírají motohodiny v měsících, kdy pracují (traktory celý rok, kombajn ve žních, stroje na zpracování půdy a na píci ve své sezóně), a každý měsíc stárnou. Když je stroj opotřebovaný, farmář ho nahradí novým nebo ojetým, a pokud jste model vybrali vy, stejným modelem. Stroje ukazují motohodiny a stáří každého z nich."/>
 		<text name="tc_help_yardJobs_title" text="Pomoc farmáři" />
 		<text name="tc_help_yardJobs_1" text="Někteří farmáři si na vás žádají o pomoc s něčím jiným než s polní prací. Tyto jsou vždycky vaše, abyste si je udělali sami." />
 		<text name="tc_help_yardJobs_2_title" text="Balíky na zahradu" />

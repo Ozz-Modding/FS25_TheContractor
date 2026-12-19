@@ -733,7 +733,6 @@ test("121: its first time out, ADS's age becomes the machine's", function()
     world:finishLoad()
     assertEquals(world.prepared.operatingHours, nil, "ADS ages it")
     assertEquals(farmer.machines[1].hours, 3100)
-    assertEquals(farmer.machines[1].hoursDay, world.today)
 end)
 
 test("121: their combine HARVESTER_SHARE of the time, never in winter, else the rest", function()

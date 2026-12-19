@@ -606,6 +606,8 @@
 		<text name="tc_fleetDialog_borrow" text="Ausleihen"/>
 		<text name="tc_fleetDialog_borrowed" text="Ausgeliehen"/>
 		<text name="tc_fleetDialog_dueBack" text="Zurück bis"/>
+		<text name="tc_fleetDialog_hours" text="Betriebsstd."/>
+		<text name="tc_fleetDialog_age" text="Alter"/>
 		<text name="tc_fleetDialog_goodwill" text="Dein Wohlwollen"/>
 		<text name="tc_goodwill_balanceNeighbour" text="%s, Nachbar"/>
 		<text name="tc_goodwill_dayOne" text="%s Tag: %s Wohlwollen, zurück bis %s"/>
@@ -2985,9 +2987,11 @@
 		<text name="tc_help_farmerMachines_title" text="Maschinen der Landwirte" />
 		<text name="tc_help_farmerMachines_1" text="Jeder Landwirt besitzt Traktoren, Drescher, Schneidwerk und Anhänger. Mit eigenem Hof kommen Teleskoplader und Ballengabel hinzu. Die Maschinen erscheinen bei Bedarf. Es ist bei jedem Einsatz dieselbe, inzwischen etwas ältere Maschine." />
 		<text name="tc_help_farmerMachines_2_title" text="Modelle wechseln" />
-		<text name="tc_help_farmerMachines_2" text="Unter „Personen“ → Landwirt → „Maschinen“ kannst du die Modelle einzeln wechseln. Das neue Modell beginnt ohne Alter." />
+		<text name="tc_help_farmerMachines_2" text="Unter „Personen“ → Landwirt → „Maschinen“ kannst du die Modelle einzeln wechseln. Das neue Modell beginnt mit ein paar Betriebsstunden." />
 		<text name="tc_help_farmerMachines_3_title" text="Wo sie erscheinen" />
 		<text name="tc_help_farmerMachines_3" text="Eine Maschine hat eine Panne, braucht ein Ersatzteil oder Diesel, oder sie steht für einen Auftrag am Kundenhof bereit. Während des Einsatzes kann niemand sonst sie anfordern." />
+		<text name="tc_help_farmerMachines_4_title" text="Verschleiß und Ersatz"/>
+		<text name="tc_help_farmerMachines_4" text="Ihre Maschinen sammeln Betriebsstunden in den Monaten, in denen sie arbeiten (Traktoren das ganze Jahr, der Mähdrescher in der Ernte, Bodenbearbeitungs- und Grünlandgeräte in ihrer Saison), und werden jeden Monat älter. Ist eine Maschine verschlissen, ersetzt der Landwirt sie durch eine neue oder gebrauchte, das gleiche Modell, wenn du es gewählt hast. „Maschinen“ zeigt die Stunden und das Alter jeder Maschine."/>
 		<text name="tc_help_yardJobs_title" text="Nachbarschaftshilfe" />
 		<text name="tc_help_yardJobs_1" text="Gelegentlich bitten Landwirte um Hilfe abseits der Feldarbeit. Diese Aufgaben übernimmst du selbst." />
 		<text name="tc_help_yardJobs_2_title" text="Ballen zum Hof liefern" />

@@ -277,14 +277,14 @@ test("collected, then parked back at its spot: the missing fuel's charged, the h
     assertEquals(#world.money, 1)
     assertEquals(world.money[1].amount, -40 * world.dieselPrice, "40 litres missing")
     assertEquals(world.money[1].moneyType, MoneyType.TC_BORROWING)
-    assertEquals(farmer.machines[2].hours, nil, "no age to add to yet")
+    assertNear(farmer.machines[2].hours, 2, 0.001, "229: the hours it ran, onto the record")
     assertEquals(table.concat(world.deleted, ","), "header,combine")
     assertEquals(messageKeys(world), "ready,returned")
     assertEquals(world.messages[2].payload.charge, 40 * world.dieselPrice)
     assertEquals(TheContractorFarmerFleet.isMachineOut(2, 2), false)
 end)
 
-test("the hours a borrowed machine ran go onto its record once it has an age", function()
+test("the hours a borrowed machine ran go onto the hours it had", function()
     local world, tc, goodwill, _, farmer = setup()
     goodwill:applyBalance(1, 2, 40)
     farmer.machines[2].hours = 300

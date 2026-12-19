@@ -606,6 +606,8 @@
 		<text name="tc_fleetDialog_borrow" text="Prendi in prestito"/>
 		<text name="tc_fleetDialog_borrowed" text="In prestito"/>
 		<text name="tc_fleetDialog_dueBack" text="Da restituire il"/>
+		<text name="tc_fleetDialog_hours" text="Ore"/>
+		<text name="tc_fleetDialog_age" text="Età"/>
 		<text name="tc_fleetDialog_goodwill" text="La tua benevolenza"/>
 		<text name="tc_goodwill_balanceNeighbour" text="%s, vicino"/>
 		<text name="tc_goodwill_dayOne" text="%s giorno: %s di benevolenza, da restituire il %s"/>
@@ -2985,9 +2987,11 @@
 		<text name="tc_help_farmerMachines_title" text="Macchinari degli agricoltori" />
 		<text name="tc_help_farmerMachines_1" text="Ogni agricoltore possiede i propri macchinari: trattori, mietitrebbia con testata, rimorchio e, se ha un cortile, un sollevatore telescopico e una forca per balle. Vengono utilizzati solo quando necessario per un lavoro, e si tratta sempre dello stesso macchinario, leggermente più vecchio." />
 		<text name="tc_help_farmerMachines_2_title" text="Cambiare i modelli" />
-		<text name="tc_help_farmerMachines_2" text="Nella scheda Persone, la sezione Macchine di un agricoltore ti permette di cambiare il modello di ciascuna delle sue macchine. Un nuovo modello corrisponde a una macchina nuova, senza età." />
+		<text name="tc_help_farmerMachines_2" text="Nella scheda Persone, la sezione Macchine di un agricoltore ti permette di cambiare il modello di ciascuna delle sue macchine. Un nuovo modello corrisponde a una macchina nuova, con qualche ora di lavoro." />
 		<text name="tc_help_farmerMachines_3_title" text="Dove trovarle" />
 		<text name="tc_help_farmerMachines_3" text="La macchina di un agricoltore si rompe, ha bisogno di un pezzo di ricambio, finisce il gasolio o te la presta per un lavoro nel suo cortile. Finché una macchina è fuori uso, nessun altro può richiederla." />
+		<text name="tc_help_farmerMachines_4_title" text="Usura e sostituzione"/>
+		<text name="tc_help_farmerMachines_4" text="Le loro macchine accumulano ore nei mesi in cui lavorano (i trattori tutto l'anno, la mietitrebbia al raccolto, le macchine per la lavorazione del terreno e per il foraggio nella loro stagione) e invecchiano ogni mese. Quando una macchina è consumata, l'agricoltore la sostituisce con una nuova o usata, dello stesso modello se l'hai scelto tu. Macchine mostra le ore e l'età di ciascuna."/>
 		<text name="tc_help_yardJobs_title" text="Aiutare un agricoltore" />
 		<text name="tc_help_yardJobs_1" text="Alcuni agricoltori ti chiedono aiuto per qualcosa di diverso dal lavoro nei campi. Questi lavori sono sempre a tua disposizione." />
 		<text name="tc_help_yardJobs_2_title" text="Balle al cortile" />

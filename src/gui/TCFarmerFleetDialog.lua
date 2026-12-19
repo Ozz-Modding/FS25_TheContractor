@@ -6,8 +6,9 @@
 -- details: a large image, the name, the role, what it's on or what's on it,
 -- whether it's out, and the shop's specifications (power, working width,
 -- ..., TCAuctionLotDialog.fillSpecs, as the auction's lots show them, with
--- the store's default configurations). Only what the player can know (099):
--- never hours, seed or fitted parts.
+-- the store's default configurations). 229: its hours and age, beside the
+-- image (they're on the vehicle's own HUD). Only what the player can know
+-- (099): never seed or fitted parts.
 --
 -- Out is the server's: the dialog asks when it opens, and again whenever
 -- the fleet changes (TCFarmerFleetStatusEvent), never on every
@@ -72,7 +73,8 @@ function TCFarmerFleetDialog:onGuiSetupFinished()
     for _, id in ipairs({ "dialogTitleElement", "fleetList", "detailImage", "detailName", "detailBrand",
             "detailRows", "detailRole", "detailRowLink", "detailLinkLabel", "detailLink", "detailStatusChip",
             "detailStatusChipText", "detailStatusText", "specsLayout", "specTemplate", "changeButton",
-            "borrowButton", "detailRowLoan", "detailLoan", "detailGoodwill" }) do
+            "borrowButton", "detailRowLoan", "detailLoan", "detailGoodwill", "detailAgeRows", "detailHours",
+            "detailAge" }) do
         self[id] = self:getDescendantById(id)
     end
     self.fleetList:setDataSource(self)
@@ -92,8 +94,9 @@ end
 function TCFarmerFleetDialog.getFleetKey(machines)
     local parts = {}
     for _, machine in ipairs(TheContractorFarmerFleet.getSorted(machines)) do
-        table.insert(parts, string.format("%d:%s:%s", machine.id, tostring(machine.xmlFilename),
-            tostring(machine.attachedTo)))
+        -- 229: and its hours and age, which change each month.
+        table.insert(parts, string.format("%d:%s:%s:%.1f:%s", machine.id, tostring(machine.xmlFilename),
+            tostring(machine.attachedTo), machine.hours or -1, tostring(machine.ageMonths)))
     end
     return table.concat(parts, "|")
 end
@@ -298,6 +301,23 @@ function TCFarmerFleetDialog.getLinkRow(farmer, machine)
     return nil
 end
 
+-- 229: as the shop shows a vehicle's operating time and age; "-" for none.
+function TCFarmerFleetDialog.getHoursText(hours)
+    if hours == nil then
+        return "-"
+    end
+    local minutes = hours * 60
+    local whole = math.floor(minutes / 60)
+    return string.format(g_i18n:getText("shop_operatingTime"), whole, math.floor((minutes - whole * 60) / 6))
+end
+
+function TCFarmerFleetDialog.getAgeText(ageMonths)
+    if ageMonths == nil then
+        return "-"
+    end
+    return g_i18n:formatNumMonth(ageMonths)
+end
+
 function TCFarmerFleetDialog:showDetails()
     local person = self:getPerson()
     local card = self.cards[self.selectedIndex]
@@ -316,6 +336,9 @@ function TCFarmerFleetDialog:showDetails()
     setImage(self.detailBrand, getBrandImage(storeItem))
     self.detailName:setText(TheContractorFarmerFleet.getModelName(machine.xmlFilename))
     self.detailRole:setText(TheContractorFarmerFleet.getRoleText(machine.role))
+    self.detailHours:setText(TCFarmerFleetDialog.getHoursText(machine.hours))
+    self.detailAge:setText(TCFarmerFleetDialog.getAgeText(machine.ageMonths))
+    self.detailAgeRows:invalidateLayout()
 
     local link = TCFarmerFleetDialog.getLinkRow(person, machine)
     self.detailRowLink:setVisible(link ~= nil)
