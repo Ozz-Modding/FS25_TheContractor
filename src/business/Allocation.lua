@@ -64,6 +64,12 @@ function TheContractorAllocation:isVehicleFree(farmId, vehicle)
         return false
     end
 
+    -- 227: lent to a farmer.
+    local lendRequests = g_currentMission.TheContractor.LendRequests
+    if lendRequests ~= nil and lendRequests:isLentOut(vehicleId) then
+        return false
+    end
+
     -- 105: a tipped trailer and its tractor, until it's righted or recovered.
     local tippedTrailer = g_currentMission.TheContractor.TippedTrailer
     if tippedTrailer ~= nil and tippedTrailer:isAtScene(vehicleId) then

@@ -800,6 +800,12 @@
                         <Text profile="tc_chipText" id="staffPersonRelationshipChipText" position="170px -7px" size="96px 20px"/>
                         <Bitmap profile="tc_detailRowDivider"/>
                     </GuiElement>
+                    <!-- 225: the farm's goodwill with them, to borrow their machines with. -->
+                    <GuiElement profile="tc_detailRow" id="staffPersonRowGoodwill" size="480px 34px">
+                        <Text profile="tc_detailLabel" text="$l10n_tc_people_detailGoodwill" position="0px 0px" size="170px 34px"/>
+                        <Text profile="tc_detailValue" id="staffPersonGoodwill" text="" position="170px 0px" size="310px 34px"/>
+                        <Bitmap profile="tc_detailRowDivider"/>
+                    </GuiElement>
                     <GuiElement profile="tc_detailRow" id="staffPersonRowLand" size="480px 34px">
                         <Text profile="tc_detailLabel" text="$l10n_tc_people_detailLand" position="0px 0px" size="170px 34px"/>
                         <Text profile="tc_detailValue" id="staffPersonLand" text="" position="170px 0px" size="310px 34px"/>
@@ -808,6 +814,12 @@
                     <GuiElement profile="tc_detailRow" id="staffPersonRowYard" size="480px 34px">
                         <Text profile="tc_detailLabel" text="$l10n_tc_people_detailYard" position="0px 0px" size="170px 34px"/>
                         <Text profile="tc_detailValue" id="staffPersonYard" text="" position="170px 0px" size="310px 34px"/>
+                        <Bitmap profile="tc_detailRowDivider"/>
+                    </GuiElement>
+                    <!-- 228: how many machines; Machines opens their fleet dialog. -->
+                    <GuiElement profile="tc_detailRow" id="staffPersonRowMachines" size="480px 34px">
+                        <Text profile="tc_detailLabel" text="$l10n_tc_people_detailMachines" position="0px 0px" size="170px 34px"/>
+                        <Text profile="tc_detailValue" id="staffPersonMachines" text="" position="170px 0px" size="310px 34px"/>
                         <Bitmap profile="tc_detailRowDivider"/>
                     </GuiElement>
                     <GuiElement profile="tc_detailRow" size="480px 34px">
@@ -826,12 +838,10 @@
                     </GuiElement>
                 </BoxLayout>
 
-                <!-- 122: a farmer's machines where the official's About goes, in two columns. -->
+                <!-- The official's About (228: a farmer's machines are a row above, and their fleet dialog). -->
                 <Text profile="tc_sectionTitle" id="staffPersonSectionTitle" text="$l10n_tc_people_aboutHeading" position="24px -418px" size="752px 24px"/>
-                <Bitmap profile="tc_divider" position="24px -446px" size="752px 1px"/>
+                <Bitmap profile="tc_divider" id="staffPersonSectionDivider" position="24px -446px" size="752px 1px"/>
                 <Text profile="tc_panelText" id="staffPersonAbout" text="" position="24px -460px" size="752px 66px" textMaxNumLines="3"/>
-                <Text profile="tc_panelText" id="staffPersonMachinesLeft" text="" position="24px -456px" size="368px 100px" textMaxNumLines="5" visible="false"/>
-                <Text profile="tc_panelText" id="staffPersonMachinesRight" text="" position="408px -456px" size="368px 100px" textMaxNumLines="5" visible="false"/>
                 <Text profile="tc_panelNote" id="staffPersonNote" text="" position="24px -560px" size="752px 40px" textMaxNumLines="2"/>
             </GuiElement>
 

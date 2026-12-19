@@ -499,6 +499,8 @@
 		<text name="finance_tcWages" text="Зарплата персонала"/>
 		<text name="tc_moneyType_agency" text="Персонал агентства"/>
 		<text name="finance_tcAgency" text="Персонал агентства"/>
+		<text name="tc_moneyType_borrowing" text="Взятая техника"/>
+		<text name="finance_tcBorrowing" text="Взятая техника"/>
 		<text name="tc_moneyType_jobPayout" text="Оплата заказов"/>
 		<text name="finance_tcJobPayout" text="Оплата заказов"/>
 		<text name="tc_moneyType_contractWork" text="Подрядные работы"/>
@@ -566,12 +568,8 @@
 		<!-- 122: a farmer's machines -->
 		<text name="tc_fleet_machinesButton" text="Техника"/>
 		<text name="tc_fleet_machinesTitle" text="Техника"/>
-		<text name="tc_fleet_machinesPrompt" text="Техника фермера %s. Выберите машину, чтобы сменить её модель."/>
 		<text name="tc_fleet_modelsPrompt" text="Выберите модель для фермера %s: %s."/>
 		<text name="tc_fleet_modelCurrent" text="%s (текущая)"/>
-		<text name="tc_fleet_machineLine" text="%s: %s"/>
-		<text name="tc_fleet_detailsHeading" text="Техника"/>
-		<text name="tc_fleet_none" text="Нет"/>
 		<text name="tc_fleet_noModels" text="В магазине нет моделей для: %s."/>
 		<text name="tc_fleet_attachmentRepicked" text="Старое не подходило к: %s, поэтому %s теперь — %s."/>
 		<text name="tc_fleet_refused_noCompany" text="Менять технику фермера может только ферма с компанией."/>
@@ -594,6 +592,56 @@
 		<text name="tc_fleet_role_plough" text="Плуг"/>
 		<text name="tc_fleet_role_cultivator" text="Культиватор"/>
 		<text name="tc_fleet_role_seedDrill" text="Сеялка"/>
+		<text name="tc_people_detailMachines" text="Техника"/>
+		<text name="tc_people_detailGoodwill" text="Расположение"/>
+		<text name="tc_fleetDialog_title" text="Техника: %s"/>
+		<text name="tc_fleetDialog_out" text="В работе"/>
+		<text name="tc_fleetDialog_available" text="Свободна"/>
+		<text name="tc_fleetDialog_checking" text="Проверка..."/>
+		<text name="tc_fleetDialog_on" text="На"/>
+		<text name="tc_fleetDialog_with" text="С"/>
+		<text name="tc_fleetDialog_role" text="Роль"/>
+		<text name="tc_fleetDialog_status" text="Состояние"/>
+		<text name="tc_fleetDialog_specs" text="Характеристики"/>
+		<text name="tc_fleetDialog_change" text="Сменить модель"/>
+		<text name="tc_fleetDialog_borrow" text="Взять взаймы"/>
+		<text name="tc_fleetDialog_borrowed" text="Взята"/>
+		<text name="tc_fleetDialog_dueBack" text="Вернуть до"/>
+		<text name="tc_fleetDialog_goodwill" text="Ваше расположение"/>
+		<text name="tc_goodwill_balanceNeighbour" text="%s, сосед"/>
+		<text name="tc_goodwill_dayOne" text="%s день: %s расположения, вернуть до %s"/>
+		<text name="tc_goodwill_dayMany" text="%s дн.: %s расположения, вернуть до %s"/>
+		<text name="tc_goodwill_daysPrompt" text="На сколько вы хотите взять технику у %s (%s)? У вас %s расположения у этого человека."/>
+		<text name="tc_goodwill_agreed" text="Договорились: %s за %s расположения, вернуть до конца %s. Вы получите сообщение, когда её можно будет забрать."/>
+		<text name="tc_goodwill_refused_noCompany" text="Брать технику у фермеров может только ферма с компанией."/>
+		<text name="tc_goodwill_refused_notFarmer" text="Взять можно только технику фермера."/>
+		<text name="tc_goodwill_refused_noMachine" text="Этой техники у него больше нет."/>
+		<text name="tc_goodwill_refused_notBorrowable" text="Это не даётся отдельно: идёт вместе с машиной, на которую ставится."/>
+		<text name="tc_goodwill_refused_machineOut" text="Эта техника сейчас занята. Попробуйте, когда она вернётся."/>
+		<text name="tc_goodwill_refused_relationship" text="Вам ничего не дадут, пока отношения ниже Нейтральных."/>
+		<text name="tc_goodwill_refused_days" text="На столько дней её не дадут."/>
+		<text name="tc_goodwill_refused_goodwill" text="День стоит %s расположения, а у вас %s."/>
+		<text name="tc_goodwill_refused_goodwillNow" text="Для этого у вас уже не хватает расположения."/>
+		<text name="tc_goodwill_refused_noSpot" text="Сейчас её негде для вас оставить. Попробуйте позже."/>
+		<text name="tc_goodwill_placeYard" text="во дворе"/>
+		<text name="tc_goodwill_placeField" text="на поле %s"/>
+		<text name="tc_goodwill_mapName" text="Место одолженной техники"/>
+		<text name="tc_goodwill_ready_title" text="Можно забирать"/>
+		<text name="tc_goodwill_ready_body" text="Техника %s (%s) ждёт вас %s. Верните её на то же место до конца %s."/>
+		<text name="tc_goodwill_dueTomorrow_title" text="Вернуть завтра"/>
+		<text name="tc_goodwill_dueTomorrow_body" text="%s хочет получить технику (%s) обратно до конца завтрашнего дня. Оставьте её %s."/>
+		<text name="tc_goodwill_dueToday_title" text="Вернуть сегодня"/>
+		<text name="tc_goodwill_dueToday_body" text="%s хочет получить технику (%s) обратно до конца дня. Оставьте её %s."/>
+		<text name="tc_goodwill_late_title" text="Просрочено"/>
+		<text name="tc_goodwill_late_body" text="Техника %s (%s) просрочена на %s дн., и каждый день это стоит вам расположения и доверия. Если она не вернётся через %s дн., за ней приедут. Оставьте её %s."/>
+		<text name="tc_goodwill_returned_title" text="Техника возвращена"/>
+		<text name="tc_goodwill_returned_body" text="Вы вернули технику %s (%s). Израсходованное топливо стоило %s."/>
+		<text name="tc_goodwill_unused_title" text="Техника забрана"/>
+		<text name="tc_goodwill_unused_body" text="Вы так и не забрали технику %s (%s), поэтому её забрали обратно."/>
+		<text name="tc_goodwill_fetched_title" text="Технику увезли"/>
+		<text name="tc_goodwill_fetched_body" text="%s сам приехал за техникой (%s). Топливо и хлопоты обошлись вам в %s и всё ваше расположение."/>
+		<text name="tc_goodwill_cancelled_title" text="Аренда отменена"/>
+		<text name="tc_goodwill_cancelled_body" text="%s не успел выставить технику (%s), поэтому заём отменён, а расположение возвращено."/>
 		<text name="tc_people_noteFallenOut" text="Они с вами в ссоре и пока не предлагают работу. Каждый месяц отношения понемногу налаживаются."/>
 		<text name="tc_relationship_excellent" text="Отличные"/>
 		<text name="tc_relationship_good" text="Хорошие"/>
@@ -2490,6 +2538,17 @@
 		<text name="tc_logbook_role_player" text="Вёл"/>
 		<text name="tc_logbook_aPlayer" text="Игрок"/>
 		<text name="tc_logbook_stolen" text="Украдена"/>
+		<text name="tc_lendRequest_eventName" text="Фермер берёт технику взаймы"/>
+		<text name="tc_lendRequest_askTitle" text="%s просит одолжить технику"/>
+		<text name="tc_lendRequest_askBody" text="Это %s. Можно одолжить вашу технику (%s) на несколько дней? Буду с ней аккуратно обращаться и верну, когда закончу."/>
+		<text name="tc_lendRequest_lendButton" text="Одолжить"/>
+		<text name="tc_lendRequest_lentTitle" text="Техника одолжена"/>
+		<text name="tc_lendRequest_lentBody" text="%s забирает технику (%s) и вернёт её %s."/>
+		<text name="tc_lendRequest_notFreeTitle" text="Техника занята"/>
+		<text name="tc_lendRequest_notFreeBody" text="%s спросит у кого-нибудь другого: ваша техника (%s) больше не свободна."/>
+		<text name="tc_lendRequest_returnedTitle" text="Техника возвращена"/>
+		<text name="tc_lendRequest_returnedBody" text="%s возвращает технику (%s) с благодарностью."/>
+		<text name="tc_logbook_lent" text="Одолжена"/>
 		<text name="tc_logbook_recoveredChip" text="Найдена"/>
 		<text name="tc_logbook_machine" text="Машина"/>
 		<text name="tc_logbook_usedBy" text="Использовал"/>
@@ -2659,7 +2718,7 @@
 		<text name="tc_help_settings_5" text="Введите tcHelp в консоли разработчика, чтобы увидеть команды мода для настройки игры под себя. Они описаны в документации мода."/>
 		<text name="tc_help_cat_jobs" text="Заказы"/>
 		<text name="tc_help_jobTypes_title" text="Виды работ"/>
-		<text name="tc_help_jobTypes_1" text="Предложения охватывают все полевые работы базовой игры: уборку, кошение, ворошение, прессование, обмотку, культивацию, вспашку, посев и посадку, внесение удобрений, опрыскивание гербицидом, прополку, междурядную обработку, сбор камней, известкование, прикатывание и мульчирование. Прикатывание предлагается на только что засеянной культуре до всходов, а мульчирование — на стерне после уборки или на промежуточной культуре. Собственные травы карты, например люцерну и клевер, косят, ворошат и прессуют как траву, но никогда не убирают комбайном."/>
+		<text name="tc_help_jobTypes_1" text="Предложения охватывают все полевые работы базовой игры: уборку, кошение, ворошение, прессование, обмотку, культивацию, вспашку, посев и посадку, внесение удобрений, опрыскивание гербицидом, прополку, междурядную обработку, сбор камней, известкование, прикатывание и мульчирование. Прикатывание предлагается на только что засеянной культуре до всходов, а мульчирование — на стерне после уборки, на погибшей культуре или на промежуточной культуре. Собственные травы карты, например люцерну и клевер, косят, ворошат и прессуют как траву, но никогда не убирают комбайном."/>
 		<text name="tc_help_jobTypes_2_title" text="Уборка и вывоз"/>
 		<text name="tc_help_jobTypes_2" text="Урожай принадлежит заказчику и должен попасть в пункт продажи, указанный в предложении (если ваша ферма не может там выгрузиться или он только декорация, он меняется на самый выгодный доступный вам). Нужны два работника — один убирает, другой возит, — или вы делаете всё сами. Выгружать урожай можно только там."/>
 		<text name="tc_help_jobTypes_3_title" text="Тюки"/>
@@ -2899,7 +2958,7 @@
 		<text name="tc_help_people_title" text="Вкладка «Люди»"/>
 		<text name="tc_help_people_1" text="Земля, которой вы не владеете, принадлежит фермерам округи, и работа поступает от них. Раздел «Другие» на вкладке «Люди» перечисляет их и местного чиновника."/>
 		<text name="tc_help_people_2_title" text="Фермеры"/>
-		<text name="tc_help_people_2" text="У каждого свои поля и, возможно, двор, а раздел показывает, что вы для них сделали, сколько они заплатили и как к вам относятся. Когда вы покупаете или продаёте землю, она уходит от ближайшего фермера или переходит к нему."/>
+		<text name="tc_help_people_2" text="У каждого свои поля и, возможно, двор, а раздел показывает, что вы для них сделали, сколько они заплатили и как к вам относятся. Когда вы покупаете или продаёте землю, она уходит от ближайшего фермера или переходит к нему. У них есть и своя техника: тракторы, комбайн и прицеп, культиватор и сеялка, часто плуг, а если они выращивают траву, то и косилка, ворошилка, грабли и пресс-подборщик."/>
 		<text name="tc_help_people_3_title" text="Местный чиновник"/>
 		<text name="tc_help_people_3" text="Работа, не принадлежащая ни одному фермеру, например уборка упавших деревьев или мусора у дорог, поступает от местного чиновника."/>
 		<text name="tc_help_people_4_title" text="Изменение"/>
@@ -2914,6 +2973,16 @@
 		<text name="tc_help_relationships_3" text="Поссорившийся с вами фермер ничего не предлагает, пока отношения не наладятся, понемногу каждый месяц. Он рассказывает и соседям: те, кто рядом, думают о вас хуже, как и вся отрасль."/>
 		<text name="tc_help_relationships_4_title" text="Жалобы"/>
 		<text name="tc_help_relationships_4" text="После проваленного или плохого заказа, оставившего его недовольным, фермер может пожаловаться. Это предупреждение: подведёте снова — можете его потерять."/>
+		<text name="tc_help_goodwill_title" text="Расположение"/>
+		<text name="tc_help_goodwill_1" text="Расположение — это то, что фермер сделает для вас благодаря вашим делам, отдельно от ваших отношений. Вкладка «Люди» показывает ваше расположение у каждого фермера."/>
+		<text name="tc_help_goodwill_2_title" text="Как его получить"/>
+		<text name="tc_help_goodwill_2" text="Вы получаете расположение, пока отношения с фермером Хорошие или Отличные: немного каждый месяц, больше при Отличных, и больше за каждую выполненную работу и каждую услугу. Сосед, чья земля рядом с вашей, даёт больше. Максимум — 100."/>
+		<text name="tc_help_goodwill_3_title" text="Как взять технику"/>
+		<text name="tc_help_goodwill_3" text="Откройте «Технику» фермера на вкладке «Люди», выделите машину, выберите «Взять взаймы» и число дней. Каждый день стоит расположения, больше за крупную технику и меньше у соседа; тратить его можно при Нейтральных отношениях и лучше. Техника будет ждать во дворе или на одном из полей. Пользуйтесь как своей и поставьте её на место до конца последнего дня. Платите только за израсходованное топливо. Кнопка «Показать на карте» в сообщениях отмечает, где она ждёт."/>
+		<text name="tc_help_goodwill_4_title" text="Возврат с опозданием"/>
+		<text name="tc_help_goodwill_4" text="Каждый день опоздания стоит расположения и немного доверия, а напоминание приходит ежедневно. Через три дня за ней приедут: вы теряете всё расположение, доверие сильно падает, и вы платите за хлопоты."/>
+		<text name="tc_help_goodwill_5_title" text="Одолжить технику"/>
+		<text name="tc_help_goodwill_5" text="Время от времени фермер, с которым у вас хорошие или отличные отношения, просит одолжить вашу технику, подходящую к сезону. Одолженная техника какое-то время отсутствует: её нельзя ни использовать, ни продать, пока она не вернётся, с частью израсходованного топлива. Взамен вы получаете добрую волю и чуть больше доверия. Отказ ничего не стоит."/>
 		<text name="tc_help_farmerYards_title" text="Дворы фермеров"/>
 		<text name="tc_help_farmerYards_1" text="Фермы на карте, которыми не владеет ни один игрок, — дворы фермеров, определённые по их постройкам. В светлое время фермер стоит у себя во дворе."/>
 		<text name="tc_help_farmerYards_2_title" text="Настройка двора"/>

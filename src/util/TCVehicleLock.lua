@@ -1,7 +1,8 @@
 -- Keeps the player out of equipment that's away with a hired worker: every
 -- vehicle on an allocated/in_progress hired-worker job (020), sitting in a
 -- post-job buffer (023), still hidden waiting for a parking space (062),
--- stolen (069), or a lot at an auction (135), can't be tabbed to or driven. A player
+-- stolen (069), lent to a farmer (227), or a lot at an auction (135), can't be
+-- tabbed to or driven. A player
 -- self-allocated job is never locked - the player is the one driving it.
 -- 169: the ploughing match's lent kit too, for everyone but the plot's farm
 -- while its run's on (PloughingMatch:getLockedKit, for this machine's
@@ -142,6 +143,12 @@ local function collectLockedVehicleIds()
     -- 069: stolen, hidden until the police report.
     if tc.Theft ~= nil then
         for vehicleId in pairs(tc.Theft:getStolenVehicleIds()) do
+            shouldLock[vehicleId] = TCVehicleLock.REASON_BUSY
+        end
+    end
+    -- 227: lent to a farmer, hidden until it's back.
+    if tc.LendRequests ~= nil then
+        for vehicleId in pairs(tc.LendRequests:getLentVehicleIds()) do
             shouldLock[vehicleId] = TCVehicleLock.REASON_BUSY
         end
     end

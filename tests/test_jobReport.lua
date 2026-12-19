@@ -47,7 +47,11 @@ local function setup()
     -- ready day (nil: can't be predicted), world.readyUntil[fieldId] the
     -- last day it's still ready.
     world.readyOn, world.readyUntil = {}, {}
+    -- The real ready-state rule, the walk faked.
+    world:load("src/util/TCCropPrediction.lua")
+    local isHarvestReadyState = TCCropPrediction.isHarvestReadyState
     TCCropPrediction = {
+        isHarvestReadyState = isHarvestReadyState,
         getEstimatedHarvestReadyDate = function(field)
             local day = world.readyOn[field:getId()]
             return day ~= nil and { absoluteDay = day } or nil

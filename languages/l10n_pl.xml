@@ -499,6 +499,8 @@
 		<text name="finance_tcWages" text="Płace pracowników" />
 		<text name="tc_moneyType_agency" text="Pracownicy agencji" />
 		<text name="finance_tcAgency" text="Pracownicy agencji" />
+		<text name="tc_moneyType_borrowing" text="Pożyczone maszyny"/>
+		<text name="finance_tcBorrowing" text="Pożyczone maszyny"/>
 		<text name="tc_moneyType_jobPayout" text="Zapłata za zlecenia" />
 		<text name="finance_tcJobPayout" text="Zapłata za zlecenia" />
 		<text name="tc_moneyType_contractWork" text="Usługi zlecone" />
@@ -565,12 +567,8 @@
 		<text name="tc_people_detailRelationship" text="Pokrewieństwo" />
 		<text name="tc_fleet_machinesButton" text="Maszyny" />
 		<text name="tc_fleet_machinesTitle" text="Maszyny" />
-		<text name="tc_fleet_machinesPrompt" text="Maszyny %s. Wybierz jedną, aby zmienić jej model." />
 		<text name="tc_fleet_modelsPrompt" text="Wybierz model dla %s %s." />
 		<text name="tc_fleet_modelCurrent" text="%s (aktualny)" />
-		<text name="tc_fleet_machineLine" text="%s: %s" />
-		<text name="tc_fleet_detailsHeading" text="Maszyny" />
-		<text name="tc_fleet_none" text="Brak" />
 		<text name="tc_fleet_noModels" text="W sklepie nie ma modeli dla %s." />
 		<text name="tc_fleet_attachmentRepicked" text="Stary nie pasował do %s, więc jego %s jest teraz %s." />
 		<text name="tc_fleet_refused_noCompany" text="Tylko farma z firmą może wymienić maszyny rolnika." />
@@ -593,6 +591,56 @@
 		<text name="tc_fleet_role_plough" text="Pług" />
 		<text name="tc_fleet_role_cultivator" text="Kultywator" />
 		<text name="tc_fleet_role_seedDrill" text="Siewnik" />
+		<text name="tc_people_detailMachines" text="Maszyny"/>
+		<text name="tc_people_detailGoodwill" text="Przychylność"/>
+		<text name="tc_fleetDialog_title" text="Maszyny: %s"/>
+		<text name="tc_fleetDialog_out" text="Poza"/>
+		<text name="tc_fleetDialog_available" text="Dostępna"/>
+		<text name="tc_fleetDialog_checking" text="Sprawdzanie..."/>
+		<text name="tc_fleetDialog_on" text="Na"/>
+		<text name="tc_fleetDialog_with" text="Z"/>
+		<text name="tc_fleetDialog_role" text="Rola"/>
+		<text name="tc_fleetDialog_status" text="Stan"/>
+		<text name="tc_fleetDialog_specs" text="Specyfikacja"/>
+		<text name="tc_fleetDialog_change" text="Zmień model"/>
+		<text name="tc_fleetDialog_borrow" text="Pożycz"/>
+		<text name="tc_fleetDialog_borrowed" text="Pożyczona"/>
+		<text name="tc_fleetDialog_dueBack" text="Zwrot do"/>
+		<text name="tc_fleetDialog_goodwill" text="Twoja przychylność"/>
+		<text name="tc_goodwill_balanceNeighbour" text="%s, sąsiad"/>
+		<text name="tc_goodwill_dayOne" text="%s dzień: %s przychylności, zwrot do %s"/>
+		<text name="tc_goodwill_dayMany" text="%s dni: %s przychylności, zwrot do %s"/>
+		<text name="tc_goodwill_daysPrompt" text="Na jak długo chcesz pożyczyć maszynę od %s (%s)? Masz u tej osoby %s przychylności."/>
+		<text name="tc_goodwill_agreed" text="Umowa stoi: %s za %s przychylności, zwrot do końca dnia %s. Dostaniesz wiadomość, gdy będzie gotowa do odbioru."/>
+		<text name="tc_goodwill_refused_noCompany" text="Tylko gospodarstwo z firmą może pożyczać maszyny od rolników."/>
+		<text name="tc_goodwill_refused_notFarmer" text="Pożyczyć można tylko maszyny rolnika."/>
+		<text name="tc_goodwill_refused_noMachine" text="Ta maszyna już nie istnieje."/>
+		<text name="tc_goodwill_refused_notBorrowable" text="Tego nie pożycza się osobno: idzie z maszyną, na której się montuje."/>
+		<text name="tc_goodwill_refused_machineOut" text="Ta maszyna jest teraz poza gospodarstwem. Spróbuj, gdy wróci."/>
+		<text name="tc_goodwill_refused_relationship" text="Nic ci nie pożyczy, dopóki wasza relacja jest poniżej Neutralnej."/>
+		<text name="tc_goodwill_refused_days" text="Nie pożyczy jej na tyle dni."/>
+		<text name="tc_goodwill_refused_goodwill" text="Dzień kosztuje %s przychylności, a masz %s."/>
+		<text name="tc_goodwill_refused_goodwillNow" text="Nie masz już na to dość przychylności."/>
+		<text name="tc_goodwill_refused_noSpot" text="Teraz nie ma gdzie jej dla ciebie zostawić. Spróbuj później."/>
+		<text name="tc_goodwill_placeYard" text="na podwórzu"/>
+		<text name="tc_goodwill_placeField" text="na polu %s"/>
+		<text name="tc_goodwill_mapName" text="Miejsce pożyczonej maszyny"/>
+		<text name="tc_goodwill_ready_title" text="Gotowa do odbioru"/>
+		<text name="tc_goodwill_ready_body" text="Maszyna od %s (%s) czeka na ciebie %s. Odstaw ją w to samo miejsce do końca dnia %s."/>
+		<text name="tc_goodwill_dueTomorrow_title" text="Zwrot jutro"/>
+		<text name="tc_goodwill_dueTomorrow_body" text="%s chce odzyskać maszynę (%s) do końca jutra. Zostaw ją %s."/>
+		<text name="tc_goodwill_dueToday_title" text="Zwrot dzisiaj"/>
+		<text name="tc_goodwill_dueToday_body" text="%s chce odzyskać maszynę (%s) do końca dnia. Zostaw ją %s."/>
+		<text name="tc_goodwill_late_title" text="Po terminie"/>
+		<text name="tc_goodwill_late_body" text="Maszyna od %s (%s) jest %s dni po terminie, co każdego dnia kosztuje cię przychylność i zaufanie. Jeśli nie wróci w ciągu %s dni, właściciel po nią przyjedzie. Zostaw ją %s."/>
+		<text name="tc_goodwill_returned_title" text="Maszyna zwrócona"/>
+		<text name="tc_goodwill_returned_body" text="Zwróciłeś maszynę od %s (%s). Zużyte paliwo kosztowało %s."/>
+		<text name="tc_goodwill_unused_title" text="Maszyna zabrana"/>
+		<text name="tc_goodwill_unused_body" text="Nie odebrałeś maszyny od %s (%s), więc została zabrana z powrotem."/>
+		<text name="tc_goodwill_fetched_title" text="Maszyna odebrana"/>
+		<text name="tc_goodwill_fetched_body" text="%s sam przyjechał po maszynę (%s). Paliwo i kłopot kosztowały cię %s oraz całą przychylność."/>
+		<text name="tc_goodwill_cancelled_title" text="Pożyczka odwołana"/>
+		<text name="tc_goodwill_cancelled_body" text="%s nie zdążył wystawić maszyny (%s), więc pożyczka jest odwołana, a przychylność wraca do ciebie."/>
 		<text name="tc_people_noteFallenOut" text="Pokłócili się z tobą, więc na razie nie oferują ci żadnej pracy. Co miesiąc trochę się naprawia." />
 		<text name="tc_relationship_excellent" text="Doskonale" />
 		<text name="tc_relationship_good" text="Dobrze" />
@@ -2481,6 +2529,17 @@
 		<text name="tc_logbook_role_player" text="Kierowany przez" />
 		<text name="tc_logbook_aPlayer" text="Gracz" />
 		<text name="tc_logbook_stolen" text="Skradziony" />
+		<text name="tc_lendRequest_eventName" text="Rolnik pożycza maszynę"/>
+		<text name="tc_lendRequest_askTitle" text="%s prosi o pożyczenie maszyny"/>
+		<text name="tc_lendRequest_askBody" text="Tu %s. Czy mogę pożyczyć twoją maszynę (%s) na kilka dni? Zadbam o nią i oddam, gdy skończę."/>
+		<text name="tc_lendRequest_lendButton" text="Pożycz"/>
+		<text name="tc_lendRequest_lentTitle" text="Maszyna pożyczona"/>
+		<text name="tc_lendRequest_lentBody" text="%s zabiera maszynę (%s) i odda ją %s."/>
+		<text name="tc_lendRequest_notFreeTitle" text="Maszyna niedostępna"/>
+		<text name="tc_lendRequest_notFreeBody" text="%s zapyta kogoś innego: maszyna (%s) nie jest już wolna."/>
+		<text name="tc_lendRequest_returnedTitle" text="Maszyna zwrócona"/>
+		<text name="tc_lendRequest_returnedBody" text="%s zwraca maszynę (%s) z podziękowaniem."/>
+		<text name="tc_logbook_lent" text="Pożyczona"/>
 		<text name="tc_logbook_recoveredChip" text="Odzyskano" />
 		<text name="tc_logbook_machine" text="Maszyna" />
 		<text name="tc_logbook_usedBy" text="Używany przez" />
@@ -2649,7 +2708,7 @@
 		<text name="tc_help_settings_5" text="Wpisz tcHelp w konsoli programisty, aby uzyskać polecenia moda, które pomogą Ci dostosować grę. Są one wymienione w dokumentacji moda." />
 		<text name="tc_help_cat_jobs" text="Zlecenia" />
 		<text name="tc_help_jobTypes_title" text="Rodzaje pracy" />
-		<text name="tc_help_jobTypes_1" text="Oferty obejmują wszystkie prace polowe w grze podstawowej: zbiory, koszenie, przetrząsanie, belowanie, owijanie, uprawę, orkę, siew i sadzenie, nawożenie, opryskiwanie herbicydami, pielenie, pielenie, zbieranie kamieni, rozrzucanie wapna, wałowanie i mulczowanie. Wałowanie jest oferowane na świeżo zasianej uprawie, zanim wzejdzie, a mulczowanie na ściernisku po zbiorach lub na międzyplonie. Trawy danej mapy, takie jak lucerna i koniczyna, są koszone, przetrząsane i belowane jak trawa, ale nigdy nie są zbierane." />
+		<text name="tc_help_jobTypes_1" text="Oferty obejmują wszystkie prace polowe w grze podstawowej: zbiory, koszenie, przetrząsanie, belowanie, owijanie, uprawę, orkę, siew i sadzenie, nawożenie, opryskiwanie herbicydami, pielenie, pielenie, zbieranie kamieni, rozrzucanie wapna, wałowanie i mulczowanie. Wałowanie jest oferowane na świeżo zasianej uprawie, zanim wzejdzie, a mulczowanie na ściernisku po zbiorach, na zwiędłej uprawie lub na międzyplonie. Trawy danej mapy, takie jak lucerna i koniczyna, są koszone, przetrząsane i belowane jak trawa, ale nigdy nie są zbierane." />
 		<text name="tc_help_jobTypes_2_title" text="Zbiór i transport" />
 		<text name="tc_help_jobTypes_2" text="Plon należy do klienta i musi dotrzeć do punktu sprzedaży wskazanego w ofercie (jeśli Twoje gospodarstwo nie może tam rozładować słomy lub jest to tylko miejsce docelowe, słoma zostaje przeniesiona do punktu oferującego najlepsze warunki). Wymaga to dwóch pracowników – jednego do zbioru i jednego do transportu – lub możesz to zrobić samodzielnie. Plonu nie można rozładować nigdzie indziej." />
 		<text name="tc_help_jobTypes_3_title" text="Bele" />
@@ -2889,7 +2948,7 @@
 		<text name="tc_help_people_title" text="Zakładka „Ludzie”" />
 		<text name="tc_help_people_1" text="Ziemia, której nie posiadasz, należy do okolicznych rolników, a Twoja praca pochodzi od nich. W widoku „Inni” w zakładce „Ludzie” wyświetlana jest lista ich i lokalnego urzędnika." />
 		<text name="tc_help_people_2_title" text="Rolnicy" />
-		<text name="tc_help_people_2" text="Każdy z nich ma własne pola i być może podwórko, a widok pokazuje, co dla nich zrobiłeś, ile zapłacili i co o Tobie myślą. Kiedy kupujesz lub sprzedajesz ziemię, opuszcza ona lub dołącza do pobliskiego rolnika." />
+		<text name="tc_help_people_2" text="Każdy z nich ma własne pola i być może podwórko, a widok pokazuje, co dla nich zrobiłeś, ile zapłacili i co o Tobie myślą. Kiedy kupujesz lub sprzedajesz ziemię, opuszcza ona lub dołącza do pobliskiego rolnika. Mają też własne maszyny: ciągniki, kombajn i przyczepę, kultywator i siewnik, często pług, a jeśli uprawiają trawę, także kosiarkę, przetrząsacz, zgrabiarkę i prasę." />
 		<text name="tc_help_people_3_title" text="Lokalny urzędnik" />
 		<text name="tc_help_people_3" text="Prace, które nie należą do rolnika, takie jak usuwanie powalonych drzew czy wyrzucanie śmieci przy drogach, wykonuje lokalny urzędnik." />
 		<text name="tc_help_people_4_title" text="Edycja" />
@@ -2904,6 +2963,16 @@
 		<text name="tc_help_relationships_3" text="Rolnik, który się z tobą pokłócił, nie oferuje nic, dopóki sytuacja się nie poprawi, stopniowo co miesiąc. Mówią też sąsiadom: sąsiedzi mają o tobie gorsze zdanie, podobnie jak i sam interes." />
 		<text name="tc_help_relationships_4_title" text="Skargi" />
 		<text name="tc_help_relationships_4" text="Po nieudanej lub źle wykonanej pracy, która go nie satysfakcjonuje, rolnik może złożyć skargę. To ostrzeżenie: jeśli go ponownie zawiedziesz, możesz go stracić." />
+		<text name="tc_help_goodwill_title" text="Przychylność"/>
+		<text name="tc_help_goodwill_1" text="Przychylność to to, co rolnik zrobi dla ciebie dzięki waszym interesom, niezależnie od waszej relacji. Zakładka Ludzie pokazuje twoją u każdego rolnika."/>
+		<text name="tc_help_goodwill_2_title" text="Zdobywanie"/>
+		<text name="tc_help_goodwill_2" text="Zdobywasz przychylność, dopóki relacja z rolnikiem jest Dobra lub Doskonała: trochę co miesiąc, więcej przy Doskonałej, i więcej za każde ukończone zlecenie i każdą przysługę. Sąsiad, którego ziemia leży blisko twojej, daje więcej. Maksimum to 100."/>
+		<text name="tc_help_goodwill_3_title" text="Pożyczanie maszyny"/>
+		<text name="tc_help_goodwill_3" text="Otwórz Maszyny rolnika w zakładce Ludzie, zaznacz maszynę, wybierz Pożycz i liczbę dni. Każdy dzień kosztuje przychylność, więcej za większe maszyny i mniej u sąsiada; możesz ją wydawać przy relacji Neutralnej lub lepszej. Maszyna czeka na podwórzu albo na jednym z pól. Używaj jej jak swojej i odstaw tam, gdzie ją zastałeś, do końca ostatniego dnia. Płacisz tylko za zużyte paliwo. „Pokaż na mapie” w wiadomościach zaznacza, gdzie czeka."/>
+		<text name="tc_help_goodwill_4_title" text="Zwrot po terminie"/>
+		<text name="tc_help_goodwill_4" text="Każdy dzień spóźnienia kosztuje przychylność i trochę zaufania, a przypomnienie przychodzi codziennie. Po trzech dniach właściciel sam po nią przyjedzie: tracisz całą przychylność, zaufanie mocno spada i płacisz za kłopot."/>
+		<text name="tc_help_goodwill_5_title" text="Pożyczanie maszyny"/>
+		<text name="tc_help_goodwill_5" text="Od czasu do czasu rolnik, z którym masz dobre lub doskonałe relacje, prosi o pożyczenie jednej z twoich maszyn, która pasuje do pory roku. Pożyczona maszyna znika na jakiś czas: nie możesz jej używać ani sprzedać, dopóki nie wróci, z częścią zużytego paliwa. W zamian zyskujesz dobrą wolę i trochę więcej zaufania. Odmowa nic nie kosztuje."/>
 		<text name="tc_help_farmerYards_title" text="Podwórka rolnika" />
 		<text name="tc_help_farmerYards_1" text="Gospodarstwa na mapie, których nie posiada żaden gracz, to podwórka rolnika, prowadzone z budynków. W świetle dziennym rolnik stoi na swoim podwórku." />
 		<text name="tc_help_farmerYards_2_title" text="Ustawienie podwórza" />

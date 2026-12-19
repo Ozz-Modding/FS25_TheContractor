@@ -499,6 +499,8 @@
 		<text name="finance_tcWages" text="Henkilöstön palkat" />
 		<text name="tc_moneyType_agency" text="Vuokratyövoima" />
 		<text name="finance_tcAgency" text="Vuokratyövoima" />
+		<text name="tc_moneyType_borrowing" text="Lainatut koneet"/>
+		<text name="finance_tcBorrowing" text="Lainatut koneet"/>
 		<text name="tc_moneyType_jobPayout" text="Työkorvaus" />
 		<text name="finance_tcJobPayout" text="Työkorvaus" />
 		<text name="tc_moneyType_contractWork" text="Urakointityöt" />
@@ -565,12 +567,8 @@
 		<text name="tc_people_detailRelationship" text="Suhde" />
 		<text name="tc_fleet_machinesButton" text="Koneet" />
 		<text name="tc_fleet_machinesTitle" text="Koneet" />
-		<text name="tc_fleet_machinesPrompt" text="%s:n koneet. Valitse yksi vaihtaaksesi sen mallin." />
 		<text name="tc_fleet_modelsPrompt" text="Valitse malli %s:n %s:lle." />
 		<text name="tc_fleet_modelCurrent" text="%s (nykyinen)" />
-		<text name="tc_fleet_machineLine" text="%s: %s" />
-		<text name="tc_fleet_detailsHeading" text="Koneet" />
-		<text name="tc_fleet_none" text="Ei mitään" />
 		<text name="tc_fleet_noModels" text="Verstaalla ei ole malleja %s:lle." />
 		<text name="tc_fleet_attachmentRepicked" text="Vanha ei sopinut %s:een, joten sen %s on nyt %s." />
 		<text name="tc_fleet_refused_noCompany" text="Vain yritysomisteinen maatila voi vaihtaa viljelijän koneita." />
@@ -593,6 +591,56 @@
 		<text name="tc_fleet_role_plough" text="Aura" />
 		<text name="tc_fleet_role_cultivator" text="Kultivaattori" />
 		<text name="tc_fleet_role_seedDrill" text="Kylvökone" />
+		<text name="tc_people_detailMachines" text="Koneet"/>
+		<text name="tc_people_detailGoodwill" text="Hyvä tahto"/>
+		<text name="tc_fleetDialog_title" text="Koneet: %s"/>
+		<text name="tc_fleetDialog_out" text="Poissa"/>
+		<text name="tc_fleetDialog_available" text="Vapaana"/>
+		<text name="tc_fleetDialog_checking" text="Tarkistetaan..."/>
+		<text name="tc_fleetDialog_on" text="Kiinni"/>
+		<text name="tc_fleetDialog_with" text="Mukana"/>
+		<text name="tc_fleetDialog_role" text="Rooli"/>
+		<text name="tc_fleetDialog_status" text="Tila"/>
+		<text name="tc_fleetDialog_specs" text="Tekniset tiedot"/>
+		<text name="tc_fleetDialog_change" text="Vaihda malli"/>
+		<text name="tc_fleetDialog_borrow" text="Lainaa"/>
+		<text name="tc_fleetDialog_borrowed" text="Lainassa"/>
+		<text name="tc_fleetDialog_dueBack" text="Palautettava"/>
+		<text name="tc_fleetDialog_goodwill" text="Hyvä tahtosi"/>
+		<text name="tc_goodwill_balanceNeighbour" text="%s, naapuri"/>
+		<text name="tc_goodwill_dayOne" text="%s päivä: %s hyvää tahtoa, palautus viimeistään %s"/>
+		<text name="tc_goodwill_dayMany" text="%s päivää: %s hyvää tahtoa, palautus viimeistään %s"/>
+		<text name="tc_goodwill_daysPrompt" text="Kuinka pitkäksi aikaa haluat lainata koneen henkilöltä %s (%s)? Sinulla on %s hyvää tahtoa hänen luonaan."/>
+		<text name="tc_goodwill_agreed" text="Sovittu: %s hintaan %s hyvää tahtoa, palautus päivän %s loppuun mennessä. Saat viestin, kun sen voi noutaa."/>
+		<text name="tc_goodwill_refused_noCompany" text="Vain yrityksen omistava tila voi lainata viljelijän koneita."/>
+		<text name="tc_goodwill_refused_notFarmer" text="Vain viljelijän koneita voi lainata."/>
+		<text name="tc_goodwill_refused_noMachine" text="Sitä konetta ei enää ole."/>
+		<text name="tc_goodwill_refused_notBorrowable" text="Sitä ei lainata yksinään: se tulee koneen mukana, johon se kiinnittyy."/>
+		<text name="tc_goodwill_refused_machineOut" text="Kone on nyt muualla. Yritä uudelleen, kun se on palannut."/>
+		<text name="tc_goodwill_refused_relationship" text="Et saa mitään lainaan, kun suhteenne on alle Neutraalin."/>
+		<text name="tc_goodwill_refused_days" text="Sitä ei lainata niin moneksi päiväksi."/>
+		<text name="tc_goodwill_refused_goodwill" text="Päivä maksaa %s hyvää tahtoa, ja sinulla on %s."/>
+		<text name="tc_goodwill_refused_goodwillNow" text="Sinulla ei enää ole siihen tarpeeksi hyvää tahtoa."/>
+		<text name="tc_goodwill_refused_noSpot" text="Nyt ei ole paikkaa, johon jättää se sinulle. Yritä myöhemmin."/>
+		<text name="tc_goodwill_placeYard" text="pihalla"/>
+		<text name="tc_goodwill_placeField" text="pellolla %s"/>
+		<text name="tc_goodwill_mapName" text="Lainakoneen paikka"/>
+		<text name="tc_goodwill_ready_title" text="Noudettavissa"/>
+		<text name="tc_goodwill_ready_body" text="Kone henkilöltä %s (%s) odottaa sinua %s. Tuo se samaan paikkaan päivän %s loppuun mennessä."/>
+		<text name="tc_goodwill_dueTomorrow_title" text="Palautus huomenna"/>
+		<text name="tc_goodwill_dueTomorrow_body" text="%s haluaa koneen (%s) takaisin huomisen loppuun mennessä. Jätä se %s."/>
+		<text name="tc_goodwill_dueToday_title" text="Palautus tänään"/>
+		<text name="tc_goodwill_dueToday_body" text="%s haluaa koneen (%s) takaisin tämän päivän loppuun mennessä. Jätä se %s."/>
+		<text name="tc_goodwill_late_title" text="Myöhässä"/>
+		<text name="tc_goodwill_late_body" text="Kone henkilöltä %s (%s) on %s päivää myöhässä, mikä maksaa sinulle hyvää tahtoa ja luottamusta joka päivä. Jos se ei palaa %s päivän kuluessa, se haetaan. Jätä se %s."/>
+		<text name="tc_goodwill_returned_title" text="Kone palautettu"/>
+		<text name="tc_goodwill_returned_body" text="Palautit koneen henkilölle %s (%s). Käytetty polttoaine maksoi %s."/>
+		<text name="tc_goodwill_unused_title" text="Kone otettu takaisin"/>
+		<text name="tc_goodwill_unused_body" text="Et koskaan noutanut konetta henkilöltä %s (%s), joten se otettiin takaisin."/>
+		<text name="tc_goodwill_fetched_title" text="Kone haettu"/>
+		<text name="tc_goodwill_fetched_body" text="%s haki koneen (%s) itse. Polttoaine ja vaiva maksoivat sinulle %s ja kaiken hyvän tahtosi."/>
+		<text name="tc_goodwill_cancelled_title" text="Laina peruttu"/>
+		<text name="tc_goodwill_cancelled_body" text="%s ei saanut konetta (%s) esille ajoissa, joten laina on peruttu ja saat hyvän tahtosi takaisin."/>
 		<text name="tc_people_noteFallenOut" text="He ovat riitaantuneet kanssasi, joten he eivät tarjoa sinulle nyt töitä. Se korjaantuu vähän joka kuukausi." />
 		<text name="tc_relationship_excellent" text="Erinomainen" />
 		<text name="tc_relationship_good" text="Hyvä" />
@@ -2481,6 +2529,17 @@
 		<text name="tc_logbook_role_player" text="Ajaja" />
 		<text name="tc_logbook_aPlayer" text="Pelaaja" />
 		<text name="tc_logbook_stolen" text="Varastettu" />
+		<text name="tc_lendRequest_eventName" text="Viljelijä lainaa koneen"/>
+		<text name="tc_lendRequest_askTitle" text="%s pyytää lainaksi konetta"/>
+		<text name="tc_lendRequest_askBody" text="Täällä %s. Voisinko lainata konettasi (%s) muutamaksi päiväksi? Pidän siitä hyvää huolta ja tuon sen takaisin, kun olen valmis."/>
+		<text name="tc_lendRequest_lendButton" text="Lainaa"/>
+		<text name="tc_lendRequest_lentTitle" text="Kone lainattu"/>
+		<text name="tc_lendRequest_lentBody" text="%s haki koneesi (%s) ja tuo sen takaisin %s."/>
+		<text name="tc_lendRequest_notFreeTitle" text="Kone ei ole vapaana"/>
+		<text name="tc_lendRequest_notFreeBody" text="%s kysyy joltakulta muulta: koneesi (%s) ei ole enää vapaana."/>
+		<text name="tc_lendRequest_returnedTitle" text="Kone palautettu"/>
+		<text name="tc_lendRequest_returnedBody" text="%s toi koneesi (%s) takaisin kiitosten kera."/>
+		<text name="tc_logbook_lent" text="Lainassa"/>
 		<text name="tc_logbook_recoveredChip" text="Palautettu" />
 		<text name="tc_logbook_machine" text="Kone" />
 		<text name="tc_logbook_usedBy" text="Käyttäjä" />
@@ -2649,7 +2708,7 @@
 		<text name="tc_help_settings_5" text="Kirjoita kehittäjäkonsoliin tcHelp saadaksesi modin komennot pelin mukauttamiseksi. Ne on lueteltu modin dokumentaatiossa." />
 		<text name="tc_help_cat_jobs" text="Urakat" />
 		<text name="tc_help_jobTypes_title" text="Työtyypit" />
-		<text name="tc_help_jobTypes_1" text="Tarjoukset kattavat kaikki peruspelin peltotyöt: sadonkorjuun, niiton, heinänkorjuun, paalauksen, käärimisen, viljelyn, kyntämisen, kylvön ja istutuksen, lannoituksen, rikkakasvien torjunnan, kitkemisen, kuokkimisen, kivien poiminnan, kalkin levityksen, jyräyksen ja murskauksen. Jyräystä tarjotaan juuri kylvetylle kasville ennen sen orastumista ja murskausta sängelle sadonkorjuun jälkeen tai kerääjäkasville. Kartan omat heinät, kuten sinimailasen ja apilan, niitetään, heinätään ja paalataan kuten heinä, eikä niitä koskaan korjata." />
+		<text name="tc_help_jobTypes_1" text="Tarjoukset kattavat kaikki peruspelin peltotyöt: sadonkorjuun, niiton, heinänkorjuun, paalauksen, käärimisen, viljelyn, kyntämisen, kylvön ja istutuksen, lannoituksen, rikkakasvien torjunnan, kitkemisen, kuokkimisen, kivien poiminnan, kalkin levityksen, jyräyksen ja murskauksen. Jyräystä tarjotaan juuri kylvetylle kasville ennen sen orastumista ja murskausta sängelle sadonkorjuun jälkeen, kuihtuneelle kasville tai kerääjäkasville. Kartan omat heinät, kuten sinimailasen ja apilan, niitetään, heinätään ja paalataan kuten heinä, eikä niitä koskaan korjata." />
 		<text name="tc_help_jobTypes_2_title" text="Sadonkorjuu ja metsästys" />
 		<text name="tc_help_jobTypes_2" text="Sato kuuluu asiakkaalle ja sen on saavutettava tarjouksessa mainittuun myyntipisteeseen (jos tilasi ei voi purkaa sitä siellä tai se on vain maisemaa, se siirtyy parhaiten palkattuun pisteeseen). Työhön tarvitaan kaksi työntekijää, yksi sadonkorjuuseen ja yksi kuljetukseen, tai voit tehdä koko kuorman itse. Satoa ei voi purkaa muualle kuin sinne." />
 		<text name="tc_help_jobTypes_3_title" text="Paalit" />
@@ -2889,7 +2948,7 @@
 		<text name="tc_help_people_title" text="Ihmiset-välilehti" />
 		<text name="tc_help_people_1" text="Maa, jota et omista, kuuluu alueen maanviljelijöille, ja työsi tulee heiltä. Ihmiset-välilehden Muut-näkymässä luetellaan heidät ja paikallinen virkamies." />
 		<text name="tc_help_people_2_title" text="Maanviljelijät" />
-		<text name="tc_help_people_2" text="Jokaisella on omat peltonsa ja ehkä piha, ja näkymä näyttää, mitä olet tehnyt heidän hyväkseen, mitä he ovat maksaneet ja mitä he ajattelevat sinusta. Kun ostat tai myyt maata, se siirtyy läheiselle maanviljelijälle tai siirtyy hänen omistukseensa." />
+		<text name="tc_help_people_2" text="Jokaisella on omat peltonsa ja ehkä piha, ja näkymä näyttää, mitä olet tehnyt heidän hyväkseen, mitä he ovat maksaneet ja mitä he ajattelevat sinusta. Kun ostat tai myyt maata, se siirtyy läheiselle maanviljelijälle tai siirtyy hänen omistukseensa. Heillä on myös omat koneensa: traktoreita, leikkuupuimuri ja peräkärry, kultivaattori ja kylvökone, usein aura, ja jos he kasvattavat nurmea, niittokone, pöyhin, karhotin ja paalain." />
 		<text name="tc_help_people_3_title" text="Paikallinen virkamies" />
 		<text name="tc_help_people_3" text="Työt, jotka eivät kuulu maanviljelijöille, kuten kaatuneiden puiden raivaus tai tienvarsien kaatopaikkajätteen kerääminen, tulevat paikalliselta virkamieheltä." />
 		<text name="tc_help_people_4_title" text="Muokkaaminen" />
@@ -2904,6 +2963,16 @@
 		<text name="tc_help_relationships_3" text="Maanviljelijä, joka on riitaantunut kanssasi, ei tarjoa mitään ennen kuin se korjaantuu, vähän joka kuukausi. He kertovat myös naapureille: lähellä olevat arvostavat sinua vähemmän, ja niin tekee kauppakin." />
 		<text name="tc_help_relationships_4_title" text="Valitukset" />
 		<text name="tc_help_relationships_4" text="Epäonnistuneen tai huonon työn jälkeen, joka jättää heidät tyytymättömiksi, maanviljelijä saattaa valittaa. Se on varoitus: jos petät heidät uudelleen, saatat menettää heidät." />
+		<text name="tc_help_goodwill_title" text="Hyvä tahto"/>
+		<text name="tc_help_goodwill_1" text="Hyvä tahto on se, mitä viljelijä tekee puolestasi yhteisten kauppojenne ansiosta, erillään suhteestanne. Ihmiset-välilehti näyttää omasi jokaisen viljelijän luona."/>
+		<text name="tc_help_goodwill_2_title" text="Sen ansaitseminen"/>
+		<text name="tc_help_goodwill_2" text="Ansaitset hyvää tahtoa, kun suhteesi viljelijään on Hyvä tai Erinomainen: vähän joka kuukausi, enemmän Erinomaisella, ja lisää jokaisesta valmiista työstä ja palveluksesta. Naapuri, jonka maa on lähellä omaasi, antaa enemmän. Enimmäismäärä on 100."/>
+		<text name="tc_help_goodwill_3_title" text="Koneen lainaaminen"/>
+		<text name="tc_help_goodwill_3" text="Avaa viljelijän Koneet Ihmiset-välilehdellä, korosta kone, valitse Lainaa ja päivien määrä. Jokainen päivä maksaa hyvää tahtoa, enemmän isoista koneista ja vähemmän naapurilta, ja voit käyttää sitä, kun suhde on Neutraali tai parempi. Kone odottaa pihalla tai jollakin pelloista. Käytä sitä kuin omaasi ja pysäköi se löytöpaikkaansa viimeisen päivän loppuun mennessä. Maksat vain käytetyn polttoaineen. Viestien Näytä kartalla -painike merkitsee, missä se odottaa."/>
+		<text name="tc_help_goodwill_4_title" text="Myöhäinen palautus"/>
+		<text name="tc_help_goodwill_4" text="Jokainen myöhästymispäivä maksaa hyvää tahtoa ja vähän luottamusta, ja muistutus tulee joka päivä. Kolmen päivän jälkeen kone haetaan: menetät kaiken hyvän tahdon, luottamus kärsii pahasti ja maksat vaivasta."/>
+		<text name="tc_help_goodwill_5_title" text="Koneen lainaaminen"/>
+		<text name="tc_help_goodwill_5" text="Silloin tällöin viljelijä, jonka kanssa välisi ovat hyvät tai erinomaiset, pyytää lainaksi jotakin koneistasi, joka sopii vuodenaikaan. Jos lainaat sen, se on poissa jonkin aikaa: et voi käyttää tai myydä sitä ennen kuin se palautetaan, osa polttoaineesta käytettynä. Hän kiittää hyvällä tahdolla ja hieman suuremmalla luottamuksella. Kieltäytyminen ei maksa mitään."/>
 		<text name="tc_help_farmerYards_title" text="Maanviljelijöiden pihat" />
 		<text name="tc_help_farmerYards_1" text="Kartalla olevat maatilat, joita kukaan pelaaja ei omista, ovat maanviljelijöiden pihoja, jotka on muokattu heidän rakennuksistaan. Päivänvalossa maanviljelijä seisoo pihallaan." />
 		<text name="tc_help_farmerYards_2_title" text="Pihan perustaminen" />

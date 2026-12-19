@@ -778,6 +778,27 @@ Credits:
                     <text text="$l10n_tc_help_relationships_4"/>
                 </paragraph>
             </page>
+            <page title="$l10n_tc_help_goodwill_title" iconSliceId="tcHelpIcons.goodwill">
+                <paragraph>
+                    <text text="$l10n_tc_help_goodwill_1"/>
+                </paragraph>
+                <paragraph>
+                    <title text="$l10n_tc_help_goodwill_2_title"/>
+                    <text text="$l10n_tc_help_goodwill_2"/>
+                </paragraph>
+                <paragraph>
+                    <title text="$l10n_tc_help_goodwill_3_title"/>
+                    <text text="$l10n_tc_help_goodwill_3"/>
+                </paragraph>
+                <paragraph>
+                    <title text="$l10n_tc_help_goodwill_4_title"/>
+                    <text text="$l10n_tc_help_goodwill_4"/>
+                </paragraph>
+                <paragraph>
+                    <title text="$l10n_tc_help_goodwill_5_title"/>
+                    <text text="$l10n_tc_help_goodwill_5"/>
+                </paragraph>
+            </page>
             <page title="$l10n_tc_help_farmerYards_title" iconSliceId="tcHelpIcons.farmerYards">
                 <paragraph>
                     <text text="$l10n_tc_help_farmerYards_1"/>

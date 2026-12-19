@@ -499,6 +499,8 @@
 		<text name="finance_tcWages" text="Staff wages"/>
 		<text name="tc_moneyType_agency" text="Agency staff"/>
 		<text name="finance_tcAgency" text="Agency staff"/>
+		<text name="tc_moneyType_borrowing" text="Borrowed machines"/>
+		<text name="finance_tcBorrowing" text="Borrowed machines"/>
 		<text name="tc_moneyType_jobPayout" text="Job payout"/>
 		<text name="finance_tcJobPayout" text="Job payout"/>
 		<text name="tc_moneyType_contractWork" text="Contract work"/>
@@ -566,12 +568,8 @@
 		<!-- 122: a farmer's machines -->
 		<text name="tc_fleet_machinesButton" text="Machines"/>
 		<text name="tc_fleet_machinesTitle" text="Machines"/>
-		<text name="tc_fleet_machinesPrompt" text="%s's machines. Choose one to change its model."/>
 		<text name="tc_fleet_modelsPrompt" text="Choose a model for %s's %s."/>
 		<text name="tc_fleet_modelCurrent" text="%s (current)"/>
-		<text name="tc_fleet_machineLine" text="%s: %s"/>
-		<text name="tc_fleet_detailsHeading" text="Machines"/>
-		<text name="tc_fleet_none" text="None"/>
 		<text name="tc_fleet_noModels" text="The shop has no models for a %s."/>
 		<text name="tc_fleet_attachmentRepicked" text="The old one didn't fit the %s, so its %s is now a %s."/>
 		<text name="tc_fleet_refused_noCompany" text="Only a farm with a company can change a farmer's machines."/>
@@ -594,6 +592,56 @@
 		<text name="tc_fleet_role_plough" text="Plough"/>
 		<text name="tc_fleet_role_cultivator" text="Cultivator"/>
 		<text name="tc_fleet_role_seedDrill" text="Seed drill"/>
+		<text name="tc_people_detailMachines" text="Machines"/>
+		<text name="tc_people_detailGoodwill" text="Goodwill"/>
+		<text name="tc_fleetDialog_title" text="%s's machines"/>
+		<text name="tc_fleetDialog_out" text="Out"/>
+		<text name="tc_fleetDialog_available" text="Available"/>
+		<text name="tc_fleetDialog_checking" text="Checking..."/>
+		<text name="tc_fleetDialog_on" text="On"/>
+		<text name="tc_fleetDialog_with" text="With"/>
+		<text name="tc_fleetDialog_role" text="Role"/>
+		<text name="tc_fleetDialog_status" text="Status"/>
+		<text name="tc_fleetDialog_specs" text="Specifications"/>
+		<text name="tc_fleetDialog_change" text="Change model"/>
+		<text name="tc_fleetDialog_borrow" text="Borrow"/>
+		<text name="tc_fleetDialog_borrowed" text="Borrowed"/>
+		<text name="tc_fleetDialog_dueBack" text="Due back"/>
+		<text name="tc_fleetDialog_goodwill" text="Your goodwill"/>
+		<text name="tc_goodwill_balanceNeighbour" text="%s, neighbour"/>
+		<text name="tc_goodwill_dayOne" text="%s day: %s goodwill, back by %s"/>
+		<text name="tc_goodwill_dayMany" text="%s days: %s goodwill, back by %s"/>
+		<text name="tc_goodwill_daysPrompt" text="How long would you like to borrow %s's %s for? You have %s goodwill with them."/>
+		<text name="tc_goodwill_agreed" text="Agreed: the %s for %s goodwill, due back by the end of %s. You'll get a message when it's ready to collect."/>
+		<text name="tc_goodwill_refused_noCompany" text="Only a farm with a company can borrow a farmer's machines."/>
+		<text name="tc_goodwill_refused_notFarmer" text="Only a farmer's machines can be borrowed."/>
+		<text name="tc_goodwill_refused_noMachine" text="They don't have that machine any more."/>
+		<text name="tc_goodwill_refused_notBorrowable" text="That can't be borrowed on its own: it comes with the machine it goes on."/>
+		<text name="tc_goodwill_refused_machineOut" text="That machine is out at the moment. Try again once it's back."/>
+		<text name="tc_goodwill_refused_relationship" text="They won't lend you anything while your relationship is below Neutral."/>
+		<text name="tc_goodwill_refused_days" text="They won't lend it for that many days."/>
+		<text name="tc_goodwill_refused_goodwill" text="A day with it costs %s goodwill, and you have %s with them."/>
+		<text name="tc_goodwill_refused_goodwillNow" text="You no longer have the goodwill for that."/>
+		<text name="tc_goodwill_refused_noSpot" text="They've nowhere to leave it out for you at the moment. Try again later."/>
+		<text name="tc_goodwill_placeYard" text="in their yard"/>
+		<text name="tc_goodwill_placeField" text="on field %s"/>
+		<text name="tc_goodwill_mapName" text="Borrowed machine's spot"/>
+		<text name="tc_goodwill_ready_title" text="Ready to collect"/>
+		<text name="tc_goodwill_ready_body" text="%s's %s is waiting for you %s. Please bring it back to the same spot by the end of %s."/>
+		<text name="tc_goodwill_dueTomorrow_title" text="Due back tomorrow"/>
+		<text name="tc_goodwill_dueTomorrow_body" text="%s would like their %s back by the end of tomorrow. Leave it %s."/>
+		<text name="tc_goodwill_dueToday_title" text="Due back today"/>
+		<text name="tc_goodwill_dueToday_body" text="%s would like their %s back by the end of today. Leave it %s."/>
+		<text name="tc_goodwill_late_title" text="Overdue"/>
+		<text name="tc_goodwill_late_body" text="%s's %s is %s day(s) late, which costs you goodwill and some of their trust each day. If it isn't back within %s day(s), they'll come for it. Leave it %s."/>
+		<text name="tc_goodwill_returned_title" text="Machine returned"/>
+		<text name="tc_goodwill_returned_body" text="You returned %s's %s. The fuel it used cost %s."/>
+		<text name="tc_goodwill_unused_title" text="Machine taken back"/>
+		<text name="tc_goodwill_unused_body" text="You never collected %s's %s, so they've taken it back."/>
+		<text name="tc_goodwill_fetched_title" text="Machine fetched"/>
+		<text name="tc_goodwill_fetched_body" text="%s came for their %s themselves. The fuel and their trouble cost you %s, and all the goodwill you had with them."/>
+		<text name="tc_goodwill_cancelled_title" text="Loan called off"/>
+		<text name="tc_goodwill_cancelled_body" text="%s couldn't get their %s out to you in time, so the loan's off and your goodwill is back."/>
 		<text name="tc_people_noteFallenOut" text="They've fallen out with you, so they offer you no work for now. It mends a little each month."/>
 		<text name="tc_relationship_excellent" text="Excellent"/>
 		<text name="tc_relationship_good" text="Good"/>
@@ -2490,6 +2538,17 @@
 		<text name="tc_logbook_role_player" text="Driven by"/>
 		<text name="tc_logbook_aPlayer" text="A player"/>
 		<text name="tc_logbook_stolen" text="Stolen"/>
+		<text name="tc_lendRequest_eventName" text="A farmer borrows a machine"/>
+		<text name="tc_lendRequest_askTitle" text="%s asks to borrow a machine"/>
+		<text name="tc_lendRequest_askBody" text="%s here. Could I borrow your %s for a few days? I'll look after it and bring it back when I'm done."/>
+		<text name="tc_lendRequest_lendButton" text="Lend"/>
+		<text name="tc_lendRequest_lentTitle" text="Machine lent"/>
+		<text name="tc_lendRequest_lentBody" text="%s has taken your %s and will bring it back on %s."/>
+		<text name="tc_lendRequest_notFreeTitle" text="Machine not free"/>
+		<text name="tc_lendRequest_notFreeBody" text="%s will ask someone else: your %s isn't free any more."/>
+		<text name="tc_lendRequest_returnedTitle" text="Machine returned"/>
+		<text name="tc_lendRequest_returnedBody" text="%s has brought your %s back, with thanks."/>
+		<text name="tc_logbook_lent" text="Lent out"/>
 		<text name="tc_logbook_recoveredChip" text="Recovered"/>
 		<text name="tc_logbook_machine" text="Machine"/>
 		<text name="tc_logbook_usedBy" text="Used by"/>
@@ -2659,7 +2718,7 @@
 		<text name="tc_help_settings_5" text="Type tcHelp in the developer console for the mod's commands, for tailoring your game. They're listed in the mod's documentation."/>
 		<text name="tc_help_cat_jobs" text="Jobs"/>
 		<text name="tc_help_jobTypes_title" text="Kinds of work"/>
-		<text name="tc_help_jobTypes_1" text="Offers cover all the base game's field work: harvesting, mowing, tedding, baling, wrapping, cultivating, plowing, sowing and planting, fertilising, spraying herbicide, weeding, hoeing, stone picking, spreading lime, rolling and mulching. Rolling is offered on a crop just sown, before it's up, and mulching on stubble after a harvest or on a catch crop. A map's own grasses, such as alfalfa and clover, are mown, tedded and baled like grass, never harvested."/>
+		<text name="tc_help_jobTypes_1" text="Offers cover all the base game's field work: harvesting, mowing, tedding, baling, wrapping, cultivating, plowing, sowing and planting, fertilising, spraying herbicide, weeding, hoeing, stone picking, spreading lime, rolling and mulching. Rolling is offered on a crop just sown, before it's up, and mulching on stubble after a harvest, on a withered crop or on a catch crop. A map's own grasses, such as alfalfa and clover, are mown, tedded and baled like grass, never harvested."/>
 		<text name="tc_help_jobTypes_2_title" text="Harvest and haul"/>
 		<text name="tc_help_jobTypes_2" text="The crop belongs to the customer and has to reach the selling point named in the offer (if your farm can't unload there, or it's only scenery, it moves to the best-paying one you can). It takes two workers, one harvesting and one hauling, or you can do the lot yourself. The crop can't be unloaded anywhere but there."/>
 		<text name="tc_help_jobTypes_3_title" text="Bales"/>
@@ -2899,7 +2958,7 @@
 		<text name="tc_help_people_title" text="The People tab"/>
 		<text name="tc_help_people_1" text="The land you don't own belongs to the area's farmers, and your work comes from them. The People tab's Others view lists them and the local official."/>
 		<text name="tc_help_people_2_title" text="The farmers"/>
-		<text name="tc_help_people_2" text="Each has their own fields and perhaps a yard, and the view shows what you've done for them, what they've paid, and how they feel about you. When you buy or sell land, it leaves or joins a nearby farmer."/>
+		<text name="tc_help_people_2" text="Each has their own fields and perhaps a yard, and the view shows what you've done for them, what they've paid, and how they feel about you. When you buy or sell land, it leaves or joins a nearby farmer. They have their own machines too: tractors, a combine and a trailer, a cultivator and a seed drill, often a plough, and a mower, tedder, rake and baler if they grow grass."/>
 		<text name="tc_help_people_3_title" text="The local official"/>
 		<text name="tc_help_people_3" text="Work that belongs to no farmer, such as clearing fallen trees or roadside fly-tipping, comes from the local official."/>
 		<text name="tc_help_people_4_title" text="Editing"/>
@@ -2914,6 +2973,16 @@
 		<text name="tc_help_relationships_3" text="A farmer who's fallen out with you offers nothing until it mends, a little each month. They tell the neighbours, too: those nearby think less of you, and so does the trade."/>
 		<text name="tc_help_relationships_4_title" text="Complaints"/>
 		<text name="tc_help_relationships_4" text="After a failed or poor job that leaves them unhappy, a farmer may complain. It's a warning: let them down again and you may lose them."/>
+		<text name="tc_help_goodwill_title" text="Goodwill"/>
+		<text name="tc_help_goodwill_1" text="Goodwill is what a farmer will do for you on the strength of your dealings, kept apart from your relationship with them. The People tab shows yours with each farmer."/>
+		<text name="tc_help_goodwill_2_title" text="Earning it"/>
+		<text name="tc_help_goodwill_2" text="You earn goodwill while your relationship with a farmer is Good or Excellent: some every month, more at Excellent, and more for each job you complete for them and for each favour. A neighbour, a farmer whose land is near yours, gives more. It stops growing at 100."/>
+		<text name="tc_help_goodwill_3_title" text="Borrowing a machine"/>
+		<text name="tc_help_goodwill_3" text="Open a farmer's Machines on the People tab, highlight a machine and choose Borrow, then how many days. Each day costs goodwill, more for bigger machines and less from a neighbour, and you can spend it while your relationship is Neutral or better. The machine is left in their yard, or on one of their fields, for you to collect. Use it like your own, then park it back where you found it by the end of its last day. You only pay for the fuel it used. Show on map, in its messages, marks where it waits."/>
+		<text name="tc_help_goodwill_4_title" text="Bringing it back late"/>
+		<text name="tc_help_goodwill_4" text="Each day late costs you goodwill and some of their trust, and you're reminded every day. Three days late, they come for it themselves: you lose all your goodwill with them, their trust takes a big knock, and you pay for their trouble."/>
+		<text name="tc_help_goodwill_5_title" text="Lending a machine"/>
+		<text name="tc_help_goodwill_5" text="Now and then a farmer you're on Good or Excellent terms with asks to borrow one of your machines that suits the season. Lend it and it's away for a while: you can't use or sell it until they bring it back, with some of its fuel used. They thank you with goodwill and a little more trust. Saying no costs nothing."/>
 		<text name="tc_help_farmerYards_title" text="Farmers' yards"/>
 		<text name="tc_help_farmerYards_1" text="Farms on the map that no player owns are farmers' yards, worked out from their buildings. In daylight, a farmer stands about in their yard."/>
 		<text name="tc_help_farmerYards_2_title" text="Setting a yard"/>

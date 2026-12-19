@@ -499,6 +499,8 @@
 		<text name="finance_tcWages" text="Mzdy zaměstnanců" />
 		<text name="tc_moneyType_agency" text="Zaměstnanci agentury" />
 		<text name="finance_tcAgency" text="Zaměstnanci agentury" />
+		<text name="tc_moneyType_borrowing" text="Půjčené stroje"/>
+		<text name="finance_tcBorrowing" text="Půjčené stroje"/>
 		<text name="tc_moneyType_jobPayout" text="Platby za zakázky" />
 		<text name="finance_tcJobPayout" text="Platby za zakázky" />
 		<text name="tc_moneyType_contractWork" text="Smluvní práce" />
@@ -565,12 +567,8 @@
 		<text name="tc_people_detailRelationship" text="Vztah" />
 		<text name="tc_fleet_machinesButton" text="Stroje" />
 		<text name="tc_fleet_machinesTitle" text="Stroje" />
-		<text name="tc_fleet_machinesPrompt" text="Stroje uživatele %s. Vyberte jeden pro změnu jeho modelu." />
 		<text name="tc_fleet_modelsPrompt" text="Vyberte model pro %s a %s." />
 		<text name="tc_fleet_modelCurrent" text="%s (aktuální)" />
-		<text name="tc_fleet_machineLine" text="%s: %s" />
-		<text name="tc_fleet_detailsHeading" text="Stroje" />
-		<text name="tc_fleet_none" text="Žádné" />
 		<text name="tc_fleet_noModels" text="Obchod nemá žádné modely pro %s." />
 		<text name="tc_fleet_attachmentRepicked" text="Starý model se nehodil na %s, takže jeho %s je nyní %s." />
 		<text name="tc_fleet_refused_noCompany" text="Pouze farma s firmou může vyměnit stroje farmáře." />
@@ -593,6 +591,56 @@
 		<text name="tc_fleet_role_plough" text="Pluh" />
 		<text name="tc_fleet_role_cultivator" text="Kultivátor" />
 		<text name="tc_fleet_role_seedDrill" text="Secí stroj" />
+		<text name="tc_people_detailMachines" text="Stroje"/>
+		<text name="tc_people_detailGoodwill" text="Dobrá vůle"/>
+		<text name="tc_fleetDialog_title" text="Stroje: %s"/>
+		<text name="tc_fleetDialog_out" text="Venku"/>
+		<text name="tc_fleetDialog_available" text="K dispozici"/>
+		<text name="tc_fleetDialog_checking" text="Zjišťuji..."/>
+		<text name="tc_fleetDialog_on" text="Na"/>
+		<text name="tc_fleetDialog_with" text="S"/>
+		<text name="tc_fleetDialog_role" text="Role"/>
+		<text name="tc_fleetDialog_status" text="Stav"/>
+		<text name="tc_fleetDialog_specs" text="Parametry"/>
+		<text name="tc_fleetDialog_change" text="Změnit model"/>
+		<text name="tc_fleetDialog_borrow" text="Půjčit si"/>
+		<text name="tc_fleetDialog_borrowed" text="Půjčeno"/>
+		<text name="tc_fleetDialog_dueBack" text="Vrátit do"/>
+		<text name="tc_fleetDialog_goodwill" text="Vaše dobrá vůle"/>
+		<text name="tc_goodwill_balanceNeighbour" text="%s, soused"/>
+		<text name="tc_goodwill_dayOne" text="%s den: %s dobré vůle, vrátit do %s"/>
+		<text name="tc_goodwill_dayMany" text="%s dní: %s dobré vůle, vrátit do %s"/>
+		<text name="tc_goodwill_daysPrompt" text="Na jak dlouho si chcete půjčit stroj od %s (%s)? U této osoby máte %s dobré vůle."/>
+		<text name="tc_goodwill_agreed" text="Domluveno: %s za %s dobré vůle, vrátit do konce dne %s. Až bude připraven k vyzvednutí, dostanete zprávu."/>
+		<text name="tc_goodwill_refused_noCompany" text="Stroje od farmářů si může půjčit jen farma s firmou."/>
+		<text name="tc_goodwill_refused_notFarmer" text="Půjčit si lze jen stroje farmáře."/>
+		<text name="tc_goodwill_refused_noMachine" text="Tento stroj už nemá."/>
+		<text name="tc_goodwill_refused_notBorrowable" text="To se samostatně nepůjčuje: jde se strojem, na který patří."/>
+		<text name="tc_goodwill_refused_machineOut" text="Ten stroj je teď pryč. Zkuste to, až se vrátí."/>
+		<text name="tc_goodwill_refused_relationship" text="Dokud je váš vztah pod Neutrálním, nic vám nepůjčí."/>
+		<text name="tc_goodwill_refused_days" text="Na tolik dní ho nepůjčí."/>
+		<text name="tc_goodwill_refused_goodwill" text="Den stojí %s dobré vůle a vy máte %s."/>
+		<text name="tc_goodwill_refused_goodwillNow" text="Na to už nemáte dost dobré vůle."/>
+		<text name="tc_goodwill_refused_noSpot" text="Teď ho nemá kde nechat. Zkuste to později."/>
+		<text name="tc_goodwill_placeYard" text="na dvoře"/>
+		<text name="tc_goodwill_placeField" text="na poli %s"/>
+		<text name="tc_goodwill_mapName" text="Místo půjčeného stroje"/>
+		<text name="tc_goodwill_ready_title" text="Připraveno k vyzvednutí"/>
+		<text name="tc_goodwill_ready_body" text="Stroj od %s (%s) na vás čeká %s. Vraťte ho na stejné místo do konce dne %s."/>
+		<text name="tc_goodwill_dueTomorrow_title" text="Vrátit zítra"/>
+		<text name="tc_goodwill_dueTomorrow_body" text="%s chce stroj (%s) zpět do konce zítřka. Nechte ho %s."/>
+		<text name="tc_goodwill_dueToday_title" text="Vrátit dnes"/>
+		<text name="tc_goodwill_dueToday_body" text="%s chce stroj (%s) zpět do konce dneška. Nechte ho %s."/>
+		<text name="tc_goodwill_late_title" text="Po termínu"/>
+		<text name="tc_goodwill_late_body" text="Stroj od %s (%s) je %s dní po termínu, což vás každý den stojí dobrou vůli a důvěru. Pokud nebude zpět do %s dní, přijedou si pro něj. Nechte ho %s."/>
+		<text name="tc_goodwill_returned_title" text="Stroj vrácen"/>
+		<text name="tc_goodwill_returned_body" text="Vrátili jste stroj od %s (%s). Spotřebované palivo stálo %s."/>
+		<text name="tc_goodwill_unused_title" text="Stroj odvezen zpět"/>
+		<text name="tc_goodwill_unused_body" text="Stroj od %s (%s) jste si nikdy nevyzvedli, tak si ho vzali zpět."/>
+		<text name="tc_goodwill_fetched_title" text="Stroj odvezen"/>
+		<text name="tc_goodwill_fetched_body" text="%s si pro stroj (%s) přijel sám. Palivo a starosti vás stály %s a veškerou dobrou vůli."/>
+		<text name="tc_goodwill_cancelled_title" text="Zápůjčka zrušena"/>
+		<text name="tc_goodwill_cancelled_body" text="%s nestihl stroj (%s) připravit včas, takže zápůjčka je zrušena a dobrá vůle se vám vrací."/>
 		<text name="tc_people_noteFallenOut" text="Pohádali se s tebou, takže ti prozatím nenabízejí žádnou práci. Každý měsíc se to trochu napraví." />
 		<text name="tc_relationship_excellent" text="Vynikající" />
 		<text name="tc_relationship_good" text="Dobré" />
@@ -2481,6 +2529,17 @@
 		<text name="tc_logbook_role_player" text="Řízeno" />
 		<text name="tc_logbook_aPlayer" text="Hráč" />
 		<text name="tc_logbook_stolen" text="Ukradeno" />
+		<text name="tc_lendRequest_eventName" text="Farmář si půjčuje stroj"/>
+		<text name="tc_lendRequest_askTitle" text="%s si chce půjčit stroj"/>
+		<text name="tc_lendRequest_askBody" text="Tady %s. Dal by se na pár dní půjčit tvůj stroj (%s)? Postarám se o něj a vrátím ho, až skončím."/>
+		<text name="tc_lendRequest_lendButton" text="Půjčit"/>
+		<text name="tc_lendRequest_lentTitle" text="Stroj půjčen"/>
+		<text name="tc_lendRequest_lentBody" text="%s si odváží stroj (%s) a vrátí ho %s."/>
+		<text name="tc_lendRequest_notFreeTitle" text="Stroj není volný"/>
+		<text name="tc_lendRequest_notFreeBody" text="%s se zeptá někoho jiného: stroj (%s) už není volný."/>
+		<text name="tc_lendRequest_returnedTitle" text="Stroj vrácen"/>
+		<text name="tc_lendRequest_returnedBody" text="%s vrací stroj (%s) s poděkováním."/>
+		<text name="tc_logbook_lent" text="Půjčeno"/>
 		<text name="tc_logbook_recoveredChip" text="Obnoveno" />
 		<text name="tc_logbook_machine" text="Stroj" />
 		<text name="tc_logbook_usedBy" text="Používal(a)" />
@@ -2649,7 +2708,7 @@
 		<text name="tc_help_settings_5" text="Zadejte tcHelp do konzole pro vývojáře a zobrazí se vám příkazy modu pro přizpůsobení hry vašim potřebám. Jsou uvedeny v dokumentaci k modu." />
 		<text name="tc_help_cat_jobs" text="Zakázky" />
 		<text name="tc_help_jobTypes_title" text="Druhy prací" />
-		<text name="tc_help_jobTypes_1" text="Nabídky pokrývají veškerou polní práci v základní hře: sklizeň, sečení, obracení, balíkování, balení, kultivaci, orbu, setí a sázení, hnojení, postřik herbicidy, pletí, okopávání, sbírání kamenů, rozmetání vápna, válení a mulčování. Válení se nabízí na čerstvě zaseté plodině, než vzejde, a mulčování na strništi po sklizni nebo na meziplodině. Vlastní trávy mapy, jako je vojtěška a jetel, se sekají, obracejí a balí jako tráva, nikdy se nesklízejí." />
+		<text name="tc_help_jobTypes_1" text="Nabídky pokrývají veškerou polní práci v základní hře: sklizeň, sečení, obracení, balíkování, balení, kultivaci, orbu, setí a sázení, hnojení, postřik herbicidy, pletí, okopávání, sbírání kamenů, rozmetání vápna, válení a mulčování. Válení se nabízí na čerstvě zaseté plodině, než vzejde, a mulčování na strništi po sklizni, na odumřelé plodině nebo na meziplodině. Vlastní trávy mapy, jako je vojtěška a jetel, se sekají, obracejí a balí jako tráva, nikdy se nesklízejí." />
 		<text name="tc_help_jobTypes_2_title" text="Sklizeň a odvoz" />
 		<text name="tc_help_jobTypes_2" text="Úroda patří zákazníkovi a musí dosáhnout prodejního místa uvedeného v nabídce (pokud vaše farma nemůže vyložit úrodu tam, nebo je to jen scenérie, přesune se k nejlépe platícímu, které můžete). Vyžadují to dva pracovníky, jednoho sklízejícího a jednoho odvážejícího, nebo si můžete vše udělat sami. Úrodu nelze vyložit nikde jinde než tam." />
 		<text name="tc_help_jobTypes_3_title" text="Balíky" />
@@ -2889,7 +2948,7 @@
 		<text name="tc_help_people_title" text="Karta Lidé" />
 		<text name="tc_help_people_1" text="Půda, kterou nevlastníte, patří zemědělcům v oblasti a vaše práce pochází od nich. V zobrazení Ostatní na kartě Lidé jsou uvedeni oni a místní úředník." />
 		<text name="tc_help_people_2_title" text="Zemědělci" />
-		<text name="tc_help_people_2" text="Každý z nich má svá vlastní pole a možná i dvůr a v zobrazení je vidět, co jste pro ně udělali, kolik zaplatili a jak se k vám cítí. Když kupujete nebo prodáváte pozemek, odchází nebo se připojuje k blízkému zemědělci." />
+		<text name="tc_help_people_2" text="Každý z nich má svá vlastní pole a možná i dvůr a v zobrazení je vidět, co jste pro ně udělali, kolik zaplatili a jak se k vám cítí. Když kupujete nebo prodáváte pozemek, odchází nebo se připojuje k blízkému zemědělci. Mají i vlastní stroje: traktory, kombajn a návěs, kypřič a secí stroj, často pluh, a pokud pěstují trávu, i žací stroj, obraceč, shrnovač a lis." />
 		<text name="tc_help_people_3_title" text="Místní úředník" />
 		<text name="tc_help_people_3" text="Práce, která nepatří žádnému farmáři, jako je odklízení padlých stromů nebo skládkování odpadu u silnic, provádí místní úředník." />
 		<text name="tc_help_people_4_title" text="Úpravy" />
@@ -2904,6 +2963,16 @@
 		<text name="tc_help_relationships_3" text="Farmář, který se s vámi pohádá, nic nenabízí, dokud se to nespraví, každý měsíc trochu. Řeknou to i sousedům: ti v okolí si vás méně váží, a stejně tak i obchod." />
 		<text name="tc_help_relationships_4_title" text="Stížnosti" />
 		<text name="tc_help_relationships_4" text="Po neúspěšné nebo špatně odvedené práci, která ho nechá nešťastným, si farmář může stěžovat. Je to varování: pokud je znovu zklamete, můžete o ně přijít." />
+		<text name="tc_help_goodwill_title" text="Dobrá vůle"/>
+		<text name="tc_help_goodwill_1" text="Dobrá vůle je to, co pro vás farmář udělá díky vašim obchodům, odděleně od vašeho vztahu. Karta Lidé ukazuje tu vaši u každého farmáře."/>
+		<text name="tc_help_goodwill_2_title" text="Jak ji získat"/>
+		<text name="tc_help_goodwill_2" text="Dobrou vůli získáváte, dokud je váš vztah s farmářem Dobrý nebo Výborný: trochu každý měsíc, víc při Výborném, a víc za každou dokončenou zakázku a každou laskavost. Soused, jehož půda je blízko vaší, dává víc. Maximum je 100."/>
+		<text name="tc_help_goodwill_3_title" text="Půjčení stroje"/>
+		<text name="tc_help_goodwill_3" text="Otevřete na kartě Lidé Stroje farmáře, označte stroj, zvolte Půjčit si a počet dní. Každý den stojí dobrou vůli, víc u větších strojů a méně u souseda; utrácet ji můžete při vztahu Neutrálním a lepším. Stroj na vás čeká na dvoře nebo na jednom z polí. Používejte ho jako svůj a do konce posledního dne ho vraťte, kde jste ho našli. Platíte jen spotřebované palivo. „Zobrazit na mapě“ ve zprávách označí, kde čeká."/>
+		<text name="tc_help_goodwill_4_title" text="Pozdní vrácení"/>
+		<text name="tc_help_goodwill_4" text="Každý den zpoždění stojí dobrou vůli a trochu důvěry a každý den přijde připomínka. Po třech dnech si pro něj přijedou: přijdete o veškerou dobrou vůli, důvěra hodně utrpí a zaplatíte za starosti."/>
+		<text name="tc_help_goodwill_5_title" text="Půjčení stroje"/>
+		<text name="tc_help_goodwill_5" text="Občas tě farmář, se kterým máš dobré nebo výborné vztahy, požádá o půjčení jednoho z tvých strojů, který se hodí k ročnímu období. Když ho půjčíš, bude chvíli pryč: nemůžeš ho používat ani prodat, dokud se nevrátí, s částí spotřebovaného paliva. Za to získáš dobrou vůli a o něco větší důvěru. Odmítnutí nic nestojí."/>
 		<text name="tc_help_farmerYards_title" text="Farmářské dvory" />
 		<text name="tc_help_farmerYards_1" text="Farmy na mapě, které žádný hráč nevlastní, jsou farmářské dvory, vybudované z jejich budov. Za denního světla farmář stojí na svém dvoře." />
 		<text name="tc_help_farmerYards_2_title" text="Vymezení dvora" />

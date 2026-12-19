@@ -2802,34 +2802,14 @@ function MenuContractor:onClickEditPerson()
     self:openEditPerson(person, TCEditPersonDialog.KIND.FARMER)
 end
 
--- 122: "Role: model" for one of a farmer's machines.
-local function getMachineText(machine)
-    return string.format(g_i18n:getText("tc_fleet_machineLine"), TheContractorFarmerFleet.getRoleText(machine.role),
-        TheContractorFarmerFleet.getModelName(machine.xmlFilename))
-end
-
--- 122: the highlighted farmer's machines, then the models for the one
--- picked. OptionDialog closes before its callback runs, so the second can
--- open from the first's.
+-- 122, 228: the highlighted farmer's machines, in their fleet dialog
+-- (TCFarmerFleetDialog), where Change model opens openMachineModels.
 function MenuContractor:onClickPersonMachines()
     local person = self:getSelectedPerson()
     if person == nil or person.isOfficial or person.machines == nil or #person.machines == 0 then
         return
     end
-    local machines = TheContractorFarmerFleet.getSorted(person.machines)
-    local options = {}
-    for _, machine in ipairs(machines) do
-        table.insert(options, getMachineText(machine))
-    end
-    local personId = person.id
-    OptionDialog.show(function(index)
-        local machine = machines[index]
-        if machine == nil or self.selectedPersonId ~= personId then
-            return
-        end
-        self:openMachineModels(person, machine)
-    end, string.format(g_i18n:getText("tc_fleet_machinesPrompt"), person.name),
-        g_i18n:getText("tc_fleet_machinesTitle"), options)
+    TCFarmerFleetDialog.show(person.id)
 end
 
 function MenuContractor:openMachineModels(person, machine)
@@ -7819,26 +7799,19 @@ function MenuContractor:updatePersonDetails(row)
     self.staffPersonLastJob:setText(history.last ~= nil and string.format(g_i18n:getText("tc_people_lastJob"),
         history.last.title or "", TCCalendar.formatDay(history.last.day)) or g_i18n:getText("tc_people_lastJobNone"))
 
-    -- 122: a farmer's machines take the About section's place.
-    local machines = TheContractorFarmerFleet.getSorted(person.machines)
-    local showMachines = not person.isOfficial
-    self.staffPersonSectionTitle:setText(g_i18n:getText(showMachines and "tc_fleet_detailsHeading" or
-        "tc_people_aboutHeading"))
-    self.staffPersonAbout:setVisible(not showMachines)
-    self.staffPersonMachinesLeft:setVisible(showMachines)
-    self.staffPersonMachinesRight:setVisible(showMachines)
-    if showMachines then
-        local left, right = {}, {}
-        local half = math.ceil(#machines / 2)
-        for index, machine in ipairs(machines) do
-            table.insert(index <= half and left or right, getMachineText(machine))
-        end
-        if #machines == 0 then
-            left = { g_i18n:getText("tc_fleet_none") }
-        end
-        self.staffPersonMachinesLeft:setText(table.concat(left, "\n"))
-        self.staffPersonMachinesRight:setText(table.concat(right, "\n"))
-    else
+    -- 228: a farmer's machines are a count here (Machines opens their
+    -- fleet dialog); the About section is the official's.
+    self.staffPersonRowMachines:setVisible(not person.isOfficial)
+    -- 225: and the farm's goodwill with a farmer.
+    self.staffPersonRowGoodwill:setVisible(not person.isOfficial)
+    if not person.isOfficial then
+        self.staffPersonGoodwill:setText(TCFarmerFleetDialog.getGoodwillText(farmId, person))
+    end
+    self.staffPersonMachines:setText(tostring(#(person.machines or {})))
+    self.staffPersonSectionTitle:setVisible(person.isOfficial)
+    self.staffPersonSectionDivider:setVisible(person.isOfficial)
+    self.staffPersonAbout:setVisible(person.isOfficial)
+    if person.isOfficial then
         self.staffPersonAbout:setText(g_i18n:getText("tc_people_about_official"))
     end
     local hasNoLand = not person.isOfficial and row.farmlandCount == 0
@@ -8438,9 +8411,14 @@ function MenuContractor:populateLogbookVehicleCell(index, cell)
     cell:getAttribute("lastUsed"):setText(last ~= nil and TCCalendar.formatDayShort(last.day) or "-")
 
     -- 069: a stolen vehicle's condition isn't known, just that it's gone.
+    local lendRequests = g_currentMission.TheContractor.LendRequests
     if g_currentMission.TheContractor.Theft:isStolen(row.id) then
         setChip(cell:getAttribute("conditionChip"), cell:getAttribute("conditionChipText"),
             g_i18n:getText("tc_logbook_stolen"), "bad")
+    elseif lendRequests ~= nil and lendRequests:isLentOut(row.id) then
+        -- 227: with a farmer till it's back.
+        setChip(cell:getAttribute("conditionChip"), cell:getAttribute("conditionChipText"),
+            g_i18n:getText("tc_logbook_lent"), "info")
     else
         local snapshot = TCVehicleCondition.capture(row.vehicle)
         setChip(cell:getAttribute("conditionChip"), cell:getAttribute("conditionChipText"),
@@ -8800,8 +8778,12 @@ function MenuContractor:getLogbookVehicleRows(vehicleRow)
     section("tc_logbook_sectionNow")
     local snapshot = TCVehicleCondition.capture(vehicleRow.vehicle)
     -- 069: missing while the police look for it.
+    local lendRequests = g_currentMission.TheContractor.LendRequests
     if g_currentMission.TheContractor.Theft:isStolen(vehicleRow.id) then
         row(text("tc_logbook_status"), text("tc_logbook_stolen"), text("tc_logbook_stolen"), "bad")
+    elseif lendRequests ~= nil and lendRequests:isLentOut(vehicleRow.id) then
+        -- 227: with a farmer till it's back.
+        row(text("tc_logbook_status"), text("tc_logbook_lent"), text("tc_logbook_lent"), "info")
     else
         row(text("tc_logbook_status"), text("tc_logbook_inFleet"), TCVehicleCondition.getHeadline(snapshot),
             TCVehicleCondition.getTone(snapshot))

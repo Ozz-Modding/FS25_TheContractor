@@ -445,6 +445,22 @@ local function distanceToLand(farmer, land, point)
     return nearest
 end
 
+-- 225: whether a farmer is a farm's neighbour: land of theirs within
+-- NEAR_MARGIN of a farmland the farm owns (getLand's map, which has each
+-- farmland's owner). Never the official.
+function TheContractorFarmers.isFarmNeighbour(farmer, land, farmId)
+    if farmer == nil or farmer.isOfficial or farmId == nil then
+        return false
+    end
+    for _, farmland in pairs(land or {}) do
+        if farmland.ownerFarmId == farmId and
+                distanceToLand(farmer, land, farmland) <= TheContractorFarmers.NEAR_MARGIN then
+            return true
+        end
+    end
+    return false
+end
+
 -- The farmer to take `farmland` ({ id, x, z }): among those whose land or
 -- yard is within NEAR_MARGIN of the nearest, the one with the fewest acres
 -- for their target (then the nearer, then the lower id). Farmers with
@@ -704,6 +720,9 @@ function TheContractorFarmers:regenerate(targetAcres)
     TheContractorFarmerFleet.ensureAll()
     -- 113: the old farmers' relationships go with them.
     g_currentMission.TheContractor.Relationships:forgetMissing(self.people)
+    if g_currentMission.TheContractor.Goodwill ~= nil then
+        g_currentMission.TheContractor.Goodwill:forgetMissing(self.people)
+    end
     local links = self:linkJobs(true)
     if g_server ~= nil then
         g_server:broadcastEvent(TCFarmersEvent.new(self, links))
@@ -874,6 +893,9 @@ end
 function TheContractorFarmers:applyState(state, links)
     self:setState(state)
     g_currentMission.TheContractor.Relationships:forgetMissing(self.people)
+    if g_currentMission.TheContractor.Goodwill ~= nil then
+        g_currentMission.TheContractor.Goodwill:forgetMissing(self.people)
+    end
     local jobs = g_currentMission.TheContractor.Jobs
     for _, link in ipairs(links or {}) do
         local job = jobs ~= nil and jobs:getJob(link.farmId, link.jobId) or nil
@@ -950,6 +972,10 @@ function TheContractorFarmers:applyRetirement(oldId, successor, nextId)
     if tc.Relationships ~= nil then
         tc.Relationships:inheritScores(oldId, successor.id)
     end
+    -- 225: half the goodwill too.
+    if tc.Goodwill ~= nil then
+        tc.Goodwill:inheritBalances(oldId, successor.id)
+    end
     self:replacePersonReferences(oldId, successor.id)
     self.people[oldId] = nil
     self.people[successor.id] = successor
@@ -1001,6 +1027,10 @@ function TheContractorFarmers:replacePersonReferences(oldId, newId)
     -- 130: today's chats (the server's only).
     if tc.YardTalk ~= nil then
         tc.YardTalk:replacePerson(oldId, newId)
+    end
+    -- 225: a farm's loans of their machines.
+    if tc.Goodwill ~= nil then
+        tc.Goodwill:replacePerson(oldId, newId)
     end
     -- 100's queue (the server's only).
     if tc.RepairContracts ~= nil then

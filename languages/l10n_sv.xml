@@ -499,6 +499,8 @@
 		<text name="finance_tcWages" text="Personallöner" />
 		<text name="tc_moneyType_agency" text="Bemanningspersonal" />
 		<text name="finance_tcAgency" text="Bemanningspersonal" />
+		<text name="tc_moneyType_borrowing" text="Lånade maskiner"/>
+		<text name="finance_tcBorrowing" text="Lånade maskiner"/>
 		<text name="tc_moneyType_jobPayout" text="Jobbutbetalning" />
 		<text name="finance_tcJobPayout" text="Jobbutbetalning" />
 		<text name="tc_moneyType_contractWork" text="Entreprenadarbete" />
@@ -565,12 +567,8 @@
 		<text name="tc_people_detailRelationship" text="Relation" />
 		<text name="tc_fleet_machinesButton" text="Maskiner" />
 		<text name="tc_fleet_machinesTitle" text="Maskiner" />
-		<text name="tc_fleet_machinesPrompt" text="%ss maskiner. Välj en för att ändra dess modell." />
 		<text name="tc_fleet_modelsPrompt" text="Välj en modell för %ss %s." />
 		<text name="tc_fleet_modelCurrent" text="%s (nuvarande)" />
-		<text name="tc_fleet_machineLine" text="%s: %s" />
-		<text name="tc_fleet_detailsHeading" text="Maskiner" />
-		<text name="tc_fleet_none" text="Ingen" />
 		<text name="tc_fleet_noModels" text="Butiken har inga modeller för en %s." />
 		<text name="tc_fleet_attachmentRepicked" text="Den gamla passade inte till %s, så dess %s är nu en %s." />
 		<text name="tc_fleet_refused_noCompany" text="Endast en gård med ett företag kan byta ut en bondes maskiner." />
@@ -593,6 +591,56 @@
 		<text name="tc_fleet_role_plough" text="Plog" />
 		<text name="tc_fleet_role_cultivator" text="Kultivator" />
 		<text name="tc_fleet_role_seedDrill" text="Såmaskin" />
+		<text name="tc_people_detailMachines" text="Maskiner"/>
+		<text name="tc_people_detailGoodwill" text="Goodwill"/>
+		<text name="tc_fleetDialog_title" text="%ss maskiner"/>
+		<text name="tc_fleetDialog_out" text="Ute"/>
+		<text name="tc_fleetDialog_available" text="Ledig"/>
+		<text name="tc_fleetDialog_checking" text="Kontrollerar..."/>
+		<text name="tc_fleetDialog_on" text="På"/>
+		<text name="tc_fleetDialog_with" text="Med"/>
+		<text name="tc_fleetDialog_role" text="Roll"/>
+		<text name="tc_fleetDialog_status" text="Status"/>
+		<text name="tc_fleetDialog_specs" text="Specifikationer"/>
+		<text name="tc_fleetDialog_change" text="Byt modell"/>
+		<text name="tc_fleetDialog_borrow" text="Låna"/>
+		<text name="tc_fleetDialog_borrowed" text="Lånad"/>
+		<text name="tc_fleetDialog_dueBack" text="Åter senast"/>
+		<text name="tc_fleetDialog_goodwill" text="Din goodwill"/>
+		<text name="tc_goodwill_balanceNeighbour" text="%s, granne"/>
+		<text name="tc_goodwill_dayOne" text="%s dag: %s goodwill, åter senast %s"/>
+		<text name="tc_goodwill_dayMany" text="%s dagar: %s goodwill, åter senast %s"/>
+		<text name="tc_goodwill_daysPrompt" text="Hur länge vill du låna maskinen från %s (%s)? Du har %s goodwill hos personen."/>
+		<text name="tc_goodwill_agreed" text="Överenskommet: %s för %s goodwill, åter före slutet av %s. Du får ett meddelande när den kan hämtas."/>
+		<text name="tc_goodwill_refused_noCompany" text="Bara en gård med ett företag kan låna en lantbrukares maskiner."/>
+		<text name="tc_goodwill_refused_notFarmer" text="Bara en lantbrukares maskiner kan lånas."/>
+		<text name="tc_goodwill_refused_noMachine" text="Den maskinen finns inte längre."/>
+		<text name="tc_goodwill_refused_notBorrowable" text="Det lånas inte ut ensamt: det följer med maskinen det sitter på."/>
+		<text name="tc_goodwill_refused_machineOut" text="Maskinen är ute just nu. Försök igen när den är tillbaka."/>
+		<text name="tc_goodwill_refused_relationship" text="Du får inget lånat så länge er relation är under Neutral."/>
+		<text name="tc_goodwill_refused_days" text="Den lånas inte ut så många dagar."/>
+		<text name="tc_goodwill_refused_goodwill" text="En dag kostar %s goodwill, och du har %s."/>
+		<text name="tc_goodwill_refused_goodwillNow" text="Du har inte längre tillräckligt med goodwill för det."/>
+		<text name="tc_goodwill_refused_noSpot" text="Det finns ingen plats att ställa fram den åt dig just nu. Försök senare."/>
+		<text name="tc_goodwill_placeYard" text="på gården"/>
+		<text name="tc_goodwill_placeField" text="på fält %s"/>
+		<text name="tc_goodwill_mapName" text="Den lånade maskinens plats"/>
+		<text name="tc_goodwill_ready_title" text="Klar att hämta"/>
+		<text name="tc_goodwill_ready_body" text="Maskinen från %s (%s) väntar på dig %s. Lämna tillbaka den på samma plats före slutet av %s."/>
+		<text name="tc_goodwill_dueTomorrow_title" text="Åter i morgon"/>
+		<text name="tc_goodwill_dueTomorrow_body" text="%s vill ha tillbaka maskinen (%s) före slutet av i morgon. Ställ den %s."/>
+		<text name="tc_goodwill_dueToday_title" text="Åter i dag"/>
+		<text name="tc_goodwill_dueToday_body" text="%s vill ha tillbaka maskinen (%s) före slutet av dagen. Ställ den %s."/>
+		<text name="tc_goodwill_late_title" text="Försenad"/>
+		<text name="tc_goodwill_late_body" text="Maskinen från %s (%s) är %s dag(ar) sen, vilket kostar dig goodwill och förtroende varje dag. Är den inte tillbaka inom %s dag(ar) hämtas den. Ställ den %s."/>
+		<text name="tc_goodwill_returned_title" text="Maskin återlämnad"/>
+		<text name="tc_goodwill_returned_body" text="Du lämnade tillbaka maskinen från %s (%s). Bränslet den använde kostade %s."/>
+		<text name="tc_goodwill_unused_title" text="Maskin återtagen"/>
+		<text name="tc_goodwill_unused_body" text="Du hämtade aldrig maskinen från %s (%s), så den har tagits tillbaka."/>
+		<text name="tc_goodwill_fetched_title" text="Maskin hämtad"/>
+		<text name="tc_goodwill_fetched_body" text="%s hämtade själv maskinen (%s). Bränslet och besväret kostade dig %s och all din goodwill."/>
+		<text name="tc_goodwill_cancelled_title" text="Lån inställt"/>
+		<text name="tc_goodwill_cancelled_body" text="%s kunde inte ställa fram maskinen (%s) i tid, så lånet är inställt och du får tillbaka din goodwill."/>
 		<text name="tc_people_noteFallenOut" text="De har blivit oense med dig, så de erbjuder dig inget arbete för tillfället. Det bättrar sig lite varje månad." />
 		<text name="tc_relationship_excellent" text="Utmärkt" />
 		<text name="tc_relationship_good" text="Bra" />
@@ -2481,6 +2529,17 @@
 		<text name="tc_logbook_role_player" text="Körd av" />
 		<text name="tc_logbook_aPlayer" text="En spelare" />
 		<text name="tc_logbook_stolen" text="Stulen" />
+		<text name="tc_lendRequest_eventName" text="En bonde lånar en maskin"/>
+		<text name="tc_lendRequest_askTitle" text="%s vill låna en maskin"/>
+		<text name="tc_lendRequest_askBody" text="Det är %s. Får jag låna din maskin (%s) några dagar? Jag tar väl hand om den och lämnar tillbaka den när jag är klar."/>
+		<text name="tc_lendRequest_lendButton" text="Låna ut"/>
+		<text name="tc_lendRequest_lentTitle" text="Maskin utlånad"/>
+		<text name="tc_lendRequest_lentBody" text="%s har hämtat din maskin (%s) och lämnar tillbaka den den %s."/>
+		<text name="tc_lendRequest_notFreeTitle" text="Maskinen är inte ledig"/>
+		<text name="tc_lendRequest_notFreeBody" text="%s frågar någon annan: din maskin (%s) är inte ledig längre."/>
+		<text name="tc_lendRequest_returnedTitle" text="Maskin tillbaka"/>
+		<text name="tc_lendRequest_returnedBody" text="%s har lämnat tillbaka din maskin (%s), med tack."/>
+		<text name="tc_logbook_lent" text="Utlånad"/>
 		<text name="tc_logbook_recoveredChip" text="Återställd" />
 		<text name="tc_logbook_machine" text="Maskin" />
 		<text name="tc_logbook_usedBy" text="Använd av" />
@@ -2649,7 +2708,7 @@
 		<text name="tc_help_settings_5" text="Skriv tcHelp i utvecklarkonsolen för moddens kommandon, för att skräddarsy ditt spel. De listas i moddens dokumentation." />
 		<text name="tc_help_cat_jobs" text="Uppdrag" />
 		<text name="tc_help_jobTypes_title" text="Typer av arbete" />
-		<text name="tc_help_jobTypes_1" text="Erbjudanden täcker allt grundspelets fältarbete: skörd, slåtter, hövding, balning, inplastning, odling, plöjning, sådd och plantering, gödsling, sprutning av ogräs, hackning, stenplockning, spridning av kalk, vältning och slagklippning. Vältning erbjuds på en nysådd gröda innan den kommit upp, och slagklippning på stubb efter skörd eller på en fånggröda. En kartas egna gräs, som alfalfa och klöver, klipps, hövding och balning som gräs, aldrig skördat." />
+		<text name="tc_help_jobTypes_1" text="Erbjudanden täcker allt grundspelets fältarbete: skörd, slåtter, hövding, balning, inplastning, odling, plöjning, sådd och plantering, gödsling, sprutning av ogräs, hackning, stenplockning, spridning av kalk, vältning och slagklippning. Vältning erbjuds på en nysådd gröda innan den kommit upp, och slagklippning på stubb efter skörd, på en vissnad gröda eller på en fånggröda. En kartas egna gräs, som alfalfa och klöver, klipps, hövding och balning som gräs, aldrig skördat." />
 		<text name="tc_help_jobTypes_2_title" text="Skörd och upptagning" />
 		<text name="tc_help_jobTypes_2" text="Grödan tillhör kunden och måste nå den försäljningspunkt som anges i erbjudandet (om din gård inte kan lossa där, eller om det bara är landskap, flyttas den till den bäst betalda du kan). Det krävs två arbetare, en som skördar och en som transporterar, eller så kan du göra allt själv. Grödan kan inte lossas någon annanstans än där." />
 		<text name="tc_help_jobTypes_3_title" text="Balar" />
@@ -2889,7 +2948,7 @@
 		<text name="tc_help_people_title" text="Fliken Personer" />
 		<text name="tc_help_people_1" text="Marken du inte äger tillhör områdets jordbrukare, och ditt arbete kommer från dem. I vyn Andra på fliken Personer listas dem och den lokala tjänstemannen." />
 		<text name="tc_help_people_2_title" text="Jordbrukarna" />
-		<text name="tc_help_people_2" text="Var och en har sina egna åkrar och kanske en gård, och vyn visar vad du har gjort för dem, vad de har betalat och hur de känner för dig. När du köper eller säljer mark lämnar eller ansluter den sig till en närliggande bonde." />
+		<text name="tc_help_people_2" text="Var och en har sina egna åkrar och kanske en gård, och vyn visar vad du har gjort för dem, vad de har betalat och hur de känner för dig. När du köper eller säljer mark lämnar eller ansluter den sig till en närliggande bonde. De har också egna maskiner: traktorer, en skördetröska och en vagn, en kultivator och en såmaskin, ofta en plog, och en slåttermaskin, en strängvändare, en räfsa och en balpress om de odlar gräs." />
 		<text name="tc_help_people_3_title" text="Den lokala tjänstemannen" />
 		<text name="tc_help_people_3" text="Arbete som inte tillhör någon bonde, som att röja nedfallna träd eller dumpa skräp vid vägkanten, kommer från den lokala tjänstemannen." />
 		<text name="tc_help_people_4_title" text="Redigering" />
@@ -2904,6 +2963,16 @@
 		<text name="tc_help_relationships_3" text="En bonde som har blivit osams med dig erbjuder ingenting förrän det blir bättre, lite varje månad. De säger det också till grannarna: de i närheten tycker mindre om dig, och det gör även handeln." />
 		<text name="tc_help_relationships_4_title" text="Klagomål" />
 		<text name="tc_help_relationships_4" text="Efter ett misslyckat eller dåligt jobb som gör dem olyckliga kan en bonde klaga. Det är en varning: svika dem igen och du kan förlora dem." />
+		<text name="tc_help_goodwill_title" text="Goodwill"/>
+		<text name="tc_help_goodwill_1" text="Goodwill är vad en lantbrukare gör för dig tack vare era affärer, skilt från er relation. Fliken Personer visar din hos varje lantbrukare."/>
+		<text name="tc_help_goodwill_2_title" text="Att tjäna den"/>
+		<text name="tc_help_goodwill_2" text="Du tjänar goodwill så länge din relation med en lantbrukare är Bra eller Utmärkt: lite varje månad, mer vid Utmärkt, och mer för varje avslutat uppdrag och varje tjänst. En granne, vars mark ligger nära din, ger mer. Den stannar vid 100."/>
+		<text name="tc_help_goodwill_3_title" text="Låna en maskin"/>
+		<text name="tc_help_goodwill_3" text="Öppna en lantbrukares Maskiner under Personer, markera en maskin, välj Låna och antal dagar. Varje dag kostar goodwill, mer för större maskiner och mindre hos en granne, och du kan använda den vid en Neutral relation eller bättre. Maskinen väntar på gården eller på ett av fälten. Använd den som din egen och parkera den där du hittade den före slutet av sista dagen. Du betalar bara för bränslet den använde. 'Visa på karta' i meddelandena markerar var den väntar."/>
+		<text name="tc_help_goodwill_4_title" text="För sen återlämning"/>
+		<text name="tc_help_goodwill_4" text="Varje dag för sent kostar goodwill och lite förtroende, och du påminns varje dag. Efter tre dagar hämtar de den själva: du förlorar all goodwill, förtroendet får en rejäl törn och du betalar för besväret."/>
+		<text name="tc_help_goodwill_5_title" text="Låna ut en maskin"/>
+		<text name="tc_help_goodwill_5" text="Då och då ber en bonde som du har ett bra eller utmärkt förhållande till att få låna en av dina maskiner som passar årstiden. Lånar du ut den är den borta ett tag: du kan varken använda eller sälja den förrän den är tillbaka, med en del av bränslet förbrukat. I gengäld får du goodwill och lite mer förtroende. Att säga nej kostar ingenting."/>
 		<text name="tc_help_farmerYards_title" text="Bondgårdar" />
 		<text name="tc_help_farmerYards_1" text="Gårdar på kartan som ingen spelare äger är bondgårdar, utarbetade från deras byggnader. I dagsljus står en bonde omkring på sin gård." />
 		<text name="tc_help_farmerYards_2_title" text="Ange en gård" />

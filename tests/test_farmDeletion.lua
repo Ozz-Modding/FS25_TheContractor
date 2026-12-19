@@ -14,7 +14,7 @@ local SUBSYSTEM_FILES = {
     "Notices", "Holidays", "Finances", "Inbox", "Overheads", "Claims", "Office", "Logbook",
     "MachineryInsurance", "GoodNews", "Parking", "RandomEvents", "Relationships", "RepairContracts",
     "Dispatch", "Watchdog", "AuctionSale", "EventDay", "Show", "ShowLivestock", "PloughingMatch",
-    "ShowWorker", "ShowStands", "ShowDayOff", "ShowDealers", "ShowThrow", "YardTalk",
+    "ShowWorker", "ShowStands", "ShowDayOff", "ShowDealers", "ShowThrow", "YardTalk", "Goodwill",
 }
 
 local function setup()
@@ -179,6 +179,10 @@ local function setup()
         -- 130: today's chats and asks.
         YardTalk = make("TheContractorYardTalk", { talked = { [1] = { w5 = 3, f7 = 3 }, [2] = { f7 = 3 } },
             asked = { [1] = { [7] = 3 }, [2] = { [7] = 3 } } }),
+        -- 225: each farm's goodwill with farmer 7, and a loan of theirs each.
+        Goodwill = make("TheContractorGoodwill", { balances = { [1] = { [7] = 30 }, [2] = { [7] = 10 } },
+            loans = { [1] = { id = 1, farmId = 1, farmerId = 7, machineId = 1 },
+                [2] = { id = 2, farmId = 2, farmerId = 7, machineId = 2 } } }),
     }
     g_currentMission.TheContractor = tc
     return world, tc
@@ -285,6 +289,10 @@ test("the deleted farm's state goes and the other farm's stays", function()
     assertEquals(tc.YardTalk.asked[1], nil, "today's asks")
     assertEquals(tc.YardTalk.talked[2].f7, 3, "the other farm's chats kept")
     assertEquals(tc.YardTalk.asked[2][7], 3, "the other farm's asks kept")
+    assertEquals(tc.Goodwill.balances[1], nil, "the farm's goodwill")
+    assertEquals(tc.Goodwill.loans[1], nil, "and its loan")
+    assertEquals(tc.Goodwill.balances[2][7], 10, "the other farm's goodwill kept")
+    assertTrue(tc.Goodwill.loans[2] ~= nil, "and its loan")
     assertEquals(tc.Staff.candidatePool[31], nil, "the candidate kept for the farm")
     assertTrue(tc.Staff.candidatePool[32] ~= nil and tc.Staff.candidatePool[33] ~= nil, "the others kept")
     assertEquals(tc.PloughingMatch.plots[2].farmId, 2, "the other farm's plot kept")

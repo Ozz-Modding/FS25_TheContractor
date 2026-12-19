@@ -19,6 +19,10 @@
 --            in the minimap's coordinates and a chip on the one nearest the
 --            player. Delete sells the highlighted one (tcDebug removeZone),
 --            for one the construction menu can't pick to sell.
+--   Farmers  the farmers and the local official, with this farm's
+--            relationship and goodwill with each. Add relationship and Add
+--            goodwill take an amount, + or - (tcFarmer relationship,
+--            tcDebug goodwill; the official has no goodwill).
 --
 -- Everything that changes the game goes through the same console commands
 -- a player would type (TCConsole.dispatch), so it runs on the server and
@@ -39,7 +43,8 @@ TCDevDialog.PAGE_JOBS = 1
 TCDevDialog.PAGE_HITCHES = 2
 TCDevDialog.PAGE_REPORTS = 3
 TCDevDialog.PAGE_PARKING = 4
-TCDevDialog.PAGE_TITLES = { "Jobs", "Hitches", "Reports", "Parking" }
+TCDevDialog.PAGE_FARMERS = 5
+TCDevDialog.PAGE_TITLES = { "Jobs", "Hitches", "Reports", "Parking", "Farmers" }
 
 -- The Reports page's first rows; every other job type follows.
 TCDevDialog.REPORT_FIRST_TYPES = { "harvest" }
@@ -60,7 +65,7 @@ end
 
 function TCDevDialog.registerConsoleCommands()
     TCConsole.register("debug", "dev", {
-        description = "Open the dev dialog: the farm's jobs (change state, delete, add one), the hitch test, job reports and parking zones",
+        description = "Open the dev dialog: the farm's jobs (change state, delete, add one), the hitch test, job reports, parking zones and farmers' relationship and goodwill",
         serverOnly = false,
         run = function(farmId)
             if not TCDevDialog.show(farmId) then
@@ -134,6 +139,9 @@ function TCDevDialog.new(target, customMt)
     self.zoneRows = {}
     self.nearestZoneIndex = nil
     self.selectedZoneIndex = 1
+    -- Farmers: the official first, then the farmers, by id.
+    self.people = {}
+    self.selectedPersonIndex = 1
     -- The New job journey's answers so far.
     self.draft = nil
 
@@ -159,6 +167,9 @@ function TCDevDialog:onGuiSetupFinished()
     self.parkingPage = self:getDescendantById("parkingPage")
     self.zoneList = self:getDescendantById("zoneList")
     self.zonesEmptyText = self:getDescendantById("zonesEmptyText")
+    self.farmersPage = self:getDescendantById("farmersPage")
+    self.personList = self:getDescendantById("personList")
+    self.farmersEmptyText = self:getDescendantById("farmersEmptyText")
     self.okButton = self:getDescendantById("okButton")
     self.activateButton = self:getDescendantById("activateButton")
     self.extraButton = self:getDescendantById("extraButton")
@@ -171,6 +182,8 @@ function TCDevDialog:onGuiSetupFinished()
     self.reportList:setDelegate(self)
     self.zoneList:setDataSource(self)
     self.zoneList:setDelegate(self)
+    self.personList:setDataSource(self)
+    self.personList:setDelegate(self)
 end
 
 function TCDevDialog:onOpen()
@@ -202,6 +215,7 @@ function TCDevDialog:onClose()
     self.jobs = {}
     self.vehicleRows = {}
     self.zoneRows = {}
+    self.people = {}
     self.draft = nil
 end
 
@@ -220,6 +234,8 @@ function TCDevDialog:update(dt)
             self:reloadJobs()
         elseif self.page == TCDevDialog.PAGE_PARKING then
             self:reloadZones()
+        elseif self.page == TCDevDialog.PAGE_FARMERS then
+            self:reloadPeople()
         end
     end
 end
@@ -237,8 +253,14 @@ function TCDevDialog:showPage(page)
     self.hitchesPage:setVisible(page == TCDevDialog.PAGE_HITCHES)
     self.reportsPage:setVisible(page == TCDevDialog.PAGE_REPORTS)
     self.parkingPage:setVisible(page == TCDevDialog.PAGE_PARKING)
+    self.farmersPage:setVisible(page == TCDevDialog.PAGE_FARMERS)
 
-    if page == TCDevDialog.PAGE_PARKING then
+    if page == TCDevDialog.PAGE_FARMERS then
+        self.hintText:setText("This farm's relationship and goodwill with each farmer. Add relationship and Add " ..
+            "goodwill take an amount, + or - (relationship goes through adjust, so word gets round).")
+        self:reloadPeople()
+        FocusManager:setFocus(#self.people > 0 and self.personList or self.pageOption)
+    elseif page == TCDevDialog.PAGE_PARKING then
         self.hintText:setText("This farm's parking slots and repair zones, at the minimap's coordinates. Delete sells " ..
             "the highlighted one, for one the construction menu can't pick (something else's collision over it).")
         self:reloadZones()
@@ -298,9 +320,16 @@ end
 function TCDevDialog:updateButtons()
     local isReports = self.page == TCDevDialog.PAGE_REPORTS
     local isParking = self.page == TCDevDialog.PAGE_PARKING
+    local isFarmers = self.page == TCDevDialog.PAGE_FARMERS
     self.activateButton:setVisible(not isReports and not isParking)
-    self.extraButton:setVisible(not isReports and not isParking)
-    if isParking then
+    self.extraButton:setVisible(not isReports and not isParking and not isFarmers)
+    if isFarmers then
+        local person = self.people[self.selectedPersonIndex]
+        self.okButton:setText("Add relationship")
+        self.okButton:setDisabled(person == nil)
+        self.activateButton:setText("Add goodwill")
+        self.activateButton:setDisabled(person == nil or person.isOfficial)
+    elseif isParking then
         self.okButton:setText("Delete")
         self.okButton:setDisabled(self.zoneRows[self.selectedZoneIndex] == nil)
     elseif isReports then
@@ -326,7 +355,9 @@ function TCDevDialog:updateButtons()
 end
 
 function TCDevDialog:onClickOk()
-    if self.page == TCDevDialog.PAGE_PARKING then
+    if self.page == TCDevDialog.PAGE_FARMERS then
+        self:askPersonAmount("relationship")
+    elseif self.page == TCDevDialog.PAGE_PARKING then
         self:deleteZone()
     elseif self.page == TCDevDialog.PAGE_REPORTS then
         self:writeReport()
@@ -339,7 +370,9 @@ function TCDevDialog:onClickOk()
 end
 
 function TCDevDialog:onClickActivate()
-    if self.page == TCDevDialog.PAGE_REPORTS or self.page == TCDevDialog.PAGE_PARKING then
+    if self.page == TCDevDialog.PAGE_FARMERS then
+        self:askPersonAmount("goodwill")
+    elseif self.page == TCDevDialog.PAGE_REPORTS or self.page == TCDevDialog.PAGE_PARKING then
         return
     elseif self.page == TCDevDialog.PAGE_JOBS then
         self:startNewJob()
@@ -349,7 +382,8 @@ function TCDevDialog:onClickActivate()
 end
 
 function TCDevDialog:onClickExtra1()
-    if self.page == TCDevDialog.PAGE_REPORTS or self.page == TCDevDialog.PAGE_PARKING then
+    if self.page == TCDevDialog.PAGE_REPORTS or self.page == TCDevDialog.PAGE_PARKING or
+        self.page == TCDevDialog.PAGE_FARMERS then
         return
     elseif self.page == TCDevDialog.PAGE_JOBS then
         self:deleteJob()
@@ -376,6 +410,8 @@ function TCDevDialog:getNumberOfItemsInSection(list, section)
         return #self.reportTypes
     elseif list == self.zoneList then
         return #self.zoneRows
+    elseif list == self.personList then
+        return #self.people
     end
     return #self.vehicleRows
 end
@@ -390,6 +426,8 @@ function TCDevDialog:populateCellForItemInSection(list, section, index, cell)
         end
     elseif list == self.zoneList then
         self:populateZoneCell(index, cell)
+    elseif list == self.personList then
+        self:populatePersonCell(self.people[index], cell)
     else
         self:populateVehicleCell(self.vehicleRows[index], cell)
     end
@@ -403,6 +441,8 @@ function TCDevDialog:onListSelectionChanged(list, section, index)
         self.selectedReportIndex = index
     elseif list == self.zoneList then
         self.selectedZoneIndex = index
+    elseif list == self.personList then
+        self.selectedPersonIndex = index
     else
         self.selectedVehicleIndex = index
     end
@@ -750,6 +790,104 @@ function TCDevDialog:deleteZone()
     end, self, string.format("Sell %s %d (%s) at x %d, z %d? It goes as if sold from the construction menu, " ..
         "at its sell price.", string.lower(row.kind), zoneId, tostring(row.name), math.floor(row.mapX + 0.5),
         math.floor(row.mapZ + 0.5)))
+end
+
+-- Farmers ---------------------------------------------------------------------------
+
+-- The official first, then the farmers by id; none until the server has made them.
+function TCDevDialog.getPeople()
+    local tc = g_currentMission.TheContractor
+    if tc == nil or tc.Farmers == nil or not tc.Farmers:hasGenerated() then
+        return {}
+    end
+    local people = tc.Farmers:getFarmers()
+    local official = tc.Farmers:getOfficial()
+    if official ~= nil then
+        table.insert(people, 1, official)
+    end
+    return people
+end
+
+-- An amount typed as "5", "+5" or "-5", whole; nil for anything else or 0.
+function TCDevDialog.parseAmount(text)
+    text = string.gsub(tostring(text or ""), "%s", "")
+    local amount = tonumber((string.gsub(text, "^%+", "")))
+    if amount == nil then
+        return nil
+    end
+    amount = amount < 0 and math.ceil(amount) or math.floor(amount)
+    if amount == 0 then
+        return nil
+    end
+    return amount
+end
+
+function TCDevDialog:reloadPeople()
+    local selected = self.people[self.selectedPersonIndex]
+    local selectedId = selected ~= nil and selected.id or nil
+
+    self.people = TCDevDialog.getPeople()
+    local index = 1
+    for i, person in ipairs(self.people) do
+        if person.id == selectedId then
+            index = i
+        end
+    end
+    self.selectedPersonIndex = index
+    self.farmersEmptyText:setVisible(#self.people == 0)
+    self.personList:reloadData()
+    if #self.people > 0 then
+        self.personList:setSelectedIndex(index)
+    end
+    self:updateButtons()
+end
+
+function TCDevDialog:populatePersonCell(person, cell)
+    if person == nil then
+        return
+    end
+    local tc = g_currentMission.TheContractor
+    cell:getAttribute("id"):setText(tostring(person.id))
+    cell:getAttribute("name"):setText(person.isOfficial and person.name .. " (official)" or person.name)
+
+    local relationship = "-"
+    if tc.Relationships ~= nil and self.farmId ~= nil then
+        local score = tc.Relationships:getScore(self.farmId, person.id)
+        relationship = string.format("%d (%s)", score, TheContractorRelationships.getBand(score).key)
+    end
+    cell:getAttribute("relationship"):setText(relationship)
+
+    local goodwill = "-"
+    if not person.isOfficial and tc.Goodwill ~= nil and self.farmId ~= nil then
+        goodwill = tostring(tc.Goodwill:getBalance(self.farmId, person.id))
+    end
+    cell:getAttribute("goodwill"):setText(goodwill)
+end
+
+-- kind "relationship" (tcFarmer relationship) or "goodwill" (tcDebug goodwill).
+function TCDevDialog:askPersonAmount(kind)
+    local person = self.people[self.selectedPersonIndex]
+    if person == nil or (kind == "goodwill" and person.isOfficial) then
+        return
+    end
+    local personId = person.id
+    local prompt = string.format("Add to %s's %s (e.g. 10 or -10):", person.name, kind)
+    TextInputDialog.show(function(_, text, clickOk)
+        if not clickOk then
+            return
+        end
+        local amount = TCDevDialog.parseAmount(text)
+        if amount == nil then
+            self:setStatus(string.format("'%s' isn't a whole number other than 0, so nothing changed.",
+                tostring(text)))
+            return
+        end
+        if kind == "goodwill" then
+            self:runCommand("debug", { "goodwill", tostring(personId), tostring(amount) })
+        else
+            self:runCommand("farmer", { "relationship", tostring(personId), tostring(amount) })
+        end
+    end, self, "", prompt, prompt, 8, "OK")
 end
 
 -- Hitches ---------------------------------------------------------------------------

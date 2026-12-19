@@ -172,6 +172,7 @@ test("a bare field goes back bare", function()
     local restore = lastTask(world)
     assertEquals(restore.setFruit[1], FruitType.UNKNOWN)
     assertEquals(restore.setFruit[2], 0)
+    assertTrue(restore.clearCultivatedFruit ~= nil, "the site's grass cleared off every crop's plane")
     assertEquals(restore.setGroundType[1], FieldGroundType.CULTIVATED)
 end)
 

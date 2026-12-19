@@ -499,6 +499,8 @@
 		<text name="finance_tcWages" text="Személyzeti bérek" />
 		<text name="tc_moneyType_agency" text="Ügynökségi személyzet" />
 		<text name="finance_tcAgency" text="Ügynökségi személyzet" />
+		<text name="tc_moneyType_borrowing" text="Kölcsönzött gépek"/>
+		<text name="finance_tcBorrowing" text="Kölcsönzött gépek"/>
 		<text name="tc_moneyType_jobPayout" text="Munkadíjak" />
 		<text name="finance_tcJobPayout" text="Munkadíjak" />
 		<text name="tc_moneyType_contractWork" text="Bérmunka" />
@@ -565,12 +567,8 @@
 		<text name="tc_people_detailRelationship" text="Kapcsolat" />
 		<text name="tc_fleet_machinesButton" text="Gépek" />
 		<text name="tc_fleet_machinesTitle" text="Gépek" />
-		<text name="tc_fleet_machinesPrompt" text="%s gépei. Válassz egyet a modell megváltoztatásához." />
 		<text name="tc_fleet_modelsPrompt" text="Válassz egy modellt a %s %s-jának." />
 		<text name="tc_fleet_modelCurrent" text="%s (jelenlegi)" />
-		<text name="tc_fleet_machineLine" text="%s: %s" />
-		<text name="tc_fleet_detailsHeading" text="Gépek" />
-		<text name="tc_fleet_none" text="Nincs" />
 		<text name="tc_fleet_noModels" text="A boltban nincsenek modellek a %s-hoz." />
 		<text name="tc_fleet_attachmentRepicked" text="A régi nem illett a %s-hoz, így a %s most egy %s." />
 		<text name="tc_fleet_refused_noCompany" text="Csak egy céggel rendelkező gazdaság cserélheti le a gazda gépeit." />
@@ -593,6 +591,56 @@
 		<text name="tc_fleet_role_plough" text="Eke" />
 		<text name="tc_fleet_role_cultivator" text="Kultivátor" />
 		<text name="tc_fleet_role_seedDrill" text="Vetőgép" />
+		<text name="tc_people_detailMachines" text="Gépek"/>
+		<text name="tc_people_detailGoodwill" text="Jóindulat"/>
+		<text name="tc_fleetDialog_title" text="%s gépei"/>
+		<text name="tc_fleetDialog_out" text="Kint"/>
+		<text name="tc_fleetDialog_available" text="Elérhető"/>
+		<text name="tc_fleetDialog_checking" text="Ellenőrzés..."/>
+		<text name="tc_fleetDialog_on" text="Ezen"/>
+		<text name="tc_fleetDialog_with" text="Vele"/>
+		<text name="tc_fleetDialog_role" text="Szerep"/>
+		<text name="tc_fleetDialog_status" text="Állapot"/>
+		<text name="tc_fleetDialog_specs" text="Műszaki adatok"/>
+		<text name="tc_fleetDialog_change" text="Modell cseréje"/>
+		<text name="tc_fleetDialog_borrow" text="Kölcsönkérés"/>
+		<text name="tc_fleetDialog_borrowed" text="Kölcsönben"/>
+		<text name="tc_fleetDialog_dueBack" text="Visszaadás"/>
+		<text name="tc_fleetDialog_goodwill" text="Jóindulatod"/>
+		<text name="tc_goodwill_balanceNeighbour" text="%s, szomszéd"/>
+		<text name="tc_goodwill_dayOne" text="%s nap: %s jóindulat, vissza: %s"/>
+		<text name="tc_goodwill_dayMany" text="%s nap: %s jóindulat, vissza: %s"/>
+		<text name="tc_goodwill_daysPrompt" text="Mennyi időre kérnéd kölcsön %s gépét (%s)? %s jóindulatod van nála."/>
+		<text name="tc_goodwill_agreed" text="Megegyeztetek: %s %s jóindulatért, vissza %s végéig. Üzenetet kapsz, amikor elvihető."/>
+		<text name="tc_goodwill_refused_noCompany" text="Csak céggel rendelkező gazdaság kérhet kölcsön gépet egy gazdától."/>
+		<text name="tc_goodwill_refused_notFarmer" text="Csak gazda gépei kérhetők kölcsön."/>
+		<text name="tc_goodwill_refused_noMachine" text="Ez a gép már nincs meg."/>
+		<text name="tc_goodwill_refused_notBorrowable" text="Ezt nem adják külön: azzal a géppel jár, amelyre felszerelik."/>
+		<text name="tc_goodwill_refused_machineOut" text="A gép most máshol van. Próbáld újra, ha visszaért."/>
+		<text name="tc_goodwill_refused_relationship" text="Semmit sem kapsz kölcsön, amíg a kapcsolatotok Semleges alatt van."/>
+		<text name="tc_goodwill_refused_days" text="Ennyi napra nem adják kölcsön."/>
+		<text name="tc_goodwill_refused_goodwill" text="Egy nap %s jóindulatba kerül, neked pedig %s van."/>
+		<text name="tc_goodwill_refused_goodwillNow" text="Ehhez már nincs elég jóindulatod."/>
+		<text name="tc_goodwill_refused_noSpot" text="Most nincs hová kitenni neked. Próbáld később."/>
+		<text name="tc_goodwill_placeYard" text="az udvarán"/>
+		<text name="tc_goodwill_placeField" text="a(z) %s. táblán"/>
+		<text name="tc_goodwill_mapName" text="A kölcsöngép helye"/>
+		<text name="tc_goodwill_ready_title" text="Elvihető"/>
+		<text name="tc_goodwill_ready_body" text="%s gépe (%s) vár rád %s. Hozd vissza ugyanoda %s végéig."/>
+		<text name="tc_goodwill_dueTomorrow_title" text="Holnap jár le"/>
+		<text name="tc_goodwill_dueTomorrow_body" text="%s holnap estig vissza szeretné kapni a gépét (%s). Hagyd %s."/>
+		<text name="tc_goodwill_dueToday_title" text="Ma jár le"/>
+		<text name="tc_goodwill_dueToday_body" text="%s ma estig vissza szeretné kapni a gépét (%s). Hagyd %s."/>
+		<text name="tc_goodwill_late_title" text="Késésben"/>
+		<text name="tc_goodwill_late_body" text="%s gépe (%s) %s napja késik, ami naponta jóindulatba és bizalomba kerül. Ha %s napon belül nem ér vissza, elviszik. Hagyd %s."/>
+		<text name="tc_goodwill_returned_title" text="Gép visszaadva"/>
+		<text name="tc_goodwill_returned_body" text="Visszaadtad %s gépét (%s). Az elhasznált üzemanyag %s volt."/>
+		<text name="tc_goodwill_unused_title" text="Gép visszavéve"/>
+		<text name="tc_goodwill_unused_body" text="Sosem vitted el %s gépét (%s), ezért visszavette."/>
+		<text name="tc_goodwill_fetched_title" text="Gép elvitve"/>
+		<text name="tc_goodwill_fetched_body" text="%s maga jött el a gépéért (%s). Az üzemanyag és a fáradság %s-ba került, és minden jóindulatodba."/>
+		<text name="tc_goodwill_cancelled_title" text="Kölcsön lefújva"/>
+		<text name="tc_goodwill_cancelled_body" text="%s nem tudta időben kitenni a gépét (%s), ezért a kölcsön elmarad, és visszakapod a jóindulatodat."/>
 		<text name="tc_people_noteFallenOut" text="Összeveszett veled, ezért egyelőre nem kínálnak munkát. Havonta egy kicsit javul." />
 		<text name="tc_relationship_excellent" text="Kiváló" />
 		<text name="tc_relationship_good" text="Jó" />
@@ -2481,6 +2529,17 @@
 		<text name="tc_logbook_role_player" text="Vezető:" />
 		<text name="tc_logbook_aPlayer" text="Egy játékos" />
 		<text name="tc_logbook_stolen" text="Ellopták" />
+		<text name="tc_lendRequest_eventName" text="Egy gazda kölcsönkér egy gépet"/>
+		<text name="tc_lendRequest_askTitle" text="%s kölcsön szeretne kérni egy gépet"/>
+		<text name="tc_lendRequest_askBody" text="%s vagyok. Kölcsönkérhetném a gépedet (%s) néhány napra? Vigyázok rá, és visszahozom, ha végeztem."/>
+		<text name="tc_lendRequest_lendButton" text="Kölcsönadás"/>
+		<text name="tc_lendRequest_lentTitle" text="Gép kölcsönadva"/>
+		<text name="tc_lendRequest_lentBody" text="%s elvitte a gépedet (%s), és %s hozza vissza."/>
+		<text name="tc_lendRequest_notFreeTitle" text="A gép nem szabad"/>
+		<text name="tc_lendRequest_notFreeBody" text="%s mást kérdez meg: a géped (%s) már nem szabad."/>
+		<text name="tc_lendRequest_returnedTitle" text="Gép visszahozva"/>
+		<text name="tc_lendRequest_returnedBody" text="%s köszönettel visszahozta a gépedet (%s)."/>
+		<text name="tc_logbook_lent" text="Kölcsönadva"/>
 		<text name="tc_logbook_recoveredChip" text="Visszaállítva" />
 		<text name="tc_logbook_machine" text="Gép" />
 		<text name="tc_logbook_usedBy" text="Használta" />
@@ -2649,7 +2708,7 @@
 		<text name="tc_help_settings_5" text="Írd be a tcHelp parancsot a fejlesztői konzolba a mod parancsainak eléréséhez, amelyekkel testre szabhatod a játékodat. Ezek a mod dokumentációjában vannak felsorolva." />
 		<text name="tc_help_cat_jobs" text="Megbízások" />
 		<text name="tc_help_jobTypes_title" text="Munkafajták" />
-		<text name="tc_help_jobTypes_1" text="Az ajánlatok az alapjáték összes terepi munkáját lefedik: betakarítás, kaszálás, rendforgatás, bálázás, csomagolás, talajművelés, szántás, vetés és ültetés, trágyázás, gyomirtó permetezés, gyomlálás, kapálás, kőszedés, mészszórás, hengerezés és szárzúzás. Hengerezést frissen vetett, még ki nem kelt növényre kínálnak, szárzúzást pedig aratás utáni tarlóra vagy takarónövényre. A térkép saját fűféléket, például a lucernát és a lóherét, a füvekhez hasonlóan kaszálják, rendforgatják és bálázzák, soha nem aratják le." />
+		<text name="tc_help_jobTypes_1" text="Az ajánlatok az alapjáték összes terepi munkáját lefedik: betakarítás, kaszálás, rendforgatás, bálázás, csomagolás, talajművelés, szántás, vetés és ültetés, trágyázás, gyomirtó permetezés, gyomlálás, kapálás, kőszedés, mészszórás, hengerezés és szárzúzás. Hengerezést frissen vetett, még ki nem kelt növényre kínálnak, szárzúzást pedig aratás utáni tarlóra, elhalt növényre vagy takarónövényre. A térkép saját fűféléket, például a lucernát és a lóherét, a füvekhez hasonlóan kaszálják, rendforgatják és bálázzák, soha nem aratják le." />
 		<text name="tc_help_jobTypes_2_title" text="Betakarítás és szállítás" />
 		<text name="tc_help_jobTypes_2" text="A termény a vevőé, és el kell érnie az ajánlatban megnevezett értékesítési pontot (ha a gazdaságod nem tudja ott kirakodni a terményt, vagy csak a tájról van szó, akkor a legjobban fizető helyre kell költöztetni). Két munkás kell hozzá, egy betakarító és egy fuvarozó, vagy te magad is elvégezheted a munkát. A terményt csak ott lehet kirakodni." />
 		<text name="tc_help_jobTypes_3_title" text="Bálák" />
@@ -2889,7 +2948,7 @@
 		<text name="tc_help_people_title" text="Emberek fül" />
 		<text name="tc_help_people_1" text="A föld, amely nem a tulajdonodban van, a terület gazdáihoz tartozik, és a munkád tőlük származik. Az Emberek fül Egyéb nézete felsorolja őket és a helyi tisztviselőt." />
 		<text name="tc_help_people_2_title" text="A gazdák" />
-		<text name="tc_help_people_2" text="Mindegyiküknek megvan a saját földje és talán egy udvara is, és a nézet megmutatja, mit tettél értük, mennyit fizettek, és hogyan vélekednek rólad. Amikor földet vásárolsz vagy adsz el, az egy közeli gazdához kerül vagy kerül." />
+		<text name="tc_help_people_2" text="Mindegyiküknek megvan a saját földje és talán egy udvara is, és a nézet megmutatja, mit tettél értük, mennyit fizettek, és hogyan vélekednek rólad. Amikor földet vásárolsz vagy adsz el, az egy közeli gazdához kerül vagy kerül. Saját gépeik is vannak: traktorok, egy kombájn és egy pótkocsi, egy kultivátor és egy vetőgép, gyakran egy eke, és ha füvet termesztenek, egy kaszálógép, egy rendterítő, egy rendsodró és egy bálázó." />
 		<text name="tc_help_people_3_title" text="A helyi tisztviselő" />
 		<text name="tc_help_people_3" text="Az olyan munkák, amelyek nem tartoznak a gazdálkodóhoz, mint például a kidőlt fák eltávolítása vagy az útszéli szemétlerakás, a helyi tisztviselőtől származnak." />
 		<text name="tc_help_people_4_title" text="Szerkesztés" />
@@ -2904,6 +2963,16 @@
 		<text name="tc_help_relationships_3" text="Egy farmer, aki összeveszett veled, nem ajánl fel semmit, amíg a helyzet helyre nem áll, havonta egy kicsit. A szomszédoknak is ezt mondják: a közelben élők kevesebbre becsülnek téged, és a kereskedelem is." />
 		<text name="tc_help_relationships_4_title" text="Panaszok" />
 		<text name="tc_help_relationships_4" text="Egy sikertelen vagy gyenge munka után, ami elégedetlenné teszi őket, a farmer panaszkodhat. Ez egy figyelmeztetés: ha újra cserbenhagyod, elveszítheted őket." />
+		<text name="tc_help_goodwill_title" text="Jóindulat"/>
+		<text name="tc_help_goodwill_1" text="A jóindulat az, amit egy gazda a közös ügyeitek alapján megtesz érted, a kapcsolatotoktól külön. Az Emberek fül mutatja a tiédet minden gazdánál."/>
+		<text name="tc_help_goodwill_2_title" text="Megszerzése"/>
+		<text name="tc_help_goodwill_2" text="Jóindulatot akkor szerzel, ha a kapcsolatod egy gazdával Jó vagy Kiváló: kicsit minden hónapban, többet Kiválónál, és többet minden elvégzett munkáért és szívességért. A szomszéd, akinek a földje közel van a tiédhez, többet ad. A felső határ 100."/>
+		<text name="tc_help_goodwill_3_title" text="Gép kölcsönkérése"/>
+		<text name="tc_help_goodwill_3" text="Nyisd meg egy gazda Gépeit az Emberek fülön, jelölj ki egy gépet, válaszd a Kölcsönkérést és a napok számát. Minden nap jóindulatba kerül, nagyobb gépnél többe, szomszédnál kevesebbe, és Semleges vagy jobb kapcsolatnál költheted. A gép az udvarán vagy egyik tábláján vár. Használd sajátodként, és az utolsó nap végéig állítsd vissza oda, ahol találtad. Csak az elhasznált üzemanyagot fizeted. Az üzenetekben a Térképen mutat gomb jelöli, hol várakozik."/>
+		<text name="tc_help_goodwill_4_title" text="Késve visszahozni"/>
+		<text name="tc_help_goodwill_4" text="Minden késő nap jóindulatba és némi bizalomba kerül, és naponta emlékeztetőt kapsz. Három nap után elviszik: elveszted minden jóindulatodat, a bizalom nagyot csorbul, és fizetsz a fáradságért."/>
+		<text name="tc_help_goodwill_5_title" text="Gép kölcsönadása"/>
+		<text name="tc_help_goodwill_5" text="Időnként egy gazda, akivel jó vagy kiváló a kapcsolatod, kölcsönkéri valamelyik gépedet, amely illik az évszakhoz. Ha kölcsönadod, egy ideig nincs nálad: nem használhatod és nem adhatod el, amíg vissza nem hozza, az üzemanyag egy részét elhasználva. Jóindulattal és egy kis plusz bizalommal hálálja meg. A nemet mondás semmibe sem kerül."/>
 		<text name="tc_help_farmerYards_title" text="Gazdák udvarai" />
 		<text name="tc_help_farmerYards_1" text="A térképen található, játékosok által birtokolt farmok a farmerek udvarai, amelyeket az épületeikből alakítottak ki. Nappali fényben egy farmer álldogál az udvarán." />
 		<text name="tc_help_farmerYards_2_title" text="Udvar beállítása" />

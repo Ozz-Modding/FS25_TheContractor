@@ -555,6 +555,7 @@ function TheContractorParking.isParkable(vehicle, farmId)
     local vehicleId = NetworkUtil.getObjectId(vehicle)
     local tc = g_currentMission.TheContractor
     if vehicleId == nil or TCEquipmentVisibility.isHidden(vehicleId) or (tc.Theft ~= nil and tc.Theft:isStolen(vehicleId)) or
+        (tc.LendRequests ~= nil and tc.LendRequests:isLentOut(vehicleId)) or
         TheContractorRepairContracts.isContractVehicle(vehicle) then
         return false
     end

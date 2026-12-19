@@ -161,7 +161,7 @@ test("allocation leaves a usable field alone, and forces one that's moved on", f
     assertTrue(TCFieldPreparation.prepareFieldForJob(job("cultivate")))
     assertEquals(#world.tasks, 1)
     assertEquals(world.tasks[1].values.setGroundType[1], FieldGroundType.PLOWED, "the job's starting ground")
-    assertEquals(world.tasks[1].values.setFruit[1], FruitType.UNKNOWN)
+    assertTrue(world.tasks[1].values.clearCultivatedFruit ~= nil, "every crop's plane cleared")
 end)
 
 test("tedding's grass is spread in lanes, as mown, at least as thick as the ground shows", function()

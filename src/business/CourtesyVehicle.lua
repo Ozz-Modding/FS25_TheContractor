@@ -83,11 +83,22 @@ end
 -- else that asks. Hooked on Vehicle at module scope, guarded, like Theft's.
 -- getIsInUse is left alone: AI jobs and resets refuse a vehicle in use.
 function TheContractorCourtesyVehicle.getCanBeSold(vehicle, superFunc)
-    local tc = g_currentMission ~= nil and g_currentMission.TheContractor or nil
-    if tc ~= nil and tc.CourtesyVehicle ~= nil and tc.CourtesyVehicle:isCourtesy(NetworkUtil.getObjectId(vehicle)) then
+    if TheContractorCourtesyVehicle.isLentToFarm(vehicle) then
         return false
     end
     return superFunc(vehicle)
+end
+
+-- A MISSION vehicle lent to a farm to use as its own: a courtesy vehicle,
+-- or (225) a machine borrowed from a farmer (TheContractorGoodwill).
+function TheContractorCourtesyVehicle.isLentToFarm(vehicle)
+    local tc = g_currentMission ~= nil and g_currentMission.TheContractor or nil
+    if tc == nil then
+        return false
+    end
+    local vehicleId = NetworkUtil.getObjectId(vehicle)
+    return (tc.CourtesyVehicle ~= nil and tc.CourtesyVehicle:isCourtesy(vehicleId)) or
+        (tc.Goodwill ~= nil and tc.Goodwill:isBorrowedVehicle(vehicleId))
 end
 
 if not Vehicle.tcCourtesyHookInstalled and Vehicle.getCanBeSold ~= nil then
@@ -101,9 +112,7 @@ end
 -- as if it were owned. Patched on the specialization before vehicle types
 -- are finalized, like the Vehicle hooks.
 function TheContractorCourtesyVehicle.getIsAccessibleAtWorldPosition(vehicle, superFunc, ...)
-    local tc = g_currentMission ~= nil and g_currentMission.TheContractor or nil
-    if vehicle.propertyState == VehiclePropertyState.MISSION and tc ~= nil and tc.CourtesyVehicle ~= nil and
-            tc.CourtesyVehicle:isCourtesy(NetworkUtil.getObjectId(vehicle)) then
+    if vehicle.propertyState == VehiclePropertyState.MISSION and TheContractorCourtesyVehicle.isLentToFarm(vehicle) then
         vehicle.propertyState = VehiclePropertyState.OWNED
         local isAccessible, farmId, isBuyable = superFunc(vehicle, ...)
         vehicle.propertyState = VehiclePropertyState.MISSION

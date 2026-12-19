@@ -499,6 +499,8 @@
 		<text name="finance_tcWages" text="Salari del personale" />
 		<text name="tc_moneyType_agency" text="Personale dell'agenzia" />
 		<text name="finance_tcAgency" text="Personale dell'agenzia" />
+		<text name="tc_moneyType_borrowing" text="Macchine in prestito"/>
+		<text name="finance_tcBorrowing" text="Macchine in prestito"/>
 		<text name="tc_moneyType_jobPayout" text="Pagamento del lavoro" />
 		<text name="finance_tcJobPayout" text="Pagamento del lavoro" />
 		<text name="tc_moneyType_contractWork" text="Lavori contoterzi" />
@@ -565,12 +567,8 @@
 		<text name="tc_people_detailRelationship" text="Relazione" />
 		<text name="tc_fleet_machinesButton" text="Macchinari" />
 		<text name="tc_fleet_machinesTitle" text="Macchinari" />
-		<text name="tc_fleet_machinesPrompt" text="Macchinari di %s. Scegline uno per cambiarne il modello." />
 		<text name="tc_fleet_modelsPrompt" text="Scegli un modello per %s di %s." />
 		<text name="tc_fleet_modelCurrent" text="%s (attuale)" />
-		<text name="tc_fleet_machineLine" text="%s: %s" />
-		<text name="tc_fleet_detailsHeading" text="Macchine" />
-		<text name="tc_fleet_none" text="Nessuna" />
 		<text name="tc_fleet_noModels" text="Il negozio non ha modelli per una %s." />
 		<text name="tc_fleet_attachmentRepicked" text="La vecchia non era adatta alla %s, quindi la sua %s ora è una %s." />
 		<text name="tc_fleet_refused_noCompany" text="Solo un'azienda agricola con una società può cambiare le macchine di un agricoltore." />
@@ -593,6 +591,56 @@
 		<text name="tc_fleet_role_plough" text="Aratro" />
 		<text name="tc_fleet_role_cultivator" text="Coltivatore" />
 		<text name="tc_fleet_role_seedDrill" text="Seminatrice" />
+		<text name="tc_people_detailMachines" text="Macchine"/>
+		<text name="tc_people_detailGoodwill" text="Benevolenza"/>
+		<text name="tc_fleetDialog_title" text="Macchine di %s"/>
+		<text name="tc_fleetDialog_out" text="Fuori"/>
+		<text name="tc_fleetDialog_available" text="Disponibile"/>
+		<text name="tc_fleetDialog_checking" text="Verifica..."/>
+		<text name="tc_fleetDialog_on" text="Su"/>
+		<text name="tc_fleetDialog_with" text="Con"/>
+		<text name="tc_fleetDialog_role" text="Ruolo"/>
+		<text name="tc_fleetDialog_status" text="Stato"/>
+		<text name="tc_fleetDialog_specs" text="Specifiche"/>
+		<text name="tc_fleetDialog_change" text="Cambia modello"/>
+		<text name="tc_fleetDialog_borrow" text="Prendi in prestito"/>
+		<text name="tc_fleetDialog_borrowed" text="In prestito"/>
+		<text name="tc_fleetDialog_dueBack" text="Da restituire il"/>
+		<text name="tc_fleetDialog_goodwill" text="La tua benevolenza"/>
+		<text name="tc_goodwill_balanceNeighbour" text="%s, vicino"/>
+		<text name="tc_goodwill_dayOne" text="%s giorno: %s di benevolenza, da restituire il %s"/>
+		<text name="tc_goodwill_dayMany" text="%s giorni: %s di benevolenza, da restituire il %s"/>
+		<text name="tc_goodwill_daysPrompt" text="Per quanto tempo vuoi prendere in prestito la macchina di %s (%s)? Hai %s di benevolenza con questa persona."/>
+		<text name="tc_goodwill_agreed" text="D'accordo: %s per %s di benevolenza, da restituire entro la fine del %s. Riceverai un messaggio quando sarà pronta da ritirare."/>
+		<text name="tc_goodwill_refused_noCompany" text="Solo una fattoria con un'impresa può prendere in prestito le macchine di un agricoltore."/>
+		<text name="tc_goodwill_refused_notFarmer" text="Si possono prendere in prestito solo le macchine di un agricoltore."/>
+		<text name="tc_goodwill_refused_noMachine" text="Non ha più quella macchina."/>
+		<text name="tc_goodwill_refused_notBorrowable" text="Non si presta da solo: viene con la macchina su cui si monta."/>
+		<text name="tc_goodwill_refused_machineOut" text="Quella macchina al momento è fuori. Riprova quando torna."/>
+		<text name="tc_goodwill_refused_relationship" text="Non ti presterà nulla finché il vostro rapporto è sotto Neutrale."/>
+		<text name="tc_goodwill_refused_days" text="Non la presterà per così tanti giorni."/>
+		<text name="tc_goodwill_refused_goodwill" text="Un giorno costa %s di benevolenza e ne hai %s."/>
+		<text name="tc_goodwill_refused_goodwillNow" text="Non hai più la benevolenza per questo."/>
+		<text name="tc_goodwill_refused_noSpot" text="Al momento non ha dove lasciartela. Riprova più tardi."/>
+		<text name="tc_goodwill_placeYard" text="nel suo cortile"/>
+		<text name="tc_goodwill_placeField" text="sul campo %s"/>
+		<text name="tc_goodwill_mapName" text="Posto della macchina in prestito"/>
+		<text name="tc_goodwill_ready_title" text="Pronta da ritirare"/>
+		<text name="tc_goodwill_ready_body" text="La macchina di %s (%s) ti aspetta %s. Riportala nello stesso punto entro la fine del %s."/>
+		<text name="tc_goodwill_dueTomorrow_title" text="Da restituire domani"/>
+		<text name="tc_goodwill_dueTomorrow_body" text="%s vorrebbe riavere la sua macchina (%s) entro domani sera. Lasciala %s."/>
+		<text name="tc_goodwill_dueToday_title" text="Da restituire oggi"/>
+		<text name="tc_goodwill_dueToday_body" text="%s vorrebbe riavere la sua macchina (%s) entro stasera. Lasciala %s."/>
+		<text name="tc_goodwill_late_title" text="In ritardo"/>
+		<text name="tc_goodwill_late_body" text="La macchina di %s (%s) è in ritardo di %s giorno/i, il che ti costa benevolenza e fiducia ogni giorno. Se non torna entro %s giorno/i, verrà a prenderla. Lasciala %s."/>
+		<text name="tc_goodwill_returned_title" text="Macchina restituita"/>
+		<text name="tc_goodwill_returned_body" text="Hai restituito la macchina di %s (%s). Il carburante usato è costato %s."/>
+		<text name="tc_goodwill_unused_title" text="Macchina ripresa"/>
+		<text name="tc_goodwill_unused_body" text="Non hai mai ritirato la macchina di %s (%s), quindi l'ha ripresa."/>
+		<text name="tc_goodwill_fetched_title" text="Macchina riportata via"/>
+		<text name="tc_goodwill_fetched_body" text="%s è venuto a prendersi la macchina (%s) di persona. Il carburante e il disturbo ti sono costati %s, e tutta la benevolenza che avevi."/>
+		<text name="tc_goodwill_cancelled_title" text="Prestito annullato"/>
+		<text name="tc_goodwill_cancelled_body" text="%s non è riuscito a farti avere la sua macchina (%s) in tempo, quindi il prestito è annullato e la benevolenza ti viene restituita."/>
 		<text name="tc_people_noteFallenOut" text="Hanno litigato con te, quindi per ora non ti offrono lavoro. Migliora un po' ogni mese." />
 		<text name="tc_relationship_excellent" text="Eccellente" />
 		<text name="tc_relationship_good" text="Buono" />
@@ -2481,6 +2529,17 @@
 		<text name="tc_logbook_role_player" text="Guidato da" />
 		<text name="tc_logbook_aPlayer" text="Un giocatore" />
 		<text name="tc_logbook_stolen" text="Rubato" />
+		<text name="tc_lendRequest_eventName" text="Un agricoltore prende in prestito una macchina"/>
+		<text name="tc_lendRequest_askTitle" text="%s chiede in prestito una macchina"/>
+		<text name="tc_lendRequest_askBody" text="Sono %s. Potrei prendere in prestito la tua macchina (%s) per qualche giorno? Ne avrò cura e te la riporterò quando avrò finito."/>
+		<text name="tc_lendRequest_lendButton" text="Presta"/>
+		<text name="tc_lendRequest_lentTitle" text="Macchina prestata"/>
+		<text name="tc_lendRequest_lentBody" text="%s ha preso la tua macchina (%s) e la riporterà il %s."/>
+		<text name="tc_lendRequest_notFreeTitle" text="Macchina non libera"/>
+		<text name="tc_lendRequest_notFreeBody" text="%s chiederà a qualcun altro: la tua macchina (%s) non è più libera."/>
+		<text name="tc_lendRequest_returnedTitle" text="Macchina restituita"/>
+		<text name="tc_lendRequest_returnedBody" text="%s ha riportato la tua macchina (%s), ringraziandoti."/>
+		<text name="tc_logbook_lent" text="In prestito"/>
 		<text name="tc_logbook_recoveredChip" text="Recuperato" />
 		<text name="tc_logbook_machine" text="Macchina" />
 		<text name="tc_logbook_usedBy" text="Utilizzato da" />
@@ -2649,7 +2708,7 @@
 		<text name="tc_help_settings_5" text="Digita tcHelp nella console per sviluppatori per visualizzare i comandi della mod e personalizzare il gioco. Sono elencati nella documentazione della mod." />
 		<text name="tc_help_cat_jobs" text="Lavori" />
 		<text name="tc_help_jobTypes_title" text="Tipi di lavoro" />
-		<text name="tc_help_jobTypes_1" text="Le offerte coprono tutti i lavori agricoli del gioco base: raccolta, falciatura, aratura, imballaggio, avvolgimento, coltivazione, aratura, semina e trapianto, fertilizzazione, irrorazione di erbicidi, diserbo, zappatura, rimozione di pietre, spargimento di calce, rullatura e trinciatura. La rullatura è offerta su una coltura appena seminata, prima che spunti, e la trinciatura sulle stoppie dopo un raccolto o su una coltura intercalare. Le erbe presenti sulla mappa, come l'erba medica e il trifoglio, vengono falciate, arate e imballate come l'erba, mai raccolte." />
+		<text name="tc_help_jobTypes_1" text="Le offerte coprono tutti i lavori agricoli del gioco base: raccolta, falciatura, aratura, imballaggio, avvolgimento, coltivazione, aratura, semina e trapianto, fertilizzazione, irrorazione di erbicidi, diserbo, zappatura, rimozione di pietre, spargimento di calce, rullatura e trinciatura. La rullatura è offerta su una coltura appena seminata, prima che spunti, e la trinciatura sulle stoppie dopo un raccolto, su una coltura appassita o su una coltura intercalare. Le erbe presenti sulla mappa, come l'erba medica e il trifoglio, vengono falciate, arate e imballate come l'erba, mai raccolte." />
 		<text name="tc_help_jobTypes_2_title" text="Raccolta e trasporto" />
 		<text name="tc_help_jobTypes_2" text="Il raccolto appartiene al cliente e deve raggiungere il punto vendita indicato nell'offerta (se la tua fattoria non può scaricare lì, o se si tratta solo di un elemento scenografico, il raccolto viene spostato al punto vendita più redditizio disponibile). Sono necessari due lavoratori, uno per la raccolta e uno per il trasporto, oppure puoi fare tutto da solo. Il raccolto non può essere scaricato in nessun altro luogo." />
 		<text name="tc_help_jobTypes_3_title" text="Balle" />
@@ -2889,7 +2948,7 @@
 		<text name="tc_help_people_title" text="La scheda Persone" />
 		<text name="tc_help_people_1" text="I terreni che non possiedi appartengono agli agricoltori della zona e il tuo lavoro proviene da loro. La sezione &quot;Altri&quot; della scheda Persone elenca gli agricoltori e il funzionario locale." />
 		<text name="tc_help_people_2_title" text="Gli agricoltori" />
-		<text name="tc_help_people_2" text="Ognuno di loro ha i propri campi e forse un cortile, e la sezione mostra cosa hai fatto per loro, quanto hanno pagato e cosa pensano di te. Quando acquisti o vendi un terreno, questo viene trasferito o assegnato a un agricoltore vicino." />
+		<text name="tc_help_people_2" text="Ognuno di loro ha i propri campi e forse un cortile, e la sezione mostra cosa hai fatto per loro, quanto hanno pagato e cosa pensano di te. Quando acquisti o vendi un terreno, questo viene trasferito o assegnato a un agricoltore vicino. Hanno anche le loro macchine: trattori, una mietitrebbia e un rimorchio, un coltivatore e una seminatrice, spesso un aratro, e una falciatrice, un voltafieno, un ranghinatore e una rotopressa se coltivano erba." />
 		<text name="tc_help_people_3_title" text="Funzionario locale" />
 		<text name="tc_help_people_3" text="I lavori che non spettano a nessun agricoltore, come la rimozione di alberi caduti o lo smaltimento abusivo di rifiuti a bordo strada, vengono assegnati dal funzionario locale." />
 		<text name="tc_help_people_4_title" text="Modifica" />
@@ -2904,6 +2963,16 @@
 		<text name="tc_help_relationships_3" text="Un contadino che ha litigato con te non ti offre nulla finché non si riappacifica, un po' alla volta ogni mese. Lo racconta anche ai vicini: quelli che ti circondano avranno una cattiva opinione di te, e così anche il commercio." />
 		<text name="tc_help_relationships_4_title" text="Reclami" />
 		<text name="tc_help_relationships_4" text="Dopo un lavoro fallito o scadente che lo ha reso infelice, un contadino potrebbe lamentarsi. È un avvertimento: deludelo di nuovo e potresti perderlo." />
+		<text name="tc_help_goodwill_title" text="Benevolenza"/>
+		<text name="tc_help_goodwill_1" text="La benevolenza è ciò che un agricoltore farà per te in virtù dei vostri rapporti, separata dalla vostra relazione. La scheda Persone mostra la tua con ogni agricoltore."/>
+		<text name="tc_help_goodwill_2_title" text="Guadagnarla"/>
+		<text name="tc_help_goodwill_2" text="Guadagni benevolenza finché il rapporto con un agricoltore è Buono o Eccellente: un po' ogni mese, di più se Eccellente, e di più per ogni lavoro completato per lui e ogni favore. Un vicino, con terreni vicini ai tuoi, ne dà di più. Arriva al massimo a 100."/>
+		<text name="tc_help_goodwill_3_title" text="Prendere in prestito una macchina"/>
+		<text name="tc_help_goodwill_3" text="Apri le Macchine di un agricoltore nella scheda Persone, evidenzia una macchina e scegli Prendi in prestito, poi i giorni. Ogni giorno costa benevolenza, di più per le macchine grandi e meno da un vicino, e puoi spenderla con un rapporto Neutrale o migliore. La macchina ti aspetta nel suo cortile o in uno dei suoi campi. Usala come tua, poi riportala dove l'hai trovata entro la fine dell'ultimo giorno. Paghi solo il carburante usato. «Mostra sulla mappa», nei suoi messaggi, indica dove aspetta."/>
+		<text name="tc_help_goodwill_4_title" text="Restituirla in ritardo"/>
+		<text name="tc_help_goodwill_4" text="Ogni giorno di ritardo ti costa benevolenza e un po' di fiducia, con un promemoria ogni giorno. Dopo tre giorni viene a prenderla: perdi tutta la benevolenza, la sua fiducia cala molto e paghi il disturbo."/>
+		<text name="tc_help_goodwill_5_title" text="Prestare una macchina"/>
+		<text name="tc_help_goodwill_5" text="Ogni tanto un agricoltore con cui hai un rapporto buono o eccellente chiede in prestito una delle tue macchine adatta alla stagione. Se la presti resta via per un po': non puoi usarla né venderla finché non torna, con parte del carburante consumato. In cambio ottieni benevolenza e un po' più di fiducia. Dire di no non costa nulla."/>
 		<text name="tc_help_farmerYards_title" text="Cortili dei contadini" />
 		<text name="tc_help_farmerYards_1" text="Le fattorie sulla mappa che non appartengono a nessun giocatore sono i cortili dei contadini, ricavati dai loro edifici. Di giorno, un contadino si trova nel suo cortile." />
 		<text name="tc_help_farmerYards_2_title" text="Impostazione di un cortile" />

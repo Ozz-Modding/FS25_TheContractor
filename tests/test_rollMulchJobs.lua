@@ -3,6 +3,7 @@
 -- the roller and stubble-shred levels, and the field set up and finished.
 
 local ROLLER_MAX = 1
+local WHEAT_WITHERED = 7
 local WHEAT_CUT = 8
 local WHEAT_MULCHED = 9
 local RADISH_CUT = 6
@@ -26,6 +27,7 @@ local function setup()
             mulchedState = WHEAT_MULCHED, needsRolling = true, isCultivationAllowed = true,
             getIsCatchCrop = function() return false end,
             getIsCut = function(self, growthState) return growthState == self.cutState end,
+            getIsWithered = function(self, growthState) return growthState == WHEAT_WITHERED end,
             getDefaultSowingGroundType = function() return "SOWN" end,
             harvestGroundType = "HARVEST_READY" }
         for key, value in pairs(extra or {}) do
@@ -171,23 +173,24 @@ test("a field rolled already, its crop still just sown, isn't due rolling again"
     assertEquals(candidateIds("roll"), "1")
 end)
 
-test("harvested stubble or a catch crop is due mulching, never a growing crop", function()
+test("harvested stubble, a withered crop or a catch crop is due mulching, never a growing crop", function()
     local world = setup()
     world:addField(1, { fruitTypeIndex = FruitType.WHEAT, growthState = WHEAT_CUT })
     world:addField(2, { fruitTypeIndex = FruitType.OILSEEDRADISH, growthState = 3 })
     world:addField(3, { fruitTypeIndex = FruitType.OILSEEDRADISH, growthState = RADISH_CUT })
-    -- Growing, ripe, withered, mulched already, grass, a crop not cultivated
-    -- in, a catch crop just sown, no crop.
+    -- Withered, as vanilla's tillage contracts take it. Then growing, ripe,
+    -- mulched already, grass, a crop not cultivated in, a catch crop just
+    -- sown, no crop.
     world:addField(4, { fruitTypeIndex = FruitType.WHEAT, growthState = 3 })
     world:addField(5, { fruitTypeIndex = FruitType.WHEAT, growthState = 5 })
-    world:addField(6, { fruitTypeIndex = FruitType.WHEAT, growthState = 7 })
+    world:addField(6, { fruitTypeIndex = FruitType.WHEAT, growthState = WHEAT_WITHERED })
     world:addField(7, { fruitTypeIndex = FruitType.WHEAT, growthState = WHEAT_MULCHED })
     world:addField(8, { fruitTypeIndex = FruitType.GRASS, growthState = WHEAT_CUT })
     world:addField(9, { fruitTypeIndex = FruitType.POTATO, growthState = WHEAT_CUT })
     world:addField(10, { fruitTypeIndex = FruitType.OILSEEDRADISH, growthState = 1 })
     world:addField(11)
 
-    assertEquals(candidateIds("mulch"), "1,2,3")
+    assertEquals(candidateIds("mulch"), "1,2,3,6")
 end)
 
 test("none where the platform doesn't use rolling or mulching", function()
@@ -282,14 +285,34 @@ local function measure(world, jobType, areas, fruitTypeIndex)
     return theJob.completionPercentage, compared, modifiers[1] ~= nil and modifiers[1].mapId or nil
 end
 
-test("rolling's measured by the ground with no roller level left", function()
+-- Against the rolled ground plus the job's crop still to roll, not the
+-- field: a roller clears the level only where there's crop just sown, so
+-- ground with none (Precision Farming's tramlines) never counts either way.
+test("rolling's measured by the ground rolled against that and the crop still to roll", function()
     local world = setup()
-    local done, compared, mapId = measure(world, "roll")
+    world.crops[FruitType.WHEAT].terrainDataPlaneId = "wheatPlane"
+    -- 60 of the field rolled, 30 still to roll, 10 tramlines with no crop.
+    local done, compared, mapId = measure(world, "roll",
+        { ROLLER_LEVEL = 60, wheatPlane = 30 }, FruitType.WHEAT)
     assertEquals(mapId, FieldDensityMap.ROLLER_LEVEL)
-    assertEquals(#compared, 1)
-    assertEquals(compared[1][1], DensityValueCompareType.EQUAL)
+    assertEquals(#compared, 3)
+    assertEquals(compared[1].mapId, FieldDensityMap.ROLLER_LEVEL)
+    assertEquals(compared[1][1], DensityValueCompareType.EQUAL, "rolled: no roller level left")
     assertEquals(compared[1][2], 0)
-    assertNear(done, 50, 1e-9)
+    assertEquals(compared[2].mapId, "wheatPlane")
+    assertEquals(compared[2][1], DensityValueCompareType.EQUAL, "what a roller works")
+    assertEquals(compared[2][2], TheContractorJobGeneration.ROLLING_GROWTH_STATE)
+    assertEquals(compared[3].mapId, FieldDensityMap.ROLLER_LEVEL)
+    assertEquals(compared[3][1], DensityValueCompareType.GREATER, "still needing rolling")
+    assertEquals(compared[3][2], 0)
+    assertNear(done, 100 * 60 / 90, 1e-9)
+end)
+
+test("a field rolled end to end is done, tramlines and all", function()
+    local world = setup()
+    world.crops[FruitType.WHEAT].terrainDataPlaneId = "wheatPlane"
+    local done = measure(world, "roll", { ROLLER_LEVEL = 90, wheatPlane = 0 }, FruitType.WHEAT)
+    assertNear(done, 100, 1e-9)
 end)
 
 -- Against the mulched ground plus the job's crop still to mulch, not the
@@ -537,6 +560,13 @@ test("finished, only the strips not yet mulched are mulched", function()
     assertEquals(task.values.setFruit[1], FruitType.WHEAT)
     assertEquals(task.values.setFruit[2], WHEAT_MULCHED)
     assertEquals(task.values.setStubbleShredLevel[1], 1)
+
+    -- A crop with no mulched state goes, as the mulcher zeroes its type.
+    local radish = FieldUpdateTask.new()
+    assertTrue(TCFieldPreparation.FINISHES.mulch(radish, job("mulch", 7, { fruitTypeIndex = FruitType.OILSEEDRADISH })))
+    assertTrue(radish.values.clearCultivatedFruit ~= nil, "no crop left")
+    assertEquals(radish.values.setFruit, nil, "not the crop's type at state 0")
+    assertEquals(radish.values.setStubbleShredLevel[1], 1)
 
     assertEquals(TCFieldPreparation.FINISHES.mulch(FieldUpdateTask.new(), job("mulch", 7)), false,
         "no crop, nothing to finish")

@@ -1476,7 +1476,7 @@ function TheContractorJobs.getLegacyReadyDay(job)
     end
     local fieldState = field:getFieldState()
     local fruitType = fieldState ~= nil and g_fruitTypeManager:getFruitTypeByIndex(fieldState.fruitTypeIndex) or nil
-    if fruitType ~= nil and fruitType:getIsHarvestReady(fieldState.growthState) then
+    if fruitType ~= nil and TCCropPrediction.isHarvestReadyState(fruitType, fieldState.growthState) then
         return nil
     end
     local prediction = TCCropPrediction.getEstimatedHarvestReadyDate(field)
@@ -2024,6 +2024,10 @@ function TheContractorJobs:completeJob(job, isForced, courseFinished)
         -- 113: and the customer's opinion, by the same quality.
         if not isPostedJob then
             g_currentMission.TheContractor.Relationships:onJobCompleted(job)
+            -- 225: and goodwill, once the relationship's moved.
+            if g_currentMission.TheContractor.Goodwill ~= nil then
+                g_currentMission.TheContractor.Goodwill:onJobCompleted(job)
+            end
         end
         -- 127: a farmer helped out of a hole thinks more of the farm still.
         if job.refuel ~= nil then

@@ -17,6 +17,12 @@
 --   a farmer over LARGE_TRACTOR_ACRES who's also in the top
 --     LARGE_TRACTOR_SHARE of farmers by acres (rounded up): a large tractor
 --     as well. So a small map has one at most, and none if nobody's over.
+--   226: every farmer a cultivator and a seed drill; about PLOUGH_SHARE of
+--     them a plough, rolled once, when their first tillage kit is made;
+--     and a farmer with grass on a field of theirs (getGrassFarmerIds,
+--     181's isGrass) a mower, tedder, rake and baler. None of it needs more
+--     power than their medium tractor has (the manifest's PULLABLE), and a
+--     drill is one that works alone (STANDALONE).
 -- The rank compares farmers, so fleets are made for everyone at once
 -- (ensureAll): when the farmers are set up, and whenever land or a yard
 -- changes hands (Farmers:reconcileLand). Nothing is ever taken away, and a
@@ -128,6 +134,12 @@ TheContractorFarmerFleet.IMPLEMENT_ROLES = {
 TheContractorFarmerFleet.NOT_SEED_DRILL_WORDS = { "PLANTER", "POTATO", "BEET", "CANE" }
 
 TheContractorFarmerFleet.SECOND_SMALL_SHARE = 0.5
+-- 226: the share of farmers with a plough.
+TheContractorFarmerFleet.PLOUGH_SHARE = 0.5
+-- 226: the tillage kit (every farmer's but the plough's share), and the
+-- grass kit a farmer with grass has.
+TheContractorFarmerFleet.TILLAGE_ROLES = { ROLE.CULTIVATOR, ROLE.SEED_DRILL, ROLE.PLOUGH }
+TheContractorFarmerFleet.GRASS_ROLES = { ROLE.MOWER, ROLE.TEDDER, ROLE.RAKE, ROLE.BALER }
 TheContractorFarmerFleet.LARGE_TRACTOR_ACRES = 50
 TheContractorFarmerFleet.LARGE_TRACTOR_SHARE = 0.1
 
@@ -233,6 +245,10 @@ function TheContractorFarmerFleet.isMachineOut(farmerId, machineId)
             end
         end
     end
+    -- 225: lent to a farm.
+    if tc.Goodwill ~= nil and tc.Goodwill:getLoanForMachine(farmerId, machineId) ~= nil then
+        return true
+    end
     return false
 end
 
@@ -331,32 +347,63 @@ TheContractorFarmerFleet.REQUIREMENT = {
     -- A tractor can tow it: a hooklift container or a semitrailer is a
     -- trailer too, but needs a truck the player may not have.
     TOWABLE = "towable",
+    -- 226: it works alone: it hitches to a tractor and has a seed tank of
+    -- its own, so it needs no front hopper and no power harrow to go on.
+    STANDALONE = "standalone",
+    -- 226: the farmer's medium tractor has the power it needs
+    -- (FARMER_REQUIREMENT_CHECKS: it depends on the farmer, so the
+    -- catalog holds every model and getRoleModels narrows it).
+    PULLABLE = "pullable",
 }
 local REQUIREMENT = TheContractorFarmerFleet.REQUIREMENT
 
 TheContractorFarmerFleet.MANIFEST = {
     [ROLE.BALE_FORK] = { REQUIREMENT.SPIKE },
     [ROLE.TRAILER] = { REQUIREMENT.TOWABLE },
+    [ROLE.CULTIVATOR] = { REQUIREMENT.PULLABLE },
+    [ROLE.SEED_DRILL] = { REQUIREMENT.STANDALONE, REQUIREMENT.PULLABLE },
+    [ROLE.PLOUGH] = { REQUIREMENT.PULLABLE },
+    [ROLE.MOWER] = { REQUIREMENT.PULLABLE },
+    [ROLE.TEDDER] = { REQUIREMENT.PULLABLE },
+    [ROLE.RAKE] = { REQUIREMENT.PULLABLE },
+    [ROLE.BALER] = { REQUIREMENT.PULLABLE },
 }
 
 -- The joint types a tractor's hitch takes (vanilla's AttacherJoints names).
 TheContractorFarmerFleet.TOW_JOINT_TYPES = { trailer = true, trailerLow = true }
+-- 226: and every joint type a tractor takes an implement by (its three-point
+-- linkage as well as its hitch).
+TheContractorFarmerFleet.TRACTOR_JOINT_TYPES = { implement = true, trailer = true, trailerLow = true }
 
-local jointTypesCache = {}
+-- 226: a fill unit holds seed when it takes this fill type (by name).
+TheContractorFarmerFleet.SEED_FILL_TYPE = "seeds"
 
--- The joint types (a set of names) a model attaches by as it's bought: its
--- own input attacher joints and its first input attacher configuration's.
--- Read from the model's file, once per session; nil if it can't be read.
-function TheContractorFarmerFleet.getInputJointTypes(xmlFilename)
+local modelFileCache = {}
+
+local function hasSeeds(fillTypes)
+    for name in string.gmatch(string.lower(fillTypes or ""), "%S+") do
+        if name == TheContractorFarmerFleet.SEED_FILL_TYPE then
+            return true
+        end
+    end
+    return false
+end
+
+-- What a model's file says that the store doesn't: { jointTypes (a set of
+-- names: its own input attacher joints and its first input attacher
+-- configuration's), seedCapacity (226: what its fill units that take seed
+-- hold, its first fill unit configuration's or its plain fill units) }.
+-- Read once per session; nil if it can't be read.
+local function getModelFileInfo(xmlFilename)
     if xmlFilename == nil then
         return nil
     end
-    if jointTypesCache[xmlFilename] ~= nil then
-        return jointTypesCache[xmlFilename] or nil
+    if modelFileCache[xmlFilename] ~= nil then
+        return modelFileCache[xmlFilename] or nil
     end
     local xmlFile = loadXMLFile ~= nil and loadXMLFile("tcFleetModel", xmlFilename) or nil
     if xmlFile == nil or xmlFile == 0 then
-        jointTypesCache[xmlFilename] = false
+        modelFileCache[xmlFilename] = false
         return nil
     end
     local jointTypes = {}
@@ -376,9 +423,82 @@ function TheContractorFarmerFleet.getInputJointTypes(xmlFilename)
     end
     readJoints("vehicle.attachable.inputAttacherJoints")
     readJoints("vehicle.attachable.inputAttacherJointConfigurations.inputAttacherJointConfiguration(0)")
+    local seedCapacity = 0
+    local function readFillUnits(baseKey)
+        local i = 0
+        while true do
+            local key = string.format("%s.fillUnit(%d)", baseKey, i)
+            if not hasXMLProperty(xmlFile, key) then
+                break
+            end
+            if hasSeeds(getXMLString(xmlFile, key .. "#fillTypes")) then
+                seedCapacity = seedCapacity + (getXMLFloat(xmlFile, key .. "#capacity") or 0)
+            end
+            i = i + 1
+        end
+    end
+    readFillUnits("vehicle.fillUnit.fillUnitConfigurations.fillUnitConfiguration(0).fillUnits")
+    readFillUnits("vehicle.fillUnit.fillUnits")
     delete(xmlFile)
-    jointTypesCache[xmlFilename] = jointTypes
-    return jointTypes
+    local info = { jointTypes = jointTypes, seedCapacity = seedCapacity }
+    modelFileCache[xmlFilename] = info
+    return info
+end
+
+-- The joint types (a set of names) a model attaches by as it's bought, or
+-- nil if its file can't be read.
+function TheContractorFarmerFleet.getInputJointTypes(xmlFilename)
+    local info = getModelFileInfo(xmlFilename)
+    return info ~= nil and info.jointTypes or nil
+end
+
+-- 226: the seed a model's own tanks hold, 0 for none or nil if its file
+-- can't be read.
+function TheContractorFarmerFleet.getSeedCapacity(xmlFilename)
+    local info = getModelFileInfo(xmlFilename)
+    return info ~= nil and info.seedCapacity or nil
+end
+
+-- 226: the power (hp) a store model needs, or nil if the store doesn't say.
+function TheContractorFarmerFleet.getNeededPower(xmlFilename)
+    local storeItem = g_storeManager ~= nil and xmlFilename ~= nil and g_storeManager:getItemByXMLFilename(xmlFilename) or
+        nil
+    if storeItem == nil then
+        return nil
+    end
+    if StoreItemUtil ~= nil and StoreItemUtil.loadSpecsFromXML ~= nil then
+        StoreItemUtil.loadSpecsFromXML(storeItem)
+    end
+    local neededPower = storeItem.specs ~= nil and storeItem.specs.neededPower or nil
+    if type(neededPower) == "table" then
+        return neededPower.base
+    end
+    return type(neededPower) == "number" and neededPower or nil
+end
+
+-- 226: the power (hp) a farmer's implements may need: their medium
+-- tractor's (the first, by id) as it's bought, or nil without one (no
+-- limit).
+function TheContractorFarmerFleet.getPowerLimit(farmer)
+    local tractor = nil
+    for _, machine in ipairs(farmer ~= nil and farmer.machines or {}) do
+        if machine.role == ROLE.MEDIUM_TRACTOR and (tractor == nil or machine.id < tractor.id) then
+            tractor = machine
+        end
+    end
+    local storeItem = tractor ~= nil and g_storeManager ~= nil and g_storeManager:getItemByXMLFilename(tractor.xmlFilename) or
+        nil
+    if storeItem == nil then
+        return nil
+    end
+    local courtesy = TheContractorCourtesyVehicle
+    if courtesy ~= nil and courtesy.getConfiguredPower ~= nil and courtesy.getDefaultConfigurations ~= nil then
+        return courtesy.getConfiguredPower(storeItem, courtesy.getDefaultConfigurations(storeItem))
+    end
+    if StoreItemUtil ~= nil and StoreItemUtil.loadSpecsFromXML ~= nil then
+        StoreItemUtil.loadSpecsFromXML(storeItem)
+    end
+    return storeItem.specs ~= nil and storeItem.specs.power or nil
 end
 
 -- Whether a model meets one requirement: (xmlFilename, specs).
@@ -395,13 +515,51 @@ TheContractorFarmerFleet.REQUIREMENT_CHECKS = {
         end
         return false
     end,
+    [REQUIREMENT.STANDALONE] = function(xmlFilename, specs)
+        local hitches = false
+        for jointType in pairs(TheContractorFarmerFleet.getInputJointTypes(xmlFilename) or {}) do
+            if TheContractorFarmerFleet.TRACTOR_JOINT_TYPES[jointType] then
+                hitches = true
+            end
+        end
+        return hitches and (TheContractorFarmerFleet.getSeedCapacity(xmlFilename) or 0) > 0
+    end,
+}
+
+-- 226: requirements that depend on the farmer: (xmlFilename, farmer,
+-- powerLimit). A model with no needed power in the store is pullable.
+TheContractorFarmerFleet.FARMER_REQUIREMENT_CHECKS = {
+    [REQUIREMENT.PULLABLE] = function(xmlFilename, farmer, powerLimit)
+        local needed = TheContractorFarmerFleet.getNeededPower(xmlFilename)
+        return powerLimit == nil or needed == nil or needed <= powerLimit
+    end,
 }
 
 -- Whether a model (its file and its type's specializations) meets every
--- requirement of the role's manifest.
+-- requirement of the role's manifest that doesn't depend on a farmer.
 function TheContractorFarmerFleet.meetsManifest(role, xmlFilename, specs)
     for _, requirement in ipairs(TheContractorFarmerFleet.MANIFEST[role] or {}) do
-        if specs == nil or not TheContractorFarmerFleet.REQUIREMENT_CHECKS[requirement](xmlFilename, specs) then
+        local check = TheContractorFarmerFleet.REQUIREMENT_CHECKS[requirement]
+        if check ~= nil and (specs == nil or not check(xmlFilename, specs)) then
+            return false
+        end
+    end
+    return true
+end
+
+-- 226: whether a model meets the role's requirements for this farmer
+-- (FARMER_REQUIREMENT_CHECKS). powerLimit: getPowerLimit(farmer)'s, if the
+-- caller has it already.
+function TheContractorFarmerFleet.meetsFarmerManifest(role, xmlFilename, farmer, powerLimit)
+    if farmer == nil then
+        return true
+    end
+    if powerLimit == nil then
+        powerLimit = TheContractorFarmerFleet.getPowerLimit(farmer)
+    end
+    for _, requirement in ipairs(TheContractorFarmerFleet.MANIFEST[role] or {}) do
+        local check = TheContractorFarmerFleet.FARMER_REQUIREMENT_CHECKS[requirement]
+        if check ~= nil and not check(xmlFilename, farmer, powerLimit) then
             return false
         end
     end
@@ -534,7 +692,7 @@ end
 -- Every load (the store can change between sessions).
 function TheContractorFarmerFleet.clearCatalog()
     catalogCache = nil
-    jointTypesCache = {}
+    modelFileCache = {}
 end
 
 local function pickFrom(list, random)
@@ -545,9 +703,21 @@ local function pickFrom(list, random)
 end
 
 -- The models a role standing alone can be. A machine that takes an
--- attachment is one with something that fits, when there are any.
-function TheContractorFarmerFleet.getRoleModels(catalog, role)
+-- attachment is one with something that fits, when there are any. 226:
+-- with a farmer, only those that meet the role's manifest for them
+-- (meetsFarmerManifest); an auction's lots (135) have none.
+function TheContractorFarmerFleet.getRoleModels(catalog, role, farmer)
     local models = catalog.byRole[role] or {}
+    if farmer ~= nil then
+        local powerLimit = TheContractorFarmerFleet.getPowerLimit(farmer)
+        local allowed = {}
+        for _, model in ipairs(models) do
+            if TheContractorFarmerFleet.meetsFarmerManifest(role, model.xmlFilename, farmer, powerLimit) then
+                table.insert(allowed, model)
+            end
+        end
+        models = allowed
+    end
     if TheContractorFarmerFleet.ATTACHMENT_ROLE[role] ~= nil then
         local fitted = {}
         for _, model in ipairs(models) do
@@ -562,9 +732,10 @@ function TheContractorFarmerFleet.getRoleModels(catalog, role)
     return models
 end
 
--- A model for a role standing alone, or nil.
-function TheContractorFarmerFleet.pickModel(catalog, role, random)
-    return pickFrom(TheContractorFarmerFleet.getRoleModels(catalog, role), random)
+-- A model for a role standing alone (for a farmer: one that meets the
+-- manifest for them), or nil.
+function TheContractorFarmerFleet.pickModel(catalog, role, random, farmer)
+    return pickFrom(TheContractorFarmerFleet.getRoleModels(catalog, role, farmer), random)
 end
 
 function TheContractorFarmerFleet.pickAttachmentModel(catalog, parentXml, random)
@@ -599,20 +770,65 @@ end
 
 -- How many of each role standing alone a farmer should have: role -> count.
 -- A second small tractor is rolled only when there's no small one yet, so
--- it's rolled once.
-function TheContractorFarmerFleet.getWantedCounts(farmer, isLarge, random)
-    local smallCount = #TheContractorFarmerFleet.getMachinesByRole(farmer, ROLE.SMALL_TRACTOR)
+-- it's rolled once. 226: likewise the plough, rolled only while the farmer
+-- has no tillage kit at all. hasGrass: a field of theirs has grass.
+function TheContractorFarmerFleet.getWantedCounts(farmer, isLarge, random, hasGrass)
+    local F = TheContractorFarmerFleet
+    local smallCount = #F.getMachinesByRole(farmer, ROLE.SMALL_TRACTOR)
     if smallCount == 0 then
-        smallCount = random() < TheContractorFarmerFleet.SECOND_SMALL_SHARE and 2 or 1
+        smallCount = random() < F.SECOND_SMALL_SHARE and 2 or 1
     end
-    return {
+    local ploughCount = #F.getMachinesByRole(farmer, ROLE.PLOUGH)
+    if ploughCount == 0 and #F.getMachinesByRole(farmer, ROLE.CULTIVATOR) == 0 and
+            #F.getMachinesByRole(farmer, ROLE.SEED_DRILL) == 0 then
+        ploughCount = random() < F.PLOUGH_SHARE and 1 or 0
+    end
+    local wanted = {
         [ROLE.SMALL_TRACTOR] = smallCount,
         [ROLE.MEDIUM_TRACTOR] = 1,
         [ROLE.LARGE_TRACTOR] = isLarge and 1 or 0,
         [ROLE.COMBINE] = 1,
         [ROLE.TRAILER] = 1,
         [ROLE.TELEHANDLER] = farmer.yardFarmlandId ~= nil and 1 or 0,
+        [ROLE.CULTIVATOR] = 1,
+        [ROLE.SEED_DRILL] = 1,
+        [ROLE.PLOUGH] = ploughCount,
     }
+    for _, role in ipairs(F.GRASS_ROLES) do
+        wanted[role] = hasGrass and 1 or 0
+    end
+    return wanted
+end
+
+-- 226, server: the ids of the farmers with grass (181's isGrass, a map's
+-- alfalfa and clover too) on a field of theirs, a set. Each field read
+-- afresh (TCPrecisionFarming.updateFieldState).
+function TheContractorFarmerFleet.getGrassFarmerIds(farmers)
+    local byFarmland = {}
+    for _, farmer in ipairs(farmers) do
+        for _, farmlandId in ipairs(farmer.farmlandIds or {}) do
+            byFarmland[farmlandId] = farmer.id
+        end
+    end
+    local ids = {}
+    local isGrass = TheContractorJobGeneration ~= nil and TheContractorJobGeneration.isGrass or nil
+    if isGrass == nil or g_fieldManager == nil then
+        return ids
+    end
+    for _, field in ipairs(g_fieldManager:getFields() or {}) do
+        local farmland = field.getFarmland ~= nil and field:getFarmland() or nil
+        local farmerId = farmland ~= nil and byFarmland[farmland:getId()] or nil
+        if farmerId ~= nil and not ids[farmerId] then
+            if TCPrecisionFarming ~= nil and TCPrecisionFarming.updateFieldState ~= nil then
+                TCPrecisionFarming.updateFieldState(field)
+            end
+            local fieldState = field.getFieldState ~= nil and field:getFieldState() or nil
+            if fieldState ~= nil and fieldState.fruitTypeIndex ~= nil and isGrass(fieldState.fruitTypeIndex) then
+                ids[farmerId] = true
+            end
+        end
+    end
+    return ids
 end
 
 -- 116's machines had no role: one from their store category (a tractor
@@ -665,14 +881,15 @@ function TheContractorFarmerFleet.enforceManifest(farmer, catalog, random, isOut
     for _, machine in ipairs(farmer.machines or {}) do
         local storeItem = g_storeManager:getItemByXMLFilename(machine.xmlFilename)
         local specs = storeItem ~= nil and getSpecs(machine.xmlFilename) or nil
-        if specs ~= nil and not F.meetsManifest(machine.role, machine.xmlFilename, specs) and
-                (isOut == nil or not isOut(farmer, machine)) then
+        local meets = specs ~= nil and F.meetsManifest(machine.role, machine.xmlFilename, specs) and
+            F.meetsFarmerManifest(machine.role, machine.xmlFilename, farmer)
+        if specs ~= nil and not meets and (isOut == nil or not isOut(farmer, machine)) then
             local model
             if machine.attachedTo ~= nil then
                 local parent = F.getMachine(farmer, machine.attachedTo)
                 model = parent ~= nil and F.pickAttachmentModel(catalog, parent.xmlFilename, random) or nil
             else
-                model = F.pickModel(catalog, machine.role, random)
+                model = F.pickModel(catalog, machine.role, random, farmer)
             end
             if model ~= nil then
                 TCLog.info("TheContractor: farmer #%d's %s (machine %d) doesn't meet the manifest: %s -> %s",
@@ -690,19 +907,22 @@ function TheContractorFarmerFleet.enforceManifest(farmer, catalog, random, isOut
 end
 
 -- Brings one farmer's fleet up to the recipe and the manifest, adding only
--- what's missing. Returns how many machines were added or changed.
-function TheContractorFarmerFleet.ensureFleet(farmer, catalog, isLarge, acres, random, isOut)
+-- what's missing. hasGrass (226): a field of theirs has grass. Returns how
+-- many machines were added or changed.
+function TheContractorFarmerFleet.ensureFleet(farmer, catalog, isLarge, acres, random, isOut, hasGrass)
     farmer.machines = farmer.machines or {}
     TheContractorFarmerFleet.assignOldRoles(farmer)
     local changed = TheContractorFarmerFleet.enforceManifest(farmer, catalog, random, isOut)
     local hoursPerMonth = TheContractorFarmerFleet.getHoursPerMonth(acres)
     local added = 0
-    local wanted = TheContractorFarmerFleet.getWantedCounts(farmer, isLarge, random)
+    local wanted = TheContractorFarmerFleet.getWantedCounts(farmer, isLarge, random, hasGrass)
+    -- ROLE_ORDER has the tractors first, so the medium tractor an
+    -- implement's held to (226) is there before it.
     for _, role in ipairs(TheContractorFarmerFleet.ROLE_ORDER) do
         local count = wanted[role]
         if count ~= nil then
             for _ = #TheContractorFarmerFleet.getMachinesByRole(farmer, role) + 1, count do
-                local model = TheContractorFarmerFleet.pickModel(catalog, role, random)
+                local model = TheContractorFarmerFleet.pickModel(catalog, role, random, farmer)
                 if model == nil then
                     break
                 end
@@ -734,14 +954,15 @@ function TheContractorFarmerFleet.copy(list)
 end
 
 -- Every farmer's fleet up to the recipe and the manifest, given the land
--- (getLand's map); isOut as enforceManifest's, optional. Returns how many
--- machines were added or changed, and the farmers whose fleet changed.
-function TheContractorFarmerFleet.ensureFleets(farmers, land, catalog, random, isOut)
+-- (getLand's map); isOut as enforceManifest's, optional; grassIds (226):
+-- getGrassFarmerIds' set, optional. Returns how many machines were added or
+-- changed, and the farmers whose fleet changed.
+function TheContractorFarmerFleet.ensureFleets(farmers, land, catalog, random, isOut, grassIds)
     local largeIds = TheContractorFarmerFleet.getLargeTractorFarmerIds(farmers, land)
     local added, changed = 0, {}
     for _, farmer in ipairs(farmers) do
         local count = TheContractorFarmerFleet.ensureFleet(farmer, catalog, largeIds[farmer.id] == true,
-            TheContractorFarmers.getAcres(farmer, land), random, isOut)
+            TheContractorFarmers.getAcres(farmer, land), random, isOut, grassIds ~= nil and grassIds[farmer.id] == true)
         if count > 0 then
             TCLog.info("TheContractor: farmer #%d (%s) has %d new or changed machine(s), %d in all", farmer.id,
                 farmer.name, count, #farmer.machines)
@@ -759,9 +980,10 @@ function TheContractorFarmerFleet.ensureAll()
     if tc.Farmers == nil or not tc.Farmers:hasGenerated() or not g_currentMission:getIsServer() then
         return 0
     end
-    local added, changed = TheContractorFarmerFleet.ensureFleets(tc.Farmers:getFarmers(),
+    local farmers = tc.Farmers:getFarmers()
+    local added, changed = TheContractorFarmerFleet.ensureFleets(farmers,
         TheContractorFarmers.getLand(), TheContractorFarmerFleet.buildCatalog(), math.random,
-        TheContractorFarmerFleet.isAnyOut)
+        TheContractorFarmerFleet.isAnyOut, TheContractorFarmerFleet.getGrassFarmerIds(farmers))
     if g_server ~= nil then
         for _, farmer in ipairs(changed) do
             g_server:broadcastEvent(TCFarmerFleetEvent.new(farmer))
@@ -866,7 +1088,7 @@ function TheContractorFarmerFleet.getModelChoices(catalog, farmer, machine)
         local parent = TheContractorFarmerFleet.getMachine(farmer, machine.attachedTo)
         models = parent ~= nil and catalog.attachments[parent.xmlFilename] or {}
     else
-        models = TheContractorFarmerFleet.getRoleModels(catalog, machine.role)
+        models = TheContractorFarmerFleet.getRoleModels(catalog, machine.role, farmer)
     end
     local sorted = TheContractorFarmerFleet.copy(models)
     table.sort(sorted, function(a, b)
@@ -902,6 +1124,20 @@ function TheContractorFarmerFleet.isAnyOut(farmer, machine)
     end
     local attachment = F.getAttachment(farmer, machine)
     return attachment ~= nil and F.isMachineOut(farmer.id, attachment.id)
+end
+
+-- 228, server: the ids of a farmer's machines that are out (isAnyOut, so a
+-- machine and its attachment go together), sorted, for the fleet dialog's
+-- chips (TCFarmerFleetStatusEvent).
+function TheContractorFarmerFleet.getOutMachineIds(farmer)
+    local ids = {}
+    for _, machine in ipairs(farmer ~= nil and farmer.machines or {}) do
+        if TheContractorFarmerFleet.isAnyOut(farmer, machine) then
+            table.insert(ids, machine.id)
+        end
+    end
+    table.sort(ids)
+    return ids
 end
 
 -- Server: why a farm can't make a person's machine this model
@@ -980,6 +1216,14 @@ function TheContractorFarmerFleet.editMachine(farmId, personId, machineId, xmlFi
             tostring(machine.role), machineId, machine.xmlFilename, xmlFilename)
         local repicked = F.applyEdit(person, machine, xmlFilename, catalog, math.random)
         repickedId = repicked ~= nil and repicked.id or nil
+        -- 226: a weaker medium tractor: the implements it can't pull become
+        -- ones it can (those not out; the rest at the next setup).
+        if machine.role == ROLE.MEDIUM_TRACTOR then
+            local changed = F.enforceManifest(person, catalog, math.random, F.isAnyOut)
+            if changed > 0 then
+                TCLog.info("TheContractor: farmer #%d's new medium tractor changed %d implement(s)", personId, changed)
+            end
+        end
         farmers:onFleetChanged(personId)
         if g_server ~= nil then
             g_server:broadcastEvent(TCFarmerFleetEvent.new(person))
@@ -1063,6 +1307,38 @@ function TheContractorFarmerFleet.getSorted(machines)
         return a.id < b.id
     end)
     return sorted
+end
+
+-- 228: the fleet dialog's cards: each machine in list order (getSorted),
+-- its attachments straight after it. { { machine, isAttachment } }. An
+-- attachment whose machine's gone goes at the end, as one.
+function TheContractorFarmerFleet.getCardOrder(machines)
+    local sorted = TheContractorFarmerFleet.getSorted(machines)
+    local ids, attachments = {}, {}
+    for _, machine in ipairs(sorted) do
+        ids[machine.id] = true
+    end
+    for _, machine in ipairs(sorted) do
+        if machine.attachedTo ~= nil and ids[machine.attachedTo] then
+            attachments[machine.attachedTo] = attachments[machine.attachedTo] or {}
+            table.insert(attachments[machine.attachedTo], machine)
+        end
+    end
+    local cards, orphans = {}, {}
+    for _, machine in ipairs(sorted) do
+        if machine.attachedTo == nil then
+            table.insert(cards, { machine = machine, isAttachment = false })
+            for _, attachment in ipairs(attachments[machine.id] or {}) do
+                table.insert(cards, { machine = attachment, isAttachment = true })
+            end
+        elseif not ids[machine.attachedTo] then
+            table.insert(orphans, { machine = machine, isAttachment = true })
+        end
+    end
+    for _, card in ipairs(orphans) do
+        table.insert(cards, card)
+    end
+    return cards
 end
 
 -- Console ------------------------------------------------------------------------------------

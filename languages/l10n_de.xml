@@ -499,6 +499,8 @@
 		<text name="finance_tcWages" text="Gehälter" />
 		<text name="tc_moneyType_agency" text="Zeitarbeitskräfte" />
 		<text name="finance_tcAgency" text="Zeitarbeitskräfte" />
+		<text name="tc_moneyType_borrowing" text="Geliehene Maschinen"/>
+		<text name="finance_tcBorrowing" text="Geliehene Maschinen"/>
 		<text name="tc_moneyType_jobPayout" text="Auftragserlös" />
 		<text name="finance_tcJobPayout" text="Auftragserlös" />
 		<text name="tc_moneyType_contractWork" text="Lohnarbeiten" />
@@ -565,12 +567,8 @@
 		<text name="tc_people_detailRelationship" text="Geschäftsbeziehung" />
 		<text name="tc_fleet_machinesButton" text="Maschinen" />
 		<text name="tc_fleet_machinesTitle" text="Maschinen" />
-		<text name="tc_fleet_machinesPrompt" text="Maschinen von %s. Wähle eine aus, um das Modell zu ändern." />
 		<text name="tc_fleet_modelsPrompt" text="Wähle für %s ein Modell der Kategorie %s." />
 		<text name="tc_fleet_modelCurrent" text="%s (aktuell)" />
-		<text name="tc_fleet_machineLine" text="%s: %s" />
-		<text name="tc_fleet_detailsHeading" text="Maschinen" />
-		<text name="tc_fleet_none" text="Keine" />
 		<text name="tc_fleet_noModels" text="Im Shop gibt es kein Modell der Kategorie %s." />
 		<text name="tc_fleet_attachmentRepicked" text="Das bisherige Gerät passte nicht zu %s. Als %s dient jetzt %s." />
 		<text name="tc_fleet_refused_noCompany" text="Nur ein Hof mit Lohnunternehmen kann den Maschinenpark eines Landwirts ändern." />
@@ -593,6 +591,56 @@
 		<text name="tc_fleet_role_plough" text="Pflug" />
 		<text name="tc_fleet_role_cultivator" text="Grubber" />
 		<text name="tc_fleet_role_seedDrill" text="Sämaschine" />
+		<text name="tc_people_detailMachines" text="Maschinen"/>
+		<text name="tc_people_detailGoodwill" text="Wohlwollen"/>
+		<text name="tc_fleetDialog_title" text="Maschinen von %s"/>
+		<text name="tc_fleetDialog_out" text="Unterwegs"/>
+		<text name="tc_fleetDialog_available" text="Verfügbar"/>
+		<text name="tc_fleetDialog_checking" text="Wird geprüft..."/>
+		<text name="tc_fleetDialog_on" text="An"/>
+		<text name="tc_fleetDialog_with" text="Mit"/>
+		<text name="tc_fleetDialog_role" text="Rolle"/>
+		<text name="tc_fleetDialog_status" text="Status"/>
+		<text name="tc_fleetDialog_specs" text="Technische Daten"/>
+		<text name="tc_fleetDialog_change" text="Modell ändern"/>
+		<text name="tc_fleetDialog_borrow" text="Ausleihen"/>
+		<text name="tc_fleetDialog_borrowed" text="Ausgeliehen"/>
+		<text name="tc_fleetDialog_dueBack" text="Zurück bis"/>
+		<text name="tc_fleetDialog_goodwill" text="Dein Wohlwollen"/>
+		<text name="tc_goodwill_balanceNeighbour" text="%s, Nachbar"/>
+		<text name="tc_goodwill_dayOne" text="%s Tag: %s Wohlwollen, zurück bis %s"/>
+		<text name="tc_goodwill_dayMany" text="%s Tage: %s Wohlwollen, zurück bis %s"/>
+		<text name="tc_goodwill_daysPrompt" text="Wie lange möchtest du die Maschine von %s (%s) ausleihen? Du hast %s Wohlwollen bei dieser Person."/>
+		<text name="tc_goodwill_agreed" text="Abgemacht: %s für %s Wohlwollen, zurück bis Ende %s. Du bekommst eine Nachricht, sobald die Maschine abholbereit ist."/>
+		<text name="tc_goodwill_refused_noCompany" text="Nur ein Hof mit Firma kann Maschinen von Landwirten ausleihen."/>
+		<text name="tc_goodwill_refused_notFarmer" text="Nur Maschinen von Landwirten können ausgeliehen werden."/>
+		<text name="tc_goodwill_refused_noMachine" text="Diese Maschine gibt es dort nicht mehr."/>
+		<text name="tc_goodwill_refused_notBorrowable" text="Das kann nicht allein ausgeliehen werden: Es kommt mit der Maschine, an die es gehört."/>
+		<text name="tc_goodwill_refused_machineOut" text="Die Maschine ist gerade unterwegs. Versuche es wieder, wenn sie zurück ist."/>
+		<text name="tc_goodwill_refused_relationship" text="Solange eure Beziehung unter Neutral liegt, wird dir nichts geliehen."/>
+		<text name="tc_goodwill_refused_days" text="So viele Tage wird sie nicht verliehen."/>
+		<text name="tc_goodwill_refused_goodwill" text="Ein Tag kostet %s Wohlwollen, und du hast %s."/>
+		<text name="tc_goodwill_refused_goodwillNow" text="Dafür reicht dein Wohlwollen nicht mehr."/>
+		<text name="tc_goodwill_refused_noSpot" text="Im Moment gibt es keinen Platz, um sie für dich abzustellen. Versuche es später."/>
+		<text name="tc_goodwill_placeYard" text="auf dem Hof"/>
+		<text name="tc_goodwill_placeField" text="auf Feld %s"/>
+		<text name="tc_goodwill_mapName" text="Platz der geliehenen Maschine"/>
+		<text name="tc_goodwill_ready_title" text="Abholbereit"/>
+		<text name="tc_goodwill_ready_body" text="Die Maschine von %s (%s) wartet %s auf dich. Bitte bring sie bis Ende %s an dieselbe Stelle zurück."/>
+		<text name="tc_goodwill_dueTomorrow_title" text="Morgen zurück"/>
+		<text name="tc_goodwill_dueTomorrow_body" text="%s möchte %s bis morgen Abend zurück. Stell sie %s ab."/>
+		<text name="tc_goodwill_dueToday_title" text="Heute zurück"/>
+		<text name="tc_goodwill_dueToday_body" text="%s möchte %s bis heute Abend zurück. Stell sie %s ab."/>
+		<text name="tc_goodwill_late_title" text="Überfällig"/>
+		<text name="tc_goodwill_late_body" text="Die Maschine von %s (%s) ist %s Tag(e) überfällig, das kostet dich jeden Tag Wohlwollen und Vertrauen. Ist sie in %s Tag(en) nicht zurück, wird sie abgeholt. Stell sie %s ab."/>
+		<text name="tc_goodwill_returned_title" text="Maschine zurückgegeben"/>
+		<text name="tc_goodwill_returned_body" text="Du hast die Maschine von %s (%s) zurückgegeben. Der verbrauchte Kraftstoff kostete %s."/>
+		<text name="tc_goodwill_unused_title" text="Maschine zurückgenommen"/>
+		<text name="tc_goodwill_unused_body" text="Du hast die Maschine von %s (%s) nie abgeholt, daher wurde sie zurückgenommen."/>
+		<text name="tc_goodwill_fetched_title" text="Maschine abgeholt"/>
+		<text name="tc_goodwill_fetched_body" text="%s hat %s selbst abgeholt. Kraftstoff und Aufwand kosteten dich %s und dein ganzes Wohlwollen."/>
+		<text name="tc_goodwill_cancelled_title" text="Leihe abgesagt"/>
+		<text name="tc_goodwill_cancelled_body" text="%s konnte %s nicht rechtzeitig bereitstellen, daher ist die Leihe abgesagt und du bekommst dein Wohlwollen zurück."/>
 		<text name="tc_people_noteFallenOut" text="Die Geschäftsbeziehung ist zerrüttet. Vorerst kommen keine Angebote. Jeden Monat bessert sich das Verhältnis etwas." />
 		<text name="tc_relationship_excellent" text="Hervorragend" />
 		<text name="tc_relationship_good" text="Gut" />
@@ -2481,6 +2529,17 @@
 		<text name="tc_logbook_role_player" text="Gefahren von" />
 		<text name="tc_logbook_aPlayer" text="Ein Spieler" />
 		<text name="tc_logbook_stolen" text="Gestohlen" />
+		<text name="tc_lendRequest_eventName" text="Ein Landwirt leiht sich eine Maschine"/>
+		<text name="tc_lendRequest_askTitle" text="%s möchte eine Maschine leihen"/>
+		<text name="tc_lendRequest_askBody" text="Hier ist %s. Könnte ich mir deine Maschine (%s) für ein paar Tage leihen? Ich passe gut darauf auf und bringe sie zurück, wenn ich fertig bin."/>
+		<text name="tc_lendRequest_lendButton" text="Verleihen"/>
+		<text name="tc_lendRequest_lentTitle" text="Maschine verliehen"/>
+		<text name="tc_lendRequest_lentBody" text="%s hat deine Maschine (%s) abgeholt und bringt sie am %s zurück."/>
+		<text name="tc_lendRequest_notFreeTitle" text="Maschine nicht frei"/>
+		<text name="tc_lendRequest_notFreeBody" text="%s fragt woanders nach: deine Maschine (%s) ist nicht mehr frei."/>
+		<text name="tc_lendRequest_returnedTitle" text="Maschine zurück"/>
+		<text name="tc_lendRequest_returnedBody" text="%s hat deine Maschine (%s) mit Dank zurückgebracht."/>
+		<text name="tc_logbook_lent" text="Verliehen"/>
 		<text name="tc_logbook_recoveredChip" text="Wiedergefunden" />
 		<text name="tc_logbook_machine" text="Maschine" />
 		<text name="tc_logbook_usedBy" text="Genutzt von" />
@@ -2649,7 +2708,7 @@
 		<text name="tc_help_settings_5" text="Gib tcHelp in die Entwicklerkonsole ein, um die Befehle zur Spielanpassung anzuzeigen. Sie sind auch in der Moddokumentation aufgeführt." />
 		<text name="tc_help_cat_jobs" text="Aufträge" />
 		<text name="tc_help_jobTypes_title" text="Arbeitsarten" />
-		<text name="tc_help_jobTypes_1" text="Angeboten werden alle Feldarbeiten des Grundspiels: Ernten, Mähen, Wenden, Pressen, Wickeln, Grubbern, Pflügen, Säen und Pflanzen, Düngen, Herbizid spritzen, Striegeln, Hacken, Steine sammeln, Kalk streuen, Walzen und Mulchen. Walzen wird für frisch gesäte Kulturen angeboten, bevor sie aufgehen, Mulchen für Stoppeln nach der Ernte oder für Zwischenfrüchte. Karteneigene Futterpflanzen wie Luzerne und Klee werden wie Gras gemäht, gewendet und gepresst, nicht gedroschen." />
+		<text name="tc_help_jobTypes_1" text="Angeboten werden alle Feldarbeiten des Grundspiels: Ernten, Mähen, Wenden, Pressen, Wickeln, Grubbern, Pflügen, Säen und Pflanzen, Düngen, Herbizid spritzen, Striegeln, Hacken, Steine sammeln, Kalk streuen, Walzen und Mulchen. Walzen wird für frisch gesäte Kulturen angeboten, bevor sie aufgehen, Mulchen für Stoppeln nach der Ernte, für abgestorbene Kulturen oder für Zwischenfrüchte. Karteneigene Futterpflanzen wie Luzerne und Klee werden wie Gras gemäht, gewendet und gepresst, nicht gedroschen." />
 		<text name="tc_help_jobTypes_2_title" text="Ernten und abfahren" />
 		<text name="tc_help_jobTypes_2" text="Das Erntegut gehört dem Kunden. Liefere es an die angegebene Verkaufsstelle. Ist sie nur Dekoration oder für deinen Hof unzugänglich, wird die erreichbare Stelle mit dem besten Preis gewählt. Zwei Arbeitskräfte übernehmen Ernte und Transport, alternativ erledigst du beides selbst. Abladen ist nur am Ziel möglich." />
 		<text name="tc_help_jobTypes_3_title" text="Ballen" />
@@ -2889,7 +2948,7 @@
 		<text name="tc_help_people_title" text="Der Reiter „Personen“" />
 		<text name="tc_help_people_1" text="Fremde Flächen gehören örtlichen Landwirten, die dir Aufträge anbieten. Unter „Personen“ → „Weitere Personen“ stehen sie zusammen mit der Gemeindevertretung." />
 		<text name="tc_help_people_2_title" text="Die Landwirte" />
-		<text name="tc_help_people_2" text="Jede Person besitzt Felder und eventuell einen Hof. Du siehst erledigte Aufträge, Zahlungen und die Geschäftsbeziehung. Kaufst oder verkaufst du Land, geht es von einem benachbarten Betrieb ab oder an einen solchen über." />
+		<text name="tc_help_people_2" text="Jede Person besitzt Felder und eventuell einen Hof. Du siehst erledigte Aufträge, Zahlungen und die Geschäftsbeziehung. Kaufst oder verkaufst du Land, geht es von einem benachbarten Betrieb ab oder an einen solchen über. Sie haben auch eigene Maschinen: Traktoren, einen Mähdrescher und einen Anhänger, einen Grubber und eine Sämaschine, oft einen Pflug und, wenn sie Gras anbauen, ein Mähwerk, einen Wender, einen Schwader und eine Ballenpresse." />
 		<text name="tc_help_people_3_title" text="Die Gemeindevertretung" />
 		<text name="tc_help_people_3" text="Arbeiten ohne landwirtschaftlichen Auftraggeber vergibt die Gemeinde, etwa das Räumen umgestürzter Bäume oder illegaler Müllablagerungen am Straßenrand." />
 		<text name="tc_help_people_4_title" text="Bearbeiten" />
@@ -2904,6 +2963,16 @@
 		<text name="tc_help_relationships_3" text="Bei zerrütteter Beziehung bleiben Angebote aus. Das Verhältnis bessert sich jeden Monat etwas. Der Kunde erzählt den Nachbarn davon. Dein Ansehen in der Nachbarschaft und der Branche sinkt." />
 		<text name="tc_help_relationships_4_title" text="Beschwerden" />
 		<text name="tc_help_relationships_4" text="Nach einem schlechten oder gescheiterten Auftrag kann der Kunde sich beschweren. Enttäuschst du ihn erneut, kannst du ihn als Auftraggeber verlieren." />
+		<text name="tc_help_goodwill_title" text="Wohlwollen"/>
+		<text name="tc_help_goodwill_1" text="Wohlwollen ist, was ein Landwirt aufgrund eurer Geschäfte für dich tun würde, getrennt von eurer Beziehung. Der Personen-Tab zeigt deins bei jedem Landwirt."/>
+		<text name="tc_help_goodwill_2_title" text="Wohlwollen verdienen"/>
+		<text name="tc_help_goodwill_2" text="Du verdienst Wohlwollen, solange eure Beziehung Gut oder Ausgezeichnet ist: etwas jeden Monat, mehr bei Ausgezeichnet, und mehr für jeden erledigten Auftrag und jeden Gefallen. Ein Nachbar, dessen Land nahe an deinem liegt, gibt mehr. Es wächst bis 100."/>
+		<text name="tc_help_goodwill_3_title" text="Eine Maschine ausleihen"/>
+		<text name="tc_help_goodwill_3" text="Öffne im Personen-Tab die Maschinen eines Landwirts, markiere eine Maschine, wähle Ausleihen und dann die Tage. Jeder Tag kostet Wohlwollen, mehr für größere Maschinen und weniger bei einem Nachbarn; ausgeben kannst du es ab einer neutralen Beziehung. Die Maschine steht auf dem Hof oder auf einem Feld zur Abholung bereit. Nutze sie wie deine eigene und stell sie bis Ende des letzten Tages wieder dort ab. Du zahlst nur den verbrauchten Kraftstoff. „Auf Karte anzeigen“ in ihren Nachrichten markiert, wo sie wartet."/>
+		<text name="tc_help_goodwill_4_title" text="Zu spät zurück"/>
+		<text name="tc_help_goodwill_4" text="Jeder Tag Verspätung kostet Wohlwollen und Vertrauen, und du wirst täglich erinnert. Nach drei Tagen wird die Maschine abgeholt: Du verlierst dein ganzes Wohlwollen, das Vertrauen leidet stark, und du zahlst für den Aufwand."/>
+		<text name="tc_help_goodwill_5_title" text="Eine Maschine verleihen"/>
+		<text name="tc_help_goodwill_5" text="Ab und zu fragt ein Landwirt, mit dem du gut oder sehr gut stehst, nach einer deiner Maschinen, die zur Jahreszeit passt. Verleihst du sie, ist sie eine Weile weg: Du kannst sie nicht nutzen oder verkaufen, bis sie zurück ist, mit etwas weniger Kraftstoff. Dafür bekommst du Wohlwollen und etwas mehr Vertrauen. Ablehnen kostet nichts."/>
 		<text name="tc_help_farmerYards_title" text="Bauernhöfe" />
 		<text name="tc_help_farmerYards_1" text="Hofanlagen ohne Spielereigentümer werden anhand der Gebäude als Bauernhöfe erkannt. Tagsüber hält sich der Landwirt auf seinem Hof auf." />
 		<text name="tc_help_farmerYards_2_title" text="Hof festlegen" />

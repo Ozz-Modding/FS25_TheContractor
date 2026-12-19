@@ -25,6 +25,20 @@ TCCropPrediction = {}
 -- reaches its harvest-ready range from the current state).
 TCCropPrediction.MAX_PERIODS_TO_WALK = 24
 
+-- Whether a growth state is ripe for a harvest job: harvest-ready, or (as
+-- vanilla's HarvestMission.isAvailableForField takes it) still to have its
+-- foliage removed first (sugar beet, potatoes: getIsPreparable). Such a
+-- crop never reaches "ready" by growing, only by being topped.
+function TCCropPrediction.isHarvestReadyState(fruitType, growthState)
+    if fruitType == nil or growthState == nil then
+        return false
+    end
+    if fruitType:getIsHarvestReady(growthState) then
+        return true
+    end
+    return fruitType.getIsPreparable ~= nil and fruitType:getIsPreparable(growthState) == true
+end
+
 -- Returns { period, dayInPeriod, absoluteDay } estimating when `field`'s
 -- current crop will become harvest ready, or nil if that can't be
 -- predicted: no active crop, already harvest ready now, growth isn't
@@ -55,7 +69,7 @@ function TCCropPrediction.getEstimatedHarvestReadyDate(field)
         return nil
     end
 
-    if fruitType:getIsHarvestReady(fieldState.growthState) then
+    if TCCropPrediction.isHarvestReadyState(fruitType, fieldState.growthState) then
         return nil
     end
 
@@ -79,7 +93,7 @@ function TCCropPrediction.getEstimatedHarvestReadyDate(field)
         state = nextState
         walkPeriod = walkPeriod % Environment.PERIODS_IN_YEAR + 1
 
-        if fruitType:getIsHarvestReady(state) then
+        if TCCropPrediction.isHarvestReadyState(fruitType, state) then
             return {
                 period = walkPeriod,
                 dayInPeriod = 1,
@@ -113,12 +127,12 @@ function TCCropPrediction.isHarvestReadyOnDay(field, absoluteDay)
     local state = fieldState.growthState
 
     if absoluteDay <= today then
-        return fruitType:getIsHarvestReady(state)
+        return TCCropPrediction.isHarvestReadyState(fruitType, state)
     end
 
     local growthMode = g_currentMission.missionInfo.growthMode
     if growthMode == GrowthMode.DISABLED then
-        return fruitType:getIsHarvestReady(state)
+        return TCCropPrediction.isHarvestReadyState(fruitType, state)
     elseif growthMode ~= GrowthMode.SEASONAL then
         return false
     end
@@ -143,5 +157,5 @@ function TCCropPrediction.isHarvestReadyOnDay(field, absoluteDay)
         state = nextState
     end
 
-    return fruitType:getIsHarvestReady(state)
+    return TCCropPrediction.isHarvestReadyState(fruitType, state)
 end

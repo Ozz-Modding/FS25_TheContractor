@@ -37,20 +37,21 @@
 		<slice id="signs" uvs="512px 384px 128px 128px"/>
 		<slice id="people" uvs="640px 384px 128px 128px"/>
 		<slice id="relationships" uvs="768px 384px 128px 128px"/>
-		<slice id="farmerYards" uvs="896px 384px 128px 128px"/>
-		<slice id="farmerMachines" uvs="0px 512px 128px 128px"/>
-		<slice id="yardJobs" uvs="128px 512px 128px 128px"/>
-		<slice id="auctionSale" uvs="256px 512px 128px 128px"/>
-		<slice id="auctionBidding" uvs="384px 512px 128px 128px"/>
-		<slice id="auctionAttend" uvs="512px 512px 128px 128px"/>
-		<slice id="show" uvs="640px 512px 128px 128px"/>
-		<slice id="workshopTrades" uvs="768px 512px 128px 128px"/>
-		<slice id="repairContracts" uvs="896px 512px 128px 128px"/>
-		<slice id="breakdowns" uvs="0px 640px 128px 128px"/>
-		<slice id="lotInspections" uvs="128px 640px 128px 128px"/>
-		<slice id="theft" uvs="256px 640px 128px 128px"/>
-		<slice id="accidents" uvs="384px 640px 128px 128px"/>
-		<slice id="clearing" uvs="512px 640px 128px 128px"/>
-		<slice id="news" uvs="640px 640px 128px 128px"/>
+		<slice id="goodwill" uvs="896px 384px 128px 128px"/>
+		<slice id="farmerYards" uvs="0px 512px 128px 128px"/>
+		<slice id="farmerMachines" uvs="128px 512px 128px 128px"/>
+		<slice id="yardJobs" uvs="256px 512px 128px 128px"/>
+		<slice id="auctionSale" uvs="384px 512px 128px 128px"/>
+		<slice id="auctionBidding" uvs="512px 512px 128px 128px"/>
+		<slice id="auctionAttend" uvs="640px 512px 128px 128px"/>
+		<slice id="show" uvs="768px 512px 128px 128px"/>
+		<slice id="workshopTrades" uvs="896px 512px 128px 128px"/>
+		<slice id="repairContracts" uvs="0px 640px 128px 128px"/>
+		<slice id="breakdowns" uvs="128px 640px 128px 128px"/>
+		<slice id="lotInspections" uvs="256px 640px 128px 128px"/>
+		<slice id="theft" uvs="384px 640px 128px 128px"/>
+		<slice id="accidents" uvs="512px 640px 128px 128px"/>
+		<slice id="clearing" uvs="640px 640px 128px 128px"/>
+		<slice id="news" uvs="768px 640px 128px 128px"/>
 	</slices>
 </texture>

@@ -137,7 +137,11 @@ local function setup()
         finishField = record("finishField"),
     }
     world.prediction = nil
+    -- The real ready-state rule, the walk faked.
+    world:load("src/util/TCCropPrediction.lua")
+    local isHarvestReadyState = TCCropPrediction.isHarvestReadyState
     TCCropPrediction = {
+        isHarvestReadyState = isHarvestReadyState,
         getEstimatedHarvestReadyDate = function()
             return world.prediction ~= nil and { absoluteDay = world.prediction } or nil
         end,

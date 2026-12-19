@@ -274,7 +274,7 @@ local function getLiveVehicle(vehicleId)
     return vehicle
 end
 
--- The vehicle and everything hitched to it, all the way down.
+-- The vehicle and everything hitched to it, all the way down (227 too).
 local function getChain(vehicle, result)
     result = result or {}
     table.insert(result, vehicle)
@@ -287,6 +287,7 @@ local function getChain(vehicle, result)
     end
     return result
 end
+TheContractorTheft.getChain = getChain
 
 -- Vehicle ids out on any farm's allocated or in-progress job.
 function TheContractorTheft.getJobVehicleIds()
@@ -305,7 +306,8 @@ function TheContractorTheft.getJobVehicleIds()
 end
 
 -- Something in the chain is busy with the business: on a job, in a
--- cooldown, waiting for parking, hidden, locked or already stolen.
+-- cooldown, waiting for parking, hidden (227: as anything lent to a farmer
+-- is), locked or already stolen.
 function TheContractorTheft:isChainBusy(chain, jobVehicleIds)
     local tc = g_currentMission.TheContractor
     for _, vehicle in ipairs(chain) do

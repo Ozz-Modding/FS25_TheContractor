@@ -59,7 +59,7 @@
         <textAlignment value="left"/>
         <textVerticalAlignment value="top"/>
     </Profile>
-    <Profile name="tc_panelNote" extends="tc_panelText">
+        <Profile name="tc_panelNote" extends="tc_panelText">
         <textColor value="$preset_tc_mutedText"/>
     </Profile>
     <!-- Centered, muted message for an empty list or a locked tab. -->
@@ -408,6 +408,53 @@
 
     <!-- Staff driver picker dialog (037). anchorTopCenter for the same
          reason as the advertising dialog's profiles above. -->
+    <!-- 228: a farmer's fleet dialog. The canvas, its list of cards (a
+         machine's 64 px tall, an attachment's 48 px and indented), and what
+         goes on a card: the store image, name and role, the brand's logo
+         and the Out chip on the right. -->
+    <Profile name="tc_fleetDialogCanvas" extends="emptyPanel" with="anchorTopCenter">
+        <size value="1240px 640px" />
+    </Profile>
+    <Profile name="tc_fleetList" extends="emptyPanel" with="anchorTopLeft">
+        <listItemSpacing value="4px"/>
+    </Profile>
+    <Profile name="tc_fleetCard" extends="tc_tableListItem">
+        <height value="64px"/>
+    </Profile>
+    <Profile name="tc_fleetCardAttachment" extends="tc_tableListItem">
+        <height value="48px"/>
+    </Profile>
+    <Profile name="tc_fleetCardImage" extends="baseReference" with="anchorMiddleLeft">
+        <size value="56px 56px"/>
+        <imageColor value="1 1 1 1"/>
+    </Profile>
+    <Profile name="tc_fleetCardImageSmall" extends="tc_fleetCardImage">
+        <size value="44px 44px"/>
+    </Profile>
+    <Profile name="tc_fleetCardIndent" extends="baseReference" with="anchorStretchingYLeft">
+        <width value="2px"/>
+        <imageSliceId value="gui.colorPreset"/>
+        <imageColor value="$preset_tc_divider"/>
+    </Profile>
+    <Profile name="tc_fleetCardName" extends="tc_listRowValue" with="anchorTopLeft"/>
+    <Profile name="tc_fleetCardRole" extends="tc_listRowLabel" with="anchorTopLeft"/>
+    <Profile name="tc_fleetCardBrand" extends="baseReference" with="anchorMiddleRight">
+        <size value="90px 36px"/>
+        <position value="-112px 0px"/>
+        <imageColor value="1 1 1 1"/>
+    </Profile>
+    <Profile name="tc_fleetCardChip" extends="tc_chip" with="anchorMiddleRight">
+        <size value="92px 20px"/>
+        <position value="-12px 0px"/>
+    </Profile>
+    <Profile name="tc_fleetCardChipText" extends="tc_chipText" with="anchorMiddleRight">
+        <size value="92px 20px"/>
+        <position value="-12px 0px"/>
+    </Profile>
+    <Profile name="tc_fleetDetailBrand" extends="baseReference" with="anchorTopLeft">
+        <size value="120px 48px"/>
+        <imageColor value="1 1 1 1"/>
+    </Profile>
     <Profile name="tc_driverPickerList" extends="emptyPanel" with="anchorTopCenter">
         <listItemSpacing value="3px"/>
     </Profile>

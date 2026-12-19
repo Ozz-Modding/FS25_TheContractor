@@ -68,7 +68,11 @@ local function setup()
 
     -- 010's prediction: ready on READY, for three days.
     world.readyOn = READY
+    -- The real ready-state rule, the walk faked.
+    world:load("src/util/TCCropPrediction.lua")
+    local isHarvestReadyState = TCCropPrediction.isHarvestReadyState
     TCCropPrediction = {
+        isHarvestReadyState = isHarvestReadyState,
         getEstimatedHarvestReadyDate = function()
             return world.readyOn ~= nil and { absoluteDay = world.readyOn } or nil
         end,

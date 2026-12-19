@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<!-- A farmer's fleet (228), see TCFarmerFleetDialog.lua. The dialog frame
+     of TCAuctionLotDialog.xml around two panel-kit cards (043): the cards
+     (a machine's: store image, name, role, brand logo, Out chip; an
+     attachment's, indented and shorter), and the highlighted one's details
+     (large image, name, brand, the detail rows, the shop's specifications).
+     Positions inside the canvas are offsets from its top-left. -->
+<GUI onOpen="onOpen" onClose="onClose" onCreate="onCreate">
+    <GuiElement profile="newLayer"/>
+    <Bitmap profile="dialogFullscreenBg" id="dialogBg"/>
+    <GuiElement profile="fs25_dialogBg" id="dialogElement" size="1300px 820px">
+        <ThreePartBitmap profile="fs25_dialogBgMiddle"/>
+        <ThreePartBitmap profile="fs25_dialogBgTop"/>
+        <ThreePartBitmap profile="fs25_dialogBgBottom"/>
+        <GuiElement profile="fs25_dialogContentContainer">
+
+            <Text profile="fs25_dialogTitle" id="dialogTitleElement" position="0px -30px" text=""/>
+
+            <GuiElement profile="tc_fleetDialogCanvas" position="0px -76px">
+
+                <!-- The cards. -->
+                <RoundCorner profile="tc_panel" position="0px 0px" size="600px 640px"/>
+                <SmoothList id="fleetList" profile="tc_fleetList" position="12px -12px" size="560px 616px">
+                    <ListItem profile="tc_fleetCard" name="machine">
+                        <RoundCorner profile="tc_tableRowSurface"/>
+                        <Bitmap profile="tc_tableRowAccent"/>
+                        <Bitmap profile="tc_fleetCardImage" position="12px 0px" name="image"/>
+                        <Text profile="tc_fleetCardName" position="84px -8px" size="266px 26px" name="name"/>
+                        <Text profile="tc_fleetCardRole" position="84px -36px" size="266px 20px" name="role"/>
+                        <Bitmap profile="tc_fleetCardBrand" name="brand"/>
+                        <RoundCorner profile="tc_fleetCardChip" name="chip"/>
+                        <Text profile="tc_fleetCardChipText" name="chipText"/>
+                    </ListItem>
+                    <ListItem profile="tc_fleetCardAttachment" name="attachment">
+                        <RoundCorner profile="tc_tableRowSurface"/>
+                        <Bitmap profile="tc_tableRowAccent"/>
+                        <Bitmap profile="tc_fleetCardIndent" position="28px 0px"/>
+                        <Bitmap profile="tc_fleetCardImageSmall" position="44px 0px" name="image"/>
+                        <Text profile="tc_fleetCardName" position="100px -4px" size="350px 22px" name="name"/>
+                        <Text profile="tc_fleetCardRole" position="100px -26px" size="350px 18px" name="role"/>
+                        <RoundCorner profile="tc_fleetCardChip" name="chip"/>
+                        <Text profile="tc_fleetCardChipText" name="chipText"/>
+                    </ListItem>
+                </SmoothList>
+                <ThreePartBitmap profile="tc_slider_box" position="580px -12px" size="6px 616px">
+                    <Slider profile="fs25_listSlider" dataElementId="fleetList"/>
+                </ThreePartBitmap>
+
+                <!-- The highlighted card. -->
+                <RoundCorner profile="tc_panel" position="616px 0px" size="624px 640px"/>
+                <Bitmap profile="tc_auctionLotImage" id="detailImage" position="632px -16px"/>
+                <Text profile="tc_panelHeading" id="detailName" text="" position="828px -20px" size="396px 32px"/>
+                <Bitmap profile="tc_fleetDetailBrand" id="detailBrand" position="828px -64px"/>
+                <Bitmap profile="tc_divider" position="632px -212px" size="592px 1px"/>
+                <BoxLayout profile="tc_detailRows" id="detailRows" position="632px -220px" size="592px 170px">
+                    <GuiElement profile="tc_detailRow" size="592px 34px">
+                        <Text profile="tc_detailLabel" text="$l10n_tc_fleetDialog_role" position="0px 0px" size="170px 34px"/>
+                        <Text profile="tc_detailValue" id="detailRole" text="" position="170px 0px" size="422px 34px"/>
+                        <Bitmap profile="tc_detailRowDivider"/>
+                    </GuiElement>
+                    <GuiElement profile="tc_detailRow" id="detailRowLink" size="592px 34px">
+                        <Text profile="tc_detailLabel" id="detailLinkLabel" text="" position="0px 0px" size="170px 34px"/>
+                        <Text profile="tc_detailValue" id="detailLink" text="" position="170px 0px" size="422px 34px"/>
+                        <Bitmap profile="tc_detailRowDivider"/>
+                    </GuiElement>
+                    <GuiElement profile="tc_detailRow" size="592px 34px">
+                        <Text profile="tc_detailLabel" text="$l10n_tc_fleetDialog_status" position="0px 0px" size="170px 34px"/>
+                        <RoundCorner profile="tc_chip" id="detailStatusChip" position="170px -7px" size="120px 20px"/>
+                        <Text profile="tc_chipText" id="detailStatusChipText" position="170px -7px" size="120px 20px"/>
+                        <Text profile="tc_detailValue" id="detailStatusText" text="" position="170px 0px" size="422px 34px"/>
+                        <Bitmap profile="tc_detailRowDivider"/>
+                    </GuiElement>
+                    <!-- 225: when a machine the farm's borrowed is due back. -->
+                    <GuiElement profile="tc_detailRow" id="detailRowLoan" size="592px 34px">
+                        <Text profile="tc_detailLabel" text="$l10n_tc_fleetDialog_dueBack" position="0px 0px" size="170px 34px"/>
+                        <Text profile="tc_detailValue" id="detailLoan" text="" position="170px 0px" size="422px 34px"/>
+                        <Bitmap profile="tc_detailRowDivider"/>
+                    </GuiElement>
+                    <!-- 225: the farm's goodwill with the farmer. -->
+                    <GuiElement profile="tc_detailRow" size="592px 34px">
+                        <Text profile="tc_detailLabel" text="$l10n_tc_fleetDialog_goodwill" position="0px 0px" size="170px 34px"/>
+                        <Text profile="tc_detailValue" id="detailGoodwill" text="" position="170px 0px" size="422px 34px"/>
+                    </GuiElement>
+                </BoxLayout>
+
+                <!-- The shop's specifications, as the auction's lots show them. -->
+                <Text profile="tc_sectionTitle" text="$l10n_tc_fleetDialog_specs" position="632px -404px" size="592px 24px"/>
+                <Bitmap profile="tc_divider" position="632px -432px" size="592px 1px"/>
+                <ScrollingLayout profile="tc_auctionLotSpecs" position="632px -444px" size="592px 180px" flowDirection="horizontal" numFlows="5" id="specsLayout">
+                    <GuiElement profile="fs25_itemDetailsTemplateBox" name="detailTemplate" id="specTemplate" visible="false">
+                        <Bitmap profile="fs25_itemDetailsIcon" name="icon"/>
+                        <Text profile="fs25_itemDetailsText" text="" name="text" textAutoWidth="true"/>
+                    </GuiElement>
+                </ScrollingLayout>
+            </GuiElement>
+        </GuiElement>
+
+        <BoxLayout profile="fs25_dialogButtonBox" id="buttonBox">
+            <Button profile="buttonOK" text="$l10n_tc_fleetDialog_change" onClick="onClickChange" id="changeButton"/>
+            <Bitmap profile="fs25_dialogButtonBoxSeparator"/>
+            <!-- 225: borrowing the highlighted machine. -->
+            <Button profile="buttonExtra1" text="$l10n_tc_fleetDialog_borrow" onClick="onClickBorrow" id="borrowButton"/>
+            <Bitmap profile="fs25_dialogButtonBoxSeparator"/>
+            <Button profile="buttonBack" text="$l10n_button_back" onClick="onClickBack" id="backButton"/>
+        </BoxLayout>
+    </GuiElement>
+</GUI>

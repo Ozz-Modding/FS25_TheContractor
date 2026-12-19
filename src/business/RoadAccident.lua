@@ -183,11 +183,14 @@ local function getLiveVehicle(vehicleId)
     return vehicle
 end
 
--- Not ours to damage: 071's courtesy vehicle, or anything stolen (069).
+-- Not ours to damage: 071's courtesy vehicle, (225) a machine borrowed from
+-- a farmer, anything stolen (069) or (227) lent to a farmer.
 function TheContractorRoadAccident.isExcluded(vehicleId)
     local tc = g_currentMission.TheContractor
     return (tc.CourtesyVehicle ~= nil and tc.CourtesyVehicle:isCourtesy(vehicleId)) or
-        (tc.Theft ~= nil and tc.Theft:isStolen(vehicleId))
+        (tc.Goodwill ~= nil and tc.Goodwill:isBorrowedVehicle(vehicleId)) or
+        (tc.Theft ~= nil and tc.Theft:isStolen(vehicleId)) or
+        (tc.LendRequests ~= nil and tc.LendRequests:isLentOut(vehicleId))
 end
 
 -- The worker's rig from their equipment ids: the machine they drove (the

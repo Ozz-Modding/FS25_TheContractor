@@ -499,6 +499,8 @@
 		<text name="finance_tcWages" text="Salarii personalului" />
 		<text name="tc_moneyType_agency" text="Personalul agenției" />
 		<text name="finance_tcAgency" text="Personalul agenției" />
+		<text name="tc_moneyType_borrowing" text="Utilaje împrumutate"/>
+		<text name="finance_tcBorrowing" text="Utilaje împrumutate"/>
 		<text name="tc_moneyType_jobPayout" text="Plata lucrărilor" />
 		<text name="finance_tcJobPayout" text="Plata lucrărilor" />
 		<text name="tc_moneyType_contractWork" text="Lucrări contractate" />
@@ -565,12 +567,8 @@
 		<text name="tc_people_detailRelationship" text="Relație" />
 		<text name="tc_fleet_machinesButton" text="Mașini" />
 		<text name="tc_fleet_machinesTitle" text="Mașini" />
-		<text name="tc_fleet_machinesPrompt" text="Mașinile lui %s. Alegeți una pentru a-i schimba modelul." />
 		<text name="tc_fleet_modelsPrompt" text="Alegeți un model pentru %s al lui %s." />
 		<text name="tc_fleet_modelCurrent" text="%s (curent)" />
-		<text name="tc_fleet_machineLine" text="%s: %s" />
-		<text name="tc_fleet_detailsHeading" text="Mașini" />
-		<text name="tc_fleet_none" text="Niciuna" />
 		<text name="tc_fleet_noModels" text="Magazinul nu are modele pentru un %s." />
 		<text name="tc_fleet_attachmentRepicked" text="Cel vechi nu se potrivea cu %s, așa că %s este acum un %s." />
 		<text name="tc_fleet_refused_noCompany" text="Doar o fermă cu o companie poate schimba mașinile unui fermier." />
@@ -593,6 +591,56 @@
 		<text name="tc_fleet_role_plough" text="Plug" />
 		<text name="tc_fleet_role_cultivator" text="Cultivator" />
 		<text name="tc_fleet_role_seedDrill" text="Semănătoare" />
+		<text name="tc_people_detailMachines" text="Utilaje"/>
+		<text name="tc_people_detailGoodwill" text="Bunăvoință"/>
+		<text name="tc_fleetDialog_title" text="Utilajele lui %s"/>
+		<text name="tc_fleetDialog_out" text="Plecat"/>
+		<text name="tc_fleetDialog_available" text="Disponibil"/>
+		<text name="tc_fleetDialog_checking" text="Se verifică..."/>
+		<text name="tc_fleetDialog_on" text="Pe"/>
+		<text name="tc_fleetDialog_with" text="Cu"/>
+		<text name="tc_fleetDialog_role" text="Rol"/>
+		<text name="tc_fleetDialog_status" text="Stare"/>
+		<text name="tc_fleetDialog_specs" text="Specificații"/>
+		<text name="tc_fleetDialog_change" text="Schimbă modelul"/>
+		<text name="tc_fleetDialog_borrow" text="Împrumută"/>
+		<text name="tc_fleetDialog_borrowed" text="Împrumutat"/>
+		<text name="tc_fleetDialog_dueBack" text="De returnat pe"/>
+		<text name="tc_fleetDialog_goodwill" text="Bunăvoința ta"/>
+		<text name="tc_goodwill_balanceNeighbour" text="%s, vecin"/>
+		<text name="tc_goodwill_dayOne" text="%s zi: %s bunăvoință, înapoi până pe %s"/>
+		<text name="tc_goodwill_dayMany" text="%s zile: %s bunăvoință, înapoi până pe %s"/>
+		<text name="tc_goodwill_daysPrompt" text="Pentru cât timp vrei să împrumuți utilajul lui %s (%s)? Ai %s bunăvoință la această persoană."/>
+		<text name="tc_goodwill_agreed" text="S-a stabilit: %s pentru %s bunăvoință, înapoi până la sfârșitul zilei de %s. Vei primi un mesaj când poate fi ridicat."/>
+		<text name="tc_goodwill_refused_noCompany" text="Doar o fermă cu firmă poate împrumuta utilajele unui fermier."/>
+		<text name="tc_goodwill_refused_notFarmer" text="Se pot împrumuta doar utilajele unui fermier."/>
+		<text name="tc_goodwill_refused_noMachine" text="Nu mai are acel utilaj."/>
+		<text name="tc_goodwill_refused_notBorrowable" text="Acesta nu se împrumută singur: vine cu utilajul pe care se montează."/>
+		<text name="tc_goodwill_refused_machineOut" text="Utilajul nu este disponibil acum. Încearcă din nou când se întoarce."/>
+		<text name="tc_goodwill_refused_relationship" text="Nu îți va împrumuta nimic cât timp relația voastră e sub Neutră."/>
+		<text name="tc_goodwill_refused_days" text="Nu îl împrumută pentru atâtea zile."/>
+		<text name="tc_goodwill_refused_goodwill" text="O zi costă %s bunăvoință, iar tu ai %s."/>
+		<text name="tc_goodwill_refused_goodwillNow" text="Nu mai ai destulă bunăvoință pentru asta."/>
+		<text name="tc_goodwill_refused_noSpot" text="Acum nu are unde să ți-l lase. Încearcă mai târziu."/>
+		<text name="tc_goodwill_placeYard" text="în curtea lui"/>
+		<text name="tc_goodwill_placeField" text="pe câmpul %s"/>
+		<text name="tc_goodwill_mapName" text="Locul utilajului împrumutat"/>
+		<text name="tc_goodwill_ready_title" text="Gata de ridicat"/>
+		<text name="tc_goodwill_ready_body" text="Utilajul lui %s (%s) te așteaptă %s. Adu-l înapoi în același loc până la sfârșitul zilei de %s."/>
+		<text name="tc_goodwill_dueTomorrow_title" text="De returnat mâine"/>
+		<text name="tc_goodwill_dueTomorrow_body" text="%s își vrea utilajul (%s) înapoi până mâine seară. Lasă-l %s."/>
+		<text name="tc_goodwill_dueToday_title" text="De returnat azi"/>
+		<text name="tc_goodwill_dueToday_body" text="%s își vrea utilajul (%s) înapoi până diseară. Lasă-l %s."/>
+		<text name="tc_goodwill_late_title" text="Întârziat"/>
+		<text name="tc_goodwill_late_body" text="Utilajul lui %s (%s) are %s zi(le) întârziere, ceea ce te costă bunăvoință și încredere în fiecare zi. Dacă nu revine în %s zi(le), va veni după el. Lasă-l %s."/>
+		<text name="tc_goodwill_returned_title" text="Utilaj returnat"/>
+		<text name="tc_goodwill_returned_body" text="Ai returnat utilajul lui %s (%s). Combustibilul folosit a costat %s."/>
+		<text name="tc_goodwill_unused_title" text="Utilaj luat înapoi"/>
+		<text name="tc_goodwill_unused_body" text="Nu ai ridicat niciodată utilajul lui %s (%s), așa că l-a luat înapoi."/>
+		<text name="tc_goodwill_fetched_title" text="Utilaj ridicat"/>
+		<text name="tc_goodwill_fetched_body" text="%s a venit singur după utilaj (%s). Combustibilul și deranjul te-au costat %s și toată bunăvoința."/>
+		<text name="tc_goodwill_cancelled_title" text="Împrumut anulat"/>
+		<text name="tc_goodwill_cancelled_body" text="%s nu a reușit să scoată utilajul (%s) la timp, așa că împrumutul se anulează și îți recapeți bunăvoința."/>
 		<text name="tc_people_noteFallenOut" text="S-au certat cu tine, așa că nu-ți oferă nicio muncă deocamdată. Se repară puțin în fiecare lună." />
 		<text name="tc_relationship_excellent" text="Excelent" />
 		<text name="tc_relationship_good" text="Bun" />
@@ -2481,6 +2529,17 @@
 		<text name="tc_logbook_role_player" text="Condus de" />
 		<text name="tc_logbook_aPlayer" text="Un jucător" />
 		<text name="tc_logbook_stolen" text="Furat" />
+		<text name="tc_lendRequest_eventName" text="Un fermier împrumută un utilaj"/>
+		<text name="tc_lendRequest_askTitle" text="%s cere un utilaj împrumut"/>
+		<text name="tc_lendRequest_askBody" text="Sunt %s. Mi-ai putea împrumuta utilajul (%s) pentru câteva zile? Am grijă de el și ți-l aduc înapoi când termin."/>
+		<text name="tc_lendRequest_lendButton" text="Împrumută"/>
+		<text name="tc_lendRequest_lentTitle" text="Utilaj împrumutat"/>
+		<text name="tc_lendRequest_lentBody" text="%s a luat utilajul (%s) și îl aduce înapoi pe %s."/>
+		<text name="tc_lendRequest_notFreeTitle" text="Utilajul nu e liber"/>
+		<text name="tc_lendRequest_notFreeBody" text="%s va întreba pe altcineva: utilajul (%s) nu mai e liber."/>
+		<text name="tc_lendRequest_returnedTitle" text="Utilaj returnat"/>
+		<text name="tc_lendRequest_returnedBody" text="%s ți-a adus înapoi utilajul (%s), cu mulțumiri."/>
+		<text name="tc_logbook_lent" text="Împrumutat"/>
 		<text name="tc_logbook_recoveredChip" text="Recuperat" />
 		<text name="tc_logbook_machine" text="Mașină" />
 		<text name="tc_logbook_usedBy" text="Folosit de" />
@@ -2649,7 +2708,7 @@
 		<text name="tc_help_settings_5" text="Tastează tcHelp în consola dezvoltatorului pentru comenzile modului, pentru personalizarea jocului tău. Acestea sunt listate în documentația modului." />
 		<text name="tc_help_cat_jobs" text="Lucrări" />
 		<text name="tc_help_jobTypes_title" text="Tipuri de muncă" />
-		<text name="tc_help_jobTypes_1" text="Ofertele acoperă toate lucrările de câmp ale jocului de bază: recoltarea, cositul, înfășurarea terenului, balotarea, înfășurarea, cultivarea, aratul, semănatul și plantarea, fertilizarea, pulverizarea erbicidelor, plivirea, prășirea, scoaterea pietrelor, împrăștierea varului, tăvălugirea și tocarea resturilor. Tăvălugirea este oferită pentru o cultură abia semănată, înainte să răsară, iar tocarea pe miriște după recoltare sau pe o cultură intermediară. Ierburile proprii unei hărți, cum ar fi lucerna și trifoiul, sunt cosite, înfășurate și balotate ca iarba, niciodată recoltate." />
+		<text name="tc_help_jobTypes_1" text="Ofertele acoperă toate lucrările de câmp ale jocului de bază: recoltarea, cositul, înfășurarea terenului, balotarea, înfășurarea, cultivarea, aratul, semănatul și plantarea, fertilizarea, pulverizarea erbicidelor, plivirea, prășirea, scoaterea pietrelor, împrăștierea varului, tăvălugirea și tocarea resturilor. Tăvălugirea este oferită pentru o cultură abia semănată, înainte să răsară, iar tocarea pe miriște după recoltare, pe o cultură uscată sau pe o cultură intermediară. Ierburile proprii unei hărți, cum ar fi lucerna și trifoiul, sunt cosite, înfășurate și balotate ca iarba, niciodată recoltate." />
 		<text name="tc_help_jobTypes_2_title" text="Recoltare și transport" />
 		<text name="tc_help_jobTypes_2" text="Recolta aparține clientului și trebuie să ajungă la punctul de vânzare menționat în ofertă (dacă ferma ta nu poate descărca acolo sau este doar un decor, se mută la cea mai bine plătită). Este nevoie de doi muncitori, unul la recoltare și unul la transport, sau poți face totul singur. Recolta nu poate fi descărcată în altă parte decât acolo." />
 		<text name="tc_help_jobTypes_3_title" text="Baloturi" />
@@ -2889,7 +2948,7 @@
 		<text name="tc_help_people_title" text="Fila Oameni" />
 		<text name="tc_help_people_1" text="Terenul pe care nu îl dețineți aparține fermierilor din zonă, iar munca dumneavoastră provine de la ei. Vizualizarea Alții din fila Oameni îi listează pe ei și pe oficialul local." />
 		<text name="tc_help_people_2_title" text="Fermierii" />
-		<text name="tc_help_people_2" text="Fiecare are propriile câmpuri și poate o curte, iar vizualizarea arată ce ați făcut pentru ei, cât au plătit și ce părere au despre dumneavoastră. Când cumpărați sau vindeți teren, acesta părăsește sau se alătură unui fermier din apropiere." />
+		<text name="tc_help_people_2" text="Fiecare are propriile câmpuri și poate o curte, iar vizualizarea arată ce ați făcut pentru ei, cât au plătit și ce părere au despre dumneavoastră. Când cumpărați sau vindeți teren, acesta părăsește sau se alătură unui fermier din apropiere. Au și propriile utilaje: tractoare, o combină și o remorcă, un cultivator și o semănătoare, adesea un plug și, dacă cultivă iarbă, o cositoare, o greblă de întors, o greblă de adunat și o presă de baloți." />
 		<text name="tc_help_people_3_title" text="Oficialul local" />
 		<text name="tc_help_people_3" text="Munca care nu aparține niciunui fermier, cum ar fi curățarea copacilor căzuți sau aruncarea ilegală de deșeuri pe marginea drumului, provine de la oficialul local." />
 		<text name="tc_help_people_4_title" text="Editare" />
@@ -2904,6 +2963,16 @@
 		<text name="tc_help_relationships_3" text="Un fermier care s-a certat cu tine nu oferă nimic până când situația nu se repară, câte puțin în fiecare lună. Le spune și vecinilor: cei din apropiere te consideră mai puțin bun, la fel și comerțul." />
 		<text name="tc_help_relationships_4_title" text="Reclamații" />
 		<text name="tc_help_relationships_4" text="După o treabă eșuată sau proastă care îl lasă nefericit, un fermier se poate plânge. Este un avertisment: dezamăgește-l din nou și s-ar putea să-l pierzi." />
+		<text name="tc_help_goodwill_title" text="Bunăvoință"/>
+		<text name="tc_help_goodwill_1" text="Bunăvoința este ce va face un fermier pentru tine datorită relațiilor de afaceri, separat de relația voastră. Fila Oameni o arată pe a ta la fiecare fermier."/>
+		<text name="tc_help_goodwill_2_title" text="Cum o câștigi"/>
+		<text name="tc_help_goodwill_2" text="Câștigi bunăvoință cât timp relația cu un fermier este Bună sau Excelentă: puțin în fiecare lună, mai mult la Excelentă, și mai mult pentru fiecare lucrare încheiată și fiecare favoare. Un vecin, cu terenul aproape de al tău, dă mai mult. Maximul este 100."/>
+		<text name="tc_help_goodwill_3_title" text="Împrumutarea unui utilaj"/>
+		<text name="tc_help_goodwill_3" text="Deschide Utilajele unui fermier în fila Oameni, evidențiază un utilaj, alege Împrumută și numărul de zile. Fiecare zi costă bunăvoință, mai mult la utilajele mari și mai puțin la un vecin, și o poți cheltui de la o relație Neutră în sus. Utilajul te așteaptă în curte sau pe unul dintre câmpuri. Folosește-l ca pe al tău și parchează-l unde l-ai găsit până la sfârșitul ultimei zile. Plătești doar combustibilul folosit. „Afișare pe hartă”, din mesaje, marchează unde așteaptă."/>
+		<text name="tc_help_goodwill_4_title" text="Returnare cu întârziere"/>
+		<text name="tc_help_goodwill_4" text="Fiecare zi de întârziere costă bunăvoință și puțină încredere, cu un memento zilnic. După trei zile vine singur după el: pierzi toată bunăvoința, încrederea scade mult și plătești deranjul."/>
+		<text name="tc_help_goodwill_5_title" text="Împrumutarea unui utilaj"/>
+		<text name="tc_help_goodwill_5" text="Din când în când, un fermier cu care ai o relație bună sau excelentă îți cere împrumut unul dintre utilajele tale potrivit sezonului. Dacă îl împrumuți, lipsește o vreme: nu îl poți folosi sau vinde până nu se întoarce, cu o parte din combustibil consumat. În schimb câștigi bunăvoință și ceva mai multă încredere. Refuzul nu costă nimic."/>
 		<text name="tc_help_farmerYards_title" text="Curțile fermierilor" />
 		<text name="tc_help_farmerYards_1" text="Fermele de pe hartă pe care niciun jucător nu le deține sunt curțile fermierilor, calculate din clădirile lor. În timpul zilei, un fermier stă în curtea sa." />
 		<text name="tc_help_farmerYards_2_title" text="Stabilirea unei curți" />

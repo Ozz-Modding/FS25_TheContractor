@@ -114,6 +114,30 @@
                 <Text profile="tc_adDialogInfoText" id="zonesEmptyText" position="0px -60px" text="This farm has no parking slots or repair zones."/>
             </GuiElement>
 
+            <!-- Farmers: columns #id 14px, name 80px, relationship 480px,
+                 goodwill 700px. -->
+            <GuiElement profile="tc_devPage" id="farmersPage" position="0px -165px">
+                <Text profile="tc_driverPickerColumn" size="60px 28px" position="-396px 0px" text="#"/>
+                <Text profile="tc_driverPickerColumn" size="380px 28px" position="-170px 0px" text="Name"/>
+                <Text profile="tc_driverPickerColumn" size="200px 28px" position="140px 0px" text="Relationship"/>
+                <Text profile="tc_driverPickerColumn" size="150px 28px" position="335px 0px" text="Goodwill"/>
+
+                <SmoothList id="personList" profile="tc_driverPickerList" position="0px -32px" size="880px 315px">
+                    <ListItem profile="tc_tableListItem">
+                        <RoundCorner profile="tc_tableRowSurface"/>
+                        <Bitmap profile="tc_tableRowAccent"/>
+                        <Text profile="tc_listRowCellLeft" position="14px 0px" size="60px 32px" name="id"/>
+                        <Text profile="tc_listRowCellLeft" position="80px 0px" size="380px 32px" name="name"/>
+                        <Text profile="tc_listRowCellLeft" position="480px 0px" size="200px 32px" name="relationship"/>
+                        <Text profile="tc_listRowCellLeft" position="700px 0px" size="150px 32px" name="goodwill"/>
+                    </ListItem>
+                </SmoothList>
+                <ThreePartBitmap profile="tc_dialogSlider_box" position="452px -32px" size="6px 315px">
+                    <Slider profile="fs25_listSlider" dataElementId="personList"/>
+                </ThreePartBitmap>
+                <Text profile="tc_adDialogInfoText" id="farmersEmptyText" position="0px -60px" text="No farmers yet: they're made on the server once the map has loaded."/>
+            </GuiElement>
+
             <Text profile="tc_devStatusText" id="statusText" position="0px -525px" text=""/>
         </GuiElement>
 

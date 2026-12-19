@@ -499,6 +499,8 @@
 		<text name="finance_tcWages" text="Salarios del personal" />
 		<text name="tc_moneyType_agency" text="Personal de la agencia" />
 		<text name="finance_tcAgency" text="Personal de la agencia" />
+		<text name="tc_moneyType_borrowing" text="Máquinas prestadas"/>
+		<text name="finance_tcBorrowing" text="Máquinas prestadas"/>
 		<text name="tc_moneyType_jobPayout" text="Pago por trabajo" />
 		<text name="finance_tcJobPayout" text="Pago por trabajo" />
 		<text name="tc_moneyType_contractWork" text="Trabajos contratados" />
@@ -565,12 +567,8 @@
 		<text name="tc_people_detailRelationship" text="Relación" />
 		<text name="tc_fleet_machinesButton" text="Máquinas" />
 		<text name="tc_fleet_machinesTitle" text="Máquinas" />
-		<text name="tc_fleet_machinesPrompt" text="Máquinas de %s. Elige una para cambiar su modelo." />
 		<text name="tc_fleet_modelsPrompt" text="Elija un modelo para %s de %s." />
 		<text name="tc_fleet_modelCurrent" text="%s (actual)" />
-		<text name="tc_fleet_machineLine" text="%s: %s" />
-		<text name="tc_fleet_detailsHeading" text="Máquinas" />
-		<text name="tc_fleet_none" text="Ninguno" />
 		<text name="tc_fleet_noModels" text="La tienda no tiene modelos para el %s." />
 		<text name="tc_fleet_attachmentRepicked" text="El anterior no era compatible con el %s, por lo que su %s ahora es un %s." />
 		<text name="tc_fleet_refused_noCompany" text="Solo una granja con una empresa puede cambiar las máquinas de un granjero." />
@@ -593,6 +591,56 @@
 		<text name="tc_fleet_role_plough" text="Arado" />
 		<text name="tc_fleet_role_cultivator" text="Cultivador" />
 		<text name="tc_fleet_role_seedDrill" text="Sembradora" />
+		<text name="tc_people_detailMachines" text="Máquinas"/>
+		<text name="tc_people_detailGoodwill" text="Buena voluntad"/>
+		<text name="tc_fleetDialog_title" text="Máquinas de %s"/>
+		<text name="tc_fleetDialog_out" text="Fuera"/>
+		<text name="tc_fleetDialog_available" text="Disponible"/>
+		<text name="tc_fleetDialog_checking" text="Comprobando..."/>
+		<text name="tc_fleetDialog_on" text="En"/>
+		<text name="tc_fleetDialog_with" text="Con"/>
+		<text name="tc_fleetDialog_role" text="Función"/>
+		<text name="tc_fleetDialog_status" text="Estado"/>
+		<text name="tc_fleetDialog_specs" text="Especificaciones"/>
+		<text name="tc_fleetDialog_change" text="Cambiar modelo"/>
+		<text name="tc_fleetDialog_borrow" text="Pedir prestada"/>
+		<text name="tc_fleetDialog_borrowed" text="Prestada"/>
+		<text name="tc_fleetDialog_dueBack" text="Devolver el"/>
+		<text name="tc_fleetDialog_goodwill" text="Tu buena voluntad"/>
+		<text name="tc_goodwill_balanceNeighbour" text="%s, vecino"/>
+		<text name="tc_goodwill_dayOne" text="%s día: %s de buena voluntad, devolver el %s"/>
+		<text name="tc_goodwill_dayMany" text="%s días: %s de buena voluntad, devolver el %s"/>
+		<text name="tc_goodwill_daysPrompt" text="¿Cuánto tiempo quieres pedir prestada la máquina de %s (%s)? Tienes %s de buena voluntad con esa persona."/>
+		<text name="tc_goodwill_agreed" text="Acordado: %s por %s de buena voluntad, a devolver antes del final del %s. Recibirás un mensaje cuando esté lista para recoger."/>
+		<text name="tc_goodwill_refused_noCompany" text="Solo una granja con empresa puede pedir prestadas máquinas a un agricultor."/>
+		<text name="tc_goodwill_refused_notFarmer" text="Solo se pueden pedir prestadas máquinas de un agricultor."/>
+		<text name="tc_goodwill_refused_noMachine" text="Ya no tiene esa máquina."/>
+		<text name="tc_goodwill_refused_notBorrowable" text="Eso no se presta solo: va con la máquina en la que se monta."/>
+		<text name="tc_goodwill_refused_machineOut" text="Esa máquina no está disponible ahora. Vuelve a intentarlo cuando regrese."/>
+		<text name="tc_goodwill_refused_relationship" text="No te prestará nada mientras vuestra relación esté por debajo de Neutral."/>
+		<text name="tc_goodwill_refused_days" text="No la prestará durante tantos días."/>
+		<text name="tc_goodwill_refused_goodwill" text="Un día cuesta %s de buena voluntad y tienes %s."/>
+		<text name="tc_goodwill_refused_goodwillNow" text="Ya no tienes buena voluntad suficiente para eso."/>
+		<text name="tc_goodwill_refused_noSpot" text="Ahora mismo no tiene dónde dejártela. Inténtalo más tarde."/>
+		<text name="tc_goodwill_placeYard" text="en su patio"/>
+		<text name="tc_goodwill_placeField" text="en el campo %s"/>
+		<text name="tc_goodwill_mapName" text="Sitio de la máquina prestada"/>
+		<text name="tc_goodwill_ready_title" text="Lista para recoger"/>
+		<text name="tc_goodwill_ready_body" text="La máquina de %s (%s) te espera %s. Devuélvela al mismo sitio antes del final del %s."/>
+		<text name="tc_goodwill_dueTomorrow_title" text="Devolver mañana"/>
+		<text name="tc_goodwill_dueTomorrow_body" text="%s quiere recuperar su máquina (%s) antes de que acabe mañana. Déjala %s."/>
+		<text name="tc_goodwill_dueToday_title" text="Devolver hoy"/>
+		<text name="tc_goodwill_dueToday_body" text="%s quiere recuperar su máquina (%s) antes de que acabe hoy. Déjala %s."/>
+		<text name="tc_goodwill_late_title" text="Con retraso"/>
+		<text name="tc_goodwill_late_body" text="La máquina de %s (%s) lleva %s día(s) de retraso, lo que te cuesta buena voluntad y confianza cada día. Si no la devuelves en %s día(s), vendrá a por ella. Déjala %s."/>
+		<text name="tc_goodwill_returned_title" text="Máquina devuelta"/>
+		<text name="tc_goodwill_returned_body" text="Has devuelto la máquina de %s (%s). El combustible usado costó %s."/>
+		<text name="tc_goodwill_unused_title" text="Máquina recuperada"/>
+		<text name="tc_goodwill_unused_body" text="Nunca recogiste la máquina de %s (%s), así que la ha recuperado."/>
+		<text name="tc_goodwill_fetched_title" text="Máquina retirada"/>
+		<text name="tc_goodwill_fetched_body" text="%s vino a por su máquina (%s) en persona. El combustible y las molestias te costaron %s, y toda tu buena voluntad con esa persona."/>
+		<text name="tc_goodwill_cancelled_title" text="Préstamo cancelado"/>
+		<text name="tc_goodwill_cancelled_body" text="%s no pudo sacar su máquina (%s) a tiempo, así que el préstamo se cancela y recuperas tu buena voluntad."/>
 		<text name="tc_people_noteFallenOut" text="Se han peleado contigo, así que no te ofrecen trabajo por ahora. Mejora un poco cada mes." />
 		<text name="tc_relationship_excellent" text="Excelente" />
 		<text name="tc_relationship_good" text="Bueno" />
@@ -2481,6 +2529,17 @@
 		<text name="tc_logbook_role_player" text="Conducido por" />
 		<text name="tc_logbook_aPlayer" text="Un jugador" />
 		<text name="tc_logbook_stolen" text="Robado" />
+		<text name="tc_lendRequest_eventName" text="Un agricultor pide prestada una máquina"/>
+		<text name="tc_lendRequest_askTitle" text="%s pide prestada una máquina"/>
+		<text name="tc_lendRequest_askBody" text="Soy %s. ¿Me prestarías tu máquina (%s) unos días? La cuidaré y te la devolveré cuando termine."/>
+		<text name="tc_lendRequest_lendButton" text="Prestar"/>
+		<text name="tc_lendRequest_lentTitle" text="Máquina prestada"/>
+		<text name="tc_lendRequest_lentBody" text="%s se ha llevado tu máquina (%s) y la devolverá el %s."/>
+		<text name="tc_lendRequest_notFreeTitle" text="Máquina no disponible"/>
+		<text name="tc_lendRequest_notFreeBody" text="%s se lo pedirá a otra persona: tu máquina (%s) ya no está libre."/>
+		<text name="tc_lendRequest_returnedTitle" text="Máquina devuelta"/>
+		<text name="tc_lendRequest_returnedBody" text="%s ha devuelto tu máquina (%s), con su agradecimiento."/>
+		<text name="tc_logbook_lent" text="Prestada"/>
 		<text name="tc_logbook_recoveredChip" text="Recuperado" />
 		<text name="tc_logbook_machine" text="Máquina" />
 		<text name="tc_logbook_usedBy" text="Usado por" />
@@ -2649,7 +2708,7 @@
 		<text name="tc_help_settings_5" text="Escribe tcHelp en la consola de desarrollador para acceder a los comandos del mod y personalizar tu juego. Se encuentran en la documentación del mod." />
 		<text name="tc_help_cat_jobs" text="Encargos" />
 		<text name="tc_help_jobTypes_title" text="Tipos de trabajo" />
-		<text name="tc_help_jobTypes_1" text="Las ofertas cubren todas las labores agrícolas del juego base: cosecha, siega, henificación, empacado, envoltura, cultivo, arado, siembra y plantación, fertilización, aplicación de herbicidas, deshierbe, escarda, recogida de piedras, esparcimiento de cal, rulado y triturado. El rulado se ofrece en un cultivo recién sembrado, antes de que nazca, y el triturado en el rastrojo tras una cosecha o en un cultivo de cobertura. Los pastos propios del mapa, como la alfalfa y el trébol, se siegan, henifican y empacan como el pasto, nunca se cosechan." />
+		<text name="tc_help_jobTypes_1" text="Las ofertas cubren todas las labores agrícolas del juego base: cosecha, siega, henificación, empacado, envoltura, cultivo, arado, siembra y plantación, fertilización, aplicación de herbicidas, deshierbe, escarda, recogida de piedras, esparcimiento de cal, rulado y triturado. El rulado se ofrece en un cultivo recién sembrado, antes de que nazca, y el triturado en el rastrojo tras una cosecha, en un cultivo marchito o en un cultivo de cobertura. Los pastos propios del mapa, como la alfalfa y el trébol, se siegan, henifican y empacan como el pasto, nunca se cosechan." />
 		<text name="tc_help_jobTypes_2_title" text="Cosecha y transporte" />
 		<text name="tc_help_jobTypes_2" text="La cosecha pertenece al cliente y debe llegar al punto de venta indicado en la oferta (si tu granja no puede descargar allí, o si solo es parte del paisaje, se traslada al punto de venta que mejor pague). Se necesitan dos trabajadores, uno para la cosecha y otro para el transporte, o puedes hacerlo todo tú solo. La cosecha solo se puede descargar allí." />
 		<text name="tc_help_jobTypes_3_title" text="Pacas" />
@@ -2889,7 +2948,7 @@
 		<text name="tc_help_people_title" text="Pestaña Personas" />
 		<text name="tc_help_people_1" text="Las tierras que no te pertenecen son propiedad de los agricultores de la zona, y tu trabajo proviene de ellos. La vista Otros de la pestaña Personas los muestra a ellos y al funcionario local." />
 		<text name="tc_help_people_2_title" text="Los agricultores" />
-		<text name="tc_help_people_2" text="Cada uno tiene sus propios campos y quizás un patio, y la vista muestra lo que has hecho por ellos, lo que te han pagado y su opinión sobre ti. Cuando compras o vendes tierras, estas se transfieren a un agricultor cercano." />
+		<text name="tc_help_people_2" text="Cada uno tiene sus propios campos y quizás un patio, y la vista muestra lo que has hecho por ellos, lo que te han pagado y su opinión sobre ti. Cuando compras o vendes tierras, estas se transfieren a un agricultor cercano. También tienen sus propias máquinas: tractores, una cosechadora y un remolque, un cultivador y una sembradora, a menudo un arado, y una segadora, un henificador, un rastrillo y una empacadora si cultivan hierba." />
 		<text name="tc_help_people_3_title" text="El funcionario local" />
 		<text name="tc_help_people_3" text="Las tareas que no corresponden a ningún agricultor, como la limpieza de árboles caídos o el vertido ilegal de basura en la carretera, corresponden al funcionario local." />
 		<text name="tc_help_people_4_title" text="Edición" />
@@ -2904,6 +2963,16 @@
 		<text name="tc_help_relationships_3" text="Un granjero que se ha enemistado contigo no te ofrece nada hasta que se reconcilien, un poco cada mes. También se lo comenta a los vecinos: quienes están cerca te tienen en peor estima, y el comercio se resiente." />
 		<text name="tc_help_relationships_4_title" text="Quejas" />
 		<text name="tc_help_relationships_4" text="Tras un trabajo fallido o mal hecho que lo deja insatisfecho, un granjero puede quejarse. Es una advertencia: si lo decepcionas de nuevo, podrías perderlo." />
+		<text name="tc_help_goodwill_title" text="Buena voluntad"/>
+		<text name="tc_help_goodwill_1" text="La buena voluntad es lo que un agricultor hará por ti gracias a vuestros tratos, aparte de vuestra relación. La pestaña Personas muestra la tuya con cada agricultor."/>
+		<text name="tc_help_goodwill_2_title" text="Ganarla"/>
+		<text name="tc_help_goodwill_2" text="Ganas buena voluntad mientras tu relación con un agricultor es Buena o Excelente: algo cada mes, más en Excelente, y más por cada trabajo que completes para él y cada favor. Un vecino, cuyas tierras están cerca de las tuyas, da más. Llega como máximo a 100."/>
+		<text name="tc_help_goodwill_3_title" text="Pedir prestada una máquina"/>
+		<text name="tc_help_goodwill_3" text="Abre las Máquinas de un agricultor en la pestaña Personas, resalta una máquina y elige Pedir prestada y los días. Cada día cuesta buena voluntad, más en máquinas grandes y menos con un vecino, y puedes gastarla con una relación Neutral o mejor. La máquina te espera en su patio o en uno de sus campos. Úsala como tuya y aparcala donde la encontraste antes del final de su último día. Solo pagas el combustible usado. «Ver en el mapa», en sus mensajes, marca dónde espera."/>
+		<text name="tc_help_goodwill_4_title" text="Devolverla tarde"/>
+		<text name="tc_help_goodwill_4" text="Cada día de retraso te cuesta buena voluntad y algo de confianza, con un aviso diario. A los tres días viene a por ella: pierdes toda tu buena voluntad, su confianza se resiente mucho y pagas las molestias."/>
+		<text name="tc_help_goodwill_5_title" text="Prestar una máquina"/>
+		<text name="tc_help_goodwill_5" text="De vez en cuando, un agricultor con quien tienes una relación buena o excelente te pide prestada una de tus máquinas que encaja con la temporada. Si se la prestas, estará fuera un tiempo: no podrás usarla ni venderla hasta que vuelva, con parte de su combustible gastado. A cambio ganas buena voluntad y algo más de confianza. Decir que no no cuesta nada."/>
 		<text name="tc_help_farmerYards_title" text="Patios de granjeros" />
 		<text name="tc_help_farmerYards_1" text="Las granjas en el mapa que no pertenecen a ningún jugador son patios de granjeros, que se extienden desde sus edificios. A la luz del día, un granjero se encuentra en su patio." />
 		<text name="tc_help_farmerYards_2_title" text="Configuración del patio" />

@@ -222,13 +222,31 @@ end
 
 -- 209: rolled ground, the roller level a roller leaves (0,
 -- FSDensityMapUtil.updateRollerArea). Field preparation sets it to its top
--- over the whole field first.
-local function createRollModifier()
+-- over the whole field first. Measured, as mulch is, against the rolled
+-- ground plus the job's crop still to roll (needing rolling, at the growth
+-- state a roller works: ROLLING_GROWTH_STATE), not the whole field: a
+-- roller clears the level only where there's crop at that state, so ground
+-- with none (Precision Farming's tramlines) could never be rolled, and a
+-- field rolled end to end stuck short of done (2026-12-19, at 88%).
+local function createRollModifier(state)
     local fieldGroundSystem = g_currentMission.fieldGroundSystem
     local mapId, firstChannel, numChannels = fieldGroundSystem:getDensityMapData(FieldDensityMap.ROLLER_LEVEL)
     local modifier = DensityMapModifier.new(mapId, firstChannel, numChannels, g_terrainNode)
     local filter = DensityMapFilter.new(modifier)
     filter:setValueCompareParams(DensityValueCompareType.EQUAL, 0)
+
+    local fruitType = g_fruitTypeManager:getFruitTypeByIndex(state.fruitTypeIndex)
+    if fruitType == nil or fruitType.terrainDataPlaneId == nil then
+        return nil
+    end
+    local remainingModifier = DensityMapModifier.new(fruitType.terrainDataPlaneId, fruitType.startStateChannel,
+        fruitType.numStateChannels, g_terrainNode)
+    local rollable = DensityMapFilter.new(remainingModifier)
+    rollable:setValueCompareParams(DensityValueCompareType.EQUAL, TheContractorJobGeneration.ROLLING_GROWTH_STATE)
+    local notRolled = DensityMapFilter.new(modifier)
+    notRolled:setValueCompareParams(DensityValueCompareType.GREATER, 0)
+    state.remainingModifier = remainingModifier
+    state.remainingFilters = { rollable, notRolled }
     return modifier, filter
 end
 
@@ -444,7 +462,7 @@ local JOB_TYPE_HANDLERS = {
     hoe = { createModifier = createWeedModifier, measure = "remainingArea" },
     stonePick = { createModifier = createStonePickModifier },
     lime = { createModifier = createLimeModifier },
-    roll = { createModifier = createRollModifier },
+    roll = { createModifier = createRollModifier, fruitTypeSource = "current" },
     mulch = { createModifier = createMulchModifier, fruitTypeSource = "current" },
 }
 
@@ -580,7 +598,7 @@ end
 
 -- Mirrors AbstractFieldMission:getPartitionCompletion, with HarvestMission/
 -- HerbicideMission's override folded in for the multi-modifier case,
--- StonePickMission's for the stone mask and mulch's work left (209). Returns sumPixels, area,
+-- StonePickMission's for the stone mask and roll and mulch's work left (209). Returns sumPixels, area,
 -- totalArea.
 local function getPartitionCompletion(state, partitionIndex)
     setPartitionRegion(state, partitionIndex)
@@ -598,7 +616,7 @@ local function getPartitionCompletion(state, partitionIndex)
         return sumPixels, area, totalArea - unmaskedArea
     end
 
-    -- 209: done against done plus the work still there (mulch), not the
+    -- 209: done against done plus the work still there (roll, mulch), not the
     -- field's whole area.
     if state.remainingModifier ~= nil then
         local sumPixels, area = state.completionModifier:executeGet(state.completionFilter)

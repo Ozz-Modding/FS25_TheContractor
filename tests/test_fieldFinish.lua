@@ -287,13 +287,25 @@ test("a mow job's field is still finished when its windrow has no height type", 
     finished(world, job("mow", { fruitTypeIndex = FruitType.GRASS }), 1)
 end)
 
--- 208: a tillage pass: no crop and the given ground, only where the
--- ground type compares as given.
-local function assertTillagePass(task, groundType, compare)
+-- 2026-12-19: a plough's finish is one task over the whole field with no
+-- filter, as vanilla's PlowMission: no crop and ploughed ground (208's
+-- missed-strips filter left the crop, plough level and stones unset in game).
+local function assertWholeField(task)
     assertEquals(task.immediate, true, "applied at once")
-    assertEquals(task.values.setFruit[1], FruitType.UNKNOWN)
+    assertEquals(#task.filters, 0, "no filter: the whole field")
+    for _, set in ipairs(task.sets) do
+        assertEquals(set.filters[1] ~= nil and set.filters[1].mapId == "groundMap", false,
+            "no raw set filtered by the ground either")
+    end
+end
+
+-- 208: a cultivate ground pass: only the given ground, only where the
+-- ground type compares as given.
+local function assertGroundPass(task, groundType, compare)
+    assertEquals(task.immediate, true, "applied at once")
     assertEquals(task.values.setGroundType[1], groundType)
-    assertOnly(task.values, { setField = true, setFruit = true, setGroundType = true })
+    assertOnly(task.values, { setField = true, setGroundType = true })
+    assertEquals(#task.sets, 0, "nothing else under the filter")
     assertEquals(#task.filters, 1, "one filter")
     assertEquals(task.filters[1].mapId, "groundMap")
     for i, value in ipairs(compare) do
@@ -301,34 +313,42 @@ local function assertTillagePass(task, groundType, compare)
     end
 end
 
-test("plow finishes only the ground it didn't plough", function()
+test("plough finishes the whole field in one task, as vanilla's contract does", function()
     local world = setup()
     world.groundShares[5] = 0.9
-    finished(world, job("plow"), 2)
-    assertTillagePass(world.tasks[1], FieldGroundType.PLOWED, { DensityValueCompareType.BETWEEN, 0, 4 })
-    assertTillagePass(world.tasks[2], FieldGroundType.PLOWED, { DensityValueCompareType.GREATER, 5 })
+    local values = finished(world, job("plow"), 1)
+    assertWholeField(world.tasks[1])
+    assertTrue(values.clearCultivatedFruit ~= nil, "every crop's plane cleared: the harvested one's gone")
+    assertEquals(values.setFruit, nil, "not just wheat's plane, as setFruit(UNKNOWN) clears")
+    assertEquals(values.setGroundType[1], FieldGroundType.PLOWED)
+    assertEquals(values.setSprayType[1], FieldSprayType.NONE, "spray type cleared")
+    assertOnly(values, { setField = true, clearCultivatedFruit = true, setGroundType = true, setSprayType = true })
 end)
 
-test("cultivate finishes the strips it missed with the tillage it left most of", function()
+test("cultivate's soil goes over the whole field, its ground only where the work didn't reach", function()
     local world = setup()
     world.groundShares[2] = 0.2
     world.groundShares[3] = 0.1
     world.groundShares[4] = 0.65
-    finished(world, job("cultivate"), 2)
-    assertTillagePass(world.tasks[1], FieldGroundType.SEEDBED, { DensityValueCompareType.BETWEEN, 0, 1 })
-    assertTillagePass(world.tasks[2], FieldGroundType.SEEDBED, { DensityValueCompareType.GREATER, 4 })
+    local soil = finished(world, job("cultivate"), 3)
+    assertWholeField(world.tasks[1])
+    assertTrue(soil.clearCultivatedFruit ~= nil, "every crop's plane cleared")
+    assertEquals(soil.setSprayType[1], FieldSprayType.NONE)
+    assertEquals(soil.setGroundType, nil, "the worked ground keeps its look")
+    assertGroundPass(world.tasks[2], FieldGroundType.SEEDBED, { DensityValueCompareType.BETWEEN, 0, 1 })
+    assertGroundPass(world.tasks[3], FieldGroundType.SEEDBED, { DensityValueCompareType.GREATER, 4 })
 
     world = setup()
     world.groundShares[2] = 0.9
-    finished(world, job("cultivate"), 2)
-    assertEquals(world.tasks[1].values.setGroundType[1], FieldGroundType.STUBBLE_TILLAGE, "shallow cultivation")
+    finished(world, job("cultivate"), 3)
+    assertEquals(world.tasks[2].values.setGroundType[1], FieldGroundType.STUBBLE_TILLAGE, "shallow cultivation")
 end)
 
 test("cultivate with no worked ground to go by leaves it cultivated", function()
     local world = setup()
-    finished(world, job("cultivate"), 2)
-    assertEquals(world.tasks[1].values.setGroundType[1], FieldGroundType.CULTIVATED)
+    finished(world, job("cultivate"), 3)
     assertEquals(world.tasks[2].values.setGroundType[1], FieldGroundType.CULTIVATED)
+    assertEquals(world.tasks[3].values.setGroundType[1], FieldGroundType.CULTIVATED)
 end)
 
 -- A map with weeds, on a save with them on unless weedsOff: the info
@@ -343,55 +363,52 @@ local function addWeeds(weedsOff)
     g_currentMission.missionInfo.weedsEnabled = not weedsOff
 end
 
-test("plough's missed strips lose their weeds, blocked from coming back", function()
+test("a plough's field loses its weeds, blocked from coming back", function()
     local world = setup()
     addWeeds()
-    world.groundShares[5] = 0.9
-    finished(world, job("plow"), 2)
-    for _, task in ipairs(world.tasks) do
-        assertEquals(task.values.setWeedState[1], 0, "weeds gone")
-        assertEquals(#task.sets, 1, "one raw set")
-        assertEquals(task.sets[1].mapId, "weedInfo", "the blocking flag")
-        assertEquals(task.sets[1].value, 1)
-        assertTrue(task.sets[1].filters[1] == task.filters[1], "only on the pass's strips")
-    end
+    finished(world, job("plow"), 1)
+    local task = world.tasks[1]
+    assertEquals(task.values.setWeedState[1], 0, "weeds gone")
+    assertEquals(#task.sets, 1, "one raw set")
+    assertEquals(task.sets[1].mapId, "weedInfo", "the blocking flag")
+    assertEquals(task.sets[1].value, 1)
+    assertEquals(#task.sets[1].filters, 0, "over the whole field")
 end)
 
-test("cultivate's missed strips get the weeds a cultivator leaves", function()
+test("a cultivator's field gets the weeds a cultivator leaves, its ground passes none", function()
     local world = setup()
     addWeeds()
     world.groundShares[3] = 0.9
-    finished(world, job("cultivate"), 2)
-    for _, task in ipairs(world.tasks) do
-        assertEquals(task.values.setWeedState, nil, "set per blocking flag, below")
-        assertEquals(#task.sets, 2)
-        local cleared, sparse = task.sets[1], task.sets[2]
-        assertEquals(cleared.mapId, "weedMap")
-        assertEquals(cleared.value, 0, "none where blocked")
-        assertEquals(cleared.filters[2].compare[1], DensityValueCompareType.EQUAL)
-        assertEquals(sparse.mapId, "weedMap")
-        assertEquals(sparse.value, 1, "sparse start elsewhere")
-        assertEquals(sparse.filters[2].compare[1], DensityValueCompareType.NOTEQUAL)
-        assertEquals(sparse.filters[2].mapId, "weedInfo")
-        assertTrue(cleared.filters[1] == task.filters[1] and sparse.filters[1] == task.filters[1],
-            "only on the pass's strips")
-    end
+    finished(world, job("cultivate"), 3)
+    local task = world.tasks[1]
+    assertEquals(task.values.setWeedState, nil, "set per blocking flag, below")
+    assertEquals(#task.sets, 2)
+    local cleared, sparse = task.sets[1], task.sets[2]
+    assertEquals(cleared.mapId, "weedMap")
+    assertEquals(cleared.value, 0, "none where blocked")
+    assertEquals(#cleared.filters, 1, "only the blocking flag")
+    assertEquals(cleared.filters[1].compare[1], DensityValueCompareType.EQUAL)
+    assertEquals(sparse.mapId, "weedMap")
+    assertEquals(sparse.value, 1, "sparse start elsewhere")
+    assertEquals(#sparse.filters, 1, "only the blocking flag")
+    assertEquals(sparse.filters[1].compare[1], DensityValueCompareType.NOTEQUAL)
+    assertEquals(sparse.filters[1].mapId, "weedInfo")
 end)
 
-test("with weeds off for the save, tillage's missed strips are just cleared", function()
+test("with weeds off for the save, a tilled field's weeds are just cleared", function()
     for _, jobType in ipairs({ "plow", "cultivate" }) do
         local world = setup()
         addWeeds(true)
-        finished(world, job(jobType), 2)
+        finished(world, job(jobType), jobType == "plow" and 1 or 3)
         assertEquals(world.tasks[1].values.setWeedState[1], 0, jobType)
         assertEquals(#world.tasks[1].sets, 0, jobType)
     end
 end)
 
--- A map with stones on a save with them on, unless stonesOff (mask value 1,
--- levels 2 to 4), a spray type map, and the plough counter (top level 3).
-local function addSoil(stonesOff, noPlowCounter)
-    FieldDensityMap.SPRAY_TYPE = "SPRAY_TYPE"
+-- A map with stones on a save with them on, unless stonesOff, and the
+-- plough counter (top level 3). The field reads stone level 1 once its
+-- state's read again (as the stones the plough raised read).
+local function addSoil(world, stonesOff, noPlowCounter)
     FieldDensityMap.PLOW_LEVEL = "PLOW_LEVEL"
     local fieldGroundSystem = g_currentMission.fieldGroundSystem
     local getMaxValue = fieldGroundSystem.getMaxValue
@@ -401,74 +418,43 @@ local function addSoil(stonesOff, noPlowCounter)
         end
         return getMaxValue(self, map)
     end
-    local mapIds = { GROUND_TYPE = "groundMap", SPRAY_TYPE = "sprayMap", PLOW_LEVEL = "plowMap" }
-    fieldGroundSystem.getDensityMapData = function(_, map) return mapIds[map], 0, 4 end
-    g_currentMission.stoneSystem = {
-        getMapHasStones = function() return true end,
-        getDensityMapData = function() return "stoneMap", 0, 3 end,
-        getMinMaxValues = function() return 2, 4 end,
-        getMaskValue = function() return 1 end,
-    }
+    g_currentMission.stoneSystem = { getMapHasStones = function() return true end }
     g_currentMission.missionInfo = g_currentMission.missionInfo or {}
     g_currentMission.missionInfo.stonesEnabled = not stonesOff
     Platform.gameplay.usePlowCounter = not noPlowCounter
-end
-
--- A task's raw sets on one map.
-local function setsOn(task, mapId)
-    local result = {}
-    for _, set in ipairs(task.sets) do
-        if set.mapId == mapId then
-            table.insert(result, set)
-        end
+    local field = world.fields[9]
+    field.fieldState = { isValid = true, stoneLevel = 0 }
+    field.getFieldState = function(self) return self.fieldState end
+    local updateState = field.updateState
+    field.updateState = function(self)
+        updateState(self)
+        self.fieldState.stoneLevel = 1
     end
-    return result
 end
 
-test("plough's missed strips lose their spray, gain a stone level and don't need ploughing", function()
+test("a plough's field gets its sampled stone level and doesn't need ploughing", function()
     local world = setup()
-    addSoil()
-    world.groundShares[5] = 0.9
-    finished(world, job("plow"), 2)
-    for _, task in ipairs(world.tasks) do
-        local spray = setsOn(task, "sprayMap")
-        assertEquals(#spray, 1)
-        assertEquals(spray[1].value, 0, "spray type cleared")
-        assertTrue(spray[1].filters[1] == task.filters[1], "only on the pass's strips")
-        local plow = setsOn(task, "plowMap")
-        assertEquals(#plow, 1)
-        assertEquals(plow[1].value, 3, "plough level topped up")
-        assertTrue(plow[1].filters[1] == task.filters[1], "only on the pass's strips")
-        local stones = setsOn(task, "stoneMap")
-        assertEquals(#stones, 3, "mask value and the two levels below the top")
-        for i, from in ipairs({ 3, 2, 1 }) do
-            assertEquals(stones[i].filters[2].compare[1], DensityValueCompareType.EQUAL)
-            assertEquals(stones[i].filters[2].compare[2], from, "top first")
-            assertEquals(stones[i].value, from + 1, "one level more")
-            assertTrue(stones[i].filters[1] == task.filters[1], "only on the pass's strips")
-        end
-    end
+    addSoil(world)
+    local values = finished(world, job("plow"), 1)
+    assertEquals(values.setStoneLevel[1], 1, "the level read after the work, not before")
+    assertEquals(values.setPlowLevel[1], 3, "plough level topped up")
 end)
 
-test("cultivate's missed strips lose their spray and gain a stone level, plough level left alone", function()
+test("a cultivator's field gets its sampled stone level, plough level left alone", function()
     local world = setup()
-    addSoil()
-    world.groundShares[3] = 0.9
-    finished(world, job("cultivate"), 2)
-    for _, task in ipairs(world.tasks) do
-        assertEquals(#setsOn(task, "sprayMap"), 1)
-        assertEquals(#setsOn(task, "stoneMap"), 3)
-        assertEquals(#setsOn(task, "plowMap"), 0)
-    end
+    addSoil(world)
+    local soil = finished(world, job("cultivate"), 3)
+    assertEquals(soil.setStoneLevel[1], 1)
+    assertEquals(soil.setPlowLevel, nil)
 end)
 
 test("no stones with stones off, and no plough level without the plough counter", function()
     local world = setup()
-    addSoil(true, true)
-    finished(world, job("plow"), 2)
-    assertEquals(#setsOn(world.tasks[1], "stoneMap"), 0)
-    assertEquals(#setsOn(world.tasks[1], "plowMap"), 0)
-    assertEquals(#setsOn(world.tasks[1], "sprayMap"), 1)
+    addSoil(world, true, true)
+    local values = finished(world, job("plow"), 1)
+    assertEquals(values.setStoneLevel, nil)
+    assertEquals(values.setPlowLevel, nil)
+    assertEquals(values.setSprayType[1], FieldSprayType.NONE)
 end)
 
 -- A seeder's weeds: a crop that plants them gets the sparse start state on
@@ -567,7 +553,6 @@ test("a job that can't say how its field ends up leaves it as it is", function()
         local world = setup()
         assertEquals(TCFieldPreparation.finishField(theJob), false, theJob.jobType)
         assertEquals(#world.tasks, 0, theJob.jobType)
-        assertEquals(#world.refreshed, 0, theJob.jobType)
     end
 end)
 

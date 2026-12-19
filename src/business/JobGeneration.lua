@@ -1414,11 +1414,13 @@ function TheContractorJobGeneration.needsRolling(fieldState)
 end
 
 -- 209: whether a mulcher works this crop at this growth state and the
--- job's for it: harvested stubble of a crop that's cultivated in, or a
--- catch crop anywhere a mulcher takes it. Vanilla's mulcher
--- (FSDensityMapUtil.updateMulcherArea) works states 2 to the cut state,
--- leaving the mulched state, so a growing cash crop would be mulched too:
--- never offered.
+-- job's for it: harvested stubble or a withered crop of a crop that's
+-- cultivated in (as vanilla's plough and cultivate contracts take, Plow/
+-- CultivateMission.isAvailableForField: there's no vanilla mulch contract;
+-- withered added 2026-12-19), or a catch crop anywhere a mulcher takes it.
+-- Vanilla's mulcher (FSDensityMapUtil.updateMulcherArea) works states 2 to
+-- the cut state, leaving the mulched state, so a growing cash crop would
+-- be mulched too: never offered.
 function TheContractorJobGeneration.isMulchable(fruitType, growthState)
     if fruitType == nil or growthState == nil or fruitType.isCultivationAllowed == false or fruitType.cutState == nil or
         TheContractorJobGeneration.isGrass(fruitType.index) then
@@ -1430,7 +1432,8 @@ function TheContractorJobGeneration.isMulchable(fruitType, growthState)
     if fruitType:getIsCatchCrop() then
         return growthState >= 2 and growthState <= fruitType.cutState
     end
-    return growthState == fruitType.cutState
+    return growthState == fruitType.cutState or
+        (fruitType.getIsWithered ~= nil and fruitType:getIsWithered(growthState))
 end
 
 -- 209: whether a job's field is still one its type is offered for, the
@@ -1612,7 +1615,7 @@ function TheContractorJobGeneration:getWorkWindowStart(field, jobDef)
     if jobDef.cropDependent then
         local fieldState = field:getFieldState()
         local fruitType = g_fruitTypeManager:getFruitTypeByIndex(fieldState.fruitTypeIndex)
-        if fruitType == nil or not fruitType:getIsHarvestReady(fieldState.growthState) then
+        if fruitType == nil or not TCCropPrediction.isHarvestReadyState(fruitType, fieldState.growthState) then
             local prediction = TCCropPrediction.getEstimatedHarvestReadyDate(field)
             if prediction == nil then
                 return nil

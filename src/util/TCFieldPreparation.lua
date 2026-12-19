@@ -238,7 +238,9 @@ function TCFieldPreparation.isUsableAsFound(job, field)
     return doneShare <= maxShare, string.format("done %.1f%%", doneShare * 100)
 end
 
--- Bare ground (plow, cultivate, sow).
+-- Bare ground (plow, cultivate, sow). Every crop's plane cleared
+-- (clearCultivatedFruit, as a tillage tool clears them), never
+-- setFruit(UNKNOWN), which clears only wheat's.
 local function prepareGround(job, field)
     local groundType = TCFieldPreparation.GROUND_TYPE_BY_JOB_TYPE[job.jobType]
 
@@ -247,7 +249,7 @@ local function prepareGround(job, field)
     task:setWeedState(0)
     task:setGroundAngle(field:getAngle())
     task:clearHeight()
-    task:setFruit(FruitType.UNKNOWN, 0)
+    task:clearCultivatedFruit()
     task:setStoneLevel(0)
     task:setGroundType(groundType)
     g_fieldManager:addFieldUpdateTask(task, true)
@@ -412,7 +414,7 @@ function TCFieldPreparation.paintTrodden(field, area)
     task:clearHeight()
     task:setWeedState(0)
     task:setStoneLevel(0)
-    task:setFruit(FruitType.UNKNOWN, 0)
+    task:clearCultivatedFruit()
     task:setGroundType(FieldGroundType.ROLLED_SEEDBED)
     task:setGroundAngle(field:getAngle())
     task:setStubbleShredLevel(0)
@@ -432,7 +434,7 @@ function TCFieldPreparation.paintPloughed(field, area, angle)
     task:setField(field)
     task:setArea(area)
     task:clearHeight()
-    task:setFruit(FruitType.UNKNOWN, 0)
+    task:clearCultivatedFruit()
     task:setGroundType(FieldGroundType.PLOWED)
     task:setGroundAngle(angle)
     task:setStubbleShredLevel(0)
@@ -441,7 +443,10 @@ function TCFieldPreparation.paintPloughed(field, area, angle)
 end
 
 -- 143: a snapshot (snapshotField's) written back over the whole field. A
--- crop that no longer exists (the mod list changed) leaves no crop.
+-- crop that no longer exists (the mod list changed) leaves no crop. Every
+-- crop's plane is cleared first (a task clears before it sets its crop),
+-- as setFruit alone touches only its own crop's plane (wheat's for none),
+-- so what the day put there (a site's grass) can't stay on another.
 -- Server.
 function TCFieldPreparation.restoreField(field, snapshot)
     if field == nil or snapshot == nil then
@@ -461,6 +466,7 @@ function TCFieldPreparation.restoreField(field, snapshot)
     task:setField(field)
     task:setGroundAngle(field:getAngle())
     task:clearHeight()
+    task:clearCultivatedFruit()
     task:setFruit(fruitTypeIndex, growthState)
     task:setWeedState(snapshot.weedState)
     task:setStoneLevel(snapshot.stoneLevel)
@@ -1204,14 +1210,13 @@ local function finishCutCrop(task, job)
     return true
 end
 
--- The weeds a tillage tool leaves where it works, set over a finish pass's
--- strips: both tools clear them (FSDensityMapUtil.updateDestroyCommonArea's
--- removeWeedArea), then, on a save with weeds on, a cultivator sows the
--- weed system's sparse start state (not yet visible) where weeds aren't
--- blocked (setSparseWeedArea) and a plough blocks them (setWeedBlockingState).
--- Weeds and the blocking flag are set before the ground, so the pass's
--- ground filter still holds. "plow" or "cultivate".
-function TCFieldPreparation.finishTillageWeeds(task, tool, filter)
+-- The weeds a tillage tool leaves where it works, over the whole field
+-- (finishTillageSoil says why): both tools clear them (FSDensityMapUtil.
+-- updateDestroyCommonArea's removeWeedArea), then, on a save with weeds
+-- on, a cultivator sows the weed system's sparse start state (not yet
+-- visible) where weeds aren't blocked (setSparseWeedArea) and a plough
+-- blocks them (setWeedBlockingState). "plow" or "cultivate".
+function TCFieldPreparation.finishTillageWeeds(task, tool)
     local mission = g_currentMission
     local weedSystem = mission.weedSystem
     if weedSystem == nil or weedSystem.getMapHasWeed == nil or not weedSystem:getMapHasWeed() then
@@ -1229,7 +1234,7 @@ function TCFieldPreparation.finishTillageWeeds(task, tool, filter)
     end
     if tool == "plow" then
         task:setWeedState(0)
-        task:setValue(infoId, blockingFirst, blockingNum, blockingValue, filter)
+        task:setValue(infoId, blockingFirst, blockingNum, blockingValue)
         return
     end
     local weedMapId, weedFirst, weedNum = weedSystem:getDensityMapData()
@@ -1237,67 +1242,61 @@ function TCFieldPreparation.finishTillageWeeds(task, tool, filter)
     blocked:setValueCompareParams(DensityValueCompareType.EQUAL, blockingValue)
     local notBlocked = DensityMapFilter.new(infoId, blockingFirst, blockingNum)
     notBlocked:setValueCompareParams(DensityValueCompareType.NOTEQUAL, blockingValue)
-    task:setValue(weedMapId, weedFirst, weedNum, 0, filter, blocked)
-    task:setValue(weedMapId, weedFirst, weedNum, weedSystem:getSparseStartState(), filter, notBlocked)
+    task:setValue(weedMapId, weedFirst, weedNum, 0, blocked)
+    task:setValue(weedMapId, weedFirst, weedNum, weedSystem:getSparseStartState(), notBlocked)
 end
 
--- The rest of what a tillage tool leaves where it works, set over a finish
--- pass's strips (FSDensityMapUtil.updatePlowArea, updateCultivatorArea):
--- the spray type cleared (the spray level stays), a stone level more on a
--- save with stones on (addStoneArea: only where the ground wasn't worked
--- already, as the pass's strips aren't, and not on ground with no stones
--- to raise or at the top level), and, for a plough on a game with the
--- plough counter, the plough level topped up ("doesn't need ploughing").
--- Raw density writes, as a task writes its spray type and plough level
--- after its ground (FieldUpdateTask:prepare), when the pass's ground
--- filter no longer matches. A stone level is raised top first, so no
--- strip goes up twice. "plow" or "cultivate".
-function TCFieldPreparation.finishTillageSoil(task, tool, filter)
+-- The field's stone level as its state reads it (finishField reads the
+-- state first), on a save with stones on; nil otherwise.
+local function getSampledStoneLevel(job)
     local mission = g_currentMission
-    local fieldGroundSystem = mission.fieldGroundSystem
-    if FieldDensityMap.SPRAY_TYPE ~= nil then
-        local sprayMapId, sprayFirst, sprayNum = fieldGroundSystem:getDensityMapData(FieldDensityMap.SPRAY_TYPE)
-        if sprayMapId ~= nil then
-            task:setValue(sprayMapId, sprayFirst, sprayNum, 0, filter)
-        end
-    end
     local stoneSystem = mission.stoneSystem
-    if mission.missionInfo ~= nil and mission.missionInfo.stonesEnabled and stoneSystem ~= nil and
-        stoneSystem.getMapHasStones ~= nil and stoneSystem:getMapHasStones() then
-        local stoneMapId, stoneFirst, stoneNum = stoneSystem:getDensityMapData()
-        local _, maxValue = stoneSystem:getMinMaxValues()
-        local maskValue = stoneSystem:getMaskValue()
-        if stoneMapId ~= nil and maxValue ~= nil and maskValue ~= nil then
-            for value = maxValue - 1, maskValue, -1 do
-                local atLevel = DensityMapFilter.new(stoneMapId, stoneFirst, stoneNum)
-                atLevel:setValueCompareParams(DensityValueCompareType.EQUAL, value)
-                task:setValue(stoneMapId, stoneFirst, stoneNum, value + 1, filter, atLevel)
-            end
-        end
+    if mission.missionInfo == nil or not mission.missionInfo.stonesEnabled or stoneSystem == nil or
+        stoneSystem.getMapHasStones == nil or not stoneSystem:getMapHasStones() then
+        return nil
+    end
+    local field = g_fieldManager:getFieldById(job.fieldId)
+    local fieldState = field ~= nil and field.getFieldState ~= nil and field:getFieldState() or nil
+    if fieldState == nil or not fieldState.isValid then
+        return nil
+    end
+    return fieldState.stoneLevel
+end
+
+-- What a plough or cultivate contract leaves over the whole field, with no
+-- filter, as vanilla's PlowMission and CultivateMission finish theirs
+-- (getFieldFinishTask: the field state written back with no crop): no
+-- crop (every crop's plane cleared, clearCultivatedFruit, as the tools'
+-- own updateDestroyCommonArea does: vanilla's setFruit(UNKNOWN) clears only
+-- wheat's plane, and on Zielonka a harvested spinach crop, on another
+-- plane, stayed, 2026-12-19), the weeds the tool leaves (finishTillageWeeds), the spray type
+-- cleared (the spray level stays), the field's sampled stone level, and,
+-- for a plough on a game with the plough counter, the plough level topped
+-- up ("doesn't need ploughing"). On the strips the work reached these are
+-- what the tool left there already. 208 painted them only on the strips
+-- the work missed, under a ground filter, and in game only the ground
+-- landed (2026-12-19: the missed strips kept their harvested crop, still
+-- needed ploughing and had no stones), so only cultivate's ground keeps a
+-- filter (getTillagePasses). Spray level, lime and the rest aren't the
+-- tool's, so they keep their patchwork (finishField). "plow" or
+-- "cultivate".
+function TCFieldPreparation.finishTillageSoil(task, tool, job)
+    TCFieldPreparation.finishTillageWeeds(task, tool)
+    task:clearCultivatedFruit()
+    task:setSprayType(FieldSprayType.NONE)
+    local stoneLevel = getSampledStoneLevel(job)
+    if stoneLevel ~= nil then
+        task:setStoneLevel(stoneLevel)
     end
     if tool == "plow" and Platform ~= nil and Platform.gameplay ~= nil and Platform.gameplay.usePlowCounter and
         FieldDensityMap.PLOW_LEVEL ~= nil then
-        local plowMapId, plowFirst, plowNum = fieldGroundSystem:getDensityMapData(FieldDensityMap.PLOW_LEVEL)
-        local plowMax = fieldGroundSystem:getMaxValue(FieldDensityMap.PLOW_LEVEL)
-        if plowMapId ~= nil and plowMax ~= nil then
-            task:setValue(plowMapId, plowFirst, plowNum, plowMax, filter)
+        local plowMax = g_currentMission.fieldGroundSystem:getMaxValue(FieldDensityMap.PLOW_LEVEL)
+        if plowMax ~= nil then
+            task:setPlowLevel(plowMax)
         end
     end
 end
 
--- groundType: the ground left where the pass's filters say (208:
--- getTillagePasses' choice), else the job type's own. tool: the weeds and
--- soil it leaves (finishTillageWeeds, finishTillageSoil).
-local function finishGround(groundType, tool)
-    return function(task, _, pass)
-        local filter = pass ~= nil and pass.filters ~= nil and pass.filters[1] or nil
-        TCFieldPreparation.finishTillageWeeds(task, tool, filter)
-        TCFieldPreparation.finishTillageSoil(task, tool, filter)
-        task:setFruit(FruitType.UNKNOWN, 0)
-        task:setGroundType(pass ~= nil and pass.groundType or groundType)
-        return true
-    end
-end
 
 -- 208: the roller level a crop's seeder leaves (FSDensityMapUtil.
 -- updateSowingArea): the top level ("needs rolling") for a crop that needs
@@ -1337,22 +1336,25 @@ local function newGroundFilter(compareType, value1, value2)
     return filter
 end
 
--- 208: plough and cultivate finish only the ground their work didn't
--- reach (outside the job's done range: below it, then above it, as the
--- engine has no "not between"), with the done type that covers most of
--- the field, so the work's own (stubble tillage, seedbed) is kept.
+
+-- 208: cultivate's finish: the soil over the whole field first
+-- (finishTillageSoil), then the ground its work didn't reach (outside the
+-- job's done range: below it, then above it, as the engine has no "not
+-- between") given the done type that covers most of the field, so the
+-- work's own (stubble tillage, seedbed) is kept. A plough leaves only
+-- ploughed ground, so its finish is the one task over the whole field.
 local function getTillagePasses(job, field, defaultGroundType)
     local firstValue, lastValue, values = TCFieldPreparation.getDoneGroundValues(getJobDef(job))
     if firstValue == nil then
         return nil
     end
     local groundType = TCFieldPreparation.getMostWorkedGroundType(field, values) or defaultGroundType
-    local passes = {}
+    local passes = { { part = "soil" } }
     if firstValue > 0 then
-        table.insert(passes, { groundType = groundType,
+        table.insert(passes, { part = "ground", groundType = groundType,
             filters = { newGroundFilter(DensityValueCompareType.BETWEEN, 0, firstValue - 1) } })
     end
-    table.insert(passes, { groundType = groundType,
+    table.insert(passes, { part = "ground", groundType = groundType,
         filters = { newGroundFilter(DensityValueCompareType.GREATER, lastValue) } })
     return passes
 end
@@ -1492,8 +1494,22 @@ TCFieldPreparation.FINISHES = {
         end
         return true
     end,
-    plow = finishGround(FieldGroundType.PLOWED, "plow"),
-    cultivate = finishGround(FieldGroundType.CULTIVATED, "cultivate"),
+    -- 2026-12-19: one task over the whole field, as PlowMission's.
+    plow = function(task, job)
+        TCFieldPreparation.finishTillageSoil(task, "plow", job)
+        task:setGroundType(FieldGroundType.PLOWED)
+        return true
+    end,
+    -- 208: in getTillagePasses' parts: the soil over the whole field, then
+    -- the ground the work didn't reach.
+    cultivate = function(task, job, pass)
+        if pass ~= nil and pass.part == "ground" then
+            task:setGroundType(pass.groundType)
+        else
+            TCFieldPreparation.finishTillageSoil(task, "cultivate", job)
+        end
+        return true
+    end,
     fertilize = function(task, job)
         if job.startState == nil then
             return false
@@ -1543,6 +1559,9 @@ TCFieldPreparation.FINISHES = {
     -- 209: only the strips not yet mulched, which get the job's crop at its
     -- mulched state and the level a mulcher adds (a task sets its crop
     -- before its stubble-shred level, so the filter still holds for both).
+    -- A crop with no mulched state (every arable crop: only grass has one)
+    -- is cleared, as updateMulcherArea zeroes its type: setFruit at state 0
+    -- left the crop's type there (2026-12-19, canola read as canola).
     mulch = function(task, job)
         local fruitTypeIndex, fruitType = getJobCrop(job)
         if fruitType == nil then
@@ -1554,7 +1573,11 @@ TCFieldPreparation.FINISHES = {
         local unmulched = DensityMapFilter.new(mapId, firstChannel, numChannels)
         unmulched:setValueCompareParams(DensityValueCompareType.EQUAL, 0)
         task:addFilter(unmulched)
-        task:setFruit(fruitTypeIndex, fruitType.mulchedState or 0)
+        if (fruitType.mulchedState or 0) == 0 then
+            task:clearCultivatedFruit()
+        else
+            task:setFruit(fruitTypeIndex, fruitType.mulchedState)
+        end
         task:setStubbleShredLevel(1)
         return true
     end,
@@ -1565,9 +1588,6 @@ TCFieldPreparation.FINISHES = {
 -- (job, field) -> a list of passes ({ filters, ... } handed to the
 -- FINISHES entry), or nil when the job can't say.
 TCFieldPreparation.FINISH_PASSES = {
-    plow = function(job, field)
-        return getTillagePasses(job, field, FieldGroundType.PLOWED)
-    end,
     cultivate = function(job, field)
         return getTillagePasses(job, field, FieldGroundType.CULTIVATED)
     end,
@@ -1623,10 +1643,10 @@ end
 -- the rest (spray, lime, weeds, the ground's angle) keeps its own patchwork
 -- and windrows stay where they lie, except a mown or tedded crop's
 -- (CLEARS_WINDROW; tedding changes no ground state, only its windrows go).
--- 208: plough, cultivate and sow paint only the strips their work didn't
--- reach (FINISH_PASSES), so the worked ground keeps its own look; plough
--- and cultivate's strips get the weeds, spray, stones and plough level the
--- tools' own work leaves (finishTillageWeeds, finishTillageSoil).
+-- 208: cultivate and sow paint their ground only on the strips their work
+-- didn't reach (FINISH_PASSES), so the worked ground keeps its own look; a
+-- plough's and a cultivator's soil (crop, weeds, spray type, stones, plough
+-- level) goes over the whole field, as vanilla's (finishTillageSoil).
 -- The field's state is read again after, so the next offer sees it.
 -- 203: never the farm's own field: no offer ever goes there, the strips left
 -- are the player's to see to, and the field was never laid out even, so
@@ -1649,6 +1669,10 @@ function TCFieldPreparation.finishField(job)
     end
 
     if finish ~= nil then
+        -- The state read first, so a finish that takes a reading from it
+        -- (finishTillageSoil's stones) has today's, as vanilla's has its
+        -- last update's.
+        TCPrecisionFarming.updateFieldState(field)
         -- 208: in passes where the job type has them, else once over the
         -- whole field. Every task's built before any is applied, so a job
         -- that can't say leaves the field untouched.

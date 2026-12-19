@@ -87,6 +87,10 @@ function TheContractorCompany:applyCompanyCreation(farmId, name)
     if tc ~= nil and tc.Relationships ~= nil then
         tc.Relationships:reset(farmId)
     end
+    -- 225: nor any goodwill.
+    if tc ~= nil and tc.Goodwill ~= nil then
+        tc.Goodwill:reset(farmId)
+    end
 
     -- On an MP client this lands a round trip after the player confirmed
     -- the name, with the menu still open on the "create a company" state.

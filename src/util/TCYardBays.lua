@@ -116,6 +116,12 @@ function TCYardBays.getClaims()
             table.insert(claims, TCYardBays.makeArea(entry.x, entry.z, 0, 0, 0))
         end
     end
+    -- 225: a borrowed machine's spot, kept for it to come back to.
+    for _, loan in pairs(tc.Goodwill ~= nil and tc.Goodwill.loans or {}) do
+        if loan.x ~= nil and loan.z ~= nil then
+            table.insert(claims, TCYardBays.makeArea(loan.x, loan.z, 0, 0, 0))
+        end
+    end
     local jobs = tc.Jobs
     for _, farmJobs in pairs(jobs ~= nil and jobs.jobsByFarm or {}) do
         for _, job in pairs(farmJobs) do

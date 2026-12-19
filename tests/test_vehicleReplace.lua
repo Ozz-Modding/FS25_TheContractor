@@ -12,7 +12,7 @@ end
 
 local SUBSYSTEM_FILES = {
     "Job", "Jobs", "Cooldown", "Drivers", "Logbook", "Parking", "RandomEvents", "RepairContracts", "YardBales",
-    "YardHaul", "EmergencyRefuel", "AuctionSite", "BreedersPen", "ShowDealers",
+    "YardHaul", "EmergencyRefuel", "AuctionSite", "BreedersPen", "ShowDealers", "Goodwill",
 }
 
 local world, sent, subscriptions
@@ -167,6 +167,9 @@ local function setupHolders(combineId, headerId)
         { trailerIds = { combineId } } } })
     tc.ShowDealers = make("TheContractorShowDealers", { version = 0, stands = { { vehicleId = headerId },
         { vehicleId = combineId } } })
+    -- 225: a farmer's combine and header borrowed.
+    tc.Goodwill = make("TheContractorGoodwill", { loans = { [1] = { id = 1, vehicleId = combineId,
+        attachmentVehicleId = headerId } } })
 
     local slot = { farmId = 1 }
     slot[PlaceableTCParkingSlot.KEY] = { filter = PlaceableTCParkingSlot.newFilter({ "TRACTORSL" }, { combineId }) }
@@ -322,6 +325,8 @@ test("the reset combine stays on its harvest job, and everything else holding it
     assertEquals(tc.BreedersPen.breeders[1].trailerIds[1], 2, "another's untouched")
     assertEquals(tc.ShowDealers.stands[2].vehicleId, 50, "a dealer's tractor")
     assertEquals(tc.ShowDealers.stands[1].vehicleId, 2, "another stand's untouched")
+    assertEquals(tc.Goodwill.loans[1].vehicleId, 50, "a borrowed machine")
+    assertEquals(tc.Goodwill.loans[1].attachmentVehicleId, 2, "its header untouched")
 end)
 
 test("a hidden machine's copy is hidden again everywhere", function()

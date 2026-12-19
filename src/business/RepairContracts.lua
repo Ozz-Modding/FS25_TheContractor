@@ -1050,7 +1050,7 @@ function TheContractorRepairContracts:queueLoanArrival(farmId, jobId, farmer, ma
         isLoading = false,
     }
     table.insert(self.arrivals, entry)
-    TCLog.info("TheContractor: farm %d job %d: farmer #%d's %s to %s on its way", farmId, jobId, farmer.id,
+    TCLog.info("TheContractor: farm %d job %s: farmer #%d's %s to %s on its way", farmId, tostring(jobId), farmer.id,
         tostring(model.name), TheContractorRepairContracts.describeSpot(entry))
     return entry
 end
@@ -1421,8 +1421,9 @@ function TheContractorRepairContracts:retryArrival(entry, zone, reason)
     if entry.loan then
         -- 124: the farmer's own machine or nothing.
         if entry.attempts > TheContractorRepairContracts.PREPARE_RETRIES then
-            TCLog.info("TheContractor: farm %d job %d: farmer #%s's machine wouldn't load, dropped (%s)",
-                entry.farmId, entry.jobId, tostring(entry.farmerId), tostring(reason))
+            -- 225: a borrowed machine's has no job.
+            TCLog.info("TheContractor: farm %d job %s: farmer #%s's machine wouldn't load, dropped (%s)",
+                entry.farmId, tostring(entry.jobId), tostring(entry.farmerId), tostring(reason))
             removeFrom(self.arrivals, entry)
         end
         return

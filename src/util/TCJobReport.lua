@@ -131,7 +131,7 @@ function TCJobReport.collectField(generation, farmId, field, jobDef, typeRejecti
     if fruitType ~= nil then
         row.crop = fruitType.name
         row.growthState = fieldState.growthState
-        row.readyNow = fruitType:getIsHarvestReady(fieldState.growthState) == true
+        row.readyNow = TCCropPrediction.isHarvestReadyState(fruitType, fieldState.growthState) == true
         row.withered = fruitType.getIsWithered ~= nil and fruitType:getIsWithered(fieldState.growthState) == true
         row.nextGrowthState = TCJobReport.getNextGrowthState(fruitType, fieldState.growthState)
     end

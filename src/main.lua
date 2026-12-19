@@ -172,6 +172,7 @@ source(TheContractor.dir .. "src/gui/TCParkingSlotDialog.lua")
 source(TheContractor.dir .. "src/gui/TCJobDetailsDialog.lua")
 source(TheContractor.dir .. "src/gui/TCQuoteDialog.lua")
 source(TheContractor.dir .. "src/gui/TCAuctionLotDialog.lua")
+source(TheContractor.dir .. "src/gui/TCFarmerFleetDialog.lua")
 source(TheContractor.dir .. "src/gui/TCShowEntryDialog.lua")
 source(TheContractor.dir .. "src/gui/TCDevDialog.lua")
 source(TheContractor.dir .. "src/gui/TCFaceAgeDialog.lua")
@@ -238,6 +239,8 @@ source(TheContractor.dir .. "src/business/FarmerSplit.lua")
 source(TheContractor.dir .. "src/business/Farmers.lua")
 source(TheContractor.dir .. "src/business/FarmerFleet.lua")
 source(TheContractor.dir .. "src/business/Relationships.lua")
+source(TheContractor.dir .. "src/business/Goodwill.lua")
+source(TheContractor.dir .. "src/business/LendRequests.lua")
 source(TheContractor.dir .. "src/business/FarmerFavours.lua")
 source(TheContractor.dir .. "src/business/YardBales.lua")
 source(TheContractor.dir .. "src/business/YardHaul.lua")
@@ -366,6 +369,8 @@ source(TheContractor.dir .. "src/events/TCFarmerLandEvent.lua")
 source(TheContractor.dir .. "src/events/TCFarmerRetiredEvent.lua")
 source(TheContractor.dir .. "src/events/TCEditPersonEvent.lua")
 source(TheContractor.dir .. "src/events/TCFarmerFleetEvent.lua")
+source(TheContractor.dir .. "src/events/TCFarmerFleetStatusEvent.lua")
+source(TheContractor.dir .. "src/events/TCGoodwillEvent.lua")
 source(TheContractor.dir .. "src/events/TCEditFarmerMachineEvent.lua")
 source(TheContractor.dir .. "src/events/TCRelationshipChangedEvent.lua")
 source(TheContractor.dir .. "src/events/TCYardBalesKitEvent.lua")
@@ -526,6 +531,12 @@ function TheContractor:loadMap()
     self.YardTalk = TheContractorYardTalk.new()
     -- 129: complaints, and word getting round.
     self.Relationships:registerMessageKinds(self.Inbox)
+    -- 225: goodwill with each farmer, and borrowing their machines.
+    self.Goodwill = TheContractorGoodwill.new()
+    self.Goodwill:registerMessageKinds(self.Inbox)
+    -- 227: a farmer asking to borrow one of the farm's machines.
+    self.LendRequests = TheContractorLendRequests.new()
+    self.LendRequests:register(self.RandomEvents, self.Inbox)
     -- 204: an own-field job posted to the other companies.
     TCOwnJobPosting.registerMessageKinds(self.Inbox)
     -- 116: a farmer asking for a new part fitted to their own machine
@@ -685,6 +696,8 @@ function TheContractor:loadMap()
     TCQuoteDialog.register()
     -- 138: an auction lot's card.
     TCAuctionLotDialog.register()
+    -- 228: a farmer's fleet.
+    TCFarmerFleetDialog.register()
     -- 167: the show's entry form.
     TCShowEntryDialog.register()
     -- tcDebug dev: the testing dialog (jobs, the hitch test).
@@ -762,6 +775,8 @@ function TheContractor:loadMap()
     self.AuctionSale:startListening()
     -- 113: relationships drift back towards neutral (server).
     self.Relationships:startPeriodTick()
+    -- 225: goodwill each month, loans each day (server).
+    self.Goodwill:startListening()
 
     -- Console commands: each subsystem registers its own (see TCConsole).
     TCConsole.reset()
@@ -820,6 +835,7 @@ function TheContractor:loadMap()
     -- 110: tcFarmer list, with 109's preview.
     TheContractorFarmers.registerConsoleCommands()
     TheContractorRelationships.registerConsoleCommands()
+    TheContractorGoodwill.registerConsoleCommands()
     TheContractorYardTalk.registerConsoleCommands()
     TCDevDialog.registerConsoleCommands()
     TCFaceAgeDialog.registerConsoleCommands()
@@ -893,6 +909,9 @@ function TheContractor:loadFromXMLFile()
     self.Yards:loadFromXMLFile(xmlFile)
     self.Farmers:loadFromXMLFile(xmlFile)
     self.Relationships:loadFromXMLFile(xmlFile)
+    -- 225: after the relationships, which an older save's goodwill is seeded from.
+    self.Goodwill:loadFromXMLFile(xmlFile)
+    self.Goodwill:seedFromRelationships()
     self.YardTalk:loadFromXMLFile(xmlFile)
     self.FarmerLandChanges:loadFromXMLFile(xmlFile)
     self.AuctionSite:loadFromXMLFile(xmlFile)
@@ -934,6 +953,8 @@ function TheContractor:resolveSavedVehicles()
     -- 086: the machines in parking slots' filters.
     TCParking.resolveSavedVehicles()
     self.Theft:resolveSavedVehicles()
+    -- 227: a machine lent to a farmer.
+    self.LendRequests:resolveSavedVehicles()
     self.CourtesyVehicle:resolveSavedVehicles()
     self.RoadAccident:resolveSavedVehicles()
     self.TippedTrailer:resolveSavedVehicles()
@@ -943,6 +964,8 @@ function TheContractor:resolveSavedVehicles()
     self.YardBales:resolveSavedVehicles()
     -- 126: likewise, a farmer's trailer.
     self.YardHaul:resolveSavedVehicles()
+    -- 225: likewise, a borrowed machine.
+    self.Goodwill:resolveSavedVehicles()
     -- 127: likewise, a farmer's machine run dry.
     self.EmergencyRefuel:resolveSavedVehicles()
     -- 135: an auction site's lots.
@@ -1014,6 +1037,7 @@ function TheContractor:saveToXmlFile()
     tc.Yards:saveToXmlFile(xmlFile)
     tc.Farmers:saveToXmlFile(xmlFile)
     tc.Relationships:saveToXmlFile(xmlFile)
+    tc.Goodwill:saveToXmlFile(xmlFile)
     tc.YardTalk:saveToXmlFile(xmlFile)
     tc.FarmerLandChanges:saveToXmlFile(xmlFile)
     tc.AuctionSite:saveToXmlFile(xmlFile)
@@ -1193,6 +1217,9 @@ function TheContractor:deleteMap()
     if self.Relationships ~= nil then
         self.Relationships:stopPeriodTick()
     end
+    if self.Goodwill ~= nil then
+        self.Goodwill:stopListening()
+    end
 
     if self.InboxHUD ~= nil then
         self.InboxHUD:delete()
@@ -1369,6 +1396,10 @@ function TheContractor:update(dt)
     -- 126: finished jobs' trailers going home (server).
     if self.YardHaul ~= nil then
         self.YardHaul:update(dt)
+    end
+    -- 225: borrowed machines collected, returned or fetched (server).
+    if self.Goodwill ~= nil then
+        self.Goodwill:update(dt)
     end
     -- 127: finished refuels' machines going home (server).
     if self.EmergencyRefuel ~= nil then

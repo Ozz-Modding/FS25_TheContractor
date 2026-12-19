@@ -499,6 +499,8 @@
 		<text name="finance_tcWages" text="Personeelslonen" />
 		<text name="tc_moneyType_agency" text="Uitzendkrachten" />
 		<text name="finance_tcAgency" text="Uitzendkrachten" />
+		<text name="tc_moneyType_borrowing" text="Geleende machines"/>
+		<text name="finance_tcBorrowing" text="Geleende machines"/>
 		<text name="tc_moneyType_jobPayout" text="Opdrachtbetalingen" />
 		<text name="finance_tcJobPayout" text="Opdrachtbetalingen" />
 		<text name="tc_moneyType_contractWork" text="Loonwerk" />
@@ -565,12 +567,8 @@
 		<text name="tc_people_detailRelationship" text="Relatie" />
 		<text name="tc_fleet_machinesButton" text="Machines" />
 		<text name="tc_fleet_machinesTitle" text="Machines" />
-		<text name="tc_fleet_machinesPrompt" text="Machines van %s. Kies er een om het model te veranderen." />
 		<text name="tc_fleet_modelsPrompt" text="Kies een model voor %s's %s." />
 		<text name="tc_fleet_modelCurrent" text="%s (huidig)" />
-		<text name="tc_fleet_machineLine" text="%s: %s" />
-		<text name="tc_fleet_detailsHeading" text="Machines" />
-		<text name="tc_fleet_none" text="Geen" />
 		<text name="tc_fleet_noModels" text="De winkel heeft geen modellen voor een %s." />
 		<text name="tc_fleet_attachmentRepicked" text="Het oude model paste niet op de %s, dus de %s is nu een %s." />
 		<text name="tc_fleet_refused_noCompany" text="Alleen een boerderij met een bedrijf kan de machines van een boer veranderen." />
@@ -593,6 +591,56 @@
 		<text name="tc_fleet_role_plough" text="Ploeg" />
 		<text name="tc_fleet_role_cultivator" text="Cultivator" />
 		<text name="tc_fleet_role_seedDrill" text="Zaaimachine" />
+		<text name="tc_people_detailMachines" text="Machines"/>
+		<text name="tc_people_detailGoodwill" text="Goodwill"/>
+		<text name="tc_fleetDialog_title" text="Machines van %s"/>
+		<text name="tc_fleetDialog_out" text="Weg"/>
+		<text name="tc_fleetDialog_available" text="Beschikbaar"/>
+		<text name="tc_fleetDialog_checking" text="Controleren..."/>
+		<text name="tc_fleetDialog_on" text="Op"/>
+		<text name="tc_fleetDialog_with" text="Met"/>
+		<text name="tc_fleetDialog_role" text="Rol"/>
+		<text name="tc_fleetDialog_status" text="Status"/>
+		<text name="tc_fleetDialog_specs" text="Specificaties"/>
+		<text name="tc_fleetDialog_change" text="Model wijzigen"/>
+		<text name="tc_fleetDialog_borrow" text="Lenen"/>
+		<text name="tc_fleetDialog_borrowed" text="Geleend"/>
+		<text name="tc_fleetDialog_dueBack" text="Terug op"/>
+		<text name="tc_fleetDialog_goodwill" text="Jouw goodwill"/>
+		<text name="tc_goodwill_balanceNeighbour" text="%s, buur"/>
+		<text name="tc_goodwill_dayOne" text="%s dag: %s goodwill, terug op %s"/>
+		<text name="tc_goodwill_dayMany" text="%s dagen: %s goodwill, terug op %s"/>
+		<text name="tc_goodwill_daysPrompt" text="Hoe lang wil je de machine van %s (%s) lenen? Je hebt %s goodwill bij die persoon."/>
+		<text name="tc_goodwill_agreed" text="Afgesproken: de %s voor %s goodwill, terug vóór het einde van %s. Je krijgt een bericht als hij klaarstaat."/>
+		<text name="tc_goodwill_refused_noCompany" text="Alleen een boerderij met een bedrijf kan machines van een boer lenen."/>
+		<text name="tc_goodwill_refused_notFarmer" text="Alleen machines van een boer kunnen worden geleend."/>
+		<text name="tc_goodwill_refused_noMachine" text="Die machine is er niet meer."/>
+		<text name="tc_goodwill_refused_notBorrowable" text="Dat wordt niet los uitgeleend: het hoort bij de machine waar het op gaat."/>
+		<text name="tc_goodwill_refused_machineOut" text="Die machine is nu weg. Probeer het opnieuw als hij terug is."/>
+		<text name="tc_goodwill_refused_relationship" text="Je krijgt niets te leen zolang jullie relatie onder Neutraal is."/>
+		<text name="tc_goodwill_refused_days" text="Zo veel dagen wordt hij niet uitgeleend."/>
+		<text name="tc_goodwill_refused_goodwill" text="Een dag kost %s goodwill en je hebt er %s."/>
+		<text name="tc_goodwill_refused_goodwillNow" text="Je hebt daar niet meer genoeg goodwill voor."/>
+		<text name="tc_goodwill_refused_noSpot" text="Er is nu geen plek om hem voor je neer te zetten. Probeer het later."/>
+		<text name="tc_goodwill_placeYard" text="op het erf"/>
+		<text name="tc_goodwill_placeField" text="op veld %s"/>
+		<text name="tc_goodwill_mapName" text="Plek van de geleende machine"/>
+		<text name="tc_goodwill_ready_title" text="Klaar om op te halen"/>
+		<text name="tc_goodwill_ready_body" text="De machine van %s (%s) staat %s voor je klaar. Breng hem vóór het einde van %s terug naar dezelfde plek."/>
+		<text name="tc_goodwill_dueTomorrow_title" text="Morgen terug"/>
+		<text name="tc_goodwill_dueTomorrow_body" text="%s wil de machine (%s) morgen aan het eind van de dag terug. Zet hem %s."/>
+		<text name="tc_goodwill_dueToday_title" text="Vandaag terug"/>
+		<text name="tc_goodwill_dueToday_body" text="%s wil de machine (%s) vandaag aan het eind van de dag terug. Zet hem %s."/>
+		<text name="tc_goodwill_late_title" text="Te laat"/>
+		<text name="tc_goodwill_late_body" text="De machine van %s (%s) is %s dag(en) te laat, wat je elke dag goodwill en vertrouwen kost. Is hij over %s dag(en) niet terug, dan wordt hij opgehaald. Zet hem %s."/>
+		<text name="tc_goodwill_returned_title" text="Machine teruggebracht"/>
+		<text name="tc_goodwill_returned_body" text="Je hebt de machine van %s (%s) teruggebracht. De gebruikte brandstof kostte %s."/>
+		<text name="tc_goodwill_unused_title" text="Machine teruggenomen"/>
+		<text name="tc_goodwill_unused_body" text="Je hebt de machine van %s (%s) nooit opgehaald, dus is hij teruggenomen."/>
+		<text name="tc_goodwill_fetched_title" text="Machine opgehaald"/>
+		<text name="tc_goodwill_fetched_body" text="%s heeft de machine (%s) zelf opgehaald. De brandstof en de moeite kostten je %s, en al je goodwill bij die persoon."/>
+		<text name="tc_goodwill_cancelled_title" text="Lening afgeblazen"/>
+		<text name="tc_goodwill_cancelled_body" text="%s kon de machine (%s) niet op tijd klaarzetten, dus de lening gaat niet door en je krijgt je goodwill terug."/>
 		<text name="tc_people_noteFallenOut" text="Ze hebben ruzie met je, dus bieden ze je voorlopig geen werk aan. Het herstelt zich elke maand een beetje." />
 		<text name="tc_relationship_excellent" text="Uitstekend" />
 		<text name="tc_relationship_good" text="Goed" />
@@ -2481,6 +2529,17 @@
 		<text name="tc_logbook_role_player" text="Bestuurd door" />
 		<text name="tc_logbook_aPlayer" text="Een speler" />
 		<text name="tc_logbook_stolen" text="Gestolen" />
+		<text name="tc_lendRequest_eventName" text="Een boer leent een machine"/>
+		<text name="tc_lendRequest_askTitle" text="%s vraagt een machine te lenen"/>
+		<text name="tc_lendRequest_askBody" text="Met %s. Mag ik je machine (%s) een paar dagen lenen? Ik pas er goed op en breng hem terug als ik klaar ben."/>
+		<text name="tc_lendRequest_lendButton" text="Uitlenen"/>
+		<text name="tc_lendRequest_lentTitle" text="Machine uitgeleend"/>
+		<text name="tc_lendRequest_lentBody" text="%s heeft je machine (%s) opgehaald en brengt hem terug op %s."/>
+		<text name="tc_lendRequest_notFreeTitle" text="Machine niet vrij"/>
+		<text name="tc_lendRequest_notFreeBody" text="%s vraagt het iemand anders: je machine (%s) is niet meer vrij."/>
+		<text name="tc_lendRequest_returnedTitle" text="Machine terug"/>
+		<text name="tc_lendRequest_returnedBody" text="%s heeft je machine (%s) teruggebracht, met dank."/>
+		<text name="tc_logbook_lent" text="Uitgeleend"/>
 		<text name="tc_logbook_recoveredChip" text="Teruggevonden" />
 		<text name="tc_logbook_machine" text="Machine" />
 		<text name="tc_logbook_usedBy" text="Gebruikt door" />
@@ -2649,7 +2708,7 @@
 		<text name="tc_help_settings_5" text="Typ tcHelp in de ontwikkelaarsconsole voor de commando's van de mod om je spel aan te passen. Deze staan vermeld in de documentatie van de mod." />
 		<text name="tc_help_cat_jobs" text="Opdrachten" />
 		<text name="tc_help_jobTypes_title" text="Soorten werk" />
-		<text name="tc_help_jobTypes_1" text="Aanbiedingen omvatten al het veldwerk van het basisspel: oogsten, maaien, schudden, balen persen, inpakken, cultiveren, ploegen, zaaien en planten, bemesten, herbicide spuiten, wieden, schoffelen, stenen rapen, kalk strooien, rollen en klepelen. Rollen wordt aangeboden op een pas gezaaid gewas, voordat het opkomt, en klepelen op stoppels na een oogst of op een vanggewas. De eigen grassen van een kaart, zoals alfalfa en klaver, worden gemaaid, geschud en gebalen zoals gras, nooit geoogst." />
+		<text name="tc_help_jobTypes_1" text="Aanbiedingen omvatten al het veldwerk van het basisspel: oogsten, maaien, schudden, balen persen, inpakken, cultiveren, ploegen, zaaien en planten, bemesten, herbicide spuiten, wieden, schoffelen, stenen rapen, kalk strooien, rollen en klepelen. Rollen wordt aangeboden op een pas gezaaid gewas, voordat het opkomt, en klepelen op stoppels na een oogst, op een verdord gewas of op een vanggewas. De eigen grassen van een kaart, zoals alfalfa en klaver, worden gemaaid, geschud en gebalen zoals gras, nooit geoogst." />
 		<text name="tc_help_jobTypes_2_title" text="Oogsten en vervoeren" />
 		<text name="tc_help_jobTypes_2" text="De oogst behoort toe aan de klant en moet het in de aanbieding genoemde verkooppunt bereiken (als uw boerderij daar niet kan lossen, of als het alleen voor de sier is, wordt de oogst naar het best betalende verkooppunt gebracht). Er zijn twee werknemers nodig, één voor de oogst en één voor het transport, of u kunt alles zelf doen. De oogst kan nergens anders dan daar worden gelost." />
 		<text name="tc_help_jobTypes_3_title" text="Balen" />
@@ -2889,7 +2948,7 @@
 		<text name="tc_help_people_title" text="Tabblad Mensen" />
 		<text name="tc_help_people_1" text="Het land dat u niet bezit, behoort toe aan de boeren in het gebied, en uw werk komt van hen. In het overzicht 'Anderen' op het tabblad Mensen worden zij en de lokale ambtenaar weergegeven." />
 		<text name="tc_help_people_2_title" text="De boeren" />
-		<text name="tc_help_people_2" text="Elke boer heeft zijn eigen akkers en misschien een erf, en in het overzicht wordt getoond wat u voor hen hebt gedaan, wat ze hebben betaald en wat ze van u vinden. Wanneer u land koopt of verkoopt, wordt het overgedragen aan een nabijgelegen boer of komt het erbij." />
+		<text name="tc_help_people_2" text="Elke boer heeft zijn eigen akkers en misschien een erf, en in het overzicht wordt getoond wat u voor hen hebt gedaan, wat ze hebben betaald en wat ze van u vinden. Wanneer u land koopt of verkoopt, wordt het overgedragen aan een nabijgelegen boer of komt het erbij. Ze hebben ook hun eigen machines: trekkers, een maaidorser en een aanhanger, een cultivator en een zaaimachine, vaak een ploeg, en een maaier, schudder, hark en balenpers als ze gras telen." />
 		<text name="tc_help_people_3_title" text="De lokale ambtenaar" />
 		<text name="tc_help_people_3" text="Werkzaamheden die niet tot de taken van een boer behoren, zoals het opruimen van omgevallen bomen of het dumpen van afval langs de weg, vallen onder de verantwoordelijkheid van de lokale ambtenaar." />
 		<text name="tc_help_people_4_title" text="Bewerken" />
@@ -2904,6 +2963,16 @@
 		<text name="tc_help_relationships_3" text="Een boer die ruzie met je heeft, biedt niets aan totdat het weer goed is, een beetje elke maand. Ze vertellen het ook aan de buren: de buren denken minder van je, en dat geldt ook voor de handel." />
 		<text name="tc_help_relationships_4_title" text="Klachten" />
 		<text name="tc_help_relationships_4" text="Na een mislukte of slechte klus waar ze ontevreden over zijn, kan een boer klagen. Het is een waarschuwing: stel ze nog een keer teleur en je kunt ze kwijtraken." />
+		<text name="tc_help_goodwill_title" text="Goodwill"/>
+		<text name="tc_help_goodwill_1" text="Goodwill is wat een boer voor je wil doen dankzij jullie zaken, los van jullie relatie. Het tabblad Personen toont de jouwe bij elke boer."/>
+		<text name="tc_help_goodwill_2_title" text="Goodwill verdienen"/>
+		<text name="tc_help_goodwill_2" text="Je verdient goodwill zolang je relatie met een boer Goed of Uitstekend is: wat elke maand, meer bij Uitstekend, en meer voor elke voltooide klus en elke gunst. Een buur, wiens land dicht bij het jouwe ligt, geeft meer. Het groeit tot 100."/>
+		<text name="tc_help_goodwill_3_title" text="Een machine lenen"/>
+		<text name="tc_help_goodwill_3" text="Open bij Personen de Machines van een boer, markeer een machine, kies Lenen en het aantal dagen. Elke dag kost goodwill, meer voor grotere machines en minder bij een buur, en je kunt het uitgeven bij een relatie van Neutraal of beter. De machine staat klaar op het erf of op een van hun velden. Gebruik hem als je eigen machine en zet hem vóór het einde van de laatste dag terug waar je hem vond. Je betaalt alleen de gebruikte brandstof. Met 'Toon op kaart' in de berichten zie je waar hij staat."/>
+		<text name="tc_help_goodwill_4_title" text="Te laat terug"/>
+		<text name="tc_help_goodwill_4" text="Elke dag te laat kost goodwill en wat vertrouwen, en je krijgt elke dag een herinnering. Na drie dagen komen ze hem zelf halen: je verliest al je goodwill, het vertrouwen krijgt een flinke deuk en je betaalt voor de moeite."/>
+		<text name="tc_help_goodwill_5_title" text="Een machine uitlenen"/>
+		<text name="tc_help_goodwill_5" text="Af en toe vraagt een boer met wie je een goede of uitstekende band hebt om een van je machines te lenen, een die bij het seizoen past. Leen je hem uit, dan is hij een tijdje weg: je kunt hem niet gebruiken of verkopen tot hij terug is, met wat brandstof minder. Je krijgt er goodwill en wat meer vertrouwen voor terug. Nee zeggen kost niets."/>
 		<text name="tc_help_farmerYards_title" text="Boerenerven" />
 		<text name="tc_help_farmerYards_1" text="Boerderijen op de kaart die geen enkele speler bezit, zijn boerenerven, afgebakend vanuit hun gebouwen. Overdag staat een boer in zijn erf." />
 		<text name="tc_help_farmerYards_2_title" text="Een erf instellen" />

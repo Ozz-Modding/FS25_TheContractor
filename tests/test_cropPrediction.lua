@@ -5,7 +5,7 @@
 
 local TODAY = 100
 
-local function setup(state)
+local function setup(state, preparable)
     local world = stubs.install()
     Environment = { PERIODS_IN_YEAR = 12 }
     GrowthMode = { DAILY = 1, SEASONAL = 2, DISABLED = 3 }
@@ -25,6 +25,9 @@ local function setup(state)
     local crop = {
         index = 1,
         getIsHarvestReady = function(_, growthState) return growthState == 3 end,
+        -- Sugar beet's and potatoes' foliage state (vanilla's "Remove
+        -- Foliage"), ripe before it's ever "ready": topping makes it so.
+        getIsPreparable = function(_, growthState) return preparable == growthState end,
         getSeasonalGrowthData = function()
             return {
                 periods = {
@@ -61,4 +64,16 @@ test("today's answer is the field as it is", function()
     local field = setup(3)
     assertTrue(TCCropPrediction.isHarvestReadyOnDay(field, TODAY), "ripe now")
     assertTrue(TCCropPrediction.isHarvestReadyOnDay(field, 102), "month 5 keeps it")
+end)
+
+test("a crop still to have its foliage removed is ready for harvest", function()
+    local field = setup(2, 2)
+    assertTrue(TCCropPrediction.isHarvestReadyOnDay(field, TODAY), "topping state today")
+    assertEquals(nil, TCCropPrediction.getEstimatedHarvestReadyDate(field), "no wait to predict")
+end)
+
+test("a crop that grows into its foliage state is predicted ready then", function()
+    local field = setup(1, 2)
+    local prediction = TCCropPrediction.getEstimatedHarvestReadyDate(field)
+    assertEquals(102, prediction and prediction.absoluteDay, "month 5 grows it to its foliage state")
 end)

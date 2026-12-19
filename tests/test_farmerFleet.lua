@@ -18,11 +18,15 @@ local function setup()
     world.xmlFiles = {}
     loadXMLFile = function(_, filename) return world.xmlFiles[filename] end
     delete = function() end
-    function world:addItem(xml, category, specs, combinations, jointTypes)
+    -- fileKeys (226): more of the model's file, key -> value.
+    function world:addItem(xml, category, specs, combinations, jointTypes, fileKeys)
         local item = { xmlFilename = xml, categoryName = category, categoryNames = { category }, name = xml,
             specs = { combinations = {} }, specializations = specs }
         jointTypes = jointTypes or (specs ~= nil and specs.trailer ~= nil and { "trailer" }) or {}
         local file = {}
+        for key, value in pairs(fileKeys or {}) do
+            file[key] = value
+        end
         for i, jointType in ipairs(jointTypes) do
             file[string.format("vehicle.attachable.inputAttacherJoints.inputAttacherJoint(%d)#jointType", i - 1)] =
                 jointType
@@ -80,6 +84,16 @@ local function setup()
         self.land[id] = { id = id, acres = acres, ownerFarmId = 0 }
         return { id = id, name = "Farmer " .. id, isOfficial = false, farmlandIds = { id },
             yardFarmlandId = yardFarmlandId, machines = machines }
+    end
+    -- 226: a seed drill hitched by jointType, with seedCapacity of its own.
+    function world:addDrill(xml, jointType, seedCapacity, specs)
+        local prefix = "vehicle.fillUnit.fillUnitConfigurations.fillUnitConfiguration(0).fillUnits.fillUnit"
+        return self:addItem(xml, "SEEDERS", specs or { sowingMachine = true }, nil, { jointType }, {
+            [prefix .. "(0)#fillTypes"] = "seeds",
+            [prefix .. "(0)#capacity"] = seedCapacity,
+            [prefix .. "(1)#fillTypes"] = "fertilizer",
+            [prefix .. "(1)#capacity"] = 2000,
+        })
     end
     return world
 end
@@ -155,7 +169,7 @@ test("135: implements by what they do, a drill before a cultivator, and never in
     world:addItem("baler.xml", "BALERS", { baler = true, pickup = true })
     world:addItem("plough.xml", "PLOWS", { plow = true })
     world:addItem("cultivator.xml", "CULTIVATORS", { cultivator = true })
-    world:addItem("drill.xml", "SEEDERS", { sowingMachine = true, cultivator = true })
+    world:addDrill("drill.xml", "implement", 3000, { sowingMachine = true, cultivator = true })
     world:addItem("potatoPlanter.xml", "POTATOPLANTERS", { sowingMachine = true })
     local catalog = TheContractorFarmerFleet.buildCatalog()
     local ROLE = TheContractorFarmerFleet.ROLE
@@ -170,14 +184,6 @@ test("135: implements by what they do, a drill before a cultivator, and never in
     assertEquals(only(ROLE.PLOUGH), "plough.xml")
     assertEquals(only(ROLE.CULTIVATOR), "cultivator.xml", "not the drill")
     assertEquals(only(ROLE.SEED_DRILL), "drill.xml", "not the planter")
-
-    local farmer = world:addFarmer(1, 80, 1, nil)
-    TheContractorFarmerFleet.ensureFleet(farmer, catalog, true, 80, math.random)
-    local counts = countRoles(farmer)
-    for _, role in ipairs({ ROLE.MOWER, ROLE.TEDDER, ROLE.RAKE, ROLE.BALER, ROLE.PLOUGH, ROLE.CULTIVATOR,
-        ROLE.SEED_DRILL }) do
-        assertEquals(counts[role], nil, role)
-    end
 end)
 
 test("a corn header does when there's no grain header", function()
@@ -840,4 +846,307 @@ test("125: on the live map, a grab out on a job is left, then changed once it's 
     assertEquals(fork.xmlFilename, "telehandlerBaleFork.xml")
     assertEquals(#world.events, 1)
     assertEquals(world.events[1].personId, 1)
+end)
+
+-- 226: implements in the fleets -------------------------------------------------------------
+
+-- addStore's, a medium tractor of 150 hp, and one of each implement that it
+-- can pull (needing power) and a second, too heavy for it, of some.
+local function addImplements(world)
+    local function needs(item, hp)
+        item.specs.neededPower = { base = hp, config = {} }
+        return item
+    end
+    for _, item in ipairs(world.items) do
+        if item.xmlFilename == "medium.xml" then
+            item.specs.power = 150
+        end
+    end
+    needs(world:addItem("cultivator.xml", "CULTIVATORS", { cultivator = true }, nil, { "implement" }), 120)
+    needs(world:addItem("bigCultivator.xml", "CULTIVATORS", { cultivator = true }, nil, { "implement" }), 300)
+    needs(world:addDrill("drill.xml", "implement", 3000), 140)
+    needs(world:addItem("plough.xml", "PLOWS", { plow = true }, nil, { "implement" }), 100)
+    world:addItem("mower.xml", "MOWERS", { mower = true }, nil, { "implement" })
+    world:addItem("tedder.xml", "TEDDERS", { tedder = true }, nil, { "implement" })
+    world:addItem("rake.xml", "WINDROWERS", { windrower = true }, nil, { "implement" })
+    needs(world:addItem("baler.xml", "BALERS", { baler = true }, nil, { "trailer" }), 90)
+end
+
+local function addImplementStore(world)
+    addStore(world)
+    addImplements(world)
+end
+
+local TILLAGE = { "cultivator", "seedDrill", "plough" }
+local GRASS = { "mower", "tedder", "rake", "baler" }
+
+test("226: every farmer a cultivator and a drill, and about half a plough, rolled once", function()
+    local world = setup()
+    addImplementStore(world)
+    local catalog = TheContractorFarmerFleet.buildCatalog()
+    local lucky, unlucky = world:addFarmer(1, 40), world:addFarmer(2, 40)
+    TheContractorFarmerFleet.ensureFleets({ lucky }, world.land, catalog, always(0.1))
+    TheContractorFarmerFleet.ensureFleets({ unlucky }, world.land, catalog, always(0.9))
+    assertEquals(countRoles(lucky).cultivator, 1)
+    assertEquals(countRoles(lucky).seedDrill, 1)
+    assertEquals(countRoles(lucky).plough, 1)
+    assertEquals(countRoles(unlucky).cultivator, 1)
+    assertEquals(countRoles(unlucky).seedDrill, 1)
+    assertEquals(countRoles(unlucky).plough, nil)
+    for _, role in ipairs(GRASS) do
+        assertEquals(countRoles(lucky)[role], nil, "no grass: " .. role)
+    end
+
+    -- Rolled once: a farmer without one never gets one later.
+    assertEquals(TheContractorFarmerFleet.ensureFleets({ unlucky }, world.land, catalog, always(0.1)), 0)
+    assertEquals(countRoles(unlucky).plough, nil)
+end)
+
+test("226: the grass kit for a farmer with grass, gained when they sow it and kept after", function()
+    local world = setup()
+    addImplementStore(world)
+    local catalog = TheContractorFarmerFleet.buildCatalog()
+    local farmer = world:addFarmer(1, 40)
+    TheContractorFarmerFleet.ensureFleets({ farmer }, world.land, catalog, always(0.9), nil, {})
+    assertEquals(countRoles(farmer).mower, nil)
+
+    assertEquals(TheContractorFarmerFleet.ensureFleets({ farmer }, world.land, catalog, always(0.9), nil,
+        { [1] = true }), 4)
+    for _, role in ipairs(GRASS) do
+        assertEquals(countRoles(farmer)[role], 1, role)
+    end
+
+    assertEquals(TheContractorFarmerFleet.ensureFleets({ farmer }, world.land, catalog, always(0.9), nil, {}), 0,
+        "kept once the grass is gone")
+    assertEquals(countRoles(farmer).baler, 1)
+end)
+
+test("226: the farmers with grass on a field of theirs, a map's own grasses too", function()
+    local world = setup()
+    local GRASS_INDEX, CLOVER_INDEX, WHEAT_INDEX = 1, 2, 3
+    TheContractorJobGeneration = {
+        isGrass = function(index) return index == GRASS_INDEX or index == CLOVER_INDEX end,
+    }
+    local function field(farmlandId, fruitTypeIndex)
+        return {
+            getFarmland = function() return { getId = function() return farmlandId end } end,
+            getFieldState = function() return { fruitTypeIndex = fruitTypeIndex } end,
+        }
+    end
+    g_fieldManager = {
+        getFields = function()
+            return { field(10, WHEAT_INDEX), field(11, CLOVER_INDEX), field(20, WHEAT_INDEX), field(30, GRASS_INDEX) }
+        end,
+    }
+    local farmers = {
+        { id = 1, farmlandIds = { 10, 11 } },
+        { id = 2, farmlandIds = { 20 } },
+    }
+    local ids = TheContractorFarmerFleet.getGrassFarmerIds(farmers)
+    assertEquals(ids[1], true, "clover counts")
+    assertEquals(ids[2], nil, "wheat only")
+    assertEquals(ids[3], nil, "farmland 30 is nobody's")
+end)
+
+test("226: a drill works alone: hitched to a tractor, with seed of its own", function()
+    local world = setup()
+    addStore(world)
+    world:addDrill("drill.xml", "implement", 3000)
+    world:addDrill("trailedDrill.xml", "trailerLow", 5800)
+    world:addDrill("hopperFed.xml", "implement", 0)
+    world:addDrill("harrowMounted.xml", "seederOnHarrow", 1500)
+    local catalog = TheContractorFarmerFleet.buildCatalog()
+    assertEquals(xmlList(catalog.byRole.seedDrill), "drill.xml,trailedDrill.xml")
+end)
+
+test("226: nothing needs more power than the medium tractor; an auction's lots are any", function()
+    local world = setup()
+    addImplementStore(world)
+    local catalog = TheContractorFarmerFleet.buildCatalog()
+    local farmer = world:addFarmer(1, 40)
+    TheContractorFarmerFleet.ensureFleets({ farmer }, world.land, catalog, always(0))
+    local cultivator = TheContractorFarmerFleet.getMachinesByRole(farmer, "cultivator")[1]
+    assertEquals(cultivator.xmlFilename, "cultivator.xml", "never the 300 hp one, the first on the list")
+    assertEquals(xmlList(TheContractorFarmerFleet.getModelChoices(catalog, farmer, cultivator)), "cultivator.xml",
+        "nor offered in an edit")
+    assertEquals(xmlList(TheContractorFarmerFleet.getRoleModels(catalog, "cultivator")),
+        "bigCultivator.xml,cultivator.xml", "135's lots")
+
+    -- A weaker medium tractor: what it can't pull becomes what it can.
+    local weak = world:addItem("weakMedium.xml", "TRACTORSM", DRIVES)
+    weak.specs.power = 110
+    local medium = TheContractorFarmerFleet.getMachinesByRole(farmer, "mediumTractor")[1]
+    medium.xmlFilename = "weakMedium.xml"
+    TheContractorFarmerFleet.clearCatalog()
+    catalog = TheContractorFarmerFleet.buildCatalog()
+    local drill = TheContractorFarmerFleet.getMachinesByRole(farmer, "seedDrill")[1]
+    local drillId = drill.id
+    assertEquals(TheContractorFarmerFleet.enforceManifest(farmer, catalog, always(0)), 0,
+        "nothing it can pull instead: left as it is")
+    world:addDrill("smallDrill.xml", "implement", 1000).specs.neededPower = { base = 80, config = {} }
+    TheContractorFarmerFleet.clearCatalog()
+    catalog = TheContractorFarmerFleet.buildCatalog()
+    assertEquals(TheContractorFarmerFleet.enforceManifest(farmer, catalog, always(0)), 1, "the drill, not the rest")
+    assertEquals(drill.xmlFilename, "smallDrill.xml")
+    assertEquals(drill.id, drillId, "under the same id")
+    assertEquals(cultivator.xmlFilename, "cultivator.xml", "120 hp: still pullable")
+end)
+
+test("226: an older fleet gains the new kit under new ids, and nothing it had changes", function()
+    local world = setup()
+    addStore(world)
+    local farmer = world:addFarmer(1, 40)
+    TheContractorFarmerFleet.ensureFleets({ farmer }, world.land, TheContractorFarmerFleet.buildCatalog(), always(0.1))
+    local before = {}
+    local maxId = 0
+    for _, machine in ipairs(farmer.machines) do
+        before[machine.id] = machine.xmlFilename .. "/" .. machine.seed
+        maxId = math.max(maxId, machine.id)
+    end
+
+    addImplements(world)
+    TheContractorFarmerFleet.clearCatalog()
+    local added = TheContractorFarmerFleet.ensureFleets({ farmer }, world.land, TheContractorFarmerFleet.buildCatalog(),
+        always(0.1), nil, { [1] = true })
+    assertEquals(added, 7, "cultivator, drill, plough and the grass kit")
+    for _, machine in ipairs(farmer.machines) do
+        if before[machine.id] ~= nil then
+            assertEquals(machine.xmlFilename .. "/" .. machine.seed, before[machine.id])
+        else
+            assertTrue(machine.id > maxId, "a new id")
+        end
+    end
+    for _, role in ipairs(TILLAGE) do
+        assertEquals(countRoles(farmer)[role], 1, role)
+    end
+end)
+
+test("226: a farm swapping a medium tractor for a weaker one changes the implements it can't pull", function()
+    local world = setupEdit()
+    local F = TheContractorFarmerFleet
+    local function needs(item, hp)
+        item.specs.neededPower = { base = hp, config = {} }
+        return item
+    end
+    for _, item in ipairs(world.items) do
+        if item.xmlFilename == "medium.xml" then
+            item.specs.power = 200
+        end
+    end
+    needs(world:addItem("bigCultivator.xml", "CULTIVATORS", { cultivator = true }, nil, { "implement" }), 180)
+    needs(world:addItem("smallCultivator.xml", "CULTIVATORS", { cultivator = true }, nil, { "implement" }), 90)
+    world:addItem("weakMedium.xml", "TRACTORSM", DRIVES).specs.power = 100
+    F.clearCatalog()
+    F.ensureFleets({ world.farmer }, world.land, F.buildCatalog(), always(0))
+    local cultivator = F.getMachinesByRole(world.farmer, "cultivator")[1]
+    assertEquals(cultivator.xmlFilename, "bigCultivator.xml")
+
+    local medium = F.getMachinesByRole(world.farmer, "mediumTractor")[1]
+    world.events = {}
+    assertEquals(F.editMachine(1, 1, medium.id, "weakMedium.xml"), nil)
+    assertEquals(cultivator.xmlFilename, "smallCultivator.xml", "changed with it")
+    assertEquals(world.events[1].personId, 1, "the clients are sent the fleet")
+end)
+
+-- 228: the fleet dialog -----------------------------------------------------------------------
+
+test("228: the dialog's cards: each machine in fleet order, its attachment straight after", function()
+    setup()
+    local machines = {
+        { id = 5, role = "baleFork", attachedTo = 4 },
+        { id = 3, role = "header", attachedTo = 2 },
+        { id = 4, role = "telehandler" },
+        { id = 2, role = "combine" },
+        { id = 1, role = "smallTractor" },
+        { id = 7, role = "plough" },
+        { id = 6, role = "header", attachedTo = 99 },
+    }
+    local order = {}
+    for _, card in ipairs(TheContractorFarmerFleet.getCardOrder(machines)) do
+        table.insert(order, card.machine.id .. (card.isAttachment and "a" or ""))
+    end
+    assertEquals(table.concat(order, ","), "1,2,3a,4,5a,7,6a", "an attachment whose machine's gone goes last")
+end)
+
+test("228: the server answers the asking client alone with the machines out, attachments with them", function()
+    local world = setupEdit()
+    local tc = g_currentMission.TheContractor
+    world:load("src/events/TCFarmerFleetStatusEvent.lua")
+    tc.RepairContracts.arrivals = { { farmerId = 1, machineId = world.combine.id } }
+    tc.Jobs = { jobsByFarm = {} }
+
+    local sent = {}
+    local toServer = { getIsServer = function() return false end,
+        sendEvent = function(_, event) table.insert(sent, event) end }
+    local stream = world:newStream()
+    TCFarmerFleetStatusEvent.newRequest(1):writeStream(stream, toServer)
+    TCFarmerFleetStatusEvent.emptyNew():readStream(stream, toServer)
+    assertEquals(#sent, 1, "to that connection")
+    assertEquals(#world.events, 0, "never broadcast")
+    local expected = { world.combine.id, world.header.id }
+    table.sort(expected)
+    assertEquals(table.concat(sent[1].outIds, ","), table.concat(expected, ","), "the combine and its header")
+
+    -- The official has none.
+    sent = {}
+    TCFarmerFleetStatusEvent.newRequest(99):run(toServer)
+    assertEquals(#sent[1].outIds, 0)
+end)
+
+test("228: the answer reaches the open dialog for that farmer only", function()
+    local world = setupEdit()
+    world:load("src/events/TCFarmerFleetStatusEvent.lua")
+    -- Vanilla's MessageDialog.getIsOpen is static, answering for its own
+    -- instance: never open as far as our dialog's concerned.
+    MessageDialog = { new = function(_, mt) return setmetatable({}, mt) end, getIsOpen = function() return false end }
+    world:load("src/gui/TCFarmerFleetDialog.lua")
+    local dialog = TCFarmerFleetDialog.new()
+    TCFarmerFleetDialog.INSTANCE = dialog
+    local reloads = 0
+    dialog.fleetList = { reloadData = function() reloads = reloads + 1 end }
+    dialog.showDetails = function() end
+    dialog.isOpen = true
+    dialog.personId = 1
+
+    local fromServer = { getIsServer = function() return true end }
+    local stream = world:newStream()
+    TCFarmerFleetStatusEvent.newResult(2, { world.combine.id }):writeStream(stream, fromServer)
+    TCFarmerFleetStatusEvent.emptyNew():readStream(stream, fromServer)
+    assertEquals(dialog.outIds, nil, "another farmer's answer is dropped")
+
+    stream = world:newStream()
+    TCFarmerFleetStatusEvent.newResult(1, { world.combine.id }):writeStream(stream, fromServer)
+    TCFarmerFleetStatusEvent.emptyNew():readStream(stream, fromServer)
+    assertEquals(dialog:isOut(world.combine), true)
+    assertEquals(dialog:isOut(world.small), false)
+    assertEquals(reloads, 1)
+
+    dialog.isOpen = false
+    dialog.outIds = nil
+    TCFarmerFleetStatusEvent.onResult(1, { world.small.id })
+    assertEquals(dialog.outIds, nil, "nor once it's closed")
+end)
+
+test("228: a card's link row: the machine an attachment's on, or what's on a machine", function()
+    local world = setupEdit()
+    MessageDialog = { new = function(_, mt) return setmetatable({}, mt) end }
+    world:load("src/gui/TCFarmerFleetDialog.lua")
+    local onRow = TCFarmerFleetDialog.getLinkRow(world.farmer, world.header)
+    assertEquals(onRow.labelKey, "tc_fleetDialog_on")
+    assertEquals(onRow.value, TheContractorFarmerFleet.getModelName(world.combine.xmlFilename))
+    local withRow = TCFarmerFleetDialog.getLinkRow(world.farmer, world.combine)
+    assertEquals(withRow.labelKey, "tc_fleetDialog_with")
+    assertEquals(withRow.value, TheContractorFarmerFleet.getModelName(world.header.xmlFilename))
+    assertEquals(TCFarmerFleetDialog.getLinkRow(world.farmer, world.small), nil)
+end)
+
+test("228: the list redraws when a machine's model or attachment changes, not otherwise", function()
+    local world = setupEdit()
+    MessageDialog = { new = function(_, mt) return setmetatable({}, mt) end }
+    world:load("src/gui/TCFarmerFleetDialog.lua")
+    local before = TCFarmerFleetDialog.getFleetKey(world.farmer.machines)
+    world.small.hours = 50
+    assertEquals(TCFarmerFleetDialog.getFleetKey(world.farmer.machines), before, "its age is no news")
+    world.small.xmlFilename = "small2.xml"
+    assertTrue(TCFarmerFleetDialog.getFleetKey(world.farmer.machines) ~= before)
 end)
