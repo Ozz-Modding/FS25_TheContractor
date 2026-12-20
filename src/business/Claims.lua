@@ -72,6 +72,7 @@ TheContractorClaims.CAUSES = {
     plow = { "ruts", "compaction" },
     sow = { "rate", "compaction" },
     mow = { "boundary", "ruts" },
+    silage = { "boundary", "ruts" },
     bale = { "ruts", "boundary" },
     fertilize = { "rate", "scorch" },
     lime = { "rate", "ruts" },

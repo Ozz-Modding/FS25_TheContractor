@@ -570,7 +570,7 @@ function TCOwnJobPosting.accept(contractorFarmId, posterFarmId, jobId)
         tc.JobGeneration:rollRequiredSkillLevel(contractorFarmId), job.targetPeriod, job.targetDayInPeriod,
         posting.price, tc.JobGeneration:canFulfill(contractorFarmId, jobDef, job:getFruitTypeIndex()),
         job.fruitTypeName, job.deadlineDay, false, nil, job.startState, nil, nil, nil, nil, nil, job.readyDay, nil,
-        nil, nil, nil, false, { farmId = posterFarmId, jobId = jobId })
+        nil, nil, nil, false, { farmId = posterFarmId, jobId = jobId }, nil, job.cropSiloUniqueId)
     if contractorJob == nil then
         return "tc_ownJob_problemNotNow"
     end

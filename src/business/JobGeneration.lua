@@ -184,6 +184,12 @@ TheContractorJobGeneration_mt = Class(TheContractorJobGeneration)
 --                    load of theirs sold from it (job.yardHaul,
 --                    TheContractorYardHaul). Its missed notification is
 --                    its own (tc_<type>_missedNotification).
+--   fillsBunker      230: the work ends in a farmer's bunker, the field's
+--                    crop mown and put in it, compacted and blanketed
+--                    (job.silage, TheContractorSilage): only offered where
+--                    the field's farmer has an empty bunker in their yard
+--                    that holds the crop (getFieldRejection's "noBunker"),
+--                    and done only once that bunker's blanketed.
 --   offerWeight      how much likelier the type is to be picked for an
 --                    offer than one without (default 1), in both of
 --                    pickJobType's shares. Harvest's is 2: it's one type
@@ -309,6 +315,17 @@ TheContractorJobGeneration.JOB_TYPES = {
     fallenTree = { serverMeasured = true, playerOnly = true, noEquipment = true, offField = true,
         allocateOnAccept = true, noJobEvents = true, reputationReward = 10, locationKey = "tc_fallenTree_location",
         equipmentNeed = "chainsaw", fixedPrice = true },
+    -- 230: grass mown, into a farmer's bunker, compacted and blanketed
+    -- (TheContractorSilage). Mow's set-up and season, but player only (the
+    -- player can hand parts to staff through Courseplay), never on the
+    -- farm's own field, and paid for the mowing, carting and clamping
+    -- (about twice mow's). Its field can be worked by anything that handles
+    -- the grass: mower, tedder, rake, forage wagon, a forage harvester's
+    -- pick-up.
+    silage = { implementSpec = "spec_mower", vanillaMission = MowMission, recordsCrop = true, grassWork = "standing",
+        seasonRule = "noWinterOrEarlySpring", fillsBunker = true, playerOnly = true, noOwnField = true,
+        rewardPerHa = 5000, reputationPerHa = 17, skill = "grassland",
+        workAreaTypes = { "MOWER", "TEDDER", "WINDROWER", "FORAGEWAGON", "CUTTER" } },
     -- 222: the council's verge cutting every May and October
     -- (TheContractorRoadsideVerges): the road's verges near its field
     -- (offField: the field only names it), mown by the player with any
@@ -374,7 +391,8 @@ TheContractorJobGeneration.JOB_TYPES = {
         allocateOnAccept = true, noJobEvents = true, reputationReward = 2, fixedPrice = true },
 }
 TheContractorJobGeneration.JOB_TYPE_KEYS = { "harvest", "cultivate", "sow", "plow", "mow", "tedder", "bale",
-    "baleWrap", "strawDelivery", "fertilize", "herbicide", "weed", "hoe", "stonePick", "lime", "roll", "mulch" }
+    "baleWrap", "strawDelivery", "fertilize", "herbicide", "weed", "hoe", "stonePick", "lime", "roll", "mulch",
+    "silage" }
 
 -- Reputation per unit of rewardPerHa, from plow's anchor above - for job
 -- types without a fixed reputationPerHa (bale wrap, whose rewardPerHa is
@@ -704,6 +722,15 @@ function TheContractorJobGeneration:tryGenerateJob(farmId, onlyJobType, offerSou
         end
     end
 
+    -- 230: the bunker it fills, picked now (it's held from the offer).
+    local silage = nil
+    if jobDef.fillsBunker then
+        silage = g_currentMission.TheContractor.Silage:getFieldPlan(field)
+        if silage == nil then
+            return nil
+        end
+    end
+
     local settings = g_currentMission.TheContractor.Settings
     TCLog.info("TheContractor: priced %s on field %d at %.0f (%.2f/ha, job pay rate %d%% = %.2fx vanilla)",
         jobType, field:getId(), price, price / math.max(field:getAreaHa() or 1, 0.01), settings:get("jobPayRate"),
@@ -713,7 +740,7 @@ function TheContractorJobGeneration:tryGenerateJob(farmId, onlyJobType, offerSou
         TCCalendar.getPeriodFromDay(deadlineDay), TCCalendar.getDayInPeriodFromDay(deadlineDay), price,
         equipmentAvailable, fruitTypeName, deadlineDay, deliveryStation ~= nil, deliveryStation,
         TheContractorJobGeneration.getFieldStartState(field, jobDef), nil, nil, nil, nil, nil, readyDay, nil, nil,
-        offerSource)
+        offerSource, nil, nil, nil, nil, nil, silage)
 end
 
 -- 072: a job of this type on this field, offered now, for work something
@@ -1168,8 +1195,9 @@ end
 
 -- Why a field isn't a candidate for this job type (see getCandidateFields),
 -- as a key, or nil if it is: "owned" (a player farm's), "protected" (a live
--- job, or an auction or show site), "notEligible" (isFieldEligible) or
--- "customerRefuses" (113). The type's own checks (getTypeRejection) aren't
+-- job, or an auction or show site), "notEligible" (isFieldEligible),
+-- "customerRefuses" (113) or "noBunker" (230: no bunker in the farmer's
+-- yard for it, TheContractorSilage:getFieldPlan). The type's own checks (getTypeRejection) aren't
 -- repeated here.
 function TheContractorJobGeneration.getFieldRejection(farmId, field, jobDef)
     local tc = g_currentMission.TheContractor
@@ -1184,6 +1212,10 @@ function TheContractorJobGeneration.getFieldRejection(farmId, field, jobDef)
     end
     if tc.Relationships:refuses(farmId, tc.Farmers:getCustomerIdForField(field:getId())) then
         return "customerRefuses"
+    end
+    -- 230: the farmer's yard has to have a bunker for it.
+    if jobDef.fillsBunker and (tc.Silage == nil or tc.Silage:getFieldPlan(field) == nil) then
+        return "noBunker"
     end
     return nil
 end
@@ -1434,6 +1466,29 @@ function TheContractorJobGeneration.isMulchable(fruitType, growthState)
     end
     return growthState == fruitType.cutState or
         (fruitType.getIsWithered ~= nil and fruitType:getIsWithered(growthState))
+end
+
+-- The growth states a harvested crop is left at, as a set: its cut states,
+-- and every state its harvest transitions go to (FruitTypeDesc's
+-- harvestTransitions, which the cutting follows: FSDensityMapUtil.
+-- cutFruitArea), as vanilla's map overlay reads them. A map's crop can send
+-- a harvest to a state it doesn't mark cut (FS25_StMary_NE_RCS's feed corn
+-- goes from harvestReady3 to "harvested", isCut false), so the cut states
+-- alone would read a field harvested end to end as never cut.
+function TheContractorJobGeneration.getHarvestedStates(fruitType)
+    local states = {}
+    if fruitType == nil then
+        return states
+    end
+    for state in pairs(fruitType.cutStates or {}) do
+        states[state] = true
+    end
+    for _, target in pairs(fruitType.harvestTransitions or {}) do
+        if target ~= nil and target > 0 then
+            states[target] = true
+        end
+    end
+    return states
 end
 
 -- 209: whether a job's field is still one its type is offered for, the

@@ -145,6 +145,7 @@
 		<text name="tc_equipment_need_implement_lime" text="Épandeur de chaux" />
 		<text name="tc_equipment_need_implement_roll" text="Rouleau" />
 		<text name="tc_equipment_need_implement_mulch" text="Broyeur" />
+		<text name="tc_equipment_need_implement_silage" text="Faucheuse" />
 		<text name="tc_equipment_need_baleTransport" text="Matériel de manutention des balles (chargeuse à balles, remorque, chargeuse frontale)" />
 		<text name="tc_equipment_need_disposalSkip" text="Benne à déchets pour transporter les matériaux (onglet Entrepreneur du menu Construction)" />
 		<text name="tc_equipment_need_chainsaw" text="Tronçonneuse" />
@@ -376,6 +377,7 @@
 		<text name="tc_jobType_lime" text="Épandre de la chaux" />
 		<text name="tc_jobType_roll" text="Rouler" />
 		<text name="tc_jobType_mulch" text="Broyer" />
+		<text name="tc_jobType_silage" text="Ensilage" />
 		<text name="tc_inbox_empty" text="Votre boîte de réception est vide pour le moment. Veuillez réessayer plus tard ou acheter de la publicité pour recevoir plus de messages." />
 		<text name="tc_inbox_columnType" text="Type" />
 		<text name="tc_inbox_columnMessage" text="Message" />
@@ -451,6 +453,14 @@
 		<text name="tc_jobDetails_field" text="Terrain" />
 		<text name="tc_jobDetails_customer" text="Client" />
 		<text name="tc_jobDetails_readyFrom" text="Prêt à partir de" />
+		<text name="tc_jobDetails_silo" text="Silo" />
+		<text name="tc_cropSilo_name" text="%s (champ %s)" />
+		<text name="tc_cropSilo_option" text="%s : %s libres" />
+		<text name="tc_cropSilo_optionShared" text="%s, partagé : %s libres" />
+		<text name="tc_cropSilo_pickPrompt" text="Dans quel silo doit aller : %s ? Une équipe embauchée y décharge, puis dans votre silo suivant ayant de la place une fois celui-ci plein." />
+		<text name="tc_cropSilo_problemSilo" text="Ce silo ne prend pas cette culture." />
+		<text name="tc_cropSilo_notifyFull" text="La récolte du champ %s va dans %s : %s est plein." />
+		<text name="tc_cropSilo_notifyGone" text="La récolte du champ %s va dans %s : le silo choisi n'existe plus." />
 		<text name="tc_jobDetails_due" text="Échéance" />
 		<text name="tc_jobDetails_price" text="Prix" />
 		<text name="tc_jobDetails_status" text="Statut" />
@@ -797,6 +807,7 @@
 		<text name="tc_allocation_workerHeadingCount" text="Ouvriers (%d/%d)" />
 		<text name="tc_allocation_workerHeadingMyself" text="Ouvriers (vous-même)" />
 		<text name="tc_allocation_equipmentHeading" text="Équipement" />
+		<text name="tc_allocation_plate" text="Plaque : %s" />
 		<text name="tc_allocation_role_tractor" text="Tracteur" />
 		<text name="tc_allocation_role_implement" text="Outil" />
 		<text name="tc_allocation_role_harvester" text="Moissonneuse-batteuse" />
@@ -1707,6 +1718,23 @@
 		<text name="tc_yardBales_fill_DRYGRASS_WINDROW" text="foin" />
 		<text name="tc_yardBales_fill_SILAGE" text="ensilage" />
 		<text name="tc_yardBales_location" text="cour de %s" />
+		<text name="tc_silage_chip_mow" text="%d%% fauché" />
+		<text name="tc_silage_chip_fill" text="%d%% dans le silo" />
+		<text name="tc_silage_chip_compact" text="%d%% tassé" />
+		<text name="tc_silage_chip_blanket" text="Prêt à bâcher" />
+		<text name="tc_silage_chip_done" text="Bâché" />
+		<text name="tc_silage_bunkerLabel" text="Silo" />
+		<text name="tc_silage_bunkerValue" text="%s, %s" />
+		<text name="tc_silage_fillLabel" text="Dans le silo" />
+		<text name="tc_silage_fillShare" text="%s (%d%%)" />
+		<text name="tc_silage_expectedLabel" text="Attendu" />
+		<text name="tc_silage_mownLabel" text="Fauché" />
+		<text name="tc_silage_blanketedLabel" text="Bâché" />
+		<text name="tc_silage_blanketedYes" text="Oui" />
+		<text name="tc_silage_notBlanketed" text="Pas encore" />
+		<text name="tc_silage_compactionLabel" text="Tassement" />
+		<text name="tc_silage_listField" text="%s &gt; %s" />
+		<text name="tc_silage_offerNote" text="Fauchez l'herbe, mettez-la dans le silo de l'agriculteur, roulez dessus jusqu'à ce qu'elle soit complètement tassée, puis bâchez-la. C'est terminé une fois le silo bâché avec au moins les litres indiqués." />
 		<text name="tc_yardBales_deliveryValue" text="Environ %d balles de %s (%s)" />
 		<text name="tc_yardBales_deliveredSuffix" text=", %d%% dans" />
 		<text name="tc_yardBales_detailOrder" text="Commande" />
@@ -1917,6 +1945,7 @@
 		<text name="tc_equipment_missing_implement_lime" text="Un épandeur de chaux" />
 		<text name="tc_equipment_missing_implement_roll" text="Un rouleau" />
 		<text name="tc_equipment_missing_implement_mulch" text="Un broyeur" />
+		<text name="tc_equipment_missing_implement_silage" text="une faucheuse" />
 		<text name="tc_equipment_missing_seedTank" text="Une trémie à semences (trémie avant) - le semoir n'a pas de trémie intégrée" />
 		<text name="tc_equipment_missing_seedTankHitch" text="Une trémie à semences adaptée au tracteur (une trémie avant nécessite un relevage avant)" />
 		<text name="tc_equipment_missing_tool" text="L'outil par lequel le réservoir épand le produit (choisissez également sa rampe d'épandage ou son injecteur)." />
@@ -2721,6 +2750,8 @@
 		<text name="tc_help_jobTypes_4" text="Certains travaux sont liés à des événements ponctuels : nettoyage de dépôts sauvages ou d'arbres tombés, labourage d'un champ saccagé par des conducteurs imprudents, ou aide à un agriculteur. Ces tâches sont décrites dans des pages dédiées." />
 		<text name="tc_help_jobTypes_5_title" text="Qui peut s'en charger ?" />
 		<text name="tc_help_jobTypes_5" text="La ligne « Équipe » de l'offre indique si une seule personne peut effectuer la tâche, si deux personnes sont nécessaires ou si vous êtes seul(e) à la réaliser. L'application d'herbicides requiert un ouvrier titulaire d'un certificat de pulvérisation." />
+		<text name="tc_help_jobTypes_6_title" text="Ensilage" />
+		<text name="tc_help_jobTypes_6" text="Un agriculteur qui a un silo couloir vide dans sa cour peut vouloir y mettre un champ d'herbe. Fauchez le champ, mettez l'herbe dans le silo (fraîche ou préfanée), roulez dessus jusqu'à ce qu'elle soit complètement tassée, puis bâchez-la. Vous seul pouvez l'accepter, mais vous pouvez confier des parties à votre personnel avec Courseplay ou AutoDrive. Pendant le travail, vous pouvez décharger, pousser et pelleter dans ce silo, mais nulle part ailleurs dans la cour. Les détails du travail indiquent combien il faut y mettre : environ neuf dixièmes de ce que donne le champ. C'est terminé une fois le silo bâché avec cette quantité. Bâchez-le trop tôt ou manquez l'échéance, et le travail échoue ; l'agriculteur vide alors le silo. Une fois fermenté, l'agriculteur le donne aux bêtes et le silo est de nouveau libre." />
 		<text name="tc_help_planning_title" text="Onglet « Tâches »" />
 		<text name="tc_help_planning_1" text="L'onglet « Tâches » répertorie toutes les tâches que vous avez acceptées. La section « Prêt maintenant » affiche les tâches pouvant être effectuées aujourd'hui, de la plus proche à la plus ancienne. La section « À venir » affiche les tâches qui ne sont pas encore prêtes, comme une récolte, classées par date de début possible." />
 		<text name="tc_help_planning_2_title" text="Détails de la tâche" />
@@ -2732,7 +2763,7 @@
 		<text name="tc_help_planning_5_title" text="Échéances" />
 		<text name="tc_help_planning_5" text="Une tâche non terminée à la date d'échéance est considérée comme non réalisée. Voir Qualité, rémunération et tâches non réalisées. Modifier le nombre de jours par mois conserve la date de chaque tâche : une tâche à réaliser en octobre reste à réaliser en octobre." />
 		<text name="tc_help_planning_6_title" text="Vos propres champs" />
-		<text name="tc_help_planning_6" text="Nouvelle tâche met votre propre personnel et vos machines au travail sur l'un de vos champs. Choisissez le champ, le travail (tout ce qu'il peut recevoir dans l'année à venir : le semis pendant les mois de la culture, la récolte d'une culture encore en croissance à partir de sa maturité prévue), la culture à semer, le début au plus tôt et l'échéance. Elle s'affecte comme n'importe quelle autre tâche, mais personne ne paie et personne n'est déçu : ni réputation, ni client, ni note de qualité, et rien n'est perdu si elle n'est pas faite à temps. L'équipe fait l'aller-retour plus vite, et les ouvriers continuent d'apprendre. Une équipe embauchée transporte la récolte jusqu'à vos silos et s'arrête lorsqu'ils sont pleins. Rien n'est fait au préalable sur le champ : pour faner ou presser, l'andain doit déjà être en place. Labourer et déchaumer sont possibles à tout moment, même dans une culture mûre, et fertiliser ou chauler tant que le champ n'est pas au maximum, mais l'engrais ne prend pas sur une culture mûre, ni la chaux sur une culture en croissance. Annuler la tâche supprime une tâche pas encore affectée (Gérer la tâche, quand elle pourrait aussi être proposée)." />
+		<text name="tc_help_planning_6" text="Nouvelle tâche met votre propre personnel et vos machines au travail sur l'un de vos champs. Choisissez le champ, le travail (tout ce qu'il peut recevoir dans l'année à venir : le semis pendant les mois de la culture, la récolte d'une culture encore en croissance à partir de sa maturité prévue), la culture à semer, le début au plus tôt et l'échéance. Elle s'affecte comme n'importe quelle autre tâche, mais personne ne paie et personne n'est déçu : ni réputation, ni client, ni note de qualité, et rien n'est perdu si elle n'est pas faite à temps. L'équipe fait l'aller-retour plus vite, et les ouvriers continuent d'apprendre. Pour une récolte, vous choisissez dans lequel de vos silos va la culture (les vôtres avant les silos partagés). Une équipe embauchée y décharge ; une fois celui-ci plein, elle passe à votre silo suivant ayant de la place et vous êtes prévenu, et l'équipe ne s'arrête que lorsqu'ils sont tous pleins. Rien n'est fait au préalable sur le champ : pour faner ou presser, l'andain doit déjà être en place. Labourer et déchaumer sont possibles à tout moment, même dans une culture mûre, et fertiliser ou chauler tant que le champ n'est pas au maximum, mais l'engrais ne prend pas sur une culture mûre, ni la chaux sur une culture en croissance. Annuler la tâche supprime une tâche pas encore affectée (Gérer la tâche, quand elle pourrait aussi être proposée)." />
 		<text name="tc_help_planning_7_title" text="Proposer du travail aux autres entreprises" />
 		<text name="tc_help_planning_7" text="En multijoueur, une tâche sur votre propre champ peut être proposée aux autres entreprises : choisissez-le en créant la tâche, ou utilisez Proposer la tâche sur une tâche non affectée. Un prix est suggéré selon la valeur du travail, et vous pouvez demander moins ou plus par paliers de 10 %. Chaque autre entreprise reçoit l'offre dans sa boîte de réception, pour l'accepter ou la refuser, sans négociation, et la première qui accepte s'en charge. Une fois le travail terminé, elle vous facture, et un mois plus tard l'argent est prélevé sur votre compte, quel que soit votre solde. Si elle manque l'échéance, rien n'est dû. Si personne ne l'accepte (tout le monde refuse, ou personne ne l'a acceptée à midi le jour de l'échéance), vous êtes prévenu et la tâche vous revient. Retirer l'offre reprend une offre que personne n'a acceptée. Accepter la tâche proposée par une autre entreprise rapporte de l'argent et de la réputation comme toute tâche, mais son champ et sa culture lui appartiennent : rien n'est installé ni nettoyé, et une équipe embauchée transporte la récolte jusqu'à ses silos. Une fois acceptée, vous pouvez l'annuler tant que 5 pour cent n'en sont pas faits, en payant le travail fait et un quart du reste ; ensuite, vous êtes engagé. L'entreprise qui s'en charge peut la rendre à tout moment : elle vous paie 15 pour cent du prix, perd de la réputation comme si elle l'avait manquée et ne touche rien pour le travail fait. Dans les deux cas, la tâche vous revient." />
 		<text name="tc_help_allocating_title" text="Affectation d'une équipe" />

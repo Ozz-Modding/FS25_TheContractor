@@ -35,6 +35,7 @@ local function setup()
     TCLotInspections, TCOwnJobPosting, TheContractorCropSpill = noSave, noSave, noSave
     TheContractorEmergencyRefuel, TheContractorYardBales, TheContractorYardHaul = noSave, noSave, noSave
     TheContractorRoadsideVerges = noSave
+    TCCropSilo = noSave
     world:load("src/util/TCVehicleIds.lua")
     TCJobStateChangedEvent = { new = function() return {} end }
     TCJobCreatedEvent = { new = function() return {} end }

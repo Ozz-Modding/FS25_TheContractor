@@ -145,6 +145,7 @@
 		<text name="tc_equipment_need_implement_lime" text="Rozsiewacz wapna" />
 		<text name="tc_equipment_need_implement_roll" text="Wał" />
 		<text name="tc_equipment_need_implement_mulch" text="Mulczer" />
+		<text name="tc_equipment_need_implement_silage" text="Kosiarka" />
 		<text name="tc_equipment_need_baleTransport" text="Czymkolwiek transportujesz bele (ładowarka do bel, przyczepa, ładowacz czołowy)" />
 		<text name="tc_equipment_need_disposalSkip" text="Kontener do transportu części (zakładka Wykonawca w menu budowy)" />
 		<text name="tc_equipment_need_chainsaw" text="Piła łańcuchowa" />
@@ -376,6 +377,7 @@
 		<text name="tc_jobType_lime" text="Wapnowanie" />
 		<text name="tc_jobType_roll" text="Wałowanie" />
 		<text name="tc_jobType_mulch" text="Mulczowanie" />
+		<text name="tc_jobType_silage" text="Kiszonka" />
 		<text name="tc_inbox_empty" text="Nic nie ma w Twojej skrzynce odbiorczej — sprawdź później lub wykup reklamę, aby przyciągnąć więcej osób." />
 		<text name="tc_inbox_columnType" text="Typ" />
 		<text name="tc_inbox_columnMessage" text="Wiadomość" />
@@ -451,6 +453,14 @@
 		<text name="tc_jobDetails_field" text="Teren" />
 		<text name="tc_jobDetails_customer" text="Klient" />
 		<text name="tc_jobDetails_readyFrom" text="Gotowe od" />
+		<text name="tc_jobDetails_silo" text="Silos" />
+		<text name="tc_cropSilo_name" text="%s (pole %s)" />
+		<text name="tc_cropSilo_option" text="%s: wolne %s" />
+		<text name="tc_cropSilo_optionShared" text="%s, wspólny: wolne %s" />
+		<text name="tc_cropSilo_pickPrompt" text="Do którego silosu ma trafić %s? Wynajęta ekipa wysypie go tam, a gdy się zapełni, do następnego silosu z miejscem." />
+		<text name="tc_cropSilo_problemSilo" text="Ten silos nie przyjmie tej uprawy." />
+		<text name="tc_cropSilo_notifyFull" text="Plon z pola %s trafia do %s: %s jest pełny." />
+		<text name="tc_cropSilo_notifyGone" text="Plon z pola %s trafia do %s: wybrany silos już nie istnieje." />
 		<text name="tc_jobDetails_due" text="Termin realizacji" />
 		<text name="tc_jobDetails_price" text="Cena" />
 		<text name="tc_jobDetails_status" text="Status" />
@@ -797,6 +807,7 @@
 		<text name="tc_allocation_workerHeadingCount" text="Pracownicy (%d/%d)" />
 		<text name="tc_allocation_workerHeadingMyself" text="Pracownicy (Ty)" />
 		<text name="tc_allocation_equipmentHeading" text="Sprzęt" />
+		<text name="tc_allocation_plate" text="Tablica: %s" />
 		<text name="tc_allocation_role_tractor" text="Ciągnik" />
 		<text name="tc_allocation_role_implement" text="Narzędzie" />
 		<text name="tc_allocation_role_harvester" text="Kombajn zbożowy" />
@@ -1707,6 +1718,23 @@
 		<text name="tc_yardBales_fill_DRYGRASS_WINDROW" text="siano" />
 		<text name="tc_yardBales_fill_SILAGE" text="kiszonka" />
 		<text name="tc_yardBales_location" text="%s's yard" />
+		<text name="tc_silage_chip_mow" text="Skoszono %d%%" />
+		<text name="tc_silage_chip_fill" text="%d%% w silosie" />
+		<text name="tc_silage_chip_compact" text="Ubito %d%%" />
+		<text name="tc_silage_chip_blanket" text="Gotowe do przykrycia" />
+		<text name="tc_silage_chip_done" text="Przykryte" />
+		<text name="tc_silage_bunkerLabel" text="Silos" />
+		<text name="tc_silage_bunkerValue" text="%s, %s" />
+		<text name="tc_silage_fillLabel" text="W silosie" />
+		<text name="tc_silage_fillShare" text="%s (%d%%)" />
+		<text name="tc_silage_expectedLabel" text="Oczekiwane" />
+		<text name="tc_silage_mownLabel" text="Skoszone" />
+		<text name="tc_silage_blanketedLabel" text="Przykryte" />
+		<text name="tc_silage_blanketedYes" text="Tak" />
+		<text name="tc_silage_notBlanketed" text="Jeszcze nie" />
+		<text name="tc_silage_compactionLabel" text="Ubicie" />
+		<text name="tc_silage_listField" text="%s &gt; %s" />
+		<text name="tc_silage_offerNote" text="Skoś trawę, przewieź ją do silosu rolnika, jeździj po niej, aż będzie całkiem ubita, a potem ją przykryj. Zlecenie jest wykonane, gdy silos zostanie przykryty z co najmniej podaną liczbą litrów." />
 		<text name="tc_yardBales_deliveryValue" text="Około %d bel %s (%s)" />
 		<text name="tc_yardBales_deliveredSuffix" text=", %d%% w" />
 		<text name="tc_yardBales_detailOrder" text="Zamówienie" />
@@ -1917,6 +1945,7 @@
 		<text name="tc_equipment_missing_implement_lime" text="rozsiewacz wapna" />
 		<text name="tc_equipment_missing_implement_roll" text="wał" />
 		<text name="tc_equipment_missing_implement_mulch" text="mulczer" />
+		<text name="tc_equipment_missing_implement_silage" text="kosiarka" />
 		<text name="tc_equipment_missing_seedTank" text="zbiornik nasion (przedni zbiornik) – siewnik nie ma własnego zbiornika" />
 		<text name="tc_equipment_missing_seedTankHitch" text="zbiornik nasion pasujący do ciągnika (przedni zbiornik wymaga przedniego podnośnika)" />
 		<text name="tc_equipment_missing_tool" text="narzędzie, przez które rozprowadzany jest materiał ze zbiornika (wybierz również jego listwę dozującą lub wtryskiwacz)" />
@@ -2721,6 +2750,8 @@
 		<text name="tc_help_jobTypes_4" text="Niektóre prace wynikają z sytuacji, które się zdarzają: usuwania nielegalnie wyrzuconych lub powalonych drzew, orania pola rozjechanego przez przypadkowych przechodniów lub pomagania rolnikowi. Te kwestie omówiono na osobnych stronach." />
 		<text name="tc_help_jobTypes_5_title" text="Kto może to zrobić?" />
 		<text name="tc_help_jobTypes_5" text="Wiersz „Ekipa” w ofercie zawiera informację, czy pracownik może to zrobić, czy potrzeba dwóch osób, czy możesz to zrobić sam. Do prac herbicydowych potrzebny jest pracownik z certyfikatem opryskiwania." />
+		<text name="tc_help_jobTypes_6_title" text="Kiszonka" />
+		<text name="tc_help_jobTypes_6" text="Rolnik z pustym silosem przejazdowym na podwórzu może chcieć zakisić w nim pole trawy. Skoś pole, przewieź trawę do silosu (świeżą albo podwiędniętą), jeździj po niej, aż będzie całkiem ubita, a potem ją przykryj. Tylko ty możesz to przyjąć, ale części możesz zlecić pracownikom przez Courseplay albo AutoDrive. W trakcie zlecenia możesz wysypywać, spychać i ładować w tym silosie, ale nigdzie indziej na podwórzu. Szczegóły zlecenia pokazują, ile musi się tam znaleźć: około dziewięciu dziesiątych tego, co da pole. Zlecenie jest wykonane, gdy silos zostanie przykryty z taką ilością w środku. Przykryjesz go z mniejszą ilością albo przegapisz termin, a zlecenie przepada i rolnik opróżnia silos. Gdy kiszonka się ukisi, rolnik nią skarmia i silos znów jest wolny." />
 		<text name="tc_help_planning_title" text="Karta „Zadania”" />
 		<text name="tc_help_planning_1" text="Karta „Zadania” zawiera listę wszystkich podjętych przez Ciebie zadań. „Gotowe teraz” pokazuje zadania, które można wykonać dzisiaj, z terminem wykonania najwcześniej. „Nadchodzące” pokazuje zadania, które nie są jeszcze gotowe, takie jak zbiory, do dnia, w którym będą mogły się rozpocząć." />
 		<text name="tc_help_planning_2_title" text="Szczegóły zadania" />
@@ -2732,7 +2763,7 @@
 		<text name="tc_help_planning_5_title" text="Terminy" />
 		<text name="tc_help_planning_5" text="Zadanie nieukończone do końca terminu kończy się niepowodzeniem. Zobacz Jakość, wynagrodzenie i nieudane zlecenia. Zmiana dni w miesiącu zachowuje datę każdego zlecenia: zlecenie z terminem wykonania w październiku nadal będzie z terminem wykonania w październiku." />
 		<text name="tc_help_planning_6_title" text="Twoje własne pola" />
-		<text name="tc_help_planning_6" text="Nowe zadanie kieruje twoich pracowników i maszyny do pracy na jednym z twoich pól. Wybierz pole, pracę (wszystko, co można na nim wykonać w ciągu najbliższego roku: siew w miesiącach danej uprawy, zbiór uprawy, która jeszcze rośnie, od kiedy powinna być gotowa), uprawę do siewu, najwcześniejszy start i termin. Przydziela się je jak każde inne zadanie, ale nikt nie płaci i nikt nie jest zawiedziony: bez reputacji, bez klienta i bez oceny jakości, a nic nie tracisz, jeśli nie zostanie wykonane na czas. Ekipa szybciej dojeżdża i wraca, a pracownicy i tak się uczą. Wynajęta ekipa wozi plony do twoich silosów i zatrzymuje się, gdy są pełne. Na polu nic nie jest robione wcześniej: przetrząsacz lub prasa wymagają, by pokos już tam leżał. Orać i kultywatorować można w każdej chwili, nawet dojrzałą uprawę, a nawozić lub wapnować, dopóki pole nie jest na maksimum, ale nawóz nie działa na dojrzałą uprawę, a wapno na rosnącą. Anuluj zadanie usuwa zadanie, które nie zostało jeszcze przydzielone (Zarządzaj zadaniem, gdy można je też zlecić)." />
+		<text name="tc_help_planning_6" text="Nowe zadanie kieruje twoich pracowników i maszyny do pracy na jednym z twoich pól. Wybierz pole, pracę (wszystko, co można na nim wykonać w ciągu najbliższego roku: siew w miesiącach danej uprawy, zbiór uprawy, która jeszcze rośnie, od kiedy powinna być gotowa), uprawę do siewu, najwcześniejszy start i termin. Przydziela się je jak każde inne zadanie, ale nikt nie płaci i nikt nie jest zawiedziony: bez reputacji, bez klienta i bez oceny jakości, a nic nie tracisz, jeśli nie zostanie wykonane na czas. Ekipa szybciej dojeżdża i wraca, a pracownicy i tak się uczą. Przy żniwach wybierasz, do którego silosu trafi plon (własne są przed wspólnymi). Wynajęta ekipa wysypuje go tam; gdy się zapełni, plon trafia do następnego silosu z miejscem i dostajesz powiadomienie, a ekipa zatrzymuje się dopiero, gdy wszystkie są pełne. Na polu nic nie jest robione wcześniej: przetrząsacz lub prasa wymagają, by pokos już tam leżał. Orać i kultywatorować można w każdej chwili, nawet dojrzałą uprawę, a nawozić lub wapnować, dopóki pole nie jest na maksimum, ale nawóz nie działa na dojrzałą uprawę, a wapno na rosnącą. Anuluj zadanie usuwa zadanie, które nie zostało jeszcze przydzielone (Zarządzaj zadaniem, gdy można je też zlecić)." />
 		<text name="tc_help_planning_7_title" text="Zlecanie pracy innym firmom" />
 		<text name="tc_help_planning_7" text="W trybie wieloosobowym zadanie na własnym polu można zamiast tego zlecić innym firmom: wybierz to przy tworzeniu zadania albo użyj Zleć zadanie przy zadaniu, które nie jest przydzielone. Cena jest sugerowana na podstawie wartości pracy, a możesz żądać mniej lub więcej w krokach po 10%. Każda inna firma dostaje ofertę do skrzynki odbiorczej, by ją przyjąć lub odrzucić, bez targowania się, a wykonuje ją pierwsza, która przyjmie. Po zakończeniu wystawia ci fakturę, a miesiąc później pieniądze są pobierane z twojego konta, niezależnie od salda. Jeśli nie zdąży przed terminem, nic nie jest należne. Jeśli nikt go nie przyjmie (wszyscy odmówią, albo nikt go nie przyjmie do południa w dniu terminu), dostaniesz wiadomość, a zadanie znów będzie twoje. Wycofaj zlecenie cofa zlecenie, którego nikt nie przyjął. Przyjęcie zlecenia innej firmy jest płatne i daje reputację jak każde zadanie, ale ich pole i uprawa należą do nich: nic nie jest rozkładane ani sprzątane, a wynajęta ekipa wozi plony do ich silosów. Gdy zostanie przyjęte, możesz je odwołać, dopóki nie wykonano 5 procent, płacąc za wykonaną pracę i jedną czwartą reszty; potem jesteś zobowiązany. Firma, która je wykonuje, może je oddać w każdej chwili: płaci ci 15 procent ceny, traci reputację jak za niewykonane zlecenie i nie dostaje nic za wykonaną pracę. Tak czy inaczej, zadanie znów jest twoje." />
 		<text name="tc_help_allocating_title" text="Przydzielanie załogi" />

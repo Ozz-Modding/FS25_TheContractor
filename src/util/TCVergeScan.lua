@@ -602,6 +602,12 @@ function TCVergeScan.formatHere(x, z)
         table.insert(lines, string.format("Side %s: %s%s", side < 0 and "A" or "B",
             band ~= nil and string.format("band %.1f-%.1f m (%s)", band.inner, band.outer, band.land) or "no band",
             profile.stoppedBy ~= nil and (", stopped by " .. profile.stoppedBy) or ""))
+        -- 222's offers: what stands on the verge a job would cut.
+        local RV = TheContractorRoadsideVerges
+        if band ~= nil and RV ~= nil and RV.describeObstacles ~= nil then
+            table.insert(lines, "  " .. RV.describeObstacles(nearest, side, band.inner,
+                math.min(band.outer, band.inner + RV.MAX_BAND_WIDTH)))
+        end
         local parts = {}
         for _, entry in ipairs(profile.cells) do
             local cell = entry.cell

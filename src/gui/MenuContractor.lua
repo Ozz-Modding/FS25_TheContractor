@@ -3310,8 +3310,15 @@ function MenuContractor:updateInboxDetails()
     -- Harvest & haul (035): where the crop has to go. 124: what the
     -- farmer's asked for.
     self.inboxRowDelivery:setVisible(job.includesHaulage or job.yardDelivery ~= nil or job.refuel ~= nil or
-        job.lotInspection ~= nil)
+        job.lotInspection ~= nil or job.silage ~= nil)
+    self.inboxLabelDelivery:setText(g_i18n:getText("tc_detail_deliverTo"))
     self.inboxDetailDelivery:setText(job.deliveryStationName or "?")
+    -- 230: the farmer's bunker, and what has to go in it.
+    if job.silage ~= nil then
+        self.inboxLabelDelivery:setText(g_i18n:getText("tc_silage_bunkerLabel"))
+        self.inboxDetailDelivery:setText(string.format(g_i18n:getText("tc_silage_bunkerValue"),
+            TheContractorSilage.getBunkerText(job), g_i18n:formatVolume(job.silage.targetLiters or 0, 0)))
+    end
     if job.yardDelivery ~= nil then
         self.inboxLabelDelivery:setText(g_i18n:getText("tc_yardBales_detailOrder"))
         self.inboxDetailDelivery:setText(TheContractorYardBales.getDeliveryText(job))
@@ -3333,7 +3340,9 @@ function MenuContractor:updateInboxDetails()
 
     self:updateInboxSupplies(job)
     self:updateInboxEquipment(job)
-    self.inboxKitNoteBox:setVisible(false)
+    -- 230: what a silage job asks, in a line, under its kit.
+    self.inboxKitNoteBox:setVisible(job.silage ~= nil)
+    self.inboxKitNote:setText(job.silage ~= nil and g_i18n:getText("tc_silage_offerNote") or "")
 
     self.inboxDetailRows:invalidateLayout()
 end
@@ -4424,6 +4433,10 @@ function MenuContractor:getJobStatusChip(job)
             job.state == TheContractorJob.STATE.IN_PROGRESS) then
         -- 124: how much is in the farmer's drop area.
         return TheContractorYardBales.getStatusText(job), "good"
+    elseif job.silage ~= nil and (job.state == TheContractorJob.STATE.ALLOCATED or
+            job.state == TheContractorJob.STATE.IN_PROGRESS) then
+        -- 230: what's next on the farmer's bunker.
+        return TheContractorSilage.getStatusText(job), "good"
     elseif TheContractorRepairContracts.isFavourJob(job) and job.state == TheContractorJob.STATE.OFFERED then
         -- 116: asked, not to be priced.
         return g_i18n:getText("tc_favour_chipAsked"), "info"
@@ -4573,8 +4586,8 @@ local function getOwnJobTypeText(option)
 end
 
 -- New job: field, then job, then (sow) crop, then the earliest start, then
--- the deadline, each an OptionDialog (Back at any step drops it), then the
--- request.
+-- the deadline, then (a harvest) its silo, each an OptionDialog (Back at
+-- any step drops it), then the request.
 function MenuContractor:onClickNewOwnJob()
     local farmId = g_currentMission:getFarmId()
     local fields, optionsByField, texts = {}, {}, {}
@@ -4729,34 +4742,80 @@ function MenuContractor:pickOwnJobDeadline(field, jobType, fruitTypeIndex, days,
     end
     self:pickOwnJobDay(prompt, startDay, days.lastDay, TCOwnFieldJobs.getDefaultDeadline(startDay, days.lastDay),
         getLabel, function(day)
-            local function make(pricePercent)
-                self.pendingOwnJob = TCOwnFieldJobs.request({
-                    kind = TCOwnFieldJobs.KIND.CREATE,
-                    farmId = farmId,
-                    fieldId = field:getId(),
-                    jobType = jobType,
-                    fruitTypeName = fruitTypeIndex ~= nil and
-                        g_fruitTypeManager:getFruitTypeNameByIndex(fruitTypeIndex) or nil,
-                    startDay = startDay,
-                    deadlineDay = day,
-                    pricePercent = pricePercent,
-                })
-                self:checkPendingOwnJob()
-            end
-            -- 204: or posted to the other companies, if there are any.
-            if TCOwnJobPosting.getNewPostProblem(farmId, day, readyDay) ~= nil then
-                make(nil)
-                return
-            end
-            OptionDialog.show(function(whoIndex)
-                if whoIndex == 1 then
-                    make(nil)
-                elseif whoIndex == 2 then
-                    self:pickPostPrice(field, jobType, fruitTypeIndex, make)
-                end
-            end, g_i18n:getText("tc_postJob_whoPrompt"), g_i18n:getText("tc_ownJob_title"),
-                { g_i18n:getText("tc_postJob_doItOurselves"), g_i18n:getText("tc_postJob_postIt") })
+            self:pickOwnJobSilo(field, jobType, function(siloObjectId)
+                self:pickOwnJobWho(field, jobType, fruitTypeIndex, startDay, readyDay, day, siloObjectId)
+            end)
         end)
+end
+
+-- A harvest's silo (TCCropSilo), the farm's own first, each with its room
+-- for the crop: onPicked(the placeable's object id). Skipped (nil) for
+-- work with no crop to cart or a farm with no silo for it, and with one
+-- silo that's the one.
+function MenuContractor:pickOwnJobSilo(field, jobType, onPicked)
+    local farmId = g_currentMission:getFarmId()
+    local option = TCCropSilo.isCropJobType(jobType) and TCOwnFieldJobs.getOption(farmId, field, jobType) or nil
+    local fruitTypeIndex = option ~= nil and option.fruitTypeIndex or nil
+    local fillTypeIndex = TCCropSilo.getCropFillType(fruitTypeIndex)
+    if fillTypeIndex == nil then
+        onPicked(nil)
+        return
+    end
+    local silos = TCCropSilo.getSilos(farmId, fillTypeIndex)
+    if #silos < 2 then
+        onPicked(silos[1] ~= nil and NetworkUtil.getObjectId(silos[1].placeable) or nil)
+        return
+    end
+    local texts, defaultIndex = {}, nil
+    for i, silo in ipairs(silos) do
+        local room = TCCropSilo.getRoom(silo, fillTypeIndex)
+        texts[i] = string.format(g_i18n:getText(silo.isOwn and "tc_cropSilo_option" or "tc_cropSilo_optionShared"),
+            TCCropSilo.getName(silo.placeable), g_i18n:formatVolume(room, 0))
+        if defaultIndex == nil and room > 0 then
+            defaultIndex = i
+        end
+    end
+    OptionDialog.show(function(index)
+        local silo = silos[index]
+        if silo ~= nil then
+            onPicked(NetworkUtil.getObjectId(silo.placeable))
+        end
+    end, string.format(g_i18n:getText("tc_cropSilo_pickPrompt"), getCropTitle(fruitTypeIndex) or "?"),
+        g_i18n:getText("tc_ownJob_title"), texts, defaultIndex or 1)
+end
+
+-- 204: done by the farm, or posted to the other companies if there are
+-- any; then the request.
+function MenuContractor:pickOwnJobWho(field, jobType, fruitTypeIndex, startDay, readyDay, day, siloObjectId)
+    local farmId = g_currentMission:getFarmId()
+    local function make(pricePercent)
+        self.pendingOwnJob = TCOwnFieldJobs.request({
+            kind = TCOwnFieldJobs.KIND.CREATE,
+            farmId = farmId,
+            fieldId = field:getId(),
+            jobType = jobType,
+            fruitTypeName = fruitTypeIndex ~= nil and
+                g_fruitTypeManager:getFruitTypeNameByIndex(fruitTypeIndex) or nil,
+            startDay = startDay,
+            deadlineDay = day,
+            pricePercent = pricePercent,
+            siloObjectId = siloObjectId,
+        })
+        self:checkPendingOwnJob()
+    end
+    -- 204: or posted to the other companies, if there are any.
+    if TCOwnJobPosting.getNewPostProblem(farmId, day, readyDay) ~= nil then
+        make(nil)
+        return
+    end
+    OptionDialog.show(function(whoIndex)
+        if whoIndex == 1 then
+            make(nil)
+        elseif whoIndex == 2 then
+            self:pickPostPrice(field, jobType, fruitTypeIndex, make)
+        end
+    end, g_i18n:getText("tc_postJob_whoPrompt"), g_i18n:getText("tc_ownJob_title"),
+        { g_i18n:getText("tc_postJob_doItOurselves"), g_i18n:getText("tc_postJob_postIt") })
 end
 
 -- 204: the price a post asks, as a share of the suggestion (the suggested
@@ -5085,6 +5144,11 @@ function MenuContractor:getJobDetailRows(job)
         local chipText, chipTone = MenuContractor.getRelationshipChip(customer)
         add(g_i18n:getText("tc_people_detailRelationship"), "", chipText, chipTone)
     end
+    -- A harvest on a player farm's field: the silo picked for its crop.
+    local cropSilo = TCCropSilo.getJobSilo(job)
+    if cropSilo ~= nil then
+        add(g_i18n:getText("tc_jobDetails_silo"), TCCropSilo.getName(cropSilo))
+    end
     local sourceText = MenuContractor.getOfferSourceText(job)
     if sourceText ~= nil then
         add(g_i18n:getText("tc_detail_offerSource"), sourceText)
@@ -5132,6 +5196,26 @@ function MenuContractor:getJobDetailRows(job)
     -- 124: what the farmer's asked for, and how much is in.
     if job.yardDelivery ~= nil then
         add(g_i18n:getText("tc_jobDetails_delivery"), TheContractorYardBales.getDeliveryText(job))
+    end
+    -- 230: the job's own section: the farmer's bunker and what has to go in
+    -- it, then (while it's worked) each stage: mown, in the bunker,
+    -- compacted, blanketed.
+    if job.silage ~= nil then
+        table.insert(rows, { section = g_i18n:getText("tc_jobType_silage") })
+        add(g_i18n:getText("tc_silage_bunkerLabel"), TheContractorSilage.getBunkerText(job))
+        add(g_i18n:getText("tc_silage_expectedLabel"), TheContractorSilage.getExpectedText(job))
+        if TheContractorSilage.isOpen(job) then
+            local mown = TheContractorSilage.getMownShare(job)
+            add(g_i18n:getText("tc_silage_mownLabel"), mown ~= nil and string.format("%d%%", math.floor(mown * 100))
+                or "-")
+            local readings = TheContractorSilage.getReadings(job)
+            if readings ~= nil then
+                add(g_i18n:getText("tc_silage_fillLabel"), TheContractorSilage.getFillText(job))
+                add(g_i18n:getText("tc_silage_compactionLabel"), TheContractorSilage.getCompactionText(job))
+                add(g_i18n:getText("tc_silage_blanketedLabel"), "", g_i18n:getText(readings.blanketed and
+                    "tc_silage_blanketedYes" or "tc_silage_notBlanketed"), readings.blanketed and "good" or "info")
+            end
+        end
     end
     -- 127: the farmer's machine, and the diesel it needs.
     if job.refuel ~= nil then
@@ -6266,7 +6350,40 @@ function MenuContractor:updateAllocationEquipmentToggleButton()
     local isSelected = row ~= nil and self.allocationSelectedEquipmentKeys[row.key] == true
     self.btnAllocateToggleEquipment.text = g_i18n:getText(isSelected and "tc_allocation_deselectEquipmentButton" or
         "tc_allocation_selectEquipmentButton")
+    self:updateAllocationEquipmentPlate(row)
     self:setMenuButtonInfoDirty()
+end
+
+-- The highlighted machine's number plate, as vanilla's plate prints it
+-- (sections spaced), or nil when it has none or is set to show none.
+function MenuContractor.getVehiclePlateText(vehicle)
+    local spec = vehicle ~= nil and vehicle.spec_licensePlates or nil
+    local data = spec ~= nil and spec.licensePlateData or nil
+    if data == nil or data.characters == nil or
+            data.placementIndex == LicensePlateManager.PLACEMENT_OPTION.NONE then
+        return nil
+    end
+    local plate = spec.licensePlates ~= nil and spec.licensePlates[1] or nil
+    local text = nil
+    if plate ~= nil and plate.data ~= nil and plate.data.getFormattedString ~= nil then
+        text = plate.data:getFormattedString()
+    end
+    if text == nil then
+        text = table.concat(data.characters, ""):gsub("_", "")
+    end
+    text = text:match("^%s*(.-)%s*$")
+    if text == "" then
+        return nil
+    end
+    return text
+end
+
+function MenuContractor:updateAllocationEquipmentPlate(row)
+    if self.allocationEquipmentPlate == nil then
+        return
+    end
+    local text = row ~= nil and MenuContractor.getVehiclePlateText(NetworkUtil.getObject(row.vehicleId)) or nil
+    self.allocationEquipmentPlate:setText(text ~= nil and string.format(g_i18n:getText("tc_allocation_plate"), text) or "")
 end
 
 function MenuContractor:populateAllocationWorkerCell(index, cell)
@@ -7272,7 +7389,10 @@ local function getInvoiceStatusNote(invoice)
             string.format(g_i18n:getText("tc_finances_writtenOffOn"), TCCalendar.formatDay(invoice.settledDay)) or ""
     end
     local daysLeft = invoice.dueDay - today
-    if daysLeft <= 0 then
+    if daysLeft < 0 then
+        -- Past due but not yet marked so: the server's daily tick does that.
+        return string.format(g_i18n:getText("tc_finances_overdueDays"), -daysLeft)
+    elseif daysLeft == 0 then
         return g_i18n:getText("tc_finances_dueToday")
     end
     return string.format(g_i18n:getText("tc_finances_dueInDays"), daysLeft)

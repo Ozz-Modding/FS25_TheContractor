@@ -208,7 +208,8 @@ function TheContractorYardBales.isInArea(area, x, z)
 end
 
 -- The farm's open (not finished) yard bale jobs, and the farmers asking
--- (126: or with a load of theirs to sell on: one job in a yard at a time).
+-- (126: or with a load of theirs to sell on, 230: or silage for their
+-- bunker: one job in a yard at a time).
 function TheContractorYardBales.getOpenJobs()
     local farms, farmers = {}, {}
     local jobs = g_currentMission.TheContractor.Jobs
@@ -219,6 +220,9 @@ function TheContractorYardBales.getOpenJobs()
                 farmers[job.yardDelivery.farmerId or 0] = true
             elseif job.yardHaul ~= nil and not job:isTerminal() then
                 farmers[job.yardHaul.farmerId or 0] = true
+            elseif job.silage ~= nil and not job:isTerminal() then
+                -- 230: or grass for their bunker.
+                farmers[job.customerId or 0] = true
             end
         end
     end

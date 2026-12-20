@@ -486,7 +486,9 @@
                         </ListItem>
                     </SmoothList>
 
-                    <Text profile="tc_detailLabel" id="allocationEquipmentLabel" text="$l10n_tc_allocation_equipmentHeading" position="264px -66px" size="488px 30px"/>
+                    <Text profile="tc_detailLabel" id="allocationEquipmentLabel" text="$l10n_tc_allocation_equipmentHeading" position="264px -66px" size="240px 30px"/>
+                    <!-- The highlighted machine's number plate, if it has one. -->
+                    <Text profile="tc_allocationPlate" id="allocationEquipmentPlate" text="" position="512px -66px" size="240px 30px"/>
                     <SmoothList id="allocationEquipmentTable" profile="tc_table" selectedWithoutFocus="false" position="264px -100px" size="488px 236px">
                         <ListItem profile="tc_tableListItem">
                             <RoundCorner profile="tc_tableRowSurface"/>

@@ -81,6 +81,7 @@ local function setup(settings)
     world:load("src/util/TCJobSupplies.lua")
     world:load("src/util/TCOwnFieldJobs.lua")
     world:load("src/util/TCOwnJobPosting.lua")
+    world:load("src/util/TCCropSilo.lua")
     world:load("src/util/TCVergeScan.lua")
     world:load("src/business/RoadsideVerges.lua")
     world:load("src/business/Finances.lua")
@@ -768,4 +769,14 @@ test("a contractor's hired harvest is carted to the poster's silos, and held whe
     assertEquals(ownSilo:getFillLevel(FillType.WHEAT), 0, "never the contractor's")
     combine.fillUnits[1].level = 800
     assertEquals(TCHaulage.getOwnCropHold(job), TCJobSupplies.STATUS.NO_CUSTOMER_STORAGE)
+end)
+
+test("a contractor's copy keeps the poster's silo for the crop", function()
+    local world, tc = setup()
+    local storage = world:addStorage({ farmId = 1, levels = { [FillType.WHEAT] = 0 }, capacity = 600 })
+    world:addPlaceable({ farmId = 1, uniqueId = "posterSilo", specs = { spec_silo = { storages = { storage } } } })
+    local job = makePost()
+    job.cropSiloUniqueId = "posterSilo"
+    local _, contractorJob = TCOwnJobPosting.accept(2, 1, job.id)
+    assertEquals(contractorJob.cropSiloUniqueId, "posterSilo")
 end)

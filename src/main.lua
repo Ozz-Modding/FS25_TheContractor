@@ -43,6 +43,7 @@ source(TheContractor.dir .. "src/util/TCParkingSlotActivatable.lua")
 source(TheContractor.dir .. "src/util/TCTippedTrailerActivatable.lua")
 source(TheContractor.dir .. "src/util/TCAuctionLotActivatable.lua")
 source(TheContractor.dir .. "src/util/TCHaulage.lua")
+source(TheContractor.dir .. "src/util/TCCropSilo.lua")
 source(TheContractor.dir .. "src/util/TCRealisticSeeder.lua")
 source(TheContractor.dir .. "src/util/TCJobSupplies.lua")
 source(TheContractor.dir .. "src/util/TCNoHelperBuying.lua")
@@ -104,6 +105,7 @@ source(TheContractor.dir .. "src/util/TCPassengerSeats.lua")
 source(TheContractor.dir .. "src/util/TCSeatEditor.lua")
 source(TheContractor.dir .. "src/util/TCAuctionCrowd.lua")
 source(TheContractor.dir .. "src/util/TCVergeScan.lua")
+source(TheContractor.dir .. "src/util/TCHedges.lua")
 source(TheContractor.dir .. "src/util/TCVergeMap.lua")
 source(TheContractor.dir .. "src/util/TCVergeGuide.lua")
 source(TheContractor.dir .. "src/util/TCSeatTypes.lua")
@@ -245,6 +247,7 @@ source(TheContractor.dir .. "src/business/LendRequests.lua")
 source(TheContractor.dir .. "src/business/FarmerFavours.lua")
 source(TheContractor.dir .. "src/business/YardBales.lua")
 source(TheContractor.dir .. "src/business/YardHaul.lua")
+source(TheContractor.dir .. "src/business/Silage.lua")
 source(TheContractor.dir .. "src/business/EmergencyRefuel.lua")
 source(TheContractor.dir .. "src/business/FarmerLandChanges.lua")
 source(TheContractor.dir .. "src/business/AuctionSite.lua")
@@ -358,6 +361,7 @@ source(TheContractor.dir .. "src/events/TCParkingNoticeEvent.lua")
 source(TheContractor.dir .. "src/events/TCParkAllEvent.lua")
 source(TheContractor.dir .. "src/events/TCProtestDelayEvent.lua")
 source(TheContractor.dir .. "src/events/TCBaleWrongStationEvent.lua")
+source(TheContractor.dir .. "src/events/TCCropSiloEvent.lua")
 source(TheContractor.dir .. "src/events/TCParkingSlotFilterEvent.lua")
 source(TheContractor.dir .. "src/events/TCRepairZoneFilterEvent.lua")
 source(TheContractor.dir .. "src/events/TCStandingSpotFilterEvent.lua")
@@ -552,6 +556,9 @@ function TheContractor:loadMap()
     -- sold, the trailer lent through 100's queue.
     self.YardHaul = TheContractorYardHaul.new()
     self.YardHaul:register(self.RandomEvents, self.Inbox)
+    -- 230: grass silage into a farmer's bunker, and the bunkers fed out
+    -- once they've fermented.
+    self.Silage = TheContractorSilage.new()
     -- 127: a farmer's machine run dry on their field, brought out through
     -- 100's queue for the player to fill.
     self.EmergencyRefuel = TheContractorEmergencyRefuel.new()
@@ -843,6 +850,7 @@ function TheContractor:loadMap()
     TCJobReport.registerConsoleCommands()
     TCVergeScan.registerConsoleCommands()
     TheContractorRoadsideVerges.registerConsoleCommands()
+    TheContractorSilage.registerConsoleCommands()
     TCConsole.install()
 
     -- A farm deleted in multiplayer takes its company with it (server).
@@ -885,6 +893,7 @@ function TheContractor:loadFromXMLFile()
     self.Company:loadFromXMLFile(xmlFile)
     self.Advertising:loadFromXMLFile(xmlFile)
     self.RoadsideVerges:loadFromXMLFile(xmlFile)
+    self.Silage:loadFromXMLFile(xmlFile)
     self.Drivers:loadFromXMLFile(xmlFile)
     -- After Notices, so it can drop notice ids no longer on the board.
     self.Holidays:loadFromXMLFile(xmlFile)
@@ -1014,6 +1023,7 @@ function TheContractor:saveToXmlFile()
     tc.Company:saveToXmlFile(xmlFile)
     tc.Advertising:saveToXmlFile(xmlFile)
     tc.RoadsideVerges:saveToXmlFile(xmlFile)
+    tc.Silage:saveToXmlFile(xmlFile)
     tc.Drivers:saveToXmlFile(xmlFile)
     tc.Notices:saveToXmlFile(xmlFile)
     tc.Holidays:saveToXmlFile(xmlFile)
@@ -1397,6 +1407,10 @@ function TheContractor:update(dt)
     -- 126: finished jobs' trailers going home (server).
     if self.YardHaul ~= nil then
         self.YardHaul:update(dt)
+    end
+    -- 230: silage bunkers blanketed short, and fermented ones fed out (server).
+    if self.Silage ~= nil then
+        self.Silage:update(dt)
     end
     -- 225: borrowed machines collected, returned or fetched (server).
     if self.Goodwill ~= nil then

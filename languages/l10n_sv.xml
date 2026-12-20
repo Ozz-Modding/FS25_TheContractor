@@ -145,6 +145,7 @@
 		<text name="tc_equipment_need_implement_lime" text="Kalkspridare" />
 		<text name="tc_equipment_need_implement_roll" text="Vält" />
 		<text name="tc_equipment_need_implement_mulch" text="Slagklippare" />
+		<text name="tc_equipment_need_implement_silage" text="Slåttermaskin" />
 		<text name="tc_equipment_need_baleTransport" text="Vad du än flyttar balar med (ballastare, släpvagn, frontlastare)" />
 		<text name="tc_equipment_need_disposalSkip" text="En container för att bära delarna till (fliken Entreprenör i byggmenyn)" />
 		<text name="tc_equipment_need_chainsaw" text="Motorsåg" />
@@ -376,6 +377,7 @@
 		<text name="tc_jobType_lime" text="Kalkspridning" />
 		<text name="tc_jobType_roll" text="Vältning" />
 		<text name="tc_jobType_mulch" text="Slagklippning" />
+		<text name="tc_jobType_silage" text="Ensilage" />
 		<text name="tc_inbox_empty" text="Ingenting i din inkorg just nu — kom tillbaka senare eller köp lite reklam för att få in mer." />
 		<text name="tc_inbox_columnType" text="Typ" />
 		<text name="tc_inbox_columnMessage" text="Meddelande" />
@@ -451,6 +453,14 @@
 		<text name="tc_jobDetails_field" text="Fält" />
 		<text name="tc_jobDetails_customer" text="Kund" />
 		<text name="tc_jobDetails_readyFrom" text="Klar från" />
+		<text name="tc_jobDetails_silo" text="Silo" />
+		<text name="tc_cropSilo_name" text="%s (fält %s)" />
+		<text name="tc_cropSilo_option" text="%s: %s ledigt" />
+		<text name="tc_cropSilo_optionShared" text="%s, delad: %s ledigt" />
+		<text name="tc_cropSilo_pickPrompt" text="Vilken silo ska %s till? Ett inhyrt lag tippar det där och, när den är full, i din nästa silo med plats." />
+		<text name="tc_cropSilo_problemSilo" text="Den silon tar inte den grödan." />
+		<text name="tc_cropSilo_notifyFull" text="Skörden från fält %s går till %s: %s är full." />
+		<text name="tc_cropSilo_notifyGone" text="Skörden från fält %s går till %s: den valda silon finns inte längre." />
 		<text name="tc_jobDetails_due" text="Förfaller" />
 		<text name="tc_jobDetails_price" text="Pris" />
 		<text name="tc_jobDetails_status" text="Status" />
@@ -797,6 +807,7 @@
 		<text name="tc_allocation_workerHeadingCount" text="Arbetare (%d/%d)" />
 		<text name="tc_allocation_workerHeadingMyself" text="Arbetare (dig själv)" />
 		<text name="tc_allocation_equipmentHeading" text="Utrustning" />
+		<text name="tc_allocation_plate" text="Registreringsskylt: %s" />
 		<text name="tc_allocation_role_tractor" text="Traktor" />
 		<text name="tc_allocation_role_implement" text="Redskap" />
 		<text name="tc_allocation_role_harvester" text="Skördetröska" />
@@ -1707,6 +1718,23 @@
 		<text name="tc_yardBales_fill_DRYGRASS_WINDROW" text="hö" />
 		<text name="tc_yardBales_fill_SILAGE" text="ensilage" />
 		<text name="tc_yardBales_location" text="%ss gård" />
+		<text name="tc_silage_chip_mow" text="%d%% slaget" />
+		<text name="tc_silage_chip_fill" text="%d%% i plansilon" />
+		<text name="tc_silage_chip_compact" text="%d%% packat" />
+		<text name="tc_silage_chip_blanket" text="Klar att täcka" />
+		<text name="tc_silage_chip_done" text="Täckt" />
+		<text name="tc_silage_bunkerLabel" text="Plansilo" />
+		<text name="tc_silage_bunkerValue" text="%s, %s" />
+		<text name="tc_silage_fillLabel" text="I plansilon" />
+		<text name="tc_silage_fillShare" text="%s (%d%%)" />
+		<text name="tc_silage_expectedLabel" text="Förväntat" />
+		<text name="tc_silage_mownLabel" text="Slaget" />
+		<text name="tc_silage_blanketedLabel" text="Täckt" />
+		<text name="tc_silage_blanketedYes" text="Ja" />
+		<text name="tc_silage_notBlanketed" text="Inte än" />
+		<text name="tc_silage_compactionLabel" text="Packning" />
+		<text name="tc_silage_listField" text="%s &gt; %s" />
+		<text name="tc_silage_offerNote" text="Slå gräset, få in det i lantbrukarens plansilo, kör över det tills det är helt packat och täck det sedan. Uppdraget är klart när silon är täckt med minst de visade literna." />
 		<text name="tc_yardBales_deliveryValue" text="Ungefär %d balar med %s (%s)" />
 		<text name="tc_yardBales_deliveredSuffix" text=", %d%% i" />
 		<text name="tc_yardBales_detailOrder" text="Beställning" />
@@ -1917,6 +1945,7 @@
 		<text name="tc_equipment_missing_implement_lime" text="en kalkspridare" />
 		<text name="tc_equipment_missing_implement_roll" text="en vält" />
 		<text name="tc_equipment_missing_implement_mulch" text="en slagklippare" />
+		<text name="tc_equipment_missing_implement_silage" text="en slåttermaskin" />
 		<text name="tc_equipment_missing_seedTank" text="en såtank (frontbehållare) - såmaskinen har ingen egen behållare" />
 		<text name="tc_equipment_missing_seedTankHitch" text="en såtank som passar traktorn (en frontbehållare behöver frontlyft)" />
 		<text name="tc_equipment_missing_tool" text="redskapet som tanken sprider genom (välj dess droppbalk eller injektor också)" />
@@ -2721,6 +2750,8 @@
 		<text name="tc_help_jobTypes_4" text="Vissa jobb kommer från saker som händer: att röja nedfallna träd eller fallna träd, plöja ett fält som löpare har rivit upp, eller att hjälpa en bonde. Dessa tas upp på sina egna sidor." />
 		<text name="tc_help_jobTypes_5_title" text="Vem kan göra det" />
 		<text name="tc_help_jobTypes_5" text="Erbjudandets rad Arbetsstyrka anger om en arbetare kan göra det, om det krävs två eller om det är bara du. Herbicidarbete kräver en arbetare med sprutcertifikat." />
+		<text name="tc_help_jobTypes_6_title" text="Ensilage" />
+		<text name="tc_help_jobTypes_6" text="En lantbrukare med en tom plansilo på gården kan vilja få en vallodling lagd i den. Slå fältet, få in gräset i silon (färskt eller förtorkat), kör över det tills det är helt packat och täck det sedan. Bara du kan ta uppdraget, men du kan lämna delar åt din personal med Courseplay eller AutoDrive. Medan uppdraget pågår kan du tippa, skjuta och skyffla i den silon, men ingen annanstans på gården. Uppdragets detaljer visar hur mycket som ska in: ungefär nio tiondelar av vad fältet ger. Det är klart när silon är täckt med så mycket i. Täcker du den med för lite, eller missar tidsfristen, misslyckas uppdraget och lantbrukaren tömmer silon. När ensilaget har jäst färdigt utfodrar lantbrukaren med det och silon är ledig igen." />
 		<text name="tc_help_planning_title" text="Fliken Jobb" />
 		<text name="tc_help_planning_1" text="Fliken Jobb listar allt du har tagit på dig. Klar nu visar arbete som kan göras idag, med det som ska vara klart först. Kommande visar arbete som inte är klart än, till exempel en skörd, den dag det kan börja." />
 		<text name="tc_help_planning_2_title" text="Jobbinformation" />
@@ -2732,7 +2763,7 @@
 		<text name="tc_help_planning_5_title" text="Förfallodatum" />
 		<text name="tc_help_planning_5" text="Ett jobb som inte är klart vid slutet av dess förfallodag misslyckas. Se Kvalitet, lön och misslyckade jobb. Att ändra dagarna per månad behåller varje jobbs datum: ett jobb som förfaller i oktober förfaller fortfarande i oktober." />
 		<text name="tc_help_planning_6_title" text="Dina egna fält" />
-		<text name="tc_help_planning_6" text="Nytt jobb sätter din egen personal och dina maskiner i arbete på ett av dina egna fält. Välj fältet, arbetet (allt det kan få under det kommande året: sådd under grödans månader, skörd av en gröda som fortfarande växer från när den borde vara mogen), grödan att så, tidigaste start och när det ska vara klart. Det tilldelas som vilket annat jobb som helst, men ingen betalar och ingen blir besviken: inget rykte, ingen kund och ingen kvalitetspoäng, och inget går förlorat om det inte blir klart i tid. Arbetslaget kommer fram och tillbaka snabbare, och arbetarna lär sig ändå. Ett inhyrt arbetslag kör skörden till dina silor och stannar när de är fulla. Inget görs med fältet först: ett jobb med strängvändare eller balpress kräver att strängen redan ligger där. Plöjning och kultivering går när som helst, även ner i en mogen gröda, och gödsling eller kalkning tills fältet är fullt, men gödsel tar inte på en mogen gröda och kalk inte på en växande. Avbryt jobb tar bort ett som inte är tilldelat än (Hantera jobb, när det också kan läggas ut)." />
+		<text name="tc_help_planning_6" text="Nytt jobb sätter din egen personal och dina maskiner i arbete på ett av dina egna fält. Välj fältet, arbetet (allt det kan få under det kommande året: sådd under grödans månader, skörd av en gröda som fortfarande växer från när den borde vara mogen), grödan att så, tidigaste start och när det ska vara klart. Det tilldelas som vilket annat jobb som helst, men ingen betalar och ingen blir besviken: inget rykte, ingen kund och ingen kvalitetspoäng, och inget går förlorat om det inte blir klart i tid. Arbetslaget kommer fram och tillbaka snabbare, och arbetarna lär sig ändå. Vid skörd väljer du vilken av dina silor grödan ska till (dina egna står före delade). Ett inhyrt arbetslag tippar den där; när den är full går den till din nästa silo med plats och du får besked, och arbetslaget stannar först när alla är fulla. Inget görs med fältet först: ett jobb med strängvändare eller balpress kräver att strängen redan ligger där. Plöjning och kultivering går när som helst, även ner i en mogen gröda, och gödsling eller kalkning tills fältet är fullt, men gödsel tar inte på en mogen gröda och kalk inte på en växande. Avbryt jobb tar bort ett som inte är tilldelat än (Hantera jobb, när det också kan läggas ut)." />
 		<text name="tc_help_planning_7_title" text="Lägga ut arbete till andra företag" />
 		<text name="tc_help_planning_7" text="I flerspelarläge kan ett jobb på ditt eget fält i stället läggas ut till de andra företagen: välj det när du skapar jobbet, eller använd Lägg ut jobb på ett som inte är tilldelat. Ett pris föreslås utifrån vad arbetet är värt, och du kan begära mindre eller mer i steg om 10 %. Alla andra företag får erbjudandet i sin inkorg, att tacka ja eller nej till utan prutning, och det första som tackar ja gör det. När det är klart fakturerar de dig, och en månad senare dras pengarna från ditt konto, oavsett ditt saldo. Om de missar tidsfristen är inget skyldigt. Om ingen tar det (alla tackar nej, eller ingen har tagit det före middag på tidsfristens dag) får du besked och det blir ditt att göra igen. Dra tillbaka jobbet tar tillbaka ett som ingen har tackat ja till. Att ta ett annat företags utlagda jobb ger betalt och rykte som vilket jobb som helst, men deras fält och gröda är deras: inget läggs ut eller städas upp, och ett inhyrt arbetslag kör skörden till deras silor. När det har tagits kan du avbeställa det tills de har gjort 5 procent, och betalar då för det utförda arbetet och en fjärdedel av resten; därefter är du bunden. Företaget som gör det kan lämna tillbaka det när som helst: de betalar dig 15 procent av priset, förlorar rykte som om de hade missat det och får inget för det utförda arbetet. Hur som helst blir det ditt att göra igen." />
 		<text name="tc_help_allocating_title" text="Tilldela en arbetsstyrka" />

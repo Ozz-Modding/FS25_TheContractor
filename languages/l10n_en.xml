@@ -145,6 +145,7 @@
 		<text name="tc_equipment_need_implement_lime" text="Lime spreader"/>
 		<text name="tc_equipment_need_implement_roll" text="Roller"/>
 		<text name="tc_equipment_need_implement_mulch" text="Mulcher"/>
+		<text name="tc_equipment_need_implement_silage" text="Mower"/>
 		<text name="tc_equipment_need_baleTransport" text="Whatever you move bales with (bale loader, trailer, front loader)"/>
 		<text name="tc_equipment_need_disposalSkip" text="A disposal skip to carry the pieces to (Contractor tab of the construction menu)"/>
 		<text name="tc_equipment_need_chainsaw" text="Chainsaw"/>
@@ -376,6 +377,7 @@
 		<text name="tc_jobType_lime" text="Spread Lime"/>
 		<text name="tc_jobType_roll" text="Roll"/>
 		<text name="tc_jobType_mulch" text="Mulch"/>
+		<text name="tc_jobType_silage" text="Silage"/>
 		<text name="tc_inbox_empty" text="Nothing in your inbox right now — check back later, or buy some advertising to bring more in."/>
 		<text name="tc_inbox_columnType" text="Type"/>
 		<text name="tc_inbox_columnMessage" text="Message"/>
@@ -451,6 +453,14 @@
 		<text name="tc_jobDetails_field" text="Field"/>
 		<text name="tc_jobDetails_customer" text="Customer"/>
 		<text name="tc_jobDetails_readyFrom" text="Ready from"/>
+		<text name="tc_jobDetails_silo" text="Silo"/>
+		<text name="tc_cropSilo_name" text="%s (Field %s)"/>
+		<text name="tc_cropSilo_option" text="%s: %s free"/>
+		<text name="tc_cropSilo_optionShared" text="%s, shared: %s free"/>
+		<text name="tc_cropSilo_pickPrompt" text="Which silo should the %s go to? A hired crew tips it there, then into your next silo with room once that one's full."/>
+		<text name="tc_cropSilo_problemSilo" text="That silo can't take the crop."/>
+		<text name="tc_cropSilo_notifyFull" text="Field %s's crop is going into %s: %s is full."/>
+		<text name="tc_cropSilo_notifyGone" text="Field %s's crop is going into %s: the silo picked for it has gone."/>
 		<text name="tc_jobDetails_due" text="Due"/>
 		<text name="tc_jobDetails_price" text="Price"/>
 		<text name="tc_jobDetails_status" text="Status"/>
@@ -800,6 +810,7 @@
 		<text name="tc_allocation_workerHeadingCount" text="Workers (%d/%d)"/>
 		<text name="tc_allocation_workerHeadingMyself" text="Workers (yourself)"/>
 		<text name="tc_allocation_equipmentHeading" text="Equipment"/>
+		<text name="tc_allocation_plate" text="Plate: %s"/>
 		<text name="tc_allocation_role_tractor" text="Tractor"/>
 		<text name="tc_allocation_role_implement" text="Implement"/>
 		<text name="tc_allocation_role_harvester" text="Harvester"/>
@@ -1710,6 +1721,23 @@
 		<text name="tc_yardBales_fill_DRYGRASS_WINDROW" text="hay"/>
 		<text name="tc_yardBales_fill_SILAGE" text="silage"/>
 		<text name="tc_yardBales_location" text="%s's yard"/>
+		<text name="tc_silage_chip_mow" text="%d%% mown"/>
+		<text name="tc_silage_chip_fill" text="%d%% in bunker"/>
+		<text name="tc_silage_chip_compact" text="%d%% compacted"/>
+		<text name="tc_silage_chip_blanket" text="Ready to blanket"/>
+		<text name="tc_silage_chip_done" text="Blanketed"/>
+		<text name="tc_silage_bunkerLabel" text="Bunker"/>
+		<text name="tc_silage_bunkerValue" text="%s, %s"/>
+		<text name="tc_silage_fillLabel" text="In the bunker"/>
+		<text name="tc_silage_fillShare" text="%s (%d%%)"/>
+		<text name="tc_silage_expectedLabel" text="Expected"/>
+		<text name="tc_silage_mownLabel" text="Mown"/>
+		<text name="tc_silage_blanketedLabel" text="Blanketed"/>
+		<text name="tc_silage_blanketedYes" text="Yes"/>
+		<text name="tc_silage_notBlanketed" text="Not yet"/>
+		<text name="tc_silage_compactionLabel" text="Compaction"/>
+		<text name="tc_silage_listField" text="%s &gt; %s"/>
+		<text name="tc_silage_offerNote" text="Mow the grass, get it into the farmer's bunker, drive over it until it's fully compacted, then blanket it. It's done once the bunker's blanketed with at least the litres shown."/>
 		<text name="tc_yardBales_deliveryValue" text="About %d bales of %s (%s)"/>
 		<text name="tc_yardBales_deliveredSuffix" text=", %d%% in"/>
 		<text name="tc_yardBales_detailOrder" text="Order"/>
@@ -1921,6 +1949,7 @@
 		<text name="tc_equipment_missing_implement_lime" text="a lime spreader"/>
 		<text name="tc_equipment_missing_implement_roll" text="a roller"/>
 		<text name="tc_equipment_missing_implement_mulch" text="a mulcher"/>
+		<text name="tc_equipment_missing_implement_silage" text="a mower"/>
 		<text name="tc_equipment_missing_seedTank" text="a seed tank (front hopper) - the seeder has no hopper of its own"/>
 		<text name="tc_equipment_missing_seedTankHitch" text="a seed tank that fits the tractor (a front hopper needs front linkage)"/>
 		<text name="tc_equipment_missing_tool" text="the tool the tank spreads through (pick its dribble bar or injector too)"/>
@@ -2731,6 +2760,8 @@
 		<text name="tc_help_jobTypes_4" text="Some jobs come from things that happen: clearing fly-tipping or fallen trees, plowing up a field joyriders have torn up, or helping a farmer out. These are covered in their own pages."/>
 		<text name="tc_help_jobTypes_5_title" text="Who can do it"/>
 		<text name="tc_help_jobTypes_5" text="The offer's Crew row says whether a worker can do it, whether it takes two, or whether it's yours alone. Herbicide work needs a worker with a spraying certificate."/>
+		<text name="tc_help_jobTypes_6_title" text="Silage"/>
+		<text name="tc_help_jobTypes_6" text="A farmer with an empty silage bunker in their yard may want a grass field put in it. Mow the field, get the grass into the bunker (fresh or wilted), drive over it until it's fully compacted, then blanket it. Only you can take it on, though you can hand parts to your staff with Courseplay or AutoDrive. While you're on it you can tip, push and shovel in that bunker, but nowhere else in the yard. The job details show how much has to go in: about nine tenths of what the field gives. It's done once the bunker's blanketed with that much in it. Blanket it short, or miss the deadline, and the job fails and the farmer clears the bunker out. Once it has fermented, the farmer feeds it out and the bunker's free again."/>
 		<text name="tc_help_planning_title" text="The Jobs tab"/>
 		<text name="tc_help_planning_1" text="The Jobs tab lists everything you've taken on. Ready now shows work that can be done today, soonest due first. Upcoming shows work that isn't ready yet, such as a harvest, by the day it can start."/>
 		<text name="tc_help_planning_2_title" text="Job Details"/>
@@ -2742,7 +2773,7 @@
 		<text name="tc_help_planning_5_title" text="Due dates"/>
 		<text name="tc_help_planning_5" text="A job not finished by the end of its due day fails. See Quality, pay and failed jobs. Changing the days per month keeps every job's date: a job due in October is still due in October."/>
 		<text name="tc_help_planning_6_title" text="Your own fields"/>
-		<text name="tc_help_planning_6" text="New job puts your own staff and machines to work on one of your own fields. Pick the field, the work (anything it can have in the next year: sowing in the crop's months, a harvest of a crop still growing from when it should be ready), the crop for sowing, the earliest it can start, and when it's due. It's allocated like any other job, but nobody pays and nobody's let down: no reputation, no customer and no quality score, and nothing lost if it isn't done in time. The crew gets there and back quicker, and workers still learn from it. A hired crew carts a harvest to your silos, and stops when they're full. Nothing is done to the field first: a tedder or baler job needs its windrow lying there already. Plowing and cultivating can be done at any time, even into a ripe crop, and fertilizing or liming until the field's topped up, though fertilizer doesn't take on a ripe crop, nor lime on a growing one. Cancel job removes one that isn't allocated yet (Manage job, when it could also be posted)."/>
+		<text name="tc_help_planning_6" text="New job puts your own staff and machines to work on one of your own fields. Pick the field, the work (anything it can have in the next year: sowing in the crop's months, a harvest of a crop still growing from when it should be ready), the crop for sowing, the earliest it can start, and when it's due. It's allocated like any other job, but nobody pays and nobody's let down: no reputation, no customer and no quality score, and nothing lost if it isn't done in time. The crew gets there and back quicker, and workers still learn from it. For a harvest you pick which of your silos the crop goes to (your own are listed before shared ones). A hired crew tips it there; once that one's full it goes into your next silo with room and you're told, and the crew stops only when they're all full. Nothing is done to the field first: a tedder or baler job needs its windrow lying there already. Plowing and cultivating can be done at any time, even into a ripe crop, and fertilizing or liming until the field's topped up, though fertilizer doesn't take on a ripe crop, nor lime on a growing one. Cancel job removes one that isn't allocated yet (Manage job, when it could also be posted)."/>
 		<text name="tc_help_planning_7_title" text="Posting work to other companies"/>
 		<text name="tc_help_planning_7" text="In multiplayer, a job on your own field can be posted to the other companies instead: choose it as you make the job, or Post job on one that isn't allocated. A price is suggested from what the work is worth, and you can ask less or more in 10% steps. Every other company gets the offer in its Inbox, to accept or decline, with no haggling, and the first to accept does it. Once it's done they invoice you, and a month later the money is taken from your account, whatever your balance. If they miss the deadline, nothing is owed. If nobody takes it on (everyone declines, or nobody has by midday on the day it's due), you're told and it's yours to do again. Withdraw post takes back one nobody has accepted. Taking on another company's posted job pays and earns reputation as any job does, but their field and crop are theirs: nothing is laid out or cleared up, and a hired crew carts a harvest to their silos. Once it's taken on, you can call it off until they've done 5% of it, paying for the work done and a quarter of the rest; after that you're committed. The company doing it can hand it back at any point: they pay you 15% of the price, lose reputation as if they'd missed it and get nothing for the work done. Either way the job is yours to do again."/>
 		<text name="tc_help_allocating_title" text="Allocating a crew"/>

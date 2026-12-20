@@ -145,6 +145,7 @@
 		<text name="tc_equipment_need_implement_lime" text="Kalkstreuer" />
 		<text name="tc_equipment_need_implement_roll" text="Walze" />
 		<text name="tc_equipment_need_implement_mulch" text="Mulcher" />
+		<text name="tc_equipment_need_implement_silage" text="Mähwerk" />
 		<text name="tc_equipment_need_baleTransport" text="Ausrüstung für den Ballentransport (Ballensammelwagen, Anhänger oder Frontlader)" />
 		<text name="tc_equipment_need_disposalSkip" text="Abfallcontainer für die Fundstücke (Baumenü, Kategorie „Lohnunternehmen“)" />
 		<text name="tc_equipment_need_chainsaw" text="Motorsäge" />
@@ -376,6 +377,7 @@
 		<text name="tc_jobType_lime" text="Kalk streuen" />
 		<text name="tc_jobType_roll" text="Walzen" />
 		<text name="tc_jobType_mulch" text="Mulchen" />
+		<text name="tc_jobType_silage" text="Silage" />
 		<text name="tc_inbox_empty" text="Dein Posteingang ist leer. Schau später wieder vorbei oder schalte Werbung, um mehr Anfragen zu erhalten." />
 		<text name="tc_inbox_columnType" text="Art" />
 		<text name="tc_inbox_columnMessage" text="Nachricht" />
@@ -451,6 +453,14 @@
 		<text name="tc_jobDetails_field" text="Feld" />
 		<text name="tc_jobDetails_customer" text="Kunde" />
 		<text name="tc_jobDetails_readyFrom" text="Verfügbar ab" />
+		<text name="tc_jobDetails_silo" text="Silo" />
+		<text name="tc_cropSilo_name" text="%s (Feld %s)" />
+		<text name="tc_cropSilo_option" text="%s: %s frei" />
+		<text name="tc_cropSilo_optionShared" text="%s, gemeinsam: %s frei" />
+		<text name="tc_cropSilo_pickPrompt" text="In welches Silo soll %s? Eine angeheuerte Crew kippt es dort ab und, sobald es voll ist, in dein nächstes Silo mit Platz." />
+		<text name="tc_cropSilo_problemSilo" text="Dieses Silo nimmt die Feldfrucht nicht an." />
+		<text name="tc_cropSilo_notifyFull" text="Die Ernte von Feld %s kommt in %s: %s ist voll." />
+		<text name="tc_cropSilo_notifyGone" text="Die Ernte von Feld %s kommt in %s: Das dafür gewählte Silo gibt es nicht mehr." />
 		<text name="tc_jobDetails_due" text="Fällig" />
 		<text name="tc_jobDetails_price" text="Preis" />
 		<text name="tc_jobDetails_status" text="Status" />
@@ -797,6 +807,7 @@
 		<text name="tc_allocation_workerHeadingCount" text="Arbeitskräfte (%d/%d)" />
 		<text name="tc_allocation_workerHeadingMyself" text="Arbeitskraft (du selbst)" />
 		<text name="tc_allocation_equipmentHeading" text="Ausrüstung" />
+		<text name="tc_allocation_plate" text="Kennzeichen: %s" />
 		<text name="tc_allocation_role_tractor" text="Traktor" />
 		<text name="tc_allocation_role_implement" text="Anbaugerät" />
 		<text name="tc_allocation_role_harvester" text="Erntemaschine" />
@@ -1707,6 +1718,23 @@
 		<text name="tc_yardBales_fill_DRYGRASS_WINDROW" text="Heu" />
 		<text name="tc_yardBales_fill_SILAGE" text="Silage" />
 		<text name="tc_yardBales_location" text="Hof von %s" />
+		<text name="tc_silage_chip_mow" text="%d%% gemäht" />
+		<text name="tc_silage_chip_fill" text="%d%% im Fahrsilo" />
+		<text name="tc_silage_chip_compact" text="%d%% verdichtet" />
+		<text name="tc_silage_chip_blanket" text="Bereit zum Abdecken" />
+		<text name="tc_silage_chip_done" text="Abgedeckt" />
+		<text name="tc_silage_bunkerLabel" text="Fahrsilo" />
+		<text name="tc_silage_bunkerValue" text="%s, %s" />
+		<text name="tc_silage_fillLabel" text="Im Fahrsilo" />
+		<text name="tc_silage_fillShare" text="%s (%d%%)" />
+		<text name="tc_silage_expectedLabel" text="Erwartet" />
+		<text name="tc_silage_mownLabel" text="Gemäht" />
+		<text name="tc_silage_blanketedLabel" text="Abgedeckt" />
+		<text name="tc_silage_blanketedYes" text="Ja" />
+		<text name="tc_silage_notBlanketed" text="Noch nicht" />
+		<text name="tc_silage_compactionLabel" text="Verdichtung" />
+		<text name="tc_silage_listField" text="%s &gt; %s" />
+		<text name="tc_silage_offerNote" text="Mähe das Gras, bring es ins Fahrsilo des Landwirts, walze es, bis es vollständig verdichtet ist, und decke es dann ab. Erledigt ist der Auftrag, sobald das Silo mit mindestens den angezeigten Litern abgedeckt ist." />
 		<text name="tc_yardBales_deliveryValue" text="Etwa %d Ballen %s (%s)" />
 		<text name="tc_yardBales_deliveredSuffix" text=", %d%% eingetroffen" />
 		<text name="tc_yardBales_detailOrder" text="Bestellung" />
@@ -1917,6 +1945,7 @@
 		<text name="tc_equipment_missing_implement_lime" text="ein Kalkstreuer" />
 		<text name="tc_equipment_missing_implement_roll" text="eine Walze" />
 		<text name="tc_equipment_missing_implement_mulch" text="ein Mulcher" />
+		<text name="tc_equipment_missing_implement_silage" text="ein Mähwerk" />
 		<text name="tc_equipment_missing_seedTank" text="ein Saatguttank (Fronttank), da die Sämaschine keinen eigenen Behälter hat" />
 		<text name="tc_equipment_missing_seedTankHitch" text="ein passender Saatguttank (Fronttank benötigt Fronthubwerk)" />
 		<text name="tc_equipment_missing_tool" text="das Ausbringgerät am Fass (auch den zugehörigen Schleppschuhverteiler oder Injektor auswählen)" />
@@ -2721,6 +2750,8 @@
 		<text name="tc_help_jobTypes_4" text="Ereignisse bringen Aufträge wie Müll- und Baumräumung, Pflügen von zerfahrenem Grünland oder Nachbarschaftshilfe. Einzelheiten stehen auf den zugehörigen Hilfeseiten." />
 		<text name="tc_help_jobTypes_5_title" text="Wer kann den Auftrag übernehmen?" />
 		<text name="tc_help_jobTypes_5" text="Im Angebot steht unter „Team“, ob eine Arbeitskraft, zwei Personen oder du selbst benötigt werden. Für Herbizidarbeiten braucht das Personal einen Pflanzenschutznachweis." />
+		<text name="tc_help_jobTypes_6_title" text="Silage" />
+		<text name="tc_help_jobTypes_6" text="Ein Landwirt mit einem leeren Fahrsilo auf seinem Hof möchte vielleicht eine Grasfläche darin einlagern. Mähe die Fläche, bring das Gras (frisch oder angewelkt) ins Silo, walze es, bis es vollständig verdichtet ist, und decke es dann ab. Nur du kannst den Auftrag übernehmen, Teile davon kannst du aber mit Courseplay oder AutoDrive deinen Mitarbeitern überlassen. Während des Auftrags darfst du in diesem Silo abkippen, schieben und schaufeln, sonst nirgends auf dem Hof. Die Auftragsdetails zeigen, wie viel hinein muss: etwa neun Zehntel dessen, was die Fläche hergibt. Erledigt ist er, sobald das Silo mit so viel darin abgedeckt ist. Deckst du es mit zu wenig ab oder verpasst du die Frist, scheitert der Auftrag und der Landwirt räumt das Silo. Ist die Silage durchgegoren, verfüttert der Landwirt sie und das Silo ist wieder frei." />
 		<text name="tc_help_planning_title" text="Der Reiter „Aufträge“" />
 		<text name="tc_help_planning_1" text="Hier stehen alle angenommenen Aufträge. „Jetzt ausführbar“ ist nach nächster Frist sortiert. „Anstehend“ zeigt noch nicht ausführbare Arbeiten, etwa Ernten, nach frühestem Beginn." />
 		<text name="tc_help_planning_2_title" text="Auftragsdetails" />
@@ -2732,7 +2763,7 @@
 		<text name="tc_help_planning_5_title" text="Fristen" />
 		<text name="tc_help_planning_5" text="Ist ein Auftrag am Ende des Fälligkeitstags offen, scheitert er. Siehe „Qualität, Vergütung und gescheiterte Aufträge“. Eine Änderung der Tage pro Monat erhält den Zielmonat. Ein Oktoberauftrag bleibt im Oktober fällig." />
 		<text name="tc_help_planning_6_title" text="Deine eigenen Felder" />
-		<text name="tc_help_planning_6" text="Mit „Neuer Auftrag“ setzt du auf deinen Feldern eigene Mitarbeiter und Maschinen ein. Wähle Feld, Arbeit (alles, was im kommenden Jahr ansteht: Aussaat in den Monaten der Frucht, die Ernte einer noch wachsenden Frucht ab ihrer voraussichtlichen Reife), gegebenenfalls die Frucht zur Aussaat, den frühesten Beginn und den Termin. Die Zuteilung läuft wie gewohnt. Es gibt keinen Kunden, keine Zahlung, Rufänderung oder Qualitätswertung. Eine verpasste Frist bleibt folgenlos. Dein Team ist schneller vor Ort und zurück, sammelt aber weiterhin Erfahrung. Bei der Ernte fährt es deine Silos an und hält an, wenn sie voll sind. Das Feld wird nicht vorbereitet: Zum Wenden oder Pressen muss das Mäh- oder Schwadgut bereits liegen. Pflügen und Grubbern geht jederzeit, auch in eine reife Frucht hinein, Düngen und Kalken, bis das Feld voll versorgt ist, doch Dünger wirkt nicht auf reifer Frucht und Kalk nicht auf wachsender. Einen noch nicht zugeteilten Auftrag entfernst du über „Auftrag absagen“ (oder „Auftrag verwalten“, wenn er auch ausgeschrieben werden kann)." />
+		<text name="tc_help_planning_6" text="Mit „Neuer Auftrag“ setzt du auf deinen Feldern eigene Mitarbeiter und Maschinen ein. Wähle Feld, Arbeit (alles, was im kommenden Jahr ansteht: Aussaat in den Monaten der Frucht, die Ernte einer noch wachsenden Frucht ab ihrer voraussichtlichen Reife), gegebenenfalls die Frucht zur Aussaat, den frühesten Beginn und den Termin. Die Zuteilung läuft wie gewohnt. Es gibt keinen Kunden, keine Zahlung, Rufänderung oder Qualitätswertung. Eine verpasste Frist bleibt folgenlos. Dein Team ist schneller vor Ort und zurück, sammelt aber weiterhin Erfahrung. Bei einer Ernte wählst du, in welches deiner Silos die Frucht kommt (eigene stehen vor gemeinsamen). Ein angeheuertes Team kippt sie dort ab; ist es voll, geht sie in dein nächstes Silo mit Platz und du wirst benachrichtigt. Das Team hält erst an, wenn alle voll sind. Das Feld wird nicht vorbereitet: Zum Wenden oder Pressen muss das Mäh- oder Schwadgut bereits liegen. Pflügen und Grubbern geht jederzeit, auch in eine reife Frucht hinein, Düngen und Kalken, bis das Feld voll versorgt ist, doch Dünger wirkt nicht auf reifer Frucht und Kalk nicht auf wachsender. Einen noch nicht zugeteilten Auftrag entfernst du über „Auftrag absagen“ (oder „Auftrag verwalten“, wenn er auch ausgeschrieben werden kann)." />
 		<text name="tc_help_planning_7_title" text="Aufträge an andere Unternehmen ausschreiben" />
 		<text name="tc_help_planning_7" text="Im Mehrspielermodus kannst du einen Auftrag auf deinem eigenen Feld stattdessen an die anderen Unternehmen ausschreiben: Wähle das beim Anlegen des Auftrags oder nutze „Auftrag ausschreiben“ bei einem nicht zugeteilten Auftrag. Der vorgeschlagene Preis richtet sich nach dem Wert der Arbeit, und du kannst in 10-%-Schritten weniger oder mehr bieten. Jedes andere Unternehmen erhält das Angebot im Posteingang und kann es ohne Verhandlung annehmen oder ablehnen. Wer zuerst annimmt, erledigt den Auftrag. Danach stellt es dir eine Rechnung, und einen Monat später wird der Betrag von deinem Konto abgebucht, unabhängig vom Kontostand. Wird die Frist verpasst, ist nichts zu zahlen. Nimmt niemand an (alle lehnen ab, bis zum Mittag am Tag der Frist), erhältst du Bescheid und der Auftrag liegt wieder bei dir. „Ausschreibung zurückziehen“ nimmt eine Ausschreibung zurück, die noch niemand angenommen hat. Übernimmst du den ausgeschriebenen Auftrag eines anderen Unternehmens, bringt er Geld und Ruf wie jeder Auftrag, aber Feld und Frucht gehören dem anderen: Es wird nichts bereitgestellt oder aufgeräumt, und ein angeheuertes Team bringt das Erntegut in dessen Silos. Sobald er angenommen ist, kannst du ihn absagen, bis 5 Prozent erledigt sind, und zahlst die geleistete Arbeit und ein Viertel des Rests; danach bist du gebunden. Das ausführende Unternehmen kann ihn jederzeit zurückgeben: Es zahlt dir 15 Prozent des Preises, verliert Ansehen wie bei einem versäumten Auftrag und bekommt nichts für die geleistete Arbeit. In beiden Fällen liegt der Auftrag wieder bei dir." />
 		<text name="tc_help_allocating_title" text="Ein Team zuteilen" />

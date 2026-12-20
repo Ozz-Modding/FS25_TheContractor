@@ -20,7 +20,9 @@
 -- on land the farm can work. While a spill job is allocated, its site
 -- circle counts as the farm's for those three (the hooks at the end of this
 -- file). Every machine works that out from its own copy of the job
--- (refreshSites).
+-- (refreshSites). 230: so does a silage job's bunker in a farmer's yard
+-- while the job's being worked (TheContractorSilage.getSites), its
+-- parallelogram area rather than a circle.
 --
 -- No state of its own: everything lives on the job (job.spill, saved and
 -- streamed): fillTypeName, liters (what landed), the site circle (x, z,
@@ -63,7 +65,8 @@ TheContractorCropSpill.CLEANUP_COST = 400
 
 TheContractorCropSpill.SITE_REFRESH_MS = 1000
 
--- farmId -> { { x, z, radiusSq }, ... }, every machine (refreshSites).
+-- farmId -> { { x, z, radiusSq } or { area }, ... }, every machine
+-- (refreshSites).
 local sitesByFarm = {}
 
 function TheContractorCropSpill.new()
@@ -413,6 +416,13 @@ function TheContractorCropSpill.refreshSites()
                         radiusSq = job.spill.radius * job.spill.radius })
                 end
             end
+            -- 230: the farm's silage jobs' bunkers.
+            if TheContractorSilage ~= nil then
+                for _, site in ipairs(TheContractorSilage.getSites(farm.farmId)) do
+                    result[farm.farmId] = result[farm.farmId] or {}
+                    table.insert(result[farm.farmId], site)
+                end
+            end
         end
     end
     sitesByFarm = result
@@ -427,16 +437,23 @@ function TheContractorCropSpill:update(dt)
     TheContractorCropSpill.refreshSites()
 end
 
--- Whether a point is on one of the farm's open spill sites.
+-- Whether a point is on one of the farm's open spill sites (230: or its
+-- silage jobs' bunkers).
 function TheContractorCropSpill.isOnSite(farmId, x, z)
     local sites = farmId ~= nil and sitesByFarm[farmId] or nil
     if sites == nil or x == nil or z == nil then
         return false
     end
     for _, site in ipairs(sites) do
-        local dx, dz = x - site.x, z - site.z
-        if dx * dx + dz * dz <= site.radiusSq then
-            return true
+        if site.area ~= nil then
+            if TheContractorSilage.isInArea(site.area, x, z) then
+                return true
+            end
+        else
+            local dx, dz = x - site.x, z - site.z
+            if dx * dx + dz * dz <= site.radiusSq then
+                return true
+            end
         end
     end
     return false

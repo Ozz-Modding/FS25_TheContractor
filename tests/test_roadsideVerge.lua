@@ -11,6 +11,7 @@ local function setup()
     local world = stubs.install()
     TheContractor = { SaveKey = "TheContractor" }
     world:load("src/util/TCVergeScan.lua")
+    world:load("src/util/TCHedges.lua")
     world:load("src/business/RoadsideVerges.lua")
     TheContractorInbox = { getCustomerNamedArgs = function(message) return message.args end }
     TheContractorJobGeneration = { isGrass = function(index) return index == GRASS end }
@@ -791,4 +792,203 @@ test("the guide draws every section still to cut within reach, one line down the
     assertEquals(5, #lines)
     assertEquals(5.5, lines[1].a.z)
     assertEquals(2, lines[1].b.x)
+end)
+
+-- What stands on the verge --------------------------------------------------------------
+
+-- A look whose rays hit at `offsets` (one per ray that hits, each its own
+-- node) and whose box finds `objects` things, recording what it's asked.
+local function fakeLook(offsets, objects)
+    local look = { asked = {} }
+    function look.castRays()
+        local hits = {}
+        for i, offset in ipairs(offsets or {}) do
+            table.insert(hits, { offset = offset, node = "ray" .. i })
+        end
+        return hits
+    end
+    function look.countObjects(_, _, from, to, ignore)
+        table.insert(look.asked, { from = from, to = to, ignore = ignore })
+        return objects or 0
+    end
+    function look.isRowBlocked()
+        return false
+    end
+    return look
+end
+
+test("something most of a sample's rays hit runs along the road; fewer hits stand on their own", function()
+    setup()
+    local RV = TheContractorRoadsideVerges
+    assertEquals(nil, RV.getLineOffset({ 5, 6 }))
+    -- A post at 3 m in front of a fence at 6 m.
+    assertEquals(6, RV.getLineOffset({ 6.1, 6, 6.2, 6, 3 }))
+end)
+
+test("a verge stops short of a wall or fence, goes if one's too near the road, and takes two trees but not three", function()
+    setup()
+    local RV = TheContractorRoadsideVerges
+    local s = sample(0, 1, nil)
+    -- Nothing there.
+    local outer, reason = RV.clearBand(s, 1, 4, 6.5, fakeLook())
+    assertEquals(6.5, outer)
+    assertEquals(nil, reason)
+    -- A fence at 6.5 m: cut back short of it, its posts not counted as trees.
+    local look = fakeLook({ 6.5, 6.5, 6.5, 6.5, 6.5 })
+    outer, reason = RV.clearBand(s, 1, 4, 6.5, look)
+    assertEquals(6.5 - RV.LINE_CLEARANCE, outer)
+    assertEquals("trimmed", reason)
+    assertTrue(look.asked[1].ignore.ray1 and look.asked[1].ignore.ray5, "the fence's own")
+    assertEquals(outer + RV.OBSTACLE_OUTER_MARGIN, look.asked[1].to)
+    -- A wall 4.5 m out leaves too little.
+    outer, reason = RV.clearBand(s, 1, 4, 6.5, fakeLook({ 4.5, 4.5, 4.5 }))
+    assertEquals(nil, outer)
+    assertEquals("line", reason)
+    -- Two trees on it: mown round. Three: left out.
+    assertEquals(6.5, (RV.clearBand(s, 1, 4, 6.5, fakeLook({ 5 }, 2))))
+    outer, reason = RV.clearBand(s, 1, 4, 6.5, fakeLook({ 5 }, 3))
+    assertEquals(nil, outer)
+    assertEquals("objects", reason)
+end)
+
+test("a segment breaks where the verge is walled off, and the offer counts why", function()
+    setup()
+    local RV = TheContractorRoadsideVerges
+    local samples = road(12, 0, 1)
+    -- A wall right by the road from 50 to 60 m.
+    local look = fakeLook()
+    function look.castRays(sample)
+        if sample.x >= 50 and sample.x <= 60 then
+            return { { offset = 3, node = 1 }, { offset = 3, node = 1 }, { offset = 3, node = 1 } }
+        end
+        return {}
+    end
+    local stats = {}
+    local segments = RV.buildSegments(samples, look, stats)
+    -- 0-40 m is under 50 m; 70-110 m is 40 m: neither's a segment.
+    assertEquals(0, #segments)
+    assertEquals(2, stats.line)
+    -- Without the wall it's one.
+    assertEquals(1, #RV.buildSegments(samples, fakeLook(), {}))
+    -- A fence set back cuts the band but keeps the segment.
+    look = fakeLook({ 6, 6, 6 })
+    stats = {}
+    segments = RV.buildSegments(samples, look, stats)
+    assertEquals(1, #segments)
+    -- (Saved to a tenth of a metre.)
+    assertNear(6 - RV.LINE_CLEARANCE, segments[1].points[1].bands[1].outer, 0.051)
+    assertEquals(12, stats.trimmed)
+end)
+
+test("a row of cells with a tree in it is left out, not counted to cut", function()
+    setup()
+    local RV = TheContractorRoadsideVerges
+    local section = verge(3).sections[1]
+    -- A tree 3 m along: the rows it stands in (the box reaches a metre
+    -- either side) are those whose middle's within 2 m of it.
+    local look = fakeLook()
+    local asked = 0
+    function look.isRowBlocked(x, z, dirX, dirZ, side, from, to)
+        asked = asked + 1
+        assertEquals(TCVergeScan.START_OFFSET, from)
+        assertTrue(to > 6.75, "out past the outer cell")
+        return math.abs(x - 3) < RV.CELL_ALONG * 0.5 + RV.OBSTACLE_ALONG_MARGIN
+    end
+    RV.classifySection(section, false, look)
+    -- 5 rows (at 1, 3, 5, 7 and 9 m), asked once each: only the 3 m row's
+    -- 6 cells go (the 1 and 5 m rows are just out of reach).
+    assertEquals(5, asked)
+    local targets = RV.countSection(section)
+    assertEquals(24, targets)
+    local blocked = 0
+    for _, state in ipairs(section.cells) do
+        if state == RV.CELL_BLOCKED then
+            blocked = blocked + 1
+        end
+    end
+    assertEquals(6, blocked)
+    -- Saved and loaded as they are.
+    assertEquals(section.cells[7], RV.decodeCells(RV.encodeCells(section.cells))[7])
+end)
+
+-- Hedges with no collision ---------------------------------------------------------------
+
+test("a map's hedges are its hedge shapes with no collision, each its bounding sphere, a merged one left out", function()
+    setup()
+    -- A scene: a group holding two hedge pieces (one with a collision), a
+    -- hedge merged into one big mesh, a wall and a hedge's group node.
+    local nodes = {
+        root = { children = { "group", "wall" } },
+        group = { name = "hedgeSet01", children = { "h1", "h2", "merged" } },
+        h1 = { name = "hedge01", shape = true, x = 10, z = 5, radius = 2.2 },
+        h2 = { name = "Hedge02", shape = true, collision = true, x = 14, z = 5, radius = 2.2 },
+        merged = { name = "hedgeLong", shape = true, x = 0, z = 0, radius = 120 },
+        wall = { name = "wall01", shape = true, x = 20, z = 5, radius = 3 },
+    }
+    ClassIds = { SHAPE = 1 }
+    getHasClassId = function(node) return nodes[node].shape == true end
+    getName = function(node) return nodes[node].name end
+    getHasCollision = function(node) return nodes[node].collision == true end
+    getShapeWorldBoundingSphere = function(node) local n = nodes[node]; return n.x, 0, n.z, n.radius end
+    getNumOfChildren = function(node) return #(nodes[node].children or {}) end
+    getChildAt = function(node, i) return nodes[node].children[i + 1] end
+    g_currentMission.maps = { "root" }
+    local grid = TCHedges.getGrid()
+    assertEquals(1, grid.count)
+    local near = TCHedges.getNear(grid, 0, 0, 10)
+    assertEquals(1, #near)
+    assertEquals("h1", near[1].node)
+    assertEquals(0, #TCHedges.getNear(grid, 200, 200, 10))
+end)
+
+test("a hedge along the road stops the verge short of it, as a wall does; one on the other side doesn't", function()
+    setup()
+    local RV = TheContractorRoadsideVerges
+    local s = sample(0, 1, nil)
+    -- Pieces 4 m long (radius 2) every 4 m, their middles 7.5 m out on side 1.
+    local hedges = {}
+    for x = -8, 8, 4 do
+        table.insert(hedges, { x = x, z = 7.5, radius = 2 })
+    end
+    local hits = RV.getHedgeHits(s, 1, TCVergeScan.START_OFFSET, 7.25, hedges)
+    for k = 1, RV.OBSTACLE_SLICES do
+        assertEquals(7.5 - TCHedges.HALF_WIDTH, hits[k].offset)
+        assertTrue(hits[k].hedge, "a hedge's")
+    end
+    assertEquals(nil, next(RV.getHedgeHits(s, -1, TCVergeScan.START_OFFSET, 7.25, hedges)))
+    -- Out of the rays' reach: nothing.
+    assertEquals(nil, RV.getHedgeHits(s, 1, TCVergeScan.START_OFFSET, 6, hedges)[1])
+    -- A short piece only reaches the slices near it.
+    hits = RV.getHedgeHits(s, 1, TCVergeScan.START_OFFSET, 7.25, { { x = 4, z = 6, radius = 1 } })
+    assertEquals(nil, hits[1])
+    assertTrue(hits[5] ~= nil, "the slice 4 m along")
+end)
+
+test("a row of cells a hedge reaches into is left out, and one beyond the verge isn't", function()
+    setup()
+    local RV = TheContractorRoadsideVerges
+    -- A row at x = 3 on side 1, looked at out to 7 m.
+    assertTrue(RV.isRowHedged(3, 0, 1, 0, 1, 1.5, 7, { { x = 6, z = 6, radius = 1 } }), "in it")
+    assertTrue(RV.isRowHedged(3, 0, 1, 0, 1, 1.5, 7, { { x = 3, z = 7.5, radius = 1 } }), "its near edge in reach")
+    assertTrue(not RV.isRowHedged(3, 0, 1, 0, 1, 1.5, 7, { { x = 3, z = 9, radius = 1 } }), "beyond it")
+    assertTrue(not RV.isRowHedged(3, 0, 1, 0, 1, 1.5, 7, { { x = 3, z = -5, radius = 1 } }), "the other side")
+    assertTrue(not RV.isRowHedged(3, 0, 1, 0, 1, 1.5, 7, { { x = 10, z = 5, radius = 1 } }), "further along")
+end)
+
+-- Travel between segments ------------------------------------------------------------
+
+test("the price adds the driving between segments, nearest end next, each driven to its far end", function()
+    setup()
+    local RV = TheContractorRoadsideVerges
+    local function seg(x1, x2)
+        return { points = { { x = x1, z = 0 }, { x = x2, z = 0 } } }
+    end
+    -- One segment: no driving between.
+    assertEquals(0, RV.getTravelMetres({ seg(0, 100) }))
+    -- 0-100, then 500-400 (its 400 end nearest: 300 m), driven to 500,
+    -- then 1000-1100 (500 m): 800 m.
+    assertEquals(800, RV.getTravelMetres({ seg(0, 100), seg(1000, 1100), seg(500, 400) }))
+    assertEquals(math.floor((RV.RATE_PER_METRE * 1200 + RV.TRAVEL_RATE_PER_METRE * 800) * 0.8),
+        RV.getPrice(1200, 0.8, 800))
+    assertEquals(RV.getPrice(1200, 0.8), RV.getPrice(1200, 0.8, 0))
 end)

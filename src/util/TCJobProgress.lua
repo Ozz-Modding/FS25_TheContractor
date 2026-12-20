@@ -131,8 +131,11 @@ local function createMowModifier(state)
 end
 
 -- Mirrors HarvestMission:createModifier — a DensityMapMultiModifier summing
--- every one of the fruit type's "cut" growth states as done pixels, plus a
--- totalArea pass (growth state > 0) as the denominator. Deliberately not
+-- every growth state a harvest leaves as done pixels, plus a totalArea pass
+-- (growth state > 0) as the denominator. Vanilla's counts the cut states
+-- only; ours takes in the harvest transitions' targets too
+-- (TheContractorJobGeneration.getHarvestedStates), or a map's crop whose
+-- harvest goes to a state not marked cut never moved off 0% (2026-12-20). Deliberately not
 -- pulling in HarvestMission:getCompletion's liters-deposited blend: that
 -- half depends on a selling station and vehicle fill levels, machinery this
 -- ticket doesn't own (job payout is 022's concern) — this only answers "how
@@ -149,7 +152,7 @@ local function createHarvestModifier(state)
     local baseFilter = DensityMapFilter.new(baseModifier)
 
     local multiModifier = DensityMapMultiModifier.new()
-    for cutState, _ in pairs(fruitType.cutStates) do
+    for cutState in pairs(TheContractorJobGeneration.getHarvestedStates(fruitType)) do
         baseFilter:setValueCompareParams(DensityValueCompareType.EQUAL, cutState)
         multiModifier:addExecuteGet("done", baseModifier, baseFilter)
     end
@@ -416,6 +419,8 @@ end
 --                    job.workTotal, "remainingLiters" (windrow left) or
 --                    "remainingArea" (weeds left)
 --   getCompletion(job)  a measure that isn't a density-map scan at all
+--   adjust(job, fieldFraction)  the scan's fraction is only part of the
+--                    job: this turns it into the job's completion
 local JOB_TYPE_HANDLERS = {
     cultivate = { createModifier = createCultivateModifier },
     plow = { createModifier = createPlowModifier },
@@ -464,6 +469,11 @@ local JOB_TYPE_HANDLERS = {
     lime = { createModifier = createLimeModifier },
     roll = { createModifier = createRollModifier, fruitTypeSource = "current" },
     mulch = { createModifier = createMulchModifier, fruitTypeSource = "current" },
+    -- 230: the mow's scan, then the farmer's bunker (TheContractorSilage):
+    -- what's in it, its compaction, and done once it's blanketed.
+    silage = { createModifier = createMowModifier, fruitTypeSource = "current", adjust = function(job, fieldFraction)
+        return TheContractorSilage.getCompletion(job, fieldFraction)
+    end },
 }
 
 local function resolveTargetFruitType(field, source)
@@ -673,11 +683,22 @@ end
 -- (see update() below), since only one partition's worth of density-map
 -- reads happens per call. Returns 0 for a
 -- job whose scan state can't be built yet (see getOrCreateState).
+local getFieldCompletion
+
 function TCJobProgress.getCompletion(job)
     local handler = JOB_TYPE_HANDLERS[job.jobType]
     if handler ~= nil and handler.getCompletion ~= nil then
         return handler.getCompletion(job)
     end
+    local fraction = getFieldCompletion(job)
+    if handler ~= nil and handler.adjust ~= nil then
+        return handler.adjust(job, fraction)
+    end
+    return fraction
+end
+
+-- The density-map scan's part (getCompletion above).
+getFieldCompletion = function(job)
 
     if TCFieldPreparation.isPreparing(job) then
         return 0

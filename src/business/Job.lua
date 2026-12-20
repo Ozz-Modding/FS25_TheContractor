@@ -259,6 +259,10 @@ function TheContractorJob.new(id, farmId, jobType, fieldId, requiredSkillLevel, 
     -- geometry and which are done; the cells measured are the server's).
     -- nil for every other job.
     self.verge = nil
+    -- 230: a silage job's farmer's bunker (TheContractorSilage): its crop,
+    -- yard, placeable and index, target litres and area. Saved and sent to
+    -- clients. nil for every other job.
+    self.silage = nil
 
     -- 076: real-time ms left in a completed player-driven job's grace
     -- period (TheContractorJobs.GRACE_PERIOD_MS), while its field can still
@@ -377,6 +381,16 @@ function TheContractorJob.new(id, farmId, jobType, fieldId, requiredSkillLevel, 
     self.postedJob = nil
     self.customerFarmId = nil
     self.customerFarmGone = false
+
+    -- A hired harvest on a player farm's field (203, 204): the silo picked
+    -- for its crop (TCCropSilo), the placeable's uniqueId on the server
+    -- (saved; a posted job's contractor copy has its poster's), its network
+    -- object id on a client (nil: none, or it's gone). cropSiloNotified,
+    -- server-only: the silo its players were last told the crop went in
+    -- instead.
+    self.cropSiloUniqueId = nil
+    self.cropSiloObjectId = nil
+    self.cropSiloNotified = nil
 
     return self
 end
@@ -770,6 +784,11 @@ function TheContractorJob:getListFieldText()
     local jobDef = TheContractorJobGeneration ~= nil and TheContractorJobGeneration.JOB_TYPES[self.jobType] or nil
     if jobDef ~= nil and jobDef.offField and self.refuel == nil and self.lotInspection == nil then
         return "-"
+    end
+    -- 230: the field, then the farmland of the farmer's yard its bunker's in.
+    if self.silage ~= nil then
+        return string.format(g_i18n:getText("tc_silage_listField"), fieldName(self.fieldId),
+            farmlandText(self.silage.yardFarmlandId))
     end
     return fieldName(self.fieldId)
 end

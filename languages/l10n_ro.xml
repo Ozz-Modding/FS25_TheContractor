@@ -145,6 +145,7 @@
 		<text name="tc_equipment_need_implement_lime" text="Distribuitor de var" />
 		<text name="tc_equipment_need_implement_roll" text="Tăvălug" />
 		<text name="tc_equipment_need_implement_mulch" text="Tocător" />
+		<text name="tc_equipment_need_implement_silage" text="Cositoare" />
 		<text name="tc_equipment_need_baleTransport" text="Orice folosiți pentru a muta baloți (încărcător de baloți, remorcă, încărcător frontal)" />
 		<text name="tc_equipment_need_disposalSkip" text="Un container pentru a transporta piesele la (fila Antreprenor din meniul de construcții)" />
 		<text name="tc_equipment_need_chainsaw" text="Drujbă" />
@@ -376,6 +377,7 @@
 		<text name="tc_jobType_lime" text="Împrăștierea varului" />
 		<text name="tc_jobType_roll" text="Tăvălugire" />
 		<text name="tc_jobType_mulch" text="Tocare" />
+		<text name="tc_jobType_silage" text="Siloz" />
 		<text name="tc_inbox_empty" text="Nu există nimic în căsuța dvs. poștală în acest moment - reveniți mai târziu sau cumpărați reclame pentru a atrage mai multe." />
 		<text name="tc_inbox_columnType" text="Tip" />
 		<text name="tc_inbox_columnMessage" text="Mesaj" />
@@ -451,6 +453,14 @@
 		<text name="tc_jobDetails_field" text="Teren" />
 		<text name="tc_jobDetails_customer" text="Client" />
 		<text name="tc_jobDetails_readyFrom" text="Gata de la" />
+		<text name="tc_jobDetails_silo" text="Siloz" />
+		<text name="tc_cropSilo_name" text="%s (câmpul %s)" />
+		<text name="tc_cropSilo_option" text="%s: %s liber" />
+		<text name="tc_cropSilo_optionShared" text="%s, comun: %s liber" />
+		<text name="tc_cropSilo_pickPrompt" text="În ce siloz să ajungă %s? O echipă angajată îl descarcă acolo, apoi în următorul siloz cu loc când acela se umple." />
+		<text name="tc_cropSilo_problemSilo" text="Acel siloz nu primește această cultură." />
+		<text name="tc_cropSilo_notifyFull" text="Recolta de pe câmpul %s merge în %s: %s este plin." />
+		<text name="tc_cropSilo_notifyGone" text="Recolta de pe câmpul %s merge în %s: silozul ales nu mai există." />
 		<text name="tc_jobDetails_due" text="Scadent" />
 		<text name="tc_jobDetails_price" text="Preț" />
 		<text name="tc_jobDetails_status" text="Stare" />
@@ -797,6 +807,7 @@
 		<text name="tc_allocation_workerHeadingCount" text="Muncitori (%d/%d)" />
 		<text name="tc_allocation_workerHeadingMyself" text="Muncitori (dumneavoastră)" />
 		<text name="tc_allocation_equipmentHeading" text="Echipament" />
+		<text name="tc_allocation_plate" text="Număr: %s" />
 		<text name="tc_allocation_role_tractor" text="Tractor" />
 		<text name="tc_allocation_role_implement" text="Implement" />
 		<text name="tc_allocation_role_harvester" text="Combină de recoltat" />
@@ -1707,6 +1718,23 @@
 		<text name="tc_yardBales_fill_DRYGRASS_WINDROW" text="fân" />
 		<text name="tc_yardBales_fill_SILAGE" text="siloz" />
 		<text name="tc_yardBales_location" text="%s curtea" />
+		<text name="tc_silage_chip_mow" text="%d%% cosit" />
+		<text name="tc_silage_chip_fill" text="%d%% în siloz" />
+		<text name="tc_silage_chip_compact" text="%d%% compactat" />
+		<text name="tc_silage_chip_blanket" text="Gata de acoperit" />
+		<text name="tc_silage_chip_done" text="Acoperit" />
+		<text name="tc_silage_bunkerLabel" text="Siloz" />
+		<text name="tc_silage_bunkerValue" text="%s, %s" />
+		<text name="tc_silage_fillLabel" text="În siloz" />
+		<text name="tc_silage_fillShare" text="%s (%d%%)" />
+		<text name="tc_silage_expectedLabel" text="Așteptat" />
+		<text name="tc_silage_mownLabel" text="Cosit" />
+		<text name="tc_silage_blanketedLabel" text="Acoperit" />
+		<text name="tc_silage_blanketedYes" text="Da" />
+		<text name="tc_silage_notBlanketed" text="Încă nu" />
+		<text name="tc_silage_compactionLabel" text="Compactare" />
+		<text name="tc_silage_listField" text="%s &gt; %s" />
+		<text name="tc_silage_offerNote" text="Cosește iarba, du-o în silozul fermierului, treci peste ea până e complet compactată, apoi acoper-o. E gata când silozul e acoperit cu cel puțin litrii afișați." />
 		<text name="tc_yardBales_deliveryValue" text="Aproximativ %d baloți de %s (%s)" />
 		<text name="tc_yardBales_deliveredSuffix" text=", %d%% în" />
 		<text name="tc_yardBales_detailOrder" text="Comandă" />
@@ -1917,6 +1945,7 @@
 		<text name="tc_equipment_missing_implement_lime" text="un distribuitor de var" />
 		<text name="tc_equipment_missing_implement_roll" text="un tăvălug" />
 		<text name="tc_equipment_missing_implement_mulch" text="un tocător" />
+		<text name="tc_equipment_missing_implement_silage" text="o cositoare" />
 		<text name="tc_equipment_missing_seedTank" text="un rezervor de semințe (buncăr frontal) - Semănătoarea nu are buncăr propriu" />
 		<text name="tc_equipment_missing_seedTankHitch" text="un rezervor de semințe potrivit pentru tractor (un buncăr frontal necesită ridicător frontal)" />
 		<text name="tc_equipment_missing_tool" text="unealta prin care este împrăștiat rezervorul (alegeți și bara de drenaj sau injectorul)" />
@@ -2721,6 +2750,8 @@
 		<text name="tc_help_jobTypes_4" text="Unele locuri de muncă provin din lucruri care se întâmplă: curățarea deșeurilor ilegale sau a copacilor căzuți, arat un câmp rupt de mașinile de plimbare sau ajutorarea unui fermier. Acestea sunt prezentate în pagini separate." />
 		<text name="tc_help_jobTypes_5_title" text="Cine poate face asta" />
 		<text name="tc_help_jobTypes_5" text="Rândul Echipaj al ofertei indică dacă un muncitor poate face asta, dacă este nevoie de doi muncitori sau dacă este doar a ta. Munca cu erbicide necesită un muncitor cu certificat de pulverizare." />
+		<text name="tc_help_jobTypes_6_title" text="Siloz" />
+		<text name="tc_help_jobTypes_6" text="Un fermier cu un siloz de tip tranșee gol în curte poate vrea să fie pusă în el o parcelă de iarbă. Cosește parcela, du iarba în siloz (proaspătă sau pălită), treci peste ea până e complet compactată, apoi acoper-o. Doar tu poți accepta lucrarea, dar poți lăsa părți din ea angajaților cu Courseplay sau AutoDrive. Cât durează lucrarea poți descărca, împinge și încărca cu cupa în acel siloz, dar nicăieri altundeva în curte. Detaliile lucrării arată cât trebuie să intre: cam nouă zecimi din cât dă parcela. E gata când silozul e acoperit cu atât în el. Dacă îl acoperi cu mai puțin sau ratezi termenul, lucrarea eșuează și fermierul golește silozul. După ce a fermentat, fermierul îl dă animalelor și silozul e din nou liber." />
 		<text name="tc_help_planning_title" text="Fila Locuri de muncă" />
 		<text name="tc_help_planning_1" text="Fila Locuri de muncă listează tot ce ai preluat. Gata acum arată lucrările care pot fi făcute astăzi, cu scadența cea mai apropiată. Viitoare arată lucrările care nu sunt încă gata, cum ar fi o recoltă, în funcție de ziua în care pot începe." />
 		<text name="tc_help_planning_2_title" text="Detalii despre lucrare" />
@@ -2732,7 +2763,7 @@
 		<text name="tc_help_planning_5_title" text="Date scadente" />
 		<text name="tc_help_planning_5" text="O lucrare neterminată până la sfârșitul zilei scadente eșuează. Vezi Calitate, plată și lucrări eșuate. Schimbarea zilelor pe lună păstrează data fiecărei lucrări: o lucrare scadentă în octombrie este tot scadentă în octombrie." />
 		<text name="tc_help_planning_6_title" text="Propriile tale câmpuri" />
-		<text name="tc_help_planning_6" text="Lucrare nouă îți pune personalul și utilajele la lucru pe unul dintre câmpurile tale. Alege câmpul, lucrarea (orice poate primi în următorul an: semănatul în lunile culturii, recoltarea unei culturi care încă crește de când ar trebui să fie gata), cultura de semănat, cel mai devreme început și termenul. Se alocă la fel ca orice altă lucrare, dar nimeni nu plătește și nimeni nu e dezamăgit: fără reputație, fără client și fără scor de calitate, și nu se pierde nimic dacă nu e gata la timp. Echipa ajunge și se întoarce mai repede, iar muncitorii tot învață. O echipă angajată duce recolta la silozurile tale și se oprește când sunt pline. Pe câmp nu se face nimic înainte: o lucrare cu întorcătorul de fân sau cu presa de balotat are nevoie ca brazda să fie deja acolo. Aratul și cultivatorul se pot face oricând, chiar și peste o cultură coaptă, iar fertilizarea sau amendarea cu var până când câmpul e la maxim, deși îngrășământul nu prinde pe o cultură coaptă, nici varul pe una în creștere. Anulați lucrarea elimină una care nu este încă alocată (Gestionează lucrarea, când ar putea fi și oferită)." />
+		<text name="tc_help_planning_6" text="Lucrare nouă îți pune personalul și utilajele la lucru pe unul dintre câmpurile tale. Alege câmpul, lucrarea (orice poate primi în următorul an: semănatul în lunile culturii, recoltarea unei culturi care încă crește de când ar trebui să fie gata), cultura de semănat, cel mai devreme început și termenul. Se alocă la fel ca orice altă lucrare, dar nimeni nu plătește și nimeni nu e dezamăgit: fără reputație, fără client și fără scor de calitate, și nu se pierde nimic dacă nu e gata la timp. Echipa ajunge și se întoarce mai repede, iar muncitorii tot învață. La o recoltare alegi în care dintre silozurile tale ajunge recolta (ale tale apar înaintea celor comune). O echipă angajată o descarcă acolo; când acela se umple, ajunge în următorul siloz cu loc și ești anunțat, iar echipa se oprește doar când sunt toate pline. Pe câmp nu se face nimic înainte: o lucrare cu întorcătorul de fân sau cu presa de balotat are nevoie ca brazda să fie deja acolo. Aratul și cultivatorul se pot face oricând, chiar și peste o cultură coaptă, iar fertilizarea sau amendarea cu var până când câmpul e la maxim, deși îngrășământul nu prinde pe o cultură coaptă, nici varul pe una în creștere. Anulați lucrarea elimină una care nu este încă alocată (Gestionează lucrarea, când ar putea fi și oferită)." />
 		<text name="tc_help_planning_7_title" text="Oferirea lucrărilor altor companii" />
 		<text name="tc_help_planning_7" text="În multiplayer, o lucrare pe propriul câmp poate fi oferită celorlalte companii: alege asta când creezi lucrarea sau folosește Oferă lucrarea pentru una care nu este alocată. Prețul este sugerat după cât valorează lucrarea și poți cere mai puțin sau mai mult în pași de 10%. Fiecare altă companie primește oferta în Inbox, ca să o accepte sau să o refuze, fără negociere, iar o face prima care acceptă. După ce termină îți trimite factura, iar o lună mai târziu banii se iau din contul tău, indiferent de sold. Dacă ratează termenul, nu se datorează nimic. Dacă nimeni nu o preia (toți refuză, sau nimeni nu o preia până la prânz în ziua termenului), ești anunțat și lucrarea revine la tine. Retrage oferta retrage una pe care nimeni nu a acceptat-o. Preluarea lucrării oferite de altă companie aduce bani și reputație ca orice lucrare, dar câmpul și cultura sunt ale lor: nu se pregătește și nu se curăță nimic, iar o echipă angajată duce recolta la silozurile lor. Odată preluată, o poți anula până se face 5 la sută din ea, plătind munca făcută și un sfert din rest; după aceea ești angajat. Compania care o face o poate returna oricând: îți plătește 15 la sută din preț, pierde reputație ca și cum ar fi ratat-o și nu primește nimic pentru munca făcută. Oricum ar fi, lucrarea revine la tine." />
 		<text name="tc_help_allocating_title" text="Alocarea unei echipe" />

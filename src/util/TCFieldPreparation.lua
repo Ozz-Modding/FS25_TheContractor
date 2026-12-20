@@ -609,7 +609,8 @@ function TCFieldPreparation.getJobWindrowFillType(job)
     end
     local fruitTypeIndex = job:getFruitTypeIndex()
     local grassWindrows = TheContractorJobGeneration.getGrassWindrows(fruitTypeIndex)
-    if job.jobType == "tedder" or job.jobType == "mow" then
+    -- 230: a silage job mows, as a mow job does.
+    if job.jobType == "tedder" or job.jobType == "mow" or job.jobType == "silage" then
         return grassWindrows ~= nil and grassWindrows.fresh or FillType.GRASS_WINDROW
     end
     return TheContractorJobGeneration.getBaleWindrowFillType(fruitTypeIndex)
@@ -966,7 +967,8 @@ function TCFieldPreparation.prepareFieldForJob(job)
     local fieldState = field:getFieldState()
     local ok = true
 
-    if jobType == "harvest" or jobType == "mow" then
+    if jobType == "harvest" or jobType == "mow" or jobDef.fillsBunker then
+        -- 230: a silage job's grass, standing to be mown.
         ok = prepareStandingCrop(job, field)
     elseif TCFieldPreparation.GROUND_TYPE_BY_JOB_TYPE[jobType] ~= nil then
         -- 208: a field that can still be worked as it is stays as it is.
@@ -1465,6 +1467,8 @@ end
 TCFieldPreparation.FINISHES = {
     harvest = finishCutCrop,
     mow = finishCutCrop,
+    -- 230: the grass left standing, cut.
+    silage = finishCutCrop,
     -- 208: in getSowPasses' parts: the spray layer and roller level as the
     -- seeder leaves them, the ground the field's seeder left, then the crop.
     sow = function(task, job, pass)
@@ -1606,6 +1610,13 @@ TCFieldPreparation.CLEARS_WINDROW = {
         return { TCFieldPreparation.getJobWindrowFillType(job) }
     end,
     tedder = function(job)
+        local fruitTypeIndex = job:getFruitTypeIndex()
+        local grassWindrows = TheContractorJobGeneration.getGrassWindrows(fruitTypeIndex)
+        return { TCFieldPreparation.getJobWindrowFillType(job),
+            grassWindrows ~= nil and grassWindrows.dry or FillType.DRYGRASS_WINDROW }
+    end,
+    -- 230: whatever grass didn't go in the bunker, fresh or wilted.
+    silage = function(job)
         local fruitTypeIndex = job:getFruitTypeIndex()
         local grassWindrows = TheContractorJobGeneration.getGrassWindrows(fruitTypeIndex)
         return { TCFieldPreparation.getJobWindrowFillType(job),

@@ -10,9 +10,10 @@
 --   - nothing's done to the field at allocation, only a baseline measured
 --     (TCFieldPreparation.prepareOwnField), and it isn't finished off after
 --     (finishField), nor are its bales taken (clearUpAfterJob)
---   - a hired crew's harvest is carted to the farm's own silos, held when
---     they're full (TCHaulage.storeOwnCrop, getOwnCropHold); a player's
---     combine is theirs to empty
+--   - a hired crew's harvest is carted to the farm's own silos, the one
+--     the player picked first (TCCropSilo), held when they're all full
+--     (TCHaulage.storeOwnCrop, getOwnCropHold); a player's combine is
+--     theirs to empty
 --   - the road part of the trip out and back is shorter
 --     (TheContractorJobs.getTravelFactor)
 --   - Precision Farming and Soil & Fertilizer's sprayer controls work as
@@ -421,7 +422,10 @@ end
 -- pricePercent (204): posted to the other companies as it's made, at that
 -- percentage of the suggested price (TCOwnJobPosting). startDay: the
 -- earliest it may be allocated (nil: the first day it's doable).
-function TCOwnFieldJobs.create(farmId, fieldId, jobType, fruitTypeName, deadlineDay, pricePercent, startDay)
+-- siloObjectId: a harvest's silo, the placeable's network id (TCCropSilo;
+-- nil: none picked, so the farm's silos in their usual order).
+function TCOwnFieldJobs.create(farmId, fieldId, jobType, fruitTypeName, deadlineDay, pricePercent, startDay,
+                               siloObjectId)
     if not g_currentMission:getIsServer() then
         return nil, "tc_ownJob_problemNotNow"
     end
@@ -430,6 +434,11 @@ function TCOwnFieldJobs.create(farmId, fieldId, jobType, fruitTypeName, deadline
         startDay)
     if problem ~= nil then
         return nil, problem
+    end
+    local siloProblem, siloUniqueId = TCCropSilo.getRequestProblem(farmId, jobType, option.fruitTypeIndex,
+        siloObjectId)
+    if siloProblem ~= nil then
+        return nil, siloProblem
     end
     local readyDay = startDay > g_currentMission.environment.currentMonotonicDay and startDay or nil
     if pricePercent ~= nil then
@@ -450,7 +459,7 @@ function TCOwnFieldJobs.create(farmId, fieldId, jobType, fruitTypeName, deadline
     local job = tc.Jobs:createJob(farmId, jobType, fieldId, 1, TCCalendar.getPeriodFromDay(deadlineDay),
         TCCalendar.getDayInPeriodFromDay(deadlineDay), 0, tc.JobGeneration:canFulfill(farmId, jobDef, fruitTypeIndex),
         recordedFruitTypeName, deadlineDay, false, nil, TheContractorJobGeneration.getFieldStartState(field, jobDef),
-        nil, nil, nil, nil, nil, readyDay, nil, nil, nil, nil, true)
+        nil, nil, nil, nil, nil, readyDay, nil, nil, nil, nil, true, nil, nil, siloUniqueId)
     if job == nil then
         return nil, "tc_ownJob_problemNotNow"
     end
@@ -511,7 +520,7 @@ end
 function TCOwnFieldJobs.handleRequest(request)
     if request.kind == TCOwnFieldJobs.KIND.CREATE then
         local job, problem = TCOwnFieldJobs.create(request.farmId, request.fieldId, request.jobType,
-            request.fruitTypeName, request.deadlineDay, request.pricePercent, request.startDay)
+            request.fruitTypeName, request.deadlineDay, request.pricePercent, request.startDay, request.siloObjectId)
         return problem, job ~= nil and job.id or nil
     elseif request.kind == TCOwnFieldJobs.KIND.REMOVE then
         return TCOwnFieldJobs.remove(request.farmId, request.jobId), request.jobId
@@ -530,7 +539,8 @@ end
 -- Asks the server, and returns the token its answer comes back under
 -- (takeAnswer). The host answers itself straight away. request: { kind,
 -- farmId, fieldId, jobType, fruitTypeName, startDay, deadlineDay,
--- pricePercent (204: posted as it's made) } to make one, { kind, farmId, jobId } to take one
+-- pricePercent (204: posted as it's made), siloObjectId (a harvest's silo,
+-- TCCropSilo) } to make one, { kind, farmId, jobId } to take one
 -- back, withdraw its post, call it off or hand it back (212), { kind, farmId, jobId, pricePercent } to post
 -- one.
 function TCOwnFieldJobs.request(request)

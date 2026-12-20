@@ -263,3 +263,97 @@ test("a fertilize job counts every spray level above its start", function()
     assertEquals(compares[1][2], 1)
     assertEquals(compares[1][3], 3)
 end)
+
+-- Reported (2026-12-20, FS25_StMary_NE_RCS): a combine harvest of the map's
+-- feed corn stayed at 0% cut. Its harvest goes from harvestReady3 to
+-- "harvested", which it doesn't mark isCut, so the cut states alone never
+-- saw any of the field done. The state a harvest goes to counts as cut.
+local FEEDCORN_CUT, FEEDCORN_HARVESTED = 9, 11
+
+-- The whole field at one growth state; the multi-modifier sums the field's
+-- 100 pixels into each name whose compare that state passes.
+local function harvestField(world, fieldState)
+    local filter = {}
+    function filter:setValueCompareParams(compareType, value)
+        self.compareType, self.value = compareType, value
+    end
+    DensityMapFilter = { new = function() return filter end }
+    local modifier = {}
+    function modifier:setPolygonClipRegion() end
+    function modifier:getPolygonMinMaxZ() return 0, 40 end
+    DensityMapModifier = { new = function() return modifier end }
+    DensityValueCompareType = { BETWEEN = 1, EQUAL = 2, GREATER = 3 }
+    DensityMapMultiModifier = {
+        new = function()
+            local multi = { gets = {} }
+            function multi:addExecuteGet(name, _, f)
+                table.insert(self.gets, { name = name, compareType = f.compareType, value = f.value })
+            end
+            function multi:resetStats() end
+            -- One partition: the whole field read at once.
+            function multi:getPolygonMinMaxZ() return nil end
+            function multi:execute(_, pixels)
+                pixels.done, pixels.totalArea = 0, 0
+                for _, get in ipairs(self.gets) do
+                    local passes = (get.compareType == DensityValueCompareType.EQUAL and fieldState == get.value) or
+                        (get.compareType == DensityValueCompareType.GREATER and fieldState > get.value)
+                    if passes then
+                        pixels[get.name] = pixels[get.name] + 100
+                    end
+                end
+            end
+            return multi
+        end,
+    }
+    g_fruitTypeManager = {
+        getFruitTypeByName = function() return world.fruitType end,
+        getFruitTypeByIndex = function() return world.fruitType end,
+    }
+    world.fruitType = {
+        index = 7,
+        terrainDataPlaneId = 1,
+        startStateChannel = 0,
+        numStateChannels = 4,
+        cutState = FEEDCORN_CUT,
+        cutStates = { [FEEDCORN_CUT] = true },
+        harvestTransitions = { [5] = FEEDCORN_CUT, [6] = FEEDCORN_CUT, [7] = FEEDCORN_HARVESTED },
+    }
+end
+
+local function scanHarvest(world)
+    local job = addJob(world, "harvest")
+    job.fruitTypeName = "FEEDCORN"
+    TCJobProgress.update(TCJobProgress.POLL_INTERVAL_MS)
+    for _ = 1, 80 do
+        TCJobProgress.update(16)
+    end
+    return job
+end
+
+test("a harvest left at a state its crop doesn't mark cut counts as done", function()
+    local world = setup()
+    harvestField(world, FEEDCORN_HARVESTED)
+    assertNear(scanHarvest(world).completionPercentage, 100, 1e-9)
+end)
+
+test("a harvest at the crop's cut state still counts as done", function()
+    local world = setup()
+    harvestField(world, FEEDCORN_CUT)
+    assertNear(scanHarvest(world).completionPercentage, 100, 1e-9)
+end)
+
+test("a crop still standing isn't counted as harvested", function()
+    local world = setup()
+    harvestField(world, 7)
+    assertEquals(scanHarvest(world).completionPercentage, 0)
+end)
+
+test("a crop's harvested states are its cut states and its harvests' targets", function()
+    local states = TheContractorJobGeneration.getHarvestedStates({
+        cutStates = { [9] = true },
+        harvestTransitions = { [5] = 9, [7] = 11 },
+    })
+    assertTrue(states[9] == true, "cut state")
+    assertTrue(states[11] == true, "harvest target")
+    assertTrue(states[7] == nil, "harvest-ready state")
+end)

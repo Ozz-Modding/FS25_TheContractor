@@ -35,6 +35,8 @@
 -- site was kept still has its field's).
 -- 222: a roadside verge job gets one on the middle of its nearest verge
 -- section still to cut (the map draws the verges themselves, TCVergeMap).
+-- 230: a silage job keeps its field's circle and gets a second on the
+-- farmer's bunker (keyed "<jobId>_bunker"), marked whenever the field is.
 
 TCJobHotspots = {}
 
@@ -135,7 +137,8 @@ end
 -- 124's drop areas, 126's trailers and 127's machines run dry (likewise),
 -- 152's auction lots to inspect, and 075's dump sites (from the offer).
 -- 107's fallen trees have one per tree still on its road, keyed
--- "<jobId>_<n>". 176's drop points are keyed "<jobId>_delivery".
+-- "<jobId>_<n>". 176's drop points are keyed "<jobId>_delivery", 230's
+-- bunkers "<jobId>_bunker".
 function TCJobHotspots.getSpotPositions(farmId)
     local positions = {}
     for jobId, vehicle in pairs(TCJobHotspots.getBreakdownMachines(farmId)) do
@@ -151,6 +154,11 @@ function TCJobHotspots.getSpotPositions(farmId)
         local dropSpot = lastDayOfMonth ~= nil and TCJobHotspots.getDropSpot(job, lastDayOfMonth) or nil
         if dropSpot ~= nil then
             positions[job.id .. "_delivery"] = dropSpot
+        end
+        -- 230: the farmer's bunker, whenever its field is marked, so the two
+        -- come and go together.
+        if job.silage ~= nil and lastDayOfMonth ~= nil and TCJobHotspots.isMarked(job, lastDayOfMonth) then
+            positions[job.id .. "_bunker"] = TheContractorSilage.getSpot(job)
         end
         if job.spill ~= nil and isTakenOn(job.state) then
             positions[job.id] = { x = job.spill.x, z = job.spill.z }

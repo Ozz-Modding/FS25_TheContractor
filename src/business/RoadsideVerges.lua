@@ -5,7 +5,8 @@
 -- point has the total near it). One offer, a copy in each company's inbox
 -- (each an ordinary offered job of type roadsideVerge, the copies sharing
 -- verge.offerId); the first to accept takes it and the others' copies go
--- (onJobAccepted). Paid RATE_PER_METRE of road, at least MIN_PAY, due by the
+-- (onJobAccepted). Paid RATE_PER_METRE of road, at least MIN_PAY, and
+-- TRAVEL_RATE_PER_METRE of the driving between its segments, due by the
 -- month's end, player only, never quoted (fixedPrice).
 --
 -- Where: TCVergeScan's walk of the roads (222's spike), counting grass only
@@ -15,6 +16,20 @@
 -- piece's run of such verge, either side, a lane of a road only once
 -- (TCVergeScan.markLaneDuplicates), MIN_SEGMENT at least. Road pieces aren't
 -- joined: a job is a total, and the map's lines show every segment.
+--
+-- Obstacles: a verge is offered only where a mower can get at it from the
+-- road. At each sample, OBSTACLE_SLICES rays go out across its verge
+-- (clearBand): something LINE_SLICES of them hit runs along the road (a
+-- wall, fence or hedge with a collision), and the verge stops
+-- LINE_CLEARANCE short of it, or isn't one if too little's left. Things
+-- standing on their own (a tree, a post, a sign), found by a box over the
+-- verge, are mown round, up to MAX_OBSTACLES a sample; more and the side's
+-- left out there. Then at the offer each row of cells (CELL_ALONG of one
+-- side) with something standing in it, from the road out, is left out
+-- (CELL_BLOCKED), so a tree costs only the grass round it, never the
+-- section. A hedge with no collision (most maps' are meshes only), which
+-- the engine's rays never see, is TCHedges': a ray reaching it hits it, and
+-- a row it reaches into is left out, as for anything else.
 --
 -- What's done: each segment is split into sections of SECTION_SAMPLES of
 -- the scan's samples (10 m), short so a tree or a post across one stretch
@@ -65,6 +80,9 @@ RV.CENTRE_TRIES = 10
 
 RV.RATE_PER_METRE = 3
 RV.MIN_PAY = 1500
+-- Per metre of driving between the job's segments (getTravelMetres): about
+-- half what mowing pays for the time.
+RV.TRAVEL_RATE_PER_METRE = 0.25
 
 -- The scan's samples a section spans (its points are one more), and the
 -- fewest left over for a section of its own (else the last takes them).
@@ -109,9 +127,35 @@ RV.SPOT_RADIUS = 20
 RV.CELL_TARGET = "t"
 RV.CELL_DONE = "d"
 RV.CELL_NONE = "-"
+-- Grass a mower can't reach for something standing on the verge.
+RV.CELL_BLOCKED = "x"
 
 -- Sides of the road, as TCVergeScan's (-1, 1), by save name.
 RV.SIDE_NAMES = { [-1] = "a", [1] = "b" }
+
+-- What stands on or beside a verge (see "Obstacles" in the header): what
+-- a mower hits, OBSTACLE_FLOOR to OBSTACLE_TOP metres above the ground (a
+-- kerb's below it, a tree's crown above).
+RV.OBSTACLE_MASK = CollisionFlag ~= nil and (CollisionFlag.STATIC_OBJECT + CollisionFlag.BUILDING +
+    CollisionFlag.TREE) or 0
+RV.OBSTACLE_FLOOR = 0.3
+RV.OBSTACLE_TOP = 2
+-- Rays out across the verge at each sample, OBSTACLE_SLICES of them
+-- CELL_ALONG apart, at each of these heights above the ground.
+RV.OBSTACLE_RAY_HEIGHTS = { 0.5, 1.2 }
+RV.OBSTACLE_SLICES = 5
+-- Something hit by this many of a sample's rays runs along the road (a
+-- wall, a fence, a hedge): the verge stops LINE_CLEARANCE short of it.
+RV.LINE_SLICES = 3
+RV.LINE_CLEARANCE = 0.75
+-- Things standing on their own on a sample's verge (a tree, a post) that
+-- a mower can go round; more and it's left out.
+RV.MAX_OBSTACLES = 2
+-- Metres along the road either side of a row of cells that something
+-- standing there takes the row out (the mower lifted round it), and past
+-- the row's outer edge it's looked for.
+RV.OBSTACLE_ALONG_MARGIN = 1
+RV.OBSTACLE_OUTER_MARGIN = 0.25
 
 function RV.new()
     local self = setmetatable({}, TheContractorRoadsideVerges_mt)
@@ -144,9 +188,50 @@ function RV.isOfferMonth(month)
     return RV.OFFER_MONTHS[month] == true
 end
 
--- The price for so many metres of road, before TCEconomyScale.
-function RV.getPrice(metres, payMultiplier)
-    return math.floor(math.max(RV.MIN_PAY, RV.RATE_PER_METRE * metres) * (payMultiplier or 1))
+-- The price for so many metres of road, and travelMetres between its
+-- segments (getTravelMetres), before TCEconomyScale.
+function RV.getPrice(metres, payMultiplier, travelMetres)
+    return math.floor((math.max(RV.MIN_PAY, RV.RATE_PER_METRE * metres) + RV.TRAVEL_RATE_PER_METRE * (travelMetres or 0)) *
+        (payMultiplier or 1))
+end
+
+-- The metres of driving between a job's segments, straight line, on a
+-- route from the first (the nearest the area's middle) along each in turn
+-- to the nearest end of the next not yet on it, which is then driven to
+-- its other end. Pure: the segments' points.
+function RV.getTravelMetres(segments)
+    if #segments < 2 then
+        return 0
+    end
+    local function distance(a, b)
+        return math.sqrt((a.x - b.x) ^ 2 + (a.z - b.z) ^ 2)
+    end
+    local visited = { [1] = true }
+    local at = segments[1].points[#segments[1].points]
+    local travel = 0
+    for _ = 2, #segments do
+        local best, bestDistance, bestFirst = nil, math.huge, true
+        for index, segment in ipairs(segments) do
+            if not visited[index] and #segment.points > 0 then
+                local toFirst = distance(at, segment.points[1])
+                local toLast = distance(at, segment.points[#segment.points])
+                if toFirst < bestDistance then
+                    best, bestDistance, bestFirst = index, toFirst, true
+                end
+                if toLast < bestDistance then
+                    best, bestDistance, bestFirst = index, toLast, false
+                end
+            end
+        end
+        if best == nil then
+            break
+        end
+        visited[best] = true
+        travel = travel + bestDistance
+        local points = segments[best].points
+        at = bestFirst and points[#points] or points[1]
+    end
+    return travel
 end
 
 -- Whether a scanned band (TCVergeScan.profileSide's) is the council's to
@@ -161,8 +246,100 @@ function RV.isEligibleBand(band)
     return band.cuttable / band.count >= RV.MIN_READY_SHARE
 end
 
--- A sample's eligible bands, { [side] = { inner, outer } }, or nil.
-function RV.getSampleBands(sample)
+-- The offset a wall, fence or hedge stands at, from a sample's rays' first
+-- hits (offsets, one per ray that hit): the LINE_SLICES-th nearest, so
+-- something nearer hit by fewer rays stands on its own. Nil if fewer rays
+-- hit anything.
+function RV.getLineOffset(offsets)
+    if #offsets < RV.LINE_SLICES then
+        return nil
+    end
+    local sorted = {}
+    for i, offset in ipairs(offsets) do
+        sorted[i] = offset
+    end
+    table.sort(sorted)
+    return sorted[RV.LINE_SLICES]
+end
+
+-- Where a hedge (TCHedges': { x, z, radius }) is from a road's middle at
+-- (x, z) going (dirX, dirZ): how far along, and how far out on `side`
+-- (negative: the other side).
+local function getHedgePlace(hedge, x, z, dirX, dirZ, side)
+    local dx, dz = hedge.x - x, hedge.z - z
+    return dx * dirX + dz * dirZ, (dz * dirX - dx * dirZ) * side
+end
+
+-- The hedges' hits on a sample's rays (castRays' slices, `from` to `to`
+-- out on `side`): { [slice] = { offset, node, hedge = true } }, each the
+-- nearest hedge reaching along to that slice (its radius), at its middle's
+-- offset less TCHedges.HALF_WIDTH.
+function RV.getHedgeHits(sample, side, from, to, hedges)
+    local hits = {}
+    for _, hedge in ipairs(hedges) do
+        local along, across = getHedgePlace(hedge, sample.x, sample.z, sample.dirX, sample.dirZ, side)
+        local offset = math.max(from, across - TCHedges.HALF_WIDTH)
+        if across > 0 and offset <= to then
+            for k = 1, RV.OBSTACLE_SLICES do
+                local sliceAlong = (k - (RV.OBSTACLE_SLICES + 1) * 0.5) * RV.CELL_ALONG
+                if math.abs(along - sliceAlong) <= hedge.radius and (hits[k] == nil or offset < hits[k].offset) then
+                    hits[k] = { offset = offset, node = hedge.node or hedge, hedge = true }
+                end
+            end
+        end
+    end
+    return hits
+end
+
+-- Whether a hedge reaches into a row of cells (isRowBlocked's).
+function RV.isRowHedged(x, z, dirX, dirZ, side, from, to, hedges)
+    local halfAlong = RV.CELL_ALONG * 0.5 + RV.OBSTACLE_ALONG_MARGIN
+    for _, hedge in ipairs(hedges) do
+        local along, across = getHedgePlace(hedge, x, z, dirX, dirZ, side)
+        if math.abs(along) <= halfAlong + hedge.radius and across + TCHedges.HALF_WIDTH >= from and
+                across - TCHedges.HALF_WIDTH <= to then
+            return true
+        end
+    end
+    return false
+end
+
+-- A side's band at a sample, inner to outer, with what stands there
+-- (look: RV.look's castRays and countObjects): its outer edge brought in
+-- LINE_CLEARANCE short of a wall, fence or hedge, or nil if that leaves
+-- under TCVergeScan.MIN_BAND_WIDTH or more than MAX_OBSTACLES things stand
+-- on it. Returns the outer edge (or nil) and why: "trimmed", "line",
+-- "objects" or nil (nothing in the way).
+function RV.clearBand(sample, side, inner, outer, look)
+    local from = TCVergeScan.START_OFFSET
+    local hits = look.castRays(sample, side, from, outer + RV.LINE_CLEARANCE)
+    local offsets = {}
+    for _, hit in ipairs(hits) do
+        table.insert(offsets, hit.offset)
+    end
+    local line = RV.getLineOffset(offsets)
+    local ignore = {}
+    if line ~= nil then
+        outer = math.min(outer, line - RV.LINE_CLEARANCE)
+        for _, hit in ipairs(hits) do
+            if hit.offset >= line then
+                ignore[hit.node] = true
+            end
+        end
+    end
+    if outer - inner < TCVergeScan.MIN_BAND_WIDTH then
+        return nil, "line"
+    end
+    if look.countObjects(sample, side, from, outer + RV.OBSTACLE_OUTER_MARGIN, ignore) > RV.MAX_OBSTACLES then
+        return nil, "objects"
+    end
+    return outer, line ~= nil and "trimmed" or nil
+end
+
+-- A sample's eligible bands, { [side] = { inner, outer } }, or nil. With
+-- look (RV.look's), each is cleared of what stands there (clearBand), and
+-- stats (if given) counts its reasons.
+function RV.getSampleBands(sample, look, stats)
     if sample.bridge or sample.duplicate or sample.sides == nil then
         return nil
     end
@@ -171,9 +348,18 @@ function RV.getSampleBands(sample)
         local profile = sample.sides[side]
         local band = profile ~= nil and profile.band or nil
         if RV.isEligibleBand(band) and band.inner <= RV.MAX_BAND_INNER then
-            bands = bands or {}
-            bands[side] = { inner = round(band.inner, 1),
-                outer = round(math.min(band.outer, band.inner + RV.MAX_BAND_WIDTH), 1) }
+            local outer = math.min(band.outer, band.inner + RV.MAX_BAND_WIDTH)
+            local reason = nil
+            if look ~= nil then
+                outer, reason = RV.clearBand(sample, side, band.inner, outer, look)
+            end
+            if stats ~= nil and reason ~= nil then
+                stats[reason] = (stats[reason] or 0) + 1
+            end
+            if outer ~= nil then
+                bands = bands or {}
+                bands[side] = { inner = round(band.inner, 1), outer = round(outer, 1) }
+            end
         end
     end
     return bands
@@ -191,8 +377,9 @@ end
 -- Segments from scanned samples in road order: each a road piece's run of
 -- samples with an eligible band on either side, a gap of up to
 -- TCVergeScan.GAP_SAMPLES let through (a gateway), at least MIN_SEGMENT.
--- { splineIndex, points = { { x, z, dirX, dirZ, bands } }, length }.
-function RV.buildSegments(samples)
+-- { splineIndex, points = { { x, z, dirX, dirZ, bands } }, length }. look
+-- and stats: getSampleBands'.
+function RV.buildSegments(samples, look, stats)
     local segments = {}
     local open, misses = nil, 0
     local function close()
@@ -211,7 +398,7 @@ function RV.buildSegments(samples)
         if open ~= nil and sample.splineIndex ~= open.splineIndex then
             close()
         end
-        local bands = RV.getSampleBands(sample)
+        local bands = RV.getSampleBands(sample, look, stats)
         if bands ~= nil then
             open = open or { splineIndex = sample.splineIndex, points = {} }
             table.insert(open.points, makePoint(sample, bands))
@@ -433,8 +620,9 @@ function RV.getStretchBands(a, b, side)
     return bandA, bandB
 end
 
--- Where a section's cells are, { { x, z, side, offset } } (offset from the
--- road's middle), the same every time for the
+-- Where a section's cells are, { { x, z, side, offset, roadX, roadZ,
+-- dirX, dirZ } } (offset from the road's middle, the road's middle and
+-- way across from the cell's row), the same every time for the
 -- same points: CELL_ALONG apart along each stretch between points,
 -- CELL_ACROSS apart across each side's band.
 function RV.getCellPositions(section)
@@ -456,7 +644,7 @@ function RV.getCellPositions(section)
                     local offset = band.inner + RV.CELL_ACROSS * 0.5
                     while offset < band.outer do
                         table.insert(cells, { x = px - a.dirZ * side * offset, z = pz + a.dirX * side * offset,
-                            side = side, offset = offset })
+                            side = side, offset = offset, roadX = px, roadZ = pz, dirX = a.dirX, dirZ = a.dirZ })
                         across = across + 1
                         offset = band.inner + RV.CELL_ACROSS * (across + 0.5)
                     end
@@ -465,6 +653,37 @@ function RV.getCellPositions(section)
         end
     end
     return cells
+end
+
+-- The cells (getCellPositions') a mower can't reach for something standing
+-- on the verge, { [index] = true }: every cell of a row across (one side,
+-- one place along) with something in its way from the road out to just past
+-- its outer cell, or within OBSTACLE_ALONG_MARGIN along (the mower lifted
+-- round it). look: RV.look's isRowBlocked.
+function RV.getBlockedCells(cells, look)
+    local rows, order = {}, {}
+    for i, cell in ipairs(cells) do
+        local key = string.format("%s:%s:%d", tostring(cell.roadX), tostring(cell.roadZ), cell.side)
+        if rows[key] == nil then
+            rows[key] = { outer = cell.offset, indices = {}, cell = cell }
+            table.insert(order, key)
+        end
+        local row = rows[key]
+        row.outer = math.max(row.outer, cell.offset)
+        table.insert(row.indices, i)
+    end
+    local blocked = {}
+    for _, key in ipairs(order) do
+        local row = rows[key]
+        local cell = row.cell
+        if cell.roadX ~= nil and look.isRowBlocked(cell.roadX, cell.roadZ, cell.dirX, cell.dirZ, cell.side,
+                TCVergeScan.START_OFFSET, row.outer + RV.CELL_ACROSS * 0.5 + RV.OBSTACLE_OUTER_MARGIN) then
+            for _, index in ipairs(row.indices) do
+                blocked[index] = true
+            end
+        end
+    end
+    return blocked
 end
 
 -- A section's cells to cut and cut, from its states.
@@ -792,12 +1011,18 @@ function RV.readCell(x, z)
 end
 
 -- A section's cells from the ground: ready grass to cut, and (asCut, for a
--- save whose cells no longer match) grass already cut as done.
-function RV.classifySection(section, asCut)
+-- save whose cells no longer match) grass already cut as done, but none a
+-- mower can't reach for something standing there (getBlockedCells; look
+-- RV.look by default).
+function RV.classifySection(section, asCut, look)
     section.cells = {}
-    for i, cell in ipairs(RV.getCellPositions(section)) do
+    local positions = RV.getCellPositions(section)
+    local blocked = RV.getBlockedCells(positions, look or RV.look)
+    for i, cell in ipairs(positions) do
         local reading = RV.readCell(cell.x, cell.z)
-        if reading == "ready" then
+        if blocked[i] then
+            section.cells[i] = RV.CELL_BLOCKED
+        elseif reading == "ready" then
             section.cells[i] = RV.CELL_TARGET
         elseif reading == "cut" and asCut then
             section.cells[i] = RV.CELL_DONE
@@ -832,6 +1057,113 @@ function RV.checkSection(section)
             section.cells[i] = RV.CELL_DONE
         end
     end
+end
+
+-- What stands on a verge, found by the engine (server; the tests put in
+-- their own). Anything with a collision a mower hits (OBSTACLE_MASK),
+-- OBSTACLE_FLOOR to OBSTACLE_TOP above the ground, but never the terrain
+-- or a road's own mesh.
+RV.look = {}
+
+local function getGroundY(x, z)
+    return getTerrainHeightAtWorldPos(g_terrainNode, x, 0, z)
+end
+
+local function isObstacleNode(node)
+    if node == nil or node == 0 or node == g_terrainNode then
+        return false
+    end
+    if CollisionFlag ~= nil and CollisionFlag.getHasGroupFlagSet ~= nil and CollisionFlag.ROAD ~= nil and
+            CollisionFlag.getHasGroupFlagSet(node, CollisionFlag.ROAD) then
+        return false
+    end
+    return true
+end
+
+-- A box from `from` to `to` metres out from the road's middle at (x, z)
+-- on `side`, halfAlong either way along it: the nodes standing in it not in
+-- ignore, { [node] = true }, and how many.
+local function overlapVerge(x, z, dirX, dirZ, side, from, to, halfAlong, ignore)
+    local target = { nodes = {}, count = 0 }
+    function target:onOverlap(node)
+        if isObstacleNode(node) and not (ignore ~= nil and ignore[node]) and not self.nodes[node] then
+            self.nodes[node] = true
+            self.count = self.count + 1
+        end
+        return true
+    end
+    if overlapBox == nil then
+        return target.nodes, 0
+    end
+    local middle = (from + to) * 0.5
+    local cx, cz = x - dirZ * side * middle, z + dirX * side * middle
+    local halfHeight = (RV.OBSTACLE_TOP - RV.OBSTACLE_FLOOR) * 0.5
+    overlapBox(cx, getGroundY(cx, cz) + RV.OBSTACLE_FLOOR + halfHeight, cz, 0,
+        MathUtil.getYRotationFromDirection(dirX, dirZ), 0, (to - from) * 0.5, halfHeight, halfAlong,
+        "onOverlap", target, RV.OBSTACLE_MASK, true, true, true, true)
+    return target.nodes, target.count
+end
+
+-- OBSTACLE_SLICES rays out across a sample's verge on `side`, from `from`
+-- to `to` metres from the road's middle, CELL_ALONG apart along the
+-- sample's SAMPLE_STEP: { { offset, node } } for each that hit something
+-- (its nearest hit at any of OBSTACLE_RAY_HEIGHTS, or a hedge with no
+-- collision, TCHedges', if nearer: getHedgeHits).
+function RV.look.castRays(sample, side, from, to)
+    local hits = {}
+    if to <= from then
+        return hits
+    end
+    local reach = to + TCVergeScan.SAMPLE_STEP
+    local hedgeHits = RV.getHedgeHits(sample, side, from, to, TCHedges.getNear(TCHedges.getGrid(), sample.x,
+        sample.z, reach))
+    local acrossX, acrossZ = -sample.dirZ * side, sample.dirX * side
+    local canCast = RaycastUtil ~= nil and RaycastUtil.raycastClosest ~= nil
+    for k = 1, RV.OBSTACLE_SLICES do
+        local along = (k - (RV.OBSTACLE_SLICES + 1) * 0.5) * RV.CELL_ALONG
+        local best = nil
+        if canCast then
+            local x = sample.x + sample.dirX * along + acrossX * from
+            local z = sample.z + sample.dirZ * along + acrossZ * from
+            local y = getGroundY(x, z)
+            for _, height in ipairs(RV.OBSTACLE_RAY_HEIGHTS) do
+                local hitId, _, _, _, distance = RaycastUtil.raycastClosest(x, y + height, z, acrossX, 0, acrossZ,
+                    to - from, RV.OBSTACLE_MASK)
+                if isObstacleNode(hitId) and distance ~= nil and (best == nil or from + distance < best.offset) then
+                    best = { offset = from + distance, node = hitId }
+                end
+            end
+        end
+        local hedge = hedgeHits[k]
+        if hedge ~= nil and (best == nil or hedge.offset < best.offset) then
+            best = hedge
+        end
+        if best ~= nil then
+            table.insert(hits, best)
+        end
+    end
+    return hits
+end
+
+-- How many things stand on a sample's verge on `side`, `from` to `to`
+-- metres out, along its SAMPLE_STEP, leaving out ignore's nodes.
+function RV.look.countObjects(sample, side, from, to, ignore)
+    local _, count = overlapVerge(sample.x, sample.z, sample.dirX, sample.dirZ, side, from, to,
+        TCVergeScan.SAMPLE_STEP * 0.5, ignore)
+    return count
+end
+
+-- Whether something stands across a row of cells: from the road's middle
+-- at (x, z), `from` to `to` metres out on `side`, CELL_ALONG long and
+-- OBSTACLE_ALONG_MARGIN more each way (or a hedge with no collision there,
+-- isRowHedged).
+function RV.look.isRowBlocked(x, z, dirX, dirZ, side, from, to)
+    if RV.isRowHedged(x, z, dirX, dirZ, side, from, to,
+            TCHedges.getNear(TCHedges.getGrid(), x, z, to + RV.CELL_ALONG + RV.OBSTACLE_ALONG_MARGIN)) then
+        return true
+    end
+    local _, count = overlapVerge(x, z, dirX, dirZ, side, from, to, RV.CELL_ALONG * 0.5 + RV.OBSTACLE_ALONG_MARGIN)
+    return count > 0
 end
 
 -- Where every mower in the world is, { { x, z } } (server).
@@ -985,20 +1317,30 @@ end
 function RV:findVerge(random)
     local samples = TCVergeScan.scan(TheContractorJobGeneration.isGrass)
     TCVergeScan.markLaneDuplicates(samples)
-    local segments = RV.buildSegments(samples)
+    local stats = {}
+    local segments = RV.buildSegments(samples, RV.look, stats)
+    TCLog.info("TheContractor: verge cutting: sides cut back short of a wall, fence or hedge %d, left out for one %d, left out for more than %d things standing %d",
+        stats.trimmed or 0, stats.line or 0, RV.MAX_OBSTACLES, stats.objects or 0)
     if #segments == 0 then
-        return nil, "no verge of grass ready to cut"
+        return nil, "no verge of grass ready to cut and clear to mow"
     end
     local target = RV.rollTarget(random)
     local centres = RV.getCentreOrder(segments, self.lastCentre, random)
     local chosen, metres, centre = RV.pickBestArea(segments, centres, target)
     if chosen ~= nil then
         local sections = RV.splitSections(chosen)
+        local blockedCells = 0
         for _, section in ipairs(sections) do
             RV.classifySection(section, false)
             section.done = RV.isSectionDone(section)
+            for _, state in ipairs(section.cells) do
+                if state == RV.CELL_BLOCKED then
+                    blockedCells = blockedCells + 1
+                end
+            end
         end
-        return { metres = metres, sections = sections, centre = centre, segmentCount = #chosen }
+        return { metres = metres, sections = sections, centre = centre, segmentCount = #chosen,
+            blockedCells = blockedCells, travelMetres = RV.getTravelMetres(chosen) }
     end
     return nil, string.format("no %d m of verge within %d m of a point", RV.MIN_TOTAL, RV.AREA_RADIUS)
 end
@@ -1022,7 +1364,7 @@ function RV:makeOffer(random)
 
     local environment = g_currentMission.environment
     local deadlineDay = environment.currentMonotonicDay + environment.daysPerPeriod - environment.currentDayInPeriod
-    local price = RV.getPrice(found.metres, tc.Settings:getJobPayMultiplier())
+    local price = RV.getPrice(found.metres, tc.Settings:getJobPayMultiplier(), found.travelMetres)
     local offerId = self.nextOfferId
     self.nextOfferId = self.nextOfferId + 1
     self.lastCentre = { x = found.centre.x, z = found.centre.z }
@@ -1041,9 +1383,9 @@ function RV:makeOffer(random)
             table.insert(jobIds, string.format("%d:%d", farmId, job.id))
         end
     end
-    local text = string.format("Verge cutting offered (offer %d): %d m of road in %d sections (%d segments) near field %s, around (%.0f, %.0f), %.0f, due day %d, jobs %s",
+    local text = string.format("Verge cutting offered (offer %d): %d m of road in %d sections (%d segments) near field %s, around (%.0f, %.0f), %.0f (%.0f of it for %.0f m between segments), due day %d, jobs %s, %d cells left out beside something standing",
         offerId, found.metres, #found.sections, found.segmentCount, field:getName(), found.centre.x, found.centre.z,
-        price, deadlineDay, table.concat(jobIds, ", "))
+        price, price - RV.getPrice(found.metres, tc.Settings:getJobPayMultiplier()), found.travelMetres or 0, deadlineDay, table.concat(jobIds, ", "), found.blockedCells or 0)
     TCLog.info("TheContractor: %s", text)
     return text, true
 end
@@ -1287,6 +1629,34 @@ local function getFruitName(fruitIndex)
     return desc ~= nil and desc.name or tostring(fruitIndex)
 end
 
+-- tcDebug vergeScan here and vergeHere: what stands on a verge at a
+-- sample (or a section's point), inner to outer on `side`, as an offer
+-- reads it (clearBand), now.
+function RV.describeObstacles(sample, side, inner, outer)
+    local from = TCVergeScan.START_OFFSET
+    local hits = RV.look.castRays(sample, side, from, outer + RV.LINE_CLEARANCE)
+    local offsets = {}
+    for _, hit in ipairs(hits) do
+        table.insert(offsets, string.format("%.1f%s", hit.offset, hit.hedge and " hedge" or ""))
+    end
+    local cleared, reason = RV.clearBand(sample, side, inner, outer, RV.look)
+    local _, standing = overlapVerge(sample.x, sample.z, sample.dirX, sample.dirZ, side, from,
+        outer + RV.OBSTACLE_OUTER_MARGIN, TCVergeScan.SAMPLE_STEP * 0.5)
+    local result
+    if reason == "line" then
+        result = "left out, a wall, fence or hedge too near the road"
+    elseif reason == "objects" then
+        result = string.format("left out, more than %d things standing on it", RV.MAX_OBSTACLES)
+    elseif reason == "trimmed" then
+        result = string.format("cut back to %.1f m, short of a wall, fence or hedge", cleared)
+    else
+        result = "clear"
+    end
+    return string.format("obstacles: rays hit %d of %d (at %s m), %d things standing out to %.1f m; verge %.1f-%.1f m %s",
+        #hits, RV.OBSTACLE_SLICES, #offsets > 0 and table.concat(offsets, ", ") or "-", standing,
+        outer + RV.OBSTACLE_OUTER_MARGIN, inner, outer, result)
+end
+
 -- tcDebug vergeHere: the farm's verge section nearest (x, z), measured now,
 -- where its cells still to cut are, and the ground across the road there.
 function RV.consoleHere(farmId, x, z)
@@ -1320,9 +1690,12 @@ function RV.consoleHere(farmId, x, z)
     local positions = RV.getCellPositions(best)
     for _, side in ipairs(TCVergeScan.SIDES) do
         local byOffset, offsets = {}, {}
+        local blocked = 0
         for i, cell in ipairs(positions) do
             local state = best.cells[i]
-            if cell.side == side and state ~= RV.CELL_NONE then
+            if cell.side == side and state == RV.CELL_BLOCKED then
+                blocked = blocked + 1
+            elseif cell.side == side and state ~= RV.CELL_NONE then
                 local key = string.format("%.2f", cell.offset)
                 if byOffset[key] == nil then
                     byOffset[key] = { left = 0, total = 0 }
@@ -1340,9 +1713,12 @@ function RV.consoleHere(farmId, x, z)
             table.insert(parts, string.format("%s m %d/%d", key, byOffset[key].left, byOffset[key].total))
         end
         local band = bestPoint.bands ~= nil and bestPoint.bands[side] or nil
-        table.insert(lines, string.format("Side %s: band here %s; still to cut by offset: %s", side < 0 and "A" or "B",
-            band ~= nil and string.format("%.1f-%.1f m", band.inner, band.outer) or "none",
-            #parts > 0 and table.concat(parts, ", ") or "nothing"))
+        table.insert(lines, string.format("Side %s: band here %s; still to cut by offset: %s; %d cells left out beside something standing",
+            side < 0 and "A" or "B", band ~= nil and string.format("%.1f-%.1f m", band.inner, band.outer) or "none",
+            #parts > 0 and table.concat(parts, ", ") or "nothing", blocked))
+        if band ~= nil then
+            table.insert(lines, "  " .. RV.describeObstacles(bestPoint, side, band.inner, band.outer))
+        end
         -- The ground across at the nearest point, from the road's middle out.
         local ground = {}
         for offset = 0.5, 10, 0.5 do

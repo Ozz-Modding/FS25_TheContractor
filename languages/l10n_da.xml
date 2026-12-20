@@ -145,6 +145,7 @@
 		<text name="tc_equipment_need_implement_lime" text="Kalkspreder" />
 		<text name="tc_equipment_need_implement_roll" text="Tromle" />
 		<text name="tc_equipment_need_implement_mulch" text="Mulcher" />
+		<text name="tc_equipment_need_implement_silage" text="Slåmaskine" />
 		<text name="tc_equipment_need_baleTransport" text="Uanset hvad du flytter baller med (ballelæsser, trailer, frontlæsser)" />
 		<text name="tc_equipment_need_disposalSkip" text="En container til at transportere delene til (fanen Entreprenør i byggemenuen)" />
 		<text name="tc_equipment_need_chainsaw" text="Motorsav" />
@@ -376,6 +377,7 @@
 		<text name="tc_jobType_lime" text="Kalkspredning" />
 		<text name="tc_jobType_roll" text="Tromling" />
 		<text name="tc_jobType_mulch" text="Mulching" />
+		<text name="tc_jobType_silage" text="Ensilage" />
 		<text name="tc_inbox_empty" text="Intet i din indbakke lige nu — tjek tilbage senere, eller køb noget reklame for at få mere ind." />
 		<text name="tc_inbox_columnType" text="Type" />
 		<text name="tc_inbox_columnMessage" text="Besked" />
@@ -451,6 +453,14 @@
 		<text name="tc_jobDetails_field" text="Mark" />
 		<text name="tc_jobDetails_customer" text="Kunde" />
 		<text name="tc_jobDetails_readyFrom" text="Klar fra" />
+		<text name="tc_jobDetails_silo" text="Silo" />
+		<text name="tc_cropSilo_name" text="%s (mark %s)" />
+		<text name="tc_cropSilo_option" text="%s: %s ledig" />
+		<text name="tc_cropSilo_optionShared" text="%s, delt: %s ledig" />
+		<text name="tc_cropSilo_pickPrompt" text="Hvilken silo skal %s i? Et hyret hold tømmer det der og i din næste silo med plads, når den er fuld." />
+		<text name="tc_cropSilo_problemSilo" text="Den silo kan ikke tage afgrøden." />
+		<text name="tc_cropSilo_notifyFull" text="Afgrøden fra mark %s kommer i %s: %s er fuld." />
+		<text name="tc_cropSilo_notifyGone" text="Afgrøden fra mark %s kommer i %s: den valgte silo er væk." />
 		<text name="tc_jobDetails_due" text="Forfaldsdato" />
 		<text name="tc_jobDetails_price" text="Pris" />
 		<text name="tc_jobDetails_status" text="Status" />
@@ -797,6 +807,7 @@
 		<text name="tc_allocation_workerHeadingCount" text="Arbejdere (%d/%d)" />
 		<text name="tc_allocation_workerHeadingMyself" text="Arbejdere (dig selv)" />
 		<text name="tc_allocation_equipmentHeading" text="Udstyr" />
+		<text name="tc_allocation_plate" text="Nummerplade: %s" />
 		<text name="tc_allocation_role_tractor" text="Traktor" />
 		<text name="tc_allocation_role_implement" text="Redskab" />
 		<text name="tc_allocation_role_harvester" text="Høstmaskine" />
@@ -1707,6 +1718,23 @@
 		<text name="tc_yardBales_fill_DRYGRASS_WINDROW" text="hø" />
 		<text name="tc_yardBales_fill_SILAGE" text="ensilage" />
 		<text name="tc_yardBales_location" text="%ss gård" />
+		<text name="tc_silage_chip_mow" text="%d%% slået" />
+		<text name="tc_silage_chip_fill" text="%d%% i plansiloen" />
+		<text name="tc_silage_chip_compact" text="%d%% kørt fast" />
+		<text name="tc_silage_chip_blanket" text="Klar til afdækning" />
+		<text name="tc_silage_chip_done" text="Afdækket" />
+		<text name="tc_silage_bunkerLabel" text="Plansilo" />
+		<text name="tc_silage_bunkerValue" text="%s, %s" />
+		<text name="tc_silage_fillLabel" text="I plansiloen" />
+		<text name="tc_silage_fillShare" text="%s (%d%%)" />
+		<text name="tc_silage_expectedLabel" text="Forventet" />
+		<text name="tc_silage_mownLabel" text="Slået" />
+		<text name="tc_silage_blanketedLabel" text="Afdækket" />
+		<text name="tc_silage_blanketedYes" text="Ja" />
+		<text name="tc_silage_notBlanketed" text="Ikke endnu" />
+		<text name="tc_silage_compactionLabel" text="Komprimering" />
+		<text name="tc_silage_listField" text="%s &gt; %s" />
+		<text name="tc_silage_offerNote" text="Slå græsset, få det ind i landmandens plansilo, kør det fast, til det er helt komprimeret, og dæk det så af. Opgaven er færdig, når siloen er afdækket med mindst de viste liter." />
 		<text name="tc_yardBales_deliveryValue" text="Omkring %d baller med %s (%s)" />
 		<text name="tc_yardBales_deliveredSuffix" text=", %d%% i" />
 		<text name="tc_yardBales_detailOrder" text="Ordre" />
@@ -1917,6 +1945,7 @@
 		<text name="tc_equipment_missing_implement_lime" text="en kalkspreder" />
 		<text name="tc_equipment_missing_implement_roll" text="en tromle" />
 		<text name="tc_equipment_missing_implement_mulch" text="en mulcher" />
+		<text name="tc_equipment_missing_implement_silage" text="en slåmaskine" />
 		<text name="tc_equipment_missing_seedTank" text="en såtank (fronttank) - såmaskinen har ingen egen tank" />
 		<text name="tc_equipment_missing_seedTankHitch" text="en såtank, der passer til traktoren (en fronttank kræver frontlift)" />
 		<text name="tc_equipment_missing_tool" text="redskabet, tanken spreder igennem (vælg også dens drypbjælke eller injektor)" />
@@ -2721,6 +2750,8 @@
 		<text name="tc_help_jobTypes_4" text="Nogle job kommer fra ting, der sker: at rydde ulovligt dumpede træer eller væltede træer, pløje en mark, som joyridere har revet op, eller hjælpe en landmand. Disse er dækket på deres egne sider." />
 		<text name="tc_help_jobTypes_5_title" text="Hvem kan gøre det" />
 		<text name="tc_help_jobTypes_5" text="Tilbuddets række &quot;Hold&quot; angiver, om en arbejder kan gøre det, om det kræver to, eller om det er dig alene. Herbicidarbejde kræver en arbejder med et sprøjtecertifikat." />
+		<text name="tc_help_jobTypes_6_title" text="Ensilage" />
+		<text name="tc_help_jobTypes_6" text="En landmand med en tom plansilo på gården vil måske have en græsmark lagt i den. Slå marken, få græsset (friskt eller fortørret) ind i siloen, kør det fast, til det er helt komprimeret, og dæk det så af. Kun du kan påtage dig det, men du kan overlade dele til dine ansatte med Courseplay eller AutoDrive. Mens du er på opgaven, kan du tippe, skubbe og skovle i den silo, men ingen andre steder på gården. Opgavens detaljer viser, hvor meget der skal i: omkring ni tiendedele af det, marken giver. Den er færdig, når siloen er afdækket med så meget i. Dækker du den af med for lidt, eller overskrider du fristen, mislykkes opgaven, og landmanden tømmer siloen. Når ensilagen er færdiggæret, fodrer landmanden den op, og siloen er fri igen." />
 		<text name="tc_help_planning_title" text="Fanen Job" />
 		<text name="tc_help_planning_1" text="Fanen Job viser alt, hvad du har påtaget dig. Klar nu viser arbejde, der kan udføres i dag, med det første, der skal udføres. Kommende viser arbejde, der ikke er klar endnu, f.eks. en høst, på den dag, det kan starte." />
 		<text name="tc_help_planning_2_title" text="Jobdetaljer" />
@@ -2732,7 +2763,7 @@
 		<text name="tc_help_planning_5_title" text="Forfaldsdatoer" />
 		<text name="tc_help_planning_5" text="Et job, der ikke er færdigt ved udgangen af dets forfaldsdato, mislykkes. Se Kvalitet, løn og mislykkede job. Ændring af dagene pr. måned bevarer datoen for hvert job: et job, der forfalder i oktober, forfalder stadig i oktober." />
 		<text name="tc_help_planning_6_title" text="Dine egne marker" />
-		<text name="tc_help_planning_6" text="Nyt job sætter dine egne medarbejdere og maskiner i gang på en af dine egne marker. Vælg marken, arbejdet (alt, hvad den kan få inden for det næste år: såning i afgrødens måneder, høst af en afgrøde, der stadig vokser, fra når den burde være klar), afgrøden til såning, hvornår det tidligst kan begynde, og hvornår det skal være færdigt. Det tildeles som ethvert andet job, men ingen betaler, og ingen bliver skuffet: intet omdømme, ingen kunde og ingen kvalitetsscore, og intet tabt, hvis det ikke bliver gjort i tide. Holdet kommer hurtigere frem og tilbage, og arbejderne lærer stadig af det. Et hyret mandskab kører høsten til dine siloer og stopper, når de er fulde. Der gøres intet ved marken først: et job med vender eller ballepresser kræver, at skåret allerede ligger der. Pløjning og kultivering kan udføres når som helst, også ned i en moden afgrøde, og gødskning eller kalkning indtil marken er fyldt op, men gødning virker ikke på en moden afgrøde og kalk ikke på en voksende. Annuller job fjerner et, der endnu ikke er tildelt (Administrer job, når det også kan udbydes)." />
+		<text name="tc_help_planning_6" text="Nyt job sætter dine egne medarbejdere og maskiner i gang på en af dine egne marker. Vælg marken, arbejdet (alt, hvad den kan få inden for det næste år: såning i afgrødens måneder, høst af en afgrøde, der stadig vokser, fra når den burde være klar), afgrøden til såning, hvornår det tidligst kan begynde, og hvornår det skal være færdigt. Det tildeles som ethvert andet job, men ingen betaler, og ingen bliver skuffet: intet omdømme, ingen kunde og ingen kvalitetsscore, og intet tabt, hvis det ikke bliver gjort i tide. Holdet kommer hurtigere frem og tilbage, og arbejderne lærer stadig af det. Ved høst vælger du, hvilken af dine siloer afgrøden skal i (dine egne står før de delte). Et hyret mandskab tømmer den der; når den er fuld, kommer den i din næste silo med plads, og du får besked, og mandskabet stopper først, når alle er fulde. Der gøres intet ved marken først: et job med vender eller ballepresser kræver, at skåret allerede ligger der. Pløjning og kultivering kan udføres når som helst, også ned i en moden afgrøde, og gødskning eller kalkning indtil marken er fyldt op, men gødning virker ikke på en moden afgrøde og kalk ikke på en voksende. Annuller job fjerner et, der endnu ikke er tildelt (Administrer job, når det også kan udbydes)." />
 		<text name="tc_help_planning_7_title" text="Udbyd arbejde til andre virksomheder" />
 		<text name="tc_help_planning_7" text="I multiplayer kan et job på din egen mark i stedet udbydes til de andre virksomheder: vælg det, når du opretter jobbet, eller brug Udbyd job på et, der ikke er tildelt. Der foreslås en pris ud fra, hvad arbejdet er værd, og du kan bede om mindre eller mere i trin på 10 %. Alle andre virksomheder får tilbuddet i deres indbakke til at acceptere eller afvise uden forhandling, og den første, der accepterer, gør det. Når det er færdigt, fakturerer de dig, og en måned senere trækkes pengene fra din konto, uanset din saldo. Hvis de overskrider fristen, skyldes der intet. Hvis ingen tager det (alle afviser, eller ingen har taget det inden middag på fristens dag), får du besked, og det er dit at gøre igen. Træk udbud tilbage tager et tilbage, som ingen har accepteret. At påtage sig en anden virksomheds udbudte job betaler og giver omdømme som ethvert job, men deres mark og afgrøde er deres: intet lægges ud eller ryddes op, og et hyret mandskab kører høsten til deres siloer. Når det er taget, kan du aflyse det, indtil de har udført 5 procent, og betale for det udførte arbejde og en fjerdedel af resten; derefter er du bundet. Virksomheden, der udfører det, kan give det tilbage når som helst: de betaler dig 15 procent af prisen, mister omdømme, som om de havde misset det, og får intet for det udførte arbejde. Uanset hvad er det dit at gøre igen." />
 		<text name="tc_help_allocating_title" text="Tildeling af et hold" />

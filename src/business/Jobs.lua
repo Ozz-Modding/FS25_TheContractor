@@ -225,12 +225,14 @@ end
 -- postedJob (204) makes it a contractor's copy of another farm's posted job,
 -- { farmId, jobId } (TCOwnJobPosting): already accepted, for that farm.
 -- verge (222) is a roadside verge job's job.verge
--- (TheContractorRoadsideVerges).
+-- (TheContractorRoadsideVerges). cropSiloUniqueId: a harvest on a player
+-- farm's field's chosen silo (TCCropSilo). silage (230) is a silage job's
+-- job.silage, its farmer's bunker (TheContractorSilage).
 function TheContractorJobs:createJob(farmId, jobType, fieldId, requiredSkillLevel, targetPeriod, targetDayInPeriod,
                                       price, equipmentAvailable, fruitTypeName, deadlineDay, includesHaulage,
                                       deliveryStation, startState, workshop, spill, yardDelivery, yardHaul, refuel,
                                       readyDay, auctionId, lotInspection, offerSource, dumpSite, ownField, postedJob,
-                                      verge)
+                                      verge, cropSiloUniqueId, silage)
     if not g_currentMission:getIsServer() then
         return nil
     end
@@ -267,6 +269,8 @@ function TheContractorJobs:createJob(farmId, jobType, fieldId, requiredSkillLeve
     job.offerSource = offerSource
     job.dumpSite = dumpSite
     job.verge = verge
+    job.cropSiloUniqueId = cropSiloUniqueId
+    job.silage = silage
     if ownField then
         job.ownField = true
         job.state = TheContractorJob.STATE.ACCEPTED
@@ -1106,6 +1110,10 @@ function TheContractorJobs:missJob(job, noPenalty, quiet)
     -- opinion of it.
     if job.yardHaul ~= nil and not noPenalty then
         g_currentMission.TheContractor.YardHaul:onJobMissed(job)
+    end
+    -- 230: whatever's in the farmer's bunker is cleared.
+    if job.silage ~= nil then
+        g_currentMission.TheContractor.Silage:onJobMissed(job)
     end
 
     if wasAllocated then
@@ -2125,6 +2133,11 @@ function TheContractorJobs:completeJob(job, isForced, courseFinished)
         g_currentMission.TheContractor.RoadsideVerges:onJobCompleted(job)
     end
 
+    -- 230: the farmer's bunker ferments, then is fed out.
+    if job.silage ~= nil then
+        g_currentMission.TheContractor.Silage:onJobCompleted(job)
+    end
+
     -- 072: a joyrider plow job may lead to a grass sow job.
     if job.followOnSow then
         g_currentMission.TheContractor.Joyriders:onJobCompleted(job)
@@ -2146,7 +2159,9 @@ end
 -- course, a hired worker's or one the player started on their own job
 -- (Dispatch:onPlayerAIStopped) (184's spreading jobs lower still).
 function TheContractorJobs.getDoneThreshold(job, courseFinished)
-    if not courseFinished then
+    -- 230: a bunker's done only once it's blanketed, however the field went.
+    local bunkerDef = TheContractorJobGeneration.JOB_TYPES[job.jobType]
+    if not courseFinished or (bunkerDef ~= nil and bunkerDef.fillsBunker) then
         return TheContractorJobs.COMPLETION_THRESHOLD_PERCENTAGE
     end
     if TheContractorJobs.isSpreadingJob(job) then
@@ -2395,8 +2410,13 @@ function TheContractorJobs.writeJob(streamId, job)
     streamWriteBool(streamId, job.ownField == true)
     -- 204.
     TCOwnJobPosting.writeJobStream(streamId, job)
+    TCCropSilo.writeJobStream(streamId, job)
     -- 222.
     TheContractorRoadsideVerges.writeStream(streamId, job.verge)
+    -- 230 (a test that doesn't load it has no silage jobs).
+    if TheContractorSilage ~= nil then
+        TheContractorSilage.writeStream(streamId, job.silage)
+    end
 end
 
 -- 100: what a client needs of a workshop job (the uniqueIds stay on the
@@ -2605,8 +2625,13 @@ function TheContractorJobs.readJob(streamId)
     job.ownField = streamReadBool(streamId)
     -- 204.
     TCOwnJobPosting.readJobStream(streamId, job)
+    TCCropSilo.readJobStream(streamId, job)
     -- 222.
     job.verge = TheContractorRoadsideVerges.readStream(streamId)
+    -- 230.
+    if TheContractorSilage ~= nil then
+        job.silage = TheContractorSilage.readStream(streamId)
+    end
 
     return job
 end
@@ -2820,8 +2845,13 @@ function TheContractorJobs:loadFromXMLFile(xmlFile)
             job.windrowFillTypeName = getXMLString(xmlFile, jobKey .. "#windrowFillType")
             -- 204.
             TCOwnJobPosting.loadJobFromXML(xmlFile, jobKey, job)
+            TCCropSilo.loadJobFromXML(xmlFile, jobKey, job)
             -- 222.
             job.verge = TheContractorRoadsideVerges.loadFromXML(xmlFile, jobKey .. ".verge")
+            -- 230.
+            if TheContractorSilage ~= nil then
+                job.silage = TheContractorSilage.loadFromXML(xmlFile, jobKey .. ".silage")
+            end
 
             self.jobsByFarm[farmId] = self.jobsByFarm[farmId] or {}
             self.jobsByFarm[farmId][id] = job
@@ -3195,8 +3225,13 @@ function TheContractorJobs:saveToXmlFile(xmlFile)
             end
             -- 204.
             TCOwnJobPosting.saveJobToXML(xmlFile, jobKey, job)
+            TCCropSilo.saveJobToXML(xmlFile, jobKey, job)
             -- 222.
             TheContractorRoadsideVerges.saveToXML(xmlFile, jobKey .. ".verge", job.verge)
+            -- 230.
+            if job.silage ~= nil and TheContractorSilage ~= nil then
+                TheContractorSilage.saveToXML(xmlFile, jobKey .. ".silage", job.silage)
+            end
 
             if job.assignedWorkerId ~= nil then
                 setXMLInt(xmlFile, jobKey .. "#assignedWorkerId", job.assignedWorkerId)

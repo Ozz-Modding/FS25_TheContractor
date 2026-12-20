@@ -714,34 +714,16 @@ end
 
 -- 203: the farm's own crop, carted home -----------------------------------------
 
-local function getStorageOwner(storage)
-    if storage.getOwnerFarmId ~= nil then
-        return storage:getOwnerFarmId()
-    end
-    return storage.ownerFarmId
-end
-
--- The farm's silo storages (a silo's, one per farm on a map's shared silo,
--- and a silo extension's) that take this fill type, in placeable order. Not
--- an animal shed's food store or a factory's: those are what they're fed
--- from, not where a harvest goes.
+-- The farm's silo storages that take this fill type, in the order a crop
+-- with no chosen silo fills them (TCCropSilo.getSilos: the farm's own silos
+-- before shared ones, each with the extensions it fills). Not an animal
+-- shed's food store or a factory's: those are what they're fed from, not
+-- where a harvest goes.
 function TCHaulage.getOwnCropStorages(farmId, fillTypeIndex)
     local storages = {}
-    local placeableSystem = g_currentMission.placeableSystem
-    local function consider(storage)
-        if storage ~= nil and getStorageOwner(storage) == farmId and storage.getIsFillTypeSupported ~= nil and
-            storage:getIsFillTypeSupported(fillTypeIndex) then
+    for _, silo in ipairs(TCCropSilo.getSilos(farmId, fillTypeIndex)) do
+        for _, storage in ipairs(silo.storages) do
             table.insert(storages, storage)
-        end
-    end
-    for _, placeable in ipairs(placeableSystem ~= nil and placeableSystem.placeables or {}) do
-        if placeable.spec_silo ~= nil then
-            for _, storage in ipairs(placeable.spec_silo.storages or {}) do
-                consider(storage)
-            end
-        end
-        if placeable.spec_siloExtension ~= nil then
-            consider(placeable.spec_siloExtension.storage)
         end
     end
     return storages
@@ -756,21 +738,10 @@ function TCHaulage.getOwnCropRoom(farmId, fillTypeIndex)
     return room
 end
 
--- Server: up to `liters` of the crop into the farm's silos, the first with
--- room first. Returns how much went in.
-function TCHaulage.storeOwnCrop(farmId, fillTypeIndex, liters)
-    local stored = 0
-    for _, storage in ipairs(TCHaulage.getOwnCropStorages(farmId, fillTypeIndex)) do
-        if stored >= liters then
-            break
-        end
-        local amount = math.min(storage:getFreeCapacity(fillTypeIndex), liters - stored)
-        if amount > 0 then
-            storage:setFillLevel(storage:getFillLevel(fillTypeIndex) + amount, fillTypeIndex)
-            stored = stored + amount
-        end
-    end
-    return stored
+-- Server: up to `liters` of the crop into the farm's silos, the chosen one
+-- (a placeable's uniqueId, or nil) first. Returns TCCropSilo.store's.
+function TCHaulage.storeOwnCrop(farmId, fillTypeIndex, liters, siloUniqueId)
+    return TCCropSilo.store(farmId, fillTypeIndex, liters, siloUniqueId)
 end
 
 -- Whether a harvest job's crop is a player farm's, carted to its silos by
@@ -801,7 +772,8 @@ end
 
 -- Server (203): an own-field harvest's combine, emptied into the farm's
 -- silos as far as they'll take it once it's past AUTO_EMPTY_FILL_RATIO (or
--- whatever's left, isFinal). What doesn't fit stays in the tank.
+-- whatever's left, isFinal), the silo picked for it first (TCCropSilo).
+-- What doesn't fit stays in the tank.
 local function cartOwnCrop(job, isFinal)
     local fruitTypeIndex = job:getFruitTypeIndex()
     local fillTypeIndex = fruitTypeIndex ~= nil and g_fruitTypeManager:getFillTypeIndexByFruitTypeIndex(fruitTypeIndex) or
@@ -814,7 +786,11 @@ local function cartOwnCrop(job, isFinal)
         local vehicle = NetworkUtil.getObject(vehicleId)
         local fillUnitIndex, level, capacity = getOwnCropLoad(vehicle, fillTypeIndex)
         if fillUnitIndex ~= nil and level >= math.max(capacity * emptyRatio, 0.001) then
-            local stored = TCHaulage.storeOwnCrop(job:getFieldFarmId(), fillTypeIndex, level)
+            local stored, usedInstead, reason = TCHaulage.storeOwnCrop(job:getFieldFarmId(), fillTypeIndex, level,
+                job.cropSiloUniqueId)
+            if job.cropSiloUniqueId ~= nil and stored > 0 then
+                TCCropSilo.onStoredElsewhere(job, usedInstead, reason)
+            end
             if stored > 0 then
                 vehicle:addFillUnitFillLevel(vehicle:getOwnerFarmId(), fillUnitIndex, -stored, fillTypeIndex,
                     ToolType.UNDEFINED, nil)

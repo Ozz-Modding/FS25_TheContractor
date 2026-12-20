@@ -97,6 +97,11 @@
         <textAlignment value="left"/>
         <textVerticalAlignment value="middle"/>
     </Profile>
+    <!-- The highlighted machine's number plate, right of the allocation
+         Equipment heading. -->
+    <Profile name="tc_allocationPlate" extends="tc_detailLabel">
+        <textAlignment value="right"/>
+    </Profile>
     <Profile name="tc_detailValue" extends="fs25_textDefault" with="anchorTopLeft">
         <size value="300px 34px"/>
         <textSize value="16px"/>

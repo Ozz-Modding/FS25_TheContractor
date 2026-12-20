@@ -145,6 +145,7 @@
 		<text name="tc_equipment_need_implement_lime" text="Espalhador de calcário" />
 		<text name="tc_equipment_need_implement_roll" text="Rolo" />
 		<text name="tc_equipment_need_implement_mulch" text="Triturador" />
+		<text name="tc_equipment_need_implement_silage" text="Cortador de grama" />
 		<text name="tc_equipment_need_baleTransport" text="Equipamento para transportar fardos (carregador de fardos, reboque, pá carregadeira)" />
 		<text name="tc_equipment_need_disposalSkip" text="Caçamba para descarte de peças (separador Empreiteiro do menu de construção)" />
 		<text name="tc_equipment_need_chainsaw" text="Motosserra" />
@@ -376,6 +377,7 @@
 		<text name="tc_jobType_lime" text="Espalhar cal" />
 		<text name="tc_jobType_roll" text="Rolar" />
 		<text name="tc_jobType_mulch" text="Triturar" />
+		<text name="tc_jobType_silage" text="Silagem" />
 		<text name="tc_inbox_empty" text="Nada na sua caixa de entrada no momento — volte mais tarde ou compre anúncios para atrair mais visitantes." />
 		<text name="tc_inbox_columnType" text="Tipo" />
 		<text name="tc_inbox_columnMessage" text="Mensagem" />
@@ -451,6 +453,14 @@
 		<text name="tc_jobDetails_field" text="Campo" />
 		<text name="tc_jobDetails_customer" text="Cliente" />
 		<text name="tc_jobDetails_readyFrom" text="Pronto a partir de" />
+		<text name="tc_jobDetails_silo" text="Silo" />
+		<text name="tc_cropSilo_name" text="%s (campo %s)" />
+		<text name="tc_cropSilo_option" text="%s: %s livres" />
+		<text name="tc_cropSilo_optionShared" text="%s, partilhado: %s livres" />
+		<text name="tc_cropSilo_pickPrompt" text="Para que silo deve ir %s? Uma equipa contratada descarrega-o aí e, quando encher, no seu silo seguinte com espaço." />
+		<text name="tc_cropSilo_problemSilo" text="Esse silo não aceita esta cultura." />
+		<text name="tc_cropSilo_notifyFull" text="A colheita do campo %s vai para %s: %s está cheio." />
+		<text name="tc_cropSilo_notifyGone" text="A colheita do campo %s vai para %s: o silo escolhido já não existe." />
 		<text name="tc_jobDetails_due" text="Data de vencimento" />
 		<text name="tc_jobDetails_price" text="Preço" />
 		<text name="tc_jobDetails_status" text="Status" />
@@ -797,6 +807,7 @@
 		<text name="tc_allocation_workerHeadingCount" text="Trabalhadores (%d/%d)" />
 		<text name="tc_allocation_workerHeadingMyself" text="Trabalhadores (você mesmo)" />
 		<text name="tc_allocation_equipmentHeading" text="Equipamento" />
+		<text name="tc_allocation_plate" text="Matrícula: %s" />
 		<text name="tc_allocation_role_tractor" text="Trator" />
 		<text name="tc_allocation_role_implement" text="Implemento" />
 		<text name="tc_allocation_role_harvester" text="Colheitadeira" />
@@ -1707,6 +1718,23 @@
 		<text name="tc_yardBales_fill_DRYGRASS_WINDROW" text="feno" />
 		<text name="tc_yardBales_fill_SILAGE" text="silagem" />
 		<text name="tc_yardBales_location" text="quintal de %s" />
+		<text name="tc_silage_chip_mow" text="%d%% ceifado" />
+		<text name="tc_silage_chip_fill" text="%d%% no silo" />
+		<text name="tc_silage_chip_compact" text="%d%% compactado" />
+		<text name="tc_silage_chip_blanket" text="Pronto para cobrir" />
+		<text name="tc_silage_chip_done" text="Coberto" />
+		<text name="tc_silage_bunkerLabel" text="Silo" />
+		<text name="tc_silage_bunkerValue" text="%s, %s" />
+		<text name="tc_silage_fillLabel" text="No silo" />
+		<text name="tc_silage_fillShare" text="%s (%d%%)" />
+		<text name="tc_silage_expectedLabel" text="Previsto" />
+		<text name="tc_silage_mownLabel" text="Ceifado" />
+		<text name="tc_silage_blanketedLabel" text="Coberto" />
+		<text name="tc_silage_blanketedYes" text="Sim" />
+		<text name="tc_silage_notBlanketed" text="Ainda não" />
+		<text name="tc_silage_compactionLabel" text="Compactação" />
+		<text name="tc_silage_listField" text="%s &gt; %s" />
+		<text name="tc_silage_offerNote" text="Ceife a erva, leve-a para o silo do agricultor, passe por cima até estar totalmente compactada e depois cubra-a. Fica feito quando o silo é coberto com pelo menos os litros indicados." />
 		<text name="tc_yardBales_deliveryValue" text="Cerca de %d fardos de %s (%s)" />
 		<text name="tc_yardBales_deliveredSuffix" text=", %d%% em" />
 		<text name="tc_yardBales_detailOrder" text="Pedido" />
@@ -1917,6 +1945,7 @@
 		<text name="tc_equipment_missing_implement_lime" text="um espalhador de calcário" />
 		<text name="tc_equipment_missing_implement_roll" text="um rolo" />
 		<text name="tc_equipment_missing_implement_mulch" text="um triturador" />
+		<text name="tc_equipment_missing_implement_silage" text="um cortador de grama" />
 		<text name="tc_equipment_missing_seedTank" text="um tanque de sementes (reservatório frontal) - a semeadeira não possui reservatório próprio" />
 		<text name="tc_equipment_missing_seedTankHitch" text="um tanque de sementes compatível com o trator (um reservatório frontal requer engate dianteiro)" />
 		<text name="tc_equipment_missing_tool" text="a ferramenta que o tanque usa para espalhar (selecione a barra de distribuição ou o injetor também)" />
@@ -2721,6 +2750,8 @@
 		<text name="tc_help_jobTypes_4" text="Alguns trabalhos surgem de situações inesperadas: limpeza de lixo descartado ilegalmente ou árvores caídas, arar um campo que vândalos destruíram ou ajudar um agricultor. Esses trabalhos são abordados em páginas específicas." />
 		<text name="tc_help_jobTypes_5_title" text="Quem pode fazer isso" />
 		<text name="tc_help_jobTypes_5" text="A linha &quot;Equipa&quot; da oferta indica se um trabalhador pode realizar a tarefa, se são necessárias duas pessoas ou se é apenas você. O trabalho com herbicidas exige um trabalhador com certificado de pulverização." />
+		<text name="tc_help_jobTypes_6_title" text="Silagem" />
+		<text name="tc_help_jobTypes_6" text="Um agricultor com um silo trincheira vazio no quintal pode querer que um campo de erva seja posto nele. Ceife o campo, leve a erva para o silo (fresca ou pré-seca), passe por cima até estar totalmente compactada e depois cubra-a. Só você pode aceitar, mas pode passar partes ao seu pessoal com o Courseplay ou o AutoDrive. Enquanto durar o trabalho pode descarregar, empurrar e carregar com pá nesse silo, mas em mais nenhum sítio do quintal. Os detalhes do trabalho mostram quanto tem de entrar: cerca de nove décimos do que o campo dá. Fica feito quando o silo é coberto com essa quantidade dentro. Se o cobrir com menos ou falhar o prazo, o trabalho falha e o agricultor esvazia o silo. Depois de fermentada, o agricultor dá-a ao gado e o silo fica livre outra vez." />
 		<text name="tc_help_planning_title" text="A separador &quot;Trabalhos&quot;" />
 		<text name="tc_help_planning_1" text="A separador &quot;Trabalhos&quot; lista tudo o que você aceitou. &quot;Pronto agora&quot; mostra o trabalho que pode ser feito hoje, do mais próximo para o mais distante. &quot;Próximos&quot; mostra o trabalho que ainda não está pronto, como uma colheita, pela data em que pode começar." />
 		<text name="tc_help_planning_2_title" text="Detalhes do Trabalho" />
@@ -2732,7 +2763,7 @@
 		<text name="tc_help_planning_5_title" text="Prazos de entrega" />
 		<text name="tc_help_planning_5" text="Uma tarefa não concluída até o final do prazo de entrega falha. Consulte Qualidade, pagamento e tarefas reprovadas. Alterar os dias por mês mantém a data de vencimento de cada tarefa: uma tarefa com vencimento em outubro continua com vencimento em outubro." />
 		<text name="tc_help_planning_6_title" text="Seus próprios campos" />
-		<text name="tc_help_planning_6" text="Novo trabalho põe sua própria equipe e máquinas para trabalhar em um dos seus campos. Escolha o campo, o trabalho (qualquer um que ele possa receber no próximo ano: o plantio nos meses da cultura, a colheita de uma cultura ainda em crescimento a partir de quando deve estar pronta), a cultura para semear, o início mais cedo e o prazo. É alocado como qualquer outro trabalho, mas ninguém paga e ninguém fica decepcionado: sem reputação, sem cliente e sem pontuação de qualidade, e nada se perde se não for feito a tempo. A equipe vai e volta mais rápido, e os trabalhadores continuam aprendendo. Uma equipe contratada leva a colheita para seus silos e para quando estão cheios. Nada é feito no campo antes: um trabalho de espalhador de feno ou enfardadora precisa que a leira já esteja no chão. Arar e cultivar pode ser feito a qualquer momento, até sobre uma cultura madura, e fertilizar ou calcarear até o campo estar no máximo, mas o fertilizante não age numa cultura madura, nem o calcário numa em crescimento. Cancelar trabalho remove um que ainda não foi alocado (Gerenciar trabalho, quando também puder ser oferecido)." />
+		<text name="tc_help_planning_6" text="Novo trabalho põe sua própria equipe e máquinas para trabalhar em um dos seus campos. Escolha o campo, o trabalho (qualquer um que ele possa receber no próximo ano: o plantio nos meses da cultura, a colheita de uma cultura ainda em crescimento a partir de quando deve estar pronta), a cultura para semear, o início mais cedo e o prazo. É alocado como qualquer outro trabalho, mas ninguém paga e ninguém fica decepcionado: sem reputação, sem cliente e sem pontuação de qualidade, e nada se perde se não for feito a tempo. A equipe vai e volta mais rápido, e os trabalhadores continuam aprendendo. Numa colheita você escolhe para qual dos seus silos vai a cultura (os seus aparecem antes dos partilhados). Uma equipe contratada descarrega-a lá; quando enche, vai para o seu silo seguinte com espaço e você é avisado, e a equipe só para quando estão todos cheios. Nada é feito no campo antes: um trabalho de espalhador de feno ou enfardadora precisa que a leira já esteja no chão. Arar e cultivar pode ser feito a qualquer momento, até sobre uma cultura madura, e fertilizar ou calcarear até o campo estar no máximo, mas o fertilizante não age numa cultura madura, nem o calcário numa em crescimento. Cancelar trabalho remove um que ainda não foi alocado (Gerenciar trabalho, quando também puder ser oferecido)." />
 		<text name="tc_help_planning_7_title" text="Oferecer trabalho a outras empresas" />
 		<text name="tc_help_planning_7" text="No multijogador, um trabalho no seu próprio campo pode ser oferecido às outras empresas: escolha isso ao criar o trabalho, ou use Oferecer trabalho em um que não esteja alocado. Um preço é sugerido com base no valor do trabalho, e você pode pedir menos ou mais em passos de 10%. Cada outra empresa recebe a oferta na Caixa de Entrada, para aceitar ou recusar, sem negociação, e a primeira que aceitar faz o trabalho. Quando terminar, ela envia a fatura, e um mês depois o dinheiro é debitado da sua conta, seja qual for o seu saldo. Se ela perder o prazo, nada é devido. Se ninguém aceitar (todos recusam, ou ninguém aceitar até o meio-dia do dia do prazo), você é avisado e o trabalho volta para você. Retirar oferta retira uma oferta que ninguém aceitou. Aceitar o trabalho oferecido por outra empresa paga e dá reputação como qualquer trabalho, mas o campo e a cultura são deles: nada é colocado nem limpo, e uma equipe contratada leva a colheita para os silos deles. Depois de aceito, você pode cancelá-lo até que 5 por cento estejam feitos, pagando o trabalho feito e um quarto do resto; depois disso, está comprometido. A empresa que o faz pode devolvê-lo a qualquer momento: ela paga a você 15 por cento do preço, perde reputação como se o tivesse perdido e não recebe nada pelo trabalho feito. De qualquer forma, o trabalho volta para você." />
 		<text name="tc_help_allocating_title" text="Alocação de uma equipa" />

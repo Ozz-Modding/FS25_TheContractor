@@ -271,3 +271,34 @@ test("176: a player's delivery is marked on its drop point until it's delivered"
     assertEquals(TCJobHotspots.getSpotPositions(1)[job.id .. "_delivery"], nil, "accepted, not due this month")
     TCHaulage = nil
 end)
+
+-- 230: a silage job's field and its farmer's bunker, both marked, together.
+test("230: a silage job is marked on its field and on the farmer's bunker, both at once", function()
+    local world = setup()
+    TheContractorSilage = { getSpot = function(job) return { x = 300, z = 80, radius = 12 } end }
+    local job = world:addJob({ fieldId = 4, state = TheContractorJob.STATE.ACCEPTED, deadlineDay = 40 })
+    job.silage = { area = {} }
+    local key = job.id .. "_bunker"
+
+    assertEquals(TCJobHotspots.getMarkedFieldIds(1)[4], nil, "accepted, not due this month")
+    assertEquals(TCJobHotspots.getSpotPositions(1)[key], nil, "nor its bunker")
+
+    job.deadlineDay = 25
+    assertTrue(TCJobHotspots.getMarkedFieldIds(1)[4], "due this month: the field")
+    assertEquals(TCJobHotspots.getSpotPositions(1)[key].x, 300, "and the bunker")
+
+    job.state = TheContractorJob.STATE.IN_PROGRESS
+    job.deadlineDay = 40
+    assertTrue(TCJobHotspots.getMarkedFieldIds(1)[4], "being worked: the field")
+    local spot = TCJobHotspots.getSpotPositions(1)[key]
+    assertEquals(spot.z, 80, "and the bunker")
+    assertEquals(spot.radius, 12)
+
+    TCJobHotspots.refreshMachines()
+    assertTrue(TCJobHotspots.machineHotspotsByJobId[key] ~= nil, "the bunker's circle is on the map")
+
+    job.state = TheContractorJob.STATE.COMPLETED
+    assertEquals(TCJobHotspots.getMarkedFieldIds(1)[4], nil, "done: the field's gone")
+    assertEquals(TCJobHotspots.getSpotPositions(1)[key], nil, "and the bunker's")
+    TheContractorSilage = nil
+end)

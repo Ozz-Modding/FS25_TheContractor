@@ -94,6 +94,7 @@ local function setup()
     world:load("src/business/EmergencyRefuel.lua")
     world:load("src/util/TCLotInspections.lua")
     world:load("src/util/TCOwnJobPosting.lua")
+    world:load("src/util/TCCropSilo.lua")
     world:load("src/util/TCVergeScan.lua")
     world:load("src/business/RoadsideVerges.lua")
     world:load("src/business/CropSpill.lua")
@@ -648,6 +649,178 @@ test("held when the combine's filling and the silos are full", function()
     assertEquals(TCHaulage.getOwnCropHold(job), TCJobSupplies.STATUS.NO_STORAGE)
     silo.capacity = 1000
     assertEquals(TCHaulage.getOwnCropHold(job), nil, "room again")
+end)
+
+-- The silo picked for the crop ----------------------------------------------------
+
+-- A silo placeable of the farm's (or a shared one's, farmId 0, holding a
+-- storage per farm), its storages' wheat room, and its network id.
+local function addPickedSilo(world, def)
+    local storages = {}
+    for _, storageDef in ipairs(def.storages) do
+        table.insert(storages, world:addStorage({ farmId = storageDef.farmId,
+            levels = { [FillType.WHEAT] = storageDef.level or 0 }, capacity = storageDef.capacity }))
+    end
+    local spec = { storages = storages }
+    if def.extensions ~= nil then
+        spec.unloadingStation = { targetStorages = {} }
+        for _, storage in ipairs(storages) do
+            spec.unloadingStation.targetStorages[storage] = storage
+        end
+        for _, extension in ipairs(def.extensions) do
+            spec.unloadingStation.targetStorages[extension] = extension
+        end
+    end
+    local placeable = world:addPlaceable({ name = def.name, farmId = def.farmId, uniqueId = def.uniqueId,
+        specs = { spec_silo = spec } })
+    return placeable, storages
+end
+
+local function setupSilos()
+    local world, tc = setup()
+    Class = Class or function() return {} end
+    Event = Event or {}
+    InitEventClass = InitEventClass or function() end
+    world:load("src/events/TCCropSiloEvent.lua")
+    return world, tc
+end
+
+test("a harvest's silos: the farm's own before a shared one, each with the extensions it fills", function()
+    local world = setupSilos()
+    local shared, sharedStorages = addPickedSilo(world, { name = "Shared", farmId = 0, uniqueId = "shared",
+        storages = { { farmId = 1, capacity = 5000 }, { farmId = 2, capacity = 5000 } } })
+    local extension = world:addStorage({ farmId = 1, levels = { [FillType.WHEAT] = 0 }, capacity = 200 })
+    world:addPlaceable({ name = "Extension", farmId = 1, specs = { spec_siloExtension = { storage = extension } } })
+    local own, ownStorages = addPickedSilo(world, { name = "Own", farmId = 1, uniqueId = "own",
+        storages = { { farmId = 1, capacity = 1000 } }, extensions = { extension } })
+
+    local silos = TCCropSilo.getSilos(1, FillType.WHEAT)
+    assertEquals(#silos, 2, "the extension is its silo's, not one of its own")
+    assertEquals(silos[1].placeable, own, "the farm's own first")
+    assertTrue(silos[1].isOwn, "its own")
+    assertEquals(#silos[1].storages, 2)
+    assertEquals(silos[1].storages[1], ownStorages[1], "the silo's own storage first")
+    assertEquals(silos[1].storages[2], extension)
+    assertEquals(silos[2].placeable, shared)
+    assertTrue(not silos[2].isOwn, "shared")
+    assertEquals(#silos[2].storages, 1, "only this farm's storage of a shared silo")
+    assertEquals(silos[2].storages[1], sharedStorages[1])
+    assertEquals(TCCropSilo.getRoom(silos[1], FillType.WHEAT), 1200)
+    assertEquals(TCHaulage.getOwnCropRoom(1, FillType.WHEAT), 6200)
+
+    -- No silo picked: the farm's own fills before the shared one.
+    assertEquals(TCHaulage.storeOwnCrop(1, FillType.WHEAT, 1500), 1500)
+    assertEquals(ownStorages[1]:getFillLevel(FillType.WHEAT), 1000)
+    assertEquals(extension:getFillLevel(FillType.WHEAT), 200)
+    assertEquals(sharedStorages[1]:getFillLevel(FillType.WHEAT), 300)
+    assertEquals(sharedStorages[2]:getFillLevel(FillType.WHEAT), 0, "never another farm's")
+end)
+
+test("the server keeps a harvest's silo only if it's the farm's and takes the crop", function()
+    local world = setupSilos()
+    local own = addPickedSilo(world, { name = "Own", farmId = 1, uniqueId = "own",
+        storages = { { farmId = 1, capacity = 1000 } } })
+    local theirs = addPickedSilo(world, { name = "Theirs", farmId = 2, uniqueId = "theirs",
+        storages = { { farmId = 2, capacity = 1000 } } })
+
+    local _, problem = TCOwnFieldJobs.create(1, 2, "harvest", nil, TODAY + 2, nil, nil, theirs.id)
+    assertEquals(problem, "tc_cropSilo_problemSilo", "another farm's")
+    _, problem = TCOwnFieldJobs.create(1, 1, "cultivate", nil, TODAY + 2, nil, nil, own.id)
+    assertEquals(problem, "tc_cropSilo_problemSilo", "no crop to cart")
+    _, problem = TCOwnFieldJobs.create(1, 2, "harvest", nil, TODAY + 2, nil, nil, 999)
+    assertEquals(problem, "tc_cropSilo_problemSilo", "gone")
+
+    local job = TCOwnFieldJobs.create(1, 2, "harvest", nil, TODAY + 2, nil, nil, own.id)
+    assertEquals(job.cropSiloUniqueId, "own")
+    assertEquals(TCCropSilo.getJobSilo(job), own)
+    g_currentMission.TheContractor.Jobs:removeJob(job)
+    job = TCOwnFieldJobs.create(1, 2, "harvest", nil, TODAY + 2)
+    assertEquals(job.cropSiloUniqueId, nil, "none picked")
+end)
+
+test("the crop goes in the chosen silo first, then the next with room, and the farm's told once", function()
+    local world = setupSilos()
+    local big, bigStorages = addPickedSilo(world, { name = "Big", farmId = 1, uniqueId = "big",
+        storages = { { farmId = 1, capacity = 10000 } } })
+    local small, smallStorages = addPickedSilo(world, { name = "Small", farmId = 1, uniqueId = "small",
+        storages = { { farmId = 1, capacity = 300 } } })
+    local job = TCOwnFieldJobs.create(1, 2, "harvest", nil, TODAY + 2, nil, nil, small.id)
+    job.assignedWorkerId = 4
+    local combine = addCombine(world, 200)
+    job.assignedEquipmentIds = { combine.id }
+
+    TCHaulage.emptyHarvestersAfterJob(job)
+    assertEquals(smallStorages[1]:getFillLevel(FillType.WHEAT), 200, "the chosen one, though listed second")
+    assertEquals(bigStorages[1]:getFillLevel(FillType.WHEAT), 0)
+    assertEquals(#world.notifications, 0, "nothing to tell")
+
+    combine.fillUnits[1].level = 800
+    TCHaulage.emptyHarvestersAfterJob(job)
+    assertEquals(smallStorages[1]:getFillLevel(FillType.WHEAT), 300, "full")
+    assertEquals(bigStorages[1]:getFillLevel(FillType.WHEAT), 700, "the rest in the next with room")
+    assertEquals(#world.notifications, 1, "told")
+    assertEquals(job.cropSiloNotified, big)
+    local key, args = TCCropSiloEvent.getNotification(job.fieldId, small.id, big.id)
+    assertEquals(key, "tc_cropSilo_notifyFull")
+    assertEquals(args[1], "2")
+    assertEquals(args[2], "Big", "where it went")
+    assertEquals(args[3], "Small", "the one that's full")
+
+    combine.fillUnits[1].level = 800
+    TCHaulage.emptyHarvestersAfterJob(job)
+    assertEquals(bigStorages[1]:getFillLevel(FillType.WHEAT), 1500)
+    assertEquals(#world.notifications, 1, "told once, not every load")
+
+    -- Every silo full: held.
+    bigStorages[1].capacity = 1500
+    combine.fillUnits[1].level = 800
+    assertEquals(TCHaulage.getOwnCropHold(job), TCJobSupplies.STATUS.NO_STORAGE)
+end)
+
+test("the chosen silo gone: the crop goes in the next, and the farm's told it's gone", function()
+    local world = setupSilos()
+    local other, otherStorages = addPickedSilo(world, { name = "Other", farmId = 1, uniqueId = "other",
+        storages = { { farmId = 1, capacity = 10000 } } })
+    local chosen = addPickedSilo(world, { name = "Chosen", farmId = 1, uniqueId = "chosen",
+        storages = { { farmId = 1, capacity = 10000 } } })
+    local job = TCOwnFieldJobs.create(1, 2, "harvest", nil, TODAY + 2, nil, nil, chosen.id)
+    job.assignedWorkerId = 4
+    local combine = addCombine(world, 800)
+    job.assignedEquipmentIds = { combine.id }
+    local placeables = g_currentMission.placeableSystem.placeables
+    table.remove(placeables, #placeables)
+    world.objects[chosen.id] = nil
+
+    local stored, usedInstead, reason = TCCropSilo.store(1, FillType.WHEAT, 100, job.cropSiloUniqueId)
+    assertEquals(stored, 100)
+    assertEquals(usedInstead, other)
+    assertEquals(reason, "gone")
+    TCHaulage.emptyHarvestersAfterJob(job)
+    assertEquals(otherStorages[1]:getFillLevel(FillType.WHEAT), 900)
+    assertEquals(#world.notifications, 1)
+    local key, args = TCCropSiloEvent.getNotification(job.fieldId, 0, other.id)
+    assertEquals(key, "tc_cropSilo_notifyGone")
+    assertEquals(args[2], "Other")
+end)
+
+test("the silo survives a save, and reaches clients as its object id", function()
+    local world = setupSilos()
+    local own = addPickedSilo(world, { name = "Own", farmId = 1, uniqueId = "own",
+        storages = { { farmId = 1, capacity = 1000 } } })
+    local jobs = g_currentMission.TheContractor.Jobs
+    local job = TCOwnFieldJobs.create(1, 2, "harvest", nil, TODAY + 2, nil, nil, own.id)
+    local xmlFile = {}
+    jobs:saveToXmlFile(xmlFile)
+    jobs:loadFromXMLFile(xmlFile)
+    local loaded = jobs:getJob(1, job.id)
+    assertEquals(loaded.cropSiloUniqueId, "own", "saved by uniqueId")
+
+    local stream = { values = {}, position = 0 }
+    TheContractorJobs.writeJob(stream, loaded)
+    local clientJob = TheContractorJobs.readJob(stream)
+    assertEquals(clientJob.cropSiloObjectId, own.id)
+    assertEquals(clientJob.cropSiloUniqueId, nil, "the uniqueId stays on the server")
+    assertEquals(TCCropSilo.getJobSilo(clientJob), own)
 end)
 
 -- Save and the client's copy --------------------------------------------------------

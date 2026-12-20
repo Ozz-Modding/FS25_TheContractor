@@ -145,6 +145,7 @@
 		<text name="tc_equipment_need_implement_lime" text="Kalkinlevitin" />
 		<text name="tc_equipment_need_implement_roll" text="Jyrä" />
 		<text name="tc_equipment_need_implement_mulch" text="Murskain" />
+		<text name="tc_equipment_need_implement_silage" text="Ruohonleikkuri" />
 		<text name="tc_equipment_need_baleTransport" text="Millä tahansa, jolla siirrät paaleja (paalikuormaaja, perävaunu, etukuormaaja)" />
 		<text name="tc_equipment_need_disposalSkip" text="Jäteastia kappaleiden kuljettamiseen (Urakoitsija-välilehti rakennusvalikossa)" />
 		<text name="tc_equipment_need_chainsaw" text="Moottorisaha" />
@@ -376,6 +377,7 @@
 		<text name="tc_jobType_lime" text="Kalkitus" />
 		<text name="tc_jobType_roll" text="Jyräys" />
 		<text name="tc_jobType_mulch" text="Murskaus" />
+		<text name="tc_jobType_silage" text="Säilörehu" />
 		<text name="tc_inbox_empty" text="Ei mitään postilaatikossasi juuri nyt – katso uudelleen myöhemmin tai osta mainoksia saadaksesi lisää." />
 		<text name="tc_inbox_columnType" text="Tyyppi" />
 		<text name="tc_inbox_columnMessage" text="Viesti" />
@@ -451,6 +453,14 @@
 		<text name="tc_jobDetails_field" text="Pelto" />
 		<text name="tc_jobDetails_customer" text="Asiakas" />
 		<text name="tc_jobDetails_readyFrom" text="Valmis lähettäjältä" />
+		<text name="tc_jobDetails_silo" text="Siilo" />
+		<text name="tc_cropSilo_name" text="%s (pelto %s)" />
+		<text name="tc_cropSilo_option" text="%s: %s vapaana" />
+		<text name="tc_cropSilo_optionShared" text="%s, yhteinen: %s vapaana" />
+		<text name="tc_cropSilo_pickPrompt" text="Mihin siiloon %s viedään? Palkattu työryhmä kippaa sen sinne ja sen täytyttyä seuraavaan siiloosi, jossa on tilaa." />
+		<text name="tc_cropSilo_problemSilo" text="Siilo ei ota tätä satoa." />
+		<text name="tc_cropSilo_notifyFull" text="Pellon %s sato menee kohteeseen %s: %s on täynnä." />
+		<text name="tc_cropSilo_notifyGone" text="Pellon %s sato menee kohteeseen %s: sille valittua siiloa ei enää ole." />
 		<text name="tc_jobDetails_due" text="Eräpäivä" />
 		<text name="tc_jobDetails_price" text="Hinta" />
 		<text name="tc_jobDetails_status" text="Tila" />
@@ -797,6 +807,7 @@
 		<text name="tc_allocation_workerHeadingCount" text="Työntekijät (%d/%d)" />
 		<text name="tc_allocation_workerHeadingMyself" text="Työntekijät (itse)" />
 		<text name="tc_allocation_equipmentHeading" text="Laitteet" />
+		<text name="tc_allocation_plate" text="Rekisterikilpi: %s" />
 		<text name="tc_allocation_role_tractor" text="Traktori" />
 		<text name="tc_allocation_role_implement" text="Työkone" />
 		<text name="tc_allocation_role_harvester" text="Leikkuupuimuri" />
@@ -1707,6 +1718,23 @@
 		<text name="tc_yardBales_fill_DRYGRASS_WINDROW" text="heinä" />
 		<text name="tc_yardBales_fill_SILAGE" text="säilörehu" />
 		<text name="tc_yardBales_location" text="%s:n piha" />
+		<text name="tc_silage_chip_mow" text="%d%% niitetty" />
+		<text name="tc_silage_chip_fill" text="%d%% siilossa" />
+		<text name="tc_silage_chip_compact" text="%d%% tiivistetty" />
+		<text name="tc_silage_chip_blanket" text="Valmis peitettäväksi" />
+		<text name="tc_silage_chip_done" text="Peitetty" />
+		<text name="tc_silage_bunkerLabel" text="Laakasiilo" />
+		<text name="tc_silage_bunkerValue" text="%s, %s" />
+		<text name="tc_silage_fillLabel" text="Siilossa" />
+		<text name="tc_silage_fillShare" text="%s (%d%%)" />
+		<text name="tc_silage_expectedLabel" text="Odotettu" />
+		<text name="tc_silage_mownLabel" text="Niitetty" />
+		<text name="tc_silage_blanketedLabel" text="Peitetty" />
+		<text name="tc_silage_blanketedYes" text="Kyllä" />
+		<text name="tc_silage_notBlanketed" text="Ei vielä" />
+		<text name="tc_silage_compactionLabel" text="Tiivistys" />
+		<text name="tc_silage_listField" text="%s &gt; %s" />
+		<text name="tc_silage_offerNote" text="Niitä ruoho, vie se viljelijän laakasiiloon, aja sen päällä, kunnes se on täysin tiivistetty, ja peitä se sitten. Työ on valmis, kun siilo on peitetty vähintään näytetyillä litroilla." />
 		<text name="tc_yardBales_deliveryValue" text="Noin %d paalia %s (%s)" />
 		<text name="tc_yardBales_deliveredSuffix" text=", %d%% kohteessa" />
 		<text name="tc_yardBales_detailOrder" text="Tilaus" />
@@ -1917,6 +1945,7 @@
 		<text name="tc_equipment_missing_implement_lime" text="kalkinlevitin" />
 		<text name="tc_equipment_missing_implement_roll" text="jyrä" />
 		<text name="tc_equipment_missing_implement_mulch" text="murskain" />
+		<text name="tc_equipment_missing_implement_silage" text="ruohonleikkuri" />
 		<text name="tc_equipment_missing_seedTank" text="siemensäiliö (etusäiliö) - kylvökoneella ei ole omaa säiliötä" />
 		<text name="tc_equipment_missing_seedTankHitch" text="traktoriin sopiva siemensäiliö (etusäiliö vaatii etunostolaitteen)" />
 		<text name="tc_equipment_missing_tool" text="työkalu, jonka läpi säiliö levittää (valitse myös sen ruiskutuspalkki tai injektori)" />
@@ -2721,6 +2750,8 @@
 		<text name="tc_help_jobTypes_4" text="Jotkut työt syntyvät sattumanvaraisista asioista: laittoman kaatumisen tai kaatuneiden puiden raivaamisesta, pellon kyntämisestä, huviajoautojen repimästä pellosta tai maanviljelijän auttamisesta. Näitä käsitellään omilla sivuillaan." />
 		<text name="tc_help_jobTypes_5_title" text="Kuka voi tehdä sen" />
 		<text name="tc_help_jobTypes_5" text="Tarjouksen Miehistö-rivillä kerrotaan, voiko työntekijä tehdä sen, tarvitaanko kaksi vai onko se vain sinun. Rikkakasvien torjuntatyöhön tarvitaan työntekijä, jolla on ruiskutuslupa." />
+		<text name="tc_help_jobTypes_6_title" text="Säilörehu" />
+		<text name="tc_help_jobTypes_6" text="Viljelijä, jonka pihassa on tyhjä laakasiilo, voi haluta nurmilohkon siihen. Niitä lohko, vie ruoho siiloon (tuoreena tai esikuivattuna), aja sen päällä, kunnes se on täysin tiivistetty, ja peitä se sitten. Vain sinä voit ottaa työn, mutta voit antaa osia henkilökunnallesi Courseplaylla tai AutoDrivella. Työn aikana voit kipata, työntää ja kauhoa siinä siilossa, mutta et muualla pihassa. Työn tiedoissa näkyy, paljonko siiloon on saatava: noin yhdeksän kymmenesosaa siitä, mitä lohko antaa. Työ on valmis, kun siilo on peitetty niin paljon sisällään. Jos peität sen vajaana tai määräaika umpeutuu, työ epäonnistuu ja viljelijä tyhjentää siilon. Kun rehu on käynyt, viljelijä syöttää sen ja siilo on taas vapaa." />
 		<text name="tc_help_planning_title" text="Työt-välilehti" />
 		<text name="tc_help_planning_1" text="Työt-välilehti listaa kaiken, mitä olet ottanut tehtäväksi. Valmis nyt näyttää työt, jotka voidaan tehdä tänään, ensin aikaisin tehtävät. Tulevat näyttää työt, jotka eivät ole vielä valmiita, kuten sadonkorjuun, aloituspäivän mukaan." />
 		<text name="tc_help_planning_2_title" text="Työn tiedot" />
@@ -2732,7 +2763,7 @@
 		<text name="tc_help_planning_5_title" text="Eräpäivät" />
 		<text name="tc_help_planning_5" text="Työ, jota ei ole valmis eräpäivän loppuun mennessä, epäonnistuu. Katso Laatu, palkka ja epäonnistuneet työt. Päivien muuttaminen kuukaudessa säilyttää jokaisen työn päivämäärän: lokakuussa erääntyvä työ on edelleen erääntymässä lokakuussa." />
 		<text name="tc_help_planning_6_title" text="Omat peltosi" />
-		<text name="tc_help_planning_6" text="Uusi työ laittaa oman henkilökuntasi ja koneesi töihin jollekin omista pelloistasi. Valitse pelto, työ (mikä tahansa, jonka se voi saada seuraavan vuoden aikana: kylvö kasvin kuukausina, vielä kasvavan kasvin sadonkorjuu siitä alkaen, kun sen pitäisi olla valmis), kylvettävä kasvi, aikaisin aloitus ja määräaika. Se kohdennetaan kuten mikä tahansa työ, mutta kukaan ei maksa eikä ketään petetä: ei mainetta, ei asiakasta eikä laatupisteitä, eikä mitään menetetä, jos sitä ei tehdä ajoissa. Työryhmä pääsee perille ja takaisin nopeammin, ja työntekijät oppivat silti. Palkattu työryhmä ajaa sadon siiloihisi ja pysähtyy, kun ne ovat täynnä. Peltoa ei valmistella ensin: pöyhintä- tai paalaustyö tarvitsee karhon valmiiksi pellolle. Kyntää ja kultivoida voi milloin tahansa, myös kypsän kasvuston, ja lannoittaa tai kalkita, kunnes pelto on täynnä, mutta lannoite ei tartu kypsään kasvustoon eikä kalkki kasvavaan. Peruuta työ poistaa työn, jota ei ole vielä kohdennettu (Hallitse työtä, jos sen voisi myös tarjota)." />
+		<text name="tc_help_planning_6" text="Uusi työ laittaa oman henkilökuntasi ja koneesi töihin jollekin omista pelloistasi. Valitse pelto, työ (mikä tahansa, jonka se voi saada seuraavan vuoden aikana: kylvö kasvin kuukausina, vielä kasvavan kasvin sadonkorjuu siitä alkaen, kun sen pitäisi olla valmis), kylvettävä kasvi, aikaisin aloitus ja määräaika. Se kohdennetaan kuten mikä tahansa työ, mutta kukaan ei maksa eikä ketään petetä: ei mainetta, ei asiakasta eikä laatupisteitä, eikä mitään menetetä, jos sitä ei tehdä ajoissa. Työryhmä pääsee perille ja takaisin nopeammin, ja työntekijät oppivat silti. Puinnissa valitset, mihin siiloistasi sato menee (omat näkyvät ennen yhteisiä). Palkattu työryhmä kippaa sen sinne; kun se on täynnä, sato menee seuraavaan siiloosi, jossa on tilaa, ja saat ilmoituksen. Työryhmä pysähtyy vasta, kun kaikki ovat täynnä. Peltoa ei valmistella ensin: pöyhintä- tai paalaustyö tarvitsee karhon valmiiksi pellolle. Kyntää ja kultivoida voi milloin tahansa, myös kypsän kasvuston, ja lannoittaa tai kalkita, kunnes pelto on täynnä, mutta lannoite ei tartu kypsään kasvustoon eikä kalkki kasvavaan. Peruuta työ poistaa työn, jota ei ole vielä kohdennettu (Hallitse työtä, jos sen voisi myös tarjota)." />
 		<text name="tc_help_planning_7_title" text="Töiden tarjoaminen muille yrityksille" />
 		<text name="tc_help_planning_7" text="Moninpelissä oman pellon työn voi tarjota muille yrityksille: valitse se työtä luodessa tai käytä Tarjoa työ -toimintoa työlle, jota ei ole kohdennettu. Hinta ehdotetaan työn arvon mukaan, ja voit pyytää vähemmän tai enemmän 10 prosentin portain. Jokainen muu yritys saa tarjouksen Saapuneet-kansioonsa hyväksyttäväksi tai hylättäväksi ilman tinkimistä, ja ensimmäinen hyväksyjä tekee työn. Kun työ on valmis, se laskuttaa sinua, ja kuukautta myöhemmin rahat veloitetaan tililtäsi saldostasi riippumatta. Jos se ylittää määräajan, mitään ei ole maksettavaa. Jos kukaan ei ota työtä (kaikki kieltäytyvät, tai kukaan ei ole ottanut sitä määräpäivän puoleenpäivään mennessä), saat tiedon ja työ palaa sinulle. Peru tarjous ottaa takaisin tarjouksen, jota kukaan ei ole hyväksynyt. Toisen yrityksen tarjoaman työn ottaminen tuo rahaa ja mainetta kuten mikä tahansa työ, mutta pelto ja sato ovat heidän: mitään ei tuoda tai siivota, ja palkattu työryhmä ajaa sadon heidän siiloihinsa. Kun työ on otettu vastaan, voit perua sen, kunnes siitä on tehty 5 prosenttia, ja maksat tehdystä työstä sekä neljänneksen loppuosasta; sen jälkeen olet sitoutunut. Työn tekevä yritys voi palauttaa sen milloin tahansa: se maksaa sinulle 15 prosenttia hinnasta, menettää mainetta kuin olisi myöhästynyt ja jää ilman maksua tehdystä työstä. Kummassakin tapauksessa työ palaa sinulle." />
 		<text name="tc_help_allocating_title" text="Työryhmän allokointi" />

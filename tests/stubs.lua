@@ -498,15 +498,20 @@ function stubs.install()
     end
 
     -- A placeable owning storages, the way vanilla's keep them in their
-    -- spec tables: def { name, farmId, specs = { spec_silo = { storages =
-    -- {...} }, ... } }.
+    -- spec tables: def { name, farmId, uniqueId, specs = { spec_silo = {
+    -- storages = {...} }, ... } }. One with a uniqueId is a network object
+    -- too (NetworkUtil), so the ids of everything else stay as they were.
     function world:addPlaceable(def)
-        local placeable = { name = def.name or "Placeable", farmId = def.farmId or 1 }
+        local placeable = { name = def.name or "Placeable", farmId = def.farmId or 1, uniqueId = def.uniqueId }
         for key, spec in pairs(def.specs or {}) do
             placeable[key] = spec
         end
         function placeable:getName() return self.name end
         function placeable:getOwnerFarmId() return self.farmId end
+        function placeable:getUniqueId() return self.uniqueId end
+        if def.uniqueId ~= nil then
+            self:register(placeable)
+        end
         g_currentMission.placeableSystem = g_currentMission.placeableSystem or { placeables = {} }
         table.insert(g_currentMission.placeableSystem.placeables, placeable)
         return placeable

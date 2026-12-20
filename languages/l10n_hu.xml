@@ -145,6 +145,7 @@
 		<text name="tc_equipment_need_implement_lime" text="Mészszóró" />
 		<text name="tc_equipment_need_implement_roll" text="Henger" />
 		<text name="tc_equipment_need_implement_mulch" text="Szárzúzó" />
+		<text name="tc_equipment_need_implement_silage" text="Kasza" />
 		<text name="tc_equipment_need_baleTransport" text="Bármivel, amivel bálákat mozgatsz (bálarakodó, pótkocsi, homlokrakodó)" />
 		<text name="tc_equipment_need_disposalSkip" text="Egy hulladéktároló konténer a darabok szállításához (az építési menü Vállalkozó füle)" />
 		<text name="tc_equipment_need_chainsaw" text="Láncfűrész" />
@@ -376,6 +377,7 @@
 		<text name="tc_jobType_lime" text="Meszezés" />
 		<text name="tc_jobType_roll" text="Hengerezés" />
 		<text name="tc_jobType_mulch" text="Szárzúzás" />
+		<text name="tc_jobType_silage" text="Szilázs" />
 		<text name="tc_inbox_empty" text="Jelenleg nincs semmi a postaládájában - nézzen vissza később, vagy vásároljon hirdetést, hogy több üzenetet hozzon." />
 		<text name="tc_inbox_columnType" text="Típus" />
 		<text name="tc_inbox_columnMessage" text="Üzenet" />
@@ -451,6 +453,14 @@
 		<text name="tc_jobDetails_field" text="Terep" />
 		<text name="tc_jobDetails_customer" text="Ügyfél" />
 		<text name="tc_jobDetails_readyFrom" text="Elkészül innen:" />
+		<text name="tc_jobDetails_silo" text="Siló" />
+		<text name="tc_cropSilo_name" text="%s (%s. mező)" />
+		<text name="tc_cropSilo_option" text="%s: %s szabad" />
+		<text name="tc_cropSilo_optionShared" text="%s, közös: %s szabad" />
+		<text name="tc_cropSilo_pickPrompt" text="Melyik silóba kerüljön a(z) %s? A felbérelt csapat oda üríti, majd ha megtelt, a következő silódba, ahol van hely." />
+		<text name="tc_cropSilo_problemSilo" text="Ez a siló nem fogadja ezt a terményt." />
+		<text name="tc_cropSilo_notifyFull" text="A(z) %s. mező termése ide kerül: %s, mert %s megtelt." />
+		<text name="tc_cropSilo_notifyGone" text="A(z) %s. mező termése ide kerül: %s, mert a választott siló már nincs meg." />
 		<text name="tc_jobDetails_due" text="Határidő" />
 		<text name="tc_jobDetails_price" text="Ár" />
 		<text name="tc_jobDetails_status" text="Állapot" />
@@ -797,6 +807,7 @@
 		<text name="tc_allocation_workerHeadingCount" text="Munkások (%d/%d)" />
 		<text name="tc_allocation_workerHeadingMyself" text="Munkások (te magad)" />
 		<text name="tc_allocation_equipmentHeading" text="Felszerelés" />
+		<text name="tc_allocation_plate" text="Rendszám: %s" />
 		<text name="tc_allocation_role_tractor" text="Traktor" />
 		<text name="tc_allocation_role_implement" text="Munkagép" />
 		<text name="tc_allocation_role_harvester" text="Aratógép" />
@@ -1707,6 +1718,23 @@
 		<text name="tc_yardBales_fill_DRYGRASS_WINDROW" text="széna" />
 		<text name="tc_yardBales_fill_SILAGE" text="siló" />
 		<text name="tc_yardBales_location" text="%s udvara" />
+		<text name="tc_silage_chip_mow" text="%d%% lekaszálva" />
+		<text name="tc_silage_chip_fill" text="%d%% a silóban" />
+		<text name="tc_silage_chip_compact" text="%d%% tömörítve" />
+		<text name="tc_silage_chip_blanket" text="Letakarható" />
+		<text name="tc_silage_chip_done" text="Letakarva" />
+		<text name="tc_silage_bunkerLabel" text="Siló" />
+		<text name="tc_silage_bunkerValue" text="%s, %s" />
+		<text name="tc_silage_fillLabel" text="A silóban" />
+		<text name="tc_silage_fillShare" text="%s (%d%%)" />
+		<text name="tc_silage_expectedLabel" text="Várható" />
+		<text name="tc_silage_mownLabel" text="Lekaszálva" />
+		<text name="tc_silage_blanketedLabel" text="Letakarva" />
+		<text name="tc_silage_blanketedYes" text="Igen" />
+		<text name="tc_silage_notBlanketed" text="Még nem" />
+		<text name="tc_silage_compactionLabel" text="Tömörítés" />
+		<text name="tc_silage_listField" text="%s &gt; %s" />
+		<text name="tc_silage_offerNote" text="Kaszáld le a füvet, juttasd a gazda silójába, járd le, amíg teljesen tömör nem lesz, majd takard le. Akkor kész, amikor a silót legalább a jelzett literrel benne letakarták." />
 		<text name="tc_yardBales_deliveryValue" text="Körülbelül %d bála %s (%s)" />
 		<text name="tc_yardBales_deliveredSuffix" text=", %d%% a" />
 		<text name="tc_yardBales_detailOrder" text="Rendelés" />
@@ -1917,6 +1945,7 @@
 		<text name="tc_equipment_missing_implement_lime" text="mészszóró" />
 		<text name="tc_equipment_missing_implement_roll" text="henger" />
 		<text name="tc_equipment_missing_implement_mulch" text="szárzúzó" />
+		<text name="tc_equipment_missing_implement_silage" text="kasza" />
 		<text name="tc_equipment_missing_seedTank" text="vetőmagtartály (elülső tartály) - a vetőgépnek nincs saját tartálya" />
 		<text name="tc_equipment_missing_seedTankHitch" text="traktorra illeszkedő vetőmagtartály (elülső tartályhoz első emelőmű szükséges)" />
 		<text name="tc_equipment_missing_tool" text="a tartályon keresztül szór (válassza ki a csepegtető rúdját vagy az injektorát is)" />
@@ -2721,6 +2750,8 @@
 		<text name="tc_help_jobTypes_4" text="Néhány munka olyan dolgokból adódik, amik történnek: illegális vagy kidőlt fák eltakarítása, egy dőlt mező felszántása, egy joyrider által feltépett mező felszántása, vagy egy gazdálkodó segítése. Ezeket a munkákat külön oldalakon tárgyaljuk." />
 		<text name="tc_help_jobTypes_5_title" text="Ki tudja elvégezni?" />
 		<text name="tc_help_jobTypes_5" text="Az ajánlat Személyzet sora mutatja, hogy egy munkás el tudja-e végezni, hogy két ember kell hozzá, vagy csak a tiéd. A gyomirtó munkához permetezési engedéllyel rendelkező munkásra van szükség." />
+		<text name="tc_help_jobTypes_6_title" text="Szilázs" />
+		<text name="tc_help_jobTypes_6" text="Ha egy gazdának üres falközi siló áll az udvarán, előfordulhat, hogy egy füves táblát szeretne betárolni. Kaszáld le a táblát, juttasd a füvet a silóba (frissen vagy fonnyasztva), járd le, amíg teljesen tömör nem lesz, majd takard le. Csak te vállalhatod el, de részeit a Courseplay vagy az AutoDrive segítségével átadhatod a dolgozóidnak. A munka alatt abban a silóban üríthetsz, tolhatsz és lapátolhatsz, máshol az udvaron nem. A munka részletei mutatják, mennyinek kell bekerülnie: nagyjából annak kilenctizede, amit a tábla ad. Akkor kész, amikor a silót ennyivel benne letakarták. Ha kevesebbel takarod le, vagy lejár a határidő, a munka meghiúsul, és a gazda kiüríti a silót. Ha kierjedt, a gazda feletteti, és a siló újra szabad." />
 		<text name="tc_help_planning_title" text="A Munkák fül" />
 		<text name="tc_help_planning_1" text="A Munkák fül mindent felsorol, amit elvállalt. A Kész most a ma elvégezhető munkákat mutatja, a leghamarabb esedékeseket előre. A Közelgőben lévőket mutatja, amelyek még nem készek, például egy betakarítás, a kezdés napjáig." />
 		<text name="tc_help_planning_2_title" text="Munka részletei" />
@@ -2732,7 +2763,7 @@
 		<text name="tc_help_planning_5_title" text="Határidők" />
 		<text name="tc_help_planning_5" text="A határidő végéig be nem fejezett munka sikertelen. Lásd a Minőség, fizetés és sikertelen munkák című részt. A napok havi számának módosítása minden munka dátumát megtartja: egy októberben esedékes munka továbbra is októberben esedékes." />
 		<text name="tc_help_planning_6_title" text="Saját földjeid" />
-		<text name="tc_help_planning_6" text="Az Új feladat a saját személyzetedet és gépeidet állítja munkába az egyik saját földeden. Válaszd ki a földet, a munkát (bármit, ami a következő évben elvégezhető rajta: vetést a termény hónapjaiban, egy még növő termény betakarítását attól kezdve, hogy be kellene érnie), a vetendő terményt, a legkorábbi kezdést és a határidőt. Úgy osztod ki, mint bármely más feladatot, de senki sem fizet, és senkit sem hagysz cserben: nincs hírnév, nincs ügyfél és nincs minőségi pontszám, és semmi sem vész el, ha nem készül el időben. A csapat gyorsabban ér oda és vissza, és a dolgozók így is tanulnak belőle. Egy bérelt csapat a silóidba szállítja a termést, és megáll, ha megteltek. A földön előtte semmit sem végeznek el: egy rendterítő vagy bálázó feladathoz a rendnek már ott kell feküdnie. Szántani és kultivátorozni bármikor lehet, akár érett terménybe is, trágyázni vagy meszezni pedig, amíg a föld nincs a maximumon, de a trágya nem hat érett terményen, a mész pedig növő terményen. A Munka lemondása eltávolítja a még ki nem osztott feladatot (Feladat kezelése, ha meg is lehetne hirdetni)." />
+		<text name="tc_help_planning_6" text="Az Új feladat a saját személyzetedet és gépeidet állítja munkába az egyik saját földeden. Válaszd ki a földet, a munkát (bármit, ami a következő évben elvégezhető rajta: vetést a termény hónapjaiban, egy még növő termény betakarítását attól kezdve, hogy be kellene érnie), a vetendő terményt, a legkorábbi kezdést és a határidőt. Úgy osztod ki, mint bármely más feladatot, de senki sem fizet, és senkit sem hagysz cserben: nincs hírnév, nincs ügyfél és nincs minőségi pontszám, és semmi sem vész el, ha nem készül el időben. A csapat gyorsabban ér oda és vissza, és a dolgozók így is tanulnak belőle. Betakarításnál kiválasztod, melyik silódba kerüljön a termés (a sajátjaid a közösek előtt szerepelnek). Egy bérelt csapat oda üríti; ha megtelt, a következő silódba kerül, ahol van hely, és értesítést kapsz, a csapat pedig csak akkor áll meg, ha mind megtelt. A földön előtte semmit sem végeznek el: egy rendterítő vagy bálázó feladathoz a rendnek már ott kell feküdnie. Szántani és kultivátorozni bármikor lehet, akár érett terménybe is, trágyázni vagy meszezni pedig, amíg a föld nincs a maximumon, de a trágya nem hat érett terményen, a mész pedig növő terményen. A Munka lemondása eltávolítja a még ki nem osztott feladatot (Feladat kezelése, ha meg is lehetne hirdetni)." />
 		<text name="tc_help_planning_7_title" text="Munka meghirdetése más cégeknek" />
 		<text name="tc_help_planning_7" text="Többjátékos módban a saját földeden lévő feladatot meghirdetheted a többi cégnek: válaszd ezt a feladat létrehozásakor, vagy használd a Feladat meghirdetése gombot egy ki nem osztott feladaton. A javasolt ár a munka értékén alapul, és 10 százalékos lépésekben kérhetsz kevesebbet vagy többet. Minden más cég megkapja az ajánlatot a Beérkezett üzenetek közé, alku nélkül elfogadhatja vagy elutasíthatja, és az végzi el, aki elsőként elfogadja. Ha kész, kiszámlázza neked, és egy hónappal később levonják a pénzt a számládról, egyenlegedtől függetlenül. Ha lekési a határidőt, nincs mit fizetni. Ha senki sem vállalja (mindenki elutasítja, vagy a határidő napján délig senki sem vállalja), értesítést kapsz, és a munka újra a tiéd. A Meghirdetés visszavonása visszavon egy olyat, amelyet még senki sem fogadott el. Egy másik cég meghirdetett feladatának elvállalása úgy fizet és ad hírnevet, mint bármely feladat, de a föld és a termény az övék: semmit sem helyeznek ki vagy takarítanak el, és egy bérelt csapat az ő silóiba szállítja a termést. Ha valaki elvállalta, lemondhatod, amíg 5 százaléka nincs kész, és kifizeted az elvégzett munkát és a maradék negyedét; utána már kötelezettséged van. A munkát végző cég bármikor visszaadhatja: kifizeti neked az ár 15 százalékát, hírnevet veszít, mintha elmulasztotta volna, és semmit nem kap az elvégzett munkáért. Így vagy úgy, a munka újra a tiéd." />
 		<text name="tc_help_allocating_title" text="Csapat kiosztása" />

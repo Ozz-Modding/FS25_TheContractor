@@ -8,7 +8,8 @@
 -- what the hourly roll does. Every field on the map gets a verdict:
 --
 --   typeRejected   the job type can't happen on this save at all
---   owned / protected / notEligible / customerRefuses   getFieldRejection
+--   owned / protected / notEligible / customerRefuses / noBunker
+--                  getFieldRejection
 --   unpredictable  harvest: the crop isn't ready and its ready day can't be
 --                  predicted (TCCropPrediction)
 --   notDoable      no deadline: the job isn't doable from the work window's
@@ -33,6 +34,7 @@ TCJobReport.VERDICT_TEXTS = {
     protected = "protected (a live job on it, or an auction or show site)",
     notEligible = "doesn't qualify for this job type now",
     customerRefuses = "its farmer won't work with this farm",
+    noBunker = "no empty bunker in its farmer's yard that holds the crop",
     unpredictable = "crop not ready, and its ready day can't be predicted",
     notDoable = "no workable deadline (not doable through the earliest due day)",
     offerable = "OFFERABLE",

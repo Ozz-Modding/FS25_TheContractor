@@ -145,6 +145,7 @@
 		<text name="tc_equipment_need_implement_lime" text="Kalkstrooier" />
 		<text name="tc_equipment_need_implement_roll" text="Rol" />
 		<text name="tc_equipment_need_implement_mulch" text="Klepelmaaier" />
+		<text name="tc_equipment_need_implement_silage" text="Maaier" />
 		<text name="tc_equipment_need_baleTransport" text="Wat je ook gebruikt om balen te verplaatsen (balenlader, aanhanger, voorlader)" />
 		<text name="tc_equipment_need_disposalSkip" text="Een afvalcontainer om de stukken naartoe te brengen (tabblad Aannemer in het bouwmenu)" />
 		<text name="tc_equipment_need_chainsaw" text="Kettingzaag" />
@@ -376,6 +377,7 @@
 		<text name="tc_jobType_lime" text="Kalk strooien" />
 		<text name="tc_jobType_roll" text="Rollen" />
 		<text name="tc_jobType_mulch" text="Klepelen" />
+		<text name="tc_jobType_silage" text="Kuilvoer" />
 		<text name="tc_inbox_empty" text="Momenteel niets in je inbox — kom later terug, of koop advertenties om meer e-mails te ontvangen." />
 		<text name="tc_inbox_columnType" text="Type" />
 		<text name="tc_inbox_columnMessage" text="Bericht" />
@@ -451,6 +453,14 @@
 		<text name="tc_jobDetails_field" text="Veld" />
 		<text name="tc_jobDetails_customer" text="Klant" />
 		<text name="tc_jobDetails_readyFrom" text="Klaar vanaf" />
+		<text name="tc_jobDetails_silo" text="Silo" />
+		<text name="tc_cropSilo_name" text="%s (veld %s)" />
+		<text name="tc_cropSilo_option" text="%s: %s vrij" />
+		<text name="tc_cropSilo_optionShared" text="%s, gedeeld: %s vrij" />
+		<text name="tc_cropSilo_pickPrompt" text="In welke silo moet %s? Een ingehuurde ploeg stort het daar en, zodra die vol is, in je volgende silo met ruimte." />
+		<text name="tc_cropSilo_problemSilo" text="Die silo neemt dit gewas niet aan." />
+		<text name="tc_cropSilo_notifyFull" text="De oogst van veld %s gaat naar %s: %s is vol." />
+		<text name="tc_cropSilo_notifyGone" text="De oogst van veld %s gaat naar %s: de gekozen silo is er niet meer." />
 		<text name="tc_jobDetails_due" text="Vervaldatum" />
 		<text name="tc_jobDetails_price" text="Prijs" />
 		<text name="tc_jobDetails_status" text="Status" />
@@ -797,6 +807,7 @@
 		<text name="tc_allocation_workerHeadingCount" text="Werknemers (%d/%d)" />
 		<text name="tc_allocation_workerHeadingMyself" text="Werknemers (jezelf)" />
 		<text name="tc_allocation_equipmentHeading" text="Uitrusting" />
+		<text name="tc_allocation_plate" text="Kenteken: %s" />
 		<text name="tc_allocation_role_tractor" text="Tractor" />
 		<text name="tc_allocation_role_implement" text="Werktuig" />
 		<text name="tc_allocation_role_harvester" text="Oogstmachine" />
@@ -1707,6 +1718,23 @@
 		<text name="tc_yardBales_fill_DRYGRASS_WINDROW" text="hooi" />
 		<text name="tc_yardBales_fill_SILAGE" text="kuilvoer" />
 		<text name="tc_yardBales_location" text="erf van %s" />
+		<text name="tc_silage_chip_mow" text="%d%% gemaaid" />
+		<text name="tc_silage_chip_fill" text="%d%% in de sleufsilo" />
+		<text name="tc_silage_chip_compact" text="%d%% aangereden" />
+		<text name="tc_silage_chip_blanket" text="Klaar om af te dekken" />
+		<text name="tc_silage_chip_done" text="Afgedekt" />
+		<text name="tc_silage_bunkerLabel" text="Sleufsilo" />
+		<text name="tc_silage_bunkerValue" text="%s, %s" />
+		<text name="tc_silage_fillLabel" text="In de sleufsilo" />
+		<text name="tc_silage_fillShare" text="%s (%d%%)" />
+		<text name="tc_silage_expectedLabel" text="Verwacht" />
+		<text name="tc_silage_mownLabel" text="Gemaaid" />
+		<text name="tc_silage_blanketedLabel" text="Afgedekt" />
+		<text name="tc_silage_blanketedYes" text="Ja" />
+		<text name="tc_silage_notBlanketed" text="Nog niet" />
+		<text name="tc_silage_compactionLabel" text="Verdichting" />
+		<text name="tc_silage_listField" text="%s &gt; %s" />
+		<text name="tc_silage_offerNote" text="Maai het gras, breng het in de sleufsilo van de boer, rij erover tot het helemaal verdicht is en dek het dan af. De klus is klaar zodra de silo met minstens de getoonde liters is afgedekt." />
 		<text name="tc_yardBales_deliveryValue" text="Ongeveer %d balen van %s (%s)" />
 		<text name="tc_yardBales_deliveredSuffix" text=", %d%% in" />
 		<text name="tc_yardBales_detailOrder" text="Bestelling" />
@@ -1917,6 +1945,7 @@
 		<text name="tc_equipment_missing_implement_lime" text="een kalkstrooier" />
 		<text name="tc_equipment_missing_implement_roll" text="een rol" />
 		<text name="tc_equipment_missing_implement_mulch" text="een klepelmaaier" />
+		<text name="tc_equipment_missing_implement_silage" text="een maaier" />
 		<text name="tc_equipment_missing_seedTank" text="een zaadtank (voorste trechter) - de zaaimachine heeft geen eigen trechter" />
 		<text name="tc_equipment_missing_seedTankHitch" text="een zaadtank die op de tractor past (een voorste trechter vereist een fronthefinrichting)" />
 		<text name="tc_equipment_missing_tool" text="het gereedschap waarmee de tank verspreidt (kies ook de druppelbalk of injector)" />
@@ -2721,6 +2750,8 @@
 		<text name="tc_help_jobTypes_4" text="Sommige klussen ontstaan door onverwachte gebeurtenissen: het opruimen van illegaal gestort afval of omgevallen bomen, het omploegen van een veld dat door joyriders is vernield, of het helpen van een boer. Deze worden op aparte pagina's behandeld." />
 		<text name="tc_help_jobTypes_5_title" text="Wie kan het doen" />
 		<text name="tc_help_jobTypes_5" text="In de rij 'Bemanning' van de aanbieding staat of een werknemer het kan doen, of er twee nodig zijn, of dat je het alleen kunt doen. Voor herbicidenwerk is een werknemer met een spuitcertificaat nodig." />
+		<text name="tc_help_jobTypes_6_title" text="Kuilvoer" />
+		<text name="tc_help_jobTypes_6" text="Een boer met een lege sleufsilo op zijn erf wil misschien een grasperceel ingekuild hebben. Maai het perceel, breng het gras (vers of voorgedroogd) in de silo, rij erover tot het helemaal verdicht is en dek het dan af. Alleen jij kunt het aannemen, maar je kunt delen aan je personeel overlaten met Courseplay of AutoDrive. Zolang de klus loopt mag je in die silo kippen, schuiven en scheppen, maar nergens anders op het erf. De klusdetails tonen hoeveel erin moet: ongeveer negen tiende van wat het perceel oplevert. De klus is klaar zodra de silo met zoveel erin is afgedekt. Dek je hem met te weinig af of mis je de deadline, dan mislukt de klus en ruimt de boer de silo leeg. Zodra het kuilvoer is uitgebroeid, voert de boer het op en is de silo weer vrij." />
 		<text name="tc_help_planning_title" text="Het tabblad 'Taken'" />
 		<text name="tc_help_planning_1" text="Op het tabblad 'Taken' staat alles wat je hebt aangenomen. 'Nu klaar' toont werk dat vandaag kan worden gedaan, met de eerstvolgende deadline bovenaan. 'Aankomend' toont werk dat nog niet klaar is, zoals een oogst, met de datum waarop het kan beginnen." />
 		<text name="tc_help_planning_2_title" text="Taakdetails" />
@@ -2732,7 +2763,7 @@
 		<text name="tc_help_planning_5_title" text="Uiterste datums" />
 		<text name="tc_help_planning_5" text="Een taak die niet vóór het einde van de uiterste datum is afgerond, wordt als mislukt beschouwd. Zie Kwaliteit, betaling en mislukte taken. Door het aantal dagen per maand te wijzigen, blijft de datum van elke taak hetzelfde: een taak die in oktober moet worden afgerond, moet nog steeds in oktober worden afgerond." />
 		<text name="tc_help_planning_6_title" text="Je eigen velden" />
-		<text name="tc_help_planning_6" text="Nieuwe taak zet je eigen personeel en machines aan het werk op een van je eigen velden. Kies het veld, het werk (alles wat het het komende jaar kan krijgen: zaaien in de maanden van het gewas, de oogst van een gewas dat nog groeit vanaf wanneer het rijp zou moeten zijn), het gewas om te zaaien, de vroegste start en wanneer het klaar moet zijn. Het wordt toegewezen zoals elke andere taak, maar niemand betaalt en niemand wordt teleurgesteld: geen reputatie, geen klant en geen kwaliteitsscore, en niets verloren als het niet op tijd klaar is. De ploeg is sneller heen en terug, en de werknemers leren er toch van. Een ingehuurde ploeg brengt de oogst naar je silo's en stopt als ze vol zijn. Er wordt vooraf niets aan het veld gedaan: voor een schudder- of balenperstaak moet het zwad er al liggen. Ploegen en cultiveren kan altijd, ook een rijp gewas onder, en bemesten of bekalken tot het veld op peil is, al werkt mest niet op een rijp gewas en kalk niet op een groeiend gewas. Taak annuleren verwijdert een taak die nog niet is toegewezen (Taak beheren, als die ook kan worden aangeboden)." />
+		<text name="tc_help_planning_6" text="Nieuwe taak zet je eigen personeel en machines aan het werk op een van je eigen velden. Kies het veld, het werk (alles wat het het komende jaar kan krijgen: zaaien in de maanden van het gewas, de oogst van een gewas dat nog groeit vanaf wanneer het rijp zou moeten zijn), het gewas om te zaaien, de vroegste start en wanneer het klaar moet zijn. Het wordt toegewezen zoals elke andere taak, maar niemand betaalt en niemand wordt teleurgesteld: geen reputatie, geen klant en geen kwaliteitsscore, en niets verloren als het niet op tijd klaar is. De ploeg is sneller heen en terug, en de werknemers leren er toch van. Bij een oogst kies je in welke van je silo's het gewas gaat (je eigen staan voor gedeelde). Een ingehuurde ploeg stort het daar; is die vol, dan gaat het naar je volgende silo met ruimte en krijg je bericht, en de ploeg stopt pas als ze allemaal vol zijn. Er wordt vooraf niets aan het veld gedaan: voor een schudder- of balenperstaak moet het zwad er al liggen. Ploegen en cultiveren kan altijd, ook een rijp gewas onder, en bemesten of bekalken tot het veld op peil is, al werkt mest niet op een rijp gewas en kalk niet op een groeiend gewas. Taak annuleren verwijdert een taak die nog niet is toegewezen (Taak beheren, als die ook kan worden aangeboden)." />
 		<text name="tc_help_planning_7_title" text="Werk aanbieden aan andere bedrijven" />
 		<text name="tc_help_planning_7" text="In multiplayer kan een taak op je eigen veld in plaats daarvan aan de andere bedrijven worden aangeboden: kies dat bij het maken van de taak, of gebruik Taak aanbieden bij een taak die niet is toegewezen. Er wordt een prijs voorgesteld op basis van wat het werk waard is, en je kunt in stappen van 10% minder of meer vragen. Elk ander bedrijf krijgt het aanbod in zijn inbox, om zonder onderhandelen te accepteren of te weigeren, en wie het eerst accepteert, doet het. Zodra het klaar is, sturen ze je een factuur, en een maand later wordt het geld van je rekening afgeschreven, wat je saldo ook is. Missen ze de deadline, dan is er niets verschuldigd. Neemt niemand het aan (iedereen weigert, of niemand heeft het vóór de middag op de dag van de deadline aangenomen), dan krijg je bericht en is het weer aan jou. Aanbod intrekken trekt een aanbod in dat nog niemand heeft aangenomen. Het aangeboden werk van een ander bedrijf aannemen betaalt en levert reputatie op zoals elke taak, maar hun veld en gewas zijn van hen: er wordt niets klaargezet of opgeruimd, en een ingehuurde ploeg brengt de oogst naar hun silo's. Zodra het is aangenomen, kun je het afzeggen tot 5 procent gedaan is, en betaal je het gedane werk en een kwart van de rest; daarna zit je eraan vast. Het bedrijf dat het doet kan het op elk moment teruggeven: het betaalt je 15 procent van de prijs, verliest reputatie alsof het was gemist en krijgt niets voor het gedane werk. Hoe dan ook is het weer aan jou." />
 		<text name="tc_help_allocating_title" text="Een team toewijzen" />
