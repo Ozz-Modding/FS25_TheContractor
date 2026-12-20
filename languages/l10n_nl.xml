@@ -53,6 +53,15 @@
 		<text name="tc_setting_jobProgressBars_none" text="Geen" />
 		<text name="tc_setting_showVergeGuide" text="Maailijn bermen tonen" />
 		<text name="tc_toolTip_showVergeGuide" text="Bij een aangenomen bermmaaiklus een lijn op de grond tekenen door het midden van de te maaien berm, om je maaier langs te sturen. Alleen voor jou: andere spelers kiezen zelf. Rechter Ctrl+G schakelt het standaard om." />
+		<text name="tc_setting_mapCircleColour" text="Kleur kaartcirkels" />
+		<text name="tc_toolTip_mapCircleColour" text="De kleur van de cirkels die de kaart rond de velden en locaties van je opdrachten tekent. Alleen voor jou: andere spelers kiezen hun eigen kleur." />
+		<text name="tc_setting_mapCircleColour_red" text="Rood" />
+		<text name="tc_setting_mapCircleColour_blue" text="Blauw" />
+		<text name="tc_setting_mapCircleColour_green" text="Groen" />
+		<text name="tc_setting_mapCircleColour_yellow" text="Geel" />
+		<text name="tc_setting_mapCircleColour_orange" text="Oranje" />
+		<text name="tc_setting_mapCircleColour_purple" text="Paars" />
+		<text name="tc_setting_mapCircleColour_white" text="Wit" />
 		<text name="tc_nameStyle_british" text="Brits" />
 		<text name="tc_nameStyle_irish" text="Iers" />
 		<text name="tc_nameStyle_american" text="Amerikaans" />
@@ -2736,7 +2745,7 @@
 		<text name="tc_help_settings_3_title" text="Mensen" />
 		<text name="tc_help_settings_3" text="De stijl van de personeelsnamen bepaalt waar de namen van nieuwe medewerkers vandaan komen. Lokale landbouw bepaalt hoeveel kandidaten grote tractoren hebben bestuurd: grootschalige akkerbouw past bij grote kaarten in Noord-Amerikaanse stijl, waar je ze het meest nodig hebt (ze vragen meer loon). Pensioenregeling voor boeren (standaard uitgeschakeld) stelt boeren in staat met pensioen te gaan en hun boerderij over te dragen. De loonregeling voor uitzendkrachten bepaalt wat een uitzendkracht van het uitzendbureau kost, als een veelvoud van het marktconform tarief voor hun vaardigheden (standaard 1,5x). Met het geavanceerde schadesysteem zijn er ook de gebruikelijke reparatiemarges voor reparatiezones en veldstoringen." />
 		<text name="tc_help_settings_4_title" text="Speciaal voor jou" />
-		<text name="tc_help_settings_4" text="Het weergeven van parkeerplaatsen en voortgangsbalken voor taken is een persoonlijke voorkeur en wordt niet gedeeld. Met Ctrl+P kun je de parkeerplaatsmarkeringen op elk moment weergeven of verbergen." />
+		<text name="tc_help_settings_4" text="Het weergeven van parkeerplaatsen en voortgangsbalken voor taken is een persoonlijke voorkeur en wordt niet gedeeld. Met Ctrl+P kun je de parkeerplaatsmarkeringen op elk moment weergeven of verbergen. Kleur kaartcirkels bepaalt de kleur van de cirkels van je opdrachten op de kaart." />
 		<text name="tc_help_settings_5_title" text="Console" />
 		<text name="tc_help_settings_5" text="Typ tcHelp in de ontwikkelaarsconsole voor de commando's van de mod om je spel aan te passen. Deze staan vermeld in de documentatie van de mod." />
 		<text name="tc_help_cat_jobs" text="Opdrachten" />

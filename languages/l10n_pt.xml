@@ -53,6 +53,15 @@
 		<text name="tc_setting_jobProgressBars_none" text="Nenhum" />
 		<text name="tc_setting_showVergeGuide" text="Mostrar linha de roçada" />
 		<text name="tc_toolTip_showVergeGuide" text="Perto de um trabalho de roçada de bermas aceite, desenha uma linha no chão pelo meio da berma a roçar, para guiar a sua segadora. Só para si: os outros jogadores escolhem a sua. Ctrl direito+G alterna por padrão." />
+		<text name="tc_setting_mapCircleColour" text="Cor dos círculos do mapa" />
+		<text name="tc_toolTip_mapCircleColour" text="A cor dos círculos que o mapa desenha em volta dos campos e locais dos seus trabalhos. Só para você: os outros jogadores escolhem a deles." />
+		<text name="tc_setting_mapCircleColour_red" text="Vermelho" />
+		<text name="tc_setting_mapCircleColour_blue" text="Azul" />
+		<text name="tc_setting_mapCircleColour_green" text="Verde" />
+		<text name="tc_setting_mapCircleColour_yellow" text="Amarelo" />
+		<text name="tc_setting_mapCircleColour_orange" text="Laranja" />
+		<text name="tc_setting_mapCircleColour_purple" text="Roxo" />
+		<text name="tc_setting_mapCircleColour_white" text="Branco" />
 		<text name="tc_nameStyle_british" text="Britânico" />
 		<text name="tc_nameStyle_irish" text="Irlandês" />
 		<text name="tc_nameStyle_american" text="Americano" />
@@ -2736,7 +2745,7 @@
 		<text name="tc_help_settings_3_title" text="Pessoas" />
 		<text name="tc_help_settings_3" text="O estilo de nome da equipe escolhe a origem dos nomes dos novos funcionários. A agricultura local define quantos candidatos dirigiram tratores grandes: a agricultura em grande escala é adequada para mapas grandes no estilo norte-americano, onde você mais precisa deles (eles pedem um pagamento maior). A aposentadoria dos agricultores (desativada por padrão) permite que os agricultores se aposentem e passem sua fazenda adiante. O pagamento de temporários da agência define quanto custa um temporário da agência, como um múltiplo da taxa de mercado para suas habilidades (1,5x por padrão). Com o Sistema Avançado de Danos, também existem as margens de reparo usuais, para zonas de reparo e quebras no campo." />
 		<text name="tc_help_settings_4_title" text="Exclusivo para você" />
-		<text name="tc_help_settings_4" text="Exibir vagas de estacionamento e barras de progresso de trabalho são suas preferências e não são compartilhadas. Ctrl+P (ou Ctrl direito) mostra ou oculta as marcações das vagas de estacionamento a qualquer momento." />
+		<text name="tc_help_settings_4" text="Exibir vagas de estacionamento e barras de progresso de trabalho são suas preferências e não são compartilhadas. Ctrl+P (ou Ctrl direito) mostra ou oculta as marcações das vagas de estacionamento a qualquer momento. A cor dos círculos do mapa define a cor dos círculos dos seus trabalhos." />
 		<text name="tc_help_settings_5_title" text="Console" />
 		<text name="tc_help_settings_5" text="Digite tcHelp no console do desenvolvedor para ver os comandos do mod e personalizar seu jogo. Eles estão listados na documentação do mod." />
 		<text name="tc_help_cat_jobs" text="Trabalhos" />

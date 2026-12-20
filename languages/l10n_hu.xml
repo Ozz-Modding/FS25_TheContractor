@@ -53,6 +53,15 @@
 		<text name="tc_setting_jobProgressBars_none" text="Egyik sem" />
 		<text name="tc_setting_showVergeGuide" text="Kaszálási vonal megjelenítése" />
 		<text name="tc_toolTip_showVergeGuide" text="Egy elfogadott útpadka-kaszálási munka közelében vonalat rajzol a talajra a lekaszálandó padka közepén, amely mentén a kaszát vezeted. Csak neked: a többi játékos maga választ. Alapértelmezés szerint a jobb Ctrl+G kapcsolja." />
+		<text name="tc_setting_mapCircleColour" text="Térképkörök színe" />
+		<text name="tc_toolTip_mapCircleColour" text="A körök színe, amelyeket a térkép a munkáid földjei és helyszínei köré rajzol. Csak neked: a többi játékos a sajátját választja." />
+		<text name="tc_setting_mapCircleColour_red" text="Piros" />
+		<text name="tc_setting_mapCircleColour_blue" text="Kék" />
+		<text name="tc_setting_mapCircleColour_green" text="Zöld" />
+		<text name="tc_setting_mapCircleColour_yellow" text="Sárga" />
+		<text name="tc_setting_mapCircleColour_orange" text="Narancs" />
+		<text name="tc_setting_mapCircleColour_purple" text="Lila" />
+		<text name="tc_setting_mapCircleColour_white" text="Fehér" />
 		<text name="tc_nameStyle_british" text="Brit" />
 		<text name="tc_nameStyle_irish" text="Ír" />
 		<text name="tc_nameStyle_american" text="Amerikai" />
@@ -2736,7 +2745,7 @@
 		<text name="tc_help_settings_3_title" text="Emberek" />
 		<text name="tc_help_settings_3" text="A személyzeti névstílus a személyzet új nevének forrását választja. A helyi gazdálkodás határozza meg, hogy hány jelölt vezetett már nagy traktort: A nagyméretű szántóföldek a nagy észak-amerikai stílusú térképekhez illenek, ahol a legnagyobb szükség van rájuk (több fizetést kérnek). A gazdálkodók nyugdíjba vonulása (alapértelmezés szerint kikapcsolva) lehetővé teszi a gazdálkodók számára, hogy nyugdíjba vonuljanak és átadják a gazdaságukat. Az ügynökségi ideiglenes fizetés meghatározza, hogy mennyibe kerül egy ideiglenes munka az ügynökségtől, a képességeik piaci árának többszöröseként (alapértelmezés szerint 1,5-szerese). A Fejlett Sebzésrendszerrel a szokásos javítási ráfordítások is rendelkezésre állnak a javítási zónák és a terepi lebontások esetén." />
 		<text name="tc_help_settings_4_title" text="Csak neked" />
-		<text name="tc_help_settings_4" text="A parkolóhelyek megjelenítése és a munkafolyamat-jelzők a saját beállításaid, és nem kerülnek megosztásra. A jobb Ctrl+P billentyűkombinációval bármikor megjelenítheted vagy elrejtheted a parkolóhelyek jelöléseit." />
+		<text name="tc_help_settings_4" text="A parkolóhelyek megjelenítése és a munkafolyamat-jelzők a saját beállításaid, és nem kerülnek megosztásra. A jobb Ctrl+P billentyűkombinációval bármikor megjelenítheted vagy elrejtheted a parkolóhelyek jelöléseit. A térképkörök színe a munkáid köreinek színét állítja be a térképen." />
 		<text name="tc_help_settings_5_title" text="Konzol" />
 		<text name="tc_help_settings_5" text="Írd be a tcHelp parancsot a fejlesztői konzolba a mod parancsainak eléréséhez, amelyekkel testre szabhatod a játékodat. Ezek a mod dokumentációjában vannak felsorolva." />
 		<text name="tc_help_cat_jobs" text="Megbízások" />

@@ -53,6 +53,15 @@
 		<text name="tc_setting_jobProgressBars_none" text="Нет"/>
 		<text name="tc_setting_showVergeGuide" text="Показывать линию покоса"/>
 		<text name="tc_toolTip_showVergeGuide" text="Рядом с принятой работой по покосу обочин рисует на земле линию по середине обочины, которую нужно скосить, чтобы вести по ней косилку. Только для вас: другие игроки выбирают сами. По умолчанию переключается правым Ctrl+G."/>
+		<text name="tc_setting_mapCircleColour" text="Цвет кругов на карте"/>
+		<text name="tc_toolTip_mapCircleColour" text="Цвет кругов, которыми карта отмечает поля и места ваших заказов. Только для вас: другие игроки выбирают свой."/>
+		<text name="tc_setting_mapCircleColour_red" text="Красный"/>
+		<text name="tc_setting_mapCircleColour_blue" text="Синий"/>
+		<text name="tc_setting_mapCircleColour_green" text="Зелёный"/>
+		<text name="tc_setting_mapCircleColour_yellow" text="Жёлтый"/>
+		<text name="tc_setting_mapCircleColour_orange" text="Оранжевый"/>
+		<text name="tc_setting_mapCircleColour_purple" text="Фиолетовый"/>
+		<text name="tc_setting_mapCircleColour_white" text="Белый"/>
 		<text name="tc_nameStyle_british" text="Британский"/>
 		<text name="tc_nameStyle_irish" text="Ирландский"/>
 		<text name="tc_nameStyle_american" text="Американский"/>
@@ -2746,7 +2755,7 @@
 		<text name="tc_help_settings_3_title" text="Люди"/>
 		<text name="tc_help_settings_3" text="«Стиль имён персонала» выбирает, откуда берутся имена нового персонала. «Местное фермерство» задаёт, сколько кандидатов водили большие тракторы: «Крупное растениеводство» подходит для больших карт в североамериканском стиле, где они нужнее всего (и просят больше). «Уход фермеров на пенсию» (по умолчанию выкл.) позволяет фермерам уходить на пенсию и передавать ферму. «Оплата врем. работников» задаёт стоимость временного работника из агентства как множитель рыночной ставки за его навыки (по умолчанию 1,5x). С Advanced Damage System есть также ваши обычные наценки на ремонт — для зон ремонта и поломок в поле."/>
 		<text name="tc_help_settings_4_title" text="Только для вас"/>
-		<text name="tc_help_settings_4" text="«Показывать места стоянки» и «Индикаторы заказов» — ваши личные настройки, они не передаются другим. Правый Ctrl+P в любой момент показывает или скрывает разметку мест стоянки."/>
+		<text name="tc_help_settings_4" text="«Показывать места стоянки» и «Индикаторы заказов» — ваши личные настройки, они не передаются другим. Правый Ctrl+P в любой момент показывает или скрывает разметку мест стоянки. «Цвет кругов на карте» задаёт цвет кругов ваших заказов на карте."/>
 		<text name="tc_help_settings_5_title" text="Консоль"/>
 		<text name="tc_help_settings_5" text="Введите tcHelp в консоли разработчика, чтобы увидеть команды мода для настройки игры под себя. Они описаны в документации мода."/>
 		<text name="tc_help_cat_jobs" text="Заказы"/>

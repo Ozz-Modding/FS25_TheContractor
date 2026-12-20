@@ -53,6 +53,15 @@
 		<text name="tc_setting_jobProgressBars_none" text="Nessuno" />
 		<text name="tc_setting_showVergeGuide" text="Mostra linea di sfalcio" />
 		<text name="tc_toolTip_showVergeGuide" text="Vicino a un lavoro di sfalcio delle banchine accettato, traccia una linea a terra lungo il centro della banchina da sfalciare, da seguire con la falciatrice. Solo per te: gli altri giocatori scelgono la loro. Ctrl destro+G la attiva per impostazione predefinita." />
+		<text name="tc_setting_mapCircleColour" text="Colore dei cerchi sulla mappa" />
+		<text name="tc_toolTip_mapCircleColour" text="Il colore dei cerchi che la mappa disegna attorno ai campi e ai luoghi dei tuoi lavori. Solo per te: gli altri giocatori scelgono il proprio." />
+		<text name="tc_setting_mapCircleColour_red" text="Rosso" />
+		<text name="tc_setting_mapCircleColour_blue" text="Blu" />
+		<text name="tc_setting_mapCircleColour_green" text="Verde" />
+		<text name="tc_setting_mapCircleColour_yellow" text="Giallo" />
+		<text name="tc_setting_mapCircleColour_orange" text="Arancione" />
+		<text name="tc_setting_mapCircleColour_purple" text="Viola" />
+		<text name="tc_setting_mapCircleColour_white" text="Bianco" />
 		<text name="tc_nameStyle_british" text="Britannico" />
 		<text name="tc_nameStyle_irish" text="Irlandese" />
 		<text name="tc_nameStyle_american" text="Americano" />
@@ -2736,7 +2745,7 @@
 		<text name="tc_help_settings_3_title" text="Persone" />
 		<text name="tc_help_settings_3" text="Lo stile dei nomi del personale determina la provenienza dei nomi dei nuovi dipendenti. L'agricoltura locale definisce quanti candidati hanno guidato trattori di grandi dimensioni: l'agricoltura su larga scala è adatta alle grandi mappe in stile nordamericano, dove sono più necessari (richiedono una paga maggiore). Il pensionamento degli agricoltori (disattivato di default) consente agli agricoltori di andare in pensione e cedere la loro azienda agricola. La retribuzione per i lavoratori temporanei dell'agenzia definisce il costo di un lavoratore temporaneo dell'agenzia, come multiplo della tariffa di mercato per le sue competenze (1,5x di default). Con il sistema di danni avanzato sono presenti anche i soliti margini di riparazione, per le zone di riparazione e i guasti ai campi." />
 		<text name="tc_help_settings_4_title" text="Solo per te" />
-		<text name="tc_help_settings_4" text="La visualizzazione dei parcheggi e delle barre di avanzamento dei lavori è una tua preferenza personale e non viene condivisa. Premendo Ctrl destro + P è possibile mostrare o nascondere le indicazioni dei parcheggi in qualsiasi momento." />
+		<text name="tc_help_settings_4" text="La visualizzazione dei parcheggi e delle barre di avanzamento dei lavori è una tua preferenza personale e non viene condivisa. Premendo Ctrl destro + P è possibile mostrare o nascondere le indicazioni dei parcheggi in qualsiasi momento. Il colore dei cerchi sulla mappa imposta il colore dei cerchi dei tuoi lavori." />
 		<text name="tc_help_settings_5_title" text="Console" />
 		<text name="tc_help_settings_5" text="Digita tcHelp nella console per sviluppatori per visualizzare i comandi della mod e personalizzare il gioco. Sono elencati nella documentazione della mod." />
 		<text name="tc_help_cat_jobs" text="Lavori" />

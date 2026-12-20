@@ -53,6 +53,15 @@
 		<text name="tc_setting_jobProgressBars_none" text="Niciuna" />
 		<text name="tc_setting_showVergeGuide" text="Afișează linia de cosit" />
 		<text name="tc_toolTip_showVergeGuide" text="Lângă o lucrare de cosit acostamente acceptată, desenează pe sol o linie pe mijlocul acostamentului de cosit, de-a lungul căreia să mergi cu cositoarea. Doar pentru tine: ceilalți jucători aleg singuri. Ctrl dreapta+G o comută implicit." />
+		<text name="tc_setting_mapCircleColour" text="Culoarea cercurilor de pe hartă" />
+		<text name="tc_toolTip_mapCircleColour" text="Culoarea cercurilor pe care harta le desenează în jurul câmpurilor și locurilor joburilor tale. Doar pentru tine: ceilalți jucători își aleg propria culoare." />
+		<text name="tc_setting_mapCircleColour_red" text="Roșu" />
+		<text name="tc_setting_mapCircleColour_blue" text="Albastru" />
+		<text name="tc_setting_mapCircleColour_green" text="Verde" />
+		<text name="tc_setting_mapCircleColour_yellow" text="Galben" />
+		<text name="tc_setting_mapCircleColour_orange" text="Portocaliu" />
+		<text name="tc_setting_mapCircleColour_purple" text="Mov" />
+		<text name="tc_setting_mapCircleColour_white" text="Alb" />
 		<text name="tc_nameStyle_british" text="Britanic" />
 		<text name="tc_nameStyle_irish" text="Irlandez" />
 		<text name="tc_nameStyle_american" text="American" />
@@ -2736,7 +2745,7 @@
 		<text name="tc_help_settings_3_title" text="Oameni" />
 		<text name="tc_help_settings_3" text="Stilul numelor personalului alege de unde provin numele noilor angajați. Agricultura locală stabilește câți candidați au condus tractoare mari: Terenurile arabile la scară largă se potrivesc hărților mari în stil nord-american, unde aveți cea mai mare nevoie de ele (cer salarii mai mari). Pensionarea fermierilor (dezactivată în mod implicit) permite fermierilor să se pensioneze și să-și predea ferma. Plata temporară a agenției stabilește costul unui angajat temporar de la agenție, ca multiplu al ratei de piață pentru abilitățile sale (1,5x în mod implicit). Cu Sistemul Avansat de Daune există și marjele obișnuite de reparații, pentru zonele de reparații și defecțiunile pe câmp." />
 		<text name="tc_help_settings_4_title" text="Doar pentru tine" />
-		<text name="tc_help_settings_4" text="Afișarea locurilor de parcare și barele de progres ale jobului sunt preferințele tale și nu sunt partajate. Ctrl+P se afișează sau se ascunde marcajele locurilor de parcare în orice moment." />
+		<text name="tc_help_settings_4" text="Afișarea locurilor de parcare și barele de progres ale jobului sunt preferințele tale și nu sunt partajate. Ctrl+P se afișează sau se ascunde marcajele locurilor de parcare în orice moment. Culoarea cercurilor de pe hartă stabilește culoarea cercurilor joburilor tale." />
 		<text name="tc_help_settings_5_title" text="Consolă" />
 		<text name="tc_help_settings_5" text="Tastează tcHelp în consola dezvoltatorului pentru comenzile modului, pentru personalizarea jocului tău. Acestea sunt listate în documentația modului." />
 		<text name="tc_help_cat_jobs" text="Lucrări" />

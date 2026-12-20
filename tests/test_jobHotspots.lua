@@ -302,3 +302,40 @@ test("230: a silage job is marked on its field and on the farmer's bunker, both 
     assertEquals(TCJobHotspots.getSpotPositions(1)[key], nil, "and the bunker's")
     TheContractorSilage = nil
 end)
+
+test("every circle takes this machine's mapCircleColour, and a change recolours the ones up", function()
+    local world = setup()
+    world.texts.ui_on, world.texts.ui_off = "On", "Off"
+    world:load("src/business/Settings.lua")
+    TheContractorSettings.localSettingsDir = nil
+    local settings = TheContractorSettings.new()
+    g_currentMission.TheContractor.Settings = settings
+
+    -- Vanilla's hotspot holds its circle overlay, which keeps a colour.
+    local newHotspot = AbstractFieldMissionHotspot.new
+    AbstractFieldMissionHotspot.new = function()
+        local hotspot = newHotspot()
+        hotspot.circle = {}
+        function hotspot.circle:setColor(r, g, b, a) self.colour = { r, g, b, a } end
+        return hotspot
+    end
+
+    world:addJob({ fieldId = 1 })
+    TCJobHotspots.refresh()
+    local first = TCJobHotspots.hotspotsByFieldId[1]
+    assertEquals(first.circle.colour[1], TCJobHotspots.COLOURS.red[1], "red by default, as vanilla's")
+
+    local blue = 2
+    assertEquals(TheContractorSettings.MAP_CIRCLE_COLOURS[blue], "blue")
+    settings:setLocal("mapCircleColour", blue)
+    assertEquals(first.circle.colour[3], TCJobHotspots.COLOURS.blue[3], "the circle already up is recoloured")
+    assertEquals(first.circle.colour[4], 1)
+
+    world:addJob({ fieldId = 2 })
+    TCJobHotspots.refresh()
+    assertEquals(TCJobHotspots.hotspotsByFieldId[2].circle.colour[3], TCJobHotspots.COLOURS.blue[3], "a new one is made blue")
+
+    for _, key in ipairs(TheContractorSettings.MAP_CIRCLE_COLOURS) do
+        assertTrue(TCJobHotspots.COLOURS[key] ~= nil, "every option has a colour: " .. key)
+    end
+end)

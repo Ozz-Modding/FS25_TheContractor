@@ -53,6 +53,15 @@
 		<text name="tc_setting_jobProgressBars_none" text="Žádné" />
 		<text name="tc_setting_showVergeGuide" text="Zobrazit čáru sečení" />
 		<text name="tc_toolTip_showVergeGuide" text="U přijaté zakázky na sečení krajnic kreslí na zemi čáru středem krajnice k posečení, podle které vedeš sekačku. Jen pro tebe: ostatní hráči si volí sami. Ve výchozím nastavení přepíná pravý Ctrl+G." />
+		<text name="tc_setting_mapCircleColour" text="Barva kruhů na mapě" />
+		<text name="tc_toolTip_mapCircleColour" text="Barva kruhů, které mapa kreslí kolem polí a míst vašich zakázek. Jen pro vás: ostatní hráči si volí vlastní." />
+		<text name="tc_setting_mapCircleColour_red" text="Červená" />
+		<text name="tc_setting_mapCircleColour_blue" text="Modrá" />
+		<text name="tc_setting_mapCircleColour_green" text="Zelená" />
+		<text name="tc_setting_mapCircleColour_yellow" text="Žlutá" />
+		<text name="tc_setting_mapCircleColour_orange" text="Oranžová" />
+		<text name="tc_setting_mapCircleColour_purple" text="Fialová" />
+		<text name="tc_setting_mapCircleColour_white" text="Bílá" />
 		<text name="tc_nameStyle_british" text="Britské" />
 		<text name="tc_nameStyle_irish" text="Irské" />
 		<text name="tc_nameStyle_american" text="Americké" />
@@ -2736,7 +2745,7 @@
 		<text name="tc_help_settings_3_title" text="Lidé" />
 		<text name="tc_help_settings_3" text="Styl jmen zaměstnanců vybírá, odkud pocházejí jména nových zaměstnanců. Místní zemědělství určuje, kolik kandidátů řídilo velké traktory: Velkoplošná orná půda se hodí pro velké mapy severoamerického stylu, kde je nejvíce potřebujete (žádají o vyšší plat). Odchod farmářů do důchodu (ve výchozím nastavení vypnuto) umožňuje farmářům odejít do důchodu a předat svou farmu dál. Plat dočasného zaměstnance agentury určuje, kolik stojí dočasný zaměstnanec z agentury, jako násobek tržní sazby za jejich dovednosti (ve výchozím nastavení 1,5x). S pokročilým systémem poškození jsou zde také vaše obvyklé opravné marže pro opravárenské zóny a poruchy polí." />
 		<text name="tc_help_settings_4_title" text="Jen pro vás" />
-		<text name="tc_help_settings_4" text="Zobrazení parkovacích míst a ukazatelů průběhu práce jsou vaše vlastní preference a nejsou sdíleny. Pravá klávesa Ctrl+P kdykoli zobrazí nebo skryje označení parkovacích míst." />
+		<text name="tc_help_settings_4" text="Zobrazení parkovacích míst a ukazatelů průběhu práce jsou vaše vlastní preference a nejsou sdíleny. Pravá klávesa Ctrl+P kdykoli zobrazí nebo skryje označení parkovacích míst. Barva kruhů na mapě určuje barvu kruhů vašich zakázek." />
 		<text name="tc_help_settings_5_title" text="Konzole" />
 		<text name="tc_help_settings_5" text="Zadejte tcHelp do konzole pro vývojáře a zobrazí se vám příkazy modu pro přizpůsobení hry vašim potřebám. Jsou uvedeny v dokumentaci k modu." />
 		<text name="tc_help_cat_jobs" text="Zakázky" />

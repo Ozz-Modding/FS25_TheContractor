@@ -53,6 +53,15 @@
 		<text name="tc_setting_jobProgressBars_none" text="Keine" />
 		<text name="tc_setting_showVergeGuide" text="Mählinie für Bankette anzeigen" />
 		<text name="tc_toolTip_showVergeGuide" text="In der Nähe eines angenommenen Bankettmähauftrags eine Linie auf dem Boden entlang der Mitte des zu mähenden Banketts zeichnen, an der du dein Mähwerk entlangführst. Nur für dich: Andere Spieler wählen selbst. Rechte Strg+G schaltet es standardmäßig um." />
+		<text name="tc_setting_mapCircleColour" text="Farbe der Kartenkreise" />
+		<text name="tc_toolTip_mapCircleColour" text="Die Farbe der Kreise, die die Karte um die Felder und Einsatzorte deiner Aufträge zeichnet. Nur für dich: Andere Spieler wählen selbst." />
+		<text name="tc_setting_mapCircleColour_red" text="Rot" />
+		<text name="tc_setting_mapCircleColour_blue" text="Blau" />
+		<text name="tc_setting_mapCircleColour_green" text="Grün" />
+		<text name="tc_setting_mapCircleColour_yellow" text="Gelb" />
+		<text name="tc_setting_mapCircleColour_orange" text="Orange" />
+		<text name="tc_setting_mapCircleColour_purple" text="Lila" />
+		<text name="tc_setting_mapCircleColour_white" text="Weiß" />
 		<text name="tc_nameStyle_british" text="Britisch" />
 		<text name="tc_nameStyle_irish" text="Irisch" />
 		<text name="tc_nameStyle_american" text="US-amerikanisch" />
@@ -2736,7 +2745,7 @@
 		<text name="tc_help_settings_3_title" text="Personen" />
 		<text name="tc_help_settings_3" text="Der Namensstil bestimmt die Herkunft der Namen neuer Mitarbeiter. Die örtliche Landwirtschaft beeinflusst, wie viele Bewerber Erfahrung mit Großtraktoren haben. Großflächiger Ackerbau passt zu großen nordamerikanischen Karten. Erfahrene Fahrer verlangen mehr Lohn. Ist der standardmäßig deaktivierte Ruhestand eingeschaltet, können Landwirte ihren Hof übergeben. Die Kosten für Zeitarbeitskräfte werden als Vielfaches des marktüblichen Lohns berechnet (Standard: 1,5). Mit Advanced Damage System kannst du auch die übliche Gewinnspanne für Reparaturplätze und Feldpannen einstellen." />
 		<text name="tc_help_settings_4_title" text="Persönliche Einstellungen" />
-		<text name="tc_help_settings_4" text="Stellplatzmarkierungen und Fortschrittsbalken stellst du für dich selbst ein. Strg rechts + P schaltet die Markierungen jederzeit um." />
+		<text name="tc_help_settings_4" text="Stellplatzmarkierungen und Fortschrittsbalken stellst du für dich selbst ein. Strg rechts + P schaltet die Markierungen jederzeit um. Die Farbe der Kartenkreise legt fest, in welcher Farbe deine Aufträge auf der Karte markiert werden." />
 		<text name="tc_help_settings_5_title" text="Konsole" />
 		<text name="tc_help_settings_5" text="Gib tcHelp in die Entwicklerkonsole ein, um die Befehle zur Spielanpassung anzuzeigen. Sie sind auch in der Moddokumentation aufgeführt." />
 		<text name="tc_help_cat_jobs" text="Aufträge" />

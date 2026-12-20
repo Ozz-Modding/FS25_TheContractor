@@ -53,6 +53,15 @@
 		<text name="tc_setting_jobProgressBars_none" text="Ingen" />
 		<text name="tc_setting_showVergeGuide" text="Visa slåtterlinje" />
 		<text name="tc_toolTip_showVergeGuide" text="Nära ett vägkantsslåtterjobb du tagit ritas en linje på marken mitt längs vägkanten som ska slås, att köra slåttermaskinen efter. Bara för dig: andra spelare väljer själva. Höger Ctrl+G växlar som standard." />
+		<text name="tc_setting_mapCircleColour" text="Färg på kartcirklar" />
+		<text name="tc_toolTip_mapCircleColour" text="Färgen på cirklarna som kartan ritar runt dina jobbs fält och platser. Bara för dig: andra spelare väljer sin egen." />
+		<text name="tc_setting_mapCircleColour_red" text="Röd" />
+		<text name="tc_setting_mapCircleColour_blue" text="Blå" />
+		<text name="tc_setting_mapCircleColour_green" text="Grön" />
+		<text name="tc_setting_mapCircleColour_yellow" text="Gul" />
+		<text name="tc_setting_mapCircleColour_orange" text="Orange" />
+		<text name="tc_setting_mapCircleColour_purple" text="Lila" />
+		<text name="tc_setting_mapCircleColour_white" text="Vit" />
 		<text name="tc_nameStyle_british" text="Brittisk" />
 		<text name="tc_nameStyle_irish" text="Irländsk" />
 		<text name="tc_nameStyle_american" text="Amerikansk" />
@@ -2736,7 +2745,7 @@
 		<text name="tc_help_settings_3_title" text="Personer" />
 		<text name="tc_help_settings_3" text="Personalnamnsstilen väljer var nya anställdas namn kommer ifrån. Lokalt jordbruk anger hur många kandidater som har kört stora traktorer: Storskalig åkerbruk passar stora nordamerikanska kartor, där du behöver dem som mest (de begär mer lön). Bondepensioneringar (avstängda som standard) låter bönder gå i pension och lämna över sina gårdar. Bemanningslön anger vad en bemanningsanställd från agenturen kostar, som en multipel av marknadspriset för deras färdigheter (1,5x som standard). Med Advanced Damage System finns det också dina vanliga reparationsmarginaler för reparationszoner och fälthaverier." />
 		<text name="tc_help_settings_4_title" text="Bara för dig" />
-		<text name="tc_help_settings_4" text="Visa parkeringsplatser och jobbförloppsindikatorer är dina egna preferenser och delas inte. Höger Ctrl+P visar eller döljer parkeringsplatsmarkeringarna när som helst." />
+		<text name="tc_help_settings_4" text="Visa parkeringsplatser och jobbförloppsindikatorer är dina egna preferenser och delas inte. Höger Ctrl+P visar eller döljer parkeringsplatsmarkeringarna när som helst. Färg på kartcirklar bestämmer färgen på dina jobbs cirklar på kartan." />
 		<text name="tc_help_settings_5_title" text="Konsol" />
 		<text name="tc_help_settings_5" text="Skriv tcHelp i utvecklarkonsolen för moddens kommandon, för att skräddarsy ditt spel. De listas i moddens dokumentation." />
 		<text name="tc_help_cat_jobs" text="Uppdrag" />

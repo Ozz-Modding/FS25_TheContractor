@@ -230,12 +230,40 @@ TheContractorSettings.DEFINITIONS.showVergeGuide = {
     default = 2
 }
 
+-- The colour of the job circles on the map (TCJobHotspots). A display
+-- preference, so a local item. Saved as the option's number, so a new
+-- colour goes on the end (plus a TCJobHotspots.COLOURS entry and a
+-- tc_setting_mapCircleColour_<key> key). Red is vanilla's contract circle.
+TheContractorSettings.MAP_CIRCLE_COLOURS = { "red", "blue", "green", "yellow", "orange", "purple", "white" }
+do
+    local values, stringKeys = {}, {}
+    for i, key in ipairs(TheContractorSettings.MAP_CIRCLE_COLOURS) do
+        values[i] = i
+        stringKeys[i] = "tc_setting_mapCircleColour_" .. key
+    end
+    TheContractorSettings.DEFINITIONS.mapCircleColour = {
+        values = values,
+        stringKeys = stringKeys,
+        default = 1,
+        onChanged = function()
+            TCJobHotspots.applyColourToAll()
+        end
+    }
+end
+
+-- The mapCircleColour setting's key ("red" before the settings exist).
+function TheContractorSettings.getMapCircleColour()
+    local tc = g_currentMission ~= nil and g_currentMission.TheContractor or nil
+    local index = tc ~= nil and tc.Settings ~= nil and tc.Settings:get("mapCircleColour") or nil
+    return TheContractorSettings.MAP_CIRCLE_COLOURS[index] or TheContractorSettings.MAP_CIRCLE_COLOURS[1]
+end
+
 -- Local items: one value per machine (each player's own), not per savegame.
 -- Shown in the same menu section and changeable by anyone, never synced,
 -- and kept in LOCAL_FILENAME in this machine's modSettings folder rather
 -- than the savegame. Adding one: a DEFINITIONS entry, its id here and the
 -- same two l10n keys.
-TheContractorSettings.LOCAL_ITEMS = { "showParkingSlots", "jobProgressBars", "showVergeGuide" }
+TheContractorSettings.LOCAL_ITEMS = { "showParkingSlots", "jobProgressBars", "showVergeGuide", "mapCircleColour" }
 TheContractorSettings.LOCAL_FILENAME = "localSettings.xml"
 TheContractorSettings.LOCAL_SAVE_KEY = "TheContractorLocal"
 

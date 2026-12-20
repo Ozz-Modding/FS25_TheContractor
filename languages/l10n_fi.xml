@@ -53,6 +53,15 @@
 		<text name="tc_setting_jobProgressBars_none" text="Ei mitään" />
 		<text name="tc_setting_showVergeGuide" text="Näytä niittolinja" />
 		<text name="tc_toolTip_showVergeGuide" text="Hyväksytyn pientareen niittotyön lähellä piirretään maahan viiva niitettävän pientareen keskelle, jota pitkin ajat niittokoneella. Vain sinulle: muut pelaajat valitsevat itse. Oletuksena oikea Ctrl+G vaihtaa sen." />
+		<text name="tc_setting_mapCircleColour" text="Karttaympyröiden väri" />
+		<text name="tc_toolTip_mapCircleColour" text="Niiden ympyröiden väri, jotka kartta piirtää töidesi peltojen ja kohteiden ympärille. Vain sinulle: muut pelaajat valitsevat omansa." />
+		<text name="tc_setting_mapCircleColour_red" text="Punainen" />
+		<text name="tc_setting_mapCircleColour_blue" text="Sininen" />
+		<text name="tc_setting_mapCircleColour_green" text="Vihreä" />
+		<text name="tc_setting_mapCircleColour_yellow" text="Keltainen" />
+		<text name="tc_setting_mapCircleColour_orange" text="Oranssi" />
+		<text name="tc_setting_mapCircleColour_purple" text="Violetti" />
+		<text name="tc_setting_mapCircleColour_white" text="Valkoinen" />
 		<text name="tc_nameStyle_british" text="Brittiläinen" />
 		<text name="tc_nameStyle_irish" text="Irlantilainen" />
 		<text name="tc_nameStyle_american" text="Amerikkalainen" />
@@ -2736,7 +2745,7 @@
 		<text name="tc_help_settings_3_title" text="Ihmiset" />
 		<text name="tc_help_settings_3" text="Henkilökunnan nimityyli valitsee uusien henkilökunnan nimien alkuperän. Paikallinen maatalous määrittää, kuinka moni ehdokas on ajanut suuria traktoreita: Laajamittainen pelto sopii suurille pohjoisamerikkalaisille kartoille, joissa niitä eniten tarvitaan (he pyytävät enemmän palkkaa). Viljelijöiden eläkkeelle jääminen (oletusarvoisesti pois päältä) antaa viljelijöille mahdollisuuden jäädä eläkkeelle ja luovuttaa tilansa eteenpäin. Välitystoimiston maksama välitystoimiston tarjoama välitystyö maksaa taitojensa markkinahinnan kerrannaisena (oletusarvoisesti 1,5-kertainen). Edistyneessä vahinkojärjestelmässä on myös tavalliset korjauskatteet korjausalueille ja peltojen erittelyille." />
 		<text name="tc_help_settings_4_title" text="Vain sinulle" />
-		<text name="tc_help_settings_4" text="Näytä pysäköintipaikat ja työn edistymispalkit ovat omia asetuksiasi, eikä niitä jaeta. Oikea Ctrl+P näyttää tai piilottaa pysäköintipaikkojen merkinnät milloin tahansa." />
+		<text name="tc_help_settings_4" text="Näytä pysäköintipaikat ja työn edistymispalkit ovat omia asetuksiasi, eikä niitä jaeta. Oikea Ctrl+P näyttää tai piilottaa pysäköintipaikkojen merkinnät milloin tahansa. Karttaympyröiden väri määrää töidesi ympyröiden värin kartalla." />
 		<text name="tc_help_settings_5_title" text="Konsoli" />
 		<text name="tc_help_settings_5" text="Kirjoita kehittäjäkonsoliin tcHelp saadaksesi modin komennot pelin mukauttamiseksi. Ne on lueteltu modin dokumentaatiossa." />
 		<text name="tc_help_cat_jobs" text="Urakat" />

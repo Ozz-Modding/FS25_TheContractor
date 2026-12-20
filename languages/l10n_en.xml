@@ -53,6 +53,15 @@
 		<text name="tc_setting_jobProgressBars_none" text="None"/>
 		<text name="tc_setting_showVergeGuide" text="Show verge cutting line"/>
 		<text name="tc_toolTip_showVergeGuide" text="Near a verge cutting job you've taken on, draw a line on the ground down the middle of the verge to cut, to run your mower along. Just for you: other players choose their own. Right Ctrl+G switches it by default."/>
+		<text name="tc_setting_mapCircleColour" text="Map circle colour"/>
+		<text name="tc_toolTip_mapCircleColour" text="The colour of the circles the map draws round your jobs' fields and sites. Just for you: other players choose their own."/>
+		<text name="tc_setting_mapCircleColour_red" text="Red"/>
+		<text name="tc_setting_mapCircleColour_blue" text="Blue"/>
+		<text name="tc_setting_mapCircleColour_green" text="Green"/>
+		<text name="tc_setting_mapCircleColour_yellow" text="Yellow"/>
+		<text name="tc_setting_mapCircleColour_orange" text="Orange"/>
+		<text name="tc_setting_mapCircleColour_purple" text="Purple"/>
+		<text name="tc_setting_mapCircleColour_white" text="White"/>
 		<text name="tc_nameStyle_british" text="British"/>
 		<text name="tc_nameStyle_irish" text="Irish"/>
 		<text name="tc_nameStyle_american" text="American"/>
@@ -2746,7 +2755,7 @@
 		<text name="tc_help_settings_3_title" text="People"/>
 		<text name="tc_help_settings_3" text="Staff name style picks where new staff's names come from. Local farming sets how many candidates have driven large tractors: Large-scale arable suits big North American style maps, where you need them most (they ask for more pay). Farmer retirements (off by default) lets farmers retire and hand their farm on. Agency temp pay sets what a temp from the agency costs, as a multiple of the market rate for their skills (1.5x by default). With Advanced Damage System there are also your usual repair margins, for repair zones and field breakdowns."/>
 		<text name="tc_help_settings_4_title" text="Just for you"/>
-		<text name="tc_help_settings_4" text="Show parking slots and Job progress bars are your own preferences and aren't shared. Right Ctrl+P shows or hides the parking slot markings at any time."/>
+		<text name="tc_help_settings_4" text="Show parking slots and Job progress bars are your own preferences and aren't shared. Right Ctrl+P shows or hides the parking slot markings at any time. Map circle colour sets the colour of your jobs' circles on the map."/>
 		<text name="tc_help_settings_5_title" text="Console"/>
 		<text name="tc_help_settings_5" text="Type tcHelp in the developer console for the mod's commands, for tailoring your game. They're listed in the mod's documentation."/>
 		<text name="tc_help_cat_jobs" text="Jobs"/>

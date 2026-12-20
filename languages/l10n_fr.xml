@@ -53,6 +53,15 @@
 		<text name="tc_setting_jobProgressBars_none" text="Aucun" />
 		<text name="tc_setting_showVergeGuide" text="Afficher la ligne de fauchage" />
 		<text name="tc_toolTip_showVergeGuide" text="Près d'un travail de fauchage d'accotements accepté, trace une ligne au sol au milieu de l'accotement à faucher, à suivre avec votre faucheuse. Rien que pour vous : les autres joueurs choisissent la leur. Ctrl droit+G l'active ou la désactive par défaut." />
+		<text name="tc_setting_mapCircleColour" text="Couleur des cercles sur la carte" />
+		<text name="tc_toolTip_mapCircleColour" text="La couleur des cercles que la carte trace autour des champs et des sites de vos tâches. Rien que pour vous : les autres joueurs choisissent la leur." />
+		<text name="tc_setting_mapCircleColour_red" text="Rouge" />
+		<text name="tc_setting_mapCircleColour_blue" text="Bleu" />
+		<text name="tc_setting_mapCircleColour_green" text="Vert" />
+		<text name="tc_setting_mapCircleColour_yellow" text="Jaune" />
+		<text name="tc_setting_mapCircleColour_orange" text="Orange" />
+		<text name="tc_setting_mapCircleColour_purple" text="Violet" />
+		<text name="tc_setting_mapCircleColour_white" text="Blanc" />
 		<text name="tc_nameStyle_british" text="Britannique" />
 		<text name="tc_nameStyle_irish" text="Irlandais" />
 		<text name="tc_nameStyle_american" text="Américain" />
@@ -2736,7 +2745,7 @@
 		<text name="tc_help_settings_3_title" text="Personnel" />
 		<text name="tc_help_settings_3" text="Le style des noms du personnel détermine l'origine des noms des nouveaux employés. L'agriculture locale définit le nombre de candidats ayant conduit de gros tracteurs : les grandes cultures conviennent aux grandes cartes de type nord-américain, où vous en avez le plus besoin (ils demandent une meilleure rémunération). La retraite des agriculteurs (désactivée par défaut) leur permet de prendre leur retraite et de transmettre leur exploitation. La rémunération des intérimaires d'agence détermine le coût d'un intérimaire, calculé en fonction du tarif du marché pour ses compétences (1,5x par défaut). Avec le système de dégâts avancé, les marges de réparation habituelles sont également prises en compte pour les zones de réparation et les dégâts sur les champs." />
 		<text name="tc_help_settings_4_title" text="Personnalisation" />
-		<text name="tc_help_settings_4" text="L'affichage des places de parking et des barres de progression des tâches est une option que vous pouvez choisir et qui n'est pas partagée. Le raccourci Ctrl+P permet d'afficher ou de masquer les marquages des places de parking à tout moment." />
+		<text name="tc_help_settings_4" text="L'affichage des places de parking et des barres de progression des tâches est une option que vous pouvez choisir et qui n'est pas partagée. Le raccourci Ctrl+P permet d'afficher ou de masquer les marquages des places de parking à tout moment. La couleur des cercles sur la carte définit la couleur des cercles de vos tâches." />
 		<text name="tc_help_settings_5_title" text="Console" />
 		<text name="tc_help_settings_5" text="Tapez tcHelp dans la console de développement pour accéder aux commandes du mod et personnaliser votre expérience de jeu. Ces commandes sont répertoriées dans la documentation du mod." />
 		<text name="tc_help_cat_jobs" text="Chantiers" />

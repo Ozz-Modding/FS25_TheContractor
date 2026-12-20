@@ -37,6 +37,9 @@
 -- section still to cut (the map draws the verges themselves, TCVergeMap).
 -- 230: a silage job keeps its field's circle and gets a second on the
 -- farmer's bunker (keyed "<jobId>_bunker"), marked whenever the field is.
+-- Every circle is coloured by this machine's mapCircleColour setting
+-- (vanilla's circle overlay keeps a colour set on it; its render only
+-- changes the alpha).
 
 TCJobHotspots = {}
 
@@ -51,6 +54,42 @@ TCJobHotspots.accumulatedMs = 0
 TCJobHotspots.MACHINE_RADIUS = 25
 -- 176: a drop point's circle, just around the trigger.
 TCJobHotspots.DELIVERY_RADIUS = 15
+
+-- The mapCircleColour setting's colours (TheContractorSettings.MAP_CIRCLE_COLOURS'
+-- keys), in the overlay's linear RGB. Red is vanilla's contract circle's.
+TCJobHotspots.COLOURS = {
+    red = { 0.5089, 0.016, 0.016 },
+    blue = { 0.01, 0.12, 0.75 },
+    green = { 0.02, 0.40, 0.03 },
+    yellow = { 0.85, 0.65, 0.0 },
+    orange = { 0.85, 0.22, 0.0 },
+    purple = { 0.32, 0.04, 0.58 },
+    white = { 0.85, 0.85, 0.85 },
+}
+
+-- The colour the setting picks (red without the settings).
+function TCJobHotspots.getColour()
+    local key = TheContractorSettings ~= nil and TheContractorSettings.getMapCircleColour ~= nil and
+        TheContractorSettings.getMapCircleColour() or "red"
+    return TCJobHotspots.COLOURS[key] or TCJobHotspots.COLOURS.red
+end
+
+function TCJobHotspots.applyColour(hotspot)
+    if hotspot.circle ~= nil and hotspot.circle.setColor ~= nil then
+        local colour = TCJobHotspots.getColour()
+        hotspot.circle:setColor(colour[1], colour[2], colour[3], 1)
+    end
+end
+
+-- The setting changed: every circle on the map now.
+function TCJobHotspots.applyColourToAll()
+    for _, hotspot in pairs(TCJobHotspots.hotspotsByFieldId) do
+        TCJobHotspots.applyColour(hotspot)
+    end
+    for _, hotspot in pairs(TCJobHotspots.machineHotspotsByJobId) do
+        TCJobHotspots.applyColour(hotspot)
+    end
+end
 
 local function isTakenOn(state)
     return state == TheContractorJob.STATE.ACCEPTED or state == TheContractorJob.STATE.ALLOCATED or
@@ -224,6 +263,7 @@ function TCJobHotspots.refreshMachines()
         local hotspot = TCJobHotspots.machineHotspotsByJobId[jobId]
         if hotspot == nil then
             hotspot = AbstractFieldMissionHotspot.new()
+            TCJobHotspots.applyColour(hotspot)
             g_currentMission:addMapHotspot(hotspot)
             TCJobHotspots.machineHotspotsByJobId[jobId] = hotspot
         end
@@ -266,6 +306,7 @@ function TCJobHotspots.refresh()
             if field ~= nil then
                 local hotspot = AbstractFieldMissionHotspot.new()
                 hotspot:setField(field)
+                TCJobHotspots.applyColour(hotspot)
                 g_currentMission:addMapHotspot(hotspot)
                 TCJobHotspots.hotspotsByFieldId[fieldId] = hotspot
             end

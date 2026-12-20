@@ -53,6 +53,15 @@
 		<text name="tc_setting_jobProgressBars_none" text="Ingen" />
 		<text name="tc_setting_showVergeGuide" text="Vis slåningslinje" />
 		<text name="tc_toolTip_showVergeGuide" text="Nær en rabatslåningsopgave, du har taget, tegnes en linje på jorden midt ned ad rabatten, der skal slås, som du kan køre skårlæggeren efter. Kun for dig: andre spillere vælger selv. Højre Ctrl+G skifter som standard." />
+		<text name="tc_setting_mapCircleColour" text="Farve på kortcirkler" />
+		<text name="tc_toolTip_mapCircleColour" text="Farven på de cirkler, kortet tegner om dine jobs marker og steder. Kun for dig: andre spillere vælger deres egen." />
+		<text name="tc_setting_mapCircleColour_red" text="Rød" />
+		<text name="tc_setting_mapCircleColour_blue" text="Blå" />
+		<text name="tc_setting_mapCircleColour_green" text="Grøn" />
+		<text name="tc_setting_mapCircleColour_yellow" text="Gul" />
+		<text name="tc_setting_mapCircleColour_orange" text="Orange" />
+		<text name="tc_setting_mapCircleColour_purple" text="Lilla" />
+		<text name="tc_setting_mapCircleColour_white" text="Hvid" />
 		<text name="tc_nameStyle_british" text="Britisk" />
 		<text name="tc_nameStyle_irish" text="Irsk" />
 		<text name="tc_nameStyle_american" text="Amerikansk" />
@@ -2736,7 +2745,7 @@
 		<text name="tc_help_settings_3_title" text="Personer" />
 		<text name="tc_help_settings_3" text="Navnestilen for nye medarbejdere vælger, hvor navnene på deres nye medarbejdere kommer fra. Lokalt landbrug bestemmer, hvor mange kandidater der har kørt store traktorer: Storskala agerbrug passer til store nordamerikanske kort, hvor du har mest brug for dem (de beder om mere løn). Pensionering af landmænd (deaktiveret som standard) lader landmænd gå på pension og overdrage deres gård. Midlertidig løn fra et agentur fastsætter, hvad en vikar fra agenturet koster, som et multiplum af markedsprisen for deres færdigheder (1,5x som standard). Med Advanced Damage System er der også dine sædvanlige reparationsmarginer for reparationszoner og marknedbrud." />
 		<text name="tc_help_settings_4_title" text="Kun til dig" />
-		<text name="tc_help_settings_4" text="Vis parkeringspladser og jobstatusbjælker er dine egne præferencer og deles ikke. Højre Ctrl+P viser eller skjuler parkeringspladsmarkeringerne når som helst." />
+		<text name="tc_help_settings_4" text="Vis parkeringspladser og jobstatusbjælker er dine egne præferencer og deles ikke. Højre Ctrl+P viser eller skjuler parkeringspladsmarkeringerne når som helst. Farve på kortcirkler bestemmer farven på dine jobs cirkler på kortet." />
 		<text name="tc_help_settings_5_title" text="Konsol" />
 		<text name="tc_help_settings_5" text="Skriv tcHelp i udviklerkonsollen for mod'ens kommandoer for at skræddersy dit spil. De er angivet i mod'ens dokumentation." />
 		<text name="tc_help_cat_jobs" text="Opgaver" />

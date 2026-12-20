@@ -53,6 +53,15 @@
 		<text name="tc_setting_jobProgressBars_none" text="Brak" />
 		<text name="tc_setting_showVergeGuide" text="Pokaż linię koszenia" />
 		<text name="tc_toolTip_showVergeGuide" text="W pobliżu przyjętego zlecenia koszenia poboczy rysuje na ziemi linię środkiem pobocza do skoszenia, wzdłuż której prowadzisz kosiarkę. Tylko dla ciebie: inni gracze wybierają sami. Domyślnie przełącza prawy Ctrl+G." />
+		<text name="tc_setting_mapCircleColour" text="Kolor okręgów na mapie" />
+		<text name="tc_toolTip_mapCircleColour" text="Kolor okręgów, które mapa rysuje wokół pól i miejsc Twoich zleceń. Tylko dla Ciebie: inni gracze wybierają własny." />
+		<text name="tc_setting_mapCircleColour_red" text="Czerwony" />
+		<text name="tc_setting_mapCircleColour_blue" text="Niebieski" />
+		<text name="tc_setting_mapCircleColour_green" text="Zielony" />
+		<text name="tc_setting_mapCircleColour_yellow" text="Żółty" />
+		<text name="tc_setting_mapCircleColour_orange" text="Pomarańczowy" />
+		<text name="tc_setting_mapCircleColour_purple" text="Fioletowy" />
+		<text name="tc_setting_mapCircleColour_white" text="Biały" />
 		<text name="tc_nameStyle_british" text="Brytyjskie" />
 		<text name="tc_nameStyle_irish" text="Irlandzkie" />
 		<text name="tc_nameStyle_american" text="Amerykańskie" />
@@ -2736,7 +2745,7 @@
 		<text name="tc_help_settings_3_title" text="Ludzie" />
 		<text name="tc_help_settings_3" text="Styl nazw pracowników określa, skąd pochodzą nazwiska nowych pracowników. Lokalne rolnictwo określa, ilu kandydatów prowadziło duże ciągniki: Duże pola uprawne pasują do dużych map w stylu północnoamerykańskim, gdzie są najbardziej potrzebni (żądają wyższego wynagrodzenia). Emerytury rolników (domyślnie wyłączone) pozwalają rolnikom przejść na emeryturę i przekazać swoje gospodarstwo. Płaca tymczasowa w agencji określa koszt pracy tymczasowej pracownika z agencji, jako wielokrotność stawki rynkowej za ich umiejętności (domyślnie 1,5x). Dzięki zaawansowanemu systemowi uszkodzeń dostępne są również standardowe marże na naprawy, na strefy napraw i awarie pól." />
 		<text name="tc_help_settings_4_title" text="Tylko dla Ciebie" />
-		<text name="tc_help_settings_4" text="Wyświetlanie miejsc parkingowych i pasków postępu prac to Twoje własne preferencje i nie są one udostępniane. Prawy Ctrl+P wyświetla lub ukrywa oznaczenia miejsc parkingowych w dowolnym momencie." />
+		<text name="tc_help_settings_4" text="Wyświetlanie miejsc parkingowych i pasków postępu prac to Twoje własne preferencje i nie są one udostępniane. Prawy Ctrl+P wyświetla lub ukrywa oznaczenia miejsc parkingowych w dowolnym momencie. Kolor okręgów na mapie ustala kolor okręgów Twoich zleceń." />
 		<text name="tc_help_settings_5_title" text="Konsola" />
 		<text name="tc_help_settings_5" text="Wpisz tcHelp w konsoli programisty, aby uzyskać polecenia moda, które pomogą Ci dostosować grę. Są one wymienione w dokumentacji moda." />
 		<text name="tc_help_cat_jobs" text="Zlecenia" />

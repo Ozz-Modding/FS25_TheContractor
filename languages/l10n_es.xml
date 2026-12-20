@@ -53,6 +53,15 @@
 		<text name="tc_setting_jobProgressBars_none" text="Ninguno" />
 		<text name="tc_setting_showVergeGuide" text="Mostrar línea de siega" />
 		<text name="tc_toolTip_showVergeGuide" text="Cerca de un trabajo de siega de cunetas aceptado, dibuja una línea en el suelo por el centro de la cuneta a segar, para guiar tu segadora. Solo para ti: los demás jugadores eligen la suya. Ctrl derecha+G la activa por defecto." />
+		<text name="tc_setting_mapCircleColour" text="Color de los círculos del mapa" />
+		<text name="tc_toolTip_mapCircleColour" text="El color de los círculos que el mapa dibuja alrededor de los campos y lugares de tus trabajos. Solo para ti: los demás jugadores eligen el suyo." />
+		<text name="tc_setting_mapCircleColour_red" text="Rojo" />
+		<text name="tc_setting_mapCircleColour_blue" text="Azul" />
+		<text name="tc_setting_mapCircleColour_green" text="Verde" />
+		<text name="tc_setting_mapCircleColour_yellow" text="Amarillo" />
+		<text name="tc_setting_mapCircleColour_orange" text="Naranja" />
+		<text name="tc_setting_mapCircleColour_purple" text="Morado" />
+		<text name="tc_setting_mapCircleColour_white" text="Blanco" />
 		<text name="tc_nameStyle_british" text="Británico" />
 		<text name="tc_nameStyle_irish" text="Irlandés" />
 		<text name="tc_nameStyle_american" text="Estadounidense" />
@@ -2736,7 +2745,7 @@
 		<text name="tc_help_settings_3_title" text="Personas" />
 		<text name="tc_help_settings_3" text="El estilo de nombres del personal determina la procedencia de los nombres de los nuevos empleados. La agricultura local establece cuántos candidatos han conducido tractores grandes: la agricultura a gran escala se adapta a los mapas grandes de estilo norteamericano, donde más se necesitan (suelen pedir un salario mayor). La jubilación de los agricultores (desactivada por defecto) permite que los agricultores se jubilen y traspasen su granja. El pago temporal de la agencia establece el coste de un trabajador temporal de la agencia, como un múltiplo de la tarifa de mercado para sus habilidades (1,5x por defecto). Con el Sistema Avanzado de Daños, también se incluyen los márgenes de reparación habituales para las zonas de reparación y las averías en el campo." />
 		<text name="tc_help_settings_4_title" text="Solo para ti" />
-		<text name="tc_help_settings_4" text="La visualización de las plazas de aparcamiento y las barras de progreso de las tareas son preferencias personales y no se comparten. Pulsa Ctrl+P derecha para mostrar u ocultar las marcas de las plazas de aparcamiento en cualquier momento." />
+		<text name="tc_help_settings_4" text="La visualización de las plazas de aparcamiento y las barras de progreso de las tareas son preferencias personales y no se comparten. Pulsa Ctrl+P derecha para mostrar u ocultar las marcas de las plazas de aparcamiento en cualquier momento. El color de los círculos del mapa define el color de los círculos de tus trabajos." />
 		<text name="tc_help_settings_5_title" text="Consola" />
 		<text name="tc_help_settings_5" text="Escribe tcHelp en la consola de desarrollador para acceder a los comandos del mod y personalizar tu juego. Se encuentran en la documentación del mod." />
 		<text name="tc_help_cat_jobs" text="Encargos" />
