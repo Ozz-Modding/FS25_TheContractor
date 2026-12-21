@@ -45,6 +45,7 @@ local function isInClip(map, x, y)
 end
 
 function TCVergeMap.draw(map)
+    TCVergeMap.drewThisCall = true
     if drawLine2D == nil or map == nil or map.layout == nil or map.layout.getMapObjectPosition == nil or
             map.worldSizeX == nil then
         return
@@ -103,6 +104,25 @@ function TCVergeMap.install()
         TCVergeMap.draw(map)
     end)
     TCVergeMap.installed = true
+end
+
+-- At mission start (after every mod's loadMap): a mod that overwrites the
+-- HUD map's own drawFields and doesn't call through to the class's on the
+-- minimap (FS25_minimapPlus) would leave the lines off it, so the instance's
+-- is wrapped too, drawing only if the call didn't reach the class's hook.
+function TCVergeMap.installInstanceHook(map)
+    if map == nil or map.tcVergeHooked or rawget(map, "drawFields") == nil then
+        return
+    end
+    local original = map.drawFields
+    map.drawFields = function(self, ...)
+        TCVergeMap.drewThisCall = false
+        original(self, ...)
+        if not TCVergeMap.drewThisCall then
+            TCVergeMap.draw(self)
+        end
+    end
+    map.tcVergeHooked = true
 end
 
 TCVergeMap.install()

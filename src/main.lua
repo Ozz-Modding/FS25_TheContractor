@@ -1153,6 +1153,10 @@ function TheContractor:onStartMission()
     TCShelter.refresh()
     -- 185: no helper ever buys, whatever the save had set.
     TCNoHelperBuying.apply()
+    -- 222: the verge lines over another mod's minimap drawFields.
+    if g_currentMission.hud ~= nil then
+        TCVergeMap.installInstanceHook(g_currentMission.hud.ingameMap)
+    end
 
     local tc = g_currentMission.TheContractor
     if tc == nil then return end

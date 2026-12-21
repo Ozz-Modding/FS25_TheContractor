@@ -756,6 +756,38 @@ test("the map draws each side's line down the middle of its band, and none where
     assertEquals(20, lines[3].x2)
 end)
 
+test("the map's lines are drawn once over another mod's drawFields, whether it calls the class's or not", function()
+    local world = setup()
+    world:load("src/util/TCVergeMap.lua")
+    local realDraw = TCVergeMap.draw
+    local draws = 0
+    TCVergeMap.draw = function(map)
+        draws = draws + 1
+        realDraw(map)
+    end
+    local callsThrough = true
+    -- As FS25_minimapPlus: its own drawFields on the HUD's map, calling the
+    -- class's (where our hook is) only off the minimap.
+    local map = {}
+    map.drawFields = function(self)
+        if callsThrough then
+            TCVergeMap.draw(self)
+        end
+    end
+    TCVergeMap.installInstanceHook(map)
+    TCVergeMap.installInstanceHook(map)
+    map:drawFields()
+    assertEquals(1, draws)
+    callsThrough = false
+    map:drawFields()
+    assertEquals(2, draws)
+
+    -- A map with no drawFields of its own is left to the class's hook.
+    local plain = setmetatable({}, { __index = { drawFields = function() end } })
+    TCVergeMap.installInstanceHook(plain)
+    assertEquals(nil, rawget(plain, "drawFields"))
+end)
+
 test("a verge starting far out isn't the road's, and a wide one is cut down to a mower pass or two", function()
     setup()
     local RV = TheContractorRoadsideVerges
