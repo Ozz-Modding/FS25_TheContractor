@@ -432,14 +432,14 @@ function TheContractorLogbook:buildJobEntry(job, outcome, reputation)
         fieldId = job.fieldId,
         -- 100: a workshop job's machine, shown in place of a field. 124, 126:
         -- or the farmer's yard.
-        location = (job.workshop ~= nil or job.yardDelivery ~= nil or job.yardHaul ~= nil) and job:getLocationText()
-            or nil,
+        location = (job.workshop ~= nil or job:isYardJob()) and job:getLocationText() or nil,
         -- 124: the bales asked for, delivered and over, or nil. 126: a
         -- farmer's load and where it went. 127: the diesel a farmer's
         -- machine was asked to have, what it had as it ended, and the
         -- machine.
         delivery = TheContractorYardBales ~= nil and TheContractorYardBales.getLogbookDelivery(job) or
             TheContractorYardHaul ~= nil and TheContractorYardHaul.getLogbookDelivery(job) or
+            TheContractorYardPallets ~= nil and TheContractorYardPallets.getLogbookDelivery(job) or
             TheContractorEmergencyRefuel ~= nil and TheContractorEmergencyRefuel.getLogbookDelivery(job) or nil,
         -- 101: a breakdown's field, for the list's Field column.
         workshopFieldId = job.workshop ~= nil and job.workshop.fieldId or nil,

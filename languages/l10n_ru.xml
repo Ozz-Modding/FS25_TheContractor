@@ -53,6 +53,8 @@
 		<text name="tc_setting_jobProgressBars_none" text="Нет"/>
 		<text name="tc_setting_showVergeGuide" text="Показывать линию покоса"/>
 		<text name="tc_toolTip_showVergeGuide" text="Рядом с принятой работой по покосу обочин рисует на земле линию по середине обочины, которую нужно скосить, чтобы вести по ней косилку. Только для вас: другие игроки выбирают сами. По умолчанию переключается правым Ctrl+G."/>
+		<text name="tc_setting_showFarmerAnimals" text="Показывать животных NPC-фермеров"/>
+		<text name="tc_toolTip_showFarmerAnimals" text="Показывает животных в постройках фермеров, когда вы рядом с их двором. Отключите, если компьютер не справляется: корм и солома в постройках всё равно останутся. Только для вас: другие игроки выбирают сами."/>
 		<text name="tc_setting_mapCircleColour" text="Цвет кругов на карте"/>
 		<text name="tc_toolTip_mapCircleColour" text="Цвет кругов, которыми карта отмечает поля и места ваших заказов. Только для вас: другие игроки выбирают свой."/>
 		<text name="tc_setting_mapCircleColour_red" text="Красный"/>
@@ -159,6 +161,7 @@
 		<text name="tc_equipment_need_disposalSkip" text="Контейнер для мусора, куда носить обломки (вкладка Contractor в меню строительства)"/>
 		<text name="tc_equipment_need_chainsaw" text="Бензопила"/>
 		<text name="tc_equipment_need_trailerTractor" text="Трактор для прицепа фермера (полный, ждёт в его дворе)"/>
+		<text name="tc_equipment_need_palletFlatbed" text="Прицеп-платформа (и погрузчик) для поддонов фермера у него во дворе"/>
 		<text name="tc_equipment_need_diesel" text="Дизель из ваших запасов в любой ёмкости (топливный прицеп, паллета с баком)"/>
 		<text name="tc_detail_age" text="Возраст"/>
 		<text name="tc_detail_workSpeed" text="Скорость работы"/>
@@ -372,6 +375,7 @@
 		<text name="tc_jobType_roadsideVerge" text="Покос обочин"/>
 		<text name="tc_jobType_yardBales" text="Доставка тюков"/>
 		<text name="tc_jobType_yardHaul" text="Продажа груза"/>
+		<text name="tc_jobType_yardPallets" text="Продать поддоны"/>
 		<text name="tc_jobType_emergencyRefuel" text="Экстренная заправка"/>
 		<text name="tc_jobType_attendAuction" text="Посещение аукциона"/>
 		<text name="tc_jobType_attendShow" text="Посещение выставки"/>
@@ -1726,6 +1730,14 @@
 		<text name="tc_yardBales_eventName" text="Тюки для фермера"/>
 		<text name="tc_yardBales_offerTitle" text="Не хватает: %s"/>
 		<text name="tc_yardBales_offerBody" text="У нас закончилось: %s, а я слышал, у вас есть. Не привезёте во двор около %s тюков (%s)? Сложите их на землю в зоне, которую я отмечу (она появится на карте, когда согласитесь). Телескопический погрузчик и вилы для тюков будут рядом, если понадобятся. Спасибо, %s"/>
+		<text name="tc_yardBales_advertEventName" text="Ответ на объявление о тюках"/>
+		<text name="tc_yardBales_advertTitle" text="Насчёт ваших тюков: %s"/>
+		<text name="tc_yardBales_advertBody" text="Видел ваше объявление о тюках (%s). Не привезёте около %s из них (%s) к нам во двор? Положите их на землю на участке, который я отмечу (он появится на карте, когда согласитесь). Телескопический погрузчик и вилы для тюков будут рядом, если нужно. Спасибо, %s"/>
+		<text name="tc_yardBales_fieldAdvertBody" text="Видел ваше объявление о тюках (%s). Не привезёте около %s из них (%s) на поле %s? Положите их на землю на участке, который я отмечу у его края (он появится на карте, когда согласитесь). Телескопического погрузчика у меня там нет, так что для разгрузки понадобится своя техника. Спасибо, %s"/>
+		<text name="tc_yardBales_fieldLocation" text="%s, поле %s"/>
+		<text name="tc_yardBales_kitLabel" text="Телескопический погрузчик"/>
+		<text name="tc_yardBales_kitProvided" text="Фермера, рядом с участком"/>
+		<text name="tc_yardBales_kitNone" text="Нет: своя техника"/>
 		<text name="tc_yardBales_fill_STRAW" text="солома"/>
 		<text name="tc_yardBales_fill_DRYGRASS_WINDROW" text="сено"/>
 		<text name="tc_yardBales_fill_SILAGE" text="силос"/>
@@ -1752,7 +1764,63 @@
 		<text name="tc_yardBales_detailOrder" text="Заказ"/>
 		<text name="tc_jobDetails_place" text="Место"/>
 		<text name="tc_yardBales_summaryLine" text="%s → %s"/>
-		<text name="tc_yardBales_missedNotification" text="Заказ провален: тюки не были во дворе фермера к сроку."/>
+		<text name="tc_yardBales_missedNotification" text="Заказ провален: тюки не были доставлены фермеру к сроку."/>
+		<text name="tc_baleAdvert_bales" text="Тюков: %d"/>
+		<text name="tc_baleAdvert_chipAdvertised" text="В объявлении"/>
+		<text name="tc_baleAdvert_sectionHeld" text="На ферме"/>
+		<text name="tc_baleAdvert_size" text="Тюки %s"/>
+		<text name="tc_baleAdvert_sectionAdvert" text="Объявление"/>
+		<text name="tc_baleAdvert_advertised" text="Ещё в объявлении"/>
+		<text name="tc_baleAdvert_runsUntil" text="До"/>
+		<text name="tc_baleAdvert_endOf" text="Конец: %s"/>
+		<text name="tc_baleAdvert_notAdvertised" text="Нет объявления"/>
+		<text name="tc_baleAdvert_advertiseButton" text="Дать объявление"/>
+		<text name="tc_baleAdvert_withdrawButton" text="Снять объявление"/>
+		<text name="tc_baleAdvert_withdrawConfirm" text="Снять объявление о тюках (%s)? Плата не возвращается."/>
+		<text name="tc_baleAdvert_dialog_title" text="Объявление о тюках"/>
+		<text name="tc_baleAdvert_dialog_countLabel" text="Тюки"/>
+		<text name="tc_baleAdvert_dialog_held" text="У вас тюков: %d (%s)."/>
+		<text name="tc_baleAdvert_dialog_how" text="Фермеры, которым они нужны, отвечают и каждый раз просят часть."/>
+		<text name="tc_baleAdvert_dialog_replaces" text="Заменяет ваше объявление о тюках: %d."/>
+		<text name="tc_baleAdvert_dialog_tooFew" text="Чтобы дать объявление, нужно не меньше %d тюков (%s)."/>
+		<text name="tc_baleAdvert_dialog_place" text="Дать объявление"/>
+		<text name="tc_baleSupply_offerTitle" text="Постоянный заказ: %s"/>
+		<text name="tc_baleSupply_offerBody" text="Эти тюки (%s) были как раз то, что нам нужно. Не возьмёшься поставлять нам регулярно? Примерно %s тюков за раз, %s, в течение %s, примерно по %s за поставку, а точное количество уточним, когда согласишься. Когда подойдёт срок, я размечу площадку, как раньше, и ты получишь напоминание. Спасибо, %s"/>
+		<text name="tc_baleSupply_agreeButton" text="Согласиться"/>
+		<text name="tc_baleSupply_finishedTitle" text="Наше соглашение: %s"/>
+		<text name="tc_baleSupply_finishedBody" text="Это была последняя поставка (%s), которую ты обещал. Спасибо, что выручал нас, было приятно иметь с тобой дело. %s"/>
+		<text name="tc_baleSupply_endedTitle" text="Наше соглашение: %s"/>
+		<text name="tc_baleSupply_endedBody" text="Извини, но я больше не могу на тебя рассчитывать (%s), так что теперь буду брать в другом месте. Наше соглашение окончено. %s"/>
+		<text name="tc_baleSupply_dueNotification" text="Соглашение о поставках: около %d тюков (%s) доставить в %s до %s"/>
+		<text name="tc_baleSupply_whenYearly" text="с %s по %s каждый год"/>
+		<text name="tc_baleSupply_whenEvery" text="каждые %d мес."/>
+		<text name="tc_baleSupply_termYears" text="%d г."/>
+		<text name="tc_baleSupply_termDeliveries" text="%d поставок"/>
+		<text name="tc_baleSupply_window" text="%s - %s"/>
+		<text name="tc_baleSupply_cancelButton" text="Расторгнуть соглашение"/>
+		<text name="tc_baleSupply_cancelConfirm" text="Расторгнуть соглашение о поставках тюков с %s? Он будет думать о тебе хуже."/>
+		<text name="tc_baleSupply_rowName" text="%s: %s"/>
+		<text name="tc_baleSupply_chipDue" text="Срок"/>
+		<text name="tc_baleSupply_chipAgreement" text="Соглашение"/>
+		<text name="tc_baleSupply_chipMissed" text="Сорвана"/>
+		<text name="tc_baleSupply_sectionAgreement" text="Соглашение о поставках"/>
+		<text name="tc_baleSupply_sectionProgress" text="Поставки"/>
+		<text name="tc_baleSupply_farmer" text="Фермер"/>
+		<text name="tc_baleSupply_perDelivery" text="Каждая поставка"/>
+		<text name="tc_baleSupply_price" text="Оплата"/>
+		<text name="tc_baleSupply_when" text="Когда"/>
+		<text name="tc_baleSupply_nextDelivery" text="Следующая поставка"/>
+		<text name="tc_baleSupply_dueBy" text="До %s"/>
+		<text name="tc_baleSupply_deliveriesLeft" text="Осталось"/>
+		<text name="tc_baleSupply_countOf" text="%d из %d"/>
+		<text name="tc_baleSupply_missed" text="Сорвано"/>
+		<text name="tc_baleSupply_renewTitle" text="Продолжим соглашение (%s)?"/>
+		<text name="tc_baleSupply_renewBody" text="Это была последняя оговорённая поставка (%s), и она нас очень выручила. Продолжим? Примерно %s тюков за раз, %s, в течение %s, примерно по %s за поставку, а точное количество уточним, когда согласишься. Спасибо, %s"/>
+		<text name="tc_baleSupply_dialog_title" text="Соглашение о поставках"/>
+		<text name="tc_baleSupply_dialog_countLabel" text="Тюков за поставку"/>
+		<text name="tc_baleSupply_dialog_ask" text="%s просит около %d тюков (%s) за раз, %s, в течение %s."/>
+		<text name="tc_baleSupply_dialog_pays" text="Каждая поставка приносит %s (%s)."/>
+		<text name="tc_baleSupply_dialog_note" text="%s назначает цену за литр на всё соглашение: больше тюков приносят больше."/>
 		<text name="tc_yardHaul_eventName" text="Груз фермера на продажу"/>
 		<text name="tc_yardHaul_offerTitle" text="Продадите за меня груз?"/>
 		<text name="tc_yardHaul_offerBody_injured" text="Мой работник травмировался и какое-то время не сядет за руль, а больше у меня никого. Прицеп стоит полный во дворе: около %s, %s, — это надо отвезти в %s. Пригоните трактор, отвезите и выгрузите? Я заплачу за перевозку, а деньги за урожай получу сам. Спасибо, %s"/>
@@ -1763,6 +1831,15 @@
 		<text name="tc_yardHaul_missedNotification" text="Заказ провален: груз фермера не продан к сроку."/>
 		<text name="tc_yardHaul_claimTitle" text="Претензия: груз так и не прибыл"/>
 		<text name="tc_yardHaul_claimBody" text="Вы должны были продать мой груз, а %s, %s, так и не доехало до пункта продажи. Я потребовал его стоимость, и вы заплатили %s. Я этого не забуду. %s"/>
+		<text name="tc_yardPallets_eventName" text="Поддоны фермера на продажу"/>
+		<text name="tc_yardPallets_offerTitle" text="Можешь продать мои поддоны?"/>
+		<text name="tc_yardPallets_offerBody_injured" text="Мой работник поранился и какое-то время не сможет водить, а больше у меня никого нет. Во дворе ждут %s поддонов: %s, их нужно отвезти в %s. Можешь приехать с платформой, погрузить их и отвезти? Я заплачу за перевозку; деньги за товар идут мне. Спасибо, %s"/>
+		<text name="tc_yardPallets_offerBody_sick" text="Мой работник заболел и несколько дней не выйдет, а водить больше некому. Во дворе ждут %s поддонов: %s, их нужно отвезти в %s. Можешь приехать с платформой, погрузить их и отвезти? Я заплачу за перевозку; деньги за товар идут мне. Спасибо, %s"/>
+		<text name="tc_yardPallets_offerBody_left" text="Мой работник сегодня утром ушёл без предупреждения, и водить некому. Во дворе ждут %s поддонов: %s, их нужно отвезти в %s. Можешь приехать с платформой, погрузить их и отвезти? Я заплачу за перевозку; деньги за товар идут мне. Спасибо, %s"/>
+		<text name="tc_yardPallets_deliveryValue" text="%s поддонов: %s в %s"/>
+		<text name="tc_yardPallets_missedNotification" text="Работа провалена: поддоны фермера не были проданы в срок."/>
+		<text name="tc_yardPallets_claimTitle" text="Претензия: поддоны, которые так и не доехали"/>
+		<text name="tc_yardPallets_claimBody" text="Ты должен был продать мои поддоны, а %s: %s так и не попало в пункт продажи. Я потребовал их стоимость, и ты заплатил %s. Я этого не забуду. %s"/>
 		<text name="tc_refuel_eventName" text="У машины фермера кончился дизель"/>
 		<text name="tc_refuel_offerTitle" text="Привезёте мне дизеля?"/>
 		<text name="tc_refuel_offerBody_headland" text="У моей машины (%s) кончилось топливо на поле %s. Хотел закончить разворотную полосу до заправки, а она чихнула и встала, когда оставался один проход. Привезёте сегодня дизеля? Мне хватит %s, чтобы добраться домой. Заплачу за дизель и за беспокойство. Спасибо, %s"/>
@@ -1923,6 +2000,7 @@
 		<text name="tc_allocation_baleAndDeliverYourself" text="Вы сами прессуете солому и доставляете тюки - отвезите их в %s."/>
 		<text name="tc_allocation_deliverStrawYourself" text="Соберите тюки соломы с поля и доставьте их в %s."/>
 		<text name="tc_allocation_sellLoadYourself" text="Заберите прицеп фермера из его двора и выгрузите груз в %s."/>
+		<text name="tc_allocation_sellPalletsYourself" text="Погрузи поддоны фермера у него во дворе и отвези их в %s."/>
 		<text name="tc_allocation_playerOnly" text="Работники не могут выполнить этот заказ - только вы. Выберите «Я сам»."/>
 		<text name="tc_allocation_noSuppliesWarning" text="На складе нет: %s - заказ будет приостановлен, пока не появится."/>
 		<text name="tc_allocation_selectWarning" text="Ещё выбрать: %s."/>
@@ -2353,6 +2431,7 @@
 		<text name="tc_claims_cause_sprayDrift" text="допустил(а) снос препарата на соседскую землю"/>
 		<text name="tc_claims_cause_cropSpill" text="оставил(а) груз перевёрнутого прицепа на поле"/>
 		<text name="tc_claims_cause_grainTaken" text="оставил(а) себе груз, который нужно было продать для фермера"/>
+		<text name="tc_claims_cause_palletsTaken" text="оставил себе поддоны, которые нужно было продать для фермера"/>
 		<text name="tc_overhead_tradeAssociation" text="Ассоциация сельхозподрядчиков"/>
 		<text name="tc_overhead_tradeAssociation_desc" text="Членство в профессиональной ассоциации, %s в год. Члены получают на 5%% больше репутации за заказ, скидку 25%% на курсы и более дешёвую юридическую защиту."/>
 		<text name="tc_overhead_legalExpenses" text="Страхование юридических расходов"/>
@@ -2663,6 +2742,10 @@
 		<text name="tc_supplies_empty" text="Нет материалов для показа"/>
 		<text name="tc_supplies_emptyAdsConsumables" text="На ферме нет масел, охлаждающей жидкости, смазки или наборов запчастей ADS"/>
 		<text name="tc_supplies_emptyAdsParts" text="На ферме нет ящиков с запчастями"/>
+		<text name="tc_supplies_viewBales" text="Тюки"/>
+		<text name="tc_supplies_columnBale" text="Тюки"/>
+		<text name="tc_supplies_columnAdvert" text="Объявление"/>
+		<text name="tc_supplies_emptyBales" text="На ферме нет тюков соломы, сена или силоса"/>
 		<text name="tc_supplies_storage" text="Хранилище"/>
 		<text name="tc_supplies_chipHeld" text="Ждут: %d"/>
 		<text name="tc_supplies_chipNone" text="Нет"/>
@@ -3028,7 +3111,7 @@
 		<text name="tc_help_goodwill_5_title" text="Одолжить технику"/>
 		<text name="tc_help_goodwill_5" text="Время от времени фермер, с которым у вас хорошие или отличные отношения, просит одолжить вашу технику, подходящую к сезону. Одолженная техника какое-то время отсутствует: её нельзя ни использовать, ни продать, пока она не вернётся, с частью израсходованного топлива. Взамен вы получаете добрую волю и чуть больше доверия. Отказ ничего не стоит."/>
 		<text name="tc_help_farmerYards_title" text="Дворы фермеров"/>
-		<text name="tc_help_farmerYards_1" text="Фермы на карте, которыми не владеет ни один игрок, — дворы фермеров, определённые по их постройкам. В светлое время фермер стоит у себя во дворе."/>
+		<text name="tc_help_farmerYards_1" text="Фермы на карте, которыми не владеет ни один игрок, — дворы фермеров, определённые по их постройкам. В светлое время фермер стоит у себя во дворе. В их постройках есть животные, которых видно, когда вы рядом с двором (настройка «Показывать животных NPC-фермеров» их отключает). Время от времени фермер просит продать то, что дают его животные: несколько поддонов во дворе, которые нужно отвезти на своей платформе в пункт продажи."/>
 		<text name="tc_help_farmerYards_2_title" text="Настройка двора"/>
 		<text name="tc_help_farmerYards_2" text="Хост или админ может отметить участок как двор фермера или исключить его в окне участка на карте игры. Маркер центра двора (меню строительства) задаёт, где на самом деле середина двора. Места для техники во дворе (двух размеров) отмечают, где должны появляться машины и прицепы фермера: машина в первую очередь встаёт на подходящее свободное место, так что ставьте их там, куда сможет подъехать трактор."/>
 		<text name="tc_help_farmerYards_3_title" text="Обустройство"/>
@@ -3051,6 +3134,10 @@
 		<text name="tc_help_yardJobs_3" text="Водитель фермера выбыл, а его прицеп стоит полный во дворе под маленьким кругом на карте (у пункта продажи тоже есть круг). Пригоните трактор, отвезите прицеп в указанный пункт продажи и выгрузите. Вам платят за перевозку; деньги за урожай — фермеру. За потерянный груз будет претензия."/>
 		<text name="tc_help_yardJobs_4_title" text="Экстренная заправка"/>
 		<text name="tc_help_yardJobs_4" text="У машины фермера кончилось топливо на его поле. Привезите дизель из своих запасов как угодно и заправьте её сегодня. Он заплатит за дизель и за беспокойство."/>
+		<text name="tc_help_yardJobs_5_title" text="Объявление о тюках"/>
+		<text name="tc_help_yardJobs_5" text="Тюков соломы, сена или силоса больше, чем нужно? Дайте объявление в разделе Тюки на вкладке Запасы: выберите, сколько и на сколько месяцев, и заплатите небольшую плату. Пока объявление действует, фермеры, чьим животным нужны эти тюки, отвечают во входящих, каждый просит часть, с доставкой во двор, как выше, пока объявленное не закончится. Они платят столько же, сколько фермер, которому не хватает тюков, но никогда больше цены тюков в магазине. Ответить может и фермер без двора, если ни один двор фермера не берёт эти тюки: тогда их кладут на землю у края одного из его полей, без телескопического погрузчика, так что для разгрузки возьмите свою технику."/>
+		<text name="tc_help_yardJobs_6_title" text="Соглашения о поставках"/>
+		<text name="tc_help_yardJobs_6" text="Фермер, довольный поставкой ваших тюков, может попросить снабжать его регулярно: определённое число тюков за раз, сено каждый год в июле и августе, солому с августа по октябрь, силос раз в три месяца (на карте южного полушария в те же времена года), по цене, зафиксированной при согласии. Когда подходит срок поставки, она появляется как уже принятая работа с напоминанием, а площадка размечается, как раньше: доставьте до конца этих месяцев. Сорванная поставка портит отношение фермера, как любая работа, а две расторгают соглашение; каждая выполненная приносит его расположение. Ваши соглашения находятся в разделе Тюки на вкладке Запасы, где можно расторгнуть любое, хотя фермер будет думать о вас хуже. Если телескопического погрузчика фермера нет на месте, тюки всё равно везут к нему во двор, только без погрузчика; если двором воспользоваться нельзя, на край одного из его полей. В обоих случаях привезите свою технику для разгрузки. Соглашаясь, вы выбираете, сколько тюков в каждой поставке; цену за литр назначает фермер. Большинство фермеров предлагают продолжить, когда соглашение выполнено до конца."/>
 		<text name="tc_help_cat_show" text="Сельхозвыставка"/>
 		<text name="tc_help_show_title" text="Окружная выставка"/>
 		<text name="tc_help_show_1" text="Каждый год, в конце лета после уборки, фермер принимает окружную выставку на своей земле: классы скота на травяной выставочной площадке и соревнование пахарей на стерне по соседству (если поля маленькие — на другом поле поблизости; вкладка «Выставка» его называет, а в день выставки каждый участок на карте), всё за один день. Её объявляют за два-три месяца во «Входящих», с напоминанием за неделю и ещё одним в сам день. Указатели появляются в округе за месяц, а место отмечается на карте. Аукцион и выставка никогда не совпадают."/>

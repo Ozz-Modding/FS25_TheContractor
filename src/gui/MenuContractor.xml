@@ -353,7 +353,7 @@
                     <!-- 112: keeps the body below the portrait when there's no Reply by row above it. -->
                     <GuiElement profile="tc_detailRow" id="inboxMessageRowPortraitSpacer" size="752px 34px"/>
                     <GuiElement profile="tc_detailRow" size="752px 400px">
-                        <Text profile="tc_panelText" id="inboxMessageBody" text="" position="0px -16px" size="752px 384px" textMaxNumLines="18"/>
+                        <Text profile="tc_panelText" id="inboxMessageBody" text="" position="0px -32px" size="752px 368px" textMaxNumLines="17"/>
                     </GuiElement>
                 </BoxLayout>
             </GuiElement>

@@ -25,7 +25,8 @@ TCFarmDeletion.SUBSYSTEMS = {
     "Notices", "Holidays", "Finances", "Inbox", "Overheads", "Claims", "Office", "Logbook",
     "MachineryInsurance", "GoodNews", "Parking", "RandomEvents", "Relationships", "RepairContracts",
     "Dispatch", "Watchdog", "AuctionSale", "Show", "ShowLivestock", "PloughingMatch",
-    "ShowWorker", "ShowStands", "ShowDayOff", "ShowDealers", "ShowThrow", "YardTalk", "Goodwill",
+    "ShowWorker", "ShowStands", "ShowDayOff", "ShowDealers", "ShowThrow", "YardTalk", "Goodwill", "BaleAdverts",
+    "BaleSupply",
 }
 
 function TCFarmDeletion.install()

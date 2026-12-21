@@ -34,6 +34,11 @@
 -- again when a farmland's override changes, kept in memory (not saved) and
 -- sent to the clients (initial client state, TCYardSpotsEvent).
 --
+-- 232: what a yard's husbandries take (food, bedding straw) and make
+-- (pallets, milk, manure, slurry) is read from its buildings' husbandry
+-- specs (getUses), live, every machine, never saved. 233's bale adverts ask
+-- it who'd want a fill type.
+--
 -- tcYard is the spike's way in, with map markers on
 -- this machine only. The host or an admin can also set or unset a yard
 -- from a farmland's box on the in-game map (117, TCYardMapAction).
@@ -520,6 +525,90 @@ function TheContractorYards:getYard(farmlandId)
         end
     end
     return nil
+end
+
+-- What a yard's husbandries take and make (232) ---------------------------------
+
+-- One placeable's husbandry specs into uses: what it takes (food its
+-- animals eat, straw for bedding) and what it makes (pallets, milk, manure,
+-- slurry). Read from the specs, never names, so a decorative barn with no
+-- husbandry spec adds nothing. Other mods replace these specs, so each is
+-- nil-checked.
+function TheContractorYards.addHusbandryUses(uses, placeable)
+    local isHusbandry = false
+    local food = placeable.spec_husbandryFood
+    if food ~= nil and type(food.supportedFillTypes) == "table" then
+        isHusbandry = true
+        for fillTypeIndex, supported in pairs(food.supportedFillTypes) do
+            if supported then
+                uses.takes[fillTypeIndex] = true
+            end
+        end
+    end
+    local straw = placeable.spec_husbandryStraw
+    if straw ~= nil then
+        isHusbandry = true
+        if straw.inputFillType ~= nil then
+            uses.takes[straw.inputFillType] = true
+        end
+        if straw.outputFillType ~= nil and straw.isManureActive ~= false then
+            uses.makes[straw.outputFillType] = true
+        end
+    end
+    for _, specName in ipairs({ "spec_husbandryPallets", "spec_husbandryMilk" }) do
+        local spec = placeable[specName]
+        if spec ~= nil then
+            isHusbandry = true
+            for _, fillTypeIndex in ipairs(type(spec.fillTypes) == "table" and spec.fillTypes or {}) do
+                uses.makes[fillTypeIndex] = true
+                -- 237: what it could make as pallets, apart.
+                if specName == "spec_husbandryPallets" and uses.pallets ~= nil then
+                    uses.pallets[fillTypeIndex] = true
+                end
+            end
+        end
+    end
+    local slurry = placeable.spec_husbandryLiquidManure
+    if slurry ~= nil then
+        isHusbandry = true
+        if slurry.fillType ~= nil then
+            uses.makes[slurry.fillType] = true
+        end
+    end
+    if isHusbandry or placeable.spec_husbandryAnimals ~= nil then
+        uses.husbandryCount = uses.husbandryCount + 1
+    end
+end
+
+-- A yard's uses (a detected or declared yard entry, every machine): {
+-- takes = { [fillTypeIndex] = true }, makes = { ... }, pallets (237: what
+-- of makes is pallets) = { ... }, husbandryCount },
+-- from its counted buildings (bought with its farmland, so the farmer's).
+function TheContractorYards.getUses(yard)
+    local uses = { takes = {}, makes = {}, pallets = {}, husbandryCount = 0 }
+    local group = yard ~= nil and yard.group or nil
+    for _, building in ipairs(group ~= nil and group.buildings or {}) do
+        if building.placeable ~= nil then
+            TheContractorYards.addHusbandryUses(uses, building.placeable)
+        end
+    end
+    return uses
+end
+
+-- The uses of the yard on a farmland, empty when it isn't one.
+function TheContractorYards:getYardUses(farmlandId)
+    return TheContractorYards.getUses(self:getYard(farmlandId))
+end
+
+-- Fill type names, sorted, for a set of fill type indices (the console).
+function TheContractorYards.getFillTypeNames(set)
+    local names = {}
+    for fillTypeIndex in pairs(set or {}) do
+        local name = g_fillTypeManager ~= nil and g_fillTypeManager:getFillTypeNameByIndex(fillTypeIndex) or nil
+        table.insert(names, name or tostring(fillTypeIndex))
+    end
+    table.sort(names)
+    return names
 end
 
 -- Standing spots ---------------------------------------------------------------
@@ -1379,6 +1468,19 @@ function TheContractorYards.getFarmlandText(farmlandId, yards, nearMisses, exclu
         end
     end
 
+    if entry ~= nil and entry.x ~= nil then
+        -- 232: what its husbandries take and make.
+        local uses = TheContractorYards.getUses(entry)
+        if uses.husbandryCount == 0 then
+            table.insert(lines, "  Husbandries: none (no building with a husbandry spec)")
+        else
+            local takes = TheContractorYards.getFillTypeNames(uses.takes)
+            local makes = TheContractorYards.getFillTypeNames(uses.makes)
+            table.insert(lines, string.format("  Husbandries (%d): take %s; make %s", uses.husbandryCount,
+                #takes > 0 and table.concat(takes, ", ") or "nothing", #makes > 0 and table.concat(makes, ", ") or "nothing"))
+        end
+    end
+
     table.insert(lines, string.format("Counted (%d):", group ~= nil and #group.buildings or 0))
     for _, building in ipairs(group ~= nil and group.buildings or {}) do
         local stations = {}
@@ -1429,7 +1531,7 @@ function TheContractorYards.registerConsoleCommands()
 
     TCConsole.register("yard", "check", {
         args = "<farmlandId|here>",
-        description = "Why a farmland (or the one you're standing on) is or isn't a yard, and how its standing spots came out",
+        description = "Why a farmland (or the one you're standing on) is or isn't a yard, and how its standing spots and herds came out",
         serverOnly = false,
         run = function(_, args, context)
             local yardsSystem = g_currentMission.TheContractor.Yards
@@ -1463,8 +1565,14 @@ function TheContractorYards.registerConsoleCommands()
                         synced = synced ~= nil and #synced.spots or nil }
                 end
             end
-            return TheContractorYards.getFarmlandText(farmlandId, yards, nearMisses,
+            local text = TheContractorYards.getFarmlandText(farmlandId, yards, nearMisses,
                 yardsSystem:getMapExcludedOn(farmlandId), spots, g_currentMission:getIsServer())
+            -- 239: a farmer's yard's herds.
+            local herdLines = TheContractorYardHerds ~= nil and TheContractorYardHerds.getCheckLines(farmlandId) or nil
+            if herdLines ~= nil then
+                text = text .. "\n" .. table.concat(herdLines, "\n")
+            end
+            return text
         end,
     })
 

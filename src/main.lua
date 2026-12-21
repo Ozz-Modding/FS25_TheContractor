@@ -168,6 +168,8 @@ source(TheContractor.dir .. "src/gui/TCTooltip.lua")
 source(TheContractor.dir .. "src/gui/MenuContractor.lua")
 source(TheContractor.dir .. "src/gui/TCSettingsMenu.lua")
 source(TheContractor.dir .. "src/gui/TCAdvertisingDialog.lua")
+source(TheContractor.dir .. "src/gui/TCBaleAdvertDialog.lua")
+source(TheContractor.dir .. "src/gui/TCBaleSupplyDialog.lua")
 source(TheContractor.dir .. "src/gui/TCDriverPickerDialog.lua")
 source(TheContractor.dir .. "src/gui/TCWardrobe.lua")
 source(TheContractor.dir .. "src/gui/TCEditPersonDialog.lua")
@@ -219,6 +221,8 @@ source(TheContractor.dir .. "src/business/RandomEvents.lua")
 source(TheContractor.dir .. "src/business/MachineryInsurance.lua")
 -- 223: the guard dog, asked by both thefts.
 source(TheContractor.dir .. "src/util/TCDoghouse.lua")
+-- 239: animals in farmers' yards (shown near, filled on the server).
+source(TheContractor.dir .. "src/business/YardHerds.lua")
 source(TheContractor.dir .. "src/business/Theft.lua")
 source(TheContractor.dir .. "src/business/Joyriders.lua")
 source(TheContractor.dir .. "src/business/FlyTipping.lua")
@@ -246,7 +250,10 @@ source(TheContractor.dir .. "src/business/Goodwill.lua")
 source(TheContractor.dir .. "src/business/LendRequests.lua")
 source(TheContractor.dir .. "src/business/FarmerFavours.lua")
 source(TheContractor.dir .. "src/business/YardBales.lua")
+source(TheContractor.dir .. "src/business/BaleAdverts.lua")
+source(TheContractor.dir .. "src/business/BaleSupply.lua")
 source(TheContractor.dir .. "src/business/YardHaul.lua")
+source(TheContractor.dir .. "src/business/YardPallets.lua")
 source(TheContractor.dir .. "src/business/Silage.lua")
 source(TheContractor.dir .. "src/business/EmergencyRefuel.lua")
 source(TheContractor.dir .. "src/business/FarmerLandChanges.lua")
@@ -379,7 +386,12 @@ source(TheContractor.dir .. "src/events/TCGoodwillEvent.lua")
 source(TheContractor.dir .. "src/events/TCEditFarmerMachineEvent.lua")
 source(TheContractor.dir .. "src/events/TCRelationshipChangedEvent.lua")
 source(TheContractor.dir .. "src/events/TCYardBalesKitEvent.lua")
+source(TheContractor.dir .. "src/events/TCBaleAdvertEvent.lua")
+source(TheContractor.dir .. "src/events/TCBaleAdvertStateEvent.lua")
+source(TheContractor.dir .. "src/events/TCBaleSupplyEvent.lua")
+source(TheContractor.dir .. "src/events/TCBaleSupplyStateEvent.lua")
 source(TheContractor.dir .. "src/events/TCYardHaulTrailerEvent.lua")
+source(TheContractor.dir .. "src/events/TCYardPalletsEvent.lua")
 source(TheContractor.dir .. "src/events/TCRefuelMachineEvent.lua")
 source(TheContractor.dir .. "src/events/TCFarmDeletedEvent.lua")
 source(TheContractor.dir .. "src/events/TCVehicleReplacedEvent.lua")
@@ -552,10 +564,18 @@ function TheContractor:loadMap()
     -- their telehandler lent through 100's queue.
     self.YardBales = TheContractorYardBales.new()
     self.YardBales:register(self.RandomEvents, self.Inbox)
+    -- 233: the farm's bale adverts, answered by 124's offers.
+    self.BaleAdverts = TheContractorBaleAdverts.new()
+    -- 236: a farmer's regular order for the farm's bales, each delivery 124's.
+    self.BaleSupply = TheContractorBaleSupply.new()
+    self.BaleSupply:register(self.Inbox)
     -- 126: a farmer with nobody to drive asks for their trailer load to be
     -- sold, the trailer lent through 100's queue.
     self.YardHaul = TheContractorYardHaul.new()
     self.YardHaul:register(self.RandomEvents, self.Inbox)
+    -- 237: a farmer's pallets to sell.
+    self.YardPallets = TheContractorYardPallets.new()
+    self.YardPallets:register(self.RandomEvents, self.Inbox)
     -- 230: grass silage into a farmer's bunker, and the bunkers fed out
     -- once they've fermented.
     self.Silage = TheContractorSilage.new()
@@ -639,6 +659,7 @@ function TheContractor:loadMap()
     TCRideAlong.reset()
     TCPassengerSeats.reset()
     TCSeatEditor.reset()
+    TheContractorYardHerds.reset()
     TCJobHotspots.reset()
     TCVergeGuide.reset()
     TCJobHud.reset()
@@ -694,6 +715,8 @@ function TheContractor:loadMap()
         end
     end
     TCAdvertisingDialog.register()
+    TCBaleAdvertDialog.register()
+    TCBaleSupplyDialog.register()
     TCDriverPickerDialog.register()
     TCEditPersonDialog.register()
     -- 086: parking slot filters, set from a prompt standing in the slot.
@@ -759,6 +782,8 @@ function TheContractor:loadMap()
 
     self.JobGeneration:startHourlyTick()
     self.Advertising:startDailyTick()
+    self.BaleAdverts:startDailyTick()
+    self.BaleSupply:startDailyTick()
     self.RoadsideVerges:startDailyTick()
     self.Jobs:startDailyTick()
     self.Staff:startDailyTick()
@@ -814,6 +839,7 @@ function TheContractor:loadMap()
     TheContractorRandomEvents.registerConsoleCommands()
     TheContractorMachineryInsurance.registerConsoleCommands()
     TCDoghouse.registerConsoleCommands()
+    TheContractorYardHerds.registerConsoleCommands()
     TCSupplyStock.registerConsoleCommands()
     TCIdleStaff.registerConsoleCommands()
     TCDebris.registerConsoleCommands()
@@ -844,6 +870,7 @@ function TheContractor:loadMap()
     TheContractorFarmers.registerConsoleCommands()
     TheContractorRelationships.registerConsoleCommands()
     TheContractorGoodwill.registerConsoleCommands()
+    TheContractorBaleSupply.registerConsoleCommands()
     TheContractorYardTalk.registerConsoleCommands()
     TCDevDialog.registerConsoleCommands()
     TCFaceAgeDialog.registerConsoleCommands()
@@ -892,6 +919,8 @@ function TheContractor:loadFromXMLFile()
     self.Cooldown:loadFromXMLFile(xmlFile)
     self.Company:loadFromXMLFile(xmlFile)
     self.Advertising:loadFromXMLFile(xmlFile)
+    self.BaleAdverts:loadFromXMLFile(xmlFile)
+    self.BaleSupply:loadFromXMLFile(xmlFile)
     self.RoadsideVerges:loadFromXMLFile(xmlFile)
     self.Silage:loadFromXMLFile(xmlFile)
     self.Drivers:loadFromXMLFile(xmlFile)
@@ -974,6 +1003,7 @@ function TheContractor:resolveSavedVehicles()
     self.YardBales:resolveSavedVehicles()
     -- 126: likewise, a farmer's trailer.
     self.YardHaul:resolveSavedVehicles()
+    self.YardPallets:resolveSavedVehicles()
     -- 225: likewise, a borrowed machine.
     self.Goodwill:resolveSavedVehicles()
     -- 127: likewise, a farmer's machine run dry.
@@ -1022,6 +1052,8 @@ function TheContractor:saveToXmlFile()
     tc.Cooldown:saveToXmlFile(xmlFile)
     tc.Company:saveToXmlFile(xmlFile)
     tc.Advertising:saveToXmlFile(xmlFile)
+    tc.BaleAdverts:saveToXmlFile(xmlFile)
+    tc.BaleSupply:saveToXmlFile(xmlFile)
     tc.RoadsideVerges:saveToXmlFile(xmlFile)
     tc.Silage:saveToXmlFile(xmlFile)
     tc.Drivers:saveToXmlFile(xmlFile)
@@ -1145,6 +1177,7 @@ function TheContractor:deleteMap()
     TCYardTalkWorld.uninstall()
     TCCustomizePrompt.reset()
     TCSeatEditor.reset()
+    TheContractorYardHerds.hideAll()
     TCShelter.uninstall()
     TCTippedTrailerActivatable.uninstall()
     TCAuctionLotActivatable.uninstall()
@@ -1169,6 +1202,14 @@ function TheContractor:deleteMap()
 
     if self.Advertising ~= nil then
         self.Advertising:stopDailyTick()
+    end
+
+    if self.BaleAdverts ~= nil then
+        self.BaleAdverts:stopDailyTick()
+    end
+
+    if self.BaleSupply ~= nil then
+        self.BaleSupply:stopDailyTick()
     end
 
     if self.RoadsideVerges ~= nil then
@@ -1272,6 +1313,9 @@ function TheContractor:deleteMap()
     if TheContractorYardHaul ~= nil then
         TheContractorYardHaul.clearSpecCache()
     end
+    if TheContractorYardPallets ~= nil then
+        TheContractorYardPallets.clearSpecCache()
+    end
     -- 127: tank sizes read for this session.
     if TheContractorEmergencyRefuel ~= nil then
         TheContractorEmergencyRefuel.clearTankCache()
@@ -1339,6 +1383,8 @@ function TheContractor:update(dt)
     TCDebris.updateSquash(dt)
     -- 168: a ploughing trial's path (server).
     TCPloughTrial.update(dt)
+    -- 239: farmers' yards' animals (this machine's), and the server's filling.
+    TheContractorYardHerds.update(dt)
 
     if self.Dispatch ~= nil then
         self.Dispatch:update(dt)
@@ -1407,6 +1453,9 @@ function TheContractor:update(dt)
     -- 126: finished jobs' trailers going home (server).
     if self.YardHaul ~= nil then
         self.YardHaul:update(dt)
+    end
+    if self.YardPallets ~= nil then
+        self.YardPallets:update(dt)
     end
     -- 230: silage bunkers blanketed short, and fermented ones fed out (server).
     if self.Silage ~= nil then

@@ -53,6 +53,8 @@
 		<text name="tc_setting_jobProgressBars_none" text="Brak" />
 		<text name="tc_setting_showVergeGuide" text="Pokaż linię koszenia" />
 		<text name="tc_toolTip_showVergeGuide" text="W pobliżu przyjętego zlecenia koszenia poboczy rysuje na ziemi linię środkiem pobocza do skoszenia, wzdłuż której prowadzisz kosiarkę. Tylko dla ciebie: inni gracze wybierają sami. Domyślnie przełącza prawy Ctrl+G." />
+		<text name="tc_setting_showFarmerAnimals" text="Pokaż zwierzęta rolników NPC" />
+		<text name="tc_toolTip_showFarmerAnimals" text="Pokazuje zwierzęta w budynkach rolników, gdy jesteś w pobliżu ich podwórza. Wyłącz, jeśli twój komputer nie daje rady: w budynkach i tak zostaje pasza i słoma. Tylko dla ciebie: inni gracze wybierają sami." />
 		<text name="tc_setting_mapCircleColour" text="Kolor okręgów na mapie" />
 		<text name="tc_toolTip_mapCircleColour" text="Kolor okręgów, które mapa rysuje wokół pól i miejsc Twoich zleceń. Tylko dla Ciebie: inni gracze wybierają własny." />
 		<text name="tc_setting_mapCircleColour_red" text="Czerwony" />
@@ -159,6 +161,7 @@
 		<text name="tc_equipment_need_disposalSkip" text="Kontener do transportu części (zakładka Wykonawca w menu budowy)" />
 		<text name="tc_equipment_need_chainsaw" text="Piła łańcuchowa" />
 		<text name="tc_equipment_need_trailerTractor" text="Ciągnik do ciągnięcia przyczepy rolnika (czeka pełna na jego podwórku)" />
+		<text name="tc_equipment_need_palletFlatbed" text="Przyczepa platforma (i wózek widłowy lub ładowarka) na palety rolnika na jego podwórzu" />
 		<text name="tc_equipment_need_diesel" text="Olej napędowy z własnego magazynu, w czymkolwiek go przewozisz (przyczepa paliwowa, paleta ze zbiornikiem oleju napędowego)" />
 		<text name="tc_detail_age" text="Wiek" />
 		<text name="tc_detail_workSpeed" text="Praca Prędkość" />
@@ -372,6 +375,7 @@
 		<text name="tc_jobType_roadsideVerge" text="Koszenie poboczy" />
 		<text name="tc_jobType_yardBales" text="Dostarcz bele" />
 		<text name="tc_jobType_yardHaul" text="Sprzedaj ładunek" />
+		<text name="tc_jobType_yardPallets" text="Sprzedaj palety" />
 		<text name="tc_jobType_emergencyRefuel" text="Awaryjne tankowanie" />
 		<text name="tc_jobType_attendAuction" text="Weź udział w aukcji" />
 		<text name="tc_jobType_attendShow" text="Weź udział w pokazie" />
@@ -1723,6 +1727,14 @@
 		<text name="tc_yardBales_eventName" text="Bele dla rolnika" />
 		<text name="tc_yardBales_offerTitle" text="Brakuje %s" />
 		<text name="tc_yardBales_offerBody" text="Brakuje nam %s, a słyszałem, że masz trochę. Czy mógłbyś przywieźć na podwórko około %s bel (%s)? Połóż je na ziemi w miejscu, które ci zaznaczę (zostanie na mapie, gdy się zgodzisz). Ładowarka teleskopowa i widły do bel będą obok, jeśli będziesz ich potrzebować. Dziękuję, %s" />
+		<text name="tc_yardBales_advertEventName" text="Odpowiedź na ogłoszenie o belach" />
+		<text name="tc_yardBales_advertTitle" text="W sprawie twoich bel: %s" />
+		<text name="tc_yardBales_advertBody" text="Widziałem twoje ogłoszenie o belach (%s). Czy mógłbyś przywieźć około %s z nich (%s) na podwórze? Połóż je na ziemi w miejscu, które ci zaznaczę (pojawi się na mapie po akceptacji). Ładowarka teleskopowa i widły do bel będą obok, jeśli zechcesz. Dzięki, %s" />
+		<text name="tc_yardBales_fieldAdvertBody" text="Widziałem twoje ogłoszenie o belach (%s). Czy mógłbyś przywieźć około %s z nich (%s) na pole %s? Połóż je na ziemi w miejscu, które ci zaznaczę na jego skraju (pojawi się na mapie po akceptacji). Nie mam tam ładowarki teleskopowej, więc do rozładunku potrzebny będzie twój sprzęt. Dzięki, %s" />
+		<text name="tc_yardBales_fieldLocation" text="%s – pole %s" />
+		<text name="tc_yardBales_kitLabel" text="Ładowarka teleskopowa" />
+		<text name="tc_yardBales_kitProvided" text="Rolnika, obok miejsca" />
+		<text name="tc_yardBales_kitNone" text="Brak: weź własną" />
 		<text name="tc_yardBales_fill_STRAW" text="słoma" />
 		<text name="tc_yardBales_fill_DRYGRASS_WINDROW" text="siano" />
 		<text name="tc_yardBales_fill_SILAGE" text="kiszonka" />
@@ -1749,7 +1761,63 @@
 		<text name="tc_yardBales_detailOrder" text="Zamówienie" />
 		<text name="tc_jobDetails_place" text="Miejsce" />
 		<text name="tc_yardBales_summaryLine" text="%s do %s" />
-		<text name="tc_yardBales_missedNotification" text="Zadanie nie powiodło się: bele nie dotarły na podwórko rolnika przed upływem terminu." />
+		<text name="tc_yardBales_missedNotification" text="Zadanie nie powiodło się: bele nie zostały dostarczone rolnikowi przed upływem terminu." />
+		<text name="tc_baleAdvert_bales" text="Bele: %d" />
+		<text name="tc_baleAdvert_chipAdvertised" text="Ogłoszone" />
+		<text name="tc_baleAdvert_sectionHeld" text="W gospodarstwie" />
+		<text name="tc_baleAdvert_size" text="Bele %s" />
+		<text name="tc_baleAdvert_sectionAdvert" text="Ogłoszenie" />
+		<text name="tc_baleAdvert_advertised" text="Nadal ogłoszone" />
+		<text name="tc_baleAdvert_runsUntil" text="Do" />
+		<text name="tc_baleAdvert_endOf" text="Koniec: %s" />
+		<text name="tc_baleAdvert_notAdvertised" text="Bez ogłoszenia" />
+		<text name="tc_baleAdvert_advertiseButton" text="Ogłoś" />
+		<text name="tc_baleAdvert_withdrawButton" text="Wycofaj ogłoszenie" />
+		<text name="tc_baleAdvert_withdrawConfirm" text="Wycofać ogłoszenie o belach (%s)? Opłata nie zostanie zwrócona." />
+		<text name="tc_baleAdvert_dialog_title" text="Ogłoś bele" />
+		<text name="tc_baleAdvert_dialog_countLabel" text="Bele" />
+		<text name="tc_baleAdvert_dialog_held" text="Masz bel: %d (%s)." />
+		<text name="tc_baleAdvert_dialog_how" text="Rolnicy, którzy ich używają, odpowiadają, prosząc za każdym razem o część." />
+		<text name="tc_baleAdvert_dialog_replaces" text="Zastępuje twoje ogłoszenie o belach: %d." />
+		<text name="tc_baleAdvert_dialog_tooFew" text="Potrzebujesz co najmniej %d bel (%s), aby je ogłosić." />
+		<text name="tc_baleAdvert_dialog_place" text="Zamieść ogłoszenie" />
+		<text name="tc_baleSupply_offerTitle" text="Stałe zamówienie: %s" />
+		<text name="tc_baleSupply_offerBody" text="Te bele (%s) były dokładnie tym, czego potrzebowaliśmy. Czy mógłbyś nas regularnie zaopatrywać? Około %s bel za każdym razem, %s, przez %s, po około %s za dostawę, a dokładną liczbę ustalimy, gdy się zgodzisz. Gdy przyjdzie termin, wyznaczę miejsce jak poprzednio, a ty dostaniesz przypomnienie. Dzięki, %s" />
+		<text name="tc_baleSupply_agreeButton" text="Zgoda" />
+		<text name="tc_baleSupply_finishedTitle" text="Nasza umowa: %s" />
+		<text name="tc_baleSupply_finishedBody" text="To była ostatnia dostawa (%s), którą obiecałeś. Dzięki za zaopatrywanie nas, to była przyjemność. %s" />
+		<text name="tc_baleSupply_endedTitle" text="Nasza umowa: %s" />
+		<text name="tc_baleSupply_endedBody" text="Przykro mi, ale nie mogę już na tobie polegać (%s), więc od teraz poszukam gdzie indziej. Nasza umowa się skończyła. %s" />
+		<text name="tc_baleSupply_dueNotification" text="Umowa na dostawy: około %d bel (%s) do %s do %s" />
+		<text name="tc_baleSupply_whenYearly" text="od %s do %s co roku" />
+		<text name="tc_baleSupply_whenEvery" text="co %d miesiące" />
+		<text name="tc_baleSupply_termYears" text="%d lata" />
+		<text name="tc_baleSupply_termDeliveries" text="%d dostaw" />
+		<text name="tc_baleSupply_window" text="%s - %s" />
+		<text name="tc_baleSupply_cancelButton" text="Zerwij umowę" />
+		<text name="tc_baleSupply_cancelConfirm" text="Zerwać umowę na dostawy bel z %s? Nie spojrzy na ciebie tak przychylnie." />
+		<text name="tc_baleSupply_rowName" text="%s: %s" />
+		<text name="tc_baleSupply_chipDue" text="Do dostawy" />
+		<text name="tc_baleSupply_chipAgreement" text="Umowa" />
+		<text name="tc_baleSupply_chipMissed" text="Nieudana" />
+		<text name="tc_baleSupply_sectionAgreement" text="Umowa na dostawy" />
+		<text name="tc_baleSupply_sectionProgress" text="Dostawy" />
+		<text name="tc_baleSupply_farmer" text="Rolnik" />
+		<text name="tc_baleSupply_perDelivery" text="Na dostawę" />
+		<text name="tc_baleSupply_price" text="Płaci" />
+		<text name="tc_baleSupply_when" text="Kiedy" />
+		<text name="tc_baleSupply_nextDelivery" text="Następna dostawa" />
+		<text name="tc_baleSupply_dueBy" text="Do %s" />
+		<text name="tc_baleSupply_deliveriesLeft" text="Pozostało" />
+		<text name="tc_baleSupply_countOf" text="%d z %d" />
+		<text name="tc_baleSupply_missed" text="Nieudane" />
+		<text name="tc_baleSupply_renewTitle" text="Kontynuujemy umowę (%s)?" />
+		<text name="tc_baleSupply_renewBody" text="To była ostatnia uzgodniona dostawa (%s) i bardzo nam pomogła. Kontynuujemy? Około %s bel za każdym razem, %s, przez %s, po około %s za dostawę, a dokładną liczbę ustalimy, gdy się zgodzisz. Dzięki, %s" />
+		<text name="tc_baleSupply_dialog_title" text="Umowa na dostawy" />
+		<text name="tc_baleSupply_dialog_countLabel" text="Bele na dostawę" />
+		<text name="tc_baleSupply_dialog_ask" text="%s prosi o około %d bel (%s) za każdym razem, %s, przez %s." />
+		<text name="tc_baleSupply_dialog_pays" text="Każda dostawa płaci %s (%s)." />
+		<text name="tc_baleSupply_dialog_note" text="%s ustala cenę za litr, stałą dla całej umowy: więcej bel to więcej pieniędzy." />
 		<text name="tc_yardHaul_eventName" text="Ładunek rolnika do sprzedania" />
 		<text name="tc_yardHaul_offerTitle" text="Czy możesz sprzedać ładunek za mnie?" />
 		<text name="tc_yardHaul_offerBody_injured" text="Mój pracownik jest ranny i przez jakiś czas nie będzie prowadził, a ja nie mam nikogo innego do prowadzenia. Przyczepa stoi pełna na podwórku: około %s z %s, które muszą trafić do %s. Czy mógłbyś podjechać ciągnikiem, zawieźć go tam i wyładować? Zapłacę ci za transport; pieniądze za plony trafiają do mnie. Dziękuję, %s" />
@@ -1760,6 +1828,15 @@
 		<text name="tc_yardHaul_missedNotification" text="Zadanie nieudane: ładunek rolnika nie został sprzedany przed terminem." />
 		<text name="tc_yardHaul_claimTitle" text="Roszczenie: ładunek, który nigdy nie dotarł" />
 		<text name="tc_yardHaul_claimBody" text="Miałeś sprzedać mój ładunek, a %s z %s nigdy nie osiągnął ceny sprzedaży. Złożyłem roszczenie o wartość, a ty zapłaciłeś %s. Nie zapomnę tego. %s" />
+		<text name="tc_yardPallets_eventName" text="Palety rolnika na sprzedaż" />
+		<text name="tc_yardPallets_offerTitle" text="Możesz sprzedać moje palety?" />
+		<text name="tc_yardPallets_offerBody_injured" text="Mój pracownik jest ranny i przez jakiś czas nie będzie jeździł, a nie mam nikogo innego. Na podwórzu czeka %s palet %s, które muszą trafić do %s. Możesz przyjechać z platformą, załadować je i tam zawieźć? Zapłacę ci za transport; pieniądze za towar idą do mnie. Dzięki, %s" />
+		<text name="tc_yardPallets_offerBody_sick" text="Mój pracownik zachorował i nie będzie go kilka dni, a nie mam nikogo innego do jazdy. Na podwórzu czeka %s palet %s, które muszą trafić do %s. Możesz przyjechać z platformą, załadować je i tam zawieźć? Zapłacę ci za transport; pieniądze za towar idą do mnie. Dzięki, %s" />
+		<text name="tc_yardPallets_offerBody_left" text="Mój pracownik odszedł dziś rano bez uprzedzenia i nie mam nikogo do jazdy. Na podwórzu czeka %s palet %s, które muszą trafić do %s. Możesz przyjechać z platformą, załadować je i tam zawieźć? Zapłacę ci za transport; pieniądze za towar idą do mnie. Dzięki, %s" />
+		<text name="tc_yardPallets_deliveryValue" text="%s palet %s do %s" />
+		<text name="tc_yardPallets_missedNotification" text="Zlecenie nieudane: palety rolnika nie zostały sprzedane w terminie." />
+		<text name="tc_yardPallets_claimTitle" text="Roszczenie: palety, które nigdy nie dotarły" />
+		<text name="tc_yardPallets_claimBody" text="Miałeś sprzedać moje palety, a %s %s nigdy nie dotarło do punktu sprzedaży. Zażądałem ich wartości i zapłaciłeś %s. Nie zapomnę tego. %s" />
 		<text name="tc_refuel_eventName" text="Maszyna rolnicza na ropę naftową" />
 		<text name="tc_refuel_offerTitle" text="Czy możesz mi przynieść trochę ropy naftowej?" />
 		<text name="tc_refuel_offerBody_headland" text="Mój %s skończył się na Polu %s. Próbowałem dojechać do końca na uwrociu, zanim zatankowałem, ale zakaszlał i zgasł na jednym przejeździe. Czy mógłbyś mi dziś przywieźć trochę oleju napędowego? %s dowiezie mnie do domu. Zapłacę za paliwo i za twój kłopot. Dzięki, %s" />
@@ -1920,6 +1997,7 @@
 		<text name="tc_allocation_baleAndDeliverYourself" text="Sam zbelujesz słomę i dostarczysz bele – zawieź je do %s." />
 		<text name="tc_allocation_deliverStrawYourself" text="Zbierz bele słomy z pola i dostarcz je do %s." />
 		<text name="tc_allocation_sellLoadYourself" text="Zabierz przyczepę rolnika z jego podwórza i rozładuj ładunek w %s." />
+		<text name="tc_allocation_sellPalletsYourself" text="Załaduj palety rolnika na jego podwórzu i zawieź je do %s." />
 		<text name="tc_allocation_playerOnly" text="Pracownicy nie mogą wykonać tej pracy – tylko Ty możesz. Wybierz Ja." />
 		<text name="tc_allocation_noSuppliesWarning" text="Nie masz %s w magazynie – zadanie zostanie wstrzymane do czasu, aż je otrzymasz." />
 		<text name="tc_allocation_selectWarning" text="Do wyboru: %s." />
@@ -2345,6 +2423,7 @@
 		<text name="tc_claims_cause_sprayDrift" text="pozwolił, aby oprysk rozprzestrzenił się na działkę sąsiada" />
 		<text name="tc_claims_cause_cropSpill" text="pozostawił na polu ładunek z przewróconej przyczepy" />
 		<text name="tc_claims_cause_grainTaken" text="zatrzymał ładunek, który miał zostać sprzedany Rolnik" />
+		<text name="tc_claims_cause_palletsTaken" text="zatrzymał palety, które miały być sprzedane dla rolnika" />
 		<text name="tc_overhead_tradeAssociation" text="Stowarzyszenie Wykonawców Rolnych" />
 		<text name="tc_overhead_tradeAssociation_desc" text="Członkostwo w stowarzyszeniu branżowym, %s rocznie. Członkowie zyskują o 5%% więcej reputacji za każde zlecenie, otrzymują 25%% zniżki na kursy certyfikacyjne i tańsze ubezpieczenie prawne." />
 		<text name="tc_overhead_legalExpenses" text="Ubezpieczenie kosztów prawnych" />
@@ -2654,6 +2733,10 @@
 		<text name="tc_supplies_empty" text="Brak zapasów do wyświetlenia" />
 		<text name="tc_supplies_emptyAdsConsumables" text="Brak olejów, chłodziwa, smarów lub zestawów części ADS na farmie" />
 		<text name="tc_supplies_emptyAdsParts" text="Brak skrzynek z częściami zamiennymi na farmie" />
+		<text name="tc_supplies_viewBales" text="Bele" />
+		<text name="tc_supplies_columnBale" text="Bele" />
+		<text name="tc_supplies_columnAdvert" text="Ogłoszenie" />
+		<text name="tc_supplies_emptyBales" text="Brak bel słomy, siana lub kiszonki w gospodarstwie" />
 		<text name="tc_supplies_storage" text="Magazynowanie" />
 		<text name="tc_supplies_chipHeld" text="%d wstrzymane" />
 		<text name="tc_supplies_chipNone" text="Brak" />
@@ -3018,7 +3101,7 @@
 		<text name="tc_help_goodwill_5_title" text="Pożyczanie maszyny"/>
 		<text name="tc_help_goodwill_5" text="Od czasu do czasu rolnik, z którym masz dobre lub doskonałe relacje, prosi o pożyczenie jednej z twoich maszyn, która pasuje do pory roku. Pożyczona maszyna znika na jakiś czas: nie możesz jej używać ani sprzedać, dopóki nie wróci, z częścią zużytego paliwa. W zamian zyskujesz dobrą wolę i trochę więcej zaufania. Odmowa nic nie kosztuje."/>
 		<text name="tc_help_farmerYards_title" text="Podwórka rolnika" />
-		<text name="tc_help_farmerYards_1" text="Gospodarstwa na mapie, których nie posiada żaden gracz, to podwórka rolnika, prowadzone z budynków. W świetle dziennym rolnik stoi na swoim podwórku." />
+		<text name="tc_help_farmerYards_1" text="Gospodarstwa na mapie, których nie posiada żaden gracz, to podwórka rolnika, prowadzone z budynków. W świetle dziennym rolnik stoi na swoim podwórku. W ich budynkach są zwierzęta, które widzisz w pobliżu podwórza (ustawienie Pokaż zwierzęta rolników NPC je wyłącza). Od czasu do czasu rolnik prosi cię o sprzedanie tego, co dają jego zwierzęta: kilka palet na podwórzu, które zawieziesz własną platformą do punktu sprzedaży." />
 		<text name="tc_help_farmerYards_2_title" text="Ustawienie podwórza" />
 		<text name="tc_help_farmerYards_2" text="Gospodarz lub administrator może oznaczyć pole uprawne jako gospodarstwo rolne lub wykluczyć je z odpowiedniego pola na mapie w grze. Znacznik środka podwórza (menu konstrukcyjne) określa, gdzie tak naprawdę znajduje się środek podwórza. Stanowiska maszyn rolniczych (w dwóch rozmiarach) oznaczają, gdzie powinny wyjechać maszyny i przyczepy rolnika: maszyna trafia na wolne stanowisko, na którym zmieści się wcześniej niż gdziekolwiek indziej, więc ustaw je tam, gdzie będzie można dojechać ciągnikiem." />
 		<text name="tc_help_farmerYards_3_title" text="Udekorowanie" />
@@ -3041,6 +3124,10 @@
 		<text name="tc_help_yardJobs_3" text="Kierowca rolnika odjechał, a jego przyczepa stoi pełna na podwórku, pod małym kółkiem na Twojej mapie (punkt sprzedaży również je ma). Przyjedź ciągnikiem, zawieź go do wskazanego punktu sprzedaży i wywróć. Dostajesz zapłatę za transport; pieniądze za plony należą do nich. Za zagubiony ładunek jest odliczany." />
 		<text name="tc_help_yardJobs_4_title" text="Awaryjne tankowanie" />
 		<text name="tc_help_yardJobs_4" text="Na polu rolnika skończył się olej napędowy. Przywieź olej napędowy z własnych zapasów, jakkolwiek chcesz, i zatankuj go dzisiaj. Zapłacą za olej napędowy i za Twój kłopot." />
+		<text name="tc_help_yardJobs_5_title" text="Ogłaszanie bel" />
+		<text name="tc_help_yardJobs_5" text="Masz więcej bel słomy, siana lub kiszonki, niż potrzebujesz? Ogłoś je w widoku Bele na karcie Zaopatrzenie: wybierz ile i na ile miesięcy, i zapłać niewielką opłatę. Dopóki ogłoszenie trwa, rolnicy, których zwierzęta używają tych bel, odpowiadają w skrzynce odbiorczej, każdy prosząc o część, dostarczaną na ich podwórze jak wyżej, aż skończy się to, co ogłosiłeś. Płacą tyle, co rolnik, któremu brakuje bel, nigdy więcej niż sklepowa cena bel. Rolnik bez podwórza też może odpowiedzieć, gdy żadne podwórze rolnika nie przyjmuje tych bel: wtedy kładzie się je na ziemi na skraju jednego z jego pól, bez ładowarki teleskopowej, więc weź własny sprzęt do rozładunku." />
+		<text name="tc_help_yardJobs_6_title" text="Umowy na dostawy" />
+		<text name="tc_help_yardJobs_6" text="Rolnik zadowolony z dostawy twoich bel może poprosić cię o regularne zaopatrywanie: określoną liczbę bel za każdym razem, siano co roku w lipcu i sierpniu, słomę od sierpnia do października, kiszonkę co trzy miesiące (w tych samych porach roku na mapie półkuli południowej), po cenie ustalonej przy zgodzie. Gdy przychodzi termin dostawy, pojawia się ona jako zlecenie już przyjęte, z przypomnieniem, a miejsce jest wyznaczone jak poprzednio: dostarcz do końca tych miesięcy. Nieudana dostawa kosztuje cię u rolnika jak każde zlecenie, a dwie kończą umowę; każda dotrzymana zyskuje jego życzliwość. Twoje umowy są w widoku Bele na karcie Zaopatrzenie, gdzie możesz jedną zerwać, choć rolnik nie spojrzy na to przychylnie. Jeśli ładowarki teleskopowej rolnika nie ma, bele i tak trafiają na jego podwórze, tylko bez niej; gdy nie ma podwórza do użycia, na skraj jednego z jego pól. W obu przypadkach przywieź własny sprzęt do rozładunku. Zgadzając się, wybierasz, ile bel ma każda dostawa; cenę za litr ustala rolnik. Większość rolników proponuje kontynuację, gdy umowa zostanie dotrzymana do końca." />
 		<text name="tc_help_cat_show" text="Wystawa rolnicza" />
 		<text name="tc_help_show_title" text="Wystawa powiatowa" />
 		<text name="tc_help_show_1" text="Każdego roku, późnym latem po żniwach, rolnik organizuje wystawę powiatową na swojej ziemi: zajęcia dla zwierząt gospodarskich na trawiastym terenie wystawowym i zawody w orce na ściernisku obok (gdzie pola są małe, na innym polu w pobliżu; zakładka Wystawa podaje nazwę, a każda działka jest widoczna na mapie w danym dniu), wszystko w jednym dniu. O wydarzeniu informuje się w Skrzynce odbiorczej z dwu- lub trzymiesięcznym wyprzedzeniem, z przypomnieniem tydzień przed i kolejnym w dniu wystawy. Miesiąc wcześniej w okolicy pojawiają się znaki, a miejsce jest oznaczone na mapie. Nigdy nie ma jednocześnie aukcji i wystawy." />

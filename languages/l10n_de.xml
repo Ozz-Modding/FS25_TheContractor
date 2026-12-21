@@ -53,6 +53,8 @@
 		<text name="tc_setting_jobProgressBars_none" text="Keine" />
 		<text name="tc_setting_showVergeGuide" text="Mählinie für Bankette anzeigen" />
 		<text name="tc_toolTip_showVergeGuide" text="In der Nähe eines angenommenen Bankettmähauftrags eine Linie auf dem Boden entlang der Mitte des zu mähenden Banketts zeichnen, an der du dein Mähwerk entlangführst. Nur für dich: Andere Spieler wählen selbst. Rechte Strg+G schaltet es standardmäßig um." />
+		<text name="tc_setting_showFarmerAnimals" text="Tiere der NPC-Landwirte anzeigen" />
+		<text name="tc_toolTip_showFarmerAnimals" text="Zeigt die Tiere in den Ställen der Landwirte, wenn du in der Nähe ihres Hofs bist. Schalte es aus, wenn dein Rechner Mühe hat: Futter und Stroh bleiben trotzdem in den Ställen. Nur für dich: Andere Spieler wählen selbst." />
 		<text name="tc_setting_mapCircleColour" text="Farbe der Kartenkreise" />
 		<text name="tc_toolTip_mapCircleColour" text="Die Farbe der Kreise, die die Karte um die Felder und Einsatzorte deiner Aufträge zeichnet. Nur für dich: Andere Spieler wählen selbst." />
 		<text name="tc_setting_mapCircleColour_red" text="Rot" />
@@ -159,6 +161,7 @@
 		<text name="tc_equipment_need_disposalSkip" text="Abfallcontainer für die Fundstücke (Baumenü, Kategorie „Lohnunternehmen“)" />
 		<text name="tc_equipment_need_chainsaw" text="Motorsäge" />
 		<text name="tc_equipment_need_trailerTractor" text="Traktor für den vollen Anhänger, der auf dem Hof des Kunden bereitsteht" />
+		<text name="tc_equipment_need_palletFlatbed" text="Ein Flachbettanhänger (und ein Stapler oder Lader) für die Paletten auf dem Hof des Kunden" />
 		<text name="tc_equipment_need_diesel" text="Diesel aus deinem Vorrat und ein geeignetes Transportmittel (Tankanhänger oder Dieselpalette)" />
 		<text name="tc_detail_age" text="Alter" />
 		<text name="tc_detail_workSpeed" text="Arbeitstempo" />
@@ -372,6 +375,7 @@
 		<text name="tc_jobType_roadsideVerge" text="Bankette mähen" />
 		<text name="tc_jobType_yardBales" text="Ballen liefern" />
 		<text name="tc_jobType_yardHaul" text="Anhängerladung verkaufen" />
+		<text name="tc_jobType_yardPallets" text="Paletten verkaufen" />
 		<text name="tc_jobType_emergencyRefuel" text="Kraftstoff-Nothilfe" />
 		<text name="tc_jobType_attendAuction" text="Auktion besuchen" />
 		<text name="tc_jobType_attendShow" text="Landwirtschaftsschau besuchen" />
@@ -1723,6 +1727,14 @@
 		<text name="tc_yardBales_eventName" text="Ballen für einen Landwirt" />
 		<text name="tc_yardBales_offerTitle" text="Engpass bei %s" />
 		<text name="tc_yardBales_offerBody" text="Uns fehlt %s. Ich habe gehört, du hast noch Vorräte. Kannst du etwa %s Ballen (%s) zum Hof bringen? Lege sie in der markierten Fläche ab. Sie erscheint nach deiner Zusage auf der Karte. Teleskoplader und Ballengabel stehen bereit. Danke, %s" />
+		<text name="tc_yardBales_advertEventName" text="Antwort auf deine Ballenanzeige" />
+		<text name="tc_yardBales_advertTitle" text="Wegen deiner %s-Ballen" />
+		<text name="tc_yardBales_advertBody" text="Ich habe deine Anzeige für %s-Ballen gesehen. Kannst du etwa %s davon (%s) zum Hof bringen? Lege sie in der markierten Fläche ab. Sie erscheint nach deiner Zusage auf der Karte. Teleskoplader und Ballengabel stehen bereit. Danke, %s" />
+		<text name="tc_yardBales_fieldAdvertBody" text="Ich habe deine Anzeige für %s-Ballen gesehen. Kannst du etwa %s davon (%s) zu Feld %s bringen? Lege sie in der Fläche ab, die ich dir am Feldrand markiere. Sie erscheint nach deiner Zusage auf der Karte. Einen Teleskoplader habe ich dort nicht, zum Abladen brauchst du also eigene Technik. Danke, %s" />
+		<text name="tc_yardBales_fieldLocation" text="%s, Feld %s" />
+		<text name="tc_yardBales_kitLabel" text="Teleskoplader" />
+		<text name="tc_yardBales_kitProvided" text="Vom Landwirt, neben der Fläche" />
+		<text name="tc_yardBales_kitNone" text="Keiner: eigene Technik" />
 		<text name="tc_yardBales_fill_STRAW" text="Stroh" />
 		<text name="tc_yardBales_fill_DRYGRASS_WINDROW" text="Heu" />
 		<text name="tc_yardBales_fill_SILAGE" text="Silage" />
@@ -1749,7 +1761,63 @@
 		<text name="tc_yardBales_detailOrder" text="Bestellung" />
 		<text name="tc_jobDetails_place" text="Ort" />
 		<text name="tc_yardBales_summaryLine" text="%s nach %s" />
-		<text name="tc_yardBales_missedNotification" text="Auftrag gescheitert: Die Ballen waren bei Fristablauf nicht auf dem Kundenhof." />
+		<text name="tc_yardBales_missedNotification" text="Auftrag gescheitert: Die Ballen wurden dem Landwirt nicht fristgerecht geliefert." />
+		<text name="tc_baleAdvert_bales" text="%d Ballen" />
+		<text name="tc_baleAdvert_chipAdvertised" text="Inseriert" />
+		<text name="tc_baleAdvert_sectionHeld" text="Auf dem Hof" />
+		<text name="tc_baleAdvert_size" text="%s-Ballen" />
+		<text name="tc_baleAdvert_sectionAdvert" text="Anzeige" />
+		<text name="tc_baleAdvert_advertised" text="Noch inseriert" />
+		<text name="tc_baleAdvert_runsUntil" text="Läuft bis" />
+		<text name="tc_baleAdvert_endOf" text="Ende %s" />
+		<text name="tc_baleAdvert_notAdvertised" text="Nicht inseriert" />
+		<text name="tc_baleAdvert_advertiseButton" text="Inserieren" />
+		<text name="tc_baleAdvert_withdrawButton" text="Anzeige zurückziehen" />
+		<text name="tc_baleAdvert_withdrawConfirm" text="Deine Anzeige für %s-Ballen zurückziehen? Die Gebühr wird nicht erstattet." />
+		<text name="tc_baleAdvert_dialog_title" text="Ballen inserieren" />
+		<text name="tc_baleAdvert_dialog_countLabel" text="Ballen" />
+		<text name="tc_baleAdvert_dialog_held" text="Du hast %d Ballen %s." />
+		<text name="tc_baleAdvert_dialog_how" text="Kunden, die sie brauchen, melden sich und bestellen jeweils einen Teil." />
+		<text name="tc_baleAdvert_dialog_replaces" text="Ersetzt deine Anzeige über %d Ballen." />
+		<text name="tc_baleAdvert_dialog_tooFew" text="Du brauchst mindestens %d Ballen %s, um sie zu inserieren." />
+		<text name="tc_baleAdvert_dialog_place" text="Anzeige aufgeben" />
+		<text name="tc_baleSupply_offerTitle" text="Eine feste Bestellung: %s" />
+		<text name="tc_baleSupply_offerBody" text="Die %s-Ballen waren genau das, was wir brauchten. Würdest du uns regelmäßig beliefern? Etwa %s Ballen pro Lieferung, %s, für %s, zu etwa %s pro Lieferung; die genaue Menge legen wir bei deiner Zusage fest. Wenn eine fällig ist, markiere ich die Fläche wie zuvor, und du bekommst eine Erinnerung. Danke, %s" />
+		<text name="tc_baleSupply_agreeButton" text="Zustimmen" />
+		<text name="tc_baleSupply_finishedTitle" text="Unsere Vereinbarung über %s" />
+		<text name="tc_baleSupply_finishedBody" text="Das war die letzte Lieferung %s, die du uns zugesagt hast. Danke, dass du uns versorgt hast, es war mir eine Freude. %s" />
+		<text name="tc_baleSupply_endedTitle" text="Unsere Vereinbarung über %s" />
+		<text name="tc_baleSupply_endedBody" text="Tut mir leid, aber ich kann mich bei %s nicht mehr auf dich verlassen und hole es mir ab jetzt woanders. Unsere Vereinbarung ist beendet. %s" />
+		<text name="tc_baleSupply_dueNotification" text="Liefervereinbarung: etwa %d Ballen %s fällig bei %s bis %s" />
+		<text name="tc_baleSupply_whenYearly" text="%s bis %s jedes Jahr" />
+		<text name="tc_baleSupply_whenEvery" text="alle %d Monate" />
+		<text name="tc_baleSupply_termYears" text="%d Jahre" />
+		<text name="tc_baleSupply_termDeliveries" text="%d Lieferungen" />
+		<text name="tc_baleSupply_window" text="%s - %s" />
+		<text name="tc_baleSupply_cancelButton" text="Vereinbarung kündigen" />
+		<text name="tc_baleSupply_cancelConfirm" text="Deine Ballen-Liefervereinbarung mit %s kündigen? Das wird dir nicht gut angerechnet." />
+		<text name="tc_baleSupply_rowName" text="%s: %s" />
+		<text name="tc_baleSupply_chipDue" text="Fällig" />
+		<text name="tc_baleSupply_chipAgreement" text="Vereinbarung" />
+		<text name="tc_baleSupply_chipMissed" text="Verpasst" />
+		<text name="tc_baleSupply_sectionAgreement" text="Liefervereinbarung" />
+		<text name="tc_baleSupply_sectionProgress" text="Lieferungen" />
+		<text name="tc_baleSupply_farmer" text="Landwirt" />
+		<text name="tc_baleSupply_perDelivery" text="Pro Lieferung" />
+		<text name="tc_baleSupply_price" text="Bezahlung" />
+		<text name="tc_baleSupply_when" text="Wann" />
+		<text name="tc_baleSupply_nextDelivery" text="Nächste Lieferung" />
+		<text name="tc_baleSupply_dueBy" text="Bis %s" />
+		<text name="tc_baleSupply_deliveriesLeft" text="Noch offen" />
+		<text name="tc_baleSupply_countOf" text="%d von %d" />
+		<text name="tc_baleSupply_missed" text="Verpasst" />
+		<text name="tc_baleSupply_renewTitle" text="Machen wir weiter mit %s?" />
+		<text name="tc_baleSupply_renewBody" text="Das war die letzte vereinbarte Lieferung %s, und sie hat uns gut versorgt. Sollen wir weitermachen? Etwa %s Ballen pro Lieferung, %s, für %s, zu etwa %s pro Lieferung; die genaue Menge legen wir bei deiner Zusage fest. Danke, %s" />
+		<text name="tc_baleSupply_dialog_title" text="Liefervereinbarung" />
+		<text name="tc_baleSupply_dialog_countLabel" text="Ballen pro Lieferung" />
+		<text name="tc_baleSupply_dialog_ask" text="%s möchte etwa %d Ballen %s pro Lieferung, %s, für %s." />
+		<text name="tc_baleSupply_dialog_pays" text="Jede Lieferung bringt %s (%s)." />
+		<text name="tc_baleSupply_dialog_note" text="%s legt den Preis pro Liter fest, für die ganze Vereinbarung: mehr Ballen bringen mehr." />
 		<text name="tc_yardHaul_eventName" text="Verkaufsfahrt für einen Landwirt" />
 		<text name="tc_yardHaul_offerTitle" text="Kannst du eine Ladung für mich verkaufen?" />
 		<text name="tc_yardHaul_offerBody_injured" text="Meine Arbeitskraft ist verletzt und kann vorerst nicht fahren. Der volle Anhänger steht am Hof: etwa %s %s für %s. Kannst du ihn mit deinem Traktor hinbringen und abkippen? Du bekommst den Transportlohn, der Ernteerlös geht an mich. Danke, %s" />
@@ -1760,6 +1828,15 @@
 		<text name="tc_yardHaul_missedNotification" text="Auftrag gescheitert: Die Ladung wurde nicht fristgerecht verkauft." />
 		<text name="tc_yardHaul_claimTitle" text="Schadenforderung wegen fehlender Ladung" />
 		<text name="tc_yardHaul_claimBody" text="Du solltest meine Ladung verkaufen. %s %s sind nie an der Verkaufsstelle angekommen. Ich habe den Wert eingefordert, du hast %s bezahlt. Das werde ich nicht vergessen. %s" />
+		<text name="tc_yardPallets_eventName" text="Paletten eines Landwirts zu verkaufen" />
+		<text name="tc_yardPallets_offerTitle" text="Kannst du meine Paletten verkaufen?" />
+		<text name="tc_yardPallets_offerBody_injured" text="Mein Mitarbeiter ist verletzt und fällt eine Weile aus, und ich habe sonst niemanden. Auf dem Hof warten %s Paletten %s, die zu %s müssen. Könntest du mit einem Flachbettanhänger kommen, sie aufladen und hinbringen? Ich zahle dir den Transport, das Geld für die Ware geht an mich. Danke, %s" />
+		<text name="tc_yardPallets_offerBody_sick" text="Mein Mitarbeiter ist krank und fällt tagelang aus, und ich habe sonst niemanden zum Fahren. Auf dem Hof warten %s Paletten %s, die zu %s müssen. Könntest du mit einem Flachbettanhänger kommen, sie aufladen und hinbringen? Ich zahle dir den Transport, das Geld für die Ware geht an mich. Danke, %s" />
+		<text name="tc_yardPallets_offerBody_left" text="Mein Mitarbeiter ist heute Morgen ohne Kündigung gegangen, und ich habe niemanden zum Fahren. Auf dem Hof warten %s Paletten %s, die zu %s müssen. Könntest du mit einem Flachbettanhänger kommen, sie aufladen und hinbringen? Ich zahle dir den Transport, das Geld für die Ware geht an mich. Danke, %s" />
+		<text name="tc_yardPallets_deliveryValue" text="%s Paletten %s nach %s" />
+		<text name="tc_yardPallets_missedNotification" text="Auftrag fehlgeschlagen: Die Paletten des Landwirts wurden nicht rechtzeitig verkauft." />
+		<text name="tc_yardPallets_claimTitle" text="Forderung: Paletten, die nie angekommen sind" />
+		<text name="tc_yardPallets_claimBody" text="Du solltest meine Paletten verkaufen. %s %s sind nie an der Verkaufsstelle angekommen. Ich habe den Wert eingefordert, du hast %s bezahlt. Das werde ich nicht vergessen. %s" />
 		<text name="tc_refuel_eventName" text="Kundenmaschine ohne Diesel" />
 		<text name="tc_refuel_offerTitle" text="Kannst du mir Diesel bringen?" />
 		<text name="tc_refuel_offerBody_headland" text="Mein %s steht mit leerem Tank auf Feld %s. Ich wollte noch das Vorgewende fertig machen. Eine Bahn vor Schluss ging er aus. Bringst du heute Diesel? Mit %s komme ich heim. Ich zahle Kraftstoff und Anfahrt. Danke, %s" />
@@ -1920,6 +1997,7 @@
 		<text name="tc_allocation_baleAndDeliverYourself" text="Du presst das Stroh und lieferst die Ballen selbst nach %s." />
 		<text name="tc_allocation_deliverStrawYourself" text="Sammle die Strohballen auf dem Feld ein und liefere sie nach %s." />
 		<text name="tc_allocation_sellLoadYourself" text="Hole den Anhänger vom Kundenhof und kippe die Ladung bei %s ab." />
+		<text name="tc_allocation_sellPalletsYourself" text="Lade die Paletten auf dem Kundenhof auf und bringe sie zu %s." />
 		<text name="tc_allocation_playerOnly" text="Diesen Auftrag kannst nur du erledigen. Wähle „Ich selbst“." />
 		<text name="tc_allocation_noSuppliesWarning" text="Kein Vorrat an %s. Der Auftrag wartet auf Nachschub." />
 		<text name="tc_allocation_selectWarning" text="Noch auszuwählen: %s." />
@@ -2345,6 +2423,7 @@
 		<text name="tc_claims_cause_sprayDrift" text="verursachte Abdrift auf eine Nachbarfläche" />
 		<text name="tc_claims_cause_cropSpill" text="ließ die Ladung eines umgekippten Anhängers im Feld liegen" />
 		<text name="tc_claims_cause_grainTaken" text="behielt eine zum Verkauf bestimmte Kundenladung ein" />
+		<text name="tc_claims_cause_palletsTaken" text="hat Paletten behalten, die für den Landwirt verkauft werden sollten" />
 		<text name="tc_overhead_tradeAssociation" text="Verband der Lohnunternehmen" />
 		<text name="tc_overhead_tradeAssociation_desc" text="Mitgliedschaft für %s jährlich. Mitglieder gewinnen je Auftrag 5%% mehr Ruf, erhalten 25%% Rabatt auf Zertifikatskurse und günstigeren Rechtsschutz." />
 		<text name="tc_overhead_legalExpenses" text="Rechtsschutzversicherung" />
@@ -2654,6 +2733,10 @@
 		<text name="tc_supplies_empty" text="Keine Betriebsmittel vorhanden" />
 		<text name="tc_supplies_emptyAdsConsumables" text="Keine ADS-Öle, Kühlmittel, Schmierfette oder Teilepakete auf dem Hof" />
 		<text name="tc_supplies_emptyAdsParts" text="Keine Ersatzteilkisten auf dem Hof" />
+		<text name="tc_supplies_viewBales" text="Ballen" />
+		<text name="tc_supplies_columnBale" text="Ballen" />
+		<text name="tc_supplies_columnAdvert" text="Anzeige" />
+		<text name="tc_supplies_emptyBales" text="Keine Stroh-, Heu- oder Silageballen auf dem Hof" />
 		<text name="tc_supplies_storage" text="Lager" />
 		<text name="tc_supplies_chipHeld" text="%d pausiert" />
 		<text name="tc_supplies_chipNone" text="Keine" />
@@ -3018,7 +3101,7 @@
 		<text name="tc_help_goodwill_5_title" text="Eine Maschine verleihen"/>
 		<text name="tc_help_goodwill_5" text="Ab und zu fragt ein Landwirt, mit dem du gut oder sehr gut stehst, nach einer deiner Maschinen, die zur Jahreszeit passt. Verleihst du sie, ist sie eine Weile weg: Du kannst sie nicht nutzen oder verkaufen, bis sie zurück ist, mit etwas weniger Kraftstoff. Dafür bekommst du Wohlwollen und etwas mehr Vertrauen. Ablehnen kostet nichts."/>
 		<text name="tc_help_farmerYards_title" text="Bauernhöfe" />
-		<text name="tc_help_farmerYards_1" text="Hofanlagen ohne Spielereigentümer werden anhand der Gebäude als Bauernhöfe erkannt. Tagsüber hält sich der Landwirt auf seinem Hof auf." />
+		<text name="tc_help_farmerYards_1" text="Hofanlagen ohne Spielereigentümer werden anhand der Gebäude als Bauernhöfe erkannt. Tagsüber hält sich der Landwirt auf seinem Hof auf. In ihren Ställen stehen Tiere, die du siehst, wenn du in der Nähe des Hofs bist (die Einstellung Tiere der NPC-Landwirte anzeigen schaltet sie aus). Ab und zu bittet dich ein Landwirt, zu verkaufen, was seine Tiere erzeugen: ein paar Paletten auf seinem Hof, die du mit deinem eigenen Flachbettanhänger zu einer Verkaufsstelle bringst." />
 		<text name="tc_help_farmerYards_2_title" text="Hof festlegen" />
 		<text name="tc_help_farmerYards_2" text="Host oder Admin können auf der Spielkarte ein Grundstück im Infofenster als Hof eines Landwirts kennzeichnen oder als Hof ausschließen. Mit der Hofmitten-Markierung aus dem Baumenü legst du die tatsächliche Hofmitte fest. Maschinenstellplätze in zwei Größen bestimmen, wo Maschinen und Anhänger erscheinen. Ein freier, ausreichend großer Stellplatz hat Vorrang. Achte beim Platzieren auf die Zufahrt für Traktoren." />
 		<text name="tc_help_farmerYards_3_title" text="Hof ausstatten" />
@@ -3041,6 +3124,10 @@
 		<text name="tc_help_yardJobs_3" text="Der Fahrer fällt aus, der volle Anhänger steht auf dem Hof. Kleine Kreise markieren Anhänger und Verkaufsstelle. Bringe einen Traktor, fahre zum angegebenen Ziel und kippe ab. Du erhältst Transportlohn, der Kunde den Warenerlös. Für verlorene Ladung fordert er Ersatz." />
 		<text name="tc_help_yardJobs_4_title" text="Kraftstoff-Nothilfe" />
 		<text name="tc_help_yardJobs_4" text="Eine Kundenmaschine steht mit leerem Tank auf dem Feld. Bringe heute Diesel aus deinem Bestand und tanke sie auf. Das Transportmittel wählst du. Der Kunde bezahlt Diesel und Aufwand." />
+		<text name="tc_help_yardJobs_5_title" text="Ballen inserieren" />
+		<text name="tc_help_yardJobs_5" text="Mehr Stroh-, Heu- oder Silageballen als nötig? Inseriere sie in der Ansicht Ballen im Reiter Betriebsmittel: Wähle Anzahl und Laufzeit in Monaten und zahle eine kleine Gebühr. Solange die Anzeige läuft, melden sich Landwirte, deren Tiere diese Ballen brauchen, im Posteingang und bestellen jeweils einen Teil, geliefert wie oben auf ihren Hof, bis das Inserierte weg ist. Sie zahlen, was ein Landwirt mit Ballenmangel zahlt, nie mehr als der Ladenpreis für Ballen. Ein Landwirt ohne Hof kann ebenfalls antworten, wenn kein Hof eines Landwirts diese Ballen nimmt: Seine werden dann am Rand eines seiner Felder abgelegt, ohne Teleskoplader, also bring eigene Technik zum Abladen mit." />
+		<text name="tc_help_yardJobs_6_title" text="Liefervereinbarungen" />
+		<text name="tc_help_yardJobs_6" text="Ein Landwirt, der mit einer Ballenlieferung zufrieden war, bittet dich vielleicht, ihn regelmäßig zu beliefern: jedes Mal eine bestimmte Zahl Ballen, Heu jedes Jahr im Juli und August, Stroh von August bis Oktober, Silage alle drei Monate (auf einer Karte der Südhalbkugel in denselben Jahreszeiten), zu einem Preis, der bei der Zusage feststeht. Ist eine Lieferung fällig, erscheint sie als bereits angenommener Auftrag mit einer Erinnerung, und die Fläche wird wie zuvor markiert: liefere bis zum Ende dieser Monate. Eine verpasste Lieferung kostet dich beim Landwirt wie jeder Auftrag, und zwei beenden die Vereinbarung; jede eingehaltene bringt dir sein Wohlwollen. Deine Vereinbarungen findest du in der Ansicht Ballen im Reiter Betriebsmittel, wo du eine kündigen kannst, auch wenn der Landwirt dann schlechter von dir denkt. Ist der Teleskoplader des Landwirts unterwegs, gehen die Ballen trotzdem auf seinen Hof, nur ohne ihn; ist kein Hof nutzbar, an den Rand eines seiner Felder. In beiden Fällen bring eigenes Gerät zum Abladen mit. Bei der Zusage wählst du, wie viele Ballen jede Lieferung umfasst; den Preis pro Liter bestimmt der Landwirt. Die meisten Landwirte bieten an weiterzumachen, wenn eine Vereinbarung bis zum Ende eingehalten wurde." />
 		<text name="tc_help_cat_show" text="Landwirtschaftsschau" />
 		<text name="tc_help_show_title" text="Die Landwirtschaftsschau" />
 		<text name="tc_help_show_1" text="Jedes Jahr im Spätsommer nach der Ernte richtet ein Landwirt eine eintägige Schau aus. Auf einer Grasfläche werden Nutztiere bewertet, nebenan wird auf Stoppeln um die Wette gepflügt. Auf kleinen Karten kann der Wettbewerb auf einem anderen Feld in der Nähe stattfinden. Die Feldnummer steht unter „Landwirtschaftsschau“, die Parzellen sind am Schautag auf der Karte markiert. Zwei bis drei Monate vorher erhältst du eine Einladung, eine Woche vorher und am Schautag eine Erinnerung. Einen Monat vorher werden Schilder aufgestellt und der Ort auf der Karte markiert. Schau und Auktion finden zu unterschiedlichen Zeiten statt." />

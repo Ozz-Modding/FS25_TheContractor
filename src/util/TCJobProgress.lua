@@ -449,6 +449,10 @@ local JOB_TYPE_HANDLERS = {
     yardHaul = { getCompletion = function(job)
         return TheContractorYardHaul.getCompletion(job)
     end },
+    -- 237: a farmer's pallets, at the selling point.
+    yardPallets = { getCompletion = function(job)
+        return TheContractorYardPallets.getCompletion(job)
+    end },
     -- 127: a farmer's machine, filled to the target share of its tank.
     emergencyRefuel = { getCompletion = function(job)
         return TheContractorEmergencyRefuel.getCompletion(job)

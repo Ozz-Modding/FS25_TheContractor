@@ -252,7 +252,7 @@ function TheContractorFarmers:getCustomerIdForJob(job)
     -- 124: bales to a farmer's yard are for that farmer. 126: and their
     -- load sold from it. 127: and their machine run dry. 152: and the lot
     -- they want inspected.
-    local yard = job.yardDelivery or job.yardHaul or job.refuel or job.lotInspection
+    local yard = job.yardDelivery or job.yardHaul or job.yardPallets or job.refuel or job.lotInspection
     if yard ~= nil then
         local farmerId = yard.farmerId
         return farmerId ~= nil and self.people[farmerId] ~= nil and farmerId or nil
@@ -754,6 +754,10 @@ function TheContractorFarmers:onPeriodChanged()
 end
 
 function TheContractorFarmers:onFarmlandOwnerChanged(farmlandId, farmId, loadFromSavegame)
+    -- 239: a yard bought by a player loses the farmer's stock.
+    if not loadFromSavegame and TheContractorYardHerds ~= nil then
+        TheContractorYardHerds.onFarmlandOwnerChanged(farmlandId, farmId)
+    end
     -- A savegame's own land is tidied up by setUp.
     if loadFromSavegame or not self.isSetUp then
         return
@@ -1015,6 +1019,7 @@ function TheContractorFarmers:replacePersonReferences(oldId, newId)
                 replace(job.workshop)
                 replace(job.yardDelivery)
                 replace(job.yardHaul)
+                replace(job.yardPallets)
                 replace(job.refuel)
                 replace(job.lotInspection)
             end
@@ -1041,6 +1046,14 @@ function TheContractorFarmers:replacePersonReferences(oldId, newId)
     -- 225: a farm's loans of their machines.
     if tc.Goodwill ~= nil then
         tc.Goodwill:replacePerson(oldId, newId)
+    end
+    -- 233: who's bought from a bale advert lately (the server's only).
+    if tc.BaleAdverts ~= nil then
+        tc.BaleAdverts:replacePerson(oldId, newId)
+    end
+    -- 236: their bale supply agreements.
+    if tc.BaleSupply ~= nil then
+        tc.BaleSupply:replacePerson(oldId, newId)
     end
     -- 100's queue (the server's only).
     if tc.RepairContracts ~= nil then

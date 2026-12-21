@@ -53,6 +53,8 @@
 		<text name="tc_setting_jobProgressBars_none" text="Ei mitään" />
 		<text name="tc_setting_showVergeGuide" text="Näytä niittolinja" />
 		<text name="tc_toolTip_showVergeGuide" text="Hyväksytyn pientareen niittotyön lähellä piirretään maahan viiva niitettävän pientareen keskelle, jota pitkin ajat niittokoneella. Vain sinulle: muut pelaajat valitsevat itse. Oletuksena oikea Ctrl+G vaihtaa sen." />
+		<text name="tc_setting_showFarmerAnimals" text="Näytä NPC-viljelijöiden eläimet" />
+		<text name="tc_toolTip_showFarmerAnimals" text="Näyttää eläimet viljelijöiden navetoissa, kun olet lähellä heidän pihaansa. Kytke pois, jos koneesi ei jaksa: navetoissa on rehua ja olkea silti. Vain sinulle: muut pelaajat valitsevat itse." />
 		<text name="tc_setting_mapCircleColour" text="Karttaympyröiden väri" />
 		<text name="tc_toolTip_mapCircleColour" text="Niiden ympyröiden väri, jotka kartta piirtää töidesi peltojen ja kohteiden ympärille. Vain sinulle: muut pelaajat valitsevat omansa." />
 		<text name="tc_setting_mapCircleColour_red" text="Punainen" />
@@ -159,6 +161,7 @@
 		<text name="tc_equipment_need_disposalSkip" text="Jäteastia kappaleiden kuljettamiseen (Urakoitsija-välilehti rakennusvalikossa)" />
 		<text name="tc_equipment_need_chainsaw" text="Moottorisaha" />
 		<text name="tc_equipment_need_trailerTractor" text="Traktori maanviljelijän perävaunun vetämiseen (se odottaa täynnä heidän pihalla)" />
+		<text name="tc_equipment_need_palletFlatbed" text="Lavetti (ja trukki tai kuormaaja) viljelijän pihalla odottaville lavoille" />
 		<text name="tc_equipment_need_diesel" text="Diesel omasta varastostasi, millä tahansa sitä kuljettavalla laitteella (polttoaineperävaunu, dieselsäiliölava)" />
 		<text name="tc_detail_age" text="Ikä" />
 		<text name="tc_detail_workSpeed" text="Työnopeus" />
@@ -372,6 +375,7 @@
 		<text name="tc_jobType_roadsideVerge" text="Pientareiden niitto" />
 		<text name="tc_jobType_yardBales" text="Paalien toimitus" />
 		<text name="tc_jobType_yardHaul" text="Kuorman myyminen" />
+		<text name="tc_jobType_yardPallets" text="Myy lavat" />
 		<text name="tc_jobType_emergencyRefuel" text="Hätätankkaus" />
 		<text name="tc_jobType_attendAuction" text="Huutokauppaan osallistuminen" />
 		<text name="tc_jobType_attendShow" text="Osallistu näyttelyyn" />
@@ -1723,6 +1727,14 @@
 		<text name="tc_yardBales_eventName" text="Paaleja maanviljelijälle" />
 		<text name="tc_yardBales_offerTitle" text="%s puuttuu" />
 		<text name="tc_yardBales_offerBody" text="Meillä on %s loppunut, ja kuulin, että sinulla on niitä. Voisitko tuoda noin %s paalia (%s) pihalle? Laske ne maahan alueelle, jonka merkitsen sinulle (se näkyy karttassasi, kun suostut). Kurottaja ja paalihaarukka ovat sen vieressä, jos haluat ne. Kiitos, %s" />
+		<text name="tc_yardBales_advertEventName" text="Vastaus paalimainokseesi" />
+		<text name="tc_yardBales_advertTitle" text="Paaleistasi: %s" />
+		<text name="tc_yardBales_advertBody" text="Näin mainoksesi paaleista (%s). Voisitko tuoda niistä noin %s (%s) pihalle? Laske ne maahan alueelle, jonka merkitsen (se näkyy kartalla, kun suostut). Kurottaja ja paalipiikki ovat vieressä, jos haluat käyttää niitä. Kiitos, %s" />
+		<text name="tc_yardBales_fieldAdvertBody" text="Näin mainoksesi paaleista (%s). Voisitko tuoda niistä noin %s (%s) pellolle %s? Laske ne maahan alueelle, jonka merkitsen sen reunaan (se näkyy kartalla, kun suostut). Minulla ei ole siellä kurottajaa, joten tarvitset omat koneet purkamiseen. Kiitos, %s" />
+		<text name="tc_yardBales_fieldLocation" text="%s: pelto %s" />
+		<text name="tc_yardBales_kitLabel" text="Kurottaja" />
+		<text name="tc_yardBales_kitProvided" text="Viljelijän, alueen vieressä" />
+		<text name="tc_yardBales_kitNone" text="Ei ole: tuo omasi" />
 		<text name="tc_yardBales_fill_STRAW" text="olki" />
 		<text name="tc_yardBales_fill_DRYGRASS_WINDROW" text="heinä" />
 		<text name="tc_yardBales_fill_SILAGE" text="säilörehu" />
@@ -1749,7 +1761,63 @@
 		<text name="tc_yardBales_detailOrder" text="Tilaus" />
 		<text name="tc_jobDetails_place" text="Sijoita" />
 		<text name="tc_yardBales_summaryLine" text="%s kohteeseen %s" />
-		<text name="tc_yardBales_missedNotification" text="Työ epäonnistui: paalit eivät olleet viljelijän pihalla määräaikaan mennessä." />
+		<text name="tc_yardBales_missedNotification" text="Työ epäonnistui: paaleja ei toimitettu viljelijälle määräaikaan mennessä." />
+		<text name="tc_baleAdvert_bales" text="%d paalia" />
+		<text name="tc_baleAdvert_chipAdvertised" text="Mainostettu" />
+		<text name="tc_baleAdvert_sectionHeld" text="Tilalla" />
+		<text name="tc_baleAdvert_size" text="%s paalit" />
+		<text name="tc_baleAdvert_sectionAdvert" text="Mainos" />
+		<text name="tc_baleAdvert_advertised" text="Vielä mainostettu" />
+		<text name="tc_baleAdvert_runsUntil" text="Voimassa" />
+		<text name="tc_baleAdvert_endOf" text="%s loppuun" />
+		<text name="tc_baleAdvert_notAdvertised" text="Ei mainostettu" />
+		<text name="tc_baleAdvert_advertiseButton" text="Mainosta" />
+		<text name="tc_baleAdvert_withdrawButton" text="Peru mainos" />
+		<text name="tc_baleAdvert_withdrawConfirm" text="Perutaanko paalimainoksesi (%s)? Maksua ei palauteta." />
+		<text name="tc_baleAdvert_dialog_title" text="Mainosta paaleja" />
+		<text name="tc_baleAdvert_dialog_countLabel" text="Paalit" />
+		<text name="tc_baleAdvert_dialog_held" text="Sinulla on %d paalia (%s)." />
+		<text name="tc_baleAdvert_dialog_how" text="Viljelijät, jotka käyttävät niitä, vastaavat ja pyytävät osan kerrallaan." />
+		<text name="tc_baleAdvert_dialog_replaces" text="Korvaa mainoksesi, jossa on %d paalia." />
+		<text name="tc_baleAdvert_dialog_tooFew" text="Tarvitset vähintään %d paalia (%s) mainostaaksesi niitä." />
+		<text name="tc_baleAdvert_dialog_place" text="Jätä mainos" />
+		<text name="tc_baleSupply_offerTitle" text="Säännöllinen tilaus: %s" />
+		<text name="tc_baleSupply_offerBody" text="Ne paalit (%s) olivat juuri sitä, mitä tarvitsimme. Toimittaisitko meille säännöllisesti? Noin %s paalia kerrallaan, %s, %s ajan, noin %s toimitukselta, mutta tarkan määrän sovimme, kun hyväksyt. Kun toimitus on ajankohtainen, merkitsen alueen kuten ennenkin, ja saat muistutuksen. Kiitos, %s" />
+		<text name="tc_baleSupply_agreeButton" text="Hyväksy" />
+		<text name="tc_baleSupply_finishedTitle" text="Sopimuksemme: %s" />
+		<text name="tc_baleSupply_finishedBody" text="Se oli viimeinen lupaamasi toimitus (%s). Kiitos, että pidit meidät huollettuina, se oli ilo. %s" />
+		<text name="tc_baleSupply_endedTitle" text="Sopimuksemme: %s" />
+		<text name="tc_baleSupply_endedBody" text="Valitettavasti en voi enää luottaa sinuun (%s), joten hankin sen tästä lähtien muualta. Sopimuksemme on päättynyt. %s" />
+		<text name="tc_baleSupply_dueNotification" text="Toimitussopimus: noin %d paalia (%s) toimitettava kohteeseen %s viimeistään %s" />
+		<text name="tc_baleSupply_whenYearly" text="%s - %s joka vuosi" />
+		<text name="tc_baleSupply_whenEvery" text="%d kuukauden välein" />
+		<text name="tc_baleSupply_termYears" text="%d vuotta" />
+		<text name="tc_baleSupply_termDeliveries" text="%d toimitusta" />
+		<text name="tc_baleSupply_window" text="%s - %s" />
+		<text name="tc_baleSupply_cancelButton" text="Peru sopimus" />
+		<text name="tc_baleSupply_cancelConfirm" text="Perutaanko paalien toimitussopimuksesi viljelijän %s kanssa? Hän ei ajattele sinusta enää yhtä hyvin." />
+		<text name="tc_baleSupply_rowName" text="%s: %s" />
+		<text name="tc_baleSupply_chipDue" text="Ajankohtainen" />
+		<text name="tc_baleSupply_chipAgreement" text="Sopimus" />
+		<text name="tc_baleSupply_chipMissed" text="Väliin jäänyt" />
+		<text name="tc_baleSupply_sectionAgreement" text="Toimitussopimus" />
+		<text name="tc_baleSupply_sectionProgress" text="Toimitukset" />
+		<text name="tc_baleSupply_farmer" text="Viljelijä" />
+		<text name="tc_baleSupply_perDelivery" text="Toimitus" />
+		<text name="tc_baleSupply_price" text="Maksaa" />
+		<text name="tc_baleSupply_when" text="Milloin" />
+		<text name="tc_baleSupply_nextDelivery" text="Seuraava toimitus" />
+		<text name="tc_baleSupply_dueBy" text="Viimeistään %s" />
+		<text name="tc_baleSupply_deliveriesLeft" text="Jäljellä" />
+		<text name="tc_baleSupply_countOf" text="%d / %d" />
+		<text name="tc_baleSupply_missed" text="Väliin jääneet" />
+		<text name="tc_baleSupply_renewTitle" text="Jatketaanko sopimusta (%s)?" />
+		<text name="tc_baleSupply_renewBody" text="Se oli viimeinen sovittu toimitus (%s), ja se piti meidät käynnissä. Jatketaanko? Noin %s paalia kerrallaan, %s, %s ajan, noin %s toimitukselta, mutta tarkan määrän sovimme, kun hyväksyt. Kiitos, %s" />
+		<text name="tc_baleSupply_dialog_title" text="Toimitussopimus" />
+		<text name="tc_baleSupply_dialog_countLabel" text="Paaleja toimitukseen" />
+		<text name="tc_baleSupply_dialog_ask" text="%s pyytää noin %d paalia (%s) kerrallaan, %s, %s ajan." />
+		<text name="tc_baleSupply_dialog_pays" text="Jokainen toimitus maksaa %s (%s)." />
+		<text name="tc_baleSupply_dialog_note" text="%s päättää litrahinnan koko sopimukselle: useampi paali maksaa enemmän." />
 		<text name="tc_yardHaul_eventName" text="Maanviljelijän kuorma myytävänä" />
 		<text name="tc_yardHaul_offerTitle" text="Voitteko myydä minulle kuorman?" />
 		<text name="tc_yardHaul_offerBody_injured" text="Työntekijäni on loukkaantunut eikä aja hetkeen, eikä minulla ole ketään muuta ajamassa. Perävaunu on täynnä pihalla: noin %s / %s, jotka on vietävä %s:een. Voisitteko tuoda traktorin tänne, viedä sen sinne ja kipata sen? Maksan teille kuljetuksen; rahat sadosta tulevat minulle. Kiitos, %s" />
@@ -1760,6 +1828,15 @@
 		<text name="tc_yardHaul_missedNotification" text="Työ epäonnistui: maanviljelijän kuormaa ei myyty määräaikaan mennessä." />
 		<text name="tc_yardHaul_claimTitle" text="Vaatimus: kuorma, joka ei koskaan saapunut" />
 		<text name="tc_yardHaul_claimBody" text="Sinun piti myydä kuormani puolestani, ja %s / %s ei koskaan saavuttanut myyntipistettä. Olen vaatinut korvausta sen arvosta, ja sinä olet maksanut %s. En unohda tätä. %s" />
+		<text name="tc_yardPallets_eventName" text="Viljelijän lavat myytävänä" />
+		<text name="tc_yardPallets_offerTitle" text="Voitko myydä lavani?" />
+		<text name="tc_yardPallets_offerBody_injured" text="Työntekijäni on loukkaantunut eikä aja vähään aikaan, eikä minulla ole ketään muuta. Pihalla odottaa %s lavaa tuotetta %s, joiden pitää mennä kohteeseen %s. Voisitko tuoda lavetin, lastata ne ja viedä perille? Maksan sinulle kuljetuksesta; rahat tuotteista tulevat minulle. Kiitos, %s" />
+		<text name="tc_yardPallets_offerBody_sick" text="Työntekijäni sairastui ja on poissa päiviä, eikä minulla ole ketään muuta ajamaan. Pihalla odottaa %s lavaa tuotetta %s, joiden pitää mennä kohteeseen %s. Voisitko tuoda lavetin, lastata ne ja viedä perille? Maksan sinulle kuljetuksesta; rahat tuotteista tulevat minulle. Kiitos, %s" />
+		<text name="tc_yardPallets_offerBody_left" text="Työntekijäni lähti tänä aamuna ilmoittamatta, eikä minulla ole ketään ajamaan. Pihalla odottaa %s lavaa tuotetta %s, joiden pitää mennä kohteeseen %s. Voisitko tuoda lavetin, lastata ne ja viedä perille? Maksan sinulle kuljetuksesta; rahat tuotteista tulevat minulle. Kiitos, %s" />
+		<text name="tc_yardPallets_deliveryValue" text="%s lavaa tuotetta %s kohteeseen %s" />
+		<text name="tc_yardPallets_missedNotification" text="Työ epäonnistui: viljelijän lavoja ei myyty määräaikaan mennessä." />
+		<text name="tc_yardPallets_claimTitle" text="Korvausvaatimus: lavat, jotka eivät koskaan saapuneet" />
+		<text name="tc_yardPallets_claimBody" text="Sinun piti myydä lavani, ja %s tuotetta %s ei koskaan päässyt myyntipisteeseen. Vaadin korvauksen niiden arvosta, ja maksoit %s. En unohda tätä. %s" />
 		<text name="tc_refuel_eventName" text="Maanviljelijän koneesta loppui diesel" />
 		<text name="tc_refuel_offerTitle" text="Voitko tuoda minulle dieseliä?" />
 		<text name="tc_refuel_offerBody_headland" text="Polttoaineeni %s on loppunut pellolla %s. Yritin ajaa päisteen loppuun ennen tankkausta, ja se yskäisi ja pysähtyi yhdellä ajokerralla ennen maalia. Voisitko tuoda minulle tänään dieseliä? %s vie minut kotiin. Maksan dieselin ja vaivannäkösi. Kiitos, %s" />
@@ -1920,6 +1997,7 @@
 		<text name="tc_allocation_baleAndDeliverYourself" text="Paalaat oljet ja toimitat paalit itse – vie ne osoitteeseen %s." />
 		<text name="tc_allocation_deliverStrawYourself" text="Keräät olkipaalit pellolta ja toimitat ne osoitteeseen %s." />
 		<text name="tc_allocation_sellLoadYourself" text="Ota maanviljelijän perävaunu heidän pihaltaan ja kippaa kuorma osoitteeseen %s." />
+		<text name="tc_allocation_sellPalletsYourself" text="Lastaa viljelijän lavat hänen pihaltaan ja vie ne kohteeseen %s." />
 		<text name="tc_allocation_playerOnly" text="Työntekijät eivät voi tehdä tätä työtä – vain sinä voit. Valitse Itse." />
 		<text name="tc_allocation_noSuppliesWarning" text="Sinulla ei ole %s varastossa – työ on odottamassa, kunnes teet sen." />
 		<text name="tc_allocation_selectWarning" text="Vielä valittavana: %s." />
@@ -2345,6 +2423,7 @@
 		<text name="tc_claims_cause_sprayDrift" text="antoi ruiskun leijailla naapurin maalle" />
 		<text name="tc_claims_cause_cropSpill" text="jätti kipatun perävaunun kuorman pellolle" />
 		<text name="tc_claims_cause_grainTaken" text="piti kuormaa, joka oli tarkoitus myydä maanviljelijälle" />
+		<text name="tc_claims_cause_palletsTaken" text="piti lavat, jotka piti myydä viljelijän puolesta" />
 		<text name="tc_overhead_tradeAssociation" text="Maatalous Urakoitsijaliitto" />
 		<text name="tc_overhead_tradeAssociation_desc" text="Ammattiliiton jäsenyys, %s vuodessa. Jäsenet ansaitsevat 5%% enemmän mainetta työpaikkaa kohden, saavat 25%% alennusta sertifiointikursseista ja halvemman oikeusturvan." />
 		<text name="tc_overhead_legalExpenses" text="Oikeusturvavakuutus" />
@@ -2654,6 +2733,10 @@
 		<text name="tc_supplies_empty" text="Ei tarvikkeita näytettävänä" />
 		<text name="tc_supplies_emptyAdsConsumables" text="Ei ADS-öljyjä, jäähdytysnestettä, rasvaa tai varaosapaketteja tilalla" />
 		<text name="tc_supplies_emptyAdsParts" text="Ei varaosalaatikoita tilalla" />
+		<text name="tc_supplies_viewBales" text="Paalit" />
+		<text name="tc_supplies_columnBale" text="Paalit" />
+		<text name="tc_supplies_columnAdvert" text="Mainos" />
+		<text name="tc_supplies_emptyBales" text="Tilalla ei ole olki-, heinä- eikä säilörehupaaleja" />
 		<text name="tc_supplies_storage" text="Varastointi" />
 		<text name="tc_supplies_chipHeld" text="%d varastossa" />
 		<text name="tc_supplies_chipNone" text="Ei mitään" />
@@ -3018,7 +3101,7 @@
 		<text name="tc_help_goodwill_5_title" text="Koneen lainaaminen"/>
 		<text name="tc_help_goodwill_5" text="Silloin tällöin viljelijä, jonka kanssa välisi ovat hyvät tai erinomaiset, pyytää lainaksi jotakin koneistasi, joka sopii vuodenaikaan. Jos lainaat sen, se on poissa jonkin aikaa: et voi käyttää tai myydä sitä ennen kuin se palautetaan, osa polttoaineesta käytettynä. Hän kiittää hyvällä tahdolla ja hieman suuremmalla luottamuksella. Kieltäytyminen ei maksa mitään."/>
 		<text name="tc_help_farmerYards_title" text="Maanviljelijöiden pihat" />
-		<text name="tc_help_farmerYards_1" text="Kartalla olevat maatilat, joita kukaan pelaaja ei omista, ovat maanviljelijöiden pihoja, jotka on muokattu heidän rakennuksistaan. Päivänvalossa maanviljelijä seisoo pihallaan." />
+		<text name="tc_help_farmerYards_1" text="Kartalla olevat maatilat, joita kukaan pelaaja ei omista, ovat maanviljelijöiden pihoja, jotka on muokattu heidän rakennuksistaan. Päivänvalossa maanviljelijä seisoo pihallaan. Heidän navetoissaan on eläimiä, jotka näet ollessasi lähellä pihaa (asetus Näytä NPC-viljelijöiden eläimet piilottaa ne). Silloin tällöin viljelijä pyytää sinua myymään, mitä hänen eläimensä tuottavat: muutama lava pihalla, jotka viet omalla lavetillasi myyntipisteeseen." />
 		<text name="tc_help_farmerYards_2_title" text="Pihan perustaminen" />
 		<text name="tc_help_farmerYards_2" text="Isäntä tai ylläpitäjä voi merkitä viljelysmaan maanviljelijän pihaksi tai sulkea sellaisen pois pelin sisäisen kartan ruudusta. Pihan keskipisteen merkki (rakennusvalikko) määrittää, missä pihan keskipiste todella on. Pihakoneiden paikat (kahdessa koossa) merkitsevät, mistä maanviljelijän koneet ja perävaunut tulevat ulos: kone menee vapaaseen paikkaan, johon se mahtuu ennen muita, joten sijoita ne paikkaan, johon traktorilla pääsee." />
 		<text name="tc_help_farmerYards_3_title" text="Pukeutuminen" />
@@ -3041,6 +3124,10 @@
 		<text name="tc_help_yardJobs_3" text="Maanviljelijän kuljettaja on liikkeellä ja heidän perävaununsa seisoo täynnä pihalla pienen ympyrän alla kartallasi (myyntipisteelläkin on sellainen). Tuo traktori, vie se nimettyyn myyntipisteeseen ja kaada se. Sinulle maksetaan kuljetuksesta; sadon rahat ovat sinun. Kadonneesta kuormasta vaaditaan korvausta." />
 		<text name="tc_help_yardJobs_4_title" text="Hätätankkaus" />
 		<text name="tc_help_yardJobs_4" text="Maanviljelijän kone on loppunut pellolla. Tuo dieseliä omista varastoistasi, miten haluat, ja tankkaa se tänään. He maksavat dieselin ja vaivannäön." />
+		<text name="tc_help_yardJobs_5_title" text="Paalien mainostaminen" />
+		<text name="tc_help_yardJobs_5" text="Onko sinulla enemmän olki-, heinä- tai säilörehupaaleja kuin tarvitset? Mainosta niitä Tarvikkeet-välilehden Paalit-näkymästä: valitse määrä ja kuukaudet ja maksa pieni maksu. Mainoksen ollessa voimassa viljelijät, joiden eläimet käyttävät niitä paaleja, vastaavat saapuneisiin, kukin pyytäen osan, toimitettuna heidän pihalleen kuten yllä, kunnes mainostamasi on mennyt. He maksavat sen, minkä paalipulassa oleva viljelijä maksaa, eivät koskaan enempää kuin kaupan paalihinta. Myös viljelijä, jolla ei ole pihaa, voi vastata, kun minkään viljelijän piha ei ota niitä paaleja: silloin ne lasketaan maahan hänen peltonsa reunaan ilman kurottajaa, joten tuo omat koneet purkamiseen." />
+		<text name="tc_help_yardJobs_6_title" text="Toimitussopimukset" />
+		<text name="tc_help_yardJobs_6" text="Paalitoimitukseesi tyytyväinen viljelijä voi pyytää sinua toimittamaan säännöllisesti: tietty määrä paaleja kerrallaan, heinää joka vuosi heinä- ja elokuussa, olkea elokuusta lokakuuhun, säilörehua kolmen kuukauden välein (eteläisen pallonpuoliskon kartalla samoina vuodenaikoina), hintaan, joka sovitaan hyväksyessäsi. Kun toimitus on ajankohtainen, se näkyy jo hyväksyttynä työnä muistutuksen kera, ja alue merkitään kuten ennenkin: toimita ennen noiden kuukausien loppua. Väliin jäänyt toimitus maksaa sinulle viljelijän silmissä kuten mikä tahansa työ, ja kaksi päättää sopimuksen; jokainen pidetty toimitus ansaitsee hänen hyvän tahtonsa. Sopimuksesi löytyvät Tarvikkeet-välilehden Paalit-näkymästä, jossa voit perua sopimuksen, vaikka viljelijä ei sen jälkeen ajattele sinusta yhtä hyvin. Jos viljelijän kurottaja on poissa, paalit menevät silti hänen pihaansa, vain ilman sitä; jos pihaa ei voi käyttää, jonkin hänen peltonsa reunalle. Kummassakin tapauksessa tuo oma kalusto purkamiseen. Hyväksyessäsi valitset, montako paalia kuhunkin toimitukseen tulee; litrahinnan päättää viljelijä. Useimmat viljelijät tarjoutuvat jatkamaan, kun sopimus on pidetty loppuun asti." />
 		<text name="tc_help_cat_show" text="Maatalousnäyttely" />
 		<text name="tc_help_show_title" text="Maakuntanäyttely" />
 		<text name="tc_help_show_1" text="Joka vuosi, loppukesästä sadonkorjuun jälkeen, maanviljelijä isännöi maallaan maakuntanäyttelyä: karjakasvatuskursseja nurmikentällä ja kyntökilpailua viereisellä sängellä (jos pellot ovat pieniä, toisella lähellä olevalla pellolla; Näytä-välilehti nimeää sen, ja jokainen palsta on kartalla kyseisenä päivänä), kaikki yhtenä päivänä. Näyttelyistä ilmoitetaan kaksi tai kolme kuukautta etukäteen Saapuneet-kansiossa, ja muistutus lähetetään viikkoa ennen ja toinen samana päivänä. Alueella on kylttejä kuukausi ennen ja paikka on merkitty kartalle. Huutokauppaa ja näyttelyä ei ole koskaan samaan aikaan." />

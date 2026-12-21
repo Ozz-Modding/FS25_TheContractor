@@ -230,6 +230,18 @@ TheContractorSettings.DEFINITIONS.showVergeGuide = {
     default = 2
 }
 
+-- Whether farmers' yards' animals (239, TheContractorYardHerds) are shown
+-- on this machine: a display preference for slow machines, so a local item,
+-- on by default. Off shows none here; the barns are filled all the same.
+TheContractorSettings.DEFINITIONS.showFarmerAnimals = {
+    values = { true, false },
+    strings = { g_i18n:getText("ui_on"), g_i18n:getText("ui_off") },
+    default = 1,
+    onChanged = function()
+        TheContractorYardHerds.refresh()
+    end
+}
+
 -- The colour of the job circles on the map (TCJobHotspots). A display
 -- preference, so a local item. Saved as the option's number, so a new
 -- colour goes on the end (plus a TCJobHotspots.COLOURS entry and a
@@ -263,7 +275,8 @@ end
 -- and kept in LOCAL_FILENAME in this machine's modSettings folder rather
 -- than the savegame. Adding one: a DEFINITIONS entry, its id here and the
 -- same two l10n keys.
-TheContractorSettings.LOCAL_ITEMS = { "showParkingSlots", "jobProgressBars", "showVergeGuide", "mapCircleColour" }
+TheContractorSettings.LOCAL_ITEMS = { "showParkingSlots", "jobProgressBars", "showVergeGuide", "mapCircleColour",
+    "showFarmerAnimals" }
 TheContractorSettings.LOCAL_FILENAME = "localSettings.xml"
 TheContractorSettings.LOCAL_SAVE_KEY = "TheContractorLocal"
 

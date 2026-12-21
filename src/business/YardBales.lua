@@ -54,10 +54,39 @@
 -- area stay the player's.
 --
 -- Pay: the litres asked for at the fill type's price (a vanilla price,
--- already EconomyScale's, so divided back to base) times PRICE_FACTOR, plus
+-- already EconomyScale's, so divided back to base) times PRICE_FACTOR, never
+-- more than SHOP_CAP_SHARE of the shop's own price for those bales (231), plus
 -- CALL_OUT_FEE (base, scaled live as job prices are); the excess at the
 -- same rate per litre. Reputation is per bale asked for (reputationPerItem
 -- on job.workTotal), through quality as any player-driven job.
+--
+-- 233: the farm's bale adverts (BaleAdverts) bring replies of their own
+-- (ADVERT_EVENT_TYPE, "saw your ad"): ADVERT_RATE_PER_PERIOD a month for
+-- each advert running, one open reply per advert, never more than's still
+-- advertised (pickAdvertBales), from a farmer whose yard's husbandries take
+-- it (232) unless no farmer's yard does, and who hasn't bought from an
+-- advert in BaleAdverts' BUY_GAP_PERIODS. The same job, priced the same;
+-- yard.advert marks it, and accepting it takes its bales off the advert.
+-- 124's own calls carry on beside them, one at a time as before, and
+-- neither counts the other's open orders: only a farmer's one job at a time
+-- and the bales already asked for (getAvailableHoldings) are shared.
+--
+-- 234: a farmer with no yard can answer an advert too, when no farmer's
+-- yard takes the bales (they've no husbandry to read): the bales go on the
+-- ground at the edge of one of their fields instead (yard.fieldDrop, the
+-- job's field). The field is one of theirs no player owns, not protected
+-- (Jobs:isFieldProtected: no live job, no day out) and usable for its crop
+-- (156's isUsableField, asked at the pick and again as the offer's made);
+-- the area is DROP_WIDTH x DROP_LENGTH on the headland (TCJoyriderRuts'
+-- dump site plan at FieldBreakdowns' edge depth). There's no telehandler
+-- (the offer says so, and the job details): the player unloads with their
+-- own kit. Its ground is cleared for the crop as the job's accepted, never
+-- at the offer (TCSiteClearance.paintMachineSite: a growing crop flattened,
+-- a ripe one cut, with a run in). Everything else is the yard's.
+--
+-- 236: a farmer pleased with a delivery may ask for a supply agreement
+-- (BaleSupply): its deliveries are this same job (createOrderJob, its
+-- yard.supplyId the agreement's), made already accepted in their season.
 --
 -- State: job.yardDelivery, with the job. The markings are this machine's
 -- own (markings), never saved.
@@ -66,10 +95,23 @@ TheContractorYardBales = {}
 TheContractorYardBales_mt = Class(TheContractorYardBales)
 
 TheContractorYardBales.EVENT_TYPE = "yardBales"
+-- 233: a reply to the farm's bale advert (BaleAdverts): the same offer and
+-- job, its own odds and wording.
+TheContractorYardBales.ADVERT_EVENT_TYPE = "yardBalesAdvert"
 TheContractorYardBales.JOB_TYPE = "yardBales"
 TheContractorYardBales.MESSAGE_KIND = "yardBales"
+-- Why an order couldn't be made (createOrderJob), for the log and console.
+TheContractorYardBales.ORDER_PROBLEM = {
+    NO_FARMER = "noFarmer",
+    NO_YARD = "noYard",
+    KIT_OUT = "kitOut",
+    NO_ROOM = "noRoom",
+    NO_FIELD = "noField",
+    BUSY = "busy",
+}
 -- 112: the offer is signed by the farmer (getCustomerNamedArgs).
-TheContractorYardBales.NAMED_BODY_KEYS = { tc_yardBales_offerBody = true }
+TheContractorYardBales.NAMED_BODY_KEYS = { tc_yardBales_offerBody = true, tc_yardBales_advertBody = true,
+    tc_yardBales_fieldAdvertBody = true }
 
 -- Straw, hay and silage. A wrapped grass bale is only silage once it's
 -- fermented (vanilla changes its fill type then), so one still fermenting
@@ -84,6 +126,8 @@ TheContractorYardBales.RATE_PER_PERIOD = 0.5
 TheContractorYardBales.WINTER_FACTOR = 2
 TheContractorYardBales.COOLDOWN_PERIODS = 0
 TheContractorYardBales.TRIGGER_HOURS = { 8, 15 }
+-- 233: replies a month for each advert running (one open reply per advert).
+TheContractorYardBales.ADVERT_RATE_PER_PERIOD = 2
 
 -- How many bales: ASK_SHARE (a range) of those held of the commonest size,
 -- MIN_BALES to MAX_BALES. A bale's size is its litres to SIZE_STEP.
@@ -98,6 +142,10 @@ TheContractorYardBales.DUE_DAYS = { 2, 3 }
 -- Pay: the sell price times this, plus the call-out fee (base, pay).
 TheContractorYardBales.PRICE_FACTOR = 1.2
 TheContractorYardBales.CALL_OUT_FEE = 250
+-- 231: never more than this share of the shop's price for the bales (its
+-- store items in SHOP_CATEGORY).
+TheContractorYardBales.SHOP_CAP_SHARE = 0.95
+TheContractorYardBales.SHOP_CATEGORY = "BALES"
 
 -- The drop area (metres), checked every AREA_STEP; the telehandler stands
 -- KIT_GAP to one side of it.
@@ -134,6 +182,8 @@ function TheContractorYardBales.new()
 
     self.countMs = 0
     self.markingMs = TheContractorYardBales.MARKING_CHECK_MS
+    -- 231: the shop's bales are read again each load (getShopBales).
+    TheContractorYardBales.shopBales = nil
 
     return self
 end
@@ -159,6 +209,34 @@ function TheContractorYardBales:register(randomEvents, inbox)
             details = "[straw|hay|silage] [farmer]",
             prepareTrigger = function(farmId, details)
                 return self:prepareTrigger(details)
+            end,
+            clearTrigger = function()
+                self.forcedFillTypeName = nil
+                self.forcedFarmerId = nil
+            end,
+        },
+    })
+
+    -- 233: replies to the farm's bale advert.
+    randomEvents:registerEventType(TheContractorYardBales.ADVERT_EVENT_TYPE, {
+        l10nKey = "tc_yardBales_advertEventName",
+        cooldownPeriods = TheContractorYardBales.COOLDOWN_PERIODS,
+        triggerHours = TheContractorYardBales.TRIGGER_HOURS,
+        ratePerPeriod = function(farmId)
+            return TheContractorYardBales.getAdvertRate(farmId)
+        end,
+        canTrigger = function(farmId)
+            return self:pickAdvertRequest(farmId)
+        end,
+        stages = {
+            { key = "asked", run = function(incident)
+                return self:onAsked(incident)
+            end },
+        },
+        console = {
+            details = "[straw|hay|silage] [farmer]",
+            prepareTrigger = function(farmId, details)
+                return self:prepareTrigger(details, TheContractorYardBales.ADVERT_EVENT_TYPE)
             end,
             clearTrigger = function()
                 self.forcedFillTypeName = nil
@@ -198,6 +276,18 @@ function TheContractorYardBales.getFillTypeTitle(yard)
     return fillTypeIndex ~= nil and g_fillTypeManager:getFillTypeTitleByIndex(fillTypeIndex) or yard.fillTypeName
 end
 
+-- 234: whether the bales go to the edge of a field, not a yard (no
+-- telehandler).
+function TheContractorYardBales.isFieldDrop(yard)
+    return yard ~= nil and yard.fieldDrop == true
+end
+
+-- Whether the farmer's telehandler and fork come out for it: not at a
+-- field's edge (234), nor (236) a supply delivery made while they were away.
+function TheContractorYardBales.hasKit(yard)
+    return yard ~= nil and yard.fieldDrop ~= true and yard.noKit ~= true
+end
+
 -- Whether a point is in the area (its centre, heading and size).
 function TheContractorYardBales.isInArea(area, x, z)
     local dx, dz = x - area.x, z - area.z
@@ -207,26 +297,38 @@ function TheContractorYardBales.isInArea(area, x, z)
     return math.abs(across) <= area.width * 0.5 and math.abs(along) <= area.length * 0.5
 end
 
--- The farm's open (not finished) yard bale jobs, and the farmers asking
--- (126: or with a load of theirs to sell on, 230: or silage for their
--- bunker: one job in a yard at a time).
+-- The farms with an open (not finished) yard bale job of 124's own, the
+-- farmers asking (126: or with a load of theirs to sell on, 237: or
+-- pallets, 230: or silage
+-- for their bunker: one job in a yard at a time), and (233) the open
+-- replies to adverts: replies[farmId][fillTypeName] = true. 236: a supply
+-- agreement's delivery is neither 124's call nor a reply, so it only keeps
+-- its farmer busy.
 function TheContractorYardBales.getOpenJobs()
-    local farms, farmers = {}, {}
+    local farms, farmers, replies = {}, {}, {}
     local jobs = g_currentMission.TheContractor.Jobs
     for farmId, farmJobs in pairs(jobs.jobsByFarm) do
         for _, job in pairs(farmJobs) do
             if job.yardDelivery ~= nil and not job:isTerminal() then
-                farms[farmId] = true
+                if job.yardDelivery.advert then
+                    replies[farmId] = replies[farmId] or {}
+                    replies[farmId][job.yardDelivery.fillTypeName] = true
+                elseif job.yardDelivery.supplyId == nil then
+                    farms[farmId] = true
+                end
                 farmers[job.yardDelivery.farmerId or 0] = true
             elseif job.yardHaul ~= nil and not job:isTerminal() then
                 farmers[job.yardHaul.farmerId or 0] = true
+            elseif job.yardPallets ~= nil and not job:isTerminal() then
+                -- 237: or their pallets to sell.
+                farmers[job.yardPallets.farmerId or 0] = true
             elseif job.silage ~= nil and not job:isTerminal() then
                 -- 230: or grass for their bunker.
                 farmers[job.customerId or 0] = true
             end
         end
     end
-    return farms, farmers
+    return farms, farmers, replies
 end
 
 -- What the farm's paid for the litres over (yard.excessLiters), at today's
@@ -370,13 +472,31 @@ function TheContractorYardBales.addLooseBales(holdings, farmId)
     end
 end
 
+-- 233: on a client, where vanilla keeps only the storage's objectInfos
+-- (each a count of identical bales and one bale's attributes), those.
+local function addStoredBaleInfos(holdings, spec)
+    for _, info in ipairs(spec.objectInfos or {}) do
+        local object = info.objects ~= nil and info.objects[1] or nil
+        local attributes = object ~= nil and object.baleAttributes or nil
+        if attributes ~= nil then
+            for _ = 1, info.numObjects or 0 do
+                TheContractorYardBales.addBale(holdings, attributes.fillType, attributes.fillLevel,
+                    attributes.isFermenting)
+            end
+        end
+    end
+end
+
 -- The bales in the farm's bale storages into holdings: each stored object's
 -- baleAttributes, or its baleObject when it's kept live.
 function TheContractorYardBales.addStoredBales(holdings, farmId)
     local placeableSystem = g_currentMission.placeableSystem
+    local isServer = g_currentMission.getIsServer == nil or g_currentMission:getIsServer()
     for _, placeable in ipairs(placeableSystem ~= nil and placeableSystem.placeables or {}) do
         local spec = placeable.spec_objectStorage
-        if spec ~= nil and spec.storedObjects ~= nil and getOwner(placeable) == farmId then
+        if spec ~= nil and not isServer and getOwner(placeable) == farmId then
+            addStoredBaleInfos(holdings, spec)
+        elseif spec ~= nil and spec.storedObjects ~= nil and getOwner(placeable) == farmId then
             for _, object in ipairs(spec.storedObjects) do
                 local attributes = object.baleAttributes
                 local live = object.baleObject
@@ -396,6 +516,25 @@ function TheContractorYardBales.getHoldings(farmId)
     local holdings = TheContractorYardBales.newHoldings()
     TheContractorYardBales.addLooseBales(holdings, farmId)
     TheContractorYardBales.addStoredBales(holdings, farmId)
+    return holdings
+end
+
+-- 233: the farm's holdings less the bales its open yard bale jobs (offered
+-- or taken on, 124's or an advert's) still ask for, so two orders never
+-- ask for the same bales. fillTypeIndex -> size -> count.
+function TheContractorYardBales.getAvailableHoldings(farmId)
+    local holdings = TheContractorYardBales.getHoldings(farmId)
+    local jobs = g_currentMission.TheContractor.Jobs
+    for _, job in pairs(jobs.jobsByFarm[farmId] or {}) do
+        local yard = job.yardDelivery
+        if yard ~= nil and not job:isTerminal() then
+            local sizes = holdings[g_fillTypeManager:getFillTypeIndexByName(yard.fillTypeName) or -1]
+            local asked = math.max(0, (yard.baleCount or 0) - (yard.takenBales or 0))
+            if sizes ~= nil and sizes[yard.baleSize] ~= nil then
+                sizes[yard.baleSize] = math.max(0, sizes[yard.baleSize] - asked)
+            end
+        end
+    end
     return holdings
 end
 
@@ -478,22 +617,136 @@ function TheContractorYardBales.getKit(farmer)
     return nil
 end
 
+-- 233: whether any farmer's yard (no player's, 108) has a husbandry that
+-- takes a fill type (232). A map's barns can be decoration, or stand in a
+-- yard no farmer lives at: then whoever wants it can't be told by their
+-- husbandries.
+function TheContractorYardBales.isTakenByAnyFarmer(fillTypeIndex)
+    local tc = g_currentMission.TheContractor
+    if tc.Yards == nil then
+        return false
+    end
+    for _, farmer in ipairs(tc.Farmers:getFarmers()) do
+        local yardFarmlandId = not farmer.isOfficial and TheContractorFieldBreakdowns.getUsableYard(farmer) or nil
+        if yardFarmlandId ~= nil and tc.Yards:getYardUses(yardFarmlandId).takes[fillTypeIndex] then
+            return true
+        end
+    end
+    return false
+end
+
 -- The farmers who could ask: a yard no player owns, not asking any farm
 -- already, the kit free, not fallen out with the farm. { { farmer, weight } }.
-function TheContractorYardBales:getCandidateFarmers(farmId)
+-- 233: with an advert's fill type, only farmers whose yard's husbandries
+-- take it (232), unless no farmer's yard takes it at all, and who haven't
+-- bought from an advert lately (BaleAdverts:isFarmerStocked). 234: when no
+-- farmer's yard takes it, a farmer with no yard but a field to drop the
+-- bales on answers too.
+function TheContractorYardBales:getCandidateFarmers(farmId, advertFillTypeIndex)
     local tc = g_currentMission.TheContractor
-    local _, openFarmers = TheContractorYardBales.getOpenJobs()
+    local Y = TheContractorYardBales
+    local _, openFarmers = Y.getOpenJobs()
+    local yards = tc.Yards
+    local byHusbandry = advertFillTypeIndex ~= nil and Y.isTakenByAnyFarmer(advertFillTypeIndex)
+    local adverts = advertFillTypeIndex ~= nil and tc.BaleAdverts or nil
     local candidates = {}
     for _, farmer in ipairs(tc.Farmers:getFarmers()) do
         local weight = tc.Relationships:getOfferWeight(farmId, farmer.id)
         if (self.forcedFarmerId == nil or self.forcedFarmerId == farmer.id) and not farmer.isOfficial and
                 weight > 0 and not openFarmers[farmer.id] and #(farmer.farmlandIds or {}) > 0 and
-                TheContractorFieldBreakdowns.getUsableYard(farmer) ~= nil and
-                TheContractorYardBales.getKit(farmer) ~= nil then
-            table.insert(candidates, { farmer = farmer, weight = weight })
+                not (adverts ~= nil and adverts:isFarmerStocked(farmer.id)) then
+            local yardFarmlandId = TheContractorFieldBreakdowns.getUsableYard(farmer)
+            local wants
+            if yardFarmlandId ~= nil then
+                wants = (not byHusbandry or yards:getYardUses(yardFarmlandId).takes[advertFillTypeIndex]) and
+                    Y.getKit(farmer) ~= nil
+            else
+                wants = advertFillTypeIndex ~= nil and not byHusbandry and #Y.getDropFields(farmer) > 0
+            end
+            if wants then
+                table.insert(candidates, { farmer = farmer, weight = weight })
+            end
         end
     end
     return candidates
+end
+
+-- 236: whether a field's free for an agreed delivery's drop: protected
+-- (Jobs:isFieldProtected) only by yard jobs, which name the field to say
+-- where the yard is (124) and do nothing on it. A job working it, a day out
+-- or a job's grace period still rules it out.
+function TheContractorYardBales.isFieldFreeForSupply(fieldId)
+    local tc = g_currentMission.TheContractor
+    if (tc.AuctionSite ~= nil and tc.AuctionSite:isFieldInUse(fieldId)) or
+            (tc.PublicEvents ~= nil and tc.PublicEvents:isFieldInUse(fieldId)) then
+        return false
+    end
+    for _, job in pairs(tc.Jobs.graceJobs or {}) do
+        if job.fieldId == fieldId then
+            return false
+        end
+    end
+    for _, farmJobs in pairs(tc.Jobs.jobsByFarm) do
+        for _, job in pairs(farmJobs) do
+            if job.fieldId == fieldId and not job:isTerminal() and job.auctionId == nil and job.lotInspection == nil and
+                    job.verge == nil and not (job:isYardJob() and not job:isFieldDrop()) then
+                return false
+            end
+        end
+    end
+    return true
+end
+
+-- 234: a farmer's fields bales can be dropped on: their farmland, no
+-- player's, not protected (no live job, no day out), usable for its crop.
+-- 236: forSupply, an agreed delivery's, which a yard job's hold doesn't stop
+-- (isFieldFreeForSupply).
+function TheContractorYardBales.getDropFields(farmer, forSupply)
+    local held = {}
+    for _, farmlandId in ipairs(farmer.farmlandIds or {}) do
+        held[farmlandId] = true
+    end
+    local jobs = g_currentMission.TheContractor.Jobs
+    local fields = {}
+    for _, field in ipairs(g_fieldManager:getFields()) do
+        local farmland = field.getFarmland ~= nil and field:getFarmland() or nil
+        local free = nil
+        if forSupply then
+            free = TheContractorYardBales.isFieldFreeForSupply(field:getId())
+        else
+            free = not jobs:isFieldProtected(field:getId())
+        end
+        if farmland ~= nil and held[farmland:getId()] and field:getOwner() == FarmlandManager.NO_OWNER_FARM_ID and
+                free and TCSiteClearance.isUsableField(field) then
+            table.insert(fields, field)
+        end
+    end
+    return fields
+end
+
+-- 234: the drop area on one of the farmer's drop fields (in random order),
+-- on the headland facing in: { field, x, z, rotY, width, length }, or nil.
+-- forSupply as getDropFields.
+function TheContractorYardBales.pickFieldDrop(farmer, random, forSupply)
+    local Y = TheContractorYardBales
+    local fields = Y.getDropFields(farmer, forSupply)
+    for i = #fields, 2, -1 do
+        local j = math.min(i, math.floor(random() * i) + 1)
+        fields[i], fields[j] = fields[j], fields[i]
+    end
+    local depth = TheContractorFieldBreakdowns.getEdgeDepth({ width = Y.DROP_WIDTH, length = Y.DROP_LENGTH })
+    for _, field in ipairs(fields) do
+        local gateX, gateZ = nil, nil
+        if field.getTeleportPosition ~= nil then
+            gateX, gateZ = field:getTeleportPosition()
+        end
+        local site = TCJoyriderRuts.planDumpSite(TCJoyriderRuts.getFieldBoundary(field), gateX, gateZ, random, depth)
+        if site ~= nil then
+            return { field = field, x = site.x, z = site.z, rotY = site.heading, width = Y.DROP_WIDTH,
+                length = Y.DROP_LENGTH }
+        end
+    end
+    return nil
 end
 
 function TheContractorYardBales.pickWeighted(candidates, random)
@@ -519,7 +772,8 @@ function TheContractorYardBales:pickRequest(farmId)
     end
     local forced = self.forcedFillTypeName ~= nil and g_fillTypeManager:getFillTypeIndexByName(self.forcedFillTypeName)
         or nil
-    local request = TheContractorYardBales.pickBales(TheContractorYardBales.getHoldings(farmId), forced, math.random)
+    local request = TheContractorYardBales.pickBales(TheContractorYardBales.getAvailableHoldings(farmId), forced,
+        math.random)
     if request == nil then
         return nil
     end
@@ -535,8 +789,81 @@ function TheContractorYardBales:pickRequest(farmId)
     }
 end
 
+-- 233: replies a month to the farm's adverts: so many for each, none
+-- without one.
+function TheContractorYardBales.getAdvertRate(farmId)
+    local adverts = g_currentMission.TheContractor.BaleAdverts
+    if adverts == nil then
+        return 0
+    end
+    return TheContractorYardBales.ADVERT_RATE_PER_PERIOD * #adverts:getAdverts(farmId)
+end
+
+-- 233: what a reply to an advert of advertised bales asks for, from the
+-- farm's bales of that fill type (sizes: size -> count): { baleSize,
+-- baleCount, liters }, or nil. The commonest size, ASK_SHARE of what's
+-- advertised, MIN_BALES to MAX_BALES (fewer when less is advertised), never
+-- more than's advertised or held of that size.
+function TheContractorYardBales.pickAdvertBales(sizes, advertised, random)
+    local Y = TheContractorYardBales
+    local size, count = Y.getCommonestSize(sizes)
+    advertised = advertised or 0
+    local minimum = math.min(Y.MIN_BALES, advertised)
+    if size == nil or advertised <= 0 or count < minimum then
+        return nil
+    end
+    local share = Y.ASK_SHARE[1] + random() * (Y.ASK_SHARE[2] - Y.ASK_SHARE[1])
+    local baleCount = math.floor(advertised * share + 0.5)
+    baleCount = math.max(minimum, math.min(baleCount, Y.MAX_BALES, count, advertised))
+    return { baleSize = size, baleCount = baleCount, liters = baleCount * size }
+end
+
+-- 233's canTrigger: a reply to one of the farm's adverts (forcedFillTypeName's,
+-- or any in random order) with no reply open: { farmerId, fillTypeName,
+-- baleSize, baleCount, advert, fieldDrop (234) }, or nil.
+function TheContractorYardBales:pickAdvertRequest(farmId)
+    local tc = g_currentMission.TheContractor
+    if tc.BaleAdverts == nil then
+        return nil
+    end
+    local _, _, replies = TheContractorYardBales.getOpenJobs()
+    local openReplies = replies[farmId] or {}
+    local adverts = {}
+    for _, advert in ipairs(tc.BaleAdverts:getAdverts(farmId)) do
+        if (self.forcedFillTypeName == nil or self.forcedFillTypeName == advert.fillTypeName) and
+                not openReplies[advert.fillTypeName] then
+            table.insert(adverts, advert)
+        end
+    end
+    for i = #adverts, 2, -1 do
+        local j = math.random(i)
+        adverts[i], adverts[j] = adverts[j], adverts[i]
+    end
+    local holdings = TheContractorYardBales.getAvailableHoldings(farmId)
+    for _, advert in ipairs(adverts) do
+        local fillTypeIndex = g_fillTypeManager:getFillTypeIndexByName(advert.fillTypeName)
+        local request = fillTypeIndex ~= nil and
+            TheContractorYardBales.pickAdvertBales(holdings[fillTypeIndex], advert.baleCount, math.random) or nil
+        local farmer = request ~= nil and
+            TheContractorYardBales.pickWeighted(self:getCandidateFarmers(farmId, fillTypeIndex), math.random) or nil
+        if farmer ~= nil then
+            return {
+                farmerId = farmer.id,
+                fillTypeName = advert.fillTypeName,
+                baleSize = request.baleSize,
+                baleCount = request.baleCount,
+                advert = true,
+                -- 234: a farmer with no yard: the edge of a field.
+                fieldDrop = TheContractorFieldBreakdowns.getUsableYard(farmer) == nil or nil,
+            }
+        end
+    end
+    return nil
+end
+
 -- The console's details: [straw|hay|silage] [farmer id or full name].
-function TheContractorYardBales:prepareTrigger(details)
+-- eventType is the one being triggered (its usage line).
+function TheContractorYardBales:prepareTrigger(details, eventType)
     local rest = {}
     for i, detail in ipairs(details) do
         local lower = string.lower(detail)
@@ -558,7 +885,8 @@ function TheContractorYardBales:prepareTrigger(details)
         end
     end
     self.forcedFillTypeName = nil
-    return "Usage: tcEvent trigger yardBales [straw|hay|silage] [farmer id or name] (tcFarmer list)"
+    return "Usage: tcEvent trigger " .. (eventType or TheContractorYardBales.EVENT_TYPE) ..
+        " [straw|hay|silage] [farmer id or name] (tcFarmer list)"
 end
 
 -- The drop area (server) -----------------------------------------------------------------
@@ -585,9 +913,11 @@ end
 -- Where the area and the telehandler go: { x, z, rotY, width, length,
 -- kitX, kitZ, kitRotY }, or nil. Each of the yard's synced spots in random
 -- order (and the yard's middle) as the area's centre, facing the middle,
--- with the kit's footprint (a model, with its attachment) to either side.
--- isOpen is TheContractorYards.isOpenGround (replaced in the tests).
-function TheContractorYardBales.pickDropArea(farmlandId, footprint, random, isOpen)
+-- with the kit's footprint (a model, with its attachment) to either side
+-- (236: nil, no kit, so only the area's room is needed). isOpen is
+-- TheContractorYards.isOpenGround (replaced in the tests). size (237's
+-- pallets: { width, length }) in place of DROP_WIDTH x DROP_LENGTH.
+function TheContractorYardBales.pickDropArea(farmlandId, footprint, random, isOpen, size)
     local Y = TheContractorYardBales
     isOpen = isOpen or TheContractorYards.isOpenGround
     local entry = g_currentMission.TheContractor.Yards:getSpots(farmlandId)
@@ -604,11 +934,14 @@ function TheContractorYardBales.pickDropArea(farmlandId, footprint, random, isOp
     end
     table.insert(centres, { x = entry.x, z = entry.z })
 
-    local width, length = Y.DROP_WIDTH, Y.DROP_LENGTH
+    local width = size ~= nil and size.width or Y.DROP_WIDTH
+    local length = size ~= nil and size.length or Y.DROP_LENGTH
     for _, centre in ipairs(centres) do
         local dx, dz = entry.x - centre.x, entry.z - centre.z
         local rotY = (dx * dx + dz * dz > 0.01) and MathUtil.getYRotationFromDirection(dx, dz) or 0
-        if Y.isRectOpen(farmlandId, centre.x, centre.z, rotY, width, length, isOpen) then
+        if Y.isRectOpen(farmlandId, centre.x, centre.z, rotY, width, length, isOpen) and footprint == nil then
+            return { x = centre.x, z = centre.z, rotY = rotY, width = width, length = length }
+        elseif Y.isRectOpen(farmlandId, centre.x, centre.z, rotY, width, length, isOpen) then
             local sinY, cosY = math.sin(rotY), math.cos(rotY)
             local offset = width * 0.5 + Y.KIT_GAP + footprint.width * 0.5
             for _, side in ipairs({ 1, -1 }) do
@@ -646,13 +979,87 @@ end
 
 -- Pricing (server) ----------------------------------------------------------------------
 
+-- A shop bale's store item (a multipleItemPurchase of bales, not pallets):
+-- { fillTypeIndex, liters } for one bale (the default amount's price is
+-- one bale's, the fill unit's capacity its litres), or nil.
+function TheContractorYardBales.readShopBale(storeItem)
+    local filename = storeItem ~= nil and storeItem.xmlFilename or nil
+    if filename == nil or loadXMLFile == nil then
+        return nil
+    end
+    local xmlFile = loadXMLFile("tcShopBale", filename)
+    if xmlFile == nil or xmlFile == 0 then
+        return nil
+    end
+    local result = nil
+    local fillTypeName = getXMLString(xmlFile, "vehicle.multipleItemPurchase#fillType")
+    local isVehicle = getXMLBool(xmlFile, "vehicle.multipleItemPurchase#isVehicle")
+    local liters = getXMLFloat(xmlFile,
+        "vehicle.fillUnit.fillUnitConfigurations.fillUnitConfiguration(0).fillUnits.fillUnit(0)#capacity")
+    local fillTypeIndex = fillTypeName ~= nil and g_fillTypeManager:getFillTypeIndexByName(fillTypeName) or nil
+    if fillTypeIndex ~= nil and isVehicle ~= true and liters ~= nil and liters > 0 then
+        result = { fillTypeIndex = fillTypeIndex, liters = liters }
+    end
+    delete(xmlFile)
+    return result
+end
+
+-- The shop's store items for bales (category BALES), read once a load:
+-- { { storeItem, fillTypeIndex, liters } }.
+function TheContractorYardBales.getShopBales()
+    if TheContractorYardBales.shopBales ~= nil then
+        return TheContractorYardBales.shopBales
+    end
+    local shopBales = {}
+    local items = g_storeManager ~= nil and g_storeManager.getItems ~= nil and g_storeManager:getItems() or {}
+    for _, storeItem in ipairs(items) do
+        if storeItem.categoryName == TheContractorYardBales.SHOP_CATEGORY then
+            local bale = TheContractorYardBales.readShopBale(storeItem)
+            if bale ~= nil then
+                bale.storeItem = storeItem
+                table.insert(shopBales, bale)
+            end
+        end
+    end
+    TheContractorYardBales.shopBales = shopBales
+    return shopBales
+end
+
+-- The shop's cheapest price per litre for a fill type's bales (vanilla's
+-- getBuyPrice, already EconomyScale's), or nil when the shop sells none, so
+-- a map's or a mod's own shop bales count.
+function TheContractorYardBales.getShopPricePerLiter(fillTypeIndex)
+    local economyManager = g_currentMission.economyManager
+    local best = nil
+    for _, bale in ipairs(TheContractorYardBales.getShopBales()) do
+        if bale.fillTypeIndex == fillTypeIndex then
+            local price = economyManager ~= nil and economyManager.getBuyPrice ~= nil and
+                economyManager:getBuyPrice(bale.storeItem) or bale.storeItem.price
+            if type(price) == "number" and price > 0 then
+                local perLiter = price / bale.liters
+                if best == nil or perLiter < best then
+                    best = perLiter
+                end
+            end
+        end
+    end
+    return best
+end
+
 -- The job's rate per litre, as a base amount: the fill type's sell price
--- (vanilla's, EconomyScale's already, so divided back out) times
--- PRICE_FACTOR.
+-- times PRICE_FACTOR, capped (231) at SHOP_CAP_SHARE of the shop's own price
+-- for those bales, so buying shop bales to sell to a farmer never pays
+-- (on easy, 124's rate passes the shop's for straw and hay). Both are
+-- vanilla prices, EconomyScale's already, so divided back out.
 function TheContractorYardBales.getBasePricePerLiter(fillTypeIndex)
     local economyManager = g_currentMission.economyManager
     local price = economyManager ~= nil and economyManager:getPricePerLiter(fillTypeIndex) or 0
-    return price * TheContractorYardBales.PRICE_FACTOR / TCEconomyScale.getFactor()
+    price = price * TheContractorYardBales.PRICE_FACTOR
+    local shopPrice = TheContractorYardBales.getShopPricePerLiter(fillTypeIndex)
+    if shopPrice ~= nil then
+        price = math.min(price, shopPrice * TheContractorYardBales.SHOP_CAP_SHARE)
+    end
+    return price / TCEconomyScale.getFactor()
 end
 
 -- The job's base price: the litres at the rate, plus the call-out fee.
@@ -667,71 +1074,144 @@ function TheContractorYardBales:onAsked(incident)
     local Y = TheContractorYardBales
     local data = incident.data
     local farmer = tc.Farmers:getPerson(data.farmerId)
-    local yardFarmlandId = farmer ~= nil and not farmer.isOfficial and
-        TheContractorFieldBreakdowns.getUsableYard(farmer) or nil
-    local fillTypeIndex = g_fillTypeManager:getFillTypeIndexByName(data.fillTypeName)
-    local kit = yardFarmlandId ~= nil and Y.getKit(farmer) or nil
-    if kit == nil or fillTypeIndex == nil then
-        TCLog.info("TheContractor: farm %d incident %d: farmer #%s has no yard or no telehandler free for bales",
-            incident.farmId, incident.id, tostring(data.farmerId))
+    local job = self:createOrderJob(incident.farmId, farmer, data)
+    if job == nil then
+        TCLog.info("TheContractor: farm %d incident %d: no bale order for farmer #%s", incident.farmId, incident.id,
+            tostring(data.farmerId))
         return TheContractorRandomEvents.DONE
     end
-    local footprint = TheContractorFarmerFleet.getFootprint(kit.model, kit.attachment)
-    local area = Y.pickDropArea(yardFarmlandId, footprint, math.random)
-    local field = area ~= nil and Y.getNearestField(farmer, area.x, area.z) or nil
-    if field == nil then
-        TCLog.info("TheContractor: farm %d incident %d: no room for bales in farmer #%d's yard %d", incident.farmId,
-            incident.id, farmer.id, yardFarmlandId)
-        return TheContractorRandomEvents.DONE
+    local yard = job.yardDelivery
+    local args = { "$l10n_tc_yardBales_fill_" .. data.fillTypeName, data.baleCount, "$volume_" .. yard.liters }
+    local titleKey, bodyKey = "tc_yardBales_offerTitle", "tc_yardBales_offerBody"
+    if Y.isFieldDrop(yard) then
+        local field = g_fieldManager:getFieldById(job.fieldId)
+        table.insert(args, field ~= nil and field:getName() or tostring(job.fieldId))
+        titleKey, bodyKey = "tc_yardBales_advertTitle", "tc_yardBales_fieldAdvertBody"
+    elseif yard.advert then
+        titleKey, bodyKey = "tc_yardBales_advertTitle", "tc_yardBales_advertBody"
+    end
+    tc.Inbox:postMessage(incident.farmId, Y.MESSAGE_KIND, titleKey, bodyKey, args, nil,
+        { incidentId = incident.id, jobId = job.id })
+    return TheContractorRandomEvents.DONE
+end
+
+-- An order for a farmer's bales, made into a job (server): in their yard,
+-- with their kit, or (234, data.fieldDrop) at the edge of one of their
+-- fields. data: { fillTypeName, baleSize, baleCount, advert (233), fieldDrop,
+-- supplyId (236: a delivery under a supply agreement), pricePerLiter (236:
+-- the agreed rate; else today's), withoutKit (236: with the farmer's
+-- telehandler away, the yard order goes ahead without it, yard.noKit) }. Due deadlineDay, or DUE_DAYS from today.
+-- Returns the job, or nil and why not (ORDER_PROBLEM): no yard, the kit
+-- out (on another job or offer), no room in the yard, or no field to drop on.
+function TheContractorYardBales:createOrderJob(farmId, farmer, data, deadlineDay)
+    local Y = TheContractorYardBales
+    local P = Y.ORDER_PROBLEM
+    local fillTypeIndex = g_fillTypeManager:getFillTypeIndexByName(data.fillTypeName or "")
+    if farmer == nil or farmer.isOfficial or fillTypeIndex == nil then
+        return nil, P.NO_FARMER
+    end
+    local yard, fieldId = nil, nil
+    if data.fieldDrop then
+        local drop = Y.pickFieldDrop(farmer, math.random, data.supplyId ~= nil)
+        if drop == nil then
+            TCLog.info("TheContractor: farm %d: farmer #%d has no field to drop bales on", farmId, farmer.id)
+            return nil, P.NO_FIELD
+        end
+        fieldId = drop.field:getId()
+        yard = { fieldDrop = true, x = drop.x, z = drop.z, rotY = drop.rotY, width = drop.width,
+            length = drop.length }
+    else
+        local yardFarmlandId = TheContractorFieldBreakdowns.getUsableYard(farmer)
+        if yardFarmlandId == nil then
+            TCLog.info("TheContractor: farm %d: farmer #%d has no yard for bales", farmId, farmer.id)
+            return nil, P.NO_YARD
+        end
+        local kit = Y.getKit(farmer)
+        if kit == nil and not data.withoutKit then
+            TCLog.info("TheContractor: farm %d: farmer #%d's telehandler and bale fork aren't free (out, or held by another job or offer)",
+                farmId, farmer.id)
+            return nil, P.KIT_OUT
+        elseif kit == nil then
+            TCLog.info("TheContractor: farm %d: farmer #%d's telehandler and bale fork aren't free: the bales go in the yard without them",
+                farmId, farmer.id)
+        end
+        local footprint = kit ~= nil and TheContractorFarmerFleet.getFootprint(kit.model, kit.attachment) or nil
+        local area = Y.pickDropArea(yardFarmlandId, footprint, math.random)
+        local field = area ~= nil and Y.getNearestField(farmer, area.x, area.z) or nil
+        if field == nil then
+            TCLog.info("TheContractor: farm %d: no room for bales in farmer #%d's yard %d", farmId, farmer.id,
+                yardFarmlandId)
+            return nil, P.NO_ROOM
+        end
+        fieldId = field:getId()
+        yard = { yardFarmlandId = yardFarmlandId, x = area.x, z = area.z, rotY = area.rotY, width = area.width,
+            length = area.length }
+        if kit ~= nil then
+            yard.kitX, yard.kitZ, yard.kitRotY = area.kitX, area.kitZ, area.kitRotY
+            yard.machineId, yard.attachmentMachineId = kit.machine.id, kit.attachment.machineId
+        else
+            yard.noKit = true
+        end
     end
 
     local liters = data.baleCount * data.baleSize
-    local pricePerLiter = Y.getBasePricePerLiter(fillTypeIndex)
-    local yard = {
-        farmerId = farmer.id,
-        yardFarmlandId = yardFarmlandId,
-        fillTypeName = data.fillTypeName,
-        baleSize = data.baleSize,
-        baleCount = data.baleCount,
-        liters = liters,
-        pricePerLiter = pricePerLiter,
-        x = area.x,
-        z = area.z,
-        rotY = area.rotY,
-        width = area.width,
-        length = area.length,
-        kitX = area.kitX,
-        kitZ = area.kitZ,
-        kitRotY = area.kitRotY,
-        machineId = kit.machine.id,
-        attachmentMachineId = kit.attachment.machineId,
-    }
+    local pricePerLiter = data.pricePerLiter or Y.getBasePricePerLiter(fillTypeIndex)
+    yard.farmerId = farmer.id
+    yard.fillTypeName = data.fillTypeName
+    yard.baleSize = data.baleSize
+    yard.baleCount = data.baleCount
+    yard.liters = liters
+    yard.pricePerLiter = pricePerLiter
+    -- 233: answering the farm's advert.
+    yard.advert = data.advert == true or nil
+    -- 236: a delivery under a supply agreement.
+    yard.supplyId = data.supplyId
 
     local environment = g_currentMission.environment
-    local deadlineDay = environment.currentMonotonicDay + math.random(Y.DUE_DAYS[1], Y.DUE_DAYS[2])
-    local job = tc.Jobs:createJob(incident.farmId, Y.JOB_TYPE, field:getId(), 1,
+    deadlineDay = deadlineDay or environment.currentMonotonicDay + math.random(Y.DUE_DAYS[1], Y.DUE_DAYS[2])
+    local job = g_currentMission.TheContractor.Jobs:createJob(farmId, Y.JOB_TYPE, fieldId, 1,
         TCCalendar.getPeriodFromDay(deadlineDay), TCCalendar.getDayInPeriodFromDay(deadlineDay),
         Y.getBasePrice(liters, pricePerLiter), true, nil, deadlineDay, false, nil, nil, nil, nil, yard)
     if job == nil then
-        return TheContractorRandomEvents.DONE
+        return nil
     end
     -- Reputation is per bale asked for (JOB_TYPES' reputationPerItem).
     job.workTotal = data.baleCount
+    TCLog.info("TheContractor: farm %d job %d: farmer #%d asks for %d %s bales of %.0f l (%.0f l) %s, at %.0f, %.0f, for %.0f%s",
+        farmId, job.id, farmer.id, data.baleCount, data.fillTypeName, data.baleSize, liters,
+        yard.fieldDrop and ("on field " .. fieldId) or ("in yard " .. tostring(yard.yardFarmlandId)), yard.x, yard.z,
+        job:getPrice(), yard.supplyId ~= nil and (" (supply agreement " .. yard.supplyId .. ")") or "")
+    return job
+end
 
-    tc.Inbox:postMessage(incident.farmId, Y.MESSAGE_KIND, "tc_yardBales_offerTitle", "tc_yardBales_offerBody",
-        { "$l10n_tc_yardBales_fill_" .. data.fillTypeName, data.baleCount, "$volume_" .. liters }, nil,
-        { incidentId = incident.id, jobId = job.id })
-    TCLog.info("TheContractor: farm %d job %d: farmer #%d asks for %d %s bales of %.0f l (%.0f l) in yard %d, at %.0f, %.0f, for %.0f",
-        incident.farmId, job.id, farmer.id, data.baleCount, data.fillTypeName, data.baleSize, liters, yardFarmlandId,
-        area.x, area.z, job:getPrice())
-    return TheContractorRandomEvents.DONE
+-- 234: a field drop's ground cleared for its crop, as it's accepted (the
+-- crop may have grown since the offer: a crop too tall by now is left).
+function TheContractorYardBales.clearFieldDrop(job)
+    local yard = job.yardDelivery
+    local field = g_fieldManager:getFieldById(job.fieldId)
+    if field == nil then
+        return
+    end
+    TCSiteClearance.paintMachineSite(field, yard.x, yard.z, yard.rotY or 0, yard.width or 0, yard.length or 0,
+        math.random)
 end
 
 -- The farmer's kit (server) ---------------------------------------------------------------
 
 -- Jobs:onJobAccepted: the telehandler comes out, fork hitched.
 function TheContractorYardBales:onJobAccepted(job)
-    self:queueKit(job)
+    local yard = job.yardDelivery
+    if TheContractorYardBales.isFieldDrop(yard) then
+        -- 234: no kit; the ground's cleared instead.
+        TheContractorYardBales.clearFieldDrop(job)
+    elseif TheContractorYardBales.hasKit(yard) then
+        self:queueKit(job)
+    end
+    -- 233: what it asked for comes off the advert.
+    local adverts = g_currentMission.TheContractor.BaleAdverts
+    if yard ~= nil and yard.advert and adverts ~= nil then
+        adverts:onReplyAccepted(job.farmId, yard.fillTypeName, yard.baleCount)
+    end
 end
 
 function TheContractorYardBales:queueKit(job)
@@ -757,7 +1237,8 @@ end
 -- its kit not out yet).
 function TheContractorYardBales:isLoanWanted(entry)
     local job = g_currentMission.TheContractor.Jobs:getJob(entry.farmId, entry.jobId)
-    return job ~= nil and job.yardDelivery ~= nil and isTakenOn(job) and (job.yardDelivery.kitVehicleId or 0) == 0
+    return job ~= nil and job.yardDelivery ~= nil and TheContractorYardBales.hasKit(job.yardDelivery) and
+        isTakenOn(job) and (job.yardDelivery.kitVehicleId or 0) == 0
 end
 
 -- RepairContracts: the telehandler's in place (with its fork, or nil).
@@ -921,7 +1402,18 @@ function TheContractorYardBales:finishDelivery(job)
     yard.excessLiters = math.max(0, job.deliveredLiters - job.requiredLiters)
     job.completionPercentage = 100
     TCLog.info("TheContractor: farm %d job %d: delivered, %.0f l over", job.farmId, job.id, yard.excessLiters)
-    g_currentMission.TheContractor.Jobs:completeJob(job)
+    -- 233: a farmer who's bought from an advert is stocked up for a while.
+    local adverts = g_currentMission.TheContractor.BaleAdverts
+    if yard.advert and adverts ~= nil then
+        adverts:onFarmerBought(yard.farmerId)
+    end
+    local tc = g_currentMission.TheContractor
+    tc.Jobs:completeJob(job)
+    -- 236: a supply agreement's delivery kept, or a farmer pleased enough
+    -- with this one to ask for more.
+    if tc.BaleSupply ~= nil and job.state == TheContractorJob.STATE.COMPLETED then
+        tc.BaleSupply:onDeliveryEnded(job)
+    end
 end
 
 -- Server: kit for jobs that are over goes home.
@@ -1076,7 +1568,7 @@ function TheContractorYardBales:resolveSavedVehicles()
                 yard.kitVehicleId = yard.kitUniqueId ~= nil and TCVehicleIds.getObjectId(yard.kitUniqueId) or nil
                 yard.kitAttachmentId = yard.kitAttachmentUniqueId ~= nil and
                     TCVehicleIds.getObjectId(yard.kitAttachmentUniqueId) or nil
-                if isTakenOn(job) and yard.kitVehicleId == nil then
+                if isTakenOn(job) and yard.kitVehicleId == nil and TheContractorYardBales.hasKit(yard) then
                     yard.kitUniqueId, yard.kitAttachmentUniqueId = nil, nil
                     TheContractorRepairContracts.deleteVehicle(yard.kitAttachmentId ~= nil and
                         NetworkUtil.getObject(yard.kitAttachmentId) or nil)
@@ -1107,6 +1599,9 @@ function TheContractorYardBales.writeStream(streamId, yard)
         end
         streamWriteInt32(streamId, yard.kitVehicleId or 0)
         streamWriteInt32(streamId, yard.kitAttachmentId or 0)
+        streamWriteBool(streamId, yard.fieldDrop == true)
+        streamWriteInt32(streamId, yard.supplyId or 0)
+        streamWriteBool(streamId, yard.noKit == true)
     end
 end
 
@@ -1125,6 +1620,10 @@ function TheContractorYardBales.readStream(streamId)
     local kitAttachmentId = streamReadInt32(streamId)
     yard.kitVehicleId = kitVehicleId ~= 0 and kitVehicleId or nil
     yard.kitAttachmentId = kitAttachmentId ~= 0 and kitAttachmentId or nil
+    yard.fieldDrop = streamReadBool(streamId) or nil
+    local supplyId = streamReadInt32(streamId)
+    yard.supplyId = supplyId ~= 0 and supplyId or nil
+    yard.noKit = streamReadBool(streamId) or nil
     return yard
 end
 
@@ -1152,6 +1651,18 @@ function TheContractorYardBales.saveToXML(xmlFile, key, yard, deliveredLiters)
     if yard.kitCollected then
         setXMLBool(xmlFile, key .. "#kitCollected", true)
     end
+    if yard.advert then
+        setXMLBool(xmlFile, key .. "#advert", true)
+    end
+    if yard.fieldDrop then
+        setXMLBool(xmlFile, key .. "#fieldDrop", true)
+    end
+    if yard.supplyId ~= nil then
+        setXMLInt(xmlFile, key .. "#supplyId", yard.supplyId)
+    end
+    if yard.noKit then
+        setXMLBool(xmlFile, key .. "#noKit", true)
+    end
     if yard.takenLiters ~= nil then
         setXMLFloat(xmlFile, key .. "#takenLiters", yard.takenLiters)
         setXMLFloat(xmlFile, key .. "#excessLiters", yard.excessLiters or 0)
@@ -1174,6 +1685,10 @@ function TheContractorYardBales.loadFromXML(xmlFile, key)
     yard.kitUniqueId = getXMLString(xmlFile, key .. "#kitUniqueId")
     yard.kitAttachmentUniqueId = getXMLString(xmlFile, key .. "#kitAttachmentUniqueId")
     yard.kitCollected = getXMLBool(xmlFile, key .. "#kitCollected") == true
+    yard.advert = getXMLBool(xmlFile, key .. "#advert") == true
+    yard.fieldDrop = getXMLBool(xmlFile, key .. "#fieldDrop") == true or nil
+    yard.supplyId = getXMLInt(xmlFile, key .. "#supplyId")
+    yard.noKit = getXMLBool(xmlFile, key .. "#noKit") == true or nil
     yard.takenLiters = getXMLFloat(xmlFile, key .. "#takenLiters")
     yard.excessLiters = getXMLFloat(xmlFile, key .. "#excessLiters")
     return yard

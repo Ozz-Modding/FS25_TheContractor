@@ -53,6 +53,8 @@
 		<text name="tc_setting_jobProgressBars_none" text="Niciuna" />
 		<text name="tc_setting_showVergeGuide" text="Afișează linia de cosit" />
 		<text name="tc_toolTip_showVergeGuide" text="Lângă o lucrare de cosit acostamente acceptată, desenează pe sol o linie pe mijlocul acostamentului de cosit, de-a lungul căreia să mergi cu cositoarea. Doar pentru tine: ceilalți jucători aleg singuri. Ctrl dreapta+G o comută implicit." />
+		<text name="tc_setting_showFarmerAnimals" text="Afișează animalele fermierilor NPC" />
+		<text name="tc_toolTip_showFarmerAnimals" text="Afișează animalele din grajdurile fermierilor când ești aproape de curtea lor. Dezactivează dacă PC-ul tău se descurcă greu: grajdurile rămân oricum cu hrană și paie. Doar pentru tine: ceilalți jucători aleg singuri." />
 		<text name="tc_setting_mapCircleColour" text="Culoarea cercurilor de pe hartă" />
 		<text name="tc_toolTip_mapCircleColour" text="Culoarea cercurilor pe care harta le desenează în jurul câmpurilor și locurilor joburilor tale. Doar pentru tine: ceilalți jucători își aleg propria culoare." />
 		<text name="tc_setting_mapCircleColour_red" text="Roșu" />
@@ -159,6 +161,7 @@
 		<text name="tc_equipment_need_disposalSkip" text="Un container pentru a transporta piesele la (fila Antreprenor din meniul de construcții)" />
 		<text name="tc_equipment_need_chainsaw" text="Drujbă" />
 		<text name="tc_equipment_need_trailerTractor" text="Un tractor pentru a tracta remorca fermierului (așteaptă plină în curtea lor)" />
+		<text name="tc_equipment_need_palletFlatbed" text="O remorcă platformă (și un stivuitor sau încărcător) pentru paleții fermierului din curte" />
 		<text name="tc_equipment_need_diesel" text="Motorină din stocul propriu, în orice îl transportă (remorcă cu combustibil, palet cu rezervor de motorină)" />
 		<text name="tc_detail_age" text="Vârstă" />
 		<text name="tc_detail_workSpeed" text="Viteză de lucru" />
@@ -372,6 +375,7 @@
 		<text name="tc_jobType_roadsideVerge" text="Cosit acostamente" />
 		<text name="tc_jobType_yardBales" text="Livrare baloți" />
 		<text name="tc_jobType_yardHaul" text="Vindere încărcătură" />
+		<text name="tc_jobType_yardPallets" text="Vinde paleți" />
 		<text name="tc_jobType_emergencyRefuel" text="Realimentare de urgență" />
 		<text name="tc_jobType_attendAuction" text="Participare la licitație" />
 		<text name="tc_jobType_attendShow" text="Participați la expoziție" />
@@ -1723,6 +1727,14 @@
 		<text name="tc_yardBales_eventName" text="Baloturi pentru un fermier" />
 		<text name="tc_yardBales_offerTitle" text="Defect de %s" />
 		<text name="tc_yardBales_offerBody" text="Ne lipsesc %s și am auzit că aveți câțiva. Ați putea aduce %s baloți (%s) în curte? Pune-le pe jos în zona pe care ți-o voi marca (se va afișa pe hartă după ce spui da). Încărcătorul telescopic și furca pentru baloți vor fi lângă el dacă le dorești. Mulțumesc, %s" />
+		<text name="tc_yardBales_advertEventName" text="Răspuns la anunțul tău de baloți" />
+		<text name="tc_yardBales_advertTitle" text="Despre baloții tăi de %s" />
+		<text name="tc_yardBales_advertBody" text="Am văzut anunțul tău pentru baloți de %s. Ai putea aduce vreo %s dintre ei (%s) în curte? Pune-i pe jos în zona pe care ți-o marchez (apare pe hartă după ce accepți). Încărcătorul telescopic și furca de baloți vor fi alături dacă vrei. Mulțumesc, %s" />
+		<text name="tc_yardBales_fieldAdvertBody" text="Am văzut anunțul tău pentru baloți de %s. Ai putea duce vreo %s dintre ei (%s) la câmpul %s? Pune-i pe jos în zona pe care ți-o marchez la marginea lui (apare pe hartă după ce accepți). Nu am încărcător telescopic acolo, așa că vei avea nevoie de utilajele tale pentru descărcare. Mulțumesc, %s" />
+		<text name="tc_yardBales_fieldLocation" text="%s, câmpul %s" />
+		<text name="tc_yardBales_kitLabel" text="Încărcător telescopic" />
+		<text name="tc_yardBales_kitProvided" text="Al fermierului, lângă zonă" />
+		<text name="tc_yardBales_kitNone" text="Niciunul: adu-l pe al tău" />
 		<text name="tc_yardBales_fill_STRAW" text="paie" />
 		<text name="tc_yardBales_fill_DRYGRASS_WINDROW" text="fân" />
 		<text name="tc_yardBales_fill_SILAGE" text="siloz" />
@@ -1749,7 +1761,63 @@
 		<text name="tc_yardBales_detailOrder" text="Comandă" />
 		<text name="tc_jobDetails_place" text="Plasare" />
 		<text name="tc_yardBales_summaryLine" text="%s până la %s" />
-		<text name="tc_yardBales_missedNotification" text="Sarcina a eșuat: baloții nu erau în curtea fermierului până la termenul limită." />
+		<text name="tc_yardBales_missedNotification" text="Sarcina a eșuat: baloții nu au fost livrați fermierului până la termenul limită." />
+		<text name="tc_baleAdvert_bales" text="%d baloți" />
+		<text name="tc_baleAdvert_chipAdvertised" text="Anunțat" />
+		<text name="tc_baleAdvert_sectionHeld" text="La fermă" />
+		<text name="tc_baleAdvert_size" text="Baloți de %s" />
+		<text name="tc_baleAdvert_sectionAdvert" text="Anunț" />
+		<text name="tc_baleAdvert_advertised" text="Încă anunțați" />
+		<text name="tc_baleAdvert_runsUntil" text="Până la" />
+		<text name="tc_baleAdvert_endOf" text="Sfârșitul lui %s" />
+		<text name="tc_baleAdvert_notAdvertised" text="Neanunțat" />
+		<text name="tc_baleAdvert_advertiseButton" text="Anunță" />
+		<text name="tc_baleAdvert_withdrawButton" text="Retrage anunțul" />
+		<text name="tc_baleAdvert_withdrawConfirm" text="Retragi anunțul pentru baloții de %s? Taxa nu se rambursează." />
+		<text name="tc_baleAdvert_dialog_title" text="Anunță baloți" />
+		<text name="tc_baleAdvert_dialog_countLabel" text="Baloți" />
+		<text name="tc_baleAdvert_dialog_held" text="Ai %d baloți de %s." />
+		<text name="tc_baleAdvert_dialog_how" text="Fermierii care îi folosesc răspund, cerând de fiecare dată o parte." />
+		<text name="tc_baleAdvert_dialog_replaces" text="Înlocuiește anunțul tău pentru %d baloți." />
+		<text name="tc_baleAdvert_dialog_tooFew" text="Ai nevoie de cel puțin %d baloți de %s pentru a-i anunța." />
+		<text name="tc_baleAdvert_dialog_place" text="Publică anunțul" />
+		<text name="tc_baleSupply_offerTitle" text="O comandă regulată de %s" />
+		<text name="tc_baleSupply_offerBody" text="Baloții aceia de %s au fost exact ce ne trebuia. Ne-ai aproviziona regulat? Cam %s baloți de fiecare dată, %s, timp de %s, la vreo %s pe livrare, dar cantitatea exactă o stabilim când accepți. Când e una scadentă, marchez zona ca înainte și primești un memento. Mulțumesc, %s" />
+		<text name="tc_baleSupply_agreeButton" text="Accept" />
+		<text name="tc_baleSupply_finishedTitle" text="Înțelegerea noastră pentru %s" />
+		<text name="tc_baleSupply_finishedBody" text="Asta a fost ultima livrare de %s pe care ai promis-o. Mulțumesc că ne-ai aprovizionat, a fost o plăcere. %s" />
+		<text name="tc_baleSupply_endedTitle" text="Înțelegerea noastră pentru %s" />
+		<text name="tc_baleSupply_endedBody" text="Îmi pare rău, dar nu mai pot conta pe tine pentru %s, așa că de acum îl iau din altă parte. Înțelegerea noastră s-a încheiat. %s" />
+		<text name="tc_baleSupply_dueNotification" text="Înțelegere de aprovizionare: cam %d baloți de %s de livrat la %s până pe %s" />
+		<text name="tc_baleSupply_whenYearly" text="din %s până în %s în fiecare an" />
+		<text name="tc_baleSupply_whenEvery" text="la fiecare %d luni" />
+		<text name="tc_baleSupply_termYears" text="%d ani" />
+		<text name="tc_baleSupply_termDeliveries" text="%d livrări" />
+		<text name="tc_baleSupply_window" text="%s - %s" />
+		<text name="tc_baleSupply_cancelButton" text="Anulează înțelegerea" />
+		<text name="tc_baleSupply_cancelConfirm" text="Anulezi înțelegerea de aprovizionare cu baloți cu %s? Nu va mai avea o părere la fel de bună despre tine." />
+		<text name="tc_baleSupply_rowName" text="%s: %s" />
+		<text name="tc_baleSupply_chipDue" text="Scadentă" />
+		<text name="tc_baleSupply_chipAgreement" text="Înțelegere" />
+		<text name="tc_baleSupply_chipMissed" text="Ratată" />
+		<text name="tc_baleSupply_sectionAgreement" text="Înțelegere de aprovizionare" />
+		<text name="tc_baleSupply_sectionProgress" text="Livrări" />
+		<text name="tc_baleSupply_farmer" text="Fermier" />
+		<text name="tc_baleSupply_perDelivery" text="Pe livrare" />
+		<text name="tc_baleSupply_price" text="Plătește" />
+		<text name="tc_baleSupply_when" text="Când" />
+		<text name="tc_baleSupply_nextDelivery" text="Următoarea livrare" />
+		<text name="tc_baleSupply_dueBy" text="Până pe %s" />
+		<text name="tc_baleSupply_deliveriesLeft" text="Rămase" />
+		<text name="tc_baleSupply_countOf" text="%d din %d" />
+		<text name="tc_baleSupply_missed" text="Ratate" />
+		<text name="tc_baleSupply_renewTitle" text="Continuăm cu %s?" />
+		<text name="tc_baleSupply_renewBody" text="Asta a fost ultima livrare de %s pe care am stabilit-o și ne-a prins bine. Continuăm? Cam %s baloți de fiecare dată, %s, timp de %s, la vreo %s pe livrare, dar cantitatea exactă o stabilim când accepți. Mulțumesc, %s" />
+		<text name="tc_baleSupply_dialog_title" text="Înțelegere de aprovizionare" />
+		<text name="tc_baleSupply_dialog_countLabel" text="Baloți pe livrare" />
+		<text name="tc_baleSupply_dialog_ask" text="%s cere cam %d baloți de %s de fiecare dată, %s, timp de %s." />
+		<text name="tc_baleSupply_dialog_pays" text="Fiecare livrare plătește %s (%s)." />
+		<text name="tc_baleSupply_dialog_note" text="%s stabilește prețul pe litru pentru toată înțelegerea: mai mulți baloți plătesc mai mult." />
 		<text name="tc_yardHaul_eventName" text="Încărcătură de la un fermier de vânzare" />
 		<text name="tc_yardHaul_offerTitle" text="Poți să-mi vinzi o încărcătură?" />
 		<text name="tc_yardHaul_offerBody_injured" text="Muncitorul meu e rănit și nu va mai conduce o vreme, iar eu nu am pe altcineva. Remorca e plină în curte: cam %s din %s care trebuie să ajungă la %s. Ai putea aduce un tractor, să-l duci acolo și să-l basculezi? Îți plătesc transportul; banii pentru recoltă vin la mine. Mulțumesc, %s" />
@@ -1760,6 +1828,15 @@
 		<text name="tc_yardHaul_missedNotification" text="Lucrare eșuată: încărcătura fermierului nu a fost vândută până la termenul limită." />
 		<text name="tc_yardHaul_claimTitle" text="Revendicare: o încărcătură care nu a ajuns niciodată" />
 		<text name="tc_yardHaul_claimBody" text="Trebuia să-mi vinzi încărcătura și %s din %s nu a ajuns niciodată la punctul de vânzare. Am revendicat prețul, iar tu ai plătit %s. Nu voi uita asta. %s" />
+		<text name="tc_yardPallets_eventName" text="Paleții unui fermier de vândut" />
+		<text name="tc_yardPallets_offerTitle" text="Poți să-mi vinzi paleții?" />
+		<text name="tc_yardPallets_offerBody_injured" text="Angajatul meu s-a rănit și nu va conduce o vreme, iar eu nu am pe nimeni altcineva. În curte așteaptă %s paleți de %s care trebuie să ajungă la %s. Poți veni cu o platformă, să-i încarci și să-i duci acolo? Îți plătesc transportul; banii pe marfă vin la mine. Mulțumesc, %s" />
+		<text name="tc_yardPallets_offerBody_sick" text="Angajatul meu s-a îmbolnăvit și lipsește câteva zile, iar eu nu am pe nimeni altcineva să conducă. În curte așteaptă %s paleți de %s care trebuie să ajungă la %s. Poți veni cu o platformă, să-i încarci și să-i duci acolo? Îți plătesc transportul; banii pe marfă vin la mine. Mulțumesc, %s" />
+		<text name="tc_yardPallets_offerBody_left" text="Angajatul meu a plecat azi-dimineață fără preaviz, iar eu nu am pe nimeni să conducă. În curte așteaptă %s paleți de %s care trebuie să ajungă la %s. Poți veni cu o platformă, să-i încarci și să-i duci acolo? Îți plătesc transportul; banii pe marfă vin la mine. Mulțumesc, %s" />
+		<text name="tc_yardPallets_deliveryValue" text="%s paleți de %s la %s" />
+		<text name="tc_yardPallets_missedNotification" text="Lucrare eșuată: paleții fermierului nu au fost vânduți la timp." />
+		<text name="tc_yardPallets_claimTitle" text="Despăgubire: paleți care nu au ajuns niciodată" />
+		<text name="tc_yardPallets_claimBody" text="Trebuia să-mi vinzi paleții, iar %s de %s nu au ajuns niciodată la punctul de vânzare. Am cerut valoarea lor și ai plătit %s. Nu voi uita asta. %s" />
 		<text name="tc_refuel_eventName" text="O mașinărie de fermier fără motorină" />
 		<text name="tc_refuel_offerTitle" text="Îmi poți aduce niște motorină?" />
 		<text name="tc_refuel_offerBody_headland" text="%s-ul meu s-a golit pe Câmpul %s. Încercam să termin la capătul terenului înainte să alimentez, dar a tușit și s-a oprit cu o singură trecere înainte. Îmi poți aduce niște motorină azi? %s mă duce acasă. Plătesc eu pentru motorină și deranjul tău. Mulțumesc, %s" />
@@ -1920,6 +1997,7 @@
 		<text name="tc_allocation_baleAndDeliverYourself" text="Vei balota paiele și le vei livra singur - du-le la %s." />
 		<text name="tc_allocation_deliverStrawYourself" text="Colectează baloții de paie de pe câmp și livrează-i la %s." />
 		<text name="tc_allocation_sellLoadYourself" text="Ia remorca fermierului din curtea sa și basculează încărcătura la %s." />
+		<text name="tc_allocation_sellPalletsYourself" text="Încarcă paleții fermierului din curtea lui și du-i la %s." />
 		<text name="tc_allocation_playerOnly" text="Muncitorii nu pot face această treabă - doar tu poți. Selectează-mă pe mine." />
 		<text name="tc_allocation_noSuppliesWarning" text="Nu ai nicio %s în stoc - jobul va fi suspendat până când îl vei face." />
 		<text name="tc_allocation_selectWarning" text="Mai ai de selectat: %s." />
@@ -2345,6 +2423,7 @@
 		<text name="tc_claims_cause_sprayDrift" text="a lăsat produsul stropit să se ducă pe terenul unui vecin" />
 		<text name="tc_claims_cause_cropSpill" text="a lăsat încărcătura unei remorci răsturnate pe câmp" />
 		<text name="tc_claims_cause_grainTaken" text="a păstrat o încărcătură care urma să fie vândută fermierului" />
+		<text name="tc_claims_cause_palletsTaken" text="a păstrat paleți care trebuiau vânduți pentru fermier" />
 		<text name="tc_overhead_tradeAssociation" text="Asociația Antreprenorilor Agricoli" />
 		<text name="tc_overhead_tradeAssociation_desc" text="Calitatea de membru al unei asociații comerciale, %s pe an. Membrii câștigă cu 5%% mai multă reputație per job, primesc o reducere de 25%% la cursurile de certificare și o acoperire juridică mai ieftină." />
 		<text name="tc_overhead_legalExpenses" text="Asigurare de cheltuieli juridice" />
@@ -2654,6 +2733,10 @@
 		<text name="tc_supplies_empty" text="Niciun consumabil de afișat" />
 		<text name="tc_supplies_emptyAdsConsumables" text="Nu există uleiuri, lichid de răcire, vaselină sau pachete de piese ADS la fermă" />
 		<text name="tc_supplies_emptyAdsParts" text="Nu există cutii de piese de schimb la fermă" />
+		<text name="tc_supplies_viewBales" text="Baloți" />
+		<text name="tc_supplies_columnBale" text="Baloți" />
+		<text name="tc_supplies_columnAdvert" text="Anunț" />
+		<text name="tc_supplies_emptyBales" text="Niciun balot de paie, fân sau siloz la fermă" />
 		<text name="tc_supplies_storage" text="Depozitare" />
 		<text name="tc_supplies_chipHeld" text="%d în așteptare" />
 		<text name="tc_supplies_chipNone" text="Niciunul" />
@@ -3018,7 +3101,7 @@
 		<text name="tc_help_goodwill_5_title" text="Împrumutarea unui utilaj"/>
 		<text name="tc_help_goodwill_5" text="Din când în când, un fermier cu care ai o relație bună sau excelentă îți cere împrumut unul dintre utilajele tale potrivit sezonului. Dacă îl împrumuți, lipsește o vreme: nu îl poți folosi sau vinde până nu se întoarce, cu o parte din combustibil consumat. În schimb câștigi bunăvoință și ceva mai multă încredere. Refuzul nu costă nimic."/>
 		<text name="tc_help_farmerYards_title" text="Curțile fermierilor" />
-		<text name="tc_help_farmerYards_1" text="Fermele de pe hartă pe care niciun jucător nu le deține sunt curțile fermierilor, calculate din clădirile lor. În timpul zilei, un fermier stă în curtea sa." />
+		<text name="tc_help_farmerYards_1" text="Fermele de pe hartă pe care niciun jucător nu le deține sunt curțile fermierilor, calculate din clădirile lor. În timpul zilei, un fermier stă în curtea sa. Grajdurile lor au animale, pe care le vezi când ești aproape de curte (setarea Afișează animalele fermierilor NPC le ascunde). Din când în când, un fermier îți cere să vinzi ce produc animalele lui: câțiva paleți care așteaptă în curte, de dus la un punct de vânzare pe propria ta platformă." />
 		<text name="tc_help_farmerYards_2_title" text="Stabilirea unei curți" />
 		<text name="tc_help_farmerYards_2" text="Gazda sau un administrator poate marca un teren agricol ca o curte de fermier sau poate exclude unul din caseta sa de pe harta din joc. Un marcaj al centrului curții (meniul de construcție) stabilește unde se află cu adevărat mijlocul curții. Compartimentele pentru mașini de teren (două dimensiuni) marchează locul unde ar trebui să iasă mașinile și remorcile fermierului: o mașină intră într-un compartiment liber în care se potrivește înainte de oriunde altundeva, așa că amplasați-le unde puteți ajunge cu un tractor." />
 		<text name="tc_help_farmerYards_3_title" text="Îmbrăcarea" />
@@ -3041,6 +3124,10 @@
 		<text name="tc_help_yardJobs_3" text="Șoferul unui fermier este plecat, iar remorca sa stă plină în curte, sub un cerc mic pe harta dumneavoastră (punctul de vânzare are și el unul). Aduceți un tractor, duceți-l la punctul de vânzare menționat și dați bacșiș. Sunteți plătit pentru transport; banii recoltei sunt ai lor. O încărcătură rătăcită este revendicată." />
 		<text name="tc_help_yardJobs_4_title" text="Realimentare de urgență" />
 		<text name="tc_help_yardJobs_4" text="Un fermier nu are mașina pe câmp. Aduceți motorină din stocul propriu, cum doriți, și alimentați-o astăzi. Ei plătesc pentru motorină și deranjul dumneavoastră." />
+		<text name="tc_help_yardJobs_5_title" text="Anunțarea baloților" />
+		<text name="tc_help_yardJobs_5" text="Ai mai mulți baloți de paie, fân sau siloz decât îți trebuie? Anunță-i din vizualizarea Baloți a filei Provizii: alege câți și pentru câte luni și plătește o taxă mică. Cât timp anunțul e activ, fermierii ale căror animale folosesc acei baloți răspund în căsuța de mesaje, fiecare cerând o parte, livrată în curtea lor ca mai sus, până se termină ce ai anunțat. Plătesc cât plătește un fermier care duce lipsă de baloți, niciodată mai mult decât prețul baloților din magazin. Un fermier fără curte poate răspunde și el când nicio curte de fermier nu ia acei baloți: atunci ei se pun pe jos la marginea unuia dintre câmpurile lui, fără încărcător telescopic, așa că adu-ți utilajele pentru descărcare." />
+		<text name="tc_help_yardJobs_6_title" text="Înțelegeri de aprovizionare" />
+		<text name="tc_help_yardJobs_6" text="Un fermier mulțumit de o livrare a baloților tăi îți poate cere să-l aprovizionezi regulat: un anumit număr de baloți de fiecare dată, fân în iulie și august în fiecare an, paie din august până în octombrie, siloz la fiecare trei luni (în aceleași anotimpuri pe o hartă din emisfera sudică), la un preț fixat când accepți. Când o livrare e scadentă, apare ca o lucrare deja acceptată, cu un memento, iar zona e marcată ca înainte: livrează până la sfârșitul acelor luni. O livrare ratată te costă la fermier ca orice lucrare, iar două încheie înțelegerea; fiecare livrare respectată îți câștigă bunăvoința lui. Înțelegerile tale sunt în vizualizarea Baloți din fila Provizii, unde poți anula una, deși fermierul nu va mai avea o părere la fel de bună despre tine. Dacă încărcătorul telescopic al fermierului nu e acolo, baloții merg tot în curtea lui, doar fără el; dacă nu e nicio curte de folosit, merg la marginea unuia dintre câmpurile lui. În ambele cazuri, adu-ți propriul utilaj pentru descărcare. Când accepți, alegi câți baloți are fiecare livrare; prețul pe litru e al fermierului. Cei mai mulți fermieri se oferă să continue când o înțelegere e respectată până la capăt." />
 		<text name="tc_help_cat_show" text="Târg agricol" />
 		<text name="tc_help_show_title" text="Târgul județean" />
 		<text name="tc_help_show_1" text="În fiecare an, la sfârșitul verii, după recoltare, un fermier găzduiește târgul județean pe terenul său: cursuri de creștere a animalelor pe un teren de expoziție cu iarbă și un concurs de arat pe miriște alături (unde câmpurile sunt mici, pe un alt câmp din apropiere; fila „Expoziție” îl denumește și fiecare parcelă este pe hartă în ziua respectivă), toate într-o singură zi. Se anunță cu două sau trei luni înainte în Inbox, cu o reamintire cu o săptămână înainte și alta în ziua respectivă. Semne se pun în jurul zonei cu o lună înainte, iar amplasamentul este marcat pe hartă. Nu există niciodată o licitație și un târg în același timp." />

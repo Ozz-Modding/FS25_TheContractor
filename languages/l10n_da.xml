@@ -53,6 +53,8 @@
 		<text name="tc_setting_jobProgressBars_none" text="Ingen" />
 		<text name="tc_setting_showVergeGuide" text="Vis slåningslinje" />
 		<text name="tc_toolTip_showVergeGuide" text="Nær en rabatslåningsopgave, du har taget, tegnes en linje på jorden midt ned ad rabatten, der skal slås, som du kan køre skårlæggeren efter. Kun for dig: andre spillere vælger selv. Højre Ctrl+G skifter som standard." />
+		<text name="tc_setting_showFarmerAnimals" text="Vis NPC-landmænds dyr" />
+		<text name="tc_toolTip_showFarmerAnimals" text="Viser dyrene i landmændenes stalde, når du er nær deres gård. Slå det fra, hvis din computer har det svært: staldene har foder og halm alligevel. Kun for dig: andre spillere vælger selv." />
 		<text name="tc_setting_mapCircleColour" text="Farve på kortcirkler" />
 		<text name="tc_toolTip_mapCircleColour" text="Farven på de cirkler, kortet tegner om dine jobs marker og steder. Kun for dig: andre spillere vælger deres egen." />
 		<text name="tc_setting_mapCircleColour_red" text="Rød" />
@@ -159,6 +161,7 @@
 		<text name="tc_equipment_need_disposalSkip" text="En container til at transportere delene til (fanen Entreprenør i byggemenuen)" />
 		<text name="tc_equipment_need_chainsaw" text="Motorsav" />
 		<text name="tc_equipment_need_trailerTractor" text="En traktor til at trække landmandens trailer (den venter fuld i deres gård)" />
+		<text name="tc_equipment_need_palletFlatbed" text="En fladvogn (og en truck eller læsser) til landmandens paller i gården" />
 		<text name="tc_equipment_need_diesel" text="Diesel fra dit eget lager, i hvad der transporterer den (brændstoftrailer, dieseltankpalle)" />
 		<text name="tc_detail_age" text="Alder" />
 		<text name="tc_detail_workSpeed" text="Arbejdshastighed" />
@@ -372,6 +375,7 @@
 		<text name="tc_jobType_roadsideVerge" text="Slå rabatter" />
 		<text name="tc_jobType_yardBales" text="Lever baller" />
 		<text name="tc_jobType_yardHaul" text="Sælg en last" />
+		<text name="tc_jobType_yardPallets" text="Sælg paller" />
 		<text name="tc_jobType_emergencyRefuel" text="Nødoptankning" />
 		<text name="tc_jobType_attendAuction" text="Deltag i auktion" />
 		<text name="tc_jobType_attendShow" text="Deltag i udstilling" />
@@ -1723,6 +1727,14 @@
 		<text name="tc_yardBales_eventName" text="Baller til en landmand" />
 		<text name="tc_yardBales_offerTitle" text="Mangler %s" />
 		<text name="tc_yardBales_offerBody" text="Vi mangler %s, og jeg hører, at du har nogle. Kunne du bringe %s baller (%s) over til gården? Læg dem ned på jorden i det område, jeg markerer for dig (det kommer på dit kort, når du siger ja). Teleskoplæsseren og ballegaflen vil være ude ved siden af, hvis du vil have dem. Tak, %s" />
+		<text name="tc_yardBales_advertEventName" text="Svar på din balleannonce" />
+		<text name="tc_yardBales_advertTitle" text="Om dine baller af %s" />
+		<text name="tc_yardBales_advertBody" text="Jeg så din annonce for baller af %s. Kan du køre omkring %s af dem (%s) over til gården? Læg dem på jorden i det område, jeg markerer (det kommer på dit kort, når du siger ja). Teleskoplæsseren og ballespyddet står ved siden af, hvis du vil bruge dem. Tak, %s" />
+		<text name="tc_yardBales_fieldAdvertBody" text="Jeg så din annonce for baller af %s. Kan du køre omkring %s af dem (%s) ud til mark %s? Læg dem på jorden i det område, jeg markerer ved kanten af den (det kommer på dit kort, når du siger ja). Jeg har ingen teleskoplæsser derude, så du skal bruge dit eget udstyr til at læsse af. Tak, %s" />
+		<text name="tc_yardBales_fieldLocation" text="%ss mark %s" />
+		<text name="tc_yardBales_kitLabel" text="Teleskoplæsser" />
+		<text name="tc_yardBales_kitProvided" text="Landmandens, ved området" />
+		<text name="tc_yardBales_kitNone" text="Ingen: tag dit eget" />
 		<text name="tc_yardBales_fill_STRAW" text="halm" />
 		<text name="tc_yardBales_fill_DRYGRASS_WINDROW" text="hø" />
 		<text name="tc_yardBales_fill_SILAGE" text="ensilage" />
@@ -1749,7 +1761,63 @@
 		<text name="tc_yardBales_detailOrder" text="Ordre" />
 		<text name="tc_jobDetails_place" text="Placering" />
 		<text name="tc_yardBales_summaryLine" text="%s til %s" />
-		<text name="tc_yardBales_missedNotification" text="Job mislykkedes: ballerne var ikke i landmandens gård inden deadline." />
+		<text name="tc_yardBales_missedNotification" text="Job mislykkedes: ballerne blev ikke leveret til landmanden inden deadline." />
+		<text name="tc_baleAdvert_bales" text="%d baller" />
+		<text name="tc_baleAdvert_chipAdvertised" text="Annonceret" />
+		<text name="tc_baleAdvert_sectionHeld" text="På gården" />
+		<text name="tc_baleAdvert_size" text="Baller på %s" />
+		<text name="tc_baleAdvert_sectionAdvert" text="Annonce" />
+		<text name="tc_baleAdvert_advertised" text="Stadig annonceret" />
+		<text name="tc_baleAdvert_runsUntil" text="Løber til" />
+		<text name="tc_baleAdvert_endOf" text="Udgangen af %s" />
+		<text name="tc_baleAdvert_notAdvertised" text="Ikke annonceret" />
+		<text name="tc_baleAdvert_advertiseButton" text="Annoncér" />
+		<text name="tc_baleAdvert_withdrawButton" text="Træk annonce tilbage" />
+		<text name="tc_baleAdvert_withdrawConfirm" text="Trække din annonce for baller af %s tilbage? Gebyret refunderes ikke." />
+		<text name="tc_baleAdvert_dialog_title" text="Annoncér baller" />
+		<text name="tc_baleAdvert_dialog_countLabel" text="Baller" />
+		<text name="tc_baleAdvert_dialog_held" text="Du har %d baller af %s." />
+		<text name="tc_baleAdvert_dialog_how" text="Landmænd, der bruger dem, svarer og beder om en del ad gangen." />
+		<text name="tc_baleAdvert_dialog_replaces" text="Erstatter din annonce for %d baller." />
+		<text name="tc_baleAdvert_dialog_tooFew" text="Du skal have mindst %d baller af %s for at annoncere dem." />
+		<text name="tc_baleAdvert_dialog_place" text="Indryk annonce" />
+		<text name="tc_baleSupply_offerTitle" text="En fast bestilling på %s" />
+		<text name="tc_baleSupply_offerBody" text="De %s-baller var lige det, vi manglede. Vil du forsyne os fast? Omkring %s baller hver gang, %s, i %s, til omkring %s pr. levering, men det præcise antal aftaler vi, når du siger ja. Når en er klar, markerer jeg området som før, og du får en påmindelse. Tak, %s" />
+		<text name="tc_baleSupply_agreeButton" text="Accepter" />
+		<text name="tc_baleSupply_finishedTitle" text="Vores aftale om %s" />
+		<text name="tc_baleSupply_finishedBody" text="Det var den sidste levering %s, du lovede os. Tak fordi du holdt os forsynet, det har været en fornøjelse. %s" />
+		<text name="tc_baleSupply_endedTitle" text="Vores aftale om %s" />
+		<text name="tc_baleSupply_endedBody" text="Beklager, men jeg kan ikke længere regne med dig til vores %s, så jeg finder det et andet sted fra nu af. Vores aftale er slut. %s" />
+		<text name="tc_baleSupply_dueNotification" text="Leveringsaftale: omkring %d baller %s skal leveres hos %s inden %s" />
+		<text name="tc_baleSupply_whenYearly" text="%s til %s hvert år" />
+		<text name="tc_baleSupply_whenEvery" text="hver %d. måned" />
+		<text name="tc_baleSupply_termYears" text="%d år" />
+		<text name="tc_baleSupply_termDeliveries" text="%d leveringer" />
+		<text name="tc_baleSupply_window" text="%s - %s" />
+		<text name="tc_baleSupply_cancelButton" text="Opsig aftale" />
+		<text name="tc_baleSupply_cancelConfirm" text="Opsige din leveringsaftale om baller med %s? Det vil ikke tælle til din fordel." />
+		<text name="tc_baleSupply_rowName" text="%s: %s" />
+		<text name="tc_baleSupply_chipDue" text="Forfalden" />
+		<text name="tc_baleSupply_chipAgreement" text="Aftale" />
+		<text name="tc_baleSupply_chipMissed" text="Misset" />
+		<text name="tc_baleSupply_sectionAgreement" text="Leveringsaftale" />
+		<text name="tc_baleSupply_sectionProgress" text="Leveringer" />
+		<text name="tc_baleSupply_farmer" text="Landmand" />
+		<text name="tc_baleSupply_perDelivery" text="Pr. levering" />
+		<text name="tc_baleSupply_price" text="Betaler" />
+		<text name="tc_baleSupply_when" text="Hvornår" />
+		<text name="tc_baleSupply_nextDelivery" text="Næste levering" />
+		<text name="tc_baleSupply_dueBy" text="Inden %s" />
+		<text name="tc_baleSupply_deliveriesLeft" text="Tilbage" />
+		<text name="tc_baleSupply_countOf" text="%d af %d" />
+		<text name="tc_baleSupply_missed" text="Misset" />
+		<text name="tc_baleSupply_renewTitle" text="Skal vi fortsætte med %s?" />
+		<text name="tc_baleSupply_renewBody" text="Det var den sidste aftalte levering %s, og den har holdt os kørende. Skal vi fortsætte? Omkring %s baller hver gang, %s, i %s, til omkring %s pr. levering, men det præcise antal aftaler vi, når du siger ja. Tak, %s" />
+		<text name="tc_baleSupply_dialog_title" text="Leveringsaftale" />
+		<text name="tc_baleSupply_dialog_countLabel" text="Baller pr. levering" />
+		<text name="tc_baleSupply_dialog_ask" text="%s beder om omkring %d baller %s hver gang, %s, i %s." />
+		<text name="tc_baleSupply_dialog_pays" text="Hver levering betaler %s (%s)." />
+		<text name="tc_baleSupply_dialog_note" text="%s fastsætter literprisen for hele aftalen: flere baller betaler mere." />
 		<text name="tc_yardHaul_eventName" text="En landmands last til salg" />
 		<text name="tc_yardHaul_offerTitle" text="Kan du sælge en last for mig?" />
 		<text name="tc_yardHaul_offerBody_injured" text="Min arbejder er kommet til skade og kan ikke køre i et stykke tid, og jeg har ingen andre. Traileren står fuld på gården: cirka %s af %s, der skal til %s. Kan du bringe en traktor over, køre den derhen og tippe den? Jeg betaler dig for transporten; pengene for afgrøden kommer til mig. Tak, %s" />
@@ -1760,6 +1828,15 @@
 		<text name="tc_yardHaul_missedNotification" text="Job mislykkedes: landmandens læs blev ikke solgt inden deadline." />
 		<text name="tc_yardHaul_claimTitle" text="Krav: et læs, der aldrig ankom" />
 		<text name="tc_yardHaul_claimBody" text="Du skulle sælge mit læs for mig, og %s af %s nåede aldrig salgspunktet. Jeg har gjort krav på det, det var værd, og du har betalt %s. Jeg vil ikke glemme dette. %s" />
+		<text name="tc_yardPallets_eventName" text="En landmands paller til salg" />
+		<text name="tc_yardPallets_offerTitle" text="Kan du sælge mine paller?" />
+		<text name="tc_yardPallets_offerBody_injured" text="Min medarbejder er kommet til skade og kører ikke et stykke tid, og jeg har ingen andre. Der står %s paller %s i gården, som skal til %s. Kunne du komme med en fladvogn, læsse dem og køre dem derhen? Jeg betaler dig for kørslen; pengene for varerne går til mig. Tak, %s" />
+		<text name="tc_yardPallets_offerBody_sick" text="Min medarbejder er blevet syg og er væk i flere dage, og jeg har ingen andre til at køre. Der står %s paller %s i gården, som skal til %s. Kunne du komme med en fladvogn, læsse dem og køre dem derhen? Jeg betaler dig for kørslen; pengene for varerne går til mig. Tak, %s" />
+		<text name="tc_yardPallets_offerBody_left" text="Min medarbejder gik i morges uden varsel, og jeg har ingen til at køre. Der står %s paller %s i gården, som skal til %s. Kunne du komme med en fladvogn, læsse dem og køre dem derhen? Jeg betaler dig for kørslen; pengene for varerne går til mig. Tak, %s" />
+		<text name="tc_yardPallets_deliveryValue" text="%s paller %s til %s" />
+		<text name="tc_yardPallets_missedNotification" text="Opgave mislykket: landmandens paller blev ikke solgt inden fristen." />
+		<text name="tc_yardPallets_claimTitle" text="Krav: paller, der aldrig kom frem" />
+		<text name="tc_yardPallets_claimBody" text="Du skulle sælge mine paller for mig, og %s %s nåede aldrig salgsstedet. Jeg har krævet værdien, og du har betalt %s. Det glemmer jeg ikke. %s" />
 		<text name="tc_refuel_eventName" text="En landmandsmaskine er løbet tør for diesel" />
 		<text name="tc_refuel_offerTitle" text="Kan du give mig noget diesel?" />
 		<text name="tc_refuel_offerBody_headland" text="Min %s er løbet tør på mark %s. Jeg prøvede at færdiggøre forageren, før jeg fyldte op, og den hostede og stoppede med én gennemkørsel tilbage. Kan du bringe mig noget diesel i dag? %s får mig hjem. Jeg betaler for dieselen og dit besvær. Tak, %s" />
@@ -1920,6 +1997,7 @@
 		<text name="tc_allocation_baleAndDeliverYourself" text="Du presser halmen og leverer ballerne selv - tag dem til %s." />
 		<text name="tc_allocation_deliverStrawYourself" text="Saml halmballerne fra marken og aflever dem til %s." />
 		<text name="tc_allocation_sellLoadYourself" text="Tag landmandens trailer fra deres gård og tip lasten ved %s." />
+		<text name="tc_allocation_sellPalletsYourself" text="Læs landmandens paller i gården og kør dem til %s." />
 		<text name="tc_allocation_playerOnly" text="Arbejdere kan ikke udføre dette arbejde - det kan kun du. Vælg mig selv." />
 		<text name="tc_allocation_noSuppliesWarning" text="Du har ingen %s på lager - jobbet vil blive sat på hold, indtil du gør det." />
 		<text name="tc_allocation_selectWarning" text="Stadig at vælge: %s." />
@@ -2345,6 +2423,7 @@
 		<text name="tc_claims_cause_sprayDrift" text="lod sprøjtemiddel drive over på en nabos jord" />
 		<text name="tc_claims_cause_cropSpill" text="efterlod en tiptrailers last på marken" />
 		<text name="tc_claims_cause_grainTaken" text="beholdt en last, der skulle sælges til landmanden" />
+		<text name="tc_claims_cause_palletsTaken" text="beholdt paller, der skulle sælges for landmanden" />
 		<text name="tc_overhead_tradeAssociation" text="Landbrugsentreprenører Forening" />
 		<text name="tc_overhead_tradeAssociation_desc" text="Medlemskab af brancheforening, %s om året. Medlemmer optjener 5%% mere omdømme pr. job, får 25%% rabat på certificeringskurser og billigere juridisk dækning." />
 		<text name="tc_overhead_legalExpenses" text="Retshjælpsforsikring" />
@@ -2654,6 +2733,10 @@
 		<text name="tc_supplies_empty" text="Ingen forsyninger at vise" />
 		<text name="tc_supplies_emptyAdsConsumables" text="Ingen ADS olier, kølevæske, fedt eller reservedelspakker på gården" />
 		<text name="tc_supplies_emptyAdsParts" text="Ingen reservedelskasser på gården" />
+		<text name="tc_supplies_viewBales" text="Baller" />
+		<text name="tc_supplies_columnBale" text="Baller" />
+		<text name="tc_supplies_columnAdvert" text="Annonce" />
+		<text name="tc_supplies_emptyBales" text="Ingen halm-, hø- eller ensilageballer på gården" />
 		<text name="tc_supplies_storage" text="Opbevaring" />
 		<text name="tc_supplies_chipHeld" text="%d på hold" />
 		<text name="tc_supplies_chipNone" text="Ingen" />
@@ -3018,7 +3101,7 @@
 		<text name="tc_help_goodwill_5_title" text="Udlån af en maskine"/>
 		<text name="tc_help_goodwill_5" text="En gang imellem spørger en landmand, du har et godt eller fremragende forhold til, om at låne en af dine maskiner, der passer til årstiden. Låner du den ud, er den væk et stykke tid: du kan hverken bruge eller sælge den, før den er tilbage, med noget af brændstoffet brugt. Til gengæld får du goodwill og lidt mere tillid. Et nej koster ingenting."/>
 		<text name="tc_help_farmerYards_title" text="Landmænds gårde" />
-		<text name="tc_help_farmerYards_1" text="Gårde på kortet, som ingen spiller ejer, er landmænds gårde, der er udbygget fra deres bygninger. I dagslys står en landmand rundt omkring i sin gård." />
+		<text name="tc_help_farmerYards_1" text="Gårde på kortet, som ingen spiller ejer, er landmænds gårde, der er udbygget fra deres bygninger. I dagslys står en landmand rundt omkring i sin gård. Deres stalde har dyr, som du ser, når du er nær gården (indstillingen Vis NPC-landmænds dyr slår dem fra). En gang imellem beder en landmand dig sælge, hvad dyrene giver: et par paller i gården, som du kører til et salgssted på din egen fladvogn." />
 		<text name="tc_help_farmerYards_2_title" text="Opsætning af en gård" />
 		<text name="tc_help_farmerYards_2" text="Værten eller en administrator kan markere et landbrugsjord som en landmands gård eller udelukke en fra dens boks på spillets kort. En gårdsmidtemarkør (konstruktionsmenu) angiver, hvor gårdens midte virkelig er. Maskinpladser på gården (to størrelser) markerer, hvor landmandens maskiner og trailere skal ud: en maskine skal i en ledig plads, den passer ind i før andre steder, så placer dem et sted, hvor du kan få en traktor hen." />
 		<text name="tc_help_farmerYards_3_title" text="Påklædning" />
@@ -3041,6 +3124,10 @@
 		<text name="tc_help_yardJobs_3" text="En landmands chauffør er afsted, og deres trailer holder fuld på gården under en lille cirkel på dit kort (salgsstedet har også en). Medbring en traktor, kør den til det navngivne salgssted og tip den. Du får betaling for transporten; afgrødens penge er deres. Et læs, der kommer væk, bliver gjort krav på." />
 		<text name="tc_help_yardJobs_4_title" text="Nødtankning" />
 		<text name="tc_help_yardJobs_4" text="En landmands maskine er løbet tør på deres mark. Hent diesel fra dit eget lager, som du vil, og fyld den op i dag. De betaler for dieselen og din besvær." />
+		<text name="tc_help_yardJobs_5_title" text="Annoncér dine baller" />
+		<text name="tc_help_yardJobs_5" text="Har du flere halm-, hø- eller ensilageballer, end du har brug for? Annoncér dem fra visningen Baller på fanen Forsyninger: vælg hvor mange og i hvor mange måneder, og betal et lille gebyr. Mens annoncen løber, svarer landmænd, hvis dyr bruger de baller, i indbakken og beder hver om en del, leveret til deres gård som ovenfor, indtil det annoncerede er væk. De betaler det, en landmand med mangel på baller betaler, aldrig mere end butikkens pris for baller. En landmand uden gård kan også svare, når ingen landmands gård tager de baller: så lægges de på jorden ved kanten af en af deres marker, uden teleskoplæsser, så tag dit eget udstyr med til at læsse af." />
+		<text name="tc_help_yardJobs_6_title" text="Leveringsaftaler" />
+		<text name="tc_help_yardJobs_6" text="En landmand, der var tilfreds med en levering af dine baller, kan bede dig om at forsyne ham fast: et antal baller hver gang, hø i juli og august hvert år, halm fra august til oktober, ensilage hver tredje måned (i de samme årstider på et kort på den sydlige halvkugle), til en pris, der ligger fast, når du accepterer. Når en levering er forfalden, dukker den op som en allerede accepteret opgave med en påmindelse, og området markeres som før: lever inden udgangen af de måneder. En misset levering koster dig hos landmanden som enhver opgave, og to afslutter aftalen; hver overholdt levering giver dig hans velvilje. Dine aftaler findes i visningen Baller under fanen Forsyninger, hvor du kan opsige en, selvom landmanden ikke vil tænke lige så godt om dig. Er landmandens teleskoplæsser væk, kommer ballerne stadig til hans gård, bare uden den; er der ingen gård at bruge, til kanten af en af hans marker. Tag i begge tilfælde dit eget udstyr med til aflæsning. Når du accepterer, vælger du, hvor mange baller hver levering er; literprisen er landmandens. De fleste landmænd tilbyder at fortsætte, når en aftale er overholdt til ende." />
 		<text name="tc_help_cat_show" text="Landbrugsshow" />
 		<text name="tc_help_show_title" text="Amtsshowet" />
 		<text name="tc_help_show_1" text="Hvert år, i sensommeren efter høsten, afholder en landmand amtsshowet på sin jord: husdyrklasser på en græsshowplads og en pløjekonkurrence på stub ved siden af (hvor markerne er små, på en anden mark i nærheden; fanen Show navngiver det, og hver grund er på kortet på dagen), alt sammen på én dag. Det annonceres to eller tre måneder i forvejen i indbakken, med en påmindelse en uge før og en anden på dagen. Skilte sættes op rundt om i området en måned før, og stedet er markeret på kortet. Der er aldrig en auktion og et show på samme tid." />

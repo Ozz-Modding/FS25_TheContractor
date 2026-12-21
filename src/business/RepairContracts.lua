@@ -388,6 +388,12 @@ function TheContractorRepairContracts.getContractVehicleIds()
                     result[vehicleId] = job
                 end
             end
+            -- 237: and their pallets to sell.
+            if job.yardPallets ~= nil and TheContractorYardPallets ~= nil then
+                for _, vehicleId in ipairs(TheContractorYardPallets.getPalletIds(job.yardPallets)) do
+                    result[vehicleId] = job
+                end
+            end
             -- 127: and their machine run dry, with its attachment.
             if job.refuel ~= nil and TheContractorEmergencyRefuel ~= nil then
                 for _, vehicleId in ipairs(TheContractorEmergencyRefuel.getMachineIds(job.refuel)) do

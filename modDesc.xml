@@ -846,6 +846,14 @@ Credits:
                     <text text="$l10n_tc_help_yardJobs_2"/>
                 </paragraph>
                 <paragraph>
+                    <title text="$l10n_tc_help_yardJobs_5_title"/>
+                    <text text="$l10n_tc_help_yardJobs_5"/>
+                </paragraph>
+                <paragraph>
+                    <title text="$l10n_tc_help_yardJobs_6_title"/>
+                    <text text="$l10n_tc_help_yardJobs_6"/>
+                </paragraph>
+                <paragraph>
                     <title text="$l10n_tc_help_yardJobs_3_title"/>
                     <text text="$l10n_tc_help_yardJobs_3"/>
                 </paragraph>

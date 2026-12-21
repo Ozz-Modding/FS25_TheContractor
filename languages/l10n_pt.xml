@@ -53,6 +53,8 @@
 		<text name="tc_setting_jobProgressBars_none" text="Nenhum" />
 		<text name="tc_setting_showVergeGuide" text="Mostrar linha de roçada" />
 		<text name="tc_toolTip_showVergeGuide" text="Perto de um trabalho de roçada de bermas aceite, desenha uma linha no chão pelo meio da berma a roçar, para guiar a sua segadora. Só para si: os outros jogadores escolhem a sua. Ctrl direito+G alterna por padrão." />
+		<text name="tc_setting_showFarmerAnimals" text="Mostrar animais dos agricultores NPC" />
+		<text name="tc_toolTip_showFarmerAnimals" text="Mostra os animais nos estábulos dos agricultores quando está perto da quinta deles. Desligue se o seu computador tiver dificuldades: os estábulos continuam com comida e palha na mesma. Só para si: os outros jogadores escolhem a sua." />
 		<text name="tc_setting_mapCircleColour" text="Cor dos círculos do mapa" />
 		<text name="tc_toolTip_mapCircleColour" text="A cor dos círculos que o mapa desenha em volta dos campos e locais dos seus trabalhos. Só para você: os outros jogadores escolhem a deles." />
 		<text name="tc_setting_mapCircleColour_red" text="Vermelho" />
@@ -159,6 +161,7 @@
 		<text name="tc_equipment_need_disposalSkip" text="Caçamba para descarte de peças (separador Empreiteiro do menu de construção)" />
 		<text name="tc_equipment_need_chainsaw" text="Motosserra" />
 		<text name="tc_equipment_need_trailerTractor" text="Trator para puxar o reboque do agricultor (ele fica cheio no pátio)" />
+		<text name="tc_equipment_need_palletFlatbed" text="Um reboque plataforma (e um empilhador ou carregadora) para as paletes do agricultor no pátio" />
 		<text name="tc_equipment_need_diesel" text="Diesel do seu próprio stock, em qualquer veículo que o transporte (reboque de combustível, palete de tanque de diesel)" />
 		<text name="tc_detail_age" text="Idade" />
 		<text name="tc_detail_workSpeed" text="Trabalho Velocidade" />
@@ -372,6 +375,7 @@
 		<text name="tc_jobType_roadsideVerge" text="Roçar bermas" />
 		<text name="tc_jobType_yardBales" text="Entregar fardos" />
 		<text name="tc_jobType_yardHaul" text="Vender uma carga" />
+		<text name="tc_jobType_yardPallets" text="Vender paletes" />
 		<text name="tc_jobType_emergencyRefuel" text="Reabastecimento de emergência" />
 		<text name="tc_jobType_attendAuction" text="Comparecer ao leilão" />
 		<text name="tc_jobType_attendShow" text="Compareça à Exposição" />
@@ -1723,6 +1727,14 @@
 		<text name="tc_yardBales_eventName" text="Fardos para um agricultor" />
 		<text name="tc_yardBales_offerTitle" text="Falta de %s" />
 		<text name="tc_yardBales_offerBody" text="Estamos sem %s e ouvi dizer que você tem. Você poderia trazer cerca de %s fardos (%s) para o pátio? Coloque-os no chão na área que vou marcar para você (ela será adicionada ao seu mapa assim que você confirmar). A empilhadeira telescópica e o garfo para fardos estarão ao lado, caso você precise usá-los. Obrigado, %s" />
+		<text name="tc_yardBales_advertEventName" text="Resposta ao seu anúncio de fardos" />
+		<text name="tc_yardBales_advertTitle" text="Sobre os seus fardos de %s" />
+		<text name="tc_yardBales_advertBody" text="Vi o seu anúncio de fardos de %s. Poderia trazer cerca de %s deles (%s) para o pátio? Coloque-os no chão na área que vou marcar (aparece no seu mapa quando aceitar). O manipulador telescópico e o garfo de fardos estarão ao lado se quiser. Obrigado, %s" />
+		<text name="tc_yardBales_fieldAdvertBody" text="Vi o seu anúncio de fardos de %s. Poderia levar cerca de %s deles (%s) ao campo %s? Coloque-os no chão na área que vou marcar na sua orla (aparece no seu mapa quando aceitar). Não tenho lá manipulador telescópico, por isso vai precisar do seu próprio equipamento para os descarregar. Obrigado, %s" />
+		<text name="tc_yardBales_fieldLocation" text="%s, campo %s" />
+		<text name="tc_yardBales_kitLabel" text="Manipulador telescópico" />
+		<text name="tc_yardBales_kitProvided" text="Do agricultor, junto à área" />
+		<text name="tc_yardBales_kitNone" text="Nenhum: traga o seu" />
 		<text name="tc_yardBales_fill_STRAW" text="palha" />
 		<text name="tc_yardBales_fill_DRYGRASS_WINDROW" text="feno" />
 		<text name="tc_yardBales_fill_SILAGE" text="silagem" />
@@ -1749,7 +1761,63 @@
 		<text name="tc_yardBales_detailOrder" text="Pedido" />
 		<text name="tc_jobDetails_place" text="Local" />
 		<text name="tc_yardBales_summaryLine" text="%s para %s" />
-		<text name="tc_yardBales_missedNotification" text="Trabalho falhou: os fardos não estavam no quintal do agricultor dentro do prazo." />
+		<text name="tc_yardBales_missedNotification" text="Trabalho falhou: os fardos não foram entregues ao agricultor dentro do prazo." />
+		<text name="tc_baleAdvert_bales" text="%d fardos" />
+		<text name="tc_baleAdvert_chipAdvertised" text="Anunciado" />
+		<text name="tc_baleAdvert_sectionHeld" text="Na quinta" />
+		<text name="tc_baleAdvert_size" text="Fardos de %s" />
+		<text name="tc_baleAdvert_sectionAdvert" text="Anúncio" />
+		<text name="tc_baleAdvert_advertised" text="Ainda anunciados" />
+		<text name="tc_baleAdvert_runsUntil" text="Até" />
+		<text name="tc_baleAdvert_endOf" text="Fim de %s" />
+		<text name="tc_baleAdvert_notAdvertised" text="Não anunciado" />
+		<text name="tc_baleAdvert_advertiseButton" text="Anunciar" />
+		<text name="tc_baleAdvert_withdrawButton" text="Retirar anúncio" />
+		<text name="tc_baleAdvert_withdrawConfirm" text="Retirar o seu anúncio de fardos de %s? A taxa não é reembolsada." />
+		<text name="tc_baleAdvert_dialog_title" text="Anunciar fardos" />
+		<text name="tc_baleAdvert_dialog_countLabel" text="Fardos" />
+		<text name="tc_baleAdvert_dialog_held" text="Tem %d fardos de %s." />
+		<text name="tc_baleAdvert_dialog_how" text="Os agricultores que os usam respondem, pedindo uma parte de cada vez." />
+		<text name="tc_baleAdvert_dialog_replaces" text="Substitui o seu anúncio de %d fardos." />
+		<text name="tc_baleAdvert_dialog_tooFew" text="Precisa de pelo menos %d fardos de %s para os anunciar." />
+		<text name="tc_baleAdvert_dialog_place" text="Publicar anúncio" />
+		<text name="tc_baleSupply_offerTitle" text="Uma encomenda regular de %s" />
+		<text name="tc_baleSupply_offerBody" text="Aqueles fardos de %s eram mesmo o que precisávamos. Podes abastecer-nos com regularidade? Cerca de %s fardos de cada vez, %s, durante %s, a cerca de %s por entrega, mas acertamos a quantidade quando aceitares. Quando uma estiver para vir, marco a área como antes e recebes um lembrete. Obrigado, %s" />
+		<text name="tc_baleSupply_agreeButton" text="Aceitar" />
+		<text name="tc_baleSupply_finishedTitle" text="O nosso acordo de %s" />
+		<text name="tc_baleSupply_finishedBody" text="Essa foi a última entrega de %s que combinaste trazer-nos. Obrigado por nos manteres abastecidos, foi um prazer. %s" />
+		<text name="tc_baleSupply_endedTitle" text="O nosso acordo de %s" />
+		<text name="tc_baleSupply_endedBody" text="Lamento, mas já não posso contar contigo para a nossa %s, por isso de agora em diante vou procurar noutro lado. O nosso acordo acabou. %s" />
+		<text name="tc_baleSupply_dueNotification" text="Acordo de fornecimento: cerca de %d fardos de %s a entregar em %s até %s" />
+		<text name="tc_baleSupply_whenYearly" text="de %s a %s todos os anos" />
+		<text name="tc_baleSupply_whenEvery" text="a cada %d meses" />
+		<text name="tc_baleSupply_termYears" text="%d anos" />
+		<text name="tc_baleSupply_termDeliveries" text="%d entregas" />
+		<text name="tc_baleSupply_window" text="%s - %s" />
+		<text name="tc_baleSupply_cancelButton" text="Cancelar acordo" />
+		<text name="tc_baleSupply_cancelConfirm" text="Cancelar o teu acordo de fornecimento de fardos com %s? Não vai pensar tão bem de ti." />
+		<text name="tc_baleSupply_rowName" text="%s: %s" />
+		<text name="tc_baleSupply_chipDue" text="Pendente" />
+		<text name="tc_baleSupply_chipAgreement" text="Acordo" />
+		<text name="tc_baleSupply_chipMissed" text="Falhada" />
+		<text name="tc_baleSupply_sectionAgreement" text="Acordo de fornecimento" />
+		<text name="tc_baleSupply_sectionProgress" text="Entregas" />
+		<text name="tc_baleSupply_farmer" text="Agricultor" />
+		<text name="tc_baleSupply_perDelivery" text="Por entrega" />
+		<text name="tc_baleSupply_price" text="Paga" />
+		<text name="tc_baleSupply_when" text="Quando" />
+		<text name="tc_baleSupply_nextDelivery" text="Próxima entrega" />
+		<text name="tc_baleSupply_dueBy" text="Até %s" />
+		<text name="tc_baleSupply_deliveriesLeft" text="Por fazer" />
+		<text name="tc_baleSupply_countOf" text="%d de %d" />
+		<text name="tc_baleSupply_missed" text="Falhadas" />
+		<text name="tc_baleSupply_renewTitle" text="Continuamos com a %s?" />
+		<text name="tc_baleSupply_renewBody" text="Essa foi a última entrega de %s que combinámos, e deu-nos muito jeito. Continuamos? Cerca de %s fardos de cada vez, %s, durante %s, a cerca de %s por entrega, mas acertamos a quantidade quando aceitares. Obrigado, %s" />
+		<text name="tc_baleSupply_dialog_title" text="Acordo de fornecimento" />
+		<text name="tc_baleSupply_dialog_countLabel" text="Fardos por entrega" />
+		<text name="tc_baleSupply_dialog_ask" text="%s pede cerca de %d fardos de %s de cada vez, %s, durante %s." />
+		<text name="tc_baleSupply_dialog_pays" text="Cada entrega paga %s (%s)." />
+		<text name="tc_baleSupply_dialog_note" text="%s fixa o preço por litro para todo o acordo: mais fardos pagam mais." />
 		<text name="tc_yardHaul_eventName" text="Carga de um agricultor para vender" />
 		<text name="tc_yardHaul_offerTitle" text="Você pode vender uma carga para mim?" />
 		<text name="tc_yardHaul_offerBody_injured" text="Meu trabalhador se machucou e não poderá dirigir por um tempo, e eu não tenho mais ninguém. O reboque está cheio no pátio: cerca de %s de %s que precisa ir para %s. Você poderia trazer um trator, levá-lo até lá e descarregá-lo? Eu lhe pagarei pelo transporte; o dinheiro da colheita vem para mim. Obrigado, %s" />
@@ -1760,6 +1828,15 @@
 		<text name="tc_yardHaul_missedNotification" text="Trabalho falhou: a carga do agricultor não foi vendida dentro do prazo." />
 		<text name="tc_yardHaul_claimTitle" text="Reivindicação: uma carga que nunca chegou" />
 		<text name="tc_yardHaul_claimBody" text="Você deveria vender minha carga para mim, e %s de %s nunca chegou ao ponto de venda. Eu reivindiquei o valor que ela valia, e você pagou %s. Não vou me esquecer disso. %s" />
+		<text name="tc_yardPallets_eventName" text="Paletes de um agricultor para vender" />
+		<text name="tc_yardPallets_offerTitle" text="Podes vender as minhas paletes?" />
+		<text name="tc_yardPallets_offerBody_injured" text="O meu trabalhador está ferido e não vai conduzir durante algum tempo, e não tenho mais ninguém. Há %s paletes de %s à espera no pátio que têm de ir para %s. Podias trazer um reboque plataforma, carregá-las e levá-las lá? Pago-te o transporte; o dinheiro delas fica para mim. Obrigado, %s" />
+		<text name="tc_yardPallets_offerBody_sick" text="O meu trabalhador adoeceu e vai faltar uns dias, e não tenho mais ninguém para conduzir. Há %s paletes de %s à espera no pátio que têm de ir para %s. Podias trazer um reboque plataforma, carregá-las e levá-las lá? Pago-te o transporte; o dinheiro delas fica para mim. Obrigado, %s" />
+		<text name="tc_yardPallets_offerBody_left" text="O meu trabalhador foi-se embora esta manhã sem aviso, e não tenho ninguém para conduzir. Há %s paletes de %s à espera no pátio que têm de ir para %s. Podias trazer um reboque plataforma, carregá-las e levá-las lá? Pago-te o transporte; o dinheiro delas fica para mim. Obrigado, %s" />
+		<text name="tc_yardPallets_deliveryValue" text="%s paletes de %s para %s" />
+		<text name="tc_yardPallets_missedNotification" text="Trabalho falhado: as paletes do agricultor não foram vendidas a tempo." />
+		<text name="tc_yardPallets_claimTitle" text="Reclamação: paletes que nunca chegaram" />
+		<text name="tc_yardPallets_claimBody" text="Ias vender as minhas paletes e %s de %s nunca chegaram ao ponto de venda. Reclamei o seu valor e pagaste %s. Não vou esquecer isto. %s" />
 		<text name="tc_refuel_eventName" text="Uma máquina agrícola sem diesel" />
 		<text name="tc_refuel_offerTitle" text="Você pode me trazer um pouco de diesel?" />
 		<text name="tc_refuel_offerBody_headland" text="Meu %s ficou sem combustível no Campo %s. Eu estava tentando terminar a cabeceira antes de abastecer, e ele engasgou e parou faltando apenas uma passada. Você poderia me trazer um pouco de diesel hoje? %s me levará para casa. Eu pago pelo diesel e pelo seu incômodo. Obrigado, %s" />
@@ -1920,6 +1997,7 @@
 		<text name="tc_allocation_baleAndDeliverYourself" text="Você enfardará a palha e entregará os fardos pessoalmente - leve-os para %s." />
 		<text name="tc_allocation_deliverStrawYourself" text="Recolha os fardos de palha do campo e entregue-os em %s." />
 		<text name="tc_allocation_sellLoadYourself" text="Pegue o reboque do agricultor no pátio dele e despeje a carga em %s." />
+		<text name="tc_allocation_sellPalletsYourself" text="Carrega as paletes do agricultor no pátio dele e leva-as para %s." />
 		<text name="tc_allocation_playerOnly" text="Os trabalhadores não podem fazer este trabalho - somente você pode. Selecione &quot;Eu mesmo&quot;." />
 		<text name="tc_allocation_noSuppliesWarning" text="Você não tem %s em stock - o trabalho ficará em espera até que você o tenha." />
 		<text name="tc_allocation_selectWarning" text="Ainda a selecionar: %s." />
@@ -2345,6 +2423,7 @@
 		<text name="tc_claims_cause_sprayDrift" text="Deixou a pulverização atingir a propriedade de um vizinho" />
 		<text name="tc_claims_cause_cropSpill" text="Deixou a carga de um reboque basculante no campo" />
 		<text name="tc_claims_cause_grainTaken" text="Manteve uma carga que seria vendida para o agricultor" />
+		<text name="tc_claims_cause_palletsTaken" text="ficou com paletes que eram para vender pelo agricultor" />
 		<text name="tc_overhead_tradeAssociation" text="Associação de Empreiteiros Agrícolas" />
 		<text name="tc_overhead_tradeAssociation_desc" text="Filiação à associação comercial, %s por ano. Os membros ganham 5%% mais reputação por trabalho, obtêm 25%% de desconto em cursos de certificação e cobertura jurídica mais barata." />
 		<text name="tc_overhead_legalExpenses" text="Seguro de despesas jurídicas" />
@@ -2654,6 +2733,10 @@
 		<text name="tc_supplies_empty" text="Sem suprimentos para exibir" />
 		<text name="tc_supplies_emptyAdsConsumables" text="Sem óleos, líquido de arrefecimento, graxa ou pacotes de peças ADS na exploração agrícola" />
 		<text name="tc_supplies_emptyAdsParts" text="Sem caixas de peças de reposição na exploração agrícola" />
+		<text name="tc_supplies_viewBales" text="Fardos" />
+		<text name="tc_supplies_columnBale" text="Fardos" />
+		<text name="tc_supplies_columnAdvert" text="Anúncio" />
+		<text name="tc_supplies_emptyBales" text="Nenhum fardo de palha, feno ou silagem na quinta" />
 		<text name="tc_supplies_storage" text="Armazenamento" />
 		<text name="tc_supplies_chipHeld" text="%d em espera" />
 		<text name="tc_supplies_chipNone" text="Nenhum" />
@@ -3018,7 +3101,7 @@
 		<text name="tc_help_goodwill_5_title" text="Emprestar uma máquina"/>
 		<text name="tc_help_goodwill_5" text="De vez em quando, um agricultor com quem tem uma relação boa ou excelente pede emprestada uma das suas máquinas que se adequa à estação. Se a emprestar, fica fora durante algum tempo: não a pode usar nem vender até voltar, com parte do combustível gasto. Em troca recebe boa vontade e um pouco mais de confiança. Recusar não custa nada."/>
 		<text name="tc_help_farmerYards_title" text="Quintais dos agricultores" />
-		<text name="tc_help_farmerYards_1" text="Explorações agrícolas no mapa que nenhum jogador possui são quintais de agricultores, delimitados a partir de seus edifícios. Durante o dia, um agricultor fica parado em seu pátio." />
+		<text name="tc_help_farmerYards_1" text="Explorações agrícolas no mapa que nenhum jogador possui são quintais de agricultores, delimitados a partir de seus edifícios. Durante o dia, um agricultor fica parado em seu pátio. Os seus estábulos têm animais, que vê quando está perto da quinta (a definição Mostrar animais dos agricultores NPC desliga-os). De vez em quando um agricultor pede-te para venderes o que os seus animais produzem: algumas paletes à espera no pátio, para levar a um ponto de venda no teu próprio reboque plataforma." />
 		<text name="tc_help_farmerYards_2_title" text="Definindo um pátio" />
 		<text name="tc_help_farmerYards_2" text="O anfitrião ou um administrador pode marcar uma área agrícola como propriedade rural ou descartá-la, a partir da caixa correspondente no mapa do jogo. Um Marcador Central do Pátio (menu de construção) define onde realmente fica o centro do pátio. Baias para Máquinas no Pátio (dois tamanhos) marcam onde as máquinas e reboques do agricultor devem sair: uma máquina entra em uma baia livre onde caiba antes de qualquer outro lugar, então coloque-as onde você possa passar com um trator." />
 		<text name="tc_help_farmerYards_3_title" text="Decorando-o" />
@@ -3041,6 +3124,10 @@
 		<text name="tc_help_yardJobs_3" text="O condutor de um agricultor está ausente e o reboque dele está cheio no pátio, sob um pequeno círculo no seu mapa (o ponto de venda também tem um). Traga um trator, leve-o até o ponto de venda indicado e descarregue-o. Você receberá o pagamento pelo transporte; o dinheiro da colheita é deles. Uma carga que se extraviar será cobrada." />
 		<text name="tc_help_yardJobs_4_title" text="Reabastecimento de emergência" />
 		<text name="tc_help_yardJobs_4" text="A máquina de um agricultor ficou sem combustível em seu campo. Traga diesel do seu próprio stock, como preferir, e abasteça hoje mesmo. Eles pagam pelo diesel e pelo seu trabalho." />
+		<text name="tc_help_yardJobs_5_title" text="Anunciar os seus fardos" />
+		<text name="tc_help_yardJobs_5" text="Tem mais fardos de palha, feno ou silagem do que precisa? Anuncie-os na vista Fardos do separador Abastecimentos: escolha quantos e por quantos meses, e pague uma pequena taxa. Enquanto o anúncio durar, os agricultores cujos animais usam esses fardos respondem na caixa de entrada, cada um pedindo uma parte, entregue no seu pátio como acima, até acabar o que anunciou. Pagam o que paga um agricultor com falta de fardos, nunca mais do que o preço dos fardos na loja. Um agricultor sem pátio também pode responder quando nenhum pátio de agricultor aceita esses fardos: então vão para o chão na orla de um dos seus campos, sem manipulador telescópico, por isso traga o seu próprio equipamento para descarregar." />
+		<text name="tc_help_yardJobs_6_title" text="Acordos de fornecimento" />
+		<text name="tc_help_yardJobs_6" text="Um agricultor satisfeito com uma entrega dos seus fardos pode pedir-lhe que o abasteça com regularidade: um certo número de fardos de cada vez, feno em julho e agosto todos os anos, palha de agosto a outubro, silagem a cada três meses (nas mesmas estações num mapa do hemisfério sul), a um preço fixado quando aceita. Quando uma entrega está para vir, aparece como um trabalho já aceite, com um lembrete, e a área é marcada como antes: entregue até ao fim desses meses. Falhar uma custa-lhe com o agricultor como qualquer trabalho, e duas falhas terminam o acordo; cada entrega cumprida ganha-lhe a boa vontade dele. Os seus acordos estão na vista Fardos do separador Abastecimentos, onde pode cancelar um, embora o agricultor não vá pensar tão bem de si. Se o manipulador telescópico do agricultor não estiver, os fardos vão na mesma para o pátio dele, sem ele; sem pátio que se possa usar, vão para a orla de um dos seus campos. Em qualquer dos casos, traga o seu próprio equipamento para descarregar. Ao aceitar, escolhe quantos fardos tem cada entrega; o preço por litro é o do agricultor. A maioria dos agricultores propõe continuar quando um acordo é cumprido até ao fim." />
 		<text name="tc_help_cat_show" text="Exposição agrícola" />
 		<text name="tc_help_show_title" text="A exposição do condado" />
 		<text name="tc_help_show_1" text="Todos os anos, no final do verão, após a colheita, um agricultor organiza a exposição do condado em suas terras: classes de gado em um campo de exposição gramado e uma competição de arado em restolho ao lado (onde os campos são pequenos, em outro campo próximo; a aba Exposição o nomeia e cada parcela está no mapa no dia), tudo em um único dia. É anunciado com dois ou três meses de antecedência na Caixa de Entrada, com um lembrete uma semana antes e outro no dia. Placas são colocadas ao redor da área um mês antes e o local é marcado no mapa. Nunca há um leilão e uma exposição ao mesmo tempo." />

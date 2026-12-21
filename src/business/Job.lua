@@ -327,6 +327,10 @@ function TheContractorJob.new(id, farmId, jobType, fieldId, requiredSkillLevel, 
     -- clients.
     self.yardHaul = nil
 
+    -- 237: a farmer's pallets to sell, and why (TheContractorYardPallets),
+    -- nil for every other job. Saved and sent to clients.
+    self.yardPallets = nil
+
     -- 127: a farmer's machine run dry on their field, and why
     -- (TheContractorEmergencyRefuel), nil for every other job. Saved and
     -- sent to clients.
@@ -463,12 +467,16 @@ function TheContractorJob:getLocationText()
         end
         return self.workshop.vehicleName or "?"
     end
+    local field = g_fieldManager:getFieldById(self.fieldId)
+    local name = field ~= nil and field:getName() or tostring(self.fieldId)
+    -- 234: bales to the edge of a farmer's field: "Tom's field 12".
+    if self:isFieldDrop() then
+        return string.format(g_i18n:getText("tc_yardBales_fieldLocation"), self:getCustomerName() or "?", name)
+    end
     -- 124, 126: "Tom's yard".
     if self:isYardJob() then
         return string.format(g_i18n:getText("tc_yardBales_location"), self:getCustomerName() or "?")
     end
-    local field = g_fieldManager:getFieldById(self.fieldId)
-    local name = field ~= nil and field:getName() or tostring(self.fieldId)
     -- 152: "Lot 12 at the auction on Field 34".
     if self.lotInspection ~= nil then
         return string.format(g_i18n:getText("tc_lotInspection_location"), self.lotInspection.lotNumber, name)
@@ -556,7 +564,8 @@ function TheContractorJob:getSummaryText()
     end
     -- 124, 126: to or from a farmer's yard, no field.
     if self:isYardJob() then
-        local key = self.yardHaul ~= nil and "tc_yardHaul_summaryLine" or "tc_yardBales_summaryLine"
+        local key = (self.yardHaul ~= nil or self.yardPallets ~= nil) and "tc_yardHaul_summaryLine" or
+            "tc_yardBales_summaryLine"
         return string.format(g_i18n:getText(key), self:getDisplayTitle(), self:getLocationText())
     end
     local field = g_fieldManager:getFieldById(self.fieldId)
@@ -606,9 +615,15 @@ function TheContractorJob:needsPlayerDelivery()
 end
 
 -- 124, 126: a job in a farmer's yard (bales taken there, or a load of
--- theirs to sell), the farmer its customer.
+-- theirs to sell, 237: or their pallets), the farmer its customer.
 function TheContractorJob:isYardJob()
-    return self.yardDelivery ~= nil or self.yardHaul ~= nil
+    return self.yardDelivery ~= nil or self.yardHaul ~= nil or self.yardPallets ~= nil
+end
+
+-- 234: bales to the edge of a farmer's field (a farmer with no yard
+-- answering a bale advert), not their yard: no telehandler there.
+function TheContractorJob:isFieldDrop()
+    return self.yardDelivery ~= nil and self.yardDelivery.fieldDrop == true
 end
 
 -- 093: no hired crew - the farm's player(s) do it themselves.
@@ -700,7 +715,7 @@ end
 -- yard bale job's is its bales' ("Straw", "Hay"). 126: a farmer's load's
 -- is what's in it.
 function TheContractorJob:getCropTitle()
-    local yard = self.yardDelivery or self.yardHaul
+    local yard = self.yardDelivery or self.yardHaul or self.yardPallets
     if yard ~= nil then
         return TheContractorYardBales.getFillTypeTitle(yard)
     end
@@ -778,8 +793,12 @@ function TheContractorJob:getListFieldText()
         end
         return farmlandText(self.workshop.yardFarmlandId)
     end
+    -- 234: bales to the edge of a farmer's field: that field.
+    if self:isFieldDrop() then
+        return fieldName(self.fieldId)
+    end
     if self:isYardJob() then
-        return farmlandText((self.yardDelivery or self.yardHaul).yardFarmlandId)
+        return farmlandText((self.yardDelivery or self.yardHaul or self.yardPallets).yardFarmlandId)
     end
     local jobDef = TheContractorJobGeneration ~= nil and TheContractorJobGeneration.JOB_TYPES[self.jobType] or nil
     if jobDef ~= nil and jobDef.offField and self.refuel == nil and self.lotInspection == nil then

@@ -53,6 +53,8 @@
 		<text name="tc_setting_jobProgressBars_none" text="Ingen" />
 		<text name="tc_setting_showVergeGuide" text="Visa slåtterlinje" />
 		<text name="tc_toolTip_showVergeGuide" text="Nära ett vägkantsslåtterjobb du tagit ritas en linje på marken mitt längs vägkanten som ska slås, att köra slåttermaskinen efter. Bara för dig: andra spelare väljer själva. Höger Ctrl+G växlar som standard." />
+		<text name="tc_setting_showFarmerAnimals" text="Visa NPC-böndernas djur" />
+		<text name="tc_toolTip_showFarmerAnimals" text="Visar djuren i böndernas stallar när du är nära deras gård. Stäng av om din dator har det tungt: stallarna har foder och halm ändå. Bara för dig: andra spelare väljer själva." />
 		<text name="tc_setting_mapCircleColour" text="Färg på kartcirklar" />
 		<text name="tc_toolTip_mapCircleColour" text="Färgen på cirklarna som kartan ritar runt dina jobbs fält och platser. Bara för dig: andra spelare väljer sin egen." />
 		<text name="tc_setting_mapCircleColour_red" text="Röd" />
@@ -159,6 +161,7 @@
 		<text name="tc_equipment_need_disposalSkip" text="En container för att bära delarna till (fliken Entreprenör i byggmenyn)" />
 		<text name="tc_equipment_need_chainsaw" text="Motorsåg" />
 		<text name="tc_equipment_need_trailerTractor" text="En traktor för att dra bondens släpvagn (den väntar full på deras gård)" />
+		<text name="tc_equipment_need_palletFlatbed" text="En flakvagn (och en truck eller lastare) för bondens pallar på gården" />
 		<text name="tc_equipment_need_diesel" text="Diesel från ditt eget lager, i vad som helst som transporterar den (bränslevagn, dieseltankpall)" />
 		<text name="tc_detail_age" text="Ålder" />
 		<text name="tc_detail_workSpeed" text="Arbetshastighet" />
@@ -372,6 +375,7 @@
 		<text name="tc_jobType_roadsideVerge" text="Slå vägkanter" />
 		<text name="tc_jobType_yardBales" text="Leverera balar" />
 		<text name="tc_jobType_yardHaul" text="Sälj en last" />
+		<text name="tc_jobType_yardPallets" text="Sälj pallar" />
 		<text name="tc_jobType_emergencyRefuel" text="Akut tankning" />
 		<text name="tc_jobType_attendAuction" text="Delta i auktion" />
 		<text name="tc_jobType_attendShow" text="Delta i mässan" />
@@ -1723,6 +1727,14 @@
 		<text name="tc_yardBales_eventName" text="Balar till en bonde" />
 		<text name="tc_yardBales_offerTitle" text="Brist på %s" />
 		<text name="tc_yardBales_offerBody" text="Vi har brist på %s, och jag hör att du har några. Kan du ta med dig %s balar (%s) till gården? Lägg ner dem på marken i området jag markerar åt dig (det kommer med på din karta när du tackar ja). Teleskoplastaren och balgaffeln finns bredvid om du vill ha dem. Tack, %s" />
+		<text name="tc_yardBales_advertEventName" text="Svar på din balannons" />
+		<text name="tc_yardBales_advertTitle" text="Om dina balar av %s" />
+		<text name="tc_yardBales_advertBody" text="Jag såg din annons om balar av %s. Kan du köra över ungefär %s av dem (%s) till gården? Lägg dem på marken i området jag markerar (det syns på kartan när du tackar ja). Teleskoplastaren och balspjutet står bredvid om du vill använda dem. Tack, %s" />
+		<text name="tc_yardBales_fieldAdvertBody" text="Jag såg din annons om balar av %s. Kan du köra ut ungefär %s av dem (%s) till fält %s? Lägg dem på marken i området jag markerar vid kanten (det syns på kartan när du tackar ja). Jag har ingen teleskoplastare där, så du behöver egen utrustning för att lasta av. Tack, %s" />
+		<text name="tc_yardBales_fieldLocation" text="%ss fält %s" />
+		<text name="tc_yardBales_kitLabel" text="Teleskoplastare" />
+		<text name="tc_yardBales_kitProvided" text="Bondens, bredvid området" />
+		<text name="tc_yardBales_kitNone" text="Ingen: ta med egen" />
 		<text name="tc_yardBales_fill_STRAW" text="halm" />
 		<text name="tc_yardBales_fill_DRYGRASS_WINDROW" text="hö" />
 		<text name="tc_yardBales_fill_SILAGE" text="ensilage" />
@@ -1749,7 +1761,63 @@
 		<text name="tc_yardBales_detailOrder" text="Beställning" />
 		<text name="tc_jobDetails_place" text="Plats" />
 		<text name="tc_yardBales_summaryLine" text="%s till %s" />
-		<text name="tc_yardBales_missedNotification" text="Jobbet misslyckades: balarna var inte på bondens gård inom deadline." />
+		<text name="tc_yardBales_missedNotification" text="Jobbet misslyckades: balarna levererades inte till bonden inom deadline." />
+		<text name="tc_baleAdvert_bales" text="%d balar" />
+		<text name="tc_baleAdvert_chipAdvertised" text="Annonserat" />
+		<text name="tc_baleAdvert_sectionHeld" text="På gården" />
+		<text name="tc_baleAdvert_size" text="Balar på %s" />
+		<text name="tc_baleAdvert_sectionAdvert" text="Annons" />
+		<text name="tc_baleAdvert_advertised" text="Fortfarande annonserat" />
+		<text name="tc_baleAdvert_runsUntil" text="Pågår till" />
+		<text name="tc_baleAdvert_endOf" text="Slutet av %s" />
+		<text name="tc_baleAdvert_notAdvertised" text="Inte annonserat" />
+		<text name="tc_baleAdvert_advertiseButton" text="Annonsera" />
+		<text name="tc_baleAdvert_withdrawButton" text="Dra tillbaka annons" />
+		<text name="tc_baleAdvert_withdrawConfirm" text="Dra tillbaka din annons om balar av %s? Avgiften återbetalas inte." />
+		<text name="tc_baleAdvert_dialog_title" text="Annonsera balar" />
+		<text name="tc_baleAdvert_dialog_countLabel" text="Balar" />
+		<text name="tc_baleAdvert_dialog_held" text="Du har %d balar av %s." />
+		<text name="tc_baleAdvert_dialog_how" text="Lantbrukare som använder dem svarar och ber om en del i taget." />
+		<text name="tc_baleAdvert_dialog_replaces" text="Ersätter din annons om %d balar." />
+		<text name="tc_baleAdvert_dialog_tooFew" text="Du behöver minst %d balar av %s för att annonsera dem." />
+		<text name="tc_baleAdvert_dialog_place" text="Lägg in annons" />
+		<text name="tc_baleSupply_offerTitle" text="En fast beställning av %s" />
+		<text name="tc_baleSupply_offerBody" text="De där balarna med %s var precis vad vi behövde. Vill du förse oss regelbundet? Ungefär %s balar varje gång, %s, i %s, för ungefär %s per leverans, men det exakta antalet bestämmer vi när du godkänner. När en är aktuell märker jag ut ytan som förut, och du får en påminnelse. Tack, %s" />
+		<text name="tc_baleSupply_agreeButton" text="Godkänn" />
+		<text name="tc_baleSupply_finishedTitle" text="Vårt avtal om %s" />
+		<text name="tc_baleSupply_finishedBody" text="Det var den sista leveransen %s du lovade oss. Tack för att du höll oss försedda, det har varit ett nöje. %s" />
+		<text name="tc_baleSupply_endedTitle" text="Vårt avtal om %s" />
+		<text name="tc_baleSupply_endedBody" text="Tyvärr kan jag inte längre lita på dig när det gäller vårt %s, så jag skaffar det någon annanstans från och med nu. Vårt avtal är slut. %s" />
+		<text name="tc_baleSupply_dueNotification" text="Leveransavtal: ungefär %d balar %s ska levereras till %s senast %s" />
+		<text name="tc_baleSupply_whenYearly" text="%s till %s varje år" />
+		<text name="tc_baleSupply_whenEvery" text="var %d:e månad" />
+		<text name="tc_baleSupply_termYears" text="%d år" />
+		<text name="tc_baleSupply_termDeliveries" text="%d leveranser" />
+		<text name="tc_baleSupply_window" text="%s - %s" />
+		<text name="tc_baleSupply_cancelButton" text="Säg upp avtal" />
+		<text name="tc_baleSupply_cancelConfirm" text="Säga upp ditt leveransavtal för balar med %s? Det kommer inte att tala till din fördel." />
+		<text name="tc_baleSupply_rowName" text="%s: %s" />
+		<text name="tc_baleSupply_chipDue" text="Aktuell" />
+		<text name="tc_baleSupply_chipAgreement" text="Avtal" />
+		<text name="tc_baleSupply_chipMissed" text="Missad" />
+		<text name="tc_baleSupply_sectionAgreement" text="Leveransavtal" />
+		<text name="tc_baleSupply_sectionProgress" text="Leveranser" />
+		<text name="tc_baleSupply_farmer" text="Lantbrukare" />
+		<text name="tc_baleSupply_perDelivery" text="Per leverans" />
+		<text name="tc_baleSupply_price" text="Betalar" />
+		<text name="tc_baleSupply_when" text="När" />
+		<text name="tc_baleSupply_nextDelivery" text="Nästa leverans" />
+		<text name="tc_baleSupply_dueBy" text="Senast %s" />
+		<text name="tc_baleSupply_deliveriesLeft" text="Kvar" />
+		<text name="tc_baleSupply_countOf" text="%d av %d" />
+		<text name="tc_baleSupply_missed" text="Missade" />
+		<text name="tc_baleSupply_renewTitle" text="Ska vi fortsätta med %s?" />
+		<text name="tc_baleSupply_renewBody" text="Det var den sista avtalade leveransen %s, och den har hållit oss igång. Ska vi fortsätta? Ungefär %s balar varje gång, %s, i %s, för ungefär %s per leverans, men det exakta antalet bestämmer vi när du godkänner. Tack, %s" />
+		<text name="tc_baleSupply_dialog_title" text="Leveransavtal" />
+		<text name="tc_baleSupply_dialog_countLabel" text="Balar per leverans" />
+		<text name="tc_baleSupply_dialog_ask" text="%s ber om ungefär %d balar %s varje gång, %s, i %s." />
+		<text name="tc_baleSupply_dialog_pays" text="Varje leverans betalar %s (%s)." />
+		<text name="tc_baleSupply_dialog_note" text="%s sätter literpriset för hela avtalet: fler balar betalar mer." />
 		<text name="tc_yardHaul_eventName" text="En bondes last att sälja" />
 		<text name="tc_yardHaul_offerTitle" text="Kan du sälja en last åt mig?" />
 		<text name="tc_yardHaul_offerBody_injured" text="Min arbetare är skadad och kommer inte att köra på ett tag, och jag har ingen annan. Släpet står fullt på gården: ungefär %s av %s som måste gå till %s. Kan du ta med en traktor, köra den dit och tippa den? Jag betalar dig för transporten; pengarna för grödan kommer till mig. Tack, %s" />
@@ -1760,6 +1828,15 @@
 		<text name="tc_yardHaul_missedNotification" text="Jobbet misslyckades: bondens last såldes inte inom tidsfristen." />
 		<text name="tc_yardHaul_claimTitle" text="Krav: en last som aldrig kom fram" />
 		<text name="tc_yardHaul_claimBody" text="Du skulle sälja min last åt mig, och %s av %s nådde aldrig försäljningspunkten. Jag har gjort krav på vad den var värd, och du har betalat %s. Jag kommer inte att glömma detta. %s" />
+		<text name="tc_yardPallets_eventName" text="En bondes pallar att sälja" />
+		<text name="tc_yardPallets_offerTitle" text="Kan du sälja mina pallar?" />
+		<text name="tc_yardPallets_offerBody_injured" text="Min anställde är skadad och kör inte på ett tag, och jag har ingen annan. Det står %s pallar %s på gården som ska till %s. Kan du komma med en flakvagn, lasta dem och köra dit? Jag betalar dig för transporten; pengarna för varorna går till mig. Tack, %s" />
+		<text name="tc_yardPallets_offerBody_sick" text="Min anställde har blivit sjuk och är borta i flera dagar, och jag har ingen annan som kan köra. Det står %s pallar %s på gården som ska till %s. Kan du komma med en flakvagn, lasta dem och köra dit? Jag betalar dig för transporten; pengarna för varorna går till mig. Tack, %s" />
+		<text name="tc_yardPallets_offerBody_left" text="Min anställde gick i morse utan förvarning, och jag har ingen som kan köra. Det står %s pallar %s på gården som ska till %s. Kan du komma med en flakvagn, lasta dem och köra dit? Jag betalar dig för transporten; pengarna för varorna går till mig. Tack, %s" />
+		<text name="tc_yardPallets_deliveryValue" text="%s pallar %s till %s" />
+		<text name="tc_yardPallets_missedNotification" text="Uppdraget misslyckades: bondens pallar såldes inte i tid." />
+		<text name="tc_yardPallets_claimTitle" text="Krav: pallar som aldrig kom fram" />
+		<text name="tc_yardPallets_claimBody" text="Du skulle sälja mina pallar åt mig, och %s %s nådde aldrig försäljningsstället. Jag har krävt värdet och du har betalat %s. Det här glömmer jag inte. %s" />
 		<text name="tc_refuel_eventName" text="En bondemaskins diesel slut" />
 		<text name="tc_refuel_offerTitle" text="Kan du ge mig lite diesel?" />
 		<text name="tc_refuel_offerBody_headland" text="Min %s har gått tom på fält %s. Jag försökte tanka färdigt på vändtegen innan jag tankade, men den hostade och stannade med en omväg kvar. Kan du ge mig lite diesel idag? %s tar mig hem. Jag betalar för dieseln och ditt besvär. Tack, %s" />
@@ -1920,6 +1997,7 @@
 		<text name="tc_allocation_baleAndDeliverYourself" text="Du pressar halmen och levererar balarna själv - ta dem till %s." />
 		<text name="tc_allocation_deliverStrawYourself" text="Samla in halmbalarna från fältet och leverera dem till %s." />
 		<text name="tc_allocation_sellLoadYourself" text="Ta bondens släpvagn från deras gård och tippa lasten vid %s." />
+		<text name="tc_allocation_sellPalletsYourself" text="Lasta bondens pallar på gården och kör dem till %s." />
 		<text name="tc_allocation_playerOnly" text="Arbetare kan inte göra det här jobbet - bara du kan. Välj mig själv." />
 		<text name="tc_allocation_noSuppliesWarning" text="Du har ingen %s i lager - jobbet kommer att vara pausat tills du gör det." />
 		<text name="tc_allocation_selectWarning" text="Att välja: %s." />
@@ -2345,6 +2423,7 @@
 		<text name="tc_claims_cause_sprayDrift" text="lät sprutan driva över på en grannes mark" />
 		<text name="tc_claims_cause_cropSpill" text="lämnade en tippad släps last på fältet" />
 		<text name="tc_claims_cause_grainTaken" text="behöll en last som skulle säljas åt bonden" />
+		<text name="tc_claims_cause_palletsTaken" text="behöll pallar som skulle säljas åt bonden" />
 		<text name="tc_overhead_tradeAssociation" text="Jordbruksentreprenörers Förening" />
 		<text name="tc_overhead_tradeAssociation_desc" text="Medlemskap i branschorganisation, %s per år. Medlemmar får 5%% bättre rykte per jobb, 25%% rabatt på certifieringskurser och billigare juridiskt skydd." />
 		<text name="tc_overhead_legalExpenses" text="Rättsskyddsförsäkring" />
@@ -2654,6 +2733,10 @@
 		<text name="tc_supplies_empty" text="Inga tillbehör att visa" />
 		<text name="tc_supplies_emptyAdsConsumables" text="Inga ADS-oljor, kylvätska, fett eller reservdelspaket på gården" />
 		<text name="tc_supplies_emptyAdsParts" text="Inga reservdelslådor på gården" />
+		<text name="tc_supplies_viewBales" text="Balar" />
+		<text name="tc_supplies_columnBale" text="Balar" />
+		<text name="tc_supplies_columnAdvert" text="Annons" />
+		<text name="tc_supplies_emptyBales" text="Inga halm-, hö- eller ensilagebalar på gården" />
 		<text name="tc_supplies_storage" text="Förvaring" />
 		<text name="tc_supplies_chipHeld" text="%d på vänt" />
 		<text name="tc_supplies_chipNone" text="Ingen" />
@@ -3018,7 +3101,7 @@
 		<text name="tc_help_goodwill_5_title" text="Låna ut en maskin"/>
 		<text name="tc_help_goodwill_5" text="Då och då ber en bonde som du har ett bra eller utmärkt förhållande till att få låna en av dina maskiner som passar årstiden. Lånar du ut den är den borta ett tag: du kan varken använda eller sälja den förrän den är tillbaka, med en del av bränslet förbrukat. I gengäld får du goodwill och lite mer förtroende. Att säga nej kostar ingenting."/>
 		<text name="tc_help_farmerYards_title" text="Bondgårdar" />
-		<text name="tc_help_farmerYards_1" text="Gårdar på kartan som ingen spelare äger är bondgårdar, utarbetade från deras byggnader. I dagsljus står en bonde omkring på sin gård." />
+		<text name="tc_help_farmerYards_1" text="Gårdar på kartan som ingen spelare äger är bondgårdar, utarbetade från deras byggnader. I dagsljus står en bonde omkring på sin gård. Deras stallar har djur, som du ser när du är nära gården (inställningen Visa NPC-böndernas djur stänger av dem). Då och då ber en bonde dig sälja det hans djur ger: några pallar på gården som du kör till ett försäljningsställe på din egen flakvagn." />
 		<text name="tc_help_farmerYards_2_title" text="Ange en gård" />
 		<text name="tc_help_farmerYards_2" text="Värden eller en administratör kan markera en jordbruksmark som en bondegård, eller utesluta en, från dess ruta på spelkartan. En Gårdscentrummarkör (konstruktionsmeny) anger var gårdens mittpunkt verkligen är. Maskinplatser på gården (två storlekar) markerar var bondens maskiner och släpvagnar ska tas ut: en maskin ska placeras i en ledig plats innan den får plats någon annanstans, så placera dem där du kan ta en traktor." />
 		<text name="tc_help_farmerYards_3_title" text="Klädsel" />
@@ -3041,6 +3124,10 @@
 		<text name="tc_help_yardJobs_3" text="En bondes chaufför är iväg, och deras släpvagn står full på gården, under en liten cirkel på din karta (försäljningsstället har också en). Ta med en traktor, kör den till det namngivna försäljningsstället och tippa den. Du får betalt för transporten; grödans pengar är deras. Ett lass som kommer bort hämtas ut." />
 		<text name="tc_help_yardJobs_4_title" text="Nödtankning" />
 		<text name="tc_help_yardJobs_4" text="En bondes maskin har sinat på sin åker. Ta med diesel från ditt eget lager, hur du vill, och fyll den idag. De betalar för dieseln och ditt besvär." />
+		<text name="tc_help_yardJobs_5_title" text="Annonsera dina balar" />
+		<text name="tc_help_yardJobs_5" text="Har du fler halm-, hö- eller ensilagebalar än du behöver? Annonsera dem från vyn Balar på fliken Förnödenheter: välj hur många och i hur många månader, och betala en liten avgift. Medan annonsen pågår svarar lantbrukare vars djur använder de balarna i inkorgen, var och en med en begäran om en del, levererad till deras gård som ovan, tills det annonserade är slut. De betalar vad en lantbrukare som saknar balar betalar, aldrig mer än butikens pris för balar. En lantbrukare utan gård kan också svara när ingen lantbrukares gård tar de balarna: då läggs de på marken vid kanten av ett av deras fält, utan teleskoplastare, så ta med egen utrustning för att lasta av." />
+		<text name="tc_help_yardJobs_6_title" text="Leveransavtal" />
+		<text name="tc_help_yardJobs_6" text="En lantbrukare som var nöjd med en leverans av dina balar kan be dig att förse honom regelbundet: ett antal balar varje gång, hö i juli och augusti varje år, halm från augusti till oktober, ensilage var tredje månad (under samma årstider på en karta på södra halvklotet), till ett pris som är fast när du godkänner. När en leverans är aktuell dyker den upp som ett redan antaget uppdrag, med en påminnelse, och ytan märks ut som förut: leverera före slutet av de månaderna. En missad leverans kostar dig hos lantbrukaren som vilket uppdrag som helst, och två avslutar avtalet; varje leverans du håller ger dig hans välvilja. Dina avtal finns i vyn Balar under fliken Förnödenheter, där du kan säga upp ett, även om lantbrukaren inte kommer att tänka lika gott om dig. Är lantbrukarens teleskoplastare borta går balarna ändå till hans gård, bara utan den; finns ingen gård att använda går de till kanten av ett av hans fält. Ta i båda fallen med egen utrustning för att lasta av. När du godkänner väljer du hur många balar varje leverans är; literpriset är lantbrukarens. De flesta lantbrukare erbjuder sig att fortsätta när ett avtal har hållits till slutet." />
 		<text name="tc_help_cat_show" text="Jordbruksmässa" />
 		<text name="tc_help_show_title" text="Länsmässan" />
 		<text name="tc_help_show_1" text="Varje år, på sensommaren efter skörden, anordnar en bonde länsmässan på sin mark: boskapsklasser på en gräsmatta och en plöjningstävling på stubb bredvid (där fälten är små, på en annan åker i närheten; fliken Visa namnger den, och varje tomt finns på kartan samma dag), allt på en och samma dag. Det tillkännages två eller tre månader i förväg i inkorgen, med en påminnelse en vecka innan och en annan samma dag. Skyltar sätts upp runt området en månad innan och platsen markeras på kartan. Det är aldrig en auktion och en utställning samtidigt." />

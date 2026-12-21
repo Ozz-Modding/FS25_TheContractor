@@ -53,6 +53,8 @@
 		<text name="tc_setting_jobProgressBars_none" text="Geen" />
 		<text name="tc_setting_showVergeGuide" text="Maailijn bermen tonen" />
 		<text name="tc_toolTip_showVergeGuide" text="Bij een aangenomen bermmaaiklus een lijn op de grond tekenen door het midden van de te maaien berm, om je maaier langs te sturen. Alleen voor jou: andere spelers kiezen zelf. Rechter Ctrl+G schakelt het standaard om." />
+		<text name="tc_setting_showFarmerAnimals" text="Dieren van NPC-boeren tonen" />
+		<text name="tc_toolTip_showFarmerAnimals" text="Toont de dieren in de stallen van de boeren als je bij hun erf bent. Zet het uit als je computer het zwaar heeft: de stallen houden toch voer en stro. Alleen voor jou: andere spelers kiezen zelf." />
 		<text name="tc_setting_mapCircleColour" text="Kleur kaartcirkels" />
 		<text name="tc_toolTip_mapCircleColour" text="De kleur van de cirkels die de kaart rond de velden en locaties van je opdrachten tekent. Alleen voor jou: andere spelers kiezen hun eigen kleur." />
 		<text name="tc_setting_mapCircleColour_red" text="Rood" />
@@ -159,6 +161,7 @@
 		<text name="tc_equipment_need_disposalSkip" text="Een afvalcontainer om de stukken naartoe te brengen (tabblad Aannemer in het bouwmenu)" />
 		<text name="tc_equipment_need_chainsaw" text="Kettingzaag" />
 		<text name="tc_equipment_need_trailerTractor" text="Een tractor om de aanhanger van de boer te trekken (deze staat vol op hun erf)" />
+		<text name="tc_equipment_need_palletFlatbed" text="Een dieplader of platte wagen (en een heftruck of lader) voor de pallets van de boer op zijn erf" />
 		<text name="tc_equipment_need_diesel" text="Diesel uit je eigen voorraad, in wat het ook vervoert (brandstofaanhanger, dieseltankpallet)" />
 		<text name="tc_detail_age" text="Leeftijd" />
 		<text name="tc_detail_workSpeed" text="Werk snelheid" />
@@ -372,6 +375,7 @@
 		<text name="tc_jobType_roadsideVerge" text="Bermen maaien" />
 		<text name="tc_jobType_yardBales" text="Balen afleveren" />
 		<text name="tc_jobType_yardHaul" text="Een lading verkopen" />
+		<text name="tc_jobType_yardPallets" text="Pallets verkopen" />
 		<text name="tc_jobType_emergencyRefuel" text="Noodtankbeurt" />
 		<text name="tc_jobType_attendAuction" text="Veiling bijwonen" />
 		<text name="tc_jobType_attendShow" text="Beurs bijwonen" />
@@ -1723,6 +1727,14 @@
 		<text name="tc_yardBales_eventName" text="Balen voor een boer" />
 		<text name="tc_yardBales_offerTitle" text="Tekort aan %s" />
 		<text name="tc_yardBales_offerBody" text="We hebben te weinig %s, en ik hoor dat jij er nog hebt. Kunt u ongeveer %s balen (%s) naar het erf brengen? Zet ze neer op de grond in het gebied dat ik voor u zal markeren (het komt op uw kaart te staan zodra u ja zegt). De verreiker en de balenvork staan ernaast als u ze nodig heeft. Bedankt, %s" />
+		<text name="tc_yardBales_advertEventName" text="Reactie op je balenadvertentie" />
+		<text name="tc_yardBales_advertTitle" text="Over je balen %s" />
+		<text name="tc_yardBales_advertBody" text="Ik zag je advertentie voor balen %s. Kun je er zo'n %s (%s) naar het erf brengen? Leg ze op de grond in het gebied dat ik voor je markeer (het komt op je kaart zodra je ja zegt). De verreiker en balenspies staan ernaast als je ze wilt gebruiken. Bedankt, %s" />
+		<text name="tc_yardBales_fieldAdvertBody" text="Ik zag je advertentie voor balen %s. Kun je er zo'n %s (%s) naar perceel %s brengen? Leg ze op de grond in het gebied dat ik aan de rand voor je markeer (het komt op je kaart zodra je ja zegt). Ik heb daar geen verreiker, dus je hebt je eigen materieel nodig om ze te lossen. Bedankt, %s" />
+		<text name="tc_yardBales_fieldLocation" text="%s, perceel %s" />
+		<text name="tc_yardBales_kitLabel" text="Verreiker" />
+		<text name="tc_yardBales_kitProvided" text="Van de boer, naast het gebied" />
+		<text name="tc_yardBales_kitNone" text="Geen: neem je eigen mee" />
 		<text name="tc_yardBales_fill_STRAW" text="stro" />
 		<text name="tc_yardBales_fill_DRYGRASS_WINDROW" text="hooi" />
 		<text name="tc_yardBales_fill_SILAGE" text="kuilvoer" />
@@ -1749,7 +1761,63 @@
 		<text name="tc_yardBales_detailOrder" text="Bestelling" />
 		<text name="tc_jobDetails_place" text="Plaats" />
 		<text name="tc_yardBales_summaryLine" text="%s tot %s" />
-		<text name="tc_yardBales_missedNotification" text="Taak mislukt: de balen waren niet op het erf van de boer voor de deadline." />
+		<text name="tc_yardBales_missedNotification" text="Taak mislukt: de balen zijn niet voor de deadline bij de boer afgeleverd." />
+		<text name="tc_baleAdvert_bales" text="%d balen" />
+		<text name="tc_baleAdvert_chipAdvertised" text="Geadverteerd" />
+		<text name="tc_baleAdvert_sectionHeld" text="Op de boerderij" />
+		<text name="tc_baleAdvert_size" text="Balen van %s" />
+		<text name="tc_baleAdvert_sectionAdvert" text="Advertentie" />
+		<text name="tc_baleAdvert_advertised" text="Nog geadverteerd" />
+		<text name="tc_baleAdvert_runsUntil" text="Loopt tot" />
+		<text name="tc_baleAdvert_endOf" text="Eind %s" />
+		<text name="tc_baleAdvert_notAdvertised" text="Niet geadverteerd" />
+		<text name="tc_baleAdvert_advertiseButton" text="Adverteren" />
+		<text name="tc_baleAdvert_withdrawButton" text="Advertentie intrekken" />
+		<text name="tc_baleAdvert_withdrawConfirm" text="Je advertentie voor balen %s intrekken? De kosten worden niet terugbetaald." />
+		<text name="tc_baleAdvert_dialog_title" text="Balen adverteren" />
+		<text name="tc_baleAdvert_dialog_countLabel" text="Balen" />
+		<text name="tc_baleAdvert_dialog_held" text="Je hebt %d balen %s." />
+		<text name="tc_baleAdvert_dialog_how" text="Boeren die ze gebruiken reageren erop en vragen telkens een deel." />
+		<text name="tc_baleAdvert_dialog_replaces" text="Vervangt je advertentie voor %d balen." />
+		<text name="tc_baleAdvert_dialog_tooFew" text="Je hebt minstens %d balen %s nodig om ze te adverteren." />
+		<text name="tc_baleAdvert_dialog_place" text="Advertentie plaatsen" />
+		<text name="tc_baleSupply_offerTitle" text="Een vaste bestelling %s" />
+		<text name="tc_baleSupply_offerBody" text="Die balen %s waren precies wat we nodig hadden. Wil je ons regelmatig bevoorraden? Zo'n %s balen per keer, %s, voor %s, voor zo'n %s per levering; het precieze aantal spreken we af als je akkoord gaat. Als er een gepland staat, markeer ik het vak zoals eerder en krijg je een herinnering. Bedankt, %s" />
+		<text name="tc_baleSupply_agreeButton" text="Akkoord" />
+		<text name="tc_baleSupply_finishedTitle" text="Onze afspraak over %s" />
+		<text name="tc_baleSupply_finishedBody" text="Dat was de laatste levering %s die je ons had toegezegd. Bedankt dat je ons draaiende hield, het was een genoegen. %s" />
+		<text name="tc_baleSupply_endedTitle" text="Onze afspraak over %s" />
+		<text name="tc_baleSupply_endedBody" text="Het spijt me, maar ik kan voor ons %s niet meer op je rekenen, dus ik haal het voortaan ergens anders. Onze afspraak is voorbij. %s" />
+		<text name="tc_baleSupply_dueNotification" text="Leveringsafspraak: zo'n %d balen %s te leveren bij %s vóór %s" />
+		<text name="tc_baleSupply_whenYearly" text="%s tot %s elk jaar" />
+		<text name="tc_baleSupply_whenEvery" text="elke %d maanden" />
+		<text name="tc_baleSupply_termYears" text="%d jaar" />
+		<text name="tc_baleSupply_termDeliveries" text="%d leveringen" />
+		<text name="tc_baleSupply_window" text="%s - %s" />
+		<text name="tc_baleSupply_cancelButton" text="Afspraak opzeggen" />
+		<text name="tc_baleSupply_cancelConfirm" text="Je leveringsafspraak voor balen met %s opzeggen? Dat zal je niet in dank worden afgenomen." />
+		<text name="tc_baleSupply_rowName" text="%s: %s" />
+		<text name="tc_baleSupply_chipDue" text="Gepland" />
+		<text name="tc_baleSupply_chipAgreement" text="Afspraak" />
+		<text name="tc_baleSupply_chipMissed" text="Gemist" />
+		<text name="tc_baleSupply_sectionAgreement" text="Leveringsafspraak" />
+		<text name="tc_baleSupply_sectionProgress" text="Leveringen" />
+		<text name="tc_baleSupply_farmer" text="Boer" />
+		<text name="tc_baleSupply_perDelivery" text="Per levering" />
+		<text name="tc_baleSupply_price" text="Betaalt" />
+		<text name="tc_baleSupply_when" text="Wanneer" />
+		<text name="tc_baleSupply_nextDelivery" text="Volgende levering" />
+		<text name="tc_baleSupply_dueBy" text="Vóór %s" />
+		<text name="tc_baleSupply_deliveriesLeft" text="Nog te gaan" />
+		<text name="tc_baleSupply_countOf" text="%d van %d" />
+		<text name="tc_baleSupply_missed" text="Gemist" />
+		<text name="tc_baleSupply_renewTitle" text="Gaan we door met %s?" />
+		<text name="tc_baleSupply_renewBody" text="Dat was de laatste afgesproken levering %s, en die heeft ons goed geholpen. Zullen we doorgaan? Zo'n %s balen per keer, %s, voor %s, voor zo'n %s per levering; het precieze aantal spreken we af als je akkoord gaat. Bedankt, %s" />
+		<text name="tc_baleSupply_dialog_title" text="Leveringsafspraak" />
+		<text name="tc_baleSupply_dialog_countLabel" text="Balen per levering" />
+		<text name="tc_baleSupply_dialog_ask" text="%s vraagt zo'n %d balen %s per keer, %s, voor %s." />
+		<text name="tc_baleSupply_dialog_pays" text="Elke levering betaalt %s (%s)." />
+		<text name="tc_baleSupply_dialog_note" text="%s bepaalt de prijs per liter, vast voor de hele afspraak: meer balen betalen meer." />
 		<text name="tc_yardHaul_eventName" text="Een boer heeft een lading te verkopen" />
 		<text name="tc_yardHaul_offerTitle" text="Kun je een lading voor me verkopen?" />
 		<text name="tc_yardHaul_offerBody_injured" text="Mijn werknemer is gewond en kan een tijdje niet rijden, en ik heb niemand anders. De trailer staat vol op het erf: ongeveer %s van %s die naar %s moet. Zou je een tractor kunnen brengen, de lading daarheen brengen en lossen? Ik betaal je voor het transport; het geld voor de oogst krijg ik. Bedankt, %s" />
@@ -1760,6 +1828,15 @@
 		<text name="tc_yardHaul_missedNotification" text="Taak mislukt: de lading van de boer is niet vóór de deadline verkocht." />
 		<text name="tc_yardHaul_claimTitle" text="Claim: een lading die nooit is aangekomen" />
 		<text name="tc_yardHaul_claimBody" text="Je zou mijn lading voor me verkopen, en %s van %s heeft het verkooppunt nooit bereikt. Ik heb de waarde ervan geclaimd en je hebt %s betaald. Ik zal dit niet vergeten. %s" />
+		<text name="tc_yardPallets_eventName" text="Pallets van een boer te koop" />
+		<text name="tc_yardPallets_offerTitle" text="Kun jij mijn pallets verkopen?" />
+		<text name="tc_yardPallets_offerBody_injured" text="Mijn medewerker is gewond en rijdt voorlopig niet, en ik heb niemand anders. Er staan %s pallets %s op het erf die naar %s moeten. Kun je met een platte wagen komen, ze laden en erheen brengen? Ik betaal je voor het transport; het geld voor de waren is voor mij. Bedankt, %s" />
+		<text name="tc_yardPallets_offerBody_sick" text="Mijn medewerker is ziek en een paar dagen weg, en ik heb niemand anders om te rijden. Er staan %s pallets %s op het erf die naar %s moeten. Kun je met een platte wagen komen, ze laden en erheen brengen? Ik betaal je voor het transport; het geld voor de waren is voor mij. Bedankt, %s" />
+		<text name="tc_yardPallets_offerBody_left" text="Mijn medewerker is vanochtend zonder opzegging vertrokken, en ik heb niemand om te rijden. Er staan %s pallets %s op het erf die naar %s moeten. Kun je met een platte wagen komen, ze laden en erheen brengen? Ik betaal je voor het transport; het geld voor de waren is voor mij. Bedankt, %s" />
+		<text name="tc_yardPallets_deliveryValue" text="%s pallets %s naar %s" />
+		<text name="tc_yardPallets_missedNotification" text="Opdracht mislukt: de pallets van de boer zijn niet op tijd verkocht." />
+		<text name="tc_yardPallets_claimTitle" text="Claim: pallets die nooit aankwamen" />
+		<text name="tc_yardPallets_claimBody" text="Je zou mijn pallets voor me verkopen, en %s %s heeft het verkooppunt nooit bereikt. Ik heb de waarde geclaimd en jij hebt %s betaald. Dit vergeet ik niet. %s" />
 		<text name="tc_refuel_eventName" text="Een boerenmachine zonder diesel" />
 		<text name="tc_refuel_offerTitle" text="Kun je me wat diesel brengen?" />
 		<text name="tc_refuel_offerBody_headland" text="Mijn %s is leeg op veld %s. Ik probeerde de kopakker af te maken voordat ik ging tanken, maar hij haperde en stopte met nog één doorgang te gaan. Zou je me vandaag wat diesel kunnen brengen? Met %s kom ik thuis. Ik betaal voor de diesel en de moeite. Bedankt, %s" />
@@ -1920,6 +1997,7 @@
 		<text name="tc_allocation_baleAndDeliverYourself" text="U perst het stro zelf en levert de balen af - breng ze naar %s." />
 		<text name="tc_allocation_deliverStrawYourself" text="Verzamel de strobalen van het veld en lever ze af bij %s." />
 		<text name="tc_allocation_sellLoadYourself" text="Neem de aanhanger van de boer van zijn erf en stort de lading bij %s." />
+		<text name="tc_allocation_sellPalletsYourself" text="Laad de pallets van de boer op zijn erf en breng ze naar %s." />
 		<text name="tc_allocation_playerOnly" text="Werknemers kunnen deze klus niet doen - alleen u. Selecteer 'Ikzelf'." />
 		<text name="tc_allocation_noSuppliesWarning" text="U heeft geen %s op voorraad - de klus wordt in de wacht gezet totdat u dat wel heeft." />
 		<text name="tc_allocation_selectWarning" text="Nog te selecteren: %s." />
@@ -2345,6 +2423,7 @@
 		<text name="tc_claims_cause_sprayDrift" text="De sproeivloeistof op het land van een buurman laten afdrijven" />
 		<text name="tc_claims_cause_cropSpill" text="De lading van een gekantelde aanhanger in het veld achtergelaten" />
 		<text name="tc_claims_cause_grainTaken" text="Een lading achtergehouden die voor de boer verkocht zou worden" />
+		<text name="tc_claims_cause_palletsTaken" text="hield pallets die voor de boer verkocht moesten worden" />
 		<text name="tc_overhead_tradeAssociation" text="Landbouw Aannemersvereniging" />
 		<text name="tc_overhead_tradeAssociation_desc" text="Lidmaatschap van de branchevereniging, %s per jaar. Leden verdienen 5%% meer reputatiepunten per klus, krijgen 25%% korting op certificeringscursussen en een goedkopere rechtsbijstandverzekering." />
 		<text name="tc_overhead_legalExpenses" text="Rechtsbijstandverzekering" />
@@ -2654,6 +2733,10 @@
 		<text name="tc_supplies_empty" text="Geen voorraden beschikbaar" />
 		<text name="tc_supplies_emptyAdsConsumables" text="Geen ADS oliën, koelvloeistof, vet of onderdelenpakketten op de boerderij" />
 		<text name="tc_supplies_emptyAdsParts" text="Geen dozen met reserveonderdelen op de boerderij" />
+		<text name="tc_supplies_viewBales" text="Balen" />
+		<text name="tc_supplies_columnBale" text="Balen" />
+		<text name="tc_supplies_columnAdvert" text="Advertentie" />
+		<text name="tc_supplies_emptyBales" text="Geen stro-, hooi- of kuilbalen op de boerderij" />
 		<text name="tc_supplies_storage" text="Opslag" />
 		<text name="tc_supplies_chipHeld" text="%d in de wacht" />
 		<text name="tc_supplies_chipNone" text="Geen" />
@@ -3018,7 +3101,7 @@
 		<text name="tc_help_goodwill_5_title" text="Een machine uitlenen"/>
 		<text name="tc_help_goodwill_5" text="Af en toe vraagt een boer met wie je een goede of uitstekende band hebt om een van je machines te lenen, een die bij het seizoen past. Leen je hem uit, dan is hij een tijdje weg: je kunt hem niet gebruiken of verkopen tot hij terug is, met wat brandstof minder. Je krijgt er goodwill en wat meer vertrouwen voor terug. Nee zeggen kost niets."/>
 		<text name="tc_help_farmerYards_title" text="Boerenerven" />
-		<text name="tc_help_farmerYards_1" text="Boerderijen op de kaart die geen enkele speler bezit, zijn boerenerven, afgebakend vanuit hun gebouwen. Overdag staat een boer in zijn erf." />
+		<text name="tc_help_farmerYards_1" text="Boerderijen op de kaart die geen enkele speler bezit, zijn boerenerven, afgebakend vanuit hun gebouwen. Overdag staat een boer in zijn erf. Hun stallen hebben dieren, die je ziet als je bij het erf bent (de instelling Dieren van NPC-boeren tonen zet ze uit). Af en toe vraagt een boer je te verkopen wat zijn dieren opbrengen: een paar pallets op zijn erf, die je op je eigen platte wagen naar een verkooppunt brengt." />
 		<text name="tc_help_farmerYards_2_title" text="Een erf instellen" />
 		<text name="tc_help_farmerYards_2" text="De host of een beheerder kan een stuk landbouwgrond markeren als erf van een boer, of juist uitsluiten, door het vakje op de in-game kaart aan te geven. Een markering voor het midden van het erf (bouwmenu) geeft aan waar het midden van het erf zich daadwerkelijk bevindt. De machinevakken op het erf (twee maten) geven aan waar de machines en aanhangers van de boer moeten worden uitgezet: een machine gaat eerst in een vrij vak waar hij in past, dus plaats ze waar je met een tractor kunt komen." />
 		<text name="tc_help_farmerYards_3_title" text="Aankleding" />
@@ -3041,6 +3124,10 @@
 		<text name="tc_help_yardJobs_3" text="De chauffeur van een boer is vertrokken en zijn aanhanger staat vol op het erf, onder een kleine cirkel op je kaart (het verkooppunt heeft er ook een). Neem een tractor mee, rijd ermee naar het genoemde verkooppunt en stort de lading. Je krijgt betaald voor het transport; de opbrengst van de oogst is voor hen. Een verloren lading wordt opgeëist." />
 		<text name="tc_help_yardJobs_4_title" text="Noodtankbeurt" />
 		<text name="tc_help_yardJobs_4" text="De machine van een boer is zonder benzine komen te zitten op zijn veld. Breng diesel uit je eigen voorraad mee, op welke manier je maar wilt, en vul de tank vandaag nog. Zij betalen voor de diesel en de moeite." />
+		<text name="tc_help_yardJobs_5_title" text="Je balen adverteren" />
+		<text name="tc_help_yardJobs_5" text="Meer stro-, hooi- of kuilbalen dan je nodig hebt? Adverteer ze vanuit de weergave Balen van het tabblad Voorraden: kies hoeveel en voor hoeveel maanden, en betaal een kleine vergoeding. Zolang de advertentie loopt, reageren boeren van wie de dieren die balen gebruiken in de inbox, elk met een vraag om een deel, geleverd op hun erf zoals hierboven, tot wat je adverteerde op is. Ze betalen wat een boer met een tekort aan balen betaalt, nooit meer dan de winkelprijs voor balen. Een boer zonder erf kan ook reageren als geen erf van een boer die balen neemt: die gaan dan op de grond aan de rand van een van zijn percelen, zonder verreiker, dus neem je eigen materieel mee om te lossen." />
+		<text name="tc_help_yardJobs_6_title" text="Leveringsafspraken" />
+		<text name="tc_help_yardJobs_6" text="Een boer die tevreden is met een levering van je balen, kan je vragen hem regelmatig te bevoorraden: elke keer een aantal balen, hooi elk jaar in juli en augustus, stro van augustus tot oktober, kuilvoer elke drie maanden (in dezelfde seizoenen op een kaart op het zuidelijk halfrond), voor een prijs die vastligt als je akkoord gaat. Als een levering gepland staat, verschijnt die als een al aangenomen opdracht, met een herinnering, en wordt het vak gemarkeerd zoals eerder: lever vóór het einde van die maanden. Een gemiste levering kost je bij de boer zoals elke opdracht, en na twee is de afspraak voorbij; elke nagekomen levering levert je zijn goodwill op. Je afspraken staan in de weergave Balen van het tabblad Voorraden, waar je er een kunt opzeggen, al zal de boer daar minder van je door denken. Is de verreiker van de boer weg, dan gaan de balen toch naar zijn erf, alleen zonder; is er geen erf te gebruiken, dan naar de rand van een van zijn velden. Neem in beide gevallen je eigen materieel mee om te lossen. Als je akkoord gaat, kies je hoeveel balen elke levering is; de prijs per liter bepaalt de boer. De meeste boeren bieden aan door te gaan als een afspraak tot het einde is nagekomen." />
 		<text name="tc_help_cat_show" text="Landbouwshow" />
 		<text name="tc_help_show_title" text="De provinciale show" />
 		<text name="tc_help_show_1" text="Elk jaar, in de nazomer na de oogst, organiseert een boer de provinciale show op zijn land: veeklassen op een grasveld en een ploegwedstrijd op stoppels ernaast (waar de velden klein zijn, op een ander veld in de buurt; het tabblad Show geeft de naam aan en elk perceel staat op de dag zelf op de kaart), allemaal op één dag. Het wordt twee of drie maanden van tevoren aangekondigd in de inbox, met een herinnering een week van tevoren en nog een op de dag zelf. Een maand van tevoren worden er borden in de omgeving geplaatst en de locatie wordt op de kaart gemarkeerd. Er is nooit tegelijkertijd een veiling en een show." />

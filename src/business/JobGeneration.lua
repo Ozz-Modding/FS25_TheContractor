@@ -182,7 +182,9 @@ TheContractorJobGeneration_mt = Class(TheContractorJobGeneration)
 --                    bales taken there and put down in a marked area
 --                    (job.yardDelivery, TheContractorYardBales), or 126's
 --                    load of theirs sold from it (job.yardHaul,
---                    TheContractorYardHaul). Its missed notification is
+--                    TheContractorYardHaul), or 237's pallets of theirs
+--                    (job.yardPallets, TheContractorYardPallets). Its
+--                    missed notification is
 --                    its own (tc_<type>_missedNotification).
 --   fillsBunker      230: the work ends in a farmer's bunker, the field's
 --                    crop mown and put in it, compacted and blanketed
@@ -361,6 +363,11 @@ TheContractorJobGeneration.JOB_TYPES = {
     yardHaul = { serverMeasured = true, playerOnly = true, noEquipment = true, offField = true,
         allocateOnAccept = true, yardDelivery = true, deliveryOnly = true, reputationReward = 10, skill = "haulage",
         equipmentNeed = "trailerTractor", fixedPrice = true },
+    -- 237: a farmer's pallets, from their yard to a selling point
+    -- (TheContractorYardPallets): 126's shape, with the player's own flatbed.
+    yardPallets = { serverMeasured = true, playerOnly = true, noEquipment = true, offField = true,
+        allocateOnAccept = true, yardDelivery = true, deliveryOnly = true, reputationReward = 8, skill = "haulage",
+        equipmentNeed = "palletFlatbed", fixedPrice = true },
     -- 127: a farmer's machine run dry on their field, filled from the farm's
     -- own diesel (TheContractorEmergencyRefuel). Its field only says where
     -- the machine is (offField: the marker's on the machine), it's due the

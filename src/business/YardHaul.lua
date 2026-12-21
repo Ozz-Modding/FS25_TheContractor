@@ -188,7 +188,7 @@ function TheContractorYardHaul.getFillTypeIndex(haul)
 end
 
 -- The farms with an open load to sell, and the farmers with any open job
--- in their yard (this, or 124's bales).
+-- in their yard (this, 124's bales or 237's pallets).
 function TheContractorYardHaul.getOpenJobs()
     local farms, farmers = {}, {}
     local jobs = g_currentMission.TheContractor.Jobs
@@ -200,6 +200,9 @@ function TheContractorYardHaul.getOpenJobs()
                     farmers[job.yardHaul.farmerId or 0] = true
                 elseif job.yardDelivery ~= nil then
                     farmers[job.yardDelivery.farmerId or 0] = true
+                elseif job.yardPallets ~= nil then
+                    -- 237: their pallets to sell.
+                    farmers[job.yardPallets.farmerId or 0] = true
                 end
             end
         end

@@ -53,6 +53,8 @@
 		<text name="tc_setting_jobProgressBars_none" text="None"/>
 		<text name="tc_setting_showVergeGuide" text="Show verge cutting line"/>
 		<text name="tc_toolTip_showVergeGuide" text="Near a verge cutting job you've taken on, draw a line on the ground down the middle of the verge to cut, to run your mower along. Just for you: other players choose their own. Right Ctrl+G switches it by default."/>
+		<text name="tc_setting_showFarmerAnimals" text="Show NPC Farmer Animals"/>
+		<text name="tc_toolTip_showFarmerAnimals" text="Show the animals in farmers' barns when you're near their yard. Turn it off if your machine struggles: their barns stay stocked with food and straw all the same. Just for you: other players choose their own."/>
 		<text name="tc_setting_mapCircleColour" text="Map circle colour"/>
 		<text name="tc_toolTip_mapCircleColour" text="The colour of the circles the map draws round your jobs' fields and sites. Just for you: other players choose their own."/>
 		<text name="tc_setting_mapCircleColour_red" text="Red"/>
@@ -159,6 +161,7 @@
 		<text name="tc_equipment_need_disposalSkip" text="A disposal skip to carry the pieces to (Contractor tab of the construction menu)"/>
 		<text name="tc_equipment_need_chainsaw" text="Chainsaw"/>
 		<text name="tc_equipment_need_trailerTractor" text="A tractor to pull the farmer's trailer (it waits full in their yard)"/>
+		<text name="tc_equipment_need_palletFlatbed" text="A flatbed trailer (and a forklift or loader) for the farmer's pallets in their yard"/>
 		<text name="tc_equipment_need_diesel" text="Diesel from your own stock, in whatever carries it (fuel trailer, diesel tank pallet)"/>
 		<text name="tc_detail_age" text="Age"/>
 		<text name="tc_detail_workSpeed" text="Work speed"/>
@@ -372,6 +375,7 @@
 		<text name="tc_jobType_roadsideVerge" text="Cut Verges"/>
 		<text name="tc_jobType_yardBales" text="Deliver Bales"/>
 		<text name="tc_jobType_yardHaul" text="Sell a Load"/>
+		<text name="tc_jobType_yardPallets" text="Sell Pallets"/>
 		<text name="tc_jobType_emergencyRefuel" text="Emergency Refuel"/>
 		<text name="tc_jobType_attendAuction" text="Attend Auction"/>
 		<text name="tc_jobType_attendShow" text="Attend Show"/>
@@ -1726,6 +1730,14 @@
 		<text name="tc_yardBales_eventName" text="Bales for a farmer"/>
 		<text name="tc_yardBales_offerTitle" text="Short of %s"/>
 		<text name="tc_yardBales_offerBody" text="We've run short of %s, and I hear you've got some. Could you bring about %s bales (%s) over to the yard? Put them down on the ground in the area I'll mark out for you (it goes on your map once you say yes). The telehandler and bale fork will be out beside it if you want them. Thanks, %s"/>
+		<text name="tc_yardBales_advertEventName" text="Reply to your bale advert"/>
+		<text name="tc_yardBales_advertTitle" text="About your %s bales"/>
+		<text name="tc_yardBales_advertBody" text="I saw your advert for %s bales. Could you bring about %s of them (%s) over to the yard? Put them down on the ground in the area I'll mark out for you (it goes on your map once you say yes). The telehandler and bale fork will be out beside it if you want them. Thanks, %s"/>
+		<text name="tc_yardBales_fieldAdvertBody" text="I saw your advert for %s bales. Could you bring about %s of them (%s) out to field %s? Put them down on the ground in the area I'll mark out at its edge for you (it goes on your map once you say yes). I've no telehandler out there, so you'll need your own kit to unload them. Thanks, %s"/>
+		<text name="tc_yardBales_fieldLocation" text="%s's field %s"/>
+		<text name="tc_yardBales_kitLabel" text="Telehandler"/>
+		<text name="tc_yardBales_kitProvided" text="The farmer's, beside the area"/>
+		<text name="tc_yardBales_kitNone" text="None: bring your own"/>
 		<text name="tc_yardBales_fill_STRAW" text="straw"/>
 		<text name="tc_yardBales_fill_DRYGRASS_WINDROW" text="hay"/>
 		<text name="tc_yardBales_fill_SILAGE" text="silage"/>
@@ -1752,7 +1764,63 @@
 		<text name="tc_yardBales_detailOrder" text="Order"/>
 		<text name="tc_jobDetails_place" text="Place"/>
 		<text name="tc_yardBales_summaryLine" text="%s to %s"/>
-		<text name="tc_yardBales_missedNotification" text="Job failed: the bales weren't in the farmer's yard by the deadline."/>
+		<text name="tc_yardBales_missedNotification" text="Job failed: the bales weren't delivered to the farmer by the deadline."/>
+		<text name="tc_baleAdvert_bales" text="%d bales"/>
+		<text name="tc_baleAdvert_chipAdvertised" text="Advertised"/>
+		<text name="tc_baleAdvert_sectionHeld" text="On the farm"/>
+		<text name="tc_baleAdvert_size" text="%s bales"/>
+		<text name="tc_baleAdvert_sectionAdvert" text="Advert"/>
+		<text name="tc_baleAdvert_advertised" text="Still advertised"/>
+		<text name="tc_baleAdvert_runsUntil" text="Runs until"/>
+		<text name="tc_baleAdvert_endOf" text="End of %s"/>
+		<text name="tc_baleAdvert_notAdvertised" text="Not advertised"/>
+		<text name="tc_baleAdvert_advertiseButton" text="Advertise"/>
+		<text name="tc_baleAdvert_withdrawButton" text="Withdraw advert"/>
+		<text name="tc_baleAdvert_withdrawConfirm" text="Take down your advert for %s bales? The fee isn't refunded."/>
+		<text name="tc_baleAdvert_dialog_title" text="Advertise Bales"/>
+		<text name="tc_baleAdvert_dialog_countLabel" text="Bales"/>
+		<text name="tc_baleAdvert_dialog_held" text="You have %d bales of %s."/>
+		<text name="tc_baleAdvert_dialog_how" text="Farmers who use them answer it, asking for some at a time."/>
+		<text name="tc_baleAdvert_dialog_replaces" text="Replaces your advert for %d bales."/>
+		<text name="tc_baleAdvert_dialog_tooFew" text="You need at least %d bales of %s to advertise them."/>
+		<text name="tc_baleAdvert_dialog_place" text="Place advert"/>
+		<text name="tc_baleSupply_offerTitle" text="A regular order for %s"/>
+		<text name="tc_baleSupply_offerBody" text="Those %s bales were just what we needed. Would you keep us supplied? About %s bales each time, %s, for %s, at about %s a delivery, though we can firm up on how many when you agree. I'll mark out the area as before when each one's due, and you'll get a reminder. Thanks, %s"/>
+		<text name="tc_baleSupply_agreeButton" text="Agree"/>
+		<text name="tc_baleSupply_finishedTitle" text="Our %s agreement"/>
+		<text name="tc_baleSupply_finishedBody" text="That's the last of the %s you agreed to bring us. Thanks for keeping us going, it's been a pleasure. %s"/>
+		<text name="tc_baleSupply_endedTitle" text="Our %s agreement"/>
+		<text name="tc_baleSupply_endedBody" text="I'm sorry, but I can't count on you for our %s any more, so I'll get it elsewhere from now on. Our agreement's over. %s"/>
+		<text name="tc_baleSupply_dueNotification" text="Supply agreement: about %d bales of %s due at %s by %s"/>
+		<text name="tc_baleSupply_whenYearly" text="%s to %s each year"/>
+		<text name="tc_baleSupply_whenEvery" text="every %d months"/>
+		<text name="tc_baleSupply_termYears" text="%d years"/>
+		<text name="tc_baleSupply_termDeliveries" text="%d deliveries"/>
+		<text name="tc_baleSupply_window" text="%s - %s"/>
+		<text name="tc_baleSupply_cancelButton" text="Cancel agreement"/>
+		<text name="tc_baleSupply_cancelConfirm" text="Call off your bale supply agreement with %s? They won't think as well of you for it."/>
+		<text name="tc_baleSupply_rowName" text="%s: %s"/>
+		<text name="tc_baleSupply_chipDue" text="Due"/>
+		<text name="tc_baleSupply_chipAgreement" text="Agreement"/>
+		<text name="tc_baleSupply_chipMissed" text="Missed"/>
+		<text name="tc_baleSupply_sectionAgreement" text="Supply agreement"/>
+		<text name="tc_baleSupply_sectionProgress" text="Deliveries"/>
+		<text name="tc_baleSupply_farmer" text="Farmer"/>
+		<text name="tc_baleSupply_perDelivery" text="Each delivery"/>
+		<text name="tc_baleSupply_price" text="Pays"/>
+		<text name="tc_baleSupply_when" text="When"/>
+		<text name="tc_baleSupply_nextDelivery" text="Next delivery"/>
+		<text name="tc_baleSupply_dueBy" text="By %s"/>
+		<text name="tc_baleSupply_deliveriesLeft" text="Still to come"/>
+		<text name="tc_baleSupply_countOf" text="%d of %d"/>
+		<text name="tc_baleSupply_missed" text="Missed"/>
+		<text name="tc_baleSupply_renewTitle" text="Carry on with our %s?"/>
+		<text name="tc_baleSupply_renewBody" text="That's the last of the %s we agreed, and it's kept us going. Shall we carry on? About %s bales each time, %s, for %s, at about %s a delivery, though we can firm up on how many when you agree. Thanks, %s"/>
+		<text name="tc_baleSupply_dialog_title" text="Supply Agreement"/>
+		<text name="tc_baleSupply_dialog_countLabel" text="Bales each time"/>
+		<text name="tc_baleSupply_dialog_ask" text="%s asked for about %d bales of %s each time, %s, for %s."/>
+		<text name="tc_baleSupply_dialog_pays" text="Each delivery pays %s (%s)."/>
+		<text name="tc_baleSupply_dialog_note" text="%s sets the price a litre, fixed for the whole agreement: more bales pay more."/>
 		<text name="tc_yardHaul_eventName" text="A farmer's load to sell"/>
 		<text name="tc_yardHaul_offerTitle" text="Can you sell a load for me?"/>
 		<text name="tc_yardHaul_offerBody_injured" text="My worker's hurt and won't be driving for a while, and I've nobody else. The trailer's sat full in the yard: about %s of %s that has to go to %s. Could you bring a tractor over, take it there and tip it? I'll pay you for the haulage; the money for the crop comes to me. Thanks, %s"/>
@@ -1763,6 +1831,15 @@
 		<text name="tc_yardHaul_missedNotification" text="Job failed: the farmer's load wasn't sold by the deadline."/>
 		<text name="tc_yardHaul_claimTitle" text="Claim: a load that never arrived"/>
 		<text name="tc_yardHaul_claimBody" text="You were to sell my load for me, and %s of %s never reached the selling point. I've claimed for what it was worth, and you've paid %s. I won't be forgetting this. %s"/>
+		<text name="tc_yardPallets_eventName" text="A farmer's pallets to sell"/>
+		<text name="tc_yardPallets_offerTitle" text="Can you sell my pallets?"/>
+		<text name="tc_yardPallets_offerBody_injured" text="My worker's hurt and won't be driving for a while, and I've nobody else. There are %s pallets of %s waiting in the yard that have to go to %s. Could you bring a flatbed over, load them up and take them there? I'll pay you for the haulage; the money for them comes to me. Thanks, %s"/>
+		<text name="tc_yardPallets_offerBody_sick" text="My worker's gone down with something and is off for days, and I've nobody else to drive. There are %s pallets of %s waiting in the yard that have to go to %s. Could you bring a flatbed over, load them up and take them there? I'll pay you for the haulage; the money for them comes to me. Thanks, %s"/>
+		<text name="tc_yardPallets_offerBody_left" text="My worker walked out this morning, no notice, and I've nobody to drive. There are %s pallets of %s waiting in the yard that have to go to %s. Could you bring a flatbed over, load them up and take them there? I'll pay you for the haulage; the money for them comes to me. Thanks, %s"/>
+		<text name="tc_yardPallets_deliveryValue" text="%s pallets of %s to %s"/>
+		<text name="tc_yardPallets_missedNotification" text="Job failed: the farmer's pallets weren't sold by the deadline."/>
+		<text name="tc_yardPallets_claimTitle" text="Claim: pallets that never arrived"/>
+		<text name="tc_yardPallets_claimBody" text="You were to sell my pallets for me, and %s of %s never reached the selling point. I've claimed for what it was worth, and you've paid %s. I won't be forgetting this. %s"/>
 		<text name="tc_refuel_eventName" text="A farmer's machine out of diesel"/>
 		<text name="tc_refuel_offerTitle" text="Can you bring me some diesel?"/>
 		<text name="tc_refuel_offerBody_headland" text="My %s has run dry on Field %s. I was trying to finish the headland before I filled up, and it coughed and stopped with one pass to go. Could you bring me some diesel today? %s will get me home. I'll pay for the diesel and your trouble. Thanks, %s"/>
@@ -1923,6 +2000,7 @@
 		<text name="tc_allocation_baleAndDeliverYourself" text="You will bale the straw and deliver the bales yourself - take them to %s."/>
 		<text name="tc_allocation_deliverStrawYourself" text="Collect the straw bales from the field and deliver them to %s."/>
 		<text name="tc_allocation_sellLoadYourself" text="Take the farmer's trailer from their yard and tip the load at %s."/>
+		<text name="tc_allocation_sellPalletsYourself" text="Load the farmer's pallets in their yard and take them to %s."/>
 		<text name="tc_allocation_playerOnly" text="Workers can't do this job - only you can. Select Myself."/>
 		<text name="tc_allocation_noSuppliesWarning" text="You have no %s in stock - the job will be on hold until you do."/>
 		<text name="tc_allocation_selectWarning" text="Still to select: %s."/>
@@ -2353,6 +2431,7 @@
 		<text name="tc_claims_cause_sprayDrift" text="let the spray drift onto a neighbour's land"/>
 		<text name="tc_claims_cause_cropSpill" text="left a tipped trailer's load in the field"/>
 		<text name="tc_claims_cause_grainTaken" text="kept a load that was to be sold for the farmer"/>
+		<text name="tc_claims_cause_palletsTaken" text="kept pallets that were to be sold for the farmer"/>
 		<text name="tc_overhead_tradeAssociation" text="Agricultural Contractors' Association"/>
 		<text name="tc_overhead_tradeAssociation_desc" text="Trade association membership, %s a year. Members earn 5%% more reputation per job, get 25%% off certification courses and cheaper legal cover."/>
 		<text name="tc_overhead_legalExpenses" text="Legal expenses insurance"/>
@@ -2663,6 +2742,10 @@
 		<text name="tc_supplies_empty" text="No supplies to show"/>
 		<text name="tc_supplies_emptyAdsConsumables" text="No ADS oils, coolant, grease or parts packs on the farm"/>
 		<text name="tc_supplies_emptyAdsParts" text="No spare parts boxes on the farm"/>
+		<text name="tc_supplies_viewBales" text="Bales"/>
+		<text name="tc_supplies_columnBale" text="Bales"/>
+		<text name="tc_supplies_columnAdvert" text="Advert"/>
+		<text name="tc_supplies_emptyBales" text="No straw, hay or silage bales on the farm"/>
 		<text name="tc_supplies_storage" text="Storage"/>
 		<text name="tc_supplies_chipHeld" text="%d on hold"/>
 		<text name="tc_supplies_chipNone" text="None"/>
@@ -3028,7 +3111,7 @@
 		<text name="tc_help_goodwill_5_title" text="Lending a machine"/>
 		<text name="tc_help_goodwill_5" text="Now and then a farmer you're on Good or Excellent terms with asks to borrow one of your machines that suits the season. Lend it and it's away for a while: you can't use or sell it until they bring it back, with some of its fuel used. They thank you with goodwill and a little more trust. Saying no costs nothing."/>
 		<text name="tc_help_farmerYards_title" text="Farmers' yards"/>
-		<text name="tc_help_farmerYards_1" text="Farms on the map that no player owns are farmers' yards, worked out from their buildings. In daylight, a farmer stands about in their yard."/>
+		<text name="tc_help_farmerYards_1" text="Farms on the map that no player owns are farmers' yards, worked out from their buildings. In daylight, a farmer stands about in their yard. Their barns have animals in, which you see when you're near the yard (the Show NPC Farmer Animals setting turns them off). Now and then a farmer asks you to sell what their animals make: a few pallets waiting in their yard, to take to a selling point on your own flatbed."/>
 		<text name="tc_help_farmerYards_2_title" text="Setting a yard"/>
 		<text name="tc_help_farmerYards_2" text="The host or an admin can mark a farmland as a farmer's yard, or rule one out, from its box on the in-game map. A Yard Centre Marker (construction menu) sets where the yard's middle really is. Yard Machine Bays (two sizes) mark where the farmer's machines and trailers should come out: a machine goes in a free bay it fits before anywhere else, so put them where you can get a tractor to."/>
 		<text name="tc_help_farmerYards_3_title" text="Dressing it"/>
@@ -3051,6 +3134,10 @@
 		<text name="tc_help_yardJobs_3" text="A farmer's driver is off, and their trailer stands full in the yard, under a small circle on your map (the selling point has one too). Bring a tractor, take it to the selling point named and tip it. You're paid for the haulage; the crop's money is theirs. A load that goes astray is claimed for."/>
 		<text name="tc_help_yardJobs_4_title" text="Emergency refuel"/>
 		<text name="tc_help_yardJobs_4" text="A farmer's machine has run dry on their field. Bring diesel from your own stock, however you like, and fill it up today. They pay for the diesel and your trouble."/>
+		<text name="tc_help_yardJobs_5_title" text="Advertising your bales"/>
+		<text name="tc_help_yardJobs_5" text="Got more straw, hay or silage bales than you need? Advertise them from the Bales view of the Supplies tab: pick how many and for how many months, and pay a small fee. While the advert runs, farmers whose animals use those bales answer it in the Inbox, each asking for some of them, delivered to their yard as above, until what you advertised has gone. They pay what a farmer short of bales pays, never more than the shop's price for bales. A farmer with no yard can answer too when no farmer's yard takes those bales: theirs go on the ground at the edge of one of their fields, with no telehandler there, so bring your own kit to unload."/>
+		<text name="tc_help_yardJobs_6_title" text="Supply agreements"/>
+		<text name="tc_help_yardJobs_6" text="A farmer pleased with a delivery of your bales may ask you to keep them supplied: so many bales each time, hay in July and August each year, straw from August to October, silage every three months (the same seasons on a southern map), at a price fixed when you agree. When a delivery's due it appears as a job already taken on, with a reminder, and the area's marked out as before: deliver by the end of those months. A miss costs you with the farmer as any job does, and two misses end the agreement; each delivery kept earns their goodwill. Your agreements are in the Bales view of the Supplies tab, where you can call one off, though the farmer won't think as well of you for it. If the farmer's telehandler is away, the bales still go to their yard, without it; with no yard to use, they go to the edge of one of their fields. Either way, bring your own kit to unload. When you agree, you choose how many bales each delivery is; the price a litre is the farmer's. Most farmers offer to carry on once an agreement's kept to the end."/>
 		<text name="tc_help_cat_show" text="Agricultural show"/>
 		<text name="tc_help_show_title" text="The county show"/>
 		<text name="tc_help_show_1" text="Every year, in late summer after the harvest, a farmer hosts the county show on their land: livestock classes on a grass showground and a ploughing match on stubble next door (where the fields are small, on another field nearby; the Show tab names it, and each plot is on the map on the day), all on one day. It's announced two or three months ahead in the Inbox, with a reminder a week before and another on the day. Signs go up around the area a month before and the site is marked on the map. There's never an auction and a show at the same time."/>

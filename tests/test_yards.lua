@@ -533,3 +533,67 @@ test("a yard request is set only for the host or an admin, on a real farmland an
     TCYardOverrideEvent.new(4, MODE.ON):run({ getIsServer = function() return true end })
     assertEquals(MODE.ON, client:getOverride(4))
 end)
+
+-- 232: what a yard's husbandries take and make.
+
+test("a yard's husbandries say what they take and make, from their specs, and decoration adds nothing", function()
+    local world = setup()
+    local HAY, SILAGE, STRAW, MANURE, SLURRY, MILK, EGG = 11, 12, 13, 21, 22, 23, 24
+    local cowshed = world:addBuilding({ farmlandId = 4, category = "ANIMALPENS", x = 0, z = 0 })
+    cowshed.spec_husbandryFood = { supportedFillTypes = { [HAY] = true, [SILAGE] = true } }
+    cowshed.spec_husbandryStraw = { inputFillType = STRAW, outputFillType = MANURE }
+    cowshed.spec_husbandryLiquidManure = { fillType = SLURRY }
+    cowshed.spec_husbandryMilk = { fillTypes = { MILK } }
+    world:addBuilding({ farmlandId = 4, category = "SHEDS", x = 20, z = 0 })
+    local henhouse = world:addBuilding({ farmlandId = 5, category = "ANIMALPENS", x = 500, z = 0 })
+    henhouse.spec_husbandryPallets = { fillTypes = { EGG } }
+    world:addBuilding({ farmlandId = 5, category = "SHEDS", x = 520, z = 0 })
+    -- A barn with no husbandry spec: decoration.
+    world:addBuilding({ farmlandId = 6, category = "ANIMALPENS", x = 900, z = 0 })
+    world:addBuilding({ farmlandId = 6, category = "SHEDS", x = 920, z = 0 })
+
+    local yards = world:detect()
+    local cows = TheContractorYards.getUses(findEntry(yards, 4))
+    assertEquals(1, cows.husbandryCount)
+    assertTrue(cows.takes[HAY] and cows.takes[SILAGE] and cows.takes[STRAW], "a cowshed takes hay, silage and straw")
+    assertTrue(cows.makes[MANURE] and cows.makes[SLURRY] and cows.makes[MILK], "and makes manure, slurry and milk")
+    assertEquals(nil, cows.takes[EGG])
+
+    local hens = TheContractorYards.getUses(findEntry(yards, 5))
+    assertEquals(1, hens.husbandryCount)
+    assertEquals(nil, next(hens.takes))
+    assertTrue(hens.makes[EGG], "a henhouse makes egg pallets")
+    -- 237: and its pallets apart; a cowshed's milk isn't one.
+    assertTrue(hens.pallets[EGG])
+    assertEquals(nil, cows.pallets[MILK])
+
+    local barn = TheContractorYards.getUses(findEntry(yards, 6))
+    assertEquals(0, barn.husbandryCount)
+    assertEquals(nil, next(barn.takes))
+    assertEquals(nil, next(barn.makes))
+
+    -- Not a yard: nothing.
+    assertEquals(0, TheContractorYards.getUses(nil).husbandryCount)
+end)
+
+test("straw bedding with manure turned off makes no manure", function()
+    local world = setup()
+    local pen = world:addBuilding({ farmlandId = 4, category = "ANIMALPENS" })
+    pen.spec_husbandryStraw = { inputFillType = 13, outputFillType = 21, isManureActive = false }
+    world:addBuilding({ farmlandId = 4, category = "SHEDS" })
+    local uses = TheContractorYards.getUses(findEntry((world:detect()), 4))
+    assertTrue(uses.takes[13], "still takes straw")
+    assertEquals(nil, uses.makes[21])
+end)
+
+test("a yard's uses, read by farmland", function()
+    local world = setup()
+    g_currentMission = g_currentMission or {}
+    g_currentMission.placeableSystem = { placeables = world.placeables }
+    g_currentMission.TheContractor = { Yards = world.yards }
+    local farmer = world:addBuilding({ farmlandId = 7, category = "ANIMALPENS" })
+    farmer.spec_husbandryFood = { supportedFillTypes = { [13] = true } }
+    world:addBuilding({ farmlandId = 7, category = "SHEDS" })
+    assertTrue(world.yards:getYardUses(7).takes[13], "read by farmland")
+    assertEquals(0, world.yards:getYardUses(8).husbandryCount)
+end)

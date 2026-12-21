@@ -30,7 +30,7 @@ TCVehicleReplace = {}
 
 -- Keys of g_currentMission.TheContractor with a remapVehicle(oldId, newId).
 TCVehicleReplace.SUBSYSTEMS = {
-    "Jobs", "Cooldown", "Parking", "Logbook", "Drivers", "RepairContracts", "YardBales", "YardHaul",
+    "Jobs", "Cooldown", "Parking", "Logbook", "Drivers", "RepairContracts", "YardBales", "YardHaul", "YardPallets",
     "EmergencyRefuel", "AuctionSite", "RandomEvents", "BreedersPen", "ShowDealers", "Goodwill",
 }
 

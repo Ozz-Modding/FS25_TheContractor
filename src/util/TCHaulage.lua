@@ -37,7 +37,8 @@
 --                addFillLevelFromTool like any other load. Counted in
 --                litres by fill type + farm, like the crop - the farm's own
 --                straw sold there counts too. 126 sells a farmer's
---                trailer load the same way.
+--                trailer load the same way, and 237 their pallets, at a
+--                station with a pallet trigger (findPalletDeliveryStation).
 --
 -- Server-only apart from the display state (deliveredLiters/requiredLiters/
 -- deliveryStationName), which rides on the job snapshot and
@@ -212,13 +213,31 @@ local function findBaleTrigger(station, fillTypeIndex)
     return nil
 end
 
+-- 237: the first of a station's unload triggers that's a pallet trigger
+-- taking pallets of this fill type (PalletUnloadTrigger's own check).
+local function findPalletTrigger(station, fillTypeIndex)
+    if PalletUnloadTrigger == nil then
+        return nil
+    end
+    for _, trigger in ipairs(station.unloadTriggers or {}) do
+        if trigger.isa ~= nil and trigger:isa(PalletUnloadTrigger) and trigger.getIsFillTypeSupported ~= nil and
+                trigger:getIsFillTypeSupported(fillTypeIndex) then
+            return trigger
+        end
+    end
+    return nil
+end
+
 -- 162: whether farmId can deliver fillTypeIndex to station - as a tipped
--- load, or as bales (asBales). farmId nil: any farm, so only the triggers
--- are checked.
+-- load, or as bales (asBales), or (237) as pallets (asPallets). farmId nil:
+-- any farm, so only the triggers are checked.
 -- 176: and the station is a real one the farm may use (isUsableStation).
-function TCHaulage.canFarmDeliver(station, farmId, fillTypeIndex, asBales)
+function TCHaulage.canFarmDeliver(station, farmId, fillTypeIndex, asBales, asPallets)
     if station == nil or not isUsableStation(station, farmId) or not isFarmAllowed(station, farmId) then
         return false
+    end
+    if asPallets then
+        return findPalletTrigger(station, fillTypeIndex) ~= nil
     end
     if asBales then
         return findBaleTrigger(station, fillTypeIndex) ~= nil
@@ -232,12 +251,15 @@ end
 -- station with several unloading points (a farmers' market's grain point
 -- and bale point) can be the wrong one. The station's root node if no
 -- trigger has a node to go by. x, z, or nil.
-function TCHaulage.getDropPosition(station, fillTypeIndex, asBales)
+function TCHaulage.getDropPosition(station, fillTypeIndex, asBales, asPallets)
     if station == nil then
         return nil
     end
     local node
-    if asBales then
+    if asPallets then
+        local trigger = findPalletTrigger(station, fillTypeIndex)
+        node = trigger ~= nil and trigger.triggerNode or nil
+    elseif asBales then
         local trigger = findBaleTrigger(station, fillTypeIndex)
         node = trigger ~= nil and trigger.triggerNode or nil
     else
@@ -255,12 +277,12 @@ end
 -- The best-paying selling point for the fill type that farmId can deliver
 -- to - vanilla's harvest contract criteria (an owned placeable's selling
 -- point allowing missions and accepting the fill type) plus canFarmDeliver.
-local function findBestStation(fillTypeIndex, farmId, asBales)
+local function findBestStation(fillTypeIndex, farmId, asBales, asPallets)
     local bestStation, bestPrice = nil, 0
     for _, station in pairs(g_currentMission.storageSystem:getUnloadingStations()) do
         if station.owningPlaceable ~= nil and station.isSellingPoint and station.allowMissions and
             station.acceptedFillTypes ~= nil and station.acceptedFillTypes[fillTypeIndex] and
-            TCHaulage.canFarmDeliver(station, farmId, fillTypeIndex, asBales) then
+            TCHaulage.canFarmDeliver(station, farmId, fillTypeIndex, asBales, asPallets) then
             local price = station:getEffectiveFillTypePrice(fillTypeIndex)
             if price > bestPrice then
                 bestStation, bestPrice = station, price
@@ -301,11 +323,23 @@ function TCHaulage.findBaleDeliveryStation(fillTypeIndex, farmId)
     return findBestStation(fillTypeIndex, farmId, true)
 end
 
+-- 237: the selling point paying most for the fill type that has a pallet
+-- trigger taking it (by farmId, 162), or nil. A pallet sold there goes
+-- through SellingStation:addFillLevelFromTool as its owner's, so the same
+-- tracker counts it.
+function TCHaulage.findPalletDeliveryStation(fillTypeIndex, farmId)
+    if fillTypeIndex == nil or fillTypeIndex == FillType.UNKNOWN then
+        return nil
+    end
+    return findBestStation(fillTypeIndex, farmId, false, true)
+end
+
 -- What a job delivers: the crop on a harvest job, straw on a bale job
 -- (067).
 function TCHaulage.getDeliveryFillType(job)
-    -- 106: the crop that was spilt. 126: a farmer's load.
-    local carried = job.spill or job.yardHaul
+    -- 106: the crop that was spilt. 126: a farmer's load. 237: their
+    -- pallets.
+    local carried = job.spill or job.yardHaul or job.yardPallets
     if carried ~= nil then
         return g_fillTypeManager:getFillTypeIndexByName(carried.fillTypeName)
     end
@@ -323,7 +357,7 @@ end
 -- Whether the job's delivery is bales (067's bale & deliver and straw
 -- delivery) rather than a tipped load.
 function TCHaulage.deliversBales(job)
-    if job.spill ~= nil or job.yardHaul ~= nil then
+    if job.spill ~= nil or job.yardHaul ~= nil or job.yardPallets ~= nil then
         return false
     end
     local jobDef = TheContractorJobGeneration.JOB_TYPES[job.jobType]
@@ -358,7 +392,8 @@ function TCHaulage.getDeliverySpot(job)
     if fillTypeIndex == nil or station == nil then
         return nil
     end
-    local x, z = TCHaulage.getDropPosition(station, fillTypeIndex, TCHaulage.deliversBales(job))
+    local x, z = TCHaulage.getDropPosition(station, fillTypeIndex, TCHaulage.deliversBales(job),
+        job.yardPallets ~= nil)
     if x ~= nil then
         job.deliverySpot = { x = x, z = z }
     end
@@ -407,7 +442,7 @@ end
 -- Whether a job's delivery is a harvest's crop, cut by the player's own
 -- combine (not a bale job's straw, a spill or a farmer's load).
 function TCHaulage.isHarvestDelivery(job)
-    if job.spill ~= nil or job.yardHaul ~= nil or not job:needsPlayerDelivery() then
+    if job.spill ~= nil or job.yardHaul ~= nil or job.yardPallets ~= nil or not job:needsPlayerDelivery() then
         return false
     end
     local jobDef = TheContractorJobGeneration.JOB_TYPES[job.jobType]
@@ -433,6 +468,10 @@ function TCHaulage.getRequiredLiters(job)
     -- 126: a farmer's trailer load.
     if job.yardHaul ~= nil then
         return (job.yardHaul.liters or 0) * TCHaulage.DELIVERY_SUCCESS_FACTOR
+    end
+    -- 237: a farmer's pallets.
+    if job.yardPallets ~= nil then
+        return (job.yardPallets.liters or 0) * TCHaulage.DELIVERY_SUCCESS_FACTOR
     end
 
     local liters
@@ -541,11 +580,15 @@ end
 local function moveToUsableStation(job, fillTypeIndex)
     local station = TCHaulage.resolveDeliveryStation(job)
     local asBales = TCHaulage.deliversBales(job)
-    if station ~= nil and TCHaulage.canFarmDeliver(station, job.farmId, fillTypeIndex, asBales) then
+    -- 237: a farmer's pallets go into a pallet trigger.
+    local asPallets = job.yardPallets ~= nil
+    if station ~= nil and TCHaulage.canFarmDeliver(station, job.farmId, fillTypeIndex, asBales, asPallets) then
         return station
     end
     local replacement
-    if asBales then
+    if asPallets then
+        replacement = TCHaulage.findPalletDeliveryStation(fillTypeIndex, job.farmId)
+    elseif asBales then
         replacement = TCHaulage.findBaleDeliveryStation(fillTypeIndex, job.farmId)
     else
         replacement = TCHaulage.findDeliveryStation(fillTypeIndex, job.farmId)

@@ -13,6 +13,10 @@ local function setup()
     TheContractor = { SaveKey = "TheContractor" }
     world.texts.ui_on = "On"
     world.texts.ui_off = "Off"
+    -- Vanilla's month names (236's reminder dates its delivery).
+    for month = 1, 12 do
+        world.texts["ui_month" .. month] = "Month " .. month
+    end
     FinanceStats = { statNames = {}, statNameToIndex = {} }
     MoneyType = { LAST_ID = 0, register = function(name) return name end }
     FarmManager.SPECTATOR_FARM_ID = 0
@@ -181,7 +185,12 @@ local function setup()
     world:load("src/business/Job.lua")
     world:load("src/business/Jobs.lua")
     world:load("src/business/YardBales.lua")
+    world:load("src/business/BaleSupply.lua")
+    Event = Event or { new = function(mt) return setmetatable({}, mt) end }
+    InitEventClass = InitEventClass or function() end
+    world:load("src/events/TCBaleSupplyStateEvent.lua")
     world:load("src/business/YardHaul.lua")
+    world:load("src/business/YardPallets.lua")
     world:load("src/business/EmergencyRefuel.lua")
     world:load("src/util/TCLotInspections.lua")
     world:load("src/util/TCOwnJobPosting.lua")
@@ -248,12 +257,37 @@ local function setup()
     tc.Logbook = { recordJobCompleted = function() end, recordJobMissed = function() end,
         onCrewChanged = function() end }
     world.messages = {}
+    world.messageKinds = {}
     tc.Inbox = {
-        registerMessageKind = function(_, kind, definition) world.messageKind = definition end,
-        postMessage = function(_, farmId, kind, titleKey, bodyKey, args, actions, payload)
-            table.insert(world.messages, { kind = kind, bodyKey = bodyKey, args = args, payload = payload })
+        registerMessageKind = function(_, kind, definition)
+            world.messageKinds[kind] = definition
+            if kind == TheContractorYardBales.MESSAGE_KIND then
+                world.messageKind = definition
+            end
+        end,
+        postMessage = function(_, farmId, kind, titleKey, bodyKey, args, actions, payload, expiresInDays)
+            table.insert(world.messages, { farmId = farmId, kind = kind, titleKey = titleKey, bodyKey = bodyKey,
+                args = args, actions = actions, payload = payload or {}, expiresInDays = expiresInDays })
+        end,
+        getMessages = function(_, farmId)
+            local result = {}
+            for _, message in ipairs(world.messages) do
+                if message.farmId == farmId then
+                    table.insert(result, message)
+                end
+            end
+            return result
         end,
         removeMessagesForJob = function() end,
+    }
+    -- 225: what a kept supply delivery earns (the job's own goodwill aside).
+    world.earned = {}
+    tc.Goodwill = {
+        onJobCompleted = function() end,
+        getLoanForMachine = function() return nil end,
+        earn = function(_, farmId, farmer, amount, reason)
+            table.insert(world.earned, { farmId = farmId, farmerId = farmer.id, amount = amount, reason = reason })
+        end,
     }
 
     TheContractorFarmerSplit = {
@@ -269,8 +303,26 @@ local function setup()
 
     tc.YardBales = TheContractorYardBales.new()
     local randomEvents = {}
-    function randomEvents:registerEventType(key, definition) world.definition = definition end
+    -- 124's own event (233 registers its advert replies beside it).
+    function randomEvents:registerEventType(key, definition)
+        if key == TheContractorYardBales.EVENT_TYPE then
+            world.definition = definition
+        elseif key == TheContractorYardBales.ADVERT_EVENT_TYPE then
+            world.advertDefinition = definition
+        end
+    end
     tc.YardBales:register(randomEvents, tc.Inbox)
+    -- 236: supply agreements, after a good delivery.
+    tc.BaleSupply = TheContractorBaleSupply.new()
+    tc.BaleSupply:register(tc.Inbox)
+    -- What every machine's told (no g_server here).
+    world.broadcasts = {}
+    function tc.BaleSupply:broadcast(agreement)
+        table.insert(world.broadcasts, { agreement = agreement })
+    end
+    function tc.BaleSupply:broadcastRemoved(agreement)
+        table.insert(world.broadcasts, { agreement = agreement, removed = true })
+    end
 
     -- Ten straw bales of the farm's, out of the way.
     world.bales = {}
@@ -282,6 +334,35 @@ local function setup()
         local data = self.definition.canTrigger(1)
         assertTrue(data ~= nil, "the farmer asks")
         self.definition.stages[1].run({ id = 1, farmId = 1, data = data })
+        return tc.Jobs:getAllJobs(1)[1]
+    end
+
+    -- 234: Tom has no yard, the farm advertises its straw, and his field's
+    -- drop area is planned 20 m in from its edge at (200, 20).
+    function world:useFieldDrop()
+        tc.Farmers.people[4].yardFarmlandId = nil
+        -- Bare ground: nothing standing.
+        FruitType = FruitType or { UNKNOWN = 0 }
+        self.bought, self.painted = {}, {}
+        local world = self
+        tc.BaleAdverts = {
+            getAdverts = function() return { { fillTypeName = "STRAW", baleCount = 30 } } end,
+            isFarmerStocked = function() return false end,
+            onReplyAccepted = function() end,
+            onFarmerBought = function(_, farmerId) table.insert(world.bought, farmerId) end,
+        }
+        tc.Yards.getYardUses = function() return { takes = {}, makes = {}, husbandryCount = 0 } end
+        TCJoyriderRuts.getFieldBoundary = function() return { {}, {}, {} } end
+        TCJoyriderRuts.planDumpSite = function() return { x = 200, z = 20, heading = 0 } end
+        TCSiteClearance.paintMachineSite = function(field, x, z, heading, width, length)
+            table.insert(world.painted, { fieldId = field:getId(), x = x, z = z, width = width, length = length })
+        end
+    end
+
+    function world:offerFieldDrop()
+        local data = self.advertDefinition.canTrigger(1)
+        assertTrue(data ~= nil and data.fieldDrop, "Tom answers, to his field")
+        self.advertDefinition.stages[1].run({ id = 1, farmId = 1, data = data })
         return tc.Jobs:getAllJobs(1)[1]
     end
 
@@ -483,4 +564,441 @@ test("a declined offer never brings the kit out, and frees it", function()
     assertEquals(#world.spawned, 0)
     assertEquals(#tc.RepairContracts.removals, 0)
     assertTrue(not TheContractorFarmerFleet.isMachineOut(4, 1))
+end)
+
+-- 234: a field drop -------------------------------------------------------------------------
+
+test("a field drop: offered on the farmer's field with no kit, cleared as it's accepted, and done as the bales go down", function()
+    local world, tc = setup()
+    world:useFieldDrop()
+    local job = world:offerFieldDrop()
+    local yard = job.yardDelivery
+    assertEquals(job.customerId, 4)
+    assertEquals(job.fieldId, 4, "the drop's field is the job's")
+    assertTrue(TheContractorYardBales.isFieldDrop(yard))
+    assertEquals(yard.x, 200)
+    assertEquals(yard.z, 20)
+    assertEquals(yard.machineId, nil, "no telehandler held")
+    assertTrue(not TheContractorFarmerFleet.isMachineOut(4, 1))
+    assertEquals(job:getListFieldText(), "4")
+    local message = world.messages[1]
+    assertEquals(message.bodyKey, "tc_yardBales_fieldAdvertBody")
+    assertEquals(message.args[4], "4", "the field")
+    assertEquals(#world.painted, 0, "nothing cleared for an offer")
+
+    tc.Jobs:transitionJobState(1, job.id, TheContractorJob.STATE.ACCEPTED)
+    tc.RepairContracts:update(TheContractorRepairContracts.PLACE_CHECK_MS)
+    assertEquals(job.state, TheContractorJob.STATE.ALLOCATED)
+    assertEquals(#tc.RepairContracts.arrivals, 0, "no kit sent for")
+    assertEquals(#world.spawned, 0)
+    assertEquals(#world.painted, 1)
+    assertEquals(world.painted[1].fieldId, 4)
+    assertEquals(world.painted[1].x, 200)
+    assertEquals(world.painted[1].width, TheContractorYardBales.DROP_WIDTH)
+
+    for i = 1, yard.baleCount do
+        world.bales[i].nodeId.x, world.bales[i].nodeId.z = yard.x + (i % 5) * 2 - 4, yard.z + (i % 2) * 2
+    end
+    updateYardBales(tc)
+    assertEquals(job.state, TheContractorJob.STATE.COMPLETED)
+    assertEquals(world.bought[1], 4, "Tom's stocked up")
+    updateYardBales(tc)
+    assertEquals(#tc.RepairContracts.removals, 0, "no kit to collect")
+end)
+
+test("a field drop through a save and the stream: still a field drop, and a load sends for no kit", function()
+    local world, tc = setup()
+    world:useFieldDrop()
+    local job = world:offerFieldDrop()
+    tc.Jobs:transitionJobState(1, job.id, TheContractorJob.STATE.ACCEPTED)
+
+    local saved = {}
+    TheContractorYardBales.saveToXML(saved, "job", job.yardDelivery)
+    job.yardDelivery = TheContractorYardBales.loadFromXML(saved, "job")
+    assertTrue(TheContractorYardBales.isFieldDrop(job.yardDelivery))
+    tc.YardBales:resolveSavedVehicles()
+    assertEquals(#tc.RepairContracts.arrivals, 0)
+
+    local stream = world:newStream()
+    TheContractorYardBales.writeStream(stream, job.yardDelivery)
+    assertTrue(TheContractorYardBales.isFieldDrop(TheContractorYardBales.readStream(stream)))
+    local plain = world:newStream()
+    TheContractorYardBales.writeStream(plain, { fillTypeName = "STRAW" })
+    assertTrue(not TheContractorYardBales.isFieldDrop(TheContractorYardBales.readStream(plain)))
+end)
+
+-- 236: supply agreements ---------------------------------------------------------------------
+
+local function supplyMessages(world)
+    local found = {}
+    for _, message in ipairs(world.messages) do
+        if message.kind == TheContractorBaleSupply.MESSAGE_KIND then
+            table.insert(found, message)
+        end
+    end
+    return found
+end
+
+-- Every bale of the order put down in the job's area, and counted.
+local function deliverAll(world, tc, job)
+    local yard = job.yardDelivery
+    local placed = 0
+    for _, bale in ipairs(world.bales) do
+        if not bale.isDeleted and placed < yard.baleCount then
+            bale.nodeId.x, bale.nodeId.z = yard.x + (placed % 6) * 2 - 5, yard.z + (math.floor(placed / 6) % 6) * 2 - 5
+            placed = placed + 1
+        end
+    end
+    updateYardBales(tc)
+end
+
+-- Tom on good terms, a delivery done, his offer agreed (forced past the
+-- roll), and his kit home again. Returns the agreement.
+local function agreeSupply(world, tc)
+    tc.Relationships:applyScore(1, 4, 40)
+    tc.BaleSupply.forceOffer = true
+    local job = world:offer()
+    world:acceptAndBringKit(job)
+    deliverAll(world, tc, job)
+    assertEquals(job.state, TheContractorJob.STATE.COMPLETED)
+    local offer = supplyMessages(world)[1]
+    assertTrue(offer ~= nil, "Tom asks for more")
+    world.messageKinds[TheContractorBaleSupply.MESSAGE_KIND].onAction(1, offer, TheContractorBaleSupply.ACTION.AGREE)
+    -- Answered, the inbox takes it down.
+    for i, message in ipairs(world.messages) do
+        if message == offer then
+            table.remove(world.messages, i)
+            break
+        end
+    end
+    -- The kit goes home before the first window.
+    updateYardBales(tc)
+    tc.RepairContracts:update(TheContractorRepairContracts.PLACE_CHECK_MS)
+    return tc.BaleSupply:getAgreements(1)[1]
+end
+
+-- Into an agreement's window: the calendar on its first month, and a day's tick.
+local function openWindow(tc, agreement)
+    local periodIndex = agreement.nextPeriodIndex
+    TCCalendar.getPeriodIndex = function() return periodIndex end
+    tc.BaleSupply:onDayChanged()
+    return agreement.jobId ~= nil and tc.Jobs:getJob(1, agreement.jobId) or nil
+end
+
+test("a good delivery may bring a supply offer: from the farmer, on the order's bales, standing for a few days", function()
+    local world, tc = setup()
+    tc.Relationships:applyScore(1, 4, 40)
+    tc.BaleSupply.forceOffer = true
+    local job = world:offer()
+    world:acceptAndBringKit(job)
+    deliverAll(world, tc, job)
+    local offers = supplyMessages(world)
+    assertEquals(#offers, 1)
+    local offer = offers[1]
+    assertTrue(world.messageKinds[TheContractorBaleSupply.MESSAGE_KIND].fromFarmer)
+    assertEquals(offer.payload.farmerId, 4)
+    assertEquals(offer.payload.fillTypeName, "STRAW")
+    assertEquals(offer.payload.baleSize, 4000)
+    local schedule = TheContractorBaleSupply.SCHEDULES.STRAW
+    assertTrue(offer.payload.baleCount >= schedule.baleCounts[1] and offer.payload.baleCount <= schedule.baleCounts[2])
+    assertTrue(offer.payload.deliveries >= schedule.deliveries[1] and offer.payload.deliveries <= schedule.deliveries[2])
+    assertNear(offer.payload.pricePerLiter, job.yardDelivery.pricePerLiter, 0.0001, "today's rate, fixed")
+    assertEquals(offer.expiresInDays, TheContractorBaleSupply.OFFER_DAYS)
+    assertEquals(offer.actions[1].key, TheContractorBaleSupply.ACTION.AGREE)
+    assertEquals(offer.actions[2].key, TheContractorBaleSupply.ACTION.DECLINE)
+end)
+
+test("no supply offer from a farmer on poor terms, nor a second while one stands; neutral will do", function()
+    local world, tc = setup()
+    tc.BaleSupply.forceOffer = true
+    -- Poor even after the delivery's own gain.
+    tc.Relationships:applyScore(1, 4, -35)
+    local job = world:offer()
+    world:acceptAndBringKit(job)
+    deliverAll(world, tc, job)
+    assertEquals(#supplyMessages(world), 0, "poor")
+    assertEquals(tc.BaleSupply.forceOffer, false, "the forced roll is used up")
+
+    tc.Relationships:applyScore(1, 4, 0)
+    local farmer = tc.Farmers:getPerson(4)
+    assertEquals(tc.BaleSupply:getOfferProblem(1, farmer, "STRAW"), nil, "neutral")
+    tc.BaleSupply:postOffer(1, farmer, TheContractorBaleSupply.pickTerms({ fillTypeName = "STRAW", baleSize = 4000 },
+        function() return 0 end))
+    assertTrue(tc.BaleSupply:getOfferProblem(1, farmer, "STRAW") ~= nil, "one offer at a time")
+    assertTrue(tc.BaleSupply:getOfferProblem(1, farmer, "WHEAT") ~= nil, "no schedule")
+end)
+
+test("agreed: straw's first window is the next August, and a decline makes nothing", function()
+    local world, tc = setup()
+    local agreement = agreeSupply(world, tc)
+    assertTrue(agreement ~= nil)
+    assertEquals(agreement.farmerId, 4)
+    assertEquals(agreement.fillTypeName, "STRAW")
+    -- Agreed in month 1 (period 1): straw's window is periods 6-8.
+    assertEquals(agreement.nextPeriodIndex, 6)
+    assertEquals(agreement.windowPeriods, 3)
+    assertEquals(agreement.cadencePeriods, 12)
+    assertEquals(agreement.deliveriesLeft, agreement.deliveriesTotal)
+    assertEquals(agreement.misses, 0)
+    assertEquals(world.broadcasts[#world.broadcasts].agreement.id, agreement.id, "every machine told")
+
+    local world2, tc2 = setup()
+    tc2.Relationships:applyScore(1, 4, 40)
+    local farmer = tc2.Farmers:getPerson(4)
+    tc2.BaleSupply:postOffer(1, farmer, TheContractorBaleSupply.pickTerms({ fillTypeName = "STRAW", baleSize = 4000 },
+        function() return 0 end))
+    world2.messageKinds[TheContractorBaleSupply.MESSAGE_KIND].onAction(1, supplyMessages(world2)[1],
+        TheContractorBaleSupply.ACTION.DECLINE)
+    assertEquals(#tc2.BaleSupply:getAgreements(1), 0)
+    assertEquals(tc2.Relationships:getScore(1, 4), 40, "declining costs nothing")
+end)
+
+test("a window opens a delivery already taken on, the kit out, due at the window's end, with a reminder", function()
+    local world, tc = setup()
+    local agreement = agreeSupply(world, tc)
+    local spawnedBefore = #world.spawned
+    local notesBefore = #world.notifications
+    TCCalendar.getPeriodIndex = function() return 5 end
+    tc.BaleSupply:onDayChanged()
+    assertEquals(agreement.jobId, nil, "not yet")
+
+    local job = openWindow(tc, agreement)
+    assertTrue(job ~= nil)
+    assertEquals(job.state, TheContractorJob.STATE.ALLOCATED, "taken on as it's made")
+    assertEquals(job.yardDelivery.supplyId, agreement.id)
+    assertEquals(job.yardDelivery.baleCount, agreement.baleCount)
+    assertNear(job.yardDelivery.pricePerLiter, agreement.pricePerLiter, 0.0001, "the agreed rate")
+    assertEquals(job.deadlineDay, TheContractorBaleSupply.getDeadlineDay(agreement))
+    assertTrue(job.deadlineDay > g_currentMission.environment.currentMonotonicDay)
+    assertEquals(#world.notifications, notesBefore + 1, "the farm's told it's due")
+    assertEquals(world.notifications[#world.notifications].type, FSBaseMission.INGAME_NOTIFICATION_INFO)
+    tc.RepairContracts:update(TheContractorRepairContracts.PLACE_CHECK_MS)
+    assertEquals(#world.spawned, spawnedBefore + 1, "the telehandler comes out")
+    assertTrue(TheContractorBaleSupply.isSupplyJob(job))
+    assertTrue(tc.Jobs.getHeldJobIds()[job.id], "held in the save")
+    -- Not 124's own call: the farm's next call can still come (from another farmer).
+    local openFarms = TheContractorYardBales.getOpenJobs()
+    assertTrue(not openFarms[1])
+end)
+
+test("kept: the delivery's paid as any, earns goodwill, and the agreement moves on a year", function()
+    local world, tc = setup()
+    local agreement = agreeSupply(world, tc)
+    local total = agreement.deliveriesTotal
+    for i = 1, 50 do
+        table.insert(world.bales, world:addBale(600 + i * 3, 600))
+    end
+    local job = openWindow(tc, agreement)
+    world:acceptAndBringKit(job)
+    deliverAll(world, tc, job)
+    assertEquals(job.state, TheContractorJob.STATE.COMPLETED)
+    assertEquals(world.invoiced[#world.invoiced], job:getPrice())
+    local earned = world.earned[#world.earned]
+    assertEquals(earned.reason, "supplyKept")
+    assertEquals(earned.amount, TheContractorBaleSupply.KEPT_GOODWILL)
+    assertEquals(agreement.jobId, nil)
+    assertEquals(agreement.deliveriesLeft, total - 1)
+    assertEquals(agreement.nextPeriodIndex, 6 + 12)
+    assertEquals(#supplyMessages(world), 0, "a delivery under it brings no new offer")
+end)
+
+test("two missed deliveries end it, with a message from the farmer", function()
+    local world, tc = setup()
+    local agreement = agreeSupply(world, tc)
+    agreement.deliveriesLeft, agreement.deliveriesTotal = 3, 3
+
+    local job = openWindow(tc, agreement)
+    tc.Jobs:missJob(job)
+    assertEquals(agreement.misses, 1)
+    assertEquals(agreement.deliveriesLeft, 2)
+    assertTrue(tc.BaleSupply:getAgreement(agreement.id) ~= nil, "one miss is forgiven")
+    -- The kit goes home, then next year's window.
+    updateYardBales(tc)
+    tc.RepairContracts:update(TheContractorRepairContracts.PLACE_CHECK_MS)
+    tc.Relationships:applyScore(1, 4, 40)
+    job = openWindow(tc, agreement)
+    assertTrue(job ~= nil)
+    tc.Jobs:missJob(job)
+    assertEquals(tc.BaleSupply:getAgreement(agreement.id), nil)
+    local messages = supplyMessages(world)
+    local last = messages[#messages]
+    assertEquals(last.titleKey, "tc_baleSupply_endedTitle")
+    assertEquals(last.payload.farmerId, 4)
+    assertTrue(world.broadcasts[#world.broadcasts].removed, "every machine told it's gone")
+end)
+
+test("the last delivery kept finishes it, with the farmer's thanks when he doesn't renew", function()
+    local world, tc = setup()
+    local agreement = agreeSupply(world, tc)
+    agreement.deliveriesLeft = 1
+    tc.BaleSupply.forceRenewal = false
+    for i = 1, 50 do
+        table.insert(world.bales, world:addBale(600 + i * 3, 600))
+    end
+    local job = openWindow(tc, agreement)
+    world:acceptAndBringKit(job)
+    deliverAll(world, tc, job)
+    assertEquals(tc.BaleSupply:getAgreement(agreement.id), nil)
+    local messages = supplyMessages(world)
+    assertEquals(messages[#messages].titleKey, "tc_baleSupply_finishedTitle")
+end)
+
+-- Tom's field takes a drop area at (200, 20); with nowhere, it takes none.
+local function planFieldDrops(world, nowhere)
+    FruitType = FruitType or { UNKNOWN = 0 }
+    world.painted = {}
+    TCJoyriderRuts.getFieldBoundary = function() return { {}, {}, {} } end
+    TCJoyriderRuts.planDumpSite = function()
+        return not nowhere and { x = 200, z = 20, heading = 0 } or nil
+    end
+    TCSiteClearance.paintMachineSite = function(field, x, z)
+        table.insert(world.painted, { fieldId = field:getId(), x = x, z = z })
+    end
+end
+
+test("his telehandler away (on a repair): the delivery's in his yard all the same, with no kit", function()
+    local world, tc = setup()
+    local agreement = agreeSupply(world, tc)
+    -- 100's queue has it on its way to a workshop.
+    table.insert(tc.RepairContracts.arrivals, { farmerId = 4, machineId = 1 })
+    local spawnedBefore = #world.spawned
+    local job = openWindow(tc, agreement)
+    assertTrue(job ~= nil, "raised regardless")
+    local yard = job.yardDelivery
+    assertEquals(yard.yardFarmlandId, 50, "in his yard")
+    assertTrue(not TheContractorYardBales.isFieldDrop(yard))
+    assertTrue(not TheContractorYardBales.hasKit(yard))
+    assertEquals(yard.machineId, nil, "nothing of his held")
+    assertEquals(job.state, TheContractorJob.STATE.ALLOCATED)
+    local function kitArrivals()
+        local count = 0
+        for _, entry in ipairs(tc.RepairContracts.arrivals) do
+            if entry.jobId == job.id then
+                count = count + 1
+            end
+        end
+        return count
+    end
+    assertEquals(kitArrivals(), 0, "no kit sent for")
+    tc.YardBales:resolveSavedVehicles()
+    assertEquals(kitArrivals(), 0, "nor after a load")
+    tc.RepairContracts.arrivals = {}
+    tc.RepairContracts:update(TheContractorRepairContracts.PLACE_CHECK_MS)
+    assertEquals(#world.spawned, spawnedBefore, "nothing comes out")
+
+    local saved = {}
+    TheContractorYardBales.saveToXML(saved, "job", yard)
+    assertTrue(not TheContractorYardBales.hasKit(TheContractorYardBales.loadFromXML(saved, "job")))
+    local stream = world:newStream()
+    TheContractorYardBales.writeStream(stream, yard)
+    assertTrue(not TheContractorYardBales.hasKit(TheContractorYardBales.readStream(stream)))
+end)
+
+test("with another of his jobs in his yard, the delivery goes to his field's edge", function()
+    local world, tc = setup()
+    local agreement = agreeSupply(world, tc)
+    for i = 1, 10 do
+        table.insert(world.bales, world:addBale(600 + i * 3, 600))
+    end
+    world:offer()
+    local call = tc.Jobs:getJobsByState(1, TheContractorJob.STATE.OFFERED)[1]
+    assertTrue(call ~= nil and call.yardDelivery.supplyId == nil, "Tom's call, in his yard")
+    planFieldDrops(world)
+    local job = openWindow(tc, agreement)
+    assertTrue(job ~= nil, "raised regardless")
+    assertTrue(TheContractorYardBales.isFieldDrop(job.yardDelivery))
+    assertEquals(job.fieldId, 4)
+    assertEquals(job.yardDelivery.x, 200)
+    assertEquals(job.state, TheContractorJob.STATE.ALLOCATED)
+    assertEquals(#world.painted, 1, "its ground cleared as it's taken on")
+end)
+
+test("with no yard he can use (land sold to a player), the delivery goes to his field's edge", function()
+    local world, tc = setup()
+    local agreement = agreeSupply(world, tc)
+    g_farmlandManager.getFarmlandOwner = function(_, farmlandId) return farmlandId == 50 and 1 or 0 end
+    planFieldDrops(world)
+    local job = openWindow(tc, agreement)
+    assertTrue(job ~= nil)
+    assertTrue(TheContractorYardBales.isFieldDrop(job.yardDelivery))
+end)
+
+test("only with no yard and no field it can go on is it tried the next day; a window closing so just passes", function()
+    local world, tc = setup()
+    local agreement = agreeSupply(world, tc)
+    g_farmlandManager.getFarmlandOwner = function(_, farmlandId) return farmlandId == 50 and 1 or 0 end
+    planFieldDrops(world, true)
+    local left = agreement.deliveriesLeft
+    openWindow(tc, agreement)
+    assertEquals(agreement.jobId, nil, "nowhere today")
+    planFieldDrops(world)
+    tc.BaleSupply:onDayChanged()
+    assertTrue(agreement.jobId ~= nil, "the next day, once a field will take it")
+
+    local world2, tc2 = setup()
+    local other = agreeSupply(world2, tc2)
+    local otherLeft = other.deliveriesLeft
+    g_farmlandManager.getFarmlandOwner = function(_, farmlandId) return farmlandId == 50 and 1 or 0 end
+    planFieldDrops(world2, true)
+    TCCalendar.getPeriodIndex = function() return other.nextPeriodIndex + other.windowPeriods end
+    tc2.BaleSupply:onDayChanged()
+    assertEquals(other.misses, 0)
+    assertEquals(other.deliveriesLeft, otherLeft - 1)
+    assertEquals(other.nextPeriodIndex, 6 + 12)
+    assertTrue(left > 0)
+end)
+
+test("cancelled: it ends at a knock to the relationship, and a delivery out stays the farm's", function()
+    local world, tc = setup()
+    local agreement = agreeSupply(world, tc)
+    local job = openWindow(tc, agreement)
+    local score = tc.Relationships:getScore(1, 4)
+    assertTrue(not tc.BaleSupply:cancel(2, agreement.id), "not another farm's to cancel")
+    assertTrue(tc.BaleSupply:cancel(1, agreement.id))
+    assertEquals(tc.BaleSupply:getAgreement(agreement.id), nil)
+    assertEquals(tc.Relationships:getScore(1, 4), score - TheContractorBaleSupply.CANCEL_LOSS)
+    assertEquals(job.state, TheContractorJob.STATE.ALLOCATED, "the delivery's still on")
+    tc.Jobs:missJob(job)
+    assertEquals(#tc.BaleSupply:getAgreements(1), 0, "nothing more counted")
+end)
+
+test("a supply delivery keeps its agreement through a save and the stream", function()
+    local world, tc = setup()
+    local agreement = agreeSupply(world, tc)
+    local job = openWindow(tc, agreement)
+    local saved = {}
+    TheContractorYardBales.saveToXML(saved, "job", job.yardDelivery)
+    assertEquals(TheContractorYardBales.loadFromXML(saved, "job").supplyId, agreement.id)
+    local stream = world:newStream()
+    TheContractorYardBales.writeStream(stream, job.yardDelivery)
+    assertEquals(TheContractorYardBales.readStream(stream).supplyId, agreement.id)
+    local plain = world:newStream()
+    TheContractorYardBales.writeStream(plain, { fillTypeName = "STRAW" })
+    assertEquals(TheContractorYardBales.readStream(plain).supplyId, nil)
+end)
+
+test("the last delivery kept, he offers to carry on: the same bales, a new deal agreed as any", function()
+    local world, tc = setup()
+    local agreement = agreeSupply(world, tc)
+    agreement.deliveriesLeft = 1
+    tc.BaleSupply.forceRenewal = true
+    for i = 1, 50 do
+        table.insert(world.bales, world:addBale(600 + i * 3, 600))
+    end
+    local job = openWindow(tc, agreement)
+    world:acceptAndBringKit(job)
+    deliverAll(world, tc, job)
+    assertEquals(tc.BaleSupply:getAgreement(agreement.id), nil, "the old one's done")
+    local messages = supplyMessages(world)
+    local renewal = messages[#messages]
+    assertEquals(renewal.titleKey, "tc_baleSupply_renewTitle")
+    assertTrue(renewal.payload.offer and renewal.payload.renewal)
+    assertEquals(renewal.payload.baleCount, agreement.baleCount)
+    for _, message in ipairs(messages) do
+        assertTrue(message.titleKey ~= "tc_baleSupply_finishedTitle", "no thanks as well")
+    end
+    world.messageKinds[TheContractorBaleSupply.MESSAGE_KIND].onAction(1, renewal, TheContractorBaleSupply.ACTION.AGREE)
+    local renewed = tc.BaleSupply:getAgreements(1)[1]
+    assertTrue(renewed ~= nil and renewed.id ~= agreement.id, "a new agreement")
+    assertEquals(renewed.misses, 0)
 end)

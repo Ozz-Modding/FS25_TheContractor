@@ -207,6 +207,9 @@ function TCJobHotspots.getSpotPositions(farmId)
         elseif job.yardHaul ~= nil then
             -- 126: on the farmer's trailer.
             positions[job.id] = TheContractorYardHaul.getSpot(job)
+        elseif job.yardPallets ~= nil then
+            -- 237: on the farmer's pallets.
+            positions[job.id] = TheContractorYardPallets.getSpot(job)
         elseif job.refuel ~= nil then
             -- 127: on the farmer's machine run dry.
             positions[job.id] = TheContractorEmergencyRefuel.getSpot(job)

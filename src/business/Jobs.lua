@@ -227,12 +227,14 @@ end
 -- verge (222) is a roadside verge job's job.verge
 -- (TheContractorRoadsideVerges). cropSiloUniqueId: a harvest on a player
 -- farm's field's chosen silo (TCCropSilo). silage (230) is a silage job's
--- job.silage, its farmer's bunker (TheContractorSilage).
+-- job.silage, its farmer's bunker (TheContractorSilage). yardPallets (237)
+-- is a farmer's pallets to sell's job.yardPallets (TheContractorYardPallets),
+-- a haulage job to deliveryStation.
 function TheContractorJobs:createJob(farmId, jobType, fieldId, requiredSkillLevel, targetPeriod, targetDayInPeriod,
                                       price, equipmentAvailable, fruitTypeName, deadlineDay, includesHaulage,
                                       deliveryStation, startState, workshop, spill, yardDelivery, yardHaul, refuel,
                                       readyDay, auctionId, lotInspection, offerSource, dumpSite, ownField, postedJob,
-                                      verge, cropSiloUniqueId, silage)
+                                      verge, cropSiloUniqueId, silage, yardPallets)
     if not g_currentMission:getIsServer() then
         return nil
     end
@@ -263,6 +265,7 @@ function TheContractorJobs:createJob(farmId, jobType, fieldId, requiredSkillLeve
         job.requiredLiters = yardDelivery.liters or 0
     end
     job.yardHaul = yardHaul
+    job.yardPallets = yardPallets
     job.refuel = refuel
     job.auctionId = auctionId
     job.lotInspection = lotInspection
@@ -331,7 +334,11 @@ function TheContractorJobs:registerJob(job, isNewArrival)
 
     if isNewArrival ~= false and job.state == TheContractorJob.STATE.OFFERED then
         local tc = g_currentMission.TheContractor
-        if tc.InboxHUD ~= nil then
+        if TheContractorBaleSupply ~= nil and TheContractorBaleSupply.isSupplyJob(job) then
+            -- 236: a supply agreement's delivery is taken on as it's made,
+            -- so it says it's due rather than ringing as a new offer.
+            TheContractorBaleSupply.showDueNotification(job)
+        elseif tc.InboxHUD ~= nil then
             tc.InboxHUD:onJobOffered(job)
         end
         -- 106: a spilt crop's urgent job says so as it arrives.
@@ -488,6 +495,10 @@ function TheContractorJobs:onJobAccepted(job, playerName)
     -- 126: and their trailer, full.
     if job.yardHaul ~= nil then
         g_currentMission.TheContractor.YardHaul:onJobAccepted(job)
+    end
+    -- 237: and their pallets.
+    if job.yardPallets ~= nil then
+        g_currentMission.TheContractor.YardPallets:onJobAccepted(job)
     end
     -- 127: and their machine, run dry on the field.
     if job.refuel ~= nil then
@@ -1062,6 +1073,10 @@ function TheContractorJobs:missJob(job, noPenalty, quiet)
     if job.yardHaul ~= nil and not noPenalty then
         g_currentMission.TheContractor.YardHaul:judgeMiss(job)
     end
+    -- 237: and whether their pallets did, while they're where they were left.
+    if job.yardPallets ~= nil and not noPenalty then
+        g_currentMission.TheContractor.YardPallets:judgeMiss(job)
+    end
     -- Reputation.lua's score is otherwise always an integer (tier thresholds,
     -- %d display formatting) — floor this rather than let a partial-progress
     -- job leave a fractional score behind.
@@ -1080,6 +1095,9 @@ function TheContractorJobs:missJob(job, noPenalty, quiet)
     elseif job.yardHaul ~= nil then
         -- 126: and far more if the load was taken.
         penalty = penalty + TheContractorYardHaul.getTheftPenalty(job)
+    elseif job.yardPallets ~= nil then
+        -- 237: likewise for their pallets.
+        penalty = penalty + TheContractorYardPallets.getTheftPenalty(job)
     end
     if not isOwnField then
         g_currentMission.TheContractor.Reputation:addReputation(job.farmId, -penalty)
@@ -1111,9 +1129,17 @@ function TheContractorJobs:missJob(job, noPenalty, quiet)
     if job.yardHaul ~= nil and not noPenalty then
         g_currentMission.TheContractor.YardHaul:onJobMissed(job)
     end
+    -- 237: and taken pallets'.
+    if job.yardPallets ~= nil and not noPenalty then
+        g_currentMission.TheContractor.YardPallets:onJobMissed(job)
+    end
     -- 230: whatever's in the farmer's bunker is cleared.
     if job.silage ~= nil then
         g_currentMission.TheContractor.Silage:onJobMissed(job)
+    end
+    -- 236: a supply agreement's delivery missed counts against it.
+    if job.yardDelivery ~= nil and g_currentMission.TheContractor.BaleSupply ~= nil then
+        g_currentMission.TheContractor.BaleSupply:onDeliveryEnded(job)
     end
 
     if wasAllocated then
@@ -2390,6 +2416,8 @@ function TheContractorJobs.writeJob(streamId, job)
     TheContractorYardBales.writeStream(streamId, job.yardDelivery)
     -- 126.
     TheContractorYardHaul.writeStream(streamId, job.yardHaul)
+    -- 237.
+    TheContractorYardPallets.writeStream(streamId, job.yardPallets)
     -- 127.
     TheContractorEmergencyRefuel.writeStream(streamId, job.refuel)
     -- 132. -1 stands in for "ready now".
@@ -2611,6 +2639,7 @@ function TheContractorJobs.readJob(streamId)
     job.customerId = customerId ~= 0 and customerId or nil
     job.yardDelivery = TheContractorYardBales.readStream(streamId)
     job.yardHaul = TheContractorYardHaul.readStream(streamId)
+    job.yardPallets = TheContractorYardPallets.readStream(streamId)
     job.refuel = TheContractorEmergencyRefuel.readStream(streamId)
     local readyDay = streamReadInt32(streamId)
     job.readyDay = readyDay >= 0 and readyDay or nil
@@ -2825,6 +2854,8 @@ function TheContractorJobs:loadFromXMLFile(xmlFile)
             job.yardDelivery = TheContractorYardBales.loadFromXML(xmlFile, jobKey .. ".yardDelivery")
             -- 126: its litres are haulage's, loaded above.
             job.yardHaul = TheContractorYardHaul.loadFromXML(xmlFile, jobKey .. ".yardHaul")
+            -- 237: likewise.
+            job.yardPallets = TheContractorYardPallets.loadFromXML(xmlFile, jobKey .. ".yardPallets")
             -- 127.
             job.refuel = TheContractorEmergencyRefuel.loadFromXML(xmlFile, jobKey .. ".refuel")
             -- 124: its litres are kept with the order, not as haulage's.
@@ -3046,8 +3077,8 @@ end
 -- still to be collected (judged as it goes), substandard parts its customer
 -- has still to find (186), a cooldown (it washes the job's
 -- kit when it ends), a random event's incident (074's job events), an
--- inbox message, or (204) the other half of a posted job
--- (TCOwnJobPosting.holdPartnerJobs).
+-- inbox message, (204) the other half of a posted job
+-- (TCOwnJobPosting.holdPartnerJobs), or (236) a supply agreement's delivery.
 function TheContractorJobs.getHeldJobIds()
     local tc = g_currentMission.TheContractor
     local held = {}
@@ -3084,6 +3115,10 @@ function TheContractorJobs.getHeldJobIds()
     end
     if TCOwnJobPosting ~= nil then
         TCOwnJobPosting.holdPartnerJobs(hold)
+    end
+    -- 236: a supply agreement's delivery not yet settled.
+    for _, agreement in pairs(tc.BaleSupply ~= nil and tc.BaleSupply.agreements or {}) do
+        hold(agreement.jobId)
     end
     return held
 end
@@ -3201,6 +3236,9 @@ function TheContractorJobs:saveToXmlFile(xmlFile)
             end
             if job.yardHaul ~= nil then
                 TheContractorYardHaul.saveToXML(xmlFile, jobKey .. ".yardHaul", job.yardHaul)
+            end
+            if job.yardPallets ~= nil then
+                TheContractorYardPallets.saveToXML(xmlFile, jobKey .. ".yardPallets", job.yardPallets)
             end
             if job.refuel ~= nil then
                 TheContractorEmergencyRefuel.saveToXML(xmlFile, jobKey .. ".refuel", job.refuel)

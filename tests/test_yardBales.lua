@@ -249,6 +249,24 @@ local function setupFarmers(world, tc)
     }
     tc.Relationships = { getOfferWeight = function(_, farmId, id) return world.weights[id] end }
     TheContractorFieldBreakdowns = { getUsableYard = function(person) return person.yardFarmlandId end }
+    -- 234: fields by farmland (world.fields: farmlandId -> { owner, protected,
+    -- unusable }), none unless a test adds them.
+    world.fields = {}
+    FarmlandManager = { NO_OWNER_FARM_ID = 0 }
+    g_fieldManager = { getFields = function()
+        local fields = {}
+        for farmlandId, def in pairs(world.fields) do
+            local field = { def = def }
+            function field:getId() return farmlandId end
+            function field:getName() return tostring(farmlandId) end
+            function field:getFarmland() return { getId = function() return farmlandId end } end
+            function field:getOwner() return def.owner or 0 end
+            table.insert(fields, field)
+        end
+        return fields
+    end }
+    tc.Jobs.isFieldProtected = function(_, fieldId) return world.fields[fieldId].protected == true end
+    TCSiteClearance = { isUsableField = function(field) return not field.def.unusable end }
 end
 
 test("the roll: a farmer with a yard and their kit free, never one fallen out with, one order at a time", function()
@@ -302,6 +320,253 @@ test("the roll: nothing with too few bales; the console picks the fill type and 
     end
     assertEquals(yardBales:prepareTrigger({ "silage" }), nil)
     assertEquals(yardBales:pickRequest(1).fillTypeName, "SILAGE")
+end)
+
+-- 233: replies to the farm's bale advert ---------------------------------------------------
+
+-- A fake BaleAdverts: adverts = { { fillTypeName, baleCount } }, recording
+-- what comes off them and who bought; stocked = { [farmerId] = true }.
+local function addAdverts(tc, adverts)
+    local fake = { adverts = adverts, replies = {}, stocked = {}, bought = {} }
+    function fake:getAdverts() return self.adverts end
+    function fake:hasAdvert() return #self.adverts > 0 end
+    function fake:isFarmerStocked(farmerId) return self.stocked[farmerId] == true end
+    function fake:onFarmerBought(farmerId) table.insert(self.bought, farmerId) end
+    function fake:onReplyAccepted(farmId, fillTypeName, baleCount)
+        table.insert(self.replies, { farmId = farmId, fillTypeName = fillTypeName, baleCount = baleCount })
+    end
+    tc.BaleAdverts = fake
+    return fake
+end
+
+-- A fake Yards: takes[yardFarmlandId] = { [fillTypeIndex] = true }.
+local function addYardUses(tc, takes)
+    tc.Yards = {
+        getYardUses = function(_, farmlandId)
+            return { takes = takes[farmlandId] or {}, makes = {}, husbandryCount = 0 }
+        end,
+    }
+end
+
+test("an advert's reply: a share of what's advertised, never more than that or held, fewer when less is left", function()
+    local Y = TheContractorYardBales
+    local least = Y.pickAdvertBales({ [4000] = 100, [2400] = 3 }, 40, sequence({ 0 }))
+    assertEquals(least.baleSize, 4000)
+    assertEquals(least.baleCount, 12, "30% of the 40 advertised")
+    assertEquals(least.liters, 12 * 4000)
+    assertEquals(Y.pickAdvertBales({ [4000] = 100 }, 200, sequence({ 0.999 })).baleCount, Y.MAX_BALES)
+    assertEquals(Y.pickAdvertBales({ [4000] = 8 }, 40, sequence({ 0.999 })).baleCount, 8, "only 8 held")
+    -- 4 left on the advert: a reply takes them, though under MIN_BALES.
+    assertEquals(Y.pickAdvertBales({ [4000] = 20 }, 4, sequence({ 0 })).baleCount, 4)
+    assertEquals(Y.pickAdvertBales({ [4000] = 3 }, 40, sequence({ 0 })), nil, "too few held")
+    assertEquals(Y.pickAdvertBales({}, 40, sequence({ 0 })), nil)
+    assertEquals(Y.pickAdvertBales({ [4000] = 20 }, 0, sequence({ 0 })), nil)
+end)
+
+test("advert replies: only while an advert runs, from a farmer whose yard takes the bales", function()
+    local world, tc = setup()
+    setupFarmers(world, tc)
+    for _ = 1, 10 do
+        world:addBale({ fillLevel = 4000 })
+    end
+    for _ = 1, 10 do
+        world:addBale({ fillType = world.hay, fillLevel = 2000 })
+    end
+    world.weights[2] = 1
+    local yardBales = TheContractorYardBales.new()
+
+    local adverts = addAdverts(tc, {})
+    assertEquals(TheContractorYardBales.getAdvertRate(1), 0)
+    assertEquals(yardBales:pickAdvertRequest(1), nil, "no advert, no reply")
+
+    -- Farmer 1's yard (11) takes straw; farmer 2's (12) only hay.
+    addYardUses(tc, { [11] = { [world.straw] = true }, [12] = { [world.hay] = true } })
+    adverts.adverts = { { fillTypeName = "STRAW", baleCount = 30 } }
+    assertEquals(TheContractorYardBales.getAdvertRate(1), TheContractorYardBales.ADVERT_RATE_PER_PERIOD)
+    adverts.adverts = { { fillTypeName = "STRAW", baleCount = 30 }, { fillTypeName = "DRYGRASS_WINDROW", baleCount = 30 } }
+    assertEquals(TheContractorYardBales.getAdvertRate(1), 2 * TheContractorYardBales.ADVERT_RATE_PER_PERIOD,
+        "so many for each advert")
+    adverts.adverts = { { fillTypeName = "STRAW", baleCount = 30 } }
+    for _ = 1, 5 do
+        local data = yardBales:pickAdvertRequest(1)
+        assertEquals(data.farmerId, 1, "only the yard that takes straw")
+        assertEquals(data.fillTypeName, "STRAW")
+        assertTrue(data.advert, "marked as a reply")
+        assertTrue(data.baleCount >= 6 and data.baleCount <= 10)
+    end
+
+    adverts.adverts = { { fillTypeName = "DRYGRASS_WINDROW", baleCount = 30 } }
+    assertEquals(yardBales:pickAdvertRequest(1).farmerId, 2)
+
+    -- Silage: only a yard no farmer lives at (99) takes it, so any farmer
+    -- with a yard may answer.
+    addYardUses(tc, { [11] = { [world.straw] = true }, [12] = { [world.hay] = true }, [99] = { [world.silage] = true } })
+    for _ = 1, 10 do
+        world:addBale({ fillType = world.silage, fillLevel = 4000 })
+    end
+    adverts.adverts = { { fillTypeName = "SILAGE", baleCount = 30 } }
+    local seen = {}
+    for _ = 1, 40 do
+        seen[yardBales:pickAdvertRequest(1).farmerId] = true
+    end
+    assertTrue(seen[1] and seen[2], "either farmer with a yard")
+    assertTrue(not seen[3], "never one without a yard")
+
+    -- A farmer who's bought from an advert lately doesn't answer.
+    adverts.stocked[1] = true
+    for _ = 1, 10 do
+        assertEquals(yardBales:pickAdvertRequest(1).farmerId, 2)
+    end
+end)
+
+test("advert replies and 124's calls: one open reply per advert, neither blocks the other, the same bales never asked twice", function()
+    local world, tc = setup()
+    setupFarmers(world, tc)
+    world.weights[2] = 1
+    for _ = 1, 20 do
+        world:addBale({ fillLevel = 4000 })
+        world:addBale({ fillType = world.hay, fillLevel = 2000 })
+    end
+    addYardUses(tc, {})
+    addAdverts(tc, { { fillTypeName = "STRAW", baleCount = 30 }, { fillTypeName = "DRYGRASS_WINDROW", baleCount = 30 } })
+    local yardBales = TheContractorYardBales.new()
+
+    -- 124's own offer, from farmer 3 (no yard: only to hold the order open).
+    local own = world:addYardJob({ id = 1, state = TheContractorJob.STATE.OFFERED, farmerId = 3 })
+    own.yardDelivery.baleCount = 15
+    assertTrue(yardBales:pickAdvertRequest(1) ~= nil, "124's open offer doesn't hold a reply back")
+    assertEquals(yardBales:pickRequest(1), nil, "124's own: one at a time as before")
+    assertEquals(TheContractorYardBales.getAvailableHoldings(1)[world.straw][4000], 5, "15 of the 20 asked for")
+
+    -- An open straw reply from farmer 1: no second straw reply, hay still,
+    -- and only from farmer 2 (farmer 1's busy).
+    own.state = TheContractorJob.STATE.COMPLETED
+    local reply = world:addYardJob({ id = 2, state = TheContractorJob.STATE.OFFERED, farmerId = 1 })
+    reply.yardDelivery.advert = true
+    for _ = 1, 10 do
+        local data = yardBales:pickAdvertRequest(1)
+        assertEquals(data.fillTypeName, "DRYGRASS_WINDROW")
+        assertEquals(data.farmerId, 2)
+    end
+    assertTrue(yardBales:pickRequest(1) ~= nil, "an open reply doesn't hold 124's call back")
+
+    -- Bales delivered so far are already gone from the holdings.
+    reply.yardDelivery.baleCount = 10
+    reply.yardDelivery.takenBales = 4
+    assertEquals(TheContractorYardBales.getAvailableHoldings(1)[world.straw][4000], 14)
+end)
+
+test("a reply delivered stocks its farmer up; 124's own doesn't", function()
+    local world, tc = setup()
+    local adverts = addAdverts(tc, {})
+    local yardBales = TheContractorYardBales.new()
+    local own = world:addYardJob({ id = 1, farmerId = 3 })
+    own.deliveredLiters = own.requiredLiters
+    yardBales:finishDelivery(own)
+    assertEquals(#adverts.bought, 0)
+    local reply = world:addYardJob({ id = 2, farmerId = 2 })
+    reply.yardDelivery.advert = true
+    reply.deliveredLiters = reply.requiredLiters
+    yardBales:finishDelivery(reply)
+    assertEquals(adverts.bought[1], 2)
+end)
+
+test("a farmer with no yard answers with a field drop, only when no farmer's yard takes the bales, on a field of theirs that will do", function()
+    local world, tc = setup()
+    setupFarmers(world, tc)
+    for _ = 1, 10 do
+        world:addBale({ fillLevel = 4000 })
+    end
+    local adverts = addAdverts(tc, { { fillTypeName = "STRAW", baleCount = 30 } })
+    local yardBales = TheContractorYardBales.new()
+    -- Farmer 3 (no yard) farms farmland 23.
+    world.fields[23] = {}
+
+    -- Farmer 1's yard takes straw: only farmer 1, by yard.
+    addYardUses(tc, { [11] = { [world.straw] = true } })
+    for _ = 1, 10 do
+        local data = yardBales:pickAdvertRequest(1)
+        assertEquals(data.farmerId, 1)
+        assertTrue(not data.fieldDrop)
+    end
+    assertEquals(#yardBales:getCandidateFarmers(1), 1, "124's own calls never go to a field")
+
+    -- Nobody's yard takes straw: farmer 3 too, to their field.
+    addYardUses(tc, {})
+    local seen = {}
+    for _ = 1, 40 do
+        local data = yardBales:pickAdvertRequest(1)
+        seen[data.farmerId] = data
+    end
+    assertTrue(seen[1] ~= nil and not seen[1].fieldDrop)
+    assertTrue(seen[3] ~= nil and seen[3].fieldDrop, "the field's edge")
+
+    -- Not on a field a player's bought, one that's protected, or one whose
+    -- crop won't do.
+    for _, def in ipairs({ { owner = 1 }, { protected = true }, { unusable = true } }) do
+        world.fields[23] = def
+        for _ = 1, 10 do
+            assertEquals(yardBales:pickAdvertRequest(1).farmerId, 1)
+        end
+    end
+    world.fields[23] = {}
+    adverts.stocked[3] = true
+    for _ = 1, 10 do
+        assertEquals(yardBales:pickAdvertRequest(1).farmerId, 1, "stocked up")
+    end
+end)
+
+test("advert replies: the console picks the advert, and nothing for a fill type not advertised", function()
+    local world, tc = setup()
+    setupFarmers(world, tc)
+    for _ = 1, 10 do
+        world:addBale({ fillLevel = 4000 })
+        world:addBale({ fillType = world.hay, fillLevel = 2000 })
+    end
+    addYardUses(tc, {})
+    addAdverts(tc, { { fillTypeName = "STRAW", baleCount = 30 }, { fillTypeName = "DRYGRASS_WINDROW", baleCount = 30 } })
+    local yardBales = TheContractorYardBales.new()
+    assertEquals(yardBales:prepareTrigger({ "hay" }, TheContractorYardBales.ADVERT_EVENT_TYPE), nil)
+    assertEquals(yardBales:pickAdvertRequest(1).fillTypeName, "DRYGRASS_WINDROW")
+    assertEquals(yardBales:prepareTrigger({ "silage" }, TheContractorYardBales.ADVERT_EVENT_TYPE), nil)
+    assertEquals(yardBales:pickAdvertRequest(1), nil)
+end)
+
+test("an accepted reply comes off the advert; 124's own offer doesn't, and the mark survives a save", function()
+    local world, tc = setup()
+    local adverts = addAdverts(tc, {})
+    local yardBales = TheContractorYardBales.new()
+    yardBales.queueKit = function() end
+
+    local own = world:addYardJob({ id = 1 })
+    yardBales:onJobAccepted(own)
+    assertEquals(#adverts.replies, 0)
+
+    local reply = world:addYardJob({ id = 2 })
+    reply.yardDelivery.advert = true
+    yardBales:onJobAccepted(reply)
+    assertEquals(#adverts.replies, 1)
+    assertEquals(adverts.replies[1].fillTypeName, "STRAW")
+    assertEquals(adverts.replies[1].baleCount, reply.yardDelivery.baleCount)
+
+    local xmlFile = {}
+    TheContractorYardBales.saveToXML(xmlFile, "job", reply.yardDelivery, 0)
+    assertTrue(TheContractorYardBales.loadFromXML(xmlFile, "job").advert)
+    local plain = {}
+    TheContractorYardBales.saveToXML(plain, "job", own.yardDelivery, 0)
+    assertTrue(not TheContractorYardBales.loadFromXML(plain, "job").advert)
+end)
+
+test("held bales on a client: a storage's object infos, each a count of identical bales", function()
+    local world = setup()
+    g_currentMission.getIsServer = function() return false end
+    world:addPlaceable({ farmId = 1, specs = { spec_objectStorage = { storedObjects = {}, objectInfos = {
+        { numObjects = 3, objects = { { baleAttributes = { fillType = world.straw, fillLevel = 4000 } } } },
+        { numObjects = 2, objects = { { baleAttributes = { fillType = world.hay, fillLevel = 2000 } } } },
+    } } } })
+    local holdings = TheContractorYardBales.getHoldings(1)
+    assertEquals(holdings[world.straw][4000], 3)
+    assertEquals(holdings[world.hay][2000], 2)
 end)
 
 -- The drop area ------------------------------------------------------------------------
@@ -456,6 +721,54 @@ test("price: the sell price back to base, times the factor, for the litres, plus
     assertNear(perLiter, 0.2 * TheContractorYardBales.PRICE_FACTOR / 2, 1e-9)
     assertEquals(TheContractorYardBales.getBasePrice(10000, perLiter),
         math.floor(10000 * perLiter + TheContractorYardBales.CALL_OUT_FEE + 0.5))
+end)
+
+-- 231: the shop's bales, from their store items' XML (one bale's price and litres).
+local function addShopBales(world, items)
+    world.shopXmls = {}
+    local storeItems = {}
+    for i, item in ipairs(items) do
+        local filename = "shopBale" .. i .. ".xml"
+        world.shopXmls[filename] = {
+            ["vehicle.multipleItemPurchase#fillType"] = item.fillTypeName,
+            ["vehicle.multipleItemPurchase#isVehicle"] = item.isVehicle,
+            ["vehicle.fillUnit.fillUnitConfigurations.fillUnitConfiguration(0).fillUnits.fillUnit(0)#capacity"] = item.liters,
+        }
+        table.insert(storeItems, { xmlFilename = filename, categoryName = item.category or "BALES", price = item.price })
+    end
+    loadXMLFile = function(_, filename) return world.shopXmls[filename] end
+    delete = function() end
+    g_storeManager = { getItems = function() return storeItems end }
+    TheContractorYardBales.shopBales = nil
+end
+
+test("price: capped just under the shop's cheapest bales of the fill type, and only theirs", function()
+    local world = setup()
+    g_currentMission.EconomyScale = { factor = 2 }
+    g_currentMission.economyManager.getPricePerLiter = function() return 0.2 end
+    -- Vanilla's getBuyPrice is EconomyScale's: twice the store price here.
+    g_currentMission.economyManager.getBuyPrice = function(_, storeItem) return storeItem.price * 2 end
+    addShopBales(world, {
+        { fillTypeName = "STRAW", liters = 9000, price = 1476 },
+        { fillTypeName = "STRAW", liters = 4000, price = 800 },
+        -- Pallets, another category, another fill type: none of them count.
+        { fillTypeName = "STRAW", liters = 1000, price = 1, isVehicle = true },
+        { fillTypeName = "STRAW", liters = 1000, price = 1, category = "PALLETS" },
+        { fillTypeName = "SILAGE", liters = 5000, price = 2992 },
+    })
+
+    -- Straw: 0.24 a litre at the sell price, the shop's 0.328 (0.164 back to
+    -- base): under the cap, so as it was.
+    assertNear(TheContractorYardBales.getBasePricePerLiter(world.straw), 0.2 * TheContractorYardBales.PRICE_FACTOR / 2,
+        1e-9)
+    -- Easy straw: 0.6 a litre at the sell price, over the shop's 0.328, so
+    -- the cap.
+    g_currentMission.economyManager.getPricePerLiter = function() return 0.5 end
+    assertNear(TheContractorYardBales.getBasePricePerLiter(world.straw),
+        1476 * 2 / 9000 * TheContractorYardBales.SHOP_CAP_SHARE / 2, 1e-9)
+    -- Hay: no shop bales, no cap.
+    assertNear(TheContractorYardBales.getBasePricePerLiter(world.hay), 0.5 * TheContractorYardBales.PRICE_FACTOR / 2,
+        1e-9)
 end)
 
 -- The kit -----------------------------------------------------------------------------------

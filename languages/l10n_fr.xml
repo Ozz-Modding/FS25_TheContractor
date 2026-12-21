@@ -53,6 +53,8 @@
 		<text name="tc_setting_jobProgressBars_none" text="Aucun" />
 		<text name="tc_setting_showVergeGuide" text="Afficher la ligne de fauchage" />
 		<text name="tc_toolTip_showVergeGuide" text="Près d'un travail de fauchage d'accotements accepté, trace une ligne au sol au milieu de l'accotement à faucher, à suivre avec votre faucheuse. Rien que pour vous : les autres joueurs choisissent la leur. Ctrl droit+G l'active ou la désactive par défaut." />
+		<text name="tc_setting_showFarmerAnimals" text="Afficher les animaux des fermiers PNJ" />
+		<text name="tc_toolTip_showFarmerAnimals" text="Affiche les animaux dans les bâtiments des fermiers quand vous êtes près de leur cour. Désactivez-le si votre machine peine : leurs bâtiments gardent fourrage et paille quand même. Rien que pour vous : les autres joueurs choisissent la leur." />
 		<text name="tc_setting_mapCircleColour" text="Couleur des cercles sur la carte" />
 		<text name="tc_toolTip_mapCircleColour" text="La couleur des cercles que la carte trace autour des champs et des sites de vos tâches. Rien que pour vous : les autres joueurs choisissent la leur." />
 		<text name="tc_setting_mapCircleColour_red" text="Rouge" />
@@ -159,6 +161,7 @@
 		<text name="tc_equipment_need_disposalSkip" text="Benne à déchets pour transporter les matériaux (onglet Entrepreneur du menu Construction)" />
 		<text name="tc_equipment_need_chainsaw" text="Tronçonneuse" />
 		<text name="tc_equipment_need_trailerTractor" text="Tracteur pour tirer la remorque du fermier (chargée et stationnée dans sa cour)" />
+		<text name="tc_equipment_need_palletFlatbed" text="Un plateau (et un chariot ou un chargeur) pour les palettes du fermier dans sa cour" />
 		<text name="tc_equipment_need_diesel" text="Diesel de votre stock, transporté dans le véhicule approprié (remorque-citerne, palette-réservoir)" />
 		<text name="tc_detail_age" text="Âge" />
 		<text name="tc_detail_workSpeed" text="Travail Vitesse" />
@@ -372,6 +375,7 @@
 		<text name="tc_jobType_roadsideVerge" text="Faucher les accotements" />
 		<text name="tc_jobType_yardBales" text="Livraison des balles de foin" />
 		<text name="tc_jobType_yardHaul" text="Vente d'une cargaison" />
+		<text name="tc_jobType_yardPallets" text="Vendre des palettes" />
 		<text name="tc_jobType_emergencyRefuel" text="Ravitaillement d'urgence" />
 		<text name="tc_jobType_attendAuction" text="Participation à la vente aux enchères" />
 		<text name="tc_jobType_attendShow" text="Assister au spectacle" />
@@ -1723,6 +1727,14 @@
 		<text name="tc_yardBales_eventName" text="Des balles de foin pour un agriculteur" />
 		<text name="tc_yardBales_offerTitle" text="Manque de %s" />
 		<text name="tc_yardBales_offerBody" text="Nous sommes à court de %s, et j'ai entendu dire que vous en aviez. Pourriez-vous apporter environ %s balles (%s) à la cour ? Déposez-les au sol à l'endroit que je vous indiquerai (cela sera sur votre plan une fois que vous aurez confirmé). Le chariot télescopique et la fourche à balles seront à côté si vous les voulez. Merci, %s" />
+		<text name="tc_yardBales_advertEventName" text="Réponse à votre annonce de balles" />
+		<text name="tc_yardBales_advertTitle" text="À propos de vos balles de %s" />
+		<text name="tc_yardBales_advertBody" text="J'ai vu votre annonce pour des balles de %s. Pourriez-vous en apporter environ %s (%s) à la cour ? Déposez-les au sol à l'endroit que je vous indiquerai (cela sera sur votre plan une fois que vous aurez confirmé). Le chariot télescopique et la fourche à balles seront à côté si vous les voulez. Merci, %s" />
+		<text name="tc_yardBales_fieldAdvertBody" text="J'ai vu votre annonce pour des balles de %s. Pourriez-vous en apporter environ %s (%s) au champ %s ? Déposez-les au sol à l'endroit que je vous indiquerai en bordure (cela sera sur votre plan une fois que vous aurez confirmé). Je n'ai pas de chariot télescopique là-bas, il vous faudra donc votre propre matériel pour les décharger. Merci, %s" />
+		<text name="tc_yardBales_fieldLocation" text="%s, champ %s" />
+		<text name="tc_yardBales_kitLabel" text="Chariot télescopique" />
+		<text name="tc_yardBales_kitProvided" text="Celui du fermier, à côté de la zone" />
+		<text name="tc_yardBales_kitNone" text="Aucun : apportez le vôtre" />
 		<text name="tc_yardBales_fill_STRAW" text="paille" />
 		<text name="tc_yardBales_fill_DRYGRASS_WINDROW" text="foin" />
 		<text name="tc_yardBales_fill_SILAGE" text="ensilage" />
@@ -1749,7 +1761,63 @@
 		<text name="tc_yardBales_detailOrder" text="Commande" />
 		<text name="tc_jobDetails_place" text="Placement" />
 		<text name="tc_yardBales_summaryLine" text="%s à %s" />
-		<text name="tc_yardBales_missedNotification" text="Travail échoué : les balles n’étaient pas dans la cour du fermier à temps." />
+		<text name="tc_yardBales_missedNotification" text="Travail échoué : les balles n’ont pas été livrées au fermier à temps." />
+		<text name="tc_baleAdvert_bales" text="%d balles" />
+		<text name="tc_baleAdvert_chipAdvertised" text="En annonce" />
+		<text name="tc_baleAdvert_sectionHeld" text="À la ferme" />
+		<text name="tc_baleAdvert_size" text="Balles de %s" />
+		<text name="tc_baleAdvert_sectionAdvert" text="Annonce" />
+		<text name="tc_baleAdvert_advertised" text="Encore en annonce" />
+		<text name="tc_baleAdvert_runsUntil" text="Jusqu'à" />
+		<text name="tc_baleAdvert_endOf" text="Fin %s" />
+		<text name="tc_baleAdvert_notAdvertised" text="Pas en annonce" />
+		<text name="tc_baleAdvert_advertiseButton" text="Mettre en annonce" />
+		<text name="tc_baleAdvert_withdrawButton" text="Retirer l'annonce" />
+		<text name="tc_baleAdvert_withdrawConfirm" text="Retirer votre annonce pour les balles de %s ? Les frais ne sont pas remboursés." />
+		<text name="tc_baleAdvert_dialog_title" text="Annoncer des balles" />
+		<text name="tc_baleAdvert_dialog_countLabel" text="Balles" />
+		<text name="tc_baleAdvert_dialog_held" text="Vous avez %d balles de %s." />
+		<text name="tc_baleAdvert_dialog_how" text="Les agriculteurs qui en ont l'usage y répondent, en demandant une partie à chaque fois." />
+		<text name="tc_baleAdvert_dialog_replaces" text="Remplace votre annonce pour %d balles." />
+		<text name="tc_baleAdvert_dialog_tooFew" text="Il vous faut au moins %d balles de %s pour les mettre en annonce." />
+		<text name="tc_baleAdvert_dialog_place" text="Publier l'annonce" />
+		<text name="tc_baleSupply_offerTitle" text="Une commande régulière de %s" />
+		<text name="tc_baleSupply_offerBody" text="Ces balles de %s étaient exactement ce qu'il nous fallait. Voudriez-vous nous approvisionner régulièrement ? Environ %s balles à chaque fois, %s, pendant %s, à environ %s la livraison ; on fixera la quantité exacte quand vous accepterez. Je délimiterai la zone comme avant à chaque échéance, et vous recevrez un rappel. Merci, %s" />
+		<text name="tc_baleSupply_agreeButton" text="Accepter" />
+		<text name="tc_baleSupply_finishedTitle" text="Notre accord pour la %s" />
+		<text name="tc_baleSupply_finishedBody" text="C'était la dernière livraison de %s que vous aviez promise. Merci de nous avoir soutenus, ce fut un plaisir. %s" />
+		<text name="tc_baleSupply_endedTitle" text="Notre accord pour la %s" />
+		<text name="tc_baleSupply_endedBody" text="Désolé, mais je ne peux plus compter sur vous pour notre %s, je me fournirai ailleurs désormais. Notre accord est terminé. %s" />
+		<text name="tc_baleSupply_dueNotification" text="Accord d'approvisionnement : environ %d balles de %s à livrer à %s avant le %s" />
+		<text name="tc_baleSupply_whenYearly" text="de %s à %s chaque année" />
+		<text name="tc_baleSupply_whenEvery" text="tous les %d mois" />
+		<text name="tc_baleSupply_termYears" text="%d ans" />
+		<text name="tc_baleSupply_termDeliveries" text="%d livraisons" />
+		<text name="tc_baleSupply_window" text="%s - %s" />
+		<text name="tc_baleSupply_cancelButton" text="Annuler l'accord" />
+		<text name="tc_baleSupply_cancelConfirm" text="Annuler votre accord d'approvisionnement en balles avec %s ? Il ne vous verra plus du même œil." />
+		<text name="tc_baleSupply_rowName" text="%s : %s" />
+		<text name="tc_baleSupply_chipDue" text="À livrer" />
+		<text name="tc_baleSupply_chipAgreement" text="Accord" />
+		<text name="tc_baleSupply_chipMissed" text="Manquée" />
+		<text name="tc_baleSupply_sectionAgreement" text="Accord d'approvisionnement" />
+		<text name="tc_baleSupply_sectionProgress" text="Livraisons" />
+		<text name="tc_baleSupply_farmer" text="Agriculteur" />
+		<text name="tc_baleSupply_perDelivery" text="Par livraison" />
+		<text name="tc_baleSupply_price" text="Paiement" />
+		<text name="tc_baleSupply_when" text="Quand" />
+		<text name="tc_baleSupply_nextDelivery" text="Prochaine livraison" />
+		<text name="tc_baleSupply_dueBy" text="Avant le %s" />
+		<text name="tc_baleSupply_deliveriesLeft" text="Restantes" />
+		<text name="tc_baleSupply_countOf" text="%d sur %d" />
+		<text name="tc_baleSupply_missed" text="Manquées" />
+		<text name="tc_baleSupply_renewTitle" text="On continue pour la %s ?" />
+		<text name="tc_baleSupply_renewBody" text="C'était la dernière livraison de %s convenue, et elle nous a bien dépannés. On continue ? Environ %s balles à chaque fois, %s, pendant %s, à environ %s la livraison ; on fixera la quantité exacte quand vous accepterez. Merci, %s" />
+		<text name="tc_baleSupply_dialog_title" text="Accord d'approvisionnement" />
+		<text name="tc_baleSupply_dialog_countLabel" text="Balles par livraison" />
+		<text name="tc_baleSupply_dialog_ask" text="%s demande environ %d balles de %s à chaque fois, %s, pendant %s." />
+		<text name="tc_baleSupply_dialog_pays" text="Chaque livraison rapporte %s (%s)." />
+		<text name="tc_baleSupply_dialog_note" text="%s fixe le prix au litre pour tout l'accord : plus de balles rapportent plus." />
 		<text name="tc_yardHaul_eventName" text="Un chargement à vendre pour un agriculteur" />
 		<text name="tc_yardHaul_offerTitle" text="Pourriez-vous vendre un chargement pour moi ?" />
 		<text name="tc_yardHaul_offerBody_injured" text="Mon ouvrier est blessé et ne pourra pas conduire pendant un certain temps, et je n'ai personne d'autre. La remorque est pleine dans la cour : environ %s sur %s qui doivent être livrés à %s. Pourriez-vous amener un tracteur, y transporter le chargement et le décharger ? Je vous paierai pour le transport ; l'argent de la récolte me revient. Merci, %s" />
@@ -1760,6 +1828,15 @@
 		<text name="tc_yardHaul_missedNotification" text="Mission non réalisée : la cargaison du fermier n'a pas été vendue dans les délais." />
 		<text name="tc_yardHaul_claimTitle" text="Réclamation : cargaison jamais livrée" />
 		<text name="tc_yardHaul_claimBody" text="Vous deviez vendre ma cargaison, et %s de %s n'est jamais arrivé au point de vente. J'ai réclamé le montant dû, et vous avez payé %s. Je ne l'oublierai pas. %s" />
+		<text name="tc_yardPallets_eventName" text="Les palettes d'un fermier à vendre" />
+		<text name="tc_yardPallets_offerTitle" text="Pouvez-vous vendre mes palettes ?" />
+		<text name="tc_yardPallets_offerBody_injured" text="Mon employé est blessé et ne conduira pas pendant un moment, et je n'ai personne d'autre. Il y a %s palettes de %s qui attendent dans la cour et doivent aller à %s. Pourriez-vous venir avec un plateau, les charger et les y emmener ? Je vous paie le transport ; l'argent de la marchandise me revient. Merci, %s" />
+		<text name="tc_yardPallets_offerBody_sick" text="Mon employé est tombé malade et sera absent plusieurs jours, et je n'ai personne d'autre pour conduire. Il y a %s palettes de %s qui attendent dans la cour et doivent aller à %s. Pourriez-vous venir avec un plateau, les charger et les y emmener ? Je vous paie le transport ; l'argent de la marchandise me revient. Merci, %s" />
+		<text name="tc_yardPallets_offerBody_left" text="Mon employé est parti ce matin sans préavis, et je n'ai personne pour conduire. Il y a %s palettes de %s qui attendent dans la cour et doivent aller à %s. Pourriez-vous venir avec un plateau, les charger et les y emmener ? Je vous paie le transport ; l'argent de la marchandise me revient. Merci, %s" />
+		<text name="tc_yardPallets_deliveryValue" text="%s palettes de %s vers %s" />
+		<text name="tc_yardPallets_missedNotification" text="Mission échouée : les palettes du fermier n'ont pas été vendues à temps." />
+		<text name="tc_yardPallets_claimTitle" text="Réclamation : des palettes jamais arrivées" />
+		<text name="tc_yardPallets_claimBody" text="Vous deviez vendre mes palettes, et %s de %s ne sont jamais arrivés au point de vente. J'ai réclamé leur valeur et vous avez payé %s. Je ne l'oublierai pas. %s" />
 		<text name="tc_refuel_eventName" text="Une machine agricole à court de diesel" />
 		<text name="tc_refuel_offerTitle" text="Pouvez-vous m'apporter du diesel ?" />
 		<text name="tc_refuel_offerBody_headland" text="Mon %s est à sec sur le champ %s. J'essayais de terminer le tour de la zone avant de faire le plein, et il a calé à un passage de la fin. Pourriez-vous m'apporter du diesel aujourd'hui ? %s me ramènera à la maison. Je paierai le diesel et vos frais. Merci, %s" />
@@ -1920,6 +1997,7 @@
 		<text name="tc_allocation_baleAndDeliverYourself" text="Vous devez presser la paille et livrer les balles vous-même. Apportez-les à %s." />
 		<text name="tc_allocation_deliverStrawYourself" text="Ramassez les balles de paille dans le champ et livrez-les à %s." />
 		<text name="tc_allocation_sellLoadYourself" text="Prenez la remorque du fermier dans sa cour et déchargez-la à %s." />
+		<text name="tc_allocation_sellPalletsYourself" text="Chargez les palettes du fermier dans sa cour et emmenez-les à %s." />
 		<text name="tc_allocation_playerOnly" text="Les ouvriers ne peuvent pas effectuer cette tâche. Vous seul pouvez le faire. Sélectionnez « Moi-même »." />
 		<text name="tc_allocation_noSuppliesWarning" text="Vous n'avez pas de %s en stock. La tâche sera suspendue jusqu'à ce que vous en ayez." />
 		<text name="tc_allocation_selectWarning" text="À sélectionner : %s." />
@@ -2345,6 +2423,7 @@
 		<text name="tc_claims_cause_sprayDrift" text="A laissé le produit pulvérisé dériver sur le terrain du voisin" />
 		<text name="tc_claims_cause_cropSpill" text="A laissé le chargement d'une remorque renversée dans le champ" />
 		<text name="tc_claims_cause_grainTaken" text="A conservé un chargement destiné à la vente Agriculteur" />
+		<text name="tc_claims_cause_palletsTaken" text="a gardé des palettes qui devaient être vendues pour le fermier" />
 		<text name="tc_overhead_tradeAssociation" text="Association des entrepreneurs agricoles" />
 		<text name="tc_overhead_tradeAssociation_desc" text="Adhésion à une association professionnelle : %s par an. Les membres bénéficient d’une augmentation de 5%% de leur réputation par mission, de 25%% de réduction sur les formations certifiantes et d’une assurance juridique à prix réduit." />
 		<text name="tc_overhead_legalExpenses" text="Assurance protection juridique" />
@@ -2654,6 +2733,10 @@
 		<text name="tc_supplies_empty" text="Aucune fourniture à afficher" />
 		<text name="tc_supplies_emptyAdsConsumables" text="Pas d'huiles, de liquide de refroidissement, de graisses ou de kits de pièces ADS sur la ferme" />
 		<text name="tc_supplies_emptyAdsParts" text="Pas de boîtes de pièces détachées sur la ferme" />
+		<text name="tc_supplies_viewBales" text="Balles" />
+		<text name="tc_supplies_columnBale" text="Balles" />
+		<text name="tc_supplies_columnAdvert" text="Annonce" />
+		<text name="tc_supplies_emptyBales" text="Aucune balle de paille, de foin ou d'ensilage à la ferme" />
 		<text name="tc_supplies_storage" text="Stockage" />
 		<text name="tc_supplies_chipHeld" text="%d en attente" />
 		<text name="tc_supplies_chipNone" text="Aucun" />
@@ -3018,7 +3101,7 @@
 		<text name="tc_help_goodwill_5_title" text="Prêter une machine"/>
 		<text name="tc_help_goodwill_5" text="De temps en temps, un agriculteur avec qui vous êtes en bons ou excellents termes demande à emprunter une de vos machines adaptée à la saison. Prêtez-la et elle part un moment : vous ne pouvez ni l'utiliser ni la vendre avant son retour, avec une partie de son carburant consommée. En échange, vous gagnez de la bonne volonté et un peu plus de confiance. Refuser ne coûte rien."/>
 		<text name="tc_help_farmerYards_title" text="Cours des fermes" />
-		<text name="tc_help_farmerYards_1" text="Les fermes sur la carte qui ne sont possédées par aucun joueur sont des cours de fermes, exploitées depuis leurs bâtiments. En journée, un agriculteur se tient dans sa cour." />
+		<text name="tc_help_farmerYards_1" text="Les fermes sur la carte qui ne sont possédées par aucun joueur sont des cours de fermes, exploitées depuis leurs bâtiments. En journée, un agriculteur se tient dans sa cour. Leurs bâtiments d'élevage ont des animaux, que vous voyez quand vous êtes près de la cour (le réglage Afficher les animaux des fermiers PNJ les masque). De temps en temps, un fermier vous demande de vendre ce que produisent ses animaux : quelques palettes qui attendent dans sa cour, à emmener à un point de vente sur votre propre plateau." />
 		<text name="tc_help_farmerYards_2_title" text="Aménagement d'une cour" />
 		<text name="tc_help_farmerYards_2" text="L'hôte ou un administrateur peut désigner une parcelle de terrain comme exploitation agricole, ou l'exclure, directement depuis son emplacement sur la carte du jeu. Un marqueur de centre de cour (menu Construction) définit le centre exact de la cour. Les emplacements pour machines agricoles (deux tailles) indiquent les emplacements de sortie des machines et remorques de l'agriculteur : une machine doit être placée dans l'emplacement libre où elle peut entrer avant tout autre. Veillez donc à les placer de manière à ce qu'un tracteur puisse y accéder." />
 		<text name="tc_help_farmerYards_3_title" text="Aménagement" />
@@ -3041,6 +3124,10 @@
 		<text name="tc_help_yardJobs_3" text="Le chauffeur d'un agriculteur est absent et sa remorque est pleine dans la ferme, sous un petit cercle sur votre carte (le point de vente est également indiqué). Amenez un tracteur, conduisez-le jusqu'au point de vente indiqué et déchargez-le. Vous êtes payé pour le transport ; le produit de la récolte leur revient. Une cargaison perdue est réclamée." />
 		<text name="tc_help_yardJobs_4_title" text="Ravitaillement d'urgence" />
 		<text name="tc_help_yardJobs_4" text="La machine d'un agriculteur est en panne d'essence dans son champ. Apportez du diesel de votre propre réserve, comme vous le souhaitez, et faites le plein aujourd'hui. Ils vous remboursent le diesel et la peine." />
+		<text name="tc_help_yardJobs_5_title" text="Annoncer vos balles" />
+		<text name="tc_help_yardJobs_5" text="Plus de balles de paille, de foin ou d'ensilage qu'il ne vous en faut ? Mettez-les en annonce depuis la vue Balles de l'onglet Fournitures : choisissez combien et pour combien de mois, et payez de petits frais. Tant que l'annonce court, les agriculteurs dont les animaux utilisent ces balles y répondent dans la boîte de réception, chacun en demandant une partie, livrée dans sa cour comme ci-dessus, jusqu'à épuisement de ce que vous avez annoncé. Ils paient ce que paie un agriculteur à court de balles, jamais plus que le prix des balles en magasin. Un agriculteur sans cour peut aussi répondre quand aucune cour d'agriculteur ne prend ces balles : elles sont alors déposées en bordure d'un de ses champs, sans chariot télescopique, alors apportez votre propre matériel pour décharger." />
+		<text name="tc_help_yardJobs_6_title" text="Accords d'approvisionnement" />
+		<text name="tc_help_yardJobs_6" text="Un agriculteur satisfait d'une livraison de vos balles peut vous demander de l'approvisionner régulièrement : un certain nombre de balles à chaque fois, du foin en juillet et août chaque année, de la paille d'août à octobre, de l'ensilage tous les trois mois (aux mêmes saisons sur une carte de l'hémisphère sud), à un prix fixé lorsque vous acceptez. Quand une livraison est due, elle apparaît comme une mission déjà acceptée, avec un rappel, et la zone est délimitée comme avant : livrez avant la fin de ces mois. Une livraison manquée vous coûte auprès de l'agriculteur comme toute mission, et deux mettent fin à l'accord ; chaque livraison tenue vous vaut sa bienveillance. Vos accords se trouvent dans la vue Balles de l'onglet Fournitures, où vous pouvez en annuler un, même si l'agriculteur vous en tiendra rigueur. Si le télescopique de l'agriculteur n'est pas là, les balles vont quand même à sa ferme, sans lui ; s'il n'y a pas de cour utilisable, elles vont en bordure de l'un de ses champs. Dans les deux cas, apportez votre propre matériel pour décharger. En acceptant, vous choisissez le nombre de balles de chaque livraison ; le prix au litre est celui de l'agriculteur. La plupart des agriculteurs proposent de continuer une fois l'accord tenu jusqu'au bout." />
 		<text name="tc_help_cat_show" text="Salon agricole" />
 		<text name="tc_help_show_title" text="Concours agricole départemental" />
 		<text name="tc_help_show_1" text="Chaque année, à la fin de l'été après les récoltes, un agriculteur organise le concours agricole départemental sur ses terres : concours d'élevage sur un terrain en herbe et concours de labour sur chaume voisin (lorsque les champs sont petits, sur un autre champ à proximité ; l'onglet « Concours » indique son nom, et chaque parcelle est visible sur la carte le jour même), le tout en une seule journée. L'événement est annoncé deux ou trois mois à l'avance dans la boîte de réception, avec un rappel une semaine avant et un autre le jour même. Des panneaux sont installés aux alentours un mois avant et le site est indiqué sur la carte. Il n'y a jamais de vente aux enchères et de concours agricole simultanément." />

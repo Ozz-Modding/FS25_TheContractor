@@ -130,8 +130,16 @@ function TCYardBays.getClaims()
                 if haul ~= nil and haul.x ~= nil and (haul.trailerVehicleId or 0) == 0 then
                     table.insert(claims, TCYardBays.makeArea(haul.x, haul.z, 0, 0, 0))
                 end
+                -- 237: a farmer's pallets' area, until they're out.
+                local pallets = job.yardPallets
+                if pallets ~= nil and pallets.x ~= nil and not pallets.spawned and
+                        #(pallets.vehicleIds or {}) == 0 then
+                    table.insert(claims, TCYardBays.makeArea(pallets.x, pallets.z, pallets.rotY or 0,
+                        pallets.width or 0, pallets.length or 0))
+                end
                 local yard = job.yardDelivery
-                if yard ~= nil and yard.x ~= nil then
+                -- 234: a field drop's area is on a field, not in a yard.
+                if yard ~= nil and yard.x ~= nil and not yard.fieldDrop then
                     table.insert(claims, TCYardBays.makeArea(yard.x, yard.z, yard.rotY, yard.width or 0,
                         yard.length or 0))
                     if yard.kitX ~= nil then
