@@ -3211,7 +3211,7 @@
 		<text name="tc_help_theft_title" text="Varkaus" />
 		<text name="tc_help_theft_1" text="Satunnaisia tapahtumia voi harventaa tai poistaa käytöstä asetuksista." />
 		<text name="tc_help_theft_2_title" text="Varastetut koneet" />
-		<text name="tc_help_theft_2" text="Ajoittain jokin pysäköityistä ajoneuvoistasi varastetaan, ei koskaan työkone eikä koskaan käytössä oleva. Siitä ilmoitetaan poliisille. Myöhemmin se joko löydetään, kolhiintuneena ja likaisena ja palaa parkkipaikallesi tai poistetaan lopullisesti käytöstä. Konevakuutuksella voit hakea siitä korvausta." />
+		<text name="tc_help_theft_2" text="Ajoittain jokin pysäköityistä ajoneuvoistasi varastetaan, ei koskaan työkone eikä koskaan käytössä oleva. Siitä ilmoitetaan poliisille. Myöhemmin se joko löydetään, kolhiintuneena ja likaisena ja palaa parkkipaikallesi tai poistetaan lopullisesti käytöstä. Konevakuutuksella voit hakea siitä korvausta. Kun Realistic Farm Administration on ladattu, ajoneuvoja ei varasteta täällä, koska siinä on omat varkautensa." />
 		<text name="tc_help_theft_3_title" text="Varkaudenestojärjestelmät" />
 		<text name="tc_help_theft_3" text="Edistyneen vauriojärjestelmän ansiosta varkaudenestojärjestelmällä varustettu ajoneuvo varastetaan harvemmin, löydetään todennäköisemmin ja sen vakuuttaminen on halvempaa." />
 		<text name="tc_help_theft_4_title" text="Dieselvarkaus" />

@@ -3211,7 +3211,7 @@
 		<text name="tc_help_theft_title" text="Tyveri" />
 		<text name="tc_help_theft_1" text="Tilfældige begivenheder kan gøres sjældnere eller slås fra i indstillingerne." />
 		<text name="tc_help_theft_2_title" text="Stjålne maskiner" />
-		<text name="tc_help_theft_2" text="Nu og da bliver et af dine parkerede køretøjer stjålet, aldrig et redskab og aldrig et i brug. Det bliver anmeldt til politiet. Senere bliver det enten fundet, ramt af og beskidt, og kommer tilbage til din parkeringsplads eller afskrevet for altid. Med maskinforsikring kan du kræve erstatning for det." />
+		<text name="tc_help_theft_2" text="Nu og da bliver et af dine parkerede køretøjer stjålet, aldrig et redskab og aldrig et i brug. Det bliver anmeldt til politiet. Senere bliver det enten fundet, ramt af og beskidt, og kommer tilbage til din parkeringsplads eller afskrevet for altid. Med maskinforsikring kan du kræve erstatning for det. Med Realistic Farm Administration indlæst, som har sine egne tyverier, bliver køretøjer ikke stjålet her." />
 		<text name="tc_help_theft_3_title" text="Tyverisikringssystemer" />
 		<text name="tc_help_theft_3" text="Med Advanced Damage System er det mindre sandsynligt, at et køretøj udstyret med et tyverisikringssystem bliver stjålet, mere sandsynligt, at det bliver fundet, og det er billigere at forsikre." />
 		<text name="tc_help_theft_4_title" text="Dieseltyveri" />

@@ -71,6 +71,13 @@ TheContractorTheft.ANTI_THEFT_STATE = "ANTI_THEFT_SYSTEM"
 TheContractorTheft.ANTI_THEFT_WEIGHT = 0.1
 TheContractorTheft.ANTI_THEFT_RECOVERY_CHANCE = 0.7
 
+-- Mods with vehicle thefts of their own. With one loaded ours never roll
+-- (the rate is 0), so a farm never has two thefts going through two sets of
+-- investigation and insurance, and the other mod's finance on a vehicle we
+-- wrote off doesn't get tangled (its author's request). A forced trigger
+-- (tcDebug/tcEvent) still works, for testing.
+TheContractorTheft.OTHER_THEFT_MODS = { "FS25_DM_RealisticFarmFinance" }
+
 -- A recovered vehicle comes back with this much more damage (0-1, on top of
 -- what it had), and filthy.
 TheContractorTheft.RECOVERY_DAMAGE_MIN = 0.1
@@ -264,6 +271,19 @@ function TheContractorTheft.isAntiTheftOffered()
     return g_modIsLoaded ~= nil and g_modIsLoaded[TheContractorTheft.ANTI_THEFT_MOD] == true
 end
 
+-- Whether a mod with thefts of its own is loaded (OTHER_THEFT_MODS).
+function TheContractorTheft.isHandledByOtherMod()
+    if g_modIsLoaded == nil then
+        return false
+    end
+    for _, modName in ipairs(TheContractorTheft.OTHER_THEFT_MODS) do
+        if g_modIsLoaded[modName] then
+            return true
+        end
+    end
+    return false
+end
+
 -- Eligibility (server) ------------------------------------------------------------
 
 local function getLiveVehicle(vehicleId)
@@ -366,6 +386,9 @@ end
 -- Expected thefts a month (068), nothing if there's nothing to steal; less
 -- the more of it the dog guards (223).
 function TheContractorTheft:getRatePerPeriod(farmId)
+    if TheContractorTheft.isHandledByOtherMod() then
+        return 0
+    end
     local eligible = self:getEligibleVehicles(farmId)
     if #eligible == 0 then
         return 0

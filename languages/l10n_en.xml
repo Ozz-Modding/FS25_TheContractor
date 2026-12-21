@@ -3221,7 +3221,7 @@
 		<text name="tc_help_theft_title" text="Theft"/>
 		<text name="tc_help_theft_1" text="Random events can be made rarer or switched off in the settings."/>
 		<text name="tc_help_theft_2_title" text="Stolen machines"/>
-		<text name="tc_help_theft_2" text="Now and then one of your parked vehicles is stolen, never an implement, and never one in use. It's reported to the police. Later it's either found, knocked about and dirty, and comes back to your parking, or written off for good. With machinery insurance you can claim for it."/>
+		<text name="tc_help_theft_2" text="Now and then one of your parked vehicles is stolen, never an implement, and never one in use. It's reported to the police. Later it's either found, knocked about and dirty, and comes back to your parking, or written off for good. With machinery insurance you can claim for it. With Realistic Farm Administration loaded, which has thefts of its own, vehicles aren't stolen here."/>
 		<text name="tc_help_theft_3_title" text="Anti-theft systems"/>
 		<text name="tc_help_theft_3" text="With Advanced Damage System, a vehicle fitted with its anti-theft system is less likely to be taken, more likely to be found, and cheaper to insure."/>
 		<text name="tc_help_theft_4_title" text="Diesel theft"/>

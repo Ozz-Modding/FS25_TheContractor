@@ -3211,7 +3211,7 @@
 		<text name="tc_help_theft_title" text="Krádež" />
 		<text name="tc_help_theft_1" text="Náhodné události lze v nastavení zkrátit nebo vypnout." />
 		<text name="tc_help_theft_2_title" text="Ukradené stroje" />
-		<text name="tc_help_theft_2" text="Občas vám někdo ukradne zaparkované vozidlo, nikdy ne stroj a nikdy nepoužívané. Je to nahlášeno policii. Později je buď nalezeno, zničené a špinavé, a vrátí se na vaše parkoviště, nebo je nadobro odepsáno. S pojištěním strojů si můžete nárokovat náhradu." />
+		<text name="tc_help_theft_2" text="Občas vám někdo ukradne zaparkované vozidlo, nikdy ne stroj a nikdy nepoužívané. Je to nahlášeno policii. Později je buď nalezeno, zničené a špinavé, a vrátí se na vaše parkoviště, nebo je nadobro odepsáno. S pojištěním strojů si můžete nárokovat náhradu. S načteným Realistic Farm Administration, který má vlastní krádeže, se vozidla zde nekradou." />
 		<text name="tc_help_theft_3_title" text="Systémy proti krádeži" />
 		<text name="tc_help_theft_3" text="Díky pokročilému systému poškození je méně pravděpodobné, že bude vozidlo vybavené systémem proti krádeži ukradeno, je pravděpodobnější, že bude nalezeno, a jeho pojištění je levnější." />
 		<text name="tc_help_theft_4_title" text="Krádež nafty" />

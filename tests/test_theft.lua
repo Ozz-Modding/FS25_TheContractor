@@ -294,6 +294,18 @@ test("the monthly rate follows the fleet and is nothing with nothing to steal", 
     assertNear(tc.Theft:getRatePerPeriod(1), 0.02 * 2, 1e-9, "capped at twice")
 end)
 
+test("no thefts roll with Realistic Farm Administration loaded, which has its own", function()
+    local world, tc = setup()
+    for i = 1, 10 do
+        world:addMachine({ name = "tractor" .. i })
+    end
+    g_modIsLoaded = { FS25_DM_RealisticFarmFinance = true }
+    assertEquals(tc.Theft:getRatePerPeriod(1), 0, "with it")
+    g_modIsLoaded = { FS25_AdvancedDamageSystem = true }
+    assertNear(tc.Theft:getRatePerPeriod(1), 0.02, 1e-9, "another mod")
+    g_modIsLoaded = nil
+end)
+
 test("thieves favour tractors and loaders over harvesters", function()
     local world, tc = setup()
     local tractor = world:addMachine({ name = "tractor", category = "TRACTORSM" })

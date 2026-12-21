@@ -3211,7 +3211,7 @@
 		<text name="tc_help_theft_title" text="Kradzież" />
 		<text name="tc_help_theft_1" text="Zdarzenia losowe można ustawić rzadziej lub wyłączyć w ustawieniach." />
 		<text name="tc_help_theft_2_title" text="Skradzione maszyny" />
-		<text name="tc_help_theft_2" text="Od czasu do czasu jeden z zaparkowanych pojazdów zostaje skradziony, nigdy jako narzędzie i nigdy w użyciu. Zgłasza się to na policję. Później pojazd zostaje znaleziony, poobijany i brudny, i wraca na parking, albo zostaje spisany na straty. Ubezpieczając maszynę, możesz ubiegać się o odszkodowanie." />
+		<text name="tc_help_theft_2" text="Od czasu do czasu jeden z zaparkowanych pojazdów zostaje skradziony, nigdy jako narzędzie i nigdy w użyciu. Zgłasza się to na policję. Później pojazd zostaje znaleziony, poobijany i brudny, i wraca na parking, albo zostaje spisany na straty. Ubezpieczając maszynę, możesz ubiegać się o odszkodowanie. Gdy wczytany jest Realistic Farm Administration, który ma własne kradzieże, pojazdy nie są tu kradzione." />
 		<text name="tc_help_theft_3_title" text="Systemy antykradzieżowe" />
 		<text name="tc_help_theft_3" text="Dzięki zaawansowanemu systemowi ochrony przed uszkodzeniami pojazd wyposażony w system antykradzieżowy ma mniejsze szanse na kradzież, większe szanse na jego odnalezienie i jest tańszy w ubezpieczeniu." />
 		<text name="tc_help_theft_4_title" text="Kradzież oleju napędowego" />

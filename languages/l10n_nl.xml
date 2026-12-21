@@ -3211,7 +3211,7 @@
 		<text name="tc_help_theft_title" text="Diefstal" />
 		<text name="tc_help_theft_1" text="Willekeurige gebeurtenissen kunnen in de instellingen zeldzamer worden gemaakt of worden uitgeschakeld." />
 		<text name="tc_help_theft_2_title" text="Gestolen machines" />
-		<text name="tc_help_theft_2" text="Zo nu en dan wordt een van uw geparkeerde voertuigen gestolen, nooit een werktuig en nooit een dat in gebruik is. Het wordt gemeld bij de politie. Later wordt het voertuig teruggevonden, beschadigd en vies, en teruggebracht naar uw parkeerplaats, of het wordt definitief afgeschreven. Met een machineverzekering kunt u hiervoor een claim indienen." />
+		<text name="tc_help_theft_2" text="Zo nu en dan wordt een van uw geparkeerde voertuigen gestolen, nooit een werktuig en nooit een dat in gebruik is. Het wordt gemeld bij de politie. Later wordt het voertuig teruggevonden, beschadigd en vies, en teruggebracht naar uw parkeerplaats, of het wordt definitief afgeschreven. Met een machineverzekering kunt u hiervoor een claim indienen. Met Realistic Farm Administration geladen, dat eigen diefstallen heeft, worden hier geen voertuigen gestolen." />
 		<text name="tc_help_theft_3_title" text="Diefstalbeveiliging" />
 		<text name="tc_help_theft_3" text="Met een geavanceerd schadesysteem is de kans kleiner dat een voertuig wordt gestolen, is de kans groter dat het wordt teruggevonden en is de verzekering goedkoper." />
 		<text name="tc_help_theft_4_title" text="Dieseldiefstal" />

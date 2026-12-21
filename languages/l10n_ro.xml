@@ -3211,7 +3211,7 @@
 		<text name="tc_help_theft_title" text="Furt" />
 		<text name="tc_help_theft_1" text="Evenimentele aleatorii pot fi rarefiate sau dezactivate în setări." />
 		<text name="tc_help_theft_2_title" text="Utilaje furate" />
-		<text name="tc_help_theft_2" text="Din când în când, unul dintre vehiculele parcate este furat, niciodată un utilaj și niciodată unul în uz. Este raportat la poliție. Ulterior, fie este găsit, lovit și murdar și se întoarce în parcarea dvs., fie este declarat daună definitivă. Cu asigurarea pentru utilaje, puteți solicita despăgubiri." />
+		<text name="tc_help_theft_2" text="Din când în când, unul dintre vehiculele parcate este furat, niciodată un utilaj și niciodată unul în uz. Este raportat la poliție. Ulterior, fie este găsit, lovit și murdar și se întoarce în parcarea dvs., fie este declarat daună definitivă. Cu asigurarea pentru utilaje, puteți solicita despăgubiri. Cu Realistic Farm Administration încărcat, care are propriile furturi, vehiculele nu sunt furate aici." />
 		<text name="tc_help_theft_3_title" text="Sisteme antifurt" />
 		<text name="tc_help_theft_3" text="Cu Sistemul Avansat de Daune, un vehicul echipat cu sistemul său antifurt are mai puține șanse să fie furat, este mai probabil să fie găsit și este mai ieftin de asigurat." />
 		<text name="tc_help_theft_4_title" text="Furt de motorină" />

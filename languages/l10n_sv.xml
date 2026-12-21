@@ -3211,7 +3211,7 @@
 		<text name="tc_help_theft_title" text="Stöld" />
 		<text name="tc_help_theft_1" text="Slumpmässiga händelser kan göras mer sällsynta eller stängas av i inställningarna." />
 		<text name="tc_help_theft_2_title" text="Stulna maskiner" />
-		<text name="tc_help_theft_2" text="Då och då blir ett av dina parkerade fordon stulet, aldrig ett redskap och aldrig ett som används. Det rapporteras till polisen. Senare blir det antingen hittat, omkullkastat och smutsigt, och kommer tillbaka till din parkering, eller avskrivet för gott. Med maskinförsäkring kan du göra anspråk på det." />
+		<text name="tc_help_theft_2" text="Då och då blir ett av dina parkerade fordon stulet, aldrig ett redskap och aldrig ett som används. Det rapporteras till polisen. Senare blir det antingen hittat, omkullkastat och smutsigt, och kommer tillbaka till din parkering, eller avskrivet för gott. Med maskinförsäkring kan du göra anspråk på det. Med Realistic Farm Administration inläst, som har egna stölder, blir inga fordon stulna här." />
 		<text name="tc_help_theft_3_title" text="Stöldskyddssystem" />
 		<text name="tc_help_theft_3" text="Med Advanced Damage System är det mindre sannolikt att ett fordon utrustat med stöldskyddssystem blir stulet, mer sannolikt att det hittas och billigare att försäkra." />
 		<text name="tc_help_theft_4_title" text="Dieselstöld" />

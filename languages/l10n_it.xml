@@ -3211,7 +3211,7 @@
 		<text name="tc_help_theft_title" text="Furto" />
 		<text name="tc_help_theft_1" text="Gli eventi casuali possono essere resi più rari o disattivati nelle impostazioni." />
 		<text name="tc_help_theft_2_title" text="Macchinari rubati" />
-		<text name="tc_help_theft_2" text="Ogni tanto capita che uno dei tuoi veicoli parcheggiati venga rubato, mai un attrezzo agricolo e mai uno in uso. Il furto viene segnalato alla polizia. Successivamente viene ritrovato, danneggiato e sporco, e riportato al tuo parcheggio, oppure viene radiato definitivamente. Con l'assicurazione sui macchinari puoi richiedere un risarcimento." />
+		<text name="tc_help_theft_2" text="Ogni tanto capita che uno dei tuoi veicoli parcheggiati venga rubato, mai un attrezzo agricolo e mai uno in uso. Il furto viene segnalato alla polizia. Successivamente viene ritrovato, danneggiato e sporco, e riportato al tuo parcheggio, oppure viene radiato definitivamente. Con l'assicurazione sui macchinari puoi richiedere un risarcimento. Con Realistic Farm Administration caricato, che ha i propri furti, qui non vengono rubati veicoli." />
 		<text name="tc_help_theft_3_title" text="Sistemi antifurto" />
 		<text name="tc_help_theft_3" text="Grazie al sistema Advanced Damage System, un veicolo dotato di questo sistema antifurto ha meno probabilità di essere rubato, maggiori probabilità di essere ritrovato e costi assicurativi inferiori." />
 		<text name="tc_help_theft_4_title" text="Furto di gasolio" />

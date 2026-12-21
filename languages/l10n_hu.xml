@@ -3211,7 +3211,7 @@
 		<text name="tc_help_theft_title" text="Lopás" />
 		<text name="tc_help_theft_1" text="A véletlenszerű események ritkábbak vagy kikapcsolhatók a beállításokban." />
 		<text name="tc_help_theft_2_title" text="Lopott gépek" />
-		<text name="tc_help_theft_2" text="Időnként ellopják az egyik parkoló járművedet, soha nem munkagépet, és soha nem is használatban lévőt. Jelentik a rendőrségnek. Később vagy megtalálják, összetörik és koszosan kerül vissza a parkolóba, vagy végleg leselejtezik. Gépbiztosítással kártérítést igényelhetsz érte." />
+		<text name="tc_help_theft_2" text="Időnként ellopják az egyik parkoló járművedet, soha nem munkagépet, és soha nem is használatban lévőt. Jelentik a rendőrségnek. Később vagy megtalálják, összetörik és koszosan kerül vissza a parkolóba, vagy végleg leselejtezik. Gépbiztosítással kártérítést igényelhetsz érte. Ha a Realistic Farm Administration be van töltve, amelynek saját lopásai vannak, itt nem lopnak járművet." />
 		<text name="tc_help_theft_3_title" text="Lopásgátló rendszerek" />
 		<text name="tc_help_theft_3" text="A fejlett kárrendezési rendszerrel (Advanced Damage System) a lopásgátló rendszerrel felszerelt járműveket kisebb valószínűséggel lopják el, nagyobb valószínűséggel találják meg, és olcsóbb biztosítani." />
 		<text name="tc_help_theft_4_title" text="Dízellopás" />

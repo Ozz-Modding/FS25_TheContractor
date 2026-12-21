@@ -3211,7 +3211,7 @@
 		<text name="tc_help_theft_title" text="Roubo" />
 		<text name="tc_help_theft_1" text="Eventos aleatórios podem ser tornados mais raros ou desativados nas configurações." />
 		<text name="tc_help_theft_2_title" text="Máquinas roubadas" />
-		<text name="tc_help_theft_2" text="De vez em quando, um dos seus veículos estacionados é roubado, nunca um implemento agrícola e nunca um em uso. O roubo é reportado à polícia. Mais tarde, ele é encontrado, danificado e sujo, e retorna ao seu estacionamento, ou é considerado perda total. Com o seguro de máquinas, você pode solicitar o reembolso." />
+		<text name="tc_help_theft_2" text="De vez em quando, um dos seus veículos estacionados é roubado, nunca um implemento agrícola e nunca um em uso. O roubo é reportado à polícia. Mais tarde, ele é encontrado, danificado e sujo, e retorna ao seu estacionamento, ou é considerado perda total. Com o seguro de máquinas, você pode solicitar o reembolso. Com o Realistic Farm Administration carregado, que tem os seus próprios roubos, aqui não são roubados veículos." />
 		<text name="tc_help_theft_3_title" text="Sistemas antifurto" />
 		<text name="tc_help_theft_3" text="Com o Sistema Avançado de Danos, um veículo equipado com seu sistema antifurto tem menos probabilidade de ser roubado, mais probabilidade de ser encontrado e o seguro é mais barato." />
 		<text name="tc_help_theft_4_title" text="Roubo de diesel" />

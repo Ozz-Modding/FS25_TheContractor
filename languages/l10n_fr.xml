@@ -3211,7 +3211,7 @@
 		<text name="tc_help_theft_title" text="Vol" />
 		<text name="tc_help_theft_1" text="La fréquence des événements aléatoires peut être réduite ou désactivée dans les paramètres." />
 		<text name="tc_help_theft_2_title" text="Machines volées" />
-		<text name="tc_help_theft_2" text="Il arrive parfois qu'un de vos véhicules stationnés soit volé (jamais un engin, ni un véhicule en service). Le vol est signalé à la police. Le véhicule est ensuite soit retrouvé, endommagé et sale, et réintégré à votre parc, soit mis hors service. Vous pouvez alors prétendre à une indemnisation grâce à votre assurance machines." />
+		<text name="tc_help_theft_2" text="Il arrive parfois qu'un de vos véhicules stationnés soit volé (jamais un engin, ni un véhicule en service). Le vol est signalé à la police. Le véhicule est ensuite soit retrouvé, endommagé et sale, et réintégré à votre parc, soit mis hors service. Vous pouvez alors prétendre à une indemnisation grâce à votre assurance machines. Avec Realistic Farm Administration chargé, qui gère ses propres vols, aucun véhicule n'est volé ici." />
 		<text name="tc_help_theft_3_title" text="Systèmes antivol" />
 		<text name="tc_help_theft_3" text="Grâce au système antivol Advanced Damage System, un véhicule équipé de ce système a moins de chances d'être volé, plus de chances d'être retrouvé et son assurance est moins chère." />
 		<text name="tc_help_theft_4_title" text="Vol de diesel" />
