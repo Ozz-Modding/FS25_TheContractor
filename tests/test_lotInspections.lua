@@ -213,7 +213,9 @@ local function addADS(world, without)
     local maintenance = {
         INSPECTION_LEVELS = { BREAKDOWNS = VISUAL, CONSUMABLES = STANDARD, COMPONENTS = COMPLETE },
         getInspectionZones = function(vehicle) return vehicle.zones or {} end,
-        getConfirmedData = function(vehicle) return { coverage = vehicle.coverage or {} } end,
+        getConfirmedData = function(vehicle)
+            return { coverage = vehicle.coverage or {}, latestPerformanceInspection = vehicle.wholeInspection }
+        end,
         getConfirmedComponentCoverage = function(report, partId) return report.coverage[partId] end,
     }
     for _, name in ipairs(without) do
@@ -247,6 +249,18 @@ local function inspect(vehicle, entryId, level, parts)
     for _, partId in ipairs(parts or { "engine", "starter", "radiator" }) do
         vehicle.coverage[partId] = { entryId = entryId, level = level }
     end
+end
+
+-- ADS since 308509a4: a zone's scan covers its parts with no log record id;
+-- finishing the last zone writes a record for the whole machine.
+local function scanZone(vehicle, level, parts)
+    for _, partId in ipairs(parts) do
+        vehicle.coverage[partId] = { level = level }
+    end
+end
+
+local function finishScan(vehicle, entryId, level)
+    vehicle.wholeInspection = { level = level, source = { entryId = entryId, level = level } }
 end
 
 local function inspectionJobs(tc, farmId)
@@ -436,6 +450,28 @@ test("a standard inspection of every part since the offer does it; visual, parti
     assertEquals(TCLotInspections.getCompletion(job), 1, "every zone, standard")
     inspect(vehicle, 6, COMPLETE)
     assertEquals(TCLotInspections.getCompletion(job), 1, "a complete one counts too")
+end)
+
+test("zone scans with no record of their own: the finished inspection's record does it", function()
+    local world, tc = setup()
+    addADS(world)
+    local _, vehicle = addLot(world, 1)
+    scanZone(vehicle, STANDARD, { "engine", "starter", "radiator" })
+    finishScan(vehicle, 2, STANDARD)
+    world.companyFarms = { 1 }
+    assertEquals(TCLotInspections.makeOffers(world.auction, 1, sequence({ 0 })), 1)
+    local job = inspectionJobs(tc, 1)[1]
+    assertEquals(job.lotInspection.inspectionMark, 2, "where ADS stood")
+    assertEquals(TCLotInspections.getCompletion(job), 0, "one before the offer doesn't count")
+
+    scanZone(vehicle, VISUAL, { "engine", "starter", "radiator" })
+    finishScan(vehicle, 3, VISUAL)
+    assertEquals(TCLotInspections.getCompletion(job), 0, "the quick visual one")
+    scanZone(vehicle, STANDARD, { "engine", "starter" })
+    assertEquals(TCLotInspections.getCompletion(job), 0, "one zone of two")
+    scanZone(vehicle, STANDARD, { "radiator" })
+    finishScan(vehicle, 4, STANDARD)
+    assertEquals(TCLotInspections.getCompletion(job), 1, "every zone, standard")
 end)
 
 test("accepted, it's the player's; inspected, it's done and paid", function()

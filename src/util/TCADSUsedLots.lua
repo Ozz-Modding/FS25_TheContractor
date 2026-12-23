@@ -38,8 +38,13 @@
 -- (for each part, the last inspection that covered it: its log record's id
 -- and its depth, INSPECTION_LEVELS: 1 visual, 2 standard, 3 complete). A
 -- workshop inspection covers every part at once; the wrench's covers the
--- parts of each zone scanned. Record ids are saved by ADS, so they hold
--- across a load. Nothing ADS found is read. Without them (one warning) no
+-- parts of each zone scanned. Since ADS 308509a4 a zone's scan isn't a log
+-- record, so its parts' coverage has no record id: only the scan that
+-- finishes the last zone writes one, for the whole machine, and the report's
+-- latestPerformanceInspection is the newest record of that kind (the wrench's
+-- or a workshop's). So either answers: that record, or every part's coverage
+-- (an ADS from before it). Record ids are saved by ADS, so they hold across a
+-- load. Nothing ADS found is read. Without them (one warning) no
 -- lot inspection jobs are offered.
 --
 -- Rule 099: nothing here returns or shows ADS's condition.
@@ -164,6 +169,21 @@ function TCADSUsedLots.canReadInspections()
     return maintenance ~= nil
 end
 
+-- The newest log record of an inspection of the whole machine, as
+-- { entryId, level }, or nil (none, or an ADS that doesn't say).
+local function getWholeInspection(vehicle)
+    if maintenance == nil or vehicle == nil then
+        return nil
+    end
+    local report = maintenance.getConfirmedData(vehicle)
+    local inspection = type(report) == "table" and report.latestPerformanceInspection or nil
+    local source = type(inspection) == "table" and inspection.source or nil
+    if type(source) ~= "table" then
+        return nil
+    end
+    return { entryId = tonumber(source.entryId) or 0, level = tonumber(source.level) or 0 }
+end
+
 -- Every part's coverage: { { entryId, level } or false }, one per part of
 -- every zone, or nil without ADS or parts.
 local function getCoverage(vehicle)
@@ -192,7 +212,8 @@ end
 -- 152, server: where the vehicle's inspections stand now, to count new
 -- ones from: the newest log record covering any part (0 for none).
 function TCADSUsedLots.getInspectionMark(vehicle)
-    local mark = 0
+    local whole = getWholeInspection(vehicle)
+    local mark = whole ~= nil and whole.entryId or 0
     for _, source in ipairs(getCoverage(vehicle) or {}) do
         if source and source.entryId > mark then
             mark = source.entryId
@@ -206,6 +227,10 @@ end
 -- newer than mark: a workshop inspection, or the impact wrench's standard
 -- inspection of every zone.
 function TCADSUsedLots.isInspectedSince(vehicle, mark)
+    local whole = getWholeInspection(vehicle)
+    if whole ~= nil and whole.level >= standardLevel and whole.entryId > (mark or 0) then
+        return true
+    end
     local coverage = getCoverage(vehicle)
     if coverage == nil then
         return false
