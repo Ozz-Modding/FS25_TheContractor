@@ -40,6 +40,10 @@ TCSeatEditor.AXIS_ROWS = {
     { axis = 1, key = "tc_seatSetup_left" },
     { axis = 2, key = "tc_seatSetup_up" },
     { axis = 3, key = "tc_seatSetup_forward" },
+    -- 242: the pose, a row only on a seat that has targets for it.
+    { axis = 4, key = "tc_seatSetup_feetUp", poseAxis = 1 },
+    { axis = 5, key = "tc_seatSetup_feetForward", poseAxis = 2 },
+    { axis = 6, key = "tc_seatSetup_handsUp", poseAxis = 3 },
 }
 
 -- Panel (reference 1080p pixels, through the speedometer's scaling).
@@ -71,7 +75,8 @@ TCSeatEditor.shownText = false
 TCSeatEditor.target = nil
 TCSeatEditor.targetTimer = 0
 -- The open set-up, or nil: { vehicle, added, offsets = { [seatIndex] =
--- {x, y, z} }, seatIndex, layout (the
+-- {x, y, z} }, pose = { [seatIndex] = {feetUp,
+-- feetForward, handsUp} }, seatIndex, layout (the
 -- panel as last drawn), mouseX, mouseY, pressedId, mouseHold, looking }.
 TCSeatEditor.session = nil
 
@@ -82,6 +87,27 @@ function TCSeatEditor.stepOffset(offset, axis, amount, isAdded)
     local moved = { offset[1], offset[2], offset[3] }
     moved[axis] = moved[axis] + amount
     return TCPassengerSeats.clampOffset(moved, isAdded)
+end
+
+-- A pose moved along one of its axes (1 feet up, 2 feet forward, 3 hands
+-- up), within its limit.
+function TCSeatEditor.stepPose(pose, poseAxis, amount)
+    local moved = { pose[1], pose[2], pose[3] }
+    moved[poseAxis] = moved[poseAxis] + amount
+    return TCPassengerSeats.clampPose(moved)
+end
+
+-- The rows the seat being set up has.
+function TCSeatEditor.getAxisRows(session)
+    local hasFeet = TCPassengerSeats.hasFeet(session.vehicle, session.seatIndex)
+    local hasHands = TCPassengerSeats.hasHands(session.vehicle, session.seatIndex)
+    local rows = {}
+    for _, row in ipairs(TCSeatEditor.AXIS_ROWS) do
+        if row.poseAxis == nil or (row.poseAxis == 3 and hasHands) or (row.poseAxis ~= 3 and hasFeet) then
+            table.insert(rows, row)
+        end
+    end
+    return rows
 end
 
 -- How far an axis held for heldMs (dt this frame) moves: a step on the
@@ -137,11 +163,12 @@ end
 -- the buttons the panel's clicks are tested against.
 function TCSeatEditor.getLayout(session, x, y, width, height)
     local seatCount = TCPassengerSeats.getSeatCount(session.vehicle)
+    local axisRows = TCSeatEditor.getAxisRows(session)
     local panelWidth = width(TCSeatEditor.PANEL_WIDTH)
     local padX, padY = width(TCSeatEditor.PADDING), height(TCSeatEditor.PADDING)
     local gapX = width(TCSeatEditor.GAP)
     local panelHeight = height(TCSeatEditor.PADDING * 2 + TCSeatEditor.TITLE_HEIGHT + TCSeatEditor.LINE_HEIGHT * 2 +
-        TCSeatEditor.AXIS_ROW_HEIGHT * #TCSeatEditor.AXIS_ROWS + TCSeatEditor.GAP + TCSeatEditor.BUTTON_HEIGHT +
+        TCSeatEditor.AXIS_ROW_HEIGHT * #axisRows + TCSeatEditor.GAP + TCSeatEditor.BUTTON_HEIGHT +
         TCSeatEditor.HINT_HEIGHT)
     local layout = { x = x, y = y, w = panelWidth, h = panelHeight, texts = {}, buttons = {} }
     local left, right = x + padX, x + panelWidth - padX
@@ -193,22 +220,24 @@ function TCSeatEditor.getLayout(session, x, y, width, height)
 
     -- One row an axis: its label, then - value +.
     local offset = session.offsets[session.seatIndex] or { 0, 0, 0 }
+    local pose = session.pose ~= nil and session.pose[session.seatIndex] or { 0, 0, 0 }
     local stepWidth = width(TCSeatEditor.STEP_BUTTON_WIDTH)
     local valueWidth = width(TCSeatEditor.VALUE_WIDTH)
     rowHeight = height(TCSeatEditor.AXIS_ROW_HEIGHT)
     local buttonHeight = height(TCSeatEditor.BUTTON_HEIGHT)
-    for _, row in ipairs(TCSeatEditor.AXIS_ROWS) do
+    for _, row in ipairs(axisRows) do
+        local value = row.poseAxis ~= nil and pose[row.poseAxis] or offset[row.axis]
         middle = top - rowHeight * 0.5
         local plusX = right - stepWidth
         local valueX = plusX - valueWidth
         local minusX = valueX - stepWidth
         addText(g_i18n:getText(row.key), left, middle, textSize, "left", white, minusX - left - gapX)
         addButton({ id = "minus" .. row.axis, x = minusX, y = middle - buttonHeight * 0.5, w = stepWidth,
-            h = buttonHeight, text = "-", axis = row.axis, sign = -1 })
-        addText(string.format("%+d cm", TCSeatEditor.toCentimetres(offset[row.axis])), valueX + valueWidth * 0.5,
+            h = buttonHeight, text = "-", axis = row.axis, poseAxis = row.poseAxis, sign = -1 })
+        addText(string.format("%+d cm", TCSeatEditor.toCentimetres(value)), valueX + valueWidth * 0.5,
             middle, textSize, "center", white, valueWidth)
         addButton({ id = "plus" .. row.axis, x = plusX, y = middle - buttonHeight * 0.5, w = stepWidth,
-            h = buttonHeight, text = "+", axis = row.axis, sign = 1 })
+            h = buttonHeight, text = "+", axis = row.axis, poseAxis = row.poseAxis, sign = 1 })
         top = top - rowHeight
     end
 
@@ -374,7 +403,7 @@ function TCSeatEditor.open(vehicle)
     end
     TCPassengerSeats.editingVehicle = vehicle
 
-    local session = { vehicle = vehicle, modelKey = modelKey, seatIndex = 1, offsets = {} }
+    local session = { vehicle = vehicle, modelKey = modelKey, seatIndex = 1, offsets = {}, pose = {} }
     session.added = TCPassengerSeats.hasAddedSeat(vehicle)
     if TCPassengerSeats.getSeatCount(vehicle) == 0 then
         -- Added here for the preview; only sent on Save.
@@ -386,6 +415,7 @@ function TCSeatEditor.open(vehicle)
     end
     for seatIndex = 1, TCPassengerSeats.getSeatCount(vehicle) do
         session.offsets[seatIndex] = TCPassengerSeats.getOffset(vehicle, seatIndex)
+        session.pose[seatIndex] = TCPassengerSeats.getPose(vehicle, seatIndex)
     end
 
     TCSeatEditor.session = session
@@ -450,7 +480,9 @@ function TCSeatEditor.onReset()
         return
     end
     session.offsets[session.seatIndex] = { 0, 0, 0 }
-    TCPassengerSeats.applyOffset(session.vehicle, session.seatIndex, session.offsets[session.seatIndex])
+    session.pose[session.seatIndex] = { 0, 0, 0 }
+    TCPassengerSeats.applyOffset(session.vehicle, session.seatIndex, session.offsets[session.seatIndex],
+            session.pose[session.seatIndex])
 end
 
 -- Takes the added seat out and saves that straight away (there's nothing
@@ -480,7 +512,11 @@ function TCSeatEditor.send(session, added)
     for seatIndex, offset in pairs(session.offsets) do
         offsets[seatIndex] = offset
     end
-    g_client:getServerConnection():sendEvent(TCSeatSetupEvent.newRequest(session.vehicle, added, offsets))
+    local pose = {}
+    for seatIndex, seatPose in pairs(session.pose) do
+        pose[seatIndex] = seatPose
+    end
+    g_client:getServerConnection():sendEvent(TCSeatSetupEvent.newRequest(session.vehicle, added, offsets, pose))
 end
 
 -- TheContractor:mouseEvent: clicks on the panel's buttons, and the right
@@ -514,7 +550,7 @@ function TCSeatEditor.mouseEvent(posX, posY, isDown, isUp, button)
     if isDown then
         session.pressedId = pressed ~= nil and pressed.id or nil
         if pressed ~= nil and pressed.axis ~= nil then
-            session.mouseHold = { axis = pressed.axis, sign = pressed.sign, id = pressed.id, heldMs = 0 }
+            session.mouseHold = { axis = pressed.axis, poseAxis = pressed.poseAxis, sign = pressed.sign, id = pressed.id, heldMs = 0 }
         end
     elseif isUp then
         session.mouseHold = nil
@@ -533,6 +569,16 @@ local function moveAxis(session, axis, amount)
         axis, amount, isAddedSeat(session))
 end
 
+-- A step that would take a foot out of the leg's reach isn't taken.
+local function movePose(session, poseAxis, amount)
+    local current = session.pose[session.seatIndex] or { 0, 0, 0 }
+    local moved = TCSeatEditor.stepPose(current, poseAxis, amount)
+    if poseAxis == 3 or TCPassengerSeats.canMoveFeet(session.vehicle, session.seatIndex, moved[1] - current[1],
+            moved[2] - current[2]) then
+        session.pose[session.seatIndex] = moved
+    end
+end
+
 local function moveSeat(session, dt)
     local moved = false
     -- A - or + button held down, while the mouse is still on it.
@@ -543,13 +589,18 @@ local function moveSeat(session, dt)
             local amount = TCSeatEditor.getAxisMove(hold.sign, hold.heldMs, dt)
             hold.heldMs = hold.heldMs + math.max(dt, 1)
             if amount ~= 0 then
-                moveAxis(session, hold.axis, amount)
+                if hold.poseAxis ~= nil then
+                    movePose(session, hold.poseAxis, amount)
+                else
+                    moveAxis(session, hold.axis, amount)
+                end
                 moved = true
             end
         end
     end
     if moved then
-        TCPassengerSeats.applyOffset(session.vehicle, session.seatIndex, session.offsets[session.seatIndex])
+        TCPassengerSeats.applyOffset(session.vehicle, session.seatIndex, session.offsets[session.seatIndex],
+            session.pose[session.seatIndex])
     end
 end
 

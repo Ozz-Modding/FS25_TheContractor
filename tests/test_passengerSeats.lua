@@ -35,6 +35,15 @@ local function installNodes(world)
     setRotation = function(node, rx, ry, rz) node.yaw = ry end
     getRotation = function(node) return 0, node.yaw, 0 end
     delete = function(node) table.insert(world.deleted, node) end
+    getWorldTranslation = function(node)
+        local x, y, z = 0, 0, 0
+        while node ~= nil and node ~= 0 do
+            local rx, rz = rotate(-(node.yaw or 0), x, z)
+            x, y, z = rx + node.t[1], y + node.t[2], rz + node.t[3]
+            node = node.parent
+        end
+        return x, y, z
+    end
     localDirectionToWorld = function(node, x, y, z)
         local wx, wz = rotate(-worldYaw(node), x, z)
         return wx, y, wz
@@ -104,7 +113,12 @@ local function setup()
                 checkMappings(self.vehicle, xmlFile)
                 table.insert(world.loads, key)
                 self.characterNode = self.vehicle.i3dMappings.tcSeatSkin.nodeId
-                self.ikChainTargets = { leftArm = { targetNode = self.vehicle.i3dMappings.tcSeatLeftHand.nodeId } }
+                self.ikChainTargets = {
+                    leftArm = { targetNode = self.vehicle.i3dMappings.tcSeatLeftHand.nodeId },
+                    rightArm = { targetNode = self.vehicle.i3dMappings.tcSeatRightHand.nodeId },
+                    leftFoot = { targetNode = self.vehicle.i3dMappings.tcSeatLeftFoot.nodeId },
+                    rightFoot = { targetNode = self.vehicle.i3dMappings.tcSeatRightFoot.nodeId },
+                }
                 return true
             end
             function character:delete() self.isDeleted = true end
@@ -279,6 +293,112 @@ test("an offset is kept within reach of the seat", function()
     assertNear(offset[2], -TCPassengerSeats.MAX_OFFSET, 0.0001)
     assertNear(offset[3], 0.3, 0.0001)
     assertNear(TCPassengerSeats.clampOffset({ 0, -2, 0 }, true)[2], -TCPassengerSeats.MAX_ADDED_OFFSET, 0.0001)
+end)
+
+-- Feet --------------------------------------------------------------------------------------
+
+-- A vanilla seat with both feet: one under the character node, one beside it.
+local function addSeatWithFeet(world, def)
+    def.seats = 1
+    local vehicle = addVehicle(world, def)
+    local seat = vehicle.spec_enterablePassenger.passengerSeats[1]
+    local targets = seat.vehicleCharacter.ikChainTargets
+    targets.rightFoot = { targetNode = world.newNode("rightFoot", seat.node, -0.1, -0.2, 0.5) }
+    return vehicle, targets
+end
+
+test("the feet move on top of the seat's offset, whatever they're under, and go back", function()
+    local world = setup()
+    local vehicle, targets = addSeatWithFeet(world, { yaw = 0.3, cabYaw = math.pi / 2 })
+    local function inVehicle(node)
+        local x, y, z = getWorldTranslation(node)
+        return { worldDirectionToLocal(vehicle.rootNode, x, y, z) }
+    end
+    local names = { "leftFoot", "rightFoot", "leftArm" }
+    local before = {}
+    for _, name in ipairs(names) do
+        before[name] = inVehicle(targets[name].targetNode)
+    end
+
+    TCPassengerSeats.applyOffset(vehicle, 1, { 0.1, -0.05, 0 }, { -0.12, 0.07 })
+    TCPassengerSeats.applyOffset(vehicle, 1, { 0.1, -0.05, 0 }, { -0.12, 0.07 })
+    for _, name in ipairs(names) do
+        local now = inVehicle(targets[name].targetNode)
+        -- A vanilla seat's hands go with the seat only.
+        local isFoot = name ~= "leftArm"
+        assertNear(now[1] - before[name][1], 0.1, 0.0001)
+        assertNear(now[2] - before[name][2], isFoot and -0.17 or -0.05, 0.0001)
+        assertNear(now[3] - before[name][3], isFoot and 0.07 or 0, 0.0001)
+    end
+    assertNear(TCPassengerSeats.getPose(vehicle, 1)[1], -0.12, 0.0001)
+
+    TCPassengerSeats.applyOffset(vehicle, 1, { 0, 0, 0 })
+    for _, name in ipairs(names) do
+        local now = inVehicle(targets[name].targetNode)
+        for axis = 1, 3 do
+            assertNear(now[axis], before[name][axis], 0.0001)
+        end
+    end
+    assertEquals(TCPassengerSeats.getPose(vehicle, 1)[1], 0)
+end)
+
+test("a seat without both foot targets has no feet to move", function()
+    local world = setup()
+    local vehicle = addVehicle(world, { seats = 1 })
+    assertTrue(not TCPassengerSeats.hasFeet(vehicle, 1))
+    TCPassengerSeats.applyOffset(vehicle, 1, { 0, 0, 0 }, { 0.1, 0 })
+    assertEquals(TCPassengerSeats.getPose(vehicle, 1)[1], 0)
+    assertTrue(not TCPassengerSeats.canMoveFeet(vehicle, 1, 0.01, 0))
+end)
+
+test("an added seat's hands stay on its thighs as the feet move", function()
+    local world = setup()
+    local vehicle = addVehicle(world, {})
+    TCPassengerSeats.addSeat(vehicle)
+    local targets = vehicle.spec_enterablePassenger.passengerSeats[1].vehicleCharacter.ikChainTargets
+    local hand = TCPassengerSeats.RIG.leftHand
+    -- Feet up: the knees and hands rise. Feet down: they drop.
+    TCPassengerSeats.applyOffset(vehicle, 1, { 0, 0, 0 }, { 0.2, 0 })
+    assertTrue(targets.leftArm.targetNode.t[2] > hand[3] + 0.05)
+    TCPassengerSeats.applyOffset(vehicle, 1, { 0, 0, 0 }, { -0.1, 0 })
+    assertTrue(targets.leftArm.targetNode.t[2] < hand[3] - 0.02)
+    TCPassengerSeats.applyOffset(vehicle, 1, { 0, 0, 0 }, { 0, 0 })
+    assertNear(targets.leftArm.targetNode.t[2], hand[3], 0.0001)
+    assertNear(targets.leftArm.targetNode.t[3], hand[4], 0.0001)
+
+    -- Raised on top of that, both of them, and back; the feet stay.
+    local foot = targets.leftFoot.targetNode.t[2]
+    TCPassengerSeats.applyOffset(vehicle, 1, { 0, 0, 0 }, { 0, 0, 0.08 })
+    assertNear(targets.leftArm.targetNode.t[2], hand[3] + 0.08, 0.0001)
+    assertNear(targets.rightArm.targetNode.t[2], TCPassengerSeats.RIG.rightHand[3] + 0.08, 0.0001)
+    assertNear(targets.leftFoot.targetNode.t[2], foot, 0.0001)
+    TCPassengerSeats.applyOffset(vehicle, 1, { 0, 0, 0 })
+    assertNear(targets.leftArm.targetNode.t[2], hand[3], 0.0001)
+
+    -- The sum itself against vanilla seats' own feet and hands (up and
+    -- forward from the character node): the hands about 15 cm over the thigh.
+    for _, seat in ipairs({
+        { -0.22, 0.56, 0.37 }, -- International CV
+        { -0.44, 0.37, 0.14 }, -- Volvo VNX
+        { -0.245, 0.58, 0.30 }, -- Skoda Kodiaq
+        { -0.34, 0.55, 0.17 }, -- Prinoth Leitwolf
+    }) do
+        local up = TCPassengerSeats.getThighPoint(seat[1], seat[2])
+        assertNear(seat[3] - up, 0.15, 0.06)
+    end
+end)
+
+test("the feet stop where the legs can't reach, and can always come back", function()
+    local world = setup()
+    local vehicle = addVehicle(world, {})
+    TCPassengerSeats.addSeat(vehicle)
+    assertTrue(TCPassengerSeats.canMoveFeet(vehicle, 1, -0.05, 0))
+    assertTrue(not TCPassengerSeats.canMoveFeet(vehicle, 1, -0.35, 0.35), "too far")
+    assertTrue(not TCPassengerSeats.canMoveFeet(vehicle, 1, 0.4, -0.35), "folded up")
+    TCPassengerSeats.applyOffset(vehicle, 1, { 0, 0, 0 }, { -0.35, 0.35 })
+    assertTrue(TCPassengerSeats.canMoveFeet(vehicle, 1, 0.01, 0))
+    assertTrue(not TCPassengerSeats.canMoveFeet(vehicle, 1, -0.01, 0))
+    assertNear(TCPassengerSeats.clampPose({ -2, 0.1, 0 })[1], -TCPassengerSeats.MAX_POSE, 0.0001)
 end)
 
 -- Adding and removing -------------------------------------------------------------------
@@ -609,6 +729,37 @@ test("the set-up survives a save and a joining client", function()
     assertNear(client:getSetting("FS25_A/a.xml").offsets[1][2], -0.05, 0.0001)
 end)
 
+test("moved feet are saved, sent and requested, with or without the seat moved", function()
+    local world = setup()
+    local seatSetup = g_currentMission.TheContractor.SeatSetup
+    local vehicle = addVehicle(world, {})
+    local modelKey = TCPassengerSeats.getModelKey(vehicle)
+    local stream = { values = {}, position = 0 }
+    TCSeatSetupEvent.newRequest(vehicle, true, {}, { [1] = { -0.06, 3, 0.05 } }):writeStream(stream, nil)
+    TCSeatSetupEvent.emptyNew():readStream(stream, nil)
+    assertNear(seatSetup:getSetting(modelKey).pose[1][1], -0.06, 0.0001)
+    assertNear(seatSetup:getSetting(modelKey).pose[1][2], TCPassengerSeats.MAX_POSE, 0.0001)
+    TCPassengerSeats.check()
+    assertNear(TCPassengerSeats.getPose(vehicle, 1)[1], -0.06, 0.0001)
+
+    -- Feet alone are enough to keep a model's setting.
+    seatSetup:applySetting("data/b.xml", TheContractorSeatSetup.normalize(false, {}, nil, { [2] = { 0, 0.1, 0 } }))
+    local xmlFile = {}
+    seatSetup:saveToXmlFile(xmlFile)
+    local loaded = TheContractorSeatSetup.new()
+    loaded:loadFromXMLFile(xmlFile)
+    assertNear(loaded:getSetting(modelKey).pose[1][1], -0.06, 0.0001)
+    assertNear(loaded:getSetting(modelKey).pose[1][3], 0.05, 0.0001)
+    assertNear(loaded:getSetting("data/b.xml").pose[2][2], 0.1, 0.0001)
+
+    local stream2 = { values = {}, position = 0 }
+    loaded:writeInitialClientState(stream2, nil)
+    local client = TheContractorSeatSetup.new()
+    client:readInitialClientState(stream2, nil)
+    assertNear(client:getSetting("data/b.xml").pose[2][2], 0.1, 0.0001)
+    assertNear(client:getSetting(modelKey).pose[1][3], 0.05, 0.0001)
+end)
+
 -- The editor's sums ---------------------------------------------------------------------
 
 test("a press steps a centimetre, and holding it moves steadily after a moment", function()
@@ -663,7 +814,6 @@ local function setupPanel(world)
     Input = { MOUSE_BUTTON_LEFT = 1, MOUSE_BUTTON_RIGHT = 3 }
     PlayerInputComponent = { INPUT_CONTEXT_NAME = "PLAYER" }
     MathUtil = { vector3Length = function(x, y, z) return math.sqrt(x * x + y * y + z * z) end }
-    getWorldTranslation = function() return 0, 0, 0 end
     g_gui = { getIsGuiVisible = function() return false end }
     g_inputBinding = {
         setShowMouseCursor = function(_, isShown) table.insert(world.cursor, isShown) end,
@@ -791,6 +941,48 @@ test("Save on the panel asks the server and closes, giving the mouse back", func
     assertTrue(world.sent[1].isRequest and world.sent[1].added)
     assertNear(world.sent[1].offsets[1][3], -0.01, 0.0001)
     assertTrue(TCPassengerSeats.editingVehicle == nil)
+end)
+
+test("the panel moves the feet on a seat that has them, no further than the legs reach", function()
+    local world = setup()
+    setupPanel(world)
+    local footless = addVehicle(world, { seats = 1 })
+    local footlessLayout = TCSeatEditor.getLayout({ vehicle = footless, seatIndex = 1, offsets = {}, pose = {} },
+        0, 0, same, same)
+    assertTrue(buttonIds(footlessLayout).plus4 == nil and buttonIds(footlessLayout).plus6 == nil)
+
+    local vehicle = addVehicle(world, {})
+    assertTrue(TCSeatEditor.open(vehicle))
+    local session = TCSeatEditor.session
+    session.layout = TCSeatEditor.getLayout(session, 0.1, 0.2, same, same)
+    for _, button in ipairs(session.layout.buttons) do
+        local bx, by = centre(button)
+        assertTrue(TCSeatEditor.isOnPanel(session.layout, bx, by), button.id .. " on the panel")
+    end
+    local ids = buttonIds(session.layout)
+    local x, y = centre(ids.minus4)
+    TCSeatEditor.mouseEvent(x, y, true, false, 1)
+    TCSeatEditor.update(16)
+    assertNear(TCPassengerSeats.getPose(vehicle, 1)[1], -0.01, 0.0001)
+    assertNear(TCPassengerSeats.getOffset(vehicle, 1)[2], 0, 0.0001)
+    TCSeatEditor.update(TCSeatEditor.HOLD_DELAY)
+    for _ = 1, 100 do
+        TCSeatEditor.update(100)
+    end
+    TCSeatEditor.mouseEvent(x, y, false, true, 1)
+    local lowest = TCPassengerSeats.getPose(vehicle, 1)[1]
+    assertTrue(lowest < -0.1 and lowest > -TCPassengerSeats.MAX_POSE, "stopped by the legs")
+
+    -- The hands move whatever the legs are doing.
+    x, y = centre(ids.plus6)
+    TCSeatEditor.mouseEvent(x, y, true, false, 1)
+    TCSeatEditor.update(16)
+    TCSeatEditor.mouseEvent(x, y, false, true, 1)
+    assertNear(TCPassengerSeats.getPose(vehicle, 1)[3], 0.01, 0.0001)
+
+    TCSeatEditor.onSave()
+    assertNear(world.sent[1].pose[1][1], lowest, 0.0001)
+    assertNear(world.sent[1].pose[1][3], 0.01, 0.0001)
 end)
 
 test("the panel's X cancels without asking the server", function()

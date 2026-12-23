@@ -1882,6 +1882,7 @@
 		<text name="tc_vergeGuide_hidden" text="Ligne de fauchage masquée" />
 		<text name="input_TC_TOGGLE_PARKING_SLOTS" text="Afficher/masquer les emplacements de stationnement et d'arrêt" />
 		<text name="input_TC_TOGGLE_VERGE_GUIDE" text="Afficher/masquer la ligne de fauchage" />
+		<text name="input_TC_OPEN_MENU" text="Ouvrir le menu Entrepreneur" />
 		<text name="input_TC_OPEN_DEV_PANEL" text="Ouvrir le panneau de développement de l'entrepreneur" />
 		<text name="input_TC_CUSTOMIZE" text="Configurer un emplacement d'attente, de stationnement ou une zone de réparation" />
 		<text name="input_TC_SEAT_SETUP" text="Ajouter ou régler le siège passager d'un véhicule" />
@@ -1895,6 +1896,9 @@
 		<text name="tc_seatSetup_left" text="Gauche" />
 		<text name="tc_seatSetup_up" text="Haut" />
 		<text name="tc_seatSetup_forward" text="Avant" />
+		<text name="tc_seatSetup_feetUp" text="Pieds haut" />
+		<text name="tc_seatSetup_feetForward" text="Pieds avant" />
+		<text name="tc_seatSetup_handsUp" text="Mains haut" />
 		<text name="tc_seatSetup_save" text="Enregistrer" />
 		<text name="tc_seatSetup_reset" text="Réinitialiser" />
 		<text name="tc_seatSetup_remove" text="Retirer le siège" />
@@ -2783,7 +2787,7 @@
 		<text name="tc_help_company_5_title" text="Vos stocks" />
 		<text name="tc_help_company_5" text="Les travaux agricoles utilisent les semences, l'engrais, l'herbicide, la chaux et le diesel de votre propre stock. Assurez-vous d'en conserver. L'onglet « Fournitures » affiche vos stocks. Les ouvriers n'achètent jamais leur propre carburant, leurs semences ou leur engrais lorsque ce mod est installé : cette option est désactivée dans les paramètres du jeu." />
 		<text name="tc_help_menu_title" text="Le menu « Entrepreneur »" />
-		<text name="tc_help_menu_1" text="Tout se gère depuis la page « Entrepreneur » du menu du jeu. Les onglets se trouvent en haut, et les actions de chaque onglet sont accessibles via la barre de boutons en bas : elles s'appliquent à la ligne sélectionnée." />
+		<text name="tc_help_menu_1" text="Tout se gère depuis la page « Entrepreneur » du menu du jeu. Les onglets se trouvent en haut, et les actions de chaque onglet sont accessibles via la barre de boutons en bas : elles s'appliquent à la ligne sélectionnée. Ctrl droit + C l'ouvre directement (la touche se change dans les commandes)." />
 		<text name="tc_help_menu_2_title" text="Vue d'ensemble" />
 		<text name="tc_help_menu_2" text="Votre entreprise, sa réputation et son classement, vos publicités, les projets en cours et le tableau « Important » : tout ce qui requiert votre attention, comme les machines en attente de stationnement ou les projets suspendus." />
 		<text name="tc_help_menu_3_title" text="Boîte de réception, Projets et Personnel" />
@@ -2967,7 +2971,7 @@
 		<text name="tc_help_skills_5_title" text="Observateurs" />
 		<text name="tc_help_skills_5" text="Les observateurs sont des employés libres envoyés avec une équipe embauchée pour regarder et apprendre, un par tâche. À l'écran d'affectation, sélectionnez quelqu'un après l'équipe et choisissez « Comme observateur » ; tant que le travail n'a pas commencé, modifiez-les dans « Détails de la tâche ». Ils sont occupés pendant toute la tâche et reviennent avec l'équipe. Sur une tâche terminée, ils apprennent une part de ce que sait l'opérateur, dans la compétence de la tâche et la taille du tracteur, partout où l'opérateur a au moins deux points de plus. Les intérimaires ne peuvent pas observer, et rien n'est appris d'une tâche manquée, désaffectée ou reprise. Pendant le travail, ils prennent place sur le siège passager du tracteur s'il y en a un de libre ; sinon, ils regardent debout au bord du champ. Pour quiconque pourrait observer, l'écran d'affectation indique ce qu'une tâche de qualité ordinaire ajouterait à sa progression vers le point suivant, tant qu'il lui reste du potentiel." />
 		<text name="tc_help_skills_6_title" text="Sièges passager" />
-		<text name="tc_help_skills_6" text="La plupart des tracteurs n'ont pas de siège passager, et certains placent le passager trop haut. À pied près d'un de vos véhicules libres (personne dedans, pas sur une tâche), Maj droite + P ajoute un siège à un véhicule qui n'en a pas, ou règle le sien. Un panneau s'ouvre avec la souris dessus, et vous êtes assis dans le siège pour voir où il est : les boutons - et + le déplacent à gauche et à droite, en haut et en bas, en avant et en arrière (un clic pour un centimètre, maintenir pour continuer). Maintenez le clic droit pour regarder autour. Réinitialiser le remet en place, Retirer le siège retire un siège ajouté et Enregistrer le garde. C'est enregistré pour chaque véhicule de ce modèle, et les observateurs et Monter à bord l'utilisent." />
+		<text name="tc_help_skills_6" text="La plupart des tracteurs n'ont pas de siège passager, et certains placent le passager trop haut. À pied près d'un de vos véhicules libres (personne dedans, pas sur une tâche), Maj droite + P ajoute un siège à un véhicule qui n'en a pas, ou règle le sien. Un panneau s'ouvre avec la souris dessus, et vous êtes assis dans le siège pour voir où il est : les boutons - et + le déplacent à gauche et à droite, en haut et en bas, en avant et en arrière (un clic pour un centimètre, maintenir pour continuer). Pieds haut et Pieds avant ne déplacent que les pieds, pour les poser sur le plancher de la cabine ou étendre les jambes. Mains haut lève ou baisse les mains. Maintenez le clic droit pour regarder autour. Réinitialiser le remet en place, Retirer le siège retire un siège ajouté et Enregistrer le garde. C'est enregistré pour chaque véhicule de ce modèle, et les observateurs et Monter à bord l'utilisent." />
 		<text name="tc_help_morale_title" text="Moral, primes et rémunération" />
 		<text name="tc_help_morale_1" text="Le moral de chaque employé peut être exprimé comme suit : heureux, satisfait, insatisfait ou malheureux. Un moral bas entraîne une baisse de la qualité du travail et, dans le pire des cas, une démission. Un moral élevé favorise un apprentissage plus rapide." />
 		<text name="tc_help_morale_2_title" text="Facteurs influençant la motivation" />

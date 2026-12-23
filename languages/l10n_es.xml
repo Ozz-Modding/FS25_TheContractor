@@ -1882,6 +1882,7 @@
 		<text name="tc_vergeGuide_hidden" text="Línea de siega oculta" />
 		<text name="input_TC_TOGGLE_PARKING_SLOTS" text="Mostrar/ocultar plazas de aparcamiento y de estacionamiento" />
 		<text name="input_TC_TOGGLE_VERGE_GUIDE" text="Mostrar/ocultar línea de siega" />
+		<text name="input_TC_OPEN_MENU" text="Abrir el menú Contratista" />
 		<text name="input_TC_OPEN_DEV_PANEL" text="Abrir el panel de desarrollo del Contratista" />
 		<text name="input_TC_CUSTOMIZE" text="Configurar un punto de espera, plaza de aparcamiento o zona de reparación" />
 		<text name="input_TC_SEAT_SETUP" text="Añadir o ajustar el asiento del acompañante de un vehículo" />
@@ -1895,6 +1896,9 @@
 		<text name="tc_seatSetup_left" text="Izquierda" />
 		<text name="tc_seatSetup_up" text="Arriba" />
 		<text name="tc_seatSetup_forward" text="Adelante" />
+		<text name="tc_seatSetup_feetUp" text="Pies arriba" />
+		<text name="tc_seatSetup_feetForward" text="Pies adelante" />
+		<text name="tc_seatSetup_handsUp" text="Manos arriba" />
 		<text name="tc_seatSetup_save" text="Guardar" />
 		<text name="tc_seatSetup_reset" text="Restablecer" />
 		<text name="tc_seatSetup_remove" text="Quitar asiento" />
@@ -2783,7 +2787,7 @@
 		<text name="tc_help_company_5_title" text="Tu inventario" />
 		<text name="tc_help_company_5" text="Los trabajos consumen semillas, fertilizantes, herbicidas, cal y diésel de las existencias de tu propia granja, así que guarda algunos. La pestaña Suministros muestra lo que tienes. Los ayudantes nunca compran su propio combustible, semillas o fertilizantes mientras este mod esté activado: la configuración del juego para eso está desactivada." />
 		<text name="tc_help_menu_title" text="El menú Contratista" />
-		<text name="tc_help_menu_1" text="Todo se gestiona desde la página Contratista del menú del juego. Sus pestañas se encuentran en la parte superior, y las acciones de cada pestaña están en la barra de botones inferior: actúan sobre la fila resaltada." />
+		<text name="tc_help_menu_1" text="Todo se gestiona desde la página Contratista del menú del juego. Sus pestañas se encuentran en la parte superior, y las acciones de cada pestaña están en la barra de botones inferior: actúan sobre la fila resaltada. Ctrl derecho + C la abre directamente (puedes cambiar la tecla en los controles)." />
 		<text name="tc_help_menu_2_title" text="Resumen" />
 		<text name="tc_help_menu_2" text="Su empresa, su reputación y posición, su publicidad, los trabajos en curso y el tablón de anuncios: todo lo que requiera su atención, como máquinas esperando aparcamiento o trabajos en espera." />
 		<text name="tc_help_menu_3_title" text="Bandeja de entrada, Trabajos y Personas" />
@@ -2967,7 +2971,7 @@
 		<text name="tc_help_skills_5_title" text="Observadores" />
 		<text name="tc_help_skills_5" text="Los observadores son empleados libres que envías con una cuadrilla contratada para que miren y aprendan, uno por trabajo. En la pantalla de asignación, selecciona a alguien después de la cuadrilla y elige Como observador; hasta que empiece el trabajo, puedes cambiarlos en Detalles del trabajo. Están ocupados todo el trabajo y vuelven con la cuadrilla. En un trabajo completado aprenden una parte de lo que sabe el operador, en la habilidad del trabajo y el tamaño del tractor, allí donde el operador es al menos dos puntos mejor. Los temporales no pueden observar, y no se aprende nada de un trabajo perdido, desasignado o tomado por ti. Mientras se trabaja, van en el asiento del acompañante del tractor si hay uno libre; si no, miran de pie desde el borde del campo. Para quien pueda observar, la pantalla de asignación muestra cuánto sumaría un trabajo de calidad normal a su progreso hacia el siguiente punto, mientras le quede potencial." />
 		<text name="tc_help_skills_6_title" text="Asientos del acompañante" />
-		<text name="tc_help_skills_6" text="La mayoría de los tractores no tienen asiento del acompañante, y algunos sientan al acompañante demasiado alto. A pie junto a uno de tus vehículos libres (sin nadie dentro, sin trabajo), Mayús derecha + P añade un asiento a uno que no tiene, o ajusta el suyo. Se abre un panel con el ratón en él, y te sientas en el asiento para ver dónde está: los botones - y + lo mueven a izquierda y derecha, arriba y abajo, adelante y atrás (un clic para un centímetro, mantén para seguir). Mantén el botón derecho del ratón para mirar alrededor. Restablecer lo devuelve a su sitio, Quitar asiento quita un asiento añadido y Guardar lo conserva. Se guarda para todos los vehículos de ese modelo, y los observadores e Ir de acompañante lo usan." />
+		<text name="tc_help_skills_6" text="La mayoría de los tractores no tienen asiento del acompañante, y algunos sientan al acompañante demasiado alto. A pie junto a uno de tus vehículos libres (sin nadie dentro, sin trabajo), Mayús derecha + P añade un asiento a uno que no tiene, o ajusta el suyo. Se abre un panel con el ratón en él, y te sientas en el asiento para ver dónde está: los botones - y + lo mueven a izquierda y derecha, arriba y abajo, adelante y atrás (un clic para un centímetro, mantén para seguir). Pies arriba y Pies adelante mueven solo los pies, para apoyarlos en el suelo de la cabina o estirar las piernas. Manos arriba sube o baja las manos. Mantén el botón derecho del ratón para mirar alrededor. Restablecer lo devuelve a su sitio, Quitar asiento quita un asiento añadido y Guardar lo conserva. Se guarda para todos los vehículos de ese modelo, y los observadores e Ir de acompañante lo usan." />
 		<text name="tc_help_morale_title" text="Moral, bonificaciones y salario" />
 		<text name="tc_help_morale_1" text="Cada trabajador tiene un nivel de moral, que se muestra como Feliz, Satisfecho, Inquieto o Insatisfecho. Un nivel de moral bajo implica un trabajo de menor calidad y, en el peor de los casos, que el trabajador renuncie. Un nivel de moral alto significa que aprenden más rápido." />
 		<text name="tc_help_morale_2_title" text="¿Qué lo afecta?" />

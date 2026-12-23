@@ -2922,15 +2922,20 @@ function MenuContractor:openEditPerson(person, kind, draft)
     end, self, draft)
 end
 
+-- The in-game menu on this page, opened if it isn't already.
+function MenuContractor:openPage()
+    if g_gui.currentGuiName ~= "InGameMenu" then
+        g_gui:showGui("InGameMenu")
+    end
+    g_inGameMenu:goToPage(self)
+end
+
 -- 077: back from the wardrobe. The menu closed when it opened, so this
 -- opens it again on the People tab's view the person is in (the roster, or
 -- 111's Others) and puts the edit dialog back with its draft. Someone
 -- who's gone meanwhile just isn't reopened.
 function MenuContractor:reopenEditPerson(kind, personId, draft)
-    if g_gui.currentGuiName ~= "InGameMenu" then
-        g_gui:showGui("InGameMenu")
-    end
-    g_inGameMenu:goToPage(self)
+    self:openPage()
 
     local isFarmer = kind == TCEditPersonDialog.KIND.FARMER
     local view = isFarmer and "others" or "roster"
@@ -8258,10 +8263,7 @@ end
 -- openStaffMenu): the Staff tab's roster, on that office role's row if
 -- there is one.
 function MenuContractor:openOfficeRow(role, workerId)
-    if g_gui.currentGuiName ~= "InGameMenu" then
-        g_gui:showGui("InGameMenu")
-    end
-    g_inGameMenu:goToPage(self)
+    self:openPage()
 
     self:setSubCategory(MenuContractor.SUB_CATEGORY.STAFF)
     if self.staffView ~= "roster" then

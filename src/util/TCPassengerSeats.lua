@@ -19,6 +19,13 @@
 -- with it. A vanilla seat's cameras stay put: VehicleCamera keeps its
 -- position from load, so moving its node would be undone.
 --
+-- The feet can be moved on their own as well (242), as a cab's floor may be
+-- nearer or further below the seat: { up, forward } on top of the seat's
+-- offset. An added seat's hands follow the thighs; a vanilla seat's stay
+-- where they are, as they may be holding something. Either's hands can be
+-- raised or lowered on top. Together that's a seat's pose: { feetUp,
+-- feetForward, handsUp }.
+--
 -- The stream: vanilla writes and reads one entry per seat when a vehicle
 -- streams to a joining client, and a client may not have added our seat yet
 -- (our state comes in its own event), so both sides leave the added seat out
@@ -35,6 +42,19 @@ TCPassengerSeats.MAX_ADDED_OFFSET = 1.0
 -- tractor's instructor seat usually is.
 TCPassengerSeats.ADDED_START = { 0.45, -0.10, 0.25 }
 TCPassengerSeats.CHECK_INTERVAL = 1000
+-- How far the feet and hands may go from their own place either way, and how near and
+-- far from the hips they can be: past the far one the leg can't reach and
+-- the ankle would stretch.
+TCPassengerSeats.MAX_POSE = 0.4
+TCPassengerSeats.MIN_REACH = 0.35
+TCPassengerSeats.MAX_REACH = 0.80
+-- A seated character's legs, in metres: how far the hips are above the
+-- character node, a thigh's (and a shin's) length, and how far along the
+-- thigh the hands rest. Fitted to vanilla's own passenger seats, whose hands
+-- all sit about 15 cm above the line this gives.
+TCPassengerSeats.HIP_HEIGHT = 0.07
+TCPassengerSeats.LEG_SEGMENT = 0.43
+TCPassengerSeats.HAND_ON_THIGH = 0.9
 
 -- The added seat's nodes under its own seat node: { name, x, y, z, rx,
 -- ry, rz } (rotations in degrees), from the CV's passengerSeatFrontRight.
@@ -266,6 +286,101 @@ function TCPassengerSeats.getOffset(vehicle, seatIndex)
     return { offset[1], offset[2], offset[3] }
 end
 
+-- Feet ------------------------------------------------------------------------------------
+
+local function getTargetNode(seat, chain)
+    local character = seat ~= nil and seat.vehicleCharacter or nil
+    local target = character ~= nil and character.ikChainTargets ~= nil and character.ikChainTargets[chain] or nil
+    return target ~= nil and target.targetNode or nil
+end
+
+-- Whether a seat's feet can be moved: it has a target for each.
+function TCPassengerSeats.hasFeet(vehicle, seatIndex)
+    local seats = getSeats(vehicle)
+    local seat = seats ~= nil and seats[seatIndex] or nil
+    return getTargetNode(seat, "leftFoot") ~= nil and getTargetNode(seat, "rightFoot") ~= nil
+end
+
+-- Whether a seat's hands can be moved: it has a target for each.
+function TCPassengerSeats.hasHands(vehicle, seatIndex)
+    local seats = getSeats(vehicle)
+    local seat = seats ~= nil and seats[seatIndex] or nil
+    return getTargetNode(seat, "leftArm") ~= nil and getTargetNode(seat, "rightArm") ~= nil
+end
+
+-- A pose ({ feetUp, feetForward, handsUp }) kept within the limit.
+function TCPassengerSeats.clampPose(pose)
+    local limit = TCPassengerSeats.MAX_POSE
+    local clamped = {}
+    for axis = 1, 3 do
+        local value = tonumber(pose ~= nil and pose[axis] or 0) or 0
+        clamped[axis] = math.max(-limit, math.min(limit, value))
+    end
+    return clamped
+end
+
+function TCPassengerSeats.getPose(vehicle, seatIndex)
+    local seats = getSeats(vehicle)
+    local seat = seats ~= nil and seats[seatIndex] or nil
+    local pose = seat ~= nil and seat.tcPose or nil
+    if pose == nil then
+        return { 0, 0, 0 }
+    end
+    return { pose[1], pose[2], pose[3] }
+end
+
+-- How far outside a leg's reach a foot is, sideways and up from the
+-- character node (0: within it).
+local function getReachError(side, up, forward)
+    local hipUp = up - TCPassengerSeats.HIP_HEIGHT
+    local distance = math.sqrt(side * side + hipUp * hipUp + forward * forward)
+    return math.max(TCPassengerSeats.MIN_REACH - distance, distance - TCPassengerSeats.MAX_REACH, 0)
+end
+
+-- Whether both legs reach if the feet, where they are now, move by up and
+-- forward (vehicle frame). A seat whose own feet are outside our limits may
+-- still have them moved back towards them.
+function TCPassengerSeats.canMoveFeet(vehicle, seatIndex, up, forward)
+    if not TCPassengerSeats.hasFeet(vehicle, seatIndex) then
+        return false
+    end
+    local seat = getSeats(vehicle)[seatIndex]
+    local cx, cy, cz = getWorldTranslation(seat.vehicleCharacter.characterNode)
+    for _, chain in ipairs({ "leftFoot", "rightFoot" }) do
+        local fx, fy, fz = getWorldTranslation(getTargetNode(seat, chain))
+        local x, y, z = worldDirectionToLocal(vehicle.rootNode, fx - cx, fy - cy, fz - cz)
+        local problem = getReachError(x, y + up, z + forward)
+        if problem > 0 and problem >= getReachError(x, y, z) then
+            return false
+        end
+    end
+    return true
+end
+
+-- Where the hands rest on the thighs with the feet at up, forward from the
+-- character node: the knee bends up and forward of the line from hip to
+-- foot. Returns up, forward.
+function TCPassengerSeats.getThighPoint(up, forward)
+    local hip, segment = TCPassengerSeats.HIP_HEIGHT, TCPassengerSeats.LEG_SEGMENT
+    local down = hip - up
+    local distance = math.max(math.sqrt(down * down + forward * forward), 0.01)
+    local bend = math.sqrt(math.max(segment * segment - distance * distance * 0.25, 0))
+    local kneeUp = hip - down * 0.5 + bend * forward / distance
+    local kneeForward = forward * 0.5 + bend * down / distance
+    local along = TCPassengerSeats.HAND_ON_THIGH
+    return hip + (kneeUp - hip) * along, kneeForward * along
+end
+
+-- How far an added seat's hands move (up, forward) to stay on the thighs
+-- with its feet moved.
+function TCPassengerSeats.getHandShift(pose)
+    local rig = TCPassengerSeats.RIG
+    local up, forward = rig.leftFoot[3] - rig.skin[3], rig.leftFoot[4] - rig.skin[4]
+    local fromUp, fromForward = TCPassengerSeats.getThighPoint(up, forward)
+    local toUp, toForward = TCPassengerSeats.getThighPoint(up + pose[1], forward + pose[2])
+    return toUp - fromUp, toForward - fromForward
+end
+
 -- The seat's character redone after its nodes moved, if one's loaded.
 local function refreshCharacter(seat)
     local character = seat.vehicleCharacter
@@ -280,32 +395,72 @@ local function refreshCharacter(seat)
     end
 end
 
--- Puts a seat at its own position plus offset (vehicle frame, metres).
-function TCPassengerSeats.applyOffset(vehicle, seatIndex, offset)
+-- Puts a seat at its own position plus offset (vehicle frame, metres), its
+-- feet and hands moved by pose ({ feetUp, feetForward, handsUp }, nil for
+-- none) on top.
+function TCPassengerSeats.applyOffset(vehicle, seatIndex, offset, pose)
     local seats = getSeats(vehicle)
     local seat = seats ~= nil and seats[seatIndex] or nil
     if seat == nil then
         return
     end
     offset = TCPassengerSeats.clampOffset(offset, seat.tcAdded == true)
+    pose = TCPassengerSeats.clampPose(pose)
+    if not TCPassengerSeats.hasFeet(vehicle, seatIndex) then
+        pose[1], pose[2] = 0, 0
+    end
+    if not TCPassengerSeats.hasHands(vehicle, seatIndex) then
+        pose[3] = 0
+    end
     local isZero = offset[1] == 0 and offset[2] == 0 and offset[3] == 0
-    if isZero and seat.tcOriginals == nil then
+    local isPoseZero = pose[1] == 0 and pose[2] == 0 and pose[3] == 0
+    if isZero and isPoseZero and seat.tcOriginals == nil then
         return
     end
 
-    seat.tcOriginals = seat.tcOriginals or {}
-    local wx, wy, wz = localDirectionToWorld(vehicle.rootNode, offset[1], offset[2], offset[3])
+    -- How far each node goes in the vehicle's frame. The feet and hands may
+    -- move with the seat as well, themselves or by a node they're under.
+    local shifts = {}
+    local function addShift(node, x, y, z)
+        local shift = shifts[node] or { 0, 0, 0 }
+        shifts[node] = { shift[1] + x, shift[2] + y, shift[3] + z }
+    end
     for _, node in ipairs(TCPassengerSeats.getMovedNodes(vehicle, seatIndex)) do
+        addShift(node, offset[1], offset[2], offset[3])
+    end
+    if TCPassengerSeats.hasFeet(vehicle, seatIndex) then
+        addShift(getTargetNode(seat, "leftFoot"), 0, pose[1], pose[2])
+        addShift(getTargetNode(seat, "rightFoot"), 0, pose[1], pose[2])
+        if seat.tcAdded then
+            local up, forward = TCPassengerSeats.getHandShift(pose)
+            for _, chain in ipairs({ "leftArm", "rightArm" }) do
+                local node = getTargetNode(seat, chain)
+                if node ~= nil then
+                    addShift(node, 0, up, forward)
+                end
+            end
+        end
+    end
+
+    if pose[3] ~= 0 then
+        addShift(getTargetNode(seat, "leftArm"), 0, pose[3], 0)
+        addShift(getTargetNode(seat, "rightArm"), 0, pose[3], 0)
+    end
+
+    seat.tcOriginals = seat.tcOriginals or {}
+    for node, shift in pairs(shifts) do
         local original = seat.tcOriginals[node]
         if original == nil then
             local x, y, z = getTranslation(node)
             original = { x, y, z }
             seat.tcOriginals[node] = original
         end
+        local wx, wy, wz = localDirectionToWorld(vehicle.rootNode, shift[1], shift[2], shift[3])
         local dx, dy, dz = worldDirectionToLocal(getParent(node), wx, wy, wz)
         setTranslation(node, original[1] + dx, original[2] + dy, original[3] + dz)
     end
-    seat.tcOffset = isZero and nil or offset
+    seat.tcOffset = not isZero and offset or nil
+    seat.tcPose = not isPoseZero and pose or nil
     refreshCharacter(seat)
 end
 
@@ -422,8 +577,8 @@ end
 -- Applying a model's setting ---------------------------------------------------------
 
 -- Gives the vehicle the setting ({ added, offsets = { [seatIndex] =
--- {x, y, z} } }, or nil for none): adds or removes the seat and puts every
--- seat where it says. False if it couldn't (the added seat's in use).
+-- {x, y, z} }, pose = { [seatIndex] = {feetUp, feetForward, handsUp} } }, or nil for none):
+-- adds or removes the seat and puts every seat where it says. False if it couldn't (the added seat's in use).
 function TCPassengerSeats.applySetting(vehicle, setting)
     if getSeats(vehicle) == nil then
         return true
@@ -436,8 +591,9 @@ function TCPassengerSeats.applySetting(vehicle, setting)
         return false
     end
     local offsets = setting ~= nil and setting.offsets or {}
+    local pose = setting ~= nil and setting.pose or {}
     for seatIndex = 1, TCPassengerSeats.getSeatCount(vehicle) do
-        TCPassengerSeats.applyOffset(vehicle, seatIndex, offsets[seatIndex] or ZERO)
+        TCPassengerSeats.applyOffset(vehicle, seatIndex, offsets[seatIndex] or ZERO, pose[seatIndex])
     end
     return true
 end

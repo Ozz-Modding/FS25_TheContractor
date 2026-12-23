@@ -1882,6 +1882,7 @@
 		<text name="tc_vergeGuide_hidden" text="Linia de cosit ascunsă" />
 		<text name="input_TC_TOGGLE_PARKING_SLOTS" text="Afișează/ascunde locurile de parcare și locurile de așteptare" />
 		<text name="input_TC_TOGGLE_VERGE_GUIDE" text="Afișează/ascunde linia de cosit" />
+		<text name="input_TC_OPEN_MENU" text="Deschide meniul Antreprenor" />
 		<text name="input_TC_OPEN_DEV_PANEL" text="Deschideți panoul de dezvoltare al Antreprenorului" />
 		<text name="input_TC_CUSTOMIZE" text="Configurează un loc de așteptare, un loc de parcare sau o zonă de reparații" />
 		<text name="input_TC_SEAT_SETUP" text="Adaugă sau reglează scaunul pasagerului unui vehicul" />
@@ -1895,6 +1896,9 @@
 		<text name="tc_seatSetup_left" text="Stânga" />
 		<text name="tc_seatSetup_up" text="Sus" />
 		<text name="tc_seatSetup_forward" text="Înainte" />
+		<text name="tc_seatSetup_feetUp" text="Picioare sus" />
+		<text name="tc_seatSetup_feetForward" text="Picioare înainte" />
+		<text name="tc_seatSetup_handsUp" text="Mâini sus" />
 		<text name="tc_seatSetup_save" text="Salvează" />
 		<text name="tc_seatSetup_reset" text="Resetează" />
 		<text name="tc_seatSetup_remove" text="Scoate scaunul" />
@@ -2783,7 +2787,7 @@
 		<text name="tc_help_company_5_title" text="Stocul tău" />
 		<text name="tc_help_company_5" text="Locurile de muncă preiau semințe, îngrășăminte, erbicide, var și motorină din stocul propriei ferme, așa că păstrează câteva. Fila Consumabile arată ce ai. Ajutoarele nu își cumpără niciodată propriul combustibil, semințe sau îngrășăminte cât timp acest mod este activ: setările jocului pentru acestea sunt dezactivate." />
 		<text name="tc_help_menu_title" text="Meniul Antreprenor" />
-		<text name="tc_help_menu_1" text="Totul se execută din pagina Antreprenor din meniul din joc. Filele sale sunt în partea de sus, iar acțiunile fiecărei file se află în bara de butoane din partea de jos: acestea acționează asupra rândului evidențiat." />
+		<text name="tc_help_menu_1" text="Totul se execută din pagina Antreprenor din meniul din joc. Filele sale sunt în partea de sus, iar acțiunile fiecărei file se află în bara de butoane din partea de jos: acestea acționează asupra rândului evidențiat. Ctrl dreapta + C o deschide direct (tasta poate fi schimbată în setările de control)." />
 		<text name="tc_help_menu_2_title" text="Prezentare generală" />
 		<text name="tc_help_menu_2" text="Compania dvs., reputația și rangul acesteia, publicitatea dvs., lucrările în curs și panoul Important: orice necesită atenția dvs., cum ar fi mașinile care așteaptă parcare sau lucrările în așteptare." />
 		<text name="tc_help_menu_3_title" text="Inbox, Locuri de muncă și Persoane" />
@@ -2967,7 +2971,7 @@
 		<text name="tc_help_skills_5_title" text="Observatori" />
 		<text name="tc_help_skills_5" text="Observatorii sunt angajați liberi trimiși cu o echipă angajată ca să privească și să învețe, câte unul la o lucrare. Pe ecranul de atribuire, selectează pe cineva după echipă și alege Ca observator; până începe lucrul, îi schimbi din Detalii job. Sunt ocupați tot jobul și se întorc cu echipa. La un job finalizat învață o parte din ce știe operatorul, la abilitatea jobului și mărimea tractorului, acolo unde operatorul e mai bun cu cel puțin două puncte. Temporarii nu pot observa și nu se învață nimic dintr-un job ratat, retras sau preluat. În timpul lucrului, stau pe scaunul de pasager al tractorului, dacă există unul liber; altfel, privesc în picioare de la marginea câmpului. Pentru oricine ar putea observa, ecranul de atribuire arată cât ar adăuga o lucrare de calitate obișnuită la progresul spre punctul următor, cât timp mai are potențial." />
 		<text name="tc_help_skills_6_title" text="Scaunele pasagerului" />
-		<text name="tc_help_skills_6" text="Majoritatea tractoarelor nu au scaun pentru pasager, iar unele așază pasagerul prea sus. Pe jos lângă unul dintre vehiculele tale libere (nimeni în el, nu e la o lucrare), Shift dreapta + P adaugă un scaun unui vehicul care nu are, sau îl reglează pe al lui. Se deschide un panou cu mouse-ul pe el, iar tu stai în scaun ca să vezi unde e: butoanele - și + îl mută la stânga și la dreapta, sus și jos, înainte și înapoi (un clic pentru un centimetru, ține apăsat pentru a continua). Ține apăsat butonul drept al mouse-ului ca să te uiți în jur. Resetează îl pune la loc, Scoate scaunul scoate un scaun adăugat, iar Salvează îl păstrează. Se salvează pentru fiecare vehicul de acel model, iar observatorii și Mergi cu ei îl folosesc." />
+		<text name="tc_help_skills_6" text="Majoritatea tractoarelor nu au scaun pentru pasager, iar unele așază pasagerul prea sus. Pe jos lângă unul dintre vehiculele tale libere (nimeni în el, nu e la o lucrare), Shift dreapta + P adaugă un scaun unui vehicul care nu are, sau îl reglează pe al lui. Se deschide un panou cu mouse-ul pe el, iar tu stai în scaun ca să vezi unde e: butoanele - și + îl mută la stânga și la dreapta, sus și jos, înainte și înapoi (un clic pentru un centimetru, ține apăsat pentru a continua). Picioare sus și Picioare înainte mută doar tălpile, ca să stea pe podeaua cabinei sau ca picioarele să fie întinse. Mâini sus ridică sau coboară mâinile. Ține apăsat butonul drept al mouse-ului ca să te uiți în jur. Resetează îl pune la loc, Scoate scaunul scoate un scaun adăugat, iar Salvează îl păstrează. Se salvează pentru fiecare vehicul de acel model, iar observatorii și Mergi cu ei îl folosesc." />
 		<text name="tc_help_morale_title" text="Moral, bonusuri și salariu" />
 		<text name="tc_help_morale_1" text="Fiecare lucrător are un moral, manifestat ca Fericit, Mulțumit, Neliniștit sau Nemulțumit. Moralul scăzut înseamnă o muncă mai slabă și, în cel mai rău caz, un lucrător care renunță. Moralul ridicat înseamnă că învață mai repede." />
 		<text name="tc_help_morale_2_title" text="Ceea ce o mișcă" />

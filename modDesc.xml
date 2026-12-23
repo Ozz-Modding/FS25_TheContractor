@@ -142,6 +142,8 @@ Credits:
         <action name="TC_SEAT_SETUP" category="ONFOOT" axisType="HALF" ignoreComboMask="false" />
         <!-- Shows/hides the verge job's line to mow along on the ground (TCVergeGuide), on foot or driving. -->
         <action name="TC_TOGGLE_VERGE_GUIDE" category="SYSTEM" axisType="HALF" ignoreComboMask="false" />
+        <!-- Opens the in-game menu on the Contractor page (TCMenuKey), on foot or driving. -->
+        <action name="TC_OPEN_MENU" category="SYSTEM" axisType="HALF" ignoreComboMask="false" />
     </actions>
     <inputBinding>
         <actionBinding action="TC_TOGGLE_PARKING_SLOTS">
@@ -155,6 +157,9 @@ Credits:
         </actionBinding>
         <actionBinding action="TC_TOGGLE_VERGE_GUIDE">
             <binding device="KB_MOUSE_DEFAULT" input="KEY_rctrl KEY_g" />
+        </actionBinding>
+        <actionBinding action="TC_OPEN_MENU">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_rctrl KEY_c" />
         </actionBinding>
     </inputBinding>
     <!-- In-game help (Help in the in-game menu): text in languages/l10n_en.xml (tc_help_*),

@@ -1882,6 +1882,7 @@
 		<text name="tc_vergeGuide_hidden" text="Linia koszenia ukryta" />
 		<text name="input_TC_TOGGLE_PARKING_SLOTS" text="Pokaż/ukryj miejsca parkingowe i stojące" />
 		<text name="input_TC_TOGGLE_VERGE_GUIDE" text="Pokaż/ukryj linię koszenia" />
+		<text name="input_TC_OPEN_MENU" text="Otwórz menu Zleceniobiorca" />
 		<text name="input_TC_OPEN_DEV_PANEL" text="Otwórz panel deweloperski wykonawcy" />
 		<text name="input_TC_CUSTOMIZE" text="Ustaw miejsce postoju, miejsce parkingowe lub strefę napraw" />
 		<text name="input_TC_SEAT_SETUP" text="Dodaj lub ustaw siedzenie pasażera pojazdu" />
@@ -1895,6 +1896,9 @@
 		<text name="tc_seatSetup_left" text="W lewo" />
 		<text name="tc_seatSetup_up" text="W górę" />
 		<text name="tc_seatSetup_forward" text="Do przodu" />
+		<text name="tc_seatSetup_feetUp" text="Stopy w górę" />
+		<text name="tc_seatSetup_feetForward" text="Stopy do przodu" />
+		<text name="tc_seatSetup_handsUp" text="Dłonie w górę" />
 		<text name="tc_seatSetup_save" text="Zapisz" />
 		<text name="tc_seatSetup_reset" text="Przywróć" />
 		<text name="tc_seatSetup_remove" text="Usuń siedzenie" />
@@ -2783,7 +2787,7 @@
 		<text name="tc_help_company_5_title" text="Twoje zapasy" />
 		<text name="tc_help_company_5" text="Zlecenia wymagają nasion, nawozów, herbicydów, wapna i oleju napędowego z zapasów Twojej farmy, więc zachowaj trochę. Zakładka Zapasy pokazuje, co masz. Pomocnicy nigdy nie kupują własnego paliwa, nasion ani nawozów, gdy ten mod jest włączony: ustawienia gry dotyczące tej opcji są wyłączone." />
 		<text name="tc_help_menu_title" text="Menu „Zleceniobiorca”" />
-		<text name="tc_help_menu_1" text="Wszystko jest uruchamiane ze strony „Zleceniobiorca” w menu gry. Jej zakładki znajdują się u góry, a akcje każdej zakładki są na pasku przycisków u dołu: działają w podświetlonym wierszu." />
+		<text name="tc_help_menu_1" text="Wszystko jest uruchamiane ze strony „Zleceniobiorca” w menu gry. Jej zakładki znajdują się u góry, a akcje każdej zakładki są na pasku przycisków u dołu: działają w podświetlonym wierszu. Prawy Ctrl + C otwiera ją bezpośrednio (klawisz można zmienić w ustawieniach sterowania)." />
 		<text name="tc_help_menu_2_title" text="Przegląd" />
 		<text name="tc_help_menu_2" text="Twoja firma, jej reputacja i pozycja w rankingu, Twoje reklamy, trwające zlecenia i tablica „Ważne”: wszystko, co wymaga Twojej uwagi, na przykład maszyny czekające na zaparkowanie lub zlecenia oczekujące." />
 		<text name="tc_help_menu_3_title" text="Skrzynka odbiorcza, Praca i Ludzie" />
@@ -2967,7 +2971,7 @@
 		<text name="tc_help_skills_5_title" text="Obserwatorzy" />
 		<text name="tc_help_skills_5" text="Obserwatorzy to wolni pracownicy wysyłani z wynajętą ekipą, żeby patrzyli i się uczyli, jeden na zadanie. Na ekranie przydziału wybierz kogoś po ekipie i wybierz Jako obserwator; dopóki praca się nie zacznie, zmienisz ich w Szczegółach zadania. Są zajęci przez całe zadanie i wracają z ekipą. Po ukończonym zadaniu uczą się części tego, co umie operator, w umiejętności zadania i rozmiarze ciągnika, tam gdzie operator jest lepszy o co najmniej dwa punkty. Pracownicy z agencji nie mogą obserwować, a z zadania przegapionego, cofniętego lub przejętego nikt się niczego nie uczy. Podczas pracy siedzą na fotelu pasażera ciągnika, jeśli jest wolny. W przeciwnym razie stoją na skraju pola i patrzą. Dla każdego, kto może obserwować, ekran przydziału pokazuje, ile jedno zadanie zwykłej jakości doda do postępu w stronę następnego punktu, dopóki ma jeszcze potencjał." />
 		<text name="tc_help_skills_6_title" text="Siedzenia pasażera" />
-		<text name="tc_help_skills_6" text="Większość ciągników nie ma siedzenia pasażera, a niektóre sadzają pasażera za wysoko. Pieszo przy jednym z twoich wolnych pojazdów (nikogo w środku, nie przy zadaniu) prawy Shift + P dodaje siedzenie pojazdowi, który go nie ma, albo ustawia jego własne. Otwiera się panel z myszą na nim, a ty siedzisz w siedzeniu, żeby widzieć, gdzie jest: przyciski - i + przesuwają je w lewo i w prawo, w górę i w dół, do przodu i do tyłu (kliknięcie o centymetr, przytrzymanie dalej). Przytrzymaj prawy przycisk myszy, by się rozejrzeć. Przywróć ustawia je z powrotem, Usuń siedzenie usuwa dodane siedzenie, a Zapisz je zachowuje. Zapis obejmuje każdy pojazd tego modelu, a obserwatorzy i Jedź z nimi z niego korzystają." />
+		<text name="tc_help_skills_6" text="Większość ciągników nie ma siedzenia pasażera, a niektóre sadzają pasażera za wysoko. Pieszo przy jednym z twoich wolnych pojazdów (nikogo w środku, nie przy zadaniu) prawy Shift + P dodaje siedzenie pojazdowi, który go nie ma, albo ustawia jego własne. Otwiera się panel z myszą na nim, a ty siedzisz w siedzeniu, żeby widzieć, gdzie jest: przyciski - i + przesuwają je w lewo i w prawo, w górę i w dół, do przodu i do tyłu (kliknięcie o centymetr, przytrzymanie dalej). Stopy w górę i Stopy do przodu przesuwają tylko stopy, by stały na podłodze kabiny albo nogi były wyprostowane. Dłonie w górę podnosi lub opuszcza dłonie. Przytrzymaj prawy przycisk myszy, by się rozejrzeć. Przywróć ustawia je z powrotem, Usuń siedzenie usuwa dodane siedzenie, a Zapisz je zachowuje. Zapis obejmuje każdy pojazd tego modelu, a obserwatorzy i Jedź z nimi z niego korzystają." />
 		<text name="tc_help_morale_title" text="Morale, premie i wynagrodzenie" />
 		<text name="tc_help_morale_1" text="Każdy pracownik ma swoje morale, wyrażane jako Szczęśliwy, Zadowolony, Niezadowolony lub Niezadowolony. Niskie morale oznacza gorszą pracę, a w najgorszym przypadku pracownika, który odejdzie. Wysokie morale oznacza szybszą naukę." />
 		<text name="tc_help_morale_2_title" text="Co wpływa na morale?" />

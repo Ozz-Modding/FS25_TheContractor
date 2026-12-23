@@ -1882,6 +1882,7 @@
 		<text name="tc_vergeGuide_hidden" text="Maailijn bermen verborgen" />
 		<text name="input_TC_TOGGLE_PARKING_SLOTS" text="Parkeerplaatsen en wachtplekken weergeven/verbergen" />
 		<text name="input_TC_TOGGLE_VERGE_GUIDE" text="Maailijn bermen tonen/verbergen" />
+		<text name="input_TC_OPEN_MENU" text="Aannemer-menu openen" />
 		<text name="input_TC_OPEN_DEV_PANEL" text="Open het ontwikkelaarspaneel van de aannemer" />
 		<text name="input_TC_CUSTOMIZE" text="Wachtplek, parkeerplaats of reparatiezone instellen" />
 		<text name="input_TC_SEAT_SETUP" text="Bijrijdersstoel van een voertuig toevoegen of instellen" />
@@ -1895,6 +1896,9 @@
 		<text name="tc_seatSetup_left" text="Links" />
 		<text name="tc_seatSetup_up" text="Omhoog" />
 		<text name="tc_seatSetup_forward" text="Vooruit" />
+		<text name="tc_seatSetup_feetUp" text="Voeten omhoog" />
+		<text name="tc_seatSetup_feetForward" text="Voeten vooruit" />
+		<text name="tc_seatSetup_handsUp" text="Handen omhoog" />
 		<text name="tc_seatSetup_save" text="Opslaan" />
 		<text name="tc_seatSetup_reset" text="Herstellen" />
 		<text name="tc_seatSetup_remove" text="Stoel verwijderen" />
@@ -2783,7 +2787,7 @@
 		<text name="tc_help_company_5_title" text="Uw voorraad" />
 		<text name="tc_help_company_5" text="Werkzaamheden gebruiken zaad, kunstmest, herbicide, kalk en diesel uit je eigen voorraad, dus zorg dat je er wat van op voorraad hebt. Het tabblad 'Voorraden' toont wat je hebt. Helpers kopen nooit hun eigen brandstof, zaad of kunstmest zolang deze mod actief is: de spelinstellingen hiervoor zijn uitgeschakeld." />
 		<text name="tc_help_menu_title" text="Het menu 'Aannemer'" />
-		<text name="tc_help_menu_1" text="Alles wordt beheerd vanuit de pagina 'Aannemer' in het in-game menu. De tabbladen bevinden zich bovenaan en de acties van elk tabblad staan in de knoppenbalk onderaan: ze werken op de gemarkeerde rij." />
+		<text name="tc_help_menu_1" text="Alles wordt beheerd vanuit de pagina 'Aannemer' in het in-game menu. De tabbladen bevinden zich bovenaan en de acties van elk tabblad staan in de knoppenbalk onderaan: ze werken op de gemarkeerde rij. Rechter Ctrl + C opent de pagina direct (de toets is te wijzigen bij de besturing)." />
 		<text name="tc_help_menu_2_title" text="Overzicht" />
 		<text name="tc_help_menu_2" text="Uw bedrijf, de reputatie en ranking, uw advertenties, de lopende projecten en het bord 'Belangrijk': alles wat uw aandacht vereist, zoals machines die wachten op een parkeerplaats of projecten die in de wacht staan." />
 		<text name="tc_help_menu_3_title" text="Inbox, Projecten en Personeel" />
@@ -2967,7 +2971,7 @@
 		<text name="tc_help_skills_5_title" text="Waarnemers" />
 		<text name="tc_help_skills_5" text="Waarnemers zijn vrije medewerkers die met een ingehuurde ploeg meegaan om te kijken en te leren, één per taak. Kies op het toewijzingsscherm na de ploeg nog iemand en kies Als waarnemer; tot het werk begint, wijzig je ze via Taakdetails. Ze zijn de hele taak bezig en komen terug met de ploeg. Bij een voltooide taak leren ze een deel van wat de operator kan, in de vaardigheid van de taak en de trekkergrootte, waar de operator minstens twee punten beter is. Uitzendkrachten kunnen niet waarnemen, en van een gemiste, vrijgegeven of overgenomen taak leert niemand iets. Tijdens het werk zitten ze op de passagiersstoel van de trekker, als er een vrij is. Anders staan ze aan de rand van het veld toe te kijken. Voor wie kan waarnemen, toont het toewijzingsscherm hoeveel één taak van gewone kwaliteit toevoegt aan de voortgang naar het volgende punt, zolang er nog potentieel over is." />
 		<text name="tc_help_skills_6_title" text="Bijrijdersstoelen" />
-		<text name="tc_help_skills_6" text="De meeste trekkers hebben geen bijrijdersstoel, en sommige zetten de bijrijder te hoog. Te voet bij een van je vrije voertuigen (niemand erin, niet op een taak) voegt Rechter Shift + P een stoel toe aan een voertuig zonder, of stelt de eigen stoel in. Er opent een paneel met de muis erop, en je zit in de stoel zodat je ziet waar hij is: de knoppen - en + verplaatsen hem naar links en rechts, omhoog en omlaag, vooruit en achteruit (klik voor een centimeter, ingedrukt houden om door te gaan). Houd de rechtermuisknop ingedrukt om rond te kijken. Herstellen zet hem terug, Stoel verwijderen haalt een toegevoegde stoel weg en Opslaan houdt hem. Het wordt opgeslagen voor elk voertuig van dat model, en waarnemers en Meerijden gebruiken hem." />
+		<text name="tc_help_skills_6" text="De meeste trekkers hebben geen bijrijdersstoel, en sommige zetten de bijrijder te hoog. Te voet bij een van je vrije voertuigen (niemand erin, niet op een taak) voegt Rechter Shift + P een stoel toe aan een voertuig zonder, of stelt de eigen stoel in. Er opent een paneel met de muis erop, en je zit in de stoel zodat je ziet waar hij is: de knoppen - en + verplaatsen hem naar links en rechts, omhoog en omlaag, vooruit en achteruit (klik voor een centimeter, ingedrukt houden om door te gaan). Voeten omhoog en Voeten vooruit verplaatsen alleen de voeten, om ze op de cabinevloer te zetten of de benen te strekken. Handen omhoog zet de handen hoger of lager. Houd de rechtermuisknop ingedrukt om rond te kijken. Herstellen zet hem terug, Stoel verwijderen haalt een toegevoegde stoel weg en Opslaan houdt hem. Het wordt opgeslagen voor elk voertuig van dat model, en waarnemers en Meerijden gebruiken hem." />
 		<text name="tc_help_morale_title" text="Morale, bonussen en salaris" />
 		<text name="tc_help_morale_1" text="Elke werknemer heeft een moraal, weergegeven als Blij, Tevreden, Onrustig of Ontevreden. Een lage moraal betekent slechter werk en in het ergste geval een werknemer die ontslag neemt. Een hoge moraal betekent dat ze sneller leren." />
 		<text name="tc_help_morale_2_title" text="Wat het motiveert" />

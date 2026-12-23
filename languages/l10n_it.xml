@@ -1882,6 +1882,7 @@
 		<text name="tc_vergeGuide_hidden" text="Linea di sfalcio nascosta" />
 		<text name="input_TC_TOGGLE_PARKING_SLOTS" text="Mostra/nascondi posti auto e parcheggi disponibili" />
 		<text name="input_TC_TOGGLE_VERGE_GUIDE" text="Mostra/nascondi linea di sfalcio" />
+		<text name="input_TC_OPEN_MENU" text="Apri il menu Appaltatore" />
 		<text name="input_TC_OPEN_DEV_PANEL" text="Apri il pannello di sviluppo dell'appaltatore" />
 		<text name="input_TC_CUSTOMIZE" text="Configura un posto di attesa, un parcheggio o una zona riparazioni" />
 		<text name="input_TC_SEAT_SETUP" text="Aggiungi o regola il sedile del passeggero di un veicolo" />
@@ -1895,6 +1896,9 @@
 		<text name="tc_seatSetup_left" text="Sinistra" />
 		<text name="tc_seatSetup_up" text="Su" />
 		<text name="tc_seatSetup_forward" text="Avanti" />
+		<text name="tc_seatSetup_feetUp" text="Piedi su" />
+		<text name="tc_seatSetup_feetForward" text="Piedi avanti" />
+		<text name="tc_seatSetup_handsUp" text="Mani su" />
 		<text name="tc_seatSetup_save" text="Salva" />
 		<text name="tc_seatSetup_reset" text="Ripristina" />
 		<text name="tc_seatSetup_remove" text="Rimuovi sedile" />
@@ -2783,7 +2787,7 @@
 		<text name="tc_help_company_5_title" text="Le tue scorte" />
 		<text name="tc_help_company_5" text="I lavori richiedono sementi, fertilizzanti, erbicidi, calce e gasolio dalle scorte della tua fattoria, quindi tienine sempre una scorta. La scheda Forniture mostra le tue scorte. Gli aiutanti non acquistano mai carburante, sementi o fertilizzanti con questa mod attiva: le impostazioni di gioco relative a questo sono disattivate." />
 		<text name="tc_help_menu_title" text="Il menu Appaltatore" />
-		<text name="tc_help_menu_1" text="Tutto viene gestito dalla pagina Appaltatore del menu di gioco. Le sue schede si trovano nella parte superiore e le azioni di ciascuna scheda sono nella barra dei pulsanti in basso: agiscono sulla riga evidenziata." />
+		<text name="tc_help_menu_1" text="Tutto viene gestito dalla pagina Appaltatore del menu di gioco. Le sue schede si trovano nella parte superiore e le azioni di ciascuna scheda sono nella barra dei pulsanti in basso: agiscono sulla riga evidenziata. Ctrl destro + C la apre direttamente (puoi cambiare il tasto nei comandi)." />
 		<text name="tc_help_menu_2_title" text="Panoramica" />
 		<text name="tc_help_menu_2" text="La tua azienda, la sua reputazione e posizione in classifica, la tua pubblicità, i lavori in corso e la bacheca Importanti: tutto ciò che richiede la tua attenzione, come macchinari in attesa di parcheggio o lavori in sospeso." />
 		<text name="tc_help_menu_3_title" text="Posta in arrivo, Lavori e Persone" />
@@ -2967,7 +2971,7 @@
 		<text name="tc_help_skills_5_title" text="Osservatori" />
 		<text name="tc_help_skills_5" text="Gli osservatori sono dipendenti liberi mandati con una squadra assunta a guardare e imparare, uno per lavoro. Nella schermata di assegnazione, seleziona qualcuno dopo la squadra e scegli Come osservatore; finché il lavoro non inizia, puoi cambiarli da Dettagli lavoro. Sono occupati per tutto il lavoro e tornano con la squadra. Su un lavoro completato imparano una parte di ciò che sa l'operatore, nell'abilità del lavoro e nella taglia del trattore, dove l'operatore è più bravo di almeno due punti. I temporanei non possono osservare, e non si impara nulla da un lavoro mancato, tolto o rilevato. Durante il lavoro, siedono sul sedile del passeggero del trattore, se ce n'è uno libero; altrimenti guardano in piedi al bordo del campo. Per chi può osservare, la schermata di assegnazione mostra quanto un lavoro di qualità normale aggiungerebbe al suo progresso verso il punto successivo, finché ha ancora potenziale." />
 		<text name="tc_help_skills_6_title" text="Sedili passeggero" />
-		<text name="tc_help_skills_6" text="La maggior parte dei trattori non ha un sedile passeggero, e alcuni fanno sedere il passeggero troppo in alto. A piedi vicino a uno dei tuoi veicoli liberi (nessuno a bordo, non in un lavoro), Maiusc destro + P aggiunge un sedile a uno che non ne ha, o regola il suo. Si apre un pannello con il mouse sopra, e sei seduto nel sedile per vedere dov'è: i pulsanti - e + lo spostano a sinistra e a destra, su e giù, avanti e indietro (un clic per un centimetro, tieni premuto per continuare). Tieni premuto il tasto destro del mouse per guardarti intorno. Ripristina lo rimette a posto, Rimuovi sedile toglie un sedile aggiunto e Salva lo tiene. Viene salvato per ogni veicolo di quel modello, e gli osservatori e Sali a bordo lo usano." />
+		<text name="tc_help_skills_6" text="La maggior parte dei trattori non ha un sedile passeggero, e alcuni fanno sedere il passeggero troppo in alto. A piedi vicino a uno dei tuoi veicoli liberi (nessuno a bordo, non in un lavoro), Maiusc destro + P aggiunge un sedile a uno che non ne ha, o regola il suo. Si apre un pannello con il mouse sopra, e sei seduto nel sedile per vedere dov'è: i pulsanti - e + lo spostano a sinistra e a destra, su e giù, avanti e indietro (un clic per un centimetro, tieni premuto per continuare). Piedi su e Piedi avanti spostano solo i piedi, per appoggiarli sul pavimento della cabina o distendere le gambe. Mani su alza o abbassa le mani. Tieni premuto il tasto destro del mouse per guardarti intorno. Ripristina lo rimette a posto, Rimuovi sedile toglie un sedile aggiunto e Salva lo tiene. Viene salvato per ogni veicolo di quel modello, e gli osservatori e Sali a bordo lo usano." />
 		<text name="tc_help_morale_title" text="Morale, bonus e retribuzione" />
 		<text name="tc_help_morale_1" text="Ogni lavoratore ha un livello di morale, che può essere Felice, Soddisfatto, Insoddisfatto o Infelice. Un morale basso si traduce in un lavoro di qualità inferiore e, nel peggiore dei casi, in un lavoratore che si licenzia. Un morale alto significa che i lavoratori imparano più velocemente." />
 		<text name="tc_help_morale_2_title" text="Cosa lo influenza" />

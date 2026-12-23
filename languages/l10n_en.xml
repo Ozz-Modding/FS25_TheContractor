@@ -1885,6 +1885,7 @@
 		<text name="tc_vergeGuide_hidden" text="Verge cutting line hidden"/>
 		<text name="input_TC_TOGGLE_PARKING_SLOTS" text="Show/hide parking slots and standing spots"/>
 		<text name="input_TC_TOGGLE_VERGE_GUIDE" text="Show/hide verge cutting line"/>
+		<text name="input_TC_OPEN_MENU" text="Open the Contractor menu"/>
 		<text name="input_TC_OPEN_DEV_PANEL" text="Open The Contractor's dev panel"/>
 		<text name="input_TC_CUSTOMIZE" text="Set up a standing spot, parking slot or repair zone"/>
 		<text name="input_TC_SEAT_SETUP" text="Add or set up a vehicle's passenger seat"/>
@@ -1898,6 +1899,9 @@
 		<text name="tc_seatSetup_left" text="Left"/>
 		<text name="tc_seatSetup_up" text="Up"/>
 		<text name="tc_seatSetup_forward" text="Forward"/>
+		<text name="tc_seatSetup_feetUp" text="Feet up"/>
+		<text name="tc_seatSetup_feetForward" text="Feet forward"/>
+		<text name="tc_seatSetup_handsUp" text="Hands up"/>
 		<text name="tc_seatSetup_save" text="Save"/>
 		<text name="tc_seatSetup_reset" text="Reset"/>
 		<text name="tc_seatSetup_remove" text="Remove seat"/>
@@ -2793,7 +2797,7 @@
 		<text name="tc_help_company_5_title" text="Your stock"/>
 		<text name="tc_help_company_5" text="Jobs take seed, fertiliser, herbicide, lime and diesel from your own farm's stock, so keep some in. The Supplies tab shows what you have. Helpers never buy their own fuel, seed or fertiliser while this mod is in: the game's settings for that are switched off."/>
 		<text name="tc_help_menu_title" text="The Contractor menu"/>
-		<text name="tc_help_menu_1" text="Everything is run from the Contractor page of the in-game menu. Its tabs are along the top, and each tab's actions are in the button bar at the bottom: they act on the highlighted row."/>
+		<text name="tc_help_menu_1" text="Everything is run from the Contractor page of the in-game menu. Its tabs are along the top, and each tab's actions are in the button bar at the bottom: they act on the highlighted row. Right Ctrl + C opens it directly (you can change the key in Controls)."/>
 		<text name="tc_help_menu_2_title" text="Overview"/>
 		<text name="tc_help_menu_2" text="Your company, its reputation and rank, your advertising, the jobs under way and the Important board: anything that needs your attention, such as machines waiting for parking or jobs on hold."/>
 		<text name="tc_help_menu_3_title" text="Inbox, Jobs and People"/>
@@ -2977,7 +2981,7 @@
 		<text name="tc_help_skills_5_title" text="Observers"/>
 		<text name="tc_help_skills_5" text="Observers are free staff sent along with a hired crew to watch and learn, one per job. On the allocation screen, select someone after the crew and choose As an observer; until work starts, change them from Job Details. They're busy for the whole job and come back with the crew. On a completed job they learn a share of what the operator knows, in the job's skill and tractor size, wherever the operator is at least two points better. Temps can't observe, and nothing is learnt from a job that's missed, unallocated or taken over. While the work's going on, they ride in the tractor's passenger seat if it has a free one, and otherwise stand at the edge of the field and watch. For anyone who could observe, the allocation screen shows how much one job of ordinary quality would add to their progress towards the next point, while they have potential left."/>
 		<text name="tc_help_skills_6_title" text="Passenger seats"/>
-		<text name="tc_help_skills_6" text="Most tractors have no passenger seat, and some sit their passenger too high. On foot by one of your vehicles that's free (nobody in it, not on a job), Right Shift + P adds a seat to one that has none, or sets up its own. A panel opens with the mouse on it, and you sit in the seat so you can see where it is: the - and + buttons move it left and right, up and down, forward and back (click for a centimetre, hold to keep moving). Hold the right mouse button to look around. Reset puts it back, Remove seat takes an added seat out and Save keeps it. It's saved for every vehicle of that model, and observers and Ride along use it."/>
+		<text name="tc_help_skills_6" text="Most tractors have no passenger seat, and some sit their passenger too high. On foot by one of your vehicles that's free (nobody in it, not on a job), Right Shift + P adds a seat to one that has none, or sets up its own. A panel opens with the mouse on it, and you sit in the seat so you can see where it is: the - and + buttons move it left and right, up and down, forward and back (click for a centimetre, hold to keep moving). Feet up and Feet forward move just the feet, to stand them on the cab floor or stretch the legs out. Hands up raises or lowers the hands. Hold the right mouse button to look around. Reset puts it back, Remove seat takes an added seat out and Save keeps it. It's saved for every vehicle of that model, and observers and Ride along use it."/>
 		<text name="tc_help_morale_title" text="Morale, bonuses and pay"/>
 		<text name="tc_help_morale_1" text="Every worker has a morale, shown as Happy, Content, Unsettled or Unhappy. Low morale means poorer work and, at worst, a worker who quits. High morale means they learn faster."/>
 		<text name="tc_help_morale_2_title" text="What moves it"/>

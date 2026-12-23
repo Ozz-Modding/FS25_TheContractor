@@ -1882,6 +1882,7 @@
 		<text name="tc_vergeGuide_hidden" text="Linha de roçada oculta" />
 		<text name="input_TC_TOGGLE_PARKING_SLOTS" text="Mostrar/ocultar vagas de estacionamento e pontos de parada" />
 		<text name="input_TC_TOGGLE_VERGE_GUIDE" text="Mostrar/ocultar linha de roçada" />
+		<text name="input_TC_OPEN_MENU" text="Abrir o menu Empreiteiro" />
 		<text name="input_TC_OPEN_DEV_PANEL" text="Abra o painel de desenvolvedor do Empreiteiro" />
 		<text name="input_TC_CUSTOMIZE" text="Configurar ponto de espera, vaga de estacionamento ou zona de reparo" />
 		<text name="input_TC_SEAT_SETUP" text="Adicionar ou ajustar o banco do passageiro de um veículo" />
@@ -1895,6 +1896,9 @@
 		<text name="tc_seatSetup_left" text="Esquerda" />
 		<text name="tc_seatSetup_up" text="Cima" />
 		<text name="tc_seatSetup_forward" text="Frente" />
+		<text name="tc_seatSetup_feetUp" text="Pés para cima" />
+		<text name="tc_seatSetup_feetForward" text="Pés para a frente" />
+		<text name="tc_seatSetup_handsUp" text="Mãos para cima" />
 		<text name="tc_seatSetup_save" text="Guardar" />
 		<text name="tc_seatSetup_reset" text="Repor" />
 		<text name="tc_seatSetup_remove" text="Remover banco" />
@@ -2783,7 +2787,7 @@
 		<text name="tc_help_company_5_title" text="Seu stock" />
 		<text name="tc_help_company_5" text="Os trabalhos consomem sementes, fertilizantes, herbicidas, calcário e diesel do estoque da sua própria fazenda, então mantenha alguns em estoque. A aba Suprimentos mostra o que você tem. Os ajudantes nunca compram seu próprio combustível, sementes ou fertilizantes enquanto este mod estiver ativado: as configurações do jogo para isso são desativadas." />
 		<text name="tc_help_menu_title" text="O menu Empreiteiro" />
-		<text name="tc_help_menu_1" text="Tudo é gerenciado pela página Empreiteiro do menu do jogo. Suas separadores estão na parte superior e as ações de cada separador estão na barra de botões na parte inferior: elas atuam na linha destacada." />
+		<text name="tc_help_menu_1" text="Tudo é gerenciado pela página Empreiteiro do menu do jogo. Suas separadores estão na parte superior e as ações de cada separador estão na barra de botões na parte inferior: elas atuam na linha destacada. Ctrl direito + C abre-a diretamente (podes alterar a tecla nos controlos)." />
 		<text name="tc_help_menu_2_title" text="Visão Geral" />
 		<text name="tc_help_menu_2" text="Sua empresa, sua reputação e classificação, sua publicidade, os trabalhos em andamento e o quadro Importante: tudo o que precisa da sua atenção, como máquinas aguardando estacionamento ou trabalhos em espera." />
 		<text name="tc_help_menu_3_title" text="Caixa de Entrada, Trabalhos e Pessoas" />
@@ -2967,7 +2971,7 @@
 		<text name="tc_help_skills_5_title" text="Observadores" />
 		<text name="tc_help_skills_5" text="Os observadores são funcionários livres enviados com uma equipe contratada para assistir e aprender, um por trabalho. Na tela de designação, selecione alguém depois da equipe e escolha Como observador; até o trabalho começar, altere-os em Detalhes do trabalho. Eles ficam ocupados o trabalho inteiro e voltam com a equipe. Em um trabalho concluído, aprendem parte do que o operador sabe, na habilidade do trabalho e no tamanho do trator, onde o operador for pelo menos dois pontos melhor. Temporários não podem observar, e nada se aprende de um trabalho perdido, desdesignado ou assumido. Durante o trabalho, vão no banco do passageiro do trator, se houver um livre; caso contrário, observam de pé na beira do campo. Para quem puder observar, a tela de designação mostra quanto um trabalho de qualidade normal somaria ao progresso rumo ao próximo ponto, enquanto ainda houver potencial." />
 		<text name="tc_help_skills_6_title" text="Bancos do passageiro" />
-		<text name="tc_help_skills_6" text="A maioria dos tratores não tem banco do passageiro, e alguns sentam o passageiro alto demais. A pé junto de um dos seus veículos livres (ninguém dentro, fora de um trabalho), Shift direito + P adiciona um banco a um que não tem, ou ajusta o dele. Abre-se um painel com o rato nele, e fica sentado no banco para ver onde está: os botões - e + movem-no para a esquerda e direita, para cima e baixo, para a frente e trás (um clique para um centímetro, mantenha para continuar). Mantenha o botão direito do rato para olhar à volta. Repor volta a pô-lo no sítio, Remover banco tira um banco adicionado e Guardar mantém-no. Fica guardado para todos os veículos desse modelo, e os observadores e Ir à boleia usam-no." />
+		<text name="tc_help_skills_6" text="A maioria dos tratores não tem banco do passageiro, e alguns sentam o passageiro alto demais. A pé junto de um dos seus veículos livres (ninguém dentro, fora de um trabalho), Shift direito + P adiciona um banco a um que não tem, ou ajusta o dele. Abre-se um painel com o rato nele, e fica sentado no banco para ver onde está: os botões - e + movem-no para a esquerda e direita, para cima e baixo, para a frente e trás (um clique para um centímetro, mantenha para continuar). Pés para cima e Pés para a frente movem só os pés, para os assentar no chão da cabina ou esticar as pernas. Mãos para cima sobe ou desce as mãos. Mantenha o botão direito do rato para olhar à volta. Repor volta a pô-lo no sítio, Remover banco tira um banco adicionado e Guardar mantém-no. Fica guardado para todos os veículos desse modelo, e os observadores e Ir à boleia usam-no." />
 		<text name="tc_help_morale_title" text="Moral, bônus e pagamento" />
 		<text name="tc_help_morale_1" text="A moral de cada trabalhador é representada como Feliz, Satisfeito, Inquieto ou Infeliz. Baixa moral significa trabalho de pior qualidade e, na pior das hipóteses, um trabalhador que pede demissão. Alta moral significa aprendizado mais rápido." />
 		<text name="tc_help_morale_2_title" text="O que influencia a motivação" />

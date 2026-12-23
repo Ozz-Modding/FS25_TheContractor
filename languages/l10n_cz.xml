@@ -1882,6 +1882,7 @@
 		<text name="tc_vergeGuide_hidden" text="Čára sečení skryta" />
 		<text name="input_TC_TOGGLE_PARKING_SLOTS" text="Zobrazit/skrýt parkovací místa a stání" />
 		<text name="input_TC_TOGGLE_VERGE_GUIDE" text="Zobrazit/skrýt čáru sečení" />
+		<text name="input_TC_OPEN_MENU" text="Otevřít nabídku Dodavatel" />
 		<text name="input_TC_OPEN_DEV_PANEL" text="Otevřít vývojový panel dodavatele" />
 		<text name="input_TC_CUSTOMIZE" text="Nastavit stání, parkovací místo nebo zónu oprav" />
 		<text name="input_TC_SEAT_SETUP" text="Přidat nebo nastavit sedadlo spolujezdce vozidla" />
@@ -1895,6 +1896,9 @@
 		<text name="tc_seatSetup_left" text="Vlevo" />
 		<text name="tc_seatSetup_up" text="Nahoru" />
 		<text name="tc_seatSetup_forward" text="Dopředu" />
+		<text name="tc_seatSetup_feetUp" text="Nohy nahoru" />
+		<text name="tc_seatSetup_feetForward" text="Nohy dopředu" />
+		<text name="tc_seatSetup_handsUp" text="Ruce nahoru" />
 		<text name="tc_seatSetup_save" text="Uložit" />
 		<text name="tc_seatSetup_reset" text="Obnovit" />
 		<text name="tc_seatSetup_remove" text="Odebrat sedadlo" />
@@ -2783,7 +2787,7 @@
 		<text name="tc_help_company_5_title" text="Vaše zásoby" />
 		<text name="tc_help_company_5" text="Úkoly berou semena, hnojiva, herbicidy, vápno a naftu ze zásob vaší vlastní farmy, takže si je nechte. Karta Dodávky ukazuje, co máte. Pomocníci si nikdy nekupují vlastní palivo, semena ani hnojiva, dokud je tento mod spuštěný: nastavení hry pro tuto možnost je vypnuto." />
 		<text name="tc_help_menu_title" text="Nabídka Dodavatel" />
-		<text name="tc_help_menu_1" text="Vše se ovládá ze stránky Dodavatel v herní nabídce. Její karty jsou nahoře a akce každé karty jsou v liště tlačítek dole: fungují na zvýrazněném řádku." />
+		<text name="tc_help_menu_1" text="Vše se ovládá ze stránky Dodavatel v herní nabídce. Její karty jsou nahoře a akce každé karty jsou v liště tlačítek dole: fungují na zvýrazněném řádku. Pravý Ctrl + C ji otevře přímo (klávesu lze změnit v nastavení ovládání)." />
 		<text name="tc_help_menu_2_title" text="Přehled" />
 		<text name="tc_help_menu_2" text="Vaše společnost, její reputace a hodnocení, vaše reklama, probíhající pracovní nabídky a nástěnka Důležité: cokoli, co vyžaduje vaši pozornost, například stroje čekající na parkování nebo pozastavené pracovní nabídky." />
 		<text name="tc_help_menu_3_title" text="Doručená pošta, Práce a Lidé" />
@@ -2967,7 +2971,7 @@
 		<text name="tc_help_skills_5_title" text="Pozorovatelé" />
 		<text name="tc_help_skills_5" text="Pozorovatelé jsou volní zaměstnanci, které posíláte s najatou posádkou, aby se dívali a učili, jeden na práci. Na obrazovce přidělení vyberte po posádce dalšího a zvolte Jako pozorovatel; do začátku práce je změníte v Podrobnostech o úloze. Jsou zaneprázdnění po celou úlohu a vrací se s posádkou. Po dokončené úloze se naučí část toho, co umí provozovatel, v dovednosti úlohy a velikosti traktoru, kde je provozovatel lepší alespoň o dva body. Lidé z agentury pozorovat nemohou a z promeškané, odebrané nebo převzaté úlohy se nic nenaučí. Během práce sedí na sedadle spolujezdce traktoru, pokud je volné. Jinak stojí na kraji pole a dívají se. U každého, kdo může pozorovat, obrazovka přidělení ukazuje, kolik mu jedna úloha běžné kvality přidá k pokroku k dalšímu bodu, dokud má ještě potenciál." />
 		<text name="tc_help_skills_6_title" text="Sedadla spolujezdce" />
-		<text name="tc_help_skills_6" text="Většina traktorů nemá sedadlo spolujezdce a některé posadí spolujezdce příliš vysoko. Pěšky u jednoho z vašich volných vozidel (nikdo v něm, není na práci) pravý Shift + P přidá sedadlo vozidlu, které žádné nemá, nebo nastaví jeho vlastní. Otevře se panel s myší na něm a vy sedíte v sedadle, abyste viděli, kde je: tlačítka - a + ho posouvají vlevo a vpravo, nahoru a dolů, dopředu a dozadu (kliknutí o centimetr, podržení dál). Podržte pravé tlačítko myši a rozhlédněte se. Obnovit ho vrátí zpět, Odebrat sedadlo odebere přidané sedadlo a Uložit ho ponechá. Uloží se pro každé vozidlo toho modelu a pozorovatelé i Jet s nimi ho používají." />
+		<text name="tc_help_skills_6" text="Většina traktorů nemá sedadlo spolujezdce a některé posadí spolujezdce příliš vysoko. Pěšky u jednoho z vašich volných vozidel (nikdo v něm, není na práci) pravý Shift + P přidá sedadlo vozidlu, které žádné nemá, nebo nastaví jeho vlastní. Otevře se panel s myší na něm a vy sedíte v sedadle, abyste viděli, kde je: tlačítka - a + ho posouvají vlevo a vpravo, nahoru a dolů, dopředu a dozadu (kliknutí o centimetr, podržení dál). Nohy nahoru a Nohy dopředu posouvají jen nohy, aby stály na podlaze kabiny nebo byly natažené. Ruce nahoru zvedá nebo snižuje ruce. Podržte pravé tlačítko myši a rozhlédněte se. Obnovit ho vrátí zpět, Odebrat sedadlo odebere přidané sedadlo a Uložit ho ponechá. Uloží se pro každé vozidlo toho modelu a pozorovatelé i Jet s nimi ho používají." />
 		<text name="tc_help_morale_title" text="Morálka, bonusy a plat" />
 		<text name="tc_help_morale_1" text="Každý pracovník má morálku, která se projevuje jako Spokojenost, Spokojenost, Neklid nebo Nešťastnost. Nízká morálka znamená horší práci a v nejhorším případě pracovníka, který dá výpověď. Vysoká morálka znamená, že se učí rychleji." />
 		<text name="tc_help_morale_2_title" text="Co to hýbe" />

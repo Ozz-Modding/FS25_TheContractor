@@ -496,16 +496,16 @@ Seeds:
 
 ### `tcCompany seats`
 
-Lists every vehicle model whose passenger seat has been set up with Right Shift + P: whether it has a seat added, and how far each moved seat is from its own position (left, up and forward, in centimetres). The model is the vehicle's xml path, as `tcCompany resetSeat` takes it. Read-only, so it also works on a joined client.
+Lists every vehicle model whose passenger seat has been set up with Right Shift + P: whether it has a seat added, and how far each moved seat is from its own position (left, up and forward, in centimetres), with how far its feet (up and forward) and hands (up) are from theirs if they've been moved. The model is the vehicle's xml path, as `tcCompany resetSeat` takes it. Read-only, so it also works on a joined client.
 
 ```
 tcCompany seats
 ```
 
 ```
-Passenger seats set up (left, up, forward):
+Passenger seats set up (left, up, forward; feet up, forward; hands up):
   FS25_MasseyFerguson7400/xml/mf7400.xml: seat 1 +0 -6 +2 cm
-  data/vehicles/fendt/vario700/vario700.xml: seat added, seat 1 +3 -4 +0 cm
+  data/vehicles/fendt/vario700/vario700.xml: seat added, seat 1 +3 -4 +0 cm feet -6 +10 cm hands +4 cm
 ```
 
 ### `tcCompany resetSeat <model>`

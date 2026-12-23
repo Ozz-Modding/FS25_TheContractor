@@ -1882,6 +1882,7 @@
 		<text name="tc_vergeGuide_hidden" text="Slåningslinje skjult" />
 		<text name="input_TC_TOGGLE_PARKING_SLOTS" text="Vis/skjul parkeringsbåse og ståpladser" />
 		<text name="input_TC_TOGGLE_VERGE_GUIDE" text="Vis/skjul slåningslinje" />
+		<text name="input_TC_OPEN_MENU" text="Åbn Entreprenør-menuen" />
 		<text name="input_TC_OPEN_DEV_PANEL" text="Åbn entreprenørens udviklingspanel" />
 		<text name="input_TC_CUSTOMIZE" text="Indstil en ståplads, parkeringsbås eller reparationszone" />
 		<text name="input_TC_SEAT_SETUP" text="Tilføj eller indstil et køretøjs passagersæde" />
@@ -1895,6 +1896,9 @@
 		<text name="tc_seatSetup_left" text="Venstre" />
 		<text name="tc_seatSetup_up" text="Op" />
 		<text name="tc_seatSetup_forward" text="Frem" />
+		<text name="tc_seatSetup_feetUp" text="Fødder op" />
+		<text name="tc_seatSetup_feetForward" text="Fødder frem" />
+		<text name="tc_seatSetup_handsUp" text="Hænder op" />
 		<text name="tc_seatSetup_save" text="Gem" />
 		<text name="tc_seatSetup_reset" text="Nulstil" />
 		<text name="tc_seatSetup_remove" text="Fjern sæde" />
@@ -2783,7 +2787,7 @@
 		<text name="tc_help_company_5_title" text="Dit lager" />
 		<text name="tc_help_company_5" text="Job tager frø, gødning, herbicid, kalk og diesel fra din egen gårds lager, så behold noget. Fanen Forsyninger viser, hvad du har. Hjælpere køber aldrig deres eget brændstof, frø eller gødning, mens denne mod er aktiv: spillets indstillinger for det er slået fra." />
 		<text name="tc_help_menu_title" text="Entreprenørmenuen" />
-		<text name="tc_help_menu_1" text="Alt køres fra siden Entreprenør i spillets menu. Dens faner er øverst, og hver fanes handlinger er i knaplinjen nederst: de reagerer på den fremhævede række." />
+		<text name="tc_help_menu_1" text="Alt køres fra siden Entreprenør i spillets menu. Dens faner er øverst, og hver fanes handlinger er i knaplinjen nederst: de reagerer på den fremhævede række. Højre Ctrl + C åbner den direkte (tasten kan ændres under Styring)." />
 		<text name="tc_help_menu_2_title" text="Oversigt" />
 		<text name="tc_help_menu_2" text="Din virksomhed, dens omdømme og rang, din annoncering, igangværende job og Vigtige tavler: alt, der kræver din opmærksomhed, såsom maskiner, der venter på parkering, eller job på hold." />
 		<text name="tc_help_menu_3_title" text="Indbakke, Job og Personer" />
@@ -2967,7 +2971,7 @@
 		<text name="tc_help_skills_5_title" text="Observatører" />
 		<text name="tc_help_skills_5" text="Observatører er ledige ansatte, der sendes med et hyret hold for at se og lære, én pr. job. På tildelingsskærmen vælger du en mere efter holdet og vælger Som observatør; indtil arbejdet starter, ændrer du dem under Jobdetaljer. De er optaget hele jobbet og kommer tilbage med holdet. Ved et fuldført job lærer de en del af det, operatøren kan, i jobbets færdighed og traktorstørrelse, hvor operatøren er mindst to point bedre. Vikarer kan ikke observere, og intet læres af et job, der er misset, frigivet eller overtaget. Mens arbejdet står på, sidder de på traktorens passagersæde, hvis der er et ledigt. Ellers står de i kanten af marken og ser på. For alle, der kan observere, viser tildelingsskærmen, hvor meget ét job af almindelig kvalitet lægger til deres fremskridt mod næste point, så længe de har potentiale tilbage." />
 		<text name="tc_help_skills_6_title" text="Passagersæder" />
-		<text name="tc_help_skills_6" text="De fleste traktorer har intet passagersæde, og nogle sætter passageren for højt. Til fods ved et af dine ledige køretøjer (ingen i det, ikke på et job) tilføjer højre Shift + P et sæde til et køretøj uden, eller indstiller dets eget. Et panel åbner med musen på, og du sidder i sædet, så du kan se, hvor det er: knapperne - og + flytter det til venstre og højre, op og ned, frem og tilbage (klik for en centimeter, hold for at fortsætte). Hold højre museknap nede for at se dig omkring. Nulstil sætter det tilbage, Fjern sæde fjerner et tilføjet sæde og Gem beholder det. Det gemmes for alle køretøjer af den model, og observatører og Kør med bruger det." />
+		<text name="tc_help_skills_6" text="De fleste traktorer har intet passagersæde, og nogle sætter passageren for højt. Til fods ved et af dine ledige køretøjer (ingen i det, ikke på et job) tilføjer højre Shift + P et sæde til et køretøj uden, eller indstiller dets eget. Et panel åbner med musen på, og du sidder i sædet, så du kan se, hvor det er: knapperne - og + flytter det til venstre og højre, op og ned, frem og tilbage (klik for en centimeter, hold for at fortsætte). Fødder op og Fødder frem flytter kun fødderne, så de står på kabinegulvet eller benene strækkes ud. Hænder op hæver eller sænker hænderne. Hold højre museknap nede for at se dig omkring. Nulstil sætter det tilbage, Fjern sæde fjerner et tilføjet sæde og Gem beholder det. Det gemmes for alle køretøjer af den model, og observatører og Kør med bruger det." />
 		<text name="tc_help_morale_title" text="Moral, bonusser og løn" />
 		<text name="tc_help_morale_1" text="Enhver arbejder har en moral, vist som Glad, Tilfreds, Urolig eller Utilfreds. Lav moral betyder dårligere arbejde og i værste fald en arbejder, der siger op. Høj moral betyder, at de lærer hurtigere." />
 		<text name="tc_help_morale_2_title" text="Hvad der bevæger det" />

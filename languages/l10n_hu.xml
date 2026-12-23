@@ -1882,6 +1882,7 @@
 		<text name="tc_vergeGuide_hidden" text="Kaszálási vonal elrejtve" />
 		<text name="input_TC_TOGGLE_PARKING_SLOTS" text="Parkolóhelyek és állóhelyek megjelenítése/elrejtése" />
 		<text name="input_TC_TOGGLE_VERGE_GUIDE" text="Kaszálási vonal megjelenítése/elrejtése" />
+		<text name="input_TC_OPEN_MENU" text="Vállalkozó menü megnyitása" />
 		<text name="input_TC_OPEN_DEV_PANEL" text="Nyisd meg a Vállalkozó fejlesztői paneljét" />
 		<text name="input_TC_CUSTOMIZE" text="Állóhely, parkolóhely vagy javítózóna beállítása" />
 		<text name="input_TC_SEAT_SETUP" text="Jármű utasülésének hozzáadása vagy beállítása" />
@@ -1895,6 +1896,9 @@
 		<text name="tc_seatSetup_left" text="Balra" />
 		<text name="tc_seatSetup_up" text="Fel" />
 		<text name="tc_seatSetup_forward" text="Előre" />
+		<text name="tc_seatSetup_feetUp" text="Láb fel" />
+		<text name="tc_seatSetup_feetForward" text="Láb előre" />
+		<text name="tc_seatSetup_handsUp" text="Kéz fel" />
 		<text name="tc_seatSetup_save" text="Mentés" />
 		<text name="tc_seatSetup_reset" text="Visszaállítás" />
 		<text name="tc_seatSetup_remove" text="Ülés eltávolítása" />
@@ -2783,7 +2787,7 @@
 		<text name="tc_help_company_5_title" text="A készleted" />
 		<text name="tc_help_company_5" text="A munkák a saját gazdaságod készletéből veszik a vetőmagot, műtrágyát, gyomirtót, meszet és dízelt, ezért tarts meg belőle valamennyit. A Kellékek fül mutatja, hogy mi van. A segítők soha nem vásárolnak saját üzemanyagot, vetőmagot vagy műtrágyát, amíg ez a mod be van kapcsolva: a játék beállításai erre ki vannak kapcsolva." />
 		<text name="tc_help_menu_title" text="A Vállalkozó menü" />
-		<text name="tc_help_menu_1" text="Minden a játékon belüli menü Vállalkozó oldaláról futtatható. A fülek felül találhatók, és az egyes fülek műveletei az alsó gombsoron találhatók: a kiemelt sorra hatnak." />
+		<text name="tc_help_menu_1" text="Minden a játékon belüli menü Vállalkozó oldaláról futtatható. A fülek felül találhatók, és az egyes fülek műveletei az alsó gombsoron találhatók: a kiemelt sorra hatnak. A jobb Ctrl + C közvetlenül megnyitja (a billentyű az irányítás beállításaiban módosítható)." />
 		<text name="tc_help_menu_2_title" text="Áttekintés" />
 		<text name="tc_help_menu_2" text="A céged, annak hírneve és rangja, a hirdetéseid, a folyamatban lévő munkák és a Fontos tábla: bármi, ami figyelmet igényel, például a parkolásra váró gépek vagy a szüneteltetett munkák." />
 		<text name="tc_help_menu_3_title" text="Beérkezett üzenetek, Állások és Személyek" />
@@ -2967,7 +2971,7 @@
 		<text name="tc_help_skills_5_title" text="Megfigyelők" />
 		<text name="tc_help_skills_5" text="A megfigyelők szabad dolgozók, akiket egy felbérelt csapattal küldesz el, hogy nézzenek és tanuljanak, munkánként egyet. A hozzárendelés képernyőn a csapat után válassz ki valakit, és válaszd a Megfigyelőként lehetőséget; a munka kezdetéig a Feladat részletei alatt módosíthatod őket. Az egész feladat alatt foglaltak, és a csapattal térnek vissza. Egy befejezett feladaton megtanulják annak egy részét, amit az üzemeltető tud, a feladat készségében és a traktorméretben, ahol az üzemeltető legalább két ponttal jobb. Az ügynökségi dolgozók nem lehetnek megfigyelők, és semmit nem tanulnak egy elmulasztott, visszavont vagy átvett feladatból. Munka közben a traktor utasülésén ülnek, ha van szabad, különben a tábla szélén állva figyelnek. Akiből lehet megfigyelő, annál a hozzárendelés képernyő mutatja, mennyit ad hozzá egy átlagos minőségű feladat a következő pont felé tett haladásához, amíg van még potenciálja." />
 		<text name="tc_help_skills_6_title" text="Utasülések" />
-		<text name="tc_help_skills_6" text="A legtöbb traktornak nincs utasülése, és egyesek túl magasra ültetik az utast. Gyalog az egyik szabad járműved mellett (senki sincs benne, nincs munkán) a jobb Shift + P ülést ad egy ülés nélküli járműhöz, vagy beállítja a sajátját. Megnyílik egy panel, rajta az egérrel, és te ülsz az ülésben, hogy lásd, hol van: a - és + gombok balra és jobbra, fel és le, előre és hátra mozgatják (kattintás egy centiméter, nyomva tartva tovább). Tartsd lenyomva a jobb egérgombot a körülnézéshez. A Visszaállítás visszateszi, az Ülés eltávolítása kiveszi a hozzáadott ülést, a Mentés pedig megtartja. A modell minden járművére érvényes, és a megfigyelők és a Beszállás is ezt használják." />
+		<text name="tc_help_skills_6" text="A legtöbb traktornak nincs utasülése, és egyesek túl magasra ültetik az utast. Gyalog az egyik szabad járműved mellett (senki sincs benne, nincs munkán) a jobb Shift + P ülést ad egy ülés nélküli járműhöz, vagy beállítja a sajátját. Megnyílik egy panel, rajta az egérrel, és te ülsz az ülésben, hogy lásd, hol van: a - és + gombok balra és jobbra, fel és le, előre és hátra mozgatják (kattintás egy centiméter, nyomva tartva tovább). A Láb fel és a Láb előre csak a lábfejeket mozgatja, hogy a fülke padlóján álljanak, vagy a lábak ki legyenek nyújtva. A Kéz fel emeli vagy süllyeszti a kezeket. Tartsd lenyomva a jobb egérgombot a körülnézéshez. A Visszaállítás visszateszi, az Ülés eltávolítása kiveszi a hozzáadott ülést, a Mentés pedig megtartja. A modell minden járművére érvényes, és a megfigyelők és a Beszállás is ezt használják." />
 		<text name="tc_help_morale_title" text="Morál, bónuszok és fizetés" />
 		<text name="tc_help_morale_1" text="Minden munkavállalónak van morálja, amely boldog, elégedett, bizonytalan vagy boldogtalan kategóriákban nyilvánul meg. Az alacsony morál rosszabb munkát és legrosszabb esetben felmondó munkavállalót jelent. A magas morál azt jelenti, hogy gyorsabban tanulnak." />
 		<text name="tc_help_morale_2_title" text="Mi mozgatja?" />

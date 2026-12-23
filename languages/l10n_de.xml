@@ -1882,6 +1882,7 @@
 		<text name="tc_vergeGuide_hidden" text="Mählinie für Bankette ausgeblendet" />
 		<text name="input_TC_TOGGLE_PARKING_SLOTS" text="Stellplätze und Aufenthaltsplätze ein-/ausblenden" />
 		<text name="input_TC_TOGGLE_VERGE_GUIDE" text="Mählinie für Bankette ein-/ausblenden" />
+		<text name="input_TC_OPEN_MENU" text="Menü „Lohnunternehmen“ öffnen" />
 		<text name="input_TC_OPEN_DEV_PANEL" text="Entwicklermenü von The Contractor öffnen" />
 		<text name="input_TC_CUSTOMIZE" text="Aufenthaltsplatz, Stellplatz oder Reparaturzone einrichten" />
 		<text name="input_TC_SEAT_SETUP" text="Beifahrersitz eines Fahrzeugs hinzufügen oder einrichten" />
@@ -1895,6 +1896,9 @@
 		<text name="tc_seatSetup_left" text="Links" />
 		<text name="tc_seatSetup_up" text="Hoch" />
 		<text name="tc_seatSetup_forward" text="Vor" />
+		<text name="tc_seatSetup_feetUp" text="Füße hoch" />
+		<text name="tc_seatSetup_feetForward" text="Füße vor" />
+		<text name="tc_seatSetup_handsUp" text="Hände hoch" />
 		<text name="tc_seatSetup_save" text="Speichern" />
 		<text name="tc_seatSetup_reset" text="Zurücksetzen" />
 		<text name="tc_seatSetup_remove" text="Sitz entfernen" />
@@ -2783,7 +2787,7 @@
 		<text name="tc_help_company_5_title" text="Dein Vorrat" />
 		<text name="tc_help_company_5" text="Bei Aufträgen stammen Saatgut, Dünger, Herbizid, Kalk und Diesel aus deinem Hofbestand. Unter „Vorräte“ siehst du, was noch da ist. Solange die Mod aktiv ist, kaufen Helfer Kraftstoff, Saatgut und Dünger nicht selbst zu. Die entsprechenden Spieleinstellungen sind deaktiviert." />
 		<text name="tc_help_menu_title" text="Das Menü „Lohnunternehmen“" />
-		<text name="tc_help_menu_1" text="Die Betriebsführung erfolgt im Spielmenü unter „Lohnunternehmen“. Oben wechselst du die Reiter. Die Schaltflächen unten gelten für die markierte Zeile." />
+		<text name="tc_help_menu_1" text="Die Betriebsführung erfolgt im Spielmenü unter „Lohnunternehmen“. Oben wechselst du die Reiter. Die Schaltflächen unten gelten für die markierte Zeile. Mit Strg rechts + C öffnest du die Seite direkt (die Taste lässt sich in der Steuerung ändern)." />
 		<text name="tc_help_menu_2_title" text="Übersicht" />
 		<text name="tc_help_menu_2" text="Hier siehst du Unternehmen, Ruf, Rang, Werbung und laufende Aufträge. Unter „Wichtig“ stehen anstehende Aufgaben, etwa wartende Maschinen oder unterbrochene Aufträge." />
 		<text name="tc_help_menu_3_title" text="Posteingang, Aufträge und Personen" />
@@ -2967,7 +2971,7 @@
 		<text name="tc_help_skills_5_title" text="Beobachter" />
 		<text name="tc_help_skills_5" text="Beobachter sind freie Mitarbeiter, die mit einer angeheuerten Crew zum Zuschauen und Lernen mitfahren, einer pro Auftrag. Wähle beim Zuteilen nach der Crew eine weitere Person und dann „Als Beobachter“. Bis die Arbeit beginnt, änderst du sie unter „Auftragsdetails“. Sie sind den ganzen Auftrag über beschäftigt und kommen mit der Crew zurück. Nach einem abgeschlossenen Auftrag lernen sie einen Teil dessen, was der Maschinenführer kann, in der Fähigkeit des Auftrags und der Traktorgröße, wo dieser mindestens zwei Punkte besser ist. Zeitarbeiter können nicht beobachten. Aus verpassten, zurückgenommenen oder übernommenen Aufträgen lernt niemand etwas. Während der Arbeit sitzen sie auf dem Beifahrersitz des Traktors, wenn dort einer frei ist. Sonst stehen sie am Feldrand und schauen zu. Für alle, die beobachten könnten, zeigt das Zuteilen, wie viel ein Auftrag normaler Qualität zu ihrem Fortschritt zum nächsten Punkt beiträgt, solange sie noch Potenzial haben." />
 		<text name="tc_help_skills_6_title" text="Beifahrersitze" />
-		<text name="tc_help_skills_6" text="Die meisten Traktoren haben keinen Beifahrersitz, und manche setzen den Beifahrer zu hoch. Zu Fuß an einem deiner freien Fahrzeuge (niemand drin, nicht im Auftrag) fügt Rechts-Umschalt + P einem Fahrzeug ohne Sitz einen hinzu oder richtet seinen eigenen ein. Ein Fenster öffnet sich mit der Maus darauf, und du sitzt im Sitz, damit du siehst, wo er ist: Die Tasten - und + bewegen ihn nach links und rechts, hoch und runter, vor und zurück (klicken für einen Zentimeter, halten für weiter). Halte die rechte Maustaste, um dich umzusehen. Zurücksetzen stellt ihn zurück, Sitz entfernen nimmt einen hinzugefügten Sitz heraus und Speichern behält ihn. Gespeichert wird für jedes Fahrzeug dieses Modells, und Beobachter und Mitfahren nutzen ihn." />
+		<text name="tc_help_skills_6" text="Die meisten Traktoren haben keinen Beifahrersitz, und manche setzen den Beifahrer zu hoch. Zu Fuß an einem deiner freien Fahrzeuge (niemand drin, nicht im Auftrag) fügt Rechts-Umschalt + P einem Fahrzeug ohne Sitz einen hinzu oder richtet seinen eigenen ein. Ein Fenster öffnet sich mit der Maus darauf, und du sitzt im Sitz, damit du siehst, wo er ist: Die Tasten - und + bewegen ihn nach links und rechts, hoch und runter, vor und zurück (klicken für einen Zentimeter, halten für weiter). Füße hoch und Füße vor bewegen nur die Füße, damit sie auf dem Kabinenboden stehen oder die Beine ausgestreckt sind. Hände hoch hebt oder senkt die Hände. Halte die rechte Maustaste, um dich umzusehen. Zurücksetzen stellt ihn zurück, Sitz entfernen nimmt einen hinzugefügten Sitz heraus und Speichern behält ihn. Gespeichert wird für jedes Fahrzeug dieses Modells, und Beobachter und Mitfahren nutzen ihn." />
 		<text name="tc_help_morale_title" text="Arbeitsmoral, Prämien und Gehalt" />
 		<text name="tc_help_morale_1" text="Die Stimmung reicht von sehr zufrieden über zufrieden und verunsichert bis unzufrieden. Niedrige Arbeitsmoral verschlechtert die Arbeit und kann zur Kündigung führen. Hohe Arbeitsmoral beschleunigt das Lernen." />
 		<text name="tc_help_morale_2_title" text="Einflussfaktoren" />

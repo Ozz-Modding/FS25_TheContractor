@@ -1,5 +1,6 @@
 -- 220: a vehicle model's passenger seat set-up. A client asks for the
--- vehicle it's at (whether it has a seat added, and every seat's offset);
+-- vehicle it's at (whether it has a seat added, and every seat's offset
+-- and pose);
 -- the server checks the vehicle's free and the player's farm owns it,
 -- stores the setting under the vehicle's model and broadcasts the result,
 -- which every machine gives every vehicle of that model.
@@ -13,13 +14,15 @@ function TCSeatSetupEvent.emptyNew()
     return Event.new(TCSeatSetupEvent_mt)
 end
 
--- Client -> server: offsets = { [seatIndex] = { x, y, z } }.
-function TCSeatSetupEvent.newRequest(vehicle, added, offsets)
+-- Client -> server: offsets = { [seatIndex] = { x, y, z } }, pose =
+-- { [seatIndex] = { feetUp, feetForward, handsUp } }.
+function TCSeatSetupEvent.newRequest(vehicle, added, offsets, pose)
     local self = TCSeatSetupEvent.emptyNew()
     self.isRequest = true
     self.vehicleId = NetworkUtil.getObjectId(vehicle)
     self.added = added == true
     self.offsets = offsets or {}
+    self.pose = pose or {}
     return self
 end
 
@@ -36,7 +39,8 @@ function TCSeatSetupEvent:writeStream(streamId, connection)
     streamWriteBool(streamId, self.isRequest)
     if self.isRequest then
         streamWriteInt32(streamId, self.vehicleId or 0)
-        TheContractorSeatSetup.writeSetting(streamId, { added = self.added, offsets = self.offsets })
+        TheContractorSeatSetup.writeSetting(streamId, { added = self.added, offsets = self.offsets,
+            pose = self.pose })
     else
         streamWriteString(streamId, self.modelKey)
         TheContractorSeatSetup.writeSetting(streamId, self.setting)
@@ -50,6 +54,7 @@ function TCSeatSetupEvent:readStream(streamId, connection)
         local request = TheContractorSeatSetup.readSetting(streamId)
         self.added = request.added
         self.offsets = request.offsets
+        self.pose = request.pose
     else
         self.modelKey = streamReadString(streamId)
         self.setting = TheContractorSeatSetup.readSetting(streamId)
@@ -79,7 +84,8 @@ function TCSeatSetupEvent:run(connection)
         local vehicle = NetworkUtil.getObject(self.vehicleId)
         -- Applies here and broadcasts to every client, the requester
         -- included (it only sent a request).
-        seatSetup:request(vehicle, TCSeatSetupEvent.getConnectionFarmId(connection), self.added, self.offsets)
+        seatSetup:request(vehicle, TCSeatSetupEvent.getConnectionFarmId(connection), self.added, self.offsets,
+            self.pose)
     else
         seatSetup:applySetting(self.modelKey, self.setting)
     end

@@ -1,5 +1,6 @@
 -- Passenger seat set-up (220): per vehicle model, whether it has a seat we
--- added and how far each seat's moved from its own position. Game state,
+-- added, how far each seat's moved from its own position and how far its
+-- feet and hands are from theirs (242). Game state,
 -- not a local preference: an added seat must be there on every machine, or
 -- a request for it names a seat the server doesn't have and observers (217)
 -- sit in different places on different screens. So it's saved with the
@@ -36,7 +37,8 @@ TheContractorSeatSetup.EPSILON = 0.0005
 
 function TheContractorSeatSetup.new()
     local self = setmetatable({}, TheContractorSeatSetup_mt)
-    -- modelKey -> { added = bool, offsets = { [seatIndex] = { x, y, z } } }.
+    -- modelKey -> { added = bool, offsets = { [seatIndex] = { x, y, z } },
+    -- pose = { [seatIndex] = { feetUp, feetForward, handsUp } } }.
     -- A change replaces the model's table, so TCPassengerSeats can tell a
     -- vehicle's applied setting is old by identity.
     self.models = {}
@@ -61,15 +63,44 @@ function TheContractorSeatSetup:getModelKeys()
 end
 
 local function isZero(offset)
-    local epsilon = TheContractorSeatSetup.EPSILON
-    return math.abs(offset[1]) < epsilon and math.abs(offset[2]) < epsilon and math.abs(offset[3]) < epsilon
+    for _, value in ipairs(offset) do
+        if math.abs(value) >= TheContractorSeatSetup.EPSILON then
+            return false
+        end
+    end
+    return true
+end
+
+-- The seats a setting moves, or moves the feet or hands of, in order.
+local function getSeatIndices(setting)
+    local seen, indices = {}, {}
+    for _, moved in ipairs({ setting.offsets, setting.pose or {} }) do
+        for index in pairs(moved) do
+            if not seen[index] then
+                seen[index] = true
+                table.insert(indices, index)
+            end
+        end
+    end
+    table.sort(indices)
+    return indices
 end
 
 -- A setting as stored: clamped offsets, zero ones dropped, nil if there's
 -- nothing left (no added seat and nothing moved).
-function TheContractorSeatSetup.normalize(added, offsets, addedSeatIndex)
-    local setting = { added = added == true, offsets = {} }
+function TheContractorSeatSetup.normalize(added, offsets, addedSeatIndex, pose)
+    local setting = { added = added == true, offsets = {}, pose = {} }
     local hasOffset = false
+    for seatIndex, seatPose in pairs(pose or {}) do
+        local index = tonumber(seatIndex)
+        if index ~= nil and index >= 1 and (index ~= addedSeatIndex or setting.added) then
+            local clamped = TCPassengerSeats.clampPose(seatPose)
+            if not isZero(clamped) then
+                setting.pose[index] = clamped
+                hasOffset = true
+            end
+        end
+    end
     for seatIndex, offset in pairs(offsets or {}) do
         local index = tonumber(seatIndex)
         if index ~= nil and index >= 1 and (index ~= addedSeatIndex or setting.added) then
@@ -187,7 +218,7 @@ end
 -- Server: a player on farmId asks for the vehicle's model to have this
 -- set-up. Returns the model key and the setting to store, or nil and the
 -- problem.
-function TheContractorSeatSetup:checkRequest(vehicle, farmId, added, offsets)
+function TheContractorSeatSetup:checkRequest(vehicle, farmId, added, offsets, pose)
     local problem = TheContractorSeatSetup.getProblem(vehicle, farmId)
     if problem ~= nil then
         return nil, problem
@@ -204,13 +235,13 @@ function TheContractorSeatSetup:checkRequest(vehicle, farmId, added, offsets)
         return nil, PROBLEM.ADDED_IN_USE
     end
     local addedSeatIndex = TCPassengerSeats.getVanillaSeatCount(vehicle) + 1
-    return modelKey, TheContractorSeatSetup.normalize(added, offsets, addedSeatIndex)
+    return modelKey, TheContractorSeatSetup.normalize(added, offsets, addedSeatIndex, pose)
 end
 
 -- Server: stores the request's setting and sends it to every client.
 -- Returns whether it was taken.
-function TheContractorSeatSetup:request(vehicle, farmId, added, offsets)
-    local modelKey, setting = self:checkRequest(vehicle, farmId, added, offsets)
+function TheContractorSeatSetup:request(vehicle, farmId, added, offsets, pose)
+    local modelKey, setting = self:checkRequest(vehicle, farmId, added, offsets, pose)
     if modelKey == nil then
         TCLog.info("TheContractor: passenger seat set-up refused (%s)", tostring(setting))
         return false
@@ -255,7 +286,7 @@ function TheContractorSeatSetup:loadFromXMLFile(xmlFile)
         end
         local modelKey = getXMLString(xmlFile, key .. "#key")
         local added = getXMLBool(xmlFile, key .. "#added") == true
-        local offsets = {}
+        local offsets, pose = {}, {}
         local j = 0
         while true do
             local seatKey = string.format("%s.seat(%d)", key, j)
@@ -266,6 +297,9 @@ function TheContractorSeatSetup:loadFromXMLFile(xmlFile)
             if index ~= nil then
                 offsets[index] = { getXMLFloat(xmlFile, seatKey .. "#x") or 0, getXMLFloat(xmlFile, seatKey .. "#y") or 0,
                     getXMLFloat(xmlFile, seatKey .. "#z") or 0 }
+                pose[index] = { getXMLFloat(xmlFile, seatKey .. "#feetUp") or 0,
+                    getXMLFloat(xmlFile, seatKey .. "#feetForward") or 0,
+                    getXMLFloat(xmlFile, seatKey .. "#handsUp") or 0 }
             end
             j = j + 1
         end
@@ -273,7 +307,7 @@ function TheContractorSeatSetup:loadFromXMLFile(xmlFile)
             -- The added seat's index isn't known until a vehicle loads: it
             -- always follows the model's own, and a model with one added
             -- has none of its own.
-            local setting = TheContractorSeatSetup.normalize(added, offsets, added and 1 or nil)
+            local setting = TheContractorSeatSetup.normalize(added, offsets, added and 1 or nil, pose)
             self.models[modelKey] = setting
         end
         i = i + 1
@@ -290,18 +324,19 @@ function TheContractorSeatSetup:saveToXmlFile(xmlFile)
         local key = string.format("%s.seatSetup.model(%d)", TheContractor.SaveKey, i)
         setXMLString(xmlFile, key .. "#key", modelKey)
         setXMLBool(xmlFile, key .. "#added", setting.added == true)
-        local indices = {}
-        for index in pairs(setting.offsets) do
-            table.insert(indices, index)
-        end
-        table.sort(indices)
-        for j, index in ipairs(indices) do
-            local offset = setting.offsets[index]
+        for j, index in ipairs(getSeatIndices(setting)) do
+            local offset = setting.offsets[index] or { 0, 0, 0 }
+            local pose = setting.pose ~= nil and setting.pose[index] or nil
             local seatKey = string.format("%s.seat(%d)", key, j - 1)
             setXMLInt(xmlFile, seatKey .. "#index", index)
             setXMLFloat(xmlFile, seatKey .. "#x", offset[1])
             setXMLFloat(xmlFile, seatKey .. "#y", offset[2])
             setXMLFloat(xmlFile, seatKey .. "#z", offset[3])
+            if pose ~= nil then
+                setXMLFloat(xmlFile, seatKey .. "#feetUp", pose[1])
+                setXMLFloat(xmlFile, seatKey .. "#feetForward", pose[2])
+                setXMLFloat(xmlFile, seatKey .. "#handsUp", pose[3])
+            end
         end
         i = i + 1
     end
@@ -314,18 +349,18 @@ function TheContractorSeatSetup.writeSetting(streamId, setting)
         return
     end
     streamWriteBool(streamId, setting.added == true)
-    local indices = {}
-    for index in pairs(setting.offsets) do
-        table.insert(indices, index)
-    end
-    table.sort(indices)
+    local indices = getSeatIndices(setting)
     streamWriteUInt8(streamId, #indices)
     for _, index in ipairs(indices) do
-        local offset = setting.offsets[index]
+        local offset = setting.offsets[index] or { 0, 0, 0 }
+        local pose = setting.pose ~= nil and setting.pose[index] or { 0, 0, 0 }
         streamWriteUInt8(streamId, index)
         streamWriteFloat32(streamId, offset[1])
         streamWriteFloat32(streamId, offset[2])
         streamWriteFloat32(streamId, offset[3])
+        streamWriteFloat32(streamId, pose[1])
+        streamWriteFloat32(streamId, pose[2])
+        streamWriteFloat32(streamId, pose[3])
     end
 end
 
@@ -333,11 +368,13 @@ function TheContractorSeatSetup.readSetting(streamId)
     if not streamReadBool(streamId) then
         return nil
     end
-    local setting = { added = streamReadBool(streamId), offsets = {} }
+    local setting = { added = streamReadBool(streamId), offsets = {}, pose = {} }
     local count = streamReadUInt8(streamId)
     for _ = 1, count do
         local index = streamReadUInt8(streamId)
         setting.offsets[index] = { streamReadFloat32(streamId), streamReadFloat32(streamId),
+            streamReadFloat32(streamId) }
+        setting.pose[index] = { streamReadFloat32(streamId), streamReadFloat32(streamId),
             streamReadFloat32(streamId) }
     end
     return setting
@@ -371,6 +408,11 @@ local function formatOffset(offset)
         math.floor(offset[3] * 100 + 0.5))
 end
 
+local function formatPose(pose)
+    return string.format("feet %+d %+d cm hands %+d cm", math.floor(pose[1] * 100 + 0.5),
+        math.floor(pose[2] * 100 + 0.5), math.floor(pose[3] * 100 + 0.5))
+end
+
 function TheContractorSeatSetup.registerConsoleCommands()
     TCConsole.registerHint("model", "a vehicle model's xml path as tcCompany seats lists it")
 
@@ -383,20 +425,20 @@ function TheContractorSeatSetup.registerConsoleCommands()
             if #keys == 0 then
                 return "No vehicle model has a passenger seat set up."
             end
-            local lines = { "Passenger seats set up (left, up, forward):" }
+            local lines = { "Passenger seats set up (left, up, forward; feet up, forward; hands up):" }
             for _, modelKey in ipairs(keys) do
                 local setting = seatSetup:getSetting(modelKey)
                 local parts = {}
                 if setting.added then
                     table.insert(parts, "seat added")
                 end
-                local indices = {}
-                for index in pairs(setting.offsets) do
-                    table.insert(indices, index)
-                end
-                table.sort(indices)
-                for _, index in ipairs(indices) do
-                    table.insert(parts, string.format("seat %d %s", index, formatOffset(setting.offsets[index])))
+                for _, index in ipairs(getSeatIndices(setting)) do
+                    local part = string.format("seat %d %s", index, formatOffset(setting.offsets[index] or { 0, 0, 0 }))
+                    local pose = setting.pose ~= nil and setting.pose[index] or nil
+                    if pose ~= nil and not isZero(pose) then
+                        part = part .. " " .. formatPose(pose)
+                    end
+                    table.insert(parts, part)
                 end
                 table.insert(lines, string.format("  %s: %s", modelKey, table.concat(parts, ", ")))
             end
