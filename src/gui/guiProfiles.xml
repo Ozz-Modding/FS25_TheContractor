@@ -553,6 +553,62 @@
         <textAlignment value="center"/>
     </Profile>
 
+    <!-- Creating a company (240, TCCreateCompanyDialog): a canvas centred in
+         the dialog, everything in it anchorTopLeft. -->
+    <Profile name="tc_createCompanyCanvas" extends="emptyPanel" with="anchorTopCenter">
+        <size value="1160px 640px"/>
+    </Profile>
+    <Profile name="tc_createCompanyLabel" extends="tc_panelText" with="anchorTopLeft">
+        <size value="560px 24px"/>
+        <textMaxNumLines value="1"/>
+    </Profile>
+    <Profile name="tc_createCompanyNameInput" extends="fs25_dialogTextInput" with="anchorTopLeft">
+        <size value="560px 44px"/>
+        <textAlignment value="center"/>
+        <maxInputTextWidth value="500px"/>
+    </Profile>
+    <Profile name="tc_createCompanyPicker" extends="fs25_multiTextOption" with="anchorTopLeft">
+        <size value="560px 36px"/>
+    </Profile>
+    <Profile name="tc_createCompanyHint" extends="tc_panelNote" with="anchorTopLeft">
+        <size value="560px 40px"/>
+        <textSize value="13px"/>
+        <textMaxNumLines value="2"/>
+    </Profile>
+    <Profile name="tc_createCompanyList" extends="emptyPanel" with="anchorTopLeft">
+        <listItemSpacing value="3px"/>
+    </Profile>
+    <Profile name="tc_createCompanyBlockTitle" extends="tc_panelText" with="anchorTopLeft">
+        <size value="820px 22px"/>
+        <textBold value="true"/>
+        <textColor value="$preset_fs25_colorMainHighlight"/>
+        <textMaxNumLines value="1"/>
+    </Profile>
+    <Profile name="tc_createCompanyBlockText" extends="tc_panelText" with="anchorTopLeft">
+        <size value="820px 90px"/>
+        <textMaxNumLines value="5"/>
+    </Profile>
+
+    <!-- A button row on the vanilla settings page (240, TCSettingsMenu): the
+         Pause game button's, without its icon. -->
+    <Profile name="tc_settingsButton" extends="emptyPanel" with="anchorMiddleRight">
+        <size value="280px 32px"/>
+        <position value="-10px 0px"/>
+        <focusOnHighlight value="true"/>
+        <textResizeWidth value="200px"/>
+        <textSize value="16px"/>
+        <iconColor value="$preset_colorTransparent"/>
+        <iconFocusedColor value="$preset_colorTransparent"/>
+        <iconHighlightedColor value="$preset_colorTransparent"/>
+        <iconTextOffset value="0px -1px"/>
+        <textBold value="true"/>
+        <textUpperCase value="true"/>
+        <textAlignment value="center"/>
+        <textColor value="$preset_fs25_colorMainLight"/>
+        <textFocusedColor value="$preset_fs25_colorMainDark"/>
+        <textDisabledColor value="$preset_colorDisabled"/>
+    </Profile>
+
     <!-- Edit worker dialog (066): the same portrait, anchored like the other
          dialogs' profiles. -->
     <Profile name="tc_editWorkerPortrait" extends="baseReference" with="anchorTopCenter">

@@ -11,10 +11,10 @@
 		<text name="tc_setting_randomEvents_off" text="Desativado" />
 		<text name="tc_setting_randomEvents_rare" text="Raro" />
 		<text name="tc_setting_randomEvents_normal" text="Normal" />
-		<text name="tc_setting_nameStyle" text="Estilo do nome da equipa" />
+		<text name="tc_setting_nameStyle" text="Estilo dos nomes" />
 		<text name="tc_setting_adsWorkshopMargin" text="Margem da zona de reparo" />
 		<text name="tc_setting_adsFieldMargin" text="Margem de avarias no campo" />
-		<text name="tc_toolTip_nameStyle" text="De onde vêm os nomes de novos candidatos a emprego e administradores de escritório. Os estilos &quot;Misto Europeu&quot; e &quot;Misto&quot; escolhem um estilo diferente para cada pessoa. Os funcionários que você já possui mantêm seus nomes." />
+		<text name="tc_toolTip_nameStyle" text="De onde vêm os nomes das pessoas: equipa, candidatos, agricultores e todos os outros. Os estilos &quot;Misto Europeu&quot; e &quot;Misto&quot; escolhem um estilo diferente para cada pessoa. Quem já tem nome mantém-no, a menos que gere novos nomes abaixo." />
 		<text name="tc_toolTip_adsWorkshopMargin" text="A sua margem habitual em reparações e manutenções Advanced Damage System nas suas zonas de reparação, além do custo da reparação mais barata (peças e mão de obra). Com o custo forma o preço de mercado, de onde partem os seus orçamentos." />
 		<text name="tc_toolTip_adsFieldMargin" text="A sua margem habitual em avarias Advanced Damage System no campo, além do custo da reparação mais barata (peças e mão de obra). Com o custo forma o preço de mercado, de onde partem os seus orçamentos." />
 		<text name="tc_setting_farmerRetirements" text="Aposentadorias de agricultores" />
@@ -313,12 +313,11 @@
 		<text name="tc_actions_createCompanyPrompt" text="Dê um nome à sua nova empresa de construção (custo: %s):" />
 		<text name="tc_actions_defaultCompanyName" text="Empresa de Construção Sem Título" />
 		<text name="tc_actions_cannotAfford" text="Você não pode abrir uma empresa agora." />
-		<text name="tc_actions_welcomeIntro" text="%s está aberta para negócios! Veja como começar." />
-		<text name="tc_actions_welcomeTip_staff" text="Comece procurando os candidatos na separador Equipa e contratando alguns trabalhadores." />
-		<text name="tc_actions_welcomeTip_supplies" text="Os trabalhos utilizam sementes, fertilizantes, herbicidas e diesel do seu próprio stock, então é importante planejar seus suprimentos com antecedência; a separador Suprimentos mostra o que você tem." />
-		<text name="tc_actions_welcomeTip_overheads" text="Antes de aceitar qualquer trabalho, verifique Finanças -&gt; Despesas Gerais para garantir que você esteja segurado e tenha a cobertura necessária." />
-		<text name="tc_actions_welcomeTip_advertising" text="Em seguida, anuncie seus serviços na separador Visão Geral para divulgar seu nome." />
-		<text name="tc_actions_welcomeTip_jobs" text="Ofertas de trabalho chegarão à sua Caixa de Entrada e mais virão conforme sua reputação crescer." />
+		<text name="tc_createCompany_styleHint" text="Para a equipa, os agricultores e todos os outros. Pode alterá-lo mais tarde nas definições do jogo." />
+		<text name="tc_nameReroll_title" text="Novos nomes" />
+		<text name="tc_nameReroll_button" text="Gerar" />
+		<text name="tc_nameReroll_confirm" text="Dar um novo nome a todos? Estilo: %s. A sua equipa, os candidatos, os trabalhadores temporários, os agricultores e o funcionário local mudam todos de nome, incluindo quem você nomeou. Só os nomes mudam. Esta ação não pode ser desfeita." />
+		<text name="tc_nameReroll_done" text="Todos têm um novo nome." />
 		<text name="tc_moneyType_companyCreation" text="Criação de empresa" />
 		<text name="finance_tcCompanyCreation" text="Criação de empresa" />
 		<text name="tc_reputationTier_unknownContractor" text="Contratante desconhecido" />
@@ -2826,7 +2825,7 @@
 		<text name="tc_help_settings_2_title" text="Negócios" />
 		<text name="tc_help_settings_2" text="A taxa de pagamento do trabalho ajusta o que as novas ofertas pagam (100% é 80% do pagamento do contrato do jogo base); os custos comerciais, como seguro, treinamento, reclamações e multas, são ajustados com ela, mas o pagamento da equipa não. Faturas atrasadas/não pagas ativam ou desativam os clientes que pagam com atraso. Eventos aleatórios podem ser Normais, Raros ou Desativados. O trabalho de campo realizado define a porcentagem de um campo que um trabalho precisa cobrir para ser considerado concluído (98% por padrão, como nos contratos do jogo base)." />
 		<text name="tc_help_settings_3_title" text="Pessoas" />
-		<text name="tc_help_settings_3" text="O estilo de nome da equipe escolhe a origem dos nomes dos novos funcionários. A agricultura local define quantos candidatos dirigiram tratores grandes: a agricultura em grande escala é adequada para mapas grandes no estilo norte-americano, onde você mais precisa deles (eles pedem um pagamento maior). A aposentadoria dos agricultores (desativada por padrão) permite que os agricultores se aposentem e passem sua fazenda adiante. O pagamento de temporários da agência define quanto custa um temporário da agência, como um múltiplo da taxa de mercado para suas habilidades (1,5x por padrão). Com o Sistema Avançado de Danos, também existem as margens de reparo usuais, para zonas de reparo e quebras no campo." />
+		<text name="tc_help_settings_3" text="O estilo dos nomes determina a origem dos nomes das pessoas. A agricultura local define quantos candidatos dirigiram tratores grandes: a agricultura em grande escala é adequada para mapas grandes no estilo norte-americano, onde você mais precisa deles (eles pedem um pagamento maior). A aposentadoria dos agricultores (desativada por padrão) permite que os agricultores se aposentem e passem sua fazenda adiante. O pagamento de temporários da agência define quanto custa um temporário da agência, como um múltiplo da taxa de mercado para suas habilidades (1,5x por padrão). Com o Sistema Avançado de Danos, também existem as margens de reparo usuais, para zonas de reparo e quebras no campo." />
 		<text name="tc_help_settings_4_title" text="Exclusivo para você" />
 		<text name="tc_help_settings_4" text="Exibir vagas de estacionamento e barras de progresso de trabalho são suas preferências e não são compartilhadas. Ctrl+P (ou Ctrl direito) mostra ou oculta as marcações das vagas de estacionamento a qualquer momento. A cor dos círculos do mapa define a cor dos círculos dos seus trabalhos." />
 		<text name="tc_help_settings_5_title" text="Console" />
@@ -3006,7 +3005,9 @@
 		<text name="tc_help_looks_2_title" text="Editando um trabalhador" />
 		<text name="tc_help_looks_2" text="Gerenciar, Editar nome e aparência renomeia um trabalhador e abre o guarda-roupa do jogo para alterar sua aparência. Agricultores e o funcionário local podem ser editados da mesma forma." />
 		<text name="tc_help_looks_3_title" text="Estilo de nome" />
-		<text name="tc_help_looks_3" text="A configuração Estilo de nome da equipa escolhe a origem dos nomes dos novos funcionários: britânica, irlandesa, americana, francesa, alemã, holandesa, escandinava, espanhola, italiana, polonesa, uma mistura europeia ou uma mistura de todas. Os funcionários já nomeados mantêm seus nomes." />
+		<text name="tc_help_looks_3" text="O estilo dos nomes determina a origem dos nomes das pessoas: britânica, irlandesa, americana, francesa, alemã, holandesa, escandinava, espanhola, italiana, polonesa, uma mistura europeia ou uma mistura de todas. Novos nomes, logo abaixo nas definições, dá a todos um novo nome nesse estilo (um jogador, ou um administrador no modo multijogador). No modo de um jogador, o estilo escolhido ao criar a empresa faz o mesmo." />
+		<text name="tc_help_looks_4_title" text="Os teus próprios nomes" />
+		<text name="tc_help_looks_4" text="Podes adicionar os teus próprios estilos de nomes. Em Documentos, My Games, FarmingSimulator2025, modSettings, FS25_TheContractor, abre a pasta names e copia a pasta Example. Muda o nome da cópia para o que queres dar ao estilo e escreve os teus nomes no names.xml dela, um por linha. Recarrega o jogo guardado e escolhe o estilo na definição do estilo dos nomes. O README dessa pasta explica mais. Em multijogador, é usada a pasta do anfitrião ou do servidor." />
 		<text name="tc_help_cat_money" text="Dinheiro" />
 		<text name="tc_help_invoices_title" text="Faturas e clientes inadimplentes" />
 		<text name="tc_help_invoices_1" text="Os trabalhos concluídos são faturados e os clientes pagam posteriormente: geralmente em dia, às vezes com atraso e, de vez em quando, nunca pagam. A separador Finanças lista o que lhe é devido, quando vence e o que está em atraso." />

@@ -11,10 +11,10 @@
 		<text name="tc_setting_randomEvents_off" text="Fra" />
 		<text name="tc_setting_randomEvents_rare" text="Sjælden" />
 		<text name="tc_setting_randomEvents_normal" text="Normal" />
-		<text name="tc_setting_nameStyle" text="Stil for medarbejdernavn" />
+		<text name="tc_setting_nameStyle" text="Navnestil" />
 		<text name="tc_setting_adsWorkshopMargin" text="Margen for reparationszone" />
 		<text name="tc_setting_adsFieldMargin" text="Margen på nedbrud i marken" />
-		<text name="tc_toolTip_nameStyle" text="Hvor navnene på nye jobkandidater og kontoradministratorer kommer fra. Europæisk blanding og blandet vælg en forskellig stil for hver person. Personale, du allerede har, beholder deres navne." />
+		<text name="tc_toolTip_nameStyle" text="Hvor folks navne kommer fra: medarbejdere, kandidater, landmænd og alle andre. Europæisk mix og Blandet vælger en forskellig stil til hver person. Folk, der allerede har et navn, beholder det, medmindre du giver alle nye navne nedenfor." />
 		<text name="tc_toolTip_adsWorkshopMargin" text="Din sædvanlige avance på Advanced Damage System-reparationer og -service i dine reparationszoner, oven i hvad den billigste reparation koster (dele og arbejde). Med omkostningen giver den markedsprisen, som dine tilbud tager udgangspunkt i." />
 		<text name="tc_toolTip_adsFieldMargin" text="Din sædvanlige avance på Advanced Damage System-nedbrud ude på marken, oven i hvad den billigste reparation koster (dele og arbejde). Med omkostningen giver den markedsprisen, som dine tilbud tager udgangspunkt i." />
 		<text name="tc_setting_farmerRetirements" text="Landmænd går på pension" />
@@ -313,12 +313,11 @@
 		<text name="tc_actions_createCompanyPrompt" text="Navngiv din nye entreprenørvirksomhed (pris: %s):" />
 		<text name="tc_actions_defaultCompanyName" text="Unavngiven maskinstation" />
 		<text name="tc_actions_cannotAfford" text="Du har ikke råd til at starte en virksomhed lige nu." />
-		<text name="tc_actions_welcomeIntro" text="%s er åben for forretning! Sådan får du tingene i gang." />
-		<text name="tc_actions_welcomeTip_staff" text="Start med at gennemgå kandidaterne på fanen Personale og ansæt et par arbejdere." />
-		<text name="tc_actions_welcomeTip_supplies" text="Job henter deres såsæd, gødning, herbicid og diesel fra dit eget lager, så det betaler sig at planlægge dine forsyninger på forhånd; fanen Forsyninger viser, hvad du har." />
-		<text name="tc_actions_welcomeTip_overheads" text="Før du påtager dig arbejde, skal du tjekke Finanser -&gt; Overheadomkostninger for at sikre dig, at du er forsikret og har den dækning, du har brug for." />
-		<text name="tc_actions_welcomeTip_advertising" text="Køb derefter annoncering fra fanen Oversigt for at gøre dit navn kendt." />
-		<text name="tc_actions_welcomeTip_jobs" text="Jobtilbud vil dukke op i din indbakke, og flere vil følge efterhånden som dit omdømme vokser." />
+		<text name="tc_createCompany_styleHint" text="For medarbejdere, landmænd og alle andre. Du kan ændre den senere i spillets indstillinger." />
+		<text name="tc_nameReroll_title" text="Nye navne" />
+		<text name="tc_nameReroll_button" text="Giv nye navne" />
+		<text name="tc_nameReroll_confirm" text="Skal alle have et nyt navn? Stil: %s. Dine medarbejdere, kandidater, vikarer, landmænd og den lokale embedsmand får alle nye navne, også dem du selv har navngivet. Kun navnene ændres. Det kan ikke fortrydes." />
+		<text name="tc_nameReroll_done" text="Alle har fået et nyt navn." />
 		<text name="tc_moneyType_companyCreation" text="Virksomhedsoprettelse" />
 		<text name="finance_tcCompanyCreation" text="Virksomhedsoprettelse" />
 		<text name="tc_reputationTier_unknownContractor" text="Ukendt entreprenør" />
@@ -2826,7 +2825,7 @@
 		<text name="tc_help_settings_2_title" text="Erhverv" />
 		<text name="tc_help_settings_2" text="Jobløn skalerer, hvad nye tilbud betaler (100% er 80% af basisspillets kontraktløn); forretningsomkostninger såsom forsikring, træning, krav og bøder skaleres med det, men personaleløn gør ikke. Forsinkede/ubetalte fakturaer slår kunder, der betaler sent, til eller fra. Tilfældige begivenheder kan være Normal, Sjælden eller Fra. Markarbejde udført på angiver, hvor meget af en mark et job skal dække for at tælle som færdigt (98% som standard, som basisspillets kontrakter)." />
 		<text name="tc_help_settings_3_title" text="Personer" />
-		<text name="tc_help_settings_3" text="Navnestilen for nye medarbejdere vælger, hvor navnene på deres nye medarbejdere kommer fra. Lokalt landbrug bestemmer, hvor mange kandidater der har kørt store traktorer: Storskala agerbrug passer til store nordamerikanske kort, hvor du har mest brug for dem (de beder om mere løn). Pensionering af landmænd (deaktiveret som standard) lader landmænd gå på pension og overdrage deres gård. Midlertidig løn fra et agentur fastsætter, hvad en vikar fra agenturet koster, som et multiplum af markedsprisen for deres færdigheder (1,5x som standard). Med Advanced Damage System er der også dine sædvanlige reparationsmarginer for reparationszoner og marknedbrud." />
+		<text name="tc_help_settings_3" text="Navnestil bestemmer, hvor folks navne kommer fra. Lokalt landbrug bestemmer, hvor mange kandidater der har kørt store traktorer: Storskala agerbrug passer til store nordamerikanske kort, hvor du har mest brug for dem (de beder om mere løn). Pensionering af landmænd (deaktiveret som standard) lader landmænd gå på pension og overdrage deres gård. Midlertidig løn fra et agentur fastsætter, hvad en vikar fra agenturet koster, som et multiplum af markedsprisen for deres færdigheder (1,5x som standard). Med Advanced Damage System er der også dine sædvanlige reparationsmarginer for reparationszoner og marknedbrud." />
 		<text name="tc_help_settings_4_title" text="Kun til dig" />
 		<text name="tc_help_settings_4" text="Vis parkeringspladser og jobstatusbjælker er dine egne præferencer og deles ikke. Højre Ctrl+P viser eller skjuler parkeringspladsmarkeringerne når som helst. Farve på kortcirkler bestemmer farven på dine jobs cirkler på kortet." />
 		<text name="tc_help_settings_5_title" text="Konsol" />
@@ -3006,7 +3005,9 @@
 		<text name="tc_help_looks_2_title" text="Redigering af en arbejder" />
 		<text name="tc_help_looks_2" text="Administrer, rediger navn og udseende omdøber en arbejder og åbner spillets garderobe for at ændre deres udseende. Landmænd og den lokale embedsmand kan redigeres på samme måde." />
 		<text name="tc_help_looks_3_title" text="Navnestil" />
-		<text name="tc_help_looks_3" text="Indstillingen for personalenavnestil vælger, hvor nye personers navne kommer fra: Britisk, irsk, amerikansk, fransk, tysk, hollandsk, skandinavisk, spansk, italiensk, polsk, en europæisk blanding eller en blanding af alle. Personer, der allerede er navngivet, beholder deres navne." />
+		<text name="tc_help_looks_3" text="Navnestil bestemmer, hvor folks navne kommer fra: Britisk, irsk, amerikansk, fransk, tysk, hollandsk, skandinavisk, spansk, italiensk, polsk, en europæisk blanding eller en blanding af alle. Nye navne, lige under i indstillingerne, giver alle et nyt navn i den stil (singleplayer eller en administrator i multiplayer). I singleplayer gør den stil, du vælger, når du opretter din virksomhed, det samme." />
+		<text name="tc_help_looks_4_title" text="Dine egne navne" />
+		<text name="tc_help_looks_4" text="Du kan tilføje dine egne navnestile. Åbn mappen names i Dokumenter, My Games, FarmingSimulator2025, modSettings, FS25_TheContractor, og kopiér mappen Example. Omdøb kopien til det, stilen skal hedde, og skriv dine navne i dens names.xml, ét pr. linje. Genindlæs dit gemte spil, og vælg stilen under Navnestil. README-filen samme sted forklarer mere. I multiplayer bruges værtens eller serverens mappe." />
 		<text name="tc_help_cat_money" text="Penge" />
 		<text name="tc_help_invoices_title" text="Fakturaer og forsinkede betalere" />
 		<text name="tc_help_invoices_1" text="Færdige job faktureres, og kunder betaler senere: normalt til tiden, nogle gange for sent, og nu og da aldrig. Fanen Finans viser, hvad du har til gode, hvornår det forfalder, og hvad der er forfaldent." />

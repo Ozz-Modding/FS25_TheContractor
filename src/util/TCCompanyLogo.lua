@@ -23,12 +23,12 @@ TCCompanyLogo.settingsDir = g_currentModSettingsDirectory
 
 TCCompanyLogo.README_FILENAME = "README.txt"
 
--- What the README in the settings folder says: where the logo and the
--- signs' own images go (085). Rewritten on every load, so it stays in step
+-- What the README in the settings folder says: where the logo, the signs'
+-- own images (085) and the player's own names (241) go. Rewritten on every load, so it stays in step
 -- with the mod (it's ours, not the player's to edit).
-TCCompanyLogo.README_TEXT = [[
-THE CONTRACTOR - YOUR LOGO AND SIGNS
-====================================
+TCCompanyLogo.README_TEXT = [==[
+THE CONTRACTOR - YOUR LOGO, SIGNS AND NAMES
+===========================================
 
 This folder is read by The Contractor mod. Nothing here is needed: without
 it the mod uses its own placeholder logo.
@@ -54,6 +54,34 @@ on every load, over any file of the same name.
 New images show after you reload the save. A sign keeps its design by file
 name, so if you delete or rename its image it goes back to the company logo.
 
+YOUR OWN NAMES
+--------------
+The Name style setting picks where people's names come from. To add a style
+of your own:
+1. Open the names folder next to this file and copy the Example folder.
+2. Rename the copy to whatever you want the style to be called.
+3. Open the names.xml in it with a text editor such as Notepad, replace the
+   names with yours, one per line, and save it. Keep the file's name.
+4. Reload your save, then pick your style in the game's Settings page under
+   The Contractor, or as you create your company.
+People who already have a name keep it until you use Re-roll names, under
+the Name style setting.
+
+- <male> and <female> are first names. Fill in just one and it's used for
+  everyone. <surnames> are used for everyone.
+- Leave the <![CDATA[ and ]]> around each list as they are. Without them the
+  game reads the whole list as one name.
+- Use as many names as you like. With only a few, people will share them.
+- First names can be up to 14 characters and surnames up to 15. Longer ones
+  are left out.
+- Save the file as UTF-8 if your names have accented letters.
+- The Example folder is never offered as a style, and the mod rewrites it on
+  every load, so make your changes in a copy.
+- If your style doesn't show up, look for "The Contractor" in the game's
+  log.txt: it says which folder was ignored and why.
+- A save remembers its style by the folder's name. If you rename or delete
+  the folder, new names are British until you pick another style.
+
 IMAGE SIZE AND FORMAT
 ---------------------
 - Square, with sides a multiple of 4: 512x512 or 1024x1024 are best.
@@ -73,11 +101,13 @@ players, so:
 - Sign designs are single-player only. In multiplayer every sign shows the
   company logo, including any placed with a design. If such a save is
   saved in multiplayer, those signs keep the company logo after.
-]]
+- Name styles come from the host's (or dedicated server's) names folder.
+  Other players don't need the files.
+]==]
 
 -- Makes the folder so players can find where to put their logo, its signs
--- folder (085) with our example designs in it, and the README explaining
--- both.
+-- folder (085) with our example designs in it, its names folder (241) with
+-- the example names, and the README explaining them.
 function TCCompanyLogo.createSettingsFolder()
     local dir = TCCompanyLogo.settingsDir
     if dir == nil or createFolder == nil then
@@ -88,6 +118,9 @@ function TCCompanyLogo.createSettingsFolder()
         local signsDir = dir .. TCSignImages.FOLDER
         createFolder(signsDir)
         TCSignImages.seedExamples(signsDir)
+    end
+    if TCCustomNames ~= nil then
+        TCCustomNames.seedExample()
     end
     TCCompanyLogo.writeReadme(dir .. TCCompanyLogo.README_FILENAME)
 end

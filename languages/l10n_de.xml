@@ -11,10 +11,10 @@
 		<text name="tc_setting_randomEvents_off" text="Aus" />
 		<text name="tc_setting_randomEvents_rare" text="Selten" />
 		<text name="tc_setting_randomEvents_normal" text="Normal" />
-		<text name="tc_setting_nameStyle" text="Herkunft der Personalnamen" />
+		<text name="tc_setting_nameStyle" text="Namensstil" />
 		<text name="tc_setting_adsWorkshopMargin" text="Aufschlag in der Werkstatt" />
 		<text name="tc_setting_adsFieldMargin" text="Aufschlag bei Feldpannen" />
-		<text name="tc_toolTip_nameStyle" text="Bestimmt die Herkunft der Namen neuer Bewerber und Bürokräfte. Bei „Europäisch gemischt“ und „Gemischt“ wird die Herkunft für jede Person einzeln gewählt. Vorhandene Beschäftigte behalten ihre Namen." />
+		<text name="tc_toolTip_nameStyle" text="Bestimmt die Herkunft der Namen von Personal, Bewerbern, Landwirten und allen anderen. Bei „Europäisch gemischt“ und „Gemischt“ wird die Herkunft für jede Person einzeln gewählt. Vorhandene Namen bleiben, solange du sie nicht darunter neu auswürfelst." />
 		<text name="tc_toolTip_adsWorkshopMargin" text="Ihre übliche Marge auf Reparaturen und Wartungen mit Advanced Damage System in Ihren Reparaturzonen, zusätzlich zu den Kosten der günstigsten Reparatur (Teile und Arbeit). Mit den Kosten ergibt sie den Marktpreis, von dem Ihre Angebote ausgehen." />
 		<text name="tc_toolTip_adsFieldMargin" text="Ihre übliche Marge bei Pannen mit Advanced Damage System draußen auf dem Feld, zusätzlich zu den Kosten der günstigsten Reparatur (Teile und Arbeit). Mit den Kosten ergibt sie den Marktpreis, von dem Ihre Angebote ausgehen." />
 		<text name="tc_setting_farmerRetirements" text="Ruhestand der Landwirte" />
@@ -313,12 +313,11 @@
 		<text name="tc_actions_createCompanyPrompt" text="Name des neuen Lohnunternehmens (Gründungskosten: %s):" />
 		<text name="tc_actions_defaultCompanyName" text="Lohnunternehmen ohne Namen" />
 		<text name="tc_actions_cannotAfford" text="Für die Unternehmensgründung fehlt dir das Geld." />
-		<text name="tc_actions_welcomeIntro" text="%s nimmt den Betrieb auf! So kommst du an deine ersten Aufträge." />
-		<text name="tc_actions_welcomeTip_staff" text="Sieh dir unter „Personal“ die Bewerbungen an und stelle Arbeitskräfte ein." />
-		<text name="tc_actions_welcomeTip_supplies" text="Saatgut, Dünger, Herbizid und Diesel für Aufträge kommen aus deinem Bestand. Unter „Vorräte“ siehst du, was bereitsteht." />
-		<text name="tc_actions_welcomeTip_overheads" text="Prüfe vor dem ersten Auftrag unter „Finanzen“ → „Fixkosten“, ob dein Versicherungsschutz ausreicht." />
-		<text name="tc_actions_welcomeTip_advertising" text="Schalte anschließend unter „Übersicht“ eine Anzeige, damit dein Unternehmen bekannt wird." />
-		<text name="tc_actions_welcomeTip_jobs" text="Auftragsangebote landen im Posteingang. Mit steigendem Ruf bekommst du mehr Angebote." />
+		<text name="tc_createCompany_styleHint" text="Für Personal, Landwirte und alle anderen. Du kannst ihn später in den Spieleinstellungen ändern." />
+		<text name="tc_nameReroll_title" text="Namen neu auswürfeln" />
+		<text name="tc_nameReroll_button" text="Auswürfeln" />
+		<text name="tc_nameReroll_confirm" text="Allen einen neuen Namen geben? Stil: %s. Dein Personal, Bewerber, Zeitarbeitskräfte, Landwirte und der örtliche Beamte werden umbenannt, auch alle, die du selbst benannt hast. Nur die Namen ändern sich. Das kann nicht rückgängig gemacht werden." />
+		<text name="tc_nameReroll_done" text="Alle haben einen neuen Namen." />
 		<text name="tc_moneyType_companyCreation" text="Unternehmensgründung" />
 		<text name="finance_tcCompanyCreation" text="Unternehmensgründung" />
 		<text name="tc_reputationTier_unknownContractor" text="Unbekanntes Lohnunternehmen" />
@@ -2826,7 +2825,7 @@
 		<text name="tc_help_settings_2_title" text="Geschäftsbetrieb" />
 		<text name="tc_help_settings_2" text="„Auftragsvergütung“ bestimmt den Preis neuer Angebote. 100 % entsprechen 80 % der Grundspielvergütung. Versicherung, Schulung, Schäden und Bußgelder skalieren mit, Gehälter bleiben gleich. Verspätete und ausbleibende Zahlungen sind abschaltbar. Zufallsereignisse können normal, selten oder aus sein. Für den Feldabschluss gelten standardmäßig 98 % bearbeitete Fläche wie im Grundspiel." />
 		<text name="tc_help_settings_3_title" text="Personen" />
-		<text name="tc_help_settings_3" text="Der Namensstil bestimmt die Herkunft der Namen neuer Mitarbeiter. Die örtliche Landwirtschaft beeinflusst, wie viele Bewerber Erfahrung mit Großtraktoren haben. Großflächiger Ackerbau passt zu großen nordamerikanischen Karten. Erfahrene Fahrer verlangen mehr Lohn. Ist der standardmäßig deaktivierte Ruhestand eingeschaltet, können Landwirte ihren Hof übergeben. Die Kosten für Zeitarbeitskräfte werden als Vielfaches des marktüblichen Lohns berechnet (Standard: 1,5). Mit Advanced Damage System kannst du auch die übliche Gewinnspanne für Reparaturplätze und Feldpannen einstellen." />
+		<text name="tc_help_settings_3" text="Der Namensstil bestimmt die Herkunft aller Namen. Die örtliche Landwirtschaft beeinflusst, wie viele Bewerber Erfahrung mit Großtraktoren haben. Großflächiger Ackerbau passt zu großen nordamerikanischen Karten. Erfahrene Fahrer verlangen mehr Lohn. Ist der standardmäßig deaktivierte Ruhestand eingeschaltet, können Landwirte ihren Hof übergeben. Die Kosten für Zeitarbeitskräfte werden als Vielfaches des marktüblichen Lohns berechnet (Standard: 1,5). Mit Advanced Damage System kannst du auch die übliche Gewinnspanne für Reparaturplätze und Feldpannen einstellen." />
 		<text name="tc_help_settings_4_title" text="Persönliche Einstellungen" />
 		<text name="tc_help_settings_4" text="Stellplatzmarkierungen und Fortschrittsbalken stellst du für dich selbst ein. Strg rechts + P schaltet die Markierungen jederzeit um. Die Farbe der Kartenkreise legt fest, in welcher Farbe deine Aufträge auf der Karte markiert werden." />
 		<text name="tc_help_settings_5_title" text="Konsole" />
@@ -3006,7 +3005,9 @@
 		<text name="tc_help_looks_2_title" text="Arbeitskraft bearbeiten" />
 		<text name="tc_help_looks_2" text="Unter „Verwalten“ → „Name und Aussehen ändern“ kannst du die Person umbenennen und über die Garderobe ihr Aussehen anpassen. Das geht auch für Landwirte und Gemeindevertretung." />
 		<text name="tc_help_looks_3_title" text="Namensherkunft" />
-		<text name="tc_help_looks_3" text="Möglich sind britische, irische, amerikanische, französische, deutsche, niederländische, skandinavische, spanische, italienische und polnische Namen sowie europäische oder weltweite Mischungen. Die Wahl gilt nur für neue Personen." />
+		<text name="tc_help_looks_3" text="Der Namensstil bestimmt die Herkunft aller Namen. Möglich sind britische, irische, amerikanische, französische, deutsche, niederländische, skandinavische, spanische, italienische und polnische Namen sowie europäische oder weltweite Mischungen. „Namen neu auswürfeln“ direkt darunter in den Einstellungen gibt allen einen neuen Namen in diesem Stil (Einzelspieler oder Admin im Mehrspieler). Im Einzelspieler gilt das auch für den Stil, den du bei der Unternehmensgründung wählst." />
+		<text name="tc_help_looks_4_title" text="Eigene Namen" />
+		<text name="tc_help_looks_4" text="Du kannst eigene Namensstile hinzufügen. Öffne unter Dokumente, My Games, FarmingSimulator2025, modSettings, FS25_TheContractor den Ordner names und kopiere den Ordner Example. Benenne die Kopie so, wie der Stil heißen soll, und trage deine Namen in ihre names.xml ein, einen pro Zeile. Lade den Spielstand neu und wähle den Stil beim Namensstil aus. Mehr dazu steht in der README dort. Im Mehrspieler gilt der Ordner des Hosts oder Servers." />
 		<text name="tc_help_cat_money" text="Finanzen" />
 		<text name="tc_help_invoices_title" text="Rechnungen und Zahlungsverzug" />
 		<text name="tc_help_invoices_1" text="Abgeschlossene Aufträge werden in Rechnung gestellt. Kunden zahlen meistens pünktlich, gelegentlich verspätet und vereinzelt gar nicht. Unter „Finanzen“ stehen offene Beträge, Fälligkeiten und überfällige Rechnungen." />

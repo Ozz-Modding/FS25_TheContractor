@@ -11,10 +11,10 @@
 		<text name="tc_setting_randomEvents_off" text="Wył." />
 		<text name="tc_setting_randomEvents_rare" text="Rzadki" />
 		<text name="tc_setting_randomEvents_normal" text="Normalny" />
-		<text name="tc_setting_nameStyle" text="Styl nazwy pracownika" />
+		<text name="tc_setting_nameStyle" text="Styl imion" />
 		<text name="tc_setting_adsWorkshopMargin" text="Margines strefy napraw" />
 		<text name="tc_setting_adsFieldMargin" text="Marża za awarie w polu" />
-		<text name="tc_toolTip_nameStyle" text="Skąd pochodzą nazwiska nowych kandydatów do pracy i administratorów biur. Mieszany europejski i mieszany – wybierz inny styl dla każdej osoby. Pracownicy, których już masz, zachowują swoje nazwiska." />
+		<text name="tc_toolTip_nameStyle" text="Skąd pochodzą imiona i nazwiska ludzi: pracowników, kandydatów, rolników i wszystkich innych. Mieszane europejskie i Mieszane wybierają inny styl dla każdej osoby. Osoby, które mają już imię, zachowują je, chyba że poniżej wylosujesz nowe." />
 		<text name="tc_toolTip_adsWorkshopMargin" text="Twoja zwykła marża na naprawy i serwisy Advanced Damage System w strefach napraw, ponad koszt najtańszej naprawy (części i robocizna). Razem z kosztem daje cenę rynkową, od której zaczynają się twoje wyceny." />
 		<text name="tc_toolTip_adsFieldMargin" text="Twoja zwykła marża na awarie Advanced Damage System w polu, ponad koszt najtańszej naprawy (części i robocizna). Razem z kosztem daje cenę rynkową, od której zaczynają się twoje wyceny." />
 		<text name="tc_setting_farmerRetirements" text="Emerytury rolników" />
@@ -313,12 +313,11 @@
 		<text name="tc_actions_createCompanyPrompt" text="Nazwij swoją nową firmę kontraktową (koszt: %s):" />
 		<text name="tc_actions_defaultCompanyName" text="Firma kontraktowa bez tytułu" />
 		<text name="tc_actions_cannotAfford" text="Nie stać Cię teraz na założenie firmy." />
-		<text name="tc_actions_welcomeIntro" text="Firma %s jest otwarta! Oto jak ruszyć z miejsca." />
-		<text name="tc_actions_welcomeTip_staff" text="Zacznij od przejrzenia kandydatów w zakładce „Pracownicy” i zatrudnienia kilku pracowników." />
-		<text name="tc_actions_welcomeTip_supplies" text="Firmy pobierają nasiona, nawozy, herbicydy i olej napędowy z Twoich własnych zapasów, więc warto zaplanować zapasy z wyprzedzeniem; zakładka „Zapasy” pokazuje, co masz do dyspozycji." />
-		<text name="tc_actions_welcomeTip_overheads" text="Zanim podejmiesz pracę, sprawdź Finanse -&gt; Koszty ogólne, aby upewnić się, że masz ubezpieczenie i odpowiednią ochronę." />
-		<text name="tc_actions_welcomeTip_advertising" text="Następnie dodaj reklamy z zakładki Przegląd, aby Twoje nazwisko stało się znane." />
-		<text name="tc_actions_welcomeTip_jobs" text="Oferty pracy będą pojawiać się w Twojej skrzynce odbiorczej, a wraz ze wzrostem Twojej reputacji będą pojawiać się kolejne." />
+		<text name="tc_createCompany_styleHint" text="Dla pracowników, rolników i wszystkich innych. Możesz go później zmienić w ustawieniach gry." />
+		<text name="tc_nameReroll_title" text="Nowe imiona" />
+		<text name="tc_nameReroll_button" text="Wylosuj" />
+		<text name="tc_nameReroll_confirm" text="Nadać wszystkim nowe imiona i nazwiska? Styl: %s. Zmienią się dane twoich pracowników, kandydatów, pracowników tymczasowych, rolników i lokalnego urzędnika, także osób nazwanych przez ciebie. Zmieniają się tylko imiona i nazwiska. Tego nie można cofnąć." />
+		<text name="tc_nameReroll_done" text="Wszyscy mają nowe imiona i nazwiska." />
 		<text name="tc_moneyType_companyCreation" text="Utworzenie firmy" />
 		<text name="finance_tcCompanyCreation" text="Utworzenie firmy" />
 		<text name="tc_reputationTier_unknownContractor" text="Nieznany wykonawca" />
@@ -2826,7 +2825,7 @@
 		<text name="tc_help_settings_2_title" text="Biznes" />
 		<text name="tc_help_settings_2" text="Stawki wynagrodzenia za pracę określają, ile płacą nowi pracownicy (100% to 80% wynagrodzenia kontraktowego w grze podstawowej); koszty biznesowe, takie jak ubezpieczenie, szkolenia, roszczenia i grzywny, są skalowane, ale wynagrodzenia pracowników nie. Spóźnione/niezapłacone faktury włączają lub wyłączają klientów płacących z opóźnieniem. Zdarzenia losowe mogą być normalne, rzadkie lub wyłączone. Praca w terenie określa, ile terenu musi objąć praca, aby została uznana za ukończoną (domyślnie 98%, jak w przypadku kontraktów w grze podstawowej)." />
 		<text name="tc_help_settings_3_title" text="Ludzie" />
-		<text name="tc_help_settings_3" text="Styl nazw pracowników określa, skąd pochodzą nazwiska nowych pracowników. Lokalne rolnictwo określa, ilu kandydatów prowadziło duże ciągniki: Duże pola uprawne pasują do dużych map w stylu północnoamerykańskim, gdzie są najbardziej potrzebni (żądają wyższego wynagrodzenia). Emerytury rolników (domyślnie wyłączone) pozwalają rolnikom przejść na emeryturę i przekazać swoje gospodarstwo. Płaca tymczasowa w agencji określa koszt pracy tymczasowej pracownika z agencji, jako wielokrotność stawki rynkowej za ich umiejętności (domyślnie 1,5x). Dzięki zaawansowanemu systemowi uszkodzeń dostępne są również standardowe marże na naprawy, na strefy napraw i awarie pól." />
+		<text name="tc_help_settings_3" text="Styl imion określa, skąd pochodzą imiona i nazwiska ludzi. Lokalne rolnictwo określa, ilu kandydatów prowadziło duże ciągniki: Duże pola uprawne pasują do dużych map w stylu północnoamerykańskim, gdzie są najbardziej potrzebni (żądają wyższego wynagrodzenia). Emerytury rolników (domyślnie wyłączone) pozwalają rolnikom przejść na emeryturę i przekazać swoje gospodarstwo. Płaca tymczasowa w agencji określa koszt pracy tymczasowej pracownika z agencji, jako wielokrotność stawki rynkowej za ich umiejętności (domyślnie 1,5x). Dzięki zaawansowanemu systemowi uszkodzeń dostępne są również standardowe marże na naprawy, na strefy napraw i awarie pól." />
 		<text name="tc_help_settings_4_title" text="Tylko dla Ciebie" />
 		<text name="tc_help_settings_4" text="Wyświetlanie miejsc parkingowych i pasków postępu prac to Twoje własne preferencje i nie są one udostępniane. Prawy Ctrl+P wyświetla lub ukrywa oznaczenia miejsc parkingowych w dowolnym momencie. Kolor okręgów na mapie ustala kolor okręgów Twoich zleceń." />
 		<text name="tc_help_settings_5_title" text="Konsola" />
@@ -3006,7 +3005,9 @@
 		<text name="tc_help_looks_2_title" text="Edycja pracownika" />
 		<text name="tc_help_looks_2" text="Zarządzanie, edycja imienia i wyglądu pozwala zmienić imię pracownika i otworzyć garderobę gry, aby zmienić jego wygląd. Rolników i lokalnego urzędnika można edytować w ten sam sposób." />
 		<text name="tc_help_looks_3_title" text="Styl imienia" />
-		<text name="tc_help_looks_3" text="Ustawienie stylu imienia pracownika wybiera pochodzenie imion nowych osób: brytyjskie, irlandzkie, amerykańskie, francuskie, niemieckie, holenderskie, skandynawskie, hiszpańskie, włoskie, polskie, mieszane, europejskie lub mieszane. Osoby, które już zostały nazwane, zachowują swoje imiona." />
+		<text name="tc_help_looks_3" text="Styl imion określa, skąd pochodzą imiona i nazwiska ludzi: brytyjskie, irlandzkie, amerykańskie, francuskie, niemieckie, holenderskie, skandynawskie, hiszpańskie, włoskie, polskie, mieszane, europejskie lub mieszane. Opcja Nowe imiona, tuż pod nim w ustawieniach, nadaje wszystkim nowe imię i nazwisko w tym stylu (tryb jednoosobowy lub administrator w trybie wieloosobowym). W trybie jednoosobowym robi to też styl wybrany przy tworzeniu firmy." />
+		<text name="tc_help_looks_4_title" text="Własne imiona i nazwiska" />
+		<text name="tc_help_looks_4" text="Możesz dodać własne style imion. W folderze Dokumenty, My Games, FarmingSimulator2025, modSettings, FS25_TheContractor otwórz folder names i skopiuj folder Example. Nadaj kopii nazwę, jaką ma mieć styl, i wpisz swoje imiona i nazwiska do jej pliku names.xml, po jednym w wierszu. Wczytaj ponownie zapis i wybierz styl w ustawieniu stylu imion. Więcej wyjaśnia tamtejszy plik README. W trybie wieloosobowym używany jest folder hosta lub serwera." />
 		<text name="tc_help_cat_money" text="Pieniądze" />
 		<text name="tc_help_invoices_title" text="Faktury i spóźnialscy" />
 		<text name="tc_help_invoices_1" text="Zakończone zlecenia są fakturowane, a klienci płacą później: zazwyczaj na czas, czasami z opóźnieniem, a od czasu do czasu wcale. Karta Finanse zawiera listę należności, terminów płatności i zaległości." />

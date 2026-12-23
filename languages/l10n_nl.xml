@@ -11,10 +11,10 @@
 		<text name="tc_setting_randomEvents_off" text="Uit" />
 		<text name="tc_setting_randomEvents_rare" text="Zeldzaam" />
 		<text name="tc_setting_randomEvents_normal" text="Normaal" />
-		<text name="tc_setting_nameStyle" text="Stijl personeelsnamen" />
+		<text name="tc_setting_nameStyle" text="Naamstijl" />
 		<text name="tc_setting_adsWorkshopMargin" text="Marge reparatiezone" />
 		<text name="tc_setting_adsFieldMargin" text="Marge storingen in het veld" />
-		<text name="tc_toolTip_nameStyle" text="Waar de namen van nieuwe sollicitanten en kantooradministrateurs vandaan komen. Europese mix en Gemengd kiezen een andere stijl voor elke persoon. Medewerkers die u al in dienst hebt, behouden hun namen." />
+		<text name="tc_toolTip_nameStyle" text="Waar de namen van mensen vandaan komen: personeel, sollicitanten, boeren en alle anderen. Europese mix en Gemengd kiezen een andere stijl voor elke persoon. Mensen die al een naam hebben, behouden die, tenzij je hieronder nieuwe namen geeft." />
 		<text name="tc_toolTip_adsWorkshopMargin" text="Uw gebruikelijke marge op reparaties en onderhoud met Advanced Damage System in uw reparatiezones, bovenop wat de goedkoopste reparatie kost (onderdelen en arbeid). Met de kosten vormt die de marktprijs, waar uw offertes van uitgaan." />
 		<text name="tc_toolTip_adsFieldMargin" text="Uw gebruikelijke marge op pech met Advanced Damage System buiten op het veld, bovenop wat de goedkoopste reparatie kost (onderdelen en arbeid). Met de kosten vormt die de marktprijs, waar uw offertes van uitgaan." />
 		<text name="tc_setting_farmerRetirements" text="Pensioen van boeren" />
@@ -313,12 +313,11 @@
 		<text name="tc_actions_createCompanyPrompt" text="Geef je nieuwe aannemersbedrijf een naam (kosten: %s):" />
 		<text name="tc_actions_defaultCompanyName" text="Naamloos Aannemersbedrijf" />
 		<text name="tc_actions_cannotAfford" text="Je kunt het je momenteel niet veroorloven om een bedrijf te starten." />
-		<text name="tc_actions_welcomeIntro" text="%s is geopend! Zo ga je van start." />
-		<text name="tc_actions_welcomeTip_staff" text="Begin met het bekijken van de kandidaten op het tabblad Personeel en neem een paar werknemers aan." />
-		<text name="tc_actions_welcomeTip_supplies" text="Voor opdrachten heb je zaad, kunstmest, herbicide en diesel nodig uit je eigen voorraad, dus het loont om je voorraden van tevoren te plannen; op het tabblad Voorraden zie je wat je hebt." />
-		<text name="tc_actions_welcomeTip_overheads" text="Controleer voordat je werk aanneemt via Financiën -&gt; Overheadkosten of je verzekerd bent en de benodigde dekking hebt." />
-		<text name="tc_actions_welcomeTip_advertising" text="Plaats vervolgens advertenties via het tabblad Overzicht om je naam bekend te maken." />
-		<text name="tc_actions_welcomeTip_jobs" text="Je ontvangt vacatures in je inbox, en er zullen er meer volgen naarmate je reputatie groeit." />
+		<text name="tc_createCompany_styleHint" text="Voor personeel, boeren en alle anderen. Je kunt dit later wijzigen in de instellingen van het spel." />
+		<text name="tc_nameReroll_title" text="Nieuwe namen" />
+		<text name="tc_nameReroll_button" text="Namen geven" />
+		<text name="tc_nameReroll_confirm" text="Iedereen een nieuwe naam geven? Stijl: %s. Je personeel, sollicitanten, uitzendkrachten, boeren en de lokale ambtenaar krijgen allemaal een nieuwe naam, ook wie je zelf een naam hebt gegeven. Alleen de namen veranderen. Dit kan niet ongedaan worden gemaakt." />
+		<text name="tc_nameReroll_done" text="Iedereen heeft een nieuwe naam." />
 		<text name="tc_moneyType_companyCreation" text="Bedrijfsoprichting" />
 		<text name="finance_tcCompanyCreation" text="Bedrijfsoprichting" />
 		<text name="tc_reputationTier_unknownContractor" text="Onbekende aannemer" />
@@ -2826,7 +2825,7 @@
 		<text name="tc_help_settings_2_title" text="Bedrijf" />
 		<text name="tc_help_settings_2" text="Het salaris per baan bepaalt hoeveel nieuwe aanbiedingen betalen (100% is 80% van het contractloon in het basisspel); bedrijfskosten zoals verzekeringen, trainingen, claims en boetes schalen mee, maar het personeelssalaris niet. Te late/onbetaalde facturen schakelt klanten die te laat betalen in of uit. Willekeurige gebeurtenissen kunnen Normaal, Zeldzaam of Uit zijn. Veldwerk bepaalt hoeveel van een veld een klus moet bewerken om als voltooid te tellen (standaard 98%, net als in de contracten van het basisspel)." />
 		<text name="tc_help_settings_3_title" text="Mensen" />
-		<text name="tc_help_settings_3" text="De stijl van de personeelsnamen bepaalt waar de namen van nieuwe medewerkers vandaan komen. Lokale landbouw bepaalt hoeveel kandidaten grote tractoren hebben bestuurd: grootschalige akkerbouw past bij grote kaarten in Noord-Amerikaanse stijl, waar je ze het meest nodig hebt (ze vragen meer loon). Pensioenregeling voor boeren (standaard uitgeschakeld) stelt boeren in staat met pensioen te gaan en hun boerderij over te dragen. De loonregeling voor uitzendkrachten bepaalt wat een uitzendkracht van het uitzendbureau kost, als een veelvoud van het marktconform tarief voor hun vaardigheden (standaard 1,5x). Met het geavanceerde schadesysteem zijn er ook de gebruikelijke reparatiemarges voor reparatiezones en veldstoringen." />
+		<text name="tc_help_settings_3" text="De naamstijl bepaalt waar de namen van mensen vandaan komen. Lokale landbouw bepaalt hoeveel kandidaten grote tractoren hebben bestuurd: grootschalige akkerbouw past bij grote kaarten in Noord-Amerikaanse stijl, waar je ze het meest nodig hebt (ze vragen meer loon). Pensioenregeling voor boeren (standaard uitgeschakeld) stelt boeren in staat met pensioen te gaan en hun boerderij over te dragen. De loonregeling voor uitzendkrachten bepaalt wat een uitzendkracht van het uitzendbureau kost, als een veelvoud van het marktconform tarief voor hun vaardigheden (standaard 1,5x). Met het geavanceerde schadesysteem zijn er ook de gebruikelijke reparatiemarges voor reparatiezones en veldstoringen." />
 		<text name="tc_help_settings_4_title" text="Speciaal voor jou" />
 		<text name="tc_help_settings_4" text="Het weergeven van parkeerplaatsen en voortgangsbalken voor taken is een persoonlijke voorkeur en wordt niet gedeeld. Met Ctrl+P kun je de parkeerplaatsmarkeringen op elk moment weergeven of verbergen. Kleur kaartcirkels bepaalt de kleur van de cirkels van je opdrachten op de kaart." />
 		<text name="tc_help_settings_5_title" text="Console" />
@@ -3006,7 +3005,9 @@
 		<text name="tc_help_looks_2_title" text="Een werknemer bewerken" />
 		<text name="tc_help_looks_2" text="Beheer, Bewerk naam en uiterlijk hernoemt een werknemer en opent de kledingkast van het spel om zijn of haar uiterlijk te veranderen. Boeren en de lokale ambtenaar kunnen op dezelfde manier worden bewerkt." />
 		<text name="tc_help_looks_3_title" text="Naamstijl" />
-		<text name="tc_help_looks_3" text="De instelling voor de naamstijl van het personeel kiest de herkomst van de namen van nieuwe mensen: Brits, Iers, Amerikaans, Frans, Duits, Nederlands, Scandinavisch, Spaans, Italiaans, Pools, een Europese mix of een mix van alles. Mensen die al een naam hebben, behouden hun naam." />
+		<text name="tc_help_looks_3" text="De naamstijl bepaalt waar de namen van mensen vandaan komen: Brits, Iers, Amerikaans, Frans, Duits, Nederlands, Scandinavisch, Spaans, Italiaans, Pools, een Europese mix of een mix van alles. Nieuwe namen, er direct onder in de instellingen, geeft iedereen een nieuwe naam in die stijl (singleplayer, of een beheerder in multiplayer). In singleplayer doet de stijl die je kiest bij het oprichten van je bedrijf dat ook." />
+		<text name="tc_help_looks_4_title" text="Je eigen namen" />
+		<text name="tc_help_looks_4" text="Je kunt eigen naamstijlen toevoegen. Open in Documenten, My Games, FarmingSimulator2025, modSettings, FS25_TheContractor de map names en kopieer de map Example. Geef de kopie de naam die de stijl moet krijgen en zet je namen in de names.xml ervan, één per regel. Laad je opgeslagen spel opnieuw en kies de stijl bij Naamstijl. De README daar legt meer uit. In multiplayer wordt de map van de host of server gebruikt." />
 		<text name="tc_help_cat_money" text="Geld" />
 		<text name="tc_help_invoices_title" text="Facturen en wanbetalers" />
 		<text name="tc_help_invoices_1" text="Afgeronde opdrachten worden gefactureerd en klanten betalen later: meestal op tijd, soms te laat en heel af en toe helemaal niet. Op het tabblad Financiën staat wat u tegoed heeft, wanneer het verschuldigd is en wat achterstallig is." />

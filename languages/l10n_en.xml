@@ -11,10 +11,10 @@
 		<text name="tc_setting_randomEvents_off" text="Off"/>
 		<text name="tc_setting_randomEvents_rare" text="Rare"/>
 		<text name="tc_setting_randomEvents_normal" text="Normal"/>
-		<text name="tc_setting_nameStyle" text="Staff name style"/>
+		<text name="tc_setting_nameStyle" text="Name style"/>
 		<text name="tc_setting_adsWorkshopMargin" text="Repair zone margin"/>
 		<text name="tc_setting_adsFieldMargin" text="Field breakdown margin"/>
-		<text name="tc_toolTip_nameStyle" text="Where the names of new job candidates and office administrators come from. European mix and Mixed pick a different style for each person. Staff you already have keep their names."/>
+		<text name="tc_toolTip_nameStyle" text="Where people's names come from: staff, candidates, farmers and everyone else. European mix and Mixed pick a different style for each person. People already named keep their names unless you re-roll them, below."/>
 		<text name="tc_toolTip_adsWorkshopMargin" text="Your usual margin on Advanced Damage System repairs and services in your repair zones, on top of what the cheapest fix costs (parts and labour). With the cost it makes the market rate, where your quotes start."/>
 		<text name="tc_toolTip_adsFieldMargin" text="Your usual margin on Advanced Damage System breakdowns out in the field, on top of what the cheapest fix costs (parts and labour). With the cost it makes the market rate, where your quotes start."/>
 		<text name="tc_setting_farmerRetirements" text="Farmer retirements"/>
@@ -313,12 +313,11 @@
 		<text name="tc_actions_createCompanyPrompt" text="Name your new contracting company (cost: %s):"/>
 		<text name="tc_actions_defaultCompanyName" text="Untitled Contracting Co."/>
 		<text name="tc_actions_cannotAfford" text="You can't afford to start a company right now."/>
-		<text name="tc_actions_welcomeIntro" text="%s is open for business! Here's how to get things off the ground."/>
-		<text name="tc_actions_welcomeTip_staff" text="Start by looking through the candidates on the Staff tab and hiring a few workers."/>
-		<text name="tc_actions_welcomeTip_supplies" text="Jobs draw their seed, fertiliser, herbicide and diesel from your own stock, so it pays to plan your supplies ahead; the Supplies tab shows what you have."/>
-		<text name="tc_actions_welcomeTip_overheads" text="Before taking on work, check Finances -> Overheads to make sure you're insured and have the cover you need."/>
-		<text name="tc_actions_welcomeTip_advertising" text="Then take out some advertising from the Overview tab to get your name known."/>
-		<text name="tc_actions_welcomeTip_jobs" text="Job offers will arrive in your Inbox, and more will follow as your reputation grows."/>
+		<text name="tc_createCompany_styleHint" text="For staff, farmers and everyone else. You can change it later in the game's settings."/>
+		<text name="tc_nameReroll_title" text="Re-roll names"/>
+		<text name="tc_nameReroll_button" text="Re-roll"/>
+		<text name="tc_nameReroll_confirm" text="Give everyone a new name? Style: %s. Your staff, candidates, agency temps, farmers and the local official are all renamed, including anyone you've named yourself. Only their names change. This can't be undone."/>
+		<text name="tc_nameReroll_done" text="Everyone has a new name."/>
 		<text name="tc_moneyType_companyCreation" text="Company creation"/>
 		<text name="finance_tcCompanyCreation" text="Company creation"/>
 		<text name="tc_reputationTier_unknownContractor" text="Unknown Contractor"/>
@@ -2836,7 +2835,7 @@
 		<text name="tc_help_settings_2_title" text="Business"/>
 		<text name="tc_help_settings_2" text="Job pay rate scales what new offers pay (100% is 80% of the base game's contract pay); business costs such as insurance, training, claims and fines scale with it, but staff pay doesn't. Late/unpaid invoices switches customers paying late on or off. Random events can be Normal, Rare or Off. Field work done at sets how much of a field a job has to cover to count as finished (98% by default, as base game contracts)."/>
 		<text name="tc_help_settings_3_title" text="People"/>
-		<text name="tc_help_settings_3" text="Staff name style picks where new staff's names come from. Local farming sets how many candidates have driven large tractors: Large-scale arable suits big North American style maps, where you need them most (they ask for more pay). Farmer retirements (off by default) lets farmers retire and hand their farm on. Agency temp pay sets what a temp from the agency costs, as a multiple of the market rate for their skills (1.5x by default). With Advanced Damage System there are also your usual repair margins, for repair zones and field breakdowns."/>
+		<text name="tc_help_settings_3" text="Name style picks where people's names come from. Local farming sets how many candidates have driven large tractors: Large-scale arable suits big North American style maps, where you need them most (they ask for more pay). Farmer retirements (off by default) lets farmers retire and hand their farm on. Agency temp pay sets what a temp from the agency costs, as a multiple of the market rate for their skills (1.5x by default). With Advanced Damage System there are also your usual repair margins, for repair zones and field breakdowns."/>
 		<text name="tc_help_settings_4_title" text="Just for you"/>
 		<text name="tc_help_settings_4" text="Show parking slots and Job progress bars are your own preferences and aren't shared. Right Ctrl+P shows or hides the parking slot markings at any time. Map circle colour sets the colour of your jobs' circles on the map."/>
 		<text name="tc_help_settings_5_title" text="Console"/>
@@ -3016,7 +3015,9 @@
 		<text name="tc_help_looks_2_title" text="Editing a worker"/>
 		<text name="tc_help_looks_2" text="Manage, Edit name and look renames a worker and opens the game's wardrobe to change how they look. Farmers and the local official can be edited the same way."/>
 		<text name="tc_help_looks_3_title" text="Name style"/>
-		<text name="tc_help_looks_3" text="The Staff name style setting picks where new people's names come from: British, Irish, American, French, German, Dutch, Scandinavian, Spanish, Italian, Polish, a European mix or a mix of all. People already named keep their names."/>
+		<text name="tc_help_looks_3" text="Name style picks where people's names come from: British, Irish, American, French, German, Dutch, Scandinavian, Spanish, Italian, Polish, a European mix or a mix of all. Re-roll names, under it in the settings, gives everyone already named a new one in that style (single player, or an admin in multiplayer). In single player, so does the style you pick as you create your company."/>
+		<text name="tc_help_looks_4_title" text="Your own names"/>
+		<text name="tc_help_looks_4" text="You can add name styles of your own. In Documents, My Games, FarmingSimulator2025, modSettings, FS25_TheContractor, open the names folder and copy the Example folder. Rename the copy to what you want the style called, then put your names in its names.xml, one per line. Reload the save and pick it under Name style. The README there explains more. In multiplayer, the host's or server's folder is used."/>
 		<text name="tc_help_cat_money" text="Money"/>
 		<text name="tc_help_invoices_title" text="Invoices and late payers"/>
 		<text name="tc_help_invoices_1" text="Finished jobs are invoiced, and customers pay later: usually on time, sometimes late, and now and then never. The Finances tab lists what you're owed, when it's due and what's overdue."/>

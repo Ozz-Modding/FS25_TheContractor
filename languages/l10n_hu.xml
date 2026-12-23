@@ -11,10 +11,10 @@
 		<text name="tc_setting_randomEvents_off" text="Ki" />
 		<text name="tc_setting_randomEvents_rare" text="Ritka" />
 		<text name="tc_setting_randomEvents_normal" text="Normál" />
-		<text name="tc_setting_nameStyle" text="Személyzeti névstílus" />
+		<text name="tc_setting_nameStyle" text="Névstílus" />
 		<text name="tc_setting_adsWorkshopMargin" text="Javítási zóna árrése" />
 		<text name="tc_setting_adsFieldMargin" text="Szántóföldi meghibásodások árrése" />
-		<text name="tc_toolTip_nameStyle" text="Innen származnak az új állásra jelöltek és az irodai adminisztrátorok nevei. Az európai mix és a vegyes stílusok minden személynek más stílust választanak. A már meglévő személyzet megtartja a nevét." />
+		<text name="tc_toolTip_nameStyle" text="Innen származnak az emberek nevei: a személyzeté, a jelölteké, a gazdálkodóké és mindenki másé. Az Európai vegyes és a Vegyes stílus minden személynek más stílust választ. Akinek már van neve, megtartja, hacsak alább újra nem sorsolod a neveket." />
 		<text name="tc_toolTip_adsWorkshopMargin" text="A szokásos árrésed az Advanced Damage System javításokon és szervizeken a javítózónáidban, a legolcsóbb javítás költségén (alkatrész és munka) felül. A költséggel együtt ez adja a piaci árat, amelyből az árajánlataid indulnak." />
 		<text name="tc_toolTip_adsFieldMargin" text="A szokásos árrésed az Advanced Damage System kinti, táblán történt meghibásodásain, a legolcsóbb javítás költségén (alkatrész és munka) felül. A költséggel együtt ez adja a piaci árat, amelyből az árajánlataid indulnak." />
 		<text name="tc_setting_farmerRetirements" text="Gazdák nyugdíjba vonulása" />
@@ -313,12 +313,11 @@
 		<text name="tc_actions_createCompanyPrompt" text="Nevezd meg az új vállalkozó cégedet (költség: %s):" />
 		<text name="tc_actions_defaultCompanyName" text="Névtelen Vállalkozó Kft." />
 		<text name="tc_actions_cannotAfford" text="Jelenleg nem engedheted meg magadnak, hogy céget alapíts." />
-		<text name="tc_actions_welcomeIntro" text="%s nyitva tart! Így indíthatod el a dolgokat." />
-		<text name="tc_actions_welcomeTip_staff" text="Kezdd azzal, hogy átnézed a jelölteket a Személyzet fülön, és felveszel néhány munkást." />
-		<text name="tc_actions_welcomeTip_supplies" text="A munkahelyek a saját készletedből szerzik be a vetőmagot, műtrágyát, gyomirtót és gázolajat, ezért érdemes előre megtervezni a készleteidet; a Kellékek fül mutatja, hogy mi van." />
-		<text name="tc_actions_welcomeTip_overheads" text="Mielőtt munkát vállalnál, ellenőrizd a Pénzügyek -&gt; Rezsiköltségek menüpontot, hogy megbizonyosodj arról, hogy rendelkezel a szükséges fedezettel." />
-		<text name="tc_actions_welcomeTip_advertising" text="Ezután rendelj hirdetést az Áttekintés fülön, hogy ismertté válj." />
-		<text name="tc_actions_welcomeTip_jobs" text="Állásajánlatok érkeznek a Beérkezett üzenetek mappába, és ahogy a hírneved növekszik, egyre többen fognak érkezni." />
+		<text name="tc_createCompany_styleHint" text="A személyzetnek, a gazdálkodóknak és mindenki másnak. Később a játék beállításaiban módosíthatod." />
+		<text name="tc_nameReroll_title" text="Új nevek" />
+		<text name="tc_nameReroll_button" text="Sorsolás" />
+		<text name="tc_nameReroll_confirm" text="Mindenki kapjon új nevet? Stílus: %s. A személyzeted, a jelöltek, a kölcsönzött munkások, a gazdálkodók és a helyi tisztviselő is új nevet kap, azok is, akiket te neveztél el. Csak a nevek változnak. Ez nem vonható vissza." />
+		<text name="tc_nameReroll_done" text="Mindenki új nevet kapott." />
 		<text name="tc_moneyType_companyCreation" text="Cégalapítás" />
 		<text name="finance_tcCompanyCreation" text="Cégalapítás" />
 		<text name="tc_reputationTier_unknownContractor" text="Ismeretlen vállalkozó" />
@@ -2826,7 +2825,7 @@
 		<text name="tc_help_settings_2_title" text="Üzleti" />
 		<text name="tc_help_settings_2" text="A munkabér mértéke befolyásolja az új ajánlatok fizetését (100% az alapjáték szerződéses fizetésének 80%-a); az üzleti költségek, mint például a biztosítás, a képzés, a kárigények és a bírságok, ezzel együtt változnak, de a személyzeti fizetés nem. A késedelmes/kifizetetlen számlák be- vagy kikapcsolják a késedelmes fizetést az ügyfelek számára. A véletlenszerű események lehetnek Normál, Ritka vagy Ki. A terepmunka elvégzése határozza meg, hogy egy munkának mekkora területet kell lefednie ahhoz, hogy befejezettnek minősüljön (alapértelmezés szerint 98%, az alapjáték szerződései szerint)." />
 		<text name="tc_help_settings_3_title" text="Emberek" />
-		<text name="tc_help_settings_3" text="A személyzeti névstílus a személyzet új nevének forrását választja. A helyi gazdálkodás határozza meg, hogy hány jelölt vezetett már nagy traktort: A nagyméretű szántóföldek a nagy észak-amerikai stílusú térképekhez illenek, ahol a legnagyobb szükség van rájuk (több fizetést kérnek). A gazdálkodók nyugdíjba vonulása (alapértelmezés szerint kikapcsolva) lehetővé teszi a gazdálkodók számára, hogy nyugdíjba vonuljanak és átadják a gazdaságukat. Az ügynökségi ideiglenes fizetés meghatározza, hogy mennyibe kerül egy ideiglenes munka az ügynökségtől, a képességeik piaci árának többszöröseként (alapértelmezés szerint 1,5-szerese). A Fejlett Sebzésrendszerrel a szokásos javítási ráfordítások is rendelkezésre állnak a javítási zónák és a terepi lebontások esetén." />
+		<text name="tc_help_settings_3" text="A névstílus határozza meg, honnan származnak az emberek nevei. A helyi gazdálkodás határozza meg, hogy hány jelölt vezetett már nagy traktort: A nagyméretű szántóföldek a nagy észak-amerikai stílusú térképekhez illenek, ahol a legnagyobb szükség van rájuk (több fizetést kérnek). A gazdálkodók nyugdíjba vonulása (alapértelmezés szerint kikapcsolva) lehetővé teszi a gazdálkodók számára, hogy nyugdíjba vonuljanak és átadják a gazdaságukat. Az ügynökségi ideiglenes fizetés meghatározza, hogy mennyibe kerül egy ideiglenes munka az ügynökségtől, a képességeik piaci árának többszöröseként (alapértelmezés szerint 1,5-szerese). A Fejlett Sebzésrendszerrel a szokásos javítási ráfordítások is rendelkezésre állnak a javítási zónák és a terepi lebontások esetén." />
 		<text name="tc_help_settings_4_title" text="Csak neked" />
 		<text name="tc_help_settings_4" text="A parkolóhelyek megjelenítése és a munkafolyamat-jelzők a saját beállításaid, és nem kerülnek megosztásra. A jobb Ctrl+P billentyűkombinációval bármikor megjelenítheted vagy elrejtheted a parkolóhelyek jelöléseit. A térképkörök színe a munkáid köreinek színét állítja be a térképen." />
 		<text name="tc_help_settings_5_title" text="Konzol" />
@@ -3006,7 +3005,9 @@
 		<text name="tc_help_looks_2_title" text="Munkás szerkesztése" />
 		<text name="tc_help_looks_2" text="A Kezelés, Név és kinézet szerkesztése átnevezi a munkást, és megnyitja a játék ruhatárát, hogy megváltoztassa a kinézetét. A gazdálkodók és a helyi tisztviselők ugyanígy szerkeszthetők." />
 		<text name="tc_help_looks_3_title" text="Névstílus" />
-		<text name="tc_help_looks_3" text="A Személyzet névstílus beállítás kiválasztja, hogy az új emberek nevei honnan származnak: brit, ír, amerikai, francia, német, holland, skandináv, spanyol, olasz, lengyel, európai keverék vagy ezek keveréke. A már elnevezett emberek megtartják a nevüket." />
+		<text name="tc_help_looks_3" text="A névstílus határozza meg, honnan származnak az emberek nevei: brit, ír, amerikai, francia, német, holland, skandináv, spanyol, olasz, lengyel, európai keverék vagy ezek keveréke. Az alatta lévő Új nevek beállítás mindenkinek új nevet ad ebben a stílusban (egyjátékos módban, vagy többjátékos módban adminisztrátorként). Egyjátékos módban a cég létrehozásakor választott stílus is ezt teszi." />
+		<text name="tc_help_looks_4_title" text="Saját nevek" />
+		<text name="tc_help_looks_4" text="Saját névstílusokat is hozzáadhatsz. A Dokumentumok, My Games, FarmingSimulator2025, modSettings, FS25_TheContractor mappában nyisd meg a names mappát, és másold le az Example mappát. Nevezd át a másolatot arra, ahogy a stílust hívni szeretnéd, majd írd a neveidet a benne lévő names.xml fájlba, soronként egyet. Töltsd újra a mentést, és válaszd ki a stílust a névstílus beállításnál. Az ottani README többet is elmagyaráz. Többjátékos módban a házigazda vagy a szerver mappája számít." />
 		<text name="tc_help_cat_money" text="Pénz" />
 		<text name="tc_help_invoices_title" text="Számlák és késedelmes fizetők" />
 		<text name="tc_help_invoices_1" text="A befejezett munkákat számlázzák, és az ügyfelek később fizetnek: általában időben, néha későn, és néha soha. A Pénzügyek fülön látható, hogy mivel tartozik, mikor esedékes és mi a lejárt tartozása." />

@@ -11,10 +11,10 @@
 		<text name="tc_setting_randomEvents_off" text="Dezactivat" />
 		<text name="tc_setting_randomEvents_rare" text="Rar" />
 		<text name="tc_setting_randomEvents_normal" text="Normal" />
-		<text name="tc_setting_nameStyle" text="Stilul numelui personalului" />
+		<text name="tc_setting_nameStyle" text="Stilul numelor" />
 		<text name="tc_setting_adsWorkshopMargin" text="Marginea zonei de reparații" />
 		<text name="tc_setting_adsFieldMargin" text="Marja pentru defecțiuni pe câmp" />
-		<text name="tc_toolTip_nameStyle" text="De unde provin numele candidaților la locuri de muncă noi și ale administratorilor de birou. Mix european și Mixt alegeți un stil diferit pentru fiecare persoană. Personalul pe care îl aveți deja își păstrează numele." />
+		<text name="tc_toolTip_nameStyle" text="De unde provin numele oamenilor: personal, candidați, fermieri și toți ceilalți. Mix european și Mixt aleg un stil diferit pentru fiecare persoană. Cei care au deja un nume îl păstrează, dacă nu generezi nume noi mai jos." />
 		<text name="tc_toolTip_adsWorkshopMargin" text="Marja ta obișnuită la reparațiile și reviziile Advanced Damage System din zonele tale de reparații, peste costul celei mai ieftine reparații (piese și manoperă). Împreună cu costul formează prețul pieței, de la care pornesc ofertele tale." />
 		<text name="tc_toolTip_adsFieldMargin" text="Marja ta obișnuită la defecțiunile Advanced Damage System de pe câmp, peste costul celei mai ieftine reparații (piese și manoperă). Împreună cu costul formează prețul pieței, de la care pornesc ofertele tale." />
 		<text name="tc_setting_farmerRetirements" text="Pensionarea fermierilor" />
@@ -313,12 +313,11 @@
 		<text name="tc_actions_createCompanyPrompt" text="Denumiți noua dvs. companie contractantă (cost: %s):" />
 		<text name="tc_actions_defaultCompanyName" text="Companie contractantă fără titlu" />
 		<text name="tc_actions_cannotAfford" text="Nu vă puteți permite să înființați o companie chiar acum." />
-		<text name="tc_actions_welcomeIntro" text="%s este deschisă! Iată cum puteți demara lucrurile." />
-		<text name="tc_actions_welcomeTip_staff" text="Începeți prin a căuta candidații din fila Personal și a angaja câțiva muncitori." />
-		<text name="tc_actions_welcomeTip_supplies" text="Locurile de muncă își iau semințele, îngrășămintele, erbicidele și motorina din stocul propriu, așa că merită să vă planificați proviziile din timp; fila Consumabile arată ce aveți." />
-		<text name="tc_actions_welcomeTip_overheads" text="Înainte de a prelua o lucrare, verificați Finanțe -&gt; Cheltuieli generale pentru a vă asigura că sunteți asigurat și că aveți acoperirea de care aveți nevoie." />
-		<text name="tc_actions_welcomeTip_advertising" text="Apoi cumpărați publicitate din fila Prezentare generală pentru a vă face cunoscut numele." />
-		<text name="tc_actions_welcomeTip_jobs" text="Ofertele de muncă vor ajunge în căsuța ta poștală, iar pe măsură ce reputația ta crește, vor urma și altele." />
+		<text name="tc_createCompany_styleHint" text="Pentru personal, fermieri și toți ceilalți. Îl poți schimba mai târziu în setările jocului." />
+		<text name="tc_nameReroll_title" text="Nume noi" />
+		<text name="tc_nameReroll_button" text="Generează" />
+		<text name="tc_nameReroll_confirm" text="Dai tuturor un nume nou? Stil: %s. Personalul tău, candidații, lucrătorii temporari, fermierii și funcționarul local primesc toți nume noi, inclusiv cei pe care i-ai numit tu. Se schimbă doar numele. Acțiunea nu poate fi anulată." />
+		<text name="tc_nameReroll_done" text="Toți au un nume nou." />
 		<text name="tc_moneyType_companyCreation" text="Creare companie" />
 		<text name="finance_tcCompanyCreation" text="Creare companie" />
 		<text name="tc_reputationTier_unknownContractor" text="Antreprenor necunoscut" />
@@ -2826,7 +2825,7 @@
 		<text name="tc_help_settings_2_title" text="Afaceri" />
 		<text name="tc_help_settings_2" text="Rata de plată a locurilor de muncă se modifică conform ofertelor noi (100% este 80% din salariul contractual din jocul de bază); costurile de afaceri, cum ar fi asigurarea, instruirea, daunele și amenzile, se modifică odată cu aceasta, dar salariile personalului nu. Facturile întârziate/neplătite activează sau dezactivează plățile întârziate ale clienților. Evenimentele aleatorii pot fi Normale, Rare sau Dezactivate. Munca pe teren efectuată la [numele] setează cât de mult din câmp trebuie acoperit de o lucrare pentru a fi considerată finalizată (98% în mod implicit, conform contractelor din jocul de bază)." />
 		<text name="tc_help_settings_3_title" text="Oameni" />
-		<text name="tc_help_settings_3" text="Stilul numelor personalului alege de unde provin numele noilor angajați. Agricultura locală stabilește câți candidați au condus tractoare mari: Terenurile arabile la scară largă se potrivesc hărților mari în stil nord-american, unde aveți cea mai mare nevoie de ele (cer salarii mai mari). Pensionarea fermierilor (dezactivată în mod implicit) permite fermierilor să se pensioneze și să-și predea ferma. Plata temporară a agenției stabilește costul unui angajat temporar de la agenție, ca multiplu al ratei de piață pentru abilitățile sale (1,5x în mod implicit). Cu Sistemul Avansat de Daune există și marjele obișnuite de reparații, pentru zonele de reparații și defecțiunile pe câmp." />
+		<text name="tc_help_settings_3" text="Stilul numelor stabilește de unde provin numele oamenilor. Agricultura locală stabilește câți candidați au condus tractoare mari: Terenurile arabile la scară largă se potrivesc hărților mari în stil nord-american, unde aveți cea mai mare nevoie de ele (cer salarii mai mari). Pensionarea fermierilor (dezactivată în mod implicit) permite fermierilor să se pensioneze și să-și predea ferma. Plata temporară a agenției stabilește costul unui angajat temporar de la agenție, ca multiplu al ratei de piață pentru abilitățile sale (1,5x în mod implicit). Cu Sistemul Avansat de Daune există și marjele obișnuite de reparații, pentru zonele de reparații și defecțiunile pe câmp." />
 		<text name="tc_help_settings_4_title" text="Doar pentru tine" />
 		<text name="tc_help_settings_4" text="Afișarea locurilor de parcare și barele de progres ale jobului sunt preferințele tale și nu sunt partajate. Ctrl+P se afișează sau se ascunde marcajele locurilor de parcare în orice moment. Culoarea cercurilor de pe hartă stabilește culoarea cercurilor joburilor tale." />
 		<text name="tc_help_settings_5_title" text="Consolă" />
@@ -3006,7 +3005,9 @@
 		<text name="tc_help_looks_2_title" text="Editarea unui lucrător" />
 		<text name="tc_help_looks_2" text="Gestionare, Editare nume și aspect redenumește un lucrător și deschide dulapul jocului pentru a schimba aspectul acestuia. Fermierii și oficialul local pot fi editați în același mod." />
 		<text name="tc_help_looks_3_title" text="Stil nume" />
-		<text name="tc_help_looks_3" text="Setarea Stil nume personal alege originea numelor noilor persoane: britanică, irlandeză, americană, franceză, germană, olandeză, scandinavă, spaniolă, italiană, poloneză, un amestec european sau un amestec al tuturor. Persoanele deja numite își păstrează numele." />
+		<text name="tc_help_looks_3" text="Stilul numelor stabilește de unde provin numele oamenilor: britanică, irlandeză, americană, franceză, germană, olandeză, scandinavă, spaniolă, italiană, poloneză, un amestec european sau un amestec al tuturor. Opțiunea Nume noi, chiar sub el în setări, dă tuturor un nume nou în acel stil (un singur jucător sau un administrator în multiplayer). În modul pentru un singur jucător, la fel face și stilul ales la crearea companiei." />
+		<text name="tc_help_looks_4_title" text="Propriile tale nume" />
+		<text name="tc_help_looks_4" text="Poți adăuga propriile stiluri de nume. În Documente, My Games, FarmingSimulator2025, modSettings, FS25_TheContractor, deschide folderul names și copiază folderul Example. Redenumește copia așa cum vrei să se numească stilul, apoi scrie numele tale în fișierul names.xml din ea, câte unul pe rând. Reîncarcă salvarea și alege stilul la setarea pentru stilul numelor. Fișierul README de acolo explică mai multe. În multiplayer se folosește folderul gazdei sau al serverului." />
 		<text name="tc_help_cat_money" text="Bani" />
 		<text name="tc_help_invoices_title" text="Facturi și plătitori întârziați" />
 		<text name="tc_help_invoices_1" text="Lucrările finalizate sunt facturate, iar clienții plătesc mai târziu: de obicei la timp, uneori cu întârziere și uneori niciodată. Fila Finanțe listează ce ți se datorează, când este scadent și ce este restant." />

@@ -11,10 +11,10 @@
 		<text name="tc_setting_randomEvents_off" text="Vypnuto" />
 		<text name="tc_setting_randomEvents_rare" text="Vzácné" />
 		<text name="tc_setting_randomEvents_normal" text="Normální" />
-		<text name="tc_setting_nameStyle" text="Styl jména zaměstnance" />
+		<text name="tc_setting_nameStyle" text="Styl jmen" />
 		<text name="tc_setting_adsWorkshopMargin" text="Marže v zóně opravy" />
 		<text name="tc_setting_adsFieldMargin" text="Marže u poruch na poli" />
-		<text name="tc_toolTip_nameStyle" text="Odkud pocházejí jména nových kandidátů na zaměstnání a administrátorů kanceláře. Evropský mix a smíšený styl vybírají pro každou osobu jiný styl. Zaměstnanci, které již máte, si ponechávají svá jména." />
+		<text name="tc_toolTip_nameStyle" text="Odkud pocházejí jména lidí: zaměstnanců, kandidátů, farmářů i všech ostatních. Mix evropských her a Smíšené vybírají pro každou osobu jiný styl. Lidé, kteří už jméno mají, si ho ponechají, pokud je níže nevylosujete znovu." />
 		<text name="tc_toolTip_adsWorkshopMargin" text="Vaše obvyklá marže na opravy a servis Advanced Damage System ve vašich opravárenských zónách, navíc k ceně nejlevnější opravy (díly a práce). Spolu s náklady tvoří tržní cenu, od které se odvíjejí vaše nabídky." />
 		<text name="tc_toolTip_adsFieldMargin" text="Vaše obvyklá marže na poruchy Advanced Damage System venku na poli, navíc k ceně nejlevnější opravy (díly a práce). Spolu s náklady tvoří tržní cenu, od které se odvíjejí vaše nabídky." />
 		<text name="tc_setting_farmerRetirements" text="Odchody farmářů do důchodu" />
@@ -313,12 +313,11 @@
 		<text name="tc_actions_createCompanyPrompt" text="Pojmenujte svou novou smluvní společnost (cena: %s):" />
 		<text name="tc_actions_defaultCompanyName" text="Smluvní společnost bez názvu" />
 		<text name="tc_actions_cannotAfford" text="V tuto chvíli si nemůžete dovolit založit společnost." />
-		<text name="tc_actions_welcomeIntro" text="%s je otevřena! Zde je návod, jak začít." />
-		<text name="tc_actions_welcomeTip_staff" text="Začněte tím, že si prohlédnete kandidáty na kartě Zaměstnanci a najmete několik pracovníků." />
-		<text name="tc_actions_welcomeTip_supplies" text="Zaměstnanci odebírají osivo, hnojivo, herbicid a naftu z vašich vlastních zásob, takže se vyplatí si zásoby naplánovat předem; karta Spotřební materiál ukazuje, co máte k dispozici." />
-		<text name="tc_actions_welcomeTip_overheads" text="Než se pustíte do práce, zkontrolujte Finance -&gt; Režijní náklady, abyste se ujistili, že jste pojištěni a máte potřebné krytí." />
-		<text name="tc_actions_welcomeTip_advertising" text="Pak si na kartě Přehled objednejte reklamu, aby se o vás vědělo." />
-		<text name="tc_actions_welcomeTip_jobs" text="Nabídky práce vám budou chodit do schránky a s rostoucí reputací budou následovat další." />
+		<text name="tc_createCompany_styleHint" text="Pro zaměstnance, farmáře i všechny ostatní. Později ho můžete změnit v nastavení hry." />
+		<text name="tc_nameReroll_title" text="Nová jména" />
+		<text name="tc_nameReroll_button" text="Vylosovat" />
+		<text name="tc_nameReroll_confirm" text="Dát všem nové jméno? Styl: %s. Přejmenují se všichni vaši zaměstnanci, kandidáti, agenturní pracovníci, farmáři i místní úředník, včetně těch, které jste pojmenovali sami. Změní se jen jména. Tuto akci nelze vrátit zpět." />
+		<text name="tc_nameReroll_done" text="Všichni mají nové jméno." />
 		<text name="tc_moneyType_companyCreation" text="Založení společnosti" />
 		<text name="finance_tcCompanyCreation" text="Založení společnosti" />
 		<text name="tc_reputationTier_unknownContractor" text="Neznámý dodavatel" />
@@ -2826,7 +2825,7 @@
 		<text name="tc_help_settings_2_title" text="Obchod" />
 		<text name="tc_help_settings_2" text="Sazba platu za práci se škáluje podle toho, co platí nové nabídky (100 % je 80 % smluvní odměny v základní hře); obchodní náklady, jako je pojištění, školení, reklamace a pokuty, se škálují s ní, ale odměna zaměstnanců nikoli. Pozdní/nezaplacené faktury zapínají nebo vypínají zákazníky, kteří platí pozdě. Náhodné události mohou být Normální, Vzácné nebo Mimo. Práce na poli provedená v určuje, jak velkou plochu pole musí práce pokrýt, aby se považovala za dokončenou (ve výchozím nastavení 98 %, jako smlouvy v základní hře)." />
 		<text name="tc_help_settings_3_title" text="Lidé" />
-		<text name="tc_help_settings_3" text="Styl jmen zaměstnanců vybírá, odkud pocházejí jména nových zaměstnanců. Místní zemědělství určuje, kolik kandidátů řídilo velké traktory: Velkoplošná orná půda se hodí pro velké mapy severoamerického stylu, kde je nejvíce potřebujete (žádají o vyšší plat). Odchod farmářů do důchodu (ve výchozím nastavení vypnuto) umožňuje farmářům odejít do důchodu a předat svou farmu dál. Plat dočasného zaměstnance agentury určuje, kolik stojí dočasný zaměstnanec z agentury, jako násobek tržní sazby za jejich dovednosti (ve výchozím nastavení 1,5x). S pokročilým systémem poškození jsou zde také vaše obvyklé opravné marže pro opravárenské zóny a poruchy polí." />
+		<text name="tc_help_settings_3" text="Styl jmen určuje, odkud pocházejí jména lidí. Místní zemědělství určuje, kolik kandidátů řídilo velké traktory: Velkoplošná orná půda se hodí pro velké mapy severoamerického stylu, kde je nejvíce potřebujete (žádají o vyšší plat). Odchod farmářů do důchodu (ve výchozím nastavení vypnuto) umožňuje farmářům odejít do důchodu a předat svou farmu dál. Plat dočasného zaměstnance agentury určuje, kolik stojí dočasný zaměstnanec z agentury, jako násobek tržní sazby za jejich dovednosti (ve výchozím nastavení 1,5x). S pokročilým systémem poškození jsou zde také vaše obvyklé opravné marže pro opravárenské zóny a poruchy polí." />
 		<text name="tc_help_settings_4_title" text="Jen pro vás" />
 		<text name="tc_help_settings_4" text="Zobrazení parkovacích míst a ukazatelů průběhu práce jsou vaše vlastní preference a nejsou sdíleny. Pravá klávesa Ctrl+P kdykoli zobrazí nebo skryje označení parkovacích míst. Barva kruhů na mapě určuje barvu kruhů vašich zakázek." />
 		<text name="tc_help_settings_5_title" text="Konzole" />
@@ -3006,7 +3005,9 @@
 		<text name="tc_help_looks_2_title" text="Úprava pracovníka" />
 		<text name="tc_help_looks_2" text="Možnost Spravovat, Upravit jméno a vzhled přejmenuje pracovníka a otevře herní šatník, kde můžete změnit jeho vzhled. Farmáře a místního úředníka lze upravovat stejným způsobem." />
 		<text name="tc_help_looks_3_title" text="Styl jména" />
-		<text name="tc_help_looks_3" text="Nastavení stylu jména zaměstnanců vybírá, odkud pocházejí jména nových osob: britská, irská, americká, francouzská, německá, holandská, skandinávská, španělská, italská, polská, evropská směs nebo směs všech. Lidé, kteří již byli jmenováni, si svá jména ponechají." />
+		<text name="tc_help_looks_3" text="Styl jmen určuje, odkud pocházejí jména lidí: britská, irská, americká, francouzská, německá, holandská, skandinávská, španělská, italská, polská, evropská směs nebo směs všech. Možnost Nová jména, která je v nastavení pod ním, dá všem nové jméno v tomto stylu (hra pro jednoho hráče, nebo správce ve hře více hráčů). Ve hře pro jednoho hráče to udělá i styl, který vyberete při zakládání společnosti." />
+		<text name="tc_help_looks_4_title" text="Vlastní jména" />
+		<text name="tc_help_looks_4" text="Můžete přidat vlastní styly jmen. Ve složce Dokumenty, My Games, FarmingSimulator2025, modSettings, FS25_TheContractor otevřete složku names a zkopírujte složku Example. Kopii přejmenujte podle toho, jak se má styl jmenovat, a do jejího souboru names.xml napište svá jména, každé na nový řádek. Znovu načtěte uloženou hru a vyberte styl v nastavení stylu jmen. Více vysvětluje tamní README. V multiplayeru se používá složka hostitele nebo serveru." />
 		<text name="tc_help_cat_money" text="Peníze" />
 		<text name="tc_help_invoices_title" text="Faktury a opoždění plátci" />
 		<text name="tc_help_invoices_1" text="Dokončené práce jsou fakturovány a zákazníci platí později: obvykle včas, někdy pozdě a občas nikdy. Na kartě Finance je uveden seznam vašich dluhů, kdy je to splatné a co je po splatnosti." />

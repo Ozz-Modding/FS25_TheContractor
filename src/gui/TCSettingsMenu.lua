@@ -34,6 +34,19 @@ function TCSettingsControls.onMenuOptionChanged(self, state, menuOption)
     g_client:getServerConnection():sendEvent(TCSettingsEvent.new())
 end
 
+function TCSettingsControls.onClickRerollNames()
+    TCNameReroll.askLocalPlayer()
+end
+
+-- Rows with a button, by the setting they go under: the control's key,
+-- its title and button texts and TCSettingsControls' callback. For the host
+-- or an admin only, as the settings are.
+TCSettingsMenu.BUTTONS = {
+    -- 240: everyone gets a new name in the style above.
+    nameStyle = { key = "rerollNames", titleKey = "tc_nameReroll_title", buttonKey = "tc_nameReroll_button",
+        callback = "onClickRerollNames" },
+}
+
 -- Sets a control's state from code. A BinaryOption moves its slider a step
 -- at a time from sliderState, and only while the page updates, so a state
 -- set with the menu closed (a toggle key, 086's Right Ctrl+P), or set twice
@@ -84,6 +97,9 @@ function TCSettingsMenu.inject()
     TCSettingsMenu.addSectionHeader(settingsPage, g_i18n:getText("tc_settings_header"))
     for _, id in ipairs(TheContractorSettings.ITEMS) do
         TCSettingsMenu.addOption(settingsPage, id)
+        if TCSettingsMenu.BUTTONS[id] ~= nil then
+            TCSettingsMenu.addButton(settingsPage, TCSettingsMenu.BUTTONS[id])
+        end
     end
     for _, id in ipairs(TheContractorSettings.LOCAL_ITEMS) do
         TCSettingsMenu.addOption(settingsPage, id)
@@ -150,7 +166,9 @@ function TCSettingsMenu.addOption(settingsPage, id)
     box.elements[2]:setText(g_i18n:getText("tc_setting_" .. id))
 
     local texts = {}
-    if definition.stringKeys ~= nil then
+    if definition.getTexts ~= nil then
+        texts = definition.getTexts()
+    elseif definition.stringKeys ~= nil then
         for i, key in ipairs(definition.stringKeys) do
             texts[i] = g_i18n:getText(key)
         end
@@ -166,6 +184,33 @@ function TCSettingsMenu.addOption(settingsPage, id)
     TCSettingsMenu.controls[id] = option
 end
 
+-- A row with a button, cloned from vanilla's Pause game row (as
+-- FS25_RealisticLivestock does). No row if the page has changed shape.
+function TCSettingsMenu.addButton(settingsPage, definition)
+    local original = settingsPage.buttonPauseGame
+    if original == nil or original.parent == nil or #original.parent.elements < 2 then
+        TCLog.warning("TheContractor: settings page's button row not found, %s not added", definition.key)
+        return
+    end
+
+    local box = original.parent:clone(settingsPage.gameSettingsLayout)
+    box.id = definition.key .. "Box"
+    local button, title = box.elements[1], box.elements[2]
+    button.id = definition.key
+    button.target = TCSettingsControls
+    button:setCallback("onClickCallback", definition.callback)
+    -- Over whichever of Pause and Unpause it was cloned as.
+    button:applyProfile("tc_settingsButton")
+    button:setText(g_i18n:getText(definition.buttonKey))
+    button.isAlwaysFocusedOnOpen = false
+    button.focused = false
+    title:setText(g_i18n:getText(definition.titleKey))
+
+    updateFocusIds(box)
+    table.insert(settingsPage.tcInjectedElements, box)
+    TCSettingsMenu.controls[definition.key] = button
+end
+
 -- Shows each control's current value, and disables it for anyone but the
 -- host or an admin (local items, 086, stay open to everyone).
 function TCSettingsMenu.refreshControls()
@@ -178,8 +223,19 @@ function TCSettingsMenu.refreshControls()
     for _, id in ipairs(TheContractorSettings.ITEMS) do
         local option = TCSettingsMenu.controls[id]
         if option ~= nil then
+            -- 241: a joining client gets the server's name styles after inject().
+            local definition = TheContractorSettings.DEFINITIONS[id]
+            if definition.getTexts ~= nil then
+                option:setTexts(definition.getTexts())
+            end
             TCSettingsMenu.setOptionState(option, TheContractorSettings.getValueIndex(id, settings:get(id)))
             option:setDisabled(not canChange)
+        end
+    end
+    for _, definition in pairs(TCSettingsMenu.BUTTONS) do
+        local button = TCSettingsMenu.controls[definition.key]
+        if button ~= nil then
+            button:setDisabled(not canChange)
         end
     end
     for _, id in ipairs(TheContractorSettings.LOCAL_ITEMS) do

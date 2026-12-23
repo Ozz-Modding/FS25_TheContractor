@@ -3,7 +3,7 @@
 -- savegame - not farm-scoped, unlike the rest of the mod.
 --
 -- Adding a setting: a DEFINITIONS entry (values + display strings, or
--- stringKeys for l10n keys, + default index), its id in ITEMS, and tc_setting_<id>/tc_toolTip_<id> l10n keys.
+-- stringKeys for l10n keys, or getTexts() for options that change, + default index), its id in ITEMS, and tc_setting_<id>/tc_toolTip_<id> l10n keys.
 -- Save/load, MP sync and the menu control all follow from ITEMS. Values are
 -- numbers or booleans.
 --
@@ -58,25 +58,68 @@ TheContractorSettings.DEFINITIONS.randomEvents = {
     default = 3
 }
 
--- Where new workers' and administrators' names come from (TCNames): one
--- style, or a mix. Saved as the option's number, so a new style goes on the
--- end of NAME_STYLES. Names already given never change.
+-- Where everyone's names come from (TCNames): one style, or a mix. Saved as
+-- the option's number, so a new style goes on the end of NAME_STYLES. Names
+-- already given change only when they're all re-rolled (240, TCNameReroll).
 TheContractorSettings.NAME_STYLES = {
     "british", "irish", "american", "french", "german", "dutch", "scandinavian", "spanish", "italian", "polish",
     "european", "all",
 }
-do
-    local values, stringKeys = {}, {}
-    for i, key in ipairs(TheContractorSettings.NAME_STYLES) do
-        values[i] = i
-        stringKeys[i] = "tc_nameStyle_" .. key
+TheContractorSettings.NUM_BUILT_IN_NAME_STYLES = #TheContractorSettings.NAME_STYLES
+TheContractorSettings.DEFINITIONS.nameStyle = {
+    values = {},
+    -- Not strings or stringKeys: the player's own styles come and go.
+    getTexts = function()
+        local texts = {}
+        for i, key in ipairs(TheContractorSettings.NAME_STYLES) do
+            texts[i] = TheContractorSettings.getNameStyleText(key)
+        end
+        return texts
+    end,
+    default = 1
+}
+
+-- 241: the player's own styles (TCCustomNames) follow the built-in ones, as
+-- this and their folder's name. Saved by that name, not the number.
+TheContractorSettings.CUSTOM_NAME_STYLE_PREFIX = "custom:"
+
+-- The folder name in a custom style's key, or nil for a built-in one.
+function TheContractorSettings.getCustomNameStyle(styleKey)
+    local prefix = TheContractorSettings.CUSTOM_NAME_STYLE_PREFIX
+    if styleKey ~= nil and styleKey:sub(1, #prefix) == prefix then
+        return styleKey:sub(#prefix + 1)
     end
-    TheContractorSettings.DEFINITIONS.nameStyle = {
-        values = values,
-        stringKeys = stringKeys,
-        default = 1
-    }
+    return nil
 end
+
+function TheContractorSettings.getNameStyleText(styleKey)
+    return TheContractorSettings.getCustomNameStyle(styleKey) or g_i18n:getText("tc_nameStyle_" .. styleKey)
+end
+
+function TheContractorSettings.getCustomNameStyles()
+    local names = {}
+    for i = TheContractorSettings.NUM_BUILT_IN_NAME_STYLES + 1, #TheContractorSettings.NAME_STYLES do
+        table.insert(names, TheContractorSettings.getCustomNameStyle(TheContractorSettings.NAME_STYLES[i]))
+    end
+    return names
+end
+
+-- Replaces the custom styles on offer with these folder names, in order.
+function TheContractorSettings.setCustomNameStyles(names)
+    local styles = TheContractorSettings.NAME_STYLES
+    for i = #styles, TheContractorSettings.NUM_BUILT_IN_NAME_STYLES + 1, -1 do
+        styles[i] = nil
+    end
+    for _, name in ipairs(names) do
+        table.insert(styles, TheContractorSettings.CUSTOM_NAME_STYLE_PREFIX .. name)
+    end
+    local values = {}
+    for i = 1, #styles do
+        values[i] = i
+    end
+    TheContractorSettings.DEFINITIONS.nameStyle.values = values
+end
+TheContractorSettings.setCustomNameStyles({})
 
 -- 100/102: the benchmark margin over a repair contract's cost (the cheapest
 -- fix's parts and labour): one for jobs in a repair zone, one for 101's
@@ -410,7 +453,11 @@ function TheContractorSettings:set(id, value)
     if definition == nil then
         return
     end
-    self.values[id] = definition.values[TheContractorSettings.getValueIndex(id, value)]
+    local newValue = definition.values[TheContractorSettings.getValueIndex(id, value)]
+    if id == "nameStyle" and newValue ~= self.values[id] then
+        self.missingNameStyle = nil
+    end
+    self.values[id] = newValue
 end
 
 -- The local player may change settings: the host, or an admin client.
@@ -535,6 +582,28 @@ function TheContractorSettings:loadFromXMLFile(xmlFile)
             end
         end
     end
+    self:loadCustomNameStyle(xmlFile)
+end
+
+-- 241: a custom style is found by its folder's name. With the folder gone
+-- the names are the default style's, and the name's kept (and saved) until
+-- another style's picked, in case the folder comes back.
+function TheContractorSettings:loadCustomNameStyle(xmlFile)
+    local name = getXMLString(xmlFile, TheContractor.SaveKey .. ".settings.nameStyle#custom")
+    if name == nil then
+        return
+    end
+    for i, key in ipairs(TheContractorSettings.NAME_STYLES) do
+        local customName = TheContractorSettings.getCustomNameStyle(key)
+        if customName ~= nil and customName:lower() == name:lower() then
+            self:set("nameStyle", i)
+            return
+        end
+    end
+    self:set("nameStyle", TheContractorSettings.getDefaultValue("nameStyle"))
+    self.missingNameStyle = name
+    TCLog.warning("The Contractor: this save's name style '%s' isn't in the names folder (or can't be used), so new names are British",
+        name)
 end
 
 function TheContractorSettings:saveToXmlFile(xmlFile)
@@ -547,12 +616,29 @@ function TheContractorSettings:saveToXmlFile(xmlFile)
             setXMLFloat(xmlFile, key, value)
         end
     end
+    local customName = TheContractorSettings.getCustomNameStyle(self:getNameStyle()) or self.missingNameStyle
+    if customName ~= nil then
+        local key = TheContractor.SaveKey .. ".settings.nameStyle"
+        setXMLFloat(xmlFile, key .. "#value", TheContractorSettings.getDefaultValue("nameStyle"))
+        setXMLString(xmlFile, key .. "#custom", customName)
+    end
 end
 
 function TheContractorSettings:writeInitialClientState(streamId, connection)
+    -- Before the values: the nameStyle's number can be one of these.
+    local customNames = TheContractorSettings.getCustomNameStyles()
+    streamWriteInt32(streamId, #customNames)
+    for _, name in ipairs(customNames) do
+        streamWriteString(streamId, name)
+    end
     TheContractorSettings.writeValues(streamId, self.values)
 end
 
 function TheContractorSettings:readInitialClientState(streamId, connection)
+    local customNames = {}
+    for _ = 1, streamReadInt32(streamId) do
+        table.insert(customNames, streamReadString(streamId))
+    end
+    TheContractorSettings.setCustomNameStyles(customNames)
     self:applyValues(TheContractorSettings.readValues(streamId))
 end

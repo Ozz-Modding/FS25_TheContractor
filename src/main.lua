@@ -76,6 +76,7 @@ source(TheContractor.dir .. "src/util/TCCalendar.lua")
 source(TheContractor.dir .. "src/util/TCCalendarChange.lua")
 source(TheContractor.dir .. "src/util/TCCalendarHistory.lua")
 source(TheContractor.dir .. "src/util/TCSignImages.lua")
+source(TheContractor.dir .. "src/util/TCCustomNames.lua")
 source(TheContractor.dir .. "src/util/TCCompanyLogo.lua")
 -- Now, not in loadMap: the signs' store items list signs/ before the map
 -- loads, so the examples have to be there already.
@@ -84,6 +85,7 @@ source(TheContractor.dir .. "src/util/TCConsole.lua")
 source(TheContractor.dir .. "src/util/TCWorkerAppearance.lua")
 source(TheContractor.dir .. "src/util/TCFaceAges.lua")
 source(TheContractor.dir .. "src/util/TCNames.lua")
+source(TheContractor.dir .. "src/util/TCNameReroll.lua")
 source(TheContractor.dir .. "src/util/TCAINotifications.lua")
 source(TheContractor.dir .. "src/util/TCAIRestart.lua")
 source(TheContractor.dir .. "src/util/TCAICourseResume.lua")
@@ -173,6 +175,7 @@ source(TheContractor.dir .. "src/gui/TCBaleSupplyDialog.lua")
 source(TheContractor.dir .. "src/gui/TCDriverPickerDialog.lua")
 source(TheContractor.dir .. "src/gui/TCWardrobe.lua")
 source(TheContractor.dir .. "src/gui/TCEditPersonDialog.lua")
+source(TheContractor.dir .. "src/gui/TCCreateCompanyDialog.lua")
 source(TheContractor.dir .. "src/gui/TCParkingSlotDialog.lua")
 source(TheContractor.dir .. "src/gui/TCJobDetailsDialog.lua")
 source(TheContractor.dir .. "src/gui/TCQuoteDialog.lua")
@@ -380,6 +383,7 @@ source(TheContractor.dir .. "src/events/TCFarmersEvent.lua")
 source(TheContractor.dir .. "src/events/TCFarmerLandEvent.lua")
 source(TheContractor.dir .. "src/events/TCFarmerRetiredEvent.lua")
 source(TheContractor.dir .. "src/events/TCEditPersonEvent.lua")
+source(TheContractor.dir .. "src/events/TCRerollNamesEvent.lua")
 source(TheContractor.dir .. "src/events/TCFarmerFleetEvent.lua")
 source(TheContractor.dir .. "src/events/TCFarmerFleetStatusEvent.lua")
 source(TheContractor.dir .. "src/events/TCGoodwillEvent.lua")
@@ -436,6 +440,8 @@ function TheContractor:loadMap()
     g_currentMission.TheContractor = self
     self.hasResolvedSavedVehicles = false
 
+    -- 241: the player's own name styles, options of a setting.
+    TCCustomNames.load()
     self.Settings = TheContractorSettings.new()
     -- 086: this machine's own display settings.
     self.Settings:loadLocalFile()
@@ -719,6 +725,8 @@ function TheContractor:loadMap()
     TCBaleSupplyDialog.register()
     TCDriverPickerDialog.register()
     TCEditPersonDialog.register()
+    -- 240: creating the company, with a guide to the mod.
+    TCCreateCompanyDialog.register()
     -- 086: parking slot filters, set from a prompt standing in the slot.
     TCParkingSlotDialog.register()
     -- 093: the Jobs tab's Job details.

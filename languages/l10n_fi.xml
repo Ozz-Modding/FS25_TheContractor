@@ -11,10 +11,10 @@
 		<text name="tc_setting_randomEvents_off" text="Pois päältä" />
 		<text name="tc_setting_randomEvents_rare" text="Harvinainen" />
 		<text name="tc_setting_randomEvents_normal" text="Normaali" />
-		<text name="tc_setting_nameStyle" text="Henkilökunnan nimityyli" />
+		<text name="tc_setting_nameStyle" text="Nimityyli" />
 		<text name="tc_setting_adsWorkshopMargin" text="Korjausalueen kate" />
 		<text name="tc_setting_adsFieldMargin" text="Pellolla rikkoutumisten kate" />
-		<text name="tc_toolTip_nameStyle" text="Mistä uusien työpaikanhakijoiden ja toimiston hallintovirkamiesten nimet tulevat. Eurooppalainen sekoitus ja Mixed valitsevat jokaiselle henkilölle eri tyylin. Jo olemassa oleva henkilökunta pitää nimensä." />
+		<text name="tc_toolTip_nameStyle" text="Mistä ihmisten nimet tulevat: henkilökunnan, hakijoiden, viljelijöiden ja kaikkien muiden. Eurooppalainen sekoitus ja Sekoitus valitsevat jokaiselle henkilölle eri tyylin. Jo nimetyt pitävät nimensä, ellet arvo nimiä uudelleen alta." />
 		<text name="tc_toolTip_adsWorkshopMargin" text="Tavallinen katteesi Advanced Damage System -korjauksissa ja -huolloissa korjausalueillasi halvimman korjauksen kulujen (osat ja työ) päälle. Kulujen kanssa se muodostaa markkinahinnan, josta tarjouksesi lähtevät." />
 		<text name="tc_toolTip_adsFieldMargin" text="Tavallinen katteesi Advanced Damage System -rikoissa pellolla halvimman korjauksen kulujen (osat ja työ) päälle. Kulujen kanssa se muodostaa markkinahinnan, josta tarjouksesi lähtevät." />
 		<text name="tc_setting_farmerRetirements" text="Viljelijöiden eläkkeelle jääminen" />
@@ -313,12 +313,11 @@
 		<text name="tc_actions_createCompanyPrompt" text="Nimeä uusi urakointiyrityksesi (hinta: %s):" />
 		<text name="tc_actions_defaultCompanyName" text="Nimetön urakointiyhtiö" />
 		<text name="tc_actions_cannotAfford" text="Et pysty perustamaan yritystä juuri nyt." />
-		<text name="tc_actions_welcomeIntro" text="%s on avoinna! Näin saat homman käyntiin." />
-		<text name="tc_actions_welcomeTip_staff" text="Aloita katsomalla Henkilöstö-välilehden ehdokkaita ja palkkaamalla muutama työntekijä." />
-		<text name="tc_actions_welcomeTip_supplies" text="Työpaikat ottavat siemenensä, lannoitteensa, rikkakasvien torjunta-aineensa ja dieselin omasta varastostasi, joten kannattaa suunnitella tarvikkeesi etukäteen; Tarvikkeet-välilehti näyttää, mitä sinulla on." />
-		<text name="tc_actions_welcomeTip_overheads" text="Ennen kuin otat töitä, tarkista Talous -&gt; Yleiskulut varmistaaksesi, että sinulla on vakuutus ja tarvitsemasi vakuutusturva." />
-		<text name="tc_actions_welcomeTip_advertising" text="Osta sitten mainontaa Yleiskatsaus-välilehdeltä, jotta nimesi tulee tunnetuksi." />
-		<text name="tc_actions_welcomeTip_jobs" text="Työtarjouksia saapuu sähköpostiisi, ja lisää seuraa maineesi kasvaessa." />
+		<text name="tc_createCompany_styleHint" text="Henkilökunnalle, viljelijöille ja kaikille muille. Voit vaihtaa sen myöhemmin pelin asetuksista." />
+		<text name="tc_nameReroll_title" text="Arvo nimet uudelleen" />
+		<text name="tc_nameReroll_button" text="Arvo" />
+		<text name="tc_nameReroll_confirm" text="Annetaanko kaikille uusi nimi? Tyyli: %s. Henkilökuntasi, hakijat, vuokratyöntekijät, viljelijät ja paikallinen virkamies nimetään uudelleen, myös itse nimeämäsi. Vain nimet muuttuvat. Tätä ei voi kumota." />
+		<text name="tc_nameReroll_done" text="Kaikilla on uusi nimi." />
 		<text name="tc_moneyType_companyCreation" text="Yrityksen perustaminen" />
 		<text name="finance_tcCompanyCreation" text="Yrityksen perustaminen" />
 		<text name="tc_reputationTier_unknownContractor" text="Tuntematon urakoitsija" />
@@ -2826,7 +2825,7 @@
 		<text name="tc_help_settings_2_title" text="Liiketoiminta" />
 		<text name="tc_help_settings_2" text="Työn palkkaprosentti skaalaa uusien tarjousten palkkaa (100 % on 80 % peruspelin sopimuspalkasta); liiketoiminnan kulut, kuten vakuutukset, koulutus, korvausvaatimukset ja sakot, skaalautuvat sen mukana, mutta henkilökunnan palkka ei skaalaudu. Myöhässä/maksamatta jääneet laskut kytkevät myöhässä maksavat asiakkaat päälle tai pois päältä. Satunnaiset tapahtumat voivat olla Normaali, Harvinainen tai Pois päältä. Tehty peltotyö määrittää, kuinka suuri osa pellosta työn on katettava, jotta se lasketaan valmiiksi (oletuksena 98 %, kuten peruspelin sopimuksissa)." />
 		<text name="tc_help_settings_3_title" text="Ihmiset" />
-		<text name="tc_help_settings_3" text="Henkilökunnan nimityyli valitsee uusien henkilökunnan nimien alkuperän. Paikallinen maatalous määrittää, kuinka moni ehdokas on ajanut suuria traktoreita: Laajamittainen pelto sopii suurille pohjoisamerikkalaisille kartoille, joissa niitä eniten tarvitaan (he pyytävät enemmän palkkaa). Viljelijöiden eläkkeelle jääminen (oletusarvoisesti pois päältä) antaa viljelijöille mahdollisuuden jäädä eläkkeelle ja luovuttaa tilansa eteenpäin. Välitystoimiston maksama välitystoimiston tarjoama välitystyö maksaa taitojensa markkinahinnan kerrannaisena (oletusarvoisesti 1,5-kertainen). Edistyneessä vahinkojärjestelmässä on myös tavalliset korjauskatteet korjausalueille ja peltojen erittelyille." />
+		<text name="tc_help_settings_3" text="Nimityyli määrää, mistä ihmisten nimet tulevat. Paikallinen maatalous määrittää, kuinka moni ehdokas on ajanut suuria traktoreita: Laajamittainen pelto sopii suurille pohjoisamerikkalaisille kartoille, joissa niitä eniten tarvitaan (he pyytävät enemmän palkkaa). Viljelijöiden eläkkeelle jääminen (oletusarvoisesti pois päältä) antaa viljelijöille mahdollisuuden jäädä eläkkeelle ja luovuttaa tilansa eteenpäin. Välitystoimiston maksama välitystoimiston tarjoama välitystyö maksaa taitojensa markkinahinnan kerrannaisena (oletusarvoisesti 1,5-kertainen). Edistyneessä vahinkojärjestelmässä on myös tavalliset korjauskatteet korjausalueille ja peltojen erittelyille." />
 		<text name="tc_help_settings_4_title" text="Vain sinulle" />
 		<text name="tc_help_settings_4" text="Näytä pysäköintipaikat ja työn edistymispalkit ovat omia asetuksiasi, eikä niitä jaeta. Oikea Ctrl+P näyttää tai piilottaa pysäköintipaikkojen merkinnät milloin tahansa. Karttaympyröiden väri määrää töidesi ympyröiden värin kartalla." />
 		<text name="tc_help_settings_5_title" text="Konsoli" />
@@ -3006,7 +3005,9 @@
 		<text name="tc_help_looks_2_title" text="Työntekijän muokkaaminen" />
 		<text name="tc_help_looks_2" text="Hallitse, Muokkaa nimeä ja ulkonäköä nimeää työntekijän uudelleen ja avaa pelin vaatekaapin, jolla voi muuttaa hänen ulkonäköään. Maanviljelijöitä ja paikallisia virkamiehiä voidaan muokata samalla tavalla." />
 		<text name="tc_help_looks_3_title" text="Nimen tyyli" />
-		<text name="tc_help_looks_3" text="Henkilökunnan nimityyli -asetus valitsee, mistä uusien ihmisten nimet tulevat: brittiläinen, irlantilainen, amerikkalainen, ranskalainen, saksalainen, hollantilainen, skandinaavinen, espanjalainen, italialainen, puolalainen, eurooppalainen sekoitus tai kaikkien sekoitus. Jo nimetyt ihmiset säilyttävät nimensä." />
+		<text name="tc_help_looks_3" text="Nimityyli määrää, mistä ihmisten nimet tulevat: brittiläinen, irlantilainen, amerikkalainen, ranskalainen, saksalainen, hollantilainen, skandinaavinen, espanjalainen, italialainen, puolalainen, eurooppalainen sekoitus tai kaikkien sekoitus. Arvo nimet uudelleen, heti sen alla asetuksissa, antaa kaikille uuden nimen siinä tyylissä (yksinpeli tai ylläpitäjä moninpelissä). Yksinpelissä saman tekee tyyli, jonka valitset yritystä luodessasi." />
+		<text name="tc_help_looks_4_title" text="Omat nimet" />
+		<text name="tc_help_looks_4" text="Voit lisätä omia nimityylejä. Avaa names-kansio kohdassa Tiedostot, My Games, FarmingSimulator2025, modSettings, FS25_TheContractor ja kopioi Example-kansio. Nimeä kopio sen mukaan, miksi haluat tyyliä kutsuttavan, ja kirjoita nimesi sen names.xml-tiedostoon, yksi riviä kohti. Lataa tallennus uudelleen ja valitse tyyli nimityyliasetuksesta. Kansion README kertoo lisää. Moninpelissä käytetään isännän tai palvelimen kansiota." />
 		<text name="tc_help_cat_money" text="Raha" />
 		<text name="tc_help_invoices_title" text="Laskut ja myöhästyneet maksajat" />
 		<text name="tc_help_invoices_1" text="Valmiit työt laskutetaan, ja asiakkaat maksavat myöhemmin: yleensä ajallaan, joskus myöhässä ja silloin tällöin ei koskaan. Talous-välilehti listaa, mitä sinulle on velkaa, milloin se erääntyy ja mikä on erääntynyt." />

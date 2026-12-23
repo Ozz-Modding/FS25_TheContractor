@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<!-- Creating a company (240), see TCCreateCompanyDialog.lua. The canvas is
+     centred in the content container; everything in it is anchorTopLeft
+     (the panel kit's profiles), so positions are offsets from its top-left.
+     Name and name style on top, then the guide: sections on the left, the
+     highlighted one's four blocks on the right, 114px apart (a title and
+     five lines of text). -->
+<GUI onOpen="onOpen" onClose="onClose" onCreate="onCreate">
+    <GuiElement profile="newLayer"/>
+    <Bitmap profile="dialogFullscreenBg" id="dialogBg"/>
+    <GuiElement profile="fs25_dialogBg" id="dialogElement" size="1240px 830px">
+        <ThreePartBitmap profile="fs25_dialogBgMiddle"/>
+        <ThreePartBitmap profile="fs25_dialogBgTop"/>
+        <ThreePartBitmap profile="fs25_dialogBgBottom"/>
+        <GuiElement profile="fs25_dialogContentContainer">
+
+            <Text profile="fs25_dialogTitle" id="dialogTitleElement" position="0px -30px" text="$l10n_tc_actions_createButton"/>
+
+            <GuiElement profile="tc_createCompanyCanvas" position="0px -76px">
+                <Text profile="tc_createCompanyLabel" id="nameLabel" position="0px 0px" text=""/>
+                <TextInput profile="tc_createCompanyNameInput" id="nameInput" position="0px -28px" maxCharacters="30"
+                    onEnterPressed="onEnterPressed" onEscPressed="onEscPressed" enterWhenClickOutside="false"
+                    imeTitle="" imeDescription="" imePlaceholder="">
+                    <ThreePartBitmap profile="fs25_textInputBg"/>
+                </TextInput>
+
+                <Text profile="tc_createCompanyLabel" id="styleLabel" position="600px 0px" text="$l10n_tc_setting_nameStyle"/>
+                <MultiTextOption profile="tc_createCompanyPicker" id="styleOption" position="600px -32px">
+                    <Text profile="fs25_multiTextOptionText" width="400px" name="text"/>
+                </MultiTextOption>
+                <Text profile="tc_createCompanyHint" id="styleHint" position="600px -76px" text="$l10n_tc_createCompany_styleHint"/>
+
+                <SmoothList id="sectionList" profile="tc_createCompanyList" position="0px -124px" size="284px 280px">
+                    <ListItem profile="tc_tableListItem">
+                        <RoundCorner profile="tc_tableRowSurface"/>
+                        <Bitmap profile="tc_tableRowAccent"/>
+                        <Text profile="tc_listRowCellLeft" position="14px 0px" size="262px 32px" name="title"/>
+                    </ListItem>
+                </SmoothList>
+
+                <RoundCorner profile="tc_panel" position="300px -124px" size="860px 516px">
+                    <Text profile="tc_panelHeading" id="guideHeading" position="20px -12px" size="820px 32px" text=""/>
+                    <Text profile="tc_createCompanyBlockTitle" id="guideTitle1" position="20px -54px" text=""/>
+                    <Text profile="tc_createCompanyBlockText" id="guideText1" position="20px -77px" text=""/>
+                    <Text profile="tc_createCompanyBlockTitle" id="guideTitle2" position="20px -168px" text=""/>
+                    <Text profile="tc_createCompanyBlockText" id="guideText2" position="20px -191px" text=""/>
+                    <Text profile="tc_createCompanyBlockTitle" id="guideTitle3" position="20px -282px" text=""/>
+                    <Text profile="tc_createCompanyBlockText" id="guideText3" position="20px -305px" text=""/>
+                    <Text profile="tc_createCompanyBlockTitle" id="guideTitle4" position="20px -396px" text=""/>
+                    <Text profile="tc_createCompanyBlockText" id="guideText4" position="20px -419px" text=""/>
+                </RoundCorner>
+            </GuiElement>
+        </GuiElement>
+
+        <BoxLayout profile="fs25_dialogButtonBox">
+            <Button profile="buttonOK" text="$l10n_tc_actions_createButton" onClick="onClickOk" id="createButton"/>
+            <Bitmap profile="fs25_dialogButtonBoxSeparator"/>
+            <Button profile="buttonBack" text="$l10n_button_back" onClick="onClickBack" id="backButton"/>
+        </BoxLayout>
+    </GuiElement>
+</GUI>

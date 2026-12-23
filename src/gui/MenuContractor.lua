@@ -9742,47 +9742,11 @@ function MenuContractor:onClickCreateCompany()
         return
     end
 
-    local dialogPrompt = string.format(g_i18n:getText("tc_actions_createCompanyPrompt"),
-        g_i18n:formatMoney(TheContractorCompany.getCreationCost(), 0, true, true))
-
-    TextInputDialog.show(function(target, text, clickOk)
-        if not clickOk then
-            return
-        end
-
-        local name = text
-        if name == nil or name == "" then
-            name = g_i18n:getText("tc_actions_defaultCompanyName")
-        end
-
-        g_client:getServerConnection():sendEvent(TCCreateCompanyEvent.new(farmId, name))
+    -- 240: the name, the name style and a guide to the mod.
+    TCCreateCompanyDialog.show(farmId, function(target)
         target:refreshCompanyState()
         target:setMenuButtonInfoDirty()
-        target:showCompanyWelcome(name)
-    end, self, "", dialogPrompt, dialogPrompt, 30, g_i18n:getText("tc_actions_createButton"))
-end
-
--- Getting-started tips shown once the company's been named, as paragraphs of
--- running prose: each inner list is one paragraph, its tips joined by spaces.
--- Each tip is its own l10n key so they can be reworded or regrouped without
--- touching layout.
-MenuContractor.WELCOME_PARAGRAPHS = {
-    { "tc_actions_welcomeTip_staff", "tc_actions_welcomeTip_supplies" },
-    { "tc_actions_welcomeTip_overheads", "tc_actions_welcomeTip_advertising" },
-    { "tc_actions_welcomeTip_jobs" },
-}
-
-function MenuContractor:showCompanyWelcome(name)
-    local paragraphs = { string.format(g_i18n:getText("tc_actions_welcomeIntro"), name) }
-    for _, keys in ipairs(MenuContractor.WELCOME_PARAGRAPHS) do
-        local sentences = {}
-        for _, key in ipairs(keys) do
-            table.insert(sentences, g_i18n:getText(key))
-        end
-        table.insert(paragraphs, table.concat(sentences, " "))
-    end
-
-    InfoDialog.show(table.concat(paragraphs, "\n\n"))
+    end, self)
 end
 
 -- Auction (138) --------------------------------------------------------------

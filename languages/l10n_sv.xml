@@ -11,10 +11,10 @@
 		<text name="tc_setting_randomEvents_off" text="Av" />
 		<text name="tc_setting_randomEvents_rare" text="Sällsynt" />
 		<text name="tc_setting_randomEvents_normal" text="Normal" />
-		<text name="tc_setting_nameStyle" text="Stil för personalnamn" />
+		<text name="tc_setting_nameStyle" text="Namnstil" />
 		<text name="tc_setting_adsWorkshopMargin" text="Marginal för reparationszon" />
 		<text name="tc_setting_adsFieldMargin" text="Marginal för haverier i fält" />
-		<text name="tc_toolTip_nameStyle" text="Varifrån namnen på nya jobbkandidater och kontorsadministratörer kommer. Europeisk mix och Mix väljer en annan stil för varje person. Personal du redan har behåller sina namn." />
+		<text name="tc_toolTip_nameStyle" text="Var människors namn kommer ifrån: personal, kandidater, bönder och alla andra. Europeisk mix och Blandad väljer en egen stil för varje person. De som redan har ett namn behåller det, om du inte ger alla nya namn nedan." />
 		<text name="tc_toolTip_adsWorkshopMargin" text="Din vanliga marginal på reparationer och service med Advanced Damage System i dina reparationszoner, utöver vad den billigaste lagningen kostar (delar och arbete). Med kostnaden blir det marknadspriset, som dina offerter utgår från." />
 		<text name="tc_toolTip_adsFieldMargin" text="Din vanliga marginal på haverier med Advanced Damage System ute på fältet, utöver vad den billigaste lagningen kostar (delar och arbete). Med kostnaden blir det marknadspriset, som dina offerter utgår från." />
 		<text name="tc_setting_farmerRetirements" text="Bondepensioneringar" />
@@ -313,12 +313,11 @@
 		<text name="tc_actions_createCompanyPrompt" text="Namnge ditt nya entreprenadföretag (kostnad: %s):" />
 		<text name="tc_actions_defaultCompanyName" text="Namnlöst entreprenadföretag" />
 		<text name="tc_actions_cannotAfford" text="Du har inte råd att starta ett företag just nu." />
-		<text name="tc_actions_welcomeIntro" text="%s är öppet! Så här får du igång saker och ting." />
-		<text name="tc_actions_welcomeTip_staff" text="Börja med att titta igenom kandidaterna på fliken Personal och anställ några arbetare." />
-		<text name="tc_actions_welcomeTip_supplies" text="Jobb hämtar utsäde, gödningsmedel, herbicider och diesel från ditt eget lager, så det lönar sig att planera dina förnödenheter i förväg; fliken Förnödenheter visar vad du har." />
-		<text name="tc_actions_welcomeTip_overheads" text="Innan du börjar arbeta, kontrollera Ekonomi -&gt; Omkostnader för att se till att du är försäkrad och har den täckning du behöver." />
-		<text name="tc_actions_welcomeTip_advertising" text="Köp sedan annonsering från fliken Översikt för att göra ditt namn känt." />
-		<text name="tc_actions_welcomeTip_jobs" text="Jobberbjudanden kommer att dyka upp i din inkorg, och fler kommer att följa allt eftersom ditt rykte växer." />
+		<text name="tc_createCompany_styleHint" text="För personal, bönder och alla andra. Du kan ändra den senare i spelets inställningar." />
+		<text name="tc_nameReroll_title" text="Nya namn" />
+		<text name="tc_nameReroll_button" text="Ge nya namn" />
+		<text name="tc_nameReroll_confirm" text="Ge alla ett nytt namn? Stil: %s. Din personal, kandidater, inhyrd personal, bönder och den lokala tjänstemannen får alla nya namn, även de du själv har döpt. Bara namnen ändras. Det går inte att ångra." />
+		<text name="tc_nameReroll_done" text="Alla har fått ett nytt namn." />
 		<text name="tc_moneyType_companyCreation" text="Företagsbildning" />
 		<text name="finance_tcCompanyCreation" text="Företagsbildning" />
 		<text name="tc_reputationTier_unknownContractor" text="Okänd entreprenör" />
@@ -2826,7 +2825,7 @@
 		<text name="tc_help_settings_2_title" text="Företag" />
 		<text name="tc_help_settings_2" text="Jobblön skalar vad nya erbjudanden betalar (100 % är 80 % av grundspelets kontraktslön); företagskostnader som försäkring, utbildning, skadeanspråk och böter skalas med det, men personallön gör det inte. Sena/obetalda fakturor slår på eller av kunder som betalar sent. Slumpmässiga händelser kan vara Normal, Sällsynt eller Av. Fältarbete utfört på anger hur mycket av ett fält ett jobb måste täcka för att räknas som avslutat (98 % som standard, som grundspelskontrakt)." />
 		<text name="tc_help_settings_3_title" text="Personer" />
-		<text name="tc_help_settings_3" text="Personalnamnsstilen väljer var nya anställdas namn kommer ifrån. Lokalt jordbruk anger hur många kandidater som har kört stora traktorer: Storskalig åkerbruk passar stora nordamerikanska kartor, där du behöver dem som mest (de begär mer lön). Bondepensioneringar (avstängda som standard) låter bönder gå i pension och lämna över sina gårdar. Bemanningslön anger vad en bemanningsanställd från agenturen kostar, som en multipel av marknadspriset för deras färdigheter (1,5x som standard). Med Advanced Damage System finns det också dina vanliga reparationsmarginaler för reparationszoner och fälthaverier." />
+		<text name="tc_help_settings_3" text="Namnstilen bestämmer var människors namn kommer ifrån. Lokalt jordbruk anger hur många kandidater som har kört stora traktorer: Storskalig åkerbruk passar stora nordamerikanska kartor, där du behöver dem som mest (de begär mer lön). Bondepensioneringar (avstängda som standard) låter bönder gå i pension och lämna över sina gårdar. Bemanningslön anger vad en bemanningsanställd från agenturen kostar, som en multipel av marknadspriset för deras färdigheter (1,5x som standard). Med Advanced Damage System finns det också dina vanliga reparationsmarginaler för reparationszoner och fälthaverier." />
 		<text name="tc_help_settings_4_title" text="Bara för dig" />
 		<text name="tc_help_settings_4" text="Visa parkeringsplatser och jobbförloppsindikatorer är dina egna preferenser och delas inte. Höger Ctrl+P visar eller döljer parkeringsplatsmarkeringarna när som helst. Färg på kartcirklar bestämmer färgen på dina jobbs cirklar på kartan." />
 		<text name="tc_help_settings_5_title" text="Konsol" />
@@ -3006,7 +3005,9 @@
 		<text name="tc_help_looks_2_title" text="Redigera en arbetare" />
 		<text name="tc_help_looks_2" text="Hantera, Redigera namn och utseende byter namn på en arbetare och öppnar spelets garderob för att ändra hur de ser ut. Bönder och den lokala tjänstemannen kan redigeras på samma sätt." />
 		<text name="tc_help_looks_3_title" text="Namnstil" />
-		<text name="tc_help_looks_3" text="Inställningen för personalnamnstil väljer var nya personers namn kommer ifrån: brittiskt, irländskt, amerikanskt, franskt, tyskt, holländskt, skandinaviskt, spanskt, italienskt, polskt, en europeisk blandning eller en blandning av alla. Personer som redan är namngivna behåller sina namn." />
+		<text name="tc_help_looks_3" text="Namnstilen bestämmer var människors namn kommer ifrån: brittiskt, irländskt, amerikanskt, franskt, tyskt, holländskt, skandinaviskt, spanskt, italienskt, polskt, en europeisk blandning eller en blandning av alla. Nya namn, precis under i inställningarna, ger alla ett nytt namn i den stilen (enspelarläge, eller en administratör i flerspelarläge). I enspelarläge gör även stilen du väljer när du skapar företaget det." />
+		<text name="tc_help_looks_4_title" text="Dina egna namn" />
+		<text name="tc_help_looks_4" text="Du kan lägga till egna namnstilar. Öppna mappen names i Dokument, My Games, FarmingSimulator2025, modSettings, FS25_TheContractor och kopiera mappen Example. Döp om kopian till det du vill att stilen ska heta och skriv dina namn i dess names.xml, ett per rad. Ladda om sparfilen och välj stilen under Namnstil. README-filen där förklarar mer. I flerspelarläge används värdens eller serverns mapp." />
 		<text name="tc_help_cat_money" text="Pengar" />
 		<text name="tc_help_invoices_title" text="Fakturor och sena betalare" />
 		<text name="tc_help_invoices_1" text="Avslutade jobb faktureras, och kunder betalar senare: vanligtvis i tid, ibland sent, och då och då aldrig. Fliken Ekonomi listar vad du är skyldig, när det förfaller och vad som är försenat." />

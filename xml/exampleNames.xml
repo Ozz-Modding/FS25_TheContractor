@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<!--
+    An example set of names for The Contractor. The mod rewrites this file on
+    every load and never uses the Example folder itself, so don't edit it here:
+    1. Copy the whole Example folder.
+    2. Rename the copy. Its name is what the Name style setting shows.
+    3. Replace the names in the copy's names.xml, one per line, and save. Leave the
+       <![CDATA[ and ]]> around each list as they are.
+    4. Reload your save and pick the style in the settings.
+    The README.txt two folders up has more help.
+-->
+<names>
+    <male><![CDATA[
+Arthur
+Barnaby
+Cedric
+Edmund
+Humphrey
+Mortimer
+Percival
+Rupert
+Wilfred
+]]></male>
+    <female><![CDATA[
+Agatha
+Beatrix
+Cordelia
+Dorothea
+Henrietta
+Matilda
+Ottoline
+Rosalind
+Winifred
+]]></female>
+    <surnames><![CDATA[
+Appleyard
+Barleycorn
+Copperfield
+Haystack
+Hedgerow
+Mudworthy
+Oakenshaw
+Ploughman
+Thistlewood
+Wheatley
+]]></surnames>
+</names>

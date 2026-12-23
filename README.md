@@ -116,14 +116,14 @@ The mod has its own pages in the in-game menu's **Help**, covering every part of
 
 ### General
 - Full multiplayer support, with everything farm by farm
-- Settings for job pay rate, late invoices, random event frequency, staff breaks, farmer retirements, staff name style (British, Irish, American, French, German, Dutch, Scandinavian, Spanish, Italian, Polish or a mix) and more, in the game's own Settings page
+- Settings for job pay rate, late invoices, random event frequency, staff breaks, farmer retirements, staff name style (British, Irish, American, French, German, Dutch, Scandinavian, Spanish, Italian, Polish, a mix or [your own](#your-own-names)) and more, in the game's own Settings page
 - Works with FS25_EconomyScale, FS25_AdvancedDamageSystem, AutoDrive, Courseplay and Follow Me
 - In-game help pages for every part of the mod
 - Console commands for tailoring your game (see [Console commands](#console-commands))
 
 ## Company logo and signs
 
-The Overview's company card and the signs (construction menu, Contractor tab: the freestanding **Company Sign** and the **Company Wall Sign**, 1.5 m or 3 m square, at 1 m, 3 m or 6 m) show a logo. To use your own, save it as `logo.dds` (or `logo.png`) in `Documents/My Games/FarmingSimulator2025/modSettings/FS25_TheContractor/` (the mod creates the folder, its `signs` folder and a `README.txt` explaining both when a save loads; the README is rewritten on every load, so edits to it are lost). To give one save a different logo, put it in a `savegame<N>` folder in there named after the save's slot (`savegame1/logo.dds` for save 1); a save without one uses the shared `logo.dds`.
+The Overview's company card and the signs (construction menu, Contractor tab: the freestanding **Company Sign** and the **Company Wall Sign**, 1.5 m or 3 m square, at 1 m, 3 m or 6 m) show a logo. To use your own, save it as `logo.dds` (or `logo.png`) in `Documents/My Games/FarmingSimulator2025/modSettings/FS25_TheContractor/` (the mod creates the folder, its `signs` and `names` folders and a `README.txt` explaining them when a save loads; the README is rewritten on every load, so edits to it are lost). To give one save a different logo, put it in a `savegame<N>` folder in there named after the save's slot (`savegame1/logo.dds` for save 1); a save without one uses the shared `logo.dds`.
 
 - It must be square, with sides a multiple of 4 (512×512 or 1024×1024 work well). Any other shape is stretched to fit.
 - DDS is best, ideally with mipmaps (GIANTS Texture Tool, or paint.net's DDS export). A PNG works too, but you'll get warnings in the game's log if you don't use DDS. If there's a DDS and a PNG of the same name, the DDS is used.
@@ -133,6 +133,21 @@ The Overview's company card and the signs (construction menu, Contractor tab: th
 In single-player, a sign can show a design of your own instead. Put square `.dds` (or `.png`) images in the `signs` folder; each becomes a design you pick when placing a sign, named after its file (`for_sale.dds` is "For Sale"). New images show after you reload the save, and the same size and format rules apply. In multiplayer there's no design picker and every sign shows the company logo.
 
 A wall sign's height is that of its bottom edge. Place it from just in front of the wall, with its face pointing away from it; the construction menu's free mode helps get it flush against a building.
+
+## Your own names
+
+You can add your own options to the Name style setting. In `Documents/My Games/FarmingSimulator2025/modSettings/FS25_TheContractor/names/`:
+
+1. Copy the `Example` folder and rename the copy to whatever the style should be called.
+2. Replace the names in its `names.xml`, one per line, leaving the `<![CDATA[` and `]]>` around each list as they are: `<male>` and `<female>` first names (fill in just one and it's used for everyone) and `<surnames>`.
+3. Reload the save and pick the style in the settings, or as you create your company. Use Re-roll names to rename people who already have a name.
+
+- First names can be up to 14 characters and surnames up to 15. Longer ones are left out.
+- `Example` is never offered as a style and is rewritten on every load.
+- A folder that can't be used (no `names.xml`, broken XML, no first names or no surnames) is ignored, with a warning in `log.txt` saying why.
+- The Mixed style doesn't include your own styles.
+- A save remembers its style by the folder's name. If the folder's gone, new names are British until you pick another style or put it back.
+- In multiplayer the host's or dedicated server's folder is used. Other players don't need the files.
 
 ## Console commands
 
