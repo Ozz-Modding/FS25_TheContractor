@@ -41,7 +41,8 @@ Company Wall Signs (construction menu, Contractor tab).
 
 A different logo for one save: make a folder here named after its save slot
 (savegame1, savegame2, ...) and put that save's logo in it. A save with no
-logo of its own uses the one in this folder.
+logo of its own uses the one in this folder. A company imported from another
+save brings that save's own logo with it, unless this save has one.
 
 SIGN DESIGNS
 ------------
@@ -150,19 +151,58 @@ function TCCompanyLogo.getSavegameDir()
     return string.format("%s%s%d/", dir, TCCompanyLogo.SAVEGAME_FOLDER_PREFIX, index)
 end
 
--- The save's own logo if its folder has one, else the shared one, else
--- ours. A DDS comes before a PNG in the same folder.
-function TCCompanyLogo.getFilename()
-    local dirs = { TCCompanyLogo.getSavegameDir(), TCCompanyLogo.settingsDir }
-    for i = 1, 2 do
-        local dir = dirs[i]
-        if dir ~= nil then
-            for _, name in ipairs(TCCompanyLogo.CUSTOM_FILENAMES) do
-                if fileExists(dir .. name) then
-                    return dir .. name
-                end
-            end
+-- A folder's logo: its file name, or nil. A DDS comes before a PNG.
+local function findLogo(dir)
+    for _, name in ipairs(dir ~= nil and TCCompanyLogo.CUSTOM_FILENAMES or {}) do
+        if fileExists(dir .. name) then
+            return name
         end
+    end
+    return nil
+end
+
+-- A company's been imported from another slot (245): that save's own logo
+-- comes too, unless this one has its own. It's shown from where it is until
+-- the game's saved, so quitting without saving leaves nothing behind.
+function TCCompanyLogo.bringFrom(slot)
+    local ownDir = TCCompanyLogo.getSavegameDir()
+    if ownDir == nil or findLogo(ownDir) ~= nil then
+        return
+    end
+    local dir = string.format("%s%s%d/", TCCompanyLogo.settingsDir, TCCompanyLogo.SAVEGAME_FOLDER_PREFIX, slot)
+    local name = findLogo(dir)
+    TCCompanyLogo.pending = name ~= nil and { dir = dir, name = name } or nil
+end
+
+-- As the game's saved: puts the logo waiting in this save's own folder.
+function TCCompanyLogo.savePending()
+    local pending, ownDir = TCCompanyLogo.pending, TCCompanyLogo.getSavegameDir()
+    if pending == nil or ownDir == nil or createFolder == nil or copyFile == nil then
+        return
+    end
+    TCCompanyLogo.pending = nil
+    -- The player may have put one there meanwhile.
+    if findLogo(ownDir) == nil then
+        createFolder(ownDir)
+        copyFile(pending.dir .. pending.name, ownDir .. pending.name, false)
+    end
+end
+
+-- The save's own logo if its folder has one, else one waiting to go there,
+-- else the shared one, else ours.
+function TCCompanyLogo.getFilename()
+    local ownDir, sharedDir = TCCompanyLogo.getSavegameDir(), TCCompanyLogo.settingsDir
+    local name = findLogo(ownDir)
+    if name ~= nil then
+        return ownDir .. name
+    end
+    local pending = TCCompanyLogo.pending
+    if pending ~= nil and fileExists(pending.dir .. pending.name) then
+        return pending.dir .. pending.name
+    end
+    name = findLogo(sharedDir)
+    if name ~= nil then
+        return sharedDir .. name
     end
     return TCCompanyLogo.getDefaultFilename()
 end

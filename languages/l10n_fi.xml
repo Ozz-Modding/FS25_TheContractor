@@ -320,6 +320,46 @@
 		<text name="tc_nameReroll_done" text="Kaikilla on uusi nimi." />
 		<text name="tc_moneyType_companyCreation" text="Yrityksen perustaminen" />
 		<text name="finance_tcCompanyCreation" text="Yrityksen perustaminen" />
+		<text name="tc_moneyType_importMoving" text="Muuttokulut" />
+		<text name="finance_tcImportMoving" text="Muuttokulut" />
+		<text name="tc_moneyType_importSupplies" text="Myydyt tarvikkeet" />
+		<text name="finance_tcImportSupplies" text="Myydyt tarvikkeet" />
+		<text name="tc_import_waitingTitle" text="Koneita vielä tulossa" />
+		<text name="tc_import_waitingBody" text="Vanhan yrityksesi koneet, jotka odottavat lataamattomia modeja: %d (%s). Tallenna peli, palaa päävalikkoon ja lataa tämä tallennus uudelleen niin, että kyseiset modit on valittu. Koneet tulevat sitten pysäköintipaikoillesi." />
+		<text name="tc_import_giveUpButton" text="Jätä ne" />
+		<text name="tc_import_giveUpConfirm" text="Jätetäänkö nämä koneet lopullisesti? Et saa niistä maksua." />
+		<text name="tc_import_failedTitle" text="Koneet, joita ei voitu tuoda" />
+		<text name="tc_import_failedBody" text="Näitä vanhan yrityksesi koneita ei voitu ladata, joten ne jäivät: %s." />
+		<text name="tc_import_button" text="Tuo yritys" />
+		<text name="tc_import_hint" text="Jos koneen modia ei voi ladata heti, kone jää odottamaan: se saapuu, kun olet tallentanut pelin ja ladannut sen uudelleen." />
+		<text name="tc_import_save" text="Tallennus" />
+		<text name="tc_import_map" text="Kartta" />
+		<text name="tc_import_mod" text="Modi" />
+		<text name="tc_import_loan" text="Laina" />
+		<text name="tc_import_deals" text="Osamaksu" />
+		<text name="tc_import_count" text="%d / %d" />
+		<text name="tc_import_bringBalance" text="Tuo saldo" />
+		<text name="tc_import_bringReputation" text="Tuo maine" />
+		<text name="tc_import_balanceAfter" text="Saldo lopuksi" />
+		<text name="tc_import_noMachines" text="Tällä yrityksellä ei ole koneita." />
+		<text name="tc_import_staysTitle" text="Jää jälkeen" />
+		<text name="tc_import_stays" text="Mainoskampanjat eivät tule yrityksen mukana, joten sinun on ostettava uudet täällä. Jälkeen jäävät myös työt ja laskut, viljelijöiden mielipide sinusta, tarvikkeet (saat osan niiden arvosta), eläimet, maat ja rakennukset. Toinen tallennus ei muutu." />
+		<text name="tc_import_status_ready" text="Valmis" />
+		<text name="tc_import_status_loadsMod" text="Lataa modin" />
+		<text name="tc_import_status_needsReload" text="Vaatii latauksen" />
+		<text name="tc_import_status_losesCondition" text="Menettää kunnon" />
+		<text name="tc_import_status_notInstalled" text="Modi puuttuu" />
+		<text name="tc_import_status_hirePurchase" text="Osamaksulla" />
+		<text name="tc_import_status_stolen" text="Varastettu" />
+		<text name="tc_import_whyNotInstalled" text="Tämä kone ei voi tulla, koska tätä modia ei ole asennettu tai kone ei enää ole siinä: %s. Jos haluat koneen mukaan, poistu tuomatta ja hanki modi ensin." />
+		<text name="tc_import_whyHirePurchase" text="Tämä kone on osamaksulla ja tarvitsee tämän modin, jota ei ole asennettu: %s. Jos haluat koneen mukaan, poistu tuomatta ja hanki modi ensin." />
+		<text name="tc_import_whyStolen" text="Tämä kone on varastettu toisessa tallennuksessa, joten se ei voi tulla." />
+		<text name="tc_import_confirm" text="Tuodaanko %s tälle tilalle, koneita %d? Saldosi on sen jälkeen %s." />
+		<text name="tc_import_confirmLoads" text="Nyt ladattavat modit: %s." />
+		<text name="tc_import_confirmWaits" text="Koneet, jotka jäävät odottamaan modia: %d (%s). Viimeistele tuonti tallentamalla peli, palaamalla päävalikkoon ja lataamalla tämä tallennus uudelleen niin, että kyseiset modit on valittu." />
+		<text name="tc_import_confirmCondition" text="Koneet, jotka menettävät lopullisesti Advanced Damage System -kuntonsa, koska kyseistä modia ei ole asennettu: %d." />
+		<text name="tc_import_cannotAfford" text="Sinulla ei ole varaa muuttokuluihin. Valitse pienempi summa." />
+		<text name="tc_import_failed" text="Yritystä ei voitu tuoda. Mitään ei muutettu." />
 		<text name="tc_reputationTier_unknownContractor" text="Tuntematon urakoitsija" />
 		<text name="tc_reputationTier_localContractor" text="Paikallinen urakoitsija" />
 		<text name="tc_reputationTier_establishedContractor" text="Vakiintunut urakoitsija" />
@@ -2786,6 +2826,8 @@
 		<text name="tc_help_company_4" text="Rakennusvalikon Urakoitsija-välilehdeltä voit sijoittaa pysäköintipaikkoja töistä palaaville koneille ja seisomapaikkoja tai istuimia, joissa vapaa henkilökunta odottaa. Ilman pysäköintipaikkoja työmaalta palanneilla koneilla ei ole paikkaa minne mennä." />
 		<text name="tc_help_company_5_title" text="Varastosi" />
 		<text name="tc_help_company_5" text="Työt ottavat siemeniä, lannoitteita, rikkakasvien torjunta-aineita, kalkkia ja dieseliä oman tilasi varastosta, joten pidä niitä varastossa. Tarvikkeet-välilehti näyttää, mitä sinulla on. Avustajat eivät koskaan osta omaa polttoainetta, siemeniä tai lannoitetta tämän modin ollessa käytössä: pelin asetukset ovat pois päältä." />
+		<text name="tc_help_company_6_title" text="Yrityksen tuominen toisesta tallennuksesta" />
+		<text name="tc_help_company_6" text="Yksinpelissä voit valita Yleiskatsaus-välilehdeltä Tuo yritys ja tuoda yrityksen toisesta tallennuksesta uuden luomisen sijaan. Mukana tulevat henkilöstö, yleiskulut ja valitsemasi koneet sekä halutessasi saldo ja maine. Mainoskampanjat jäävät jälkeen, samoin työt, tarvikkeet, maat ja rakennukset. Koneet, joiden modia ei voi ladata heti, saapuvat, kun olet tallentanut pelin ja ladannut sen uudelleen. Toinen tallennus ei muutu." />
 		<text name="tc_help_menu_title" text="Urakoitsijavalikko" />
 		<text name="tc_help_menu_1" text="Kaikki suoritetaan pelin sisäisen valikon Urakoitsija-sivulta. Sen välilehdet ovat yläreunassa, ja kunkin välilehden toiminnot ovat alareunassa olevassa painikepalkissa: ne vaikuttavat korostettuun riviin. Oikea Ctrl + C avaa sen suoraan (näppäimen voi vaihtaa ohjausasetuksissa)." />
 		<text name="tc_help_menu_2_title" text="Yleiskatsaus" />

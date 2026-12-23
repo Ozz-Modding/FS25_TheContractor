@@ -144,6 +144,9 @@ source(TheContractor.dir .. "src/util/TCYardTalkWorld.lua")
 source(TheContractor.dir .. "src/util/TCBreedersPen.lua")
 source(TheContractor.dir .. "src/util/TCBreedersPenWorld.lua")
 source(TheContractor.dir .. "src/util/TCHirePurchase.lua")
+source(TheContractor.dir .. "src/util/TCSaveReader.lua")
+source(TheContractor.dir .. "src/util/TCModLoader.lua")
+source(TheContractor.dir .. "src/util/TCCompanyImport.lua")
 source(TheContractor.dir .. "src/util/TCShowDealers.lua")
 source(TheContractor.dir .. "src/util/TCShowDealerWorld.lua")
 source(TheContractor.dir .. "src/util/TCShowCandidates.lua")
@@ -177,6 +180,7 @@ source(TheContractor.dir .. "src/gui/TCDriverPickerDialog.lua")
 source(TheContractor.dir .. "src/gui/TCWardrobe.lua")
 source(TheContractor.dir .. "src/gui/TCEditPersonDialog.lua")
 source(TheContractor.dir .. "src/gui/TCCreateCompanyDialog.lua")
+source(TheContractor.dir .. "src/gui/TCImportCompanyDialog.lua")
 source(TheContractor.dir .. "src/gui/TCParkingSlotDialog.lua")
 source(TheContractor.dir .. "src/gui/TCJobDetailsDialog.lua")
 source(TheContractor.dir .. "src/gui/TCQuoteDialog.lua")
@@ -188,6 +192,7 @@ source(TheContractor.dir .. "src/gui/TCFaceAgeDialog.lua")
 source(TheContractor.dir .. "src/hud/TCInboxHUD.lua")
 source(TheContractor.dir .. "src/business/Settings.lua")
 source(TheContractor.dir .. "src/business/SeatSetup.lua")
+source(TheContractor.dir .. "src/business/PendingImports.lua")
 source(TheContractor.dir .. "src/business/Reputation.lua")
 source(TheContractor.dir .. "src/business/Quotes.lua")
 source(TheContractor.dir .. "src/business/Job.lua")
@@ -648,6 +653,9 @@ function TheContractor:loadMap()
     self.InboxHUD = TCInboxHUD.new()
     -- 220: passenger seats set up per vehicle model.
     self.SeatSetup = TheContractorSeatSetup.new()
+    -- 244: an imported company's machines on their way in.
+    self.PendingImports = TheContractorPendingImports.new()
+    self.PendingImports:register(self.Inbox)
 
     -- Module-level caches outlive a savegame; start each load clean.
     TCFieldAccess.reset()
@@ -728,6 +736,8 @@ function TheContractor:loadMap()
     TCEditPersonDialog.register()
     -- 240: creating the company, with a guide to the mod.
     TCCreateCompanyDialog.register()
+    -- 245: or bringing one from another save.
+    TCImportCompanyDialog.register()
     -- 086: parking slot filters, set from a prompt standing in the slot.
     TCParkingSlotDialog.register()
     -- 093: the Jobs tab's Job details.
@@ -887,6 +897,9 @@ function TheContractor:loadMap()
     TCVergeScan.registerConsoleCommands()
     TheContractorRoadsideVerges.registerConsoleCommands()
     TheContractorSilage.registerConsoleCommands()
+    TCSaveReader.registerConsoleCommands()
+    TCModLoader.registerConsoleCommands()
+    TCCompanyImport.registerConsoleCommands()
     TCConsole.install()
 
     -- A farm deleted in multiplayer takes its company with it (server).
@@ -978,6 +991,7 @@ function TheContractor:loadFromXMLFile()
     self.ShowThrow:loadFromXMLFile(xmlFile)
     self.AuctionSale:loadFromXMLFile(xmlFile)
     self.SeatSetup:loadFromXMLFile(xmlFile)
+    self.PendingImports:loadFromXMLFile(xmlFile)
     TCCalendarChange.loadFromXMLFile(xmlFile)
     TCCalendarHistory.loadFromXMLFile(xmlFile)
 
@@ -1027,6 +1041,8 @@ function TheContractor:resolveSavedVehicles()
     self.BreedersPen:resolveSavedVehicles()
     -- 194: the dealers' tractors (after the show, likewise).
     self.ShowDealers:resolveSavedVehicles()
+    -- 244: after Parking, whose queue they join.
+    self.PendingImports:resolveSavedVehicles()
     TCVehicleLock.repairSavedTabbable()
     -- 110: not vehicles, but the same moment: the map's fields, farmland
     -- owners and buildings are in place. After Jobs, whose customers it links.
@@ -1108,11 +1124,13 @@ function TheContractor:saveToXmlFile()
     tc.ShowThrow:saveToXmlFile(xmlFile)
     tc.AuctionSale:saveToXmlFile(xmlFile)
     tc.SeatSetup:saveToXmlFile(xmlFile)
+    tc.PendingImports:saveToXmlFile(xmlFile)
     TCCalendarChange.saveToXmlFile(xmlFile)
     TCCalendarHistory.saveToXmlFile(xmlFile)
 
     saveXMLFile(xmlFile)
     delete(xmlFile)
+    TCCompanyLogo.savePending()
 end
 
 -- Mission00.saveSavegame is inherited from FSBaseMission via metatable, so it is

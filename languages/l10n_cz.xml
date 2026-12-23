@@ -320,6 +320,46 @@
 		<text name="tc_nameReroll_done" text="Všichni mají nové jméno." />
 		<text name="tc_moneyType_companyCreation" text="Založení společnosti" />
 		<text name="finance_tcCompanyCreation" text="Založení společnosti" />
+		<text name="tc_moneyType_importMoving" text="Náklady na stěhování" />
+		<text name="finance_tcImportMoving" text="Náklady na stěhování" />
+		<text name="tc_moneyType_importSupplies" text="Prodané zásoby" />
+		<text name="finance_tcImportSupplies" text="Prodané zásoby" />
+		<text name="tc_import_waitingTitle" text="Stroje ještě na cestě" />
+		<text name="tc_import_waitingBody" text="Stroje z vaší staré firmy čekající na nenačtené mody: %d (%s). Uložte hru, vraťte se do hlavní nabídky a načtěte tuto pozici znovu se zaškrtnutými mody. Stroje pak zamíří na vaše parkovací místa." />
+		<text name="tc_import_giveUpButton" text="Nechat je být" />
+		<text name="tc_import_giveUpConfirm" text="Nechat tyto stroje nadobro? Nic za ně nedostanete." />
+		<text name="tc_import_failedTitle" text="Stroje, které se nepodařilo přivézt" />
+		<text name="tc_import_failedBody" text="Tyto stroje z vaší staré firmy se nepodařilo načíst, takže zůstaly na místě: %s." />
+		<text name="tc_import_button" text="Importovat společnost" />
+		<text name="tc_import_hint" text="Pokud mod stroje nejde načíst hned, stroj zůstane čekat: dorazí, až hru uložíte a znovu načtete." />
+		<text name="tc_import_save" text="Pozice" />
+		<text name="tc_import_map" text="Mapa" />
+		<text name="tc_import_mod" text="Mod" />
+		<text name="tc_import_loan" text="Půjčka" />
+		<text name="tc_import_deals" text="Na splátky" />
+		<text name="tc_import_count" text="%d z %d" />
+		<text name="tc_import_bringBalance" text="Převést zůstatek" />
+		<text name="tc_import_bringReputation" text="Převést pověst" />
+		<text name="tc_import_balanceAfter" text="Konečný zůstatek" />
+		<text name="tc_import_noMachines" text="Tato společnost nemá žádné stroje." />
+		<text name="tc_import_staysTitle" text="Zůstane tam" />
+		<text name="tc_import_stays" text="Reklamní kampaně se společností nepřejdou, takže si zde musíte koupit nové. Zůstanou také: zakázky a faktury, názory farmářů na vás, zásoby (dostanete část jejich hodnoty), zvířata, pozemky a budovy. Druhá uložená pozice se nezmění." />
+		<text name="tc_import_status_ready" text="Připraven" />
+		<text name="tc_import_status_loadsMod" text="Načte mod" />
+		<text name="tc_import_status_needsReload" text="Po načtení hry" />
+		<text name="tc_import_status_losesCondition" text="Ztratí stav" />
+		<text name="tc_import_status_notInstalled" text="Chybí mod" />
+		<text name="tc_import_status_hirePurchase" text="Na splátky" />
+		<text name="tc_import_status_stolen" text="Odcizen" />
+		<text name="tc_import_whyNotInstalled" text="Tento stroj nemůže přejít, protože tento mod není nainstalovaný nebo ho už neobsahuje: %s. Chcete-li ho převést, odejděte bez importu a nejdřív si mod opatřete." />
+		<text name="tc_import_whyHirePurchase" text="Tento stroj je na splátky a potřebuje tento mod, který není nainstalovaný: %s. Chcete-li ho převést, odejděte bez importu a nejdřív si mod opatřete." />
+		<text name="tc_import_whyStolen" text="Tento stroj je v druhé pozici odcizený, takže nemůže přejít." />
+		<text name="tc_import_confirm" text="Převést %s na tuto farmu se stroji v počtu %d? Váš zůstatek bude %s." />
+		<text name="tc_import_confirmLoads" text="Mody, které se teď načtou: %s." />
+		<text name="tc_import_confirmWaits" text="Stroje, které počkají na mod: %d (%s). Import dokončíte tak, že hru uložíte, vrátíte se do hlavní nabídky a načtete tuto pozici znovu se zaškrtnutými mody." />
+		<text name="tc_import_confirmCondition" text="Stroje, které nadobro ztratí stav z Advanced Damage System, protože ten mod není nainstalovaný: %d." />
+		<text name="tc_import_cannotAfford" text="Náklady na stěhování si nemůžete dovolit. Vyberte nižší částku." />
+		<text name="tc_import_failed" text="Společnost se nepodařilo importovat. Nic se nezměnilo." />
 		<text name="tc_reputationTier_unknownContractor" text="Neznámý dodavatel" />
 		<text name="tc_reputationTier_localContractor" text="Místní dodavatel" />
 		<text name="tc_reputationTier_establishedContractor" text="Zavedený dodavatel" />
@@ -2786,6 +2826,8 @@
 		<text name="tc_help_company_4" text="Na kartě Dodavatel v nabídce stavby umístěte parkovací místa pro stroje vracející se z práce a místa k stání nebo sedadla, kam čekají nečinní zaměstnanci. Bez parkovacích míst nemají stroje vracející se z práce kam jít." />
 		<text name="tc_help_company_5_title" text="Vaše zásoby" />
 		<text name="tc_help_company_5" text="Úkoly berou semena, hnojiva, herbicidy, vápno a naftu ze zásob vaší vlastní farmy, takže si je nechte. Karta Dodávky ukazuje, co máte. Pomocníci si nikdy nekupují vlastní palivo, semena ani hnojiva, dokud je tento mod spuštěný: nastavení hry pro tuto možnost je vypnuto." />
+		<text name="tc_help_company_6_title" text="Převod společnosti z jiné pozice" />
+		<text name="tc_help_company_6" text="Ve hře pro jednoho hráče zvolte na kartě Přehled možnost Importovat společnost a převeďte společnost z jiné uložené pozice místo zakládání nové. Přejdou její zaměstnanci, režijní náklady a stroje, které vyberete, a pokud chcete, i zůstatek a pověst. Reklamní kampaně zůstanou, stejně jako zakázky, zásoby, pozemky a budovy. Stroje, jejichž mod nejde načíst hned, dorazí po uložení a novém načtení hry. Druhá pozice se nezmění." />
 		<text name="tc_help_menu_title" text="Nabídka Dodavatel" />
 		<text name="tc_help_menu_1" text="Vše se ovládá ze stránky Dodavatel v herní nabídce. Její karty jsou nahoře a akce každé karty jsou v liště tlačítek dole: fungují na zvýrazněném řádku. Pravý Ctrl + C ji otevře přímo (klávesu lze změnit v nastavení ovládání)." />
 		<text name="tc_help_menu_2_title" text="Přehled" />

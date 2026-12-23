@@ -320,6 +320,46 @@
 		<text name="tc_nameReroll_done" text="Todos têm um novo nome." />
 		<text name="tc_moneyType_companyCreation" text="Criação de empresa" />
 		<text name="finance_tcCompanyCreation" text="Criação de empresa" />
+		<text name="tc_moneyType_importMoving" text="Custos de mudança" />
+		<text name="finance_tcImportMoving" text="Custos de mudança" />
+		<text name="tc_moneyType_importSupplies" text="Suprimentos vendidos" />
+		<text name="finance_tcImportSupplies" text="Suprimentos vendidos" />
+		<text name="tc_import_waitingTitle" text="Máquinas ainda por chegar" />
+		<text name="tc_import_waitingBody" text="Máquinas da sua antiga empresa à espera de mods não carregados: %d (%s). Salve o jogo, saia para o menu principal e carregue este jogo salvo novamente com esses mods marcados. As máquinas vão então para as suas vagas de estacionamento." />
+		<text name="tc_import_giveUpButton" text="Deixar para trás" />
+		<text name="tc_import_giveUpConfirm" text="Deixar estas máquinas para trás de vez? Você não será pago por elas." />
+		<text name="tc_import_failedTitle" text="Máquinas que não puderam vir" />
+		<text name="tc_import_failedBody" text="Estas máquinas da sua antiga empresa não puderam ser carregadas e ficaram para trás: %s." />
+		<text name="tc_import_button" text="Importar Empresa" />
+		<text name="tc_import_hint" text="Se o mod de uma máquina não puder ser carregado logo, a máquina fica pendente: chega depois de salvar e carregar o jogo novamente." />
+		<text name="tc_import_save" text="Jogo salvo" />
+		<text name="tc_import_map" text="Mapa" />
+		<text name="tc_import_mod" text="Mod" />
+		<text name="tc_import_loan" text="Empréstimo" />
+		<text name="tc_import_deals" text="Compra a prestações" />
+		<text name="tc_import_count" text="%d de %d" />
+		<text name="tc_import_bringBalance" text="Trazer o saldo" />
+		<text name="tc_import_bringReputation" text="Trazer a reputação" />
+		<text name="tc_import_balanceAfter" text="Saldo final" />
+		<text name="tc_import_noMachines" text="Esta empresa não tem máquinas." />
+		<text name="tc_import_staysTitle" text="Fica para trás" />
+		<text name="tc_import_stays" text="As campanhas de publicidade não vêm com a empresa, por isso terá de comprar novas aqui. Também ficam para trás: trabalhos e faturas, o que os agricultores pensam de você, suprimentos (você recebe parte do valor), animais, terras e edifícios. O outro jogo salvo não é alterado." />
+		<text name="tc_import_status_ready" text="Pronta" />
+		<text name="tc_import_status_loadsMod" text="Carrega o mod" />
+		<text name="tc_import_status_needsReload" text="Recarregar o jogo" />
+		<text name="tc_import_status_losesCondition" text="Perde o estado" />
+		<text name="tc_import_status_notInstalled" text="Falta o mod" />
+		<text name="tc_import_status_hirePurchase" text="Financiada" />
+		<text name="tc_import_status_stolen" text="Roubada" />
+		<text name="tc_import_whyNotInstalled" text="Esta máquina não pode vir, porque este mod não está instalado ou já não a inclui: %s. Para trazê-la, saia sem importar e obtenha primeiro o mod." />
+		<text name="tc_import_whyHirePurchase" text="Esta máquina está em compra a prestações e precisa deste mod, que não está instalado: %s. Para trazê-la, saia sem importar e obtenha primeiro o mod." />
+		<text name="tc_import_whyStolen" text="Esta máquina está roubada no outro jogo salvo, por isso não pode vir." />
+		<text name="tc_import_confirm" text="Trazer %s para esta exploração agrícola com %d máquinas? O seu saldo será de %s." />
+		<text name="tc_import_confirmLoads" text="Mods a carregar agora: %s." />
+		<text name="tc_import_confirmWaits" text="Máquinas que vão esperar por um mod: %d (%s). Para concluir a importação, salve o jogo, saia para o menu principal e carregue este jogo salvo novamente com esses mods marcados." />
+		<text name="tc_import_confirmCondition" text="Máquinas que vão perder para sempre o estado do Advanced Damage System, porque esse mod não está instalado: %d." />
+		<text name="tc_import_cannotAfford" text="Você não pode pagar os custos de mudança. Escolha um valor menor." />
+		<text name="tc_import_failed" text="Não foi possível importar a empresa. Nada foi alterado." />
 		<text name="tc_reputationTier_unknownContractor" text="Contratante desconhecido" />
 		<text name="tc_reputationTier_localContractor" text="Contratante local" />
 		<text name="tc_reputationTier_establishedContractor" text="Contratante estabelecido" />
@@ -2786,6 +2826,8 @@
 		<text name="tc_help_company_4" text="Na separador Empreiteiro do menu de construção, coloque vagas de estacionamento para máquinas que retornam de trabalhos e locais de espera ou assentos onde funcionários ociosos aguardam. Sem vagas de estacionamento, as máquinas que retornam de um trabalho não têm para onde ir." />
 		<text name="tc_help_company_5_title" text="Seu stock" />
 		<text name="tc_help_company_5" text="Os trabalhos consomem sementes, fertilizantes, herbicidas, calcário e diesel do estoque da sua própria fazenda, então mantenha alguns em estoque. A aba Suprimentos mostra o que você tem. Os ajudantes nunca compram seu próprio combustível, sementes ou fertilizantes enquanto este mod estiver ativado: as configurações do jogo para isso são desativadas." />
+		<text name="tc_help_company_6_title" text="Trazer uma empresa de outro jogo salvo" />
+		<text name="tc_help_company_6" text="No modo de um jogador, escolha Importar Empresa no separador Visão Geral para trazer uma empresa de outro jogo salvo em vez de criar uma. Vêm o pessoal, as despesas gerais e as máquinas que escolher, e também o saldo e a reputação, se quiser. As campanhas de publicidade ficam para trás, tal como os trabalhos, os suprimentos, as terras e os edifícios. As máquinas cujo mod não pode ser carregado logo chegam depois de salvar e carregar o jogo novamente. O outro jogo salvo não é alterado." />
 		<text name="tc_help_menu_title" text="O menu Empreiteiro" />
 		<text name="tc_help_menu_1" text="Tudo é gerenciado pela página Empreiteiro do menu do jogo. Suas separadores estão na parte superior e as ações de cada separador estão na barra de botões na parte inferior: elas atuam na linha destacada. Ctrl direito + C abre-a diretamente (podes alterar a tecla nos controlos)." />
 		<text name="tc_help_menu_2_title" text="Visão Geral" />

@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<!-- Importing a company from another save (245), see
+     TCImportCompanyDialog.lua. The canvas is TCCreateCompanyDialog's,
+     1160px by 640px, everything in it anchorTopLeft. Left (300px): the
+     companies, then the highlighted one's figures, a row every 42px
+     (the save and map are long, the rest have long labels).
+     Right (from 316px, 844px wide): its machines, eight 35px rows at once,
+     the three choices, then the totals and what stays behind. -->
+<GUI onOpen="onOpen" onClose="onClose" onCreate="onCreate">
+    <GuiElement profile="newLayer"/>
+    <Bitmap profile="dialogFullscreenBg" id="dialogBg"/>
+    <GuiElement profile="fs25_dialogBg" id="dialogElement" size="1240px 870px">
+        <ThreePartBitmap profile="fs25_dialogBgMiddle"/>
+        <ThreePartBitmap profile="fs25_dialogBgTop"/>
+        <ThreePartBitmap profile="fs25_dialogBgBottom"/>
+        <GuiElement profile="fs25_dialogContentContainer">
+
+            <Text profile="fs25_dialogTitle" id="dialogTitleElement" position="0px -30px" text="$l10n_tc_import_button"/>
+
+            <Text profile="tc_parkingSlotHint" id="hintText" position="0px -70px" size="1160px 40px" text="$l10n_tc_import_hint"/>
+
+            <GuiElement profile="tc_createCompanyCanvas" position="0px -116px">
+                <Text profile="tc_importColumn" position="14px 0px" size="280px 24px" text="$l10n_tc_overview_companyHeading"/>
+                <SmoothList id="companyList" profile="tc_createCompanyList" position="0px -28px" size="284px 175px">
+                    <ListItem profile="tc_tableListItem">
+                        <RoundCorner profile="tc_tableRowSurface"/>
+                        <Bitmap profile="tc_tableRowAccent"/>
+                        <Text profile="tc_listRowCellLeft" position="14px 0px" size="262px 32px" name="title"/>
+                    </ListItem>
+                </SmoothList>
+                <ThreePartBitmap profile="tc_importSlider_box" position="290px -28px" size="6px 175px">
+                    <Slider profile="fs25_listSlider" dataElementId="companyList"/>
+                </ThreePartBitmap>
+
+                <RoundCorner profile="tc_panel" position="0px -219px" size="300px 400px">
+                    <Text profile="tc_detailLabel" position="16px -14px" size="100px 34px" text="$l10n_tc_import_save"/>
+                    <Text profile="tc_detailValue" id="saveValue" position="120px -14px" size="170px 34px" text=""/>
+                    <Text profile="tc_detailLabel" position="16px -56px" size="100px 34px" text="$l10n_tc_import_map"/>
+                    <Text profile="tc_detailValue" id="mapValue" position="120px -56px" size="170px 34px" text=""/>
+                    <Text profile="tc_detailLabel" position="16px -98px" size="182px 34px" text="$l10n_tc_fleet_machinesTitle"/>
+                    <Text profile="tc_detailValue" id="machinesValue" position="202px -98px" size="90px 34px" text=""/>
+                    <Text profile="tc_detailLabel" position="16px -140px" size="182px 34px" text="$l10n_tc_inbox_chip_staff"/>
+                    <Text profile="tc_detailValue" id="staffValue" position="202px -140px" size="90px 34px" text=""/>
+                    <Text profile="tc_detailLabel" position="16px -182px" size="182px 34px" text="$l10n_tc_finances_overheads"/>
+                    <Text profile="tc_detailValue" id="overheadsValue" position="202px -182px" size="90px 34px" text=""/>
+                    <Text profile="tc_detailLabel" position="16px -224px" size="182px 34px" text="$l10n_tc_import_deals"/>
+                    <Text profile="tc_detailValue" id="dealsValue" position="202px -224px" size="90px 34px" text=""/>
+                    <Text profile="tc_detailLabel" position="16px -266px" size="182px 34px" text="$l10n_tc_workshop_reputation"/>
+                    <Text profile="tc_detailValue" id="reputationValue" position="202px -266px" size="90px 34px" text=""/>
+                    <Text profile="tc_detailLabel" position="16px -308px" size="182px 34px" text="$l10n_tc_finances_balance"/>
+                    <Text profile="tc_detailValue" id="moneyValue" position="202px -308px" size="90px 34px" text=""/>
+                    <Text profile="tc_detailLabel" position="16px -350px" size="182px 34px" text="$l10n_tc_import_loan"/>
+                    <Text profile="tc_detailValue" id="loanValue" position="202px -350px" size="90px 34px" text=""/>
+                </RoundCorner>
+
+                <!-- Name 36, mod 372, chip 684. -->
+                <Text profile="tc_importColumn" position="352px 0px" size="320px 24px" text="$l10n_tc_auction_columnMachine"/>
+                <Text profile="tc_importColumn" position="688px 0px" size="300px 24px" text="$l10n_tc_import_mod"/>
+                <Text profile="tc_importColumn" position="1000px 0px" size="140px 24px" text="$l10n_tc_detail_status"/>
+                <SmoothList id="machineList" profile="tc_createCompanyList" position="316px -28px" size="830px 280px">
+                    <ListItem profile="tc_tableListItem">
+                        <RoundCorner profile="tc_tableRowSurface"/>
+                        <Bitmap profile="tc_tableRowAccent"/>
+                        <RoundCorner profile="tc_rowCheckBox" name="checkBox"/>
+                        <Text profile="tc_listRowCellLeft" position="36px 0px" size="328px 32px" name="name"/>
+                        <Text profile="tc_listRowCellLeft" position="372px 0px" size="304px 32px" name="mod"/>
+                        <RoundCorner profile="tc_rowChip" position="684px 0px" size="138px 20px" name="chip"/>
+                        <Text profile="tc_rowChipText" position="684px 0px" size="138px 20px" name="chipText"/>
+                    </ListItem>
+                </SmoothList>
+                <ThreePartBitmap profile="tc_importSlider_box" position="1152px -28px" size="6px 280px">
+                    <Slider profile="fs25_listSlider" dataElementId="machineList"/>
+                </ThreePartBitmap>
+                <Text profile="tc_panelNote" id="machinesEmpty" position="330px -40px" size="800px 24px" text="$l10n_tc_import_noMachines"/>
+
+                <Text profile="tc_importColumn" position="316px -330px" size="270px 24px" text="$l10n_tc_import_bringBalance"/>
+                <MultiTextOption profile="tc_importPicker" id="balanceOption" position="316px -358px" onClick="onClickChoice">
+                    <Text profile="fs25_multiTextOptionText" width="180px" name="text"/>
+                </MultiTextOption>
+                <Text profile="tc_importColumn" position="603px -330px" size="270px 24px" text="$l10n_tc_import_bringReputation"/>
+                <MultiTextOption profile="tc_importPicker" id="reputationOption" position="603px -358px" onClick="onClickChoice">
+                    <Text profile="fs25_multiTextOptionText" width="180px" name="text"/>
+                </MultiTextOption>
+                <Text profile="tc_importColumn" position="890px -330px" size="270px 24px" text="$l10n_tc_moneyType_importMoving"/>
+                <MultiTextOption profile="tc_importPicker" id="movingOption" position="890px -358px" onClick="onClickChoice">
+                    <Text profile="fs25_multiTextOptionText" width="180px" name="text"/>
+                </MultiTextOption>
+
+                <RoundCorner profile="tc_panel" position="316px -412px" size="364px 207px">
+                    <Text profile="tc_detailLabel" position="16px -14px" size="190px 34px" text="$l10n_tc_moneyType_importSupplies"/>
+                    <Text profile="tc_detailValue" id="suppliesValue" position="210px -14px" size="140px 34px" text=""/>
+                    <Text profile="tc_detailLabel" position="16px -56px" size="190px 34px" text="$l10n_tc_moneyType_importMoving"/>
+                    <Text profile="tc_detailValue" id="movingValue" position="210px -56px" size="140px 34px" text=""/>
+                    <Text profile="tc_detailLabel" position="16px -98px" size="190px 34px" text="$l10n_tc_import_balanceAfter"/>
+                    <Text profile="tc_detailValue" id="afterValue" position="210px -98px" size="140px 34px" text=""/>
+                </RoundCorner>
+                <RoundCorner profile="tc_panel" position="696px -412px" size="464px 207px">
+                    <Text profile="tc_panelHeading" position="16px -8px" size="432px 32px" text="$l10n_tc_import_staysTitle"/>
+                    <Text profile="tc_importStaysText" id="staysText" position="16px -44px" size="432px 158px" text="$l10n_tc_import_stays"/>
+                </RoundCorner>
+            </GuiElement>
+        </GuiElement>
+
+        <BoxLayout profile="fs25_dialogButtonBox">
+            <Button profile="buttonOK" text="$l10n_tc_showEntryDialog_select" onClick="onClickOk" id="selectButton"/>
+            <Bitmap profile="fs25_dialogButtonBoxSeparator"/>
+            <Button profile="buttonActivate" text="$l10n_tc_import_button" onClick="onClickImport" id="importButton"/>
+            <Bitmap profile="fs25_dialogButtonBoxSeparator"/>
+            <Button profile="buttonBack" text="$l10n_button_back" onClick="onClickBack" id="backButton"/>
+        </BoxLayout>
+    </GuiElement>
+</GUI>

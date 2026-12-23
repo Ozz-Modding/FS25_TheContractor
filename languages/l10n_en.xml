@@ -320,6 +320,46 @@
 		<text name="tc_nameReroll_done" text="Everyone has a new name."/>
 		<text name="tc_moneyType_companyCreation" text="Company creation"/>
 		<text name="finance_tcCompanyCreation" text="Company creation"/>
+		<text name="tc_moneyType_importMoving" text="Moving costs"/>
+		<text name="finance_tcImportMoving" text="Moving costs"/>
+		<text name="tc_moneyType_importSupplies" text="Supplies sold"/>
+		<text name="finance_tcImportSupplies" text="Supplies sold"/>
+		<text name="tc_import_waitingTitle" text="Machines still to arrive"/>
+		<text name="tc_import_waitingBody" text="Machines from your old company waiting for mods that aren't loaded: %d (%s). Save the game, quit to the main menu and load this save again with those mods ticked. The machines then go to your parking slots."/>
+		<text name="tc_import_giveUpButton" text="Leave them behind"/>
+		<text name="tc_import_giveUpConfirm" text="Leave these machines behind for good? You won't be paid for them."/>
+		<text name="tc_import_failedTitle" text="Machines that couldn't be brought"/>
+		<text name="tc_import_failedBody" text="These machines from your old company couldn't be loaded, so they've stayed behind: %s."/>
+		<text name="tc_import_button" text="Import Company"/>
+		<text name="tc_import_hint" text="If a machine's mod can't be loaded into this game right away, the machine is left pending: it arrives once you've saved and loaded the game again."/>
+		<text name="tc_import_save" text="Save"/>
+		<text name="tc_import_map" text="Map"/>
+		<text name="tc_import_mod" text="Mod"/>
+		<text name="tc_import_loan" text="Loan"/>
+		<text name="tc_import_deals" text="Hire purchase"/>
+		<text name="tc_import_count" text="%d of %d"/>
+		<text name="tc_import_bringBalance" text="Bring balance"/>
+		<text name="tc_import_bringReputation" text="Bring reputation"/>
+		<text name="tc_import_balanceAfter" text="Balance after"/>
+		<text name="tc_import_noMachines" text="This company has no machines."/>
+		<text name="tc_import_staysTitle" text="Stays behind"/>
+		<text name="tc_import_stays" text="Advertising campaigns don't come with the company, so you'll need to buy new ones here. Also staying behind: jobs and invoices, what the farmers think of you, supplies (you're paid part of what they're worth), animals, land and buildings. The other save isn't changed."/>
+		<text name="tc_import_status_ready" text="Ready"/>
+		<text name="tc_import_status_loadsMod" text="Loads its mod"/>
+		<text name="tc_import_status_needsReload" text="Needs a reload"/>
+		<text name="tc_import_status_losesCondition" text="Loses condition"/>
+		<text name="tc_import_status_notInstalled" text="Mod missing"/>
+		<text name="tc_import_status_hirePurchase" text="On finance"/>
+		<text name="tc_import_status_stolen" text="Stolen"/>
+		<text name="tc_import_whyNotInstalled" text="This machine can't come, as this mod isn't installed or no longer has it: %s. To bring it, quit without importing and get the mod first."/>
+		<text name="tc_import_whyHirePurchase" text="This machine is on hire purchase and needs this mod, which isn't installed: %s. To bring it, quit without importing and get the mod first."/>
+		<text name="tc_import_whyStolen" text="This machine is stolen in the other save, so it can't come."/>
+		<text name="tc_import_confirm" text="Bring %s to this farm with %d machines? Your balance will be %s."/>
+		<text name="tc_import_confirmLoads" text="Mods to be loaded now: %s."/>
+		<text name="tc_import_confirmWaits" text="Machines that will wait for a mod: %d (%s). To finish the import, save the game, quit to the main menu and load this save again with those mods ticked."/>
+		<text name="tc_import_confirmCondition" text="Machines that will lose their Advanced Damage System condition for good, as that mod isn't installed: %d."/>
+		<text name="tc_import_cannotAfford" text="You can't afford the moving costs. Pick a lower amount."/>
+		<text name="tc_import_failed" text="The company couldn't be imported. Nothing's been changed."/>
 		<text name="tc_reputationTier_unknownContractor" text="Unknown Contractor"/>
 		<text name="tc_reputationTier_localContractor" text="Local Contractor"/>
 		<text name="tc_reputationTier_establishedContractor" text="Established Contractor"/>
@@ -2796,6 +2836,8 @@
 		<text name="tc_help_company_4" text="From the construction menu's Contractor tab, place parking slots for machines coming back from jobs, and standing spots or seats where idle staff wait. Without parking slots, machines back from a job have nowhere to go."/>
 		<text name="tc_help_company_5_title" text="Your stock"/>
 		<text name="tc_help_company_5" text="Jobs take seed, fertiliser, herbicide, lime and diesel from your own farm's stock, so keep some in. The Supplies tab shows what you have. Helpers never buy their own fuel, seed or fertiliser while this mod is in: the game's settings for that are switched off."/>
+		<text name="tc_help_company_6_title" text="Bringing a company from another save"/>
+		<text name="tc_help_company_6" text="In single player, choose Import Company on the Overview tab to bring a company from another save instead of creating one. Its staff, overheads and the machines you pick come with it, and its balance and reputation if you want them. Advertising campaigns stay behind, as do jobs, supplies, land and buildings. Machines whose mod can't be loaded right away arrive after you save and load the game again. The other save isn't changed."/>
 		<text name="tc_help_menu_title" text="The Contractor menu"/>
 		<text name="tc_help_menu_1" text="Everything is run from the Contractor page of the in-game menu. Its tabs are along the top, and each tab's actions are in the button bar at the bottom: they act on the highlighted row. Right Ctrl + C opens it directly (you can change the key in Controls)."/>
 		<text name="tc_help_menu_2_title" text="Overview"/>

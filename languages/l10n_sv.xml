@@ -320,6 +320,46 @@
 		<text name="tc_nameReroll_done" text="Alla har fått ett nytt namn." />
 		<text name="tc_moneyType_companyCreation" text="Företagsbildning" />
 		<text name="finance_tcCompanyCreation" text="Företagsbildning" />
+		<text name="tc_moneyType_importMoving" text="Flyttkostnader" />
+		<text name="finance_tcImportMoving" text="Flyttkostnader" />
+		<text name="tc_moneyType_importSupplies" text="Sålda förnödenheter" />
+		<text name="finance_tcImportSupplies" text="Sålda förnödenheter" />
+		<text name="tc_import_waitingTitle" text="Maskiner på väg" />
+		<text name="tc_import_waitingBody" text="Maskiner från ditt gamla företag som väntar på moddar som inte är laddade: %d (%s). Spara spelet, gå till huvudmenyn och ladda den här sparfilen igen med de moddarna markerade. Maskinerna hamnar då på dina parkeringsplatser." />
+		<text name="tc_import_giveUpButton" text="Lämna dem" />
+		<text name="tc_import_giveUpConfirm" text="Lämna de här maskinerna för gott? Du får inget betalt för dem." />
+		<text name="tc_import_failedTitle" text="Maskiner som inte kunde följa med" />
+		<text name="tc_import_failedBody" text="De här maskinerna från ditt gamla företag kunde inte laddas och har blivit kvar: %s." />
+		<text name="tc_import_button" text="Importera företag" />
+		<text name="tc_import_hint" text="Om en maskins modd inte kan laddas direkt blir maskinen väntande: den kommer när du har sparat och laddat spelet igen." />
+		<text name="tc_import_save" text="Sparfil" />
+		<text name="tc_import_map" text="Karta" />
+		<text name="tc_import_mod" text="Modd" />
+		<text name="tc_import_loan" text="Lån" />
+		<text name="tc_import_deals" text="Avbetalning" />
+		<text name="tc_import_count" text="%d av %d" />
+		<text name="tc_import_bringBalance" text="Ta med saldot" />
+		<text name="tc_import_bringReputation" text="Ta med ryktet" />
+		<text name="tc_import_balanceAfter" text="Saldo efteråt" />
+		<text name="tc_import_noMachines" text="Det här företaget har inga maskiner." />
+		<text name="tc_import_staysTitle" text="Blir kvar" />
+		<text name="tc_import_stays" text="Reklamkampanjer följer inte med företaget, så du får köpa nya här. Det här blir också kvar: jobb och fakturor, vad bönderna tycker om dig, förnödenheter (du får betalt för en del av värdet), djur, mark och byggnader. Den andra sparfilen ändras inte." />
+		<text name="tc_import_status_ready" text="Klar" />
+		<text name="tc_import_status_loadsMod" text="Laddar modden" />
+		<text name="tc_import_status_needsReload" text="Kräver omladdning" />
+		<text name="tc_import_status_losesCondition" text="Förlorar skicket" />
+		<text name="tc_import_status_notInstalled" text="Modd saknas" />
+		<text name="tc_import_status_hirePurchase" text="På avbetalning" />
+		<text name="tc_import_status_stolen" text="Stulen" />
+		<text name="tc_import_whyNotInstalled" text="Den här maskinen kan inte följa med, eftersom den här modden inte är installerad eller inte längre har den: %s. Vill du ha med den, stäng utan att importera och skaffa modden först." />
+		<text name="tc_import_whyHirePurchase" text="Den här maskinen är på avbetalning och behöver den här modden, som inte är installerad: %s. Vill du ha med den, stäng utan att importera och skaffa modden först." />
+		<text name="tc_import_whyStolen" text="Den här maskinen är stulen i den andra sparfilen, så den kan inte följa med." />
+		<text name="tc_import_confirm" text="Ta %s till den här gården med %d maskiner? Ditt saldo blir %s." />
+		<text name="tc_import_confirmLoads" text="Moddar som laddas nu: %s." />
+		<text name="tc_import_confirmWaits" text="Maskiner som väntar på en modd: %d (%s). För att slutföra importen, spara spelet, gå till huvudmenyn och ladda den här sparfilen igen med de moddarna markerade." />
+		<text name="tc_import_confirmCondition" text="Maskiner som för gott förlorar sitt skick från Advanced Damage System, eftersom den modden inte är installerad: %d." />
+		<text name="tc_import_cannotAfford" text="Du har inte råd med flyttkostnaderna. Välj ett lägre belopp." />
+		<text name="tc_import_failed" text="Företaget kunde inte importeras. Inget har ändrats." />
 		<text name="tc_reputationTier_unknownContractor" text="Okänd entreprenör" />
 		<text name="tc_reputationTier_localContractor" text="Lokal entreprenör" />
 		<text name="tc_reputationTier_establishedContractor" text="Etablerad entreprenör" />
@@ -2786,6 +2826,8 @@
 		<text name="tc_help_company_4" text="Från fliken Entreprenör i byggmenyn, placera ut parkeringsplatser för maskiner som kommer tillbaka från jobb, och ståplatser eller sittplatser där ledig personal väntar. Utan parkeringsplatser har maskiner som kommer tillbaka från ett jobb ingenstans att ta vägen." />
 		<text name="tc_help_company_5_title" text="Ditt lager" />
 		<text name="tc_help_company_5" text="Jobb tar utsäde, gödningsmedel, herbicider, kalk och diesel från din egen gårds lager, så behåll lite. Fliken Förnödenheter visar vad du har. Medhjälpare köper aldrig eget bränsle, utsäde eller gödningsmedel medan denna mod är i: spelets inställningar för det är avstängda." />
+		<text name="tc_help_company_6_title" text="Ta hit ett företag från en annan sparfil" />
+		<text name="tc_help_company_6" text="I enspelarläge kan du välja Importera företag på fliken Översikt för att ta hit ett företag från en annan sparfil i stället för att skapa ett. Personalen, de fasta kostnaderna och maskinerna du väljer följer med, och även saldot och ryktet om du vill. Reklamkampanjer blir kvar, liksom jobb, förnödenheter, mark och byggnader. Maskiner vars modd inte kan laddas direkt kommer när du har sparat och laddat spelet igen. Den andra sparfilen ändras inte." />
 		<text name="tc_help_menu_title" text="Entreprenörsmenyn" />
 		<text name="tc_help_menu_1" text="Allt körs från sidan Entreprenör i spelmenyn. Dess flikar finns längst upp, och varje fliks åtgärder finns i knappfältet längst ner: de påverkar den markerade raden. Höger Ctrl + C öppnar den direkt (tangenten kan ändras under Kontroller)." />
 		<text name="tc_help_menu_2_title" text="Översikt" />

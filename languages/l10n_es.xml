@@ -320,6 +320,46 @@
 		<text name="tc_nameReroll_done" text="Todos tienen un nombre nuevo." />
 		<text name="tc_moneyType_companyCreation" text="Creación de empresa" />
 		<text name="finance_tcCompanyCreation" text="Creación de empresa" />
+		<text name="tc_moneyType_importMoving" text="Gastos de mudanza" />
+		<text name="finance_tcImportMoving" text="Gastos de mudanza" />
+		<text name="tc_moneyType_importSupplies" text="Suministros vendidos" />
+		<text name="finance_tcImportSupplies" text="Suministros vendidos" />
+		<text name="tc_import_waitingTitle" text="Máquinas aún por llegar" />
+		<text name="tc_import_waitingBody" text="Máquinas de tu antigua empresa a la espera de mods sin cargar: %d (%s). Guarda la partida, sal al menú principal y vuelve a cargar esta partida con esos mods marcados. Las máquinas irán entonces a tus plazas de aparcamiento." />
+		<text name="tc_import_giveUpButton" text="Dejarlas atrás" />
+		<text name="tc_import_giveUpConfirm" text="¿Dejar atrás estas máquinas para siempre? No te pagarán por ellas." />
+		<text name="tc_import_failedTitle" text="Máquinas que no se pudieron traer" />
+		<text name="tc_import_failedBody" text="Estas máquinas de tu antigua empresa no se pudieron cargar y se han quedado atrás: %s." />
+		<text name="tc_import_button" text="Importar empresa" />
+		<text name="tc_import_hint" text="Si el mod de una máquina no se puede cargar al momento, la máquina queda pendiente: llega cuando hayas guardado y vuelto a cargar la partida." />
+		<text name="tc_import_save" text="Partida" />
+		<text name="tc_import_map" text="Mapa" />
+		<text name="tc_import_mod" text="Mod" />
+		<text name="tc_import_loan" text="Préstamo" />
+		<text name="tc_import_deals" text="Compra a plazos" />
+		<text name="tc_import_count" text="%d de %d" />
+		<text name="tc_import_bringBalance" text="Traer el saldo" />
+		<text name="tc_import_bringReputation" text="Traer la reputación" />
+		<text name="tc_import_balanceAfter" text="Saldo final" />
+		<text name="tc_import_noMachines" text="Esta empresa no tiene máquinas." />
+		<text name="tc_import_staysTitle" text="Se queda atrás" />
+		<text name="tc_import_stays" text="Las campañas de publicidad no vienen con la empresa, así que tendrás que comprar otras aquí. También se quedan: trabajos y facturas, lo que los agricultores piensan de ti, los suministros (te pagan parte de su valor), los animales, las tierras y los edificios. La otra partida no cambia." />
+		<text name="tc_import_status_ready" text="Lista" />
+		<text name="tc_import_status_loadsMod" text="Carga su mod" />
+		<text name="tc_import_status_needsReload" text="Hay que recargar" />
+		<text name="tc_import_status_losesCondition" text="Pierde su estado" />
+		<text name="tc_import_status_notInstalled" text="Falta el mod" />
+		<text name="tc_import_status_hirePurchase" text="Financiada" />
+		<text name="tc_import_status_stolen" text="Robada" />
+		<text name="tc_import_whyNotInstalled" text="Esta máquina no puede venir porque este mod no está instalado o ya no la incluye: %s. Para traerla, sal sin importar y consigue antes el mod." />
+		<text name="tc_import_whyHirePurchase" text="Esta máquina está en compra a plazos y necesita este mod, que no está instalado: %s. Para traerla, sal sin importar y consigue antes el mod." />
+		<text name="tc_import_whyStolen" text="Esta máquina está robada en la otra partida, así que no puede venir." />
+		<text name="tc_import_confirm" text="¿Traer %s a esta granja con %d máquinas? Tu saldo será de %s." />
+		<text name="tc_import_confirmLoads" text="Mods que se cargarán ahora: %s." />
+		<text name="tc_import_confirmWaits" text="Máquinas que esperarán a un mod: %d (%s). Para terminar la importación, guarda la partida, sal al menú principal y vuelve a cargarla con esos mods marcados." />
+		<text name="tc_import_confirmCondition" text="Máquinas que perderán para siempre su estado de Advanced Damage System, porque ese mod no está instalado: %d." />
+		<text name="tc_import_cannotAfford" text="No puedes pagar los gastos de mudanza. Elige una cantidad menor." />
+		<text name="tc_import_failed" text="No se pudo importar la empresa. No se ha cambiado nada." />
 		<text name="tc_reputationTier_unknownContractor" text="Contratista desconocido" />
 		<text name="tc_reputationTier_localContractor" text="Contratista local" />
 		<text name="tc_reputationTier_establishedContractor" text="Contratista establecido" />
@@ -2786,6 +2826,8 @@
 		<text name="tc_help_company_4" text="Desde la pestaña Contratista del menú de construcción, coloca plazas de aparcamiento para las máquinas que regresan de los trabajos, así como lugares de espera o asientos para el personal inactivo. Sin plazas de aparcamiento, las máquinas que regresan de un trabajo no tienen dónde ir." />
 		<text name="tc_help_company_5_title" text="Tu inventario" />
 		<text name="tc_help_company_5" text="Los trabajos consumen semillas, fertilizantes, herbicidas, cal y diésel de las existencias de tu propia granja, así que guarda algunos. La pestaña Suministros muestra lo que tienes. Los ayudantes nunca compran su propio combustible, semillas o fertilizantes mientras este mod esté activado: la configuración del juego para eso está desactivada." />
+		<text name="tc_help_company_6_title" text="Traer una empresa de otra partida" />
+		<text name="tc_help_company_6" text="En un jugador, elige Importar empresa en la pestaña Resumen para traer una empresa de otra partida en vez de crear una. Vienen su personal, sus gastos generales y las máquinas que elijas, y también su saldo y su reputación si quieres. Las campañas de publicidad se quedan atrás, igual que los trabajos, los suministros, las tierras y los edificios. Las máquinas cuyo mod no se puede cargar al momento llegan después de guardar y volver a cargar la partida. La otra partida no cambia." />
 		<text name="tc_help_menu_title" text="El menú Contratista" />
 		<text name="tc_help_menu_1" text="Todo se gestiona desde la página Contratista del menú del juego. Sus pestañas se encuentran en la parte superior, y las acciones de cada pestaña están en la barra de botones inferior: actúan sobre la fila resaltada. Ctrl derecho + C la abre directamente (puedes cambiar la tecla en los controles)." />
 		<text name="tc_help_menu_2_title" text="Resumen" />

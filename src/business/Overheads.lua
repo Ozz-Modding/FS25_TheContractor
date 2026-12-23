@@ -745,6 +745,23 @@ function TheContractorOverheads:forgetFarm(farmId)
     self.statesByFarm[farmId] = nil
 end
 
+-- A saved policy's state.
+function TheContractorOverheads.readStateXML(xmlFile, key)
+    return {
+        enabled = Utils.getNoNil(getXMLBool(xmlFile, key .. "#enabled"), false),
+        billing = Utils.getNoNil(getXMLString(xmlFile, key .. "#billing"), TheContractorOverheads.BILLING.ANNUAL),
+        pendingBilling = getXMLString(xmlFile, key .. "#pendingBilling"),
+        renewalPeriod = Utils.getNoNil(getXMLInt(xmlFile, key .. "#renewalPeriod"), 0),
+        paidUntil = Utils.getNoNil(getXMLInt(xmlFile, key .. "#paidUntil"), 0),
+        termCost = Utils.getNoNil(getXMLFloat(xmlFile, key .. "#termCost"), 0),
+        quotedCost = getXMLFloat(xmlFile, key .. "#quotedCost"),
+        cancelled = Utils.getNoNil(getXMLBool(xmlFile, key .. "#cancelled"), false),
+        noticePeriod = getXMLInt(xmlFile, key .. "#noticePeriod"),
+        level = getXMLString(xmlFile, key .. "#level"),
+        pendingLevel = getXMLString(xmlFile, key .. "#pendingLevel"),
+    }
+end
+
 function TheContractorOverheads:loadFromXMLFile(xmlFile)
     if not g_currentMission:getIsServer() then return end
 
@@ -761,19 +778,7 @@ function TheContractorOverheads:loadFromXMLFile(xmlFile)
         local farmId = getXMLInt(xmlFile, key .. "#farmId")
         local overheadKey = getXMLString(xmlFile, key .. "#key")
         if farmId ~= nil and overheadKey ~= nil then
-            self:applyState(farmId, overheadKey, {
-                enabled = Utils.getNoNil(getXMLBool(xmlFile, key .. "#enabled"), false),
-                billing = Utils.getNoNil(getXMLString(xmlFile, key .. "#billing"), TheContractorOverheads.BILLING.ANNUAL),
-                pendingBilling = getXMLString(xmlFile, key .. "#pendingBilling"),
-                renewalPeriod = Utils.getNoNil(getXMLInt(xmlFile, key .. "#renewalPeriod"), 0),
-                paidUntil = Utils.getNoNil(getXMLInt(xmlFile, key .. "#paidUntil"), 0),
-                termCost = Utils.getNoNil(getXMLFloat(xmlFile, key .. "#termCost"), 0),
-                quotedCost = getXMLFloat(xmlFile, key .. "#quotedCost"),
-                cancelled = Utils.getNoNil(getXMLBool(xmlFile, key .. "#cancelled"), false),
-                noticePeriod = getXMLInt(xmlFile, key .. "#noticePeriod"),
-                level = getXMLString(xmlFile, key .. "#level"),
-                pendingLevel = getXMLString(xmlFile, key .. "#pendingLevel"),
-            })
+            self:applyState(farmId, overheadKey, TheContractorOverheads.readStateXML(xmlFile, key))
         end
 
         index = index + 1

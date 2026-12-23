@@ -320,6 +320,46 @@
 		<text name="tc_nameReroll_done" text="Tout le monde a un nouveau nom." />
 		<text name="tc_moneyType_companyCreation" text="Création d'entreprise" />
 		<text name="finance_tcCompanyCreation" text="Création d'entreprise" />
+		<text name="tc_moneyType_importMoving" text="Frais de déménagement" />
+		<text name="finance_tcImportMoving" text="Frais de déménagement" />
+		<text name="tc_moneyType_importSupplies" text="Fournitures vendues" />
+		<text name="finance_tcImportSupplies" text="Fournitures vendues" />
+		<text name="tc_import_waitingTitle" text="Machines encore attendues" />
+		<text name="tc_import_waitingBody" text="Machines de votre ancienne entreprise en attente de mods non chargés : %d (%s). Sauvegardez la partie, revenez au menu principal et rechargez cette sauvegarde avec ces mods cochés. Les machines iront alors sur vos places de stationnement." />
+		<text name="tc_import_giveUpButton" text="Les laisser" />
+		<text name="tc_import_giveUpConfirm" text="Laisser définitivement ces machines ? Vous ne serez pas payé pour elles." />
+		<text name="tc_import_failedTitle" text="Machines impossibles à amener" />
+		<text name="tc_import_failedBody" text="Ces machines de votre ancienne entreprise n'ont pas pu être chargées et sont restées sur place : %s." />
+		<text name="tc_import_button" text="Importer une entreprise" />
+		<text name="tc_import_hint" text="Si le mod d'une machine ne peut pas être chargé tout de suite, la machine reste en attente : elle arrive une fois la partie sauvegardée et rechargée." />
+		<text name="tc_import_save" text="Sauvegarde" />
+		<text name="tc_import_map" text="Carte" />
+		<text name="tc_import_mod" text="Mod" />
+		<text name="tc_import_loan" text="Prêt" />
+		<text name="tc_import_deals" text="Location-vente" />
+		<text name="tc_import_count" text="%d sur %d" />
+		<text name="tc_import_bringBalance" text="Reprendre le solde" />
+		<text name="tc_import_bringReputation" text="Reprendre la réputation" />
+		<text name="tc_import_balanceAfter" text="Solde final" />
+		<text name="tc_import_noMachines" text="Cette entreprise n'a aucune machine." />
+		<text name="tc_import_staysTitle" text="Reste sur place" />
+		<text name="tc_import_stays" text="Les campagnes publicitaires ne suivent pas : vous devrez en acheter de nouvelles ici. Restent aussi sur place : les travaux et factures, l'opinion des agriculteurs, les fournitures (une partie de leur valeur vous est payée), les animaux, les terres et les bâtiments. L'autre sauvegarde n'est pas modifiée." />
+		<text name="tc_import_status_ready" text="Prête" />
+		<text name="tc_import_status_loadsMod" text="Charge son mod" />
+		<text name="tc_import_status_needsReload" text="À recharger" />
+		<text name="tc_import_status_losesCondition" text="Perd son état" />
+		<text name="tc_import_status_notInstalled" text="Mod manquant" />
+		<text name="tc_import_status_hirePurchase" text="Financée" />
+		<text name="tc_import_status_stolen" text="Volée" />
+		<text name="tc_import_whyNotInstalled" text="Cette machine ne peut pas venir, car ce mod n'est pas installé ou ne la contient plus : %s. Pour l'emmener, quittez sans importer et installez d'abord le mod." />
+		<text name="tc_import_whyHirePurchase" text="Cette machine est en location-vente et a besoin de ce mod, qui n'est pas installé : %s. Pour l'emmener, quittez sans importer et installez d'abord le mod." />
+		<text name="tc_import_whyStolen" text="Cette machine est volée dans l'autre sauvegarde, elle ne peut donc pas venir." />
+		<text name="tc_import_confirm" text="Amener %s dans cette ferme avec %d machines ? Votre solde sera de %s." />
+		<text name="tc_import_confirmLoads" text="Mods chargés maintenant : %s." />
+		<text name="tc_import_confirmWaits" text="Machines qui attendront un mod : %d (%s). Pour terminer l'import, sauvegardez la partie, revenez au menu principal et rechargez cette sauvegarde avec ces mods cochés." />
+		<text name="tc_import_confirmCondition" text="Machines qui perdront définitivement leur état Advanced Damage System, car ce mod n'est pas installé : %d." />
+		<text name="tc_import_cannotAfford" text="Vous n'avez pas les moyens de payer le déménagement. Choisissez un montant plus bas." />
+		<text name="tc_import_failed" text="L'entreprise n'a pas pu être importée. Rien n'a été modifié." />
 		<text name="tc_reputationTier_unknownContractor" text="Entrepreneur inconnu" />
 		<text name="tc_reputationTier_localContractor" text="Entrepreneur local" />
 		<text name="tc_reputationTier_establishedContractor" text="Entrepreneur établi" />
@@ -2786,6 +2826,8 @@
 		<text name="tc_help_company_4" text="Dans l'onglet « Entrepreneur » du menu Construction, placez des emplacements de stationnement pour les machines revenant de chantier, ainsi que des zones d'attente (stationnement debout ou assise) pour le personnel inactif. Sans emplacements de stationnement, les machines de retour de chantier ne peuvent pas stationner." />
 		<text name="tc_help_company_5_title" text="Vos stocks" />
 		<text name="tc_help_company_5" text="Les travaux agricoles utilisent les semences, l'engrais, l'herbicide, la chaux et le diesel de votre propre stock. Assurez-vous d'en conserver. L'onglet « Fournitures » affiche vos stocks. Les ouvriers n'achètent jamais leur propre carburant, leurs semences ou leur engrais lorsque ce mod est installé : cette option est désactivée dans les paramètres du jeu." />
+		<text name="tc_help_company_6_title" text="Amener une entreprise d'une autre sauvegarde" />
+		<text name="tc_help_company_6" text="En solo, choisissez « Importer une entreprise » dans l'onglet « Aperçu » pour amener une entreprise d'une autre sauvegarde au lieu d'en créer une. Son personnel, ses frais généraux et les machines choisies la suivent, ainsi que son solde et sa réputation si vous le voulez. Les campagnes publicitaires restent sur place, comme les travaux, les fournitures, les terres et les bâtiments. Les machines dont le mod ne peut pas être chargé tout de suite arrivent après avoir sauvegardé et rechargé la partie. L'autre sauvegarde n'est pas modifiée." />
 		<text name="tc_help_menu_title" text="Le menu « Entrepreneur »" />
 		<text name="tc_help_menu_1" text="Tout se gère depuis la page « Entrepreneur » du menu du jeu. Les onglets se trouvent en haut, et les actions de chaque onglet sont accessibles via la barre de boutons en bas : elles s'appliquent à la ligne sélectionnée. Ctrl droit + C l'ouvre directement (la touche se change dans les commandes)." />
 		<text name="tc_help_menu_2_title" text="Vue d'ensemble" />

@@ -320,6 +320,46 @@
 		<text name="tc_nameReroll_done" text="Tutti hanno un nuovo nome." />
 		<text name="tc_moneyType_companyCreation" text="Creazione azienda" />
 		<text name="finance_tcCompanyCreation" text="Creazione azienda" />
+		<text name="tc_moneyType_importMoving" text="Spese di trasloco" />
+		<text name="finance_tcImportMoving" text="Spese di trasloco" />
+		<text name="tc_moneyType_importSupplies" text="Scorte vendute" />
+		<text name="finance_tcImportSupplies" text="Scorte vendute" />
+		<text name="tc_import_waitingTitle" text="Macchine ancora in arrivo" />
+		<text name="tc_import_waitingBody" text="Macchine della tua vecchia azienda in attesa di mod non caricate: %d (%s). Salva la partita, esci al menu principale e ricarica questo salvataggio con quelle mod selezionate. Le macchine andranno poi nei tuoi posti macchina." />
+		<text name="tc_import_giveUpButton" text="Lasciale indietro" />
+		<text name="tc_import_giveUpConfirm" text="Lasciare indietro queste macchine per sempre? Non verrai pagato per esse." />
+		<text name="tc_import_failedTitle" text="Macchine che non è stato possibile portare" />
+		<text name="tc_import_failedBody" text="Queste macchine della tua vecchia azienda non sono state caricate e sono rimaste indietro: %s." />
+		<text name="tc_import_button" text="Importa azienda" />
+		<text name="tc_import_hint" text="Se la mod di una macchina non può essere caricata subito, la macchina resta in attesa: arriva dopo aver salvato e ricaricato la partita." />
+		<text name="tc_import_save" text="Salvataggio" />
+		<text name="tc_import_map" text="Mappa" />
+		<text name="tc_import_mod" text="Mod" />
+		<text name="tc_import_loan" text="Prestito" />
+		<text name="tc_import_deals" text="Acquisto a rate" />
+		<text name="tc_import_count" text="%d di %d" />
+		<text name="tc_import_bringBalance" text="Porta il saldo" />
+		<text name="tc_import_bringReputation" text="Porta la reputazione" />
+		<text name="tc_import_balanceAfter" text="Saldo finale" />
+		<text name="tc_import_noMachines" text="Questa azienda non ha macchine." />
+		<text name="tc_import_staysTitle" text="Resta indietro" />
+		<text name="tc_import_stays" text="Le campagne pubblicitarie non arrivano con l'azienda: dovrai comprarne di nuove qui. Restano indietro anche: lavori e fatture, l'opinione degli agricoltori, le scorte (ti viene pagata una parte del loro valore), gli animali, i terreni e gli edifici. L'altro salvataggio non viene modificato." />
+		<text name="tc_import_status_ready" text="Pronta" />
+		<text name="tc_import_status_loadsMod" text="Carica la mod" />
+		<text name="tc_import_status_needsReload" text="Da ricaricare" />
+		<text name="tc_import_status_losesCondition" text="Perde lo stato" />
+		<text name="tc_import_status_notInstalled" text="Mod mancante" />
+		<text name="tc_import_status_hirePurchase" text="A rate" />
+		<text name="tc_import_status_stolen" text="Rubata" />
+		<text name="tc_import_whyNotInstalled" text="Questa macchina non può venire perché questa mod non è installata o non la contiene più: %s. Per portarla, esci senza importare e procurati prima la mod." />
+		<text name="tc_import_whyHirePurchase" text="Questa macchina è in acquisto a rate e ha bisogno di questa mod, che non è installata: %s. Per portarla, esci senza importare e procurati prima la mod." />
+		<text name="tc_import_whyStolen" text="Questa macchina risulta rubata nell'altro salvataggio, quindi non può venire." />
+		<text name="tc_import_confirm" text="Portare %s in questa fattoria con %d macchine? Il tuo saldo sarà di %s." />
+		<text name="tc_import_confirmLoads" text="Mod che verranno caricate ora: %s." />
+		<text name="tc_import_confirmWaits" text="Macchine che aspetteranno una mod: %d (%s). Per completare l'importazione, salva la partita, esci al menu principale e ricarica questo salvataggio con quelle mod selezionate." />
+		<text name="tc_import_confirmCondition" text="Macchine che perderanno per sempre il loro stato di Advanced Damage System, perché quella mod non è installata: %d." />
+		<text name="tc_import_cannotAfford" text="Non puoi permetterti le spese di trasloco. Scegli un importo più basso." />
+		<text name="tc_import_failed" text="Non è stato possibile importare l'azienda. Non è cambiato nulla." />
 		<text name="tc_reputationTier_unknownContractor" text="Appaltatore sconosciuto" />
 		<text name="tc_reputationTier_localContractor" text="Appaltatore locale" />
 		<text name="tc_reputationTier_establishedContractor" text="Appaltatore affermato" />
@@ -2786,6 +2826,8 @@
 		<text name="tc_help_company_4" text="Dal menu Costruzione, scheda Appaltatore, posiziona posti auto per i macchinari che rientrano dai lavori e posti a sedere o sedie dove il personale inattivo può aspettare. Senza posti auto, i macchinari di ritorno da un lavoro non hanno un posto dove andare." />
 		<text name="tc_help_company_5_title" text="Le tue scorte" />
 		<text name="tc_help_company_5" text="I lavori richiedono sementi, fertilizzanti, erbicidi, calce e gasolio dalle scorte della tua fattoria, quindi tienine sempre una scorta. La scheda Forniture mostra le tue scorte. Gli aiutanti non acquistano mai carburante, sementi o fertilizzanti con questa mod attiva: le impostazioni di gioco relative a questo sono disattivate." />
+		<text name="tc_help_company_6_title" text="Portare un'azienda da un altro salvataggio" />
+		<text name="tc_help_company_6" text="In giocatore singolo, scegli Importa azienda nella scheda Panoramica per portare un'azienda da un altro salvataggio invece di crearne una. Arrivano il personale, le spese generali e le macchine che scegli, e se vuoi anche il saldo e la reputazione. Le campagne pubblicitarie restano indietro, come i lavori, le scorte, i terreni e gli edifici. Le macchine la cui mod non può essere caricata subito arrivano dopo aver salvato e ricaricato la partita. L'altro salvataggio non viene modificato." />
 		<text name="tc_help_menu_title" text="Il menu Appaltatore" />
 		<text name="tc_help_menu_1" text="Tutto viene gestito dalla pagina Appaltatore del menu di gioco. Le sue schede si trovano nella parte superiore e le azioni di ciascuna scheda sono nella barra dei pulsanti in basso: agiscono sulla riga evidenziata. Ctrl destro + C la apre direttamente (puoi cambiare il tasto nei comandi)." />
 		<text name="tc_help_menu_2_title" text="Panoramica" />

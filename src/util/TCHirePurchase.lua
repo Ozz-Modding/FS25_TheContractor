@@ -91,6 +91,18 @@ function TCHirePurchase.getQuote(baseCost, deposit, months, finalFee)
     }
 end
 
+-- Server: a deal from another save (244) carried on with a copy of its
+-- vehicle, as far through as it was. terms: { baseCost, deposit,
+-- durationMonths, finalFee, monthsPaid }. Returns whether it was.
+function TCHirePurchase.resume(terms, farmId, vehicle)
+    local deal = TCHirePurchase.newDeal(terms.baseCost, terms.deposit, terms.durationMonths, terms.finalFee)
+    if deal == nil then
+        return false
+    end
+    deal.monthsPaid = terms.monthsPaid
+    return TCHirePurchase.register(deal, farmId, vehicle)
+end
+
 -- Server: a deal made with newDeal taken out on a vehicle by a farm,
 -- registered with the mod here and sent to every client (as its own
 -- NewLeaseDealEvent does). Returns whether it was.

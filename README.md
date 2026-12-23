@@ -39,6 +39,7 @@ The mod has its own pages in the in-game menu's **Help**, covering every part of
 
 ### Your company
 - Found a contracting company for your farm from the new **Contractor** menu
+- Or **import a company** from another save in single-player: its staff, overheads, logo and the machines you pick, plus its balance and reputation if you want them. Script-free vehicle mods the new save is missing are loaded on the spot; machines that need another mod arrive once you've saved and loaded the game with it. Advertising campaigns, jobs, supplies, land and buildings stay behind, and the old save isn't changed
 - **Reputation** grows with good work and drops with failed, poor or botched jobs, and it decides how much work comes your way and how big. Six ranks, from Unknown to Prestigious Contractor
 - **Advertising** campaigns, from the local newspaper through to national magazines and online, unlocking as your rank grows
 - An **Important** board on the Overview for anything that needs your attention
@@ -123,7 +124,7 @@ The mod has its own pages in the in-game menu's **Help**, covering every part of
 
 ## Company logo and signs
 
-The Overview's company card and the signs (construction menu, Contractor tab: the freestanding **Company Sign** and the **Company Wall Sign**, 1.5 m or 3 m square, at 1 m, 3 m or 6 m) show a logo. To use your own, save it as `logo.dds` (or `logo.png`) in `Documents/My Games/FarmingSimulator2025/modSettings/FS25_TheContractor/` (the mod creates the folder, its `signs` and `names` folders and a `README.txt` explaining them when a save loads; the README is rewritten on every load, so edits to it are lost). To give one save a different logo, put it in a `savegame<N>` folder in there named after the save's slot (`savegame1/logo.dds` for save 1); a save without one uses the shared `logo.dds`.
+The Overview's company card and the signs (construction menu, Contractor tab: the freestanding **Company Sign** and the **Company Wall Sign**, 1.5 m or 3 m square, at 1 m, 3 m or 6 m) show a logo. To use your own, save it as `logo.dds` (or `logo.png`) in `Documents/My Games/FarmingSimulator2025/modSettings/FS25_TheContractor/` (the mod creates the folder, its `signs` and `names` folders and a `README.txt` explaining them when a save loads; the README is rewritten on every load, so edits to it are lost). To give one save a different logo, put it in a `savegame<N>` folder in there named after the save's slot (`savegame1/logo.dds` for save 1); a save without one uses the shared `logo.dds`. Importing a company copies its save's own logo across when you next save, unless the new save already has one.
 
 - It must be square, with sides a multiple of 4 (512×512 or 1024×1024 work well). Any other shape is stretched to fit.
 - DDS is best, ideally with mipmaps (GIANTS Texture Tool, or paint.net's DDS export). A PNG works too, but you'll get warnings in the game's log if you don't use DDS. If there's a DDS and a PNG of the same name, the DDS is used.

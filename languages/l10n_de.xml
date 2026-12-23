@@ -320,6 +320,46 @@
 		<text name="tc_nameReroll_done" text="Alle haben einen neuen Namen." />
 		<text name="tc_moneyType_companyCreation" text="Unternehmensgründung" />
 		<text name="finance_tcCompanyCreation" text="Unternehmensgründung" />
+		<text name="tc_moneyType_importMoving" text="Umzugskosten" />
+		<text name="finance_tcImportMoving" text="Umzugskosten" />
+		<text name="tc_moneyType_importSupplies" text="Verkaufte Vorräte" />
+		<text name="finance_tcImportSupplies" text="Verkaufte Vorräte" />
+		<text name="tc_import_waitingTitle" text="Maschinen noch unterwegs" />
+		<text name="tc_import_waitingBody" text="Maschinen deiner alten Firma, die auf nicht geladene Mods warten: %d (%s). Speichere das Spiel, kehre ins Hauptmenü zurück und lade diesen Spielstand erneut mit diesen Mods ausgewählt. Die Maschinen kommen dann auf deine Parkplätze." />
+		<text name="tc_import_giveUpButton" text="Zurücklassen" />
+		<text name="tc_import_giveUpConfirm" text="Diese Maschinen endgültig zurücklassen? Du bekommst nichts dafür." />
+		<text name="tc_import_failedTitle" text="Maschinen, die nicht mitkommen konnten" />
+		<text name="tc_import_failedBody" text="Diese Maschinen deiner alten Firma konnten nicht geladen werden und sind zurückgeblieben: %s." />
+		<text name="tc_import_button" text="Unternehmen importieren" />
+		<text name="tc_import_hint" text="Kann der Mod einer Maschine nicht sofort geladen werden, steht die Maschine noch aus: Sie kommt an, sobald du das Spiel gespeichert und neu geladen hast." />
+		<text name="tc_import_save" text="Spielstand" />
+		<text name="tc_import_map" text="Karte" />
+		<text name="tc_import_mod" text="Mod" />
+		<text name="tc_import_loan" text="Kredit" />
+		<text name="tc_import_deals" text="Mietkauf" />
+		<text name="tc_import_count" text="%d von %d" />
+		<text name="tc_import_bringBalance" text="Kontostand mitnehmen" />
+		<text name="tc_import_bringReputation" text="Ansehen mitnehmen" />
+		<text name="tc_import_balanceAfter" text="Kontostand danach" />
+		<text name="tc_import_noMachines" text="Dieses Unternehmen hat keine Maschinen." />
+		<text name="tc_import_staysTitle" text="Bleibt zurück" />
+		<text name="tc_import_stays" text="Werbekampagnen kommen nicht mit, du musst hier neue kaufen. Ebenfalls zurück bleiben: Aufträge und Rechnungen, was die Landwirte von dir halten, Vorräte (du bekommst einen Teil ihres Werts), Tiere, Land und Gebäude. Der andere Spielstand wird nicht verändert." />
+		<text name="tc_import_status_ready" text="Bereit" />
+		<text name="tc_import_status_loadsMod" text="Lädt den Mod" />
+		<text name="tc_import_status_needsReload" text="Neu laden nötig" />
+		<text name="tc_import_status_losesCondition" text="Verliert Zustand" />
+		<text name="tc_import_status_notInstalled" text="Mod fehlt" />
+		<text name="tc_import_status_hirePurchase" text="Finanziert" />
+		<text name="tc_import_status_stolen" text="Gestohlen" />
+		<text name="tc_import_whyNotInstalled" text="Diese Maschine kann nicht mitkommen, weil dieser Mod nicht installiert ist oder sie nicht mehr enthält: %s. Um sie mitzunehmen, brich den Import ab und besorge zuerst den Mod." />
+		<text name="tc_import_whyHirePurchase" text="Diese Maschine läuft über Mietkauf und braucht diesen Mod, der nicht installiert ist: %s. Um sie mitzunehmen, brich den Import ab und besorge zuerst den Mod." />
+		<text name="tc_import_whyStolen" text="Diese Maschine ist im anderen Spielstand gestohlen und kann nicht mitkommen." />
+		<text name="tc_import_confirm" text="%s mit %d Maschinen auf diesen Hof holen? Dein Kontostand beträgt dann %s." />
+		<text name="tc_import_confirmLoads" text="Mods, die jetzt geladen werden: %s." />
+		<text name="tc_import_confirmWaits" text="Maschinen, die auf einen Mod warten: %d (%s). Um den Import abzuschließen, speichere das Spiel, kehre ins Hauptmenü zurück und lade diesen Spielstand erneut mit diesen Mods ausgewählt." />
+		<text name="tc_import_confirmCondition" text="Maschinen, die ihren Zustand aus Advanced Damage System endgültig verlieren, weil der Mod nicht installiert ist: %d." />
+		<text name="tc_import_cannotAfford" text="Du kannst dir die Umzugskosten nicht leisten. Wähle einen niedrigeren Betrag." />
+		<text name="tc_import_failed" text="Das Unternehmen konnte nicht importiert werden. Es wurde nichts verändert." />
 		<text name="tc_reputationTier_unknownContractor" text="Unbekanntes Lohnunternehmen" />
 		<text name="tc_reputationTier_localContractor" text="Örtliches Lohnunternehmen" />
 		<text name="tc_reputationTier_establishedContractor" text="Etabliertes Lohnunternehmen" />
@@ -2786,6 +2826,8 @@
 		<text name="tc_help_company_4" text="Platziere im Baumenü unter „Lohnunternehmen“ Stellplätze für heimkehrende Maschinen sowie Steh- oder Sitzplätze für freies Personal. Ohne Stellplatz können zurückkehrende Maschinen nicht eingeparkt werden." />
 		<text name="tc_help_company_5_title" text="Dein Vorrat" />
 		<text name="tc_help_company_5" text="Bei Aufträgen stammen Saatgut, Dünger, Herbizid, Kalk und Diesel aus deinem Hofbestand. Unter „Vorräte“ siehst du, was noch da ist. Solange die Mod aktiv ist, kaufen Helfer Kraftstoff, Saatgut und Dünger nicht selbst zu. Die entsprechenden Spieleinstellungen sind deaktiviert." />
+		<text name="tc_help_company_6_title" text="Ein Unternehmen aus einem anderen Spielstand holen" />
+		<text name="tc_help_company_6" text="Im Einzelspieler kannst du unter „Übersicht“ mit „Unternehmen importieren“ ein Unternehmen aus einem anderen Spielstand holen, statt eines zu gründen. Personal, laufende Kosten und die gewählten Maschinen kommen mit, auf Wunsch auch Kontostand und Ansehen. Werbekampagnen bleiben zurück, ebenso Aufträge, Vorräte, Land und Gebäude. Maschinen, deren Mod nicht sofort geladen werden kann, kommen nach dem Speichern und erneuten Laden an. Der andere Spielstand wird nicht verändert." />
 		<text name="tc_help_menu_title" text="Das Menü „Lohnunternehmen“" />
 		<text name="tc_help_menu_1" text="Die Betriebsführung erfolgt im Spielmenü unter „Lohnunternehmen“. Oben wechselst du die Reiter. Die Schaltflächen unten gelten für die markierte Zeile. Mit Strg rechts + C öffnest du die Seite direkt (die Taste lässt sich in der Steuerung ändern)." />
 		<text name="tc_help_menu_2_title" text="Übersicht" />

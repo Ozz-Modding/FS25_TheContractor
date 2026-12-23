@@ -547,6 +547,33 @@ function TheContractorOffice:forgetFarm(farmId)
     self.membersByFarm[farmId] = nil
 end
 
+-- A saved member, with the id saved (nil from an old save), or nil.
+function TheContractorOffice.readMemberXML(xmlFile, key)
+    local farmId = getXMLInt(xmlFile, key .. "#farmId")
+    local role = getXMLString(xmlFile, key .. "#role")
+    -- A storekeeper from before 098 isn't office staff any more: dropped.
+    if farmId == nil or TheContractorOffice.ROLES[role] == nil then
+        return nil
+    end
+    local name = Utils.getNoNil(getXMLString(xmlFile, key .. "#name"), "?")
+    local level = math.max(1, math.min(Utils.getNoNil(getXMLInt(xmlFile, key .. "#level"), 1),
+        TheContractorOffice.MAX_LEVEL))
+    return {
+        id = getXMLInt(xmlFile, key .. "#id"),
+        role = role,
+        farmId = farmId,
+        name = name,
+        gender = getXMLString(xmlFile, key .. "#gender") or TheContractorStaff.guessGender(name),
+        appearance = TCWorkerAppearance.readXML(xmlFile, key .. ".appearance"),
+        salary = Utils.getNoNil(getXMLFloat(xmlFile, key .. "#salary"),
+            TheContractorOffice.getLevelSalary(role, level)),
+        level = level,
+        hiredPeriod = Utils.getNoNil(getXMLInt(xmlFile, key .. "#hiredPeriod"), 0),
+        ageAtHire = Utils.getNoNil(getXMLInt(xmlFile, key .. "#ageAtHire"), TheContractorOffice.AGE_MIN),
+        trainingUntilDay = getXMLInt(xmlFile, key .. "#trainingUntilDay"),
+    }
+end
+
 function TheContractorOffice:loadFromXMLFile(xmlFile)
     if not g_currentMission:getIsServer() then return end
 
@@ -560,33 +587,13 @@ function TheContractorOffice:loadFromXMLFile(xmlFile)
             break
         end
 
-        local farmId = getXMLInt(xmlFile, key .. "#farmId")
-        local role = getXMLString(xmlFile, key .. "#role")
-        -- A storekeeper from before 098 isn't office staff any more: dropped.
-        if farmId ~= nil and TheContractorOffice.ROLES[role] ~= nil then
-            local name = Utils.getNoNil(getXMLString(xmlFile, key .. "#name"), "?")
-            local level = math.max(1, math.min(Utils.getNoNil(getXMLInt(xmlFile, key .. "#level"), 1),
-                TheContractorOffice.MAX_LEVEL))
-            local id = getXMLInt(xmlFile, key .. "#id")
-            if id == nil then
-                id = staff:takeWorkerId()
+        local member = TheContractorOffice.readMemberXML(xmlFile, key)
+        if member ~= nil then
+            if member.id == nil then
+                member.id = staff:takeWorkerId()
             else
-                staff:reserveWorkerId(id)
+                staff:reserveWorkerId(member.id)
             end
-            local member = {
-                id = id,
-                role = role,
-                farmId = farmId,
-                name = name,
-                gender = getXMLString(xmlFile, key .. "#gender") or TheContractorStaff.guessGender(name),
-                appearance = TCWorkerAppearance.readXML(xmlFile, key .. ".appearance"),
-                salary = Utils.getNoNil(getXMLFloat(xmlFile, key .. "#salary"),
-                    TheContractorOffice.getLevelSalary(role, level)),
-                level = level,
-                hiredPeriod = Utils.getNoNil(getXMLInt(xmlFile, key .. "#hiredPeriod"), 0),
-                ageAtHire = Utils.getNoNil(getXMLInt(xmlFile, key .. "#ageAtHire"), TheContractorOffice.AGE_MIN),
-                trainingUntilDay = getXMLInt(xmlFile, key .. "#trainingUntilDay"),
-            }
             self:addLoadedMember(member)
         end
 

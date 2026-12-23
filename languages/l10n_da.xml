@@ -320,6 +320,46 @@
 		<text name="tc_nameReroll_done" text="Alle har fået et nyt navn." />
 		<text name="tc_moneyType_companyCreation" text="Virksomhedsoprettelse" />
 		<text name="finance_tcCompanyCreation" text="Virksomhedsoprettelse" />
+		<text name="tc_moneyType_importMoving" text="Flytteomkostninger" />
+		<text name="finance_tcImportMoving" text="Flytteomkostninger" />
+		<text name="tc_moneyType_importSupplies" text="Solgte forsyninger" />
+		<text name="finance_tcImportSupplies" text="Solgte forsyninger" />
+		<text name="tc_import_waitingTitle" text="Maskiner på vej" />
+		<text name="tc_import_waitingBody" text="Maskiner fra din gamle virksomhed, der venter på mods, som ikke er indlæst: %d (%s). Gem spillet, gå til hovedmenuen, og indlæs dette gemte spil igen med de mods valgt. Maskinerne kører derefter til dine parkeringspladser." />
+		<text name="tc_import_giveUpButton" text="Efterlad dem" />
+		<text name="tc_import_giveUpConfirm" text="Vil du efterlade disse maskiner for altid? Du får ingen betaling for dem." />
+		<text name="tc_import_failedTitle" text="Maskiner, der ikke kunne komme med" />
+		<text name="tc_import_failedBody" text="Disse maskiner fra din gamle virksomhed kunne ikke indlæses og er blevet tilbage: %s." />
+		<text name="tc_import_button" text="Importér virksomhed" />
+		<text name="tc_import_hint" text="Hvis en maskines mod ikke kan indlæses med det samme, afventer maskinen: den kommer, når du har gemt og indlæst spillet igen." />
+		<text name="tc_import_save" text="Gemt spil" />
+		<text name="tc_import_map" text="Kort" />
+		<text name="tc_import_mod" text="Mod" />
+		<text name="tc_import_loan" text="Lån" />
+		<text name="tc_import_deals" text="Køb på afbetaling" />
+		<text name="tc_import_count" text="%d af %d" />
+		<text name="tc_import_bringBalance" text="Tag saldoen med" />
+		<text name="tc_import_bringReputation" text="Tag omdømmet med" />
+		<text name="tc_import_balanceAfter" text="Saldo bagefter" />
+		<text name="tc_import_noMachines" text="Denne virksomhed har ingen maskiner." />
+		<text name="tc_import_staysTitle" text="Bliver tilbage" />
+		<text name="tc_import_stays" text="Reklamekampagner følger ikke med virksomheden, så du skal købe nye her. Disse bliver også tilbage: job og fakturaer, hvad landmændene synes om dig, forsyninger (du får en del af deres værdi), dyr, jord og bygninger. Det andet gemte spil ændres ikke." />
+		<text name="tc_import_status_ready" text="Klar" />
+		<text name="tc_import_status_loadsMod" text="Indlæser mod" />
+		<text name="tc_import_status_needsReload" text="Skal genindlæses" />
+		<text name="tc_import_status_losesCondition" text="Mister tilstand" />
+		<text name="tc_import_status_notInstalled" text="Mod mangler" />
+		<text name="tc_import_status_hirePurchase" text="På afbetaling" />
+		<text name="tc_import_status_stolen" text="Stjålet" />
+		<text name="tc_import_whyNotInstalled" text="Denne maskine kan ikke komme med, fordi denne mod ikke er installeret eller ikke længere har den: %s. Vil du have den med, så luk uden at importere, og hent modden først." />
+		<text name="tc_import_whyHirePurchase" text="Denne maskine er købt på afbetaling og kræver denne mod, som ikke er installeret: %s. Vil du have den med, så luk uden at importere, og hent modden først." />
+		<text name="tc_import_whyStolen" text="Denne maskine er stjålet i det andet gemte spil, så den kan ikke komme med." />
+		<text name="tc_import_confirm" text="Vil du hente %s til denne gård med %d maskiner? Din saldo bliver %s." />
+		<text name="tc_import_confirmLoads" text="Mods, der indlæses nu: %s." />
+		<text name="tc_import_confirmWaits" text="Maskiner, der venter på en mod: %d (%s). For at afslutte importen skal du gemme spillet, gå til hovedmenuen og indlæse dette gemte spil igen med de mods valgt." />
+		<text name="tc_import_confirmCondition" text="Maskiner, der for altid mister deres tilstand fra Advanced Damage System, fordi den mod ikke er installeret: %d." />
+		<text name="tc_import_cannotAfford" text="Du har ikke råd til flytteomkostningerne. Vælg et lavere beløb." />
+		<text name="tc_import_failed" text="Virksomheden kunne ikke importeres. Intet er ændret." />
 		<text name="tc_reputationTier_unknownContractor" text="Ukendt entreprenør" />
 		<text name="tc_reputationTier_localContractor" text="Lokal entreprenør" />
 		<text name="tc_reputationTier_establishedContractor" text="Etableret entreprenør" />
@@ -2786,6 +2826,8 @@
 		<text name="tc_help_company_4" text="Fra fanen Entreprenør i byggemenuen skal du placere parkeringspladser til maskiner, der kommer tilbage fra arbejde, og ståpladser eller siddepladser, hvor inaktivt personale venter. Uden parkeringspladser har maskiner, der er tilbage fra et arbejde, ingen steder at gå hen." />
 		<text name="tc_help_company_5_title" text="Dit lager" />
 		<text name="tc_help_company_5" text="Job tager frø, gødning, herbicid, kalk og diesel fra din egen gårds lager, så behold noget. Fanen Forsyninger viser, hvad du har. Hjælpere køber aldrig deres eget brændstof, frø eller gødning, mens denne mod er aktiv: spillets indstillinger for det er slået fra." />
+		<text name="tc_help_company_6_title" text="Hent en virksomhed fra et andet gemt spil" />
+		<text name="tc_help_company_6" text="I singleplayer kan du vælge Importér virksomhed på fanen Oversigt for at hente en virksomhed fra et andet gemt spil i stedet for at oprette en. Personalet, de faste udgifter og de maskiner, du vælger, følger med, og også saldoen og omdømmet, hvis du vil. Reklamekampagner bliver tilbage, ligesom job, forsyninger, jord og bygninger. Maskiner, hvis mod ikke kan indlæses med det samme, kommer, når du har gemt og indlæst spillet igen. Det andet gemte spil ændres ikke." />
 		<text name="tc_help_menu_title" text="Entreprenørmenuen" />
 		<text name="tc_help_menu_1" text="Alt køres fra siden Entreprenør i spillets menu. Dens faner er øverst, og hver fanes handlinger er i knaplinjen nederst: de reagerer på den fremhævede række. Højre Ctrl + C åbner den direkte (tasten kan ændres under Styring)." />
 		<text name="tc_help_menu_2_title" text="Oversigt" />

@@ -320,6 +320,46 @@
 		<text name="tc_nameReroll_done" text="Iedereen heeft een nieuwe naam." />
 		<text name="tc_moneyType_companyCreation" text="Bedrijfsoprichting" />
 		<text name="finance_tcCompanyCreation" text="Bedrijfsoprichting" />
+		<text name="tc_moneyType_importMoving" text="Verhuiskosten" />
+		<text name="finance_tcImportMoving" text="Verhuiskosten" />
+		<text name="tc_moneyType_importSupplies" text="Verkochte voorraden" />
+		<text name="finance_tcImportSupplies" text="Verkochte voorraden" />
+		<text name="tc_import_waitingTitle" text="Machines nog onderweg" />
+		<text name="tc_import_waitingBody" text="Machines van je oude bedrijf die wachten op mods die niet geladen zijn: %d (%s). Sla het spel op, ga naar het hoofdmenu en laad deze savegame opnieuw met die mods aangevinkt. De machines gaan dan naar je parkeerplaatsen." />
+		<text name="tc_import_giveUpButton" text="Achterlaten" />
+		<text name="tc_import_giveUpConfirm" text="Deze machines voorgoed achterlaten? Je krijgt er niets voor." />
+		<text name="tc_import_failedTitle" text="Machines die niet mee konden" />
+		<text name="tc_import_failedBody" text="Deze machines van je oude bedrijf konden niet worden geladen en zijn achtergebleven: %s." />
+		<text name="tc_import_button" text="Bedrijf importeren" />
+		<text name="tc_import_hint" text="Kan de mod van een machine niet meteen geladen worden, dan blijft de machine in de wacht staan: ze komt aan zodra je het spel hebt opgeslagen en opnieuw geladen." />
+		<text name="tc_import_save" text="Savegame" />
+		<text name="tc_import_map" text="Kaart" />
+		<text name="tc_import_mod" text="Mod" />
+		<text name="tc_import_loan" text="Lening" />
+		<text name="tc_import_deals" text="Huurkoop" />
+		<text name="tc_import_count" text="%d van %d" />
+		<text name="tc_import_bringBalance" text="Saldo meenemen" />
+		<text name="tc_import_bringReputation" text="Reputatie meenemen" />
+		<text name="tc_import_balanceAfter" text="Saldo daarna" />
+		<text name="tc_import_noMachines" text="Dit bedrijf heeft geen machines." />
+		<text name="tc_import_staysTitle" text="Blijft achter" />
+		<text name="tc_import_stays" text="Reclamecampagnes komen niet mee met het bedrijf, dus die moet je hier opnieuw kopen. Ook achter blijven: klussen en facturen, wat de boeren van je vinden, voorraden (je krijgt een deel van hun waarde), dieren, land en gebouwen. De andere savegame verandert niet." />
+		<text name="tc_import_status_ready" text="Klaar" />
+		<text name="tc_import_status_loadsMod" text="Laadt de mod" />
+		<text name="tc_import_status_needsReload" text="Herladen nodig" />
+		<text name="tc_import_status_losesCondition" text="Verliest conditie" />
+		<text name="tc_import_status_notInstalled" text="Mod ontbreekt" />
+		<text name="tc_import_status_hirePurchase" text="Gefinancierd" />
+		<text name="tc_import_status_stolen" text="Gestolen" />
+		<text name="tc_import_whyNotInstalled" text="Deze machine kan niet mee, omdat deze mod niet geïnstalleerd is of haar niet meer bevat: %s. Wil je haar meenemen, stop dan zonder te importeren en haal eerst de mod op." />
+		<text name="tc_import_whyHirePurchase" text="Deze machine is op huurkoop en heeft deze mod nodig, die niet geïnstalleerd is: %s. Wil je haar meenemen, stop dan zonder te importeren en haal eerst de mod op." />
+		<text name="tc_import_whyStolen" text="Deze machine is gestolen in de andere savegame en kan dus niet mee." />
+		<text name="tc_import_confirm" text="%s met %d machines naar deze boerderij halen? Je saldo wordt %s." />
+		<text name="tc_import_confirmLoads" text="Mods die nu geladen worden: %s." />
+		<text name="tc_import_confirmWaits" text="Machines die op een mod wachten: %d (%s). Om de import af te ronden sla je het spel op, ga je naar het hoofdmenu en laad je deze savegame opnieuw met die mods aangevinkt." />
+		<text name="tc_import_confirmCondition" text="Machines die hun conditie van Advanced Damage System voorgoed verliezen, omdat die mod niet geïnstalleerd is: %d." />
+		<text name="tc_import_cannotAfford" text="Je kunt de verhuiskosten niet betalen. Kies een lager bedrag." />
+		<text name="tc_import_failed" text="Het bedrijf kon niet geïmporteerd worden. Er is niets veranderd." />
 		<text name="tc_reputationTier_unknownContractor" text="Onbekende aannemer" />
 		<text name="tc_reputationTier_localContractor" text="Lokale aannemer" />
 		<text name="tc_reputationTier_establishedContractor" text="Gevestigde aannemer" />
@@ -2786,6 +2826,8 @@
 		<text name="tc_help_company_4" text="Plaats vanuit het menu 'Aannemer' in het bouwmenu parkeerplaatsen voor machines die terugkomen van klussen, en staanplaatsen of zitplaatsen waar personeel dat niet aan het werk is kan wachten. Zonder parkeerplaatsen hebben machines die terugkomen van een klus nergens heen te gaan." />
 		<text name="tc_help_company_5_title" text="Uw voorraad" />
 		<text name="tc_help_company_5" text="Werkzaamheden gebruiken zaad, kunstmest, herbicide, kalk en diesel uit je eigen voorraad, dus zorg dat je er wat van op voorraad hebt. Het tabblad 'Voorraden' toont wat je hebt. Helpers kopen nooit hun eigen brandstof, zaad of kunstmest zolang deze mod actief is: de spelinstellingen hiervoor zijn uitgeschakeld." />
+		<text name="tc_help_company_6_title" text="Een bedrijf uit een andere savegame halen" />
+		<text name="tc_help_company_6" text="Kies in singleplayer op het tabblad Overzicht voor Bedrijf importeren om een bedrijf uit een andere savegame te halen in plaats van er een op te richten. Het personeel, de vaste lasten en de machines die je kiest komen mee, en als je wilt ook het saldo en de reputatie. Reclamecampagnes blijven achter, net als klussen, voorraden, land en gebouwen. Machines waarvan de mod niet meteen geladen kan worden, komen aan nadat je het spel hebt opgeslagen en opnieuw geladen. De andere savegame verandert niet." />
 		<text name="tc_help_menu_title" text="Het menu 'Aannemer'" />
 		<text name="tc_help_menu_1" text="Alles wordt beheerd vanuit de pagina 'Aannemer' in het in-game menu. De tabbladen bevinden zich bovenaan en de acties van elk tabblad staan in de knoppenbalk onderaan: ze werken op de gemarkeerde rij. Rechter Ctrl + C opent de pagina direct (de toets is te wijzigen bij de besturing)." />
 		<text name="tc_help_menu_2_title" text="Overzicht" />

@@ -320,6 +320,46 @@
 		<text name="tc_nameReroll_done" text="У всех новые имена."/>
 		<text name="tc_moneyType_companyCreation" text="Создание компании"/>
 		<text name="finance_tcCompanyCreation" text="Создание компании"/>
+		<text name="tc_moneyType_importMoving" text="Расходы на переезд"/>
+		<text name="finance_tcImportMoving" text="Расходы на переезд"/>
+		<text name="tc_moneyType_importSupplies" text="Проданные запасы"/>
+		<text name="finance_tcImportSupplies" text="Проданные запасы"/>
+		<text name="tc_import_waitingTitle" text="Техника ещё в пути"/>
+		<text name="tc_import_waitingBody" text="Техника вашей старой компании, ожидающая незагруженных модов: %d (%s). Сохраните игру, выйдите в главное меню и загрузите это сохранение снова, отметив эти моды. После этого техника отправится на ваши парковочные места."/>
+		<text name="tc_import_giveUpButton" text="Оставить её"/>
+		<text name="tc_import_giveUpConfirm" text="Оставить эту технику навсегда? Денег за неё вы не получите."/>
+		<text name="tc_import_failedTitle" text="Техника, которую не удалось привезти"/>
+		<text name="tc_import_failedBody" text="Эту технику вашей старой компании не удалось загрузить, и она осталась на месте: %s."/>
+		<text name="tc_import_button" text="Импорт компании"/>
+		<text name="tc_import_hint" text="Если мод машины нельзя загрузить сразу, она остаётся в ожидании и прибудет после сохранения и повторной загрузки игры."/>
+		<text name="tc_import_save" text="Сохранение"/>
+		<text name="tc_import_map" text="Карта"/>
+		<text name="tc_import_mod" text="Мод"/>
+		<text name="tc_import_loan" text="Кредит"/>
+		<text name="tc_import_deals" text="Рассрочка"/>
+		<text name="tc_import_count" text="%d из %d"/>
+		<text name="tc_import_bringBalance" text="Перенести баланс"/>
+		<text name="tc_import_bringReputation" text="Перенести репутацию"/>
+		<text name="tc_import_balanceAfter" text="Итоговый баланс"/>
+		<text name="tc_import_noMachines" text="У этой компании нет техники."/>
+		<text name="tc_import_staysTitle" text="Остаётся там"/>
+		<text name="tc_import_stays" text="Рекламные кампании не переходят вместе с компанией, здесь придётся купить новые. Также остаются: заказы и счета, мнение фермеров о вас, запасы (вам заплатят часть их стоимости), животные, земля и постройки. Другое сохранение не меняется."/>
+		<text name="tc_import_status_ready" text="Готово"/>
+		<text name="tc_import_status_loadsMod" text="Загрузит мод"/>
+		<text name="tc_import_status_needsReload" text="Нужна загрузка"/>
+		<text name="tc_import_status_losesCondition" text="Потеря состояния"/>
+		<text name="tc_import_status_notInstalled" text="Нет мода"/>
+		<text name="tc_import_status_hirePurchase" text="В рассрочку"/>
+		<text name="tc_import_status_stolen" text="Украдено"/>
+		<text name="tc_import_whyNotInstalled" text="Эта машина не может перейти: этот мод не установлен или больше её не содержит: %s. Чтобы перенести её, выйдите без импорта и сначала установите мод."/>
+		<text name="tc_import_whyHirePurchase" text="Эта машина куплена в рассрочку, и ей нужен этот мод, который не установлен: %s. Чтобы перенести её, выйдите без импорта и сначала установите мод."/>
+		<text name="tc_import_whyStolen" text="Эта машина украдена в другом сохранении, поэтому не может перейти."/>
+		<text name="tc_import_confirm" text="Перенести %s на эту ферму? Единиц техники: %d. Ваш баланс составит %s."/>
+		<text name="tc_import_confirmLoads" text="Моды, которые загрузятся сейчас: %s."/>
+		<text name="tc_import_confirmWaits" text="Техника, которая будет ждать мода: %d (%s). Чтобы завершить импорт, сохраните игру, выйдите в главное меню и загрузите это сохранение снова, отметив эти моды."/>
+		<text name="tc_import_confirmCondition" text="Техника, которая навсегда потеряет состояние из Advanced Damage System, так как этот мод не установлен: %d."/>
+		<text name="tc_import_cannotAfford" text="Вам не хватает денег на переезд. Выберите сумму поменьше."/>
+		<text name="tc_import_failed" text="Не удалось импортировать компанию. Ничего не изменилось."/>
 		<text name="tc_reputationTier_unknownContractor" text="Неизвестный подрядчик"/>
 		<text name="tc_reputationTier_localContractor" text="Местный подрядчик"/>
 		<text name="tc_reputationTier_establishedContractor" text="Надёжный подрядчик"/>
@@ -2796,6 +2836,8 @@
 		<text name="tc_help_company_4" text="На вкладке «Подрядчик» меню строительства поставьте места стоянки для техники, возвращающейся с заказов, и места ожидания или сиденья, где ждёт свободный персонал. Без мест стоянки технике, вернувшейся с заказа, некуда встать."/>
 		<text name="tc_help_company_5_title" text="Ваши запасы"/>
 		<text name="tc_help_company_5" text="Заказы берут семена, удобрения, гербицид, известь и дизель из запасов вашей фермы, так что держите их в наличии. Вкладка «Запасы» показывает, что у вас есть. С этим модом помощники никогда сами не покупают топливо, семена и удобрения: соответствующие настройки игры отключены."/>
+		<text name="tc_help_company_6_title" text="Перенос компании из другого сохранения"/>
+		<text name="tc_help_company_6" text="В одиночной игре выберите «Импорт компании» на вкладке «Обзор», чтобы перенести компанию из другого сохранения вместо создания новой. Переходят её сотрудники, накладные расходы и выбранная вами техника, а по желанию — баланс и репутация. Рекламные кампании остаются, как и заказы, запасы, земля и постройки. Техника, мод которой нельзя загрузить сразу, прибудет после сохранения и повторной загрузки игры. Другое сохранение не меняется."/>
 		<text name="tc_help_menu_title" text="Меню The Contractor"/>
 		<text name="tc_help_menu_1" text="Всё управляется со страницы Contractor внутриигрового меню. Вкладки — вверху, а действия каждой вкладки — в панели кнопок внизу: они применяются к выделенной строке. Правый Ctrl + C открывает её сразу (клавишу можно изменить в настройках управления)."/>
 		<text name="tc_help_menu_2_title" text="Обзор"/>

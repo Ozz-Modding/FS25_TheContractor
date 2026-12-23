@@ -320,6 +320,46 @@
 		<text name="tc_nameReroll_done" text="Wszyscy mają nowe imiona i nazwiska." />
 		<text name="tc_moneyType_companyCreation" text="Utworzenie firmy" />
 		<text name="finance_tcCompanyCreation" text="Utworzenie firmy" />
+		<text name="tc_moneyType_importMoving" text="Koszty przeprowadzki" />
+		<text name="finance_tcImportMoving" text="Koszty przeprowadzki" />
+		<text name="tc_moneyType_importSupplies" text="Sprzedane zapasy" />
+		<text name="finance_tcImportSupplies" text="Sprzedane zapasy" />
+		<text name="tc_import_waitingTitle" text="Maszyny jeszcze w drodze" />
+		<text name="tc_import_waitingBody" text="Maszyny z twojej starej firmy czekające na niezaładowane mody: %d (%s). Zapisz grę, wyjdź do menu głównego i wczytaj ten zapis ponownie z zaznaczonymi modami. Maszyny trafią wtedy na twoje miejsca parkingowe." />
+		<text name="tc_import_giveUpButton" text="Zostaw je" />
+		<text name="tc_import_giveUpConfirm" text="Zostawić te maszyny na zawsze? Nie dostaniesz za nie pieniędzy." />
+		<text name="tc_import_failedTitle" text="Maszyny, których nie udało się sprowadzić" />
+		<text name="tc_import_failedBody" text="Tych maszyn z twojej starej firmy nie udało się wczytać, więc zostały na miejscu: %s." />
+		<text name="tc_import_button" text="Importuj firmę" />
+		<text name="tc_import_hint" text="Jeśli moda maszyny nie da się wczytać od razu, maszyna czeka: dotrze po zapisaniu i ponownym wczytaniu gry." />
+		<text name="tc_import_save" text="Zapis" />
+		<text name="tc_import_map" text="Mapa" />
+		<text name="tc_import_mod" text="Mod" />
+		<text name="tc_import_loan" text="Kredyt" />
+		<text name="tc_import_deals" text="Zakup ratalny" />
+		<text name="tc_import_count" text="%d z %d" />
+		<text name="tc_import_bringBalance" text="Przenieś saldo" />
+		<text name="tc_import_bringReputation" text="Przenieś reputację" />
+		<text name="tc_import_balanceAfter" text="Saldo końcowe" />
+		<text name="tc_import_noMachines" text="Ta firma nie ma maszyn." />
+		<text name="tc_import_staysTitle" text="Zostaje na miejscu" />
+		<text name="tc_import_stays" text="Kampanie reklamowe nie przechodzą z firmą, więc tutaj trzeba kupić nowe. Zostają też: zlecenia i faktury, opinie rolników o tobie, zapasy (dostaniesz część ich wartości), zwierzęta, ziemia i budynki. Drugi zapis się nie zmienia." />
+		<text name="tc_import_status_ready" text="Gotowa" />
+		<text name="tc_import_status_loadsMod" text="Wczyta mod" />
+		<text name="tc_import_status_needsReload" text="Po wczytaniu gry" />
+		<text name="tc_import_status_losesCondition" text="Straci stan" />
+		<text name="tc_import_status_notInstalled" text="Brak moda" />
+		<text name="tc_import_status_hirePurchase" text="Na raty" />
+		<text name="tc_import_status_stolen" text="Skradziona" />
+		<text name="tc_import_whyNotInstalled" text="Ta maszyna nie może przejść, bo ten mod nie jest zainstalowany lub już jej nie zawiera: %s. Aby ją przenieść, wyjdź bez importowania i najpierw zdobądź mod." />
+		<text name="tc_import_whyHirePurchase" text="Ta maszyna jest kupowana na raty i wymaga tego moda, który nie jest zainstalowany: %s. Aby ją przenieść, wyjdź bez importowania i najpierw zdobądź mod." />
+		<text name="tc_import_whyStolen" text="Ta maszyna jest skradziona w drugim zapisie, więc nie może przejść." />
+		<text name="tc_import_confirm" text="Przenieść %s na tę farmę z maszynami w liczbie %d? Twoje saldo wyniesie %s." />
+		<text name="tc_import_confirmLoads" text="Mody, które zostaną teraz wczytane: %s." />
+		<text name="tc_import_confirmWaits" text="Maszyny, które poczekają na mod: %d (%s). Aby dokończyć import, zapisz grę, wyjdź do menu głównego i wczytaj ten zapis ponownie z zaznaczonymi modami." />
+		<text name="tc_import_confirmCondition" text="Maszyny, które na zawsze stracą stan z Advanced Damage System, bo ten mod nie jest zainstalowany: %d." />
+		<text name="tc_import_cannotAfford" text="Nie stać cię na koszty przeprowadzki. Wybierz niższą kwotę." />
+		<text name="tc_import_failed" text="Nie udało się zaimportować firmy. Nic się nie zmieniło." />
 		<text name="tc_reputationTier_unknownContractor" text="Nieznany wykonawca" />
 		<text name="tc_reputationTier_localContractor" text="Lokalny wykonawca" />
 		<text name="tc_reputationTier_establishedContractor" text="Uznany wykonawca" />
@@ -2786,6 +2826,8 @@
 		<text name="tc_help_company_4" text="W zakładce „Zleceniobiorca” w menu budowy, umieść miejsca parkingowe dla maszyn wracających z prac oraz miejsca postojowe lub siedzenia, na których czekają pracownicy. Bez miejsc parkingowych maszyny wracające z prac nie mają dokąd pójść." />
 		<text name="tc_help_company_5_title" text="Twoje zapasy" />
 		<text name="tc_help_company_5" text="Zlecenia wymagają nasion, nawozów, herbicydów, wapna i oleju napędowego z zapasów Twojej farmy, więc zachowaj trochę. Zakładka Zapasy pokazuje, co masz. Pomocnicy nigdy nie kupują własnego paliwa, nasion ani nawozów, gdy ten mod jest włączony: ustawienia gry dotyczące tej opcji są wyłączone." />
+		<text name="tc_help_company_6_title" text="Przeniesienie firmy z innego zapisu" />
+		<text name="tc_help_company_6" text="W grze jednoosobowej wybierz Importuj firmę na karcie Przegląd, aby przenieść firmę z innego zapisu zamiast tworzyć nową. Przechodzą jej pracownicy, koszty stałe i wybrane maszyny, a jeśli chcesz, także saldo i reputacja. Kampanie reklamowe zostają, podobnie jak zlecenia, zapasy, ziemia i budynki. Maszyny, których moda nie da się wczytać od razu, dotrą po zapisaniu i ponownym wczytaniu gry. Drugi zapis się nie zmienia." />
 		<text name="tc_help_menu_title" text="Menu „Zleceniobiorca”" />
 		<text name="tc_help_menu_1" text="Wszystko jest uruchamiane ze strony „Zleceniobiorca” w menu gry. Jej zakładki znajdują się u góry, a akcje każdej zakładki są na pasku przycisków u dołu: działają w podświetlonym wierszu. Prawy Ctrl + C otwiera ją bezpośrednio (klawisz można zmienić w ustawieniach sterowania)." />
 		<text name="tc_help_menu_2_title" text="Przegląd" />

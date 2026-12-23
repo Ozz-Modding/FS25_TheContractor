@@ -262,6 +262,15 @@ function MenuContractor:initialize()
         end
     }
 
+    -- 245: only with a company in another save to bring (getMenuButtonInfo).
+    self.btnImportCompany = {
+        inputAction = InputAction.MENU_EXTRA_1,
+        text = g_i18n:getText("tc_import_button"),
+        callback = function()
+            self:onClickImportCompany()
+        end
+    }
+
     -- Opens the advertising purchase dialog (027), where level and duration
     -- are picked. Always enabled once a company exists: the dialog itself
     -- explains why a given choice can't be bought (tier lock, funds).
@@ -326,6 +335,8 @@ function MenuContractor:initialize()
     -- FS25_RedTape/src/gui/MenuRedTape.lua's own bottom-bar action-button
     -- pattern (e.g. its Grants tab), rather than an in-page GUI button.
     self.menuButtonInfoOverviewNoCompany = { self.btnBack, self.btnNextPage, self.btnPrevPage, self.btnCreateCompany }
+    self.menuButtonInfoOverviewCanImport = { self.btnBack, self.btnNextPage, self.btnPrevPage, self.btnCreateCompany,
+        self.btnImportCompany }
 
     -- Once a company exists, the Create Company button is replaced by the
     -- Buy Advertising button.
@@ -907,7 +918,8 @@ function MenuContractor:getMenuButtonInfo()
 
     if state == MenuContractor.SUB_CATEGORY.OVERVIEW then
         if not self:hasCompany() then
-            return self.menuButtonInfoOverviewNoCompany
+            return TCCompanyImport.hasSources() and self.menuButtonInfoOverviewCanImport or
+                self.menuButtonInfoOverviewNoCompany
         end
         return self.menuButtonInfoOverviewWithCompany
     end
@@ -9749,6 +9761,14 @@ function MenuContractor:onClickCreateCompany()
         target:refreshCompanyState()
         target:setMenuButtonInfoDirty()
     end, self)
+end
+
+-- 245: a company from another save. The import redraws the menu itself.
+function MenuContractor:onClickImportCompany()
+    local farmId = g_currentMission:getFarmId()
+    if not self:hasCompany() and TCCompanyImport.hasSources() then
+        TCImportCompanyDialog.show(farmId)
+    end
 end
 
 -- Auction (138) --------------------------------------------------------------

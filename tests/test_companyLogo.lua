@@ -66,6 +66,44 @@ test("a joining client (save index 0) only uses the shared logo", function()
     assertEquals("modSettings/FS25_TheContractor/logo.dds", TCCompanyLogo.getFilename())
 end)
 
+-- 245: an imported company's logo, from slot 1 to slot 2.
+local ROOT = "modSettings/FS25_TheContractor/"
+local function setupImport(files)
+    setup(files)
+    g_currentMission.missionInfo.savegameIndex = 2
+    local copies = {}
+    createFolder = function() end
+    copyFile = function(from, to) table.insert(copies, from .. ">" .. to) end
+    return copies
+end
+
+test("an imported company's logo shows at once and is copied at the save, once", function()
+    local copies = setupImport({ ROOT .. "logo.dds", ROOT .. "savegame1/logo.png" })
+    TCCompanyLogo.bringFrom(1)
+    assertEquals(ROOT .. "savegame1/logo.png", TCCompanyLogo.getFilename())
+    assertEquals(0, #copies)
+    TCCompanyLogo.savePending()
+    TCCompanyLogo.savePending()
+    assertEquals(1, #copies)
+    assertEquals(ROOT .. "savegame1/logo.png>" .. ROOT .. "savegame2/logo.png", copies[1])
+end)
+
+test("a logo the new save has already is kept, whatever its type", function()
+    local copies = setupImport({ ROOT .. "savegame1/logo.dds", ROOT .. "savegame2/logo.png" })
+    TCCompanyLogo.bringFrom(1)
+    TCCompanyLogo.savePending()
+    assertEquals(0, #copies)
+    assertEquals(ROOT .. "savegame2/logo.png", TCCompanyLogo.getFilename())
+end)
+
+test("an imported company with only the shared logo copies nothing", function()
+    local copies = setupImport({ ROOT .. "logo.dds" })
+    TCCompanyLogo.bringFrom(1)
+    TCCompanyLogo.savePending()
+    assertEquals(0, #copies)
+    assertEquals(ROOT .. "logo.dds", TCCompanyLogo.getFilename())
+end)
+
 test("the default logo file is in the mod", function()
     local file = io.open("images/defaultLogo.dds", "rb")
     assertTrue(file ~= nil)

@@ -175,6 +175,10 @@ Credits:
                     <text text="$l10n_tc_help_company_2"/>
                 </paragraph>
                 <paragraph>
+                    <title text="$l10n_tc_help_company_6_title"/>
+                    <text text="$l10n_tc_help_company_6"/>
+                </paragraph>
+                <paragraph>
                     <title text="$l10n_tc_help_company_3_title"/>
                     <text text="$l10n_tc_help_company_3"/>
                 </paragraph>

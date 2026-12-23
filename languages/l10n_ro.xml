@@ -320,6 +320,46 @@
 		<text name="tc_nameReroll_done" text="Toți au un nume nou." />
 		<text name="tc_moneyType_companyCreation" text="Creare companie" />
 		<text name="finance_tcCompanyCreation" text="Creare companie" />
+		<text name="tc_moneyType_importMoving" text="Costuri de mutare" />
+		<text name="finance_tcImportMoving" text="Costuri de mutare" />
+		<text name="tc_moneyType_importSupplies" text="Provizii vândute" />
+		<text name="finance_tcImportSupplies" text="Provizii vândute" />
+		<text name="tc_import_waitingTitle" text="Utilaje care urmează să sosească" />
+		<text name="tc_import_waitingBody" text="Utilaje de la vechea ta companie care așteaptă moduri neîncărcate: %d (%s). Salvează jocul, ieși la meniul principal și încarcă din nou această salvare cu modurile respective bifate. Utilajele merg apoi în locurile tale de parcare." />
+		<text name="tc_import_giveUpButton" text="Lasă-le acolo" />
+		<text name="tc_import_giveUpConfirm" text="Lași definitiv aceste utilaje în urmă? Nu vei primi bani pentru ele." />
+		<text name="tc_import_failedTitle" text="Utilaje care nu au putut fi aduse" />
+		<text name="tc_import_failedBody" text="Aceste utilaje de la vechea ta companie nu au putut fi încărcate și au rămas în urmă: %s." />
+		<text name="tc_import_button" text="Importă compania" />
+		<text name="tc_import_hint" text="Dacă modul unui utilaj nu poate fi încărcat imediat, utilajul rămâne în așteptare: sosește după ce salvezi și încarci din nou jocul." />
+		<text name="tc_import_save" text="Salvare" />
+		<text name="tc_import_map" text="Hartă" />
+		<text name="tc_import_mod" text="Mod" />
+		<text name="tc_import_loan" text="Împrumut" />
+		<text name="tc_import_deals" text="Cumpărare în rate" />
+		<text name="tc_import_count" text="%d din %d" />
+		<text name="tc_import_bringBalance" text="Adu soldul" />
+		<text name="tc_import_bringReputation" text="Adu reputația" />
+		<text name="tc_import_balanceAfter" text="Sold final" />
+		<text name="tc_import_noMachines" text="Această companie nu are utilaje." />
+		<text name="tc_import_staysTitle" text="Rămâne în urmă" />
+		<text name="tc_import_stays" text="Campaniile publicitare nu vin cu compania, așa că va trebui să cumperi altele aici. Mai rămân în urmă: lucrările și facturile, părerea fermierilor despre tine, proviziile (primești o parte din valoarea lor), animalele, terenurile și clădirile. Cealaltă salvare nu se modifică." />
+		<text name="tc_import_status_ready" text="Gata" />
+		<text name="tc_import_status_loadsMod" text="Încarcă modul" />
+		<text name="tc_import_status_needsReload" text="Cere reîncărcare" />
+		<text name="tc_import_status_losesCondition" text="Își pierde starea" />
+		<text name="tc_import_status_notInstalled" text="Mod lipsă" />
+		<text name="tc_import_status_hirePurchase" text="În rate" />
+		<text name="tc_import_status_stolen" text="Furat" />
+		<text name="tc_import_whyNotInstalled" text="Acest utilaj nu poate veni, deoarece acest mod nu este instalat sau nu îl mai conține: %s. Ca să îl aduci, ieși fără să imporți și fă rost mai întâi de mod." />
+		<text name="tc_import_whyHirePurchase" text="Acest utilaj este cumpărat în rate și are nevoie de acest mod, care nu este instalat: %s. Ca să îl aduci, ieși fără să imporți și fă rost mai întâi de mod." />
+		<text name="tc_import_whyStolen" text="Acest utilaj este furat în cealaltă salvare, așa că nu poate veni." />
+		<text name="tc_import_confirm" text="Aduci %s la această fermă cu %d utilaje? Soldul tău va fi %s." />
+		<text name="tc_import_confirmLoads" text="Moduri care se încarcă acum: %s." />
+		<text name="tc_import_confirmWaits" text="Utilaje care vor aștepta un mod: %d (%s). Ca să termini importul, salvează jocul, ieși la meniul principal și încarcă din nou această salvare cu modurile respective bifate." />
+		<text name="tc_import_confirmCondition" text="Utilaje care își pierd definitiv starea din Advanced Damage System, deoarece acel mod nu este instalat: %d." />
+		<text name="tc_import_cannotAfford" text="Nu îți permiți costurile de mutare. Alege o sumă mai mică." />
+		<text name="tc_import_failed" text="Compania nu a putut fi importată. Nu s-a schimbat nimic." />
 		<text name="tc_reputationTier_unknownContractor" text="Antreprenor necunoscut" />
 		<text name="tc_reputationTier_localContractor" text="Antreprenor local" />
 		<text name="tc_reputationTier_establishedContractor" text="Antreprenor consacrat" />
@@ -2786,6 +2826,8 @@
 		<text name="tc_help_company_4" text="Din fila Antreprenor din meniul de construcții, plasează locuri de parcare pentru mașinile care se întorc de la lucrări și locuri în picioare sau locuri unde așteaptă personalul inactiv. Fără locuri de parcare, mașinile care se întorc de la o lucrare nu au unde să se ducă." />
 		<text name="tc_help_company_5_title" text="Stocul tău" />
 		<text name="tc_help_company_5" text="Locurile de muncă preiau semințe, îngrășăminte, erbicide, var și motorină din stocul propriei ferme, așa că păstrează câteva. Fila Consumabile arată ce ai. Ajutoarele nu își cumpără niciodată propriul combustibil, semințe sau îngrășăminte cât timp acest mod este activ: setările jocului pentru acestea sunt dezactivate." />
+		<text name="tc_help_company_6_title" text="Aducerea unei companii din altă salvare" />
+		<text name="tc_help_company_6" text="În modul pentru un singur jucător, alege Importă compania în fila Prezentare generală ca să aduci o companie din altă salvare în loc să creezi una. Vin personalul, cheltuielile generale și utilajele alese, iar dacă vrei și soldul și reputația. Campaniile publicitare rămân în urmă, la fel ca lucrările, proviziile, terenurile și clădirile. Utilajele al căror mod nu poate fi încărcat imediat sosesc după ce salvezi și încarci din nou jocul. Cealaltă salvare nu se modifică." />
 		<text name="tc_help_menu_title" text="Meniul Antreprenor" />
 		<text name="tc_help_menu_1" text="Totul se execută din pagina Antreprenor din meniul din joc. Filele sale sunt în partea de sus, iar acțiunile fiecărei file se află în bara de butoane din partea de jos: acestea acționează asupra rândului evidențiat. Ctrl dreapta + C o deschide direct (tasta poate fi schimbată în setările de control)." />
 		<text name="tc_help_menu_2_title" text="Prezentare generală" />

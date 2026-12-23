@@ -15,7 +15,7 @@ local SUBSYSTEM_FILES = {
     "MachineryInsurance", "GoodNews", "Parking", "RandomEvents", "Relationships", "RepairContracts",
     "Dispatch", "Watchdog", "AuctionSale", "EventDay", "Show", "ShowLivestock", "PloughingMatch",
     "ShowWorker", "ShowStands", "ShowDayOff", "ShowDealers", "ShowThrow", "YardTalk", "Goodwill", "BaleAdverts",
-    "BaleSupply",
+    "BaleSupply", "PendingImports",
 }
 
 local function setup()
@@ -190,6 +190,7 @@ local function setup()
             [1] = { STRAW = { baleCount = 20, endPeriodIndex = 5 } },
             [2] = { STRAW = { baleCount = 10, endPeriodIndex = 5 } } } }),
         -- 236: a supply agreement each.
+        PendingImports = make("TheContractorPendingImports", { items = { { farmId = 1 }, { farmId = 2 } } }),
         BaleSupply = make("TheContractorBaleSupply", { agreements = {
             [1] = { id = 1, farmId = 1, farmerId = 7 }, [2] = { id = 2, farmId = 2, farmerId = 7 } } }),
     }
@@ -304,6 +305,8 @@ test("the deleted farm's state goes and the other farm's stays", function()
     assertTrue(tc.Goodwill.loans[2] ~= nil, "and its loan")
     assertEquals(tc.BaleAdverts.adverts[1], nil, "the farm's bale adverts")
     assertTrue(tc.BaleAdverts.adverts[2] ~= nil, "the other farm's kept")
+    assertEquals(#tc.PendingImports.items, 1, "the farm's imported machines")
+    assertEquals(tc.PendingImports.items[1].farmId, 2, "the other farm's kept")
     assertEquals(tc.BaleSupply.agreements[1], nil, "the farm's supply agreement")
     assertTrue(tc.BaleSupply.agreements[2] ~= nil, "the other farm's kept")
     assertEquals(tc.Staff.candidatePool[31], nil, "the candidate kept for the farm")

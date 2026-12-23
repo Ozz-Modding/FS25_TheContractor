@@ -320,6 +320,46 @@
 		<text name="tc_nameReroll_done" text="Mindenki új nevet kapott." />
 		<text name="tc_moneyType_companyCreation" text="Cégalapítás" />
 		<text name="finance_tcCompanyCreation" text="Cégalapítás" />
+		<text name="tc_moneyType_importMoving" text="Költözési költség" />
+		<text name="finance_tcImportMoving" text="Költözési költség" />
+		<text name="tc_moneyType_importSupplies" text="Eladott készletek" />
+		<text name="finance_tcImportSupplies" text="Eladott készletek" />
+		<text name="tc_import_waitingTitle" text="Még érkező gépek" />
+		<text name="tc_import_waitingBody" text="A régi céged gépei, amelyek be nem töltött modokra várnak: %d (%s). Mentsd el a játékot, lépj ki a főmenübe, és töltsd be újra ezt a mentést a modokat bejelölve. A gépek ezután a parkolóhelyeidre kerülnek." />
+		<text name="tc_import_giveUpButton" text="Otthagyom őket" />
+		<text name="tc_import_giveUpConfirm" text="Végleg otthagyod ezeket a gépeket? Nem kapsz értük pénzt." />
+		<text name="tc_import_failedTitle" text="Gépek, amelyeket nem sikerült elhozni" />
+		<text name="tc_import_failedBody" text="A régi céged ezen gépeit nem sikerült betölteni, így ott maradtak: %s." />
+		<text name="tc_import_button" text="Cég importálása" />
+		<text name="tc_import_hint" text="Ha egy gép modja nem tölthető be azonnal, a gép függőben marad: a játék mentése és újratöltése után érkezik meg." />
+		<text name="tc_import_save" text="Mentés" />
+		<text name="tc_import_map" text="Térkép" />
+		<text name="tc_import_mod" text="Mod" />
+		<text name="tc_import_loan" text="Hitel" />
+		<text name="tc_import_deals" text="Részletvásárlás" />
+		<text name="tc_import_count" text="%d / %d" />
+		<text name="tc_import_bringBalance" text="Egyenleg áthozása" />
+		<text name="tc_import_bringReputation" text="Hírnév áthozása" />
+		<text name="tc_import_balanceAfter" text="Egyenleg utána" />
+		<text name="tc_import_noMachines" text="Ennek a cégnek nincsenek gépei." />
+		<text name="tc_import_staysTitle" text="Ott marad" />
+		<text name="tc_import_stays" text="A reklámkampányok nem jönnek a céggel, ezért itt újakat kell venned. Ott maradnak még: a munkák és számlák, a gazdák véleménye rólad, a készletek (az értékük egy részét megkapod), az állatok, a földek és az épületek. A másik mentés nem változik." />
+		<text name="tc_import_status_ready" text="Kész" />
+		<text name="tc_import_status_loadsMod" text="Betölti a modot" />
+		<text name="tc_import_status_needsReload" text="Újra kell tölteni" />
+		<text name="tc_import_status_losesCondition" text="Állapota elvész" />
+		<text name="tc_import_status_notInstalled" text="Hiányzó mod" />
+		<text name="tc_import_status_hirePurchase" text="Részletre" />
+		<text name="tc_import_status_stolen" text="Ellopva" />
+		<text name="tc_import_whyNotInstalled" text="Ez a gép nem jöhet, mert ez a mod nincs telepítve, vagy már nem tartalmazza: %s. Ha át akarod hozni, lépj ki importálás nélkül, és előbb szerezd be a modot." />
+		<text name="tc_import_whyHirePurchase" text="Ez a gép részletre van véve, és ehhez a modhoz kötött, amely nincs telepítve: %s. Ha át akarod hozni, lépj ki importálás nélkül, és előbb szerezd be a modot." />
+		<text name="tc_import_whyStolen" text="Ez a gép a másik mentésben el van lopva, ezért nem jöhet." />
+		<text name="tc_import_confirm" text="Áthozod ezt a céget erre a farmra: %s? Gépek száma: %d. Az egyenleged ennyi lesz: %s." />
+		<text name="tc_import_confirmLoads" text="Most betöltendő modok: %s." />
+		<text name="tc_import_confirmWaits" text="Modra váró gépek: %d (%s). Az importálás befejezéséhez mentsd el a játékot, lépj ki a főmenübe, és töltsd be újra ezt a mentést a modokat bejelölve." />
+		<text name="tc_import_confirmCondition" text="Gépek, amelyek végleg elvesztik az Advanced Damage System szerinti állapotukat, mert az a mod nincs telepítve: %d." />
+		<text name="tc_import_cannotAfford" text="Nem engedheted meg magadnak a költözési költséget. Válassz kisebb összeget." />
+		<text name="tc_import_failed" text="A céget nem sikerült importálni. Semmi sem változott." />
 		<text name="tc_reputationTier_unknownContractor" text="Ismeretlen vállalkozó" />
 		<text name="tc_reputationTier_localContractor" text="Helyi vállalkozó" />
 		<text name="tc_reputationTier_establishedContractor" text="Bevált vállalkozó" />
@@ -2786,6 +2826,8 @@
 		<text name="tc_help_company_4" text="Az építés menü Vállalkozó lapján helyezz el parkolóhelyeket a munkákról visszatérő gépeknek, valamint állóhelyeket vagy üléseket, ahol a tétlen személyzet várakozik. Parkolóhelyek nélkül a munkából visszatérő gépeknek nincs hová menniük." />
 		<text name="tc_help_company_5_title" text="A készleted" />
 		<text name="tc_help_company_5" text="A munkák a saját gazdaságod készletéből veszik a vetőmagot, műtrágyát, gyomirtót, meszet és dízelt, ezért tarts meg belőle valamennyit. A Kellékek fül mutatja, hogy mi van. A segítők soha nem vásárolnak saját üzemanyagot, vetőmagot vagy műtrágyát, amíg ez a mod be van kapcsolva: a játék beállításai erre ki vannak kapcsolva." />
+		<text name="tc_help_company_6_title" text="Cég áthozása másik mentésből" />
+		<text name="tc_help_company_6" text="Egyjátékos módban az Áttekintés lapon a Cég importálása lehetőséggel új cég létrehozása helyett áthozhatsz egyet egy másik mentésből. Jön vele a személyzet, a rezsi és a kiválasztott gépek, és ha akarod, az egyenleg és a hírnév is. A reklámkampányok ott maradnak, ahogy a munkák, a készletek, a földek és az épületek is. Azok a gépek, amelyek modja nem tölthető be azonnal, a játék mentése és újratöltése után érkeznek meg. A másik mentés nem változik." />
 		<text name="tc_help_menu_title" text="A Vállalkozó menü" />
 		<text name="tc_help_menu_1" text="Minden a játékon belüli menü Vállalkozó oldaláról futtatható. A fülek felül találhatók, és az egyes fülek műveletei az alsó gombsoron találhatók: a kiemelt sorra hatnak. A jobb Ctrl + C közvetlenül megnyitja (a billentyű az irányítás beállításaiban módosítható)." />
 		<text name="tc_help_menu_2_title" text="Áttekintés" />

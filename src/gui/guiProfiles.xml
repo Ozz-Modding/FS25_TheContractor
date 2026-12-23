@@ -589,6 +589,19 @@
         <textMaxNumLines value="5"/>
     </Profile>
 
+    <!-- Importing a company (245, TCImportCompanyDialog), on the same canvas. -->
+    <Profile name="tc_importColumn" extends="tc_detailLabel" with="anchorTopLeft">
+        <size value="300px 24px"/>
+    </Profile>
+    <Profile name="tc_importPicker" extends="fs25_multiTextOption" with="anchorTopLeft">
+        <size value="270px 36px"/>
+    </Profile>
+    <Profile name="tc_importSlider_box" extends="fs25_listSliderBox" with="anchorTopLeft"/>
+    <Profile name="tc_importStaysText" extends="tc_panelText" with="anchorTopLeft">
+        <textSize value="14px"/>
+        <textMaxNumLines value="10"/>
+    </Profile>
+
     <!-- A button row on the vanilla settings page (240, TCSettingsMenu): the
          Pause game button's, without its icon. -->
     <Profile name="tc_settingsButton" extends="emptyPanel" with="anchorMiddleRight">
