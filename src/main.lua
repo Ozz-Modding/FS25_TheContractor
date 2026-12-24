@@ -234,7 +234,8 @@ source(TheContractor.dir .. "src/business/Logbook.lua")
 source(TheContractor.dir .. "src/business/Parking.lua")
 source(TheContractor.dir .. "src/business/RandomEvents.lua")
 source(TheContractor.dir .. "src/business/MachineryInsurance.lua")
--- 223: the guard dog, asked by both thefts.
+-- 223: the guard dog, asked by both thefts (255: Pro Dog Life's too).
+source(TheContractor.dir .. "src/util/TCProDogLife.lua")
 source(TheContractor.dir .. "src/util/TCDoghouse.lua")
 -- 239: animals in farmers' yards (shown near, filled on the server).
 source(TheContractor.dir .. "src/business/YardHerds.lua")

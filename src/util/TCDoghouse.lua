@@ -15,9 +15,11 @@
 --                no incident and no cooldown
 --
 -- Vanilla registers a farm's one dog house on every machine
--- (g_currentMission:getDoghouse) and saves and streams the dog. Nothing
--- here is saved or synced: rates and canTrigger run on the server. Without
--- a dog house nothing changes.
+-- (g_currentMission:getDoghouse) and saves and streams the dog. Pro Dog
+-- Life's grown dogs guard round their own homes too (255, TCProDogLife), so
+-- a farm can have several: each covers its own circle, and overlapping ones
+-- don't add up. Nothing here is saved or synced: rates and canTrigger run on
+-- the server. Without a dog nothing changes.
 
 TCDoghouse = {}
 
@@ -58,9 +60,9 @@ function TCDoghouse.get(farmId)
     return doghouse
 end
 
--- Where the farm's dog guards from (the kennel's dog spawn node, else the
--- placeable), as x, z, or nil.
-function TCDoghouse.getGuardPosition(farmId)
+-- The farm's dog house as a guard, or nil. It guards from the kennel's dog
+-- spawn node, else the placeable.
+local function getDoghouseGuard(farmId)
     local doghouse = TCDoghouse.get(farmId)
     if doghouse == nil then
         return nil
@@ -72,29 +74,56 @@ function TCDoghouse.getGuardPosition(farmId)
     if node == nil or node == 0 then
         return nil
     end
-    local x, _, z = getWorldTranslation(node)
-    return x, z
+    local dog = doghouse.getDog ~= nil and doghouse:getDog() or nil
+    return { node = node, name = dog ~= nil and dog.name or nil }
+end
+
+-- Every dog guarding for the farm: { { x, z, name (nil without one) }... },
+-- the base game's dog house first, then Pro Dog Life's dogs (255).
+function TCDoghouse.getGuards(farmId)
+    local guards = TCProDogLife.getGuardDogs(farmId)
+    local doghouseGuard = getDoghouseGuard(farmId)
+    if doghouseGuard ~= nil then
+        table.insert(guards, 1, doghouseGuard)
+    end
+    for _, guard in ipairs(guards) do
+        local x, _, z = getWorldTranslation(guard.node)
+        guard.x, guard.z = x, z
+    end
+    return guards
+end
+
+-- The nearest of the farm's dogs with this point in its guard, or nil.
+function TCDoghouse.getGuardAt(farmId, x, z)
+    if x == nil or z == nil then
+        return nil
+    end
+    local best, bestDistance = nil, TCDoghouse.GUARD_RADIUS * TCDoghouse.GUARD_RADIUS
+    for _, guard in ipairs(TCDoghouse.getGuards(farmId)) do
+        local dx, dz = x - guard.x, z - guard.z
+        local distance = dx * dx + dz * dz
+        if distance < bestDistance or (best == nil and distance == bestDistance) then
+            best, bestDistance = guard, distance
+        end
+    end
+    return best
 end
 
 function TCDoghouse.isGuardedAt(farmId, x, z)
-    if x == nil or z == nil then
-        return false
-    end
-    local gx, gz = TCDoghouse.getGuardPosition(farmId)
-    if gx == nil then
-        return false
-    end
-    local dx, dz = x - gx, z - gz
-    return dx * dx + dz * dz <= TCDoghouse.GUARD_RADIUS * TCDoghouse.GUARD_RADIUS
+    return TCDoghouse.getGuardAt(farmId, x, z) ~= nil
 end
 
--- Something with a root node (a vehicle, a storage) is within the radius.
-function TCDoghouse.isNodeGuarded(farmId, node)
-    if node == nil or node == 0 or TCDoghouse.get(farmId) == nil then
-        return false
+-- The dog guarding something with a root node (a vehicle, a storage), or nil.
+function TCDoghouse.getNodeGuard(farmId, node)
+    if node == nil or node == 0 then
+        return nil
     end
     local x, _, z = getWorldTranslation(node)
-    return TCDoghouse.isGuardedAt(farmId, x, z)
+    return TCDoghouse.getGuardAt(farmId, x, z)
+end
+
+function TCDoghouse.isNodeGuarded(farmId, node)
+    return TCDoghouse.getNodeGuard(farmId, node) ~= nil
 end
 
 function TCDoghouse.isVehicleGuarded(farmId, vehicle)
@@ -117,23 +146,22 @@ function TCDoghouse.isFoiled(roll)
     return roll < TCDoghouse.FOIL_CHANCE
 end
 
--- The dog's name as an inbox arg: its own, or "Your dog".
-function TCDoghouse.getDogNameArg(farmId)
-    local doghouse = TCDoghouse.get(farmId)
-    local dog = doghouse ~= nil and doghouse.getDog ~= nil and doghouse:getDog() or nil
-    local name = dog ~= nil and dog.name or nil
+-- A guard's name as an inbox arg: its own, or "Your dog".
+function TCDoghouse.getDogNameArg(guard)
+    local name = guard ~= nil and guard.name or nil
     if name == nil or name == "" then
         return "$l10n_tc_dogFoiled_unnamed"
     end
     return name
 end
 
--- Server: tells the farm the dog saw off an attempt (eventType: whose).
-function TCDoghouse.postFoiled(farmId, eventType)
+-- Server: tells the farm the dog guarding node (what the thieves came for)
+-- saw off an attempt (eventType: whose).
+function TCDoghouse.postFoiled(farmId, eventType, node)
     TCLog.info("TheContractor: farm %d %s attempt seen off by the dog", farmId, tostring(eventType))
     local tc = g_currentMission.TheContractor
     tc.Inbox:postMessage(farmId, TCDoghouse.MESSAGE_KIND, "tc_dogFoiled_title", "tc_dogFoiled_body",
-        { TCDoghouse.getDogNameArg(farmId) }, nil, { eventType = eventType })
+        { TCDoghouse.getDogNameArg(TCDoghouse.getNodeGuard(farmId, node)) }, nil, { eventType = eventType })
 end
 
 -- Console -----------------------------------------------------------------------------
@@ -141,7 +169,7 @@ end
 function TCDoghouse.registerConsoleCommands()
     TCConsole.register("debug", "doghouse", {
         args = "[always|never|roll]",
-        description = "The farm's dog house and what it guards; or whether the next guarded theft is seen off",
+        description = "The farm's dogs and what they guard; or whether the next guarded theft is seen off",
         run = function(farmId, args)
             local choice = args[1] ~= nil and string.lower(args[1]) or nil
             if choice ~= nil then
@@ -155,16 +183,20 @@ function TCDoghouse.registerConsoleCommands()
                     string.format("seen off %d%% of the time", TCDoghouse.FOIL_CHANCE * 100))
             end
 
-            local gx, gz = TCDoghouse.getGuardPosition(farmId)
-            if gx == nil then
-                return string.format("Farm %d has no dog house: nothing is guarded.", farmId)
+            local guards = TCDoghouse.getGuards(farmId)
+            if #guards == 0 then
+                return string.format("Farm %d has no guard dog: nothing is guarded.", farmId)
             end
             local tc = g_currentMission.TheContractor
             local lines = {
-                string.format("Farm %d's dog (%s) guards %d m round %.0f, %.0f. Seen off: %s", farmId,
-                    TCDoghouse.getDogNameArg(farmId), TCDoghouse.GUARD_RADIUS, gx, gz,
+                string.format("Farm %d's dogs: %d, each guarding %d m. Seen off: %s", farmId, #guards,
+                    TCDoghouse.GUARD_RADIUS,
                     TCDoghouse.forcedFoil or string.format("%d%%", TCDoghouse.FOIL_CHANCE * 100)),
             }
+            for _, guard in ipairs(guards) do
+                local name = guard.name ~= nil and guard.name ~= "" and guard.name or "unnamed"
+                table.insert(lines, string.format("  %s: round %.0f, %.0f", name, guard.x, guard.z))
+            end
             if tc.Theft ~= nil then
                 local eligible = tc.Theft:getEligibleVehicles(farmId)
                 local guarded = 0

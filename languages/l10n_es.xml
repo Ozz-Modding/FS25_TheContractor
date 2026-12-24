@@ -3302,7 +3302,7 @@
 		<text name="tc_help_theft_4_title" text="Robo de diésel" />
 		<text name="tc_help_theft_4" text="Los ladrones pueden vaciar el tanque de diésel del taller o extraer el combustible de algunas máquinas estacionadas durante la noche. Se encuentra por la mañana y el diésel simplemente ha desaparecido." />
 		<text name="tc_help_theft_5_title" text="Perro guardián" />
-		<text name="tc_help_theft_5" text="Una caseta de perro disuade a los ladrones. Las máquinas aparcadas a unos 100 metros de ella, y un depósito de diésel allí, tienen muchas menos probabilidades de ser objetivo, y de vez en cuando el perro ahuyenta a los intrusos." />
+		<text name="tc_help_theft_5" text="Una caseta de perro disuade a los ladrones. Las máquinas aparcadas a unos 100 metros de ella, y un depósito de diésel allí, tienen muchas menos probabilidades de ser objetivo, y de vez en cuando el perro ahuyenta a los intrusos. Los perros adultos del mod Pro Dog Life vigilan del mismo modo los alrededores de su caseta o de su recinto." />
 		<text name="tc_help_accidents_title" text="Accidentes y reclamaciones" />
 		<text name="tc_help_accidents_1" text="Cuando algo sale mal en un trabajo, el cliente o un tercero puede presentar una reclamación. Con el seguro de responsabilidad civil, usted solo paga la franquicia." />
 		<text name="tc_help_accidents_2_title" text="Trabajos mal hechos" />

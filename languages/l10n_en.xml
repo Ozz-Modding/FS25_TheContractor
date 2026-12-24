@@ -3312,7 +3312,7 @@
 		<text name="tc_help_theft_4_title" text="Diesel theft"/>
 		<text name="tc_help_theft_4" text="Thieves may drain the yard's diesel tank or siphon a few parked machines overnight. It's found in the morning, and the diesel is simply gone."/>
 		<text name="tc_help_theft_5_title" text="Guard dog"/>
-		<text name="tc_help_theft_5" text="A dog house puts thieves off. Machines parked within about 100 metres of it, and a diesel tank there, are much less likely to be targeted, and now and then the dog sends intruders packing."/>
+		<text name="tc_help_theft_5" text="A dog house puts thieves off. Machines parked within about 100 metres of it, and a diesel tank there, are much less likely to be targeted, and now and then the dog sends intruders packing. Grown dogs from the Pro Dog Life mod guard round their kennel or dog run in the same way."/>
 		<text name="tc_help_accidents_title" text="Accidents and claims"/>
 		<text name="tc_help_accidents_1" text="When things go wrong on a job, the customer or a stranger may claim against you. With public liability insurance you pay only the excess."/>
 		<text name="tc_help_accidents_2_title" text="Botched jobs"/>

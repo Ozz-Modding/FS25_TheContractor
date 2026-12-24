@@ -3302,7 +3302,7 @@
 		<text name="tc_help_theft_4_title" text="Dieselvarkaus" />
 		<text name="tc_help_theft_4" text="Varkaat saattavat tyhjentää pihan dieselsäiliön tai imeä muutaman pysäköidyn koneen yön aikana. Jos se löytyy aamulla, diesel on yksinkertaisesti loppu." />
 		<text name="tc_help_theft_5_title" text="Vahtikoira" />
-		<text name="tc_help_theft_5" text="Koirankoppi pitää varkaat loitolla. Noin 100 metrin säteelle siitä pysäköidyt koneet ja siellä oleva dieselsäiliö joutuvat paljon harvemmin kohteeksi, ja silloin tällöin koira ajaa tunkeilijat pois." />
+		<text name="tc_help_theft_5" text="Koirankoppi pitää varkaat loitolla. Noin 100 metrin säteelle siitä pysäköidyt koneet ja siellä oleva dieselsäiliö joutuvat paljon harvemmin kohteeksi, ja silloin tällöin koira ajaa tunkeilijat pois. Pro Dog Life -modin täysikasvuiset koirat vartioivat samalla tavalla koppinsa tai koiratarhansa ympäristöä." />
 		<text name="tc_help_accidents_title" text="Onnettomuudet ja korvausvaatimukset" />
 		<text name="tc_help_accidents_1" text="Kun työssä menee pieleen, asiakas tai tuntematon voi tehdä sinulta korvausvaatimuksen. Vastuuvakuutuksessa maksat vain omavastuun." />
 		<text name="tc_help_accidents_2_title" text="Mönkityt työt" />

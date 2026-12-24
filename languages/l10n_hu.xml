@@ -3302,7 +3302,7 @@
 		<text name="tc_help_theft_4_title" text="Dízellopás" />
 		<text name="tc_help_theft_4" text="A tolvajok éjszaka leüríthetik a telep dízeltartályát, vagy elszívhatnak néhány parkoló gépet. Reggel megtalálják, és a dízel egyszerűen elfogyott." />
 		<text name="tc_help_theft_5_title" text="Házőrző kutya" />
-		<text name="tc_help_theft_5" text="Egy kutyaház elriasztja a tolvajokat. A tőle nagyjából 100 méteren belül parkoló gépek és az ott lévő dízeltartály sokkal ritkábban válnak célponttá, és a kutya időnként elkergeti a betolakodókat." />
+		<text name="tc_help_theft_5" text="Egy kutyaház elriasztja a tolvajokat. A tőle nagyjából 100 méteren belül parkoló gépek és az ott lévő dízeltartály sokkal ritkábban válnak célponttá, és a kutya időnként elkergeti a betolakodókat. A Pro Dog Life mod felnőtt kutyái ugyanígy őrzik a házuk vagy a kennelük környékét." />
 		<text name="tc_help_accidents_title" text="Balesetek és kárigények" />
 		<text name="tc_help_accidents_1" text="Amikor egy munka során problémák merülnek fel, az ügyfél vagy egy idegen kárigényt nyújthat be Önnel szemben. A felelősségbiztosítással csak az önrészt fizeti." />
 		<text name="tc_help_accidents_2_title" text="Elrontott munkák" />

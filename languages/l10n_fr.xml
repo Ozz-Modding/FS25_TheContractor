@@ -3302,7 +3302,7 @@
 		<text name="tc_help_theft_4_title" text="Vol de diesel" />
 		<text name="tc_help_theft_4" text="Des voleurs peuvent vider la cuve à diesel d'un dépôt ou siphonner le carburant de plusieurs machines stationnées pendant la nuit. Le lendemain matin, le diesel a tout simplement disparu." />
 		<text name="tc_help_theft_5_title" text="Chien de garde" />
-		<text name="tc_help_theft_5" text="Une niche dissuade les voleurs. Les machines garées à moins d'environ 100 mètres, et une cuve de gazole à cet endroit, sont bien moins souvent visées, et de temps en temps le chien met les intrus en fuite." />
+		<text name="tc_help_theft_5" text="Une niche dissuade les voleurs. Les machines garées à moins d'environ 100 mètres, et une cuve de gazole à cet endroit, sont bien moins souvent visées, et de temps en temps le chien met les intrus en fuite. Les chiens adultes du mod Pro Dog Life gardent de la même façon les abords de leur niche ou de leur enclos." />
 		<text name="tc_help_accidents_title" text="Accidents et sinistres" />
 		<text name="tc_help_accidents_1" text="En cas de problème sur un chantier, un client ou un tiers peut porter plainte contre vous. Avec une assurance responsabilité civile, vous ne payez que la franchise." />
 		<text name="tc_help_accidents_2_title" text="Travaux bâclés" />

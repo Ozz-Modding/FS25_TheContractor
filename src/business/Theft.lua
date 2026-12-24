@@ -430,7 +430,7 @@ function TheContractorTheft:pickVehicle(farmId)
         return nil
     end
     if picked.guarded and TCDoghouse.isFoiled(math.random()) then
-        TCDoghouse.postFoiled(farmId, TheContractorTheft.EVENT_TYPE)
+        TCDoghouse.postFoiled(farmId, TheContractorTheft.EVENT_TYPE, picked.vehicle.rootNode)
         return nil
     end
     local vehicle = picked.vehicle

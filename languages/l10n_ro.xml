@@ -3302,7 +3302,7 @@
 		<text name="tc_help_theft_4_title" text="Furt de motorină" />
 		<text name="tc_help_theft_4" text="Hoții pot goli rezervorul de motorină al curții sau pot sifona câteva mașini parcate peste noapte. Motorina este găsită dimineața, iar motorina pur și simplu dispare." />
 		<text name="tc_help_theft_5_title" text="Câine de pază" />
-		<text name="tc_help_theft_5" text="O cușcă de câine descurajează hoții. Utilajele parcate la cel mult aproximativ 100 de metri de ea și un rezervor de motorină de acolo sunt vizate mult mai rar, iar din când în când câinele alungă intrușii." />
+		<text name="tc_help_theft_5" text="O cușcă de câine descurajează hoții. Utilajele parcate la cel mult aproximativ 100 de metri de ea și un rezervor de motorină de acolo sunt vizate mult mai rar, iar din când în când câinele alungă intrușii. Câinii adulți din modul Pro Dog Life păzesc la fel zona din jurul cuștii sau al țarcului lor." />
 		<text name="tc_help_accidents_title" text="Accidente și daune" />
 		<text name="tc_help_accidents_1" text="Când lucrurile merg prost la o lucrare, clientul sau un străin vă poate da o cerere de despăgubire. Cu asigurarea de răspundere civilă publică, plătiți doar excesul." />
 		<text name="tc_help_accidents_2_title" text="Lucrări ratate" />

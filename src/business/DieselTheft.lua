@@ -191,14 +191,17 @@ function TheContractorDieselTheft:pickVariant(farmId, roll)
         return nil
     end
 
-    local guarded
+    -- targetNode: whose dog is named (any siphoned machine will do).
+    local guarded, targetNode
     if variant == TheContractorDieselTheft.VARIANT.TANK then
-        guarded = TCDoghouse.isNodeGuarded(farmId, storage.rootNode)
+        targetNode = storage.rootNode
+        guarded = TCDoghouse.isNodeGuarded(farmId, targetNode)
     else
+        targetNode = siphonable[1].vehicle.rootNode
         guarded = countGuarded(siphonable) == #siphonable
     end
     if guarded and TCDoghouse.isFoiled(math.random()) then
-        TCDoghouse.postFoiled(farmId, TheContractorDieselTheft.EVENT_TYPE)
+        TCDoghouse.postFoiled(farmId, TheContractorDieselTheft.EVENT_TYPE, targetNode)
         return nil
     end
     return { variant = variant }

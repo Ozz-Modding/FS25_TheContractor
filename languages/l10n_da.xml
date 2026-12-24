@@ -3302,7 +3302,7 @@
 		<text name="tc_help_theft_4_title" text="Dieseltyveri" />
 		<text name="tc_help_theft_4" text="Tyve kan tømme gårdens dieseltank eller tømme et par parkerede maskiner natten over. Den bliver fundet om morgenen, og dieselen er simpelthen væk." />
 		<text name="tc_help_theft_5_title" text="Vagthund" />
-		<text name="tc_help_theft_5" text="Et hundehus holder tyve væk. Maskiner parkeret inden for omkring 100 meter af det, og en dieseltank der, bliver langt sjældnere mål, og en gang imellem jager hunden ubudne gæster væk." />
+		<text name="tc_help_theft_5" text="Et hundehus holder tyve væk. Maskiner parkeret inden for omkring 100 meter af det, og en dieseltank der, bliver langt sjældnere mål, og en gang imellem jager hunden ubudne gæster væk. Voksne hunde fra modden Pro Dog Life vogter på samme måde området omkring deres hundehus eller løbegård." />
 		<text name="tc_help_accidents_title" text="Ulykker og skader" />
 		<text name="tc_help_accidents_1" text="Når tingene går galt på et job, kan kunden eller en fremmed kræve erstatning fra dig. Med en ansvarsforsikring betaler du kun selvrisikoen." />
 		<text name="tc_help_accidents_2_title" text="Fejlslagne opgaver" />

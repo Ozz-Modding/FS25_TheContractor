@@ -3302,7 +3302,7 @@
 		<text name="tc_help_theft_4_title" text="Krádež nafty" />
 		<text name="tc_help_theft_4" text="Zloději mohou přes noc vyprázdnit nádrž s naftou na dvoře nebo odsát několik zaparkovaných strojů. Ráno je nalezena a nafta je prostě pryč." />
 		<text name="tc_help_theft_5_title" text="Hlídací pes" />
-		<text name="tc_help_theft_5" text="Psí bouda odrazuje zloděje. Stroje zaparkované do vzdálenosti asi 100 metrů od ní a nádrž na naftu tam jsou terčem mnohem méně často a pes občas vetřelce zažene." />
+		<text name="tc_help_theft_5" text="Psí bouda odrazuje zloděje. Stroje zaparkované do vzdálenosti asi 100 metrů od ní a nádrž na naftu tam jsou terčem mnohem méně často a pes občas vetřelce zažene. Dospělí psi z modu Pro Dog Life hlídají okolí své boudy nebo výběhu stejně." />
 		<text name="tc_help_accidents_title" text="Nehody a pojistné události" />
 		<text name="tc_help_accidents_1" text="Když se při práci něco pokazí, zákazník nebo cizinec může vůči vám uplatnit nárok. S pojištěním odpovědnosti za škodu způsobenou občanům platíte pouze spoluúčast." />
 		<text name="tc_help_accidents_2_title" text="Zpackaná práce" />

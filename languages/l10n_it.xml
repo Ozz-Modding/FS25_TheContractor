@@ -3302,7 +3302,7 @@
 		<text name="tc_help_theft_4_title" text="Furto di gasolio" />
 		<text name="tc_help_theft_4" text="I ladri potrebbero svuotare il serbatoio del gasolio del deposito o prelevare gasolio da alcune macchine parcheggiate durante la notte. Il veicolo viene ritrovato al mattino e il gasolio è semplicemente sparito." />
 		<text name="tc_help_theft_5_title" text="Cane da guardia" />
-		<text name="tc_help_theft_5" text="Una cuccia scoraggia i ladri. Le macchine parcheggiate entro circa 100 metri e un serbatoio di gasolio lì vicino sono presi di mira molto meno spesso, e ogni tanto il cane mette in fuga gli intrusi." />
+		<text name="tc_help_theft_5" text="Una cuccia scoraggia i ladri. Le macchine parcheggiate entro circa 100 metri e un serbatoio di gasolio lì vicino sono presi di mira molto meno spesso, e ogni tanto il cane mette in fuga gli intrusi. I cani adulti della mod Pro Dog Life sorvegliano allo stesso modo i dintorni della loro cuccia o del loro recinto." />
 		<text name="tc_help_accidents_title" text="Incidenti e richieste di risarcimento" />
 		<text name="tc_help_accidents_1" text="Quando qualcosa va storto durante un lavoro, il cliente o un estraneo potrebbero presentare una richiesta di risarcimento danni. Con l'assicurazione di responsabilità civile, paghi solo la franchigia." />
 		<text name="tc_help_accidents_2_title" text="Lavori eseguiti male" />

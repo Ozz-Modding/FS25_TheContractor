@@ -3302,7 +3302,7 @@
 		<text name="tc_help_theft_4_title" text="Dieseldiebstahl" />
 		<text name="tc_help_theft_4" text="Nachts können Diebe den Hoftank leeren oder Diesel aus abgestellten Maschinen absaugen. Der Verlust fällt morgens auf. Der Kraftstoff ist weg." />
 		<text name="tc_help_theft_5_title" text="Wachhund" />
-		<text name="tc_help_theft_5" text="Eine Hundehütte schreckt Diebe ab. Maschinen, die im Umkreis von etwa 100 Metern abgestellt sind, und ein Dieseltank dort werden deutlich seltener zum Ziel, und ab und zu verjagt der Hund Eindringlinge." />
+		<text name="tc_help_theft_5" text="Eine Hundehütte schreckt Diebe ab. Maschinen, die im Umkreis von etwa 100 Metern abgestellt sind, und ein Dieseltank dort werden deutlich seltener zum Ziel, und ab und zu verjagt der Hund Eindringlinge. Ausgewachsene Hunde aus der Mod Pro Dog Life bewachen die Umgebung ihrer Hütte oder ihres Zwingers genauso." />
 		<text name="tc_help_accidents_title" text="Unfälle und Schadenersatz" />
 		<text name="tc_help_accidents_1" text="Bei Schäden im Einsatz können Kunden oder Dritte Ersatz fordern. Mit Betriebshaftpflicht zahlst du nur den Selbstbehalt." />
 		<text name="tc_help_accidents_2_title" text="Fehlerhafte Feldarbeit" />

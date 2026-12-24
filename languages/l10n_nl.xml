@@ -3302,7 +3302,7 @@
 		<text name="tc_help_theft_4_title" text="Dieseldiefstal" />
 		<text name="tc_help_theft_4" text="Dieven kunnen 's nachts de dieseltank van het terrein leegpompen of een paar geparkeerde machines aftappen. De volgende ochtend wordt het gevonden en is de diesel verdwenen." />
 		<text name="tc_help_theft_5_title" text="Waakhond" />
-		<text name="tc_help_theft_5" text="Een hondenhok schrikt dieven af. Machines die binnen ongeveer 100 meter ervan geparkeerd staan, en een dieseltank daar, worden veel minder vaak doelwit, en af en toe jaagt de hond indringers weg." />
+		<text name="tc_help_theft_5" text="Een hondenhok schrikt dieven af. Machines die binnen ongeveer 100 meter ervan geparkeerd staan, en een dieseltank daar, worden veel minder vaak doelwit, en af en toe jaagt de hond indringers weg. Volwassen honden uit de mod Pro Dog Life bewaken op dezelfde manier de omgeving van hun hok of kennel." />
 		<text name="tc_help_accidents_title" text="Ongevallen en claims" />
 		<text name="tc_help_accidents_1" text="Wanneer er iets misgaat tijdens een klus, kan de klant of een onbekende een claim tegen u indienen. Met een aansprakelijkheidsverzekering betaalt u alleen het eigen risico." />
 		<text name="tc_help_accidents_2_title" text="Foutieve klussen" />

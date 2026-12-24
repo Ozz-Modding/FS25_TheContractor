@@ -93,6 +93,7 @@ local function setup(daysPerPeriod)
         end,
     }
     TheContractorDrivers = {
+        getModEnv = function() return nil end,
         isVehicleDriven = function(vehicle)
             return vehicle:getIsAIActive()
         end,
@@ -102,6 +103,7 @@ local function setup(daysPerPeriod)
     world:load("src/util/TCConsole.lua")
     world:load("src/business/Settings.lua")
     world:load("src/business/RandomEvents.lua")
+    world:load("src/util/TCProDogLife.lua")
     world:load("src/util/TCDoghouse.lua")
     world:load("src/business/Theft.lua")
 

@@ -3302,7 +3302,7 @@
 		<text name="tc_help_theft_4_title" text="Dieselstöld" />
 		<text name="tc_help_theft_4" text="Tjuvar kan tömma gårdens dieseltank eller suga ut några parkerade maskiner över natten. Den hittas på morgonen och dieseln är helt enkelt borta." />
 		<text name="tc_help_theft_5_title" text="Vakthund" />
-		<text name="tc_help_theft_5" text="En hundkoja håller tjuvar borta. Maskiner som står parkerade inom ungefär 100 meter från den, och en dieseltank där, blir mycket mer sällan måltavlor, och då och då jagar hunden bort inkräktare." />
+		<text name="tc_help_theft_5" text="En hundkoja håller tjuvar borta. Maskiner som står parkerade inom ungefär 100 meter från den, och en dieseltank där, blir mycket mer sällan måltavlor, och då och då jagar hunden bort inkräktare. Vuxna hundar från modden Pro Dog Life vaktar på samma sätt området runt sin koja eller hundgård." />
 		<text name="tc_help_accidents_title" text="Olyckor och skadeanmälningar" />
 		<text name="tc_help_accidents_1" text="När saker går fel på ett jobb kan kunden eller en främling göra anspråk mot dig. Med ansvarsförsäkring betalar du bara självrisken." />
 		<text name="tc_help_accidents_2_title" text="Misslyckade jobb" />

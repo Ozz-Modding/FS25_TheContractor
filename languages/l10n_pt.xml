@@ -3302,7 +3302,7 @@
 		<text name="tc_help_theft_4_title" text="Roubo de diesel" />
 		<text name="tc_help_theft_4" text="Ladrões podem drenar o tanque de diesel do pátio ou furtar o diesel de algumas máquinas estacionadas durante a noite. O veículo é encontrado pela manhã e o diesel simplesmente desapareceu." />
 		<text name="tc_help_theft_5_title" text="Cão de guarda" />
-		<text name="tc_help_theft_5" text="Uma casota de cão afasta os ladrões. As máquinas estacionadas a cerca de 100 metros dela, e um tanque de diesel ali, têm muito menos probabilidade de ser alvo, e de vez em quando o cão afugenta os intrusos." />
+		<text name="tc_help_theft_5" text="Uma casota de cão afasta os ladrões. As máquinas estacionadas a cerca de 100 metros dela, e um tanque de diesel ali, têm muito menos probabilidade de ser alvo, e de vez em quando o cão afugenta os intrusos. Os cães adultos do mod Pro Dog Life guardam da mesma forma a zona em redor da sua casota ou do seu canil." />
 		<text name="tc_help_accidents_title" text="Acidentes e sinistros" />
 		<text name="tc_help_accidents_1" text="Quando algo dá errado em um trabalho, o cliente ou um estranho pode entrar com uma ação contra você. Com o seguro de responsabilidade civil, você paga apenas a franquia." />
 		<text name="tc_help_accidents_2_title" text="Trabalhos malfeitos" />

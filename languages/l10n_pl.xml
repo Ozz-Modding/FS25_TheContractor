@@ -3302,7 +3302,7 @@
 		<text name="tc_help_theft_4_title" text="Kradzież oleju napędowego" />
 		<text name="tc_help_theft_4" text="Złodzieje mogą opróżnić zbiornik oleju napędowego w warsztacie lub zatankować kilka zaparkowanych maszyn w nocy. Rano zostaną odnalezieni, a oleju napędowego po prostu nie będzie." />
 		<text name="tc_help_theft_5_title" text="Pies stróżujący" />
-		<text name="tc_help_theft_5" text="Buda dla psa odstrasza złodziei. Maszyny zaparkowane w promieniu około 100 metrów od niej i stojący tam zbiornik oleju napędowego są znacznie rzadziej celem, a od czasu do czasu pies przegania intruzów." />
+		<text name="tc_help_theft_5" text="Buda dla psa odstrasza złodziei. Maszyny zaparkowane w promieniu około 100 metrów od niej i stojący tam zbiornik oleju napędowego są znacznie rzadziej celem, a od czasu do czasu pies przegania intruzów. Dorosłe psy z moda Pro Dog Life tak samo pilnują okolicy swojej budy lub kojca." />
 		<text name="tc_help_accidents_title" text="Wypadki i roszczenia" />
 		<text name="tc_help_accidents_1" text="Gdy podczas pracy coś pójdzie nie tak, klient lub osoba postronna może dochodzić roszczeń od Ciebie. W przypadku ubezpieczenia OC płacisz tylko udział własny." />
 		<text name="tc_help_accidents_2_title" text="Nieudolne roboty" />

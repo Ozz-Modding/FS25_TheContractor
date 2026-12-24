@@ -33,6 +33,8 @@ local function setup()
     world:load("src/util/TCConsole.lua")
     world:load("src/business/Settings.lua")
     world:load("src/business/RandomEvents.lua")
+    TheContractorDrivers = { getModEnv = function() return nil end }
+    world:load("src/util/TCProDogLife.lua")
     world:load("src/util/TCDoghouse.lua")
     world:load("src/business/DieselTheft.lua")
 
