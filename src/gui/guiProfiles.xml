@@ -386,7 +386,7 @@
          canvas, so it needs the top-left anchor too, or its offset runs
          from the screen's bottom. -->
     <Profile name="tc_auctionLotSpecs" extends="emptyPanel" with="anchorTopLeft"/>
-    <Profile name="tc_repairQuotePicker"extends="fs25_multiTextOption" with="anchorTopLeft">
+    <Profile name="tc_repairQuotePicker" extends="fs25_multiTextOption" with="anchorTopLeft">
         <size value="340px 36px" />
     </Profile>
     <!-- What going without the missing kit means, under its chips. -->
