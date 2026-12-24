@@ -240,6 +240,20 @@ function TheContractorYardHerds.getYardEntry(farmlandId)
     return nil
 end
 
+-- 253: the kinds of animal a farmer keeps on a yard, on any machine: a set
+-- of upper case animal type names (COW), empty when the yard has no herd.
+function TheContractorYardHerds.getAnimalTypes(farmlandId)
+    local entry = TheContractorYardHerds.getYardEntry(farmlandId)
+    local types = {}
+    for _, barn in ipairs(entry ~= nil and entry.barns or {}) do
+        local animalType = barn.placeable.spec_husbandryAnimals.animalType
+        if animalType.name ~= nil then
+            types[string.upper(animalType.name)] = true
+        end
+    end
+    return types
+end
+
 -- What the farmer's herds on a yard make (237), on any machine, whatever's
 -- shown: the pallet fill types (sorted, each once) and the milk fill types,
 -- read from each barn's picked subtype (subType.output), never names or

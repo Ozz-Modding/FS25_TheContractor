@@ -164,6 +164,7 @@
 		<text name="tc_equipment_need_chainsaw" text="Motosierra" />
 		<text name="tc_equipment_need_trailerTractor" text="Tractor para remolcar el remolque del agricultor (espera lleno en su patio)" />
 		<text name="tc_equipment_need_palletFlatbed" text="Un remolque plataforma (y una carretilla o cargadora) para los palés del granjero en su patio" />
+		<text name="tc_equipment_need_animalTrailerTractor" text="Un tractor para el remolque de ganado del agricultor (espera cargado)" />
 		<text name="tc_equipment_need_diesel" text="Diésel de tu propio stock, en el vehículo que lo transporte (remolque de combustible, palé de tanque de diésel)" />
 		<text name="tc_detail_age" text="Edad" />
 		<text name="tc_detail_workSpeed" text="Trabajo Velocidad" />
@@ -420,6 +421,7 @@
 		<text name="tc_jobType_yardBales" text="Entregar fardos" />
 		<text name="tc_jobType_yardHaul" text="Vender una carga" />
 		<text name="tc_jobType_yardPallets" text="Vender palés" />
+		<text name="tc_jobType_yardAnimals" text="Vender animales" />
 		<text name="tc_jobType_emergencyRefuel" text="Repostaje de emergencia" />
 		<text name="tc_jobType_attendAuction" text="Asistir a la subasta" />
 		<text name="tc_jobType_attendShow" text="Asistir al espectáculo" />
@@ -663,6 +665,7 @@
 		<text name="tc_fleet_role_spreader" text="Abonadora" />
 		<text name="tc_fleet_role_weeder" text="Desherbadora" />
 		<text name="tc_fleet_role_roller" text="Rodillo" />
+		<text name="tc_fleet_role_livestockTrailer" text="Remolque para ganado" />
 		<text name="tc_people_detailMachines" text="Máquinas"/>
 		<text name="tc_people_detailGoodwill" text="Buena voluntad"/>
 		<text name="tc_fleetDialog_title" text="Máquinas de %s"/>
@@ -1886,6 +1889,23 @@
 		<text name="tc_yardPallets_missedNotification" text="Trabajo fallido: los palés del granjero no se vendieron a tiempo." />
 		<text name="tc_yardPallets_claimTitle" text="Reclamación: palés que nunca llegaron" />
 		<text name="tc_yardPallets_claimBody" text="Ibas a vender mis palés y %s de %s nunca llegaron al punto de venta. He reclamado su valor y has pagado %s. No lo olvidaré. %s" />
+		<text name="tc_yardAnimals_eventName" text="Animales de un agricultor para vender" />
+		<text name="tc_yardAnimals_offerTitle" text="¿Puedes llevar mis animales a vender?" />
+		<text name="tc_yardAnimals_offerBody_injured" text="Mi trabajador está lesionado y no podrá conducir por un tiempo, y no tengo a nadie más. %s ¿Podrías traer un tractor, llevarlos al tratante de ganado y devolver el remolque a donde lo encontraste? Se descargan solos en cuanto te detienes allí. Te pagaré el transporte; el dinero de los animales es para mí. Gracias, %s" />
+		<text name="tc_yardAnimals_offerBody_sick" text="Mi trabajador está enfermo y de baja varios días, y no tengo a nadie más que conduzca. %s ¿Podrías traer un tractor, llevarlos al tratante de ganado y devolver el remolque a donde lo encontraste? Se descargan solos en cuanto te detienes allí. Te pagaré el transporte; el dinero de los animales es para mí. Gracias, %s" />
+		<text name="tc_yardAnimals_offerBody_left" text="Mi trabajador se fue esta mañana sin avisar y no tengo a nadie que conduzca. %s ¿Podrías traer un tractor, llevarlos al tratante de ganado y devolver el remolque a donde lo encontraste? Se descargan solos en cuanto te detienes allí. Te pagaré el transporte; el dinero de los animales es para mí. Gracias, %s" />
+		<text name="tc_yardAnimals_whereYard" text="Tengo animales para vender y están cargados en el remolque, en mi patio: %s." />
+		<text name="tc_yardAnimals_whereField" text="Tengo animales para vender. No hay sitio para meter el remolque en el patio, así que los cargué en el campo: %s." />
+		<text name="tc_yardAnimals_animals" text="%s x %s" />
+		<text name="tc_yardAnimals_deliveryValue" text="%s, al tratante de ganado" />
+		<text name="tc_yardAnimals_soldValue" text="Vendidos, falta devolver el remolque" />
+		<text name="tc_yardAnimals_chipReturn" text="Devolver remolque" />
+		<text name="tc_yardAnimals_soldNotification" text="Los animales están vendidos. Devuelve el remolque y desengánchalo: %s" />
+		<text name="tc_yardAnimals_dealer" text="Tratante de ganado" />
+		<text name="tc_yardAnimals_returnLabel" text="Devolver remolque a" />
+		<text name="tc_yardAnimals_missedNotification" text="Trabajo fallido: los animales del agricultor no se vendieron antes de la fecha límite." />
+		<text name="tc_yardAnimals_lateTitle" text="¿Dónde está mi remolque?" />
+		<text name="tc_yardAnimals_lateBody" text="Vendiste mis animales, sí, pero el remolque no volvió a tiempo y tuve que ir a buscarlo. Te pago la mitad de lo acordado: %s. %s" />
 		<text name="tc_refuel_eventName" text="Una máquina agrícola sin diésel" />
 		<text name="tc_refuel_offerTitle" text="¿Me puedes traer diésel?" />
 		<text name="tc_refuel_offerBody_headland" text="Mi %s se ha quedado sin combustible en el Campo %s. Estaba intentando terminar el cabo antes de repostar, pero falló y se paró cuando me faltaba una pasada. ¿Podrías traerme diésel hoy? Con %s podré volver a casa. Pagaré el diésel y las molestias. Gracias, %s" />
@@ -3191,6 +3211,8 @@
 		<text name="tc_help_yardJobs_5" text="¿Tienes más pacas de paja, heno o ensilado de las que necesitas? Anúncialas desde la vista Pacas de la pestaña Suministros: elige cuántas y durante cuántos meses, y paga una pequeña tarifa. Mientras el anuncio esté activo, los agricultores cuyos animales usan esas pacas responden en la bandeja de entrada, cada uno pidiendo una parte, entregada en su patio como arriba, hasta que se acabe lo anunciado. Pagan lo mismo que un agricultor al que le faltan pacas, nunca más que el precio de las pacas en la tienda. Un agricultor sin patio también puede responder cuando ningún patio de agricultor acepta esas pacas: entonces van al suelo en el borde de uno de sus campos, sin manipulador telescópico, así que lleva tu propio equipo para descargar." />
 		<text name="tc_help_yardJobs_6_title" text="Acuerdos de suministro" />
 		<text name="tc_help_yardJobs_6" text="Un agricultor contento con una entrega de tus pacas puede pedirte que lo abastezcas con regularidad: cierto número de pacas cada vez, heno en julio y agosto cada año, paja de agosto a octubre, ensilado cada tres meses (en las mismas estaciones en un mapa del hemisferio sur), a un precio fijado al aceptar. Cuando toca una entrega, aparece como un trabajo ya aceptado, con un aviso, y la zona se marca como antes: entrega antes de que acaben esos meses. Fallar una te cuesta con el agricultor como cualquier trabajo, y dos fallos terminan el acuerdo; cada entrega cumplida te gana su buena voluntad. Tus acuerdos están en la vista Pacas de la pestaña Suministros, donde puedes cancelar uno, aunque el agricultor no te lo agradecerá. Si el manipulador telescópico del agricultor no está, las pacas van igualmente a su patio, sin él; si no hay patio que usar, van al borde de uno de sus campos. En ambos casos, lleva tu propio equipo para descargar. Al aceptar eliges cuántas pacas lleva cada entrega; el precio por litro lo pone el agricultor. La mayoría de los agricultores ofrecen seguir cuando el acuerdo se cumple hasta el final." />
+		<text name="tc_help_yardJobs_7_title" text="Vender animales" />
+		<text name="tc_help_yardJobs_7" text="Un agricultor con animales en su patio quiere vender algunos y no tiene quien conduzca. Su remolque de ganado espera cargado en el patio, o al borde de uno de sus campos si no hay sitio. Trae un tractor, llévalo al tratante de ganado y detente: los animales se descargan solos. Después devuelve el remolque a donde lo encontraste y desengánchalo. Se te paga el transporte; el dinero de los animales es suyo. Si se venden pero el remolque no ha vuelto en la fecha límite, cobras la mitad y el agricultor te valora menos." />
 		<text name="tc_help_cat_show" text="Feria agrícola" />
 		<text name="tc_help_show_title" text="Feria del condado" />
 		<text name="tc_help_show_1" text="Cada año, a finales del verano, después de la cosecha, un agricultor organiza la feria del condado en su terreno: clases de ganado en un recinto de césped y una competición de arado en el rastrojo contiguo (donde los campos son pequeños, en otro campo cercano; la pestaña Feria lo indica, y cada parcela aparece en el mapa el día del evento), todo en un mismo día. Se anuncia con dos o tres meses de antelación en la bandeja de entrada, con un recordatorio una semana antes y otro el mismo día. Se colocan carteles en la zona un mes antes y el lugar se marca en el mapa. Nunca hay subasta y feria al mismo tiempo." />

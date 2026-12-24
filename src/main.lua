@@ -172,6 +172,8 @@ source(TheContractor.dir .. "src/util/TCJobTag.lua")
 source(TheContractor.dir .. "src/util/TCJobHud.lua")
 source(TheContractor.dir .. "src/util/TCFarmDeletion.lua")
 source(TheContractor.dir .. "src/util/TCVehicleReplace.lua")
+-- 254: hooks vanilla's animal triggers before the map loads them.
+source(TheContractor.dir .. "src/util/TCAnimalDealers.lua")
 source(TheContractor.dir .. "src/util/TCJobList.lua")
 source(TheContractor.dir .. "src/gui/TCWorkerPortrait.lua")
 source(TheContractor.dir .. "src/gui/TCTooltip.lua")
@@ -268,6 +270,7 @@ source(TheContractor.dir .. "src/business/BaleAdverts.lua")
 source(TheContractor.dir .. "src/business/BaleSupply.lua")
 source(TheContractor.dir .. "src/business/YardHaul.lua")
 source(TheContractor.dir .. "src/business/YardPallets.lua")
+source(TheContractor.dir .. "src/business/YardAnimals.lua")
 source(TheContractor.dir .. "src/business/Silage.lua")
 source(TheContractor.dir .. "src/business/EmergencyRefuel.lua")
 source(TheContractor.dir .. "src/business/FarmerLandChanges.lua")
@@ -407,6 +410,7 @@ source(TheContractor.dir .. "src/events/TCBaleSupplyEvent.lua")
 source(TheContractor.dir .. "src/events/TCBaleSupplyStateEvent.lua")
 source(TheContractor.dir .. "src/events/TCYardHaulTrailerEvent.lua")
 source(TheContractor.dir .. "src/events/TCYardPalletsEvent.lua")
+source(TheContractor.dir .. "src/events/TCYardAnimalsEvent.lua")
 source(TheContractor.dir .. "src/events/TCRefuelMachineEvent.lua")
 source(TheContractor.dir .. "src/events/TCFarmDeletedEvent.lua")
 source(TheContractor.dir .. "src/events/TCVehicleReplacedEvent.lua")
@@ -594,6 +598,9 @@ function TheContractor:loadMap()
     -- 237: a farmer's pallets to sell.
     self.YardPallets = TheContractorYardPallets.new()
     self.YardPallets:register(self.RandomEvents, self.Inbox)
+    -- 254: a farmer's animals to sell, their trailer to bring back.
+    self.YardAnimals = TheContractorYardAnimals.new()
+    self.YardAnimals:register(self.RandomEvents, self.Inbox)
     -- 230: grass silage into a farmer's bunker, and the bunkers fed out
     -- once they've fermented.
     self.Silage = TheContractorSilage.new()
@@ -981,6 +988,7 @@ function TheContractor:loadFromXMLFile()
     self.RepairContracts:loadFromXMLFile(xmlFile)
     self.Yards:loadFromXMLFile(xmlFile)
     self.Farmers:loadFromXMLFile(xmlFile)
+    self.YardAnimals:loadFromXMLFile(xmlFile)
     self.Relationships:loadFromXMLFile(xmlFile)
     -- 225: after the relationships, which an older save's goodwill is seeded from.
     self.Goodwill:loadFromXMLFile(xmlFile)
@@ -1040,6 +1048,7 @@ function TheContractor:resolveSavedVehicles()
     -- 126: likewise, a farmer's trailer.
     self.YardHaul:resolveSavedVehicles()
     self.YardPallets:resolveSavedVehicles()
+    self.YardAnimals:resolveSavedVehicles()
     -- 225: likewise, a borrowed machine.
     self.Goodwill:resolveSavedVehicles()
     -- 127: likewise, a farmer's machine run dry.
@@ -1117,6 +1126,7 @@ function TheContractor:saveToXmlFile()
     tc.RepairContracts:saveToXmlFile(xmlFile)
     tc.Yards:saveToXmlFile(xmlFile)
     tc.Farmers:saveToXmlFile(xmlFile)
+    tc.YardAnimals:saveToXmlFile(xmlFile)
     tc.Relationships:saveToXmlFile(xmlFile)
     tc.Goodwill:saveToXmlFile(xmlFile)
     tc.YardTalk:saveToXmlFile(xmlFile)
@@ -1508,6 +1518,12 @@ function TheContractor:update(dt)
     end
     if self.YardPallets ~= nil then
         self.YardPallets:update(dt)
+    end
+    -- 254: animals sold at the dealer, trailers brought back (server), and
+    -- none of them left in vanilla's animal menus (every machine).
+    if self.YardAnimals ~= nil then
+        self.YardAnimals:update(dt)
+        TCAnimalDealers.update(dt)
     end
     -- 230: silage bunkers blanketed short, and fermented ones fed out (server).
     if self.Silage ~= nil then

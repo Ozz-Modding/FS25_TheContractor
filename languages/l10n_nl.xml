@@ -164,6 +164,7 @@
 		<text name="tc_equipment_need_chainsaw" text="Kettingzaag" />
 		<text name="tc_equipment_need_trailerTractor" text="Een tractor om de aanhanger van de boer te trekken (deze staat vol op hun erf)" />
 		<text name="tc_equipment_need_palletFlatbed" text="Een dieplader of platte wagen (en een heftruck of lader) voor de pallets van de boer op zijn erf" />
+		<text name="tc_equipment_need_animalTrailerTractor" text="Een tractor voor de veetrailer van de boer (staat geladen klaar)" />
 		<text name="tc_equipment_need_diesel" text="Diesel uit je eigen voorraad, in wat het ook vervoert (brandstofaanhanger, dieseltankpallet)" />
 		<text name="tc_detail_age" text="Leeftijd" />
 		<text name="tc_detail_workSpeed" text="Werk snelheid" />
@@ -420,6 +421,7 @@
 		<text name="tc_jobType_yardBales" text="Balen afleveren" />
 		<text name="tc_jobType_yardHaul" text="Een lading verkopen" />
 		<text name="tc_jobType_yardPallets" text="Pallets verkopen" />
+		<text name="tc_jobType_yardAnimals" text="Dieren verkopen" />
 		<text name="tc_jobType_emergencyRefuel" text="Noodtankbeurt" />
 		<text name="tc_jobType_attendAuction" text="Veiling bijwonen" />
 		<text name="tc_jobType_attendShow" text="Beurs bijwonen" />
@@ -663,6 +665,7 @@
 		<text name="tc_fleet_role_spreader" text="Kunstmeststrooier" />
 		<text name="tc_fleet_role_weeder" text="Wiedeg" />
 		<text name="tc_fleet_role_roller" text="Rol" />
+		<text name="tc_fleet_role_livestockTrailer" text="Veetrailer" />
 		<text name="tc_people_detailMachines" text="Machines"/>
 		<text name="tc_people_detailGoodwill" text="Goodwill"/>
 		<text name="tc_fleetDialog_title" text="Machines van %s"/>
@@ -1886,6 +1889,23 @@
 		<text name="tc_yardPallets_missedNotification" text="Opdracht mislukt: de pallets van de boer zijn niet op tijd verkocht." />
 		<text name="tc_yardPallets_claimTitle" text="Claim: pallets die nooit aankwamen" />
 		<text name="tc_yardPallets_claimBody" text="Je zou mijn pallets voor me verkopen, en %s %s heeft het verkooppunt nooit bereikt. Ik heb de waarde geclaimd en jij hebt %s betaald. Dit vergeet ik niet. %s" />
+		<text name="tc_yardAnimals_eventName" text="Dieren van een boer te verkopen" />
+		<text name="tc_yardAnimals_offerTitle" text="Kun je mijn dieren wegbrengen voor de verkoop?" />
+		<text name="tc_yardAnimals_offerBody_injured" text="Mijn werknemer is gewond en rijdt voorlopig niet, en ik heb niemand anders. %s Zou je met een tractor kunnen komen, ze naar de veehandelaar brengen en de trailer terugzetten waar je hem vond? Ze worden vanzelf uitgeladen zodra je daar stilstaat. Ik betaal je voor het transport; het geld voor de dieren is voor mij. Bedankt, %s" />
+		<text name="tc_yardAnimals_offerBody_sick" text="Mijn werknemer is ziek en dagenlang afwezig, en ik heb niemand anders om te rijden. %s Zou je met een tractor kunnen komen, ze naar de veehandelaar brengen en de trailer terugzetten waar je hem vond? Ze worden vanzelf uitgeladen zodra je daar stilstaat. Ik betaal je voor het transport; het geld voor de dieren is voor mij. Bedankt, %s" />
+		<text name="tc_yardAnimals_offerBody_left" text="Mijn werknemer is vanochtend zonder aankondiging vertrokken en ik heb niemand om te rijden. %s Zou je met een tractor kunnen komen, ze naar de veehandelaar brengen en de trailer terugzetten waar je hem vond? Ze worden vanzelf uitgeladen zodra je daar stilstaat. Ik betaal je voor het transport; het geld voor de dieren is voor mij. Bedankt, %s" />
+		<text name="tc_yardAnimals_whereYard" text="Ik heb dieren te verkopen en ze staan geladen in de trailer op mijn erf: %s." />
+		<text name="tc_yardAnimals_whereField" text="Ik heb dieren te verkopen. Op het erf is geen plaats voor de trailer, dus heb ik ze op het veld geladen: %s." />
+		<text name="tc_yardAnimals_animals" text="%s x %s" />
+		<text name="tc_yardAnimals_deliveryValue" text="%s, naar de veehandelaar" />
+		<text name="tc_yardAnimals_soldValue" text="Verkocht, trailer nog terugbrengen" />
+		<text name="tc_yardAnimals_chipReturn" text="Trailer terug" />
+		<text name="tc_yardAnimals_soldNotification" text="De dieren zijn verkocht. Breng de trailer terug en koppel hem af: %s" />
+		<text name="tc_yardAnimals_dealer" text="Veehandelaar" />
+		<text name="tc_yardAnimals_returnLabel" text="Trailer terug naar" />
+		<text name="tc_yardAnimals_missedNotification" text="Taak mislukt: de dieren van de boer zijn niet vóór de deadline verkocht." />
+		<text name="tc_yardAnimals_lateTitle" text="Waar is mijn trailer?" />
+		<text name="tc_yardAnimals_lateBody" text="Mijn dieren heb je verkocht, maar de trailer kwam niet op tijd terug en ik moest hem zelf ophalen. Ik betaal de helft van wat we afspraken: %s. %s" />
 		<text name="tc_refuel_eventName" text="Een boerenmachine zonder diesel" />
 		<text name="tc_refuel_offerTitle" text="Kun je me wat diesel brengen?" />
 		<text name="tc_refuel_offerBody_headland" text="Mijn %s is leeg op veld %s. Ik probeerde de kopakker af te maken voordat ik ging tanken, maar hij haperde en stopte met nog één doorgang te gaan. Zou je me vandaag wat diesel kunnen brengen? Met %s kom ik thuis. Ik betaal voor de diesel en de moeite. Bedankt, %s" />
@@ -3191,6 +3211,8 @@
 		<text name="tc_help_yardJobs_5" text="Meer stro-, hooi- of kuilbalen dan je nodig hebt? Adverteer ze vanuit de weergave Balen van het tabblad Voorraden: kies hoeveel en voor hoeveel maanden, en betaal een kleine vergoeding. Zolang de advertentie loopt, reageren boeren van wie de dieren die balen gebruiken in de inbox, elk met een vraag om een deel, geleverd op hun erf zoals hierboven, tot wat je adverteerde op is. Ze betalen wat een boer met een tekort aan balen betaalt, nooit meer dan de winkelprijs voor balen. Een boer zonder erf kan ook reageren als geen erf van een boer die balen neemt: die gaan dan op de grond aan de rand van een van zijn percelen, zonder verreiker, dus neem je eigen materieel mee om te lossen." />
 		<text name="tc_help_yardJobs_6_title" text="Leveringsafspraken" />
 		<text name="tc_help_yardJobs_6" text="Een boer die tevreden is met een levering van je balen, kan je vragen hem regelmatig te bevoorraden: elke keer een aantal balen, hooi elk jaar in juli en augustus, stro van augustus tot oktober, kuilvoer elke drie maanden (in dezelfde seizoenen op een kaart op het zuidelijk halfrond), voor een prijs die vastligt als je akkoord gaat. Als een levering gepland staat, verschijnt die als een al aangenomen opdracht, met een herinnering, en wordt het vak gemarkeerd zoals eerder: lever vóór het einde van die maanden. Een gemiste levering kost je bij de boer zoals elke opdracht, en na twee is de afspraak voorbij; elke nagekomen levering levert je zijn goodwill op. Je afspraken staan in de weergave Balen van het tabblad Voorraden, waar je er een kunt opzeggen, al zal de boer daar minder van je door denken. Is de verreiker van de boer weg, dan gaan de balen toch naar zijn erf, alleen zonder; is er geen erf te gebruiken, dan naar de rand van een van zijn velden. Neem in beide gevallen je eigen materieel mee om te lossen. Als je akkoord gaat, kies je hoeveel balen elke levering is; de prijs per liter bepaalt de boer. De meeste boeren bieden aan door te gaan als een afspraak tot het einde is nagekomen." />
+		<text name="tc_help_yardJobs_7_title" text="Dieren verkopen" />
+		<text name="tc_help_yardJobs_7" text="Een boer met dieren op het erf wil er een paar verkopen en heeft niemand om te rijden. Zijn veetrailer staat geladen op het erf, of aan de rand van een van zijn velden als er geen plaats is. Neem een tractor mee, rijd naar de veehandelaar en stop: de dieren worden vanzelf uitgeladen. Breng de trailer daarna terug naar waar je hem vond en koppel hem af. Je krijgt betaald voor het transport; het geld voor de dieren is voor de boer. Zijn ze verkocht maar is de trailer niet op tijd terug, dan krijg je de helft en daal je wat in de achting van de boer." />
 		<text name="tc_help_cat_show" text="Landbouwshow" />
 		<text name="tc_help_show_title" text="De provinciale show" />
 		<text name="tc_help_show_1" text="Elk jaar, in de nazomer na de oogst, organiseert een boer de provinciale show op zijn land: veeklassen op een grasveld en een ploegwedstrijd op stoppels ernaast (waar de velden klein zijn, op een ander veld in de buurt; het tabblad Show geeft de naam aan en elk perceel staat op de dag zelf op de kaart), allemaal op één dag. Het wordt twee of drie maanden van tevoren aangekondigd in de inbox, met een herinnering een week van tevoren en nog een op de dag zelf. Een maand van tevoren worden er borden in de omgeving geplaatst en de locatie wordt op de kaart gemarkeerd. Er is nooit tegelijkertijd een veiling en een show." />

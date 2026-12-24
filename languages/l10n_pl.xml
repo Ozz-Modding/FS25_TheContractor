@@ -164,6 +164,7 @@
 		<text name="tc_equipment_need_chainsaw" text="Piła łańcuchowa" />
 		<text name="tc_equipment_need_trailerTractor" text="Ciągnik do ciągnięcia przyczepy rolnika (czeka pełna na jego podwórku)" />
 		<text name="tc_equipment_need_palletFlatbed" text="Przyczepa platforma (i wózek widłowy lub ładowarka) na palety rolnika na jego podwórzu" />
+		<text name="tc_equipment_need_animalTrailerTractor" text="Ciągnik do przyczepy rolnika na zwierzęta (czeka załadowana)" />
 		<text name="tc_equipment_need_diesel" text="Olej napędowy z własnego magazynu, w czymkolwiek go przewozisz (przyczepa paliwowa, paleta ze zbiornikiem oleju napędowego)" />
 		<text name="tc_detail_age" text="Wiek" />
 		<text name="tc_detail_workSpeed" text="Praca Prędkość" />
@@ -420,6 +421,7 @@
 		<text name="tc_jobType_yardBales" text="Dostarcz bele" />
 		<text name="tc_jobType_yardHaul" text="Sprzedaj ładunek" />
 		<text name="tc_jobType_yardPallets" text="Sprzedaj palety" />
+		<text name="tc_jobType_yardAnimals" text="Sprzedaż zwierząt" />
 		<text name="tc_jobType_emergencyRefuel" text="Awaryjne tankowanie" />
 		<text name="tc_jobType_attendAuction" text="Weź udział w aukcji" />
 		<text name="tc_jobType_attendShow" text="Weź udział w pokazie" />
@@ -663,6 +665,7 @@
 		<text name="tc_fleet_role_spreader" text="Rozsiewacz nawozów" />
 		<text name="tc_fleet_role_weeder" text="Chwastownik" />
 		<text name="tc_fleet_role_roller" text="Wał" />
+		<text name="tc_fleet_role_livestockTrailer" text="Przyczepa do przewozu zwierząt" />
 		<text name="tc_people_detailMachines" text="Maszyny"/>
 		<text name="tc_people_detailGoodwill" text="Przychylność"/>
 		<text name="tc_fleetDialog_title" text="Maszyny: %s"/>
@@ -1886,6 +1889,23 @@
 		<text name="tc_yardPallets_missedNotification" text="Zlecenie nieudane: palety rolnika nie zostały sprzedane w terminie." />
 		<text name="tc_yardPallets_claimTitle" text="Roszczenie: palety, które nigdy nie dotarły" />
 		<text name="tc_yardPallets_claimBody" text="Miałeś sprzedać moje palety, a %s %s nigdy nie dotarło do punktu sprzedaży. Zażądałem ich wartości i zapłaciłeś %s. Nie zapomnę tego. %s" />
+		<text name="tc_yardAnimals_eventName" text="Zwierzęta rolnika na sprzedaż" />
+		<text name="tc_yardAnimals_offerTitle" text="Czy możesz zawieźć moje zwierzęta na sprzedaż?" />
+		<text name="tc_yardAnimals_offerBody_injured" text="Mój pracownik jest ranny i przez jakiś czas nie będzie jeździł, a nie mam nikogo innego. %s Czy możesz przyjechać ciągnikiem, zawieźć je do handlarza zwierzętami i odstawić przyczepę tam, gdzie stała? Wyładują się same, gdy tylko się tam zatrzymasz. Zapłacę za transport; pieniądze za zwierzęta są moje. Dziękuję, %s" />
+		<text name="tc_yardAnimals_offerBody_sick" text="Mój pracownik zachorował i nie będzie go kilka dni, a nie mam nikogo innego do jazdy. %s Czy możesz przyjechać ciągnikiem, zawieźć je do handlarza zwierzętami i odstawić przyczepę tam, gdzie stała? Wyładują się same, gdy tylko się tam zatrzymasz. Zapłacę za transport; pieniądze za zwierzęta są moje. Dziękuję, %s" />
+		<text name="tc_yardAnimals_offerBody_left" text="Mój pracownik odszedł dziś rano bez uprzedzenia i nie mam nikogo do jazdy. %s Czy możesz przyjechać ciągnikiem, zawieźć je do handlarza zwierzętami i odstawić przyczepę tam, gdzie stała? Wyładują się same, gdy tylko się tam zatrzymasz. Zapłacę za transport; pieniądze za zwierzęta są moje. Dziękuję, %s" />
+		<text name="tc_yardAnimals_whereYard" text="Mam zwierzęta na sprzedaż, są już załadowane na przyczepę na moim podwórku: %s." />
+		<text name="tc_yardAnimals_whereField" text="Mam zwierzęta na sprzedaż. Na podwórku nie ma miejsca na przyczepę, więc załadowano je na polu: %s." />
+		<text name="tc_yardAnimals_animals" text="%s x %s" />
+		<text name="tc_yardAnimals_deliveryValue" text="%s, do handlarza zwierzętami" />
+		<text name="tc_yardAnimals_soldValue" text="Sprzedane, przyczepa do zwrotu" />
+		<text name="tc_yardAnimals_chipReturn" text="Zwróć przyczepę" />
+		<text name="tc_yardAnimals_soldNotification" text="Zwierzęta sprzedane. Odstaw przyczepę i odczep ją: %s" />
+		<text name="tc_yardAnimals_dealer" text="Handlarz zwierzętami" />
+		<text name="tc_yardAnimals_returnLabel" text="Zwrot przyczepy" />
+		<text name="tc_yardAnimals_missedNotification" text="Zadanie nieudane: zwierzęta rolnika nie zostały sprzedane przed terminem." />
+		<text name="tc_yardAnimals_lateTitle" text="Gdzie jest moja przyczepa?" />
+		<text name="tc_yardAnimals_lateBody" text="Zwierzęta zostały sprzedane, ale przyczepa nie wróciła na czas i trzeba było po nią jechać. Płacę połowę ustalonej kwoty: %s. %s" />
 		<text name="tc_refuel_eventName" text="Maszyna rolnicza na ropę naftową" />
 		<text name="tc_refuel_offerTitle" text="Czy możesz mi przynieść trochę ropy naftowej?" />
 		<text name="tc_refuel_offerBody_headland" text="Mój %s skończył się na Polu %s. Próbowałem dojechać do końca na uwrociu, zanim zatankowałem, ale zakaszlał i zgasł na jednym przejeździe. Czy mógłbyś mi dziś przywieźć trochę oleju napędowego? %s dowiezie mnie do domu. Zapłacę za paliwo i za twój kłopot. Dzięki, %s" />
@@ -3191,6 +3211,8 @@
 		<text name="tc_help_yardJobs_5" text="Masz więcej bel słomy, siana lub kiszonki, niż potrzebujesz? Ogłoś je w widoku Bele na karcie Zaopatrzenie: wybierz ile i na ile miesięcy, i zapłać niewielką opłatę. Dopóki ogłoszenie trwa, rolnicy, których zwierzęta używają tych bel, odpowiadają w skrzynce odbiorczej, każdy prosząc o część, dostarczaną na ich podwórze jak wyżej, aż skończy się to, co ogłosiłeś. Płacą tyle, co rolnik, któremu brakuje bel, nigdy więcej niż sklepowa cena bel. Rolnik bez podwórza też może odpowiedzieć, gdy żadne podwórze rolnika nie przyjmuje tych bel: wtedy kładzie się je na ziemi na skraju jednego z jego pól, bez ładowarki teleskopowej, więc weź własny sprzęt do rozładunku." />
 		<text name="tc_help_yardJobs_6_title" text="Umowy na dostawy" />
 		<text name="tc_help_yardJobs_6" text="Rolnik zadowolony z dostawy twoich bel może poprosić cię o regularne zaopatrywanie: określoną liczbę bel za każdym razem, siano co roku w lipcu i sierpniu, słomę od sierpnia do października, kiszonkę co trzy miesiące (w tych samych porach roku na mapie półkuli południowej), po cenie ustalonej przy zgodzie. Gdy przychodzi termin dostawy, pojawia się ona jako zlecenie już przyjęte, z przypomnieniem, a miejsce jest wyznaczone jak poprzednio: dostarcz do końca tych miesięcy. Nieudana dostawa kosztuje cię u rolnika jak każde zlecenie, a dwie kończą umowę; każda dotrzymana zyskuje jego życzliwość. Twoje umowy są w widoku Bele na karcie Zaopatrzenie, gdzie możesz jedną zerwać, choć rolnik nie spojrzy na to przychylnie. Jeśli ładowarki teleskopowej rolnika nie ma, bele i tak trafiają na jego podwórze, tylko bez niej; gdy nie ma podwórza do użycia, na skraj jednego z jego pól. W obu przypadkach przywieź własny sprzęt do rozładunku. Zgadzając się, wybierasz, ile bel ma każda dostawa; cenę za litr ustala rolnik. Większość rolników proponuje kontynuację, gdy umowa zostanie dotrzymana do końca." />
+		<text name="tc_help_yardJobs_7_title" text="Sprzedaż zwierząt" />
+		<text name="tc_help_yardJobs_7" text="Rolnik ze zwierzętami na podwórku chce kilka sprzedać, a nie ma kierowcy. Jego przyczepa na zwierzęta czeka załadowana na podwórku albo na skraju jednego z jego pól, jeśli brak miejsca. Przyjedź ciągnikiem, zawieź ją do handlarza zwierzętami i zatrzymaj się: zwierzęta wyładują się same. Potem odstaw przyczepę tam, gdzie stała, i odczep ją. Dostajesz zapłatę za transport; pieniądze za zwierzęta należą do rolnika. Jeśli są sprzedane, ale przyczepa nie wróci w terminie, dostajesz połowę zapłaty i tracisz nieco w oczach rolnika." />
 		<text name="tc_help_cat_show" text="Wystawa rolnicza" />
 		<text name="tc_help_show_title" text="Wystawa powiatowa" />
 		<text name="tc_help_show_1" text="Każdego roku, późnym latem po żniwach, rolnik organizuje wystawę powiatową na swojej ziemi: zajęcia dla zwierząt gospodarskich na trawiastym terenie wystawowym i zawody w orce na ściernisku obok (gdzie pola są małe, na innym polu w pobliżu; zakładka Wystawa podaje nazwę, a każda działka jest widoczna na mapie w danym dniu), wszystko w jednym dniu. O wydarzeniu informuje się w Skrzynce odbiorczej z dwu- lub trzymiesięcznym wyprzedzeniem, z przypomnieniem tydzień przed i kolejnym w dniu wystawy. Miesiąc wcześniej w okolicy pojawiają się znaki, a miejsce jest oznaczone na mapie. Nigdy nie ma jednocześnie aukcji i wystawy." />

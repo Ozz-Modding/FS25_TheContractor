@@ -164,6 +164,7 @@
 		<text name="tc_equipment_need_chainsaw" text="Motosega" />
 		<text name="tc_equipment_need_trailerTractor" text="Un trattore per trainare il rimorchio dell'agricoltore (lo aspetta carico nel suo cortile)" />
 		<text name="tc_equipment_need_palletFlatbed" text="Un rimorchio pianale (e un muletto o caricatore) per i pallet del contadino nel suo cortile" />
+		<text name="tc_equipment_need_animalTrailerTractor" text="Un trattore per il rimorchio bestiame dell'agricoltore (attende già carico)" />
 		<text name="tc_equipment_need_diesel" text="Gasolio dalle proprie scorte, con qualsiasi mezzo per trasportarlo (rimorchio cisterna, pallet cisterna per gasolio)" />
 		<text name="tc_detail_age" text="Età" />
 		<text name="tc_detail_workSpeed" text="Lavoro Velocità" />
@@ -420,6 +421,7 @@
 		<text name="tc_jobType_yardBales" text="Consegna balle" />
 		<text name="tc_jobType_yardHaul" text="Vendita di un carico" />
 		<text name="tc_jobType_yardPallets" text="Vendi pallet" />
+		<text name="tc_jobType_yardAnimals" text="Vendita di animali" />
 		<text name="tc_jobType_emergencyRefuel" text="Rifornimento di emergenza" />
 		<text name="tc_jobType_attendAuction" text="Partecipazione all'asta" />
 		<text name="tc_jobType_attendShow" text="Partecipa allo spettacolo" />
@@ -663,6 +665,7 @@
 		<text name="tc_fleet_role_spreader" text="Spandiconcime" />
 		<text name="tc_fleet_role_weeder" text="Sarchiatrice" />
 		<text name="tc_fleet_role_roller" text="Rullo" />
+		<text name="tc_fleet_role_livestockTrailer" text="Rimorchio per bestiame" />
 		<text name="tc_people_detailMachines" text="Macchine"/>
 		<text name="tc_people_detailGoodwill" text="Benevolenza"/>
 		<text name="tc_fleetDialog_title" text="Macchine di %s"/>
@@ -1886,6 +1889,23 @@
 		<text name="tc_yardPallets_missedNotification" text="Lavoro fallito: i pallet del contadino non sono stati venduti in tempo." />
 		<text name="tc_yardPallets_claimTitle" text="Richiesta di risarcimento: pallet mai arrivati" />
 		<text name="tc_yardPallets_claimBody" text="Dovevi vendere i miei pallet e %s di %s non sono mai arrivati al punto vendita. Ho chiesto il loro valore e hai pagato %s. Non lo dimenticherò. %s" />
+		<text name="tc_yardAnimals_eventName" text="Gli animali di un agricoltore da vendere" />
+		<text name="tc_yardAnimals_offerTitle" text="Puoi portare a vendere i miei animali?" />
+		<text name="tc_yardAnimals_offerBody_injured" text="Il mio operaio si è fatto male e non guiderà per un po', e non ho nessun altro. %s Potresti venire con un trattore, portarli dal commerciante di bestiame e riportare il rimorchio dove l'hai trovato? Scendono da soli appena ti fermi lì. Ti pagherò il trasporto; i soldi degli animali vanno a me. Grazie, %s" />
+		<text name="tc_yardAnimals_offerBody_sick" text="Il mio operaio è malato e mancherà per giorni, e non ho nessun altro che guidi. %s Potresti venire con un trattore, portarli dal commerciante di bestiame e riportare il rimorchio dove l'hai trovato? Scendono da soli appena ti fermi lì. Ti pagherò il trasporto; i soldi degli animali vanno a me. Grazie, %s" />
+		<text name="tc_yardAnimals_offerBody_left" text="Il mio operaio se n'è andato stamattina senza preavviso e non ho nessuno che guidi. %s Potresti venire con un trattore, portarli dal commerciante di bestiame e riportare il rimorchio dove l'hai trovato? Scendono da soli appena ti fermi lì. Ti pagherò il trasporto; i soldi degli animali vanno a me. Grazie, %s" />
+		<text name="tc_yardAnimals_whereYard" text="Ho degli animali da vendere e sono già caricati sul rimorchio nel mio cortile: %s." />
+		<text name="tc_yardAnimals_whereField" text="Ho degli animali da vendere. Nel cortile non c'è spazio per il rimorchio, quindi li ho caricati nel campo: %s." />
+		<text name="tc_yardAnimals_animals" text="%s x %s" />
+		<text name="tc_yardAnimals_deliveryValue" text="%s, al commerciante di bestiame" />
+		<text name="tc_yardAnimals_soldValue" text="Venduti, rimorchio da riportare" />
+		<text name="tc_yardAnimals_chipReturn" text="Riporta il rimorchio" />
+		<text name="tc_yardAnimals_soldNotification" text="Gli animali sono venduti. Riporta il rimorchio e sgancialo: %s" />
+		<text name="tc_yardAnimals_dealer" text="Commerciante di bestiame" />
+		<text name="tc_yardAnimals_returnLabel" text="Rimorchio da riportare" />
+		<text name="tc_yardAnimals_missedNotification" text="Lavoro fallito: gli animali dell'agricoltore non sono stati venduti entro la scadenza." />
+		<text name="tc_yardAnimals_lateTitle" text="Dov'è il mio rimorchio?" />
+		<text name="tc_yardAnimals_lateBody" text="I miei animali li hai venduti, ma il rimorchio non è tornato in tempo e sono dovuto andare a riprenderlo. Ti pago metà di quanto concordato: %s. %s" />
 		<text name="tc_refuel_eventName" text="Una macchina agricola senza gasolio" />
 		<text name="tc_refuel_offerTitle" text="Puoi portarmi del gasolio?" />
 		<text name="tc_refuel_offerBody_headland" text="Il mio %s è rimasto senza carburante sul campo %s. Stavo cercando di finire la testata del fiume prima di fare rifornimento, ma si è spento a un solo passaggio dalla fine. Potresti portarmi del gasolio oggi? %s mi permetterà di tornare a casa. Pagherò io il gasolio e il disturbo. Grazie, %s" />
@@ -3191,6 +3211,8 @@
 		<text name="tc_help_yardJobs_5" text="Hai più balle di paglia, fieno o insilato di quante te ne servano? Mettile in annuncio dalla vista Balle della scheda Forniture: scegli quante e per quanti mesi, e paga una piccola tariffa. Finché l'annuncio è attivo, gli agricoltori i cui animali usano quelle balle rispondono nella posta in arrivo, ognuno chiedendone una parte, consegnata nel suo cortile come sopra, finché quanto annunciato non è finito. Pagano quanto paga un agricoltore a corto di balle, mai più del prezzo delle balle in negozio. Anche un agricoltore senza cortile può rispondere quando nessun cortile di agricoltore prende quelle balle: allora vanno a terra sul bordo di uno dei suoi campi, senza sollevatore telescopico, quindi porta la tua attrezzatura per scaricare." />
 		<text name="tc_help_yardJobs_6_title" text="Accordi di fornitura" />
 		<text name="tc_help_yardJobs_6" text="Un agricoltore soddisfatto di una consegna delle tue balle potrebbe chiederti di rifornirlo regolarmente: un certo numero di balle ogni volta, fieno a luglio e agosto ogni anno, paglia da agosto a ottobre, insilato ogni tre mesi (nelle stesse stagioni su una mappa dell'emisfero sud), a un prezzo fissato quando accetti. Quando una consegna è in scadenza appare come un lavoro già accettato, con un promemoria, e l'area viene segnata come prima: consegna entro la fine di quei mesi. Una consegna mancata ti costa con l'agricoltore come qualsiasi lavoro, e due mettono fine all'accordo; ogni consegna rispettata ti fa guadagnare la sua benevolenza. I tuoi accordi sono nella vista Balle della scheda Forniture, dove puoi annullarne uno, anche se l'agricoltore non la prenderà bene. Se il sollevatore telescopico dell'agricoltore non c'è, le balle vanno comunque nel suo cortile, senza di esso; se non c'è un cortile utilizzabile, vanno al bordo di uno dei suoi campi. In entrambi i casi porta la tua attrezzatura per scaricare. Quando accetti scegli quante balle per consegna; il prezzo al litro lo decide l'agricoltore. La maggior parte degli agricoltori propone di continuare quando l'accordo è stato rispettato fino alla fine." />
+		<text name="tc_help_yardJobs_7_title" text="Vendita di animali" />
+		<text name="tc_help_yardJobs_7" text="Un agricoltore con animali nel cortile ne ha alcuni da vendere e nessuno che guidi. Il suo rimorchio bestiame attende carico nel cortile, o al bordo di uno dei suoi campi se non c'è spazio. Porta un trattore, vai dal commerciante di bestiame e fermati: gli animali scendono da soli. Poi riporta il rimorchio dove l'hai trovato e sgancialo. Sei pagato per il trasporto; il ricavato degli animali è suo. Se sono venduti ma il rimorchio non è tornato entro la scadenza, ricevi metà del compenso e perdi un po' di stima dell'agricoltore." />
 		<text name="tc_help_cat_show" text="Fiera agricola" />
 		<text name="tc_help_show_title" text="La fiera della contea" />
 		<text name="tc_help_show_1" text="Ogni anno, a fine estate dopo il raccolto, un agricoltore ospita la fiera della contea sulla propria proprietà: concorsi di bestiame su un campo erboso e una gara di aratura su stoppie sul terreno adiacente (dove i campi sono piccoli, su un altro campo vicino; la scheda &quot;Mostra&quot; ne indica il nome e ogni appezzamento è indicato sulla mappa il giorno stesso), tutto in un solo giorno. L'evento viene annunciato con due o tre mesi di anticipo nella Posta in arrivo, con un promemoria una settimana prima e un altro il giorno stesso. I cartelli vengono affissi nella zona un mese prima e il sito viene segnalato sulla mappa. Non si tengono mai un'asta e una fiera contemporaneamente." />

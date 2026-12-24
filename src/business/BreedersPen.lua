@@ -1336,25 +1336,10 @@ function ENGINE.getTrailerModels()
             local specs = vehicleType ~= nil and vehicleType.specializationsByName or nil
             usable = specs ~= nil and specs.livestockTrailer ~= nil
         end
-        local xmlFile = usable and loadXMLFile("tcLivestockTrailer", storeItem.xmlFilename) or nil
-        if xmlFile ~= nil and xmlFile ~= 0 then
-            local slots, any = {}, false
-            local i = 0
-            while true do
-                local key = string.format("vehicle.livestockTrailer.animal(%d)", i)
-                local typeName = getXMLString(xmlFile, key .. "#type")
-                if typeName == nil then
-                    break
-                end
-                slots[string.upper(typeName)] = math.abs(getXMLInt(xmlFile, key .. "#numSlots") or 0)
-                any = true
-                i = i + 1
-            end
-            delete(xmlFile)
-            if any then
-                table.insert(models, { xmlFilename = storeItem.xmlFilename, slots = slots,
-                    isBaseGame = storeItem.customEnvironment == nil, name = storeItem.name })
-            end
+        local slots = usable and TheContractorFarmerFleet.getAnimalSlots(storeItem.xmlFilename) or {}
+        if next(slots) ~= nil then
+            table.insert(models, { xmlFilename = storeItem.xmlFilename, slots = slots,
+                isBaseGame = storeItem.customEnvironment == nil, name = storeItem.name })
         end
     end
     ENGINE.models = models

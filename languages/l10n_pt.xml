@@ -164,6 +164,7 @@
 		<text name="tc_equipment_need_chainsaw" text="Motosserra" />
 		<text name="tc_equipment_need_trailerTractor" text="Trator para puxar o reboque do agricultor (ele fica cheio no pátio)" />
 		<text name="tc_equipment_need_palletFlatbed" text="Um reboque plataforma (e um empilhador ou carregadora) para as paletes do agricultor no pátio" />
+		<text name="tc_equipment_need_animalTrailerTractor" text="Um trator para o reboque de gado do agricultor (espera carregado)" />
 		<text name="tc_equipment_need_diesel" text="Diesel do seu próprio stock, em qualquer veículo que o transporte (reboque de combustível, palete de tanque de diesel)" />
 		<text name="tc_detail_age" text="Idade" />
 		<text name="tc_detail_workSpeed" text="Trabalho Velocidade" />
@@ -420,6 +421,7 @@
 		<text name="tc_jobType_yardBales" text="Entregar fardos" />
 		<text name="tc_jobType_yardHaul" text="Vender uma carga" />
 		<text name="tc_jobType_yardPallets" text="Vender paletes" />
+		<text name="tc_jobType_yardAnimals" text="Vender animais" />
 		<text name="tc_jobType_emergencyRefuel" text="Reabastecimento de emergência" />
 		<text name="tc_jobType_attendAuction" text="Comparecer ao leilão" />
 		<text name="tc_jobType_attendShow" text="Compareça à Exposição" />
@@ -663,6 +665,7 @@
 		<text name="tc_fleet_role_spreader" text="Distribuidor de adubo" />
 		<text name="tc_fleet_role_weeder" text="Capinadeira" />
 		<text name="tc_fleet_role_roller" text="Rolo" />
+		<text name="tc_fleet_role_livestockTrailer" text="Reboque para gado" />
 		<text name="tc_people_detailMachines" text="Máquinas"/>
 		<text name="tc_people_detailGoodwill" text="Boa vontade"/>
 		<text name="tc_fleetDialog_title" text="Máquinas de %s"/>
@@ -1886,6 +1889,23 @@
 		<text name="tc_yardPallets_missedNotification" text="Trabalho falhado: as paletes do agricultor não foram vendidas a tempo." />
 		<text name="tc_yardPallets_claimTitle" text="Reclamação: paletes que nunca chegaram" />
 		<text name="tc_yardPallets_claimBody" text="Ias vender as minhas paletes e %s de %s nunca chegaram ao ponto de venda. Reclamei o seu valor e pagaste %s. Não vou esquecer isto. %s" />
+		<text name="tc_yardAnimals_eventName" text="Animais de um agricultor para vender" />
+		<text name="tc_yardAnimals_offerTitle" text="Você pode levar meus animais para vender?" />
+		<text name="tc_yardAnimals_offerBody_injured" text="Meu trabalhador se machucou e não vai dirigir por um tempo, e não tenho mais ninguém. %s Você poderia trazer um trator, levá-los ao negociante de animais e devolver o reboque onde o encontrou? Eles descem sozinhos assim que você parar lá. Eu pago pelo transporte; o dinheiro dos animais fica comigo. Obrigado, %s" />
+		<text name="tc_yardAnimals_offerBody_sick" text="Meu trabalhador está doente e afastado por dias, e não tenho mais ninguém para dirigir. %s Você poderia trazer um trator, levá-los ao negociante de animais e devolver o reboque onde o encontrou? Eles descem sozinhos assim que você parar lá. Eu pago pelo transporte; o dinheiro dos animais fica comigo. Obrigado, %s" />
+		<text name="tc_yardAnimals_offerBody_left" text="Meu trabalhador foi embora esta manhã sem aviso, e não tenho ninguém para dirigir. %s Você poderia trazer um trator, levá-los ao negociante de animais e devolver o reboque onde o encontrou? Eles descem sozinhos assim que você parar lá. Eu pago pelo transporte; o dinheiro dos animais fica comigo. Obrigado, %s" />
+		<text name="tc_yardAnimals_whereYard" text="Tenho animais para vender e eles estão carregados no reboque, no meu pátio: %s." />
+		<text name="tc_yardAnimals_whereField" text="Tenho animais para vender. Não há espaço para o reboque no pátio, então os carreguei no campo: %s." />
+		<text name="tc_yardAnimals_animals" text="%s x %s" />
+		<text name="tc_yardAnimals_deliveryValue" text="%s, para o negociante de animais" />
+		<text name="tc_yardAnimals_soldValue" text="Vendidos, falta devolver o reboque" />
+		<text name="tc_yardAnimals_chipReturn" text="Devolver reboque" />
+		<text name="tc_yardAnimals_soldNotification" text="Os animais foram vendidos. Devolva o reboque e desengate-o: %s" />
+		<text name="tc_yardAnimals_dealer" text="Negociante de animais" />
+		<text name="tc_yardAnimals_returnLabel" text="Devolver reboque em" />
+		<text name="tc_yardAnimals_missedNotification" text="Trabalho falhou: os animais do agricultor não foram vendidos dentro do prazo." />
+		<text name="tc_yardAnimals_lateTitle" text="Onde está meu reboque?" />
+		<text name="tc_yardAnimals_lateBody" text="Você vendeu meus animais, mas o reboque não voltou a tempo e tive que ir buscá-lo. Estou pagando metade do combinado: %s. %s" />
 		<text name="tc_refuel_eventName" text="Uma máquina agrícola sem diesel" />
 		<text name="tc_refuel_offerTitle" text="Você pode me trazer um pouco de diesel?" />
 		<text name="tc_refuel_offerBody_headland" text="Meu %s ficou sem combustível no Campo %s. Eu estava tentando terminar a cabeceira antes de abastecer, e ele engasgou e parou faltando apenas uma passada. Você poderia me trazer um pouco de diesel hoje? %s me levará para casa. Eu pago pelo diesel e pelo seu incômodo. Obrigado, %s" />
@@ -3191,6 +3211,8 @@
 		<text name="tc_help_yardJobs_5" text="Tem mais fardos de palha, feno ou silagem do que precisa? Anuncie-os na vista Fardos do separador Abastecimentos: escolha quantos e por quantos meses, e pague uma pequena taxa. Enquanto o anúncio durar, os agricultores cujos animais usam esses fardos respondem na caixa de entrada, cada um pedindo uma parte, entregue no seu pátio como acima, até acabar o que anunciou. Pagam o que paga um agricultor com falta de fardos, nunca mais do que o preço dos fardos na loja. Um agricultor sem pátio também pode responder quando nenhum pátio de agricultor aceita esses fardos: então vão para o chão na orla de um dos seus campos, sem manipulador telescópico, por isso traga o seu próprio equipamento para descarregar." />
 		<text name="tc_help_yardJobs_6_title" text="Acordos de fornecimento" />
 		<text name="tc_help_yardJobs_6" text="Um agricultor satisfeito com uma entrega dos seus fardos pode pedir-lhe que o abasteça com regularidade: um certo número de fardos de cada vez, feno em julho e agosto todos os anos, palha de agosto a outubro, silagem a cada três meses (nas mesmas estações num mapa do hemisfério sul), a um preço fixado quando aceita. Quando uma entrega está para vir, aparece como um trabalho já aceite, com um lembrete, e a área é marcada como antes: entregue até ao fim desses meses. Falhar uma custa-lhe com o agricultor como qualquer trabalho, e duas falhas terminam o acordo; cada entrega cumprida ganha-lhe a boa vontade dele. Os seus acordos estão na vista Fardos do separador Abastecimentos, onde pode cancelar um, embora o agricultor não vá pensar tão bem de si. Se o manipulador telescópico do agricultor não estiver, os fardos vão na mesma para o pátio dele, sem ele; sem pátio que se possa usar, vão para a orla de um dos seus campos. Em qualquer dos casos, traga o seu próprio equipamento para descarregar. Ao aceitar, escolhe quantos fardos tem cada entrega; o preço por litro é o do agricultor. A maioria dos agricultores propõe continuar quando um acordo é cumprido até ao fim." />
+		<text name="tc_help_yardJobs_7_title" text="Vender animais" />
+		<text name="tc_help_yardJobs_7" text="Um agricultor com animais no pátio tem alguns para vender e ninguém para dirigir. O reboque de gado dele espera carregado no pátio, ou na borda de um dos campos se não houver espaço. Traga um trator, leve-o ao negociante de animais e pare: os animais descem sozinhos. Depois devolva o reboque onde o encontrou e desengate-o. Você recebe pelo transporte; o dinheiro dos animais é dele. Se forem vendidos mas o reboque não tiver voltado até o prazo, você recebe metade e perde um pouco da consideração do agricultor." />
 		<text name="tc_help_cat_show" text="Exposição agrícola" />
 		<text name="tc_help_show_title" text="A exposição do condado" />
 		<text name="tc_help_show_1" text="Todos os anos, no final do verão, após a colheita, um agricultor organiza a exposição do condado em suas terras: classes de gado em um campo de exposição gramado e uma competição de arado em restolho ao lado (onde os campos são pequenos, em outro campo próximo; a aba Exposição o nomeia e cada parcela está no mapa no dia), tudo em um único dia. É anunciado com dois ou três meses de antecedência na Caixa de Entrada, com um lembrete uma semana antes e outro no dia. Placas são colocadas ao redor da área um mês antes e o local é marcado no mapa. Nunca há um leilão e uma exposição ao mesmo tempo." />

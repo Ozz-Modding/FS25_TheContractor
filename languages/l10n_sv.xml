@@ -164,6 +164,7 @@
 		<text name="tc_equipment_need_chainsaw" text="Motorsåg" />
 		<text name="tc_equipment_need_trailerTractor" text="En traktor för att dra bondens släpvagn (den väntar full på deras gård)" />
 		<text name="tc_equipment_need_palletFlatbed" text="En flakvagn (och en truck eller lastare) för bondens pallar på gården" />
+		<text name="tc_equipment_need_animalTrailerTractor" text="En traktor till bondens djurtransportvagn (den väntar lastad)" />
 		<text name="tc_equipment_need_diesel" text="Diesel från ditt eget lager, i vad som helst som transporterar den (bränslevagn, dieseltankpall)" />
 		<text name="tc_detail_age" text="Ålder" />
 		<text name="tc_detail_workSpeed" text="Arbetshastighet" />
@@ -420,6 +421,7 @@
 		<text name="tc_jobType_yardBales" text="Leverera balar" />
 		<text name="tc_jobType_yardHaul" text="Sälj en last" />
 		<text name="tc_jobType_yardPallets" text="Sälj pallar" />
+		<text name="tc_jobType_yardAnimals" text="Sälj djur" />
 		<text name="tc_jobType_emergencyRefuel" text="Akut tankning" />
 		<text name="tc_jobType_attendAuction" text="Delta i auktion" />
 		<text name="tc_jobType_attendShow" text="Delta i mässan" />
@@ -663,6 +665,7 @@
 		<text name="tc_fleet_role_spreader" text="Gödningsspridare" />
 		<text name="tc_fleet_role_weeder" text="Ogräsharv" />
 		<text name="tc_fleet_role_roller" text="Vält" />
+		<text name="tc_fleet_role_livestockTrailer" text="Djurtransportvagn" />
 		<text name="tc_people_detailMachines" text="Maskiner"/>
 		<text name="tc_people_detailGoodwill" text="Goodwill"/>
 		<text name="tc_fleetDialog_title" text="%ss maskiner"/>
@@ -1886,6 +1889,23 @@
 		<text name="tc_yardPallets_missedNotification" text="Uppdraget misslyckades: bondens pallar såldes inte i tid." />
 		<text name="tc_yardPallets_claimTitle" text="Krav: pallar som aldrig kom fram" />
 		<text name="tc_yardPallets_claimBody" text="Du skulle sälja mina pallar åt mig, och %s %s nådde aldrig försäljningsstället. Jag har krävt värdet och du har betalat %s. Det här glömmer jag inte. %s" />
+		<text name="tc_yardAnimals_eventName" text="En bondes djur till salu" />
+		<text name="tc_yardAnimals_offerTitle" text="Kan du köra mina djur till försäljning?" />
+		<text name="tc_yardAnimals_offerBody_injured" text="Min arbetare är skadad och kör inte på ett tag, och jag har ingen annan. %s Kan du komma med en traktor, köra dem till djurhandlaren och ställa tillbaka vagnen där du hittade den? De lastas av av sig själva när du har stannat där. Jag betalar för transporten; pengarna för djuren är mina. Tack, %s" />
+		<text name="tc_yardAnimals_offerBody_sick" text="Min arbetare är sjuk och borta i flera dagar, och jag har ingen annan som kan köra. %s Kan du komma med en traktor, köra dem till djurhandlaren och ställa tillbaka vagnen där du hittade den? De lastas av av sig själva när du har stannat där. Jag betalar för transporten; pengarna för djuren är mina. Tack, %s" />
+		<text name="tc_yardAnimals_offerBody_left" text="Min arbetare slutade i morse utan förvarning, och jag har ingen som kan köra. %s Kan du komma med en traktor, köra dem till djurhandlaren och ställa tillbaka vagnen där du hittade den? De lastas av av sig själva när du har stannat där. Jag betalar för transporten; pengarna för djuren är mina. Tack, %s" />
+		<text name="tc_yardAnimals_whereYard" text="Jag har några djur att sälja och de står lastade i vagnen på min gård: %s." />
+		<text name="tc_yardAnimals_whereField" text="Jag har några djur att sälja. Det finns inte plats för vagnen på gården, så jag lastade dem ute på fältet: %s." />
+		<text name="tc_yardAnimals_animals" text="%s x %s" />
+		<text name="tc_yardAnimals_deliveryValue" text="%s, till djurhandlaren" />
+		<text name="tc_yardAnimals_soldValue" text="Sålda, vagnen ska tillbaka" />
+		<text name="tc_yardAnimals_chipReturn" text="Lämna vagnen" />
+		<text name="tc_yardAnimals_soldNotification" text="Djuren är sålda. Kör tillbaka vagnen och koppla loss den: %s" />
+		<text name="tc_yardAnimals_dealer" text="Djurhandlare" />
+		<text name="tc_yardAnimals_returnLabel" text="Vagnen tillbaka till" />
+		<text name="tc_yardAnimals_missedNotification" text="Jobbet misslyckades: bondens djur såldes inte inom tidsfristen." />
+		<text name="tc_yardAnimals_lateTitle" text="Var är min vagn?" />
+		<text name="tc_yardAnimals_lateBody" text="Mina djur fick du sålda, men vagnen kom inte tillbaka i tid och jag fick hämta den själv. Jag betalar hälften av det vi kom överens om: %s. %s" />
 		<text name="tc_refuel_eventName" text="En bondemaskins diesel slut" />
 		<text name="tc_refuel_offerTitle" text="Kan du ge mig lite diesel?" />
 		<text name="tc_refuel_offerBody_headland" text="Min %s har gått tom på fält %s. Jag försökte tanka färdigt på vändtegen innan jag tankade, men den hostade och stannade med en omväg kvar. Kan du ge mig lite diesel idag? %s tar mig hem. Jag betalar för dieseln och ditt besvär. Tack, %s" />
@@ -3191,6 +3211,8 @@
 		<text name="tc_help_yardJobs_5" text="Har du fler halm-, hö- eller ensilagebalar än du behöver? Annonsera dem från vyn Balar på fliken Förnödenheter: välj hur många och i hur många månader, och betala en liten avgift. Medan annonsen pågår svarar lantbrukare vars djur använder de balarna i inkorgen, var och en med en begäran om en del, levererad till deras gård som ovan, tills det annonserade är slut. De betalar vad en lantbrukare som saknar balar betalar, aldrig mer än butikens pris för balar. En lantbrukare utan gård kan också svara när ingen lantbrukares gård tar de balarna: då läggs de på marken vid kanten av ett av deras fält, utan teleskoplastare, så ta med egen utrustning för att lasta av." />
 		<text name="tc_help_yardJobs_6_title" text="Leveransavtal" />
 		<text name="tc_help_yardJobs_6" text="En lantbrukare som var nöjd med en leverans av dina balar kan be dig att förse honom regelbundet: ett antal balar varje gång, hö i juli och augusti varje år, halm från augusti till oktober, ensilage var tredje månad (under samma årstider på en karta på södra halvklotet), till ett pris som är fast när du godkänner. När en leverans är aktuell dyker den upp som ett redan antaget uppdrag, med en påminnelse, och ytan märks ut som förut: leverera före slutet av de månaderna. En missad leverans kostar dig hos lantbrukaren som vilket uppdrag som helst, och två avslutar avtalet; varje leverans du håller ger dig hans välvilja. Dina avtal finns i vyn Balar under fliken Förnödenheter, där du kan säga upp ett, även om lantbrukaren inte kommer att tänka lika gott om dig. Är lantbrukarens teleskoplastare borta går balarna ändå till hans gård, bara utan den; finns ingen gård att använda går de till kanten av ett av hans fält. Ta i båda fallen med egen utrustning för att lasta av. När du godkänner väljer du hur många balar varje leverans är; literpriset är lantbrukarens. De flesta lantbrukare erbjuder sig att fortsätta när ett avtal har hållits till slutet." />
+		<text name="tc_help_yardJobs_7_title" text="Sälja djur" />
+		<text name="tc_help_yardJobs_7" text="En bonde med djur på gården har några att sälja och ingen som kan köra. Djurtransportvagnen väntar lastad på gården, eller vid kanten av ett av bondens fält om det inte finns plats. Ta med en traktor, kör den till djurhandlaren och stanna: djuren lastas av av sig själva. Kör sedan tillbaka vagnen dit du hittade den och koppla loss den. Du får betalt för transporten; pengarna för djuren är bondens. Är de sålda men vagnen inte tillbaka inom tidsfristen får du halva betalningen och sjunker lite i bondens aktning." />
 		<text name="tc_help_cat_show" text="Jordbruksmässa" />
 		<text name="tc_help_show_title" text="Länsmässan" />
 		<text name="tc_help_show_1" text="Varje år, på sensommaren efter skörden, anordnar en bonde länsmässan på sin mark: boskapsklasser på en gräsmatta och en plöjningstävling på stubb bredvid (där fälten är små, på en annan åker i närheten; fliken Visa namnger den, och varje tomt finns på kartan samma dag), allt på en och samma dag. Det tillkännages två eller tre månader i förväg i inkorgen, med en påminnelse en vecka innan och en annan samma dag. Skyltar sätts upp runt området en månad innan och platsen markeras på kartan. Det är aldrig en auktion och en utställning samtidigt." />

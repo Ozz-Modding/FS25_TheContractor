@@ -263,6 +263,11 @@ end
 
 -- Server, from Jobs:completeJob once the quality score is set (080).
 function TheContractorRelationships:onJobCompleted(job)
+    -- 254: a farmer's animals sold, but their trailer not brought back.
+    if job.yardAnimals ~= nil and TheContractorYardAnimals.isLate(job) then
+        self:adjust(job.farmId, job.customerId, -TheContractorYardAnimals.LATE_RELATIONSHIP, "trailerLate")
+        return
+    end
     local factor = TheContractorJobs.getQualityReputationFactor(job.qualityScore or 100)
     self:adjust(job.farmId, job.customerId, TheContractorRelationships.COMPLETED_GAIN * factor, "completed")
     TheContractorQuotes.onJobCompleted(job)

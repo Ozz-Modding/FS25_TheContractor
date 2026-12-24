@@ -164,6 +164,7 @@
 		<text name="tc_equipment_need_chainsaw" text="Chainsaw"/>
 		<text name="tc_equipment_need_trailerTractor" text="A tractor to pull the farmer's trailer (it waits full in their yard)"/>
 		<text name="tc_equipment_need_palletFlatbed" text="A flatbed trailer (and a forklift or loader) for the farmer's pallets in their yard"/>
+		<text name="tc_equipment_need_animalTrailerTractor" text="A tractor to pull the farmer's livestock trailer (it waits loaded)"/>
 		<text name="tc_equipment_need_diesel" text="Diesel from your own stock, in whatever carries it (fuel trailer, diesel tank pallet)"/>
 		<text name="tc_detail_age" text="Age"/>
 		<text name="tc_detail_workSpeed" text="Work speed"/>
@@ -420,6 +421,7 @@
 		<text name="tc_jobType_yardBales" text="Deliver Bales"/>
 		<text name="tc_jobType_yardHaul" text="Sell a Load"/>
 		<text name="tc_jobType_yardPallets" text="Sell Pallets"/>
+		<text name="tc_jobType_yardAnimals" text="Sell Animals"/>
 		<text name="tc_jobType_emergencyRefuel" text="Emergency Refuel"/>
 		<text name="tc_jobType_attendAuction" text="Attend Auction"/>
 		<text name="tc_jobType_attendShow" text="Attend Show"/>
@@ -664,6 +666,7 @@
 		<text name="tc_fleet_role_spreader" text="Fertilizer spreader"/>
 		<text name="tc_fleet_role_weeder" text="Weeder"/>
 		<text name="tc_fleet_role_roller" text="Roller"/>
+		<text name="tc_fleet_role_livestockTrailer" text="Livestock trailer"/>
 		<text name="tc_people_detailMachines" text="Machines"/>
 		<text name="tc_people_detailGoodwill" text="Goodwill"/>
 		<text name="tc_fleetDialog_title" text="%s's machines"/>
@@ -1889,6 +1892,23 @@
 		<text name="tc_yardPallets_missedNotification" text="Job failed: the farmer's pallets weren't sold by the deadline."/>
 		<text name="tc_yardPallets_claimTitle" text="Claim: pallets that never arrived"/>
 		<text name="tc_yardPallets_claimBody" text="You were to sell my pallets for me, and %s of %s never reached the selling point. I've claimed for what it was worth, and you've paid %s. I won't be forgetting this. %s"/>
+		<text name="tc_yardAnimals_eventName" text="A farmer's animals to sell"/>
+		<text name="tc_yardAnimals_offerTitle" text="Can you take my animals to sell?"/>
+		<text name="tc_yardAnimals_offerBody_injured" text="My worker's hurt and won't be driving for a while, and I've nobody else. %s Could you bring a tractor over, take them to the animal dealer and bring the trailer back to where you found it? They unload by themselves once you've pulled up there. I'll pay you for the haulage; the money for the animals comes to me. Thanks, %s"/>
+		<text name="tc_yardAnimals_offerBody_sick" text="My worker's gone down with something and is off for days, and I've nobody else to drive. %s Could you bring a tractor over, take them to the animal dealer and bring the trailer back to where you found it? They unload by themselves once you've pulled up there. I'll pay you for the haulage; the money for the animals comes to me. Thanks, %s"/>
+		<text name="tc_yardAnimals_offerBody_left" text="My worker walked out this morning, no notice, and I've nobody to drive. %s Could you bring a tractor over, take them to the animal dealer and bring the trailer back to where you found it? They unload by themselves once you've pulled up there. I'll pay you for the haulage; the money for the animals comes to me. Thanks, %s"/>
+		<text name="tc_yardAnimals_whereYard" text="I've some animals to sell, and they're loaded in the trailer in my yard: %s."/>
+		<text name="tc_yardAnimals_whereField" text="I've some animals to sell. There's no room to get the trailer into the yard, so I loaded them up in the field: %s."/>
+		<text name="tc_yardAnimals_animals" text="%s x %s"/>
+		<text name="tc_yardAnimals_deliveryValue" text="%s, to the animal dealer"/>
+		<text name="tc_yardAnimals_soldValue" text="Sold, trailer to take back"/>
+		<text name="tc_yardAnimals_chipReturn" text="Return trailer"/>
+		<text name="tc_yardAnimals_soldNotification" text="The animals are sold. Take the trailer back and unhitch it: %s"/>
+		<text name="tc_yardAnimals_dealer" text="Animal dealer"/>
+		<text name="tc_yardAnimals_returnLabel" text="Trailer back to"/>
+		<text name="tc_yardAnimals_missedNotification" text="Job failed: the farmer's animals weren't sold by the deadline."/>
+		<text name="tc_yardAnimals_lateTitle" text="Where's my trailer?"/>
+		<text name="tc_yardAnimals_lateBody" text="You sold my animals all right, but my trailer never came back when you said it would and I've had to go and fetch it. I'm paying half of what we agreed: %s. %s"/>
 		<text name="tc_refuel_eventName" text="A farmer's machine out of diesel"/>
 		<text name="tc_refuel_offerTitle" text="Can you bring me some diesel?"/>
 		<text name="tc_refuel_offerBody_headland" text="My %s has run dry on Field %s. I was trying to finish the headland before I filled up, and it coughed and stopped with one pass to go. Could you bring me some diesel today? %s will get me home. I'll pay for the diesel and your trouble. Thanks, %s"/>
@@ -3201,6 +3221,8 @@
 		<text name="tc_help_yardJobs_5" text="Got more straw, hay or silage bales than you need? Advertise them from the Bales view of the Supplies tab: pick how many and for how many months, and pay a small fee. While the advert runs, farmers whose animals use those bales answer it in the Inbox, each asking for some of them, delivered to their yard as above, until what you advertised has gone. They pay what a farmer short of bales pays, never more than the shop's price for bales. A farmer with no yard can answer too when no farmer's yard takes those bales: theirs go on the ground at the edge of one of their fields, with no telehandler there, so bring your own kit to unload."/>
 		<text name="tc_help_yardJobs_6_title" text="Supply agreements"/>
 		<text name="tc_help_yardJobs_6" text="A farmer pleased with a delivery of your bales may ask you to keep them supplied: so many bales each time, hay in July and August each year, straw from August to October, silage every three months (the same seasons on a southern map), at a price fixed when you agree. When a delivery's due it appears as a job already taken on, with a reminder, and the area's marked out as before: deliver by the end of those months. A miss costs you with the farmer as any job does, and two misses end the agreement; each delivery kept earns their goodwill. Your agreements are in the Bales view of the Supplies tab, where you can call one off, though the farmer won't think as well of you for it. If the farmer's telehandler is away, the bales still go to their yard, without it; with no yard to use, they go to the edge of one of their fields. Either way, bring your own kit to unload. When you agree, you choose how many bales each delivery is; the price a litre is the farmer's. Most farmers offer to carry on once an agreement's kept to the end."/>
+		<text name="tc_help_yardJobs_7_title" text="Selling animals"/>
+		<text name="tc_help_yardJobs_7" text="A farmer with animals in their yard has some to sell and nobody to drive them. Their livestock trailer waits loaded in the yard, or at the edge of one of their fields if there's no room. Bring a tractor, take it to the animal dealer and stop: the animals unload by themselves. Then take the trailer back to where you found it and unhitch it. You're paid for the haulage; the animals' money is theirs. If they're sold but the trailer isn't back by the deadline, you get half the pay and lose some standing with the farmer."/>
 		<text name="tc_help_cat_show" text="Agricultural show"/>
 		<text name="tc_help_show_title" text="The county show"/>
 		<text name="tc_help_show_1" text="Every year, in late summer after the harvest, a farmer hosts the county show on their land: livestock classes on a grass showground and a ploughing match on stubble next door (where the fields are small, on another field nearby; the Show tab names it, and each plot is on the map on the day), all on one day. It's announced two or three months ahead in the Inbox, with a reminder a week before and another on the day. Signs go up around the area a month before and the site is marked on the map. There's never an auction and a show at the same time."/>

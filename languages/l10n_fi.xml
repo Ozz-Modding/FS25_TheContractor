@@ -164,6 +164,7 @@
 		<text name="tc_equipment_need_chainsaw" text="Moottorisaha" />
 		<text name="tc_equipment_need_trailerTractor" text="Traktori maanviljelijän perävaunun vetämiseen (se odottaa täynnä heidän pihalla)" />
 		<text name="tc_equipment_need_palletFlatbed" text="Lavetti (ja trukki tai kuormaaja) viljelijän pihalla odottaville lavoille" />
+		<text name="tc_equipment_need_animalTrailerTractor" text="Traktori maanviljelijän eläinkuljetusvaunulle (odottaa lastattuna)" />
 		<text name="tc_equipment_need_diesel" text="Diesel omasta varastostasi, millä tahansa sitä kuljettavalla laitteella (polttoaineperävaunu, dieselsäiliölava)" />
 		<text name="tc_detail_age" text="Ikä" />
 		<text name="tc_detail_workSpeed" text="Työnopeus" />
@@ -420,6 +421,7 @@
 		<text name="tc_jobType_yardBales" text="Paalien toimitus" />
 		<text name="tc_jobType_yardHaul" text="Kuorman myyminen" />
 		<text name="tc_jobType_yardPallets" text="Myy lavat" />
+		<text name="tc_jobType_yardAnimals" text="Eläinten myynti" />
 		<text name="tc_jobType_emergencyRefuel" text="Hätätankkaus" />
 		<text name="tc_jobType_attendAuction" text="Huutokauppaan osallistuminen" />
 		<text name="tc_jobType_attendShow" text="Osallistu näyttelyyn" />
@@ -663,6 +665,7 @@
 		<text name="tc_fleet_role_spreader" text="Lannoitteenlevitin" />
 		<text name="tc_fleet_role_weeder" text="Rikkaäes" />
 		<text name="tc_fleet_role_roller" text="Jyrä" />
+		<text name="tc_fleet_role_livestockTrailer" text="Eläinkuljetusvaunu" />
 		<text name="tc_people_detailMachines" text="Koneet"/>
 		<text name="tc_people_detailGoodwill" text="Hyvä tahto"/>
 		<text name="tc_fleetDialog_title" text="Koneet: %s"/>
@@ -1886,6 +1889,23 @@
 		<text name="tc_yardPallets_missedNotification" text="Työ epäonnistui: viljelijän lavoja ei myyty määräaikaan mennessä." />
 		<text name="tc_yardPallets_claimTitle" text="Korvausvaatimus: lavat, jotka eivät koskaan saapuneet" />
 		<text name="tc_yardPallets_claimBody" text="Sinun piti myydä lavani, ja %s tuotetta %s ei koskaan päässyt myyntipisteeseen. Vaadin korvauksen niiden arvosta, ja maksoit %s. En unohda tätä. %s" />
+		<text name="tc_yardAnimals_eventName" text="Maanviljelijän eläimiä myytäväksi" />
+		<text name="tc_yardAnimals_offerTitle" text="Voisitko viedä eläimeni myyntiin?" />
+		<text name="tc_yardAnimals_offerBody_injured" text="Työntekijäni on loukkaantunut eikä aja hetkeen, eikä minulla ole ketään muuta. %s Voisitko tulla traktorilla, viedä ne eläinkauppiaalle ja palauttaa vaunun sinne, mistä sen löysit? Ne purkautuvat itsestään, kun olet pysähtynyt siellä. Maksan kuljetuksesta; eläinten rahat tulevat minulle. Kiitos, %s" />
+		<text name="tc_yardAnimals_offerBody_sick" text="Työntekijäni on sairastunut ja poissa päiviä, eikä minulla ole ketään muuta ajamaan. %s Voisitko tulla traktorilla, viedä ne eläinkauppiaalle ja palauttaa vaunun sinne, mistä sen löysit? Ne purkautuvat itsestään, kun olet pysähtynyt siellä. Maksan kuljetuksesta; eläinten rahat tulevat minulle. Kiitos, %s" />
+		<text name="tc_yardAnimals_offerBody_left" text="Työntekijäni lähti tänä aamuna varoittamatta, eikä minulla ole ketään ajamaan. %s Voisitko tulla traktorilla, viedä ne eläinkauppiaalle ja palauttaa vaunun sinne, mistä sen löysit? Ne purkautuvat itsestään, kun olet pysähtynyt siellä. Maksan kuljetuksesta; eläinten rahat tulevat minulle. Kiitos, %s" />
+		<text name="tc_yardAnimals_whereYard" text="Minulla on eläimiä myytävänä, ja ne ovat lastattuina vaunussa pihallani: %s." />
+		<text name="tc_yardAnimals_whereField" text="Minulla on eläimiä myytävänä. Vaunu ei mahdu pihalle, joten lastasin ne pellolla: %s." />
+		<text name="tc_yardAnimals_animals" text="%s x %s" />
+		<text name="tc_yardAnimals_deliveryValue" text="%s, eläinkauppiaalle" />
+		<text name="tc_yardAnimals_soldValue" text="Myyty, vaunu palautettava" />
+		<text name="tc_yardAnimals_chipReturn" text="Palauta vaunu" />
+		<text name="tc_yardAnimals_soldNotification" text="Eläimet on myyty. Vie vaunu takaisin ja irrota se: %s" />
+		<text name="tc_yardAnimals_dealer" text="Eläinkauppias" />
+		<text name="tc_yardAnimals_returnLabel" text="Vaunun palautus" />
+		<text name="tc_yardAnimals_missedNotification" text="Työ epäonnistui: maanviljelijän eläimiä ei myyty määräaikaan mennessä." />
+		<text name="tc_yardAnimals_lateTitle" text="Missä vaununi on?" />
+		<text name="tc_yardAnimals_lateBody" text="Eläimeni sait myytyä, mutta vaunu ei palannut ajoissa ja jouduin hakemaan sen itse. Maksan puolet sovitusta: %s. %s" />
 		<text name="tc_refuel_eventName" text="Maanviljelijän koneesta loppui diesel" />
 		<text name="tc_refuel_offerTitle" text="Voitko tuoda minulle dieseliä?" />
 		<text name="tc_refuel_offerBody_headland" text="Polttoaineeni %s on loppunut pellolla %s. Yritin ajaa päisteen loppuun ennen tankkausta, ja se yskäisi ja pysähtyi yhdellä ajokerralla ennen maalia. Voisitko tuoda minulle tänään dieseliä? %s vie minut kotiin. Maksan dieselin ja vaivannäkösi. Kiitos, %s" />
@@ -3191,6 +3211,8 @@
 		<text name="tc_help_yardJobs_5" text="Onko sinulla enemmän olki-, heinä- tai säilörehupaaleja kuin tarvitset? Mainosta niitä Tarvikkeet-välilehden Paalit-näkymästä: valitse määrä ja kuukaudet ja maksa pieni maksu. Mainoksen ollessa voimassa viljelijät, joiden eläimet käyttävät niitä paaleja, vastaavat saapuneisiin, kukin pyytäen osan, toimitettuna heidän pihalleen kuten yllä, kunnes mainostamasi on mennyt. He maksavat sen, minkä paalipulassa oleva viljelijä maksaa, eivät koskaan enempää kuin kaupan paalihinta. Myös viljelijä, jolla ei ole pihaa, voi vastata, kun minkään viljelijän piha ei ota niitä paaleja: silloin ne lasketaan maahan hänen peltonsa reunaan ilman kurottajaa, joten tuo omat koneet purkamiseen." />
 		<text name="tc_help_yardJobs_6_title" text="Toimitussopimukset" />
 		<text name="tc_help_yardJobs_6" text="Paalitoimitukseesi tyytyväinen viljelijä voi pyytää sinua toimittamaan säännöllisesti: tietty määrä paaleja kerrallaan, heinää joka vuosi heinä- ja elokuussa, olkea elokuusta lokakuuhun, säilörehua kolmen kuukauden välein (eteläisen pallonpuoliskon kartalla samoina vuodenaikoina), hintaan, joka sovitaan hyväksyessäsi. Kun toimitus on ajankohtainen, se näkyy jo hyväksyttynä työnä muistutuksen kera, ja alue merkitään kuten ennenkin: toimita ennen noiden kuukausien loppua. Väliin jäänyt toimitus maksaa sinulle viljelijän silmissä kuten mikä tahansa työ, ja kaksi päättää sopimuksen; jokainen pidetty toimitus ansaitsee hänen hyvän tahtonsa. Sopimuksesi löytyvät Tarvikkeet-välilehden Paalit-näkymästä, jossa voit perua sopimuksen, vaikka viljelijä ei sen jälkeen ajattele sinusta yhtä hyvin. Jos viljelijän kurottaja on poissa, paalit menevät silti hänen pihaansa, vain ilman sitä; jos pihaa ei voi käyttää, jonkin hänen peltonsa reunalle. Kummassakin tapauksessa tuo oma kalusto purkamiseen. Hyväksyessäsi valitset, montako paalia kuhunkin toimitukseen tulee; litrahinnan päättää viljelijä. Useimmat viljelijät tarjoutuvat jatkamaan, kun sopimus on pidetty loppuun asti." />
+		<text name="tc_help_yardJobs_7_title" text="Eläinten myynti" />
+		<text name="tc_help_yardJobs_7" text="Maanviljelijällä, jolla on eläimiä pihallaan, on niitä myytävänä eikä ketään ajamaan. Eläinkuljetusvaunu odottaa lastattuna pihalla tai, jos tilaa ei ole, pellon reunalla. Tuo traktori, vie vaunu eläinkauppiaalle ja pysähdy: eläimet purkautuvat itsestään. Vie sitten vaunu takaisin sinne, mistä sen löysit, ja irrota se. Sinulle maksetaan kuljetuksesta; eläinten rahat kuuluvat maanviljelijälle. Jos eläimet on myyty mutta vaunu ei ole palannut määräaikaan mennessä, saat puolet palkkiosta ja maanviljelijän arvostus laskee hieman." />
 		<text name="tc_help_cat_show" text="Maatalousnäyttely" />
 		<text name="tc_help_show_title" text="Maakuntanäyttely" />
 		<text name="tc_help_show_1" text="Joka vuosi, loppukesästä sadonkorjuun jälkeen, maanviljelijä isännöi maallaan maakuntanäyttelyä: karjakasvatuskursseja nurmikentällä ja kyntökilpailua viereisellä sängellä (jos pellot ovat pieniä, toisella lähellä olevalla pellolla; Näytä-välilehti nimeää sen, ja jokainen palsta on kartalla kyseisenä päivänä), kaikki yhtenä päivänä. Näyttelyistä ilmoitetaan kaksi tai kolme kuukautta etukäteen Saapuneet-kansiossa, ja muistutus lähetetään viikkoa ennen ja toinen samana päivänä. Alueella on kylttejä kuukausi ennen ja paikka on merkitty kartalle. Huutokauppaa ja näyttelyä ei ole koskaan samaan aikaan." />

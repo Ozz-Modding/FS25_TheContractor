@@ -76,6 +76,7 @@ local function setup()
     world:load("src/business/YardBales.lua")
     world:load("src/business/YardHaul.lua")
     world:load("src/business/YardPallets.lua")
+    world:load("src/business/YardAnimals.lua")
     TheContractorYardHaul.getTrailerSpec = function(xml)
         return xml == "trailer.xml" and
             { capacity = 20000, fillTypes = { [FillType.WHEAT] = true, [world.barley] = true, [world.canola] = true } }

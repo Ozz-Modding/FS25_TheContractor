@@ -164,6 +164,7 @@
 		<text name="tc_equipment_need_chainsaw" text="Láncfűrész" />
 		<text name="tc_equipment_need_trailerTractor" text="Egy traktor a gazda pótkocsijának vontatásához (tele vár az udvarán)" />
 		<text name="tc_equipment_need_palletFlatbed" text="Platós pótkocsi (és targonca vagy rakodó) a gazda udvarán váró raklapokhoz" />
+		<text name="tc_equipment_need_animalTrailerTractor" text="Egy traktor a gazda állatszállító pótkocsijához (megrakva vár)" />
 		<text name="tc_equipment_need_diesel" text="Dízel saját készletből, bármiben, ami szállítja (üzemanyag-utánfutó, dízeltartály raklap)" />
 		<text name="tc_detail_age" text="Kor" />
 		<text name="tc_detail_workSpeed" text="Munkasebesség" />
@@ -420,6 +421,7 @@
 		<text name="tc_jobType_yardBales" text="Bálák kiszállítása" />
 		<text name="tc_jobType_yardHaul" text="Rakomány eladása" />
 		<text name="tc_jobType_yardPallets" text="Raklapok eladása" />
+		<text name="tc_jobType_yardAnimals" text="Állatok eladása" />
 		<text name="tc_jobType_emergencyRefuel" text="Sürgősségi üzemanyag-feltöltés" />
 		<text name="tc_jobType_attendAuction" text="Árverésen való részvétel" />
 		<text name="tc_jobType_attendShow" text="Részvétel a kiállításon" />
@@ -663,6 +665,7 @@
 		<text name="tc_fleet_role_spreader" text="Műtrágyaszóró" />
 		<text name="tc_fleet_role_weeder" text="Gyomfésű" />
 		<text name="tc_fleet_role_roller" text="Henger" />
+		<text name="tc_fleet_role_livestockTrailer" text="Állatszállító pótkocsi" />
 		<text name="tc_people_detailMachines" text="Gépek"/>
 		<text name="tc_people_detailGoodwill" text="Jóindulat"/>
 		<text name="tc_fleetDialog_title" text="%s gépei"/>
@@ -1886,6 +1889,23 @@
 		<text name="tc_yardPallets_missedNotification" text="A munka sikertelen: a gazda raklapjait nem adták el határidőre." />
 		<text name="tc_yardPallets_claimTitle" text="Kártérítés: raklapok, amelyek sosem érkeztek meg" />
 		<text name="tc_yardPallets_claimBody" text="El kellett volna adnod a raklapjaimat, de %s %s sosem ért el az értékesítési pontra. Követeltem az értékét, és te kifizettél %s összeget. Ezt nem felejtem el. %s" />
+		<text name="tc_yardAnimals_eventName" text="Egy gazda eladó állatai" />
+		<text name="tc_yardAnimals_offerTitle" text="El tudnád vinni az állataimat eladni?" />
+		<text name="tc_yardAnimals_offerBody_injured" text="A munkásom megsérült, egy ideig nem vezet, és nincs senki másom. %s Át tudnál jönni egy traktorral, elvinni őket az állatkereskedőhöz, majd visszahozni a pótkocsit oda, ahol találtad? Ha ott megálltál, maguktól lerakodnak. A fuvart kifizetem; az állatok ára az enyém. Köszönöm, %s" />
+		<text name="tc_yardAnimals_offerBody_sick" text="A munkásom megbetegedett, napokig nem jön, és nincs más, aki vezetne. %s Át tudnál jönni egy traktorral, elvinni őket az állatkereskedőhöz, majd visszahozni a pótkocsit oda, ahol találtad? Ha ott megálltál, maguktól lerakodnak. A fuvart kifizetem; az állatok ára az enyém. Köszönöm, %s" />
+		<text name="tc_yardAnimals_offerBody_left" text="A munkásom ma reggel szó nélkül otthagyott, és nincs, aki vezessen. %s Át tudnál jönni egy traktorral, elvinni őket az állatkereskedőhöz, majd visszahozni a pótkocsit oda, ahol találtad? Ha ott megálltál, maguktól lerakodnak. A fuvart kifizetem; az állatok ára az enyém. Köszönöm, %s" />
+		<text name="tc_yardAnimals_whereYard" text="Van néhány eladó állatom, felrakva várnak a pótkocsin az udvaromon: %s." />
+		<text name="tc_yardAnimals_whereField" text="Van néhány eladó állatom. Az udvaron nincs hely a pótkocsinak, ezért a földön raktam fel őket: %s." />
+		<text name="tc_yardAnimals_animals" text="%s x %s" />
+		<text name="tc_yardAnimals_deliveryValue" text="%s, az állatkereskedőhöz" />
+		<text name="tc_yardAnimals_soldValue" text="Eladva, a pótkocsi még visszaviendő" />
+		<text name="tc_yardAnimals_chipReturn" text="Pótkocsi vissza" />
+		<text name="tc_yardAnimals_soldNotification" text="Az állatok elkeltek. Vidd vissza a pótkocsit, és kapcsold le: %s" />
+		<text name="tc_yardAnimals_dealer" text="Állatkereskedő" />
+		<text name="tc_yardAnimals_returnLabel" text="Pótkocsi vissza ide" />
+		<text name="tc_yardAnimals_missedNotification" text="A munka sikertelen volt: a gazda állatait nem adták el határidőre." />
+		<text name="tc_yardAnimals_lateTitle" text="Hol a pótkocsim?" />
+		<text name="tc_yardAnimals_lateBody" text="Az állataimat eladtad, de a pótkocsi nem ért vissza időben, nekem kellett érte mennem. A megbeszélt összeg felét fizetem: %s. %s" />
 		<text name="tc_refuel_eventName" text="Egy gazdagép kifogyott a dízelből" />
 		<text name="tc_refuel_offerTitle" text="Tudnál hozni nekem egy kis dízelt?" />
 		<text name="tc_refuel_offerBody_headland" text="A %s-om kifogyott a %s-es mezőn. Megpróbáltam befejezni a fordulót, mielőtt megtankoltam volna, de köhögött és egy menettel a vége előtt megállt. Tudnál hozni nekem ma egy kis gázolajat? %s hazavisz. Én fizetem a gázolajat és a fáradozásodat. Köszönöm, %s" />
@@ -3191,6 +3211,8 @@
 		<text name="tc_help_yardJobs_5" text="Több szalma-, széna- vagy szilázsbálád van, mint amennyi kell? Hirdesd meg őket a Készletek fül Bálák nézetéből: válaszd ki, mennyit és hány hónapra, és fizess egy kis díjat. Amíg a hirdetés fut, azok a gazdák, akiknek az állatai ezeket a bálákat használják, válaszolnak a beérkezett üzenetekben, mindegyik egy részt kér, az udvarukra szállítva, mint fent, amíg a meghirdetett el nem fogy. Annyit fizetnek, amennyit egy bálahiányban lévő gazda, soha nem többet a bolti bálaárnál. Udvar nélküli gazda is válaszolhat, ha egyetlen gazda udvara sem fogadja azokat a bálákat: ilyenkor az egyik tábla szélén kerülnek a földre, teleszkópos rakodó nélkül, ezért hozd a saját gépedet a lerakodáshoz." />
 		<text name="tc_help_yardJobs_6_title" text="Szállítási megállapodások" />
 		<text name="tc_help_yardJobs_6" text="Egy gazda, aki elégedett volt a báláid szállításával, megkérhet, hogy rendszeresen lásd el: alkalmanként bizonyos számú bálát, szénát minden évben júliusban és augusztusban, szalmát augusztustól októberig, szilázst háromhavonta (déli féltekés térképen ugyanezekben az évszakokban), az elfogadáskor rögzített áron. Amikor egy szállítás esedékes, már elfogadott munkaként jelenik meg emlékeztetővel, és a terület ki van jelölve, mint korábban: szállíts e hónapok végéig. Egy elmaradt szállítás a gazdánál ugyanúgy árt neked, mint bármely munka, és két elmaradás megszünteti a megállapodást; minden teljesített szállítás a jóindulatát hozza. A megállapodásaidat a Készletek fül Bálák nézetében találod, ahol fel is mondhatsz egyet, bár a gazda utána nem lesz olyan jó véleménnyel rólad. Ha a gazda teleszkópos rakodója nincs ott, a bálák akkor is az udvarára mennek, csak nélküle; ha nincs használható udvar, valamelyik földje szélére. Mindkét esetben hozz saját gépet a lerakodáshoz. Elfogadáskor te választod meg, hány bála legyen egy szállításban; a literenkénti árat a gazda szabja meg. A legtöbb gazda felajánlja a folytatást, ha a megállapodást végig teljesítetted." />
+		<text name="tc_help_yardJobs_7_title" text="Állatok eladása" />
+		<text name="tc_help_yardJobs_7" text="Egy gazda, akinek állatai vannak az udvarán, eladna néhányat, de nincs, aki vezessen. Az állatszállító pótkocsi megrakva vár az udvaron, vagy ha ott nincs hely, az egyik földje szélén. Hozz egy traktort, vidd el az állatkereskedőhöz, és állj meg: az állatok maguktól lerakodnak. Ezután vidd vissza a pótkocsit oda, ahol találtad, és kapcsold le. A fuvarért fizetnek; az állatok ára a gazdáé. Ha az állatok elkeltek, de a pótkocsi nincs vissza határidőre, a díj felét kapod, és a gazda kevesebbre tart." />
 		<text name="tc_help_cat_show" text="Mezőgazdasági kiállítás" />
 		<text name="tc_help_show_title" text="A megyei kiállítás" />
 		<text name="tc_help_show_1" text="Minden évben, a nyár végén, a betakarítás után egy gazda rendezi meg a megyei kiállítást a földjén: állattenyésztési bemutatótermet tartanak egy füves bemutatótéren, és szántási versenyt a szomszédos tarlón (ahol kicsik a földek, egy másik közeli mezőn; a Kiállítás fül megnevezi, és minden parcella aznap szerepel a térképen), mindezt egyetlen napon. Két-három hónappal előre bejelentik a Beérkezett üzenetek mappában, egy héttel előtte és egy újabb emlékeztetővel aznap. A táblák egy hónappal korábban kerülnek ki a területre, és a helyszínt megjelölik a térképen. Soha nincs egyszerre árverés és kiállítás." />

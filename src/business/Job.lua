@@ -331,6 +331,11 @@ function TheContractorJob.new(id, farmId, jobType, fieldId, requiredSkillLevel, 
     -- nil for every other job. Saved and sent to clients.
     self.yardPallets = nil
 
+    -- 254: a farmer's animals to sell, their trailer and why
+    -- (TheContractorYardAnimals), nil for every other job. Saved and sent to
+    -- clients.
+    self.yardAnimals = nil
+
     -- 127: a farmer's machine run dry on their field, and why
     -- (TheContractorEmergencyRefuel), nil for every other job. Saved and
     -- sent to clients.
@@ -564,7 +569,7 @@ function TheContractorJob:getSummaryText()
     end
     -- 124, 126: to or from a farmer's yard, no field.
     if self:isYardJob() then
-        local key = (self.yardHaul ~= nil or self.yardPallets ~= nil) and "tc_yardHaul_summaryLine" or
+        local key = self.yardDelivery == nil and "tc_yardHaul_summaryLine" or
             "tc_yardBales_summaryLine"
         return string.format(g_i18n:getText(key), self:getDisplayTitle(), self:getLocationText())
     end
@@ -615,14 +620,25 @@ function TheContractorJob:needsPlayerDelivery()
 end
 
 -- 124, 126: a job in a farmer's yard (bales taken there, or a load of
--- theirs to sell, 237: or their pallets), the farmer its customer.
+-- theirs to sell, 237: or their pallets, 254: or their animals), the farmer
+-- its customer.
 function TheContractorJob:isYardJob()
-    return self.yardDelivery ~= nil or self.yardHaul ~= nil or self.yardPallets ~= nil
+    return self:getYardData() ~= nil
+end
+
+-- A yard job's own table, whichever kind it is: each has the farmerId and
+-- yardFarmlandId.
+function TheContractorJob:getYardData()
+    return self.yardDelivery or self.yardHaul or self.yardPallets or self.yardAnimals
 end
 
 -- 234: bales to the edge of a farmer's field (a farmer with no yard
--- answering a bale advert), not their yard: no telehandler there.
+-- answering a bale advert), not their yard: no telehandler there. 254: or
+-- a trailer of animals waiting on one, with no room for it in the yard.
 function TheContractorJob:isFieldDrop()
+    if self.yardAnimals ~= nil then
+        return (self.yardAnimals.fieldId or 0) ~= 0
+    end
     return self.yardDelivery ~= nil and self.yardDelivery.fieldDrop == true
 end
 
@@ -713,8 +729,11 @@ end
 
 -- Localized crop name ("Spinach"), or nil if the job has no crop. 124: a
 -- yard bale job's is its bales' ("Straw", "Hay"). 126: a farmer's load's
--- is what's in it.
+-- is what's in it. 254: their animals' is the animals' own name.
 function TheContractorJob:getCropTitle()
+    if self.yardAnimals ~= nil then
+        return TheContractorYardAnimals.getTitle(self.yardAnimals.subTypeName)
+    end
     local yard = self.yardDelivery or self.yardHaul or self.yardPallets
     if yard ~= nil then
         return TheContractorYardBales.getFillTypeTitle(yard)
@@ -798,7 +817,7 @@ function TheContractorJob:getListFieldText()
         return fieldName(self.fieldId)
     end
     if self:isYardJob() then
-        return farmlandText((self.yardDelivery or self.yardHaul or self.yardPallets).yardFarmlandId)
+        return farmlandText(self:getYardData().yardFarmlandId)
     end
     local jobDef = TheContractorJobGeneration ~= nil and TheContractorJobGeneration.JOB_TYPES[self.jobType] or nil
     if jobDef ~= nil and jobDef.offField and self.refuel == nil and self.lotInspection == nil then

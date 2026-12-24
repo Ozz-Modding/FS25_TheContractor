@@ -137,6 +137,12 @@ function TCYardBays.getClaims()
                     table.insert(claims, TCYardBays.makeArea(pallets.x, pallets.z, pallets.rotY or 0,
                         pallets.width or 0, pallets.length or 0))
                 end
+                -- 254: a farmer's livestock trailer's, kept for it to come
+                -- back to (on a field it's no yard's).
+                local animals = job.yardAnimals
+                if animals ~= nil and animals.x ~= nil and not job:isFieldDrop() then
+                    table.insert(claims, TCYardBays.makeArea(animals.x, animals.z, 0, 0, 0))
+                end
                 local yard = job.yardDelivery
                 -- 234: a field drop's area is on a field, not in a yard.
                 if yard ~= nil and yard.x ~= nil and not yard.fieldDrop then

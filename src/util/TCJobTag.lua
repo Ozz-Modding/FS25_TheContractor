@@ -95,6 +95,12 @@ function TCJobTag.getPlaces(job)
         add("pickup", "tc_tagPlace_pickup", job:getLocationText(), TheContractorYardHaul.getSpot(job))
     elseif job.yardPallets ~= nil then
         add("pickup", "tc_tagPlace_pickup", job:getLocationText(), TheContractorYardPallets.getSpot(job))
+    elseif job.yardAnimals ~= nil then
+        -- 254: the trailer and the dealer, then where the trailer goes back.
+        local trailer, dealer, back = TheContractorYardAnimals.getSpots(job)
+        add("pickup", "tc_tagPlace_pickup", job:getLocationText(), trailer)
+        add("dealer", "tc_jobDetails_delivery", g_i18n:getText("tc_yardAnimals_dealer"), dealer)
+        add("return", "tc_yardAnimals_returnLabel", job:getLocationText(), back)
     elseif job.refuel ~= nil then
         add("machine", "tc_jobDetails_machine", job:getLocationText(), TheContractorEmergencyRefuel.getSpot(job))
     elseif job.lotInspection ~= nil then

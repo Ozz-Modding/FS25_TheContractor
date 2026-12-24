@@ -1655,3 +1655,77 @@ test("251: a rebadged model is read with what its parent file gives it", functio
     assertTrue(info.jointTypes.cutter)
     assertEquals(deleted, 1)
 end)
+
+-- 253: livestock trailers. herds: farmland id -> a set of animal types, as
+-- YardHerds.getAnimalTypes gives them.
+local function addLivestockTrailers(world, herds)
+    local function add(xml, jointType, animals)
+        local keys = {}
+        for i, animal in ipairs(animals) do
+            local key = string.format("vehicle.livestockTrailer.animal(%d)", i - 1)
+            keys[key .. "#type"] = animal[1]
+            keys[key .. "#numSlots"] = animal[2]
+        end
+        world:addItem(xml, "ANIMALTRANSPORT", { livestockTrailer = true }, nil, { jointType }, keys)
+    end
+    add("noah.xml", "trailer", { { "sheep", 13 }, { "cow", 6 } })
+    add("semi.xml", "semitrailer", { { "sheep", 38 }, { "cow", 12 }, { "horse", 2 } })
+    add("horsebox.xml", "semitrailerCar", { { "horse", 2 } })
+    TheContractorYardHerds = { getAnimalTypes = function(farmlandId) return herds[farmlandId] or {} end }
+end
+
+local function ensureOne(world, farmer)
+    TheContractorFarmerFleet.clearCatalog()
+    return TheContractorFarmerFleet.ensureFleets({ farmer }, world.land, TheContractorFarmerFleet.buildCatalog(),
+        always(0.9))
+end
+
+test("253: a farmer with animals gains one livestock trailer a tractor can tow, once", function()
+    local world = setup()
+    addStore(world)
+    local herds = {}
+    addLivestockTrailers(world, herds)
+    local farmer = world:addFarmer(1, 40, 1)
+    ensureOne(world, farmer)
+    assertEquals(countRoles(farmer).livestockTrailer, nil, "no animals")
+    herds[1] = { COW = true }
+    assertEquals(ensureOne(world, farmer), 1)
+    local trailer = TheContractorFarmerFleet.getMachinesByRole(farmer, "livestockTrailer")[1]
+    assertEquals(trailer.xmlFilename, "noah.xml")
+    assertTrue(trailer.hours ~= nil, "aged as the rest")
+    assertEquals(ensureOne(world, farmer), 0, "once")
+    herds[1] = nil
+    assertEquals(ensureOne(world, farmer), 0)
+    assertEquals(countRoles(farmer).livestockTrailer, 1, "kept without animals")
+end)
+
+test("253: none when nothing a tractor tows takes their animals, or with no yard", function()
+    local world = setup()
+    addStore(world)
+    addLivestockTrailers(world, { [1] = { HORSE = true, CHICKEN = true }, [2] = { COW = true } })
+    local horses, noYard = world:addFarmer(1, 40, 1), world:addFarmer(2, 40)
+    ensureOne(world, horses)
+    ensureOne(world, noYard)
+    assertEquals(countRoles(horses).livestockTrailer, nil)
+    assertEquals(countRoles(noYard).livestockTrailer, nil)
+end)
+
+test("253: the trailer changes under its id when their animals do", function()
+    local world = setup()
+    addStore(world)
+    local herds = { [1] = { SHEEP = true } }
+    addLivestockTrailers(world, herds)
+    local farmer = world:addFarmer(1, 40, 1)
+    ensureOne(world, farmer)
+    local trailer = TheContractorFarmerFleet.getMachinesByRole(farmer, "livestockTrailer")[1]
+    local id = trailer.id
+    world:addItem("poultry.xml", "ANIMALTRANSPORT", { livestockTrailer = true }, nil, { "trailer" }, {
+        ["vehicle.livestockTrailer.animal(0)#type"] = "chicken",
+        ["vehicle.livestockTrailer.animal(0)#numSlots"] = 100,
+    })
+    herds[1] = { CHICKEN = true }
+    assertEquals(ensureOne(world, farmer), 1)
+    assertEquals(trailer.id, id)
+    assertEquals(trailer.xmlFilename, "poultry.xml")
+    assertEquals(TheContractorFarmerFleet.getAnimalSlots("poultry.xml").CHICKEN, 100)
+end)

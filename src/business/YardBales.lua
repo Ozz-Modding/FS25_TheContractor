@@ -322,6 +322,9 @@ function TheContractorYardBales.getOpenJobs()
             elseif job.yardPallets ~= nil and not job:isTerminal() then
                 -- 237: or their pallets to sell.
                 farmers[job.yardPallets.farmerId or 0] = true
+            elseif job.yardAnimals ~= nil and not job:isTerminal() then
+                -- 254: or their animals.
+                farmers[job.yardAnimals.farmerId or 0] = true
             elseif job.silage ~= nil and not job:isTerminal() then
                 -- 230: or grass for their bunker.
                 farmers[job.customerId or 0] = true

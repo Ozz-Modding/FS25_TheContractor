@@ -193,7 +193,7 @@ function TCRealisticLivestock.getAPI()
             local key = "RealisticLivestockAPI." .. name
             if not warned[key] then
                 warned[key] = true
-                TCLog.warning("TheContractor: RealisticLivestock's %s is missing - the show's breeders' pen is off", key)
+                TCLog.warning("TheContractor: RealisticLivestock's %s is missing - the show's breeders' pen and farmers' animals to sell are off", key)
             end
             return nil
         end

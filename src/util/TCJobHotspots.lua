@@ -177,7 +177,7 @@ end
 -- 152's auction lots to inspect, and 075's dump sites (from the offer).
 -- 107's fallen trees have one per tree still on its road, keyed
 -- "<jobId>_<n>". 176's drop points are keyed "<jobId>_delivery", 230's
--- bunkers "<jobId>_bunker".
+-- bunkers "<jobId>_bunker", 254's animal dealers "<jobId>_dealer".
 function TCJobHotspots.getSpotPositions(farmId)
     local positions = {}
     for jobId, vehicle in pairs(TCJobHotspots.getBreakdownMachines(farmId)) do
@@ -210,6 +210,12 @@ function TCJobHotspots.getSpotPositions(farmId)
         elseif job.yardPallets ~= nil then
             -- 237: on the farmer's pallets.
             positions[job.id] = TheContractorYardPallets.getSpot(job)
+        elseif job.yardAnimals ~= nil then
+            -- 254: on the farmer's livestock trailer and the animal dealer,
+            -- then where the trailer goes back.
+            local trailer, dealer, back = TheContractorYardAnimals.getSpots(job)
+            positions[job.id] = trailer or back
+            positions[job.id .. "_dealer"] = dealer
         elseif job.refuel ~= nil then
             -- 127: on the farmer's machine run dry.
             positions[job.id] = TheContractorEmergencyRefuel.getSpot(job)

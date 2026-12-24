@@ -164,6 +164,7 @@
 		<text name="tc_equipment_need_chainsaw" text="Tronçonneuse" />
 		<text name="tc_equipment_need_trailerTractor" text="Tracteur pour tirer la remorque du fermier (chargée et stationnée dans sa cour)" />
 		<text name="tc_equipment_need_palletFlatbed" text="Un plateau (et un chariot ou un chargeur) pour les palettes du fermier dans sa cour" />
+		<text name="tc_equipment_need_animalTrailerTractor" text="Un tracteur pour tirer la bétaillère du fermier (elle attend chargée)" />
 		<text name="tc_equipment_need_diesel" text="Diesel de votre stock, transporté dans le véhicule approprié (remorque-citerne, palette-réservoir)" />
 		<text name="tc_detail_age" text="Âge" />
 		<text name="tc_detail_workSpeed" text="Travail Vitesse" />
@@ -420,6 +421,7 @@
 		<text name="tc_jobType_yardBales" text="Livraison des balles de foin" />
 		<text name="tc_jobType_yardHaul" text="Vente d'une cargaison" />
 		<text name="tc_jobType_yardPallets" text="Vendre des palettes" />
+		<text name="tc_jobType_yardAnimals" text="Vente d'animaux" />
 		<text name="tc_jobType_emergencyRefuel" text="Ravitaillement d'urgence" />
 		<text name="tc_jobType_attendAuction" text="Participation à la vente aux enchères" />
 		<text name="tc_jobType_attendShow" text="Assister au spectacle" />
@@ -663,6 +665,7 @@
 		<text name="tc_fleet_role_spreader" text="Épandeur d'engrais" />
 		<text name="tc_fleet_role_weeder" text="Désherbeuse" />
 		<text name="tc_fleet_role_roller" text="Rouleau" />
+		<text name="tc_fleet_role_livestockTrailer" text="Bétaillère" />
 		<text name="tc_people_detailMachines" text="Machines"/>
 		<text name="tc_people_detailGoodwill" text="Bienveillance"/>
 		<text name="tc_fleetDialog_title" text="Machines de %s"/>
@@ -1886,6 +1889,23 @@
 		<text name="tc_yardPallets_missedNotification" text="Mission échouée : les palettes du fermier n'ont pas été vendues à temps." />
 		<text name="tc_yardPallets_claimTitle" text="Réclamation : des palettes jamais arrivées" />
 		<text name="tc_yardPallets_claimBody" text="Vous deviez vendre mes palettes, et %s de %s ne sont jamais arrivés au point de vente. J'ai réclamé leur valeur et vous avez payé %s. Je ne l'oublierai pas. %s" />
+		<text name="tc_yardAnimals_eventName" text="Les animaux d'un fermier à vendre" />
+		<text name="tc_yardAnimals_offerTitle" text="Pourriez-vous emmener mes animaux à la vente ?" />
+		<text name="tc_yardAnimals_offerBody_injured" text="Mon ouvrier est blessé et ne conduira pas avant un moment, et je n'ai personne d'autre. %s Pourriez-vous venir avec un tracteur, les emmener chez le marchand de bestiaux et ramener la bétaillère là où vous l'avez trouvée ? Ils descendent d'eux-mêmes une fois que vous êtes à l'arrêt là-bas. Je vous paierai le transport ; l'argent des animaux me revient. Merci, %s" />
+		<text name="tc_yardAnimals_offerBody_sick" text="Mon ouvrier est malade et absent pour plusieurs jours, et je n'ai personne d'autre pour conduire. %s Pourriez-vous venir avec un tracteur, les emmener chez le marchand de bestiaux et ramener la bétaillère là où vous l'avez trouvée ? Ils descendent d'eux-mêmes une fois que vous êtes à l'arrêt là-bas. Je vous paierai le transport ; l'argent des animaux me revient. Merci, %s" />
+		<text name="tc_yardAnimals_offerBody_left" text="Mon ouvrier est parti ce matin sans prévenir, et je n'ai personne pour conduire. %s Pourriez-vous venir avec un tracteur, les emmener chez le marchand de bestiaux et ramener la bétaillère là où vous l'avez trouvée ? Ils descendent d'eux-mêmes une fois que vous êtes à l'arrêt là-bas. Je vous paierai le transport ; l'argent des animaux me revient. Merci, %s" />
+		<text name="tc_yardAnimals_whereYard" text="J'ai des animaux à vendre, ils sont chargés dans la bétaillère, dans ma cour : %s." />
+		<text name="tc_yardAnimals_whereField" text="J'ai des animaux à vendre. Il n'y a pas la place de faire entrer la bétaillère dans la cour, je les ai donc chargés dans le champ : %s." />
+		<text name="tc_yardAnimals_animals" text="%s x %s" />
+		<text name="tc_yardAnimals_deliveryValue" text="%s, au marchand de bestiaux" />
+		<text name="tc_yardAnimals_soldValue" text="Vendus, bétaillère à ramener" />
+		<text name="tc_yardAnimals_chipReturn" text="Ramener la bétaillère" />
+		<text name="tc_yardAnimals_soldNotification" text="Les animaux sont vendus. Ramenez la bétaillère et dételez-la : %s" />
+		<text name="tc_yardAnimals_dealer" text="Marchand de bestiaux" />
+		<text name="tc_yardAnimals_returnLabel" text="Bétaillère à ramener" />
+		<text name="tc_yardAnimals_missedNotification" text="Mission non réalisée : les animaux du fermier n'ont pas été vendus dans les délais." />
+		<text name="tc_yardAnimals_lateTitle" text="Où est ma bétaillère ?" />
+		<text name="tc_yardAnimals_lateBody" text="Vous avez bien vendu mes animaux, mais ma bétaillère n'est pas revenue à temps et j'ai dû aller la chercher. Je paie la moitié de ce qui était convenu : %s. %s" />
 		<text name="tc_refuel_eventName" text="Une machine agricole à court de diesel" />
 		<text name="tc_refuel_offerTitle" text="Pouvez-vous m'apporter du diesel ?" />
 		<text name="tc_refuel_offerBody_headland" text="Mon %s est à sec sur le champ %s. J'essayais de terminer le tour de la zone avant de faire le plein, et il a calé à un passage de la fin. Pourriez-vous m'apporter du diesel aujourd'hui ? %s me ramènera à la maison. Je paierai le diesel et vos frais. Merci, %s" />
@@ -3191,6 +3211,8 @@
 		<text name="tc_help_yardJobs_5" text="Plus de balles de paille, de foin ou d'ensilage qu'il ne vous en faut ? Mettez-les en annonce depuis la vue Balles de l'onglet Fournitures : choisissez combien et pour combien de mois, et payez de petits frais. Tant que l'annonce court, les agriculteurs dont les animaux utilisent ces balles y répondent dans la boîte de réception, chacun en demandant une partie, livrée dans sa cour comme ci-dessus, jusqu'à épuisement de ce que vous avez annoncé. Ils paient ce que paie un agriculteur à court de balles, jamais plus que le prix des balles en magasin. Un agriculteur sans cour peut aussi répondre quand aucune cour d'agriculteur ne prend ces balles : elles sont alors déposées en bordure d'un de ses champs, sans chariot télescopique, alors apportez votre propre matériel pour décharger." />
 		<text name="tc_help_yardJobs_6_title" text="Accords d'approvisionnement" />
 		<text name="tc_help_yardJobs_6" text="Un agriculteur satisfait d'une livraison de vos balles peut vous demander de l'approvisionner régulièrement : un certain nombre de balles à chaque fois, du foin en juillet et août chaque année, de la paille d'août à octobre, de l'ensilage tous les trois mois (aux mêmes saisons sur une carte de l'hémisphère sud), à un prix fixé lorsque vous acceptez. Quand une livraison est due, elle apparaît comme une mission déjà acceptée, avec un rappel, et la zone est délimitée comme avant : livrez avant la fin de ces mois. Une livraison manquée vous coûte auprès de l'agriculteur comme toute mission, et deux mettent fin à l'accord ; chaque livraison tenue vous vaut sa bienveillance. Vos accords se trouvent dans la vue Balles de l'onglet Fournitures, où vous pouvez en annuler un, même si l'agriculteur vous en tiendra rigueur. Si le télescopique de l'agriculteur n'est pas là, les balles vont quand même à sa ferme, sans lui ; s'il n'y a pas de cour utilisable, elles vont en bordure de l'un de ses champs. Dans les deux cas, apportez votre propre matériel pour décharger. En acceptant, vous choisissez le nombre de balles de chaque livraison ; le prix au litre est celui de l'agriculteur. La plupart des agriculteurs proposent de continuer une fois l'accord tenu jusqu'au bout." />
+		<text name="tc_help_yardJobs_7_title" text="Vente d'animaux" />
+		<text name="tc_help_yardJobs_7" text="Un fermier qui a des animaux dans sa cour veut en vendre et n'a personne pour conduire. Sa bétaillère attend, chargée, dans la cour, ou au bord d'un de ses champs s'il n'y a pas la place. Venez avec un tracteur, emmenez-la chez le marchand de bestiaux et arrêtez-vous : les animaux descendent d'eux-mêmes. Ramenez ensuite la bétaillère là où vous l'avez trouvée et dételez-la. Vous êtes payé pour le transport ; l'argent des animaux revient au fermier. Si les animaux sont vendus mais que la bétaillère n'est pas revenue à temps, vous ne touchez que la moitié et le fermier vous apprécie moins." />
 		<text name="tc_help_cat_show" text="Salon agricole" />
 		<text name="tc_help_show_title" text="Concours agricole départemental" />
 		<text name="tc_help_show_1" text="Chaque année, à la fin de l'été après les récoltes, un agriculteur organise le concours agricole départemental sur ses terres : concours d'élevage sur un terrain en herbe et concours de labour sur chaume voisin (lorsque les champs sont petits, sur un autre champ à proximité ; l'onglet « Concours » indique son nom, et chaque parcelle est visible sur la carte le jour même), le tout en une seule journée. L'événement est annoncé deux ou trois mois à l'avance dans la boîte de réception, avec un rappel une semaine avant et un autre le jour même. Des panneaux sont installés aux alentours un mois avant et le site est indiqué sur la carte. Il n'y a jamais de vente aux enchères et de concours agricole simultanément." />

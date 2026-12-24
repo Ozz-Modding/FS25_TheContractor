@@ -70,6 +70,7 @@ TheContractorGoodwill.NEIGHBOUR_DISCOUNT = 0.25
 -- header or bale fork comes with its machine).
 TheContractorGoodwill.COST_PER_DAY = {
     trailer = 2,
+    livestockTrailer = 2,
     smallTractor = 4,
     cultivator = 4,
     seedDrill = 4,
@@ -505,6 +506,10 @@ function TheContractorGoodwill:onJobCompleted(job)
         self:earn(job.farmId, farmer, TheContractorGoodwill.FAVOUR_GAIN, "favour")
         return
     end
+    -- 254: nothing for a trailer that never came back.
+    if job.yardAnimals ~= nil and TheContractorYardAnimals.isLate(job) then
+        return
+    end
     local factor = TheContractorJobs.getQualityReputationFactor(job.qualityScore or 100)
     self:earn(job.farmId, farmer, TheContractorGoodwill.JOB_GAIN * factor, "completed")
 end
@@ -569,10 +574,12 @@ end
 
 -- Where a loan waits: { x, z, rotY, yardFarmlandId or fieldId }: the
 -- farmer's yard (183's bays first), else a headland of one of their fields
--- that can take it (156), or nil.
-function TheContractorGoodwill.pickSpot(farmer, footprint, random)
+-- that can take it (156), or nil. options (254): fieldOnly skips the yard,
+-- isFieldFree(field) leaves out a field.
+function TheContractorGoodwill.pickSpot(farmer, footprint, random, options)
     local B = TheContractorFieldBreakdowns
-    local yardFarmlandId = B.getUsableYard(farmer)
+    options = options or {}
+    local yardFarmlandId = not options.fieldOnly and B.getUsableYard(farmer) or nil
     if yardFarmlandId ~= nil then
         local x, z, rotY = B.pickYardSpot(yardFarmlandId, footprint, random)
         if x ~= nil then
@@ -580,7 +587,8 @@ function TheContractorGoodwill.pickSpot(farmer, footprint, random)
         end
     end
     for _, field in ipairs(getFarmerFields(farmer)) do
-        if TCSiteClearance.isUsableField(field) then
+        if TCSiteClearance.isUsableField(field) and
+                (options.isFieldFree == nil or options.isFieldFree(field)) then
             local x, z, rotY = B.pickSpot(field:getId(), footprint, random)
             if x ~= nil then
                 return { x = x, z = z, rotY = rotY, fieldId = field:getId() }

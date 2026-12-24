@@ -164,6 +164,7 @@
 		<text name="tc_equipment_need_chainsaw" text="Motorsäge" />
 		<text name="tc_equipment_need_trailerTractor" text="Traktor für den vollen Anhänger, der auf dem Hof des Kunden bereitsteht" />
 		<text name="tc_equipment_need_palletFlatbed" text="Ein Flachbettanhänger (und ein Stapler oder Lader) für die Paletten auf dem Hof des Kunden" />
+		<text name="tc_equipment_need_animalTrailerTractor" text="Traktor für den Viehanhänger des Landwirts (er steht beladen bereit)" />
 		<text name="tc_equipment_need_diesel" text="Diesel aus deinem Vorrat und ein geeignetes Transportmittel (Tankanhänger oder Dieselpalette)" />
 		<text name="tc_detail_age" text="Alter" />
 		<text name="tc_detail_workSpeed" text="Arbeitstempo" />
@@ -420,6 +421,7 @@
 		<text name="tc_jobType_yardBales" text="Ballen liefern" />
 		<text name="tc_jobType_yardHaul" text="Anhängerladung verkaufen" />
 		<text name="tc_jobType_yardPallets" text="Paletten verkaufen" />
+		<text name="tc_jobType_yardAnimals" text="Tiere verkaufen" />
 		<text name="tc_jobType_emergencyRefuel" text="Kraftstoff-Nothilfe" />
 		<text name="tc_jobType_attendAuction" text="Auktion besuchen" />
 		<text name="tc_jobType_attendShow" text="Landwirtschaftsschau besuchen" />
@@ -663,6 +665,7 @@
 		<text name="tc_fleet_role_spreader" text="Düngerstreuer" />
 		<text name="tc_fleet_role_weeder" text="Striegel" />
 		<text name="tc_fleet_role_roller" text="Walze" />
+		<text name="tc_fleet_role_livestockTrailer" text="Viehanhänger" />
 		<text name="tc_people_detailMachines" text="Maschinen"/>
 		<text name="tc_people_detailGoodwill" text="Wohlwollen"/>
 		<text name="tc_fleetDialog_title" text="Maschinen von %s"/>
@@ -1886,6 +1889,23 @@
 		<text name="tc_yardPallets_missedNotification" text="Auftrag fehlgeschlagen: Die Paletten des Landwirts wurden nicht rechtzeitig verkauft." />
 		<text name="tc_yardPallets_claimTitle" text="Forderung: Paletten, die nie angekommen sind" />
 		<text name="tc_yardPallets_claimBody" text="Du solltest meine Paletten verkaufen. %s %s sind nie an der Verkaufsstelle angekommen. Ich habe den Wert eingefordert, du hast %s bezahlt. Das werde ich nicht vergessen. %s" />
+		<text name="tc_yardAnimals_eventName" text="Tiere eines Landwirts zu verkaufen" />
+		<text name="tc_yardAnimals_offerTitle" text="Kannst du meine Tiere zum Verkauf bringen?" />
+		<text name="tc_yardAnimals_offerBody_injured" text="Meine Arbeitskraft ist verletzt und kann vorerst nicht fahren, und sonst habe ich niemanden. %s Kannst du mit einem Traktor kommen, sie zum Viehhändler bringen und den Anhänger wieder dort abstellen, wo er stand? Sobald du dort anhältst, werden sie von selbst abgeladen. Du bekommst den Transportlohn, der Erlös für die Tiere geht an mich. Danke, %s" />
+		<text name="tc_yardAnimals_offerBody_sick" text="Meine Arbeitskraft ist krank und fällt mehrere Tage aus, und sonst kann niemand fahren. %s Kannst du mit einem Traktor kommen, sie zum Viehhändler bringen und den Anhänger wieder dort abstellen, wo er stand? Sobald du dort anhältst, werden sie von selbst abgeladen. Du bekommst den Transportlohn, der Erlös für die Tiere geht an mich. Danke, %s" />
+		<text name="tc_yardAnimals_offerBody_left" text="Meine Arbeitskraft hat heute ohne Vorwarnung gekündigt, und ich habe niemanden, der fährt. %s Kannst du mit einem Traktor kommen, sie zum Viehhändler bringen und den Anhänger wieder dort abstellen, wo er stand? Sobald du dort anhältst, werden sie von selbst abgeladen. Du bekommst den Transportlohn, der Erlös für die Tiere geht an mich. Danke, %s" />
+		<text name="tc_yardAnimals_whereYard" text="Ich habe Tiere zu verkaufen, sie stehen verladen im Anhänger auf meinem Hof: %s." />
+		<text name="tc_yardAnimals_whereField" text="Ich habe Tiere zu verkaufen. Auf dem Hof ist kein Platz für den Anhänger, deshalb habe ich sie auf dem Feld verladen: %s." />
+		<text name="tc_yardAnimals_animals" text="%s x %s" />
+		<text name="tc_yardAnimals_deliveryValue" text="%s, zum Viehhändler" />
+		<text name="tc_yardAnimals_soldValue" text="Verkauft, Anhänger zurückbringen" />
+		<text name="tc_yardAnimals_chipReturn" text="Anhänger zurück" />
+		<text name="tc_yardAnimals_soldNotification" text="Die Tiere sind verkauft. Bring den Anhänger zurück und hänge ihn ab: %s" />
+		<text name="tc_yardAnimals_dealer" text="Viehhändler" />
+		<text name="tc_yardAnimals_returnLabel" text="Anhänger zurück" />
+		<text name="tc_yardAnimals_missedNotification" text="Auftrag gescheitert: Die Tiere des Landwirts wurden nicht fristgerecht verkauft." />
+		<text name="tc_yardAnimals_lateTitle" text="Wo ist mein Anhänger?" />
+		<text name="tc_yardAnimals_lateBody" text="Meine Tiere hast du verkauft, aber der Anhänger kam nicht rechtzeitig zurück und ich musste ihn selbst holen. Ich zahle nur die Hälfte des vereinbarten Preises: %s. %s" />
 		<text name="tc_refuel_eventName" text="Kundenmaschine ohne Diesel" />
 		<text name="tc_refuel_offerTitle" text="Kannst du mir Diesel bringen?" />
 		<text name="tc_refuel_offerBody_headland" text="Mein %s steht mit leerem Tank auf Feld %s. Ich wollte noch das Vorgewende fertig machen. Eine Bahn vor Schluss ging er aus. Bringst du heute Diesel? Mit %s komme ich heim. Ich zahle Kraftstoff und Anfahrt. Danke, %s" />
@@ -3191,6 +3211,8 @@
 		<text name="tc_help_yardJobs_5" text="Mehr Stroh-, Heu- oder Silageballen als nötig? Inseriere sie in der Ansicht Ballen im Reiter Betriebsmittel: Wähle Anzahl und Laufzeit in Monaten und zahle eine kleine Gebühr. Solange die Anzeige läuft, melden sich Landwirte, deren Tiere diese Ballen brauchen, im Posteingang und bestellen jeweils einen Teil, geliefert wie oben auf ihren Hof, bis das Inserierte weg ist. Sie zahlen, was ein Landwirt mit Ballenmangel zahlt, nie mehr als der Ladenpreis für Ballen. Ein Landwirt ohne Hof kann ebenfalls antworten, wenn kein Hof eines Landwirts diese Ballen nimmt: Seine werden dann am Rand eines seiner Felder abgelegt, ohne Teleskoplader, also bring eigene Technik zum Abladen mit." />
 		<text name="tc_help_yardJobs_6_title" text="Liefervereinbarungen" />
 		<text name="tc_help_yardJobs_6" text="Ein Landwirt, der mit einer Ballenlieferung zufrieden war, bittet dich vielleicht, ihn regelmäßig zu beliefern: jedes Mal eine bestimmte Zahl Ballen, Heu jedes Jahr im Juli und August, Stroh von August bis Oktober, Silage alle drei Monate (auf einer Karte der Südhalbkugel in denselben Jahreszeiten), zu einem Preis, der bei der Zusage feststeht. Ist eine Lieferung fällig, erscheint sie als bereits angenommener Auftrag mit einer Erinnerung, und die Fläche wird wie zuvor markiert: liefere bis zum Ende dieser Monate. Eine verpasste Lieferung kostet dich beim Landwirt wie jeder Auftrag, und zwei beenden die Vereinbarung; jede eingehaltene bringt dir sein Wohlwollen. Deine Vereinbarungen findest du in der Ansicht Ballen im Reiter Betriebsmittel, wo du eine kündigen kannst, auch wenn der Landwirt dann schlechter von dir denkt. Ist der Teleskoplader des Landwirts unterwegs, gehen die Ballen trotzdem auf seinen Hof, nur ohne ihn; ist kein Hof nutzbar, an den Rand eines seiner Felder. In beiden Fällen bring eigenes Gerät zum Abladen mit. Bei der Zusage wählst du, wie viele Ballen jede Lieferung umfasst; den Preis pro Liter bestimmt der Landwirt. Die meisten Landwirte bieten an weiterzumachen, wenn eine Vereinbarung bis zum Ende eingehalten wurde." />
+		<text name="tc_help_yardJobs_7_title" text="Tiere verkaufen" />
+		<text name="tc_help_yardJobs_7" text="Ein Landwirt mit Tieren auf dem Hof will einige verkaufen und hat niemanden, der fährt. Sein Viehanhänger steht beladen auf dem Hof oder, wenn dort kein Platz ist, am Rand eines seiner Felder. Bringe einen Traktor, fahre zum Viehhändler und halte an: Die Tiere werden von selbst abgeladen. Bringe den Anhänger dann dorthin zurück, wo er stand, und hänge ihn ab. Du erhältst den Transportlohn, der Erlös gehört dem Landwirt. Sind die Tiere verkauft, aber der Anhänger ist bis zur Frist nicht zurück, bekommst du nur die Hälfte und verlierst Ansehen beim Landwirt." />
 		<text name="tc_help_cat_show" text="Landwirtschaftsschau" />
 		<text name="tc_help_show_title" text="Die Landwirtschaftsschau" />
 		<text name="tc_help_show_1" text="Jedes Jahr im Spätsommer nach der Ernte richtet ein Landwirt eine eintägige Schau aus. Auf einer Grasfläche werden Nutztiere bewertet, nebenan wird auf Stoppeln um die Wette gepflügt. Auf kleinen Karten kann der Wettbewerb auf einem anderen Feld in der Nähe stattfinden. Die Feldnummer steht unter „Landwirtschaftsschau“, die Parzellen sind am Schautag auf der Karte markiert. Zwei bis drei Monate vorher erhältst du eine Einladung, eine Woche vorher und am Schautag eine Erinnerung. Einen Monat vorher werden Schilder aufgestellt und der Ort auf der Karte markiert. Schau und Auktion finden zu unterschiedlichen Zeiten statt." />

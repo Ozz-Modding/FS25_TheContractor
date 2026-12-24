@@ -13,7 +13,7 @@ end
 local SUBSYSTEM_FILES = {
     "Job", "Jobs", "Cooldown", "Drivers", "Logbook", "Parking", "RandomEvents", "RepairContracts", "YardBales",
     "YardHaul", "YardPallets", "EmergencyRefuel", "AuctionSite", "BreedersPen", "ShowDealers", "Goodwill",
-    "PendingImports", "FarmersAtWork",
+    "PendingImports", "FarmersAtWork", "YardAnimals",
 }
 
 local world, sent, subscriptions
@@ -160,6 +160,7 @@ local function setupHolders(combineId, headerId)
     tc.YardBales = make("TheContractorYardBales", {})
     tc.YardHaul = make("TheContractorYardHaul", {})
     tc.YardPallets = make("TheContractorYardPallets", {})
+    tc.YardAnimals = make("TheContractorYardAnimals", {})
     tc.EmergencyRefuel = make("TheContractorEmergencyRefuel", {})
     local lot = { number = 1, vehicleId = combineId, attachmentId = headerId }
     tc.AuctionSite = make("TheContractorAuctionSite", {

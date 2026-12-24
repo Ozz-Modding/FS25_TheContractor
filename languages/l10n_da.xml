@@ -164,6 +164,7 @@
 		<text name="tc_equipment_need_chainsaw" text="Motorsav" />
 		<text name="tc_equipment_need_trailerTractor" text="En traktor til at trække landmandens trailer (den venter fuld i deres gård)" />
 		<text name="tc_equipment_need_palletFlatbed" text="En fladvogn (og en truck eller læsser) til landmandens paller i gården" />
+		<text name="tc_equipment_need_animalTrailerTractor" text="En traktor til landmandens dyretrailer (den venter læsset)" />
 		<text name="tc_equipment_need_diesel" text="Diesel fra dit eget lager, i hvad der transporterer den (brændstoftrailer, dieseltankpalle)" />
 		<text name="tc_detail_age" text="Alder" />
 		<text name="tc_detail_workSpeed" text="Arbejdshastighed" />
@@ -420,6 +421,7 @@
 		<text name="tc_jobType_yardBales" text="Lever baller" />
 		<text name="tc_jobType_yardHaul" text="Sælg en last" />
 		<text name="tc_jobType_yardPallets" text="Sælg paller" />
+		<text name="tc_jobType_yardAnimals" text="Sælg dyr" />
 		<text name="tc_jobType_emergencyRefuel" text="Nødoptankning" />
 		<text name="tc_jobType_attendAuction" text="Deltag i auktion" />
 		<text name="tc_jobType_attendShow" text="Deltag i udstilling" />
@@ -663,6 +665,7 @@
 		<text name="tc_fleet_role_spreader" text="Gødningsspreder" />
 		<text name="tc_fleet_role_weeder" text="Ukrudtsharve" />
 		<text name="tc_fleet_role_roller" text="Tromle" />
+		<text name="tc_fleet_role_livestockTrailer" text="Dyretrailer" />
 		<text name="tc_people_detailMachines" text="Maskiner"/>
 		<text name="tc_people_detailGoodwill" text="Goodwill"/>
 		<text name="tc_fleetDialog_title" text="%ss maskiner"/>
@@ -1886,6 +1889,23 @@
 		<text name="tc_yardPallets_missedNotification" text="Opgave mislykket: landmandens paller blev ikke solgt inden fristen." />
 		<text name="tc_yardPallets_claimTitle" text="Krav: paller, der aldrig kom frem" />
 		<text name="tc_yardPallets_claimBody" text="Du skulle sælge mine paller for mig, og %s %s nåede aldrig salgsstedet. Jeg har krævet værdien, og du har betalt %s. Det glemmer jeg ikke. %s" />
+		<text name="tc_yardAnimals_eventName" text="En landmands dyr til salg" />
+		<text name="tc_yardAnimals_offerTitle" text="Kan du køre mine dyr til salg?" />
+		<text name="tc_yardAnimals_offerBody_injured" text="Min arbejder er kommet til skade og kører ikke i et stykke tid, og jeg har ingen andre. %s Kan du komme med en traktor, køre dem til kreaturhandleren og sætte traileren tilbage, hvor du fandt den? De læsses af af sig selv, når du holder stille der. Jeg betaler for transporten; pengene for dyrene er mine. Tak, %s" />
+		<text name="tc_yardAnimals_offerBody_sick" text="Min arbejder er syg og væk i flere dage, og jeg har ingen andre til at køre. %s Kan du komme med en traktor, køre dem til kreaturhandleren og sætte traileren tilbage, hvor du fandt den? De læsses af af sig selv, når du holder stille der. Jeg betaler for transporten; pengene for dyrene er mine. Tak, %s" />
+		<text name="tc_yardAnimals_offerBody_left" text="Min arbejder gik i morges uden varsel, og jeg har ingen til at køre. %s Kan du komme med en traktor, køre dem til kreaturhandleren og sætte traileren tilbage, hvor du fandt den? De læsses af af sig selv, når du holder stille der. Jeg betaler for transporten; pengene for dyrene er mine. Tak, %s" />
+		<text name="tc_yardAnimals_whereYard" text="Jeg har nogle dyr til salg, og de står læsset i traileren på min gård: %s." />
+		<text name="tc_yardAnimals_whereField" text="Jeg har nogle dyr til salg. Der er ikke plads til traileren på gården, så jeg læssede dem ude på marken: %s." />
+		<text name="tc_yardAnimals_animals" text="%s x %s" />
+		<text name="tc_yardAnimals_deliveryValue" text="%s, til kreaturhandleren" />
+		<text name="tc_yardAnimals_soldValue" text="Solgt, traileren skal tilbage" />
+		<text name="tc_yardAnimals_chipReturn" text="Trailer tilbage" />
+		<text name="tc_yardAnimals_soldNotification" text="Dyrene er solgt. Kør traileren tilbage og kobl den fra: %s" />
+		<text name="tc_yardAnimals_dealer" text="Kreaturhandler" />
+		<text name="tc_yardAnimals_returnLabel" text="Trailer tilbage til" />
+		<text name="tc_yardAnimals_missedNotification" text="Job mislykkedes: landmandens dyr blev ikke solgt inden deadline." />
+		<text name="tc_yardAnimals_lateTitle" text="Hvor er min trailer?" />
+		<text name="tc_yardAnimals_lateBody" text="Du fik solgt mine dyr, men traileren kom ikke tilbage til tiden, og jeg måtte selv hente den. Jeg betaler halvdelen af det aftalte: %s. %s" />
 		<text name="tc_refuel_eventName" text="En landmandsmaskine er løbet tør for diesel" />
 		<text name="tc_refuel_offerTitle" text="Kan du give mig noget diesel?" />
 		<text name="tc_refuel_offerBody_headland" text="Min %s er løbet tør på mark %s. Jeg prøvede at færdiggøre forageren, før jeg fyldte op, og den hostede og stoppede med én gennemkørsel tilbage. Kan du bringe mig noget diesel i dag? %s får mig hjem. Jeg betaler for dieselen og dit besvær. Tak, %s" />
@@ -3191,6 +3211,8 @@
 		<text name="tc_help_yardJobs_5" text="Har du flere halm-, hø- eller ensilageballer, end du har brug for? Annoncér dem fra visningen Baller på fanen Forsyninger: vælg hvor mange og i hvor mange måneder, og betal et lille gebyr. Mens annoncen løber, svarer landmænd, hvis dyr bruger de baller, i indbakken og beder hver om en del, leveret til deres gård som ovenfor, indtil det annoncerede er væk. De betaler det, en landmand med mangel på baller betaler, aldrig mere end butikkens pris for baller. En landmand uden gård kan også svare, når ingen landmands gård tager de baller: så lægges de på jorden ved kanten af en af deres marker, uden teleskoplæsser, så tag dit eget udstyr med til at læsse af." />
 		<text name="tc_help_yardJobs_6_title" text="Leveringsaftaler" />
 		<text name="tc_help_yardJobs_6" text="En landmand, der var tilfreds med en levering af dine baller, kan bede dig om at forsyne ham fast: et antal baller hver gang, hø i juli og august hvert år, halm fra august til oktober, ensilage hver tredje måned (i de samme årstider på et kort på den sydlige halvkugle), til en pris, der ligger fast, når du accepterer. Når en levering er forfalden, dukker den op som en allerede accepteret opgave med en påmindelse, og området markeres som før: lever inden udgangen af de måneder. En misset levering koster dig hos landmanden som enhver opgave, og to afslutter aftalen; hver overholdt levering giver dig hans velvilje. Dine aftaler findes i visningen Baller under fanen Forsyninger, hvor du kan opsige en, selvom landmanden ikke vil tænke lige så godt om dig. Er landmandens teleskoplæsser væk, kommer ballerne stadig til hans gård, bare uden den; er der ingen gård at bruge, til kanten af en af hans marker. Tag i begge tilfælde dit eget udstyr med til aflæsning. Når du accepterer, vælger du, hvor mange baller hver levering er; literprisen er landmandens. De fleste landmænd tilbyder at fortsætte, når en aftale er overholdt til ende." />
+		<text name="tc_help_yardJobs_7_title" text="Salg af dyr" />
+		<text name="tc_help_yardJobs_7" text="En landmand med dyr på gården har nogle til salg og ingen til at køre. Dyretraileren venter læsset på gården, eller i kanten af en af landmandens marker, hvis der ikke er plads. Kom med en traktor, kør den til kreaturhandleren, og stop: dyrene læsses af af sig selv. Kør så traileren tilbage, hvor du fandt den, og kobl den fra. Du får betaling for transporten; pengene for dyrene er landmandens. Er de solgt, men traileren ikke tilbage inden deadline, får du halv betaling og falder lidt i landmandens agtelse." />
 		<text name="tc_help_cat_show" text="Landbrugsshow" />
 		<text name="tc_help_show_title" text="Amtsshowet" />
 		<text name="tc_help_show_1" text="Hvert år, i sensommeren efter høsten, afholder en landmand amtsshowet på sin jord: husdyrklasser på en græsshowplads og en pløjekonkurrence på stub ved siden af (hvor markerne er små, på en anden mark i nærheden; fanen Show navngiver det, og hver grund er på kortet på dagen), alt sammen på én dag. Det annonceres to eller tre måneder i forvejen i indbakken, med en påmindelse en uge før og en anden på dagen. Skilte sættes op rundt om i området en måned før, og stedet er markeret på kortet. Der er aldrig en auktion og et show på samme tid." />

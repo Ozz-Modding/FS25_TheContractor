@@ -3387,7 +3387,7 @@ function MenuContractor:updateInboxDetails()
     -- Harvest & haul (035): where the crop has to go. 124: what the
     -- farmer's asked for.
     self.inboxRowDelivery:setVisible(job.includesHaulage or job.yardDelivery ~= nil or job.refuel ~= nil or
-        job.lotInspection ~= nil or job.silage ~= nil)
+        job.lotInspection ~= nil or job.silage ~= nil or job.yardAnimals ~= nil)
     self.inboxLabelDelivery:setText(g_i18n:getText("tc_detail_deliverTo"))
     self.inboxDetailDelivery:setText(job.deliveryStationName or "?")
     -- 230: the farmer's bunker, and what has to go in it.
@@ -3407,6 +3407,10 @@ function MenuContractor:updateInboxDetails()
     -- 237: the farmer's pallets, and where they're sold.
     if job.yardPallets ~= nil then
         self.inboxDetailDelivery:setText(TheContractorYardPallets.getDeliveryText(job))
+    end
+    -- 254: the farmer's animals, and the dealer.
+    if job.yardAnimals ~= nil then
+        self.inboxDetailDelivery:setText(TheContractorYardAnimals.getDeliveryText(job))
     end
     -- 127: the farmer's machine, and the diesel it needs.
     if job.refuel ~= nil then
@@ -4516,6 +4520,10 @@ function MenuContractor:getJobStatusChip(job)
             job.state == TheContractorJob.STATE.IN_PROGRESS) then
         -- 124: how much is in the farmer's drop area.
         return TheContractorYardBales.getStatusText(job), "good"
+    elseif job.yardAnimals ~= nil and job.yardAnimals.sold and (job.state == TheContractorJob.STATE.ALLOCATED or
+            job.state == TheContractorJob.STATE.IN_PROGRESS) then
+        -- 254: sold, with the farmer's trailer still to go back.
+        return g_i18n:getText("tc_yardAnimals_chipReturn"), "warn"
     elseif job.silage ~= nil and (job.state == TheContractorJob.STATE.ALLOCATED or
             job.state == TheContractorJob.STATE.IN_PROGRESS) then
         -- 230: what's next on the farmer's bunker.
@@ -5303,6 +5311,9 @@ function MenuContractor:getJobDetailRows(job)
     elseif job.yardPallets ~= nil then
         -- 237: the farmer's pallets, where they're sold and how much is in.
         add(g_i18n:getText("tc_jobDetails_delivery"), TheContractorYardPallets.getDeliveryText(job))
+    elseif job.yardAnimals ~= nil then
+        -- 254: the farmer's animals and the dealer, or their trailer to go back.
+        add(g_i18n:getText("tc_jobDetails_delivery"), TheContractorYardAnimals.getDeliveryText(job))
     elseif job.includesHaulage and job.deliveryStationName ~= nil then
         local value = job.deliveryStationName
         if job:needsPlayerDelivery() and job.requiredLiters > 0 then

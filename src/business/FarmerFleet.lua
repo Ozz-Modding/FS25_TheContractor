@@ -29,7 +29,10 @@
 --   251: every farmer a sprayer and a spreader (told apart by what they
 --     take, SPRAYER_PRODUCT and SPREADER_PRODUCTS), and about half a weeder
 --     and half a roller, each by one roll kept on the farmer (weederRoll,
---     rollerRoll). None are among an auction's lots.
+--     rollerRoll). None are among an auction's lots;
+--   253: a farmer whose yard has animals (239's herds, getHerdTypes) a
+--     livestock trailer a tractor can tow that takes some of them. Nobody
+--     has one when the store has none for their animals.
 -- The rank compares farmers, so fleets are made for everyone at once
 -- (ensureAll): when the farmers are set up, and whenever land or a yard
 -- changes hands (Farmers:reconcileLand). Nothing is ever taken away, and a
@@ -102,6 +105,8 @@ TheContractorFarmerFleet.ROLE = {
     SPREADER = "spreader",
     WEEDER = "weeder",
     ROLLER = "roller",
+    -- 253.
+    LIVESTOCK_TRAILER = "livestockTrailer",
 }
 local ROLE = TheContractorFarmerFleet.ROLE
 
@@ -110,6 +115,7 @@ TheContractorFarmerFleet.ROLE_ORDER = {
     ROLE.SMALL_TRACTOR, ROLE.MEDIUM_TRACTOR, ROLE.LARGE_TRACTOR, ROLE.COMBINE, ROLE.HEADER, ROLE.TRAILER,
     ROLE.TELEHANDLER, ROLE.BALE_FORK, ROLE.MOWER, ROLE.TEDDER, ROLE.RAKE, ROLE.BALER, ROLE.PLOUGH,
     ROLE.CULTIVATOR, ROLE.SEED_DRILL, ROLE.SPRAYER, ROLE.SPREADER, ROLE.WEEDER, ROLE.ROLLER,
+    ROLE.LIVESTOCK_TRAILER,
 }
 
 -- Machines that drive, so a breakdown or favour can be about them.
@@ -170,6 +176,8 @@ TheContractorFarmerFleet.IMPLEMENT_ROLES = {
     { spec = "roller", role = ROLE.ROLLER, is = function(info)
         return info ~= nil and info.isSoilRoller
     end },
+    -- 253: whatever its category (the game's is animalTransport).
+    { spec = "livestockTrailer", role = ROLE.LIVESTOCK_TRAILER },
 }
 -- 251: a sprayer takes herbicide, a spreader both solid fertilizer and lime
 -- (so neither's a slurry tank or a manure spreader). By name, lower case.
@@ -444,6 +452,12 @@ function TheContractorFarmerFleet.isMachineOut(farmerId, machineId)
                         haul.machineId == machineId then
                     return true
                 end
+                -- 254: and animals to sell their livestock trailer.
+                local animals = job.yardAnimals
+                if animals ~= nil and not job:isTerminal() and animals.farmerId == farmerId and
+                        animals.machineId == machineId then
+                    return true
+                end
                 -- 127: and a refuel its machine (and attachment).
                 local refuel = job.refuel
                 if refuel ~= nil and not job:isTerminal() and refuel.farmerId == farmerId and
@@ -570,6 +584,9 @@ TheContractorFarmerFleet.REQUIREMENT = {
     PULLABLE = "pullable",
     -- 251: a tractor can take it, by its linkage or its hitch.
     HITCHES = "hitches",
+    -- 253: it takes one of the kinds of animal in the farmer's yard
+    -- (FARMER_REQUIREMENT_CHECKS). Any will do for a farmer with none.
+    TAKES_HERD = "takesHerd",
 }
 local REQUIREMENT = TheContractorFarmerFleet.REQUIREMENT
 
@@ -587,6 +604,7 @@ TheContractorFarmerFleet.MANIFEST = {
     [ROLE.SPREADER] = { REQUIREMENT.HITCHES, REQUIREMENT.PULLABLE },
     [ROLE.WEEDER] = { REQUIREMENT.HITCHES, REQUIREMENT.PULLABLE },
     [ROLE.ROLLER] = { REQUIREMENT.HITCHES, REQUIREMENT.PULLABLE },
+    [ROLE.LIVESTOCK_TRAILER] = { REQUIREMENT.TOWABLE, REQUIREMENT.TAKES_HERD },
 }
 
 -- The joint types a tractor's hitch takes (vanilla's AttacherJoints names).
@@ -614,7 +632,8 @@ end
 -- configuration's), seedCapacity (226: what its fill units that take seed
 -- hold, its first fill unit configuration's or its plain fill units), and
 -- 251: capacities (lower case fill type name -> what the units that take it
--- hold), isHoe, isGrasslandWeeder, isSoilRoller, and the crops it cuts or
+-- hold), isHoe, isGrasslandWeeder, isSoilRoller, 253: animalSlots (upper
+-- case animal type name -> how many a livestock trailer holds), and the crops it cuts or
 -- sows as its file lists them (names or categories: cutFruitTypes,
 -- cutFruitCategories, sowFruitTypes, sowFruitCategories) }.
 -- Read once per session; nil if it can't be read. Through vanilla's XMLFile,
@@ -705,7 +724,20 @@ function TheContractorFarmerFleet.getModelFileInfo(xmlFilename)
     if isSoilRoller == nil then
         isSoilRoller = getXMLBool(xmlFile, rollerKey .. "#isGrassRoller") ~= true
     end
+    -- 253: as LivestockTrailer:onLoad reads them.
+    local animalSlots = {}
+    local place = 0
+    while true do
+        local key = string.format("vehicle.livestockTrailer.animal(%d)", place)
+        local typeName = getXMLString(xmlFile, key .. "#type")
+        if typeName == nil then
+            break
+        end
+        animalSlots[string.upper(typeName)] = math.abs(getXMLInt(xmlFile, key .. "#numSlots") or 0)
+        place = place + 1
+    end
     local info = { jointTypes = jointTypes, seedCapacity = seedCapacity, capacities = capacities,
+        animalSlots = animalSlots,
         isHoe = getXMLBool(xmlFile, "vehicle.weeder#isHoe") == true,
         isGrasslandWeeder = getXMLBool(xmlFile, "vehicle.weeder#isGrasslandWeeder") == true,
         isSoilRoller = isSoilRoller,
@@ -739,6 +771,22 @@ end
 function TheContractorFarmerFleet.getSeedCapacity(xmlFilename)
     local info = TheContractorFarmerFleet.getModelFileInfo(xmlFilename)
     return info ~= nil and info.seedCapacity or nil
+end
+
+-- 253: how many of each kind of animal a livestock trailer model holds
+-- (upper case animal type name -> count), empty for anything else.
+function TheContractorFarmerFleet.getAnimalSlots(xmlFilename)
+    local info = TheContractorFarmerFleet.getModelFileInfo(xmlFilename)
+    return info ~= nil and info.animalSlots or {}
+end
+
+-- 253: the kinds of animal in a farmer's yard (239's herds, the same on
+-- every machine): a set of upper case animal type names, empty with none.
+function TheContractorFarmerFleet.getHerdTypes(farmer)
+    if farmer == nil or farmer.yardFarmlandId == nil or TheContractorYardHerds == nil then
+        return {}
+    end
+    return TheContractorYardHerds.getAnimalTypes(farmer.yardFarmlandId)
 end
 
 -- 226: the power (hp) a store model needs, or nil if the store doesn't say.
@@ -829,6 +877,19 @@ TheContractorFarmerFleet.FARMER_REQUIREMENT_CHECKS = {
     [REQUIREMENT.PULLABLE] = function(xmlFilename, farmer, powerLimit)
         local needed = TheContractorFarmerFleet.getNeededPower(xmlFilename)
         return powerLimit == nil or needed == nil or needed <= powerLimit
+    end,
+    [REQUIREMENT.TAKES_HERD] = function(xmlFilename, farmer)
+        local herdTypes = TheContractorFarmerFleet.getHerdTypes(farmer)
+        if next(herdTypes) == nil then
+            return true
+        end
+        local slots = TheContractorFarmerFleet.getAnimalSlots(xmlFilename)
+        for typeName in pairs(herdTypes) do
+            if (slots[typeName] or 0) > 0 then
+                return true
+            end
+        end
+        return false
     end,
 }
 
@@ -1252,6 +1313,7 @@ function TheContractorFarmerFleet.getWantedCounts(farmer, isLarge, random, hasGr
         [ROLE.SPREADER] = 1,
         [ROLE.WEEDER] = farmer.weederRoll < F.WEEDER_SHARE and 1 or 0,
         [ROLE.ROLLER] = farmer.rollerRoll < F.ROLLER_SHARE and 1 or 0,
+        [ROLE.LIVESTOCK_TRAILER] = next(F.getHerdTypes(farmer)) ~= nil and 1 or 0,
     }
     for _, role in ipairs(F.GRASS_ROLES) do
         wanted[role] = hasGrass and 1 or 0
@@ -1492,6 +1554,10 @@ function TheContractorFarmerFleet.ensureAll()
     end
     local farmers = tc.Farmers:getFarmers()
     tc.Farmers.fleetScale = TheContractorFarmerFleet.getScale()
+    -- 253: the herds as the yards are held now.
+    if TheContractorYardHerds ~= nil then
+        TheContractorYardHerds.plan = nil
+    end
     local added, changed = TheContractorFarmerFleet.ensureFleets(farmers,
         TheContractorFarmers.getLand(), TheContractorFarmerFleet.buildCatalog(), math.random,
         TheContractorFarmerFleet.isAnyOut, TheContractorFarmerFleet.getGrassFarmerIds(farmers))

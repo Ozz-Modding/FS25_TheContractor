@@ -164,6 +164,7 @@
 		<text name="tc_equipment_need_chainsaw" text="Řetězová pila" />
 		<text name="tc_equipment_need_trailerTractor" text="Traktor pro tažení farmářského přívěsu (čeká plný na jejich dvoře)" />
 		<text name="tc_equipment_need_palletFlatbed" text="Plochý přívěs (a vysokozdvižný vozík nebo nakladač) na farmářovy palety na jeho dvoře" />
+		<text name="tc_equipment_need_animalTrailerTractor" text="Traktor pro farmářův přívěs na zvířata (čeká naložený)" />
 		<text name="tc_equipment_need_diesel" text="Nafta z vašich vlastních zásob, v čemkoli, co ji přepravuje (přívěs na palivo, paleta s naftou)" />
 		<text name="tc_detail_age" text="Věk" />
 		<text name="tc_detail_workSpeed" text="Pracovní rychlost" />
@@ -420,6 +421,7 @@
 		<text name="tc_jobType_yardBales" text="Dodání balíků" />
 		<text name="tc_jobType_yardHaul" text="Prodej nákladu" />
 		<text name="tc_jobType_yardPallets" text="Prodat palety" />
+		<text name="tc_jobType_yardAnimals" text="Prodej zvířat" />
 		<text name="tc_jobType_emergencyRefuel" text="Nouzové doplnění paliva" />
 		<text name="tc_jobType_attendAuction" text="Účast na aukci" />
 		<text name="tc_jobType_attendShow" text="Zúčastněte se výstavy" />
@@ -663,6 +665,7 @@
 		<text name="tc_fleet_role_spreader" text="Rozmetadlo hnojiv" />
 		<text name="tc_fleet_role_weeder" text="Plečka" />
 		<text name="tc_fleet_role_roller" text="Válec" />
+		<text name="tc_fleet_role_livestockTrailer" text="Přívěs na zvířata" />
 		<text name="tc_people_detailMachines" text="Stroje"/>
 		<text name="tc_people_detailGoodwill" text="Dobrá vůle"/>
 		<text name="tc_fleetDialog_title" text="Stroje: %s"/>
@@ -1886,6 +1889,23 @@
 		<text name="tc_yardPallets_missedNotification" text="Zakázka selhala: farmářovy palety nebyly včas prodány." />
 		<text name="tc_yardPallets_claimTitle" text="Reklamace: palety, které nikdy nedorazily" />
 		<text name="tc_yardPallets_claimBody" text="Měl jsi pro mě prodat palety a %s %s se do prodejního místa nikdy nedostalo. Uplatnil jsem náhradu jejich hodnoty a zaplatil jsi %s. Na to nezapomenu. %s" />
+		<text name="tc_yardAnimals_eventName" text="Farmářova zvířata na prodej" />
+		<text name="tc_yardAnimals_offerTitle" text="Můžete odvézt má zvířata na prodej?" />
+		<text name="tc_yardAnimals_offerBody_injured" text="Můj dělník se zranil a nějakou dobu nebude řídit a nikoho jiného nemám. %s Mohl byste přijet s traktorem, odvézt je k obchodníkovi se zvířaty a přívěs vrátit tam, kde stál? Jakmile tam zastavíte, vyloží se sama. Zaplatím vám za dopravu; peníze za zvířata jsou moje. Díky, %s" />
+		<text name="tc_yardAnimals_offerBody_sick" text="Můj dělník onemocněl a několik dní tu nebude a nikdo jiný řídit nemůže. %s Mohl byste přijet s traktorem, odvézt je k obchodníkovi se zvířaty a přívěs vrátit tam, kde stál? Jakmile tam zastavíte, vyloží se sama. Zaplatím vám za dopravu; peníze za zvířata jsou moje. Díky, %s" />
+		<text name="tc_yardAnimals_offerBody_left" text="Můj dělník dnes ráno bez varování odešel a nemám nikoho, kdo by řídil. %s Mohl byste přijet s traktorem, odvézt je k obchodníkovi se zvířaty a přívěs vrátit tam, kde stál? Jakmile tam zastavíte, vyloží se sama. Zaplatím vám za dopravu; peníze za zvířata jsou moje. Díky, %s" />
+		<text name="tc_yardAnimals_whereYard" text="Mám na prodej zvířata a jsou naložená v přívěsu na mém dvoře: %s." />
+		<text name="tc_yardAnimals_whereField" text="Mám na prodej zvířata. Na dvoře není pro přívěs místo, tak jsou naložená na poli: %s." />
+		<text name="tc_yardAnimals_animals" text="%s x %s" />
+		<text name="tc_yardAnimals_deliveryValue" text="%s, k obchodníkovi se zvířaty" />
+		<text name="tc_yardAnimals_soldValue" text="Prodáno, zbývá vrátit přívěs" />
+		<text name="tc_yardAnimals_chipReturn" text="Vrátit přívěs" />
+		<text name="tc_yardAnimals_soldNotification" text="Zvířata jsou prodaná. Odvezte přívěs zpět a odpojte ho: %s" />
+		<text name="tc_yardAnimals_dealer" text="Obchodník se zvířaty" />
+		<text name="tc_yardAnimals_returnLabel" text="Vrátit přívěs" />
+		<text name="tc_yardAnimals_missedNotification" text="Zakázka selhala: farmářova zvířata nebyla prodána do stanoveného termínu." />
+		<text name="tc_yardAnimals_lateTitle" text="Kde je můj přívěs?" />
+		<text name="tc_yardAnimals_lateBody" text="Zvířata jste prodal, ale přívěs se včas nevrátil a bylo nutné pro něj dojet. Platím polovinu dohodnuté částky: %s. %s" />
 		<text name="tc_refuel_eventName" text="Farmářskému stroji došla nafta" />
 		<text name="tc_refuel_offerTitle" text="Můžete mi přinést naftu?" />
 		<text name="tc_refuel_offerBody_headland" text="Moje %s vyčerpala palivo na poli %s. Snažil jsem se dokončit souvrat, než jsem natankoval, a ono zakašlalo a zastavilo se s jedním přejezdem před koncem. Mohl byste mi dnes přivézt naftu? %s mě dostane domů. Zaplatím za naftu a vaši práci. Díky, %s" />
@@ -3191,6 +3211,8 @@
 		<text name="tc_help_yardJobs_5" text="Máte víc balíků slámy, sena nebo siláže, než potřebujete? Inzerujte je v pohledu Balíky na kartě Zásoby: vyberte kolik a na kolik měsíců a zaplaťte malý poplatek. Dokud inzerát běží, farmáři, jejichž zvířata tyto balíky používají, odpovídají v doručené poště, každý žádá část, dovezenou na jejich dvůr jako výše, dokud to, co jste inzerovali, nedojde. Platí tolik, co farmář, kterému balíky chybí, nikdy víc než cena balíků v obchodě. Odpovědět může i farmář bez dvora, pokud tyto balíky nebere žádný farmářův dvůr: ty se pak kladou na zem na okraji jeho pole, bez teleskopického nakladače, takže si na vyložení vezměte vlastní techniku." />
 		<text name="tc_help_yardJobs_6_title" text="Dohody o dodávkách" />
 		<text name="tc_help_yardJobs_6" text="Farmář spokojený s dodávkou vašich balíků vás může požádat o pravidelné zásobování: pokaždé určitý počet balíků, seno každý rok v červenci a srpnu, slámu od srpna do října, siláž každé tři měsíce (na mapě jižní polokoule ve stejných ročních obdobích), za cenu pevně danou při souhlasu. Když je dodávka na řadě, objeví se jako již přijatá zakázka s připomínkou a plocha je vyznačena jako dříve: doručte do konce těch měsíců. Zmeškaná dodávka vás u farmáře stojí jako každá zakázka a dvě dohodu ukončí; každá dodržená vám získá jeho dobrou vůli. Své dohody najdete v pohledu Balíky na kartě Zásoby, kde můžete některou zrušit, i když o vás pak farmář nebude smýšlet tak dobře. Pokud farmářův teleskopický nakladač není k dispozici, balíky jdou i tak na jeho dvůr, jen bez něj; když není dvůr k použití, na okraj jednoho z jeho polí. V obou případech si na vykládku přivezte vlastní techniku. Při souhlasu si zvolíte, kolik balíků bude mít každá dodávka; cenu za litr určuje farmář. Většina farmářů nabídne pokračování, když je dohoda dodržena až do konce." />
+		<text name="tc_help_yardJobs_7_title" text="Prodej zvířat" />
+		<text name="tc_help_yardJobs_7" text="Farmář se zvířaty na dvoře jich chce několik prodat a nemá řidiče. Jeho přívěs na zvířata čeká naložený na dvoře, nebo na okraji jednoho z jeho polí, pokud na dvoře není místo. Přijeďte s traktorem, odvezte ho k obchodníkovi se zvířaty a zastavte: zvířata se vyloží sama. Pak přívěs vraťte tam, kde stál, a odpojte ho. Dostanete zaplaceno za dopravu; peníze za zvířata jsou farmářovy. Pokud jsou prodaná, ale přívěs není do termínu zpět, dostanete polovinu a farmář o vás bude mít horší mínění." />
 		<text name="tc_help_cat_show" text="Zemědělská výstava" />
 		<text name="tc_help_show_title" text="Okresní výstava" />
 		<text name="tc_help_show_1" text="Každý rok, koncem léta po sklizni, pořádá farmář na svém pozemku okresní výstavu: kurzy chovu hospodářských zvířat na travnatém výstavišti a soutěž v orbě na strništi vedle (kde jsou pole malá, na jiném poli poblíž; záložka Výstava je pojmenována a každý pozemek je v daný den na mapě), to vše v jeden den. Je to oznámeno dva nebo tři měsíce předem ve schránce, s připomínkou týden předem a další v daný den. Cedule jsou v okolí vyvěšeny měsíc předem a místo je označeno na mapě. Nikdy se nekoná aukce a výstava současně." />

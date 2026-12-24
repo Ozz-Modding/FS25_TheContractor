@@ -164,6 +164,7 @@
 		<text name="tc_equipment_need_chainsaw" text="Drujbă" />
 		<text name="tc_equipment_need_trailerTractor" text="Un tractor pentru a tracta remorca fermierului (așteaptă plină în curtea lor)" />
 		<text name="tc_equipment_need_palletFlatbed" text="O remorcă platformă (și un stivuitor sau încărcător) pentru paleții fermierului din curte" />
+		<text name="tc_equipment_need_animalTrailerTractor" text="Un tractor pentru remorca de animale a fermierului (așteaptă încărcată)" />
 		<text name="tc_equipment_need_diesel" text="Motorină din stocul propriu, în orice îl transportă (remorcă cu combustibil, palet cu rezervor de motorină)" />
 		<text name="tc_detail_age" text="Vârstă" />
 		<text name="tc_detail_workSpeed" text="Viteză de lucru" />
@@ -420,6 +421,7 @@
 		<text name="tc_jobType_yardBales" text="Livrare baloți" />
 		<text name="tc_jobType_yardHaul" text="Vindere încărcătură" />
 		<text name="tc_jobType_yardPallets" text="Vinde paleți" />
+		<text name="tc_jobType_yardAnimals" text="Vânzare de animale" />
 		<text name="tc_jobType_emergencyRefuel" text="Realimentare de urgență" />
 		<text name="tc_jobType_attendAuction" text="Participare la licitație" />
 		<text name="tc_jobType_attendShow" text="Participați la expoziție" />
@@ -663,6 +665,7 @@
 		<text name="tc_fleet_role_spreader" text="Distribuitor de îngrășăminte" />
 		<text name="tc_fleet_role_weeder" text="Prășitoare" />
 		<text name="tc_fleet_role_roller" text="Tăvălug" />
+		<text name="tc_fleet_role_livestockTrailer" text="Remorcă pentru animale" />
 		<text name="tc_people_detailMachines" text="Utilaje"/>
 		<text name="tc_people_detailGoodwill" text="Bunăvoință"/>
 		<text name="tc_fleetDialog_title" text="Utilajele lui %s"/>
@@ -1886,6 +1889,23 @@
 		<text name="tc_yardPallets_missedNotification" text="Lucrare eșuată: paleții fermierului nu au fost vânduți la timp." />
 		<text name="tc_yardPallets_claimTitle" text="Despăgubire: paleți care nu au ajuns niciodată" />
 		<text name="tc_yardPallets_claimBody" text="Trebuia să-mi vinzi paleții, iar %s de %s nu au ajuns niciodată la punctul de vânzare. Am cerut valoarea lor și ai plătit %s. Nu voi uita asta. %s" />
+		<text name="tc_yardAnimals_eventName" text="Animalele unui fermier de vândut" />
+		<text name="tc_yardAnimals_offerTitle" text="Poți să-mi duci animalele la vânzare?" />
+		<text name="tc_yardAnimals_offerBody_injured" text="Muncitorul meu e rănit și nu va conduce o vreme, iar eu nu am pe altcineva. %s Ai putea veni cu un tractor, să le duci la negustorul de animale și să aduci remorca înapoi unde ai găsit-o? Se descarcă singure după ce te oprești acolo. Îți plătesc transportul; banii pentru animale vin la mine. Mulțumesc, %s" />
+		<text name="tc_yardAnimals_offerBody_sick" text="Muncitorul meu e bolnav și lipsește câteva zile, iar eu nu am pe altcineva care să conducă. %s Ai putea veni cu un tractor, să le duci la negustorul de animale și să aduci remorca înapoi unde ai găsit-o? Se descarcă singure după ce te oprești acolo. Îți plătesc transportul; banii pentru animale vin la mine. Mulțumesc, %s" />
+		<text name="tc_yardAnimals_offerBody_left" text="Muncitorul meu a plecat azi-dimineață fără preaviz și nu am pe nimeni care să conducă. %s Ai putea veni cu un tractor, să le duci la negustorul de animale și să aduci remorca înapoi unde ai găsit-o? Se descarcă singure după ce te oprești acolo. Îți plătesc transportul; banii pentru animale vin la mine. Mulțumesc, %s" />
+		<text name="tc_yardAnimals_whereYard" text="Am niște animale de vândut și sunt încărcate în remorcă, în curtea mea: %s." />
+		<text name="tc_yardAnimals_whereField" text="Am niște animale de vândut. Nu e loc pentru remorcă în curte, așa că le-am încărcat pe câmp: %s." />
+		<text name="tc_yardAnimals_animals" text="%s x %s" />
+		<text name="tc_yardAnimals_deliveryValue" text="%s, la negustorul de animale" />
+		<text name="tc_yardAnimals_soldValue" text="Vândute, remorca de dus înapoi" />
+		<text name="tc_yardAnimals_chipReturn" text="Adu remorca înapoi" />
+		<text name="tc_yardAnimals_soldNotification" text="Animalele sunt vândute. Du remorca înapoi și decupleaz-o: %s" />
+		<text name="tc_yardAnimals_dealer" text="Negustor de animale" />
+		<text name="tc_yardAnimals_returnLabel" text="Remorca înapoi la" />
+		<text name="tc_yardAnimals_missedNotification" text="Lucrare eșuată: animalele fermierului nu au fost vândute până la termenul limită." />
+		<text name="tc_yardAnimals_lateTitle" text="Unde e remorca mea?" />
+		<text name="tc_yardAnimals_lateBody" text="Mi-ai vândut animalele, dar remorca nu s-a întors la timp și a trebuit să merg după ea. Plătesc jumătate din cât am stabilit: %s. %s" />
 		<text name="tc_refuel_eventName" text="O mașinărie de fermier fără motorină" />
 		<text name="tc_refuel_offerTitle" text="Îmi poți aduce niște motorină?" />
 		<text name="tc_refuel_offerBody_headland" text="%s-ul meu s-a golit pe Câmpul %s. Încercam să termin la capătul terenului înainte să alimentez, dar a tușit și s-a oprit cu o singură trecere înainte. Îmi poți aduce niște motorină azi? %s mă duce acasă. Plătesc eu pentru motorină și deranjul tău. Mulțumesc, %s" />
@@ -3191,6 +3211,8 @@
 		<text name="tc_help_yardJobs_5" text="Ai mai mulți baloți de paie, fân sau siloz decât îți trebuie? Anunță-i din vizualizarea Baloți a filei Provizii: alege câți și pentru câte luni și plătește o taxă mică. Cât timp anunțul e activ, fermierii ale căror animale folosesc acei baloți răspund în căsuța de mesaje, fiecare cerând o parte, livrată în curtea lor ca mai sus, până se termină ce ai anunțat. Plătesc cât plătește un fermier care duce lipsă de baloți, niciodată mai mult decât prețul baloților din magazin. Un fermier fără curte poate răspunde și el când nicio curte de fermier nu ia acei baloți: atunci ei se pun pe jos la marginea unuia dintre câmpurile lui, fără încărcător telescopic, așa că adu-ți utilajele pentru descărcare." />
 		<text name="tc_help_yardJobs_6_title" text="Înțelegeri de aprovizionare" />
 		<text name="tc_help_yardJobs_6" text="Un fermier mulțumit de o livrare a baloților tăi îți poate cere să-l aprovizionezi regulat: un anumit număr de baloți de fiecare dată, fân în iulie și august în fiecare an, paie din august până în octombrie, siloz la fiecare trei luni (în aceleași anotimpuri pe o hartă din emisfera sudică), la un preț fixat când accepți. Când o livrare e scadentă, apare ca o lucrare deja acceptată, cu un memento, iar zona e marcată ca înainte: livrează până la sfârșitul acelor luni. O livrare ratată te costă la fermier ca orice lucrare, iar două încheie înțelegerea; fiecare livrare respectată îți câștigă bunăvoința lui. Înțelegerile tale sunt în vizualizarea Baloți din fila Provizii, unde poți anula una, deși fermierul nu va mai avea o părere la fel de bună despre tine. Dacă încărcătorul telescopic al fermierului nu e acolo, baloții merg tot în curtea lui, doar fără el; dacă nu e nicio curte de folosit, merg la marginea unuia dintre câmpurile lui. În ambele cazuri, adu-ți propriul utilaj pentru descărcare. Când accepți, alegi câți baloți are fiecare livrare; prețul pe litru e al fermierului. Cei mai mulți fermieri se oferă să continue când o înțelegere e respectată până la capăt." />
+		<text name="tc_help_yardJobs_7_title" text="Vânzarea animalelor" />
+		<text name="tc_help_yardJobs_7" text="Un fermier cu animale în curte are câteva de vândut și pe nimeni care să conducă. Remorca lui pentru animale așteaptă încărcată în curte sau, dacă nu e loc, la marginea unuia dintre câmpurile lui. Adu un tractor, du-o la negustorul de animale și oprește-te: animalele se descarcă singure. Apoi du remorca înapoi unde ai găsit-o și decupleaz-o. Ești plătit pentru transport; banii pe animale sunt ai lui. Dacă sunt vândute, dar remorca nu e înapoi până la termen, primești jumătate din plată și scazi puțin în ochii fermierului." />
 		<text name="tc_help_cat_show" text="Târg agricol" />
 		<text name="tc_help_show_title" text="Târgul județean" />
 		<text name="tc_help_show_1" text="În fiecare an, la sfârșitul verii, după recoltare, un fermier găzduiește târgul județean pe terenul său: cursuri de creștere a animalelor pe un teren de expoziție cu iarbă și un concurs de arat pe miriște alături (unde câmpurile sunt mici, pe un alt câmp din apropiere; fila „Expoziție” îl denumește și fiecare parcelă este pe hartă în ziua respectivă), toate într-o singură zi. Se anunță cu două sau trei luni înainte în Inbox, cu o reamintire cu o săptămână înainte și alta în ziua respectivă. Semne se pun în jurul zonei cu o lună înainte, iar amplasamentul este marcat pe hartă. Nu există niciodată o licitație și un târg în același timp." />
