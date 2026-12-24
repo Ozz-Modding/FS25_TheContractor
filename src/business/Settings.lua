@@ -193,11 +193,12 @@ do
     }
 end
 
--- 175: the local labour market candidates come from (TheContractorStaff's
--- FARMING_SCALE_TIERS): small-scale, mixed or large-scale arable country,
--- where far more people have driven large tractors. Saved as the option's
--- number, so a new one goes on the end. Only new candidates follow a
--- change; anyone already in the pool or hired keeps what they have.
+-- 175: the local farming: small-scale, standard ("mixed") or large-scale
+-- arable. It's the labour market candidates come from (TheContractorStaff's
+-- FARMING_SCALE_TIERS; only new candidates follow a change) and, 249, the
+-- tractors farmers have and the ones that come in for repair
+-- (TheContractorFarmerFleet.SCALE_TRACTORS). Saved as the option's number,
+-- so a new one goes on the end.
 TheContractorSettings.FARMING_SCALES = { "small", "mixed", "large" }
 TheContractorSettings.DEFINITIONS.farmingScale = {
     values = { 1, 2, 3 },

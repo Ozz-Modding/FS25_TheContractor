@@ -1419,6 +1419,8 @@ function TheContractor:update(dt)
     TCPloughTrial.update(dt)
     -- 239: farmers' yards' animals (this machine's), and the server's filling.
     TheContractorYardHerds.update(dt)
+    -- 249: farmers' tractors follow a changed farming scale (server).
+    TheContractorFarmerFleet.update(dt)
 
     if self.Dispatch ~= nil then
         self.Dispatch:update(dt)

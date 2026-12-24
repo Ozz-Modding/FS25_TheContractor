@@ -29,9 +29,9 @@
 		<text name="tc_setting_workEndHour" text="Working day ends"/>
 		<text name="tc_toolTip_workEndHour" text="When field and office staff go home. A crew still out on a job finishes it on overtime. A shorter day means a higher overtime rate, as the month's pay is spread over fewer hours."/>
 		<text name="tc_setting_farmingScale" text="Local farming"/>
-		<text name="tc_toolTip_farmingScale" text="The kind of farming country your candidates come from. Large-scale arable (as on big North American maps) brings many more people who've driven large tractors, and better on them, so they ask for more pay. Small-scale brings more small and medium tractor drivers and fewer large. Only new candidates follow a change."/>
+		<text name="tc_toolTip_farmingScale" text="How big the farming around you is. Small-scale: few candidates have driven large tractors, and farmers own none. Standard: some of both, never the giants. Large-scale arable (as on big North American maps): many candidates have (they ask for more pay), and farmers own plenty, of any size. Only new candidates follow a change."/>
 		<text name="tc_setting_farmingScale_small" text="Small-scale"/>
-		<text name="tc_setting_farmingScale_mixed" text="Mixed"/>
+		<text name="tc_setting_farmingScale_mixed" text="Standard"/>
 		<text name="tc_setting_farmingScale_large" text="Large-scale arable"/>
 		<text name="tc_setting_autoRefill" text="Fill job tanks from stock"/>
 		<text name="tc_toolTip_autoRefill" text="On: a job's seed, fertiliser, herbicide, bale wrap and a hired worker's diesel are filled from your farm's stock as the worker sets off and topped up as they work. Off: nothing is filled for you. A job whose tank runs dry is put on hold until you fill it yourself, and a hired worker carries on a minute after it's filled."/>
@@ -2885,7 +2885,7 @@
 		<text name="tc_help_settings_2_title" text="Business"/>
 		<text name="tc_help_settings_2" text="Job pay rate scales what new offers pay (100% is 80% of the base game's contract pay); business costs such as insurance, training, claims and fines scale with it, but staff pay doesn't. Late/unpaid invoices switches customers paying late on or off. Random events can be Normal, Rare or Off. Field work done at sets how much of a field a job has to cover to count as finished (98% by default, as base game contracts)."/>
 		<text name="tc_help_settings_3_title" text="People"/>
-		<text name="tc_help_settings_3" text="Name style picks where people's names come from. Local farming sets how many candidates have driven large tractors: Large-scale arable suits big North American style maps, where you need them most (they ask for more pay). Farmer retirements (off by default) lets farmers retire and hand their farm on. Agency temp pay sets what a temp from the agency costs, as a multiple of the market rate for their skills (1.5x by default). With Advanced Damage System there are also your usual repair margins, for repair zones and field breakdowns."/>
+		<text name="tc_help_settings_3" text="Name style picks where people's names come from. Local farming sets how many candidates have driven large tractors: Large-scale arable suits big North American style maps, where you need them most (they ask for more pay). It also sets how big farmers' own tractors are, and those that come in for repair. Farmer retirements (off by default) lets farmers retire and hand their farm on. Agency temp pay sets what a temp from the agency costs, as a multiple of the market rate for their skills (1.5x by default). With Advanced Damage System there are also your usual repair margins, for repair zones and field breakdowns."/>
 		<text name="tc_help_settings_4_title" text="Just for you"/>
 		<text name="tc_help_settings_4" text="Show parking slots and Job progress bars are your own preferences and aren't shared. Right Ctrl+P shows or hides the parking slot markings at any time. Map circle colour sets the colour of your jobs' circles on the map."/>
 		<text name="tc_help_settings_5_title" text="Console"/>
@@ -3172,7 +3172,7 @@
 		<text name="tc_help_farmerYards_4_title" text="Talking to a farmer"/>
 		<text name="tc_help_farmerYards_4" text="Walk up to a farmer in their yard, or waiting by their machine, and press the activate key to talk. The first chat each day lifts their opinion of you a little, but chatting alone only takes them as far as Good: past that it takes work. They'll bring up a machine of theirs or a job they've offered you (say yes to take a favour or a yard job on there and then; field work and breakdowns are quoted for from the Inbox), and you can ask whether there's any work going, once each a day. A farmer who's fallen out with you has nothing to say."/>
 		<text name="tc_help_farmerMachines_title" text="Farmers' machines"/>
-		<text name="tc_help_farmerMachines_1" text="Every farmer has their own machines: tractors, a combine and header, a trailer, and with a yard a telehandler and bale fork. They only come out when a job needs them, and it's the same machine every time, a little older."/>
+		<text name="tc_help_farmerMachines_1" text="Every farmer has their own machines: tractors, a combine and header, a trailer, and with a yard a telehandler and bale fork. They only come out when a job needs them, and it's the same machine every time, a little older. The Local farming setting decides how many large tractors they have, and how big."/>
 		<text name="tc_help_farmerMachines_2_title" text="Changing their models"/>
 		<text name="tc_help_farmerMachines_2" text="Machines on a farmer in the People tab lets you change the model for each of their machines. A new model is a new machine, with a few hours on the clock."/>
 		<text name="tc_help_farmerMachines_3_title" text="Where you'll see them"/>

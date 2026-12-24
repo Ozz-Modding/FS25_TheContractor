@@ -403,6 +403,22 @@ test("a zone's filter narrows its models by category", function()
     assertEquals(table.concat(sanitised.categories, ","), "TRACTORSM", "the server drops unknown categories")
 end)
 
+test("249: small-scale farming brings a zone no large tractor, unless its filter takes nothing else", function()
+    local specs = { AdvancedDamageSystem = true, drivable = true }
+    local world = setup({ models = {
+        { xml = "large.xml", category = "TRACTORSL", specs = specs, width = 2.8, length = 6 },
+        { xml = "small.xml", category = "TRACTORSS", specs = specs, width = 2.5, length = 5 },
+    } })
+    TheContractorFarmerFleet.getScale = function() return "small" end
+    local repairContracts = g_currentMission.TheContractor.RepairContracts
+    local zone = world:addZone({})
+    for _ = 1, 30 do
+        assertEquals(repairContracts:queueArrival(1, zone, 1, ADS_KIND.REPAIR, 1).xmlFilename, "small.xml")
+    end
+    local largeZone = world:addZone({ categories = { "TRACTORSL" } })
+    assertEquals(repairContracts:queueArrival(1, largeZone, 1, ADS_KIND.REPAIR, 1).xmlFilename, "large.xml")
+end)
+
 test("severity is 20% 1, 30% 2, 50% 3", function()
     setup()
     local pick = TheContractorRepairContracts.pickSeverity

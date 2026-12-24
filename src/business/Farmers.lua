@@ -965,6 +965,7 @@ function TheContractorFarmers:retireFarmer(farmerId)
     successor.yardFarmlandId = farmer.yardFarmlandId
     successor.targetAcres = farmer.targetAcres
     successor.machines = farmer.machines
+    successor.mediumRoll = farmer.mediumRoll
     successor.payHabit = TheContractorFarmers.rollPayHabit()
     successor.frugality = TheContractorQuotes.rollFrugality()
     TCLog.info("TheContractor: farmer #%d (%s) retired, farmer #%d (%s) takes over", farmer.id, farmer.name,
@@ -1198,6 +1199,8 @@ function TheContractorFarmers:loadFromXMLFile(xmlFile)
                 targetAcres = getXMLFloat(xmlFile, key .. "#targetAcres") or 0,
                 payHabit = getXMLString(xmlFile, key .. "#payHabit"),
                 frugality = getXMLString(xmlFile, key .. "#frugality"),
+                -- 249 (server): the roll for a second medium tractor.
+                mediumRoll = getXMLFloat(xmlFile, key .. "#mediumRoll"),
                 machines = TheContractorFarmers.loadMachines(xmlFile, key),
             }
             self.people[id] = person
@@ -1242,6 +1245,9 @@ function TheContractorFarmers:saveToXmlFile(xmlFile)
             end
             if person.frugality ~= nil then
                 setXMLString(xmlFile, key .. "#frugality", person.frugality)
+            end
+            if person.mediumRoll ~= nil then
+                setXMLFloat(xmlFile, key .. "#mediumRoll", person.mediumRoll)
             end
             if person.yardFarmlandId ~= nil then
                 setXMLInt(xmlFile, key .. "#yard", person.yardFarmlandId)

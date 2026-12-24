@@ -219,7 +219,8 @@ function TheContractorFieldBreakdowns.isWinter()
 end
 
 -- A model for a breakdown: a tractor, or now and then a harvester (never
--- in winter). Any ADS model 100's zones could get, whatever its size.
+-- in winter). Any ADS model 100's zones could get; 249: a tractor's size
+-- goes by the farming scale (FarmerFleet.pickArrivalTractor).
 function TheContractorFieldBreakdowns.pickModel(repairContracts, random)
     local zoneType = PlaceableTCRepairZone.ZONE_TYPE
     local tractors = repairContracts:getEligibleModels(zoneType.VEHICLE)
@@ -229,10 +230,7 @@ function TheContractorFieldBreakdowns.pickModel(repairContracts, random)
     if #harvesters > 0 and (#tractors == 0 or random() < TheContractorFieldBreakdowns.HARVESTER_SHARE) then
         list = harvesters
     end
-    if #list == 0 then
-        return nil
-    end
-    return list[math.floor(random() * #list) + 1] or list[#list]
+    return TheContractorFarmerFleet.pickArrivalTractor(list, random)
 end
 
 -- 121: one of the farmer's machines ADS can take and isn't out ({ machine,

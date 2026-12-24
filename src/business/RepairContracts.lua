@@ -936,7 +936,8 @@ function TheContractorRepairContracts:queueArrival(farmId, zone, bayIndex, kind,
     if #models == 0 then
         return nil
     end
-    local model = models[math.random(1, #models)]
+    -- 249: a tractor's size goes by the farming scale.
+    local model = TheContractorFarmerFleet.pickArrivalTractor(models, math.random)
     kind = kind or TheContractorRepairContracts.pickKind(math.random, TheContractorRepairContracts.canServiceParts())
     local isParts = kind == TheContractorRepairContracts.PARTS_KIND
     local entry = {
@@ -1487,7 +1488,7 @@ function TheContractorRepairContracts:retryArrival(entry, zone, reason)
         removeFrom(self.arrivals, entry)
         return
     end
-    entry.xmlFilename = models[math.random(1, #models)].xmlFilename
+    entry.xmlFilename = TheContractorFarmerFleet.pickArrivalTractor(models, math.random).xmlFilename
     entry.seed = TheContractorRepairContracts.rollSeed(math.random)
 end
 

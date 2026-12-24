@@ -11,12 +11,15 @@
 -- scenarios:
 --   every farmer: a small tractor, a medium tractor, a combine with a
 --     header that fits it, and a trailer;
---   about SECOND_SMALL_SHARE of them a second small tractor, rolled when
---     their first small tractor is made;
+--   249: more tractors by the farmingScale setting (SCALE_TRACTORS): a
+--     second small one, rolled when their first is made; a second medium
+--     one, by one roll kept on the farmer (mediumRoll);
 --   a farmer with a yard (108): a telehandler with a bale fork;
---   a farmer over LARGE_TRACTOR_ACRES who's also in the top
---     LARGE_TRACTOR_SHARE of farmers by acres (rounded up): a large tractor
---     as well. So a small map has one at most, and none if nobody's over.
+--   249: a large tractor as well for the scale's top largeShare of farmers
+--     by acres (rounded up) who are over its largeMinAcres, never one we'd
+--     pick over its maxLargePower. A tractor too big for the scale is
+--     changed (fitScale), at load and when the setting changes, but not
+--     one whose model a player chose;
 --   226: every farmer a cultivator and a seed drill; about PLOUGH_SHARE of
 --     them a plough, rolled once, when their first tillage kit is made;
 --     and a farmer with grass on a field of theirs (getGrassFarmerIds,
@@ -144,15 +147,40 @@ TheContractorFarmerFleet.IMPLEMENT_ROLES = {
 -- plants (potatoes, beet, cane) rather than drills.
 TheContractorFarmerFleet.NOT_SEED_DRILL_WORDS = { "PLANTER", "POTATO", "BEET", "CANE" }
 
-TheContractorFarmerFleet.SECOND_SMALL_SHARE = 0.5
 -- 226: the share of farmers with a plough.
 TheContractorFarmerFleet.PLOUGH_SHARE = 0.5
 -- 226: the tillage kit (every farmer's but the plough's share), and the
 -- grass kit a farmer with grass has.
 TheContractorFarmerFleet.TILLAGE_ROLES = { ROLE.CULTIVATOR, ROLE.SEED_DRILL, ROLE.PLOUGH }
 TheContractorFarmerFleet.GRASS_ROLES = { ROLE.MOWER, ROLE.TEDDER, ROLE.RAKE, ROLE.BALER }
-TheContractorFarmerFleet.LARGE_TRACTOR_ACRES = 50
-TheContractorFarmerFleet.LARGE_TRACTOR_SHARE = 0.1
+-- 249: the tractors by the farmingScale setting's key ("mixed" is shown as
+-- Standard). secondSmallShare, secondMediumShare: the share of farmers with
+-- two. largeShare, largeMinAcres: who has a large one (none at 0).
+-- maxLargePower: the most powerful large tractor we'd pick (hp, as it's
+-- bought), nil for any; it's never a limit on a player's own pick.
+-- arrivals: how often a repair arrival that's no farmer's own machine is
+-- each size (pickArrivalTractor).
+TheContractorFarmerFleet.SCALE_TRACTORS = {
+    small = {
+        secondSmallShare = 0.75, secondMediumShare = 0,
+        largeShare = 0, largeMinAcres = 0, maxLargePower = 400,
+        arrivals = { smallTractor = 60, mediumTractor = 40, largeTractor = 0 },
+    },
+    mixed = {
+        secondSmallShare = 0.5, secondMediumShare = 0.25,
+        largeShare = 0.1, largeMinAcres = 50, maxLargePower = 400,
+        arrivals = { smallTractor = 40, mediumTractor = 45, largeTractor = 15 },
+    },
+    large = {
+        secondSmallShare = 0, secondMediumShare = 0.5,
+        largeShare = 0.4, largeMinAcres = 0, maxLargePower = nil,
+        arrivals = { smallTractor = 15, mediumTractor = 40, largeTractor = 45 },
+    },
+}
+-- 249: how long (ms) the setting's left alone before the fleets follow it:
+-- stepping through its options passes over ones nobody wants, and the
+-- tractors they'd bring are never taken away.
+TheContractorFarmerFleet.SCALE_DELAY = 10000
 
 -- 229: ageing. Every machine has operating hours (as its HUD shows them)
 -- and an age in months, both ours, the server's, sent to clients. A record
@@ -616,17 +644,26 @@ function TheContractorFarmerFleet.getNeededPower(xmlFilename)
     return type(neededPower) == "number" and neededPower or nil
 end
 
--- 226: the power (hp) a farmer's implements may need: their medium
--- tractor's (the first, by id) as it's bought, or nil without one (no
--- limit).
+-- 226: the power (hp) a farmer's implements may need: their strongest
+-- medium tractor's (249: they can have two), or nil without one whose power
+-- the store gives (no limit).
 function TheContractorFarmerFleet.getPowerLimit(farmer)
-    local tractor = nil
+    local limit = nil
     for _, machine in ipairs(farmer ~= nil and farmer.machines or {}) do
-        if machine.role == ROLE.MEDIUM_TRACTOR and (tractor == nil or machine.id < tractor.id) then
-            tractor = machine
+        if machine.role == ROLE.MEDIUM_TRACTOR then
+            local power = TheContractorFarmerFleet.getModelPower(machine.xmlFilename)
+            if power ~= nil and (limit == nil or power > limit) then
+                limit = power
+            end
         end
     end
-    local storeItem = tractor ~= nil and g_storeManager ~= nil and g_storeManager:getItemByXMLFilename(tractor.xmlFilename) or
+    return limit
+end
+
+-- A store model's power (hp) as it's bought, or nil if the store doesn't
+-- say (or hasn't got it).
+function TheContractorFarmerFleet.getModelPower(xmlFilename)
+    local storeItem = xmlFilename ~= nil and g_storeManager ~= nil and g_storeManager:getItemByXMLFilename(xmlFilename) or
         nil
     if storeItem == nil then
         return nil
@@ -833,6 +870,7 @@ end
 function TheContractorFarmerFleet.clearCatalog()
     catalogCache = nil
     modelFileCache = {}
+    TheContractorFarmerFleet.scaleTimer = nil
 end
 
 local function pickFrom(list, random)
@@ -873,9 +911,123 @@ function TheContractorFarmerFleet.getRoleModels(catalog, role, farmer)
 end
 
 -- A model for a role standing alone (for a farmer: one that meets the
--- manifest for them), or nil.
+-- manifest for them and, 249, a large tractor that suits the scale), or nil.
 function TheContractorFarmerFleet.pickModel(catalog, role, random, farmer)
-    return pickFrom(TheContractorFarmerFleet.getRoleModels(catalog, role, farmer), random)
+    local models = TheContractorFarmerFleet.getRoleModels(catalog, role, farmer)
+    if farmer ~= nil and role == ROLE.LARGE_TRACTOR then
+        models = TheContractorFarmerFleet.limitPower(models, TheContractorFarmerFleet.getScaleTractors().maxLargePower)
+    end
+    return pickFrom(models, random)
+end
+
+-- The farming scale (249) ------------------------------------------------------------------
+
+function TheContractorFarmerFleet.getScale()
+    if TheContractorStaff ~= nil and TheContractorStaff.getFarmingScale ~= nil then
+        return TheContractorStaff.getFarmingScale()
+    end
+    return "mixed"
+end
+
+-- The setting's SCALE_TRACTORS entry.
+function TheContractorFarmerFleet.getScaleTractors()
+    local all = TheContractorFarmerFleet.SCALE_TRACTORS
+    return all[TheContractorFarmerFleet.getScale()] or all.mixed
+end
+
+-- The models of at most maxPower (nil: all of them). One whose power the
+-- store doesn't give is allowed. With none, the least powerful there is.
+function TheContractorFarmerFleet.limitPower(models, maxPower)
+    if maxPower == nil then
+        return models
+    end
+    local allowed, least, leastPower = {}, nil, nil
+    for _, model in ipairs(models) do
+        local power = TheContractorFarmerFleet.getModelPower(model.xmlFilename)
+        if power == nil or power <= maxPower then
+            table.insert(allowed, model)
+        elseif leastPower == nil or power < leastPower then
+            least, leastPower = model, power
+        end
+    end
+    if #allowed == 0 and least ~= nil then
+        return { least }
+    end
+    return allowed
+end
+
+-- A tractor for a repair arrival that's no farmer's own (a repair zone's,
+-- 100, or a field breakdown's, 101), from the models it could be: a size by
+-- the scale's weights, among those the models have, then one of that size
+-- the scale allows. A size that never comes is still picked when there's no
+-- other (a zone's filter wins). Models that aren't tractors (a harvester
+-- zone's) are picked evenly. nil with no models.
+function TheContractorFarmerFleet.pickArrivalTractor(models, random)
+    local F = TheContractorFarmerFleet
+    local bySize = {}
+    for _, model in ipairs(models) do
+        local role = F.TRACTOR_ROLES[model.categoryName]
+        if role == nil then
+            return pickFrom(models, random)
+        end
+        bySize[role] = bySize[role] or {}
+        table.insert(bySize[role], model)
+    end
+    local scale = F.getScaleTractors()
+    local sizes, total = {}, 0
+    for _, role in ipairs({ ROLE.SMALL_TRACTOR, ROLE.MEDIUM_TRACTOR, ROLE.LARGE_TRACTOR }) do
+        if bySize[role] ~= nil then
+            table.insert(sizes, role)
+            total = total + scale.arrivals[role]
+        end
+    end
+    local picked = sizes[#sizes]
+    if total > 0 then
+        local roll = random() * total
+        for _, role in ipairs(sizes) do
+            local weight = scale.arrivals[role]
+            if weight > 0 then
+                picked = role
+                if roll < weight then
+                    break
+                end
+                roll = roll - weight
+            end
+        end
+    end
+    local candidates = bySize[picked] or {}
+    if picked == ROLE.LARGE_TRACTOR then
+        candidates = F.limitPower(candidates, scale.maxLargePower)
+    end
+    return pickFrom(candidates, random)
+end
+
+-- Server: the settings may have changed (TCSettingsEvent). The fleets
+-- follow a new scale once it's been left alone for SCALE_DELAY (update).
+function TheContractorFarmerFleet.onSettingsChanged()
+    local farmers = g_currentMission.TheContractor.Farmers
+    if farmers == nil or farmers.fleetScale == nil then
+        -- No fleets yet: setUp makes them to the scale it finds.
+        return
+    end
+    TheContractorFarmerFleet.scaleTimer = farmers.fleetScale ~= TheContractorFarmerFleet.getScale() and
+        TheContractorFarmerFleet.SCALE_DELAY or nil
+end
+
+function TheContractorFarmerFleet.update(dt)
+    local F = TheContractorFarmerFleet
+    if F.scaleTimer == nil then
+        return
+    end
+    F.scaleTimer = F.scaleTimer - dt
+    if F.scaleTimer > 0 then
+        return
+    end
+    F.scaleTimer = nil
+    local count = F.ensureAll()
+    TCLog.info("TheContractor: farmers' tractors now follow %s farming: %d machine(s) added or changed", F.getScale(),
+        count)
+    g_currentMission.TheContractor.Farmers:onFleetChanged()
 end
 
 function TheContractorFarmerFleet.pickAttachmentModel(catalog, parentXml, random)
@@ -884,10 +1036,11 @@ end
 
 -- The recipe ------------------------------------------------------------------------------
 
--- The ids of the farmers who get a large tractor: the top
--- LARGE_TRACTOR_SHARE by acres (rounded up, ties by id) who are over
--- LARGE_TRACTOR_ACRES. A set.
+-- The ids of the farmers who get a large tractor: the scale's top
+-- largeShare by acres (rounded up, ties by id) who are over its
+-- largeMinAcres. A set.
 function TheContractorFarmerFleet.getLargeTractorFarmerIds(farmers, land)
+    local scale = TheContractorFarmerFleet.getScaleTractors()
     local ranked = {}
     for _, farmer in ipairs(farmers) do
         table.insert(ranked, { id = farmer.id, acres = TheContractorFarmers.getAcres(farmer, land) })
@@ -899,9 +1052,9 @@ function TheContractorFarmerFleet.getLargeTractorFarmerIds(farmers, land)
         return a.id < b.id
     end)
     local ids = {}
-    local count = math.ceil(#ranked * TheContractorFarmerFleet.LARGE_TRACTOR_SHARE)
+    local count = math.ceil(#ranked * scale.largeShare)
     for i = 1, math.min(count, #ranked) do
-        if ranked[i].acres > TheContractorFarmerFleet.LARGE_TRACTOR_ACRES then
+        if ranked[i].acres > scale.largeMinAcres then
             ids[ranked[i].id] = true
         end
     end
@@ -911,13 +1064,17 @@ end
 -- How many of each role standing alone a farmer should have: role -> count.
 -- A second small tractor is rolled only when there's no small one yet, so
 -- it's rolled once. 226: likewise the plough, rolled only while the farmer
--- has no tillage kit at all. hasGrass: a field of theirs has grass.
+-- has no tillage kit at all. 249: a second medium tractor goes by one roll
+-- kept on the farmer, so moving up a scale brings it to those the new share
+-- takes in and nothing's rolled twice. hasGrass: a field of theirs has grass.
 function TheContractorFarmerFleet.getWantedCounts(farmer, isLarge, random, hasGrass)
     local F = TheContractorFarmerFleet
+    local scale = F.getScaleTractors()
     local smallCount = #F.getMachinesByRole(farmer, ROLE.SMALL_TRACTOR)
     if smallCount == 0 then
-        smallCount = random() < F.SECOND_SMALL_SHARE and 2 or 1
+        smallCount = random() < scale.secondSmallShare and 2 or 1
     end
+    farmer.mediumRoll = farmer.mediumRoll or random()
     local ploughCount = #F.getMachinesByRole(farmer, ROLE.PLOUGH)
     if ploughCount == 0 and #F.getMachinesByRole(farmer, ROLE.CULTIVATOR) == 0 and
             #F.getMachinesByRole(farmer, ROLE.SEED_DRILL) == 0 then
@@ -925,7 +1082,7 @@ function TheContractorFarmerFleet.getWantedCounts(farmer, isLarge, random, hasGr
     end
     local wanted = {
         [ROLE.SMALL_TRACTOR] = smallCount,
-        [ROLE.MEDIUM_TRACTOR] = 1,
+        [ROLE.MEDIUM_TRACTOR] = farmer.mediumRoll < scale.secondMediumShare and 2 or 1,
         [ROLE.LARGE_TRACTOR] = isLarge and 1 or 0,
         [ROLE.COMBINE] = 1,
         [ROLE.TRAILER] = 1,
@@ -1048,6 +1205,42 @@ function TheContractorFarmerFleet.enforceManifest(farmer, catalog, random, isOut
     return changed
 end
 
+-- 249: each large tractor too big for the scale becomes one that suits it,
+-- under the same id, as 122's edit makes it: a model within the power
+-- limit, or a medium tractor where nobody has a large one. Left as it is: a
+-- model a player chose, a machine that's out (until next time) and a model
+-- the store hasn't got. Its hours are the caller's to give (ensureAge).
+-- Returns how many were changed.
+function TheContractorFarmerFleet.fitScale(farmer, catalog, random, isOut)
+    local F = TheContractorFarmerFleet
+    local scale = F.getScaleTractors()
+    local changed = 0
+    for _, machine in ipairs(F.getMachinesByRole(farmer, ROLE.LARGE_TRACTOR)) do
+        if not machine.edited and g_storeManager:getItemByXMLFilename(machine.xmlFilename) ~= nil and
+                (isOut == nil or not isOut(farmer, machine)) then
+            local role, model = machine.role, nil
+            if scale.largeShare <= 0 then
+                role = ROLE.MEDIUM_TRACTOR
+                model = F.pickModel(catalog, role, random, farmer)
+            else
+                local power = F.getModelPower(machine.xmlFilename)
+                if scale.maxLargePower ~= nil and power ~= nil and power > scale.maxLargePower then
+                    model = F.pickModel(catalog, role, random, farmer)
+                end
+            end
+            if model ~= nil and model.xmlFilename ~= machine.xmlFilename then
+                TCLog.info("TheContractor: farmer #%d's %s (machine %d) is too big for %s farming: %s -> %s (%s)",
+                    farmer.id, tostring(machine.role), machine.id, F.getScale(), machine.xmlFilename, model.xmlFilename,
+                    role)
+                machine.role = role
+                F.applyEdit(farmer, machine, model.xmlFilename, catalog, random)
+                changed = changed + 1
+            end
+        end
+    end
+    return changed
+end
+
 -- Brings one farmer's fleet up to the recipe and the manifest, adding only
 -- what's missing, and gives every machine hours and an age (229's
 -- ensureAge). hasGrass (226): a field of theirs has grass. Returns how many
@@ -1055,7 +1248,9 @@ end
 function TheContractorFarmerFleet.ensureFleet(farmer, catalog, isLarge, acres, random, isOut, hasGrass)
     farmer.machines = farmer.machines or {}
     TheContractorFarmerFleet.assignOldRoles(farmer)
-    local changed = TheContractorFarmerFleet.enforceManifest(farmer, catalog, random, isOut)
+    -- 249: first, as an implement's held to the medium tractors' power.
+    local changed = TheContractorFarmerFleet.fitScale(farmer, catalog, random, isOut)
+    changed = changed + TheContractorFarmerFleet.enforceManifest(farmer, catalog, random, isOut)
     local added = 0
     local wanted = TheContractorFarmerFleet.getWantedCounts(farmer, isLarge, random, hasGrass)
     -- ROLE_ORDER has the tractors first, so the medium tractor an
@@ -1134,6 +1329,7 @@ function TheContractorFarmerFleet.ensureAll()
         return 0
     end
     local farmers = tc.Farmers:getFarmers()
+    tc.Farmers.fleetScale = TheContractorFarmerFleet.getScale()
     local added, changed = TheContractorFarmerFleet.ensureFleets(farmers,
         TheContractorFarmers.getLand(), TheContractorFarmerFleet.buildCatalog(), math.random,
         TheContractorFarmerFleet.isAnyOut, TheContractorFarmerFleet.getGrassFarmerIds(farmers))
@@ -1432,8 +1628,14 @@ function TheContractorFarmerFleet.onMonthPassed()
     local land = TheContractorFarmers.getLand()
     local catalog = F.buildCatalog()
     for _, farmer in ipairs(tc.Farmers:getFarmers()) do
-        local replaced = F.ageFleet(farmer, period, TheContractorFarmers.getAcres(farmer, land), catalog, math.random,
-            F.isAnyOut)
+        local acres = TheContractorFarmers.getAcres(farmer, land)
+        -- 249: one too big for the scale that was out when the rest changed.
+        if F.fitScale(farmer, catalog, math.random, F.isAnyOut) > 0 then
+            for _, machine in ipairs(farmer.machines) do
+                F.ensureAge(machine, acres, math.random)
+            end
+        end
+        local replaced = F.ageFleet(farmer, period, acres, catalog, math.random, F.isAnyOut)
         for _, entry in ipairs(replaced) do
             TCLog.info("TheContractor: farmer #%d replaced their %s (machine %d): %s -> %s, %s (%.1f h)", farmer.id,
                 tostring(entry.machine.role), entry.machine.id, entry.oldXmlFilename, entry.machine.xmlFilename,

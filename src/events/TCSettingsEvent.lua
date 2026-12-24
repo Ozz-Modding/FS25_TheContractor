@@ -36,6 +36,8 @@ function TCSettingsEvent:run(connection)
     if not connection:getIsServer() then
         if TheContractorSettings.getCanConnectionChange(connection) then
             settings:applyValues(self.values)
+            -- 249: farmers' tractors go by the farming scale.
+            TheContractorFarmerFleet.onSettingsChanged()
             g_server:broadcastEvent(TCSettingsEvent.new(), false, connection)
         else
             connection:sendEvent(TCSettingsEvent.new())

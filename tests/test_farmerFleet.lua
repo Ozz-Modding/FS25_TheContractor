@@ -978,8 +978,11 @@ test("226: nothing needs more power than the medium tractor; an auction's lots a
     -- A weaker medium tractor: what it can't pull becomes what it can.
     local weak = world:addItem("weakMedium.xml", "TRACTORSM", DRIVES)
     weak.specs.power = 110
-    local medium = TheContractorFarmerFleet.getMachinesByRole(farmer, "mediumTractor")[1]
-    medium.xmlFilename = "weakMedium.xml"
+    local mediums = TheContractorFarmerFleet.getMachinesByRole(farmer, "mediumTractor")
+    assertEquals(#mediums, 2)
+    mediums[1].xmlFilename = "weakMedium.xml"
+    assertEquals(TheContractorFarmerFleet.getPowerLimit(farmer), 150, "249: the stronger of the two pulls them")
+    mediums[2].xmlFilename = "weakMedium.xml"
     TheContractorFarmerFleet.clearCatalog()
     catalog = TheContractorFarmerFleet.buildCatalog()
     local drill = TheContractorFarmerFleet.getMachinesByRole(farmer, "seedDrill")[1]
@@ -1044,9 +1047,12 @@ test("226: a farm swapping a medium tractor for a weaker one changes the impleme
     local cultivator = F.getMachinesByRole(world.farmer, "cultivator")[1]
     assertEquals(cultivator.xmlFilename, "bigCultivator.xml")
 
-    local medium = F.getMachinesByRole(world.farmer, "mediumTractor")[1]
+    local mediums = F.getMachinesByRole(world.farmer, "mediumTractor")
+    assertEquals(#mediums, 2)
+    assertEquals(F.editMachine(1, 1, mediums[1].id, "weakMedium.xml"), nil)
+    assertEquals(cultivator.xmlFilename, "bigCultivator.xml", "249: the stronger one still pulls it")
     world.events = {}
-    assertEquals(F.editMachine(1, 1, medium.id, "weakMedium.xml"), nil)
+    assertEquals(F.editMachine(1, 1, mediums[2].id, "weakMedium.xml"), nil)
     assertEquals(cultivator.xmlFilename, "smallCultivator.xml", "changed with it")
     assertEquals(world.events[1].personId, 1, "the clients are sent the fleet")
 end)
@@ -1368,4 +1374,205 @@ test("229: a month's end ages every fleet and sends them all", function()
     assertEquals(#world.events, 1)
     assertEquals(world.events[1].personId, 1)
     assertEquals(table.concat(world.fleetChanges, ","), "1")
+end)
+
+-- The farming scale (249) -------------------------------------------------------------------
+
+-- addStore's, with two large tractors: a sensible one and a giant.
+local function setupScale(scale)
+    local world = setup()
+    addStore(world)
+    for _, item in ipairs(world.items) do
+        if item.xmlFilename == "large.xml" then
+            item.specs.power = 350
+        end
+    end
+    world:addItem("giant.xml", "TRACTORSL", DRIVES).specs.power = 484
+    world.scale = scale
+    TheContractorStaff = { getFarmingScale = function() return world.scale end }
+    return world, TheContractorFarmerFleet, TheContractorFarmerFleet.buildCatalog()
+end
+
+local function addFarmers(world, count, acres)
+    local farmers = {}
+    for id = 1, count do
+        table.insert(farmers, world:addFarmer(id, acres))
+    end
+    return farmers
+end
+
+local function countLarge(farmers)
+    local count = 0
+    for _, farmer in ipairs(farmers) do
+        count = count + (countRoles(farmer).largeTractor or 0)
+    end
+    return count
+end
+
+test("249: each scale's tractors", function()
+    -- A roll of 0 meets every share over 0.
+    for scale, expected in pairs({
+        small = { small = 2, medium = 1, large = 0 },
+        mixed = { small = 2, medium = 2, large = 1 },
+        large = { small = 1, medium = 2, large = 4 },
+    }) do
+        local world, F, catalog = setupScale(scale)
+        local farmers = addFarmers(world, 10, 60)
+        F.ensureFleets(farmers, world.land, catalog, always(0))
+        local counts = countRoles(farmers[10])
+        assertEquals(counts.smallTractor, expected.small, scale)
+        assertEquals(counts.mediumTractor, expected.medium, scale)
+        assertEquals(countLarge(farmers), expected.large, scale)
+        assertEquals(F.ensureFleets(farmers, world.land, catalog, always(0)), 0, "made once")
+    end
+end)
+
+test("249: large scale has no minimum acres, standard has", function()
+    local world, F = setupScale("mixed")
+    local farmers = addFarmers(world, 10, 30)
+    assertEquals(next(F.getLargeTractorFarmerIds(farmers, world.land)), nil)
+    world.scale = "large"
+    assertTrue(F.getLargeTractorFarmerIds(farmers, world.land)[4])
+end)
+
+test("249: our own pick is held to the scale's power, a player's isn't", function()
+    local world, F, catalog = setupScale("mixed")
+    local farmer = addFarmers(world, 1, 60)[1]
+    -- giant.xml sorts first, so an even pick at 0 would take it.
+    assertEquals(F.pickModel(catalog, "largeTractor", always(0), farmer).xmlFilename, "large.xml")
+    assertEquals(xmlList(F.getRoleModels(catalog, "largeTractor", farmer)), "giant.xml,large.xml", "offered in an edit")
+    world.scale = "large"
+    assertEquals(F.pickModel(catalog, "largeTractor", always(0), farmer).xmlFilename, "giant.xml")
+end)
+
+test("249: with only giants in the store, the least of them", function()
+    local world, F = setupScale("mixed")
+    world:addItem("monster.xml", "TRACTORSL", DRIVES).specs.power = 800
+    local models = F.limitPower({ { xmlFilename = "monster.xml" }, { xmlFilename = "giant.xml" } }, 400)
+    assertEquals(xmlList(models), "giant.xml")
+end)
+
+test("249: a tractor too big for the scale is changed under its id, unless it's out or a player's choice", function()
+    local world, F, catalog = setupScale("mixed")
+    local function giant(id, edited)
+        return { id = id, role = "largeTractor", xmlFilename = "giant.xml", seed = 5, hours = 9, ageMonths = 10,
+            edited = edited, fitted = { battery = 3 } }
+    end
+    local farmer = world:addFarmer(1, 40, nil, { giant(1), giant(2, true), giant(3) })
+    local function isOut(_, machine) return machine.id == 3 end
+
+    F.ensureFleets({ farmer }, world.land, catalog, always(0.9), isOut)
+    assertEquals(F.getMachine(farmer, 1).xmlFilename, "large.xml")
+    assertEquals(F.getMachine(farmer, 1).role, "largeTractor")
+    assertEquals(next(F.getMachine(farmer, 1).fitted), nil, "a new machine")
+    assertTrue(F.getMachine(farmer, 1).ageMonths ~= nil)
+    assertEquals(F.getMachine(farmer, 2).xmlFilename, "giant.xml", "a player chose it")
+    assertEquals(F.getMachine(farmer, 3).xmlFilename, "giant.xml", "it's out")
+
+    -- Small-scale: a medium tractor, once it's home.
+    world.scale = "small"
+    F.ensureFleets({ farmer }, world.land, catalog, always(0.9))
+    assertEquals(F.getMachine(farmer, 1).role, "mediumTractor")
+    assertEquals(F.getMachine(farmer, 1).xmlFilename, "medium.xml")
+    assertEquals(F.getMachine(farmer, 3).role, "mediumTractor")
+    assertEquals(F.getMachine(farmer, 2).role, "largeTractor", "still the player's")
+    assertEquals(F.ensureFleets({ farmer }, world.land, catalog, always(0.9)), 0, "settled")
+end)
+
+test("249: a second medium tractor goes by one roll, so only a move up brings it", function()
+    local world, F, catalog = setupScale("mixed")
+    local farmer = world:addFarmer(1, 40)
+    F.ensureFleets({ farmer }, world.land, catalog, always(0.4))
+    assertEquals(countRoles(farmer).mediumTractor, 1, "0.4 is over 25%")
+    F.ensureFleets({ farmer }, world.land, catalog, always(0))
+    assertEquals(countRoles(farmer).mediumTractor, 1, "never rolled again")
+    world.scale = "large"
+    F.ensureFleets({ farmer }, world.land, catalog, always(0.9))
+    assertEquals(countRoles(farmer).mediumTractor, 2, "0.4 is under 50%")
+    world.scale = "mixed"
+    F.ensureFleets({ farmer }, world.land, catalog, always(0.9))
+    assertEquals(countRoles(farmer).mediumTractor, 2, "and it isn't taken away")
+end)
+
+test("249: arrivals go by the scale's weights, and a filter wins", function()
+    local world, F = setupScale("small")
+    local small = { xmlFilename = "small.xml", categoryName = "TRACTORSS" }
+    local medium = { xmlFilename = "medium.xml", categoryName = "TRACTORSM" }
+    local large = { xmlFilename = "large.xml", categoryName = "TRACTORSL" }
+    local giant = { xmlFilename = "giant.xml", categoryName = "TRACTORSL" }
+    local all = { giant, large, medium, small }
+    local function pick(models, roll) return F.pickArrivalTractor(models, always(roll)) end
+
+    assertEquals(pick(all, 0.59), small)
+    assertEquals(pick(all, 0.61), medium)
+    assertEquals(pick(all, 0.999), medium, "never a large one")
+    assertEquals(pick({ giant, large }, 0), large, "a large-only bay, still held to the power")
+    assertEquals(pick({ giant }, 0), giant, "nothing else fits")
+
+    world.scale = "mixed"
+    assertEquals(pick(all, 0.39), small)
+    assertEquals(pick(all, 0.84), medium)
+    assertEquals(pick(all, 0.86), large)
+    assertEquals(pick({ medium, large }, 0.74), medium, "45 to 15 without the small ones")
+    assertEquals(pick({ medium, large }, 0.76), large)
+
+    world.scale = "large"
+    assertEquals(pick(all, 0.14), small)
+    assertEquals(pick(all, 0.56), large)
+    assertEquals(pick({ giant }, 0.56), giant)
+
+    local harvesters = { { categoryName = "HARVESTERS" }, { categoryName = "HARVESTERS" } }
+    assertEquals(pick(harvesters, 0.6), harvesters[2], "evenly")
+    assertEquals(pick({}, 0.5), nil)
+end)
+
+test("249: the fleets follow a changed setting once it's left alone, server only", function()
+    local world, F = setupScale("mixed")
+    local farmers = { getFarmers = function() return {} end, hasGenerated = function() return true end,
+        onFleetChanged = function() world.notified = true end }
+    g_currentMission.TheContractor.Farmers = farmers
+    g_currentMission.getIsServer = function() return true end
+    TheContractorFarmers.getLand = function() return world.land end
+
+    world.scale = "large"
+    F.onSettingsChanged()
+    F.update(60000)
+    assertEquals(farmers.fleetScale, nil, "no fleets yet: nothing to change")
+
+    F.ensureAll()
+    assertEquals(farmers.fleetScale, "large")
+    world.scale = "mixed"
+    F.onSettingsChanged()
+    F.update(F.SCALE_DELAY - 1)
+    assertEquals(farmers.fleetScale, "large", "not yet")
+    world.scale = "small"
+    F.onSettingsChanged()
+    F.update(F.SCALE_DELAY - 1)
+    assertEquals(farmers.fleetScale, "large", "the wait starts again")
+    F.update(1)
+    assertEquals(farmers.fleetScale, "small", "past the one stepped over")
+    assertTrue(world.notified)
+
+    -- Changed and changed back: nothing happens.
+    world.scale = "large"
+    F.onSettingsChanged()
+    world.scale = "small"
+    F.onSettingsChanged()
+    assertEquals(F.scaleTimer, nil)
+end)
+
+test("249: the medium tractor's roll is saved", function()
+    local world = setupScale("mixed")
+    TCWorkerAppearance = { writeXML = function() end, readXML = function() end }
+    local farmers = TheContractorFarmers.new()
+    farmers.officialId = 99
+    farmers.people[99] = { id = 99, name = "Official", gender = "male", isOfficial = true, farmlandIds = {} }
+    local farmer = world:addFarmer(1, 40)
+    farmer.gender, farmer.targetAcres, farmer.mediumRoll = "male", 50, 0.375
+    farmers.people[1] = farmer
+    local xmlFile = {}
+    farmers:saveToXmlFile(xmlFile)
+    local loaded = TheContractorFarmers.new()
+    loaded:loadFromXMLFile(xmlFile)
+    assertNear(loaded.people[1].mediumRoll, 0.375, 0.0001)
 end)
