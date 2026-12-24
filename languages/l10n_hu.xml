@@ -19,6 +19,8 @@
 		<text name="tc_toolTip_adsFieldMargin" text="A szokásos árrésed az Advanced Damage System kinti, táblán történt meghibásodásain, a legolcsóbb javítás munkadíján felül. Az önköltségi áron számolt alkatrészekkel és az alkatrészenkénti fix szállítási díjjal együtt ez adja a piaci árat, amelyből az árajánlataid indulnak." />
 		<text name="tc_setting_farmerRetirements" text="Gazdák nyugdíjba vonulása" />
 		<text name="tc_toolTip_farmerRetirements" text="Be: időnként egy gazda nyugdíjba vonul, és egy új személy veszi át a gazdaságát, a földjével, udvarával, gépeivel és a nyitott álláslehetőségeivel együtt, fele arányban a régi gazdával. Az átnevezett vagy szerkesztett gazdák is nyugdíjba vonulhatnak, és végleg lecserélik őket. Ki: a gazdák soha nem mennek nyugdíjba egyedül." />
+		<text name="tc_setting_farmersWorkFields" text="A gazdák a földjeiken dolgoznak" />
+		<text name="tc_toolTip_farmersWorkFields" text="Nappal láthatod, ahogy a környék gazdái a saját földjeiken dolgoznak, egyszerre csak egy. Azt a munkát végzik el, amit visszautasítottál, vagy amit nem ajánlottak fel neked. Kapcsold ki, ha a géped nehezen bírja." />
 		<text name="tc_setting_staffBreaks" text="Személyzeti szünetek" />
 		<text name="tc_toolTip_staffBreaks" text="Be: a személyzet 15 perces délelőtti, 30 perces ebéd- és 15 perces délutáni szünetet tart. Csak ebéd: csak az ebéd. Ki: egyáltalán nincsenek szünetek. A szünet, ami nincs, soha nem marad ki, így nem kerül morálba. Egy már folyamatban lévő szünet is lejár." />
 		<text name="tc_setting_staffBreaks_all" text="Be" />
@@ -657,6 +659,10 @@
 		<text name="tc_fleet_role_plough" text="Eke" />
 		<text name="tc_fleet_role_cultivator" text="Kultivátor" />
 		<text name="tc_fleet_role_seedDrill" text="Vetőgép" />
+		<text name="tc_fleet_role_sprayer" text="Permetező" />
+		<text name="tc_fleet_role_spreader" text="Műtrágyaszóró" />
+		<text name="tc_fleet_role_weeder" text="Gyomfésű" />
+		<text name="tc_fleet_role_roller" text="Henger" />
 		<text name="tc_people_detailMachines" text="Gépek"/>
 		<text name="tc_people_detailGoodwill" text="Jóindulat"/>
 		<text name="tc_fleetDialog_title" text="%s gépei"/>
@@ -3167,6 +3173,8 @@
 		<text name="tc_help_farmerMachines_2" text="A gazdálkodó gépeinél az Emberek fülön módosíthatja az egyes gépek modelljét. Az új modell egy új gép, néhány üzemórával." />
 		<text name="tc_help_farmerMachines_3_title" text="Hol láthatod őket?" />
 		<text name="tc_help_farmerMachines_3" text="Egy gazda gépe lerobban, alkatrészt kell beszerelni, kifogy a gázolajból, vagy kölcsönadják neked egy munkához a kertjében. Amíg az egyik kint van, senki más nem kérheti." />
+		<text name="tc_help_farmerMachines_5_title" text="Munka a saját földjeiken" />
+		<text name="tc_help_farmerMachines_5" text="Nappal láthatsz egy gazdát, ahogy a saját földjén dolgozik, a vetéstől és permetezéstől az aratásig, egyszerre csak egyet. Először azokat az ajánlatokat végzik el, amelyeket visszautasítottál vagy lejárni hagytál, aztán más munkát, amit nem ajánlottak fel neked. A termés az övék, és a gépeikbe nem ülhetsz be. A gazdák a földjeiken dolgoznak beállítással kikapcsolható." />
 		<text name="tc_help_farmerMachines_4_title" text="Kopás és csere"/>
 		<text name="tc_help_farmerMachines_4" text="Gépeik azokban a hónapokban gyűjtenek üzemórát, amikor dolgoznak (a traktorok egész évben, a kombájn aratáskor, a talajművelő és gyepgépek a szezonjukban), és minden hónapban öregszenek. Ha egy gép elhasználódik, a gazdálkodó újra vagy használtra cseréli, ugyanarra a modellre, ha azt ön választotta. A Gépek mutatja mindegyik üzemóráját és korát."/>
 		<text name="tc_help_yardJobs_title" text="Gazdálkodó segítése" />

@@ -19,6 +19,8 @@
 		<text name="tc_toolTip_adsFieldMargin" text="Uw gebruikelijke marge op pech met Advanced Damage System buiten op het veld, bovenop de arbeid van de goedkoopste reparatie. Met de onderdelen tegen kostprijs en vaste bezorgkosten per onderdeel vormt die de marktprijs, waar uw offertes van uitgaan." />
 		<text name="tc_setting_farmerRetirements" text="Pensioen van boeren" />
 		<text name="tc_toolTip_farmerRetirements" text="Aan: zo nu en dan gaat een boer met pensioen en neemt een nieuwe persoon zijn boerderij over, inclusief land, erf, machines en uw openstaande opdrachten, tegen de helft van uw relatie met de oude boer. Boeren die u hernoemd of bewerkt heeft, kunnen ook met pensioen gaan en worden definitief vervangen. Uit: boeren gaan nooit uit zichzelf met pensioen." />
+		<text name="tc_setting_farmersWorkFields" text="Boeren bewerken hun velden" />
+		<text name="tc_toolTip_farmersWorkFields" text="Zie overdag de boeren uit de buurt op hun eigen velden werken, één tegelijk. Ze doen werk dat je hebt afgewezen of dat je niet is aangeboden. Zet het uit als je computer het zwaar heeft." />
 		<text name="tc_setting_staffBreaks" text="Personeelspauzes" />
 		<text name="tc_toolTip_staffBreaks" text="Aan: personeel neemt een pauze van 15 minuten 's ochtends, een lunchpauze van 30 minuten en een pauze van 15 minuten 's middags. Alleen lunch: alleen de lunch. Uit: helemaal geen pauzes. Een pauze die is uitgeschakeld, wordt nooit gemist, dus het kost geen moraal. Een pauze die al is begonnen, loopt gewoon door." />
 		<text name="tc_setting_staffBreaks_all" text="Aan" />
@@ -657,6 +659,10 @@
 		<text name="tc_fleet_role_plough" text="Ploeg" />
 		<text name="tc_fleet_role_cultivator" text="Cultivator" />
 		<text name="tc_fleet_role_seedDrill" text="Zaaimachine" />
+		<text name="tc_fleet_role_sprayer" text="Veldspuit" />
+		<text name="tc_fleet_role_spreader" text="Kunstmeststrooier" />
+		<text name="tc_fleet_role_weeder" text="Wiedeg" />
+		<text name="tc_fleet_role_roller" text="Rol" />
 		<text name="tc_people_detailMachines" text="Machines"/>
 		<text name="tc_people_detailGoodwill" text="Goodwill"/>
 		<text name="tc_fleetDialog_title" text="Machines van %s"/>
@@ -3167,6 +3173,8 @@
 		<text name="tc_help_farmerMachines_2" text="Via het tabblad 'Personen' bij de machines van een boer kun je het model van elk van zijn machines wijzigen. Een nieuw model is een nieuwe machine, met een paar draaiuren." />
 		<text name="tc_help_farmerMachines_3_title" text="Waar je ze zult zien" />
 		<text name="tc_help_farmerMachines_3" text="Een machine van een boer gaat kapot, heeft een onderdeel nodig, is zonder diesel of wordt aan je uitgeleend voor een klus op zijn erf. Zolang er een machine in gebruik is, kan niemand anders erom vragen." />
+		<text name="tc_help_farmerMachines_5_title" text="Werk op hun eigen velden" />
+		<text name="tc_help_farmerMachines_5" text="Overdag kun je een boer op een eigen veld aan het werk zien, van zaaien en spuiten tot oogsten, één tegelijk. Ze beginnen met aanbiedingen die je hebt afgewezen of laten verlopen, en doen daarna ander werk dat je niet is aangeboden. De oogst is van hen, en je kunt niet in hun machines stappen. De instelling Boeren bewerken hun velden zet het uit." />
 		<text name="tc_help_farmerMachines_4_title" text="Slijtage en vervanging"/>
 		<text name="tc_help_farmerMachines_4" text="Hun machines maken draaiuren in de maanden dat ze werken (trekkers het hele jaar, de combine in de oogst, grondbewerkings- en grasmachines in hun seizoen) en worden elke maand ouder. Is een machine versleten, dan vervangt de boer hem door een nieuwe of gebruikte, hetzelfde model als jij het koos. Machines toont de draaiuren en leeftijd van elke machine."/>
 		<text name="tc_help_yardJobs_title" text="Een boer helpen" />

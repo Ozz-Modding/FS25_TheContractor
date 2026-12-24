@@ -19,6 +19,8 @@
 		<text name="tc_toolTip_adsFieldMargin" text="Il tuo margine abituale sui guasti Advanced Damage System nei campi, oltre alla manodopera della riparazione più economica. Con i ricambi a prezzo di costo e una spesa fissa di consegna per ciascuno, forma il prezzo di mercato, da cui partono i tuoi preventivi." />
 		<text name="tc_setting_farmerRetirements" text="Pensionamenti degli agricoltori" />
 		<text name="tc_toolTip_farmerRetirements" text="Attivato: di tanto in tanto un agricoltore va in pensione e una nuova persona prende in gestione la sua fattoria, con i suoi terreni, il cortile, i macchinari e i tuoi incarichi disponibili, a metà del tuo livello di relazione con il vecchio agricoltore. Anche gli agricoltori che hai rinominato o modificato possono andare in pensione e vengono sostituiti definitivamente. Disattivato: gli agricoltori non vanno mai in pensione di propria iniziativa." />
+		<text name="tc_setting_farmersWorkFields" text="Gli agricoltori lavorano i loro campi" />
+		<text name="tc_toolTip_farmersWorkFields" text="Di giorno vedi gli agricoltori della zona lavorare i propri campi, uno alla volta. Fanno i lavori che hai rifiutato o che non ti sono stati offerti. Disattivalo se il tuo computer fatica." />
 		<text name="tc_setting_staffBreaks" text="Pause del personale" />
 		<text name="tc_toolTip_staffBreaks" text="Attivato: il personale fa una pausa di 15 minuti al mattino, una pausa pranzo di 30 minuti e una pausa pomeridiana di 15 minuti. Solo pausa pranzo: solo la pausa pranzo. Disattivato: nessuna pausa. Una pausa non viene mai persa, quindi non incide sul morale. Una pausa già in corso continua il suo corso." />
 		<text name="tc_setting_staffBreaks_all" text="Sì" />
@@ -657,6 +659,10 @@
 		<text name="tc_fleet_role_plough" text="Aratro" />
 		<text name="tc_fleet_role_cultivator" text="Coltivatore" />
 		<text name="tc_fleet_role_seedDrill" text="Seminatrice" />
+		<text name="tc_fleet_role_sprayer" text="Irroratrice" />
+		<text name="tc_fleet_role_spreader" text="Spandiconcime" />
+		<text name="tc_fleet_role_weeder" text="Sarchiatrice" />
+		<text name="tc_fleet_role_roller" text="Rullo" />
 		<text name="tc_people_detailMachines" text="Macchine"/>
 		<text name="tc_people_detailGoodwill" text="Benevolenza"/>
 		<text name="tc_fleetDialog_title" text="Macchine di %s"/>
@@ -3167,6 +3173,8 @@
 		<text name="tc_help_farmerMachines_2" text="Nella scheda Persone, la sezione Macchine di un agricoltore ti permette di cambiare il modello di ciascuna delle sue macchine. Un nuovo modello corrisponde a una macchina nuova, con qualche ora di lavoro." />
 		<text name="tc_help_farmerMachines_3_title" text="Dove trovarle" />
 		<text name="tc_help_farmerMachines_3" text="La macchina di un agricoltore si rompe, ha bisogno di un pezzo di ricambio, finisce il gasolio o te la presta per un lavoro nel suo cortile. Finché una macchina è fuori uso, nessun altro può richiederla." />
+		<text name="tc_help_farmerMachines_5_title" text="Al lavoro nei propri campi" />
+		<text name="tc_help_farmerMachines_5" text="Di giorno puoi vedere un agricoltore al lavoro in un proprio campo, dalla semina e dai trattamenti fino al raccolto, uno alla volta. Iniziano dalle offerte che hai rifiutato o lasciato scadere, poi fanno altri lavori che non ti sono stati offerti. Il raccolto è loro e non puoi salire sulle loro macchine. L'impostazione Gli agricoltori lavorano i loro campi lo disattiva." />
 		<text name="tc_help_farmerMachines_4_title" text="Usura e sostituzione"/>
 		<text name="tc_help_farmerMachines_4" text="Le loro macchine accumulano ore nei mesi in cui lavorano (i trattori tutto l'anno, la mietitrebbia al raccolto, le macchine per la lavorazione del terreno e per il foraggio nella loro stagione) e invecchiano ogni mese. Quando una macchina è consumata, l'agricoltore la sostituisce con una nuova o usata, dello stesso modello se l'hai scelto tu. Macchine mostra le ore e l'età di ciascuna."/>
 		<text name="tc_help_yardJobs_title" text="Aiutare un agricoltore" />

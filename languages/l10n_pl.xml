@@ -19,6 +19,8 @@
 		<text name="tc_toolTip_adsFieldMargin" text="Twoja zwykła marża na awarie Advanced Damage System w polu, ponad koszt robocizny najtańszej naprawy. Razem z częściami po kosztach i stałą opłatą za dostawę każdej z nich daje cenę rynkową, od której zaczynają się twoje wyceny." />
 		<text name="tc_setting_farmerRetirements" text="Emerytury rolników" />
 		<text name="tc_toolTip_farmerRetirements" text="Włączone: od czasu do czasu rolnik przechodzi na emeryturę, a jego gospodarstwo, z ziemią, podwórzem, maszynami i Twoimi wolnymi miejscami pracy, przejmuje nowa osoba, co stanowi połowę relacji z poprzednim rolnikiem. Rolnicy, których nazwiska zmieniłeś lub edytowałeś, również mogą przejść na emeryturę i są zastępowani na stałe. Wyłączone: rolnicy nigdy nie przechodzą na emeryturę sami." />
+		<text name="tc_setting_farmersWorkFields" text="Rolnicy pracują na swoich polach" />
+		<text name="tc_toolTip_farmersWorkFields" text="W ciągu dnia zobaczysz okolicznych rolników przy pracy na własnych polach, po jednym naraz. Wykonują prace, które odrzucasz lub których ci nie zaproponowano. Wyłącz, jeśli twój komputer nie daje rady." />
 		<text name="tc_setting_staffBreaks" text="Przerwy dla pracowników" />
 		<text name="tc_toolTip_staffBreaks" text="Włączone: pracownicy mają 15-minutową przerwę poranną, 30-minutowy lunch i 15-minutową przerwę popołudniową. Tylko lunch: tylko lunch. Wyłączone: żadnych przerw. Przerwa, która jest przerwana, nigdy nie jest pomijana, więc nie obniża morale. Przerwa, która już trwa, wciąż trwa." />
 		<text name="tc_setting_staffBreaks_all" text="Włączone" />
@@ -657,6 +659,10 @@
 		<text name="tc_fleet_role_plough" text="Pług" />
 		<text name="tc_fleet_role_cultivator" text="Kultywator" />
 		<text name="tc_fleet_role_seedDrill" text="Siewnik" />
+		<text name="tc_fleet_role_sprayer" text="Opryskiwacz" />
+		<text name="tc_fleet_role_spreader" text="Rozsiewacz nawozów" />
+		<text name="tc_fleet_role_weeder" text="Chwastownik" />
+		<text name="tc_fleet_role_roller" text="Wał" />
 		<text name="tc_people_detailMachines" text="Maszyny"/>
 		<text name="tc_people_detailGoodwill" text="Przychylność"/>
 		<text name="tc_fleetDialog_title" text="Maszyny: %s"/>
@@ -3167,6 +3173,8 @@
 		<text name="tc_help_farmerMachines_2" text="Maszyny rolnika w zakładce Ludzie umożliwiają zmianę modelu każdej z jego maszyn. Nowy model to nowa maszyna z kilkoma motogodzinami." />
 		<text name="tc_help_farmerMachines_3_title" text="Gdzie je zobaczysz" />
 		<text name="tc_help_farmerMachines_3" text="Maszyna rolnika się psuje, wymaga wymiany części, kończy się jej paliwo lub zostaje wypożyczona do pracy w jego gospodarstwie. Dopóki jedna nie działa, nikt inny nie może o nią poprosić." />
+		<text name="tc_help_farmerMachines_5_title" text="Praca na własnych polach" />
+		<text name="tc_help_farmerMachines_5" text="W ciągu dnia możesz zobaczyć rolnika, który pracuje na własnym polu, od siewu i oprysków po zbiory, po jednym naraz. Zaczynają od ofert, które zostały przez ciebie odrzucone lub wygasły, a potem biorą się za inne prace, których ci nie zaproponowano. Plon należy do nich, a do ich maszyn nie można wsiąść. Wyłącza to ustawienie Rolnicy pracują na swoich polach." />
 		<text name="tc_help_farmerMachines_4_title" text="Zużycie i wymiana"/>
 		<text name="tc_help_farmerMachines_4" text="Ich maszyny nabijają motogodziny w miesiącach, w których pracują (ciągniki cały rok, kombajn w żniwa, maszyny do uprawy i do zielonek w swoim sezonie), i co miesiąc się starzeją. Gdy maszyna się zużyje, rolnik wymienia ją na nową lub używaną, tego samego modelu, jeśli to ty go wybrałeś. Maszyny pokazują motogodziny i wiek każdej z nich."/>
 		<text name="tc_help_yardJobs_title" text="Pomoc rolnikowi" />

@@ -19,6 +19,8 @@
 		<text name="tc_toolTip_adsFieldMargin" text="Ihre übliche Marge bei Pannen mit Advanced Damage System draußen auf dem Feld, zusätzlich zu den Arbeitskosten der günstigsten Reparatur. Mit den Teilen zum Einkaufspreis und einer Lieferpauschale je Teil ergibt sie den Marktpreis, von dem Ihre Angebote ausgehen." />
 		<text name="tc_setting_farmerRetirements" text="Ruhestand der Landwirte" />
 		<text name="tc_toolTip_farmerRetirements" text="Ein: Gelegentlich übernimmt ein Nachfolger den Betrieb mit Flächen, Hof, Maschinen und offenen Aufträgen. Der bisherige Beziehungswert wird halbiert. Auch umbenannte oder bearbeitete Landwirte können dauerhaft in Rente gehen. Aus: Niemand geht von selbst in Rente." />
+		<text name="tc_setting_farmersWorkFields" text="Landwirte bearbeiten ihre Felder" />
+		<text name="tc_toolTip_farmersWorkFields" text="Tagsüber siehst du die Landwirte der Gegend auf ihren eigenen Feldern arbeiten, immer nur einen zur Zeit. Sie übernehmen Arbeit, die du abgelehnt hast oder die dir nicht angeboten wurde. Schalte es aus, wenn dein Rechner Mühe hat." />
 		<text name="tc_setting_staffBreaks" text="Arbeitspausen" />
 		<text name="tc_toolTip_staffBreaks" text="Ein: Je 15 Minuten Pause vormittags und nachmittags sowie 30 Minuten Mittagspause. „Nur Mittagspause“ gewährt ausschließlich die Mittagspause. Ausgeschaltete Pausen gelten nie als verpasst und kosten keine Arbeitsmoral. Begonnene Pausen laufen weiter." />
 		<text name="tc_setting_staffBreaks_all" text="Ein" />
@@ -657,6 +659,10 @@
 		<text name="tc_fleet_role_plough" text="Pflug" />
 		<text name="tc_fleet_role_cultivator" text="Grubber" />
 		<text name="tc_fleet_role_seedDrill" text="Sämaschine" />
+		<text name="tc_fleet_role_sprayer" text="Feldspritze" />
+		<text name="tc_fleet_role_spreader" text="Düngerstreuer" />
+		<text name="tc_fleet_role_weeder" text="Striegel" />
+		<text name="tc_fleet_role_roller" text="Walze" />
 		<text name="tc_people_detailMachines" text="Maschinen"/>
 		<text name="tc_people_detailGoodwill" text="Wohlwollen"/>
 		<text name="tc_fleetDialog_title" text="Maschinen von %s"/>
@@ -3167,6 +3173,8 @@
 		<text name="tc_help_farmerMachines_2" text="Unter „Personen“ → Landwirt → „Maschinen“ kannst du die Modelle einzeln wechseln. Das neue Modell beginnt mit ein paar Betriebsstunden." />
 		<text name="tc_help_farmerMachines_3_title" text="Wo sie erscheinen" />
 		<text name="tc_help_farmerMachines_3" text="Eine Maschine hat eine Panne, braucht ein Ersatzteil oder Diesel, oder sie steht für einen Auftrag am Kundenhof bereit. Während des Einsatzes kann niemand sonst sie anfordern." />
+		<text name="tc_help_farmerMachines_5_title" text="Arbeit auf eigenen Feldern" />
+		<text name="tc_help_farmerMachines_5" text="Tagsüber siehst du manchmal einen Landwirt, der sein eigenes Feld bearbeitet, von der Saat über die Spritze bis zur Ernte, immer nur einen zur Zeit. Zuerst kommen Angebote an die Reihe, die du abgelehnt oder verfallen lassen hast, dann andere Arbeit, die dir nicht angeboten wurde. Die Ernte gehört ihnen, und in ihre Maschinen kannst du nicht einsteigen. Die Einstellung Landwirte bearbeiten ihre Felder schaltet es aus." />
 		<text name="tc_help_farmerMachines_4_title" text="Verschleiß und Ersatz"/>
 		<text name="tc_help_farmerMachines_4" text="Ihre Maschinen sammeln Betriebsstunden in den Monaten, in denen sie arbeiten (Traktoren das ganze Jahr, der Mähdrescher in der Ernte, Bodenbearbeitungs- und Grünlandgeräte in ihrer Saison), und werden jeden Monat älter. Ist eine Maschine verschlissen, ersetzt der Landwirt sie durch eine neue oder gebrauchte, das gleiche Modell, wenn du es gewählt hast. „Maschinen“ zeigt die Stunden und das Alter jeder Maschine."/>
 		<text name="tc_help_yardJobs_title" text="Nachbarschaftshilfe" />

@@ -19,6 +19,8 @@
 		<text name="tc_toolTip_adsFieldMargin" text="Votre marge habituelle sur les pannes Advanced Damage System aux champs, en plus de la main-d'œuvre de la réparation la moins chère. Avec les pièces à prix coûtant et des frais de livraison fixes pour chacune, elle fait le prix du marché, d'où partent vos devis." />
 		<text name="tc_setting_farmerRetirements" text="Départs à la retraite des agriculteurs" />
 		<text name="tc_toolTip_farmerRetirements" text="Activé : de temps en temps, un agriculteur prend sa retraite et une nouvelle personne reprend son exploitation, avec ses terres, sa cour, ses machines et les tâches que vous lui avez réservées, à la moitié de votre relation avec l'ancien agriculteur. Les agriculteurs que vous avez renommés ou modifiés peuvent également prendre leur retraite et sont alors remplacés définitivement. Désactivé : les agriculteurs ne prennent jamais leur retraite d'eux-mêmes." />
+		<text name="tc_setting_farmersWorkFields" text="Les agriculteurs travaillent leurs champs" />
+		<text name="tc_toolTip_farmersWorkFields" text="En journée, voyez les agriculteurs du coin travailler leurs propres champs, un à la fois. Ils font le travail que vous avez refusé ou qui ne vous a pas été proposé. Désactivez-le si votre machine peine." />
 		<text name="tc_setting_staffBreaks" text="Pauses du personnel" />
 		<text name="tc_toolTip_staffBreaks" text="Activé : le personnel prend une pause de 15 minutes le matin, une pause déjeuner de 30 minutes et une pause déjeuner de 15 minutes l'après-midi. Déjeuner uniquement : seule la pause déjeuner est prise en compte. Désactivé : aucune pause. Une pause désactivée n'est jamais manquée et n'a donc aucun impact sur le moral. Une pause déjà commencée se poursuit normalement." />
 		<text name="tc_setting_staffBreaks_all" text="Activé" />
@@ -657,6 +659,10 @@
 		<text name="tc_fleet_role_plough" text="Charrue" />
 		<text name="tc_fleet_role_cultivator" text="Cultivateur" />
 		<text name="tc_fleet_role_seedDrill" text="Semoir" />
+		<text name="tc_fleet_role_sprayer" text="Pulvérisateur" />
+		<text name="tc_fleet_role_spreader" text="Épandeur d'engrais" />
+		<text name="tc_fleet_role_weeder" text="Désherbeuse" />
+		<text name="tc_fleet_role_roller" text="Rouleau" />
 		<text name="tc_people_detailMachines" text="Machines"/>
 		<text name="tc_people_detailGoodwill" text="Bienveillance"/>
 		<text name="tc_fleetDialog_title" text="Machines de %s"/>
@@ -3167,6 +3173,8 @@
 		<text name="tc_help_farmerMachines_2" text="Dans l'onglet « Personnes », vous pouvez modifier le modèle de chaque machine d'un agriculteur. Un nouveau modèle correspond à une machine neuve, avec quelques heures au compteur." />
 		<text name="tc_help_farmerMachines_3_title" text="Où les trouver" />
 		<text name="tc_help_farmerMachines_3" text="Si la machine d'un agriculteur tombe en panne, nécessite une réparation, est à court de carburant ou vous est prêtée pour un travail dans sa ferme, personne d'autre ne peut la lui demander." />
+		<text name="tc_help_farmerMachines_5_title" text="Au travail dans leurs champs" />
+		<text name="tc_help_farmerMachines_5" text="En journée, vous verrez parfois un agriculteur travailler l'un de ses champs, du semis et de la pulvérisation à la récolte, un à la fois. Ils commencent par les offres que vous avez refusées ou laissées expirer, puis font d'autres travaux qui ne vous ont pas été proposés. La récolte est à eux, et vous ne pouvez pas monter dans leurs machines. Le réglage Les agriculteurs travaillent leurs champs le désactive." />
 		<text name="tc_help_farmerMachines_4_title" text="Usure et remplacement"/>
 		<text name="tc_help_farmerMachines_4" text="Leurs machines accumulent des heures les mois où elles travaillent (les tracteurs toute l'année, la moissonneuse à la récolte, le matériel de travail du sol et de fenaison en saison) et vieillissent chaque mois. Une fois une machine usée, l'agriculteur la remplace par une neuve ou d'occasion, du même modèle si vous l'avez choisi. Machines indique les heures et l'âge de chacune."/>
 		<text name="tc_help_yardJobs_title" text="Aider un agriculteur" />

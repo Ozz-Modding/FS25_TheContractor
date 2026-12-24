@@ -38,6 +38,8 @@ function TCSettingsEvent:run(connection)
             settings:applyValues(self.values)
             -- 249: farmers' tractors go by the farming scale.
             TheContractorFarmerFleet.onSettingsChanged()
+            -- 250: a farmer out when it's switched off goes home.
+            g_currentMission.TheContractor.FarmersAtWork:onSettingsChanged()
             g_server:broadcastEvent(TCSettingsEvent.new(), false, connection)
         else
             connection:sendEvent(TCSettingsEvent.new())

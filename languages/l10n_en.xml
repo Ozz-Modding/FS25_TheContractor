@@ -19,6 +19,8 @@
 		<text name="tc_toolTip_adsFieldMargin" text="Your usual margin on Advanced Damage System breakdowns out in the field, on top of the cheapest fix's labour. With the parts at cost and a flat delivery charge for each, it makes the market rate, where your quotes start."/>
 		<text name="tc_setting_farmerRetirements" text="Farmer retirements"/>
 		<text name="tc_toolTip_farmerRetirements" text="On: now and then a farmer retires and a new person takes over their farm, with its land, yard, machines and your open jobs for them, at half your relationship with the old farmer. Farmers you've renamed or edited can retire too, and are replaced for good. Off: farmers never retire on their own."/>
+		<text name="tc_setting_farmersWorkFields" text="Farmers work their fields"/>
+		<text name="tc_toolTip_farmersWorkFields" text="See the area's farmers out working their own fields in the daytime, one at a time. They take on work you've turned down, or that you haven't been offered. Turn it off if your machine struggles."/>
 		<text name="tc_setting_staffBreaks" text="Staff breaks"/>
 		<text name="tc_toolTip_staffBreaks" text="On: staff take a 15 minute morning break, a 30 minute lunch and a 15 minute afternoon break. Lunch only: just the lunch. Off: no breaks at all. A break that's off is never missed, so it costs no morale. A break already under way still runs its course."/>
 		<text name="tc_setting_staffBreaks_all" text="On"/>
@@ -658,6 +660,10 @@
 		<text name="tc_fleet_role_plough" text="Plough"/>
 		<text name="tc_fleet_role_cultivator" text="Cultivator"/>
 		<text name="tc_fleet_role_seedDrill" text="Seed drill"/>
+		<text name="tc_fleet_role_sprayer" text="Sprayer"/>
+		<text name="tc_fleet_role_spreader" text="Fertilizer spreader"/>
+		<text name="tc_fleet_role_weeder" text="Weeder"/>
+		<text name="tc_fleet_role_roller" text="Roller"/>
 		<text name="tc_people_detailMachines" text="Machines"/>
 		<text name="tc_people_detailGoodwill" text="Goodwill"/>
 		<text name="tc_fleetDialog_title" text="%s's machines"/>
@@ -3177,6 +3183,8 @@
 		<text name="tc_help_farmerMachines_2" text="Machines on a farmer in the People tab lets you change the model for each of their machines. A new model is a new machine, with a few hours on the clock."/>
 		<text name="tc_help_farmerMachines_3_title" text="Where you'll see them"/>
 		<text name="tc_help_farmerMachines_3" text="A farmer's machine breaks down, needs a part fitted, runs out of diesel, or is lent to you for a job in their yard. While one is out, nobody else can ask for it."/>
+		<text name="tc_help_farmerMachines_5_title" text="Working their own fields"/>
+		<text name="tc_help_farmerMachines_5" text="In the daytime you may see a farmer out at work on a field of their own, from sowing and spraying to harvest, one at a time. They start with offers you've turned down or let run out, then other work you haven't been offered. The crop is theirs, and you can't get into their machines. The Farmers work their fields setting turns it off."/>
 		<text name="tc_help_farmerMachines_4_title" text="Wear and replacement"/>
 		<text name="tc_help_farmerMachines_4" text="Their machines clock up hours in the months they work (tractors all year, a combine at harvest, tillage and grass machines in their seasons) and get older every month. Once a machine's worn out, the farmer replaces it with a new or used one, the same model if you chose it. Machines shows each one's hours and age."/>
 		<text name="tc_help_yardJobs_title" text="Helping a farmer out"/>

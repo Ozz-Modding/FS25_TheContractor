@@ -966,6 +966,7 @@ function TheContractorFarmers:retireFarmer(farmerId)
     successor.targetAcres = farmer.targetAcres
     successor.machines = farmer.machines
     successor.mediumRoll = farmer.mediumRoll
+    successor.weederRoll, successor.rollerRoll = farmer.weederRoll, farmer.rollerRoll
     successor.payHabit = TheContractorFarmers.rollPayHabit()
     successor.frugality = TheContractorQuotes.rollFrugality()
     TCLog.info("TheContractor: farmer #%d (%s) retired, farmer #%d (%s) takes over", farmer.id, farmer.name,
@@ -1055,6 +1056,10 @@ function TheContractorFarmers:replacePersonReferences(oldId, newId)
     -- 236: their bale supply agreements.
     if tc.BaleSupply ~= nil then
         tc.BaleSupply:replacePerson(oldId, newId)
+    end
+    -- 250: out working their field.
+    if tc.FarmersAtWork ~= nil then
+        tc.FarmersAtWork:replacePerson(oldId, newId)
     end
     -- 100's queue (the server's only).
     if tc.RepairContracts ~= nil then
@@ -1201,6 +1206,8 @@ function TheContractorFarmers:loadFromXMLFile(xmlFile)
                 frugality = getXMLString(xmlFile, key .. "#frugality"),
                 -- 249 (server): the roll for a second medium tractor.
                 mediumRoll = getXMLFloat(xmlFile, key .. "#mediumRoll"),
+                weederRoll = getXMLFloat(xmlFile, key .. "#weederRoll"),
+                rollerRoll = getXMLFloat(xmlFile, key .. "#rollerRoll"),
                 machines = TheContractorFarmers.loadMachines(xmlFile, key),
             }
             self.people[id] = person
@@ -1245,6 +1252,12 @@ function TheContractorFarmers:saveToXmlFile(xmlFile)
             end
             if person.frugality ~= nil then
                 setXMLString(xmlFile, key .. "#frugality", person.frugality)
+            end
+            if person.weederRoll ~= nil then
+                setXMLFloat(xmlFile, key .. "#weederRoll", person.weederRoll)
+            end
+            if person.rollerRoll ~= nil then
+                setXMLFloat(xmlFile, key .. "#rollerRoll", person.rollerRoll)
             end
             if person.mediumRoll ~= nil then
                 setXMLFloat(xmlFile, key .. "#mediumRoll", person.mediumRoll)

@@ -235,9 +235,19 @@ TheContractorSettings.DEFINITIONS.tempWageRate = {
     default = 3
 }
 
+-- 250: whether the map's farmers are seen out working their own fields
+-- (TheContractorFarmersAtWork), one at a time. Off for a slow machine or
+-- server: vanilla's own field work goes on the same either way.
+TheContractorSettings.DEFINITIONS.farmersWorkFields = {
+    values = { true, false },
+    strings = { g_i18n:getText("ui_on"), g_i18n:getText("ui_off") },
+    default = 1
+}
+
 TheContractorSettings.ITEMS = { "jobPayRate", "lateInvoices", "randomEvents", "nameStyle", "adsWorkshopMargin",
     "adsFieldMargin", "farmerRetirements", "staffBreaks", "workStartHour", "workEndHour", "fieldWorkDone",
-    "farmingScale", "autoRefill", "gracePeriod", "tempWageRate" }
+    "farmingScale", "autoRefill", "gracePeriod", "tempWageRate",
+    "farmersWorkFields" }
 
 -- 086: whether parking slots show outside the construction menu too. A
 -- display preference, so it's a local item (below). onChanged runs on this

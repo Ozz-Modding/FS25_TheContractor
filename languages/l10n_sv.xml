@@ -19,6 +19,8 @@
 		<text name="tc_toolTip_adsFieldMargin" text="Din vanliga marginal på haverier med Advanced Damage System ute på fältet, utöver arbetet för den billigaste lagningen. Med delarna till självkostnadspris och en fast leveransavgift för varje blir det marknadspriset, som dina offerter utgår från." />
 		<text name="tc_setting_farmerRetirements" text="Bondepensioneringar" />
 		<text name="tc_toolTip_farmerRetirements" text="På: då och då går en bonde i pension och en ny person tar över deras gård, med dess mark, gårdsplan, maskiner och dina lediga jobb, till halva din relation med den gamla bonden. Bönder som du har bytt namn på eller redigerat kan också gå i pension och ersättas för gott. Av: bönder går aldrig i pension på egen hand." />
+		<text name="tc_setting_farmersWorkFields" text="Bönder arbetar på sina fält" />
+		<text name="tc_toolTip_farmersWorkFields" text="Se traktens bönder arbeta på sina egna fält på dagarna, en i taget. De tar arbete du tackat nej till eller inte blivit erbjuden. Stäng av om din dator har det tungt." />
 		<text name="tc_setting_staffBreaks" text="Personalraster" />
 		<text name="tc_toolTip_staffBreaks" text="På: personalen tar en 15 minuters förmiddagsrast, en 30 minuters lunchrast och en 15 minuters eftermiddagsrast. Endast lunch: bara lunchen. Av: inga raster alls. En rast som är ledig missas aldrig, så den kostar ingen moral. En rast som redan är pågående går fortfarande sin gång." />
 		<text name="tc_setting_staffBreaks_all" text="På" />
@@ -657,6 +659,10 @@
 		<text name="tc_fleet_role_plough" text="Plog" />
 		<text name="tc_fleet_role_cultivator" text="Kultivator" />
 		<text name="tc_fleet_role_seedDrill" text="Såmaskin" />
+		<text name="tc_fleet_role_sprayer" text="Lantbruksspruta" />
+		<text name="tc_fleet_role_spreader" text="Gödningsspridare" />
+		<text name="tc_fleet_role_weeder" text="Ogräsharv" />
+		<text name="tc_fleet_role_roller" text="Vält" />
 		<text name="tc_people_detailMachines" text="Maskiner"/>
 		<text name="tc_people_detailGoodwill" text="Goodwill"/>
 		<text name="tc_fleetDialog_title" text="%ss maskiner"/>
@@ -3167,6 +3173,8 @@
 		<text name="tc_help_farmerMachines_2" text="Maskiner på en bonde i fliken Personer låter dig ändra modell för var och en av deras maskiner. En ny modell är en ny maskin, med några timmar på mätaren." />
 		<text name="tc_help_farmerMachines_3_title" text="Var du ser dem" />
 		<text name="tc_help_farmerMachines_3" text="En bondes maskin går sönder, behöver monteras, får slut på diesel eller lånas ut till dig för ett jobb på deras gård. Medan en är ute kan ingen annan be om den." />
+		<text name="tc_help_farmerMachines_5_title" text="Arbete på egna fält" />
+		<text name="tc_help_farmerMachines_5" text="På dagarna kan du se en bonde arbeta på ett eget fält, från sådd och sprutning till skörd, en i taget. De börjar med erbjudanden du tackat nej till eller låtit gå ut, och tar sedan annat arbete du inte blivit erbjuden. Skörden är deras, och du kan inte sätta dig i deras maskiner. Inställningen Bönder arbetar på sina fält stänger av det." />
 		<text name="tc_help_farmerMachines_4_title" text="Slitage och utbyte"/>
 		<text name="tc_help_farmerMachines_4" text="Deras maskiner drar på sig timmar de månader de arbetar (traktorer hela året, skördetröskan vid skörd, jordbearbetnings- och vallmaskiner under sin säsong) och blir äldre varje månad. När en maskin är utsliten byter bonden ut den mot en ny eller begagnad, samma modell om du valde den. Maskiner visar varje maskins timmar och ålder."/>
 		<text name="tc_help_yardJobs_title" text="Hjälpa en bonde" />

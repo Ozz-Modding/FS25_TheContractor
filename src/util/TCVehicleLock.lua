@@ -171,6 +171,12 @@ local function collectLockedVehicleIds()
             shouldLock[vehicleId] = TCVehicleLock.REASON_BREEDER
         end
     end
+    -- 250: a farmer's at work on their own field.
+    if tc.FarmersAtWork ~= nil then
+        for _, vehicleId in ipairs(tc.FarmersAtWork:getVehicleIds()) do
+            shouldLock[vehicleId] = TCVehicleLock.REASON_BUSY
+        end
+    end
     -- 194: the dealers' tractors, until they're bought.
     if tc.ShowDealers ~= nil then
         for _, vehicleId in ipairs(tc.ShowDealers:getTractorIds()) do

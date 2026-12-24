@@ -69,6 +69,11 @@ function TCAINotifications.onJobStart(aiJob, farmId)
     TCAINotifications.tag(aiJob)
 end
 
+-- 250: the farmer at work on their own field in this vehicle, or nil.
+local function getFarmer(vehicle)
+    return TCFarmerFieldAI ~= nil and TCFarmerFieldAI.getFarmerOnVehicle(vehicle) or nil
+end
+
 -- 187: a ploughing plot's kit driven by AI, on any machine.
 local function isPloughPlotJob(aiJob)
     return TCPloughAI ~= nil and TCPloughAI.getDrivenPlot(TCAINotifications.getVehicle(aiJob)) ~= nil
@@ -76,13 +81,14 @@ end
 
 function TCAINotifications.getHelperName(aiJob, superFunc)
     local ploughman = TCPloughAI ~= nil and TCPloughAI.getPloughmanName(TCAINotifications.getVehicle(aiJob)) or nil
-    return ploughman or TCAINotifications.getWorkerName(aiJob) or superFunc(aiJob)
+    local farmer = getFarmer(TCAINotifications.getVehicle(aiJob))
+    return ploughman or (farmer ~= nil and farmer.name) or TCAINotifications.getWorkerName(aiJob) or superFunc(aiJob)
 end
 
 -- 187: a ploughing plot's AI says nothing (the match reports its plots).
 function TCAINotifications.showNotification(aiJob, superFunc, aiMessage)
     TCAINotifications.tag(aiJob)
-    if aiJob.tcIsContract or isPloughPlotJob(aiJob) then
+    if aiJob.tcIsContract or isPloughPlotJob(aiJob) or getFarmer(TCAINotifications.getVehicle(aiJob)) ~= nil then
         return
     end
     return superFunc(aiJob, aiMessage)
@@ -92,7 +98,7 @@ end
 -- under the worker's name for a staff driver. The AI event is raised
 -- either way.
 function TCAINotifications.aiBlock(vehicle, superFunc)
-    if TCPloughAI ~= nil and TCPloughAI.getDrivenPlot(vehicle) ~= nil then
+    if (TCPloughAI ~= nil and TCPloughAI.getDrivenPlot(vehicle) ~= nil) or getFarmer(vehicle) ~= nil then
         vehicle:raiseAIEvent("onAIJobVehicleBlock", "onAIImplementJobVehicleBlock")
         return
     end

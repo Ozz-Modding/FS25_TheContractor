@@ -74,6 +74,7 @@ function TCInitialClientStateEvent:writeStream(streamId, connection)
     tc.AuctionSale:writeInitialClientState(streamId, connection)
     tc.SeatSetup:writeInitialClientState(streamId, connection)
     tc.PendingImports:writeInitialClientState(streamId, connection)
+    tc.FarmersAtWork:writeInitialClientState(streamId, connection)
     TCEquipmentVisibility.writeInitialClientState(streamId, connection)
 end
 
@@ -139,6 +140,7 @@ function TCInitialClientStateEvent:readStream(streamId, connection)
     tc.AuctionSale:readInitialClientState(streamId, connection)
     tc.SeatSetup:readInitialClientState(streamId, connection)
     tc.PendingImports:readInitialClientState(streamId, connection)
+    tc.FarmersAtWork:readInitialClientState(streamId, connection)
     TCEquipmentVisibility.readInitialClientState(streamId, connection)
 
     self:run(connection)

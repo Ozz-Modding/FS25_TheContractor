@@ -191,6 +191,10 @@ function TCFieldAccess.install()
             if current ~= nil and current(self, farmId, x, z, workAreaType, vehicle) then
                 return true
             end
+            -- 250: or a farmer's own machines at work on their field.
+            if TCFarmerFieldAI ~= nil and TCFarmerFieldAI.isWorkAllowed(vehicle, x, z, workAreaType) then
+                return true
+            end
             return TCFieldAccess.isJobSiteAt(farmId, x, z, workAreaType)
         end
         TCFieldAccess.installedCheck = getIsMissionWorkAllowed

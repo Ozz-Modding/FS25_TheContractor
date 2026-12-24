@@ -298,6 +298,12 @@ function TCYardFarmers.getWanted()
     for _, breederId in ipairs(tc.BreedersPen ~= nil and tc.BreedersPen:getBreedersAtShow() or {}) do
         atShow[breederId] = true
     end
+    -- 250: nor is one out working their field.
+    for _, person in ipairs(farmers) do
+        if tc.FarmersAtWork ~= nil and tc.FarmersAtWork:isFarmerOut(person.id) then
+            atShow[person.id] = true
+        end
+    end
     for _, person in ipairs(farmers) do
         local job, vehicle = TCYardFarmers.getMachineJob(person, tc.Jobs)
         if job ~= nil then

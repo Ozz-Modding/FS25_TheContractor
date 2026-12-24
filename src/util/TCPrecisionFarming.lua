@@ -49,7 +49,9 @@ function TCPrecisionFarming.afterStatisticUpdate(vehicle, spec)
     end
     local x, _, z = getWorldTranslation(vehicle.rootNode)
     -- 203, 207: on a player farm's field PF works as it always does there.
-    if TCFieldAccess.isJobSiteAt(vehicle:getActiveFarm(), x, z, nil, true) then
+    -- 250: a farmer at work on their field is contract work too.
+    if TCFieldAccess.isJobSiteAt(vehicle:getActiveFarm(), x, z, nil, true) or
+            (TCFarmerFieldAI ~= nil and TCFarmerFieldAI.isWorkAllowed(vehicle, x, z, nil)) then
         spec.mission = TCPrecisionFarming.JOB_MISSION
     end
 end

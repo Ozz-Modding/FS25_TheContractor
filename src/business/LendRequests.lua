@@ -67,7 +67,8 @@ TheContractorLendRequests.ACTION = {
 -- What a farmer may ask for, by month (1 is March): a store category, or a
 -- specialization (with ones that rule it out, so a drill with a roller isn't
 -- a roller). A kind with a fleet role is asked for only by a farmer without
--- one; tractors have none, so anyone asks.
+-- one; tractors have none, so anyone asks. Nor has a sprayer: every farmer
+-- has one (251), so nobody would, and it takes in spreaders and tankers.
 local ROLE = TheContractorFarmerFleet.ROLE
 TheContractorLendRequests.KINDS = {
     { key = "plough", spec = "spec_plow", role = ROLE.PLOUGH,
@@ -76,7 +77,7 @@ TheContractorLendRequests.KINDS = {
         periods = { [3] = true, [4] = true, [5] = true, [6] = true } },
     { key = "mulcher", spec = "spec_mulcher", excludedSpecs = { "spec_cultivator", "spec_plow" },
         periods = { [6] = true, [7] = true, [8] = true, [9] = true } },
-    { key = "roller", spec = "spec_roller", soilRoller = true,
+    { key = "roller", spec = "spec_roller", soilRoller = true, role = ROLE.ROLLER,
         excludedSpecs = { "spec_sowingMachine", "spec_cultivator", "spec_plow" },
         periods = { [1] = true, [2] = true, [3] = true } },
     { key = "sprayer", spec = "spec_sprayer", excludedSpecs = { "spec_sowingMachine", "spec_cultivator" },

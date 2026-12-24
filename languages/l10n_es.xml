@@ -19,6 +19,8 @@
 		<text name="tc_toolTip_adsFieldMargin" text="Tu margen habitual en averías de Advanced Damage System en el campo, sobre la mano de obra del arreglo más barato. Con las piezas a precio de coste y un cargo fijo de entrega por cada una, forma el precio de mercado, del que parten tus presupuestos." />
 		<text name="tc_setting_farmerRetirements" text="Jubilación de granjeros" />
 		<text name="tc_toolTip_farmerRetirements" text="Activado: de vez en cuando, un granjero se jubila y una nueva persona se hace cargo de su granja, con sus tierras, corral, maquinaria y los puestos vacantes, manteniendo la mitad de tu relación con el antiguo granjero. Los granjeros a los que hayas cambiado el nombre o editado también pueden jubilarse y son reemplazados definitivamente. Desactivado: los granjeros nunca se jubilan por su cuenta." />
+		<text name="tc_setting_farmersWorkFields" text="Los granjeros trabajan sus campos" />
+		<text name="tc_toolTip_farmersWorkFields" text="De día verás a los granjeros de la zona trabajando en sus propios campos, de uno en uno. Hacen el trabajo que has rechazado o que no se te ha ofrecido. Desactívalo si tu equipo va justo." />
 		<text name="tc_setting_staffBreaks" text="Descansos del personal" />
 		<text name="tc_toolTip_staffBreaks" text="Activado: el personal toma un descanso matutino de 15 minutos, un almuerzo de 30 minutos y un descanso vespertino de 15 minutos. Solo almuerzo: solo el almuerzo. Desactivado: ningún descanso. Un descanso desactivado nunca se pierde, por lo que no afecta la moral. Un descanso que ya ha comenzado continúa su curso." />
 		<text name="tc_setting_staffBreaks_all" text="Encendido" />
@@ -657,6 +659,10 @@
 		<text name="tc_fleet_role_plough" text="Arado" />
 		<text name="tc_fleet_role_cultivator" text="Cultivador" />
 		<text name="tc_fleet_role_seedDrill" text="Sembradora" />
+		<text name="tc_fleet_role_sprayer" text="Pulverizador" />
+		<text name="tc_fleet_role_spreader" text="Abonadora" />
+		<text name="tc_fleet_role_weeder" text="Desherbadora" />
+		<text name="tc_fleet_role_roller" text="Rodillo" />
 		<text name="tc_people_detailMachines" text="Máquinas"/>
 		<text name="tc_people_detailGoodwill" text="Buena voluntad"/>
 		<text name="tc_fleetDialog_title" text="Máquinas de %s"/>
@@ -3167,6 +3173,8 @@
 		<text name="tc_help_farmerMachines_2" text="En la pestaña &quot;Personas&quot;, la sección &quot;Máquinas de un agricultor&quot; te permite cambiar el modelo de cada una de sus máquinas. Un nuevo modelo es una máquina nueva, con unas pocas horas de uso." />
 		<text name="tc_help_farmerMachines_3_title" text="Dónde las verás" />
 		<text name="tc_help_farmerMachines_3" text="La máquina de un agricultor se avería, necesita una pieza, se queda sin diésel o te la prestan para un trabajo en su granja. Mientras una máquina esté fuera, nadie más puede solicitarla." />
+		<text name="tc_help_farmerMachines_5_title" text="Trabajo en sus propios campos" />
+		<text name="tc_help_farmerMachines_5" text="De día puedes ver a un granjero trabajando en un campo suyo, desde la siembra y la pulverización hasta la cosecha, de uno en uno. Empiezan por las ofertas que has rechazado o dejado caducar, y siguen con otros trabajos que no se te han ofrecido. La cosecha es suya y no puedes subirte a sus máquinas. El ajuste Los granjeros trabajan sus campos lo desactiva." />
 		<text name="tc_help_farmerMachines_4_title" text="Desgaste y sustitución"/>
 		<text name="tc_help_farmerMachines_4" text="Sus máquinas acumulan horas en los meses en que trabajan (los tractores todo el año, la cosechadora en la cosecha, las de laboreo y forraje en su temporada) y envejecen cada mes. Cuando una máquina está gastada, el agricultor la sustituye por una nueva o usada, del mismo modelo si lo elegiste tú. Máquinas muestra las horas y la antigüedad de cada una."/>
 		<text name="tc_help_yardJobs_title" text="Ayudar a un agricultor" />

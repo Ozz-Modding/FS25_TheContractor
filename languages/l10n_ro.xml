@@ -19,6 +19,8 @@
 		<text name="tc_toolTip_adsFieldMargin" text="Marja ta obișnuită la defecțiunile Advanced Damage System de pe câmp, peste manopera celei mai ieftine reparații. Împreună cu piesele la preț de cost și o taxă fixă de livrare pentru fiecare, formează prețul pieței, de la care pornesc ofertele tale." />
 		<text name="tc_setting_farmerRetirements" text="Pensionarea fermierilor" />
 		<text name="tc_toolTip_farmerRetirements" text="Activat: din când în când, un fermier se pensionează, iar o persoană nouă preia ferma sa, cu terenul, curtea, utilajele și locurile de muncă disponibile pentru ea, la jumătate din relația dvs. cu vechiul fermier. Fermierii pe care i-ați redenumit sau editat se pot pensiona și sunt înlocuiți definitiv. Dezactivat: fermierii nu se pensionează niciodată singuri." />
+		<text name="tc_setting_farmersWorkFields" text="Fermierii își lucrează câmpurile" />
+		<text name="tc_toolTip_farmersWorkFields" text="Ziua îi vezi pe fermierii din zonă lucrând pe propriile câmpuri, câte unul pe rând. Fac lucrările pe care le-ai refuzat sau care nu ți-au fost oferite. Dezactivează dacă PC-ul tău se descurcă greu." />
 		<text name="tc_setting_staffBreaks" text="Pauze pentru personal" />
 		<text name="tc_toolTip_staffBreaks" text="Activat: personalul ia o pauză de 15 minute dimineața, o pauză de 30 de minute la prânz și o pauză de 15 minute după-amiaza. Doar prânzul: doar prânzul. Oprit: nicio pauză. O pauză liberă nu este niciodată ratată, deci nu costă moralul. O pauză deja în curs își urmează cursul." />
 		<text name="tc_setting_staffBreaks_all" text="Activat" />
@@ -657,6 +659,10 @@
 		<text name="tc_fleet_role_plough" text="Plug" />
 		<text name="tc_fleet_role_cultivator" text="Cultivator" />
 		<text name="tc_fleet_role_seedDrill" text="Semănătoare" />
+		<text name="tc_fleet_role_sprayer" text="Mașină de erbicidat" />
+		<text name="tc_fleet_role_spreader" text="Distribuitor de îngrășăminte" />
+		<text name="tc_fleet_role_weeder" text="Prășitoare" />
+		<text name="tc_fleet_role_roller" text="Tăvălug" />
 		<text name="tc_people_detailMachines" text="Utilaje"/>
 		<text name="tc_people_detailGoodwill" text="Bunăvoință"/>
 		<text name="tc_fleetDialog_title" text="Utilajele lui %s"/>
@@ -3167,6 +3173,8 @@
 		<text name="tc_help_farmerMachines_2" text="Mașinile de pe un fermier din fila Persoane vă permit să schimbați modelul pentru fiecare dintre mașinile sale. Un model nou este o mașină nouă, cu câteva ore de funcționare." />
 		<text name="tc_help_farmerMachines_3_title" text="Unde le veți vedea" />
 		<text name="tc_help_farmerMachines_3" text="Mașina unui fermier se defectează, necesită montarea unei piese, rămâne fără motorină sau vă este împrumutată pentru o lucrare în curtea sa. Cât timp una este plecată, nimeni altcineva nu o poate cere." />
+		<text name="tc_help_farmerMachines_5_title" text="La lucru pe propriile câmpuri" />
+		<text name="tc_help_farmerMachines_5" text="Ziua poți vedea un fermier care lucrează un câmp al său, de la semănat și erbicidat până la recoltat, câte unul pe rând. Încep cu ofertele pe care le-ai refuzat sau lăsat să expire, apoi fac alte lucrări care nu ți-au fost oferite. Recolta este a lor și nu poți urca în mașinile lor. Setarea Fermierii își lucrează câmpurile dezactivează acest lucru." />
 		<text name="tc_help_farmerMachines_4_title" text="Uzură și înlocuire"/>
 		<text name="tc_help_farmerMachines_4" text="Mașinile lor adună ore în lunile în care lucrează (tractoarele tot anul, combina la recoltat, utilajele de lucrat solul și de fân în sezonul lor) și îmbătrânesc în fiecare lună. Când o mașină e uzată, fermierul o înlocuiește cu una nouă sau second-hand, același model dacă l-ați ales dvs. Mașini arată orele și vechimea fiecăreia."/>
 		<text name="tc_help_yardJobs_title" text="Ajutând un fermier" />

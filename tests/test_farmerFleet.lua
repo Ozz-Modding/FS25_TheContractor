@@ -1569,10 +1569,89 @@ test("249: the medium tractor's roll is saved", function()
     farmers.people[99] = { id = 99, name = "Official", gender = "male", isOfficial = true, farmlandIds = {} }
     local farmer = world:addFarmer(1, 40)
     farmer.gender, farmer.targetAcres, farmer.mediumRoll = "male", 50, 0.375
+    farmer.weederRoll, farmer.rollerRoll = 0.25, 0.625
     farmers.people[1] = farmer
     local xmlFile = {}
     farmers:saveToXmlFile(xmlFile)
     local loaded = TheContractorFarmers.new()
     loaded:loadFromXMLFile(xmlFile)
     assertNear(loaded.people[1].mediumRoll, 0.375, 0.0001)
+    assertNear(loaded.people[1].weederRoll, 0.25, 0.0001)
+    assertNear(loaded.people[1].rollerRoll, 0.625, 0.0001)
+end)
+
+-- 251 -------------------------------------------------------------------------------------------
+
+local function addCropCare(world)
+    local function unit(i, key)
+        return string.format("vehicle.fillUnit.fillUnitConfigurations.fillUnitConfiguration(0).fillUnits.fillUnit(%d)#%s",
+            i, key)
+    end
+    local function addSprayer(xml, fillTypes, specs)
+        world:addItem(xml, "SPRAYERS", specs or { sprayer = true }, nil, { "implement" },
+            { [unit(0, "fillTypes")] = fillTypes, [unit(0, "capacity")] = 1000 })
+    end
+    addSprayer("sprayer.xml", "liquidFertilizer herbicide")
+    addSprayer("selfPropelled.xml", "liquidFertilizer herbicide", { sprayer = true, drivable = true })
+    addSprayer("spreader.xml", "fertilizer lime")
+    addSprayer("fertilizerOnly.xml", "fertilizer")
+    addSprayer("slurry.xml", "liquidManure digestate")
+    world:addItem("weeder.xml", "WEEDERS", { weeder = true }, nil, { "implement" })
+    world:addItem("grassWeeder.xml", "WEEDERS", { weeder = true }, nil, { "implement" },
+        { ["vehicle.weeder#isGrasslandWeeder"] = true })
+    world:addItem("roller.xml", "ROLLERS", { roller = true }, nil, { "trailerLow" })
+    world:addItem("grassRoller.xml", "ROLLERS", { roller = true }, nil, { "implement" },
+        { ["vehicle.roller#isGrassRoller"] = true })
+end
+
+test("251: sprayers, spreaders, weeders and rollers told apart by what they take and are", function()
+    local world = setup()
+    addStore(world)
+    addCropCare(world)
+    local byRole = TheContractorFarmerFleet.buildCatalog().byRole
+    for role, xml in pairs({ sprayer = "sprayer.xml", spreader = "spreader.xml", weeder = "weeder.xml",
+        roller = "roller.xml" }) do
+        assertEquals(#byRole[role], 1, role)
+        assertEquals(byRole[role][1].xmlFilename, xml)
+    end
+end)
+
+test("251: every farmer gains a sprayer and a spreader once, a weeder and a roller by their rolls", function()
+    local world = setup()
+    addStore(world)
+    local farmer = world:addFarmer(1, 40)
+    local function ensure(value)
+        TheContractorFarmerFleet.clearCatalog()
+        return TheContractorFarmerFleet.ensureFleets({ farmer }, world.land, TheContractorFarmerFleet.buildCatalog(),
+            always(value))
+    end
+    ensure(0.1)
+    addCropCare(world)
+    farmer.weederRoll, farmer.rollerRoll = 0.2, 0.8
+    assertEquals(ensure(0.1), 3)
+    local counts = countRoles(farmer)
+    assertEquals(counts.sprayer, 1)
+    assertEquals(counts.spreader, 1)
+    assertEquals(counts.weeder, 1)
+    assertEquals(counts.roller, nil)
+    assertEquals(ensure(0.9), 0, "nothing more on a later load")
+end)
+
+test("251: a rebadged model is read with what its parent file gives it", function()
+    local world = setup()
+    world:addItem("parent.xml", "CUTTERS", { cutter = true }, nil, { "cutter" },
+        { ["vehicle.cutter#fruitTypeCategories"] = "grainHeader" })
+    world:addItem("rebadged.xml", "CUTTERS", { cutter = true })
+    local deleted = 0
+    Vehicle = { xmlSchema = {} }
+    -- As vanilla's: the parent's handle in place of the file's own.
+    XMLFile = { load = function(_, filename)
+        return { handle = world.xmlFiles[filename == "rebadged.xml" and "parent.xml" or filename],
+            delete = function() deleted = deleted + 1 end }
+    end }
+    TheContractorFarmerFleet.clearCatalog()
+    local info = TheContractorFarmerFleet.getModelFileInfo("rebadged.xml")
+    assertEquals(info.cutFruitCategories, "grainHeader")
+    assertTrue(info.jointTypes.cutter)
+    assertEquals(deleted, 1)
 end)

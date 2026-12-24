@@ -496,6 +496,13 @@ function TCWorkerAppearance.setRandomVehicleCharacter(vehicle, superFunc, helper
         vehicle:setVehicleCharacter(ploughman)
         return
     end
+    -- 250: a farmer at work on their own field.
+    local farmer = TCFarmerFieldAI ~= nil and TCFarmerFieldAI.getFarmerOnVehicle(vehicle) or nil
+    local farmerStyle = farmer ~= nil and TCWorkerAppearance.getPlayerStyle(farmer) or nil
+    if farmerStyle ~= nil and vehicle.spec_enterable.vehicleCharacter ~= nil then
+        vehicle:setVehicleCharacter(farmerStyle)
+        return
+    end
     -- 206: the player driving it themselves stays in the seat.
     local tc = g_currentMission ~= nil and g_currentMission.TheContractor or nil
     local binding = tc ~= nil and tc.Drivers ~= nil and tc.Drivers:getBinding(vehicle) or nil

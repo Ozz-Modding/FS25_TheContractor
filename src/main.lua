@@ -132,6 +132,8 @@ source(TheContractor.dir .. "src/util/TCPloughScore.lua")
 source(TheContractor.dir .. "src/util/TCPloughTrial.lua")
 source(TheContractor.dir .. "src/util/TCPloughMatch.lua")
 source(TheContractor.dir .. "src/util/TCPloughAI.lua")
+source(TheContractor.dir .. "src/util/TCFarmerFieldAI.lua")
+source(TheContractor.dir .. "src/util/TCLeasedKit.lua")
 source(TheContractor.dir .. "src/util/TCShowWorker.lua")
 source(TheContractor.dir .. "src/util/TCPloughPlotActivatable.lua")
 source(TheContractor.dir .. "src/util/TCShowStands.lua")
@@ -255,6 +257,7 @@ source(TheContractor.dir .. "src/business/Yards.lua")
 source(TheContractor.dir .. "src/business/FarmerSplit.lua")
 source(TheContractor.dir .. "src/business/Farmers.lua")
 source(TheContractor.dir .. "src/business/FarmerFleet.lua")
+source(TheContractor.dir .. "src/business/FarmersAtWork.lua")
 source(TheContractor.dir .. "src/business/Relationships.lua")
 source(TheContractor.dir .. "src/business/Goodwill.lua")
 source(TheContractor.dir .. "src/business/LendRequests.lua")
@@ -416,6 +419,7 @@ source(TheContractor.dir .. "src/events/TCShowEvent.lua")
 source(TheContractor.dir .. "src/events/TCShowEntryEvent.lua")
 source(TheContractor.dir .. "src/events/TCShowLivestockEvent.lua")
 source(TheContractor.dir .. "src/events/TCPloughMatchEvent.lua")
+source(TheContractor.dir .. "src/events/TCFarmersAtWorkEvent.lua")
 source(TheContractor.dir .. "src/events/TCShowWorkerEvent.lua")
 source(TheContractor.dir .. "src/events/TCShowStandsEvent.lua")
 source(TheContractor.dir .. "src/events/TCShowDayOffEvent.lua")
@@ -655,6 +659,8 @@ function TheContractor:loadMap()
     -- 220: passenger seats set up per vehicle model.
     self.SeatSetup = TheContractorSeatSetup.new()
     -- 244: an imported company's machines on their way in.
+    -- 250: a farmer out working their own field.
+    self.FarmersAtWork = TheContractorFarmersAtWork.new()
     self.PendingImports = TheContractorPendingImports.new()
     self.PendingImports:register(self.Inbox)
 
@@ -802,6 +808,8 @@ function TheContractor:loadMap()
     self.Agency:ensureInitialPool()
 
     self.JobGeneration:startHourlyTick()
+    -- 250: after the job offers, which get first pick of the hour's fields.
+    self.FarmersAtWork:startTicks()
     self.Advertising:startDailyTick()
     self.BaleAdverts:startDailyTick()
     self.BaleSupply:startDailyTick()
@@ -889,6 +897,7 @@ function TheContractor:loadMap()
     TheContractorYards.registerConsoleCommands()
     -- 110: tcFarmer list, with 109's preview.
     TheContractorFarmers.registerConsoleCommands()
+    TheContractorFarmersAtWork.registerConsoleCommands()
     TheContractorRelationships.registerConsoleCommands()
     TheContractorGoodwill.registerConsoleCommands()
     TheContractorBaleSupply.registerConsoleCommands()
@@ -994,6 +1003,7 @@ function TheContractor:loadFromXMLFile()
     self.AuctionSale:loadFromXMLFile(xmlFile)
     self.SeatSetup:loadFromXMLFile(xmlFile)
     self.PendingImports:loadFromXMLFile(xmlFile)
+    self.FarmersAtWork:loadFromXMLFile(xmlFile)
     TCCalendarChange.loadFromXMLFile(xmlFile)
     TCCalendarHistory.loadFromXMLFile(xmlFile)
 
@@ -1127,6 +1137,7 @@ function TheContractor:saveToXmlFile()
     tc.AuctionSale:saveToXmlFile(xmlFile)
     tc.SeatSetup:saveToXmlFile(xmlFile)
     tc.PendingImports:saveToXmlFile(xmlFile)
+    tc.FarmersAtWork:saveToXmlFile(xmlFile)
     TCCalendarChange.saveToXmlFile(xmlFile)
     TCCalendarHistory.saveToXmlFile(xmlFile)
 
@@ -1216,6 +1227,10 @@ function TheContractor:deleteMap()
     TCAuctionLotActivatable.uninstall()
     TCPloughPlotActivatable.uninstall()
     TCPloughAI.reset()
+    if self.FarmersAtWork ~= nil then
+        self.FarmersAtWork:delete()
+    end
+    TCFarmerFieldAI.reset()
     TCShowStandsWorld.uninstall()
     TCADSUsedLots.uninstall()
     if self.PloughingMatch ~= nil then
@@ -1541,6 +1556,10 @@ function TheContractor:update(dt)
     -- markers and farmers (every machine).
     if self.PloughingMatch ~= nil then
         self.PloughingMatch:update(dt)
+    end
+    -- 250: a farmer at work on their field (server).
+    if self.FarmersAtWork ~= nil then
+        self.FarmersAtWork:update(dt)
     end
     if self.OpenDay ~= nil then
         self.OpenDay:update(dt)

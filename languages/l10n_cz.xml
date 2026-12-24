@@ -19,6 +19,8 @@
 		<text name="tc_toolTip_adsFieldMargin" text="Vaše obvyklá marže na poruchy Advanced Damage System venku na poli, navíc k ceně práce u nejlevnější opravy. Spolu s díly za nákupní cenu a paušálem za dodání každého dílu tvoří tržní cenu, od které se odvíjejí vaše nabídky." />
 		<text name="tc_setting_farmerRetirements" text="Odchody farmářů do důchodu" />
 		<text name="tc_toolTip_farmerRetirements" text="Zapnuto: Občas farmář odejde do důchodu a nový člověk převezme jeho farmu s jejími pozemky, dvorem, stroji a vašimi volnými pracovními místy, za polovinu vašeho vztahu se starým farmářem. Farmáři, které jste přejmenovali nebo upravili, mohou také odejít do důchodu a jsou nahrazeni nadobro. Vypnuto: farmáři nikdy neodejdou do důchodu sami." />
+		<text name="tc_setting_farmersWorkFields" text="Farmáři pracují na svých polích" />
+		<text name="tc_toolTip_farmersWorkFields" text="Přes den uvidíš místní farmáře pracovat na vlastních polích, vždy jen jednoho. Dělají práci, kterou jsi odmítl nebo která ti nebyla nabídnuta. Pokud tvůj počítač nestíhá, vypni to." />
 		<text name="tc_setting_staffBreaks" text="Přestávky pro zaměstnance" />
 		<text name="tc_toolTip_staffBreaks" text="Zapnuto: zaměstnanci mají 15minutovou ranní přestávku, 30minutovou obědovou a 15minutovou odpolední přestávku. Pouze obědová přestávka: pouze obědová. Vypnuto: žádné přestávky. Přestávka, která je volná, se nikdy nevynechá, takže nestojí žádnou morálku. Přestávka, která již probíhá, si stále běží." />
 		<text name="tc_setting_staffBreaks_all" text="Zapnuto" />
@@ -657,6 +659,10 @@
 		<text name="tc_fleet_role_plough" text="Pluh" />
 		<text name="tc_fleet_role_cultivator" text="Kultivátor" />
 		<text name="tc_fleet_role_seedDrill" text="Secí stroj" />
+		<text name="tc_fleet_role_sprayer" text="Postřikovač" />
+		<text name="tc_fleet_role_spreader" text="Rozmetadlo hnojiv" />
+		<text name="tc_fleet_role_weeder" text="Plečka" />
+		<text name="tc_fleet_role_roller" text="Válec" />
 		<text name="tc_people_detailMachines" text="Stroje"/>
 		<text name="tc_people_detailGoodwill" text="Dobrá vůle"/>
 		<text name="tc_fleetDialog_title" text="Stroje: %s"/>
@@ -3167,6 +3173,8 @@
 		<text name="tc_help_farmerMachines_2" text="Stroje u farmáře na kartě Lidé vám umožňují změnit model každého z jeho strojů. Nový model je nový stroj s několika motohodinami." />
 		<text name="tc_help_farmerMachines_3_title" text="Kde je uvidíte" />
 		<text name="tc_help_farmerMachines_3" text="Farmáři se porouchá stroj, potřebuje opravit díl, dojde mu nafta nebo vám ho půjčí na práci na zahradě. Dokud je váš stroj venku, nikdo jiný o něj nemůže požádat." />
+		<text name="tc_help_farmerMachines_5_title" text="Práce na vlastních polích" />
+		<text name="tc_help_farmerMachines_5" text="Přes den můžeš vidět farmáře, jak pracuje na vlastním poli, od setí a postřiku až po sklizeň, vždy jen jednoho. Začínají nabídkami, které jsi odmítl nebo nechal propadnout, pak dělají další práci, která ti nebyla nabídnuta. Úroda je jejich a do jejich strojů nemůžeš nastoupit. Vypneš to nastavením Farmáři pracují na svých polích." />
 		<text name="tc_help_farmerMachines_4_title" text="Opotřebení a výměna"/>
 		<text name="tc_help_farmerMachines_4" text="Jejich stroje přibírají motohodiny v měsících, kdy pracují (traktory celý rok, kombajn ve žních, stroje na zpracování půdy a na píci ve své sezóně), a každý měsíc stárnou. Když je stroj opotřebovaný, farmář ho nahradí novým nebo ojetým, a pokud jste model vybrali vy, stejným modelem. Stroje ukazují motohodiny a stáří každého z nich."/>
 		<text name="tc_help_yardJobs_title" text="Pomoc farmáři" />

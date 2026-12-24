@@ -525,6 +525,10 @@ function TheContractorJobs:onJobDeclined(job, reason)
     end
     TCFieldPreparation.clearUpAfterJob(job)
     g_currentMission.TheContractor.Inbox:removeMessagesForJob(job.farmId, job.id)
+    -- 250: its farmer may do the work themselves.
+    if g_currentMission.TheContractor.FarmersAtWork ~= nil then
+        g_currentMission.TheContractor.FarmersAtWork:onJobDeclined(job, reason)
+    end
     -- 100: the customer takes their machine elsewhere.
     if job.workshop ~= nil then
         g_currentMission.TheContractor.RepairContracts:queueCollection(job)
@@ -1744,6 +1748,10 @@ function TheContractorJobs:isFieldProtected(fieldId)
     -- until it's over.
     local publicEvents = tc ~= nil and tc.PublicEvents or nil
     if publicEvents ~= nil and publicEvents:isFieldInUse(fieldId) then
+        return true
+    end
+    -- 250: one its farmer's out working.
+    if tc ~= nil and tc.FarmersAtWork ~= nil and tc.FarmersAtWork:isFieldInUse(fieldId) then
         return true
     end
     -- 076: a job just done keeps its field while its player finishes it

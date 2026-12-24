@@ -86,7 +86,10 @@ function TCSoilFertilizer.refresh()
     for _, vehicle in ipairs(vehicleSystem ~= nil and vehicleSystem.vehicles or {}) do
         if vehicle.id ~= nil and vehicle.rootNode ~= nil then
             local farmId = getFarmId(vehicle)
-            if farmId ~= nil and farmId > 0 then
+            -- 250: a farmer at work on their field too.
+            if TCFarmerFieldAI ~= nil and TCFarmerFieldAI.getFarmerOnVehicle(vehicle) ~= nil then
+                result[vehicle.id] = true
+            elseif farmId ~= nil and farmId > 0 then
                 local x, _, z = getWorldTranslation(vehicle.rootNode)
                 if TCFieldAccess.isJobSiteAt(farmId, x, z, nil, true) then
                     result[vehicle.id] = true

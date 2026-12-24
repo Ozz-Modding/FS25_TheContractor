@@ -25,7 +25,11 @@
 --     and a farmer with grass on a field of theirs (getGrassFarmerIds,
 --     181's isGrass) a mower, tedder, rake and baler. None of it needs more
 --     power than their medium tractor has (the manifest's PULLABLE), and a
---     drill is one that works alone (STANDALONE).
+--     drill is one that works alone (STANDALONE);
+--   251: every farmer a sprayer and a spreader (told apart by what they
+--     take, SPRAYER_PRODUCT and SPREADER_PRODUCTS), and about half a weeder
+--     and half a roller, each by one roll kept on the farmer (weederRoll,
+--     rollerRoll). None are among an auction's lots.
 -- The rank compares farmers, so fleets are made for everyone at once
 -- (ensureAll): when the farmers are set up, and whenever land or a yard
 -- changes hands (Farmers:reconcileLand). Nothing is ever taken away, and a
@@ -93,6 +97,11 @@ TheContractorFarmerFleet.ROLE = {
     PLOUGH = "plough",
     CULTIVATOR = "cultivator",
     SEED_DRILL = "seedDrill",
+    -- 251.
+    SPRAYER = "sprayer",
+    SPREADER = "spreader",
+    WEEDER = "weeder",
+    ROLLER = "roller",
 }
 local ROLE = TheContractorFarmerFleet.ROLE
 
@@ -100,7 +109,7 @@ local ROLE = TheContractorFarmerFleet.ROLE
 TheContractorFarmerFleet.ROLE_ORDER = {
     ROLE.SMALL_TRACTOR, ROLE.MEDIUM_TRACTOR, ROLE.LARGE_TRACTOR, ROLE.COMBINE, ROLE.HEADER, ROLE.TRAILER,
     ROLE.TELEHANDLER, ROLE.BALE_FORK, ROLE.MOWER, ROLE.TEDDER, ROLE.RAKE, ROLE.BALER, ROLE.PLOUGH,
-    ROLE.CULTIVATOR, ROLE.SEED_DRILL,
+    ROLE.CULTIVATOR, ROLE.SEED_DRILL, ROLE.SPRAYER, ROLE.SPREADER, ROLE.WEEDER, ROLE.ROLLER,
 }
 
 -- Machines that drive, so a breakdown or favour can be about them.
@@ -133,7 +142,9 @@ TheContractorFarmerFleet.GRAIN_HEADER_CATEGORY = "CUTTERS"
 -- 135: implements that stand alone (not drivable), by the specialization
 -- that makes them one, the first that matches: a seed drill before a
 -- cultivator (a drill with a cultivator on the front is a drill) and a
--- baler before the rest.
+-- baler before the rest. 251: a rule with `is` also asks the model's file
+-- (getModelFileInfo), and the last of them come after what they're often
+-- built into (a drill that spreads fertilizer, a cultivator with a roller).
 TheContractorFarmerFleet.IMPLEMENT_ROLES = {
     { spec = "baler", role = ROLE.BALER },
     { spec = "sowingMachine", role = ROLE.SEED_DRILL },
@@ -142,7 +153,31 @@ TheContractorFarmerFleet.IMPLEMENT_ROLES = {
     { spec = "mower", role = ROLE.MOWER },
     { spec = "tedder", role = ROLE.TEDDER },
     { spec = "windrower", role = ROLE.RAKE },
+    { spec = "sprayer", role = ROLE.SPRAYER, is = function(info)
+        return TheContractorFarmerFleet.holds(info, TheContractorFarmerFleet.SPRAYER_PRODUCT)
+    end },
+    { spec = "sprayer", role = ROLE.SPREADER, is = function(info)
+        for _, product in ipairs(TheContractorFarmerFleet.SPREADER_PRODUCTS) do
+            if not TheContractorFarmerFleet.holds(info, product) then
+                return false
+            end
+        end
+        return true
+    end },
+    { spec = "weeder", role = ROLE.WEEDER, is = function(info)
+        return info ~= nil and not info.isGrasslandWeeder
+    end },
+    { spec = "roller", role = ROLE.ROLLER, is = function(info)
+        return info ~= nil and info.isSoilRoller
+    end },
 }
+-- 251: a sprayer takes herbicide, a spreader both solid fertilizer and lime
+-- (so neither's a slurry tank or a manure spreader). By name, lower case.
+TheContractorFarmerFleet.SPRAYER_PRODUCT = "herbicide"
+TheContractorFarmerFleet.SPREADER_PRODUCTS = { "fertilizer", "lime" }
+-- 251: the share of farmers with each.
+TheContractorFarmerFleet.WEEDER_SHARE = 0.5
+TheContractorFarmerFleet.ROLLER_SHARE = 0.5
 -- A sowing machine whose store category has one of these in its name
 -- plants (potatoes, beet, cane) rather than drills.
 TheContractorFarmerFleet.NOT_SEED_DRILL_WORDS = { "PLANTER", "POTATO", "BEET", "CANE" }
@@ -192,6 +227,7 @@ TheContractorFarmerFleet.START_HOURS = { 4, 12 }
 local HARVEST = { [5] = true, [6] = true, [7] = true, [8] = true }
 local TILLAGE = { [1] = true, [2] = true, [7] = true, [8] = true }
 local GRASS = { [3] = true, [4] = true, [5] = true, [6] = true }
+local CROP_CARE = { [1] = true, [2] = true, [3] = true, [4] = true }
 TheContractorFarmerFleet.WORK_PERIODS = {
     [ROLE.COMBINE] = HARVEST,
     [ROLE.HEADER] = HARVEST,
@@ -203,6 +239,10 @@ TheContractorFarmerFleet.WORK_PERIODS = {
     [ROLE.TEDDER] = GRASS,
     [ROLE.RAKE] = GRASS,
     [ROLE.BALER] = GRASS,
+    [ROLE.SPRAYER] = CROP_CARE,
+    [ROLE.WEEDER] = CROP_CARE,
+    [ROLE.SPREADER] = TILLAGE,
+    [ROLE.ROLLER] = TILLAGE,
 }
 -- Hours a working month; a role not listed: DEFAULT_HOURS_PER_MONTH.
 TheContractorFarmerFleet.HOURS_PER_MONTH = {
@@ -417,6 +457,10 @@ function TheContractorFarmerFleet.isMachineOut(farmerId, machineId)
     if tc.Goodwill ~= nil and tc.Goodwill:getLoanForMachine(farmerId, machineId) ~= nil then
         return true
     end
+    -- 250: out on the farmer's own field.
+    if tc.FarmersAtWork ~= nil and tc.FarmersAtWork:isMachineOut(farmerId, machineId) then
+        return true
+    end
     return false
 end
 
@@ -441,8 +485,9 @@ end
 
 -- The role a store vehicle stands alone in (by its primary category and its
 -- type's specializations), or nil. A header has a cutter and no other
--- role's specialization, so it never stands alone.
-function TheContractorFarmerFleet.getRoleForItem(categoryName, specs)
+-- role's specialization, so it never stands alone. xmlFilename: for the
+-- roles its file decides (251); without it, none of those.
+function TheContractorFarmerFleet.getRoleForItem(categoryName, specs, xmlFilename)
     if specs == nil then
         return nil
     end
@@ -459,7 +504,8 @@ function TheContractorFarmerFleet.getRoleForItem(categoryName, specs)
         return ROLE.TRAILER
     else
         for _, rule in ipairs(F.IMPLEMENT_ROLES) do
-            if specs[rule.spec] ~= nil then
+            if specs[rule.spec] ~= nil and
+                    (rule.is == nil or rule.is(TheContractorFarmerFleet.getModelFileInfo(xmlFilename))) then
                 if rule.role == ROLE.SEED_DRILL and not F.isSeedDrillCategory(categoryName) then
                     return nil
                 end
@@ -522,6 +568,8 @@ TheContractorFarmerFleet.REQUIREMENT = {
     -- (FARMER_REQUIREMENT_CHECKS: it depends on the farmer, so the
     -- catalog holds every model and getRoleModels narrows it).
     PULLABLE = "pullable",
+    -- 251: a tractor can take it, by its linkage or its hitch.
+    HITCHES = "hitches",
 }
 local REQUIREMENT = TheContractorFarmerFleet.REQUIREMENT
 
@@ -535,6 +583,10 @@ TheContractorFarmerFleet.MANIFEST = {
     [ROLE.TEDDER] = { REQUIREMENT.PULLABLE },
     [ROLE.RAKE] = { REQUIREMENT.PULLABLE },
     [ROLE.BALER] = { REQUIREMENT.PULLABLE },
+    [ROLE.SPRAYER] = { REQUIREMENT.HITCHES, REQUIREMENT.PULLABLE },
+    [ROLE.SPREADER] = { REQUIREMENT.HITCHES, REQUIREMENT.PULLABLE },
+    [ROLE.WEEDER] = { REQUIREMENT.HITCHES, REQUIREMENT.PULLABLE },
+    [ROLE.ROLLER] = { REQUIREMENT.HITCHES, REQUIREMENT.PULLABLE },
 }
 
 -- The joint types a tractor's hitch takes (vanilla's AttacherJoints names).
@@ -560,16 +612,28 @@ end
 -- What a model's file says that the store doesn't: { jointTypes (a set of
 -- names: its own input attacher joints and its first input attacher
 -- configuration's), seedCapacity (226: what its fill units that take seed
--- hold, its first fill unit configuration's or its plain fill units) }.
--- Read once per session; nil if it can't be read.
-local function getModelFileInfo(xmlFilename)
+-- hold, its first fill unit configuration's or its plain fill units), and
+-- 251: capacities (lower case fill type name -> what the units that take it
+-- hold), isHoe, isGrasslandWeeder, isSoilRoller, and the crops it cuts or
+-- sows as its file lists them (names or categories: cutFruitTypes,
+-- cutFruitCategories, sowFruitTypes, sowFruitCategories) }.
+-- Read once per session; nil if it can't be read. Through vanilla's XMLFile,
+-- which fills in what a file takes from its parentFile (a rebadged model's
+-- own file holds little but its name): its handle is a plain one.
+function TheContractorFarmerFleet.getModelFileInfo(xmlFilename)
     if xmlFilename == nil then
         return nil
     end
     if modelFileCache[xmlFilename] ~= nil then
         return modelFileCache[xmlFilename] or nil
     end
-    local xmlFile = loadXMLFile ~= nil and loadXMLFile("tcFleetModel", xmlFilename) or nil
+    local xmlObject, xmlFile = nil, nil
+    if XMLFile ~= nil and Vehicle ~= nil and Vehicle.xmlSchema ~= nil then
+        xmlObject = XMLFile.load("tcFleetModel", xmlFilename, Vehicle.xmlSchema)
+        xmlFile = xmlObject ~= nil and xmlObject.handle or nil
+    elseif loadXMLFile ~= nil then
+        xmlFile = loadXMLFile("tcFleetModel", xmlFilename)
+    end
     if xmlFile == nil or xmlFile == 0 then
         modelFileCache[xmlFilename] = false
         return nil
@@ -592,6 +656,28 @@ local function getModelFileInfo(xmlFilename)
     readJoints("vehicle.attachable.inputAttacherJoints")
     readJoints("vehicle.attachable.inputAttacherJointConfigurations.inputAttacherJointConfiguration(0)")
     local seedCapacity = 0
+    local capacities = {}
+    -- 251: a fill unit's types, by name or by category, as FillUnit reads
+    -- them (its names win).
+    local function getFillTypeNames(key)
+        local names = {}
+        local fillTypes = getXMLString(xmlFile, key .. "#fillTypes")
+        local categories = getXMLString(xmlFile, key .. "#fillTypeCategories")
+        if fillTypes ~= nil then
+            for name in string.gmatch(string.lower(fillTypes), "%S+") do
+                names[name] = true
+            end
+        elseif categories ~= nil and g_fillTypeManager ~= nil and
+                g_fillTypeManager.getFillTypesByCategoryNames ~= nil then
+            for _, index in pairs(g_fillTypeManager:getFillTypesByCategoryNames(categories) or {}) do
+                local name = g_fillTypeManager:getFillTypeNameByIndex(index)
+                if name ~= nil then
+                    names[string.lower(name)] = true
+                end
+            end
+        end
+        return names
+    end
     local function readFillUnits(baseKey)
         local i = 0
         while true do
@@ -602,28 +688,56 @@ local function getModelFileInfo(xmlFilename)
             if hasSeeds(getXMLString(xmlFile, key .. "#fillTypes")) then
                 seedCapacity = seedCapacity + (getXMLFloat(xmlFile, key .. "#capacity") or 0)
             end
+            for name in pairs(getFillTypeNames(key)) do
+                capacities[name] = (capacities[name] or 0) + (getXMLFloat(xmlFile, key .. "#capacity") or 0)
+            end
             i = i + 1
         end
     end
     readFillUnits("vehicle.fillUnit.fillUnitConfigurations.fillUnitConfiguration(0).fillUnits")
     readFillUnits("vehicle.fillUnit.fillUnits")
-    delete(xmlFile)
-    local info = { jointTypes = jointTypes, seedCapacity = seedCapacity }
+    -- As Roller:onLoad: a roller that says neither is a soil roller.
+    local rollerKey = "vehicle.roller.rollerConfigurations.rollerConfiguration(0).roller"
+    if not hasXMLProperty(xmlFile, rollerKey) then
+        rollerKey = "vehicle.roller"
+    end
+    local isSoilRoller = getXMLBool(xmlFile, rollerKey .. "#isSoilRoller")
+    if isSoilRoller == nil then
+        isSoilRoller = getXMLBool(xmlFile, rollerKey .. "#isGrassRoller") ~= true
+    end
+    local info = { jointTypes = jointTypes, seedCapacity = seedCapacity, capacities = capacities,
+        isHoe = getXMLBool(xmlFile, "vehicle.weeder#isHoe") == true,
+        isGrasslandWeeder = getXMLBool(xmlFile, "vehicle.weeder#isGrasslandWeeder") == true,
+        isSoilRoller = isSoilRoller,
+        cutFruitTypes = getXMLString(xmlFile, "vehicle.cutter#fruitTypes"),
+        cutFruitCategories = getXMLString(xmlFile, "vehicle.cutter#fruitTypeCategories"),
+        sowFruitTypes = getXMLString(xmlFile, "vehicle.sowingMachine.seedFruitTypes"),
+        sowFruitCategories = getXMLString(xmlFile, "vehicle.sowingMachine.seedFruitTypeCategories") }
+    if xmlObject ~= nil then
+        xmlObject:delete()
+    else
+        delete(xmlFile)
+    end
     modelFileCache[xmlFilename] = info
     return info
+end
+
+-- 251: whether a model (its file's info) has a tank for a product.
+function TheContractorFarmerFleet.holds(info, product)
+    return info ~= nil and (info.capacities[product] or 0) > 0
 end
 
 -- The joint types (a set of names) a model attaches by as it's bought, or
 -- nil if its file can't be read.
 function TheContractorFarmerFleet.getInputJointTypes(xmlFilename)
-    local info = getModelFileInfo(xmlFilename)
+    local info = TheContractorFarmerFleet.getModelFileInfo(xmlFilename)
     return info ~= nil and info.jointTypes or nil
 end
 
 -- 226: the seed a model's own tanks hold, 0 for none or nil if its file
 -- can't be read.
 function TheContractorFarmerFleet.getSeedCapacity(xmlFilename)
-    local info = getModelFileInfo(xmlFilename)
+    local info = TheContractorFarmerFleet.getModelFileInfo(xmlFilename)
     return info ~= nil and info.seedCapacity or nil
 end
 
@@ -678,6 +792,15 @@ function TheContractorFarmerFleet.getModelPower(xmlFilename)
     return storeItem.specs ~= nil and storeItem.specs.power or nil
 end
 
+local function hitchesToTractor(xmlFilename)
+    for jointType in pairs(TheContractorFarmerFleet.getInputJointTypes(xmlFilename) or {}) do
+        if TheContractorFarmerFleet.TRACTOR_JOINT_TYPES[jointType] then
+            return true
+        end
+    end
+    return false
+end
+
 -- Whether a model meets one requirement: (xmlFilename, specs).
 TheContractorFarmerFleet.REQUIREMENT_CHECKS = {
     [REQUIREMENT.SPIKE] = function(xmlFilename, specs)
@@ -692,14 +815,11 @@ TheContractorFarmerFleet.REQUIREMENT_CHECKS = {
         end
         return false
     end,
+    [REQUIREMENT.HITCHES] = function(xmlFilename)
+        return hitchesToTractor(xmlFilename)
+    end,
     [REQUIREMENT.STANDALONE] = function(xmlFilename, specs)
-        local hitches = false
-        for jointType in pairs(TheContractorFarmerFleet.getInputJointTypes(xmlFilename) or {}) do
-            if TheContractorFarmerFleet.TRACTOR_JOINT_TYPES[jointType] then
-                hitches = true
-            end
-        end
-        return hitches and (TheContractorFarmerFleet.getSeedCapacity(xmlFilename) or 0) > 0
+        return hitchesToTractor(xmlFilename) and (TheContractorFarmerFleet.getSeedCapacity(xmlFilename) or 0) > 0
     end,
 }
 
@@ -764,6 +884,11 @@ local function getSpecs(xmlFilename)
     return vehicleType ~= nil and vehicleType.specializationsByName or nil
 end
 
+-- 251: a model's type's specializations by name, or nil.
+function TheContractorFarmerFleet.getModelSpecs(xmlFilename)
+    return getSpecs(xmlFilename)
+end
+
 local function getBrandName(storeItem)
     if storeItem == nil or g_brandManager == nil or storeItem.brandIndex == nil then
         return ""
@@ -820,6 +945,35 @@ local function getAttachmentModels(parentItem, role)
     return #preferred > 0 and preferred or models
 end
 
+-- 251: every header the shop offers with a combine, whatever it cuts (a
+-- fleet's own are grain headers): their xml files.
+function TheContractorFarmerFleet.getHeaderChoices(combineXml)
+    local storeItem = g_storeManager ~= nil and g_storeManager:getItemByXMLFilename(combineXml) or nil
+    local result = {}
+    for _, item in ipairs(storeItem ~= nil and getCombinationItems(storeItem) or {}) do
+        local specs = isCandidateItem(item) and getSpecs(item.xmlFilename) or nil
+        if specs ~= nil and
+                TheContractorFarmerFleet.getAttachmentRoleForItem(item.xmlFilename, specs) == ROLE.HEADER then
+            table.insert(result, item.xmlFilename)
+        end
+    end
+    return result
+end
+
+-- 251: every seeder in the store a farmer's own tractor could take, planters
+-- and the rest that no fleet's drill is: their xml files.
+function TheContractorFarmerFleet.getSeederChoices()
+    local result = {}
+    for _, item in ipairs(g_storeManager ~= nil and g_storeManager:getItems() or {}) do
+        local specs = isCandidateItem(item) and getSpecs(item.xmlFilename) or nil
+        if specs ~= nil and specs.sowingMachine ~= nil and specs.drivable == nil and
+                TheContractorFarmerFleet.meetsManifest(ROLE.SEED_DRILL, item.xmlFilename, specs) then
+            table.insert(result, item.xmlFilename)
+        end
+    end
+    return result
+end
+
 local catalogCache = nil
 
 -- The store's models by role, and what fits each machine with an attachment:
@@ -840,7 +994,8 @@ function TheContractorFarmerFleet.buildCatalog()
     for _, storeItem in ipairs(g_storeManager:getItems()) do
         if isCandidateItem(storeItem) then
             local specs = getSpecs(storeItem.xmlFilename)
-            local role = TheContractorFarmerFleet.getRoleForItem(storeItem.categoryName, specs)
+            local role = TheContractorFarmerFleet.getRoleForItem(storeItem.categoryName, specs,
+                storeItem.xmlFilename)
             if role ~= nil and TheContractorFarmerFleet.meetsManifest(role, storeItem.xmlFilename, specs) then
                 table.insert(catalog.byRole[role], toModel(storeItem))
                 local attachmentRole = TheContractorFarmerFleet.ATTACHMENT_ROLE[role]
@@ -1075,6 +1230,9 @@ function TheContractorFarmerFleet.getWantedCounts(farmer, isLarge, random, hasGr
         smallCount = random() < scale.secondSmallShare and 2 or 1
     end
     farmer.mediumRoll = farmer.mediumRoll or random()
+    -- 251: likewise a weeder and a roller.
+    farmer.weederRoll = farmer.weederRoll or random()
+    farmer.rollerRoll = farmer.rollerRoll or random()
     local ploughCount = #F.getMachinesByRole(farmer, ROLE.PLOUGH)
     if ploughCount == 0 and #F.getMachinesByRole(farmer, ROLE.CULTIVATOR) == 0 and
             #F.getMachinesByRole(farmer, ROLE.SEED_DRILL) == 0 then
@@ -1090,6 +1248,10 @@ function TheContractorFarmerFleet.getWantedCounts(farmer, isLarge, random, hasGr
         [ROLE.CULTIVATOR] = 1,
         [ROLE.SEED_DRILL] = 1,
         [ROLE.PLOUGH] = ploughCount,
+        [ROLE.SPRAYER] = 1,
+        [ROLE.SPREADER] = 1,
+        [ROLE.WEEDER] = farmer.weederRoll < F.WEEDER_SHARE and 1 or 0,
+        [ROLE.ROLLER] = farmer.rollerRoll < F.ROLLER_SHARE and 1 or 0,
     }
     for _, role in ipairs(F.GRASS_ROLES) do
         wanted[role] = hasGrass and 1 or 0

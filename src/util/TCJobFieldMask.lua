@@ -79,6 +79,11 @@ function TCJobFieldMask.getLiveFieldIds()
     if tc == nil or tc.Jobs == nil then
         return fieldIds
     end
+    -- 250: a farmer at work on their own.
+    local farmersFieldId = tc.FarmersAtWork ~= nil and tc.FarmersAtWork:getWorkedFieldId() or nil
+    if farmersFieldId ~= nil then
+        fieldIds[farmersFieldId] = true
+    end
     for _, farm in ipairs(g_farmManager:getFarms()) do
         for _, job in ipairs(tc.Jobs:getAllJobs(farm.farmId)) do
             if job.fieldId ~= nil and job.fieldId ~= 0 and TCJobFieldMask.hasGroundWork(job) and

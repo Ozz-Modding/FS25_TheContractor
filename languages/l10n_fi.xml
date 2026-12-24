@@ -19,6 +19,8 @@
 		<text name="tc_toolTip_adsFieldMargin" text="Tavallinen katteesi Advanced Damage System -rikoissa pellolla halvimman korjauksen työn päälle. Omakustannushintaisten osien ja osakohtaisen kiinteän toimitusmaksun kanssa se muodostaa markkinahinnan, josta tarjouksesi lähtevät." />
 		<text name="tc_setting_farmerRetirements" text="Viljelijöiden eläkkeelle jääminen" />
 		<text name="tc_toolTip_farmerRetirements" text="Päällä: silloin tällöin viljelijä jää eläkkeelle ja uusi henkilö ottaa hänen tilansa haltuunsa maa-alueineen, pihoineen, koneineen ja avoimine työpaikkoineen, puolet sinun suhteestasi vanhaan viljelijään. Myös nimeämäsi tai muokkaamasi viljelijät voivat jäädä eläkkeelle, ja heidät korvataan pysyvästi. Pois: viljelijät eivät koskaan jää eläkkeelle yksin." />
+		<text name="tc_setting_farmersWorkFields" text="Viljelijät työskentelevät pelloillaan" />
+		<text name="tc_toolTip_farmersWorkFields" text="Näet päivisin alueen viljelijöitä töissä omilla pelloillaan, yhden kerrallaan. He tekevät töitä, joista olet kieltäytynyt tai joita sinulle ei ole tarjottu. Kytke pois, jos koneesi ei jaksa." />
 		<text name="tc_setting_staffBreaks" text="Henkilökunnan tauot" />
 		<text name="tc_toolTip_staffBreaks" text="Päällä: henkilökunta pitää 15 minuutin aamutauon, 30 minuutin lounaan ja 15 minuutin iltapäivän tauon. Vain lounas: vain lounas. Pois: ei taukoja ollenkaan. Välillä olevaa taukoa ei koskaan jätetä väliin, joten se ei aiheuta moraalin laskua. Jo käynnissä oleva tauko jatkuu edelleen." />
 		<text name="tc_setting_staffBreaks_all" text="Päällä" />
@@ -657,6 +659,10 @@
 		<text name="tc_fleet_role_plough" text="Aura" />
 		<text name="tc_fleet_role_cultivator" text="Kultivaattori" />
 		<text name="tc_fleet_role_seedDrill" text="Kylvökone" />
+		<text name="tc_fleet_role_sprayer" text="Kasvinsuojeluruisku" />
+		<text name="tc_fleet_role_spreader" text="Lannoitteenlevitin" />
+		<text name="tc_fleet_role_weeder" text="Rikkaäes" />
+		<text name="tc_fleet_role_roller" text="Jyrä" />
 		<text name="tc_people_detailMachines" text="Koneet"/>
 		<text name="tc_people_detailGoodwill" text="Hyvä tahto"/>
 		<text name="tc_fleetDialog_title" text="Koneet: %s"/>
@@ -3167,6 +3173,8 @@
 		<text name="tc_help_farmerMachines_2" text="Maanviljelijän koneet Ihmiset-välilehdellä antavat sinun vaihtaa jokaisen koneen mallin. Uusi malli on uusi kone, jolla on muutama käyttötunti." />
 		<text name="tc_help_farmerMachines_3_title" text="Missä näet ne" />
 		<text name="tc_help_farmerMachines_3" text="Maanviljelijän kone hajoaa, tarvitsee osan asennuksen, dieseli loppuu tai se lainataan sinulle pihatöihin. Niin kauan kuin joku on poissa, kukaan muu ei voi pyytää sitä." />
+		<text name="tc_help_farmerMachines_5_title" text="Töissä omilla pelloilla" />
+		<text name="tc_help_farmerMachines_5" text="Päivisin saatat nähdä viljelijän työssä omalla pellollaan kylvöstä ja ruiskutuksesta sadonkorjuuseen, yhden kerrallaan. Ensin he tekevät työt, joista olet kieltäytynyt tai joiden tarjous on vanhentunut, sitten muita töitä, joita sinulle ei ole tarjottu. Sato on heidän, etkä pääse heidän koneisiinsa. Asetus Viljelijät työskentelevät pelloillaan kytkee tämän pois." />
 		<text name="tc_help_farmerMachines_4_title" text="Kuluminen ja vaihto"/>
 		<text name="tc_help_farmerMachines_4" text="Heidän koneisiinsa kertyy käyttötunteja kuukausina, jolloin ne ovat töissä (traktorit ympäri vuoden, puimuri sadonkorjuussa, maanmuokkaus- ja nurmikoneet kaudellaan), ja ne vanhenevat joka kuukausi. Kun kone on kulunut loppuun, viljelijä vaihtaa sen uuteen tai käytettyyn, samaan malliin, jos valitsit sen. Koneet näyttää kunkin koneen käyttötunnit ja iän."/>
 		<text name="tc_help_yardJobs_title" text="Maanviljelijän auttaminen" />
