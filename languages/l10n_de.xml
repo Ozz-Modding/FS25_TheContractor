@@ -237,6 +237,9 @@
 		<text name="tc_ownJob_problemRemoveState" text="Hebe zuerst die Zuteilung des Auftrags auf." />
 		<text name="tc_ownJob_manageButton" text="Auftrag verwalten" />
 		<text name="tc_ownJob_managePrompt" text="%s auf Feld %s:" />
+		<text name="tc_tagPlace_option" text="%s: %s" />
+		<text name="tc_tagPlace_pickup" text="Abholung" />
+		<text name="tc_tagPlace_tree" text="Umgestürzter Baum %d" />
 		<text name="tc_postJob_title" text="An andere Unternehmen ausschreiben" />
 		<text name="tc_postJob_postButton" text="Auftrag ausschreiben" />
 		<text name="tc_postJob_withdrawButton" text="Ausschreibung zurückziehen" />
@@ -2895,6 +2898,8 @@
 		<text name="tc_help_planning_2" text="Die Details zeigen Team, Ausrüstung, Status und Fortschritt. Die Spalte „Zuteilung“ nennt die zuständigen Personen. Während ein angeheuertes Team einen Auftrag ohne Beobachter erledigt, setzt dich „Mitfahren“ auf den Beifahrersitz des Traktors, wenn einer frei ist." />
 		<text name="tc_help_planning_3_title" text="Auf der Karte" />
 		<text name="tc_help_planning_3" text="Ein fälliger Auftrag wird mit dem blinkenden Auftragskreis markiert. Bei eigenen Lieferfahrten zeigt ein kleinerer Kreis den genauen Abladepunkt. Das Symbol der Verkaufsstelle kann beispielsweise die Getreideannahme statt der Ballenannahme markieren. Bei einem aktiven Feldauftrag überlässt der Landwirt dir das Feld." />
+		<text name="tc_help_planning_tag_title" text="Den Weg finden" />
+		<text name="tc_help_planning_tag" text="Um zu einem Auftrag zu finden, wähle ihn auf der Auftragsseite aus und markiere den Ort: Beim Fahren wird die Entfernung angezeigt, wie bei einem auf der Karte markierten Ort. Hat ein Auftrag mehrere Orte, etwa ein Feld und einen Abladepunkt, wählst du einen aus. Gibt es für den Auftrag weitere Aktionen, findest du die Funktion unter Auftrag verwalten. Die Markierung verschwindet, sobald du ankommst." />
 		<text name="tc_help_planning_4_title" text="Fortschritt" />
 		<text name="tc_help_planning_4" text="Der bearbeitete Flächenanteil zählt unabhängig vom Fahrer. Ab der eingestellten Schwelle (standardmäßig 98 %) zeigt der Auftrag 100 % an. Unter „Einstellungen“ wählst du Fortschrittsbalken für eigene, alle oder keine Aufträge. Das Feld eines Pflug-, Grubber- oder Säauftrags bleibt so, wie du es vorfindest, außer es hat sich seit dem Angebot verändert (schon teilweise bearbeitet oder eingesät): Dann wird es auf den Ausgangszustand der Arbeit zurückgesetzt. Ist ein Auftrag erledigt, werden ausgelassene Streifen passend zu deiner Arbeit fertiggestellt, und bei einem Säauftrag müssen sie wie der Rest gewalzt werden." />
 		<text name="tc_help_planning_5_title" text="Fristen" />

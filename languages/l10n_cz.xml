@@ -237,6 +237,9 @@
 		<text name="tc_ownJob_problemRemoveState" text="Před opětovným převzetím úlohy zrušte její přidělení." />
 		<text name="tc_ownJob_manageButton" text="Spravovat zakázku" />
 		<text name="tc_ownJob_managePrompt" text="%s na poli %s:" />
+		<text name="tc_tagPlace_option" text="%s: %s" />
+		<text name="tc_tagPlace_pickup" text="Vyzvednutí" />
+		<text name="tc_tagPlace_tree" text="Spadlý strom %d" />
 		<text name="tc_postJob_title" text="Nabídnout ostatním společnostem" />
 		<text name="tc_postJob_postButton" text="Nabídnout zakázku" />
 		<text name="tc_postJob_withdrawButton" text="Stáhnout nabídku" />
@@ -2895,6 +2898,8 @@
 		<text name="tc_help_planning_2" text="Podrobnosti o práci zobrazují posádku, vybavení, stav a postup práce. Sloupec Přidělení ukazuje, kdo je na každé práci. Když najatá posádka pracuje na práci, kterou nikdo nesleduje, tlačítko Jet s nimi vás posadí na sedadlo spolujezdce traktoru, pokud je volné." />
 		<text name="tc_help_planning_3_title" text="Na mapě" />
 		<text name="tc_help_planning_3" text="Úkol, který má být odevzdán, má na svém poli blikající kruh smlouvy ve hře, takže ho snadno najdete. Dodávka, kterou si sami provedete, dostane na přesném místě vykládky menší kruh, protože ikona prodejního místa na mapě se může nacházet na jiném místě vykládky (v obilné jámě na trhu, nikoli na místě skládky balíků). Pokud je váš úkol na poli, farmář ho nechává na vás." />
+		<text name="tc_help_planning_tag_title" text="Cesta k zakázce" />
+		<text name="tc_help_planning_tag" text="Chcete-li najít cestu k zakázce, vyberte ji na kartě zakázek a označte místo: při jízdě uvidíte vzdálenost, stejně jako u místa označeného na mapě. Má-li zakázka více míst, například pole a místo dodání, vyberete si jedno. Pokud lze se zakázkou dělat i něco dalšího, najdete tlačítko pod Spravovat zakázku. Označení zmizí, až dorazíte." />
 		<text name="tc_help_planning_4_title" text="Postup" />
 		<text name="tc_help_planning_4" text="Postup se odečítá ze samotného pole, bez ohledu na to, kdo řídí, a dosáhne 100 %, jakmile je odpracován podíl nastavený v části Práce na poli hotová na (výchozí nastavení 98 %). Ukazatele průběhu úkolu na obrazovce lze zobrazit pro vaše vlastní úkoly, pro všechny nebo pro žádný (Nastavení). Pole pro orbu, kultivaci nebo setí zůstane tak, jak ho najdete, pokud se od nabídky nezměnilo (už je zčásti zpracované nebo oseté): pak se vrátí do stavu, kde práce začíná. Po dokončení úkolu se vynechané pruhy dokončí tak, aby odpovídaly vaší práci, a u setí potřebují válení jako zbytek pole." />
 		<text name="tc_help_planning_5_title" text="Termíny" />

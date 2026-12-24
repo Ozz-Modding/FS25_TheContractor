@@ -165,6 +165,7 @@ source(TheContractor.dir .. "src/util/TCProtestCrowd.lua")
 source(TheContractor.dir .. "src/util/TCCrowdSound.lua")
 source(TheContractor.dir .. "src/util/TCFallenTreeBlocks.lua")
 source(TheContractor.dir .. "src/util/TCJobHotspots.lua")
+source(TheContractor.dir .. "src/util/TCJobTag.lua")
 source(TheContractor.dir .. "src/util/TCJobHud.lua")
 source(TheContractor.dir .. "src/util/TCFarmDeletion.lua")
 source(TheContractor.dir .. "src/util/TCVehicleReplace.lua")
@@ -676,6 +677,7 @@ function TheContractor:loadMap()
     TCSeatEditor.reset()
     TheContractorYardHerds.reset()
     TCJobHotspots.reset()
+    TCJobTag.reset()
     TCVergeGuide.reset()
     TCJobHud.reset()
     TheContractorRepairContracts.clearCache()
@@ -1361,6 +1363,7 @@ function TheContractor:deleteMap()
     TCPassengerSeats.reset()
     -- 088: the due jobs' map markers.
     TCJobHotspots.reset()
+    TCJobTag.reset()
     TCVergeGuide.reset()
     -- Live jobs' fields on the mission map (it goes with the map).
     TCJobFieldMask.reset()
@@ -1596,6 +1599,8 @@ function TheContractor:update(dt)
 
     -- 088: map markers on the fields of jobs due this month.
     TCJobHotspots.update(dt)
+    -- 247: the tagged job place, kept up with the job.
+    TCJobTag.update(dt)
     -- 222: the verge section to cut nearest the player, to draw.
     TCVergeGuide.update(dt)
     -- Progress bars for jobs allocated to a player.

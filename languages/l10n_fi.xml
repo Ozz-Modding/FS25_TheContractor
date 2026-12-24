@@ -237,6 +237,9 @@
 		<text name="tc_ownJob_problemRemoveState" text="Poista työn varaus ennen sen takaisin ottamista." />
 		<text name="tc_ownJob_manageButton" text="Hallitse työtä" />
 		<text name="tc_ownJob_managePrompt" text="%s, pelto %s:" />
+		<text name="tc_tagPlace_option" text="%s: %s" />
+		<text name="tc_tagPlace_pickup" text="Nouto" />
+		<text name="tc_tagPlace_tree" text="Kaatunut puu %d" />
 		<text name="tc_postJob_title" text="Tarjoa muille yrityksille" />
 		<text name="tc_postJob_postButton" text="Tarjoa työ" />
 		<text name="tc_postJob_withdrawButton" text="Peru tarjous" />
@@ -2895,6 +2898,8 @@
 		<text name="tc_help_planning_2" text="Työn tiedot näyttävät työn miehistön, laitteet, tilan ja edistymisen. Tehtävä-sarake näyttää, ketkä ovat kullakin työllä. Kun palkattu miehistö tekee työtä, jota kukaan ei seuraa, Kyytiin istuttaa sinut traktorin matkustajan istuimelle, jos sellainen on vapaana." />
 		<text name="tc_help_planning_3_title" text="Kartalla" />
 		<text name="tc_help_planning_3" text="Erääntyvällä työllä on pelin vilkkuva sopimusympyrä pellolla, joten löydät sen helposti. Itse tekemäsi toimitus saa pienemmän ympyrän tarkalleen purkupaikalle, koska myyntipisteen oma karttakuvake voi olla eri purkupaikassa (markkinoiden viljakuopassa paalien pudotuksen sijaan). Kun työsi on pellolla, maanviljelijä jättää sen sinulle." />
+		<text name="tc_help_planning_tag_title" text="Perille löytäminen" />
+		<text name="tc_help_planning_tag" text="Löydät työmaalle valitsemalla työn töiden välilehdeltä ja merkitsemällä paikan: etäisyys näkyy ajaessasi, aivan kuten kartalla merkityn paikan. Jos työllä on useita paikkoja, kuten pelto ja toimituspaikka, valitset niistä yhden. Painike on kohdassa Hallitse työtä, kun työlle voi tehdä muutakin. Merkintä poistuu, kun pääset perille." />
 		<text name="tc_help_planning_4_title" text="Edistyminen" />
 		<text name="tc_help_planning_4" text="Edistyminen luetaan pellolta itseltään, kuka tahansa ajaa, ja se saavuttaa 100 %, kun Peltotyön tehty -asetuksella asetettu osuus (oletuksena 98 %) on työstetty. Näytöllä voidaan näyttää omien töidesi edistymispalkkeja, kaikkia töitä tai ei yhtään (Asetukset). Kynnön, muokkauksen tai kylvön työn pelto jätetään sellaiseksi kuin sen löydät, ellei se ole muuttunut tarjouksen jälkeen (jo osin muokattu tai kylvetty): silloin se palautetaan siihen, mistä työ alkaa. Kun työ on valmis, väliin jääneet kaistat viimeistellään työsi mukaisiksi, ja kylvötyön kaistat on jyrättävä kuten muukin pelto." />
 		<text name="tc_help_planning_5_title" text="Eräpäivät" />

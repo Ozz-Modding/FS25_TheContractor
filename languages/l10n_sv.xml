@@ -237,6 +237,9 @@
 		<text name="tc_ownJob_problemRemoveState" text="Avallokera jobbet innan du tar tillbaka det." />
 		<text name="tc_ownJob_manageButton" text="Hantera jobb" />
 		<text name="tc_ownJob_managePrompt" text="%s på fält %s:" />
+		<text name="tc_tagPlace_option" text="%s: %s" />
+		<text name="tc_tagPlace_pickup" text="Upphämtning" />
+		<text name="tc_tagPlace_tree" text="Nedfallet träd %d" />
 		<text name="tc_postJob_title" text="Lägg ut till andra företag" />
 		<text name="tc_postJob_postButton" text="Lägg ut jobb" />
 		<text name="tc_postJob_withdrawButton" text="Dra tillbaka jobbet" />
@@ -2895,6 +2898,8 @@
 		<text name="tc_help_planning_2" text="Jobbinformation visar jobbets arbetsstyrka, utrustning, status och förlopp. Kolumnen Allokering visar vem som är på varje jobb. Medan en anlitad arbetsstyrka arbetar på ett jobb som ingen observerar sätter Åk med dig i traktorns passagerarsäte, om det finns ett ledigt." />
 		<text name="tc_help_planning_3_title" text="På kartan" />
 		<text name="tc_help_planning_3" text="Ett jobb som förfaller har spelets blinkande kontraktscirkel på sitt fält, så att du kan hitta det. En leverans du gör själv får en mindre cirkel på exakt den plats att lossa på, eftersom en försäljningsplats egen kartikon kan vara på en annan lossningspunkt (en marknadens spannmålsgrop snarare än dess balfall). Medan ditt jobb är på ett fält lämnar bonden det till dig." />
+		<text name="tc_help_planning_tag_title" text="Hitta dit" />
+		<text name="tc_help_planning_tag" text="För att hitta till ett jobb markerar du det på fliken med jobb och märker ut platsen: avståndet visas medan du kör, precis som för en plats som märkts ut på kartan. Har jobbet flera platser, till exempel ett fält och en leveransplats, väljer du vilken. Knappen finns under Hantera jobb när det finns mer du kan göra med jobbet. Märkningen försvinner när du kommer fram." />
 		<text name="tc_help_planning_4_title" text="Framsteg" />
 		<text name="tc_help_planning_4" text="Framsteg läses från själva fältet, vem som än kör, och når 100 % när andelen som ställts in av Fältarbete utfört vid (98 % som standard) är bearbetad. Jobbförloppsindikatorer på skärmen kan visas för dina egna jobb, alla eller inga (Inställningar). Fältet för ett plöjnings-, kultiverings- eller såjobb lämnas som du hittar det, om det inte har ändrats sedan erbjudandet (redan delvis bearbetat, eller sått): då återställs det till där arbetet börjar. När ett jobb är klart görs missade remsor färdiga så att de passar ditt arbete, och ett såjobbs behöver vältas som resten." />
 		<text name="tc_help_planning_5_title" text="Förfallodatum" />

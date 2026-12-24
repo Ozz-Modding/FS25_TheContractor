@@ -332,6 +332,10 @@ Credits:
                     <text text="$l10n_tc_help_planning_3"/>
                 </paragraph>
                 <paragraph>
+                    <title text="$l10n_tc_help_planning_tag_title"/>
+                    <text text="$l10n_tc_help_planning_tag"/>
+                </paragraph>
+                <paragraph>
                     <title text="$l10n_tc_help_planning_4_title"/>
                     <text text="$l10n_tc_help_planning_4"/>
                 </paragraph>

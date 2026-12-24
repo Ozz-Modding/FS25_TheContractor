@@ -237,6 +237,9 @@
 		<text name="tc_ownJob_problemRemoveState" text="Desasigna el trabajo antes de volver a aceptarlo." />
 		<text name="tc_ownJob_manageButton" text="Gestionar trabajo" />
 		<text name="tc_ownJob_managePrompt" text="%s en el campo %s:" />
+		<text name="tc_tagPlace_option" text="%s: %s" />
+		<text name="tc_tagPlace_pickup" text="Recogida" />
+		<text name="tc_tagPlace_tree" text="Árbol caído %d" />
 		<text name="tc_postJob_title" text="Publicar para otras empresas" />
 		<text name="tc_postJob_postButton" text="Publicar trabajo" />
 		<text name="tc_postJob_withdrawButton" text="Retirar publicación" />
@@ -2895,6 +2898,8 @@
 		<text name="tc_help_planning_2" text="Los detalles del trabajo muestran el equipo, el equipo, el estado y el progreso del trabajo. La columna &quot;Asignación&quot; muestra quién está trabajando en cada trabajo. Mientras un equipo contratado trabaja en un trabajo sin observadores, Ir de acompañante te sienta en el asiento del acompañante del tractor si hay uno libre." />
 		<text name="tc_help_planning_3_title" text="En el mapa" />
 		<text name="tc_help_planning_3" text="Un trabajo pendiente tiene el círculo de contrato parpadeante del juego en su campo, para que puedas encontrarlo. Una entrega que realices tú mismo tendrá un círculo más pequeño en el lugar exacto de descarga, ya que el icono del mapa de un punto de venta puede estar en un punto de descarga diferente (por ejemplo, el silo de grano de un mercado en lugar de su punto de descarga de pacas). Mientras tu trabajo esté en un campo, el agricultor te lo deja a ti." />
+		<text name="tc_help_planning_tag_title" text="Cómo llegar" />
+		<text name="tc_help_planning_tag" text="Para llegar a un trabajo, selecciónalo en la pestaña de trabajos y marca el lugar: verás la distancia mientras conduces, igual que con un lugar marcado en el mapa. Si el trabajo tiene varios lugares, como un campo y un punto de entrega, eliges cuál. El botón está en Gestionar trabajo cuando hay más acciones disponibles. La marca desaparece al llegar." />
 		<text name="tc_help_planning_4_title" text="Progreso" />
 		<text name="tc_help_planning_4" text="El progreso se lee del propio campo, independientemente de quién esté conduciendo, y alcanza el 100 % una vez que se completa la parte establecida por Trabajo de campo realizado (98 % por defecto). Puedes mostrar las barras de progreso de los trabajos en pantalla para todos ellos o ninguno (Ajustes). El campo de un trabajo de arado, cultivo o siembra se deja como lo encuentras, salvo que haya cambiado desde la oferta (ya trabajado en parte, o sembrado): entonces se devuelve al punto donde empieza el trabajo. Al terminar un trabajo, las franjas que se dejaron se terminan a juego con tu trabajo, y las de un trabajo de siembra necesitan rodillo como el resto." />
 		<text name="tc_help_planning_5_title" text="Fechas de vencimiento" />

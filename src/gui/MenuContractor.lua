@@ -1034,7 +1034,7 @@ end
 -- 203: New job always, and Cancel job for an own-field job not yet
 -- allocated. 204: or Post job, Withdraw post, or Manage job for more than
 -- one of those (getOwnJobActions). 212: Call off a taken post, or Hand back
--- another company's posted job.
+-- another company's posted job. 247: Tag Place shares that button.
 function MenuContractor:getJobsButtonInfo(selectedJob)
     local base = self.menuButtonInfo[MenuContractor.SUB_CATEGORY.JOBS]
     if selectedJob ~= nil and selectedJob.state == TheContractorJob.STATE.ACCEPTED then
@@ -1051,10 +1051,10 @@ function MenuContractor:getJobsButtonInfo(selectedJob)
         table.insert(buttons, button)
     end
     table.insert(buttons, self.btnNewOwnJob)
-    local actions = self:getOwnJobActions(selectedJob)
+    local actions = self:getJobActions(selectedJob)
     if #actions > 0 then
-        self.btnOwnJob.text = g_i18n:getText(#actions == 1 and MenuContractor.OWN_JOB_ACTION_TEXTS[actions[1]] or
-            "tc_ownJob_manageButton")
+        self.btnOwnJob.text = #actions == 1 and MenuContractor.getJobActionText(selectedJob, actions[1]) or
+            g_i18n:getText("tc_ownJob_manageButton")
         table.insert(buttons, self.btnOwnJob)
     end
     return buttons
@@ -1099,6 +1099,26 @@ function MenuContractor:getOwnJobActions(job)
         table.insert(actions, "callOff")
     end
     return actions
+end
+
+-- 247: everything the bar's last slot offers for the highlighted job: the
+-- own-field actions, then "tag" for a job with a place to go to.
+function MenuContractor:getJobActions(job)
+    local actions = self:getOwnJobActions(job)
+    if job ~= nil and #TCJobTag.getPlaces(job) > 0 then
+        table.insert(actions, "tag")
+    end
+    return actions
+end
+
+-- Tag Place, or Untag for a job whose only place is the tagged one.
+function MenuContractor.getJobActionText(job, action)
+    if action == "tag" then
+        local places = TCJobTag.getPlaces(job)
+        local isUntag = #places == 1 and TCJobTag.isTagged(job, places[1].key)
+        return g_i18n:getText(isUntag and "action_untag" or "action_tag")
+    end
+    return g_i18n:getText(MenuContractor.OWN_JOB_ACTION_TEXTS[action])
 end
 
 -- Which tabs are shown: the Workshop only with ADS (100), the Auction only
@@ -4914,16 +4934,16 @@ function MenuContractor:pickPostPrice(field, jobType, fruitTypeIndex, onPicked)
         g_i18n:getText("tc_postJob_title"), texts, defaultIndex)
 end
 
--- 204: the own-field job's button: its one action, or a list of them.
+-- 204, 247: the highlighted job's button: its one action, or a list of them.
 function MenuContractor:onClickOwnJob()
     local job = self:getSelectedJob()
-    local actions = self:getOwnJobActions(job)
+    local actions = self:getJobActions(job)
     if #actions == 1 then
         self:runOwnJobAction(job, actions[1])
     elseif #actions > 1 then
         local texts = {}
         for _, action in ipairs(actions) do
-            table.insert(texts, g_i18n:getText(MenuContractor.OWN_JOB_ACTION_TEXTS[action]))
+            table.insert(texts, MenuContractor.getJobActionText(job, action))
         end
         OptionDialog.show(function(index)
             local action = actions[index]
@@ -4935,8 +4955,40 @@ function MenuContractor:onClickOwnJob()
     end
 end
 
+-- 247: tags the job's place, or untags it. More than one place is a list,
+-- with untagging at its end while one of them's the tag.
+function MenuContractor:onClickTagPlace(job)
+    local places = TCJobTag.getPlaces(job)
+    if #places == 1 then
+        if TCJobTag.isTagged(job, places[1].key) then
+            TCJobTag.clear()
+        else
+            TCJobTag.tag(job, places[1].key)
+        end
+        self:setMenuButtonInfoDirty()
+    elseif #places > 1 then
+        local texts = {}
+        for _, place in ipairs(places) do
+            table.insert(texts, place.text)
+        end
+        local canUntag = TCJobTag.isTagged(job)
+        if canUntag then
+            table.insert(texts, g_i18n:getText("action_untag"))
+        end
+        OptionDialog.show(function(index)
+            if places[index] ~= nil then
+                TCJobTag.tag(job, places[index].key)
+            elseif canUntag and index == #places + 1 then
+                TCJobTag.clear()
+            end
+        end, job:getDisplayTitle(), g_i18n:getText("action_tag"), texts)
+    end
+end
+
 function MenuContractor:runOwnJobAction(job, action)
-    if action == "remove" then
+    if action == "tag" then
+        self:onClickTagPlace(job)
+    elseif action == "remove" then
         self:onClickRemoveOwnJob(job)
     elseif action == "post" then
         local jobId = job.id

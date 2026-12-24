@@ -237,6 +237,9 @@
 		<text name="tc_ownJob_problemRemoveState" text="Annulla l'assegnazione del lavoro prima di riprenderlo." />
 		<text name="tc_ownJob_manageButton" text="Gestisci lavoro" />
 		<text name="tc_ownJob_managePrompt" text="%s sul campo %s:" />
+		<text name="tc_tagPlace_option" text="%s: %s" />
+		<text name="tc_tagPlace_pickup" text="Ritiro" />
+		<text name="tc_tagPlace_tree" text="Albero caduto %d" />
 		<text name="tc_postJob_title" text="Offri alle altre aziende" />
 		<text name="tc_postJob_postButton" text="Offri lavoro" />
 		<text name="tc_postJob_withdrawButton" text="Ritira offerta" />
@@ -2895,6 +2898,8 @@
 		<text name="tc_help_planning_2" text="La colonna &quot;Dettagli lavoro&quot; mostra la squadra, le attrezzature, lo stato e l'avanzamento del lavoro. La colonna &quot;Assegnazione&quot; mostra chi è assegnato a ciascun lavoro. Mentre una squadra assunta lavora a un lavoro senza osservatori, Sali a bordo ti fa sedere sul sedile del passeggero del trattore, se ce n'è uno libero." />
 		<text name="tc_help_planning_3_title" text="Sulla mappa" />
 		<text name="tc_help_planning_3" text="Un lavoro in scadenza è indicato dal cerchio lampeggiante del contratto sul campo, in modo da poterlo individuare. Una consegna effettuata personalmente viene visualizzata con un cerchio più piccolo nel punto esatto di scarico, poiché l'icona sulla mappa di un punto vendita può trovarsi in un punto di scarico diverso (ad esempio, la fossa del grano del mercato anziché il punto di scarico delle balle). Mentre il tuo lavoro si trova in un campo, il contadino te lo lascia." />
+		<text name="tc_help_planning_tag_title" text="Trovare la strada" />
+		<text name="tc_help_planning_tag" text="Per raggiungere un lavoro, selezionalo nella scheda dei lavori e contrassegna il luogo: mentre guidi vedrai la distanza, come per un luogo contrassegnato sulla mappa. Se un lavoro ha più luoghi, ad esempio un campo e un punto di consegna, scegli quale. Il pulsante si trova in Gestisci lavoro quando ci sono altre azioni disponibili. Il contrassegno scompare all'arrivo." />
 		<text name="tc_help_planning_4_title" text="Avanzamento" />
 		<text name="tc_help_planning_4" text="L'avanzamento viene letto direttamente dal campo, da chi sta guidando, e raggiunge il 100% una volta completata la quota impostata per il lavoro sul campo (98% di default). Le barre di avanzamento dei lavori sullo schermo possono essere visualizzate per i tuoi lavori, per tutti o per nessuno (Impostazioni). Il campo di un lavoro di aratura, coltivazione o semina viene lasciato come lo trovi, a meno che non sia cambiato dall'offerta (già lavorato in parte, o seminato): allora viene riportato al punto da cui parte il lavoro. Finito un lavoro, le strisce saltate vengono completate in linea con il tuo lavoro, e quelle di una semina vanno rullate come il resto." />
 		<text name="tc_help_planning_5_title" text="Scadenze" />

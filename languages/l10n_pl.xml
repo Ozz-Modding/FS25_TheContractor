@@ -237,6 +237,9 @@
 		<text name="tc_ownJob_problemRemoveState" text="Cofnij przydział zadania przed jego odzyskaniem." />
 		<text name="tc_ownJob_manageButton" text="Zarządzaj zadaniem" />
 		<text name="tc_ownJob_managePrompt" text="%s na polu %s:" />
+		<text name="tc_tagPlace_option" text="%s: %s" />
+		<text name="tc_tagPlace_pickup" text="Odbiór" />
+		<text name="tc_tagPlace_tree" text="Powalone drzewo %d" />
 		<text name="tc_postJob_title" text="Zleć innym firmom" />
 		<text name="tc_postJob_postButton" text="Zleć zadanie" />
 		<text name="tc_postJob_withdrawButton" text="Wycofaj zlecenie" />
@@ -2895,6 +2898,8 @@
 		<text name="tc_help_planning_2" text="Szczegóły zadania pokazują załogę, sprzęt, status i postępy. Kolumna „Przydział” pokazuje, kto jest zaangażowany w każde zadanie. Gdy wynajęta załoga wykonuje zadanie, którego nikt nie obserwuje, Jedź z nimi sadza cię na fotelu pasażera ciągnika, jeśli jest wolny." />
 		<text name="tc_help_planning_3_title" text="Na mapie" />
 		<text name="tc_help_planning_3" text="Zadanie, które jest do wykonania, ma migający okrąg kontraktu w grze na swoim polu, dzięki czemu można je znaleźć. Dostawa, którą wykonasz samodzielnie, ma mniejszy okrąg wskazujący dokładne miejsce rozładunku, ponieważ ikona punktu sprzedaży na mapie może znajdować się w innym miejscu rozładunku (w zbiorniku zbożowym na targu, a nie w miejscu składowania bel). Podczas gdy Twoje zadanie jest na polu, rolnik powierza je Tobie." />
+		<text name="tc_help_planning_tag_title" text="Jak trafić na miejsce" />
+		<text name="tc_help_planning_tag" text="Aby trafić na miejsce zadania, zaznacz je na karcie zadań i oznacz miejsce: podczas jazdy zobaczysz odległość, tak jak przy miejscu oznaczonym na mapie. Jeśli zadanie ma kilka miejsc, na przykład pole i punkt dostawy, wybierasz jedno. Gdy z zadaniem można zrobić coś więcej, przycisk znajduje się w Zarządzaj zadaniem. Oznaczenie znika po dotarciu na miejsce." />
 		<text name="tc_help_planning_4_title" text="Postęp" />
 		<text name="tc_help_planning_4" text="Postęp jest odczytywany z samego pola, niezależnie od tego, kto nim kieruje, i osiąga 100% po wykonaniu pracy w ilości określonej przez parametr „Praca na polu wykonana” (domyślnie 98%). Paski postępu zadania na ekranie mogą być wyświetlane dla Twoich własnych zadań, wszystkich lub żadnego (Ustawienia). Pole zadania orki, kultywacji lub siewu zostaje takie, jakie je zastaniesz, chyba że zmieniło się od oferty (już częściowo uprawione lub obsiane): wtedy wraca do stanu, od którego zaczyna się praca. Po wykonaniu zadania pominięte pasy są wykańczane zgodnie z Twoją pracą, a przy siewie wymagają wałowania jak reszta." />
 		<text name="tc_help_planning_5_title" text="Terminy" />

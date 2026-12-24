@@ -237,6 +237,9 @@
 		<text name="tc_ownJob_problemRemoveState" text="Unallocate the job before taking it back."/>
 		<text name="tc_ownJob_manageButton" text="Manage job"/>
 		<text name="tc_ownJob_managePrompt" text="%s on Field %s:"/>
+		<text name="tc_tagPlace_option" text="%s: %s"/>
+		<text name="tc_tagPlace_pickup" text="Pickup"/>
+		<text name="tc_tagPlace_tree" text="Fallen tree %d"/>
 		<text name="tc_postJob_title" text="Post to other companies"/>
 		<text name="tc_postJob_postButton" text="Post job"/>
 		<text name="tc_postJob_withdrawButton" text="Withdraw post"/>
@@ -2905,6 +2908,8 @@
 		<text name="tc_help_planning_2" text="Job Details shows the job's crew, equipment, status and progress. The Allocation column shows who's on each job. While a hired crew is working a job nobody's observing, Ride along puts you in the tractor's passenger seat, if it has a free one."/>
 		<text name="tc_help_planning_3_title" text="On the map"/>
 		<text name="tc_help_planning_3" text="A job that's due has the game's flashing contract circle on its field, so you can find it. A delivery you make yourself gets a smaller circle on the exact spot to unload at, since a selling point's own map icon can be at a different unloading point (a market's grain pit rather than its bale drop). While your job is on a field, the farmer leaves it to you."/>
+		<text name="tc_help_planning_tag_title" text="Finding your way"/>
+		<text name="tc_help_planning_tag" text="To find your way to a job, highlight it on the Jobs tab and choose Tag Place: its distance shows as you drive, just as for a place tagged on the map. Where a job has more than one place, such as a field and a delivery point, you pick which. The button is under Manage job when there's more you can do with the job. The tag goes when you get there."/>
 		<text name="tc_help_planning_4_title" text="Progress"/>
 		<text name="tc_help_planning_4" text="Progress is read from the field itself, whoever is driving, and reaches 100% once the share set by Field work done at (98% by default) is worked. Job progress bars on screen can be shown for your own jobs, all of them or none (Settings). A ploughing, cultivating or sowing job's field is left as you find it, unless it has moved on since the offer (partly worked already, or sown): then it's set back to where the work starts. Once a job's done, any strips it missed are finished to match your work, and a sowing job's need rolling like the rest."/>
 		<text name="tc_help_planning_5_title" text="Due dates"/>

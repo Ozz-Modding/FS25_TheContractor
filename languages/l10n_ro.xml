@@ -237,6 +237,9 @@
 		<text name="tc_ownJob_problemRemoveState" text="Anulați alocarea sarcinei înainte de a o prelua înapoi." />
 		<text name="tc_ownJob_manageButton" text="Gestionează lucrarea" />
 		<text name="tc_ownJob_managePrompt" text="%s pe câmpul %s:" />
+		<text name="tc_tagPlace_option" text="%s: %s" />
+		<text name="tc_tagPlace_pickup" text="Ridicare" />
+		<text name="tc_tagPlace_tree" text="Copac căzut %d" />
 		<text name="tc_postJob_title" text="Oferă altor companii" />
 		<text name="tc_postJob_postButton" text="Oferă lucrarea" />
 		<text name="tc_postJob_withdrawButton" text="Retrage oferta" />
@@ -2895,6 +2898,8 @@
 		<text name="tc_help_planning_2" text="Detalii despre lucrare arată echipa, echipamentul, starea și progresul lucrării. Coloana Alocare arată cine se ocupă de fiecare lucrare. Cât timp o echipă angajată lucrează la o lucrare pe care nu o urmărește nimeni, Mergi cu ei te așază pe scaunul de pasager al tractorului, dacă există unul liber." />
 		<text name="tc_help_planning_3_title" text="Pe hartă" />
 		<text name="tc_help_planning_3" text="O lucrare scadentă are cercul de contract intermitent al jocului pe câmpul său, astfel încât să o poți găsi. O livrare pe care o faci singur primește un cerc mai mic pe locul exact unde se poate descărca, deoarece pictograma proprie a hărții unui punct de vânzare poate fi la un alt punct de descărcare (groapa de cereale a unei piețe, mai degrabă decât la debarcarea baloturilor). În timp ce lucrarea ta este pe un câmp, fermierul o lasă în seama ta." />
+		<text name="tc_help_planning_tag_title" text="Cum ajungi" />
+		<text name="tc_help_planning_tag" text="Ca să ajungi la o lucrare, selecteaz-o în fila cu lucrări și marchează locul: vezi distanța în timp ce conduci, la fel ca pentru un loc marcat pe hartă. Dacă lucrarea are mai multe locuri, de exemplu un câmp și un punct de livrare, alegi unul. Butonul se află în Gestionează lucrarea când mai sunt și alte acțiuni. Marcajul dispare când ajungi." />
 		<text name="tc_help_planning_4_title" text="Progres" />
 		<text name="tc_help_planning_4" text="Progresul este citit de pe câmp, indiferent de cine conduce, și ajunge la 100% odată ce cota setată de Lucrări pe teren efectuate la (98% implicit) este lucrată. Barele de progres ale lucrărilor de pe ecran pot fi afișate pentru propriile lucrări, pentru toate sau pentru niciuna (Setări). Câmpul unei lucrări de arat, cultivat sau semănat rămâne așa cum îl găsești, cu excepția cazului în care s-a schimbat de la ofertă (deja lucrat parțial sau semănat): atunci este readus la starea de unde începe lucrarea. După terminarea unei lucrări, fâșiile omise sunt finalizate potrivit lucrării tale, iar cele ale unei semănări trebuie tăvălugite ca restul." />
 		<text name="tc_help_planning_5_title" text="Date scadente" />

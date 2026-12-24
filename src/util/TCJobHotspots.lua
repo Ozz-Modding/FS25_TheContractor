@@ -240,8 +240,16 @@ end
 -- makes (needsPlayerDelivery) that isn't done yet, on a job marked as its
 -- field would be (isMarked).
 function TCJobHotspots.getDropSpot(job, lastDayOfMonth)
-    if TCHaulage == nil or job.deliveryStationName == nil or not job:needsPlayerDelivery() or
-            not TCJobHotspots.isMarked(job, lastDayOfMonth) then
+    if not TCJobHotspots.isMarked(job, lastDayOfMonth) then
+        return nil
+    end
+    return TCJobHotspots.getPendingDropSpot(job)
+end
+
+-- 176, 247: the drop point of a delivery the farm's player makes that isn't
+-- done yet, whenever the job's due, or nil.
+function TCJobHotspots.getPendingDropSpot(job)
+    if TCHaulage == nil or job.deliveryStationName == nil or not job:needsPlayerDelivery() then
         return nil
     end
     if job.requiredLiters ~= nil and job.requiredLiters > 0 and job.deliveredLiters ~= nil and

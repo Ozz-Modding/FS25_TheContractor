@@ -237,6 +237,9 @@
 		<text name="tc_ownJob_problemRemoveState" text="Visszavétel előtt vond vissza a munka hozzárendelését." />
 		<text name="tc_ownJob_manageButton" text="Feladat kezelése" />
 		<text name="tc_ownJob_managePrompt" text="%s, %s mező:" />
+		<text name="tc_tagPlace_option" text="%s: %s" />
+		<text name="tc_tagPlace_pickup" text="Felvétel" />
+		<text name="tc_tagPlace_tree" text="Kidőlt fa %d" />
 		<text name="tc_postJob_title" text="Meghirdetés más cégeknek" />
 		<text name="tc_postJob_postButton" text="Feladat meghirdetése" />
 		<text name="tc_postJob_withdrawButton" text="Meghirdetés visszavonása" />
@@ -2895,6 +2898,8 @@
 		<text name="tc_help_planning_2" text="A Munka részletei a munka személyzetét, felszerelését, állapotát és előrehaladását mutatják. Az Elosztás oszlop azt mutatja, hogy kik dolgoznak az egyes munkákon. Amíg egy bérelt személyzet olyan munkán dolgozik, amelyet senki sem figyel, a Beszállás a traktor utasülésére ültet, ha van szabad." />
 		<text name="tc_help_planning_3_title" text="A térképen" />
 		<text name="tc_help_planning_3" text="A határidős munkáknál a játék villogó szerződéses köre látható a szántóföldjükön, így könnyen megtalálhatod őket. A saját magad által elvégzett szállítások egy kisebb kört kapnak a kirakodás pontos helyén, mivel egy értékesítési pont saját térképi ikonja egy másik kirakodási ponton is lehet (egy piac gabonagödörében, nem pedig a bálalerakóhelyen). Amíg a munkád a szántóföldön van, a gazda rád hagyja azt." />
+		<text name="tc_help_planning_tag_title" text="Odatalálás" />
+		<text name="tc_help_planning_tag" text="Ha oda szeretnél találni egy feladathoz, jelöld ki a feladatok lapján, és jelöld meg a helyet: vezetés közben látod a távolságot, akárcsak a térképen megjelölt helyeknél. Ha a feladatnak több helye van, például egy mező és egy szállítási pont, te választasz. Ha mást is tehetsz a feladattal, a gombot a Feladat kezelése alatt találod. A jelölés eltűnik, amikor odaérsz." />
 		<text name="tc_help_planning_4_title" text="Haladás" />
 		<text name="tc_help_planning_4" text="A haladást magáról a szántóföldről olvassuk le, bárki is vezet, és eléri a 100%-ot, ha a „Mezőmunka elvégzése” által beállított arány (alapértelmezés szerint 98%) megtörtént. A képernyőn megjelenő munkafolyamat-sávok megjeleníthetők a saját munkáidhoz, az összeshez vagy egyhez sem (Beállítások). A szántási, kultivátoros vagy vetési munka tábláját úgy hagyjuk, ahogy találod, kivéve, ha az ajánlat óta megváltozott (már részben megművelték vagy bevetették): ekkor visszaállítjuk oda, ahonnan a munka indul. Ha egy munka kész, a kimaradt sávokat a munkádhoz illően befejezzük, és a vetési munkáé hengerezést igényel, mint a többi." />
 		<text name="tc_help_planning_5_title" text="Határidők" />

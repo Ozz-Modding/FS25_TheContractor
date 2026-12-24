@@ -237,6 +237,9 @@
 		<text name="tc_ownJob_problemRemoveState" text="Fjern allokeringen af jobbet, før du tager det tilbage." />
 		<text name="tc_ownJob_manageButton" text="Administrer job" />
 		<text name="tc_ownJob_managePrompt" text="%s på mark %s:" />
+		<text name="tc_tagPlace_option" text="%s: %s" />
+		<text name="tc_tagPlace_pickup" text="Afhentning" />
+		<text name="tc_tagPlace_tree" text="Væltet træ %d" />
 		<text name="tc_postJob_title" text="Udbyd til andre virksomheder" />
 		<text name="tc_postJob_postButton" text="Udbyd job" />
 		<text name="tc_postJob_withdrawButton" text="Træk udbud tilbage" />
@@ -2895,6 +2898,8 @@
 		<text name="tc_help_planning_2" text="Jobdetaljer viser jobbets hold, udstyr, status og status. Kolonnen Allokering viser, hvem der er på hvert job. Mens et lejet hold arbejder på et job, som ingen observerer, sætter Kør med dig på traktorens passagersæde, hvis der er et ledigt." />
 		<text name="tc_help_planning_3_title" text="På kortet" />
 		<text name="tc_help_planning_3" text="Et job, der forfalder, har spillets blinkende kontraktcirkel på sin mark, så du kan finde det. En levering, du selv foretager, får en mindre cirkel på det præcise sted at losse, da et salgssteds eget kortikon kan være på et andet lossepunkt (et marked's korngrav i stedet for dets balleaflevering). Mens dit job er på en mark, overlader landmanden det til dig." />
+		<text name="tc_help_planning_tag_title" text="Find vej" />
+		<text name="tc_help_planning_tag" text="Vil du finde vej til et job, så vælg det på fanen med job og markér stedet: afstanden vises, mens du kører, ligesom for et sted markeret på kortet. Har et job flere steder, f.eks. en mark og et leveringssted, vælger du selv hvilket. Knappen ligger under Administrer job, når der er mere, du kan gøre med jobbet. Markeringen forsvinder, når du når frem." />
 		<text name="tc_help_planning_4_title" text="Fremskridt" />
 		<text name="tc_help_planning_4" text="Fremskridt aflæses fra selve marken, uanset hvem der kører, og når 100%, når den andel, der er indstillet af Markarbejde udført kl. (98% som standard), er bearbejdet. Jobstatuslinjer på skærmen kan vises for dine egne job, alle eller ingen (Indstillinger). Marken til et pløje-, kultiverings- eller såjob efterlades, som du finder den, medmindre den har ændret sig siden tilbuddet (allerede delvist bearbejdet eller tilsået): så sættes den tilbage til, hvor arbejdet starter. Når et job er færdigt, gøres de striber, det missede, færdige, så de passer til dit arbejde, og et såjobs skal tromles ligesom resten." />
 		<text name="tc_help_planning_5_title" text="Forfaldsdatoer" />

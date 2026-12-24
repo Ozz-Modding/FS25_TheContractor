@@ -237,6 +237,9 @@
 		<text name="tc_ownJob_problemRemoveState" text="Deactiveer de klus voordat je hem weer oppakt." />
 		<text name="tc_ownJob_manageButton" text="Taak beheren" />
 		<text name="tc_ownJob_managePrompt" text="%s op veld %s:" />
+		<text name="tc_tagPlace_option" text="%s: %s" />
+		<text name="tc_tagPlace_pickup" text="Ophalen" />
+		<text name="tc_tagPlace_tree" text="Omgevallen boom %d" />
 		<text name="tc_postJob_title" text="Aanbieden aan andere bedrijven" />
 		<text name="tc_postJob_postButton" text="Taak aanbieden" />
 		<text name="tc_postJob_withdrawButton" text="Aanbod intrekken" />
@@ -2895,6 +2898,8 @@
 		<text name="tc_help_planning_2" text="Taakdetails toont de bemanning, de uitrusting, de status en de voortgang van de taak. De kolom 'Toewijzing' toont wie er aan elke taak werkt. Terwijl een ingehuurde bemanning aan een taak zonder waarnemers werkt, zet Meerijden je op de passagiersstoel van de trekker, als er een vrij is." />
 		<text name="tc_help_planning_3_title" text="Op de kaart" />
 		<text name="tc_help_planning_3" text="Een taak die voltooid moet zijn, heeft de knipperende contractcirkel van het spel op het veld, zodat je deze kunt vinden. Een levering die je zelf doet, krijgt een kleinere cirkel op de exacte plek waar je moet lossen, omdat het kaartpictogram van een verkooppunt zich op een ander lospunt kan bevinden (bijvoorbeeld de graanput van een markt in plaats van de balenafgifte). Terwijl je taak op een veld ligt, laat de boer deze aan jou over." />
+		<text name="tc_help_planning_tag_title" text="De weg vinden" />
+		<text name="tc_help_planning_tag" text="Om de weg naar een taak te vinden, selecteer je die op het tabblad met taken en markeer je de plaats: tijdens het rijden zie je de afstand, net als bij een plaats die je op de kaart markeert. Heeft een taak meerdere plaatsen, zoals een veld en een afleverpunt, dan kies je er een. De knop staat onder Taak beheren als je meer met de taak kunt doen. De markering verdwijnt zodra je er bent." />
 		<text name="tc_help_planning_4_title" text="Voortgang" />
 		<text name="tc_help_planning_4" text="De voortgang wordt afgelezen van het veld zelf, van degene die rijdt, en bereikt 100% zodra het aandeel dat is ingesteld door Veldwerk voltooid op (standaard 98%) is afgewerkt. Voortgangsbalken op het scherm kunnen worden weergegeven voor je eigen taken, al je taken of geen enkele (Instellingen). Het veld van een ploeg-, cultivator- of zaaitaak blijft zoals je het aantreft, tenzij het sinds het aanbod veranderd is (al deels bewerkt, of ingezaaid): dan wordt het teruggezet naar waar het werk begint. Is een taak klaar, dan worden gemiste stroken afgewerkt zoals jouw werk, en die van een zaaitaak moeten net als de rest gerold worden." />
 		<text name="tc_help_planning_5_title" text="Uiterste datums" />
