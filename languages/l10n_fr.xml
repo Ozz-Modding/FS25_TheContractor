@@ -15,8 +15,8 @@
 		<text name="tc_setting_adsWorkshopMargin" text="Marge de la zone de réparation" />
 		<text name="tc_setting_adsFieldMargin" text="Marge sur les pannes sur le terrain" />
 		<text name="tc_toolTip_nameStyle" text="Origine des noms des personnes : personnel, candidats, agriculteurs et tous les autres. Les styles « Européens (mixte) » et « Mixte » utilisent un style différent pour chaque personne. Les personnes déjà nommées gardent leur nom, sauf si vous retirez les noms au sort ci-dessous." />
-		<text name="tc_toolTip_adsWorkshopMargin" text="Votre marge habituelle sur les réparations et entretiens Advanced Damage System dans vos zones de réparation, en plus du coût de la réparation la moins chère (pièces et main-d'œuvre). Avec le coût, elle fait le prix du marché, d'où partent vos devis." />
-		<text name="tc_toolTip_adsFieldMargin" text="Votre marge habituelle sur les pannes Advanced Damage System aux champs, en plus du coût de la réparation la moins chère (pièces et main-d'œuvre). Avec le coût, elle fait le prix du marché, d'où partent vos devis." />
+		<text name="tc_toolTip_adsWorkshopMargin" text="Votre marge habituelle sur les réparations et entretiens Advanced Damage System dans vos zones de réparation, en plus de la main-d'œuvre de la réparation la moins chère. Avec les pièces à prix coûtant et des frais de livraison fixes pour chacune, elle fait le prix du marché, d'où partent vos devis." />
+		<text name="tc_toolTip_adsFieldMargin" text="Votre marge habituelle sur les pannes Advanced Damage System aux champs, en plus de la main-d'œuvre de la réparation la moins chère. Avec les pièces à prix coûtant et des frais de livraison fixes pour chacune, elle fait le prix du marché, d'où partent vos devis." />
 		<text name="tc_setting_farmerRetirements" text="Départs à la retraite des agriculteurs" />
 		<text name="tc_toolTip_farmerRetirements" text="Activé : de temps en temps, un agriculteur prend sa retraite et une nouvelle personne reprend son exploitation, avec ses terres, sa cour, ses machines et les tâches que vous lui avez réservées, à la moitié de votre relation avec l'ancien agriculteur. Les agriculteurs que vous avez renommés ou modifiés peuvent également prendre leur retraite et sont alors remplacés définitivement. Désactivé : les agriculteurs ne prennent jamais leur retraite d'eux-mêmes." />
 		<text name="tc_setting_staffBreaks" text="Pauses du personnel" />
@@ -1635,7 +1635,7 @@
 		<text name="tc_repair_planHours" text="Travaux" />
 		<text name="tc_repair_planSubcontract" text="Sous-traitance" />
 		<text name="tc_repair_planMissing" text="Réalisation complète en interne" />
-		<text name="tc_repair_planCost" text="Pièces et main-d'œuvre" />
+		<text name="tc_repair_planCost" text="Coût" />
 		<text name="tc_repair_planAgreedPrice" text="Prix convenu" />
 		<text name="tc_repair_planAgreedProfit" text="Marge au prix convenu" />
 		<text name="tc_repair_planGoingRateProfit" text="Bénéfice au prix du marché" />
@@ -1643,6 +1643,7 @@
 		<text name="tc_repairQuote_titleDefault" text="Devis" />
 		<text name="tc_repairQuote_title" text="Devis : %s" />
 		<text name="tc_repairQuote_sectionWork" text="Le travail" />
+		<text name="tc_repairQuote_deliveryLabel" text="Livraison des pièces" />
 		<text name="tc_repairQuote_wagesLabel" text="Salaires" />
 		<text name="tc_repairQuote_wagesValue" text="%s (%.1f h à %s/h)" />
 		<text name="tc_repairQuote_sectionQuote" text="Votre devis" />
@@ -1664,7 +1665,7 @@
 		<text name="tc_repairQuote_customerLabel" text="Client" />
 		<text name="tc_repairQuote_send" text="Émettre un devis" />
 		<text name="tc_quote_goingRateLabel" text="Prix du marché" />
-		<text name="tc_quote_goingRateRepair" text="%s (coût + %d%%)" />
+		<text name="tc_quote_goingRateRepair" text="%s (main-d'œuvre + %d%%)" />
 		<text name="tc_quote_stepLabel" text="Votre devis" />
 		<text name="tc_quote_urgencyLabel" text="Urgence" />
 		<text name="tc_quote_urgencyNone" text="Aucune" />
@@ -3244,7 +3245,7 @@
 		<text name="tc_help_repairContracts_2_title" text="Inspection préalable" />
 		<text name="tc_help_repairContracts_2" text="Inspectez la machine (une boîte à outils suffit, ou apportez-la à l'atelier) pour identifier le problème. Aucune autre intervention ne peut être effectuée tant qu'un prix n'est pas convenu. L'onglet Atelier liste ensuite chaque panne, les solutions possibles, si votre kit de réparation la prend en charge et votre forfait le plus économique." />
 		<text name="tc_help_repairContracts_3_title" text="Devis" />
-		<text name="tc_help_repairContracts_3" text="Une fois inspectée, choisissez Devis sur l'offre et fixez votre prix, comme pour tout travail (voir Prix et devis) : le prix du marché est le coût plus votre marge habituelle. Le client accepte ou emporte la machine. Une réputation de prix abusifs signifie moins de clients pendant un temps." />
+		<text name="tc_help_repairContracts_3" text="Une fois inspectée, choisissez Devis sur l'offre et fixez votre prix, comme pour tout travail (voir Prix et devis) : le prix du marché est la main-d'œuvre plus votre marge habituelle, avec les pièces à prix coûtant et des frais de livraison fixes pour chacune. Demander plus ou moins ne change pas le prix des pièces. Le client accepte ou emporte la machine. Une réputation de prix abusifs signifie moins de clients pendant un temps." />
 		<text name="tc_help_repairContracts_4_title" text="Travaux en cours" />
 		<text name="tc_help_repairContracts_4" text="La liste de contrôle de l'onglet Atelier indique les tâches restantes. En regardant la machine à pied, la même liste s'affiche à l'écran. Les deux indiquent la qualité de chaque consommable à l'arrivée et signalent tout ce qui est monté en dessous de ce qu'attend le propriétaire. Le travail est terminé et payé une fois que tous les défauts initiaux sont corrigés (ou que toutes les interventions prévues sur la liste de réparation sont effectuées) avant la date d'échéance et que le propriétaire vient récupérer le véhicule une heure plus tard. Un véhicule laissé en plus mauvais état qu'à son arrivée n'est pas payé et le propriétaire peut faire une réclamation. Un nouveau contrôle est effectué lors de la reprise du véhicule : un véhicule démonté après réparation entraîne une perte de réputation équivalente et peut donner lieu à une réclamation, même si le paiement est maintenu. L'utilisation de pièces d'occasion ou de pièces de rechange, ou de pièces de qualité inférieure (huiles, filtres, batteries) peut être découverte quelques jours plus tard et nuit à la réputation." />
 		<text name="tc_help_repairContracts_5_title" text="Pièces usagées" />

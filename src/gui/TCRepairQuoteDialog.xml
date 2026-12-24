@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
 <!-- Quote dialog, a workshop job's layout (102, 214), see TCQuoteDialog.lua.
      The dialog frame of TCAdvertisingDialog.xml around two panel-kit cards
-     (043): the work (the cheapest fix's parts and wages), then the quote
+     (043): the work (the cheapest fix's parts, delivery and wages), then the quote
      (the going rate, the price picker and the price, plan, profit, customer
      and urgency rows that follow it, each with a chip), ending with the
      missing kit as chips. Positions inside the canvas are offsets from its
@@ -9,7 +9,7 @@
 <GUI onOpen="onOpen" onClose="onClose" onCreate="onCreate">
     <GuiElement profile="newLayer"/>
     <Bitmap profile="dialogFullscreenBg" id="dialogBg"/>
-    <GuiElement profile="fs25_dialogBg" id="dialogElement" size="760px 728px">
+    <GuiElement profile="fs25_dialogBg" id="dialogElement" size="760px 762px">
         <ThreePartBitmap profile="fs25_dialogBgMiddle"/>
         <ThreePartBitmap profile="fs25_dialogBgTop"/>
         <ThreePartBitmap profile="fs25_dialogBgBottom"/>
@@ -20,7 +20,7 @@
             <GuiElement profile="tc_quoteCanvasWorkshop" position="0px -76px">
 
                 <!-- The work: what the going rate is built on. -->
-                <RoundCorner profile="tc_panel" position="0px 0px" size="700px 160px"/>
+                <RoundCorner profile="tc_panel" position="0px 0px" size="700px 194px"/>
                 <Text profile="tc_sectionTitle" text="$l10n_tc_repairQuote_sectionWork" position="24px -14px" size="652px 24px"/>
                 <Bitmap profile="tc_divider" position="24px -42px" size="652px 1px"/>
 
@@ -30,61 +30,66 @@
                     <Bitmap profile="tc_detailRowDivider"/>
                 </GuiElement>
                 <GuiElement profile="tc_repairQuoteRow" position="24px -82px" size="652px 34px">
+                    <Text profile="tc_detailLabel" text="$l10n_tc_repairQuote_deliveryLabel" position="0px 0px" size="200px 34px"/>
+                    <Text profile="tc_detailValue" id="deliveryText" text="" position="210px 0px" size="300px 34px"/>
+                    <Bitmap profile="tc_detailRowDivider"/>
+                </GuiElement>
+                <GuiElement profile="tc_repairQuoteRow" position="24px -116px" size="652px 34px">
                     <Text profile="tc_detailLabel" text="$l10n_tc_repairQuote_wagesLabel" position="0px 0px" size="200px 34px"/>
                     <Text profile="tc_detailValue" id="wagesText" text="" position="210px 0px" size="440px 34px"/>
                     <Bitmap profile="tc_detailRowDivider"/>
                 </GuiElement>
-                <GuiElement profile="tc_repairQuoteRow" position="24px -116px" size="652px 34px">
+                <GuiElement profile="tc_repairQuoteRow" position="24px -150px" size="652px 34px">
                     <Text profile="tc_detailLabel" text="$l10n_tc_repair_planCost" position="0px 0px" size="200px 34px"/>
                     <Text profile="tc_detailValue" id="costText" text="" position="210px 0px" size="300px 34px" textBold="true"/>
                 </GuiElement>
 
                 <!-- The quote: the price, and what it comes to. -->
-                <RoundCorner profile="tc_panel" position="0px -176px" size="700px 368px"/>
-                <Text profile="tc_sectionTitle" text="$l10n_tc_repairQuote_sectionQuote" position="24px -190px" size="652px 24px"/>
-                <Bitmap profile="tc_divider" position="24px -218px" size="652px 1px"/>
+                <RoundCorner profile="tc_panel" position="0px -210px" size="700px 368px"/>
+                <Text profile="tc_sectionTitle" text="$l10n_tc_repairQuote_sectionQuote" position="24px -224px" size="652px 24px"/>
+                <Bitmap profile="tc_divider" position="24px -252px" size="652px 1px"/>
 
-                <GuiElement profile="tc_repairQuoteRow" position="24px -224px" size="652px 34px">
+                <GuiElement profile="tc_repairQuoteRow" position="24px -258px" size="652px 34px">
                     <Text profile="tc_detailLabel" text="$l10n_tc_quote_goingRateLabel" position="0px 0px" size="200px 34px"/>
                     <Text profile="tc_detailValue" id="goingRateText" text="" position="210px 0px" size="440px 34px"/>
                     <Bitmap profile="tc_detailRowDivider"/>
                 </GuiElement>
-                <GuiElement profile="tc_repairQuoteRow" position="24px -258px" size="652px 44px">
+                <GuiElement profile="tc_repairQuoteRow" position="24px -292px" size="652px 44px">
                     <Text profile="tc_detailLabel" text="$l10n_tc_quote_stepLabel" position="0px 0px" size="200px 44px"/>
                     <MultiTextOption profile="tc_repairQuotePicker" id="priceOption" position="210px -4px" onClick="onClickPrice" focusInit="onOpen">
                         <Text profile="fs25_multiTextOptionText" width="300px" name="text"/>
                     </MultiTextOption>
                     <Bitmap profile="tc_detailRowDivider"/>
                 </GuiElement>
-                <GuiElement profile="tc_repairQuoteRow" position="24px -302px" size="652px 34px">
+                <GuiElement profile="tc_repairQuoteRow" position="24px -336px" size="652px 34px">
                     <Text profile="tc_detailLabel" text="$l10n_tc_repairQuote_priceLabel" position="0px 0px" size="200px 34px"/>
                     <Text profile="tc_detailValue" id="priceText" text="" position="210px 0px" size="280px 34px" textBold="true"/>
                     <RoundCorner profile="tc_chip" id="priceChip" position="492px -7px" size="160px 20px"/>
                     <Text profile="tc_chipText" id="priceChipText" position="492px -7px" size="160px 20px"/>
                     <Bitmap profile="tc_detailRowDivider"/>
                 </GuiElement>
-                <GuiElement profile="tc_repairQuoteRow" position="24px -336px" size="652px 34px">
+                <GuiElement profile="tc_repairQuoteRow" position="24px -370px" size="652px 34px">
                     <Text profile="tc_detailLabel" text="$l10n_tc_repairQuote_planLabel" position="0px 0px" size="200px 34px"/>
                     <Text profile="tc_detailValue" id="planText" text="" position="210px 0px" size="280px 34px"/>
                     <RoundCorner profile="tc_chip" id="planChip" position="492px -7px" size="160px 20px"/>
                     <Text profile="tc_chipText" id="planChipText" position="492px -7px" size="160px 20px"/>
                     <Bitmap profile="tc_detailRowDivider"/>
                 </GuiElement>
-                <GuiElement profile="tc_repairQuoteRow" position="24px -370px" size="652px 34px">
+                <GuiElement profile="tc_repairQuoteRow" position="24px -404px" size="652px 34px">
                     <Text profile="tc_detailLabel" text="$l10n_tc_repairQuote_profitLabel" position="0px 0px" size="200px 34px"/>
                     <Text profile="tc_detailValue" id="profitText" text="" position="210px 0px" size="280px 34px"/>
                     <RoundCorner profile="tc_chip" id="profitChip" position="492px -7px" size="160px 20px"/>
                     <Text profile="tc_chipText" id="profitChipText" position="492px -7px" size="160px 20px"/>
                     <Bitmap profile="tc_detailRowDivider"/>
                 </GuiElement>
-                <GuiElement profile="tc_repairQuoteRow" position="24px -404px" size="652px 34px">
+                <GuiElement profile="tc_repairQuoteRow" position="24px -438px" size="652px 34px">
                     <Text profile="tc_detailLabel" text="$l10n_tc_repairQuote_customerLabel" position="0px 0px" size="200px 34px"/>
                     <Text profile="tc_detailValue" id="reactionText" text="" position="210px 0px" size="280px 34px"/>
                     <RoundCorner profile="tc_chip" id="reactionChip" position="492px -7px" size="160px 20px"/>
                     <Text profile="tc_chipText" id="reactionChipText" position="492px -7px" size="160px 20px"/>
                     <Bitmap profile="tc_detailRowDivider"/>
                 </GuiElement>
-                <GuiElement profile="tc_repairQuoteRow" position="24px -438px" size="652px 34px">
+                <GuiElement profile="tc_repairQuoteRow" position="24px -472px" size="652px 34px">
                     <Text profile="tc_detailLabel" text="$l10n_tc_quote_urgencyLabel" position="0px 0px" size="200px 34px"/>
                     <Text profile="tc_detailValue" id="urgencyText" text="" position="210px 0px" size="280px 34px"/>
                     <RoundCorner profile="tc_chip" id="urgencyChip" position="492px -7px" size="160px 20px"/>
@@ -93,7 +98,7 @@
                 </GuiElement>
                 <!-- What the farm lacks: a chip per upgrade ("None" when it
                      has it all), and what going without means under them. -->
-                <GuiElement profile="tc_repairQuoteRow" position="24px -472px" size="652px 58px">
+                <GuiElement profile="tc_repairQuoteRow" position="24px -506px" size="652px 58px">
                     <Text profile="tc_detailLabel" text="$l10n_tc_repairQuote_missingKitLabel" position="0px 0px" size="200px 34px"/>
                     <RoundCorner profile="tc_chip" id="kitChip1" position="210px -7px" size="104px 20px"/>
                     <Text profile="tc_chipText" id="kitChipText1" position="210px -7px" size="104px 20px"/>

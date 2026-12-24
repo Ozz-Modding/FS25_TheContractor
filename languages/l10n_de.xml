@@ -15,8 +15,8 @@
 		<text name="tc_setting_adsWorkshopMargin" text="Aufschlag in der Werkstatt" />
 		<text name="tc_setting_adsFieldMargin" text="Aufschlag bei Feldpannen" />
 		<text name="tc_toolTip_nameStyle" text="Bestimmt die Herkunft der Namen von Personal, Bewerbern, Landwirten und allen anderen. Bei „Europäisch gemischt“ und „Gemischt“ wird die Herkunft für jede Person einzeln gewählt. Vorhandene Namen bleiben, solange du sie nicht darunter neu auswürfelst." />
-		<text name="tc_toolTip_adsWorkshopMargin" text="Ihre übliche Marge auf Reparaturen und Wartungen mit Advanced Damage System in Ihren Reparaturzonen, zusätzlich zu den Kosten der günstigsten Reparatur (Teile und Arbeit). Mit den Kosten ergibt sie den Marktpreis, von dem Ihre Angebote ausgehen." />
-		<text name="tc_toolTip_adsFieldMargin" text="Ihre übliche Marge bei Pannen mit Advanced Damage System draußen auf dem Feld, zusätzlich zu den Kosten der günstigsten Reparatur (Teile und Arbeit). Mit den Kosten ergibt sie den Marktpreis, von dem Ihre Angebote ausgehen." />
+		<text name="tc_toolTip_adsWorkshopMargin" text="Ihre übliche Marge auf Reparaturen und Wartungen mit Advanced Damage System in Ihren Reparaturzonen, zusätzlich zu den Arbeitskosten der günstigsten Reparatur. Mit den Teilen zum Einkaufspreis und einer Lieferpauschale je Teil ergibt sie den Marktpreis, von dem Ihre Angebote ausgehen." />
+		<text name="tc_toolTip_adsFieldMargin" text="Ihre übliche Marge bei Pannen mit Advanced Damage System draußen auf dem Feld, zusätzlich zu den Arbeitskosten der günstigsten Reparatur. Mit den Teilen zum Einkaufspreis und einer Lieferpauschale je Teil ergibt sie den Marktpreis, von dem Ihre Angebote ausgehen." />
 		<text name="tc_setting_farmerRetirements" text="Ruhestand der Landwirte" />
 		<text name="tc_toolTip_farmerRetirements" text="Ein: Gelegentlich übernimmt ein Nachfolger den Betrieb mit Flächen, Hof, Maschinen und offenen Aufträgen. Der bisherige Beziehungswert wird halbiert. Auch umbenannte oder bearbeitete Landwirte können dauerhaft in Rente gehen. Aus: Niemand geht von selbst in Rente." />
 		<text name="tc_setting_staffBreaks" text="Arbeitspausen" />
@@ -1635,7 +1635,7 @@
 		<text name="tc_repair_planHours" text="Arbeit" />
 		<text name="tc_repair_planSubcontract" text="Fremdvergabe" />
 		<text name="tc_repair_planMissing" text="Für vollständige Eigenleistung" />
-		<text name="tc_repair_planCost" text="Teile und Löhne" />
+		<text name="tc_repair_planCost" text="Kosten" />
 		<text name="tc_repair_planAgreedPrice" text="Vereinbarter Preis" />
 		<text name="tc_repair_planAgreedProfit" text="Gewinn zum vereinbarten Preis" />
 		<text name="tc_repair_planGoingRateProfit" text="Gewinn zum Marktpreis" />
@@ -1643,6 +1643,7 @@
 		<text name="tc_repairQuote_titleDefault" text="Angebot" />
 		<text name="tc_repairQuote_title" text="Angebot: %s" />
 		<text name="tc_repairQuote_sectionWork" text="Arbeitsumfang" />
+		<text name="tc_repairQuote_deliveryLabel" text="Teilelieferung" />
 		<text name="tc_repairQuote_wagesLabel" text="Löhne" />
 		<text name="tc_repairQuote_wagesValue" text="%s (%.1f Std. zu %s/Std.)" />
 		<text name="tc_repairQuote_sectionQuote" text="Dein Angebot" />
@@ -1664,7 +1665,7 @@
 		<text name="tc_repairQuote_customerLabel" text="Kunde" />
 		<text name="tc_repairQuote_send" text="Angebot abgeben" />
 		<text name="tc_quote_goingRateLabel" text="Marktpreis" />
-		<text name="tc_quote_goingRateRepair" text="%s (Kosten + %d%%)" />
+		<text name="tc_quote_goingRateRepair" text="%s (Arbeit + %d%%)" />
 		<text name="tc_quote_stepLabel" text="Ihr Angebot" />
 		<text name="tc_quote_urgencyLabel" text="Dringlichkeit" />
 		<text name="tc_quote_urgencyNone" text="Keine" />
@@ -3244,7 +3245,7 @@
 		<text name="tc_help_repairContracts_2_title" text="Zuerst prüfen" />
 		<text name="tc_help_repairContracts_2" text="Prüfe die Maschine mit dem Werkzeugkasten oder in der Werkstatt. Bis zur Preisvereinbarung sind nur Inspektionen erlaubt. „Werkstatt“ zeigt Fehler, Reparaturwege, verfügbare Ausrüstung und den günstigsten Plan." />
 		<text name="tc_help_repairContracts_3_title" text="Angebot erstellen" />
-		<text name="tc_help_repairContracts_3" text="Nach der Untersuchung wählen Sie beim Angebot „Angebot“ und nennen Ihren Preis, wie bei jedem Auftrag (siehe Preise und Angebote): Der Marktpreis sind die Kosten plus Ihre übliche Marge. Der Kunde sagt ja oder holt die Maschine ab. Wer für überhöhte Preise bekannt ist, hat eine Zeit lang weniger Kunden." />
+		<text name="tc_help_repairContracts_3" text="Nach der Untersuchung wählen Sie beim Angebot „Angebot“ und nennen Ihren Preis, wie bei jedem Auftrag (siehe Preise und Angebote): Der Marktpreis ist die Arbeit plus Ihre übliche Marge, dazu die Teile zum Einkaufspreis und eine Lieferpauschale je Teil. Der Preis der Teile bleibt gleich, ob Sie darüber oder darunter bieten. Der Kunde sagt ja oder holt die Maschine ab. Wer für überhöhte Preise bekannt ist, hat eine Zeit lang weniger Kunden." />
 		<text name="tc_help_repairContracts_4_title" text="Auftrag ausführen" />
 		<text name="tc_help_repairContracts_4" text="Die Checkliste unter „Werkstatt“ zeigt offene Punkte. Schaut man die Maschine zu Fuß an, erscheint dieselbe Checkliste auch auf dem Bildschirm. Beide zeigen die Qualität, mit der jedes Verbrauchsmaterial ankam, und warnen vor allem, was schlechter ist als vom Besitzer erwartet. Sind vor dem Fälligkeitstag alle ursprünglichen Fehler behoben oder alle Wartungspunkte erledigt, wird der Auftrag bezahlt. Der Besitzer holt die Maschine eine Stunde später ab. Ist sie in schlechterem Zustand als bei der Annahme, verweigert er die Zahlung und fordert eventuell Schadenersatz. Bei Abholung prüft er erneut. Werden nach Abschluss Teile ausgebaut, bleibt die Zahlung bestehen, aber es drohen derselbe Rufverlust und eine Forderung. Gebrauchte Teile, Zubehörteile oder minderwertigere Öle, Filter und Batterien können Tage später auffallen und Ruf kosten." />
 		<text name="tc_help_repairContracts_5_title" text="Altteile" />

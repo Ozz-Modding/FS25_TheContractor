@@ -15,8 +15,8 @@
 		<text name="tc_setting_adsWorkshopMargin" text="Margines strefy napraw" />
 		<text name="tc_setting_adsFieldMargin" text="Marża za awarie w polu" />
 		<text name="tc_toolTip_nameStyle" text="Skąd pochodzą imiona i nazwiska ludzi: pracowników, kandydatów, rolników i wszystkich innych. Mieszane europejskie i Mieszane wybierają inny styl dla każdej osoby. Osoby, które mają już imię, zachowują je, chyba że poniżej wylosujesz nowe." />
-		<text name="tc_toolTip_adsWorkshopMargin" text="Twoja zwykła marża na naprawy i serwisy Advanced Damage System w strefach napraw, ponad koszt najtańszej naprawy (części i robocizna). Razem z kosztem daje cenę rynkową, od której zaczynają się twoje wyceny." />
-		<text name="tc_toolTip_adsFieldMargin" text="Twoja zwykła marża na awarie Advanced Damage System w polu, ponad koszt najtańszej naprawy (części i robocizna). Razem z kosztem daje cenę rynkową, od której zaczynają się twoje wyceny." />
+		<text name="tc_toolTip_adsWorkshopMargin" text="Twoja zwykła marża na naprawy i serwisy Advanced Damage System w strefach napraw, ponad koszt robocizny najtańszej naprawy. Razem z częściami po kosztach i stałą opłatą za dostawę każdej z nich daje cenę rynkową, od której zaczynają się twoje wyceny." />
+		<text name="tc_toolTip_adsFieldMargin" text="Twoja zwykła marża na awarie Advanced Damage System w polu, ponad koszt robocizny najtańszej naprawy. Razem z częściami po kosztach i stałą opłatą za dostawę każdej z nich daje cenę rynkową, od której zaczynają się twoje wyceny." />
 		<text name="tc_setting_farmerRetirements" text="Emerytury rolników" />
 		<text name="tc_toolTip_farmerRetirements" text="Włączone: od czasu do czasu rolnik przechodzi na emeryturę, a jego gospodarstwo, z ziemią, podwórzem, maszynami i Twoimi wolnymi miejscami pracy, przejmuje nowa osoba, co stanowi połowę relacji z poprzednim rolnikiem. Rolnicy, których nazwiska zmieniłeś lub edytowałeś, również mogą przejść na emeryturę i są zastępowani na stałe. Wyłączone: rolnicy nigdy nie przechodzą na emeryturę sami." />
 		<text name="tc_setting_staffBreaks" text="Przerwy dla pracowników" />
@@ -1635,7 +1635,7 @@
 		<text name="tc_repair_planHours" text="Praca" />
 		<text name="tc_repair_planSubcontract" text="Podwykonawstwo" />
 		<text name="tc_repair_planMissing" text="Aby zrobić wszystko u siebie" />
-		<text name="tc_repair_planCost" text="Części i płace" />
+		<text name="tc_repair_planCost" text="Koszt" />
 		<text name="tc_repair_planAgreedPrice" text="Cena uzgodniona" />
 		<text name="tc_repair_planAgreedProfit" text="Zysk uzgodniony" />
 		<text name="tc_repair_planGoingRateProfit" text="Zysk przy cenie rynkowej" />
@@ -1643,6 +1643,7 @@
 		<text name="tc_repairQuote_titleDefault" text="Cytat" />
 		<text name="tc_repairQuote_title" text="Cytat: %s" />
 		<text name="tc_repairQuote_sectionWork" text="Praca" />
+		<text name="tc_repairQuote_deliveryLabel" text="Dostawa części" />
 		<text name="tc_repairQuote_wagesLabel" text="Wynagrodzenie" />
 		<text name="tc_repairQuote_wagesValue" text="%s (%.1f godz. przy %s/godz.)" />
 		<text name="tc_repairQuote_sectionQuote" text="Twój cytat" />
@@ -1664,7 +1665,7 @@
 		<text name="tc_repairQuote_customerLabel" text="Klient" />
 		<text name="tc_repairQuote_send" text="Wystaw wycenę" />
 		<text name="tc_quote_goingRateLabel" text="Cena rynkowa" />
-		<text name="tc_quote_goingRateRepair" text="%s (koszt + %d%%)" />
+		<text name="tc_quote_goingRateRepair" text="%s (robocizna + %d%%)" />
 		<text name="tc_quote_stepLabel" text="Twoja wycena" />
 		<text name="tc_quote_urgencyLabel" text="Pilność" />
 		<text name="tc_quote_urgencyNone" text="Brak" />
@@ -3244,7 +3245,7 @@
 		<text name="tc_help_repairContracts_2_title" text="Najpierw sprawdź" />
 		<text name="tc_help_repairContracts_2" text="Sprawdź maszynę (wystarczy skrzynka narzędziowa lub przynieś ją do warsztatu), aby znaleźć przyczynę usterki. Nic więcej nie można z nią zrobić, dopóki nie zostanie ustalona cena. W zakładce Warsztat wyświetlana jest lista usterek, sposoby ich naprawy, informacje o tym, czy zestaw naprawczy obejmuje daną usterkę, oraz najtańszy plan." />
 		<text name="tc_help_repairContracts_3_title" text="Wycena" />
-		<text name="tc_help_repairContracts_3" text="Po sprawdzeniu wybierz przy ofercie Wyceń i podaj swoją cenę, jak przy każdym zleceniu (zobacz Ceny i wyceny): cena rynkowa to koszt plus twoja zwykła marża. Klient się zgodzi albo zabierze maszynę. Opinia zawyżającego ceny oznacza na jakiś czas mniej klientów." />
+		<text name="tc_help_repairContracts_3" text="Po sprawdzeniu wybierz przy ofercie Wyceń i podaj swoją cenę, jak przy każdym zleceniu (zobacz Ceny i wyceny): cena rynkowa to robocizna plus twoja zwykła marża, z częściami po kosztach i stałą opłatą za dostawę każdej z nich. Cena części się nie zmienia, czy zażądasz więcej, czy mniej. Klient się zgodzi albo zabierze maszynę. Opinia zawyżającego ceny oznacza na jakiś czas mniej klientów." />
 		<text name="tc_help_repairContracts_4_title" text="Wykonanie pracy" />
 		<text name="tc_help_repairContracts_4" text="Lista kontrolna w zakładce Warsztat pokazuje, co pozostało. Gdy spojrzysz na maszynę pieszo, ta sama lista pojawi się na ekranie. Obie pokazują jakość, z jaką przyjechał każdy materiał eksploatacyjny, i ostrzegają przed wszystkim, co zamontowano poniżej oczekiwań właściciela. Robota jest wykonana i opłacona, gdy wszystkie usterki, z którymi została dostarczona, zostaną naprawione (lub wszystkie elementy z listy serwisowej) przed terminem, a właściciel przychodzi po nią godzinę później. Maszyna pozostawiona w gorszym stanie niż była, nie jest opłacana i właściciel może zgłosić roszczenie. Sprawdzają ją ponownie przy odbiorze: rozebrana po naprawie kosztuje tyle samo, a może i roszczenie, choć wynagrodzenie pozostaje. Montaż używanych lub zamienny części, albo tańszych olejów, filtrów i akumulatorów niż te, z którymi została dostarczona, może zostać wykryty kilka dni później i kosztuje trochę reputacji." />
 		<text name="tc_help_repairContracts_5_title" text="Stare części" />

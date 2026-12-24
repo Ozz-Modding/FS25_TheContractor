@@ -15,8 +15,8 @@
 		<text name="tc_setting_adsWorkshopMargin" text="Margen de la zona de reparación" />
 		<text name="tc_setting_adsFieldMargin" text="Margen de averías en campo" />
 		<text name="tc_toolTip_nameStyle" text="Origen de los nombres de las personas: personal, candidatos, agricultores y todos los demás. Las opciones &quot;Mezcla europea&quot; y &quot;Mixto&quot; asignan un estilo diferente a cada persona. Quienes ya tienen nombre lo conservan, salvo que generes nombres nuevos más abajo." />
-		<text name="tc_toolTip_adsWorkshopMargin" text="Tu margen habitual en reparaciones y mantenimientos de Advanced Damage System en tus zonas de reparación, sobre lo que cuesta el arreglo más barato (piezas y mano de obra). Con el coste forma el precio de mercado, del que parten tus presupuestos." />
-		<text name="tc_toolTip_adsFieldMargin" text="Tu margen habitual en averías de Advanced Damage System en el campo, sobre lo que cuesta el arreglo más barato (piezas y mano de obra). Con el coste forma el precio de mercado, del que parten tus presupuestos." />
+		<text name="tc_toolTip_adsWorkshopMargin" text="Tu margen habitual en reparaciones y mantenimientos de Advanced Damage System en tus zonas de reparación, sobre la mano de obra del arreglo más barato. Con las piezas a precio de coste y un cargo fijo de entrega por cada una, forma el precio de mercado, del que parten tus presupuestos." />
+		<text name="tc_toolTip_adsFieldMargin" text="Tu margen habitual en averías de Advanced Damage System en el campo, sobre la mano de obra del arreglo más barato. Con las piezas a precio de coste y un cargo fijo de entrega por cada una, forma el precio de mercado, del que parten tus presupuestos." />
 		<text name="tc_setting_farmerRetirements" text="Jubilación de granjeros" />
 		<text name="tc_toolTip_farmerRetirements" text="Activado: de vez en cuando, un granjero se jubila y una nueva persona se hace cargo de su granja, con sus tierras, corral, maquinaria y los puestos vacantes, manteniendo la mitad de tu relación con el antiguo granjero. Los granjeros a los que hayas cambiado el nombre o editado también pueden jubilarse y son reemplazados definitivamente. Desactivado: los granjeros nunca se jubilan por su cuenta." />
 		<text name="tc_setting_staffBreaks" text="Descansos del personal" />
@@ -1635,7 +1635,7 @@
 		<text name="tc_repair_planHours" text="Trabajo" />
 		<text name="tc_repair_planSubcontract" text="Subcontratado" />
 		<text name="tc_repair_planMissing" text="Realizar todo internamente" />
-		<text name="tc_repair_planCost" text="Piezas y salarios" />
+		<text name="tc_repair_planCost" text="Coste" />
 		<text name="tc_repair_planAgreedPrice" text="Precio acordado" />
 		<text name="tc_repair_planAgreedProfit" text="Ganancia al precio acordado" />
 		<text name="tc_repair_planGoingRateProfit" text="Beneficio a precio de mercado" />
@@ -1643,6 +1643,7 @@
 		<text name="tc_repairQuote_titleDefault" text="Presupuesto" />
 		<text name="tc_repairQuote_title" text="Presupuesto: %s" />
 		<text name="tc_repairQuote_sectionWork" text="El trabajo" />
+		<text name="tc_repairQuote_deliveryLabel" text="Entrega de piezas" />
 		<text name="tc_repairQuote_wagesLabel" text="Salarios" />
 		<text name="tc_repairQuote_wagesValue" text="%s (%.1f h a %s/h)" />
 		<text name="tc_repairQuote_sectionQuote" text="Su presupuesto" />
@@ -1664,7 +1665,7 @@
 		<text name="tc_repairQuote_customerLabel" text="Cliente" />
 		<text name="tc_repairQuote_send" text="Emitir cotización" />
 		<text name="tc_quote_goingRateLabel" text="Precio de mercado" />
-		<text name="tc_quote_goingRateRepair" text="%s (coste + %d%%)" />
+		<text name="tc_quote_goingRateRepair" text="%s (mano de obra + %d%%)" />
 		<text name="tc_quote_stepLabel" text="Tu presupuesto" />
 		<text name="tc_quote_urgencyLabel" text="Urgencia" />
 		<text name="tc_quote_urgencyNone" text="Ninguna" />
@@ -3244,7 +3245,7 @@
 		<text name="tc_help_repairContracts_2_title" text="Inspeccionar primero" />
 		<text name="tc_help_repairContracts_2" text="Inspecciona la máquina (con una caja de herramientas o llévala al taller) para determinar la avería. No se puede hacer nada más hasta que se haya acordado un precio. La pestaña Taller muestra cada avería, las formas de solucionarla, si tu kit la cubre y el plan más económico." />
 		<text name="tc_help_repairContracts_3_title" text="Presupuestos" />
-		<text name="tc_help_repairContracts_3" text="Una vez inspeccionada, elige Presupuestar en la oferta y pon tu precio, como en cualquier trabajo (ver Precios y presupuestos): el precio de mercado es el coste más tu margen habitual. El cliente dice que sí o se lleva la máquina. Fama de cobrar de más supone menos clientes durante un tiempo." />
+		<text name="tc_help_repairContracts_3" text="Una vez inspeccionada, elige Presupuestar en la oferta y pon tu precio, como en cualquier trabajo (ver Precios y presupuestos): el precio de mercado es la mano de obra más tu margen habitual, con las piezas a precio de coste y un cargo fijo de entrega por cada una. Subir o bajar tu precio no cambia lo que se cobra por las piezas. El cliente dice que sí o se lleva la máquina. Fama de cobrar de más supone menos clientes durante un tiempo." />
 		<text name="tc_help_repairContracts_4_title" text="Realizando el trabajo" />
 		<text name="tc_help_repairContracts_4" text="La lista de verificación de la pestaña Taller muestra lo que falta. Al mirar la máquina a pie, la misma lista aparece en pantalla. Ambas muestran la calidad con la que llegó cada consumible y avisan de cualquier cosa montada por debajo de lo que espera el propietario. El trabajo se considera terminado y pagado una vez que se hayan solucionado todos los fallos con los que llegó (o se haya completado todo lo indicado en la lista de mantenimiento) antes de la fecha de entrega, y el propietario lo recoja una hora después. Si la máquina se entrega en peores condiciones de las que se entregó, no se paga y el propietario puede presentar una reclamación. La revisan de nuevo al retirarla: si se desmonta después de terminar el trabajo, la reputación se mantiene y puede generar una reclamación, aunque el pago se mantiene. Instalar piezas usadas o de recambio, o aceites, filtros y baterías más baratos que los originales, puede descubrirse unos días después y conlleva una pérdida de reputación." />
 		<text name="tc_help_repairContracts_5_title" text="Piezas viejas" />

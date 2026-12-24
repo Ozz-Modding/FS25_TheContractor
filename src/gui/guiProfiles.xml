@@ -218,7 +218,7 @@
         <imageColor value="$preset_tc_headerDivider"/>
         <handleFocus value="false"/>
     </Profile>
-    <Profile name="tc_progressTitle"extends="fs25_textDefault" with="anchorTopLeft">
+    <Profile name="tc_progressTitle" extends="fs25_textDefault" with="anchorTopLeft">
         <size value="500px 26px"/>
         <textSize value="16px"/>
         <textBold value="true"/>
@@ -377,7 +377,7 @@
         <size value="700px 270px" />
     </Profile>
     <Profile name="tc_quoteCanvasWorkshop" extends="tc_repairQuoteCanvas">
-        <size value="700px 548px" />
+        <size value="700px 582px" />
     </Profile>
     <!-- tc_detailRow is unanchored (it's for BoxLayouts); these rows are
          placed by hand, so their offsets need a top-left anchor. -->

@@ -15,8 +15,8 @@
 		<text name="tc_setting_adsWorkshopMargin" text="Repair zone margin"/>
 		<text name="tc_setting_adsFieldMargin" text="Field breakdown margin"/>
 		<text name="tc_toolTip_nameStyle" text="Where people's names come from: staff, candidates, farmers and everyone else. European mix and Mixed pick a different style for each person. People already named keep their names unless you re-roll them, below."/>
-		<text name="tc_toolTip_adsWorkshopMargin" text="Your usual margin on Advanced Damage System repairs and services in your repair zones, on top of what the cheapest fix costs (parts and labour). With the cost it makes the market rate, where your quotes start."/>
-		<text name="tc_toolTip_adsFieldMargin" text="Your usual margin on Advanced Damage System breakdowns out in the field, on top of what the cheapest fix costs (parts and labour). With the cost it makes the market rate, where your quotes start."/>
+		<text name="tc_toolTip_adsWorkshopMargin" text="Your usual margin on Advanced Damage System repairs and services in your repair zones, on top of the cheapest fix's labour. With the parts at cost and a flat delivery charge for each, it makes the market rate, where your quotes start."/>
+		<text name="tc_toolTip_adsFieldMargin" text="Your usual margin on Advanced Damage System breakdowns out in the field, on top of the cheapest fix's labour. With the parts at cost and a flat delivery charge for each, it makes the market rate, where your quotes start."/>
 		<text name="tc_setting_farmerRetirements" text="Farmer retirements"/>
 		<text name="tc_toolTip_farmerRetirements" text="On: now and then a farmer retires and a new person takes over their farm, with its land, yard, machines and your open jobs for them, at half your relationship with the old farmer. Farmers you've renamed or edited can retire too, and are replaced for good. Off: farmers never retire on their own."/>
 		<text name="tc_setting_staffBreaks" text="Staff breaks"/>
@@ -1638,7 +1638,7 @@
 		<text name="tc_repair_planHours" text="Work"/>
 		<text name="tc_repair_planSubcontract" text="Subcontracted"/>
 		<text name="tc_repair_planMissing" text="To do it all in-house"/>
-		<text name="tc_repair_planCost" text="Parts &amp; Wages"/>
+		<text name="tc_repair_planCost" text="Cost"/>
 		<text name="tc_repair_planAgreedPrice" text="Agreed price"/>
 		<text name="tc_repair_planAgreedProfit" text="Profit at the agreed price"/>
 		<text name="tc_repair_planGoingRateProfit" text="Profit at the market rate"/>
@@ -1646,6 +1646,7 @@
 		<text name="tc_repairQuote_titleDefault" text="Quote"/>
 		<text name="tc_repairQuote_title" text="Quote: %s"/>
 		<text name="tc_repairQuote_sectionWork" text="The work"/>
+		<text name="tc_repairQuote_deliveryLabel" text="Parts delivery"/>
 		<text name="tc_repairQuote_wagesLabel" text="Wages"/>
 		<text name="tc_repairQuote_wagesValue" text="%s (%.1f h at %s/h)"/>
 		<text name="tc_repairQuote_sectionQuote" text="Your quote"/>
@@ -1667,7 +1668,7 @@
 		<text name="tc_repairQuote_customerLabel" text="Customer"/>
 		<text name="tc_repairQuote_send" text="Issue quote"/>
 		<text name="tc_quote_goingRateLabel" text="Market rate"/>
-		<text name="tc_quote_goingRateRepair" text="%s (cost + %d%%)"/>
+		<text name="tc_quote_goingRateRepair" text="%s (labour + %d%%)"/>
 		<text name="tc_quote_stepLabel" text="Your quote"/>
 		<text name="tc_quote_urgencyLabel" text="Urgency"/>
 		<text name="tc_quote_urgencyNone" text="None"/>
@@ -3254,7 +3255,7 @@
 		<text name="tc_help_repairContracts_2_title" text="Inspect first"/>
 		<text name="tc_help_repairContracts_2" text="Inspect the machine (a tool box will do, or bring it into the workshop) to find what's wrong. Nothing else can be done to it until a price is agreed. The Workshop tab then lists each fault, the ways to fix it, whether your kit covers it, and your cheapest plan."/>
 		<text name="tc_help_repairContracts_3_title" text="Quoting"/>
-		<text name="tc_help_repairContracts_3" text="Once it's inspected, choose Quote on the offer and name your price, as for any job (see Pricing and quotes): the market rate is the cost plus your usual margin. The customer says yes or takes the machine away. A name for overcharging means fewer customers for a while."/>
+		<text name="tc_help_repairContracts_3" text="Once it's inspected, choose Quote on the offer and name your price, as for any job (see Pricing and quotes): the market rate is the labour plus your usual margin, with the parts at cost and a flat delivery charge for each. Going over or under it never changes what's charged for the parts. The customer says yes or takes the machine away. A name for overcharging means fewer customers for a while."/>
 		<text name="tc_help_repairContracts_4_title" text="Doing the work"/>
 		<text name="tc_help_repairContracts_4" text="The Workshop tab's checklist shows what's left. Look at the machine on foot and the same checklist shows on screen. Both show the quality each consumable came in with, and warn you of anything fitted below what the owner expects. The job's done, and paid, once every fault it came in with is fixed (or everything on a service list done) before its due day, and the owner comes for it an hour later. A machine left worse than it came isn't paid for, and the owner may claim. They check it again as they take it away: one stripped after it's done costs the same reputation, and maybe a claim, though the pay stands. Fitting used or aftermarket parts, or cheaper oils, filters and batteries than it came in with, may be found out a few days later, and costs some reputation."/>
 		<text name="tc_help_repairContracts_5_title" text="Old parts"/>

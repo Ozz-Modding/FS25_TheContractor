@@ -15,8 +15,8 @@
 		<text name="tc_setting_adsWorkshopMargin" text="Marginea zonei de reparații" />
 		<text name="tc_setting_adsFieldMargin" text="Marja pentru defecțiuni pe câmp" />
 		<text name="tc_toolTip_nameStyle" text="De unde provin numele oamenilor: personal, candidați, fermieri și toți ceilalți. Mix european și Mixt aleg un stil diferit pentru fiecare persoană. Cei care au deja un nume îl păstrează, dacă nu generezi nume noi mai jos." />
-		<text name="tc_toolTip_adsWorkshopMargin" text="Marja ta obișnuită la reparațiile și reviziile Advanced Damage System din zonele tale de reparații, peste costul celei mai ieftine reparații (piese și manoperă). Împreună cu costul formează prețul pieței, de la care pornesc ofertele tale." />
-		<text name="tc_toolTip_adsFieldMargin" text="Marja ta obișnuită la defecțiunile Advanced Damage System de pe câmp, peste costul celei mai ieftine reparații (piese și manoperă). Împreună cu costul formează prețul pieței, de la care pornesc ofertele tale." />
+		<text name="tc_toolTip_adsWorkshopMargin" text="Marja ta obișnuită la reparațiile și reviziile Advanced Damage System din zonele tale de reparații, peste manopera celei mai ieftine reparații. Împreună cu piesele la preț de cost și o taxă fixă de livrare pentru fiecare, formează prețul pieței, de la care pornesc ofertele tale." />
+		<text name="tc_toolTip_adsFieldMargin" text="Marja ta obișnuită la defecțiunile Advanced Damage System de pe câmp, peste manopera celei mai ieftine reparații. Împreună cu piesele la preț de cost și o taxă fixă de livrare pentru fiecare, formează prețul pieței, de la care pornesc ofertele tale." />
 		<text name="tc_setting_farmerRetirements" text="Pensionarea fermierilor" />
 		<text name="tc_toolTip_farmerRetirements" text="Activat: din când în când, un fermier se pensionează, iar o persoană nouă preia ferma sa, cu terenul, curtea, utilajele și locurile de muncă disponibile pentru ea, la jumătate din relația dvs. cu vechiul fermier. Fermierii pe care i-ați redenumit sau editat se pot pensiona și sunt înlocuiți definitiv. Dezactivat: fermierii nu se pensionează niciodată singuri." />
 		<text name="tc_setting_staffBreaks" text="Pauze pentru personal" />
@@ -1635,7 +1635,7 @@
 		<text name="tc_repair_planHours" text="Lucrări" />
 		<text name="tc_repair_planSubcontract" text="Subcontractat" />
 		<text name="tc_repair_planMissing" text="Să facem totul intern" />
-		<text name="tc_repair_planCost" text="Piese și salarii" />
+		<text name="tc_repair_planCost" text="Cost" />
 		<text name="tc_repair_planAgreedPrice" text="Preț convenit" />
 		<text name="tc_repair_planAgreedProfit" text="Profit la prețul convenit" />
 		<text name="tc_repair_planGoingRateProfit" text="Profit la prețul pieței" />
@@ -1643,6 +1643,7 @@
 		<text name="tc_repairQuote_titleDefault" text="Cotație" />
 		<text name="tc_repairQuote_title" text="Cotație: %s" />
 		<text name="tc_repairQuote_sectionWork" text="Lucrarea" />
+		<text name="tc_repairQuote_deliveryLabel" text="Livrare piese" />
 		<text name="tc_repairQuote_wagesLabel" text="Salarii" />
 		<text name="tc_repairQuote_wagesValue" text="%s (%.1f h la %s/h)" />
 		<text name="tc_repairQuote_sectionQuote" text="Cotația dvs." />
@@ -1664,7 +1665,7 @@
 		<text name="tc_repairQuote_customerLabel" text="Client" />
 		<text name="tc_repairQuote_send" text="Cotație de preț" />
 		<text name="tc_quote_goingRateLabel" text="Prețul pieței" />
-		<text name="tc_quote_goingRateRepair" text="%s (cost + %d%%)" />
+		<text name="tc_quote_goingRateRepair" text="%s (manoperă + %d%%)" />
 		<text name="tc_quote_stepLabel" text="Oferta ta" />
 		<text name="tc_quote_urgencyLabel" text="Urgență" />
 		<text name="tc_quote_urgencyNone" text="Niciuna" />
@@ -3244,7 +3245,7 @@
 		<text name="tc_help_repairContracts_2_title" text="Inspectați mai întâi" />
 		<text name="tc_help_repairContracts_2" text="Inspectați mașina (o trusă de scule este suficientă sau aduceți-o în atelier) pentru a afla ce este în neregulă. Nu se poate face nimic altceva până când nu se convine asupra unui preț. Fila Atelier listează apoi fiecare defecțiune, modalitățile de remediere, dacă kitul dvs. o acoperă și cel mai ieftin plan." />
 		<text name="tc_help_repairContracts_3_title" text="Ofertă" />
-		<text name="tc_help_repairContracts_3" text="După inspecție, alege Ofertează la ofertă și spune-ți prețul, ca la orice lucrare (vezi Prețuri și oferte): prețul pieței este costul plus marja ta obișnuită. Clientul spune da sau își ia utilajul. Faima de a cere prea mult înseamnă mai puțini clienți o vreme." />
+		<text name="tc_help_repairContracts_3" text="După inspecție, alege Ofertează la ofertă și spune-ți prețul, ca la orice lucrare (vezi Prețuri și oferte): prețul pieței este manopera plus marja ta obișnuită, cu piesele la preț de cost și o taxă fixă de livrare pentru fiecare. Prețul pieselor nu se schimbă, fie că ceri mai mult sau mai puțin. Clientul spune da sau își ia utilajul. Faima de a cere prea mult înseamnă mai puțini clienți o vreme." />
 		<text name="tc_help_repairContracts_4_title" text="Lucrarea se face" />
 		<text name="tc_help_repairContracts_4" text="Lista de verificare a filei Atelier arată ce a mai rămas. Când te uiți la mașină pe jos, aceeași listă apare și pe ecran. Ambele arată calitatea cu care a venit fiecare consumabil și te avertizează despre orice a fost montat sub așteptările proprietarului. Lucrarea este terminată și plătită odată ce fiecare defecțiune cu care a venit este reparată (sau tot ce este pe o listă de service este reparat) înainte de data scadenței, iar proprietarul vine să o recupereze o oră mai târziu. O mașină lăsată mai proastă decât a venit nu este plătită și proprietarul poate face o reclamație. O verifică din nou pe măsură ce o iau: una demontată după ce este terminată costă aceeași reputație și poate o reclamație, deși plata este menținută. Montarea de piese uzate sau aftermarket, sau uleiuri, filtre și baterii mai ieftine decât cele cu care a venit, poate fi descoperită câteva zile mai târziu și costă o oarecare reputație." />
 		<text name="tc_help_repairContracts_5_title" text="Piese vechi" />

@@ -183,11 +183,26 @@ function TheContractorQuotes.getMinimumBasePrice(job)
     return 0
 end
 
+-- 248: what a share never touches (base): a workshop job's parts, passed on
+-- at cost. An offer from before then (no baseDelivery) keeps its share of
+-- the whole price.
+function TheContractorQuotes.getFixedBasePrice(job)
+    local workshop = job.workshop
+    if workshop ~= nil and workshop.baseDelivery ~= nil then
+        return workshop.baseParts or 0
+    end
+    return 0
+end
+
+local function getUnroundedBasePrice(job, percent)
+    local fixed = TheContractorQuotes.getFixedBasePrice(job)
+    return fixed + ((job.baseOfferedPrice or job.basePrice or 0) - fixed) * (1 + percent)
+end
+
 -- The job's price (base, without EconomyScale's factor) at a share over
 -- its going rate.
 function TheContractorQuotes.getBasePriceAt(job, percent)
-    local goingRate = job.baseOfferedPrice or job.basePrice or 0
-    return math.max(math.floor(goingRate * (1 + percent)), TheContractorQuotes.getMinimumBasePrice(job))
+    return math.max(math.floor(getUnroundedBasePrice(job, percent)), TheContractorQuotes.getMinimumBasePrice(job))
 end
 
 -- The same as shown and charged now.
@@ -199,8 +214,7 @@ end
 -- never held against the farm.
 function TheContractorQuotes.isMinimumCharge(job, percent)
     local minimum = TheContractorQuotes.getMinimumBasePrice(job)
-    local goingRate = job.baseOfferedPrice or job.basePrice or 0
-    return minimum > 0 and goingRate * (1 + percent) <= minimum + 0.01
+    return minimum > 0 and getUnroundedBasePrice(job, percent) <= minimum + 0.01
 end
 
 -- The stepper's options for a job: { percent, isMinimum } each, every share

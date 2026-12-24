@@ -512,7 +512,7 @@ test("a breakdown is placed on its spot, prepared as ADS's breakdown and offered
     assertEquals(job.workshop.kind, "breakdown")
     assertEquals(job.workshop.serviceLevel, "mobile")
     assertEquals(job.workshop.zoneUniqueId, nil)
-    assertTrue(job:getPrice() >= 1119 and job:getPrice() <= 1280, "the parts plus the field's 40-60%, floored")
+    assertEquals(job:getPrice(), 800, "the parts at cost, with no labour to put a margin on")
     assertTrue(TheContractorRepairContracts.isBreakdownJob(job))
     assertTrue(TheContractorRepairContracts.isContractVehicle(vehicle))
 end)

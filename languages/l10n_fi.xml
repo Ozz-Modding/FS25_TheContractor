@@ -15,8 +15,8 @@
 		<text name="tc_setting_adsWorkshopMargin" text="Korjausalueen kate" />
 		<text name="tc_setting_adsFieldMargin" text="Pellolla rikkoutumisten kate" />
 		<text name="tc_toolTip_nameStyle" text="Mistä ihmisten nimet tulevat: henkilökunnan, hakijoiden, viljelijöiden ja kaikkien muiden. Eurooppalainen sekoitus ja Sekoitus valitsevat jokaiselle henkilölle eri tyylin. Jo nimetyt pitävät nimensä, ellet arvo nimiä uudelleen alta." />
-		<text name="tc_toolTip_adsWorkshopMargin" text="Tavallinen katteesi Advanced Damage System -korjauksissa ja -huolloissa korjausalueillasi halvimman korjauksen kulujen (osat ja työ) päälle. Kulujen kanssa se muodostaa markkinahinnan, josta tarjouksesi lähtevät." />
-		<text name="tc_toolTip_adsFieldMargin" text="Tavallinen katteesi Advanced Damage System -rikoissa pellolla halvimman korjauksen kulujen (osat ja työ) päälle. Kulujen kanssa se muodostaa markkinahinnan, josta tarjouksesi lähtevät." />
+		<text name="tc_toolTip_adsWorkshopMargin" text="Tavallinen katteesi Advanced Damage System -korjauksissa ja -huolloissa korjausalueillasi halvimman korjauksen työn päälle. Omakustannushintaisten osien ja osakohtaisen kiinteän toimitusmaksun kanssa se muodostaa markkinahinnan, josta tarjouksesi lähtevät." />
+		<text name="tc_toolTip_adsFieldMargin" text="Tavallinen katteesi Advanced Damage System -rikoissa pellolla halvimman korjauksen työn päälle. Omakustannushintaisten osien ja osakohtaisen kiinteän toimitusmaksun kanssa se muodostaa markkinahinnan, josta tarjouksesi lähtevät." />
 		<text name="tc_setting_farmerRetirements" text="Viljelijöiden eläkkeelle jääminen" />
 		<text name="tc_toolTip_farmerRetirements" text="Päällä: silloin tällöin viljelijä jää eläkkeelle ja uusi henkilö ottaa hänen tilansa haltuunsa maa-alueineen, pihoineen, koneineen ja avoimine työpaikkoineen, puolet sinun suhteestasi vanhaan viljelijään. Myös nimeämäsi tai muokkaamasi viljelijät voivat jäädä eläkkeelle, ja heidät korvataan pysyvästi. Pois: viljelijät eivät koskaan jää eläkkeelle yksin." />
 		<text name="tc_setting_staffBreaks" text="Henkilökunnan tauot" />
@@ -1635,7 +1635,7 @@
 		<text name="tc_repair_planHours" text="Työ" />
 		<text name="tc_repair_planSubcontract" text="Alihankinta" />
 		<text name="tc_repair_planMissing" text="Kaiken tekeminen itse" />
-		<text name="tc_repair_planCost" text="Osat ja palkat" />
+		<text name="tc_repair_planCost" text="Kulut" />
 		<text name="tc_repair_planAgreedPrice" text="Sovittu hinta" />
 		<text name="tc_repair_planAgreedProfit" text="Voitto sovitulla hinnalla" />
 		<text name="tc_repair_planGoingRateProfit" text="Voitto markkinahinnalla" />
@@ -1643,6 +1643,7 @@
 		<text name="tc_repairQuote_titleDefault" text="Tarjous" />
 		<text name="tc_repairQuote_title" text="Tarjous: %s" />
 		<text name="tc_repairQuote_sectionWork" text="Työ" />
+		<text name="tc_repairQuote_deliveryLabel" text="Osien toimitus" />
 		<text name="tc_repairQuote_wagesLabel" text="Palkat" />
 		<text name="tc_repairQuote_wagesValue" text="%s (%.1f h nopeudella %s/h)" />
 		<text name="tc_repairQuote_sectionQuote" text="Tarjouksesi" />
@@ -1664,7 +1665,7 @@
 		<text name="tc_repairQuote_customerLabel" text="Asiakas" />
 		<text name="tc_repairQuote_send" text="Lainaus" />
 		<text name="tc_quote_goingRateLabel" text="Markkinahinta" />
-		<text name="tc_quote_goingRateRepair" text="%s (kulut + %d%%)" />
+		<text name="tc_quote_goingRateRepair" text="%s (työ + %d%%)" />
 		<text name="tc_quote_stepLabel" text="Tarjouksesi" />
 		<text name="tc_quote_urgencyLabel" text="Kiireellisyys" />
 		<text name="tc_quote_urgencyNone" text="Ei kiirettä" />
@@ -3244,7 +3245,7 @@
 		<text name="tc_help_repairContracts_2_title" text="Tarkasta ensin" />
 		<text name="tc_help_repairContracts_2" text="Tarkasta kone (työkalupakki käy tai tuo se korjaamoon) löytääksesi vian. Sille ei voida tehdä mitään muuta, ennen kuin hinnasta on sovittu. Korjaamo-välilehdellä luetellaan sitten jokainen vika, korjaustavat, kattaako korjaussarjasi sen ja halvin suunnitelmasi." />
 		<text name="tc_help_repairContracts_3_title" text="Tarjous" />
-		<text name="tc_help_repairContracts_3" text="Kun kone on tarkastettu, valitse Tee tarjous ja anna hintasi, kuten missä tahansa työssä (katso Hinnat ja tarjoukset): markkinahinta on kulut plus tavallinen katteesi. Asiakas sanoo kyllä tai vie koneen pois. Ylihinnoittelijan maine tarkoittaa vähemmän asiakkaita hetken aikaa." />
+		<text name="tc_help_repairContracts_3" text="Kun kone on tarkastettu, valitse Tee tarjous ja anna hintasi, kuten missä tahansa työssä (katso Hinnat ja tarjoukset): markkinahinta on työ plus tavallinen katteesi, osat omakustannushintaan ja kiinteä toimitusmaksu jokaisesta. Osien hinta ei muutu, vaikka tarjoaisit enemmän tai vähemmän. Asiakas sanoo kyllä tai vie koneen pois. Ylihinnoittelijan maine tarkoittaa vähemmän asiakkaita hetken aikaa." />
 		<text name="tc_help_repairContracts_4_title" text="Työn tekeminen" />
 		<text name="tc_help_repairContracts_4" text="Korjaamo-välilehden tarkistuslista näyttää, mitä on jäljellä. Kun katsot konetta jalan, sama tarkistuslista näkyy myös näytöllä. Molemmat näyttävät, minkä laatuisena kukin kulutusosa tuli, ja varoittavat kaikesta, mikä on asennettu omistajan odotuksia heikompana. Työ on tehty ja maksettu, kun kaikki sen mukana tulleet viat on korjattu (tai kaikki huoltolistalla olevat asiat tehty) ennen määräaikaa ja omistaja tulee hakemaan koneen tunnin kuluttua. Koneesta, joka on jätetty huonompaan kuntoon kuin se tuli, ei makseta, ja omistaja voi tehdä korvausvaatimuksen. He tarkistavat sen uudelleen viedessään sen pois: kone, joka on purettu sen jälkeen, maksaa saman maineen ja ehkä jopa korvausvaatimuksen, vaikka palkkio pysyy voimassa. Käytettyjen tai jälkimarkkinaosien tai halvempien öljyjen, suodattimien ja akkujen asentaminen kuin se tuli, voi paljastua muutaman päivän kuluttua ja maksaa jonkin verran mainetta." />
 		<text name="tc_help_repairContracts_5_title" text="Vanhat osat" />

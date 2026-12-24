@@ -15,8 +15,8 @@
 		<text name="tc_setting_adsWorkshopMargin" text="Marginal för reparationszon" />
 		<text name="tc_setting_adsFieldMargin" text="Marginal för haverier i fält" />
 		<text name="tc_toolTip_nameStyle" text="Var människors namn kommer ifrån: personal, kandidater, bönder och alla andra. Europeisk mix och Blandad väljer en egen stil för varje person. De som redan har ett namn behåller det, om du inte ger alla nya namn nedan." />
-		<text name="tc_toolTip_adsWorkshopMargin" text="Din vanliga marginal på reparationer och service med Advanced Damage System i dina reparationszoner, utöver vad den billigaste lagningen kostar (delar och arbete). Med kostnaden blir det marknadspriset, som dina offerter utgår från." />
-		<text name="tc_toolTip_adsFieldMargin" text="Din vanliga marginal på haverier med Advanced Damage System ute på fältet, utöver vad den billigaste lagningen kostar (delar och arbete). Med kostnaden blir det marknadspriset, som dina offerter utgår från." />
+		<text name="tc_toolTip_adsWorkshopMargin" text="Din vanliga marginal på reparationer och service med Advanced Damage System i dina reparationszoner, utöver arbetet för den billigaste lagningen. Med delarna till självkostnadspris och en fast leveransavgift för varje blir det marknadspriset, som dina offerter utgår från." />
+		<text name="tc_toolTip_adsFieldMargin" text="Din vanliga marginal på haverier med Advanced Damage System ute på fältet, utöver arbetet för den billigaste lagningen. Med delarna till självkostnadspris och en fast leveransavgift för varje blir det marknadspriset, som dina offerter utgår från." />
 		<text name="tc_setting_farmerRetirements" text="Bondepensioneringar" />
 		<text name="tc_toolTip_farmerRetirements" text="På: då och då går en bonde i pension och en ny person tar över deras gård, med dess mark, gårdsplan, maskiner och dina lediga jobb, till halva din relation med den gamla bonden. Bönder som du har bytt namn på eller redigerat kan också gå i pension och ersättas för gott. Av: bönder går aldrig i pension på egen hand." />
 		<text name="tc_setting_staffBreaks" text="Personalraster" />
@@ -1635,7 +1635,7 @@
 		<text name="tc_repair_planHours" text="Arbete" />
 		<text name="tc_repair_planSubcontract" text="Underleverantör" />
 		<text name="tc_repair_planMissing" text="Att göra allt internt" />
-		<text name="tc_repair_planCost" text="Reservdelar och löner" />
+		<text name="tc_repair_planCost" text="Kostnad" />
 		<text name="tc_repair_planAgreedPrice" text="Överenskommet pris" />
 		<text name="tc_repair_planAgreedProfit" text="Vinst till det överenskomna priset" />
 		<text name="tc_repair_planGoingRateProfit" text="Vinst till marknadspris" />
@@ -1643,6 +1643,7 @@
 		<text name="tc_repairQuote_titleDefault" text="Offert" />
 		<text name="tc_repairQuote_title" text="Offert: %s" />
 		<text name="tc_repairQuote_sectionWork" text="Arbetet" />
+		<text name="tc_repairQuote_deliveryLabel" text="Leverans av delar" />
 		<text name="tc_repairQuote_wagesLabel" text="Löner" />
 		<text name="tc_repairQuote_wagesValue" text="%s (%.1f h vid %s/h)" />
 		<text name="tc_repairQuote_sectionQuote" text="Din offert" />
@@ -1664,7 +1665,7 @@
 		<text name="tc_repairQuote_customerLabel" text="Kund" />
 		<text name="tc_repairQuote_send" text="Utfärda offert" />
 		<text name="tc_quote_goingRateLabel" text="Marknadspris" />
-		<text name="tc_quote_goingRateRepair" text="%s (kostnad + %d%%)" />
+		<text name="tc_quote_goingRateRepair" text="%s (arbete + %d%%)" />
 		<text name="tc_quote_stepLabel" text="Din offert" />
 		<text name="tc_quote_urgencyLabel" text="Brådska" />
 		<text name="tc_quote_urgencyNone" text="Ingen" />
@@ -3244,7 +3245,7 @@
 		<text name="tc_help_repairContracts_2_title" text="Inspektera först" />
 		<text name="tc_help_repairContracts_2" text="Inspektera maskinen (en verktygslåda räcker, eller ta med den till verkstaden) för att hitta vad som är fel. Inget annat kan göras med den förrän ett pris är överenskommet. Fliken Verkstad listar sedan varje fel, sätt att åtgärda det, om din utrustning täcker det och din billigaste plan." />
 		<text name="tc_help_repairContracts_3_title" text="Offert" />
-		<text name="tc_help_repairContracts_3" text="När den är inspekterad, välj Offert på erbjudandet och ange ditt pris, som för alla jobb (se Priser och offerter): marknadspriset är kostnaden plus din vanliga marginal. Kunden säger ja eller tar maskinen. Ett rykte om överpriser betyder färre kunder ett tag." />
+		<text name="tc_help_repairContracts_3" text="När den är inspekterad, välj Offert på erbjudandet och ange ditt pris, som för alla jobb (se Priser och offerter): marknadspriset är arbetet plus din vanliga marginal, med delarna till självkostnadspris och en fast leveransavgift för varje. Priset för delarna ändras inte om du går över eller under. Kunden säger ja eller tar maskinen. Ett rykte om överpriser betyder färre kunder ett tag." />
 		<text name="tc_help_repairContracts_4_title" text="Utför arbetet" />
 		<text name="tc_help_repairContracts_4" text="Checklistan på fliken Verkstad visar vad som återstår. Titta på maskinen till fods så visas samma checklista på skärmen. Båda visar vilken kvalitet varje förbrukningsdel kom in med och varnar för allt som monterats sämre än ägaren förväntar sig. Jobbet är klart och betalt när alla fel som levererats är åtgärdade (eller allt på en servicelista gjort) före förfallodagen, och ägaren kommer och hämtar det en timme senare. En maskin som lämnats sämre än den levererades får ingen betalning, och ägaren kan göra en reklamation. De kontrollerar det igen när de tar bort det: en som demonteras efter att den är klar kostar samma rykte, och kanske en reklamation, även om lönen står kvar. Att montera begagnade eller eftermarknadsdelar, eller billigare oljor, filter och batterier än de som levererades med, kan upptäckas några dagar senare och kostar en del av ryktet." />
 		<text name="tc_help_repairContracts_5_title" text="Gamla delar" />

@@ -5554,6 +5554,7 @@ function MenuContractor:addWorkshopPlanRows(job, farmPlan, add, addSection)
     -- else at the agreed price.
     local price, priceLabel, profitLabel
     if job.state == TheContractorJob.STATE.OFFERED then
+        add(g_i18n:getText("tc_repairQuote_deliveryLabel"), money((job.workshop.baseDelivery or 0) * factor))
         add(g_i18n:getText("tc_repair_planCost"), money(TheContractorRepairContracts.getJobBaseCost(job) * factor))
         price = job:getOfferedPrice()
         priceLabel = g_i18n:getText("tc_quote_goingRateLabel")

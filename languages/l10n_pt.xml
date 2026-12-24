@@ -15,8 +15,8 @@
 		<text name="tc_setting_adsWorkshopMargin" text="Margem da zona de reparo" />
 		<text name="tc_setting_adsFieldMargin" text="Margem de avarias no campo" />
 		<text name="tc_toolTip_nameStyle" text="De onde vêm os nomes das pessoas: equipa, candidatos, agricultores e todos os outros. Os estilos &quot;Misto Europeu&quot; e &quot;Misto&quot; escolhem um estilo diferente para cada pessoa. Quem já tem nome mantém-no, a menos que gere novos nomes abaixo." />
-		<text name="tc_toolTip_adsWorkshopMargin" text="A sua margem habitual em reparações e manutenções Advanced Damage System nas suas zonas de reparação, além do custo da reparação mais barata (peças e mão de obra). Com o custo forma o preço de mercado, de onde partem os seus orçamentos." />
-		<text name="tc_toolTip_adsFieldMargin" text="A sua margem habitual em avarias Advanced Damage System no campo, além do custo da reparação mais barata (peças e mão de obra). Com o custo forma o preço de mercado, de onde partem os seus orçamentos." />
+		<text name="tc_toolTip_adsWorkshopMargin" text="A sua margem habitual em reparações e manutenções Advanced Damage System nas suas zonas de reparação, além da mão de obra da reparação mais barata. Com as peças a preço de custo e uma taxa fixa de entrega por cada uma, forma o preço de mercado, de onde partem os seus orçamentos." />
+		<text name="tc_toolTip_adsFieldMargin" text="A sua margem habitual em avarias Advanced Damage System no campo, além da mão de obra da reparação mais barata. Com as peças a preço de custo e uma taxa fixa de entrega por cada uma, forma o preço de mercado, de onde partem os seus orçamentos." />
 		<text name="tc_setting_farmerRetirements" text="Aposentadorias de agricultores" />
 		<text name="tc_toolTip_farmerRetirements" text="Ativado: de vez em quando, um agricultor se aposenta e uma nova pessoa assume sua exploração agrícola, com suas terras, pátio, máquinas e seus trabalhos disponíveis para ela, com metade do seu relacionamento com o antigo agricultor. Agricultores que você renomeou ou editou também podem se aposentar e são substituídos definitivamente. Desativado: os agricultores nunca se aposentam por conta própria." />
 		<text name="tc_setting_staffBreaks" text="Pausas da equipa" />
@@ -1635,7 +1635,7 @@
 		<text name="tc_repair_planHours" text="Trabalho" />
 		<text name="tc_repair_planSubcontract" text="Subcontratado" />
 		<text name="tc_repair_planMissing" text="Fazer tudo internamente" />
-		<text name="tc_repair_planCost" text="Peças e Salários" />
+		<text name="tc_repair_planCost" text="Custo" />
 		<text name="tc_repair_planAgreedPrice" text="Preço acordado" />
 		<text name="tc_repair_planAgreedProfit" text="Lucro de acordo com o preço acordado" />
 		<text name="tc_repair_planGoingRateProfit" text="Lucro ao preço de mercado" />
@@ -1643,6 +1643,7 @@
 		<text name="tc_repairQuote_titleDefault" text="Orçamento" />
 		<text name="tc_repairQuote_title" text="Orçamento: %s" />
 		<text name="tc_repairQuote_sectionWork" text="O trabalho" />
+		<text name="tc_repairQuote_deliveryLabel" text="Entrega de peças" />
 		<text name="tc_repairQuote_wagesLabel" text="Salário" />
 		<text name="tc_repairQuote_wagesValue" text="%s (%.1f h a %s/h)" />
 		<text name="tc_repairQuote_sectionQuote" text="Seu orçamento" />
@@ -1664,7 +1665,7 @@
 		<text name="tc_repairQuote_customerLabel" text="Cliente" />
 		<text name="tc_repairQuote_send" text="Emitir orçamento" />
 		<text name="tc_quote_goingRateLabel" text="Preço de mercado" />
-		<text name="tc_quote_goingRateRepair" text="%s (custo + %d%%)" />
+		<text name="tc_quote_goingRateRepair" text="%s (mão de obra + %d%%)" />
 		<text name="tc_quote_stepLabel" text="O seu orçamento" />
 		<text name="tc_quote_urgencyLabel" text="Urgência" />
 		<text name="tc_quote_urgencyNone" text="Nenhuma" />
@@ -3244,7 +3245,7 @@
 		<text name="tc_help_repairContracts_2_title" text="Inspecionar primeiro" />
 		<text name="tc_help_repairContracts_2" text="Inspecione a máquina (uma caixa de ferramentas serve, ou leve-a para a oficina) para descobrir o problema. Nada mais pode ser feito até que um preço seja acordado. A separador Oficina lista cada defeito, as maneiras de consertá-lo, se seu kit cobre o problema e seu plano mais barato." />
 		<text name="tc_help_repairContracts_3_title" text="Orçamento" />
-		<text name="tc_help_repairContracts_3" text="Depois de inspecionada, escolha Orçamentar na oferta e indique o seu preço, como em qualquer trabalho (veja Preços e orçamentos): o preço de mercado é o custo mais a sua margem habitual. O cliente diz que sim ou leva a máquina. Fama de cobrar a mais significa menos clientes durante algum tempo." />
+		<text name="tc_help_repairContracts_3" text="Depois de inspecionada, escolha Orçamentar na oferta e indique o seu preço, como em qualquer trabalho (veja Preços e orçamentos): o preço de mercado é a mão de obra mais a sua margem habitual, com as peças a preço de custo e uma taxa fixa de entrega por cada uma. Pedir mais ou menos não altera o preço das peças. O cliente diz que sim ou leva a máquina. Fama de cobrar a mais significa menos clientes durante algum tempo." />
 		<text name="tc_help_repairContracts_4_title" text="Executando o trabalho" />
 		<text name="tc_help_repairContracts_4" text="A lista de verificação na aba Oficina mostra o que falta. Ao olhar para a máquina a pé, a mesma lista aparece na tela. Ambas mostram a qualidade com que cada consumível chegou e avisam sobre qualquer coisa instalada abaixo do que o proprietário espera. O trabalho é concluído e pago assim que todas as falhas com que a máquina chegou forem corrigidas (ou tudo na lista de serviços for feito) antes do prazo e o proprietário vier buscá-la uma hora depois. Uma máquina deixada em pior estado do que quando foi entregue não é paga e o proprietário pode reclamar. Eles verificam novamente quando a levam embora: uma máquina desmontada após a conclusão do serviço custa a mesma reputação e pode resultar em uma reclamação, embora o pagamento seja mantido. A instalação de peças usadas ou de reposição, ou óleos, filtros e baterias mais baratos do que os originais, pode ser descoberta alguns dias depois e custa um pouco de reputação." />
 		<text name="tc_help_repairContracts_5_title" text="Peças antigas" />

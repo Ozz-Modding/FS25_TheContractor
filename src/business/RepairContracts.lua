@@ -19,7 +19,8 @@
 -- inspection stage (inspections only) until we authorize it. Once it's
 -- been inspected (TCADSRepairContracts.isInspected) the player can take it
 -- at the going rate, the cheapest fix's cost (ADS's parts plus its labour
--- hours at LABOUR_RATE, getBaseCost) plus the benchmark margin setting,
+-- hours at LABOUR_RATE, getBaseCost) plus the benchmark margin setting on
+-- the labour alone and a flat delivery charge per part (248),
 -- never under MIN_PRICE, or quote a share over or under that like any job
 -- (TheContractorQuotes; every share that comes to MIN_PRICE is one "minimum
 -- charge" option, which the customer always accepts and which never costs
@@ -136,10 +137,14 @@ TheContractorRepairContracts.FULL_DUE_DAYS_PER_PERIOD = 5
 -- prices (a repair wherever one's allowed): its parts and materials, plus
 -- its labour hours at LABOUR_RATE (1x UK, scaleCost), since a repair in ADS
 -- is labour only. The going rate (214) is that plus the adsWorkshopMargin
--- setting, or adsFieldMargin for a field breakdown (the benchmark), and a
--- quote is a share over or under it (TheContractorQuotes). The quote
--- itself (the dealer's whole bill) is never shown.
+-- setting, or adsFieldMargin for a field breakdown (the benchmark), on the
+-- labour only (248: parts are passed on at cost), plus PART_DELIVERY for
+-- each part. A quote is a share over or under the going rate without its
+-- parts (TheContractorQuotes). The quote itself (the dealer's whole bill) is never shown.
 TheContractorRepairContracts.LABOUR_RATE = 60
+-- 248: the delivery charged for each part. A flat amount whatever the
+-- settings: neither the job pay rate nor FS25_EconomyScale scales it.
+TheContractorRepairContracts.PART_DELIVERY = 100
 -- The least a job pays (base, before FS25_EconomyScale's factor): an
 -- inspection alone takes a couple of hours, however few the parts.
 TheContractorRepairContracts.MIN_PRICE = 750
@@ -1765,17 +1770,25 @@ function TheContractorRepairContracts.getBaseCost(partsCost, laborHours)
         math.max(tonumber(laborHours) or 0, 0) * rate / factor
 end
 
--- A job's cost (base): its parts and labour. One offered before 102 kept
--- only the parts, at the price level of its day.
-function TheContractorRepairContracts.getJobBaseCost(job)
-    local workshop = job.workshop or {}
-    return (workshop.baseParts or workshop.partsCost or 0) + (workshop.baseLabour or 0)
+-- 248: the delivery for a number of parts, as a base amount: EconomyScale's
+-- factor is divided out, so it comes to PART_DELIVERY each once the job's
+-- price has it applied.
+function TheContractorRepairContracts.getBaseDelivery(partCount)
+    return partCount * TheContractorRepairContracts.PART_DELIVERY / TCEconomyScale.getFactor()
 end
 
--- The job's going rate (base): the cost plus the benchmark margin, never
--- under MIN_PRICE.
-function TheContractorRepairContracts.getBasePrice(baseCost, margin)
-    return math.max(baseCost * (1 + margin), TheContractorRepairContracts.MIN_PRICE)
+-- A job's cost (base): its parts, their delivery and labour. One offered
+-- before 102 kept only the parts, at the price level of its day.
+function TheContractorRepairContracts.getJobBaseCost(job)
+    local workshop = job.workshop or {}
+    return (workshop.baseParts or workshop.partsCost or 0) + (workshop.baseDelivery or 0) +
+        (workshop.baseLabour or 0)
+end
+
+-- The job's going rate (base): the parts and their delivery at cost, and
+-- the labour plus the benchmark margin (248), never under MIN_PRICE.
+function TheContractorRepairContracts.getBasePrice(baseParts, baseDelivery, baseLabour, margin)
+    return math.max(baseParts + baseDelivery + baseLabour * (1 + margin), TheContractorRepairContracts.MIN_PRICE)
 end
 
 -- The benchmark margin for a new offer: the repair zone setting, or a field
@@ -1809,9 +1822,11 @@ function TheContractorRepairContracts:createOffer(entry, vehicle, quote, attachm
     -- until it's taken or a quote's agreed; it's never shown before the
     -- machine's inspected.
     local baseParts, baseLabour = TheContractorRepairContracts.getBaseCost(partsCost, quote.laborHours)
+    local partCount = TCADSRepairContracts.countParts(quote)
+    local baseDelivery = TheContractorRepairContracts.getBaseDelivery(partCount)
     local isBreakdown = entry.kind == TCADSRepairContracts.KIND.BREAKDOWN
     local benchmark = TheContractorRepairContracts.getBenchmarkMargin(isBreakdown)
-    local price = math.floor(TheContractorRepairContracts.getBasePrice(baseParts + baseLabour, benchmark))
+    local price = math.floor(TheContractorRepairContracts.getBasePrice(baseParts, baseDelivery, baseLabour, benchmark))
     local dueDays = TheContractorRepairContracts.getDueDays(g_currentMission.environment.daysPerPeriod)
     local deadlineDay = today + dueDays
     local offerExpiresDay = deadlineDay - 1
@@ -1842,6 +1857,9 @@ function TheContractorRepairContracts:createOffer(entry, vehicle, quote, attachm
         -- 102: the cheapest fix's cost (base) and the benchmark margin.
         baseParts = baseParts,
         baseLabour = baseLabour,
+        -- 248: its parts' delivery (base). Only a job with this has its
+        -- parts left out of the quote's share.
+        baseDelivery = baseDelivery,
         laborHours = tonumber(quote.laborHours) or 0,
         benchmarkMargin = benchmark,
         -- 121: a farmer's own machine (the farmer's the customer).
@@ -1860,8 +1878,8 @@ function TheContractorRepairContracts:createOffer(entry, vehicle, quote, attachm
         return
     end
     TheContractorFarmerFleet.onOffered(job, quote)
-    TCLog.info("TheContractor: farm %d job %d: %s in for %s, quoted %.0f (parts %.0f, %.1f h), %.0f at the %.0f%% benchmark",
-        entry.farmId, job.id, workshop.vehicleName, entry.kind, quote.price, partsCost, workshop.laborHours,
+    TCLog.info("TheContractor: farm %d job %d: %s in for %s, quoted %.0f (parts %.0f, %d delivered, %.1f h), %.0f at the %.0f%% benchmark",
+        entry.farmId, job.id, workshop.vehicleName, entry.kind, quote.price, partsCost, partCount, workshop.laborHours,
         job:getPrice(), benchmark * 100)
 end
 

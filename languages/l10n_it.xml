@@ -15,8 +15,8 @@
 		<text name="tc_setting_adsWorkshopMargin" text="Margine zona di riparazione" />
 		<text name="tc_setting_adsFieldMargin" text="Margine guasto campo" />
 		<text name="tc_toolTip_nameStyle" text="Da dove provengono i nomi delle persone: personale, candidati, agricoltori e tutti gli altri. Le opzioni &quot;Misto europeo&quot; e &quot;Misto&quot; selezionano uno stile diverso per ogni persona. Chi ha già un nome lo mantiene, a meno che tu non generi nuovi nomi qui sotto." />
-		<text name="tc_toolTip_adsWorkshopMargin" text="Il tuo margine abituale su riparazioni e manutenzioni Advanced Damage System nelle tue zone di riparazione, oltre al costo della riparazione più economica (ricambi e manodopera). Con il costo forma il prezzo di mercato, da cui partono i tuoi preventivi." />
-		<text name="tc_toolTip_adsFieldMargin" text="Il tuo margine abituale sui guasti Advanced Damage System nei campi, oltre al costo della riparazione più economica (ricambi e manodopera). Con il costo forma il prezzo di mercato, da cui partono i tuoi preventivi." />
+		<text name="tc_toolTip_adsWorkshopMargin" text="Il tuo margine abituale su riparazioni e manutenzioni Advanced Damage System nelle tue zone di riparazione, oltre alla manodopera della riparazione più economica. Con i ricambi a prezzo di costo e una spesa fissa di consegna per ciascuno, forma il prezzo di mercato, da cui partono i tuoi preventivi." />
+		<text name="tc_toolTip_adsFieldMargin" text="Il tuo margine abituale sui guasti Advanced Damage System nei campi, oltre alla manodopera della riparazione più economica. Con i ricambi a prezzo di costo e una spesa fissa di consegna per ciascuno, forma il prezzo di mercato, da cui partono i tuoi preventivi." />
 		<text name="tc_setting_farmerRetirements" text="Pensionamenti degli agricoltori" />
 		<text name="tc_toolTip_farmerRetirements" text="Attivato: di tanto in tanto un agricoltore va in pensione e una nuova persona prende in gestione la sua fattoria, con i suoi terreni, il cortile, i macchinari e i tuoi incarichi disponibili, a metà del tuo livello di relazione con il vecchio agricoltore. Anche gli agricoltori che hai rinominato o modificato possono andare in pensione e vengono sostituiti definitivamente. Disattivato: gli agricoltori non vanno mai in pensione di propria iniziativa." />
 		<text name="tc_setting_staffBreaks" text="Pause del personale" />
@@ -1635,7 +1635,7 @@
 		<text name="tc_repair_planHours" text="Lavoro" />
 		<text name="tc_repair_planSubcontract" text="Subappalto" />
 		<text name="tc_repair_planMissing" text="Fare tutto internamente" />
-		<text name="tc_repair_planCost" text="Ricambi e Salari" />
+		<text name="tc_repair_planCost" text="Costo" />
 		<text name="tc_repair_planAgreedPrice" text="Prezzo concordato" />
 		<text name="tc_repair_planAgreedProfit" text="Profitto al prezzo concordato" />
 		<text name="tc_repair_planGoingRateProfit" text="Profitto al prezzo di mercato" />
@@ -1643,6 +1643,7 @@
 		<text name="tc_repairQuote_titleDefault" text="Preventivo" />
 		<text name="tc_repairQuote_title" text="Preventivo: %s" />
 		<text name="tc_repairQuote_sectionWork" text="Il lavoro" />
+		<text name="tc_repairQuote_deliveryLabel" text="Consegna ricambi" />
 		<text name="tc_repairQuote_wagesLabel" text="Salario" />
 		<text name="tc_repairQuote_wagesValue" text="%s (%.1f h a %s/h)" />
 		<text name="tc_repairQuote_sectionQuote" text="Il tuo preventivo" />
@@ -1664,7 +1665,7 @@
 		<text name="tc_repairQuote_customerLabel" text="Cliente" />
 		<text name="tc_repairQuote_send" text="Emissione preventivo" />
 		<text name="tc_quote_goingRateLabel" text="Prezzo di mercato" />
-		<text name="tc_quote_goingRateRepair" text="%s (costo + %d%%)" />
+		<text name="tc_quote_goingRateRepair" text="%s (manodopera + %d%%)" />
 		<text name="tc_quote_stepLabel" text="Il tuo preventivo" />
 		<text name="tc_quote_urgencyLabel" text="Urgenza" />
 		<text name="tc_quote_urgencyNone" text="Nessuna" />
@@ -3244,7 +3245,7 @@
 		<text name="tc_help_repairContracts_2_title" text="Ispeziona prima" />
 		<text name="tc_help_repairContracts_2" text="Ispeziona la macchina (una cassetta degli attrezzi è sufficiente, oppure portala in officina) per individuare il problema. Non è possibile fare altro finché non viene concordato un prezzo. La scheda Officina elenca quindi ogni guasto, i metodi per ripararlo, se il tuo kit lo copre e il piano più economico." />
 		<text name="tc_help_repairContracts_3_title" text="Preventivo" />
-		<text name="tc_help_repairContracts_3" text="Una volta ispezionata, scegli Preventivo sull'offerta e indica il tuo prezzo, come per ogni lavoro (vedi Prezzi e preventivi): il prezzo di mercato è il costo più il tuo margine abituale. Il cliente accetta o si porta via la macchina. Fama di prezzi gonfiati significa meno clienti per un po'." />
+		<text name="tc_help_repairContracts_3" text="Una volta ispezionata, scegli Preventivo sull'offerta e indica il tuo prezzo, come per ogni lavoro (vedi Prezzi e preventivi): il prezzo di mercato è la manodopera più il tuo margine abituale, con i ricambi a prezzo di costo e una spesa fissa di consegna per ciascuno. Chiedere di più o di meno non cambia il prezzo dei ricambi. Il cliente accetta o si porta via la macchina. Fama di prezzi gonfiati significa meno clienti per un po'." />
 		<text name="tc_help_repairContracts_4_title" text="Esecuzione del lavoro" />
 		<text name="tc_help_repairContracts_4" text="La checklist della scheda Officina mostra cosa resta da fare. Guardando il veicolo a piedi, la stessa checklist compare sullo schermo. Entrambe mostrano la qualità con cui è arrivato ogni materiale di consumo e avvisano di tutto ciò che è montato al di sotto di quanto si aspetta il proprietario. Il lavoro è completato e pagato quando tutti i difetti con cui è arrivato il veicolo sono stati riparati (o tutto ciò che è presente in una lista di manutenzione è stato eseguito) prima della data di scadenza e il proprietario viene a ritirarlo un'ora dopo. Un veicolo lasciato in condizioni peggiori di come è stato consegnato non viene pagato e il proprietario può presentare un reclamo. Il proprietario lo controlla nuovamente prima di portarlo via: un veicolo smontato dopo il lavoro ha lo stesso costo in termini di reputazione e potrebbe comportare un reclamo, anche se il pagamento rimane valido. L'utilizzo di pezzi di ricambio usati o non originali, o di oli, filtri e batterie più economici di quelli originali, potrebbe essere scoperto qualche giorno dopo e comporta una perdita di reputazione." />
 		<text name="tc_help_repairContracts_5_title" text="Pezzi vecchi" />

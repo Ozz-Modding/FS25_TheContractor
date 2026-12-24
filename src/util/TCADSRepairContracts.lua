@@ -207,6 +207,20 @@ function TCADSRepairContracts.getQuote(vehicle)
     return api.getQuote(vehicle)
 end
 
+-- 248: how many real parts a quote's work buys: components replaced, and
+-- filters, batteries and the like. Never fluids, grease or a repair's labour.
+TCADSRepairContracts.PART_PROCEDURES = { replaceComponent = true, replaceConsumable = true }
+
+function TCADSRepairContracts.countParts(quote)
+    local count = 0
+    for _, item in ipairs(quote ~= nil and quote.items or {}) do
+        if TCADSRepairContracts.PART_PROCEDURES[item.procedure] then
+            count = count + 1
+        end
+    end
+    return count
+end
+
 -- { state, items, operational, ... } or nil (any machine).
 function TCADSRepairContracts.getStatus(vehicle)
     if api == nil or vehicle == nil then

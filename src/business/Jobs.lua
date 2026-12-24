@@ -2472,6 +2472,7 @@ function TheContractorJobs.writeWorkshop(streamId, workshop)
     -- completed view (214: the price agreed is the job's quote).
     streamWriteFloat32(streamId, workshop.baseParts or -1)
     streamWriteFloat32(streamId, workshop.baseLabour or -1)
+    streamWriteFloat32(streamId, workshop.baseDelivery or -1)
     streamWriteFloat32(streamId, workshop.laborHours or -1)
     streamWriteFloat32(streamId, workshop.benchmarkMargin or -1)
     streamWriteBool(streamId, workshop.reputationReward ~= nil)
@@ -2528,6 +2529,7 @@ function TheContractorJobs.readWorkshop(streamId)
     workshop.acceptedAt = acceptedAt >= 0 and acceptedAt or nil
     workshop.baseParts = readOptionalFloat(streamId)
     workshop.baseLabour = readOptionalFloat(streamId)
+    workshop.baseDelivery = readOptionalFloat(streamId)
     workshop.laborHours = readOptionalFloat(streamId)
     workshop.benchmarkMargin = readOptionalFloat(streamId)
     if streamReadBool(streamId) then
@@ -2925,6 +2927,7 @@ function TheContractorJobs.loadWorkshop(xmlFile, key)
         -- 102.
         baseParts = getXMLFloat(xmlFile, key .. "#baseParts"),
         baseLabour = getXMLFloat(xmlFile, key .. "#baseLabour"),
+        baseDelivery = getXMLFloat(xmlFile, key .. "#baseDelivery"),
         laborHours = getXMLFloat(xmlFile, key .. "#laborHours"),
         benchmarkMargin = getXMLFloat(xmlFile, key .. "#benchmarkMargin"),
         -- 214: from before quotes, turned into the job's quote by
@@ -2981,7 +2984,7 @@ function TheContractorJobs.saveWorkshop(xmlFile, key, workshop)
         setXMLInt(xmlFile, key .. "#fieldId", workshop.fieldId)
     end
     -- 102.
-    for _, name in ipairs({ "baseParts", "baseLabour", "laborHours", "benchmarkMargin" }) do
+    for _, name in ipairs({ "baseParts", "baseLabour", "baseDelivery", "laborHours", "benchmarkMargin" }) do
         if workshop[name] ~= nil then
             setXMLFloat(xmlFile, key .. "#" .. name, workshop[name])
         end

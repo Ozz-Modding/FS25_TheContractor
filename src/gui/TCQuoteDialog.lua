@@ -73,6 +73,7 @@ function TCQuoteDialog:onGuiSetupFinished()
     self.priceOption = self:getDescendantById("priceOption")
     self.goingRateText = self:getDescendantById("goingRateText")
     self.partsText = self:getDescendantById("partsText")
+    self.deliveryText = self:getDescendantById("deliveryText")
     self.wagesText = self:getDescendantById("wagesText")
     self.costText = self:getDescendantById("costText")
     self.kitNoteText = self:getDescendantById("kitNoteText")
@@ -257,13 +258,15 @@ function TCQuoteDialog:refresh()
         urgencyText ~= nil and g_i18n:getText("tc_quote_urgentChip") or nil, "warn")
 end
 
--- 102's work card: the cheapest fix's parts and wages, and their sum.
+-- 102's work card: the cheapest fix's parts, their delivery (248) and
+-- wages, and their sum.
 function TCQuoteDialog:refreshWork(job)
     local factor = TCEconomyScale.getFactor()
     local workshop = job.workshop
     local wages = (workshop.baseLabour or 0) * factor
     local hours = workshop.laborHours or 0
     self.partsText:setText(money((workshop.baseParts or workshop.partsCost or 0) * factor))
+    self.deliveryText:setText(money((workshop.baseDelivery or 0) * factor))
     if hours > 0 then
         self.wagesText:setText(string.format(g_i18n:getText("tc_repairQuote_wagesValue"), money(wages), hours,
             money(wages / hours)))

@@ -15,8 +15,8 @@
 		<text name="tc_setting_adsWorkshopMargin" text="Marže v zóně opravy" />
 		<text name="tc_setting_adsFieldMargin" text="Marže u poruch na poli" />
 		<text name="tc_toolTip_nameStyle" text="Odkud pocházejí jména lidí: zaměstnanců, kandidátů, farmářů i všech ostatních. Mix evropských her a Smíšené vybírají pro každou osobu jiný styl. Lidé, kteří už jméno mají, si ho ponechají, pokud je níže nevylosujete znovu." />
-		<text name="tc_toolTip_adsWorkshopMargin" text="Vaše obvyklá marže na opravy a servis Advanced Damage System ve vašich opravárenských zónách, navíc k ceně nejlevnější opravy (díly a práce). Spolu s náklady tvoří tržní cenu, od které se odvíjejí vaše nabídky." />
-		<text name="tc_toolTip_adsFieldMargin" text="Vaše obvyklá marže na poruchy Advanced Damage System venku na poli, navíc k ceně nejlevnější opravy (díly a práce). Spolu s náklady tvoří tržní cenu, od které se odvíjejí vaše nabídky." />
+		<text name="tc_toolTip_adsWorkshopMargin" text="Vaše obvyklá marže na opravy a servis Advanced Damage System ve vašich opravárenských zónách, navíc k ceně práce u nejlevnější opravy. Spolu s díly za nákupní cenu a paušálem za dodání každého dílu tvoří tržní cenu, od které se odvíjejí vaše nabídky." />
+		<text name="tc_toolTip_adsFieldMargin" text="Vaše obvyklá marže na poruchy Advanced Damage System venku na poli, navíc k ceně práce u nejlevnější opravy. Spolu s díly za nákupní cenu a paušálem za dodání každého dílu tvoří tržní cenu, od které se odvíjejí vaše nabídky." />
 		<text name="tc_setting_farmerRetirements" text="Odchody farmářů do důchodu" />
 		<text name="tc_toolTip_farmerRetirements" text="Zapnuto: Občas farmář odejde do důchodu a nový člověk převezme jeho farmu s jejími pozemky, dvorem, stroji a vašimi volnými pracovními místy, za polovinu vašeho vztahu se starým farmářem. Farmáři, které jste přejmenovali nebo upravili, mohou také odejít do důchodu a jsou nahrazeni nadobro. Vypnuto: farmáři nikdy neodejdou do důchodu sami." />
 		<text name="tc_setting_staffBreaks" text="Přestávky pro zaměstnance" />
@@ -1635,7 +1635,7 @@
 		<text name="tc_repair_planHours" text="Práce" />
 		<text name="tc_repair_planSubcontract" text="Subdodávka" />
 		<text name="tc_repair_planMissing" text="Vše udělat interně" />
-		<text name="tc_repair_planCost" text="Náhradní díly a mzdy" />
+		<text name="tc_repair_planCost" text="Náklady" />
 		<text name="tc_repair_planAgreedPrice" text="Dohodnutá cena" />
 		<text name="tc_repair_planAgreedProfit" text="Zisk za dohodnutou cenu" />
 		<text name="tc_repair_planGoingRateProfit" text="Zisk při tržní ceně" />
@@ -1643,6 +1643,7 @@
 		<text name="tc_repairQuote_titleDefault" text="Nabídka" />
 		<text name="tc_repairQuote_title" text="Nabídka: %s" />
 		<text name="tc_repairQuote_sectionWork" text="Práce" />
+		<text name="tc_repairQuote_deliveryLabel" text="Dodání dílů" />
 		<text name="tc_repairQuote_wagesLabel" text="Mzda" />
 		<text name="tc_repairQuote_wagesValue" text="%s (%.1f h při %s/h)" />
 		<text name="tc_repairQuote_sectionQuote" text="Vaše nabídka" />
@@ -1664,7 +1665,7 @@
 		<text name="tc_repairQuote_customerLabel" text="Zákazník" />
 		<text name="tc_repairQuote_send" text="Cenová nabídka" />
 		<text name="tc_quote_goingRateLabel" text="Tržní cena" />
-		<text name="tc_quote_goingRateRepair" text="%s (náklady + %d%%)" />
+		<text name="tc_quote_goingRateRepair" text="%s (práce + %d%%)" />
 		<text name="tc_quote_stepLabel" text="Vaše cena" />
 		<text name="tc_quote_urgencyLabel" text="Naléhavost" />
 		<text name="tc_quote_urgencyNone" text="Žádná" />
@@ -3244,7 +3245,7 @@
 		<text name="tc_help_repairContracts_2_title" text="Nejprve prohlédněte" />
 		<text name="tc_help_repairContracts_2" text="Prohlédněte stroj (stačí krabice s nářadím nebo jej přineste do dílny), abyste zjistili, co je špatně. Nic dalšího s ním nelze dělat, dokud není dohodnuta cena. Na kartě Dílna je poté uveden seznam všech závad, způsobů jejich opravy, zda je vaše sada kryje a váš nejlevnější plán." />
 		<text name="tc_help_repairContracts_3_title" text="Cenová nabídka" />
-		<text name="tc_help_repairContracts_3" text="Po prohlídce zvolte u nabídky Nacenit a určete svou cenu, jako u každé práce (viz Ceny a nabídky): tržní cena jsou náklady plus vaše obvyklá marže. Zákazník řekne ano, nebo si stroj odveze. Pověst předražování znamená na čas méně zákazníků." />
+		<text name="tc_help_repairContracts_3" text="Po prohlídce zvolte u nabídky Nacenit a určete svou cenu, jako u každé práce (viz Ceny a nabídky): tržní cena je práce plus vaše obvyklá marže, díly za nákupní cenu a paušál za dodání každého z nich. Cena dílů se nemění, ani když nabídnete víc či méně. Zákazník řekne ano, nebo si stroj odveze. Pověst předražování znamená na čas méně zákazníků." />
 		<text name="tc_help_repairContracts_4_title" text="Práce" />
 		<text name="tc_help_repairContracts_4" text="Kontrolní seznam na záložce Dílna ukazuje, co zbývá. Když se na stroj podíváte pěšky, stejný seznam se zobrazí i na obrazovce. Oba ukazují kvalitu, se kterou každá provozní náplň přišla, a varují před vším, co bylo namontováno pod úroveň, kterou majitel očekává. Práce je hotová a zaplacená, jakmile je každá závada, se kterou byla opravena (nebo vše na seznamu servisních úkonů provedeno) před datem splatnosti, a majitel si ji přijde pro hodinu později. Za stroj, který je zanechán v horším stavu, než jaký byl, se nezaplatí a majitel si ji může reklamovat. Zkontrolují ho znovu, když ho odvážejí: stroj, který je po dokončení demontován, stojí stejnou reputaci a možná i reklamaci, i když platba zůstává. Montáž použitých nebo aftermarket dílů, nebo levnějších olejů, filtrů a baterií, než s jakými byl stroj dodán, se může zjistit až o několik dní později a stojí určitou reputaci." />
 		<text name="tc_help_repairContracts_5_title" text="Staré díly" />

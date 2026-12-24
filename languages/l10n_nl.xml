@@ -15,8 +15,8 @@
 		<text name="tc_setting_adsWorkshopMargin" text="Marge reparatiezone" />
 		<text name="tc_setting_adsFieldMargin" text="Marge storingen in het veld" />
 		<text name="tc_toolTip_nameStyle" text="Waar de namen van mensen vandaan komen: personeel, sollicitanten, boeren en alle anderen. Europese mix en Gemengd kiezen een andere stijl voor elke persoon. Mensen die al een naam hebben, behouden die, tenzij je hieronder nieuwe namen geeft." />
-		<text name="tc_toolTip_adsWorkshopMargin" text="Uw gebruikelijke marge op reparaties en onderhoud met Advanced Damage System in uw reparatiezones, bovenop wat de goedkoopste reparatie kost (onderdelen en arbeid). Met de kosten vormt die de marktprijs, waar uw offertes van uitgaan." />
-		<text name="tc_toolTip_adsFieldMargin" text="Uw gebruikelijke marge op pech met Advanced Damage System buiten op het veld, bovenop wat de goedkoopste reparatie kost (onderdelen en arbeid). Met de kosten vormt die de marktprijs, waar uw offertes van uitgaan." />
+		<text name="tc_toolTip_adsWorkshopMargin" text="Uw gebruikelijke marge op reparaties en onderhoud met Advanced Damage System in uw reparatiezones, bovenop de arbeid van de goedkoopste reparatie. Met de onderdelen tegen kostprijs en vaste bezorgkosten per onderdeel vormt die de marktprijs, waar uw offertes van uitgaan." />
+		<text name="tc_toolTip_adsFieldMargin" text="Uw gebruikelijke marge op pech met Advanced Damage System buiten op het veld, bovenop de arbeid van de goedkoopste reparatie. Met de onderdelen tegen kostprijs en vaste bezorgkosten per onderdeel vormt die de marktprijs, waar uw offertes van uitgaan." />
 		<text name="tc_setting_farmerRetirements" text="Pensioen van boeren" />
 		<text name="tc_toolTip_farmerRetirements" text="Aan: zo nu en dan gaat een boer met pensioen en neemt een nieuwe persoon zijn boerderij over, inclusief land, erf, machines en uw openstaande opdrachten, tegen de helft van uw relatie met de oude boer. Boeren die u hernoemd of bewerkt heeft, kunnen ook met pensioen gaan en worden definitief vervangen. Uit: boeren gaan nooit uit zichzelf met pensioen." />
 		<text name="tc_setting_staffBreaks" text="Personeelspauzes" />
@@ -1635,7 +1635,7 @@
 		<text name="tc_repair_planHours" text="Werkzaamheden" />
 		<text name="tc_repair_planSubcontract" text="Uitbesteed" />
 		<text name="tc_repair_planMissing" text="Alles zelf doen" />
-		<text name="tc_repair_planCost" text="Onderdelen &amp; Loonkosten" />
+		<text name="tc_repair_planCost" text="Kosten" />
 		<text name="tc_repair_planAgreedPrice" text="Afgesproken prijs" />
 		<text name="tc_repair_planAgreedProfit" text="Winst volgens de afgesproken prijs" />
 		<text name="tc_repair_planGoingRateProfit" text="Winst bij marktprijs" />
@@ -1643,6 +1643,7 @@
 		<text name="tc_repairQuote_titleDefault" text="Offerte" />
 		<text name="tc_repairQuote_title" text="Offerte: %s" />
 		<text name="tc_repairQuote_sectionWork" text="Het werk" />
+		<text name="tc_repairQuote_deliveryLabel" text="Bezorging onderdelen" />
 		<text name="tc_repairQuote_wagesLabel" text="Loon" />
 		<text name="tc_repairQuote_wagesValue" text="%s (%.1f uur à %s/uur)" />
 		<text name="tc_repairQuote_sectionQuote" text="Uw offerte" />
@@ -1664,7 +1665,7 @@
 		<text name="tc_repairQuote_customerLabel" text="Klant" />
 		<text name="tc_repairQuote_send" text="Offerte uitgeven" />
 		<text name="tc_quote_goingRateLabel" text="Marktprijs" />
-		<text name="tc_quote_goingRateRepair" text="%s (kosten + %d%%)" />
+		<text name="tc_quote_goingRateRepair" text="%s (arbeid + %d%%)" />
 		<text name="tc_quote_stepLabel" text="Uw offerte" />
 		<text name="tc_quote_urgencyLabel" text="Urgentie" />
 		<text name="tc_quote_urgencyNone" text="Geen" />
@@ -3244,7 +3245,7 @@
 		<text name="tc_help_repairContracts_2_title" text="Eerst inspecteren" />
 		<text name="tc_help_repairContracts_2" text="Inspecteer de machine (een gereedschapskist volstaat, of breng hem naar de werkplaats) om te achterhalen wat er mis is. Er kan niets anders aan de machine worden gedaan totdat er een prijs is overeengekomen. Op het tabblad Werkplaats worden vervolgens alle storingen weergegeven, de manieren om ze te verhelpen, of uw kit ze dekt en uw goedkoopste plan." />
 		<text name="tc_help_repairContracts_3_title" text="Offerte" />
-		<text name="tc_help_repairContracts_3" text="Na de inspectie kiest u Offerte bij het aanbod en noemt u uw prijs, zoals bij elke klus (zie Prijzen en offertes): de marktprijs is de kosten plus uw gebruikelijke marge. De klant zegt ja of neemt de machine mee. Een naam als afzetter betekent een tijd minder klanten." />
+		<text name="tc_help_repairContracts_3" text="Na de inspectie kiest u Offerte bij het aanbod en noemt u uw prijs, zoals bij elke klus (zie Prijzen en offertes): de marktprijs is de arbeid plus uw gebruikelijke marge, met de onderdelen tegen kostprijs en vaste bezorgkosten per onderdeel. De prijs van de onderdelen verandert niet als u meer of minder vraagt. De klant zegt ja of neemt de machine mee. Een naam als afzetter betekent een tijd minder klanten." />
 		<text name="tc_help_repairContracts_4_title" text="Het werk doen" />
 		<text name="tc_help_repairContracts_4" text="De checklist op het tabblad Werkplaats laat zien wat er nog moet gebeuren. Kijk je te voet naar de machine, dan verschijnt dezelfde checklist op je scherm. Beide tonen de kwaliteit waarmee elk verbruiksartikel binnenkwam en waarschuwen voor alles wat onder de verwachting van de eigenaar is gemonteerd. De klus is geklaard en betaald zodra alle gebreken waarmee de machine binnenkwam zijn verholpen (of alles op de servicelijst is gedaan) vóór de vervaldatum, en de eigenaar de machine een uur later komt ophalen. Een machine die in slechtere staat wordt achtergelaten dan waarin hij binnenkwam, wordt niet betaald en de eigenaar kan een claim indienen. Ze controleren de machine opnieuw wanneer ze hem meenemen: een machine die na de klus is gestript, kost dezelfde reputatie en mogelijk een claim, hoewel de betaling blijft staan. Het monteren van gebruikte of aftermarket onderdelen, of goedkopere oliën, filters en accu's dan waarmee de machine binnenkwam, kan een paar dagen later worden ontdekt en kost wat reputatie." />
 		<text name="tc_help_repairContracts_5_title" text="Oude onderdelen" />

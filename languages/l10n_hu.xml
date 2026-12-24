@@ -15,8 +15,8 @@
 		<text name="tc_setting_adsWorkshopMargin" text="Javítási zóna árrése" />
 		<text name="tc_setting_adsFieldMargin" text="Szántóföldi meghibásodások árrése" />
 		<text name="tc_toolTip_nameStyle" text="Innen származnak az emberek nevei: a személyzeté, a jelölteké, a gazdálkodóké és mindenki másé. Az Európai vegyes és a Vegyes stílus minden személynek más stílust választ. Akinek már van neve, megtartja, hacsak alább újra nem sorsolod a neveket." />
-		<text name="tc_toolTip_adsWorkshopMargin" text="A szokásos árrésed az Advanced Damage System javításokon és szervizeken a javítózónáidban, a legolcsóbb javítás költségén (alkatrész és munka) felül. A költséggel együtt ez adja a piaci árat, amelyből az árajánlataid indulnak." />
-		<text name="tc_toolTip_adsFieldMargin" text="A szokásos árrésed az Advanced Damage System kinti, táblán történt meghibásodásain, a legolcsóbb javítás költségén (alkatrész és munka) felül. A költséggel együtt ez adja a piaci árat, amelyből az árajánlataid indulnak." />
+		<text name="tc_toolTip_adsWorkshopMargin" text="A szokásos árrésed az Advanced Damage System javításokon és szervizeken a javítózónáidban, a legolcsóbb javítás munkadíján felül. Az önköltségi áron számolt alkatrészekkel és az alkatrészenkénti fix szállítási díjjal együtt ez adja a piaci árat, amelyből az árajánlataid indulnak." />
+		<text name="tc_toolTip_adsFieldMargin" text="A szokásos árrésed az Advanced Damage System kinti, táblán történt meghibásodásain, a legolcsóbb javítás munkadíján felül. Az önköltségi áron számolt alkatrészekkel és az alkatrészenkénti fix szállítási díjjal együtt ez adja a piaci árat, amelyből az árajánlataid indulnak." />
 		<text name="tc_setting_farmerRetirements" text="Gazdák nyugdíjba vonulása" />
 		<text name="tc_toolTip_farmerRetirements" text="Be: időnként egy gazda nyugdíjba vonul, és egy új személy veszi át a gazdaságát, a földjével, udvarával, gépeivel és a nyitott álláslehetőségeivel együtt, fele arányban a régi gazdával. Az átnevezett vagy szerkesztett gazdák is nyugdíjba vonulhatnak, és végleg lecserélik őket. Ki: a gazdák soha nem mennek nyugdíjba egyedül." />
 		<text name="tc_setting_staffBreaks" text="Személyzeti szünetek" />
@@ -1635,7 +1635,7 @@
 		<text name="tc_repair_planHours" text="Munka" />
 		<text name="tc_repair_planSubcontract" text="Alvállalkozásba" />
 		<text name="tc_repair_planMissing" text="Mindent házon belül elvégezni" />
-		<text name="tc_repair_planCost" text="Alkatrészek és bérek" />
+		<text name="tc_repair_planCost" text="Költség" />
 		<text name="tc_repair_planAgreedPrice" text="Megállapodott ár" />
 		<text name="tc_repair_planAgreedProfit" text="Megállapodott áron elérhető nyereség" />
 		<text name="tc_repair_planGoingRateProfit" text="Haszon piaci áron" />
@@ -1643,6 +1643,7 @@
 		<text name="tc_repairQuote_titleDefault" text="Árajánlat" />
 		<text name="tc_repairQuote_title" text="Árajánlat: %s" />
 		<text name="tc_repairQuote_sectionWork" text="A munka" />
+		<text name="tc_repairQuote_deliveryLabel" text="Alkatrészszállítás" />
 		<text name="tc_repairQuote_wagesLabel" text="Bérek" />
 		<text name="tc_repairQuote_wagesValue" text="%s (%.1f óra %s/h sebességgel)" />
 		<text name="tc_repairQuote_sectionQuote" text="Az Ön árajánlata" />
@@ -1664,7 +1665,7 @@
 		<text name="tc_repairQuote_customerLabel" text="Vevő" />
 		<text name="tc_repairQuote_send" text="Hibaajánlat" />
 		<text name="tc_quote_goingRateLabel" text="Piaci ár" />
-		<text name="tc_quote_goingRateRepair" text="%s (költség + %d%%)" />
+		<text name="tc_quote_goingRateRepair" text="%s (munkadíj + %d%%)" />
 		<text name="tc_quote_stepLabel" text="Az ajánlatod" />
 		<text name="tc_quote_urgencyLabel" text="Sürgősség" />
 		<text name="tc_quote_urgencyNone" text="Nincs" />
@@ -3244,7 +3245,7 @@
 		<text name="tc_help_repairContracts_2_title" text="Először ellenőrizze" />
 		<text name="tc_help_repairContracts_2" text="Ellenőrizze a gépet (egy szerszámosláda is megteszi, vagy vigye be a műhelybe), hogy megtalálja a hibát. Semmi mást nem lehet tenni vele, amíg az árban meg nem állapodnak. A Műhely fül ezután felsorolja az egyes hibákat, a javítás módjait, hogy a készlet fedezi-e őket, és a legolcsóbb tervet." />
 		<text name="tc_help_repairContracts_3_title" text="Árajánlatkérés" />
-		<text name="tc_help_repairContracts_3" text="Átvizsgálás után válaszd az ajánlatnál az Árajánlatot, és add meg az áradat, mint bármely munkánál (lásd Árak és árajánlatok): a piaci ár a költség plusz a szokásos árrésed. Az ügyfél igent mond vagy elviszi a gépet. A túlárazó hírnév egy ideig kevesebb ügyfelet jelent." />
+		<text name="tc_help_repairContracts_3" text="Átvizsgálás után válaszd az ajánlatnál az Árajánlatot, és add meg az áradat, mint bármely munkánál (lásd Árak és árajánlatok): a piaci ár a munkadíj plusz a szokásos árrésed, az alkatrészekkel önköltségi áron és mindegyikre fix szállítási díjjal. Az alkatrészek ára nem változik, akár többet, akár kevesebbet kérsz. Az ügyfél igent mond vagy elviszi a gépet. A túlárazó hírnév egy ideig kevesebb ügyfelet jelent." />
 		<text name="tc_help_repairContracts_4_title" text="Munka elvégzése" />
 		<text name="tc_help_repairContracts_4" text="A Műhely fül ellenőrzőlistája mutatja, hogy mi maradt. Ha gyalog a gépre nézel, ugyanez a lista a képernyőn is megjelenik. Mindkettő mutatja, milyen minőségű volt az egyes fogyóeszközök érkezéskor, és figyelmeztet mindenre, ami a tulajdonos elvárásánál gyengébb. A munka elvégezve van és kifizetve, ha minden hibát, amivel érkezett, kijavítottak (vagy mindent elvégeztek a szervizlistán szereplőn) a határidő előtt, és a tulajdonos egy órával később érte jön. Egy olyan gépért, ami rosszabb állapotban van, mint amilyen érkezett, nem fizetnek ki, és a tulajdonos kárigényt nyújthat be. Újra ellenőrzik, miközben elszállítják: egy elvégzés után szétszerelt gép ugyanannyiba kerül, és esetleg kárigényt is felvehet, bár a fizetés megmarad. Használt vagy utángyártott alkatrészek beszerelése, vagy olcsóbb olajok, szűrők és akkumulátorok, mint amilyennel érkezett, néhány nappal később kiderülhet, és némi hírnévbe kerül." />
 		<text name="tc_help_repairContracts_5_title" text="Régi alkatrészek" />

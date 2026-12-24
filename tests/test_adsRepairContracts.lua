@@ -134,7 +134,7 @@ local function setup(def)
                 world.prepared = request
                 vehicle.quote = { price = world.quotePrice or 1500, partsCost = world.partsCost or 1000,
                     laborHours = world.laborHours or 0, minTools = { "lift" }, serviceLevel = "workshop",
-                    operatingHours = 2450 }
+                    operatingHours = 2450, items = world.quoteItems }
                 world.stages[vehicle.id] = "inspection"
                 return true, "rc1"
             end,
@@ -511,8 +511,8 @@ test("a model ADS turns down is swapped, and the offer goes up for one it takes"
     assertEquals(job.deadlineDay, world.today + TheContractorRepairContracts.getDueDays(1),
         "due getDueDays' days after today")
     assertEquals(job.workshop.offerExpiresDay, job.deadlineDay - 1, "the offer lapses the day before it's due")
-    assertEquals(job:getPrice(), 1400, "the going rate: the parts plus the 40% benchmark")
-    assertEquals(job:getOfferedPrice(), 1400)
+    assertEquals(job:getPrice(), 1000, "the going rate: the parts at cost, no margin on them (248)")
+    assertEquals(job:getOfferedPrice(), 1000)
     assertEquals(job.workshop.quotePrice, 1500)
     assertEquals(job.workshop.partsCost, 1000)
     assertEquals(job.workshop.baseParts, 1000)
@@ -532,7 +532,7 @@ test("the price is stored without EconomyScale's factor and follows it", functio
     world.partsCost = 2000
     local job = makeOffer(world, tc)
     assertEquals(job.workshop.baseParts, 1000, "the parts / factor")
-    assertNear(job.basePrice, 1400, 0.001, "plus the benchmark")
+    assertNear(job.basePrice, 1000, 0.001, "and no margin on them")
     g_currentMission.EconomyScale.factor = 3
     assertNear(job:getPrice(), job.basePrice * 3, 0.001)
 end)
@@ -557,8 +557,9 @@ test("the cost is the parts plus the labour hours at LABOUR_RATE, divided out of
     assertEquals(job.workshop.baseParts, 1000)
     assertNear(job.workshop.baseLabour, 3 * TheContractorRepairContracts.LABOUR_RATE * 5, 0.001)
     assertEquals(job.workshop.laborHours, 3)
-    local cost = TheContractorRepairContracts.getJobBaseCost(job)
-    assertNear(job.baseOfferedPrice, cost * 1.4, 1, "the going rate: the cost plus the benchmark")
+    assertNear(TheContractorRepairContracts.getJobBaseCost(job), 1000 + job.workshop.baseLabour, 0.001)
+    assertNear(job.baseOfferedPrice, 1000 + job.workshop.baseLabour * 1.4, 1,
+        "the going rate: the parts, and the labour plus the benchmark")
     assertEquals(TheContractorQuotes.getPriceAt(job, 0), job.baseOfferedPrice * 2, "scaled now")
 end)
 
@@ -577,6 +578,48 @@ test("an EconomyScale that doesn't scale ADS leaves the parts as ADS quoted them
     assertEquals(TCEconomyScale.getADSFactor(), 2, "the factor once EconomyScale scales ADS")
     g_currentMission.EconomyScale = nil
     assertEquals(TCEconomyScale.getADSFactor(), 1, "and 1 without EconomyScale")
+end)
+
+local PARTS_WORK = {
+    { id = "inspection", kind = "service", procedure = "inspection" },
+    { id = "a", kind = "fault", procedure = "replaceComponent" },
+    { id = "b", kind = "fault", procedure = "repairComponent" },
+    { id = "c", kind = "consumable", procedure = "replaceConsumable" },
+    { id = "d", kind = "consumable", procedure = "replaceFluid" },
+    { id = "e", kind = "consumable", procedure = "topUpFluid" },
+    { id = "f", kind = "consumable", procedure = "lubricate" },
+}
+
+test("248: a flat delivery per real part, whatever the pay rate or EconomyScale", function()
+    for _, factor in ipairs({ 1, 2, 0.5 }) do
+        for _, payRate in ipairs({ 1, 5 }) do
+            local world, tc = setup()
+            local each = TheContractorRepairContracts.PART_DELIVERY
+            g_currentMission.EconomyScale = { factor = factor, adsHooksInstalled = true }
+            tc.Settings.scaleCost = function(_, amount) return amount * payRate * factor end
+            world.partsCost, world.laborHours = 4000, 0
+            world.quoteItems = PARTS_WORK
+            local job = makeOffer(world, tc)
+            assertNear(job:getPrice(), 4000 + 2 * each, 0.01, "the component and the filter, not the repair or fluids")
+        end
+    end
+    assertEquals(TCADSRepairContracts.countParts(nil), 0)
+end)
+
+test("248: a quote's share is on the labour, margin and delivery, never the parts", function()
+    local world, tc = setup()
+    world.partsCost, world.laborHours = 6000, 10
+    world.quoteItems = PARTS_WORK
+    local job = makeOffer(world, tc)
+    local work = job.baseOfferedPrice - 6000
+    assertTrue(work > 0)
+    assertNear(TheContractorQuotes.getBasePriceAt(job, 0.3), 6000 + work * 1.3, 1)
+    assertNear(TheContractorQuotes.getBasePriceAt(job, -0.15), 6000 + work * 0.85, 1)
+    assertEquals(TheContractorQuotes.getBasePriceAt(job, 0), job.baseOfferedPrice)
+
+    -- An offer from before then keeps the share of the whole price.
+    job.workshop.baseDelivery = nil
+    assertNear(TheContractorQuotes.getBasePriceAt(job, 0.3), job.baseOfferedPrice * 1.3, 1)
 end)
 
 test("214: every share that comes to the minimum charge is one option", function()
@@ -1817,12 +1860,14 @@ end)
 
 test("a quote under the ceiling: accepted at that price, and ADS lets the work start", function()
     local world, tc = setup()
+    world.laborHours = 10
     local job, vehicle = makeOffer(world, tc)
     job.quote.ceiling = 0.2
     assertEquals(tc.Jobs:proposeQuote(1, job.id, 0.1), "accepted")
     assertEquals(job.state, TheContractorJob.STATE.ACCEPTED)
     assertNear(job.quote.agreed, 0.1, 0.0001)
-    assertEquals(job:getPrice(), 1540, "the going rate plus 10%")
+    assertEquals(job:getPrice(), TheContractorQuotes.getPriceAt(job, 0.1))
+    assertTrue(job:getPrice() > job:getOfferedPrice(), "over the going rate")
     assertEquals(world.stages[vehicle.id], "authorized")
     assertEquals(tc.Jobs:proposeQuote(1, job.id, 0.1), nil, "only once")
 end)
@@ -1916,12 +1961,15 @@ end)
 test("a workshop job's cost, benchmark, quote and reputation stream and save; the customer's numbers only save", function()
     local world, tc = setup()
     world.laborHours = 2
+    world.quoteItems = { { id = "c", kind = "consumable", procedure = "replaceConsumable" } }
     local job = completeAt(world, tc, 0.1)
+    assertTrue(job.workshop.baseDelivery > 0)
     local stream = world:newStream()
     TheContractorJobs.writeJob(stream, job)
     local copy = TheContractorJobs.readJob(stream)
     assertNear(copy.workshop.baseParts, job.workshop.baseParts, 0.01)
     assertNear(copy.workshop.baseLabour, job.workshop.baseLabour, 0.01)
+    assertNear(copy.workshop.baseDelivery, job.workshop.baseDelivery, 0.01)
     assertNear(copy.workshop.laborHours, 2, 0.0001)
     assertNear(copy.workshop.benchmarkMargin, 0.4, 0.0001)
     assertNear(copy.quote.agreed, 0.1, 0.0001)
@@ -1935,6 +1983,7 @@ test("a workshop job's cost, benchmark, quote and reputation stream and save; th
     jobs:loadFromXMLFile(xmlFile)
     local saved = jobs:getJob(1, job.id)
     assertNear(saved.quote.agreed, 0.1, 0.0001)
+    assertNear(saved.workshop.baseDelivery, job.workshop.baseDelivery, 0.01)
     assertNear(saved.quote.ceiling, 1, 0.0001)
     assertNear(saved.quote.expectation, job.quote.expectation, 0.0001)
     assertEquals(saved.workshop.reputationReward, job.workshop.reputationReward)

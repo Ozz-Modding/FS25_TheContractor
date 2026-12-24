@@ -15,8 +15,8 @@
 		<text name="tc_setting_adsWorkshopMargin" text="Margen for reparationszone" />
 		<text name="tc_setting_adsFieldMargin" text="Margen på nedbrud i marken" />
 		<text name="tc_toolTip_nameStyle" text="Hvor folks navne kommer fra: medarbejdere, kandidater, landmænd og alle andre. Europæisk mix og Blandet vælger en forskellig stil til hver person. Folk, der allerede har et navn, beholder det, medmindre du giver alle nye navne nedenfor." />
-		<text name="tc_toolTip_adsWorkshopMargin" text="Din sædvanlige avance på Advanced Damage System-reparationer og -service i dine reparationszoner, oven i hvad den billigste reparation koster (dele og arbejde). Med omkostningen giver den markedsprisen, som dine tilbud tager udgangspunkt i." />
-		<text name="tc_toolTip_adsFieldMargin" text="Din sædvanlige avance på Advanced Damage System-nedbrud ude på marken, oven i hvad den billigste reparation koster (dele og arbejde). Med omkostningen giver den markedsprisen, som dine tilbud tager udgangspunkt i." />
+		<text name="tc_toolTip_adsWorkshopMargin" text="Din sædvanlige avance på Advanced Damage System-reparationer og -service i dine reparationszoner, oven i arbejdet ved den billigste reparation. Med delene til kostpris og et fast leveringsgebyr for hver giver den markedsprisen, som dine tilbud tager udgangspunkt i." />
+		<text name="tc_toolTip_adsFieldMargin" text="Din sædvanlige avance på Advanced Damage System-nedbrud ude på marken, oven i arbejdet ved den billigste reparation. Med delene til kostpris og et fast leveringsgebyr for hver giver den markedsprisen, som dine tilbud tager udgangspunkt i." />
 		<text name="tc_setting_farmerRetirements" text="Landmænd går på pension" />
 		<text name="tc_toolTip_farmerRetirements" text="Til: nu og da går en landmand på pension, og en ny person overtager deres gård med dens jord, have, maskiner og dine ledige job, til halvdelen af dit forhold til den gamle landmand. Landmænd, du har omdøbt eller redigeret, kan også gå på pension og bliver erstattet permanent. Fra: Landmænd går aldrig på pension alene." />
 		<text name="tc_setting_staffBreaks" text="Personalepauser" />
@@ -1635,7 +1635,7 @@
 		<text name="tc_repair_planHours" text="Arbejde" />
 		<text name="tc_repair_planSubcontract" text="Underleverandør" />
 		<text name="tc_repair_planMissing" text="Gør det hele internt" />
-		<text name="tc_repair_planCost" text="Reservedele og lønninger" />
+		<text name="tc_repair_planCost" text="Omkostning" />
 		<text name="tc_repair_planAgreedPrice" text="Aftalt pris" />
 		<text name="tc_repair_planAgreedProfit" text="Profit til den aftalte pris" />
 		<text name="tc_repair_planGoingRateProfit" text="Fortjeneste ved markedspris" />
@@ -1643,6 +1643,7 @@
 		<text name="tc_repairQuote_titleDefault" text="Tilbud" />
 		<text name="tc_repairQuote_title" text="Tilbud: %s" />
 		<text name="tc_repairQuote_sectionWork" text="Arbejdet" />
+		<text name="tc_repairQuote_deliveryLabel" text="Levering af dele" />
 		<text name="tc_repairQuote_wagesLabel" text="Lønninger" />
 		<text name="tc_repairQuote_wagesValue" text="%s (%.1f t ved %s/t)" />
 		<text name="tc_repairQuote_sectionQuote" text="Dit tilbud" />
@@ -1664,7 +1665,7 @@
 		<text name="tc_repairQuote_customerLabel" text="Kunde" />
 		<text name="tc_repairQuote_send" text="Udsted tilbud" />
 		<text name="tc_quote_goingRateLabel" text="Markedspris" />
-		<text name="tc_quote_goingRateRepair" text="%s (omkostning + %d%%)" />
+		<text name="tc_quote_goingRateRepair" text="%s (arbejde + %d%%)" />
 		<text name="tc_quote_stepLabel" text="Dit tilbud" />
 		<text name="tc_quote_urgencyLabel" text="Hast" />
 		<text name="tc_quote_urgencyNone" text="Ingen" />
@@ -3244,7 +3245,7 @@
 		<text name="tc_help_repairContracts_2_title" text="Inspicer først" />
 		<text name="tc_help_repairContracts_2" text="Inspicer maskinen (en værktøjskasse er tilstrækkelig, eller tag den med til værkstedet) for at finde ud af, hvad der er galt. Intet andet kan gøres ved den, før en pris er aftalt. Fanen Værksted viser derefter hver fejl, måder at reparere den på, om dit sæt dækker den, og din billigste plan." />
 		<text name="tc_help_repairContracts_3_title" text="Tilbud" />
-		<text name="tc_help_repairContracts_3" text="Når den er undersøgt, så vælg Giv tilbud og sæt din pris, som for ethvert job (se Priser og tilbud): markedsprisen er omkostningen plus din sædvanlige avance. Kunden siger ja eller tager maskinen med. Et ry for overpriser betyder færre kunder en tid." />
+		<text name="tc_help_repairContracts_3" text="Når den er undersøgt, så vælg Giv tilbud og sæt din pris, som for ethvert job (se Priser og tilbud): markedsprisen er arbejdet plus din sædvanlige avance, med delene til kostpris og et fast leveringsgebyr for hver. Prisen for delene ændrer sig ikke, om du går over eller under. Kunden siger ja eller tager maskinen med. Et ry for overpriser betyder færre kunder en tid." />
 		<text name="tc_help_repairContracts_4_title" text="Udfører arbejdet" />
 		<text name="tc_help_repairContracts_4" text="Tjeklisten under Værkstedsfanen viser, hvad der er tilbage. Kig på maskinen til fods, så vises den samme tjekliste på skærmen. Begge viser den kvalitet, hvert forbrugsprodukt kom med, og advarer om alt, der er monteret under det, ejeren forventer. Jobbet er udført og betalt, når alle fejl, det leverede med, er rettet (eller alt på en serviceliste er udført) før forfaldsdatoen, og ejeren kommer og henter det en time senere. En maskine, der efterlades dårligere, end den kom, betales ikke for, og ejeren kan gøre krav på det. De tjekker det igen, når de tager det væk: en maskine, der er afmonteret efter den er færdig, koster det samme omdømme og måske et krav, selvom betalingen står fast. Montering af brugte eller eftermarkedsdele eller billigere olier, filtre og batterier, end den kom med, kan blive fundet et par dage senere og koster noget af omdømmet." />
 		<text name="tc_help_repairContracts_5_title" text="Gamle dele" />
