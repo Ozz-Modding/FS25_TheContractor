@@ -3167,6 +3167,8 @@
 		<text name="tc_help_farmerYards_3" text="Staanden en zitplaatsen op het erf van een boer zijn alleen voor die boer (host of beheerder)." />
 		<text name="tc_help_farmerYards_4_title" text="Praten met een boer" />
 		<text name="tc_help_farmerYards_4" text="Loop naar een boer op zijn erf, of die bij zijn machine wacht, en druk op de activeringsknop om te praten. Het eerste gesprek van elke dag verbetert zijn mening over jou een beetje, maar met kletsen alleen kom je niet verder dan Goed: daarboven kost het werk. Hij begint over een machine van hem of een klus die hij je heeft aangeboden (zeg ja om een gunst of erfklus meteen aan te nemen; voor veldwerk en pech geef je een offerte via de inbox), en je kunt één keer per dag vragen of er werk is. Een boer die ruzie met je heeft, heeft je niets te zeggen." />
+		<text name="tc_help_farmerYards_5_title" text="Poorten en deuren" />
+		<text name="tc_help_farmerYards_5" text="Poorten en deuren op een boerderij die van geen enkele speler is, kan iedereen openen, zodat je naar binnen kunt om een klus te doen." />
 		<text name="tc_help_farmerMachines_title" text="Machines van de boer" />
 		<text name="tc_help_farmerMachines_1" text="Elke boer heeft zijn eigen machines: tractoren, een maaidorser met maaidorser, een aanhanger en, bij een erf, een verreiker en een balenvork. Deze worden alleen gebruikt als er werk is, en het is elke keer dezelfde machine, alleen iets ouder. De instelling Lokale landbouw bepaalt hoeveel grote tractoren ze hebben en hoe groot die zijn." />
 		<text name="tc_help_farmerMachines_2_title" text="Modellen wijzigen" />

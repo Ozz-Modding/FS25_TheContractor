@@ -3167,6 +3167,8 @@
 		<text name="tc_help_farmerYards_3" text="Os espaços para ficar em pé e os assentos colocados no pátio de um agricultor são exclusivos para aquele agricultor (somente para o anfitrião ou administrador)." />
 		<text name="tc_help_farmerYards_4_title" text="Conversar com um agricultor" />
 		<text name="tc_help_farmerYards_4" text="Vá até um agricultor no pátio dele, ou esperando ao lado da máquina dele, e pressione a tecla de ativação para conversar. A primeira conversa de cada dia melhora um pouco a opinião dele sobre você, mas só com conversa ele chega no máximo a Bom: além disso, é preciso trabalho. Ele vai falar de uma máquina dele ou de um serviço que ofereceu a você (diga sim para aceitar na hora um favor ou um trabalho no pátio; o trabalho no campo e as panes são orçados pela caixa de entrada), e você pode perguntar se há trabalho, uma vez por dia. Um agricultor que rompeu com você não tem nada a dizer." />
+		<text name="tc_help_farmerYards_5_title" text="Portões e portas" />
+		<text name="tc_help_farmerYards_5" text="Qualquer pessoa pode abrir os portões e as portas de uma quinta que não pertence a nenhum jogador, para que possa entrar e fazer um trabalho." />
 		<text name="tc_help_farmerMachines_title" text="Máquinas dos agricultores" />
 		<text name="tc_help_farmerMachines_1" text="Cada agricultor tem suas próprias máquinas: tratores, uma colheitadeira com plataforma de corte, um reboque e, com um pátio, um manipulador telescópico e um garfo para fardos. Elas só são usadas quando necessário para o trabalho, e é sempre a mesma máquina, um pouco mais antiga. A definição Agricultura local decide quantos tratores grandes têm, e de que tamanho." />
 		<text name="tc_help_farmerMachines_2_title" text="Alterando os modelos" />

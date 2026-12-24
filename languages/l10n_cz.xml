@@ -3167,6 +3167,8 @@
 		<text name="tc_help_farmerYards_3" text="Místa k stání a sezení umístěná na farmářském dvoře jsou určena pro daného farmáře (pouze pro hostitele nebo administrátora)." />
 		<text name="tc_help_farmerYards_4_title" text="Rozhovor se zemědělcem" />
 		<text name="tc_help_farmerYards_4" text="Přistupte k zemědělci na jeho dvoře, nebo když čeká u svého stroje, a stiskněte aktivační klávesu, abyste si promluvili. První rozhovor každého dne trochu zlepší jeho názor na vás, ale samotným povídáním se dostanete nejvýš na úroveň Dobré: dál je potřeba práce. Zmíní některý svůj stroj nebo zakázku, kterou vám nabídl (laskavost nebo práci na dvoře přijmete hned, když řeknete ano; práci na poli a poruchy naceňujete ve schránce), a vy se můžete jednou denně zeptat, jestli je nějaká práce. Zemědělec, který se s vámi rozhádal, vám nemá co říct." />
+		<text name="tc_help_farmerYards_5_title" text="Brány a dveře" />
+		<text name="tc_help_farmerYards_5" text="Brány a dveře na farmě, kterou nevlastní žádný hráč, může otevřít kdokoli, takže se dostaneš dovnitř a můžeš udělat zakázku." />
 		<text name="tc_help_farmerMachines_title" text="Farmářské stroje" />
 		<text name="tc_help_farmerMachines_1" text="Každý farmář má své vlastní stroje: traktory, kombajn s řezačkou, přívěs a s dvorem teleskopický manipulátor a vidle na balíky. Vyjíždějí pouze tehdy, když je práce potřebuje, a pokaždé je to stejný stroj, o něco starší. Kolik velkých traktorů mají a jak velkých, určuje nastavení Místní zemědělství." />
 		<text name="tc_help_farmerMachines_2_title" text="Změna jejich modelů" />

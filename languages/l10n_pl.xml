@@ -3167,6 +3167,8 @@
 		<text name="tc_help_farmerYards_3" text="Miejsca stojące i siedzenia umieszczone na podwórzu rolnika są przeznaczone dla danego rolnika (tylko dla gospodarza lub administratora)." />
 		<text name="tc_help_farmerYards_4_title" text="Rozmowa z rolnikiem" />
 		<text name="tc_help_farmerYards_4" text="Podejdź do rolnika w jego zagrodzie albo czekającego przy swojej maszynie i naciśnij klawisz aktywacji, żeby porozmawiać. Pierwsza rozmowa każdego dnia trochę poprawia jego opinię o tobie, ale samymi rozmowami dojdziesz najwyżej do poziomu Dobrze: dalej trzeba pracy. Wspomni o swojej maszynie albo o zleceniu, które ci zaproponował (powiedz tak, żeby od razu przyjąć przysługę albo pracę w obejściu; prace polowe i awarie wyceniasz w skrzynce odbiorczej), a ty możesz raz dziennie zapytać, czy jest jakaś praca. Rolnik, który się z tobą pokłócił, nie ma ci nic do powiedzenia." />
+		<text name="tc_help_farmerYards_5_title" text="Bramy i drzwi" />
+		<text name="tc_help_farmerYards_5" text="Bramy i drzwi w gospodarstwie, którego nie posiada żaden gracz, może otworzyć każdy, więc możesz wjechać i wykonać zlecenie." />
 		<text name="tc_help_farmerMachines_title" text="Maszyny rolnicze" />
 		<text name="tc_help_farmerMachines_1" text="Każdy rolnik ma swoje maszyny: traktory, kombajn z hederem, przyczepę, a wraz z podwórzem także ładowarkę teleskopową i widły do bel. Wyciąga się je tylko wtedy, gdy są potrzebne do wykonania zadania, i za każdym razem jest to ta sama maszyna, tylko trochę starsza. Ustawienie Lokalne rolnictwo decyduje, ile mają dużych ciągników i jak dużych." />
 		<text name="tc_help_farmerMachines_2_title" text="Zmiana modeli" />

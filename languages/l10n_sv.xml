@@ -3167,6 +3167,8 @@
 		<text name="tc_help_farmerYards_3" text="Ståplatser och sittplatser placerade på en bondes gård är för den bonden (endast värd eller administratör)." />
 		<text name="tc_help_farmerYards_4_title" text="Prata med en bonde" />
 		<text name="tc_help_farmerYards_4" text="Gå fram till en bonde på hans gård, eller som väntar vid sin maskin, och tryck på aktiveringsknappen för att prata. Dagens första pratstund förbättrar hans syn på dig lite, men bara prat tar honom högst till Bra: därefter krävs det arbete. Han tar upp en av sina maskiner eller ett jobb han har erbjudit dig (svara ja för att ta en tjänst eller ett gårdsjobb direkt; för fältarbete och haverier lämnar du offert i inkorgen), och du kan fråga om det finns något arbete, en gång om dagen. En bonde som blivit osams med dig har inget att säga." />
+		<text name="tc_help_farmerYards_5_title" text="Grindar och dörrar" />
+		<text name="tc_help_farmerYards_5" text="Grindar och dörrar på en gård som ingen spelare äger kan öppnas av alla, så att du kan komma in och utföra ett jobb." />
 		<text name="tc_help_farmerMachines_title" text="Bondens maskiner" />
 		<text name="tc_help_farmerMachines_1" text="Varje bonde har sina egna maskiner: traktorer, en skördetröska och skärbord, en släpvagn, och med en gård en teleskoplastare och balgaffel. De kommer bara ut när ett jobb behöver dem, och det är samma maskin varje gång, lite äldre. Inställningen Lokalt jordbruk avgör hur många stora traktorer de har, och hur stora." />
 		<text name="tc_help_farmerMachines_2_title" text="Ändra deras modeller" />

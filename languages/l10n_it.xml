@@ -3167,6 +3167,8 @@
 		<text name="tc_help_farmerYards_3" text="I posti in piedi e le panchine posizionati nel cortile di un agricoltore sono riservati a quell'agricoltore (solo per host o amministratore)." />
 		<text name="tc_help_farmerYards_4_title" text="Parlare con un agricoltore" />
 		<text name="tc_help_farmerYards_4" text="Avvicinati a un agricoltore nella sua aia, o mentre aspetta vicino alla sua macchina, e premi il tasto di attivazione per parlargli. La prima chiacchierata di ogni giorno migliora un po' la sua opinione di te, ma chiacchierando si arriva solo a Buono: oltre serve lavoro. Ti parlerà di una sua macchina o di un lavoro che ti ha offerto (rispondi sì per accettare subito un favore o un lavoro in cortile; per i lavori nei campi e i guasti si fa un preventivo dalla posta in arrivo), e puoi chiedergli se c'è lavoro, una volta al giorno. Un agricoltore che ha rotto con te non ha niente da dirti." />
+		<text name="tc_help_farmerYards_5_title" text="Cancelli e porte" />
+		<text name="tc_help_farmerYards_5" text="Chiunque può aprire i cancelli e le porte di una fattoria che non appartiene a nessun giocatore, così puoi entrare per svolgere un lavoro." />
 		<text name="tc_help_farmerMachines_title" text="Macchinari degli agricoltori" />
 		<text name="tc_help_farmerMachines_1" text="Ogni agricoltore possiede i propri macchinari: trattori, mietitrebbia con testata, rimorchio e, se ha un cortile, un sollevatore telescopico e una forca per balle. Vengono utilizzati solo quando necessario per un lavoro, e si tratta sempre dello stesso macchinario, leggermente più vecchio. L'impostazione Agricoltura locale decide quanti trattori grandi hanno e di che dimensioni." />
 		<text name="tc_help_farmerMachines_2_title" text="Cambiare i modelli" />

@@ -3177,6 +3177,8 @@
 		<text name="tc_help_farmerYards_3" text="Standing spots and seats placed in a farmer's yard are for that farmer (host or admin only)."/>
 		<text name="tc_help_farmerYards_4_title" text="Talking to a farmer"/>
 		<text name="tc_help_farmerYards_4" text="Walk up to a farmer in their yard, or waiting by their machine, and press the activate key to talk. The first chat each day lifts their opinion of you a little, but chatting alone only takes them as far as Good: past that it takes work. They'll bring up a machine of theirs or a job they've offered you (say yes to take a favour or a yard job on there and then; field work and breakdowns are quoted for from the Inbox), and you can ask whether there's any work going, once each a day. A farmer who's fallen out with you has nothing to say."/>
+		<text name="tc_help_farmerYards_5_title" text="Gates and doors"/>
+		<text name="tc_help_farmerYards_5" text="Gates and doors on a farm no player owns open for anyone, so you can get in to do a job."/>
 		<text name="tc_help_farmerMachines_title" text="Farmers' machines"/>
 		<text name="tc_help_farmerMachines_1" text="Every farmer has their own machines: tractors, a combine and header, a trailer, and with a yard a telehandler and bale fork. They only come out when a job needs them, and it's the same machine every time, a little older. The Local farming setting decides how many large tractors they have, and how big."/>
 		<text name="tc_help_farmerMachines_2_title" text="Changing their models"/>

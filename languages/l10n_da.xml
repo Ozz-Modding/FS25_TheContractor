@@ -3167,6 +3167,8 @@
 		<text name="tc_help_farmerYards_3" text="Ståpladser og siddepladser placeret i en landmands gård er til den pågældende landmand (kun vært eller administrator)." />
 		<text name="tc_help_farmerYards_4_title" text="Snak med en landmand" />
 		<text name="tc_help_farmerYards_4" text="Gå hen til en landmand på hans gård, eller som venter ved sin maskine, og tryk på aktiveringstasten for at snakke. Dagens første snak forbedrer hans mening om dig en smule, men snak alene bringer ham højst op på God: derefter kræver det arbejde. Han nævner en af sine maskiner eller et job, han har tilbudt dig (sig ja for at tage en tjeneste eller et gårdjob med det samme; markarbejde og nedbrud gives der tilbud på fra indbakken), og du kan spørge, om der er noget arbejde, én gang om dagen. En landmand, der er blevet uvenner med dig, har intet at sige." />
+		<text name="tc_help_farmerYards_5_title" text="Porte og døre" />
+		<text name="tc_help_farmerYards_5" text="Porte og døre på en gård, som ingen spiller ejer, kan åbnes af alle, så du kan komme ind og udføre et job." />
 		<text name="tc_help_farmerMachines_title" text="Landmandsmaskiner" />
 		<text name="tc_help_farmerMachines_1" text="Hver landmand har sine egne maskiner: traktorer, en mejetærsker og skærebord, en trailer, og med en gårdsplads en teleskoplæsser og ballegaffel. De kommer kun ud, når et job har brug for dem, og det er den samme maskine hver gang, lidt ældre. Indstillingen Lokalt landbrug bestemmer, hvor mange store traktorer de har, og hvor store de er." />
 		<text name="tc_help_farmerMachines_2_title" text="Ændring af deres modeller" />

@@ -3167,6 +3167,8 @@
 		<text name="tc_help_farmerYards_3" text="A gazda udvarában elhelyezett állóhelyek és ülések az adott gazdálkodó számára vannak (csak a házigazda vagy az adminisztrátor használhatja)." />
 		<text name="tc_help_farmerYards_4_title" text="Beszélgetés egy gazdával" />
 		<text name="tc_help_farmerYards_4" text="Menj oda egy gazdához az udvarán, vagy amikor a gépe mellett vár, és nyomd meg az aktiváló gombot a beszélgetéshez. Minden nap első beszélgetése kicsit javítja a véleményét rólad, de csak beszélgetéssel legfeljebb Jó szintig jutsz: azon túl munka kell. Szóba hozza valamelyik gépét vagy egy munkát, amit felajánlott neked (mondj igent, hogy egy szívességet vagy udvari munkát rögtön elvállalj; a földmunkára és a meghibásodásokra a postafiókban adsz árajánlatot), és naponta egyszer megkérdezheted, van-e munka. Az a gazda, aki összeveszett veled, nem szól hozzád." />
+		<text name="tc_help_farmerYards_5_title" text="Kapuk és ajtók" />
+		<text name="tc_help_farmerYards_5" text="Az olyan farmok kapuit és ajtóit, amelyek egyetlen játékosé sem, bárki kinyithatja, így be tudsz jutni elvégezni egy munkát." />
 		<text name="tc_help_farmerMachines_title" text="Gazdák gépei" />
 		<text name="tc_help_farmerMachines_1" text="Minden gazdálkodónak megvannak a saját gépei: traktorok, kombájn és vágóasztal, pótkocsi, és az udvarhoz teleszkópos rakodó és bálavilla is tartozik. Csak akkor kerülnek elő, ha egy munkához szükség van rájuk, és minden alkalommal ugyanaz a gép, csak egy kicsit régebben. A Helyi gazdálkodás beállítás dönti el, hány nagy traktorjuk van, és mekkorák." />
 		<text name="tc_help_farmerMachines_2_title" text="Modellváltás" />

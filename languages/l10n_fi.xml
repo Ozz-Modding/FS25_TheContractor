@@ -3167,6 +3167,8 @@
 		<text name="tc_help_farmerYards_3" text="Maanviljelijän pihalle sijoitetut seisomapaikat ja istuimet ovat kyseiselle maanviljelijälle (vain isäntä tai ylläpitäjä)." />
 		<text name="tc_help_farmerYards_4_title" text="Juttele maanviljelijän kanssa" />
 		<text name="tc_help_farmerYards_4" text="Mene maanviljelijän luo hänen pihallaan, tai kun hän odottaa koneensa vieressä, ja paina aktivointinäppäintä jutellaksesi. Jokaisen päivän ensimmäinen juttutuokio parantaa hieman hänen mielipidettään sinusta, mutta pelkällä jutustelulla pääsee korkeintaan tasolle Hyvä: sen jälkeen tarvitaan työtä. Hän ottaa puheeksi jonkin koneistaan tai työn, jota on tarjonnut sinulle (vastaa kyllä ottaaksesi palveluksen tai pihatyön heti; peltotöistä ja konerikoista tehdään tarjous saapuneista viesteistä), ja voit kysyä kerran päivässä, onko töitä. Maanviljelijällä, joka on riitaantunut kanssasi, ei ole sinulle mitään sanottavaa." />
+		<text name="tc_help_farmerYards_5_title" text="Portit ja ovet" />
+		<text name="tc_help_farmerYards_5" text="Kuka tahansa voi avata portit ja ovet maatilalla, jota kukaan pelaaja ei omista, joten pääset sisään tekemään työn." />
 		<text name="tc_help_farmerMachines_title" text="Maanviljelijöiden koneet" />
 		<text name="tc_help_farmerMachines_1" text="Jokaisella maanviljelijällä on omat koneensa: traktorit, puimuri ja leikkuupöytä, perävaunu ja pihan mukana kurottaja ja paalihaarukka. Ne tulevat esiin vain silloin, kun työ niitä tarvitsee, ja se on sama kone joka kerta, hieman vanhempi. Paikallinen maatalous -asetus määrää, montako suurta traktoria heillä on ja kuinka suuria ne ovat." />
 		<text name="tc_help_farmerMachines_2_title" text="Mallin vaihtaminen" />

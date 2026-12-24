@@ -3167,6 +3167,8 @@
 		<text name="tc_help_farmerYards_3" text="Locurile în picioare și scaunele amplasate în curtea unui fermier sunt pentru acel fermier (doar gazdă sau administrator)." />
 		<text name="tc_help_farmerYards_4_title" text="Vorbește cu un fermier" />
 		<text name="tc_help_farmerYards_4" text="Mergeți la un fermier în curtea lui, sau care așteaptă lângă utilajul lui, și apăsați tasta de activare pentru a vorbi. Prima discuție din fiecare zi îi îmbunătățește puțin părerea despre dvs., dar doar din vorbă ajunge cel mult la Bun: mai departe e nevoie de muncă. Vă va spune de un utilaj de-al lui sau de o lucrare pe care v-a oferit-o (spuneți da ca să acceptați pe loc un favor sau o lucrare în curte; pentru lucrările pe câmp și defecțiuni faceți o ofertă din căsuța de mesaje), iar dvs. puteți întreba dacă e ceva de lucru, o dată pe zi. Un fermier certat cu dvs. nu are nimic să vă spună." />
+		<text name="tc_help_farmerYards_5_title" text="Porți și uși" />
+		<text name="tc_help_farmerYards_5" text="Porțile și ușile unei ferme pe care niciun jucător nu o deține pot fi deschise de oricine, ca să poți intra să faci o lucrare." />
 		<text name="tc_help_farmerMachines_title" text="Mașinile fermierilor" />
 		<text name="tc_help_farmerMachines_1" text="Fiecare fermier are propriile mașini: tractoare, o combină și o combină, o remorcă și, la o curte, un încărcător telescopic și o furcă pentru baloți. Acestea ies doar atunci când este nevoie de o lucrare și este aceeași mașină de fiecare dată, puțin mai veche. Setarea Agricultură locală decide câte tractoare mari au și cât de mari sunt." />
 		<text name="tc_help_farmerMachines_2_title" text="Schimbarea modelelor" />

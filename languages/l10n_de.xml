@@ -3167,6 +3167,8 @@
 		<text name="tc_help_farmerYards_3" text="Aufenthaltsplätze und Sitze auf einem Bauernhof nutzt der dortige Landwirt. Nur Host oder Admin dürfen sie dort platzieren." />
 		<text name="tc_help_farmerYards_4_title" text="Mit einem Landwirt reden" />
 		<text name="tc_help_farmerYards_4" text="Geh zu einem Landwirt auf seinem Hof oder neben seiner Maschine und drücke die Aktivierungstaste, um mit ihm zu reden. Das erste Gespräch jeden Tag verbessert seine Meinung von dir ein wenig, aber Plaudern allein bringt ihn nur bis Gut: Darüber hinaus braucht es Arbeit. Er spricht eine seiner Maschinen oder einen Auftrag an, den er dir angeboten hat (sag Ja, um eine Gefälligkeit oder einen Hofauftrag gleich anzunehmen; für Feldarbeit und Pannen gibst du im Posteingang ein Angebot ab), und du kannst einmal am Tag fragen, ob es Arbeit gibt. Ein Landwirt, der mit dir zerstritten ist, hat dir nichts zu sagen." />
+		<text name="tc_help_farmerYards_5_title" text="Tore und Türen" />
+		<text name="tc_help_farmerYards_5" text="Tore und Türen auf einem Hof ohne Spielereigentümer kann jeder öffnen, damit du für einen Auftrag hineinkommst." />
 		<text name="tc_help_farmerMachines_title" text="Maschinen der Landwirte" />
 		<text name="tc_help_farmerMachines_1" text="Jeder Landwirt besitzt Traktoren, Drescher, Schneidwerk und Anhänger. Mit eigenem Hof kommen Teleskoplader und Ballengabel hinzu. Die Maschinen erscheinen bei Bedarf. Es ist bei jedem Einsatz dieselbe, inzwischen etwas ältere Maschine. Wie viele Großtraktoren sie haben und wie groß diese sind, bestimmt die Einstellung Landwirtschaft in der Region." />
 		<text name="tc_help_farmerMachines_2_title" text="Modelle wechseln" />
