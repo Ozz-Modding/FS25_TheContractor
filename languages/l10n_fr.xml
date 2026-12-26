@@ -2074,6 +2074,7 @@
 		<text name="tc_allocation_playerOnly" text="Les ouvriers ne peuvent pas effectuer cette tâche. Vous seul pouvez le faire. Sélectionnez « Moi-même »." />
 		<text name="tc_allocation_noSuppliesWarning" text="Vous n'avez pas de %s en stock. La tâche sera suspendue jusqu'à ce que vous en ayez." />
 		<text name="tc_allocation_selectWarning" text="À sélectionner : %s." />
+		<text name="tc_allocation_pickWho" text="Choisissez qui fait la tâche : vous-même ou un ouvrier." />
 		<text name="tc_allocation_notOwnedWarning" text="Impossible d'attribuer : vous ne possédez pas : %s." />
 		<text name="tc_allocation_busyWarning" text="Impossible d'attribuer : occupé(e) par une autre tâche ou en attente : %s." />
 		<text name="tc_equipment_missing_cutter" text="Une barre de coupe ou une moissonneuse-batteuse pouvant récolter %s" />
@@ -3026,12 +3027,15 @@
 		<text name="tc_observers_gain" text="%s +%d %%" />
 		<text name="tc_allocation_observerLearns" text="Comme observateur, en regardant %s (%s) : %s de progression par tâche." />
 		<text name="tc_allocation_observerLearnsNothing" text="Comme observateur, en regardant %s (%s) : rien à apprendre. L'opérateur doit avoir au moins deux points de plus." />
+		<text name="tc_allocation_observerLearnsPlayer" text="Comme observateur, en vous regardant : %s de progression par tâche." />
+		<text name="tc_allocation_observerLearnsNothingPlayer" text="Comme observateur, en vous regardant : plus rien à apprendre." />
 		<text name="tc_staff_status_observing" text="Observe" />
 		<text name="tc_logbook_role_observer" text="Observateur" />
 		<text name="tc_observers_button" text="Observateurs" />
 		<text name="tc_rideAlong_button" text="Monter à bord" />
 		<text name="tc_observers_title" text="Observateurs" />
 		<text name="tc_observers_prompt" text="Les observateurs partent avec l'équipe et apprennent de l'opérateur là où il est meilleur qu'eux. Jusqu'à %d par tâche, tant que le travail n'a pas commencé." />
+		<text name="tc_observers_promptPlayer" text="Un observateur vous accompagne et apprend en vous regardant travailler. Jusqu'à %d par tâche." />
 		<text name="tc_observers_removeOption" text="Retirer : %s" />
 		<text name="tc_observers_addOption" text="Envoyer %s (%s)" />
 		<text name="tc_observers_rating" text="%s %d" />
@@ -3046,6 +3050,8 @@
 		<text name="tc_help_skills_5" text="Les observateurs sont des employés libres envoyés avec une équipe embauchée pour regarder et apprendre, un par tâche. À l'écran d'affectation, sélectionnez quelqu'un après l'équipe et choisissez « Comme observateur » ; tant que le travail n'a pas commencé, modifiez-les dans « Détails de la tâche ». Ils sont occupés pendant toute la tâche et reviennent avec l'équipe. Sur une tâche terminée, ils apprennent une part de ce que sait l'opérateur, dans la compétence de la tâche et la taille du tracteur, partout où l'opérateur a au moins deux points de plus. Les intérimaires ne peuvent pas observer, et rien n'est appris d'une tâche manquée, désaffectée ou reprise. Pendant le travail, ils prennent place sur le siège passager du tracteur s'il y en a un de libre ; sinon, ils regardent debout au bord du champ. Pour quiconque pourrait observer, l'écran d'affectation indique ce qu'une tâche de qualité ordinaire ajouterait à sa progression vers le point suivant, tant qu'il lui reste du potentiel." />
 		<text name="tc_help_skills_6_title" text="Sièges passager" />
 		<text name="tc_help_skills_6" text="La plupart des tracteurs n'ont pas de siège passager, et certains placent le passager trop haut. À pied près d'un de vos véhicules libres (personne dedans, pas sur une tâche), Maj droite + P ajoute un siège à un véhicule qui n'en a pas, ou règle le sien. Un panneau s'ouvre avec la souris dessus, et vous êtes assis dans le siège pour voir où il est : les boutons - et + le déplacent à gauche et à droite, en haut et en bas, en avant et en arrière (un clic pour un centimètre, maintenir pour continuer). Pieds haut et Pieds avant ne déplacent que les pieds, pour les poser sur le plancher de la cabine ou étendre les jambes. Mains haut lève ou baisse les mains. Maintenez le clic droit pour regarder autour. Réinitialiser le remet en place, Retirer le siège retire un siège ajouté et Enregistrer le garde. C'est enregistré pour chaque véhicule de ce modèle, et les observateurs et Monter à bord l'utilisent." />
+		<text name="tc_help_skills_7_title" text="Vous regarder travailler" />
+		<text name="tc_help_skills_7" text="Un observateur peut aussi vous accompagner quand vous faites vous-même un travail de champ : à l'écran d'affectation, choisissez-vous, puis sélectionnez un ouvrier et choisissez « Comme observateur ». Vous pouvez l'ajouter ou le changer dans « Détails de la tâche » à tout moment tant que la tâche est à vous. Vous comptez comme ayant quatre points de plus que lui dans la compétence de la tâche et la taille du tracteur : vous pouvez donc amener quelqu'un jusqu'à 9. Il n'apprend que de la partie de la tâche qu'il vous voit faire, pas de ce que conduisent vos employés, et touche des heures supplémentaires quand vous conduisez hors des heures de travail. Il prend le siège passager de votre machine s'il y en a un de libre ; sinon, il regarde depuis le bord du champ." />
 		<text name="tc_help_morale_title" text="Moral, primes et rémunération" />
 		<text name="tc_help_morale_1" text="Le moral de chaque employé peut être exprimé comme suit : heureux, satisfait, insatisfait ou malheureux. Un moral bas entraîne une baisse de la qualité du travail et, dans le pire des cas, une démission. Un moral élevé favorise un apprentissage plus rapide." />
 		<text name="tc_help_morale_2_title" text="Facteurs influençant la motivation" />

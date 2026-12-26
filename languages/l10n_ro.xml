@@ -2074,6 +2074,7 @@
 		<text name="tc_allocation_playerOnly" text="Muncitorii nu pot face această treabă - doar tu poți. Selectează-mă pe mine." />
 		<text name="tc_allocation_noSuppliesWarning" text="Nu ai nicio %s în stoc - jobul va fi suspendat până când îl vei face." />
 		<text name="tc_allocation_selectWarning" text="Mai ai de selectat: %s." />
+		<text name="tc_allocation_pickWho" text="Alege cine face jobul: tu sau un muncitor." />
 		<text name="tc_allocation_notOwnedWarning" text="Nu se poate aloca - nu deții: %s." />
 		<text name="tc_allocation_busyWarning" text="Nu se poate aloca - ocupat cu un alt job sau în cooldown: %s." />
 		<text name="tc_equipment_missing_cutter" text="o combină de recoltat care poate recolta %s" />
@@ -3026,12 +3027,15 @@
 		<text name="tc_observers_gain" text="%s +%d%%" />
 		<text name="tc_allocation_observerLearns" text="Ca observator, privindu-l pe %s (%s): %s progres pe lucrare." />
 		<text name="tc_allocation_observerLearnsNothing" text="Ca observator, privindu-l pe %s (%s): nimic de învățat. Operatorul trebuie să fie mai bun cu cel puțin două puncte." />
+		<text name="tc_allocation_observerLearnsPlayer" text="Ca observator, privindu-te pe tine: %s progres pe lucrare." />
+		<text name="tc_allocation_observerLearnsNothingPlayer" text="Ca observator, privindu-te pe tine: nimic mai mult de învățat." />
 		<text name="tc_staff_status_observing" text="Observă" />
 		<text name="tc_logbook_role_observer" text="Observator" />
 		<text name="tc_observers_button" text="Observatori" />
 		<text name="tc_rideAlong_button" text="Mergi cu ei" />
 		<text name="tc_observers_title" text="Observatori" />
 		<text name="tc_observers_prompt" text="Observatorii merg cu echipa și învață de la operator acolo unde acesta e mai bun. Cel mult %d pe job, până începe lucrul." />
+		<text name="tc_observers_promptPlayer" text="Un observator merge cu tine și învață privindu-te cum lucrezi. Cel mult %d pe job." />
 		<text name="tc_observers_removeOption" text="Retrage: %s" />
 		<text name="tc_observers_addOption" text="Trimite pe %s (%s)" />
 		<text name="tc_observers_rating" text="%s %d" />
@@ -3046,6 +3050,8 @@
 		<text name="tc_help_skills_5" text="Observatorii sunt angajați liberi trimiși cu o echipă angajată ca să privească și să învețe, câte unul la o lucrare. Pe ecranul de atribuire, selectează pe cineva după echipă și alege Ca observator; până începe lucrul, îi schimbi din Detalii job. Sunt ocupați tot jobul și se întorc cu echipa. La un job finalizat învață o parte din ce știe operatorul, la abilitatea jobului și mărimea tractorului, acolo unde operatorul e mai bun cu cel puțin două puncte. Temporarii nu pot observa și nu se învață nimic dintr-un job ratat, retras sau preluat. În timpul lucrului, stau pe scaunul de pasager al tractorului, dacă există unul liber; altfel, privesc în picioare de la marginea câmpului. Pentru oricine ar putea observa, ecranul de atribuire arată cât ar adăuga o lucrare de calitate obișnuită la progresul spre punctul următor, cât timp mai are potențial." />
 		<text name="tc_help_skills_6_title" text="Scaunele pasagerului" />
 		<text name="tc_help_skills_6" text="Majoritatea tractoarelor nu au scaun pentru pasager, iar unele așază pasagerul prea sus. Pe jos lângă unul dintre vehiculele tale libere (nimeni în el, nu e la o lucrare), Shift dreapta + P adaugă un scaun unui vehicul care nu are, sau îl reglează pe al lui. Se deschide un panou cu mouse-ul pe el, iar tu stai în scaun ca să vezi unde e: butoanele - și + îl mută la stânga și la dreapta, sus și jos, înainte și înapoi (un clic pentru un centimetru, ține apăsat pentru a continua). Picioare sus și Picioare înainte mută doar tălpile, ca să stea pe podeaua cabinei sau ca picioarele să fie întinse. Mâini sus ridică sau coboară mâinile. Ține apăsat butonul drept al mouse-ului ca să te uiți în jur. Resetează îl pune la loc, Scoate scaunul scoate un scaun adăugat, iar Salvează îl păstrează. Se salvează pentru fiecare vehicul de acel model, iar observatorii și Mergi cu ei îl folosesc." />
+		<text name="tc_help_skills_7_title" text="Să te privească lucrând" />
+		<text name="tc_help_skills_7" text="Un observator poate veni și când faci tu lucrările de câmp: pe ecranul de atribuire alege-te pe tine, apoi selectează un muncitor și alege Ca observator. Îl poți adăuga sau schimba din Detalii job oricând, cât timp jobul e al tău. Contezi ca fiind cu patru puncte mai bun decât el la abilitatea jobului și mărimea tractorului, așa că poți duce pe cineva până la 9. Învață doar din partea de job pe care te vede făcând-o, nu din ce conduc angajații tăi, și primește ore suplimentare când conduci în afara programului. Stă pe scaunul de pasager al utilajului în care ești, dacă există unul liber; altfel, privește de la marginea câmpului." />
 		<text name="tc_help_morale_title" text="Moral, bonusuri și salariu" />
 		<text name="tc_help_morale_1" text="Fiecare lucrător are un moral, manifestat ca Fericit, Mulțumit, Neliniștit sau Nemulțumit. Moralul scăzut înseamnă o muncă mai slabă și, în cel mai rău caz, un lucrător care renunță. Moralul ridicat înseamnă că învață mai repede." />
 		<text name="tc_help_morale_2_title" text="Ceea ce o mișcă" />

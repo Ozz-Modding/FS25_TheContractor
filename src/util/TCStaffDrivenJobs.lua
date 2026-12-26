@@ -11,6 +11,9 @@
 -- factor at completion. Only quality is judged this way: wear (045), road
 -- accidents (079) and growth (Drivers' own hourly rolls) are unchanged.
 --
+-- 256: the same poll notes who drove for a job's observer, who learns from
+-- the player's driving (TheContractorObservers.noteDriving).
+--
 -- Server only. The record is on the job (job.staffDriving, per role:
 -- "field" for assignedEquipmentIds, "haul" for haulageEquipmentIds), saved
 -- with it and never streamed. Each driver's factor is taken as they drive,
@@ -25,8 +28,13 @@ TCStaffDrivenJobs.POLL_INTERVAL_MS = 1000
 local accumulatedMs = 0
 local accumulatedGameMs = 0
 
+-- Whether a job gets a quality score: not the farm's own field (203).
+local function isScored(job)
+    return not job.ownField
+end
+
 -- Whether a job's driving is worth noting: a live, player-driven job that
--- gets a quality score.
+-- gets a quality score or (256) has an observer to learn from it.
 function TCStaffDrivenJobs.isTracked(job)
     if job.state ~= TheContractorJob.STATE.ALLOCATED and job.state ~= TheContractorJob.STATE.IN_PROGRESS then
         return false
@@ -34,7 +42,7 @@ function TCStaffDrivenJobs.isTracked(job)
     if job.assignedWorkerId ~= nil or job.haulerWorkerId ~= nil then
         return false
     end
-    return not job.ownField and not TheContractorJobs.hasNoConsequences(job)
+    return (isScored(job) or job.observing ~= nil) and not TheContractorJobs.hasNoConsequences(job)
 end
 
 -- The root vehicles among a list of vehicle ids, once each.
@@ -97,6 +105,16 @@ function TCStaffDrivenJobs.getDriver(root)
     return nil
 end
 
+-- 256: whether a player's driving one of the job's field machines now.
+function TCStaffDrivenJobs.isPlayerDriving(job)
+    for _, root in ipairs(TCStaffDrivenJobs.getRoots(job.assignedEquipmentIds)) do
+        if TCStaffDrivenJobs.getDriver(root) == "player" then
+            return true
+        end
+    end
+    return false
+end
+
 -- Adds `ms` of driving at `factor` (1 for the player) to a role's record.
 function TCStaffDrivenJobs.addDriving(job, role, ms, factor, isStaff)
     job.staffDriving = job.staffDriving or {}
@@ -121,6 +139,12 @@ function TCStaffDrivenJobs.noteJob(job, gameMs)
     for _, entry in ipairs(roles) do
         for _, root in ipairs(TCStaffDrivenJobs.getRoots(entry.equipmentIds)) do
             local kind, workerId = TCStaffDrivenJobs.getDriver(root)
+            if kind ~= nil and not entry.isHauler and job.observing ~= nil then
+                TheContractorObservers.noteDriving(job, gameMs, kind == "player")
+            end
+            if not isScored(job) then
+                kind = nil
+            end
             if kind == "player" then
                 TCStaffDrivenJobs.addDriving(job, entry.role, gameMs, 1, false)
             elseif kind == "staff" then

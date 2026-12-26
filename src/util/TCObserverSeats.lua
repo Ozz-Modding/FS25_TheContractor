@@ -20,9 +20,18 @@
 -- running. Observers fill its free seats in list order; the rest, and any
 -- on a machine with no seat, stand at the field's edge (TCObserverEdge).
 --
--- Nothing holds a vehicle's id: the plan's re-read from the job every check,
--- so a vehicle reset mid-job (TCVehicleReplace) is picked up by itself, its
--- old characters going with the old vehicle (vanilla's onDelete).
+-- 256: on a job the player does themselves, it's the job machine a player's
+-- in (the job stays allocated throughout), and it stays that one when they
+-- get out, till they're in another. Until anyone's been in one they wait in
+-- the first with a free seat. The local
+-- player's own camera is usually too close to the seat for vanilla to show
+-- anyone in it, so TCRideAlong's visibility hook keeps ours shown
+-- (isBesideLocalPlayer).
+--
+-- The plan's re-read from the job every check, so a vehicle reset mid-job
+-- (TCVehicleReplace) is picked up by itself, its old characters going with
+-- the old vehicle (vanilla's onDelete). A lastDriven id that's no longer the
+-- job's is ignored.
 
 TCObserverSeats = {}
 
@@ -35,6 +44,8 @@ TCObserverSeats.MAX_LOADS_PER_FRAME = 1
 -- (ours, once loading's started), isReady, noStyle }
 TCObserverSeats.seated = {}
 TCObserverSeats.checkTimer = 0
+-- 256: "farmId:jobId" -> the id of the job machine a player was last seen in.
+TCObserverSeats.lastDriven = {}
 
 local function getKey(farmId, workerId)
     return tostring(farmId) .. ":" .. tostring(workerId)
@@ -57,6 +68,50 @@ function TCObserverSeats.getOperatorVehicle(job, getVehicle)
         end
     end
     return nil
+end
+
+-- 256: the job machine a player's driving, or was last driving, or before
+-- that the first with a free seat (else the first there is), or nil. The one
+-- they were in wins while someone's still in it.
+function TCObserverSeats.getPlayerVehicle(job, getVehicle)
+    local key = getKey(job.farmId, job.id)
+    local last, driven, drivenId = nil, nil, nil
+    local first, firstWithSeat = nil, nil
+    for _, vehicleId in ipairs(job.assignedEquipmentIds or {}) do
+        local vehicle = getVehicle(vehicleId)
+        if vehicle ~= nil and vehicle.spec_enterable ~= nil then
+            first = first or vehicle
+            if firstWithSeat == nil and #TCObserverSeats.getFreeSeats(vehicle) > 0 then
+                firstWithSeat = vehicle
+            end
+            local isLast = vehicleId == TCObserverSeats.lastDriven[key]
+            if isLast then
+                last = vehicle
+            end
+            if vehicle.spec_enterable.isControlled and (driven == nil or isLast) then
+                driven, drivenId = vehicle, vehicleId
+            end
+        end
+    end
+    if driven == nil then
+        return last or firstWithSeat or first
+    end
+    TCObserverSeats.lastDriven[key] = drivenId
+    return driven
+end
+
+-- The vehicle the job's observers go with, or nil while there's nothing to
+-- watch: a hired operator's while the work's going on, or (256) the
+-- player's.
+function TCObserverSeats.getWatchedVehicle(job, getVehicle)
+    local STATE = TheContractorJob.STATE
+    if job.assignedWorkerId ~= nil then
+        return job.state == STATE.IN_PROGRESS and TCObserverSeats.getOperatorVehicle(job, getVehicle) or nil
+    end
+    if job.state ~= STATE.ALLOCATED and job.state ~= STATE.IN_PROGRESS then
+        return nil
+    end
+    return TCObserverSeats.getPlayerVehicle(job, getVehicle)
 end
 
 -- The vehicle's passenger seats an observer can sit in, as indices: ones
@@ -82,9 +137,8 @@ function TCObserverSeats.getPlan(jobs, getVehicle)
     local plan = {}
     for _, job in ipairs(jobs) do
         local observerIds = job.observerWorkerIds or {}
-        if job.state == TheContractorJob.STATE.IN_PROGRESS and job.assignedWorkerId ~= nil and
-                #observerIds > 0 then
-            local vehicle = TCObserverSeats.getOperatorVehicle(job, getVehicle)
+        if #observerIds > 0 then
+            local vehicle = TCObserverSeats.getWatchedVehicle(job, getVehicle)
             if vehicle ~= nil then
                 local seats = TCObserverSeats.getFreeSeats(vehicle)
                 for index, workerId in ipairs(observerIds) do
@@ -117,7 +171,8 @@ function TCObserverSeats.getShownVehicle(vehicleId)
     return vehicle
 end
 
--- Every job in progress (218's too).
+-- Every job in progress, and (256) every one a player's doing with an
+-- observer, which stays allocated (218's too).
 function TCObserverSeats.getLiveJobs()
     local jobs = {}
     local tc = g_currentMission ~= nil and g_currentMission.TheContractor or nil
@@ -126,7 +181,9 @@ function TCObserverSeats.getLiveJobs()
     end
     for _, farmJobs in pairs(tc.Jobs.jobsByFarm) do
         for _, job in pairs(farmJobs) do
-            if job.state == TheContractorJob.STATE.IN_PROGRESS then
+            if job.state == TheContractorJob.STATE.IN_PROGRESS or
+                    job.state == TheContractorJob.STATE.ALLOCATED and job.assignedWorkerId == nil and
+                    #(job.observerWorkerIds or {}) > 0 then
                 table.insert(jobs, job)
             end
         end
@@ -185,7 +242,17 @@ end
 -- is taken out, and anyone new waits to load.
 function TCObserverSeats.check()
     local wanted = {}
-    for _, place in ipairs(TCObserverSeats.getPlan(TCObserverSeats.getLiveJobs(), TCObserverSeats.getShownVehicle)) do
+    local jobs = TCObserverSeats.getLiveJobs()
+    local liveKeys = {}
+    for _, job in ipairs(jobs) do
+        liveKeys[getKey(job.farmId, job.id)] = true
+    end
+    for key in pairs(TCObserverSeats.lastDriven) do
+        if not liveKeys[key] then
+            TCObserverSeats.lastDriven[key] = nil
+        end
+    end
+    for _, place in ipairs(TCObserverSeats.getPlan(jobs, TCObserverSeats.getShownVehicle)) do
         wanted[getKey(place.farmId, place.workerId)] = place
     end
 
@@ -258,6 +325,24 @@ function TCObserverSeats.update(dt)
     end
 end
 
+-- 256: whether a seat's character is one of our observers', in the vehicle
+-- the local player's driving.
+function TCObserverSeats.isBesideLocalPlayer(character)
+    local vehicle = character.vehicle
+    if vehicle == nil or vehicle.spec_enterable == nil or not vehicle.spec_enterable.isEntered then
+        return false
+    end
+    for _, entry in pairs(TCObserverSeats.seated) do
+        if entry.isReady and entry.vehicle == vehicle then
+            local seat = getSeat(entry)
+            if seat ~= nil and seat.vehicleCharacter == character then
+                return true
+            end
+        end
+    end
+    return false
+end
+
 -- The worker's look changed (066, 077): a seated observer's character is
 -- taken out, and loads again in the new look.
 function TCObserverSeats.reloadLook(worker)
@@ -275,5 +360,6 @@ function TCObserverSeats.reset()
         TCObserverSeats.free(entry)
     end
     TCObserverSeats.seated = {}
+    TCObserverSeats.lastDriven = {}
     TCObserverSeats.checkTimer = 0
 end

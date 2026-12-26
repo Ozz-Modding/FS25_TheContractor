@@ -1716,7 +1716,7 @@ end
 -- set. Each hired worker on the job (operator, and hauler on a haulage job,
 -- 035) gets one growth roll against their ratings for it (044: the tractor
 -- tier they drove and the operation skill the job used). A player-driven
--- job has no worker, so nothing grows. 216: the observers first, while the
+-- job has no crew to grow. 216: the observers first, while the
 -- operator's ratings are still the ones they worked the job on.
 function TheContractorStaff:applyGrowthFromJob(job)
     if not g_currentMission:getIsServer() then
@@ -1843,18 +1843,53 @@ function TheContractorStaff.getObserverPreview(observer, operatorRatings)
     return preview
 end
 
+-- 256: a player has no ratings, so to an observer they're this many points
+-- better than the observer is, on both of the job's stats (MAX_SKILL at
+-- most, so OBSERVER_CEILING_GAP stops anyone short of it).
+TheContractorStaff.OBSERVER_PLAYER_LEAD = 4
+
+-- 256: the player's ratings as `observer` sees them, in the shape of
+-- Allocation:getWorkerJobRatings'.
+function TheContractorStaff.getPlayerOperatorRatings(observer, job, equipmentIds)
+    local own = g_currentMission.TheContractor.Allocation:getWorkerJobRatings(observer, job, equipmentIds, false)
+    local function lead(rating)
+        return rating ~= nil and
+            math.min(TheContractorWorker.MAX_SKILL, rating + TheContractorStaff.OBSERVER_PLAYER_LEAD) or nil
+    end
+    return {
+        tractorTier = own.tractorTier,
+        tractorRating = lead(own.tractorRating),
+        operationSkill = own.operationSkill,
+        operationRating = lead(own.operationRating),
+    }
+end
+
 -- 216: one observer's learning from a completed job. Nothing if the
 -- operator's gone (their ratings are what's learnt) or the observer has.
+-- 256: watching the player, by how much of the job they saw them do.
 function TheContractorStaff:applyObserverGrowth(job, observerId)
     local observer = self:getWorker(job.farmId, observerId)
-    local operator = job.assignedWorkerId ~= nil and self:getWorker(job.farmId, job.assignedWorkerId) or nil
-    if observer == nil or operator == nil or TheContractorStaff.isTemp(observer) then
+    if observer == nil or TheContractorStaff.isTemp(observer) then
         return
     end
-    local ratings = g_currentMission.TheContractor.Allocation:getWorkerJobRatings(operator, job,
-        job.assignedEquipmentIds, false)
+    local ratings, share = nil, 1
+    if job:isPlayerDriven() then
+        ratings = TheContractorStaff.getPlayerOperatorRatings(observer, job, job.assignedEquipmentIds)
+        share = TheContractorObservers.getObservedShare(job)
+    else
+        local operator = self:getWorker(job.farmId, job.assignedWorkerId)
+        if operator == nil then
+            return
+        end
+        ratings = g_currentMission.TheContractor.Allocation:getWorkerJobRatings(operator, job,
+            job.assignedEquipmentIds, false)
+    end
+    if share <= 0 then
+        return
+    end
     local quality = job.ownField == true and 1 or TheContractorStaff.getGrowthQualityMultiplier(job.qualityScore)
-    local chance = TheContractorStaff.GROWTH_BASE_CHANCE * quality * TheContractorMorale.getGrowthMultiplier(observer)
+    local chance = TheContractorStaff.GROWTH_BASE_CHANCE * quality * share *
+        TheContractorMorale.getGrowthMultiplier(observer)
     local gains = TheContractorStaff.getObserverGains(observer, ratings, chance)
     if #gains == 0 then
         return

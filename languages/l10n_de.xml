@@ -2074,6 +2074,7 @@
 		<text name="tc_allocation_playerOnly" text="Diesen Auftrag kannst nur du erledigen. Wähle „Ich selbst“." />
 		<text name="tc_allocation_noSuppliesWarning" text="Kein Vorrat an %s. Der Auftrag wartet auf Nachschub." />
 		<text name="tc_allocation_selectWarning" text="Noch auszuwählen: %s." />
+		<text name="tc_allocation_pickWho" text="Wähle, wer den Auftrag erledigt: du selbst oder eine Arbeitskraft." />
 		<text name="tc_allocation_notOwnedWarning" text="Zuteilung nicht möglich. In deinem Besitz fehlt: %s." />
 		<text name="tc_allocation_busyWarning" text="Zuteilung nicht möglich. Im Einsatz oder in Wartezeit: %s." />
 		<text name="tc_equipment_missing_cutter" text="ein Schneidwerk oder eine Erntemaschine für %s" />
@@ -3026,12 +3027,15 @@
 		<text name="tc_observers_gain" text="%s +%d %%" />
 		<text name="tc_allocation_observerLearns" text="Als Beobachter bei %s (%s): %s Fortschritt pro Auftrag." />
 		<text name="tc_allocation_observerLearnsNothing" text="Als Beobachter bei %s (%s): nichts zu lernen. Der Maschinenführer muss mindestens zwei Punkte besser sein." />
+		<text name="tc_allocation_observerLearnsPlayer" text="Als Beobachter bei dir: %s Fortschritt pro Auftrag." />
+		<text name="tc_allocation_observerLearnsNothingPlayer" text="Als Beobachter bei dir: nichts mehr zu lernen." />
 		<text name="tc_staff_status_observing" text="Beobachtet" />
 		<text name="tc_logbook_role_observer" text="Beobachter" />
 		<text name="tc_observers_button" text="Beobachter" />
 		<text name="tc_rideAlong_button" text="Mitfahren" />
 		<text name="tc_observers_title" text="Beobachter" />
 		<text name="tc_observers_prompt" text="Beobachter fahren mit der Crew und lernen vom Maschinenführer, wo dieser besser ist. Bis zu %d pro Auftrag, bis die Arbeit beginnt." />
+		<text name="tc_observers_promptPlayer" text="Ein Beobachter fährt mit dir mit und lernt, indem er dir bei der Arbeit zusieht. Bis zu %d pro Auftrag." />
 		<text name="tc_observers_removeOption" text="Abziehen: %s" />
 		<text name="tc_observers_addOption" text="%s schicken (%s)" />
 		<text name="tc_observers_rating" text="%s %d" />
@@ -3046,6 +3050,8 @@
 		<text name="tc_help_skills_5" text="Beobachter sind freie Mitarbeiter, die mit einer angeheuerten Crew zum Zuschauen und Lernen mitfahren, einer pro Auftrag. Wähle beim Zuteilen nach der Crew eine weitere Person und dann „Als Beobachter“. Bis die Arbeit beginnt, änderst du sie unter „Auftragsdetails“. Sie sind den ganzen Auftrag über beschäftigt und kommen mit der Crew zurück. Nach einem abgeschlossenen Auftrag lernen sie einen Teil dessen, was der Maschinenführer kann, in der Fähigkeit des Auftrags und der Traktorgröße, wo dieser mindestens zwei Punkte besser ist. Zeitarbeiter können nicht beobachten. Aus verpassten, zurückgenommenen oder übernommenen Aufträgen lernt niemand etwas. Während der Arbeit sitzen sie auf dem Beifahrersitz des Traktors, wenn dort einer frei ist. Sonst stehen sie am Feldrand und schauen zu. Für alle, die beobachten könnten, zeigt das Zuteilen, wie viel ein Auftrag normaler Qualität zu ihrem Fortschritt zum nächsten Punkt beiträgt, solange sie noch Potenzial haben." />
 		<text name="tc_help_skills_6_title" text="Beifahrersitze" />
 		<text name="tc_help_skills_6" text="Die meisten Traktoren haben keinen Beifahrersitz, und manche setzen den Beifahrer zu hoch. Zu Fuß an einem deiner freien Fahrzeuge (niemand drin, nicht im Auftrag) fügt Rechts-Umschalt + P einem Fahrzeug ohne Sitz einen hinzu oder richtet seinen eigenen ein. Ein Fenster öffnet sich mit der Maus darauf, und du sitzt im Sitz, damit du siehst, wo er ist: Die Tasten - und + bewegen ihn nach links und rechts, hoch und runter, vor und zurück (klicken für einen Zentimeter, halten für weiter). Füße hoch und Füße vor bewegen nur die Füße, damit sie auf dem Kabinenboden stehen oder die Beine ausgestreckt sind. Hände hoch hebt oder senkt die Hände. Halte die rechte Maustaste, um dich umzusehen. Zurücksetzen stellt ihn zurück, Sitz entfernen nimmt einen hinzugefügten Sitz heraus und Speichern behält ihn. Gespeichert wird für jedes Fahrzeug dieses Modells, und Beobachter und Mitfahren nutzen ihn." />
+		<text name="tc_help_skills_7_title" text="Dir bei der Arbeit zusehen" />
+		<text name="tc_help_skills_7" text="Ein Beobachter kann auch mitkommen, wenn du Feldarbeit selbst erledigst: Wähle beim Zuteilen dich selbst, dann eine Arbeitskraft und „Als Beobachter“. Unter „Auftragsdetails“ kannst du ihn jederzeit hinzufügen oder wechseln, solange es dein Auftrag ist. Du zählst in der Fähigkeit des Auftrags und der Traktorgröße als vier Punkte besser als er, kannst also jemanden bis auf 9 bringen. Er lernt nur aus dem Teil des Auftrags, bei dem er dir zusieht, nicht aus dem, was deine Mitarbeiter fahren, und bekommt Überstunden, wenn du außerhalb der Arbeitszeit fährst. Er sitzt auf dem Beifahrersitz deiner Maschine, wenn dort einer frei ist. Sonst schaut er vom Feldrand aus zu." />
 		<text name="tc_help_morale_title" text="Arbeitsmoral, Prämien und Gehalt" />
 		<text name="tc_help_morale_1" text="Die Stimmung reicht von sehr zufrieden über zufrieden und verunsichert bis unzufrieden. Niedrige Arbeitsmoral verschlechtert die Arbeit und kann zur Kündigung führen. Hohe Arbeitsmoral beschleunigt das Lernen." />
 		<text name="tc_help_morale_2_title" text="Einflussfaktoren" />

@@ -669,6 +669,7 @@ function MenuContractor:initialize()
     self.allocationWorkerRows = {}
     self.allocationEquipmentRows = {}
     self.allocationSelectedWorkerIds = {}
+    self.allocationMyselfPicked = false
     self.allocationSelectedEquipmentKeys = {}
     self.allocationHighlightedWorkerIndex = nil
     self.allocationHighlightedEquipmentIndex = nil
@@ -5366,38 +5367,36 @@ function MenuContractor:getJobDetailRows(job)
     end
 
     table.insert(rows, { section = g_i18n:getText("tc_jobDetails_sectionCrew") })
+    local staff = g_currentMission.TheContractor.Staff
+    local function workerName(workerId)
+        local worker = staff:getWorker(job.farmId, workerId)
+        return worker ~= nil and TheContractorStaff.getListName(worker) or g_i18n:getText("tc_calendar_formerWorker")
+    end
     if job:isPlayerDriven() then
         add(g_i18n:getText("tc_jobDetails_player"), job:getPlayerName())
+    elseif job.haulerWorkerId ~= nil then
+        add(g_i18n:getText("tc_jobDetails_operator"), workerName(job.assignedWorkerId))
+        add(g_i18n:getText("tc_jobDetails_hauler"), workerName(job.haulerWorkerId))
     else
-        local staff = g_currentMission.TheContractor.Staff
-        local function workerName(workerId)
-            local worker = staff:getWorker(job.farmId, workerId)
-            return worker ~= nil and TheContractorStaff.getListName(worker) or g_i18n:getText("tc_calendar_formerWorker")
-        end
-        if job.haulerWorkerId ~= nil then
-            add(g_i18n:getText("tc_jobDetails_operator"), workerName(job.assignedWorkerId))
-            add(g_i18n:getText("tc_jobDetails_hauler"), workerName(job.haulerWorkerId))
-        else
-            add(g_i18n:getText("tc_jobDetails_worker"), workerName(job.assignedWorkerId))
-        end
-        -- 216.
-        local observerNames = {}
+        add(g_i18n:getText("tc_jobDetails_worker"), workerName(job.assignedWorkerId))
+    end
+    -- 216, 256.
+    local observerNames = {}
+    for _, observerId in ipairs(job:getObserverIds()) do
+        table.insert(observerNames, workerName(observerId))
+    end
+    if #observerNames > 0 then
+        add(g_i18n:getText("tc_jobDetails_observers"), table.concat(observerNames, ", "))
+    end
+    -- 221: what watching will teach them, until it's done.
+    local operator = job.assignedWorkerId ~= nil and staff:getWorker(job.farmId, job.assignedWorkerId) or nil
+    if (operator ~= nil or job:isPlayerDriven()) and not job:isTerminal() then
         for _, observerId in ipairs(job:getObserverIds()) do
-            table.insert(observerNames, workerName(observerId))
-        end
-        if #observerNames > 0 then
-            add(g_i18n:getText("tc_jobDetails_observers"), table.concat(observerNames, ", "))
-        end
-        -- 221: what watching will teach them, until it's done.
-        local operator = job.assignedWorkerId ~= nil and staff:getWorker(job.farmId, job.assignedWorkerId) or nil
-        if operator ~= nil and not job:isTerminal() then
-            for _, observerId in ipairs(job:getObserverIds()) do
-                local observer = staff:getWorker(job.farmId, observerId)
-                if observer ~= nil then
-                    add(g_i18n:getText("tc_jobDetails_observerLearns"),
-                        MenuContractor.getObserverGainText(observer, operator, job, job.assignedEquipmentIds) or
-                        g_i18n:getText("tc_jobDetails_observerLearnsNothing"))
-                end
+            local observer = staff:getWorker(job.farmId, observerId)
+            if observer ~= nil then
+                add(g_i18n:getText("tc_jobDetails_observerLearns"),
+                    MenuContractor.getObserverGainText(observer, operator, job, job.assignedEquipmentIds) or
+                    g_i18n:getText("tc_jobDetails_observerLearnsNothing"))
             end
         end
     end
@@ -5974,6 +5973,9 @@ function MenuContractor:onClickOpenAllocation()
 
     self.allocatingJobId = job.id
     self.allocationSelectedWorkerIds = {}
+    -- 256: Myself is a pick like any other: nobody's picked to start with,
+    -- unless Myself is all there is (refreshAllocationState).
+    self.allocationMyselfPicked = false
     -- 216: staff picked to go along and watch.
     self.allocationObserverIds = {}
     self.allocationSelectedEquipmentKeys = {}
@@ -6031,6 +6033,9 @@ function MenuContractor:refreshAllocationState()
     for _, worker in ipairs(staff:getAvailableWorkers(farmId)) do
         -- 201: a temp marked as one (their last day's in the People tab).
         table.insert(self.allocationWorkerRows, { workerId = worker.id, label = TheContractorStaff.getListName(worker) })
+    end
+    if #self.allocationWorkerRows == 1 or TheContractorJobGeneration.isPlayerOnly(job) then
+        self.allocationMyselfPicked = true
     end
     self.allocationHighlightedWorkerIndex = 1
     self.allocationWorkerTable:reloadData()
@@ -6121,7 +6126,9 @@ end
 -- alongside it. Otherwise up to the job's worker count
 -- (TheContractorAllocation.getRequiredWorkerCount - one, or two for a
 -- haulage job) can be picked; picking one more than that replaces the
--- earliest pick. Unpicking the last worker falls back to "Myself".
+-- earliest pick. 256: unpicking the last one leaves nobody picked, and with
+-- Myself picked a worker can go along to watch instead. On a job only the
+-- player can do, that's all a worker can be picked for.
 function MenuContractor:onClickToggleAllocationWorker()
     local job = self:getAllocatingJob()
     local row = self.allocationWorkerRows[self.allocationHighlightedWorkerIndex]
@@ -6139,11 +6146,19 @@ function MenuContractor:onClickToggleAllocationWorker()
     local selected = self.allocationSelectedWorkerIds
     if row.workerId == nil then
         selected = {}
+        self.allocationMyselfPicked = not self.allocationMyselfPicked
     elseif table.hasElement(selected, row.workerId) then
         table.removeElement(selected, row.workerId)
     elseif table.hasElement(self.allocationObserverIds, row.workerId) then
         table.removeElement(self.allocationObserverIds, row.workerId)
+    elseif TheContractorJobGeneration.isPlayerOnly(job) then
+        if not self:canAllocationWorkerObserve(job, row.workerId) then
+            InfoDialog.show(g_i18n:getText(TheContractorAllocation.getCrewShapeError(job, { row.workerId })))
+            return
+        end
+        table.insert(self.allocationObserverIds, row.workerId)
     else
+        self.allocationMyselfPicked = false
         table.insert(selected, row.workerId)
         if #selected > TheContractorAllocation.getRequiredWorkerCount(job) then
             table.remove(selected, 1)
@@ -6155,32 +6170,42 @@ end
 
 -- 216: the roles a worker row's pick can put them in other than the one
 -- they're in, when that's more than plain on or off: { "crew", "observer",
--- "none" } as they apply. nil: the button just toggles them on the crew.
--- Observers need someone else on the crew to watch, and room.
+-- "none" } as they apply. nil: the button just toggles them, on the crew or
+-- (a job only the player can do) as an observer.
 function MenuContractor:getAllocationWorkerRoles(job, workerId)
-    local crew = self.allocationSelectedWorkerIds
+    if TheContractorJobGeneration.isPlayerOnly(job) then
+        return nil
+    end
+    if table.hasElement(self.allocationObserverIds, workerId) then
+        return { "crew", "none" }
+    end
+    if not self:canAllocationWorkerObserve(job, workerId) then
+        return nil
+    end
+    if table.hasElement(self.allocationSelectedWorkerIds, workerId) then
+        return { "observer", "none" }
+    end
+    return { "crew", "observer" }
+end
+
+-- 216: whether a worker could go along to watch with the picks as they are.
+-- Observers need someone else on the crew to watch, or (256) the player on
+-- field work, and room.
+function MenuContractor:canAllocationWorkerObserve(job, workerId)
     local observers = self.allocationObserverIds
     local otherCrew = {}
-    for _, id in ipairs(crew) do
+    for _, id in ipairs(self.allocationSelectedWorkerIds) do
         if id ~= workerId then
             table.insert(otherCrew, id)
         end
     end
-    local isObserver = table.hasElement(observers, workerId)
+    if #otherCrew == 0 and not self.allocationMyselfPicked then
+        return false
+    end
     local worker = g_currentMission.TheContractor.Staff:getWorker(g_currentMission:getFarmId(), workerId)
-    local canObserve = #otherCrew > 0 and TheContractorObservers.canHaveObservers(job, otherCrew[1]) and
+    return TheContractorObservers.canHaveObservers(job, otherCrew[1]) and
         TheContractorObservers.isEligible(job, worker, otherCrew, observers) and
-        (isObserver or #observers < TheContractorObservers.MAX_OBSERVERS)
-    if isObserver then
-        return { "crew", "none" }
-    end
-    if not canObserve then
-        return nil
-    end
-    if table.hasElement(crew, workerId) then
-        return { "observer", "none" }
-    end
-    return { "crew", "observer" }
+        (table.hasElement(observers, workerId) or #observers < TheContractorObservers.MAX_OBSERVERS)
 end
 
 -- 216: asks which (OptionDialog), with the worker's ratings on the job's
@@ -6214,6 +6239,7 @@ function MenuContractor:pickAllocationWorkerRole(job, workerId, roles)
         table.removeElement(crew, workerId)
         table.removeElement(self.allocationObserverIds, workerId)
         if role == "crew" then
+            self.allocationMyselfPicked = false
             table.insert(crew, workerId)
             if #crew > TheContractorAllocation.getRequiredWorkerCount(job) then
                 table.remove(crew, 1)
@@ -6253,9 +6279,12 @@ end
 -- 221: "Baling +5%, Large tractors +3%", what an observer adds to their
 -- progress (the staff details' "Progress: 27%") on each rating from one
 -- job of ordinary quality watching `operator` with `equipmentIds`
--- (TheContractorStaff.getObserverPreview), or nil if nothing.
+-- (TheContractorStaff.getObserverPreview), or nil if nothing. No operator:
+-- watching the player (256).
 function MenuContractor.getObserverGainText(observer, operator, job, equipmentIds)
-    local ratings = g_currentMission.TheContractor.Allocation:getWorkerJobRatings(operator, job, equipmentIds, false)
+    local ratings = operator ~= nil and
+        g_currentMission.TheContractor.Allocation:getWorkerJobRatings(operator, job, equipmentIds, false) or
+        TheContractorStaff.getPlayerOperatorRatings(observer, job, equipmentIds)
     local parts = {}
     for _, entry in ipairs(TheContractorStaff.getObserverPreview(observer, ratings)) do
         table.insert(parts, string.format(g_i18n:getText("tc_observers_gain"), getStatTitle(entry.stat), entry.percent))
@@ -6268,13 +6297,19 @@ end
 -- 6): Baling +5%, ..."), or nil if they can't observe here. The operator's
 -- the one the rest of the crew would put on the field work.
 function MenuContractor:getAllocationObserverNote(job, workerId)
-    local isObserver = table.hasElement(self.allocationObserverIds or {}, workerId)
-    local roles = self:getAllocationWorkerRoles(job, workerId)
-    if not isObserver and (roles == nil or not table.hasElement(roles, "observer")) then
+    if not self:canAllocationWorkerObserve(job, workerId) then
         return nil
     end
     local farmId = g_currentMission:getFarmId()
     local staff = g_currentMission.TheContractor.Staff
+    if self.allocationMyselfPicked then
+        local gainText = MenuContractor.getObserverGainText(staff:getWorker(farmId, workerId), nil, job,
+            self:getSelectedAllocationEquipmentIds(false))
+        if gainText == nil then
+            return g_i18n:getText("tc_allocation_observerLearnsNothingPlayer")
+        end
+        return string.format(g_i18n:getText("tc_allocation_observerLearnsPlayer"), gainText)
+    end
     local crew = {}
     for _, id in ipairs(self.allocationSelectedWorkerIds) do
         if id ~= workerId then
@@ -6357,10 +6392,17 @@ function MenuContractor:updateAllocationWorkerInfo(job)
     self.allocationObserverText:setText(self:getAllocationObserverNote(job, worker.id) or "")
 end
 
--- After any change to the crew or observer picks: no crew left, no one to
--- watch (216); then the lists and warnings follow.
+-- 256: whether nobody's picked for the job, not even Myself.
+function MenuContractor:isAllocationNobodyPicked()
+    return #self.allocationSelectedWorkerIds == 0 and not self.allocationMyselfPicked
+end
+
+-- After any change to the crew or observer picks: no one to watch (216),
+-- or a job nobody can watch the player on (256), and no observers; then the
+-- lists and warnings follow.
 function MenuContractor:onAllocationWorkersChanged(job)
-    if #self.allocationSelectedWorkerIds == 0 then
+    if self:isAllocationNobodyPicked() or
+            not TheContractorObservers.canHaveObservers(job, self.allocationSelectedWorkerIds[1]) then
         self.allocationObserverIds = {}
     end
     self.allocationWorkerTable:reloadData()
@@ -6374,7 +6416,7 @@ end
 -- while Myself is the pick.
 function MenuContractor:updateAllocationWorkerHeading(job)
     local picked = #self.allocationSelectedWorkerIds
-    if picked == 0 then
+    if self.allocationMyselfPicked then
         self.allocationWorkerLabel:setText(g_i18n:getText("tc_allocation_workerHeadingMyself"))
     else
         self.allocationWorkerLabel:setText(string.format(g_i18n:getText("tc_allocation_workerHeadingCount"), picked,
@@ -6384,7 +6426,7 @@ end
 
 function MenuContractor:isAllocationWorkerRowSelected(row)
     if row.workerId == nil then
-        return #self.allocationSelectedWorkerIds == 0
+        return self.allocationMyselfPicked == true
     end
     return table.hasElement(self.allocationSelectedWorkerIds, row.workerId) or
         table.hasElement(self.allocationObserverIds or {}, row.workerId)
@@ -6393,8 +6435,7 @@ end
 function MenuContractor:updateAllocationWorkerToggleButton()
     local row = self.allocationWorkerRows[self.allocationHighlightedWorkerIndex]
     local key = "tc_allocation_selectWorkerButton"
-    if row ~= nil and row.workerId == nil then
-        -- Myself drops any picked workers rather than toggling.
+    if row ~= nil and row.workerId == nil and not self.allocationMyselfPicked then
         key = "tc_allocation_selectMyselfButton"
     elseif row ~= nil and self:isAllocationWorkerRowSelected(row) then
         key = "tc_allocation_deselectWorkerButton"
@@ -6608,6 +6649,11 @@ function MenuContractor:getAllocationProblem(job)
     local haulageIds = self:getSelectedAllocationEquipmentIds(true)
     local cropTitle = job:getCropTitle()
     local needsHaulageRig = job.includesHaulage and #workerIds > 0
+
+    -- 256: an empty crew is the player only once they've said so.
+    if self:isAllocationNobodyPicked() then
+        return g_i18n:getText("tc_allocation_pickWho"), true
+    end
 
     local crewError = TheContractorAllocation.getCrewShapeError(job, workerIds)
     if crewError ~= nil then
@@ -6956,10 +7002,8 @@ end
 
 function MenuContractor:sendAllocation(job, workerIds, equipmentIds, haulageIds, fixedRoles)
     local farmId = g_currentMission:getFarmId()
-    -- 216: none with the player alone.
-    local observerIds = #workerIds > 0 and self.allocationObserverIds or {}
     g_client:getServerConnection():sendEvent(TCAllocateJobEvent.new(farmId, job.id, workerIds, equipmentIds,
-        haulageIds, fixedRoles, observerIds))
+        haulageIds, fixedRoles, self.allocationObserverIds or {}))
 
     self.allocatingJobId = nil
     -- Already applied on the host; a remote client redraws when the
@@ -7015,7 +7059,8 @@ function MenuContractor:pickJobObservers(job)
             table.insert(ids, choice.add)
         end
         g_client:getServerConnection():sendEvent(TCSetObserversEvent.new(farmId, jobId, ids))
-    end, string.format(g_i18n:getText("tc_observers_prompt"), TheContractorObservers.MAX_OBSERVERS),
+    end, string.format(g_i18n:getText(job:isPlayerDriven() and "tc_observers_promptPlayer" or "tc_observers_prompt"),
+        TheContractorObservers.MAX_OBSERVERS),
         g_i18n:getText("tc_observers_title"), options)
 end
 

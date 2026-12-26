@@ -132,6 +132,7 @@ local hideVehicles = TCEquipmentVisibility.hideVehicles
 -- A player-driven job (no worker) has no cooldown at all: the player is
 -- already where the work finished, so their equipment is left where they
 -- left it for them to put away, never hidden or sent to the parking queue.
+-- An observer with them (256) is free straight away.
 --
 -- crewOnly (200): the crew alone comes home, the job's machines staying
 -- with the player who's taken it over. The entry holds no vehicles, and
@@ -143,6 +144,9 @@ function TheContractorCooldown:startCooldown(job, crewOnly)
     end
 
     if #job:getWorkerIds() == 0 then
+        for _, workerId in ipairs(job:getCrewAndObserverIds()) do
+            g_currentMission.TheContractor.Staff:setWorkerStatus(job.farmId, workerId, TheContractorWorker.STATUS.IDLE)
+        end
         return
     end
 

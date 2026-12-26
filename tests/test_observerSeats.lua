@@ -83,7 +83,7 @@ local function addJob(world, def)
         id = def.id or 1,
         farmId = 1,
         state = def.state or TheContractorJob.STATE.IN_PROGRESS,
-        assignedWorkerId = def.operatorId or 10,
+        assignedWorkerId = not def.isPlayers and (def.operatorId or 10) or nil,
         assignedEquipmentIds = def.equipmentIds or {},
         haulageEquipmentIds = def.haulageIds or {},
         observerWorkerIds = def.observerIds or {},
@@ -182,6 +182,26 @@ test("on a harvest and haul job the hauler's truck is never the operator's vehic
     addJob(world, { equipmentIds = { combine.id }, haulageIds = { truck.id }, observerIds = { 20 } })
 
     assertEquals(0, #plan(world))
+end)
+
+-- 256: with the player.
+test("with the player, it's the job machine they're in, and stays it when they get out", function()
+    local world = setup()
+    local bare = addVehicle(world, {})
+    local first = addVehicle(world, { seats = 1 })
+    local second = addVehicle(world, { seats = 1 })
+    addJob(world, { isPlayers = true, state = TheContractorJob.STATE.ALLOCATED,
+        equipmentIds = { bare.id, first.id, second.id }, observerIds = { 20 } })
+    assertTrue(plan(world)[1].vehicle == first, "nobody's got in yet: waiting in the first with a seat")
+
+    second.spec_enterable.isControlled = true
+    assertTrue(plan(world)[1].vehicle == second)
+    first.spec_enterable.isControlled = true
+    assertTrue(plan(world)[1].vehicle == second, "still with the first player")
+    second.spec_enterable.isControlled = false
+    assertTrue(plan(world)[1].vehicle == first)
+    first.spec_enterable.isControlled = false
+    assertTrue(plan(world)[1].vehicle == first, "they've only got out")
 end)
 
 -- On this machine ------------------------------------------------------------------------

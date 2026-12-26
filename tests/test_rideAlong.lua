@@ -261,5 +261,17 @@ test("riding along, the driver stays shown however close the camera is", functio
     passenger:updateVisibility()
     assertEquals(true, driver.isVisible, "the driver beside us")
     assertEquals(false, passenger.isVisible, "our own body stays vanilla's")
+
+    -- 256: driving, with an observer in the seat.
+    tractor.spec_enterablePassenger.passengerEntered = false
+    tractor.spec_enterablePassenger.passengerSeats[1].vehicleCharacter = passenger
+    TCObserverSeats.seated["1:20"] = { vehicle = tractor, seatIndex = 1, isReady = true }
+    passenger:updateVisibility()
+    assertEquals(false, passenger.isVisible, "not in this vehicle: vanilla's")
+    tractor.spec_enterable.isEntered = true
+    passenger:updateVisibility()
+    driver:updateVisibility()
+    assertEquals(true, passenger.isVisible, "the observer beside us")
+    assertEquals(false, driver.isVisible, "our own body")
     VehicleCharacter = nil
 end)

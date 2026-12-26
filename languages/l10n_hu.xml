@@ -2074,6 +2074,7 @@
 		<text name="tc_allocation_playerOnly" text="A munkások nem tudják elvégezni ezt a munkát – csak te tudod. Válaszd a „Magam” lehetőséget." />
 		<text name="tc_allocation_noSuppliesWarning" text="Nincs raktáron %s – a munka szünetel, amíg meg nem kapod." />
 		<text name="tc_allocation_selectWarning" text="Még ki kell választani: %s." />
+		<text name="tc_allocation_pickWho" text="Válaszd ki, ki végzi a feladatot: te magad vagy egy munkás." />
 		<text name="tc_allocation_notOwnedWarning" text="Nem lehet lefoglalni - nem a saját tulajdonodban van: %s." />
 		<text name="tc_allocation_busyWarning" text="Nem lehet lefoglalni - elfoglalt vagyok egy másik munkával vagy várakozási időszakban vagyok: %s." />
 		<text name="tc_equipment_missing_cutter" text="egy betakarítható adapter vagy kombájn %s" />
@@ -3026,12 +3027,15 @@
 		<text name="tc_observers_gain" text="%s +%d%%" />
 		<text name="tc_allocation_observerLearns" text="Megfigyelőként, %s figyelésével (%s): %s haladás munkánként." />
 		<text name="tc_allocation_observerLearnsNothing" text="Megfigyelőként, %s figyelésével (%s): nincs mit tanulni. Az üzemeltetőnek legalább két ponttal jobbnak kell lennie." />
+		<text name="tc_allocation_observerLearnsPlayer" text="Megfigyelőként, téged figyelve: %s haladás munkánként." />
+		<text name="tc_allocation_observerLearnsNothingPlayer" text="Megfigyelőként, téged figyelve: nincs több tanulnivaló." />
 		<text name="tc_staff_status_observing" text="Megfigyel" />
 		<text name="tc_logbook_role_observer" text="Megfigyelő" />
 		<text name="tc_observers_button" text="Megfigyelők" />
 		<text name="tc_rideAlong_button" text="Beszállás" />
 		<text name="tc_observers_title" text="Megfigyelők" />
 		<text name="tc_observers_prompt" text="A megfigyelők a csapattal mennek, és az üzemeltetőtől tanulnak ott, ahol ő jobb náluk. Feladatonként legfeljebb %d, a munka kezdetéig." />
+		<text name="tc_observers_promptPlayer" text="A megfigyelő veled megy, és a munkádat figyelve tanul. Feladatonként legfeljebb %d." />
 		<text name="tc_observers_removeOption" text="Levétel: %s" />
 		<text name="tc_observers_addOption" text="%s küldése (%s)" />
 		<text name="tc_observers_rating" text="%s %d" />
@@ -3046,6 +3050,8 @@
 		<text name="tc_help_skills_5" text="A megfigyelők szabad dolgozók, akiket egy felbérelt csapattal küldesz el, hogy nézzenek és tanuljanak, munkánként egyet. A hozzárendelés képernyőn a csapat után válassz ki valakit, és válaszd a Megfigyelőként lehetőséget; a munka kezdetéig a Feladat részletei alatt módosíthatod őket. Az egész feladat alatt foglaltak, és a csapattal térnek vissza. Egy befejezett feladaton megtanulják annak egy részét, amit az üzemeltető tud, a feladat készségében és a traktorméretben, ahol az üzemeltető legalább két ponttal jobb. Az ügynökségi dolgozók nem lehetnek megfigyelők, és semmit nem tanulnak egy elmulasztott, visszavont vagy átvett feladatból. Munka közben a traktor utasülésén ülnek, ha van szabad, különben a tábla szélén állva figyelnek. Akiből lehet megfigyelő, annál a hozzárendelés képernyő mutatja, mennyit ad hozzá egy átlagos minőségű feladat a következő pont felé tett haladásához, amíg van még potenciálja." />
 		<text name="tc_help_skills_6_title" text="Utasülések" />
 		<text name="tc_help_skills_6" text="A legtöbb traktornak nincs utasülése, és egyesek túl magasra ültetik az utast. Gyalog az egyik szabad járműved mellett (senki sincs benne, nincs munkán) a jobb Shift + P ülést ad egy ülés nélküli járműhöz, vagy beállítja a sajátját. Megnyílik egy panel, rajta az egérrel, és te ülsz az ülésben, hogy lásd, hol van: a - és + gombok balra és jobbra, fel és le, előre és hátra mozgatják (kattintás egy centiméter, nyomva tartva tovább). A Láb fel és a Láb előre csak a lábfejeket mozgatja, hogy a fülke padlóján álljanak, vagy a lábak ki legyenek nyújtva. A Kéz fel emeli vagy süllyeszti a kezeket. Tartsd lenyomva a jobb egérgombot a körülnézéshez. A Visszaállítás visszateszi, az Ülés eltávolítása kiveszi a hozzáadott ülést, a Mentés pedig megtartja. A modell minden járművére érvényes, és a megfigyelők és a Beszállás is ezt használják." />
+		<text name="tc_help_skills_7_title" text="A te munkád figyelése" />
+		<text name="tc_help_skills_7" text="Megfigyelő akkor is jöhet, ha magad végzed a szántóföldi munkát: a hozzárendelés képernyőn válaszd magadat, majd válassz ki egy munkást, és válaszd a Megfigyelőként lehetőséget. A Feladat részletei alatt bármikor hozzáadhatod vagy lecserélheted, amíg a feladat a tiéd. A feladat készségében és a traktorméretben négy ponttal jobbnak számítasz nála, így valakit egészen 9-ig vihetsz. Csak abból a részből tanul, amelyet tőled lát, abból nem, amit az alkalmazottaid vezetnek, és túlórát kap, amikor munkaidőn kívül vezetsz. A géped utasülésén ül, ha van szabad, különben a tábla széléről figyel." />
 		<text name="tc_help_morale_title" text="Morál, bónuszok és fizetés" />
 		<text name="tc_help_morale_1" text="Minden munkavállalónak van morálja, amely boldog, elégedett, bizonytalan vagy boldogtalan kategóriákban nyilvánul meg. Az alacsony morál rosszabb munkát és legrosszabb esetben felmondó munkavállalót jelent. A magas morál azt jelenti, hogy gyorsabban tanulnak." />
 		<text name="tc_help_morale_2_title" text="Mi mozgatja?" />

@@ -123,7 +123,7 @@ local function addJob(world, def)
         jobType = def.jobType or "plough",
         fieldId = def.fieldId or 1,
         state = def.state or TheContractorJob.STATE.IN_PROGRESS,
-        assignedWorkerId = 10,
+        assignedWorkerId = not def.isPlayers and 10 or nil,
         assignedEquipmentIds = def.equipmentIds or {},
         observerWorkerIds = def.observerIds or {},
     }
@@ -283,6 +283,21 @@ test("nobody stands before work starts, in cooldown, with the AI off or off a fi
     assertEquals(0, #standing(world))
     job.jobType = "fallenTree"
     assertEquals(0, #standing(world))
+end)
+
+test("with the player, observers with no seat stand while their machine's at the field", function()
+    local world = setup()
+    addField(world, 1, square())
+    local tractor = addVehicle(world, { aiActive = false })
+    addJob(world, { isPlayers = true, state = TheContractorJob.STATE.ALLOCATED, equipmentIds = { tractor.id },
+        observerIds = { 20 } })
+    assertEquals(1, #standing(world), "on the field, nobody in it yet")
+    tractor.spec_enterable.isControlled = true
+    assertEquals(1, #standing(world), "on the field")
+    tractor.rootNode.x = 100 + TCObserverEdge.AT_FIELD_DISTANCE - 1
+    assertEquals(1, #standing(world), "turning on the headland")
+    tractor.rootNode.x = 100 + TCObserverEdge.AT_FIELD_DISTANCE + 1
+    assertEquals(0, #standing(world), "off down the road")
 end)
 
 -- On this machine -------------------------------------------------------------------------

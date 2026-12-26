@@ -2074,6 +2074,7 @@
 		<text name="tc_allocation_playerOnly" text="Pracownicy nie mogą wykonać tej pracy – tylko Ty możesz. Wybierz Ja." />
 		<text name="tc_allocation_noSuppliesWarning" text="Nie masz %s w magazynie – zadanie zostanie wstrzymane do czasu, aż je otrzymasz." />
 		<text name="tc_allocation_selectWarning" text="Do wyboru: %s." />
+		<text name="tc_allocation_pickWho" text="Wybierz, kto wykona zadanie: ty czy pracownik." />
 		<text name="tc_allocation_notOwnedWarning" text="Nie można przydzielić — nie posiadasz: %s." />
 		<text name="tc_allocation_busyWarning" text="Nie można przydzielić — zajęty innym zadaniem lub w trakcie oczekiwania: %s." />
 		<text name="tc_equipment_missing_cutter" text="heder lub kombajn, który może zbierać %s" />
@@ -3026,12 +3027,15 @@
 		<text name="tc_observers_gain" text="%s +%d%%" />
 		<text name="tc_allocation_observerLearns" text="Jako obserwator, patrząc na %s (%s): %s postępu na zadanie." />
 		<text name="tc_allocation_observerLearnsNothing" text="Jako obserwator, patrząc na %s (%s): nie ma czego się uczyć. Operator musi być lepszy o co najmniej dwa punkty." />
+		<text name="tc_allocation_observerLearnsPlayer" text="Jako obserwator, patrząc na ciebie: %s postępu na zadanie." />
+		<text name="tc_allocation_observerLearnsNothingPlayer" text="Jako obserwator, patrząc na ciebie: nie ma już czego się uczyć." />
 		<text name="tc_staff_status_observing" text="Obserwuje" />
 		<text name="tc_logbook_role_observer" text="Obserwator" />
 		<text name="tc_observers_button" text="Obserwatorzy" />
 		<text name="tc_rideAlong_button" text="Jedź z nimi" />
 		<text name="tc_observers_title" text="Obserwatorzy" />
 		<text name="tc_observers_prompt" text="Obserwatorzy jadą z ekipą i uczą się od operatora tam, gdzie jest od nich lepszy. Do %d na zadanie, dopóki praca się nie zacznie." />
+		<text name="tc_observers_promptPlayer" text="Obserwator jedzie z tobą i uczy się, patrząc, jak pracujesz. Do %d na zadanie." />
 		<text name="tc_observers_removeOption" text="Odwołaj: %s" />
 		<text name="tc_observers_addOption" text="Wyślij: %s (%s)" />
 		<text name="tc_observers_rating" text="%s %d" />
@@ -3046,6 +3050,8 @@
 		<text name="tc_help_skills_5" text="Obserwatorzy to wolni pracownicy wysyłani z wynajętą ekipą, żeby patrzyli i się uczyli, jeden na zadanie. Na ekranie przydziału wybierz kogoś po ekipie i wybierz Jako obserwator; dopóki praca się nie zacznie, zmienisz ich w Szczegółach zadania. Są zajęci przez całe zadanie i wracają z ekipą. Po ukończonym zadaniu uczą się części tego, co umie operator, w umiejętności zadania i rozmiarze ciągnika, tam gdzie operator jest lepszy o co najmniej dwa punkty. Pracownicy z agencji nie mogą obserwować, a z zadania przegapionego, cofniętego lub przejętego nikt się niczego nie uczy. Podczas pracy siedzą na fotelu pasażera ciągnika, jeśli jest wolny. W przeciwnym razie stoją na skraju pola i patrzą. Dla każdego, kto może obserwować, ekran przydziału pokazuje, ile jedno zadanie zwykłej jakości doda do postępu w stronę następnego punktu, dopóki ma jeszcze potencjał." />
 		<text name="tc_help_skills_6_title" text="Siedzenia pasażera" />
 		<text name="tc_help_skills_6" text="Większość ciągników nie ma siedzenia pasażera, a niektóre sadzają pasażera za wysoko. Pieszo przy jednym z twoich wolnych pojazdów (nikogo w środku, nie przy zadaniu) prawy Shift + P dodaje siedzenie pojazdowi, który go nie ma, albo ustawia jego własne. Otwiera się panel z myszą na nim, a ty siedzisz w siedzeniu, żeby widzieć, gdzie jest: przyciski - i + przesuwają je w lewo i w prawo, w górę i w dół, do przodu i do tyłu (kliknięcie o centymetr, przytrzymanie dalej). Stopy w górę i Stopy do przodu przesuwają tylko stopy, by stały na podłodze kabiny albo nogi były wyprostowane. Dłonie w górę podnosi lub opuszcza dłonie. Przytrzymaj prawy przycisk myszy, by się rozejrzeć. Przywróć ustawia je z powrotem, Usuń siedzenie usuwa dodane siedzenie, a Zapisz je zachowuje. Zapis obejmuje każdy pojazd tego modelu, a obserwatorzy i Jedź z nimi z niego korzystają." />
+		<text name="tc_help_skills_7_title" text="Patrzenie, jak pracujesz" />
+		<text name="tc_help_skills_7" text="Obserwator może też pojechać z tobą, gdy samodzielnie wykonujesz prace polowe: na ekranie przydziału wybierz siebie, potem pracownika i Jako obserwator. W Szczegółach zadania możesz go dodać lub zmienić w każdej chwili, dopóki zadanie jest twoje. Liczysz się jako lepszy od niego o cztery punkty w umiejętności zadania i rozmiarze ciągnika, więc możesz doprowadzić kogoś aż do 9. Uczy się tylko z tej części zadania, którą widzi w twoim wykonaniu, a nie z tego, co prowadzą twoi pracownicy, i dostaje nadgodziny, gdy jeździsz poza godzinami pracy. Siedzi na fotelu pasażera maszyny, w której jesteś, jeśli jest wolny. W przeciwnym razie patrzy ze skraju pola." />
 		<text name="tc_help_morale_title" text="Morale, premie i wynagrodzenie" />
 		<text name="tc_help_morale_1" text="Każdy pracownik ma swoje morale, wyrażane jako Szczęśliwy, Zadowolony, Niezadowolony lub Niezadowolony. Niskie morale oznacza gorszą pracę, a w najgorszym przypadku pracownika, który odejdzie. Wysokie morale oznacza szybszą naukę." />
 		<text name="tc_help_morale_2_title" text="Co wpływa na morale?" />

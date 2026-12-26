@@ -2074,6 +2074,7 @@
 		<text name="tc_allocation_playerOnly" text="Arbejdere kan ikke udføre dette arbejde - det kan kun du. Vælg mig selv." />
 		<text name="tc_allocation_noSuppliesWarning" text="Du har ingen %s på lager - jobbet vil blive sat på hold, indtil du gør det." />
 		<text name="tc_allocation_selectWarning" text="Stadig at vælge: %s." />
+		<text name="tc_allocation_pickWho" text="Vælg, hvem der udfører jobbet: dig selv eller en arbejder." />
 		<text name="tc_allocation_notOwnedWarning" text="Kan ikke allokere - du ejer ikke: %s." />
 		<text name="tc_allocation_busyWarning" text="Kan ikke allokere - optaget på et andet job eller i nedkølingstid: %s." />
 		<text name="tc_equipment_missing_cutter" text="et skærebord eller en mejetærsker, der kan høste %s" />
@@ -3026,12 +3027,15 @@
 		<text name="tc_observers_gain" text="%s +%d %%" />
 		<text name="tc_allocation_observerLearns" text="Som observatør, der ser på %s (%s): %s fremskridt pr. job." />
 		<text name="tc_allocation_observerLearnsNothing" text="Som observatør, der ser på %s (%s): intet at lære. Operatøren skal være mindst to point bedre." />
+		<text name="tc_allocation_observerLearnsPlayer" text="Som observatør, der ser på dig: %s fremskridt pr. job." />
+		<text name="tc_allocation_observerLearnsNothingPlayer" text="Som observatør, der ser på dig: ikke mere at lære." />
 		<text name="tc_staff_status_observing" text="Observerer" />
 		<text name="tc_logbook_role_observer" text="Observatør" />
 		<text name="tc_observers_button" text="Observatører" />
 		<text name="tc_rideAlong_button" text="Kør med" />
 		<text name="tc_observers_title" text="Observatører" />
 		<text name="tc_observers_prompt" text="Observatører tager med holdet og lærer af operatøren, hvor operatøren er bedre. Op til %d pr. job, indtil arbejdet starter." />
+		<text name="tc_observers_promptPlayer" text="En observatør tager med dig og lærer af at se dig arbejde. Op til %d pr. job." />
 		<text name="tc_observers_removeOption" text="Tag af: %s" />
 		<text name="tc_observers_addOption" text="Send %s (%s)" />
 		<text name="tc_observers_rating" text="%s %d" />
@@ -3046,6 +3050,8 @@
 		<text name="tc_help_skills_5" text="Observatører er ledige ansatte, der sendes med et hyret hold for at se og lære, én pr. job. På tildelingsskærmen vælger du en mere efter holdet og vælger Som observatør; indtil arbejdet starter, ændrer du dem under Jobdetaljer. De er optaget hele jobbet og kommer tilbage med holdet. Ved et fuldført job lærer de en del af det, operatøren kan, i jobbets færdighed og traktorstørrelse, hvor operatøren er mindst to point bedre. Vikarer kan ikke observere, og intet læres af et job, der er misset, frigivet eller overtaget. Mens arbejdet står på, sidder de på traktorens passagersæde, hvis der er et ledigt. Ellers står de i kanten af marken og ser på. For alle, der kan observere, viser tildelingsskærmen, hvor meget ét job af almindelig kvalitet lægger til deres fremskridt mod næste point, så længe de har potentiale tilbage." />
 		<text name="tc_help_skills_6_title" text="Passagersæder" />
 		<text name="tc_help_skills_6" text="De fleste traktorer har intet passagersæde, og nogle sætter passageren for højt. Til fods ved et af dine ledige køretøjer (ingen i det, ikke på et job) tilføjer højre Shift + P et sæde til et køretøj uden, eller indstiller dets eget. Et panel åbner med musen på, og du sidder i sædet, så du kan se, hvor det er: knapperne - og + flytter det til venstre og højre, op og ned, frem og tilbage (klik for en centimeter, hold for at fortsætte). Fødder op og Fødder frem flytter kun fødderne, så de står på kabinegulvet eller benene strækkes ud. Hænder op hæver eller sænker hænderne. Hold højre museknap nede for at se dig omkring. Nulstil sætter det tilbage, Fjern sæde fjerner et tilføjet sæde og Gem beholder det. Det gemmes for alle køretøjer af den model, og observatører og Kør med bruger det." />
+		<text name="tc_help_skills_7_title" text="At se dig arbejde" />
+		<text name="tc_help_skills_7" text="En observatør kan også tage med, når du selv udfører markarbejde: vælg dig selv på tildelingsskærmen, vælg så en arbejder og vælg Som observatør. Du kan tilføje eller skifte dem under Jobdetaljer, så længe jobbet er dit. Du regnes for fire point bedre end dem i jobbets færdighed og traktorstørrelse, så du kan bringe nogen helt op på 9. De lærer kun af den del af jobbet, hvor de ser dig arbejde, ikke af det, dine ansatte kører, og de får overtid, når du kører uden for arbejdstiden. De sidder på passagersædet i den maskine, du er i, hvis der er et ledigt. Ellers ser de på fra kanten af marken." />
 		<text name="tc_help_morale_title" text="Moral, bonusser og løn" />
 		<text name="tc_help_morale_1" text="Enhver arbejder har en moral, vist som Glad, Tilfreds, Urolig eller Utilfreds. Lav moral betyder dårligere arbejde og i værste fald en arbejder, der siger op. Høj moral betyder, at de lærer hurtigere." />
 		<text name="tc_help_morale_2_title" text="Hvad der bevæger det" />

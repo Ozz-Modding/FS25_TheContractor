@@ -456,6 +456,10 @@ function TheContractorWorkingHours.isWorking(worker)
         -- 216: an observer's out with the crew.
         if (job.assignedWorkerId == worker.id or job.haulerWorkerId == worker.id or job:isObserver(worker.id)) and
                 (job.state == TheContractorJob.STATE.ALLOCATED or job.state == TheContractorJob.STATE.IN_PROGRESS) then
+            -- 256: watching the player, while one's driving.
+            if job.assignedWorkerId == nil then
+                return TCStaffDrivenJobs.isPlayerDriving(job)
+            end
             return tc.Dispatch:isJobActive(job)
         end
     end

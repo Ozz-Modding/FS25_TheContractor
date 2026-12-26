@@ -2074,6 +2074,7 @@
 		<text name="tc_allocation_playerOnly" text="Werknemers kunnen deze klus niet doen - alleen u. Selecteer 'Ikzelf'." />
 		<text name="tc_allocation_noSuppliesWarning" text="U heeft geen %s op voorraad - de klus wordt in de wacht gezet totdat u dat wel heeft." />
 		<text name="tc_allocation_selectWarning" text="Nog te selecteren: %s." />
+		<text name="tc_allocation_pickWho" text="Kies wie de taak doet: jijzelf of een werknemer." />
 		<text name="tc_allocation_notOwnedWarning" text="Kan niet toewijzen - u bent geen eigenaar: %s." />
 		<text name="tc_allocation_busyWarning" text="Kan niet toewijzen - bezig met een andere taak of in afkoelperiode: %s." />
 		<text name="tc_equipment_missing_cutter" text="een maaidorser die %s kan oogsten" />
@@ -3026,12 +3027,15 @@
 		<text name="tc_observers_gain" text="%s +%d%%" />
 		<text name="tc_allocation_observerLearns" text="Als waarnemer, kijkend naar %s (%s): %s voortgang per taak." />
 		<text name="tc_allocation_observerLearnsNothing" text="Als waarnemer, kijkend naar %s (%s): niets te leren. De operator moet minstens twee punten beter zijn." />
+		<text name="tc_allocation_observerLearnsPlayer" text="Als waarnemer, kijkend naar jou: %s voortgang per taak." />
+		<text name="tc_allocation_observerLearnsNothingPlayer" text="Als waarnemer, kijkend naar jou: niets meer te leren." />
 		<text name="tc_staff_status_observing" text="Neemt waar" />
 		<text name="tc_logbook_role_observer" text="Waarnemer" />
 		<text name="tc_observers_button" text="Waarnemers" />
 		<text name="tc_rideAlong_button" text="Meerijden" />
 		<text name="tc_observers_title" text="Waarnemers" />
 		<text name="tc_observers_prompt" text="Waarnemers gaan mee met de ploeg en leren van de operator waar die beter is. Maximaal %d per taak, tot het werk begint." />
+		<text name="tc_observers_promptPlayer" text="Een waarnemer gaat met je mee en leert door je te zien werken. Maximaal %d per taak." />
 		<text name="tc_observers_removeOption" text="Haal eraf: %s" />
 		<text name="tc_observers_addOption" text="Stuur %s (%s)" />
 		<text name="tc_observers_rating" text="%s %d" />
@@ -3046,6 +3050,8 @@
 		<text name="tc_help_skills_5" text="Waarnemers zijn vrije medewerkers die met een ingehuurde ploeg meegaan om te kijken en te leren, één per taak. Kies op het toewijzingsscherm na de ploeg nog iemand en kies Als waarnemer; tot het werk begint, wijzig je ze via Taakdetails. Ze zijn de hele taak bezig en komen terug met de ploeg. Bij een voltooide taak leren ze een deel van wat de operator kan, in de vaardigheid van de taak en de trekkergrootte, waar de operator minstens twee punten beter is. Uitzendkrachten kunnen niet waarnemen, en van een gemiste, vrijgegeven of overgenomen taak leert niemand iets. Tijdens het werk zitten ze op de passagiersstoel van de trekker, als er een vrij is. Anders staan ze aan de rand van het veld toe te kijken. Voor wie kan waarnemen, toont het toewijzingsscherm hoeveel één taak van gewone kwaliteit toevoegt aan de voortgang naar het volgende punt, zolang er nog potentieel over is." />
 		<text name="tc_help_skills_6_title" text="Bijrijdersstoelen" />
 		<text name="tc_help_skills_6" text="De meeste trekkers hebben geen bijrijdersstoel, en sommige zetten de bijrijder te hoog. Te voet bij een van je vrije voertuigen (niemand erin, niet op een taak) voegt Rechter Shift + P een stoel toe aan een voertuig zonder, of stelt de eigen stoel in. Er opent een paneel met de muis erop, en je zit in de stoel zodat je ziet waar hij is: de knoppen - en + verplaatsen hem naar links en rechts, omhoog en omlaag, vooruit en achteruit (klik voor een centimeter, ingedrukt houden om door te gaan). Voeten omhoog en Voeten vooruit verplaatsen alleen de voeten, om ze op de cabinevloer te zetten of de benen te strekken. Handen omhoog zet de handen hoger of lager. Houd de rechtermuisknop ingedrukt om rond te kijken. Herstellen zet hem terug, Stoel verwijderen haalt een toegevoegde stoel weg en Opslaan houdt hem. Het wordt opgeslagen voor elk voertuig van dat model, en waarnemers en Meerijden gebruiken hem." />
+		<text name="tc_help_skills_7_title" text="Jou zien werken" />
+		<text name="tc_help_skills_7" text="Een waarnemer kan ook mee als je zelf veldwerk doet: kies op het toewijzingsscherm jezelf, selecteer dan een werknemer en kies Als waarnemer. Via Taakdetails kun je hem op elk moment toevoegen of wisselen zolang de taak van jou is. Je telt als vier punten beter dan hij in de vaardigheid van de taak en de trekkergrootte, dus je kunt iemand tot 9 brengen. Hij leert alleen van het deel van de taak dat hij jou ziet doen, niet van wat je medewerkers rijden, en krijgt overuren als je buiten werktijd rijdt. Hij zit op de passagiersstoel van de machine waarin je rijdt, als er een vrij is. Anders kijkt hij toe vanaf de rand van het veld." />
 		<text name="tc_help_morale_title" text="Morale, bonussen en salaris" />
 		<text name="tc_help_morale_1" text="Elke werknemer heeft een moraal, weergegeven als Blij, Tevreden, Onrustig of Ontevreden. Een lage moraal betekent slechter werk en in het ergste geval een werknemer die ontslag neemt. Een hoge moraal betekent dat ze sneller leren." />
 		<text name="tc_help_morale_2_title" text="Wat het motiveert" />

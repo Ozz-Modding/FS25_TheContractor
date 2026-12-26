@@ -8,7 +8,8 @@
 --
 -- Only while the job's in progress and the AI is running on the operator's
 -- vehicle with it shown (TCObserverSeats' operator vehicle): never before
--- the crew's there, in transit or in cooldown. A job with no field of its
+-- the crew's there, in transit or in cooldown. 256: on a job the player does
+-- themselves, while the machine they're in (or left, or will take) is at the field. A job with no field of its
 -- own (deliveryOnly, offField, or no field found) shows nobody.
 --
 -- The spot: a point on the field's boundary picked by a mixed hash of the
@@ -34,6 +35,8 @@ TCObserverEdge.EDGE_OFFSET = 4
 TCObserverEdge.SPACING = 1.5
 -- Boundary points tried, evenly round it from the hashed one.
 TCObserverEdge.TRIES = 8
+-- 256: metres off the field a player's machine still counts as at it.
+TCObserverEdge.AT_FIELD_DISTANCE = 30
 -- How often the jobs are re-read (ms).
 TCObserverEdge.CHECK_INTERVAL = 1000
 
@@ -163,6 +166,32 @@ function TCObserverEdge.hasOwnField(job)
     return jobDef == nil or not (jobDef.deliveryOnly or jobDef.offField)
 end
 
+-- Metres from a point to the polygon: 0 inside it, math.huge with no polygon.
+function TCObserverEdge.getDistance(polygon, x, z)
+    if #polygon < 3 then
+        return math.huge
+    end
+    if TCAuctionCrowd.pointInPolygon(x, z, polygon) then
+        return 0
+    end
+    local nearest = math.huge
+    for i = 1, #polygon do
+        local a, dx, dz, length = getEdge(polygon, i)
+        local t = length > 0 and ((x - a.x) * dx + (z - a.z) * dz) / (length * length) or 0
+        t = math.max(0, math.min(1, t))
+        local offX, offZ = x - (a.x + dx * t), z - (a.z + dz * t)
+        nearest = math.min(nearest, math.sqrt(offX * offX + offZ * offZ))
+    end
+    return nearest
+end
+
+-- 256: whether a vehicle's at the job's field.
+function TCObserverEdge.isAtField(job, vehicle)
+    local field = g_fieldManager ~= nil and g_fieldManager:getFieldById(job.fieldId) or nil
+    local x, _, z = getWorldTranslation(vehicle.rootNode)
+    return TCObserverEdge.getDistance(TCAuctionCrowd.getFieldPolygon(field), x, z) <= TCObserverEdge.AT_FIELD_DISTANCE
+end
+
 -- Who stands at the edge: for each job being worked with observers that
 -- aren't seated (TCObserverSeats.getPlan), { job, observers = { { workerId,
 -- index (their place in the job's list) } } }. getVehicle(id) gives a
@@ -176,9 +205,9 @@ function TCObserverEdge.getStanding(jobs, getVehicle)
     local standing = {}
     for _, job in ipairs(jobs) do
         local observerIds = job.observerWorkerIds or {}
-        if job.state == TheContractorJob.STATE.IN_PROGRESS and job.assignedWorkerId ~= nil and
-                #observerIds > 0 and TCObserverEdge.hasOwnField(job) and
-                TCObserverSeats.getOperatorVehicle(job, getVehicle) ~= nil then
+        local vehicle = #observerIds > 0 and TCObserverEdge.hasOwnField(job) and
+            TCObserverSeats.getWatchedVehicle(job, getVehicle) or nil
+        if vehicle ~= nil and (job.assignedWorkerId ~= nil or TCObserverEdge.isAtField(job, vehicle)) then
             local observers = {}
             for index, workerId in ipairs(observerIds) do
                 if not seated[getKey(job.farmId, workerId)] then

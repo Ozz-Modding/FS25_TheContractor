@@ -1294,6 +1294,7 @@ function TheContractorJobs:unallocateJob(farmId, jobId)
     job.haulerWorkerId = nil
     -- 216: picked again with the next crew, if wanted.
     job.observerWorkerIds = {}
+    job.observing = nil
     job.assignedEquipmentIds = {}
     job.haulageEquipmentIds = {}
     job.allocatedPlayerName = nil
@@ -2853,6 +2854,13 @@ function TheContractorJobs:loadFromXMLFile(xmlFile)
                         weightedMs = Utils.getNoNil(getXMLFloat(xmlFile, roleKey .. "#weightedMs"), ms) }
                 end
             end
+            -- 256.
+            local observingMs = getXMLFloat(xmlFile, jobKey .. ".observing#ms")
+            if observingMs ~= nil then
+                job.observing = { ms = observingMs,
+                    playerMs = Utils.getNoNil(getXMLFloat(xmlFile, jobKey .. ".observing#playerMs"), 0),
+                    fromPercent = Utils.getNoNil(getXMLFloat(xmlFile, jobKey .. ".observing#fromPercent"), 0) }
+            end
             job.startState = getXMLInt(xmlFile, jobKey .. "#startState")
             job.keepFieldState = Utils.getNoNil(getXMLBool(xmlFile, jobKey .. "#keepFieldState"), false)
             job.followOnSow = Utils.getNoNil(getXMLBool(xmlFile, jobKey .. "#followOnSow"), false)
@@ -3382,6 +3390,12 @@ function TheContractorJobs:saveToXmlFile(xmlFile)
                 setXMLFloat(xmlFile, roleKey .. "#ms", record.ms)
                 setXMLFloat(xmlFile, roleKey .. "#staffMs", record.staffMs)
                 setXMLFloat(xmlFile, roleKey .. "#weightedMs", record.weightedMs)
+            end
+            -- 256: server-only too.
+            if job.observing ~= nil then
+                setXMLFloat(xmlFile, jobKey .. ".observing#ms", job.observing.ms)
+                setXMLFloat(xmlFile, jobKey .. ".observing#playerMs", job.observing.playerMs)
+                setXMLFloat(xmlFile, jobKey .. ".observing#fromPercent", job.observing.fromPercent)
             end
 
             jobIndex = jobIndex + 1

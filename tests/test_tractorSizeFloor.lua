@@ -365,6 +365,31 @@ test("the haul is its own role, the field work counting for the operator's weigh
         "the hauler judged on haulage")
 end)
 
+test("an observer sees the player's driving, not the staff's, on the farm's own field too", function()
+    local world, staff, tc = setupDriving()
+    world:load("src/business/Observers.lua")
+    addStaff(staff, 7, { small = 9 }, 9)
+    local rig = addRig(world, "small")
+    local haulRig = addRig(world, "small")
+    local job = addPlayerJob(tc, { rig }, { haulRig }, { ownField = true })
+    job.observing = { fromPercent = 0, ms = 0, playerMs = 0 }
+
+    assertTrue(not TCStaffDrivenJobs.isPlayerDriving(job))
+    rig.spec_enterable.isControlled = true
+    assertTrue(TCStaffDrivenJobs.isPlayerDriving(job))
+    tick(3)
+    rig.spec_enterable.isControlled = false
+    haulRig.spec_enterable.isControlled = true
+    tick(2)
+    haulRig.spec_enterable.isControlled = false
+    world.bindings[rig] = { workerId = 7 }
+    rig.aiActive = true
+    tick(1)
+    assertEquals(job.observing.playerMs, 3000, "the field machine only")
+    assertEquals(job.observing.ms, 4000)
+    assertEquals(job.staffDriving, nil, "own-field work isn't scored")
+end)
+
 test("only live, player-driven jobs that are scored are noted", function()
     local world, staff, tc = setupDriving()
     addStaff(staff, 7, { small = 9 }, 9)

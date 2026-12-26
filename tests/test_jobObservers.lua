@@ -1,10 +1,12 @@
--- 216: observers on jobs. Who can go (own staff only, free, not on the crew,
--- only with a hired crew, never on an attend job), one a job; they go busy
+-- 216, 256: observers on jobs. Who can go (own staff only, free, not on the
+-- crew, with a hired crew or the player on field work, never on an attend
+-- job), one a job; they go busy
 -- with the crew and come back with it (the cooldown takes them too);
 -- unallocating, a take-over and a miss send them home with nothing learnt;
 -- someone leaving the roster comes off the job; a completed job teaches them
 -- a share of the operator's step, only where the operator's better and
--- never past a point under the operator; and the list goes to clients and
+-- never past a point under the operator, and the player's own driving counts
+-- as a set lead over the observer, for the share of it they saw; and the list goes to clients and
 -- into the save.
 
 -- Jobs, Allocation and Observers for real; the staff faked, recording
@@ -154,11 +156,17 @@ end
 
 -- Who can go -------------------------------------------------------------------
 
-test("only a hired crew's job takes observers, never an attend job or the player alone", function()
+test("a crew's job takes observers, or the player's on field work, never an attend job", function()
     local _, tc = setup()
     local job = addJob(tc)
     assertTrue(TheContractorObservers.canHaveObservers(job, 1))
-    assertTrue(not TheContractorObservers.canHaveObservers(job, nil), "the player has no ratings")
+    assertTrue(TheContractorObservers.canHaveObservers(job, nil), "the player, on a field")
+    for i, jobType in ipairs({ "flyTipping", "strawDelivery", "yardBales", "roadsideVerge" }) do
+        local other = addJob(tc, { id = 10 + i, jobType = jobType })
+        assertTrue(not TheContractorObservers.canHaveObservers(other, nil), jobType)
+    end
+    local wrap = addJob(tc, { id = 20, jobType = "baleWrap" })
+    assertTrue(TheContractorObservers.canHaveObservers(wrap, nil), "field work only the player can do")
 
     local attend = addJob(tc, { id = 2, jobType = "attendAuction" })
     assertTrue(not TheContractorObservers.canHaveObservers(attend, 1), "nothing riding on it")
@@ -210,15 +218,71 @@ test("someone who can't go is left behind without refusing the allocation", func
     assertEquals(world.statuses[2], nil)
 end)
 
-test("the player alone takes nobody", function()
-    local world, tc = setup()
+-- 256: a job the player does themselves, with observer 2.
+local function allocateToPlayer(world, tc)
     addWorker(world, 2)
+    addWorker(world, 3)
     local job = addJob(tc)
     local tractor = world:addVehicle({ name = "Tractor" })
-
     assertTrue(tc.Allocation:allocateJob(1, job.id, {}, { tractor.id }, {}, false, "Farmhand", { 2 }))
-    assertEquals(#job.observerWorkerIds, 0)
-    assertEquals(world.statuses[2], nil)
+    return job
+end
+
+test("the player can take an observer, changed at any time while it's theirs", function()
+    local world, tc = setup()
+    local job = allocateToPlayer(world, tc)
+    assertEquals(table.concat(job.observerWorkerIds, ","), "2")
+    assertEquals(world.statuses[2], "assigned")
+    assertTrue(job:isPlayerDriven())
+
+    job.completionPercentage = 40
+    TheContractorObservers.noteDriving(job, 1000, true)
+    assertTrue(TheContractorObservers.setObservers(1, job.id, { 3 }))
+    assertEquals(world.statuses[2], "idle")
+    assertEquals(world.statuses[3], "assigned")
+    assertEquals(TheContractorObservers.getObservedShare(job), 0, "nothing seen by the new one yet")
+    TheContractorObservers.noteDriving(job, 1000, true)
+    assertNear(TheContractorObservers.getObservedShare(job), 0.6, 1e-9, "only what was left")
+end)
+
+test("what's observed is the player's share of the driving", function()
+    local world, tc = setup()
+    local job = allocateToPlayer(world, tc)
+    assertEquals(TheContractorObservers.getObservedShare(job), 0, "no driving")
+    TheContractorObservers.noteDriving(job, 3000, true)
+    assertEquals(TheContractorObservers.getObservedShare(job), 1)
+    TheContractorObservers.noteDriving(job, 1000, false)
+    assertNear(TheContractorObservers.getObservedShare(job), 0.75, 1e-9)
+
+    -- The same request again changes nothing.
+    TheContractorObservers.setObservers(1, job.id, { 2 })
+    assertNear(TheContractorObservers.getObservedShare(job), 0.75, 1e-9)
+
+    local xmlFile = {}
+    tc.Jobs:saveToXmlFile(xmlFile)
+    local loaded = TheContractorJobs.new()
+    loaded:loadFromXMLFile(xmlFile)
+    assertNear(TheContractorObservers.getObservedShare(loaded:getJob(1, 1)), 0.75, 1e-9, "saved")
+end)
+
+test("unallocating the player's job sends the observer home with nothing seen", function()
+    local world, tc = setup()
+    local job = allocateToPlayer(world, tc)
+    TheContractorObservers.noteDriving(job, 3000, true)
+    assertTrue(tc.Jobs:unallocateJob(1, job.id))
+    assertEquals(world.statuses[2], "idle")
+    assertEquals(job.observing, nil)
+end)
+
+test("an observer with the player works overtime only while a player's driving", function()
+    local world, tc = setup()
+    allocateToPlayer(world, tc)
+    local driving = false
+    TCStaffDrivenJobs = { isPlayerDriving = function() return driving end }
+    assertTrue(not TheContractorWorkingHours.isWorking(world.workers[2]))
+    driving = true
+    assertTrue(TheContractorWorkingHours.isWorking(world.workers[2]))
+    TCStaffDrivenJobs = nil
 end)
 
 test("observers change while the job's allocated, not once it's started", function()
@@ -371,6 +435,13 @@ test("the cooldown holds the observers and frees them with the crew", function()
     tc.Cooldown:endCooldown(1, id)
     assertEquals(world.statuses[3], "idle")
     assertEquals(world.statuses[5], "idle")
+
+    -- 256: with the player there's no cooldown.
+    world.statuses = {}
+    job.assignedWorkerId = nil
+    job.haulerWorkerId = nil
+    tc.Cooldown:startCooldown(job)
+    assertEquals(world.statuses[5], "idle", "free straight away")
 end)
 
 -- Learning: the real Staff and Worker. ---------------------------------------------
@@ -407,6 +478,7 @@ local function setupStaff()
     world:load("src/business/PayReviews.lua")
     world:load("src/business/Holidays.lua")
     world:load("src/business/Job.lua")
+    world:load("src/business/Observers.lua")
     world:load("src/events/TCWorkerProgressEvent.lua")
 
     local staff = setmetatable({ workersByFarm = { [1] = {} } }, TheContractorStaff_mt)
@@ -559,6 +631,34 @@ test("nothing learnt with the operator gone", function()
 
     staff:applyObserverGrowth(job, 2)
     assertEquals(observer:getGrowthProgress("baling"), 0)
+end)
+
+-- 256: watching the player.
+test("the player counts as a set lead over the observer, up to the top rating", function()
+    local _, staff = setupStaff()
+    local observer = addStaffWorker(staff, 2, 3, 8)
+    local ratings = TheContractorStaff.getPlayerOperatorRatings(observer, nil, {})
+    assertEquals(ratings.tractorRating, 3 + TheContractorStaff.OBSERVER_PLAYER_LEAD)
+    assertEquals(ratings.operationRating, TheContractorWorker.MAX_SKILL)
+    assertEquals(ratings.tractorTier, "small")
+    assertEquals(ratings.operationSkill, "baling")
+end)
+
+test("watching the player teaches by the share of the job seen, and stops at 9", function()
+    local _, staff = setupStaff()
+    local function learn(id, share, baling)
+        local observer = addStaffWorker(staff, id, 3, baling)
+        local job = addCompletedJob(nil, { id })
+        job.observing = { fromPercent = 0, ms = 1000, playerMs = 1000 * share }
+        staff:applyObserverGrowth(job, id)
+        return observer:getGrowthProgress("baling")
+    end
+    local all = learn(2, 1, 5)
+    assertTrue(all > 0)
+    assertNear(learn(3, 0.5, 5), all / 2, 1e-6)
+    assertEquals(learn(4, 0, 5), 0, "staff drove it all")
+    assertTrue(learn(5, 1, 8) > 0, "8 can reach 9")
+    assertEquals(learn(6, 1, 9), 0, "9 is as far as it goes")
 end)
 
 -- 221: the allocation screen's and Job details' preview of what watching

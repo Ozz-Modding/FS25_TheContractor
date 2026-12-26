@@ -2074,6 +2074,7 @@
 		<text name="tc_allocation_playerOnly" text="Työntekijät eivät voi tehdä tätä työtä – vain sinä voit. Valitse Itse." />
 		<text name="tc_allocation_noSuppliesWarning" text="Sinulla ei ole %s varastossa – työ on odottamassa, kunnes teet sen." />
 		<text name="tc_allocation_selectWarning" text="Vielä valittavana: %s." />
+		<text name="tc_allocation_pickWho" text="Valitse, kuka tekee työn: sinä itse vai työntekijä." />
 		<text name="tc_allocation_notOwnedWarning" text="Ei voida allokoida - et omista: %s." />
 		<text name="tc_allocation_busyWarning" text="Ei voida allokoida - kiireinen toisen työn kanssa tai jäähyllä: %s." />
 		<text name="tc_equipment_missing_cutter" text="leikkuupöytä tai puimuri, jolla voi korjata sadon %s" />
@@ -3026,12 +3027,15 @@
 		<text name="tc_observers_gain" text="%s +%d %%" />
 		<text name="tc_allocation_observerLearns" text="Tarkkailijana, katsoen kuljettajaa %s (%s): %s edistymistä työtä kohden." />
 		<text name="tc_allocation_observerLearnsNothing" text="Tarkkailijana, katsoen kuljettajaa %s (%s): ei opittavaa. Kuljettajan on oltava vähintään kaksi pistettä parempi." />
+		<text name="tc_allocation_observerLearnsPlayer" text="Tarkkailijana, katsoen sinua: %s edistymistä työtä kohden." />
+		<text name="tc_allocation_observerLearnsNothingPlayer" text="Tarkkailijana, katsoen sinua: ei enää opittavaa." />
 		<text name="tc_staff_status_observing" text="Tarkkailee" />
 		<text name="tc_logbook_role_observer" text="Tarkkailija" />
 		<text name="tc_observers_button" text="Tarkkailijat" />
 		<text name="tc_rideAlong_button" text="Kyytiin" />
 		<text name="tc_observers_title" text="Tarkkailijat" />
 		<text name="tc_observers_prompt" text="Tarkkailijat lähtevät miehistön mukaan ja oppivat kuljettajalta siinä, missä tämä on parempi. Enintään %d työtä kohden, kunnes työ alkaa." />
+		<text name="tc_observers_promptPlayer" text="Tarkkailija lähtee mukaasi ja oppii katsomalla työtäsi. Enintään %d työtä kohden." />
 		<text name="tc_observers_removeOption" text="Poista: %s" />
 		<text name="tc_observers_addOption" text="Lähetä %s (%s)" />
 		<text name="tc_observers_rating" text="%s %d" />
@@ -3046,6 +3050,8 @@
 		<text name="tc_help_skills_5" text="Tarkkailijat ovat vapaita työntekijöitä, jotka lähetetään palkatun miehistön mukaan katsomaan ja oppimaan, yksi työtä kohden. Valitse määritysnäkymässä miehistön jälkeen joku ja valitse Tarkkailijaksi; ennen työn alkua voit vaihtaa heidät kohdasta Työn tiedot. He ovat varattuja koko työn ajan ja palaavat miehistön mukana. Valmiista työstä he oppivat osan kuljettajan taidoista työn taidossa ja traktorikoossa, kun kuljettaja on vähintään kaksi pistettä parempi. Vuokratyöntekijät eivät voi tarkkailla, eikä mitään opita työstä, joka jää tekemättä, perutaan tai otetaan itselle. Työn aikana he istuvat traktorin matkustajan istuimella, jos sellainen on vapaana. Muuten he seisovat pellon reunalla katsomassa. Jokaiselle, joka voi tarkkailla, määritysnäkymä näyttää, paljonko yksi tavallisen laadun työ lisää edistymistä kohti seuraavaa pistettä, niin kauan kuin potentiaalia on jäljellä." />
 		<text name="tc_help_skills_6_title" text="Matkustajan istuimet" />
 		<text name="tc_help_skills_6" text="Useimmissa traktoreissa ei ole matkustajan istuinta, ja jotkin istuttavat matkustajan liian korkealle. Jalan jonkin vapaan ajoneuvosi luona (ei ketään kyydissä, ei työssä) oikea Shift + P lisää istuimen ajoneuvoon, jossa sitä ei ole, tai säätää sen omaa. Paneeli aukeaa hiiri siinä, ja istut istuimessa, jotta näet missä se on: painikkeet - ja + siirtävät sitä vasemmalle ja oikealle, ylös ja alas, eteen ja taakse (napsautus senttimetrin, pito jatkaa). Jalat ylös ja Jalat eteen siirtävät vain jalkoja, jotta ne ovat ohjaamon lattialla tai suorana. Kädet ylös nostaa tai laskee käsiä. Pidä hiiren oikeaa painiketta katsellaksesi ympärillesi. Palauta siirtää sen takaisin, Poista istuin poistaa lisätyn istuimen ja Tallenna säilyttää sen. Se tallennetaan mallin jokaiselle ajoneuvolle, ja tarkkailijat ja Kyytiin käyttävät sitä." />
+		<text name="tc_help_skills_7_title" text="Sinun työsi katsominen" />
+		<text name="tc_help_skills_7" text="Tarkkailija voi lähteä mukaan myös silloin, kun teet peltotyön itse: valitse määritysnäkymässä itsesi, valitse sitten työntekijä ja Tarkkailijaksi. Voit lisätä tai vaihtaa hänet kohdasta Työn tiedot milloin vain, kun työ on sinun. Sinut lasketaan neljä pistettä häntä paremmaksi työn taidossa ja traktorikoossa, joten voit viedä jonkun aina 9:ään asti. Hän oppii vain siitä työn osasta, jossa hän katsoo sinun ajavan, ei siitä, mitä työntekijäsi ajavat, ja saa ylityökorvausta, kun ajat työajan ulkopuolella. Hän istuu koneesi matkustajan istuimella, jos sellainen on vapaana. Muuten hän katsoo pellon reunalta." />
 		<text name="tc_help_morale_title" text="Moraali, bonukset ja palkka" />
 		<text name="tc_help_morale_1" text="Jokaisella työntekijällä on moraali, joka näkyy onnellisena, tyytyväisenä, levottomana tai onnettomana. Alhainen moraali tarkoittaa huonompaa työtä ja pahimmassa tapauksessa työntekijää, joka irtisanoutuu. Korkea moraali tarkoittaa, että he oppivat nopeammin." />
 		<text name="tc_help_morale_2_title" text="Mikä sitä liikuttaa?" />

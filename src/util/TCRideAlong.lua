@@ -148,13 +148,16 @@ end
 -- their own body. A passenger seat's camera is usually that close to the
 -- driver, so the AI's operator vanished beside the player riding along.
 -- While the local player's a passenger in the vehicle, its driver stays
--- shown; every other character (theirs, 217's observers) is vanilla's.
+-- shown, and (256) so does an observer beside them while they're the driver;
+-- every other character is vanilla's.
 function TCRideAlong.updateVisibility(character, superFunc)
     superFunc(character)
     local vehicle = character.vehicle
     if not character.isVisible and character.isStyleLoaded and vehicle ~= nil and vehicle.spec_enterable ~= nil and
             vehicle.spec_enterable.vehicleCharacter == character and vehicle.spec_enterablePassenger ~= nil and
             vehicle.spec_enterablePassenger.passengerEntered then
+        character:setCharacterVisibility(true)
+    elseif not character.isVisible and character.isStyleLoaded and TCObserverSeats.isBesideLocalPlayer(character) then
         character:setCharacterVisibility(true)
     end
 end

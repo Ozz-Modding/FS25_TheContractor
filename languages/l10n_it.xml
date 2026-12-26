@@ -2074,6 +2074,7 @@
 		<text name="tc_allocation_playerOnly" text="Gli operai non possono svolgere questo lavoro: solo tu puoi. Seleziona &quot;Me stesso&quot;." />
 		<text name="tc_allocation_noSuppliesWarning" text="Non hai %s in magazzino: il lavoro sarà sospeso finché non ne avrai." />
 		<text name="tc_allocation_selectWarning" text="Ancora da selezionare: %s." />
+		<text name="tc_allocation_pickWho" text="Scegli chi fa il lavoro: tu o un lavoratore." />
 		<text name="tc_allocation_notOwnedWarning" text="Impossibile assegnare - non sei il proprietario: %s." />
 		<text name="tc_allocation_busyWarning" text="Impossibile assegnare - occupato in un altro lavoro o in cooldown: %s." />
 		<text name="tc_equipment_missing_cutter" text="Una testata o mietitrebbia in grado di raccogliere %s" />
@@ -3026,12 +3027,15 @@
 		<text name="tc_observers_gain" text="%s +%d%%" />
 		<text name="tc_allocation_observerLearns" text="Come osservatore, guardando %s (%s): %s di progresso per lavoro." />
 		<text name="tc_allocation_observerLearnsNothing" text="Come osservatore, guardando %s (%s): niente da imparare. L'operatore deve essere più bravo di almeno due punti." />
+		<text name="tc_allocation_observerLearnsPlayer" text="Come osservatore, guardando te: %s di progresso per lavoro." />
+		<text name="tc_allocation_observerLearnsNothingPlayer" text="Come osservatore, guardando te: niente altro da imparare." />
 		<text name="tc_staff_status_observing" text="Osserva" />
 		<text name="tc_logbook_role_observer" text="Osservatore" />
 		<text name="tc_observers_button" text="Osservatori" />
 		<text name="tc_rideAlong_button" text="Sali a bordo" />
 		<text name="tc_observers_title" text="Osservatori" />
 		<text name="tc_observers_prompt" text="Gli osservatori vanno con la squadra e imparano dall'operatore dove è più bravo di loro. Fino a %d per lavoro, finché il lavoro non inizia." />
+		<text name="tc_observers_promptPlayer" text="Un osservatore viene con te e impara guardandoti lavorare. Fino a %d per lavoro." />
 		<text name="tc_observers_removeOption" text="Togli: %s" />
 		<text name="tc_observers_addOption" text="Manda %s (%s)" />
 		<text name="tc_observers_rating" text="%s %d" />
@@ -3046,6 +3050,8 @@
 		<text name="tc_help_skills_5" text="Gli osservatori sono dipendenti liberi mandati con una squadra assunta a guardare e imparare, uno per lavoro. Nella schermata di assegnazione, seleziona qualcuno dopo la squadra e scegli Come osservatore; finché il lavoro non inizia, puoi cambiarli da Dettagli lavoro. Sono occupati per tutto il lavoro e tornano con la squadra. Su un lavoro completato imparano una parte di ciò che sa l'operatore, nell'abilità del lavoro e nella taglia del trattore, dove l'operatore è più bravo di almeno due punti. I temporanei non possono osservare, e non si impara nulla da un lavoro mancato, tolto o rilevato. Durante il lavoro, siedono sul sedile del passeggero del trattore, se ce n'è uno libero; altrimenti guardano in piedi al bordo del campo. Per chi può osservare, la schermata di assegnazione mostra quanto un lavoro di qualità normale aggiungerebbe al suo progresso verso il punto successivo, finché ha ancora potenziale." />
 		<text name="tc_help_skills_6_title" text="Sedili passeggero" />
 		<text name="tc_help_skills_6" text="La maggior parte dei trattori non ha un sedile passeggero, e alcuni fanno sedere il passeggero troppo in alto. A piedi vicino a uno dei tuoi veicoli liberi (nessuno a bordo, non in un lavoro), Maiusc destro + P aggiunge un sedile a uno che non ne ha, o regola il suo. Si apre un pannello con il mouse sopra, e sei seduto nel sedile per vedere dov'è: i pulsanti - e + lo spostano a sinistra e a destra, su e giù, avanti e indietro (un clic per un centimetro, tieni premuto per continuare). Piedi su e Piedi avanti spostano solo i piedi, per appoggiarli sul pavimento della cabina o distendere le gambe. Mani su alza o abbassa le mani. Tieni premuto il tasto destro del mouse per guardarti intorno. Ripristina lo rimette a posto, Rimuovi sedile toglie un sedile aggiunto e Salva lo tiene. Viene salvato per ogni veicolo di quel modello, e gli osservatori e Sali a bordo lo usano." />
+		<text name="tc_help_skills_7_title" text="Guardarti lavorare" />
+		<text name="tc_help_skills_7" text="Un osservatore può venire anche quando fai tu il lavoro nei campi: nella schermata di assegnazione scegli te stesso, poi seleziona un lavoratore e scegli Come osservatore. Puoi aggiungerlo o cambiarlo da Dettagli lavoro in qualsiasi momento finché il lavoro è tuo. Conti come quattro punti più bravo di lui nell'abilità del lavoro e nella taglia del trattore, quindi puoi portare qualcuno fino a 9. Impara solo dalla parte del lavoro che ti vede fare, non da ciò che guidano i tuoi dipendenti, e prende gli straordinari quando guidi fuori orario. Siede sul sedile del passeggero della macchina in cui sei, se ce n'è uno libero; altrimenti guarda dal bordo del campo." />
 		<text name="tc_help_morale_title" text="Morale, bonus e retribuzione" />
 		<text name="tc_help_morale_1" text="Ogni lavoratore ha un livello di morale, che può essere Felice, Soddisfatto, Insoddisfatto o Infelice. Un morale basso si traduce in un lavoro di qualità inferiore e, nel peggiore dei casi, in un lavoratore che si licenzia. Un morale alto significa che i lavoratori imparano più velocemente." />
 		<text name="tc_help_morale_2_title" text="Cosa lo influenza" />

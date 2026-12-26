@@ -2077,6 +2077,7 @@
 		<text name="tc_allocation_playerOnly" text="Workers can't do this job - only you can. Select Myself."/>
 		<text name="tc_allocation_noSuppliesWarning" text="You have no %s in stock - the job will be on hold until you do."/>
 		<text name="tc_allocation_selectWarning" text="Still to select: %s."/>
+		<text name="tc_allocation_pickWho" text="Pick who's doing the job: yourself or a worker."/>
 		<text name="tc_allocation_notOwnedWarning" text="Can't allocate - you don't own: %s."/>
 		<text name="tc_allocation_busyWarning" text="Can't allocate - busy on another job or in cooldown: %s."/>
 
@@ -3036,12 +3037,15 @@
 		<text name="tc_observers_gain" text="%s +%d%%"/>
 		<text name="tc_allocation_observerLearns" text="As an observer, watching %s (%s): %s progress a job."/>
 		<text name="tc_allocation_observerLearnsNothing" text="As an observer, watching %s (%s): nothing to learn. The operator needs to be at least two points better."/>
+		<text name="tc_allocation_observerLearnsPlayer" text="As an observer, watching you: %s progress a job."/>
+		<text name="tc_allocation_observerLearnsNothingPlayer" text="As an observer, watching you: nothing more to learn."/>
 		<text name="tc_staff_status_observing" text="Observing"/>
 		<text name="tc_logbook_role_observer" text="Observer"/>
 		<text name="tc_observers_button" text="Observers"/>
 		<text name="tc_rideAlong_button" text="Ride along"/>
 		<text name="tc_observers_title" text="Observers"/>
 		<text name="tc_observers_prompt" text="Observers go along with the crew and learn from the operator where the operator is better. Up to %d per job, until work starts."/>
+		<text name="tc_observers_promptPlayer" text="An observer goes along with you and learns from watching you work. Up to %d per job."/>
 		<text name="tc_observers_removeOption" text="Take off: %s"/>
 		<text name="tc_observers_addOption" text="Send %s (%s)"/>
 		<text name="tc_observers_rating" text="%s %d"/>
@@ -3056,6 +3060,8 @@
 		<text name="tc_help_skills_5" text="Observers are free staff sent along with a hired crew to watch and learn, one per job. On the allocation screen, select someone after the crew and choose As an observer; until work starts, change them from Job Details. They're busy for the whole job and come back with the crew. On a completed job they learn a share of what the operator knows, in the job's skill and tractor size, wherever the operator is at least two points better. Temps can't observe, and nothing is learnt from a job that's missed, unallocated or taken over. While the work's going on, they ride in the tractor's passenger seat if it has a free one, and otherwise stand at the edge of the field and watch. For anyone who could observe, the allocation screen shows how much one job of ordinary quality would add to their progress towards the next point, while they have potential left."/>
 		<text name="tc_help_skills_6_title" text="Passenger seats"/>
 		<text name="tc_help_skills_6" text="Most tractors have no passenger seat, and some sit their passenger too high. On foot by one of your vehicles that's free (nobody in it, not on a job), Right Shift + P adds a seat to one that has none, or sets up its own. A panel opens with the mouse on it, and you sit in the seat so you can see where it is: the - and + buttons move it left and right, up and down, forward and back (click for a centimetre, hold to keep moving). Feet up and Feet forward move just the feet, to stand them on the cab floor or stretch the legs out. Hands up raises or lowers the hands. Hold the right mouse button to look around. Reset puts it back, Remove seat takes an added seat out and Save keeps it. It's saved for every vehicle of that model, and observers and Ride along use it."/>
+		<text name="tc_help_skills_7_title" text="Watching you work"/>
+		<text name="tc_help_skills_7" text="An observer can come along when you do field work yourself, too: on the allocation screen choose Do It Myself, then select a worker and choose As an observer. You can add or change them from Job Details at any time while the job's yours. You count as four points better than they are in the job's skill and tractor size, so you can bring someone on as far as 9. They only learn from the part of the job they watch you do, not from what your staff drive, and they earn overtime while you're driving out of hours. They ride in the passenger seat of the machine you're in if it has a free one, and otherwise watch from the edge of the field."/>
 		<text name="tc_help_morale_title" text="Morale, bonuses and pay"/>
 		<text name="tc_help_morale_1" text="Every worker has a morale, shown as Happy, Content, Unsettled or Unhappy. Low morale means poorer work and, at worst, a worker who quits. High morale means they learn faster."/>
 		<text name="tc_help_morale_2_title" text="What moves it"/>

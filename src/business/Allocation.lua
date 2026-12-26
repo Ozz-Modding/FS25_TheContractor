@@ -780,7 +780,7 @@ function TheContractorAllocation:allocateJob(farmId, jobId, workerIds, equipment
     job.assignedEquipmentIds = equipmentIds
     job.haulageEquipmentIds = haulageEquipmentIds
     job.allocatedPlayerName = operatorId == nil and playerName or nil
-    -- 216: none with the player alone.
+    -- 216, 256: with the crew, or the player on field work.
     job.observerWorkerIds = {}
     if TheContractorObservers ~= nil then
         TheContractorObservers.setAtAllocation(farmId, job, observerIds)
@@ -825,12 +825,12 @@ function TheContractorAllocation:allocateJob(farmId, jobId, workerIds, equipment
         g_server:broadcastEvent(TCJobAllocatedEvent.new(job))
     end
 
-    if operatorId ~= nil then
-        -- 216: the observers with them.
-        for _, workerId in ipairs(job:getCrewAndObserverIds()) do
-            staff:setWorkerStatus(farmId, workerId, TheContractorWorker.STATUS.ASSIGNED)
-        end
+    -- 216: the observers with them, or (256) with the player.
+    for _, workerId in ipairs(job:getCrewAndObserverIds()) do
+        staff:setWorkerStatus(farmId, workerId, TheContractorWorker.STATUS.ASSIGNED)
+    end
 
+    if operatorId ~= nil then
         -- 020: only a hired worker's allocation goes through the AI Helper
         -- dispatch system — a player self-allocation (no workers) just
         -- means the player drives it themselves, no AI job involved (Q7).
