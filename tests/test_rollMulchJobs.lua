@@ -214,6 +214,25 @@ test("none where the platform doesn't use rolling or mulching", function()
     assertEquals(candidateIds("mulch"), "2")
 end)
 
+test("no mulching on a map with no weed layer, where vanilla's mulcher errors", function()
+    local world = setup()
+    world:addField(1, { fruitTypeIndex = FruitType.WHEAT, growthState = 1 })
+    world:addField(2, { fruitTypeIndex = FruitType.WHEAT, growthState = WHEAT_CUT })
+    local mapHasWeed = false
+    g_currentMission.weedSystem = { getMapHasWeed = function() return mapHasWeed end }
+
+    assertEquals(TheContractorJobGeneration.getTypeRejection(1, jobDef("mulch")), "mulcherBroken")
+    assertTrue(TheContractorJobGeneration.TYPE_REJECTION_TEXTS.mulcherBroken ~= nil)
+    assertEquals(candidateIds("mulch"), "")
+    assertEquals(candidateIds("roll"), "1", "rolling's unaffected")
+
+    -- Weeds switched off in the settings leave the layer there.
+    mapHasWeed = true
+    g_currentMission.missionInfo.weedsEnabled = false
+    assertEquals(TheContractorJobGeneration.getTypeRejection(1, jobDef("mulch")), nil)
+    assertEquals(candidateIds("mulch"), "2")
+end)
+
 test("a soil roller rolls; a drill or cultivator with rollers, or a grass roller, doesn't", function()
     local world = setup()
     world:load("src/util/TCEquipmentClass.lua")
@@ -408,6 +427,30 @@ test("a roll job's due within the month it's offered in, a mulch job needn't be"
     assertTrue(generation:isDoableOnDay(field, jobDef("roll"), 11))
     assertEquals(generation:isDoableOnDay(field, jobDef("roll"), 12), false, "next month")
     assertTrue(generation:isDoableOnDay(field, jobDef("mulch"), 12))
+end)
+
+-- GitHub issue 32: the month's growth ripened the crop before the work
+-- started, and fertiliser does nothing on a ripe one.
+test("a customer's fertilize job is due within the month, however much slack it draws", function()
+    local world = setup()
+    installCalendar()
+    local field = world:addField(1, { fruitTypeIndex = FruitType.WHEAT, growthState = 3 })
+    local generation = g_currentMission.TheContractor.JobGeneration or TheContractorJobGeneration
+    local fertilize = jobDef("fertilize")
+    local realRandom = math.random
+    math.random = function(_, max) return max end
+    local deadlineDay, readyDay = generation:getDeadlineDay(field, fertilize)
+    assertEquals(deadlineDay, 11, "the month's last day")
+    assertEquals(readyDay, 10)
+
+    -- Too late on the month's last day: no offer, rather than next month's.
+    g_currentMission.environment.currentDayInPeriod = 3
+    g_currentMission.environment.currentHour = 23
+    assertEquals(generation:getDeadlineDay(field, fertilize), nil)
+    math.random = realRandom
+
+    -- The farm's own field can still be booked for a later month.
+    assertTrue(generation:isDoableOnDay(field, fertilize, 12))
 end)
 
 -- The jobs endJobsMovedOn looks at, with what it did to each.

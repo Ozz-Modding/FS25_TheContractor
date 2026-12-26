@@ -83,11 +83,20 @@ TheContractorJobGeneration_mt = Class(TheContractorJobGeneration)
 --                    (Platform.gameplay.useRolling), the field by needsRolling.
 --   requiresStubbleShred  209: mulching stubble or a catch crop, likewise:
 --                    only where the platform keeps a stubble-shred level
---                    (useStubbleShred), the field by needsMulching.
+--                    (useStubbleShred) and a mulcher works on the map
+--                    (getCanMulcherWork), the field by needsMulching.
 --   withinMonth      209: due by the end of the month it's offered in, never
 --                    later (isDoableOnDay): the month's growth would take
 --                    the field past the work (a roller only works a crop
 --                    not yet up).
+--   offerWithinMonth  a customer's job is due by the end of the month it's
+--                    offered in (getDeadlineDay), as every vanilla contract
+--                    is (AbstractMission:setDefaultEndDate): the month's
+--                    growth can ripen the crop, and fertiliser does nothing
+--                    on a ripe one (FSDensityMapUtil.updateFertilizerArea),
+--                    so the job sat at 0% (GitHub issue 32). Unlike
+--                    withinMonth, the farm's own field can still be booked
+--                    for a later month.
 --   endsIfFieldMovesOn  209: once the month's growth is done, a job of this
 --                    type that isn't allocated yet (so its field grew) ends
 --                    if the field's no longer one it's offered for
@@ -257,6 +266,7 @@ TheContractorJobGeneration.JOB_TYPES = {
         supplyFillTypeNames = { "FERTILIZER", "LIQUIDFERTILIZER", "MANURE", "LIQUIDMANURE" },
         modSupplyFillTypeNames = TheContractorJobGeneration.SOIL_FERTILIZER_PRODUCTS.fertilize, seasonRule = "noWinter",
         spreads = true, rewardPerHa = 1500, reputationPerHa = 5.1, skill = "cropCare", ownFieldRule = "fertilize",
+        offerWithinMonth = true,
         workAreaTypes = { "SPRAYER" } },
     herbicide = { implementSpec = "spec_sprayer", vanillaMission = HerbicideMission, startState = "weedState",
         supplyFillTypeNames = { "HERBICIDE" }, seasonRule = "noWinter", requiresWeeds = true, needsGrowingCrop = true,
@@ -1183,6 +1193,7 @@ TheContractorJobGeneration.TYPE_REJECTION_TEXTS = {
     limeOff = "lime isn't required on this save",
     rollingOff = "this platform doesn't use rolling",
     stubbleShredOff = "this platform doesn't use mulching",
+    mulcherBroken = "this map has no weed layer, and the base game's mulchers fail without one",
     noStrawBuyer = "no selling point on this map takes straw bales from this farm",
 }
 
@@ -1201,6 +1212,9 @@ function TheContractorJobGeneration.getTypeRejection(farmId, jobDef)
     end
     if jobDef.requiresStubbleShred and not TheContractorJobGeneration.getPlatformUses("useStubbleShred") then
         return "stubbleShredOff"
+    end
+    if jobDef.requiresStubbleShred and not TheContractorJobGeneration.getCanMulcherWork() then
+        return "mulcherBroken"
     end
     if jobDef.deliveryOnly and TCHaulage.findBaleDeliveryStation(FillType.STRAW, farmId) == nil then
         return "noStrawBuyer"
@@ -1436,6 +1450,16 @@ function TheContractorJobGeneration.getPlatformUses(flag)
     return Platform ~= nil and Platform.gameplay ~= nil and Platform.gameplay[flag] == true
 end
 
+-- Whether a mulcher works on this map at all. Vanilla's
+-- FSDensityMapUtil.updateMulcherArea never asks getMapHasWeed, as its weeder
+-- and herbicide code does, so on a map with no weed layer it errors every
+-- update a mulcher's lowered (GitHub issue 68). Weeds only switched off in
+-- the settings are fine, so this isn't getHasWeeds.
+function TheContractorJobGeneration.getCanMulcherWork()
+    local weedSystem = g_currentMission.weedSystem
+    return weedSystem == nil or weedSystem.getMapHasWeed == nil or weedSystem:getMapHasWeed() == true
+end
+
 -- 209: the growth state a roller works a crop at: just sown, not yet up
 -- (FSDensityMapUtil.updateRollerArea's first growth state filter).
 TheContractorJobGeneration.ROLLING_GROWTH_STATE = 1
@@ -1661,12 +1685,26 @@ function TheContractorJobGeneration:getDeadlineDay(field, jobDef, sameMonth)
         local monthEnd = environment.currentMonotonicDay + environment.daysPerPeriod - environment.currentDayInPeriod
         desired = math.max(earliest, math.min(desired, monthEnd))
     end
+    desired = TheContractorJobGeneration.capToMonth(jobDef, desired)
 
     local lastDoable = self:getLastDoableDay(field, jobDef, workStartDay, desired)
     if lastDoable == nil or lastDoable < earliest then
         return nil
     end
     return lastDoable, workStartDay
+end
+
+-- An offer's last day, brought back to the current month's last for a job
+-- type due within it (offerWithinMonth).
+function TheContractorJobGeneration.capToMonth(jobDef, day)
+    if not jobDef.offerWithinMonth then
+        return day
+    end
+    local today = g_currentMission.environment.currentMonotonicDay
+    while day > today and TCCalendar.getDayInfo(day) ~= TCCalendar.getPeriodIndex() do
+        day = day - 1
+    end
+    return day
 end
 
 -- getDeadlineDay's work window start and earliest day (see there): today,

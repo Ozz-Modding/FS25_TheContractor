@@ -562,3 +562,50 @@ test("only the server finishes a field", function()
     assertEquals(TCFieldPreparation.finishField(job("plow")), false)
     assertEquals(#world.tasks, 0)
 end)
+
+-- A harvest of a crop that packs the soil, finished with the field's sample
+-- reading the given plough level (top level plowMax), at a cut or a missed
+-- spot.
+local function harvestPlowLevel(plowMax, sampledLevel, isCut, change)
+    local world = setup()
+    FieldDensityMap.PLOW_LEVEL = "PLOW_LEVEL"
+    g_currentMission.fieldGroundSystem.getMaxValue = function(_, map)
+        return map == FieldDensityMap.PLOW_LEVEL and plowMax or nil
+    end
+    g_currentMission.missionInfo = { plowingRequiredEnabled = true }
+    Platform.gameplay.usePlowCounter = true
+    local oat = world.fruits[FruitType.OAT]
+    oat.increasesSoilDensity = true
+    oat.getIsCut = function(_, state) return state == OAT_CUT_STATE end
+    world.fields[9].getFieldState = function()
+        return { isValid = true, fruitTypeIndex = FruitType.OAT, plowLevel = sampledLevel,
+            growthState = isCut and OAT_CUT_STATE or OAT_CUT_STATE - 2 }
+    end
+    if change ~= nil then
+        change(oat)
+    end
+    local values = finished(world, job("harvest", { fruitTypeIndex = FruitType.OAT }), 1)
+    assertEquals(#world.tasks[1].filters, 0, "the whole field")
+    assertEquals(values.setFruit[2], OAT_CUT_STATE)
+    return values.setPlowLevel ~= nil and values.setPlowLevel[1] or nil
+end
+
+test("a harvest that packs the soil leaves the missed strips needing ploughing too", function()
+    assertEquals(harvestPlowLevel(1, 0, true), 0, "sampled where it was cut")
+    assertEquals(harvestPlowLevel(1, 1, false), 0, "sampled on a missed strip")
+    assertEquals(harvestPlowLevel(1, 1, true), 0, "sampled where nothing was cut from")
+end)
+
+test("a map with more plough levels loses one, once", function()
+    assertEquals(harvestPlowLevel(3, 1, true), 1, "already taken off where it was cut")
+    assertEquals(harvestPlowLevel(3, 2, false), 1, "still to come off a missed strip")
+    assertEquals(harvestPlowLevel(3, 0, false), 0, "never below none")
+end)
+
+test("a harvest leaves the plough level alone when the crop or the save's settings do", function()
+    assertEquals(harvestPlowLevel(1, 1, false, function(oat) oat.increasesSoilDensity = false end), nil)
+    assertEquals(harvestPlowLevel(1, 1, false, function()
+        g_currentMission.missionInfo.plowingRequiredEnabled = false
+    end), nil)
+    assertEquals(harvestPlowLevel(1, 1, false, function() Platform.gameplay.usePlowCounter = false end), nil)
+end)

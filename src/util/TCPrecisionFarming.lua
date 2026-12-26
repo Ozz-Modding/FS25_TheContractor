@@ -25,6 +25,12 @@
 -- be wrapped at loadMap (vehicle types have their own copies of
 -- registered functions, not of listeners). Every machine runs it from its
 -- own synced job data, as TCFieldAccess does. Nothing happens without PF.
+--
+-- PF's sprayer only turns that mission into its own isDoingMissionWork
+-- (what getIsPrecisionSprayingRequired and the usage read) while the local
+-- player's driving it (ExtendedSprayer.onUpdateTick), so a hired worker's
+-- sprayer, or on a server another player's, went on by the nitrogen map.
+-- afterSprayerUpdate sets it for those.
 
 TCPrecisionFarming = {}
 
@@ -37,6 +43,34 @@ TCPrecisionFarming.JOB_MISSION = { isTheContractorJob = true }
 function TCPrecisionFarming.getStatisticClass()
     local env = TheContractorDrivers.getModEnv(TCPrecisionFarming.MOD_NAME)
     return env ~= nil and env.PrecisionFarmingStatistic or nil
+end
+
+-- PF's sprayer specialization class, or nil without PF.
+function TCPrecisionFarming.getSprayerClass()
+    local env = TheContractorDrivers.getModEnv(TCPrecisionFarming.MOD_NAME)
+    return env ~= nil and env.ExtendedSprayer or nil
+end
+
+-- After PF's sprayer tick, where PF hasn't set isDoingMissionWork itself
+-- (the local player isn't driving): contract work on a job site, and PF's
+-- own answer for no mission once the machine's off it.
+function TCPrecisionFarming.afterSprayerUpdate(vehicle, spec)
+    if spec == nil or vehicle.getPFStatisticInfo == nil then
+        return
+    end
+    if vehicle.isActiveForInputIgnoreSelectionIgnoreAI then
+        spec.tcMissionWork = nil
+        return
+    end
+    local _, _, _, _, mission = vehicle:getPFStatisticInfo()
+    if mission == TCPrecisionFarming.JOB_MISSION then
+        spec.isDoingMissionWork = true
+        spec.tcMissionWork = true
+    elseif spec.tcMissionWork then
+        spec.isDoingMissionWork = mission ~= nil or
+            (spec.sprayAmountAutoMode and spec.nApplyAutoModeFruitTypeRequiresDefaultMode) == true
+        spec.tcMissionWork = nil
+    end
 end
 
 -- After PF's tick: when it has just looked its mission up (it does every
@@ -101,8 +135,23 @@ function TCPrecisionFarming.updateFieldState(field)
     sample(x, z)
 end
 
--- Once per game session (flagged on PF's class).
+local function installSprayerHook()
+    local class = TCPrecisionFarming.getSprayerClass()
+    if class == nil or class.tcMissionWorkHookInstalled or class.onUpdateTick == nil or
+        class.SPEC_TABLE_NAME == nil then
+        return
+    end
+    local original = class.onUpdateTick
+    class.onUpdateTick = function(vehicle, ...)
+        original(vehicle, ...)
+        TCPrecisionFarming.afterSprayerUpdate(vehicle, vehicle[class.SPEC_TABLE_NAME])
+    end
+    class.tcMissionWorkHookInstalled = true
+end
+
+-- Once per game session (flagged on PF's classes).
 function TCPrecisionFarming.install()
+    installSprayerHook()
     local class = TCPrecisionFarming.getStatisticClass()
     if class == nil or class.tcJobMissionHookInstalled or class.onUpdateTick == nil or
         class.SPEC_TABLE_NAME == nil then

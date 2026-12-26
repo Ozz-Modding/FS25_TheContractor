@@ -74,6 +74,54 @@ test("a vanilla contract's mission is left alone", function()
     assertEquals(vehicle[SPEC].mission, contract)
 end)
 
+-- PF only sets a sprayer's isDoingMissionWork while the local player's
+-- driving it, so a hired worker's is ours to set.
+local function addSprayer(mission)
+    local sprayer = { mission = mission, spec = { isDoingMissionWork = false } }
+    function sprayer:getPFStatisticInfo() return nil, true, 1, true, self.mission end
+    return sprayer
+end
+
+test("a hired worker's sprayer does contract work on a job site, and PF's own off it", function()
+    setup(true)
+    local sprayer = addSprayer(TCPrecisionFarming.JOB_MISSION)
+    TCPrecisionFarming.afterSprayerUpdate(sprayer, sprayer.spec)
+    assertEquals(sprayer.spec.isDoingMissionWork, true)
+
+    sprayer.mission = nil
+    TCPrecisionFarming.afterSprayerUpdate(sprayer, sprayer.spec)
+    assertEquals(sprayer.spec.isDoingMissionWork, false)
+
+    -- Off a job site from the start, PF's answer's never touched.
+    local other = addSprayer(nil)
+    other.spec.isDoingMissionWork = true
+    TCPrecisionFarming.afterSprayerUpdate(other, other.spec)
+    assertEquals(other.spec.isDoingMissionWork, true)
+end)
+
+test("a sprayer the local player's driving is left to PF", function()
+    setup(true)
+    local sprayer = addSprayer(TCPrecisionFarming.JOB_MISSION)
+    sprayer.isActiveForInputIgnoreSelectionIgnoreAI = true
+    TCPrecisionFarming.afterSprayerUpdate(sprayer, sprayer.spec)
+    assertEquals(sprayer.spec.isDoingMissionWork, false)
+end)
+
+test("the sprayer hook runs after PF's own tick, installed once", function()
+    setup(true)
+    local class = { SPEC_TABLE_NAME = "spec" }
+    class.onUpdateTick = function(vehicle) vehicle.ticked = true end
+    TheContractorDrivers.getModEnv = function() return { ExtendedSprayer = class } end
+    TCPrecisionFarming.install()
+    local wrapped = class.onUpdateTick
+    TCPrecisionFarming.install()
+    assertEquals(class.onUpdateTick, wrapped)
+    local sprayer = addSprayer(TCPrecisionFarming.JOB_MISSION)
+    class.onUpdateTick(sprayer)
+    assertEquals(sprayer.ticked, true)
+    assertEquals(sprayer.spec.isDoingMissionWork, true)
+end)
+
 test("installed once, and not at all without PF", function()
     local class = setup(true)
     local wrapped = class.onUpdateTick

@@ -1203,12 +1203,49 @@ local function getJobCrop(job)
     return fruitTypeIndex, fruitType
 end
 
+-- The plough level a harvest leaves the field at, or nil when it leaves it
+-- alone. Cutting a crop that packs the soil (increasesSoilDensity: maize,
+-- root crops, ...) takes one level off wherever it's cut (FSDensityMapUtil.
+-- cutFruitArea), so the strips the harvest missed still read as ploughed.
+-- The field's sampled level, less the one still to come off when the sample
+-- is a missed strip, and never above what a cut from the top level leaves
+-- (0 on the base game's maps, whose top level is 1, wherever the sample
+-- lands). Set over the whole field with no filter: writes filtered to the
+-- missed strips haven't landed in game (208's Outcome).
+function TCFieldPreparation.getHarvestedPlowLevel(job)
+    local _, fruitType = getJobCrop(job)
+    local missionInfo = g_currentMission.missionInfo
+    if fruitType == nil or not fruitType.increasesSoilDensity or
+        missionInfo == nil or not missionInfo.plowingRequiredEnabled or
+        Platform == nil or Platform.gameplay == nil or not Platform.gameplay.usePlowCounter or
+        FieldDensityMap.PLOW_LEVEL == nil then
+        return nil
+    end
+    local plowMax = g_currentMission.fieldGroundSystem:getMaxValue(FieldDensityMap.PLOW_LEVEL)
+    if plowMax == nil then
+        return nil
+    end
+    local level = plowMax - 1
+    local field = g_fieldManager:getFieldById(job.fieldId)
+    local fieldState = field ~= nil and field.getFieldState ~= nil and field:getFieldState() or nil
+    if fieldState ~= nil and fieldState.isValid and fieldState.plowLevel ~= nil then
+        local isMissedStrip = fieldState.fruitTypeIndex == fruitType.index and
+            not fruitType:getIsCut(fieldState.growthState)
+        level = math.min(level, fieldState.plowLevel - (isMissedStrip and 1 or 0))
+    end
+    return math.max(level, 0)
+end
+
 local function finishCutCrop(task, job)
     local fruitTypeIndex, fruitType = getJobCrop(job)
     if fruitType == nil or fruitType.cutState == nil then
         return false
     end
     task:setFruit(fruitTypeIndex, fruitType.cutState)
+    local plowLevel = TCFieldPreparation.getHarvestedPlowLevel(job)
+    if plowLevel ~= nil then
+        task:setPlowLevel(plowLevel)
+    end
     return true
 end
 
