@@ -610,13 +610,16 @@ function TCJobSupplies.areTanksFilled(jobDef, vehicles, job)
 end
 
 -- What to fill an empty tank with: whatever was in it last, if that's one
--- of its products and the farm has some, else the product the farm has
--- most of.
+-- of its products and the farm has enough to fill it, else the product the
+-- farm has most of (a trickle of slurry never beats a full digestate store).
 local function pickFillType(farmId, tank)
     local lastFillType = tank.vehicle:getFillUnitLastValidFillType(tank.fillUnitIndex)
-    if lastFillType ~= nil and hasFillType(tank.fillTypes, lastFillType) and
-        TCJobSupplies.getFarmStock(farmId, lastFillType) > 0 then
-        return lastFillType
+    if lastFillType ~= nil and hasFillType(tank.fillTypes, lastFillType) then
+        local stock = TCJobSupplies.getFarmStock(farmId, lastFillType)
+        local free = tank.vehicle:getFillUnitFreeCapacity(tank.fillUnitIndex, lastFillType, farmId) or 0
+        if stock > 0 and stock >= free then
+            return lastFillType
+        end
     end
 
     local best, bestStock = nil, 0

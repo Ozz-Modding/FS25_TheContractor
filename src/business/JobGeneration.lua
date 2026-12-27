@@ -263,7 +263,7 @@ TheContractorJobGeneration.JOB_TYPES = {
         playerOnly = true, noEquipment = true, deliversBales = true, deliveryOnly = true, reputationPerHa = 5.1,
         skill = "haulage" },
     fertilize = { implementSpec = "spec_sprayer", vanillaMission = FertilizeMission, startState = "sprayLevel",
-        supplyFillTypeNames = { "FERTILIZER", "LIQUIDFERTILIZER", "MANURE", "LIQUIDMANURE" },
+        supplyFillTypeNames = { "FERTILIZER", "LIQUIDFERTILIZER", "MANURE", "LIQUIDMANURE", "DIGESTATE" },
         modSupplyFillTypeNames = TheContractorJobGeneration.SOIL_FERTILIZER_PRODUCTS.fertilize, seasonRule = "noWinter",
         spreads = true, rewardPerHa = 1500, reputationPerHa = 5.1, skill = "cropCare", ownFieldRule = "fertilize",
         offerWithinMonth = true,

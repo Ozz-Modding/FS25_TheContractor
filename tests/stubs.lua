@@ -27,6 +27,7 @@ stubs.FILL_TYPES = {
     { name = "POTATO", title = "Potatoes" },
     { name = "BALENET", title = "Bale net", unitShort = "pcs" },
     { name = "WHEAT", title = "Wheat" },
+    { name = "DIGESTATE", title = "Digestate" },
 }
 
 -- The mod's real English texts, so a missing key fails the test.

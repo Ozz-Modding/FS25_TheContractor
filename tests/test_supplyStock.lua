@@ -8,7 +8,7 @@ local function setup()
     fakes.installContractor(world)
     TheContractorJobGeneration.JOB_TYPES = {
         fertilize = { implementSpec = "spec_sprayer",
-            supplyFillTypeNames = { "FERTILIZER", "LIQUIDFERTILIZER", "MANURE", "LIQUIDMANURE" } },
+            supplyFillTypeNames = { "FERTILIZER", "LIQUIDFERTILIZER", "MANURE", "LIQUIDMANURE", "DIGESTATE" } },
         herbicide = { implementSpec = "spec_sprayer", supplyFillTypeNames = { "HERBICIDE" } },
         -- A product the game doesn't know is just skipped.
         lime = { implementSpec = "spec_sprayer", supplyFillTypeNames = { "NOT_A_FILLTYPE" } },
@@ -47,7 +47,7 @@ test("the supplies are what jobs draw: diesel, seed, job products, then consumab
     otherPlanter.spec_sowingMachine = { seedFillType = FillType.WHEAT }
 
     assertEquals(names(TCSupplyStock.getSupplyFillTypes(1)),
-        "DIESEL,SEEDS,POTATO,FERTILIZER,LIQUIDFERTILIZER,MANURE,LIQUIDMANURE,HERBICIDE,BALENET")
+        "DIESEL,SEEDS,POTATO,FERTILIZER,LIQUIDFERTILIZER,MANURE,LIQUIDMANURE,DIGESTATE,HERBICIDE,BALENET")
 end)
 
 test("a supply the farm has none of still gets a row", function()
@@ -228,7 +228,7 @@ test("with FS25_RedDiesel: red diesel is listed after diesel", function()
     local world = setup()
     world:addFillType("RED_DIESEL", "Red diesel")
     assertEquals(names(TCSupplyStock.getSupplyFillTypes(1)),
-        "DIESEL,RED_DIESEL,SEEDS,FERTILIZER,LIQUIDFERTILIZER,MANURE,LIQUIDMANURE,HERBICIDE")
+        "DIESEL,RED_DIESEL,SEEDS,FERTILIZER,LIQUIDFERTILIZER,MANURE,LIQUIDMANURE,DIGESTATE,HERBICIDE")
 end)
 
 test("with FS25_SoilFertilizer: the mod's products only show while the farm has some or a job's held for one",
@@ -239,7 +239,7 @@ test("with FS25_SoilFertilizer: the mod's products only show while the farm has 
         local an = world:addFillType("AN", "Ammonium nitrate")
         TheContractorJobGeneration.JOB_TYPES.fertilize.modSupplyFillTypeNames = { "UAN32", "UREA", "AN" }
         assertEquals(names(TCSupplyStock.getSupplyFillTypes(1)),
-            "DIESEL,SEEDS,FERTILIZER,LIQUIDFERTILIZER,MANURE,LIQUIDMANURE,UAN32,UREA,AN,HERBICIDE", "all supplies")
+            "DIESEL,SEEDS,FERTILIZER,LIQUIDFERTILIZER,MANURE,LIQUIDMANURE,DIGESTATE,UAN32,UREA,AN,HERBICIDE", "all supplies")
 
         world:addVehicle({ name = "UAN tank", isPallet = true,
             fillUnits = { { capacity = 1000, level = 800, fillType = uan } } })

@@ -439,3 +439,31 @@ test("every tank has to hold something for the tanks to count as filled", functi
     assertTrue(not TCJobSupplies.areTanksFilled(jobDef,
         { addSeeder(world, 1270, FillType.SEEDS), addSeeder(world, 0) }), "one empty")
 end)
+
+-- An empty slurry tanker that last held slurry, on a job taking slurry or
+-- digestate, with this much of each in stock. Returns what it's filled with.
+local function fillEmptyTanker(slurry, digestate)
+    local world = setup()
+    addSoilFertilizerJobType(world)
+    fakes.JOB_TYPES.fertilize.supplyFillTypeNames = { "LIQUIDMANURE", "DIGESTATE" }
+    local tanker = addSprayer(world, 0, FillType.LIQUIDMANURE, { FillType.LIQUIDMANURE, FillType.DIGESTATE })
+    world:addStorage({ levels = { [FillType.LIQUIDMANURE] = slurry, [FillType.DIGESTATE] = digestate } })
+    local job = world:addJob({ jobType = "fertilize", vehicles = { tanker } })
+
+    local loaded, status = TCJobSupplies.topUp(job)
+
+    assertEquals(status, nil, "status")
+    return tanker.fillUnits[1].fillType, loaded
+end
+
+test("an empty tank keeps to its last product only while there's enough to fill it", function()
+    local fillType, loaded = fillEmptyTanker(86, 278000)
+    assertEquals(fillType, FillType.DIGESTATE, "a trickle of slurry")
+    assertEquals(loaded, 1000, "filled up")
+
+    assertEquals(fillEmptyTanker(1000, 278000), FillType.LIQUIDMANURE, "a tankful of slurry")
+
+    fillType, loaded = fillEmptyTanker(86, 20)
+    assertEquals(fillType, FillType.LIQUIDMANURE, "short of both, the most there is")
+    assertEquals(loaded, 86, "all of it")
+end)
