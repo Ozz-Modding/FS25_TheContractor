@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
 <!--
-    183 yard machine bay, 8 m x 13.5 m: where a farmer's machine or trailer comes
-    out in their yard, ahead of the yard's standing spots
+    183 yard machine bay: where a farmer's machine or trailer comes out in
+    their yard, ahead of the yard's standing spots
     (src/placeables/PlaceableTCYardBay.lua, src/util/TCYardBays.lua). Only
     placeable whole on a yard no player owns, any number, by the host or an
-    admin. A marker only: the harvester parking slot's i3d (062). Its stripes show with the parking
-    slots. Machines face from the start edge towards the height node.
+    admin. Placed at 5 m x 11 m and sized by its sides like a zone
+    (src/brush/TCZoneBrush.lua). A marker only: its outline is drawn by
+    TCZoneOutlines. Machines face from the start edge towards the height node.
 -->
 <placeable type="FS25_TheContractor.tcYardBay">
     <storeData>
@@ -25,14 +26,14 @@
         <showInStore>true</showInStore>
 
         <brush>
-            <type>placeable</type>
+            <type>FS25_TheContractor.tcZone</type>
             <category>buildings</category>
             <tab>contractor</tab>
         </brush>
     </storeData>
 
     <base>
-        <filename>i3d/parkingSlotHarvester.i3d</filename>
+        <filename>i3d/yardBay.i3d</filename>
         <canBeRenamed>false</canBeRenamed>
         <boughtWithFarmland>false</boughtWithFarmland>
     </base>
@@ -46,16 +47,13 @@
         </sounds>
     </placement>
 
-    <yardBay startNode="areaStart" widthNode="areaWidth" heightNode="areaHeight" visualsNode="visuals" />
+    <yardBay startNode="areaStart" widthNode="areaWidth" heightNode="areaHeight" />
 
     <i3dMappings>
-        <i3dMapping id="yardBay" node="0>" />
         <i3dMapping id="areaStart" node="0>0" />
         <i3dMapping id="areaWidth" node="0>1" />
         <i3dMapping id="areaHeight" node="0>2" />
-        <i3dMapping id="testAreaStart" node="0>3|0" />
-        <i3dMapping id="testAreaEnd" node="0>3|0|0" />
-        <i3dMapping id="pickCollision" node="0>4" />
-        <i3dMapping id="visuals" node="0>5" />
+        <i3dMapping id="testAreaStart" node="0>3" />
+        <i3dMapping id="testAreaEnd" node="0>3|0" />
     </i3dMappings>
 </placeable>

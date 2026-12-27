@@ -594,26 +594,20 @@ test("Shift+R sets up the nearest of the spot, slot and zone the player's at", f
     world:load("src/util/TCCustomizePrompt.lua")
     local K = TCCustomizePrompt.KIND
     assertEquals(TCCustomizePrompt.pickTarget({}), nil)
-    local picked = TCCustomizePrompt.pickTarget({ { kind = K.SLOT, object = {}, distance = 4 },
+    local picked = TCCustomizePrompt.pickTarget({ { kind = K.ZONE, object = {}, distance = 4 },
         { kind = K.SPOT, object = {}, distance = 1.5 }, { kind = K.ZONE, object = {}, distance = 6 } })
     assertEquals(picked.kind, K.SPOT)
 
-    local spot, slot, zone = {}, {}, {}
-    world.found = { spot = spot, slot = slot }
+    local spot, zone = {}, {}
+    world.found = { spot = spot, zone = zone }
     TCStandingSpotActivatable = {
         getOwnSpotNear = function() return world.found.spot end,
         getStandDistance = function() return 1 end,
     }
-    TCParkingSlotActivatable = {
-        getOwnSlotAt = function() return world.found.slot end,
-        getMiddleDistance = function() return 3 end,
-    }
-    TheContractorRepairContracts = {}
-    TCRepairZoneActivatable = { getOwnZoneAt = function() return world.found.zone end }
-    PlaceableTCRepairZone = { getArea = function() return {} end, getAreaCentre = function() return 0, 0.5 end }
-    assertTrue(TCCustomizePrompt.getTarget(0, 0).object == spot, "the spot's nearer than the slot's middle")
-    world.found = { slot = slot, zone = zone }
-    assertTrue(TCCustomizePrompt.getTarget(0, 0).object == zone, "the zone's middle is nearer")
+    TCZoneSetup = { getOwnZoneAt = function() return world.found.zone, 3 end }
+    assertTrue(TCCustomizePrompt.getTarget(0, 0).object == spot, "the spot's nearer than the zone's middle")
+    world.found = { zone = zone }
+    assertTrue(TCCustomizePrompt.getTarget(0, 0).object == zone, "only the zone")
     world.found = {}
     assertEquals(TCCustomizePrompt.getTarget(0, 0), nil)
 end)

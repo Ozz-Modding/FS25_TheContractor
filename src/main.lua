@@ -38,10 +38,16 @@ source(TheContractor.dir .. "src/util/TCJobSiteSetup.lua")
 source(TheContractor.dir .. "src/util/TCHitchExplain.lua")
 source(TheContractor.dir .. "src/util/TCJobReport.lua")
 source(TheContractor.dir .. "src/util/TCFolding.lua")
+-- Before TCParking: what a zone (258, PlaceableTCZone) is, by its role.
+source(TheContractor.dir .. "src/placeables/PlaceableTCParkingSlot.lua")
+source(TheContractor.dir .. "src/placeables/PlaceableTCRepairZone.lua")
 source(TheContractor.dir .. "src/util/TCParking.lua")
+source(TheContractor.dir .. "src/util/TCZoneOutlines.lua")
 source(TheContractor.dir .. "src/util/TCYardBays.lua")
 source(TheContractor.dir .. "src/util/TCParkingSlotFilter.lua")
-source(TheContractor.dir .. "src/util/TCParkingSlotActivatable.lua")
+source(TheContractor.dir .. "src/util/TCZoneSetup.lua")
+source(TheContractor.dir .. "src/util/TCZonePort.lua")
+source(TheContractor.dir .. "src/util/TCConstructionOrder.lua")
 source(TheContractor.dir .. "src/util/TCTippedTrailerActivatable.lua")
 source(TheContractor.dir .. "src/util/TCAuctionLotActivatable.lua")
 source(TheContractor.dir .. "src/util/TCHaulage.lua")
@@ -57,9 +63,8 @@ source(TheContractor.dir .. "src/util/TCADSRepairContracts.lua")
 source(TheContractor.dir .. "src/util/TCRepairChecklist.lua")
 source(TheContractor.dir .. "src/util/TCADSUsedLots.lua")
 source(TheContractor.dir .. "src/util/TCServiceVehicleMods.lua")
-source(TheContractor.dir .. "src/util/TCRepairZoneActivatable.lua")
 source(TheContractor.dir .. "src/util/TCStandingSpotActivatable.lua")
--- 130: Shift+R sets up spots, slots and zones (after the three above).
+-- 130: Shift+R sets up spots and zones (after TCZoneSetup and the spots').
 source(TheContractor.dir .. "src/util/TCCustomizePrompt.lua")
 source(TheContractor.dir .. "src/util/TCJobConsequences.lua")
 source(TheContractor.dir .. "src/util/TCVehicleCondition.lua")
@@ -83,6 +88,11 @@ source(TheContractor.dir .. "src/util/TCCompanyLogo.lua")
 -- Now, not in loadMap: the signs' store items list signs/ before the map
 -- loads, so the examples have to be there already.
 TCCompanyLogo.createSettingsFolder()
+-- 258: the zone's construction brush, now, as its store item names it. In a
+-- mod the manager puts the mod's name before the type's and class's, and
+-- sources the file itself.
+g_constructionBrushTypeManager:addBrushType("tcZone", "TCZoneBrush", TheContractor.dir .. "src/brush/TCZoneBrush.lua",
+    TheContractor.modName)
 source(TheContractor.dir .. "src/util/TCConsole.lua")
 source(TheContractor.dir .. "src/util/TCWorkerAppearance.lua")
 source(TheContractor.dir .. "src/util/TCFaceAges.lua")
@@ -388,8 +398,7 @@ source(TheContractor.dir .. "src/events/TCParkAllEvent.lua")
 source(TheContractor.dir .. "src/events/TCProtestDelayEvent.lua")
 source(TheContractor.dir .. "src/events/TCBaleWrongStationEvent.lua")
 source(TheContractor.dir .. "src/events/TCCropSiloEvent.lua")
-source(TheContractor.dir .. "src/events/TCParkingSlotFilterEvent.lua")
-source(TheContractor.dir .. "src/events/TCRepairZoneFilterEvent.lua")
+source(TheContractor.dir .. "src/events/TCZoneEvent.lua")
 source(TheContractor.dir .. "src/events/TCStandingSpotFilterEvent.lua")
 source(TheContractor.dir .. "src/events/TCQuoteEvent.lua")
 source(TheContractor.dir .. "src/events/TCRandomEventIncidentEvent.lua")
@@ -695,6 +704,7 @@ function TheContractor:loadMap()
     TCJobHotspots.reset()
     TCJobTag.reset()
     TCVergeGuide.reset()
+    TCZoneOutlines.reset()
     TCJobHud.reset()
     TheContractorRepairContracts.clearCache()
     TheContractorFarmerFleet.clearCatalog()
@@ -718,6 +728,7 @@ function TheContractor:loadMap()
 
     -- 062: parking slots only show in the construction menu.
     TCParking.installConstructionScreenHook()
+    TCConstructionOrder.install()
 
     -- 037: staff-driver hooks - vanilla AI Helper starts always, plus
     -- AutoDrive/Courseplay for whichever of the two is loaded.
@@ -1393,6 +1404,7 @@ function TheContractor:deleteMap()
     TCJobHotspots.reset()
     TCJobTag.reset()
     TCVergeGuide.reset()
+    TCZoneOutlines.reset()
     -- Live jobs' fields on the mission map (it goes with the map).
     TCJobFieldMask.reset()
     -- Player-driven jobs' HUD progress bars.
@@ -1643,6 +1655,8 @@ function TheContractor:update(dt)
     TCJobTag.update(dt)
     -- 222: the verge section to cut nearest the player, to draw.
     TCVergeGuide.update(dt)
+    -- 257: the parking slots', zones' and spots' outlines.
+    TCZoneOutlines.update(dt)
     -- Progress bars for jobs allocated to a player.
     TCJobHud.update(dt)
 end

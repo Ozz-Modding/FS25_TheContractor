@@ -1,22 +1,21 @@
--- Repair zone (100): a placeable marking where customers' machines turn up
--- for repair or a service, built like a parking slot (062): a marker only,
--- owned by whichever farm placed it, with the same start/width/height
--- footprint nodes, terrain-decal visuals and thin pick collision.
+-- Repair zone (100): a zone (258, PlaceableTCZone) with one of the repair
+-- roles, marking where customers' machines turn up for repair or a service. A
+-- repair zone is a placeable with the data below under KEY, which the zone
+-- puts there, with a parking slot's footprint.
 -- TheContractorRepairContracts decides what arrives and when.
 --
--- Bays: the rectangle is split into repairZone#bays equal bays along its
--- width, one customer machine in each. zoneType is "vehicle" (tractors) or
--- "harvester" (self-propelled harvesters), like a parking slot's slotType.
+-- Room: each customer's machine has a space of its own in the zone, a
+-- rectangle its own size ({ x, z, width, length }, its corner from the
+-- zone's root node along the zone's axes, so it stays put when a side's
+-- moved). RepairContracts keeps them on its arrivals, jobs and collections;
+-- findSpace finds the next. getStandardSpaces is only how the zone's size
+-- sets how often customers come, and where a machine's put first: the player
+-- never sees or sets it.
 --
--- Filter: the player can keep a zone for some store categories ("small
--- tractors only"), from TCRepairZoneActivatable's prompt. It uses the
--- parking slot's filter shape (PlaceableTCParkingSlot.newFilter) with no
--- machines in it, since customers' machines aren't the farm's. It's the
--- zone's own state, saved in placeables.xml and streamed with the
--- placeable, like 086's.
---
--- Loaded by the base game's placeable specialization manager (modDesc), not
--- sourced by main.lua.
+-- zoneType is "vehicle" (tractors) or "harvester" (self-propelled
+-- harvesters), like a parking slot's slotType. The filter is a parking
+-- slot's (PlaceableTCParkingSlot.newFilter) with no machines in it, since
+-- customers' machines aren't the farm's.
 
 PlaceableTCRepairZone = {}
 
@@ -27,58 +26,13 @@ PlaceableTCRepairZone.ZONE_TYPE = {
     HARVESTER = "harvester",
 }
 
-function PlaceableTCRepairZone.prerequisitesPresent(specializations)
-    return true
-end
-
-function PlaceableTCRepairZone.registerXMLPaths(schema, basePath)
-    schema:setXMLSpecializationType("TCRepairZone")
-    schema:register(XMLValueType.NODE_INDEX, basePath .. ".repairZone#startNode", "Footprint start node")
-    schema:register(XMLValueType.NODE_INDEX, basePath .. ".repairZone#widthNode", "Footprint width node")
-    schema:register(XMLValueType.NODE_INDEX, basePath .. ".repairZone#heightNode",
-        "Footprint height node (machines face this way)")
-    schema:register(XMLValueType.NODE_INDEX, basePath .. ".repairZone#visualsNode",
-        "Visuals shown in the construction menu and with parking slots")
-    schema:register(XMLValueType.STRING, basePath .. ".repairZone#zoneType",
-        "What the zone takes: 'vehicle' (tractors) or 'harvester'", PlaceableTCRepairZone.ZONE_TYPE.VEHICLE)
-    schema:register(XMLValueType.INT, basePath .. ".repairZone#bays", "Bays across its width, one machine each", 1)
-    schema:setXMLSpecializationType()
-end
-
-function PlaceableTCRepairZone.registerSavegameXMLPaths(schema, basePath)
-    schema:setXMLSpecializationType("TCRepairZone")
-    schema:register(XMLValueType.STRING, basePath .. ".filter.category(?)#name", "Store category the zone takes")
-    schema:setXMLSpecializationType()
-end
-
-function PlaceableTCRepairZone.registerEventListeners(placeableType)
-    SpecializationUtil.registerEventListener(placeableType, "onLoad", PlaceableTCRepairZone)
-    SpecializationUtil.registerEventListener(placeableType, "onReadStream", PlaceableTCRepairZone)
-    SpecializationUtil.registerEventListener(placeableType, "onWriteStream", PlaceableTCRepairZone)
-end
-
-function PlaceableTCRepairZone:onLoad(savegame)
-    local xmlFile = self.xmlFile
-    local data = {
-        startNode = xmlFile:getValue("placeable.repairZone#startNode", nil, self.components, self.i3dMappings),
-        widthNode = xmlFile:getValue("placeable.repairZone#widthNode", nil, self.components, self.i3dMappings),
-        heightNode = xmlFile:getValue("placeable.repairZone#heightNode", nil, self.components, self.i3dMappings),
-        visualsNode = xmlFile:getValue("placeable.repairZone#visualsNode", nil, self.components, self.i3dMappings),
-        zoneType = PlaceableTCRepairZone.ZONE_TYPE.VEHICLE,
-        bays = math.max(1, xmlFile:getValue("placeable.repairZone#bays", 1) or 1),
-        filter = PlaceableTCParkingSlot.newFilter(),
-    }
-    local zoneType = xmlFile:getValue("placeable.repairZone#zoneType")
-    if zoneType == PlaceableTCRepairZone.ZONE_TYPE.HARVESTER then
-        data.zoneType = zoneType
-    elseif zoneType ~= nil and zoneType ~= PlaceableTCRepairZone.ZONE_TYPE.VEHICLE then
-        TCLog.xmlWarning(xmlFile, "Unknown repairZone#zoneType '%s', using 'vehicle'", zoneType)
-    end
-    self[PlaceableTCRepairZone.KEY] = data
-
-    PlaceableTCRepairZone.setVisualsVisible(self, g_currentMission.lastConstructionScreenOpenTime > -1 or
-        TCParking.getShowSlotsSetting())
-end
+-- A standard space's width and length by zone type, in metres.
+PlaceableTCRepairZone.STANDARD_SPACE = {
+    vehicle = { width = 4, length = 9 },
+    harvester = { width = 8, length = 13.5 },
+}
+-- How far apart the places findSpace tries are, in metres.
+PlaceableTCRepairZone.SPACE_STEP = 0.5
 
 function PlaceableTCRepairZone.isZone(object)
     return type(object) == "table" and object[PlaceableTCRepairZone.KEY] ~= nil
@@ -89,46 +43,137 @@ function PlaceableTCRepairZone.getZoneType(placeable)
     return data ~= nil and data.zoneType or PlaceableTCRepairZone.ZONE_TYPE.VEHICLE
 end
 
-function PlaceableTCRepairZone.getBayCount(placeable)
-    local data = placeable[PlaceableTCRepairZone.KEY]
-    return data ~= nil and data.bays or 1
-end
-
-function PlaceableTCRepairZone.setVisualsVisible(placeable, isVisible)
-    local data = placeable[PlaceableTCRepairZone.KEY]
-    if data ~= nil and data.visualsNode ~= nil and entityExists(data.visualsNode) then
-        setVisibility(data.visualsNode, isVisible)
-    end
-end
-
 -- The whole zone's rectangle (PlaceableTCParkingSlot.getAreaFromNodes'
 -- shape), or nil.
 function PlaceableTCRepairZone.getArea(placeable)
     return PlaceableTCParkingSlot.getAreaFromNodes(placeable[PlaceableTCRepairZone.KEY])
 end
 
--- Bay `index`'s rectangle, from the zone's: one equal share of its width,
--- the full length. nil for a bay it hasn't got.
-function PlaceableTCRepairZone.getBayAreaFrom(area, bays, index)
-    if area == nil or index < 1 or index > bays then
+-- Room --------------------------------------------------------------------------
+
+-- Where the zone's start corner is from its root node, along its axes.
+local function getCorner(placeable)
+    local bounds = placeable[PlaceableTCRepairZone.KEY].bounds
+    if bounds == nil then
+        return 0, 0
+    end
+    return bounds.minX, bounds.minZ
+end
+
+-- A space's rectangle in the world, or nil.
+function PlaceableTCRepairZone.getSpaceArea(placeable, space)
+    local area = PlaceableTCRepairZone.getArea(placeable)
+    if area == nil or space == nil then
         return nil
     end
-    local bayWidth = area.width / bays
+    local cornerX, cornerZ = getCorner(placeable)
+    local u, v = space.x - cornerX, space.z - cornerZ
     return {
-        x = area.x + area.uX * bayWidth * (index - 1),
-        z = area.z + area.uZ * bayWidth * (index - 1),
+        x = area.x + area.uX * u + area.vX * v,
+        z = area.z + area.uZ * u + area.vZ * v,
         uX = area.uX,
         uZ = area.uZ,
         vX = area.vX,
         vZ = area.vZ,
-        width = bayWidth,
-        length = area.length,
+        width = space.width,
+        length = space.length,
     }
 end
 
-function PlaceableTCRepairZone.getBayArea(placeable, index)
-    return PlaceableTCRepairZone.getBayAreaFrom(PlaceableTCRepairZone.getArea(placeable),
-        PlaceableTCRepairZone.getBayCount(placeable), index)
+-- The standard spaces the zone's divided into, along its width and then its
+-- length. Always one, however small the zone.
+function PlaceableTCRepairZone.getStandardSpaces(placeable)
+    local area = PlaceableTCRepairZone.getArea(placeable)
+    if area == nil then
+        return {}
+    end
+    local standard = PlaceableTCRepairZone.STANDARD_SPACE[PlaceableTCRepairZone.getZoneType(placeable)]
+    local columns = math.max(1, math.floor(area.width / standard.width + 0.001))
+    local rows = math.max(1, math.floor(area.length / standard.length + 0.001))
+    local width, length = area.width / columns, area.length / rows
+    local cornerX, cornerZ = getCorner(placeable)
+    local spaces = {}
+    for row = 1, rows do
+        for column = 1, columns do
+            table.insert(spaces, { x = cornerX + (column - 1) * width, z = cornerZ + (row - 1) * length,
+                width = width, length = length })
+        end
+    end
+    return spaces
+end
+
+local function overlaps(a, b)
+    local hair = 0.001
+    return a.x + a.width > b.x + hair and b.x + b.width > a.x + hair and a.z + a.length > b.z + hair and
+        b.z + b.length > a.z + hair
+end
+
+local function isFree(space, taken)
+    for _, other in ipairs(taken) do
+        if overlaps(space, other) then
+            return false
+        end
+    end
+    return true
+end
+
+-- A space width by length clear of the taken ones, or nil: in the middle of
+-- a standard one if it fits, else the first place there's room.
+function PlaceableTCRepairZone.findSpace(placeable, width, length, taken)
+    local area = PlaceableTCRepairZone.getArea(placeable)
+    if area == nil or width > area.width or length > area.length then
+        return nil
+    end
+    for _, standard in ipairs(PlaceableTCRepairZone.getStandardSpaces(placeable)) do
+        if width <= standard.width + 0.001 and length <= standard.length + 0.001 then
+            local space = { x = standard.x + (standard.width - width) * 0.5,
+                z = standard.z + (standard.length - length) * 0.5, width = width, length = length }
+            if isFree(space, taken) then
+                return space
+            end
+        end
+    end
+    local cornerX, cornerZ = getCorner(placeable)
+    local step = PlaceableTCRepairZone.SPACE_STEP
+    for row = 0, math.floor((area.length - length) / step) do
+        for column = 0, math.floor((area.width - width) / step) do
+            local space = { x = cornerX + column * step, z = cornerZ + row * step, width = width, length = length }
+            if isFree(space, taken) then
+                return space
+            end
+        end
+    end
+    return nil
+end
+
+-- Whether a space is all inside the zone's bounds.
+function PlaceableTCRepairZone.isSpaceInside(space, bounds)
+    local hair = 0.02
+    return space.x >= bounds.minX - hair and space.x + space.width <= bounds.maxX + hair and
+        space.z >= bounds.minZ - hair and space.z + space.length <= bounds.maxZ + hair
+end
+
+-- To and from TheContractor.xml (the legacy XML API); nil without one.
+function PlaceableTCRepairZone.saveSpace(xmlFile, key, space)
+    if space ~= nil then
+        setXMLFloat(xmlFile, key .. ".space#x", space.x)
+        setXMLFloat(xmlFile, key .. ".space#z", space.z)
+        setXMLFloat(xmlFile, key .. ".space#width", space.width)
+        setXMLFloat(xmlFile, key .. ".space#length", space.length)
+    end
+end
+
+function PlaceableTCRepairZone.loadSpace(xmlFile, key)
+    local space = {
+        x = getXMLFloat(xmlFile, key .. ".space#x"),
+        z = getXMLFloat(xmlFile, key .. ".space#z"),
+        width = getXMLFloat(xmlFile, key .. ".space#width"),
+        length = getXMLFloat(xmlFile, key .. ".space#length"),
+    }
+    if space.x == nil or space.z == nil or space.width == nil or space.length == nil then
+        return nil
+    end
+    return space
 end
 
 -- The middle of a rectangle: x, z.
@@ -144,15 +189,6 @@ function PlaceableTCRepairZone.getFilter(placeable)
     return data ~= nil and data.filter or PlaceableTCParkingSlot.newFilter()
 end
 
--- Every machine, from TCRepairZoneFilterEvent (and a joining client's
--- stream). Categories only.
-function PlaceableTCRepairZone.setFilter(placeable, filter)
-    local data = placeable[PlaceableTCRepairZone.KEY]
-    if data ~= nil then
-        data.filter = PlaceableTCParkingSlot.newFilter(filter.categories)
-    end
-end
-
 -- Whether the zone takes a store category (an unfiltered zone takes any).
 function PlaceableTCRepairZone.takesCategory(placeable, categoryName)
     local filter = PlaceableTCRepairZone.getFilter(placeable)
@@ -160,41 +196,4 @@ function PlaceableTCRepairZone.takesCategory(placeable, categoryName)
         return true
     end
     return categoryName ~= nil and filter.categorySet[categoryName] == true
-end
-
-function PlaceableTCRepairZone:onWriteStream(streamId, connection)
-    PlaceableTCParkingSlot.writeFilter(streamId, PlaceableTCRepairZone.getFilter(self))
-end
-
-function PlaceableTCRepairZone:onReadStream(streamId, connection)
-    PlaceableTCRepairZone.setFilter(self, PlaceableTCParkingSlot.readFilter(streamId))
-end
-
--- Vanilla's placeable save (placeables.xml, vanilla's XMLFile object).
-function PlaceableTCRepairZone:saveToXMLFile(xmlFile, key, usedModNames)
-    local data = self[PlaceableTCRepairZone.KEY]
-    if data == nil then
-        return
-    end
-    for i, name in ipairs(data.filter.categories) do
-        xmlFile:setString(string.format("%s.filter.category(%d)#name", key, i - 1), name)
-    end
-end
-
-function PlaceableTCRepairZone:loadFromXMLFile(xmlFile, key)
-    local data = self[PlaceableTCRepairZone.KEY]
-    if data == nil then
-        return
-    end
-    local categories = {}
-    local index = 0
-    while true do
-        local name = xmlFile:getString(string.format("%s.filter.category(%d)#name", key, index))
-        if name == nil then
-            break
-        end
-        table.insert(categories, name)
-        index = index + 1
-    end
-    data.filter = PlaceableTCParkingSlot.newFilter(categories)
 end

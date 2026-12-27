@@ -471,6 +471,34 @@
         <textAlignment value="center" />
         <textColor value="$preset_colorWhite_50" />
     </Profile>
+    <!-- Its zone's use (258): one tall list item, the use, what it means and
+         the key that changes it. -->
+    <Profile name="tc_zoneChoiceBox" extends="emptyPanel" with="anchorTopCenter">
+        <size value="940px 700px" />
+    </Profile>
+    <Profile name="tc_zoneRoleItem" extends="tc_tableListItem" with="anchorTopStretchingX">
+        <height value="88px"/>
+    </Profile>
+    <Profile name="tc_zoneRoleTitle" extends="fs25_textDefault" with="anchorTopLeft">
+        <textSize value="19px"/>
+        <textBold value="true"/>
+        <textColor value="$preset_fs25_colorMainLight"/>
+        <textSelectedColor value="1 1 1 1"/>
+        <textAlignment value="left"/>
+        <textVerticalAlignment value="middle"/>
+    </Profile>
+    <Profile name="tc_zoneRoleKey" extends="tc_zoneRoleTitle" with="anchorTopLeft">
+        <textSize value="15px"/>
+        <textBold value="false"/>
+        <textAlignment value="right"/>
+    </Profile>
+    <Profile name="tc_zoneRoleText" extends="fs25_dialogText" with="anchorTopLeft">
+        <textSize value="15px"/>
+        <textColor value="0.75 0.75 0.75 1"/>
+        <textSelectedColor value="1 1 1 1"/>
+        <textAlignment value="left"/>
+        <textVerticalAlignment value="top"/>
+    </Profile>
     <!-- The dev dialog (tcDebug dev, TCDevDialog): one container per page,
          its children anchorTopCenter like the dialog's own. -->
     <Profile name="tc_devPage" extends="emptyPanel" with="anchorTopCenter">

@@ -216,7 +216,6 @@ local function setup(def)
     world:load("src/business/CropSpill.lua")
     world:load("src/business/RepairContracts.lua")
     world:load("src/business/FarmerFleet.lua")
-    world:load("src/util/TCRepairZoneActivatable.lua")
 
     TCADSRepairContracts.getEnv = function() return world.adsEnv end
     TCADSRepairContracts.detect()
@@ -224,7 +223,7 @@ local function setup(def)
     tc.Jobs = TheContractorJobs.new()
     tc.RepairContracts = TheContractorRepairContracts.new()
 
-    -- A repair zone: a 12 m x 9 m rectangle of 3 bays at the origin, its arrow
+    -- A repair zone: a 12 m x 9 m rectangle (three standard spaces) at the origin, its arrow
     -- along +z.
     function world:addZone(zoneDef)
         zoneDef = zoneDef or {}
@@ -236,7 +235,6 @@ local function setup(def)
                 widthNode = { x = zoneDef.width or 12, z = 0 },
                 heightNode = { x = 0, z = zoneDef.length or 9 },
                 zoneType = zoneDef.zoneType or PlaceableTCRepairZone.ZONE_TYPE.VEHICLE,
-                bays = zoneDef.bays or 3,
                 filter = PlaceableTCParkingSlot.newFilter(zoneDef.categories),
             },
         }
@@ -331,7 +329,7 @@ end
 -- A ready-made offer: a zone, an arrival placed and loaded, the job.
 local function makeOffer(world, tc)
     local zone = world:addZone()
-    tc.RepairContracts:queueArrival(1, zone, 1, ADS_KIND.REPAIR, 2)
+    tc.RepairContracts:queueArrival(1, zone, ADS_KIND.REPAIR, 2)
     tc.RepairContracts:update(TheContractorRepairContracts.PLACE_CHECK_MS)
     local vehicle = world:finishLoad()
     -- The new machine's job (a test may make more than one).
@@ -364,25 +362,85 @@ test("models: ADS's specialization, drivable, a tractor or a harvester by zone t
     assertTrue(not isCandidate({ xmlFilename = "a", categoryName = "TRACTORSM", bundleInfo = {} }, vehicle))
 end)
 
-test("a zone splits into equal bays, and a model has to fit one", function()
+test("a zone gets the models of its type that fit in it", function()
     local world = setup({ models = {
         { xml = "small.xml", category = "TRACTORSS", specs = { AdvancedDamageSystem = true, drivable = true },
             width = 2.5, length = 5 },
         { xml = "wide.xml", category = "TRACTORSL", specs = { AdvancedDamageSystem = true, drivable = true },
             width = 3.8, length = 7 },
+        { xml = "long.xml", category = "TRACTORSL", specs = { AdvancedDamageSystem = true, drivable = true },
+            width = 3, length = 9.2 },
         { xml = "combine.xml", category = "HARVESTERS",
-            specs = { AdvancedDamageSystem = true, drivable = true, combine = true }, width = 3.5, length = 9 },
+            specs = { AdvancedDamageSystem = true, drivable = true, combine = true }, width = 3.5, length = 7 },
     } })
-    local zone = world:addZone()
-    local bay2 = PlaceableTCRepairZone.getBayArea(zone, 2)
-    assertNear(bay2.x, 4, 0.001, "the second bay starts 4 m along")
-    assertNear(bay2.width, 4, 0.001)
-    assertNear(bay2.length, 9, 0.001)
-    assertEquals(PlaceableTCRepairZone.getBayArea(zone, 4), nil, "no fourth bay")
+    local function getNames(zone)
+        local names = {}
+        for _, model in ipairs(g_currentMission.TheContractor.RepairContracts:getModelsForZone(zone)) do
+            table.insert(names, model.xmlFilename)
+        end
+        return table.concat(names, ",")
+    end
+    assertEquals(getNames(world:addZone({ width = 4 })), "small.xml,wide.xml", "3.8 m fits on its own size")
+    assertEquals(getNames(world:addZone({ width = 3.5 })), "small.xml", "too narrow for 3.8 m")
+    assertEquals(getNames(world:addZone({ width = 12 })), "small.xml,wide.xml", "wider zone, but still too short for one")
+end)
 
-    local models = g_currentMission.TheContractor.RepairContracts:getModelsForZone(zone)
-    assertEquals(#models, 1, "the 3.8 m tractor doesn't fit a 4 m bay with clearance; the combine's the wrong type")
-    assertEquals(models[1].xmlFilename, "small.xml")
+local function getPlace(space)
+    return string.format("%g,%g", space.x + space.width * 0.5, space.z + space.length * 0.5)
+end
+
+test("spaces go in the middle of standard ones, then wherever there's room, never on another", function()
+    local world = setup()
+    local zone = world:addZone()
+    assertEquals(#PlaceableTCRepairZone.getStandardSpaces(zone), 3)
+    assertEquals(#PlaceableTCRepairZone.getStandardSpaces(world:addZone({ width = 3, length = 6 })), 1)
+    assertEquals(#PlaceableTCRepairZone.getStandardSpaces(world:addZone({ width = 8, length = 27,
+        zoneType = PlaceableTCRepairZone.ZONE_TYPE.HARVESTER })), 2, "two rows")
+
+    local taken = {}
+    for _, place in ipairs({ "2,4.5", "6,4.5", "10,4.5" }) do
+        local space = PlaceableTCRepairZone.findSpace(zone, 3.5, 6.5, taken)
+        assertEquals(getPlace(space), place)
+        table.insert(taken, space)
+    end
+    assertEquals(PlaceableTCRepairZone.findSpace(zone, 3.5, 6.5, taken), nil, "full")
+
+    -- 5 m is more than a standard space's width.
+    local wide = PlaceableTCRepairZone.findSpace(zone, 5, 6.5, { taken[3] })
+    assertTrue(wide ~= nil and wide.x >= 0 and wide.x + wide.width <= taken[3].x + 0.001)
+    assertEquals(PlaceableTCRepairZone.findSpace(zone, 5, 6.5, { taken[2] }), nil, "no 5 m left either side")
+    assertEquals(PlaceableTCRepairZone.findSpace(zone, 13, 6.5, {}), nil, "wider than the zone")
+end)
+
+test("a machine's space has its clearance, or as much as the zone has room for", function()
+    setup()
+    local model = { width = 3.8, length = 5.5 }
+    local width, length = TheContractorRepairContracts.getSpaceSize(model, { width = 4, length = 8 })
+    assertNear(width, 4, 0.0001)
+    assertNear(length, 6, 0.0001)
+    width = TheContractorRepairContracts.getSpaceSize(model, { width = 12, length = 8 })
+    assertNear(width, 4.3, 0.0001)
+end)
+
+test("a space stays put when a side's moved, and moving one past it is refused", function()
+    local world, tc = setup()
+    local zone = world:addZone()
+    local data = zone[PlaceableTCRepairZone.KEY]
+    data.bounds = { minX = -6, maxX = 6, minZ = -4.5, maxZ = 4.5 }
+    local space = tc.RepairContracts:queueArrival(1, zone, ADS_KIND.REPAIR, 1).space
+    local before = PlaceableTCRepairZone.getSpaceArea(zone, space)
+    -- The start corner 1 m further out.
+    data.startNode, data.heightNode = { x = -1, z = 0 }, { x = -1, z = 9 }
+    data.bounds = { minX = -7, maxX = 6, minZ = -4.5, maxZ = 4.5 }
+    local after = PlaceableTCRepairZone.getSpaceArea(zone, space)
+    assertNear(after.x, before.x, 0.0001)
+    assertNear(after.z, before.z, 0.0001)
+
+    local isInUse = TheContractorRepairContracts.isZoneInUse
+    assertTrue(isInUse(zone))
+    assertTrue(not isInUse(zone, { minX = -6, maxX = 0, minZ = -4.5, maxZ = 4.5 }), "still inside")
+    assertTrue(isInUse(zone, { minX = -3, maxX = 6, minZ = -4.5, maxZ = 4.5 }))
+    assertTrue(not isInUse(world:addZone({ uniqueId = "zone2" })), "another zone's empty")
 end)
 
 test("a zone's filter narrows its models by category", function()
@@ -397,11 +455,9 @@ test("a zone's filter narrows its models by category", function()
     local models = repairContracts:getModelsForZone(zone)
     assertEquals(#models, 1)
     assertEquals(models[1].xmlFilename, "medium.xml")
-    local choices = repairContracts:getCategoryChoices(zone, PlaceableTCRepairZone.getFilter(zone))
+    local choices = repairContracts:getCategoryChoices(PlaceableTCRepairZone.getZoneType(zone),
+        PlaceableTCRepairZone.getArea(zone), PlaceableTCRepairZone.getFilter(zone))
     assertEquals(table.concat(choices, ","), "TRACTORSM,TRACTORSS", "the dialog offers both")
-
-    local sanitised = TCRepairZoneActivatable.sanitise(PlaceableTCParkingSlot.newFilter({ "TRACTORSM", "BOGUS" }))
-    assertEquals(table.concat(sanitised.categories, ","), "TRACTORSM", "the server drops unknown categories")
 end)
 
 test("249: small-scale farming brings a zone no large tractor, unless its filter takes nothing else", function()
@@ -414,10 +470,11 @@ test("249: small-scale farming brings a zone no large tractor, unless its filter
     local repairContracts = g_currentMission.TheContractor.RepairContracts
     local zone = world:addZone({})
     for _ = 1, 30 do
-        assertEquals(repairContracts:queueArrival(1, zone, 1, ADS_KIND.REPAIR, 1).xmlFilename, "small.xml")
+        repairContracts.arrivals = {}
+        assertEquals(repairContracts:queueArrival(1, zone, ADS_KIND.REPAIR, 1).xmlFilename, "small.xml")
     end
-    local largeZone = world:addZone({ categories = { "TRACTORSL" } })
-    assertEquals(repairContracts:queueArrival(1, largeZone, 1, ADS_KIND.REPAIR, 1).xmlFilename, "large.xml")
+    local largeZone = world:addZone({ uniqueId = "zone2", categories = { "TRACTORSL" } })
+    assertEquals(repairContracts:queueArrival(1, largeZone, ADS_KIND.REPAIR, 1).xmlFilename, "large.xml")
 end)
 
 test("severity is 20% 1, 30% 2, 50% 3", function()
@@ -463,7 +520,7 @@ end)
 test("an arrival is placed on the next look at the queue", function()
     local world, tc = setup()
     local zone = world:addZone()
-    tc.RepairContracts:queueArrival(1, zone, 1, ADS_KIND.REPAIR, 1)
+    tc.RepairContracts:queueArrival(1, zone, ADS_KIND.REPAIR, 1)
 
     tc.RepairContracts:update(TheContractorRepairContracts.PLACE_CHECK_MS - 1)
     assertEquals(#world.calls.spawned, 0, "not looked at yet")
@@ -473,24 +530,28 @@ test("an arrival is placed on the next look at the queue", function()
     local data = world.calls.spawned[1]
     assertEquals(data.propertyState, VehiclePropertyState.MISSION)
     assertEquals(data.farmId, 1)
-    assertNear(data.x, 2, 0.001, "centred in bay 1")
+    assertNear(data.x, 2, 0.001, "centred in the first space")
     assertNear(data.z, 4.5, 0.001)
 end)
 
-test("an arrival goes in its own bay", function()
+test("a second arrival goes beside the first", function()
     local world, tc = setup()
     local zone = world:addZone()
-    tc.RepairContracts:queueArrival(1, zone, 2, ADS_KIND.REPAIR, 1)
+    tc.RepairContracts:queueArrival(1, zone, ADS_KIND.REPAIR, 1)
+    tc.RepairContracts:queueArrival(1, zone, ADS_KIND.REPAIR, 1)
+    local first, second = tc.RepairContracts.arrivals[1].space, tc.RepairContracts.arrivals[2].space
+    assertTrue(second.x >= first.x + first.width)
     tc.RepairContracts:update(TheContractorRepairContracts.PLACE_CHECK_MS)
-    assertEquals(#world.calls.spawned, 1)
-    assertNear(world.calls.spawned[1].x, 6, 0.001, "bay 2's centre")
+    world:finishLoad()
+    tc.RepairContracts:update(TheContractorRepairContracts.PLACE_CHECK_MS)
+    assertNear(world.calls.spawned[2].x, 6, 0.001)
 end)
 
-test("a blocked bay waits, and is given up after a few days", function()
+test("a blocked space waits, and is given up after a few days", function()
     local world, tc = setup()
     local zone = world:addZone()
     local repairContracts = tc.RepairContracts
-    repairContracts:queueArrival(1, zone, 1, ADS_KIND.REPAIR, 1)
+    repairContracts:queueArrival(1, zone, ADS_KIND.REPAIR, 1)
     world.bayBlocked = true
     repairContracts:update(TheContractorRepairContracts.PLACE_CHECK_MS)
     assertEquals(#world.calls.spawned, 0)
@@ -506,7 +567,7 @@ test("a model ADS turns down is swapped, and the offer goes up for one it takes"
     world.prepareResults = { false, true }
     local zone = world:addZone()
     local repairContracts = tc.RepairContracts
-    repairContracts:queueArrival(1, zone, 1, ADS_KIND.REPAIR, 2)
+    repairContracts:queueArrival(1, zone, ADS_KIND.REPAIR, 2)
     repairContracts:update(TheContractorRepairContracts.PLACE_CHECK_MS)
     local first = world:finishLoad()
     assertTrue(first.isDeleted, "turned down: deleted")
@@ -524,7 +585,6 @@ test("a model ADS turns down is swapped, and the offer goes up for one it takes"
     assertEquals(job.fieldId, 0)
     assertEquals(job.state, TheContractorJob.STATE.OFFERED)
     assertEquals(job.workshop.vehicleId, second.id)
-    assertEquals(job.workshop.bayIndex, 1)
     assertEquals(job.deadlineDay, world.today + TheContractorRepairContracts.getDueDays(1),
         "due getDueDays' days after today")
     assertEquals(job.workshop.offerExpiresDay, job.deadlineDay - 1, "the offer lapses the day before it's due")
@@ -539,8 +599,9 @@ test("a model ADS turns down is swapped, and the offer goes up for one it takes"
         "214: the customer's numbers, Fair always under their ceiling")
     assertEquals(world.stages[second.id], "inspection", "ADS allows only inspections until it's agreed")
     assertTrue(TheContractorRepairContracts.isContractVehicle(second))
-    assertTrue(repairContracts:isBayTaken("zone1", 1))
-    assertTrue(not repairContracts:isBayTaken("zone1", 2))
+    local taken = repairContracts:getTakenSpaces("zone1")
+    assertEquals(#taken, 1, "its job holds the space")
+    assertTrue(taken[1] == job.workshop.space)
 end)
 
 test("the price is stored without EconomyScale's factor and follows it", function()
@@ -720,7 +781,7 @@ test("the margin settings: 40% in zones, 50% in the field, on the menu only with
     end
 end)
 
-test("the hourly roll only fills free bays", function()
+test("the hourly roll fills a zone by its standard spaces and no more", function()
     local world, tc = setup()
     world:addZone()
     TheContractorRepairContracts.ARRIVAL_CHANCE = 1
@@ -728,7 +789,7 @@ test("the hourly roll only fills free bays", function()
     tc.RepairContracts:onHourChanged()
     assertEquals(#tc.RepairContracts.arrivals, 3)
     tc.RepairContracts:onHourChanged()
-    assertEquals(#tc.RepairContracts.arrivals, 3, "every bay's taken now")
+    assertEquals(#tc.RepairContracts.arrivals, 3, "every space is taken now")
 end)
 
 test("customers only come in ARRIVAL_HOURS, never at the day change", function()
@@ -941,7 +1002,7 @@ test("after loading without ADS, an accepted job ends with no penalty and an off
     local world, tc = setup()
     local job, _, zone = makeOffer(world, tc)
     tc.Jobs:transitionJobState(1, job.id, TheContractorJob.STATE.ACCEPTED)
-    tc.RepairContracts:queueArrival(1, zone, 2, ADS_KIND.REPAIR, 2)
+    tc.RepairContracts:queueArrival(1, zone, ADS_KIND.REPAIR, 2)
     tc.RepairContracts:update(TheContractorRepairContracts.PLACE_CHECK_MS)
     world:finishLoad()
     local offer = nil
@@ -1440,9 +1501,9 @@ test("the queue, collections and claims survive a save", function()
     local world, tc = setup()
     local zone = world:addZone()
     local repairContracts = tc.RepairContracts
-    repairContracts:queueArrival(1, zone, 2, ADS_KIND.MAINTENANCE, 3)
+    repairContracts:queueArrival(1, zone, ADS_KIND.MAINTENANCE, 3)
     table.insert(repairContracts.removals, { farmId = 1, vehicleId = 7, uniqueId = "v7", zoneUniqueId = "zone1",
-        bayIndex = 3, waitMs = 0, collectAfter = 1234.5, jobId = 4, judgeTamper = true })
+        space = { x = 8, z = 0, width = 4, length = 9 }, waitMs = 0, collectAfter = 1234.5, jobId = 4, judgeTamper = true })
     table.insert(repairContracts.pendingClaims, { farmId = 1, jobId = 4, vehicleName = "Fendt", amount = 900,
         notifyDay = 12 })
 
@@ -1453,12 +1514,37 @@ test("the queue, collections and claims survive a save", function()
     assertEquals(#loaded.arrivals, 1)
     assertEquals(loaded.arrivals[1].kind, "maintenance")
     assertEquals(loaded.arrivals[1].severity, 3)
-    assertEquals(loaded.arrivals[1].bayIndex, 2)
+    assertEquals(getPlace(loaded.arrivals[1].space), getPlace(repairContracts.arrivals[1].space))
+    assertEquals(getPlace(loaded.removals[1].space), "10,4.5")
     assertEquals(loaded.removals[1].uniqueId, "v7")
     assertEquals(loaded.removals[1].collectAfter, 1234.5)
     assertEquals(loaded.removals[1].jobId, 4)
     assertEquals(loaded.removals[1].judgeTamper, true)
     assertEquals(loaded.pendingClaims[1].amount, 900)
+end)
+
+test("a machine kept by its bay's number gets that bay's space", function()
+    local world, tc = setup()
+    world:addZone()
+    local repairContracts = tc.RepairContracts
+    local arrival = { farmId = 1, zoneUniqueId = "zone1", bayIndex = 1 }
+    local removal = { farmId = 1, zoneUniqueId = "zone1", bayIndex = 3 }
+    local sold = { farmId = 1, zoneUniqueId = "gone", bayIndex = 1 }
+    repairContracts.arrivals = { arrival, sold }
+    repairContracts.removals = { removal }
+    local workshop = { zoneUniqueId = "zone1", bayIndex = 2 }
+    -- A breakdown's was saved as 0.
+    local breakdown = { bayIndex = 0 }
+    tc.Jobs.jobsByFarm = { [1] = { { workshop = workshop, isTerminal = function() return false end },
+        { workshop = breakdown, isTerminal = function() return false end } } }
+    repairContracts:portBays()
+    assertEquals(getPlace(arrival.space), "2,4.5")
+    assertEquals(getPlace(workshop.space), "6,4.5")
+    assertEquals(getPlace(removal.space), "10,4.5")
+    assertEquals(sold.space, nil)
+    assertEquals(breakdown.space, nil)
+    assertEquals(arrival.bayIndex, nil)
+    assertEquals(#repairContracts:getTakenSpaces("zone1"), 3)
 end)
 
 test("a customer's machine is kept out of the farm's own lists", function()
@@ -2107,7 +2193,7 @@ test("a parts service is an ordinary service job of only the parts the machine t
         world.requests = {}
         tc.Jobs = TheContractorJobs.new()
         tc.RepairContracts = TheContractorRepairContracts.new()
-        tc.RepairContracts:queueArrival(1, zone, 1, "parts", 2)
+        tc.RepairContracts:queueArrival(1, zone, "parts", 2)
         assertTrue(tc.RepairContracts.arrivals[1].stockParts)
         tc.RepairContracts:update(TheContractorRepairContracts.PLACE_CHECK_MS)
         world:finishLoad()
@@ -2129,7 +2215,7 @@ test("a machine with neither part gets an ordinary service; a queued parts servi
     local world, tc = setup()
     enableParts(world, { battery = true, airFilter = true })
     local zone = world:addZone()
-    tc.RepairContracts:queueArrival(1, zone, 1, "parts", 2)
+    tc.RepairContracts:queueArrival(1, zone, "parts", 2)
 
     local xmlFile = {}
     tc.RepairContracts:saveToXmlFile(xmlFile)

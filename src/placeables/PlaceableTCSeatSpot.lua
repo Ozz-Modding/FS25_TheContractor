@@ -1,7 +1,7 @@
 -- Seat spot (153): a standing spot (065) with a chair, where an idle
 -- worker is shown sitting. The placeable type has the standing spot's
 -- specialization too, so everything a spot has comes with it: the
--- footprint, the construction-only decals, the filter of who sits there
+-- footprint, the outline, the filter of who sits there
 -- (120, its prompt and event) and its place in TCIdleStaff's assignment.
 -- This adds the chair and says how to sit on it.
 --

@@ -18,6 +18,7 @@ local function setup()
     world:load("src/business/Yards.lua")
     world:load("src/placeables/PlaceableTCParkingSlot.lua")
     world:load("src/placeables/PlaceableTCYardCentre.lua")
+    world:load("src/placeables/PlaceableTCZone.lua")
     world:load("src/placeables/PlaceableTCYardBay.lua")
     world:load("src/util/TCYardBays.lua")
     world:load("src/business/FieldBreakdowns.lua")
@@ -262,4 +263,10 @@ test("a bay goes whole on a yard no player owns, any number of them, by the host
 
     world.canChange = false
     assertEquals(E.NO_PERMISSION, get(preview(860), 860, 0))
+end)
+
+test("a bay takes a machine of its own size", function()
+    local world = setup()
+    world:addBay({ x = 820, z = 10, width = 3, length = 9 })
+    assertNear(TheContractorFieldBreakdowns.pickYardSpot(8, TRAILER, math.random), 820, 0.001)
 end)

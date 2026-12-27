@@ -8,9 +8,8 @@
 -- works for it too. The worker stands on standNode, facing its +Z (the
 -- arrow).
 --
--- Visuals: terrain decals, shown with the parking slots (TCParking.
--- areSlotsShown: the construction menu, or the player's showParkingSlots
--- setting), here at load, then by TCParking.updateVisuals.
+-- Visuals: none of its own. TCZoneOutlines draws its outline with the parking
+-- slots' (TCParking.areSlotsShown).
 --
 -- Blocker: a static box around the worker, in the PLAYER collision group
 -- with a PLAYER-only mask, so it stops players but not vehicles. It's only
@@ -53,8 +52,6 @@ function PlaceableTCStandingSpot.registerXMLPaths(schema, basePath)
     schema:register(XMLValueType.NODE_INDEX, basePath .. ".standingSpot#startNode", "Footprint start node")
     schema:register(XMLValueType.NODE_INDEX, basePath .. ".standingSpot#widthNode", "Footprint width node")
     schema:register(XMLValueType.NODE_INDEX, basePath .. ".standingSpot#heightNode", "Footprint height node")
-    schema:register(XMLValueType.NODE_INDEX, basePath .. ".standingSpot#visualsNode",
-        "Visuals shown only in the construction menu")
     schema:register(XMLValueType.NODE_INDEX, basePath .. ".standingSpot#standNode",
         "Where the worker stands, facing +Z")
     schema:register(XMLValueType.NODE_INDEX, basePath .. ".standingSpot#blockerNode",
@@ -90,7 +87,6 @@ function PlaceableTCStandingSpot:onLoad(savegame)
         startNode = xmlFile:getValue("placeable.standingSpot#startNode", nil, self.components, self.i3dMappings),
         widthNode = xmlFile:getValue("placeable.standingSpot#widthNode", nil, self.components, self.i3dMappings),
         heightNode = xmlFile:getValue("placeable.standingSpot#heightNode", nil, self.components, self.i3dMappings),
-        visualsNode = xmlFile:getValue("placeable.standingSpot#visualsNode", nil, self.components, self.i3dMappings),
         standNode = xmlFile:getValue("placeable.standingSpot#standNode", nil, self.components, self.i3dMappings),
         blockerNode = xmlFile:getValue("placeable.standingSpot#blockerNode", nil, self.components, self.i3dMappings),
         isBlockerActive = true,
@@ -98,9 +94,6 @@ function PlaceableTCStandingSpot:onLoad(savegame)
         filter = PlaceableTCStandingSpot.newFilter(),
     }
     self[PlaceableTCStandingSpot.KEY] = data
-
-    PlaceableTCStandingSpot.setVisualsVisible(self, g_currentMission.lastConstructionScreenOpenTime > -1 or
-        TCParking.getShowSlotsSetting())
 end
 
 function PlaceableTCStandingSpot:onFinalizePlacement()
@@ -136,13 +129,6 @@ end
 
 function PlaceableTCStandingSpot.isSpot(object)
     return type(object) == "table" and object[PlaceableTCStandingSpot.KEY] ~= nil
-end
-
-function PlaceableTCStandingSpot.setVisualsVisible(placeable, isVisible)
-    local data = placeable[PlaceableTCStandingSpot.KEY]
-    if data ~= nil and data.visualsNode ~= nil and entityExists(data.visualsNode) then
-        setVisibility(data.visualsNode, isVisible)
-    end
 end
 
 function PlaceableTCStandingSpot.setBlockerActive(placeable, isActive)

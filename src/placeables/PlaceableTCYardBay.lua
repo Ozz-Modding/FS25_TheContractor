@@ -1,10 +1,10 @@
 -- Yard machine bay (183): where a farmer's machine or trailer comes out in
 -- their yard. A yard's standing spots (114) can pass every check and still
 -- be somewhere the player can't get a tractor to (behind a fence, between
--- buildings), so the player marks the places that work. Two store items,
--- one spec: the harvester slot's size (8 m x 13.5 m) and a small one
--- (5 m x 11 m). The size is read from the nodes, so the code never knows
--- the two.
+-- buildings), so the player marks the places that work. One store item,
+-- sized by its sides like a zone (258, once two fixed sizes): the bounds and
+-- moving them are PlaceableTCZone's, the brush TCZoneBrush and the change
+-- TCZoneEvent, for the host or an admin only.
 --
 -- Picking (TCYardBays.pick, server): a machine that fits goes in a free
 -- bay, the smallest first, before any standing spot, in the bay's middle
@@ -15,17 +15,18 @@
 -- yard: only on a farmland that's a yard (detected or declared), that no
 -- player owns, by the host or an admin (the yard is shared by every farm),
 -- and with the whole bay on that farmland (OFF_YARD), so a machine never
--- stands on someone else's land. The corners are read from the preview's
+-- stands on someone else's land. The area is read from the preview's
 -- nodes: vanilla's brush moves the preview to the cursor
 -- (setPreviewPosition) before it asks getCanBePlacedAt, which isn't given
 -- the rotation.
 --
--- A marker only, sharing a parking slot's i3d shape: decals shown with the
--- parking slots (TCParking). No state of its own: vanilla saves it,
--- streams it and syncs its owner, and only the server picks. The server
--- works the yard's spots out again (PlaceableTCYardCentre.refreshYard) when
--- one is placed or removed. If the yard is ruled out or a player buys the
--- land it stays but does nothing.
+-- A marker only: outlined with the parking slots (TCZoneOutlines). Its size
+-- is its only state, saved in its placeables.xml entry and streamed with it;
+-- vanilla syncs its owner, and only the server picks. The server works the
+-- yard's spots out again (PlaceableTCYardCentre.refreshYard) when one is
+-- placed, sized or removed. If the yard is ruled out or a player buys the
+-- land it stays but does nothing. One from before it could be sized is
+-- TCZonePort's.
 --
 -- Loaded by the base game's placeable specialization manager (modDesc), not
 -- sourced by main.lua.
@@ -33,6 +34,9 @@
 PlaceableTCYardBay = {}
 
 PlaceableTCYardBay.KEY = "tcYardBayData"
+
+-- As placed, in metres.
+PlaceableTCYardBay.DEFAULT_BOUNDS = { minX = -2.5, maxX = 2.5, minZ = -5.5, maxZ = 5.5 }
 
 -- Why a bay can't go somewhere: the yard centre marker's PLACEMENT_ERRORs
 -- (never TAKEN), plus its own; each a tc_yardBay_<value> text.
@@ -48,8 +52,12 @@ function PlaceableTCYardBay.registerXMLPaths(schema, basePath)
     schema:register(XMLValueType.NODE_INDEX, basePath .. ".yardBay#widthNode", "Footprint width node")
     schema:register(XMLValueType.NODE_INDEX, basePath .. ".yardBay#heightNode",
         "Footprint height node (machines face this way)")
-    schema:register(XMLValueType.NODE_INDEX, basePath .. ".yardBay#visualsNode",
-        "Visuals shown only with the parking slots")
+    schema:setXMLSpecializationType()
+end
+
+function PlaceableTCYardBay.registerSavegameXMLPaths(schema, basePath)
+    schema:setXMLSpecializationType("TCYardBay")
+    PlaceableTCZone.registerBounds(schema, basePath)
     schema:setXMLSpecializationType()
 end
 
@@ -66,6 +74,8 @@ function PlaceableTCYardBay.registerEventListeners(placeableType)
     SpecializationUtil.registerEventListener(placeableType, "onLoad", PlaceableTCYardBay)
     SpecializationUtil.registerEventListener(placeableType, "onFinalizePlacement", PlaceableTCYardBay)
     SpecializationUtil.registerEventListener(placeableType, "onPreDelete", PlaceableTCYardBay)
+    SpecializationUtil.registerEventListener(placeableType, "onReadStream", PlaceableTCYardBay)
+    SpecializationUtil.registerEventListener(placeableType, "onWriteStream", PlaceableTCYardBay)
 end
 
 function PlaceableTCYardBay:onLoad(savegame)
@@ -74,14 +84,27 @@ function PlaceableTCYardBay:onLoad(savegame)
         startNode = xmlFile:getValue("placeable.yardBay#startNode", nil, self.components, self.i3dMappings),
         widthNode = xmlFile:getValue("placeable.yardBay#widthNode", nil, self.components, self.i3dMappings),
         heightNode = xmlFile:getValue("placeable.yardBay#heightNode", nil, self.components, self.i3dMappings),
-        visualsNode = xmlFile:getValue("placeable.yardBay#visualsNode", nil, self.components, self.i3dMappings),
         -- The last land check: { farmlandId, time, error } (the yard centre
         -- marker's, kept as briefly).
         check = nil,
     }
+    PlaceableTCZone.setBounds(self, PlaceableTCYardBay.DEFAULT_BOUNDS)
+end
 
-    PlaceableTCYardBay.setVisualsVisible(self, g_currentMission.lastConstructionScreenOpenTime > -1 or
-        TCParking.getShowSlotsSetting())
+function PlaceableTCYardBay:onWriteStream(streamId, connection)
+    PlaceableTCZone.writeBounds(streamId, PlaceableTCZone.getBounds(self))
+end
+
+function PlaceableTCYardBay:onReadStream(streamId, connection)
+    PlaceableTCZone.setBounds(self, PlaceableTCZone.readBounds(streamId))
+end
+
+function PlaceableTCYardBay:saveToXMLFile(xmlFile, key, usedModNames)
+    PlaceableTCZone.saveBounds(xmlFile, key, PlaceableTCZone.getBounds(self))
+end
+
+function PlaceableTCYardBay:loadFromXMLFile(xmlFile, key)
+    PlaceableTCZone.loadBounds(self, xmlFile, key)
 end
 
 function PlaceableTCYardBay:onFinalizePlacement()
@@ -109,45 +132,25 @@ function PlaceableTCYardBay.isActiveBay(object)
     return PlaceablePropertyState == nil or object.propertyState ~= PlaceablePropertyState.CONSTRUCTION_PREVIEW
 end
 
-function PlaceableTCYardBay.setVisualsVisible(placeable, isVisible)
-    local data = placeable[PlaceableTCYardBay.KEY]
-    if data ~= nil and data.visualsNode ~= nil and entityExists(data.visualsNode) then
-        setVisibility(data.visualsNode, isVisible)
-    end
-end
-
 -- The bay's rectangle where it stands (PlaceableTCParkingSlot.getArea's
 -- shape), or nil.
 function PlaceableTCYardBay.getArea(placeable)
     return PlaceableTCParkingSlot.getAreaFromNodes(placeable[PlaceableTCYardBay.KEY])
 end
 
--- The four corners of an area, as { x, z }.
-function PlaceableTCYardBay.getCorners(area)
-    local corners = {}
-    for _, at in ipairs({ { 0, 0 }, { 1, 0 }, { 1, 1 }, { 0, 1 } }) do
-        local u, v = area.width * at[1], area.length * at[2]
-        table.insert(corners, { x = area.x + area.uX * u + area.vX * v, z = area.z + area.uZ * u + area.vZ * v })
-    end
-    return corners
-end
-
 -- Placement ---------------------------------------------------------------------
 
--- Whether every corner of the area is on farmlandId.
+-- Whether all of the area is on farmlandId.
 function PlaceableTCYardBay.isWhollyOn(area, farmlandId)
-    for _, corner in ipairs(PlaceableTCYardBay.getCorners(area)) do
-        if g_farmlandManager:getFarmlandIdAtWorldPosition(corner.x, corner.z) ~= farmlandId then
-            return false
-        end
-    end
-    return true
+    return PlaceableTCZone.isAllOver(area, function(x, z)
+        return g_farmlandManager:getFarmlandIdAtWorldPosition(x, z) == farmlandId
+    end)
 end
 
 -- What stops the bay going down with its root at x, z (a PLACEMENT_ERROR
 -- or OFF_YARD), or nil. The land's verdict is kept briefly per farmland, as
--- the yard centre marker's is; the corners are checked every time, since
--- they turn with the bay.
+-- the yard centre marker's is; the area is checked every time, since it
+-- turns with the bay.
 function PlaceableTCYardBay.getPlacementErrorFor(placeable, x, z)
     local data = placeable[PlaceableTCYardBay.KEY]
     local farmlandId = g_farmlandManager:getFarmlandIdAtWorldPosition(x, z)

@@ -1551,26 +1551,31 @@
 		<text name="tc_lotInspection_detailValue" text="Lotes %d y %s: la subasta finaliza a las %s" />
 		<text name="tc_lotInspection_note" text="%s. Requiere una inspección estándar previa; una inspección visual rápida no cuenta." />
 		<text name="tc_construction_tab" text="Empresa de servicios agrícolas" />
-		<text name="tc_parkingSlot_name" text="Plaza de aparcamiento para vehículos" />
-		<text name="tc_parkingSlotMedium_name" text="Plaza de aparcamiento para vehículos (mediana)" />
-		<text name="tc_parkingSlotLarge_name" text="Plaza de aparcamiento para vehículos (grande)" />
-		<text name="tc_parkingSlotVehicleXL_name" text="Plaza de aparcamiento para vehículos (XL)" />
-		<text name="tc_parkingSlotImplement_name" text="Plaza de aparcamiento para implementos" />
-		<text name="tc_parkingSlotImplementMedium_name" text="Plaza de aparcamiento para implementos (mediana)" />
-		<text name="tc_parkingSlotImplementLarge_name" text="Plaza de aparcamiento para implementos (grande)" />
-		<text name="tc_parkingSlotImplementXL_name" text="Plaza de aparcamiento para implementos (XL)" />
-		<text name="tc_parkingSlotImplementXXLLong_name" text="Plaza de aparcamiento para implementos (XXL larga)" />
-		<text name="tc_parkingSlotHarvester_name" text="Plaza de aparcamiento para cosechadoras" />
-		<text name="tc_parkingSlotVehicle_function" text="Marca una plaza de aparcamiento para vehículos (tractores, cargadoras, máquinas autopropulsadas) que regresan de trabajos por contrato, mirando hacia la flecha. Los implementos se colocan en las ranuras de estacionamiento de implementos y las cosechadoras en las ranuras de estacionamiento de cosechadoras. Colócate en una ranura asignada para elegir qué se lleva. Solo visible en el menú de construcción, a menos que actives la opción &quot;Mostrar ranuras de estacionamiento&quot; (Ctrl derecho + P)." />
-		<text name="tc_parkingSlotHarvester_function" text="Marca una ranura de estacionamiento para una cosechadora autopropulsada (cosechadora, de forraje o de remolacha) que regresa de trabajos por contrato, orientada hacia la flecha. Su cabezal se coloca en una ranura de estacionamiento de implementos. Colócate en una ranura asignada para elegir qué se lleva. Solo visible en el menú de construcción, a menos que actives la opción &quot;Mostrar ranuras de estacionamiento&quot; (Ctrl derecho + P)." />
-		<text name="tc_repairZone_name" text="Zona de reparación" />
-		<text name="tc_repairZoneMedium_name" text="Zona de reparación (3 bahías)" />
-		<text name="tc_repairZoneLarge_name" text="Zona de reparación (6 bahías)" />
-		<text name="tc_repairZoneHarvester_name" text="Zona de reparación de cosechadoras" />
-		<text name="tc_repairZoneVehicle_function" text="Requiere el sistema avanzado de daños. Los clientes traen sus tractores aquí para reparación o mantenimiento, uno en cada bahía de 4 m, orientados hacia la flecha, con una oferta de trabajo en tu bandeja de entrada. Colócate en una zona designada para elegir qué tipo de tractor se acepta. Solo visible en el menú de construcción, a menos que actives la opción &quot;Mostrar plazas de aparcamiento&quot; (Ctrl derecho + P)." />
-		<text name="tc_repairZoneHarvester_function" text="Requiere sistema avanzado de daños. Los clientes traen sus cosechadoras autopropulsadas (cosechadoras combinadas, de forraje y de remolacha) aquí para reparación o mantenimiento, orientados hacia la flecha, con una oferta de trabajo en tu bandeja de entrada. Colócate en una zona designada para elegir qué tipo de tractor se acepta. Solo visible en el menú de construcción, a menos que actives la opción &quot;Mostrar plazas de aparcamiento&quot; (Ctrl derecho + P)." />
-		<text name="tc_repairZone_activate" text="Establecer filtro de zona de reparación" />
-		<text name="tc_repairZone_dialogTitle" text="Zona de reparación" />
+		<text name="tc_zone_name" text="Plaza de aparcamiento o zona de reparación"/>
+		<text name="tc_zone_function" text="Marca un aparcamiento para máquinas que vuelven de trabajos o una zona de reparación para las de clientes (con ADS). Haz clic para colocarla. Para cambiar su tamaño cuando quieras, haz clic en un lado, muévelo y vuelve a hacer clic. Dentro, pulsa Mayús+R para elegir su uso. Las máquinas miran hacia la flecha."/>
+		<text name="tc_zone_role_vehicle" text="Aparcamiento de vehículos"/>
+		<text name="tc_zone_role_implement" text="Aparcamiento de implementos"/>
+		<text name="tc_zone_role_harvester" text="Aparcamiento de cosechadoras"/>
+		<text name="tc_zone_role_repairVehicle" text="Reparación de tractores"/>
+		<text name="tc_zone_role_repairHarvester" text="Reparación de cosechadoras"/>
+		<text name="tc_zone_currentRole" text="Uso actual: %s"/>
+		<text name="tc_zone_changeRoleKey" text="Pulsa %s para cambiar el uso"/>
+		<text name="tc_zone_roleInfo_vehicle" text="Los tractores, cargadoras y demás vehículos se aparcan aquí al volver de un trabajo."/>
+		<text name="tc_zone_roleInfo_implement" text="Los implementos y remolques se aparcan aquí al volver de un trabajo."/>
+		<text name="tc_zone_roleInfo_harvester" text="Las cosechadoras se aparcan aquí al volver de un trabajo."/>
+		<text name="tc_zone_roleInfo_repairVehicle" text="Los clientes traen aquí sus tractores para una reparación o revisión. Cada uno llega con una oferta en tu bandeja de entrada."/>
+		<text name="tc_zone_roleInfo_repairHarvester" text="Los clientes traen aquí sus cosechadoras para una reparación o revisión. Cada una llega con una oferta en tu bandeja de entrada."/>
+		<text name="tc_zone_changeRole" text="Cambiar uso"/>
+		<text name="tc_zone_fits" text="Cabe"/>
+		<text name="tc_zone_tooBig" text="Muy grande"/>
+		<text name="tc_zone_activate" text="Configurar plaza o zona de reparación"/>
+		<text name="tc_zone_moveSide" text="Mover lado"/>
+		<text name="tc_zone_putDown" text="Soltar lado"/>
+		<text name="tc_zone_refused_size" text="Una zona no puede tener ese tamaño."/>
+		<text name="tc_zone_refused_land" text="No todo ese terreno es tuyo."/>
+		<text name="tc_zone_refused_inUse" text="Hay una máquina de un cliente en medio o de camino."/>
+		<text name="tc_repairZone_nothingFits" text="Ninguna máquina de un cliente cabe aquí. Amplía la zona."/>
+		<text name="tc_zone_size" text="%.1f x %.1f m"/>
 		<text name="tc_repairZone_dialogHint_vehicle" text="Los clientes solo traen los tipos de tractor que hayas marcado. Si no hay ninguna marca, se aceptan todos los que quepan." />
 		<text name="tc_repairZone_dialogHint_harvester" text="Los clientes solo deben traer el tipo de cosechadora que usted marque. Si no se marca ninguna, se aceptará cualquier otra que se ajuste." />
 		<text name="tc_repairZone_takesAny_vehicle" text="Cualquier tractor" />
@@ -1945,7 +1950,6 @@
 		<text name="tc_claims_cause_tampering" text="Piezas retiradas o intercambiadas mientras estaba en reparación" />
 		<text name="tc_drivers_customerVehicle" text="%s es una máquina de cliente en reparación, por lo que los asistentes de IA, AutoDrive, Courseplay y Follow Me no pueden conducirla." />
 		<text name="tc_drivers_customerVehicleDialog" text="Esta es una máquina de cliente en reparación, por lo que los asistentes de IA, AutoDrive, Courseplay y Follow Me no pueden conducirla." />
-		<text name="tc_parkingSlotImplement_function" text="Marca un espacio de estacionamiento para implementos y remolques que regresan de trabajos por contrato, orientado hacia la flecha. Los vehículos se estacionan en los espacios designados. Colócate en un espacio asignado para elegir qué se requiere. Solo visible en el menú de construcción, a menos que actives la opción Mostrar espacios de estacionamiento (Ctrl derecho + P)." />
 		<text name="tc_parking_slotsShown" text="Se muestran plazas de aparcamiento y de estacionamiento" />
 		<text name="tc_parking_slotsHidden" text="Se ocultan plazas de aparcamiento y de estacionamiento" />
 		<text name="tc_vergeGuide_shown" text="Línea de siega visible" />
@@ -1974,8 +1978,6 @@
 		<text name="tc_seatSetup_remove" text="Quitar asiento" />
 		<text name="tc_seatSetup_next" text="Siguiente asiento" />
 		<text name="tc_seatSetup_lookHint" text="Mantén el botón derecho del ratón para mirar alrededor" />
-		<text name="tc_parkingSlot_activate" text="Establecer filtro de plazas de aparcamiento" />
-		<text name="tc_parkingSlot_dialogTitle" text="Filtro de plazas de aparcamiento" />
 		<text name="tc_parkingSlot_dialogHeading" text="Ocupa: %s" />
 		<text name="tc_parkingSlot_dialogHint_vehicle" text="Marque las categorías o máquinas para reservarles esta plaza. Llegarán aquí primero y, si está llena, irán a una plaza de vehículo sin filtrar. Si no marca ninguna casilla, podrá ocupar cualquier vehículo." />
 		<text name="tc_parkingSlot_dialogHint_implement" text="Marque las categorías o máquinas para reservarles esta plaza. Llegarán aquí primero y, si está llena, irán a una plaza de implementos sin filtrar. Si no marca ninguna casilla, podrá ocupar cualquier implemento." />
@@ -2021,9 +2023,7 @@
 		<text name="tc_yardCentre_notYard" text="Este terreno agrícola no es un patio agrícola. Configúralo como tal desde el mapa." />
 		<text name="tc_yardCentre_taken" text="Este patio ya tiene un marcador central." />
 		<text name="tc_yardBay_name" text="Área de máquinas en el patio" />
-		<text name="tc_yardBay_function" text="Lugar donde las máquinas y remolques de un agricultor salen de su patio, antes que cualquier otro lugar, orientados en la dirección que indica la flecha. Lo suficientemente grande para una máquina con su implemento. Coloca tantas como quieras, enteras en un patio que no pertenezca a ningún jugador (solo para el anfitrión o el administrador). Solo visible en el menú de construcción, a menos que actives Mostrar espacios de estacionamiento (Ctrl derecho + P)." />
-		<text name="tc_yardBaySmall_name" text="Área de máquinas en el patio (pequeña)" />
-		<text name="tc_yardBaySmall_function" text="Un área de máquinas más pequeña para patios estrechos: espacio para un remolque o un tractor. Las máquinas y remolques del agricultor se ubican en una bahía libre, delante de cualquier otra, orientadas en la dirección que indica la flecha. Puedes colocar tantos como quieras, todos en un patio que no pertenezca a ningún jugador (solo el anfitrión o el administrador). Solo se ven en el menú de construcción, a menos que actives la opción &quot;Mostrar plazas de aparcamiento&quot; (Ctrl derecho + P)." />
+		<text name="tc_yardBay_function" text="Donde aparecen las máquinas y remolques de un agricultor en su patio, mirando hacia la flecha. Coloca las que quieras, enteras en un patio sin dueño jugador (solo anfitrión o administrador). Para cambiar su tamaño, haz clic en un lado, muévelo y vuelve a hacer clic." />
 		<text name="tc_yardBay_noPermission" text="Solo el anfitrión o un administrador pueden colocar una bahía para máquinas en el patio." />
 		<text name="tc_yardBay_owned" text="Este terreno pertenece a un jugador: no es un patio agrícola." />
 		<text name="tc_yardBay_notYard" text="Este terreno agrícola no es un patio agrícola. Configúralo como tal desde el mapa." />
@@ -3129,13 +3129,13 @@
 		<text name="tc_help_association_3" text="Gestiona gratuitamente las facturas vencidas, con mayores probabilidades de recuperar el dinero que un abogado. Al unirse o darse de baja de la asociación, el precio se actualiza para el resto del año." />
 		<text name="tc_help_cat_yard" text="Tu explotación" />
 		<text name="tc_help_parking_title" text="Plazas de aparcamiento" />
-		<text name="tc_help_parking_1" text="Las máquinas que regresan de un trabajo se estacionan en las plazas de estacionamiento que se colocan desde la pestaña Contratista del menú de construcción. Las plazas para vehículos admiten tractores, cargadoras y máquinas autopropulsadas; las plazas para implementos admiten implementos y remolques; las plazas para cosechadoras admiten cosechadoras. Vienen en tres tamaños, más uno extragrande para cosechadoras o implementos y uno extralargo para implementos largos, y están orientadas hacia la flecha. Las máquinas que ya se encuentran en el patio se pueden estacionar a la vez con la opción Estacionar todo en la vista Vehículos del Libro de registro: cualquier máquina libre que aún no esté en una plaza, sin enganchar, se estaciona en una plaza de su tipo. Los contrapesos permanecen en la máquina y se estacionan con ella. Cuando un trabajador lleva un tractor a un trabajo, cualquier equipo que no se utilice (por ejemplo, una cargadora frontal) se retira y se estaciona si hay una plaza libre, o se deja donde estaba si no la hay; un contrapeso permanece a menos que el trabajo necesite su enganche." />
+		<text name="tc_help_parking_1" text="Las máquinas que regresan de un trabajo se estacionan en las plazas de estacionamiento que se colocan desde la pestaña Contratista del menú de construcción. Las plazas para vehículos admiten tractores, cargadoras y máquinas autopropulsadas; las plazas para implementos admiten implementos y remolques; las plazas para cosechadoras admiten cosechadoras. Hay un solo elemento para todas, y para las zonas de reparación: haz clic para colocarlo, luego en un lado y otra vez donde lo quieras. Admite tantas máquinas como quepan, mirando hacia la flecha. Las máquinas que ya se encuentran en el patio se pueden estacionar a la vez con la opción Estacionar todo en la vista Vehículos del Libro de registro: cualquier máquina libre que aún no esté en una plaza, sin enganchar, se estaciona en una plaza de su tipo. Los contrapesos permanecen en la máquina y se estacionan con ella. Cuando un trabajador lleva un tractor a un trabajo, cualquier equipo que no se utilice (por ejemplo, una cargadora frontal) se retira y se estaciona si hay una plaza libre, o se deja donde estaba si no la hay; un contrapeso permanece a menos que el trabajo necesite su enganche." />
 		<text name="tc_help_parking_2_title" text="Elegir dónde aparcar" />
-		<text name="tc_help_parking_2" text="Colócate en una ranura asignada y pulsa Mayús+R (con mando, asígnala en Controles) para reservarla para ciertos tipos de máquinas o máquinas específicas. Se irá primero a esa ranura y, cuando esté llena, a una ranura sin filtrar del mismo tipo." />
+		<text name="tc_help_parking_2" text="Colócate en una ranura asignada y pulsa Mayús+R (con mando, asígnala en Controles) para reservarla para ciertos tipos de máquinas o máquinas específicas. Se irá primero a esa ranura y, cuando esté llena, a una ranura sin filtrar del mismo tipo. El uso actual, arriba, fija para qué sirve: vehículos, implementos, cosechadoras o reparaciones. Debajo, cada una de tus máquinas indica si cabe." />
 		<text name="tc_help_parking_3_title" text="Sin espacio" />
 		<text name="tc_help_parking_3" text="Una máquina sin ranuras libres de su tipo espera, y la bandeja de entrada ofrece enviarla a la tienda. Coloca más ranuras, libera las que tengas o envíala." />
 		<text name="tc_help_parking_4_title" text="Verlas" />
-		<text name="tc_help_parking_4" text="Las ranuras solo son visibles en el menú de construcción, a menos que actives la opción &quot;Mostrar ranuras de aparcamiento&quot; en la configuración o pulses Ctrl derecho + P." />
+		<text name="tc_help_parking_4" text="Las ranuras solo son visibles en el menú de construcción, a menos que actives la opción &quot;Mostrar ranuras de aparcamiento&quot; en la configuración o pulses Ctrl derecho + P. Se marcan con líneas sobre el suelo: vehículos en azul, aperos en verde, cosechadoras en naranja, zonas de reparación en rojo y lugares de espera en blanco." />
 		<text name="tc_help_spots_title" text="Espacios para estar de pie y asientos" />
 		<text name="tc_help_spots_1" text="El personal inactivo espera en el patio en espacios para estar de pie o en asientos (una silla de madera, una mecedora o un sillón, elegidos al colocarlos), desde la pestaña Contratista del menú de construcción. Cada uno mira hacia su flecha." />
 		<text name="tc_help_spots_2_title" text="Reservar uno para alguien" />
@@ -3188,7 +3188,7 @@
 		<text name="tc_help_farmerYards_title" text="Patios de granjeros" />
 		<text name="tc_help_farmerYards_1" text="Las granjas en el mapa que no pertenecen a ningún jugador son patios de granjeros, que se extienden desde sus edificios. A la luz del día, un granjero se encuentra en su patio. Sus establos tienen animales, que ves cuando estás cerca de la granja (el ajuste Mostrar animales de granjeros PNJ los quita). De vez en cuando un granjero te pide que vendas lo que producen sus animales: unos palés esperando en su patio, para llevar a un punto de venta en tu propio remolque plataforma." />
 		<text name="tc_help_farmerYards_2_title" text="Configuración del patio" />
-		<text name="tc_help_farmerYards_2" text="El anfitrión o un administrador puede marcar una parcela de tierra como propiedad agrícola, o descartarla, desde su recuadro en el mapa del juego. Un marcador de centro de patio (menú de construcción) establece dónde se encuentra realmente el centro del patio. Los hangares para maquinaria (dos tamaños) marcan dónde deben salir las máquinas y remolques del agricultor: una máquina se coloca en el hangar libre donde quepa antes que en cualquier otro lugar, así que colóquelas donde pueda acceder un tractor." />
+		<text name="tc_help_farmerYards_2" text="El anfitrión o un administrador puede marcar una parcela de tierra como propiedad agrícola, o descartarla, desde su recuadro en el mapa del juego. Un marcador de centro de patio (menú de construcción) establece dónde se encuentra realmente el centro del patio. Los hangares para maquinaria (su tamaño se ajusta moviendo los lados) marcan dónde deben salir las máquinas y remolques del agricultor: una máquina se coloca en el hangar libre donde quepa antes que en cualquier otro lugar, así que colóquelas donde pueda acceder un tractor." />
 		<text name="tc_help_farmerYards_3_title" text="Decoración" />
 		<text name="tc_help_farmerYards_3" text="Los lugares para estar de pie y los asientos colocados en el patio de un agricultor son para ese agricultor (solo el anfitrión o el administrador)." />
 		<text name="tc_help_farmerYards_4_title" text="Hablar con un agricultor" />
@@ -3279,7 +3279,7 @@
 		<text name="tc_help_workshopTrades_4_title" text="Trabajadores descuidados" />
 		<text name="tc_help_workshopTrades_4" text="Un trabajador descuidado o con poca experiencia puede provocar averías en las máquinas que maneja. Una máquina que no necesita mantenimiento no será retirada por un trabajador hasta que se le realice el servicio, y una avería que detenga la máquina de un trabajador lo obligará a suspender su trabajo hasta que se repare. Una vez reparada, el trabajador le dará un minuto para terminar y guardar sus herramientas antes de continuar." />
 		<text name="tc_help_repairContracts_title" text="Zonas de reparación y presupuestos" />
-		<text name="tc_help_repairContracts_1" text="Coloca zonas de reparación desde el menú de construcción (una, tres o seis bahías para tractores, o una bahía para cosechadoras). Los clientes llevan sus máquinas allí para repararlas o realizarles mantenimiento, y cada una recibe una oferta en su bandeja de entrada. Colócate dentro y pulsa Mayús+R para elegir qué tipos de máquina acepta." />
+		<text name="tc_help_repairContracts_1" text="Coloca una zona desde el menú de construcción, ponte dentro y pulsa Mayús+R para convertirla en zona de reparación, de tractores o de cosechadoras, y elegir qué tipos de máquina acepta. Los clientes llevan allí sus máquinas para repararlas o hacerles mantenimiento, cada una con una oferta en tu bandeja de entrada. Cuanto mayor sea la zona, más caben a la vez." />
 		<text name="tc_help_repairContracts_2_title" text="Inspeccionar primero" />
 		<text name="tc_help_repairContracts_2" text="Inspecciona la máquina (con una caja de herramientas o llévala al taller) para determinar la avería. No se puede hacer nada más hasta que se haya acordado un precio. La pestaña Taller muestra cada avería, las formas de solucionarla, si tu kit la cubre y el plan más económico." />
 		<text name="tc_help_repairContracts_3_title" text="Presupuestos" />

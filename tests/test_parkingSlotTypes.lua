@@ -224,3 +224,39 @@ test("an implement hitched at its back parks turned round, its footprint in the 
     -- Both footprints are centred on the same spot: origin + ahead * offset.
     assertNear(rearZ + 0.5, frontZ - 0.5, 0.001, "same footprint centre")
 end)
+
+-- What findSpot tests for obstacles: the box's width and length.
+local function recordBoxes()
+    local boxes = {}
+    overlapBox = function(x, y, z, rx, ry, rz, ex, ey, ez)
+        table.insert(boxes, { width = ex * 2, length = ez * 2 })
+    end
+    return boxes
+end
+
+test("a machine on its own in a slot needs only its listed size", function()
+    setup()
+    local slot = addSlot(1, 0, PlaceableTCParkingSlot.SLOT_TYPE.VEHICLE, 4, 8)
+    local boxes = recordBoxes()
+    local massey = { size = { width = 3.8, length = 5.5 }, spec_drivable = {} }
+    assertTrue(TCParking.fitsInArea(massey, PlaceableTCParkingSlot.getArea(slot)))
+    assertNear(TCParking.findSpot(massey, 1), 2, 0.001)
+    assertNear(boxes[1].width, 3.8, 0.0001)
+    assertNear(boxes[1].length, 5.5, 0.0001)
+
+    massey.size.width = 4.0005
+    assertTrue(TCParking.findSpot(massey, 1) ~= nil, "a turned slot's rounding")
+    massey.size.width = 4.1
+    assertTrue(not TCParking.fitsInArea(massey, PlaceableTCParkingSlot.getArea(slot)))
+    assertTrue(TCParking.findSpot(massey, 1) == nil)
+end)
+
+test("machines sharing a slot keep the gap between them", function()
+    setup()
+    addSlot(1, 0, PlaceableTCParkingSlot.SLOT_TYPE.VEHICLE, 8.6, 9)
+    local boxes = recordBoxes()
+    local massey = { size = { width = 3.8, length = 5.5 }, spec_drivable = {} }
+    assertNear(TCParking.findSpot(massey, 1), 2.15, 0.001)
+    assertNear(boxes[1].width, 3.8 + TCParking.CLEARANCE, 0.0001)
+    assertNear(boxes[1].length, 5.5, 0.0001, "only one deep")
+end)

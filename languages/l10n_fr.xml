@@ -1551,26 +1551,31 @@
 		<text name="tc_lotInspection_detailValue" text="Lots %d et %s : clôture des enchères le %s" />
 		<text name="tc_lotInspection_note" text="%s. Une inspection standard est requise au préalable ; un contrôle visuel rapide ne suffit pas." />
 		<text name="tc_construction_tab" text="Entreprise de travaux agricoles" />
-		<text name="tc_parkingSlot_name" text="Emplacement de stationnement pour véhicule" />
-		<text name="tc_parkingSlotMedium_name" text="Emplacement de stationnement pour véhicule (moyen)" />
-		<text name="tc_parkingSlotLarge_name" text="Emplacement de stationnement pour véhicule (grand)" />
-		<text name="tc_parkingSlotVehicleXL_name" text="Emplacement de stationnement pour véhicule (très grand)" />
-		<text name="tc_parkingSlotImplement_name" text="Emplacement de stationnement pour engins" />
-		<text name="tc_parkingSlotImplementMedium_name" text="Emplacement de stationnement pour engins (moyen)" />
-		<text name="tc_parkingSlotImplementLarge_name" text="Emplacement de stationnement pour engins (grand)" />
-		<text name="tc_parkingSlotImplementXL_name" text="Emplacement de stationnement pour engins (très grand)" />
-		<text name="tc_parkingSlotImplementXXLLong_name" text="Emplacement de stationnement pour engins (XXL long)" />
-		<text name="tc_parkingSlotHarvester_name" text="Emplacement de stationnement pour moissonneuse-batteuse" />
-		<text name="tc_parkingSlotVehicle_function" text="Indique un emplacement de stationnement pour les véhicules (tracteurs, chargeuses, engins automoteurs) revenant de chantier, face à la flèche. Les outils se placent dans les emplacements de stationnement prévus à cet effet et les moissonneuses-batteuses dans les emplacements prévus à cet effet. Placez-vous dans un emplacement prévu pour choisir l'outil requis. Visible uniquement dans le menu Construction, sauf si l'option « Afficher les emplacements de stationnement » (Ctrl droit + P) est activée." />
-		<text name="tc_parkingSlotHarvester_function" text="Indique un emplacement de stationnement pour une moissonneuse-batteuse automotrice (moissonneuse-batteuse, ensileuse ou arracheuse de betteraves) revenant d'une mission, face à la flèche. Sa tête de coupe se place dans un emplacement de stationnement prévu à cet effet. Placez-vous dans un emplacement prévu pour choisir l'outil requis. Visible uniquement dans le menu Construction, sauf si l'option « Afficher les emplacements de stationnement » (Ctrl droit + P) est activée." />
-		<text name="tc_repairZone_name" text="Zone de réparation" />
-		<text name="tc_repairZoneMedium_name" text="Zone de réparation (3 travées)" />
-		<text name="tc_repairZoneLarge_name" text="Zone de réparation (6 travées)" />
-		<text name="tc_repairZoneHarvester_name" text="Zone de réparation pour moissonneuse-batteuse" />
-		<text name="tc_repairZoneVehicle_function" text="Nécessite un système de gestion des dégâts avancé. Les clients amènent leurs tracteurs ici pour une réparation ou un entretien, un par emplacement de 4 m, face à la flèche, avec une offre d'intervention dans votre boîte de réception. Placez-vous dans une zone définie pour choisir le type de tracteur compatible. Visible uniquement dans le menu Construction, sauf si l'option « Afficher les emplacements de stationnement » (Ctrl droit + P) est activée." />
-		<text name="tc_repairZoneHarvester_function" text="Nécessite un système de gestion des dégâts avancé. Les clients amènent leurs moissonneuses-batteuses automotrices (moissonneuses-batteuses, ensileuses et arracheuses de betteraves) ici pour une réparation ou un entretien, face à la flèche, avec une offre d'intervention dans votre boîte de réception. Placez-vous dans une zone définie pour choisir le type de tracteur compatible. Visible uniquement dans le menu Construction, sauf si l'option « Afficher les emplacements de stationnement » (Ctrl droit + P) est activée." />
-		<text name="tc_repairZone_activate" text="Définir un filtre pour la zone de réparation" />
-		<text name="tc_repairZone_dialogTitle" text="Zone de réparation" />
+		<text name="tc_zone_name" text="Emplacement de stationnement ou zone de réparation"/>
+		<text name="tc_zone_function" text="Délimite un stationnement pour les machines de retour de chantier, ou une zone de réparation pour celles des clients (avec ADS). Cliquez pour placer. Pour redimensionner à tout moment : cliquez sur un côté, déplacez-le, recliquez. Dedans, appuyez sur Maj+R pour choisir l'usage. Les machines suivent la flèche."/>
+		<text name="tc_zone_role_vehicle" text="Stationnement véhicules"/>
+		<text name="tc_zone_role_implement" text="Stationnement outils"/>
+		<text name="tc_zone_role_harvester" text="Stationnement moissonneuses"/>
+		<text name="tc_zone_role_repairVehicle" text="Réparation tracteurs"/>
+		<text name="tc_zone_role_repairHarvester" text="Réparation moissonneuses"/>
+		<text name="tc_zone_currentRole" text="Usage actuel : %s"/>
+		<text name="tc_zone_changeRoleKey" text="Appuyez sur %s pour changer l'usage"/>
+		<text name="tc_zone_roleInfo_vehicle" text="Les tracteurs, chargeuses et autres véhicules sont garés ici à leur retour d'un chantier."/>
+		<text name="tc_zone_roleInfo_implement" text="Les outils et remorques sont garés ici à leur retour d'un chantier."/>
+		<text name="tc_zone_roleInfo_harvester" text="Les moissonneuses sont garées ici à leur retour d'un chantier."/>
+		<text name="tc_zone_roleInfo_repairVehicle" text="Les clients amènent ici leurs tracteurs pour une réparation ou un entretien. Vous recevez une offre pour chacun dans votre boîte de réception."/>
+		<text name="tc_zone_roleInfo_repairHarvester" text="Les clients amènent ici leurs moissonneuses pour une réparation ou un entretien. Vous recevez une offre pour chacune dans votre boîte de réception."/>
+		<text name="tc_zone_changeRole" text="Changer l'usage"/>
+		<text name="tc_zone_fits" text="Rentre"/>
+		<text name="tc_zone_tooBig" text="Trop grand"/>
+		<text name="tc_zone_activate" text="Configurer l'emplacement ou la zone de réparation"/>
+		<text name="tc_zone_moveSide" text="Déplacer le côté"/>
+		<text name="tc_zone_putDown" text="Poser le côté"/>
+		<text name="tc_zone_refused_size" text="Une zone ne peut pas avoir cette taille."/>
+		<text name="tc_zone_refused_land" text="Tout ce terrain ne vous appartient pas."/>
+		<text name="tc_zone_refused_inUse" text="La machine d'un client gêne ou est en route vers cette zone."/>
+		<text name="tc_repairZone_nothingFits" text="Aucune machine de client ne rentre ici. Agrandissez la zone."/>
+		<text name="tc_zone_size" text="%.1f x %.1f m"/>
 		<text name="tc_repairZone_dialogHint_vehicle" text="Les clients n'amènent que les types de tracteurs que vous avez sélectionnés. Les tracteurs non sélectionnés peuvent accueillir n'importe quel appareil compatible." />
 		<text name="tc_repairZone_dialogHint_harvester" text="Les clients doivent apporter uniquement le type de moissonneuse-batteuse sélectionné. Aucune machine cochée ne sera acceptée." />
 		<text name="tc_repairZone_takesAny_vehicle" text="Tout tracteur" />
@@ -1945,7 +1950,6 @@
 		<text name="tc_claims_cause_tampering" text="Pièces retirées ou échangées pendant la réparation" />
 		<text name="tc_drivers_customerVehicle" text="%s est une machine cliente en réparation ; les assistants IA, AutoDrive, Courseplay et Follow Me ne peuvent donc pas la conduire." />
 		<text name="tc_drivers_customerVehicleDialog" text="Il s'agit d'une machine cliente en réparation ; les assistants IA, AutoDrive, Courseplay et Follow Me ne peuvent donc pas la conduire." />
-		<text name="tc_parkingSlotImplement_function" text="Indique un emplacement de stationnement pour les outils et remorques revenant de missions, face à la flèche. Les véhicules se placent dans les emplacements prévus à cet effet. Placez-vous dans un emplacement marqué pour choisir le type de véhicule requis. Visible uniquement dans le menu Construction, sauf si l'option « Afficher les emplacements de stationnement » (Ctrl droit + P) est activée." />
 		<text name="tc_parking_slotsShown" text="Afficher les emplacements de stationnement et d'arrêt" />
 		<text name="tc_parking_slotsHidden" text="Masquer les emplacements de stationnement et d'arrêt" />
 		<text name="tc_vergeGuide_shown" text="Ligne de fauchage affichée" />
@@ -1974,8 +1978,6 @@
 		<text name="tc_seatSetup_remove" text="Retirer le siège" />
 		<text name="tc_seatSetup_next" text="Siège suivant" />
 		<text name="tc_seatSetup_lookHint" text="Maintenez le clic droit pour regarder autour" />
-		<text name="tc_parkingSlot_activate" text="Définir le filtre des emplacements de stationnement" />
-		<text name="tc_parkingSlot_dialogTitle" text="Filtre des emplacements de stationnement" />
 		<text name="tc_parkingSlot_dialogHeading" text="Capacité : %s" />
 		<text name="tc_parkingSlot_dialogHint_vehicle" text="Cochez les catégories ou les machines pour leur réserver cet emplacement. Elles seront prioritaires et se dirigeront vers un emplacement non filtré si celui-ci est plein. Ne cochez rien pour accepter n'importe quel véhicule." />
 		<text name="tc_parkingSlot_dialogHint_implement" text="Cochez les catégories ou les machines pour leur réserver cet emplacement. Elles seront prioritaires et se dirigeront vers un emplacement non filtré si celui-ci est plein. Ne cochez rien pour accepter n'importe quel outil." />
@@ -2021,9 +2023,7 @@
 		<text name="tc_yardCentre_notYard" text="Ce terrain agricole n'est pas une cour de ferme. Définissez-la comme telle depuis la carte." />
 		<text name="tc_yardCentre_taken" text="Cette cour possède déjà un marqueur central." />
 		<text name="tc_yardBay_name" text="Aire de stationnement pour machines agricoles" />
-		<text name="tc_yardBay_function" text="Emplacement où les machines et remorques agricoles sortent dans la cour, en premier, dans la direction indiquée par la flèche. Assez grand pour une machine et son outil. Vous pouvez en placer autant que vous le souhaitez, sur une cour n'appartenant à aucun joueur (réservé à l'hôte ou à l'administrateur). Visible uniquement dans le menu Construction, sauf si l'option « Afficher les emplacements de stationnement » (Ctrl droit + P) est activée." />
-		<text name="tc_yardBaySmall_name" text="Aire de stationnement pour machines agricoles (petite)" />
-		<text name="tc_yardBaySmall_function" text="Une aire de stationnement plus petite pour les cours exiguës : suffisamment d'espace pour une remorque ou un tracteur. Les machines et remorques agricoles sont placées dans un emplacement libre, à l'avant de tout autre emplacement, face à la flèche. Vous pouvez en placer autant que vous le souhaitez, à condition qu'elles se trouvent sur une parcelle n'appartenant à aucun joueur (réservé à l'hôte ou à un administrateur). Cet emplacement est visible uniquement dans le menu Construction, sauf si l'option « Afficher les emplacements de stationnement » est activée (Ctrl droit + P)." />
+		<text name="tc_yardBay_function" text="Là où les machines et remorques d'un agriculteur apparaissent dans sa cour, dans le sens de la flèche. Autant que vous voulez, entières dans une cour sans joueur propriétaire (hôte ou admin). Pour redimensionner : cliquez sur un côté, déplacez-le, recliquez." />
 		<text name="tc_yardBay_noPermission" text="Seul l'hôte ou un administrateur peut placer un emplacement pour machines agricoles." />
 		<text name="tc_yardBay_owned" text="Ce terrain appartient à un joueur : ce n'est pas une cour de ferme." />
 		<text name="tc_yardBay_notYard" text="Ce terrain agricole n'est pas une cour de ferme. Définissez-la comme telle depuis la carte." />
@@ -3129,13 +3129,13 @@
 		<text name="tc_help_association_3" text="Recouvrement gratuit des factures impayées, avec de meilleures chances de recouvrement qu'un avocat. L'adhésion ou la sortie de l'association entraîne une modification du prix pour le reste de l'année." />
 		<text name="tc_help_cat_yard" text="Votre cour de ferme" />
 		<text name="tc_help_parking_title" text="Places de parking" />
-		<text name="tc_help_parking_1" text="Les machines revenant d'un chantier sont garées dans les emplacements que vous placez depuis l'onglet « Entrepreneur » du menu Construction. Les emplacements pour véhicules accueillent les tracteurs, les chargeuses et les engins automoteurs ; les emplacements pour outils accueillent les outils et les remorques ; les emplacements pour moissonneuses-batteuses accueillent les moissonneuses-batteuses. Il existe trois tailles d'emplacements, plus une très grande pour les moissonneuses-batteuses ou les outils et une très longue pour les outils longs, et elles sont orientées dans le sens de la flèche. Les machines déjà présentes sur le chantier peuvent être garées simultanément grâce à l'option « Tout garer » dans la vue « Véhicules » du Journal de bord : tout engin libre non encore placé, dételé, est placé dans un emplacement correspondant. Les masses d'alourdissement restent sur leur machine et sont garées avec elle. Lorsqu'un ouvrier utilise un tracteur pour un chantier, tout équipement non utilisé (par exemple, un chargeur frontal) est retiré et garé s'il y a un emplacement libre, sinon il reste sur place ; une masse d'alourdissement reste en place sauf si le chantier nécessite son attelage." />
+		<text name="tc_help_parking_1" text="Les machines revenant d'un chantier sont garées dans les emplacements que vous placez depuis l'onglet « Entrepreneur » du menu Construction. Les emplacements pour véhicules accueillent les tracteurs, les chargeuses et les engins automoteurs ; les emplacements pour outils accueillent les outils et les remorques ; les emplacements pour moissonneuses-batteuses accueillent les moissonneuses-batteuses. Un seul élément sert pour tous, y compris les zones de réparation : cliquez pour le placer, puis sur un côté, et de nouveau là où vous le voulez. Il accueille autant de machines qu'il en rentre, orientées vers la flèche. Les machines déjà présentes sur le chantier peuvent être garées simultanément grâce à l'option « Tout garer » dans la vue « Véhicules » du Journal de bord : tout engin libre non encore placé, dételé, est placé dans un emplacement correspondant. Les masses d'alourdissement restent sur leur machine et sont garées avec elle. Lorsqu'un ouvrier utilise un tracteur pour un chantier, tout équipement non utilisé (par exemple, un chargeur frontal) est retiré et garé s'il y a un emplacement libre, sinon il reste sur place ; une masse d'alourdissement reste en place sauf si le chantier nécessite son attelage." />
 		<text name="tc_help_parking_2_title" text="Choisir l'emplacement des machines" />
-		<text name="tc_help_parking_2" text="Placez-vous dans un emplacement et appuyez sur Maj+R (à la manette, attribuez-la dans Commandes) pour le réserver à certains types de machines ou à des machines spécifiques. Elles seront prioritaires et, une fois l'emplacement plein, elles seront déplacées vers un emplacement libre du même type." />
+		<text name="tc_help_parking_2" text="Placez-vous dans un emplacement et appuyez sur Maj+R (à la manette, attribuez-la dans Commandes) pour le réserver à certains types de machines ou à des machines spécifiques. Elles seront prioritaires et, une fois l'emplacement plein, elles seront déplacées vers un emplacement libre du même type. L'usage actuel, en haut, définit à quoi il sert : véhicules, outils, moissonneuses ou réparations. En dessous, chacune de vos machines indique si elle rentre." />
 		<text name="tc_help_parking_3_title" text="Plus de place" />
 		<text name="tc_help_parking_3" text="Une machine sans emplacement libre de son type attend. La boîte de réception vous propose de l'envoyer au magasin. Créez des emplacements supplémentaires, libérez ceux existants ou envoyez-la." />
 		<text name="tc_help_parking_4_title" text="Les emplacements sont visibles" />
-		<text name="tc_help_parking_4" text="Les emplacements ne sont visibles que dans le menu de construction, sauf si vous activez l'option « Afficher les emplacements de stationnement » dans les paramètres ou si vous appuyez sur Ctrl droit + P." />
+		<text name="tc_help_parking_4" text="Les emplacements ne sont visibles que dans le menu de construction, sauf si vous activez l'option « Afficher les emplacements de stationnement » dans les paramètres ou si vous appuyez sur Ctrl droit + P. Des lignes au-dessus du sol les délimitent : véhicules en bleu, outils en vert, récolteuses en orange, zones de réparation en rouge et points d'arrêt en blanc." />
 		<text name="tc_help_spots_title" text="Emplacements et sièges" />
 		<text name="tc_help_spots_1" text="Le personnel inactif patiente dans la cour, soit sur les emplacements prévus à cet effet, soit sur les sièges (chaise en bois, fauteuil à bascule ou fauteuil, au choix), accessibles depuis l'onglet « Entrepreneur » du menu Construction. Chaque emplacement est orienté vers sa flèche." />
 		<text name="tc_help_spots_2_title" text="Réserver un emplacement" />
@@ -3188,7 +3188,7 @@
 		<text name="tc_help_farmerYards_title" text="Cours des fermes" />
 		<text name="tc_help_farmerYards_1" text="Les fermes sur la carte qui ne sont possédées par aucun joueur sont des cours de fermes, exploitées depuis leurs bâtiments. En journée, un agriculteur se tient dans sa cour. Leurs bâtiments d'élevage ont des animaux, que vous voyez quand vous êtes près de la cour (le réglage Afficher les animaux des fermiers PNJ les masque). De temps en temps, un fermier vous demande de vendre ce que produisent ses animaux : quelques palettes qui attendent dans sa cour, à emmener à un point de vente sur votre propre plateau." />
 		<text name="tc_help_farmerYards_2_title" text="Aménagement d'une cour" />
-		<text name="tc_help_farmerYards_2" text="L'hôte ou un administrateur peut désigner une parcelle de terrain comme exploitation agricole, ou l'exclure, directement depuis son emplacement sur la carte du jeu. Un marqueur de centre de cour (menu Construction) définit le centre exact de la cour. Les emplacements pour machines agricoles (deux tailles) indiquent les emplacements de sortie des machines et remorques de l'agriculteur : une machine doit être placée dans l'emplacement libre où elle peut entrer avant tout autre. Veillez donc à les placer de manière à ce qu'un tracteur puisse y accéder." />
+		<text name="tc_help_farmerYards_2" text="L'hôte ou un administrateur peut désigner une parcelle de terrain comme exploitation agricole, ou l'exclure, directement depuis son emplacement sur la carte du jeu. Un marqueur de centre de cour (menu Construction) définit le centre exact de la cour. Les emplacements pour machines agricoles (redimensionnables par leurs côtés) indiquent les emplacements de sortie des machines et remorques de l'agriculteur : une machine doit être placée dans l'emplacement libre où elle peut entrer avant tout autre. Veillez donc à les placer de manière à ce qu'un tracteur puisse y accéder." />
 		<text name="tc_help_farmerYards_3_title" text="Aménagement" />
 		<text name="tc_help_farmerYards_3" text="Les emplacements pour se tenir debout et les sièges placés dans la cour de ferme sont réservés à l'agriculteur (hôte ou administrateur uniquement)." />
 		<text name="tc_help_farmerYards_4_title" text="Parler à un agriculteur" />
@@ -3279,7 +3279,7 @@
 		<text name="tc_help_workshopTrades_4_title" text="Employés négligents" />
 		<text name="tc_help_workshopTrades_4" text="Un travailleur négligent ou insuffisamment qualifié peut provoquer des pannes sur les machines qu'il utilise. Une machine dont l'entretien est en retard ne sera pas utilisée par un travailleur tant qu'elle n'aura pas été vérifiée, et une panne qui immobilise la machine d'un travailleur interrompt son travail jusqu'à ce qu'elle soit réparée. Une fois la machine réparée, le travailleur vous laisse une minute pour terminer votre tâche et ranger vos outils avant de reprendre votre travail." />
 		<text name="tc_help_repairContracts_title" text="Zones de réparation et devis" />
-		<text name="tc_help_repairContracts_1" text="Placez des zones de réparation depuis le menu Construction (un, trois ou six emplacements pour tracteurs, ou un emplacement pour moissonneuse-batteuse). Les clients y amènent leurs machines pour une réparation ou un entretien ; une offre est disponible dans la boîte de réception. Placez-vous dedans et appuyez sur Maj+R pour choisir les types de machines qu'elle accepte." />
+		<text name="tc_help_repairContracts_1" text="Placez une zone depuis le menu Construction, placez-vous dedans et appuyez sur Maj+R pour en faire une zone de réparation, pour tracteurs ou moissonneuses, et choisir les types de machines qu'elle accepte. Les clients y amènent leurs machines pour une réparation ou un entretien ; une offre est disponible dans la boîte de réception. Plus la zone est grande, plus elle en accueille à la fois." />
 		<text name="tc_help_repairContracts_2_title" text="Inspection préalable" />
 		<text name="tc_help_repairContracts_2" text="Inspectez la machine (une boîte à outils suffit, ou apportez-la à l'atelier) pour identifier le problème. Aucune autre intervention ne peut être effectuée tant qu'un prix n'est pas convenu. L'onglet Atelier liste ensuite chaque panne, les solutions possibles, si votre kit de réparation la prend en charge et votre forfait le plus économique." />
 		<text name="tc_help_repairContracts_3_title" text="Devis" />

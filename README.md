@@ -88,7 +88,7 @@ The mod has its own pages in the in-game menu's **Help**, covering every part of
 - A **Logbook** of every job and every machine's history: who had it, what it was doing, and what state it came back in
 
 ### Equipment
-- Machines out on a job leave the yard and come back to placeable **parking slots** (three sizes, for vehicles or implements, plus an extra large slot for harvesters or implements and an extra long one for long implements). Stand in one and press the activate key to keep it for some kinds of machine or particular machines. They're only visible in the construction menu, unless you turn on Show parking slots in the settings or press Right Ctrl+P
+- Machines out on a job leave the yard and come back to placeable **parking slots**. Place one, click its sides to size it, then stand in it and press Shift+R to choose whether it's for vehicles, implements or harvesters, keep it for some kinds of machine or particular machines, and see which of yours fit. They're only visible in the construction menu, unless you turn on Show parking slots in the settings or press Right Ctrl+P
 - Machines out on a job can't be sold or driven by anyone else until they're back
 
 ### Machinery auctions
@@ -99,7 +99,7 @@ The mod has its own pages in the in-game menu's **Help**, covering every part of
 ### Advanced Damage System support
 - Careless or under-skilled workers cause breakdowns, and a worker won't take out a machine that's overdue for its service
 - Your staff run ADS's workshop: field workers with mechanic, electrician, bodyworker or storekeeper trades work there whenever they're not out on a job (and can be trained up), with your office administrator as its advisor
-- **Repair contracts**: customers bring their machines to placeable **repair zones**. Inspect, quote your price, then fix it, following the **Workshop** tab
+- **Repair contracts**: customers bring their machines to **repair zones** (a parking slot set to repairs). Inspect, quote your price, then fix it, following the **Workshop** tab
 - **Field breakdowns**: farmers' machines break down on their fields or in their yards, and you're called out
 - Favours (fitting a part for a farmer) and **auction lot inspections** for farmers thinking of bidding
 - Its oils, parts packs and spare parts show in the Supplies tab, and old parts go in a placeable **disposal skip**

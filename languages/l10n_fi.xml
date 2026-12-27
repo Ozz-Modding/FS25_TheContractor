@@ -1551,26 +1551,31 @@
 		<text name="tc_lotInspection_detailValue" text="Erä %d, %s: huutokauppa päättyy %s" />
 		<text name="tc_lotInspection_note" text="%s. Se vaatii normaalin tarkastuksen ennen sitä; nopea visuaalinen tarkastus ei lasketa." />
 		<text name="tc_construction_tab" text="Maatalousurakointi" />
-		<text name="tc_parkingSlot_name" text="Ajoneuvon pysäköintipaikka" />
-		<text name="tc_parkingSlotMedium_name" text="Ajoneuvon pysäköintipaikka (keskikokoinen)" />
-		<text name="tc_parkingSlotLarge_name" text="Ajoneuvon pysäköintipaikka (suuri)" />
-		<text name="tc_parkingSlotVehicleXL_name" text="Ajoneuvon pysäköintipaikka (XL)" />
-		<text name="tc_parkingSlotImplement_name" text="Työkoneen pysäköintipaikka" />
-		<text name="tc_parkingSlotImplementMedium_name" text="Työkoneen pysäköintipaikka (keskikokoinen)" />
-		<text name="tc_parkingSlotImplementLarge_name" text="Työkoneen pysäköintipaikka (suuri)" />
-		<text name="tc_parkingSlotImplementXL_name" text="Työkoneen pysäköintipaikka (XL)" />
-		<text name="tc_parkingSlotImplementXXLLong_name" text="Työkoneen pysäköintipaikka (XXL pitkä)" />
-		<text name="tc_parkingSlotHarvester_name" text="Leikkuupuimurin pysäköintipaikka" />
-		<text name="tc_parkingSlotVehicle_function" text="Merkitsee pysäköintipaikan urakkatöistä palaaville ajoneuvoille (traktorit, kuormaajat, itseliikkuvat koneet) nuolen suuntaan. Työkoneet menevät työkoneiden pysäköintipaikoille ja puimurit puimureiden pysäköintipaikoille. Seiso asetetun paikan päällä valitaksesi, mitä se ottaa. Näkyvissä vain rakennusvalikossa, ellet ota käyttöön Näytä pysäköintipaikat -toimintoa (Oikea Ctrl+P)." />
-		<text name="tc_parkingSlotHarvester_function" text="Merkitsee pysäköintipaikan itseliikkuvalle puimurille (puimuri, rehu- tai juurikaskorjuukone), joka palaa urakkatöistä nuolen suuntaan. Sen pääty menee työkoneen pysäköintipaikkaan. Seiso asetetun paikan päällä valitaksesi, mitä se ottaa. Näkyvissä vain rakennusvalikossa, ellet ota käyttöön Näytä pysäköintipaikat -toimintoa (Oikea Ctrl+P)." />
-		<text name="tc_repairZone_name" text="Korjausalue" />
-		<text name="tc_repairZoneMedium_name" text="Korjausalue (3 paikkaa)" />
-		<text name="tc_repairZoneLarge_name" text="Korjausalue (6 paikkaa)" />
-		<text name="tc_repairZoneHarvester_name" text="Puimurin korjausalue" />
-		<text name="tc_repairZoneVehicle_function" text="Vaatii edistyneen vauriojärjestelmän. Asiakkaat tuovat traktorinsa tänne korjattavaksi tai huollettavaksi, yhden jokaiseen 4 metrin ruukkuun, nuolen suuntaan, ja työtarjous postilaatikossasi. Seiso asetetun alueen sisällä valitaksesi, minkä tyyppiset traktorit se ottaa. Näkyvissä vain rakennusvalikossa, ellet ota käyttöön Näytä pysäköintipaikat -asetusta (Oikea Ctrl+P)." />
-		<text name="tc_repairZoneHarvester_function" text="Edellyttää edistynyttä vahinkojärjestelmää. Asiakkaat tuovat itseliikkuvat puimurinsa (leikkuupuimurit, rehu- ja juurikasnoutokoneet) tänne korjattavaksi tai huollettavaksi, nuolen suuntaan, ja työtarjous postilaatikossasi. Seiso asetetun alueen sisällä valitaksesi, minkä tyyppiset traktorit se ottaa. Näkyvissä vain rakennusvalikossa, ellet ota käyttöön Näytä pysäköintipaikat -asetusta (Oikea Ctrl+P)." />
-		<text name="tc_repairZone_activate" text="Aseta korjausalueen suodatin" />
-		<text name="tc_repairZone_dialogTitle" text="Korjausalue" />
+		<text name="tc_zone_name" text="Pysäköintipaikka tai korjausalue"/>
+		<text name="tc_zone_function" text="Merkitsee pysäköintialueen urakoista palaaville koneille tai korjausalueen asiakkaiden koneille (ADS-modin kanssa). Aseta napsauttamalla. Muuta kokoa milloin vain: napsauta sivua, siirrä ja napsauta uudelleen. Seiso alueella ja valitse käyttö painamalla Shift+R. Koneet osoittavat nuolen suuntaan."/>
+		<text name="tc_zone_role_vehicle" text="Ajoneuvojen pysäköinti"/>
+		<text name="tc_zone_role_implement" text="Työkoneiden pysäköinti"/>
+		<text name="tc_zone_role_harvester" text="Puimurien pysäköinti"/>
+		<text name="tc_zone_role_repairVehicle" text="Traktorien korjaus"/>
+		<text name="tc_zone_role_repairHarvester" text="Puimurien korjaus"/>
+		<text name="tc_zone_currentRole" text="Nykyinen käyttö: %s"/>
+		<text name="tc_zone_changeRoleKey" text="Vaihda käyttöä painamalla %s"/>
+		<text name="tc_zone_roleInfo_vehicle" text="Traktorit, kuormaajat ja muut ajoneuvot pysäköidään tähän, kun ne palaavat urakasta."/>
+		<text name="tc_zone_roleInfo_implement" text="Työkoneet ja perävaunut pysäköidään tähän, kun ne palaavat urakasta."/>
+		<text name="tc_zone_roleInfo_harvester" text="Puimurit pysäköidään tähän, kun ne palaavat urakasta."/>
+		<text name="tc_zone_roleInfo_repairVehicle" text="Asiakkaat tuovat traktorinsa tähän korjattavaksi tai huollettavaksi. Jokaisesta tulee tarjous postilaatikkoosi."/>
+		<text name="tc_zone_roleInfo_repairHarvester" text="Asiakkaat tuovat puimurinsa tähän korjattavaksi tai huollettavaksi. Jokaisesta tulee tarjous postilaatikkoosi."/>
+		<text name="tc_zone_changeRole" text="Vaihda käyttöä"/>
+		<text name="tc_zone_fits" text="Mahtuu"/>
+		<text name="tc_zone_tooBig" text="Liian suuri"/>
+		<text name="tc_zone_activate" text="Määritä pysäköintipaikka tai korjausalue"/>
+		<text name="tc_zone_moveSide" text="Siirrä sivua"/>
+		<text name="tc_zone_putDown" text="Laske sivu"/>
+		<text name="tc_zone_refused_size" text="Alue ei voi olla sen kokoinen."/>
+		<text name="tc_zone_refused_land" text="Et omista koko sitä maata."/>
+		<text name="tc_zone_refused_inUse" text="Asiakkaan kone on tiellä tai matkalla tänne."/>
+		<text name="tc_repairZone_nothingFits" text="Mikään asiakkaan kone ei mahdu tänne. Suurenna aluetta."/>
+		<text name="tc_zone_size" text="%.1f x %.1f m"/>
 		<text name="tc_repairZone_dialogHint_vehicle" text="Asiakkaat tuovat vain valitsemasi traktorityypit. Mikään rastitettu ei ota vastaan sopivia traktoreita." />
 		<text name="tc_repairZone_dialogHint_harvester" text="Asiakkaat tuovat vain valitsemasi tyyppisiä puimureita. Mikään valittu puimuri ei ota vastaan sopivia." />
 		<text name="tc_repairZone_takesAny_vehicle" text="Mikä tahansa traktori" />
@@ -1945,7 +1950,6 @@
 		<text name="tc_claims_cause_tampering" text="Osia otettu tai vaihdettu korjauksen aikana" />
 		<text name="tc_drivers_customerVehicle" text="%s on asiakkaan kone korjattavana, joten tekoälyavustajat, AutoDrive, Courseplay ja Follow Me eivät voi ajaa sitä." />
 		<text name="tc_drivers_customerVehicleDialog" text="Tämä on asiakkaan kone korjattavana, joten tekoälyavustajat, AutoDrive, Courseplay ja Follow Me eivät voi ajaa sitä." />
-		<text name="tc_parkingSlotImplement_function" text="Merkitsee pysäköintipaikan urakkatöistä palaaville työkoneille ja perävaunuille nuolen suuntaan. Ajoneuvot ajavat ajoneuvojen pysäköintipaikoille. Seiso asetetun paikan päällä valitaksesi, mitä se vie. Näkyvissä vain rakennusvalikossa, ellet ota käyttöön Näytä pysäköintipaikat -toimintoa (Oikea Ctrl+P)." />
 		<text name="tc_parking_slotsShown" text="Näytetään pysäköintipaikat ja seisomapaikat" />
 		<text name="tc_parking_slotsHidden" text="Piilotetut pysäköintipaikat ja seisomapaikat" />
 		<text name="tc_vergeGuide_shown" text="Niittolinja näkyvissä" />
@@ -1974,8 +1978,6 @@
 		<text name="tc_seatSetup_remove" text="Poista istuin" />
 		<text name="tc_seatSetup_next" text="Seuraava istuin" />
 		<text name="tc_seatSetup_lookHint" text="Pidä hiiren oikeaa painiketta katsellaksesi ympärillesi" />
-		<text name="tc_parkingSlot_activate" text="Aseta pysäköintipaikan suodatin" />
-		<text name="tc_parkingSlot_dialogTitle" text="Pysäköintipaikan suodatin" />
 		<text name="tc_parkingSlot_dialogHeading" text="Käyttää: %s" />
 		<text name="tc_parkingSlot_dialogHint_vehicle" text="Rastita kategoriat tai koneet pitääksesi tämän paikan heille. He tulevat tänne ensin ja menevät suodattamattomaan ajoneuvopaikkaan, jos se on täynnä. Rastita ei mitään ottaaksesi minkä tahansa ajoneuvon." />
 		<text name="tc_parkingSlot_dialogHint_implement" text="Rastita kategoriat tai koneet pitääksesi tämän paikan heille. He tulevat tänne ensin ja menevät suodattamattomaan työkonepaikkaan, jos se on täynnä. Rastita ei mitään ottaaksesi minkä tahansa työkoneen." />
@@ -2021,9 +2023,7 @@
 		<text name="tc_yardCentre_notYard" text="Tämä viljelysmaa ei ole maanviljelijän piha. Aseta se ensin kartalta sellaiseksi." />
 		<text name="tc_yardCentre_taken" text="Tällä pihalla on jo keskipiste." />
 		<text name="tc_yardBay_name" text="Pihakonepaikka" />
-		<text name="tc_yardBay_function" text="Paikka, jossa maanviljelijän koneet ja perävaunut tulevat ulos heidän pihalleen, ennen kaikkea muuta, nuolen osoittamaan suuntaan. Tarpeeksi suuri koneelle ja sen työkoneelle. Aseta niin monta kuin haluat, kokonaisena pihalle, jota kukaan pelaaja ei omista (vain isäntä tai ylläpitäjä). Näkyvissä vain rakennusvalikossa, ellet ota käyttöön Näytä pysäköintipaikat -asetusta (Oikea Ctrl+P)." />
-		<text name="tc_yardBaySmall_name" text="Pihakonepaikka (pieni)" />
-		<text name="tc_yardBaySmall_function" text="Pienempi pihakonepaikka ahtaille pihoille: tilaa perävaunulle tai traktorille yksinään. Maanviljelijän koneet ja perävaunut tulevat ulos vapaaseen ruutuun kaikkien muiden eteen, nuolen osoittamaan suuntaan. Aseta niin monta kuin haluat, kokonaisena pihalle, jota kukaan pelaaja ei omista (vain isäntä tai ylläpitäjä). Näkyy vain rakennusvalikossa, ellet ota käyttöön Näytä pysäköintipaikat -toimintoa (Oikea Ctrl+P)." />
+		<text name="tc_yardBay_function" text="Tähän maanviljelijän koneet ja perävaunut tulevat pihalla, nuolen suuntaan. Aseta niin monta kuin haluat, kokonaan pihalle, jota kukaan pelaaja ei omista (vain isäntä tai ylläpitäjä). Muuta kokoa milloin vain: napsauta sivua, siirrä ja napsauta uudelleen." />
 		<text name="tc_yardBay_noPermission" text="Vain isäntä tai ylläpitäjä voi sijoittaa pihakoneen ruukun." />
 		<text name="tc_yardBay_owned" text="Pelaaja omistaa tämän maan: se ei ole maanviljelijän piha." />
 		<text name="tc_yardBay_notYard" text="Tämä viljelysmaa ei ole maanviljelijän piha. Aseta se ensin kartalta sellaiseksi." />
@@ -3129,13 +3129,13 @@
 		<text name="tc_help_association_3" text="Perii erääntyneitä laskuja maksutta ja tarjoaa paremmat mahdollisuudet saada rahat takaisin kuin asianajaja. Yhdistykseen liittyminen tai siitä eroaminen muuttaa vakuutusmaksua loppuvuodeksi." />
 		<text name="tc_help_cat_yard" text="Oma pihasi" />
 		<text name="tc_help_parking_title" text="Pysäköintipaikat" />
-		<text name="tc_help_parking_1" text="Työmaalta palaavat koneet pysäköidään pysäköintipaikoille, jotka asetat rakennusvalikon Urakoitsija-välilehdeltä. Ajoneuvopaikat ovat traktoreille, kuormaajille ja itseliikkuville koneille; työkonepaikat työkoneille ja perävaunuille; puimurien paikat puimureille. Niitä on saatavilla kolmessa koossa, ja lisäksi yksi erittäin suuri puimureita tai työkoneita varten ja yksi erittäin pitkä pitkille työkoneille on nuolen suuntaan. Pihalla jo olevat koneet voidaan pysäköidä kerralla lokikirjan Ajoneuvot-näkymän Pysäköi kaikki -toiminnolla: kaikki vapaana oleva, joka ei vielä ole paikallaan, irrotettuna, jokainen omaan paikkaansa. Painolastot pysyvät koneessa ja pysäköidään sen mukana. Kun työntekijä ottaa traktorin mukaansa työhön, kaikki siinä olevat, työssä käyttämättä jäävät laitteet (esimerkiksi etukuormaaja) otetaan pois ja pysäköidään, jos vapaa paikka on olemassa, tai jätetään paikoilleen, jos ei ole; paino pysyy paikallaan, ellei työ tarvitse vetokoukkua." />
+		<text name="tc_help_parking_1" text="Työmaalta palaavat koneet pysäköidään pysäköintipaikoille, jotka asetat rakennusvalikon Urakoitsija-välilehdeltä. Ajoneuvopaikat ovat traktoreille, kuormaajille ja itseliikkuville koneille; työkonepaikat työkoneille ja perävaunuille; puimurien paikat puimureille. Kaikille, myös korjausalueille, on yksi kohde: aseta se napsauttamalla, napsauta sitten sivua ja uudelleen siihen, mihin haluat sen. Siihen mahtuu niin monta konetta kuin tilaa on, nuolen suuntaan. Pihalla jo olevat koneet voidaan pysäköidä kerralla lokikirjan Ajoneuvot-näkymän Pysäköi kaikki -toiminnolla: kaikki vapaana oleva, joka ei vielä ole paikallaan, irrotettuna, jokainen omaan paikkaansa. Painolastot pysyvät koneessa ja pysäköidään sen mukana. Kun työntekijä ottaa traktorin mukaansa työhön, kaikki siinä olevat, työssä käyttämättä jäävät laitteet (esimerkiksi etukuormaaja) otetaan pois ja pysäköidään, jos vapaa paikka on olemassa, tai jätetään paikoilleen, jos ei ole; paino pysyy paikallaan, ellei työ tarvitse vetokoukkua." />
 		<text name="tc_help_parking_2_title" text="Pysäköintipaikkojen valinta" />
-		<text name="tc_help_parking_2" text="Seiso asetetun paikan päällä ja paina Shift+R (peliohjaimella määritä se Ohjaimet-valikossa) pitääksesi sen tietyntyyppisille koneille tai tietyille koneille. Ne menevät sinne ensin ja saman tyyppiseen suodattamattomaan paikkaan, kun se on täynnä." />
+		<text name="tc_help_parking_2" text="Seiso asetetun paikan päällä ja paina Shift+R (peliohjaimella määritä se Ohjaimet-valikossa) pitääksesi sen tietyntyyppisille koneille tai tietyille koneille. Ne menevät sinne ensin ja saman tyyppiseen suodattamattomaan paikkaan, kun se on täynnä. Ylhäällä oleva nykyinen käyttö määrää, mihin paikkaa käytetään: ajoneuvot, työkoneet, puimurit tai korjaukset. Sen alla jokaisen koneesi kohdalla näkyy, mahtuuko se." />
 		<text name="tc_help_parking_3_title" text="Ei tilaa" />
 		<text name="tc_help_parking_3" text="Kone, jossa ei ole vapaita paikkoja, odottaa, ja Saapuneet-kansio tarjoaa sen lähettämistä korjaamolle. Aseta lisää paikkoja, tyhjennä olemassa olevat tai lähetä se." />
 		<text name="tc_help_parking_4_title" text="Niiden näkeminen" />
-		<text name="tc_help_parking_4" text="Paikat näkyvät vain rakennusvalikossa, ellet ota käyttöön Näytä pysäköintipaikat -asetusta asetuksista tai paina oikeaa Ctrl+P-näppäinyhdistelmää." />
+		<text name="tc_help_parking_4" text="Paikat näkyvät vain rakennusvalikossa, ellet ota käyttöön Näytä pysäköintipaikat -asetusta asetuksista tai paina oikeaa Ctrl+P-näppäinyhdistelmää. Ne rajataan viivoilla maanpinnan yläpuolelle: ajoneuvot sinisellä, työkoneet vihreällä, korjuukoneet oranssilla, korjausalueet punaisella ja seisomapaikat valkoisella." />
 		<text name="tc_help_spots_title" text="Seisomapaikat ja istuimet" />
 		<text name="tc_help_spots_1" text="Joutilas henkilökunta odottaa pihalla seisomapaikoilla tai istuimilla (puinen tuoli, keinutuoli tai nojatuoli, jotka valitaan sitä mukaa, kun sijoitat sen) rakennusvalikon Urakoitsija-välilehdeltä. Jokainen osoittaa nuoleensa." />
 		<text name="tc_help_spots_2_title" text="Pidä yksi jollekulle" />
@@ -3188,7 +3188,7 @@
 		<text name="tc_help_farmerYards_title" text="Maanviljelijöiden pihat" />
 		<text name="tc_help_farmerYards_1" text="Kartalla olevat maatilat, joita kukaan pelaaja ei omista, ovat maanviljelijöiden pihoja, jotka on muokattu heidän rakennuksistaan. Päivänvalossa maanviljelijä seisoo pihallaan. Heidän navetoissaan on eläimiä, jotka näet ollessasi lähellä pihaa (asetus Näytä NPC-viljelijöiden eläimet piilottaa ne). Silloin tällöin viljelijä pyytää sinua myymään, mitä hänen eläimensä tuottavat: muutama lava pihalla, jotka viet omalla lavetillasi myyntipisteeseen." />
 		<text name="tc_help_farmerYards_2_title" text="Pihan perustaminen" />
-		<text name="tc_help_farmerYards_2" text="Isäntä tai ylläpitäjä voi merkitä viljelysmaan maanviljelijän pihaksi tai sulkea sellaisen pois pelin sisäisen kartan ruudusta. Pihan keskipisteen merkki (rakennusvalikko) määrittää, missä pihan keskipiste todella on. Pihakoneiden paikat (kahdessa koossa) merkitsevät, mistä maanviljelijän koneet ja perävaunut tulevat ulos: kone menee vapaaseen paikkaan, johon se mahtuu ennen muita, joten sijoita ne paikkaan, johon traktorilla pääsee." />
+		<text name="tc_help_farmerYards_2" text="Isäntä tai ylläpitäjä voi merkitä viljelysmaan maanviljelijän pihaksi tai sulkea sellaisen pois pelin sisäisen kartan ruudusta. Pihan keskipisteen merkki (rakennusvalikko) määrittää, missä pihan keskipiste todella on. Pihakoneiden paikat (kokoa muutetaan sivuja siirtämällä) merkitsevät, mistä maanviljelijän koneet ja perävaunut tulevat ulos: kone menee vapaaseen paikkaan, johon se mahtuu ennen muita, joten sijoita ne paikkaan, johon traktorilla pääsee." />
 		<text name="tc_help_farmerYards_3_title" text="Pukeutuminen" />
 		<text name="tc_help_farmerYards_3" text="Maanviljelijän pihalle sijoitetut seisomapaikat ja istuimet ovat kyseiselle maanviljelijälle (vain isäntä tai ylläpitäjä)." />
 		<text name="tc_help_farmerYards_4_title" text="Juttele maanviljelijän kanssa" />
@@ -3279,7 +3279,7 @@
 		<text name="tc_help_workshopTrades_4_title" text="Huolimattomat työntekijät" />
 		<text name="tc_help_workshopTrades_4" text="Huolimaton tai alikelpoinen työntekijä voi aiheuttaa rikkoutumisia koneille, joita he ottavat käyttöön. Työntekijä ei ota huoltoon myöhässä olevaa konetta pois ennen kuin se on huollettu. Koneen pysäyttävä vika keskeyttää työt, kunnes kone on korjattu. Kun korjaus on tehty, työntekijä antaa sinulle minuutin aikaa viimeistellä työ ja laittaa työkalusi pois ennen kuin jatkaa." />
 		<text name="tc_help_repairContracts_title" text="Korjausalueet ja tarjoukset" />
-		<text name="tc_help_repairContracts_1" text="Aseta korjausalueet rakennusvalikosta (yksi, kolme tai kuusi traktoripaikkaa tai puimurin paikka). Asiakkaat tuovat koneensa sinne korjattavaksi tai huollettavaksi, ja jokaisesta on tarjous Saapuneet-kansiossa. Seiso alueella ja paina Shift+R valitaksesi, millaisia koneita se ottaa vastaan." />
+		<text name="tc_help_repairContracts_1" text="Aseta alue rakennusvalikosta, seiso siinä ja paina Shift+R tehdäksesi siitä traktorien tai puimurien korjausalueen ja valitaksesi, millaisia koneita se ottaa vastaan. Asiakkaat tuovat koneensa sinne korjattavaksi tai huollettavaksi, ja jokaisesta on tarjous Saapuneet-kansiossa. Mitä suurempi alue, sitä useampi mahtuu kerralla." />
 		<text name="tc_help_repairContracts_2_title" text="Tarkasta ensin" />
 		<text name="tc_help_repairContracts_2" text="Tarkasta kone (työkalupakki käy tai tuo se korjaamoon) löytääksesi vian. Sille ei voida tehdä mitään muuta, ennen kuin hinnasta on sovittu. Korjaamo-välilehdellä luetellaan sitten jokainen vika, korjaustavat, kattaako korjaussarjasi sen ja halvin suunnitelmasi." />
 		<text name="tc_help_repairContracts_3_title" text="Tarjous" />

@@ -1551,26 +1551,31 @@
 		<text name="tc_lotInspection_detailValue" text="Kavel %d, %s: bieden sluit om %s" />
 		<text name="tc_lotInspection_note" text="%s. Het moet eerst een standaardinspectie ondergaan; een snelle visuele inspectie is niet voldoende." />
 		<text name="tc_construction_tab" text="Loonbedrijf" />
-		<text name="tc_parkingSlot_name" text="Parkeerplaats voor voertuigen" />
-		<text name="tc_parkingSlotMedium_name" text="Parkeerplaats voor voertuigen (middelgroot)" />
-		<text name="tc_parkingSlotLarge_name" text="Parkeerplaats voor voertuigen (groot)" />
-		<text name="tc_parkingSlotVehicleXL_name" text="Parkeerplaats voor voertuigen (XL)" />
-		<text name="tc_parkingSlotImplement_name" text="Parkeerplaats voor werktuigen" />
-		<text name="tc_parkingSlotImplementMedium_name" text="Parkeerplaats voor werktuigen (middelgroot)" />
-		<text name="tc_parkingSlotImplementLarge_name" text="Parkeerplaats voor werktuigen (groot)" />
-		<text name="tc_parkingSlotImplementXL_name" text="Parkeerplaats voor werktuigen (XL)" />
-		<text name="tc_parkingSlotImplementXXLLong_name" text="Parkeerplaats voor werktuigen (XXL lang)" />
-		<text name="tc_parkingSlotHarvester_name" text="Parkeerplaats voor oogstmachines" />
-		<text name="tc_parkingSlotVehicle_function" text="Markeer een parkeerplaats voor voertuigen (tractoren, laders, zelfrijdende machines) die terugkomen van werkzaamheden in opdracht, in de richting van de pijl. Werktuigen worden in de daarvoor bestemde parkeerplaatsen geplaatst en oogstmachines in de daarvoor bestemde parkeerplaatsen. Ga in een geplaatste parkeerplaats staan om te kiezen wat er geplaatst wordt. Alleen zichtbaar in het bouwmenu, tenzij je 'Parkeerplaatsen weergeven' inschakelt (Rechter Ctrl+P)." />
-		<text name="tc_parkingSlotHarvester_function" text="Markeer een parkeerplaats voor een zelfrijdende oogstmachine (maaidorser, voeder- of bietenoogstmachine) die terugkomt van contractwerkzaamheden, in de richting van de pijl. De maaibalk wordt in een parkeerplaats voor werktuigen geplaatst. Ga in een geplaatste parkeerplaats staan om te kiezen wat er geplaatst wordt. Alleen zichtbaar in het bouwmenu, tenzij je 'Parkeerplaatsen weergeven' inschakelt (Rechter Ctrl+P)." />
-		<text name="tc_repairZone_name" text="Reparatiezone" />
-		<text name="tc_repairZoneMedium_name" text="Reparatiezone (3 vakken)" />
-		<text name="tc_repairZoneLarge_name" text="Reparatiezone (6 vakken)" />
-		<text name="tc_repairZoneHarvester_name" text="Reparatiezone voor oogstmachines" />
-		<text name="tc_repairZoneVehicle_function" text="Vereist een geavanceerd schadesysteem. Klanten brengen hun tractoren hierheen voor reparatie of onderhoud, één in elke 4 meter brede vakken, met de pijl naar voren gericht, en ontvangen een werkaanbieding in hun inbox. Ga in een geplaatste zone staan om te kiezen welke soorten tractoren worden geaccepteerd. Alleen zichtbaar in het bouwmenu, tenzij je 'Parkeerplaatsen weergeven' inschakelt (Rechter Ctrl+P)." />
-		<text name="tc_repairZoneHarvester_function" text="Vereist een geavanceerd schadesysteem. Klanten brengen hun zelfrijdende oogstmachines (maaidorsers, voeder- en bietenrooiers) hierheen voor reparatie of onderhoud, met de pijl naar voren gericht, en ontvangen een werkaanbieding in hun inbox. Ga in een geplaatste zone staan om te kiezen welke soorten worden geaccepteerd. Alleen zichtbaar in het bouwmenu, tenzij je 'Parkeerplaatsen weergeven' inschakelt (Rechter Ctrl+P)." />
-		<text name="tc_repairZone_activate" text="Filter voor reparatiezone instellen" />
-		<text name="tc_repairZone_dialogTitle" text="Reparatiezone" />
+		<text name="tc_zone_name" text="Parkeerplaats of reparatiezone"/>
+		<text name="tc_zone_function" text="Markeert parkeerruimte voor machines die terug zijn van klussen, of een reparatiezone voor machines van klanten (met ADS). Klik om te plaatsen. Grootte aanpassen: klik op een zijde, verplaats die en klik opnieuw. Ga erin staan en druk op Shift+R om het gebruik te kiezen. Machines staan in de pijlrichting."/>
+		<text name="tc_zone_role_vehicle" text="Voertuigen parkeren"/>
+		<text name="tc_zone_role_implement" text="Werktuigen parkeren"/>
+		<text name="tc_zone_role_harvester" text="Oogstmachines parkeren"/>
+		<text name="tc_zone_role_repairVehicle" text="Tractorreparatie"/>
+		<text name="tc_zone_role_repairHarvester" text="Oogstmachinereparatie"/>
+		<text name="tc_zone_currentRole" text="Huidig gebruik: %s"/>
+		<text name="tc_zone_changeRoleKey" text="Druk op %s om het gebruik te wijzigen"/>
+		<text name="tc_zone_roleInfo_vehicle" text="Tractoren, laders en andere voertuigen worden hier geparkeerd als ze terug zijn van een klus."/>
+		<text name="tc_zone_roleInfo_implement" text="Werktuigen en aanhangers worden hier geparkeerd als ze terug zijn van een klus."/>
+		<text name="tc_zone_roleInfo_harvester" text="Oogstmachines worden hier geparkeerd als ze terug zijn van een klus."/>
+		<text name="tc_zone_roleInfo_repairVehicle" text="Klanten brengen hun tractoren hier voor een reparatie of onderhoudsbeurt. Voor elke tractor krijg je een aanbod in je inbox."/>
+		<text name="tc_zone_roleInfo_repairHarvester" text="Klanten brengen hun oogstmachines hier voor een reparatie of onderhoudsbeurt. Voor elke machine krijg je een aanbod in je inbox."/>
+		<text name="tc_zone_changeRole" text="Gebruik wijzigen"/>
+		<text name="tc_zone_fits" text="Past"/>
+		<text name="tc_zone_tooBig" text="Te groot"/>
+		<text name="tc_zone_activate" text="Parkeerplaats of reparatiezone instellen"/>
+		<text name="tc_zone_moveSide" text="Zijde verplaatsen"/>
+		<text name="tc_zone_putDown" text="Zijde neerzetten"/>
+		<text name="tc_zone_refused_size" text="Een zone kan niet zo groot of klein zijn."/>
+		<text name="tc_zone_refused_land" text="Niet al dat land is van jou."/>
+		<text name="tc_zone_refused_inUse" text="Er staat een machine van een klant in de weg, of er is er een onderweg."/>
+		<text name="tc_repairZone_nothingFits" text="Geen enkele machine van een klant past hier. Maak de zone groter."/>
+		<text name="tc_zone_size" text="%.1f x %.1f m"/>
 		<text name="tc_repairZone_dialogHint_vehicle" text="Klanten brengen alleen de soorten tractoren die je aanvinkt. Niets aangevinkts accepteert alle tractoren die passen." />
 		<text name="tc_repairZone_dialogHint_harvester" text="Klanten brengen alleen de soorten oogstmachines die u aanvinkt. Niets aangevinkts wordt meegenomen, ongeacht of het past." />
 		<text name="tc_repairZone_takesAny_vehicle" text="Elke tractor" />
@@ -1945,7 +1950,6 @@
 		<text name="tc_claims_cause_tampering" text="Onderdelen verwijderd of verwisseld tijdens reparatie" />
 		<text name="tc_drivers_customerVehicle" text="%s is een machine van een klant die voor reparatie is, dus AI-helpers, AutoDrive, Courseplay en Follow Me kunnen er niet mee rijden." />
 		<text name="tc_drivers_customerVehicleDialog" text="Dit is een machine van een klant die voor reparatie is, dus AI-helpers, AutoDrive, Courseplay en Follow Me kunnen er niet mee rijden." />
-		<text name="tc_parkingSlotImplement_function" text="Markeer een parkeerplaats voor werktuigen en aanhangers die terugkomen van contractwerkzaamheden, in de richting van de pijl. Voertuigen gaan in de voertuigparkeerplaatsen. Ga in een geplaatste plaats staan om te kiezen wat erin past. Alleen zichtbaar in het bouwmenu, tenzij je 'Parkeerplaatsen weergeven' inschakelt (Rechter Ctrl+P)." />
 		<text name="tc_parking_slotsShown" text="Parkeerplaatsen en wachtplekken weergeven" />
 		<text name="tc_parking_slotsHidden" text="Parkeerplaatsen en wachtplekken verbergen" />
 		<text name="tc_vergeGuide_shown" text="Maailijn bermen getoond" />
@@ -1974,8 +1978,6 @@
 		<text name="tc_seatSetup_remove" text="Stoel verwijderen" />
 		<text name="tc_seatSetup_next" text="Volgende stoel" />
 		<text name="tc_seatSetup_lookHint" text="Houd de rechtermuisknop ingedrukt om rond te kijken" />
-		<text name="tc_parkingSlot_activate" text="Parkeerplaatsfilter instellen" />
-		<text name="tc_parkingSlot_dialogTitle" text="Parkeerplaatsfilter" />
 		<text name="tc_parkingSlot_dialogHeading" text="Neemt: %s" />
 		<text name="tc_parkingSlot_dialogHint_vehicle" text="Vink categorieën of machines aan om deze plek voor hen te reserveren. Ze komen hier eerst aan en gaan naar een ongefilterde voertuigplek als deze vol is. Vink niets aan om elk voertuig te nemen." />
 		<text name="tc_parkingSlot_dialogHint_implement" text="Vink categorieën of machines aan om deze plek voor hen te reserveren. Ze komen hier eerst aan en gaan naar een ongefilterde werktuigplek als deze vol is. Vink niets aan om elk werktuig te nemen." />
@@ -2021,9 +2023,7 @@
 		<text name="tc_yardCentre_notYard" text="Dit stuk landbouwgrond is geen erf van een boer. Stel het eerst in als zodanig vanuit de kaart" />
 		<text name="tc_yardCentre_taken" text="Dit erf heeft al een middelpuntmarkering" />
 		<text name="tc_yardBay_name" text="Machineparkeerplaats" />
-		<text name="tc_yardBay_function" text="De plek waar de machines en aanhangers van een boer op zijn erf uitkomen, vooraan in de richting van de pijl. Groot genoeg voor een machine met werktuig. Plaats er zoveel als je wilt, op een erf dat niet van een speler is (alleen host of beheerder). Alleen zichtbaar in het bouwmenu, tenzij je 'Parkeerplaatsen weergeven' inschakelt (Rechter Ctrl+P)." />
-		<text name="tc_yardBaySmall_name" text="Machineparkeerplaats (Klein)" />
-		<text name="tc_yardBaySmall_function" text="Een kleinere machineparkeerplaats voor krappe erven: ruimte voor een aanhanger of een tractor. De machines en aanhangers van een boer komen uit in een vrije parkeerplaats vóór alle andere, in de richting die de pijl aangeeft. Plaats er zoveel als je wilt, in hun geheel op een erf dat niet van een andere speler is (alleen host of beheerder). Alleen zichtbaar in het bouwmenu, tenzij je 'Parkeerplaatsen weergeven' inschakelt (Rechter Ctrl+P)." />
+		<text name="tc_yardBay_function" text="Hier verschijnen de machines en aanhangers van een boer op zijn erf, in de pijlrichting. Plaats er zoveel je wilt, helemaal op een erf dat van geen speler is (alleen host of beheerder). Grootte aanpassen: klik op een zijde, verplaats die en klik opnieuw." />
 		<text name="tc_yardBay_noPermission" text="Alleen de host of een beheerder kan een parkeerplaats voor machines op het erf plaatsen." />
 		<text name="tc_yardBay_owned" text="Een speler is eigenaar van dit land: het is geen erf van een boer" />
 		<text name="tc_yardBay_notYard" text="Dit stuk landbouwgrond is geen erf van een boer. Stel het eerst in als zodanig vanuit de kaart" />
@@ -3129,13 +3129,13 @@
 		<text name="tc_help_association_3" text="Gaat gratis achterstallige facturen na, met een grotere kans om het geld terug te vorderen dan een advocaat. Lid worden van of uittreden uit de vereniging heeft invloed op de premie voor de rest van het jaar." />
 		<text name="tc_help_cat_yard" text="Uw terrein" />
 		<text name="tc_help_parking_title" text="Parkeerplaatsen" />
-		<text name="tc_help_parking_1" text="Machines die terugkomen van een klus worden geparkeerd in parkeerplaatsen die u aanmaakt via het tabblad 'Aannemer' in het bouwmenu. Voertuigplaatsen zijn voor tractoren, laders en zelfrijdende machines; werktuigplaatsen zijn voor werktuigen en aanhangers; oogstmachineplaatsen zijn voor oogstmachines. Ze zijn er in drie maten, plus een extra grote voor oogstmachines of werktuigen en een extra lange voor lange werktuigen, en wijzen naar de pijl. Machines die zich al op het terrein bevinden, kunnen in één keer worden geparkeerd met 'Alles parkeren' in het voertuigoverzicht van het logboek: alles wat vrij is en nog niet in een plaats staat, losgekoppeld, elk in een plaats van het juiste type. Ballastgewichten blijven aan de machine bevestigd en worden samen met de machine geparkeerd. Wanneer een werknemer een tractor meeneemt naar een klus, wordt alles wat niet nodig is voor de klus (bijvoorbeeld een voorlader) eraf gehaald en geparkeerd als er een vrije plaats is, of blijft het staan waar het stond als dat niet het geval is; een ballastgewicht blijft eraan zitten, tenzij de klus de koppeling nodig heeft." />
+		<text name="tc_help_parking_1" text="Machines die terugkomen van een klus worden geparkeerd in parkeerplaatsen die u aanmaakt via het tabblad 'Aannemer' in het bouwmenu. Voertuigplaatsen zijn voor tractoren, laders en zelfrijdende machines; werktuigplaatsen zijn voor werktuigen en aanhangers; oogstmachineplaatsen zijn voor oogstmachines. Er is één object voor allemaal, ook voor reparatiezones: klik om het te plaatsen, klik dan op een zijde en nogmaals waar je die wilt hebben. Er passen zoveel machines in als er ruimte is, in de richting van de pijl. Machines die zich al op het terrein bevinden, kunnen in één keer worden geparkeerd met 'Alles parkeren' in het voertuigoverzicht van het logboek: alles wat vrij is en nog niet in een plaats staat, losgekoppeld, elk in een plaats van het juiste type. Ballastgewichten blijven aan de machine bevestigd en worden samen met de machine geparkeerd. Wanneer een werknemer een tractor meeneemt naar een klus, wordt alles wat niet nodig is voor de klus (bijvoorbeeld een voorlader) eraf gehaald en geparkeerd als er een vrije plaats is, of blijft het staan waar het stond als dat niet het geval is; een ballastgewicht blijft eraan zitten, tenzij de klus de koppeling nodig heeft." />
 		<text name="tc_help_parking_2_title" text="Kiezen welke apparaten waar parkeren" />
-		<text name="tc_help_parking_2" text="Ga in een geplaatste parkeerplaats staan en druk op Shift+R (met een controller: stel hem in bij Besturing) om deze te reserveren voor bepaalde soorten machines of specifieke machines. Deze gaan eerst naar die parkeerplaats en worden naar een ongefilterde parkeerplaats van hetzelfde type verplaatst wanneer deze vol is." />
+		<text name="tc_help_parking_2" text="Ga in een geplaatste parkeerplaats staan en druk op Shift+R (met een controller: stel hem in bij Besturing) om deze te reserveren voor bepaalde soorten machines of specifieke machines. Deze gaan eerst naar die parkeerplaats en worden naar een ongefilterde parkeerplaats van hetzelfde type verplaatst wanneer deze vol is. Het huidige gebruik bovenaan bepaalt waarvoor de plaats is: voertuigen, werktuigen, oogstmachines of reparaties. Daaronder zie je bij elk van je machines of die past." />
 		<text name="tc_help_parking_3_title" text="Geen ruimte" />
 		<text name="tc_help_parking_3" text="Een machine zonder vrije parkeerplaats van dat type wacht en de inbox biedt aan om deze naar de werkplaats te sturen. Plaats meer parkeerplaatsen, maak de parkeerplaatsen die je hebt vrij of stuur de machine." />
 		<text name="tc_help_parking_4_title" text="Ze zien" />
-		<text name="tc_help_parking_4" text="Parkeerplaatsen zijn alleen zichtbaar in het bouwmenu, tenzij je 'Parkeerplaatsen weergeven' inschakelt in de instellingen of op Ctrl+P drukt." />
+		<text name="tc_help_parking_4" text="Parkeerplaatsen zijn alleen zichtbaar in het bouwmenu, tenzij je 'Parkeerplaatsen weergeven' inschakelt in de instellingen of op Ctrl+P drukt. Lijnen boven de grond geven ze aan: voertuigen blauw, werktuigen groen, oogstmachines oranje, reparatiezones rood en wachtplekken wit." />
 		<text name="tc_help_spots_title" text="Staanden en zitplaatsen" />
 		<text name="tc_help_spots_1" text="Inactieve medewerkers wachten op de binnenplaats op staande plekken of op zitplaatsen (een houten stoel, schommelstoel of fauteuil, te kiezen tijdens het plaatsen) via het tabblad Aannemer in het bouwmenu. Elke plek wijst naar de bijbehorende pijl." />
 		<text name="tc_help_spots_2_title" text="Een plek reserveren voor iemand" />
@@ -3188,7 +3188,7 @@
 		<text name="tc_help_farmerYards_title" text="Boerenerven" />
 		<text name="tc_help_farmerYards_1" text="Boerderijen op de kaart die geen enkele speler bezit, zijn boerenerven, afgebakend vanuit hun gebouwen. Overdag staat een boer in zijn erf. Hun stallen hebben dieren, die je ziet als je bij het erf bent (de instelling Dieren van NPC-boeren tonen zet ze uit). Af en toe vraagt een boer je te verkopen wat zijn dieren opbrengen: een paar pallets op zijn erf, die je op je eigen platte wagen naar een verkooppunt brengt." />
 		<text name="tc_help_farmerYards_2_title" text="Een erf instellen" />
-		<text name="tc_help_farmerYards_2" text="De host of een beheerder kan een stuk landbouwgrond markeren als erf van een boer, of juist uitsluiten, door het vakje op de in-game kaart aan te geven. Een markering voor het midden van het erf (bouwmenu) geeft aan waar het midden van het erf zich daadwerkelijk bevindt. De machinevakken op het erf (twee maten) geven aan waar de machines en aanhangers van de boer moeten worden uitgezet: een machine gaat eerst in een vrij vak waar hij in past, dus plaats ze waar je met een tractor kunt komen." />
+		<text name="tc_help_farmerYards_2" text="De host of een beheerder kan een stuk landbouwgrond markeren als erf van een boer, of juist uitsluiten, door het vakje op de in-game kaart aan te geven. Een markering voor het midden van het erf (bouwmenu) geeft aan waar het midden van het erf zich daadwerkelijk bevindt. De machinevakken op het erf (grootte aan te passen via de zijden) geven aan waar de machines en aanhangers van de boer moeten worden uitgezet: een machine gaat eerst in een vrij vak waar hij in past, dus plaats ze waar je met een tractor kunt komen." />
 		<text name="tc_help_farmerYards_3_title" text="Aankleding" />
 		<text name="tc_help_farmerYards_3" text="Staanden en zitplaatsen op het erf van een boer zijn alleen voor die boer (host of beheerder)." />
 		<text name="tc_help_farmerYards_4_title" text="Praten met een boer" />
@@ -3279,7 +3279,7 @@
 		<text name="tc_help_workshopTrades_4_title" text="Onzorgvuldige werknemers" />
 		<text name="tc_help_workshopTrades_4" text="Een onzorgvuldige of ongeschoolde werknemer kan storingen veroorzaken aan de machines die hij of zij gebruikt. Een machine die aan onderhoud toe is, zal niet door een werknemer worden gebruikt totdat deze is nagekeken, en een storing die de machine van een werknemer stilzet, zorgt ervoor dat zijn of haar werk wordt onderbroken totdat de machine is gerepareerd. Zodra dat is gebeurd, geeft de werknemer u een minuut om uw werk af te ronden en uw gereedschap op te bergen voordat hij of zij verdergaat." />
 		<text name="tc_help_repairContracts_title" text="Reparatiezones en offertes" />
-		<text name="tc_help_repairContracts_1" text="Plaats reparatiezones vanuit het bouwmenu (één, drie of zes tractorplaatsen, of een oogstmachineplaats). Klanten brengen hun machines daarheen voor een reparatie of onderhoud, elk met een offerte in de inbox. Ga erin staan en druk op Shift+R om te kiezen welke soorten machines hij aanneemt." />
+		<text name="tc_help_repairContracts_1" text="Plaats een zone vanuit het bouwmenu, ga erin staan en druk op Shift+R om er een reparatiezone van te maken, voor tractoren of oogstmachines, en te kiezen welke soorten machines hij aanneemt. Klanten brengen hun machines daarheen voor een reparatie of onderhoud, elk met een offerte in de inbox. Hoe groter de zone, hoe meer er tegelijk kunnen staan." />
 		<text name="tc_help_repairContracts_2_title" text="Eerst inspecteren" />
 		<text name="tc_help_repairContracts_2" text="Inspecteer de machine (een gereedschapskist volstaat, of breng hem naar de werkplaats) om te achterhalen wat er mis is. Er kan niets anders aan de machine worden gedaan totdat er een prijs is overeengekomen. Op het tabblad Werkplaats worden vervolgens alle storingen weergegeven, de manieren om ze te verhelpen, of uw kit ze dekt en uw goedkoopste plan." />
 		<text name="tc_help_repairContracts_3_title" text="Offerte" />

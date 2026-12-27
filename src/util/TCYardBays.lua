@@ -12,8 +12,8 @@
 -- out, so the clear check alone isn't enough. A retry's own claim keeps its
 -- own bay out, which is what a retry wants (its spot was blocked).
 --
--- Among the free bays a machine fits in (with RepairContracts' CLEARANCE,
--- which the arrival checks too), the smallest, so a trailer leaves the big
+-- Among the free bays a machine fits in (its listed size alone, as in a
+-- parking slot: a bay holds one), the smallest, so a trailer leaves the big
 -- bays for a machine with its attachment; a random one of that size. It
 -- stands in the bay's middle facing the bay's way. The bay is trusted: the
 -- player put it there, so there are no ground checks.
@@ -158,19 +158,18 @@ function TCYardBays.getClaims()
     return claims
 end
 
--- Whether a model ({ width, length }) fits in the area with clearance.
-function TCYardBays.fits(area, model, clearance)
-    clearance = clearance or 0
-    return model.width + clearance <= area.width + 0.001 and model.length + clearance <= area.length + 0.001
+-- Whether a model ({ width, length }) fits in the area.
+function TCYardBays.fits(area, model)
+    return model.width <= area.width + 0.001 and model.length <= area.length + 0.001
 end
 
 -- Of the areas, the ones the model fits in that isFree(area) says are
 -- free, the smallest; a random one of those: x, z, rotY, area, or nil.
 -- Pure apart from isFree and random, for the tests.
-function TCYardBays.pick(areas, model, random, isFree, clearance)
+function TCYardBays.pick(areas, model, random, isFree)
     local fitting = {}
     for _, area in ipairs(areas) do
-        if TCYardBays.fits(area, model, clearance) and isFree(area) then
+        if TCYardBays.fits(area, model) and isFree(area) then
             table.insert(fitting, area)
         end
     end
@@ -216,7 +215,7 @@ function TCYardBays.pickOnYard(farmlandId, model, random)
         end
         local bayX, bayZ, bayRotY = TCYardBays.getPose(bay)
         return TCParking.isAreaClear(bayX, bayZ, bayRotY, bay.width, bay.length, model.height)
-    end, TheContractorRepairContracts.CLEARANCE)
+    end)
     if x ~= nil then
         TCLog.info("TheContractor: yard %d: a %.1f x %.1f m bay for a %.1f x %.1f m machine at %.0f, %.0f",
             farmlandId, area.width, area.length, model.width, model.length, x, z)

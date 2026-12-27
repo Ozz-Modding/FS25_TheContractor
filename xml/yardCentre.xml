@@ -3,7 +3,7 @@
     146 yard centre marker: where a farmer's yard really is
     (src/placeables/PlaceableTCYardCentre.lua). Only placeable on a yard no
     player owns, one per yard, by the host or an admin. A marker only: it
-    shares the standing spot's i3d (065), its stripes shown with the
+    shares the standing spot's i3d (065), its outline shown with the
     parking slots. Nobody stands on it, so the code keeps the i3d's blocker
     out of physics. Its store image is its own (images/store/yardCentre.dds).
 -->
@@ -46,7 +46,7 @@
         </sounds>
     </placement>
 
-    <yardCentre startNode="areaStart" widthNode="areaWidth" heightNode="areaHeight" visualsNode="visuals"
+    <yardCentre startNode="areaStart" widthNode="areaWidth" heightNode="areaHeight"
         blockerNode="blocker" />
 
     <i3dMappings>
@@ -57,7 +57,6 @@
         <i3dMapping id="testAreaStart" node="0>3|0" />
         <i3dMapping id="testAreaEnd" node="0>3|0|0" />
         <i3dMapping id="pickCollision" node="0>4" />
-        <i3dMapping id="visuals" node="0>5" />
         <i3dMapping id="blocker" node="0>7" />
     </i3dMappings>
 </placeable>

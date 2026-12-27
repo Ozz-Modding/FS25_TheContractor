@@ -1,21 +1,21 @@
 -- The customise key (130): Shift+R on keyboard (TC_CUSTOMIZE, modDesc), no
 -- gamepad binding. On foot, it sets up whatever of the farm's the local
--- player is at: a standing spot or seat (120, TCStandingSpotActivatable), a
--- parking slot (086, TCParkingSlotActivatable) or a repair zone (100,
--- TCRepairZoneActivatable), opening 086's TCParkingSlotDialog for it.
+-- player is at: a standing spot or seat (120, TCStandingSpotActivatable) or a
+-- parking slot or repair zone (258, TCZoneSetup), opening
+-- TCParkingSlotDialog for it.
 --
 -- These used to be vanilla activatables on R, where only the nearest prompt
 -- of all is offered, so a vehicle or door nearby hid them, and R is now for
 -- talking to whoever's on a spot (TCYardTalkWorld). This is its own action,
 -- registered with the on-foot player's action events (as TCParking's slot
 -- toggle is), its prompt text shown only while there's something to set up:
--- the nearest of the three (getTarget).
+-- the nearest of them (getTarget).
 --
 -- Local only: the dialog sends its own event.
 
 TCCustomizePrompt = {}
 
-TCCustomizePrompt.KIND = { SPOT = "spot", SLOT = "slot", ZONE = "zone" }
+TCCustomizePrompt.KIND = { SPOT = "spot", ZONE = "zone" }
 local KIND = TCCustomizePrompt.KIND
 
 -- The action event on the on-foot context (nil until the player's events are
@@ -38,28 +38,17 @@ function TCCustomizePrompt.pickTarget(candidates)
 end
 
 -- What a local player on foot at x, z can set up: the nearest of their
--- farm's spot within reach and slot and zone they're standing in.
+-- farm's spot within reach and the zone they're standing in.
 function TCCustomizePrompt.getTarget(x, z)
     local spot = TCStandingSpotActivatable.getOwnSpotNear(x, z)
-    local slot = TCParkingSlotActivatable.getOwnSlotAt(x, z)
-    local zone = TheContractorRepairContracts ~= nil and TCRepairZoneActivatable.getOwnZoneAt(x, z) or nil
+    local zone, zoneDistance = TCZoneSetup.getOwnZoneAt(x, z)
     local candidates = {}
     if spot ~= nil then
         table.insert(candidates, { kind = KIND.SPOT, object = spot,
             distance = TCStandingSpotActivatable.getStandDistance(spot, x, z) })
     end
-    if slot ~= nil then
-        table.insert(candidates, { kind = KIND.SLOT, object = slot,
-            distance = TCParkingSlotActivatable.getMiddleDistance(slot, x, z) })
-    end
     if zone ~= nil then
-        local area = PlaceableTCRepairZone.getArea(zone)
-        local distance = math.huge
-        if area ~= nil then
-            local middleX, middleZ = PlaceableTCRepairZone.getAreaCentre(area)
-            distance = MathUtil.vector2Length(x - middleX, z - middleZ)
-        end
-        table.insert(candidates, { kind = KIND.ZONE, object = zone, distance = distance })
+        table.insert(candidates, { kind = KIND.ZONE, object = zone, distance = zoneDistance })
     end
     return TCCustomizePrompt.pickTarget(candidates)
 end
@@ -68,10 +57,8 @@ end
 function TCCustomizePrompt.getText(target)
     if target.kind == KIND.SPOT then
         return g_i18n:getText(TCStandingSpotActivatable.getTextKey(target.object, "activate"))
-    elseif target.kind == KIND.ZONE then
-        return g_i18n:getText("tc_repairZone_activate")
     end
-    return g_i18n:getText("tc_parkingSlot_activate")
+    return g_i18n:getText("tc_zone_activate")
 end
 
 local function setShownText(text)
@@ -109,10 +96,8 @@ function TCCustomizePrompt.onCustomizeAction()
     end
     if target.kind == KIND.SPOT then
         TCParkingSlotDialog.show(target.object, TCStandingSpotActivatable.SPOT_ADAPTER)
-    elseif target.kind == KIND.ZONE then
-        TCParkingSlotDialog.show(target.object, TCRepairZoneActivatable.ZONE_ADAPTER)
     else
-        TCParkingSlotDialog.show(target.object)
+        TCParkingSlotDialog.show(target.object, TCZoneSetup.ADAPTER)
     end
 end
 

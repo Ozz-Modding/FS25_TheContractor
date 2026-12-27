@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+
+<!-- The zone (258, xml/zone.xml): nodes only. PlaceableTCZone moves the
+     footprint's three as it's sized; the test area is for placing it, inset
+     5 cm so zones can go flush against each other. Written by hand. -->
+<i3D name="zone.i3d" version="1.6" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://i3d.giants.ch/schema/i3d-1.6.xsd">
+  <Asset>
+    <Export program="GIANTS Editor 64bit" version="10.0.13"/>
+  </Asset>
+
+  <Files>
+  </Files>
+
+  <Materials>
+  </Materials>
+
+  <Shapes>
+  </Shapes>
+
+  <Scene>
+    <TransformGroup name="zone" nodeId="1">
+      <TransformGroup name="areaStart" translation="-2 0 -4.5" nodeId="2"/>
+      <TransformGroup name="areaWidth" translation="2 0 -4.5" nodeId="3"/>
+      <TransformGroup name="areaHeight" translation="-2 0 4.5" nodeId="4"/>
+      <TransformGroup name="testAreaStart" translation="-1.95 0 -4.45" nodeId="5">
+        <TransformGroup name="testAreaEnd" translation="3.9 1 8.9" nodeId="6"/>
+      </TransformGroup>
+    </TransformGroup>
+  </Scene>
+
+</i3D>

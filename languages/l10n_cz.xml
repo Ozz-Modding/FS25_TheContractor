@@ -1551,26 +1551,31 @@
 		<text name="tc_lotInspection_detailValue" text="Položka %d, %s: dražba končí %s" />
 		<text name="tc_lotInspection_note" text="%s. Předtím je nutná standardní kontrola; rychlá vizuální kontrola se nepočítá." />
 		<text name="tc_construction_tab" text="Zemědělské služby" />
-		<text name="tc_parkingSlot_name" text="Parkovací místo pro vozidla" />
-		<text name="tc_parkingSlotMedium_name" text="Parkovací místo pro vozidla (střední)" />
-		<text name="tc_parkingSlotLarge_name" text="Parkovací místo pro vozidla (velké)" />
-		<text name="tc_parkingSlotVehicleXL_name" text="Parkovací místo pro vozidla (XL)" />
-		<text name="tc_parkingSlotImplement_name" text="Parkovací místo pro nářadí" />
-		<text name="tc_parkingSlotImplementMedium_name" text="Parkovací místo pro nářadí (střední)" />
-		<text name="tc_parkingSlotImplementLarge_name" text="Parkovací místo pro nářadí (velké)" />
-		<text name="tc_parkingSlotImplementXL_name" text="Parkovací místo pro nářadí (XL)" />
-		<text name="tc_parkingSlotImplementXXLLong_name" text="Parkovací místo pro nářadí (XXL dlouhé)" />
-		<text name="tc_parkingSlotHarvester_name" text="Parkovací místo pro sklízecí stroj" />
-		<text name="tc_parkingSlotVehicle_function" text="Označuje parkovací místo pro vozidla (traktory, nakladače, samojízdné stroje) vracející se ze smluvních prací, směrem k šipce. Nářadí se umisťuje do parkovacích slotů pro nářadí a sklízeče do parkovacích slotů pro sklízeče. Postavte se do umístěného slotu a vyberte si, co si vezmete. Viditelné pouze v nabídce konstrukce, pokud nezapnete Zobrazit parkovací sloty (pravý Ctrl+P)." />
-		<text name="tc_parkingSlotHarvester_function" text="Označuje parkovací místo pro samojízdný sklízeč (kombajn, řezačku nebo řepný sklízeč) vracející se ze smluvních prací, čelem k šipce. Jeho žací lišta se umisťuje do parkovacího slotu pro nářadí. Postavte se do umístěného slotu a vyberte si, co si vezmete. Viditelné pouze v nabídce konstrukce, pokud nezapnete Zobrazit parkovací sloty (pravý Ctrl+P)." />
-		<text name="tc_repairZone_name" text="Opravní zóna" />
-		<text name="tc_repairZoneMedium_name" text="Opravní zóna (3 boxy)" />
-		<text name="tc_repairZoneLarge_name" text="Opravní zóna (6 boxů)" />
-		<text name="tc_repairZoneHarvester_name" text="Opravní zóna pro sklízeč" />
-		<text name="tc_repairZoneVehicle_function" text="Vyžaduje pokročilý systém poškození. Zákazníci sem přivážejí své traktory na opravu nebo servis, jeden v každém 4m prostoru, čelem k šipce, s nabídkou práce ve vaší schránce. Postavte se do umístěné zóny a vyberte si, jaké typy traktorů sem přivezou. Viditelné pouze v nabídce konstrukce, pokud nezapnete Zobrazit parkovací místa (pravý Ctrl+P)." />
-		<text name="tc_repairZoneHarvester_function" text="Vyžaduje pokročilý systém poškození. Zákazníci sem přivážejí své samojízdné sklízecí stroje (kombajny, řezací a řepné sklízeče) na opravu nebo servis, čelem k šipce, s nabídkou práce ve vaší schránce. Postavte se do umístěné zóny a vyberte si, které typy traktorů sem přivezou. Viditelné pouze v nabídce konstrukce, pokud nezapnete Zobrazit parkovací místa (pravý Ctrl+P)." />
-		<text name="tc_repairZone_activate" text="Nastavení filtru zóny opravy" />
-		<text name="tc_repairZone_dialogTitle" text="Zóna opravy" />
+		<text name="tc_zone_name" text="Parkovací místo nebo opravná zóna"/>
+		<text name="tc_zone_function" text="Vyznačí parkování pro stroje vracející se ze zakázek nebo opravnu pro stroje zákazníků (s Advanced Damage System). Umístíte kliknutím. Velikost změníte kdykoli: klikněte na stranu, posuňte ji a klikněte znovu. Stůjte uvnitř a stiskněte Shift+R pro volbu účelu. Stroje stojí ve směru šipky."/>
+		<text name="tc_zone_role_vehicle" text="Parkování vozidel"/>
+		<text name="tc_zone_role_implement" text="Parkování nářadí"/>
+		<text name="tc_zone_role_harvester" text="Parkování sklízečů"/>
+		<text name="tc_zone_role_repairVehicle" text="Opravy traktorů"/>
+		<text name="tc_zone_role_repairHarvester" text="Opravy sklízečů"/>
+		<text name="tc_zone_currentRole" text="Současný účel: %s"/>
+		<text name="tc_zone_changeRoleKey" text="Stiskněte %s pro změnu účelu"/>
+		<text name="tc_zone_roleInfo_vehicle" text="Traktory, nakladače a další vozidla se sem zaparkují po návratu ze zakázky."/>
+		<text name="tc_zone_roleInfo_implement" text="Nářadí a přívěsy se sem zaparkují po návratu ze zakázky."/>
+		<text name="tc_zone_roleInfo_harvester" text="Sklízeče se sem zaparkují po návratu ze zakázky."/>
+		<text name="tc_zone_roleInfo_repairVehicle" text="Zákazníci sem vozí své traktory k opravě nebo servisu. Ke každému dostanete nabídku do doručené pošty."/>
+		<text name="tc_zone_roleInfo_repairHarvester" text="Zákazníci sem vozí své sklízeče k opravě nebo servisu. Ke každému dostanete nabídku do doručené pošty."/>
+		<text name="tc_zone_changeRole" text="Změnit účel"/>
+		<text name="tc_zone_fits" text="Vejde se"/>
+		<text name="tc_zone_tooBig" text="Moc velký"/>
+		<text name="tc_zone_activate" text="Nastavit parkovací místo nebo opravnou zónu"/>
+		<text name="tc_zone_moveSide" text="Posunout stranu"/>
+		<text name="tc_zone_putDown" text="Položit stranu"/>
+		<text name="tc_zone_refused_size" text="Zóna nemůže mít takovou velikost."/>
+		<text name="tc_zone_refused_land" text="Nevlastníte celý tento pozemek."/>
+		<text name="tc_zone_refused_inUse" text="Překáží tu stroj zákazníka nebo je sem na cestě."/>
+		<text name="tc_repairZone_nothingFits" text="Nevejde se sem žádný stroj zákazníka. Zvětšete zónu."/>
+		<text name="tc_zone_size" text="%.1f x %.1f m"/>
 		<text name="tc_repairZone_dialogHint_vehicle" text="Zákazníci sem přivážejí pouze typy traktorů, které zaškrtnete. Nic zaškrtnutého nezahrnuje žádné, které se hodí." />
 		<text name="tc_repairZone_dialogHint_harvester" text="Zákazníci přivážejí pouze typy sklízečů, které zaškrtnete. Nic z označených sklízečů nepasuje na žádné, které se hodí." />
 		<text name="tc_repairZone_takesAny_vehicle" text="Jakýkoli traktor" />
@@ -1945,7 +1950,6 @@
 		<text name="tc_claims_cause_tampering" text="díly odebrané nebo vyměněné během opravy" />
 		<text name="tc_drivers_customerVehicle" text="%s je stroj zákazníka v opravě, takže ho nemohou řídit pomocníci AI, AutoDrive, Courseplay a Follow Me." />
 		<text name="tc_drivers_customerVehicleDialog" text="Toto je stroj zákazníka v opravě, takže ho nemohou řídit pomocníci AI, AutoDrive, Courseplay a Follow Me." />
-		<text name="tc_parkingSlotImplement_function" text="Označuje parkovací místo pro nářadí a přívěsy vracející se ze smluvních prací, směrem k šipce. Vozidla jezdí do parkovacích míst pro vozidla. Postavte se do umístěného místa a vyberte si, co je potřeba. Viditelné pouze v nabídce konstrukce, pokud nezapnete Zobrazit parkovací místa (pravé Ctrl+P)." />
 		<text name="tc_parking_slotsShown" text="Zobrazena parkovací místa a stání" />
 		<text name="tc_parking_slotsHidden" text="Skryta parkovací místa a stání" />
 		<text name="tc_vergeGuide_shown" text="Čára sečení zobrazena" />
@@ -1974,8 +1978,6 @@
 		<text name="tc_seatSetup_remove" text="Odebrat sedadlo" />
 		<text name="tc_seatSetup_next" text="Další sedadlo" />
 		<text name="tc_seatSetup_lookHint" text="Podržte pravé tlačítko myši a rozhlédněte se" />
-		<text name="tc_parkingSlot_activate" text="Nastavení filtru parkovacích míst" />
-		<text name="tc_parkingSlot_dialogTitle" text="Filtr parkovacích míst" />
 		<text name="tc_parkingSlot_dialogHeading" text="Zabere: %s" />
 		<text name="tc_parkingSlot_dialogHint_vehicle" text="Zaškrtněte kategorie nebo stroje, abyste si tento slot ponechali. Nejprve sem přijdou a pokud je plný, přejdou na nefiltrovaný slot pro vozidla. Nezaškrtněte nic, chcete-li si vzít jakékoli vozidlo." />
 		<text name="tc_parkingSlot_dialogHint_implement" text="Zaškrtněte kategorie nebo stroje, abyste si tento slot ponechali. Nejprve sem přijdou a pokud je plný, přejdou na nefiltrovaný slot pro nářadí. Nezaškrtněte nic, chcete-li si vzít jakékoli nářadí." />
@@ -2021,9 +2023,7 @@
 		<text name="tc_yardCentre_notYard" text="Tato zemědělská půda není farmářský dvůr. Nejprve ji jako takovou nastavte na mapě." />
 		<text name="tc_yardCentre_taken" text="Tento dvůr již má značku středu." />
 		<text name="tc_yardBay_name" text="Prostor pro stroje na dvorku" />
-		<text name="tc_yardBay_function" text="Místo, kde farmářské stroje a přívěsy vyjíždějí na dvůr, před jakékoli jiné místo, směrem, který ukazuje šipka. Dostatečně velký pro stroj s jeho nářadím. Umístěte jich, kolik chcete, celé na dvůr, který nevlastní žádný hráč (pouze hostitel nebo administrátor). Viditelný pouze v nabídce výstavby, pokud nezapnete Zobrazit parkovací místa (pravý Ctrl+P)." />
-		<text name="tc_yardBaySmall_name" text="Prostor pro stroje na dvorku (malý)" />
-		<text name="tc_yardBaySmall_function" text="Menší prostor pro stroje na dvorku pro úzké dvorky: místo pro přívěs nebo samostatný traktor. Farmářské stroje a přívěsy vyjíždějí do volného stání před jakýmkoli jiným místem, směrem šipky. Umístěte jich libovolný počet, celé na dvůr, který nevlastní žádný hráč (pouze hostitel nebo administrátor). Viditelné pouze v nabídce výstavby, pokud nezapnete Zobrazit parkovací místa (pravý Ctrl+P)." />
+		<text name="tc_yardBay_function" text="Zde se na dvoře objevují stroje a přívěsy farmáře, ve směru šipky. Umístěte libovolný počet, celé na dvoře, který nevlastní žádný hráč (jen hostitel nebo administrátor). Velikost změníte kdykoli: klikněte na stranu, posuňte ji a klikněte znovu." />
 		<text name="tc_yardBay_noPermission" text="Stanici pro stroje na dvůr může umístit pouze hostitel nebo administrátor." />
 		<text name="tc_yardBay_owned" text="Tuto půdu vlastní hráč: není to farmářský dvůr." />
 		<text name="tc_yardBay_notYard" text="Tato zemědělská půda není farmářský dvůr. Nejprve ji jako takovou nastavte na mapě." />
@@ -3129,13 +3129,13 @@
 		<text name="tc_help_association_3" text="Vymáhá faktury po splatnosti zdarma s větší šancí na vymáhání peněz než právník. Vstup do sdružení nebo jeho odchod z něj mění cenu po zbytek roku." />
 		<text name="tc_help_cat_yard" text="Váš dvůr" />
 		<text name="tc_help_parking_title" text="Parkovací místa" />
-		<text name="tc_help_parking_1" text="Stroje vracející se z práce se parkují na parkovacích místech, která umístíte na kartě Dodavatel v nabídce stavby. Místa pro vozidla pojmou traktory, nakladače a samojízdné stroje; místa pro nářadí pojmou nářadí a přívěsy; místa pro sklízeče pojmou sklízeče. Dodávají se ve třech velikostech, plus jedna extra velká pro sklízeče nebo nářadí a jedna extra dlouhá pro dlouhé nářadí, a jsou otočeny směrem k šipce. Stroje, které jsou již na dvoře, lze najednou zaparkovat pomocí možnosti Zaparkovat vše v pohledu Vozidla v deníku: cokoli volného, co ještě není na žádném místě, odpojeného, každé na svém místě. Zátěžová závaží zůstávají na stroji a jsou s ním zaparkována. Když pracovník vezme traktor na práci, cokoli na něm, co práce nepoužívá (například čelní nakladač), se odmontuje a zaparkuje, pokud je volné místo, nebo se ponechá tam, kde stálo, pokud ne; závaží zůstává na místě, pokud práce nepotřebuje jeho zavěšení." />
+		<text name="tc_help_parking_1" text="Stroje vracející se z práce se parkují na parkovacích místech, která umístíte na kartě Dodavatel v nabídce stavby. Místa pro vozidla pojmou traktory, nakladače a samojízdné stroje; místa pro nářadí pojmou nářadí a přívěsy; místa pro sklízeče pojmou sklízeče. Pro všechna, i pro opravné zóny, je jeden objekt: kliknutím ho umístíte, pak klikněte na stranu a znovu tam, kde ji chcete mít. Pojme tolik strojů, kolik se vejde, ve směru šipky. Stroje, které jsou již na dvoře, lze najednou zaparkovat pomocí možnosti Zaparkovat vše v pohledu Vozidla v deníku: cokoli volného, co ještě není na žádném místě, odpojeného, každé na svém místě. Zátěžová závaží zůstávají na stroji a jsou s ním zaparkována. Když pracovník vezme traktor na práci, cokoli na něm, co práce nepoužívá (například čelní nakladač), se odmontuje a zaparkuje, pokud je volné místo, nebo se ponechá tam, kde stálo, pokud ne; závaží zůstává na místě, pokud práce nepotřebuje jeho zavěšení." />
 		<text name="tc_help_parking_2_title" text="Výběr místa pro parkování" />
-		<text name="tc_help_parking_2" text="Postavte se do umístěného slotu a stiskněte Shift+R (na gamepadu si ji nastavte v Ovládání), abyste si ho ponechali pro určité typy strojů nebo konkrétní stroje. Nejprve se přesunou tam a po zaplnění do nefiltrovaného slotu stejného typu." />
+		<text name="tc_help_parking_2" text="Postavte se do umístěného slotu a stiskněte Shift+R (na gamepadu si ji nastavte v Ovládání), abyste si ho ponechali pro určité typy strojů nebo konkrétní stroje. Nejprve se přesunou tam a po zaplnění do nefiltrovaného slotu stejného typu. Současný účel nahoře určuje, k čemu slouží: vozidla, nářadí, sklízeče nebo opravy. Pod ním je u každého vašeho stroje vidět, zda se vejde." />
 		<text name="tc_help_parking_3_title" text="Není místo" />
 		<text name="tc_help_parking_3" text="Stroj bez volného slotu čeká a schránka vám nabídne, že ho odešle do dílny. Umístěte další sloty, vyčistěte ty, které máte, nebo ho odešlete." />
 		<text name="tc_help_parking_4_title" text="Jak je vidět" />
-		<text name="tc_help_parking_4" text="Sloty jsou viditelné pouze v nabídce konstrukce, pokud v nastavení nezapnete Zobrazit parkovací sloty nebo nestisknete pravé Ctrl+P." />
+		<text name="tc_help_parking_4" text="Sloty jsou viditelné pouze v nabídce konstrukce, pokud v nastavení nezapnete Zobrazit parkovací sloty nebo nestisknete pravé Ctrl+P. Jsou ohraničené čarami nad zemí: vozidla modře, nářadí zeleně, sklízeče oranžově, opravné zóny červeně a stání bíle." />
 		<text name="tc_help_spots_title" text="Místa k stání a sedadla" />
 		<text name="tc_help_spots_1" text="Nečinný personál čeká na dvoře na místech k stání nebo na sedadlech (dřevěná židle, houpací křeslo nebo křeslo, dle vašeho výběru) z karty Dodavatel v nabídce stavby. Každé místo je otočeno směrem k šipce." />
 		<text name="tc_help_spots_2_title" text="Ponechání jednoho pro někoho" />
@@ -3188,7 +3188,7 @@
 		<text name="tc_help_farmerYards_title" text="Farmářské dvory" />
 		<text name="tc_help_farmerYards_1" text="Farmy na mapě, které žádný hráč nevlastní, jsou farmářské dvory, vybudované z jejich budov. Za denního světla farmář stojí na svém dvoře. V jejich stájích jsou zvířata, která uvidíš, když jsi poblíž dvora (vypíná je nastavení Zobrazit zvířata NPC farmářů). Občas tě farmář požádá, abys prodal, co jeho zvířata vyprodukují: pár palet na jeho dvoře, které odvezeš na vlastním plochém přívěsu do prodejního místa." />
 		<text name="tc_help_farmerYards_2_title" text="Vymezení dvora" />
-		<text name="tc_help_farmerYards_2" text="Hostitel nebo administrátor může označit zemědělskou půdu jako farmářský dvůr nebo ji vyloučit z jejího políčka na herní mapě. Značka středu dvora (nabídka výstavby) určuje, kde se skutečný střed dvora nachází. Stojany pro stroje na dvorku (dvě velikosti) označují, kam by měly farmářské stroje a přívěsy vyjet: stroj vjede do volného stání, kam se vejde, dříve než kamkoli jinam, takže je umístěte tam, kam se dostanete traktorem." />
+		<text name="tc_help_farmerYards_2" text="Hostitel nebo administrátor může označit zemědělskou půdu jako farmářský dvůr nebo ji vyloučit z jejího políčka na herní mapě. Značka středu dvora (nabídka výstavby) určuje, kde se skutečný střed dvora nachází. Stojany pro stroje na dvorku (velikost upravíte posunutím stran) označují, kam by měly farmářské stroje a přívěsy vyjet: stroj vjede do volného stání, kam se vejde, dříve než kamkoli jinam, takže je umístěte tam, kam se dostanete traktorem." />
 		<text name="tc_help_farmerYards_3_title" text="Úprava" />
 		<text name="tc_help_farmerYards_3" text="Místa k stání a sezení umístěná na farmářském dvoře jsou určena pro daného farmáře (pouze pro hostitele nebo administrátora)." />
 		<text name="tc_help_farmerYards_4_title" text="Rozhovor se zemědělcem" />
@@ -3279,7 +3279,7 @@
 		<text name="tc_help_workshopTrades_4_title" text="Nedbalí pracovníci" />
 		<text name="tc_help_workshopTrades_4" text="Neopatrný nebo nedostatečně kvalifikovaný pracovník může způsobit poruchy strojů, které vyřadí. Stroj, který má zpoždění v servisním servisu, pracovník neodveze, dokud se o něj nepostará, a porucha, která zastaví pracovníkův stroj, pozastaví jeho práci, dokud nebude opraven. Jakmile je stroj opraven, pracovník vám dá minutu na to, abyste práci dokončili a uklidili si nářadí, než budete moci pokračovat." />
 		<text name="tc_help_repairContracts_title" text="Opravné zóny a cenové nabídky" />
-		<text name="tc_help_repairContracts_1" text="Umístěte opravné zóny z nabídky stavebnictví (jedna, tři nebo šest traktorových stanovišť nebo stanoviště pro sklízeč). Zákazníci tam přivezou své stroje na opravu nebo servis, každý s nabídkou ve schránce. Postavte se do ní a stiskněte Shift+R, abyste vybrali, jaké druhy strojů přijímá." />
+		<text name="tc_help_repairContracts_1" text="Umístěte zónu z nabídky stavby, postavte se do ní a stiskněte Shift+R, abyste z ní udělali opravnou zónu pro traktory nebo sklízeče a vybrali, jaké druhy strojů přijímá. Zákazníci tam přivezou své stroje na opravu nebo servis, každý s nabídkou ve schránce. Čím větší zóna, tím více jich tam může být najednou." />
 		<text name="tc_help_repairContracts_2_title" text="Nejprve prohlédněte" />
 		<text name="tc_help_repairContracts_2" text="Prohlédněte stroj (stačí krabice s nářadím nebo jej přineste do dílny), abyste zjistili, co je špatně. Nic dalšího s ním nelze dělat, dokud není dohodnuta cena. Na kartě Dílna je poté uveden seznam všech závad, způsobů jejich opravy, zda je vaše sada kryje a váš nejlevnější plán." />
 		<text name="tc_help_repairContracts_3_title" text="Cenová nabídka" />

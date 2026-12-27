@@ -1551,26 +1551,31 @@
 		<text name="tc_lotInspection_detailValue" text="%d, %s tétel: a licitálás %s-kor zárul" />
 		<text name="tc_lotInspection_note" text="%s. Előtte standard ellenőrzést kell végezni; egy gyors vizuális ellenőrzés nem számít." />
 		<text name="tc_construction_tab" text="Mezőgazdasági bérmunka" />
-		<text name="tc_parkingSlot_name" text="Jármű parkolóhely" />
-		<text name="tc_parkingSlotMedium_name" text="Jármű parkolóhely (közepes)" />
-		<text name="tc_parkingSlotLarge_name" text="Jármű parkolóhely (nagy)" />
-		<text name="tc_parkingSlotVehicleXL_name" text="Jármű parkolóhely (XL)" />
-		<text name="tc_parkingSlotImplement_name" text="Munkagép parkolóhely" />
-		<text name="tc_parkingSlotImplementMedium_name" text="Munkagép parkolóhely (közepes)" />
-		<text name="tc_parkingSlotImplementLarge_name" text="Munkagép parkolóhely (nagy)" />
-		<text name="tc_parkingSlotImplementXL_name" text="Munkagép parkolóhely (XL)" />
-		<text name="tc_parkingSlotImplementXXLLong_name" text="Munkagép parkolóhely (XXL hosszú)" />
-		<text name="tc_parkingSlotHarvester_name" text="Aratógép parkolóhely" />
-		<text name="tc_parkingSlotVehicle_function" text="Parkolóhelyet jelöl a szerződéses munkákról visszatérő járművek (traktorok, rakodók, önjáró gépek) számára, a nyíllal szemben. A munkagépek a munkagép parkolóhelyekre, a betakarítógépek pedig a betakarítógép parkolóhelyeire kerülnek. Álljon egy elhelyezett helyre, hogy kiválassza, mit visz magával. Csak az építési menüben látható, kivéve, ha bekapcsolja a Parkolóhelyek megjelenítése (Jobb Ctrl+P) funkciót." />
-		<text name="tc_parkingSlotHarvester_function" text="Parkolóhelyet jelöl egy önjáró betakarítógépnek (kombájn, takarmánybetakarító vagy répabetakarító), amely a nyíllal szemben tér vissza a szerződéses munkákról. A fejléce egy munkagép parkolóhelyre kerül. Álljon egy elhelyezett helyre, hogy kiválassza, mit visz magával. Csak az építési menüben látható, kivéve, ha bekapcsolja a Parkolóhelyek megjelenítése (Jobb Ctrl+P) funkciót." />
-		<text name="tc_repairZone_name" text="Javítási zóna" />
-		<text name="tc_repairZoneMedium_name" text="Javítási zóna (3 állás)" />
-		<text name="tc_repairZoneLarge_name" text="Javítási zóna (6 állás)" />
-		<text name="tc_repairZoneHarvester_name" text="Betakarító javítási zóna" />
-		<text name="tc_repairZoneVehicle_function" text="Speciális sérüléskezelő rendszert igényel. Az ügyfelek javításra vagy szervizelésre hozzák ide traktorjaikat, minden 4 méteres öbölben egyet, a nyíllal szemben, egy állásajánlattal a Beérkezett üzenetek mappájában. Álljon egy elhelyezett zónába, hogy kiválassza, milyen típusú traktort vigyen. Csak az építési menüben látható, kivéve, ha bekapcsolja a Parkolóhelyek megjelenítése (Jobb Ctrl+P) funkciót." />
-		<text name="tc_repairZoneHarvester_function" text="Speciális sérüléskezelési rendszert igényel. Az ügyfelek önjáró betakarító gépeiket (kombájnok, takarmány- és répabetakarítók) hozzák ide javításra vagy szervizelésre, a nyíllal szemben, egy állásajánlattal a Beérkezett üzenetek mappájában. Álljon egy elhelyezett zónába, hogy kiválassza, milyen típusú traktort vigyen. Csak az építési menüben látható, kivéve, ha bekapcsolja a Parkolóhelyek megjelenítése (Jobb Ctrl+P) funkciót." />
-		<text name="tc_repairZone_activate" text="Javítási zóna szűrő beállítása" />
-		<text name="tc_repairZone_dialogTitle" text="Javítási zóna" />
+		<text name="tc_zone_name" text="Parkolóhely vagy javítási zóna"/>
+		<text name="tc_zone_function" text="Parkolót jelöl ki a munkáról visszatérő gépeknek, vagy javítózónát az ügyfelek gépeinek (Advanced Damage Systemmel). Kattints a lerakáshoz. Átméretezés bármikor: kattints egy oldalra, mozgasd, majd kattints újra. Állj bele, és a Shift+R-rel válaszd ki a célját. A gépek a nyíl irányába néznek."/>
+		<text name="tc_zone_role_vehicle" text="Járműparkoló"/>
+		<text name="tc_zone_role_implement" text="Munkagép-parkoló"/>
+		<text name="tc_zone_role_harvester" text="Betakarítógép-parkoló"/>
+		<text name="tc_zone_role_repairVehicle" text="Traktorjavítás"/>
+		<text name="tc_zone_role_repairHarvester" text="Betakarítógép-javítás"/>
+		<text name="tc_zone_currentRole" text="Jelenlegi cél: %s"/>
+		<text name="tc_zone_changeRoleKey" text="Cél váltása: %s"/>
+		<text name="tc_zone_roleInfo_vehicle" text="A traktorok, rakodók és más járművek itt parkolnak, amikor visszatérnek egy munkáról."/>
+		<text name="tc_zone_roleInfo_implement" text="A munkagépek és pótkocsik itt parkolnak, amikor visszatérnek egy munkáról."/>
+		<text name="tc_zone_roleInfo_harvester" text="A betakarítógépek itt parkolnak, amikor visszatérnek egy munkáról."/>
+		<text name="tc_zone_roleInfo_repairVehicle" text="Az ügyfelek ide hozzák a traktorjaikat javításra vagy szervizre. Mindegyikhez ajánlat érkezik a beérkezett üzenetek közé."/>
+		<text name="tc_zone_roleInfo_repairHarvester" text="Az ügyfelek ide hozzák a betakarítógépeiket javításra vagy szervizre. Mindegyikhez ajánlat érkezik a beérkezett üzenetek közé."/>
+		<text name="tc_zone_changeRole" text="Cél váltása"/>
+		<text name="tc_zone_fits" text="Elfér"/>
+		<text name="tc_zone_tooBig" text="Túl nagy"/>
+		<text name="tc_zone_activate" text="Parkolóhely vagy javítási zóna beállítása"/>
+		<text name="tc_zone_moveSide" text="Oldal mozgatása"/>
+		<text name="tc_zone_putDown" text="Oldal lerakása"/>
+		<text name="tc_zone_refused_size" text="Egy zóna nem lehet ekkora."/>
+		<text name="tc_zone_refused_land" text="Nem a tiéd az egész terület."/>
+		<text name="tc_zone_refused_inUse" text="Egy ügyfél gépe útban van, vagy már úton van ide."/>
+		<text name="tc_repairZone_nothingFits" text="Egyetlen ügyfél gépe sem fér el itt. Növeld meg a zónát."/>
+		<text name="tc_zone_size" text="%.1f x %.1f m"/>
 		<text name="tc_repairZone_dialogHint_vehicle" text="Az ügyfelek csak az Ön által bejelölt traktorokat hozzák. A bejelöltek közül bármelyik illik." />
 		<text name="tc_repairZone_dialogHint_harvester" text="Az ügyfelek csak az általad kipipált típusú kombájnt hozzák. Semmi kipipált nem fogad el olyant, ami illik hozzá." />
 		<text name="tc_repairZone_takesAny_vehicle" text="Bármelyik traktor" />
@@ -1945,7 +1950,6 @@
 		<text name="tc_claims_cause_tampering" text="Elvett vagy kicserélt alkatrészek, amíg javításra volt küldve" />
 		<text name="tc_drivers_customerVehicle" text="%s egy ügyfél gépe, amelyet javításra küldtek, így a mesterséges intelligencia segítői, az AutoDrive, a Courseplay és a Follow Me nem tudják vezetni." />
 		<text name="tc_drivers_customerVehicleDialog" text="Ez egy ügyfél gépe, amelyet javításra küldtek, így a mesterséges intelligencia segítői, az AutoDrive, a Courseplay és a Follow Me nem tudják vezetni." />
-		<text name="tc_parkingSlotImplement_function" text="Parkolóhelyet jelöl a szerződéses munkákból visszatérő munkagépek és pótkocsik számára, a nyíllal szemben. A járművek a járműparkolóhelyekre állnak be. Álljon egy elhelyezett helyre, hogy kiválassza, mit vigyen magával. Csak az építési menüben látható, kivéve, ha bekapcsolja a Parkolóhelyek megjelenítése (Jobb Ctrl+P) funkciót." />
 		<text name="tc_parking_slotsShown" text="Megjelenített parkolóhelyek és állóhelyek" />
 		<text name="tc_parking_slotsHidden" text="Rejtett parkolóhelyek és állóhelyek" />
 		<text name="tc_vergeGuide_shown" text="Kaszálási vonal megjelenítve" />
@@ -1974,8 +1978,6 @@
 		<text name="tc_seatSetup_remove" text="Ülés eltávolítása" />
 		<text name="tc_seatSetup_next" text="Következő ülés" />
 		<text name="tc_seatSetup_lookHint" text="Tartsd lenyomva a jobb egérgombot a körülnézéshez" />
-		<text name="tc_parkingSlot_activate" text="Parkolóhely-szűrő beállítása" />
-		<text name="tc_parkingSlot_dialogTitle" text="Parkolóhely-szűrő" />
 		<text name="tc_parkingSlot_dialogHeading" text="Foglal: %s" />
 		<text name="tc_parkingSlot_dialogHint_vehicle" text="Jelölje be a kategóriákat vagy gépeket, hogy megtartsa nekik ezt a helyet. Először ide jönnek, és egy szűretlen járműhelyre mennek, ha megtelt. Jelöljön be semmit, ha bármilyen járművet szeretne elfoglalni." />
 		<text name="tc_parkingSlot_dialogHint_implement" text="Jelölje be a kategóriákat vagy gépeket, hogy megtartsa nekik ezt a helyet. Először ide jönnek, és egy szűretlen munkagéphelyre mennek, ha megtelt. Jelöljön be semmit, ha bármilyen munkagépet szeretne elfoglalni." />
@@ -2021,9 +2023,7 @@
 		<text name="tc_yardCentre_notYard" text="Ez a termőföld nem gazda udvara. Először a térképen állítsd be úgy, hogy az legyen." />
 		<text name="tc_yardCentre_taken" text="Ennek az udvarnak már van középpontjelölője." />
 		<text name="tc_yardBay_name" text="Udvari gépállás" />
-		<text name="tc_yardBay_function" text="Ahol a gazda gépei és pótkocsijai kijönnek az udvarába, minden más előtt, a nyíl irányába nézve. Elég nagy egy gépnek a munkagépével együtt. Helyezz el annyit, amennyit csak szeretnél, egészben egy olyan udvaron, amely egyetlen játékos sem birtokol (csak a gazda vagy az adminisztrátor). Csak az építési menüben látható, kivéve, ha bekapcsolod a Parkolóhelyek megjelenítése funkciót (Jobb Ctrl+P)." />
-		<text name="tc_yardBaySmall_name" text="Udvari gépállás (Kicsi)" />
-		<text name="tc_yardBaySmall_function" text="Egy kisebb udvari gépállás szűk udvarokhoz: hely egy pótkocsinak vagy egy traktornak önmagában. Egy gazda gépei és pótkocsijai egy szabad állásban, a nyíl irányával szemben, minden más előtt kihajthatnak. Helyezz el annyit, amennyit csak szeretnél, egészben egy olyan udvaron, amelyiken senki sem lakik (csak a gazda vagy az adminisztrátor tud). Csak az építési menüben látható, kivéve, ha bekapcsolod a Parkolóhelyek mutatása funkciót (Jobb Ctrl+P)." />
+		<text name="tc_yardBay_function" text="Itt jelennek meg a gazda gépei és pótkocsijai az udvarán, a nyíl irányában. Bármennyit lerakhatsz, teljes egészében olyan udvaron, amely nem játékosé (csak házigazda vagy admin). Átméretezés bármikor: kattints egy oldalra, mozgasd, majd kattints újra." />
 		<text name="tc_yardBay_noPermission" text="Csak a gazda vagy az adminisztrátor helyezhet el udvari gépállást." />
 		<text name="tc_yardBay_owned" text="Egy játékos birtokolja ezt a területet: ez nem gazda udvara." />
 		<text name="tc_yardBay_notYard" text="Ez a termőföld nem gazda udvara. Először a térképen állítsd be úgy, hogy az legyen." />
@@ -3129,13 +3129,13 @@
 		<text name="tc_help_association_3" text="Ingyenesen követeli a lejárt számlákat, nagyobb eséllyel a pénz behajtására, mint egy ügyvéd. A szövetséghez való csatlakozás vagy kilépés az év hátralévő részére átárazza azt." />
 		<text name="tc_help_cat_yard" text="Az udvarod" />
 		<text name="tc_help_parking_title" text="Parkolóhelyek" />
-		<text name="tc_help_parking_1" text="A munkából visszatérő gépeket a „Vállalkozó” fülön elhelyezett parkolóhelyeken lehet parkolni. A járműhelyek traktorokat, rakodókat és önjáró gépeket fogadnak; a munkagépek helyei munkagépeket és pótkocsikat; a betakarítógépek helyei betakarítógépeket. Három méretben kaphatók, plusz egy extra nagy méret betakarítógépek vagy munkagépek számára és egy extra hosszú a hosszú munkagépeknek, és a nyíllal szemben helyezkednek el. A már az udvaron lévő gépeket egyszerre lehet leparkolni a Járművek nézetben található „Összes parkolás” funkcióval: bármi szabad, ami még nincs helyben, leválasztva, mindegyik a maga nemében lévő helyen. A ballasztsúlyok a gépen maradnak, és azzal együtt parkolnak. Amikor egy munkás kivisz egy traktort egy munkára, minden rajta lévő, a munkához nem használt tárgyat (például egy homlokrakodót) leveszik és leparkolják, ha van szabad hely, vagy ott hagyják, ahol volt, ha nincs; a súly rajta marad, kivéve, ha a munkához szükség van a vonóhorogra." />
+		<text name="tc_help_parking_1" text="A munkából visszatérő gépeket a „Vállalkozó” fülön elhelyezett parkolóhelyeken lehet parkolni. A járműhelyek traktorokat, rakodókat és önjáró gépeket fogadnak; a munkagépek helyei munkagépeket és pótkocsikat; a betakarítógépek helyei betakarítógépeket. Mindegyikhez, a javítási zónákhoz is, egyetlen elem van: kattints az elhelyezéshez, majd egy oldalára, és újra oda, ahová szeretnéd. Annyi gép fér bele, amennyinek van hely, a nyíl irányába állva. A már az udvaron lévő gépeket egyszerre lehet leparkolni a Járművek nézetben található „Összes parkolás” funkcióval: bármi szabad, ami még nincs helyben, leválasztva, mindegyik a maga nemében lévő helyen. A ballasztsúlyok a gépen maradnak, és azzal együtt parkolnak. Amikor egy munkás kivisz egy traktort egy munkára, minden rajta lévő, a munkához nem használt tárgyat (például egy homlokrakodót) leveszik és leparkolják, ha van szabad hely, vagy ott hagyják, ahol volt, ha nincs; a súly rajta marad, kivéve, ha a munkához szükség van a vonóhorogra." />
 		<text name="tc_help_parking_2_title" text="Parkolóhelyek kiválasztása" />
-		<text name="tc_help_parking_2" text="Állj egy elhelyezett parkolóhelyre, és nyomd meg a Shift+R-t (kontrolleren a Vezérlésben állítsd be), hogy megtartsd azt bizonyos típusú vagy adott gépek számára. Először oda mennek, majd egy azonos típusú, szűretlen parkolóhelyre, amikor megtelik." />
+		<text name="tc_help_parking_2" text="Állj egy elhelyezett parkolóhelyre, és nyomd meg a Shift+R-t (kontrolleren a Vezérlésben állítsd be), hogy megtartsd azt bizonyos típusú vagy adott gépek számára. Először oda mennek, majd egy azonos típusú, szűretlen parkolóhelyre, amikor megtelik. A felül látható jelenlegi cél adja meg, mire való: járművek, munkagépek, betakarítógépek vagy javítás. Alatta minden gépednél látszik, hogy elfér-e." />
 		<text name="tc_help_parking_3_title" text="Nincs hely" />
 		<text name="tc_help_parking_3" text="Egy olyan gép várakozik, amelyiken nincs ilyen típusú szabad parkolóhely, és a Beérkezett üzenetek mappa felajánlja, hogy elküldi a műhelybe. Helyezz el további parkolóhelyeket, ürítsd ki a meglévőket, vagy küldd el." />
 		<text name="tc_help_parking_4_title" text="Látni őket" />
-		<text name="tc_help_parking_4" text="A parkolóhelyek csak az építési menüben láthatók, kivéve, ha bekapcsolod a Parkolóhelyek megjelenítése funkciót a beállításokban, vagy megnyomod a Jobb Ctrl+P billentyűkombinációt." />
+		<text name="tc_help_parking_4" text="A parkolóhelyek csak az építési menüben láthatók, kivéve, ha bekapcsolod a Parkolóhelyek megjelenítése funkciót a beállításokban, vagy megnyomod a Jobb Ctrl+P billentyűkombinációt. A talaj felett vonalak jelölik őket: a járműveket kék, a munkagépeket zöld, a betakarítókat narancssárga, a javítási zónákat piros, az állóhelyeket fehér." />
 		<text name="tc_help_spots_title" text="Állóhelyek és ülések" />
 		<text name="tc_help_spots_1" text="A tétlen személyzet állóhelyeken vagy üléseken (egy fa szék, hintaszék vagy karosszék, amelyet az elhelyezéskor választasz ki) várakozik az építési menü Vállalkozó fülén. Mindegyik a nyíllal néz szembe." />
 		<text name="tc_help_spots_2_title" text="Egy megtartása valakinek" />
@@ -3188,7 +3188,7 @@
 		<text name="tc_help_farmerYards_title" text="Gazdák udvarai" />
 		<text name="tc_help_farmerYards_1" text="A térképen található, játékosok által birtokolt farmok a farmerek udvarai, amelyeket az épületeikből alakítottak ki. Nappali fényben egy farmer álldogál az udvarán. Az istállóikban állatok vannak, amelyeket az udvar közelében látsz (az NPC gazdák állatainak megjelenítése beállítás kikapcsolja őket). Időnként egy gazda megkér, hogy add el, amit az állatai termelnek: néhány raklap az udvarán, amit a saját platós pótkocsiddal viszel el egy értékesítési pontra." />
 		<text name="tc_help_farmerYards_2_title" text="Udvar beállítása" />
-		<text name="tc_help_farmerYards_2" text="A házigazda vagy egy adminisztrátor megjelölhet egy mezőgazdasági területet gazda udvaraként, vagy kizárhat egyet a játékbeli térképen található mezőjéből. Az Udvarközpont Jelölője (építési menü) határozza meg, hogy hol van valójában az udvar közepe. A telepi gépállások (két méretben) jelzik, hogy hová kell kihajtaniuk a gazda gépeinek és pótkocsijainak: egy gép egy szabad állásba kerül, amely minden más hely előtt elfér, ezért olyan helyre kell tenni őket, ahol egy traktorral el lehet jutni." />
+		<text name="tc_help_farmerYards_2" text="A házigazda vagy egy adminisztrátor megjelölhet egy mezőgazdasági területet gazda udvaraként, vagy kizárhat egyet a játékbeli térképen található mezőjéből. Az Udvarközpont Jelölője (építési menü) határozza meg, hogy hol van valójában az udvar közepe. A telepi gépállások (az oldalaiknál átméretezhetők) jelzik, hogy hová kell kihajtaniuk a gazda gépeinek és pótkocsijainak: egy gép egy szabad állásba kerül, amely minden más hely előtt elfér, ezért olyan helyre kell tenni őket, ahol egy traktorral el lehet jutni." />
 		<text name="tc_help_farmerYards_3_title" text="Berendezkedés" />
 		<text name="tc_help_farmerYards_3" text="A gazda udvarában elhelyezett állóhelyek és ülések az adott gazdálkodó számára vannak (csak a házigazda vagy az adminisztrátor használhatja)." />
 		<text name="tc_help_farmerYards_4_title" text="Beszélgetés egy gazdával" />
@@ -3279,7 +3279,7 @@
 		<text name="tc_help_workshopTrades_4_title" text="Gondatlan munkások" />
 		<text name="tc_help_workshopTrades_4" text="Egy gondatlan vagy alulképzett munkás meghibásodásokat okozhat a kivett gépeken. Egy szervizelésre váró gépet a munkás nem visz el, amíg meg nem nézik, és egy olyan meghibásodás, ami leállítja a munkás gépét, felfüggeszti a munkáját, amíg meg nem javítják. Ha ez megtörtént, a munkás egy percet ad neked, hogy befejezd a munkát és elpakold a szerszámaidat, mielőtt folytatnád." />
 		<text name="tc_help_repairContracts_title" text="Javítási zónák és árajánlatok" />
-		<text name="tc_help_repairContracts_1" text="Helyezzen el javítási zónákat az építési menüből (egy, három vagy hat traktorállás, vagy egy aratógépállás). Az ügyfelek ide hozzák el gépeiket javításra vagy szervizelésre, mindegyikre egy árajánlattal a Beérkezett üzenetek között. Állj bele, és nyomd meg a Shift+R-t, hogy kiválaszd, milyen gépeket fogad." />
+		<text name="tc_help_repairContracts_1" text="Helyezz el egy zónát az építési menüből, állj bele, és nyomd meg a Shift+R-t, hogy javítási zónává tedd, traktoroknak vagy betakarítógépeknek, és kiválaszd, milyen gépeket fogad. Az ügyfelek ide hozzák el gépeiket javításra vagy szervizelésre, mindegyikre egy árajánlattal a Beérkezett üzenetek között. Minél nagyobb a zóna, annál több fér el egyszerre." />
 		<text name="tc_help_repairContracts_2_title" text="Először ellenőrizze" />
 		<text name="tc_help_repairContracts_2" text="Ellenőrizze a gépet (egy szerszámosláda is megteszi, vagy vigye be a műhelybe), hogy megtalálja a hibát. Semmi mást nem lehet tenni vele, amíg az árban meg nem állapodnak. A Műhely fül ezután felsorolja az egyes hibákat, a javítás módjait, hogy a készlet fedezi-e őket, és a legolcsóbb tervet." />
 		<text name="tc_help_repairContracts_3_title" text="Árajánlatkérés" />

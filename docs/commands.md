@@ -265,7 +265,7 @@ Offers your farm a job of the given type right now, through the normal job gener
 tcJob offer mow
 ```
 
-**Repair contracts** (needs FS25_AdvancedDamageSystem): `repair`, `maintenance` and `parts` send a customer's machine to your first free repair zone bay instead. It's queued like a normal arrival and placed within a couple of seconds, then ADS prepares it and the job offer goes up in your Inbox. The model is picked at random from those the zone takes (its type, its filter, what fits a bay). Field breakdowns aren't offered here: use `tcEvent trigger fieldBreakdown`.
+**Repair contracts** (needs FS25_AdvancedDamageSystem): `repair`, `maintenance` and `parts` send a customer's machine to your first repair zone with room instead. It's queued like a normal arrival and placed within a couple of seconds, then ADS prepares it and the job offer goes up in your Inbox. The model is picked at random from those the zone takes (its use, its filter, what fits in the space left). Field breakdowns aren't offered here: use `tcEvent trigger fieldBreakdown`.
 
 | Argument | Meaning |
 |---|---|
@@ -279,7 +279,7 @@ tcJob offer parts
 ```
 
 ```
-Queued data/vehicles/fendt/vario900/vario900.xml (repair, severity 3) for bay 2.
+Queued data/vehicles/fendt/vario900/vario900.xml (repair, severity 3).
 ```
 
 ### `tcJob availability`

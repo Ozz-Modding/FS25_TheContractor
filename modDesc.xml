@@ -36,21 +36,20 @@ Credits:
         <sourceFile filename="src/main.lua"/>
     </extraSourceFiles>
 
-    <!-- 062: parking slots. 065: standing spots. 100: repair zones. 146: yard centre markers. 153: seat spots. 183: yard machine bays. -->
+    <!-- 258: zones (parking slots and repair zones). 065: standing spots. 146: yard centre markers. 153: seat spots. 183: yard machine bays. -->
     <placeableSpecializations>
-        <specialization name="tcParkingSlot" className="PlaceableTCParkingSlot" filename="src/placeables/PlaceableTCParkingSlot.lua" />
+        <specialization name="tcZone" className="PlaceableTCZone" filename="src/placeables/PlaceableTCZone.lua" />
         <specialization name="tcStandingSpot" className="PlaceableTCStandingSpot" filename="src/placeables/PlaceableTCStandingSpot.lua" />
         <specialization name="tcSeatSpot" className="PlaceableTCSeatSpot" filename="src/placeables/PlaceableTCSeatSpot.lua" />
         <specialization name="tcYardCentre" className="PlaceableTCYardCentre" filename="src/placeables/PlaceableTCYardCentre.lua" />
         <specialization name="tcYardBay" className="PlaceableTCYardBay" filename="src/placeables/PlaceableTCYardBay.lua" />
         <specialization name="tcDisposalSkip" className="PlaceableTCDisposalSkip" filename="src/placeables/PlaceableTCDisposalSkip.lua" />
         <specialization name="tcLogoSign" className="PlaceableTCLogoSign" filename="src/placeables/PlaceableTCLogoSign.lua" />
-        <specialization name="tcRepairZone" className="PlaceableTCRepairZone" filename="src/placeables/PlaceableTCRepairZone.lua" />
     </placeableSpecializations>
     <placeableTypes>
-        <type name="tcParkingSlot" parent="placeable" className="Placeable" filename="$dataS/scripts/placeables/Placeable.lua">
+        <type name="tcZone" parent="placeable" className="Placeable" filename="$dataS/scripts/placeables/Placeable.lua">
             <specialization name="placement" />
-            <specialization name="tcParkingSlot" />
+            <specialization name="tcZone" />
         </type>
         <type name="tcStandingSpot" parent="placeable" className="Placeable" filename="$dataS/scripts/placeables/Placeable.lua">
             <specialization name="placement" />
@@ -77,10 +76,6 @@ Credits:
             <specialization name="placement" />
             <specialization name="tcLogoSign" />
         </type>
-        <type name="tcRepairZone" parent="placeable" className="Placeable" filename="$dataS/scripts/placeables/Placeable.lua">
-            <specialization name="placement" />
-            <specialization name="tcRepairZone" />
-        </type>
     </placeableTypes>
     <!-- The mod's own mobile workshop, a tool box (src/vehicles/TCVehicleWorkshop.lua). -->
     <specializations>
@@ -91,22 +86,13 @@ Credits:
             <specialization name="vehicleWorkshop" />
         </type>
     </vehicleTypes>
+    <!-- The construction menu lists them in this order (TCConstructionOrder). -->
     <storeItems>
-        <storeItem xmlFilename="xml/parkingSlot.xml" />
-        <storeItem xmlFilename="xml/parkingSlotMedium.xml" />
-        <storeItem xmlFilename="xml/parkingSlotLarge.xml" />
-        <storeItem xmlFilename="xml/parkingSlotVehicleXL.xml" />
-        <storeItem xmlFilename="xml/parkingSlotImplement.xml" />
-        <storeItem xmlFilename="xml/parkingSlotImplementMedium.xml" />
-        <storeItem xmlFilename="xml/parkingSlotImplementLarge.xml" />
-        <storeItem xmlFilename="xml/parkingSlotImplementXL.xml" />
-        <storeItem xmlFilename="xml/parkingSlotImplementXXLLong.xml" />
-        <storeItem xmlFilename="xml/parkingSlotHarvester.xml" />
+        <storeItem xmlFilename="xml/zone.xml" />
         <storeItem xmlFilename="xml/standingSpot.xml" />
         <storeItem xmlFilename="xml/seatSpot.xml" />
         <storeItem xmlFilename="xml/yardCentre.xml" />
         <storeItem xmlFilename="xml/yardBay.xml" />
-        <storeItem xmlFilename="xml/yardBaySmall.xml" />
         <storeItem xmlFilename="xml/disposalSkip.xml" />
         <storeItem xmlFilename="xml/logoSign.xml" />
         <storeItem xmlFilename="xml/logoSignLarge.xml" />
@@ -116,10 +102,6 @@ Credits:
         <storeItem xmlFilename="xml/wallSignLarge1m.xml" />
         <storeItem xmlFilename="xml/wallSignLarge3m.xml" />
         <storeItem xmlFilename="xml/wallSignLarge6m.xml" />
-        <storeItem xmlFilename="xml/repairZone.xml" />
-        <storeItem xmlFilename="xml/repairZoneMedium.xml" />
-        <storeItem xmlFilename="xml/repairZoneLarge.xml" />
-        <storeItem xmlFilename="xml/repairZoneHarvester.xml" />
         <storeItem xmlFilename="xml/mobileWorkshop.xml" />
     </storeItems>
 

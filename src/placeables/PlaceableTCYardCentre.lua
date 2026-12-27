@@ -16,8 +16,8 @@
 -- false, as UsedEquipmentYards' yard does, so the farmland changing hands
 -- doesn't treat it as a building on it.
 --
--- A marker only, like the standing spot (065), whose i3d it shares: decals
--- shown with the parking slots (TCParking), nobody standing on it, so its
+-- A marker only, like the standing spot (065), whose i3d it shares: outlined
+-- with the parking slots (TCZoneOutlines), nobody standing on it, so its
 -- blocker stays out of physics. No state of its own: vanilla saves it,
 -- streams it and syncs its owner, and every machine reads the middle from
 -- it. The server works the yard's spots out again (Yards:refreshSpots,
@@ -52,8 +52,6 @@ function PlaceableTCYardCentre.registerXMLPaths(schema, basePath)
     schema:register(XMLValueType.NODE_INDEX, basePath .. ".yardCentre#startNode", "Footprint start node")
     schema:register(XMLValueType.NODE_INDEX, basePath .. ".yardCentre#widthNode", "Footprint width node")
     schema:register(XMLValueType.NODE_INDEX, basePath .. ".yardCentre#heightNode", "Footprint height node")
-    schema:register(XMLValueType.NODE_INDEX, basePath .. ".yardCentre#visualsNode",
-        "Visuals shown only with the parking slots")
     schema:register(XMLValueType.NODE_INDEX, basePath .. ".yardCentre#blockerNode",
         "Collision the shared i3d has, kept out of physics")
     schema:setXMLSpecializationType()
@@ -80,15 +78,11 @@ function PlaceableTCYardCentre:onLoad(savegame)
         startNode = xmlFile:getValue("placeable.yardCentre#startNode", nil, self.components, self.i3dMappings),
         widthNode = xmlFile:getValue("placeable.yardCentre#widthNode", nil, self.components, self.i3dMappings),
         heightNode = xmlFile:getValue("placeable.yardCentre#heightNode", nil, self.components, self.i3dMappings),
-        visualsNode = xmlFile:getValue("placeable.yardCentre#visualsNode", nil, self.components, self.i3dMappings),
         blockerNode = xmlFile:getValue("placeable.yardCentre#blockerNode", nil, self.components, self.i3dMappings),
         -- The last placement check: { farmlandId, time, error }.
         check = nil,
     }
     self[PlaceableTCYardCentre.KEY] = data
-
-    PlaceableTCYardCentre.setVisualsVisible(self, g_currentMission.lastConstructionScreenOpenTime > -1 or
-        TCParking.getShowSlotsSetting())
 end
 
 function PlaceableTCYardCentre:onFinalizePlacement()
@@ -133,13 +127,6 @@ function PlaceableTCYardCentre.isActiveMarker(object)
         return false
     end
     return PlaceablePropertyState == nil or object.propertyState ~= PlaceablePropertyState.CONSTRUCTION_PREVIEW
-end
-
-function PlaceableTCYardCentre.setVisualsVisible(placeable, isVisible)
-    local data = placeable[PlaceableTCYardCentre.KEY]
-    if data ~= nil and data.visualsNode ~= nil and entityExists(data.visualsNode) then
-        setVisibility(data.visualsNode, isVisible)
-    end
 end
 
 function PlaceableTCYardCentre.getArea(placeable)

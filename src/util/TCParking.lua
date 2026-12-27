@@ -1,11 +1,10 @@
 -- Parking (062): where equipment back from a job is put down. The player
--- marks out the spots by placing Parking Slots (PlaceableTCParkingSlot)
--- from the construction menu; a farm's equipment only ever goes in that
--- farm's slots. The return queue that decides when to park what is
+-- marks out the spots by placing zones (PlaceableTCZone) with a parking
+-- role, each a parking slot (PlaceableTCParkingSlot); a farm's equipment
+-- only ever goes in that farm's slots. The return queue that decides when to park what is
 -- TheContractorParking (src/business/Parking.lua) - this is the geometry.
 --
--- findSpot works on any rectangle, not just a one-vehicle slot, so a later
--- larger yard-area placeable is only a new i3d/xml. Each slot's rectangle
+-- findSpot works on a rectangle of any size. Each slot's rectangle
 -- comes from its start/width/height nodes, and a parked vehicle faces from
 -- the start edge towards the height node (the slot's arrow), except an
 -- implement that hitches at its back (a front mower), which is turned round
@@ -16,7 +15,9 @@
 -- that further (getSlotRank, getSlotsFor). The rectangle
 -- is scanned in rows as deep as the vehicle, starting at the arrow end, and
 -- each row is stepped along. A row or column with room for only one
--- vehicle uses the middle, so a single slot parks its vehicle centred.
+-- vehicle uses the middle, so a single slot parks its vehicle centred, and
+-- it only has to be the vehicle's listed size: mods list that with room to
+-- spare already. CLEARANCE is for vehicles sharing a slot.
 -- Since parked vehicles always face the slot's way, a candidate's footprint
 -- is inside the rectangle by construction - only the overlap test can turn
 -- one down.
@@ -26,17 +27,19 @@
 -- the vehicle fits under is above it, while posts and walls in the way
 -- still block. It filters like vanilla's PlacementUtil.collisionTestCallback:
 -- only hits that resolve to an object (a vehicle, a player, a placeable...)
--- block. Terrain doesn't, and neither do the slots themselves - their pick
--- collision is in the ROAD group, which isn't in the mask, and they're
--- skipped by name too. Hidden equipment is out of physics, so it never
+-- block. Terrain doesn't, and neither do the slots themselves, which have no
+-- collision and are skipped by name too. Hidden equipment is out of physics, so it never
 -- blocks either.
 --
 -- Server only, apart from the construction-menu visibility at the bottom.
 
 TCParking = {}
 
--- Gap (metres) left around a vehicle's footprint.
+-- Gap (metres) left between vehicles sharing a slot.
 TCParking.CLEARANCE = 0.5
+-- A slot this much (metres) too small still fits: a turned one measures a
+-- hair under.
+TCParking.FIT_TOLERANCE = 0.001
 -- Step along a row, in metres.
 TCParking.ROW_STEP = 0.5
 -- How far above the terrain a vehicle is put down (it drops the rest).
@@ -61,8 +64,7 @@ TCParking.SHOP_WIDTH_OFFSET = 1
 
 -- Slots -------------------------------------------------------------------
 
--- 100: a repair zone, built like a slot. Nil-safe for the tests that load
--- this without the zone placeable.
+-- 100: a repair zone. Nil-safe for the tests that load this without it.
 function TCParking.isRepairZone(object)
     return PlaceableTCRepairZone ~= nil and PlaceableTCRepairZone.isZone(object)
 end
@@ -117,37 +119,42 @@ local function isClear(x, z, rotY, width, length, height)
     return not overlapHit
 end
 
--- 100: the same test for a repair zone's bay, before a customer's machine
+-- 100: the same test for a place in a repair zone, before a customer's machine
 -- is spawned in it.
 function TCParking.isAreaClear(x, z, rotY, width, length, height)
     return isClear(x, z, rotY, width, length, height or TCParking.DEFAULT_HEIGHT)
 end
 
--- Positions along a span for something `size` long: the middle if there's
--- room for only one, else every ROW_STEP from one end (or every `step` if
--- given).
-local function getPositions(span, size, step)
-    if span < size then
-        return {}
+-- Positions along a span for something `size` long, and the room each takes:
+-- the middle and its own size if there's room for only one, else with
+-- CLEARANCE too, end to end (isPacked) or every ROW_STEP.
+local function getPositions(span, size, isPacked)
+    if size > span + TCParking.FIT_TOLERANCE then
+        return {}, size
     end
-    if span < size * 2 then
-        return { span * 0.5 }
+    local room = size + TCParking.CLEARANCE
+    if span + TCParking.FIT_TOLERANCE < room * 2 then
+        return { span * 0.5 }, size
     end
     local positions = {}
-    local position = size * 0.5
-    while position <= span - size * 0.5 + 0.001 do
+    local position = room * 0.5
+    while position <= span - room * 0.5 + TCParking.FIT_TOLERANCE do
         table.insert(positions, position)
-        position = position + (step or TCParking.ROW_STEP)
+        position = position + (isPacked and room or TCParking.ROW_STEP)
     end
-    return positions
+    return positions, room
 end
 
--- A vehicle's footprint size with clearance, and its height. Weights it
--- carries (TCBallast) are parked on it, so they're in it.
+-- A vehicle's footprint size and its height. Weights it carries (TCBallast)
+-- are parked on it, so they're in it.
 local function getFootprint(vehicle)
-    local width, length, widthOffset, lengthOffset, height = TCBallast.getFootprint(vehicle, 3, 5,
-        TCParking.DEFAULT_HEIGHT)
-    return width + TCParking.CLEARANCE, length + TCParking.CLEARANCE, widthOffset, lengthOffset, height
+    return TCBallast.getFootprint(vehicle, 3, 5, TCParking.DEFAULT_HEIGHT)
+end
+
+-- 258: whether a vehicle fits in an empty rectangle, as findSpot judges it.
+function TCParking.fitsInArea(vehicle, area)
+    local width, length = getFootprint(vehicle)
+    return width <= area.width + TCParking.FIT_TOLERANCE and length <= area.length + TCParking.FIT_TOLERANCE
 end
 
 local function shuffle(list)
@@ -162,8 +169,8 @@ end
 -- candidates in random order instead.
 local function findSpotInArea(area, width, length, height, isRandom)
     local rotY = MathUtil.getYRotationFromDirection(area.vX, area.vZ)
-    local rows = getPositions(area.length, length, length)
-    local columns = getPositions(area.width, width)
+    local rows, rowRoom = getPositions(area.length, length, true)
+    local columns, columnRoom = getPositions(area.width, width, false)
     -- Front (arrow) row first.
     local candidates = {}
     for i = #rows, 1, -1 do
@@ -178,7 +185,7 @@ local function findSpotInArea(area, width, length, height, isRandom)
     for _, candidate in ipairs(candidates) do
         local x = area.x + area.uX * candidate.u + area.vX * candidate.v
         local z = area.z + area.uZ * candidate.u + area.vZ * candidate.v
-        if isClear(x, z, rotY, width, length, height) then
+        if isClear(x, z, rotY, columnRoom, rowRoom, height) then
             return x, z, rotY
         end
     end
@@ -495,9 +502,7 @@ end
 -- settings page or TC_TOGGLE_PARKING_SLOTS (right ctrl + P). On each
 -- machine by itself - never networked. Standing spots (065) show with the
 -- slots too (since 120, when they got a prompt of their own and needed
--- finding). A slot loaded while they
--- should show (a preview, one just placed, a slot streaming in) sets itself
--- in its own onLoad (areSlotsShown).
+-- finding). TCZoneOutlines draws them all, placed or being placed.
 
 -- Whether the construction menu is open.
 TCParking.isConstructionScreenOpen = false
@@ -513,28 +518,28 @@ function TCParking.areSlotsShown()
     return TCParking.isConstructionScreenOpen or TCParking.getShowSlotsSetting()
 end
 
+-- The specialization of a placeable whose markings show with the slots: a
+-- parking slot, standing spot (065), yard centre (146), yard machine bay
+-- (183) or repair zone (100). nil for anything else.
+function TCParking.getMarkerClass(object)
+    if object == nil then
+        return nil
+    elseif PlaceableTCParkingSlot.isSlot(object) then
+        return PlaceableTCParkingSlot
+    elseif PlaceableTCStandingSpot.isSpot(object) then
+        return PlaceableTCStandingSpot
+    elseif PlaceableTCYardCentre.isMarker(object) then
+        return PlaceableTCYardCentre
+    elseif PlaceableTCYardBay.isBay(object) then
+        return PlaceableTCYardBay
+    elseif TCParking.isRepairZone(object) then
+        return PlaceableTCRepairZone
+    end
+    return nil
+end
+
 function TCParking.updateVisuals()
-    local placeableSystem = g_currentMission ~= nil and g_currentMission.placeableSystem or nil
-    if placeableSystem == nil then
-        return
-    end
-    local showSlots = TCParking.areSlotsShown()
-    for _, placeable in ipairs(placeableSystem.placeables) do
-        if PlaceableTCParkingSlot.isSlot(placeable) then
-            PlaceableTCParkingSlot.setVisualsVisible(placeable, showSlots)
-        elseif PlaceableTCStandingSpot.isSpot(placeable) then
-            PlaceableTCStandingSpot.setVisualsVisible(placeable, showSlots)
-        elseif PlaceableTCYardCentre.isMarker(placeable) then
-            -- 146: yard centre markers too.
-            PlaceableTCYardCentre.setVisualsVisible(placeable, showSlots)
-        elseif PlaceableTCYardBay.isBay(placeable) then
-            -- 183: and yard machine bays.
-            PlaceableTCYardBay.setVisualsVisible(placeable, showSlots)
-        elseif TCParking.isRepairZone(placeable) then
-            -- 100: repair zones show with the slots.
-            PlaceableTCRepairZone.setVisualsVisible(placeable, showSlots)
-        end
-    end
+    TCZoneOutlines.refresh()
 end
 
 local function onConstructionScreenOpen()
@@ -594,18 +599,8 @@ function TCParking.getSlotAt(x, z)
     end
     for _, placeable in ipairs(placeableSystem.placeables) do
         if not placeable.isDeleted and not placeable.markedForDeletion then
-            local area = nil
-            if PlaceableTCParkingSlot.isSlot(placeable) then
-                area = PlaceableTCParkingSlot.getArea(placeable)
-            elseif PlaceableTCStandingSpot.isSpot(placeable) then
-                area = PlaceableTCStandingSpot.getArea(placeable)
-            elseif PlaceableTCYardCentre.isMarker(placeable) then
-                area = PlaceableTCYardCentre.getArea(placeable)
-            elseif PlaceableTCYardBay.isBay(placeable) then
-                area = PlaceableTCYardBay.getArea(placeable)
-            elseif TCParking.isRepairZone(placeable) then
-                area = PlaceableTCRepairZone.getArea(placeable)
-            end
+            local class = TCParking.getMarkerClass(placeable)
+            local area = class ~= nil and class.getArea(placeable) or nil
             if area ~= nil and PlaceableTCParkingSlot.isInArea(area, x, z) then
                 return placeable
             end
@@ -614,19 +609,38 @@ function TCParking.getSlotAt(x, z)
     return nil
 end
 
+-- How far above the ground, or above where the zone was placed, a hit can
+-- be and still be on a floor the zone's on.
+TCParking.FLOOR_REACH = 0.6
+
 -- Selecting a slot or standing spot (to sell it) with the construction
--- cursor. The cursor picks placeables by raycasting for their collision,
--- and a slot's pick box is only a thin slab: slots don't level the ground, so on a slope the
--- terrain covers part or all of it and the ray hits the terrain instead. In
--- selection mode, a terrain hit inside a slot's rectangle counts as that
--- slot.
+-- cursor, which picks placeables by raycasting for their collision. A zone
+-- has none, and a standing spot's is only a thin slab that a slope's ground
+-- covers. So in selection mode a hit on the ground inside one, or (258) on
+-- the floor of a building over it, counts as it. The building's still picked
+-- by its walls and roof.
 function TCParking.getHitPlaceable(cursor, superFunc)
     local placeable = superFunc(cursor)
-    if placeable == nil and cursor.selectionMode and cursor.currentHitId ~= nil and
-        cursor.currentHitId == g_terrainNode and cursor.currentHitX ~= nil then
-        placeable = TCParking.getSlotAt(cursor.currentHitX, cursor.currentHitZ)
+    local x, y, z = cursor.currentHitX, cursor.currentHitY, cursor.currentHitZ
+    if not cursor.selectionMode or cursor.currentHitId == nil or x == nil or
+        TCParking.getMarkerClass(placeable) ~= nil then
+        return placeable
     end
-    return placeable
+    local zone = TCParking.getSlotAt(x, z)
+    if zone == nil or (cursor.currentHitId ~= g_terrainNode and not TCParking.isOnZoneFloor(zone, x, y, z)) then
+        return placeable
+    end
+    return zone
+end
+
+-- Whether a hit at a height is on the ground or floor the zone's on.
+function TCParking.isOnZoneFloor(zone, x, y, z)
+    local floorY = getTerrainHeightAtWorldPos(g_terrainNode, x, 0, z)
+    if zone.rootNode ~= nil then
+        local _, rootY, _ = getWorldTranslation(zone.rootNode)
+        floorY = math.max(floorY, rootY)
+    end
+    return y <= floorY + TCParking.FLOOR_REACH
 end
 
 GuiTopDownCursor.getHitPlaceable = Utils.overwrittenFunction(GuiTopDownCursor.getHitPlaceable,

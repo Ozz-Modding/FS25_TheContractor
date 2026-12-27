@@ -1551,26 +1551,31 @@
 		<text name="tc_lotInspection_detailValue" text="Parti %d, %s: budgivning lukker %s" />
 		<text name="tc_lotInspection_note" text="%s. Det kræver en standardinspektion inden da; en hurtig visuel inspektion tæller ikke." />
 		<text name="tc_construction_tab" text="Maskinstation" />
-		<text name="tc_parkingSlot_name" text="Parkeringsplads til køretøj" />
-		<text name="tc_parkingSlotMedium_name" text="Parkeringsplads til køretøj (mellem)" />
-		<text name="tc_parkingSlotLarge_name" text="Parkeringsplads til køretøj (stor)" />
-		<text name="tc_parkingSlotVehicleXL_name" text="Parkeringsplads til køretøj (XL)" />
-		<text name="tc_parkingSlotImplement_name" text="Parkeringsplads til redskab" />
-		<text name="tc_parkingSlotImplementMedium_name" text="Parkeringsplads til redskab (mellem)" />
-		<text name="tc_parkingSlotImplementLarge_name" text="Parkeringsplads til redskab (stor)" />
-		<text name="tc_parkingSlotImplementXL_name" text="Parkeringsplads til redskab (XL)" />
-		<text name="tc_parkingSlotImplementXXLLong_name" text="Parkeringsplads til redskab (XXL lang)" />
-		<text name="tc_parkingSlotHarvester_name" text="Parkeringsplads til høstmaskine" />
-		<text name="tc_parkingSlotVehicle_function" text="Markerer en parkeringsplads til køretøjer (traktorer, læssere, selvkørende maskiner), der kommer tilbage fra kontraktarbejde, vendt mod pilen. Redskaber skal ind i redskabsparkeringspladser, og høstmaskiner skal ind i høstmaskinens parkeringspladser. Stil dig i en placeret plads for at vælge, hvad den skal bruge. Kun synlig i byggemenuen, medmindre du aktiverer Vis parkeringspladser (Højre Ctrl+P)." />
-		<text name="tc_parkingSlotHarvester_function" text="Markerer en parkeringsplads til en selvkørende høstmaskine (mejetærsker, foder- eller roeoptager), der kommer tilbage fra kontraktarbejde og vender mod pilen. Dens skærebord skal ind i en redskabsparkeringsplads. Stil dig i en placeret plads for at vælge, hvad den skal bruge. Kun synlig i byggemenuen, medmindre du aktiverer Vis parkeringspladser (Højre Ctrl+P)." />
-		<text name="tc_repairZone_name" text="Reparationszone" />
-		<text name="tc_repairZoneMedium_name" text="Reparationszone (3 pladser)" />
-		<text name="tc_repairZoneLarge_name" text="Reparationszone (6 pladser)" />
-		<text name="tc_repairZoneHarvester_name" text="Høstmaskinens reparationszone" />
-		<text name="tc_repairZoneVehicle_function" text="Kræver avanceret skadessystem. Kunder bringer deres traktorer hertil for reparation eller service, én i hver 4 m-bås, vendt mod pilen, med et jobtilbud i din indbakke. Stil dig i en placeret zone for at vælge, hvilke typer traktorer der skal bruges. Kun synlig i byggemenuen, medmindre du aktiverer Vis parkeringspladser (Højre Ctrl+P)." />
-		<text name="tc_repairZoneHarvester_function" text="Kræver avanceret skadessystem. Kunder bringer deres selvkørende høstmaskiner (mejetærskere, foder- og roeoptagere) hertil for reparation eller service, vendt mod pilen, med et jobtilbud i din indbakke. Stil dig i en placeret zone for at vælge, hvilke typer der skal bruges. Kun synlig i byggemenuen, medmindre du aktiverer Vis parkeringspladser (Højre Ctrl+P)." />
-		<text name="tc_repairZone_activate" text="Indstil filter for reparationszone" />
-		<text name="tc_repairZone_dialogTitle" text="Reparationszone" />
+		<text name="tc_zone_name" text="Parkeringsplads eller reparationszone"/>
+		<text name="tc_zone_function" text="Afmærker parkering til maskiner, der er tilbage fra opgaver, eller et værksted til kunders maskiner (med Advanced Damage System). Klik for at placere. Ændr størrelsen når som helst: klik på en side, flyt den, og klik igen. Stå i den, og tryk Shift+R for at vælge formål. Maskinerne vender som pilen."/>
+		<text name="tc_zone_role_vehicle" text="Parkering af køretøjer"/>
+		<text name="tc_zone_role_implement" text="Parkering af redskaber"/>
+		<text name="tc_zone_role_harvester" text="Parkering af høstmaskiner"/>
+		<text name="tc_zone_role_repairVehicle" text="Traktorreparation"/>
+		<text name="tc_zone_role_repairHarvester" text="Høstmaskinereparation"/>
+		<text name="tc_zone_currentRole" text="Nuværende formål: %s"/>
+		<text name="tc_zone_changeRoleKey" text="Tryk på %s for at skifte formål"/>
+		<text name="tc_zone_roleInfo_vehicle" text="Traktorer, læssere og andre køretøjer parkeres her, når de er tilbage fra en opgave."/>
+		<text name="tc_zone_roleInfo_implement" text="Redskaber og anhængere parkeres her, når de er tilbage fra en opgave."/>
+		<text name="tc_zone_roleInfo_harvester" text="Høstmaskiner parkeres her, når de er tilbage fra en opgave."/>
+		<text name="tc_zone_roleInfo_repairVehicle" text="Kunder kommer med deres traktorer her til reparation eller service. For hver får du et tilbud i indbakken."/>
+		<text name="tc_zone_roleInfo_repairHarvester" text="Kunder kommer med deres høstmaskiner her til reparation eller service. For hver får du et tilbud i indbakken."/>
+		<text name="tc_zone_changeRole" text="Skift formål"/>
+		<text name="tc_zone_fits" text="Passer"/>
+		<text name="tc_zone_tooBig" text="For stor"/>
+		<text name="tc_zone_activate" text="Indstil parkeringsplads eller reparationszone"/>
+		<text name="tc_zone_moveSide" text="Flyt side"/>
+		<text name="tc_zone_putDown" text="Sæt side ned"/>
+		<text name="tc_zone_refused_size" text="En zone kan ikke have den størrelse."/>
+		<text name="tc_zone_refused_land" text="Du ejer ikke al den jord."/>
+		<text name="tc_zone_refused_inUse" text="En kundes maskine er i vejen eller på vej hertil."/>
+		<text name="tc_repairZone_nothingFits" text="Ingen maskine fra en kunde kan være her. Gør zonen større."/>
+		<text name="tc_zone_size" text="%.1f x %.1f m"/>
 		<text name="tc_repairZone_dialogHint_vehicle" text="Kunder bringer kun de typer traktorer, du har markeret. Intet markeret tager nogen, der passer." />
 		<text name="tc_repairZone_dialogHint_harvester" text="Kunder medbringer kun den slags mejetærsker, du har sat kryds i. Ingen af de markerede typer tager nogen, der passer." />
 		<text name="tc_repairZone_takesAny_vehicle" text="Enhver traktor" />
@@ -1945,7 +1950,6 @@
 		<text name="tc_claims_cause_tampering" text="Dele taget eller udskiftet, mens den var til reparation" />
 		<text name="tc_drivers_customerVehicle" text="%s er en kundes maskine, der er til reparation, så AI-hjælpere, AutoDrive, Courseplay og Follow Me kan ikke køre den." />
 		<text name="tc_drivers_customerVehicleDialog" text="Dette er en kundes maskine, der er til reparation, så AI-hjælpere, AutoDrive, Courseplay og Follow Me kan ikke køre den." />
-		<text name="tc_parkingSlotImplement_function" text="Markerer en parkeringsplads til redskaber og trailere, der kommer tilbage fra kontraktarbejde, vendt mod pilen. Køretøjer skal parkeres i parkeringsbåse. Stil dig i en placeret plads for at vælge, hvad den skal parkere. Kun synlig i byggemenuen, medmindre du aktiverer Vis parkeringsbåse (Højre Ctrl+P)." />
 		<text name="tc_parking_slotsShown" text="Viste parkeringsbåse og ståpladser" />
 		<text name="tc_parking_slotsHidden" text="Skjulte parkeringsbåse og ståpladser" />
 		<text name="tc_vergeGuide_shown" text="Slåningslinje vist" />
@@ -1974,8 +1978,6 @@
 		<text name="tc_seatSetup_remove" text="Fjern sæde" />
 		<text name="tc_seatSetup_next" text="Næste sæde" />
 		<text name="tc_seatSetup_lookHint" text="Hold højre museknap nede for at se dig omkring" />
-		<text name="tc_parkingSlot_activate" text="Indstil filter for parkeringsbåse" />
-		<text name="tc_parkingSlot_dialogTitle" text="Filter for parkeringsbåse" />
 		<text name="tc_parkingSlot_dialogHeading" text="Antal: %s" />
 		<text name="tc_parkingSlot_dialogHint_vehicle" text="Markér kategorier eller maskiner for at beholde denne plads. De kommer her først og går til en ufiltreret køretøjsplads, hvis den er fuld. Markér intet for at tage et køretøj." />
 		<text name="tc_parkingSlot_dialogHint_implement" text="Markér kategorier eller maskiner for at beholde denne plads. De kommer her først og går til en ufiltreret redskabsplads, hvis den er fuld. Markér intet for at tage et redskab." />
@@ -2021,9 +2023,7 @@
 		<text name="tc_yardCentre_notYard" text="Dette landbrugsområde er ikke en landmands gård. Indstil det som en fra kortet først." />
 		<text name="tc_yardCentre_taken" text="Dette gårdsareal har allerede en midtermarkør." />
 		<text name="tc_yardBay_name" text="Maskinplads i gården" />
-		<text name="tc_yardBay_function" text="Hvor en landmands maskiner og trailere kommer ud i deres gård, foran alle andre steder, vendt mod den vej, pilen peger. Stor nok til en maskine med dens redskab. Placer så mange, som du vil, hele på en gård, som ingen spiller ejer (kun vært eller administrator). Kun synlig i byggemenuen, medmindre du aktiverer Vis parkeringspladser (Højre Ctrl+P)." />
-		<text name="tc_yardBaySmall_name" text="Maskinplads i gården (Lille)" />
-		<text name="tc_yardBaySmall_function" text="En mindre maskinplads i gården til trange gårdspladser: plads til en trailer eller en traktor alene. En landmands maskiner og trailere placeres i en ledig plads foran alle andre steder, vendt mod den vej pilen peger. Placer så mange som du vil, hele på en gårdsplads som ingen spiller ejer (kun vært eller administrator). Kun synlig i byggemenuen, medmindre du aktiverer Vis parkeringspladser (Højre Ctrl+P)." />
+		<text name="tc_yardBay_function" text="Her kommer en landmands maskiner og anhængere frem på gården, i pilens retning. Placer så mange du vil, helt inde på en gård, som ingen spiller ejer (kun vært eller administrator). Ændr størrelsen når som helst: klik på en side, flyt den, og klik igen." />
 		<text name="tc_yardBay_noPermission" text="Kun værten eller en administrator kan placere en gårdsplads for maskiner." />
 		<text name="tc_yardBay_owned" text="En spiller ejer dette land: det er ikke en landmands gård." />
 		<text name="tc_yardBay_notYard" text="Dette landbrugsområde er ikke en landmands gård. Indstil det som en fra kortet først." />
@@ -3129,13 +3129,13 @@
 		<text name="tc_help_association_3" text="Forfølger forfaldne fakturaer gratis, med bedre chancer for at få pengene inddrevet end en advokat. Indmeldelse eller udmeldelse af foreningen ændrer prisen for resten af året." />
 		<text name="tc_help_cat_yard" text="Din gård" />
 		<text name="tc_help_parking_title" text="Parkeringspladser" />
-		<text name="tc_help_parking_1" text="Maskiner, der er tilbage fra et job, parkeres i parkeringspladser, som du placerer fra fanen Entreprenør i byggemenuen. Køretøjspladser tager traktorer, læssere og selvkørende maskiner; redskabspladser tager redskaber og trailere; høstmaskinepladser tager høstmaskiner. De fås i tre størrelser plus en ekstra stor til høstmaskiner eller redskaber og en ekstra lang til lange redskaber og vender mod pilen. Maskiner, der allerede er på gården, kan parkeres med det samme med Parker alt i logbogens Køretøjsvisning: alt, der er ledigt, men endnu ikke er i en plads, frakoblet, hver i en plads af sin slags. Ballastvægte forbliver på deres maskine og parkeres sammen med den. Når en arbejder tager en traktor ud på et job, tages alt på den, som jobbet ikke bruger (f.eks. en frontlæsser), af og parkeres, hvis der er en ledig plads, eller efterlades, hvor det stod, hvis ikke; en vægt forbliver på, medmindre jobbet har brug for sin anhængertræk." />
+		<text name="tc_help_parking_1" text="Maskiner, der er tilbage fra et job, parkeres i parkeringspladser, som du placerer fra fanen Entreprenør i byggemenuen. Køretøjspladser tager traktorer, læssere og selvkørende maskiner; redskabspladser tager redskaber og trailere; høstmaskinepladser tager høstmaskiner. Der er ét objekt til dem alle, også reparationszoner: klik for at placere det, klik så på en side, og klik igen, hvor du vil have den. Det tager så mange maskiner, som der er plads til, vendt mod pilen. Maskiner, der allerede er på gården, kan parkeres med det samme med Parker alt i logbogens Køretøjsvisning: alt, der er ledigt, men endnu ikke er i en plads, frakoblet, hver i en plads af sin slags. Ballastvægte forbliver på deres maskine og parkeres sammen med den. Når en arbejder tager en traktor ud på et job, tages alt på den, som jobbet ikke bruger (f.eks. en frontlæsser), af og parkeres, hvis der er en ledig plads, eller efterlades, hvor det stod, hvis ikke; en vægt forbliver på, medmindre jobbet har brug for sin anhængertræk." />
 		<text name="tc_help_parking_2_title" text="Valg af parkeringsplads" />
-		<text name="tc_help_parking_2" text="Stil dig i en placeret plads, og tryk på Shift+R (på en gamepad: tildel den under Styring) for at gemme den til visse typer maskiner eller bestemte maskiner. De går dertil først, og til en ufiltreret plads af samme type, når den er fuld." />
+		<text name="tc_help_parking_2" text="Stil dig i en placeret plads, og tryk på Shift+R (på en gamepad: tildel den under Styring) for at gemme den til visse typer maskiner eller bestemte maskiner. De går dertil først, og til en ufiltreret plads af samme type, når den er fuld. Nuværende formål øverst bestemmer, hvad pladsen er til: køretøjer, redskaber, høstmaskiner eller reparationer. Under den viser hver af dine maskiner, om den passer." />
 		<text name="tc_help_parking_3_title" text="Ingen plads" />
 		<text name="tc_help_parking_3" text="En maskine uden en ledig plads af sin slags venter, og indbakken tilbyder at sende den til butikken i stedet. Placer flere pladser, ryd dem, du har, eller send den." />
 		<text name="tc_help_parking_4_title" text="At se dem" />
-		<text name="tc_help_parking_4" text="Parkeringspladser er kun synlige i konstruktionsmenuen, medmindre du aktiverer Vis parkeringspladser i indstillingerne eller trykker på Højre Ctrl+P." />
+		<text name="tc_help_parking_4" text="Parkeringspladser er kun synlige i konstruktionsmenuen, medmindre du aktiverer Vis parkeringspladser i indstillingerne eller trykker på Højre Ctrl+P. De er markeret med linjer over jorden: køretøjer blå, redskaber grønne, høstere orange, reparationszoner røde og ståpladser hvide." />
 		<text name="tc_help_spots_title" text="Ståpladser og siddepladser" />
 		<text name="tc_help_spots_1" text="Ledig personale venter i gården på ståpladser eller på siddepladser (en træstol, gyngestol eller lænestol, valgt som du placerer den) fra byggemenuens faneblad Entreprenør. Hver plads vender mod sin pil." />
 		<text name="tc_help_spots_2_title" text="Behold en til nogen" />
@@ -3188,7 +3188,7 @@
 		<text name="tc_help_farmerYards_title" text="Landmænds gårde" />
 		<text name="tc_help_farmerYards_1" text="Gårde på kortet, som ingen spiller ejer, er landmænds gårde, der er udbygget fra deres bygninger. I dagslys står en landmand rundt omkring i sin gård. Deres stalde har dyr, som du ser, når du er nær gården (indstillingen Vis NPC-landmænds dyr slår dem fra). En gang imellem beder en landmand dig sælge, hvad dyrene giver: et par paller i gården, som du kører til et salgssted på din egen fladvogn." />
 		<text name="tc_help_farmerYards_2_title" text="Opsætning af en gård" />
-		<text name="tc_help_farmerYards_2" text="Værten eller en administrator kan markere et landbrugsjord som en landmands gård eller udelukke en fra dens boks på spillets kort. En gårdsmidtemarkør (konstruktionsmenu) angiver, hvor gårdens midte virkelig er. Maskinpladser på gården (to størrelser) markerer, hvor landmandens maskiner og trailere skal ud: en maskine skal i en ledig plads, den passer ind i før andre steder, så placer dem et sted, hvor du kan få en traktor hen." />
+		<text name="tc_help_farmerYards_2" text="Værten eller en administrator kan markere et landbrugsjord som en landmands gård eller udelukke en fra dens boks på spillets kort. En gårdsmidtemarkør (konstruktionsmenu) angiver, hvor gårdens midte virkelig er. Maskinpladser på gården (størrelsen ændres ved at flytte siderne) markerer, hvor landmandens maskiner og trailere skal ud: en maskine skal i en ledig plads, den passer ind i før andre steder, så placer dem et sted, hvor du kan få en traktor hen." />
 		<text name="tc_help_farmerYards_3_title" text="Påklædning" />
 		<text name="tc_help_farmerYards_3" text="Ståpladser og siddepladser placeret i en landmands gård er til den pågældende landmand (kun vært eller administrator)." />
 		<text name="tc_help_farmerYards_4_title" text="Snak med en landmand" />
@@ -3279,7 +3279,7 @@
 		<text name="tc_help_workshopTrades_4_title" text="Uforsigtige arbejdere" />
 		<text name="tc_help_workshopTrades_4" text="En uforsigtig eller underuddannet arbejder kan forårsage nedbrud på de maskiner, de tager ud. En maskine, der trænger til service, bliver ikke taget ud af en arbejder, før den er blevet repareret, og et nedbrud, der stopper en arbejders maskine, sætter arbejdet på pause, indtil den er repareret. Når det er tilfældet, giver arbejderen dig et minut til at afslutte arbejdet og lægge dit værktøj væk, før du fortsætter." />
 		<text name="tc_help_repairContracts_title" text="Reparationszoner og tilbud" />
-		<text name="tc_help_repairContracts_1" text="Placer reparationszoner fra konstruktionsmenuen (en, tre eller seks traktorbåse eller en høstmaskinebås). Kunder bringer deres maskiner dertil for at få en reparation eller en service, hver med et tilbud i indbakken. Stil dig i den og tryk Shift+R for at vælge, hvilke slags maskiner den tager imod." />
+		<text name="tc_help_repairContracts_1" text="Placer en zone fra byggemenuen, stil dig i den, og tryk Shift+R for at gøre den til en reparationszone, til traktorer eller høstmaskiner, og vælge, hvilke slags maskiner den tager imod. Kunder bringer deres maskiner dertil for at få en reparation eller en service, hver med et tilbud i indbakken. Jo større zonen er, jo flere er der plads til på én gang." />
 		<text name="tc_help_repairContracts_2_title" text="Inspicer først" />
 		<text name="tc_help_repairContracts_2" text="Inspicer maskinen (en værktøjskasse er tilstrækkelig, eller tag den med til værkstedet) for at finde ud af, hvad der er galt. Intet andet kan gøres ved den, før en pris er aftalt. Fanen Værksted viser derefter hver fejl, måder at reparere den på, om dit sæt dækker den, og din billigste plan." />
 		<text name="tc_help_repairContracts_3_title" text="Tilbud" />

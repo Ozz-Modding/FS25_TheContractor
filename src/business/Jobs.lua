@@ -2499,7 +2499,6 @@ function TheContractorJobs.writeWorkshop(streamId, workshop)
     streamWriteString(streamId, table.concat(workshop.requiredTools or {}, ","))
     streamWriteString(streamId, workshop.serviceLevel or "")
     streamWriteFloat32(streamId, workshop.operatingHours or -1)
-    streamWriteInt32(streamId, workshop.bayIndex or 0)
     -- 101: a breakdown's field.
     streamWriteInt32(streamId, workshop.fieldId or 0)
     streamWriteFloat32(streamId, workshop.partsCost or -1)
@@ -2556,7 +2555,6 @@ function TheContractorJobs.readWorkshop(streamId)
     workshop.serviceLevel = serviceLevel ~= "" and serviceLevel or nil
     local operatingHours = streamReadFloat32(streamId)
     workshop.operatingHours = operatingHours >= 0 and operatingHours or nil
-    workshop.bayIndex = streamReadInt32(streamId)
     local fieldId = streamReadInt32(streamId)
     workshop.fieldId = fieldId ~= 0 and fieldId or nil
     local partsCost = streamReadFloat32(streamId)
@@ -2959,7 +2957,9 @@ function TheContractorJobs.loadWorkshop(xmlFile, key)
         vehicleUniqueId = getXMLString(xmlFile, key .. "#vehicleUniqueId"),
         vehicleName = Utils.getNoNil(getXMLString(xmlFile, key .. "#vehicleName"), ""),
         zoneUniqueId = getXMLString(xmlFile, key .. "#zoneUniqueId"),
-        bayIndex = Utils.getNoNil(getXMLInt(xmlFile, key .. "#bayIndex"), 0),
+        space = PlaceableTCRepairZone.loadSpace(xmlFile, key),
+        -- From before 258, until RepairContracts:portBays.
+        bayIndex = getXMLInt(xmlFile, key .. "#bayIndex"),
         kind = Utils.getNoNil(getXMLString(xmlFile, key .. "#kind"), "repair"),
         severity = Utils.getNoNil(getXMLInt(xmlFile, key .. "#severity"), 1),
         offerExpiresDay = getXMLInt(xmlFile, key .. "#offerExpiresDay"),
@@ -3006,7 +3006,7 @@ function TheContractorJobs.saveWorkshop(xmlFile, key, workshop)
     if workshop.zoneUniqueId ~= nil then
         setXMLString(xmlFile, key .. "#zoneUniqueId", workshop.zoneUniqueId)
     end
-    setXMLInt(xmlFile, key .. "#bayIndex", workshop.bayIndex or 0)
+    PlaceableTCRepairZone.saveSpace(xmlFile, key, workshop.space)
     setXMLString(xmlFile, key .. "#kind", workshop.kind or "repair")
     setXMLInt(xmlFile, key .. "#severity", workshop.severity or 1)
     if workshop.offerExpiresDay ~= nil then

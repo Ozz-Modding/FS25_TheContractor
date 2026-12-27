@@ -32,6 +32,8 @@ local function setup()
     Enterable = {}
     world:load("src/util/TCWorkerAppearance.lua")
     world:load("src/business/Job.lua")
+    world:load("src/placeables/PlaceableTCParkingSlot.lua")
+    world:load("src/placeables/PlaceableTCRepairZone.lua")
     world:load("src/business/Jobs.lua")
     world:load("src/business/YardBales.lua")
     world:load("src/business/YardHaul.lua")

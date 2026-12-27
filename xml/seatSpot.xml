@@ -2,8 +2,8 @@
 <!--
     153 seat spot: a standing spot (065) with a chair, where an idle worker
     is shown sitting (src/placeables/PlaceableTCSeatSpot.lua,
-    src/util/TCSeatedFigure.lua). The standing spot's own i3d: its decals
-    show only in the construction menu, the chair sits on standNode facing
+    src/util/TCSeatedFigure.lua). The standing spot's own i3d: its outline
+    is drawn by TCZoneOutlines, the chair sits on standNode facing
     the arrow (+Z), and the blocker stays in physics (keepBlocker). The
     chair type is a configuration: each saveId names a TCSeatTypes entry
     (src/util/TCSeatTypes.lua), the base-game model and how to sit on it.
@@ -47,7 +47,7 @@
         </sounds>
     </placement>
 
-    <standingSpot startNode="areaStart" widthNode="areaWidth" heightNode="areaHeight" visualsNode="visuals"
+    <standingSpot startNode="areaStart" widthNode="areaWidth" heightNode="areaHeight"
         standNode="standNode" blockerNode="blocker" keepBlocker="true" />
 
     <tcSeatTypeConfigurations title="$l10n_tc_config_seatType">
@@ -64,7 +64,6 @@
         <i3dMapping id="testAreaStart" node="0>3|0" />
         <i3dMapping id="testAreaEnd" node="0>3|0|0" />
         <i3dMapping id="pickCollision" node="0>4" />
-        <i3dMapping id="visuals" node="0>5" />
         <i3dMapping id="standNode" node="0>6" />
         <i3dMapping id="blocker" node="0>7" />
     </i3dMappings>

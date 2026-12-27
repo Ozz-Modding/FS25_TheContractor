@@ -1551,26 +1551,31 @@
 		<text name="tc_lotInspection_detailValue" text="Lotul %d, %s: licitația se închide la %s" />
 		<text name="tc_lotInspection_note" text="%s. Necesită o inspecție standard înainte de aceasta; o inspecție vizuală rapidă nu se ia în considerare." />
 		<text name="tc_construction_tab" text="Servicii agricole" />
-		<text name="tc_parkingSlot_name" text="Loc de parcare pentru vehicule" />
-		<text name="tc_parkingSlotMedium_name" text="Loc de parcare pentru vehicule (mediu)" />
-		<text name="tc_parkingSlotLarge_name" text="Loc de parcare pentru vehicule (mare)" />
-		<text name="tc_parkingSlotVehicleXL_name" text="Loc de parcare pentru vehicule (XL)" />
-		<text name="tc_parkingSlotImplement_name" text="Loc de parcare pentru implemente" />
-		<text name="tc_parkingSlotImplementMedium_name" text="Loc de parcare pentru implemente (mediu)" />
-		<text name="tc_parkingSlotImplementLarge_name" text="Loc de parcare pentru implemente (mare)" />
-		<text name="tc_parkingSlotImplementXL_name" text="Loc de parcare pentru implemente (XL)" />
-		<text name="tc_parkingSlotImplementXXLLong_name" text="Loc de parcare pentru implemente (XXL lung)" />
-		<text name="tc_parkingSlotHarvester_name" text="Loc de parcare pentru secerătoare" />
-		<text name="tc_parkingSlotVehicle_function" text="Marchează un loc de parcare pentru vehiculele (tractoare, încărcătoare, mașini autopropulsate) care se întorc de la lucrările contractuale, cu fața spre săgeată. Implementele intră în locurile de parcare pentru implemente, iar secerătoarele în locurile de parcare pentru secerătoare. Stați într-un loc plasat pentru a alege ce ocupă. Vizibil doar în meniul de construcție, cu excepția cazului în care activați Afișare locuri de parcare (Ctrl dreapta+P)." />
-		<text name="tc_parkingSlotHarvester_function" text="Marchează un loc de parcare pentru o combină autopropulsată (combină, furaje sau sfeclă) care se întoarce de la lucrări contractuale, cu fața spre săgeată. Capul acesteia intră într-un slot de parcare pentru utilaje. Stați într-un slot plasat pentru a alege ce ia. Vizibil doar în meniul de construcții, cu excepția cazului în care activați Afișare locuri de parcare (Ctrl dreapta+P)." />
-		<text name="tc_repairZone_name" text="Zonă de reparații" />
-		<text name="tc_repairZoneMedium_name" text="Zonă de reparații (3 locuri)" />
-		<text name="tc_repairZoneLarge_name" text="Zonă de reparații (6 locuri)" />
-		<text name="tc_repairZoneHarvester_name" text="Zonă de reparații pentru combină" />
-		<text name="tc_repairZoneVehicle_function" text="Necesită Sistem avansat de daune. Clienții își aduc tractoarele aici pentru o reparație sau un service, câte unul în fiecare loc de 4 m, cu fața spre săgeată, cu o ofertă de muncă în Inbox. Stați într-o zonă plasată pentru a alege ce tipuri de tractor ia. Vizibil doar în meniul de construcții, cu excepția cazului în care activați Afișare locuri de parcare (Ctrl dreapta+P)." />
-		<text name="tc_repairZoneHarvester_function" text="Necesită Sistem avansat de daune. Clienții își aduc aici combinele autopropulsate (combine, combine de furaje și de sfeclă) pentru o reparație sau un service, cu fața spre săgeată, cu o ofertă de muncă în Inbox. Stați într-o zonă plasată pentru a alege tipurile acceptate. Vizibilă doar în meniul de construcții, cu excepția cazului în care activați Afișare locuri de parcare (Ctrl dreapta+P)." />
-		<text name="tc_repairZone_activate" text="Setați filtrul zonei de reparații" />
-		<text name="tc_repairZone_dialogTitle" text="Zonă de reparații" />
+		<text name="tc_zone_name" text="Loc de parcare sau zonă de reparații"/>
+		<text name="tc_zone_function" text="Marchează o parcare pentru utilajele întoarse de la lucrări sau o zonă de reparații pentru cele ale clienților (cu ADS). Clic pentru plasare. Redimensionați oricând: clic pe o latură, mutați-o și clic din nou. Stați în ea și apăsați Shift+R pentru a-i alege rolul. Utilajele stau în direcția săgeții."/>
+		<text name="tc_zone_role_vehicle" text="Parcare vehicule"/>
+		<text name="tc_zone_role_implement" text="Parcare unelte"/>
+		<text name="tc_zone_role_harvester" text="Parcare combine"/>
+		<text name="tc_zone_role_repairVehicle" text="Reparații tractoare"/>
+		<text name="tc_zone_role_repairHarvester" text="Reparații combine"/>
+		<text name="tc_zone_currentRole" text="Rol actual: %s"/>
+		<text name="tc_zone_changeRoleKey" text="Apăsați %s pentru a schimba rolul"/>
+		<text name="tc_zone_roleInfo_vehicle" text="Tractoarele, încărcătoarele și alte vehicule sunt parcate aici când se întorc de la o lucrare."/>
+		<text name="tc_zone_roleInfo_implement" text="Uneltele și remorcile sunt parcate aici când se întorc de la o lucrare."/>
+		<text name="tc_zone_roleInfo_harvester" text="Combinele sunt parcate aici când se întorc de la o lucrare."/>
+		<text name="tc_zone_roleInfo_repairVehicle" text="Clienții își aduc aici tractoarele pentru o reparație sau o revizie. Pentru fiecare primiți o ofertă în mesaje."/>
+		<text name="tc_zone_roleInfo_repairHarvester" text="Clienții își aduc aici combinele pentru o reparație sau o revizie. Pentru fiecare primiți o ofertă în mesaje."/>
+		<text name="tc_zone_changeRole" text="Schimbă rolul"/>
+		<text name="tc_zone_fits" text="Încape"/>
+		<text name="tc_zone_tooBig" text="Prea mare"/>
+		<text name="tc_zone_activate" text="Configurează locul de parcare sau zona de reparații"/>
+		<text name="tc_zone_moveSide" text="Mută latura"/>
+		<text name="tc_zone_putDown" text="Lasă latura"/>
+		<text name="tc_zone_refused_size" text="O zonă nu poate avea această dimensiune."/>
+		<text name="tc_zone_refused_land" text="Nu dețineți tot acel teren."/>
+		<text name="tc_zone_refused_inUse" text="Utilajul unui client stă în cale sau este pe drum."/>
+		<text name="tc_repairZone_nothingFits" text="Niciun utilaj al unui client nu încape aici. Măriți zona."/>
+		<text name="tc_zone_size" text="%.1f x %.1f m"/>
 		<text name="tc_repairZone_dialogHint_vehicle" text="Clienții aduc doar tipurile de tractor pe care le bifați. Nimic bifat nu acceptă niciunul potrivit." />
 		<text name="tc_repairZone_dialogHint_harvester" text="Clienții aduc doar tipurile de combine de recoltat pe care le bifați. Nimic bifat nu acceptă niciunul potrivit." />
 		<text name="tc_repairZone_takesAny_vehicle" text="Orice tractor" />
@@ -1945,7 +1950,6 @@
 		<text name="tc_claims_cause_tampering" text="Piese luate sau schimbate în timp ce era la reparat" />
 		<text name="tc_drivers_customerVehicle" text="%s este o mașină a clientului la reparat, deci ajutoarele AI, AutoDrive, Courseplay și Follow Me nu o pot conduce." />
 		<text name="tc_drivers_customerVehicleDialog" text="Aceasta este o mașină a clientului la reparat, deci ajutoarele AI, AutoDrive, Courseplay și Follow Me nu o pot conduce." />
-		<text name="tc_parkingSlotImplement_function" text="Marchează un loc de parcare pentru unelte și remorci care se întorc de la lucrări contractuale, cu fața spre săgeată. Vehiculele intră în sloturile de parcare pentru vehicule. Stați într-un slot plasat pentru a alege ce ia. Vizibil doar în meniul de construcții, cu excepția cazului în care activați Afișare locuri de parcare (Ctrl dreapta+P)." />
 		<text name="tc_parking_slotsShown" text="Locuri de parcare și locuri de așteptare afișate" />
 		<text name="tc_parking_slotsHidden" text="Locuri de parcare și locuri de așteptare ascunse" />
 		<text name="tc_vergeGuide_shown" text="Linia de cosit afișată" />
@@ -1974,8 +1978,6 @@
 		<text name="tc_seatSetup_remove" text="Scoate scaunul" />
 		<text name="tc_seatSetup_next" text="Scaunul următor" />
 		<text name="tc_seatSetup_lookHint" text="Ține apăsat butonul drept al mouse-ului ca să te uiți în jur" />
-		<text name="tc_parkingSlot_activate" text="Setează filtrul pentru locuri de parcare" />
-		<text name="tc_parkingSlot_dialogTitle" text="Filtru locuri de parcare" />
 		<text name="tc_parkingSlot_dialogHeading" text="Preia: %s" />
 		<text name="tc_parkingSlot_dialogHint_vehicle" text="Bifează categoriile sau mașinile pentru a păstra acest slot pentru ei. Vor veni aici primele și vor merge la un slot pentru vehicule nefiltrat dacă este plin. Bifează nimic pentru a prelua orice vehicul." />
 		<text name="tc_parkingSlot_dialogHint_implement" text="Bifează categoriile sau mașinile pentru a păstra acest slot pentru ei. Vor veni aici primele și vor merge la un slot pentru utilaje nefiltrat dacă este plin. Bifează nimic pentru a prelua orice utilaj." />
@@ -2021,9 +2023,7 @@
 		<text name="tc_yardCentre_notYard" text="Acest teren agricol nu este o curte de fermier. Setați-l mai întâi ca una de pe hartă" />
 		<text name="tc_yardCentre_taken" text="Această curte are deja un marcaj central" />
 		<text name="tc_yardBay_name" text="Compartiment pentru mașini de teren" />
-		<text name="tc_yardBay_function" text="Unde mașinile și remorcile unui fermier ies în curtea sa, înaintea oricărui alt loc, cu fața spre direcția indicată de săgeată. Suficient de mare pentru o mașină cu implementul său. Plasați câte doriți, întregi, pe o curte pe care niciun jucător nu o deține (doar gazdă sau administrator). Vizibil doar în meniul de construcții, cu excepția cazului în care activați Afișare locuri de parcare (Ctrl dreapta+P)." />
-		<text name="tc_yardBaySmall_name" text="Compartiment pentru mașini de teren (mic)" />
-		<text name="tc_yardBaySmall_function" text="Un compartiment pentru mașini de teren mai mic pentru curți înguste: spațiu pentru o remorcă sau un tractor singur. Mașinile și remorcile unui fermier ies într-un loc liber înaintea oricărui alt loc, cu fața spre direcția indicată de săgeată. Plasați câte doriți, întregi, într-o curte pe care niciun jucător nu o deține (doar gazdă sau administrator). Vizibil doar în meniul de construcție, cu excepția cazului în care activați Afișare locuri de parcare (Ctrl dreapta+P)." />
+		<text name="tc_yardBay_function" text="Aici apar utilajele și remorcile unui fermier în curtea lui, în direcția săgeții. Plasați oricâte, în întregime într-o curte care nu e a unui jucător (doar gazda sau un admin). Redimensionați oricând: clic pe o latură, mutați-o și clic din nou." />
 		<text name="tc_yardBay_noPermission" text="Doar gazda sau un administrator poate plasa un loc pentru mașini în curte." />
 		<text name="tc_yardBay_owned" text="Un jucător deține acest teren: nu este o curte de fermier" />
 		<text name="tc_yardBay_notYard" text="Acest teren agricol nu este o curte de fermier. Setați-l mai întâi ca una de pe hartă" />
@@ -3129,13 +3129,13 @@
 		<text name="tc_help_association_3" text="Urmărește gratuit facturile restante, cu șanse mai mari de recuperare a banilor decât un avocat. Aderarea sau părăsirea asociației reevaluează prețul pentru restul anului." />
 		<text name="tc_help_cat_yard" text="Curtea dvs." />
 		<text name="tc_help_parking_title" text="Locuri de parcare" />
-		<text name="tc_help_parking_1" text="Utilajele care se întorc de la o lucrare sunt parcate în sloturile de parcare pe care le plasați din fila Antreprenor din meniul Construcții. Sloturile pentru vehicule acceptă tractoare, încărcătoare și mașini autopropulsate; sloturile pentru unelte acceptă unelte și remorci; sloturile pentru combine de recoltat acceptă combine de recoltat. Acestea sunt disponibile în trei dimensiuni, plus una extra mare pentru combine de recoltat sau unelte și una extra lungă pentru unelte lungi și sunt orientate spre săgeată. Utilajele care sunt deja în curte pot fi parcate simultan cu opțiunea „Parcare totală” în vizualizarea Vehicule din Jurnalul de bord: orice este liber și nu este încă într-un slot, necuplat, fiecare într-un slot de felul său. Greutățile de balast rămân pe mașina lor și sunt parcate odată cu aceasta. Când un muncitor scoate un tractor la o lucrare, orice lucru de pe acesta pe care lucrarea nu îl folosește (de exemplu, un încărcător frontal) este scos și parcat dacă există un slot liber sau lăsat unde era dacă nu; o greutate rămâne pe ea, cu excepția cazului în care lucrarea are nevoie de cuplare." />
+		<text name="tc_help_parking_1" text="Utilajele care se întorc de la o lucrare sunt parcate în sloturile de parcare pe care le plasați din fila Antreprenor din meniul Construcții. Sloturile pentru vehicule acceptă tractoare, încărcătoare și mașini autopropulsate; sloturile pentru unelte acceptă unelte și remorci; sloturile pentru combine de recoltat acceptă combine de recoltat. Există un singur obiect pentru toate, și pentru zonele de reparații: faceți clic pentru a-l plasa, apoi pe o latură și din nou acolo unde o doriți. Primește câte utilaje încap, în direcția săgeții. Utilajele care sunt deja în curte pot fi parcate simultan cu opțiunea „Parcare totală” în vizualizarea Vehicule din Jurnalul de bord: orice este liber și nu este încă într-un slot, necuplat, fiecare într-un slot de felul său. Greutățile de balast rămân pe mașina lor și sunt parcate odată cu aceasta. Când un muncitor scoate un tractor la o lucrare, orice lucru de pe acesta pe care lucrarea nu îl folosește (de exemplu, un încărcător frontal) este scos și parcat dacă există un slot liber sau lăsat unde era dacă nu; o greutate rămâne pe ea, cu excepția cazului în care lucrarea are nevoie de cuplare." />
 		<text name="tc_help_parking_2_title" text="Alegerea locului de parcare" />
-		<text name="tc_help_parking_2" text="Stați într-un slot plasat și apăsați Shift+R (pe gamepad, atribuiți-o în Comenzi) pentru a-l păstra pentru anumite tipuri de mașini sau anumite mașini. Acestea merg mai întâi acolo și, atunci când este plin, într-un slot nefiltrat de același tip." />
+		<text name="tc_help_parking_2" text="Stați într-un slot plasat și apăsați Shift+R (pe gamepad, atribuiți-o în Comenzi) pentru a-l păstra pentru anumite tipuri de mașini sau anumite mașini. Acestea merg mai întâi acolo și, atunci când este plin, într-un slot nefiltrat de același tip. Rolul actual, sus, stabilește la ce folosește: vehicule, unelte, combine sau reparații. Sub ea, fiecare utilaj al dvs. arată dacă încape." />
 		<text name="tc_help_parking_3_title" text="Nu există loc" />
 		<text name="tc_help_parking_3" text="O mașină fără slot liber de acest fel așteaptă, iar Inbox-ul se oferă să o trimită la atelier. Plasați mai multe sloturi, goliți-le pe cele existente sau trimiteți-o." />
 		<text name="tc_help_parking_4_title" text="Vizualizarea lor" />
-		<text name="tc_help_parking_4" text="Sloturile sunt vizibile numai în meniul de construcții, cu excepția cazului în care activați Afișare sloturi de parcare în setări sau apăsați Ctrl+P dreapta." />
+		<text name="tc_help_parking_4" text="Sloturile sunt vizibile numai în meniul de construcții, cu excepția cazului în care activați Afișare sloturi de parcare în setări sau apăsați Ctrl+P dreapta. Sunt conturate cu linii deasupra solului: vehiculele albastru, utilajele verde, combinele portocaliu, zonele de reparații roșu, iar locurile de așteptare alb." />
 		<text name="tc_help_spots_title" text="Locuri în picioare și scaune" />
 		<text name="tc_help_spots_1" text="Personalul inactiv așteaptă în curte pe locuri în picioare sau pe scaune (un scaun de lemn, un balansoar sau un fotoliu, ales pe măsură ce îl plasați), din fila Antreprenor din meniul de construcții. Fiecare este orientat spre săgeata sa." />
 		<text name="tc_help_spots_2_title" text="Păstrarea unui loc pentru cineva" />
@@ -3188,7 +3188,7 @@
 		<text name="tc_help_farmerYards_title" text="Curțile fermierilor" />
 		<text name="tc_help_farmerYards_1" text="Fermele de pe hartă pe care niciun jucător nu le deține sunt curțile fermierilor, calculate din clădirile lor. În timpul zilei, un fermier stă în curtea sa. Grajdurile lor au animale, pe care le vezi când ești aproape de curte (setarea Afișează animalele fermierilor NPC le ascunde). Din când în când, un fermier îți cere să vinzi ce produc animalele lui: câțiva paleți care așteaptă în curte, de dus la un punct de vânzare pe propria ta platformă." />
 		<text name="tc_help_farmerYards_2_title" text="Stabilirea unei curți" />
-		<text name="tc_help_farmerYards_2" text="Gazda sau un administrator poate marca un teren agricol ca o curte de fermier sau poate exclude unul din caseta sa de pe harta din joc. Un marcaj al centrului curții (meniul de construcție) stabilește unde se află cu adevărat mijlocul curții. Compartimentele pentru mașini de teren (două dimensiuni) marchează locul unde ar trebui să iasă mașinile și remorcile fermierului: o mașină intră într-un compartiment liber în care se potrivește înainte de oriunde altundeva, așa că amplasați-le unde puteți ajunge cu un tractor." />
+		<text name="tc_help_farmerYards_2" text="Gazda sau un administrator poate marca un teren agricol ca o curte de fermier sau poate exclude unul din caseta sa de pe harta din joc. Un marcaj al centrului curții (meniul de construcție) stabilește unde se află cu adevărat mijlocul curții. Compartimentele pentru mașini de teren (redimensionabile din laturi) marchează locul unde ar trebui să iasă mașinile și remorcile fermierului: o mașină intră într-un compartiment liber în care se potrivește înainte de oriunde altundeva, așa că amplasați-le unde puteți ajunge cu un tractor." />
 		<text name="tc_help_farmerYards_3_title" text="Îmbrăcarea" />
 		<text name="tc_help_farmerYards_3" text="Locurile în picioare și scaunele amplasate în curtea unui fermier sunt pentru acel fermier (doar gazdă sau administrator)." />
 		<text name="tc_help_farmerYards_4_title" text="Vorbește cu un fermier" />
@@ -3279,7 +3279,7 @@
 		<text name="tc_help_workshopTrades_4_title" text="Muncitori neglijenți" />
 		<text name="tc_help_workshopTrades_4" text="Un muncitor neglijent sau subcalificat poate provoca defecțiuni la utilajele pe care le scoate din service. O utilaj care a întârziat la service nu va fi scos de un muncitor până când nu este verificată, iar o defecțiune care oprește utilajul unui muncitor pune sarcina acestuia în așteptare până când este reparată. Odată ce este reparată, muncitorul vă acordă un minut pentru a termina și a vă pune uneltele la loc înainte de a continua." />
 		<text name="tc_help_repairContracts_title" text="Zone de reparații și oferte" />
-		<text name="tc_help_repairContracts_1" text="Plasați zone de reparații din meniul de construcții (unul, trei sau șase compartimente pentru tractor sau un compartiment pentru recoltator). Clienții își aduc mașinile acolo pentru o reparație sau un service, fiecare cu o ofertă în Inbox. Stați în ea și apăsați Shift+R pentru a alege ce tipuri de utilaje primește." />
+		<text name="tc_help_repairContracts_1" text="Plasați o zonă din meniul de construcții, stați în ea și apăsați Shift+R pentru a o face zonă de reparații, pentru tractoare sau combine, și a alege ce tipuri de utilaje primește. Clienții își aduc utilajele acolo pentru o reparație sau un service, fiecare cu o ofertă în Inbox. Cu cât zona e mai mare, cu atât încap mai multe deodată." />
 		<text name="tc_help_repairContracts_2_title" text="Inspectați mai întâi" />
 		<text name="tc_help_repairContracts_2" text="Inspectați mașina (o trusă de scule este suficientă sau aduceți-o în atelier) pentru a afla ce este în neregulă. Nu se poate face nimic altceva până când nu se convine asupra unui preț. Fila Atelier listează apoi fiecare defecțiune, modalitățile de remediere, dacă kitul dvs. o acoperă și cel mai ieftin plan." />
 		<text name="tc_help_repairContracts_3_title" text="Ofertă" />

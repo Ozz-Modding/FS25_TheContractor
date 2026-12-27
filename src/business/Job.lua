@@ -307,10 +307,12 @@ function TheContractorJob.new(id, farmId, jobType, fieldId, requiredSkillLevel, 
     -- quotePrice (ADS's quote at the price level of the day it was made),
     -- partsCost (the parts and materials in it, which the price is worked
     -- out from; nil on a job from before it was kept), acceptedAt (game
-    -- minutes, for the speed reputation; nil until accepted), requiredTools, serviceLevel, operatingHours, bayIndex, and
+    -- minutes, for the speed reputation; nil until accepted), requiredTools, serviceLevel,
+    -- operatingHours and
     -- 101's fieldId (a breakdown's field, nil otherwise; its serviceLevel is
     -- ADS's field service, "player" or "mobile"). Saved too, and
-    -- server-only: vehicleUniqueId, zoneUniqueId.
+    -- server-only: vehicleUniqueId, zoneUniqueId, and space, its place in the
+    -- zone (258).
     self.workshop = nil
 
     -- 106: a spilt crop's urgent clear-up job's spill (TheContractorCropSpill:

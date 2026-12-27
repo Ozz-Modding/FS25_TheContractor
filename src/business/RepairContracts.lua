@@ -5,9 +5,12 @@
 -- says what tools it takes and whether the farm has them, and reports when
 -- it's done or tampered with. See dev/tickets/100.
 --
--- Arrivals (server): each hour of ARRIVAL_HOURS every empty bay of a farm's
--- zones may get a customer (ARRIVAL_CHANCE, a day's chance split over those
--- hours), queued with its model, kind, severity and seed.
+-- Arrivals (server): each hour of ARRIVAL_HOURS a farm's zones may get
+-- customers (ARRIVAL_CHANCE, a day's chance split over those hours, for each
+-- standard space a zone's big enough for, less the machines it has), each
+-- queued with its model, kind, severity and seed, and a space of its own size
+-- in the zone (258, PlaceableTCRepairZone.findSpace) that nothing else gets
+-- until it's been collected.
 -- A queued arrival is spawned on the next look at the queue
 -- (PLACE_CHECK_MS), seen or not. Then ADS prepares it and the offer goes
 -- up. Nothing runs while the queue is empty. Of the arrivals, KIND_WEIGHTS'
@@ -57,7 +60,7 @@
 -- (pendingDiscoveries): reputation, a farmer's opinion and a message.
 --
 -- Field breakdowns (101, TheContractorFieldBreakdowns) use the same queue
--- with a spot on a field instead of a bay (entry.fieldId), ADS's breakdown
+-- with a spot on a field instead of a space (entry.fieldId), ADS's breakdown
 -- kind, and an offer due the same day. What they need is the kit that can
 -- work in a field (getBreakdownProblem, a warning), not the workshop's tools.
 --
@@ -112,9 +115,10 @@ TheContractorRepairContracts.JOB_TYPES = {
     breakdown = "adsBreakdown",
 }
 
--- The chance an empty bay gets a customer over a day, rolled hourly in
--- ARRIVAL_HOURS (from startHour to the start of endHour, game time), and
--- what they want.
+-- The chance a zone gets a customer over a day for each empty standard
+-- space it's big enough for (PlaceableTCRepairZone.getStandardSpaces),
+-- rolled hourly in ARRIVAL_HOURS (from startHour to the start of endHour,
+-- game time), and what they want.
 TheContractorRepairContracts.ARRIVAL_CHANCE = 0.25
 TheContractorRepairContracts.ARRIVAL_HOURS = { 8, 15 }
 -- "parts" is a service of only ADS's stock parts (the battery and/or the
@@ -177,12 +181,16 @@ TheContractorRepairContracts.SPEED_SLOW_SHARE = 0.75
 
 -- Placing and collecting: how often the queue is looked at.
 TheContractorRepairContracts.PLACE_CHECK_MS = 2000
--- An arrival whose bay has no room for this many days is dropped.
+-- An arrival whose space has no room for this many days is dropped.
 TheContractorRepairContracts.ARRIVAL_GIVE_UP_DAYS = 3
 -- A model ADS turns down is swapped for another this many times.
 TheContractorRepairContracts.PREPARE_RETRIES = 3
--- Footprint clearance (metres) a model needs in its bay.
+-- Gap (metres) left round a machine: in its space, as far as the zone has
+-- room for one, and where a spot's picked for it in a yard. Never part of
+-- whether it fits, as in TCParking.
 TheContractorRepairContracts.CLEARANCE = 0.5
+-- How many models are tried for one there's room for.
+TheContractorRepairContracts.SPACE_PICKS = 5
 -- 126: a whenUnseen collection waits until no player is this close (metres).
 TheContractorRepairContracts.UNSEEN_DISTANCE = 150
 -- A finished job's machine is collected this many game hours after it's
@@ -232,11 +240,13 @@ function TheContractorRepairContracts.new()
     local self = {}
     setmetatable(self, TheContractorRepairContracts_mt)
 
-    -- Server, saved: { farmId, zoneUniqueId, bayIndex, xmlFilename, kind,
+    -- Server, saved: { farmId, zoneUniqueId, space, xmlFilename, kind,
     -- severity, seed, queuedDay, attempts, blockedDays, isLoading }.
     self.arrivals = {}
     -- Server, saved: machines waiting to be collected: { farmId, vehicleId,
-    -- uniqueId, zoneUniqueId, bayIndex }.
+    -- uniqueId, zoneUniqueId, space }. A space is the machine's in its zone
+    -- (PlaceableTCRepairZone); bayIndex is one from before 258, until
+    -- portBays.
     self.removals = {}
     -- Server, saved: { farmId, jobId, vehicleName, amount, notifyDay }.
     self.pendingClaims = {}
@@ -657,29 +667,65 @@ function TheContractorRepairContracts.getZoneByUniqueId(uniqueId)
     return nil
 end
 
--- Server: whether a bay has a customer in it, on the way or still to be
--- collected.
-function TheContractorRepairContracts:isBayTaken(zoneUniqueId, bayIndex)
+-- Server: calls fn on everything that holds a space in a repair zone: what's
+-- on the way, what's to be collected and every open job's workshop.
+function TheContractorRepairContracts:forEachSpaceHolder(fn)
     for _, entry in ipairs(self.arrivals) do
-        if entry.zoneUniqueId == zoneUniqueId and entry.bayIndex == bayIndex then
-            return true
-        end
+        fn(entry)
     end
     for _, entry in ipairs(self.removals) do
-        if entry.zoneUniqueId == zoneUniqueId and entry.bayIndex == bayIndex then
-            return true
-        end
+        fn(entry)
     end
     for _, farmJobs in pairs(g_currentMission.TheContractor.Jobs.jobsByFarm) do
         for _, job in pairs(farmJobs) do
-            local workshop = job.workshop
-            if workshop ~= nil and not job:isTerminal() and workshop.zoneUniqueId == zoneUniqueId and
-                    workshop.bayIndex == bayIndex then
-                return true
+            if job.workshop ~= nil and not job:isTerminal() then
+                fn(job.workshop)
             end
         end
     end
+end
+
+-- Server: the spaces taken in a zone.
+function TheContractorRepairContracts:getTakenSpaces(zoneUniqueId)
+    local spaces = {}
+    if zoneUniqueId ~= nil then
+        self:forEachSpaceHolder(function(holder)
+            if holder.zoneUniqueId == zoneUniqueId and holder.space ~= nil then
+                table.insert(spaces, holder.space)
+            end
+        end)
+    end
+    return spaces
+end
+
+-- Server: whether a zone has a customer's machine in it, on the way or
+-- still to be collected. With bounds, whether one wouldn't be inside them.
+function TheContractorRepairContracts.isZoneInUse(zone, bounds)
+    if not PlaceableTCRepairZone.isZone(zone) then
+        return false
+    end
+    local repairContracts = g_currentMission.TheContractor.RepairContracts
+    for _, space in ipairs(repairContracts:getTakenSpaces(TheContractorRepairContracts.getZoneUniqueId(zone))) do
+        if bounds == nil or not PlaceableTCRepairZone.isSpaceInside(space, bounds) then
+            return true
+        end
+    end
     return false
+end
+
+-- Server, after a load: machines in a zone from before 258 were kept by
+-- their bay's number, and TCZonePort's zones are the size those were, so
+-- the bay was that standard space.
+function TheContractorRepairContracts:portBays()
+    self:forEachSpaceHolder(function(holder)
+        if holder.space == nil and holder.bayIndex ~= nil and holder.zoneUniqueId ~= nil then
+            local zone = TheContractorRepairContracts.getZoneByUniqueId(holder.zoneUniqueId)
+            if zone ~= nil then
+                holder.space = PlaceableTCRepairZone.getStandardSpaces(zone)[holder.bayIndex]
+            end
+        end
+        holder.bayIndex = nil
+    end)
 end
 
 -- Models -----------------------------------------------------------------------------------
@@ -687,7 +733,7 @@ end
 -- specialization (the only thing behind prepareVehicle's invalidVehicle, so
 -- known before spawning), drivable, a tractor for a vehicle zone or a
 -- self-propelled harvester for a harvester zone. Its size comes from its
--- xml (StoreItemUtil.getSizeValues), so one too big for a bay is never
+-- xml (StoreItemUtil.getSizeValues), so one too big for a zone is never
 -- spawned. Built once per session per zone type; it loads each candidate's
 -- xml twice.
 
@@ -793,17 +839,24 @@ function TheContractorRepairContracts.makeModel(xmlFilename)
     }
 end
 
-function TheContractorRepairContracts.fitsBay(model, bayArea)
+-- The width and length of a model's space in a zone it fits in: with the
+-- clearance, or as much of it as there's room for.
+function TheContractorRepairContracts.getSpaceSize(model, area)
     local clearance = TheContractorRepairContracts.CLEARANCE
-    return bayArea ~= nil and model.width + clearance <= bayArea.width and model.length + clearance <= bayArea.length
+    return math.min(model.width + clearance, area.width), math.min(model.length + clearance, area.length)
 end
 
--- The models this zone can get now: its type, its filter, its bays' size.
+-- On its listed size alone. The hair is for a turned zone's rounding.
+function TheContractorRepairContracts.fitsArea(model, area)
+    return area ~= nil and model.width <= area.width + 0.001 and model.length <= area.length + 0.001
+end
+
+-- The models this zone can get now: its type, its filter, its size.
 function TheContractorRepairContracts:getModelsForZone(zone)
-    local bayArea = PlaceableTCRepairZone.getBayArea(zone, 1)
+    local area = PlaceableTCRepairZone.getArea(zone)
     local result = {}
     for _, model in ipairs(self:getEligibleModels(PlaceableTCRepairZone.getZoneType(zone))) do
-        if TheContractorRepairContracts.fitsBay(model, bayArea) and
+        if TheContractorRepairContracts.fitsArea(model, area) and
                 PlaceableTCRepairZone.takesCategory(zone, model.categoryName) then
             table.insert(result, model)
         end
@@ -811,9 +864,10 @@ function TheContractorRepairContracts:getModelsForZone(zone)
     return result
 end
 
--- The categories a zone's filter can pick from: those of the models that fit
--- it, plus whatever the filter already has. Sorted by title.
-function TheContractorRepairContracts:getCategoryChoices(zone, filter)
+-- The categories the filter of a zone of this type and size can pick from:
+-- those of the models that fit it, plus whatever the filter already has.
+-- Sorted by title.
+function TheContractorRepairContracts:getCategoryChoices(zoneType, area, filter)
     local seen, names = {}, {}
     local function add(name)
         if name ~= nil and not seen[name] then
@@ -821,9 +875,8 @@ function TheContractorRepairContracts:getCategoryChoices(zone, filter)
             table.insert(names, name)
         end
     end
-    local bayArea = PlaceableTCRepairZone.getBayArea(zone, 1)
-    for _, model in ipairs(self:getEligibleModels(PlaceableTCRepairZone.getZoneType(zone))) do
-        if TheContractorRepairContracts.fitsBay(model, bayArea) then
+    for _, model in ipairs(self:getEligibleModels(zoneType)) do
+        if TheContractorRepairContracts.fitsArea(model, area) then
             add(model.categoryName)
         end
     end
@@ -937,19 +990,39 @@ function TheContractorRepairContracts.rollSeed(random)
     return math.floor(random() * 2147483645) + 1
 end
 
-function TheContractorRepairContracts:queueArrival(farmId, zone, bayIndex, kind, severity)
+-- A model a zone can get and the space for it beside what's there, or nil
+-- with no room for any of a few picks.
+function TheContractorRepairContracts:pickModelAndSpace(zone)
     local models = self:getModelsForZone(zone)
     if #models == 0 then
         return nil
     end
-    -- 249: a tractor's size goes by the farming scale.
-    local model = TheContractorFarmerFleet.pickArrivalTractor(models, math.random)
+    local area = PlaceableTCRepairZone.getArea(zone)
+    local taken = self:getTakenSpaces(TheContractorRepairContracts.getZoneUniqueId(zone))
+    for _ = 1, TheContractorRepairContracts.SPACE_PICKS do
+        -- 249: a tractor's size goes by the farming scale.
+        local model = TheContractorFarmerFleet.pickArrivalTractor(models, math.random)
+        local width, length = TheContractorRepairContracts.getSpaceSize(model, area)
+        local space = PlaceableTCRepairZone.findSpace(zone, width, length, taken)
+        if space ~= nil then
+            return model, space
+        end
+    end
+    return nil
+end
+
+-- Sends a customer to a zone. nil with nothing that suits it or no room.
+function TheContractorRepairContracts:queueArrival(farmId, zone, kind, severity)
+    local model, space = self:pickModelAndSpace(zone)
+    if model == nil then
+        return nil
+    end
     kind = kind or TheContractorRepairContracts.pickKind(math.random, TheContractorRepairContracts.canServiceParts())
     local isParts = kind == TheContractorRepairContracts.PARTS_KIND
     local entry = {
         farmId = farmId,
         zoneUniqueId = TheContractorRepairContracts.getZoneUniqueId(zone),
-        bayIndex = bayIndex,
+        space = space,
         xmlFilename = model.xmlFilename,
         kind = isParts and TCADSRepairContracts.KIND.MAINTENANCE or kind,
         -- A service of only the stock parts (PARTS_KIND).
@@ -962,8 +1035,8 @@ function TheContractorRepairContracts:queueArrival(farmId, zone, bayIndex, kind,
         isLoading = false,
     }
     table.insert(self.arrivals, entry)
-    TCLog.info("TheContractor: farm %d repair zone bay %d: %s (%s, severity %d) on its way", farmId, bayIndex,
-        model.name, isParts and "parts service" or entry.kind, entry.severity)
+    TCLog.info("TheContractor: farm %d repair zone: %s (%s, severity %d) on its way", farmId, model.name,
+        isParts and "parts service" or entry.kind, entry.severity)
     return entry
 end
 
@@ -1083,7 +1156,7 @@ function TheContractorRepairContracts.isLoanWanted(entry)
 end
 
 -- 101, 116: an arrival with a spot of its own (a breakdown or a favour, or
--- 124's loan) rather than a repair zone's bay.
+-- 124's loan) rather than a space in a repair zone.
 function TheContractorRepairContracts.isSpotArrival(entry)
     return entry.kind == TCADSRepairContracts.KIND.BREAKDOWN or entry.favour == true or entry.loan == true
 end
@@ -1096,21 +1169,8 @@ function TheContractorRepairContracts.describeSpot(entry)
     return "field " .. tostring(entry.fieldId)
 end
 
--- The first free bay of the farm's zones, or nil: zone, bayIndex.
-function TheContractorRepairContracts:findFreeBay(farmId)
-    for _, zone in ipairs(TheContractorRepairContracts.getZones(farmId)) do
-        local zoneUniqueId = TheContractorRepairContracts.getZoneUniqueId(zone)
-        for bayIndex = 1, PlaceableTCRepairZone.getBayCount(zone) do
-            if not self:isBayTaken(zoneUniqueId, bayIndex) then
-                return zone, bayIndex
-            end
-        end
-    end
-    return nil
-end
-
--- An empty bay's chance of a customer in one hour of ARRIVAL_HOURS, so that
--- over them all it's dailyChance.
+-- An empty standard space's chance of a customer in one hour of
+-- ARRIVAL_HOURS, so that over them all it's dailyChance.
 function TheContractorRepairContracts.getHourlyChance(dailyChance)
     local hours = math.max(1, TheContractorRepairContracts.ARRIVAL_HOURS[2] -
         TheContractorRepairContracts.ARRIVAL_HOURS[1] + 1)
@@ -1129,9 +1189,10 @@ function TheContractorRepairContracts:rollArrivals(farmId)
     for _, zone in ipairs(TheContractorRepairContracts.getZones(farmId)) do
         local zoneUniqueId = TheContractorRepairContracts.getZoneUniqueId(zone)
         if zoneUniqueId ~= nil then
-            for bayIndex = 1, PlaceableTCRepairZone.getBayCount(zone) do
-                if not self:isBayTaken(zoneUniqueId, bayIndex) and math.random() < chance then
-                    self:queueArrival(farmId, zone, bayIndex)
+            local free = #PlaceableTCRepairZone.getStandardSpaces(zone) - #self:getTakenSpaces(zoneUniqueId)
+            for _ = 1, free do
+                if math.random() < chance then
+                    self:queueArrival(farmId, zone)
                 end
             end
         end
@@ -1157,8 +1218,8 @@ function TheContractorRepairContracts:onDayChanged()
         elseif entry.isLoading or (entry.blockedDays or 0) <= TheContractorRepairContracts.ARRIVAL_GIVE_UP_DAYS then
             table.insert(kept, entry)
         else
-            TCLog.info("TheContractor: farm %d repair zone bay %d had no room for days, arrival dropped",
-                entry.farmId, entry.bayIndex)
+            TCLog.info("TheContractor: farm %d repair zone had no room for days, arrival dropped",
+                entry.farmId)
         end
     end
     self.arrivals = kept
@@ -1258,19 +1319,19 @@ function TheContractorRepairContracts:findModel(entry, zone)
     return nil
 end
 
--- The spawn pose for a model in a bay: its origin x, z (the footprint
--- centred in the bay, offsets as in TCParking.findSpot), the bay's centre,
+-- The spawn pose for a model in an area: its origin x, z (the footprint
+-- centred in it, offsets as in TCParking.findSpot), the area's centre,
 -- and the facing.
-function TheContractorRepairContracts.getSpawnPose(model, bayArea)
-    local centreX, centreZ = PlaceableTCRepairZone.getAreaCentre(bayArea)
-    local rotY = MathUtil.getYRotationFromDirection(bayArea.vX, bayArea.vZ)
-    local originX = centreX - bayArea.uX * model.widthOffset - bayArea.vX * model.lengthOffset
-    local originZ = centreZ - bayArea.uZ * model.widthOffset - bayArea.vZ * model.lengthOffset
+function TheContractorRepairContracts.getSpawnPose(model, area)
+    local centreX, centreZ = PlaceableTCRepairZone.getAreaCentre(area)
+    local rotY = MathUtil.getYRotationFromDirection(area.vX, area.vZ)
+    local originX = centreX - area.uX * model.widthOffset - area.vX * model.lengthOffset
+    local originZ = centreZ - area.uZ * model.widthOffset - area.vZ * model.lengthOffset
     return originX, originZ, centreX, centreZ, rotY
 end
 
 -- 101: the rectangle a model takes at a field arrival's spot (its centre
--- and heading), in a bay's shape, clearance included.
+-- and heading), in an area's shape, clearance included.
 function TheContractorRepairContracts.getSpotArea(entry, model)
     local clearance = TheContractorRepairContracts.CLEARANCE
     local width, length = model.width + clearance, model.length + clearance
@@ -1305,7 +1366,7 @@ function TheContractorRepairContracts:getArrivalModel(entry)
 end
 
 -- Where a queued arrival goes and what it is: area, model (nil if its
--- zone's been sold or shrunk, or the model's gone).
+-- zone's been sold, or the model's gone).
 function TheContractorRepairContracts:getArrivalPlace(entry)
     if TheContractorRepairContracts.isSpotArrival(entry) then
         local model = self:getArrivalModel(entry)
@@ -1315,29 +1376,28 @@ function TheContractorRepairContracts:getArrivalPlace(entry)
         return TheContractorRepairContracts.getSpotArea(entry, model), model
     end
     local zone = TheContractorRepairContracts.getZoneByUniqueId(entry.zoneUniqueId)
-    local bayArea = zone ~= nil and PlaceableTCRepairZone.getBayArea(zone, entry.bayIndex) or nil
+    local area = zone ~= nil and PlaceableTCRepairZone.getSpaceArea(zone, entry.space) or nil
     local model = zone ~= nil and self:findModel(entry, zone) or nil
-    return bayArea, model
+    return area, model
 end
 
 function TheContractorRepairContracts:tryPlaceArrival(entry)
-    local bayArea, model = self:getArrivalPlace(entry)
+    local area, model = self:getArrivalPlace(entry)
     local storeItem = model ~= nil and g_storeManager:getItemByXMLFilename(model.xmlFilename) or nil
     -- 124: a loan needs no ADS, only its job.
     local isWanted = TCADSRepairContracts.isActive()
     if entry.loan then
         isWanted = TheContractorRepairContracts.isLoanWanted(entry)
     end
-    if bayArea == nil or storeItem == nil or not isWanted then
-        -- The zone's been sold or shrunk, or the model's gone.
+    if area == nil or storeItem == nil or not isWanted then
+        -- The zone's been sold, or the model's gone.
         removeFrom(self.arrivals, entry)
         return
     end
 
-    local originX, originZ, centreX, centreZ, rotY = TheContractorRepairContracts.getSpawnPose(model, bayArea)
-    local clearance = TheContractorRepairContracts.CLEARANCE
-    if not TCParking.isAreaClear(centreX, centreZ, rotY, model.width + clearance, model.length + clearance,
-            model.height) then
+    local originX, originZ, centreX, centreZ, rotY = TheContractorRepairContracts.getSpawnPose(model, area)
+    -- Its own size: whatever gap it gets was left when its place was picked.
+    if not TCParking.isAreaClear(centreX, centreZ, rotY, model.width, model.length, model.height) then
         if entry.loan and entry.fieldId ~= nil then
             -- 127: somewhere else on the field's headland, else it waits.
             self:retryLoanFieldSpot(entry, model)
@@ -1361,7 +1421,7 @@ function TheContractorRepairContracts:tryPlaceArrival(entry)
             self:retryBreakdownSpot(entry, model)
             return
         end
-        -- Something's in the bay: try again tomorrow, then give up.
+        -- Something's in its space: try again tomorrow, then give up.
         entry.blockedDays = math.max(1, entry.blockedDays or 0)
         return
     end
@@ -1484,17 +1544,18 @@ function TheContractorRepairContracts:retryArrival(entry, zone, reason)
         return
     end
     if entry.attempts > TheContractorRepairContracts.PREPARE_RETRIES or zone == nil then
-        TCLog.info("TheContractor: farm %d repair zone bay %d: arrival dropped (%s)", entry.farmId, entry.bayIndex,
-            tostring(reason))
+        TCLog.info("TheContractor: farm %d repair zone: arrival dropped (%s)", entry.farmId, tostring(reason))
         removeFrom(self.arrivals, entry)
         return
     end
-    local models = self:getModelsForZone(zone)
-    if #models == 0 then
+    -- Its own space is up for the next one.
+    entry.space = nil
+    local model, space = self:pickModelAndSpace(zone)
+    if model == nil then
         removeFrom(self.arrivals, entry)
         return
     end
-    entry.xmlFilename = TheContractorFarmerFleet.pickArrivalTractor(models, math.random).xmlFilename
+    entry.xmlFilename, entry.space = model.xmlFilename, space
     entry.seed = TheContractorRepairContracts.rollSeed(math.random)
 end
 
@@ -1849,7 +1910,7 @@ function TheContractorRepairContracts:createOffer(entry, vehicle, quote, attachm
         vehicleUniqueId = vehicle.getUniqueId ~= nil and vehicle:getUniqueId() or nil,
         vehicleName = vehicle:getFullName(),
         zoneUniqueId = entry.zoneUniqueId,
-        bayIndex = entry.bayIndex,
+        space = entry.space,
         kind = entry.kind,
         severity = entry.severity,
         offerExpiresDay = offerExpiresDay,
@@ -1988,7 +2049,7 @@ function TheContractorRepairContracts:queueCollection(job, delayHours)
         vehicleId = workshop.vehicleId,
         uniqueId = workshop.vehicleUniqueId,
         zoneUniqueId = workshop.zoneUniqueId,
-        bayIndex = workshop.bayIndex,
+        space = workshop.space,
         -- 121: a farmer's machine is theirs again once it's gone.
         farmerId = workshop.farmerId,
         machineId = workshop.machineId,
@@ -2473,6 +2534,8 @@ function TheContractorRepairContracts:loadFromXMLFile(xmlFile)
         table.insert(self.arrivals, {
             farmId = getXMLInt(xmlFile, key .. "#farmId"),
             zoneUniqueId = getXMLString(xmlFile, key .. "#zoneUniqueId"),
+            space = PlaceableTCRepairZone.loadSpace(xmlFile, key),
+            -- From before 258, until portBays.
             bayIndex = getXMLInt(xmlFile, key .. "#bayIndex"),
             xmlFilename = getXMLString(xmlFile, key .. "#xmlFilename"),
             kind = getXMLString(xmlFile, key .. "#kind"),
@@ -2511,6 +2574,8 @@ function TheContractorRepairContracts:loadFromXMLFile(xmlFile)
             farmId = getXMLInt(xmlFile, key .. "#farmId"),
             uniqueId = getXMLString(xmlFile, key .. "#uniqueId"),
             zoneUniqueId = getXMLString(xmlFile, key .. "#zoneUniqueId"),
+            space = PlaceableTCRepairZone.loadSpace(xmlFile, key),
+            -- From before 258, until portBays.
             bayIndex = getXMLInt(xmlFile, key .. "#bayIndex"),
             -- 121.
             farmerId = getXMLInt(xmlFile, key .. "#farmerId"),
@@ -2634,7 +2699,7 @@ function TheContractorRepairContracts:saveToXmlFile(xmlFile)
                 end
             else
                 setXMLString(xmlFile, key .. "#zoneUniqueId", entry.zoneUniqueId)
-                setXMLInt(xmlFile, key .. "#bayIndex", entry.bayIndex)
+                PlaceableTCRepairZone.saveSpace(xmlFile, key, entry.space)
             end
             setXMLString(xmlFile, key .. "#xmlFilename", entry.xmlFilename)
             -- A favour's kind is only picked once it's loaded.
@@ -2667,9 +2732,7 @@ function TheContractorRepairContracts:saveToXmlFile(xmlFile)
             if entry.zoneUniqueId ~= nil then
                 setXMLString(xmlFile, key .. "#zoneUniqueId", entry.zoneUniqueId)
             end
-            if entry.bayIndex ~= nil then
-                setXMLInt(xmlFile, key .. "#bayIndex", entry.bayIndex)
-            end
+            PlaceableTCRepairZone.saveSpace(xmlFile, key, entry.space)
             if entry.machineId ~= nil then
                 setXMLInt(xmlFile, key .. "#farmerId", entry.farmerId)
                 setXMLInt(xmlFile, key .. "#machineId", entry.machineId)
@@ -2761,6 +2824,7 @@ end
 -- every open job is checked against ADS (its listener never fires for a
 -- status reached before the save).
 function TheContractorRepairContracts:resolveSavedVehicles()
+    self:portBays()
     for _, entry in ipairs(self.removals) do
         if entry.vehicleId == nil and entry.uniqueId ~= nil then
             entry.vehicleId = TCVehicleIds.getObjectId(entry.uniqueId)
@@ -2800,7 +2864,7 @@ end
 
 -- Console (tcJob) ------------------------------------------------------------------------
 
--- The bay kinds `tcJob offer` takes (JobGeneration's command hands them to
+-- The repair zone kinds `tcJob offer` takes (JobGeneration's command hands them to
 -- consoleOffer): field breakdowns come from `tcEvent trigger` instead.
 TheContractorRepairContracts.CONSOLE_OFFER_KINDS = { "repair", "maintenance", "parts" }
 
@@ -2817,7 +2881,7 @@ function TheContractorRepairContracts.findConsoleOfferKind(name)
 end
 
 -- `tcJob offer repair|maintenance|parts [severity]`: a customer's machine
--- sent to the farm's first free repair zone bay, queued like a normal
+-- sent to the farm's first repair zone with room, queued like a normal
 -- arrival.
 function TheContractorRepairContracts.consoleOffer(farmId, kind, severityArg)
     local severity = tonumber(severityArg)
@@ -2831,36 +2895,36 @@ function TheContractorRepairContracts.consoleOffer(farmId, kind, severityArg)
         return "This version of ADS can't do a service of only the stock parts (no targets or stock parts)."
     end
     local repairContracts = g_currentMission.TheContractor.RepairContracts
-    local zone, bayIndex = repairContracts:findFreeBay(farmId)
-    if zone == nil then
-        return string.format("Farm %d has no free repair zone bay.", farmId)
+    local zones = TheContractorRepairContracts.getZones(farmId)
+    if #zones == 0 then
+        return string.format("Farm %d has no repair zone.", farmId)
     end
-    local entry = repairContracts:queueArrival(farmId, zone, bayIndex, kind, severity and math.floor(severity))
-    if entry == nil then
-        return "No model fits that zone (check its filter)."
+    for _, zone in ipairs(zones) do
+        local entry = repairContracts:queueArrival(farmId, zone, kind, severity and math.floor(severity))
+        if entry ~= nil then
+            return string.format("Queued %s (%s, severity %d).", entry.xmlFilename,
+                entry.stockParts and "parts service" or entry.kind, entry.severity)
+        end
     end
-    return string.format("Queued %s (%s, severity %d) for bay %d.", entry.xmlFilename,
-        entry.stockParts and "parts service" or entry.kind, entry.severity, bayIndex)
+    return "None of your repair zones has room for a machine it takes (check their size and filter)."
 end
 
 function TheContractorRepairContracts.registerConsoleCommands()
     TCConsole.register("debug", "repairStatus", {
         args = "",
-        description = "Your repair zones, their bays, and machines on the way or waiting to be collected",
+        description = "Your repair zones, the machines in them, and any on the way or waiting to be collected",
         run = function(farmId, args)
             local repairContracts = g_currentMission.TheContractor.RepairContracts
             local lines = { TCADSRepairContracts.describe() }
             for i, zone in ipairs(TheContractorRepairContracts.getZones(farmId)) do
                 local filter = PlaceableTCRepairZone.getFilter(zone)
-                table.insert(lines, string.format("Zone %d (%s, %d bay(s), %s, %d model(s)):", i,
-                    PlaceableTCRepairZone.getZoneType(zone), PlaceableTCRepairZone.getBayCount(zone),
+                local area = PlaceableTCRepairZone.getArea(zone)
+                local taken = repairContracts:getTakenSpaces(TheContractorRepairContracts.getZoneUniqueId(zone))
+                table.insert(lines, string.format("Zone %d (%s, %.1f x %.1f m, %s, %d model(s)): %d machine(s), " ..
+                    "room for about %d", i, PlaceableTCRepairZone.getZoneType(zone), area ~= nil and area.width or 0,
+                    area ~= nil and area.length or 0,
                     #filter.categories > 0 and table.concat(filter.categories, "/") or "any category",
-                    #repairContracts:getModelsForZone(zone)))
-                local zoneUniqueId = TheContractorRepairContracts.getZoneUniqueId(zone)
-                for bayIndex = 1, PlaceableTCRepairZone.getBayCount(zone) do
-                    table.insert(lines, string.format("  bay %d: %s", bayIndex,
-                        repairContracts:isBayTaken(zoneUniqueId, bayIndex) and "taken" or "free"))
-                end
+                    #repairContracts:getModelsForZone(zone), #taken, #PlaceableTCRepairZone.getStandardSpaces(zone)))
             end
             table.insert(lines, string.format("%d on the way, %d waiting to be collected, %d claim(s) and %d " ..
                 "substandard part finding(s) to come", #repairContracts.arrivals, #repairContracts.removals,

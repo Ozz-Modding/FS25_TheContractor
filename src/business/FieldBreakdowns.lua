@@ -8,8 +8,7 @@
 --
 -- Everything after the roll is 100's (TheContractorRepairContracts): the
 -- machine goes on its arrivals queue with a spot on the field instead of a
--- bay, is spawned, prepared, and
--- offered as an adsBreakdown job due today. 102: it's inspected on the spot,
+-- space in a repair zone, is spawned, prepared, and offered as an adsBreakdown job due today. 102: it's inspected on the spot,
 -- then priced from the Inbox like a repair zone job, against the
 -- adsFieldMargin benchmark. Without the kit for its level
 -- (getBreakdownProblem: a tool box or the farm's own van for "player", the
@@ -325,7 +324,7 @@ function TheContractorFieldBreakdowns.pickYardSpot(farmlandId, model, random)
             end
         end
         -- The corners miss a fence or wall across the machine's middle: the
-        -- whole footprint, as its spawn will check it (100's tryPlaceArrival).
+        -- whole footprint, with a gap round it.
         local clearance = TheContractorRepairContracts.CLEARANCE
         if open and TCParking.isAreaClear(spot.x, spot.z, rotY, model.width + clearance, model.length + clearance,
                 model.height) then

@@ -1551,26 +1551,31 @@
 		<text name="tc_lotInspection_detailValue" text="Parti %d, %s: budgivningen stänger %s" />
 		<text name="tc_lotInspection_note" text="%s. Den behöver en standardinspektion innan dess; en snabb visuell inspektion räknas inte." />
 		<text name="tc_construction_tab" text="Maskinstation" />
-		<text name="tc_parkingSlot_name" text="Fordonsparkeringsplats" />
-		<text name="tc_parkingSlotMedium_name" text="Fordonsparkeringsplats (Medium)" />
-		<text name="tc_parkingSlotLarge_name" text="Fordonsparkeringsplats (Stor)" />
-		<text name="tc_parkingSlotVehicleXL_name" text="Fordonsparkeringsplats (XL)" />
-		<text name="tc_parkingSlotImplement_name" text="Redskapsparkeringsplats" />
-		<text name="tc_parkingSlotImplementMedium_name" text="Redskapsparkeringsplats (Medium)" />
-		<text name="tc_parkingSlotImplementLarge_name" text="Redskapsparkeringsplats (Stor)" />
-		<text name="tc_parkingSlotImplementXL_name" text="Redskapsparkeringsplats (XL)" />
-		<text name="tc_parkingSlotImplementXXLLong_name" text="Redskapsparkeringsplats (XXL lång)" />
-		<text name="tc_parkingSlotHarvester_name" text="Skördemaskinsparkeringsplats" />
-		<text name="tc_parkingSlotVehicle_function" text="Markerar en parkeringsplats för fordon (traktorer, lastare, självgående maskiner) som kommer tillbaka från entreprenadarbeten, vänd mot pilen. Redskap placeras i redskapsparkeringsplatser och skördare i skördarparkeringsplatser. Stå i en placerad plats för att välja vad den tar. Endast synlig i byggmenyn, om du inte aktiverar Visa parkeringsplatser (Höger Ctrl+P)." />
-		<text name="tc_parkingSlotHarvester_function" text="Markerar en parkeringsplats för en självgående skördare (tröska, grovfoder eller betskördare) som kommer tillbaka från kontraktsjobb, vänd mot pilen. Dess skärbord placeras i en redskapsparkeringsplats. Stå i en placerad plats för att välja vad den tar. Endast synlig i byggmenyn, om du inte aktiverar Visa parkeringsplatser (Höger Ctrl+P)." />
-		<text name="tc_repairZone_name" text="Reparationszon" />
-		<text name="tc_repairZoneMedium_name" text="Reparationszon (3 fack)" />
-		<text name="tc_repairZoneLarge_name" text="Reparationszon (6 fack)" />
-		<text name="tc_repairZoneHarvester_name" text="Skördarreparationszon" />
-		<text name="tc_repairZoneVehicle_function" text="Kräver avancerat skadesystem. Kunder tar med sig sina traktorer hit för reparation eller service, en i varje 4 m-fack, vänd mot pilen, med ett jobberbjudande i din inkorg. Stå i en placerad zon för att välja vilka typer av traktorer som behövs. Endast synlig i byggmenyn, om du inte aktiverar Visa parkeringsplatser (Höger Ctrl+P)." />
-		<text name="tc_repairZoneHarvester_function" text="Behöver avancerat skadesystem. Kunder tar med sig sina självgående skördetröskor (tröskor, foder- och betupptagare) hit för reparation eller service, vänd mot pilen, med ett jobberbjudande i din inkorg. Stå i en placerad zon för att välja vilka typer som behövs. Endast synlig i byggmenyn, om du inte aktiverar Visa parkeringsplatser (Höger Ctrl+P)." />
-		<text name="tc_repairZone_activate" text="Ställ in filter för reparationszon" />
-		<text name="tc_repairZone_dialogTitle" text="Reparationszon" />
+		<text name="tc_zone_name" text="Parkeringsplats eller reparationszon"/>
+		<text name="tc_zone_function" text="Markerar parkering för maskiner som är tillbaka från uppdrag, eller en reparationszon för kunders maskiner (med ADS). Klicka för att placera. Ändra storlek när som helst: klicka på en sida, flytta den och klicka igen. Stå i den och tryck Skift+R för att välja syfte. Maskinerna står i pilens riktning."/>
+		<text name="tc_zone_role_vehicle" text="Fordonsparkering"/>
+		<text name="tc_zone_role_implement" text="Redskapsparkering"/>
+		<text name="tc_zone_role_harvester" text="Skördarparkering"/>
+		<text name="tc_zone_role_repairVehicle" text="Traktorreparation"/>
+		<text name="tc_zone_role_repairHarvester" text="Skördarreparation"/>
+		<text name="tc_zone_currentRole" text="Nuvarande syfte: %s"/>
+		<text name="tc_zone_changeRoleKey" text="Tryck på %s för att byta syfte"/>
+		<text name="tc_zone_roleInfo_vehicle" text="Traktorer, lastare och andra fordon parkeras här när de är tillbaka från ett uppdrag."/>
+		<text name="tc_zone_roleInfo_implement" text="Redskap och släp parkeras här när de är tillbaka från ett uppdrag."/>
+		<text name="tc_zone_roleInfo_harvester" text="Skördare parkeras här när de är tillbaka från ett uppdrag."/>
+		<text name="tc_zone_roleInfo_repairVehicle" text="Kunder kommer hit med sina traktorer för reparation eller service. För varje får du ett erbjudande i inkorgen."/>
+		<text name="tc_zone_roleInfo_repairHarvester" text="Kunder kommer hit med sina skördare för reparation eller service. För varje får du ett erbjudande i inkorgen."/>
+		<text name="tc_zone_changeRole" text="Byt syfte"/>
+		<text name="tc_zone_fits" text="Får plats"/>
+		<text name="tc_zone_tooBig" text="För stor"/>
+		<text name="tc_zone_activate" text="Ställ in parkeringsplats eller reparationszon"/>
+		<text name="tc_zone_moveSide" text="Flytta sida"/>
+		<text name="tc_zone_putDown" text="Sätt ner sida"/>
+		<text name="tc_zone_refused_size" text="En zon kan inte ha den storleken."/>
+		<text name="tc_zone_refused_land" text="Du äger inte all den marken."/>
+		<text name="tc_zone_refused_inUse" text="En kunds maskin är i vägen eller på väg hit."/>
+		<text name="tc_repairZone_nothingFits" text="Ingen maskin från en kund får plats här. Gör zonen större."/>
+		<text name="tc_zone_size" text="%.1f x %.1f m"/>
 		<text name="tc_repairZone_dialogHint_vehicle" text="Kunder tar bara med sig de typer av traktorer du markerar. Inget markerat tar någon som passar." />
 		<text name="tc_repairZone_dialogHint_harvester" text="Kunder tar bara med sig den typ av skördare du har kryssat i. Ingen av de markerade tar någon som passar." />
 		<text name="tc_repairZone_takesAny_vehicle" text="Vilken traktor som helst" />
@@ -1945,7 +1950,6 @@
 		<text name="tc_claims_cause_tampering" text="delar tagna eller byttes medan den var på reparation" />
 		<text name="tc_drivers_customerVehicle" text="%s är en kunds maskin som ska repareras, så AI-hjälpare, AutoDrive, Courseplay och Follow Me kan inte köra den." />
 		<text name="tc_drivers_customerVehicleDialog" text="Detta är en kunds maskin som ska repareras, så AI-hjälpare, AutoDrive, Courseplay och Follow Me kan inte köra den." />
-		<text name="tc_parkingSlotImplement_function" text="Markerar en parkeringsplats för redskap och släpvagnar som kommer tillbaka från kontraktsjobb, vänd mot pilen. Fordon körs in i fordonsparkeringsplatser. Stå i en placerad plats för att välja vad den tar. Endast synlig i byggmenyn, om du inte aktiverar Visa parkeringsplatser (Höger Ctrl+P)." />
 		<text name="tc_parking_slotsShown" text="Parkeringsplatser och ståplatser visas" />
 		<text name="tc_parking_slotsHidden" text="Parkeringsplatser och ståplatser dolda" />
 		<text name="tc_vergeGuide_shown" text="Slåtterlinje visas" />
@@ -1974,8 +1978,6 @@
 		<text name="tc_seatSetup_remove" text="Ta bort säte" />
 		<text name="tc_seatSetup_next" text="Nästa säte" />
 		<text name="tc_seatSetup_lookHint" text="Håll höger musknapp för att se dig omkring" />
-		<text name="tc_parkingSlot_activate" text="Ställ in parkeringsplatsfilter" />
-		<text name="tc_parkingSlot_dialogTitle" text="Parkeringsplatsfilter" />
 		<text name="tc_parkingSlot_dialogHeading" text="Tar: %s" />
 		<text name="tc_parkingSlot_dialogHint_vehicle" text="Markera kategorier eller maskiner för att behålla den här platsen åt dem. De kommer hit först och går till en ofiltrerad fordonsplats om den är full. Markera ingenting för att ta något fordon." />
 		<text name="tc_parkingSlot_dialogHint_implement" text="Markera kategorier eller maskiner för att behålla den här platsen åt dem. De kommer hit först och går till en ofiltrerad redskapsplats om den är full. Markera ingenting för att ta något redskap." />
@@ -2021,9 +2023,7 @@
 		<text name="tc_yardCentre_notYard" text="Denna jordbruksmark är inte en bondgård. Ställ in den som en från kartan först" />
 		<text name="tc_yardCentre_taken" text="Denna gård har redan en mittmarkör" />
 		<text name="tc_yardBay_name" text="Maskinplats för gårdsplanen" />
-		<text name="tc_yardBay_function" text="Där en bondes maskiner och släpvagnar kommer ut på deras gårdsplan, före alla andra, vända åt det håll pilen pekar. Tillräckligt stor för en maskin med dess redskap. Placera så många du vill, hela på en gårdsplan som ingen spelare äger (endast värd eller administratör). Endast synlig i byggmenyn, om du inte aktiverar Visa parkeringsplatser (Höger Ctrl+P)." />
-		<text name="tc_yardBaySmall_name" text="Maskinplats för gårdsplanen (Liten)" />
-		<text name="tc_yardBaySmall_function" text="En mindre maskinplats för gårdsplanen för trånga gårdar: plats för en släpvagn eller en traktor på egen hand. En bondes maskiner och släpvagnar kommer ut i en ledig plats framför alla andra platser, vända åt det håll pilen pekar. Placera så många du vill, hela på en gård som ingen spelare äger (endast värd eller administratör). Endast synligt i byggmenyn, om du inte aktiverar Visa parkeringsplatser (Höger Ctrl+P)." />
+		<text name="tc_yardBay_function" text="Här kommer en bondes maskiner och släp fram på gården, i pilens riktning. Placera hur många du vill, helt inne på en gård som ingen spelare äger (endast värd eller admin). Ändra storlek när som helst: klicka på en sida, flytta den och klicka igen." />
 		<text name="tc_yardBay_noPermission" text="Endast värden eller en administratör kan placera en maskinplats på gården." />
 		<text name="tc_yardBay_owned" text="En spelare äger denna mark: det är inte en bondgård" />
 		<text name="tc_yardBay_notYard" text="Denna jordbruksmark är inte en bondgård. Ställ in den som en från kartan först" />
@@ -3129,13 +3129,13 @@
 		<text name="tc_help_association_3" text="Söker efter förfallna fakturor gratis, med bättre chanser att få tillbaka pengarna än en advokat. Att gå med i eller lämna föreningen ändrar prissättningen för resten av året." />
 		<text name="tc_help_cat_yard" text="Din gård" />
 		<text name="tc_help_parking_title" text="Parkeringsplatser" />
-		<text name="tc_help_parking_1" text="Maskiner som kommer tillbaka från ett jobb parkeras i parkeringsplatser som du placerar från fliken Entreprenör i byggmenyn. Fordonsplatser tar traktorer, lastare och självgående maskiner; redskapsplatser tar redskap och släpvagnar; skördarplatser tar skördare. De finns i tre storlekar, plus en extra stor för skördare eller redskap och en extra lång för långa redskap, och är vända mot pilen. Maskiner som redan finns på gården kan parkeras samtidigt med Parkera alla i loggbokens fordonsvy: allt ledigt som ännu inte finns i en plats, frånkopplat, var och en i en plats av sitt slag. Ballastvikter stannar kvar på maskinen och parkeras med den. När en arbetare tar ut en traktor på ett jobb tas allt på den som jobbet inte använder (t.ex. en frontlastare) av och parkeras om det finns en ledig plats, eller lämnas där det stod om inte; en vikt stannar kvar om inte jobbet behöver sin koppling." />
+		<text name="tc_help_parking_1" text="Maskiner som kommer tillbaka från ett jobb parkeras i parkeringsplatser som du placerar från fliken Entreprenör i byggmenyn. Fordonsplatser tar traktorer, lastare och självgående maskiner; redskapsplatser tar redskap och släpvagnar; skördarplatser tar skördare. Det finns ett objekt för alla, även reparationszoner: klicka för att placera det, klicka sedan på en sida och igen där du vill ha den. Det tar så många maskiner som får plats, i pilens riktning. Maskiner som redan finns på gården kan parkeras samtidigt med Parkera alla i loggbokens fordonsvy: allt ledigt som ännu inte finns i en plats, frånkopplat, var och en i en plats av sitt slag. Ballastvikter stannar kvar på maskinen och parkeras med den. När en arbetare tar ut en traktor på ett jobb tas allt på den som jobbet inte använder (t.ex. en frontlastare) av och parkeras om det finns en ledig plats, eller lämnas där det stod om inte; en vikt stannar kvar om inte jobbet behöver sin koppling." />
 		<text name="tc_help_parking_2_title" text="Välja vad som parkeras var" />
-		<text name="tc_help_parking_2" text="Stå i en placerad plats och tryck på Skift+R (på handkontroll: tilldela den under Kontroller) för att spara den för vissa typer av maskiner eller specifika maskiner. De går dit först, och till en ofiltrerad plats av samma typ när den är full." />
+		<text name="tc_help_parking_2" text="Stå i en placerad plats och tryck på Skift+R (på handkontroll: tilldela den under Kontroller) för att spara den för vissa typer av maskiner eller specifika maskiner. De går dit först, och till en ofiltrerad plats av samma typ när den är full. Nuvarande syfte högst upp bestämmer vad platsen är till för: fordon, redskap, skördare eller reparationer. Under den visar var och en av dina maskiner om den får plats." />
 		<text name="tc_help_parking_3_title" text="Inget utrymme" />
 		<text name="tc_help_parking_3" text="En maskin utan någon ledig plats av sitt slag väntar, och inkorgen erbjuder sig att skicka den till butiken istället. Placera fler platser, rensa de du har eller skicka den." />
 		<text name="tc_help_parking_4_title" text="Se dem" />
-		<text name="tc_help_parking_4" text="Platser syns bara i byggmenyn, såvida du inte aktiverar Visa parkeringsplatser i inställningarna eller trycker på höger Ctrl+P." />
+		<text name="tc_help_parking_4" text="Platser syns bara i byggmenyn, såvida du inte aktiverar Visa parkeringsplatser i inställningarna eller trycker på höger Ctrl+P. De märks ut med linjer ovanför marken: fordon blå, redskap gröna, skördare orange, reparationszoner röda och ståplatser vita." />
 		<text name="tc_help_spots_title" text="Ståplatser och sittplatser" />
 		<text name="tc_help_spots_1" text="Ledig personal väntar på gården på ståplatser, eller på sittplatser (en trästol, gungstol eller fåtölj, vald när du placerar den), från konstruktionsmenyns fliken Entreprenör. Varje plats är vänd mot sin pil." />
 		<text name="tc_help_spots_2_title" text="Behåll en åt någon" />
@@ -3188,7 +3188,7 @@
 		<text name="tc_help_farmerYards_title" text="Bondgårdar" />
 		<text name="tc_help_farmerYards_1" text="Gårdar på kartan som ingen spelare äger är bondgårdar, utarbetade från deras byggnader. I dagsljus står en bonde omkring på sin gård. Deras stallar har djur, som du ser när du är nära gården (inställningen Visa NPC-böndernas djur stänger av dem). Då och då ber en bonde dig sälja det hans djur ger: några pallar på gården som du kör till ett försäljningsställe på din egen flakvagn." />
 		<text name="tc_help_farmerYards_2_title" text="Ange en gård" />
-		<text name="tc_help_farmerYards_2" text="Värden eller en administratör kan markera en jordbruksmark som en bondegård, eller utesluta en, från dess ruta på spelkartan. En Gårdscentrummarkör (konstruktionsmeny) anger var gårdens mittpunkt verkligen är. Maskinplatser på gården (två storlekar) markerar var bondens maskiner och släpvagnar ska tas ut: en maskin ska placeras i en ledig plats innan den får plats någon annanstans, så placera dem där du kan ta en traktor." />
+		<text name="tc_help_farmerYards_2" text="Värden eller en administratör kan markera en jordbruksmark som en bondegård, eller utesluta en, från dess ruta på spelkartan. En Gårdscentrummarkör (konstruktionsmeny) anger var gårdens mittpunkt verkligen är. Maskinplatser på gården (storleken ändras genom att flytta sidorna) markerar var bondens maskiner och släpvagnar ska tas ut: en maskin ska placeras i en ledig plats innan den får plats någon annanstans, så placera dem där du kan ta en traktor." />
 		<text name="tc_help_farmerYards_3_title" text="Klädsel" />
 		<text name="tc_help_farmerYards_3" text="Ståplatser och sittplatser placerade på en bondes gård är för den bonden (endast värd eller administratör)." />
 		<text name="tc_help_farmerYards_4_title" text="Prata med en bonde" />
@@ -3279,7 +3279,7 @@
 		<text name="tc_help_workshopTrades_4_title" text="Slarviga arbetare" />
 		<text name="tc_help_workshopTrades_4" text="En slarvig eller underutbildad arbetare kan orsaka haverier på de maskiner de tar ut. En maskin som är försenad för service tas inte ut av en arbetare förrän den har åtgärdats, och ett haveri som stoppar en arbetares maskin pausar arbetet tills den är reparerad. När det väl är gjort ger arbetaren dig en minut på dig att avsluta och ställa undan dina verktyg innan du fortsätter." />
 		<text name="tc_help_repairContracts_title" text="Reparationszoner och offerter" />
-		<text name="tc_help_repairContracts_1" text="Placera reparationszoner från byggmenyn (ett, tre eller sex traktorfack, eller ett skördefack). Kunder tar med sina maskiner dit för reparation eller service, var och en med ett erbjudande i inkorgen. Ställ dig i den och tryck Skift+R för att välja vilka sorters maskiner den tar emot." />
+		<text name="tc_help_repairContracts_1" text="Placera en zon från byggmenyn, ställ dig i den och tryck Skift+R för att göra den till en reparationszon, för traktorer eller skördare, och välja vilka sorters maskiner den tar emot. Kunder tar med sina maskiner dit för reparation eller service, var och en med ett erbjudande i inkorgen. Ju större zon, desto fler får plats samtidigt." />
 		<text name="tc_help_repairContracts_2_title" text="Inspektera först" />
 		<text name="tc_help_repairContracts_2" text="Inspektera maskinen (en verktygslåda räcker, eller ta med den till verkstaden) för att hitta vad som är fel. Inget annat kan göras med den förrän ett pris är överenskommet. Fliken Verkstad listar sedan varje fel, sätt att åtgärda det, om din utrustning täcker det och din billigaste plan." />
 		<text name="tc_help_repairContracts_3_title" text="Offert" />

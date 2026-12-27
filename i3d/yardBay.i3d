@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+
+<!-- The yard machine bay (183, xml/yardBay.xml): nodes only, as zone.i3d.
+     PlaceableTCZone moves the footprint's three as it's sized; the test area
+     is for placing it, inset 5 cm. Written by hand. -->
+<i3D name="yardBay.i3d" version="1.6" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://i3d.giants.ch/schema/i3d-1.6.xsd">
+  <Asset>
+    <Export program="GIANTS Editor 64bit" version="10.0.13"/>
+  </Asset>
+
+  <Files>
+  </Files>
+
+  <Materials>
+  </Materials>
+
+  <Shapes>
+  </Shapes>
+
+  <Scene>
+    <TransformGroup name="yardBay" nodeId="1">
+      <TransformGroup name="areaStart" translation="-2.5 0 -5.5" nodeId="2"/>
+      <TransformGroup name="areaWidth" translation="2.5 0 -5.5" nodeId="3"/>
+      <TransformGroup name="areaHeight" translation="-2.5 0 5.5" nodeId="4"/>
+      <TransformGroup name="testAreaStart" translation="-2.45 0 -5.45" nodeId="5">
+        <TransformGroup name="testAreaEnd" translation="4.9 1 10.9" nodeId="6"/>
+      </TransformGroup>
+    </TransformGroup>
+  </Scene>
+
+</i3D>

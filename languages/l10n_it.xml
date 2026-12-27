@@ -1551,26 +1551,31 @@
 		<text name="tc_lotInspection_detailValue" text="Lotti %d, %s: l'asta si chiude alle %s" />
 		<text name="tc_lotInspection_note" text="%s. Richiede un'ispezione standard prima di allora; una rapida ispezione visiva non è sufficiente." />
 		<text name="tc_construction_tab" text="Contoterzista" />
-		<text name="tc_parkingSlot_name" text="Posto di parcheggio per veicoli" />
-		<text name="tc_parkingSlotMedium_name" text="Posto di parcheggio per veicoli (medio)" />
-		<text name="tc_parkingSlotLarge_name" text="Posto di parcheggio per veicoli (grande)" />
-		<text name="tc_parkingSlotVehicleXL_name" text="Posto di parcheggio per veicoli (XL)" />
-		<text name="tc_parkingSlotImplement_name" text="Posto di parcheggio per attrezzi agricoli" />
-		<text name="tc_parkingSlotImplementMedium_name" text="Posto di parcheggio per attrezzi agricoli (medio)" />
-		<text name="tc_parkingSlotImplementLarge_name" text="Posto di parcheggio per attrezzi agricoli (grande)" />
-		<text name="tc_parkingSlotImplementXL_name" text="Posto di parcheggio per attrezzi agricoli (XL)" />
-		<text name="tc_parkingSlotImplementXXLLong_name" text="Posto di parcheggio per attrezzi agricoli (XXL lungo)" />
-		<text name="tc_parkingSlotHarvester_name" text="Posto di parcheggio per mietitrebbia" />
-		<text name="tc_parkingSlotVehicle_function" text="Indica un posto di parcheggio per veicoli (trattori, pale caricatrici, macchine semoventi) di ritorno da lavori a contratto, rivolti verso la freccia. Gli attrezzi vanno negli appositi parcheggi e le mietitrebbie negli appositi parcheggi. Posizionati in uno scomparto predisposto per scegliere cosa prelevare. Visibile solo nel menu di costruzione, a meno che non si attivi la visualizzazione degli scomparti (Ctrl destro + P)." />
-		<text name="tc_parkingSlotHarvester_function" text="Contrassegna uno spazio di parcheggio per una mietitrebbia semovente (mietitrebbia, raccoglitrice di foraggio o raccoglitrice di barbabietole) di ritorno da lavori a contratto, rivolta verso la freccia. La sua testata va in uno scomparto predisposto. Posizionati in uno scomparto predisposto per scegliere cosa prelevare. Visibile solo nel menu di costruzione, a meno che non si attivi la visualizzazione degli scomparti (Ctrl destro + P)." />
-		<text name="tc_repairZone_name" text="Zona di riparazione" />
-		<text name="tc_repairZoneMedium_name" text="Zona di riparazione (3 baie)" />
-		<text name="tc_repairZoneLarge_name" text="Zona di riparazione (6 baie)" />
-		<text name="tc_repairZoneHarvester_name" text="Zona di riparazione mietitrebbie" />
-		<text name="tc_repairZoneVehicle_function" text="Richiede il sistema di danni avanzato. I clienti portano qui i loro trattori per una riparazione o un tagliando, uno per ogni postazione di 4 m, rivolti verso la freccia, con un'offerta di lavoro nella tua casella di posta. Posizionati in un'area designata per scegliere quali tipi di trattore sono ammessi. Visibile solo nel menu di costruzione, a meno che tu non attivi &quot;Mostra posti auto&quot; (Ctrl destro + P)." />
-		<text name="tc_repairZoneHarvester_function" text="Richiede un sistema di danni avanzato. I clienti portano qui le loro mietitrebbie (mietitrebbie, trinciatrici per foraggio e barbabietole) per una riparazione o un tagliando, rivolti verso la freccia, con un'offerta di lavoro nella tua casella di posta. Posizionati in un'area designata per scegliere quali tipi di trattore sono ammessi. Visibile solo nel menu di costruzione, a meno che tu non attivi &quot;Mostra posti auto&quot; (Ctrl destro + P)." />
-		<text name="tc_repairZone_activate" text="Imposta filtro zona di riparazione" />
-		<text name="tc_repairZone_dialogTitle" text="Zona di riparazione" />
+		<text name="tc_zone_name" text="Posto di parcheggio o zona di riparazione"/>
+		<text name="tc_zone_function" text="Delimita un parcheggio per le macchine di ritorno dai lavori o una zona riparazioni per quelle dei clienti (con ADS). Clicca per posizionarla. Per ridimensionarla in ogni momento, clicca su un lato, spostalo e clicca di nuovo. Al suo interno premi Maiusc+R per sceglierne l'uso. Le macchine seguono la freccia."/>
+		<text name="tc_zone_role_vehicle" text="Parcheggio veicoli"/>
+		<text name="tc_zone_role_implement" text="Parcheggio attrezzi"/>
+		<text name="tc_zone_role_harvester" text="Parcheggio mietitrebbie"/>
+		<text name="tc_zone_role_repairVehicle" text="Riparazione trattori"/>
+		<text name="tc_zone_role_repairHarvester" text="Riparazione mietitrebbie"/>
+		<text name="tc_zone_currentRole" text="Uso attuale: %s"/>
+		<text name="tc_zone_changeRoleKey" text="Premi %s per cambiare uso"/>
+		<text name="tc_zone_roleInfo_vehicle" text="Trattori, caricatori e altri veicoli vengono parcheggiati qui al ritorno da un lavoro."/>
+		<text name="tc_zone_roleInfo_implement" text="Attrezzi e rimorchi vengono parcheggiati qui al ritorno da un lavoro."/>
+		<text name="tc_zone_roleInfo_harvester" text="Le mietitrebbie vengono parcheggiate qui al ritorno da un lavoro."/>
+		<text name="tc_zone_roleInfo_repairVehicle" text="I clienti portano qui i loro trattori per una riparazione o un tagliando. Per ognuno ricevi un'offerta nella posta in arrivo."/>
+		<text name="tc_zone_roleInfo_repairHarvester" text="I clienti portano qui le loro mietitrebbie per una riparazione o un tagliando. Per ognuna ricevi un'offerta nella posta in arrivo."/>
+		<text name="tc_zone_changeRole" text="Cambia uso"/>
+		<text name="tc_zone_fits" text="Ci sta"/>
+		<text name="tc_zone_tooBig" text="Troppo grande"/>
+		<text name="tc_zone_activate" text="Configura posto o zona di riparazione"/>
+		<text name="tc_zone_moveSide" text="Sposta lato"/>
+		<text name="tc_zone_putDown" text="Rilascia lato"/>
+		<text name="tc_zone_refused_size" text="Una zona non può avere queste dimensioni."/>
+		<text name="tc_zone_refused_land" text="Non possiedi tutto quel terreno."/>
+		<text name="tc_zone_refused_inUse" text="C'è la macchina di un cliente in mezzo o in arrivo."/>
+		<text name="tc_repairZone_nothingFits" text="Nessuna macchina di un cliente entra qui. Ingrandisci la zona."/>
+		<text name="tc_zone_size" text="%.1f x %.1f m"/>
 		<text name="tc_repairZone_dialogHint_vehicle" text="I clienti portano solo i tipi di trattore che hai selezionato. Nessun trattore selezionato accetta trattori compatibili." />
 		<text name="tc_repairZone_dialogHint_harvester" text="I clienti portano solo i tipi di mietitrebbia che hai selezionato. Nessuna opzione selezionata accetta qualsiasi mietitrebbia compatibile." />
 		<text name="tc_repairZone_takesAny_vehicle" text="Qualsiasi trattore" />
@@ -1945,7 +1950,6 @@
 		<text name="tc_claims_cause_tampering" text="Parti prelevate o sostituite durante la riparazione" />
 		<text name="tc_drivers_customerVehicle" text="%s è una macchina di un cliente in riparazione, quindi gli assistenti IA, AutoDrive, Courseplay e Follow Me non possono guidarla." />
 		<text name="tc_drivers_customerVehicleDialog" text="Questa è una macchina di un cliente in riparazione, quindi gli assistenti IA, AutoDrive, Courseplay e Follow Me non possono guidarla." />
-		<text name="tc_parkingSlotImplement_function" text="Segna uno spazio di parcheggio per attrezzi e rimorchi di ritorno dai lavori a contratto, rivolti verso la freccia. I veicoli vanno negli appositi spazi di parcheggio. Posizionati in uno spazio predisposto per scegliere cosa prelevare. Visibile solo nel menu di costruzione, a meno che non si attivi la visualizzazione degli spazi di parcheggio (Ctrl destro + P)." />
 		<text name="tc_parking_slotsShown" text="Posti auto e parcheggi disponibili" />
 		<text name="tc_parking_slotsHidden" text="Posti auto e parcheggi disponibili nascosti" />
 		<text name="tc_vergeGuide_shown" text="Linea di sfalcio mostrata" />
@@ -1974,8 +1978,6 @@
 		<text name="tc_seatSetup_remove" text="Rimuovi sedile" />
 		<text name="tc_seatSetup_next" text="Sedile successivo" />
 		<text name="tc_seatSetup_lookHint" text="Tieni premuto il tasto destro del mouse per guardarti intorno" />
-		<text name="tc_parkingSlot_activate" text="Imposta filtro posti auto" />
-		<text name="tc_parkingSlot_dialogTitle" text="Filtro posti auto" />
 		<text name="tc_parkingSlot_dialogHeading" text="Occupa: %s" />
 		<text name="tc_parkingSlot_dialogHint_vehicle" text="Seleziona le categorie o i macchinari per riservare loro questo posto. Verranno prima qui e, se è pieno, andranno in un posto auto non filtrato. Non selezionare nulla per occupare qualsiasi veicolo." />
 		<text name="tc_parkingSlot_dialogHint_implement" text="Seleziona le categorie o i macchinari per riservare loro questo posto. Verranno prima qui e, se è pieno, andranno in un posto attrezzo non filtrato. Non selezionare nulla per occupare qualsiasi attrezzo." />
@@ -2021,9 +2023,7 @@
 		<text name="tc_yardCentre_notYard" text="Questo terreno agricolo non è un cortile agricolo. Impostalo come tale dalla mappa" />
 		<text name="tc_yardCentre_taken" text="Questo cortile ha già un indicatore centrale" />
 		<text name="tc_yardBay_name" text="Area di carico per macchine agricole" />
-		<text name="tc_yardBay_function" text="Il punto in cui le macchine e i rimorchi di un agricoltore escono dal suo cortile, davanti a qualsiasi altro punto, rivolti nella direzione indicata dalla freccia. Abbastanza grande per una macchina con il suo attrezzo. Posizionane quante ne vuoi, tutte in un cortile che non appartiene a nessun giocatore (solo host o amministratore). Visibile solo nel menu di costruzione, a meno che non si attivi &quot;Mostra posti auto&quot; (Ctrl destro + P)." />
-		<text name="tc_yardBaySmall_name" text="Area di carico per macchine agricole (Piccola)" />
-		<text name="tc_yardBaySmall_function" text="Un'area di carico più piccola per cortili ristretti: spazio per un rimorchio o un trattore. Le macchine e i rimorchi di un agricoltore escono in una baia libera prima di qualsiasi altra area, rivolti nella direzione indicata dalla freccia. Posizionane quanti ne vuoi, purché l'intera area non appartenga a nessun altro giocatore (solo host o amministratore). Visibile solo nel menu di costruzione, a meno che non si attivi l'opzione &quot;Mostra posti auto&quot; (Ctrl destro + P)." />
+		<text name="tc_yardBay_function" text="Dove le macchine e i rimorchi di un agricoltore compaiono nel suo cortile, nel verso della freccia. Mettine quante vuoi, intere in un cortile non di un giocatore (solo host o admin). Per ridimensionarle, clicca su un lato, spostalo e clicca di nuovo." />
 		<text name="tc_yardBay_noPermission" text="Solo l'host o un amministratore possono posizionare una baia per macchine agricole." />
 		<text name="tc_yardBay_owned" text="Questo terreno appartiene a un giocatore: non è un cortile agricolo" />
 		<text name="tc_yardBay_notYard" text="Questo terreno agricolo non è un cortile agricolo. Impostalo come tale dalla mappa" />
@@ -3129,13 +3129,13 @@
 		<text name="tc_help_association_3" text="Si occupa gratuitamente del recupero dei crediti scaduti, con maggiori probabilità di successo rispetto a un avvocato. L'adesione o l'uscita dall'associazione comporta un ricalcolo della quota per il resto dell'anno." />
 		<text name="tc_help_cat_yard" text="Il tuo piazzale" />
 		<text name="tc_help_parking_title" text="Posti auto" />
-		<text name="tc_help_parking_1" text="Le macchine di ritorno da un lavoro vengono parcheggiate negli appositi spazi che si possono posizionare tramite la scheda &quot;Appaltatore&quot; del menu &quot;Costruzione&quot;. Gli spazi per i veicoli possono ospitare trattori, pale caricatrici e macchine semoventi; gli spazi per gli attrezzi possono ospitare attrezzi e rimorchi; gli spazi per le mietitrebbie possono ospitare mietitrebbie. Sono disponibili in tre dimensioni, più una extra large per mietitrebbie o attrezzi e una extra lunga per attrezzi lunghi, e sono orientati verso la freccia. Le macchine già presenti nel piazzale possono essere parcheggiate contemporaneamente con &quot;Parcheggia tutto&quot; nella vista &quot;Veicoli&quot; del registro: qualsiasi macchina libera che non sia ancora in uno spazio, sganciata, viene parcheggiata in uno spazio del suo tipo. I contrappesi rimangono sulla macchina e vengono parcheggiati insieme ad essa. Quando un operaio porta un trattore in cantiere, qualsiasi attrezzatura montata su di esso che non venga utilizzata per il lavoro (ad esempio una pala caricatrice frontale) viene rimossa e parcheggiata se c'è uno spazio libero, altrimenti viene lasciata dove si trovava; un contrappeso rimane montato a meno che il lavoro non richieda il suo aggancio." />
+		<text name="tc_help_parking_1" text="Le macchine di ritorno da un lavoro vengono parcheggiate negli appositi spazi che si possono posizionare tramite la scheda &quot;Appaltatore&quot; del menu &quot;Costruzione&quot;. Gli spazi per i veicoli possono ospitare trattori, pale caricatrici e macchine semoventi; gli spazi per gli attrezzi possono ospitare attrezzi e rimorchi; gli spazi per le mietitrebbie possono ospitare mietitrebbie. C'è un solo elemento per tutti, e per le zone di riparazione: fai clic per posizionarlo, poi su un lato e di nuovo dove lo vuoi. Accoglie tutte le macchine che ci stanno, rivolte verso la freccia. Le macchine già presenti nel piazzale possono essere parcheggiate contemporaneamente con &quot;Parcheggia tutto&quot; nella vista &quot;Veicoli&quot; del registro: qualsiasi macchina libera che non sia ancora in uno spazio, sganciata, viene parcheggiata in uno spazio del suo tipo. I contrappesi rimangono sulla macchina e vengono parcheggiati insieme ad essa. Quando un operaio porta un trattore in cantiere, qualsiasi attrezzatura montata su di esso che non venga utilizzata per il lavoro (ad esempio una pala caricatrice frontale) viene rimossa e parcheggiata se c'è uno spazio libero, altrimenti viene lasciata dove si trovava; un contrappeso rimane montato a meno che il lavoro non richieda il suo aggancio." />
 		<text name="tc_help_parking_2_title" text="Scegliere dove parcheggiare" />
-		<text name="tc_help_parking_2" text="Posizionati in uno slot già predisposto e premi Maiusc+R (con il controller, assegnalo nei Comandi) per riservarlo a determinati tipi di macchine o a macchine specifiche. Queste verranno posizionate prima in quello slot e, quando sarà pieno, in uno slot libero dello stesso tipo." />
+		<text name="tc_help_parking_2" text="Posizionati in uno slot già predisposto e premi Maiusc+R (con il controller, assegnalo nei Comandi) per riservarlo a determinati tipi di macchine o a macchine specifiche. Queste verranno posizionate prima in quello slot e, quando sarà pieno, in uno slot libero dello stesso tipo. L'uso attuale, in alto, imposta a cosa serve: veicoli, attrezzi, mietitrebbie o riparazioni. Sotto, ognuna delle tue macchine indica se ci sta." />
 		<text name="tc_help_parking_3_title" text="Spazio insufficiente" />
 		<text name="tc_help_parking_3" text="Una macchina senza slot liberi del suo tipo è in attesa e la Posta in arrivo ti offre la possibilità di inviarla al negozio. Aggiungi altri slot, libera quelli che hai o inviala." />
 		<text name="tc_help_parking_4_title" text="Visualizzazione degli slot" />
-		<text name="tc_help_parking_4" text="Gli slot sono visibili solo nel menu di costruzione, a meno che tu non attivi l'opzione &quot;Mostra slot di parcheggio&quot; nelle impostazioni o prema Ctrl destro + P." />
+		<text name="tc_help_parking_4" text="Gli slot sono visibili solo nel menu di costruzione, a meno che tu non attivi l'opzione &quot;Mostra slot di parcheggio&quot; nelle impostazioni o prema Ctrl destro + P. Sono delimitati da linee sopra il terreno: veicoli in blu, attrezzi in verde, mietitrici in arancione, zone di riparazione in rosso e posti di sosta in bianco." />
 		<text name="tc_help_spots_title" text="Posti in piedi e sedie" />
 		<text name="tc_help_spots_1" text="Il personale inattivo attende nel cortile sui posti in piedi o sulle sedie (una sedia di legno, una sedia a dondolo o una poltrona, scelte al momento del posizionamento), dalla scheda Appaltatore del menu Costruzione. Ciascuna è rivolta verso la freccia corrispondente." />
 		<text name="tc_help_spots_2_title" text="Riservare un posto a qualcuno" />
@@ -3188,7 +3188,7 @@
 		<text name="tc_help_farmerYards_title" text="Cortili dei contadini" />
 		<text name="tc_help_farmerYards_1" text="Le fattorie sulla mappa che non appartengono a nessun giocatore sono i cortili dei contadini, ricavati dai loro edifici. Di giorno, un contadino si trova nel suo cortile. Le loro stalle hanno animali, che vedi quando sei vicino alla fattoria (l'impostazione Mostra animali degli agricoltori PNG li nasconde). Di tanto in tanto un contadino ti chiede di vendere ciò che producono i suoi animali: qualche pallet che aspetta nel cortile, da portare a un punto vendita sul tuo pianale." />
 		<text name="tc_help_farmerYards_2_title" text="Impostazione di un cortile" />
-		<text name="tc_help_farmerYards_2" text="L'host o un amministratore può contrassegnare un terreno agricolo come cortile di un agricoltore, o escluderlo, dalla sua casella sulla mappa di gioco. Un indicatore del centro del cortile (menu di costruzione) definisce la posizione esatta del centro del cortile. Le baie per macchine agricole (di due dimensioni) indicano da dove dovrebbero uscire le macchine e i rimorchi dell'agricoltore: una macchina va posizionata nella baia libera in cui entra prima di qualsiasi altra, quindi posizionatele dove potete far arrivare un trattore." />
+		<text name="tc_help_farmerYards_2" text="L'host o un amministratore può contrassegnare un terreno agricolo come cortile di un agricoltore, o escluderlo, dalla sua casella sulla mappa di gioco. Un indicatore del centro del cortile (menu di costruzione) definisce la posizione esatta del centro del cortile. Le baie per macchine agricole (ridimensionabili dai lati) indicano da dove dovrebbero uscire le macchine e i rimorchi dell'agricoltore: una macchina va posizionata nella baia libera in cui entra prima di qualsiasi altra, quindi posizionatele dove potete far arrivare un trattore." />
 		<text name="tc_help_farmerYards_3_title" text="Allestimento" />
 		<text name="tc_help_farmerYards_3" text="I posti in piedi e le panchine posizionati nel cortile di un agricoltore sono riservati a quell'agricoltore (solo per host o amministratore)." />
 		<text name="tc_help_farmerYards_4_title" text="Parlare con un agricoltore" />
@@ -3279,7 +3279,7 @@
 		<text name="tc_help_workshopTrades_4_title" text="Operai negligenti" />
 		<text name="tc_help_workshopTrades_4" text="Un lavoratore negligente o inesperto può causare guasti alle macchine che utilizza. Una macchina che necessita di manutenzione non verrà utilizzata da un lavoratore finché non sarà riparata, e un guasto che blocca la macchina di un lavoratore mette in pausa il suo lavoro finché non viene riparata. Una volta riparata, il lavoratore ti dà un minuto per finire e riporre i tuoi attrezzi prima di continuare." />
 		<text name="tc_help_repairContracts_title" text="Zone di riparazione e preventivi" />
-		<text name="tc_help_repairContracts_1" text="Posiziona le zone di riparazione dal menu di costruzione (una, tre o sei postazioni per trattori, oppure una postazione per mietitrebbia). I clienti portano le loro macchine in queste zone per una riparazione o una manutenzione, ognuna con un'offerta nella Posta in arrivo. Mettiti al suo interno e premi Maiusc+R per scegliere quali tipi di macchine accetta." />
+		<text name="tc_help_repairContracts_1" text="Posiziona una zona dal menu di costruzione, mettiti al suo interno e premi Maiusc+R per farne una zona di riparazione, per trattori o mietitrebbie, e scegliere quali tipi di macchine accetta. I clienti portano lì le loro macchine per una riparazione o una manutenzione, ognuna con un'offerta nella Posta in arrivo. Più la zona è grande, più macchine può ospitare insieme." />
 		<text name="tc_help_repairContracts_2_title" text="Ispeziona prima" />
 		<text name="tc_help_repairContracts_2" text="Ispeziona la macchina (una cassetta degli attrezzi è sufficiente, oppure portala in officina) per individuare il problema. Non è possibile fare altro finché non viene concordato un prezzo. La scheda Officina elenca quindi ogni guasto, i metodi per ripararlo, se il tuo kit lo copre e il piano più economico." />
 		<text name="tc_help_repairContracts_3_title" text="Preventivo" />

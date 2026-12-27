@@ -2,7 +2,7 @@
 -- machines. A vehicle tries the slots naming it first, then those taking
 -- its category, then unfiltered ones, and never one whose filter shuts it
 -- out. The filter saves by uniqueId, streams by object id, and the server
--- only takes the farm's own slot and drops anything that doesn't belong.
+-- drops anything that doesn't belong. (TCZoneEvent is test_zones'.)
 
 local CATEGORIES = {
     TRACTORSS = "Small Tractors",
@@ -42,12 +42,13 @@ local function setup()
     }
 
     dofile("src/placeables/PlaceableTCParkingSlot.lua")
+    dofile("src/placeables/PlaceableTCRepairZone.lua")
+    dofile("src/placeables/PlaceableTCZone.lua")
     dofile("src/util/TCEquipmentClass.lua")
     dofile("src/util/TCBallast.lua")
     dofile("src/util/TCVehicleIds.lua")
     dofile("src/util/TCParking.lua")
     dofile("src/util/TCParkingSlotFilter.lua")
-    dofile("src/events/TCParkingSlotFilterEvent.lua")
     g_currentMission.placeableSystem = { placeables = {} }
 end
 
@@ -94,7 +95,7 @@ local function setFilter(slot, categories, vehicles)
     for _, vehicle in ipairs(vehicles or {}) do
         table.insert(vehicleIds, vehicle.id)
     end
-    PlaceableTCParkingSlot.setFilter(slot, PlaceableTCParkingSlot.newFilter(categories, vehicleIds))
+    slot[PlaceableTCParkingSlot.KEY].filter = PlaceableTCParkingSlot.newFilter(categories, vehicleIds)
 end
 
 -- The x of the slot findSpot parks the vehicle in (each slot is 4 m wide
@@ -177,10 +178,9 @@ test("choices are the farm's machines and categories of the slot's type", functi
     addMachine("TRAILERS")
     addMachine("TRACTORSS").isPallet = true
     addMachine("TRACTORSS").propertyState = VehiclePropertyState.MISSION
-    local slot = addSlot(1, 0)
 
-    assertEquals(2, #TCParkingSlotFilter.getEligibleVehicles(slot, 1))
-    local names = TCParkingSlotFilter.getCategoryChoices(slot, 1, PlaceableTCParkingSlot.newFilter({ "TRAILERS" }))
+    assertEquals(2, #TCParkingSlotFilter.getEligibleVehicles("vehicle", 1))
+    local names = TCParkingSlotFilter.getCategoryChoices("vehicle", 1, PlaceableTCParkingSlot.newFilter({ "TRAILERS" }))
     -- Sorted by title; a category already in the filter stays on offer.
     assertEquals("TRACTORSL,TRACTORSS,TRAILERS", table.concat(names, ","))
 end)
@@ -190,31 +190,10 @@ test("the server drops what doesn't belong in a requested filter", function()
     local tractor = addMachine("TRACTORSS")
     local otherFarms = addMachine("TRACTORSS", 2)
     local trailer = addMachine("TRAILERS")
-    local slot = addSlot(1, 0)
-    local filter = TCParkingSlotFilter.sanitise(slot, 1, PlaceableTCParkingSlot.newFilter(
+    local filter = TCParkingSlotFilter.sanitise("vehicle", 1, PlaceableTCParkingSlot.newFilter(
         { "TRACTORSS", "NOSUCHCATEGORY" }, { tractor.id, otherFarms.id, trailer.id, 999 }))
     assertEquals("TRACTORSS", table.concat(filter.categories, ","))
     assertEquals(tostring(tractor.id), table.concat(filter.vehicleIds, ","))
-end)
-
-test("the event sets the farm's own slot and broadcasts it, and leaves others alone", function()
-    setup()
-    local broadcasts = {}
-    g_server = { broadcastEvent = function(_, event) table.insert(broadcasts, event) end }
-    local tractor = addMachine("TRACTORSS")
-    local slot = addSlot(1, 0)
-    local otherSlot = addSlot(2, 10)
-    local request = PlaceableTCParkingSlot.newFilter({ "TRACTORSS" }, { tractor.id })
-
-    TCParkingSlotFilterEvent.new(otherSlot.id, 1, request):run({})
-    assertEquals(0, #broadcasts, "not farm 1's slot")
-    assertTrue(not PlaceableTCParkingSlot.isFilterActive(PlaceableTCParkingSlot.getFilter(otherSlot)))
-
-    TCParkingSlotFilterEvent.new(slot.id, 1, request):run({})
-    assertEquals(1, #broadcasts)
-    local filter = PlaceableTCParkingSlot.getFilter(slot)
-    assertEquals("TRACTORSS", table.concat(filter.categories, ","))
-    assertTrue(filter.vehicleSet[tractor.id], "machine kept")
 end)
 
 test("a filter streams by object id", function()
@@ -224,50 +203,4 @@ test("a filter streams by object id", function()
     local filter = PlaceableTCParkingSlot.readFilter(stream)
     assertEquals("TRACTORSS,TRAILERS", table.concat(filter.categories, ","))
     assertEquals("3,7", table.concat(filter.vehicleIds, ","))
-end)
-
--- vanilla's XMLFile object, as far as the slot uses it.
-local function newXMLFile()
-    local values = {}
-    return {
-        values = values,
-        setString = function(_, path, value) values[path] = value end,
-        getString = function(_, path) return values[path] end,
-    }
-end
-
-test("a filter saves machines by uniqueId and gets them back once vehicles exist", function()
-    setup()
-    local tractor = addMachine("TRACTORSS", 1, "vehicle_tractor")
-    local sold = addMachine("TRACTORSL", 1, "vehicle_sold")
-    g_currentMission.vehicleSystem.getVehicleByUniqueId = function(_, uniqueId)
-        for _, vehicle in ipairs(g_currentMission.vehicleSystem.vehicles) do
-            if vehicle.uniqueId == uniqueId and world.objects[vehicle.id] ~= nil then
-                return vehicle
-            end
-        end
-        return nil
-    end
-    local slot = addSlot(1, 0)
-    setFilter(slot, { "TRACTORSS" }, { tractor, sold })
-
-    local xmlFile = newXMLFile()
-    PlaceableTCParkingSlot.saveToXMLFile(slot, xmlFile, "slot")
-    assertEquals("TRACTORSS", xmlFile.values["slot.filter.category(0)#name"])
-
-    -- Load into a fresh slot; the sold machine's gone by the time vehicles load.
-    world.objects[sold.id] = nil
-    local loaded = addSlot(1, 10)
-    PlaceableTCParkingSlot.loadFromXMLFile(loaded, xmlFile, "slot")
-    assertEquals(0, #PlaceableTCParkingSlot.getFilter(loaded).vehicleIds, "machines wait for vehicles to load")
-
-    -- Saved again before they're resolved: the uniqueIds go back as they were.
-    local again = newXMLFile()
-    PlaceableTCParkingSlot.saveToXMLFile(loaded, again, "slot")
-    assertEquals("vehicle_sold", again.values["slot.filter.vehicle(1)#uniqueId"])
-
-    TCParking.resolveSavedVehicles()
-    local filter = PlaceableTCParkingSlot.getFilter(loaded)
-    assertEquals(tostring(tractor.id), table.concat(filter.vehicleIds, ","))
-    assertEquals("TRACTORSS", table.concat(filter.categories, ","))
 end)

@@ -1,6 +1,5 @@
 -- The "Push the trailer back onto its wheels" prompt (105): one activatable
--- for every tipped trailer, registered at loadMap, built like
--- TCParkingSlotActivatable. It's offered while the local player is on foot
+-- for every tipped trailer, registered at loadMap. It's offered while the local player is on foot
 -- within ACTIVATE_DISTANCE of one of their farm's tipped trailers (an open
 -- tippedTrailer incident, synced to every machine), and asks the server to
 -- right it (TCRightTrailerEvent). The trailer's frozen while it's over, so

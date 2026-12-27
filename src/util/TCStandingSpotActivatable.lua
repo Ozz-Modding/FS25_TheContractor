@@ -33,7 +33,7 @@ TCStandingSpotActivatable.SPOT_ADAPTER = {
     newFilter = function(keys)
         return PlaceableTCStandingSpot.newFilter(keys.staff)
     end,
-    getRows = function(adapter, spot, farmId, filter)
+    getRows = function(spot, farmId, filter)
         return TCStandingSpotActivatable.getRows(spot, farmId)
     end,
     getSummary = function(spot, filter)

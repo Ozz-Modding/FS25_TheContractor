@@ -1551,26 +1551,31 @@
 		<text name="tc_lotInspection_detailValue" text="Los %d, %s: Gebotsschluss %s" />
 		<text name="tc_lotInspection_note" text="%s. Vorher ist eine Standardinspektion erforderlich. Eine Sichtprüfung reicht nicht aus." />
 		<text name="tc_construction_tab" text="Lohnunternehmen" />
-		<text name="tc_parkingSlot_name" text="Fahrzeugstellplatz" />
-		<text name="tc_parkingSlotMedium_name" text="Fahrzeugstellplatz (mittel)" />
-		<text name="tc_parkingSlotLarge_name" text="Fahrzeugstellplatz (groß)" />
-		<text name="tc_parkingSlotVehicleXL_name" text="Fahrzeugstellplatz (XL)" />
-		<text name="tc_parkingSlotImplement_name" text="Gerätestellplatz" />
-		<text name="tc_parkingSlotImplementMedium_name" text="Gerätestellplatz (mittel)" />
-		<text name="tc_parkingSlotImplementLarge_name" text="Gerätestellplatz (groß)" />
-		<text name="tc_parkingSlotImplementXL_name" text="Gerätestellplatz (XL)" />
-		<text name="tc_parkingSlotImplementXXLLong_name" text="Gerätestellplatz (XXL lang)" />
-		<text name="tc_parkingSlotHarvester_name" text="Erntemaschinenstellplatz" />
-		<text name="tc_parkingSlotVehicle_function" text="Stellplatz für heimkehrende Traktoren, Lader und Selbstfahrer. Der Pfeil gibt die Parkrichtung an. Geräte und Erntemaschinen haben eigene Stellplätze. Betritt den Platz, um den Filter zu setzen. Markierungen siehst du im Baumenü oder über „Stellplätze anzeigen“ (Strg rechts + P)." />
-		<text name="tc_parkingSlotHarvester_function" text="Stellplatz für heimkehrende Mähdrescher, Feldhäcksler und Rübenroder. Der Pfeil gibt die Parkrichtung an. Das Schneidwerk kommt auf einen Gerätestellplatz. Betritt den Platz für den Filter. Markierungen siehst du im Baumenü oder über „Stellplätze anzeigen“ (Strg rechts + P)." />
-		<text name="tc_repairZone_name" text="Reparaturzone" />
-		<text name="tc_repairZoneMedium_name" text="Reparaturzone (3 Plätze)" />
-		<text name="tc_repairZoneLarge_name" text="Reparaturzone (6 Plätze)" />
-		<text name="tc_repairZoneHarvester_name" text="Reparaturzone für Erntemaschinen" />
-		<text name="tc_repairZoneVehicle_function" text="Benötigt Advanced Damage System. Kunden stellen Traktoren zur Reparatur oder Wartung in Pfeilrichtung in den je 4 m breiten Buchten ab. Das Angebot kommt per Post. Betritt die Zone für den Traktorfilter. Markierungen siehst du im Baumenü oder über „Stellplätze anzeigen“ (Strg rechts + P)." />
-		<text name="tc_repairZoneHarvester_function" text="Benötigt Advanced Damage System. Kunden stellen Mähdrescher, Feldhäcksler und Rübenroder zur Reparatur oder Wartung in Pfeilrichtung ab. Das Angebot kommt per Post. Betritt die Zone für den Maschinenfilter. Markierungen siehst du im Baumenü oder über „Stellplätze anzeigen“ (Strg rechts + P)." />
-		<text name="tc_repairZone_activate" text="Filter für Reparaturzone setzen" />
-		<text name="tc_repairZone_dialogTitle" text="Reparaturzone" />
+		<text name="tc_zone_name" text="Stellplatz oder Reparaturzone"/>
+		<text name="tc_zone_function" text="Markiert Stellplätze für Maschinen nach Aufträgen oder eine Reparaturzone für Kundenmaschinen (mit Advanced Damage System). Zum Platzieren klicken. Größe jederzeit ändern: Seite anklicken, verschieben, erneut klicken. Darin stehend mit Umschalt+R den Zweck wählen. Maschinen stehen in Pfeilrichtung."/>
+		<text name="tc_zone_role_vehicle" text="Fahrzeugstellplatz"/>
+		<text name="tc_zone_role_implement" text="Gerätestellplatz"/>
+		<text name="tc_zone_role_harvester" text="Erntemaschinenstellplatz"/>
+		<text name="tc_zone_role_repairVehicle" text="Traktorreparatur"/>
+		<text name="tc_zone_role_repairHarvester" text="Erntemaschinenreparatur"/>
+		<text name="tc_zone_currentRole" text="Aktueller Zweck: %s"/>
+		<text name="tc_zone_changeRoleKey" text="%s drücken, um den Zweck zu ändern"/>
+		<text name="tc_zone_roleInfo_vehicle" text="Traktoren, Lader und andere Fahrzeuge werden hier geparkt, wenn sie von einem Auftrag zurück sind."/>
+		<text name="tc_zone_roleInfo_implement" text="Geräte und Anhänger werden hier geparkt, wenn sie von einem Auftrag zurück sind."/>
+		<text name="tc_zone_roleInfo_harvester" text="Erntemaschinen werden hier geparkt, wenn sie von einem Auftrag zurück sind."/>
+		<text name="tc_zone_roleInfo_repairVehicle" text="Kunden bringen ihre Traktoren zur Reparatur oder Wartung hierher. Zu jedem erhältst du ein Angebot im Posteingang."/>
+		<text name="tc_zone_roleInfo_repairHarvester" text="Kunden bringen ihre Erntemaschinen zur Reparatur oder Wartung hierher. Zu jeder erhältst du ein Angebot im Posteingang."/>
+		<text name="tc_zone_changeRole" text="Zweck ändern"/>
+		<text name="tc_zone_fits" text="Passt"/>
+		<text name="tc_zone_tooBig" text="Zu groß"/>
+		<text name="tc_zone_activate" text="Stellplatz oder Reparaturzone einrichten"/>
+		<text name="tc_zone_moveSide" text="Seite verschieben"/>
+		<text name="tc_zone_putDown" text="Seite absetzen"/>
+		<text name="tc_zone_refused_size" text="Diese Größe ist für eine Zone nicht möglich."/>
+		<text name="tc_zone_refused_land" text="Dir gehört nicht das ganze Land."/>
+		<text name="tc_zone_refused_inUse" text="Eine Kundenmaschine ist im Weg oder auf dem Weg hierher."/>
+		<text name="tc_repairZone_nothingFits" text="Keine Kundenmaschine passt hier hinein. Vergrößere die Zone."/>
+		<text name="tc_zone_size" text="%.1f x %.1f m"/>
 		<text name="tc_repairZone_dialogHint_vehicle" text="Kunden bringen nur ausgewählte Traktorklassen. Ohne Auswahl sind alle passenden Traktoren zugelassen." />
 		<text name="tc_repairZone_dialogHint_harvester" text="Kunden bringen nur ausgewählte Erntemaschinen. Ohne Auswahl sind alle passenden Maschinen zugelassen." />
 		<text name="tc_repairZone_takesAny_vehicle" text="Alle Traktoren" />
@@ -1945,7 +1950,6 @@
 		<text name="tc_claims_cause_tampering" text="während der Reparatur entnommene oder ausgetauschte Teile" />
 		<text name="tc_drivers_customerVehicle" text="%s ist eine Kundenmaschine zur Reparatur. KI-Helfer, AutoDrive, Courseplay und Follow Me können sie nicht fahren." />
 		<text name="tc_drivers_customerVehicleDialog" text="Dies ist eine Kundenmaschine zur Reparatur. KI-Helfer, AutoDrive, Courseplay und Follow Me können sie nicht fahren." />
-		<text name="tc_parkingSlotImplement_function" text="Stellplatz für Geräte und Anhänger nach der Rückkehr vom Auftrag. Der Pfeil zeigt die Parkrichtung. Fahrzeuge haben eigene Plätze. Betritt den Platz, um den Filter zu setzen. Markierungen siehst du im Baumenü oder über „Stellplätze anzeigen“ (Strg rechts + P)." />
 		<text name="tc_parking_slotsShown" text="Stellplätze und Aufenthaltsplätze eingeblendet" />
 		<text name="tc_parking_slotsHidden" text="Stellplätze und Aufenthaltsplätze ausgeblendet" />
 		<text name="tc_vergeGuide_shown" text="Mählinie für Bankette eingeblendet" />
@@ -1974,8 +1978,6 @@
 		<text name="tc_seatSetup_remove" text="Sitz entfernen" />
 		<text name="tc_seatSetup_next" text="Nächster Sitz" />
 		<text name="tc_seatSetup_lookHint" text="Rechte Maustaste halten, um dich umzusehen" />
-		<text name="tc_parkingSlot_activate" text="Stellplatzfilter setzen" />
-		<text name="tc_parkingSlot_dialogTitle" text="Stellplatzfilter" />
 		<text name="tc_parkingSlot_dialogHeading" text="Zugelassen: %s" />
 		<text name="tc_parkingSlot_dialogHint_vehicle" text="Wähle Kategorien oder Maschinen, um diesen Platz zu reservieren. Ist er belegt, wird ein ungefilterter Fahrzeugplatz verwendet. Ohne Auswahl sind alle Fahrzeuge zugelassen." />
 		<text name="tc_parkingSlot_dialogHint_implement" text="Wähle Kategorien oder Geräte für diesen Platz. Ist er belegt, wird ein ungefilterter Geräteplatz verwendet. Ohne Auswahl sind alle Geräte zugelassen." />
@@ -2021,9 +2023,7 @@
 		<text name="tc_yardCentre_notYard" text="Dieses Flurstück zuerst auf der Karte als Bauernhof markieren." />
 		<text name="tc_yardCentre_taken" text="Dieser Hof hat bereits eine Mittelpunktmarkierung." />
 		<text name="tc_yardBay_name" text="Maschinenstellplatz auf dem Hof" />
-		<text name="tc_yardBay_function" text="Hier erscheinen die Maschinen und Anhänger eines Landwirts bevorzugt in Pfeilrichtung. Der Platz reicht für eine Maschine mit Anbaugerät. Host oder Admin können beliebig viele Stellplätze vollständig auf einem Hof platzieren, der keinem Spieler gehört. Außerhalb des Baumenüs sind sie nur bei eingeblendeten Stellplätzen sichtbar (rechte Strg-Taste + P)." />
-		<text name="tc_yardBaySmall_name" text="Maschinenstellplatz auf dem Hof (klein)" />
-		<text name="tc_yardBaySmall_function" text="Für enge Höfe: Platz für einen Anhänger oder einen einzelnen Traktor. Freie Stellplätze werden bevorzugt, Fahrzeuge stehen in Pfeilrichtung. Host oder Admin können beliebig viele Stellplätze vollständig auf einem Hof platzieren, der keinem Spieler gehört. Außerhalb des Baumenüs sind sie nur bei eingeblendeten Stellplätzen sichtbar (rechte Strg-Taste + P)." />
+		<text name="tc_yardBay_function" text="Hier erscheinen Maschinen und Anhänger eines Landwirts auf seinem Hof, in Pfeilrichtung. Beliebig viele, vollständig auf einem Hof ohne Spielereigentümer (nur Host oder Admin). Größe jederzeit ändern: Seite anklicken, verschieben, erneut klicken." />
 		<text name="tc_yardBay_noPermission" text="Nur Host oder Admin können Maschinenstellplätze auf einem Hof platzieren" />
 		<text name="tc_yardBay_owned" text="Dieses Flurstück gehört einem Spieler." />
 		<text name="tc_yardBay_notYard" text="Dieses Flurstück zuerst auf der Karte als Bauernhof markieren." />
@@ -3129,13 +3129,13 @@
 		<text name="tc_help_association_3" text="Überfällige Rechnungen werden kostenlos und mit besseren Erfolgsaussichten als beim einzelnen Anwaltsauftrag eingetrieben. Verbandsbeitritt oder -austritt ändert den Beitrag für das restliche Jahr." />
 		<text name="tc_help_cat_yard" text="Dein Betriebshof" />
 		<text name="tc_help_parking_title" text="Stellplätze" />
-		<text name="tc_help_parking_1" text="Baue im Baumenü unter „Lohnunternehmen“ passende Stellplätze. Fahrzeugplätze sind für Traktoren, Lader und Selbstfahrer, Geräteplätze für Geräte und Anhänger, Erntemaschinenplätze für Erntemaschinen. Es gibt drei Größen sowie XL für Geräte oder Erntemaschinen und XXL lang für lange Geräte. Der Pfeil gibt die Parkrichtung an. „Alle einparken“ unter „Betriebsbuch“ → „Fahrzeuge“ parkt freie Maschinen einzeln und koppelt Geräte ab. Ballastgewichte bleiben angebaut. Vor Auftragsbeginn legt das Personal unbenötigte Geräte wie Frontlader auf freien Plätzen oder direkt vor Ort ab. Gewichte bleiben angebaut, solange ihre Kupplung nicht benötigt wird." />
+		<text name="tc_help_parking_1" text="Baue im Baumenü unter „Lohnunternehmen“ passende Stellplätze. Fahrzeugplätze sind für Traktoren, Lader und Selbstfahrer, Geräteplätze für Geräte und Anhänger, Erntemaschinenplätze für Erntemaschinen. Es gibt ein Objekt für alle, auch für Reparaturzonen: Klicke zum Platzieren, dann auf eine Seite und erneut dorthin, wo sie hin soll. Es passen so viele Maschinen hinein, wie Platz haben. Der Pfeil gibt die Parkrichtung an. „Alle einparken“ unter „Betriebsbuch“ → „Fahrzeuge“ parkt freie Maschinen einzeln und koppelt Geräte ab. Ballastgewichte bleiben angebaut. Vor Auftragsbeginn legt das Personal unbenötigte Geräte wie Frontlader auf freien Plätzen oder direkt vor Ort ab. Gewichte bleiben angebaut, solange ihre Kupplung nicht benötigt wird." />
 		<text name="tc_help_parking_2_title" text="Stellplatz zuweisen" />
-		<text name="tc_help_parking_2" text="Betritt den Platz und drücke Umschalt+R (am Gamepad in der Steuerung belegen). Reserviere ihn für Kategorien oder einzelne Maschinen. Diese bevorzugen ihn und weichen bei Belegung auf einen ungefilterten Platz derselben Art aus." />
+		<text name="tc_help_parking_2" text="Betritt den Platz und drücke Umschalt+R (am Gamepad in der Steuerung belegen). Reserviere ihn für Kategorien oder einzelne Maschinen. Diese bevorzugen ihn und weichen bei Belegung auf einen ungefilterten Platz derselben Art aus. „Aktueller Zweck“ ganz oben legt fest, wofür er ist: Fahrzeuge, Geräte, Erntemaschinen oder Reparaturen. Darunter siehst du bei jeder deiner Maschinen, ob sie passt." />
 		<text name="tc_help_parking_3_title" text="Kein Platz" />
 		<text name="tc_help_parking_3" text="Ohne freien passenden Stellplatz wartet die Maschine. Im Posteingang kannst du sie zum Händler schicken. Alternativ baust du Plätze oder räumst vorhandene frei." />
 		<text name="tc_help_parking_4_title" text="Markierungen anzeigen" />
-		<text name="tc_help_parking_4" text="Markierungen erscheinen im Baumenü. Mit „Stellplätze anzeigen“ oder Strg rechts + P siehst du sie auch außerhalb." />
+		<text name="tc_help_parking_4" text="Markierungen erscheinen im Baumenü. Mit „Stellplätze anzeigen“ oder Strg rechts + P siehst du sie auch außerhalb. Linien über dem Boden zeigen sie an: Fahrzeuge blau, Geräte grün, Erntemaschinen orange, Reparaturzonen rot, Aufenthaltsplätze weiß." />
 		<text name="tc_help_spots_title" text="Aufenthaltsplätze und Sitze" />
 		<text name="tc_help_spots_1" text="Freies Personal wartet auf Steh- und Sitzplätzen aus dem Baumenü unter „Lohnunternehmen“. Beim Platzieren wählst du Holzstuhl, Schaukelstuhl oder Sessel. Der Pfeil gibt die Blickrichtung an." />
 		<text name="tc_help_spots_2_title" text="Für Personen reservieren" />
@@ -3188,7 +3188,7 @@
 		<text name="tc_help_farmerYards_title" text="Bauernhöfe" />
 		<text name="tc_help_farmerYards_1" text="Hofanlagen ohne Spielereigentümer werden anhand der Gebäude als Bauernhöfe erkannt. Tagsüber hält sich der Landwirt auf seinem Hof auf. In ihren Ställen stehen Tiere, die du siehst, wenn du in der Nähe des Hofs bist (die Einstellung Tiere der NPC-Landwirte anzeigen schaltet sie aus). Ab und zu bittet dich ein Landwirt, zu verkaufen, was seine Tiere erzeugen: ein paar Paletten auf seinem Hof, die du mit deinem eigenen Flachbettanhänger zu einer Verkaufsstelle bringst." />
 		<text name="tc_help_farmerYards_2_title" text="Hof festlegen" />
-		<text name="tc_help_farmerYards_2" text="Host oder Admin können auf der Spielkarte ein Grundstück im Infofenster als Hof eines Landwirts kennzeichnen oder als Hof ausschließen. Mit der Hofmitten-Markierung aus dem Baumenü legst du die tatsächliche Hofmitte fest. Maschinenstellplätze in zwei Größen bestimmen, wo Maschinen und Anhänger erscheinen. Ein freier, ausreichend großer Stellplatz hat Vorrang. Achte beim Platzieren auf die Zufahrt für Traktoren." />
+		<text name="tc_help_farmerYards_2" text="Host oder Admin können auf der Spielkarte ein Grundstück im Infofenster als Hof eines Landwirts kennzeichnen oder als Hof ausschließen. Mit der Hofmitten-Markierung aus dem Baumenü legst du die tatsächliche Hofmitte fest. Maschinenstellplätze mit frei wählbarer Größe bestimmen, wo Maschinen und Anhänger erscheinen. Ein freier, ausreichend großer Stellplatz hat Vorrang. Achte beim Platzieren auf die Zufahrt für Traktoren." />
 		<text name="tc_help_farmerYards_3_title" text="Hof ausstatten" />
 		<text name="tc_help_farmerYards_3" text="Aufenthaltsplätze und Sitze auf einem Bauernhof nutzt der dortige Landwirt. Nur Host oder Admin dürfen sie dort platzieren." />
 		<text name="tc_help_farmerYards_4_title" text="Mit einem Landwirt reden" />
@@ -3279,7 +3279,7 @@
 		<text name="tc_help_workshopTrades_4_title" text="Unachtsames Personal" />
 		<text name="tc_help_workshopTrades_4" text="Unachtsame oder unerfahrene Mitarbeiter können Pannen verursachen. Ist eine Wartung überfällig, nimmt dein Personal die Maschine erst nach dem Service mit. Legt eine Panne die Maschine während der Arbeit still, pausiert der Auftrag bis zur Reparatur. Danach bleibt dir eine Minute zum Aufräumen, bevor es weitergeht." />
 		<text name="tc_help_repairContracts_title" text="Reparaturzonen und Angebote" />
-		<text name="tc_help_repairContracts_1" text="Platziere im Baumenü Reparaturzonen mit einem, drei oder sechs Traktorplätzen oder einem Erntemaschinenplatz. Kunden bringen Maschinen zur Reparatur oder Wartung. Das Angebot erscheint im Posteingang. Stell dich hinein und drücke Umschalt+R, um festzulegen, welche Maschinenarten sie annimmt." />
+		<text name="tc_help_repairContracts_1" text="Platziere im Baumenü eine Zone, stell dich hinein und drücke Umschalt+R, um sie zur Reparaturzone für Traktoren oder Erntemaschinen zu machen und festzulegen, welche Maschinenarten sie annimmt. Kunden bringen Maschinen zur Reparatur oder Wartung. Das Angebot erscheint im Posteingang. Je größer die Zone, desto mehr passen gleichzeitig hinein." />
 		<text name="tc_help_repairContracts_2_title" text="Zuerst prüfen" />
 		<text name="tc_help_repairContracts_2" text="Prüfe die Maschine mit dem Werkzeugkasten oder in der Werkstatt. Bis zur Preisvereinbarung sind nur Inspektionen erlaubt. „Werkstatt“ zeigt Fehler, Reparaturwege, verfügbare Ausrüstung und den günstigsten Plan." />
 		<text name="tc_help_repairContracts_3_title" text="Angebot erstellen" />

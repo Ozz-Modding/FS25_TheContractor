@@ -1551,26 +1551,31 @@
 		<text name="tc_lotInspection_detailValue" text="Pozycja %d, %s: licytacja kończy się o %s" />
 		<text name="tc_lotInspection_note" text="%s. Wcześniej konieczna jest standardowa kontrola; szybka kontrola wizualna się nie liczy." />
 		<text name="tc_construction_tab" text="Usługi rolnicze" />
-		<text name="tc_parkingSlot_name" text="Miejsce parkingowe dla pojazdów" />
-		<text name="tc_parkingSlotMedium_name" text="Miejsce parkingowe dla pojazdów (średnie)" />
-		<text name="tc_parkingSlotLarge_name" text="Miejsce parkingowe dla pojazdów (duże)" />
-		<text name="tc_parkingSlotVehicleXL_name" text="Miejsce parkingowe dla pojazdów (XL)" />
-		<text name="tc_parkingSlotImplement_name" text="Miejsce parkingowe dla narzędzi" />
-		<text name="tc_parkingSlotImplementMedium_name" text="Miejsce parkingowe dla narzędzi (średnie)" />
-		<text name="tc_parkingSlotImplementLarge_name" text="Miejsce parkingowe dla narzędzi (duże)" />
-		<text name="tc_parkingSlotImplementXL_name" text="Miejsce parkingowe dla narzędzi (XL)" />
-		<text name="tc_parkingSlotImplementXXLLong_name" text="Miejsce parkingowe dla narzędzi (XXL długie)" />
-		<text name="tc_parkingSlotHarvester_name" text="Miejsce parkingowe dla kombajnu" />
-		<text name="tc_parkingSlotVehicle_function" text="Oznacza miejsce parkingowe dla pojazdów (traktorów, ładowarek, maszyn samojezdnych) wracających z prac kontraktowych, zwróconych w stronę strzałki. Narzędzia wjeżdżają na miejsca parkingowe dla narzędzi, a kombajny na miejsca parkingowe dla kombajnów. Stań na wyznaczonym miejscu, aby wybrać miejsce parkingowe. Widoczne tylko w menu budowy, chyba że włączysz opcję „Pokaż miejsca parkingowe” (Prawy Ctrl+P)." />
-		<text name="tc_parkingSlotHarvester_function" text="Oznacza miejsce parkingowe dla samojezdnego kombajnu zbożowego (kombajnu zbożowego, sieczkarni lub kombajnu do buraków) wracającego z prac kontraktowych, zwróconego w stronę strzałki. Jego nagłówek trafia na miejsce parkingowe dla narzędzi. Stań w wyznaczonym miejscu, aby wybrać, co ma być użyte. Widoczne tylko w menu budowy, chyba że włączysz opcję „Pokaż miejsca parkingowe” (Prawy Ctrl+P)." />
-		<text name="tc_repairZone_name" text="Strefa napraw" />
-		<text name="tc_repairZoneMedium_name" text="Strefa napraw (3 stanowiska)" />
-		<text name="tc_repairZoneLarge_name" text="Strefa napraw (6 stanowisk)" />
-		<text name="tc_repairZoneHarvester_name" text="Strefa napraw kombajnów zbożowych" />
-		<text name="tc_repairZoneVehicle_function" text="Wymaga zaawansowanego systemu usuwania uszkodzeń. Klienci przywożą tu swoje ciągniki na naprawę lub serwis, po jednym na każdym 4-metrowym stanowisku, zwróconym w stronę strzałki, z ofertą pracy w skrzynce odbiorczej. Stań w wyznaczonej strefie, aby wybrać rodzaj ciągnika, który będzie używany. Widoczne tylko w menu budowy, chyba że włączysz opcję „Pokaż miejsca parkingowe” (Prawy Ctrl+P)." />
-		<text name="tc_repairZoneHarvester_function" text="Wymaga zaawansowanego systemu uszkodzeń. Klienci przywożą tutaj swoje samojezdne kombajny (kombajny zbożowe, sieczkarnie i kombajny do buraków) w celu naprawy lub serwisu, zwróceni twarzą w stronę strzałki i z ofertą pracy w skrzynce odbiorczej. Stań w wyznaczonej strefie, aby wybrać rodzaj ciągnika, który będzie używany. Widoczne tylko w menu budowy, chyba że włączysz opcję „Pokaż miejsca parkingowe” (Prawy Ctrl+P)." />
-		<text name="tc_repairZone_activate" text="Ustaw filtr strefy napraw" />
-		<text name="tc_repairZone_dialogTitle" text="Strefa napraw" />
+		<text name="tc_zone_name" text="Miejsce parkingowe lub strefa napraw"/>
+		<text name="tc_zone_function" text="Wyznacza parking dla maszyn wracających ze zleceń lub strefę napraw maszyn klientów (z Advanced Damage System). Kliknij, aby umieścić. Rozmiar zmienisz w każdej chwili: kliknij bok, przesuń go i kliknij ponownie. Stań w środku i naciśnij Shift+R, aby wybrać cel. Maszyny stoją zgodnie ze strzałką."/>
+		<text name="tc_zone_role_vehicle" text="Parking pojazdów"/>
+		<text name="tc_zone_role_implement" text="Parking narzędzi"/>
+		<text name="tc_zone_role_harvester" text="Parking kombajnów"/>
+		<text name="tc_zone_role_repairVehicle" text="Naprawa ciągników"/>
+		<text name="tc_zone_role_repairHarvester" text="Naprawa kombajnów"/>
+		<text name="tc_zone_currentRole" text="Obecny cel: %s"/>
+		<text name="tc_zone_changeRoleKey" text="Naciśnij %s, aby zmienić cel"/>
+		<text name="tc_zone_roleInfo_vehicle" text="Ciągniki, ładowarki i inne pojazdy parkują tutaj po powrocie ze zlecenia."/>
+		<text name="tc_zone_roleInfo_implement" text="Narzędzia i przyczepy są parkowane tutaj po powrocie ze zlecenia."/>
+		<text name="tc_zone_roleInfo_harvester" text="Kombajny parkują tutaj po powrocie ze zlecenia."/>
+		<text name="tc_zone_roleInfo_repairVehicle" text="Klienci przywożą tu swoje ciągniki do naprawy lub przeglądu. Do każdego dostajesz ofertę w skrzynce odbiorczej."/>
+		<text name="tc_zone_roleInfo_repairHarvester" text="Klienci przywożą tu swoje kombajny do naprawy lub przeglądu. Do każdego dostajesz ofertę w skrzynce odbiorczej."/>
+		<text name="tc_zone_changeRole" text="Zmień cel"/>
+		<text name="tc_zone_fits" text="Mieści się"/>
+		<text name="tc_zone_tooBig" text="Za duża"/>
+		<text name="tc_zone_activate" text="Ustaw miejsce parkingowe lub strefę napraw"/>
+		<text name="tc_zone_moveSide" text="Przesuń bok"/>
+		<text name="tc_zone_putDown" text="Postaw bok"/>
+		<text name="tc_zone_refused_size" text="Strefa nie może mieć takiego rozmiaru."/>
+		<text name="tc_zone_refused_land" text="Nie cały ten teren należy do ciebie."/>
+		<text name="tc_zone_refused_inUse" text="Przeszkadza maszyna klienta albo jest już w drodze."/>
+		<text name="tc_repairZone_nothingFits" text="Nie mieści się tu żadna maszyna klienta. Powiększ strefę."/>
+		<text name="tc_zone_size" text="%.1f x %.1f m"/>
 		<text name="tc_repairZone_dialogHint_vehicle" text="Klienci przywożą tylko ciągniki, które zaznaczysz. Brak zaznaczenia oznacza, że pasują." />
 		<text name="tc_repairZone_dialogHint_harvester" text="Klienci przywożą tylko kombajny, które zaznaczysz. Brak zaznaczenia oznacza, że pasują." />
 		<text name="tc_repairZone_takesAny_vehicle" text="Dowolny ciągnik" />
@@ -1945,7 +1950,6 @@
 		<text name="tc_claims_cause_tampering" text="Części pobrane lub zamienione podczas naprawy" />
 		<text name="tc_drivers_customerVehicle" text="%s to maszyna klienta zgłoszona do naprawy, więc pomocnicy AI, AutoDrive, Courseplay i Follow Me nie mogą nią kierować." />
 		<text name="tc_drivers_customerVehicleDialog" text="To maszyna klienta zgłoszona do naprawy, więc pomocnicy AI, AutoDrive, Courseplay i Follow Me nie mogą nią kierować." />
-		<text name="tc_parkingSlotImplement_function" text="Oznacza miejsce parkingowe dla narzędzi i przyczep wracających z prac kontraktowych, zwróconych w stronę strzałki. Pojazdy parkują na wyznaczonych miejscach parkingowych. Stań w wyznaczonym miejscu, aby wybrać, co ma być zabrane. Widoczne tylko w menu budowy, chyba że włączysz opcję „Pokaż miejsca parkingowe” (Prawy Ctrl+P)." />
 		<text name="tc_parking_slotsShown" text="Wyświetlane miejsca parkingowe i stojące" />
 		<text name="tc_parking_slotsHidden" text="Ukryte miejsca parkingowe i stojące" />
 		<text name="tc_vergeGuide_shown" text="Linia koszenia widoczna" />
@@ -1974,8 +1978,6 @@
 		<text name="tc_seatSetup_remove" text="Usuń siedzenie" />
 		<text name="tc_seatSetup_next" text="Następne siedzenie" />
 		<text name="tc_seatSetup_lookHint" text="Przytrzymaj prawy przycisk myszy, by się rozejrzeć" />
-		<text name="tc_parkingSlot_activate" text="Ustaw filtr miejsc parkingowych" />
-		<text name="tc_parkingSlot_dialogTitle" text="Filtr miejsc parkingowych" />
 		<text name="tc_parkingSlot_dialogHeading" text="Zajmuje: %s" />
 		<text name="tc_parkingSlot_dialogHint_vehicle" text="Zaznacz kategorie lub maszyny, aby zachować dla nich to miejsce. Najpierw przyjadą tutaj, a jeśli będą zajęte, przejdą do niefiltrowanego miejsca na pojazd. Zaznacz nic, aby zabrać dowolny pojazd." />
 		<text name="tc_parkingSlot_dialogHint_implement" text="Zaznacz kategorie lub maszyny, aby zachować dla nich to miejsce. Najpierw przyjadą tutaj, a jeśli będą zajęte, przejdą do niefiltrowanego miejsca na narzędzie. Zaznacz nic, aby zabrać dowolny narzędzie." />
@@ -2021,9 +2023,7 @@
 		<text name="tc_yardCentre_notYard" text="To pole uprawne nie jest podwórkiem rolnika. Najpierw ustaw je jako podwórko na mapie." />
 		<text name="tc_yardCentre_taken" text="To podwórko ma już znacznik środka." />
 		<text name="tc_yardBay_name" text="Stanowisko maszyn rolniczych" />
-		<text name="tc_yardBay_function" text="Miejsce, w którym maszyny i przyczepy rolnika wyjeżdżają na jego podwórko, przed wszystkimi innymi, zwrócone w kierunku wskazanym przez strzałkę. Wystarczająco duże, aby pomieścić maszynę z osprzętem. Umieść ich tyle, ile chcesz, w całości na podwórku, którego nie posiada żaden gracz (tylko host lub administrator). Widoczne tylko w menu budowy, chyba że włączysz opcję „Pokaż miejsca parkingowe” (prawy Ctrl+P)." />
-		<text name="tc_yardBaySmall_name" text="Stanowisko maszyn rolniczych (małe)" />
-		<text name="tc_yardBaySmall_function" text="Mniejsze stanowisko maszyn rolniczych do ciasnych podwórek: miejsce na przyczepę lub ciągnik. Maszyny i przyczepy rolnika wyjeżdżają na wolne stanowisko przed innymi maszynami, zwrócone w kierunku wskazanym przez strzałkę. Umieść ich tyle, ile chcesz, w całości na podwórku, którego nie posiada żaden gracz (tylko gospodarz lub administrator). Widoczne tylko w menu budowy, chyba że włączysz opcję „Pokaż miejsca parkingowe” (prawy Ctrl+P)." />
+		<text name="tc_yardBay_function" text="Tu pojawiają się maszyny i przyczepy rolnika na jego podwórzu, zgodnie ze strzałką. Umieść dowolną liczbę, w całości na podwórzu nienależącym do gracza (tylko host lub admin). Rozmiar zmienisz w każdej chwili: kliknij bok, przesuń go i kliknij ponownie." />
 		<text name="tc_yardBay_noPermission" text="Tylko gospodarz lub administrator może umieścić stanowisko maszyn na podwórku." />
 		<text name="tc_yardBay_owned" text="Gracz jest właścicielem tego terenu: to nie jest podwórko rolnika." />
 		<text name="tc_yardBay_notYard" text="To pole uprawne nie jest podwórkiem rolnika. Najpierw ustaw je jako podwórko na mapie." />
@@ -3129,13 +3129,13 @@
 		<text name="tc_help_association_3" text="Bezpłatne dochodzenie zaległych faktur, z większymi szansami na odzyskanie pieniędzy niż w przypadku usług prawnika. Dołączenie do stowarzyszenia lub opuszczenie go powoduje zmianę jego cennika na resztę roku." />
 		<text name="tc_help_cat_yard" text="Twoje podwórze" />
 		<text name="tc_help_parking_title" text="Miejsca parkingowe" />
-		<text name="tc_help_parking_1" text="Maszyny wracające z pracy są parkowane na miejscach parkingowych, które ustawia się w zakładce „Zleceniodawca” w menu budowy. Miejsca na pojazdy to traktory, ładowarki i maszyny samojezdne; miejsca na narzędzia to narzędzia i przyczepy; miejsca na kombajny to kombajny. Dostępne są w trzech rozmiarach, plus jeden bardzo duży, przeznaczony dla kombajnów lub narzędzi, i jeden bardzo długi dla długich narzędzi, i są skierowane w stronę strzałki. Maszyny, które już znajdują się na placu budowy, można zaparkować jednocześnie za pomocą opcji „Zaparkuj wszystkie” w widoku „Pojazdy” w dzienniku pokładowym: wszystko, co jest wolne, a co nie jest jeszcze w miejscu, odczepione, każde w swoim rodzaju miejscu. Obciążniki balastowe pozostają na maszynie i są parkowane razem z nią. Kiedy pracownik wyjeżdża ciągnikiem na zadanie, wszystko, czego nie używa (np. ładowacz czołowy), jest zdejmowane i parkowane, jeśli jest wolne miejsce, lub pozostawiane na swoim miejscu, jeśli nie; obciążnik pozostaje na maszynie, chyba że zadanie wymaga zaczepienia." />
+		<text name="tc_help_parking_1" text="Maszyny wracające z pracy są parkowane na miejscach parkingowych, które ustawia się w zakładce „Zleceniodawca” w menu budowy. Miejsca na pojazdy to traktory, ładowarki i maszyny samojezdne; miejsca na narzędzia to narzędzia i przyczepy; miejsca na kombajny to kombajny. Do wszystkich, także stref napraw, służy jeden obiekt: kliknij, aby go umieścić, potem kliknij bok i ponownie tam, gdzie ma być. Przyjmuje tyle maszyn, ile się zmieści, ustawionych w kierunku strzałki. Maszyny, które już znajdują się na placu budowy, można zaparkować jednocześnie za pomocą opcji „Zaparkuj wszystkie” w widoku „Pojazdy” w dzienniku pokładowym: wszystko, co jest wolne, a co nie jest jeszcze w miejscu, odczepione, każde w swoim rodzaju miejscu. Obciążniki balastowe pozostają na maszynie i są parkowane razem z nią. Kiedy pracownik wyjeżdża ciągnikiem na zadanie, wszystko, czego nie używa (np. ładowacz czołowy), jest zdejmowane i parkowane, jeśli jest wolne miejsce, lub pozostawiane na swoim miejscu, jeśli nie; obciążnik pozostaje na maszynie, chyba że zadanie wymaga zaczepienia." />
 		<text name="tc_help_parking_2_title" text="Wybieranie miejsc parkingowych" />
-		<text name="tc_help_parking_2" text="Stań w wyznaczonym miejscu i naciśnij Shift+R (na padzie przypisz go w Sterowaniu), aby zachować je dla niektórych typów maszyn lub konkretnych maszyn. Maszyny te są tam umieszczane jako pierwsze, a następnie, gdy są zapełnione, trafiają do niefiltrowanego miejsca tego samego typu." />
+		<text name="tc_help_parking_2" text="Stań w wyznaczonym miejscu i naciśnij Shift+R (na padzie przypisz go w Sterowaniu), aby zachować je dla niektórych typów maszyn lub konkretnych maszyn. Maszyny te są tam umieszczane jako pierwsze, a następnie, gdy są zapełnione, trafiają do niefiltrowanego miejsca tego samego typu. Obecny cel u góry określa przeznaczenie: pojazdy, narzędzia, kombajny lub naprawy. Pod nim przy każdej twojej maszynie widać, czy się mieści." />
 		<text name="tc_help_parking_3_title" text="Brak miejsca" />
 		<text name="tc_help_parking_3" text="Maszyna bez wolnego miejsca tego typu czeka, a Skrzynka odbiorcza oferuje wysłanie jej do warsztatu. Umieść więcej miejsc parkingowych, zwolnij te, które masz, lub wyślij ją." />
 		<text name="tc_help_parking_4_title" text="Wyświetlanie ich" />
-		<text name="tc_help_parking_4" text="Miejsca parkingowe są widoczne tylko w menu budowy, chyba że włączysz opcję „Pokaż miejsca parkingowe” w ustawieniach lub naciśniesz prawy Ctrl+P." />
+		<text name="tc_help_parking_4" text="Miejsca parkingowe są widoczne tylko w menu budowy, chyba że włączysz opcję „Pokaż miejsca parkingowe” w ustawieniach lub naciśniesz prawy Ctrl+P. Wyznaczają je linie nad ziemią: pojazdy niebieskie, narzędzia zielone, maszyny żniwne pomarańczowe, strefy napraw czerwone, a miejsca postojowe białe." />
 		<text name="tc_help_spots_title" text="Miejsca stojące i siedzenia" />
 		<text name="tc_help_spots_1" text="Bezczynni pracownicy czekają na podwórku na miejscach stojących lub na siedzeniach (drewniane krzesło, bujany fotel lub fotel, wybrany podczas ustawiania) z zakładki „Kontrahent” w menu budowy. Każde z nich jest zwrócone w stronę swojej strzałki." />
 		<text name="tc_help_spots_2_title" text="Zachowanie miejsca dla kogoś" />
@@ -3188,7 +3188,7 @@
 		<text name="tc_help_farmerYards_title" text="Podwórka rolnika" />
 		<text name="tc_help_farmerYards_1" text="Gospodarstwa na mapie, których nie posiada żaden gracz, to podwórka rolnika, prowadzone z budynków. W świetle dziennym rolnik stoi na swoim podwórku. W ich budynkach są zwierzęta, które widzisz w pobliżu podwórza (ustawienie Pokaż zwierzęta rolników NPC je wyłącza). Od czasu do czasu rolnik prosi cię o sprzedanie tego, co dają jego zwierzęta: kilka palet na podwórzu, które zawieziesz własną platformą do punktu sprzedaży." />
 		<text name="tc_help_farmerYards_2_title" text="Ustawienie podwórza" />
-		<text name="tc_help_farmerYards_2" text="Gospodarz lub administrator może oznaczyć pole uprawne jako gospodarstwo rolne lub wykluczyć je z odpowiedniego pola na mapie w grze. Znacznik środka podwórza (menu konstrukcyjne) określa, gdzie tak naprawdę znajduje się środek podwórza. Stanowiska maszyn rolniczych (w dwóch rozmiarach) oznaczają, gdzie powinny wyjechać maszyny i przyczepy rolnika: maszyna trafia na wolne stanowisko, na którym zmieści się wcześniej niż gdziekolwiek indziej, więc ustaw je tam, gdzie będzie można dojechać ciągnikiem." />
+		<text name="tc_help_farmerYards_2" text="Gospodarz lub administrator może oznaczyć pole uprawne jako gospodarstwo rolne lub wykluczyć je z odpowiedniego pola na mapie w grze. Znacznik środka podwórza (menu konstrukcyjne) określa, gdzie tak naprawdę znajduje się środek podwórza. Stanowiska maszyn rolniczych (rozmiar zmienia się, przesuwając boki) oznaczają, gdzie powinny wyjechać maszyny i przyczepy rolnika: maszyna trafia na wolne stanowisko, na którym zmieści się wcześniej niż gdziekolwiek indziej, więc ustaw je tam, gdzie będzie można dojechać ciągnikiem." />
 		<text name="tc_help_farmerYards_3_title" text="Udekorowanie" />
 		<text name="tc_help_farmerYards_3" text="Miejsca stojące i siedzenia umieszczone na podwórzu rolnika są przeznaczone dla danego rolnika (tylko dla gospodarza lub administratora)." />
 		<text name="tc_help_farmerYards_4_title" text="Rozmowa z rolnikiem" />
@@ -3279,7 +3279,7 @@
 		<text name="tc_help_workshopTrades_4_title" text="Nieostrożni pracownicy" />
 		<text name="tc_help_workshopTrades_4" text="Nieostrożny lub niedostatecznie wykwalifikowany pracownik może spowodować awarie maszyn, które wycofuje. Maszyna, której serwis jest przeterminowany, nie zostanie wyjęta przez pracownika, dopóki nie zostanie naprawiona, a awaria, która zatrzymuje maszynę pracownika, wstrzymuje jego pracę do czasu jej naprawy. Po jej naprawie pracownik daje ci minutę na dokończenie pracy i odłożenie narzędzi, zanim będzie mógł kontynuować." />
 		<text name="tc_help_repairContracts_title" text="Strefy napraw i wyceny" />
-		<text name="tc_help_repairContracts_1" text="Utwórz strefy napraw z menu budowy (jedno, trzy lub sześć stanowisk dla ciągników lub stanowisko dla kombajnów). Klienci przynoszą tam swoje maszyny na naprawę lub serwis, a każda z nich otrzymuje ofertę w Skrzynce odbiorczej. Stań w niej i naciśnij Shift+R, aby wybrać, jakie rodzaje maszyn przyjmuje." />
+		<text name="tc_help_repairContracts_1" text="Umieść strefę z menu budowy, stań w niej i naciśnij Shift+R, aby zrobić z niej strefę napraw, dla ciągników lub kombajnów, i wybrać, jakie rodzaje maszyn przyjmuje. Klienci przywożą tam swoje maszyny na naprawę lub serwis, każdą z ofertą w Skrzynce odbiorczej. Im większa strefa, tym więcej ich się zmieści naraz." />
 		<text name="tc_help_repairContracts_2_title" text="Najpierw sprawdź" />
 		<text name="tc_help_repairContracts_2" text="Sprawdź maszynę (wystarczy skrzynka narzędziowa lub przynieś ją do warsztatu), aby znaleźć przyczynę usterki. Nic więcej nie można z nią zrobić, dopóki nie zostanie ustalona cena. W zakładce Warsztat wyświetlana jest lista usterek, sposoby ich naprawy, informacje o tym, czy zestaw naprawczy obejmuje daną usterkę, oraz najtańszy plan." />
 		<text name="tc_help_repairContracts_3_title" text="Wycena" />

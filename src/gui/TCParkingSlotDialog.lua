@@ -1,19 +1,22 @@
--- Parking slot filter dialog (086), opened from TCParkingSlotActivatable's
--- prompt. One list: the store categories on offer for the slot
--- (TCParkingSlotFilter.getCategoryChoices), then the farm's machines of
--- the slot's type, those standing in the slot first. Gamepad-first: the
--- button bar acts on the highlighted row. Toggle ticks it, Clear unticks
--- everything, Save sends TCParkingSlotFilterEvent, Back throws the changes
+-- The dialog that sets up a zone (086, 258) or a standing spot or seat
+-- (120), opened from TCCustomizePrompt. One list of what it can take, ticked
+-- or not. Gamepad-first: the button bar acts on the highlighted row. Toggle
+-- ticks it, Clear unticks everything, Save sends the change, Back throws it
 -- away. Same MessageDialog shape as TCDriverPickerDialog.
 --
--- 100: repair zones use it too, through an adapter (show's second
--- argument): where the filter lives, what's on offer, the summary, the
--- texts and the event. SLOT_ADAPTER is the parking slot's own.
+-- What it's setting up comes through an adapter (TCZoneSetup.ADAPTER,
+-- TCStandingSpotActivatable's SPOT_ADAPTER): the texts, where the filter
+-- lives, the rows and the event. One whose filter isn't categories and
+-- machines gives its own getTickedKeys and newFilter too (see the defaults
+-- below), and can give its own headingKey and emptyKey.
 --
--- 120: standing spots use it for staff (TCStandingSpotActivatable's
--- SPOT_ADAPTER). An adapter whose filter isn't categories and machines
--- gives its own getRows, getTickedKeys and newFilter (all three, see the
--- defaults below), and can give its own headingKey and emptyKey.
+-- 258: an adapter with getRole is for something with a role. That's a block
+-- of its own above the list: a list of one item (roleList), so it's
+-- highlighted, clicked and left like any row. The first button acts on
+-- whichever of the two is highlighted: on the role it goes on to the next
+-- one, and the list is what that role can take. What's ticked is kept while
+-- going round them, and only what's in the list is saved. Without a role the
+-- block's hidden, and the list moves up into its place.
 
 TCParkingSlotDialog = {}
 local TCParkingSlotDialog_mt = Class(TCParkingSlotDialog, MessageDialog)
@@ -22,6 +25,16 @@ TCParkingSlotDialog.KIND_TONE = {
     category = "info",
     vehicle = "neutral",
     staff = "neutral",
+}
+
+-- The space the role's block takes above the list, in pixels.
+TCParkingSlotDialog.ROLE_HEIGHT = 104
+
+-- What a row's chip says and its tone, by its status.
+TCParkingSlotDialog.STATUS = {
+    here = { key = "tc_parkingSlot_here", tone = "good" },
+    fits = { key = "tc_zone_fits", tone = "info" },
+    tooBig = { key = "tc_zone_tooBig", tone = "bad" },
 }
 
 local CHECKBOX_ON_COLOR = { 0.30, 0.62, 0.06, 1 }
@@ -33,41 +46,13 @@ function TCParkingSlotDialog.register()
     TCParkingSlotDialog.INSTANCE = dialog
 end
 
-TCParkingSlotDialog.SLOT_ADAPTER = {
-    getTitle = function()
-        return g_i18n:getText("tc_parkingSlot_dialogTitle")
-    end,
-    getHint = function(slot)
-        return g_i18n:getText("tc_parkingSlot_dialogHint_" .. PlaceableTCParkingSlot.getSlotType(slot))
-    end,
-    getFilter = function(slot)
-        return PlaceableTCParkingSlot.getFilter(slot)
-    end,
-    getCategoryChoices = function(slot, farmId, filter)
-        return TCParkingSlotFilter.getCategoryChoices(slot, farmId, filter)
-    end,
-    getEligibleVehicles = function(slot, farmId)
-        return TCParkingSlotFilter.getEligibleVehicles(slot, farmId)
-    end,
-    getArea = function(slot)
-        return PlaceableTCParkingSlot.getArea(slot)
-    end,
-    getSummary = function(slot, filter)
-        return TCParkingSlotFilter.getSummary(slot, filter)
-    end,
-    send = function(slot, farmId, filter)
-        g_client:getServerConnection():sendEvent(TCParkingSlotFilterEvent.new(NetworkUtil.getObjectId(slot), farmId,
-            filter))
-    end,
-}
-
 function TCParkingSlotDialog.show(slot, adapter)
     local dialog = TCParkingSlotDialog.INSTANCE
     if dialog == nil then
         return
     end
     dialog.slot = slot
-    dialog.adapter = adapter or TCParkingSlotDialog.SLOT_ADAPTER
+    dialog.adapter = adapter
     dialog.farmId = slot:getOwnerFarmId()
     g_gui:showDialog("TCParkingSlotDialog")
 end
@@ -76,10 +61,13 @@ function TCParkingSlotDialog.new(target, customMt)
     local self = MessageDialog.new(target, customMt or TCParkingSlotDialog_mt)
 
     self.slot = nil
-    self.adapter = TCParkingSlotDialog.SLOT_ADAPTER
+    self.adapter = nil
     self.farmId = nil
-    -- { kind = "category"|"vehicle", key (name or object id), title,
-    --   isHere }
+    -- The role picked, nil for something without one.
+    self.role = nil
+    -- Whether the role's highlighted, rather than the list.
+    self.isOnRole = false
+    -- { kind, key, title, isHere, chipKey }, see the adapters' getRows.
     self.rows = {}
     -- The draft: kind -> { key -> true }.
     self.ticked = {}
@@ -96,12 +84,18 @@ function TCParkingSlotDialog:onGuiSetupFinished()
     self.headingText = self:getDescendantById("headingText")
     self.hintText = self:getDescendantById("hintText")
     self.emptyText = self:getDescendantById("emptyText")
+    self.roleList = self:getDescendantById("roleList")
+    self.choiceBox = self:getDescendantById("choiceBox")
     self.choiceList = self:getDescendantById("choiceList")
     self.toggleButton = self:getDescendantById("toggleButton")
     self.saveButton = self:getDescendantById("saveButton")
     self.clearButton = self:getDescendantById("clearButton")
-    self.choiceList:setDataSource(self)
-    self.choiceList:setDelegate(self)
+    for _, list in ipairs({ self.roleList, self.choiceList }) do
+        list:setDataSource(self)
+        list:setDelegate(self)
+    end
+    self.frame = self:getDescendantById("dialogElement")
+    self.fullHeight = self.frame.size[2]
 end
 
 function TCParkingSlotDialog:onOpen()
@@ -116,21 +110,38 @@ function TCParkingSlotDialog:onOpen()
         end
     end
     self.isChanged = false
-    self.rows = (self.adapter.getRows or TCParkingSlotDialog.getRows)(self.adapter, self.slot, self.farmId, filter)
-
+    self.role = self.adapter.getRole ~= nil and self.adapter.getRole(self.slot) or nil
     if self.titleText ~= nil then
         self.titleText:setText(self.adapter.getTitle(self.slot))
     end
-    self.hintText:setText(self.adapter.getHint(self.slot))
-    self.emptyText:setText(g_i18n:getText(self.adapter.emptyKey or "tc_parkingSlot_nothingToPick"))
-    self.emptyText:setVisible(#self.rows == 0)
+    self:layOut()
+    self:buildRows()
 
+    self.isOnRole = self.role ~= nil
+    FocusManager:setFocus(self:getHighlightedList())
+    self:reloadLists()
+    self:refresh()
+end
+
+-- With the role's block, or closed up without it.
+function TCParkingSlotDialog:layOut()
+    local hasRole = self.role ~= nil
+    local offset = hasRole and 0 or TCParkingSlotDialog.ROLE_HEIGHT * g_pixelSizeScaledY
+    self.roleList:setVisible(hasRole)
+    self.choiceBox:setPosition(nil, offset)
+    self.frame:setSize(nil, self.fullHeight - offset)
+end
+
+function TCParkingSlotDialog:getHighlightedList()
+    return self.isOnRole and self.roleList or self.choiceList
+end
+
+-- Both lists again, the choices from the top.
+function TCParkingSlotDialog:reloadLists()
     self.selectedIndex = 1
+    self.roleList:reloadData()
     self.choiceList:reloadData()
     self.choiceList:setSelectedIndex(1)
-    self:refresh()
-
-    FocusManager:setFocus(self.choiceList)
 end
 
 function TCParkingSlotDialog:onClose()
@@ -138,6 +149,32 @@ function TCParkingSlotDialog:onClose()
 
     self.slot = nil
     self.rows = {}
+end
+
+-- The list for the role picked, and the texts that go with it.
+function TCParkingSlotDialog:buildRows()
+    local filter = self.adapter.getFilter(self.slot)
+    if self.role ~= nil and self.role ~= self.adapter.getRole(self.slot) then
+        filter = PlaceableTCParkingSlot.newFilter()
+    end
+    self.rows = self.adapter.getRows(self.slot, self.farmId, filter, self.role)
+    self.hintText:setText(self.adapter.getHint(self.slot, self.role))
+    self.emptyText:setText(g_i18n:getText(self.adapter.getEmptyKey ~= nil and self.adapter.getEmptyKey(self.role) or
+        self.adapter.emptyKey))
+    self.emptyText:setVisible(#self.rows == 0)
+end
+
+-- On to the next role there is, back to the first after the last.
+function TCParkingSlotDialog:nextRole()
+    local roles = self.adapter.getRoles(self.adapter.getRole(self.slot))
+    local nextIndex = 1
+    for index, role in ipairs(roles) do
+        if role == self.role then
+            nextIndex = index % #roles + 1
+        end
+    end
+    self.role = roles[nextIndex]
+    self:buildRows()
 end
 
 -- The default getTickedKeys: kind -> list of the filter's keys.
@@ -150,46 +187,12 @@ function TCParkingSlotDialog.newFilter(keys)
     return PlaceableTCParkingSlot.newFilter(keys.category, keys.vehicle)
 end
 
--- The default getRows: categories by title, then machines, those standing
--- in the slot first, then by name. A row is { kind, key, title, isHere,
--- chipKey (optional, the kind chip's text; tc_parkingSlot_kind_<kind> if
--- not given) }.
-function TCParkingSlotDialog.getRows(adapter, slot, farmId, filter)
-    local rows = {}
-    for _, name in ipairs(adapter.getCategoryChoices(slot, farmId, filter)) do
-        table.insert(rows, { kind = "category", key = name, title = TCParkingSlotFilter.getCategoryTitle(name) })
-    end
-
-    local area = adapter.getArea(slot)
-    local vehicleRows = {}
-    for _, vehicle in ipairs(adapter.getEligibleVehicles(slot, farmId)) do
-        local vehicleId = NetworkUtil.getObjectId(vehicle)
-        if vehicleId ~= nil then
-            local isHere = false
-            if area ~= nil and vehicle.rootNode ~= nil then
-                local x, _, z = getWorldTranslation(vehicle.rootNode)
-                isHere = PlaceableTCParkingSlot.isInArea(area, x, z)
-            end
-            table.insert(vehicleRows, { kind = "vehicle", key = vehicleId, title = vehicle:getFullName(), isHere = isHere })
-        end
-    end
-    table.sort(vehicleRows, function(a, b)
-        if a.isHere ~= b.isHere then
-            return a.isHere
-        end
-        return a.title < b.title
-    end)
-    for _, row in ipairs(vehicleRows) do
-        table.insert(rows, row)
-    end
-    return rows
-end
-
 function TCParkingSlotDialog:isTicked(row)
     local set = self.ticked[row.kind]
     return set ~= nil and set[row.key] == true
 end
 
+-- Whether any row that can be ticked is.
 function TCParkingSlotDialog:hasTicked()
     for _, set in pairs(self.ticked) do
         if next(set) ~= nil then
@@ -199,12 +202,30 @@ function TCParkingSlotDialog:hasTicked()
     return false
 end
 
+-- The first button's text, for what's highlighted.
+function TCParkingSlotDialog:getToggleKey()
+    if self.isOnRole then
+        return "tc_zone_changeRole"
+    end
+    local row = self.rows[self.selectedIndex]
+    return row ~= nil and self:isTicked(row) and "tc_parkingSlot_untick" or "tc_parkingSlot_tick"
+end
+
 function TCParkingSlotDialog:getDraftFilter()
     local keys = {}
     for kind, set in pairs(self.ticked) do
         keys[kind] = {}
-        for key in pairs(set) do
-            table.insert(keys[kind], key)
+        if self.role == nil then
+            for key in pairs(set) do
+                table.insert(keys[kind], key)
+            end
+        end
+    end
+    if self.role ~= nil then
+        for _, row in ipairs(self.rows) do
+            if self:isTicked(row) then
+                table.insert(keys[row.kind], row.key)
+            end
         end
     end
     return (self.adapter.newFilter or TCParkingSlotDialog.newFilter)(keys)
@@ -212,21 +233,46 @@ end
 
 function TCParkingSlotDialog:refresh()
     self.headingText:setText(string.format(g_i18n:getText(self.adapter.headingKey or "tc_parkingSlot_dialogHeading"),
-        self.adapter.getSummary(self.slot, self:getDraftFilter())))
+        self.adapter.getSummary(self.slot, self:getDraftFilter(), self.role)))
 
-    local row = self.rows[self.selectedIndex]
-    self.toggleButton:setDisabled(row == nil)
-    self.toggleButton:setText(g_i18n:getText(row ~= nil and self:isTicked(row) and "tc_parkingSlot_untick" or
-        "tc_parkingSlot_tick"))
+    self:refreshToggle()
     self.saveButton:setDisabled(not self.isChanged)
     self.clearButton:setDisabled(not self:hasTicked())
 end
 
+function TCParkingSlotDialog:refreshToggle()
+    self.toggleButton:setDisabled(not self.isOnRole and self.rows[self.selectedIndex] == nil)
+    self.toggleButton:setText(g_i18n:getText(self:getToggleKey()))
+end
+
 function TCParkingSlotDialog:getNumberOfItemsInSection(list, section)
+    if list == self.roleList then
+        return self.role ~= nil and 1 or 0
+    end
     return #self.rows
 end
 
+-- The key's named only with a keyboard: the button bar shows a gamepad's.
+function TCParkingSlotDialog:populateRole(cell)
+    cell:getAttribute("title"):setText(string.format(g_i18n:getText("tc_zone_currentRole"),
+        self.adapter.getRoleText(self.role)))
+    cell:getAttribute("description"):setText(self.adapter.getRoleDescription(self.role))
+    local keyText = cell:getAttribute("key")
+    local key = g_inputBinding:getInputHelpMode() ~= GS_INPUT_HELP_MODE_GAMEPAD and
+        g_inputDisplayManager:getKeyboardInputActionKey(InputAction.MENU_ACCEPT) or nil
+    keyText:setVisible(key ~= nil)
+    if key ~= nil then
+        keyText:setText(string.format(g_i18n:getText("tc_zone_changeRoleKey"), key))
+    end
+end
+
 function TCParkingSlotDialog:populateCellForItemInSection(list, section, index, cell)
+    if list == self.roleList then
+        if self.role ~= nil then
+            self:populateRole(cell)
+        end
+        return
+    end
     local row = self.rows[index]
     if row == nil then
         return
@@ -240,23 +286,46 @@ function TCParkingSlotDialog:populateCellForItemInSection(list, section, index, 
     kindChipText:setText(g_i18n:getText(row.chipKey or "tc_parkingSlot_kind_" .. row.kind))
 
     local hereChip, hereChipText = cell:getAttribute("hereChip"), cell:getAttribute("hereChipText")
-    hereChip:setVisible(row.isHere == true)
-    hereChipText:setVisible(row.isHere == true)
-    hereChip.color = MenuContractor.CHIP_COLORS.good
-end
-
--- Side-effect free - SmoothList's reloadData re-fires it.
-function TCParkingSlotDialog:onListSelectionChanged(list, section, index)
-    self.selectedIndex = index
-    if self.toggleButton ~= nil and self.slot ~= nil then
-        local row = self.rows[index]
-        self.toggleButton:setText(g_i18n:getText(row ~= nil and self:isTicked(row) and "tc_parkingSlot_untick" or
-            "tc_parkingSlot_tick"))
+    local status = row.isHere and "here" or nil
+    if self.adapter.getRowStatus ~= nil then
+        status = self.adapter.getRowStatus(row, self:getDraftFilter())
+    end
+    local chip = TCParkingSlotDialog.STATUS[status]
+    hereChip:setVisible(chip ~= nil)
+    hereChipText:setVisible(chip ~= nil)
+    if chip ~= nil then
+        hereChip.color = MenuContractor.CHIP_COLORS[chip.tone]
+        hereChipText:setText(g_i18n:getText(chip.key))
     end
 end
 
--- Toggle (the OK button, so accept on a gamepad).
+-- Side-effect free: SmoothList's reloadData fires it too, and it's how a list
+-- says it's been highlighted. A button that's been clicked can have the
+-- focus, so isOnRole only changes when one of the lists has it.
+function TCParkingSlotDialog:onListSelectionChanged(list, section, index)
+    if list == self.choiceList then
+        self.selectedIndex = index
+    end
+    local focused = FocusManager:getFocusedElement()
+    if focused == self.roleList or focused == self.choiceList then
+        self.isOnRole = self.role ~= nil and focused == self.roleList
+    end
+    if self.toggleButton ~= nil and self.slot ~= nil then
+        self:refreshToggle()
+    end
+end
+
+-- The OK button, so accept on a gamepad: with the role highlighted, on to
+-- the next one, else ticks or unticks the row.
 function TCParkingSlotDialog:onClickOk()
+    if self.isOnRole then
+        self:nextRole()
+        self.isChanged = true
+        FocusManager:setFocus(self.roleList)
+        self:reloadLists()
+        self:refresh()
+        return false
+    end
     local row = self.rows[self.selectedIndex]
     if row == nil then
         return false
@@ -269,6 +338,7 @@ function TCParkingSlotDialog:onClickOk()
         set[row.key] = true
     end
     self.isChanged = true
+    FocusManager:setFocus(self.choiceList)
     self.choiceList:reloadData()
     self:refresh()
     return false
@@ -277,13 +347,14 @@ end
 function TCParkingSlotDialog:onClickClear()
     self.ticked = {}
     self.isChanged = true
+    FocusManager:setFocus(self:getHighlightedList())
     self.choiceList:reloadData()
     self:refresh()
 end
 
 function TCParkingSlotDialog:onClickSave()
     if self.isChanged and self.slot ~= nil then
-        self.adapter.send(self.slot, self.farmId, self:getDraftFilter())
+        self.adapter.send(self.slot, self.farmId, self:getDraftFilter(), self.role)
     end
     self:close()
 end

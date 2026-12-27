@@ -1551,26 +1551,31 @@
 		<text name="tc_lotInspection_detailValue" text="Lotes %d e %s: o leilão se encerra às %s" />
 		<text name="tc_lotInspection_note" text="%s. É necessária uma inspeção padrão antes disso; uma inspeção visual rápida não conta." />
 		<text name="tc_construction_tab" text="Prestação de serviços agrícolas" />
-		<text name="tc_parkingSlot_name" text="Vaga de Estacionamento para Veículos" />
-		<text name="tc_parkingSlotMedium_name" text="Vaga de Estacionamento para Veículos (Média)" />
-		<text name="tc_parkingSlotLarge_name" text="Vaga de Estacionamento para Veículos (Grande)" />
-		<text name="tc_parkingSlotVehicleXL_name" text="Vaga de Estacionamento para Veículos (Extra Grande)" />
-		<text name="tc_parkingSlotImplement_name" text="Vaga de Estacionamento para Implementos" />
-		<text name="tc_parkingSlotImplementMedium_name" text="Vaga de Estacionamento para Implementos (Média)" />
-		<text name="tc_parkingSlotImplementLarge_name" text="Vaga de Estacionamento para Implementos (Grande)" />
-		<text name="tc_parkingSlotImplementXL_name" text="Vaga de Estacionamento para Implementos (Extra Grande)" />
-		<text name="tc_parkingSlotImplementXXLLong_name" text="Vaga de Estacionamento para Implementos (XXL Longa)" />
-		<text name="tc_parkingSlotHarvester_name" text="Vaga de Estacionamento para Colheitadeiras" />
-		<text name="tc_parkingSlotVehicle_function" text="Marca uma vaga de estacionamento para veículos (tratores, carregadeiras, máquinas autopropelidas) que retornam de trabalhos contratados, voltados para a seta. Implementos agrícolas vão para vagas de estacionamento de implementos e colheitadeiras para vagas de estacionamento de colheitadeiras. Posicione-se em uma vaga já posicionada para escolher o que ocupa. Visível apenas no menu de construção, a menos que você ative a opção &quot;Mostrar vagas de estacionamento&quot; (Ctrl Direito + P)." />
-		<text name="tc_parkingSlotHarvester_function" text="Marca uma vaga de estacionamento para uma colheitadeira autopropelida (colheitadeira, forrageira ou de beterraba) que retorna de trabalhos contratados, voltada para a seta. Sua plataforma de corte vai para uma vaga de estacionamento de implementos. Posicione-se em uma vaga já posicionada para escolher o que ocupa. Visível apenas no menu de construção, a menos que você ative a opção &quot;Mostrar vagas de estacionamento&quot; (Ctrl Direito + P)." />
-		<text name="tc_repairZone_name" text="Zona de Reparo" />
-		<text name="tc_repairZoneMedium_name" text="Zona de Reparo (3 baias)" />
-		<text name="tc_repairZoneLarge_name" text="Zona de Reparo (6 baias)" />
-		<text name="tc_repairZoneHarvester_name" text="Zona de Reparo de Colheitadeira" />
-		<text name="tc_repairZoneVehicle_function" text="Requer Sistema de Danos Avançado. Os clientes trazem seus tratores aqui para reparo ou manutenção, um em cada baia de 4 m, de frente para a seta, com uma oferta de serviço na sua Caixa de Entrada. Posicione-se em uma zona de reparo para escolher quais tipos de trator são aceitos. Visível apenas no menu de construção, a menos que você ative a opção Mostrar vagas de estacionamento (Ctrl Direito + P)." />
-		<text name="tc_repairZoneHarvester_function" text="Requer Sistema Avançado de Danos. Os clientes trazem suas colheitadeiras autopropelidas (colheitadeiras, colhedoras de forragem e beterraba) aqui para reparo ou manutenção, de frente para a seta, com uma oferta de serviço na sua Caixa de Entrada. Posicione-se em uma zona de reparo para escolher quais tipos de trator são aceitos. Visível apenas no menu de construção, a menos que você ative a opção Mostrar vagas de estacionamento (Ctrl Direito + P)." />
-		<text name="tc_repairZone_activate" text="Definir filtro de zona de reparo" />
-		<text name="tc_repairZone_dialogTitle" text="Zona de reparo" />
+		<text name="tc_zone_name" text="Vaga de Estacionamento ou Zona de Reparo"/>
+		<text name="tc_zone_function" text="Marca um estacionamento para máquinas que voltam de trabalhos ou uma zona de reparo para as dos clientes (com Advanced Damage System). Clique para colocar. Para redimensionar quando quiser, clique em um lado, mova-o e clique de novo. Dentro dela, pressione Shift+R para escolher o uso. As máquinas seguem a seta."/>
+		<text name="tc_zone_role_vehicle" text="Estacionamento de veículos"/>
+		<text name="tc_zone_role_implement" text="Estacionamento de implementos"/>
+		<text name="tc_zone_role_harvester" text="Estacionamento de colheitadeiras"/>
+		<text name="tc_zone_role_repairVehicle" text="Reparo de tratores"/>
+		<text name="tc_zone_role_repairHarvester" text="Reparo de colheitadeiras"/>
+		<text name="tc_zone_currentRole" text="Uso atual: %s"/>
+		<text name="tc_zone_changeRoleKey" text="Pressione %s para mudar o uso"/>
+		<text name="tc_zone_roleInfo_vehicle" text="Tratores, carregadeiras e outros veículos ficam estacionados aqui ao voltar de um trabalho."/>
+		<text name="tc_zone_roleInfo_implement" text="Implementos e reboques ficam estacionados aqui ao voltar de um trabalho."/>
+		<text name="tc_zone_roleInfo_harvester" text="As colheitadeiras ficam estacionadas aqui ao voltar de um trabalho."/>
+		<text name="tc_zone_roleInfo_repairVehicle" text="Os clientes trazem seus tratores aqui para um reparo ou revisão. Cada um vem com uma oferta na sua caixa de entrada."/>
+		<text name="tc_zone_roleInfo_repairHarvester" text="Os clientes trazem suas colheitadeiras aqui para um reparo ou revisão. Cada uma vem com uma oferta na sua caixa de entrada."/>
+		<text name="tc_zone_changeRole" text="Mudar uso"/>
+		<text name="tc_zone_fits" text="Cabe"/>
+		<text name="tc_zone_tooBig" text="Grande demais"/>
+		<text name="tc_zone_activate" text="Configurar vaga ou zona de reparo"/>
+		<text name="tc_zone_moveSide" text="Mover lado"/>
+		<text name="tc_zone_putDown" text="Soltar lado"/>
+		<text name="tc_zone_refused_size" text="Uma zona não pode ter esse tamanho."/>
+		<text name="tc_zone_refused_land" text="Nem todo esse terreno é seu."/>
+		<text name="tc_zone_refused_inUse" text="Há uma máquina de cliente no caminho ou a caminho daqui."/>
+		<text name="tc_repairZone_nothingFits" text="Nenhuma máquina de cliente cabe aqui. Aumente a zona."/>
+		<text name="tc_zone_size" text="%.1f x %.1f m"/>
 		<text name="tc_repairZone_dialogHint_vehicle" text="Os clientes trazem apenas os tipos de trator que você selecionar. Nenhum trator selecionado aceita qualquer um que se encaixe." />
 		<text name="tc_repairZone_dialogHint_harvester" text="Os clientes só trazem os tipos de colheitadeira que você selecionar. Qualquer colheitadeira que não estiver selecionada será usada." />
 		<text name="tc_repairZone_takesAny_vehicle" text="Qualquer trator" />
@@ -1945,7 +1950,6 @@
 		<text name="tc_claims_cause_tampering" text="Peças retiradas ou trocadas enquanto estava em reparo" />
 		<text name="tc_drivers_customerVehicle" text="%s é uma máquina de um cliente em reparo, portanto, os ajudantes de IA, AutoDrive, Courseplay e Follow Me não podem dirigi-la." />
 		<text name="tc_drivers_customerVehicleDialog" text="Esta é uma máquina de um cliente em reparo, portanto, os ajudantes de IA, AutoDrive, Courseplay e Follow Me não podem dirigi-la." />
-		<text name="tc_parkingSlotImplement_function" text="Marca uma vaga de estacionamento para implementos e reboques que retornam de trabalhos contratados, voltada para a seta. Os veículos entram nas vagas de estacionamento de veículos. Posicione-se em uma vaga colocada para escolher o que ela ocupa. Visível apenas no menu de construção, a menos que você ative a opção Mostrar vagas de estacionamento (Ctrl Direito + P)." />
 		<text name="tc_parking_slotsShown" text="Exibir vagas de estacionamento e pontos de parada" />
 		<text name="tc_parking_slotsHidden" text="Ocultar vagas de estacionamento e pontos de parada" />
 		<text name="tc_vergeGuide_shown" text="Linha de roçada visível" />
@@ -1974,8 +1978,6 @@
 		<text name="tc_seatSetup_remove" text="Remover banco" />
 		<text name="tc_seatSetup_next" text="Próximo banco" />
 		<text name="tc_seatSetup_lookHint" text="Mantenha o botão direito do rato para olhar à volta" />
-		<text name="tc_parkingSlot_activate" text="Definir filtro de vagas de estacionamento" />
-		<text name="tc_parkingSlot_dialogTitle" text="Filtro de vagas de estacionamento" />
 		<text name="tc_parkingSlot_dialogHeading" text="Ocupa: %s" />
 		<text name="tc_parkingSlot_dialogHint_vehicle" text="Marque categorias ou máquinas para reservar esta vaga para elas. Elas virão primeiro para cá e, se esta estiver cheia, irão para uma vaga de veículo não filtrada. Não marque nada para ocupar qualquer veículo." />
 		<text name="tc_parkingSlot_dialogHint_implement" text="Marque categorias ou máquinas para reservar esta vaga para elas. Elas virão primeiro para cá e, se esta estiver cheia, irão para uma vaga de implemento não filtrada. Não marque nada para ocupar qualquer implemento." />
@@ -2021,9 +2023,7 @@
 		<text name="tc_yardCentre_notYard" text="Esta área agrícola não é um pátio de agricultor. Defina-a como tal a partir do mapa primeiro" />
 		<text name="tc_yardCentre_taken" text="Este pátio já possui um marcador central" />
 		<text name="tc_yardBay_name" text="Baía de Máquinas do Pátio" />
-		<text name="tc_yardBay_function" text="Onde as máquinas e reboques de um fazendeiro saem em seu pátio, à frente de qualquer outro lugar, voltados para a direção da seta. Grande o suficiente para uma máquina com seu implemento. Coloque quantos quiser, em um pátio que nenhum jogador possua (somente host ou administrador). Visível apenas no menu de construção, a menos que você ative a opção Mostrar vagas de estacionamento (Ctrl Direito + P)." />
-		<text name="tc_yardBaySmall_name" text="Baía para Máquinas de Jardim (Pequena)" />
-		<text name="tc_yardBaySmall_function" text="Uma baía menor para máquinas de jardim, ideal para terrenos compactos: espaço para um reboque ou um trator. As máquinas e reboques do agricultor saem em uma baía livre à frente de qualquer outro lugar, apontando na direção da seta. Coloque quantas quiser, inteiramente em um terreno que nenhum jogador possua (somente o anfitrião ou administrador). Visível apenas no menu de construção, a menos que você ative a opção Mostrar vagas de estacionamento (Ctrl Direito + P)." />
+		<text name="tc_yardBay_function" text="Onde as máquinas e reboques de um agricultor aparecem no pátio dele, no sentido da seta. Coloque quantas quiser, inteiras em um pátio sem dono jogador (só anfitrião ou admin). Para redimensionar, clique em um lado, mova-o e clique de novo." />
 		<text name="tc_yardBay_noPermission" text="Somente o anfitrião ou um administrador pode colocar uma baía para máquinas de jardim." />
 		<text name="tc_yardBay_owned" text="Um jogador possui este terreno: não é um pátio de agricultor" />
 		<text name="tc_yardBay_notYard" text="Esta área agrícola não é um pátio de agricultor. Defina-a como tal a partir do mapa primeiro" />
@@ -3129,13 +3129,13 @@
 		<text name="tc_help_association_3" text="Cobrança gratuita de faturas em atraso, com maiores chances de recuperação do dinheiro do que um advogado. A filiação ou o cancelamento da filiação recalculam o preço para o restante do ano." />
 		<text name="tc_help_cat_yard" text="Seu pátio" />
 		<text name="tc_help_parking_title" text="Vagas de estacionamento" />
-		<text name="tc_help_parking_1" text="As máquinas que retornam de um trabalho são estacionadas em vagas que você coloca na separador Empreiteiro do menu de construção. As vagas para veículos acomodam tratores, carregadeiras e máquinas autopropelidas; as vagas para implementos acomodam implementos e reboques; as vagas para colheitadeiras acomodam colheitadeiras. Elas vêm em três tamanhos, além de uma extra grande para colheitadeiras ou implementos e uma extra longa para implementos longos, e ficam voltadas para a seta. As máquinas que já estão no pátio podem ser estacionadas de uma só vez com a opção Estacionar tudo na visualização Veículos do Diário de Bordo: qualquer máquina livre que ainda não esteja em uma vaga, desengatada, cada uma em uma vaga do seu tipo. Os contrapesos permanecem em suas respectivas máquinas e são estacionados com elas. Quando um trabalhador leva um trator para um trabalho, qualquer coisa nele que não seja usada no trabalho (uma carregadeira frontal, por exemplo) é removida e estacionada se houver uma vaga livre, ou deixada onde estava, caso contrário; um contrapeso permanece a menos que o trabalho precise do seu engate." />
+		<text name="tc_help_parking_1" text="As máquinas que retornam de um trabalho são estacionadas em vagas que você coloca na separador Empreiteiro do menu de construção. As vagas para veículos acomodam tratores, carregadeiras e máquinas autopropelidas; as vagas para implementos acomodam implementos e reboques; as vagas para colheitadeiras acomodam colheitadeiras. Há um só item para todas, e para as zonas de reparo: clique para colocá-lo, depois em um lado e de novo onde você o quer. Ele recebe tantas máquinas quantas couberem, viradas para a seta. As máquinas que já estão no pátio podem ser estacionadas de uma só vez com a opção Estacionar tudo na visualização Veículos do Diário de Bordo: qualquer máquina livre que ainda não esteja em uma vaga, desengatada, cada uma em uma vaga do seu tipo. Os contrapesos permanecem em suas respectivas máquinas e são estacionados com elas. Quando um trabalhador leva um trator para um trabalho, qualquer coisa nele que não seja usada no trabalho (uma carregadeira frontal, por exemplo) é removida e estacionada se houver uma vaga livre, ou deixada onde estava, caso contrário; um contrapeso permanece a menos que o trabalho precise do seu engate." />
 		<text name="tc_help_parking_2_title" text="Escolhendo onde estacionar" />
-		<text name="tc_help_parking_2" text="Posicione-se em um espaço reservado e pressione Shift+R (no controle, atribua-a em Controles) para reservá-lo para determinados tipos de máquinas ou máquinas específicas. Elas irão primeiro para esse espaço e, quando o espaço reservado estiver cheio, serão movidas para um espaço não filtrado do mesmo tipo." />
+		<text name="tc_help_parking_2" text="Posicione-se em um espaço reservado e pressione Shift+R (no controle, atribua-a em Controles) para reservá-lo para determinados tipos de máquinas ou máquinas específicas. Elas irão primeiro para esse espaço e, quando o espaço reservado estiver cheio, serão movidas para um espaço não filtrado do mesmo tipo. O uso atual, no topo, define para que serve: veículos, implementos, colheitadeiras ou reparos. Abaixo dela, cada uma das suas máquinas mostra se cabe." />
 		<text name="tc_help_parking_3_title" text="Sem espaço" />
 		<text name="tc_help_parking_3" text="Uma máquina sem espaço livre do mesmo tipo aguarda, e a Caixa de Entrada oferece a opção de enviá-la para a loja. Coloque mais espaços, limpe os que você já tem ou envie-a." />
 		<text name="tc_help_parking_4_title" text="Visualizando-as" />
-		<text name="tc_help_parking_4" text="Os espaços só são visíveis no menu de construção, a menos que você ative a opção &quot;Mostrar espaços de estacionamento&quot; nas configurações ou pressione Ctrl+P (tecla direita)." />
+		<text name="tc_help_parking_4" text="Os espaços só são visíveis no menu de construção, a menos que você ative a opção &quot;Mostrar espaços de estacionamento&quot; nas configurações ou pressione Ctrl+P (tecla direita). Linhas acima do chão os delimitam: veículos em azul, implementos em verde, colheitadeiras em laranja, zonas de reparo em vermelho e pontos de parada em branco." />
 		<text name="tc_help_spots_title" text="Lugares para ficar em pé e assentos" />
 		<text name="tc_help_spots_1" text="Funcionários ociosos aguardam no pátio em lugares para ficar em pé ou em assentos (uma cadeira de madeira, cadeira de balanço ou poltrona, escolhida no momento da colocação), na separador Empreiteiro do menu de construção. Cada um está voltado para a sua seta." />
 		<text name="tc_help_spots_2_title" text="Reservando um para alguém" />
@@ -3188,7 +3188,7 @@
 		<text name="tc_help_farmerYards_title" text="Quintais dos agricultores" />
 		<text name="tc_help_farmerYards_1" text="Explorações agrícolas no mapa que nenhum jogador possui são quintais de agricultores, delimitados a partir de seus edifícios. Durante o dia, um agricultor fica parado em seu pátio. Os seus estábulos têm animais, que vê quando está perto da quinta (a definição Mostrar animais dos agricultores NPC desliga-os). De vez em quando um agricultor pede-te para venderes o que os seus animais produzem: algumas paletes à espera no pátio, para levar a um ponto de venda no teu próprio reboque plataforma." />
 		<text name="tc_help_farmerYards_2_title" text="Definindo um pátio" />
-		<text name="tc_help_farmerYards_2" text="O anfitrião ou um administrador pode marcar uma área agrícola como propriedade rural ou descartá-la, a partir da caixa correspondente no mapa do jogo. Um Marcador Central do Pátio (menu de construção) define onde realmente fica o centro do pátio. Baias para Máquinas no Pátio (dois tamanhos) marcam onde as máquinas e reboques do agricultor devem sair: uma máquina entra em uma baia livre onde caiba antes de qualquer outro lugar, então coloque-as onde você possa passar com um trator." />
+		<text name="tc_help_farmerYards_2" text="O anfitrião ou um administrador pode marcar uma área agrícola como propriedade rural ou descartá-la, a partir da caixa correspondente no mapa do jogo. Um Marcador Central do Pátio (menu de construção) define onde realmente fica o centro do pátio. Baias para Máquinas no Pátio (redimensionáveis pelos lados) marcam onde as máquinas e reboques do agricultor devem sair: uma máquina entra em uma baia livre onde caiba antes de qualquer outro lugar, então coloque-as onde você possa passar com um trator." />
 		<text name="tc_help_farmerYards_3_title" text="Decorando-o" />
 		<text name="tc_help_farmerYards_3" text="Os espaços para ficar em pé e os assentos colocados no pátio de um agricultor são exclusivos para aquele agricultor (somente para o anfitrião ou administrador)." />
 		<text name="tc_help_farmerYards_4_title" text="Conversar com um agricultor" />
@@ -3279,7 +3279,7 @@
 		<text name="tc_help_workshopTrades_4_title" text="Trabalhadores descuidados" />
 		<text name="tc_help_workshopTrades_4" text="Um trabalhador descuidado ou pouco qualificado pode causar avarias nas máquinas que retira. Uma máquina que necessite de manutenção não será retirada por um trabalhador até que seja reparada, e uma avaria que interrompa o funcionamento da máquina de um trabalhador suspende o seu trabalho até que seja reparada. Assim que for reparada, o trabalhador dá-lhe um minuto para terminar e guardar as suas ferramentas antes de continuar." />
 		<text name="tc_help_repairContracts_title" text="Zonas de reparo e orçamentos" />
-		<text name="tc_help_repairContracts_1" text="Coloque zonas de reparo a partir do menu de construção (uma, três ou seis baias para tratores ou uma baia para colheitadeiras). Os clientes trazem suas máquinas para reparo ou manutenção, cada uma com uma oferta na Caixa de Entrada. Fique dentro dela e pressione Shift+R para escolher que tipos de máquina ela aceita." />
+		<text name="tc_help_repairContracts_1" text="Coloque uma zona pelo menu de construção, fique dentro dela e pressione Shift+R para torná-la uma zona de reparo, de tratores ou colheitadeiras, e escolher que tipos de máquina ela aceita. Os clientes trazem suas máquinas para reparo ou manutenção, cada uma com uma oferta na Caixa de Entrada. Quanto maior a zona, mais cabem ao mesmo tempo." />
 		<text name="tc_help_repairContracts_2_title" text="Inspecionar primeiro" />
 		<text name="tc_help_repairContracts_2" text="Inspecione a máquina (uma caixa de ferramentas serve, ou leve-a para a oficina) para descobrir o problema. Nada mais pode ser feito até que um preço seja acordado. A separador Oficina lista cada defeito, as maneiras de consertá-lo, se seu kit cobre o problema e seu plano mais barato." />
 		<text name="tc_help_repairContracts_3_title" text="Orçamento" />

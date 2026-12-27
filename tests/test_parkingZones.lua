@@ -52,7 +52,6 @@ local function addZone(world, def)
     }
     if def.zoneType ~= nil then
         data.zoneType = def.zoneType
-        data.bays = 1
         placeable[PlaceableTCRepairZone.KEY] = data
     else
         data.slotType = def.slotType or PlaceableTCParkingSlot.SLOT_TYPE.VEHICLE
