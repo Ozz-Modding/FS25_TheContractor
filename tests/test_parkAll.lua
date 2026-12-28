@@ -17,7 +17,10 @@ local function setup()
     world.unhitched = {}
     world.hiddenAny = false
     TCParking = {
-        findSpot = function()
+        findSpot = function(_, _, _, _, ignorePlayers)
+            if world.playerInWay then
+                return ignorePlayers and 0 or nil
+            end
             if world.freeSpots > 0 then
                 world.freeSpots = world.freeSpots - 1
                 return 0, 0, 0, 0
@@ -299,4 +302,113 @@ test("park all joins a quiet run and the farm's told about the lot", function()
     assertEquals(#world.placed, 2)
     assertEquals(toldKeys(world), "tc_parking_parkAllParked")
     assertEquals(world.told[1].arg, "2")
+end)
+
+-- Park now, on one slot ----------------------------------------------------------
+
+local function addSlot(world, farmId)
+    PlaceableTCParkingSlot = { isSlot = function(object) return object ~= nil and object.isSlot == true end }
+    local slot = { isSlot = true, getOwnerFarmId = function() return farmId or 1 end }
+    world:register(slot)
+    TCParking.getMoveRank = function(vehicle)
+        return not vehicle.inSlot and vehicle.rank or nil
+    end
+    return slot
+end
+
+test("park now takes what the slot does, those meant for it first", function()
+    local world, parking = setup()
+    world.freeSpots = 2
+    local slot = addSlot(world)
+    addMachine(world, { name = "Not for it" })
+    local big = addMachine(world, { name = "Big", length = 10 })
+    local named = addMachine(world, { name = "Named", length = 3 })
+    local small = addMachine(world, { name = "Small", length = 4 })
+    big.rank, named.rank, small.rank = 3, 1, 3
+
+    assertEquals(parking:parkSlot(1, slot), 3)
+    runAll(parking)
+
+    assertEquals(table.concat(world.placed, ","), table.concat({ named.id, big.id }, ","))
+    assertEquals(toldKeys(world), "tc_parking_parkAllParked", "what's left over isn't told")
+    assertEquals(world.told[1].arg, "2")
+    assertEquals(#parking.slotRuns, 0)
+end)
+
+test("park now says when there's no room or nothing to park", function()
+    local world, parking = setup()
+    local slot = addSlot(world)
+    assertEquals(parking:parkSlot(1, slot), 0)
+    assertEquals(toldKeys(world), "tc_parking_slotNothing")
+
+    world.told = {}
+    addMachine(world, { name = "Tractor" }).rank = 3
+    assertEquals(parking:parkSlot(1, slot), 1)
+    runAll(parking)
+    assertEquals(toldKeys(world), "tc_parking_slotFull")
+end)
+
+test("park now asks whoever's in the way to step out, once, and parks when they have", function()
+    local world, parking = setup()
+    world.freeSpots = 10
+    local slot = addSlot(world)
+    addMachine(world, { name = "Tractor" }).rank = 3
+    local asked = {}
+    local connection = { sendEvent = function(_, event) table.insert(asked, event.textKey) end }
+    world.playerInWay = true
+    parking:parkSlot(1, slot, connection)
+    runAll(parking)
+    assertEquals(table.concat(asked, ","), "tc_parking_slotStepOut")
+    assertEquals(#world.placed, 0)
+
+    world.playerInWay = false
+    for _ = 1, TheContractorParking.SLOT_RETRY_MS / TheContractorParking.PARK_ALL_INTERVAL_MS do
+        parking:update(TheContractorParking.PARK_ALL_INTERVAL_MS)
+    end
+    assertEquals(#world.placed, 1, "within one retry")
+    assertEquals(toldKeys(world), "tc_parking_parkAllParked")
+end)
+
+test("park now asks nobody to move when they're not in the way", function()
+    local world, parking = setup()
+    world.freeSpots = 10
+    local slot = addSlot(world)
+    addMachine(world, { name = "Tractor" }).rank = 3
+    local asked = 0
+    parking:parkSlot(1, slot, { sendEvent = function() asked = asked + 1 end })
+    runAll(parking)
+    assertEquals(#world.placed, 1)
+    assertEquals(asked, 0)
+end)
+
+test("park now gives up quietly on someone who won't step out", function()
+    local world, parking = setup()
+    world.freeSpots = 10
+    local slot = addSlot(world)
+    addMachine(world, { name = "Tractor" }).rank = 3
+    world.playerInWay = true
+    parking:parkSlot(1, slot)
+    for _ = 1, 4 do
+        runAll(parking)
+    end
+    assertEquals(#parking.slotRuns, 0)
+    world.playerInWay = false
+    runAll(parking)
+    assertEquals(#world.placed, 0)
+    assertEquals(#world.told, 0)
+end)
+
+test("park now is for the farm's own slot, and stops if it's sold", function()
+    local world, parking = setup()
+    world.freeSpots = 10
+    addMachine(world, { name = "Tractor" }).rank = 3
+    assertEquals(parking:parkSlot(1, addSlot(world, 2)), 0)
+    assertEquals(parking:parkSlot(1, nil), 0)
+
+    local slot = addSlot(world)
+    assertEquals(parking:parkSlot(1, slot), 1)
+    slot.isDeleted = true
+    runAll(parking)
+    assertEquals(#world.placed, 0)
+    assertEquals(#parking.slotRuns, 0)
 end)

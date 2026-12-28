@@ -430,7 +430,7 @@ local function openDialog(zone)
     local function element()
         return { setText = function(self, text) self.text = text end, setVisible = function(self, on) self.visible = on end,
             setDisabled = function(self, disabled) self.disabled = disabled end, setPosition = function() end,
-            setSize = function() end, reloadData = function() end,
+            setSize = function() end, invalidateLayout = function() end, reloadData = function() end,
             setSelectedIndex = function(self, index) dialog:onListSelectionChanged(self, 1, index) end }
     end
     MessageDialog = { new = function(_, mt) return setmetatable({}, mt) end, onOpen = function() end }
@@ -445,7 +445,7 @@ local function openDialog(zone)
     g_pixelSizeScaledY = 1
     dialog = TCParkingSlotDialog.new()
     for _, id in ipairs({ "titleText", "headingText", "hintText", "emptyText", "roleList", "choiceBox", "choiceList",
-        "toggleButton", "saveButton", "clearButton", "frame" }) do
+        "toggleButton", "saveButton", "clearButton", "parkButton", "parkSeparator", "buttonBox", "frame" }) do
         dialog[id] = element()
     end
     dialog.fullHeight = 800
@@ -482,6 +482,33 @@ test("the dialog's first button changes the use while that's highlighted, and ti
     assertEquals(#world.sent[1].filter.categories + #world.sent[1].filter.vehicleIds, 1)
 end)
 
+test("Park now saves what's changed before it parks, and isn't for a repair zone", function()
+    setup()
+    dofile("src/events/TCParkSlotEvent.lua")
+    local zone = addZone(0, 0)
+    local dialog = openDialog(zone)
+    assertTrue(dialog.parkButton.visible)
+    dialog:onClickPark()
+    assertEquals(#world.sent, 1, "nothing changed, so nothing saved")
+    assertEquals(world.sent[1].slotId, zone.id)
+
+    world.sent = {}
+    dialog = openDialog(zone)
+    dialog:onClickOk()
+    dialog:onClickPark()
+    assertEquals(#world.sent, 2)
+    assertEquals(world.sent[1].role, "implement")
+    assertEquals(world.sent[2].slotId, zone.id)
+
+    world.sent = {}
+    dialog.role = PlaceableTCZone.ROLES[#PlaceableTCZone.ROLES]
+    assertTrue(PlaceableTCZone.isRepairRole(dialog.role))
+    dialog:refresh()
+    assertTrue(dialog.parkButton.disabled)
+    dialog:onClickPark()
+    assertEquals(#world.sent, 0)
+end)
+
 test("without a use to set, the dialog's only the list", function()
     setup()
     local zone = addZone(0, 0)
@@ -495,6 +522,7 @@ test("without a use to set, the dialog's only the list", function()
     assertEquals(dialog:getNumberOfItemsInSection(dialog.roleList, 1), 0)
     assertTrue(not dialog.isOnRole)
     assertTrue(dialog.toggleButton.disabled)
+    assertEquals(dialog.parkButton.visible, false)
 end)
 
 -- Yard machine bays, sized the same way (183) ---------------------------------

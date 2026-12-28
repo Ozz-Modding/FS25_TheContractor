@@ -2126,6 +2126,7 @@
 		<text name="tc_parkingSlot_untick" text="Zrušit zaškrtnutí" />
 		<text name="tc_parkingSlot_save" text="Uložit" />
 		<text name="tc_parkingSlot_clear" text="Vymazat vše" />
+		<text name="tc_parkingSlot_parkNow" text="Zaparkovat" />
 		<text name="tc_standingSpot_name" text="Místo k parkování" />
 		<text name="tc_standingSpot_function" text="Místo, kde může stát jeden z vašich zaměstnanců, když nemá nic na sobě, čelem k šipce. Postavte se k určenému místu a vyberte si, kdo tam bude stát. Umístěno na dvoře, který nevlastní žádný hráč (pouze hostitel nebo administrátor), je místo pro farmáře na dvoře. Za deště, sněhu nebo krupobití se používají pouze ti, kteří jsou uvnitř. Viditelné pouze v nabídce výstavby, pokud nezapnete Zobrazit parkovací místa (pravý Ctrl+P)." />
 		<text name="tc_standingSpot_activate" text="Vyberte, kdo zde bude stát" />
@@ -2188,6 +2189,9 @@
 		<text name="tc_parking_parkAllParked" text="Zaparkované stroje: %s" />
 		<text name="tc_parking_parkAllNoRoom" text="Pro %s není volné parkovací místo, takže zůstaly tam, kde jsou. Umístěte vhodné parkovací místo pro vozidlo, nářadí nebo sklízecí stroj, nebo jedno uvolněte." />
 		<text name="tc_parking_parkAllNothing" text="Není co parkovat: každý volný stroj je již na parkovacím místě." />
+		<text name="tc_parking_slotStepOut" text="Odejděte z parkovacího místa a stroje se na něj zaparkují." />
+		<text name="tc_parking_slotFull" text="Nic nezaparkováno: na tomto místě není prostor pro žádný z vašich volných strojů." />
+		<text name="tc_parking_slotNothing" text="Není co parkovat: žádný volný stroj na toto místo nepatří, nebo už jsou stroje zaparkované." />
 		<text name="tc_allocation_unavailable" text="Nedostupné" />
 		<text name="tc_dispatch_noAttachPoint" text="Nepodařilo se zapřáhnout %s s %s - žádný kompatibilní volný připojovací bod." />
 		<text name="tc_allocation_selectEquipmentButton" text="Vyberte vybavení" />
@@ -3273,7 +3277,7 @@
 		<text name="tc_help_parking_title" text="Parkovací místa" />
 		<text name="tc_help_parking_1" text="Stroje vracející se z práce se parkují na parkovacích místech, která umístíte na kartě Dodavatel v nabídce stavby. Místa pro vozidla pojmou traktory, nakladače a samojízdné stroje; místa pro nářadí pojmou nářadí a přívěsy; místa pro sklízeče pojmou sklízeče. Pro všechna, i pro opravné zóny, je jeden objekt: kliknutím ho umístíte, pak klikněte na stranu a znovu tam, kde ji chcete mít. Pojme tolik strojů, kolik se vejde, ve směru šipky. Stroje, které jsou již na dvoře, lze najednou zaparkovat pomocí možnosti Zaparkovat vše v pohledu Vozidla v deníku: cokoli volného, co ještě není na žádném místě, odpojeného, každé na svém místě. Zátěžová závaží zůstávají na stroji a jsou s ním zaparkována. Když pracovník vezme traktor na práci, cokoli na něm, co práce nepoužívá (například čelní nakladač), se odmontuje a zaparkuje, pokud je volné místo, nebo se ponechá tam, kde stálo, pokud ne; závaží zůstává na místě, pokud práce nepotřebuje jeho zavěšení." />
 		<text name="tc_help_parking_2_title" text="Výběr místa pro parkování" />
-		<text name="tc_help_parking_2" text="Postavte se do umístěného slotu a stiskněte Shift+R (na gamepadu si ji nastavte v Ovládání), abyste si ho ponechali pro určité typy strojů nebo konkrétní stroje. Nejprve se přesunou tam a po zaplnění do nefiltrovaného slotu stejného typu. Současný účel nahoře určuje, k čemu slouží: vozidla, nářadí, sklízeče nebo opravy. Pod ním je u každého vašeho stroje vidět, zda se vejde." />
+		<text name="tc_help_parking_2" text="Postavte se do umístěného slotu a stiskněte Shift+R (na gamepadu si ji nastavte v Ovládání), abyste si ho ponechali pro určité typy strojů nebo konkrétní stroje. Nejprve se přesunou tam a po zaplnění do nefiltrovaného slotu stejného typu. Současný účel nahoře určuje, k čemu slouží: vozidla, nářadí, sklízeče nebo opravy. Pod ním je u každého vašeho stroje vidět, zda se vejde. Zaparkovat uloží nastavení místa a hned ho zaplní vhodnými volnými stroji. Pokud k tomu budete vyzváni, ustupte z cesty." />
 		<text name="tc_help_parking_3_title" text="Není místo" />
 		<text name="tc_help_parking_3" text="Stroj bez volného slotu čeká a schránka vám nabídne, že ho odešle do dílny. Umístěte další sloty, vyčistěte ty, které máte, nebo ho odešlete." />
 		<text name="tc_help_parking_4_title" text="Jak je vidět" />

@@ -2126,6 +2126,7 @@
 		<text name="tc_parkingSlot_untick" text="Debifați" />
 		<text name="tc_parkingSlot_save" text="Salvați" />
 		<text name="tc_parkingSlot_clear" text="Ștergeți tot" />
+		<text name="tc_parkingSlot_parkNow" text="Parcați acum" />
 		<text name="tc_standingSpot_name" text="Loc de parcare" />
 		<text name="tc_standingSpot_function" text="Undeva unde să stea unul dintre angajații tăi când nu are nimic pe el, cu fața spre săgeată. Stați lângă un loc plasat pentru a alege cine stă acolo. Plasat într-o curte pe care niciun jucător nu o deține (doar gazdă sau administrator), este pentru fermierul curții. În ploaie, zăpadă sau grindină sunt folosite doar cele din interior. Vizibil doar în meniul de construcții, cu excepția cazului în care activați Afișare locuri de parcare (Ctrl dreapta+P)." />
 		<text name="tc_standingSpot_activate" text="Alegeți cine stă aici" />
@@ -2188,6 +2189,9 @@
 		<text name="tc_parking_parkAllParked" text="Mașini parcate: %s" />
 		<text name="tc_parking_parkAllNoRoom" text="Nu există loc de parcare liber pentru %s, deci au fost lăsate unde sunt. Plasați un loc de parcare potrivit pentru vehicul, implement sau combină de recoltat sau eliberați unul." />
 		<text name="tc_parking_parkAllNothing" text="Nimic de parcat: fiecare mașină liberă este deja într-un loc de parcare." />
+		<text name="tc_parking_slotStepOut" text="Ieșiți din locul de parcare și utilajele vor fi parcate acolo." />
+		<text name="tc_parking_slotFull" text="Nimic parcat: în acest loc nu încape niciunul dintre utilajele dvs. libere." />
+		<text name="tc_parking_slotNothing" text="Nimic de parcat aici: niciun utilaj liber nu aparține acestui loc sau sunt deja parcate." />
 		<text name="tc_allocation_unavailable" text="Indisponibil" />
 		<text name="tc_dispatch_noAttachPoint" text="Nu s-a putut cupla %s la %s - nu există un punct de atașare liber compatibil." />
 		<text name="tc_allocation_selectEquipmentButton" text="Selectați echipamentul" />
@@ -3273,7 +3277,7 @@
 		<text name="tc_help_parking_title" text="Locuri de parcare" />
 		<text name="tc_help_parking_1" text="Utilajele care se întorc de la o lucrare sunt parcate în sloturile de parcare pe care le plasați din fila Antreprenor din meniul Construcții. Sloturile pentru vehicule acceptă tractoare, încărcătoare și mașini autopropulsate; sloturile pentru unelte acceptă unelte și remorci; sloturile pentru combine de recoltat acceptă combine de recoltat. Există un singur obiect pentru toate, și pentru zonele de reparații: faceți clic pentru a-l plasa, apoi pe o latură și din nou acolo unde o doriți. Primește câte utilaje încap, în direcția săgeții. Utilajele care sunt deja în curte pot fi parcate simultan cu opțiunea „Parcare totală” în vizualizarea Vehicule din Jurnalul de bord: orice este liber și nu este încă într-un slot, necuplat, fiecare într-un slot de felul său. Greutățile de balast rămân pe mașina lor și sunt parcate odată cu aceasta. Când un muncitor scoate un tractor la o lucrare, orice lucru de pe acesta pe care lucrarea nu îl folosește (de exemplu, un încărcător frontal) este scos și parcat dacă există un slot liber sau lăsat unde era dacă nu; o greutate rămâne pe ea, cu excepția cazului în care lucrarea are nevoie de cuplare." />
 		<text name="tc_help_parking_2_title" text="Alegerea locului de parcare" />
-		<text name="tc_help_parking_2" text="Stați într-un slot plasat și apăsați Shift+R (pe gamepad, atribuiți-o în Comenzi) pentru a-l păstra pentru anumite tipuri de mașini sau anumite mașini. Acestea merg mai întâi acolo și, atunci când este plin, într-un slot nefiltrat de același tip. Rolul actual, sus, stabilește la ce folosește: vehicule, unelte, combine sau reparații. Sub ea, fiecare utilaj al dvs. arată dacă încape." />
+		<text name="tc_help_parking_2" text="Stați într-un slot plasat și apăsați Shift+R (pe gamepad, atribuiți-o în Comenzi) pentru a-l păstra pentru anumite tipuri de mașini sau anumite mașini. Acestea merg mai întâi acolo și, atunci când este plin, într-un slot nefiltrat de același tip. Rolul actual, sus, stabilește la ce folosește: vehicule, unelte, combine sau reparații. Sub ea, fiecare utilaj al dvs. arată dacă încape. Parcați acum salvează locul și îl umple imediat cu utilajele libere pe care le acceptă. Dați-vă la o parte dacă vi se cere." />
 		<text name="tc_help_parking_3_title" text="Nu există loc" />
 		<text name="tc_help_parking_3" text="O mașină fără slot liber de acest fel așteaptă, iar Inbox-ul se oferă să o trimită la atelier. Plasați mai multe sloturi, goliți-le pe cele existente sau trimiteți-o." />
 		<text name="tc_help_parking_4_title" text="Vizualizarea lor" />

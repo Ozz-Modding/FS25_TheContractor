@@ -204,3 +204,55 @@ test("a filter streams by object id", function()
     assertEquals("TRACTORSS,TRAILERS", table.concat(filter.categories, ","))
     assertEquals("3,7", table.concat(filter.vehicleIds, ","))
 end)
+
+-- Park now's pick: what the slot takes, unless it's in one meant for it as
+-- much already.
+test("a machine is moved to a slot only when that's meant more for it than where it is", function()
+    setup()
+    local slot = addSlot(1, 0)
+    local other = addSlot(1, 10)
+    local tractor = addMachine("TRACTORSS")
+    local trailer = addMachine("TRAILERS")
+    tractor.rootNode = { x = 50, z = 50 }
+    assertEquals(TCParking.getMoveRank(tractor, slot, 1), TCParking.RANK.ANY)
+    assertEquals(TCParking.getMoveRank(trailer, slot, 1), nil, "wrong kind of slot")
+
+    tractor.rootNode = { x = 12, z = 4 }
+    assertEquals(TCParking.getMoveRank(tractor, slot, 1), nil, "as good where it is")
+    setFilter(slot, {}, { tractor })
+    assertEquals(TCParking.getMoveRank(tractor, slot, 1), TCParking.RANK.VEHICLE)
+    setFilter(other, {}, { tractor })
+    assertEquals(TCParking.getMoveRank(tractor, slot, 1), nil, "named there too")
+
+    tractor.rootNode = { x = 2, z = 4 }
+    assertEquals(TCParking.getMoveRank(tractor, slot, 1), nil, "already here")
+    setFilter(slot, { "TRACTORSL" })
+    tractor.rootNode = { x = 50, z = 50 }
+    assertEquals(TCParking.getMoveRank(tractor, slot, 1), nil, "filtered out")
+end)
+
+test("a spot in one slot is never found in another", function()
+    setup()
+    local first, second = addSlot(1, 0), addSlot(1, 10)
+    local tractor = addMachine("TRACTORSS")
+    assertNear(TCParking.findSpot(tractor, 1, false, second), 12, 0.0001)
+    fill(10)
+    assertEquals(TCParking.findSpot(tractor, 1, false, second), nil)
+    assertNear(TCParking.findSpot(tractor, 1, false, first), 2, 0.0001)
+end)
+
+test("someone on foot blocks a spot unless they're left out of it", function()
+    setup()
+    local slot = addSlot(1, 0)
+    local tractor = addMachine("TRACTORSS")
+    overlapBox = function(x, y, z, rx, ry, rz, ex, ey, ez, callback, target, mask)
+        if math.floor(mask / CollisionFlag.PLAYER) % 2 == 1 then
+            target[callback](target, {})
+        end
+    end
+    g_currentMission.nodeToObject = {}
+    g_currentMission.players = {}
+    function g_currentMission:getNodeObject() return {} end
+    assertEquals(TCParking.findSpot(tractor, 1, false, slot), nil)
+    assertNear(TCParking.findSpot(tractor, 1, false, slot, true), 2, 0.0001)
+end)

@@ -79,6 +79,8 @@ function TheContractorParking.new()
     -- in order), parked (names), noRoom (names) }.
     self.parkAllByFarm = {}
     self.parkAllAccumulatedMs = 0
+    -- Server only, not saved. Park now runs, see parkSlot.
+    self.slotRuns = {}
     -- Server, from a save until resolveSavedVehicles.
     self.savedEntries = nil
 
@@ -562,6 +564,48 @@ function TheContractorParking.isParkable(vehicle, farmId)
     return not TheContractorParking.isChainBusy(vehicle)
 end
 
+-- The object ids of the farm's machines a run should try: those getRank gives
+-- a number for, lowest first, then biggest first.
+local function getCandidates(farmId, getRank)
+    local candidates = {}
+    for _, vehicle in ipairs(g_currentMission.vehicleSystem.vehicles) do
+        local rank = TheContractorParking.isParkable(vehicle, farmId) and getRank(vehicle) or nil
+        if rank ~= nil then
+            local size = vehicle.size or {}
+            table.insert(candidates, { id = NetworkUtil.getObjectId(vehicle), rank = rank,
+                area = (size.width or 0) * (size.length or 0) })
+        end
+    end
+    table.sort(candidates, function(a, b)
+        if a.rank ~= b.rank then
+            return a.rank < b.rank
+        elseif a.area ~= b.area then
+            return a.area > b.area
+        end
+        return a.id < b.id
+    end)
+
+    local vehicleIds = {}
+    for _, candidate in ipairs(candidates) do
+        table.insert(vehicleIds, candidate.id)
+    end
+    return vehicleIds
+end
+
+-- Unhitches the vehicle and puts it down in a free spot, in onlySlot if
+-- given. Returns whether there was one.
+local function parkVehicle(vehicle, farmId, onlySlot)
+    local x, y, z, rotY = TCParking.findSpot(vehicle, farmId, false, onlySlot)
+    if x == nil then
+        return false
+    end
+    TCJobSiteSetup.unhitchVehicles({ NetworkUtil.getObjectId(vehicle) })
+    TCParking.placeVehicle(vehicle, x, y, z, rotY)
+    -- In sight, so it folds where it's put down (TCFolding).
+    TCFolding.foldForParking(vehicle)
+    return true
+end
+
 -- Server: starts a run for the farm (none if one's going, unless it's a
 -- dispatch's quiet one, which it joins). Returns how many machines it'll
 -- try.
@@ -571,31 +615,16 @@ function TheContractorParking:parkAll(farmId)
         return 0
     end
 
-    local candidates = {}
-    for _, vehicle in ipairs(g_currentMission.vehicleSystem.vehicles) do
-        if TheContractorParking.isParkable(vehicle, farmId) and not TCParking.isParked(vehicle, farmId) then
-            local size = vehicle.size or {}
-            table.insert(candidates, { id = NetworkUtil.getObjectId(vehicle), area = (size.width or 0) * (size.length or 0) })
-        end
-    end
-    if #candidates == 0 then
+    local vehicleIds = getCandidates(farmId, function(vehicle)
+        return not TCParking.isParked(vehicle, farmId) and 1 or nil
+    end)
+    if #vehicleIds == 0 then
         if run ~= nil then
             run.isQuiet = false
         else
             self:notify(farmId, "tc_parking_parkAllNothing", "", true)
         end
         return 0
-    end
-    table.sort(candidates, function(a, b)
-        if a.area ~= b.area then
-            return a.area > b.area
-        end
-        return a.id < b.id
-    end)
-
-    local vehicleIds = {}
-    for _, candidate in ipairs(candidates) do
-        table.insert(vehicleIds, candidate.id)
     end
     local count = self:parkMachines(farmId, vehicleIds, false)
     TCLog.info("TheContractor: farm %d parking all, %d machines to try", farmId, count)
@@ -634,7 +663,7 @@ function TheContractorParking:parkMachines(farmId, vehicleIds, isQuiet)
 end
 
 function TheContractorParking:updateParkAll(dt)
-    if next(self.parkAllByFarm) == nil then
+    if next(self.parkAllByFarm) == nil and #self.slotRuns == 0 then
         self.parkAllAccumulatedMs = 0
         return
     end
@@ -644,6 +673,11 @@ function TheContractorParking:updateParkAll(dt)
     end
     self.parkAllAccumulatedMs = 0
 
+    -- One machine a pass, so a slot's run waits for these.
+    if next(self.parkAllByFarm) == nil then
+        self:updateSlotRuns()
+        return
+    end
     local finished = {}
     for farmId, run in pairs(self.parkAllByFarm) do
         if self:parkAllStep(farmId, run) then
@@ -665,12 +699,7 @@ function TheContractorParking:parkAllStep(farmId, run)
     end
     local vehicle = getVehicle(vehicleId)
     if vehicle ~= nil and TheContractorParking.isParkable(vehicle, farmId) and not TCParking.isParked(vehicle, farmId) then
-        local x, y, z, rotY = TCParking.findSpot(vehicle, farmId)
-        if x ~= nil then
-            TCJobSiteSetup.unhitchVehicles({ vehicleId })
-            TCParking.placeVehicle(vehicle, x, y, z, rotY)
-            -- In sight, so it folds where it's put down (TCFolding).
-            TCFolding.foldForParking(vehicle)
+        if parkVehicle(vehicle, farmId) then
             table.insert(run.parked, vehicle:getFullName())
             TCLog.info("TheContractor: farm %d parked '%s' (park all)", farmId, vehicle:getFullName())
         else
@@ -697,6 +726,114 @@ function TheContractorParking:finishParkAll(farmId)
         self:notify(farmId, "tc_parking_parkAllNoRoom", table.concat(run.noRoom, ", "))
     elseif #run.parked == 0 then
         self:notify(farmId, "tc_parking_parkAllNothing", "", true)
+    end
+end
+
+-- Park now -------------------------------------------------------------------
+-- The zone set-up dialog's button (TCParkSlotEvent): park all for one slot,
+-- one machine a pass, those named in its filter first. Whoever asked is
+-- probably standing in it. If they're all that's in a machine's way they're
+-- asked to step out, and it's tried again every SLOT_RETRY_MS until they
+-- have, or given up on after SLOT_WAIT_MS. Server only, not saved.
+
+TheContractorParking.SLOT_RETRY_MS = 1000
+TheContractorParking.SLOT_WAIT_MS = 30000
+
+-- Server: starts a run for the slot, in place of any it has. Returns how
+-- many machines it'll try. connection is the asker's, to ask them to step
+-- out.
+function TheContractorParking:parkSlot(farmId, slot, connection)
+    if not g_currentMission:getIsServer() or not PlaceableTCParkingSlot.isSlot(slot) or slot.isDeleted or
+        slot:getOwnerFarmId() ~= farmId then
+        return 0
+    end
+    local vehicleIds = getCandidates(farmId, function(vehicle)
+        return TCParking.getMoveRank(vehicle, slot, farmId)
+    end)
+    for index = #self.slotRuns, 1, -1 do
+        if self.slotRuns[index].slot == slot then
+            table.remove(self.slotRuns, index)
+        end
+    end
+    if #vehicleIds == 0 then
+        self:notify(farmId, "tc_parking_slotNothing", "", true)
+        return 0
+    end
+    table.insert(self.slotRuns, { farmId = farmId, slot = slot, vehicleIds = vehicleIds, parked = 0,
+        isFull = false, connection = connection, retryMs = 0, waitedMs = 0 })
+    TCLog.info("TheContractor: farm %d parking in one slot, %d machines to try", farmId, #vehicleIds)
+    return #vehicleIds
+end
+
+-- One machine a pass over all the runs, past those waiting to try again.
+function TheContractorParking:updateSlotRuns()
+    local kept = {}
+    local finished = {}
+    local hasStepped = false
+    for _, run in ipairs(self.slotRuns) do
+        local isGone = not PlaceableTCParkingSlot.isSlot(run.slot) or run.slot.isDeleted or run.slot.markedForDeletion
+        if not isGone then
+            local isDone = false
+            if run.retryMs > 0 then
+                run.retryMs = run.retryMs - TheContractorParking.PARK_ALL_INTERVAL_MS
+            end
+            if run.retryMs <= 0 and not hasStepped then
+                hasStepped = true
+                isDone = self:slotRunStep(run)
+            end
+            table.insert(isDone and finished or kept, run)
+        end
+    end
+    self.slotRuns = kept
+    for _, run in ipairs(finished) do
+        self:finishSlotRun(run)
+    end
+end
+
+-- Someone's in the way of the run's next machine: asks them to step out the
+-- first time, and has it tried again shortly. Returns whether to give up.
+function TheContractorParking:waitForSlot(run)
+    if run.waitedMs == 0 and run.connection ~= nil then
+        run.connection:sendEvent(TCParkingNoticeEvent.new(run.farmId, "tc_parking_slotStepOut", "", true))
+    end
+    run.hasGivenUp = run.waitedMs >= TheContractorParking.SLOT_WAIT_MS
+    run.retryMs = TheContractorParking.SLOT_RETRY_MS
+    run.waitedMs = run.waitedMs + TheContractorParking.SLOT_RETRY_MS
+    return run.hasGivenUp
+end
+
+-- Tries the run's next machine, as parkAllStep does. Returns whether the
+-- run's done.
+function TheContractorParking:slotRunStep(run)
+    local vehicleId = table.remove(run.vehicleIds, 1)
+    local vehicle = getVehicle(vehicleId)
+    if vehicle ~= nil and TheContractorParking.isParkable(vehicle, run.farmId) and
+        TCParking.getMoveRank(vehicle, run.slot, run.farmId) ~= nil then
+        if parkVehicle(vehicle, run.farmId, run.slot) then
+            run.parked = run.parked + 1
+            TCLog.info("TheContractor: farm %d parked '%s' (park now)", run.farmId, vehicle:getFullName())
+        elseif TCParking.findSpot(vehicle, run.farmId, false, run.slot, true) ~= nil then
+            table.insert(run.vehicleIds, 1, vehicleId)
+            return self:waitForSlot(run)
+        else
+            run.isFull = true
+        end
+    end
+    return #run.vehicleIds == 0
+end
+
+-- What didn't fit is only told when nothing did: a slot rarely holds
+-- everything it could take. One given up on with nothing parked says nothing.
+function TheContractorParking:finishSlotRun(run)
+    TCLog.info("TheContractor: farm %d park now done, %d parked", run.farmId, run.parked)
+    if run.parked > 0 then
+        self:notify(run.farmId, "tc_parking_parkAllParked", tostring(run.parked), true)
+    elseif run.hasGivenUp then
+        return
+    elseif run.isFull then
+        self:notify(run.farmId, "tc_parking_slotFull", "")
+    else
+        self:notify(run.farmId, "tc_parking_slotNothing", "", true)
     end
 end
 
@@ -748,6 +885,9 @@ function TheContractorParking:remapVehicle(oldId, newId)
     for _, run in pairs(self.parkAllByFarm) do
         TCVehicleIds.replaceInList(run.vehicleIds, oldId, newId)
     end
+    for _, run in ipairs(self.slotRuns) do
+        TCVehicleIds.replaceInList(run.vehicleIds, oldId, newId)
+    end
 end
 
 function TheContractorParking:forgetFarm(farmId)
@@ -768,6 +908,11 @@ function TheContractorParking:forgetFarm(farmId)
     end
     self.noticeByFarm[farmId] = nil
     self.parkAllByFarm[farmId] = nil
+    for index = #self.slotRuns, 1, -1 do
+        if self.slotRuns[index].farmId == farmId then
+            table.remove(self.slotRuns, index)
+        end
+    end
 end
 
 function TheContractorParking:loadFromXMLFile(xmlFile)

@@ -2126,6 +2126,7 @@
 		<text name="tc_parkingSlot_untick" text="Abwählen" />
 		<text name="tc_parkingSlot_save" text="Speichern" />
 		<text name="tc_parkingSlot_clear" text="Auswahl löschen" />
+		<text name="tc_parkingSlot_parkNow" text="Jetzt parken" />
 		<text name="tc_standingSpot_name" text="Aufenthaltsplatz" />
 		<text name="tc_standingSpot_function" text="Stehplatz in Pfeilrichtung für dienstfreies Personal. Betritt ihn, um Personen zuzuweisen. Auf einem Hof ohne Spielereigentümer ist er für dessen Landwirt bestimmt (Platzierung nur durch Host oder Admin). Bei Regen, Schnee und Hagel werden nur Innenplätze genutzt. Sichtbar im Baumenü oder mit Strg rechts + P." />
 		<text name="tc_standingSpot_activate" text="Person für diesen Platz wählen" />
@@ -2188,6 +2189,9 @@
 		<text name="tc_parking_parkAllParked" text="Geparkt: %s" />
 		<text name="tc_parking_parkAllNoRoom" text="Kein freier Stellplatz für %s. Die Maschinen bleiben vor Ort. Baue oder räume passende Fahrzeug-, Geräte- oder Erntemaschinenplätze." />
 		<text name="tc_parking_parkAllNothing" text="Alle freien Maschinen sind bereits geparkt." />
+		<text name="tc_parking_slotStepOut" text="Verlasse den Stellplatz, dann werden deine Maschinen dort geparkt." />
+		<text name="tc_parking_slotFull" text="Nichts geparkt: Auf diesem Stellplatz ist kein Raum für eine deiner freien Maschinen." />
+		<text name="tc_parking_slotNothing" text="Hier gibt es nichts zu parken: Keine freie Maschine gehört auf diesen Stellplatz, oder sie sind bereits geparkt." />
 		<text name="tc_allocation_unavailable" text="Nicht verfügbar" />
 		<text name="tc_dispatch_noAttachPoint" text="%s lässt sich nicht an %s kuppeln. Es fehlt ein freier passender Kupplungspunkt." />
 		<text name="tc_allocation_selectEquipmentButton" text="Ausrüstung auswählen" />
@@ -3273,7 +3277,7 @@
 		<text name="tc_help_parking_title" text="Stellplätze" />
 		<text name="tc_help_parking_1" text="Baue im Baumenü unter „Lohnunternehmen“ passende Stellplätze. Fahrzeugplätze sind für Traktoren, Lader und Selbstfahrer, Geräteplätze für Geräte und Anhänger, Erntemaschinenplätze für Erntemaschinen. Es gibt ein Objekt für alle, auch für Reparaturzonen: Klicke zum Platzieren, dann auf eine Seite und erneut dorthin, wo sie hin soll. Es passen so viele Maschinen hinein, wie Platz haben. Der Pfeil gibt die Parkrichtung an. „Alle einparken“ unter „Betriebsbuch“ → „Fahrzeuge“ parkt freie Maschinen einzeln und koppelt Geräte ab. Ballastgewichte bleiben angebaut. Vor Auftragsbeginn legt das Personal unbenötigte Geräte wie Frontlader auf freien Plätzen oder direkt vor Ort ab. Gewichte bleiben angebaut, solange ihre Kupplung nicht benötigt wird." />
 		<text name="tc_help_parking_2_title" text="Stellplatz zuweisen" />
-		<text name="tc_help_parking_2" text="Betritt den Platz und drücke Umschalt+R (am Gamepad in der Steuerung belegen). Reserviere ihn für Kategorien oder einzelne Maschinen. Diese bevorzugen ihn und weichen bei Belegung auf einen ungefilterten Platz derselben Art aus. „Aktueller Zweck“ ganz oben legt fest, wofür er ist: Fahrzeuge, Geräte, Erntemaschinen oder Reparaturen. Darunter siehst du bei jeder deiner Maschinen, ob sie passt." />
+		<text name="tc_help_parking_2" text="Betritt den Platz und drücke Umschalt+R (am Gamepad in der Steuerung belegen). Reserviere ihn für Kategorien oder einzelne Maschinen. Diese bevorzugen ihn und weichen bei Belegung auf einen ungefilterten Platz derselben Art aus. „Aktueller Zweck“ ganz oben legt fest, wofür er ist: Fahrzeuge, Geräte, Erntemaschinen oder Reparaturen. Darunter siehst du bei jeder deiner Maschinen, ob sie passt. „Jetzt parken“ speichert den Platz und füllt ihn sofort mit passenden freien Maschinen. Geh aus dem Weg, wenn du dazu aufgefordert wirst." />
 		<text name="tc_help_parking_3_title" text="Kein Platz" />
 		<text name="tc_help_parking_3" text="Ohne freien passenden Stellplatz wartet die Maschine. Im Posteingang kannst du sie zum Händler schicken. Alternativ baust du Plätze oder räumst vorhandene frei." />
 		<text name="tc_help_parking_4_title" text="Markierungen anzeigen" />

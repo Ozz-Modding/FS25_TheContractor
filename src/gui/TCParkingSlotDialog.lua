@@ -17,6 +17,9 @@
 -- one, and the list is what that role can take. What's ticked is kept while
 -- going round them, and only what's in the list is saved. Without a role the
 -- block's hidden, and the list moves up into its place.
+--
+-- An adapter with parkNow gets the Park now button, which saves what's
+-- ticked and then parks. canParkNow says which roles it's for.
 
 TCParkingSlotDialog = {}
 local TCParkingSlotDialog_mt = Class(TCParkingSlotDialog, MessageDialog)
@@ -90,6 +93,9 @@ function TCParkingSlotDialog:onGuiSetupFinished()
     self.toggleButton = self:getDescendantById("toggleButton")
     self.saveButton = self:getDescendantById("saveButton")
     self.clearButton = self:getDescendantById("clearButton")
+    self.parkButton = self:getDescendantById("parkButton")
+    self.parkSeparator = self:getDescendantById("parkSeparator")
+    self.buttonBox = self:getDescendantById("buttonBox")
     for _, list in ipairs({ self.roleList, self.choiceList }) do
         list:setDataSource(self)
         list:setDelegate(self)
@@ -130,6 +136,11 @@ function TCParkingSlotDialog:layOut()
     self.roleList:setVisible(hasRole)
     self.choiceBox:setPosition(nil, offset)
     self.frame:setSize(nil, self.fullHeight - offset)
+
+    local hasParkNow = self.adapter.parkNow ~= nil
+    self.parkButton:setVisible(hasParkNow)
+    self.parkSeparator:setVisible(hasParkNow)
+    self.buttonBox:invalidateLayout()
 end
 
 function TCParkingSlotDialog:getHighlightedList()
@@ -238,6 +249,11 @@ function TCParkingSlotDialog:refresh()
     self:refreshToggle()
     self.saveButton:setDisabled(not self.isChanged)
     self.clearButton:setDisabled(not self:hasTicked())
+    self.parkButton:setDisabled(not self:canParkNow())
+end
+
+function TCParkingSlotDialog:canParkNow()
+    return self.adapter.parkNow ~= nil and self.adapter.canParkNow(self.role)
 end
 
 function TCParkingSlotDialog:refreshToggle()
@@ -352,10 +368,24 @@ function TCParkingSlotDialog:onClickClear()
     self:refresh()
 end
 
-function TCParkingSlotDialog:onClickSave()
+function TCParkingSlotDialog:sendChanges()
     if self.isChanged and self.slot ~= nil then
         self.adapter.send(self.slot, self.farmId, self:getDraftFilter(), self.role)
     end
+end
+
+function TCParkingSlotDialog:onClickSave()
+    self:sendChanges()
+    self:close()
+end
+
+-- Saved first, so the server parks by what's on screen.
+function TCParkingSlotDialog:onClickPark()
+    if self.slot == nil or not self:canParkNow() then
+        return
+    end
+    self:sendChanges()
+    self.adapter.parkNow(self.slot, self.farmId)
     self:close()
 end
 

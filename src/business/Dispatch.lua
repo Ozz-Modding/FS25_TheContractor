@@ -65,8 +65,8 @@ TheContractorDispatch.FILL_GRACE_MS = 60000
 -- - a two-worker haulage job (035) travels at its slower half's pace.
 -- 026: 30 in-game minutes for the slowest worker down to 10 for the
 -- fastest, a bit under Cooldown's buffer since that also covers unloading
--- and cleaning down. Trimmed by 20% since (24 down to 8).
-TheContractorDispatch.TRANSPORT_MAX_MINUTES = 24
+-- and cleaning down. Trimmed since (19 down to 8).
+TheContractorDispatch.TRANSPORT_MAX_MINUTES = 19
 TheContractorDispatch.TRANSPORT_MIN_MINUTES = 8
 
 -- A factor with `road = true` is time on the road, which a trip to the

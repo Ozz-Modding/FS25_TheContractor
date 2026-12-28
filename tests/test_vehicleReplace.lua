@@ -147,6 +147,7 @@ local function setupHolders(combineId, headerId)
         queue = { { vehicleId = combineId, farmId = 1, batchId = 1 } },
         entryByVehicleId = {},
         parkAllByFarm = { [1] = { vehicleIds = { headerId, combineId } } },
+        slotRuns = { { vehicleIds = { headerId, combineId } } },
     })
     tc.Parking.entryByVehicleId[combineId] = tc.Parking.queue[1]
     tc.RandomEvents = make("TheContractorRandomEvents", {
@@ -314,6 +315,7 @@ test("the reset combine stays on its harvest job, and everything else holding it
     assertEquals(tc.Parking.queue[1].vehicleId, 50, "parking queue")
     assertTrue(tc.Parking.entryByVehicleId[50] == tc.Parking.queue[1], "parking lookup")
     assertEquals(tc.Parking.parkAllByFarm[1].vehicleIds[2], 50, "park all run")
+    assertEquals(tc.Parking.slotRuns[1].vehicleIds[2], 50, "park now run")
     local filter = slot[PlaceableTCParkingSlot.KEY].filter
     assertTrue(filter.vehicleSet[50] and filter.vehicleSet[1] == nil, "slot filter")
     assertEquals(filter.categories[1], "TRACTORSL", "slot filter categories kept")

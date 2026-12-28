@@ -5,7 +5,7 @@
 -- the farm's own machines (TCParkingSlotFilter), a repair zone the
 -- categories of the customers' machines that fit in it
 -- (TheContractorRepairContracts:getCategoryChoices). Saving sends
--- TCZoneEvent.
+-- TCZoneEvent, and Park now saves, then sends TCParkSlotEvent.
 
 TCZoneSetup = {}
 
@@ -133,5 +133,11 @@ TCZoneSetup.ADAPTER = {
     send = function(zone, farmId, filter, role)
         g_client:getServerConnection():sendEvent(TCZoneEvent.newSetup(NetworkUtil.getObjectId(zone), farmId, role,
             filter))
+    end,
+    canParkNow = function(role)
+        return not PlaceableTCZone.isRepairRole(role)
+    end,
+    parkNow = function(zone, farmId)
+        g_client:getServerConnection():sendEvent(TCParkSlotEvent.new(NetworkUtil.getObjectId(zone), farmId))
     end,
 }

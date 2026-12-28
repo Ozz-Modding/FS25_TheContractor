@@ -33,11 +33,11 @@ TheContractorCooldown_mt = Class(TheContractorCooldown)
 -- BUFFER_FACTORS - each entry is a function(job, worker) returning that
 -- factor's contribution in minutes (worker nil for a player-driven job),
 -- summed by getBufferDurationMs. Add new factors (distance home, equipment
--- count, ...) by appending to the list. 026: 30 in-game minutes for the
+-- count, ...) by appending to the list. 026: 25 in-game minutes for the
 -- slowest worker down to 10 for the fastest (or the player) - a bit over
--- Dispatch's trip out (24 down to 8), for the unloading. Washing is its
+-- Dispatch's trip out (19 down to 8), for the unloading. Washing is its
 -- own factor. Trimmed from 45/15, which with washing on top ran to 90+.
-TheContractorCooldown.MAX_BUFFER_MINUTES = 30
+TheContractorCooldown.MAX_BUFFER_MINUTES = 25
 TheContractorCooldown.MIN_BUFFER_MINUTES = 10
 
 -- A factor with `road = true` is time on the road, which a trip back from

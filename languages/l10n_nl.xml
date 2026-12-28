@@ -2126,6 +2126,7 @@
 		<text name="tc_parkingSlot_untick" text="Uitvinken" />
 		<text name="tc_parkingSlot_save" text="Opslaan" />
 		<text name="tc_parkingSlot_clear" text="Alles wissen" />
+		<text name="tc_parkingSlot_parkNow" text="Nu parkeren" />
 		<text name="tc_standingSpot_name" text="Staand" />
 		<text name="tc_standingSpot_function" text="Een plek waar een van je medewerkers kan staan als ze niets te doen hebben, met het gezicht naar de pijl. Ga bij een geplaatste plek staan om te kiezen wie daar staat. Als deze plek in een tuin staat die niet van een speler is (alleen voor de host of beheerder), is deze bedoeld voor de boer van de tuin. Bij regen, sneeuw of hagel worden alleen de binnenruimtes gebruikt. Alleen zichtbaar in het bouwmenu, tenzij je 'Parkeerplaatsen weergeven' inschakelt (Rechter Ctrl+P)." />
 		<text name="tc_standingSpot_activate" text="Kies wie hier staat" />
@@ -2188,6 +2189,9 @@
 		<text name="tc_parking_parkAllParked" text="Geparkeerde machines: %s" />
 		<text name="tc_parking_parkAllNoRoom" text="Geen vrije parkeerplaats voor %s, dus deze is blijven staan waar hij is. Plaats een parkeerplaats voor een voertuig, werktuig of oogstmachine naar wens, of maak er een vrij." />
 		<text name="tc_parking_parkAllNothing" text="Niets te parkeren: elke vrije machine staat al op een parkeerplaats." />
+		<text name="tc_parking_slotStepOut" text="Stap uit de parkeerplaats, dan worden je machines erop geparkeerd." />
+		<text name="tc_parking_slotFull" text="Niets geparkeerd: op deze plaats is geen ruimte voor een van je vrije machines." />
+		<text name="tc_parking_slotNothing" text="Hier valt niets te parkeren: geen vrije machine hoort op deze plaats, of ze zijn al geparkeerd." />
 		<text name="tc_allocation_unavailable" text="Niet beschikbaar" />
 		<text name="tc_dispatch_noAttachPoint" text="Kon %s niet aan %s koppelen - geen compatibel vrij aankoppelpunt." />
 		<text name="tc_allocation_selectEquipmentButton" text="Apparatuur selecteren" />
@@ -3273,7 +3277,7 @@
 		<text name="tc_help_parking_title" text="Parkeerplaatsen" />
 		<text name="tc_help_parking_1" text="Machines die terugkomen van een klus worden geparkeerd in parkeerplaatsen die u aanmaakt via het tabblad 'Aannemer' in het bouwmenu. Voertuigplaatsen zijn voor tractoren, laders en zelfrijdende machines; werktuigplaatsen zijn voor werktuigen en aanhangers; oogstmachineplaatsen zijn voor oogstmachines. Er is één object voor allemaal, ook voor reparatiezones: klik om het te plaatsen, klik dan op een zijde en nogmaals waar je die wilt hebben. Er passen zoveel machines in als er ruimte is, in de richting van de pijl. Machines die zich al op het terrein bevinden, kunnen in één keer worden geparkeerd met 'Alles parkeren' in het voertuigoverzicht van het logboek: alles wat vrij is en nog niet in een plaats staat, losgekoppeld, elk in een plaats van het juiste type. Ballastgewichten blijven aan de machine bevestigd en worden samen met de machine geparkeerd. Wanneer een werknemer een tractor meeneemt naar een klus, wordt alles wat niet nodig is voor de klus (bijvoorbeeld een voorlader) eraf gehaald en geparkeerd als er een vrije plaats is, of blijft het staan waar het stond als dat niet het geval is; een ballastgewicht blijft eraan zitten, tenzij de klus de koppeling nodig heeft." />
 		<text name="tc_help_parking_2_title" text="Kiezen welke apparaten waar parkeren" />
-		<text name="tc_help_parking_2" text="Ga in een geplaatste parkeerplaats staan en druk op Shift+R (met een controller: stel hem in bij Besturing) om deze te reserveren voor bepaalde soorten machines of specifieke machines. Deze gaan eerst naar die parkeerplaats en worden naar een ongefilterde parkeerplaats van hetzelfde type verplaatst wanneer deze vol is. Het huidige gebruik bovenaan bepaalt waarvoor de plaats is: voertuigen, werktuigen, oogstmachines of reparaties. Daaronder zie je bij elk van je machines of die past." />
+		<text name="tc_help_parking_2" text="Ga in een geplaatste parkeerplaats staan en druk op Shift+R (met een controller: stel hem in bij Besturing) om deze te reserveren voor bepaalde soorten machines of specifieke machines. Deze gaan eerst naar die parkeerplaats en worden naar een ongefilterde parkeerplaats van hetzelfde type verplaatst wanneer deze vol is. Het huidige gebruik bovenaan bepaalt waarvoor de plaats is: voertuigen, werktuigen, oogstmachines of reparaties. Daaronder zie je bij elk van je machines of die past. Nu parkeren slaat de plaats op en vult hem meteen met passende vrije machines. Ga opzij als daarom wordt gevraagd." />
 		<text name="tc_help_parking_3_title" text="Geen ruimte" />
 		<text name="tc_help_parking_3" text="Een machine zonder vrije parkeerplaats van dat type wacht en de inbox biedt aan om deze naar de werkplaats te sturen. Plaats meer parkeerplaatsen, maak de parkeerplaatsen die je hebt vrij of stuur de machine." />
 		<text name="tc_help_parking_4_title" text="Ze zien" />

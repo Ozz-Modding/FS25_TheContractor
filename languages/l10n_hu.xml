@@ -2126,6 +2126,7 @@
 		<text name="tc_parkingSlot_untick" text="Kijelölés eltávolítása" />
 		<text name="tc_parkingSlot_save" text="Mentés" />
 		<text name="tc_parkingSlot_clear" text="Összes törlése" />
+		<text name="tc_parkingSlot_parkNow" text="Parkolás most" />
 		<text name="tc_standingSpot_name" text="Állóhely" />
 		<text name="tc_standingSpot_function" text="Egy hely, ahol az egyik alkalmazottad állhat, amíg nincs rajta semmi, a nyíllal szemben. Állj egy elhelyezett helyre, hogy kiválaszd, ki álljon ott. Egy olyan udvaron helyezd el, amelyik nincs a játékos tulajdonában (csak a gazda vagy az admin), az udvar gazdájának van. Esőben, hóban vagy jégesőben csak a bent lévőket használják. Csak az építési menüben látható, kivéve, ha bekapcsolod a Parkolóhelyek mutatása funkciót (Jobb Ctrl+P)." />
 		<text name="tc_standingSpot_activate" text="Válaszd ki, hogy ki álljon itt" />
@@ -2188,6 +2189,9 @@
 		<text name="tc_parking_parkAllParked" text="Parkolóban lévő gépek: %s" />
 		<text name="tc_parking_parkAllNoRoom" text="Nincs szabad parkolóhely a %s számára, ezért ott hagytuk őket, ahol vannak. Helyezz el egy megfelelő jármű-, munkagép- vagy betakarítógép-parkolóhelyet, vagy üríts ki egyet." />
 		<text name="tc_parking_parkAllNothing" text="Nincs mit parkolni: minden szabad gép már van egy parkolóhelyen." />
+		<text name="tc_parking_slotStepOut" text="Lépj ki a parkolóhelyről, és a gépeid oda parkolnak." />
+		<text name="tc_parking_slotFull" text="Semmi sem parkolt le: ezen a helyen egyik szabad gépednek sincs elég hely." />
+		<text name="tc_parking_slotNothing" text="Itt nincs mit parkolni: egyik szabad gép sem tartozik erre a helyre, vagy már leparkoltak." />
 		<text name="tc_allocation_unavailable" text="Nem elérhető" />
 		<text name="tc_dispatch_noAttachPoint" text="Nem sikerült a %s-t a %s-höz csatlakoztatni - nincs kompatibilis szabad csatlakozási pont." />
 		<text name="tc_allocation_selectEquipmentButton" text="Eszköz kiválasztása" />
@@ -3273,7 +3277,7 @@
 		<text name="tc_help_parking_title" text="Parkolóhelyek" />
 		<text name="tc_help_parking_1" text="A munkából visszatérő gépeket a „Vállalkozó” fülön elhelyezett parkolóhelyeken lehet parkolni. A járműhelyek traktorokat, rakodókat és önjáró gépeket fogadnak; a munkagépek helyei munkagépeket és pótkocsikat; a betakarítógépek helyei betakarítógépeket. Mindegyikhez, a javítási zónákhoz is, egyetlen elem van: kattints az elhelyezéshez, majd egy oldalára, és újra oda, ahová szeretnéd. Annyi gép fér bele, amennyinek van hely, a nyíl irányába állva. A már az udvaron lévő gépeket egyszerre lehet leparkolni a Járművek nézetben található „Összes parkolás” funkcióval: bármi szabad, ami még nincs helyben, leválasztva, mindegyik a maga nemében lévő helyen. A ballasztsúlyok a gépen maradnak, és azzal együtt parkolnak. Amikor egy munkás kivisz egy traktort egy munkára, minden rajta lévő, a munkához nem használt tárgyat (például egy homlokrakodót) leveszik és leparkolják, ha van szabad hely, vagy ott hagyják, ahol volt, ha nincs; a súly rajta marad, kivéve, ha a munkához szükség van a vonóhorogra." />
 		<text name="tc_help_parking_2_title" text="Parkolóhelyek kiválasztása" />
-		<text name="tc_help_parking_2" text="Állj egy elhelyezett parkolóhelyre, és nyomd meg a Shift+R-t (kontrolleren a Vezérlésben állítsd be), hogy megtartsd azt bizonyos típusú vagy adott gépek számára. Először oda mennek, majd egy azonos típusú, szűretlen parkolóhelyre, amikor megtelik. A felül látható jelenlegi cél adja meg, mire való: járművek, munkagépek, betakarítógépek vagy javítás. Alatta minden gépednél látszik, hogy elfér-e." />
+		<text name="tc_help_parking_2" text="Állj egy elhelyezett parkolóhelyre, és nyomd meg a Shift+R-t (kontrolleren a Vezérlésben állítsd be), hogy megtartsd azt bizonyos típusú vagy adott gépek számára. Először oda mennek, majd egy azonos típusú, szűretlen parkolóhelyre, amikor megtelik. A felül látható jelenlegi cél adja meg, mire való: járművek, munkagépek, betakarítógépek vagy javítás. Alatta minden gépednél látszik, hogy elfér-e. A Parkolás most menti a helyet, és azonnal megtölti a megfelelő szabad gépekkel. Állj félre, ha erre kérnek." />
 		<text name="tc_help_parking_3_title" text="Nincs hely" />
 		<text name="tc_help_parking_3" text="Egy olyan gép várakozik, amelyiken nincs ilyen típusú szabad parkolóhely, és a Beérkezett üzenetek mappa felajánlja, hogy elküldi a műhelybe. Helyezz el további parkolóhelyeket, ürítsd ki a meglévőket, vagy küldd el." />
 		<text name="tc_help_parking_4_title" text="Látni őket" />

@@ -2126,6 +2126,7 @@
 		<text name="tc_parkingSlot_untick" text="Desmarcar" />
 		<text name="tc_parkingSlot_save" text="Guardar" />
 		<text name="tc_parkingSlot_clear" text="Borrar todo" />
+		<text name="tc_parkingSlot_parkNow" text="Aparcar ahora" />
 		<text name="tc_standingSpot_name" text="Lugar de pie" />
 		<text name="tc_standingSpot_function" text="Un lugar para que uno de tus empleados se pare sin ropa, mirando hacia la flecha. Colócate junto a un espacio asignado para elegir quién se coloca allí. Si se coloca en un patio que no pertenece a ningún jugador (solo para el anfitrión o el administrador), se asignará al granjero del patio. En caso de lluvia, nieve o granizo, solo se usarán los que estén dentro. Solo visible en el menú de construcción, a menos que actives la opción &quot;Mostrar plazas de aparcamiento&quot; (Ctrl derecho + P)." />
 		<text name="tc_standingSpot_activate" text="Elige quién se coloca aquí" />
@@ -2188,6 +2189,9 @@
 		<text name="tc_parking_parkAllParked" text="Máquinas estacionadas: %s" />
 		<text name="tc_parking_parkAllNoRoom" text="No hay espacio de estacionamiento libre para %s, por lo que se han dejado donde están. Coloque un espacio de estacionamiento para vehículos, implementos o cosechadoras según corresponda, o libere uno." />
 		<text name="tc_parking_parkAllNothing" text="No hay nada que estacionar: todas las máquinas libres ya están en un espacio de estacionamiento." />
+		<text name="tc_parking_slotStepOut" text="Sal de la plaza y tus máquinas se aparcarán en ella." />
+		<text name="tc_parking_slotFull" text="No se ha aparcado nada: en esta plaza no cabe ninguna de tus máquinas libres." />
+		<text name="tc_parking_slotNothing" text="No hay nada que aparcar aquí: ninguna máquina libre corresponde a esta plaza, o ya están aparcadas." />
 		<text name="tc_allocation_unavailable" text="No disponible" />
 		<text name="tc_dispatch_noAttachPoint" text="No se pudo enganchar %s a %s: no hay punto de enganche libre compatible." />
 		<text name="tc_allocation_selectEquipmentButton" text="Seleccionar equipo" />
@@ -3273,7 +3277,7 @@
 		<text name="tc_help_parking_title" text="Plazas de aparcamiento" />
 		<text name="tc_help_parking_1" text="Las máquinas que regresan de un trabajo se estacionan en las plazas de estacionamiento que se colocan desde la pestaña Contratista del menú de construcción. Las plazas para vehículos admiten tractores, cargadoras y máquinas autopropulsadas; las plazas para implementos admiten implementos y remolques; las plazas para cosechadoras admiten cosechadoras. Hay un solo elemento para todas, y para las zonas de reparación: haz clic para colocarlo, luego en un lado y otra vez donde lo quieras. Admite tantas máquinas como quepan, mirando hacia la flecha. Las máquinas que ya se encuentran en el patio se pueden estacionar a la vez con la opción Estacionar todo en la vista Vehículos del Libro de registro: cualquier máquina libre que aún no esté en una plaza, sin enganchar, se estaciona en una plaza de su tipo. Los contrapesos permanecen en la máquina y se estacionan con ella. Cuando un trabajador lleva un tractor a un trabajo, cualquier equipo que no se utilice (por ejemplo, una cargadora frontal) se retira y se estaciona si hay una plaza libre, o se deja donde estaba si no la hay; un contrapeso permanece a menos que el trabajo necesite su enganche." />
 		<text name="tc_help_parking_2_title" text="Elegir dónde aparcar" />
-		<text name="tc_help_parking_2" text="Colócate en una ranura asignada y pulsa Mayús+R (con mando, asígnala en Controles) para reservarla para ciertos tipos de máquinas o máquinas específicas. Se irá primero a esa ranura y, cuando esté llena, a una ranura sin filtrar del mismo tipo. El uso actual, arriba, fija para qué sirve: vehículos, implementos, cosechadoras o reparaciones. Debajo, cada una de tus máquinas indica si cabe." />
+		<text name="tc_help_parking_2" text="Colócate en una ranura asignada y pulsa Mayús+R (con mando, asígnala en Controles) para reservarla para ciertos tipos de máquinas o máquinas específicas. Se irá primero a esa ranura y, cuando esté llena, a una ranura sin filtrar del mismo tipo. El uso actual, arriba, fija para qué sirve: vehículos, implementos, cosechadoras o reparaciones. Debajo, cada una de tus máquinas indica si cabe. Aparcar ahora guarda la plaza y la llena enseguida con las máquinas libres que admite. Apártate si se te pide." />
 		<text name="tc_help_parking_3_title" text="Sin espacio" />
 		<text name="tc_help_parking_3" text="Una máquina sin ranuras libres de su tipo espera, y la bandeja de entrada ofrece enviarla a la tienda. Coloca más ranuras, libera las que tengas o envíala." />
 		<text name="tc_help_parking_4_title" text="Verlas" />

@@ -2126,6 +2126,7 @@
 		<text name="tc_parkingSlot_untick" text="Desmarcar" />
 		<text name="tc_parkingSlot_save" text="Salvar" />
 		<text name="tc_parkingSlot_clear" text="Limpar tudo" />
+		<text name="tc_parkingSlot_parkNow" text="Estacionar já" />
 		<text name="tc_standingSpot_name" text="Ponto de parada" />
 		<text name="tc_standingSpot_function" text="Local para um dos seus funcionários ficar em pé sem roupa, virado para a seta. Posicione-se perto de um local marcado para escolher quem ficará ali. Se estiver em um pátio que nenhum jogador possui (apenas o anfitrião ou administrador), este local é para o agricultor do pátio. Em caso de chuva, neve ou granizo, apenas os locais internos são utilizados. Visível apenas no menu de construção, a menos que você ative a opção &quot;Mostrar vagas de estacionamento&quot; (Ctrl+P com a tecla direita pressionada)." />
 		<text name="tc_standingSpot_activate" text="Escolha quem ficará aqui" />
@@ -2188,6 +2189,9 @@
 		<text name="tc_parking_parkAllParked" text="Máquinas estacionadas: %s" />
 		<text name="tc_parking_parkAllNoRoom" text="Não há vaga livre para %s, então elas foram deixadas onde estão. Posicione um veículo, implemento ou colheitadeira em uma vaga adequada ou libere uma." />
 		<text name="tc_parking_parkAllNothing" text="Nada para estacionar: todas as máquinas livres já estão em uma vaga." />
+		<text name="tc_parking_slotStepOut" text="Saia da vaga e suas máquinas serão estacionadas nela." />
+		<text name="tc_parking_slotFull" text="Nada estacionado: não há espaço nesta vaga para nenhuma das suas máquinas livres." />
+		<text name="tc_parking_slotNothing" text="Nada para estacionar aqui: nenhuma máquina livre pertence a esta vaga, ou elas já estão estacionadas." />
 		<text name="tc_allocation_unavailable" text="Indisponível" />
 		<text name="tc_dispatch_noAttachPoint" text="Não foi possível engatar %s em %s - nenhum ponto de engate livre compatível." />
 		<text name="tc_allocation_selectEquipmentButton" text="Selecionar Equipamento" />
@@ -3273,7 +3277,7 @@
 		<text name="tc_help_parking_title" text="Vagas de estacionamento" />
 		<text name="tc_help_parking_1" text="As máquinas que retornam de um trabalho são estacionadas em vagas que você coloca na separador Empreiteiro do menu de construção. As vagas para veículos acomodam tratores, carregadeiras e máquinas autopropelidas; as vagas para implementos acomodam implementos e reboques; as vagas para colheitadeiras acomodam colheitadeiras. Há um só item para todas, e para as zonas de reparo: clique para colocá-lo, depois em um lado e de novo onde você o quer. Ele recebe tantas máquinas quantas couberem, viradas para a seta. As máquinas que já estão no pátio podem ser estacionadas de uma só vez com a opção Estacionar tudo na visualização Veículos do Diário de Bordo: qualquer máquina livre que ainda não esteja em uma vaga, desengatada, cada uma em uma vaga do seu tipo. Os contrapesos permanecem em suas respectivas máquinas e são estacionados com elas. Quando um trabalhador leva um trator para um trabalho, qualquer coisa nele que não seja usada no trabalho (uma carregadeira frontal, por exemplo) é removida e estacionada se houver uma vaga livre, ou deixada onde estava, caso contrário; um contrapeso permanece a menos que o trabalho precise do seu engate." />
 		<text name="tc_help_parking_2_title" text="Escolhendo onde estacionar" />
-		<text name="tc_help_parking_2" text="Posicione-se em um espaço reservado e pressione Shift+R (no controle, atribua-a em Controles) para reservá-lo para determinados tipos de máquinas ou máquinas específicas. Elas irão primeiro para esse espaço e, quando o espaço reservado estiver cheio, serão movidas para um espaço não filtrado do mesmo tipo. O uso atual, no topo, define para que serve: veículos, implementos, colheitadeiras ou reparos. Abaixo dela, cada uma das suas máquinas mostra se cabe." />
+		<text name="tc_help_parking_2" text="Posicione-se em um espaço reservado e pressione Shift+R (no controle, atribua-a em Controles) para reservá-lo para determinados tipos de máquinas ou máquinas específicas. Elas irão primeiro para esse espaço e, quando o espaço reservado estiver cheio, serão movidas para um espaço não filtrado do mesmo tipo. O uso atual, no topo, define para que serve: veículos, implementos, colheitadeiras ou reparos. Abaixo dela, cada uma das suas máquinas mostra se cabe. Estacionar já salva a vaga e a preenche na hora com as máquinas livres que ela aceita. Saia do caminho se for solicitado." />
 		<text name="tc_help_parking_3_title" text="Sem espaço" />
 		<text name="tc_help_parking_3" text="Uma máquina sem espaço livre do mesmo tipo aguarda, e a Caixa de Entrada oferece a opção de enviá-la para a loja. Coloque mais espaços, limpe os que você já tem ou envie-a." />
 		<text name="tc_help_parking_4_title" text="Visualizando-as" />

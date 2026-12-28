@@ -2126,6 +2126,7 @@
 		<text name="tc_parkingSlot_untick" text="Avmarkera" />
 		<text name="tc_parkingSlot_save" text="Spara" />
 		<text name="tc_parkingSlot_clear" text="Rensa alla" />
+		<text name="tc_parkingSlot_parkNow" text="Parkera nu" />
 		<text name="tc_standingSpot_name" text="Ståplats" />
 		<text name="tc_standingSpot_function" text="Någonstans där en av dina anställda kan stå medan de inte har något på sig, vänd mot pilen. Stå vid en placerad plats för att välja vem som står där. Placerad på en gård som ingen spelare äger (endast värd eller administratör), är den istället för gårdens bonde. Vid regn, snö eller hagel används endast de som är inomhus. Endast synliga i byggmenyn, om du inte aktiverar Visa parkeringsplatser (Höger Ctrl+P)." />
 		<text name="tc_standingSpot_activate" text="Välj vem som står här" />
@@ -2188,6 +2189,9 @@
 		<text name="tc_parking_parkAllParked" text="Maskiner parkerade: %s" />
 		<text name="tc_parking_parkAllNoRoom" text="Ingen ledig parkeringsplats för %s, så de har lämnats där de är. Placera en parkeringsplats för fordon, redskap eller skördare som passar, eller frigör en." />
 		<text name="tc_parking_parkAllNothing" text="Ingenting att parkera: varje ledig maskin finns redan i en parkeringsplats." />
+		<text name="tc_parking_slotStepOut" text="Gå ut ur platsen så parkeras dina maskiner där." />
+		<text name="tc_parking_slotFull" text="Inget parkerat: det finns inte plats här för någon av dina lediga maskiner." />
+		<text name="tc_parking_slotNothing" text="Inget att parkera här: ingen av dina lediga maskiner hör hemma på platsen, eller så är de redan parkerade." />
 		<text name="tc_allocation_unavailable" text="Ej tillgänglig" />
 		<text name="tc_dispatch_noAttachPoint" text="Kunde inte koppla %s till %s - ingen kompatibel ledig fästpunkt." />
 		<text name="tc_allocation_selectEquipmentButton" text="Välj utrustning" />
@@ -3273,7 +3277,7 @@
 		<text name="tc_help_parking_title" text="Parkeringsplatser" />
 		<text name="tc_help_parking_1" text="Maskiner som kommer tillbaka från ett jobb parkeras i parkeringsplatser som du placerar från fliken Entreprenör i byggmenyn. Fordonsplatser tar traktorer, lastare och självgående maskiner; redskapsplatser tar redskap och släpvagnar; skördarplatser tar skördare. Det finns ett objekt för alla, även reparationszoner: klicka för att placera det, klicka sedan på en sida och igen där du vill ha den. Det tar så många maskiner som får plats, i pilens riktning. Maskiner som redan finns på gården kan parkeras samtidigt med Parkera alla i loggbokens fordonsvy: allt ledigt som ännu inte finns i en plats, frånkopplat, var och en i en plats av sitt slag. Ballastvikter stannar kvar på maskinen och parkeras med den. När en arbetare tar ut en traktor på ett jobb tas allt på den som jobbet inte använder (t.ex. en frontlastare) av och parkeras om det finns en ledig plats, eller lämnas där det stod om inte; en vikt stannar kvar om inte jobbet behöver sin koppling." />
 		<text name="tc_help_parking_2_title" text="Välja vad som parkeras var" />
-		<text name="tc_help_parking_2" text="Stå i en placerad plats och tryck på Skift+R (på handkontroll: tilldela den under Kontroller) för att spara den för vissa typer av maskiner eller specifika maskiner. De går dit först, och till en ofiltrerad plats av samma typ när den är full. Nuvarande syfte högst upp bestämmer vad platsen är till för: fordon, redskap, skördare eller reparationer. Under den visar var och en av dina maskiner om den får plats." />
+		<text name="tc_help_parking_2" text="Stå i en placerad plats och tryck på Skift+R (på handkontroll: tilldela den under Kontroller) för att spara den för vissa typer av maskiner eller specifika maskiner. De går dit först, och till en ofiltrerad plats av samma typ när den är full. Nuvarande syfte högst upp bestämmer vad platsen är till för: fordon, redskap, skördare eller reparationer. Under den visar var och en av dina maskiner om den får plats. Parkera nu sparar platsen och fyller den direkt med lediga maskiner som den tar. Flytta dig om du blir ombedd." />
 		<text name="tc_help_parking_3_title" text="Inget utrymme" />
 		<text name="tc_help_parking_3" text="En maskin utan någon ledig plats av sitt slag väntar, och inkorgen erbjuder sig att skicka den till butiken istället. Placera fler platser, rensa de du har eller skicka den." />
 		<text name="tc_help_parking_4_title" text="Se dem" />

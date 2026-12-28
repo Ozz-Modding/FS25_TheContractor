@@ -56,13 +56,15 @@
             </GuiElement>
         </GuiElement>
 
-        <BoxLayout profile="fs25_dialogButtonBox">
+        <BoxLayout profile="fs25_dialogButtonBox" id="buttonBox">
             <Button profile="buttonOK" text="$l10n_tc_parkingSlot_tick" onClick="onClickOk" id="toggleButton"/>
             <Bitmap profile="fs25_dialogButtonBoxSeparator"/>
             <Button profile="buttonActivate" text="$l10n_tc_parkingSlot_save" onClick="onClickSave" id="saveButton"/>
             <Bitmap profile="fs25_dialogButtonBoxSeparator"/>
             <Button profile="buttonExtra1" text="$l10n_tc_parkingSlot_clear" onClick="onClickClear" id="clearButton"/>
             <Bitmap profile="fs25_dialogButtonBoxSeparator"/>
+            <Button profile="tc_buttonExtra2" text="$l10n_tc_parkingSlot_parkNow" onClick="onClickPark" id="parkButton"/>
+            <Bitmap profile="fs25_dialogButtonBoxSeparator" id="parkSeparator"/>
             <Button profile="buttonBack" text="$l10n_button_back" onClick="onClickBack" id="backButton"/>
         </BoxLayout>
     </GuiElement>

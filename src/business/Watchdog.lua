@@ -249,6 +249,12 @@ function TheContractorWatchdog:handleStuckJob(job, entry)
         job.farmId, job.id, TheContractorWatchdog.STUCK_TIMEOUT_MINUTES, entry.retryCount,
         TheContractorWatchdog.MAX_RETRIES_PER_JOB)
 
+    local dispatch = g_currentMission.TheContractor.Dispatch
+    local doing = dispatch.getAIVehicle ~= nil and TCAICourseTurns.describe(dispatch:getAIVehicle(job)) or nil
+    if doing ~= nil then
+        TCLog.info("TheContractor: job %d's helper: %s", job.id, doing)
+    end
+
     -- A fresh dispatch re-rigs the equipment and teleports it back to the
     -- field's center (TCJobSiteSetup) before restarting the AI, which
     -- carries on its course from there.

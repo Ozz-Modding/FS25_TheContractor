@@ -97,6 +97,7 @@ end)
 test("a worker getting through their course isn't stuck, one that stops finishing segments is", function()
     local world = setup()
     world:load("src/util/TCAICourseResume.lua")
+    world:load("src/util/TCAICourseTurns.lua")
     local tractor = world:addVehicle({ name = "Tractor" })
     local course = { usedSegments = {} }
     tractor.spec_aiFieldWorker = { driveStrategies = { {}, { aiFieldCourse = course } } }

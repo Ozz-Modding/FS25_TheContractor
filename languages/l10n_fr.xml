@@ -2126,6 +2126,7 @@
 		<text name="tc_parkingSlot_untick" text="Décocher" />
 		<text name="tc_parkingSlot_save" text="Enregistrer" />
 		<text name="tc_parkingSlot_clear" text="Tout effacer" />
+		<text name="tc_parkingSlot_parkNow" text="Garer" />
 		<text name="tc_standingSpot_name" text="Placement libre" />
 		<text name="tc_standingSpot_function" text="Emplacement réservé à un membre de votre personnel lorsqu'il n'a rien à faire, face à la flèche. Approchez-vous de l'emplacement pour choisir qui s'y tient. Placé dans une cour n'appartenant à aucun joueur (réservée à l'hôte ou à l'administrateur), cet emplacement est destiné au fermier de la cour. En cas de pluie, de neige ou de grêle, seuls les employés à l'intérieur sont utilisés. Visible uniquement dans le menu Construction, sauf si l'option « Afficher les emplacements de stationnement » est activée (Ctrl droit + P)." />
 		<text name="tc_standingSpot_activate" text="Choisissez qui se tient ici." />
@@ -2188,6 +2189,9 @@
 		<text name="tc_parking_parkAllParked" text="Machines stationnées : %s" />
 		<text name="tc_parking_parkAllNoRoom" text="Aucun emplacement libre pour %s, qui reste donc en place. Placez un emplacement pour véhicule, outil ou moissonneuse-batteuse, ou libérez-en un." />
 		<text name="tc_parking_parkAllNothing" text="Aucun emplacement disponible : toutes les machines libres sont déjà stationnées." />
+		<text name="tc_parking_slotStepOut" text="Sortez de l'emplacement et vos machines y seront garées." />
+		<text name="tc_parking_slotFull" text="Rien n'a été garé : cet emplacement n'a de place pour aucune de vos machines libres." />
+		<text name="tc_parking_slotNothing" text="Rien à garer ici : aucune machine libre ne correspond à cet emplacement, ou elles sont déjà garées." />
 		<text name="tc_allocation_unavailable" text="Non disponible" />
 		<text name="tc_dispatch_noAttachPoint" text="Impossible d'atteler %s à %s : aucun point d'attache libre compatible." />
 		<text name="tc_allocation_selectEquipmentButton" text="Sélectionner l'équipement" />
@@ -3273,7 +3277,7 @@
 		<text name="tc_help_parking_title" text="Places de parking" />
 		<text name="tc_help_parking_1" text="Les machines revenant d'un chantier sont garées dans les emplacements que vous placez depuis l'onglet « Entrepreneur » du menu Construction. Les emplacements pour véhicules accueillent les tracteurs, les chargeuses et les engins automoteurs ; les emplacements pour outils accueillent les outils et les remorques ; les emplacements pour moissonneuses-batteuses accueillent les moissonneuses-batteuses. Un seul élément sert pour tous, y compris les zones de réparation : cliquez pour le placer, puis sur un côté, et de nouveau là où vous le voulez. Il accueille autant de machines qu'il en rentre, orientées vers la flèche. Les machines déjà présentes sur le chantier peuvent être garées simultanément grâce à l'option « Tout garer » dans la vue « Véhicules » du Journal de bord : tout engin libre non encore placé, dételé, est placé dans un emplacement correspondant. Les masses d'alourdissement restent sur leur machine et sont garées avec elle. Lorsqu'un ouvrier utilise un tracteur pour un chantier, tout équipement non utilisé (par exemple, un chargeur frontal) est retiré et garé s'il y a un emplacement libre, sinon il reste sur place ; une masse d'alourdissement reste en place sauf si le chantier nécessite son attelage." />
 		<text name="tc_help_parking_2_title" text="Choisir l'emplacement des machines" />
-		<text name="tc_help_parking_2" text="Placez-vous dans un emplacement et appuyez sur Maj+R (à la manette, attribuez-la dans Commandes) pour le réserver à certains types de machines ou à des machines spécifiques. Elles seront prioritaires et, une fois l'emplacement plein, elles seront déplacées vers un emplacement libre du même type. L'usage actuel, en haut, définit à quoi il sert : véhicules, outils, moissonneuses ou réparations. En dessous, chacune de vos machines indique si elle rentre." />
+		<text name="tc_help_parking_2" text="Placez-vous dans un emplacement et appuyez sur Maj+R (à la manette, attribuez-la dans Commandes) pour le réserver à certains types de machines ou à des machines spécifiques. Elles seront prioritaires et, une fois l'emplacement plein, elles seront déplacées vers un emplacement libre du même type. L'usage actuel, en haut, définit à quoi il sert : véhicules, outils, moissonneuses ou réparations. En dessous, chacune de vos machines indique si elle rentre. Garer enregistre l'emplacement et le remplit aussitôt avec les machines libres qu'il accepte. Écartez-vous si on vous le demande." />
 		<text name="tc_help_parking_3_title" text="Plus de place" />
 		<text name="tc_help_parking_3" text="Une machine sans emplacement libre de son type attend. La boîte de réception vous propose de l'envoyer au magasin. Créez des emplacements supplémentaires, libérez ceux existants ou envoyez-la." />
 		<text name="tc_help_parking_4_title" text="Les emplacements sont visibles" />

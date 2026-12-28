@@ -109,13 +109,15 @@ end
 
 -- Whether a width x length x height box standing on the ground, centred on
 -- x, z and facing rotY, is clear of vehicles, players, objects and the
--- map's own buildings, walls and fences.
-local function isClear(x, z, rotY, width, length, height)
+-- map's own buildings, walls and fences. ignorePlayers leaves people on foot
+-- out of it.
+local function isClear(x, z, rotY, width, length, height, ignorePlayers)
     local terrainY = getTerrainHeightAtWorldPos(g_terrainNode, x, 0, z)
     local halfHeight = (height + TCParking.HEIGHT_CLEARANCE - TCParking.GROUND_GAP) * 0.5
+    local mask = TCParking.COLLISION_MASK - (ignorePlayers and CollisionFlag.PLAYER or 0)
     overlapHit = false
     overlapBox(x, terrainY + TCParking.GROUND_GAP + halfHeight, z, 0, rotY, 0, width * 0.5, halfHeight, length * 0.5,
-        "onOverlap", TCParking, TCParking.COLLISION_MASK, true, true, true, true)
+        "onOverlap", TCParking, mask, true, true, true, true)
     return not overlapHit
 end
 
@@ -167,7 +169,7 @@ end
 -- The first free spot in one rectangle (PlaceableTCParkingSlot.getArea's
 -- shape), as the footprint's centre and the facing. isRandom tries the
 -- candidates in random order instead.
-local function findSpotInArea(area, width, length, height, isRandom)
+local function findSpotInArea(area, width, length, height, isRandom, ignorePlayers)
     local rotY = MathUtil.getYRotationFromDirection(area.vX, area.vZ)
     local rows, rowRoom = getPositions(area.length, length, true)
     local columns, columnRoom = getPositions(area.width, width, false)
@@ -185,7 +187,7 @@ local function findSpotInArea(area, width, length, height, isRandom)
     for _, candidate in ipairs(candidates) do
         local x = area.x + area.uX * candidate.u + area.vX * candidate.v
         local z = area.z + area.uZ * candidate.u + area.vZ * candidate.v
-        if isClear(x, z, rotY, columnRoom, rowRoom, height) then
+        if isClear(x, z, rotY, columnRoom, rowRoom, height, ignorePlayers) then
             return x, z, rotY
         end
     end
@@ -304,14 +306,17 @@ end
 -- for setAbsolutePosition, or nil. isRandom (the tcDebug park command) picks
 -- a random free spot rather than the first, still in rank order. Every
 -- implement's hitch faces the slot's arrow, so one that hitches at its back
--- (hitchesAtBack) is parked facing the start edge.
-function TCParking.findSpot(vehicle, farmId, isRandom)
+-- (hitchesAtBack) is parked facing the start edge. onlySlot looks in that
+-- one slot, which the caller's checked takes the vehicle. ignorePlayers is
+-- for asking whether someone on foot is all that's in the way.
+function TCParking.findSpot(vehicle, farmId, isRandom, onlySlot, ignorePlayers)
     local width, length, widthOffset, lengthOffset, height = getFootprint(vehicle)
     local isReversed = TCParking.hitchesAtBack(vehicle)
-    for _, slot in ipairs(TCParking.getSlotsFor(vehicle, farmId, isRandom)) do
+    local slots = onlySlot ~= nil and { onlySlot } or TCParking.getSlotsFor(vehicle, farmId, isRandom)
+    for _, slot in ipairs(slots) do
         local area = PlaceableTCParkingSlot.getArea(slot)
         if area ~= nil then
-            local x, z, rotY = findSpotInArea(area, width, length, height, isRandom)
+            local x, z, rotY = findSpotInArea(area, width, length, height, isRandom, ignorePlayers)
             if x ~= nil then
                 -- The footprint's centre sits widthOffset to the vehicle's
                 -- right and lengthOffset ahead of its origin (as in
@@ -346,6 +351,28 @@ function TCParking.isParked(vehicle, farmId)
         end
     end
     return false
+end
+
+-- Whether Park now on a slot should bring the vehicle to it: the slot takes
+-- it, and it isn't standing there already, nor in another slot that's meant
+-- for it as much (a TCParking.RANK). Gives the slot's rank, or nil.
+function TCParking.getMoveRank(vehicle, slot, farmId)
+    if PlaceableTCParkingSlot.getSlotType(slot) ~= PlaceableTCParkingSlot.getSlotTypeFor(vehicle) then
+        return nil
+    end
+    local rank = TCParking.getSlotRank(slot, vehicle)
+    if rank == nil or vehicle.rootNode == nil then
+        return rank
+    end
+    local x, _, z = getWorldTranslation(vehicle.rootNode)
+    for _, other in ipairs(TCParking.getSlotsFor(vehicle, farmId)) do
+        local area = PlaceableTCParkingSlot.getArea(other)
+        if area ~= nil and PlaceableTCParkingSlot.isInArea(area, x, z) and
+            (other == slot or TCParking.getSlotRank(other, vehicle) <= rank) then
+            return nil
+        end
+    end
+    return rank
 end
 
 -- A spot at the shop, from the same reset places vanilla's vehicle reset
