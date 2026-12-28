@@ -2184,14 +2184,19 @@
 		<text name="tc_parking_allocationRefusedNotification" text="Kunne ikke allokere: %s venter på en parkeringsplads, og der er ikke plads i værkstedet til at stille den." />
 		<text name="tc_parking_noticeOne" text="1 maskine venter på en ledig parkeringsplads" />
 		<text name="tc_parking_noticeMany" text="%d maskiner venter på en ledig parkeringsplads" />
+		<text name="tc_parking_menuButton" text="Parkering" />
+		<text name="tc_parking_autoPark" text="Autoparkering" />
+		<text name="tc_parking_autoParkOff" text="Slå autoparkering fra" />
+		<text name="tc_parking_autoParkOn" text="Slå autoparkering til" />
+		<text name="tc_parking_dialogHint" text="Parker alle og Parker nu lader maskiner med autoparkering slået fra stå. De parkeres stadig, når de kommer tilbage fra et job." />
 		<text name="tc_parking_parkAllButton" text="Parker alle" />
-		<text name="tc_parking_parkAllConfirm" text="Parker alle maskiner, der ikke allerede er i en parkeringsbås? Alt, der er i brug, ude på et job eller med en fører, lades være i fred, og redskaber frakobles for at blive parkeret alene." />
+		<text name="tc_parking_parkAllConfirm" text="Parker alle maskiner, der ikke allerede er i en parkeringsbås? Alt, der er i brug, ude på et job eller med en fører, lades være i fred, og redskaber frakobles for at blive parkeret alene. Maskiner med autoparkering slået fra bliver stående." />
 		<text name="tc_parking_parkAllParked" text="Parkerede maskiner: %s" />
 		<text name="tc_parking_parkAllNoRoom" text="Ingen ledig parkeringsplads til %s, så de er blevet efterladt, hvor de er. Placer en passende parkeringsplads til køretøj, redskab eller høstmaskine, eller frigør en." />
-		<text name="tc_parking_parkAllNothing" text="Intet at parkere: hver ledig maskine er allerede på en parkeringsplads." />
+		<text name="tc_parking_parkAllNothing" text="Intet at parkere: hver ledig maskine er allerede på en parkeringsplads. Maskiner med autoparkering slået fra bliver stående." />
 		<text name="tc_parking_slotStepOut" text="Gå ud af pladsen, så bliver dine maskiner parkeret på den." />
 		<text name="tc_parking_slotFull" text="Intet parkeret: der er ikke plads her til nogen af dine ledige maskiner." />
-		<text name="tc_parking_slotNothing" text="Intet at parkere her: ingen af dine ledige maskiner hører til på pladsen, eller de er allerede parkeret." />
+		<text name="tc_parking_slotNothing" text="Intet at parkere her: ingen af dine ledige maskiner hører til på pladsen, eller de er allerede parkeret. Maskiner med autoparkering slået fra bliver stående." />
 		<text name="tc_allocation_unavailable" text="Ikke tilgængelig" />
 		<text name="tc_dispatch_noAttachPoint" text="Kunne ikke koble %s til %s - intet kompatibelt ledigt fastgørelsespunkt." />
 		<text name="tc_allocation_selectEquipmentButton" text="Vælg udstyr" />
@@ -3275,7 +3280,7 @@
 		<text name="tc_help_association_3" text="Forfølger forfaldne fakturaer gratis, med bedre chancer for at få pengene inddrevet end en advokat. Indmeldelse eller udmeldelse af foreningen ændrer prisen for resten af året." />
 		<text name="tc_help_cat_yard" text="Din gård" />
 		<text name="tc_help_parking_title" text="Parkeringspladser" />
-		<text name="tc_help_parking_1" text="Maskiner, der er tilbage fra et job, parkeres i parkeringspladser, som du placerer fra fanen Entreprenør i byggemenuen. Køretøjspladser tager traktorer, læssere og selvkørende maskiner; redskabspladser tager redskaber og trailere; høstmaskinepladser tager høstmaskiner. Der er ét objekt til dem alle, også reparationszoner: klik for at placere det, klik så på en side, og klik igen, hvor du vil have den. Det tager så mange maskiner, som der er plads til, vendt mod pilen. Maskiner, der allerede er på gården, kan parkeres med det samme med Parker alt i logbogens Køretøjsvisning: alt, der er ledigt, men endnu ikke er i en plads, frakoblet, hver i en plads af sin slags. Ballastvægte forbliver på deres maskine og parkeres sammen med den. Når en arbejder tager en traktor ud på et job, tages alt på den, som jobbet ikke bruger (f.eks. en frontlæsser), af og parkeres, hvis der er en ledig plads, eller efterlades, hvor det stod, hvis ikke; en vægt forbliver på, medmindre jobbet har brug for sin anhængertræk." />
+		<text name="tc_help_parking_1" text="Maskiner, der er tilbage fra et job, parkeres i parkeringspladser, som du placerer fra fanen Entreprenør i byggemenuen. Køretøjspladser tager traktorer, læssere og selvkørende maskiner; redskabspladser tager redskaber og trailere; høstmaskinepladser tager høstmaskiner. Der er ét objekt til dem alle, også reparationszoner: klik for at placere det, klik så på en side, og klik igen, hvor du vil have den. Det tager så mange maskiner, som der er plads til, vendt mod pilen. Maskiner, der allerede er på gården, kan parkeres med det samme med Parker alle i logbogens Køretøjsvisning: alt, der er ledigt, men endnu ikke er i en plads, frakoblet, hver i en plads af sin slags. Knappen Parkering samme sted viser dine maskiner: slå autoparkering fra for dem, der skal blive stående (f.eks. en ballegaffel), eller vælg Parker alle. De parkeres stadig, når de kommer tilbage fra et job. Ballastvægte forbliver på deres maskine og parkeres sammen med den. Når en arbejder tager en traktor ud på et job, tages alt på den, som jobbet ikke bruger (f.eks. en frontlæsser), af og parkeres, hvis der er en ledig plads, eller efterlades, hvor det stod, hvis ikke; en vægt forbliver på, medmindre jobbet har brug for sin anhængertræk." />
 		<text name="tc_help_parking_2_title" text="Valg af parkeringsplads" />
 		<text name="tc_help_parking_2" text="Stil dig i en placeret plads, og tryk på Shift+R (på en gamepad: tildel den under Styring) for at gemme den til visse typer maskiner eller bestemte maskiner. De går dertil først, og til en ufiltreret plads af samme type, når den er fuld. Nuværende formål øverst bestemmer, hvad pladsen er til: køretøjer, redskaber, høstmaskiner eller reparationer. Under den viser hver af dine maskiner, om den passer. Parker nu gemmer pladsen og fylder den straks med ledige maskiner, den tager. Gå af vejen, hvis du bliver bedt om det." />
 		<text name="tc_help_parking_3_title" text="Ingen plads" />

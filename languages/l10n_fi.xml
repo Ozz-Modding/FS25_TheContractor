@@ -2184,14 +2184,19 @@
 		<text name="tc_parking_allocationRefusedNotification" text="Ei voitu varata: %s odottaa pysäköintipaikkaa, eikä korjaamolla ole tilaa sille." />
 		<text name="tc_parking_noticeOne" text="1 kone odottaa vapaata pysäköintipaikkaa" />
 		<text name="tc_parking_noticeMany" text="%d konetta odottaa vapaata pysäköintipaikkaa" />
+		<text name="tc_parking_menuButton" text="Pysäköinti" />
+		<text name="tc_parking_autoPark" text="Autopysäköinti" />
+		<text name="tc_parking_autoParkOff" text="Poista autopysäköinti" />
+		<text name="tc_parking_autoParkOn" text="Ota autopysäköinti käyttöön" />
+		<text name="tc_parking_dialogHint" text="Pysäköi kaikki ja Pysäköi nyt jättävät paikoilleen koneet, joiden autopysäköinti on pois päältä. Työstä palatessaan ne pysäköidään silti." />
 		<text name="tc_parking_parkAllButton" text="Pysäköi kaikki" />
-		<text name="tc_parking_parkAllConfirm" text="Pysäköidäänkö kaikki koneet, jotka eivät ole jo pysäköintiruudussa? Kaikki käytössä olevat, työssä tai kuljettajan kanssa olevat koneet jätetään rauhaan, ja työkoneet irrotetaan ja pysäköidään yksin." />
+		<text name="tc_parking_parkAllConfirm" text="Pysäköidäänkö kaikki koneet, jotka eivät ole jo pysäköintiruudussa? Kaikki käytössä olevat, työssä tai kuljettajan kanssa olevat koneet jätetään rauhaan, ja työkoneet irrotetaan ja pysäköidään yksin. Koneet, joiden autopysäköinti on pois päältä, jäävät paikoilleen." />
 		<text name="tc_parking_parkAllParked" text="Pysäköidyt koneet: %s" />
 		<text name="tc_parking_parkAllNoRoom" text="Ei vapaata pysäköintipaikkaa kohteelle %s, joten ne on jätetty paikoilleen. Aseta sopiva ajoneuvon, työkoneen tai puimurin pysäköintipaikka tai tyhjennä sellainen." />
-		<text name="tc_parking_parkAllNothing" text="Ei mitään pysäköitävää: jokainen vapaa kone on jo pysäköintipaikalla." />
+		<text name="tc_parking_parkAllNothing" text="Ei mitään pysäköitävää: jokainen vapaa kone on jo pysäköintipaikalla. Koneet, joiden autopysäköinti on pois päältä, jäävät paikoilleen." />
 		<text name="tc_parking_slotStepOut" text="Astu pois paikalta, niin koneesi pysäköidään siihen." />
 		<text name="tc_parking_slotFull" text="Mitään ei pysäköity: tällä paikalla ei ole tilaa millekään vapaalle koneellesi." />
-		<text name="tc_parking_slotNothing" text="Ei pysäköitävää: mikään vapaa kone ei kuulu tälle paikalle, tai ne on jo pysäköity." />
+		<text name="tc_parking_slotNothing" text="Ei pysäköitävää: mikään vapaa kone ei kuulu tälle paikalle, tai ne on jo pysäköity. Koneet, joiden autopysäköinti on pois päältä, jäävät paikoilleen." />
 		<text name="tc_allocation_unavailable" text="Ei saatavilla" />
 		<text name="tc_dispatch_noAttachPoint" text="Ei voitu kytkeä %s kohtaan %s - ei yhteensopivaa vapaata kiinnityspistettä." />
 		<text name="tc_allocation_selectEquipmentButton" text="Valitse laite" />
@@ -3275,7 +3280,7 @@
 		<text name="tc_help_association_3" text="Perii erääntyneitä laskuja maksutta ja tarjoaa paremmat mahdollisuudet saada rahat takaisin kuin asianajaja. Yhdistykseen liittyminen tai siitä eroaminen muuttaa vakuutusmaksua loppuvuodeksi." />
 		<text name="tc_help_cat_yard" text="Oma pihasi" />
 		<text name="tc_help_parking_title" text="Pysäköintipaikat" />
-		<text name="tc_help_parking_1" text="Työmaalta palaavat koneet pysäköidään pysäköintipaikoille, jotka asetat rakennusvalikon Urakoitsija-välilehdeltä. Ajoneuvopaikat ovat traktoreille, kuormaajille ja itseliikkuville koneille; työkonepaikat työkoneille ja perävaunuille; puimurien paikat puimureille. Kaikille, myös korjausalueille, on yksi kohde: aseta se napsauttamalla, napsauta sitten sivua ja uudelleen siihen, mihin haluat sen. Siihen mahtuu niin monta konetta kuin tilaa on, nuolen suuntaan. Pihalla jo olevat koneet voidaan pysäköidä kerralla lokikirjan Ajoneuvot-näkymän Pysäköi kaikki -toiminnolla: kaikki vapaana oleva, joka ei vielä ole paikallaan, irrotettuna, jokainen omaan paikkaansa. Painolastot pysyvät koneessa ja pysäköidään sen mukana. Kun työntekijä ottaa traktorin mukaansa työhön, kaikki siinä olevat, työssä käyttämättä jäävät laitteet (esimerkiksi etukuormaaja) otetaan pois ja pysäköidään, jos vapaa paikka on olemassa, tai jätetään paikoilleen, jos ei ole; paino pysyy paikallaan, ellei työ tarvitse vetokoukkua." />
+		<text name="tc_help_parking_1" text="Työmaalta palaavat koneet pysäköidään pysäköintipaikoille, jotka asetat rakennusvalikon Urakoitsija-välilehdeltä. Ajoneuvopaikat ovat traktoreille, kuormaajille ja itseliikkuville koneille; työkonepaikat työkoneille ja perävaunuille; puimurien paikat puimureille. Kaikille, myös korjausalueille, on yksi kohde: aseta se napsauttamalla, napsauta sitten sivua ja uudelleen siihen, mihin haluat sen. Siihen mahtuu niin monta konetta kuin tilaa on, nuolen suuntaan. Pihalla jo olevat koneet voidaan pysäköidä kerralla lokikirjan Ajoneuvot-näkymän Pysäköi kaikki -toiminnolla: kaikki vapaana oleva, joka ei vielä ole paikallaan, irrotettuna, jokainen omaan paikkaansa. Sieltä löytyvä Pysäköinti-painike luettelee koneesi: poista autopysäköinti niiltä, joiden pitää pysyä paikoillaan (vaikkapa paalipiikki), tai valitse Pysäköi kaikki. Työstä palatessaan nekin pysäköidään. Painolastot pysyvät koneessa ja pysäköidään sen mukana. Kun työntekijä ottaa traktorin mukaansa työhön, kaikki siinä olevat, työssä käyttämättä jäävät laitteet (esimerkiksi etukuormaaja) otetaan pois ja pysäköidään, jos vapaa paikka on olemassa, tai jätetään paikoilleen, jos ei ole; paino pysyy paikallaan, ellei työ tarvitse vetokoukkua." />
 		<text name="tc_help_parking_2_title" text="Pysäköintipaikkojen valinta" />
 		<text name="tc_help_parking_2" text="Seiso asetetun paikan päällä ja paina Shift+R (peliohjaimella määritä se Ohjaimet-valikossa) pitääksesi sen tietyntyyppisille koneille tai tietyille koneille. Ne menevät sinne ensin ja saman tyyppiseen suodattamattomaan paikkaan, kun se on täynnä. Ylhäällä oleva nykyinen käyttö määrää, mihin paikkaa käytetään: ajoneuvot, työkoneet, puimurit tai korjaukset. Sen alla jokaisen koneesi kohdalla näkyy, mahtuuko se. Pysäköi nyt tallentaa paikan ja täyttää sen heti sopivilla vapailla koneilla. Astu pois tieltä, jos sinua pyydetään." />
 		<text name="tc_help_parking_3_title" text="Ei tilaa" />

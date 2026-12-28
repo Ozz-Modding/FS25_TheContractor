@@ -2187,14 +2187,19 @@
 		<text name="tc_parking_allocationRefusedNotification" text="Couldn't allocate: %s is waiting for a parking space and there's no room at the shop to put it."/>
 		<text name="tc_parking_noticeOne" text="1 machine waiting for a free parking space"/>
 		<text name="tc_parking_noticeMany" text="%d machines waiting for a free parking space"/>
+		<text name="tc_parking_menuButton" text="Parking"/>
+		<text name="tc_parking_autoPark" text="Auto park"/>
+		<text name="tc_parking_autoParkOff" text="Turn off auto park"/>
+		<text name="tc_parking_autoParkOn" text="Turn on auto park"/>
+		<text name="tc_parking_dialogHint" text="Park all and Park now leave machines with auto park off where they are. They're still parked when they come back from a job."/>
 		<text name="tc_parking_parkAllButton" text="Park all"/>
-		<text name="tc_parking_parkAllConfirm" text="Park every machine that isn't already in a parking slot? Anything in use, out on a job or with a driver is left alone, and implements are unhitched to be parked on their own."/>
+		<text name="tc_parking_parkAllConfirm" text="Park every machine that isn't already in a parking slot? Anything in use, out on a job or with a driver is left alone, and implements are unhitched to be parked on their own. Machines with auto park off are left where they are."/>
 		<text name="tc_parking_parkAllParked" text="Machines parked: %s"/>
 		<text name="tc_parking_parkAllNoRoom" text="No free parking slot for %s, so they've been left where they are. Place a vehicle, implement or harvester parking slot to suit, or clear one."/>
-		<text name="tc_parking_parkAllNothing" text="Nothing to park: every free machine is already in a parking slot."/>
+		<text name="tc_parking_parkAllNothing" text="Nothing to park: every free machine is already in a parking slot. Machines with auto park off are left where they are."/>
 		<text name="tc_parking_slotStepOut" text="Step out of the slot and your machines will be parked in it."/>
 		<text name="tc_parking_slotFull" text="Nothing parked: there's no room in this slot for any of your free machines."/>
-		<text name="tc_parking_slotNothing" text="Nothing to park here: none of your free machines belongs in this slot, or they're already parked."/>
+		<text name="tc_parking_slotNothing" text="Nothing to park here: none of your free machines belongs in this slot, or they're already parked. Machines with auto park off are left where they are."/>
 		<text name="tc_allocation_unavailable" text="Unavailable"/>
 		<text name="tc_dispatch_noAttachPoint" text="Couldn't hitch %s to %s - no compatible free attachment point."/>
 		<text name="tc_allocation_selectEquipmentButton" text="Select Equipment"/>
@@ -3285,7 +3290,7 @@
 		<text name="tc_help_association_3" text="Pursues overdue invoices for free, with better odds of recovering the money than a solicitor. Joining or leaving the association reprices it for the rest of the year."/>
 		<text name="tc_help_cat_yard" text="Your yard"/>
 		<text name="tc_help_parking_title" text="Parking slots"/>
-		<text name="tc_help_parking_1" text="Machines back from a job are parked in parking slots you place from the construction menu's Contractor tab. Vehicle slots take tractors, loaders and self-propelled machines; implement slots take implements and trailers; harvester slots take harvesters. There's one item for all of them, and for repair zones: click to place it, then click a side, and click again where you want it. It takes as many machines as fit, facing the arrow. Machines already about the yard can be parked at once with Park all in the Logbook's Vehicles view: anything free that isn't in a slot yet, unhitched, each in a slot of its kind. Ballast weights stay on their machine and are parked with it. When a worker takes a tractor out on a job, anything on it the job doesn't use (a front loader, say) is taken off and parked if there's a free slot, or left where it stood if not; a weight stays on unless the job needs its hitch."/>
+		<text name="tc_help_parking_1" text="Machines back from a job are parked in parking slots you place from the construction menu's Contractor tab. Vehicle slots take tractors, loaders and self-propelled machines; implement slots take implements and trailers; harvester slots take harvesters. There's one item for all of them, and for repair zones: click to place it, then click a side, and click again where you want it. It takes as many machines as fit, facing the arrow. Machines already about the yard can be parked at once with Park all in the Logbook's Vehicles view: anything free that isn't in a slot yet, unhitched, each in a slot of its kind. The Parking button there lists your machines: turn off auto park for any that should stay where they are (a bale fork, say), or choose Park all. Those with it off are still parked when they come back from a job. Ballast weights stay on their machine and are parked with it. When a worker takes a tractor out on a job, anything on it the job doesn't use (a front loader, say) is taken off and parked if there's a free slot, or left where it stood if not; a weight stays on unless the job needs its hitch."/>
 		<text name="tc_help_parking_2_title" text="Choosing what parks where"/>
 		<text name="tc_help_parking_2" text="Stand in a placed slot and press Shift+R (bind it in Controls for a gamepad) to keep it for some kinds of machine or particular machines. They go there first, and to an unfiltered slot of the same type when it's full. Current use, at the top, sets what the slot's for: vehicles, implements, harvesters, or repairs. Under it, each of your machines shows whether it fits. Park now saves the slot and fills it straight away with free machines it takes. Step out of the way if you're asked to."/>
 		<text name="tc_help_parking_3_title" text="No room"/>

@@ -841,13 +841,13 @@ function MenuContractor:initialize()
             self:onClickLogbookOpenJob()
         end
     }
-    -- 159: parks the farm's free machines in its slots, for a farm that had
-    -- them before it placed any.
-    self.btnLogbookParkAll = {
+    -- Which machines are parked (267) and Park all (159), in a dialog: the
+    -- bar's full with the Job log button in it.
+    self.btnLogbookParking = {
         inputAction = InputAction.MENU_EXTRA_2,
-        text = g_i18n:getText("tc_parking_parkAllButton"),
+        text = g_i18n:getText("tc_parking_menuButton"),
         callback = function()
-            self:onClickLogbookParkAll()
+            self:onClickLogbookParking()
         end
     }
 
@@ -3358,6 +3358,19 @@ function MenuContractor.getCustomerText(person)
         return string.format(g_i18n:getText("tc_customer_official"), person.name)
     end
     return person.name
+end
+
+-- Who pays for a job: its customer, the company that posted it (204), or
+-- "-" for nobody we can name (an ADS repair contract, or the job's gone).
+function MenuContractor.getJobCustomerText(job)
+    if job == nil then
+        return "-"
+    end
+    local customer = job:getCustomer()
+    if customer ~= nil then
+        return MenuContractor.getCustomerText(customer)
+    end
+    return job:getCustomerName() or "-"
 end
 
 -- 113: the player's farm's relationship with a person, as chip text and
@@ -7653,12 +7666,8 @@ function MenuContractor:populateInvoiceCell(index, cell)
     end
 
     local job = g_currentMission.TheContractor.Jobs:getJob(invoice.farmId, invoice.jobId)
-    local fieldText = "-"
-    if job ~= nil then
-        fieldText = job:getLocationText()
-    end
-    cell:getAttribute("job"):setText(job ~= nil and job:getDisplayTitle() or "-")
-    cell:getAttribute("field"):setText(fieldText)
+    cell:getAttribute("job"):setText(job ~= nil and job:getListTitle() or "-")
+    cell:getAttribute("field"):setText(job ~= nil and job:getListFieldText() or "-")
     cell:getAttribute("amount"):setText(formatMoney(invoice.amount))
     cell:getAttribute("due"):setText(TCCalendar.formatDayShort(invoice.settledDay or invoice.dueDay))
     setChip(cell:getAttribute("statusChip"), cell:getAttribute("statusChipText"),
@@ -7722,7 +7731,9 @@ function MenuContractor:updateInvoiceDetails()
     end
 
     local finances = g_currentMission.TheContractor.Finances
+    local job = g_currentMission.TheContractor.Jobs:getJob(invoice.farmId, invoice.jobId)
     self.financesInvoiceTitle:setText(finances:getInvoiceTitle(invoice))
+    self.financesInvoiceCustomer:setText(MenuContractor.getJobCustomerText(job))
     self.financesInvoiceAmount:setText(formatMoney(invoice.amount))
     self.financesInvoiceIssued:setText(TCCalendar.formatDay(invoice.issuedDay))
     self.financesInvoiceDue:setText(TCCalendar.formatDay(invoice.dueDay))
@@ -7731,7 +7742,6 @@ function MenuContractor:updateInvoiceDetails()
     self.financesInvoiceStatusNote:setText(getInvoiceStatusNote(invoice))
     setChip(self.financesInvoiceTimelinessChip, self.financesInvoiceTimelinessChipText, getInvoiceTimeliness(invoice))
 
-    local job = g_currentMission.TheContractor.Jobs:getJob(invoice.farmId, invoice.jobId)
     self.financesInvoiceJob:setText(job ~= nil and job:getSummaryText() or "-")
 
     self.financesInvoiceRows:invalidateLayout()
@@ -8777,13 +8787,9 @@ function MenuContractor:buildLogbookVehicleRows(farmId, logbook)
     local rows = {}
 
     for _, vehicle in ipairs(g_currentMission.vehicleSystem.vehicles) do
-        local vehicleId = NetworkUtil.getObjectId(vehicle)
-        -- 100: not a customer's machine in a repair zone.
-        if vehicleId ~= nil and vehicle.getOwnerFarmId ~= nil and vehicle:getOwnerFarmId() == farmId and
-                not vehicle.isPallet and vehicle.spec_wearable ~= nil and not vehicle.isDeleted and
-                not TheContractorRepairContracts.isContractVehicle(vehicle) then
+        if TheContractorLogbook.isListedVehicle(vehicle, farmId) then
             table.insert(rows, {
-                id = vehicleId,
+                id = NetworkUtil.getObjectId(vehicle),
                 record = logbook:getRecordForVehicle(vehicle),
                 vehicle = vehicle,
                 name = vehicle:getFullName(),
@@ -9353,6 +9359,11 @@ function MenuContractor:getLogbookVehicleRows(vehicleRow)
     if fuel ~= nil then
         row(text("tc_logbook_fuel"), fuel)
     end
+    -- 267: whether Park all and Park now leave it alone.
+    if #TCParking.getSlots(farmId) > 0 then
+        local isNeverPark = g_currentMission.TheContractor.Parking:isNeverPark(farmId, vehicleRow.id)
+        row(text("tc_parking_autoPark"), text(isNeverPark and "tc_logbook_no" or "tc_logbook_yes"))
+    end
 
     -- 099: an ADS vehicle's known faults, one row each, so a long list
     -- isn't cut off.
@@ -9426,7 +9437,7 @@ function MenuContractor:getLogbookButtonInfo()
             table.insert(buttons, self.btnLogbookOpenJob)
         end
         if #TCParking.getSlots(g_currentMission:getFarmId()) > 0 then
-            table.insert(buttons, self.btnLogbookParkAll)
+            table.insert(buttons, self.btnLogbookParking)
         end
     else
         table.insert(buttons, self.btnLogbookFilter)
@@ -9491,13 +9502,9 @@ function MenuContractor:onClickLogbookOpenVehicle()
     self:setMenuButtonInfoDirty()
 end
 
--- 159: after a yes, the server parks them one by one and says how it went.
-function MenuContractor:onClickLogbookParkAll()
-    YesNoDialog.show(function(target, clickOk)
-        if clickOk then
-            g_client:getServerConnection():sendEvent(TCParkAllEvent.new(g_currentMission:getFarmId()))
-        end
-    end, self, g_i18n:getText("tc_parking_parkAllConfirm"))
+-- 267: which machines are parked, and Park all, starting on this one.
+function MenuContractor:onClickLogbookParking()
+    TCParkingDialog.show(self.selectedLogbookVehicleId)
 end
 
 function MenuContractor:onClickLogbookOpenJob()

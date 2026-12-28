@@ -412,3 +412,78 @@ test("park now is for the farm's own slot, and stops if it's sold", function()
     assertEquals(#world.placed, 0)
     assertEquals(#parking.slotRuns, 0)
 end)
+
+-- Never parked (267) -------------------------------------------------------------
+
+local function setupNeverPark()
+    local world, parking = setup()
+    dofile("src/events/TCNeverParkEvent.lua")
+    dofile("src/util/TCVehicleIds.lua")
+    world.freeSpots = 10
+    world.broadcast = {}
+    g_server = { broadcastEvent = function(_, event) table.insert(world.broadcast, event) end }
+    local fork = addMachine(world, { name = "Bale fork" })
+    local tractor = addMachine(world, { name = "Tractor" })
+    return world, parking, fork, tractor
+end
+
+test("a machine marked never to be parked is passed by, until the mark's taken off", function()
+    local world, parking, fork, tractor = setupNeverPark()
+    TCNeverParkEvent.new(1, fork.id, true):run()
+    assertEquals(#world.broadcast, 1, "clients are told")
+    assertTrue(parking:isNeverPark(1, fork.id))
+    parking:parkAll(1)
+    runAll(parking)
+    assertEquals(table.concat(world.placed, ","), tostring(tractor.id))
+
+    TCNeverParkEvent.new(1, fork.id, false):run()
+    parking:parkAll(1)
+    runAll(parking)
+    assertEquals(world.placed[2], fork.id)
+end)
+
+test("park now passes a marked machine by, but a dispatch still parks it", function()
+    local world, parking, fork = setupNeverPark()
+    local slot = addSlot(world)
+    fork.rank = 1
+    parking:setNeverPark(1, fork.id, true)
+    assertEquals(parking:parkSlot(1, slot), 0)
+
+    assertEquals(parking:parkMachines(1, { fork.id }, true), 1)
+    runAll(parking)
+    assertEquals(world.placed[1], fork.id)
+end)
+
+test("a farm can only mark its own machines", function()
+    local world, parking, fork = setupNeverPark()
+    parking:setNeverPark(2, fork.id, true)
+    parking:setNeverPark(1, 99999, true)
+    assertEquals(next(parking.neverPark), nil)
+    assertEquals(#world.broadcast, 0)
+end)
+
+test("the mark is saved, streamed, follows a reloaded machine and goes with its farm", function()
+    local world, parking, fork, tractor = setupNeverPark()
+    function fork:getUniqueId() return "fork" end
+    parking:setNeverPark(1, fork.id, true)
+
+    TheContractor = { SaveKey = "TheContractor" }
+    TCEquipmentVisibility.hideVehicles = function() end
+    local xmlFile = {}
+    parking:saveToXmlFile(xmlFile)
+    local loaded = TheContractorParking.new()
+    loaded:loadFromXMLFile(xmlFile)
+    loaded:resolveSavedVehicles()
+    assertTrue(loaded:isNeverPark(1, fork.id))
+
+    local streamId = world:newStream()
+    parking:writeInitialClientState(streamId)
+    local joined = TheContractorParking.new()
+    joined:readInitialClientState(streamId)
+    assertTrue(joined:isNeverPark(1, fork.id))
+
+    parking:remapVehicle(fork.id, tractor.id)
+    assertTrue(parking:isNeverPark(1, tractor.id) and not parking:isNeverPark(1, fork.id))
+    parking:forgetFarm(1)
+    assertEquals(next(parking.neverPark), nil)
+end)

@@ -110,6 +110,7 @@ local function setup()
         MachineryInsurance = make("TheContractorMachineryInsurance", { historyByFarm = { [1] = {}, [2] = {} } }),
         GoodNews = make("TheContractorGoodNews", { lastStoryByFarm = { [1] = "a", [2] = "b" } }),
         Parking = make("TheContractorParking", {
+            neverPark = { [105] = 1, [205] = 2 },
             queue = { { vehicleId = 105, farmId = 1, batchId = 1 }, { vehicleId = 205, farmId = 2, batchId = 2 } },
             entryByVehicleId = { [105] = {}, [205] = {} },
             parkedByBatch = { [1] = { farmId = 1 }, [2] = { farmId = 2 } },
@@ -278,6 +279,8 @@ test("the deleted farm's state goes and the other farm's stays", function()
     assertEquals(tc.Parking.noticeByFarm[1], nil, "parking notice")
     assertEquals(tc.Parking.parkAllByFarm[1], nil, "park all run")
     assertTrue(tc.Parking.parkAllByFarm[2] ~= nil, "other park all run")
+    assertEquals(tc.Parking.neverPark[105], nil, "never park mark")
+    assertEquals(tc.Parking.neverPark[205], 2, "other never park mark")
     assertEquals(#tc.Parking.slotRuns, 1, "park now runs")
     assertEquals(tc.Parking.slotRuns[1].farmId, 2, "other park now run")
 

@@ -181,6 +181,15 @@ function TheContractorLogbook:getRecordForVehicle(vehicle)
     return vehicleId ~= nil and self.vehicles[vehicleId] or nil
 end
 
+-- Whether the vehicle's one the Logbook's Vehicles view and the Parking
+-- dialog (267) list for the farm: its own machines that wear.
+function TheContractorLogbook.isListedVehicle(vehicle, farmId)
+    -- 100: not a customer's machine in a repair zone.
+    return NetworkUtil.getObjectId(vehicle) ~= nil and vehicle.getOwnerFarmId ~= nil and
+        vehicle:getOwnerFarmId() == farmId and not vehicle.isPallet and vehicle.spec_wearable ~= nil and
+        not vehicle.isDeleted and not TheContractorRepairContracts.isContractVehicle(vehicle)
+end
+
 -- Whether a vehicle counts as one of the business's machines for player
 -- sessions: used on a job in the last year.
 function TheContractorLogbook:hasRecentJobUse(record)

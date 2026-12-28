@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<!-- Which of the farm's machines Park all and Park now take (267), see
+     TCParkingDialog.lua. Same dialog frame as TCImportCompanyDialog.xml:
+     positions inside the canvas are offsets from its top-left. Fourteen
+     35px rows show at once. -->
+<GUI onOpen="onOpen" onClose="onClose" onCreate="onCreate">
+    <GuiElement profile="newLayer"/>
+    <Bitmap profile="dialogFullscreenBg" id="dialogBg"/>
+    <GuiElement profile="fs25_dialogBg" id="dialogElement" size="900px 790px">
+        <ThreePartBitmap profile="fs25_dialogBgMiddle"/>
+        <ThreePartBitmap profile="fs25_dialogBgTop"/>
+        <ThreePartBitmap profile="fs25_dialogBgBottom"/>
+        <GuiElement profile="fs25_dialogContentContainer">
+
+            <Text profile="fs25_dialogTitle" id="dialogTitleElement" position="0px -30px" text="$l10n_tc_parking_menuButton"/>
+            <Text profile="tc_parkingSlotHint" id="hintText" position="0px -76px" size="780px 48px" text="$l10n_tc_parking_dialogHint"/>
+
+            <GuiElement profile="tc_createCompanyCanvas" position="0px -136px" size="780px 520px">
+                <Text profile="tc_importColumn" position="14px 0px" size="560px 24px" text="$l10n_tc_auction_columnMachine"/>
+                <Text profile="tc_importColumn" position="590px 0px" size="180px 24px" text="$l10n_tc_parking_autoPark"/>
+                <SmoothList id="machineList" profile="tc_createCompanyList" position="0px -28px" size="766px 490px">
+                    <ListItem profile="tc_tableListItem">
+                        <RoundCorner profile="tc_tableRowSurface"/>
+                        <Bitmap profile="tc_tableRowAccent"/>
+                        <Text profile="tc_listRowCellLeft" position="14px 0px" size="560px 32px" name="name"/>
+                        <RoundCorner profile="tc_rowChip" position="590px 0px" size="104px 20px" name="chip"/>
+                        <Text profile="tc_rowChipText" position="590px 0px" size="104px 20px" name="chipText"/>
+                    </ListItem>
+                </SmoothList>
+                <ThreePartBitmap profile="tc_importSlider_box" position="772px -28px" size="6px 490px">
+                    <Slider profile="fs25_listSlider" dataElementId="machineList"/>
+                </ThreePartBitmap>
+            </GuiElement>
+        </GuiElement>
+
+        <BoxLayout profile="fs25_dialogButtonBox" id="buttonBox">
+            <Button profile="buttonOK" text="$l10n_tc_parking_autoParkOff" onClick="onClickOk" id="toggleButton"/>
+            <Bitmap profile="fs25_dialogButtonBoxSeparator"/>
+            <Button profile="buttonActivate" text="$l10n_tc_parking_parkAllButton" onClick="onClickParkAll" id="parkAllButton"/>
+            <Bitmap profile="fs25_dialogButtonBoxSeparator"/>
+            <Button profile="buttonBack" text="$l10n_button_back" onClick="onClickBack" id="backButton"/>
+        </BoxLayout>
+    </GuiElement>
+</GUI>

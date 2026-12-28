@@ -84,6 +84,12 @@ function TheContractorParking.new()
     -- Server, from a save until resolveSavedVehicles.
     self.savedEntries = nil
 
+    -- 267: vehicleId -> the farm that marked it never to be parked by Park
+    -- all or Park now. Every machine.
+    self.neverPark = {}
+    -- Server, from a save until resolveSavedVehicles: { uniqueId, farmId }.
+    self.savedNeverPark = nil
+
     return self
 end
 
@@ -501,7 +507,7 @@ function TheContractorParking:onMessageAction(farmId, message, actionKey)
 end
 
 -- Park all (159) --------------------------------------------------------------
--- The Logbook's Park all button (TCParkAllEvent): every machine of the farm
+-- TCParkingDialog's Park all button (TCParkAllEvent): every machine of the farm
 -- that's free and not already standing in a slot that would take it is
 -- parked, for a farm that started with machines and placed its slots after.
 -- One machine a pass, every PARK_ALL_INTERVAL_MS, so physics sees the one
@@ -564,12 +570,40 @@ function TheContractorParking.isParkable(vehicle, farmId)
     return not TheContractorParking.isChainBusy(vehicle)
 end
 
+-- 267: machines the farm's marked never to be parked (a bale fork left by the
+-- barn), so Park all and Park now leave them where they are. Only those two
+-- ask: a machine back from a job, or taken off a tractor as it sets out, is
+-- parked all the same. A mark is only good for the farm that made it.
+
+function TheContractorParking:isNeverPark(farmId, vehicleId)
+    return vehicleId ~= nil and self.neverPark[vehicleId] == farmId
+end
+
+-- Server: marks one of the farm's machines, or takes the mark off, and tells
+-- every client.
+function TheContractorParking:setNeverPark(farmId, vehicleId, isNeverPark)
+    local vehicle = getVehicle(vehicleId)
+    if not g_currentMission:getIsServer() or vehicle == nil or vehicle.getOwnerFarmId == nil or
+        vehicle:getOwnerFarmId() ~= farmId then
+        return
+    end
+    self:applyNeverPark(farmId, vehicleId, isNeverPark)
+    g_server:broadcastEvent(TCNeverParkEvent.new(farmId, vehicleId, isNeverPark))
+end
+
+function TheContractorParking:applyNeverPark(farmId, vehicleId, isNeverPark)
+    self.neverPark[vehicleId] = isNeverPark and farmId or nil
+end
+
 -- The object ids of the farm's machines a run should try: those getRank gives
--- a number for, lowest first, then biggest first.
+-- a number for, lowest first, then biggest first. None marked never to be
+-- parked.
 local function getCandidates(farmId, getRank)
+    local parking = g_currentMission.TheContractor.Parking
     local candidates = {}
     for _, vehicle in ipairs(g_currentMission.vehicleSystem.vehicles) do
-        local rank = TheContractorParking.isParkable(vehicle, farmId) and getRank(vehicle) or nil
+        local rank = TheContractorParking.isParkable(vehicle, farmId) and
+            not parking:isNeverPark(farmId, NetworkUtil.getObjectId(vehicle)) and getRank(vehicle) or nil
         if rank ~= nil then
             local size = vehicle.size or {}
             table.insert(candidates, { id = NetworkUtil.getObjectId(vehicle), rank = rank,
@@ -863,10 +897,26 @@ end
 
 function TheContractorParking:writeInitialClientState(streamId, connection)
     TheContractorParking.writeEntries(streamId, self.queue)
+
+    local count = 0
+    for _ in pairs(self.neverPark) do
+        count = count + 1
+    end
+    streamWriteInt32(streamId, count)
+    for vehicleId, farmId in pairs(self.neverPark) do
+        streamWriteInt32(streamId, vehicleId)
+        streamWriteInt32(streamId, farmId)
+    end
 end
 
 function TheContractorParking:readInitialClientState(streamId, connection)
     self:applyQueued(TheContractorParking.readEntries(streamId))
+
+    self.neverPark = {}
+    for _ = 1, streamReadInt32(streamId) do
+        local vehicleId = streamReadInt32(streamId)
+        self.neverPark[vehicleId] = streamReadInt32(streamId)
+    end
 end
 
 -- Persistence -----------------------------------------------------------------
@@ -876,12 +926,13 @@ end
 
 -- A farm deleted in multiplayer (TCFarmDeletion), on every machine.
 -- Every machine (TCVehicleReplace): a machine reloaded as a new object
--- keeps its place in the queue and in a park all.
+-- keeps its place in the queue and in a park all, and its never park mark.
 function TheContractorParking:remapVehicle(oldId, newId)
     for _, entry in ipairs(self.queue) do
         TCVehicleIds.replaceField(entry, "vehicleId", oldId, newId)
     end
     TCVehicleIds.replaceKey(self.entryByVehicleId, oldId, newId)
+    TCVehicleIds.replaceKey(self.neverPark, oldId, newId)
     for _, run in pairs(self.parkAllByFarm) do
         TCVehicleIds.replaceInList(run.vehicleIds, oldId, newId)
     end
@@ -904,6 +955,11 @@ function TheContractorParking:forgetFarm(farmId)
         if parked.farmId == farmId then
             self.parkedByBatch[batchId] = nil
             self.messageIdByBatch[batchId] = nil
+        end
+    end
+    for vehicleId, markedBy in pairs(self.neverPark) do
+        if markedBy == farmId then
+            self.neverPark[vehicleId] = nil
         end
     end
     self.noticeByFarm[farmId] = nil
@@ -964,6 +1020,20 @@ function TheContractorParking:loadFromXMLFile(xmlFile)
         end
         index = index + 1
     end
+
+    self.savedNeverPark = {}
+    index = 0
+    while true do
+        local key = string.format("%s.neverPark(%d)", rootKey, index)
+        if not hasXMLProperty(xmlFile, key) then
+            break
+        end
+        table.insert(self.savedNeverPark, {
+            uniqueId = getXMLString(xmlFile, key .. "#uniqueId"),
+            farmId = getXMLInt(xmlFile, key .. "#farmId"),
+        })
+        index = index + 1
+    end
 end
 
 function TheContractorParking:saveToXmlFile(xmlFile)
@@ -1001,6 +1071,18 @@ function TheContractorParking:saveToXmlFile(xmlFile)
         setXMLInt(xmlFile, key .. "#count", notice.count)
         index = index + 1
     end
+
+    index = 0
+    for vehicleId, farmId in pairs(self.neverPark) do
+        -- One sold since just drops out.
+        local uniqueId = TCVehicleIds.getUniqueId(vehicleId)
+        if uniqueId ~= nil then
+            local key = string.format("%s.neverPark(%d)", rootKey, index)
+            setXMLString(xmlFile, key .. "#uniqueId", uniqueId)
+            setXMLInt(xmlFile, key .. "#farmId", farmId)
+            index = index + 1
+        end
+    end
 end
 
 -- Server, once vehicles exist (TheContractor:resolveSavedVehicles): the
@@ -1008,6 +1090,14 @@ end
 -- hidden again (vehicles always load visible). One sold while pending just
 -- drops out, so the notices and messages are brought up to date too.
 function TheContractorParking:resolveSavedVehicles()
+    for _, saved in ipairs(self.savedNeverPark or {}) do
+        local vehicleId = TCVehicleIds.getObjectId(saved.uniqueId)
+        if vehicleId ~= nil and saved.farmId ~= nil then
+            self:applyNeverPark(saved.farmId, vehicleId, true)
+        end
+    end
+    self.savedNeverPark = nil
+
     local savedEntries = self.savedEntries
     self.savedEntries = nil
     if savedEntries == nil then

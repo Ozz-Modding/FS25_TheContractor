@@ -1004,35 +1004,41 @@
                 <Text profile="tc_panelHeading" id="financesInvoiceTitle" text="" position="704px -36px" size="752px 32px"/>
                 <Bitmap profile="tc_divider" position="704px -76px" size="752px 1px"/>
                 <Text profile="tc_panelNote" id="financesInvoiceEmptyText" text="$l10n_tc_finances_noInvoiceSelected" position="704px -88px" size="752px 30px"/>
-                <BoxLayout profile="tc_detailRows" id="financesInvoiceRows" position="704px -84px" size="752px 200px">
-                    <GuiElement profile="tc_detailRow" size="752px 34px">
-                        <Text profile="tc_detailLabel" text="$l10n_tc_finances_amount" position="0px 0px"/>
-                        <Text profile="tc_detailValue" id="financesInvoiceAmount" text="" position="220px 0px" size="532px 34px"/>
+                <!-- Rows a little shorter than the other panels', so all six fit. -->
+                <BoxLayout profile="tc_detailRows" id="financesInvoiceRows" position="704px -84px" size="752px 204px">
+                    <GuiElement profile="tc_detailRow" size="752px 30px">
+                        <Text profile="tc_detailLabel" text="$l10n_tc_jobDetails_customer" position="0px 0px" size="200px 30px"/>
+                        <Text profile="tc_detailValue" id="financesInvoiceCustomer" text="" position="220px 0px" size="532px 30px"/>
                         <Bitmap profile="tc_detailRowDivider"/>
                     </GuiElement>
-                    <GuiElement profile="tc_detailRow" size="752px 34px">
-                        <Text profile="tc_detailLabel" text="$l10n_tc_finances_issued" position="0px 0px"/>
-                        <Text profile="tc_detailValue" id="financesInvoiceIssued" text="" position="220px 0px" size="532px 34px"/>
+                    <GuiElement profile="tc_detailRow" size="752px 30px">
+                        <Text profile="tc_detailLabel" text="$l10n_tc_finances_amount" position="0px 0px" size="200px 30px"/>
+                        <Text profile="tc_detailValue" id="financesInvoiceAmount" text="" position="220px 0px" size="532px 30px"/>
                         <Bitmap profile="tc_detailRowDivider"/>
                     </GuiElement>
-                    <GuiElement profile="tc_detailRow" size="752px 34px">
-                        <Text profile="tc_detailLabel" text="$l10n_tc_finances_due" position="0px 0px"/>
-                        <Text profile="tc_detailValue" id="financesInvoiceDue" text="" position="220px 0px" size="532px 34px"/>
+                    <GuiElement profile="tc_detailRow" size="752px 30px">
+                        <Text profile="tc_detailLabel" text="$l10n_tc_finances_issued" position="0px 0px" size="200px 30px"/>
+                        <Text profile="tc_detailValue" id="financesInvoiceIssued" text="" position="220px 0px" size="532px 30px"/>
                         <Bitmap profile="tc_detailRowDivider"/>
                     </GuiElement>
-                    <GuiElement profile="tc_detailRow" size="752px 34px">
-                        <Text profile="tc_detailLabel" text="$l10n_tc_finances_status" position="0px 0px"/>
-                        <RoundCorner profile="tc_chip" id="financesInvoiceStatusChip" position="220px -7px" size="110px 20px"/>
-                        <Text profile="tc_chipText" id="financesInvoiceStatusChipText" position="220px -7px" size="110px 20px"/>
-                        <Text profile="tc_detailValue" id="financesInvoiceStatusNote" text="" position="345px 0px" size="407px 34px"/>
+                    <GuiElement profile="tc_detailRow" size="752px 30px">
+                        <Text profile="tc_detailLabel" text="$l10n_tc_finances_due" position="0px 0px" size="200px 30px"/>
+                        <Text profile="tc_detailValue" id="financesInvoiceDue" text="" position="220px 0px" size="532px 30px"/>
+                        <Bitmap profile="tc_detailRowDivider"/>
+                    </GuiElement>
+                    <GuiElement profile="tc_detailRow" size="752px 30px">
+                        <Text profile="tc_detailLabel" text="$l10n_tc_finances_status" position="0px 0px" size="200px 30px"/>
+                        <RoundCorner profile="tc_chip" id="financesInvoiceStatusChip" position="220px -5px" size="110px 20px"/>
+                        <Text profile="tc_chipText" id="financesInvoiceStatusChipText" position="220px -5px" size="110px 20px"/>
+                        <Text profile="tc_detailValue" id="financesInvoiceStatusNote" text="" position="345px 0px" size="407px 30px"/>
                         <!-- A paid invoice: on time or how late, in place of the note. -->
-                        <RoundCorner profile="tc_chip" id="financesInvoiceTimelinessChip" position="345px -7px" size="130px 20px"/>
-                        <Text profile="tc_chipText" id="financesInvoiceTimelinessChipText" position="345px -7px" size="130px 20px"/>
+                        <RoundCorner profile="tc_chip" id="financesInvoiceTimelinessChip" position="345px -5px" size="130px 20px"/>
+                        <Text profile="tc_chipText" id="financesInvoiceTimelinessChipText" position="345px -5px" size="130px 20px"/>
                         <Bitmap profile="tc_detailRowDivider"/>
                     </GuiElement>
-                    <GuiElement profile="tc_detailRowTall" size="752px 64px">
-                        <Text profile="tc_detailLabel" text="$l10n_tc_finances_job" position="0px 0px"/>
-                        <Text profile="tc_detailValueTall" id="financesInvoiceJob" text="" position="220px -9px" size="532px 58px" textMaxNumLines="2"/>
+                    <GuiElement profile="tc_detailRowTall" size="752px 54px">
+                        <Text profile="tc_detailLabel" text="$l10n_tc_finances_job" position="0px 0px" size="200px 30px"/>
+                        <Text profile="tc_detailValueTall" id="financesInvoiceJob" text="" position="220px -7px" size="532px 45px" textMaxNumLines="2"/>
                     </GuiElement>
                 </BoxLayout>
 
