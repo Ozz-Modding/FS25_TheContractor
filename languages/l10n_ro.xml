@@ -349,10 +349,11 @@
 		<text name="tc_import_count" text="%d din %d" />
 		<text name="tc_import_bringBalance" text="Adu soldul" />
 		<text name="tc_import_bringReputation" text="Adu reputația" />
+		<text name="tc_import_invoices" text="Facturi neplătite" />
 		<text name="tc_import_balanceAfter" text="Sold final" />
 		<text name="tc_import_noMachines" text="Această companie nu are utilaje." />
 		<text name="tc_import_staysTitle" text="Rămâne în urmă" />
-		<text name="tc_import_stays" text="Campaniile publicitare nu vin cu compania, așa că va trebui să cumperi altele aici. Mai rămân în urmă: lucrările și facturile, părerea fermierilor despre tine, proviziile (primești o parte din valoarea lor), animalele, terenurile (și cele arendate) și clădirile. Cealaltă salvare nu se modifică." />
+		<text name="tc_import_stays" text="Campaniile publicitare nu vin cu compania, așa că va trebui să cumperi altele aici. Mai rămân în urmă: lucrările și facturile (dacă aduci soldul, primești sumele datorate, mai puțin cele nerecuperabile), părerea fermierilor despre tine, proviziile (primești o parte din valoarea lor), animalele, terenurile (și cele arendate) și clădirile. Cealaltă salvare nu se modifică." />
 		<text name="tc_import_status_ready" text="Gata" />
 		<text name="tc_import_status_loadsMod" text="Încarcă modul" />
 		<text name="tc_import_status_needsReload" text="Cere reîncărcare" />
@@ -2249,6 +2250,10 @@
 		<text name="tc_allocation_crewRolesRecommended" text="%s (recomandat)" />
 		<text name="tc_allocation_crewRolesQualified" text="Ambele sunt calificate pentru partea lor." />
 		<text name="tc_allocation_underqualifiedWarning" text="%s este subcalificat: %s %d, lucrarea necesită %d - așteptați-vă la o recompensă redusă și la uzură suplimentară a mașinilor." />
+		<text name="tc_allocation_quality" text="Calitate estimată" />
+		<text name="tc_allocation_qualityRange" text="Cam %d-%d%%" />
+		<text name="tc_allocation_quality_morale" text="Moral" />
+		<text name="tc_allocation_quality_condition" text="Starea utilajelor" />
 		<text name="tc_overview_noticesHeading" text="Important" />
 		<text name="tc_overview_noticesEmpty" text="Nimic de raportat." />
 		<text name="tc_overview_noticeLine" text="- %s" />
@@ -2978,7 +2983,7 @@
 		<text name="tc_help_company_5_title" text="Stocul tău" />
 		<text name="tc_help_company_5" text="Locurile de muncă preiau semințe, îngrășăminte, erbicide, var și motorină din stocul propriei ferme, așa că păstrează câteva. Fila Consumabile arată ce ai. Ajutoarele nu își cumpără niciodată propriul combustibil, semințe sau îngrășăminte cât timp acest mod este activ: setările jocului pentru acestea sunt dezactivate." />
 		<text name="tc_help_company_6_title" text="Aducerea unei companii din altă salvare" />
-		<text name="tc_help_company_6" text="În modul pentru un singur jucător, alege Importă compania în fila Prezentare generală ca să aduci o companie din altă salvare în loc să creezi una. Vin personalul, cheltuielile generale și utilajele alese, iar dacă vrei și soldul și reputația. Campaniile publicitare rămân în urmă, la fel ca lucrările, proviziile, terenurile și clădirile. Utilajele al căror mod nu poate fi încărcat imediat sosesc după ce salvezi și încarci din nou jocul. Cealaltă salvare nu se modifică." />
+		<text name="tc_help_company_6" text="În modul pentru un singur jucător, alege Importă compania în fila Prezentare generală ca să aduci o companie din altă salvare în loc să creezi una. Vin personalul, cheltuielile generale și utilajele alese, iar dacă vrei și soldul și reputația. Dacă aduci soldul, primești și ce mai datorează clienții vechii companii, mai puțin facturile nerecuperabile. Campaniile publicitare rămân în urmă, la fel ca lucrările, proviziile, terenurile și clădirile. Utilajele al căror mod nu poate fi încărcat imediat sosesc după ce salvezi și încarci din nou jocul. Cealaltă salvare nu se modifică." />
 		<text name="tc_help_menu_title" text="Meniul Antreprenor" />
 		<text name="tc_help_menu_1" text="Totul se execută din pagina Antreprenor din meniul din joc. Filele sale sunt în partea de sus, iar acțiunile fiecărei file se află în bara de butoane din partea de jos: acestea acționează asupra rândului evidențiat. Ctrl dreapta + C o deschide direct (tasta poate fi schimbată în setările de control)." />
 		<text name="tc_help_menu_2_title" text="Prezentare generală" />
@@ -3060,6 +3065,8 @@
 		<text name="tc_help_allocating_1" text="Pentru a finaliza o sarcină, evidențiați-o în fila Lucrări și alegeți Alocare. Alegeți un muncitor (sau Do It Myself) și mașinile pe care le veți lua: un tractor și un utilaj, o combină de recoltat și un heder, iar pentru recoltare și transport, un tractor și o remorcă de transport sau, în schimb, un camion cu propria platformă care preia recolta. Un rezervor de îngrășământ este prevăzut cu bara de împrăștiere sau injectorul prin care este împrăștiat: alegeți rezervorul și cel atașat la acesta vine și el. În mod similar, o semănătoare care se montează pe o grapă rotativă este prevăzută cu grapa sa: alegeți oricare dintre ele și vine și cealaltă." />
 		<text name="tc_help_allocating_2_title" text="Avertismente" />
 		<text name="tc_help_allocating_2" text="Dialogul vă avertizează despre orice problemă: un muncitor care nu are abilitățile necesare lucrării (așteptați-vă la o calitate mai scăzută și uzură suplimentară), fără certificat, consumabile lipsă, o mașină care necesită golire, o revizie sau o reparație mai întâi. Mașinile care sunt ocupate, în uz sau încă pe drum de întoarcere nu pot fi selectate." />
+		<text name="tc_help_allocating_7_title" text="Calitate estimată" />
+		<text name="tc_help_allocating_7" text="După ce ai ales echipa și utilajele, Calitate estimată arată aproximativ ce scor ar obține lucrarea dacă totul merge bine și ce o trage cel mai mult în jos. Contează valoarea mai slabă dintre abilitatea pentru lucrare și experiența cu acea mărime de tractor, așa că un muncitor priceput pe un tractor pe care abia îl cunoaște tot face o treabă slabă. Este doar un ghid: norocul din ziua respectivă, o blocare sau un utilaj în stare mai proastă decât știi o pot schimba." />
 		<text name="tc_help_allocating_3_title" text="Pleacă" />
 		<text name="tc_help_allocating_3" text="Un muncitor angajat conduce ajutorul AI din jocul de bază pe câmp, face treaba și se întoarce. În timp ce sunt plecați, mașinile sunt în afara curții și nu pot fi folosite sau vândute." />
 		<text name="tc_help_allocating_4_title" text="Lucrători blocați" />

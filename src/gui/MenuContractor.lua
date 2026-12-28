@@ -62,13 +62,32 @@ MenuContractor.HEADER_TITLES = {
     [MenuContractor.SUB_CATEGORY.SHOW] = "tc_header_show",
 }
 
-local function formatTargetDate(period, dayInPeriod)
-    return string.format("%s %d", g_i18n:getText("ui_month" .. TCCalendar.getMonth(period)), dayInPeriod)
+-- An absolute (monotonic) day without its year, for a list or a chip with
+-- no room for it. At one day per month it's just the month: "August 1" reads
+-- as August of year 1.
+local function formatMonotonicDayShort(day)
+    return TCCalendar.formatDayShort(day)
 end
 
--- An absolute (monotonic) day, as formatTargetDate shows a job's due date.
+-- The same, with the year when it isn't this one.
 local function formatMonotonicDay(day)
-    return formatTargetDate(TCCalendar.getPeriodFromDay(day), TCCalendar.getDayInPeriodFromDay(day))
+    return TCCalendar.isInAnotherYear(day) and TCCalendar.formatDay(day) or TCCalendar.formatDayShort(day)
+end
+
+-- A job's due day (its targetPeriod and targetDayInPeriod are the same day,
+-- all there is until an old save's deadline is resolved).
+local function getJobDueDay(job)
+    return job.deadlineDay or TheContractorJobs.getNextOccurrenceDay(job.targetPeriod, job.targetDayInPeriod)
+end
+
+-- A job's due date for a list, without the year, and for a details row, with
+-- it when it isn't this one.
+local function formatJobDueShort(job)
+    return formatMonotonicDayShort(getJobDueDay(job))
+end
+
+local function formatJobDueDate(job)
+    return formatMonotonicDay(getJobDueDay(job))
 end
 
 -- Compact per-tier tractor rating for a list cell (e.g. "S5 M1 L8"), as
@@ -1735,7 +1754,7 @@ function MenuContractor:refreshCurrentJobsState(farmId, jobs)
             -- "Fendt 942 Vario: Workshop Repair - In the workshop, due June 14".
             table.insert(lines, string.format(g_i18n:getText("tc_repair_overviewLine"), job:getLocationText(),
                 job:getTypeText(), (self:getJobStatusChip(job)),
-                formatTargetDate(job.targetPeriod, job.targetDayInPeriod)))
+                formatJobDueShort(job)))
         else
             table.insert(lines, self:getCurrentJobLine(job))
         end
@@ -3402,7 +3421,7 @@ function MenuContractor:updateInboxDetails()
     local readyDay = job:getFutureReadyDay()
     self.inboxRowReady:setVisible(readyDay ~= nil)
     self.inboxDetailReadyDate:setText(readyDay ~= nil and formatMonotonicDay(readyDay) or "")
-    self.inboxDetailTargetDate:setText(formatTargetDate(job.targetPeriod, job.targetDayInPeriod))
+    self.inboxDetailTargetDate:setText(formatJobDueDate(job))
     self.inboxDetailPrice:setText(g_i18n:formatMoney(job:getPrice(), 0, true, true))
     self:setInboxUrgentChip(job)
     self.inboxDetailCrew:setText(self:getJobCrewText(job))
@@ -3511,7 +3530,7 @@ function MenuContractor:updateInboxWorkshopDetails(job)
     end
     self.inboxDetailField:setText(machineText)
     self.inboxRowReady:setVisible(false)
-    self.inboxDetailTargetDate:setText(formatTargetDate(job.targetPeriod, job.targetDayInPeriod))
+    self.inboxDetailTargetDate:setText(formatJobDueDate(job))
     self.inboxDetailPrice:setText(MenuContractor.getJobPriceText(job))
     self:setInboxUrgentChip(job)
     self.inboxDetailCrew:setText(MenuContractor.getWorkshopWorkText(job))
@@ -4044,7 +4063,7 @@ function MenuContractor:populateCellForItemInSection(list, section, index, cell)
 
     cell:getAttribute("field"):setText(job:getListFieldText())
 
-    cell:getAttribute("targetDate"):setText(formatTargetDate(job.targetPeriod, job.targetDayInPeriod))
+    cell:getAttribute("targetDate"):setText(formatJobDueShort(job))
     cell:getAttribute("price"):setText(MenuContractor.getJobPriceText(job))
 
     -- Live, same reasoning as updateInboxDetails.
@@ -4470,7 +4489,7 @@ end
 
 -- A job's due date with how long's left: "today", "tomorrow" or "N days".
 local function formatDueWithDaysLeft(job)
-    local dateText = formatTargetDate(job.targetPeriod, job.targetDayInPeriod)
+    local dateText = formatJobDueDate(job)
     local daysLeft = TCJobList.getDaysLeft(job, g_currentMission.environment.currentMonotonicDay)
     if daysLeft == nil then
         return dateText
@@ -4495,7 +4514,7 @@ function MenuContractor:getJobListChip(job)
     end
     local readyDay = job.state == TheContractorJob.STATE.ACCEPTED and job:getFutureReadyDay() or nil
     if readyDay ~= nil then
-        return string.format(g_i18n:getText("tc_jobs_readyChip"), formatMonotonicDay(readyDay)), "neutral"
+        return string.format(g_i18n:getText("tc_jobs_readyChip"), formatMonotonicDayShort(readyDay)), "neutral"
     end
     return self:getJobStatusChip(job)
 end
@@ -4509,7 +4528,7 @@ local function formatListDue(job)
     elseif daysLeft == 1 then
         return g_i18n:getText("tc_jobs_listDueTomorrow")
     end
-    return formatTargetDate(job.targetPeriod, job.targetDayInPeriod)
+    return formatJobDueShort(job)
 end
 
 function MenuContractor:populateJobCell(index, cell)
@@ -5328,7 +5347,7 @@ function MenuContractor:getJobDetailRows(job)
     if readyDay ~= nil then
         add(g_i18n:getText("tc_jobDetails_readyFrom"), formatMonotonicDay(readyDay))
     end
-    add(g_i18n:getText("tc_jobDetails_due"), formatTargetDate(job.targetPeriod, job.targetDayInPeriod))
+    add(g_i18n:getText("tc_jobDetails_due"), formatJobDueDate(job))
     -- 221: the skill it expects.
     local skillText, haulSkillText = MenuContractor.getExpectedSkillTexts(job)
     if skillText ~= nil then
@@ -5832,12 +5851,12 @@ function MenuContractor:populateWorkshopCell(index, cell)
         return
     elseif job.state == TheContractorJob.STATE.MISSED then
         -- The day it was due, and a Missed chip where the profit would be.
-        cell:getAttribute("due"):setText(formatTargetDate(job.targetPeriod, job.targetDayInPeriod))
+        cell:getAttribute("due"):setText(formatJobDueShort(job))
         setChip(cell:getAttribute("chip"), cell:getAttribute("chipText"), g_i18n:getText("tc_calendar_jobMissed"),
             "bad")
         return
     end
-    cell:getAttribute("due"):setText(formatTargetDate(job.targetPeriod, job.targetDayInPeriod))
+    cell:getAttribute("due"):setText(formatJobDueShort(job))
     local chipText, chipTone = self:getJobStatusChip(job)
     setChip(cell:getAttribute("chip"), cell:getAttribute("chipText"), chipText, chipTone)
 end
@@ -5878,7 +5897,7 @@ function MenuContractor:getCompletedWorkshopRows(job)
     add(g_i18n:getText("tc_repair_detailWork"), "", g_i18n:getText("tc_repair_kindChip_" ..
         TheContractorRepairContracts.getWorkKey(job)), "info")
     if job.state == TheContractorJob.STATE.MISSED then
-        add(g_i18n:getText("tc_jobDetails_due"), formatTargetDate(job.targetPeriod, job.targetDayInPeriod))
+        add(g_i18n:getText("tc_jobDetails_due"), formatJobDueDate(job))
         table.insert(rows, { section = g_i18n:getText("tc_workshop_sectionEarnings") })
         local cost, _, _, costKey = MenuContractor.getWorkshopEarnings(job)
         add(g_i18n:getText(costKey), money(cost))
@@ -6392,6 +6411,51 @@ local function setRatingChip(chip, chipText, stat, rating, required)
     setChip(chip, chipText, string.format(g_i18n:getText("tc_observers_rating"), getStatTitle(stat), rating), tone)
 end
 
+-- 263: TheContractorJobs:estimateQuality for the current picks, or nil until
+-- the crew and kit are complete, and on work that's never judged (the farm's
+-- own field, a workshop job, one with nothing riding on it).
+function MenuContractor:getAllocationQuality(job)
+    local workerIds = self.allocationSelectedWorkerIds
+    if job:isWorkshop() or job:isOwnField() or TheContractorJobs.hasNoConsequences(job) or
+            self:isAllocationNobodyPicked() or TheContractorAllocation.getCrewShapeError(job, workerIds) ~= nil then
+        return nil
+    end
+    local allocation = g_currentMission.TheContractor.Allocation
+    local equipmentIds = self:getSelectedAllocationEquipmentIds(false)
+    local haulageIds = self:getSelectedAllocationEquipmentIds(true)
+    if #allocation:getMissingFromSelection(job, equipmentIds) > 0 or (self:isHaulageCrewPicked(job) and
+            #allocation:getMissingHaulageFromSelection(job, haulageIds) > 0) then
+        return nil
+    end
+    local operatorId, haulerId = allocation:assignCrewRoles(g_currentMission:getFarmId(), job, workerIds,
+        equipmentIds, haulageIds)
+    return g_currentMission.TheContractor.Jobs:estimateQuality(job, operatorId, haulerId, equipmentIds, haulageIds)
+end
+
+-- 263: the estimate as a chip, then the two things costing it most.
+function MenuContractor:updateAllocationQuality(job)
+    local low, high, reasons = self:getAllocationQuality(job)
+    self.allocationQualityRow:setVisible(low ~= nil)
+    if low == nil then
+        return
+    end
+    local text = low == high and string.format("%d%%", low) or
+        string.format(g_i18n:getText("tc_allocation_qualityRange"), low, high)
+    setChip(self.allocationQualityChip1, self.allocationQualityChipText1, text, getQualityChipTone((low + high) / 2))
+
+    local function setReason(chip, chipText, reason)
+        local reasonText = nil
+        if reason ~= nil and reason.kind == "skill" then
+            reasonText = string.format("%s %d/%d", getStatTitle(reason.stat), reason.rating, job.requiredSkillLevel)
+        elseif reason ~= nil then
+            reasonText = g_i18n:getText("tc_allocation_quality_" .. reason.kind)
+        end
+        setChip(chip, chipText, reasonText, "warn")
+    end
+    setReason(self.allocationQualityChip2, self.allocationQualityChipText2, reasons[1])
+    setReason(self.allocationQualityChip3, self.allocationQualityChipText3, reasons[2])
+end
+
 -- 221: under the pickers, the skill the job expects, the highlighted
 -- worker's ratings for their part of it (the hauler's if the crew puts
 -- them there; for anyone not on the crew, the field work's, plus haulage on
@@ -6401,8 +6465,16 @@ function MenuContractor:updateAllocationWorkerInfo(job)
     self.allocationSkillRow:setVisible(skillText ~= nil)
     setChip(self.allocationSkillChip1, self.allocationSkillChipText1, skillText, "info")
     setChip(self.allocationSkillChip2, self.allocationSkillChipText2, haulSkillText, "info")
+    self:updateAllocationQuality(job)
 
     local farmId = g_currentMission:getFarmId()
+    -- 263: the level counts for the size of tractor too.
+    local usesTractor = g_currentMission.TheContractor.Allocation:jobMayNeedTractor(farmId, job) or
+        g_currentMission.TheContractor.Allocation:getRequiredTier(self:getSelectedAllocationEquipmentIds(true)) ~= nil
+    setChip(self.allocationSkillChip3, self.allocationSkillChipText3, skillText ~= nil and usesTractor and
+        string.format(g_i18n:getText("tc_inbox_skillValue"), g_i18n:getText("tc_allocation_role_tractor"),
+            job.requiredSkillLevel) or nil, "info")
+
     local row = self.allocationWorkerRows ~= nil and self.allocationWorkerRows[self.allocationHighlightedWorkerIndex]
         or nil
     local worker = row ~= nil and row.workerId ~= nil and

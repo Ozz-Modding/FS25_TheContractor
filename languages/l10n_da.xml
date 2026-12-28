@@ -349,10 +349,11 @@
 		<text name="tc_import_count" text="%d af %d" />
 		<text name="tc_import_bringBalance" text="Tag saldoen med" />
 		<text name="tc_import_bringReputation" text="Tag omdømmet med" />
+		<text name="tc_import_invoices" text="Ubetalte fakturaer" />
 		<text name="tc_import_balanceAfter" text="Saldo bagefter" />
 		<text name="tc_import_noMachines" text="Denne virksomhed har ingen maskiner." />
 		<text name="tc_import_staysTitle" text="Bliver tilbage" />
-		<text name="tc_import_stays" text="Reklamekampagner følger ikke med virksomheden, så du skal købe nye her. Disse bliver også tilbage: job og fakturaer, hvad landmændene synes om dig, forsyninger (du får en del af deres værdi), dyr, jord (også lejet) og bygninger. Det andet gemte spil ændres ikke." />
+		<text name="tc_import_stays" text="Reklamekampagner følger ikke med virksomheden, så du skal købe nye her. Disse bliver også tilbage: job og fakturaer (tager du saldoen med, får du det skyldige beløb, undtagen fakturaer, der aldrig bliver betalt), hvad landmændene synes om dig, forsyninger (du får en del af deres værdi), dyr, jord (også lejet) og bygninger. Det andet gemte spil ændres ikke." />
 		<text name="tc_import_status_ready" text="Klar" />
 		<text name="tc_import_status_loadsMod" text="Indlæser mod" />
 		<text name="tc_import_status_needsReload" text="Skal genindlæses" />
@@ -2249,6 +2250,10 @@
 		<text name="tc_allocation_crewRolesRecommended" text="%s (anbefales)" />
 		<text name="tc_allocation_crewRolesQualified" text="Begge er kvalificerede til deres del." />
 		<text name="tc_allocation_underqualifiedWarning" text="%s er underkvalificeret: %s %d, jobbet kræver %d - forvent en reduceret belønning og ekstra slid på maskinerne." />
+		<text name="tc_allocation_quality" text="Anslået kvalitet" />
+		<text name="tc_allocation_qualityRange" text="Ca. %d-%d%%" />
+		<text name="tc_allocation_quality_morale" text="Moral" />
+		<text name="tc_allocation_quality_condition" text="Maskinernes tilstand" />
 		<text name="tc_overview_noticesHeading" text="Vigtigt" />
 		<text name="tc_overview_noticesEmpty" text="Intet at rapportere." />
 		<text name="tc_overview_noticeLine" text="- %s" />
@@ -2978,7 +2983,7 @@
 		<text name="tc_help_company_5_title" text="Dit lager" />
 		<text name="tc_help_company_5" text="Job tager frø, gødning, herbicid, kalk og diesel fra din egen gårds lager, så behold noget. Fanen Forsyninger viser, hvad du har. Hjælpere køber aldrig deres eget brændstof, frø eller gødning, mens denne mod er aktiv: spillets indstillinger for det er slået fra." />
 		<text name="tc_help_company_6_title" text="Hent en virksomhed fra et andet gemt spil" />
-		<text name="tc_help_company_6" text="I singleplayer kan du vælge Importér virksomhed på fanen Oversigt for at hente en virksomhed fra et andet gemt spil i stedet for at oprette en. Personalet, de faste udgifter og de maskiner, du vælger, følger med, og også saldoen og omdømmet, hvis du vil. Reklamekampagner bliver tilbage, ligesom job, forsyninger, jord og bygninger. Maskiner, hvis mod ikke kan indlæses med det samme, kommer, når du har gemt og indlæst spillet igen. Det andet gemte spil ændres ikke." />
+		<text name="tc_help_company_6" text="I singleplayer kan du vælge Importér virksomhed på fanen Oversigt for at hente en virksomhed fra et andet gemt spil i stedet for at oprette en. Personalet, de faste udgifter og de maskiner, du vælger, følger med, og også saldoen og omdømmet, hvis du vil. Tager du saldoen med, får du også det, som den gamle virksomheds kunder stadig skylder, undtagen fakturaer, der aldrig bliver betalt. Reklamekampagner bliver tilbage, ligesom job, forsyninger, jord og bygninger. Maskiner, hvis mod ikke kan indlæses med det samme, kommer, når du har gemt og indlæst spillet igen. Det andet gemte spil ændres ikke." />
 		<text name="tc_help_menu_title" text="Entreprenørmenuen" />
 		<text name="tc_help_menu_1" text="Alt køres fra siden Entreprenør i spillets menu. Dens faner er øverst, og hver fanes handlinger er i knaplinjen nederst: de reagerer på den fremhævede række. Højre Ctrl + C åbner den direkte (tasten kan ændres under Styring)." />
 		<text name="tc_help_menu_2_title" text="Oversigt" />
@@ -3060,6 +3065,8 @@
 		<text name="tc_help_allocating_1" text="For at få et job udført skal du markere det på fanen Job og vælge Alloker. Vælg en arbejder (eller Gør det selv) og de maskiner, der skal tages: en traktor og redskab, en mejetærsker og skærebord, og til høst og transport en transporttraktor og trailer, eller i stedet en lastbil med eget lad, der tager afgrøden. En gylletank følger med den dryppebjælke eller nedsprøjtningsdyse, den spreder igennem: vælg tanken, og den, der er koblet til den, kommer også. Ligeledes følger en såmaskine, der er monteret på en rotorharve, med sin harve: vælg den ene, og den anden kommer også." />
 		<text name="tc_help_allocating_2_title" text="Advarsler" />
 		<text name="tc_help_allocating_2" text="Dialogboksen advarer dig om alt, der er galt: en arbejder, der mangler de færdigheder, jobbet kræver (forvent lavere kvalitet og ekstra slid), intet certifikat, manglende forsyninger, en maskine, der først skal tømmes, serviceres eller repareres. Maskiner, der er optaget, i brug eller stadig er på vej tilbage, kan ikke vælges." />
+		<text name="tc_help_allocating_7_title" text="Anslået kvalitet" />
+		<text name="tc_help_allocating_7" text="Når mandskab og maskiner er valgt, viser Anslået kvalitet omtrent, hvad jobbet ville score, hvis alt går glat, og hvad der trækker mest ned. Det laveste tæller af medarbejderens færdighed til arbejdet og erfaring med den traktorstørrelse, så en dygtig medarbejder på en traktor, de knap kender, gør det stadig dårligt. Det er kun en rettesnor: held på dagen, at sidde fast eller en maskine i dårligere stand, end du ved, kan ændre det." />
 		<text name="tc_help_allocating_3_title" text="Afsted" />
 		<text name="tc_help_allocating_3" text="En ansat arbejder kører grundspillets AI-hjælper ud på marken, udfører arbejdet og kommer tilbage. Mens de er væk, er maskinerne ude af gården og kan ikke bruges eller sælges." />
 		<text name="tc_help_allocating_4_title" text="Fastlåste arbejdere" />

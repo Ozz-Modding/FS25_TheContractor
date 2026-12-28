@@ -349,10 +349,11 @@
 		<text name="tc_import_count" text="%d sur %d" />
 		<text name="tc_import_bringBalance" text="Reprendre le solde" />
 		<text name="tc_import_bringReputation" text="Reprendre la réputation" />
+		<text name="tc_import_invoices" text="Factures impayées" />
 		<text name="tc_import_balanceAfter" text="Solde final" />
 		<text name="tc_import_noMachines" text="Cette entreprise n'a aucune machine." />
 		<text name="tc_import_staysTitle" text="Reste sur place" />
-		<text name="tc_import_stays" text="Les campagnes publicitaires ne suivent pas : vous devrez en acheter de nouvelles ici. Restent aussi sur place : les travaux et factures, l'opinion des agriculteurs, les fournitures (une partie de leur valeur vous est payée), les animaux, les terres (louées comprises) et les bâtiments. L'autre sauvegarde n'est pas modifiée." />
+		<text name="tc_import_stays" text="Les campagnes publicitaires ne suivent pas : vous devrez en acheter de nouvelles ici. Restent aussi sur place : les travaux et factures (si vous apportez le solde, les sommes dues vous sont payées, sauf les créances irrécouvrables), l'opinion des agriculteurs, les fournitures (une partie de leur valeur vous est payée), les animaux, les terres (louées comprises) et les bâtiments. L'autre sauvegarde n'est pas modifiée." />
 		<text name="tc_import_status_ready" text="Prête" />
 		<text name="tc_import_status_loadsMod" text="Charge son mod" />
 		<text name="tc_import_status_needsReload" text="À recharger" />
@@ -2249,6 +2250,10 @@
 		<text name="tc_allocation_crewRolesRecommended" text="%s (recommandé)" />
 		<text name="tc_allocation_crewRolesQualified" text="Les deux sont qualifiés pour leur tâche." />
 		<text name="tc_allocation_underqualifiedWarning" text="%s est sous-qualifié : %s %d, la tâche nécessite %d – attendez-vous à une récompense réduite et à une usure accrue des machines." />
+		<text name="tc_allocation_quality" text="Qualité estimée" />
+		<text name="tc_allocation_qualityRange" text="Environ %d-%d%%" />
+		<text name="tc_allocation_quality_morale" text="Moral" />
+		<text name="tc_allocation_quality_condition" text="État des machines" />
 		<text name="tc_overview_noticesHeading" text="Important" />
 		<text name="tc_overview_noticesEmpty" text="Rien à signaler." />
 		<text name="tc_overview_noticeLine" text="- %s" />
@@ -2978,7 +2983,7 @@
 		<text name="tc_help_company_5_title" text="Vos stocks" />
 		<text name="tc_help_company_5" text="Les travaux agricoles utilisent les semences, l'engrais, l'herbicide, la chaux et le diesel de votre propre stock. Assurez-vous d'en conserver. L'onglet « Fournitures » affiche vos stocks. Les ouvriers n'achètent jamais leur propre carburant, leurs semences ou leur engrais lorsque ce mod est installé : cette option est désactivée dans les paramètres du jeu." />
 		<text name="tc_help_company_6_title" text="Amener une entreprise d'une autre sauvegarde" />
-		<text name="tc_help_company_6" text="En solo, choisissez « Importer une entreprise » dans l'onglet « Aperçu » pour amener une entreprise d'une autre sauvegarde au lieu d'en créer une. Son personnel, ses frais généraux et les machines choisies la suivent, ainsi que son solde et sa réputation si vous le voulez. Les campagnes publicitaires restent sur place, comme les travaux, les fournitures, les terres et les bâtiments. Les machines dont le mod ne peut pas être chargé tout de suite arrivent après avoir sauvegardé et rechargé la partie. L'autre sauvegarde n'est pas modifiée." />
+		<text name="tc_help_company_6" text="En solo, choisissez « Importer une entreprise » dans l'onglet « Aperçu » pour amener une entreprise d'une autre sauvegarde au lieu d'en créer une. Son personnel, ses frais généraux et les machines choisies la suivent, ainsi que son solde et sa réputation si vous le voulez. Si vous apportez le solde, vous recevez aussi ce que les clients de l'ancienne entreprise doivent encore, sauf les créances irrécouvrables. Les campagnes publicitaires restent sur place, comme les travaux, les fournitures, les terres et les bâtiments. Les machines dont le mod ne peut pas être chargé tout de suite arrivent après avoir sauvegardé et rechargé la partie. L'autre sauvegarde n'est pas modifiée." />
 		<text name="tc_help_menu_title" text="Le menu « Entrepreneur »" />
 		<text name="tc_help_menu_1" text="Tout se gère depuis la page « Entrepreneur » du menu du jeu. Les onglets se trouvent en haut, et les actions de chaque onglet sont accessibles via la barre de boutons en bas : elles s'appliquent à la ligne sélectionnée. Ctrl droit + C l'ouvre directement (la touche se change dans les commandes)." />
 		<text name="tc_help_menu_2_title" text="Vue d'ensemble" />
@@ -3060,6 +3065,8 @@
 		<text name="tc_help_allocating_1" text="Pour effectuer une tâche, sélectionnez-la dans l'onglet « Tâches » et choisissez « Attribuer ». Choisissez un opérateur (ou « Faire le travail moi-même ») et les machines à utiliser : un tracteur et son outil, une moissonneuse-batteuse et sa barre de coupe, et pour la récolte et le transport, un tracteur et sa remorque, ou un camion avec sa propre benne pour transporter la récolte. Une cuve à lisier est associée à la rampe d'épandage ou à l'injecteur : sélectionnez la cuve, et l'outil qui y est attelé sera également sélectionné. De même, un semoir monté sur une herse rotative est associé à sa herse : sélectionnez l'un, et l'autre sera également sélectionné." />
 		<text name="tc_help_allocating_2_title" text="Avertissements" />
 		<text name="tc_help_allocating_2" text="Le dialogue vous avertit de tout problème : ouvrier insuffisamment qualifié (qualité moindre et usure accrue à prévoir), absence de certificat, fournitures manquantes, machine à vider, nécessitant une révision ou une réparation. Les machines occupées, en cours d'utilisation ou en cours de retour ne peuvent pas être sélectionnées." />
+		<text name="tc_help_allocating_7_title" text="Qualité estimée" />
+		<text name="tc_help_allocating_7" text="Une fois l'équipe et les machines choisies, Qualité estimée indique à peu près le score du travail si tout se passe bien, et ce qui le pénalise le plus. C'est la plus faible des deux valeurs qui compte : la compétence pour le travail ou l'expérience de cette taille de tracteur. Un bon ouvrier sur un tracteur qu'il connaît à peine fera donc du mauvais travail. Ce n'est qu'une indication : la chance du jour, un blocage ou une machine en moins bon état que vous ne le pensez peuvent la faire varier." />
 		<text name="tc_help_allocating_3_title" text="En route !" />
 		<text name="tc_help_allocating_3" text="Un ouvrier embauché conduit l'assistant IA du jeu de base jusqu'au champ, effectue le travail et revient. Pendant son absence, les machines sont hors du dépôt et ne peuvent être ni utilisées ni vendues." />
 		<text name="tc_help_allocating_4_title" text="Ouvriers bloqués" />

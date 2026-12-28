@@ -102,7 +102,7 @@ local function setup()
     for _, path in ipairs({ "util/TCCalendar", "util/TCWorkerAppearance", "util/TCNames", "business/Settings",
         "business/Worker", "business/Staff", "business/Strikes", "business/Office", "business/WorkingHours",
         "business/Training", "business/Workshop", "business/Agency", "business/Morale", "business/PayReviews",
-        "business/Holidays", "business/Overheads", "util/TCSaveReader" }) do
+        "business/Holidays", "business/Overheads", "business/Finances", "util/TCSaveReader" }) do
         world:load("src/" .. path .. ".lua")
     end
     TCADSWorkshop = { refresh = function() end }
@@ -401,6 +401,41 @@ test("with the balance its loan comes too, and reputation if asked for", functio
     assertEquals(world.balance, 7000)
     assertEquals(world.farm.loan, 2000)
     assertEquals(world.reputation, 42)
+end)
+
+-- The source's invoices: { amount, status, isBadDebt, farmId }.
+local function addInvoices(world, invoices)
+    for i, invoice in ipairs(invoices) do
+        local key = string.format("TheContractor.finances.invoice(%d)", i - 1)
+        world.contractor[key .. "#farmId"] = invoice.farmId or 1
+        world.contractor[key .. "#amount"] = invoice.amount
+        world.contractor[key .. "#status"] = invoice.status
+        world.contractor[key .. "#isBadDebt"] = invoice.isBadDebt or false
+    end
+end
+
+test("unpaid invoices are paid out with the balance only, bad debts and settled ones never", function()
+    local invoices = {
+        { amount = 100, status = "outstanding" }, { amount = 200, status = "overdue" },
+        { amount = 400, status = "pursuing" }, { amount = 1000, status = "paid" },
+        { amount = 2000, status = "writtenOff" }, { amount = 4000, status = "overdue", isBadDebt = true },
+        { amount = 8000, status = "outstanding", farmId = 2 },
+    }
+    local world = setup()
+    MoneyType.TC_JOB_PAYOUT = "tcJobPayout"
+    addInvoices(world, invoices)
+    assertEquals(TCCompanyImport.getPreview(SOURCE).invoicesValue, 700)
+    assertTrue(TCCompanyImport.import(1, SOURCE, choose({ movingCosts = 0, bringBalance = true })))
+    assertEquals(world.balance, 9700)
+    assertEquals(#world.payments, 1)
+    assertEquals(world.payments[1].amount, 700)
+    assertEquals(world.payments[1].moneyType, MoneyType.TC_JOB_PAYOUT)
+
+    world = setup()
+    addInvoices(world, invoices)
+    assertTrue(TCCompanyImport.import(1, SOURCE, choose({ movingCosts = 0 })))
+    assertEquals(world.balance, 1000)
+    assertEquals(#world.payments, 0)
 end)
 
 test("a refused import changes nothing", function()

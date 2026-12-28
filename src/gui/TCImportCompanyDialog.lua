@@ -153,7 +153,7 @@ end
 function TCImportCompanyDialog:getBalanceAfter(choices)
     local entry = self:getEntry()
     return TCCompanyImport.getBalanceAfter(g_farmManager:getFarmById(self.farmId):getBalance(),
-        entry.preview.source, entry.preview.suppliesValue, choices)
+        entry.preview, choices)
 end
 
 -- Opening -----------------------------------------------------------------------------
@@ -163,8 +163,8 @@ function TCImportCompanyDialog:onGuiSetupFinished()
 
     for _, id in ipairs({ "companyList", "machineList", "machinesEmpty", "balanceOption", "reputationOption",
         "movingOption", "selectButton", "importButton", "saveValue", "mapValue", "machinesValue", "staffValue",
-        "overheadsValue", "dealsValue", "reputationValue", "moneyValue", "loanValue", "suppliesValue", "movingValue",
-        "afterValue" }) do
+        "overheadsValue", "dealsValue", "reputationValue", "moneyValue", "loanValue", "suppliesValue", "invoicesValue",
+        "movingValue", "afterValue" }) do
         self[id] = self:getDescendantById(id)
     end
     for _, list in ipairs({ self.companyList, self.machineList }) do
@@ -252,8 +252,8 @@ function TCImportCompanyDialog:refreshChoices()
     self.importButton:setDisabled(not hasPreview)
     self:refreshSelectButton()
     if not hasPreview then
-        for _, element in ipairs({ self.machinesValue, self.dealsValue, self.suppliesValue, self.movingValue,
-            self.afterValue }) do
+        for _, element in ipairs({ self.machinesValue, self.dealsValue, self.suppliesValue, self.invoicesValue,
+            self.movingValue, self.afterValue }) do
             element:setText("-")
         end
         return
@@ -263,6 +263,7 @@ function TCImportCompanyDialog:refreshChoices()
     self.machinesValue:setText(string.format(g_i18n:getText("tc_import_count"), summary.numPicked, #entry.rows))
     self.dealsValue:setText(tostring(summary.numDeals))
     self.suppliesValue:setText(formatMoney(entry.preview.suppliesValue))
+    self.invoicesValue:setText(formatMoney(TCCompanyImport.getInvoicesPaid(entry.preview, choices)))
     self.movingValue:setText(formatMoney(-choices.movingCosts))
     self.afterValue:setText(formatMoney(self:getBalanceAfter(choices)))
 end

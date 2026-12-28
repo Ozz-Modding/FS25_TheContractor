@@ -349,10 +349,11 @@
 		<text name="tc_import_count" text="%d di %d" />
 		<text name="tc_import_bringBalance" text="Porta il saldo" />
 		<text name="tc_import_bringReputation" text="Porta la reputazione" />
+		<text name="tc_import_invoices" text="Fatture non pagate" />
 		<text name="tc_import_balanceAfter" text="Saldo finale" />
 		<text name="tc_import_noMachines" text="Questa azienda non ha macchine." />
 		<text name="tc_import_staysTitle" text="Resta indietro" />
-		<text name="tc_import_stays" text="Le campagne pubblicitarie non arrivano con l'azienda: dovrai comprarne di nuove qui. Restano indietro anche: lavori e fatture, l'opinione degli agricoltori, le scorte (ti viene pagata una parte del loro valore), gli animali, i terreni (anche in affitto) e gli edifici. L'altro salvataggio non viene modificato." />
+		<text name="tc_import_stays" text="Le campagne pubblicitarie non arrivano con l'azienda: dovrai comprarne di nuove qui. Restano indietro anche: lavori e fatture (se porti il saldo, ricevi quanto dovuto, tranne i crediti inesigibili), l'opinione degli agricoltori, le scorte (ti viene pagata una parte del loro valore), gli animali, i terreni (anche in affitto) e gli edifici. L'altro salvataggio non viene modificato." />
 		<text name="tc_import_status_ready" text="Pronta" />
 		<text name="tc_import_status_loadsMod" text="Carica la mod" />
 		<text name="tc_import_status_needsReload" text="Da ricaricare" />
@@ -2249,6 +2250,10 @@
 		<text name="tc_allocation_crewRolesRecommended" text="%s (consigliato)" />
 		<text name="tc_allocation_crewRolesQualified" text="Entrambi sono qualificati per la loro parte." />
 		<text name="tc_allocation_underqualifiedWarning" text="%s non è qualificato: %s %d, il lavoro richiede %d - aspettati una ricompensa ridotta e un'usura maggiore dei macchinari." />
+		<text name="tc_allocation_quality" text="Qualità stimata" />
+		<text name="tc_allocation_qualityRange" text="Circa %d-%d%%" />
+		<text name="tc_allocation_quality_morale" text="Morale" />
+		<text name="tc_allocation_quality_condition" text="Stato delle macchine" />
 		<text name="tc_overview_noticesHeading" text="Importante" />
 		<text name="tc_overview_noticesEmpty" text="Nulla da segnalare." />
 		<text name="tc_overview_noticeLine" text="- %s" />
@@ -2978,7 +2983,7 @@
 		<text name="tc_help_company_5_title" text="Le tue scorte" />
 		<text name="tc_help_company_5" text="I lavori richiedono sementi, fertilizzanti, erbicidi, calce e gasolio dalle scorte della tua fattoria, quindi tienine sempre una scorta. La scheda Forniture mostra le tue scorte. Gli aiutanti non acquistano mai carburante, sementi o fertilizzanti con questa mod attiva: le impostazioni di gioco relative a questo sono disattivate." />
 		<text name="tc_help_company_6_title" text="Portare un'azienda da un altro salvataggio" />
-		<text name="tc_help_company_6" text="In giocatore singolo, scegli Importa azienda nella scheda Panoramica per portare un'azienda da un altro salvataggio invece di crearne una. Arrivano il personale, le spese generali e le macchine che scegli, e se vuoi anche il saldo e la reputazione. Le campagne pubblicitarie restano indietro, come i lavori, le scorte, i terreni e gli edifici. Le macchine la cui mod non può essere caricata subito arrivano dopo aver salvato e ricaricato la partita. L'altro salvataggio non viene modificato." />
+		<text name="tc_help_company_6" text="In giocatore singolo, scegli Importa azienda nella scheda Panoramica per portare un'azienda da un altro salvataggio invece di crearne una. Arrivano il personale, le spese generali e le macchine che scegli, e se vuoi anche il saldo e la reputazione. Se porti il saldo, ricevi anche quanto devono ancora i clienti della vecchia azienda, tranne i crediti inesigibili. Le campagne pubblicitarie restano indietro, come i lavori, le scorte, i terreni e gli edifici. Le macchine la cui mod non può essere caricata subito arrivano dopo aver salvato e ricaricato la partita. L'altro salvataggio non viene modificato." />
 		<text name="tc_help_menu_title" text="Il menu Appaltatore" />
 		<text name="tc_help_menu_1" text="Tutto viene gestito dalla pagina Appaltatore del menu di gioco. Le sue schede si trovano nella parte superiore e le azioni di ciascuna scheda sono nella barra dei pulsanti in basso: agiscono sulla riga evidenziata. Ctrl destro + C la apre direttamente (puoi cambiare il tasto nei comandi)." />
 		<text name="tc_help_menu_2_title" text="Panoramica" />
@@ -3060,6 +3065,8 @@
 		<text name="tc_help_allocating_1" text="Per eseguire un lavoro, evidenzialo nella scheda Lavori e scegli Assegna. Scegli un operatore (o Fai da te) e le macchine da utilizzare: un trattore con attrezzo, una mietitrebbia con testata e, per la raccolta e il trasporto, un trattore da trasporto con rimorchio, oppure un camion con cassone proprio per il trasporto del raccolto. Una cisterna per liquami va con la barra di distribuzione o l'iniettore attraverso cui viene sparso: seleziona la cisterna e verrà agganciata anche quella. Allo stesso modo, una seminatrice montata su un erpice rotante va con il suo erpice: seleziona uno dei due e verrà agganciato anche l'altro." />
 		<text name="tc_help_allocating_2_title" text="Avvisi" />
 		<text name="tc_help_allocating_2" text="Il dialogo ti avvisa di eventuali problemi: un lavoratore non possiede le competenze necessarie per il lavoro (aspettati una qualità inferiore e un'usura maggiore), nessun certificato, materiali mancanti, una macchina da svuotare, che necessita prima di manutenzione o riparazione. Le macchine occupate, in uso o ancora in viaggio di ritorno non possono essere selezionate." />
+		<text name="tc_help_allocating_7_title" text="Qualità stimata" />
+		<text name="tc_help_allocating_7" text="Una volta scelte la squadra e le macchine, Qualità stimata mostra all'incirca il punteggio che il lavoro otterrebbe se tutto filasse liscio, e che cosa lo penalizza di più. Conta il valore più basso tra l'abilità per quel lavoro e l'esperienza con quella dimensione di trattore: un lavoratore abile su un trattore che conosce appena farà comunque un lavoro scadente. È solo un'indicazione: la fortuna del giorno, un blocco o una macchina in condizioni peggiori di quanto sai possono cambiarla." />
 		<text name="tc_help_allocating_3_title" text="Via!" />
 		<text name="tc_help_allocating_3" text="Un lavoratore assunto guida l'aiutante IA del gioco base fino al campo, svolge il lavoro e torna. Durante la sua assenza, le macchine vengono rimosse dal piazzale e non possono essere utilizzate o vendute." />
 		<text name="tc_help_allocating_4_title" text="Operatori bloccati" />

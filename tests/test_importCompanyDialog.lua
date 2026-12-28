@@ -61,19 +61,20 @@ local function setup()
     return world
 end
 
-local function openDialog(world, machines, suppliesValue)
+local function openDialog(world, machines, suppliesValue, invoicesValue)
     local dialog = TCImportCompanyDialog.new()
     dialog.farmId = 1
     dialog.sources = world.companies
     dialog.balanceOption, dialog.reputationOption, dialog.movingOption = element(2), element(1), element(2)
     for _, id in ipairs({ "machineList", "selectButton", "importButton", "machinesValue", "dealsValue",
-        "suppliesValue", "movingValue", "afterValue" }) do
+        "suppliesValue", "invoicesValue", "movingValue", "afterValue" }) do
         dialog[id] = element()
     end
     dialog.close = function() world.isClosed = true end
     TCCompanyImport.getPreview = function(source)
         world.numPreviews = (world.numPreviews or 0) + 1
-        return { source = source, machines = machines, suppliesValue = suppliesValue or 0 }
+        return { source = source, machines = machines, suppliesValue = suppliesValue or 0,
+            invoicesValue = invoicesValue or 0 }
     end
     return dialog
 end
@@ -144,10 +145,10 @@ end)
 
 test("the balance after follows the choices", function()
     local world = setup()
-    local dialog = openDialog(world, {}, 300)
+    local dialog = openDialog(world, {}, 300, 700)
     assertEquals(dialog:getBalanceAfter(dialog:getChoices()), 1000 + 300 - 500)
     dialog.balanceOption.state, dialog.movingOption.state = 1, 5
-    assertEquals(dialog:getBalanceAfter(dialog:getChoices()), 9000 + 300 - 2000)
+    assertEquals(dialog:getBalanceAfter(dialog:getChoices()), 9000 + 700 + 300 - 2000)
 end)
 
 test("Import asks first, then passes on what was picked", function()

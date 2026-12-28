@@ -349,10 +349,11 @@
 		<text name="tc_import_count" text="%d z %d" />
 		<text name="tc_import_bringBalance" text="Przenieś saldo" />
 		<text name="tc_import_bringReputation" text="Przenieś reputację" />
+		<text name="tc_import_invoices" text="Niezapłacone faktury" />
 		<text name="tc_import_balanceAfter" text="Saldo końcowe" />
 		<text name="tc_import_noMachines" text="Ta firma nie ma maszyn." />
 		<text name="tc_import_staysTitle" text="Zostaje na miejscu" />
-		<text name="tc_import_stays" text="Kampanie reklamowe nie przechodzą z firmą, więc tutaj trzeba kupić nowe. Zostają też: zlecenia i faktury, opinie rolników o tobie, zapasy (dostaniesz część ich wartości), zwierzęta, ziemia (także dzierżawiona) i budynki. Drugi zapis się nie zmienia." />
+		<text name="tc_import_stays" text="Kampanie reklamowe nie przechodzą z firmą, więc tutaj trzeba kupić nowe. Zostają też: zlecenia i faktury (jeśli przenosisz saldo, dostaniesz należne kwoty oprócz nieściągalnych), opinie rolników o tobie, zapasy (dostaniesz część ich wartości), zwierzęta, ziemia (także dzierżawiona) i budynki. Drugi zapis się nie zmienia." />
 		<text name="tc_import_status_ready" text="Gotowa" />
 		<text name="tc_import_status_loadsMod" text="Wczyta mod" />
 		<text name="tc_import_status_needsReload" text="Po wczytaniu gry" />
@@ -2249,6 +2250,10 @@
 		<text name="tc_allocation_crewRolesRecommended" text="%s (zalecane)" />
 		<text name="tc_allocation_crewRolesQualified" text="Obaj są wykwalifikowani do swojej roli." />
 		<text name="tc_allocation_underqualifiedWarning" text="%s jest niedokwalifikowany: %s %d, praca wymaga %d - spodziewaj się niższego wynagrodzenia i większego zużycia maszyn." />
+		<text name="tc_allocation_quality" text="Szacowana jakość" />
+		<text name="tc_allocation_qualityRange" text="Około %d-%d%%" />
+		<text name="tc_allocation_quality_morale" text="Morale" />
+		<text name="tc_allocation_quality_condition" text="Stan maszyn" />
 		<text name="tc_overview_noticesHeading" text="Ważne" />
 		<text name="tc_overview_noticesEmpty" text="Brak informacji do zgłoszenia." />
 		<text name="tc_overview_noticeLine" text="- %s" />
@@ -2978,7 +2983,7 @@
 		<text name="tc_help_company_5_title" text="Twoje zapasy" />
 		<text name="tc_help_company_5" text="Zlecenia wymagają nasion, nawozów, herbicydów, wapna i oleju napędowego z zapasów Twojej farmy, więc zachowaj trochę. Zakładka Zapasy pokazuje, co masz. Pomocnicy nigdy nie kupują własnego paliwa, nasion ani nawozów, gdy ten mod jest włączony: ustawienia gry dotyczące tej opcji są wyłączone." />
 		<text name="tc_help_company_6_title" text="Przeniesienie firmy z innego zapisu" />
-		<text name="tc_help_company_6" text="W grze jednoosobowej wybierz Importuj firmę na karcie Przegląd, aby przenieść firmę z innego zapisu zamiast tworzyć nową. Przechodzą jej pracownicy, koszty stałe i wybrane maszyny, a jeśli chcesz, także saldo i reputacja. Kampanie reklamowe zostają, podobnie jak zlecenia, zapasy, ziemia i budynki. Maszyny, których moda nie da się wczytać od razu, dotrą po zapisaniu i ponownym wczytaniu gry. Drugi zapis się nie zmienia." />
+		<text name="tc_help_company_6" text="W grze jednoosobowej wybierz Importuj firmę na karcie Przegląd, aby przenieść firmę z innego zapisu zamiast tworzyć nową. Przechodzą jej pracownicy, koszty stałe i wybrane maszyny, a jeśli chcesz, także saldo i reputacja. Jeśli przeniesiesz saldo, dostaniesz też to, co klienci starej firmy są jeszcze winni, oprócz nieściągalnych należności. Kampanie reklamowe zostają, podobnie jak zlecenia, zapasy, ziemia i budynki. Maszyny, których moda nie da się wczytać od razu, dotrą po zapisaniu i ponownym wczytaniu gry. Drugi zapis się nie zmienia." />
 		<text name="tc_help_menu_title" text="Menu „Zleceniobiorca”" />
 		<text name="tc_help_menu_1" text="Wszystko jest uruchamiane ze strony „Zleceniobiorca” w menu gry. Jej zakładki znajdują się u góry, a akcje każdej zakładki są na pasku przycisków u dołu: działają w podświetlonym wierszu. Prawy Ctrl + C otwiera ją bezpośrednio (klawisz można zmienić w ustawieniach sterowania)." />
 		<text name="tc_help_menu_2_title" text="Przegląd" />
@@ -3060,6 +3065,8 @@
 		<text name="tc_help_allocating_1" text="Aby wykonać zadanie, zaznacz je na karcie Zadania i wybierz Przydziel. Wybierz pracownika (lub Zrób to sam) i maszyny do wykonania: ciągnik z narzędziem, kombajn i heder, a do zbioru i transportu ciągnik transportowy z przyczepą lub ciężarówkę z własną platformą, która zabiera plon. Zbiornik na gnojowicę jest wyposażony w listwę dozującą lub inżektor, przez który jest rozprowadzany: wybierz zbiornik, a ten do niego dołączony również. Podobnie siewnik montowany na bronie wirnikowej jest wyposażony w bronę: wybierz jeden z nich, a drugi również." />
 		<text name="tc_help_allocating_2_title" text="Ostrzeżenia" />
 		<text name="tc_help_allocating_2" text="Okno dialogowe ostrzega o wszelkich nieprawidłowościach: pracownikowi brakuje umiejętności wymaganych do wykonania zadania (spodziewaj się niższej jakości i większego zużycia), brakowi certyfikatu, brakującym materiałom, maszynie wymagającej opróżnienia, przeglądu lub naprawy. Nie można odebrać maszyn, które są zajęte, używane lub są w drodze powrotnej." />
+		<text name="tc_help_allocating_7_title" text="Szacowana jakość" />
+		<text name="tc_help_allocating_7" text="Po wybraniu załogi i maszyn Szacowana jakość pokazuje mniej więcej, jaki wynik uzyskałoby zlecenie, gdyby wszystko poszło gładko, i co najbardziej go obniża. Liczy się słabsza z wartości: umiejętność do danej pracy lub doświadczenie z ciągnikiem tej wielkości. Dobry pracownik na ciągniku, którego prawie nie zna, i tak wykona pracę słabo. To tylko wskazówka: szczęście danego dnia, utknięcie lub maszyna w gorszym stanie, niż wiesz, mogą to zmienić." />
 		<text name="tc_help_allocating_3_title" text="W drogę" />
 		<text name="tc_help_allocating_3" text="Zatrudniony pracownik zabiera asystenta SI z gry podstawowej na pole, wykonuje pracę i wraca. Podczas jego nieobecności maszyny są poza podwórzem i nie można ich używać ani sprzedawać." />
 		<text name="tc_help_allocating_4_title" text="Utknięci pracownicy" />

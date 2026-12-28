@@ -309,3 +309,81 @@ test("job news needs 85 or better", function()
     assertTrue(not TheContractorRandomEvents.meetsJobQuality(definition, { qualityScore = 84 }))
     assertTrue(TheContractorRandomEvents.meetsJobQuality(definition, { qualityScore = 85 }))
 end)
+
+-- 263: the allocation screen's estimate -----------------------------------------
+
+-- Vehicles by id: { damage, tier, ads }.
+local function setupEstimate(vehicles)
+    local world, tc = setup()
+    world:load("src/util/TCVehicleCondition.lua")
+    local objects = {}
+    for id, def in pairs(vehicles or {}) do
+        objects[id] = {
+            tier = def.tier,
+            spec_wearable = {},
+            spec_AdvancedDamageSystem = def.ads and {} or nil,
+            getConditionLevel = def.ads and function() return 0.1 end or nil,
+            getDamageAmount = function() return def.damage or 0 end,
+        }
+    end
+    NetworkUtil.getObject = function(id) return objects[id] end
+    TCEquipmentClass.getSizeTier = function(vehicle) return vehicle.tier end
+    return world, tc
+end
+
+test("estimate: every score a smooth job can get falls inside it, with room to spare", function()
+    local world, tc = setupEstimate({ [1] = { damage = 0.3 } })
+    for rating = 1, 10 do
+        for _, morale in ipairs({ 10, 50, 90 }) do
+            addWorker(world, 1, { tillage = rating }, morale)
+            local low, high = tc.Jobs:estimateQuality(makeJob({}), 1, nil, { 1 }, {})
+            local real = makeJob({ workerId = 1, damage = 0.3 })
+            assertTrue(low < tc.Jobs:calculateQualityScore(real, roll(0)))
+            assertTrue(high == 100 or high > tc.Jobs:calculateQualityScore(real, roll(1)))
+        end
+    end
+end)
+
+test("estimate: a skilled worker on a tractor they hardly know is held back by the tractor", function()
+    local world, tc = setupEstimate({ [1] = { tier = "large" } })
+    addWorker(world, 1, { tillage = 6 }, 80)
+    world.workers[1].getTierCapability = function() return 1 end
+    local job = makeJob({})
+    local low, high, reasons = tc.Jobs:estimateQuality(job, 1, nil, { 1 }, {})
+    assertEquals(low, 40)
+    assertEquals(high, 60)
+    assertEquals(#reasons, 1)
+    assertEquals(reasons[1].stat, "large")
+    assertEquals(reasons[1].rating, 1)
+    assertEquals(job.assignedWorkerId, nil, "the job itself is untouched")
+    assertEquals(job.startCondition, nil)
+end)
+
+test("estimate: morale and worn kit are named, the biggest loss first; ADS condition never shows", function()
+    local world, tc = setupEstimate({ [1] = { damage = 1 }, [2] = { ads = true } })
+    addWorker(world, 1, { tillage = 9 }, 30)
+    local _, _, reasons = tc.Jobs:estimateQuality(makeJob({}), 1, nil, { 1 }, {})
+    assertEquals(#reasons, 2)
+    assertEquals(reasons[1].kind, "condition")
+    assertEquals(reasons[2].kind, "morale")
+
+    addWorker(world, 1, { tillage = 9 }, 80)
+    local low, high, adsReasons = tc.Jobs:estimateQuality(makeJob({}), 1, nil, { 2 }, {})
+    assertEquals(#adsReasons, 0)
+    assertEquals(low, 85)
+    assertEquals(high, 100)
+end)
+
+test("estimate: the hauler counts for their part, and the player scores in full", function()
+    local world, tc = setupEstimate()
+    addWorker(world, 1, { tillage = 9 }, 80)
+    addWorker(world, 2, { haulage = 2 }, 80)
+    local _, high, reasons = tc.Jobs:estimateQuality(makeJob({}), 1, 2, {}, {})
+    assertTrue(high < 100)
+    assertEquals(reasons[1].stat, "haulage")
+
+    local low, playerHigh, none = tc.Jobs:estimateQuality(makeJob({}), nil, nil, {}, {})
+    assertEquals(low, 100)
+    assertEquals(playerHigh, 100)
+    assertEquals(#none, 0)
+end)

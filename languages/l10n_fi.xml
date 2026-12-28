@@ -349,10 +349,11 @@
 		<text name="tc_import_count" text="%d / %d" />
 		<text name="tc_import_bringBalance" text="Tuo saldo" />
 		<text name="tc_import_bringReputation" text="Tuo maine" />
+		<text name="tc_import_invoices" text="Maksamattomat laskut" />
 		<text name="tc_import_balanceAfter" text="Saldo lopuksi" />
 		<text name="tc_import_noMachines" text="Tällä yrityksellä ei ole koneita." />
 		<text name="tc_import_staysTitle" text="Jää jälkeen" />
-		<text name="tc_import_stays" text="Mainoskampanjat eivät tule yrityksen mukana, joten sinun on ostettava uudet täällä. Jälkeen jäävät myös työt ja laskut, viljelijöiden mielipide sinusta, tarvikkeet (saat osan niiden arvosta), eläimet, maat (myös vuokratut) ja rakennukset. Toinen tallennus ei muutu." />
+		<text name="tc_import_stays" text="Mainoskampanjat eivät tule yrityksen mukana, joten sinun on ostettava uudet täällä. Jälkeen jäävät myös työt ja laskut (jos tuot saldon, saat avoimet summat luottotappioita lukuun ottamatta), viljelijöiden mielipide sinusta, tarvikkeet (saat osan niiden arvosta), eläimet, maat (myös vuokratut) ja rakennukset. Toinen tallennus ei muutu." />
 		<text name="tc_import_status_ready" text="Valmis" />
 		<text name="tc_import_status_loadsMod" text="Lataa modin" />
 		<text name="tc_import_status_needsReload" text="Vaatii latauksen" />
@@ -2249,6 +2250,10 @@
 		<text name="tc_allocation_crewRolesRecommended" text="%s (suositeltu)" />
 		<text name="tc_allocation_crewRolesQualified" text="Molemmat ovat päteviä omaan osaansa." />
 		<text name="tc_allocation_underqualifiedWarning" text="%s on alipätevä: %s %d, työ vaatii %d - odotettavissa on pienempää palkkiota ja koneiden ylimääräistä kulumista." />
+		<text name="tc_allocation_quality" text="Arvioitu laatu" />
+		<text name="tc_allocation_qualityRange" text="Noin %d-%d%%" />
+		<text name="tc_allocation_quality_morale" text="Moraali" />
+		<text name="tc_allocation_quality_condition" text="Koneiden kunto" />
 		<text name="tc_overview_noticesHeading" text="Tärkeää" />
 		<text name="tc_overview_noticesEmpty" text="Ei raportoitavaa." />
 		<text name="tc_overview_noticeLine" text="- %s" />
@@ -2978,7 +2983,7 @@
 		<text name="tc_help_company_5_title" text="Varastosi" />
 		<text name="tc_help_company_5" text="Työt ottavat siemeniä, lannoitteita, rikkakasvien torjunta-aineita, kalkkia ja dieseliä oman tilasi varastosta, joten pidä niitä varastossa. Tarvikkeet-välilehti näyttää, mitä sinulla on. Avustajat eivät koskaan osta omaa polttoainetta, siemeniä tai lannoitetta tämän modin ollessa käytössä: pelin asetukset ovat pois päältä." />
 		<text name="tc_help_company_6_title" text="Yrityksen tuominen toisesta tallennuksesta" />
-		<text name="tc_help_company_6" text="Yksinpelissä voit valita Yleiskatsaus-välilehdeltä Tuo yritys ja tuoda yrityksen toisesta tallennuksesta uuden luomisen sijaan. Mukana tulevat henkilöstö, yleiskulut ja valitsemasi koneet sekä halutessasi saldo ja maine. Mainoskampanjat jäävät jälkeen, samoin työt, tarvikkeet, maat ja rakennukset. Koneet, joiden modia ei voi ladata heti, saapuvat, kun olet tallentanut pelin ja ladannut sen uudelleen. Toinen tallennus ei muutu." />
+		<text name="tc_help_company_6" text="Yksinpelissä voit valita Yleiskatsaus-välilehdeltä Tuo yritys ja tuoda yrityksen toisesta tallennuksesta uuden luomisen sijaan. Mukana tulevat henkilöstö, yleiskulut ja valitsemasi koneet sekä halutessasi saldo ja maine. Jos tuot saldon, saat myös sen, mitä vanhan yrityksen asiakkaat ovat vielä velkaa, luottotappioita lukuun ottamatta. Mainoskampanjat jäävät jälkeen, samoin työt, tarvikkeet, maat ja rakennukset. Koneet, joiden modia ei voi ladata heti, saapuvat, kun olet tallentanut pelin ja ladannut sen uudelleen. Toinen tallennus ei muutu." />
 		<text name="tc_help_menu_title" text="Urakoitsijavalikko" />
 		<text name="tc_help_menu_1" text="Kaikki suoritetaan pelin sisäisen valikon Urakoitsija-sivulta. Sen välilehdet ovat yläreunassa, ja kunkin välilehden toiminnot ovat alareunassa olevassa painikepalkissa: ne vaikuttavat korostettuun riviin. Oikea Ctrl + C avaa sen suoraan (näppäimen voi vaihtaa ohjausasetuksissa)." />
 		<text name="tc_help_menu_2_title" text="Yleiskatsaus" />
@@ -3060,6 +3065,8 @@
 		<text name="tc_help_allocating_1" text="Saat työn tehtyä korostamalla sen Työt-välilehdellä ja valitsemalla Kohdista. Valitse työntekijä (tai Tee se itse) ja koneet, jotka se ottaa mukaan: traktori ja työkone, puimuri ja leikkuupöytä, ja sadonkorjuuta ja kuljetusta varten kuljetustraktori ja perävaunu tai kuorma-auto, jossa on oma lava, joka ottaa sadon vastaan. Lietesäiliöön kuuluu levitystanko tai injektori, jonka läpi se levittyy: valitse säiliö, niin siihen kiinnitetty kone tulee mukaan. Samoin maanmuokkauskoneeseen kiinnitetty kylvökone tulee äkeensä kanssa: valitse jompikumpi, niin toinen tulee mukaan." />
 		<text name="tc_help_allocating_2_title" text="Varoitukset" />
 		<text name="tc_help_allocating_2" text="Valintaikkuna varoittaa sinua kaikesta, mikä on vialla: työntekijästä, jolla ei ole työssä tarvittavaa osaamista (odotettavissa heikompaa laatua ja ylimääräistä kulumista), sertifikaatin puutteesta, puuttuvista tarvikkeista, koneesta, joka tarvitsee ensin tyhjennyksen, huollon tai korjauksen. Kiireisiä, käytössä olevia tai vielä paluumatkalla olevia koneita ei voida noutaa." />
+		<text name="tc_help_allocating_7_title" text="Arvioitu laatu" />
+		<text name="tc_help_allocating_7" text="Kun työryhmä ja koneet on valittu, Arvioitu laatu näyttää suunnilleen, millaisen tuloksen työ saisi, jos kaikki sujuu hyvin, ja mikä sitä eniten heikentää. Ratkaisevaa on heikompi arvo: työhön tarvittava taito tai kokemus kyseisen kokoisesta traktorista. Taitavakin työntekijä tekee siis huonoa jälkeä traktorilla, jota hän tuskin tuntee. Arvio on vain suuntaa antava: päivän onni, jumiin jääminen tai kone, joka on tiedettyä huonommassa kunnossa, voi muuttaa sitä." />
 		<text name="tc_help_allocating_3_title" text="He lähtevät" />
 		<text name="tc_help_allocating_3" text="Palkkatyöntekijä ajaa peruspelin tekoälyapulaisen pellolle, tekee työn ja palaa. Heidän ollessaan poissa koneet ovat poissa pihasta, eikä niitä voida käyttää tai myydä." />
 		<text name="tc_help_allocating_4_title" text="Juuttuneet työntekijät" />

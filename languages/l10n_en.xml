@@ -349,10 +349,11 @@
 		<text name="tc_import_count" text="%d of %d"/>
 		<text name="tc_import_bringBalance" text="Bring balance"/>
 		<text name="tc_import_bringReputation" text="Bring reputation"/>
+		<text name="tc_import_invoices" text="Unpaid invoices"/>
 		<text name="tc_import_balanceAfter" text="Balance after"/>
 		<text name="tc_import_noMachines" text="This company has no machines."/>
 		<text name="tc_import_staysTitle" text="Stays behind"/>
-		<text name="tc_import_stays" text="Advertising campaigns don't come with the company, so you'll need to buy new ones here. Also staying behind: jobs and invoices, what the farmers think of you, supplies (you're paid part of what they're worth), animals, land (leased land too) and buildings. The other save isn't changed."/>
+		<text name="tc_import_stays" text="Advertising campaigns don't come with the company, so you'll need to buy new ones here. Also staying behind: jobs and invoices (if you bring the balance, you're paid what's owed, except bad debts), what the farmers think of you, supplies (you're paid part of what they're worth), animals, land (leased land too) and buildings. The other save isn't changed."/>
 		<text name="tc_import_status_ready" text="Ready"/>
 		<text name="tc_import_status_loadsMod" text="Loads its mod"/>
 		<text name="tc_import_status_needsReload" text="Needs a reload"/>
@@ -2253,6 +2254,10 @@
 		<text name="tc_allocation_crewRolesRecommended" text="%s (recommended)"/>
 		<text name="tc_allocation_crewRolesQualified" text="Both are qualified for their part."/>
 		<text name="tc_allocation_underqualifiedWarning" text="%s is under-qualified: %s %d, the job needs %d - expect a reduced reward and extra wear on the machines."/>
+		<text name="tc_allocation_quality" text="Estimated quality"/>
+		<text name="tc_allocation_qualityRange" text="About %d-%d%%"/>
+		<text name="tc_allocation_quality_morale" text="Morale"/>
+		<text name="tc_allocation_quality_condition" text="Machine condition"/>
 		<text name="tc_overview_noticesHeading" text="Important"/>
 		<text name="tc_overview_noticesEmpty" text="Nothing to report."/>
 		<text name="tc_overview_noticeLine" text="- %s"/>
@@ -2988,7 +2993,7 @@
 		<text name="tc_help_company_5_title" text="Your stock"/>
 		<text name="tc_help_company_5" text="Jobs take seed, fertiliser, herbicide, lime and diesel from your own farm's stock, so keep some in. The Supplies tab shows what you have. Helpers never buy their own fuel, seed or fertiliser while this mod is in: the game's settings for that are switched off."/>
 		<text name="tc_help_company_6_title" text="Bringing a company from another save"/>
-		<text name="tc_help_company_6" text="In single player, choose Import Company on the Overview tab to bring a company from another save instead of creating one. Its staff, overheads and the machines you pick come with it, and its balance and reputation if you want them. Advertising campaigns stay behind, as do jobs, supplies, land and buildings. Machines whose mod can't be loaded right away arrive after you save and load the game again. The other save isn't changed."/>
+		<text name="tc_help_company_6" text="In single player, choose Import Company on the Overview tab to bring a company from another save instead of creating one. Its staff, overheads and the machines you pick come with it, and its balance and reputation if you want them. Bring the balance and you're also paid what the old company's customers still owe, except bad debts. Advertising campaigns stay behind, as do jobs, supplies, land and buildings. Machines whose mod can't be loaded right away arrive after you save and load the game again. The other save isn't changed."/>
 		<text name="tc_help_menu_title" text="The Contractor menu"/>
 		<text name="tc_help_menu_1" text="Everything is run from the Contractor page of the in-game menu. Its tabs are along the top, and each tab's actions are in the button bar at the bottom: they act on the highlighted row. Right Ctrl + C opens it directly (you can change the key in Controls)."/>
 		<text name="tc_help_menu_2_title" text="Overview"/>
@@ -3070,6 +3075,8 @@
 		<text name="tc_help_allocating_1" text="To get a job done, highlight it on the Jobs tab and choose Allocate. Pick a worker (or Do It Myself) and the machines to take: a tractor and implement, a harvester and header, and for harvest and haul a haulage tractor and trailer, or instead a truck with its own bed that takes the crop. A slurry tank goes with the dribble bar or injector it spreads through: pick the tank and the one hitched to it comes too. Likewise a seeder that mounts on a power harrow goes with its harrow: pick either and the other comes too."/>
 		<text name="tc_help_allocating_2_title" text="Warnings"/>
 		<text name="tc_help_allocating_2" text="The dialog warns you about anything wrong: a worker short of the skill the job needs (expect lower quality and extra wear), no certificate, missing supplies, a machine that needs emptying, a service or a repair first. Machines that are busy, in use or still on their way back can't be picked."/>
+		<text name="tc_help_allocating_7_title" text="Estimated quality"/>
+		<text name="tc_help_allocating_7" text="Once the crew and machines are picked, Estimated quality shows roughly what the job would score if all goes smoothly, and what's holding it back most. It goes by the weaker of the worker's skill for the work and their rating on that size of tractor, so a skilled worker on a tractor they hardly know still does a poor job. It's only a guide: luck on the day, getting stuck or a machine in worse shape than you know can all move it."/>
 		<text name="tc_help_allocating_3_title" text="Off they go"/>
 		<text name="tc_help_allocating_3" text="A hired worker drives the base game's AI helper out to the field, does the work and comes back. While they're away, the machines are out of the yard and can't be used or sold."/>
 		<text name="tc_help_allocating_4_title" text="Stuck workers"/>

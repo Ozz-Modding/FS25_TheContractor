@@ -349,10 +349,11 @@
 		<text name="tc_import_count" text="%d van %d" />
 		<text name="tc_import_bringBalance" text="Saldo meenemen" />
 		<text name="tc_import_bringReputation" text="Reputatie meenemen" />
+		<text name="tc_import_invoices" text="Onbetaalde facturen" />
 		<text name="tc_import_balanceAfter" text="Saldo daarna" />
 		<text name="tc_import_noMachines" text="Dit bedrijf heeft geen machines." />
 		<text name="tc_import_staysTitle" text="Blijft achter" />
-		<text name="tc_import_stays" text="Reclamecampagnes komen niet mee met het bedrijf, dus die moet je hier opnieuw kopen. Ook achter blijven: klussen en facturen, wat de boeren van je vinden, voorraden (je krijgt een deel van hun waarde), dieren, land (ook gepacht) en gebouwen. De andere savegame verandert niet." />
+		<text name="tc_import_stays" text="Reclamecampagnes komen niet mee met het bedrijf, dus die moet je hier opnieuw kopen. Ook achter blijven: klussen en facturen (neem je het saldo mee, dan krijg je wat nog openstaat, behalve oninbare facturen), wat de boeren van je vinden, voorraden (je krijgt een deel van hun waarde), dieren, land (ook gepacht) en gebouwen. De andere savegame verandert niet." />
 		<text name="tc_import_status_ready" text="Klaar" />
 		<text name="tc_import_status_loadsMod" text="Laadt de mod" />
 		<text name="tc_import_status_needsReload" text="Herladen nodig" />
@@ -2249,6 +2250,10 @@
 		<text name="tc_allocation_crewRolesRecommended" text="%s (aanbevolen)" />
 		<text name="tc_allocation_crewRolesQualified" text="Beiden zijn gekwalificeerd voor hun deel." />
 		<text name="tc_allocation_underqualifiedWarning" text="%s is onvoldoende gekwalificeerd: %s %d, de klus vereist %d - verwacht een lagere beloning en extra slijtage aan de machines." />
+		<text name="tc_allocation_quality" text="Geschatte kwaliteit" />
+		<text name="tc_allocation_qualityRange" text="Ongeveer %d-%d%%" />
+		<text name="tc_allocation_quality_morale" text="Moreel" />
+		<text name="tc_allocation_quality_condition" text="Staat van machines" />
 		<text name="tc_overview_noticesHeading" text="Belangrijk" />
 		<text name="tc_overview_noticesEmpty" text="Niets te melden." />
 		<text name="tc_overview_noticeLine" text="- %s" />
@@ -2978,7 +2983,7 @@
 		<text name="tc_help_company_5_title" text="Uw voorraad" />
 		<text name="tc_help_company_5" text="Werkzaamheden gebruiken zaad, kunstmest, herbicide, kalk en diesel uit je eigen voorraad, dus zorg dat je er wat van op voorraad hebt. Het tabblad 'Voorraden' toont wat je hebt. Helpers kopen nooit hun eigen brandstof, zaad of kunstmest zolang deze mod actief is: de spelinstellingen hiervoor zijn uitgeschakeld." />
 		<text name="tc_help_company_6_title" text="Een bedrijf uit een andere savegame halen" />
-		<text name="tc_help_company_6" text="Kies in singleplayer op het tabblad Overzicht voor Bedrijf importeren om een bedrijf uit een andere savegame te halen in plaats van er een op te richten. Het personeel, de vaste lasten en de machines die je kiest komen mee, en als je wilt ook het saldo en de reputatie. Reclamecampagnes blijven achter, net als klussen, voorraden, land en gebouwen. Machines waarvan de mod niet meteen geladen kan worden, komen aan nadat je het spel hebt opgeslagen en opnieuw geladen. De andere savegame verandert niet." />
+		<text name="tc_help_company_6" text="Kies in singleplayer op het tabblad Overzicht voor Bedrijf importeren om een bedrijf uit een andere savegame te halen in plaats van er een op te richten. Het personeel, de vaste lasten en de machines die je kiest komen mee, en als je wilt ook het saldo en de reputatie. Neem je het saldo mee, dan krijg je ook wat de klanten van het oude bedrijf nog schuldig zijn, behalve oninbare facturen. Reclamecampagnes blijven achter, net als klussen, voorraden, land en gebouwen. Machines waarvan de mod niet meteen geladen kan worden, komen aan nadat je het spel hebt opgeslagen en opnieuw geladen. De andere savegame verandert niet." />
 		<text name="tc_help_menu_title" text="Het menu 'Aannemer'" />
 		<text name="tc_help_menu_1" text="Alles wordt beheerd vanuit de pagina 'Aannemer' in het in-game menu. De tabbladen bevinden zich bovenaan en de acties van elk tabblad staan in de knoppenbalk onderaan: ze werken op de gemarkeerde rij. Rechter Ctrl + C opent de pagina direct (de toets is te wijzigen bij de besturing)." />
 		<text name="tc_help_menu_2_title" text="Overzicht" />
@@ -3060,6 +3065,8 @@
 		<text name="tc_help_allocating_1" text="Om een taak te laten uitvoeren, selecteer je deze op het tabblad Taken en kies je Toewijzen. Kies een werknemer (of Doe het zelf) en de machines die je wilt gebruiken: een tractor met werktuig, een oogstmachine met maaidorser, en voor oogsten en transport een transporttrekker met aanhanger, of een vrachtwagen met eigen laadbak die het gewas vervoert. Een mesttank hoort bij de sproeibalk of injector waarmee deze wordt verspreid: selecteer de tank en de eraan gekoppelde tank hoort er ook bij. Evenzo hoort een zaaimachine die op een rotorkopeg wordt gemonteerd bij de rotorkopeg: selecteer er een en de andere hoort er ook bij." />
 		<text name="tc_help_allocating_2_title" text="Waarschuwingen" />
 		<text name="tc_help_allocating_2" text="Het dialoogvenster waarschuwt je voor alles wat mis is: een werknemer die niet over de vereiste vaardigheden beschikt (verwacht een lagere kwaliteit en extra slijtage), geen certificaat, ontbrekende voorraden, een machine die eerst geleegd, onderhouden of gerepareerd moet worden. Machines die bezet zijn, in gebruik zijn of nog onderweg terug zijn, kunnen niet worden opgepakt." />
+		<text name="tc_help_allocating_7_title" text="Geschatte kwaliteit" />
+		<text name="tc_help_allocating_7" text="Zodra de ploeg en machines gekozen zijn, toont Geschatte kwaliteit ongeveer wat de klus zou scoren als alles soepel verloopt, en wat de score het meest drukt. De laagste waarde telt: de vaardigheid voor het werk of de ervaring met dat formaat tractor. Een vakman op een tractor die hij of zij nauwelijks kent, levert dus toch slecht werk. Het is maar een richtlijn: geluk op de dag zelf, vastlopen of een machine in slechtere staat dan je weet kan het veranderen." />
 		<text name="tc_help_allocating_3_title" text="Aan de slag" />
 		<text name="tc_help_allocating_3" text="Een ingehuurde werknemer rijdt met de AI-helper van het basisspel naar het veld, voert het werk uit en komt terug. Terwijl ze weg zijn, staan de machines niet op het erf en kunnen ze niet worden gebruikt of verkocht." />
 		<text name="tc_help_allocating_4_title" text="Vastgelopen werknemers" />

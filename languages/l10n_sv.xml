@@ -349,10 +349,11 @@
 		<text name="tc_import_count" text="%d av %d" />
 		<text name="tc_import_bringBalance" text="Ta med saldot" />
 		<text name="tc_import_bringReputation" text="Ta med ryktet" />
+		<text name="tc_import_invoices" text="Obetalda fakturor" />
 		<text name="tc_import_balanceAfter" text="Saldo efteråt" />
 		<text name="tc_import_noMachines" text="Det här företaget har inga maskiner." />
 		<text name="tc_import_staysTitle" text="Blir kvar" />
-		<text name="tc_import_stays" text="Reklamkampanjer följer inte med företaget, så du får köpa nya här. Det här blir också kvar: jobb och fakturor, vad bönderna tycker om dig, förnödenheter (du får betalt för en del av värdet), djur, mark (även arrenderad) och byggnader. Den andra sparfilen ändras inte." />
+		<text name="tc_import_stays" text="Reklamkampanjer följer inte med företaget, så du får köpa nya här. Det här blir också kvar: jobb och fakturor (tar du med saldot får du det som är obetalt, utom kundförluster), vad bönderna tycker om dig, förnödenheter (du får betalt för en del av värdet), djur, mark (även arrenderad) och byggnader. Den andra sparfilen ändras inte." />
 		<text name="tc_import_status_ready" text="Klar" />
 		<text name="tc_import_status_loadsMod" text="Laddar modden" />
 		<text name="tc_import_status_needsReload" text="Kräver omladdning" />
@@ -2249,6 +2250,10 @@
 		<text name="tc_allocation_crewRolesRecommended" text="%s (rekommenderas)" />
 		<text name="tc_allocation_crewRolesQualified" text="Båda är kvalificerade för sin del." />
 		<text name="tc_allocation_underqualifiedWarning" text="%s är underkvalificerad: %s %d, jobbet behöver %d - förvänta dig minskad belöning och extra slitage på maskinerna." />
+		<text name="tc_allocation_quality" text="Uppskattad kvalitet" />
+		<text name="tc_allocation_qualityRange" text="Cirka %d-%d%%" />
+		<text name="tc_allocation_quality_morale" text="Moral" />
+		<text name="tc_allocation_quality_condition" text="Maskinernas skick" />
 		<text name="tc_overview_noticesHeading" text="Viktigt" />
 		<text name="tc_overview_noticesEmpty" text="Inget att rapportera." />
 		<text name="tc_overview_noticeLine" text="- %s" />
@@ -2978,7 +2983,7 @@
 		<text name="tc_help_company_5_title" text="Ditt lager" />
 		<text name="tc_help_company_5" text="Jobb tar utsäde, gödningsmedel, herbicider, kalk och diesel från din egen gårds lager, så behåll lite. Fliken Förnödenheter visar vad du har. Medhjälpare köper aldrig eget bränsle, utsäde eller gödningsmedel medan denna mod är i: spelets inställningar för det är avstängda." />
 		<text name="tc_help_company_6_title" text="Ta hit ett företag från en annan sparfil" />
-		<text name="tc_help_company_6" text="I enspelarläge kan du välja Importera företag på fliken Översikt för att ta hit ett företag från en annan sparfil i stället för att skapa ett. Personalen, de fasta kostnaderna och maskinerna du väljer följer med, och även saldot och ryktet om du vill. Reklamkampanjer blir kvar, liksom jobb, förnödenheter, mark och byggnader. Maskiner vars modd inte kan laddas direkt kommer när du har sparat och laddat spelet igen. Den andra sparfilen ändras inte." />
+		<text name="tc_help_company_6" text="I enspelarläge kan du välja Importera företag på fliken Översikt för att ta hit ett företag från en annan sparfil i stället för att skapa ett. Personalen, de fasta kostnaderna och maskinerna du väljer följer med, och även saldot och ryktet om du vill. Tar du med saldot får du också det som det gamla företagets kunder fortfarande är skyldiga, utom kundförluster. Reklamkampanjer blir kvar, liksom jobb, förnödenheter, mark och byggnader. Maskiner vars modd inte kan laddas direkt kommer när du har sparat och laddat spelet igen. Den andra sparfilen ändras inte." />
 		<text name="tc_help_menu_title" text="Entreprenörsmenyn" />
 		<text name="tc_help_menu_1" text="Allt körs från sidan Entreprenör i spelmenyn. Dess flikar finns längst upp, och varje fliks åtgärder finns i knappfältet längst ner: de påverkar den markerade raden. Höger Ctrl + C öppnar den direkt (tangenten kan ändras under Kontroller)." />
 		<text name="tc_help_menu_2_title" text="Översikt" />
@@ -3060,6 +3065,8 @@
 		<text name="tc_help_allocating_1" text="För att få ett jobb gjort, markera det på fliken Jobb och välj Allokera. Välj en arbetare (eller Gör det själv) och de maskiner som ska tas: en traktor och redskap, en skördare och skärbord, och för skörd och transport en transporttraktor och släpvagn, eller istället en lastbil med eget flak som tar grödan. En slamtank följer med droppbalken eller injektorn som den sprider genom: plocka upp tanken så kommer den som är kopplad till den också. På samma sätt följer en såmaskin som monteras på en rotorharv med sin harv: plocka upp endera så kommer den andra också." />
 		<text name="tc_help_allocating_2_title" text="Varningar" />
 		<text name="tc_help_allocating_2" text="Dialogrutan varnar dig för allt som är fel: en arbetare som saknar den kompetens som jobbet kräver (förvänta dig lägre kvalitet och extra slitage), inget certifikat, saknade förnödenheter, en maskin som behöver tömmas, få service eller repareras först. Maskiner som är upptagna, i bruk eller fortfarande är på väg tillbaka kan inte hämtas." />
+		<text name="tc_help_allocating_7_title" text="Uppskattad kvalitet" />
+		<text name="tc_help_allocating_7" text="När arbetslag och maskiner är valda visar Uppskattad kvalitet ungefär vad jobbet skulle få om allt går smidigt, och vad som drar ner det mest. Det svagaste värdet räknas: kompetensen för arbetet eller erfarenheten av den traktorstorleken. En skicklig arbetare på en traktor de knappt känner gör alltså ändå ett dåligt jobb. Det är bara en vägledning: tur på dagen, att köra fast eller en maskin i sämre skick än du vet kan ändra det." />
 		<text name="tc_help_allocating_3_title" text="Iväg ger de sig av" />
 		<text name="tc_help_allocating_3" text="En anställd arbetare kör grundspelets AI-hjälpare ut till fältet, gör jobbet och kommer tillbaka. Medan de är borta är maskinerna borta från gården och kan inte användas eller säljas." />
 		<text name="tc_help_allocating_4_title" text="Fastlåsta arbetare" />

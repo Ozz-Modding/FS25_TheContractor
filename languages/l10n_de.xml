@@ -349,10 +349,11 @@
 		<text name="tc_import_count" text="%d von %d" />
 		<text name="tc_import_bringBalance" text="Kontostand mitnehmen" />
 		<text name="tc_import_bringReputation" text="Ansehen mitnehmen" />
+		<text name="tc_import_invoices" text="Offene Rechnungen" />
 		<text name="tc_import_balanceAfter" text="Kontostand danach" />
 		<text name="tc_import_noMachines" text="Dieses Unternehmen hat keine Maschinen." />
 		<text name="tc_import_staysTitle" text="Bleibt zurück" />
-		<text name="tc_import_stays" text="Werbekampagnen kommen nicht mit, du musst hier neue kaufen. Ebenfalls zurück bleiben: Aufträge und Rechnungen, was die Landwirte von dir halten, Vorräte (du bekommst einen Teil ihres Werts), Tiere, Land (auch gepachtetes) und Gebäude. Der andere Spielstand wird nicht verändert." />
+		<text name="tc_import_stays" text="Werbekampagnen kommen nicht mit, du musst hier neue kaufen. Ebenfalls zurück bleiben: Aufträge und Rechnungen (nimmst du den Kontostand mit, bekommst du die offenen Beträge, außer Forderungsausfällen), was die Landwirte von dir halten, Vorräte (du bekommst einen Teil ihres Werts), Tiere, Land (auch gepachtetes) und Gebäude. Der andere Spielstand wird nicht verändert." />
 		<text name="tc_import_status_ready" text="Bereit" />
 		<text name="tc_import_status_loadsMod" text="Lädt den Mod" />
 		<text name="tc_import_status_needsReload" text="Neu laden nötig" />
@@ -2249,6 +2250,10 @@
 		<text name="tc_allocation_crewRolesRecommended" text="%s (empfohlen)" />
 		<text name="tc_allocation_crewRolesQualified" text="Beide sind für ihre Aufgabe qualifiziert." />
 		<text name="tc_allocation_underqualifiedWarning" text="%s ist unterqualifiziert: %s auf Stufe %d, benötigt wird %d. Rechne mit geringerer Vergütung und höherem Verschleiß." />
+		<text name="tc_allocation_quality" text="Geschätzte Qualität" />
+		<text name="tc_allocation_qualityRange" text="Etwa %d-%d%%" />
+		<text name="tc_allocation_quality_morale" text="Arbeitsmoral" />
+		<text name="tc_allocation_quality_condition" text="Maschinenzustand" />
 		<text name="tc_overview_noticesHeading" text="Wichtig" />
 		<text name="tc_overview_noticesEmpty" text="Keine Meldungen." />
 		<text name="tc_overview_noticeLine" text="– %s" />
@@ -2978,7 +2983,7 @@
 		<text name="tc_help_company_5_title" text="Dein Vorrat" />
 		<text name="tc_help_company_5" text="Bei Aufträgen stammen Saatgut, Dünger, Herbizid, Kalk und Diesel aus deinem Hofbestand. Unter „Vorräte“ siehst du, was noch da ist. Solange die Mod aktiv ist, kaufen Helfer Kraftstoff, Saatgut und Dünger nicht selbst zu. Die entsprechenden Spieleinstellungen sind deaktiviert." />
 		<text name="tc_help_company_6_title" text="Ein Unternehmen aus einem anderen Spielstand holen" />
-		<text name="tc_help_company_6" text="Im Einzelspieler kannst du unter „Übersicht“ mit „Unternehmen importieren“ ein Unternehmen aus einem anderen Spielstand holen, statt eines zu gründen. Personal, laufende Kosten und die gewählten Maschinen kommen mit, auf Wunsch auch Kontostand und Ansehen. Werbekampagnen bleiben zurück, ebenso Aufträge, Vorräte, Land und Gebäude. Maschinen, deren Mod nicht sofort geladen werden kann, kommen nach dem Speichern und erneuten Laden an. Der andere Spielstand wird nicht verändert." />
+		<text name="tc_help_company_6" text="Im Einzelspieler kannst du unter „Übersicht“ mit „Unternehmen importieren“ ein Unternehmen aus einem anderen Spielstand holen, statt eines zu gründen. Personal, laufende Kosten und die gewählten Maschinen kommen mit, auf Wunsch auch Kontostand und Ansehen. Nimmst du den Kontostand mit, bekommst du auch, was die Kunden des alten Unternehmens noch schulden, außer Forderungsausfällen. Werbekampagnen bleiben zurück, ebenso Aufträge, Vorräte, Land und Gebäude. Maschinen, deren Mod nicht sofort geladen werden kann, kommen nach dem Speichern und erneuten Laden an. Der andere Spielstand wird nicht verändert." />
 		<text name="tc_help_menu_title" text="Das Menü „Lohnunternehmen“" />
 		<text name="tc_help_menu_1" text="Die Betriebsführung erfolgt im Spielmenü unter „Lohnunternehmen“. Oben wechselst du die Reiter. Die Schaltflächen unten gelten für die markierte Zeile. Mit Strg rechts + C öffnest du die Seite direkt (die Taste lässt sich in der Steuerung ändern)." />
 		<text name="tc_help_menu_2_title" text="Übersicht" />
@@ -3060,6 +3065,8 @@
 		<text name="tc_help_allocating_1" text="Markiere den Auftrag unter „Aufträge“ und wähle „Zuteilen“. Bestimme die Arbeitskraft oder fahre selbst. Wähle Traktor und Gerät oder Erntemaschine und Vorsatz. Für Ernte mit Abtransport brauchst du zusätzlich einen Traktor mit Anhänger oder einen Lkw mit eigener Ladefläche für die Frucht. Beim Güllefass wird der angekuppelte Verteiler oder Injektor mit ausgewählt. Eine auf der Kreiselegge montierte Sämaschine wird ebenfalls gemeinsam mit ihrem Trägergerät zugeteilt, unabhängig davon, welches Gerät du zuerst auswählst." />
 		<text name="tc_help_allocating_2_title" text="Warnungen" />
 		<text name="tc_help_allocating_2" text="Der Dialog warnt bei zu geringer Erfahrung (geringere Arbeitsqualität und höherer Verschleiß), fehlendem Befähigungsnachweis oder fehlenden Vorräten. Er zeigt auch an, wenn eine Maschine zuerst entleert, gewartet oder repariert werden muss. Maschinen im Einsatz oder auf dem Rückweg stehen nicht zur Auswahl." />
+		<text name="tc_help_allocating_7_title" text="Geschätzte Qualität" />
+		<text name="tc_help_allocating_7" text="Sind Team und Maschinen gewählt, zeigt „Geschätzte Qualität“ ungefähr, wie der Auftrag bei reibungslosem Ablauf bewertet würde und was am meisten bremst. Es zählt der schwächere Wert: das Können für die Arbeit oder die Erfahrung mit dieser Traktorgröße. Wer gut arbeitet, aber den Traktor kaum kennt, liefert also trotzdem schlechte Arbeit. Es ist nur ein Richtwert: Tagesglück, Festfahren oder eine Maschine in schlechterem Zustand als bekannt können ihn verschieben." />
 		<text name="tc_help_allocating_3_title" text="Einsatzbeginn" />
 		<text name="tc_help_allocating_3" text="Eine angestellte Arbeitskraft fährt mit dem KI-Helfer des Grundspiels zum Feld, erledigt die Arbeit und kehrt zurück. Unterwegs stehen die Maschinen weder zur Nutzung noch zum Verkauf bereit." />
 		<text name="tc_help_allocating_4_title" text="Festgefahrenes Personal" />

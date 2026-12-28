@@ -349,10 +349,11 @@
 		<text name="tc_import_count" text="%d de %d" />
 		<text name="tc_import_bringBalance" text="Traer el saldo" />
 		<text name="tc_import_bringReputation" text="Traer la reputación" />
+		<text name="tc_import_invoices" text="Facturas impagas" />
 		<text name="tc_import_balanceAfter" text="Saldo final" />
 		<text name="tc_import_noMachines" text="Esta empresa no tiene máquinas." />
 		<text name="tc_import_staysTitle" text="Se queda atrás" />
-		<text name="tc_import_stays" text="Las campañas de publicidad no vienen con la empresa, así que tendrás que comprar otras aquí. También se quedan: trabajos y facturas, lo que los agricultores piensan de ti, los suministros (te pagan parte de su valor), los animales, las tierras (también las alquiladas) y los edificios. La otra partida no cambia." />
+		<text name="tc_import_stays" text="Las campañas de publicidad no vienen con la empresa, así que tendrás que comprar otras aquí. También se quedan: trabajos y facturas (si traes el saldo, cobras lo que te deben, salvo las incobrables), lo que los agricultores piensan de ti, los suministros (te pagan parte de su valor), los animales, las tierras (también las alquiladas) y los edificios. La otra partida no cambia." />
 		<text name="tc_import_status_ready" text="Lista" />
 		<text name="tc_import_status_loadsMod" text="Carga su mod" />
 		<text name="tc_import_status_needsReload" text="Hay que recargar" />
@@ -2249,6 +2250,10 @@
 		<text name="tc_allocation_crewRolesRecommended" text="%s (recomendado)" />
 		<text name="tc_allocation_crewRolesQualified" text="Ambos cumplen con los requisitos para su función." />
 		<text name="tc_allocation_underqualifiedWarning" text="%s no cumple con los requisitos: %s %d, el trabajo requiere %d; se espera una recompensa reducida y un mayor desgaste de las máquinas." />
+		<text name="tc_allocation_quality" text="Calidad estimada" />
+		<text name="tc_allocation_qualityRange" text="Aprox. %d-%d%%" />
+		<text name="tc_allocation_quality_morale" text="Moral" />
+		<text name="tc_allocation_quality_condition" text="Estado de máquinas" />
 		<text name="tc_overview_noticesHeading" text="Importante" />
 		<text name="tc_overview_noticesEmpty" text="Nada que reportar." />
 		<text name="tc_overview_noticeLine" text="- %s" />
@@ -2978,7 +2983,7 @@
 		<text name="tc_help_company_5_title" text="Tu inventario" />
 		<text name="tc_help_company_5" text="Los trabajos consumen semillas, fertilizantes, herbicidas, cal y diésel de las existencias de tu propia granja, así que guarda algunos. La pestaña Suministros muestra lo que tienes. Los ayudantes nunca compran su propio combustible, semillas o fertilizantes mientras este mod esté activado: la configuración del juego para eso está desactivada." />
 		<text name="tc_help_company_6_title" text="Traer una empresa de otra partida" />
-		<text name="tc_help_company_6" text="En un jugador, elige Importar empresa en la pestaña Resumen para traer una empresa de otra partida en vez de crear una. Vienen su personal, sus gastos generales y las máquinas que elijas, y también su saldo y su reputación si quieres. Las campañas de publicidad se quedan atrás, igual que los trabajos, los suministros, las tierras y los edificios. Las máquinas cuyo mod no se puede cargar al momento llegan después de guardar y volver a cargar la partida. La otra partida no cambia." />
+		<text name="tc_help_company_6" text="En un jugador, elige Importar empresa en la pestaña Resumen para traer una empresa de otra partida en vez de crear una. Vienen su personal, sus gastos generales y las máquinas que elijas, y también su saldo y su reputación si quieres. Si traes el saldo, también cobras lo que aún deben los clientes de la antigua empresa, salvo las facturas incobrables. Las campañas de publicidad se quedan atrás, igual que los trabajos, los suministros, las tierras y los edificios. Las máquinas cuyo mod no se puede cargar al momento llegan después de guardar y volver a cargar la partida. La otra partida no cambia." />
 		<text name="tc_help_menu_title" text="El menú Contratista" />
 		<text name="tc_help_menu_1" text="Todo se gestiona desde la página Contratista del menú del juego. Sus pestañas se encuentran en la parte superior, y las acciones de cada pestaña están en la barra de botones inferior: actúan sobre la fila resaltada. Ctrl derecho + C la abre directamente (puedes cambiar la tecla en los controles)." />
 		<text name="tc_help_menu_2_title" text="Resumen" />
@@ -3060,6 +3065,8 @@
 		<text name="tc_help_allocating_1" text="Para realizar un trabajo, selecciónelo en la pestaña Trabajos y elija Asignar. Elija un trabajador (o Hágalo yo mismo) y las máquinas que se utilizarán: un tractor con implemento, una cosechadora con cabezal, y para cosechar y transportar, un tractor de transporte con remolque, o bien un camión con su propia plataforma para transportar la cosecha. Un tanque de purín se utiliza con la barra de goteo o inyector por donde lo distribuye: seleccione el tanque y el que está enganchado a él también se utilizará. Del mismo modo, una sembradora montada en una grada rotativa se utiliza con su grada: seleccione una y la otra también se utilizará." />
 		<text name="tc_help_allocating_2_title" text="Advertencias" />
 		<text name="tc_help_allocating_2" text="El diálogo te avisa de cualquier problema: un trabajador que no tiene la habilidad necesaria para el trabajo (lo que resulta en menor calidad y mayor desgaste), falta de certificado, falta de suministros, una máquina que necesita vaciarse, o que requiere mantenimiento o reparación. No se pueden recoger las máquinas que están ocupadas, en uso o de regreso." />
+		<text name="tc_help_allocating_7_title" text="Calidad estimada" />
+		<text name="tc_help_allocating_7" text="Una vez elegidos el equipo y las máquinas, Calidad estimada muestra más o menos qué puntuación tendría el trabajo si todo va bien y qué es lo que más la reduce. Cuenta el valor más bajo entre la habilidad para el trabajo y la experiencia con ese tamaño de tractor, así que alguien hábil con un tractor que apenas conoce también lo hará mal. Es solo una guía: la suerte del día, un atasco o una máquina en peor estado de lo que sabes pueden cambiarla." />
 		<text name="tc_help_allocating_3_title" text="¡A trabajar!" />
 		<text name="tc_help_allocating_3" text="Un trabajador contratado lleva al ayudante de IA del juego base al campo, realiza el trabajo y regresa. Mientras está ausente, la maquinaria no se encuentra en el patio y no se puede usar ni vender." />
 		<text name="tc_help_allocating_4_title" text="Trabajadores atascados" />

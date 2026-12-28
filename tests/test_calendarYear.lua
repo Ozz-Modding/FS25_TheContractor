@@ -95,3 +95,15 @@ test("on a southern map the game year starts in September, so January to August 
     assertEquals(TCCalendar.getDisplayYearOfPeriodIndex(16), 2, "December, year 2")
     assertEquals(TCCalendar.getDisplayYearOfPeriodIndex(17), 3, "January, year 2")
 end)
+
+test("a day needs its year only when it isn't this one's", function()
+    setup()
+    local environment = g_currentMission.environment
+    environment.currentPeriod = 8 -- October, year 1, a day a month
+    environment.currentMonotonicDay = 8
+    assertEquals(TCCalendar.isInAnotherYear(8), false, "today")
+    assertEquals(TCCalendar.isInAnotherYear(6), false, "the August just gone")
+    assertEquals(TCCalendar.isInAnotherYear(10), false, "December")
+    assertEquals(TCCalendar.isInAnotherYear(11), true, "January")
+    assertEquals(TCCalendar.isInAnotherYear(18), true, "next August")
+end)

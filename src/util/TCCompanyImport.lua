@@ -16,7 +16,8 @@
 -- long left as it had. Days don't carry over: whatever's booked by day is
 -- cleared.
 --
--- Stays behind: advertising; jobs, invoices and pending claims; what the
+-- Stays behind: advertising; jobs, invoices (those still to be paid are paid
+-- out if the balance is brought) and pending claims; what the
 -- farmers think; adverts and supply agreements; land (leased
 -- or let too, 259, 261), buildings, animals and what's in store. Loans kept by another mod too: only vanilla's is in
 -- farms.xml.
@@ -176,6 +177,21 @@ local function readReputation(xmlFile, source)
         end
     end)
     return score
+end
+
+-- What the farm's customers still owe it and would have paid: a bad debt
+-- never pays by itself.
+local function readInvoicesValue(xmlFile, source)
+    local S = TheContractorFinances.STATUS
+    local total = 0
+    forEach(xmlFile, getRoot("finances.invoice"), function(key)
+        local status = getXMLString(xmlFile, key .. "#status")
+        if getXMLInt(xmlFile, key .. "#farmId") == source.farmId and status ~= S.PAID and
+            status ~= S.WRITTEN_OFF and not getXMLBool(xmlFile, key .. "#isBadDebt") then
+            total = total + (getXMLFloat(xmlFile, key .. "#amount") or 0)
+        end
+    end)
+    return total
 end
 
 -- Staff ----------------------------------------------------------------------------
@@ -508,6 +524,7 @@ local function makePlan(source, farmId)
         machineryClaims = readClaims(xmlFile, source, "machineryInsurance", offset),
         reputation = readReputation(xmlFile, source),
         suppliesValue = readSuppliesValue(source, vehicles),
+        invoicesValue = readInvoicesValue(xmlFile, source),
     }
     delete(xmlFile)
     plan.machines = planMachines(source, vehicles, context, modTitles)
@@ -573,16 +590,23 @@ function TCCompanyImport.getPreview(source)
         numOverheads = #plan.overheads,
         numDeals = numDeals,
         suppliesValue = plan.suppliesValue,
+        invoicesValue = plan.invoicesValue,
         reputation = plan.reputation,
         money = source.money,
         loan = source.loan,
     }
 end
 
--- The farm's balance once it's done.
-function TCCompanyImport.getBalanceAfter(farmBalance, source, suppliesValue, choices)
-    local balance = choices.bringBalance and source.money or farmBalance
-    return balance + suppliesValue - choices.movingCosts
+-- What's paid out for the old company's unpaid invoices: they're its money,
+-- so only with its balance. plan: or a preview.
+function TCCompanyImport.getInvoicesPaid(plan, choices)
+    return choices.bringBalance and plan.invoicesValue or 0
+end
+
+-- The farm's balance once it's done. plan: or a preview.
+function TCCompanyImport.getBalanceAfter(farmBalance, plan, choices)
+    local balance = choices.bringBalance and plan.source.money or farmBalance
+    return balance + TCCompanyImport.getInvoicesPaid(plan, choices) + plan.suppliesValue - choices.movingCosts
 end
 
 -- Applying --------------------------------------------------------------------------------------
@@ -638,6 +662,11 @@ local function applyMoney(farmId, plan, choices)
         farm.loan = plan.source.loan
         farm:changeBalance(plan.source.money - farm:getBalance(), nil)
     end
+    -- Job pay, but not in this year's figures: it wasn't invoiced here.
+    local invoicesPaid = TCCompanyImport.getInvoicesPaid(plan, choices)
+    if invoicesPaid > 0 then
+        g_currentMission:addMoney(invoicesPaid, farmId, MoneyType.TC_JOB_PAYOUT, true, true)
+    end
     if plan.suppliesValue > 0 then
         g_currentMission:addMoney(plan.suppliesValue, farmId, MoneyType.TC_IMPORT_SUPPLIES, true, true)
     end
@@ -662,7 +691,7 @@ function TCCompanyImport.import(farmId, source, choices)
     if plan == nil then
         return false, P.NOT_FOUND
     end
-    if TCCompanyImport.getBalanceAfter(farm:getBalance(), source, plan.suppliesValue, choices) < 0 and
+    if TCCompanyImport.getBalanceAfter(farm:getBalance(), plan, choices) < 0 and
         choices.movingCosts > 0 then
         plan.vehicles:delete()
         return false, P.CANT_AFFORD
@@ -702,9 +731,9 @@ function TCCompanyImport.import(farmId, source, choices)
     end
     -- Those loaded just now are on it already.
     TCModLoader.addToSave(modNames)
-    TCLog.info("TheContractor: farm %d imported '%s' from slot %d: %d of %d machines, %d staff, %d office staff, %d overheads, %d for supplies",
+    TCLog.info("TheContractor: farm %d imported '%s' from slot %d: %d of %d machines, %d staff, %d office staff, %d overheads, %d for supplies, %d for invoices",
         farmId, source.companyName, source.slot, #machines, #plan.machines, #plan.workers, #plan.officeStaff,
-        #plan.overheads, plan.suppliesValue)
+        #plan.overheads, plan.suppliesValue, TCCompanyImport.getInvoicesPaid(plan, choices))
     tc.PendingImports:add(farmId, plan.vehicles, machines)
     tc.PendingImports:start()
     TCCompanyLogo.bringFrom(source.slot)
@@ -726,9 +755,10 @@ function TCCompanyImport.getPreviewText(source)
         return "That save can't be read"
     end
     local lines = { string.format(
-        "%s: %d staff, %d office staff, %d overheads, %d hire purchase deals, reputation %d, money %.0f, loan %.0f, supplies pay %.0f",
+        "%s: %d staff, %d office staff, %d overheads, %d hire purchase deals, reputation %d, money %.0f, loan %.0f, supplies pay %.0f, unpaid invoices %.0f",
         source.companyName, preview.numWorkers, preview.numOfficeStaff, preview.numOverheads, preview.numDeals,
-        preview.reputation, preview.money, preview.loan, preview.suppliesValue) }
+        preview.reputation, preview.money, preview.loan, preview.suppliesValue,
+        preview.invoicesValue) }
     for _, machine in ipairs(preview.machines) do
         table.insert(lines, string.format("  %s: %s%s%s%s", machine.name, machine.status,
             #machine.waitsFor > 0 and (" (" .. table.concat(machine.waitsFor, ", ") .. ")") or "",

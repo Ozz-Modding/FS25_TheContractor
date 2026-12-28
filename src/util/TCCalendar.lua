@@ -320,6 +320,14 @@ function TCCalendar.formatDayShort(monotonicDay)
     return formatMonthDay(TCCalendar.getDayInfo(monotonicDay))
 end
 
+-- Whether a day shows as another year than today's, so its date needs the
+-- year to be read right: in October, next August's harvest (132) would
+-- otherwise look like the August just gone.
+function TCCalendar.isInAnotherYear(monotonicDay)
+    return TCCalendar.getDisplayYearOfPeriodIndex((TCCalendar.getDayInfo(monotonicDay))) ~=
+        TCCalendar.getDisplayYearOfPeriodIndex(TCCalendar.getPeriodIndex())
+end
+
 -- e.g. "June 10-14, Year 2", "June 30 - July 2, Year 2", or one day as
 -- formatDay.
 function TCCalendar.formatDayRange(firstDay, lastDay)

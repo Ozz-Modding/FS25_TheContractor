@@ -343,6 +343,10 @@ Credits:
                     <text text="$l10n_tc_help_allocating_2"/>
                 </paragraph>
                 <paragraph>
+                    <title text="$l10n_tc_help_allocating_7_title"/>
+                    <text text="$l10n_tc_help_allocating_7"/>
+                </paragraph>
+                <paragraph>
                     <title text="$l10n_tc_help_allocating_3_title"/>
                     <text text="$l10n_tc_help_allocating_3"/>
                 </paragraph>

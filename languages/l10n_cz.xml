@@ -349,10 +349,11 @@
 		<text name="tc_import_count" text="%d z %d" />
 		<text name="tc_import_bringBalance" text="Převést zůstatek" />
 		<text name="tc_import_bringReputation" text="Převést pověst" />
+		<text name="tc_import_invoices" text="Nezaplacené faktury" />
 		<text name="tc_import_balanceAfter" text="Konečný zůstatek" />
 		<text name="tc_import_noMachines" text="Tato společnost nemá žádné stroje." />
 		<text name="tc_import_staysTitle" text="Zůstane tam" />
-		<text name="tc_import_stays" text="Reklamní kampaně se společností nepřejdou, takže si zde musíte koupit nové. Zůstanou také: zakázky a faktury, názory farmářů na vás, zásoby (dostanete část jejich hodnoty), zvířata, pozemky (i pronajaté) a budovy. Druhá uložená pozice se nezmění." />
+		<text name="tc_import_stays" text="Reklamní kampaně se společností nepřejdou, takže si zde musíte koupit nové. Zůstanou také: zakázky a faktury (pokud převedete zůstatek, dostanete dlužné částky kromě nedobytných), názory farmářů na vás, zásoby (dostanete část jejich hodnoty), zvířata, pozemky (i pronajaté) a budovy. Druhá uložená pozice se nezmění." />
 		<text name="tc_import_status_ready" text="Připraven" />
 		<text name="tc_import_status_loadsMod" text="Načte mod" />
 		<text name="tc_import_status_needsReload" text="Po načtení hry" />
@@ -2249,6 +2250,10 @@
 		<text name="tc_allocation_crewRolesRecommended" text="%s (doporučeno)" />
 		<text name="tc_allocation_crewRolesQualified" text="Oba jsou kvalifikovaní pro svou část." />
 		<text name="tc_allocation_underqualifiedWarning" text="%s je nedostatečně kvalifikovaný: %s %d, práce vyžaduje %d - očekávejte sníženou odměnu a větší opotřebení strojů." />
+		<text name="tc_allocation_quality" text="Odhad kvality" />
+		<text name="tc_allocation_qualityRange" text="Asi %d-%d%%" />
+		<text name="tc_allocation_quality_morale" text="Morálka" />
+		<text name="tc_allocation_quality_condition" text="Stav strojů" />
 		<text name="tc_overview_noticesHeading" text="Důležité" />
 		<text name="tc_overview_noticesEmpty" text="Nic k hlášení." />
 		<text name="tc_overview_noticeLine" text="- %s" />
@@ -2978,7 +2983,7 @@
 		<text name="tc_help_company_5_title" text="Vaše zásoby" />
 		<text name="tc_help_company_5" text="Úkoly berou semena, hnojiva, herbicidy, vápno a naftu ze zásob vaší vlastní farmy, takže si je nechte. Karta Dodávky ukazuje, co máte. Pomocníci si nikdy nekupují vlastní palivo, semena ani hnojiva, dokud je tento mod spuštěný: nastavení hry pro tuto možnost je vypnuto." />
 		<text name="tc_help_company_6_title" text="Převod společnosti z jiné pozice" />
-		<text name="tc_help_company_6" text="Ve hře pro jednoho hráče zvolte na kartě Přehled možnost Importovat společnost a převeďte společnost z jiné uložené pozice místo zakládání nové. Přejdou její zaměstnanci, režijní náklady a stroje, které vyberete, a pokud chcete, i zůstatek a pověst. Reklamní kampaně zůstanou, stejně jako zakázky, zásoby, pozemky a budovy. Stroje, jejichž mod nejde načíst hned, dorazí po uložení a novém načtení hry. Druhá pozice se nezmění." />
+		<text name="tc_help_company_6" text="Ve hře pro jednoho hráče zvolte na kartě Přehled možnost Importovat společnost a převeďte společnost z jiné uložené pozice místo zakládání nové. Přejdou její zaměstnanci, režijní náklady a stroje, které vyberete, a pokud chcete, i zůstatek a pověst. Když převedete zůstatek, dostanete i to, co zákazníci staré společnosti ještě dluží, kromě nedobytných pohledávek. Reklamní kampaně zůstanou, stejně jako zakázky, zásoby, pozemky a budovy. Stroje, jejichž mod nejde načíst hned, dorazí po uložení a novém načtení hry. Druhá pozice se nezmění." />
 		<text name="tc_help_menu_title" text="Nabídka Dodavatel" />
 		<text name="tc_help_menu_1" text="Vše se ovládá ze stránky Dodavatel v herní nabídce. Její karty jsou nahoře a akce každé karty jsou v liště tlačítek dole: fungují na zvýrazněném řádku. Pravý Ctrl + C ji otevře přímo (klávesu lze změnit v nastavení ovládání)." />
 		<text name="tc_help_menu_2_title" text="Přehled" />
@@ -3060,6 +3065,8 @@
 		<text name="tc_help_allocating_1" text="Chcete-li práci provést, označte ji na kartě Práce a zvolte Přidělit. Vyberte pracovníka (nebo možnost Udělej si sám) a stroje, které si chcete vzít: traktor s nářadím, sklízeč s adaptérem a pro sklizeň a přepravu traktor s přívěsem, nebo místo toho nákladní automobil s vlastním korbou, který sváže plodinu. Cisterna na kejdu jde s rozmetacím zařízením nebo injektorem, kterým se plodina rozstřikuje: vyberte si nádrž a ten, který je k ní připojen, jde s ní. Podobně secí stroj, který se montuje na rotační brány, jde s jeho bránami: vyberte si jeden a druhý jde s ním." />
 		<text name="tc_help_allocating_2_title" text="Varování" />
 		<text name="tc_help_allocating_2" text="Dialogové okno vás upozorní na cokoli špatného: pracovník nemá dostatečné dovednosti pro danou práci (počítejte s nižší kvalitou a větším opotřebením), chybějící certifikát, chybějící zásoby, stroj, který je třeba vyprázdnit, servis nebo opravu. Stroje, které jsou zaneprázdněné, v provozu nebo se stále vracejí, nelze vyzvednout." />
+		<text name="tc_help_allocating_7_title" text="Odhad kvality" />
+		<text name="tc_help_allocating_7" text="Jakmile vyberete posádku a stroje, Odhad kvality ukáže, jak zhruba by zakázka dopadla, když půjde vše hladce, a co ji nejvíc sráží. Rozhoduje slabší z hodnot: dovednost pro danou práci, nebo zkušenost s touto velikostí traktoru. Zkušený pracovník na traktoru, který sotva zná, tedy odvede slabou práci. Je to jen vodítko: změnit to může štěstí v daný den, uvíznutí nebo stroj v horším stavu, než víte." />
 		<text name="tc_help_allocating_3_title" text="Odjíždějí" />
 		<text name="tc_help_allocating_3" text="Najatý pracovník odveze pomocníka s umělou inteligencí ze základní hry na pole, vykoná práci a vrátí se. Během jejich odchodu jsou stroje mimo areál a nelze je použít ani prodat." />
 		<text name="tc_help_allocating_4_title" text="Zaseknutí pracovníci" />

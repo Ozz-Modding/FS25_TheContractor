@@ -111,6 +111,12 @@ TheContractorJobs.QUALITY_DAMAGE_ALLOWANCE = 0.1
 TheContractorJobs.QUALITY_CONDITION_PENALTY = 0.1
 TheContractorJobs.QUALITY_FORM_MIN = 0.90
 TheContractorJobs.QUALITY_FORM_RANGE = 0.12
+-- 263: the allocation screen's estimate is rough on purpose: this many
+-- points of slack either side, then out to the next ESTIMATE_STEP. Only a
+-- morale or condition loss (0-1) worth ESTIMATE_MIN_LOSS is mentioned.
+TheContractorJobs.ESTIMATE_DRIFT = 3
+TheContractorJobs.ESTIMATE_STEP = 5
+TheContractorJobs.ESTIMATE_MIN_LOSS = 0.015
 
 -- A two-worker harvest & haul crew (035) is scored on both workers, each
 -- for their own part: the combine driver counts for OPERATOR_SCORE_WEIGHT
@@ -2005,6 +2011,73 @@ function TheContractorJobs:calculateQualityScore(job, random)
         TheContractorMorale.getJobQualityMultiplier(job) * TheContractorJobs.getConditionFactor(job) *
         TheContractorJobs.getFormFactor(random())
     return math.floor(math.max(0, math.min(1, score)) * 100 + 1e-6)
+end
+
+-- 263: roughly what quality this crew and kit would get on a job not yet
+-- allocated, if it goes smoothly: low, high (0-100) and what's holding it
+-- back, biggest first, as { kind = "skill", stat, rating }, { kind =
+-- "morale" } or { kind = "condition" }. Read on clients too. No operator is
+-- the player. A machine ADS manages is left out: its live condition is
+-- hidden from the player (099), so it mustn't show through here.
+function TheContractorJobs:estimateQuality(job, operatorId, haulerId, equipmentIds, haulageIds)
+    if operatorId == nil then
+        return 100, 100, {}
+    end
+
+    -- The job as it would be allocated, so the real score's factors read it.
+    local planned = setmetatable({}, getmetatable(job))
+    for key, value in pairs(job) do
+        planned[key] = value
+    end
+    planned.assignedWorkerId, planned.haulerWorkerId = operatorId, haulerId
+    planned.assignedEquipmentIds, planned.haulageEquipmentIds = equipmentIds, haulageIds
+    planned.startCondition = {}
+    for _, ids in ipairs({ equipmentIds, haulageIds }) do
+        for _, vehicleId in ipairs(ids) do
+            local vehicle = NetworkUtil.getObject(vehicleId)
+            if vehicle ~= nil and vehicle.spec_wearable ~= nil and not TCVehicleCondition.isManagedByADS(vehicle) then
+                planned.startCondition[vehicleId] = { damage = vehicle:getDamageAmount() }
+            end
+        end
+    end
+
+    local morale = TheContractorMorale.getJobQualityMultiplier(planned)
+    local condition = TheContractorJobs.getConditionFactor(planned)
+    local best = 100 * self:getCrewSkillFactor(planned) * morale * condition *
+        TheContractorJobs.getReliabilityFactor(planned.stuckInterventions)
+    local drift, step = TheContractorJobs.ESTIMATE_DRIFT, TheContractorJobs.ESTIMATE_STEP
+    local low = math.max(0, math.floor((best * TheContractorJobs.QUALITY_FORM_MIN - drift) / step) * step)
+    local high = math.min(100, math.ceil((best + drift) / step) * step)
+
+    local reasons = {}
+    local function addSkill(workerId, ids, isHauler, weight)
+        local tc = g_currentMission.TheContractor
+        local worker = tc.Staff:getWorker(job.farmId, workerId)
+        if worker == nil then
+            return
+        end
+        local rating, stat = TheContractorAllocation.getWeakestRating(
+            tc.Allocation:getWorkerJobRatings(worker, job, ids, isHauler))
+        if rating ~= nil and rating < job.requiredSkillLevel then
+            local factor = TheContractorJobs.getSkillFactorFor(rating, job.requiredSkillLevel)
+            table.insert(reasons, { kind = "skill", stat = stat, rating = rating, loss = weight * (1 - factor) })
+        end
+    end
+    local operatorWeight = haulerId ~= nil and TheContractorJobs.OPERATOR_SCORE_WEIGHT or 1
+    addSkill(operatorId, equipmentIds, false, operatorWeight)
+    if haulerId ~= nil then
+        addSkill(haulerId, haulageIds, true, 1 - operatorWeight)
+    end
+    if 1 - morale >= TheContractorJobs.ESTIMATE_MIN_LOSS then
+        table.insert(reasons, { kind = "morale", loss = 1 - morale })
+    end
+    if 1 - condition >= TheContractorJobs.ESTIMATE_MIN_LOSS then
+        table.insert(reasons, { kind = "condition", loss = 1 - condition })
+    end
+    table.sort(reasons, function(a, b)
+        return a.loss > b.loss
+    end)
+    return low, high, reasons
 end
 
 -- Bills the full agreed price (an invoice since 049) and awards scaled

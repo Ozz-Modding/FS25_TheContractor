@@ -89,10 +89,12 @@
                 <RoundCorner profile="tc_panel" position="316px -412px" size="364px 207px">
                     <Text profile="tc_detailLabel" position="16px -14px" size="190px 34px" text="$l10n_tc_moneyType_importSupplies"/>
                     <Text profile="tc_detailValue" id="suppliesValue" position="210px -14px" size="140px 34px" text=""/>
-                    <Text profile="tc_detailLabel" position="16px -56px" size="190px 34px" text="$l10n_tc_moneyType_importMoving"/>
-                    <Text profile="tc_detailValue" id="movingValue" position="210px -56px" size="140px 34px" text=""/>
-                    <Text profile="tc_detailLabel" position="16px -98px" size="190px 34px" text="$l10n_tc_import_balanceAfter"/>
-                    <Text profile="tc_detailValue" id="afterValue" position="210px -98px" size="140px 34px" text=""/>
+                    <Text profile="tc_detailLabel" position="16px -56px" size="190px 34px" text="$l10n_tc_import_invoices"/>
+                    <Text profile="tc_detailValue" id="invoicesValue" position="210px -56px" size="140px 34px" text=""/>
+                    <Text profile="tc_detailLabel" position="16px -98px" size="190px 34px" text="$l10n_tc_moneyType_importMoving"/>
+                    <Text profile="tc_detailValue" id="movingValue" position="210px -98px" size="140px 34px" text=""/>
+                    <Text profile="tc_detailLabel" position="16px -140px" size="190px 34px" text="$l10n_tc_import_balanceAfter"/>
+                    <Text profile="tc_detailValue" id="afterValue" position="210px -140px" size="140px 34px" text=""/>
                 </RoundCorner>
                 <RoundCorner profile="tc_panel" position="696px -412px" size="464px 207px">
                     <Text profile="tc_panelHeading" position="16px -8px" size="432px 32px" text="$l10n_tc_import_staysTitle"/>

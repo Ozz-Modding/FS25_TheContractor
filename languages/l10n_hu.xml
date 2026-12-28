@@ -349,10 +349,11 @@
 		<text name="tc_import_count" text="%d / %d" />
 		<text name="tc_import_bringBalance" text="Egyenleg áthozása" />
 		<text name="tc_import_bringReputation" text="Hírnév áthozása" />
+		<text name="tc_import_invoices" text="Kifizetetlen számlák" />
 		<text name="tc_import_balanceAfter" text="Egyenleg utána" />
 		<text name="tc_import_noMachines" text="Ennek a cégnek nincsenek gépei." />
 		<text name="tc_import_staysTitle" text="Ott marad" />
-		<text name="tc_import_stays" text="A reklámkampányok nem jönnek a céggel, ezért itt újakat kell venned. Ott maradnak még: a munkák és számlák, a gazdák véleménye rólad, a készletek (az értékük egy részét megkapod), az állatok, a földek (a béreltek is) és az épületek. A másik mentés nem változik." />
+		<text name="tc_import_stays" text="A reklámkampányok nem jönnek a céggel, ezért itt újakat kell venned. Ott maradnak még: a munkák és számlák (ha hozod az egyenleget, a tartozásokat megkapod, a behajthatatlanok kivételével), a gazdák véleménye rólad, a készletek (az értékük egy részét megkapod), az állatok, a földek (a béreltek is) és az épületek. A másik mentés nem változik." />
 		<text name="tc_import_status_ready" text="Kész" />
 		<text name="tc_import_status_loadsMod" text="Betölti a modot" />
 		<text name="tc_import_status_needsReload" text="Újra kell tölteni" />
@@ -2249,6 +2250,10 @@
 		<text name="tc_allocation_crewRolesRecommended" text="%s (ajánlott)" />
 		<text name="tc_allocation_crewRolesQualified" text="Mindketten képzettek a feladatukra." />
 		<text name="tc_allocation_underqualifiedWarning" text="%s alulképzett: %s %d, a munkához %d szükséges - alacsonyabb jutalomra és a gépek fokozott igénybevételére számíthat." />
+		<text name="tc_allocation_quality" text="Becsült minőség" />
+		<text name="tc_allocation_qualityRange" text="Kb. %d-%d%%" />
+		<text name="tc_allocation_quality_morale" text="Morál" />
+		<text name="tc_allocation_quality_condition" text="Gépek állapota" />
 		<text name="tc_overview_noticesHeading" text="Fontos" />
 		<text name="tc_overview_noticesEmpty" text="Nincs mit jelenteni." />
 		<text name="tc_overview_noticeLine" text="- %s" />
@@ -2978,7 +2983,7 @@
 		<text name="tc_help_company_5_title" text="A készleted" />
 		<text name="tc_help_company_5" text="A munkák a saját gazdaságod készletéből veszik a vetőmagot, műtrágyát, gyomirtót, meszet és dízelt, ezért tarts meg belőle valamennyit. A Kellékek fül mutatja, hogy mi van. A segítők soha nem vásárolnak saját üzemanyagot, vetőmagot vagy műtrágyát, amíg ez a mod be van kapcsolva: a játék beállításai erre ki vannak kapcsolva." />
 		<text name="tc_help_company_6_title" text="Cég áthozása másik mentésből" />
-		<text name="tc_help_company_6" text="Egyjátékos módban az Áttekintés lapon a Cég importálása lehetőséggel új cég létrehozása helyett áthozhatsz egyet egy másik mentésből. Jön vele a személyzet, a rezsi és a kiválasztott gépek, és ha akarod, az egyenleg és a hírnév is. A reklámkampányok ott maradnak, ahogy a munkák, a készletek, a földek és az épületek is. Azok a gépek, amelyek modja nem tölthető be azonnal, a játék mentése és újratöltése után érkeznek meg. A másik mentés nem változik." />
+		<text name="tc_help_company_6" text="Egyjátékos módban az Áttekintés lapon a Cég importálása lehetőséggel új cég létrehozása helyett áthozhatsz egyet egy másik mentésből. Jön vele a személyzet, a rezsi és a kiválasztott gépek, és ha akarod, az egyenleg és a hírnév is. Ha hozod az egyenleget, azt is megkapod, amivel a régi cég ügyfelei még tartoznak, a behajthatatlan számlák kivételével. A reklámkampányok ott maradnak, ahogy a munkák, a készletek, a földek és az épületek is. Azok a gépek, amelyek modja nem tölthető be azonnal, a játék mentése és újratöltése után érkeznek meg. A másik mentés nem változik." />
 		<text name="tc_help_menu_title" text="A Vállalkozó menü" />
 		<text name="tc_help_menu_1" text="Minden a játékon belüli menü Vállalkozó oldaláról futtatható. A fülek felül találhatók, és az egyes fülek műveletei az alsó gombsoron találhatók: a kiemelt sorra hatnak. A jobb Ctrl + C közvetlenül megnyitja (a billentyű az irányítás beállításaiban módosítható)." />
 		<text name="tc_help_menu_2_title" text="Áttekintés" />
@@ -3060,6 +3065,8 @@
 		<text name="tc_help_allocating_1" text="Egy feladat elvégzéséhez jelöld ki azt a Feladatok fülön, és válaszd a Kiosztás lehetőséget. Válassz ki egy munkást (vagy a „Csináld magam” lehetőséget) és a gépeket, amelyeket el kell vinni: egy traktort és egy munkagépet, egy betakarító gépet és egy vágóasztalt, a betakarításhoz és szállításhoz pedig egy szállító traktort és egy pótkocsit, vagy ehelyett egy saját platóval rendelkező teherautót, amely a terményt szállítja. A hígtrágyatartályhoz tartozik a csepegtető rúd vagy az injektor, amelyen keresztül szór: válaszd ki a tartályt, és a hozzá csatlakoztatott gép is jön. Hasonlóképpen, egy forgóboronára szerelt vetőgéphez a borona is megy: válaszd ki az egyiket, és a másik is jön." />
 		<text name="tc_help_allocating_2_title" text="Figyelmeztetések" />
 		<text name="tc_help_allocating_2" text="A párbeszédpanel figyelmeztet minden hibára: egy munkás nem rendelkezik a munkához szükséges szakértelemmel (gyengébb minőségre és fokozott kopásra számíthat), nincs tanúsítványa, hiányoznak a kellékek, egy gépet ki kell üríteni, szervizelni vagy javítani kell. Az elfoglalt, használatban lévő vagy még visszafelé tartó gépeket nem lehet felvenni." />
+		<text name="tc_help_allocating_7_title" text="Becsült minőség" />
+		<text name="tc_help_allocating_7" text="Ha kiválasztottad a csapatot és a gépeket, a Becsült minőség nagyjából megmutatja, milyen eredményt érne el a munka, ha minden simán megy, és mi rontja a legjobban. A gyengébb érték számít: a munkához való szakértelem vagy az adott méretű traktorral szerzett tapasztalat. Egy ügyes munkás is gyenge munkát végez olyan traktorral, amelyet alig ismer. Ez csak útmutató: a napi szerencse, egy elakadás vagy egy, a tudottnál rosszabb állapotú gép is módosíthatja." />
 		<text name="tc_help_allocating_3_title" text="Indulnak." />
 		<text name="tc_help_allocating_3" text="Egy bérelt munkás kiviszi az alapjáték mesterséges intelligenciával hajtott segítőjét a mezőre, elvégzi a munkát, majd visszajön. Amíg távol vannak, a gépek nincsenek az udvaron, és nem használhatók vagy adhatók el." />
 		<text name="tc_help_allocating_4_title" text="Elakadt munkások" />
