@@ -749,7 +749,7 @@ test("122: a client's request, the fleet and the result over the wire", function
     for _, event in ipairs(world.events) do
         stream = world:newStream()
         event:writeStream(stream, fromServer)
-        getmetatable(event).__index.emptyNew():readStream(stream, fromServer)
+        getmetatable(event).emptyNew():readStream(stream, fromServer)
     end
     local person = client:getPerson(1)
     assertEquals(#person.machines, #server:getPerson(1).machines)

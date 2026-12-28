@@ -387,3 +387,14 @@ test("estimate: the hauler counts for their part, and the player scores in full"
     assertEquals(playerHigh, 100)
     assertEquals(#none, 0)
 end)
+
+test("estimate: works on a real job, whose methods come from its class", function()
+    local world, tc = setupEstimate({ [1] = { tier = "medium" } })
+    addWorker(world, 1, { tillage = 2 }, 80)
+    world.workers[1].getTierCapability = function() return 9 end
+    local job = setmetatable({ farmId = 1, jobType = "cultivate", requiredSkillLevel = 6, operationSkill = "tillage",
+        stuckInterventions = 0 }, TheContractorJob_mt)
+    local _, _, reasons = tc.Jobs:estimateQuality(job, 1, nil, { 1 }, {})
+    assertEquals(#reasons, 1)
+    assertEquals(reasons[1].stat, "tillage")
+end)

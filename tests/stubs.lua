@@ -123,7 +123,8 @@ function stubs.install()
         if baseClass ~= nil then
             setmetatable(classTable, { __index = baseClass })
         end
-        return { __index = classTable }
+        -- As the engine's: getmetatable on an object gives the class itself.
+        return { __index = classTable, __metatable = classTable }
     end
 
     -- The engine's shallow copy.

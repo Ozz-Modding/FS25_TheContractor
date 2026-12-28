@@ -2025,7 +2025,8 @@ function TheContractorJobs:estimateQuality(job, operatorId, haulerId, equipmentI
     end
 
     -- The job as it would be allocated, so the real score's factors read it.
-    local planned = setmetatable({}, getmetatable(job))
+    -- (Never getmetatable(job): the engine's Class hides the real one.)
+    local planned = setmetatable({}, TheContractorJob_mt)
     for key, value in pairs(job) do
         planned[key] = value
     end

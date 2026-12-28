@@ -40,6 +40,14 @@ TCWorkerAppearance.BLOCKED_PRESETS = {
     emergPack = true,
 }
 
+-- Headgear (by item name) that looks silly on a hired hand: a preset with
+-- one is still rolled, just bareheaded. Only for new looks, so one picked in
+-- the wardrobe is kept.
+TCWorkerAppearance.BLOCKED_HEADGEAR = {
+    -- The Stihl forestry outfit's.
+    stihl = true,
+}
+
 -- Every wardrobe slot, in a fixed order for the network stream.
 TCWorkerAppearance.CONFIG_NAMES = {
     "hairStyle", "glasses", "headgear", "facegear", "face", "beard", "top", "gloves", "bottom", "footwear",
@@ -110,6 +118,12 @@ local function rollOutfit(style)
     local preset = pickRandom(presets)
     if preset ~= nil then
         preset:applyToStyle(style, true)
+    end
+
+    local headgear = style.configs.headgear
+    local headgearItem = headgear:getSelectedItem()
+    if headgearItem ~= nil and TCWorkerAppearance.BLOCKED_HEADGEAR[headgearItem.name] then
+        headgear:setSelectedItemIndex(0, true)
     end
 
     -- Anything still missing (no presets, or one that leaves a slot empty)
