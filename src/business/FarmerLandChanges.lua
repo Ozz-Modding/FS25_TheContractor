@@ -10,6 +10,15 @@
 --                     the seller, it's no sale, so holdings stay even. The
 --                     reason (REASONS) is picked at the roll and kept in the
 --                     incident. Open jobs there keep their customer.
+--                     260: a landlord can sell land a farm's leasing (259)
+--                     too, on that farm's own roll. The tenant has first
+--                     refusal at its price for REFUSAL_PERIODS (an Inbox
+--                     message, the incident waiting): bought, it's 259's
+--                     purchase (onTenantBought); turned down or unanswered,
+--                     the buyer's the landlord, on the same terms. The
+--                     notice goes out once it's settled.
+--                     261: land a farm's let to a farmer isn't theirs to
+--                     sell, nor one of their "more than one".
 --   farmerRetirement  only with the farmerRetirements setting on (off by
 --                     default) or from the console: a farmer (never the
 --                     official) hands everything to a successor
@@ -28,6 +37,10 @@ TheContractorFarmerLandChanges.FIELD_SOLD_EVENT = "fieldSold"
 TheContractorFarmerLandChanges.RETIREMENT_EVENT = "farmerRetirement"
 TheContractorFarmerLandChanges.FIELD_SOLD_KIND = "fieldSold"
 TheContractorFarmerLandChanges.RETIREMENT_KIND = "farmerRetirement"
+-- 260: a tenant's first refusal, how long it stands and its answers.
+TheContractorFarmerLandChanges.FIRST_REFUSAL_KIND = "firstRefusal"
+TheContractorFarmerLandChanges.REFUSAL_PERIODS = { 1, 1 }
+TheContractorFarmerLandChanges.ACTION = { BUY = "buy", DECLINE = "decline" }
 
 -- Expected events a month on the map: a field sold once or twice a year, a
 -- retirement once every year or two.
@@ -47,6 +60,9 @@ function TheContractorFarmerLandChanges.new()
     self.forcedReason = nil
     self.forcedFarmerId = nil
     self.forceRetirement = false
+    self.onlyLeased = false
+
+    self.randomEvents = nil
 
     return self
 end
@@ -54,6 +70,7 @@ end
 -- Every machine, at load, before the save loads (068).
 function TheContractorFarmerLandChanges:register(randomEvents, inbox)
     local L = TheContractorFarmerLandChanges
+    self.randomEvents = randomEvents
     randomEvents:registerEventType(L.FIELD_SOLD_EVENT, {
         l10nKey = "tc_fieldSold_eventName",
         cooldownPeriods = L.FIELD_SOLD_COOLDOWN,
@@ -61,11 +78,11 @@ function TheContractorFarmerLandChanges:register(randomEvents, inbox)
             return L.FIELD_SOLD_RATE / L.getCompanyCount()
         end,
         canTrigger = function(farmId)
-            return self:pickSale()
+            return self:pickSale(farmId)
         end,
-        -- tcEvent trigger fieldSold [retiring|selling|bereavement] [farmer]
+        -- tcEvent trigger fieldSold [retiring|selling|bereavement] [leased] [farmer]
         console = {
-            details = "[retiring|selling|bereavement] [farmer]",
+            details = "[retiring|selling|bereavement] [leased] [farmer]",
             prepareTrigger = function(farmId, details)
                 return self:prepareTrigger(details, true)
             end,
@@ -76,6 +93,11 @@ function TheContractorFarmerLandChanges:register(randomEvents, inbox)
         stages = {
             { key = "sold", run = function(incident)
                 return self:onSold(incident)
+            end },
+            -- 260: leased land only, the tenant's first refusal lapsing.
+            { key = "lapsed", delayPeriods = L.REFUSAL_PERIODS },
+            { key = "settled", run = function(incident)
+                return self:settle(incident)
             end },
         },
     })
@@ -119,6 +141,19 @@ function TheContractorFarmerLandChanges:register(randomEvents, inbox)
     inbox:registerMessageKind(L.RETIREMENT_KIND, {
         category = "message",
     })
+    inbox:registerMessageKind(L.FIRST_REFUSAL_KIND, {
+        category = "message",
+        fromFarmer = true,
+        getArgs = function(message)
+            return self:getFirstRefusalArgs(message)
+        end,
+        onClientAction = function(message, actionKey)
+            return self:onFirstRefusalAction(message, actionKey)
+        end,
+        onAction = function(farmId, message, actionKey)
+            self:onFirstRefusalDeclined(message)
+        end,
+    })
 end
 
 -- Queries --------------------------------------------------------------------
@@ -137,12 +172,14 @@ function TheContractorFarmerLandChanges.isRetirementOn()
     return settings ~= nil and settings:get("farmerRetirements") == true
 end
 
--- A farmer's farmlands on the map that no player owns. land: getLand's map.
-local function getFreeFarmlandIds(farmer, land)
+-- A farmer's farmlands on the map that no player owns, let ones (261) apart.
+-- land: getLand's map.
+local function getFreeFarmlandIds(farmer, land, lettings)
     local ids = {}
     for _, farmlandId in ipairs(farmer.farmlandIds) do
         local farmland = land[farmlandId]
-        if farmland ~= nil and farmland.ownerFarmId == FarmlandManager.NO_OWNER_FARM_ID then
+        if farmland ~= nil and farmland.ownerFarmId == FarmlandManager.NO_OWNER_FARM_ID and
+                (lettings == nil or lettings[farmlandId] == nil) then
             table.insert(ids, farmlandId)
         end
     end
@@ -153,12 +190,30 @@ end
 -- each farmland of a farmer with more than one, not their yard's, whose
 -- holder by 110's rule (chooseHolder, the farmland taken off the seller)
 -- would be someone else. farmers: getFarmers'; land: getLand's map; yards:
--- getFreeYards'.
-function TheContractorFarmerLandChanges.findSales(farmers, land, yards)
+-- getFreeYards'. leases (260, optional): every farm's leases, whose land
+-- counts as its landlord's; farmId's own can be sold too (isLeased).
+-- lettings (261, optional): the farms' land let to farmers, by farmland id.
+function TheContractorFarmerLandChanges.findSales(farmers, land, yards, leases, farmId, lettings)
     local sales = {}
     for index, seller in ipairs(farmers) do
-        local farmlandIds = getFreeFarmlandIds(seller, land)
-        if #farmlandIds > 1 then
+        local farmlandIds = getFreeFarmlandIds(seller, land, lettings)
+        local leasedCount = 0
+        for _, lease in ipairs(leases or {}) do
+            if lease.landlordId == seller.id then
+                leasedCount = leasedCount + 1
+            end
+        end
+        if #farmlandIds + leasedCount > 1 then
+            -- It's out of the seller's holding already.
+            for _, lease in ipairs(leases or {}) do
+                if lease.landlordId == seller.id and lease.farmId == farmId and land[lease.farmlandId] ~= nil then
+                    local buyer = TheContractorFarmers.chooseHolder(farmers, land[lease.farmlandId], land, yards)
+                    if buyer ~= nil and buyer.id ~= seller.id then
+                        table.insert(sales, { sellerId = seller.id, farmlandId = lease.farmlandId, buyerId = buyer.id,
+                            isLeased = true })
+                    end
+                end
+            end
             for _, farmlandId in ipairs(farmlandIds) do
                 if farmlandId ~= seller.yardFarmlandId then
                     local without = {}
@@ -216,23 +271,37 @@ end
 
 -- canTrigger (server) -----------------------------------------------------------
 
--- fieldSold's: { sellerId, buyerId, farmlandId, reason }, or nil.
-function TheContractorFarmerLandChanges:pickSale()
-    local farmers = g_currentMission.TheContractor.Farmers
+-- The open sale of a farmland whose tenant has first refusal, or nil (260).
+function TheContractorFarmerLandChanges:getOpenSale(farmlandId)
+    for _, incident in pairs(self.randomEvents ~= nil and self.randomEvents.incidents or {}) do
+        if incident.eventType == TheContractorFarmerLandChanges.FIELD_SOLD_EVENT and
+                incident.data.farmlandId == farmlandId then
+            return incident
+        end
+    end
+    return nil
+end
+
+-- fieldSold's: { sellerId, buyerId, farmlandId, reason }, or nil. Not land
+-- being sold already, nor land a farmer's offering to lease (260).
+function TheContractorFarmerLandChanges:pickSale(farmId)
+    local tc = g_currentMission.TheContractor
+    local farmers = tc.Farmers
     if farmers == nil or not farmers:hasGenerated() then
         return nil
     end
     local sales = TheContractorFarmerLandChanges.findSales(farmers:getFarmers(), TheContractorFarmers.getLand(),
-        TheContractorFarmers.getFreeYards())
-    if self.forcedFarmerId ~= nil then
-        local kept = {}
-        for _, sale in ipairs(sales) do
-            if sale.sellerId == self.forcedFarmerId then
-                table.insert(kept, sale)
-            end
+        TheContractorFarmers.getFreeYards(), tc.LandLeases ~= nil and tc.LandLeases:getLeases() or nil, farmId,
+        tc.LandLettings ~= nil and tc.LandLettings.lettings or nil)
+    local kept = {}
+    for _, sale in ipairs(sales) do
+        if (self.forcedFarmerId == nil or sale.sellerId == self.forcedFarmerId) and
+                (sale.isLeased or not self.onlyLeased) and self:getOpenSale(sale.farmlandId) == nil and
+                (tc.LandOffers == nil or tc.LandOffers:getOffer(sale.farmlandId) == nil) then
+            table.insert(kept, sale)
         end
-        sales = kept
     end
+    sales = kept
     if #sales == 0 then
         TCLog.info("TheContractor: fieldSold: no farmer has a farmland a neighbour would take")
         return nil
@@ -279,21 +348,120 @@ local function postToAll(kind, titleKey, bodyKey, args, payload)
     end
 end
 
+-- The lease the seller has out on the land being sold (259), or nil.
+local function getSellersLease(data)
+    local leases = g_currentMission.TheContractor.LandLeases
+    local lease = leases ~= nil and leases:getLease(data.farmlandId) or nil
+    return lease ~= nil and lease.landlordId == data.sellerId and lease or nil
+end
+
+-- Everyone hears who's sold it, and who to.
+local function postSold(data, bodyKey, sellerName, buyerName)
+    postToAll(TheContractorFarmerLandChanges.FIELD_SOLD_KIND, "tc_fieldSold_title", bodyKey,
+        { sellerName, buyerName },
+        { farmlandId = data.farmlandId, fieldId = TheContractorFarmerLandChanges.getOnlyFieldId(data.farmlandId) })
+end
+
+-- Sold there and then, or if it's leased (260) the tenant's asked first.
 function TheContractorFarmerLandChanges:onSold(incident)
+    local lease = getSellersLease(incident.data)
+    if lease == nil then
+        return self:settle(incident)
+    end
+    local L = TheContractorFarmerLandChanges
+    local data = incident.data
+    data.messageId = g_currentMission.TheContractor.Inbox:postMessage(lease.farmId, L.FIRST_REFUSAL_KIND,
+        "tc_firstRefusal_title", "tc_firstRefusal_body", {}, {
+            { key = L.ACTION.BUY, textKey = "tc_lease_buyButton" },
+            { key = L.ACTION.DECLINE, textKey = "tc_inbox_declineButton" },
+        }, { farmerId = data.sellerId, farmlandId = data.farmlandId, incidentId = incident.id })
+    TCLog.info("TheContractor: farm %d incident %d: first refusal on farmland %d, which it leases", incident.farmId,
+        incident.id, data.farmlandId)
+    return nil
+end
+
+-- The land goes to the buyer: still leased, they're the landlord; else it's
+-- theirs to farm.
+function TheContractorFarmerLandChanges:settle(incident)
     local tc = g_currentMission.TheContractor
     local data = incident.data
+    tc.Inbox:removeMessage(data.messageId)
+    data.messageId = nil
     local seller = tc.Farmers:getPerson(data.sellerId)
     local buyer = tc.Farmers:getPerson(data.buyerId)
+    local lease = getSellersLease(data)
+    if seller ~= nil and buyer ~= nil and lease ~= nil then
+        tc.LandLeases:setLandlord(lease, buyer.id)
+        postSold(data, "tc_fieldSold_body_leased", seller.name, buyer.name)
+        return TheContractorRandomEvents.DONE
+    end
     if seller == nil or buyer == nil or tc.Farmers:getHolder(data.farmlandId) ~= seller or
             not tc.Farmers:transferFarmland(data.farmlandId, buyer.id) then
         TCLog.info("TheContractor: farm %d incident %d: farmland %s no longer farmer #%s's to sell", incident.farmId,
             incident.id, tostring(data.farmlandId), tostring(data.sellerId))
         return TheContractorRandomEvents.DONE
     end
-    postToAll(TheContractorFarmerLandChanges.FIELD_SOLD_KIND, "tc_fieldSold_title",
-        "tc_fieldSold_body_" .. tostring(data.reason), { seller.name, buyer.name },
-        { farmlandId = data.farmlandId, fieldId = TheContractorFarmerLandChanges.getOnlyFieldId(data.farmlandId) })
+    postSold(data, "tc_fieldSold_body_" .. tostring(data.reason), seller.name, buyer.name)
     return TheContractorRandomEvents.DONE
+end
+
+-- First refusal (260) ---------------------------------------------------------------
+
+-- Its message's args (client), live: the fields, the price and who gets it
+-- otherwise.
+function TheContractorFarmerLandChanges:getFirstRefusalArgs(message)
+    local farmlandId = message.payload.farmlandId
+    local incident = self:getOpenSale(farmlandId)
+    local buyer = incident ~= nil and g_currentMission.TheContractor.Farmers:getPerson(incident.data.buyerId) or nil
+    return {
+        (TheContractorLandLeases.getFieldsText(farmlandId)),
+        "$money_" .. TheContractorLandLeases.getPrice(farmlandId),
+        buyer ~= nil and buyer.name or g_i18n:getText("tc_inbox_customerUnknown"),
+    }
+end
+
+-- Buy (client) is 259's purchase, as Manage lease asks for it; the message
+-- goes once it's done.
+function TheContractorFarmerLandChanges:onFirstRefusalAction(message, actionKey)
+    if actionKey ~= TheContractorFarmerLandChanges.ACTION.BUY then
+        return false
+    end
+    local farmlandId = message.payload.farmlandId
+    local lease = g_currentMission.TheContractor.LandLeases:getLease(farmlandId)
+    if lease == nil then
+        TheContractorLandLeases.showProblem(TheContractorLandLeases.PROBLEM.NOT_LEASED)
+        return true
+    end
+    YesNoDialog.show(function(_, yes)
+        if yes then
+            TheContractorLandLeases.request(TheContractorLandLeases.ACTION.BUY, farmlandId)
+        end
+    end, self, string.format(g_i18n:getText("tc_lease_buyConfirm"),
+        g_i18n:formatMoney(TheContractorLandLeases.getBuyCost(lease), 0, true, true)))
+    return true
+end
+
+-- Server: turned down, so the sale goes through now.
+function TheContractorFarmerLandChanges:onFirstRefusalDeclined(message)
+    local incident = self:getOpenSale(message.payload.farmlandId)
+    if incident ~= nil and incident.id == message.payload.incidentId then
+        self.randomEvents:goToStage(incident, "settled")
+    end
+end
+
+-- Server, from LandLeases:buy (the message has gone with the lease): a
+-- tenant's bought the land they lease, so a sale waiting on them is off.
+function TheContractorFarmerLandChanges:onTenantBought(farmlandId, farmId)
+    local incident = self:getOpenSale(farmlandId)
+    if incident == nil then
+        return
+    end
+    local tc = g_currentMission.TheContractor
+    local seller = tc.Farmers:getPerson(incident.data.sellerId)
+    if seller ~= nil then
+        postSold(incident.data, "tc_fieldSold_body_tenant", seller.name, tc.Company:getCompanyName(farmId) or "")
+    end
+    self.randomEvents:closeIncident(incident)
 end
 
 function TheContractorFarmerLandChanges:onRetired(incident)
@@ -328,8 +496,8 @@ end
 
 -- Console (068's tcEvent trigger, server) -------------------------------------------
 
--- details: a reason (fieldSold only) and a farmer's id or full name, in
--- any order. Sets them for the trigger, or returns the usage.
+-- details: a reason and "leased" (fieldSold only) and a farmer's id or full
+-- name, in any order. Sets them for the trigger, or returns the usage.
 function TheContractorFarmerLandChanges:prepareTrigger(details, withReason)
     local rest = {}
     for _, detail in ipairs(details) do
@@ -340,6 +508,10 @@ function TheContractorFarmerLandChanges:prepareTrigger(details, withReason)
                     self.forcedReason = reason
                     isReason = true
                 end
+            end
+            if string.lower(detail) == "leased" then
+                self.onlyLeased = true
+                isReason = true
             end
         end
         if not isReason then
@@ -358,7 +530,8 @@ function TheContractorFarmerLandChanges:prepareTrigger(details, withReason)
     end
     self:clearTrigger()
     if withReason then
-        return "Usage: tcEvent trigger fieldSold [retiring|selling|bereavement] [farmer id or name] (tcFarmer list)"
+        return "Usage: tcEvent trigger fieldSold [retiring|selling|bereavement] [leased] [farmer id or name] " ..
+            "(tcFarmer list)"
     end
     return "Usage: tcEvent trigger farmerRetirement [farmer id or name] (tcFarmer list)"
 end
@@ -367,4 +540,5 @@ function TheContractorFarmerLandChanges:clearTrigger()
     self.forcedReason = nil
     self.forcedFarmerId = nil
     self.forceRetirement = false
+    self.onlyLeased = false
 end

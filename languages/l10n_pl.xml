@@ -21,6 +21,8 @@
 		<text name="tc_toolTip_farmerRetirements" text="Włączone: od czasu do czasu rolnik przechodzi na emeryturę, a jego gospodarstwo, z ziemią, podwórzem, maszynami i Twoimi wolnymi miejscami pracy, przejmuje nowa osoba, co stanowi połowę relacji z poprzednim rolnikiem. Rolnicy, których nazwiska zmieniłeś lub edytowałeś, również mogą przejść na emeryturę i są zastępowani na stałe. Wyłączone: rolnicy nigdy nie przechodzą na emeryturę sami." />
 		<text name="tc_setting_farmersWorkFields" text="Rolnicy pracują na swoich polach" />
 		<text name="tc_toolTip_farmersWorkFields" text="W ciągu dnia zobaczysz okolicznych rolników przy pracy na własnych polach, po jednym naraz. Wykonują prace, które odrzucasz lub których ci nie zaproponowano. Wyłącz, jeśli twój komputer nie daje rady." />
+		<text name="tc_setting_landRent" text="Czynsz za dzierżawę ziemi" />
+		<text name="tc_toolTip_landRent" text="Ile rolnicy żądają rocznie za dzierżawę swojej ziemi, jako część jej ceny. Wyłączenie wstrzymuje nowe dzierżawy; już podpisane trwają dalej." />
 		<text name="tc_setting_staffBreaks" text="Przerwy dla pracowników" />
 		<text name="tc_toolTip_staffBreaks" text="Włączone: pracownicy mają 15-minutową przerwę poranną, 30-minutowy lunch i 15-minutową przerwę popołudniową. Tylko lunch: tylko lunch. Wyłączone: żadnych przerw. Przerwa, która jest przerwana, nigdy nie jest pomijana, więc nie obniża morale. Przerwa, która już trwa, wciąż trwa." />
 		<text name="tc_setting_staffBreaks_all" text="Włączone" />
@@ -166,6 +168,7 @@
 		<text name="tc_equipment_need_palletFlatbed" text="Przyczepa platforma (i wózek widłowy lub ładowarka) na palety rolnika na jego podwórzu" />
 		<text name="tc_equipment_need_animalTrailerTractor" text="Ciągnik do przyczepy rolnika na zwierzęta (czeka załadowana)" />
 		<text name="tc_equipment_need_diesel" text="Olej napędowy z własnego magazynu, w czymkolwiek go przewozisz (przyczepa paliwowa, paleta ze zbiornikiem oleju napędowego)" />
+		<text name="tc_equipment_need_impactWrench" text="Klucz udarowy (Advanced Damage System)" />
 		<text name="tc_detail_age" text="Wiek" />
 		<text name="tc_detail_workSpeed" text="Praca Prędkość" />
 		<text name="tc_detail_tiers" text="Ciągniki" />
@@ -349,7 +352,7 @@
 		<text name="tc_import_balanceAfter" text="Saldo końcowe" />
 		<text name="tc_import_noMachines" text="Ta firma nie ma maszyn." />
 		<text name="tc_import_staysTitle" text="Zostaje na miejscu" />
-		<text name="tc_import_stays" text="Kampanie reklamowe nie przechodzą z firmą, więc tutaj trzeba kupić nowe. Zostają też: zlecenia i faktury, opinie rolników o tobie, zapasy (dostaniesz część ich wartości), zwierzęta, ziemia i budynki. Drugi zapis się nie zmienia." />
+		<text name="tc_import_stays" text="Kampanie reklamowe nie przechodzą z firmą, więc tutaj trzeba kupić nowe. Zostają też: zlecenia i faktury, opinie rolników o tobie, zapasy (dostaniesz część ich wartości), zwierzęta, ziemia (także dzierżawiona) i budynki. Drugi zapis się nie zmienia." />
 		<text name="tc_import_status_ready" text="Gotowa" />
 		<text name="tc_import_status_loadsMod" text="Wczyta mod" />
 		<text name="tc_import_status_needsReload" text="Po wczytaniu gry" />
@@ -557,6 +560,7 @@
 		<text name="tc_logbook_grewChip" text="Rozwój umiejętności" />
 		<text name="tc_job_missedNotification" text="Zadanie nieudane: %s na Polu %s nie zostało wykonane przed terminem." />
 		<text name="tc_job_landSoldNotice" text="Zadanie odwołane: %s na Polu %s. %s kupił ziemię, więc praca nie jest już potrzebna. Żadna ze stron nic nie traci." />
+		<text name="tc_job_landLeasedNotice" text="Zlecenie odwołane: %s na polu %s. %s dzierżawi teraz tę ziemię, więc praca nie jest już potrzebna. Nikt nic nie traci." />
 		<text name="tc_job_movedOnNotice" text="Zadanie odwołane: %s na Polu %s. Uprawa urosła poza moment, w którym można było wykonać pracę. Żadna ze stron nic nie traci." />
 		<text name="tc_dispatch_noVehicleReady" text="Żaden z przydzielonych sprzętów nie może być obsługiwany przez pracownika (czy jest darmowy i czy może wykonać tę pracę?)." />
 		<text name="tc_dispatch_failedNotification" text="Nie udało się wysłać %s na pole %s: %s" />
@@ -579,6 +583,10 @@
 		<text name="finance_tcCallOffFee" text="Opłaty za odwołanie" />
 		<text name="tc_moneyType_overheads" text="Koszty ogólne działalności" />
 		<text name="finance_tcOverheads" text="Koszty ogólne działalności" />
+		<text name="tc_moneyType_landRent" text="Czynsz dzierżawny" />
+		<text name="finance_tcLandRent" text="Czynsz dzierżawny" />
+		<text name="tc_moneyType_lettingIncome" text="Czynsz od dzierżawców" />
+		<text name="finance_tcLettingIncome" text="Czynsz od dzierżawców" />
 		<text name="tc_moneyType_claims" text="Roszczenia odszkodowawcze" />
 		<text name="finance_tcClaims" text="Roszczenia odszkodowawcze" />
 		<text name="tc_moneyType_legal" text="Koszty prawne" />
@@ -1947,6 +1955,116 @@
 		<text name="tc_favour_earningsNote" text="Przysługa jest naliczana według ceny katalogowej części, a nie według wykonanej pracy: to, co zyskujesz, to dobra wola rolnika. Zamontuj tańszą część, a zachowasz różnicę." />
 		<text name="tc_yard_mapSet" text="Ustawiono jako podwórko rolnika" />
 		<text name="tc_yard_mapUnset" text="Usuń ustawienie jako podwórko rolnika" />
+		<text name="tc_lease_title" text="Dzierżawa ziemi" />
+		<text name="tc_lease_manageTitle" text="Zarządzaj dzierżawą" />
+		<text name="tc_lease_mapLease" text="Dzierżaw: %s" />
+		<text name="tc_lease_landlord" text="Właściciel" />
+		<text name="tc_lease_leasedBy" text="Dzierżawca" />
+		<text name="tc_lease_area" text="Powierzchnia" />
+		<text name="tc_lease_price" text="Cena zakupu" />
+		<text name="tc_lease_term" text="Okres" />
+		<text name="tc_lease_rent" text="Czynsz" />
+		<text name="tc_lease_total" text="Czynsz za cały okres" />
+		<text name="tc_lease_lastMonth" text="Ostatni miesiąc" />
+		<text name="tc_lease_endFee" text="Koszt zakończenia teraz" />
+		<text name="tc_lease_renewal" text="Przedłużenie" />
+		<text name="tc_lease_renewTerm" text="Przedłuż o" />
+		<text name="tc_lease_renewRent" text="Czynsz po przedłużeniu" />
+		<text name="tc_lease_renewFrom" text="Od: %s" />
+		<text name="tc_lease_renewedUntil" text="Przedłużono do: %s" />
+		<text name="tc_lease_years_1" text="1 rok" />
+		<text name="tc_lease_years_3" text="3 lata" />
+		<text name="tc_lease_years_5" text="5 lat" />
+		<text name="tc_lease_heading" text="Pole %s" />
+		<text name="tc_lease_note" text="Na dzierżawionej ziemi nie można budować. Pierwszy miesiąc płacisz przy podpisaniu, a kolejne na początku każdego miesiąca." />
+		<text name="tc_lease_signButton" text="Podpisz umowę" />
+		<text name="tc_lease_renewButton" text="Przedłuż" />
+		<text name="tc_lease_buyButton" text="Kup ziemię" />
+		<text name="tc_lease_endButton" text="Zakończ dzierżawę" />
+		<text name="tc_lease_renewConfirm" text="Przedłużyć tę dzierżawę (ostatni miesiąc: %s) za %s miesięcznie?" />
+		<text name="tc_lease_buyConfirm" text="Kupić tę ziemię za %s? Dzierżawa się kończy i nie ma już czynszu." />
+		<text name="tc_lease_endConfirm" text="Zakończyć tę dzierżawę teraz za %s? Ziemia wraca w obecnym stanie, razem z uprawą." />
+		<text name="tc_lease_done_lease" text="Umowa podpisana: możesz uprawiać tę ziemię." />
+		<text name="tc_lease_done_renew" text="Dzierżawa przedłużona." />
+		<text name="tc_lease_done_buy" text="Ziemia kupiona: jest już twoja." />
+		<text name="tc_lease_done_end" text="Dzierżawa zakończona: ziemia wróciła do właściciela." />
+		<text name="tc_lease_problem_noPermission" text="Może to zrobić tylko zarządca gospodarstwa." />
+		<text name="tc_lease_problem_noCompany" text="Musisz mieć firmę, zanim rolnik wydzierżawi ci ziemię." />
+		<text name="tc_lease_problem_off" text="Nowe dzierżawy są wyłączone w ustawieniach." />
+		<text name="tc_lease_problem_owned" text="Ta ziemia ma już właściciela lub dzierżawcę." />
+		<text name="tc_lease_problem_noLandlord" text="Ta ziemia nie należy do żadnego rolnika." />
+		<text name="tc_lease_problem_relationship" text="Rolnik nie ma o tobie dość dobrego zdania, by wydzierżawić ci ziemię. Relacja musi być co najmniej neutralna." />
+		<text name="tc_lease_problem_buildings" text="Na tej ziemi są budynki, więc nie można jej wydzierżawić." />
+		<text name="tc_lease_problem_inUse" text="Coś się tu dzieje: przyjęte zlecenie, wydarzenie albo ktoś przy pracy. Spróbuj, gdy się skończy." />
+		<text name="tc_lease_problem_cantAfford" text="Nie stać cię na to." />
+		<text name="tc_lease_problem_notLeased" text="Nie dzierżawisz już tej ziemi." />
+		<text name="tc_lease_problem_cantRenew" text="Tej dzierżawy nie można teraz przedłużyć." />
+		<text name="tc_lease_problem_badTerm" text="Nie można wybrać takiego okresu." />
+		<text name="tc_lease_endingTitle" text="Twoja dzierżawa się kończy" />
+		<text name="tc_lease_endingBody" text="Twoja dzierżawa mojej ziemi (pole %s) dobiega końca. Ostatni miesiąc: %s, rok %s. Potem ziemia wraca do mnie w obecnym stanie, razem z uprawą." />
+		<text name="tc_lease_endedNotice" text="Twoja dzierżawa pola %s się skończyła i ziemia wróciła do właściciela." />
+		<text name="tc_lease_owed" text="Zaległy czynsz" />
+		<text name="tc_lease_late_1" text="1 mies. zaległości" />
+		<text name="tc_lease_late_2" text="2 mies. zaległości" />
+		<text name="tc_lease_paidUp" text="Opłacone" />
+		<text name="tc_lease_renewRefused" text="Odmowa (relacja)" />
+		<text name="tc_lease_renewOwing" text="Odmowa (zaległy czynsz)" />
+		<text name="tc_lease_payButton" text="Zapłać teraz" />
+		<text name="tc_lease_letGoButton" text="Niech wygaśnie" />
+		<text name="tc_lease_done_pay" text="Czynsz zapłacony: nie masz zaległości." />
+		<text name="tc_lease_problem_owing" text="Zalegasz z czynszem za tę ziemię. Najpierw go zapłać." />
+		<text name="tc_lease_renewBody" text="Twoja dzierżawa mojej ziemi (pole %s) dobiega końca. Ostatni miesiąc: %s, rok %s. Chętnie przedłużę ją na taki sam okres (%s) za %s miesięcznie. W przeciwnym razie ziemia wraca do mnie w obecnym stanie, razem z uprawą." />
+		<text name="tc_lease_refusedBody" text="Twoja dzierżawa mojej ziemi (pole %s) dobiega końca. Ostatni miesiąc: %s, rok %s. Przy obecnych stosunkach między nami jej nie przedłużę. Napraw to do tego czasu, a jeszcze się zastanowię. W przeciwnym razie ziemia wraca do mnie w obecnym stanie, razem z uprawą." />
+		<text name="tc_lease_arrearsTitle" text="Czynsz się spóźnia" />
+		<text name="tc_lease_arrearsBody" text="Czynsz za ten miesiąc nie dotarł (pole %s). Jesteś mi winien %s. Pobiorę go, gdy tylko będziesz mieć pieniądze, a jeśli stanie się to szybko, nic się nie stało." />
+		<text name="tc_lease_arrearsBodyWarning" text="To już drugi miesiąc z rzędu bez czynszu (pole %s) i wcale mi się to nie podoba. Jesteś mi winien %s. Jeszcze jeden miesiąc i zabieram ziemię." />
+		<text name="tc_lease_takenBackTitle" text="Moja ziemia wraca do mnie" />
+		<text name="tc_lease_takenBackBody" text="Trzy miesiące bez czynszu wystarczą. Zabieram ziemię w obecnym stanie (pole %s), a zaległości zostały pobrane z twojego konta: %s." />
+		<text name="tc_firstRefusal_title" text="Prawo pierwokupu dzierżawionej ziemi" />
+		<text name="tc_firstRefusal_body" text="Sprzedaję ziemię, którą ode mnie dzierżawisz (pole %s). Możesz ją mieć przed innymi za %s. Jeśli odmówisz albo nie odpowiesz przez miesiąc, nowym właścicielem będzie %s. Twoja dzierżawa trwałaby dalej na tych samych warunkach." />
+		<text name="tc_fieldSold_body_leased" text="%s sprzedaje: %s. Nowy właściciel: %s. Ziemia jest wydzierżawiona, a dzierżawa trwa dalej na tych samych warunkach." />
+		<text name="tc_fieldSold_body_tenant" text="%s sprzedaje: %s. Nowy właściciel, a dotąd dzierżawca: %s." />
+		<text name="tc_landOffer_eventName" text="Rolnik oferuje pole" />
+		<text name="tc_landOffer_title" text="Pole do wydzierżawienia" />
+		<text name="tc_landOffer_body_cuttingBack" text="Trochę ograniczam gospodarstwo i mam za dużo ziemi (pole %s). Może ją weźmiesz? Oddam ją za %s miesięcznie, taniej niż zwykle." />
+		<text name="tc_landOffer_body_shortOfHelp" text="Nie mogę w tym roku znaleźć dość ludzi do pracy i ziemia się marnuje (pole %s). Może ją weźmiesz? Oddam ją za %s miesięcznie, taniej niż zwykle." />
+		<text name="tc_landOffer_body_unwell" text="Zdrowie mi nie dopisuje i nie daję rady ze wszystkim (pole %s). Może weźmiesz tę ziemię? Oddam ją za %s miesięcznie, taniej niż zwykle." />
+		<text name="tc_landOffer_acceptButton" text="Przyjmij" />
+		<text name="tc_letting_mapLet" text="Wydzierżaw tę ziemię" />
+		<text name="tc_letting_manageTitle" text="Zarządzaj wynajmem" />
+		<text name="tc_letting_farmer" text="Rolnik" />
+		<text name="tc_letting_tenant" text="Dzierżawca" />
+		<text name="tc_letting_asking" text="Żądany czynsz (% zwykłego)" />
+		<text name="tc_letting_note" text="Dzierżawca uprawia ziemię jak własną i dostaje obecną uprawę. Ty dostaniesz jego, gdy ziemia wróci. Odpowiedzi przychodzą w ciągu następnego miesiąca, zwykle tym więcej, im mniej żądasz." />
+		<text name="tc_letting_precisionFarming" text="Mapa gleby Precision Farming dla tej ziemi przepada przy wydzierżawieniu, a mapa plonów wtedy i przy powrocie." />
+		<text name="tc_letting_returnNote" text="Na koniec ziemia wraca w obecnym stanie, razem z uprawą. Jeśli coś się tam dzieje, wróci, gdy to się skończy." />
+		<text name="tc_letting_advertButton" text="Daj ogłoszenie" />
+		<text name="tc_letting_endButton" text="Zakończ umowę" />
+		<text name="tc_letting_withdrawConfirm" text="Oferujesz tę ziemię za %s miesięcznie. Wycofać ogłoszenie?" />
+		<text name="tc_letting_acceptConfirm" text="Wydzierżawić tę ziemię? Dzierżawca: %s, okres: %s, czynsz: %s miesięcznie. Ziemia przechodzi w obecnym stanie, razem z uprawą." />
+		<text name="tc_letting_endConfirm" text="Zakończyć tę umowę teraz za %s? Dzierżawcy się to nie spodoba. Ziemia wróci w obecnym stanie, razem z uprawą, gdy tylko nic nie będzie się tam działo." />
+		<text name="tc_letting_chipLet" text="Wydzierżawiona" />
+		<text name="tc_letting_chipAdvert" text="Do wzięcia" />
+		<text name="tc_letting_returning" text="Gdy się zwolni" />
+		<text name="tc_letting_replyTitle" text="Chcę dzierżawić twoją ziemię" />
+		<text name="tc_letting_replyBody" text="Widzę, że wydzierżawiasz ziemię (pole %s). Biorę ją na taki okres: %s, za %s miesięcznie, tak jak chcesz." />
+		<text name="tc_letting_noReplyTitle" text="Nikt nie chce twojej ziemi" />
+		<text name="tc_letting_noReplyBody" text="Przez miesiąc nikt nie odpowiedział na twoje ogłoszenie (pole %s) i dobiegło ono końca. Jeśli zażądasz mniej, może odpowie więcej rolników." />
+		<text name="tc_letting_endingTitle" text="Dzierżawa twojej ziemi się kończy" />
+		<text name="tc_letting_renewBody" text="Moja dzierżawa twojej ziemi (pole %s) dobiega końca. Ostatni miesiąc: %s, rok %s. Chętnie zatrzymam ją na taki sam okres (%s) za %s miesięcznie. W przeciwnym razie wraca do ciebie w obecnym stanie, razem z uprawą." />
+		<text name="tc_letting_leavingBody" text="Moja dzierżawa twojej ziemi (pole %s) dobiega końca. Ostatni miesiąc: %s, rok %s. Nie będę jej przedłużać. Potem ziemia wraca do ciebie w obecnym stanie, razem z uprawą." />
+		<text name="tc_letting_returnedNotice" text="Dzierżawa się skończyła (pole %s) i znów możesz uprawiać tę ziemię." />
+		<text name="tc_letting_heldNotice" text="Dzierżawa się skończyła (pole %s), ale coś się tam jeszcze dzieje. Ziemia wróci do ciebie, gdy to się skończy, a do tego czasu dostajesz czynsz." />
+		<text name="tc_letting_done_advertise" text="Ogłoszenie dane: odpowiedzi przyjdą do skrzynki w ciągu następnego miesiąca." />
+		<text name="tc_letting_done_withdraw" text="Ogłoszenie wycofane." />
+		<text name="tc_letting_done_accept" text="Ziemia wydzierżawiona: pierwszy miesiąc jest opłacony." />
+		<text name="tc_letting_done_end" text="Umowa zakończona: ziemia wróci, gdy tylko się zwolni." />
+		<text name="tc_letting_problem_notOwned" text="Ta ziemia nie jest twoja albo jest już wydzierżawiona." />
+		<text name="tc_letting_problem_leased" text="Dzierżawisz tę ziemię od kogoś, więc nie możesz jej wydzierżawić dalej." />
+		<text name="tc_letting_problem_noField" text="Na tej ziemi nie ma pola." />
+		<text name="tc_letting_problem_buildings" text="Masz na tej ziemi budynki lub inne obiekty, więc nie można jej wydzierżawić." />
+		<text name="tc_letting_problem_gone" text="Ta oferta jest już nieaktualna." />
+		<text name="tc_letting_problem_notLet" text="Ta ziemia nie jest już wydzierżawiona." />
 		<text name="tc_claims_cause_tampering" text="Części pobrane lub zamienione podczas naprawy" />
 		<text name="tc_drivers_customerVehicle" text="%s to maszyna klienta zgłoszona do naprawy, więc pomocnicy AI, AutoDrive, Courseplay i Follow Me nie mogą nią kierować." />
 		<text name="tc_drivers_customerVehicleDialog" text="To maszyna klienta zgłoszona do naprawy, więc pomocnicy AI, AutoDrive, Courseplay i Follow Me nie mogą nią kierować." />
@@ -2198,6 +2316,8 @@
 		<text name="tc_finances_status_pursuing" text="W trakcie realizacji" />
 		<text name="tc_finances_noInvoices" text="Brak niezapłaconych faktur." />
 		<text name="tc_finances_noInvoiceHistory" text="Brak opłaconych lub odpisanych faktur w ciągu ostatnich dwóch lat." />
+		<text name="tc_finances_viewLeases" text="Dzierżawy" />
+		<text name="tc_finances_noLeases" text="Nie dzierżawisz ani nie wydzierżawiasz żadnej ziemi." />
 		<text name="tc_finances_invoiceHeading" text="Faktura" />
 		<text name="tc_finances_noInvoiceSelected" text="Zakończone zadania są fakturowane w tym miejscu do momentu zapłaty przez klienta." />
 		<text name="tc_finances_invoiceTitle" text="%s na polu %s" />
@@ -3185,6 +3305,18 @@
 		<text name="tc_help_goodwill_4" text="Każdy dzień spóźnienia kosztuje przychylność i trochę zaufania, a przypomnienie przychodzi codziennie. Po trzech dniach właściciel sam po nią przyjedzie: tracisz całą przychylność, zaufanie mocno spada i płacisz za kłopot."/>
 		<text name="tc_help_goodwill_5_title" text="Pożyczanie maszyny"/>
 		<text name="tc_help_goodwill_5" text="Od czasu do czasu rolnik, z którym masz dobre lub doskonałe relacje, prosi o pożyczenie jednej z twoich maszyn, która pasuje do pory roku. Pożyczona maszyna znika na jakiś czas: nie możesz jej używać ani sprzedać, dopóki nie wróci, z częścią zużytego paliwa. W zamian zyskujesz dobrą wolę i trochę więcej zaufania. Odmowa nic nie kosztuje."/>
+		<text name="tc_help_leasing_title" text="Dzierżawa ziemi" />
+		<text name="tc_help_leasing_1" text="Rolnik, z którym masz co najmniej neutralną relację, wydzierżawi ci swoją ziemię. Wybierz ziemię na mapie w grze, kliknij Dzierżaw w jej okienku i wybierz 1 rok, 3 lata lub 5 lat. Czynsz to część ceny ziemi, mniejsza przy dobrej lub doskonałej relacji i stała przez cały okres. Pierwszy miesiąc płacisz przy podpisaniu, a kolejne na początku każdego miesiąca." />
+		<text name="tc_help_leasing_2_title" text="Uprawa" />
+		<text name="tc_help_leasing_2" text="Dzierżawioną ziemię uprawiasz jak własną: pracownicy, pomocnicy i prace na własnych polach tak ją traktują, a plony są twoje. Nie możesz jej sprzedać ani na niej budować i nie liczy się do kwoty, jaką możesz pożyczyć. Ziemi z budynkami nie można wydzierżawić." />
+		<text name="tc_help_leasing_3_title" text="Koniec dzierżawy" />
+		<text name="tc_help_leasing_3" text="Dwa miesiące przed końcem właściciel napisze do ciebie i zaproponuje przedłużenie po bieżącym czynszu, chyba że wasza relacja jest gorsza niż neutralna. Jeśli nie przedłużysz, ziemia wraca w obecnym stanie, razem z uprawą. Zarządzaj dzierżawą, na mapie lub w zakładce Finanse, pozwala też przedłużyć na inny okres, kupić ziemię po jej cenie albo zakończyć umowę wcześniej za najwyżej trzy miesięczne czynsze." />
+		<text name="tc_help_leasing_4_title" text="Zaległości" />
+		<text name="tc_help_leasing_4" text="Czynsz jest pobierany tylko wtedy, gdy masz pieniądze. Jeśli nie, zalegasz z nim i zostanie pobrany, gdy tylko będzie cię stać. Po dwóch opuszczonych miesiącach z rzędu rolnik mniej ci ufa. Po trzech zabiera ziemię i pobiera zaległości. Nie możesz przedłużyć umowy, dopóki zalegasz z czynszem. Jeśli przez cały okres nie opuścisz żadnego miesiąca, będzie o tobie lepszego zdania." />
+		<text name="tc_help_leasing_5_title" text="Oferty i sprzedaż" />
+		<text name="tc_help_leasing_5" text="Od czasu do czasu rolnik, z którym masz dobrą lub doskonałą relację, oferuje ci pole taniej niż zwykle. Jeśli właściciel postanowi sprzedać ziemię, którą dzierżawisz, możesz ją kupić przed innymi. Jeśli tego nie zrobisz, dzierżawa trwa dalej u nowego właściciela." />
+		<text name="tc_help_leasing_6_title" text="Wydzierżawianie własnej ziemi" />
+		<text name="tc_help_leasing_6" text="Możesz wydzierżawić własną ziemię rolnikowi, jeśli nic na niej nie stoi. Wybierz ją na mapie w grze, kliknij Wydzierżaw tę ziemię, a potem wybierz okres i czynsz. Okoliczni rolnicy odpowiadają w skrzynce. Ten, którego przyjmiesz, płaci ci co miesiąc i uprawia ziemię jak własną, więc prace na niej mogą trafić do ciebie. W tym czasie nie możesz jej sprzedać, ale nadal liczy się do kwoty, jaką możesz pożyczyć. Wcześniejsze zakończenie kosztuje do trzech miesięcznych czynszów." />
 		<text name="tc_help_farmerYards_title" text="Podwórka rolnika" />
 		<text name="tc_help_farmerYards_1" text="Gospodarstwa na mapie, których nie posiada żaden gracz, to podwórka rolnika, prowadzone z budynków. W świetle dziennym rolnik stoi na swoim podwórku. W ich budynkach są zwierzęta, które widzisz w pobliżu podwórza (ustawienie Pokaż zwierzęta rolników NPC je wyłącza). Od czasu do czasu rolnik prosi cię o sprzedanie tego, co dają jego zwierzęta: kilka palet na podwórzu, które zawieziesz własną platformą do punktu sprzedaży." />
 		<text name="tc_help_farmerYards_2_title" text="Ustawienie podwórza" />
@@ -3202,7 +3334,7 @@
 		<text name="tc_help_farmerMachines_3_title" text="Gdzie je zobaczysz" />
 		<text name="tc_help_farmerMachines_3" text="Maszyna rolnika się psuje, wymaga wymiany części, kończy się jej paliwo lub zostaje wypożyczona do pracy w jego gospodarstwie. Dopóki jedna nie działa, nikt inny nie może o nią poprosić." />
 		<text name="tc_help_farmerMachines_5_title" text="Praca na własnych polach" />
-		<text name="tc_help_farmerMachines_5" text="W ciągu dnia możesz zobaczyć rolnika, który pracuje na własnym polu, od siewu i oprysków po zbiory, po jednym naraz. Zaczynają od ofert, które zostały przez ciebie odrzucone lub wygasły, a potem biorą się za inne prace, których ci nie zaproponowano. Plon należy do nich, a do ich maszyn nie można wsiąść. Wyłącza to ustawienie Rolnicy pracują na swoich polach." />
+		<text name="tc_help_farmerMachines_5" text="W ciągu dnia możesz zobaczyć rolnika, który pracuje na własnym polu, od siewu i oprysków po koszenie i zbiory, po jednym naraz. Zaczynają od ofert, które zostały przez ciebie odrzucone lub wygasły, a potem biorą się za inne prace, których ci nie zaproponowano. Plon należy do nich, skoszona trawa też, a do ich maszyn nie można wsiąść. Wyłącza to ustawienie Rolnicy pracują na swoich polach." />
 		<text name="tc_help_farmerMachines_4_title" text="Zużycie i wymiana"/>
 		<text name="tc_help_farmerMachines_4" text="Ich maszyny nabijają motogodziny w miesiącach, w których pracują (ciągniki cały rok, kombajn w żniwa, maszyny do uprawy i do zielonek w swoim sezonie), i co miesiąc się starzeją. Gdy maszyna się zużyje, rolnik wymienia ją na nową lub używaną, tego samego modelu, jeśli to ty go wybrałeś. Maszyny pokazują motogodziny i wiek każdej z nich."/>
 		<text name="tc_help_yardJobs_title" text="Pomoc rolnikowi" />

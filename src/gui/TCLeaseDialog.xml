@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<!-- Leasing a farmer's land (259), see TCLeaseDialog.lua.
+     Positions inside the canvas are offsets from its top-left. -->
+<GUI onOpen="onOpen" onClose="onClose" onCreate="onCreate">
+    <GuiElement profile="newLayer"/>
+    <Bitmap profile="dialogFullscreenBg" id="dialogBg"/>
+    <GuiElement profile="fs25_dialogBg" id="dialogElement" size="760px 540px">
+        <ThreePartBitmap profile="fs25_dialogBgMiddle"/>
+        <ThreePartBitmap profile="fs25_dialogBgTop"/>
+        <ThreePartBitmap profile="fs25_dialogBgBottom"/>
+        <GuiElement profile="fs25_dialogContentContainer">
+
+            <Text profile="fs25_dialogTitle" id="dialogTitleElement" position="0px -30px" text="$l10n_tc_lease_title"/>
+
+            <GuiElement profile="tc_leaseCanvas" position="0px -76px">
+                <RoundCorner profile="tc_panel" position="0px 0px" size="700px 356px"/>
+                <GuiElement profile="tc_repairQuoteRow" position="24px -10px" size="652px 34px">
+                    <Text profile="tc_detailLabel" text="$l10n_tc_lease_landlord" position="0px 0px" size="240px 34px"/>
+                    <Text profile="tc_detailValue" id="landlordText" text="" position="250px 0px" size="400px 34px"/>
+                    <Bitmap profile="tc_detailRowDivider"/>
+                </GuiElement>
+                <GuiElement profile="tc_repairQuoteRow" position="24px -44px" size="652px 34px">
+                    <Text profile="tc_detailLabel" text="$l10n_tc_people_detailRelationship" position="0px 0px" size="240px 34px"/>
+                    <RoundCorner profile="tc_chip" id="relationshipChip" position="250px -7px" size="160px 20px"/>
+                    <Text profile="tc_chipText" id="relationshipChipText" position="250px -7px" size="160px 20px"/>
+                    <Bitmap profile="tc_detailRowDivider"/>
+                </GuiElement>
+                <GuiElement profile="tc_repairQuoteRow" position="24px -78px" size="652px 34px">
+                    <Text profile="tc_detailLabel" text="$l10n_tc_people_columnFields" position="0px 0px" size="240px 34px"/>
+                    <Text profile="tc_detailValue" id="fieldsText" text="" position="250px 0px" size="400px 34px"/>
+                    <Bitmap profile="tc_detailRowDivider"/>
+                </GuiElement>
+                <GuiElement profile="tc_repairQuoteRow" position="24px -112px" size="652px 34px">
+                    <Text profile="tc_detailLabel" text="$l10n_tc_lease_area" position="0px 0px" size="240px 34px"/>
+                    <Text profile="tc_detailValue" id="areaText" text="" position="250px 0px" size="400px 34px"/>
+                    <Bitmap profile="tc_detailRowDivider"/>
+                </GuiElement>
+                <GuiElement profile="tc_repairQuoteRow" position="24px -146px" size="652px 34px">
+                    <Text profile="tc_detailLabel" text="$l10n_tc_lease_price" position="0px 0px" size="240px 34px"/>
+                    <Text profile="tc_detailValue" id="priceText" text="" position="250px 0px" size="400px 34px"/>
+                    <Bitmap profile="tc_detailRowDivider"/>
+                </GuiElement>
+                <GuiElement profile="tc_repairQuoteRow" position="24px -180px" size="652px 44px">
+                    <Text profile="tc_detailLabel" text="$l10n_tc_lease_term" position="0px 0px" size="240px 44px"/>
+                    <MultiTextOption profile="tc_repairQuotePicker" id="termOption" position="250px -4px" onClick="onClickTerm" focusInit="onOpen">
+                        <Text profile="fs25_multiTextOptionText" width="300px" name="text"/>
+                    </MultiTextOption>
+                    <Bitmap profile="tc_detailRowDivider"/>
+                </GuiElement>
+                <GuiElement profile="tc_repairQuoteRow" position="24px -224px" size="652px 34px">
+                    <Text profile="tc_detailLabel" text="$l10n_tc_lease_rent" position="0px 0px" size="240px 34px"/>
+                    <Text profile="tc_detailValue" id="rentText" text="" position="250px 0px" size="400px 34px" textBold="true"/>
+                    <Bitmap profile="tc_detailRowDivider"/>
+                </GuiElement>
+                <GuiElement profile="tc_repairQuoteRow" position="24px -258px" size="652px 34px">
+                    <Text profile="tc_detailLabel" text="$l10n_tc_lease_total" position="0px 0px" size="240px 34px"/>
+                    <Text profile="tc_detailValue" id="totalText" text="" position="250px 0px" size="400px 34px"/>
+                </GuiElement>
+                <!-- Two lines: no building on it, and when the rent's paid. -->
+                <Text profile="tc_panelNote" text="$l10n_tc_lease_note" position="24px -300px" size="652px 48px" textMaxNumLines="2"/>
+            </GuiElement>
+        </GuiElement>
+
+        <BoxLayout profile="fs25_dialogButtonBox">
+            <Button profile="buttonOK" text="$l10n_tc_lease_signButton" onClick="onClickOk" id="signButton"/>
+            <Bitmap profile="fs25_dialogButtonBoxSeparator"/>
+            <Button profile="buttonBack" text="$l10n_button_back" onClick="onClickBack" id="backButton"/>
+        </BoxLayout>
+    </GuiElement>
+</GUI>

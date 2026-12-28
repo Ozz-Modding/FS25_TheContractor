@@ -34,6 +34,9 @@ TCFarmerFieldAI.STUCK_MS = 180000
 TCFarmerFieldAI.STUCK_DISTANCE = 3
 -- 251: it's got going once it's this far (m) from where its AI started.
 TCFarmerFieldAI.GOING_DISTANCE = 30
+-- 262: a mower leaving a strip wider than this (m) uncut between its beds is
+-- half of a set, made to go with a front mower.
+TCFarmerFieldAI.MAX_MOWER_GAP = 1
 
 TCFarmerFieldAI.SPOT_PROBLEM = {
     NO_ROOM = "no room at the field's edge (try again for another spot)",
@@ -212,6 +215,30 @@ local function getProduct(vehicle, work)
     return nil, nil
 end
 
+-- 262: the widest strip (m) a mower leaves uncut between its beds, 0 for
+-- none. Measured on the mower: its file doesn't say. Its work areas hang
+-- off its body, not its arms, so it can be folded.
+function TCFarmerFieldAI.getMowerGap(mower)
+    local spans = {}
+    for _, workArea in ipairs(mower:getTypedWorkAreas(WorkAreaType.MOWER)) do
+        local span = { math.huge, -math.huge }
+        for _, node in ipairs({ workArea.start, workArea.width, workArea.height }) do
+            local x = localToLocal(node, mower.rootNode, 0, 0, 0)
+            span[1], span[2] = math.min(span[1], x), math.max(span[2], x)
+        end
+        table.insert(spans, span)
+    end
+    table.sort(spans, function(a, b) return a[1] < b[1] end)
+    local gap, reached = 0, nil
+    for _, span in ipairs(spans) do
+        if reached ~= nil then
+            gap = math.max(gap, span[1] - reached)
+        end
+        reached = math.max(reached or span[2], span[2])
+    end
+    return gap
+end
+
 -- Whether the machines do the outing's work on its crop: only certain once
 -- they're loaded. A harvester with no tank of its own (its fill unit's a
 -- bottomless buffer) only works with a trailer alongside, so it can't.
@@ -240,6 +267,10 @@ function TCFarmerFieldAI.canDoCrop(outing, vehicles)
         return drill ~= nil and TCEquipmentClass.canSowFruit(drill, outing.fruitTypeIndex) and
             getSeedFillType(drill, drill.spec_sowingMachine, outing.fruitTypeIndex) ~= nil and
             (drill:getFillUnitCapacity(drill.spec_sowingMachine.fillUnitIndex) or 0) > 0
+    elseif outing.work == "mow" then
+        local mower = findWith(vehicles, "spec_mower")
+        return mower ~= nil and mower.spec_mower.fruitTypeConverters[outing.fruitTypeIndex] ~= nil and
+            TCFarmerFieldAI.getMowerGap(mower) <= TCFarmerFieldAI.MAX_MOWER_GAP
     elseif TheContractorFarmersAtWork.PRODUCTS[outing.work] ~= nil then
         local sprayer = findWith(vehicles, "spec_sprayer")
         return sprayer ~= nil and getProduct(sprayer, outing.work) ~= nil
@@ -259,8 +290,9 @@ function TCFarmerFieldAI.onLoaded(farmersAtWork, outing, machines)
         isHitched = isHitched and
             TCJobSiteSetup.hitchImplement(vehicles[1], vehicles[i], FarmManager.SINGLEPLAYER_FARM_ID)
     end
-    if not isHitched and next(outing.leased or {}) ~= nil then
-        -- 251: a set that doesn't go together: another next time.
+    if not isHitched and (next(outing.leased or {}) ~= nil or outing.work == "mow") then
+        -- 251: a set that doesn't go together: another next time. 262: nor
+        -- does a front mower on a tractor with no front linkage.
         farmersAtWork:onUnsuited(machines)
         return
     end

@@ -238,10 +238,12 @@ end
 -- Cash-flow forecast: { periodIndex, income, wages, overheads } for this
 -- month and the next FORECAST_PERIODS - 1. income is what outstanding
 -- invoices are due to bring in that month, by their due day - overdue ones
--- aren't counted, since nobody knows if they'll pay. wages is the current
+-- aren't counted, since nobody knows if they'll pay - with the rent from
+-- let land (261). wages is the current
 -- salary bill plus pension (051), charged at the start of each month, so
 -- this month's (already paid) is 0. overheads (051) are the policy charges
--- falling in that month, also charged at its start.
+-- falling in that month, also charged at its start, with the rent on leased
+-- land (259).
 function TheContractorFinances:getForecast(farmId)
     local tc = g_currentMission.TheContractor
     local firstIndex = TCCalendar.getPeriodIndex()
@@ -252,9 +254,12 @@ function TheContractorFinances:getForecast(farmId)
         local periodIndex = firstIndex + i - 1
         table.insert(rows, {
             periodIndex = periodIndex,
-            income = 0,
+            -- 261: from the tenants of let land, at the start of the month.
+            income = i > 1 and tc.LandLettings ~= nil and
+                tc.LandLettings:getForecastForPeriod(farmId, periodIndex) or 0,
             wages = i > 1 and wageBill or 0,
-            overheads = i > 1 and tc.Overheads:getForecastForPeriod(farmId, periodIndex) or 0,
+            overheads = i > 1 and tc.Overheads:getForecastForPeriod(farmId, periodIndex) +
+                (tc.LandLeases ~= nil and tc.LandLeases:getForecastForPeriod(farmId, periodIndex) or 0) or 0,
         })
     end
 
@@ -708,7 +713,7 @@ function TheContractorFinances:recordWages(farmId, amount)
     self:addToYearStats(farmId, "wages", amount)
 end
 
--- Overhead charges (051).
+-- Overhead charges (051), and rent on leased land (259).
 function TheContractorFinances:recordOverheads(farmId, amount)
     self:addToYearStats(farmId, "overheads", amount)
 end

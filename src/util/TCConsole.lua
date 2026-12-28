@@ -62,7 +62,7 @@ TCConsole.LOG_DESCRIPTION = "Toggle the mod's detailed log on this machine (on b
 TCConsole.GROUPS = {
     { key = "worker", command = "tcWorker", description = "Hire, list and manage your staff" },
     { key = "job", command = "tcJob", description = "List, offer, create and force jobs" },
-    { key = "finance", command = "tcFinance", description = "Your claims and machinery insurance" },
+    { key = "finance", command = "tcFinance", description = "Your claims, machinery insurance and leased or let land" },
     { key = "company", command = "tcCompany", description = "Reputation, notices, the office, storages, vehicle history and passenger seats" },
     { key = "event", command = "tcEvent", description = "Random events: their odds, and making one happen" },
     { key = "farmer", command = "tcFarmer", description = "The map's farmers: who they are, their machines, your relationships, a new land split" },

@@ -21,6 +21,8 @@
 		<text name="tc_toolTip_farmerRetirements" text="På: då och då går en bonde i pension och en ny person tar över deras gård, med dess mark, gårdsplan, maskiner och dina lediga jobb, till halva din relation med den gamla bonden. Bönder som du har bytt namn på eller redigerat kan också gå i pension och ersättas för gott. Av: bönder går aldrig i pension på egen hand." />
 		<text name="tc_setting_farmersWorkFields" text="Bönder arbetar på sina fält" />
 		<text name="tc_toolTip_farmersWorkFields" text="Se traktens bönder arbeta på sina egna fält på dagarna, en i taget. De tar arbete du tackat nej till eller inte blivit erbjuden. Stäng av om din dator har det tungt." />
+		<text name="tc_setting_landRent" text="Arrende för mark" />
+		<text name="tc_toolTip_landRent" text="Vad bönderna tar per år för att arrendera ut sin mark till dig, som en andel av priset. Av stoppar nya arrenden; de du redan skrivit under fortsätter." />
 		<text name="tc_setting_staffBreaks" text="Personalraster" />
 		<text name="tc_toolTip_staffBreaks" text="På: personalen tar en 15 minuters förmiddagsrast, en 30 minuters lunchrast och en 15 minuters eftermiddagsrast. Endast lunch: bara lunchen. Av: inga raster alls. En rast som är ledig missas aldrig, så den kostar ingen moral. En rast som redan är pågående går fortfarande sin gång." />
 		<text name="tc_setting_staffBreaks_all" text="På" />
@@ -166,6 +168,7 @@
 		<text name="tc_equipment_need_palletFlatbed" text="En flakvagn (och en truck eller lastare) för bondens pallar på gården" />
 		<text name="tc_equipment_need_animalTrailerTractor" text="En traktor till bondens djurtransportvagn (den väntar lastad)" />
 		<text name="tc_equipment_need_diesel" text="Diesel från ditt eget lager, i vad som helst som transporterar den (bränslevagn, dieseltankpall)" />
+		<text name="tc_equipment_need_impactWrench" text="Mutterdragare (Advanced Damage System)" />
 		<text name="tc_detail_age" text="Ålder" />
 		<text name="tc_detail_workSpeed" text="Arbetshastighet" />
 		<text name="tc_detail_tiers" text="Traktorer" />
@@ -349,7 +352,7 @@
 		<text name="tc_import_balanceAfter" text="Saldo efteråt" />
 		<text name="tc_import_noMachines" text="Det här företaget har inga maskiner." />
 		<text name="tc_import_staysTitle" text="Blir kvar" />
-		<text name="tc_import_stays" text="Reklamkampanjer följer inte med företaget, så du får köpa nya här. Det här blir också kvar: jobb och fakturor, vad bönderna tycker om dig, förnödenheter (du får betalt för en del av värdet), djur, mark och byggnader. Den andra sparfilen ändras inte." />
+		<text name="tc_import_stays" text="Reklamkampanjer följer inte med företaget, så du får köpa nya här. Det här blir också kvar: jobb och fakturor, vad bönderna tycker om dig, förnödenheter (du får betalt för en del av värdet), djur, mark (även arrenderad) och byggnader. Den andra sparfilen ändras inte." />
 		<text name="tc_import_status_ready" text="Klar" />
 		<text name="tc_import_status_loadsMod" text="Laddar modden" />
 		<text name="tc_import_status_needsReload" text="Kräver omladdning" />
@@ -557,6 +560,7 @@
 		<text name="tc_logbook_grewChip" text="Färdighetsförbättring" />
 		<text name="tc_job_missedNotification" text="Jobbet misslyckades: %s på fält %s var inte klart inom tidsfristen." />
 		<text name="tc_job_landSoldNotice" text="Jobb avbrutet: %s på Fält %s. %s har köpt marken, så arbetet behövs inte längre. Ingenting går förlorat på någon av sidorna." />
+		<text name="tc_job_landLeasedNotice" text="Jobb inställt: %s på fält %s. %s har arrenderat marken, så arbetet behövs inte längre. Ingen förlorar något." />
 		<text name="tc_job_movedOnNotice" text="Jobb avbrutet: %s på Fält %s. Grödan har vuxit förbi den punkt där arbetet kunde göras. Ingenting går förlorat på någon av sidorna." />
 		<text name="tc_dispatch_noVehicleReady" text="Ingen av de tilldelade utrustningarna kan köras av arbetaren (är den ledig, och kan den utföra detta jobb?)." />
 		<text name="tc_dispatch_failedNotification" text="Kunde inte skicka %s på Fält %s: %s" />
@@ -579,6 +583,10 @@
 		<text name="finance_tcCallOffFee" text="Avbeställningsavgifter" />
 		<text name="tc_moneyType_overheads" text="Omkostnader för verksamheten" />
 		<text name="finance_tcOverheads" text="Omkostnader för verksamheten" />
+		<text name="tc_moneyType_landRent" text="Markarrende" />
+		<text name="finance_tcLandRent" text="Markarrende" />
+		<text name="tc_moneyType_lettingIncome" text="Arrende från arrendatorer" />
+		<text name="finance_tcLettingIncome" text="Arrende från arrendatorer" />
 		<text name="tc_moneyType_claims" text="Ersättningskrav" />
 		<text name="finance_tcClaims" text="Ersättningskrav" />
 		<text name="tc_moneyType_legal" text="Juridiska avgifter" />
@@ -1947,6 +1955,116 @@
 		<text name="tc_favour_earningsNote" text="En tjänst faktureras delens listpris och ingenting för arbetet: det den tjänar är bondens goodwill. Montera en billigare del och du behåller mellanskillnaden." />
 		<text name="tc_yard_mapSet" text="Ange som bondgård" />
 		<text name="tc_yard_mapUnset" text="Avaktivera som bondgård" />
+		<text name="tc_lease_title" text="Arrendera mark" />
+		<text name="tc_lease_manageTitle" text="Hantera arrende" />
+		<text name="tc_lease_mapLease" text="Arrendera av %s" />
+		<text name="tc_lease_landlord" text="Markägare" />
+		<text name="tc_lease_leasedBy" text="Arrenderas av" />
+		<text name="tc_lease_area" text="Areal" />
+		<text name="tc_lease_price" text="Köppris" />
+		<text name="tc_lease_term" text="Löptid" />
+		<text name="tc_lease_rent" text="Arrende" />
+		<text name="tc_lease_total" text="Arrende för hela löptiden" />
+		<text name="tc_lease_lastMonth" text="Sista månaden" />
+		<text name="tc_lease_endFee" text="Avgift för att avsluta nu" />
+		<text name="tc_lease_renewal" text="Förnyelse" />
+		<text name="tc_lease_renewTerm" text="Förnya med" />
+		<text name="tc_lease_renewRent" text="Arrende efter förnyelse" />
+		<text name="tc_lease_renewFrom" text="Från %s" />
+		<text name="tc_lease_renewedUntil" text="Förnyat till och med %s" />
+		<text name="tc_lease_years_1" text="1 år" />
+		<text name="tc_lease_years_3" text="3 år" />
+		<text name="tc_lease_years_5" text="5 år" />
+		<text name="tc_lease_heading" text="Fält %s" />
+		<text name="tc_lease_note" text="Inget får byggas på arrenderad mark. Första månaden betalas när du skriver under, sedan varje månad när den börjar." />
+		<text name="tc_lease_signButton" text="Skriv under" />
+		<text name="tc_lease_renewButton" text="Förnya" />
+		<text name="tc_lease_buyButton" text="Köp marken" />
+		<text name="tc_lease_endButton" text="Avsluta arrendet" />
+		<text name="tc_lease_renewConfirm" text="Förnya arrendet till slutet av %s för %s i månaden?" />
+		<text name="tc_lease_buyConfirm" text="Köpa marken för %s? Arrendet upphör och det finns inget mer att betala." />
+		<text name="tc_lease_endConfirm" text="Avsluta arrendet nu för %s? Marken går tillbaka som den är, med grödan." />
+		<text name="tc_lease_done_lease" text="Arrendet är påskrivet: du kan bruka marken." />
+		<text name="tc_lease_done_renew" text="Arrendet är förnyat." />
+		<text name="tc_lease_done_buy" text="Marken är köpt: nu är den din." />
+		<text name="tc_lease_done_end" text="Arrendet är avslutat: marken är tillbaka hos ägaren." />
+		<text name="tc_lease_problem_noPermission" text="Bara en gårdschef kan göra det här." />
+		<text name="tc_lease_problem_noCompany" text="Du behöver ett företag innan en bonde arrenderar ut mark till dig." />
+		<text name="tc_lease_problem_off" text="Nya arrenden är avstängda i inställningarna." />
+		<text name="tc_lease_problem_owned" text="Marken har redan en ägare eller en arrendator." />
+		<text name="tc_lease_problem_noLandlord" text="Ingen bonde äger den här marken." />
+		<text name="tc_lease_problem_relationship" text="Bonden tycker inte tillräckligt bra om dig för att arrendera ut mark. Er relation måste vara minst neutral." />
+		<text name="tc_lease_problem_buildings" text="Det finns byggnader på marken, så den kan inte arrenderas." />
+		<text name="tc_lease_problem_inUse" text="Något pågår här: ett antaget jobb, ett evenemang eller någon som arbetar. Försök igen när det är över." />
+		<text name="tc_lease_problem_cantAfford" text="Du har inte råd med det här." />
+		<text name="tc_lease_problem_notLeased" text="Du arrenderar inte längre den här marken." />
+		<text name="tc_lease_problem_cantRenew" text="Arrendet kan inte förnyas just nu." />
+		<text name="tc_lease_problem_badTerm" text="Den löptiden går inte att välja." />
+		<text name="tc_lease_endingTitle" text="Ditt arrende går ut" />
+		<text name="tc_lease_endingBody" text="Ditt arrende av min mark (fält %s) gäller till slutet av %s, år %s. Sedan får jag tillbaka den som den är, med grödan." />
+		<text name="tc_lease_endedNotice" text="Ditt arrende av fält %s har gått ut, och marken är tillbaka hos ägaren." />
+		<text name="tc_lease_owed" text="Obetalt arrende" />
+		<text name="tc_lease_late_1" text="1 månad sent" />
+		<text name="tc_lease_late_2" text="2 månader sent" />
+		<text name="tc_lease_paidUp" text="Betalt" />
+		<text name="tc_lease_renewRefused" text="Nekad (relation)" />
+		<text name="tc_lease_renewOwing" text="Nekad (obetalt arrende)" />
+		<text name="tc_lease_payButton" text="Betala nu" />
+		<text name="tc_lease_letGoButton" text="Låt det löpa ut" />
+		<text name="tc_lease_done_pay" text="Arrendet är betalt: du ligger i fas." />
+		<text name="tc_lease_problem_owing" text="Du är skyldig arrende för den här marken. Betala det först." />
+		<text name="tc_lease_renewBody" text="Ditt arrende av min mark (fält %s) gäller till slutet av %s, år %s. Jag förnyar det gärna för samma tid (%s) för %s i månaden. Annars får jag tillbaka den som den är, med grödan." />
+		<text name="tc_lease_refusedBody" text="Ditt arrende av min mark (fält %s) gäller till slutet av %s, år %s, och som det är mellan oss tänker jag inte förnya det. Ställ det till rätta innan dess så tänker jag om. Annars får jag tillbaka den som den är, med grödan." />
+		<text name="tc_lease_arrearsTitle" text="Arrendet är sent" />
+		<text name="tc_lease_arrearsBody" text="Månadens arrende för fält %s har inte kommit. Du är skyldig mig %s. Jag drar det så fort du har pengarna, och går det snabbt är ingen skada skedd." />
+		<text name="tc_lease_arrearsBodyWarning" text="Nu är det två månader i rad utan arrende för fält %s, och det är jag inte glad över. Du är skyldig mig %s. En månad till och jag tar tillbaka marken." />
+		<text name="tc_lease_takenBackTitle" text="Jag har tagit tillbaka min mark" />
+		<text name="tc_lease_takenBackBody" text="Tre månader utan arrende räcker. Jag har tagit tillbaka fält %s som det är, och du har debiterats de %s du var skyldig." />
+		<text name="tc_firstRefusal_title" text="Förköpsrätt till marken du arrenderar" />
+		<text name="tc_firstRefusal_body" text="Jag säljer marken du arrenderar av mig (fält %s). Du kan få den för %s före alla andra. Tackar du nej, eller inte svarar på en månad, går den till %s. Ditt arrende fortsätter i så fall på samma villkor." />
+		<text name="tc_fieldSold_body_leased" text="%s har sålt %s till %s. Marken är utarrenderad, och arrendet fortsätter hos den nya ägaren på samma villkor." />
+		<text name="tc_fieldSold_body_tenant" text="%s har sålt %s till %s, som redan arrenderade marken." />
+		<text name="tc_landOffer_eventName" text="En bonde erbjuder ett fält" />
+		<text name="tc_landOffer_title" text="Ett fält att arrendera" />
+		<text name="tc_landOffer_body_cuttingBack" text="Jag drar ner lite, och fält %s är mer än jag behöver. Vill du ta över det? Du får det för %s i månaden, mindre än jag brukar ta." />
+		<text name="tc_landOffer_body_shortOfHelp" text="Jag hittar inte den hjälp jag behöver i år, och fält %s står bara där. Vill du ta över det? Du får det för %s i månaden, mindre än jag brukar ta." />
+		<text name="tc_landOffer_body_unwell" text="Jag har inte mått bra, och jag hinner inte med fält %s. Vill du ta över det? Du får det för %s i månaden, mindre än jag brukar ta." />
+		<text name="tc_landOffer_acceptButton" text="Acceptera" />
+		<text name="tc_letting_mapLet" text="Arrendera ut marken" />
+		<text name="tc_letting_manageTitle" text="Hantera utarrendering" />
+		<text name="tc_letting_farmer" text="Bonde" />
+		<text name="tc_letting_tenant" text="Arrendator" />
+		<text name="tc_letting_asking" text="Begärt arrende (% av normalt)" />
+		<text name="tc_letting_note" text="Arrendatorn brukar marken som sin egen och får grödan som står där nu. Du får arrendatorns när den kommer tillbaka. Svaren kommer under nästa månad, oftast fler om du begär mindre." />
+		<text name="tc_letting_precisionFarming" text="Precision Farmings markkarta för den här marken försvinner när den arrenderas ut, och skördekartan både då och när den kommer tillbaka." />
+		<text name="tc_letting_returnNote" text="När det tar slut kommer marken tillbaka som den är, med grödan. Pågår något där kommer den tillbaka efteråt." />
+		<text name="tc_letting_advertButton" text="Sätt in annons" />
+		<text name="tc_letting_endButton" text="Avsluta avtalet" />
+		<text name="tc_letting_withdrawConfirm" text="Du bjuder ut marken för %s i månaden. Vill du ta bort annonsen?" />
+		<text name="tc_letting_acceptConfirm" text="Arrendera ut marken till %s i %s för %s i månaden? Den lämnas över som den är, med grödan." />
+		<text name="tc_letting_endConfirm" text="Avsluta utarrenderingen nu för %s? Arrendatorn kommer inte att gilla det. Marken kommer tillbaka som den är, med grödan, så snart inget pågår där." />
+		<text name="tc_letting_chipLet" text="Utarrenderad" />
+		<text name="tc_letting_chipAdvert" text="Bjuds ut" />
+		<text name="tc_letting_returning" text="När den är ledig" />
+		<text name="tc_letting_replyTitle" text="Jag vill gärna arrendera din mark" />
+		<text name="tc_letting_replyBody" text="Jag såg att du arrenderar ut din mark (fält %s). Jag tar den i %s för de %s i månaden du begär." />
+		<text name="tc_letting_noReplyTitle" text="Ingen vill arrendera din mark" />
+		<text name="tc_letting_noReplyBody" text="Din annons för fält %s har legat ute en månad utan svar och är slut. Begär du mindre kanske fler bönder svarar." />
+		<text name="tc_letting_endingTitle" text="Arrendet av din mark går ut" />
+		<text name="tc_letting_renewBody" text="Mitt arrende av din mark (fält %s) gäller till slutet av %s, år %s. Jag vill gärna behålla den lika länge till (%s) för %s i månaden. Annars får du tillbaka den som den är, med grödan." />
+		<text name="tc_letting_leavingBody" text="Mitt arrende av din mark (fält %s) gäller till slutet av %s, år %s, och jag förnyar det inte. Sedan får du tillbaka den som den är, med grödan." />
+		<text name="tc_letting_returnedNotice" text="Utarrenderingen av fält %s är slut, och du kan bruka marken själv igen." />
+		<text name="tc_letting_heldNotice" text="Utarrenderingen av fält %s är slut, men något pågår fortfarande där. Du får tillbaka marken efteråt, och arrendet betalas tills dess." />
+		<text name="tc_letting_done_advertise" text="Annonsen är insatt: svaren kommer till din inkorg under nästa månad." />
+		<text name="tc_letting_done_withdraw" text="Annonsen är borttagen." />
+		<text name="tc_letting_done_accept" text="Marken är utarrenderad: första månaden är betald." />
+		<text name="tc_letting_done_end" text="Utarrenderingen är avslutad: marken kommer tillbaka så snart den är ledig." />
+		<text name="tc_letting_problem_notOwned" text="Du äger inte den här marken, eller så är den redan utarrenderad." />
+		<text name="tc_letting_problem_leased" text="Du arrenderar själv den här marken, så du kan inte arrendera ut den." />
+		<text name="tc_letting_problem_noField" text="Det finns inget fält på den här marken." />
+		<text name="tc_letting_problem_buildings" text="Du har byggnader eller annat på marken, så den kan inte arrenderas ut." />
+		<text name="tc_letting_problem_gone" text="Erbjudandet gäller inte längre." />
+		<text name="tc_letting_problem_notLet" text="Den här marken är inte längre utarrenderad." />
 		<text name="tc_claims_cause_tampering" text="delar tagna eller byttes medan den var på reparation" />
 		<text name="tc_drivers_customerVehicle" text="%s är en kunds maskin som ska repareras, så AI-hjälpare, AutoDrive, Courseplay och Follow Me kan inte köra den." />
 		<text name="tc_drivers_customerVehicleDialog" text="Detta är en kunds maskin som ska repareras, så AI-hjälpare, AutoDrive, Courseplay och Follow Me kan inte köra den." />
@@ -2198,6 +2316,8 @@
 		<text name="tc_finances_status_pursuing" text="Pågår" />
 		<text name="tc_finances_noInvoices" text="Inga obetalda fakturor." />
 		<text name="tc_finances_noInvoiceHistory" text="Inga betalda eller avskrivna fakturor under de senaste två åren." />
+		<text name="tc_finances_viewLeases" text="Arrenden" />
+		<text name="tc_finances_noLeases" text="Du varken arrenderar mark eller arrenderar ut någon." />
 		<text name="tc_finances_invoiceHeading" text="Faktura" />
 		<text name="tc_finances_noInvoiceSelected" text="Slutförda jobb faktureras här tills kunden betalar." />
 		<text name="tc_finances_invoiceTitle" text="%s på fält %s" />
@@ -3185,6 +3305,18 @@
 		<text name="tc_help_goodwill_4" text="Varje dag för sent kostar goodwill och lite förtroende, och du påminns varje dag. Efter tre dagar hämtar de den själva: du förlorar all goodwill, förtroendet får en rejäl törn och du betalar för besväret."/>
 		<text name="tc_help_goodwill_5_title" text="Låna ut en maskin"/>
 		<text name="tc_help_goodwill_5" text="Då och då ber en bonde som du har ett bra eller utmärkt förhållande till att få låna en av dina maskiner som passar årstiden. Lånar du ut den är den borta ett tag: du kan varken använda eller sälja den förrän den är tillbaka, med en del av bränslet förbrukat. I gengäld får du goodwill och lite mer förtroende. Att säga nej kostar ingenting."/>
+		<text name="tc_help_leasing_title" text="Arrendera mark" />
+		<text name="tc_help_leasing_1" text="En bonde som du har en minst neutral relation till arrenderar ut sin mark till dig. Välj marken på kartan i spelet, välj Arrendera av i dess ruta och sedan 1, 3 eller 5 år. Arrendet är en andel av markens pris, mindre om relationen är bra eller utmärkt, och ligger fast hela löptiden. Första månaden betalas när du skriver under, sedan varje månad när den börjar." />
+		<text name="tc_help_leasing_2_title" text="Bruka den" />
+		<text name="tc_help_leasing_2" text="Arrenderad mark brukar du som din egen: dina anställda, hjälpare och jobb på egna fält behandlar den så, och skörden är din. Du kan inte sälja den eller bygga på den, och den räknas inte in i hur mycket du kan låna. Mark med byggnader kan inte arrenderas." />
+		<text name="tc_help_leasing_3_title" text="När det går ut" />
+		<text name="tc_help_leasing_3" text="Två månader före slutet skriver markägaren till dig och erbjuder sig att förnya till det arrende som gäller då, om inte er relation är sämre än neutral. Förnyar du inte går marken tillbaka som den är, med grödan. Med Hantera arrende, på kartan eller i fliken Ekonomi, kan du också förnya för en annan tid, köpa marken för dess pris eller avsluta i förtid för högst tre månaders arrende." />
+		<text name="tc_help_leasing_4_title" text="Om du hamnar efter" />
+		<text name="tc_help_leasing_4" text="Arrendet dras bara om du har pengarna. Annars är du skyldig det, och det dras så fort du kan betala. Missar du två månader i rad litar bonden mindre på dig. Missar du tre tar hen tillbaka marken och debiterar det du är skyldig. Du kan inte förnya så länge du är skyldig arrende. Missar du ingen månad under hela löptiden tycker hen bättre om dig." />
+		<text name="tc_help_leasing_5_title" text="Erbjudanden och försäljning" />
+		<text name="tc_help_leasing_5" text="Då och då erbjuder en bonde som du har en bra eller utmärkt relation till dig ett fält för mindre än vanligt. Om din markägare bestämmer sig för att sälja mark du arrenderar får du köpa den först. Gör du inte det fortsätter ditt arrende hos den nya ägaren." />
+		<text name="tc_help_leasing_6_title" text="Arrendera ut din egen mark" />
+		<text name="tc_help_leasing_6" text="Du kan arrendera ut mark du äger till en bonde, om inget är byggt på den. Välj den på kartan i spelet, välj Arrendera ut marken och sedan löptid och arrende. Bönder i närheten svarar i din inkorg. Den du säger ja till betalar dig varje månad och brukar marken som sin egen, så jobben där kan erbjudas dig. Du kan inte sälja den under tiden, men den räknas fortfarande för hur mycket du kan låna. Att avsluta i förtid kostar upp till tre månaders arrende." />
 		<text name="tc_help_farmerYards_title" text="Bondgårdar" />
 		<text name="tc_help_farmerYards_1" text="Gårdar på kartan som ingen spelare äger är bondgårdar, utarbetade från deras byggnader. I dagsljus står en bonde omkring på sin gård. Deras stallar har djur, som du ser när du är nära gården (inställningen Visa NPC-böndernas djur stänger av dem). Då och då ber en bonde dig sälja det hans djur ger: några pallar på gården som du kör till ett försäljningsställe på din egen flakvagn." />
 		<text name="tc_help_farmerYards_2_title" text="Ange en gård" />
@@ -3202,7 +3334,7 @@
 		<text name="tc_help_farmerMachines_3_title" text="Var du ser dem" />
 		<text name="tc_help_farmerMachines_3" text="En bondes maskin går sönder, behöver monteras, får slut på diesel eller lånas ut till dig för ett jobb på deras gård. Medan en är ute kan ingen annan be om den." />
 		<text name="tc_help_farmerMachines_5_title" text="Arbete på egna fält" />
-		<text name="tc_help_farmerMachines_5" text="På dagarna kan du se en bonde arbeta på ett eget fält, från sådd och sprutning till skörd, en i taget. De börjar med erbjudanden du tackat nej till eller låtit gå ut, och tar sedan annat arbete du inte blivit erbjuden. Skörden är deras, och du kan inte sätta dig i deras maskiner. Inställningen Bönder arbetar på sina fält stänger av det." />
+		<text name="tc_help_farmerMachines_5" text="På dagarna kan du se en bonde arbeta på ett eget fält, från sådd och sprutning till slåtter och skörd, en i taget. De börjar med erbjudanden du tackat nej till eller låtit gå ut, och tar sedan annat arbete du inte blivit erbjuden. Skörden är deras, även det slagna gräset, och du kan inte sätta dig i deras maskiner. Inställningen Bönder arbetar på sina fält stänger av det." />
 		<text name="tc_help_farmerMachines_4_title" text="Slitage och utbyte"/>
 		<text name="tc_help_farmerMachines_4" text="Deras maskiner drar på sig timmar de månader de arbetar (traktorer hela året, skördetröskan vid skörd, jordbearbetnings- och vallmaskiner under sin säsong) och blir äldre varje månad. När en maskin är utsliten byter bonden ut den mot en ny eller begagnad, samma modell om du valde den. Maskiner visar varje maskins timmar och ålder."/>
 		<text name="tc_help_yardJobs_title" text="Hjälpa en bonde" />

@@ -21,6 +21,8 @@
 		<text name="tc_toolTip_farmerRetirements" text="Activé : de temps en temps, un agriculteur prend sa retraite et une nouvelle personne reprend son exploitation, avec ses terres, sa cour, ses machines et les tâches que vous lui avez réservées, à la moitié de votre relation avec l'ancien agriculteur. Les agriculteurs que vous avez renommés ou modifiés peuvent également prendre leur retraite et sont alors remplacés définitivement. Désactivé : les agriculteurs ne prennent jamais leur retraite d'eux-mêmes." />
 		<text name="tc_setting_farmersWorkFields" text="Les agriculteurs travaillent leurs champs" />
 		<text name="tc_toolTip_farmersWorkFields" text="En journée, voyez les agriculteurs du coin travailler leurs propres champs, un à la fois. Ils font le travail que vous avez refusé ou qui ne vous a pas été proposé. Désactivez-le si votre machine peine." />
+		<text name="tc_setting_landRent" text="Loyer des terres louées" />
+		<text name="tc_toolTip_landRent" text="Ce que les agriculteurs demandent par an pour vous louer leurs terres, en part de leur prix. Désactivé empêche les nouveaux baux ; ceux déjà signés continuent." />
 		<text name="tc_setting_staffBreaks" text="Pauses du personnel" />
 		<text name="tc_toolTip_staffBreaks" text="Activé : le personnel prend une pause de 15 minutes le matin, une pause déjeuner de 30 minutes et une pause déjeuner de 15 minutes l'après-midi. Déjeuner uniquement : seule la pause déjeuner est prise en compte. Désactivé : aucune pause. Une pause désactivée n'est jamais manquée et n'a donc aucun impact sur le moral. Une pause déjà commencée se poursuit normalement." />
 		<text name="tc_setting_staffBreaks_all" text="Activé" />
@@ -166,6 +168,7 @@
 		<text name="tc_equipment_need_palletFlatbed" text="Un plateau (et un chariot ou un chargeur) pour les palettes du fermier dans sa cour" />
 		<text name="tc_equipment_need_animalTrailerTractor" text="Un tracteur pour tirer la bétaillère du fermier (elle attend chargée)" />
 		<text name="tc_equipment_need_diesel" text="Diesel de votre stock, transporté dans le véhicule approprié (remorque-citerne, palette-réservoir)" />
+		<text name="tc_equipment_need_impactWrench" text="Clé à chocs (Advanced Damage System)" />
 		<text name="tc_detail_age" text="Âge" />
 		<text name="tc_detail_workSpeed" text="Travail Vitesse" />
 		<text name="tc_detail_tiers" text="Tracteurs" />
@@ -349,7 +352,7 @@
 		<text name="tc_import_balanceAfter" text="Solde final" />
 		<text name="tc_import_noMachines" text="Cette entreprise n'a aucune machine." />
 		<text name="tc_import_staysTitle" text="Reste sur place" />
-		<text name="tc_import_stays" text="Les campagnes publicitaires ne suivent pas : vous devrez en acheter de nouvelles ici. Restent aussi sur place : les travaux et factures, l'opinion des agriculteurs, les fournitures (une partie de leur valeur vous est payée), les animaux, les terres et les bâtiments. L'autre sauvegarde n'est pas modifiée." />
+		<text name="tc_import_stays" text="Les campagnes publicitaires ne suivent pas : vous devrez en acheter de nouvelles ici. Restent aussi sur place : les travaux et factures, l'opinion des agriculteurs, les fournitures (une partie de leur valeur vous est payée), les animaux, les terres (louées comprises) et les bâtiments. L'autre sauvegarde n'est pas modifiée." />
 		<text name="tc_import_status_ready" text="Prête" />
 		<text name="tc_import_status_loadsMod" text="Charge son mod" />
 		<text name="tc_import_status_needsReload" text="À recharger" />
@@ -557,6 +560,7 @@
 		<text name="tc_logbook_grewChip" text="Amélioration des compétences" />
 		<text name="tc_job_missedNotification" text="Travail non terminé : %s sur le terrain %s n'a pas respecté les délais." />
 		<text name="tc_job_landSoldNotice" text="Travail annulé : %s sur le terrain %s. %s a racheté le terrain, le travail n'est donc plus nécessaire. Rien n'est perdu pour personne." />
+		<text name="tc_job_landLeasedNotice" text="Travail annulé : %s sur le champ %s. %s a loué la terre, ce travail n'est donc plus nécessaire. Personne n'y perd rien." />
 		<text name="tc_job_movedOnNotice" text="Travail annulé : %s sur le terrain %s. La culture a dépassé le stade où le travail pouvait être fait. Rien n'est perdu pour personne." />
 		<text name="tc_dispatch_noVehicleReady" text="Aucun des équipements alloués ne peut être conduit par l'ouvrier (est-il disponible et adapté à cette tâche ?)." />
 		<text name="tc_dispatch_failedNotification" text="Impossible d'envoyer %s sur le champ %s : %s" />
@@ -579,6 +583,10 @@
 		<text name="finance_tcCallOffFee" text="Frais d'annulation" />
 		<text name="tc_moneyType_overheads" text="Frais généraux de l'entreprise" />
 		<text name="finance_tcOverheads" text="Frais généraux de l'entreprise" />
+		<text name="tc_moneyType_landRent" text="Fermage" />
+		<text name="finance_tcLandRent" text="Fermage" />
+		<text name="tc_moneyType_lettingIncome" text="Loyers des locataires" />
+		<text name="finance_tcLettingIncome" text="Loyers des locataires" />
 		<text name="tc_moneyType_claims" text="Demandes d'indemnisation" />
 		<text name="finance_tcClaims" text="Demandes d'indemnisation" />
 		<text name="tc_moneyType_legal" text="Frais juridiques" />
@@ -1947,6 +1955,116 @@
 		<text name="tc_favour_earningsNote" text="Un service est facturé au prix catalogue de la pièce, sans rémunération pour la main-d'œuvre : il rapporte la fidélité de l'agriculteur. Installez une pièce moins chère et vous conservez la différence." />
 		<text name="tc_yard_mapSet" text="Définir comme cour de ferme" />
 		<text name="tc_yard_mapUnset" text="Désactiver la définition de cour de ferme" />
+		<text name="tc_lease_title" text="Louer des terres" />
+		<text name="tc_lease_manageTitle" text="Gérer le bail" />
+		<text name="tc_lease_mapLease" text="Louer à %s" />
+		<text name="tc_lease_landlord" text="Propriétaire" />
+		<text name="tc_lease_leasedBy" text="Loué par" />
+		<text name="tc_lease_area" text="Surface" />
+		<text name="tc_lease_price" text="Prix d'achat" />
+		<text name="tc_lease_term" text="Durée" />
+		<text name="tc_lease_rent" text="Loyer" />
+		<text name="tc_lease_total" text="Loyer sur la durée" />
+		<text name="tc_lease_lastMonth" text="Dernier mois" />
+		<text name="tc_lease_endFee" text="Frais de fin immédiate" />
+		<text name="tc_lease_renewal" text="Renouvellement" />
+		<text name="tc_lease_renewTerm" text="Renouveler pour" />
+		<text name="tc_lease_renewRent" text="Loyer après renouvellement" />
+		<text name="tc_lease_renewFrom" text="À partir de %s" />
+		<text name="tc_lease_renewedUntil" text="Renouvelé jusqu'à %s" />
+		<text name="tc_lease_years_1" text="1 an" />
+		<text name="tc_lease_years_3" text="3 ans" />
+		<text name="tc_lease_years_5" text="5 ans" />
+		<text name="tc_lease_heading" text="Champ %s" />
+		<text name="tc_lease_note" text="Rien ne peut être construit sur une terre louée. Le premier mois se paie à la signature, puis chaque mois à son début." />
+		<text name="tc_lease_signButton" text="Signer le bail" />
+		<text name="tc_lease_renewButton" text="Renouveler" />
+		<text name="tc_lease_buyButton" text="Acheter la terre" />
+		<text name="tc_lease_endButton" text="Mettre fin au bail" />
+		<text name="tc_lease_renewConfirm" text="Renouveler ce bail jusqu'à la fin de %s, pour %s par mois ?" />
+		<text name="tc_lease_buyConfirm" text="Acheter cette terre pour %s ? Le bail prend fin et il n'y a plus de loyer à payer." />
+		<text name="tc_lease_endConfirm" text="Mettre fin à ce bail maintenant pour %s ? La terre est rendue en l'état, récolte comprise." />
+		<text name="tc_lease_done_lease" text="Bail signé : vous pouvez travailler la terre." />
+		<text name="tc_lease_done_renew" text="Bail renouvelé." />
+		<text name="tc_lease_done_buy" text="Terre achetée : elle est à vous." />
+		<text name="tc_lease_done_end" text="Bail terminé : la terre est revenue à son propriétaire." />
+		<text name="tc_lease_problem_noPermission" text="Seul un gestionnaire de la ferme peut faire cela." />
+		<text name="tc_lease_problem_noCompany" text="Il vous faut une entreprise avant qu'un agriculteur vous loue des terres." />
+		<text name="tc_lease_problem_off" text="Les nouveaux baux sont désactivés dans les paramètres." />
+		<text name="tc_lease_problem_owned" text="Cette terre a déjà un propriétaire ou un locataire." />
+		<text name="tc_lease_problem_noLandlord" text="Aucun agriculteur ne possède cette terre." />
+		<text name="tc_lease_problem_relationship" text="L'agriculteur ne vous apprécie pas assez pour vous louer des terres. Votre relation doit être au moins neutre." />
+		<text name="tc_lease_problem_buildings" text="Il y a des bâtiments sur cette terre, elle ne peut donc pas être louée." />
+		<text name="tc_lease_problem_inUse" text="Il se passe quelque chose ici : un travail accepté, un événement ou quelqu'un à l'œuvre. Réessayez quand ce sera fini." />
+		<text name="tc_lease_problem_cantAfford" text="Vous n'avez pas les moyens." />
+		<text name="tc_lease_problem_notLeased" text="Vous ne louez plus cette terre." />
+		<text name="tc_lease_problem_cantRenew" text="Ce bail ne peut pas être renouvelé pour le moment." />
+		<text name="tc_lease_problem_badTerm" text="Cette durée n'est pas proposée." />
+		<text name="tc_lease_endingTitle" text="Votre bail arrive à sa fin" />
+		<text name="tc_lease_endingBody" text="Votre bail sur ma terre (champ %s) court jusqu'à la fin de %s, année %s. Ensuite, elle me revient en l'état, récolte comprise." />
+		<text name="tc_lease_endedNotice" text="Votre bail sur le champ %s est terminé, et la terre est revenue à son propriétaire." />
+		<text name="tc_lease_owed" text="Loyer dû" />
+		<text name="tc_lease_late_1" text="1 mois de retard" />
+		<text name="tc_lease_late_2" text="2 mois de retard" />
+		<text name="tc_lease_paidUp" text="À jour" />
+		<text name="tc_lease_renewRefused" text="Refusé (relation)" />
+		<text name="tc_lease_renewOwing" text="Refusé (loyer dû)" />
+		<text name="tc_lease_payButton" text="Payer" />
+		<text name="tc_lease_letGoButton" text="Laisser finir" />
+		<text name="tc_lease_done_pay" text="Loyer payé : vous êtes à jour." />
+		<text name="tc_lease_problem_owing" text="Vous devez du loyer sur cette terre. Payez-le d'abord." />
+		<text name="tc_lease_renewBody" text="Votre bail sur ma terre (champ %s) court jusqu'à la fin de %s, année %s. Je veux bien le renouveler pour la même durée (%s) à %s par mois. Sinon, elle me revient en l'état, récolte comprise." />
+		<text name="tc_lease_refusedBody" text="Votre bail sur ma terre (champ %s) court jusqu'à la fin de %s, année %s, et vu nos rapports, je ne le renouvellerai pas. Arrangez cela d'ici là et j'y réfléchirai. Sinon, elle me revient en l'état, récolte comprise." />
+		<text name="tc_lease_arrearsTitle" text="Le loyer est en retard" />
+		<text name="tc_lease_arrearsBody" text="Le loyer de ce mois pour le champ %s n'est pas arrivé. Vous me devez %s. Je le prendrai dès que vous l'aurez, et on n'en parlera plus si c'est rapide." />
+		<text name="tc_lease_arrearsBodyWarning" text="Voilà deux mois de suite sans loyer pour le champ %s, et cela ne me plaît pas. Vous me devez %s. Un mois de plus et je reprends la terre." />
+		<text name="tc_lease_takenBackTitle" text="J'ai repris ma terre" />
+		<text name="tc_lease_takenBackBody" text="Trois mois sans loyer, cela suffit. J'ai repris le champ %s en l'état, et les %s que vous me deviez vous ont été facturés." />
+		<text name="tc_firstRefusal_title" text="Priorité d'achat sur votre terre louée" />
+		<text name="tc_firstRefusal_body" text="Je vends la terre que vous me louez (champ %s). Vous pouvez l'avoir pour %s avant tout le monde. Si vous refusez, ou sans réponse d'ici un mois, elle ira à %s. Votre bail continuerait alors aux mêmes conditions." />
+		<text name="tc_fieldSold_body_leased" text="%s a vendu %s à %s. La terre est louée, et le bail continue avec le nouveau propriétaire aux mêmes conditions." />
+		<text name="tc_fieldSold_body_tenant" text="%s a vendu %s à %s, qui louait déjà cette terre." />
+		<text name="tc_landOffer_eventName" text="Un agriculteur propose un champ" />
+		<text name="tc_landOffer_title" text="Un champ à louer" />
+		<text name="tc_landOffer_body_cuttingBack" text="Je réduis un peu mon activité, et le champ %s est de trop pour moi. Vous le prendriez ? Je vous le laisse à %s par mois, moins que ce que je demande d'habitude." />
+		<text name="tc_landOffer_body_shortOfHelp" text="Je ne trouve pas assez de bras cette année, et le champ %s ne sert à rien. Vous le prendriez ? Je vous le laisse à %s par mois, moins que ce que je demande d'habitude." />
+		<text name="tc_landOffer_body_unwell" text="J'ai eu des soucis de santé, et je n'arrive plus à m'occuper du champ %s. Vous le prendriez ? Je vous le laisse à %s par mois, moins que ce que je demande d'habitude." />
+		<text name="tc_landOffer_acceptButton" text="Accepter" />
+		<text name="tc_letting_mapLet" text="Louer cette terre à un agriculteur" />
+		<text name="tc_letting_manageTitle" text="Gérer la location" />
+		<text name="tc_letting_farmer" text="Agriculteur" />
+		<text name="tc_letting_tenant" text="Locataire" />
+		<text name="tc_letting_asking" text="Loyer demandé (% du tarif courant)" />
+		<text name="tc_letting_note" text="Le locataire exploite la terre comme la sienne et garde la récolte en place. Vous aurez la sienne au retour. Les réponses arrivent au cours du mois suivant, souvent plus nombreuses si vous demandez moins." />
+		<text name="tc_letting_precisionFarming" text="La carte du sol de Precision Farming est perdue pour cette terre à la location, et sa carte de rendement à ce moment-là et au retour." />
+		<text name="tc_letting_returnNote" text="À la fin, la terre revient en l'état, récolte comprise. S'il s'y passe encore quelque chose, elle revient une fois que c'est fini." />
+		<text name="tc_letting_advertButton" text="Passer l'annonce" />
+		<text name="tc_letting_endButton" text="Mettre fin" />
+		<text name="tc_letting_withdrawConfirm" text="Vous proposez cette terre à %s par mois. Retirer l'annonce ?" />
+		<text name="tc_letting_acceptConfirm" text="Louer cette terre à %s pour %s, à %s par mois ? Elle est remise en l'état, récolte comprise." />
+		<text name="tc_letting_endConfirm" text="Mettre fin à cette location maintenant pour %s ? Cela ne plaira pas au locataire. La terre revient en l'état, récolte comprise, dès qu'il ne s'y passe plus rien." />
+		<text name="tc_letting_chipLet" text="Louée" />
+		<text name="tc_letting_chipAdvert" text="À louer" />
+		<text name="tc_letting_returning" text="Dès qu'elle est libre" />
+		<text name="tc_letting_replyTitle" text="Votre terre m'intéresse" />
+		<text name="tc_letting_replyBody" text="J'ai vu que vous louez votre terre (champ %s). Je la prends pour %s, aux %s par mois que vous demandez." />
+		<text name="tc_letting_noReplyTitle" text="Personne pour votre terre" />
+		<text name="tc_letting_noReplyBody" text="Votre annonce pour louer le champ %s est restée un mois sans réponse, et elle est terminée. En demandant moins, vous aurez peut-être plus de réponses." />
+		<text name="tc_letting_endingTitle" text="Le bail sur votre terre arrive à sa fin" />
+		<text name="tc_letting_renewBody" text="Mon bail sur votre terre (champ %s) court jusqu'à la fin de %s, année %s. J'aimerais la garder pour la même durée (%s) à %s par mois. Sinon, elle vous revient en l'état, récolte comprise." />
+		<text name="tc_letting_leavingBody" text="Mon bail sur votre terre (champ %s) court jusqu'à la fin de %s, année %s, et je ne le renouvellerai pas. Elle vous reviendra ensuite en l'état, récolte comprise." />
+		<text name="tc_letting_returnedNotice" text="La location du champ %s est terminée, et vous pouvez de nouveau exploiter cette terre." />
+		<text name="tc_letting_heldNotice" text="La location du champ %s est terminée, mais il s'y passe encore quelque chose. La terre vous revient une fois que c'est fini, et le loyer est payé jusque-là." />
+		<text name="tc_letting_done_advertise" text="Annonce passée : les réponses arriveront dans votre boîte de réception au cours du mois." />
+		<text name="tc_letting_done_withdraw" text="Annonce retirée." />
+		<text name="tc_letting_done_accept" text="Terre louée : le premier mois de loyer est payé." />
+		<text name="tc_letting_done_end" text="Location terminée : la terre revient dès qu'elle est libre." />
+		<text name="tc_letting_problem_notOwned" text="Cette terre n'est pas à vous, ou elle est déjà louée." />
+		<text name="tc_letting_problem_leased" text="Vous louez vous-même cette terre, vous ne pouvez donc pas la mettre en location." />
+		<text name="tc_letting_problem_noField" text="Il n'y a pas de champ sur cette terre." />
+		<text name="tc_letting_problem_buildings" text="Vous avez des bâtiments ou d'autres objets sur cette terre, elle ne peut donc pas être mise en location." />
+		<text name="tc_letting_problem_gone" text="Cette offre n'est plus valable." />
+		<text name="tc_letting_problem_notLet" text="Cette terre n'est plus en location." />
 		<text name="tc_claims_cause_tampering" text="Pièces retirées ou échangées pendant la réparation" />
 		<text name="tc_drivers_customerVehicle" text="%s est une machine cliente en réparation ; les assistants IA, AutoDrive, Courseplay et Follow Me ne peuvent donc pas la conduire." />
 		<text name="tc_drivers_customerVehicleDialog" text="Il s'agit d'une machine cliente en réparation ; les assistants IA, AutoDrive, Courseplay et Follow Me ne peuvent donc pas la conduire." />
@@ -2198,6 +2316,8 @@
 		<text name="tc_finances_status_pursuing" text="En cours de recouvrement" />
 		<text name="tc_finances_noInvoices" text="Aucune facture impayée." />
 		<text name="tc_finances_noInvoiceHistory" text="Aucune facture payée ou passée en pertes et profits au cours des deux dernières années." />
+		<text name="tc_finances_viewLeases" text="Terres louées" />
+		<text name="tc_finances_noLeases" text="Vous ne louez aucune terre et n'en mettez aucune en location." />
 		<text name="tc_finances_invoiceHeading" text="Facture" />
 		<text name="tc_finances_noInvoiceSelected" text="Les travaux terminés sont facturés ici jusqu'au paiement du client." />
 		<text name="tc_finances_invoiceTitle" text="%s Sur le terrain %s" />
@@ -3185,6 +3305,18 @@
 		<text name="tc_help_goodwill_4" text="Chaque jour de retard vous coûte de la bienveillance et un peu de confiance, avec un rappel chaque jour. Après trois jours, il vient la chercher lui-même : vous perdez toute votre bienveillance, sa confiance en prend un coup, et vous payez pour le dérangement."/>
 		<text name="tc_help_goodwill_5_title" text="Prêter une machine"/>
 		<text name="tc_help_goodwill_5" text="De temps en temps, un agriculteur avec qui vous êtes en bons ou excellents termes demande à emprunter une de vos machines adaptée à la saison. Prêtez-la et elle part un moment : vous ne pouvez ni l'utiliser ni la vendre avant son retour, avec une partie de son carburant consommée. En échange, vous gagnez de la bonne volonté et un peu plus de confiance. Refuser ne coûte rien."/>
+		<text name="tc_help_leasing_title" text="Louer des terres" />
+		<text name="tc_help_leasing_1" text="Un agriculteur avec qui votre relation est au moins neutre vous louera ses terres. Choisissez la terre sur la carte du jeu, puis Louer à dans son encadré, et une durée de 1, 3 ou 5 ans. Le loyer est une part du prix de la terre, réduite si votre relation est bonne ou excellente, et fixe pour toute la durée. Le premier mois se paie à la signature, puis chaque mois à son début." />
+		<text name="tc_help_leasing_2_title" text="La travailler" />
+		<text name="tc_help_leasing_2" text="Une terre louée se travaille comme la vôtre : votre personnel, les ouvriers et les travaux sur vos propres champs la traitent ainsi, et la récolte est à vous. Vous ne pouvez ni la vendre ni y construire, et elle ne compte pas dans ce que vous pouvez emprunter. Une terre avec des bâtiments ne peut pas être louée." />
+		<text name="tc_help_leasing_3_title" text="À la fin" />
+		<text name="tc_help_leasing_3" text="Deux mois avant la fin, le propriétaire vous écrit et propose de renouveler au loyer du moment, sauf si votre relation est moins que neutre. Sans renouvellement, la terre est rendue en l'état, récolte comprise. Gérer le bail, sur la carte ou dans l'onglet Finances, permet aussi de renouveler pour une autre durée, d'acheter la terre à son prix ou de mettre fin au bail plus tôt pour trois mois de loyer au plus." />
+		<text name="tc_help_leasing_4_title" text="Retards de loyer" />
+		<text name="tc_help_leasing_4" text="Le loyer n'est prélevé que si vous avez l'argent. Sinon, vous le devez, et il est prélevé dès que vous pouvez payer. Après deux mois manqués de suite, l'agriculteur vous fait moins confiance. Après trois, il reprend la terre et vous facture ce que vous devez. Impossible de renouveler tant que vous devez du loyer. Si vous ne manquez aucun mois de tout le bail, il vous appréciera davantage." />
+		<text name="tc_help_leasing_5_title" text="Offres et ventes" />
+		<text name="tc_help_leasing_5" text="De temps en temps, un agriculteur avec qui votre relation est bonne ou excellente vous propose un champ pour moins cher que d'habitude. Si votre propriétaire décide de vendre une terre que vous louez, vous pouvez l'acheter en premier. Sinon, votre bail continue avec le nouveau propriétaire." />
+		<text name="tc_help_leasing_6_title" text="Louer votre propre terre" />
+		<text name="tc_help_leasing_6" text="Vous pouvez louer une terre qui vous appartient à un agriculteur, si rien n'y est construit. Choisissez-la sur la carte du jeu, puis Louer cette terre à un agriculteur, la durée et le loyer. Les agriculteurs proches répondent dans votre boîte de réception. Celui que vous acceptez vous paie chaque mois et exploite la terre comme la sienne : ses travaux peuvent donc vous être proposés. Vous ne pouvez pas la vendre pendant ce temps, mais elle compte toujours dans votre capacité d'emprunt. Y mettre fin plus tôt coûte jusqu'à trois mois de loyer." />
 		<text name="tc_help_farmerYards_title" text="Cours des fermes" />
 		<text name="tc_help_farmerYards_1" text="Les fermes sur la carte qui ne sont possédées par aucun joueur sont des cours de fermes, exploitées depuis leurs bâtiments. En journée, un agriculteur se tient dans sa cour. Leurs bâtiments d'élevage ont des animaux, que vous voyez quand vous êtes près de la cour (le réglage Afficher les animaux des fermiers PNJ les masque). De temps en temps, un fermier vous demande de vendre ce que produisent ses animaux : quelques palettes qui attendent dans sa cour, à emmener à un point de vente sur votre propre plateau." />
 		<text name="tc_help_farmerYards_2_title" text="Aménagement d'une cour" />
@@ -3202,7 +3334,7 @@
 		<text name="tc_help_farmerMachines_3_title" text="Où les trouver" />
 		<text name="tc_help_farmerMachines_3" text="Si la machine d'un agriculteur tombe en panne, nécessite une réparation, est à court de carburant ou vous est prêtée pour un travail dans sa ferme, personne d'autre ne peut la lui demander." />
 		<text name="tc_help_farmerMachines_5_title" text="Au travail dans leurs champs" />
-		<text name="tc_help_farmerMachines_5" text="En journée, vous verrez parfois un agriculteur travailler l'un de ses champs, du semis et de la pulvérisation à la récolte, un à la fois. Ils commencent par les offres que vous avez refusées ou laissées expirer, puis font d'autres travaux qui ne vous ont pas été proposés. La récolte est à eux, et vous ne pouvez pas monter dans leurs machines. Le réglage Les agriculteurs travaillent leurs champs le désactive." />
+		<text name="tc_help_farmerMachines_5" text="En journée, vous verrez parfois un agriculteur travailler l'un de ses champs, du semis et de la pulvérisation à la fauche et à la récolte, un à la fois. Ils commencent par les offres que vous avez refusées ou laissées expirer, puis font d'autres travaux qui ne vous ont pas été proposés. La récolte est à eux, l'herbe fauchée aussi, et vous ne pouvez pas monter dans leurs machines. Le réglage Les agriculteurs travaillent leurs champs le désactive." />
 		<text name="tc_help_farmerMachines_4_title" text="Usure et remplacement"/>
 		<text name="tc_help_farmerMachines_4" text="Leurs machines accumulent des heures les mois où elles travaillent (les tracteurs toute l'année, la moissonneuse à la récolte, le matériel de travail du sol et de fenaison en saison) et vieillissent chaque mois. Une fois une machine usée, l'agriculteur la remplace par une neuve ou d'occasion, du même modèle si vous l'avez choisi. Machines indique les heures et l'âge de chacune."/>
 		<text name="tc_help_yardJobs_title" text="Aider un agriculteur" />

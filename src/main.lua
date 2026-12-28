@@ -106,6 +106,8 @@ source(TheContractor.dir .. "src/util/TCYardFarmers.lua")
 source(TheContractor.dir .. "src/util/TCFarmerYardSpots.lua")
 source(TheContractor.dir .. "src/util/TCShelter.lua")
 source(TheContractor.dir .. "src/util/TCYardMapAction.lua")
+source(TheContractor.dir .. "src/util/TCLeaseMapAction.lua")
+source(TheContractor.dir .. "src/util/TCLandLeaseHooks.lua")
 source(TheContractor.dir .. "src/util/TCJoyriderRuts.lua")
 source(TheContractor.dir .. "src/util/TCSiteClearance.lua")
 source(TheContractor.dir .. "src/util/TCBinBagSquash.lua")
@@ -193,6 +195,10 @@ source(TheContractor.dir .. "src/gui/TCSettingsMenu.lua")
 source(TheContractor.dir .. "src/gui/TCAdvertisingDialog.lua")
 source(TheContractor.dir .. "src/gui/TCBaleAdvertDialog.lua")
 source(TheContractor.dir .. "src/gui/TCBaleSupplyDialog.lua")
+source(TheContractor.dir .. "src/gui/TCLeaseDialog.lua")
+source(TheContractor.dir .. "src/gui/TCManageLeaseDialog.lua")
+source(TheContractor.dir .. "src/gui/TCLetDialog.lua")
+source(TheContractor.dir .. "src/gui/TCManageLettingDialog.lua")
 source(TheContractor.dir .. "src/gui/TCDriverPickerDialog.lua")
 source(TheContractor.dir .. "src/gui/TCWardrobe.lua")
 source(TheContractor.dir .. "src/gui/TCEditPersonDialog.lua")
@@ -275,6 +281,9 @@ source(TheContractor.dir .. "src/business/FarmerFleet.lua")
 source(TheContractor.dir .. "src/business/FarmersAtWork.lua")
 source(TheContractor.dir .. "src/business/Relationships.lua")
 source(TheContractor.dir .. "src/business/Goodwill.lua")
+source(TheContractor.dir .. "src/business/LandLeases.lua")
+source(TheContractor.dir .. "src/business/LandLettings.lua")
+source(TheContractor.dir .. "src/business/LandOffers.lua")
 source(TheContractor.dir .. "src/business/LendRequests.lua")
 source(TheContractor.dir .. "src/business/FarmerFavours.lua")
 source(TheContractor.dir .. "src/business/YardBales.lua")
@@ -412,6 +421,8 @@ source(TheContractor.dir .. "src/events/TCRerollNamesEvent.lua")
 source(TheContractor.dir .. "src/events/TCFarmerFleetEvent.lua")
 source(TheContractor.dir .. "src/events/TCFarmerFleetStatusEvent.lua")
 source(TheContractor.dir .. "src/events/TCGoodwillEvent.lua")
+source(TheContractor.dir .. "src/events/TCLandLeaseEvent.lua")
+source(TheContractor.dir .. "src/events/TCLandLettingEvent.lua")
 source(TheContractor.dir .. "src/events/TCEditFarmerMachineEvent.lua")
 source(TheContractor.dir .. "src/events/TCRelationshipChangedEvent.lua")
 source(TheContractor.dir .. "src/events/TCYardBalesKitEvent.lua")
@@ -584,6 +595,15 @@ function TheContractor:loadMap()
     -- 225: goodwill with each farmer, and borrowing their machines.
     self.Goodwill = TheContractorGoodwill.new()
     self.Goodwill:registerMessageKinds(self.Inbox)
+    -- 259: farmers' land leased by the farms.
+    self.LandLeases = TheContractorLandLeases.new()
+    self.LandLeases:registerMessageKinds(self.Inbox)
+    -- 261: the farms' land let to farmers.
+    self.LandLettings = TheContractorLandLettings.new()
+    self.LandLettings:registerMessageKinds(self.Inbox)
+    -- 260: farmers offering the farms a field to lease.
+    self.LandOffers = TheContractorLandOffers.new()
+    self.LandOffers:register(self.RandomEvents, self.Inbox)
     -- 227: a farmer asking to borrow one of the farm's machines.
     self.LendRequests = TheContractorLendRequests.new()
     self.LendRequests:register(self.RandomEvents, self.Inbox)
@@ -761,6 +781,12 @@ function TheContractor:loadMap()
     TCAdvertisingDialog.register()
     TCBaleAdvertDialog.register()
     TCBaleSupplyDialog.register()
+    -- 259: leasing a farmer's land, and what can be done with a lease.
+    TCLeaseDialog.register()
+    TCManageLeaseDialog.register()
+    -- 261: letting the farm's own land, and what can be done with it then.
+    TCLetDialog.register()
+    TCManageLettingDialog.register()
     TCDriverPickerDialog.register()
     TCEditPersonDialog.register()
     -- 240: creating the company, with a guide to the mod.
@@ -860,6 +886,9 @@ function TheContractor:loadMap()
     self.Relationships:startPeriodTick()
     -- 225: goodwill each month, loans each day (server).
     self.Goodwill:startListening()
+    -- 259: rent each month (server).
+    self.LandLeases:startListening()
+    self.LandLettings:startListening()
 
     -- Console commands: each subsystem registers its own (see TCConsole).
     TCConsole.reset()
@@ -921,6 +950,8 @@ function TheContractor:loadMap()
     TheContractorFarmersAtWork.registerConsoleCommands()
     TheContractorRelationships.registerConsoleCommands()
     TheContractorGoodwill.registerConsoleCommands()
+    TheContractorLandLeases.registerConsoleCommands()
+    TheContractorLandLettings.registerConsoleCommands()
     TheContractorBaleSupply.registerConsoleCommands()
     TheContractorYardTalk.registerConsoleCommands()
     TCDevDialog.registerConsoleCommands()
@@ -1006,6 +1037,8 @@ function TheContractor:loadFromXMLFile()
     -- 225: after the relationships, which an older save's goodwill is seeded from.
     self.Goodwill:loadFromXMLFile(xmlFile)
     self.Goodwill:seedFromRelationships()
+    self.LandLeases:loadFromXMLFile(xmlFile)
+    self.LandLettings:loadFromXMLFile(xmlFile)
     self.YardTalk:loadFromXMLFile(xmlFile)
     self.FarmerLandChanges:loadFromXMLFile(xmlFile)
     self.AuctionSite:loadFromXMLFile(xmlFile)
@@ -1084,6 +1117,9 @@ function TheContractor:resolveSavedVehicles()
     -- 114: the yards' standing spots, worked out on the server and synced.
     self.Yards:setUp()
     self.Farmers:setUp()
+    -- 259: after Farmers, and the land.
+    self.LandLeases:checkLoaded()
+    self.LandLettings:checkLoaded()
     -- 214: after Farmers, whose customers and frugality an offer's numbers
     -- come from.
     self.Jobs:setUpSavedQuotes()
@@ -1142,6 +1178,8 @@ function TheContractor:saveToXmlFile()
     tc.YardAnimals:saveToXmlFile(xmlFile)
     tc.Relationships:saveToXmlFile(xmlFile)
     tc.Goodwill:saveToXmlFile(xmlFile)
+    tc.LandLeases:saveToXmlFile(xmlFile)
+    tc.LandLettings:saveToXmlFile(xmlFile)
     tc.YardTalk:saveToXmlFile(xmlFile)
     tc.FarmerLandChanges:saveToXmlFile(xmlFile)
     tc.AuctionSite:saveToXmlFile(xmlFile)
@@ -1343,6 +1381,12 @@ function TheContractor:deleteMap()
     end
     if self.Goodwill ~= nil then
         self.Goodwill:stopListening()
+    end
+    if self.LandLeases ~= nil then
+        self.LandLeases:stopListening()
+    end
+    if self.LandLettings ~= nil then
+        self.LandLettings:stopListening()
     end
 
     if self.InboxHUD ~= nil then

@@ -132,6 +132,8 @@ local function setChip(chip, chipText, text, tone)
         chipText:setText(text)
     end
 end
+-- For our dialogs (259).
+MenuContractor.setChip = setChip
 
 -- Allocation pickers' tick box (replaces the old "[X] " / "[ ] " prefix):
 -- bright green when picked, an empty grey square when not.
@@ -489,6 +491,25 @@ function MenuContractor:initialize()
     self.menuButtonInfoFinancesWithOverdue = { self.btnBack, self.btnNextPage, self.btnPrevPage,
         self.btnWriteOffInvoice, self.btnPursueInvoice }
 
+    -- 259: the highlighted lease's dialog.
+    self.btnManageLease = {
+        inputAction = InputAction.MENU_ACTIVATE,
+        text = g_i18n:getText("tc_lease_manageTitle"),
+        callback = function()
+            self:onClickManageLease()
+        end
+    }
+    self.menuButtonInfoFinancesLease = { self.btnBack, self.btnNextPage, self.btnPrevPage, self.btnManageLease }
+    -- 261: or the highlighted let or advertised land's.
+    self.btnManageLetting = {
+        inputAction = InputAction.MENU_ACTIVATE,
+        text = g_i18n:getText("tc_letting_manageTitle"),
+        callback = function()
+            self:onClickManageLetting()
+        end
+    }
+    self.menuButtonInfoFinancesLetting = { self.btnBack, self.btnNextPage, self.btnPrevPage, self.btnManageLetting }
+
     -- Overheads (051), acting on the highlighted overhead: take one out
     -- (annual or monthly), cancel it, undo a cancel, or switch its billing
     -- from the next renewal. Which ones show depends on its state (see
@@ -749,6 +770,14 @@ function MenuContractor:initialize()
     self.financesOverheadTable:setDataSource(self)
     self.financesOverheadTable:setDelegate(self)
 
+    -- 259: or the land the farm's leasing, letting or advertising (261):
+    -- { kind ("lease", "letting" or "advert"), farmlandId, record }.
+    self.leaseRows = {}
+    self.selectedLeaseFarmlandId = nil
+
+    self.financesLeaseTable:setDataSource(self)
+    self.financesLeaseTable:setDelegate(self)
+
     -- Logbook (060): Jobs or Vehicles (logbookView, switched by
     -- logbookViewSelector), each with its own list, and one detail list for
     -- whichever's highlighted. Jobs can be filtered and vehicles sorted from
@@ -989,6 +1018,11 @@ function MenuContractor:getMenuButtonInfo()
             local buttons = self:getOverheadButtonInfo()
             if buttons ~= nil then
                 return buttons
+            end
+        elseif self.financesView == "leases" then
+            local row = self:getSelectedLease()
+            if row ~= nil then
+                return row.kind == "lease" and self.menuButtonInfoFinancesLease or self.menuButtonInfoFinancesLetting
             end
         else
             local invoice = self:getSelectedInvoice()
@@ -3900,6 +3934,8 @@ function MenuContractor:getNumberOfItemsInSection(list, section)
         return #self.invoiceList
     elseif list == self.financesOverheadTable then
         return #self.overheadRows
+    elseif list == self.financesLeaseTable then
+        return #self.leaseRows
     elseif list == self.logbookJobTable then
         return #self.logbookJobs
     elseif list == self.logbookVehicleTable then
@@ -3949,6 +3985,9 @@ function MenuContractor:populateCellForItemInSection(list, section, index, cell)
         return
     elseif list == self.financesOverheadTable then
         self:populateOverheadCell(index, cell)
+        return
+    elseif list == self.financesLeaseTable then
+        self:populateLeaseCell(index, cell)
         return
     elseif list == self.logbookJobTable then
         self:populateLogbookJobCell(index, cell)
@@ -4137,6 +4176,13 @@ function MenuContractor:onListSelectionChanged(list, section, index)
         local definition = self.overheadRows[index]
         self.selectedOverheadKey = definition ~= nil and definition.key or nil
         self:updateOverheadDetails()
+        return
+    end
+
+    if list == self.financesLeaseTable then
+        local row = self.leaseRows[index]
+        self.selectedLeaseFarmlandId = row ~= nil and row.farmlandId or nil
+        self:updateLeaseDetails()
         return
     end
 
@@ -7390,8 +7436,8 @@ local function formatMoney(amount)
 end
 
 -- The Finances list's views, in financesViewSelector's order.
-MenuContractor.FINANCES_VIEWS = { "invoices", "history", "overheads" }
-MenuContractor.FINANCES_VIEW_STATES = { invoices = 1, history = 2, overheads = 3 }
+MenuContractor.FINANCES_VIEWS = { "invoices", "history", "overheads", "leases" }
+MenuContractor.FINANCES_VIEW_STATES = { invoices = 1, history = 2, overheads = 3, leases = 4 }
 
 -- Rebuilds the invoice list (keeping the highlighted invoice if it's still
 -- listed, otherwise picking the first, like refreshCompletedJobsState) and
@@ -7400,13 +7446,26 @@ function MenuContractor:refreshFinancesState(farmId, finances)
     self.financesContent:setVisible(true)
 
     self.financesViewSelector:setTexts({ g_i18n:getText("tc_finances_viewInvoices"),
-        g_i18n:getText("tc_finances_viewHistory"), g_i18n:getText("tc_finances_viewOverheads") })
+        g_i18n:getText("tc_finances_viewHistory"), g_i18n:getText("tc_finances_viewOverheads"),
+        g_i18n:getText("tc_finances_viewLeases") })
     self.financesViewSelector:setState(MenuContractor.FINANCES_VIEW_STATES[self.financesView] or 1)
 
     self:refreshCashFlowState(farmId, finances)
     self:refreshFinanceYearState(farmId, finances)
 
     -- 051: the list and the top-right panel follow the view.
+    local isLeases = self.financesView == "leases"
+    self.financesLeaseContainer:setVisible(isLeases)
+    self.financesLeaseRows:setVisible(isLeases)
+    if isLeases then
+        self.financesListContainer:setVisible(false)
+        self.financesInvoiceRows:setVisible(false)
+        self.financesInvoiceEmptyText:setVisible(false)
+        self.financesOverheadContainer:setVisible(false)
+        self.financesOverheadRows:setVisible(false)
+        self:refreshLeasesState(farmId)
+        return
+    end
     if self.financesView == "overheads" then
         self.financesListContainer:setVisible(false)
         self.financesListEmptyText:setVisible(false)
@@ -7676,6 +7735,136 @@ end
 -- Lists every registered overhead (keeping the highlighted row, otherwise
 -- the first) and fills the panel for it. The office administrator (057)
 -- moved to the Staff tab with 090.
+-- 259: the land the farm's leasing, then what it's letting and advertising
+-- (261), keeping the highlighted one if it's still listed.
+function MenuContractor:refreshLeasesState(farmId)
+    local tc = g_currentMission.TheContractor
+    self.leaseRows = {}
+    local function addRows(kind, records)
+        for _, record in ipairs(records) do
+            table.insert(self.leaseRows, { kind = kind, farmlandId = record.farmlandId, record = record })
+        end
+    end
+    addRows("lease", tc.LandLeases:getLeases(farmId))
+    addRows("letting", tc.LandLettings:getLettings(farmId))
+    addRows("advert", tc.LandLettings:getAdverts(farmId))
+    self.financesLeaseTable:reloadData()
+
+    local hasLeases = #self.leaseRows > 0
+    self.financesLeaseContainer:setVisible(hasLeases)
+    self.financesListEmptyText:setText(g_i18n:getText("tc_finances_noLeases"))
+    self.financesListEmptyText:setVisible(not hasLeases)
+
+    local selectedIndex = 1
+    for i, row in ipairs(self.leaseRows) do
+        if row.farmlandId == self.selectedLeaseFarmlandId then
+            selectedIndex = i
+        end
+    end
+    if hasLeases then
+        self.financesLeaseTable:setSelectedIndex(selectedIndex)
+        self.selectedLeaseFarmlandId = self.leaseRows[selectedIndex].farmlandId
+    else
+        self.selectedLeaseFarmlandId = nil
+    end
+    self:updateLeaseDetails()
+end
+
+function MenuContractor:getSelectedLease()
+    for _, row in ipairs(self.leaseRows) do
+        if row.farmlandId == self.selectedLeaseFarmlandId then
+            return row
+        end
+    end
+    return nil
+end
+
+-- The farmer at the other end of a row (none yet for an advert), and its
+-- last month.
+local function getLeaseRowTexts(row)
+    local tc = g_currentMission.TheContractor
+    if row.kind == "advert" then
+        return "-", "-"
+    end
+    local farmer, lastPeriod
+    if row.kind == "letting" then
+        farmer = tc.LandLettings:getTenant(row.farmlandId)
+        lastPeriod = TheContractorLandLettings.getLastPeriod(row.record)
+    else
+        farmer = tc.LandLeases:getLandlord(row.farmlandId)
+        lastPeriod = row.record.endPeriod - 1
+    end
+    return farmer ~= nil and farmer.name or "-", TCCalendar.formatPeriodIndex(lastPeriod)
+end
+
+function MenuContractor:populateLeaseCell(index, cell)
+    local row = self.leaseRows[index]
+    if row == nil then
+        return
+    end
+    local lease = row.record
+    local farmerName, lastMonth = getLeaseRowTexts(row)
+    cell:getAttribute("field"):setText((TheContractorLandLeases.getFieldsText(lease.farmlandId)))
+    cell:getAttribute("landlord"):setText(farmerName)
+    cell:getAttribute("rent"):setText(formatMoney(TCEconomyScale.scale(lease.rent)))
+    cell:getAttribute("lastMonth"):setText(lastMonth)
+    if row.kind ~= "lease" then
+        setChip(cell:getAttribute("statusChip"), cell:getAttribute("statusChipText"),
+            g_i18n:getText(row.kind == "letting" and "tc_letting_chipLet" or "tc_letting_chipAdvert"),
+            row.kind == "letting" and "info" or "neutral")
+        return
+    end
+    -- 260: behind with the rent; a third month loses the land.
+    local isBehind = lease.missedMonths > 0
+    setChip(cell:getAttribute("statusChip"), cell:getAttribute("statusChipText"),
+        g_i18n:getText(isBehind and "tc_lease_late_" .. lease.missedMonths or "tc_lease_paidUp"),
+        not isBehind and "good" or lease.missedMonths >= TheContractorLandLeases.WARNING_MONTHS and "bad" or "warn")
+end
+
+function MenuContractor:updateLeaseDetails()
+    self:setMenuButtonInfoDirty()
+
+    local row = self:getSelectedLease()
+    self.financesLeaseRows:setVisible(row ~= nil)
+    if row == nil then
+        self.financesInvoiceTitle:setText(g_i18n:getText("tc_finances_viewLeases"))
+        return
+    end
+    local lease, isLease = row.record, row.kind == "lease"
+    local farmerName, lastMonth = getLeaseRowTexts(row)
+    local fieldsText, hectares = TheContractorLandLeases.getFieldsText(lease.farmlandId)
+    self.financesInvoiceTitle:setText(string.format(g_i18n:getText("tc_lease_heading"), fieldsText))
+    self.financesLeaseLandlordLabel:setText(g_i18n:getText(isLease and "tc_lease_landlord" or "tc_letting_tenant"))
+    self.financesLeaseLandlord:setText(farmerName)
+    self.financesLeaseArea:setText(g_i18n:formatArea(hectares, 2))
+    self.financesLeaseRent:setText(string.format(g_i18n:getText("tc_staff_detailSalary"),
+        formatMoney(TCEconomyScale.scale(lease.rent))))
+    -- A tenant always pays (261), so only a lease has rent owed.
+    self.financesLeaseOwedRow:setVisible(isLease)
+    self.financesLeaseOwed:setText(isLease and formatMoney(TheContractorLandLeases.getOwed(lease)) or "")
+    self.financesLeaseLastMonth:setText(lastMonth)
+    if isLease then
+        self.financesLeaseRenewal:setText(TCManageLeaseDialog.getRenewalText(lease))
+    else
+        self.financesLeaseRenewal:setText(row.kind == "letting" and TCManageLettingDialog.getRenewalText(lease) or "-")
+    end
+    self.financesLeaseRows:invalidateLayout()
+end
+
+function MenuContractor:onClickManageLease()
+    local row = self:getSelectedLease()
+    if row ~= nil then
+        TCManageLeaseDialog.show(row.farmlandId)
+    end
+end
+
+function MenuContractor:onClickManageLetting()
+    local row = self:getSelectedLease()
+    if row ~= nil then
+        g_currentMission.TheContractor.LandLettings:manage(row.farmlandId)
+    end
+end
+
 function MenuContractor:refreshOverheadsState(farmId, overheads)
     self.overheadRows = {}
     for _, definition in ipairs(overheads:getDefinitions()) do

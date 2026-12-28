@@ -37,7 +37,14 @@ local function setup()
     TCJobFieldMask = { refresh = function() end }
     TCYardFarmers = { getMachineJob = function() return world.busy and {} or nil end }
     TheContractorFallenTree = { getPlayerPositions = function() return world.players end }
-    TCFieldPreparation = { finishField = function(job) table.insert(world.finished, job) end }
+    world.cleared = {}
+    TCFieldPreparation = {
+        finishField = function(job, keepsWindrows)
+            job.keepsWindrows = keepsWindrows
+            table.insert(world.finished, job)
+        end,
+        clearWindrows = function(job) table.insert(world.cleared, job) end,
+    }
     TheContractorJobGeneration.refreshFieldStates = function() end
     TheContractorJobGeneration.isFieldEligible = function(field, jobDef)
         return not field.done
@@ -801,5 +808,237 @@ test("251: once it's got going, stopping completes the field as before", functio
     atWork:onStopped("stuck")
     assertEquals(#world.finished, 1)
     atWork:update(TheContractorFarmersAtWork.LEAVE_CHECK_MS)
+    assertEquals(#world.loaded, 1)
+end)
+
+-- 262 -------------------------------------------------------------------------------------------
+
+local ALFALFA = 5
+
+-- A farmer with a mower, and a 100 m square of a map's own grass to mow.
+local function addMowing(world)
+    table.insert(world.farmer.machines, { id = 6, role = "mower", xmlFilename = "mower" })
+    TheContractorFarmersAtWork.getFieldProblem = function(_, work)
+        return work ~= "mow" and "not this" or nil, ALFALFA
+    end
+    world.boundary = { { 0, 0 }, { 100, 0 }, { 100, 100 }, { 0, 100 } }
+    TCJoyriderRuts = {
+        getFieldBoundary = function() return world.boundary end,
+        isPointInside = function(x, z) return x > 0 and x < 100 and z > 0 and z < 100 end,
+    }
+end
+
+local function leave(atWork)
+    atWork:update(TheContractorFarmersAtWork.LEAVE_CHECK_MS)
+end
+
+test("262: mown with their own mower on the strongest tractor, never leased, and not in the wet", function()
+    local world, atWork = setup()
+    addLeasing(world)
+    TheContractorFarmersAtWork.getFieldProblem = function(_, work) return work ~= "mow" and "not this" or nil, 1 end
+    assertTrue(atWork:sendOut(12, "mow") ~= nil, "no mower")
+    assertEquals(#world.loaded, 0)
+    addMowing(world)
+    assertTrue(hasChoice(atWork:getChoices(firstOf), 12, "mow") ~= nil)
+    TCShelter.isWet = true
+    assertEquals(hasChoice(atWork:getChoices(firstOf), 12, "mow"), nil)
+    assertEquals(atWork:sendOut(12), nil)
+    assertEquals(getIds(world.loaded[1].machines), "2,6")
+    assertEquals(atWork.outing.fruitTypeIndex, ALFALFA)
+end)
+
+test("262: a field's mown by the mow job's own rule, and its crop's known", function()
+    local world = stubs.install()
+    world:load("src/business/JobGeneration.lua")
+    world:load("src/business/FarmersAtWork.lua")
+    local G = TheContractorJobGeneration
+    G.getTypeRejection = function() return nil end
+    local askedDef, isReady = nil, false
+    G.isFieldEligible = function(_, jobDef)
+        askedDef = jobDef
+        return isReady
+    end
+    local field = { getFieldState = function() return { fruitTypeIndex = ALFALFA } end }
+    assertTrue(TheContractorFarmersAtWork.getFieldProblem(field, "mow", true) ~= nil)
+    assertEquals(askedDef, G.JOB_TYPES.mow)
+    isReady = true
+    local problem, fruitTypeIndex = TheContractorFarmersAtWork.getFieldProblem(field, "mow", true)
+    assertEquals(problem, nil)
+    assertEquals(fruitTypeIndex, ALFALFA)
+end)
+
+test("262: a mowing offer that's let go is remembered, done first and then forgotten", function()
+    local world, atWork = setup()
+    addMowing(world)
+    atWork:onJobDeclined(getJob(14, "mow"))
+    assertEquals(hasChoice(atWork:getChoices(firstOf), 14, "mow"), 1)
+    assertTrue(atWork:sendSomeone())
+    assertEquals(atWork.outing.fieldId, 14)
+    atWork.outing.hasStarted = true
+    atWork:finish("finished")
+    assertEquals(#atWork.rejected, 0)
+end)
+
+test("262: the cut crop lies there till the machines have gone, however it ends", function()
+    local ends = {
+        finished = function(atWork) atWork:finish("finished") end,
+        stuck = function(atWork)
+            atWork.outing.isGoing = true
+            atWork:onStopped("stuck")
+        end,
+        outOfTime = function(atWork) atWork:onHourChanged(23) end,
+        switchedOff = function(atWork, world)
+            atWork.outing.isManual, world.enabled = nil, false
+            atWork:onSettingsChanged()
+        end,
+    }
+    for name, finish in pairs(ends) do
+        local world, atWork = setup()
+        addMowing(world)
+        atWork:sendOut(12, "mow")
+        atWork.outing.hasStarted = true
+        world.players = { { x = 50, z = 50 } }
+        finish(atWork, world)
+        assertTrue(world.finished[1].keepsWindrows, name)
+        leave(atWork)
+        assertEquals(#world.cleared, 0, name .. ": somebody's on the field")
+        assertTrue(atWork:isFieldInUse(12), name .. ": still protected")
+        world.players = {}
+        leave(atWork)
+        assertEquals(atWork.outing, nil, name)
+        assertEquals(#world.cleared, 1, name)
+        assertEquals(world.cleared[1].jobType, "mow")
+        assertEquals(world.cleared[1].fieldId, 12)
+        assertEquals(world.cleared[1].getFruitTypeIndex(), ALFALFA)
+    end
+end)
+
+test("262: gone at midnight whoever's watching, or with the machines when they're taken away", function()
+    local world, atWork = setup()
+    addMowing(world)
+    world.players = { { x = 50, z = 50 } }
+    atWork:sendOut(12, "mow")
+    atWork.outing.hasStarted = true
+    atWork:onDayChanged()
+    assertEquals(#world.cleared, 1)
+    atWork:sendOut(13, "mow")
+    atWork.outing.hasStarted = true
+    atWork:endOuting()
+    assertEquals(#world.cleared, 2)
+end)
+
+test("262: near a corner of the field is watching, but only for a crop that's carted off", function()
+    local world, atWork = setup()
+    addMowing(world)
+    world.players = { { x = 100 + TheContractorFarmersAtWork.VIEW_DISTANCE - 1, z = 0 } }
+    atWork.outing = { fieldId = 12, work = "mow", hasStarted = true, vehicleIds = {}, machineIds = {} }
+    assertTrue(atWork:isWatched())
+    atWork.outing.work = "cultivate"
+    assertTrue(not atWork:isWatched())
+    atWork.outing.work, atWork.outing.hasStarted = "mow", false
+    assertTrue(not atWork:isWatched())
+end)
+
+test("262: sold while it's mown: the cut crop goes at once, before the new owner's can be there", function()
+    local world, atWork = setup()
+    addMowing(world)
+    atWork:sendOut(12, "mow")
+    atWork.outing.hasStarted = true
+    world.owned = 12
+    atWork:onFarmlandOwnerChanged(1, 1, false)
+    assertEquals(#world.finished, 0)
+    assertEquals(#world.cleared, 1)
+    leave(atWork)
+    assertEquals(atWork.outing, nil)
+    assertEquals(#world.cleared, 1, "and not again")
+end)
+
+test("262: a false start clears nothing, nor does other work", function()
+    local world, atWork = setup()
+    addMowing(world)
+    atWork:sendOut(12, "mow")
+    atWork.outing.hasStarted = true
+    atWork:onStopped("stuck")
+    leave(atWork)
+    assertEquals(atWork.outing, nil)
+    assertEquals(#world.finished, 0)
+    assertEquals(#world.cleared, 0)
+    TheContractorFarmersAtWork.getFieldProblem = function() return nil end
+    atWork:sendOut(13, "cultivate")
+    atWork.outing.hasStarted = true
+    atWork:finish("finished")
+    assertTrue(not world.finished[1].keepsWindrows)
+    leave(atWork)
+    assertEquals(#world.cleared, 0)
+end)
+
+test("262: saved before the cut crop's gone: it goes after the load, once", function()
+    local world, atWork = setup()
+    addMowing(world)
+    g_fruitTypeManager = {
+        getFruitTypeNameByIndex = function(_, index) return index == ALFALFA and "ALFALFA" or nil end,
+        getFruitTypeIndexByName = function(_, name) return name == "ALFALFA" and ALFALFA or nil end,
+    }
+    atWork:sendOut(12, "mow")
+    atWork.outing.hasStarted = true
+    atWork:finish("finished")
+    local xmlFile = {}
+    atWork:saveToXmlFile(xmlFile)
+
+    local loaded = TheContractorFarmersAtWork.new()
+    loaded.engine = atWork.engine
+    loaded:loadFromXMLFile(xmlFile)
+    assertEquals(loaded.outing, nil)
+    loaded:update(16)
+    loaded:update(16)
+    assertEquals(#world.cleared, 1)
+    assertEquals(world.cleared[1].fieldId, 12)
+    assertEquals(world.cleared[1].getFruitTypeIndex(), ALFALFA)
+
+    local again = {}
+    loaded:saveToXmlFile(again)
+    local after = TheContractorFarmersAtWork.new()
+    after:loadFromXMLFile(again)
+    assertEquals(after.owedCrop, nil)
+end)
+
+-- Each bed's span across the mower, { from, to } (m).
+local function newMower(world, spans)
+    WorkAreaType = { MOWER = 7 }
+    localToLocal = function(node) return node, 0, 0 end
+    local mower = world:addVehicle({ farmId = 0 })
+    mower.spec_mower = { fruitTypeConverters = { [ALFALFA] = {} } }
+    mower.getTypedWorkAreas = function()
+        local areas = {}
+        for _, span in ipairs(spans) do
+            table.insert(areas, { start = span[1], width = span[2], height = span[1] })
+        end
+        return areas
+    end
+    return mower
+end
+
+test("262: a mower that leaves a strip down its middle, or can't cut the crop, isn't sent", function()
+    local world = setup()
+    local function can(fruitTypeIndex, spans)
+        return TCFarmerFieldAI.canDoCrop({ work = "mow", fruitTypeIndex = fruitTypeIndex }, { newMower(world, spans) })
+    end
+    assertTrue(can(ALFALFA, { { 1.58, -1.58 } }), "one bed")
+    assertTrue(can(ALFALFA, { { 3.15, -0.01 }, { 0, -3.15 } }), "two that meet")
+    assertTrue(can(ALFALFA, { { 4, 1 }, { -1, -4 }, { -1.5, 1.5 } }), "a front one between")
+    assertTrue(not can(ALFALFA, { { 4.3, 1.06 }, { -1.06, -4.3 } }), "made for a front mower")
+    assertTrue(not can(1, { { 1.58, -1.58 } }))
+end)
+
+test("262: a mower the tractor can't take isn't tried again", function()
+    local world, atWork = setup()
+    addMowing(world)
+    FarmManager = FarmManager or { SINGLEPLAYER_FARM_ID = 1 }
+    TCJobSiteSetup = { hitchImplement = function() return false end }
+    atWork:sendOut(12, "mow")
+    atWork.outing.vehicleIds = { world:addVehicle({ farmId = 0 }).id, newMower(world, { { 1.5, -1.5 } }).id }
+    TCFarmerFieldAI.onLoaded(atWork, atWork.outing, world.loaded[1].machines)
+    assertEquals(atWork.outing, nil)
+    assertTrue(atWork:sendOut(13, "mow") ~= nil)
     assertEquals(#world.loaded, 1)
 end)

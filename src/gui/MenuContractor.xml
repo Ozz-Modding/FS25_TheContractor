@@ -922,6 +922,34 @@
                     </ThreePartBitmap>
                 </GuiElement>
 
+                <!-- Land leases (259). -->
+                <GuiElement id="financesLeaseContainer" position="40px -64px">
+                    <GuiElement profile="tc_tableHeaderRow" position="0px 0px" size="600px 30px">
+                        <Button profile="tc_tableHeader" position="14px 0px" text="$l10n_tc_finances_columnField" handleFocus="false"/>
+                        <Button profile="tc_tableHeader" position="94px 0px" text="$l10n_tc_letting_farmer" handleFocus="false"/>
+                        <Button profile="tc_tableHeader" position="256px 0px" text="$l10n_tc_lease_rent" handleFocus="false"/>
+                        <Button profile="tc_tableHeader" position="340px 0px" text="$l10n_tc_lease_lastMonth" handleFocus="false"/>
+                        <Button profile="tc_tableHeader" position="490px 0px" text="$l10n_tc_finances_columnStatus" handleFocus="false"/>
+                        <Bitmap profile="tc_tableHeaderDivider"/>
+                    </GuiElement>
+
+                    <SmoothList id="financesLeaseTable" profile="tc_table" position="0px -36px" size="600px 256px">
+                        <ListItem profile="tc_tableListItem">
+                            <RoundCorner profile="tc_tableRowSurface"/>
+                            <Bitmap profile="tc_tableRowAccent"/>
+                            <Text profile="tc_listRowCellLeft" position="14px 0px" size="74px 32px" name="field"/>
+                            <Text profile="tc_listRowCellLeft" position="94px 0px" size="156px 32px" name="landlord"/>
+                            <Text profile="tc_listRowCellLeft" position="256px 0px" size="78px 32px" name="rent"/>
+                            <Text profile="tc_listRowCellLeft" position="340px 0px" size="144px 32px" name="lastMonth"/>
+                            <RoundCorner profile="tc_rowChip" position="490px 0px" size="100px 20px" name="statusChip"/>
+                            <Text profile="tc_rowChipText" position="490px 0px" size="100px 20px" name="statusChipText"/>
+                        </ListItem>
+                    </SmoothList>
+                    <ThreePartBitmap profile="tc_slider_box" position="610px -36px" size="6px 256px">
+                        <Slider profile="fs25_listSlider" dataElementId="financesLeaseTable"/>
+                    </ThreePartBitmap>
+                </GuiElement>
+
                 <!-- This year so far -->
                 <RoundCorner profile="tc_panel" position="30px -366px" size="620px 269px"/>
                 <Text profile="tc_sectionTitle" id="financesYearTitle" text="" position="54px -382px" size="572px 24px"/>
@@ -1015,6 +1043,39 @@
                     <GuiElement profile="tc_detailRowTall" size="752px 98px">
                         <Text profile="tc_detailLabel" text="$l10n_tc_overheads_about" position="0px 0px"/>
                         <Text profile="tc_detailValueTall" id="financesOverheadAbout" text="" position="220px -9px" size="532px 89px" textMaxNumLines="4"/>
+                    </GuiElement>
+                </BoxLayout>
+
+                <!-- Highlighted lease (259), in the same panel -->
+                <BoxLayout profile="tc_detailRows" id="financesLeaseRows" position="704px -84px" size="752px 210px">
+                    <GuiElement profile="tc_detailRow" size="752px 34px">
+                        <Text profile="tc_detailLabel" id="financesLeaseLandlordLabel" text="$l10n_tc_lease_landlord" position="0px 0px"/>
+                        <Text profile="tc_detailValue" id="financesLeaseLandlord" text="" position="220px 0px" size="532px 34px"/>
+                        <Bitmap profile="tc_detailRowDivider"/>
+                    </GuiElement>
+                    <GuiElement profile="tc_detailRow" size="752px 34px">
+                        <Text profile="tc_detailLabel" text="$l10n_tc_lease_area" position="0px 0px"/>
+                        <Text profile="tc_detailValue" id="financesLeaseArea" text="" position="220px 0px" size="532px 34px"/>
+                        <Bitmap profile="tc_detailRowDivider"/>
+                    </GuiElement>
+                    <GuiElement profile="tc_detailRow" size="752px 34px">
+                        <Text profile="tc_detailLabel" text="$l10n_tc_lease_rent" position="0px 0px"/>
+                        <Text profile="tc_detailValue" id="financesLeaseRent" text="" position="220px 0px" size="532px 34px"/>
+                        <Bitmap profile="tc_detailRowDivider"/>
+                    </GuiElement>
+                    <GuiElement profile="tc_detailRow" id="financesLeaseOwedRow" size="752px 34px">
+                        <Text profile="tc_detailLabel" text="$l10n_tc_lease_owed" position="0px 0px"/>
+                        <Text profile="tc_detailValue" id="financesLeaseOwed" text="" position="220px 0px" size="532px 34px"/>
+                        <Bitmap profile="tc_detailRowDivider"/>
+                    </GuiElement>
+                    <GuiElement profile="tc_detailRow" size="752px 34px">
+                        <Text profile="tc_detailLabel" text="$l10n_tc_lease_lastMonth" position="0px 0px"/>
+                        <Text profile="tc_detailValue" id="financesLeaseLastMonth" text="" position="220px 0px" size="532px 34px"/>
+                        <Bitmap profile="tc_detailRowDivider"/>
+                    </GuiElement>
+                    <GuiElement profile="tc_detailRow" size="752px 34px">
+                        <Text profile="tc_detailLabel" text="$l10n_tc_lease_renewal" position="0px 0px"/>
+                        <Text profile="tc_detailValue" id="financesLeaseRenewal" text="" position="220px 0px" size="532px 34px"/>
                     </GuiElement>
                 </BoxLayout>
 

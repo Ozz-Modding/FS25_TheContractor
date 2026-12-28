@@ -413,7 +413,8 @@ TheContractorJobGeneration.JOB_TYPES = {
     -- done when ADS's log shows it, and due by the lot's closing time. A
     -- fixed fee and a little reputation.
     lotInspection = { serverMeasured = true, playerOnly = true, noEquipment = true, offField = true,
-        allocateOnAccept = true, noJobEvents = true, reputationReward = 2, fixedPrice = true },
+        allocateOnAccept = true, noJobEvents = true, reputationReward = 2, equipmentNeed = "impactWrench",
+        fixedPrice = true },
 }
 TheContractorJobGeneration.JOB_TYPE_KEYS = { "harvest", "cultivate", "sow", "plow", "mow", "tedder", "bale",
     "baleWrap", "strawDelivery", "fertilize", "herbicide", "weed", "hoe", "stonePick", "lime", "roll", "mulch",

@@ -1700,8 +1700,9 @@ end
 -- are the player's to see to, and the field was never laid out even, so
 -- writing one state over it (a spray level, say) could undo work already
 -- there. 204: nor the field of another farm's posted job, for the same
--- reasons.
-function TCFieldPreparation.finishField(job)
+-- reasons. keepsWindrows (262): what CLEARS_WINDROW would take is left
+-- lying, for the caller to clear later (clearWindrows).
+function TCFieldPreparation.finishField(job, keepsWindrows)
     if not g_currentMission:getIsServer() or job.ownField or job.customerFarmId ~= nil then
         return false
     end
@@ -1751,7 +1752,7 @@ function TCFieldPreparation.finishField(job)
             g_fieldManager:addFieldUpdateTask(task, true)
         end
     end
-    if clearsWindrows ~= nil then
+    if clearsWindrows ~= nil and not keepsWindrows then
         for _, fillTypeIndex in ipairs(clearsWindrows(job)) do
             clearWindrow(job, field, fillTypeIndex)
         end
@@ -1759,6 +1760,19 @@ function TCFieldPreparation.finishField(job)
     TCPrecisionFarming.updateFieldState(field)
     TCLog.info("TheContractor: finished off field %d after job %d (%s)", job.fieldId, job.id, job.jobType)
     return true
+end
+
+-- 262, server-only: just the windrows finishField takes off a job's field
+-- (CLEARS_WINDROW), when it was told to keep them.
+function TCFieldPreparation.clearWindrows(job)
+    local field = g_fieldManager:getFieldById(job.fieldId)
+    local clearsWindrows = TCFieldPreparation.CLEARS_WINDROW[job.jobType]
+    if not g_currentMission:getIsServer() or field == nil or clearsWindrows == nil then
+        return
+    end
+    for _, fillTypeIndex in ipairs(clearsWindrows(job)) do
+        clearWindrow(job, field, fillTypeIndex)
+    end
 end
 
 -- Server-only, first update after a load: a field whose windrow/bales were

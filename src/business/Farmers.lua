@@ -453,8 +453,16 @@ function TheContractorFarmers.isFarmNeighbour(farmer, land, farmId)
     if farmer == nil or farmer.isOfficial or farmId == nil then
         return false
     end
+    -- 259: a farm's landlord is, wherever the rest of their land is.
+    local leases = g_currentMission.TheContractor.LandLeases
+    if leases ~= nil and leases:isLandlord(farmer.id, farmId) then
+        return true
+    end
+    -- 261: land the farm's let to a farmer is still the farm's.
+    local lettings = g_currentMission.TheContractor.LandLettings
     for _, farmland in pairs(land or {}) do
-        if farmland.ownerFarmId == farmId and
+        local letting = lettings ~= nil and lettings:getLetting(farmland.id) or nil
+        if (farmland.ownerFarmId == farmId or letting ~= nil and letting.farmId == farmId) and
                 distanceToLand(farmer, land, farmland) <= TheContractorFarmers.NEAR_MARGIN then
             return true
         end
@@ -462,12 +470,12 @@ function TheContractorFarmers.isFarmNeighbour(farmer, land, farmId)
     return false
 end
 
--- The farmer to take `farmland` ({ id, x, z }): among those whose land or
--- yard is within NEAR_MARGIN of the nearest, the one with the fewest acres
--- for their target (then the nearer, then the lower id). Farmers with
--- nothing on the map are only considered when nobody has. nil with no
--- farmers. land: farmlandId -> { x, z, acres }; yards: farmlandId -> { x, z }.
-function TheContractorFarmers.chooseHolder(farmers, farmland, land, yards)
+-- The farmers near `farmland` ({ id, x, z }): those whose land or yard is
+-- within NEAR_MARGIN of the nearest, the one with the fewest acres for their
+-- target first (then the nearer, then the lower id). Farmers with nothing on
+-- the map are only considered when nobody has.
+-- land: farmlandId -> { x, z, acres }; yards: farmlandId -> { x, z }.
+function TheContractorFarmers.getNearestFarmers(farmers, farmland, land, yards)
     local candidates, nearest = {}, math.huge
     for _, farmer in ipairs(farmers) do
         local d = distanceToLand(farmer, land, farmland)
@@ -480,17 +488,31 @@ function TheContractorFarmers.chooseHolder(farmers, farmland, land, yards)
         nearest = math.min(nearest, d)
     end
 
-    local best = nil
+    local near = {}
     for _, candidate in ipairs(candidates) do
         if candidate.distance <= nearest + TheContractorFarmers.NEAR_MARGIN then
-            if best == nil or candidate.share < best.share or (candidate.share == best.share and
-                    (candidate.distance < best.distance or (candidate.distance == best.distance and
-                    candidate.farmer.id < best.farmer.id))) then
-                best = candidate
-            end
+            table.insert(near, candidate)
         end
     end
-    return best ~= nil and best.farmer or nil
+    table.sort(near, function(a, b)
+        if a.share ~= b.share then
+            return a.share < b.share
+        elseif a.distance ~= b.distance then
+            return a.distance < b.distance
+        end
+        return a.farmer.id < b.farmer.id
+    end)
+    local result = {}
+    for i, candidate in ipairs(near) do
+        result[i] = candidate.farmer
+    end
+    return result
+end
+
+-- The farmer to take a farmland: the first of those near it, or nil with no
+-- farmers.
+function TheContractorFarmers.chooseHolder(farmers, farmland, land, yards)
+    return TheContractorFarmers.getNearestFarmers(farmers, farmland, land, yards)[1]
 end
 
 -- A farmer's places on the map: their farmlands' and their yard's points.
@@ -728,6 +750,18 @@ function TheContractorFarmers:regenerate(targetAcres)
     if g_server ~= nil then
         g_server:broadcastEvent(TCFarmersEvent.new(self, links))
     end
+    -- 259: leased land's landlords went with the old farmers.
+    if g_currentMission.TheContractor.LandLeases ~= nil then
+        g_currentMission.TheContractor.LandLeases:repickLandlords()
+    end
+    -- 261: and the farms' own let land has new tenants.
+    if g_currentMission.TheContractor.LandLettings ~= nil then
+        g_currentMission.TheContractor.LandLettings:onNewSplit()
+    end
+    -- 260: and the land they were offering.
+    if g_currentMission.TheContractor.LandOffers ~= nil then
+        g_currentMission.TheContractor.LandOffers:check()
+    end
     notifyMenu()
     return links
 end
@@ -763,7 +797,15 @@ function TheContractorFarmers:onFarmlandOwnerChanged(farmlandId, farmId, loadFro
     if loadFromSavegame or not self.isSetUp then
         return
     end
+    -- 259: first, so leased land goes back to its landlord, not a neighbour.
+    if g_currentMission.TheContractor.LandLeases ~= nil then
+        g_currentMission.TheContractor.LandLeases:onFarmlandOwnerChanged(farmlandId, farmId)
+    end
     self:reconcileLand()
+    -- 260: last, once the land's holders are right again.
+    if g_currentMission.TheContractor.LandOffers ~= nil then
+        g_currentMission.TheContractor.LandOffers:check()
+    end
 end
 
 local function isFree(farmland)
@@ -921,6 +963,26 @@ function TheContractorFarmers:applyState(state, links)
     notifyMenu()
 end
 
+-- Server: a farmland no farmer holds goes to this one, before its owner's
+-- changed to nobody (259's leases handed back, 261's land let): once it is
+-- nobody's, land without a farmer goes to a neighbour. False if it can't.
+function TheContractorFarmers:takeOnFarmland(farmerId, farmlandId)
+    local farmer = self:getPerson(farmerId)
+    if farmer == nil or farmer.isOfficial or self:getHolder(farmlandId) ~= nil then
+        return false
+    end
+    local farmlandIds = { farmlandId }
+    for _, id in ipairs(farmer.farmlandIds) do
+        table.insert(farmlandIds, id)
+    end
+    table.sort(farmlandIds)
+    self:applyLand(farmer.id, farmlandIds, farmer.yardFarmlandId)
+    if g_server ~= nil then
+        g_server:broadcastEvent(TCFarmerLandEvent.new(farmer))
+    end
+    return true
+end
+
 -- Land changing hands between farmers (128, server) --------------------------------
 
 -- Server: a farmland one farmer holds goes to another (a field sold). Both
@@ -1032,6 +1094,13 @@ function TheContractorFarmers:replacePersonReferences(oldId, newId)
     if tc.RandomEvents ~= nil then
         for _, incident in pairs(tc.RandomEvents.incidents) do
             replace(incident.data)
+            -- 260: a sale waiting on its tenant.
+            if incident.data.sellerId == oldId then
+                incident.data.sellerId = newId
+            end
+            if incident.data.buyerId == oldId then
+                incident.data.buyerId = newId
+            end
         end
     end
     if tc.Inbox ~= nil then
@@ -1062,6 +1131,14 @@ function TheContractorFarmers:replacePersonReferences(oldId, newId)
     -- 236: their bale supply agreements.
     if tc.BaleSupply ~= nil then
         tc.BaleSupply:replacePerson(oldId, newId)
+    end
+    -- 259: the land they've leased out.
+    if tc.LandLeases ~= nil then
+        tc.LandLeases:replacePerson(oldId, newId)
+    end
+    -- 261: about to reply to an advert.
+    if tc.LandLettings ~= nil then
+        tc.LandLettings:replacePerson(oldId, newId)
     end
     -- 250: out working their field.
     if tc.FarmersAtWork ~= nil then

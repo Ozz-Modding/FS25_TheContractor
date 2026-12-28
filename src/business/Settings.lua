@@ -244,10 +244,18 @@ TheContractorSettings.DEFINITIONS.farmersWorkFields = {
     default = 1
 }
 
+-- 259: a year's rent on a farmer's land, as a percentage of its price. Off
+-- (0) stops new leases; ones already signed carry on.
+TheContractorSettings.DEFINITIONS.landRent = {
+    values = { 0, 2, 4, 6, 8, 10 },
+    strings = { g_i18n:getText("ui_off"), "2%", "4%", "6%", "8%", "10%" },
+    default = 4
+}
+
 TheContractorSettings.ITEMS = { "jobPayRate", "lateInvoices", "randomEvents", "nameStyle", "adsWorkshopMargin",
     "adsFieldMargin", "farmerRetirements", "staffBreaks", "workStartHour", "workEndHour", "fieldWorkDone",
     "farmingScale", "autoRefill", "gracePeriod", "tempWageRate",
-    "farmersWorkFields" }
+    "farmersWorkFields", "landRent" }
 
 -- 086: whether parking slots show outside the construction menu too. A
 -- display preference, so it's a local item (below). onChanged runs on this

@@ -806,6 +806,31 @@ Credits:
                     <text text="$l10n_tc_help_goodwill_5"/>
                 </paragraph>
             </page>
+            <page title="$l10n_tc_help_leasing_title" iconSliceId="tcHelpIcons.leasing">
+                <paragraph>
+                    <text text="$l10n_tc_help_leasing_1"/>
+                </paragraph>
+                <paragraph>
+                    <title text="$l10n_tc_help_leasing_2_title"/>
+                    <text text="$l10n_tc_help_leasing_2"/>
+                </paragraph>
+                <paragraph>
+                    <title text="$l10n_tc_help_leasing_3_title"/>
+                    <text text="$l10n_tc_help_leasing_3"/>
+                </paragraph>
+                <paragraph>
+                    <title text="$l10n_tc_help_leasing_4_title"/>
+                    <text text="$l10n_tc_help_leasing_4"/>
+                </paragraph>
+                <paragraph>
+                    <title text="$l10n_tc_help_leasing_5_title"/>
+                    <text text="$l10n_tc_help_leasing_5"/>
+                </paragraph>
+                <paragraph>
+                    <title text="$l10n_tc_help_leasing_6_title"/>
+                    <text text="$l10n_tc_help_leasing_6"/>
+                </paragraph>
+            </page>
             <page title="$l10n_tc_help_farmerYards_title" iconSliceId="tcHelpIcons.farmerYards">
                 <paragraph>
                     <text text="$l10n_tc_help_farmerYards_1"/>

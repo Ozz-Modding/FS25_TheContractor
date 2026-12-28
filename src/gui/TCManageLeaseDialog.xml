@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<!-- Managing a lease (259), see TCManageLeaseDialog.lua. The last two
+     rows show only while it can be renewed.
+     Positions inside the canvas are offsets from its top-left. -->
+<GUI onOpen="onOpen" onClose="onClose" onCreate="onCreate">
+    <GuiElement profile="newLayer"/>
+    <Bitmap profile="dialogFullscreenBg" id="dialogBg"/>
+    <GuiElement profile="fs25_dialogBg" id="dialogElement" size="760px 554px">
+        <ThreePartBitmap profile="fs25_dialogBgMiddle"/>
+        <ThreePartBitmap profile="fs25_dialogBgTop"/>
+        <ThreePartBitmap profile="fs25_dialogBgBottom"/>
+        <GuiElement profile="fs25_dialogContentContainer">
+
+            <Text profile="fs25_dialogTitle" id="dialogTitleElement" position="0px -30px" text="$l10n_tc_lease_manageTitle"/>
+
+            <GuiElement profile="tc_leaseCanvas" position="0px -76px">
+                <RoundCorner profile="tc_panel" position="0px 0px" size="700px 370px"/>
+                <GuiElement profile="tc_repairQuoteRow" position="24px -10px" size="652px 34px">
+                    <Text profile="tc_detailLabel" text="$l10n_tc_lease_landlord" position="0px 0px" size="240px 34px"/>
+                    <Text profile="tc_detailValue" id="landlordText" text="" position="250px 0px" size="400px 34px"/>
+                    <Bitmap profile="tc_detailRowDivider"/>
+                </GuiElement>
+                <GuiElement profile="tc_repairQuoteRow" position="24px -44px" size="652px 34px">
+                    <Text profile="tc_detailLabel" text="$l10n_tc_people_columnFields" position="0px 0px" size="240px 34px"/>
+                    <Text profile="tc_detailValue" id="fieldsText" text="" position="250px 0px" size="400px 34px"/>
+                    <Bitmap profile="tc_detailRowDivider"/>
+                </GuiElement>
+                <GuiElement profile="tc_repairQuoteRow" position="24px -78px" size="652px 34px">
+                    <Text profile="tc_detailLabel" text="$l10n_tc_lease_rent" position="0px 0px" size="240px 34px"/>
+                    <Text profile="tc_detailValue" id="rentText" text="" position="250px 0px" size="400px 34px"/>
+                    <Bitmap profile="tc_detailRowDivider"/>
+                </GuiElement>
+                <GuiElement profile="tc_repairQuoteRow" position="24px -112px" size="652px 34px">
+                    <Text profile="tc_detailLabel" text="$l10n_tc_lease_lastMonth" position="0px 0px" size="240px 34px"/>
+                    <Text profile="tc_detailValue" id="lastMonthText" text="" position="250px 0px" size="400px 34px"/>
+                    <Bitmap profile="tc_detailRowDivider"/>
+                </GuiElement>
+                <GuiElement profile="tc_repairQuoteRow" position="24px -146px" size="652px 34px">
+                    <Text profile="tc_detailLabel" text="$l10n_tc_lease_owed" position="0px 0px" size="240px 34px"/>
+                    <Text profile="tc_detailValue" id="owedText" text="" position="250px 0px" size="400px 34px"/>
+                    <Bitmap profile="tc_detailRowDivider"/>
+                </GuiElement>
+                <GuiElement profile="tc_repairQuoteRow" position="24px -180px" size="652px 34px">
+                    <Text profile="tc_detailLabel" text="$l10n_tc_lease_price" position="0px 0px" size="240px 34px"/>
+                    <Text profile="tc_detailValue" id="priceText" text="" position="250px 0px" size="400px 34px"/>
+                    <Bitmap profile="tc_detailRowDivider"/>
+                </GuiElement>
+                <GuiElement profile="tc_repairQuoteRow" position="24px -214px" size="652px 34px">
+                    <Text profile="tc_detailLabel" text="$l10n_tc_lease_endFee" position="0px 0px" size="240px 34px"/>
+                    <Text profile="tc_detailValue" id="endFeeText" text="" position="250px 0px" size="400px 34px"/>
+                    <Bitmap profile="tc_detailRowDivider"/>
+                </GuiElement>
+                <GuiElement profile="tc_repairQuoteRow" position="24px -248px" size="652px 34px">
+                    <Text profile="tc_detailLabel" text="$l10n_tc_lease_renewal" position="0px 0px" size="240px 34px"/>
+                    <Text profile="tc_detailValue" id="renewalText" text="" position="250px 0px" size="400px 34px"/>
+                    <Bitmap profile="tc_detailRowDivider"/>
+                </GuiElement>
+                <GuiElement profile="tc_repairQuoteRow" id="renewTermRow" position="24px -282px" size="652px 44px">
+                    <Text profile="tc_detailLabel" text="$l10n_tc_lease_renewTerm" position="0px 0px" size="240px 44px"/>
+                    <MultiTextOption profile="tc_repairQuotePicker" id="termOption" position="250px -4px" onClick="onClickTerm" focusInit="onOpen">
+                        <Text profile="fs25_multiTextOptionText" width="300px" name="text"/>
+                    </MultiTextOption>
+                    <Bitmap profile="tc_detailRowDivider"/>
+                </GuiElement>
+                <GuiElement profile="tc_repairQuoteRow" id="renewRentRow" position="24px -326px" size="652px 34px">
+                    <Text profile="tc_detailLabel" text="$l10n_tc_lease_renewRent" position="0px 0px" size="240px 34px"/>
+                    <Text profile="tc_detailValue" id="renewRentText" text="" position="250px 0px" size="400px 34px"/>
+                </GuiElement>
+            </GuiElement>
+        </GuiElement>
+
+        <BoxLayout profile="fs25_dialogButtonBox">
+            <Button profile="buttonOK" text="$l10n_tc_lease_renewButton" onClick="onClickOk" id="renewButton"/>
+            <Bitmap profile="fs25_dialogButtonBoxSeparator"/>
+            <Button profile="buttonActivate" text="$l10n_tc_lease_buyButton" onClick="onClickBuy" id="buyButton"/>
+            <Bitmap profile="fs25_dialogButtonBoxSeparator"/>
+            <Button profile="buttonExtra1" text="$l10n_tc_lease_endButton" onClick="onClickEnd" id="endButton"/>
+            <Bitmap profile="fs25_dialogButtonBoxSeparator"/>
+            <Button profile="buttonBack" text="$l10n_button_back" onClick="onClickBack" id="backButton"/>
+        </BoxLayout>
+    </GuiElement>
+</GUI>

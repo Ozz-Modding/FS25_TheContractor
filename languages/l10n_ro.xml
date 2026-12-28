@@ -21,6 +21,8 @@
 		<text name="tc_toolTip_farmerRetirements" text="Activat: din când în când, un fermier se pensionează, iar o persoană nouă preia ferma sa, cu terenul, curtea, utilajele și locurile de muncă disponibile pentru ea, la jumătate din relația dvs. cu vechiul fermier. Fermierii pe care i-ați redenumit sau editat se pot pensiona și sunt înlocuiți definitiv. Dezactivat: fermierii nu se pensionează niciodată singuri." />
 		<text name="tc_setting_farmersWorkFields" text="Fermierii își lucrează câmpurile" />
 		<text name="tc_toolTip_farmersWorkFields" text="Ziua îi vezi pe fermierii din zonă lucrând pe propriile câmpuri, câte unul pe rând. Fac lucrările pe care le-ai refuzat sau care nu ți-au fost oferite. Dezactivează dacă PC-ul tău se descurcă greu." />
+		<text name="tc_setting_landRent" text="Arenda pentru teren" />
+		<text name="tc_toolTip_landRent" text="Cât cer fermierii pe an ca să-ți arendeze terenul lor, ca parte din preț. Oprit blochează contractele noi; cele deja semnate continuă." />
 		<text name="tc_setting_staffBreaks" text="Pauze pentru personal" />
 		<text name="tc_toolTip_staffBreaks" text="Activat: personalul ia o pauză de 15 minute dimineața, o pauză de 30 de minute la prânz și o pauză de 15 minute după-amiaza. Doar prânzul: doar prânzul. Oprit: nicio pauză. O pauză liberă nu este niciodată ratată, deci nu costă moralul. O pauză deja în curs își urmează cursul." />
 		<text name="tc_setting_staffBreaks_all" text="Activat" />
@@ -166,6 +168,7 @@
 		<text name="tc_equipment_need_palletFlatbed" text="O remorcă platformă (și un stivuitor sau încărcător) pentru paleții fermierului din curte" />
 		<text name="tc_equipment_need_animalTrailerTractor" text="Un tractor pentru remorca de animale a fermierului (așteaptă încărcată)" />
 		<text name="tc_equipment_need_diesel" text="Motorină din stocul propriu, în orice îl transportă (remorcă cu combustibil, palet cu rezervor de motorină)" />
+		<text name="tc_equipment_need_impactWrench" text="Cheie de impact (Advanced Damage System)" />
 		<text name="tc_detail_age" text="Vârstă" />
 		<text name="tc_detail_workSpeed" text="Viteză de lucru" />
 		<text name="tc_detail_tiers" text="Tractoare" />
@@ -349,7 +352,7 @@
 		<text name="tc_import_balanceAfter" text="Sold final" />
 		<text name="tc_import_noMachines" text="Această companie nu are utilaje." />
 		<text name="tc_import_staysTitle" text="Rămâne în urmă" />
-		<text name="tc_import_stays" text="Campaniile publicitare nu vin cu compania, așa că va trebui să cumperi altele aici. Mai rămân în urmă: lucrările și facturile, părerea fermierilor despre tine, proviziile (primești o parte din valoarea lor), animalele, terenurile și clădirile. Cealaltă salvare nu se modifică." />
+		<text name="tc_import_stays" text="Campaniile publicitare nu vin cu compania, așa că va trebui să cumperi altele aici. Mai rămân în urmă: lucrările și facturile, părerea fermierilor despre tine, proviziile (primești o parte din valoarea lor), animalele, terenurile (și cele arendate) și clădirile. Cealaltă salvare nu se modifică." />
 		<text name="tc_import_status_ready" text="Gata" />
 		<text name="tc_import_status_loadsMod" text="Încarcă modul" />
 		<text name="tc_import_status_needsReload" text="Cere reîncărcare" />
@@ -557,6 +560,7 @@
 		<text name="tc_logbook_grewChip" text="Îmbunătățiți abilitățile" />
 		<text name="tc_job_missedNotification" text="Sarcină eșuată: %s pe Câmpul %s nu a fost finalizată până la termenul limită." />
 		<text name="tc_job_landSoldNotice" text="Sarcină anulată: %s pe Câmpul %s. %s a cumpărat terenul, deci lucrarea nu mai este dorită. Nu se pierde nimic de nicio parte." />
+		<text name="tc_job_landLeasedNotice" text="Lucrare anulată: %s pe câmpul %s. %s a arendat terenul, așa că lucrarea nu mai este necesară. Nimeni nu pierde nimic." />
 		<text name="tc_job_movedOnNotice" text="Sarcină anulată: %s pe Câmpul %s. Cultura a crescut dincolo de momentul în care lucrarea mai putea fi făcută. Nu se pierde nimic de nicio parte." />
 		<text name="tc_dispatch_noVehicleReady" text="Niciunul dintre echipamentele alocate nu poate fi condus de către lucrător (este liber și poate face această sarcină?)." />
 		<text name="tc_dispatch_failedNotification" text="Nu s-a putut expedia %s pe Câmpul %s: %s" />
@@ -579,6 +583,10 @@
 		<text name="finance_tcCallOffFee" text="Taxe de anulare" />
 		<text name="tc_moneyType_overheads" text="Cheltuieli generale de afaceri" />
 		<text name="finance_tcOverheads" text="Cheltuieli generale de afaceri" />
+		<text name="tc_moneyType_landRent" text="Arendă teren" />
+		<text name="finance_tcLandRent" text="Arendă teren" />
+		<text name="tc_moneyType_lettingIncome" text="Arendă de la arendași" />
+		<text name="finance_tcLettingIncome" text="Arendă de la arendași" />
 		<text name="tc_moneyType_claims" text="Cereri de despăgubire" />
 		<text name="finance_tcClaims" text="Cereri de despăgubire" />
 		<text name="tc_moneyType_legal" text="Onorarii juridice" />
@@ -1947,6 +1955,116 @@
 		<text name="tc_favour_earningsNote" text="O favoare este facturată la prețul de listă al piesei și nimic pentru lucrare: ceea ce câștigă este bunăvoința fermierului. Montezi o piesă mai ieftină și păstrezi diferența." />
 		<text name="tc_yard_mapSet" text="Setează ca curte fermier" />
 		<text name="tc_yard_mapUnset" text="Desetează ca curte fermier" />
+		<text name="tc_lease_title" text="Arendează teren" />
+		<text name="tc_lease_manageTitle" text="Gestionează arenda" />
+		<text name="tc_lease_mapLease" text="Arendează de la %s" />
+		<text name="tc_lease_landlord" text="Proprietar" />
+		<text name="tc_lease_leasedBy" text="Arendat de" />
+		<text name="tc_lease_area" text="Suprafață" />
+		<text name="tc_lease_price" text="Preț de cumpărare" />
+		<text name="tc_lease_term" text="Durată" />
+		<text name="tc_lease_rent" text="Arendă" />
+		<text name="tc_lease_total" text="Arendă pe toată durata" />
+		<text name="tc_lease_lastMonth" text="Ultima lună" />
+		<text name="tc_lease_endFee" text="Cost pentru încheiere acum" />
+		<text name="tc_lease_renewal" text="Reînnoire" />
+		<text name="tc_lease_renewTerm" text="Reînnoiește pentru" />
+		<text name="tc_lease_renewRent" text="Arendă după reînnoire" />
+		<text name="tc_lease_renewFrom" text="Din %s" />
+		<text name="tc_lease_renewedUntil" text="Reînnoit până în %s" />
+		<text name="tc_lease_years_1" text="1 an" />
+		<text name="tc_lease_years_3" text="3 ani" />
+		<text name="tc_lease_years_5" text="5 ani" />
+		<text name="tc_lease_heading" text="Câmpul %s" />
+		<text name="tc_lease_note" text="Pe terenul arendat nu se poate construi. Prima lună se plătește la semnare, apoi fiecare lună la începutul ei." />
+		<text name="tc_lease_signButton" text="Semnează contractul" />
+		<text name="tc_lease_renewButton" text="Reînnoiește" />
+		<text name="tc_lease_buyButton" text="Cumpără terenul" />
+		<text name="tc_lease_endButton" text="Încheie arenda" />
+		<text name="tc_lease_renewConfirm" text="Reînnoiești arenda până la sfârșitul lunii %s, cu %s pe lună?" />
+		<text name="tc_lease_buyConfirm" text="Cumperi acest teren cu %s? Arenda se încheie și nu mai ai nimic de plătit." />
+		<text name="tc_lease_endConfirm" text="Închei arenda acum pentru %s? Terenul se întoarce așa cum este, cu tot cu recoltă." />
+		<text name="tc_lease_done_lease" text="Contract semnat: poți lucra terenul." />
+		<text name="tc_lease_done_renew" text="Arendă reînnoită." />
+		<text name="tc_lease_done_buy" text="Teren cumpărat: acum este al tău." />
+		<text name="tc_lease_done_end" text="Arendă încheiată: terenul s-a întors la proprietar." />
+		<text name="tc_lease_problem_noPermission" text="Doar un administrator al fermei poate face asta." />
+		<text name="tc_lease_problem_noCompany" text="Ai nevoie de o companie înainte ca un fermier să-ți arendeze teren." />
+		<text name="tc_lease_problem_off" text="Arendele noi sunt oprite în setări." />
+		<text name="tc_lease_problem_owned" text="Terenul are deja un proprietar sau un arendaș." />
+		<text name="tc_lease_problem_noLandlord" text="Niciun fermier nu deține acest teren." />
+		<text name="tc_lease_problem_relationship" text="Fermierul nu are o părere destul de bună despre tine ca să-ți arendeze teren. Relația trebuie să fie cel puțin neutră." />
+		<text name="tc_lease_problem_buildings" text="Pe acest teren sunt clădiri, așa că nu poate fi arendat." />
+		<text name="tc_lease_problem_inUse" text="Aici se întâmplă ceva: o lucrare acceptată, un eveniment sau cineva la lucru. Încearcă din nou când se termină." />
+		<text name="tc_lease_problem_cantAfford" text="Nu îți permiți asta." />
+		<text name="tc_lease_problem_notLeased" text="Nu mai arendezi acest teren." />
+		<text name="tc_lease_problem_cantRenew" text="Această arendă nu poate fi reînnoită acum." />
+		<text name="tc_lease_problem_badTerm" text="Această durată nu poate fi aleasă." />
+		<text name="tc_lease_endingTitle" text="Arenda ta se apropie de final" />
+		<text name="tc_lease_endingBody" text="Arenda ta pe terenul meu (câmpul %s) ține până la sfârșitul lunii %s, anul %s. Apoi terenul se întoarce la mine așa cum este, cu tot cu recoltă." />
+		<text name="tc_lease_endedNotice" text="Arenda ta pe câmpul %s s-a încheiat, iar terenul s-a întors la proprietar." />
+		<text name="tc_lease_owed" text="Arendă restantă" />
+		<text name="tc_lease_late_1" text="1 lună întârziere" />
+		<text name="tc_lease_late_2" text="2 luni întârziere" />
+		<text name="tc_lease_paidUp" text="La zi" />
+		<text name="tc_lease_renewRefused" text="Refuzată (relație)" />
+		<text name="tc_lease_renewOwing" text="Refuzată (restanță)" />
+		<text name="tc_lease_payButton" text="Plătește acum" />
+		<text name="tc_lease_letGoButton" text="Las-o să expire" />
+		<text name="tc_lease_done_pay" text="Arendă plătită: ești la zi." />
+		<text name="tc_lease_problem_owing" text="Ai arendă restantă pentru acest teren. Plătește-o întâi." />
+		<text name="tc_lease_renewBody" text="Arenda ta pe terenul meu (câmpul %s) ține până la sfârșitul lunii %s, anul %s. O reînnoiesc cu plăcere pe aceeași durată (%s) pentru %s pe lună. Altfel terenul se întoarce la mine așa cum este, cu tot cu recoltă." />
+		<text name="tc_lease_refusedBody" text="Arenda ta pe terenul meu (câmpul %s) ține până la sfârșitul lunii %s, anul %s, și așa cum stau lucrurile între noi nu o voi reînnoi. Îndreaptă asta până atunci și mă mai gândesc. Altfel terenul se întoarce la mine așa cum este, cu tot cu recoltă." />
+		<text name="tc_lease_arrearsTitle" text="Arenda întârzie" />
+		<text name="tc_lease_arrearsBody" text="Arenda pe luna aceasta pentru câmpul %s nu a ajuns. Îmi datorezi %s. O iau imediat ce ai banii, iar dacă e curând, nu-i nicio problemă." />
+		<text name="tc_lease_arrearsBodyWarning" text="Sunt deja două luni la rând fără arendă pentru câmpul %s și nu-mi place deloc. Îmi datorezi %s. Încă o lună și îmi iau terenul înapoi." />
+		<text name="tc_lease_takenBackTitle" text="Mi-am luat terenul înapoi" />
+		<text name="tc_lease_takenBackBody" text="Trei luni fără arendă sunt de ajuns. Am luat înapoi câmpul %s așa cum este și ți s-au încasat cei %s pe care îi datorai." />
+		<text name="tc_firstRefusal_title" text="Drept de preempțiune pe terenul arendat" />
+		<text name="tc_firstRefusal_body" text="Vând terenul pe care îl arendezi de la mine (câmpul %s). Îl poți lua cu %s înaintea tuturor. Dacă refuzi sau nu răspunzi timp de o lună, noul proprietar va fi %s. Arenda ta ar continua în aceleași condiții." />
+		<text name="tc_fieldSold_body_leased" text="%s a vândut %s. Noul proprietar: %s. Terenul este arendat, iar arenda continuă în aceleași condiții." />
+		<text name="tc_fieldSold_body_tenant" text="%s a vândut %s. Noul proprietar, care îl avea deja în arendă: %s." />
+		<text name="tc_landOffer_eventName" text="Un fermier oferă un câmp" />
+		<text name="tc_landOffer_title" text="Un câmp de arendat" />
+		<text name="tc_landOffer_body_cuttingBack" text="O las puțin mai ușor, iar câmpul %s e mai mult decât îmi trebuie. L-ai lua tu? Ți-l dau cu %s pe lună, mai puțin decât cer de obicei." />
+		<text name="tc_landOffer_body_shortOfHelp" text="Anul acesta nu găsesc destul ajutor, iar câmpul %s stă degeaba. L-ai lua tu? Ți-l dau cu %s pe lună, mai puțin decât cer de obicei." />
+		<text name="tc_landOffer_body_unwell" text="Nu am fost bine cu sănătatea și nu mai fac față cu câmpul %s. L-ai lua tu? Ți-l dau cu %s pe lună, mai puțin decât cer de obicei." />
+		<text name="tc_landOffer_acceptButton" text="Acceptă" />
+		<text name="tc_letting_mapLet" text="Dă terenul în arendă" />
+		<text name="tc_letting_manageTitle" text="Gestionează terenul dat" />
+		<text name="tc_letting_farmer" text="Fermier" />
+		<text name="tc_letting_tenant" text="Arendaș" />
+		<text name="tc_letting_asking" text="Arenda cerută (% din cea uzuală)" />
+		<text name="tc_letting_note" text="Arendașul lucrează terenul ca pe al lui și primește recolta de acum. Tu o primești pe a lui când terenul se întoarce. Răspunsurile vin în cursul lunii următoare, de obicei mai multe dacă ceri mai puțin." />
+		<text name="tc_letting_precisionFarming" text="Harta solului din Precision Farming pentru acest teren se pierde când îl dai în arendă, iar cea a recoltei atunci și când se întoarce." />
+		<text name="tc_letting_returnNote" text="La final terenul se întoarce așa cum este, cu tot cu recoltă. Dacă se întâmplă ceva acolo, se întoarce după aceea." />
+		<text name="tc_letting_advertButton" text="Dă anunț" />
+		<text name="tc_letting_endButton" text="Încheie contractul" />
+		<text name="tc_letting_withdrawConfirm" text="Oferi acest teren pentru %s pe lună. Retragi anunțul?" />
+		<text name="tc_letting_acceptConfirm" text="Dai acest teren în arendă? Arendaș: %s, durată: %s, arendă: %s pe lună. Se predă așa cum este, cu tot cu recoltă." />
+		<text name="tc_letting_endConfirm" text="Închei acest contract acum pentru %s? Arendașului nu îi va plăcea. Terenul se întoarce așa cum este, cu tot cu recoltă, imediat ce nu se mai întâmplă nimic acolo." />
+		<text name="tc_letting_chipLet" text="Dat în arendă" />
+		<text name="tc_letting_chipAdvert" text="De arendat" />
+		<text name="tc_letting_returning" text="Când se eliberează" />
+		<text name="tc_letting_replyTitle" text="Aș vrea să arendez terenul tău" />
+		<text name="tc_letting_replyBody" text="Am văzut că dai teren în arendă (câmpul %s). Îl iau pentru %s, cu %s pe lună, cât ceri." />
+		<text name="tc_letting_noReplyTitle" text="Nimeni nu vrea terenul tău" />
+		<text name="tc_letting_noReplyBody" text="Anunțul tău pentru câmpul %s a stat o lună fără răspuns și s-a încheiat. Dacă ceri mai puțin, poate răspund mai mulți fermieri." />
+		<text name="tc_letting_endingTitle" text="Arenda pe terenul tău se apropie de final" />
+		<text name="tc_letting_renewBody" text="Arenda mea pe terenul tău (câmpul %s) ține până la sfârșitul lunii %s, anul %s. Aș vrea să îl păstrez pe aceeași durată (%s) pentru %s pe lună. Altfel se întoarce la tine așa cum este, cu tot cu recoltă." />
+		<text name="tc_letting_leavingBody" text="Arenda mea pe terenul tău (câmpul %s) ține până la sfârșitul lunii %s, anul %s, și nu o voi reînnoi. Apoi terenul se întoarce la tine așa cum este, cu tot cu recoltă." />
+		<text name="tc_letting_returnedNotice" text="Arenda pe câmpul %s s-a încheiat, iar terenul e din nou al tău de lucrat." />
+		<text name="tc_letting_heldNotice" text="Arenda pe câmpul %s s-a încheiat, dar încă se întâmplă ceva acolo. Terenul se întoarce la tine după aceea, iar până atunci primești arenda." />
+		<text name="tc_letting_done_advertise" text="Anunț dat: răspunsurile vin în căsuța ta în cursul lunii următoare." />
+		<text name="tc_letting_done_withdraw" text="Anunț retras." />
+		<text name="tc_letting_done_accept" text="Teren dat în arendă: prima lună este plătită." />
+		<text name="tc_letting_done_end" text="Contract încheiat: terenul se întoarce imediat ce e liber." />
+		<text name="tc_letting_problem_notOwned" text="Terenul nu este al tău sau este deja dat în arendă." />
+		<text name="tc_letting_problem_leased" text="Tu însuți arendezi acest teren, așa că nu îl poți da mai departe." />
+		<text name="tc_letting_problem_noField" text="Nu există niciun câmp pe acest teren." />
+		<text name="tc_letting_problem_buildings" text="Ai clădiri sau alte obiecte pe acest teren, așa că nu poate fi dat în arendă." />
+		<text name="tc_letting_problem_gone" text="Această ofertă nu mai este valabilă." />
+		<text name="tc_letting_problem_notLet" text="Acest teren nu mai este dat în arendă." />
 		<text name="tc_claims_cause_tampering" text="Piese luate sau schimbate în timp ce era la reparat" />
 		<text name="tc_drivers_customerVehicle" text="%s este o mașină a clientului la reparat, deci ajutoarele AI, AutoDrive, Courseplay și Follow Me nu o pot conduce." />
 		<text name="tc_drivers_customerVehicleDialog" text="Aceasta este o mașină a clientului la reparat, deci ajutoarele AI, AutoDrive, Courseplay și Follow Me nu o pot conduce." />
@@ -2198,6 +2316,8 @@
 		<text name="tc_finances_status_pursuing" text="În curs de desfășurare" />
 		<text name="tc_finances_noInvoices" text="Nicio factură neplătită." />
 		<text name="tc_finances_noInvoiceHistory" text="Nicio factură plătită sau radiată în ultimii doi ani." />
+		<text name="tc_finances_viewLeases" text="Terenuri arendate" />
+		<text name="tc_finances_noLeases" text="Nu arendezi niciun teren și nu dai niciunul în arendă." />
 		<text name="tc_finances_invoiceHeading" text="Factură" />
 		<text name="tc_finances_noInvoiceSelected" text="Lucrările finalizate sunt facturate aici până când clientul plătește." />
 		<text name="tc_finances_invoiceTitle" text="%s pe teren %s" />
@@ -3185,6 +3305,18 @@
 		<text name="tc_help_goodwill_4" text="Fiecare zi de întârziere costă bunăvoință și puțină încredere, cu un memento zilnic. După trei zile vine singur după el: pierzi toată bunăvoința, încrederea scade mult și plătești deranjul."/>
 		<text name="tc_help_goodwill_5_title" text="Împrumutarea unui utilaj"/>
 		<text name="tc_help_goodwill_5" text="Din când în când, un fermier cu care ai o relație bună sau excelentă îți cere împrumut unul dintre utilajele tale potrivit sezonului. Dacă îl împrumuți, lipsește o vreme: nu îl poți folosi sau vinde până nu se întoarce, cu o parte din combustibil consumat. În schimb câștigi bunăvoință și ceva mai multă încredere. Refuzul nu costă nimic."/>
+		<text name="tc_help_leasing_title" text="Arendarea terenului" />
+		<text name="tc_help_leasing_1" text="Un fermier cu care ai o relație cel puțin neutră îți va arenda terenul lui. Alege terenul pe harta din joc, alege Arendează de la în caseta lui, apoi 1, 3 sau 5 ani. Arenda este o parte din prețul terenului, mai mică dacă relația e bună sau excelentă, și fixă pe toată durata. Prima lună se plătește la semnare, apoi fiecare lună la începutul ei." />
+		<text name="tc_help_leasing_2_title" text="Lucrul pe el" />
+		<text name="tc_help_leasing_2" text="Terenul arendat se lucrează ca și cum ar fi al tău: angajații, ajutoarele și lucrările pe câmpurile proprii îl tratează așa, iar recolta este a ta. Nu îl poți vinde și nu poți construi pe el, și nu contează la cât poți împrumuta. Terenul cu clădiri nu poate fi arendat." />
+		<text name="tc_help_leasing_3_title" text="Când se încheie" />
+		<text name="tc_help_leasing_3" text="Cu două luni înainte de final, proprietarul îți scrie și îți propune să reînnoiești la arenda din acel moment, dacă relația voastră nu e mai rea decât neutră. Dacă nu reînnoiești, terenul se întoarce așa cum este, cu tot cu recoltă. Gestionează arenda, pe hartă sau în fila Finanțe, îți permite și să reînnoiești pe altă durată, să cumperi terenul la prețul lui sau să închei mai devreme pentru cel mult trei luni de arendă." />
+		<text name="tc_help_leasing_4_title" text="Când rămâi în urmă" />
+		<text name="tc_help_leasing_4" text="Arenda se ia doar dacă ai banii. Dacă nu, o datorezi și se ia imediat ce poți plăti. După două luni ratate la rând, fermierul are mai puțină încredere în tine. După trei, își ia terenul înapoi și îți încasează ce datorezi. Nu poți reînnoi cât timp ai restanțe. Dacă nu ratezi nicio lună pe toată durata, va avea o părere mai bună despre tine." />
+		<text name="tc_help_leasing_5_title" text="Oferte și vânzări" />
+		<text name="tc_help_leasing_5" text="Din când în când, un fermier cu care ai o relație bună sau excelentă îți oferă un câmp mai ieftin decât de obicei. Dacă proprietarul se hotărăște să vândă un teren pe care îl arendezi, îl poți cumpăra primul. Dacă nu o faci, arenda ta continuă cu noul proprietar." />
+		<text name="tc_help_leasing_6_title" text="Terenul tău dat în arendă" />
+		<text name="tc_help_leasing_6" text="Poți da în arendă unui fermier un teren al tău, dacă nu e nimic construit pe el. Alege-l pe harta din joc, alege Dă terenul în arendă, apoi durata și arenda. Fermierii din apropiere răspund în căsuța ta. Cel pe care îl accepți îți plătește în fiecare lună și lucrează terenul ca pe al lui, deci lucrările de acolo îți pot fi oferite ție. Între timp nu îl poți vinde, dar contează în continuare la cât poți împrumuta. Încheierea mai devreme costă până la trei luni de arendă." />
 		<text name="tc_help_farmerYards_title" text="Curțile fermierilor" />
 		<text name="tc_help_farmerYards_1" text="Fermele de pe hartă pe care niciun jucător nu le deține sunt curțile fermierilor, calculate din clădirile lor. În timpul zilei, un fermier stă în curtea sa. Grajdurile lor au animale, pe care le vezi când ești aproape de curte (setarea Afișează animalele fermierilor NPC le ascunde). Din când în când, un fermier îți cere să vinzi ce produc animalele lui: câțiva paleți care așteaptă în curte, de dus la un punct de vânzare pe propria ta platformă." />
 		<text name="tc_help_farmerYards_2_title" text="Stabilirea unei curți" />
@@ -3202,7 +3334,7 @@
 		<text name="tc_help_farmerMachines_3_title" text="Unde le veți vedea" />
 		<text name="tc_help_farmerMachines_3" text="Mașina unui fermier se defectează, necesită montarea unei piese, rămâne fără motorină sau vă este împrumutată pentru o lucrare în curtea sa. Cât timp una este plecată, nimeni altcineva nu o poate cere." />
 		<text name="tc_help_farmerMachines_5_title" text="La lucru pe propriile câmpuri" />
-		<text name="tc_help_farmerMachines_5" text="Ziua poți vedea un fermier care lucrează un câmp al său, de la semănat și erbicidat până la recoltat, câte unul pe rând. Încep cu ofertele pe care le-ai refuzat sau lăsat să expire, apoi fac alte lucrări care nu ți-au fost oferite. Recolta este a lor și nu poți urca în mașinile lor. Setarea Fermierii își lucrează câmpurile dezactivează acest lucru." />
+		<text name="tc_help_farmerMachines_5" text="Ziua poți vedea un fermier care lucrează un câmp al său, de la semănat și erbicidat până la cosit și recoltat, câte unul pe rând. Încep cu ofertele pe care le-ai refuzat sau lăsat să expire, apoi fac alte lucrări care nu ți-au fost oferite. Recolta este a lor, și iarba cosită, și nu poți urca în mașinile lor. Setarea Fermierii își lucrează câmpurile dezactivează acest lucru." />
 		<text name="tc_help_farmerMachines_4_title" text="Uzură și înlocuire"/>
 		<text name="tc_help_farmerMachines_4" text="Mașinile lor adună ore în lunile în care lucrează (tractoarele tot anul, combina la recoltat, utilajele de lucrat solul și de fân în sezonul lor) și îmbătrânesc în fiecare lună. Când o mașină e uzată, fermierul o înlocuiește cu una nouă sau second-hand, același model dacă l-ați ales dvs. Mașini arată orele și vechimea fiecăreia."/>
 		<text name="tc_help_yardJobs_title" text="Ajutând un fermier" />

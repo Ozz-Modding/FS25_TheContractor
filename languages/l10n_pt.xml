@@ -21,6 +21,8 @@
 		<text name="tc_toolTip_farmerRetirements" text="Ativado: de vez em quando, um agricultor se aposenta e uma nova pessoa assume sua exploração agrícola, com suas terras, pátio, máquinas e seus trabalhos disponíveis para ela, com metade do seu relacionamento com o antigo agricultor. Agricultores que você renomeou ou editou também podem se aposentar e são substituídos definitivamente. Desativado: os agricultores nunca se aposentam por conta própria." />
 		<text name="tc_setting_farmersWorkFields" text="Agricultores trabalham os seus campos" />
 		<text name="tc_toolTip_farmersWorkFields" text="Durante o dia, veja os agricultores da região a trabalhar os próprios campos, um de cada vez. Fazem o trabalho que recusou ou que não lhe foi oferecido. Desligue se o seu computador tiver dificuldades." />
+		<text name="tc_setting_landRent" text="Renda das terras arrendadas" />
+		<text name="tc_toolTip_landRent" text="Quanto os agricultores cobram por ano para lhe arrendar as suas terras, como parte do preço. Desligado impede novos contratos; os já assinados continuam." />
 		<text name="tc_setting_staffBreaks" text="Pausas da equipa" />
 		<text name="tc_toolTip_staffBreaks" text="Ativado: a equipa faz uma pausa de 15 minutos pela manhã, uma pausa de 30 minutos para o almoço e uma pausa de 15 minutos à tarde. Somente almoço: apenas o almoço. Desativado: nenhuma pausa. Uma pausa que não está em vigor nunca faz falta, portanto não afeta o moral. Uma pausa já em andamento continua a correr normalmente." />
 		<text name="tc_setting_staffBreaks_all" text="Ligado" />
@@ -166,6 +168,7 @@
 		<text name="tc_equipment_need_palletFlatbed" text="Um reboque plataforma (e um empilhador ou carregadora) para as paletes do agricultor no pátio" />
 		<text name="tc_equipment_need_animalTrailerTractor" text="Um trator para o reboque de gado do agricultor (espera carregado)" />
 		<text name="tc_equipment_need_diesel" text="Diesel do seu próprio stock, em qualquer veículo que o transporte (reboque de combustível, palete de tanque de diesel)" />
+		<text name="tc_equipment_need_impactWrench" text="Chave de impacto (Advanced Damage System)" />
 		<text name="tc_detail_age" text="Idade" />
 		<text name="tc_detail_workSpeed" text="Trabalho Velocidade" />
 		<text name="tc_detail_tiers" text="Tratores" />
@@ -349,7 +352,7 @@
 		<text name="tc_import_balanceAfter" text="Saldo final" />
 		<text name="tc_import_noMachines" text="Esta empresa não tem máquinas." />
 		<text name="tc_import_staysTitle" text="Fica para trás" />
-		<text name="tc_import_stays" text="As campanhas de publicidade não vêm com a empresa, por isso terá de comprar novas aqui. Também ficam para trás: trabalhos e faturas, o que os agricultores pensam de você, suprimentos (você recebe parte do valor), animais, terras e edifícios. O outro jogo salvo não é alterado." />
+		<text name="tc_import_stays" text="As campanhas de publicidade não vêm com a empresa, por isso terá de comprar novas aqui. Também ficam para trás: trabalhos e faturas, o que os agricultores pensam de você, suprimentos (você recebe parte do valor), animais, terras (também as arrendadas) e edifícios. O outro jogo salvo não é alterado." />
 		<text name="tc_import_status_ready" text="Pronta" />
 		<text name="tc_import_status_loadsMod" text="Carrega o mod" />
 		<text name="tc_import_status_needsReload" text="Recarregar o jogo" />
@@ -557,6 +560,7 @@
 		<text name="tc_logbook_grewChip" text="Aprimoramento de habilidade" />
 		<text name="tc_job_missedNotification" text="Trabalho falhou: %s no Campo %s não foi concluído dentro do prazo." />
 		<text name="tc_job_landSoldNotice" text="Trabalho cancelado: %s no Campo %s. %s comprou o terreno, portanto o trabalho não é mais necessário. Nenhuma das partes perdeu nada." />
+		<text name="tc_job_landLeasedNotice" text="Trabalho cancelado: %s no campo %s. %s arrendou a terra, por isso o trabalho já não é preciso. Ninguém perde nada." />
 		<text name="tc_job_movedOnNotice" text="Trabalho cancelado: %s no Campo %s. A cultura cresceu além do ponto em que o trabalho podia ser feito. Nenhuma das partes perdeu nada." />
 		<text name="tc_dispatch_noVehicleReady" text="Nenhum dos equipamentos alocados pode ser operado pelo trabalhador (está disponível e pode realizar este trabalho?)." />
 		<text name="tc_dispatch_failedNotification" text="Não foi possível despachar %s no Campo %s: %s" />
@@ -579,6 +583,10 @@
 		<text name="finance_tcCallOffFee" text="Taxas de cancelamento" />
 		<text name="tc_moneyType_overheads" text="Despesas gerais da empresa" />
 		<text name="finance_tcOverheads" text="Despesas gerais da empresa" />
+		<text name="tc_moneyType_landRent" text="Arrendamento de terras" />
+		<text name="finance_tcLandRent" text="Arrendamento de terras" />
+		<text name="tc_moneyType_lettingIncome" text="Rendas recebidas" />
+		<text name="finance_tcLettingIncome" text="Rendas recebidas" />
 		<text name="tc_moneyType_claims" text="Reclamações de indenização" />
 		<text name="finance_tcClaims" text="Reclamações de indenização" />
 		<text name="tc_moneyType_legal" text="Honorários advocatícios" />
@@ -1947,6 +1955,116 @@
 		<text name="tc_favour_earningsNote" text="Um favor é cobrado pelo preço de tabela da peça e nada pelo trabalho: o que ele ganha é a boa vontade do agricultor. Instale uma peça mais barata e você fica com a diferença." />
 		<text name="tc_yard_mapSet" text="Definir como pátio do agricultor" />
 		<text name="tc_yard_mapUnset" text="Desmarcar como pátio do agricultor" />
+		<text name="tc_lease_title" text="Arrendar terra" />
+		<text name="tc_lease_manageTitle" text="Gerir arrendamento" />
+		<text name="tc_lease_mapLease" text="Arrendar de %s" />
+		<text name="tc_lease_landlord" text="Proprietário" />
+		<text name="tc_lease_leasedBy" text="Arrendado por" />
+		<text name="tc_lease_area" text="Área" />
+		<text name="tc_lease_price" text="Preço de compra" />
+		<text name="tc_lease_term" text="Prazo" />
+		<text name="tc_lease_rent" text="Renda" />
+		<text name="tc_lease_total" text="Renda de todo o prazo" />
+		<text name="tc_lease_lastMonth" text="Último mês" />
+		<text name="tc_lease_endFee" text="Custo de terminar agora" />
+		<text name="tc_lease_renewal" text="Renovação" />
+		<text name="tc_lease_renewTerm" text="Renovar por" />
+		<text name="tc_lease_renewRent" text="Renda após renovar" />
+		<text name="tc_lease_renewFrom" text="A partir de %s" />
+		<text name="tc_lease_renewedUntil" text="Renovado até %s" />
+		<text name="tc_lease_years_1" text="1 ano" />
+		<text name="tc_lease_years_3" text="3 anos" />
+		<text name="tc_lease_years_5" text="5 anos" />
+		<text name="tc_lease_heading" text="Campo %s" />
+		<text name="tc_lease_note" text="Não se pode construir em terra arrendada. O primeiro mês é pago ao assinar e os restantes no início de cada mês." />
+		<text name="tc_lease_signButton" text="Assinar contrato" />
+		<text name="tc_lease_renewButton" text="Renovar" />
+		<text name="tc_lease_buyButton" text="Comprar terra" />
+		<text name="tc_lease_endButton" text="Terminar contrato" />
+		<text name="tc_lease_renewConfirm" text="Renovar este arrendamento até ao fim de %s, por %s por mês?" />
+		<text name="tc_lease_buyConfirm" text="Comprar esta terra por %s? O arrendamento termina e não há mais renda a pagar." />
+		<text name="tc_lease_endConfirm" text="Terminar este arrendamento agora por %s? A terra volta como está, com a colheita." />
+		<text name="tc_lease_done_lease" text="Contrato assinado: já pode trabalhar a terra." />
+		<text name="tc_lease_done_renew" text="Arrendamento renovado." />
+		<text name="tc_lease_done_buy" text="Terra comprada: agora é sua." />
+		<text name="tc_lease_done_end" text="Arrendamento terminado: a terra voltou ao proprietário." />
+		<text name="tc_lease_problem_noPermission" text="Só um gestor da quinta pode fazer isto." />
+		<text name="tc_lease_problem_noCompany" text="Precisa de uma empresa antes de um agricultor lhe arrendar terra." />
+		<text name="tc_lease_problem_off" text="Os novos arrendamentos estão desligados nas definições." />
+		<text name="tc_lease_problem_owned" text="Esta terra já tem dono ou arrendatário." />
+		<text name="tc_lease_problem_noLandlord" text="Nenhum agricultor tem esta terra." />
+		<text name="tc_lease_problem_relationship" text="O agricultor não tem boa opinião suficiente de si para lhe arrendar terra. A relação tem de ser pelo menos neutra." />
+		<text name="tc_lease_problem_buildings" text="Há edifícios nesta terra, por isso não pode ser arrendada." />
+		<text name="tc_lease_problem_inUse" text="Está a acontecer algo aqui: um trabalho aceite, um evento ou alguém a trabalhar. Tente de novo quando acabar." />
+		<text name="tc_lease_problem_cantAfford" text="Não tem dinheiro para isto." />
+		<text name="tc_lease_problem_notLeased" text="Já não arrenda esta terra." />
+		<text name="tc_lease_problem_cantRenew" text="Este arrendamento não pode ser renovado agora." />
+		<text name="tc_lease_problem_badTerm" text="Esse prazo não pode ser escolhido." />
+		<text name="tc_lease_endingTitle" text="O seu arrendamento está a acabar" />
+		<text name="tc_lease_endingBody" text="O seu arrendamento da minha terra (campo %s) dura até ao fim de %s, ano %s. Depois volta para mim como está, com a colheita." />
+		<text name="tc_lease_endedNotice" text="O seu arrendamento do campo %s terminou e a terra voltou ao proprietário." />
+		<text name="tc_lease_owed" text="Renda em dívida" />
+		<text name="tc_lease_late_1" text="1 mês em atraso" />
+		<text name="tc_lease_late_2" text="2 meses em atraso" />
+		<text name="tc_lease_paidUp" text="Em dia" />
+		<text name="tc_lease_renewRefused" text="Recusada (relação)" />
+		<text name="tc_lease_renewOwing" text="Recusada (renda em dívida)" />
+		<text name="tc_lease_payButton" text="Pagar agora" />
+		<text name="tc_lease_letGoButton" text="Deixar terminar" />
+		<text name="tc_lease_done_pay" text="Renda paga: está em dia." />
+		<text name="tc_lease_problem_owing" text="Tem renda em dívida nesta terra. Pague-a primeiro." />
+		<text name="tc_lease_renewBody" text="O seu arrendamento da minha terra (campo %s) dura até ao fim de %s, ano %s. Renovo-o com gosto pelo mesmo prazo (%s) por %s por mês. Caso contrário, volta para mim como está, com a colheita." />
+		<text name="tc_lease_refusedBody" text="O seu arrendamento da minha terra (campo %s) dura até ao fim de %s, ano %s, e como as coisas estão entre nós não o vou renovar. Resolva isso até lá e volto a pensar no assunto. Caso contrário, volta para mim como está, com a colheita." />
+		<text name="tc_lease_arrearsTitle" text="A renda está atrasada" />
+		<text name="tc_lease_arrearsBody" text="A renda deste mês do campo %s não chegou. Deve-me %s. Cobro-a assim que tiver o dinheiro, e se for em breve não há problema." />
+		<text name="tc_lease_arrearsBodyWarning" text="Já são dois meses seguidos sem a renda do campo %s, e não estou contente. Deve-me %s. Mais um mês e fico com a terra de volta." />
+		<text name="tc_lease_takenBackTitle" text="Fiquei com a minha terra de volta" />
+		<text name="tc_lease_takenBackBody" text="Três meses sem renda chegam. Fiquei com o campo %s de volta como está, e foram-lhe cobrados os %s que devia." />
+		<text name="tc_firstRefusal_title" text="Preferência na compra da terra arrendada" />
+		<text name="tc_firstRefusal_body" text="Vou vender a terra que me arrenda (campo %s). Pode ficar com ela por %s antes de qualquer outra pessoa. Se recusar, ou não responder durante um mês, vai para %s. O seu arrendamento continuaria nas mesmas condições." />
+		<text name="tc_fieldSold_body_leased" text="%s vendeu %s para %s. A terra está arrendada, e o arrendamento continua com o novo proprietário nas mesmas condições." />
+		<text name="tc_fieldSold_body_tenant" text="%s vendeu %s para %s, que já arrendava essa terra." />
+		<text name="tc_landOffer_eventName" text="Um agricultor oferece um campo" />
+		<text name="tc_landOffer_title" text="Um campo para arrendar" />
+		<text name="tc_landOffer_body_cuttingBack" text="Estou a reduzir um pouco o trabalho, e o campo %s é mais do que preciso. Quer ficar com ele? Deixo-lho por %s por mês, menos do que costumo pedir." />
+		<text name="tc_landOffer_body_shortOfHelp" text="Este ano não consigo a ajuda de que preciso, e o campo %s está a desperdiçar-se. Quer ficar com ele? Deixo-lho por %s por mês, menos do que costumo pedir." />
+		<text name="tc_landOffer_body_unwell" text="Não tenho andado bem de saúde, e não consigo tratar do campo %s. Quer ficar com ele? Deixo-lho por %s por mês, menos do que costumo pedir." />
+		<text name="tc_landOffer_acceptButton" text="Aceitar" />
+		<text name="tc_letting_mapLet" text="Dar de arrendamento" />
+		<text name="tc_letting_manageTitle" text="Gerir cedência" />
+		<text name="tc_letting_farmer" text="Agricultor" />
+		<text name="tc_letting_tenant" text="Arrendatário" />
+		<text name="tc_letting_asking" text="Renda pedida (% do habitual)" />
+		<text name="tc_letting_note" text="O arrendatário trabalha a terra como sua e fica com a colheita que lá está agora. O senhorio fica com a dele quando a terra voltar. As respostas chegam ao longo do próximo mês, em geral mais se pedir menos." />
+		<text name="tc_letting_precisionFarming" text="O mapa do solo do Precision Farming desta terra perde-se ao arrendá-la, e o de rendimento nessa altura e quando ela volta." />
+		<text name="tc_letting_returnNote" text="No fim, a terra volta como está, com a colheita. Se houver algo a decorrer, volta quando isso acabar." />
+		<text name="tc_letting_advertButton" text="Pôr anúncio" />
+		<text name="tc_letting_endButton" text="Terminar cedência" />
+		<text name="tc_letting_withdrawConfirm" text="Está a oferecer esta terra por %s por mês. Retirar o anúncio?" />
+		<text name="tc_letting_acceptConfirm" text="Arrendar esta terra a %s por %s, a %s por mês? É entregue como está, com a colheita." />
+		<text name="tc_letting_endConfirm" text="Terminar esta cedência agora por %s? O arrendatário não vai gostar. A terra volta como está, com a colheita, assim que não houver nada a decorrer." />
+		<text name="tc_letting_chipLet" text="Arrendada" />
+		<text name="tc_letting_chipAdvert" text="Em oferta" />
+		<text name="tc_letting_returning" text="Quando ficar livre" />
+		<text name="tc_letting_replyTitle" text="Tenho interesse na sua terra" />
+		<text name="tc_letting_replyBody" text="Vi que está a arrendar a sua terra (campo %s). Fico com ela por %s, pelos %s por mês que pede." />
+		<text name="tc_letting_noReplyTitle" text="Ninguém quer a sua terra" />
+		<text name="tc_letting_noReplyBody" text="O seu anúncio para o campo %s esteve um mês sem resposta e terminou. Se pedir menos, talvez respondam mais agricultores." />
+		<text name="tc_letting_endingTitle" text="O arrendamento da sua terra está a acabar" />
+		<text name="tc_letting_renewBody" text="O meu arrendamento da sua terra (campo %s) dura até ao fim de %s, ano %s. Gostava de ficar com ela pelo mesmo prazo (%s) por %s por mês. Caso contrário, volta para si como está, com a colheita." />
+		<text name="tc_letting_leavingBody" text="O meu arrendamento da sua terra (campo %s) dura até ao fim de %s, ano %s, e não o vou renovar. Depois volta para si como está, com a colheita." />
+		<text name="tc_letting_returnedNotice" text="A cedência do campo %s terminou, e pode voltar a trabalhar a terra." />
+		<text name="tc_letting_heldNotice" text="A cedência do campo %s terminou, mas ainda há algo a decorrer. A terra volta para si quando isso acabar, e a renda é paga até lá." />
+		<text name="tc_letting_done_advertise" text="Anúncio posto: as respostas chegam à sua caixa de entrada ao longo do próximo mês." />
+		<text name="tc_letting_done_withdraw" text="Anúncio retirado." />
+		<text name="tc_letting_done_accept" text="Terra arrendada: o primeiro mês está pago." />
+		<text name="tc_letting_done_end" text="Cedência terminada: a terra volta assim que ficar livre." />
+		<text name="tc_letting_problem_notOwned" text="Esta terra não é sua, ou já está arrendada." />
+		<text name="tc_letting_problem_leased" text="Esta terra é arrendada por si, por isso não a pode arrendar a outros." />
+		<text name="tc_letting_problem_noField" text="Não há nenhum campo nesta terra." />
+		<text name="tc_letting_problem_buildings" text="Tem edifícios ou outros objetos nesta terra, por isso não a pode arrendar." />
+		<text name="tc_letting_problem_gone" text="Esta oferta já não é válida." />
+		<text name="tc_letting_problem_notLet" text="Esta terra já não está arrendada." />
 		<text name="tc_claims_cause_tampering" text="Peças retiradas ou trocadas enquanto estava em reparo" />
 		<text name="tc_drivers_customerVehicle" text="%s é uma máquina de um cliente em reparo, portanto, os ajudantes de IA, AutoDrive, Courseplay e Follow Me não podem dirigi-la." />
 		<text name="tc_drivers_customerVehicleDialog" text="Esta é uma máquina de um cliente em reparo, portanto, os ajudantes de IA, AutoDrive, Courseplay e Follow Me não podem dirigi-la." />
@@ -2198,6 +2316,8 @@
 		<text name="tc_finances_status_pursuing" text="Em Cobrança" />
 		<text name="tc_finances_noInvoices" text="Sem faturas em aberto." />
 		<text name="tc_finances_noInvoiceHistory" text="Sem faturas pagas ou baixadas nos últimos dois anos." />
+		<text name="tc_finances_viewLeases" text="Terras arrendadas" />
+		<text name="tc_finances_noLeases" text="Não arrenda nenhuma terra, nem tem nenhuma arrendada a outros." />
 		<text name="tc_finances_invoiceHeading" text="Fatura" />
 		<text name="tc_finances_noInvoiceSelected" text="Os trabalhos concluídos são faturados aqui até que o cliente pague." />
 		<text name="tc_finances_invoiceTitle" text="%s em Campo %s" />
@@ -3185,6 +3305,18 @@
 		<text name="tc_help_goodwill_4" text="Cada dia de atraso custa boa vontade e alguma confiança, com um lembrete diário. Ao fim de três dias vêm buscá-la: perde toda a boa vontade, a confiança sofre muito e paga o incómodo."/>
 		<text name="tc_help_goodwill_5_title" text="Emprestar uma máquina"/>
 		<text name="tc_help_goodwill_5" text="De vez em quando, um agricultor com quem tem uma relação boa ou excelente pede emprestada uma das suas máquinas que se adequa à estação. Se a emprestar, fica fora durante algum tempo: não a pode usar nem vender até voltar, com parte do combustível gasto. Em troca recebe boa vontade e um pouco mais de confiança. Recusar não custa nada."/>
+		<text name="tc_help_leasing_title" text="Arrendar terras" />
+		<text name="tc_help_leasing_1" text="Um agricultor com quem tenha uma relação pelo menos neutra arrenda-lhe a sua terra. Escolha a terra no mapa do jogo, use Arrendar de na sua caixa e escolha 1, 3 ou 5 anos. A renda é uma parte do preço da terra, menor se a relação for boa ou excelente, e fixa durante todo o prazo. O primeiro mês é pago ao assinar e os restantes no início de cada mês." />
+		<text name="tc_help_leasing_2_title" text="Trabalhá-la" />
+		<text name="tc_help_leasing_2" text="A terra arrendada trabalha-se como se fosse sua: o pessoal, os ajudantes e os trabalhos em campos próprios tratam-na assim, e a colheita é sua. Não a pode vender nem construir nela, e não conta para quanto pode pedir emprestado. Terra com edifícios não pode ser arrendada." />
+		<text name="tc_help_leasing_3_title" text="Quando termina" />
+		<text name="tc_help_leasing_3" text="Dois meses antes do fim, o proprietário escreve-lhe e propõe renovar pela renda desse momento, a não ser que a vossa relação seja pior do que neutra. Se não renovar, a terra volta como está, com a colheita. Gerir arrendamento, no mapa ou no separador Finanças, também permite renovar por outro prazo, comprar a terra pelo seu preço ou terminar mais cedo por, no máximo, três meses de renda." />
+		<text name="tc_help_leasing_4_title" text="Rendas em atraso" />
+		<text name="tc_help_leasing_4" text="A renda só é cobrada se tiver o dinheiro. Se não tiver, fica em dívida e é cobrada assim que puder pagar. Se falhar dois meses seguidos, o agricultor confia menos em si. Se falhar três, fica com a terra de volta e cobra-lhe o que deve. Não pode renovar enquanto dever renda. Se não falhar nenhum mês durante todo o prazo, terá melhor opinião de si." />
+		<text name="tc_help_leasing_5_title" text="Ofertas e vendas" />
+		<text name="tc_help_leasing_5" text="De vez em quando, um agricultor com quem tem uma relação boa ou excelente oferece-lhe um campo por menos do que é habitual. Se o seu proprietário decidir vender terra que arrenda, pode comprá-la primeiro. Se não o fizer, o arrendamento continua com o novo proprietário." />
+		<text name="tc_help_leasing_6_title" text="Arrendar a sua própria terra" />
+		<text name="tc_help_leasing_6" text="Pode arrendar terra sua a um agricultor, se não houver nada construído nela. Escolha-a no mapa do jogo, use Dar de arrendamento e escolha o prazo e a renda. Os agricultores próximos respondem na sua caixa de entrada. Quem aceitar paga-lhe todos os meses e trabalha a terra como sua, por isso os trabalhos lá podem ser-lhe oferecidos. Entretanto não a pode vender, mas continua a contar para quanto pode pedir emprestado. Terminar mais cedo custa até três meses de renda." />
 		<text name="tc_help_farmerYards_title" text="Quintais dos agricultores" />
 		<text name="tc_help_farmerYards_1" text="Explorações agrícolas no mapa que nenhum jogador possui são quintais de agricultores, delimitados a partir de seus edifícios. Durante o dia, um agricultor fica parado em seu pátio. Os seus estábulos têm animais, que vê quando está perto da quinta (a definição Mostrar animais dos agricultores NPC desliga-os). De vez em quando um agricultor pede-te para venderes o que os seus animais produzem: algumas paletes à espera no pátio, para levar a um ponto de venda no teu próprio reboque plataforma." />
 		<text name="tc_help_farmerYards_2_title" text="Definindo um pátio" />
@@ -3202,7 +3334,7 @@
 		<text name="tc_help_farmerMachines_3_title" text="Onde você as encontrará" />
 		<text name="tc_help_farmerMachines_3" text="A máquina de um agricultor quebra, precisa de uma peça instalada, fica sem diesel ou é emprestada a você para um trabalho em sua propriedade. Enquanto uma estiver em uso, ninguém mais poderá solicitá-la." />
 		<text name="tc_help_farmerMachines_5_title" text="A trabalhar os próprios campos" />
-		<text name="tc_help_farmerMachines_5" text="Durante o dia pode ver um agricultor a trabalhar um campo seu, da sementeira e pulverização à colheita, um de cada vez. Começam pelas ofertas que recusou ou deixou expirar e depois fazem outros trabalhos que não lhe foram oferecidos. A colheita é deles, e não pode entrar nas máquinas deles. A definição Agricultores trabalham os seus campos desliga isto." />
+		<text name="tc_help_farmerMachines_5" text="Durante o dia pode ver um agricultor a trabalhar um campo seu, da sementeira e pulverização ao corte da erva e à colheita, um de cada vez. Começam pelas ofertas que recusou ou deixou expirar e depois fazem outros trabalhos que não lhe foram oferecidos. A colheita é deles, a erva cortada também, e não pode entrar nas máquinas deles. A definição Agricultores trabalham os seus campos desliga isto." />
 		<text name="tc_help_farmerMachines_4_title" text="Desgaste e substituição"/>
 		<text name="tc_help_farmerMachines_4" text="As suas máquinas acumulam horas nos meses em que trabalham (os tratores todo o ano, a ceifeira na colheita, as de mobilização e de forragem na sua época) e envelhecem todos os meses. Quando uma máquina está gasta, o agricultor substitui-a por uma nova ou usada, do mesmo modelo se foi você a escolhê-lo. Máquinas mostra as horas e a idade de cada uma."/>
 		<text name="tc_help_yardJobs_title" text="Ajudando um agricultor" />

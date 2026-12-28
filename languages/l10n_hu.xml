@@ -21,6 +21,8 @@
 		<text name="tc_toolTip_farmerRetirements" text="Be: időnként egy gazda nyugdíjba vonul, és egy új személy veszi át a gazdaságát, a földjével, udvarával, gépeivel és a nyitott álláslehetőségeivel együtt, fele arányban a régi gazdával. Az átnevezett vagy szerkesztett gazdák is nyugdíjba vonulhatnak, és végleg lecserélik őket. Ki: a gazdák soha nem mennek nyugdíjba egyedül." />
 		<text name="tc_setting_farmersWorkFields" text="A gazdák a földjeiken dolgoznak" />
 		<text name="tc_toolTip_farmersWorkFields" text="Nappal láthatod, ahogy a környék gazdái a saját földjeiken dolgoznak, egyszerre csak egy. Azt a munkát végzik el, amit visszautasítottál, vagy amit nem ajánlottak fel neked. Kapcsold ki, ha a géped nehezen bírja." />
+		<text name="tc_setting_landRent" text="Bérelt föld díja" />
+		<text name="tc_toolTip_landRent" text="Mennyit kérnek évente a gazdák a földjük bérbeadásáért, a föld árának arányában. A Ki leállítja az új bérleteket; a már aláírtak folytatódnak." />
 		<text name="tc_setting_staffBreaks" text="Személyzeti szünetek" />
 		<text name="tc_toolTip_staffBreaks" text="Be: a személyzet 15 perces délelőtti, 30 perces ebéd- és 15 perces délutáni szünetet tart. Csak ebéd: csak az ebéd. Ki: egyáltalán nincsenek szünetek. A szünet, ami nincs, soha nem marad ki, így nem kerül morálba. Egy már folyamatban lévő szünet is lejár." />
 		<text name="tc_setting_staffBreaks_all" text="Be" />
@@ -166,6 +168,7 @@
 		<text name="tc_equipment_need_palletFlatbed" text="Platós pótkocsi (és targonca vagy rakodó) a gazda udvarán váró raklapokhoz" />
 		<text name="tc_equipment_need_animalTrailerTractor" text="Egy traktor a gazda állatszállító pótkocsijához (megrakva vár)" />
 		<text name="tc_equipment_need_diesel" text="Dízel saját készletből, bármiben, ami szállítja (üzemanyag-utánfutó, dízeltartály raklap)" />
+		<text name="tc_equipment_need_impactWrench" text="Ütvecsavarozó (Advanced Damage System)" />
 		<text name="tc_detail_age" text="Kor" />
 		<text name="tc_detail_workSpeed" text="Munkasebesség" />
 		<text name="tc_detail_tiers" text="Traktorok" />
@@ -349,7 +352,7 @@
 		<text name="tc_import_balanceAfter" text="Egyenleg utána" />
 		<text name="tc_import_noMachines" text="Ennek a cégnek nincsenek gépei." />
 		<text name="tc_import_staysTitle" text="Ott marad" />
-		<text name="tc_import_stays" text="A reklámkampányok nem jönnek a céggel, ezért itt újakat kell venned. Ott maradnak még: a munkák és számlák, a gazdák véleménye rólad, a készletek (az értékük egy részét megkapod), az állatok, a földek és az épületek. A másik mentés nem változik." />
+		<text name="tc_import_stays" text="A reklámkampányok nem jönnek a céggel, ezért itt újakat kell venned. Ott maradnak még: a munkák és számlák, a gazdák véleménye rólad, a készletek (az értékük egy részét megkapod), az állatok, a földek (a béreltek is) és az épületek. A másik mentés nem változik." />
 		<text name="tc_import_status_ready" text="Kész" />
 		<text name="tc_import_status_loadsMod" text="Betölti a modot" />
 		<text name="tc_import_status_needsReload" text="Újra kell tölteni" />
@@ -557,6 +560,7 @@
 		<text name="tc_logbook_grewChip" text="Képességfejlesztés" />
 		<text name="tc_job_missedNotification" text="Sikertelen munka: %s a %s terepen nem készült el határidőre." />
 		<text name="tc_job_landSoldNotice" text="A munkás lemondta a következő feladatot: %s a %s mezőn. %s megvette a földet, így a munkára már nincs szükség. Semmi sem veszett el egyik oldalon sem." />
+		<text name="tc_job_landLeasedNotice" text="Munka lemondva: %s, %s. föld. Új bérlő: %s, ezért a munkára már nincs szükség. Senki sem veszít semmit." />
 		<text name="tc_job_movedOnNotice" text="Feladat lemondva: %s a %s mezőn. A növény túlnőtt azon a fázison, amikor a munkát el lehetett végezni. Semmi sem veszett el egyik oldalon sem." />
 		<text name="tc_dispatch_noVehicleReady" text="A kiosztott berendezések egyikét sem tudja a munkás vezetni (szabad-e, és el tudja-e végezni ezt a munkát?)." />
 		<text name="tc_dispatch_failedNotification" text="Nem sikerült a %s-t a %s mezőn indítani: %s" />
@@ -579,6 +583,10 @@
 		<text name="finance_tcCallOffFee" text="Lemondási díjak" />
 		<text name="tc_moneyType_overheads" text="Üzleti általános költségek" />
 		<text name="finance_tcOverheads" text="Üzleti általános költségek" />
+		<text name="tc_moneyType_landRent" text="Földbérlet díja" />
+		<text name="finance_tcLandRent" text="Földbérlet díja" />
+		<text name="tc_moneyType_lettingIncome" text="Bérleti díj bérlőktől" />
+		<text name="finance_tcLettingIncome" text="Bérleti díj bérlőktől" />
 		<text name="tc_moneyType_claims" text="Kártérítési igények" />
 		<text name="finance_tcClaims" text="Kártérítési igények" />
 		<text name="tc_moneyType_legal" text="Jogi díjak" />
@@ -1947,6 +1955,116 @@
 		<text name="tc_favour_earningsNote" text="A szívességért az alkatrész listaárát számlázzák ki, a munkáért semmit: amit keres, az a gazda jóindulata. Szerelj be egy olcsóbb alkatrészt, és a különbözetet megtartod." />
 		<text name="tc_yard_mapSet" text="Beállítás gazda udvaraként" />
 		<text name="tc_yard_mapUnset" text="Kikapcsolás gazda udvaraként" />
+		<text name="tc_lease_title" text="Föld bérlése" />
+		<text name="tc_lease_manageTitle" text="Bérlet kezelése" />
+		<text name="tc_lease_mapLease" text="Bérlés tőle: %s" />
+		<text name="tc_lease_landlord" text="Bérbeadó" />
+		<text name="tc_lease_leasedBy" text="Bérlő" />
+		<text name="tc_lease_area" text="Terület" />
+		<text name="tc_lease_price" text="Vételár" />
+		<text name="tc_lease_term" text="Időtartam" />
+		<text name="tc_lease_rent" text="Bérleti díj" />
+		<text name="tc_lease_total" text="Díj a teljes időre" />
+		<text name="tc_lease_lastMonth" text="Utolsó hónap" />
+		<text name="tc_lease_endFee" text="Azonnali lezárás díja" />
+		<text name="tc_lease_renewal" text="Megújítás" />
+		<text name="tc_lease_renewTerm" text="Megújítás ennyivel" />
+		<text name="tc_lease_renewRent" text="Díj a megújítás után" />
+		<text name="tc_lease_renewFrom" text="Ettől: %s" />
+		<text name="tc_lease_renewedUntil" text="Megújítva eddig: %s" />
+		<text name="tc_lease_years_1" text="1 év" />
+		<text name="tc_lease_years_3" text="3 év" />
+		<text name="tc_lease_years_5" text="5 év" />
+		<text name="tc_lease_heading" text="Föld: %s" />
+		<text name="tc_lease_note" text="Bérelt földre nem lehet építeni. Az első havi díjat aláíráskor fizeted, utána minden hónap elején." />
+		<text name="tc_lease_signButton" text="Aláírás" />
+		<text name="tc_lease_renewButton" text="Megújítás" />
+		<text name="tc_lease_buyButton" text="Föld megvétele" />
+		<text name="tc_lease_endButton" text="Bérlet lezárása" />
+		<text name="tc_lease_renewConfirm" text="Megújítod ezt a bérletet (utolsó hónap: %s) havi %s díjért?" />
+		<text name="tc_lease_buyConfirm" text="Megveszed ezt a földet ennyiért: %s? A bérlet véget ér, és nincs több díj." />
+		<text name="tc_lease_endConfirm" text="Lezárod most a bérletet ennyiért: %s? A föld úgy megy vissza, ahogy van, terménnyel együtt." />
+		<text name="tc_lease_done_lease" text="Bérlet aláírva: művelheted a földet." />
+		<text name="tc_lease_done_renew" text="Bérlet megújítva." />
+		<text name="tc_lease_done_buy" text="Föld megvéve: mostantól a tiéd." />
+		<text name="tc_lease_done_end" text="A bérlet véget ért: a föld visszakerült a tulajdonosához." />
+		<text name="tc_lease_problem_noPermission" text="Ezt csak a farm vezetője teheti meg." />
+		<text name="tc_lease_problem_noCompany" text="Cég kell ahhoz, hogy egy gazda földet adjon neked bérbe." />
+		<text name="tc_lease_problem_off" text="Az új bérletek ki vannak kapcsolva a beállításokban." />
+		<text name="tc_lease_problem_owned" text="Ennek a földnek már van tulajdonosa vagy bérlője." />
+		<text name="tc_lease_problem_noLandlord" text="Ez a föld egyik gazdáé sem." />
+		<text name="tc_lease_problem_relationship" text="A gazda nincs rólad elég jó véleménnyel, hogy földet adjon bérbe. A kapcsolatotok legalább semleges kell legyen." />
+		<text name="tc_lease_problem_buildings" text="Épületek állnak ezen a földön, ezért nem bérelhető." />
+		<text name="tc_lease_problem_inUse" text="Itt épp történik valami: egy elvállalt munka, egy esemény vagy valaki dolgozik. Próbáld újra, ha vége." />
+		<text name="tc_lease_problem_cantAfford" text="Ezt nem engedheted meg magadnak." />
+		<text name="tc_lease_problem_notLeased" text="Már nem béreled ezt a földet." />
+		<text name="tc_lease_problem_cantRenew" text="Ez a bérlet most nem újítható meg." />
+		<text name="tc_lease_problem_badTerm" text="Ilyen időtartam nem választható." />
+		<text name="tc_lease_endingTitle" text="Lejár a bérleted" />
+		<text name="tc_lease_endingBody" text="Hamarosan lejár a földem bérlete (%s. föld). Utolsó hónap: %s, %s. év. Utána úgy kapom vissza, ahogy van, terménnyel együtt." />
+		<text name="tc_lease_endedNotice" text="A bérleted (%s. föld) véget ért, és a föld visszakerült a tulajdonosához." />
+		<text name="tc_lease_owed" text="Hátralék" />
+		<text name="tc_lease_late_1" text="1 hónap késés" />
+		<text name="tc_lease_late_2" text="2 hónap késés" />
+		<text name="tc_lease_paidUp" text="Rendezve" />
+		<text name="tc_lease_renewRefused" text="Elutasítva (kapcsolat)" />
+		<text name="tc_lease_renewOwing" text="Elutasítva (hátralék)" />
+		<text name="tc_lease_payButton" text="Fizetés most" />
+		<text name="tc_lease_letGoButton" text="Hagyom lejárni" />
+		<text name="tc_lease_done_pay" text="Bérleti díj kifizetve: nincs hátralékod." />
+		<text name="tc_lease_problem_owing" text="Hátralékod van ezen a földön. Előbb azt fizesd ki." />
+		<text name="tc_lease_renewBody" text="Hamarosan lejár a földem bérlete (%s. föld). Utolsó hónap: %s, %s. év. Szívesen megújítom ugyanannyi időre (%s), havi %s díjért. Különben úgy kapom vissza, ahogy van, terménnyel együtt." />
+		<text name="tc_lease_refusedBody" text="Hamarosan lejár a földem bérlete (%s. föld). Utolsó hónap: %s, %s. év. Ahogy most állunk egymással, nem újítom meg. Hozd rendbe addig, és átgondolom. Különben úgy kapom vissza, ahogy van, terménnyel együtt." />
+		<text name="tc_lease_arrearsTitle" text="Késik a bérleti díj" />
+		<text name="tc_lease_arrearsBody" text="Az e havi díj nem érkezett meg (%s. föld). Tartozásod: %s. Levonom, amint van rá pénzed, és ha ez hamar meglesz, nincs semmi baj." />
+		<text name="tc_lease_arrearsBodyWarning" text="Ez már a második hónap egymás után díj nélkül (%s. föld), és ennek nem örülök. Tartozásod: %s. Még egy hónap, és visszaveszem a földet." />
+		<text name="tc_lease_takenBackTitle" text="Visszavettem a földemet" />
+		<text name="tc_lease_takenBackBody" text="Három hónap díj nélkül elég volt. Visszavettem a földet úgy, ahogy van (%s. föld), és levontuk a tartozásodat: %s." />
+		<text name="tc_firstRefusal_title" text="Elővásárlási jog a bérelt földedre" />
+		<text name="tc_firstRefusal_body" text="Eladom a földet, amit tőlem bérelsz (%s. föld). Mindenki más előtt megveheted ennyiért: %s. Ha nem kéred, vagy egy hónapig nem válaszolsz, az új tulajdonos %s lesz. A bérleted ugyanazokkal a feltételekkel folytatódna." />
+		<text name="tc_fieldSold_body_leased" text="%s eladta: %s. Az új tulajdonos: %s. A föld bérbe van adva, és a bérlet ugyanazokkal a feltételekkel folytatódik." />
+		<text name="tc_fieldSold_body_tenant" text="%s eladta: %s. Az új tulajdonos, aki eddig is bérelte: %s." />
+		<text name="tc_landOffer_eventName" text="Egy gazda földet kínál" />
+		<text name="tc_landOffer_title" text="Bérelhető föld" />
+		<text name="tc_landOffer_body_cuttingBack" text="Kicsit visszaveszek, és ez a föld már sok nekem (%s. föld). Átvennéd? Havi %s díjért a tiéd lehet, kevesebbért, mint amennyit kérni szoktam." />
+		<text name="tc_landOffer_body_shortOfHelp" text="Idén nem találok elég segítséget, és ez a föld kárba vész (%s. föld). Átvennéd? Havi %s díjért a tiéd lehet, kevesebbért, mint amennyit kérni szoktam." />
+		<text name="tc_landOffer_body_unwell" text="Nem voltam jól, és nem győzöm ezt a földet (%s. föld). Átvennéd? Havi %s díjért a tiéd lehet, kevesebbért, mint amennyit kérni szoktam." />
+		<text name="tc_landOffer_acceptButton" text="Elfogadás" />
+		<text name="tc_letting_mapLet" text="Föld bérbeadása" />
+		<text name="tc_letting_manageTitle" text="Bérbeadás kezelése" />
+		<text name="tc_letting_farmer" text="Gazda" />
+		<text name="tc_letting_tenant" text="Bérlő" />
+		<text name="tc_letting_asking" text="Kért díj (a szokásos %-a)" />
+		<text name="tc_letting_note" text="A bérlő a sajátjaként műveli a földet, és övé a mostani termény. Tiéd lesz az övé, amikor a föld visszakerül. A válaszok a következő hónapban érkeznek, általában több, ha kevesebbet kérsz." />
+		<text name="tc_letting_precisionFarming" text="A Precision Farming talajtérképe elvész erről a földről a bérbeadáskor, a hozamtérképe akkor és visszakerüléskor is." />
+		<text name="tc_letting_returnNote" text="A végén a föld úgy kerül vissza, ahogy van, terménnyel együtt. Ha épp zajlik ott valami, utána kerül vissza." />
+		<text name="tc_letting_advertButton" text="Hirdetés feladása" />
+		<text name="tc_letting_endButton" text="Bérbeadás vége" />
+		<text name="tc_letting_withdrawConfirm" text="Ezt a földet havi %s díjért hirdeted. Visszavonod a hirdetést?" />
+		<text name="tc_letting_acceptConfirm" text="Bérbe adod ezt a földet? Bérlő: %s, időtartam: %s, díj: havi %s. Úgy adod át, ahogy van, terménnyel együtt." />
+		<text name="tc_letting_endConfirm" text="Lezárod most a bérbeadást ennyiért: %s? A bérlő nem fog örülni. A föld úgy kerül vissza, ahogy van, terménnyel együtt, amint nem zajlik ott semmi." />
+		<text name="tc_letting_chipLet" text="Bérbe adva" />
+		<text name="tc_letting_chipAdvert" text="Kiadó" />
+		<text name="tc_letting_returning" text="Amint szabad" />
+		<text name="tc_letting_replyTitle" text="Szívesen bérelném a földedet" />
+		<text name="tc_letting_replyBody" text="Láttam, hogy bérbe adod a földedet (%s. föld). Kiveszem ennyi időre: %s, a kért havi %s díjért." />
+		<text name="tc_letting_noReplyTitle" text="Senkinek sem kell a földed" />
+		<text name="tc_letting_noReplyBody" text="A hirdetésedre (%s. föld) egy hónapig nem jött válasz, így véget ért. Ha kevesebbet kérsz, talán több gazda jelentkezik." />
+		<text name="tc_letting_endingTitle" text="Lejár a földed bérlete" />
+		<text name="tc_letting_renewBody" text="Hamarosan lejár a bérletem a földeden (%s. föld). Utolsó hónap: %s, %s. év. Szívesen megtartanám ugyanannyi időre (%s), havi %s díjért. Különben úgy kapod vissza, ahogy van, terménnyel együtt." />
+		<text name="tc_letting_leavingBody" text="Hamarosan lejár a bérletem a földeden (%s. föld). Utolsó hónap: %s, %s. év. Nem újítom meg. Utána úgy kapod vissza, ahogy van, terménnyel együtt." />
+		<text name="tc_letting_returnedNotice" text="Véget ért a bérbeadás (%s. föld), újra művelheted a földet." />
+		<text name="tc_letting_heldNotice" text="Véget ért a bérbeadás (%s. föld), de még zajlik ott valami. A földet utána kapod vissza, és addig jár a bérleti díj." />
+		<text name="tc_letting_done_advertise" text="Hirdetés feladva: a válaszok a következő hónapban a postaládádba érkeznek." />
+		<text name="tc_letting_done_withdraw" text="Hirdetés visszavonva." />
+		<text name="tc_letting_done_accept" text="Föld bérbe adva: az első hónap ki van fizetve." />
+		<text name="tc_letting_done_end" text="Bérbeadás lezárva: a föld visszakerül, amint szabad." />
+		<text name="tc_letting_problem_notOwned" text="Ez a föld nem a tiéd, vagy már bérbe van adva." />
+		<text name="tc_letting_problem_leased" text="Ezt a földet te is csak bérled, ezért nem adhatod bérbe." />
+		<text name="tc_letting_problem_noField" text="Ezen a földön nincs szántó." />
+		<text name="tc_letting_problem_buildings" text="Épületeid vagy más tárgyaid vannak ezen a földön, ezért nem adható bérbe." />
+		<text name="tc_letting_problem_gone" text="Ez az ajánlat már nem érvényes." />
+		<text name="tc_letting_problem_notLet" text="Ez a föld már nincs bérbe adva." />
 		<text name="tc_claims_cause_tampering" text="Elvett vagy kicserélt alkatrészek, amíg javításra volt küldve" />
 		<text name="tc_drivers_customerVehicle" text="%s egy ügyfél gépe, amelyet javításra küldtek, így a mesterséges intelligencia segítői, az AutoDrive, a Courseplay és a Follow Me nem tudják vezetni." />
 		<text name="tc_drivers_customerVehicleDialog" text="Ez egy ügyfél gépe, amelyet javításra küldtek, így a mesterséges intelligencia segítői, az AutoDrive, a Courseplay és a Follow Me nem tudják vezetni." />
@@ -2198,6 +2316,8 @@
 		<text name="tc_finances_status_pursuing" text="Folyamatban" />
 		<text name="tc_finances_noInvoices" text="Nincsenek kifizetetlen számlák." />
 		<text name="tc_finances_noInvoiceHistory" text="Az elmúlt két évben nem voltak kifizetett vagy leírt számlák." />
+		<text name="tc_finances_viewLeases" text="Bérelt földek" />
+		<text name="tc_finances_noLeases" text="Nem bérelsz és nem adsz bérbe földet." />
 		<text name="tc_finances_invoiceHeading" text="Számla" />
 		<text name="tc_finances_noInvoiceSelected" text="Az elvégzett munkákat itt számlázzuk, amíg az ügyfél nem fizet." />
 		<text name="tc_finances_invoiceTitle" text="%s a terepen %s" />
@@ -3185,6 +3305,18 @@
 		<text name="tc_help_goodwill_4" text="Minden késő nap jóindulatba és némi bizalomba kerül, és naponta emlékeztetőt kapsz. Három nap után elviszik: elveszted minden jóindulatodat, a bizalom nagyot csorbul, és fizetsz a fáradságért."/>
 		<text name="tc_help_goodwill_5_title" text="Gép kölcsönadása"/>
 		<text name="tc_help_goodwill_5" text="Időnként egy gazda, akivel jó vagy kiváló a kapcsolatod, kölcsönkéri valamelyik gépedet, amely illik az évszakhoz. Ha kölcsönadod, egy ideig nincs nálad: nem használhatod és nem adhatod el, amíg vissza nem hozza, az üzemanyag egy részét elhasználva. Jóindulattal és egy kis plusz bizalommal hálálja meg. A nemet mondás semmibe sem kerül."/>
+		<text name="tc_help_leasing_title" text="Föld bérlése" />
+		<text name="tc_help_leasing_1" text="Az a gazda, akivel legalább semleges a kapcsolatod, bérbe adja neked a földjét. Válaszd ki a földet a játék térképén, a dobozában válaszd a Bérlés lehetőséget, majd az 1, 3 vagy 5 évet. A díj a föld árának egy része, jó vagy kiváló kapcsolatnál kevesebb, és végig változatlan. Az első hónapot aláíráskor fizeted, utána minden hónap elején." />
+		<text name="tc_help_leasing_2_title" text="Művelése" />
+		<text name="tc_help_leasing_2" text="A bérelt földet úgy műveled, mint a sajátodat: a dolgozóid, a segítők és a saját földeken végzett munkák is így kezelik, és a termény a tiéd. Nem adhatod el, nem építhetsz rá, és nem számít bele abba, mennyi hitelt vehetsz fel. Épületekkel álló föld nem bérelhető." />
+		<text name="tc_help_leasing_3_title" text="Amikor véget ér" />
+		<text name="tc_help_leasing_3" text="Két hónappal a vége előtt a bérbeadó ír neked, és felajánlja a megújítást az akkori díjon, hacsak nem rosszabb a kapcsolatotok a semlegesnél. Ha nem újítod meg, a föld úgy megy vissza, ahogy van, terménnyel együtt. A Bérlet kezelése a térképen vagy a Pénzügyek lapon azt is lehetővé teszi, hogy más időtartamra újíts, megvedd a földet az áráért, vagy legfeljebb háromhavi díjért korábban lezárd a bérletet." />
+		<text name="tc_help_leasing_4_title" text="Ha elmaradsz" />
+		<text name="tc_help_leasing_4" text="A díjat csak akkor vonjuk le, ha van rá pénzed. Ha nincs, tartozol vele, és levonjuk, amint ki tudod fizetni. Két egymás utáni kihagyott hónap után a gazda kevésbé bízik benned. Három után visszaveszi a földet, és felszámítja a tartozást. Amíg tartozol, nem újíthatsz. Ha a teljes időszakban egy hónapot sem hagysz ki, jobb véleménnyel lesz rólad." />
+		<text name="tc_help_leasing_5_title" text="Ajánlatok és eladások" />
+		<text name="tc_help_leasing_5" text="Néha egy gazda, akivel jó vagy kiváló a kapcsolatod, a szokásosnál olcsóbban kínál neked földet. Ha a bérbeadód eladja a földet, amit bérelsz, te veheted meg elsőként. Ha nem teszed, a bérleted az új tulajdonossal folytatódik." />
+		<text name="tc_help_leasing_6_title" text="Saját föld bérbeadása" />
+		<text name="tc_help_leasing_6" text="A saját földedet bérbe adhatod egy gazdának, ha semmi sem épült rá. Válaszd ki a játék térképén, majd a Föld bérbeadása lehetőséget, az időtartamot és a díjat. A közeli gazdák a postaládádba válaszolnak. Akit elfogadsz, minden hónapban fizet, és a sajátjaként műveli a földet, így az ottani munkákat neked is felajánlhatják. Közben nem adhatod el, de továbbra is beleszámít abba, mennyi kölcsönt vehetsz fel. Az idő előtti lezárás legfeljebb három havi díjba kerül." />
 		<text name="tc_help_farmerYards_title" text="Gazdák udvarai" />
 		<text name="tc_help_farmerYards_1" text="A térképen található, játékosok által birtokolt farmok a farmerek udvarai, amelyeket az épületeikből alakítottak ki. Nappali fényben egy farmer álldogál az udvarán. Az istállóikban állatok vannak, amelyeket az udvar közelében látsz (az NPC gazdák állatainak megjelenítése beállítás kikapcsolja őket). Időnként egy gazda megkér, hogy add el, amit az állatai termelnek: néhány raklap az udvarán, amit a saját platós pótkocsiddal viszel el egy értékesítési pontra." />
 		<text name="tc_help_farmerYards_2_title" text="Udvar beállítása" />
@@ -3202,7 +3334,7 @@
 		<text name="tc_help_farmerMachines_3_title" text="Hol láthatod őket?" />
 		<text name="tc_help_farmerMachines_3" text="Egy gazda gépe lerobban, alkatrészt kell beszerelni, kifogy a gázolajból, vagy kölcsönadják neked egy munkához a kertjében. Amíg az egyik kint van, senki más nem kérheti." />
 		<text name="tc_help_farmerMachines_5_title" text="Munka a saját földjeiken" />
-		<text name="tc_help_farmerMachines_5" text="Nappal láthatsz egy gazdát, ahogy a saját földjén dolgozik, a vetéstől és permetezéstől az aratásig, egyszerre csak egyet. Először azokat az ajánlatokat végzik el, amelyeket visszautasítottál vagy lejárni hagytál, aztán más munkát, amit nem ajánlottak fel neked. A termés az övék, és a gépeikbe nem ülhetsz be. A gazdák a földjeiken dolgoznak beállítással kikapcsolható." />
+		<text name="tc_help_farmerMachines_5" text="Nappal láthatsz egy gazdát, ahogy a saját földjén dolgozik, a vetéstől és permetezéstől a kaszálásig és az aratásig, egyszerre csak egyet. Először azokat az ajánlatokat végzik el, amelyeket visszautasítottál vagy lejárni hagytál, aztán más munkát, amit nem ajánlottak fel neked. A termés az övék, a lekaszált fű is, és a gépeikbe nem ülhetsz be. A gazdák a földjeiken dolgoznak beállítással kikapcsolható." />
 		<text name="tc_help_farmerMachines_4_title" text="Kopás és csere"/>
 		<text name="tc_help_farmerMachines_4" text="Gépeik azokban a hónapokban gyűjtenek üzemórát, amikor dolgoznak (a traktorok egész évben, a kombájn aratáskor, a talajművelő és gyepgépek a szezonjukban), és minden hónapban öregszenek. Ha egy gép elhasználódik, a gazdálkodó újra vagy használtra cseréli, ugyanarra a modellre, ha azt ön választotta. A Gépek mutatja mindegyik üzemóráját és korát."/>
 		<text name="tc_help_yardJobs_title" text="Gazdálkodó segítése" />

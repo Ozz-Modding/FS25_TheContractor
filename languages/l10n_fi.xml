@@ -21,6 +21,8 @@
 		<text name="tc_toolTip_farmerRetirements" text="Päällä: silloin tällöin viljelijä jää eläkkeelle ja uusi henkilö ottaa hänen tilansa haltuunsa maa-alueineen, pihoineen, koneineen ja avoimine työpaikkoineen, puolet sinun suhteestasi vanhaan viljelijään. Myös nimeämäsi tai muokkaamasi viljelijät voivat jäädä eläkkeelle, ja heidät korvataan pysyvästi. Pois: viljelijät eivät koskaan jää eläkkeelle yksin." />
 		<text name="tc_setting_farmersWorkFields" text="Viljelijät työskentelevät pelloillaan" />
 		<text name="tc_toolTip_farmersWorkFields" text="Näet päivisin alueen viljelijöitä töissä omilla pelloillaan, yhden kerrallaan. He tekevät töitä, joista olet kieltäytynyt tai joita sinulle ei ole tarjottu. Kytke pois, jos koneesi ei jaksa." />
+		<text name="tc_setting_landRent" text="Vuokramaan vuokra" />
+		<text name="tc_toolTip_landRent" text="Mitä viljelijät pyytävät vuodessa maansa vuokraamisesta sinulle, osuutena maan hinnasta. Pois estää uudet vuokrasopimukset; jo allekirjoitetut jatkuvat." />
 		<text name="tc_setting_staffBreaks" text="Henkilökunnan tauot" />
 		<text name="tc_toolTip_staffBreaks" text="Päällä: henkilökunta pitää 15 minuutin aamutauon, 30 minuutin lounaan ja 15 minuutin iltapäivän tauon. Vain lounas: vain lounas. Pois: ei taukoja ollenkaan. Välillä olevaa taukoa ei koskaan jätetä väliin, joten se ei aiheuta moraalin laskua. Jo käynnissä oleva tauko jatkuu edelleen." />
 		<text name="tc_setting_staffBreaks_all" text="Päällä" />
@@ -166,6 +168,7 @@
 		<text name="tc_equipment_need_palletFlatbed" text="Lavetti (ja trukki tai kuormaaja) viljelijän pihalla odottaville lavoille" />
 		<text name="tc_equipment_need_animalTrailerTractor" text="Traktori maanviljelijän eläinkuljetusvaunulle (odottaa lastattuna)" />
 		<text name="tc_equipment_need_diesel" text="Diesel omasta varastostasi, millä tahansa sitä kuljettavalla laitteella (polttoaineperävaunu, dieselsäiliölava)" />
+		<text name="tc_equipment_need_impactWrench" text="Iskuväännin (Advanced Damage System)" />
 		<text name="tc_detail_age" text="Ikä" />
 		<text name="tc_detail_workSpeed" text="Työnopeus" />
 		<text name="tc_detail_tiers" text="Traktorit" />
@@ -349,7 +352,7 @@
 		<text name="tc_import_balanceAfter" text="Saldo lopuksi" />
 		<text name="tc_import_noMachines" text="Tällä yrityksellä ei ole koneita." />
 		<text name="tc_import_staysTitle" text="Jää jälkeen" />
-		<text name="tc_import_stays" text="Mainoskampanjat eivät tule yrityksen mukana, joten sinun on ostettava uudet täällä. Jälkeen jäävät myös työt ja laskut, viljelijöiden mielipide sinusta, tarvikkeet (saat osan niiden arvosta), eläimet, maat ja rakennukset. Toinen tallennus ei muutu." />
+		<text name="tc_import_stays" text="Mainoskampanjat eivät tule yrityksen mukana, joten sinun on ostettava uudet täällä. Jälkeen jäävät myös työt ja laskut, viljelijöiden mielipide sinusta, tarvikkeet (saat osan niiden arvosta), eläimet, maat (myös vuokratut) ja rakennukset. Toinen tallennus ei muutu." />
 		<text name="tc_import_status_ready" text="Valmis" />
 		<text name="tc_import_status_loadsMod" text="Lataa modin" />
 		<text name="tc_import_status_needsReload" text="Vaatii latauksen" />
@@ -557,6 +560,7 @@
 		<text name="tc_logbook_grewChip" text="Paranna taitojasi" />
 		<text name="tc_job_missedNotification" text="Työ epäonnistui: %s pellolla %s ei tehty määräaikaan mennessä." />
 		<text name="tc_job_landSoldNotice" text="Työ peruttu: %s pellolla %s. %s on ostanut maan, joten työtä ei enää tarvita. Mitään ei ole menetetty kummallakaan puolella." />
+		<text name="tc_job_landLeasedNotice" text="Työ peruttu: %s, pelto %s. %s on vuokrannut maan, joten työtä ei enää tarvita. Kukaan ei menetä mitään." />
 		<text name="tc_job_movedOnNotice" text="Työ peruttu: %s pellolla %s. Kasvusto on kasvanut ohi vaiheen, jossa työ olisi voitu tehdä. Mitään ei ole menetetty kummallakaan puolella." />
 		<text name="tc_dispatch_noVehicleReady" text="Työntekijä ei voi ajaa mitään varatuista laitteista (onko se vapaa ja voiko se tehdä tämän työn?)." />
 		<text name="tc_dispatch_failedNotification" text="Laitetta %s ei voitu lähettää pellolla %s: %s" />
@@ -579,6 +583,10 @@
 		<text name="finance_tcCallOffFee" text="Peruutusmaksut" />
 		<text name="tc_moneyType_overheads" text="Liiketoiminnan yleiskulut" />
 		<text name="finance_tcOverheads" text="Liiketoiminnan yleiskulut" />
+		<text name="tc_moneyType_landRent" text="Maanvuokra" />
+		<text name="finance_tcLandRent" text="Maanvuokra" />
+		<text name="tc_moneyType_lettingIncome" text="Vuokratulot" />
+		<text name="finance_tcLettingIncome" text="Vuokratulot" />
 		<text name="tc_moneyType_claims" text="Korvausvaatimukset" />
 		<text name="finance_tcClaims" text="Korvausvaatimukset" />
 		<text name="tc_moneyType_legal" text="Lakimiesten palkkiot" />
@@ -1947,6 +1955,116 @@
 		<text name="tc_favour_earningsNote" text="Palvelus laskutetaan osan listahinnalla eikä työstä: se ansaitsee maanviljelijän hyvän tahdon. Asenna halvempi osa ja pidät erotuksen." />
 		<text name="tc_yard_mapSet" text="Aseta maanviljelijän pihaksi" />
 		<text name="tc_yard_mapUnset" text="Poista asetus maanviljelijän pihaksi" />
+		<text name="tc_lease_title" text="Vuokraa maata" />
+		<text name="tc_lease_manageTitle" text="Hallitse vuokrasopimusta" />
+		<text name="tc_lease_mapLease" text="Vuokraa: %s" />
+		<text name="tc_lease_landlord" text="Vuokranantaja" />
+		<text name="tc_lease_leasedBy" text="Vuokralainen" />
+		<text name="tc_lease_area" text="Pinta-ala" />
+		<text name="tc_lease_price" text="Ostohinta" />
+		<text name="tc_lease_term" text="Kesto" />
+		<text name="tc_lease_rent" text="Vuokra" />
+		<text name="tc_lease_total" text="Vuokra koko ajalta" />
+		<text name="tc_lease_lastMonth" text="Viimeinen kuukausi" />
+		<text name="tc_lease_endFee" text="Maksu, jos päätät nyt" />
+		<text name="tc_lease_renewal" text="Uusiminen" />
+		<text name="tc_lease_renewTerm" text="Jatka" />
+		<text name="tc_lease_renewRent" text="Vuokra uusimisen jälkeen" />
+		<text name="tc_lease_renewFrom" text="Alkaen: %s" />
+		<text name="tc_lease_renewedUntil" text="Uusittu, viimeinen: %s" />
+		<text name="tc_lease_years_1" text="1 vuosi" />
+		<text name="tc_lease_years_3" text="3 vuotta" />
+		<text name="tc_lease_years_5" text="5 vuotta" />
+		<text name="tc_lease_heading" text="Pelto %s" />
+		<text name="tc_lease_note" text="Vuokramaalle ei voi rakentaa. Ensimmäinen kuukausi maksetaan allekirjoitettaessa, sitten aina kuukauden alussa." />
+		<text name="tc_lease_signButton" text="Allekirjoita" />
+		<text name="tc_lease_renewButton" text="Uusi" />
+		<text name="tc_lease_buyButton" text="Osta maa" />
+		<text name="tc_lease_endButton" text="Päätä vuokraus" />
+		<text name="tc_lease_renewConfirm" text="Uusitaanko vuokrasopimus (viimeinen kuukausi: %s) hintaan %s kuukaudessa?" />
+		<text name="tc_lease_buyConfirm" text="Ostetaanko tämä maa hintaan %s? Vuokraus päättyy, eikä vuokraa enää makseta." />
+		<text name="tc_lease_endConfirm" text="Päätetäänkö vuokraus nyt hintaan %s? Maa palautuu sellaisenaan, sato mukaan lukien." />
+		<text name="tc_lease_done_lease" text="Vuokrasopimus allekirjoitettu: voit viljellä maata." />
+		<text name="tc_lease_done_renew" text="Vuokrasopimus uusittu." />
+		<text name="tc_lease_done_buy" text="Maa ostettu: se on nyt sinun." />
+		<text name="tc_lease_done_end" text="Vuokraus päättyi: maa palautui omistajalleen." />
+		<text name="tc_lease_problem_noPermission" text="Vain tilan johtaja voi tehdä tämän." />
+		<text name="tc_lease_problem_noCompany" text="Tarvitset yrityksen, ennen kuin viljelijä vuokraa sinulle maata." />
+		<text name="tc_lease_problem_off" text="Uudet vuokrasopimukset on poistettu käytöstä asetuksissa." />
+		<text name="tc_lease_problem_owned" text="Tällä maalla on jo omistaja tai vuokralainen." />
+		<text name="tc_lease_problem_noLandlord" text="Kukaan viljelijä ei omista tätä maata." />
+		<text name="tc_lease_problem_relationship" text="Viljelijä ei pidä sinusta tarpeeksi vuokratakseen sinulle maata. Suhteen on oltava vähintään neutraali." />
+		<text name="tc_lease_problem_buildings" text="Maalla on rakennuksia, joten sitä ei voi vuokrata." />
+		<text name="tc_lease_problem_inUse" text="Täällä on jotain meneillään: vastaanotettu työ, tapahtuma tai joku töissä. Yritä uudelleen, kun se on ohi." />
+		<text name="tc_lease_problem_cantAfford" text="Sinulla ei ole varaa tähän." />
+		<text name="tc_lease_problem_notLeased" text="Et enää vuokraa tätä maata." />
+		<text name="tc_lease_problem_cantRenew" text="Tätä sopimusta ei voi uusia nyt." />
+		<text name="tc_lease_problem_badTerm" text="Tällaista kestoa ei voi valita." />
+		<text name="tc_lease_endingTitle" text="Vuokrasopimuksesi päättyy pian" />
+		<text name="tc_lease_endingBody" text="Vuokrasopimuksesi maastani (pelto %s) on päättymässä. Viimeinen kuukausi: %s, vuosi %s. Sen jälkeen maa palautuu minulle sellaisenaan, sato mukaan lukien." />
+		<text name="tc_lease_endedNotice" text="Vuokrasopimuksesi (pelto %s) on päättynyt, ja maa on palautunut omistajalleen." />
+		<text name="tc_lease_owed" text="Vuokraa rästissä" />
+		<text name="tc_lease_late_1" text="1 kk myöhässä" />
+		<text name="tc_lease_late_2" text="2 kk myöhässä" />
+		<text name="tc_lease_paidUp" text="Maksettu" />
+		<text name="tc_lease_renewRefused" text="Evätty (suhde)" />
+		<text name="tc_lease_renewOwing" text="Evätty (vuokrarästi)" />
+		<text name="tc_lease_payButton" text="Maksa nyt" />
+		<text name="tc_lease_letGoButton" text="Anna päättyä" />
+		<text name="tc_lease_done_pay" text="Vuokra maksettu: rästejä ei ole." />
+		<text name="tc_lease_problem_owing" text="Tästä maasta on vuokraa rästissä. Maksa se ensin." />
+		<text name="tc_lease_renewBody" text="Vuokrasopimuksesi maastani (pelto %s) on päättymässä. Viimeinen kuukausi: %s, vuosi %s. Uusin sen mielelläni samaksi ajaksi (%s), vuokra %s kuukaudessa. Muuten maa palautuu minulle sellaisenaan, sato mukaan lukien." />
+		<text name="tc_lease_refusedBody" text="Vuokrasopimuksesi maastani (pelto %s) on päättymässä. Viimeinen kuukausi: %s, vuosi %s. Väliemme takia en aio uusia sitä. Korjaa asia sitä ennen, niin harkitsen uudelleen. Muuten maa palautuu minulle sellaisenaan, sato mukaan lukien." />
+		<text name="tc_lease_arrearsTitle" text="Vuokra on myöhässä" />
+		<text name="tc_lease_arrearsBody" text="Tämän kuun vuokraa ei ole tullut (pelto %s). Olet minulle velkaa %s. Otan sen heti, kun sinulla on rahat, eikä pieni viive haittaa." />
+		<text name="tc_lease_arrearsBodyWarning" text="Vuokra on jäänyt tulematta jo kaksi kuukautta peräkkäin (pelto %s), enkä pidä siitä. Olet minulle velkaa %s. Vielä yksi kuukausi, niin otan maan takaisin." />
+		<text name="tc_lease_takenBackTitle" text="Otin maani takaisin" />
+		<text name="tc_lease_takenBackBody" text="Kolme kuukautta ilman vuokraa riittää. Otin maan takaisin sellaisenaan (pelto %s), ja sinulta veloitettiin rästit: %s." />
+		<text name="tc_firstRefusal_title" text="Etuosto-oikeus vuokramaahasi" />
+		<text name="tc_firstRefusal_body" text="Myyn maan, jota vuokraat minulta (pelto %s). Saat sen ennen muita hintaan %s. Jos kieltäydyt tai et vastaa kuukauteen, ostaja on %s. Vuokrasopimuksesi jatkuisi samoilla ehdoilla." />
+		<text name="tc_fieldSold_body_leased" text="%s on myynyt kohteen %s. Uusi omistaja: %s. Maa on vuokrattu, ja sopimus jatkuu uuden omistajan kanssa samoilla ehdoilla." />
+		<text name="tc_fieldSold_body_tenant" text="%s on myynyt kohteen %s vuokralaiselleen. Uusi omistaja: %s." />
+		<text name="tc_landOffer_eventName" text="Viljelijä tarjoaa peltoa" />
+		<text name="tc_landOffer_title" text="Pelto vuokrattavaksi" />
+		<text name="tc_landOffer_body_cuttingBack" text="Vähennän vähän töitä, ja tämä pelto on minulle liikaa: %s. Ottaisitko sen? Saat sen vuokralle hintaan %s kuukaudessa, halvemmalla kuin yleensä pyydän." />
+		<text name="tc_landOffer_body_shortOfHelp" text="En saa tänä vuonna tarpeeksi apua, ja tämä pelto menee hukkaan: %s. Ottaisitko sen? Saat sen vuokralle hintaan %s kuukaudessa, halvemmalla kuin yleensä pyydän." />
+		<text name="tc_landOffer_body_unwell" text="En ole voinut hyvin, enkä jaksa hoitaa tätä peltoa: %s. Ottaisitko sen? Saat sen vuokralle hintaan %s kuukaudessa, halvemmalla kuin yleensä pyydän." />
+		<text name="tc_landOffer_acceptButton" text="Hyväksy" />
+		<text name="tc_letting_mapLet" text="Anna maa vuokralle" />
+		<text name="tc_letting_manageTitle" text="Hallitse vuokrausta" />
+		<text name="tc_letting_farmer" text="Viljelijä" />
+		<text name="tc_letting_tenant" text="Vuokralainen" />
+		<text name="tc_letting_asking" text="Pyydetty vuokra (% tavallisesta)" />
+		<text name="tc_letting_note" text="Vuokralainen viljelee maata omanaan ja saa siinä nyt olevan sadon. Sinä saat hänen satonsa, kun maa palautuu. Vastaukset tulevat seuraavan kuukauden aikana, ja niitä tulee yleensä enemmän, jos pyydät vähemmän." />
+		<text name="tc_letting_precisionFarming" text="Tämän maan Precision Farming -maaperäkartta katoaa, kun maa annetaan vuokralle, ja satokartta sekä silloin että maan palautuessa." />
+		<text name="tc_letting_returnNote" text="Lopuksi maa palautuu sellaisenaan, sato mukaan lukien. Jos siellä on jotain kesken, se palautuu sen jälkeen." />
+		<text name="tc_letting_advertButton" text="Jätä ilmoitus" />
+		<text name="tc_letting_endButton" text="Päätä vuokraus" />
+		<text name="tc_letting_withdrawConfirm" text="Tarjoat tätä maata vuokralle, %s kuukaudessa. Poistetaanko ilmoitus?" />
+		<text name="tc_letting_acceptConfirm" text="Annetaanko maa vuokralle? Vuokralainen: %s, kesto: %s, vuokra: %s kuukaudessa. Maa luovutetaan sellaisenaan, sato mukaan lukien." />
+		<text name="tc_letting_endConfirm" text="Päätetäänkö vuokraus nyt hintaan %s? Vuokralainen ei pidä siitä. Maa palautuu sellaisenaan, sato mukaan lukien, heti kun siellä ei ole mitään kesken." />
+		<text name="tc_letting_chipLet" text="Vuokrattu" />
+		<text name="tc_letting_chipAdvert" text="Tarjolla" />
+		<text name="tc_letting_returning" text="Kun se vapautuu" />
+		<text name="tc_letting_replyTitle" text="Haluaisin vuokrata maasi" />
+		<text name="tc_letting_replyBody" text="Näin, että annat maatasi vuokralle (pelto %s). Otan sen, kesto %s ja pyytämäsi vuokra %s kuukaudessa." />
+		<text name="tc_letting_noReplyTitle" text="Kukaan ei halua maatasi" />
+		<text name="tc_letting_noReplyBody" text="Ilmoituksesi (pelto %s) oli esillä kuukauden ilman vastauksia ja päättyi. Useampi viljelijä voi vastata, jos pyydät vähemmän." />
+		<text name="tc_letting_endingTitle" text="Maasi vuokrasopimus päättyy pian" />
+		<text name="tc_letting_renewBody" text="Vuokrasopimukseni maastasi (pelto %s) on päättymässä. Viimeinen kuukausi: %s, vuosi %s. Haluaisin pitää maan saman ajan (%s), vuokra %s kuukaudessa. Muuten se palautuu sinulle sellaisenaan, sato mukaan lukien." />
+		<text name="tc_letting_leavingBody" text="Vuokrasopimukseni maastasi (pelto %s) on päättymässä. Viimeinen kuukausi: %s, vuosi %s. En aio uusia sitä. Sitten maa palautuu sinulle sellaisenaan, sato mukaan lukien." />
+		<text name="tc_letting_returnedNotice" text="Vuokraus on päättynyt (pelto %s), ja voit taas viljellä maata itse." />
+		<text name="tc_letting_heldNotice" text="Vuokraus on päättynyt (pelto %s), mutta siellä on vielä jotain kesken. Maa palautuu sinulle sen jälkeen, ja saat vuokraa siihen asti." />
+		<text name="tc_letting_done_advertise" text="Ilmoitus jätetty: vastaukset tulevat Saapuneet-kansioon seuraavan kuukauden aikana." />
+		<text name="tc_letting_done_withdraw" text="Ilmoitus poistettu." />
+		<text name="tc_letting_done_accept" text="Maa on vuokrattu: ensimmäinen kuukausi on maksettu." />
+		<text name="tc_letting_done_end" text="Vuokraus päätetty: maa palautuu heti kun se vapautuu." />
+		<text name="tc_letting_problem_notOwned" text="Et omista tätä maata, tai se on jo vuokralla." />
+		<text name="tc_letting_problem_leased" text="Olet itse tämän maan vuokralainen, joten et voi antaa sitä vuokralle." />
+		<text name="tc_letting_problem_noField" text="Tällä maalla ei ole peltoa." />
+		<text name="tc_letting_problem_buildings" text="Sinulla on tällä maalla rakennuksia tai muita kohteita, joten sitä ei voi antaa vuokralle." />
+		<text name="tc_letting_problem_gone" text="Tarjous ei ole enää voimassa." />
+		<text name="tc_letting_problem_notLet" text="Tämä maa ei ole enää vuokralla." />
 		<text name="tc_claims_cause_tampering" text="Osia otettu tai vaihdettu korjauksen aikana" />
 		<text name="tc_drivers_customerVehicle" text="%s on asiakkaan kone korjattavana, joten tekoälyavustajat, AutoDrive, Courseplay ja Follow Me eivät voi ajaa sitä." />
 		<text name="tc_drivers_customerVehicleDialog" text="Tämä on asiakkaan kone korjattavana, joten tekoälyavustajat, AutoDrive, Courseplay ja Follow Me eivät voi ajaa sitä." />
@@ -2198,6 +2316,8 @@
 		<text name="tc_finances_status_pursuing" text="Jatketaan" />
 		<text name="tc_finances_noInvoices" text="Ei maksamattomia laskuja." />
 		<text name="tc_finances_noInvoiceHistory" text="Ei maksettuja tai poiskirjattuja laskuja viimeisen kahden vuoden aikana." />
+		<text name="tc_finances_viewLeases" text="Vuokramaat" />
+		<text name="tc_finances_noLeases" text="Et vuokraa maata etkä anna sitä vuokralle." />
 		<text name="tc_finances_invoiceHeading" text="Lasku" />
 		<text name="tc_finances_noInvoiceSelected" text="Valmiit työt laskutetaan täällä, kunnes asiakas maksaa." />
 		<text name="tc_finances_invoiceTitle" text="%s pellolla %s" />
@@ -3185,6 +3305,18 @@
 		<text name="tc_help_goodwill_4" text="Jokainen myöhästymispäivä maksaa hyvää tahtoa ja vähän luottamusta, ja muistutus tulee joka päivä. Kolmen päivän jälkeen kone haetaan: menetät kaiken hyvän tahdon, luottamus kärsii pahasti ja maksat vaivasta."/>
 		<text name="tc_help_goodwill_5_title" text="Koneen lainaaminen"/>
 		<text name="tc_help_goodwill_5" text="Silloin tällöin viljelijä, jonka kanssa välisi ovat hyvät tai erinomaiset, pyytää lainaksi jotakin koneistasi, joka sopii vuodenaikaan. Jos lainaat sen, se on poissa jonkin aikaa: et voi käyttää tai myydä sitä ennen kuin se palautetaan, osa polttoaineesta käytettynä. Hän kiittää hyvällä tahdolla ja hieman suuremmalla luottamuksella. Kieltäytyminen ei maksa mitään."/>
+		<text name="tc_help_leasing_title" text="Maan vuokraaminen" />
+		<text name="tc_help_leasing_1" text="Viljelijä, jonka kanssa suhteesi on vähintään neutraali, vuokraa sinulle maataan. Valitse maa pelin kartalta, valitse sen ruudusta Vuokraa ja sitten kestoksi 1, 3 tai 5 vuotta. Vuokra on osuus maan hinnasta, pienempi jos suhde on hyvä tai erinomainen, ja pysyy samana koko ajan. Ensimmäinen kuukausi maksetaan allekirjoitettaessa, sitten aina kuukauden alussa." />
+		<text name="tc_help_leasing_2_title" text="Viljely" />
+		<text name="tc_help_leasing_2" text="Vuokramaata viljelet kuin omaasi: työntekijät, apulaiset ja omien peltojen työt kohtelevat sitä niin, ja sato on sinun. Et voi myydä sitä tai rakentaa sille, eikä se vaikuta siihen, paljonko voit lainata. Maata, jolla on rakennuksia, ei voi vuokrata." />
+		<text name="tc_help_leasing_3_title" text="Kun se päättyy" />
+		<text name="tc_help_leasing_3" text="Kaksi kuukautta ennen loppua vuokranantaja kirjoittaa sinulle ja tarjoutuu uusimaan sopimuksen sen hetkisellä vuokralla, ellei suhteenne ole neutraalia huonompi. Jos et uusi, maa palautuu sellaisenaan, sato mukaan lukien. Hallitse vuokrasopimusta -valinnalla, kartalla tai Talous-välilehdellä, voit myös uusia eri ajaksi, ostaa maan sen hinnalla tai päättää vuokrauksen aiemmin enintään kolmen kuukauden vuokralla." />
+		<text name="tc_help_leasing_4_title" text="Vuokrarästit" />
+		<text name="tc_help_leasing_4" text="Vuokra otetaan vain, jos sinulla on rahat. Muuten jäät sen velkaa, ja se otetaan heti, kun voit maksaa. Jos kaksi kuukautta peräkkäin jää maksamatta, viljelijä luottaa sinuun vähemmän. Kolmannen jälkeen hän ottaa maan takaisin ja veloittaa rästit. Et voi uusia sopimusta, jos vuokraa on rästissä. Jos et jätä yhtään kuukautta maksamatta koko aikana, hän pitää sinusta enemmän." />
+		<text name="tc_help_leasing_5_title" text="Tarjoukset ja myynnit" />
+		<text name="tc_help_leasing_5" text="Silloin tällöin viljelijä, jonka kanssa suhteesi on hyvä tai erinomainen, tarjoaa sinulle peltoa tavallista halvemmalla. Jos vuokranantajasi päättää myydä maan, jota vuokraat, saat ostaa sen ensimmäisenä. Jos et osta, vuokrasopimuksesi jatkuu uuden omistajan kanssa." />
+		<text name="tc_help_leasing_6_title" text="Oman maan vuokraaminen" />
+		<text name="tc_help_leasing_6" text="Voit antaa omaa maatasi vuokralle viljelijälle, jos sille ei ole rakennettu mitään. Valitse maa pelin kartalta, sitten Anna maa vuokralle, kesto ja vuokra. Lähiseudun viljelijät vastaavat Saapuneet-kansioon. Hyväksymäsi viljelijä maksaa sinulle joka kuukausi ja viljelee maata omanaan, joten sen töitä voidaan tarjota sinulle. Et voi myydä maata sillä välin, mutta se lasketaan yhä lainarajaasi. Päättäminen ennen aikaisesti maksaa enintään kolmen kuukauden vuokran." />
 		<text name="tc_help_farmerYards_title" text="Maanviljelijöiden pihat" />
 		<text name="tc_help_farmerYards_1" text="Kartalla olevat maatilat, joita kukaan pelaaja ei omista, ovat maanviljelijöiden pihoja, jotka on muokattu heidän rakennuksistaan. Päivänvalossa maanviljelijä seisoo pihallaan. Heidän navetoissaan on eläimiä, jotka näet ollessasi lähellä pihaa (asetus Näytä NPC-viljelijöiden eläimet piilottaa ne). Silloin tällöin viljelijä pyytää sinua myymään, mitä hänen eläimensä tuottavat: muutama lava pihalla, jotka viet omalla lavetillasi myyntipisteeseen." />
 		<text name="tc_help_farmerYards_2_title" text="Pihan perustaminen" />
@@ -3202,7 +3334,7 @@
 		<text name="tc_help_farmerMachines_3_title" text="Missä näet ne" />
 		<text name="tc_help_farmerMachines_3" text="Maanviljelijän kone hajoaa, tarvitsee osan asennuksen, dieseli loppuu tai se lainataan sinulle pihatöihin. Niin kauan kuin joku on poissa, kukaan muu ei voi pyytää sitä." />
 		<text name="tc_help_farmerMachines_5_title" text="Töissä omilla pelloilla" />
-		<text name="tc_help_farmerMachines_5" text="Päivisin saatat nähdä viljelijän työssä omalla pellollaan kylvöstä ja ruiskutuksesta sadonkorjuuseen, yhden kerrallaan. Ensin he tekevät työt, joista olet kieltäytynyt tai joiden tarjous on vanhentunut, sitten muita töitä, joita sinulle ei ole tarjottu. Sato on heidän, etkä pääse heidän koneisiinsa. Asetus Viljelijät työskentelevät pelloillaan kytkee tämän pois." />
+		<text name="tc_help_farmerMachines_5" text="Päivisin saatat nähdä viljelijän työssä omalla pellollaan kylvöstä ja ruiskutuksesta niittoon ja sadonkorjuuseen, yhden kerrallaan. Ensin he tekevät työt, joista olet kieltäytynyt tai joiden tarjous on vanhentunut, sitten muita töitä, joita sinulle ei ole tarjottu. Sato on heidän, niitetty nurmikin, etkä pääse heidän koneisiinsa. Asetus Viljelijät työskentelevät pelloillaan kytkee tämän pois." />
 		<text name="tc_help_farmerMachines_4_title" text="Kuluminen ja vaihto"/>
 		<text name="tc_help_farmerMachines_4" text="Heidän koneisiinsa kertyy käyttötunteja kuukausina, jolloin ne ovat töissä (traktorit ympäri vuoden, puimuri sadonkorjuussa, maanmuokkaus- ja nurmikoneet kaudellaan), ja ne vanhenevat joka kuukausi. Kun kone on kulunut loppuun, viljelijä vaihtaa sen uuteen tai käytettyyn, samaan malliin, jos valitsit sen. Koneet näyttää kunkin koneen käyttötunnit ja iän."/>
 		<text name="tc_help_yardJobs_title" text="Maanviljelijän auttaminen" />

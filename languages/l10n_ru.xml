@@ -21,6 +21,8 @@
 		<text name="tc_toolTip_farmerRetirements" text="Вкл.: время от времени фермер уходит на пенсию, и его ферму — с землёй, двором, техникой и вашими открытыми заказами для него — берёт новый человек, с половиной ваших отношений с прежним фермером. Переименованные или изменённые вами фермеры тоже могут уйти и заменяются навсегда. Выкл.: фермеры сами на пенсию не уходят."/>
 		<text name="tc_setting_farmersWorkFields" text="Фермеры работают на своих полях"/>
 		<text name="tc_toolTip_farmersWorkFields" text="Днём местные фермеры выезжают работать на своих полях, по одному. Они берут работу, от которой вы отказались или которую вам не предлагали. Отключите, если компьютер не справляется."/>
+		<text name="tc_setting_landRent" text="Плата за аренду земли"/>
+		<text name="tc_toolTip_landRent" text="Сколько фермеры берут в год за аренду своей земли, в доле от её цены. Выкл. запрещает новые договоры; уже подписанные продолжаются."/>
 		<text name="tc_setting_staffBreaks" text="Перерывы персонала"/>
 		<text name="tc_toolTip_staffBreaks" text="Вкл.: персонал берёт 15-минутный утренний перерыв, 30 минут на обед и 15-минутный дневной перерыв. «Только обед»: лишь обед. Выкл.: без перерывов. Отключённый перерыв не считается пропущенным и не снижает моральный дух. Уже начавшийся перерыв продолжается до конца."/>
 		<text name="tc_setting_staffBreaks_all" text="Вкл."/>
@@ -166,6 +168,7 @@
 		<text name="tc_equipment_need_palletFlatbed" text="Прицеп-платформа (и погрузчик) для поддонов фермера у него во дворе"/>
 		<text name="tc_equipment_need_animalTrailerTractor" text="Трактор для скотовоза фермера (прицеп ждёт загруженным)"/>
 		<text name="tc_equipment_need_diesel" text="Дизель из ваших запасов в любой ёмкости (топливный прицеп, паллета с баком)"/>
+		<text name="tc_equipment_need_impactWrench" text="Гайковёрт (Advanced Damage System)"/>
 		<text name="tc_detail_age" text="Возраст"/>
 		<text name="tc_detail_workSpeed" text="Скорость работы"/>
 		<text name="tc_detail_tiers" text="Тракторы"/>
@@ -349,7 +352,7 @@
 		<text name="tc_import_balanceAfter" text="Итоговый баланс"/>
 		<text name="tc_import_noMachines" text="У этой компании нет техники."/>
 		<text name="tc_import_staysTitle" text="Остаётся там"/>
-		<text name="tc_import_stays" text="Рекламные кампании не переходят вместе с компанией, здесь придётся купить новые. Также остаются: заказы и счета, мнение фермеров о вас, запасы (вам заплатят часть их стоимости), животные, земля и постройки. Другое сохранение не меняется."/>
+		<text name="tc_import_stays" text="Рекламные кампании не переходят вместе с компанией, здесь придётся купить новые. Также остаются: заказы и счета, мнение фермеров о вас, запасы (вам заплатят часть их стоимости), животные, земля (в том числе арендованная) и постройки. Другое сохранение не меняется."/>
 		<text name="tc_import_status_ready" text="Готово"/>
 		<text name="tc_import_status_loadsMod" text="Загрузит мод"/>
 		<text name="tc_import_status_needsReload" text="Нужна загрузка"/>
@@ -557,6 +560,7 @@
 		<text name="tc_logbook_grewChip" text="Навык +"/>
 		<text name="tc_job_missedNotification" text="Заказ провален: %s на поле %s не выполнено к сроку."/>
 		<text name="tc_job_landSoldNotice" text="Заказ отменён: %s на поле %s. %s купили эту землю, и работа больше не нужна. Никто ничего не теряет."/>
+		<text name="tc_job_landLeasedNotice" text="Заказ отменён: %s на поле %s. Новый арендатор земли: %s, поэтому работа больше не нужна. Никто ничего не теряет."/>
 		<text name="tc_job_movedOnNotice" text="Заказ отменён: %s на поле %s. Культура переросла стадию, на которой работу можно выполнить. Никто ничего не теряет."/>
 		<text name="tc_dispatch_noVehicleReady" text="Работник не может вести ни одну из назначенных машин (свободна ли она и подходит ли для заказа?)."/>
 		<text name="tc_dispatch_failedNotification" text="Не удалось отправить %s на поле %s: %s"/>
@@ -579,6 +583,10 @@
 		<text name="finance_tcCallOffFee" text="Неустойки"/>
 		<text name="tc_moneyType_overheads" text="Накладные расходы"/>
 		<text name="finance_tcOverheads" text="Накладные расходы"/>
+		<text name="tc_moneyType_landRent" text="Аренда земли"/>
+		<text name="finance_tcLandRent" text="Аренда земли"/>
+		<text name="tc_moneyType_lettingIncome" text="Плата от арендаторов"/>
+		<text name="finance_tcLettingIncome" text="Плата от арендаторов"/>
 		<text name="tc_moneyType_claims" text="Компенсации"/>
 		<text name="finance_tcClaims" text="Компенсации"/>
 		<text name="tc_moneyType_legal" text="Юридические расходы"/>
@@ -1950,6 +1958,116 @@
 		<text name="tc_favour_earningsNote" text="За услугу выставляется цена запчасти по прайсу и ничего за работу: её доход — расположение фермера. Поставите запчасть дешевле — разница ваша."/>
 		<text name="tc_yard_mapSet" text="Сделать двором фермера"/>
 		<text name="tc_yard_mapUnset" text="Убрать двор фермера"/>
+		<text name="tc_lease_title" text="Аренда земли"/>
+		<text name="tc_lease_manageTitle" text="Управление арендой"/>
+		<text name="tc_lease_mapLease" text="Арендовать: %s"/>
+		<text name="tc_lease_landlord" text="Владелец"/>
+		<text name="tc_lease_leasedBy" text="Арендатор"/>
+		<text name="tc_lease_area" text="Площадь"/>
+		<text name="tc_lease_price" text="Цена покупки"/>
+		<text name="tc_lease_term" text="Срок"/>
+		<text name="tc_lease_rent" text="Плата"/>
+		<text name="tc_lease_total" text="Плата за весь срок"/>
+		<text name="tc_lease_lastMonth" text="Последний месяц"/>
+		<text name="tc_lease_endFee" text="Плата за прекращение сейчас"/>
+		<text name="tc_lease_renewal" text="Продление"/>
+		<text name="tc_lease_renewTerm" text="Продлить на"/>
+		<text name="tc_lease_renewRent" text="Плата после продления"/>
+		<text name="tc_lease_renewFrom" text="С: %s"/>
+		<text name="tc_lease_renewedUntil" text="Продлено до: %s"/>
+		<text name="tc_lease_years_1" text="1 год"/>
+		<text name="tc_lease_years_3" text="3 года"/>
+		<text name="tc_lease_years_5" text="5 лет"/>
+		<text name="tc_lease_heading" text="Поле %s"/>
+		<text name="tc_lease_note" text="На арендованной земле нельзя строить. Первый месяц оплачивается при подписании, остальные в начале каждого месяца."/>
+		<text name="tc_lease_signButton" text="Подписать договор"/>
+		<text name="tc_lease_renewButton" text="Продлить"/>
+		<text name="tc_lease_buyButton" text="Купить землю"/>
+		<text name="tc_lease_endButton" text="Прекратить аренду"/>
+		<text name="tc_lease_renewConfirm" text="Продлить аренду (последний месяц: %s) за %s в месяц?"/>
+		<text name="tc_lease_buyConfirm" text="Купить эту землю за %s? Аренда закончится, и платить больше не придётся."/>
+		<text name="tc_lease_endConfirm" text="Прекратить аренду сейчас за %s? Земля вернётся как есть, вместе с урожаем."/>
+		<text name="tc_lease_done_lease" text="Договор подписан: землю можно обрабатывать."/>
+		<text name="tc_lease_done_renew" text="Аренда продлена."/>
+		<text name="tc_lease_done_buy" text="Земля куплена: теперь она ваша."/>
+		<text name="tc_lease_done_end" text="Аренда прекращена: земля вернулась к владельцу."/>
+		<text name="tc_lease_problem_noPermission" text="Это может сделать только управляющий фермой."/>
+		<text name="tc_lease_problem_noCompany" text="Чтобы фермер сдал вам землю, нужна компания."/>
+		<text name="tc_lease_problem_off" text="Новые договоры аренды отключены в настройках."/>
+		<text name="tc_lease_problem_owned" text="У этой земли уже есть владелец или арендатор."/>
+		<text name="tc_lease_problem_noLandlord" text="Эта земля не принадлежит ни одному фермеру."/>
+		<text name="tc_lease_problem_relationship" text="Фермер недостаточно хорошо к вам относится, чтобы сдать землю. Отношения должны быть хотя бы нейтральными."/>
+		<text name="tc_lease_problem_buildings" text="На этой земле есть постройки, поэтому арендовать её нельзя."/>
+		<text name="tc_lease_problem_inUse" text="Здесь что-то происходит: принятый заказ, мероприятие или чья-то работа. Попробуйте, когда всё закончится."/>
+		<text name="tc_lease_problem_cantAfford" text="Вам это не по карману."/>
+		<text name="tc_lease_problem_notLeased" text="Вы больше не арендуете эту землю."/>
+		<text name="tc_lease_problem_cantRenew" text="Сейчас эту аренду нельзя продлить."/>
+		<text name="tc_lease_problem_badTerm" text="Такой срок выбрать нельзя."/>
+		<text name="tc_lease_endingTitle" text="Ваша аренда заканчивается"/>
+		<text name="tc_lease_endingBody" text="Аренда моей земли (поле %s) скоро заканчивается. Последний месяц: %s, год %s. Потом земля вернётся ко мне как есть, вместе с урожаем."/>
+		<text name="tc_lease_endedNotice" text="Аренда поля %s закончилась, и земля вернулась к владельцу."/>
+		<text name="tc_lease_owed" text="Долг по аренде"/>
+		<text name="tc_lease_late_1" text="Долг за 1 месяц"/>
+		<text name="tc_lease_late_2" text="Долг за 2 месяца"/>
+		<text name="tc_lease_paidUp" text="Оплачено"/>
+		<text name="tc_lease_renewRefused" text="Отказ (отношения)"/>
+		<text name="tc_lease_renewOwing" text="Отказ (долг)"/>
+		<text name="tc_lease_payButton" text="Оплатить"/>
+		<text name="tc_lease_letGoButton" text="Не продлевать"/>
+		<text name="tc_lease_done_pay" text="Аренда оплачена: долгов нет."/>
+		<text name="tc_lease_problem_owing" text="За эту землю есть долг по аренде. Сначала погасите его."/>
+		<text name="tc_lease_renewBody" text="Аренда моей земли (поле %s) скоро заканчивается. Последний месяц: %s, год %s. Охотно продлю её на тот же срок (%s) за %s в месяц. Иначе земля вернётся ко мне как есть, вместе с урожаем."/>
+		<text name="tc_lease_refusedBody" text="Аренда моей земли (поле %s) скоро заканчивается. Последний месяц: %s, год %s. При наших нынешних отношениях я её не продлю. Исправьте это до конца срока, и я ещё подумаю. Иначе земля вернётся ко мне как есть, вместе с урожаем."/>
+		<text name="tc_lease_arrearsTitle" text="Плата задерживается"/>
+		<text name="tc_lease_arrearsBody" text="Плата за этот месяц не пришла (поле %s). Ваш долг: %s. Я спишу его, как только у вас будут деньги, и если это случится скоро, ничего страшного."/>
+		<text name="tc_lease_arrearsBodyWarning" text="Уже второй месяц подряд нет платы (поле %s), и мне это не нравится. Ваш долг: %s. Ещё один месяц, и я забираю землю."/>
+		<text name="tc_lease_takenBackTitle" text="Моя земля возвращается ко мне"/>
+		<text name="tc_lease_takenBackBody" text="Три месяца без платы, и хватит. Я забираю землю как есть (поле %s), а долг с вас списан: %s."/>
+		<text name="tc_firstRefusal_title" text="Право первой покупки арендованной земли"/>
+		<text name="tc_firstRefusal_body" text="Я продаю землю, которую вы у меня арендуете (поле %s). Вы можете купить её раньше всех за %s. Если откажетесь или не ответите в течение месяца, новым владельцем будет %s. Ваша аренда продолжится на тех же условиях."/>
+		<text name="tc_fieldSold_body_leased" text="%s продаёт %s. Новый владелец: %s. Земля сдана в аренду, и аренда продолжается на тех же условиях."/>
+		<text name="tc_fieldSold_body_tenant" text="%s продаёт %s. Новый владелец, который и так арендовал эту землю: %s."/>
+		<text name="tc_landOffer_eventName" text="Фермер предлагает поле"/>
+		<text name="tc_landOffer_title" text="Поле в аренду"/>
+		<text name="tc_landOffer_body_cuttingBack" text="Я немного сокращаю хозяйство, и эта земля мне уже ни к чему (поле %s). Возьмёте её? Отдам за %s в месяц, дешевле, чем обычно прошу."/>
+		<text name="tc_landOffer_body_shortOfHelp" text="В этом году не могу найти помощников, и земля пропадает (поле %s). Возьмёте её? Отдам за %s в месяц, дешевле, чем обычно прошу."/>
+		<text name="tc_landOffer_body_unwell" text="Здоровье подводит, и с этой землёй мне не справиться (поле %s). Возьмёте её? Отдам за %s в месяц, дешевле, чем обычно прошу."/>
+		<text name="tc_landOffer_acceptButton" text="Принять"/>
+		<text name="tc_letting_mapLet" text="Сдать землю в аренду"/>
+		<text name="tc_letting_manageTitle" text="Управление сдачей"/>
+		<text name="tc_letting_farmer" text="Фермер"/>
+		<text name="tc_letting_tenant" text="Арендатор"/>
+		<text name="tc_letting_asking" text="Желаемая плата (% от обычной)"/>
+		<text name="tc_letting_note" text="Арендатор работает на земле как на своей и получает нынешний урожай. Вам достанется его урожай, когда земля вернётся. Ответы приходят в течение следующего месяца, и обычно их больше, если просить меньше."/>
+		<text name="tc_letting_precisionFarming" text="Карта почвы Precision Farming для этой земли пропадёт при сдаче, а карта урожайности и тогда, и при возврате."/>
+		<text name="tc_letting_returnNote" text="В конце земля вернётся как есть, вместе с урожаем. Если там что-то происходит, она вернётся, когда это закончится."/>
+		<text name="tc_letting_advertButton" text="Дать объявление"/>
+		<text name="tc_letting_endButton" text="Прекратить сдачу"/>
+		<text name="tc_letting_withdrawConfirm" text="Вы предлагаете эту землю за %s в месяц. Снять объявление?"/>
+		<text name="tc_letting_acceptConfirm" text="Сдать эту землю? Арендатор: %s, срок: %s, плата: %s в месяц. Земля передаётся как есть, вместе с урожаем."/>
+		<text name="tc_letting_endConfirm" text="Прекратить сдачу сейчас за %s? Арендатору это не понравится. Земля вернётся как есть, вместе с урожаем, как только там ничего не будет происходить."/>
+		<text name="tc_letting_chipLet" text="Сдана"/>
+		<text name="tc_letting_chipAdvert" text="Сдаётся"/>
+		<text name="tc_letting_returning" text="Когда освободится"/>
+		<text name="tc_letting_replyTitle" text="Хочу арендовать вашу землю"/>
+		<text name="tc_letting_replyBody" text="Вижу, вы сдаёте землю (поле %s). Возьму её на срок: %s, за %s в месяц, как вы и просите."/>
+		<text name="tc_letting_noReplyTitle" text="Желающих на вашу землю нет"/>
+		<text name="tc_letting_noReplyBody" text="На ваше объявление (поле %s) за месяц никто не ответил, и оно снято. Если просить меньше, может ответить больше фермеров."/>
+		<text name="tc_letting_endingTitle" text="Аренда вашей земли заканчивается"/>
+		<text name="tc_letting_renewBody" text="Моя аренда вашей земли (поле %s) скоро заканчивается. Последний месяц: %s, год %s. Хочу оставить её на тот же срок (%s) за %s в месяц. Иначе она вернётся к вам как есть, вместе с урожаем."/>
+		<text name="tc_letting_leavingBody" text="Моя аренда вашей земли (поле %s) скоро заканчивается. Последний месяц: %s, год %s. Продлевать её не буду. Потом земля вернётся к вам как есть, вместе с урожаем."/>
+		<text name="tc_letting_returnedNotice" text="Аренда закончилась (поле %s), и вы снова можете работать на этой земле."/>
+		<text name="tc_letting_heldNotice" text="Аренда закончилась (поле %s), но там ещё что-то происходит. Земля вернётся к вам, когда это закончится, а до тех пор вам платят аренду."/>
+		<text name="tc_letting_done_advertise" text="Объявление дано: ответы придут во входящие в течение следующего месяца."/>
+		<text name="tc_letting_done_withdraw" text="Объявление снято."/>
+		<text name="tc_letting_done_accept" text="Земля сдана: первый месяц оплачен."/>
+		<text name="tc_letting_done_end" text="Сдача прекращена: земля вернётся, как только освободится."/>
+		<text name="tc_letting_problem_notOwned" text="Эта земля не ваша или уже сдана."/>
+		<text name="tc_letting_problem_leased" text="Вы сами арендуете эту землю, поэтому сдать её нельзя."/>
+		<text name="tc_letting_problem_noField" text="На этой земле нет поля."/>
+		<text name="tc_letting_problem_buildings" text="На этой земле есть ваши постройки или другие объекты, поэтому сдать её нельзя."/>
+		<text name="tc_letting_problem_gone" text="Это предложение больше не действует."/>
+		<text name="tc_letting_problem_notLet" text="Эта земля больше не сдаётся."/>
 		<text name="tc_claims_cause_tampering" text="запчасти сняты или подменены во время ремонта"/>
 		<text name="tc_drivers_customerVehicle" text="%s — машина заказчика в ремонте, поэтому её не могут вести ИИ-помощники, AutoDrive, Courseplay и Follow Me."/>
 		<text name="tc_drivers_customerVehicleDialog" text="Это машина заказчика в ремонте, поэтому её не могут вести ИИ-помощники, AutoDrive, Courseplay и Follow Me."/>
@@ -2204,6 +2322,8 @@
 		<text name="tc_finances_status_pursuing" text="Взыскание"/>
 		<text name="tc_finances_noInvoices" text="Нет неоплаченных счетов."/>
 		<text name="tc_finances_noInvoiceHistory" text="За последние два года нет оплаченных или списанных счетов."/>
+		<text name="tc_finances_viewLeases" text="Аренда земли"/>
+		<text name="tc_finances_noLeases" text="Вы не арендуете и не сдаёте землю."/>
 		<text name="tc_finances_invoiceHeading" text="Счёт"/>
 		<text name="tc_finances_noInvoiceSelected" text="Счета за выполненные заказы находятся здесь, пока заказчик не заплатит."/>
 		<text name="tc_finances_invoiceTitle" text="%s на поле %s"/>
@@ -3195,6 +3315,18 @@
 		<text name="tc_help_goodwill_4" text="Каждый день опоздания стоит расположения и немного доверия, а напоминание приходит ежедневно. Через три дня за ней приедут: вы теряете всё расположение, доверие сильно падает, и вы платите за хлопоты."/>
 		<text name="tc_help_goodwill_5_title" text="Одолжить технику"/>
 		<text name="tc_help_goodwill_5" text="Время от времени фермер, с которым у вас хорошие или отличные отношения, просит одолжить вашу технику, подходящую к сезону. Одолженная техника какое-то время отсутствует: её нельзя ни использовать, ни продать, пока она не вернётся, с частью израсходованного топлива. Взамен вы получаете добрую волю и чуть больше доверия. Отказ ничего не стоит."/>
+		<text name="tc_help_leasing_title" text="Аренда земли"/>
+		<text name="tc_help_leasing_1" text="Фермер, с которым у вас хотя бы нейтральные отношения, сдаст вам свою землю. Выберите её на карте в игре, нажмите «Арендовать» в её окне и выберите срок: 1 год, 3 года или 5 лет. Плата составляет долю от цены земли, при хороших или отличных отношениях меньшую, и не меняется весь срок. Первый месяц оплачивается при подписании, остальные в начале каждого месяца."/>
+		<text name="tc_help_leasing_2_title" text="Работа на ней"/>
+		<text name="tc_help_leasing_2" text="Арендованную землю вы обрабатываете как свою: сотрудники, помощники и работы на своих полях относятся к ней так же, а урожай ваш. Её нельзя продать или застроить, и она не учитывается в сумме, которую вы можете занять. Землю с постройками арендовать нельзя."/>
+		<text name="tc_help_leasing_3_title" text="Когда срок заканчивается"/>
+		<text name="tc_help_leasing_3" text="За два месяца до конца владелец напишет вам и предложит продлить аренду по действующей на тот момент плате, если ваши отношения не хуже нейтральных. Если не продлить, земля вернётся как есть, вместе с урожаем. Управление арендой, на карте или на вкладке «Финансы», также позволяет продлить её на другой срок, купить землю по её цене или прекратить аренду раньше не более чем за три месячных платежа."/>
+		<text name="tc_help_leasing_4_title" text="Если не хватает денег"/>
+		<text name="tc_help_leasing_4" text="Плата списывается, только если у вас есть деньги. Если нет, она остаётся долгом и списывается, как только вы сможете заплатить. После двух пропущенных месяцев подряд фермер доверяет вам меньше. После трёх он забирает землю и списывает долг. Пока есть долг, продлить аренду нельзя. Если за весь срок не пропустить ни месяца, он станет относиться к вам лучше."/>
+		<text name="tc_help_leasing_5_title" text="Предложения и продажи"/>
+		<text name="tc_help_leasing_5" text="Иногда фермер, с которым у вас хорошие или отличные отношения, предлагает вам поле дешевле обычного. Если владелец решит продать землю, которую вы арендуете, вы можете купить её первым. Если не купите, аренда продолжится у нового владельца."/>
+		<text name="tc_help_leasing_6_title" text="Сдача своей земли"/>
+		<text name="tc_help_leasing_6" text="Свою землю можно сдать фермеру, если на ней ничего не построено. Выберите её на карте в игре, нажмите «Сдать землю в аренду», затем выберите срок и плату. Фермеры поблизости ответят во входящие. Тот, кого вы примете, платит вам каждый месяц и работает на земле как на своей, поэтому работы на ней могут предложить вам. Продать её в это время нельзя, но она по-прежнему учитывается в сумме, которую вы можете занять. Досрочное прекращение стоит до трёх месячных плат."/>
 		<text name="tc_help_farmerYards_title" text="Дворы фермеров"/>
 		<text name="tc_help_farmerYards_1" text="Фермы на карте, которыми не владеет ни один игрок, — дворы фермеров, определённые по их постройкам. В светлое время фермер стоит у себя во дворе. В их постройках есть животные, которых видно, когда вы рядом с двором (настройка «Показывать животных NPC-фермеров» их отключает). Время от времени фермер просит продать то, что дают его животные: несколько поддонов во дворе, которые нужно отвезти на своей платформе в пункт продажи."/>
 		<text name="tc_help_farmerYards_2_title" text="Настройка двора"/>
@@ -3212,7 +3344,7 @@
 		<text name="tc_help_farmerMachines_3_title" text="Где вы их увидите"/>
 		<text name="tc_help_farmerMachines_3" text="Машина фермера ломается, ей нужно поставить запчасть, у неё кончается дизель, или её дают вам для заказа в его дворе. Пока машина на выезде, никто другой не может её запросить."/>
 		<text name="tc_help_farmerMachines_5_title" text="Работа на своих полях"/>
-		<text name="tc_help_farmerMachines_5" text="Днём можно увидеть, как фермер работает на своём поле, от посева и опрыскивания до уборки, по одному за раз. Сначала они берутся за предложения, от которых вы отказались или которые истекли, затем за другую работу, которую вам не предлагали. Урожай принадлежит им, а сесть в их машины нельзя. Отключается настройкой «Фермеры работают на своих полях»."/>
+		<text name="tc_help_farmerMachines_5" text="Днём можно увидеть, как фермер работает на своём поле, от посева и опрыскивания до покоса и уборки, по одному за раз. Сначала они берутся за предложения, от которых вы отказались или которые истекли, затем за другую работу, которую вам не предлагали. Урожай и скошенная трава принадлежат им, а сесть в их машины нельзя. Отключается настройкой «Фермеры работают на своих полях»."/>
 		<text name="tc_help_farmerMachines_4_title" text="Износ и замена"/>
 		<text name="tc_help_farmerMachines_4" text="Их машины набирают моточасы в те месяцы, когда работают (тракторы круглый год, комбайн в уборку, почвообрабатывающая и кормозаготовительная техника в свой сезон), и стареют каждый месяц. Когда машина изношена, фермер заменяет её новой или подержанной, той же модели, если её выбрали вы. «Техника» показывает моточасы и возраст каждой машины."/>
 		<text name="tc_help_yardJobs_title" text="Помощь фермеру"/>

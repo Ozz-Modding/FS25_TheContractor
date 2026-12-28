@@ -21,6 +21,8 @@
 		<text name="tc_toolTip_farmerRetirements" text="Zapnuto: Občas farmář odejde do důchodu a nový člověk převezme jeho farmu s jejími pozemky, dvorem, stroji a vašimi volnými pracovními místy, za polovinu vašeho vztahu se starým farmářem. Farmáři, které jste přejmenovali nebo upravili, mohou také odejít do důchodu a jsou nahrazeni nadobro. Vypnuto: farmáři nikdy neodejdou do důchodu sami." />
 		<text name="tc_setting_farmersWorkFields" text="Farmáři pracují na svých polích" />
 		<text name="tc_toolTip_farmersWorkFields" text="Přes den uvidíš místní farmáře pracovat na vlastních polích, vždy jen jednoho. Dělají práci, kterou jsi odmítl nebo která ti nebyla nabídnuta. Pokud tvůj počítač nestíhá, vypni to." />
+		<text name="tc_setting_landRent" text="Pachtovné za půdu" />
+		<text name="tc_toolTip_landRent" text="Kolik farmáři chtějí ročně za pronájem své půdy, jako podíl z její ceny. Vypnutí zastaví nové smlouvy; už podepsané běží dál." />
 		<text name="tc_setting_staffBreaks" text="Přestávky pro zaměstnance" />
 		<text name="tc_toolTip_staffBreaks" text="Zapnuto: zaměstnanci mají 15minutovou ranní přestávku, 30minutovou obědovou a 15minutovou odpolední přestávku. Pouze obědová přestávka: pouze obědová. Vypnuto: žádné přestávky. Přestávka, která je volná, se nikdy nevynechá, takže nestojí žádnou morálku. Přestávka, která již probíhá, si stále běží." />
 		<text name="tc_setting_staffBreaks_all" text="Zapnuto" />
@@ -166,6 +168,7 @@
 		<text name="tc_equipment_need_palletFlatbed" text="Plochý přívěs (a vysokozdvižný vozík nebo nakladač) na farmářovy palety na jeho dvoře" />
 		<text name="tc_equipment_need_animalTrailerTractor" text="Traktor pro farmářův přívěs na zvířata (čeká naložený)" />
 		<text name="tc_equipment_need_diesel" text="Nafta z vašich vlastních zásob, v čemkoli, co ji přepravuje (přívěs na palivo, paleta s naftou)" />
+		<text name="tc_equipment_need_impactWrench" text="Rázový utahovák (Advanced Damage System)" />
 		<text name="tc_detail_age" text="Věk" />
 		<text name="tc_detail_workSpeed" text="Pracovní rychlost" />
 		<text name="tc_detail_tiers" text="Traktory" />
@@ -349,7 +352,7 @@
 		<text name="tc_import_balanceAfter" text="Konečný zůstatek" />
 		<text name="tc_import_noMachines" text="Tato společnost nemá žádné stroje." />
 		<text name="tc_import_staysTitle" text="Zůstane tam" />
-		<text name="tc_import_stays" text="Reklamní kampaně se společností nepřejdou, takže si zde musíte koupit nové. Zůstanou také: zakázky a faktury, názory farmářů na vás, zásoby (dostanete část jejich hodnoty), zvířata, pozemky a budovy. Druhá uložená pozice se nezmění." />
+		<text name="tc_import_stays" text="Reklamní kampaně se společností nepřejdou, takže si zde musíte koupit nové. Zůstanou také: zakázky a faktury, názory farmářů na vás, zásoby (dostanete část jejich hodnoty), zvířata, pozemky (i pronajaté) a budovy. Druhá uložená pozice se nezmění." />
 		<text name="tc_import_status_ready" text="Připraven" />
 		<text name="tc_import_status_loadsMod" text="Načte mod" />
 		<text name="tc_import_status_needsReload" text="Po načtení hry" />
@@ -557,6 +560,7 @@
 		<text name="tc_logbook_grewChip" text="Zvyšování dovedností" />
 		<text name="tc_job_missedNotification" text="Úloha selhala: %s na poli %s nebyla dokončena v termínu." />
 		<text name="tc_job_landSoldNotice" text="Úkol zrušen: %s na poli %s. %s koupil pozemek, takže práce již není žádoucí. Ani jedna strana nic neztratila." />
+		<text name="tc_job_landLeasedNotice" text="Zakázka zrušena: %s na poli %s. %s má půdu nově v pachtu, takže práce už není potřeba. Nikdo o nic nepřijde." />
 		<text name="tc_job_movedOnNotice" text="Úkol zrušen: %s na poli %s. Plodina mezitím přerostla fázi, kdy šlo práci udělat. Ani jedna strana nic neztratila." />
 		<text name="tc_dispatch_noVehicleReady" text="Žádné z přidělených zařízení nemůže pracovník řídit (je zdarma a může tuto práci vykonávat?)." />
 		<text name="tc_dispatch_failedNotification" text="Nelze vyslat %s na poli %s: %s" />
@@ -579,6 +583,10 @@
 		<text name="finance_tcCallOffFee" text="Poplatky za odvolání" />
 		<text name="tc_moneyType_overheads" text="Provozní režie" />
 		<text name="finance_tcOverheads" text="Provozní režie" />
+		<text name="tc_moneyType_landRent" text="Pachtovné" />
+		<text name="finance_tcLandRent" text="Pachtovné" />
+		<text name="tc_moneyType_lettingIncome" text="Pachtovné od pachtýřů" />
+		<text name="finance_tcLettingIncome" text="Pachtovné od pachtýřů" />
 		<text name="tc_moneyType_claims" text="Nároky na odškodnění" />
 		<text name="finance_tcClaims" text="Nároky na odškodnění" />
 		<text name="tc_moneyType_legal" text="Právní poplatky" />
@@ -1947,6 +1955,116 @@
 		<text name="tc_favour_earningsNote" text="Za laskavost se účtuje katalogová cena dílu a nic za práci: to, co si vydělá, je dobrá vůle farmáře. Namontuj levnější díl a rozdíl si necháš." />
 		<text name="tc_yard_mapSet" text="Nastavit jako farmářský dvůr" />
 		<text name="tc_yard_mapUnset" text="Zrušit nastavení jako farmářský dvůr" />
+		<text name="tc_lease_title" text="Pronajmout půdu" />
+		<text name="tc_lease_manageTitle" text="Spravovat pacht" />
+		<text name="tc_lease_mapLease" text="Pronajmout: %s" />
+		<text name="tc_lease_landlord" text="Vlastník" />
+		<text name="tc_lease_leasedBy" text="Pronajato komu" />
+		<text name="tc_lease_area" text="Výměra" />
+		<text name="tc_lease_price" text="Kupní cena" />
+		<text name="tc_lease_term" text="Doba" />
+		<text name="tc_lease_rent" text="Pachtovné" />
+		<text name="tc_lease_total" text="Pachtovné za celou dobu" />
+		<text name="tc_lease_lastMonth" text="Poslední měsíc" />
+		<text name="tc_lease_endFee" text="Cena za ukončení teď" />
+		<text name="tc_lease_renewal" text="Prodloužení" />
+		<text name="tc_lease_renewTerm" text="Prodloužit o" />
+		<text name="tc_lease_renewRent" text="Pachtovné po prodloužení" />
+		<text name="tc_lease_renewFrom" text="Od: %s" />
+		<text name="tc_lease_renewedUntil" text="Prodlouženo do: %s" />
+		<text name="tc_lease_years_1" text="1 rok" />
+		<text name="tc_lease_years_3" text="3 roky" />
+		<text name="tc_lease_years_5" text="5 let" />
+		<text name="tc_lease_heading" text="Pole %s" />
+		<text name="tc_lease_note" text="Na pronajaté půdě nelze stavět. První měsíc zaplatíte při podpisu, další vždy na začátku měsíce." />
+		<text name="tc_lease_signButton" text="Podepsat smlouvu" />
+		<text name="tc_lease_renewButton" text="Prodloužit" />
+		<text name="tc_lease_buyButton" text="Koupit půdu" />
+		<text name="tc_lease_endButton" text="Ukončit pacht" />
+		<text name="tc_lease_renewConfirm" text="Prodloužit tento pacht (poslední měsíc: %s) za %s měsíčně?" />
+		<text name="tc_lease_buyConfirm" text="Koupit tuto půdu za %s? Pacht skončí a už nic neplatíte." />
+		<text name="tc_lease_endConfirm" text="Ukončit tento pacht teď za %s? Půda se vrátí tak, jak je, i s úrodou." />
+		<text name="tc_lease_done_lease" text="Smlouva podepsána: na půdě můžete hospodařit." />
+		<text name="tc_lease_done_renew" text="Pacht prodloužen." />
+		<text name="tc_lease_done_buy" text="Půda koupena: teď je vaše." />
+		<text name="tc_lease_done_end" text="Pacht ukončen: půda se vrátila vlastníkovi." />
+		<text name="tc_lease_problem_noPermission" text="To může udělat jen správce farmy." />
+		<text name="tc_lease_problem_noCompany" text="Než vám farmář pronajme půdu, potřebujete společnost." />
+		<text name="tc_lease_problem_off" text="Nové pachty jsou v nastavení vypnuté." />
+		<text name="tc_lease_problem_owned" text="Tato půda už má vlastníka nebo nájemce." />
+		<text name="tc_lease_problem_noLandlord" text="Tuto půdu nevlastní žádný farmář." />
+		<text name="tc_lease_problem_relationship" text="Farmář o vás nemá dost dobré mínění, aby vám půdu pronajal. Vztah musí být alespoň neutrální." />
+		<text name="tc_lease_problem_buildings" text="Na této půdě jsou budovy, takže ji nelze pronajmout." />
+		<text name="tc_lease_problem_inUse" text="Něco se tu děje: přijatá zakázka, akce nebo někdo pracuje. Zkuste to, až to skončí." />
+		<text name="tc_lease_problem_cantAfford" text="To si nemůžete dovolit." />
+		<text name="tc_lease_problem_notLeased" text="Tuto půdu už nemáte pronajatou." />
+		<text name="tc_lease_problem_cantRenew" text="Tento pacht teď nelze prodloužit." />
+		<text name="tc_lease_problem_badTerm" text="Takovou dobu nelze zvolit." />
+		<text name="tc_lease_endingTitle" text="Váš pacht končí" />
+		<text name="tc_lease_endingBody" text="Váš pacht mé půdy (pole %s) brzy skončí. Poslední měsíc: %s, rok %s. Potom se mi půda vrátí tak, jak je, i s úrodou." />
+		<text name="tc_lease_endedNotice" text="Váš pacht pole %s skončil a půda se vrátila vlastníkovi." />
+		<text name="tc_lease_owed" text="Dlužné pachtovné" />
+		<text name="tc_lease_late_1" text="1 měsíc pozadu" />
+		<text name="tc_lease_late_2" text="2 měsíce pozadu" />
+		<text name="tc_lease_paidUp" text="Zaplaceno" />
+		<text name="tc_lease_renewRefused" text="Odmítnuto (vztah)" />
+		<text name="tc_lease_renewOwing" text="Odmítnuto (dluh)" />
+		<text name="tc_lease_payButton" text="Zaplatit" />
+		<text name="tc_lease_letGoButton" text="Nechat skončit" />
+		<text name="tc_lease_done_pay" text="Pachtovné zaplaceno: nic nedlužíte." />
+		<text name="tc_lease_problem_owing" text="Za tuto půdu dlužíte pachtovné. Nejdřív ho zaplaťte." />
+		<text name="tc_lease_renewBody" text="Váš pacht mé půdy (pole %s) brzy skončí. Poslední měsíc: %s, rok %s. Rád ho prodloužím na stejnou dobu (%s) za %s měsíčně. Jinak se mi půda vrátí tak, jak je, i s úrodou." />
+		<text name="tc_lease_refusedBody" text="Váš pacht mé půdy (pole %s) brzy skončí. Poslední měsíc: %s, rok %s. Podle toho, jak to mezi námi vypadá, ho neprodloužím. Dejte to do té doby do pořádku a ještě si to rozmyslím. Jinak se mi půda vrátí tak, jak je, i s úrodou." />
+		<text name="tc_lease_arrearsTitle" text="Pachtovné se opozdilo" />
+		<text name="tc_lease_arrearsBody" text="Pachtovné za tento měsíc nedorazilo (pole %s). Dlužíte mi %s. Strhnu si ho, jakmile budete mít peníze, a když to bude brzy, nic se neděje." />
+		<text name="tc_lease_arrearsBodyWarning" text="Už druhý měsíc po sobě nepřišlo pachtovné (pole %s) a to se mi nelíbí. Dlužíte mi %s. Ještě jeden měsíc a beru si půdu zpátky." />
+		<text name="tc_lease_takenBackTitle" text="Vzal jsem si půdu zpátky" />
+		<text name="tc_lease_takenBackBody" text="Tři měsíce bez pachtovného stačí. Půdu jsem si vzal zpátky tak, jak je (pole %s), a dluh vám byl stržen: %s." />
+		<text name="tc_firstRefusal_title" text="Předkupní právo na pronajatou půdu" />
+		<text name="tc_firstRefusal_body" text="Prodávám půdu, kterou máte ode mě v pachtu (pole %s). Můžete ji mít přednostně za %s. Když odmítnete nebo se měsíc neozvete, novým majitelem bude %s. Váš pacht by pokračoval za stejných podmínek." />
+		<text name="tc_fieldSold_body_leased" text="%s prodává: %s. Nový majitel: %s. Půda je v pachtu a ten pokračuje za stejných podmínek." />
+		<text name="tc_fieldSold_body_tenant" text="%s prodává: %s. Nový majitel, který ji už měl v pachtu: %s." />
+		<text name="tc_landOffer_eventName" text="Farmář nabízí pole" />
+		<text name="tc_landOffer_title" text="Pole k pronájmu" />
+		<text name="tc_landOffer_body_cuttingBack" text="Trochu omezuji hospodaření a tohle pole je pro mě navíc: %s. Vzali byste si ho? Nechám vám ho za %s měsíčně, levněji než obvykle." />
+		<text name="tc_landOffer_body_shortOfHelp" text="Letos nemůžu sehnat dost lidí a tohle pole leží ladem: %s. Vzali byste si ho? Nechám vám ho za %s měsíčně, levněji než obvykle." />
+		<text name="tc_landOffer_body_unwell" text="Zdraví mi neslouží a tohle pole už nezvládám: %s. Vzali byste si ho? Nechám vám ho za %s měsíčně, levněji než obvykle." />
+		<text name="tc_landOffer_acceptButton" text="Přijmout" />
+		<text name="tc_letting_mapLet" text="Propachtovat půdu" />
+		<text name="tc_letting_manageTitle" text="Spravovat propachtování" />
+		<text name="tc_letting_farmer" text="Farmář" />
+		<text name="tc_letting_tenant" text="Pachtýř" />
+		<text name="tc_letting_asking" text="Požadované pachtovné (% obvyklého)" />
+		<text name="tc_letting_note" text="Pachtýř na půdě hospodaří jako na své a získá současnou úrodu. Vy získáte jeho, až se půda vrátí. Odpovědi přicházejí během dalšího měsíce, obvykle jich je víc, když chcete méně." />
+		<text name="tc_letting_precisionFarming" text="Mapa půdy z Precision Farming se pro tuto půdu ztratí při propachtování, mapa výnosů tehdy i při vrácení." />
+		<text name="tc_letting_returnNote" text="Na konci se půda vrátí tak, jak je, i s úrodou. Pokud se tam něco děje, vrátí se, až to skončí." />
+		<text name="tc_letting_advertButton" text="Podat inzerát" />
+		<text name="tc_letting_endButton" text="Ukončit smlouvu" />
+		<text name="tc_letting_withdrawConfirm" text="Nabízíte tuto půdu za %s měsíčně. Stáhnout inzerát?" />
+		<text name="tc_letting_acceptConfirm" text="Propachtovat tuto půdu? Pachtýř: %s, doba: %s, pachtovné: %s měsíčně. Předává se tak, jak je, i s úrodou." />
+		<text name="tc_letting_endConfirm" text="Ukončit toto propachtování teď za %s? Pachtýři se to líbit nebude. Půda se vrátí tak, jak je, i s úrodou, jakmile se tam nic nebude dít." />
+		<text name="tc_letting_chipLet" text="Propachtováno" />
+		<text name="tc_letting_chipAdvert" text="V nabídce" />
+		<text name="tc_letting_returning" text="Až se uvolní" />
+		<text name="tc_letting_replyTitle" text="Mám zájem o vaši půdu" />
+		<text name="tc_letting_replyBody" text="Všiml jsem si, že nabízíte půdu (pole %s). Vezmu si ji na dobu %s za %s měsíčně, jak žádáte." />
+		<text name="tc_letting_noReplyTitle" text="O vaši půdu není zájem" />
+		<text name="tc_letting_noReplyBody" text="Na váš inzerát (pole %s) měsíc nikdo neodpověděl a skončil. Když budete chtít méně, možná se ozve víc farmářů." />
+		<text name="tc_letting_endingTitle" text="Pacht vaší půdy končí" />
+		<text name="tc_letting_renewBody" text="Můj pacht vaší půdy (pole %s) brzy skončí. Poslední měsíc: %s, rok %s. Rád si ji nechám na stejnou dobu (%s) za %s měsíčně. Jinak se vám vrátí tak, jak je, i s úrodou." />
+		<text name="tc_letting_leavingBody" text="Můj pacht vaší půdy (pole %s) brzy skončí. Poslední měsíc: %s, rok %s. Prodlužovat ho nebudu. Pak se vám půda vrátí tak, jak je, i s úrodou." />
+		<text name="tc_letting_returnedNotice" text="Propachtování skončilo (pole %s) a na půdě můžete znovu hospodařit." />
+		<text name="tc_letting_heldNotice" text="Propachtování skončilo (pole %s), ale ještě se tam něco děje. Půda se vám vrátí, až to skončí, a do té doby dostáváte pachtovné." />
+		<text name="tc_letting_done_advertise" text="Inzerát podán: odpovědi přijdou do schránky během dalšího měsíce." />
+		<text name="tc_letting_done_withdraw" text="Inzerát stažen." />
+		<text name="tc_letting_done_accept" text="Půda propachtována: první měsíc je zaplacen." />
+		<text name="tc_letting_done_end" text="Propachtování ukončeno: půda se vrátí, jakmile se uvolní." />
+		<text name="tc_letting_problem_notOwned" text="Tato půda není vaše, nebo už je propachtovaná." />
+		<text name="tc_letting_problem_leased" text="Tuto půdu máte sami pronajatou, takže ji nemůžete propachtovat." />
+		<text name="tc_letting_problem_noField" text="Na této půdě není žádné pole." />
+		<text name="tc_letting_problem_buildings" text="Na této půdě máte budovy nebo jiné objekty, takže ji nelze propachtovat." />
+		<text name="tc_letting_problem_gone" text="Tato nabídka už neplatí." />
+		<text name="tc_letting_problem_notLet" text="Tato půda už není propachtovaná." />
 		<text name="tc_claims_cause_tampering" text="díly odebrané nebo vyměněné během opravy" />
 		<text name="tc_drivers_customerVehicle" text="%s je stroj zákazníka v opravě, takže ho nemohou řídit pomocníci AI, AutoDrive, Courseplay a Follow Me." />
 		<text name="tc_drivers_customerVehicleDialog" text="Toto je stroj zákazníka v opravě, takže ho nemohou řídit pomocníci AI, AutoDrive, Courseplay a Follow Me." />
@@ -2198,6 +2316,8 @@
 		<text name="tc_finances_status_pursuing" text="Probíhá" />
 		<text name="tc_finances_noInvoices" text="Žádné nezaplacené faktury." />
 		<text name="tc_finances_noInvoiceHistory" text="Žádné zaplacené ani odepsané faktury za poslední dva roky." />
+		<text name="tc_finances_viewLeases" text="Pronajatá půda" />
+		<text name="tc_finances_noLeases" text="Nemáte pronajatou ani propachtovanou žádnou půdu." />
 		<text name="tc_finances_invoiceHeading" text="Faktura" />
 		<text name="tc_finances_noInvoiceSelected" text="Zde jsou fakturovány dokončené zakázky, dokud zákazník nezaplatí." />
 		<text name="tc_finances_invoiceTitle" text="%s na poli %s" />
@@ -3185,6 +3305,18 @@
 		<text name="tc_help_goodwill_4" text="Každý den zpoždění stojí dobrou vůli a trochu důvěry a každý den přijde připomínka. Po třech dnech si pro něj přijedou: přijdete o veškerou dobrou vůli, důvěra hodně utrpí a zaplatíte za starosti."/>
 		<text name="tc_help_goodwill_5_title" text="Půjčení stroje"/>
 		<text name="tc_help_goodwill_5" text="Občas tě farmář, se kterým máš dobré nebo výborné vztahy, požádá o půjčení jednoho z tvých strojů, který se hodí k ročnímu období. Když ho půjčíš, bude chvíli pryč: nemůžeš ho používat ani prodat, dokud se nevrátí, s částí spotřebovaného paliva. Za to získáš dobrou vůli a o něco větší důvěru. Odmítnutí nic nestojí."/>
+		<text name="tc_help_leasing_title" text="Pronájem půdy" />
+		<text name="tc_help_leasing_1" text="Farmář, se kterým máte alespoň neutrální vztah, vám pronajme svou půdu. Vyberte ji na mapě ve hře, v jejím okně zvolte Pronajmout a pak dobu 1, 3 nebo 5 let. Pachtovné je podíl z ceny půdy, při dobrém nebo výborném vztahu menší, a po celou dobu se nemění. První měsíc zaplatíte při podpisu, další vždy na začátku měsíce." />
+		<text name="tc_help_leasing_2_title" text="Hospodaření" />
+		<text name="tc_help_leasing_2" text="Na pronajaté půdě hospodaříte jako na vlastní: zaměstnanci, pomocníci i práce na vlastních polích ji tak berou a úroda je vaše. Nemůžete ji prodat ani na ní stavět a nepočítá se do toho, kolik si můžete půjčit. Půdu s budovami nelze pronajmout." />
+		<text name="tc_help_leasing_3_title" text="Když skončí" />
+		<text name="tc_help_leasing_3" text="Dva měsíce před koncem vám vlastník napíše a nabídne prodloužení za tehdejší pachtovné, pokud není váš vztah horší než neutrální. Když pacht neprodloužíte, půda se vrátí tak, jak je, i s úrodou. Volba Spravovat pacht, na mapě nebo na kartě Finance, vám také umožní prodloužit na jinou dobu, půdu koupit za její cenu nebo pacht ukončit dřív za nejvýš tři měsíční platby." />
+		<text name="tc_help_leasing_4_title" text="Když se opozdíte" />
+		<text name="tc_help_leasing_4" text="Pachtovné se strhne, jen když na něj máte. Jinak ho dlužíte a strhne se, jakmile můžete zaplatit. Po dvou vynechaných měsících po sobě vám farmář věří méně. Po třech si vezme půdu zpátky a naúčtuje vám dluh. Dokud dlužíte, nemůžete pacht prodloužit. Když za celou dobu nevynecháte ani měsíc, bude o vás mít lepší mínění." />
+		<text name="tc_help_leasing_5_title" text="Nabídky a prodeje" />
+		<text name="tc_help_leasing_5" text="Občas vám farmář, se kterým máte dobrý nebo výborný vztah, nabídne pole levněji než obvykle. Když se vlastník rozhodne prodat půdu, kterou máte v pachtu, můžete ji koupit jako první. Když to neuděláte, váš pacht pokračuje u nového majitele." />
+		<text name="tc_help_leasing_6_title" text="Propachtování vlastní půdy" />
+		<text name="tc_help_leasing_6" text="Vlastní půdu můžete propachtovat farmáři, pokud na ní nic nestojí. Vyberte ji na mapě ve hře, zvolte Propachtovat půdu a pak dobu a pachtovné. Farmáři z okolí odpovědí do schránky. Ten, kterého přijmete, vám každý měsíc platí a hospodaří na půdě jako na své, takže vám mohou být nabídnuty práce na ní. Prodat ji zatím nemůžete, ale dál se počítá do toho, kolik si můžete půjčit. Předčasné ukončení stojí až tři měsíční pachtovné." />
 		<text name="tc_help_farmerYards_title" text="Farmářské dvory" />
 		<text name="tc_help_farmerYards_1" text="Farmy na mapě, které žádný hráč nevlastní, jsou farmářské dvory, vybudované z jejich budov. Za denního světla farmář stojí na svém dvoře. V jejich stájích jsou zvířata, která uvidíš, když jsi poblíž dvora (vypíná je nastavení Zobrazit zvířata NPC farmářů). Občas tě farmář požádá, abys prodal, co jeho zvířata vyprodukují: pár palet na jeho dvoře, které odvezeš na vlastním plochém přívěsu do prodejního místa." />
 		<text name="tc_help_farmerYards_2_title" text="Vymezení dvora" />
@@ -3202,7 +3334,7 @@
 		<text name="tc_help_farmerMachines_3_title" text="Kde je uvidíte" />
 		<text name="tc_help_farmerMachines_3" text="Farmáři se porouchá stroj, potřebuje opravit díl, dojde mu nafta nebo vám ho půjčí na práci na zahradě. Dokud je váš stroj venku, nikdo jiný o něj nemůže požádat." />
 		<text name="tc_help_farmerMachines_5_title" text="Práce na vlastních polích" />
-		<text name="tc_help_farmerMachines_5" text="Přes den můžeš vidět farmáře, jak pracuje na vlastním poli, od setí a postřiku až po sklizeň, vždy jen jednoho. Začínají nabídkami, které jsi odmítl nebo nechal propadnout, pak dělají další práci, která ti nebyla nabídnuta. Úroda je jejich a do jejich strojů nemůžeš nastoupit. Vypneš to nastavením Farmáři pracují na svých polích." />
+		<text name="tc_help_farmerMachines_5" text="Přes den můžeš vidět farmáře, jak pracuje na vlastním poli, od setí a postřiku až po sečení a sklizeň, vždy jen jednoho. Začínají nabídkami, které jsi odmítl nebo nechal propadnout, pak dělají další práci, která ti nebyla nabídnuta. Úroda i posečená tráva je jejich a do jejich strojů nemůžeš nastoupit. Vypneš to nastavením Farmáři pracují na svých polích." />
 		<text name="tc_help_farmerMachines_4_title" text="Opotřebení a výměna"/>
 		<text name="tc_help_farmerMachines_4" text="Jejich stroje přibírají motohodiny v měsících, kdy pracují (traktory celý rok, kombajn ve žních, stroje na zpracování půdy a na píci ve své sezóně), a každý měsíc stárnou. Když je stroj opotřebovaný, farmář ho nahradí novým nebo ojetým, a pokud jste model vybrali vy, stejným modelem. Stroje ukazují motohodiny a stáří každého z nich."/>
 		<text name="tc_help_yardJobs_title" text="Pomoc farmáři" />

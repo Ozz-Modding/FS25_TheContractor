@@ -15,7 +15,7 @@ local SUBSYSTEM_FILES = {
     "MachineryInsurance", "GoodNews", "Parking", "RandomEvents", "Relationships", "RepairContracts",
     "Dispatch", "Watchdog", "AuctionSale", "EventDay", "Show", "ShowLivestock", "PloughingMatch",
     "ShowWorker", "ShowStands", "ShowDayOff", "ShowDealers", "ShowThrow", "YardTalk", "Goodwill", "BaleAdverts",
-    "BaleSupply", "PendingImports",
+    "BaleSupply", "PendingImports", "LandLeases", "LandLettings",
 }
 
 local function setup()
@@ -193,6 +193,14 @@ local function setup()
         PendingImports = make("TheContractorPendingImports", { items = { { farmId = 1 }, { farmId = 2 } } }),
         BaleSupply = make("TheContractorBaleSupply", { agreements = {
             [1] = { id = 1, farmId = 1, farmerId = 7 }, [2] = { id = 2, farmId = 2, farmerId = 7 } } }),
+        -- 259: the land each leases (handing it back is test_landLeases').
+        LandLeases = make("TheContractorLandLeases", { handBack = function(self, lease)
+            self.leases[lease.farmlandId] = nil
+        end, leases = { [4] = { farmlandId = 4, farmId = 1 }, [5] = { farmlandId = 5, farmId = 2 } } }),
+        -- 261: the land each lets or advertises.
+        LandLettings = make("TheContractorLandLettings", {
+            lettings = { [6] = { farmlandId = 6, farmId = 1 }, [7] = { farmlandId = 7, farmId = 2 } },
+            adverts = { [8] = { farmlandId = 8, farmId = 1 }, [9] = { farmlandId = 9, farmId = 2 } } }),
     }
     g_currentMission.TheContractor = tc
     return world, tc
@@ -309,6 +317,12 @@ test("the deleted farm's state goes and the other farm's stays", function()
     assertEquals(tc.PendingImports.items[1].farmId, 2, "the other farm's kept")
     assertEquals(tc.BaleSupply.agreements[1], nil, "the farm's supply agreement")
     assertTrue(tc.BaleSupply.agreements[2] ~= nil, "the other farm's kept")
+    assertEquals(tc.LandLeases.leases[4], nil, "the farm's lease")
+    assertTrue(tc.LandLeases.leases[5] ~= nil, "the other farm's kept")
+    assertEquals(tc.LandLettings.lettings[6], nil, "the farm's letting")
+    assertTrue(tc.LandLettings.lettings[7] ~= nil, "the other farm's kept")
+    assertEquals(tc.LandLettings.adverts[8], nil, "the farm's advert")
+    assertTrue(tc.LandLettings.adverts[9] ~= nil, "the other farm's kept")
     assertEquals(tc.Staff.candidatePool[31], nil, "the candidate kept for the farm")
     assertTrue(tc.Staff.candidatePool[32] ~= nil and tc.Staff.candidatePool[33] ~= nil, "the others kept")
     assertEquals(tc.PloughingMatch.plots[2].farmId, 2, "the other farm's plot kept")

@@ -813,7 +813,7 @@ function TheContractorJobs:onFarmlandOwnerChanged(farmlandId, farmId, loadFromSa
         if farmland ~= nil and farmland:getId() == farmlandId then
             self:endOwnFieldJobsOnSoldField(field:getId(), farmId)
             if farmId ~= FarmlandManager.NO_OWNER_FARM_ID then
-                self:endJobsOnBoughtField(field:getId(), farmId)
+                self:endJobsOnBoughtField(field:getId(), farmId, farmlandId)
             end
         end
     end
@@ -847,8 +847,9 @@ end
 -- itself: a job whose field only names where it is (JOB_TYPES' offField: a
 -- farmer's yard, a road, an auction lot), a spilt load's clean-up (106, on
 -- the road) and an auction's attend job (141, the auction answers for its
--- field itself, Auctions:checkField) carry on.
-function TheContractorJobs:endJobsOnBoughtField(fieldId, buyerFarmId)
+-- field itself, Auctions:checkField) carry on. 259: land leased rather than
+-- bought ends them the same way, the notice saying so.
+function TheContractorJobs:endJobsOnBoughtField(fieldId, buyerFarmId, farmlandId)
     local jobs = {}
     for _, farmJobs in pairs(self.jobsByFarm) do
         for _, job in pairs(farmJobs) do
@@ -864,6 +865,9 @@ function TheContractorJobs:endJobsOnBoughtField(fieldId, buyerFarmId)
 
     local buyer = g_farmManager ~= nil and g_farmManager:getFarmById(buyerFarmId) or nil
     local buyerName = buyer ~= nil and buyer.name or tostring(buyerFarmId)
+    local leases = g_currentMission.TheContractor.LandLeases
+    local noticeKey = leases ~= nil and farmlandId ~= nil and leases:getLease(farmlandId) ~= nil and
+        "tc_job_landLeasedNotice" or "tc_job_landSoldNotice"
     for _, job in ipairs(jobs) do
         TCLog.info("TheContractor: farm %d bought field %d, ending farm %d job %d (%s, %s)", buyerFarmId, fieldId,
             job.farmId, job.id, job.jobType, job.state)
@@ -873,7 +877,7 @@ function TheContractorJobs:endJobsOnBoughtField(fieldId, buyerFarmId)
         else
             self:missJob(job, true, true)
             g_currentMission.TheContractor.Notices:publish(job.farmId, string.format(
-                g_i18n:getText("tc_job_landSoldNotice"), g_i18n:getText("tc_jobType_" .. job:getTypeLabel()),
+                g_i18n:getText(noticeKey), g_i18n:getText("tc_jobType_" .. job:getTypeLabel()),
                 job:getLocationText(), buyerName), TheContractorJobs.LAND_SOLD_NOTICE_MONTHS)
         end
     end
@@ -1749,8 +1753,9 @@ end
 -- True while any farm has a non-terminal job (offers included) on the
 -- field - what keeps vanilla's NPC fieldwork off it (034, TCFreezeNPCFieldwork).
 -- A plain scan rather than a cached set: it only runs once per field per
--- period, plus once per queued NPC task.
-function TheContractorJobs:isFieldProtected(fieldId)
+-- period, plus once per queued NPC task. ignoreOffers (259): leave out jobs
+-- nobody's taken on yet.
+function TheContractorJobs:isFieldProtected(fieldId, ignoreOffers)
     local tc = g_currentMission.TheContractor
     -- 135: an auction site's field too, while it's up.
     local auctionSite = tc ~= nil and tc.AuctionSite or nil
@@ -1775,7 +1780,7 @@ function TheContractorJobs:isFieldProtected(fieldId)
             return true
         end
     end
-    return self:hasLiveJob(fieldId)
+    return self:hasLiveJob(fieldId, ignoreOffers)
 end
 
 -- Whether any farm has a job on the field that isn't over (on offer, taken
@@ -1783,11 +1788,12 @@ end
 -- auction isn't work on its field (it's the sale's own), so it never keeps
 -- the field from being the site; nor (152) is inspecting one of its lots,
 -- or (222) cutting the verges near it (the field only names the job).
-function TheContractorJobs:hasLiveJob(fieldId)
+function TheContractorJobs:hasLiveJob(fieldId, ignoreOffers)
     for _, farmJobs in pairs(self.jobsByFarm) do
         for _, job in pairs(farmJobs) do
             if job.fieldId == fieldId and not job:isTerminal() and job.auctionId == nil and
-                    job.lotInspection == nil and job.verge == nil then
+                    job.lotInspection == nil and job.verge == nil and
+                    not (ignoreOffers and job.state == TheContractorJob.STATE.OFFERED) then
                 return true
             end
         end

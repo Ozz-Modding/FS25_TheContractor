@@ -21,6 +21,8 @@
 		<text name="tc_toolTip_farmerRetirements" text="Aan: zo nu en dan gaat een boer met pensioen en neemt een nieuwe persoon zijn boerderij over, inclusief land, erf, machines en uw openstaande opdrachten, tegen de helft van uw relatie met de oude boer. Boeren die u hernoemd of bewerkt heeft, kunnen ook met pensioen gaan en worden definitief vervangen. Uit: boeren gaan nooit uit zichzelf met pensioen." />
 		<text name="tc_setting_farmersWorkFields" text="Boeren bewerken hun velden" />
 		<text name="tc_toolTip_farmersWorkFields" text="Zie overdag de boeren uit de buurt op hun eigen velden werken, één tegelijk. Ze doen werk dat je hebt afgewezen of dat je niet is aangeboden. Zet het uit als je computer het zwaar heeft." />
+		<text name="tc_setting_landRent" text="Pacht voor gepacht land" />
+		<text name="tc_toolTip_landRent" text="Wat boeren per jaar vragen om je hun land te verpachten, als deel van de prijs. Uit houdt nieuwe pachtcontracten tegen; al getekende lopen door." />
 		<text name="tc_setting_staffBreaks" text="Personeelspauzes" />
 		<text name="tc_toolTip_staffBreaks" text="Aan: personeel neemt een pauze van 15 minuten 's ochtends, een lunchpauze van 30 minuten en een pauze van 15 minuten 's middags. Alleen lunch: alleen de lunch. Uit: helemaal geen pauzes. Een pauze die is uitgeschakeld, wordt nooit gemist, dus het kost geen moraal. Een pauze die al is begonnen, loopt gewoon door." />
 		<text name="tc_setting_staffBreaks_all" text="Aan" />
@@ -166,6 +168,7 @@
 		<text name="tc_equipment_need_palletFlatbed" text="Een dieplader of platte wagen (en een heftruck of lader) voor de pallets van de boer op zijn erf" />
 		<text name="tc_equipment_need_animalTrailerTractor" text="Een tractor voor de veetrailer van de boer (staat geladen klaar)" />
 		<text name="tc_equipment_need_diesel" text="Diesel uit je eigen voorraad, in wat het ook vervoert (brandstofaanhanger, dieseltankpallet)" />
+		<text name="tc_equipment_need_impactWrench" text="Slagmoersleutel (Advanced Damage System)" />
 		<text name="tc_detail_age" text="Leeftijd" />
 		<text name="tc_detail_workSpeed" text="Werk snelheid" />
 		<text name="tc_detail_tiers" text="Tractoren" />
@@ -349,7 +352,7 @@
 		<text name="tc_import_balanceAfter" text="Saldo daarna" />
 		<text name="tc_import_noMachines" text="Dit bedrijf heeft geen machines." />
 		<text name="tc_import_staysTitle" text="Blijft achter" />
-		<text name="tc_import_stays" text="Reclamecampagnes komen niet mee met het bedrijf, dus die moet je hier opnieuw kopen. Ook achter blijven: klussen en facturen, wat de boeren van je vinden, voorraden (je krijgt een deel van hun waarde), dieren, land en gebouwen. De andere savegame verandert niet." />
+		<text name="tc_import_stays" text="Reclamecampagnes komen niet mee met het bedrijf, dus die moet je hier opnieuw kopen. Ook achter blijven: klussen en facturen, wat de boeren van je vinden, voorraden (je krijgt een deel van hun waarde), dieren, land (ook gepacht) en gebouwen. De andere savegame verandert niet." />
 		<text name="tc_import_status_ready" text="Klaar" />
 		<text name="tc_import_status_loadsMod" text="Laadt de mod" />
 		<text name="tc_import_status_needsReload" text="Herladen nodig" />
@@ -557,6 +560,7 @@
 		<text name="tc_logbook_grewChip" text="Vaardigheden verbeteren" />
 		<text name="tc_job_missedNotification" text="Taak mislukt: %s op veld %s is niet op tijd afgerond." />
 		<text name="tc_job_landSoldNotice" text="Taak afgezegd: %s op veld %s. %s heeft het land gekocht, dus de werkzaamheden zijn niet langer nodig. Er is aan beide kanten niets verloren." />
+		<text name="tc_job_landLeasedNotice" text="Klus afgezegd: %s op veld %s. %s heeft het land gepacht, dus het werk is niet meer nodig. Niemand verliest er iets door." />
 		<text name="tc_job_movedOnNotice" text="Taak afgezegd: %s op veld %s. Het gewas is gegroeid voorbij het moment waarop het werk kon worden gedaan. Er is aan beide kanten niets verloren." />
 		<text name="tc_dispatch_noVehicleReady" text="Geen van de toegewezen machines kan door de werknemer worden bestuurd (is deze vrij en kan deze de klus klaren?)." />
 		<text name="tc_dispatch_failedNotification" text="Kon taak %s op veld %s niet verzenden: %s" />
@@ -579,6 +583,10 @@
 		<text name="finance_tcCallOffFee" text="Afzegkosten" />
 		<text name="tc_moneyType_overheads" text="Bedrijfskosten" />
 		<text name="finance_tcOverheads" text="Bedrijfskosten" />
+		<text name="tc_moneyType_landRent" text="Landpacht" />
+		<text name="finance_tcLandRent" text="Landpacht" />
+		<text name="tc_moneyType_lettingIncome" text="Pacht van pachters" />
+		<text name="finance_tcLettingIncome" text="Pacht van pachters" />
 		<text name="tc_moneyType_claims" text="Schadeclaims" />
 		<text name="finance_tcClaims" text="Schadeclaims" />
 		<text name="tc_moneyType_legal" text="Juridische kosten" />
@@ -1947,6 +1955,116 @@
 		<text name="tc_favour_earningsNote" text="Een gunst wordt gefactureerd tegen de catalogusprijs van het onderdeel en niets voor het werk: wat het oplevert is de goede wil van de boer. Monteer een goedkoper onderdeel en je houdt het verschil." />
 		<text name="tc_yard_mapSet" text="Ingesteld als boerenerf" />
 		<text name="tc_yard_mapUnset" text="Niet langer ingesteld als boerenerf" />
+		<text name="tc_lease_title" text="Land pachten" />
+		<text name="tc_lease_manageTitle" text="Pacht beheren" />
+		<text name="tc_lease_mapLease" text="Pachten van %s" />
+		<text name="tc_lease_landlord" text="Verpachter" />
+		<text name="tc_lease_leasedBy" text="Gepacht door" />
+		<text name="tc_lease_area" text="Oppervlakte" />
+		<text name="tc_lease_price" text="Koopprijs" />
+		<text name="tc_lease_term" text="Looptijd" />
+		<text name="tc_lease_rent" text="Pacht" />
+		<text name="tc_lease_total" text="Pacht over de looptijd" />
+		<text name="tc_lease_lastMonth" text="Laatste maand" />
+		<text name="tc_lease_endFee" text="Kosten om nu te stoppen" />
+		<text name="tc_lease_renewal" text="Verlenging" />
+		<text name="tc_lease_renewTerm" text="Verlengen met" />
+		<text name="tc_lease_renewRent" text="Pacht na verlenging" />
+		<text name="tc_lease_renewFrom" text="Vanaf %s" />
+		<text name="tc_lease_renewedUntil" text="Verlengd tot en met %s" />
+		<text name="tc_lease_years_1" text="1 jaar" />
+		<text name="tc_lease_years_3" text="3 jaar" />
+		<text name="tc_lease_years_5" text="5 jaar" />
+		<text name="tc_lease_heading" text="Veld %s" />
+		<text name="tc_lease_note" text="Op gepacht land kan niets worden gebouwd. De eerste maand betaal je bij het tekenen, daarna elke maand aan het begin." />
+		<text name="tc_lease_signButton" text="Contract tekenen" />
+		<text name="tc_lease_renewButton" text="Verlengen" />
+		<text name="tc_lease_buyButton" text="Land kopen" />
+		<text name="tc_lease_endButton" text="Pacht beëindigen" />
+		<text name="tc_lease_renewConfirm" text="Deze pacht verlengen tot eind %s, voor %s per maand?" />
+		<text name="tc_lease_buyConfirm" text="Dit land kopen voor %s? De pacht stopt en je hoeft niets meer te betalen." />
+		<text name="tc_lease_endConfirm" text="Deze pacht nu beëindigen voor %s? Het land gaat terug zoals het is, inclusief gewas." />
+		<text name="tc_lease_done_lease" text="Contract getekend: je kunt het land bewerken." />
+		<text name="tc_lease_done_renew" text="Pacht verlengd." />
+		<text name="tc_lease_done_buy" text="Land gekocht: het is nu van jou." />
+		<text name="tc_lease_done_end" text="Pacht beëindigd: het land is terug bij de eigenaar." />
+		<text name="tc_lease_problem_noPermission" text="Alleen een bedrijfsbeheerder kan dit doen." />
+		<text name="tc_lease_problem_noCompany" text="Je hebt een bedrijf nodig voordat een boer je land verpacht." />
+		<text name="tc_lease_problem_off" text="Nieuwe pachtcontracten staan uit in de instellingen." />
+		<text name="tc_lease_problem_owned" text="Dit land heeft al een eigenaar of pachter." />
+		<text name="tc_lease_problem_noLandlord" text="Dit land is van geen enkele boer." />
+		<text name="tc_lease_problem_relationship" text="De boer heeft geen hoge pet van je op en verpacht je geen land. Jullie relatie moet minstens neutraal zijn." />
+		<text name="tc_lease_problem_buildings" text="Er staan gebouwen op dit land, dus het kan niet worden gepacht." />
+		<text name="tc_lease_problem_inUse" text="Hier is iets aan de gang: een aangenomen klus, een evenement of iemand aan het werk. Probeer het daarna opnieuw." />
+		<text name="tc_lease_problem_cantAfford" text="Dit kun je niet betalen." />
+		<text name="tc_lease_problem_notLeased" text="Je pacht dit land niet meer." />
+		<text name="tc_lease_problem_cantRenew" text="Deze pacht kan nu niet worden verlengd." />
+		<text name="tc_lease_problem_badTerm" text="Die looptijd kun je niet kiezen." />
+		<text name="tc_lease_endingTitle" text="Je pacht loopt af" />
+		<text name="tc_lease_endingBody" text="Je pacht op mijn land (veld %s) loopt tot eind %s, jaar %s. Daarna krijg ik het terug zoals het is, inclusief gewas." />
+		<text name="tc_lease_endedNotice" text="Je pacht op veld %s is afgelopen en het land is terug bij de eigenaar." />
+		<text name="tc_lease_owed" text="Openstaande pacht" />
+		<text name="tc_lease_late_1" text="1 maand te laat" />
+		<text name="tc_lease_late_2" text="2 maanden te laat" />
+		<text name="tc_lease_paidUp" text="Betaald" />
+		<text name="tc_lease_renewRefused" text="Geweigerd (relatie)" />
+		<text name="tc_lease_renewOwing" text="Geweigerd (pacht open)" />
+		<text name="tc_lease_payButton" text="Nu betalen" />
+		<text name="tc_lease_letGoButton" text="Laten aflopen" />
+		<text name="tc_lease_done_pay" text="Pacht betaald: je bent weer bij." />
+		<text name="tc_lease_problem_owing" text="Er staat nog pacht open voor dit land. Betaal die eerst." />
+		<text name="tc_lease_renewBody" text="Je pacht op mijn land (veld %s) loopt tot eind %s, jaar %s. Ik verleng graag voor dezelfde looptijd (%s) voor %s per maand. Anders krijg ik het terug zoals het is, inclusief gewas." />
+		<text name="tc_lease_refusedBody" text="Je pacht op mijn land (veld %s) loopt tot eind %s, jaar %s, en zoals het nu tussen ons zit, verleng ik niet. Maak dat voor die tijd goed en ik denk er nog eens over na. Anders krijg ik het terug zoals het is, inclusief gewas." />
+		<text name="tc_lease_arrearsTitle" text="De pacht is te laat" />
+		<text name="tc_lease_arrearsBody" text="De pacht voor veld %s is deze maand niet binnengekomen. Je bent me %s schuldig. Ik schrijf het af zodra je het hebt, en als dat snel is, is er niets aan de hand." />
+		<text name="tc_lease_arrearsBodyWarning" text="Dat is nu twee maanden achter elkaar geen pacht voor veld %s, en daar ben ik niet blij mee. Je bent me %s schuldig. Nog een maand en ik neem het land terug." />
+		<text name="tc_lease_takenBackTitle" text="Ik heb mijn land teruggenomen" />
+		<text name="tc_lease_takenBackBody" text="Drie maanden zonder pacht is genoeg. Ik heb veld %s teruggenomen zoals het is, en de %s die je schuldig was is afgeschreven." />
+		<text name="tc_firstRefusal_title" text="Eerste keus op je pachtland" />
+		<text name="tc_firstRefusal_body" text="Ik verkoop het land dat je van mij pacht (veld %s). Jij kunt het als eerste kopen voor %s. Sla je het af, of hoor ik een maand niets, dan gaat het naar %s. Je pacht loopt daar dan onder dezelfde voorwaarden door." />
+		<text name="tc_fieldSold_body_leased" text="%s heeft %s verkocht aan %s. Het is verpacht, en de pacht loopt bij de nieuwe eigenaar onder dezelfde voorwaarden door." />
+		<text name="tc_fieldSold_body_tenant" text="%s heeft %s verkocht aan %s, die het al pachtte." />
+		<text name="tc_landOffer_eventName" text="Een boer biedt een veld aan" />
+		<text name="tc_landOffer_title" text="Een veld te pacht" />
+		<text name="tc_landOffer_body_cuttingBack" text="Ik doe het wat rustiger aan, en veld %s is meer dan ik nodig heb. Wil jij het overnemen? Je krijgt het voor %s per maand, minder dan ik normaal vraag." />
+		<text name="tc_landOffer_body_shortOfHelp" text="Ik kan dit jaar niet genoeg hulp vinden, en veld %s ligt er maar bij. Wil jij het overnemen? Je krijgt het voor %s per maand, minder dan ik normaal vraag." />
+		<text name="tc_landOffer_body_unwell" text="Het gaat niet zo goed met mijn gezondheid, en ik kan veld %s niet bijhouden. Wil jij het overnemen? Je krijgt het voor %s per maand, minder dan ik normaal vraag." />
+		<text name="tc_landOffer_acceptButton" text="Accepteren" />
+		<text name="tc_letting_mapLet" text="Land verpachten" />
+		<text name="tc_letting_manageTitle" text="Verpachting beheren" />
+		<text name="tc_letting_farmer" text="Boer" />
+		<text name="tc_letting_tenant" text="Pachter" />
+		<text name="tc_letting_asking" text="Gevraagde pacht (% van normaal)" />
+		<text name="tc_letting_note" text="De pachter bewerkt het land als zijn eigen land en krijgt het gewas dat er nu staat. Jij krijgt het zijne als het terugkomt. Reacties komen in de loop van de volgende maand, meestal meer als je minder vraagt." />
+		<text name="tc_letting_precisionFarming" text="De bodemkaart van Precision Farming voor dit land gaat verloren bij het verpachten, de opbrengstkaart dan en als het terugkomt." />
+		<text name="tc_letting_returnNote" text="Aan het eind komt het land terug zoals het is, inclusief gewas. Is er nog iets gaande, dan komt het daarna terug." />
+		<text name="tc_letting_advertButton" text="Advertentie plaatsen" />
+		<text name="tc_letting_endButton" text="Verpachting stoppen" />
+		<text name="tc_letting_withdrawConfirm" text="Je biedt dit land aan voor %s per maand. De advertentie intrekken?" />
+		<text name="tc_letting_acceptConfirm" text="Dit land verpachten aan %s voor %s, voor %s per maand? Het wordt overgedragen zoals het is, inclusief gewas." />
+		<text name="tc_letting_endConfirm" text="Deze verpachting nu beëindigen voor %s? De pachter zal er niet blij mee zijn. Het land komt terug zoals het is, inclusief gewas, zodra er niets meer gaande is." />
+		<text name="tc_letting_chipLet" text="Verpacht" />
+		<text name="tc_letting_chipAdvert" text="Te pacht" />
+		<text name="tc_letting_returning" text="Zodra het vrij is" />
+		<text name="tc_letting_replyTitle" text="Ik wil je land graag pachten" />
+		<text name="tc_letting_replyBody" text="Ik zag dat je land verpacht (veld %s). Ik neem het voor %s, voor de %s per maand die je vraagt." />
+		<text name="tc_letting_noReplyTitle" text="Niemand wil je land pachten" />
+		<text name="tc_letting_noReplyBody" text="Je advertentie voor veld %s heeft een maand zonder reactie gelopen en is afgelopen. Als je minder vraagt, reageren er misschien meer boeren." />
+		<text name="tc_letting_endingTitle" text="De pacht op je land loopt af" />
+		<text name="tc_letting_renewBody" text="Mijn pacht op je land (veld %s) loopt tot eind %s, jaar %s. Ik wil het graag houden voor dezelfde looptijd (%s) voor %s per maand. Anders krijg je het terug zoals het is, inclusief gewas." />
+		<text name="tc_letting_leavingBody" text="Mijn pacht op je land (veld %s) loopt tot eind %s, jaar %s, en ik verleng niet. Daarna krijg je het terug zoals het is, inclusief gewas." />
+		<text name="tc_letting_returnedNotice" text="De verpachting van veld %s is voorbij, en je kunt het land weer zelf bewerken." />
+		<text name="tc_letting_heldNotice" text="De verpachting van veld %s is voorbij, maar er is nog iets gaande. Je krijgt het land daarna terug, en tot dan wordt de pacht betaald." />
+		<text name="tc_letting_done_advertise" text="Advertentie geplaatst: reacties komen in de loop van de volgende maand in je inbox." />
+		<text name="tc_letting_done_withdraw" text="Advertentie ingetrokken." />
+		<text name="tc_letting_done_accept" text="Land verpacht: de eerste maand is betaald." />
+		<text name="tc_letting_done_end" text="Verpachting beëindigd: het land komt terug zodra het vrij is." />
+		<text name="tc_letting_problem_notOwned" text="Dit land is niet van jou, of het is al verpacht." />
+		<text name="tc_letting_problem_leased" text="Je pacht dit land zelf, dus je kunt het niet verpachten." />
+		<text name="tc_letting_problem_noField" text="Er is geen veld op dit land." />
+		<text name="tc_letting_problem_buildings" text="Je hebt gebouwen of andere objecten op dit land, dus het kan niet worden verpacht." />
+		<text name="tc_letting_problem_gone" text="Dit aanbod geldt niet meer." />
+		<text name="tc_letting_problem_notLet" text="Dit land is niet meer verpacht." />
 		<text name="tc_claims_cause_tampering" text="Onderdelen verwijderd of verwisseld tijdens reparatie" />
 		<text name="tc_drivers_customerVehicle" text="%s is een machine van een klant die voor reparatie is, dus AI-helpers, AutoDrive, Courseplay en Follow Me kunnen er niet mee rijden." />
 		<text name="tc_drivers_customerVehicleDialog" text="Dit is een machine van een klant die voor reparatie is, dus AI-helpers, AutoDrive, Courseplay en Follow Me kunnen er niet mee rijden." />
@@ -2198,6 +2316,8 @@
 		<text name="tc_finances_status_pursuing" text="In behandeling" />
 		<text name="tc_finances_noInvoices" text="Geen onbetaalde facturen." />
 		<text name="tc_finances_noInvoiceHistory" text="Geen betaalde of afgeschreven facturen in de afgelopen twee jaar." />
+		<text name="tc_finances_viewLeases" text="Gepacht land" />
+		<text name="tc_finances_noLeases" text="Je pacht of verpacht geen land." />
 		<text name="tc_finances_invoiceHeading" text="Factuur" />
 		<text name="tc_finances_noInvoiceSelected" text="Voltooide opdrachten worden hier gefactureerd totdat de klant betaalt." />
 		<text name="tc_finances_invoiceTitle" text="%s op locatie %s" />
@@ -3185,6 +3305,18 @@
 		<text name="tc_help_goodwill_4" text="Elke dag te laat kost goodwill en wat vertrouwen, en je krijgt elke dag een herinnering. Na drie dagen komen ze hem zelf halen: je verliest al je goodwill, het vertrouwen krijgt een flinke deuk en je betaalt voor de moeite."/>
 		<text name="tc_help_goodwill_5_title" text="Een machine uitlenen"/>
 		<text name="tc_help_goodwill_5" text="Af en toe vraagt een boer met wie je een goede of uitstekende band hebt om een van je machines te lenen, een die bij het seizoen past. Leen je hem uit, dan is hij een tijdje weg: je kunt hem niet gebruiken of verkopen tot hij terug is, met wat brandstof minder. Je krijgt er goodwill en wat meer vertrouwen voor terug. Nee zeggen kost niets."/>
+		<text name="tc_help_leasing_title" text="Land pachten" />
+		<text name="tc_help_leasing_1" text="Een boer met wie je relatie minstens neutraal is, verpacht je land. Kies het land op de kaart in het spel, druk in het vak op Pachten van en kies 1, 3 of 5 jaar. De pacht is een deel van de prijs van het land, minder als de relatie goed of uitstekend is, en blijft de hele looptijd gelijk. De eerste maand betaal je bij het tekenen, daarna elke maand aan het begin." />
+		<text name="tc_help_leasing_2_title" text="Bewerken" />
+		<text name="tc_help_leasing_2" text="Gepacht land bewerk je als je eigen land: je personeel, helpers en klussen op eigen velden zien het zo, en de oogst is van jou. Je kunt het niet verkopen of bebouwen, en het telt niet mee voor wat je kunt lenen. Land met gebouwen kan niet worden gepacht." />
+		<text name="tc_help_leasing_3_title" text="Als het afloopt" />
+		<text name="tc_help_leasing_3" text="Twee maanden voor het einde schrijft de verpachter je en biedt aan te verlengen tegen de pacht van dat moment, tenzij jullie relatie slechter dan neutraal is. Verleng je niet, dan gaat het land terug zoals het is, inclusief gewas. Met Pacht beheren, op de kaart of in het tabblad Financiën, kun je ook voor een andere looptijd verlengen, het land voor de koopprijs kopen of de pacht eerder beëindigen voor hooguit drie maanden pacht." />
+		<text name="tc_help_leasing_4_title" text="Achterstand" />
+		<text name="tc_help_leasing_4" text="De pacht wordt alleen afgeschreven als je het geld hebt. Zo niet, dan blijft die openstaan en wordt die afgeschreven zodra je kunt betalen. Mis je twee maanden achter elkaar, dan vertrouwt de boer je minder. Bij drie neemt hij het land terug en brengt hij in rekening wat openstaat. Zolang er pacht openstaat, kun je niet verlengen. Mis je de hele looptijd geen maand, dan krijgt hij een betere indruk van je." />
+		<text name="tc_help_leasing_5_title" text="Aanbiedingen en verkoop" />
+		<text name="tc_help_leasing_5" text="Af en toe biedt een boer met wie je relatie goed of uitstekend is je een veld aan voor minder dan normaal. Besluit je verpachter land te verkopen dat je pacht, dan mag jij het als eerste kopen. Doe je dat niet, dan loopt je pacht door bij de nieuwe eigenaar." />
+		<text name="tc_help_leasing_6_title" text="Je eigen land verpachten" />
+		<text name="tc_help_leasing_6" text="Je kunt eigen land aan een boer verpachten als er niets op gebouwd is. Kies het op de kaart in het spel, dan Land verpachten, de looptijd en de pacht. Boeren in de buurt reageren in je inbox. Wie je accepteert, betaalt je elke maand en bewerkt het land als eigen land, dus de klussen daar kunnen jou worden aangeboden. Je kunt het zolang niet verkopen, maar het telt nog mee voor hoeveel je kunt lenen. Eerder stoppen kost tot drie maanden pacht." />
 		<text name="tc_help_farmerYards_title" text="Boerenerven" />
 		<text name="tc_help_farmerYards_1" text="Boerderijen op de kaart die geen enkele speler bezit, zijn boerenerven, afgebakend vanuit hun gebouwen. Overdag staat een boer in zijn erf. Hun stallen hebben dieren, die je ziet als je bij het erf bent (de instelling Dieren van NPC-boeren tonen zet ze uit). Af en toe vraagt een boer je te verkopen wat zijn dieren opbrengen: een paar pallets op zijn erf, die je op je eigen platte wagen naar een verkooppunt brengt." />
 		<text name="tc_help_farmerYards_2_title" text="Een erf instellen" />
@@ -3202,7 +3334,7 @@
 		<text name="tc_help_farmerMachines_3_title" text="Waar je ze zult zien" />
 		<text name="tc_help_farmerMachines_3" text="Een machine van een boer gaat kapot, heeft een onderdeel nodig, is zonder diesel of wordt aan je uitgeleend voor een klus op zijn erf. Zolang er een machine in gebruik is, kan niemand anders erom vragen." />
 		<text name="tc_help_farmerMachines_5_title" text="Werk op hun eigen velden" />
-		<text name="tc_help_farmerMachines_5" text="Overdag kun je een boer op een eigen veld aan het werk zien, van zaaien en spuiten tot oogsten, één tegelijk. Ze beginnen met aanbiedingen die je hebt afgewezen of laten verlopen, en doen daarna ander werk dat je niet is aangeboden. De oogst is van hen, en je kunt niet in hun machines stappen. De instelling Boeren bewerken hun velden zet het uit." />
+		<text name="tc_help_farmerMachines_5" text="Overdag kun je een boer op een eigen veld aan het werk zien, van zaaien en spuiten tot maaien en oogsten, één tegelijk. Ze beginnen met aanbiedingen die je hebt afgewezen of laten verlopen, en doen daarna ander werk dat je niet is aangeboden. De oogst is van hen, ook het gemaaide gras, en je kunt niet in hun machines stappen. De instelling Boeren bewerken hun velden zet het uit." />
 		<text name="tc_help_farmerMachines_4_title" text="Slijtage en vervanging"/>
 		<text name="tc_help_farmerMachines_4" text="Hun machines maken draaiuren in de maanden dat ze werken (trekkers het hele jaar, de combine in de oogst, grondbewerkings- en grasmachines in hun seizoen) en worden elke maand ouder. Is een machine versleten, dan vervangt de boer hem door een nieuwe of gebruikte, hetzelfde model als jij het koos. Machines toont de draaiuren en leeftijd van elke machine."/>
 		<text name="tc_help_yardJobs_title" text="Een boer helpen" />

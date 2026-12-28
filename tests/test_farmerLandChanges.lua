@@ -148,6 +148,7 @@ local function setup()
             table.insert(world.posts, { farmId = farmId, kind = kind, titleKey = titleKey, bodyKey = bodyKey,
                 args = args, payload = payload })
         end,
+        removeMessage = function() end,
     }
     tc.RepairContracts = { arrivals = {}, removals = {} }
 

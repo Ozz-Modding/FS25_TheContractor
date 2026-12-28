@@ -21,6 +21,8 @@
 		<text name="tc_toolTip_farmerRetirements" text="Til: nu og da går en landmand på pension, og en ny person overtager deres gård med dens jord, have, maskiner og dine ledige job, til halvdelen af dit forhold til den gamle landmand. Landmænd, du har omdøbt eller redigeret, kan også gå på pension og bliver erstattet permanent. Fra: Landmænd går aldrig på pension alene." />
 		<text name="tc_setting_farmersWorkFields" text="Landmænd arbejder på deres marker" />
 		<text name="tc_toolTip_farmersWorkFields" text="Se områdets landmænd arbejde på deres egne marker om dagen, én ad gangen. De tager arbejde, du har afvist eller ikke er blevet tilbudt. Slå det fra, hvis din computer har det svært." />
+		<text name="tc_setting_landRent" text="Leje af jord" />
+		<text name="tc_toolTip_landRent" text="Hvad landmændene tager om året for at leje deres jord ud til dig, som en andel af prisen. Fra stopper nye lejeaftaler; dem, du har underskrevet, fortsætter." />
 		<text name="tc_setting_staffBreaks" text="Personalepauser" />
 		<text name="tc_toolTip_staffBreaks" text="Til: Personalet tager en 15 minutters formiddagspause, en 30 minutters frokostpause og en 15 minutters eftermiddagspause. Kun frokost: kun frokosten. Fra: ingen pauser overhovedet. En pause, der er fri, bliver aldrig overset, så den koster ingen moral. En pause, der allerede er i gang, løber stadig sin gang." />
 		<text name="tc_setting_staffBreaks_all" text="Til" />
@@ -166,6 +168,7 @@
 		<text name="tc_equipment_need_palletFlatbed" text="En fladvogn (og en truck eller læsser) til landmandens paller i gården" />
 		<text name="tc_equipment_need_animalTrailerTractor" text="En traktor til landmandens dyretrailer (den venter læsset)" />
 		<text name="tc_equipment_need_diesel" text="Diesel fra dit eget lager, i hvad der transporterer den (brændstoftrailer, dieseltankpalle)" />
+		<text name="tc_equipment_need_impactWrench" text="Slagnøgle (Advanced Damage System)" />
 		<text name="tc_detail_age" text="Alder" />
 		<text name="tc_detail_workSpeed" text="Arbejdshastighed" />
 		<text name="tc_detail_tiers" text="Traktorer" />
@@ -349,7 +352,7 @@
 		<text name="tc_import_balanceAfter" text="Saldo bagefter" />
 		<text name="tc_import_noMachines" text="Denne virksomhed har ingen maskiner." />
 		<text name="tc_import_staysTitle" text="Bliver tilbage" />
-		<text name="tc_import_stays" text="Reklamekampagner følger ikke med virksomheden, så du skal købe nye her. Disse bliver også tilbage: job og fakturaer, hvad landmændene synes om dig, forsyninger (du får en del af deres værdi), dyr, jord og bygninger. Det andet gemte spil ændres ikke." />
+		<text name="tc_import_stays" text="Reklamekampagner følger ikke med virksomheden, så du skal købe nye her. Disse bliver også tilbage: job og fakturaer, hvad landmændene synes om dig, forsyninger (du får en del af deres værdi), dyr, jord (også lejet) og bygninger. Det andet gemte spil ændres ikke." />
 		<text name="tc_import_status_ready" text="Klar" />
 		<text name="tc_import_status_loadsMod" text="Indlæser mod" />
 		<text name="tc_import_status_needsReload" text="Skal genindlæses" />
@@ -557,6 +560,7 @@
 		<text name="tc_logbook_grewChip" text="Opgradering af færdigheder" />
 		<text name="tc_job_missedNotification" text="Job mislykkedes: %s på felt %s blev ikke færdiggjort inden deadline." />
 		<text name="tc_job_landSoldNotice" text="Job aflyst: %s på mark %s. %s har købt jorden, så arbejdet er ikke længere ønsket. Intet er tabt på nogen af siderne." />
+		<text name="tc_job_landLeasedNotice" text="Job aflyst: %s på mark %s. %s har lejet jorden, så der er ikke længere brug for arbejdet. Ingen mister noget." />
 		<text name="tc_job_movedOnNotice" text="Job aflyst: %s på mark %s. Afgrøden er vokset forbi det punkt, hvor arbejdet kunne udføres. Intet er tabt på nogen af siderne." />
 		<text name="tc_dispatch_noVehicleReady" text="Intet af det tildelte udstyr kan køres af arbejderen (er det ledigt, og kan det udføre dette job?)." />
 		<text name="tc_dispatch_failedNotification" text="Kunne ikke sende %s på mark %s: %s" />
@@ -579,6 +583,10 @@
 		<text name="finance_tcCallOffFee" text="Aflysningsgebyrer" />
 		<text name="tc_moneyType_overheads" text="Forretningsomkostninger" />
 		<text name="finance_tcOverheads" text="Forretningsomkostninger" />
+		<text name="tc_moneyType_landRent" text="Jordleje" />
+		<text name="finance_tcLandRent" text="Jordleje" />
+		<text name="tc_moneyType_lettingIncome" text="Leje fra lejere" />
+		<text name="finance_tcLettingIncome" text="Leje fra lejere" />
 		<text name="tc_moneyType_claims" text="Erstatningskrav" />
 		<text name="finance_tcClaims" text="Erstatningskrav" />
 		<text name="tc_moneyType_legal" text="Advokatsalærer" />
@@ -1947,6 +1955,116 @@
 		<text name="tc_favour_earningsNote" text="En tjeneste faktureres med delens listepris og intet for arbejdet: det, den tjener, er landmandens velvilje. Monter en billigere del, og du beholder differencen." />
 		<text name="tc_yard_mapSet" text="Indstil som landmandsgård" />
 		<text name="tc_yard_mapUnset" text="Fjern indstilling som landmandsgård" />
+		<text name="tc_lease_title" text="Lej jord" />
+		<text name="tc_lease_manageTitle" text="Administrer lejeaftale" />
+		<text name="tc_lease_mapLease" text="Lej af %s" />
+		<text name="tc_lease_landlord" text="Udlejer" />
+		<text name="tc_lease_leasedBy" text="Lejet af" />
+		<text name="tc_lease_area" text="Areal" />
+		<text name="tc_lease_price" text="Købspris" />
+		<text name="tc_lease_term" text="Periode" />
+		<text name="tc_lease_rent" text="Leje" />
+		<text name="tc_lease_total" text="Leje for hele perioden" />
+		<text name="tc_lease_lastMonth" text="Sidste måned" />
+		<text name="tc_lease_endFee" text="Gebyr for at stoppe nu" />
+		<text name="tc_lease_renewal" text="Fornyelse" />
+		<text name="tc_lease_renewTerm" text="Forny med" />
+		<text name="tc_lease_renewRent" text="Leje efter fornyelse" />
+		<text name="tc_lease_renewFrom" text="Fra %s" />
+		<text name="tc_lease_renewedUntil" text="Fornyet til og med %s" />
+		<text name="tc_lease_years_1" text="1 år" />
+		<text name="tc_lease_years_3" text="3 år" />
+		<text name="tc_lease_years_5" text="5 år" />
+		<text name="tc_lease_heading" text="Mark %s" />
+		<text name="tc_lease_note" text="Der kan ikke bygges på lejet jord. Den første måneds leje betales ved underskrift, derefter hver måned ved dens start." />
+		<text name="tc_lease_signButton" text="Underskriv" />
+		<text name="tc_lease_renewButton" text="Forny" />
+		<text name="tc_lease_buyButton" text="Køb jorden" />
+		<text name="tc_lease_endButton" text="Stop lejeaftalen" />
+		<text name="tc_lease_renewConfirm" text="Forny lejeaftalen til slutningen af %s for %s om måneden?" />
+		<text name="tc_lease_buyConfirm" text="Køb jorden for %s? Lejeaftalen slutter, og der er ikke mere leje at betale." />
+		<text name="tc_lease_endConfirm" text="Stop lejeaftalen nu for %s? Jorden går tilbage, som den er, inklusive afgrøden." />
+		<text name="tc_lease_done_lease" text="Lejeaftale underskrevet: Du kan dyrke jorden." />
+		<text name="tc_lease_done_renew" text="Lejeaftale fornyet." />
+		<text name="tc_lease_done_buy" text="Jorden er købt: Den er din nu." />
+		<text name="tc_lease_done_end" text="Lejeaftalen er slut: Jorden er tilbage hos ejeren." />
+		<text name="tc_lease_problem_noPermission" text="Kun en gårdbestyrer kan gøre dette." />
+		<text name="tc_lease_problem_noCompany" text="Du skal have en virksomhed, før en landmand vil leje jord ud til dig." />
+		<text name="tc_lease_problem_off" text="Nye lejeaftaler er slået fra i indstillingerne." />
+		<text name="tc_lease_problem_owned" text="Jorden har allerede en ejer eller en lejer." />
+		<text name="tc_lease_problem_noLandlord" text="Ingen landmand ejer denne jord." />
+		<text name="tc_lease_problem_relationship" text="Landmanden synes ikke godt nok om dig til at leje jord ud til dig. Jeres forhold skal mindst være neutralt." />
+		<text name="tc_lease_problem_buildings" text="Der er bygninger på jorden, så den kan ikke lejes." />
+		<text name="tc_lease_problem_inUse" text="Der foregår noget her: et job, der er taget, et arrangement eller nogen, der arbejder. Prøv igen, når det er slut." />
+		<text name="tc_lease_problem_cantAfford" text="Det har du ikke råd til." />
+		<text name="tc_lease_problem_notLeased" text="Du lejer ikke længere denne jord." />
+		<text name="tc_lease_problem_cantRenew" text="Lejeaftalen kan ikke fornys nu." />
+		<text name="tc_lease_problem_badTerm" text="Den periode kan ikke vælges." />
+		<text name="tc_lease_endingTitle" text="Din lejeaftale udløber" />
+		<text name="tc_lease_endingBody" text="Din lejeaftale på min jord (mark %s) løber til slutningen af %s, år %s. Så får jeg den tilbage, som den er, inklusive afgrøden." />
+		<text name="tc_lease_endedNotice" text="Din lejeaftale på mark %s er slut, og jorden er tilbage hos ejeren." />
+		<text name="tc_lease_owed" text="Skyldig leje" />
+		<text name="tc_lease_late_1" text="1 måned bagud" />
+		<text name="tc_lease_late_2" text="2 måneder bagud" />
+		<text name="tc_lease_paidUp" text="Betalt" />
+		<text name="tc_lease_renewRefused" text="Afvist (forhold)" />
+		<text name="tc_lease_renewOwing" text="Afvist (skyldig leje)" />
+		<text name="tc_lease_payButton" text="Betal nu" />
+		<text name="tc_lease_letGoButton" text="Lad den udløbe" />
+		<text name="tc_lease_done_pay" text="Leje betalt: du er ajour." />
+		<text name="tc_lease_problem_owing" text="Du skylder leje på denne jord. Betal den først." />
+		<text name="tc_lease_renewBody" text="Din lejeaftale på min jord (mark %s) løber til slutningen af %s, år %s. Jeg fornyer den gerne for samme periode (%s) til %s om måneden. Ellers får jeg den tilbage, som den er, inklusive afgrøden." />
+		<text name="tc_lease_refusedBody" text="Din lejeaftale på min jord (mark %s) løber til slutningen af %s, år %s, og som det står til mellem os, fornyer jeg den ikke. Få det på plads inden da, så tænker jeg over det igen. Ellers får jeg den tilbage, som den er, inklusive afgrøden." />
+		<text name="tc_lease_arrearsTitle" text="Lejen er forsinket" />
+		<text name="tc_lease_arrearsBody" text="Denne måneds leje for mark %s er ikke kommet. Du skylder mig %s. Jeg trækker den, så snart du har pengene, og sker det snart, er der ingen skade sket." />
+		<text name="tc_lease_arrearsBodyWarning" text="Det er nu to måneder i træk uden leje for mark %s, og det er jeg ikke glad for. Du skylder mig %s. En måned mere, og jeg tager jorden tilbage." />
+		<text name="tc_lease_takenBackTitle" text="Jeg har taget min jord tilbage" />
+		<text name="tc_lease_takenBackBody" text="Tre måneder uden leje er nok. Jeg har taget mark %s tilbage, som den er, og du er blevet opkrævet de %s, du skyldte." />
+		<text name="tc_firstRefusal_title" text="Forkøbsret til din lejede jord" />
+		<text name="tc_firstRefusal_body" text="Jeg sælger den jord, du lejer af mig (mark %s). Du kan få den for %s før alle andre. Siger du nej, eller hører jeg intet i en måned, går den til %s. Din lejeaftale fortsætter i så fald på samme vilkår." />
+		<text name="tc_fieldSold_body_leased" text="%s har solgt %s til %s. Jorden er lejet ud, og aftalen fortsætter hos den nye ejer på samme vilkår." />
+		<text name="tc_fieldSold_body_tenant" text="%s har solgt %s til %s, som allerede lejede den." />
+		<text name="tc_landOffer_eventName" text="En landmand tilbyder en mark" />
+		<text name="tc_landOffer_title" text="En mark til leje" />
+		<text name="tc_landOffer_body_cuttingBack" text="Jeg skærer lidt ned, og mark %s er mere, end jeg har brug for. Vil du tage den? Du kan få den for %s om måneden, mindre end jeg plejer at tage." />
+		<text name="tc_landOffer_body_shortOfHelp" text="Jeg kan ikke skaffe den hjælp, jeg har brug for i år, og mark %s går til spilde. Vil du tage den? Du kan få den for %s om måneden, mindre end jeg plejer at tage." />
+		<text name="tc_landOffer_body_unwell" text="Jeg har ikke haft det godt, og jeg kan ikke følge med på mark %s. Vil du tage den? Du kan få den for %s om måneden, mindre end jeg plejer at tage." />
+		<text name="tc_landOffer_acceptButton" text="Accepter" />
+		<text name="tc_letting_mapLet" text="Lej jorden ud" />
+		<text name="tc_letting_manageTitle" text="Administrer udlejning" />
+		<text name="tc_letting_farmer" text="Landmand" />
+		<text name="tc_letting_tenant" text="Lejer" />
+		<text name="tc_letting_asking" text="Ønsket leje (% af normal leje)" />
+		<text name="tc_letting_note" text="Lejeren driver jorden som sin egen og får den afgrøde, der står nu. Du får lejerens, når den kommer tilbage. Svarene kommer i løbet af den næste måned, som regel flere, hvis du beder om mindre." />
+		<text name="tc_letting_precisionFarming" text="Precision Farmings jordkort for denne jord går tabt, når den lejes ud, og udbyttekortet både da og når den kommer tilbage." />
+		<text name="tc_letting_returnNote" text="Til sidst kommer jorden tilbage, som den er, inklusive afgrøden. Er der noget i gang, kommer den tilbage bagefter." />
+		<text name="tc_letting_advertButton" text="Indryk annonce" />
+		<text name="tc_letting_endButton" text="Stop udlejning" />
+		<text name="tc_letting_withdrawConfirm" text="Du udbyder denne jord for %s om måneden. Vil du trække annoncen tilbage?" />
+		<text name="tc_letting_acceptConfirm" text="Lej denne jord ud til %s i %s for %s om måneden? Den overdrages, som den er, inklusive afgrøden." />
+		<text name="tc_letting_endConfirm" text="Stop udlejningen nu for %s? Det bliver lejeren ikke glad for. Jorden kommer tilbage, som den er, inklusive afgrøden, så snart der ikke er noget i gang." />
+		<text name="tc_letting_chipLet" text="Udlejet" />
+		<text name="tc_letting_chipAdvert" text="Udbydes" />
+		<text name="tc_letting_returning" text="Når den er ledig" />
+		<text name="tc_letting_replyTitle" text="Jeg vil gerne leje din jord" />
+		<text name="tc_letting_replyBody" text="Jeg så, at du lejer din jord ud (mark %s). Jeg tager den i %s for de %s om måneden, du beder om." />
+		<text name="tc_letting_noReplyTitle" text="Ingen vil leje din jord" />
+		<text name="tc_letting_noReplyBody" text="Din annonce for mark %s har kørt en måned uden svar og er slut. Beder du om mindre, svarer der måske flere landmænd." />
+		<text name="tc_letting_endingTitle" text="Lejeaftalen på din jord udløber" />
+		<text name="tc_letting_renewBody" text="Min lejeaftale på din jord (mark %s) løber til slutningen af %s, år %s. Jeg vil gerne beholde den i samme periode (%s) for %s om måneden. Ellers får du den tilbage, som den er, inklusive afgrøden." />
+		<text name="tc_letting_leavingBody" text="Min lejeaftale på din jord (mark %s) løber til slutningen af %s, år %s, og jeg fornyer den ikke. Derefter får du den tilbage, som den er, inklusive afgrøden." />
+		<text name="tc_letting_returnedNotice" text="Udlejningen af mark %s er slut, og du kan selv drive jorden igen." />
+		<text name="tc_letting_heldNotice" text="Udlejningen af mark %s er slut, men der er stadig noget i gang. Du får jorden tilbage bagefter, og du får leje indtil da." />
+		<text name="tc_letting_done_advertise" text="Annonce indrykket: svarene kommer i din indbakke i løbet af den næste måned." />
+		<text name="tc_letting_done_withdraw" text="Annonce trukket tilbage." />
+		<text name="tc_letting_done_accept" text="Jorden er lejet ud: den første måned er betalt." />
+		<text name="tc_letting_done_end" text="Udlejning stoppet: jorden kommer tilbage, så snart den er ledig." />
+		<text name="tc_letting_problem_notOwned" text="Du ejer ikke denne jord, eller den er allerede lejet ud." />
+		<text name="tc_letting_problem_leased" text="Du lejer selv denne jord, så du kan ikke leje den ud." />
+		<text name="tc_letting_problem_noField" text="Der er ingen mark på denne jord." />
+		<text name="tc_letting_problem_buildings" text="Du har bygninger eller andre ting på denne jord, så den kan ikke lejes ud." />
+		<text name="tc_letting_problem_gone" text="Tilbuddet gælder ikke længere." />
+		<text name="tc_letting_problem_notLet" text="Denne jord er ikke længere lejet ud." />
 		<text name="tc_claims_cause_tampering" text="Dele taget eller udskiftet, mens den var til reparation" />
 		<text name="tc_drivers_customerVehicle" text="%s er en kundes maskine, der er til reparation, så AI-hjælpere, AutoDrive, Courseplay og Follow Me kan ikke køre den." />
 		<text name="tc_drivers_customerVehicleDialog" text="Dette er en kundes maskine, der er til reparation, så AI-hjælpere, AutoDrive, Courseplay og Follow Me kan ikke køre den." />
@@ -2198,6 +2316,8 @@
 		<text name="tc_finances_status_pursuing" text="I gang" />
 		<text name="tc_finances_noInvoices" text="Ingen ubetalte fakturaer." />
 		<text name="tc_finances_noInvoiceHistory" text="Ingen betalte eller afskrevne fakturaer i de sidste to år." />
+		<text name="tc_finances_viewLeases" text="Lejet jord" />
+		<text name="tc_finances_noLeases" text="Du hverken lejer jord eller lejer noget ud." />
 		<text name="tc_finances_invoiceHeading" text="Faktura" />
 		<text name="tc_finances_noInvoiceSelected" text="Færdige job faktureres her, indtil kunden betaler." />
 		<text name="tc_finances_invoiceTitle" text="%s på felt %s" />
@@ -3185,6 +3305,18 @@
 		<text name="tc_help_goodwill_4" text="Hver dags forsinkelse koster goodwill og lidt tillid, og du får en påmindelse hver dag. Efter tre dage henter de den selv: Du mister al din goodwill, tilliden får et stort knæk, og du betaler for besværet."/>
 		<text name="tc_help_goodwill_5_title" text="Udlån af en maskine"/>
 		<text name="tc_help_goodwill_5" text="En gang imellem spørger en landmand, du har et godt eller fremragende forhold til, om at låne en af dine maskiner, der passer til årstiden. Låner du den ud, er den væk et stykke tid: du kan hverken bruge eller sælge den, før den er tilbage, med noget af brændstoffet brugt. Til gengæld får du goodwill og lidt mere tillid. Et nej koster ingenting."/>
+		<text name="tc_help_leasing_title" text="Leje af jord" />
+		<text name="tc_help_leasing_1" text="En landmand, du har et mindst neutralt forhold til, vil leje sin jord ud til dig. Vælg jorden på kortet i spillet, vælg Lej af i dens boks og derefter 1, 3 eller 5 år. Lejen er en andel af jordens pris, mindre hvis forholdet er godt eller fremragende, og ligger fast i hele perioden. Den første måned betales ved underskrift, derefter hver måned ved dens start." />
+		<text name="tc_help_leasing_2_title" text="Dyrk den" />
+		<text name="tc_help_leasing_2" text="Lejet jord dyrker du som din egen: dine ansatte, hjælpere og job på egne marker behandler den sådan, og høsten er din. Du kan ikke sælge den eller bygge på den, og den tæller ikke med i, hvor meget du kan låne. Jord med bygninger kan ikke lejes." />
+		<text name="tc_help_leasing_3_title" text="Når den slutter" />
+		<text name="tc_help_leasing_3" text="To måneder før slutningen skriver udlejeren til dig og tilbyder at forny til den leje, der gælder på det tidspunkt, medmindre jeres forhold er dårligere end neutralt. Fornyer du ikke, går jorden tilbage, som den er, inklusive afgrøden. Med Administrer lejeaftale, på kortet eller i fanen Økonomi, kan du også forny for en anden periode, købe jorden til dens pris eller stoppe før tid for højst tre måneders leje." />
+		<text name="tc_help_leasing_4_title" text="Når du kommer bagud" />
+		<text name="tc_help_leasing_4" text="Lejen trækkes kun, hvis du har pengene. Har du ikke det, skylder du den, og den trækkes, så snart du kan betale. Mangler du to måneder i træk, stoler landmanden mindre på dig. Mangler du tre, tager han jorden tilbage og opkræver det, du skylder. Du kan ikke forny, så længe du skylder leje. Mangler du ingen måned i hele perioden, får han et bedre indtryk af dig." />
+		<text name="tc_help_leasing_5_title" text="Tilbud og salg" />
+		<text name="tc_help_leasing_5" text="En gang imellem tilbyder en landmand, du har et godt eller fremragende forhold til, dig en mark for mindre, end han plejer at tage. Beslutter din udlejer at sælge jord, du lejer, kan du købe den først. Gør du ikke det, fortsætter din lejeaftale hos den nye ejer." />
+		<text name="tc_help_leasing_6_title" text="Lej din egen jord ud" />
+		<text name="tc_help_leasing_6" text="Du kan leje din egen jord ud til en landmand, hvis der ikke er bygget på den. Vælg den på kortet i spillet, vælg Lej jorden ud og derefter periode og leje. Landmænd i nærheden svarer i din indbakke. Den, du siger ja til, betaler dig hver måned og driver jorden som sin egen, så opgaverne dér kan blive tilbudt dig. Du kan ikke sælge den imens, men den tæller stadig med i, hvor meget du kan låne. At stoppe før tid koster op til tre måneders leje." />
 		<text name="tc_help_farmerYards_title" text="Landmænds gårde" />
 		<text name="tc_help_farmerYards_1" text="Gårde på kortet, som ingen spiller ejer, er landmænds gårde, der er udbygget fra deres bygninger. I dagslys står en landmand rundt omkring i sin gård. Deres stalde har dyr, som du ser, når du er nær gården (indstillingen Vis NPC-landmænds dyr slår dem fra). En gang imellem beder en landmand dig sælge, hvad dyrene giver: et par paller i gården, som du kører til et salgssted på din egen fladvogn." />
 		<text name="tc_help_farmerYards_2_title" text="Opsætning af en gård" />
@@ -3202,7 +3334,7 @@
 		<text name="tc_help_farmerMachines_3_title" text="Hvor du ser dem" />
 		<text name="tc_help_farmerMachines_3" text="En landmands maskine går i stykker, skal have monteret en del, løber tør for diesel eller lånes ud til dig til et job i deres have. Mens en er ude, kan ingen andre bede om den." />
 		<text name="tc_help_farmerMachines_5_title" text="Arbejde på egne marker" />
-		<text name="tc_help_farmerMachines_5" text="Om dagen kan du se en landmand arbejde på sin egen mark, fra såning og sprøjtning til høst, én ad gangen. De begynder med tilbud, du har afvist eller ladet udløbe, og derefter andet arbejde, du ikke er blevet tilbudt. Afgrøden er deres, og du kan ikke sætte dig ind i deres maskiner. Indstillingen Landmænd arbejder på deres marker slår det fra." />
+		<text name="tc_help_farmerMachines_5" text="Om dagen kan du se en landmand arbejde på sin egen mark, fra såning og sprøjtning til græsslåning og høst, én ad gangen. De begynder med tilbud, du har afvist eller ladet udløbe, og derefter andet arbejde, du ikke er blevet tilbudt. Afgrøden er deres, også det slåede græs, og du kan ikke sætte dig ind i deres maskiner. Indstillingen Landmænd arbejder på deres marker slår det fra." />
 		<text name="tc_help_farmerMachines_4_title" text="Slid og udskiftning"/>
 		<text name="tc_help_farmerMachines_4" text="Deres maskiner får timer på i de måneder, de arbejder (traktorer hele året, mejetærskeren i høsten, jordbehandlings- og græsmaskiner i deres sæson), og bliver ældre hver måned. Når en maskine er slidt op, udskifter landmanden den med en ny eller brugt, samme model hvis du valgte den. Maskiner viser hver maskines timer og alder."/>
 		<text name="tc_help_yardJobs_title" text="Hjælp til en landmand" />

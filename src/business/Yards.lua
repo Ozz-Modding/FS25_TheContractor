@@ -527,6 +527,18 @@ function TheContractorYards:getYard(farmlandId)
     return nil
 end
 
+-- 259: whether anything on the farmland would change hands with it, enough
+-- to be a yard or not.
+function TheContractorYards:hasBuildings(farmlandId)
+    for _, placeable in ipairs(getMapPlaceables()) do
+        if #TheContractorYards.getExclusions(placeable) == 0 and placeable:getFarmlandId() == farmlandId and
+                not isCentreMarker(placeable) then
+            return true
+        end
+    end
+    return false
+end
+
 -- What a yard's husbandries take and make (232) ---------------------------------
 
 -- One placeable's husbandry specs into uses: what it takes (food its

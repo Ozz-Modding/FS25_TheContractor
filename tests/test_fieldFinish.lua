@@ -251,6 +251,18 @@ test("a map's own grass has its own fresh windrow cleared", function()
     assertClearsWindrow(world, 8)
 end)
 
+-- 262: a farmer's own mowing: cut now, cleared once they've left.
+test("a mown field can keep its swaths, to be cleared later on their own", function()
+    local world = setup()
+    local theJob = job("mow", { fruitTypeIndex = FruitType.GRASS })
+    assertTrue(TCFieldPreparation.finishField(theJob, true))
+    assertEquals(#world.tasks, 1)
+    assertEquals(world.tasks[1].values.clearHeight, nil)
+    TCFieldPreparation.clearWindrows(theJob)
+    assertEquals(#world.tasks, 2)
+    assertClearsWindrow(world, 7)
+end)
+
 -- A tedder job changes no ground state: only its windrows go.
 local function tedded(world, theJob)
     assertTrue(TCFieldPreparation.finishField(theJob), "finished")

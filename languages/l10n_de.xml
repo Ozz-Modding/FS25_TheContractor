@@ -21,6 +21,8 @@
 		<text name="tc_toolTip_farmerRetirements" text="Ein: Gelegentlich übernimmt ein Nachfolger den Betrieb mit Flächen, Hof, Maschinen und offenen Aufträgen. Der bisherige Beziehungswert wird halbiert. Auch umbenannte oder bearbeitete Landwirte können dauerhaft in Rente gehen. Aus: Niemand geht von selbst in Rente." />
 		<text name="tc_setting_farmersWorkFields" text="Landwirte bearbeiten ihre Felder" />
 		<text name="tc_toolTip_farmersWorkFields" text="Tagsüber siehst du die Landwirte der Gegend auf ihren eigenen Feldern arbeiten, immer nur einen zur Zeit. Sie übernehmen Arbeit, die du abgelehnt hast oder die dir nicht angeboten wurde. Schalte es aus, wenn dein Rechner Mühe hat." />
+		<text name="tc_setting_landRent" text="Pacht für Pachtland" />
+		<text name="tc_toolTip_landRent" text="Was Landwirte pro Jahr verlangen, um dir ihr Land zu verpachten, als Anteil am Kaufpreis. Aus verhindert neue Pachtverträge; bereits unterschriebene laufen weiter." />
 		<text name="tc_setting_staffBreaks" text="Arbeitspausen" />
 		<text name="tc_toolTip_staffBreaks" text="Ein: Je 15 Minuten Pause vormittags und nachmittags sowie 30 Minuten Mittagspause. „Nur Mittagspause“ gewährt ausschließlich die Mittagspause. Ausgeschaltete Pausen gelten nie als verpasst und kosten keine Arbeitsmoral. Begonnene Pausen laufen weiter." />
 		<text name="tc_setting_staffBreaks_all" text="Ein" />
@@ -166,6 +168,7 @@
 		<text name="tc_equipment_need_palletFlatbed" text="Ein Flachbettanhänger (und ein Stapler oder Lader) für die Paletten auf dem Hof des Kunden" />
 		<text name="tc_equipment_need_animalTrailerTractor" text="Traktor für den Viehanhänger des Landwirts (er steht beladen bereit)" />
 		<text name="tc_equipment_need_diesel" text="Diesel aus deinem Vorrat und ein geeignetes Transportmittel (Tankanhänger oder Dieselpalette)" />
+		<text name="tc_equipment_need_impactWrench" text="Schlagschrauber (Advanced Damage System)" />
 		<text name="tc_detail_age" text="Alter" />
 		<text name="tc_detail_workSpeed" text="Arbeitstempo" />
 		<text name="tc_detail_tiers" text="Traktoren" />
@@ -349,7 +352,7 @@
 		<text name="tc_import_balanceAfter" text="Kontostand danach" />
 		<text name="tc_import_noMachines" text="Dieses Unternehmen hat keine Maschinen." />
 		<text name="tc_import_staysTitle" text="Bleibt zurück" />
-		<text name="tc_import_stays" text="Werbekampagnen kommen nicht mit, du musst hier neue kaufen. Ebenfalls zurück bleiben: Aufträge und Rechnungen, was die Landwirte von dir halten, Vorräte (du bekommst einen Teil ihres Werts), Tiere, Land und Gebäude. Der andere Spielstand wird nicht verändert." />
+		<text name="tc_import_stays" text="Werbekampagnen kommen nicht mit, du musst hier neue kaufen. Ebenfalls zurück bleiben: Aufträge und Rechnungen, was die Landwirte von dir halten, Vorräte (du bekommst einen Teil ihres Werts), Tiere, Land (auch gepachtetes) und Gebäude. Der andere Spielstand wird nicht verändert." />
 		<text name="tc_import_status_ready" text="Bereit" />
 		<text name="tc_import_status_loadsMod" text="Lädt den Mod" />
 		<text name="tc_import_status_needsReload" text="Neu laden nötig" />
@@ -557,6 +560,7 @@
 		<text name="tc_logbook_grewChip" text="Fähigkeit verbessert" />
 		<text name="tc_job_missedNotification" text="Frist überschritten: %s auf Feld %s wurde nicht rechtzeitig erledigt." />
 		<text name="tc_job_landSoldNotice" text="Auftrag aufgehoben: %s auf Feld %s. %s hat die Fläche gekauft und braucht die Arbeit nicht mehr. Für beide Seiten entstehen keine Nachteile." />
+		<text name="tc_job_landLeasedNotice" text="Auftrag abgesagt: %s auf Feld %s. %s hat das Land gepachtet, die Arbeit wird also nicht mehr gebraucht. Keine Seite verliert etwas." />
 		<text name="tc_job_movedOnNotice" text="Auftrag aufgehoben: %s auf Feld %s. Die Kultur ist inzwischen über den Zeitpunkt hinausgewachsen, zu dem die Arbeit möglich war. Für beide Seiten entstehen keine Nachteile." />
 		<text name="tc_dispatch_noVehicleReady" text="Das Personal kann keine der zugeteilten Maschinen fahren. Prüfe Verfügbarkeit und Eignung." />
 		<text name="tc_dispatch_failedNotification" text="Einsatz %s auf Feld %s konnte nicht starten: %s" />
@@ -579,6 +583,10 @@
 		<text name="finance_tcCallOffFee" text="Stornogebühren" />
 		<text name="tc_moneyType_overheads" text="Betriebliche Fixkosten" />
 		<text name="finance_tcOverheads" text="Betriebliche Fixkosten" />
+		<text name="tc_moneyType_landRent" text="Landpacht" />
+		<text name="finance_tcLandRent" text="Landpacht" />
+		<text name="tc_moneyType_lettingIncome" text="Pachteinnahmen" />
+		<text name="finance_tcLettingIncome" text="Pachteinnahmen" />
 		<text name="tc_moneyType_claims" text="Schadenersatz" />
 		<text name="finance_tcClaims" text="Schadenersatz" />
 		<text name="tc_moneyType_legal" text="Rechtskosten" />
@@ -1947,6 +1955,116 @@
 		<text name="tc_favour_earningsNote" text="Erstattet wird der Listenpreis des Teils. Der Einbau ist ein Gefallen und verbessert die Beziehung. Bei einem günstigeren Teil behältst du die Differenz." />
 		<text name="tc_yard_mapSet" text="Als Bauernhof festlegen" />
 		<text name="tc_yard_mapUnset" text="Kennzeichnung als Bauernhof entfernen" />
+		<text name="tc_lease_title" text="Land pachten" />
+		<text name="tc_lease_manageTitle" text="Pacht verwalten" />
+		<text name="tc_lease_mapLease" text="Von %s pachten" />
+		<text name="tc_lease_landlord" text="Verpächter" />
+		<text name="tc_lease_leasedBy" text="Gepachtet von" />
+		<text name="tc_lease_area" text="Fläche" />
+		<text name="tc_lease_price" text="Kaufpreis" />
+		<text name="tc_lease_term" text="Laufzeit" />
+		<text name="tc_lease_rent" text="Pacht" />
+		<text name="tc_lease_total" text="Pacht über die Laufzeit" />
+		<text name="tc_lease_lastMonth" text="Letzter Monat" />
+		<text name="tc_lease_endFee" text="Gebühr bei sofortigem Ende" />
+		<text name="tc_lease_renewal" text="Verlängerung" />
+		<text name="tc_lease_renewTerm" text="Verlängern um" />
+		<text name="tc_lease_renewRent" text="Pacht nach Verlängerung" />
+		<text name="tc_lease_renewFrom" text="Ab %s" />
+		<text name="tc_lease_renewedUntil" text="Verlängert bis %s" />
+		<text name="tc_lease_years_1" text="1 Jahr" />
+		<text name="tc_lease_years_3" text="3 Jahre" />
+		<text name="tc_lease_years_5" text="5 Jahre" />
+		<text name="tc_lease_heading" text="Feld %s" />
+		<text name="tc_lease_note" text="Auf Pachtland kann nichts gebaut werden. Die erste Monatspacht zahlst du bei der Unterschrift, danach jeweils zu Monatsbeginn." />
+		<text name="tc_lease_signButton" text="Unterschreiben" />
+		<text name="tc_lease_renewButton" text="Verlängern" />
+		<text name="tc_lease_buyButton" text="Land kaufen" />
+		<text name="tc_lease_endButton" text="Pacht beenden" />
+		<text name="tc_lease_renewConfirm" text="Diese Pacht bis Ende %s verlängern, für %s im Monat?" />
+		<text name="tc_lease_buyConfirm" text="Dieses Land für %s kaufen? Die Pacht endet und es ist nichts mehr zu zahlen." />
+		<text name="tc_lease_endConfirm" text="Diese Pacht jetzt für %s beenden? Das Land geht so zurück, wie es ist, samt Ernte." />
+		<text name="tc_lease_done_lease" text="Pachtvertrag unterschrieben: Du kannst das Land bewirtschaften." />
+		<text name="tc_lease_done_renew" text="Pacht verlängert." />
+		<text name="tc_lease_done_buy" text="Land gekauft: Es gehört jetzt dir." />
+		<text name="tc_lease_done_end" text="Pacht beendet: Das Land ist wieder beim Eigentümer." />
+		<text name="tc_lease_problem_noPermission" text="Das kann nur ein Hofmanager." />
+		<text name="tc_lease_problem_noCompany" text="Du brauchst eine Firma, bevor dir ein Landwirt Land verpachtet." />
+		<text name="tc_lease_problem_off" text="Neue Pachtverträge sind in den Einstellungen ausgeschaltet." />
+		<text name="tc_lease_problem_owned" text="Dieses Land hat bereits einen Eigentümer oder Pächter." />
+		<text name="tc_lease_problem_noLandlord" text="Dieses Land gehört keinem Landwirt." />
+		<text name="tc_lease_problem_relationship" text="Der Landwirt hält nicht genug von dir, um dir Land zu verpachten. Eure Beziehung muss mindestens neutral sein." />
+		<text name="tc_lease_problem_buildings" text="Auf diesem Land stehen Gebäude, deshalb kann es nicht gepachtet werden." />
+		<text name="tc_lease_problem_inUse" text="Hier ist gerade etwas im Gange: ein angenommener Auftrag, eine Veranstaltung oder jemand bei der Arbeit. Versuch es danach noch einmal." />
+		<text name="tc_lease_problem_cantAfford" text="Das kannst du dir nicht leisten." />
+		<text name="tc_lease_problem_notLeased" text="Du pachtest dieses Land nicht mehr." />
+		<text name="tc_lease_problem_cantRenew" text="Diese Pacht kann gerade nicht verlängert werden." />
+		<text name="tc_lease_problem_badTerm" text="Diese Laufzeit gibt es nicht." />
+		<text name="tc_lease_endingTitle" text="Deine Pacht läuft aus" />
+		<text name="tc_lease_endingBody" text="Deine Pacht für mein Land (Feld %s) läuft bis Ende %s, Jahr %s. Danach bekomme ich es so zurück, wie es ist, samt Ernte." />
+		<text name="tc_lease_endedNotice" text="Deine Pacht für Feld %s ist abgelaufen, und das Land ist wieder beim Eigentümer." />
+		<text name="tc_lease_owed" text="Offene Pacht" />
+		<text name="tc_lease_late_1" text="1 Monat im Verzug" />
+		<text name="tc_lease_late_2" text="2 Monate im Verzug" />
+		<text name="tc_lease_paidUp" text="Bezahlt" />
+		<text name="tc_lease_renewRefused" text="Abgelehnt (Beziehung)" />
+		<text name="tc_lease_renewOwing" text="Abgelehnt (Pacht offen)" />
+		<text name="tc_lease_payButton" text="Jetzt zahlen" />
+		<text name="tc_lease_letGoButton" text="Auslaufen lassen" />
+		<text name="tc_lease_done_pay" text="Pacht bezahlt: Es ist nichts mehr offen." />
+		<text name="tc_lease_problem_owing" text="Für dieses Land ist noch Pacht offen. Zahl sie zuerst." />
+		<text name="tc_lease_renewBody" text="Deine Pacht für mein Land (Feld %s) läuft bis Ende %s, Jahr %s. Ich verlängere sie gern um dieselbe Laufzeit (%s) für %s im Monat. Sonst bekomme ich es so zurück, wie es ist, samt Ernte." />
+		<text name="tc_lease_refusedBody" text="Deine Pacht für mein Land (Feld %s) läuft bis Ende %s, Jahr %s, und so, wie es zwischen uns steht, verlängere ich sie nicht. Bring das vorher in Ordnung, dann überlege ich es mir. Sonst bekomme ich es so zurück, wie es ist, samt Ernte." />
+		<text name="tc_lease_arrearsTitle" text="Die Pacht ist überfällig" />
+		<text name="tc_lease_arrearsBody" text="Die Pacht für Feld %s ist diesen Monat nicht angekommen. Du schuldest mir %s. Ich buche sie ab, sobald du das Geld hast, dann ist nichts passiert." />
+		<text name="tc_lease_arrearsBodyWarning" text="Das ist jetzt der zweite Monat in Folge ohne Pacht für Feld %s, und das gefällt mir nicht. Du schuldest mir %s. Noch ein Monat, und ich nehme das Land zurück." />
+		<text name="tc_lease_takenBackTitle" text="Ich habe mein Land zurückgenommen" />
+		<text name="tc_lease_takenBackBody" text="Drei Monate ohne Pacht sind genug. Ich habe Feld %s zurückgenommen, so wie es ist, und dir die offenen %s berechnet." />
+		<text name="tc_firstRefusal_title" text="Vorkaufsrecht auf dein Pachtland" />
+		<text name="tc_firstRefusal_body" text="Ich verkaufe das Land, das du von mir pachtest (Feld %s). Du kannst es vor allen anderen für %s haben. Lehnst du ab oder meldest dich einen Monat lang nicht, geht es an %s. Deine Pacht liefe dort zu denselben Bedingungen weiter." />
+		<text name="tc_fieldSold_body_leased" text="%s hat %s an %s verkauft. Das Land ist verpachtet, und die Pacht läuft beim neuen Eigentümer zu denselben Bedingungen weiter." />
+		<text name="tc_fieldSold_body_tenant" text="%s hat %s an %s verkauft, wo es schon gepachtet war." />
+		<text name="tc_landOffer_eventName" text="Ein Landwirt bietet ein Feld an" />
+		<text name="tc_landOffer_title" text="Ein Feld zu pachten" />
+		<text name="tc_landOffer_body_cuttingBack" text="Ich trete etwas kürzer, und Feld %s ist mir zu viel. Willst du es übernehmen? Du bekommst es für %s im Monat, weniger als ich sonst verlange." />
+		<text name="tc_landOffer_body_shortOfHelp" text="Ich finde dieses Jahr nicht genug Leute, und Feld %s liegt brach. Willst du es übernehmen? Du bekommst es für %s im Monat, weniger als ich sonst verlange." />
+		<text name="tc_landOffer_body_unwell" text="Mir ging es nicht gut, und ich schaffe Feld %s nicht mehr. Willst du es übernehmen? Du bekommst es für %s im Monat, weniger als ich sonst verlange." />
+		<text name="tc_landOffer_acceptButton" text="Annehmen" />
+		<text name="tc_letting_mapLet" text="Land verpachten" />
+		<text name="tc_letting_manageTitle" text="Verpachtung verwalten" />
+		<text name="tc_letting_farmer" text="Landwirt" />
+		<text name="tc_letting_tenant" text="Pächter" />
+		<text name="tc_letting_asking" text="Geforderte Pacht (% des Üblichen)" />
+		<text name="tc_letting_note" text="Der Pächter bewirtschaftet das Land wie sein eigenes und bekommt die jetzige Ernte. Du bekommst seine, wenn es zurückkommt. Antworten kommen im Lauf des nächsten Monats, bei niedrigerer Pacht eher mehr." />
+		<text name="tc_letting_precisionFarming" text="Die Bodenkarte von Precision Farming für dieses Land geht beim Verpachten verloren, die Ertragskarte dann und bei der Rückgabe." />
+		<text name="tc_letting_returnNote" text="Am Ende kommt das Land so zurück, wie es ist, samt Ernte. Ist dort noch etwas im Gange, kommt es danach zurück." />
+		<text name="tc_letting_advertButton" text="Anzeige aufgeben" />
+		<text name="tc_letting_endButton" text="Verpachtung beenden" />
+		<text name="tc_letting_withdrawConfirm" text="Du bietest dieses Land für %s im Monat an. Anzeige zurückziehen?" />
+		<text name="tc_letting_acceptConfirm" text="Dieses Land an %s verpachten, für %s und %s im Monat? Es wird so übergeben, wie es ist, samt Ernte." />
+		<text name="tc_letting_endConfirm" text="Diese Verpachtung jetzt für %s beenden? Dem Pächter wird das nicht gefallen. Das Land kommt so zurück, wie es ist, samt Ernte, sobald dort nichts mehr im Gange ist." />
+		<text name="tc_letting_chipLet" text="Verpachtet" />
+		<text name="tc_letting_chipAdvert" text="Angeboten" />
+		<text name="tc_letting_returning" text="Sobald es frei ist" />
+		<text name="tc_letting_replyTitle" text="Ich würde dein Land gern pachten" />
+		<text name="tc_letting_replyBody" text="Ich habe gesehen, dass du Land verpachtest (Feld %s). Ich nehme es für %s, zu den %s im Monat, die du verlangst." />
+		<text name="tc_letting_noReplyTitle" text="Niemand will dein Land pachten" />
+		<text name="tc_letting_noReplyBody" text="Deine Pachtanzeige für Feld %s lief einen Monat ohne Antwort und ist beendet. Verlangst du weniger, melden sich vielleicht mehr Landwirte." />
+		<text name="tc_letting_endingTitle" text="Die Pacht für dein Land läuft aus" />
+		<text name="tc_letting_renewBody" text="Meine Pacht für dein Land (Feld %s) läuft bis Ende %s, Jahr %s. Ich würde es gern für dieselbe Laufzeit (%s) für %s im Monat behalten. Sonst bekommst du es so zurück, wie es ist, samt Ernte." />
+		<text name="tc_letting_leavingBody" text="Meine Pacht für dein Land (Feld %s) läuft bis Ende %s, Jahr %s, und ich verlängere sie nicht. Danach bekommst du es so zurück, wie es ist, samt Ernte." />
+		<text name="tc_letting_returnedNotice" text="Die Verpachtung von Feld %s ist zu Ende, und du kannst das Land wieder bewirtschaften." />
+		<text name="tc_letting_heldNotice" text="Die Verpachtung von Feld %s ist zu Ende, aber dort ist noch etwas im Gange. Du bekommst das Land danach zurück, und bis dahin wird weiter Pacht gezahlt." />
+		<text name="tc_letting_done_advertise" text="Anzeige aufgegeben: Antworten kommen im Lauf des nächsten Monats in deinen Posteingang." />
+		<text name="tc_letting_done_withdraw" text="Anzeige zurückgezogen." />
+		<text name="tc_letting_done_accept" text="Land verpachtet: Die erste Monatspacht ist bezahlt." />
+		<text name="tc_letting_done_end" text="Verpachtung beendet: Das Land kommt zurück, sobald es frei ist." />
+		<text name="tc_letting_problem_notOwned" text="Dieses Land gehört dir nicht, oder es ist schon verpachtet." />
+		<text name="tc_letting_problem_leased" text="Du pachtest dieses Land selbst, deshalb kannst du es nicht verpachten." />
+		<text name="tc_letting_problem_noField" text="Auf diesem Land gibt es kein Feld." />
+		<text name="tc_letting_problem_buildings" text="Auf diesem Land stehen Gebäude oder andere Objekte von dir, deshalb kann es nicht verpachtet werden." />
+		<text name="tc_letting_problem_gone" text="Dieses Angebot gilt nicht mehr." />
+		<text name="tc_letting_problem_notLet" text="Dieses Land ist nicht mehr verpachtet." />
 		<text name="tc_claims_cause_tampering" text="während der Reparatur entnommene oder ausgetauschte Teile" />
 		<text name="tc_drivers_customerVehicle" text="%s ist eine Kundenmaschine zur Reparatur. KI-Helfer, AutoDrive, Courseplay und Follow Me können sie nicht fahren." />
 		<text name="tc_drivers_customerVehicleDialog" text="Dies ist eine Kundenmaschine zur Reparatur. KI-Helfer, AutoDrive, Courseplay und Follow Me können sie nicht fahren." />
@@ -2198,6 +2316,8 @@
 		<text name="tc_finances_status_pursuing" text="Im Inkasso" />
 		<text name="tc_finances_noInvoices" text="Keine offenen Rechnungen." />
 		<text name="tc_finances_noInvoiceHistory" text="Keine bezahlten oder abgeschriebenen Rechnungen in den letzten zwei Jahren." />
+		<text name="tc_finances_viewLeases" text="Pachtland" />
+		<text name="tc_finances_noLeases" text="Du pachtest oder verpachtest kein Land." />
 		<text name="tc_finances_invoiceHeading" text="Rechnung" />
 		<text name="tc_finances_noInvoiceSelected" text="Abgeschlossene Aufträge stehen hier bis zum Zahlungseingang." />
 		<text name="tc_finances_invoiceTitle" text="%s auf Feld %s" />
@@ -3185,6 +3305,18 @@
 		<text name="tc_help_goodwill_4" text="Jeder Tag Verspätung kostet Wohlwollen und Vertrauen, und du wirst täglich erinnert. Nach drei Tagen wird die Maschine abgeholt: Du verlierst dein ganzes Wohlwollen, das Vertrauen leidet stark, und du zahlst für den Aufwand."/>
 		<text name="tc_help_goodwill_5_title" text="Eine Maschine verleihen"/>
 		<text name="tc_help_goodwill_5" text="Ab und zu fragt ein Landwirt, mit dem du gut oder sehr gut stehst, nach einer deiner Maschinen, die zur Jahreszeit passt. Verleihst du sie, ist sie eine Weile weg: Du kannst sie nicht nutzen oder verkaufen, bis sie zurück ist, mit etwas weniger Kraftstoff. Dafür bekommst du Wohlwollen und etwas mehr Vertrauen. Ablehnen kostet nichts."/>
+		<text name="tc_help_leasing_title" text="Land pachten" />
+		<text name="tc_help_leasing_1" text="Ein Landwirt, mit dem du mindestens eine neutrale Beziehung hast, verpachtet dir sein Land. Wähle das Land auf der Karte im Spiel aus, klicke in seinem Feld auf Pachten und wähle 1, 3 oder 5 Jahre. Die Pacht ist ein Anteil am Kaufpreis, bei guter oder ausgezeichneter Beziehung weniger, und bleibt für die Laufzeit gleich. Der erste Monat wird bei der Unterschrift bezahlt, danach jeder zu Monatsbeginn." />
+		<text name="tc_help_leasing_2_title" text="Bewirtschaften" />
+		<text name="tc_help_leasing_2" text="Pachtland bewirtschaftest du wie dein eigenes: Mitarbeiter, Helfer und Aufträge auf eigenen Feldern behandeln es so, und die Ernte gehört dir. Du kannst es nicht verkaufen oder bebauen, und es zählt nicht für deinen Kreditrahmen. Land mit Gebäuden kann nicht gepachtet werden." />
+		<text name="tc_help_leasing_3_title" text="Wenn sie endet" />
+		<text name="tc_help_leasing_3" text="Zwei Monate vor dem Ende schreibt dir der Verpächter und bietet an, zur dann geltenden Pacht zu verlängern, außer eure Beziehung ist schlechter als neutral. Verlängerst du nicht, geht das Land so zurück, wie es ist, samt Ernte. Über Pacht verwalten, auf der Karte oder im Finanzen-Tab, kannst du auch um eine andere Laufzeit verlängern, das Land zum Kaufpreis kaufen oder die Pacht für höchstens drei Monatspachten vorzeitig beenden." />
+		<text name="tc_help_leasing_4_title" text="In Verzug geraten" />
+		<text name="tc_help_leasing_4" text="Die Pacht wird nur abgebucht, wenn du das Geld hast. Sonst schuldest du sie, und sie wird abgebucht, sobald du zahlen kannst. Nach zwei verpassten Monaten in Folge vertraut dir der Landwirt weniger. Nach drei nimmt er das Land zurück und berechnet dir, was offen ist. Solange Pacht offen ist, kannst du nicht verlängern. Verpasst du über die ganze Laufzeit keinen Monat, hält er mehr von dir." />
+		<text name="tc_help_leasing_5_title" text="Angebote und Verkäufe" />
+		<text name="tc_help_leasing_5" text="Ab und zu bietet dir ein Landwirt, mit dem du eine gute oder ausgezeichnete Beziehung hast, ein Feld für weniger als üblich an. Will dein Verpächter Land verkaufen, das du pachtest, kannst du es als Erster kaufen. Tust du das nicht, läuft deine Pacht beim neuen Eigentümer weiter." />
+		<text name="tc_help_leasing_6_title" text="Eigenes Land verpachten" />
+		<text name="tc_help_leasing_6" text="Du kannst eigenes Land an einen Landwirt verpachten, wenn nichts darauf gebaut ist. Wähle es auf der Karte im Spiel aus, dann Land verpachten, Laufzeit und Pacht. Landwirte aus der Nähe antworten im Posteingang. Wen du annimmst, der zahlt dir jeden Monat Pacht und bewirtschaftet das Land wie sein eigenes, also können dir die Aufträge dort angeboten werden. Verkaufen kannst du es so lange nicht, aber es zählt weiter für deinen Kreditrahmen. Ein vorzeitiges Ende kostet bis zu drei Monatspachten." />
 		<text name="tc_help_farmerYards_title" text="Bauernhöfe" />
 		<text name="tc_help_farmerYards_1" text="Hofanlagen ohne Spielereigentümer werden anhand der Gebäude als Bauernhöfe erkannt. Tagsüber hält sich der Landwirt auf seinem Hof auf. In ihren Ställen stehen Tiere, die du siehst, wenn du in der Nähe des Hofs bist (die Einstellung Tiere der NPC-Landwirte anzeigen schaltet sie aus). Ab und zu bittet dich ein Landwirt, zu verkaufen, was seine Tiere erzeugen: ein paar Paletten auf seinem Hof, die du mit deinem eigenen Flachbettanhänger zu einer Verkaufsstelle bringst." />
 		<text name="tc_help_farmerYards_2_title" text="Hof festlegen" />
@@ -3202,7 +3334,7 @@
 		<text name="tc_help_farmerMachines_3_title" text="Wo sie erscheinen" />
 		<text name="tc_help_farmerMachines_3" text="Eine Maschine hat eine Panne, braucht ein Ersatzteil oder Diesel, oder sie steht für einen Auftrag am Kundenhof bereit. Während des Einsatzes kann niemand sonst sie anfordern." />
 		<text name="tc_help_farmerMachines_5_title" text="Arbeit auf eigenen Feldern" />
-		<text name="tc_help_farmerMachines_5" text="Tagsüber siehst du manchmal einen Landwirt, der sein eigenes Feld bearbeitet, von der Saat über die Spritze bis zur Ernte, immer nur einen zur Zeit. Zuerst kommen Angebote an die Reihe, die du abgelehnt oder verfallen lassen hast, dann andere Arbeit, die dir nicht angeboten wurde. Die Ernte gehört ihnen, und in ihre Maschinen kannst du nicht einsteigen. Die Einstellung Landwirte bearbeiten ihre Felder schaltet es aus." />
+		<text name="tc_help_farmerMachines_5" text="Tagsüber siehst du manchmal einen Landwirt, der sein eigenes Feld bearbeitet, von der Saat über die Spritze bis zu Mahd und Ernte, immer nur einen zur Zeit. Zuerst kommen Angebote an die Reihe, die du abgelehnt oder verfallen lassen hast, dann andere Arbeit, die dir nicht angeboten wurde. Die Ernte gehört ihnen, auch das gemähte Gras, und in ihre Maschinen kannst du nicht einsteigen. Die Einstellung Landwirte bearbeiten ihre Felder schaltet es aus." />
 		<text name="tc_help_farmerMachines_4_title" text="Verschleiß und Ersatz"/>
 		<text name="tc_help_farmerMachines_4" text="Ihre Maschinen sammeln Betriebsstunden in den Monaten, in denen sie arbeiten (Traktoren das ganze Jahr, der Mähdrescher in der Ernte, Bodenbearbeitungs- und Grünlandgeräte in ihrer Saison), und werden jeden Monat älter. Ist eine Maschine verschlissen, ersetzt der Landwirt sie durch eine neue oder gebrauchte, das gleiche Modell, wenn du es gewählt hast. „Maschinen“ zeigt die Stunden und das Alter jeder Maschine."/>
 		<text name="tc_help_yardJobs_title" text="Nachbarschaftshilfe" />

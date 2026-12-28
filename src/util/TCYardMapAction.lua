@@ -45,6 +45,11 @@ function TCYardMapAction.update(frame)
     if g_farmlandManager:getFarmlandOwner(farmland.id) ~= FarmlandManager.NO_OWNER_FARM_ID then
         return
     end
+    -- 261: nor is land a farm's let to a farmer.
+    local lettings = g_currentMission.TheContractor.LandLettings
+    if lettings ~= nil and lettings:getLetting(farmland.id) ~= nil then
+        return
+    end
     local isYard = yards:getToggle(farmland.id)
     action.title = g_i18n:getText(isYard and "tc_yard_mapUnset" or "tc_yard_mapSet")
     action.isActive = true

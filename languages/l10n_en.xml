@@ -21,6 +21,8 @@
 		<text name="tc_toolTip_farmerRetirements" text="On: now and then a farmer retires and a new person takes over their farm, with its land, yard, machines and your open jobs for them, at half your relationship with the old farmer. Farmers you've renamed or edited can retire too, and are replaced for good. Off: farmers never retire on their own."/>
 		<text name="tc_setting_farmersWorkFields" text="Farmers work their fields"/>
 		<text name="tc_toolTip_farmersWorkFields" text="See the area's farmers out working their own fields in the daytime, one at a time. They take on work you've turned down, or that you haven't been offered. Turn it off if your machine struggles."/>
+		<text name="tc_setting_landRent" text="Rent on leased land"/>
+		<text name="tc_toolTip_landRent" text="What farmers charge a year to lease you their land, as a share of its price. Off stops new leases; ones you've already signed carry on."/>
 		<text name="tc_setting_staffBreaks" text="Staff breaks"/>
 		<text name="tc_toolTip_staffBreaks" text="On: staff take a 15 minute morning break, a 30 minute lunch and a 15 minute afternoon break. Lunch only: just the lunch. Off: no breaks at all. A break that's off is never missed, so it costs no morale. A break already under way still runs its course."/>
 		<text name="tc_setting_staffBreaks_all" text="On"/>
@@ -166,6 +168,7 @@
 		<text name="tc_equipment_need_palletFlatbed" text="A flatbed trailer (and a forklift or loader) for the farmer's pallets in their yard"/>
 		<text name="tc_equipment_need_animalTrailerTractor" text="A tractor to pull the farmer's livestock trailer (it waits loaded)"/>
 		<text name="tc_equipment_need_diesel" text="Diesel from your own stock, in whatever carries it (fuel trailer, diesel tank pallet)"/>
+		<text name="tc_equipment_need_impactWrench" text="Impact wrench (Advanced Damage System)"/>
 		<text name="tc_detail_age" text="Age"/>
 		<text name="tc_detail_workSpeed" text="Work speed"/>
 		<text name="tc_detail_tiers" text="Tractors"/>
@@ -349,7 +352,7 @@
 		<text name="tc_import_balanceAfter" text="Balance after"/>
 		<text name="tc_import_noMachines" text="This company has no machines."/>
 		<text name="tc_import_staysTitle" text="Stays behind"/>
-		<text name="tc_import_stays" text="Advertising campaigns don't come with the company, so you'll need to buy new ones here. Also staying behind: jobs and invoices, what the farmers think of you, supplies (you're paid part of what they're worth), animals, land and buildings. The other save isn't changed."/>
+		<text name="tc_import_stays" text="Advertising campaigns don't come with the company, so you'll need to buy new ones here. Also staying behind: jobs and invoices, what the farmers think of you, supplies (you're paid part of what they're worth), animals, land (leased land too) and buildings. The other save isn't changed."/>
 		<text name="tc_import_status_ready" text="Ready"/>
 		<text name="tc_import_status_loadsMod" text="Loads its mod"/>
 		<text name="tc_import_status_needsReload" text="Needs a reload"/>
@@ -557,6 +560,7 @@
 		<text name="tc_logbook_grewChip" text="Skill up"/>
 		<text name="tc_job_missedNotification" text="Job failed: %s on Field %s wasn't done by its deadline."/>
 		<text name="tc_job_landSoldNotice" text="Job called off: %s on Field %s. %s has bought the land, so the work's no longer wanted. Nothing's lost on either side."/>
+		<text name="tc_job_landLeasedNotice" text="Job called off: %s on Field %s. %s has leased the land, so the work's no longer wanted. Nothing's lost on either side."/>
 		<text name="tc_job_movedOnNotice" text="Job called off: %s on Field %s. The crop has grown past the point where the work can be done. Nothing's lost on either side."/>
 		<text name="tc_dispatch_noVehicleReady" text="None of the allocated equipment can be driven by the worker (is it free, and can it do this job?)."/>
 		<text name="tc_dispatch_failedNotification" text="Could not dispatch %s on Field %s: %s"/>
@@ -579,6 +583,10 @@
 		<text name="finance_tcCallOffFee" text="Call-off fees"/>
 		<text name="tc_moneyType_overheads" text="Business overheads"/>
 		<text name="finance_tcOverheads" text="Business overheads"/>
+		<text name="tc_moneyType_landRent" text="Land rent"/>
+		<text name="finance_tcLandRent" text="Land rent"/>
+		<text name="tc_moneyType_lettingIncome" text="Rent from tenants"/>
+		<text name="finance_tcLettingIncome" text="Rent from tenants"/>
 		<text name="tc_moneyType_claims" text="Compensation claims"/>
 		<text name="finance_tcClaims" text="Compensation claims"/>
 		<text name="tc_moneyType_legal" text="Legal fees"/>
@@ -1950,6 +1958,116 @@
 		<text name="tc_favour_earningsNote" text="A favour is billed the part's list price and nothing for the work: what it earns is the farmer's goodwill. Fit a cheaper part and you keep the difference."/>
 		<text name="tc_yard_mapSet" text="Set as farmer yard"/>
 		<text name="tc_yard_mapUnset" text="Unset as farmer yard"/>
+		<text name="tc_lease_title" text="Lease land"/>
+		<text name="tc_lease_manageTitle" text="Manage lease"/>
+		<text name="tc_lease_mapLease" text="Lease from %s"/>
+		<text name="tc_lease_landlord" text="Landlord"/>
+		<text name="tc_lease_leasedBy" text="Leased by"/>
+		<text name="tc_lease_area" text="Area"/>
+		<text name="tc_lease_price" text="Price to buy"/>
+		<text name="tc_lease_term" text="Term"/>
+		<text name="tc_lease_rent" text="Rent"/>
+		<text name="tc_lease_total" text="Rent over the term"/>
+		<text name="tc_lease_lastMonth" text="Last month"/>
+		<text name="tc_lease_endFee" text="Fee to end now"/>
+		<text name="tc_lease_renewal" text="Renewal"/>
+		<text name="tc_lease_renewTerm" text="Renew for"/>
+		<text name="tc_lease_renewRent" text="Rent once renewed"/>
+		<text name="tc_lease_renewFrom" text="From %s"/>
+		<text name="tc_lease_renewedUntil" text="Renewed until %s"/>
+		<text name="tc_lease_years_1" text="1 year"/>
+		<text name="tc_lease_years_3" text="3 years"/>
+		<text name="tc_lease_years_5" text="5 years"/>
+		<text name="tc_lease_heading" text="Field %s"/>
+		<text name="tc_lease_note" text="Nothing can be built on leased land. The first month's rent is paid when you sign, then each month's as it starts."/>
+		<text name="tc_lease_signButton" text="Sign lease"/>
+		<text name="tc_lease_renewButton" text="Renew"/>
+		<text name="tc_lease_buyButton" text="Buy land"/>
+		<text name="tc_lease_endButton" text="End lease"/>
+		<text name="tc_lease_renewConfirm" text="Renew this lease until the end of %s, at %s a month?"/>
+		<text name="tc_lease_buyConfirm" text="Buy this land for %s? The lease ends and there's no more rent to pay."/>
+		<text name="tc_lease_endConfirm" text="End this lease now for %s? The land goes back as it stands, crop included."/>
+		<text name="tc_lease_done_lease" text="Lease signed: the land's yours to work."/>
+		<text name="tc_lease_done_renew" text="Lease renewed."/>
+		<text name="tc_lease_done_buy" text="Land bought: it's yours to keep."/>
+		<text name="tc_lease_done_end" text="Lease ended: the land's gone back to its owner."/>
+		<text name="tc_lease_problem_noPermission" text="Only a farm manager can do this."/>
+		<text name="tc_lease_problem_noCompany" text="You need a company before a farmer will lease you land."/>
+		<text name="tc_lease_problem_off" text="New leases are turned off in the settings."/>
+		<text name="tc_lease_problem_owned" text="This land already has an owner or a tenant."/>
+		<text name="tc_lease_problem_noLandlord" text="No farmer holds this land."/>
+		<text name="tc_lease_problem_relationship" text="The farmer doesn't think well enough of you to lease you land. Your relationship needs to be at least Neutral."/>
+		<text name="tc_lease_problem_buildings" text="There are buildings on this land, so it can't be leased."/>
+		<text name="tc_lease_problem_inUse" text="Something's going on here: a job that's been taken on, an event or someone working. Try again when it's over."/>
+		<text name="tc_lease_problem_cantAfford" text="You can't afford this."/>
+		<text name="tc_lease_problem_notLeased" text="You're not leasing this land any more."/>
+		<text name="tc_lease_problem_cantRenew" text="This lease can't be renewed now."/>
+		<text name="tc_lease_problem_badTerm" text="That isn't a term you can pick."/>
+		<text name="tc_lease_endingTitle" text="Your lease is running out"/>
+		<text name="tc_lease_endingBody" text="Your lease on my land (field %s) runs until the end of %s, Year %s. Then it comes back to me as it stands, crop included."/>
+		<text name="tc_lease_endedNotice" text="Your lease on field %s has ended, and the land has gone back to its owner."/>
+		<text name="tc_lease_owed" text="Rent owed"/>
+		<text name="tc_lease_late_1" text="1 month late"/>
+		<text name="tc_lease_late_2" text="2 months late"/>
+		<text name="tc_lease_paidUp" text="Paid up"/>
+		<text name="tc_lease_renewRefused" text="Refused (relationship)"/>
+		<text name="tc_lease_renewOwing" text="Refused (rent owed)"/>
+		<text name="tc_lease_payButton" text="Pay now"/>
+		<text name="tc_lease_letGoButton" text="Let it go"/>
+		<text name="tc_lease_done_pay" text="Rent paid: you're up to date."/>
+		<text name="tc_lease_problem_owing" text="You owe rent on this land. Pay that first."/>
+		<text name="tc_lease_renewBody" text="Your lease on my land (field %s) runs until the end of %s, Year %s. I'm happy to renew it for the same term (%s) at %s a month. Otherwise it comes back to me as it stands, crop included."/>
+		<text name="tc_lease_refusedBody" text="Your lease on my land (field %s) runs until the end of %s, Year %s, and as things are between us I won't be renewing it. Put that right before then and I'll think again. Otherwise it comes back to me as it stands, crop included."/>
+		<text name="tc_lease_arrearsTitle" text="The rent's late"/>
+		<text name="tc_lease_arrearsBody" text="This month's rent on field %s hasn't come through. You owe me %s. I'll take it as soon as you have it, so there's no harm done if it's soon."/>
+		<text name="tc_lease_arrearsBodyWarning" text="That's two months running without the rent on field %s, and I'm not happy about it. You owe me %s. Miss another month and I'm taking the land back."/>
+		<text name="tc_lease_takenBackTitle" text="I've taken my land back"/>
+		<text name="tc_lease_takenBackBody" text="Three months without rent is enough. I've taken field %s back as it stands, and you've been charged the %s you owed."/>
+		<text name="tc_firstRefusal_title" text="First refusal on your leased land"/>
+		<text name="tc_firstRefusal_body" text="I'm selling the land you lease from me (field %s). You can have it for %s before anyone else. Turn it down, or leave it a month, and it goes to %s. Your lease would carry on with them on the same terms."/>
+		<text name="tc_fieldSold_body_leased" text="%s has sold %s to %s. It's leased out, and the lease carries on with the new owner on the same terms."/>
+		<text name="tc_fieldSold_body_tenant" text="%s has sold %s to %s, who was already leasing it."/>
+		<text name="tc_landOffer_eventName" text="A farmer offers a field"/>
+		<text name="tc_landOffer_title" text="A field to lease"/>
+		<text name="tc_landOffer_body_cuttingBack" text="I'm cutting back a bit, and field %s is more than I need. Would you take it on? You can have it for %s a month, less than I'd usually ask."/>
+		<text name="tc_landOffer_body_shortOfHelp" text="I can't get the help I need this year, and field %s is going to waste. Would you take it on? You can have it for %s a month, less than I'd usually ask."/>
+		<text name="tc_landOffer_body_unwell" text="I've not been well, and I can't keep on top of field %s. Would you take it on? You can have it for %s a month, less than I'd usually ask."/>
+		<text name="tc_landOffer_acceptButton" text="Accept"/>
+		<text name="tc_letting_mapLet" text="Let this land"/>
+		<text name="tc_letting_manageTitle" text="Manage letting"/>
+		<text name="tc_letting_farmer" text="Farmer"/>
+		<text name="tc_letting_tenant" text="Tenant"/>
+		<text name="tc_letting_asking" text="Asking rent (% of going rate)"/>
+		<text name="tc_letting_note" text="The tenant works the land as their own and gets the crop that's on it now. You get theirs when it comes back. Replies come over the next month, and the less you ask, the more you're likely to get."/>
+		<text name="tc_letting_precisionFarming" text="Precision Farming's soil map of this land is lost when it's let, and its yield map both then and when it comes back."/>
+		<text name="tc_letting_returnNote" text="When it ends, the land comes back as it stands, crop included. If something's going on there, it comes back once that's over."/>
+		<text name="tc_letting_advertButton" text="Place advert"/>
+		<text name="tc_letting_endButton" text="End letting"/>
+		<text name="tc_letting_withdrawConfirm" text="You're advertising this land for %s a month. Take the advert down?"/>
+		<text name="tc_letting_acceptConfirm" text="Let this land to %s for %s, at %s a month? They get it as it stands, crop included."/>
+		<text name="tc_letting_endConfirm" text="End this letting now for %s? The tenant won't like it. The land comes back as it stands, crop included, as soon as nothing's going on there."/>
+		<text name="tc_letting_chipLet" text="Let out"/>
+		<text name="tc_letting_chipAdvert" text="To let"/>
+		<text name="tc_letting_returning" text="Once it's free"/>
+		<text name="tc_letting_replyTitle" text="I'd like to rent your land"/>
+		<text name="tc_letting_replyBody" text="I saw you're letting your land (field %s). I'll take it for %s, at the %s a month you're asking."/>
+		<text name="tc_letting_noReplyTitle" text="No takers for your land"/>
+		<text name="tc_letting_noReplyBody" text="Your advert to let field %s has run for a month without a reply, and it's ended. More farmers may reply if you ask for less."/>
+		<text name="tc_letting_endingTitle" text="The lease on your land is running out"/>
+		<text name="tc_letting_renewBody" text="My lease on your land (field %s) runs until the end of %s, Year %s. I'd like to keep it for the same term (%s) at %s a month. Otherwise it comes back to you as it stands, crop included."/>
+		<text name="tc_letting_leavingBody" text="My lease on your land (field %s) runs until the end of %s, Year %s, and I won't be renewing it. Then it comes back to you as it stands, crop included."/>
+		<text name="tc_letting_returnedNotice" text="The letting of field %s is over, and the land's yours to work again."/>
+		<text name="tc_letting_heldNotice" text="The letting of field %s is over, but something's still going on there. The land comes back to you once that's done, and you're paid rent until then."/>
+		<text name="tc_letting_done_advertise" text="Advert placed: replies come to your Inbox over the next month."/>
+		<text name="tc_letting_done_withdraw" text="Advert taken down."/>
+		<text name="tc_letting_done_accept" text="Land let: the first month's rent has been paid."/>
+		<text name="tc_letting_done_end" text="Letting ended: the land comes back as soon as it's free."/>
+		<text name="tc_letting_problem_notOwned" text="You don't own this land, or it's let already."/>
+		<text name="tc_letting_problem_leased" text="You lease this land yourself, so you can't let it."/>
+		<text name="tc_letting_problem_noField" text="There's no field on this land."/>
+		<text name="tc_letting_problem_buildings" text="You have buildings or other things placed on this land, so it can't be let."/>
+		<text name="tc_letting_problem_gone" text="This offer no longer stands."/>
+		<text name="tc_letting_problem_notLet" text="This land isn't let any more."/>
 		<text name="tc_claims_cause_tampering" text="parts taken or swapped while it was in for repair"/>
 		<text name="tc_drivers_customerVehicle" text="%s is a customer's machine in for repair, so AI helpers, AutoDrive, Courseplay and Follow Me can't drive it."/>
 		<text name="tc_drivers_customerVehicleDialog" text="This is a customer's machine in for repair, so AI helpers, AutoDrive, Courseplay and Follow Me can't drive it."/>
@@ -2204,6 +2322,8 @@
 		<text name="tc_finances_status_pursuing" text="Pursuing"/>
 		<text name="tc_finances_noInvoices" text="No unpaid invoices."/>
 		<text name="tc_finances_noInvoiceHistory" text="No paid or written-off invoices in the last two years."/>
+		<text name="tc_finances_viewLeases" text="Land leases"/>
+		<text name="tc_finances_noLeases" text="You're not leasing any land or letting any out."/>
 		<text name="tc_finances_invoiceHeading" text="Invoice"/>
 		<text name="tc_finances_noInvoiceSelected" text="Completed jobs are invoiced here until the customer pays."/>
 		<text name="tc_finances_invoiceTitle" text="%s on Field %s"/>
@@ -3195,6 +3315,18 @@
 		<text name="tc_help_goodwill_4" text="Each day late costs you goodwill and some of their trust, and you're reminded every day. Three days late, they come for it themselves: you lose all your goodwill with them, their trust takes a big knock, and you pay for their trouble."/>
 		<text name="tc_help_goodwill_5_title" text="Lending a machine"/>
 		<text name="tc_help_goodwill_5" text="Now and then a farmer you're on Good or Excellent terms with asks to borrow one of your machines that suits the season. Lend it and it's away for a while: you can't use or sell it until they bring it back, with some of its fuel used. They thank you with goodwill and a little more trust. Saying no costs nothing."/>
+		<text name="tc_help_leasing_title" text="Leasing land"/>
+		<text name="tc_help_leasing_1" text="A farmer you're on Neutral terms or better with will lease you their land. Pick the land on the in-game map and choose Lease from in its box, then a term of 1, 3 or 5 years. The rent is a share of the land's price, less if you're on Good or Excellent terms, and fixed for the term. The first month is paid when you sign, then each month as it starts."/>
+		<text name="tc_help_leasing_2_title" text="Working it"/>
+		<text name="tc_help_leasing_2" text="Leased land is yours to work: your staff, helpers and own-field jobs all treat it as your own, and what you grow is yours. You can't sell it or build on it, and it doesn't count towards how much you can borrow. Land with buildings on it can't be leased."/>
+		<text name="tc_help_leasing_3_title" text="When it ends"/>
+		<text name="tc_help_leasing_3" text="Two months before the end, the landlord writes to you and offers to renew at the rent as it is by then, unless your relationship is below Neutral. If you don't renew, the land goes back as it stands, crop included. Manage lease, on the map or in the Finances tab, also lets you renew for a different term, buy the land at its price or end the lease early for up to three months' rent."/>
+		<text name="tc_help_leasing_4_title" text="Falling behind"/>
+		<text name="tc_help_leasing_4" text="Rent is only taken if you have the money. If you haven't, you owe it, and it's taken as soon as you can pay. Miss two months running and the farmer trusts you less. Miss three and they take the land back, and charge you what you owe. You can't renew while you owe rent. Go a whole term without missing a month and they'll think better of you."/>
+		<text name="tc_help_leasing_5_title" text="Offers and sales"/>
+		<text name="tc_help_leasing_5" text="Now and then a farmer you're on Good or Excellent terms with offers you a field for less than they'd usually ask. If your landlord decides to sell land you're leasing, you get the first chance to buy it. If you don't, your lease carries on with the new owner."/>
+		<text name="tc_help_leasing_6_title" text="Letting your own land"/>
+		<text name="tc_help_leasing_6" text="You can let land you own to a farmer, if nothing's built on it. Pick it on the in-game map, choose Let this land, then the term and the rent to ask. Farmers nearby reply in your Inbox, and the one you accept pays you each month and works the land as their own, so its jobs may be offered to you. You can't sell it meanwhile, but it still counts towards how much you can borrow. Ending it early costs up to three months' rent."/>
 		<text name="tc_help_farmerYards_title" text="Farmers' yards"/>
 		<text name="tc_help_farmerYards_1" text="Farms on the map that no player owns are farmers' yards, worked out from their buildings. In daylight, a farmer stands about in their yard. Their barns have animals in, which you see when you're near the yard (the Show NPC Farmer Animals setting turns them off). Now and then a farmer asks you to sell what their animals make: a few pallets waiting in their yard, to take to a selling point on your own flatbed."/>
 		<text name="tc_help_farmerYards_2_title" text="Setting a yard"/>
@@ -3212,7 +3344,7 @@
 		<text name="tc_help_farmerMachines_3_title" text="Where you'll see them"/>
 		<text name="tc_help_farmerMachines_3" text="A farmer's machine breaks down, needs a part fitted, runs out of diesel, or is lent to you for a job in their yard. While one is out, nobody else can ask for it."/>
 		<text name="tc_help_farmerMachines_5_title" text="Working their own fields"/>
-		<text name="tc_help_farmerMachines_5" text="In the daytime you may see a farmer out at work on a field of their own, from sowing and spraying to harvest, one at a time. They start with offers you've turned down or let run out, then other work you haven't been offered. The crop is theirs, and you can't get into their machines. The Farmers work their fields setting turns it off."/>
+		<text name="tc_help_farmerMachines_5" text="In the daytime you may see a farmer out at work on a field of their own, from sowing and spraying to mowing and harvest, one at a time. They start with offers you've turned down or let run out, then other work you haven't been offered. The crop is theirs, mown grass too, and you can't get into their machines. The Farmers work their fields setting turns it off."/>
 		<text name="tc_help_farmerMachines_4_title" text="Wear and replacement"/>
 		<text name="tc_help_farmerMachines_4" text="Their machines clock up hours in the months they work (tractors all year, a combine at harvest, tillage and grass machines in their seasons) and get older every month. Once a machine's worn out, the farmer replaces it with a new or used one, the same model if you chose it. Machines shows each one's hours and age."/>
 		<text name="tc_help_yardJobs_title" text="Helping a farmer out"/>

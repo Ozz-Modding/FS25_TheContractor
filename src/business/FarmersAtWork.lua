@@ -23,6 +23,10 @@
 -- (g_time), emptiedLiters, isManual (sent by the console), needsLoad (from a
 -- save, its machines still to come out) and the live aiJob on it.
 --
+-- 262: what's mown lies on the field till the machines have gone, then goes
+-- with them, as if carted off (CARTED, clearCutCrop). The field's protected
+-- until then, so nobody's offered work on grass that's about to go.
+--
 -- The machines are nobody's (farm 0, MISSION state, as 187's kit) and are
 -- never saved: the outing is, and they come out again after a load. They
 -- come and go with no player within VIEW_DISTANCE. The engine's half
@@ -69,6 +73,8 @@ TheContractorFarmersAtWork.SAVE_KEY = "TheContractor.farmersAtWork"
 -- implements to).
 TheContractorFarmersAtWork.WORK = {
     harvest = { "combine" },
+    -- 262.
+    mow = { "mower" },
     cultivate = { "cultivator" },
     plow = { "plough" },
     sow = { "seedDrill" },
@@ -80,8 +86,8 @@ TheContractorFarmersAtWork.WORK = {
     hoe = { "weeder" },
     roll = { "roller" },
 }
-TheContractorFarmersAtWork.WORK_ORDER = { "harvest", "cultivate", "plow", "sow", "fertilize", "lime", "herbicide",
-    "weed", "hoe", "roll" }
+TheContractorFarmersAtWork.WORK_ORDER = { "harvest", "mow", "cultivate", "plow", "sow", "fertilize", "lime",
+    "herbicide", "weed", "hoe", "roll" }
 -- 251: what goes in the tank, the first the machine takes (fill type names).
 TheContractorFarmersAtWork.PRODUCTS = {
     fertilize = { "FERTILIZER", "LIQUIDFERTILIZER" },
@@ -93,7 +99,10 @@ TheContractorFarmersAtWork.PRODUCTS = {
 TheContractorFarmersAtWork.PREPARED = { fertilize = true, lime = true, herbicide = true, weed = true, hoe = true,
     roll = true }
 -- Work that isn't started in the wet.
-TheContractorFarmersAtWork.DRY_WORK = { harvest = true, herbicide = true, fertilize = true, lime = true }
+TheContractorFarmersAtWork.DRY_WORK = { harvest = true, mow = true, herbicide = true, fertilize = true,
+    lime = true }
+-- 262: work whose cut crop goes with the farmer.
+TheContractorFarmersAtWork.CARTED = { mow = true }
 
 function TheContractorFarmersAtWork.new()
     local self = setmetatable({}, TheContractorFarmersAtWork_mt)
@@ -111,6 +120,9 @@ function TheContractorFarmersAtWork.new()
     -- day, count, ids (the farmer's own machines, but tractors), keys
     -- (getUnsuitedKey's) }: another try takes others.
     self.falseStarts = {}
+    -- 262, server: a saved field's cut crop still to go, { fieldId, work,
+    -- fruitTypeIndex }, till the first update after a load.
+    self.owedCrop = nil
     self.sinceLeaveCheckMs = 0
     -- Server: the engine's half (the tests swap it).
     self.engine = TCFarmerFieldAI
@@ -305,7 +317,7 @@ function TheContractorFarmersAtWork:chooseMachines(farmer, work, fruitTypeIndex,
 end
 
 -- Why this work can't be done on a field now (plain text, for the log and
--- the console), or nil and its crop (nil for tillage). isRead: its state's
+-- the console), or nil and its crop (harvest, mow and sow only). isRead: its state's
 -- just been read (refreshFieldStates).
 function TheContractorFarmersAtWork.getFieldProblem(field, work, isRead)
     local G = TheContractorJobGeneration
@@ -326,6 +338,8 @@ function TheContractorFarmersAtWork.getFieldProblem(field, work, isRead)
             return "its crop isn't ready"
         end
         return nil, fieldState.fruitTypeIndex
+    elseif work == "mow" then
+        return nil, field:getFieldState().fruitTypeIndex
     elseif work == "sow" then
         local planned = field:getPlannedFruitTypeIndex()
         if planned == nil or planned == FruitType.UNKNOWN then
@@ -577,14 +591,20 @@ function TheContractorFarmersAtWork:onPeriodChanged()
 end
 
 -- The field's sold to a player: the farmer packs up and leaves it as it is.
+-- 262: but for what they've mown, which goes now, not once the machines have:
+-- by then the new owner's own could be lying there.
 function TheContractorFarmersAtWork:onFarmlandOwnerChanged(farmlandId, farmId, loadFromSavegame)
     if loadFromSavegame or self:getWorkedFieldId() == nil then
         return
     end
     local field = g_fieldManager:getFieldById(self.outing.fieldId)
     if field ~= nil and field:getHasOwner() then
-        self.outing.hasStarted = false
+        local outing, hadStarted = self.outing, self.outing.hasStarted
+        outing.hasStarted = false
         self:finish("the field's been sold")
+        if hadStarted then
+            TheContractorFarmersAtWork.clearCutCrop(outing)
+        end
     end
 end
 
@@ -674,6 +694,13 @@ function TheContractorFarmersAtWork.toJob(outing)
         end }
 end
 
+-- 262, server: what's been mown on the outing's field cleared off it.
+function TheContractorFarmersAtWork.clearCutCrop(outing)
+    if TheContractorFarmersAtWork.CARTED[outing.work] then
+        TCFieldPreparation.clearWindrows(TheContractorFarmersAtWork.toJob(outing))
+    end
+end
+
 -- Server: the work's over: done, given up on or out of time. The AI stops,
 -- what's left of a field that was started is painted done
 -- (TCFieldPreparation.finishField, as a job's), and the machines leave once
@@ -685,7 +712,8 @@ function TheContractorFarmersAtWork:finish(reason)
     end
     self.engine.stop(outing)
     if outing.hasStarted then
-        TCFieldPreparation.finishField(TheContractorFarmersAtWork.toJob(outing))
+        TCFieldPreparation.finishField(TheContractorFarmersAtWork.toJob(outing),
+            TheContractorFarmersAtWork.CARTED[outing.work])
         self.workedDays[outing.fieldId] = getToday()
         for i = #self.rejected, 1, -1 do
             local entry = self.rejected[i]
@@ -718,8 +746,30 @@ function TheContractorFarmersAtWork:onUnsuited(machines)
     end
 end
 
--- Whether a player's near enough to see any of the outing's machines go.
+-- 262: whether a player's on a field or near a corner of it.
+function TheContractorFarmersAtWork.isPlayerNearField(fieldId)
+    local field = g_fieldManager:getFieldById(fieldId)
+    local boundary = field ~= nil and TCJoyriderRuts.getFieldBoundary(field) or {}
+    for _, position in ipairs(TheContractorFallenTree.getPlayerPositions()) do
+        if TCJoyriderRuts.isPointInside(position.x, position.z, boundary) then
+            return true
+        end
+    end
+    for _, point in ipairs(boundary) do
+        if TheContractorFarmersAtWork.isPlayerNear(point[1], point[2]) then
+            return true
+        end
+    end
+    return false
+end
+
+-- Whether a player's near enough to see any of the outing's machines go, or
+-- (262) its cut crop, which lies over the whole field.
 function TheContractorFarmersAtWork:isWatched()
+    if self.outing.hasStarted and TheContractorFarmersAtWork.CARTED[self.outing.work] and
+            TheContractorFarmersAtWork.isPlayerNearField(self.outing.fieldId) then
+        return true
+    end
     for _, vehicleId in ipairs(self:getVehicleIds()) do
         local vehicle = NetworkUtil.getObject(vehicleId)
         if vehicle ~= nil and vehicle.rootNode ~= nil then
@@ -744,7 +794,7 @@ function TheContractorFarmersAtWork.isPlayerNear(x, z)
 end
 
 -- Server: the AI stopped and the machines gone, at once, the field left as
--- it is. Returns whether anyone was out.
+-- it is, but for what's been mown (262). Returns whether anyone was out.
 function TheContractorFarmersAtWork:endOuting()
     local outing = self.outing
     if outing == nil then
@@ -752,6 +802,9 @@ function TheContractorFarmersAtWork:endOuting()
     end
     self.engine.remove(outing)
     self.outing = nil
+    if outing.hasStarted then
+        TheContractorFarmersAtWork.clearCutCrop(outing)
+    end
     self.lastText = string.format("Last out: farmer #%d on field %d, %s (%s)", outing.farmerId, outing.fieldId,
         outing.work, outing.reason or "stopped")
     TCLog.info("TheContractor: farmer #%d home from field %d", outing.farmerId, outing.fieldId)
@@ -782,6 +835,10 @@ end
 
 function TheContractorFarmersAtWork:update(dt)
     local outing = self.outing
+    if self.owedCrop ~= nil and g_currentMission:getIsServer() then
+        TheContractorFarmersAtWork.clearCutCrop(self.owedCrop)
+        self.owedCrop = nil
+    end
     if outing == nil or not g_currentMission:getIsServer() then
         return
     end
@@ -858,11 +915,17 @@ function TheContractorFarmersAtWork:saveToXmlFile(xmlFile)
         setXMLInt(xmlFile, entryKey .. "#months", entry.months)
         setFruit(xmlFile, entryKey, entry.fruitTypeIndex)
     end
-    -- One whose work's over has nothing to come back for.
+    -- One whose work's over has nothing to come back for, but (262) for a cut
+    -- crop that hasn't gone yet.
+    local outing, outingKey = self.outing, key .. ".outing"
     if self:getWorkedFieldId() == nil then
+        if outing ~= nil and outing.hasStarted and TheContractorFarmersAtWork.CARTED[outing.work] then
+            setXMLInt(xmlFile, key .. ".owedCrop#fieldId", outing.fieldId)
+            setXMLString(xmlFile, key .. ".owedCrop#work", outing.work)
+            setFruit(xmlFile, key .. ".owedCrop", outing.fruitTypeIndex)
+        end
         return
     end
-    local outing, outingKey = self.outing, key .. ".outing"
     setXMLInt(xmlFile, outingKey .. "#farmerId", outing.farmerId)
     setXMLInt(xmlFile, outingKey .. "#fieldId", outing.fieldId)
     setXMLString(xmlFile, outingKey .. "#work", outing.work)
@@ -897,6 +960,12 @@ function TheContractorFarmersAtWork:loadFromXMLFile(xmlFile)
             table.insert(self.rejected, entry)
         end
         i = i + 1
+    end
+    local owedCrop = { fieldId = getXMLInt(xmlFile, key .. ".owedCrop#fieldId"),
+        work = getXMLString(xmlFile, key .. ".owedCrop#work"), fruitTypeIndex = getFruit(xmlFile, key .. ".owedCrop") }
+    -- Without its crop (a map's own, gone with its mod) there's nothing to go.
+    if owedCrop.fieldId ~= nil and owedCrop.work ~= nil and owedCrop.fruitTypeIndex ~= nil then
+        self.owedCrop = owedCrop
     end
     local outingKey = key .. ".outing"
     local farmerId, fieldId = getXMLInt(xmlFile, outingKey .. "#farmerId"), getXMLInt(xmlFile, outingKey .. "#fieldId")
@@ -1035,7 +1104,7 @@ function TheContractorFarmersAtWork.registerConsoleCommands()
         description = "Send a field's farmer out to work it now with their own machines, send whoever's next (as the hour does), take them away again, or say how they're getting on",
         hints = {
             fieldId = "a farmer's field's number, as the map shows it",
-            work = "harvest, cultivate, plow, sow, fertilize, lime, herbicide, weed, hoe or roll (left out, the first the field needs that the farmer can do)",
+            work = "harvest, mow, cultivate, plow, sow, fertilize, lime, herbicide, weed, hoe or roll (left out, the first the field needs that the farmer can do)",
             crop = "for sow only: a crop's name (maize), to sow it whatever the field's state; a wrong one lists them",
         },
         run = function(_, args)

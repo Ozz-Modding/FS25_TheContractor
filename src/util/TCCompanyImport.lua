@@ -17,8 +17,8 @@
 -- cleared.
 --
 -- Stays behind: advertising; jobs, invoices and pending claims; what the
--- farmers think; adverts and supply agreements; land, buildings, animals
--- and what's in store. Loans kept by another mod too: only vanilla's is in
+-- farmers think; adverts and supply agreements; land (leased
+-- or let too, 259, 261), buildings, animals and what's in store. Loans kept by another mod too: only vanilla's is in
 -- farms.xml.
 --
 -- Tested in tests/test_companyImport.lua.
