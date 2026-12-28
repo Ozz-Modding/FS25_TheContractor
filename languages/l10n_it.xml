@@ -21,8 +21,8 @@
 		<text name="tc_toolTip_farmerRetirements" text="Attivato: di tanto in tanto un agricoltore va in pensione e una nuova persona prende in gestione la sua fattoria, con i suoi terreni, il cortile, i macchinari e i tuoi incarichi disponibili, a metà del tuo livello di relazione con il vecchio agricoltore. Anche gli agricoltori che hai rinominato o modificato possono andare in pensione e vengono sostituiti definitivamente. Disattivato: gli agricoltori non vanno mai in pensione di propria iniziativa." />
 		<text name="tc_setting_farmersWorkFields" text="Gli agricoltori lavorano i loro campi" />
 		<text name="tc_toolTip_farmersWorkFields" text="Di giorno vedi gli agricoltori della zona lavorare i propri campi, uno alla volta. Fanno i lavori che hai rifiutato o che non ti sono stati offerti. Disattivalo se il tuo computer fatica." />
-		<text name="tc_setting_landRent" text="Affitto dei terreni" />
-		<text name="tc_toolTip_landRent" text="Quanto chiedono all'anno gli agricoltori per affittarti i loro terreni, come quota del prezzo. Disattivato blocca i nuovi contratti; quelli già firmati continuano." />
+		<text name="tc_setting_landRent" text="Affitto terreni" />
+		<text name="tc_toolTip_landRent" text="L'affitto annuo dei terreni, come quota del prezzo: quanto chiedono gli agricoltori per affittarti i loro e la tariffa corrente quando affitti loro i tuoi. Disattivato blocca i nuovi contratti in entrambi i sensi; quelli già firmati continuano." />
 		<text name="tc_setting_staffBreaks" text="Pause del personale" />
 		<text name="tc_toolTip_staffBreaks" text="Attivato: il personale fa una pausa di 15 minuti al mattino, una pausa pranzo di 30 minuti e una pausa pomeridiana di 15 minuti. Solo pausa pranzo: solo la pausa pranzo. Disattivato: nessuna pausa. Una pausa non viene mai persa, quindi non incide sul morale. Una pausa già in corso continua il suo corso." />
 		<text name="tc_setting_staffBreaks_all" text="Sì" />

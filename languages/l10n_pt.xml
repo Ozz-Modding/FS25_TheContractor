@@ -21,8 +21,8 @@
 		<text name="tc_toolTip_farmerRetirements" text="Ativado: de vez em quando, um agricultor se aposenta e uma nova pessoa assume sua exploração agrícola, com suas terras, pátio, máquinas e seus trabalhos disponíveis para ela, com metade do seu relacionamento com o antigo agricultor. Agricultores que você renomeou ou editou também podem se aposentar e são substituídos definitivamente. Desativado: os agricultores nunca se aposentam por conta própria." />
 		<text name="tc_setting_farmersWorkFields" text="Agricultores trabalham os seus campos" />
 		<text name="tc_toolTip_farmersWorkFields" text="Durante o dia, veja os agricultores da região a trabalhar os próprios campos, um de cada vez. Fazem o trabalho que recusou ou que não lhe foi oferecido. Desligue se o seu computador tiver dificuldades." />
-		<text name="tc_setting_landRent" text="Renda das terras arrendadas" />
-		<text name="tc_toolTip_landRent" text="Quanto os agricultores cobram por ano para lhe arrendar as suas terras, como parte do preço. Desligado impede novos contratos; os já assinados continuam." />
+		<text name="tc_setting_landRent" text="Arrendamento de terras" />
+		<text name="tc_toolTip_landRent" text="A renda anual da terra, como parte do preço: quanto os agricultores cobram para lhe arrendar a deles e o valor corrente quando lhes arrenda a sua. Desligado impede novos contratos nos dois sentidos; os já assinados continuam." />
 		<text name="tc_setting_staffBreaks" text="Pausas da equipa" />
 		<text name="tc_toolTip_staffBreaks" text="Ativado: a equipa faz uma pausa de 15 minutos pela manhã, uma pausa de 30 minutos para o almoço e uma pausa de 15 minutos à tarde. Somente almoço: apenas o almoço. Desativado: nenhuma pausa. Uma pausa que não está em vigor nunca faz falta, portanto não afeta o moral. Uma pausa já em andamento continua a correr normalmente." />
 		<text name="tc_setting_staffBreaks_all" text="Ligado" />

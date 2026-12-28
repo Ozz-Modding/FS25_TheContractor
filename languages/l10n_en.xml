@@ -21,8 +21,8 @@
 		<text name="tc_toolTip_farmerRetirements" text="On: now and then a farmer retires and a new person takes over their farm, with its land, yard, machines and your open jobs for them, at half your relationship with the old farmer. Farmers you've renamed or edited can retire too, and are replaced for good. Off: farmers never retire on their own."/>
 		<text name="tc_setting_farmersWorkFields" text="Farmers work their fields"/>
 		<text name="tc_toolTip_farmersWorkFields" text="See the area's farmers out working their own fields in the daytime, one at a time. They take on work you've turned down, or that you haven't been offered. Turn it off if your machine struggles."/>
-		<text name="tc_setting_landRent" text="Rent on leased land"/>
-		<text name="tc_toolTip_landRent" text="What farmers charge a year to lease you their land, as a share of its price. Off stops new leases; ones you've already signed carry on."/>
+		<text name="tc_setting_landRent" text="Land rent"/>
+		<text name="tc_toolTip_landRent" text="A year's rent on land, as a share of its price: what farmers charge to lease you theirs, and the going rate for letting them yours. Off stops new leases and lettings; ones already signed carry on."/>
 		<text name="tc_setting_staffBreaks" text="Staff breaks"/>
 		<text name="tc_toolTip_staffBreaks" text="On: staff take a 15 minute morning break, a 30 minute lunch and a 15 minute afternoon break. Lunch only: just the lunch. Off: no breaks at all. A break that's off is never missed, so it costs no morale. A break already under way still runs its course."/>
 		<text name="tc_setting_staffBreaks_all" text="On"/>

@@ -21,8 +21,8 @@
 		<text name="tc_toolTip_farmerRetirements" text="På: då och då går en bonde i pension och en ny person tar över deras gård, med dess mark, gårdsplan, maskiner och dina lediga jobb, till halva din relation med den gamla bonden. Bönder som du har bytt namn på eller redigerat kan också gå i pension och ersättas för gott. Av: bönder går aldrig i pension på egen hand." />
 		<text name="tc_setting_farmersWorkFields" text="Bönder arbetar på sina fält" />
 		<text name="tc_toolTip_farmersWorkFields" text="Se traktens bönder arbeta på sina egna fält på dagarna, en i taget. De tar arbete du tackat nej till eller inte blivit erbjuden. Stäng av om din dator har det tungt." />
-		<text name="tc_setting_landRent" text="Arrende för mark" />
-		<text name="tc_toolTip_landRent" text="Vad bönderna tar per år för att arrendera ut sin mark till dig, som en andel av priset. Av stoppar nya arrenden; de du redan skrivit under fortsätter." />
+		<text name="tc_setting_landRent" text="Markarrende" />
+		<text name="tc_toolTip_landRent" text="Ett års arrende för mark, som en andel av priset: vad bönderna tar för att arrendera ut sin mark till dig, och det gängse arrendet när du arrenderar ut din till dem. Av stoppar nya arrenden åt båda hållen; de som redan är underskrivna fortsätter." />
 		<text name="tc_setting_staffBreaks" text="Personalraster" />
 		<text name="tc_toolTip_staffBreaks" text="På: personalen tar en 15 minuters förmiddagsrast, en 30 minuters lunchrast och en 15 minuters eftermiddagsrast. Endast lunch: bara lunchen. Av: inga raster alls. En rast som är ledig missas aldrig, så den kostar ingen moral. En rast som redan är pågående går fortfarande sin gång." />
 		<text name="tc_setting_staffBreaks_all" text="På" />

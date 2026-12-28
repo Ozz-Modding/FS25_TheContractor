@@ -21,8 +21,8 @@
 		<text name="tc_toolTip_farmerRetirements" text="Päällä: silloin tällöin viljelijä jää eläkkeelle ja uusi henkilö ottaa hänen tilansa haltuunsa maa-alueineen, pihoineen, koneineen ja avoimine työpaikkoineen, puolet sinun suhteestasi vanhaan viljelijään. Myös nimeämäsi tai muokkaamasi viljelijät voivat jäädä eläkkeelle, ja heidät korvataan pysyvästi. Pois: viljelijät eivät koskaan jää eläkkeelle yksin." />
 		<text name="tc_setting_farmersWorkFields" text="Viljelijät työskentelevät pelloillaan" />
 		<text name="tc_toolTip_farmersWorkFields" text="Näet päivisin alueen viljelijöitä töissä omilla pelloillaan, yhden kerrallaan. He tekevät töitä, joista olet kieltäytynyt tai joita sinulle ei ole tarjottu. Kytke pois, jos koneesi ei jaksa." />
-		<text name="tc_setting_landRent" text="Vuokramaan vuokra" />
-		<text name="tc_toolTip_landRent" text="Mitä viljelijät pyytävät vuodessa maansa vuokraamisesta sinulle, osuutena maan hinnasta. Pois estää uudet vuokrasopimukset; jo allekirjoitetut jatkuvat." />
+		<text name="tc_setting_landRent" text="Maanvuokra" />
+		<text name="tc_toolTip_landRent" text="Maan vuosivuokra osuutena sen hinnasta: mitä viljelijät pyytävät maansa vuokraamisesta sinulle ja mikä on käypä vuokra, kun annat omaa maatasi heille vuokralle. Pois estää uudet vuokrasopimukset molempiin suuntiin; jo allekirjoitetut jatkuvat." />
 		<text name="tc_setting_staffBreaks" text="Henkilökunnan tauot" />
 		<text name="tc_toolTip_staffBreaks" text="Päällä: henkilökunta pitää 15 minuutin aamutauon, 30 minuutin lounaan ja 15 minuutin iltapäivän tauon. Vain lounas: vain lounas. Pois: ei taukoja ollenkaan. Välillä olevaa taukoa ei koskaan jätetä väliin, joten se ei aiheuta moraalin laskua. Jo käynnissä oleva tauko jatkuu edelleen." />
 		<text name="tc_setting_staffBreaks_all" text="Päällä" />

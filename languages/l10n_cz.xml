@@ -21,8 +21,8 @@
 		<text name="tc_toolTip_farmerRetirements" text="Zapnuto: Občas farmář odejde do důchodu a nový člověk převezme jeho farmu s jejími pozemky, dvorem, stroji a vašimi volnými pracovními místy, za polovinu vašeho vztahu se starým farmářem. Farmáři, které jste přejmenovali nebo upravili, mohou také odejít do důchodu a jsou nahrazeni nadobro. Vypnuto: farmáři nikdy neodejdou do důchodu sami." />
 		<text name="tc_setting_farmersWorkFields" text="Farmáři pracují na svých polích" />
 		<text name="tc_toolTip_farmersWorkFields" text="Přes den uvidíš místní farmáře pracovat na vlastních polích, vždy jen jednoho. Dělají práci, kterou jsi odmítl nebo která ti nebyla nabídnuta. Pokud tvůj počítač nestíhá, vypni to." />
-		<text name="tc_setting_landRent" text="Pachtovné za půdu" />
-		<text name="tc_toolTip_landRent" text="Kolik farmáři chtějí ročně za pronájem své půdy, jako podíl z její ceny. Vypnutí zastaví nové smlouvy; už podepsané běží dál." />
+		<text name="tc_setting_landRent" text="Pachtovné" />
+		<text name="tc_toolTip_landRent" text="Roční pachtovné za půdu jako podíl z její ceny: kolik farmáři chtějí za pronájem své půdy a jaká je běžná sazba, když jim propachtujete svou. Vypnutí zastaví nové smlouvy v obou směrech; už podepsané běží dál." />
 		<text name="tc_setting_staffBreaks" text="Přestávky pro zaměstnance" />
 		<text name="tc_toolTip_staffBreaks" text="Zapnuto: zaměstnanci mají 15minutovou ranní přestávku, 30minutovou obědovou a 15minutovou odpolední přestávku. Pouze obědová přestávka: pouze obědová. Vypnuto: žádné přestávky. Přestávka, která je volná, se nikdy nevynechá, takže nestojí žádnou morálku. Přestávka, která již probíhá, si stále běží." />
 		<text name="tc_setting_staffBreaks_all" text="Zapnuto" />

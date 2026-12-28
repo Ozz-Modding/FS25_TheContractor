@@ -21,8 +21,8 @@
 		<text name="tc_toolTip_farmerRetirements" text="Ein: Gelegentlich übernimmt ein Nachfolger den Betrieb mit Flächen, Hof, Maschinen und offenen Aufträgen. Der bisherige Beziehungswert wird halbiert. Auch umbenannte oder bearbeitete Landwirte können dauerhaft in Rente gehen. Aus: Niemand geht von selbst in Rente." />
 		<text name="tc_setting_farmersWorkFields" text="Landwirte bearbeiten ihre Felder" />
 		<text name="tc_toolTip_farmersWorkFields" text="Tagsüber siehst du die Landwirte der Gegend auf ihren eigenen Feldern arbeiten, immer nur einen zur Zeit. Sie übernehmen Arbeit, die du abgelehnt hast oder die dir nicht angeboten wurde. Schalte es aus, wenn dein Rechner Mühe hat." />
-		<text name="tc_setting_landRent" text="Pacht für Pachtland" />
-		<text name="tc_toolTip_landRent" text="Was Landwirte pro Jahr verlangen, um dir ihr Land zu verpachten, als Anteil am Kaufpreis. Aus verhindert neue Pachtverträge; bereits unterschriebene laufen weiter." />
+		<text name="tc_setting_landRent" text="Landpacht" />
+		<text name="tc_toolTip_landRent" text="Jahrespacht für Land als Anteil am Kaufpreis: was Landwirte verlangen, um dir ihr Land zu verpachten, und der übliche Satz, wenn du ihnen deines verpachtest. Aus verhindert neue Pachtverträge in beide Richtungen; bereits unterschriebene laufen weiter." />
 		<text name="tc_setting_staffBreaks" text="Arbeitspausen" />
 		<text name="tc_toolTip_staffBreaks" text="Ein: Je 15 Minuten Pause vormittags und nachmittags sowie 30 Minuten Mittagspause. „Nur Mittagspause“ gewährt ausschließlich die Mittagspause. Ausgeschaltete Pausen gelten nie als verpasst und kosten keine Arbeitsmoral. Begonnene Pausen laufen weiter." />
 		<text name="tc_setting_staffBreaks_all" text="Ein" />

@@ -21,8 +21,8 @@
 		<text name="tc_toolTip_farmerRetirements" text="Til: nu og da går en landmand på pension, og en ny person overtager deres gård med dens jord, have, maskiner og dine ledige job, til halvdelen af dit forhold til den gamle landmand. Landmænd, du har omdøbt eller redigeret, kan også gå på pension og bliver erstattet permanent. Fra: Landmænd går aldrig på pension alene." />
 		<text name="tc_setting_farmersWorkFields" text="Landmænd arbejder på deres marker" />
 		<text name="tc_toolTip_farmersWorkFields" text="Se områdets landmænd arbejde på deres egne marker om dagen, én ad gangen. De tager arbejde, du har afvist eller ikke er blevet tilbudt. Slå det fra, hvis din computer har det svært." />
-		<text name="tc_setting_landRent" text="Leje af jord" />
-		<text name="tc_toolTip_landRent" text="Hvad landmændene tager om året for at leje deres jord ud til dig, som en andel af prisen. Fra stopper nye lejeaftaler; dem, du har underskrevet, fortsætter." />
+		<text name="tc_setting_landRent" text="Jordleje" />
+		<text name="tc_toolTip_landRent" text="Et års leje af jord som en andel af prisen: hvad landmændene tager for at leje deres jord ud til dig, og den gængse leje, når du lejer din ud til dem. Fra stopper nye lejeaftaler begge veje; dem, der er underskrevet, fortsætter." />
 		<text name="tc_setting_staffBreaks" text="Personalepauser" />
 		<text name="tc_toolTip_staffBreaks" text="Til: Personalet tager en 15 minutters formiddagspause, en 30 minutters frokostpause og en 15 minutters eftermiddagspause. Kun frokost: kun frokosten. Fra: ingen pauser overhovedet. En pause, der er fri, bliver aldrig overset, så den koster ingen moral. En pause, der allerede er i gang, løber stadig sin gang." />
 		<text name="tc_setting_staffBreaks_all" text="Til" />

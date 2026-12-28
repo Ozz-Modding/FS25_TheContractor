@@ -21,8 +21,8 @@
 		<text name="tc_toolTip_farmerRetirements" text="Activat: din când în când, un fermier se pensionează, iar o persoană nouă preia ferma sa, cu terenul, curtea, utilajele și locurile de muncă disponibile pentru ea, la jumătate din relația dvs. cu vechiul fermier. Fermierii pe care i-ați redenumit sau editat se pot pensiona și sunt înlocuiți definitiv. Dezactivat: fermierii nu se pensionează niciodată singuri." />
 		<text name="tc_setting_farmersWorkFields" text="Fermierii își lucrează câmpurile" />
 		<text name="tc_toolTip_farmersWorkFields" text="Ziua îi vezi pe fermierii din zonă lucrând pe propriile câmpuri, câte unul pe rând. Fac lucrările pe care le-ai refuzat sau care nu ți-au fost oferite. Dezactivează dacă PC-ul tău se descurcă greu." />
-		<text name="tc_setting_landRent" text="Arenda pentru teren" />
-		<text name="tc_toolTip_landRent" text="Cât cer fermierii pe an ca să-ți arendeze terenul lor, ca parte din preț. Oprit blochează contractele noi; cele deja semnate continuă." />
+		<text name="tc_setting_landRent" text="Arendă teren" />
+		<text name="tc_toolTip_landRent" text="Arenda anuală a terenului, ca parte din preț: cât cer fermierii ca să-ți arendeze terenul lor și tariful obișnuit când le dai în arendă terenul tău. Oprit blochează contractele noi în ambele sensuri; cele deja semnate continuă." />
 		<text name="tc_setting_staffBreaks" text="Pauze pentru personal" />
 		<text name="tc_toolTip_staffBreaks" text="Activat: personalul ia o pauză de 15 minute dimineața, o pauză de 30 de minute la prânz și o pauză de 15 minute după-amiaza. Doar prânzul: doar prânzul. Oprit: nicio pauză. O pauză liberă nu este niciodată ratată, deci nu costă moralul. O pauză deja în curs își urmează cursul." />
 		<text name="tc_setting_staffBreaks_all" text="Activat" />

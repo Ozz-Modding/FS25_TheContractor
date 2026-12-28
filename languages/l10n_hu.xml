@@ -21,8 +21,8 @@
 		<text name="tc_toolTip_farmerRetirements" text="Be: időnként egy gazda nyugdíjba vonul, és egy új személy veszi át a gazdaságát, a földjével, udvarával, gépeivel és a nyitott álláslehetőségeivel együtt, fele arányban a régi gazdával. Az átnevezett vagy szerkesztett gazdák is nyugdíjba vonulhatnak, és végleg lecserélik őket. Ki: a gazdák soha nem mennek nyugdíjba egyedül." />
 		<text name="tc_setting_farmersWorkFields" text="A gazdák a földjeiken dolgoznak" />
 		<text name="tc_toolTip_farmersWorkFields" text="Nappal láthatod, ahogy a környék gazdái a saját földjeiken dolgoznak, egyszerre csak egy. Azt a munkát végzik el, amit visszautasítottál, vagy amit nem ajánlottak fel neked. Kapcsold ki, ha a géped nehezen bírja." />
-		<text name="tc_setting_landRent" text="Bérelt föld díja" />
-		<text name="tc_toolTip_landRent" text="Mennyit kérnek évente a gazdák a földjük bérbeadásáért, a föld árának arányában. A Ki leállítja az új bérleteket; a már aláírtak folytatódnak." />
+		<text name="tc_setting_landRent" text="Földbérlet díja" />
+		<text name="tc_toolTip_landRent" text="A föld éves bérleti díja az árának arányában: mennyit kérnek a gazdák a saját földjükért, és mennyi a szokásos díj, ha te adod bérbe nekik a tiédet. A Ki mindkét irányban leállítja az új bérleteket; a már aláírtak folytatódnak." />
 		<text name="tc_setting_staffBreaks" text="Személyzeti szünetek" />
 		<text name="tc_toolTip_staffBreaks" text="Be: a személyzet 15 perces délelőtti, 30 perces ebéd- és 15 perces délutáni szünetet tart. Csak ebéd: csak az ebéd. Ki: egyáltalán nincsenek szünetek. A szünet, ami nincs, soha nem marad ki, így nem kerül morálba. Egy már folyamatban lévő szünet is lejár." />
 		<text name="tc_setting_staffBreaks_all" text="Be" />

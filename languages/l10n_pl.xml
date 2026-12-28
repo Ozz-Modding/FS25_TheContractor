@@ -21,8 +21,8 @@
 		<text name="tc_toolTip_farmerRetirements" text="Włączone: od czasu do czasu rolnik przechodzi na emeryturę, a jego gospodarstwo, z ziemią, podwórzem, maszynami i Twoimi wolnymi miejscami pracy, przejmuje nowa osoba, co stanowi połowę relacji z poprzednim rolnikiem. Rolnicy, których nazwiska zmieniłeś lub edytowałeś, również mogą przejść na emeryturę i są zastępowani na stałe. Wyłączone: rolnicy nigdy nie przechodzą na emeryturę sami." />
 		<text name="tc_setting_farmersWorkFields" text="Rolnicy pracują na swoich polach" />
 		<text name="tc_toolTip_farmersWorkFields" text="W ciągu dnia zobaczysz okolicznych rolników przy pracy na własnych polach, po jednym naraz. Wykonują prace, które odrzucasz lub których ci nie zaproponowano. Wyłącz, jeśli twój komputer nie daje rady." />
-		<text name="tc_setting_landRent" text="Czynsz za dzierżawę ziemi" />
-		<text name="tc_toolTip_landRent" text="Ile rolnicy żądają rocznie za dzierżawę swojej ziemi, jako część jej ceny. Wyłączenie wstrzymuje nowe dzierżawy; już podpisane trwają dalej." />
+		<text name="tc_setting_landRent" text="Czynsz dzierżawny" />
+		<text name="tc_toolTip_landRent" text="Roczny czynsz za ziemię jako część jej ceny: ile rolnicy żądają za dzierżawę swojej ziemi i jaka jest zwykła stawka, gdy wydzierżawiasz im swoją. Wyłączenie wstrzymuje nowe dzierżawy w obie strony; już podpisane trwają dalej." />
 		<text name="tc_setting_staffBreaks" text="Przerwy dla pracowników" />
 		<text name="tc_toolTip_staffBreaks" text="Włączone: pracownicy mają 15-minutową przerwę poranną, 30-minutowy lunch i 15-minutową przerwę popołudniową. Tylko lunch: tylko lunch. Wyłączone: żadnych przerw. Przerwa, która jest przerwana, nigdy nie jest pomijana, więc nie obniża morale. Przerwa, która już trwa, wciąż trwa." />
 		<text name="tc_setting_staffBreaks_all" text="Włączone" />

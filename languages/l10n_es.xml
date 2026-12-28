@@ -21,8 +21,8 @@
 		<text name="tc_toolTip_farmerRetirements" text="Activado: de vez en cuando, un granjero se jubila y una nueva persona se hace cargo de su granja, con sus tierras, corral, maquinaria y los puestos vacantes, manteniendo la mitad de tu relación con el antiguo granjero. Los granjeros a los que hayas cambiado el nombre o editado también pueden jubilarse y son reemplazados definitivamente. Desactivado: los granjeros nunca se jubilan por su cuenta." />
 		<text name="tc_setting_farmersWorkFields" text="Los granjeros trabajan sus campos" />
 		<text name="tc_toolTip_farmersWorkFields" text="De día verás a los granjeros de la zona trabajando en sus propios campos, de uno en uno. Hacen el trabajo que has rechazado o que no se te ha ofrecido. Desactívalo si tu equipo va justo." />
-		<text name="tc_setting_landRent" text="Alquiler de las tierras" />
-		<text name="tc_toolTip_landRent" text="Lo que piden los agricultores al año por alquilarte sus tierras, como parte de su precio. Desactivado impide nuevos contratos; los ya firmados continúan." />
+		<text name="tc_setting_landRent" text="Alquiler de tierras" />
+		<text name="tc_toolTip_landRent" text="El alquiler anual de la tierra, como parte de su precio: lo que piden los agricultores por alquilarte la suya y la tarifa habitual cuando tú les alquilas la tuya. Desactivado impide nuevos contratos en ambos sentidos; los ya firmados continúan." />
 		<text name="tc_setting_staffBreaks" text="Descansos del personal" />
 		<text name="tc_toolTip_staffBreaks" text="Activado: el personal toma un descanso matutino de 15 minutos, un almuerzo de 30 minutos y un descanso vespertino de 15 minutos. Solo almuerzo: solo el almuerzo. Desactivado: ningún descanso. Un descanso desactivado nunca se pierde, por lo que no afecta la moral. Un descanso que ya ha comenzado continúa su curso." />
 		<text name="tc_setting_staffBreaks_all" text="Encendido" />

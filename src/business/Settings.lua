@@ -244,8 +244,9 @@ TheContractorSettings.DEFINITIONS.farmersWorkFields = {
     default = 1
 }
 
--- 259: a year's rent on a farmer's land, as a percentage of its price. Off
--- (0) stops new leases; ones already signed carry on.
+-- 259: a year's rent on land, as a percentage of its price: a farmer's that a farm
+-- leases, and the going rate for the farm's own let to a farmer (261). Off
+-- (0) stops new ones of either; ones already signed carry on.
 TheContractorSettings.DEFINITIONS.landRent = {
     values = { 0, 2, 4, 6, 8, 10 },
     strings = { g_i18n:getText("ui_off"), "2%", "4%", "6%", "8%", "10%" },
