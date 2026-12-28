@@ -589,30 +589,74 @@ test("finished, only the strips still needing rolling are rolled", function()
     assertEquals(task.values.setRollerLevel[1], 0)
 end)
 
-test("finished, only the strips not yet mulched are mulched", function()
+-- A mulch job's finish task, with the raw density writes it asked for.
+local function finishMulch(world, fruitTypeIndex)
+    local task = FieldUpdateTask.new()
+    local writes = {}
+    task.setValue = function(_, mapId, _, _, value, ...)
+        table.insert(writes, { mapId = mapId, value = value, filters = { ... } })
+    end
+    local finished = TCFieldPreparation.FINISHES.mulch(task, job("mulch", 7, { fruitTypeIndex = fruitTypeIndex }))
+    return finished, task, writes
+end
+
+local function setupMulchFinish()
     local world = setup()
     loadPreparation(world)
+    FieldDensityMap.SPRAY_TYPE = "SPRAY_TYPE"
+    DensityValueCompareType.NOTEQUAL = "NOTEQUAL"
+    FieldChopperType = { getValueByType = function(chopperType) return chopperType == "STRAW" and 5 or nil end }
+    world.crops[FruitType.WHEAT].terrainDataPlaneId = "wheatPlane"
+    world.crops[FruitType.WHEAT].mulcherChopperType = "STRAW"
+    world.crops[FruitType.OILSEEDRADISH].terrainDataPlaneId = "radishPlane"
+    world.mapHasWeed = true
+    g_currentMission.weedSystem = {
+        getMapHasWeed = function() return world.mapHasWeed end,
+        getDensityMapData = function() return "weeds", 0, 4 end,
+        getMulcherReplacements = function() return { weed = { replacements = { [3] = 0 } } } end,
+    }
+    return world
+end
 
-    local task = FieldUpdateTask.new()
-    assertTrue(TCFieldPreparation.FINISHES.mulch(task, job("mulch", 7, { fruitTypeIndex = FruitType.WHEAT })))
+test("finished, the strips missed get the mulcher's straw, and lose their weeds", function()
+    local world = setupMulchFinish()
+    local finished, task, writes = finishMulch(world, FruitType.WHEAT)
 
-    assertEquals(#task.filters, 1)
-    assertEquals(task.filters[1].mapId, FieldDensityMap.STUBBLE_SHRED_LEVEL)
-    assertEquals(task.filters[1].compare[1], DensityValueCompareType.EQUAL)
-    assertEquals(task.filters[1].compare[2], 0)
-    assertEquals(task.values.setFruit[1], FruitType.WHEAT)
-    assertEquals(task.values.setFruit[2], WHEAT_MULCHED)
+    assertTrue(finished)
+    assertEquals(#writes, 3)
+    assertEquals(writes[1].mapId, "SPRAY_TYPE")
+    assertEquals(writes[1].value, 5)
+    assertEquals(writes[1].filters[1].mapId, "wheatPlane", "straw only where there's crop to mulch")
+    assertEquals(writes[1].filters[1].compare[1], DensityValueCompareType.BETWEEN)
+    assertEquals(writes[1].filters[1].compare[2], 2)
+    assertEquals(writes[1].filters[1].compare[3], WHEAT_CUT)
+    assertEquals(writes[1].filters[2].compare[2], WHEAT_MULCHED)
+    assertEquals(writes[2].mapId, "wheatPlane", "the crop after its straw")
+    assertEquals(writes[2].value, WHEAT_MULCHED)
+    assertEquals(writes[3].mapId, "weeds")
+    assertEquals(writes[3].value, 0)
+    assertEquals(writes[3].filters[1].compare[2], 3)
+    assertEquals(task.values.clearCultivatedFruit, nil, "the mulched crop stays")
+end)
+
+test("finished, the whole field reads as mulched, tramlines and all", function()
+    local world = setupMulchFinish()
+    local _, task = finishMulch(world, FruitType.WHEAT)
+    assertEquals(#(task.filters or {}), 0, "the level isn't held to the strips missed")
+    assertEquals(task.values.setStubbleShredLevel[1], 1)
+end)
+
+test("finished, a crop with no mulched state goes, and one with no straw leaves none", function()
+    local world = setupMulchFinish()
+    world.mapHasWeed = false
+    local finished, task, writes = finishMulch(world, FruitType.OILSEEDRADISH)
+    assertTrue(finished)
+    assertEquals(#writes, 0)
+    assertTrue(task.values.clearCultivatedFruit ~= nil, "no crop left")
+    assertEquals(task.values.setFruit, nil, "not the crop's type at state 0")
     assertEquals(task.values.setStubbleShredLevel[1], 1)
 
-    -- A crop with no mulched state goes, as the mulcher zeroes its type.
-    local radish = FieldUpdateTask.new()
-    assertTrue(TCFieldPreparation.FINISHES.mulch(radish, job("mulch", 7, { fruitTypeIndex = FruitType.OILSEEDRADISH })))
-    assertTrue(radish.values.clearCultivatedFruit ~= nil, "no crop left")
-    assertEquals(radish.values.setFruit, nil, "not the crop's type at state 0")
-    assertEquals(radish.values.setStubbleShredLevel[1], 1)
-
-    assertEquals(TCFieldPreparation.FINISHES.mulch(FieldUpdateTask.new(), job("mulch", 7)), false,
-        "no crop, nothing to finish")
+    assertEquals(finishMulch(world, nil), false, "no crop, nothing to finish")
 end)
 
 test("on the farm's own field, the levels the player's work left decide", function()

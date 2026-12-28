@@ -1491,6 +1491,48 @@ local function getSowPasses(job, field)
     }
 end
 
+-- 209: the parts of a mulcher's work a task has no setter for, as raw
+-- density writes with updateMulcherArea's own filters. They're added before
+-- the task's own values, so the straw still finds the crop it's made from:
+--   straw  the crop's chopped straw (mulcherChopperType, on the spray type
+--          layer) where the job's crop is still there to mulch. Tramlines
+--          have no crop, so get none, as under a real mulcher
+--   crop   its mulched state there, for a crop that has one
+--   weeds  the weed system's mulcher replacements, on the weeds themselves
+function TCFieldPreparation.finishMulchedGround(task, fruitType)
+    local cropMapId, cropFirst, cropNum = fruitType.terrainDataPlaneId, fruitType.startStateChannel,
+        fruitType.numStateChannels
+    local mulchedState = fruitType.mulchedState or 0
+    local mulchable = DensityMapFilter.new(cropMapId, cropFirst, cropNum)
+    mulchable:setValueCompareParams(DensityValueCompareType.BETWEEN, 2, fruitType.cutState)
+    local notMulched = DensityMapFilter.new(cropMapId, cropFirst, cropNum)
+    notMulched:setValueCompareParams(DensityValueCompareType.NOTEQUAL, mulchedState)
+
+    local sprayMapId, sprayFirst, sprayNum = g_currentMission.fieldGroundSystem:getDensityMapData(
+        FieldDensityMap.SPRAY_TYPE)
+    local strawValue = fruitType.mulcherChopperType ~= nil and
+        FieldChopperType.getValueByType(fruitType.mulcherChopperType) or nil
+    if sprayMapId ~= nil and strawValue ~= nil then
+        task:setValue(sprayMapId, sprayFirst, sprayNum, strawValue, mulchable, notMulched)
+    end
+    if mulchedState ~= 0 then
+        task:setValue(cropMapId, cropFirst, cropNum, mulchedState, mulchable, notMulched)
+    end
+
+    local weedSystem = g_currentMission.weedSystem
+    if weedSystem == nil or weedSystem.getMapHasWeed == nil or not weedSystem:getMapHasWeed() or
+        weedSystem.getMulcherReplacements == nil then
+        return
+    end
+    local weeds = weedSystem:getMulcherReplacements().weed
+    local weedMapId, weedFirst, weedNum = weedSystem:getDensityMapData()
+    for sourceState, targetState in pairs(weeds ~= nil and weeds.replacements or {}) do
+        local ofState = DensityMapFilter.new(weedMapId, weedFirst, weedNum)
+        ofState:setValueCompareParams(DensityValueCompareType.EQUAL, sourceState)
+        task:setValue(weedMapId, weedFirst, weedNum, targetState, ofState)
+    end
+end
+
 local function finishWeeds(task)
     task:setWeedState(0)
     return true
@@ -1597,27 +1639,23 @@ TCFieldPreparation.FINISHES = {
         task:setRollerLevel(0)
         return true
     end,
-    -- 209: only the strips not yet mulched, which get the job's crop at its
-    -- mulched state and the level a mulcher adds (a task sets its crop
-    -- before its stubble-shred level, so the filter still holds for both).
-    -- A crop with no mulched state (every arable crop: only grass has one)
-    -- is cleared, as updateMulcherArea zeroes its type: setFruit at state 0
-    -- left the crop's type there (2026-12-19, canola read as canola).
+    -- 209: what a mulcher leaves (FSDensityMapUtil.updateMulcherArea), on
+    -- the strips the work missed: finishMulchedGround's straw, weeds and
+    -- crop, then no crop where the crop has no mulched state (every arable
+    -- crop: only grass has one; setFruit at state 0 left the crop's type
+    -- there, 2026-12-19, canola read as canola), and the level a mulcher
+    -- adds. Those last two go over the whole field with no filter: it's what
+    -- the mulcher left on the worked ground already, and under a "not yet
+    -- mulched" filter Precision Farming's tramlines were reported without
+    -- the level (2026-12-28).
     mulch = function(task, job)
-        local fruitTypeIndex, fruitType = getJobCrop(job)
-        if fruitType == nil then
+        local _, fruitType = getJobCrop(job)
+        if fruitType == nil or fruitType.terrainDataPlaneId == nil or fruitType.cutState == nil then
             return false
         end
-        local fieldGroundSystem = g_currentMission.fieldGroundSystem
-        local mapId, firstChannel, numChannels = fieldGroundSystem:getDensityMapData(
-            FieldDensityMap.STUBBLE_SHRED_LEVEL)
-        local unmulched = DensityMapFilter.new(mapId, firstChannel, numChannels)
-        unmulched:setValueCompareParams(DensityValueCompareType.EQUAL, 0)
-        task:addFilter(unmulched)
+        TCFieldPreparation.finishMulchedGround(task, fruitType)
         if (fruitType.mulchedState or 0) == 0 then
             task:clearCultivatedFruit()
-        else
-            task:setFruit(fruitTypeIndex, fruitType.mulchedState)
         end
         task:setStubbleShredLevel(1)
         return true
