@@ -390,11 +390,11 @@ function TheContractorShowSite:planOn(fieldId, ploughFieldId, forEventId)
         if id then
             local field = g_fieldManager:getFieldById(id)
             if field == nil then
-                return nil, string.format("No field %d.", id)
+                return nil, string.format("No field %s.", TCFieldIds.getName(id))
             end
             local refusal = TheContractorShowSite.getFieldRefusal(field, forEventId)
             if refusal ~= nil then
-                return nil, string.format("Field %d can't be part of a show site: %s.", id, refusal)
+                return nil, string.format("Field %s can't be part of a show site: %s.", TCFieldIds.getName(id), refusal)
             end
             table.insert(shapes, measureField(field, roads))
         end
@@ -630,8 +630,9 @@ function TheContractorShowSite.describeCandidate(candidate)
     for _, problem in ipairs(candidate.problems or {}) do
         table.insert(problems, PROBLEM_WORDS[problem] or problem)
     end
-    local fields = candidate.mode == TCShowSite.MODE.SINGLE and string.format("field %d", candidate.fieldIds[1]) or
-        string.format("fields %d (showground) + %d (plots)%s", candidate.fieldIds[1], candidate.fieldIds[2],
+    local fields = candidate.mode == TCShowSite.MODE.SINGLE and string.format("field %s", TCFieldIds.getName(candidate.fieldIds[1])) or
+        string.format("fields %s (showground) + %s (plots)%s", TCFieldIds.getName(candidate.fieldIds[1]),
+            TCFieldIds.getName(candidate.fieldIds[2]),
             candidate.gap ~= nil and string.format(", %.0f m apart", candidate.gap) or "")
     local showground = candidate.showgroundSlope ~= nil and string.format("%ssteepest %.1f%% (average %.1f%%, rise %.1f m)",
         candidate.compact and "smaller, " or "", candidate.showgroundSlope, candidate.showgroundAverage or 0,
@@ -831,8 +832,8 @@ function TheContractorShowSite:describe()
     end
     local plan = site.plan
     local lines = {
-        string.format("Show site (%s): showground on field %d, %d plot(s) on field %d, %s.", plan.mode,
-            plan.showFieldId, #plan.plots, plan.ploughFieldId, site.dressed and "dressed" or "not dressed"),
+        string.format("Show site (%s): showground on field %s, %d plot(s) on field %s, %s.", plan.mode,
+            TCFieldIds.getName(plan.showFieldId), #plan.plots, TCFieldIds.getName(plan.ploughFieldId), site.dressed and "dressed" or "not dressed"),
         string.format("  Showground %.0f x %.0f m; ploughing ground %.0f x %.0f m; entrance %s.",
             plan.showRect.halfU * 2, plan.showRect.halfV * 2, plan.ploughRect.halfU * 2, plan.ploughRect.halfV * 2,
             plan.entrance ~= nil and string.format("at %.0f, %.0f", plan.entrance.x, plan.entrance.z) or "none"),
@@ -1028,8 +1029,8 @@ function TheContractorShowSite.registerConsoleCommands()
                 end
                 return showSite:clear()
             end
-            local fieldId = tonumber(args[1])
-            local ploughFieldId = args[2] ~= nil and tonumber(args[2]) or nil
+            local fieldId = TCFieldIds.parse(args[1])
+            local ploughFieldId = args[2] ~= nil and TCFieldIds.parse(args[2]) or nil
             if fieldId == nil or (args[2] ~= nil and ploughFieldId == nil) or args[3] ~= nil then
                 return false
             end

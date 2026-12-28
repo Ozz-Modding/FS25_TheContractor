@@ -2069,6 +2069,19 @@
 		<text name="tc_letting_problem_buildings" text="You have buildings or other things placed on this land, so it can't be let."/>
 		<text name="tc_letting_problem_gone" text="This offer no longer stands."/>
 		<text name="tc_letting_problem_notLet" text="This land isn't let any more."/>
+		<text name="tc_fields_mapRecalculate" text="Recalculate Fields"/>
+		<text name="tc_fields_problem_noPermission" text="Only a farm manager can do this."/>
+		<text name="tc_fields_problem_notYours" text="This land isn't your farm's."/>
+		<text name="tc_fields_problem_inUse" text="Something's going on here: a job, an event or someone working. Try again when it's over."/>
+		<text name="tc_fields_problem_busy" text="Another farmland's fields are being recalculated. Try again in a moment."/>
+		<text name="tc_fields_problem_fieldTasks" text="The game still has work waiting for this field. Try again in a moment."/>
+		<text name="tc_fields_result_changed" text="The field was %s and is now %s."/>
+		<text name="tc_fields_result_new" text="This land now has a field of %s."/>
+		<text name="tc_fields_result_same" text="Nothing has changed: the field is %s."/>
+		<text name="tc_fields_result_none" text="No field was found on this land, so nothing has changed."/>
+		<text name="tc_fields_result_many" text="This land now has %d fields, %s in all."/>
+		<text name="tc_fields_result_sameMany" text="Nothing has changed: this land has %d fields, %s in all."/>
+		<text name="tc_fields_part" text="Field %s: %s"/>
 		<text name="tc_claims_cause_tampering" text="parts taken or swapped while it was in for repair"/>
 		<text name="tc_drivers_customerVehicle" text="%s is a customer's machine in for repair, so AI helpers, AutoDrive, Courseplay and Follow Me can't drive it."/>
 		<text name="tc_drivers_customerVehicleDialog" text="This is a customer's machine in for repair, so AI helpers, AutoDrive, Courseplay and Follow Me can't drive it."/>
@@ -2421,7 +2434,7 @@
 		<text name="tc_overheads_renewalBodyLoaded" text="Your %s renews in %s, Year %d. Next year's price is %s paid annually (12%% less), or %s a month. If you don't reply it renews as it is (%s). Next year's price includes a claims loading of +%d%% for %d claim(s) in the last 3 years. You can also cancel it."/>
 		<text name="tc_overhead_publicLiability" text="Public liability insurance"/>
 		<text name="tc_overhead_publicLiability_desc" text="Covers job damage to customers' crops or land, less a %s excess per claim. %s a year plus %s per worker, +35%% per claim in the last 3 years."/>
-		<text name="tc_claims_title" text="Compensation claim: field %d"/>
+		<text name="tc_claims_title" text="Compensation claim: field %s"/>
 		<text name="tc_theft_eventName" text="Vehicle theft"/>
 		<text name="tc_theft_stolenTitle" text="Stolen: %s"/>
 		<text name="tc_theft_stolenBody" text="Your %s has been stolen. It's been reported to the police under crime reference %s. You'll hear back once the police have finished their enquiries."/>
@@ -2615,10 +2628,10 @@
 		<text name="tc_courtesy_returnedNotice" text="Courtesy %s collected by your insurer"/>
 		<text name="tc_finances_claimsWithPayouts" text="%s (insurers paid %s)"/>
 		<text name="tc_finances_receivedWithGoodNews" text="%s (plus %s in refunds)"/>
-		<text name="tc_claims_bodyInsured" text="The owner of field %d says %s %s during the %s job, and is claiming %s for the damage. Your public liability insurance covers it, less the excess: %s has been charged. The claim goes on your record and will raise your premium for the next 3 years. Word gets around, too: your reputation has taken a knock."/>
-		<text name="tc_claims_bodyUninsured" text="The owner of field %d says %s %s during the %s job, and is claiming %s for the damage. You don't have public liability insurance, so the whole %s has been charged. Word gets around, too: your reputation has taken a knock."/>
-		<text name="tc_claims_noticeInsured" text="Compensation claim on field %d: %s excess paid by you, the rest by your insurer."/>
-		<text name="tc_claims_noticeUninsured" text="Compensation claim on field %d: %s paid in full, uninsured."/>
+		<text name="tc_claims_bodyInsured" text="The owner of field %s says %s %s during the %s job, and is claiming %s for the damage. Your public liability insurance covers it, less the excess: %s has been charged. The claim goes on your record and will raise your premium for the next 3 years. Word gets around, too: your reputation has taken a knock."/>
+		<text name="tc_claims_bodyUninsured" text="The owner of field %s says %s %s during the %s job, and is claiming %s for the damage. You don't have public liability insurance, so the whole %s has been charged. Word gets around, too: your reputation has taken a knock."/>
+		<text name="tc_claims_noticeInsured" text="Compensation claim on field %s: %s excess paid by you, the rest by your insurer."/>
+		<text name="tc_claims_noticeUninsured" text="Compensation claim on field %s: %s paid in full, uninsured."/>
 		<text name="tc_claims_cause_ruts" text="left deep ruts across the field"/>
 		<text name="tc_claims_cause_compaction" text="worked the field too wet and compacted the soil"/>
 		<text name="tc_claims_cause_boundary" text="damaged the hedge and fence along the boundary"/>
@@ -3068,7 +3081,9 @@
 		<text name="tc_help_planning_5_title" text="Due dates"/>
 		<text name="tc_help_planning_5" text="A job not finished by the end of its due day fails. See Quality, pay and failed jobs. Changing the days per month keeps every job's date: a job due in October is still due in October."/>
 		<text name="tc_help_planning_6_title" text="Your own fields"/>
-		<text name="tc_help_planning_6" text="New job puts your own staff and machines to work on one of your own fields. Pick the field, the work (anything it can have in the next year: sowing in the crop's months, a harvest of a crop still growing from when it should be ready), the crop for sowing, the earliest it can start, and when it's due. It's allocated like any other job, but nobody pays and nobody's let down: no reputation, no customer and no quality score, and nothing lost if it isn't done in time. The crew gets there and back quicker, and workers still learn from it. For a harvest you pick which of your silos the crop goes to (your own are listed before shared ones). A hired crew tips it there; once that one's full it goes into your next silo with room and you're told, and the crew stops only when they're all full. Nothing is done to the field first: a tedder or baler job needs its windrow lying there already. Plowing and cultivating can be done at any time, even into a ripe crop, and fertilizing or liming until the field's topped up, though fertilizer doesn't take on a ripe crop, nor lime on a growing one. Cancel job removes one that isn't allocated yet (Manage job, when it could also be posted)."/>
+		<text name="tc_help_planning_6" text="New job puts your own staff and machines to work on one of your own fields. Pick the field, the work (anything it can have in the next year: sowing in the crop's months, a harvest of a crop still growing from when it should be ready), the crop for sowing, the earliest it can start, and when it's due. It's allocated like any other job, but nobody pays and nobody's let down: no reputation, no customer and no quality score, and nothing lost if it isn't done in time. The crew gets there and back quicker, and workers still learn from it. For a harvest you pick which of your silos the crop goes to (your own are listed before shared ones). A hired crew tips it there; once that one's full it goes into your next silo with room and you're told, and the crew stops only when they're all full. Nothing is done to the field first: a tedder or baler job needs its windrow lying there already. Plowing, cultivating and fertilizing can be done at any time, even on ground that's already worked, and liming until the field's topped up, though fertilizer doesn't take on a ripe crop, nor lime on a growing one. Cancel job removes one that isn't allocated yet (Manage job, when it could also be posted)."/>
+		<text name="tc_help_planning_fields_title" text="Changing a field"/>
+		<text name="tc_help_planning_fields" text="If you make a field on your own land bigger or smaller, or plow a new one, jobs won't know until you say so. Pick the land on the in-game map and choose Recalculate Fields: the ground is read again and the field takes the shape it has now, so its size, its jobs and their progress are right. It works on land you lease or let too, but not while there's a job there. If the land has more than one separate patch of field, each is a field with its own jobs: split field 12 and the biggest part stays 12, the other becomes 12b."/>
 		<text name="tc_help_planning_7_title" text="Posting work to other companies"/>
 		<text name="tc_help_planning_7" text="In multiplayer, a job on your own field can be posted to the other companies instead: choose it as you make the job, or Post job on one that isn't allocated. A price is suggested from what the work is worth, and you can ask less or more in 10% steps. Every other company gets the offer in its Inbox, to accept or decline, with no haggling, and the first to accept does it. Once it's done they invoice you, and a month later the money is taken from your account, whatever your balance. If they miss the deadline, nothing is owed. If nobody takes it on (everyone declines, or nobody has by midday on the day it's due), you're told and it's yours to do again. Withdraw post takes back one nobody has accepted. Taking on another company's posted job pays and earns reputation as any job does, but their field and crop are theirs: nothing is laid out or cleared up, and a hired crew carts a harvest to their silos. Once it's taken on, you can call it off until they've done 5% of it, paying for the work done and a quarter of the rest; after that you're committed. The company doing it can hand it back at any point: they pay you 15% of the price, lose reputation as if they'd missed it and get nothing for the work done. Either way the job is yours to do again."/>
 		<text name="tc_help_allocating_title" text="Allocating a crew"/>

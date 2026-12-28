@@ -805,8 +805,7 @@ function TheContractorFallenTree.getFieldNames(data)
     for _, tree in ipairs(TheContractorFallenTree.getTrees(data)) do
         if tree.fieldId ~= nil and not seen[tree.fieldId] then
             seen[tree.fieldId] = true
-            local field = g_fieldManager:getFieldById(tree.fieldId)
-            table.insert(names, field ~= nil and field:getName() or tostring(tree.fieldId))
+            table.insert(names, TCFieldIds.getName(tree.fieldId))
         end
     end
     return table.concat(names, ", ")
@@ -824,9 +823,8 @@ function TheContractorFallenTree:offerJob(incident)
     if job == nil then
         return nil
     end
-    local field = g_fieldManager:getFieldById(data.fieldId)
     tc.Inbox:postMessage(incident.farmId, TheContractorFallenTree.MESSAGE_KIND, "tc_fallenTree_offerTitle",
-        "tc_fallenTree_offerBody", { field ~= nil and field:getName() or tostring(data.fieldId),
+        "tc_fallenTree_offerBody", { TCFieldIds.getName(data.fieldId),
             tostring(data.treeCount), TheContractorFallenTree.getFieldNames(data),
             "$money_" .. math.floor(job:getPrice()) }, nil, { incidentId = incident.id, jobId = job.id })
     return job

@@ -324,7 +324,7 @@ function TheContractorClaims:deliverClaim(claim)
         insured = claim.insured, reputationPenalty = claim.reputationPenalty })
 
     local args = {
-        claim.fieldId,
+        TCFieldIds.getName(claim.fieldId),
         claim.workerName,
         "$l10n_tc_claims_cause_" .. claim.cause,
         "$l10n_tc_jobType_" .. (claim.typeLabel or claim.jobType),
@@ -337,7 +337,7 @@ function TheContractorClaims:deliverClaim(claim)
 
     tc.Notices:publish(claim.farmId, string.format(
         g_i18n:getText(claim.insured and "tc_claims_noticeInsured" or "tc_claims_noticeUninsured"),
-        claim.fieldId, g_i18n:formatMoney(paid, 0, true, true)), TheContractorClaims.NOTICE_MONTHS)
+        TCFieldIds.getName(claim.fieldId), g_i18n:formatMoney(paid, 0, true, true)), TheContractorClaims.NOTICE_MONTHS)
 
     TCLog.info("TheContractor: farm %d claim for job %d delivered: %.0f claimed, %.0f paid (%s), -%d reputation",
         claim.farmId, claim.jobId, claim.amount, paid, claim.insured and "insured" or "uninsured",
@@ -346,7 +346,7 @@ function TheContractorClaims:deliverClaim(claim)
     -- 211: a strike for whoever botched it?
     if claim.workerId ~= nil and tc.Strikes ~= nil then
         tc.Strikes:onMessUp(claim.farmId, claim.workerId, TheContractorStrikes.REASON.BOTCH,
-            { "$l10n_tc_jobType_" .. (claim.typeLabel or claim.jobType), claim.fieldId })
+            { "$l10n_tc_jobType_" .. (claim.typeLabel or claim.jobType), TCFieldIds.getName(claim.fieldId) })
     end
 end
 
@@ -516,8 +516,8 @@ function TheContractorClaims.registerConsoleCommands()
             local lines = { string.format("Pending claims (today is day %d)%s:",
                 g_currentMission.environment.currentMonotonicDay, claims.forceBotch ~= nil and ", next botch forced" or "") }
             for _, claim in ipairs(claims.pendingClaims) do
-                table.insert(lines, string.format("  farm %d job %d (%s, field %d) by %s, %s: %.0f, arrives day %d, %s, -%d reputation",
-                    claim.farmId, claim.jobId, claim.jobType, claim.fieldId, claim.workerName, claim.cause, claim.amount,
+                table.insert(lines, string.format("  farm %d job %d (%s, field %s) by %s, %s: %.0f, arrives day %d, %s, -%d reputation",
+                    claim.farmId, claim.jobId, claim.jobType, TCFieldIds.getName(claim.fieldId), claim.workerName, claim.cause, claim.amount,
                     claim.notifyDay, claim.insured and "insured" or "uninsured", claim.reputationPenalty))
             end
             return table.concat(lines, "\n")

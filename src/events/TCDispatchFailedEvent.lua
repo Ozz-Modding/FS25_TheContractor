@@ -106,8 +106,7 @@ function TCDispatchFailedEvent.showNotification(farmId, typeLabel, fieldId, reas
     if farmId ~= g_currentMission:getFarmId() then
         return
     end
-    local field = g_fieldManager:getFieldById(fieldId)
-    local fieldLabel = field ~= nil and field:getName() or tostring(fieldId)
+    local fieldLabel = TCFieldIds.getName(fieldId)
     g_currentMission:addIngameNotification(FSBaseMission.INGAME_NOTIFICATION_CRITICAL,
         string.format(g_i18n:getText("tc_dispatch_failedNotification"), g_i18n:getText("tc_jobType_" .. typeLabel),
             fieldLabel, TCDispatchFailedEvent.getReasonText(reasonKey, reasonArgs or {})))

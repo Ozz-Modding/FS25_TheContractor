@@ -19,7 +19,7 @@
 -- Stays behind: advertising; jobs, invoices (those still to be paid are paid
 -- out if the balance is brought) and pending claims; what the
 -- farmers think; adverts and supply agreements; land (leased
--- or let too, 259, 261), buildings, animals and what's in store. Loans kept by another mod too: only vanilla's is in
+-- or let too, 259, 261, and its recalculated fields, 265), buildings, animals and what's in store. Loans kept by another mod too: only vanilla's is in
 -- farms.xml.
 --
 -- Tested in tests/test_companyImport.lua.

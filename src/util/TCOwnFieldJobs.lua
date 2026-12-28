@@ -34,10 +34,11 @@
 -- job: a sow job needs a bare field and the player picks its crop, from
 -- those plantable this month; a tedder or bale job (JOB_TYPES'
 -- worksWindrow) needs its windrow already lying there. Work vanilla only
--- contracts for at one stage (plough and cultivate after a harvest, lime
--- once it's run out, fertiliser on a growing crop) is offered whenever it
--- would do something (JOB_TYPES' ownFieldRule, OWN_FIELD_RULES): it's the
--- player's field and crop. Its start and deadline are the player's picks,
+-- contracts for at one stage is the player's call here, as it's their
+-- field and crop: ploughing, cultivating and fertilising are always offered,
+-- whatever's on the field and whatever the month (JOB_TYPES'
+-- ownFieldAlways); liming, rolling and mulching whenever they would do
+-- something (ownFieldRule, OWN_FIELD_RULES). Its start and deadline are the player's picks,
 -- anywhere in the next MAX_MONTHS (getLastBookableDay), from the first day
 -- it's doable (isDoableOnDay: in season, a sow job's crop plantable, a
 -- harvest's crop predicted ripe, 010) to the last one before it stops
@@ -133,7 +134,7 @@ function TCOwnFieldJobs.getFields(farmId)
         end
     end
     table.sort(fields, function(a, b)
-        return a:getId() < b:getId()
+        return TCFieldIds.isBefore(a:getId(), b:getId())
     end)
     return fields
 end
@@ -192,34 +193,10 @@ end
 
 -- The JOB_TYPES ownFieldRule checks: whether the work would do something on
 -- the field as it is now, whatever vanilla's contracts would ask of it. The
--- player can plough a ripe crop in or lime a field that isn't yet out of it.
+-- player can lime a field that isn't yet out of it. They read one spot, the
+-- field's middle, so they're not for work the player should always have
+-- (ownFieldAlways).
 TCOwnFieldJobs.OWN_FIELD_RULES = {
-    -- Any crop or none, unless the ground's already as the job leaves it.
-    tillage = function(fieldState, jobDef)
-        for _, name in ipairs(jobDef.doneGroundTypes or {}) do
-            if FieldGroundType ~= nil and FieldGroundType[name] ~= nil and fieldState.groundType == FieldGroundType[name] then
-                return false
-            end
-        end
-        return true
-    end,
-    -- Where FSDensityMapUtil.updateFertilizerArea raises the spray level:
-    -- below its top, not on a ripe crop, and not where a fertiliser's down
-    -- already (vanilla's own FertilizeMission check; lime's spray type
-    -- doesn't count).
-    fertilize = function(fieldState)
-        local maxLevel = getMaxLevel(FieldDensityMap ~= nil and FieldDensityMap.SPRAY_LEVEL or nil)
-        if maxLevel == nil or fieldState.sprayLevel == nil or fieldState.sprayLevel >= maxLevel then
-            return false
-        end
-        local sprayType = fieldState.sprayType
-        if sprayType ~= nil and FieldSprayType ~= nil and sprayType ~= FieldSprayType.NONE and
-            sprayType ~= FieldSprayType.LIME then
-            return false
-        end
-        local fruitType = g_fruitTypeManager:getFruitTypeByIndex(fieldState.fruitTypeIndex)
-        return fruitType == nil or fieldState.growthState == nil or not fruitType:getIsHarvestReady(fieldState.growthState)
-    end,
     -- Where FSDensityMapUtil.updateLimeArea raises the lime level: below its
     -- top, on bare ground, a crop just sown or one cut (or withered), never
     -- a growing or ripe one. A crop that grows on before the job's done
@@ -260,6 +237,9 @@ local function getEligibility(farmId, field, jobDef)
     if fieldState == nil or not fieldState.isValid then
         return false
     end
+    if jobDef.ownFieldAlways then
+        return true
+    end
     if jobDef.recordsPlannedCrop then
         return fieldState.fruitTypeIndex == FruitType.UNKNOWN
     end
@@ -293,6 +273,9 @@ function TCOwnFieldJobs.getDays(field, jobDef, fruitTypeIndex)
     end
     local today = g_currentMission.environment.currentMonotonicDay
     local cap = TCOwnFieldJobs.getLastBookableDay()
+    if jobDef.ownFieldAlways then
+        return { firstDay = today, lastDay = cap, defaultDay = TCOwnFieldJobs.getDefaultDeadline(today, cap) }
+    end
     local firstDay = nil
     for day = math.max(today, workStart), cap do
         if jobGeneration:isDoableOnDay(field, jobDef, day, fruitTypeIndex) then
@@ -587,10 +570,10 @@ end
 local function getOptionsText(farmId, field)
     local options = TCOwnFieldJobs.getOptions(farmId, field)
     if #options == 0 then
-        return string.format("Field %d has no job it can take in the year ahead.", field:getId())
+        return string.format("Field %s has no job it can take in the year ahead.", TCFieldIds.getName(field:getId()))
     end
-    local lines = { string.format("Field %d can have (tcJob own %d <jobType> [crop] [days to the deadline]):",
-        field:getId(), field:getId()) }
+    local lines = { string.format("Field %s can have (tcJob own %s <jobType> [crop] [days to the deadline]):",
+        TCFieldIds.getName(field:getId()), TCFieldIds.getName(field:getId())) }
     for _, option in ipairs(options) do
         if option.crops ~= nil then
             local names = {}
@@ -611,14 +594,14 @@ function TCOwnFieldJobs.registerConsoleCommands()
         description = "Work on your own field: what it can have, or make one (a crop for sow, days to the deadline)",
         hints = { crop = "a crop name, as tcJob own <fieldId> lists for sow" },
         run = function(farmId, args)
-            local fieldId = tonumber(args[1])
+            local fieldId = TCFieldIds.parse(args[1])
             if fieldId == nil then
                 return false
             end
             local field = g_fieldManager:getFieldById(fieldId)
             local fieldProblem = TCOwnFieldJobs.getFieldProblem(farmId, field)
             if fieldProblem ~= nil then
-                return string.format("Field %d can't have a job: %s", fieldId, g_i18n:getText(fieldProblem))
+                return string.format("Field %s can't have a job: %s", TCFieldIds.getName(fieldId), g_i18n:getText(fieldProblem))
             end
             if args[2] == nil then
                 return getOptionsText(farmId, field)
@@ -632,7 +615,7 @@ function TCOwnFieldJobs.registerConsoleCommands()
                 end
             end
             if option == nil then
-                return string.format("Field %d can't have a %s job in the year ahead.\n%s", fieldId, args[2],
+                return string.format("Field %s can't have a %s job in the year ahead.\n%s", TCFieldIds.getName(fieldId), args[2],
                     getOptionsText(farmId, field))
             end
 
@@ -648,7 +631,7 @@ function TCOwnFieldJobs.registerConsoleCommands()
                     end
                 end
                 if fruitTypeName == nil then
-                    return string.format("Which crop? Field %d can be sown with: %s", fieldId,
+                    return string.format("Which crop? Field %s can be sown with: %s", TCFieldIds.getName(fieldId),
                         table.concat(names, ", "))
                 end
                 daysArg = args[4]
@@ -666,7 +649,7 @@ function TCOwnFieldJobs.registerConsoleCommands()
             if job == nil then
                 return string.format("No job made: %s (it can be %s)", g_i18n:getText(problem), formatDays(days))
             end
-            return string.format("Made job %d: %s on field %d, due %s.", job.id, job:getDisplayTitle(), fieldId,
+            return string.format("Made job %d: %s on field %s, due %s.", job.id, job:getDisplayTitle(), TCFieldIds.getName(fieldId),
                 TCCalendar.formatDay(job.deadlineDay))
         end,
     })

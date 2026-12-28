@@ -258,7 +258,7 @@ test("paid before you've asked: the job's outstanding invoice is paid now", func
     assertEquals(world.money[1].moneyType, "tcJobPayout")
     assertEquals(tc.Finances:getYearStats(1).received, 4200)
     assertEquals(world.messages[1].titleKey, "tc_jobNews_paidEarly_title")
-    assertEquals(world.messages[1].args[1], 3, "the job's field")
+    assertEquals(world.messages[1].args[1], "3", "the job's field")
     assertEquals(world.messages[1].args[2], "$money_4200", "what was paid")
 end)
 
@@ -350,5 +350,5 @@ test("tcEvent trigger kettle uses the latest completed job with workers", functi
     world:addJob({ fieldId = 6, completedAt = 30 })
     world:addJob({ workerId = 1, fieldId = 8, completedAt = 20 })
     assertTrue(force(tc, "kettle") ~= nil)
-    assertEquals(world.messages[1].args[2], 8, "the latest job's field")
+    assertEquals(world.messages[1].args[2], "8", "the latest job's field")
 end)

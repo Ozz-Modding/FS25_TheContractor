@@ -297,11 +297,10 @@ function TheContractorCropSpill.showNotification(job)
         return
     end
     local fillTypeIndex = g_fillTypeManager:getFillTypeIndexByName(job.spill.fillTypeName)
-    local field = g_fieldManager:getFieldById(job.fieldId)
     g_currentMission:addIngameNotification(FSBaseMission.INGAME_NOTIFICATION_CRITICAL,
         string.format(g_i18n:getText("tc_spill_notification"),
             g_fillTypeManager:getFillTypeTitleByIndex(fillTypeIndex) or job.spill.fillTypeName,
-            field ~= nil and field:getName() or tostring(job.fieldId),
+            TCFieldIds.getName(job.fieldId),
             g_i18n:formatVolume(job.spill.liters * TheContractorCropSpill.DELIVERY_SHARE, 0),
             job.deliveryStationName or "?"))
 end
@@ -388,8 +387,7 @@ function TheContractorCropSpill:onJobMissed(job, random)
     tc.Claims:addToJobLog(farmId, job.id, { cause = "cropSpill", amount = amount, paid = paid, insured = insured,
         reputationPenalty = 0 })
 
-    local field = g_fieldManager:getFieldById(job.fieldId)
-    local fieldName = field ~= nil and field:getName() or tostring(job.fieldId)
+    local fieldName = TCFieldIds.getName(job.fieldId)
     tc.Inbox:postMessage(farmId, TheContractorCropSpill.MESSAGE_KIND, "tc_spill_claimTitle",
         insured and "tc_spill_claimBodyInsured" or "tc_spill_claimBodyUninsured",
         { fieldName, "$money_" .. amount, "$money_" .. paid }, nil, { jobId = job.id })

@@ -2066,6 +2066,19 @@
 		<text name="tc_letting_problem_buildings" text="Du har byggnader eller annat på marken, så den kan inte arrenderas ut." />
 		<text name="tc_letting_problem_gone" text="Erbjudandet gäller inte längre." />
 		<text name="tc_letting_problem_notLet" text="Den här marken är inte längre utarrenderad." />
+		<text name="tc_fields_mapRecalculate" text="Beräkna om fält" />
+		<text name="tc_fields_problem_noPermission" text="Bara en gårdschef kan göra detta." />
+		<text name="tc_fields_problem_notYours" text="Den här marken hör inte till din gård." />
+		<text name="tc_fields_problem_inUse" text="Något pågår här: ett jobb, ett evenemang eller någon som arbetar. Försök igen när det är över." />
+		<text name="tc_fields_problem_busy" text="Fälten på en annan mark håller på att beräknas om. Försök igen om en stund." />
+		<text name="tc_fields_problem_fieldTasks" text="Spelet har fortfarande arbete som väntar på det här fältet. Försök igen om en stund." />
+		<text name="tc_fields_result_changed" text="Fältet var %s och är nu %s." />
+		<text name="tc_fields_result_new" text="Den här marken har nu ett fält på %s." />
+		<text name="tc_fields_result_same" text="Inget har ändrats: fältet är %s." />
+		<text name="tc_fields_result_none" text="Inget fält hittades på den här marken, så inget har ändrats." />
+		<text name="tc_fields_result_many" text="Den här marken har nu %d fält, %s totalt." />
+		<text name="tc_fields_result_sameMany" text="Inget har ändrats: den här marken har %d fält, %s totalt." />
+		<text name="tc_fields_part" text="Fält %s: %s" />
 		<text name="tc_claims_cause_tampering" text="delar tagna eller byttes medan den var på reparation" />
 		<text name="tc_drivers_customerVehicle" text="%s är en kunds maskin som ska repareras, så AI-hjälpare, AutoDrive, Courseplay och Follow Me kan inte köra den." />
 		<text name="tc_drivers_customerVehicleDialog" text="Detta är en kunds maskin som ska repareras, så AI-hjälpare, AutoDrive, Courseplay och Follow Me kan inte köra den." />
@@ -2413,7 +2426,7 @@
 		<text name="tc_overheads_renewalBodyLoaded" text="Din %s förnyas i %s, år %d. Nästa års pris är %s som betalas årligen (12%% mindre), eller %s per månad. Om du inte svarar förnyas den som den är (%s). Nästa års pris inkluderar en skadebelastning på +%d%% för %d-krav under de senaste 3 åren. Du kan också avbryta den." />
 		<text name="tc_overhead_publicLiability" text="Ansvarsförsäkring" />
 		<text name="tc_overhead_publicLiability_desc" text="Täcker arbetsskador på kunders grödor eller mark, minus en självrisk på %s per skadeanmälan. %s per år plus %s per arbetare, +35%% per skadeanmälan under de senaste 3 åren." />
-		<text name="tc_claims_title" text="Ersättningsanspråk: fält %d" />
+		<text name="tc_claims_title" text="Ersättningsanspråk: fält %s" />
 		<text name="tc_theft_eventName" text="Fordonsstöld" />
 		<text name="tc_theft_stolenTitle" text="Stulen: %s" />
 		<text name="tc_theft_stolenBody" text="Din %s har blivit stulen. Den har anmälts till polisen under brottsreferens %s. Du får återkoppling när polisen har avslutat sina utredningar." />
@@ -2607,10 +2620,10 @@
 		<text name="tc_courtesy_returnedNotice" text="Med tillstånd av %s, insamlad av ditt försäkringsbolag" />
 		<text name="tc_finances_claimsWithPayouts" text="%s (försäkringsbolag betalade %s)" />
 		<text name="tc_finances_receivedWithGoodNews" text="%s (plus %s i återbetalningar)" />
-		<text name="tc_claims_bodyInsured" text="Ägaren till fält %d säger %s %s under %s-arbetet och kräver %s för skadan. Din ansvarsförsäkring täcker det, minus självrisken: %s har debiterats. Kravet registreras hos dig och höjer din premie under de kommande 3 åren. Ryktet sprids också: ditt rykte har fått en törn." />
-		<text name="tc_claims_bodyUninsured" text="Ägaren till fält %d säger %s %s under %s-arbetet och kräver %s för skadan. Du har ingen ansvarsförsäkring, så hela %s har debiterats. Ryktet sprids också: ditt rykte har fått en törn." />
-		<text name="tc_claims_noticeInsured" text="Ersättningskrav för fält %d: %s självrisk betalad av dig, resten av ditt försäkringsbolag." />
-		<text name="tc_claims_noticeUninsured" text="Ersättningskrav för fält %d: %s betald i sin helhet, oförsäkrad." />
+		<text name="tc_claims_bodyInsured" text="Ägaren till fält %s säger %s %s under %s-arbetet och kräver %s för skadan. Din ansvarsförsäkring täcker det, minus självrisken: %s har debiterats. Kravet registreras hos dig och höjer din premie under de kommande 3 åren. Ryktet sprids också: ditt rykte har fått en törn." />
+		<text name="tc_claims_bodyUninsured" text="Ägaren till fält %s säger %s %s under %s-arbetet och kräver %s för skadan. Du har ingen ansvarsförsäkring, så hela %s har debiterats. Ryktet sprids också: ditt rykte har fått en törn." />
+		<text name="tc_claims_noticeInsured" text="Ersättningskrav för fält %s: %s självrisk betalad av dig, resten av ditt försäkringsbolag." />
+		<text name="tc_claims_noticeUninsured" text="Ersättningskrav för fält %s: %s betald i sin helhet, oförsäkrad." />
 		<text name="tc_claims_cause_ruts" text="lämnade djupa spår över fältet" />
 		<text name="tc_claims_cause_compaction" text="bearbetade fältet för blött och packade jorden" />
 		<text name="tc_claims_cause_boundary" text="skadade häcken och staketet längs gränsen" />
@@ -3058,7 +3071,9 @@
 		<text name="tc_help_planning_5_title" text="Förfallodatum" />
 		<text name="tc_help_planning_5" text="Ett jobb som inte är klart vid slutet av dess förfallodag misslyckas. Se Kvalitet, lön och misslyckade jobb. Att ändra dagarna per månad behåller varje jobbs datum: ett jobb som förfaller i oktober förfaller fortfarande i oktober." />
 		<text name="tc_help_planning_6_title" text="Dina egna fält" />
-		<text name="tc_help_planning_6" text="Nytt jobb sätter din egen personal och dina maskiner i arbete på ett av dina egna fält. Välj fältet, arbetet (allt det kan få under det kommande året: sådd under grödans månader, skörd av en gröda som fortfarande växer från när den borde vara mogen), grödan att så, tidigaste start och när det ska vara klart. Det tilldelas som vilket annat jobb som helst, men ingen betalar och ingen blir besviken: inget rykte, ingen kund och ingen kvalitetspoäng, och inget går förlorat om det inte blir klart i tid. Arbetslaget kommer fram och tillbaka snabbare, och arbetarna lär sig ändå. Vid skörd väljer du vilken av dina silor grödan ska till (dina egna står före delade). Ett inhyrt arbetslag tippar den där; när den är full går den till din nästa silo med plats och du får besked, och arbetslaget stannar först när alla är fulla. Inget görs med fältet först: ett jobb med strängvändare eller balpress kräver att strängen redan ligger där. Plöjning och kultivering går när som helst, även ner i en mogen gröda, och gödsling eller kalkning tills fältet är fullt, men gödsel tar inte på en mogen gröda och kalk inte på en växande. Avbryt jobb tar bort ett som inte är tilldelat än (Hantera jobb, när det också kan läggas ut)." />
+		<text name="tc_help_planning_6" text="Nytt jobb sätter din egen personal och dina maskiner i arbete på ett av dina egna fält. Välj fältet, arbetet (allt det kan få under det kommande året: sådd under grödans månader, skörd av en gröda som fortfarande växer från när den borde vara mogen), grödan att så, tidigaste start och när det ska vara klart. Det tilldelas som vilket annat jobb som helst, men ingen betalar och ingen blir besviken: inget rykte, ingen kund och ingen kvalitetspoäng, och inget går förlorat om det inte blir klart i tid. Arbetslaget kommer fram och tillbaka snabbare, och arbetarna lär sig ändå. Vid skörd väljer du vilken av dina silor grödan ska till (dina egna står före delade). Ett inhyrt arbetslag tippar den där; när den är full går den till din nästa silo med plats och du får besked, och arbetslaget stannar först när alla är fulla. Inget görs med fältet först: ett jobb med strängvändare eller balpress kräver att strängen redan ligger där. Plöjning, kultivering och gödsling går när som helst, även på redan bearbetad jord, och kalkning tills fältet är fullt, men gödsel tar inte på en mogen gröda och kalk inte på en växande. Avbryt jobb tar bort ett som inte är tilldelat än (Hantera jobb, när det också kan läggas ut)." />
+		<text name="tc_help_planning_fields_title" text="Ändra ett fält" />
+		<text name="tc_help_planning_fields" text="Om du gör ett fält på din egen mark större eller mindre, eller plöjer ett nytt, vet jobben inte om det förrän du säger till. Välj marken på kartan i spelet och sedan Beräkna om fält: marken läses av igen och fältet får den form det har nu, så att storleken, jobben och deras framsteg stämmer. Det fungerar även på mark du arrenderar eller arrenderar ut, men inte medan det finns ett jobb där. Har marken mer än ett åtskilt stycke fält är varje stycke ett fält med egna jobb: dela fält 12 så förblir den största delen 12 och den andra blir 12b." />
 		<text name="tc_help_planning_7_title" text="Lägga ut arbete till andra företag" />
 		<text name="tc_help_planning_7" text="I flerspelarläge kan ett jobb på ditt eget fält i stället läggas ut till de andra företagen: välj det när du skapar jobbet, eller använd Lägg ut jobb på ett som inte är tilldelat. Ett pris föreslås utifrån vad arbetet är värt, och du kan begära mindre eller mer i steg om 10 %. Alla andra företag får erbjudandet i sin inkorg, att tacka ja eller nej till utan prutning, och det första som tackar ja gör det. När det är klart fakturerar de dig, och en månad senare dras pengarna från ditt konto, oavsett ditt saldo. Om de missar tidsfristen är inget skyldigt. Om ingen tar det (alla tackar nej, eller ingen har tagit det före middag på tidsfristens dag) får du besked och det blir ditt att göra igen. Dra tillbaka jobbet tar tillbaka ett som ingen har tackat ja till. Att ta ett annat företags utlagda jobb ger betalt och rykte som vilket jobb som helst, men deras fält och gröda är deras: inget läggs ut eller städas upp, och ett inhyrt arbetslag kör skörden till deras silor. När det har tagits kan du avbeställa det tills de har gjort 5 procent, och betalar då för det utförda arbetet och en fjärdedel av resten; därefter är du bunden. Företaget som gör det kan lämna tillbaka det när som helst: de betalar dig 15 procent av priset, förlorar rykte som om de hade missat det och får inget för det utförda arbetet. Hur som helst blir det ditt att göra igen." />
 		<text name="tc_help_allocating_title" text="Tilldela en arbetsstyrka" />

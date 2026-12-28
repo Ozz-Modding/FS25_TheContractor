@@ -2066,6 +2066,19 @@
 		<text name="tc_letting_problem_buildings" text="Du har bygninger eller andre ting på denne jord, så den kan ikke lejes ud." />
 		<text name="tc_letting_problem_gone" text="Tilbuddet gælder ikke længere." />
 		<text name="tc_letting_problem_notLet" text="Denne jord er ikke længere lejet ud." />
+		<text name="tc_fields_mapRecalculate" text="Genberegn marker" />
+		<text name="tc_fields_problem_noPermission" text="Kun en gårdbestyrer kan gøre dette." />
+		<text name="tc_fields_problem_notYours" text="Denne jord hører ikke til din gård." />
+		<text name="tc_fields_problem_inUse" text="Der foregår noget her: et job, en begivenhed eller nogen, der arbejder. Prøv igen, når det er slut." />
+		<text name="tc_fields_problem_busy" text="Markerne på et andet stykke jord bliver genberegnet. Prøv igen om et øjeblik." />
+		<text name="tc_fields_problem_fieldTasks" text="Spillet har stadig arbejde, der venter på denne mark. Prøv igen om et øjeblik." />
+		<text name="tc_fields_result_changed" text="Marken var %s og er nu %s." />
+		<text name="tc_fields_result_new" text="Denne jord har nu en mark på %s." />
+		<text name="tc_fields_result_same" text="Intet er ændret: marken er %s." />
+		<text name="tc_fields_result_none" text="Der blev ikke fundet nogen mark på denne jord, så intet er ændret." />
+		<text name="tc_fields_result_many" text="Denne jord har nu %d marker, %s i alt." />
+		<text name="tc_fields_result_sameMany" text="Intet er ændret: denne jord har %d marker, %s i alt." />
+		<text name="tc_fields_part" text="Mark %s: %s" />
 		<text name="tc_claims_cause_tampering" text="Dele taget eller udskiftet, mens den var til reparation" />
 		<text name="tc_drivers_customerVehicle" text="%s er en kundes maskine, der er til reparation, så AI-hjælpere, AutoDrive, Courseplay og Follow Me kan ikke køre den." />
 		<text name="tc_drivers_customerVehicleDialog" text="Dette er en kundes maskine, der er til reparation, så AI-hjælpere, AutoDrive, Courseplay og Follow Me kan ikke køre den." />
@@ -2413,7 +2426,7 @@
 		<text name="tc_overheads_renewalBodyLoaded" text="Din %s fornyes i %s, år %d. Næste års pris er %s, der betales årligt (12%% mindre) eller %s om måneden. Hvis du ikke svarer, fornyes den som den er (%s). Næste års pris inkluderer en kravbelastning på +%d%% for %d krav i de sidste 3 år. Du kan også annullere den." />
 		<text name="tc_overhead_publicLiability" text="Ansvarsforsikring" />
 		<text name="tc_overhead_publicLiability_desc" text="Dækker arbejdsskader på kunders afgrøder eller jord, minus en selvrisiko på %s pr. skade. %s om året plus %s pr. medarbejder, +35%% pr. skade i de sidste 3 år." />
-		<text name="tc_claims_title" text="Erstatningskrav: felt %d" />
+		<text name="tc_claims_title" text="Erstatningskrav: felt %s" />
 		<text name="tc_theft_eventName" text="Køretøjstyveri" />
 		<text name="tc_theft_stolenTitle" text="Stjålet: %s" />
 		<text name="tc_theft_stolenBody" text="Din %s er blevet stjålet. Den er blevet anmeldt til politiet under kriminalitetsreference %s. Du hører tilbage, når politiet er færdige med deres undersøgelser." />
@@ -2607,10 +2620,10 @@
 		<text name="tc_courtesy_returnedNotice" text="Udlånt af %s af dit forsikringsselskab" />
 		<text name="tc_finances_claimsWithPayouts" text="%s (forsikringsselskaber betalte %s)" />
 		<text name="tc_finances_receivedWithGoodNews" text="%s (plus %s i refusioner)" />
-		<text name="tc_claims_bodyInsured" text="Ejeren af mark %d siger %s %s under %s arbejdet og kræver %s for skaden. Din ansvarsforsikring dækker det, minus selvrisikoen: %s er blevet opkrævet. Kravet bliver registreret i din journal og vil hæve din præmie i de næste 3 år. Rygtet spreder sig også: dit omdømme har fået et knæk." />
-		<text name="tc_claims_bodyUninsured" text="Ejeren af mark %d siger %s %s under %s arbejdet og kræver %s for skaden. Du har ikke en ansvarsforsikring, så hele %s er blevet opkrævet. Rygtet går også: dit omdømme har lidt et knæk." />
-		<text name="tc_claims_noticeInsured" text="Erstatningskrav på mark %d: %s selvrisiko betalt af dig, resten af dit forsikringsselskab." />
-		<text name="tc_claims_noticeUninsured" text="Erstatningskrav på mark %d: %s betalt fuldt ud, uforsikret." />
+		<text name="tc_claims_bodyInsured" text="Ejeren af mark %s siger %s %s under %s arbejdet og kræver %s for skaden. Din ansvarsforsikring dækker det, minus selvrisikoen: %s er blevet opkrævet. Kravet bliver registreret i din journal og vil hæve din præmie i de næste 3 år. Rygtet spreder sig også: dit omdømme har fået et knæk." />
+		<text name="tc_claims_bodyUninsured" text="Ejeren af mark %s siger %s %s under %s arbejdet og kræver %s for skaden. Du har ikke en ansvarsforsikring, så hele %s er blevet opkrævet. Rygtet går også: dit omdømme har lidt et knæk." />
+		<text name="tc_claims_noticeInsured" text="Erstatningskrav på mark %s: %s selvrisiko betalt af dig, resten af dit forsikringsselskab." />
+		<text name="tc_claims_noticeUninsured" text="Erstatningskrav på mark %s: %s betalt fuldt ud, uforsikret." />
 		<text name="tc_claims_cause_ruts" text="efterlod dybe hjulspor på tværs af marken" />
 		<text name="tc_claims_cause_compaction" text="bearbejdede marken for våd og komprimerede jorden" />
 		<text name="tc_claims_cause_boundary" text="beskadigede hækken og hegnet langs skellet" />
@@ -3058,7 +3071,9 @@
 		<text name="tc_help_planning_5_title" text="Forfaldsdatoer" />
 		<text name="tc_help_planning_5" text="Et job, der ikke er færdigt ved udgangen af dets forfaldsdato, mislykkes. Se Kvalitet, løn og mislykkede job. Ændring af dagene pr. måned bevarer datoen for hvert job: et job, der forfalder i oktober, forfalder stadig i oktober." />
 		<text name="tc_help_planning_6_title" text="Dine egne marker" />
-		<text name="tc_help_planning_6" text="Nyt job sætter dine egne medarbejdere og maskiner i gang på en af dine egne marker. Vælg marken, arbejdet (alt, hvad den kan få inden for det næste år: såning i afgrødens måneder, høst af en afgrøde, der stadig vokser, fra når den burde være klar), afgrøden til såning, hvornår det tidligst kan begynde, og hvornår det skal være færdigt. Det tildeles som ethvert andet job, men ingen betaler, og ingen bliver skuffet: intet omdømme, ingen kunde og ingen kvalitetsscore, og intet tabt, hvis det ikke bliver gjort i tide. Holdet kommer hurtigere frem og tilbage, og arbejderne lærer stadig af det. Ved høst vælger du, hvilken af dine siloer afgrøden skal i (dine egne står før de delte). Et hyret mandskab tømmer den der; når den er fuld, kommer den i din næste silo med plads, og du får besked, og mandskabet stopper først, når alle er fulde. Der gøres intet ved marken først: et job med vender eller ballepresser kræver, at skåret allerede ligger der. Pløjning og kultivering kan udføres når som helst, også ned i en moden afgrøde, og gødskning eller kalkning indtil marken er fyldt op, men gødning virker ikke på en moden afgrøde og kalk ikke på en voksende. Annuller job fjerner et, der endnu ikke er tildelt (Administrer job, når det også kan udbydes)." />
+		<text name="tc_help_planning_6" text="Nyt job sætter dine egne medarbejdere og maskiner i gang på en af dine egne marker. Vælg marken, arbejdet (alt, hvad den kan få inden for det næste år: såning i afgrødens måneder, høst af en afgrøde, der stadig vokser, fra når den burde være klar), afgrøden til såning, hvornår det tidligst kan begynde, og hvornår det skal være færdigt. Det tildeles som ethvert andet job, men ingen betaler, og ingen bliver skuffet: intet omdømme, ingen kunde og ingen kvalitetsscore, og intet tabt, hvis det ikke bliver gjort i tide. Holdet kommer hurtigere frem og tilbage, og arbejderne lærer stadig af det. Ved høst vælger du, hvilken af dine siloer afgrøden skal i (dine egne står før de delte). Et hyret mandskab tømmer den der; når den er fuld, kommer den i din næste silo med plads, og du får besked, og mandskabet stopper først, når alle er fulde. Der gøres intet ved marken først: et job med vender eller ballepresser kræver, at skåret allerede ligger der. Pløjning, kultivering og gødskning kan udføres når som helst, også på jord, der allerede er bearbejdet, og kalkning indtil marken er fyldt op, men gødning virker ikke på en moden afgrøde og kalk ikke på en voksende. Annuller job fjerner et, der endnu ikke er tildelt (Administrer job, når det også kan udbydes)." />
+		<text name="tc_help_planning_fields_title" text="Ændring af en mark" />
+		<text name="tc_help_planning_fields" text="Hvis du gør en mark på din egen jord større eller mindre, eller pløjer en ny, ved jobbene det ikke, før du siger til. Vælg jorden på kortet i spillet og derefter Genberegn marker: jorden læses igen, og marken får den form, den har nu, så dens størrelse, job og fremskridt passer. Det virker også på jord, du lejer eller lejer ud, men ikke mens der er et job på den. Har jorden mere end ét adskilt stykke mark, er hvert stykke en mark med sine egne job: del mark 12, og den største del forbliver 12, mens den anden bliver 12b." />
 		<text name="tc_help_planning_7_title" text="Udbyd arbejde til andre virksomheder" />
 		<text name="tc_help_planning_7" text="I multiplayer kan et job på din egen mark i stedet udbydes til de andre virksomheder: vælg det, når du opretter jobbet, eller brug Udbyd job på et, der ikke er tildelt. Der foreslås en pris ud fra, hvad arbejdet er værd, og du kan bede om mindre eller mere i trin på 10 %. Alle andre virksomheder får tilbuddet i deres indbakke til at acceptere eller afvise uden forhandling, og den første, der accepterer, gør det. Når det er færdigt, fakturerer de dig, og en måned senere trækkes pengene fra din konto, uanset din saldo. Hvis de overskrider fristen, skyldes der intet. Hvis ingen tager det (alle afviser, eller ingen har taget det inden middag på fristens dag), får du besked, og det er dit at gøre igen. Træk udbud tilbage tager et tilbage, som ingen har accepteret. At påtage sig en anden virksomheds udbudte job betaler og giver omdømme som ethvert job, men deres mark og afgrøde er deres: intet lægges ud eller ryddes op, og et hyret mandskab kører høsten til deres siloer. Når det er taget, kan du aflyse det, indtil de har udført 5 procent, og betale for det udførte arbejde og en fjerdedel af resten; derefter er du bundet. Virksomheden, der udfører det, kan give det tilbage når som helst: de betaler dig 15 procent af prisen, mister omdømme, som om de havde misset det, og får intet for det udførte arbejde. Uanset hvad er det dit at gøre igen." />
 		<text name="tc_help_allocating_title" text="Tildeling af et hold" />

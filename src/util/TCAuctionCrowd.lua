@@ -806,6 +806,8 @@ function TCAuctionCrowd.getFieldPolygon(field)
         local x, _, z = getWorldTranslation(node)
         table.insert(polygon, { x = x, z = z })
     end
+    -- 265: the edges that are slits out to holes.
+    polygon.slits = field.tcSlits
     return polygon
 end
 
@@ -1091,7 +1093,7 @@ function TCAuctionCrowd.registerConsoleCommands()
             if string.lower(args[1]) == "off" then
                 return TCAuctionCrowd.stop() and "Crowd removed." or "There's no crowd up."
             end
-            local fieldId = tonumber(args[1])
+            local fieldId = TCFieldIds.parse(args[1])
             local people = tonumber(args[2] or TCAuctionCrowd.DEFAULT_PEOPLE)
             local laneGap = args[3] ~= nil and tonumber(args[3]) or nil
             if fieldId == nil or people == nil or people < 1 or (args[3] ~= nil and (laneGap == nil or laneGap < 3)) then

@@ -1087,8 +1087,7 @@ function TheContractorYardBales:onAsked(incident)
     local args = { "$l10n_tc_yardBales_fill_" .. data.fillTypeName, data.baleCount, "$volume_" .. yard.liters }
     local titleKey, bodyKey = "tc_yardBales_offerTitle", "tc_yardBales_offerBody"
     if Y.isFieldDrop(yard) then
-        local field = g_fieldManager:getFieldById(job.fieldId)
-        table.insert(args, field ~= nil and field:getName() or tostring(job.fieldId))
+        table.insert(args, TCFieldIds.getName(job.fieldId))
         titleKey, bodyKey = "tc_yardBales_advertTitle", "tc_yardBales_fieldAdvertBody"
     elseif yard.advert then
         titleKey, bodyKey = "tc_yardBales_advertTitle", "tc_yardBales_advertBody"

@@ -277,7 +277,7 @@ function TCJobReport.collect(farmId, jobType)
         table.insert(data.fields, row)
         data.verdictCounts[row.verdict] = (data.verdictCounts[row.verdict] or 0) + 1
     end
-    table.sort(data.fields, function(a, b) return a.fieldId < b.fieldId end)
+    table.sort(data.fields, function(a, b) return TCFieldIds.isBefore(a.fieldId, b.fieldId) end)
 
     data.mods = {}
     if g_modManager ~= nil and g_modManager.getActiveMods ~= nil then
@@ -373,7 +373,7 @@ function TCJobReport.format(data)
         add("  none")
     end
     for _, job in ipairs(data.liveJobs) do
-        add("  live: job %d %s on field %s, %s, due %s", job.id, job.jobType, tostring(job.fieldId), job.state,
+        add("  live: job %d %s on field %s, %s, due %s", job.id, job.jobType, TCFieldIds.getName(job.fieldId), job.state,
             dayText(job.deadlineDay))
     end
     add("")
@@ -401,8 +401,8 @@ function TCJobReport.format(data)
     add("Verdicts: %s", table.concat(verdicts, ", "))
     add("(field, farmland, ha, owner, customer, crop, growth state now > next month, ready now, withered: verdict)")
     for _, row in ipairs(data.fields) do
-        local text = string.format("  field %d, farmland %s, %.2f ha, owner %s, customer %s, %s, %s > %s, ready %s, withered %s: %s",
-            row.fieldId, tostring(row.farmlandId), row.areaHa or 0, tostring(row.owner), tostring(row.customerId),
+        local text = string.format("  field %s, farmland %s, %.2f ha, owner %s, customer %s, %s, %s > %s, ready %s, withered %s: %s",
+            TCFieldIds.getName(row.fieldId), tostring(row.farmlandId), row.areaHa or 0, tostring(row.owner), tostring(row.customerId),
             row.crop or (row.isValid and "no crop" or "invalid state"), tostring(row.growthState),
             tostring(row.nextGrowthState), flag(row.readyNow), flag(row.withered),
             TCJobReport.VERDICT_TEXTS[row.verdict] or row.verdict)

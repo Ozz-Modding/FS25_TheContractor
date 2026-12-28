@@ -63,8 +63,7 @@ function TCWatchdogInterventionEvent.showNotification(farmId, typeLabel, fieldId
         return
     end
 
-    local field = g_fieldManager:getFieldById(fieldId)
-    local fieldLabel = field ~= nil and field:getName() or tostring(fieldId)
+    local fieldLabel = TCFieldIds.getName(fieldId)
 
     local textKey = TCWatchdogInterventionEvent.TEXT_KEYS[notice]
     if textKey == nil then

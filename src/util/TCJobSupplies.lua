@@ -900,7 +900,7 @@ local function isOnJobFarmland(job, vehicle)
         return false
     end
     local x, _, z = getWorldTranslation(vehicle.rootNode)
-    return g_farmlandManager:getFarmlandIdAtWorldPosition(x, z) == farmland.id
+    return TCFieldIds.isOnFieldsLand(field, x, z)
 end
 
 -- A hired worker's job: on hold and not out working -> try setting off

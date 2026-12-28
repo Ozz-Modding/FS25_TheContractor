@@ -2066,6 +2066,19 @@
 		<text name="tc_letting_problem_buildings" text="Sinulla on tällä maalla rakennuksia tai muita kohteita, joten sitä ei voi antaa vuokralle." />
 		<text name="tc_letting_problem_gone" text="Tarjous ei ole enää voimassa." />
 		<text name="tc_letting_problem_notLet" text="Tämä maa ei ole enää vuokralla." />
+		<text name="tc_fields_mapRecalculate" text="Laske pellot uudelleen" />
+		<text name="tc_fields_problem_noPermission" text="Vain tilanhoitaja voi tehdä tämän." />
+		<text name="tc_fields_problem_notYours" text="Tämä maa ei kuulu tilallesi." />
+		<text name="tc_fields_problem_inUse" text="Täällä on jotain meneillään: työ, tapahtuma tai joku töissä. Yritä uudelleen, kun se on ohi." />
+		<text name="tc_fields_problem_busy" text="Toisen maan peltoja lasketaan parhaillaan uudelleen. Yritä hetken päästä uudelleen." />
+		<text name="tc_fields_problem_fieldTasks" text="Pelillä on vielä tälle pellolle odottavia töitä. Yritä hetken päästä uudelleen." />
+		<text name="tc_fields_result_changed" text="Pelto oli %s ja on nyt %s." />
+		<text name="tc_fields_result_new" text="Tällä maalla on nyt pelto, jonka koko on %s." />
+		<text name="tc_fields_result_same" text="Mikään ei muuttunut: pelto on %s." />
+		<text name="tc_fields_result_none" text="Tältä maalta ei löytynyt peltoa, joten mikään ei muuttunut." />
+		<text name="tc_fields_result_many" text="Tällä maalla on nyt %d peltoa, yhteensä %s." />
+		<text name="tc_fields_result_sameMany" text="Mikään ei muuttunut: tällä maalla on %d peltoa, yhteensä %s." />
+		<text name="tc_fields_part" text="Pelto %s: %s" />
 		<text name="tc_claims_cause_tampering" text="Osia otettu tai vaihdettu korjauksen aikana" />
 		<text name="tc_drivers_customerVehicle" text="%s on asiakkaan kone korjattavana, joten tekoälyavustajat, AutoDrive, Courseplay ja Follow Me eivät voi ajaa sitä." />
 		<text name="tc_drivers_customerVehicleDialog" text="Tämä on asiakkaan kone korjattavana, joten tekoälyavustajat, AutoDrive, Courseplay ja Follow Me eivät voi ajaa sitä." />
@@ -2413,7 +2426,7 @@
 		<text name="tc_overheads_renewalBodyLoaded" text="Vakuutuksesi %s uusitaan kuussa %s vuonna %d. Ensi vuoden vuosimaksu on %s (12%% edullisempi) tai kuukausimaksu %s. Ilman vastausta sopimus jatkuu nykyisellään (%s). Ensi vuoden hintaan sisältyy +%d%% korotus, koska viimeisten kolmen vuoden aikana on tehty %d vahinkoilmoitusta. Voit myös irtisanoa sopimuksen." />
 		<text name="tc_overhead_publicLiability" text="Vastuuvakuutus" />
 		<text name="tc_overhead_publicLiability_desc" text="Kattaa asiakkaiden sadoille tai maalle aiheutuneet työvahingot, vähennettynä %s-omavastuulla vahinkoa kohden. %s vuodessa plus %s työntekijää kohden, +35%% vahinkoa kohden viimeisen 3 vuoden aikana." />
-		<text name="tc_claims_title" text="Korvausvaatimus: pelto %d" />
+		<text name="tc_claims_title" text="Korvausvaatimus: pelto %s" />
 		<text name="tc_theft_eventName" text="Ajoneuvovarkaus" />
 		<text name="tc_theft_stolenTitle" text="Varastettu: %s" />
 		<text name="tc_theft_stolenBody" text="%s-laitteesi on varastettu. Se on ilmoitettu poliisille rikosviitteellä %s. Saat vastauksen, kun poliisi on saanut tutkintansa päätökseen." />
@@ -2607,10 +2620,10 @@
 		<text name="tc_courtesy_returnedNotice" text="Vakuutusyhtiösi keräämä hyvitys %s" />
 		<text name="tc_finances_claimsWithPayouts" text="%s (vakuutusyhtiöt maksoivat %s)" />
 		<text name="tc_finances_receivedWithGoodNews" text="%s (plus %s hyvityksinä)" />
-		<text name="tc_claims_bodyInsured" text="Pellon %d omistaja sanoo %s %s työn %s aikana ja vaatii %s korvausta vahingoista. Vastuuvakuutuksesi kattaa sen, vähennettynä omavastuulla: %s on veloitettu. Korvausvaatimus kirjataan rekisteriisi ja se nostaa vakuutusmaksuasi seuraavien kolmen vuoden ajan. Sana leviää myös: maineesi on kärsinyt." />
-		<text name="tc_claims_bodyUninsured" text="Pellon %d omistaja sanoo %s %s työn %s aikana ja vaatii %s korvausta vahingoista. Sinulla ei ole vastuuvakuutusta, joten koko %s on veloitettu. Sana leviää myös: maineesi on kärsinyt." />
-		<text name="tc_claims_noticeInsured" text="Korvausvaatimus pellolla %d: %s omavastuu maksettu sinä, loput vakuutuksenantajasi." />
-		<text name="tc_claims_noticeUninsured" text="Korvausvaatimus pellolla %d: %s maksettu kokonaan, vakuuttamaton." />
+		<text name="tc_claims_bodyInsured" text="Pellon %s omistaja sanoo %s %s työn %s aikana ja vaatii %s korvausta vahingoista. Vastuuvakuutuksesi kattaa sen, vähennettynä omavastuulla: %s on veloitettu. Korvausvaatimus kirjataan rekisteriisi ja se nostaa vakuutusmaksuasi seuraavien kolmen vuoden ajan. Sana leviää myös: maineesi on kärsinyt." />
+		<text name="tc_claims_bodyUninsured" text="Pellon %s omistaja sanoo %s %s työn %s aikana ja vaatii %s korvausta vahingoista. Sinulla ei ole vastuuvakuutusta, joten koko %s on veloitettu. Sana leviää myös: maineesi on kärsinyt." />
+		<text name="tc_claims_noticeInsured" text="Korvausvaatimus pellolla %s: %s omavastuu maksettu sinä, loput vakuutuksenantajasi." />
+		<text name="tc_claims_noticeUninsured" text="Korvausvaatimus pellolla %s: %s maksettu kokonaan, vakuuttamaton." />
 		<text name="tc_claims_cause_ruts" text="jätti syviä uria peltoon" />
 		<text name="tc_claims_cause_compaction" text="muokkasi peltoa liian märkänä ja tiivisti maaperää" />
 		<text name="tc_claims_cause_boundary" text="vaurioitti pensasaitaa ja aitaa reunalla" />
@@ -3058,7 +3071,9 @@
 		<text name="tc_help_planning_5_title" text="Eräpäivät" />
 		<text name="tc_help_planning_5" text="Työ, jota ei ole valmis eräpäivän loppuun mennessä, epäonnistuu. Katso Laatu, palkka ja epäonnistuneet työt. Päivien muuttaminen kuukaudessa säilyttää jokaisen työn päivämäärän: lokakuussa erääntyvä työ on edelleen erääntymässä lokakuussa." />
 		<text name="tc_help_planning_6_title" text="Omat peltosi" />
-		<text name="tc_help_planning_6" text="Uusi työ laittaa oman henkilökuntasi ja koneesi töihin jollekin omista pelloistasi. Valitse pelto, työ (mikä tahansa, jonka se voi saada seuraavan vuoden aikana: kylvö kasvin kuukausina, vielä kasvavan kasvin sadonkorjuu siitä alkaen, kun sen pitäisi olla valmis), kylvettävä kasvi, aikaisin aloitus ja määräaika. Se kohdennetaan kuten mikä tahansa työ, mutta kukaan ei maksa eikä ketään petetä: ei mainetta, ei asiakasta eikä laatupisteitä, eikä mitään menetetä, jos sitä ei tehdä ajoissa. Työryhmä pääsee perille ja takaisin nopeammin, ja työntekijät oppivat silti. Puinnissa valitset, mihin siiloistasi sato menee (omat näkyvät ennen yhteisiä). Palkattu työryhmä kippaa sen sinne; kun se on täynnä, sato menee seuraavaan siiloosi, jossa on tilaa, ja saat ilmoituksen. Työryhmä pysähtyy vasta, kun kaikki ovat täynnä. Peltoa ei valmistella ensin: pöyhintä- tai paalaustyö tarvitsee karhon valmiiksi pellolle. Kyntää ja kultivoida voi milloin tahansa, myös kypsän kasvuston, ja lannoittaa tai kalkita, kunnes pelto on täynnä, mutta lannoite ei tartu kypsään kasvustoon eikä kalkki kasvavaan. Peruuta työ poistaa työn, jota ei ole vielä kohdennettu (Hallitse työtä, jos sen voisi myös tarjota)." />
+		<text name="tc_help_planning_6" text="Uusi työ laittaa oman henkilökuntasi ja koneesi töihin jollekin omista pelloistasi. Valitse pelto, työ (mikä tahansa, jonka se voi saada seuraavan vuoden aikana: kylvö kasvin kuukausina, vielä kasvavan kasvin sadonkorjuu siitä alkaen, kun sen pitäisi olla valmis), kylvettävä kasvi, aikaisin aloitus ja määräaika. Se kohdennetaan kuten mikä tahansa työ, mutta kukaan ei maksa eikä ketään petetä: ei mainetta, ei asiakasta eikä laatupisteitä, eikä mitään menetetä, jos sitä ei tehdä ajoissa. Työryhmä pääsee perille ja takaisin nopeammin, ja työntekijät oppivat silti. Puinnissa valitset, mihin siiloistasi sato menee (omat näkyvät ennen yhteisiä). Palkattu työryhmä kippaa sen sinne; kun se on täynnä, sato menee seuraavaan siiloosi, jossa on tilaa, ja saat ilmoituksen. Työryhmä pysähtyy vasta, kun kaikki ovat täynnä. Peltoa ei valmistella ensin: pöyhintä- tai paalaustyö tarvitsee karhon valmiiksi pellolle. Kyntää, kultivoida ja lannoittaa voi milloin tahansa, myös jo muokatulla maalla, ja kalkita, kunnes pelto on täynnä, mutta lannoite ei tartu kypsään kasvustoon eikä kalkki kasvavaan. Peruuta työ poistaa työn, jota ei ole vielä kohdennettu (Hallitse työtä, jos sen voisi myös tarjota)." />
+		<text name="tc_help_planning_fields_title" text="Pellon muuttaminen" />
+		<text name="tc_help_planning_fields" text="Jos suurennat tai pienennät peltoa omalla maallasi tai kynnät uuden, työt eivät tiedä siitä ennen kuin kerrot. Valitse maa pelin kartalta ja sitten Laske pellot uudelleen: maa luetaan uudelleen ja pelto saa nykyisen muotonsa, joten sen koko, työt ja niiden edistyminen pitävät paikkansa. Tämä toimii myös vuokraamallasi tai vuokralle antamallasi maalla, mutta ei silloin, kun siellä on työ. Jos maalla on useampi erillinen peltolohko, jokainen on oma peltonsa omine töineen: jos jaat pellon 12, suurin osa pysyy peltona 12 ja toisesta tulee 12b." />
 		<text name="tc_help_planning_7_title" text="Töiden tarjoaminen muille yrityksille" />
 		<text name="tc_help_planning_7" text="Moninpelissä oman pellon työn voi tarjota muille yrityksille: valitse se työtä luodessa tai käytä Tarjoa työ -toimintoa työlle, jota ei ole kohdennettu. Hinta ehdotetaan työn arvon mukaan, ja voit pyytää vähemmän tai enemmän 10 prosentin portain. Jokainen muu yritys saa tarjouksen Saapuneet-kansioonsa hyväksyttäväksi tai hylättäväksi ilman tinkimistä, ja ensimmäinen hyväksyjä tekee työn. Kun työ on valmis, se laskuttaa sinua, ja kuukautta myöhemmin rahat veloitetaan tililtäsi saldostasi riippumatta. Jos se ylittää määräajan, mitään ei ole maksettavaa. Jos kukaan ei ota työtä (kaikki kieltäytyvät, tai kukaan ei ole ottanut sitä määräpäivän puoleenpäivään mennessä), saat tiedon ja työ palaa sinulle. Peru tarjous ottaa takaisin tarjouksen, jota kukaan ei ole hyväksynyt. Toisen yrityksen tarjoaman työn ottaminen tuo rahaa ja mainetta kuten mikä tahansa työ, mutta pelto ja sato ovat heidän: mitään ei tuoda tai siivota, ja palkattu työryhmä ajaa sadon heidän siiloihinsa. Kun työ on otettu vastaan, voit perua sen, kunnes siitä on tehty 5 prosenttia, ja maksat tehdystä työstä sekä neljänneksen loppuosasta; sen jälkeen olet sitoutunut. Työn tekevä yritys voi palauttaa sen milloin tahansa: se maksaa sinulle 15 prosenttia hinnasta, menettää mainetta kuin olisi myöhästynyt ja jää ilman maksua tehdystä työstä. Kummassakin tapauksessa työ palaa sinulle." />
 		<text name="tc_help_allocating_title" text="Työryhmän allokointi" />

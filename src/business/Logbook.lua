@@ -2080,7 +2080,7 @@ function TheContractorLogbook.formatJobEntryText(entry)
     local lines = {}
     local margin = TheContractorLogbook.getMargin(entry)
     table.insert(lines, string.format("Job %d: %s, %s, %s on %s", entry.jobId, entry.title or "?",
-        entry.location or ("field " .. tostring(entry.fieldId)), entry.outcome, TCCalendar.formatDay(entry.day)))
+        entry.location or ("field " .. TCFieldIds.getName(entry.fieldId)), entry.outcome, TCCalendar.formatDay(entry.day)))
 
     local crew = {}
     for _, member in ipairs(entry.crew) do
@@ -2154,8 +2154,8 @@ function TheContractorLogbook.registerConsoleCommands()
             local lines = { "Last jobs in the logbook (newest first):" }
             for i = 1, math.min(10, #entries) do
                 local entry = entries[i]
-                table.insert(lines, string.format("  #%d %s, field %d, %s, %s, margin %s", entry.jobId,
-                    entry.title or "?", entry.fieldId, TCCalendar.formatDayShort(entry.day), entry.outcome,
+                table.insert(lines, string.format("  #%d %s, field %s, %s, %s, margin %s", entry.jobId,
+                    entry.title or "?", TCFieldIds.getName(entry.fieldId), TCCalendar.formatDayShort(entry.day), entry.outcome,
                     formatMoney(TheContractorLogbook.getMargin(entry))))
             end
             return table.concat(lines, "\n")

@@ -275,7 +275,7 @@ end
 -- "in their yard" / "on field 12".
 function TheContractorGoodwill.getPlaceText(spot)
     if spot.fieldId ~= nil then
-        return string.format(g_i18n:getText("tc_goodwill_placeField"), tostring(spot.fieldId))
+        return string.format(g_i18n:getText("tc_goodwill_placeField"), TCFieldIds.getName(spot.fieldId))
     end
     return g_i18n:getText("tc_goodwill_placeYard")
 end

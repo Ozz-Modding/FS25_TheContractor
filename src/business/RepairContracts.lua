@@ -1166,7 +1166,7 @@ function TheContractorRepairContracts.describeSpot(entry)
     if entry.yardFarmlandId ~= nil then
         return "yard " .. entry.yardFarmlandId
     end
-    return "field " .. tostring(entry.fieldId)
+    return "field " .. TCFieldIds.getName(entry.fieldId)
 end
 
 -- An empty standard space's chance of a customer in one hour of

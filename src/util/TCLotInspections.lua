@@ -239,10 +239,8 @@ function TCLotInspections.offer(farmId, farmer, lot, vehicle, auction)
     if job == nil then
         return nil
     end
-    local field = g_fieldManager:getFieldById(auction.fieldId)
     tc.Inbox:postMessage(farmId, TCLotInspections.MESSAGE_KIND, "tc_lotInspection_offerTitle",
-        "tc_lotInspection_offerBody", { tostring(lot.number), field ~= nil and field:getName() or
-            tostring(auction.fieldId), TCLotInspections.getMachineName(inspection),
+        "tc_lotInspection_offerBody", { tostring(lot.number), TCFieldIds.getName(auction.fieldId), TCLotInspections.getMachineName(inspection),
             TheContractorAuctionSite.formatCloseTime(inspection.closeMinute) }, nil, { jobId = job.id })
     TCLog.info("TheContractor: farm %d job %d: farmer #%d asks for lot %d (%s) inspected by %s, ADS record %d",
         farmId, job.id, farmer.id, lot.number, tostring(lot.xmlFilename),

@@ -2066,6 +2066,19 @@
 		<text name="tc_letting_problem_buildings" text="Na této půdě máte budovy nebo jiné objekty, takže ji nelze propachtovat." />
 		<text name="tc_letting_problem_gone" text="Tato nabídka už neplatí." />
 		<text name="tc_letting_problem_notLet" text="Tato půda už není propachtovaná." />
+		<text name="tc_fields_mapRecalculate" text="Přepočítat pole" />
+		<text name="tc_fields_problem_noPermission" text="Tohle může udělat jen správce farmy." />
+		<text name="tc_fields_problem_notYours" text="Tato půda nepatří vaší farmě." />
+		<text name="tc_fields_problem_inUse" text="Něco se tu děje: zakázka, událost nebo tu někdo pracuje. Zkuste to znovu, až to skončí." />
+		<text name="tc_fields_problem_busy" text="Právě se přepočítávají pole na jiné půdě. Zkuste to za chvíli znovu." />
+		<text name="tc_fields_problem_fieldTasks" text="Hra má pro toto pole ještě čekající práce. Zkuste to za chvíli znovu." />
+		<text name="tc_fields_result_changed" text="Pole mělo %s a teď má %s." />
+		<text name="tc_fields_result_new" text="Tato půda má teď pole o velikosti %s." />
+		<text name="tc_fields_result_same" text="Nic se nezměnilo: pole má %s." />
+		<text name="tc_fields_result_none" text="Na této půdě se nenašlo žádné pole, takže se nic nezměnilo." />
+		<text name="tc_fields_result_many" text="Na této půdě je teď polí: %d, celkem %s." />
+		<text name="tc_fields_result_sameMany" text="Nic se nezměnilo: na této půdě je polí: %d, celkem %s." />
+		<text name="tc_fields_part" text="Pole %s: %s" />
 		<text name="tc_claims_cause_tampering" text="díly odebrané nebo vyměněné během opravy" />
 		<text name="tc_drivers_customerVehicle" text="%s je stroj zákazníka v opravě, takže ho nemohou řídit pomocníci AI, AutoDrive, Courseplay a Follow Me." />
 		<text name="tc_drivers_customerVehicleDialog" text="Toto je stroj zákazníka v opravě, takže ho nemohou řídit pomocníci AI, AutoDrive, Courseplay a Follow Me." />
@@ -2413,7 +2426,7 @@
 		<text name="tc_overheads_renewalBodyLoaded" text="Váš %s se obnovuje v %s, rok %d. Cena pro příští rok je %s placená ročně (o 12%% méně), nebo %s měsíčně. Pokud neodpovíte, obnoví se beze změny (%s). Cena pro příští rok zahrnuje načítání nároků ve výši +%d%% za nárok(y) %d za poslední 3 roky. Můžete to také zrušit." />
 		<text name="tc_overhead_publicLiability" text="Pojištění odpovědnosti za škodu způsobenou třetím osobám" />
 		<text name="tc_overhead_publicLiability_desc" text="Kryje škody na plodinách nebo pozemcích zákazníků, mínus spoluúčast %s na pojistnou událost. %s ročně plus %s na pracovníka, +35%% na pojistnou událost za poslední 3 roky." />
-		<text name="tc_claims_title" text="Nárok na odškodnění: pole %d" />
+		<text name="tc_claims_title" text="Nárok na odškodnění: pole %s" />
 		<text name="tc_theft_eventName" text="Krádež vozidla" />
 		<text name="tc_theft_stolenTitle" text="Ukradeno: %s" />
 		<text name="tc_theft_stolenBody" text="Vaše %s bylo odcizeno. Bylo nahlášeno policii pod spisovou značkou %s. Ozvete se vám, jakmile policie ukončí vyšetřování." />
@@ -2607,10 +2620,10 @@
 		<text name="tc_courtesy_returnedNotice" text="Zdvořilostní poplatek %s vybrán vaší pojišťovnou" />
 		<text name="tc_finances_claimsWithPayouts" text="%s (pojišťovny zaplatily %s)" />
 		<text name="tc_finances_receivedWithGoodNews" text="%s (plus %s na vrácení peněz)" />
-		<text name="tc_claims_bodyInsured" text="Majitel pole %d uvádí %s %s během %s práce a požaduje %s za škodu. Vaše pojištění odpovědnosti za škodu ji kryje, mínus spoluúčast: %s byla účtována. Pojistná událost je zaznamenána ve vaší evidenci a zvýší vaše pojistné na další 3 roky. Také se šíří zvěsti: vaše pověst utrpěla ránu." />
-		<text name="tc_claims_bodyUninsured" text="Majitel pole %d uvede %s %s během práce %s a požaduje %s za škodu. Nemáte pojištění odpovědnosti za škodu, takže vám byla účtována celá částka %s. Také se šíří zvěst: vaše pověst utrpěla ránu." />
-		<text name="tc_claims_noticeInsured" text="Nárok na odškodnění na poli %d: Spoluúčast %s jste uhradili vy, zbytek vaše pojišťovna." />
-		<text name="tc_claims_noticeUninsured" text="Nárok na odškodnění na poli %d: %s uhrazeno v plné výši, bez pojištění." />
+		<text name="tc_claims_bodyInsured" text="Majitel pole %s uvádí %s %s během %s práce a požaduje %s za škodu. Vaše pojištění odpovědnosti za škodu ji kryje, mínus spoluúčast: %s byla účtována. Pojistná událost je zaznamenána ve vaší evidenci a zvýší vaše pojistné na další 3 roky. Také se šíří zvěsti: vaše pověst utrpěla ránu." />
+		<text name="tc_claims_bodyUninsured" text="Majitel pole %s uvede %s %s během práce %s a požaduje %s za škodu. Nemáte pojištění odpovědnosti za škodu, takže vám byla účtována celá částka %s. Také se šíří zvěst: vaše pověst utrpěla ránu." />
+		<text name="tc_claims_noticeInsured" text="Nárok na odškodnění na poli %s: Spoluúčast %s jste uhradili vy, zbytek vaše pojišťovna." />
+		<text name="tc_claims_noticeUninsured" text="Nárok na odškodnění na poli %s: %s uhrazeno v plné výši, bez pojištění." />
 		<text name="tc_claims_cause_ruts" text="zanechal na poli hluboké koleje" />
 		<text name="tc_claims_cause_compaction" text="obdělával pole příliš mokrým způsobem a zhutnil půdu" />
 		<text name="tc_claims_cause_boundary" text="poškodil živý plot a plot podél hranice" />
@@ -3058,7 +3071,9 @@
 		<text name="tc_help_planning_5_title" text="Termíny" />
 		<text name="tc_help_planning_5" text="Úkol, který není dokončen do konce data splatnosti, selže. Viz Kvalita, plat a neúspěšné zakázky. Změna dnů v měsíci zachovává datum každé zakázky: zakázka s termínem odevzdání v říjnu má stále termín odevzdání v říjnu." />
 		<text name="tc_help_planning_6_title" text="Vaše vlastní pole" />
-		<text name="tc_help_planning_6" text="Nová zakázka nasadí vaše vlastní zaměstnance a stroje na jedno z vašich polí. Vyberte pole, práci (cokoli, co může mít během příštího roku: setí v měsících dané plodiny, sklizeň ještě rostoucí plodiny od doby, kdy by měla dozrát), plodinu k setí, nejdřívější začátek a termín. Přiděluje se jako každá jiná zakázka, ale nikdo neplatí a nikdo není zklamán: žádná reputace, žádný zákazník ani hodnocení kvality a nic se neztratí, když se nestihne. Posádka je tam a zpět rychleji a pracovníci se z ní i tak učí. U sklizně vyberete, do kterého z vašich sil úroda půjde (vlastní jsou uvedena před sdílenými). Najatá posádka ji vysype tam; jakmile je plné, jde do dalšího sila s volným místem a dostanete zprávu, a posádka se zastaví, až když jsou plná všechna. Na poli se předem nic nedělá: obraceč nebo lis potřebuje, aby tam už ležel řádek. Orbu a kultivaci lze provést kdykoli, i do zralé plodiny, a hnojení nebo vápnění, dokud pole není na maximu, ale hnojivo se neuchytí na zralé plodině a vápno na rostoucí ani zralé. Zrušit zakázku odstraní zakázku, která ještě není přidělena (Spravovat zakázku, pokud by šla i nabídnout)." />
+		<text name="tc_help_planning_6" text="Nová zakázka nasadí vaše vlastní zaměstnance a stroje na jedno z vašich polí. Vyberte pole, práci (cokoli, co může mít během příštího roku: setí v měsících dané plodiny, sklizeň ještě rostoucí plodiny od doby, kdy by měla dozrát), plodinu k setí, nejdřívější začátek a termín. Přiděluje se jako každá jiná zakázka, ale nikdo neplatí a nikdo není zklamán: žádná reputace, žádný zákazník ani hodnocení kvality a nic se neztratí, když se nestihne. Posádka je tam a zpět rychleji a pracovníci se z ní i tak učí. U sklizně vyberete, do kterého z vašich sil úroda půjde (vlastní jsou uvedena před sdílenými). Najatá posádka ji vysype tam; jakmile je plné, jde do dalšího sila s volným místem a dostanete zprávu, a posádka se zastaví, až když jsou plná všechna. Na poli se předem nic nedělá: obraceč nebo lis potřebuje, aby tam už ležel řádek. Orbu, kultivaci a hnojení lze provést kdykoli, i na už zpracované půdě, a vápnění, dokud pole není na maximu, ale hnojivo se neuchytí na zralé plodině a vápno na rostoucí ani zralé. Zrušit zakázku odstraní zakázku, která ještě není přidělena (Spravovat zakázku, pokud by šla i nabídnout)." />
+		<text name="tc_help_planning_fields_title" text="Změna pole" />
+		<text name="tc_help_planning_fields" text="Když na vlastní půdě pole zvětšíte, zmenšíte nebo zoráte nové, zakázky o tom nevědí, dokud to neřeknete. Vyberte půdu na mapě ve hře a zvolte Přepočítat pole: půda se znovu načte a pole dostane svůj současný tvar, takže jeho velikost, zakázky i jejich postup budou správně. Funguje to i na půdě, kterou máte pronajatou nebo propachtovanou, ale ne, dokud na ní je zakázka. Má-li půda více oddělených kusů pole, je každý samostatným polem s vlastními zakázkami: rozdělíte-li pole 12, největší část zůstane 12 a druhá bude 12b." />
 		<text name="tc_help_planning_7_title" text="Nabízení práce ostatním společnostem" />
 		<text name="tc_help_planning_7" text="V multiplayeru můžete zakázku na vlastním poli místo toho nabídnout ostatním společnostem: zvolte to při jejím vytváření, nebo použijte Nabídnout zakázku u zakázky, která není přidělena. Cena se navrhne podle hodnoty práce a můžete chtít méně nebo více po krocích 10 %. Každá další společnost dostane nabídku do Doručené pošty, aby ji přijala nebo odmítla, bez smlouvání, a udělá ji ta, která ji přijme první. Po dokončení vám pošle fakturu a o měsíc později se peníze strhnou z vašeho účtu, bez ohledu na zůstatek. Pokud nestihne termín, nic se nedluží. Pokud ji nikdo nepřevezme (všichni odmítnou, nebo ji nikdo nepřevezme do poledne v den termínu), dostanete zprávu a práce zůstane na vás. Stáhnout nabídku vezme zpět nabídku, kterou nikdo nepřijal. Převzetí nabídnuté zakázky jiné společnosti se platí a přináší reputaci jako každá zakázka, ale pole a úroda patří jim: nic se nepřipravuje ani neuklízí a najatá posádka odveze sklizeň do jejich sil. Jakmile ji někdo převezme, můžete ji odvolat, dokud není hotových 5 procent, a zaplatíte odvedenou práci a čtvrtinu zbytku; potom jste vázáni. Společnost, která ji dělá, ji může kdykoli vrátit: zaplatí vám 15 procent ceny, ztratí pověst, jako by ji nestihla, a za odvedenou práci nedostane nic. V obou případech práce zůstává na vás." />
 		<text name="tc_help_allocating_title" text="Přidělení týmu" />

@@ -296,7 +296,7 @@ function TheContractorAuctions.registerConsoleCommands()
         hints = { fieldId = "a field's number (tcAuction fields lists those that can hold a sale)" },
         run = function(_, args)
             local isAuto = args[1] ~= nil and string.lower(args[1]) == "auto"
-            local fieldId = args[1] ~= nil and not isAuto and tonumber(args[1]) or nil
+            local fieldId = args[1] ~= nil and not isAuto and TCFieldIds.parse(args[1]) or nil
             local days = args[2] ~= nil and tonumber(args[2]) or nil
             if (args[1] ~= nil and not isAuto and fieldId == nil) or
                     (args[2] ~= nil and (days == nil or days < 1)) or args[3] ~= nil then

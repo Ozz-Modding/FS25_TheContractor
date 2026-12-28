@@ -201,7 +201,8 @@ end
 -- canTrigger (068, 074) -----------------------------------------------------------------
 
 -- The nearest field to fieldId's that's nobody's (an NPC's), for the
--- message, or 0.
+-- message, or 0. Never another part of the same land (266): it's the
+-- customer's own.
 function TheContractorSprayDrift.findNeighbourField(fieldId)
     local field = g_fieldManager:getFieldById(fieldId)
     if field == nil then
@@ -211,7 +212,8 @@ function TheContractorSprayDrift.findNeighbourField(fieldId)
     local bestId, bestDistance = 0, math.huge
     for _, other in ipairs(g_fieldManager:getFields()) do
         local otherId = other:getId()
-        if otherId ~= nil and otherId ~= fieldId and other:getOwner() == FarmlandManager.NO_OWNER_FARM_ID then
+        if otherId ~= nil and TCFieldIds.getFarmlandId(otherId) ~= TCFieldIds.getFarmlandId(fieldId) and
+                other:getOwner() == FarmlandManager.NO_OWNER_FARM_ID then
             local ox, oz = other:getCenterOfFieldWorldPosition()
             local distance = (ox - x) ^ 2 + (oz - z) ^ 2
             if distance < bestDistance then
@@ -284,14 +286,14 @@ function TheContractorSprayDrift:onComplaint(incident)
     local farmId = incident.farmId
 
     local bodyKey = string.format("tc_sprayDrift_%s_complaintBody", data.complainant)
-    local args = { data.fieldId, data.workerName }
+    local args = { TCFieldIds.getName(data.fieldId), data.workerName }
     if data.neighbourFieldId ~= 0 then
         bodyKey = bodyKey .. "Field"
-        table.insert(args, data.neighbourFieldId)
+        table.insert(args, TCFieldIds.getName(data.neighbourFieldId))
     end
     tc.Inbox:postMessage(farmId, TheContractorSprayDrift.MESSAGE_KIND, "tc_sprayDrift_complaintTitle", bodyKey,
         args, nil, { incidentId = incident.id })
-    data.noticeId = tc.Notices:publish(farmId, string.format(g_i18n:getText("tc_sprayDrift_notice"), data.fieldId))
+    data.noticeId = tc.Notices:publish(farmId, string.format(g_i18n:getText("tc_sprayDrift_notice"), TCFieldIds.getName(data.fieldId)))
 
     TCLog.info("TheContractor: farm %d incident %d: %s complains of spray drift from field %d (%s)", farmId,
         incident.id, data.complainant, data.fieldId, data.upheld and "will be upheld" or "will be cleared")
@@ -312,7 +314,7 @@ function TheContractorSprayDrift:onFindings(incident)
         tc.Inbox:postMessage(farmId, TheContractorSprayDrift.MESSAGE_KIND, "tc_sprayDrift_clearedTitle",
             data.windiness < TheContractorSprayDrift.CALM_WINDINESS and "tc_sprayDrift_clearedBodyCalm" or
             "tc_sprayDrift_clearedBodyBreezy",
-            { data.fieldId, data.workerName }, nil, { incidentId = incident.id })
+            { TCFieldIds.getName(data.fieldId), data.workerName }, nil, { incidentId = incident.id })
         TCLog.info("TheContractor: farm %d incident %d: spray drift complaint cleared", farmId, incident.id)
         return TheContractorRandomEvents.DONE
     end
@@ -324,16 +326,16 @@ function TheContractorSprayDrift:onFindings(incident)
     if worker ~= nil then
         tc.Morale:adjust(farmId, { worker }, TheContractorSprayDrift.MORALE_UPHELD)
         -- 211: a strike for it?
-        tc.Strikes:onMessUp(farmId, worker.id, TheContractorStrikes.REASON.SPRAY_DRIFT, { data.fieldId })
+        tc.Strikes:onMessUp(farmId, worker.id, TheContractorStrikes.REASON.SPRAY_DRIFT, { TCFieldIds.getName(data.fieldId) })
     end
     tc.Claims:addToJobLog(farmId, data.jobId, { cause = "sprayDrift", amount = data.claimAmount, paid = paid,
         insured = data.insured, reputationPenalty = data.reputationPenalty })
 
     tc.Inbox:postMessage(farmId, TheContractorSprayDrift.MESSAGE_KIND, "tc_sprayDrift_upheldTitle",
         data.insured and "tc_sprayDrift_upheldBodyInsured" or "tc_sprayDrift_upheldBodyUninsured",
-        { data.fieldId, data.workerName, "$money_" .. data.claimAmount,
+        { TCFieldIds.getName(data.fieldId), data.workerName, "$money_" .. data.claimAmount,
             "$l10n_tc_sprayDrift_damage_" .. data.complainant, "$money_" .. paid }, nil, { incidentId = incident.id })
-    tc.Notices:publish(farmId, string.format(g_i18n:getText("tc_sprayDrift_upheldNotice"), data.fieldId,
+    tc.Notices:publish(farmId, string.format(g_i18n:getText("tc_sprayDrift_upheldNotice"), TCFieldIds.getName(data.fieldId),
         g_i18n:formatMoney(paid, 0, true, true)), TheContractorSprayDrift.NOTICE_MONTHS)
 
     TCLog.info("TheContractor: farm %d incident %d: spray drift complaint upheld: %.0f claimed, %.0f paid (%s), -%d reputation",

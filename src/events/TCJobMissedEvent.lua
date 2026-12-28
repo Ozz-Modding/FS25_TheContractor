@@ -65,10 +65,9 @@ function TCJobMissedEvent.showNotification(farmId, jobType, fieldId, typeLabel, 
 
     -- 203: the farm's own field: not done, but nobody let down.
     if isOwnField then
-        local field = g_fieldManager:getFieldById(fieldId)
         g_currentMission:addIngameNotification(FSBaseMission.INGAME_NOTIFICATION_INFO,
             string.format(g_i18n:getText("tc_ownJob_missedNotification"), g_i18n:getText("tc_jobType_" .. typeLabel),
-                field ~= nil and field:getName() or tostring(fieldId)))
+                TCFieldIds.getName(fieldId)))
         return
     end
 
@@ -76,10 +75,9 @@ function TCJobMissedEvent.showNotification(farmId, jobType, fieldId, typeLabel, 
     -- ends, with a word that it's over.
     local quietDef = TheContractorJobGeneration.JOB_TYPES[jobType]
     if quietDef ~= nil and quietDef.noConsequences then
-        local field = g_fieldManager:getFieldById(fieldId)
         g_currentMission:addIngameNotification(FSBaseMission.INGAME_NOTIFICATION_INFO,
             string.format(g_i18n:getText("tc_" .. jobType .. "_overNotification"),
-                field ~= nil and field:getName() or tostring(fieldId)))
+                TCFieldIds.getName(fieldId)))
         return
     end
 
@@ -111,8 +109,7 @@ function TCJobMissedEvent.showNotification(farmId, jobType, fieldId, typeLabel, 
         return
     end
 
-    local field = g_fieldManager:getFieldById(fieldId)
-    local fieldLabel = field ~= nil and field:getName() or tostring(fieldId)
+    local fieldLabel = TCFieldIds.getName(fieldId)
 
     g_currentMission:addIngameNotification(FSBaseMission.INGAME_NOTIFICATION_CRITICAL,
         string.format(g_i18n:getText("tc_job_missedNotification"), g_i18n:getText("tc_jobType_" .. typeLabel),

@@ -640,11 +640,11 @@ function TheContractorAuctionSite:start(fieldId, lotCount, auctionId)
     end
     local field = g_fieldManager:getFieldById(fieldId)
     if field == nil then
-        return string.format("No field %d.", fieldId)
+        return string.format("No field %s.", TCFieldIds.getName(fieldId))
     end
     local refusal = TheContractorAuctionSite.getFieldRefusal(field, auctionId)
     if refusal ~= nil then
-        return string.format("Field %d can't be a site: %s.", fieldId, refusal)
+        return string.format("Field %s can't be a site: %s.", TCFieldIds.getName(fieldId), refusal)
     end
 
     local lots, candidate = TheContractorAuctionSite.sizeSale(field,
@@ -654,7 +654,7 @@ function TheContractorAuctionSite:start(fieldId, lotCount, auctionId)
     end
     local layout = candidate.layout
     if layout == nil or layout.placedCount == 0 then
-        return string.format("Field %d has no room for a lot.", fieldId)
+        return string.format("Field %s has no room for a lot.", TCFieldIds.getName(fieldId))
     end
 
     local site = {
@@ -742,11 +742,11 @@ function TheContractorAuctionSite:startOpen(fieldId, dressing, eventId, options)
     end
     local field = g_fieldManager:getFieldById(fieldId)
     if field == nil then
-        return string.format("No field %d.", fieldId)
+        return string.format("No field %s.", TCFieldIds.getName(fieldId))
     end
     local refusal = TheContractorAuctionSite.getFieldRefusal(field, eventId, dressing)
     if refusal ~= nil then
-        return string.format("Field %d can't be a site: %s.", fieldId, refusal)
+        return string.format("Field %s can't be a site: %s.", TCFieldIds.getName(fieldId), refusal)
     end
     local polygon = TCAuctionCrowd.getFieldPolygon(field)
     local entrance = options.entrance or TCAuctionLayout.findEntrance(polygon, TheContractorFallenTree.sampleRoads(),
@@ -758,7 +758,7 @@ function TheContractorAuctionSite:startOpen(fieldId, dressing, eventId, options)
         layout = TCAuctionLayout.layOutOpen(polygon, entrance)
     end
     if layout == nil then
-        return string.format("Field %d has no room.", fieldId)
+        return string.format("Field %s has no room.", TCFieldIds.getName(fieldId))
     end
     local scene = TCAuctionLayout.getScene(layout, entrance, math.random(1, 1000000000))
     scene.dressing = dressing
@@ -1216,7 +1216,7 @@ function TheContractorAuctionSite.describeCandidate(candidate)
     for _, problem in ipairs(candidate.problems or {}) do
         table.insert(problems, PROBLEM_WORDS[problem] or problem)
     end
-    return string.format("  field %d%s: %.2f ha, %d of %d lots fit, slope %s, road %s - %s", candidate.fieldId,
+    return string.format("  field %s%s: %.2f ha, %d of %d lots fit, slope %s, road %s - %s", TCFieldIds.getName(candidate.fieldId),
         candidate.holder ~= nil and (" (" .. candidate.holder .. ")") or "", candidate.areaHa, candidate.fitted,
         candidate.of,
         candidate.slopePercent ~= nil and string.format("steepest %.1f%%, average %.1f%%, rise %.1f m",
@@ -1272,8 +1272,8 @@ function TheContractorAuctionSite:describe()
             end
         end
     end
-    table.insert(lines, string.format("Auction site on field %d: %d of %d lots out, %d failed, %d didn't fit%s",
-        site.fieldId, out, #site.lots, #failed, site.unplaced or 0,
+    table.insert(lines, string.format("Auction site on field %s: %d of %d lots out, %d failed, %d didn't fit%s",
+        TCFieldIds.getName(site.fieldId), out, #site.lots, #failed, site.unplaced or 0,
         site.entrance ~= nil and string.format(", entrance %.0f m from the edge", site.entrance.distance) or
             ", no entrance"))
 
@@ -1786,7 +1786,7 @@ function TheContractorAuctionSite.registerConsoleCommands()
             if string.lower(args[1]) == "clear" then
                 return site:clear()
             end
-            local fieldId = tonumber(args[1])
+            local fieldId = TCFieldIds.parse(args[1])
             local lots = args[2] ~= nil and tonumber(args[2]) or nil
             if fieldId == nil or (args[2] ~= nil and (lots == nil or lots < 1)) then
                 return false

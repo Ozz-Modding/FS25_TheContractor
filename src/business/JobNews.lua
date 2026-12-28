@@ -137,10 +137,10 @@ function TheContractorJobNews:onKettle(incident)
     g_currentMission.TheContractor.Morale:adjust(incident.farmId, workers, TheContractorJobNews.KETTLE_MORALE)
 
     if #workers == 1 then
-        postMessage(incident, TheContractorJobNews.KETTLE, "tc_jobNews_kettle_bodyOne", { workers[1].name, job.fieldId })
+        postMessage(incident, TheContractorJobNews.KETTLE, "tc_jobNews_kettle_bodyOne", { workers[1].name, TCFieldIds.getName(job.fieldId) })
     else
         postMessage(incident, TheContractorJobNews.KETTLE, "tc_jobNews_kettle_bodyTwo",
-            { workers[1].name, workers[2].name, job.fieldId })
+            { workers[1].name, workers[2].name, TCFieldIds.getName(job.fieldId) })
     end
     TCLog.info("TheContractor: farm %d incident %d: the kettle's on at job %d, %d worker(s) +%d morale",
         incident.farmId, incident.id, job.id, #workers, TheContractorJobNews.KETTLE_MORALE)
@@ -175,7 +175,7 @@ function TheContractorJobNews:onPaidEarly(incident)
 
     -- Paid whatever the hidden roll had in store for it (late, or never).
     g_currentMission.TheContractor.Finances:payInvoice(invoice)
-    postMessage(incident, TheContractorJobNews.PAID_EARLY, nil, { job.fieldId, "$money_" .. invoice.amount })
+    postMessage(incident, TheContractorJobNews.PAID_EARLY, nil, { TCFieldIds.getName(job.fieldId), "$money_" .. invoice.amount })
     TCLog.info("TheContractor: farm %d incident %d: invoice %d for job %d paid early", incident.farmId,
         incident.id, invoice.id, job.id)
     return TheContractorRandomEvents.DONE
@@ -245,7 +245,7 @@ function TheContractorJobNews:onStepsUp(incident)
     tc.Morale:adjust(incident.farmId, { worker }, TheContractorJobNews.STEPS_UP_MORALE)
 
     postMessage(incident, TheContractorJobNews.STEPS_UP, nil,
-        { worker.name, job.fieldId, "$l10n_tc_growth_stat_" .. incident.data.stat, value })
+        { worker.name, TCFieldIds.getName(job.fieldId), "$l10n_tc_growth_stat_" .. incident.data.stat, value })
     TCLog.info("TheContractor: farm %d incident %d: worker %d (%s) stepped up on job %d, %s now %d",
         incident.farmId, incident.id, worker.id, worker.name, job.id, incident.data.stat, value)
     return TheContractorRandomEvents.DONE

@@ -157,8 +157,11 @@ end
 function TheContractorFarmers:getCustomerIdForField(fieldId)
     local field = fieldId ~= nil and g_fieldManager ~= nil and g_fieldManager:getFieldById(fieldId) or nil
     local farmland = field ~= nil and field.getFarmland ~= nil and field:getFarmland() or nil
-    if farmland ~= nil then
-        local holder = self:getHolder(farmland:getId())
+    -- 266: an extra field that's gone still says whose land it was on.
+    local farmlandId = farmland ~= nil and farmland:getId() or
+        (TCFieldIds.isExtra(fieldId) and TCFieldIds.getFarmlandId(fieldId) or nil)
+    if farmlandId ~= nil then
+        local holder = self:getHolder(farmlandId)
         if holder ~= nil then
             return holder.id
         end
@@ -308,7 +311,7 @@ end
 
 -- Everyone, as the Others view lists them: the official first, then the
 -- farmers by name (then id). Each row is { person, acres, farmlandCount,
--- hasYard }; the official's land is always none. land: as getLand's map.
+-- fieldCount, hasYard }; the official's land is always none. land: as getLand's map.
 function TheContractorFarmers:getPeopleRows(land)
     local farmers = self:getFarmers()
     table.sort(farmers, function(a, b)
@@ -324,10 +327,16 @@ function TheContractorFarmers:getPeopleRows(land)
 
     local rows = {}
     for _, person in ipairs(farmers) do
+        -- 266: a farmland's field can be split into several.
+        local fieldCount = #person.farmlandIds
+        for _, farmlandId in ipairs(person.farmlandIds) do
+            fieldCount = fieldCount + TCFieldIds.countExtras(farmlandId)
+        end
         table.insert(rows, {
             person = person,
             acres = TheContractorFarmers.getAcres(person, land),
             farmlandCount = #person.farmlandIds,
+            fieldCount = fieldCount,
             hasYard = person.yardFarmlandId ~= nil,
         })
     end

@@ -368,12 +368,12 @@ function TheContractorShow:getFieldSite(fieldId)
         return nil, reason
     end
     if candidate.plan == nil then
-        return nil, string.format("Field %d is too small for the show (a showground %d x %d m and at least %d plots).",
-            fieldId, TCShowSite.RULES.showgroundLength, TCShowSite.RULES.showgroundWidth, TCShowSite.RULES.fewestPlots)
+        return nil, string.format("Field %s is too small for the show (a showground %d x %d m and at least %d plots).",
+            TCFieldIds.getName(fieldId), TCShowSite.RULES.showgroundLength, TCShowSite.RULES.showgroundWidth, TCShowSite.RULES.fewestPlots)
     end
     local site = TheContractorShow.siteFromCandidate(candidate)
     if site == nil then
-        return nil, string.format("Field %d can't hold the show: no farmer holds it.", fieldId)
+        return nil, string.format("Field %s can't hold the show: no farmer holds it.", TCFieldIds.getName(fieldId))
     end
     return site
 end
@@ -1050,7 +1050,7 @@ function TheContractorShow:describe()
     local lines = { TheContractorEventDay.describe(self) }
     local event = self.event
     if event.ploughFieldId ~= nil and event.ploughFieldId ~= event.fieldId then
-        table.insert(lines, string.format("  Ploughing match on field %d.", event.ploughFieldId))
+        table.insert(lines, string.format("  Ploughing match on field %s.", TCFieldIds.getName(event.ploughFieldId)))
     end
     return table.concat(lines, "\n")
 end
@@ -1081,7 +1081,7 @@ function TheContractorShow.registerConsoleCommands()
         hints = { fieldId = "a field's number (tcShow fields lists those that can hold the show)" },
         run = function(_, args)
             local isAuto = args[1] ~= nil and string.lower(args[1]) == "auto"
-            local fieldId = args[1] ~= nil and not isAuto and tonumber(args[1]) or nil
+            local fieldId = args[1] ~= nil and not isAuto and TCFieldIds.parse(args[1]) or nil
             local days = args[2] ~= nil and tonumber(args[2]) or nil
             if (args[1] ~= nil and not isAuto and fieldId == nil) or
                     (args[2] ~= nil and (days == nil or days < 1)) or args[3] ~= nil then

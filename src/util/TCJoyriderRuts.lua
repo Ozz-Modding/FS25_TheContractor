@@ -172,6 +172,11 @@ function TCJoyriderRuts.getAreaAndCentre(boundary)
     return math.abs(area), cx / (6 * area), cz / (6 * area)
 end
 
+-- 265: a slit in the outline, out to a hole and back, isn't an edge.
+local function isSlit(boundary, i)
+    return boundary.slits ~= nil and boundary.slits[i] == true
+end
+
 -- A random point on the boundary, by distance along it.
 local function getRandomEdgePoint(boundary, random)
     local count = #boundary
@@ -180,6 +185,9 @@ local function getRandomEdgePoint(boundary, random)
         local x1, z1 = boundary[i][1], boundary[i][2]
         local x2, z2 = boundary[i % count + 1][1], boundary[i % count + 1][2]
         local length = math.sqrt((x2 - x1) ^ 2 + (z2 - z1) ^ 2)
+        if isSlit(boundary, i) then
+            length = 0
+        end
         lengths[i] = length
         total = total + length
     end
@@ -589,7 +597,9 @@ function TCJoyriderRuts.getDistanceToBoundary(x, z, boundary)
         local lengthSq = dx * dx + dz * dz
         local t = lengthSq > 0 and math.max(0, math.min(1, ((x - ax) * dx + (z - az) * dz) / lengthSq)) or 0
         local px, pz = ax + dx * t, az + dz * t
-        best = math.min(best, math.sqrt((px - x) ^ 2 + (pz - z) ^ 2))
+        if not isSlit(boundary, i) then
+            best = math.min(best, math.sqrt((px - x) ^ 2 + (pz - z) ^ 2))
+        end
     end
     return best
 end
@@ -604,7 +614,7 @@ local function getNearestEdge(boundary, x, z)
         local bx, bz = boundary[i % count + 1][1], boundary[i % count + 1][2]
         local dx, dz = bx - ax, bz - az
         local lengthSq = dx * dx + dz * dz
-        if lengthSq > 0.000001 then
+        if lengthSq > 0.000001 and not isSlit(boundary, i) then
             local t = math.max(0, math.min(1, ((x - ax) * dx + (z - az) * dz) / lengthSq))
             local px, pz = ax + dx * t, az + dz * t
             local distance = (px - x) ^ 2 + (pz - z) ^ 2
@@ -740,9 +750,10 @@ end
 
 -- Painting (server) -----------------------------------------------------------
 
--- The field's boundary as { {x, z}, ... }, from its polygon nodes.
+-- The field's boundary as { {x, z}, ... }, from its polygon nodes. Its
+-- slits (265) say which edges aren't the field's.
 function TCJoyriderRuts.getFieldBoundary(field)
-    local boundary = {}
+    local boundary = { slits = field.tcSlits }
     for _, node in ipairs(field:getPolygonPoints() or {}) do
         local x, _, z = getWorldTranslation(node)
         table.insert(boundary, { x, z })

@@ -230,7 +230,7 @@ test("a botch claim arriving asks about whoever botched it", function()
     assertEquals(strike.kind, TheContractorStrikes.MESSAGE_KIND)
     assertEquals(strike.payload.reason, REASON.BOTCH)
     assertEquals(strike.args[2], "$l10n_tc_jobType_plow")
-    assertEquals(strike.args[3], 3)
+    assertEquals(strike.args[3], "3")
 
     -- A claim saved before 211 has no worker: nothing asked.
     local before = #world.posted

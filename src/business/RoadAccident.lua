@@ -349,8 +349,8 @@ function TheContractorRoadAccident:onReport(incident)
 
     tc.Inbox:postMessage(farmId, TheContractorRoadAccident.MESSAGE_KIND, "tc_roadAccident_title",
         string.format("tc_roadAccident_%s_%s", data.scenario, data.atFault and "atFaultBody" or "notAtFaultBody"),
-        { data.fieldId, data.workerName, data.vehicleName }, nil, { incidentId = incident.id })
-    tc.Notices:publish(farmId, string.format(g_i18n:getText("tc_roadAccident_notice"), data.fieldId,
+        { TCFieldIds.getName(data.fieldId), data.workerName, data.vehicleName }, nil, { incidentId = incident.id })
+    tc.Notices:publish(farmId, string.format(g_i18n:getText("tc_roadAccident_notice"), TCFieldIds.getName(data.fieldId),
         data.vehicleName), TheContractorRoadAccident.NOTICE_MONTHS)
 
     TCLog.info("TheContractor: farm %d incident %d: %s's %s damaged (%.2f) on the way back from field %d, %s fault",
@@ -365,7 +365,7 @@ function TheContractorRoadAccident:onReport(incident)
     if worker ~= nil then
         tc.Morale:adjust(farmId, { worker }, TheContractorRoadAccident.MORALE_AT_FAULT)
         -- 211: a strike for it?
-        tc.Strikes:onMessUp(farmId, worker.id, TheContractorStrikes.REASON.ROAD_ACCIDENT, { data.fieldId })
+        tc.Strikes:onMessUp(farmId, worker.id, TheContractorStrikes.REASON.ROAD_ACCIDENT, { TCFieldIds.getName(data.fieldId) })
     end
     tc.Reputation:addReputation(farmId, -data.reputationPenalty)
     return TheContractorRoadAccident.STAGE.CLAIM
@@ -386,7 +386,7 @@ function TheContractorRoadAccident:onClaim(incident)
 
     tc.Inbox:postMessage(farmId, TheContractorRoadAccident.MESSAGE_KIND, "tc_roadAccident_claimTitle",
         data.insured and "tc_roadAccident_claimBodyInsured" or "tc_roadAccident_claimBodyUninsured",
-        { data.fieldId, data.workerName, "$money_" .. data.claimAmount, "$money_" .. paid }, nil,
+        { TCFieldIds.getName(data.fieldId), data.workerName, "$money_" .. data.claimAmount, "$money_" .. paid }, nil,
         { incidentId = incident.id })
     tc.Notices:publish(farmId, string.format(g_i18n:getText("tc_roadAccident_claimNotice"),
         g_i18n:formatMoney(paid, 0, true, true)), TheContractorRoadAccident.NOTICE_MONTHS)

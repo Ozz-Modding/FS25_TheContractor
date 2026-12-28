@@ -297,7 +297,7 @@ Creates a job with every detail set by hand. Unlike `tcJob offer`, nothing is ch
 | Argument | Meaning |
 |---|---|
 | `jobType` | One of the job types `tcJob types` lists, or an event's own job type by its exact key. An unknown one lists the types |
-| `fieldId` | Field id |
+| `fieldId` | The field's number on the map (`12`, or `12b` for part of a split field). |
 | `skill` | Expected skill level, 1–10 |
 | `price` | Payout in money, at the current price level. With FS25_EconomyScale loaded, the job's price follows that mod's factor afterwards, like any other job |
 | `period` | Due period (1–12) |
@@ -346,7 +346,7 @@ Work on one of your own fields. With just a field, lists the jobs that field can
 
 | Argument | Meaning |
 |---|---|
-| `fieldId` | One of your fields, by its number on the map. |
+| `fieldId` | One of your fields, by its number on the map (`12`, or `12b` for part of a split field). |
 | `jobType` | A job type the field can have (the list above). |
 | `crop` | Sow only: the crop, by name, from the list above. |
 | `days` | Days after the first possible day it's due. Default: a couple of days on, within what's doable. |

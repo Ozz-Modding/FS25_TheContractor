@@ -1120,13 +1120,13 @@ end
 
 -- Server-only: the job's bales held in our farm's balers on its farmland
 -- are left in place, so the baler keeps working, and deleted once dropped.
-local function markHeldBales(job, farmland, fillTypeIndex, held)
+local function markHeldBales(job, field, fillTypeIndex, held)
     local count = 0
     for bale, baler in pairs(held) do
         if baler.rootNode ~= nil and baler:getOwnerFarmId() == job.farmId and
                 bale:getFillType() == fillTypeIndex then
             local x, _, z = getWorldTranslation(baler.rootNode)
-            if g_farmlandManager:getFarmlandIdAtWorldPosition(x, z) == farmland.id then
+            if TCFieldIds.isOnFieldsLand(field, x, z) then
                 balesToDeleteOnDrop[bale] = baler
                 count = count + 1
             end
@@ -1160,7 +1160,7 @@ function TCFieldPreparation.removeBaledCrop(job)
     end
 
     local held = TCFieldPreparation.getBalesInBalers()
-    local heldCount = markHeldBales(job, farmland, fillTypeIndex, held)
+    local heldCount = markHeldBales(job, field, fillTypeIndex, held)
 
     local toDelete = {}
     for _, entry in pairs(g_currentMission.itemSystem.itemsToSave) do
@@ -1168,7 +1168,7 @@ function TCFieldPreparation.removeBaledCrop(job)
         if held[bale] == nil and bale.isa ~= nil and bale:isa(Bale) and bale:getOwnerFarmId() == job.farmId and
             bale:getFillType() == fillTypeIndex and not bale:getIsMounted() then
             local x, _, z = getWorldTranslation(bale.nodeId)
-            if g_farmlandManager:getFarmlandIdAtWorldPosition(x, z) == farmland.id then
+            if TCFieldIds.isOnFieldsLand(field, x, z) then
                 table.insert(toDelete, bale)
             end
         end

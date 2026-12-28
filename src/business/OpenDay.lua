@@ -72,7 +72,7 @@ function TheContractorOpenDay.registerConsoleCommands()
                 return openDay:describe()
             end
             if action == "start" then
-                local fieldId = args[2] ~= nil and tonumber(args[2]) or nil
+                local fieldId = args[2] ~= nil and TCFieldIds.parse(args[2]) or nil
                 local days = args[3] ~= nil and tonumber(args[3]) or nil
                 if (args[2] ~= nil and fieldId == nil) or (args[3] ~= nil and (days == nil or days < 1)) or
                         args[4] ~= nil then

@@ -790,8 +790,8 @@ function TheContractorAuctionSale:describeLots()
     if site == nil or site.site == nil then
         return "There are no auction lots out."
     end
-    local lines = { string.format("Auction lots on field %d (minimum bid %d%% of the guide):",
-        site.site.fieldId, TheContractorAuctionSale.MIN_BID_RATIO * 100) }
+    local lines = { string.format("Auction lots on field %s (minimum bid %d%% of the guide):",
+        TCFieldIds.getName(site.site.fieldId), TheContractorAuctionSale.MIN_BID_RATIO * 100) }
     for _, lot in ipairs(site.site.lots) do
         if lot.failed == nil and lot.guidePrice ~= nil then
             local bids = {}

@@ -107,6 +107,7 @@ source(TheContractor.dir .. "src/util/TCFarmerYardSpots.lua")
 source(TheContractor.dir .. "src/util/TCShelter.lua")
 source(TheContractor.dir .. "src/util/TCYardMapAction.lua")
 source(TheContractor.dir .. "src/util/TCLeaseMapAction.lua")
+source(TheContractor.dir .. "src/util/TCFieldsMapAction.lua")
 source(TheContractor.dir .. "src/util/TCLandLeaseHooks.lua")
 source(TheContractor.dir .. "src/util/TCJoyriderRuts.lua")
 source(TheContractor.dir .. "src/util/TCSiteClearance.lua")
@@ -121,6 +122,10 @@ source(TheContractor.dir .. "src/util/TCPassengerSeats.lua")
 source(TheContractor.dir .. "src/util/TCSeatEditor.lua")
 source(TheContractor.dir .. "src/util/TCAuctionCrowd.lua")
 source(TheContractor.dir .. "src/util/TCVergeScan.lua")
+source(TheContractor.dir .. "src/util/TCFieldIds.lua")
+source(TheContractor.dir .. "src/util/TCFieldScan.lua")
+source(TheContractor.dir .. "src/util/TCFieldScanDebug.lua")
+source(TheContractor.dir .. "src/util/TCFieldCourseDebug.lua")
 source(TheContractor.dir .. "src/util/TCHedges.lua")
 source(TheContractor.dir .. "src/util/TCVergeMap.lua")
 source(TheContractor.dir .. "src/util/TCVergeGuide.lua")
@@ -283,6 +288,7 @@ source(TheContractor.dir .. "src/business/Relationships.lua")
 source(TheContractor.dir .. "src/business/Goodwill.lua")
 source(TheContractor.dir .. "src/business/LandLeases.lua")
 source(TheContractor.dir .. "src/business/LandLettings.lua")
+source(TheContractor.dir .. "src/business/Fields.lua")
 source(TheContractor.dir .. "src/business/LandOffers.lua")
 source(TheContractor.dir .. "src/business/LendRequests.lua")
 source(TheContractor.dir .. "src/business/FarmerFavours.lua")
@@ -422,6 +428,7 @@ source(TheContractor.dir .. "src/events/TCFarmerFleetEvent.lua")
 source(TheContractor.dir .. "src/events/TCFarmerFleetStatusEvent.lua")
 source(TheContractor.dir .. "src/events/TCGoodwillEvent.lua")
 source(TheContractor.dir .. "src/events/TCLandLeaseEvent.lua")
+source(TheContractor.dir .. "src/events/TCRecalculateFieldsEvent.lua")
 source(TheContractor.dir .. "src/events/TCLandLettingEvent.lua")
 source(TheContractor.dir .. "src/events/TCEditFarmerMachineEvent.lua")
 source(TheContractor.dir .. "src/events/TCRelationshipChangedEvent.lua")
@@ -601,6 +608,8 @@ function TheContractor:loadMap()
     -- 261: the farms' land let to farmers.
     self.LandLettings = TheContractorLandLettings.new()
     self.LandLettings:registerMessageKinds(self.Inbox)
+    -- 265: fields that have changed since the map was made.
+    self.Fields = TheContractorFields.new()
     -- 260: farmers offering the farms a field to lease.
     self.LandOffers = TheContractorLandOffers.new()
     self.LandOffers:register(self.RandomEvents, self.Inbox)
@@ -958,6 +967,8 @@ function TheContractor:loadMap()
     TCFaceAgeDialog.registerConsoleCommands()
     TCJobReport.registerConsoleCommands()
     TCVergeScan.registerConsoleCommands()
+    TCFieldScanDebug.registerConsoleCommands()
+    TCFieldCourseDebug.registerConsoleCommands()
     TheContractorRoadsideVerges.registerConsoleCommands()
     TheContractorSilage.registerConsoleCommands()
     TCSaveReader.registerConsoleCommands()
@@ -995,6 +1006,7 @@ function TheContractor:loadFromXMLFile()
     local xmlFile = loadXMLFile(TheContractor.SaveKey, filePath)
 
     self.Settings:loadFromXMLFile(xmlFile)
+    self.Fields:loadFromXMLFile(xmlFile)
     self.Reputation:loadFromXMLFile(xmlFile)
     -- Before Staff/Drivers: loading can retire a worker (039), which takes
     -- their notice down.
@@ -1075,6 +1087,9 @@ function TheContractor:resolveSavedVehicles()
     end
     self.hasResolvedSavedVehicles = true
 
+    -- 265: only if vanilla had no fields.xml to read (installHooks).
+    self.Fields:applySaved()
+
     self.Jobs:resolveSavedVehicles()
     self.Cooldown:resolveSavedVehicles()
     self.Logbook:resolveSavedVehicles()
@@ -1142,6 +1157,7 @@ function TheContractor:saveToXmlFile()
         TheContractor.SaveKey)
 
     tc.Settings:saveToXmlFile(xmlFile)
+    tc.Fields:saveToXmlFile(xmlFile)
     tc.Reputation:saveToXmlFile(xmlFile)
     tc.Jobs:saveToXmlFile(xmlFile)
     tc.Staff:saveToXmlFile(xmlFile)
@@ -1449,6 +1465,11 @@ function TheContractor:deleteMap()
     TCJobTag.reset()
     TCVergeGuide.reset()
     TCZoneOutlines.reset()
+    TCFieldScanDebug.reset()
+    TCFieldCourseDebug.reset()
+    if self.Fields ~= nil then
+        self.Fields:delete()
+    end
     -- Live jobs' fields on the mission map (it goes with the map).
     TCJobFieldMask.reset()
     -- Player-driven jobs' HUD progress bars.
@@ -1501,6 +1522,12 @@ function TheContractor:update(dt)
     TCDebris.updateSquash(dt)
     -- 168: a ploughing trial's path (server).
     TCPloughTrial.update(dt)
+    TCFieldScanDebug.update(dt)
+    TCFieldCourseDebug.update()
+    -- 265: a farmland's ground being read (server).
+    if self.Fields ~= nil then
+        self.Fields:update()
+    end
     -- 239: farmers' yards' animals (this machine's), and the server's filling.
     TheContractorYardHerds.update(dt)
     -- 249: farmers' tractors follow a changed farming scale (server).
@@ -1730,6 +1757,7 @@ function TheContractor:draw()
     TCVergeGuide.draw()
     -- 168: a ploughing trial's plot and path.
     TCPloughTrial.draw()
+    TCFieldScanDebug.draw()
 end
 
 -- After every event file: TC_DATA_UPDATED for each of ours.
@@ -1737,5 +1765,6 @@ TCDataUpdated.install()
 TheContractor.installSaveHook()
 TheContractor.installInitialClientStateHook()
 TheContractor.installStartMissionHook()
+TheContractorFields.installHooks()
 
 addModEventListener(TheContractor)

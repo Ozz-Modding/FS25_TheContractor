@@ -2066,6 +2066,19 @@
 		<text name="tc_letting_problem_buildings" text="Auf diesem Land stehen Gebäude oder andere Objekte von dir, deshalb kann es nicht verpachtet werden." />
 		<text name="tc_letting_problem_gone" text="Dieses Angebot gilt nicht mehr." />
 		<text name="tc_letting_problem_notLet" text="Dieses Land ist nicht mehr verpachtet." />
+		<text name="tc_fields_mapRecalculate" text="Felder neu berechnen" />
+		<text name="tc_fields_problem_noPermission" text="Das kann nur ein Hofmanager." />
+		<text name="tc_fields_problem_notYours" text="Dieses Land gehört nicht zu deinem Hof." />
+		<text name="tc_fields_problem_inUse" text="Hier ist gerade etwas los: ein Auftrag, ein Ereignis oder jemand bei der Arbeit. Versuche es danach noch einmal." />
+		<text name="tc_fields_problem_busy" text="Die Felder eines anderen Landes werden gerade neu berechnet. Versuche es gleich noch einmal." />
+		<text name="tc_fields_problem_fieldTasks" text="Das Spiel hat für dieses Feld noch Arbeiten ausstehen. Versuche es gleich noch einmal." />
+		<text name="tc_fields_result_changed" text="Das Feld hatte %s und hat jetzt %s." />
+		<text name="tc_fields_result_new" text="Dieses Land hat jetzt ein Feld mit %s." />
+		<text name="tc_fields_result_same" text="Nichts hat sich geändert: Das Feld hat %s." />
+		<text name="tc_fields_result_none" text="Auf diesem Land wurde kein Feld gefunden, also hat sich nichts geändert." />
+		<text name="tc_fields_result_many" text="Dieses Land hat jetzt %d Felder, zusammen %s." />
+		<text name="tc_fields_result_sameMany" text="Nichts hat sich geändert: Dieses Land hat %d Felder, zusammen %s." />
+		<text name="tc_fields_part" text="Feld %s: %s" />
 		<text name="tc_claims_cause_tampering" text="während der Reparatur entnommene oder ausgetauschte Teile" />
 		<text name="tc_drivers_customerVehicle" text="%s ist eine Kundenmaschine zur Reparatur. KI-Helfer, AutoDrive, Courseplay und Follow Me können sie nicht fahren." />
 		<text name="tc_drivers_customerVehicleDialog" text="Dies ist eine Kundenmaschine zur Reparatur. KI-Helfer, AutoDrive, Courseplay und Follow Me können sie nicht fahren." />
@@ -2413,7 +2426,7 @@
 		<text name="tc_overheads_renewalBodyLoaded" text="Dein Vertrag „%s“ verlängert sich im Monat %s, Jahr %d. Der Jahresbeitrag beträgt %s bei jährlicher Zahlung (12%% günstiger) oder %s monatlich. Ohne Antwort läuft der Vertrag zu den bisherigen Zahlungsbedingungen weiter (%s). Im neuen Beitrag sind +%d%% Zuschlag für %d Schadensfälle in den letzten drei Jahren enthalten. Du kannst den Vertrag auch kündigen." />
 		<text name="tc_overhead_publicLiability" text="Betriebshaftpflicht" />
 		<text name="tc_overhead_publicLiability_desc" text="Deckt bei Aufträgen verursachte Schäden an Pflanzen und Flächen der Kunden, abzüglich %s Selbstbehalt je Schaden. Jahresbeitrag %s plus %s je Arbeitskraft, +35%% je Schaden in den letzten drei Jahren." />
-		<text name="tc_claims_title" text="Schadenersatzforderung: Feld %d" />
+		<text name="tc_claims_title" text="Schadenersatzforderung: Feld %s" />
 		<text name="tc_theft_eventName" text="Fahrzeugdiebstahl" />
 		<text name="tc_theft_stolenTitle" text="Gestohlen: %s" />
 		<text name="tc_theft_stolenBody" text="Dein Fahrzeug %s wurde gestohlen. Polizeiliches Aktenzeichen: %s. Nach Abschluss der Ermittlungen erhältst du Nachricht." />
@@ -2607,10 +2620,10 @@
 		<text name="tc_courtesy_returnedNotice" text="Ersatzfahrzeug %s von der Versicherung abgeholt" />
 		<text name="tc_finances_claimsWithPayouts" text="%s (Versicherungsleistungen %s)" />
 		<text name="tc_finances_receivedWithGoodNews" text="%s (zuzüglich %s Erstattungen)" />
-		<text name="tc_claims_bodyInsured" text="Der Eigentümer von Feld %d meldet: %s %s (Auftrag: %s). Forderung: %s. Die Haftpflicht übernimmt bis auf deinen Selbstbehalt von %s. Dein Beitrag steigt drei Jahre lang, dein Ruf sinkt." />
-		<text name="tc_claims_bodyUninsured" text="Der Eigentümer von Feld %d meldet: %s %s (Auftrag: %s). Forderung: %s. Ohne Haftpflicht zahlst du die vollen %s. Dein Ruf sinkt." />
-		<text name="tc_claims_noticeInsured" text="Schaden auf Feld %d: Dein Selbstbehalt beträgt %s. Den Rest übernimmt die Versicherung." />
-		<text name="tc_claims_noticeUninsured" text="Schaden auf Feld %d: %s vollständig selbst bezahlt, kein Versicherungsschutz." />
+		<text name="tc_claims_bodyInsured" text="Der Eigentümer von Feld %s meldet: %s %s (Auftrag: %s). Forderung: %s. Die Haftpflicht übernimmt bis auf deinen Selbstbehalt von %s. Dein Beitrag steigt drei Jahre lang, dein Ruf sinkt." />
+		<text name="tc_claims_bodyUninsured" text="Der Eigentümer von Feld %s meldet: %s %s (Auftrag: %s). Forderung: %s. Ohne Haftpflicht zahlst du die vollen %s. Dein Ruf sinkt." />
+		<text name="tc_claims_noticeInsured" text="Schaden auf Feld %s: Dein Selbstbehalt beträgt %s. Den Rest übernimmt die Versicherung." />
+		<text name="tc_claims_noticeUninsured" text="Schaden auf Feld %s: %s vollständig selbst bezahlt, kein Versicherungsschutz." />
 		<text name="tc_claims_cause_ruts" text="hinterließ tiefe Fahrspuren auf dem Feld" />
 		<text name="tc_claims_cause_compaction" text="bearbeitete den Boden bei zu hoher Feuchte und verdichtete ihn" />
 		<text name="tc_claims_cause_boundary" text="beschädigte Hecke und Zaun an der Feldgrenze" />
@@ -3058,7 +3071,9 @@
 		<text name="tc_help_planning_5_title" text="Fristen" />
 		<text name="tc_help_planning_5" text="Ist ein Auftrag am Ende des Fälligkeitstags offen, scheitert er. Siehe „Qualität, Vergütung und gescheiterte Aufträge“. Eine Änderung der Tage pro Monat erhält den Zielmonat. Ein Oktoberauftrag bleibt im Oktober fällig." />
 		<text name="tc_help_planning_6_title" text="Deine eigenen Felder" />
-		<text name="tc_help_planning_6" text="Mit „Neuer Auftrag“ setzt du auf deinen Feldern eigene Mitarbeiter und Maschinen ein. Wähle Feld, Arbeit (alles, was im kommenden Jahr ansteht: Aussaat in den Monaten der Frucht, die Ernte einer noch wachsenden Frucht ab ihrer voraussichtlichen Reife), gegebenenfalls die Frucht zur Aussaat, den frühesten Beginn und den Termin. Die Zuteilung läuft wie gewohnt. Es gibt keinen Kunden, keine Zahlung, Rufänderung oder Qualitätswertung. Eine verpasste Frist bleibt folgenlos. Dein Team ist schneller vor Ort und zurück, sammelt aber weiterhin Erfahrung. Bei einer Ernte wählst du, in welches deiner Silos die Frucht kommt (eigene stehen vor gemeinsamen). Ein angeheuertes Team kippt sie dort ab; ist es voll, geht sie in dein nächstes Silo mit Platz und du wirst benachrichtigt. Das Team hält erst an, wenn alle voll sind. Das Feld wird nicht vorbereitet: Zum Wenden oder Pressen muss das Mäh- oder Schwadgut bereits liegen. Pflügen und Grubbern geht jederzeit, auch in eine reife Frucht hinein, Düngen und Kalken, bis das Feld voll versorgt ist, doch Dünger wirkt nicht auf reifer Frucht und Kalk nicht auf wachsender. Einen noch nicht zugeteilten Auftrag entfernst du über „Auftrag absagen“ (oder „Auftrag verwalten“, wenn er auch ausgeschrieben werden kann)." />
+		<text name="tc_help_planning_6" text="Mit „Neuer Auftrag“ setzt du auf deinen Feldern eigene Mitarbeiter und Maschinen ein. Wähle Feld, Arbeit (alles, was im kommenden Jahr ansteht: Aussaat in den Monaten der Frucht, die Ernte einer noch wachsenden Frucht ab ihrer voraussichtlichen Reife), gegebenenfalls die Frucht zur Aussaat, den frühesten Beginn und den Termin. Die Zuteilung läuft wie gewohnt. Es gibt keinen Kunden, keine Zahlung, Rufänderung oder Qualitätswertung. Eine verpasste Frist bleibt folgenlos. Dein Team ist schneller vor Ort und zurück, sammelt aber weiterhin Erfahrung. Bei einer Ernte wählst du, in welches deiner Silos die Frucht kommt (eigene stehen vor gemeinsamen). Ein angeheuertes Team kippt sie dort ab; ist es voll, geht sie in dein nächstes Silo mit Platz und du wirst benachrichtigt. Das Team hält erst an, wenn alle voll sind. Das Feld wird nicht vorbereitet: Zum Wenden oder Pressen muss das Mäh- oder Schwadgut bereits liegen. Pflügen, Grubbern und Düngen geht jederzeit, auch auf bereits bearbeitetem Boden, Kalken, bis das Feld voll versorgt ist, doch Dünger wirkt nicht auf reifer Frucht und Kalk nicht auf wachsender. Einen noch nicht zugeteilten Auftrag entfernst du über „Auftrag absagen“ (oder „Auftrag verwalten“, wenn er auch ausgeschrieben werden kann)." />
+		<text name="tc_help_planning_fields_title" text="Ein Feld verändern" />
+		<text name="tc_help_planning_fields" text="Wenn du ein Feld auf deinem eigenen Land vergrößerst, verkleinerst oder ein neues pflügst, wissen die Aufträge erst davon, wenn du es sagst. Wähle das Land auf der Karte im Spiel und dann Felder neu berechnen: Der Boden wird neu gelesen und das Feld bekommt seine jetzige Form, damit Größe, Aufträge und Fortschritt stimmen. Das geht auch auf gepachtetem oder verpachtetem Land, aber nicht, solange es dort einen Auftrag gibt. Hat das Land mehrere getrennte Feldstücke, ist jedes ein Feld mit eigenen Aufträgen: Teilst du Feld 12, bleibt der größte Teil 12 und der andere wird 12b." />
 		<text name="tc_help_planning_7_title" text="Aufträge an andere Unternehmen ausschreiben" />
 		<text name="tc_help_planning_7" text="Im Mehrspielermodus kannst du einen Auftrag auf deinem eigenen Feld stattdessen an die anderen Unternehmen ausschreiben: Wähle das beim Anlegen des Auftrags oder nutze „Auftrag ausschreiben“ bei einem nicht zugeteilten Auftrag. Der vorgeschlagene Preis richtet sich nach dem Wert der Arbeit, und du kannst in 10-%-Schritten weniger oder mehr bieten. Jedes andere Unternehmen erhält das Angebot im Posteingang und kann es ohne Verhandlung annehmen oder ablehnen. Wer zuerst annimmt, erledigt den Auftrag. Danach stellt es dir eine Rechnung, und einen Monat später wird der Betrag von deinem Konto abgebucht, unabhängig vom Kontostand. Wird die Frist verpasst, ist nichts zu zahlen. Nimmt niemand an (alle lehnen ab, bis zum Mittag am Tag der Frist), erhältst du Bescheid und der Auftrag liegt wieder bei dir. „Ausschreibung zurückziehen“ nimmt eine Ausschreibung zurück, die noch niemand angenommen hat. Übernimmst du den ausgeschriebenen Auftrag eines anderen Unternehmens, bringt er Geld und Ruf wie jeder Auftrag, aber Feld und Frucht gehören dem anderen: Es wird nichts bereitgestellt oder aufgeräumt, und ein angeheuertes Team bringt das Erntegut in dessen Silos. Sobald er angenommen ist, kannst du ihn absagen, bis 5 Prozent erledigt sind, und zahlst die geleistete Arbeit und ein Viertel des Rests; danach bist du gebunden. Das ausführende Unternehmen kann ihn jederzeit zurückgeben: Es zahlt dir 15 Prozent des Preises, verliert Ansehen wie bei einem versäumten Auftrag und bekommt nichts für die geleistete Arbeit. In beiden Fällen liegt der Auftrag wieder bei dir." />
 		<text name="tc_help_allocating_title" text="Ein Team zuteilen" />

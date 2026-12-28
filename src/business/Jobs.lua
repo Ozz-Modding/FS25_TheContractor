@@ -651,10 +651,9 @@ function TheContractorJobs:applyJobDelivery(farmId, jobId, deliveredLiters, requ
     -- 124, 126: a yard job completes as it's delivered, which says so.
     if isDelivered and not wasDelivered and not job:isYardJob() and g_client ~= nil and
             g_currentMission:getFarmId() == farmId then
-        local field = g_fieldManager:getFieldById(job.fieldId)
         g_currentMission:addIngameNotification(FSBaseMission.INGAME_NOTIFICATION_OK,
             string.format(g_i18n:getText("tc_haulage_deliveryComplete"),
-                field ~= nil and field:getName() or tostring(job.fieldId)))
+                TCFieldIds.getName(job.fieldId)))
     end
 end
 
@@ -692,10 +691,9 @@ function TheContractorJobs:applyJobSupplyStatus(farmId, jobId, status, fillTypeN
 
     if status ~= nil and not wasWaiting and g_client ~= nil and g_currentMission:getFarmId() == farmId and
         isMissableState(job.state) then
-        local field = g_fieldManager:getFieldById(job.fieldId)
         g_currentMission:addIngameNotification(FSBaseMission.INGAME_NOTIFICATION_CRITICAL,
             string.format(g_i18n:getText("tc_supplies_onHold"), job:getTypeText(),
-                field ~= nil and field:getName() or tostring(job.fieldId), job:getSupplyStatusText()))
+                TCFieldIds.getName(job.fieldId), job:getSupplyStatusText()))
     end
 end
 
@@ -1380,7 +1378,7 @@ function TheContractorJobs.isKitOnField(job)
         return false
     end
     local x, _, z = getWorldTranslation(machine.rootNode)
-    return g_farmlandManager:getFarmlandIdAtWorldPosition(x, z) == farmland.id
+    return TCFieldIds.isOnFieldsLand(field, x, z)
 end
 
 -- Why a job can't be taken over by a player right now, as an l10n key, or
@@ -3597,7 +3595,7 @@ function TheContractorJobs.registerConsoleCommands()
         args = "<jobType> <fieldId> <skill 1-10> <price> <period 1-12> <day>",
         description = "Create a job with every detail set by hand, unchecked",
         run = function(farmId, args)
-            local fieldId, skill, price = tonumber(args[2]), tonumber(args[3]), tonumber(args[4])
+            local fieldId, skill, price = TCFieldIds.parse(args[2]), tonumber(args[3]), tonumber(args[4])
             local targetPeriod, targetDay = tonumber(args[5]), tonumber(args[6])
             if args[1] == nil or fieldId == nil or skill == nil or price == nil or targetPeriod == nil or
                 targetDay == nil then

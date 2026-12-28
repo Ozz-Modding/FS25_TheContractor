@@ -17,6 +17,8 @@ function TCInitialClientStateEvent:writeStream(streamId, connection)
     -- First, so anything read after it dates past days right.
     TCCalendarHistory.writeInitialClientState(streamId, connection)
     tc.Settings:writeInitialClientState(streamId, connection)
+    -- 265: before the jobs, which look their fields up.
+    tc.Fields:writeInitialClientState(streamId, connection)
     tc.Reputation:writeInitialClientState(streamId, connection)
     tc.Jobs:writeInitialClientState(streamId, connection)
     tc.Staff:writeInitialClientState(streamId, connection)
@@ -86,6 +88,7 @@ function TCInitialClientStateEvent:readStream(streamId, connection)
 
     TCCalendarHistory.readInitialClientState(streamId, connection)
     tc.Settings:readInitialClientState(streamId, connection)
+    tc.Fields:readInitialClientState(streamId, connection)
     tc.Reputation:readInitialClientState(streamId, connection)
     tc.Jobs:readInitialClientState(streamId, connection)
     tc.Staff:readInitialClientState(streamId, connection)

@@ -168,6 +168,12 @@ function stubs.install()
                 return newFunc(self, oldFunc, ...)
             end
         end,
+        prependedFunction = function(oldFunc, newFunc)
+            return function(...)
+                newFunc(...)
+                oldFunc(...)
+            end
+        end,
         appendedFunction = function(oldFunc, newFunc)
             return function(...)
                 oldFunc(...)
@@ -227,6 +233,9 @@ function stubs.install()
         end,
         formatVolume = function(_, liters)
             return string.format("%d l", math.floor(liters))
+        end,
+        formatArea = function(_, hectares, precision)
+            return string.format("%." .. (precision or 2) .. "f ha", hectares)
         end,
         formatDistance = function(_, metres)
             return string.format("%d m", math.floor(metres))
@@ -599,6 +608,9 @@ function stubs.install()
     -- Every src/ file logs through it. On, so world.logs gets the info lines.
     world:load("src/util/TCLog.lua")
     TCLog.enabled = true
+
+    -- 266: naming a field, in every module that shows one.
+    world:load("src/util/TCFieldIds.lua")
 
     -- Every date a job or event books goes through it (160).
     world:load("src/util/TCCalendar.lua")

@@ -163,11 +163,13 @@ TheContractorJobGeneration_mt = Class(TheContractorJobGeneration)
 --                    offers it only with one on the field.
 --   ownFieldRule     on the farm's own field (TCOwnFieldJobs) the job's
 --                    offered by what the work would do there now, not by
---                    vanilla's contract rules: "tillage" (any crop, unless
---                    the ground's already worked to doneGroundTypes, the
---                    FieldGroundType names its progress counts), "fertilize"
---                    (the spray level below its top and fertiliser would
---                    land) or "lime" (likewise the lime level)
+--                    vanilla's contract rules: "lime" (the lime level below
+--                    its top and lime would land), "roll" or "mulch"
+--   ownFieldAlways   on the farm's own field the job's always offered, any
+--                    month, whatever's there. Progress is read as usual, so
+--                    it starts from what's done already.
+--   doneGroundTypes  the FieldGroundType names a tillage job's progress
+--                    counts as done
 --   noOwnField       203: never made for the farm's own field
 --                    (TCOwnFieldJobs): bale wrap is the player's alone, so a
 --                    job of it on their own bales is no help
@@ -236,7 +238,7 @@ TheContractorJobGeneration.JOB_TYPES = {
         skill = "harvesting", offerWeight = 2,
         workAreaTypes = { "CUTTER", "COMBINECHOPPER", "COMBINESWATH", "FRUITPREPARER", "TEDDER" } },
     cultivate = { implementSpec = "spec_cultivator", excludedSpecs = { "spec_plow" }, vanillaMission = CultivateMission,
-        rewardPerHa = 2300, reputationPerHa = 7.8, skill = "tillage", ownFieldRule = "tillage",
+        rewardPerHa = 2300, reputationPerHa = 7.8, skill = "tillage", ownFieldAlways = true,
         doneGroundTypes = { "STUBBLE_TILLAGE", "CULTIVATED", "SEEDBED" },
         workAreaTypes = { "CULTIVATOR" } },
     sow = { implementSpec = "spec_sowingMachine", vanillaMission = SowMission, recordsPlannedCrop = true,
@@ -244,7 +246,7 @@ TheContractorJobGeneration.JOB_TYPES = {
         reputationPerHa = 6.8, skill = "seeding",
         workAreaTypes = { "SOWINGMACHINE", "RIDGEMARKER" } },
     plow = { implementSpec = "spec_plow", vanillaMission = PlowMission, rewardPerHa = 2800, reputationPerHa = 9.5,
-        skill = "tillage", ownFieldRule = "tillage", doneGroundTypes = { "PLOWED" },
+        skill = "tillage", ownFieldAlways = true, doneGroundTypes = { "PLOWED" },
         workAreaTypes = { "PLOW" } },
     mow = { implementSpec = "spec_mower", vanillaMission = MowMission, recordsCrop = true, grassWork = "standing",
         seasonRule = "noWinterOrEarlySpring", rewardPerHa = 2500, reputationPerHa = 8.5, skill = "grassland",
@@ -265,7 +267,7 @@ TheContractorJobGeneration.JOB_TYPES = {
     fertilize = { implementSpec = "spec_sprayer", vanillaMission = FertilizeMission, startState = "sprayLevel",
         supplyFillTypeNames = { "FERTILIZER", "LIQUIDFERTILIZER", "MANURE", "LIQUIDMANURE", "DIGESTATE" },
         modSupplyFillTypeNames = TheContractorJobGeneration.SOIL_FERTILIZER_PRODUCTS.fertilize, seasonRule = "noWinter",
-        spreads = true, rewardPerHa = 1500, reputationPerHa = 5.1, skill = "cropCare", ownFieldRule = "fertilize",
+        spreads = true, rewardPerHa = 1500, reputationPerHa = 5.1, skill = "cropCare", ownFieldAlways = true,
         offerWithinMonth = true,
         workAreaTypes = { "SPRAYER" } },
     herbicide = { implementSpec = "spec_sprayer", vanillaMission = HerbicideMission, startState = "weedState",
@@ -1995,8 +1997,8 @@ function TheContractorJobGeneration.registerConsoleCommands()
 
             local job = tc.JobGeneration:tryGenerateJob(farmId, jobType)
             if job ~= nil then
-                return string.format("Offered %s job %d on field %d to farm %d (%s, due period %d day %d, skill %d%s)",
-                    jobType, job.id, job.fieldId, farmId, g_i18n:formatMoney(job:getPrice(), 0, true, true),
+                return string.format("Offered %s job %d on field %s to farm %d (%s, due period %d day %d, skill %d%s)",
+                    jobType, job.id, TCFieldIds.getName(job.fieldId), farmId, g_i18n:formatMoney(job:getPrice(), 0, true, true),
                     job.targetPeriod, job.targetDayInPeriod, job.requiredSkillLevel,
                     job.equipmentAvailable and "" or ", farm lacks the equipment")
             end

@@ -59,6 +59,10 @@ end
 
 local function getEdge(polygon, i)
     local a = polygon[i]
+    -- 265: a slit out to a hole is no edge to stand at.
+    if polygon.slits ~= nil and polygon.slits[i] then
+        return a, 0, 0, 0
+    end
     local b = polygon[i % #polygon + 1]
     local dx, dz = b.x - a.x, b.z - a.z
     return a, dx, dz, math.sqrt(dx * dx + dz * dz)

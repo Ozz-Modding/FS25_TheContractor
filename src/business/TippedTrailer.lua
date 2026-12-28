@@ -639,12 +639,12 @@ function TheContractorTippedTrailer:onTipped(incident)
     if worker ~= nil then
         tc.Morale:adjust(farmId, { worker }, TheContractorTippedTrailer.MORALE_PENALTY)
         -- 211: a strike for it?
-        tc.Strikes:onMessUp(farmId, worker.id, TheContractorStrikes.REASON.TIPPED_TRAILER, { data.fieldId })
+        tc.Strikes:onMessUp(farmId, worker.id, TheContractorStrikes.REASON.TIPPED_TRAILER, { TCFieldIds.getName(data.fieldId) })
     end
     tc.Reputation:addReputation(farmId, -data.reputationPenalty)
 
     data.noticeId = tc.Notices:publish(farmId, string.format(g_i18n:getText("tc_tippedTrailer_notice"),
-        data.vehicleName, data.fieldId))
+        data.vehicleName, TCFieldIds.getName(data.fieldId)))
 
     -- 106: its load beside it, once both are down (the heap keeps out
     -- from under them).
@@ -666,7 +666,7 @@ function TheContractorTippedTrailer:postMessage(incident, spillJob)
     local tc = g_currentMission.TheContractor
     local data = incident.data
     local hasTractor = data.tractorName ~= ""
-    local args = { data.fieldId, data.workerName, data.vehicleName }
+    local args = { TCFieldIds.getName(data.fieldId), data.workerName, data.vehicleName }
     if hasTractor then
         table.insert(args, data.tractorName)
     end

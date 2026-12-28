@@ -33,8 +33,7 @@ local function getField(fieldId)
 end
 
 local function getFieldName(job)
-    local field = getField(job.fieldId)
-    return field ~= nil and field:getName() or tostring(job.fieldId)
+    return TCFieldIds.getName(job.fieldId)
 end
 
 -- { x, z } of the silo picked for the job's crop: where it's tipped, or the

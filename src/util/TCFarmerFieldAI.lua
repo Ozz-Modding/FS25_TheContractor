@@ -534,7 +534,7 @@ function TCFarmerFieldAI.removeBales(outing)
         if bale.isa ~= nil and bale:isa(Bale) and bale:getOwnerFarmId() == AccessHandler.EVERYONE and
                 bale:getFillType() == fillTypeIndex and not bale:getIsMounted() then
             local x, _, z = getWorldTranslation(bale.nodeId)
-            if g_farmlandManager:getFarmlandIdAtWorldPosition(x, z) == farmland.id then
+            if TCFieldIds.isOnFieldsLand(field, x, z) then
                 table.insert(bales, bale)
             end
         end

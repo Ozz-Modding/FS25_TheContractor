@@ -554,7 +554,7 @@ test("tipping: out of the cooldown, unhitched, put down, both damaged, morale an
 
     local message = world.messages[1]
     assertEquals(message.bodyKey, "tc_tippedTrailer_bodyNoSpill", "nothing spilt")
-    assertEquals(message.args[1], 12, "the field")
+    assertEquals(message.args[1], "12", "the field")
     assertEquals(message.args[2], "Worker 2", "who was driving")
     assertEquals(message.args[4], "Haul tractor", "and what")
     assertEquals(message.actions, nil, "nothing to choose: just a Dismiss")

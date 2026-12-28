@@ -750,9 +750,9 @@ end
 
 -- Auto-empty ------------------------------------------------------------------
 
-local function isOnFarmland(vehicle, farmlandId)
+local function isOnFieldsLand(vehicle, field)
     local x, _, z = getWorldTranslation(vehicle.rootNode)
-    return g_farmlandManager:getFarmlandIdAtWorldPosition(x, z) == farmlandId
+    return TCFieldIds.isOnFieldsLand(field, x, z)
 end
 
 -- 203: the farm's own crop, carted home -----------------------------------------
@@ -893,7 +893,7 @@ local function autoEmptyJobHarvesters(job, isFinal)
             if capacity ~= nil and capacity > 0 and capacity ~= math.huge and
                 vehicle:getFillUnitFillType(fillUnitIndex) == fillTypeIndex and
                 vehicle:getFillUnitFillLevel(fillUnitIndex) >= math.max(capacity * emptyRatio, 0.001) and
-                (isFinal or isOnFarmland(vehicle, farmland.id)) then
+                (isFinal or isOnFieldsLand(vehicle, field)) then
                 local level = vehicle:getFillUnitFillLevel(fillUnitIndex)
                 vehicle:addFillUnitFillLevel(vehicle:getOwnerFarmId(), fillUnitIndex, -math.huge, fillTypeIndex,
                     ToolType.UNDEFINED, nil)
@@ -1151,7 +1151,7 @@ function TCHaulage.onHarvested(combine, liters, outputFillType)
             TCHaulage.getDeliveryFillType(job) == outputFillType then
             local field = g_fieldManager:getFieldById(job.fieldId)
             local farmland = field ~= nil and field:getFarmland() or nil
-            if farmland ~= nil and isOnFarmland(combine, farmland.id) then
+            if farmland ~= nil and isOnFieldsLand(combine, field) then
                 job.harvestedLiters = job.harvestedLiters + liters
                 return
             end

@@ -463,9 +463,8 @@ end
 function TheContractorJob:getLocationText()
     if self.workshop ~= nil then
         if self.workshop.fieldId ~= nil then
-            local field = g_fieldManager:getFieldById(self.workshop.fieldId)
             return string.format(g_i18n:getText("tc_breakdown_location"), self.workshop.vehicleName or "?",
-                field ~= nil and field:getName() or tostring(self.workshop.fieldId))
+                TCFieldIds.getName(self.workshop.fieldId))
         end
         -- 116: a favour's machine in its farmer's yard.
         if self.workshop.yardFarmlandId ~= nil then
@@ -474,8 +473,7 @@ function TheContractorJob:getLocationText()
         end
         return self.workshop.vehicleName or "?"
     end
-    local field = g_fieldManager:getFieldById(self.fieldId)
-    local name = field ~= nil and field:getName() or tostring(self.fieldId)
+    local name = TCFieldIds.getName(self.fieldId)
     -- 234: bales to the edge of a farmer's field: "Tom's field 12".
     if self:isFieldDrop() then
         return string.format(g_i18n:getText("tc_yardBales_fieldLocation"), self:getCustomerName() or "?", name)
@@ -575,16 +573,15 @@ function TheContractorJob:getSummaryText()
             "tc_yardBales_summaryLine"
         return string.format(g_i18n:getText(key), self:getDisplayTitle(), self:getLocationText())
     end
-    local field = g_fieldManager:getFieldById(self.fieldId)
     -- 203: the farm's own field has no quality score.
     if self:isOwnField() then
         return string.format(g_i18n:getText("tc_summary_lineOwnField"), self:getDisplayTitle(),
-            field ~= nil and field:getName() or tostring(self.fieldId),
+            TCFieldIds.getName(self.fieldId),
             TheContractorJob.formatMinutes(self:getTimeTakenMinutes()),
             g_i18n:formatMoney(self.fuelCost, 0, true, true), self.fuelUsedLiters)
     end
     return string.format(g_i18n:getText("tc_summary_line"), self:getDisplayTitle(),
-        field ~= nil and field:getName() or tostring(self.fieldId),
+        TCFieldIds.getName(self.fieldId),
         TheContractorJob.formatMinutes(self:getTimeTakenMinutes()),
         g_i18n:formatMoney(self.fuelCost, 0, true, true), self.fuelUsedLiters, self.qualityScore or 0)
 end
@@ -802,8 +799,7 @@ end
 -- field).
 function TheContractorJob:getListFieldText()
     local function fieldName(fieldId)
-        local field = g_fieldManager:getFieldById(fieldId)
-        return field ~= nil and field:getName() or tostring(fieldId)
+        return TCFieldIds.getName(fieldId)
     end
     local function farmlandText(farmlandId)
         return farmlandId ~= nil and farmlandId ~= 0 and tostring(farmlandId) or "-"

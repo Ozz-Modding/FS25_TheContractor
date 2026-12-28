@@ -156,10 +156,9 @@ end
 function TheContractorEventDay.getMessageArgs(message)
     local farmers = g_currentMission.TheContractor.Farmers
     local host = farmers ~= nil and farmers:getPerson(message.payload.farmerId) or nil
-    local field = g_fieldManager ~= nil and g_fieldManager:getFieldById(message.payload.fieldId) or nil
     local args = {
         host ~= nil and host.name or g_i18n:getText("tc_inbox_customerUnknown"),
-        field ~= nil and field:getName() or tostring(message.payload.fieldId),
+        TCFieldIds.getName(message.payload.fieldId),
         message.args[1] or "",
     }
     for i = 2, #message.args do
@@ -556,15 +555,15 @@ end
 function TheContractorEventDay:getFieldSite(fieldId)
     local field = g_fieldManager:getFieldById(fieldId)
     if field == nil then
-        return nil, string.format("No field %d.", fieldId)
+        return nil, string.format("No field %s.", TCFieldIds.getName(fieldId))
     end
     local refusal = TheContractorAuctionSite.getFieldRefusal(field)
     if refusal ~= nil then
-        return nil, string.format("Field %d can't hold the %s: %s.", fieldId, self.NAME, refusal)
+        return nil, string.format("Field %s can't hold the %s: %s.", TCFieldIds.getName(fieldId), self.NAME, refusal)
     end
     local holder = getHolder(field)
     if holder == nil then
-        return nil, string.format("Field %d can't hold the %s: no farmer holds it.", fieldId, self.NAME)
+        return nil, string.format("Field %s can't hold the %s: no farmer holds it.", TCFieldIds.getName(fieldId), self.NAME)
     end
     local entrance = TCAuctionLayout.findEntrance(TCAuctionCrowd.getFieldPolygon(field),
         TheContractorFallenTree.sampleRoads(), TCAuctionLayout.RULES.entranceReach)
@@ -1099,7 +1098,7 @@ function TheContractorEventDay:describe()
     local farmers = g_currentMission.TheContractor.Farmers
     local host = farmers ~= nil and farmers:getPerson(event.hostFarmerId) or nil
     local lines = {
-        string.format("%s %d on field %d, held by %s: %s.", self.TITLE, event.id, event.fieldId,
+        string.format("%s %d on field %s, held by %s: %s.", self.TITLE, event.id, TCFieldIds.getName(event.fieldId),
             host ~= nil and host.name or ("farmer " .. event.hostFarmerId), event.state),
         string.format("  Announced %s; signs up %s; reminder %s; %s.",
             TCCalendar.formatDay(event.announcedDay), TCCalendar.formatDay(event.signsDay),

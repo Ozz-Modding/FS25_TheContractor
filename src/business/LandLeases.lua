@@ -229,7 +229,7 @@ function TheContractorLandLeases.getFields(farmlandId)
             table.insert(fields, field)
         end
     end
-    table.sort(fields, function(a, b) return a:getId() < b:getId() end)
+    table.sort(fields, function(a, b) return TCFieldIds.isBefore(a:getId(), b:getId()) end)
     return fields
 end
 
@@ -237,7 +237,7 @@ end
 function TheContractorLandLeases.getFieldsText(farmlandId)
     local ids, hectares = {}, 0
     for _, field in ipairs(TheContractorLandLeases.getFields(farmlandId)) do
-        table.insert(ids, tostring(field:getId()))
+        table.insert(ids, TCFieldIds.getName(field:getId()))
         hectares = hectares + field:getAreaHa()
     end
     return #ids > 0 and table.concat(ids, ", ") or "-", hectares

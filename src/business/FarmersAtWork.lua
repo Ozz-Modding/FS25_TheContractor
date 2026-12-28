@@ -362,7 +362,7 @@ end
 -- sow, whatever the field's state or plan (its ground's made ready).
 function TheContractorFarmersAtWork:trySend(fieldId, work, isManual, isRead, forcedFruitTypeIndex)
     if self.outing ~= nil then
-        return string.format("a farmer's already out, on field %d", self.outing.fieldId)
+        return string.format("a farmer's already out, on field %s", TCFieldIds.getName(self.outing.fieldId))
     end
     local tc = g_currentMission.TheContractor
     local field = g_fieldManager:getFieldById(fieldId)
@@ -428,7 +428,7 @@ function TheContractorFarmersAtWork:sendOut(fieldId, work, fruitTypeIndex)
         end
         table.insert(problems, string.format("%s: %s", candidate, problem))
     end
-    return string.format("Nobody can go to field %d. %s.", fieldId, table.concat(problems, "; "))
+    return string.format("Nobody can go to field %s. %s.", TCFieldIds.getName(fieldId), table.concat(problems, "; "))
 end
 
 -- Whether a farmer has something else on: waiting by a machine of theirs
@@ -681,7 +681,7 @@ function TheContractorFarmersAtWork:retry(outing)
         outing.isForced and outing.fruitTypeIndex or nil)
     if problem ~= nil then
         self.failedDays[outing.fieldId .. "|" .. outing.work] = getToday()
-        self.lastText = string.format("Field %d (%s) not tried again: %s", outing.fieldId, outing.work, problem)
+        self.lastText = string.format("Field %s (%s) not tried again: %s", TCFieldIds.getName(outing.fieldId), outing.work, problem)
         TCLog.info("TheContractor: field %d (%s) not tried again: %s", outing.fieldId, outing.work, problem)
     end
 end
@@ -736,7 +736,7 @@ function TheContractorFarmersAtWork:onUnsuited(machines)
     local outing = self.outing
     self.unsuited[TheContractorFarmersAtWork.getUnsuitedKey(machines, outing.work, outing.fruitTypeIndex)] = true
     outing.reason = "their machines can't do this crop"
-    self.lastText = string.format("Field %d (%s): %s can't do it.", outing.fieldId, outing.work,
+    self.lastText = string.format("Field %s (%s): %s can't do it.", TCFieldIds.getName(outing.fieldId), outing.work,
         (machines[2] or machines[1]).xmlFilename)
     TCLog.info("TheContractor: field %d (%s): %s can't do it", outing.fieldId, outing.work,
         (machines[2] or machines[1]).xmlFilename)
@@ -805,7 +805,7 @@ function TheContractorFarmersAtWork:endOuting()
     if outing.hasStarted then
         TheContractorFarmersAtWork.clearCutCrop(outing)
     end
-    self.lastText = string.format("Last out: farmer #%d on field %d, %s (%s)", outing.farmerId, outing.fieldId,
+    self.lastText = string.format("Last out: farmer #%d on field %s, %s (%s)", outing.farmerId, TCFieldIds.getName(outing.fieldId),
         outing.work, outing.reason or "stopped")
     TCLog.info("TheContractor: farmer #%d home from field %d", outing.farmerId, outing.fieldId)
     self:sync()
@@ -1054,8 +1054,8 @@ function TheContractorFarmersAtWork:describe()
         return "No farmer's out." .. (self.lastText ~= nil and "\n" .. self.lastText or "") .. self:describeRejected()
     end
     local farmer = self:getFarmer()
-    local lines = { string.format("%s (#%d) on field %d, %s: %s%s", farmer ~= nil and farmer.name or "?",
-        outing.farmerId, outing.fieldId, outing.work, outing.stage,
+    local lines = { string.format("%s (#%d) on field %s, %s: %s%s", farmer ~= nil and farmer.name or "?",
+        outing.farmerId, TCFieldIds.getName(outing.fieldId), outing.work, outing.stage,
         outing.reason ~= nil and " (" .. outing.reason .. ")" or "") }
     for i, vehicleId in ipairs(outing.vehicleIds) do
         local vehicle = NetworkUtil.getObject(vehicleId)
@@ -1078,7 +1078,7 @@ end
 function TheContractorFarmersAtWork:describeRejected()
     local parts = {}
     for _, entry in ipairs(self.rejected) do
-        table.insert(parts, string.format("field %d (%s)", entry.fieldId, entry.work))
+        table.insert(parts, string.format("field %s (%s)", TCFieldIds.getName(entry.fieldId), entry.work))
     end
     return #parts > 0 and "\nOffers let go, for farmers to do: " .. table.concat(parts, ", ") or ""
 end
@@ -1119,7 +1119,7 @@ function TheContractorFarmersAtWork.registerConsoleCommands()
                 end
                 return farmersAtWork:endOuting() and "The farmer's gone home." or "No farmer's out."
             end
-            local fieldId = tonumber(action)
+            local fieldId = TCFieldIds.parse(action)
             local work = args[2] ~= nil and string.lower(args[2]) or nil
             if fieldId == nil or args[4] ~= nil or (args[3] ~= nil and work ~= "sow") or
                     (work ~= nil and TheContractorFarmersAtWork.WORK[work] == nil) then

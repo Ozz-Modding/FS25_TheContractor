@@ -3406,7 +3406,7 @@ function MenuContractor:updateInboxDetails()
     self.inboxLabelDelivery:setText(g_i18n:getText("tc_detail_deliverTo"))
 
     local field = g_fieldManager:getFieldById(job.fieldId)
-    local fieldText = field ~= nil and field:getName() or tostring(job.fieldId)
+    local fieldText = TCFieldIds.getName(job.fieldId)
     if field ~= nil and field:getAreaHa() ~= nil then
         fieldText = string.format(g_i18n:getText("tc_inbox_fieldValue"), fieldText,
             g_i18n:formatArea(field:getAreaHa(), 2))
@@ -8335,10 +8335,10 @@ function MenuContractor:updatePersonDetails(row)
     self.staffPersonRowYard:setVisible(not person.isOfficial)
     if not person.isOfficial then
         local land = g_i18n:getText("tc_people_landNone")
-        if row.farmlandCount == 1 then
+        if row.fieldCount == 1 then
             land = string.format(g_i18n:getText("tc_people_landOne"), formatAcres(row.acres))
-        elseif row.farmlandCount > 1 then
-            land = string.format(g_i18n:getText("tc_people_landMany"), formatAcres(row.acres), row.farmlandCount)
+        elseif row.fieldCount > 1 then
+            land = string.format(g_i18n:getText("tc_people_landMany"), formatAcres(row.acres), row.fieldCount)
         end
         self.staffPersonLand:setText(land)
         self.staffPersonYard:setText(person.yardFarmlandId ~= nil and
@@ -8676,8 +8676,7 @@ end
 MenuContractor.LOGBOOK_VEHICLE_SORTS = { "lastUsed", "hours", "faults", "name" }
 
 local function getFieldName(fieldId)
-    local field = g_fieldManager:getFieldById(fieldId)
-    return field ~= nil and field:getName() or tostring(fieldId)
+    return TCFieldIds.getName(fieldId)
 end
 
 -- 100: a workshop job's entry - no field, crew or travel to speak of.
@@ -10163,9 +10162,8 @@ end
 local function getAuctionArgs(auction)
     local tc = g_currentMission.TheContractor
     local host = tc.Farmers ~= nil and tc.Farmers:getPerson(auction.hostFarmerId) or nil
-    local field = g_fieldManager:getFieldById(auction.fieldId)
     return host ~= nil and host.name or g_i18n:getText("tc_inbox_customerUnknown"),
-        field ~= nil and field:getName() or tostring(auction.fieldId), formatMonotonicDay(auction.day)
+        TCFieldIds.getName(auction.fieldId), formatMonotonicDay(auction.day)
 end
 
 -- What the tab was last drawn from: redrawn when a lot comes out, closes or
@@ -10396,14 +10394,12 @@ function MenuContractor:refreshShowState()
 
     if event ~= nil then
         local host = tc.Farmers ~= nil and tc.Farmers:getPerson(event.hostFarmerId) or nil
-        local field = g_fieldManager:getFieldById(event.fieldId)
         local summary = string.format(g_i18n:getText("tc_show_tabSummary"),
             host ~= nil and host.name or g_i18n:getText("tc_inbox_customerUnknown"),
-            field ~= nil and field:getName() or tostring(event.fieldId), formatMonotonicDay(event.day))
+            TCFieldIds.getName(event.fieldId), formatMonotonicDay(event.day))
         if event.ploughFieldId ~= nil and event.ploughFieldId ~= event.fieldId then
-            local ploughField = g_fieldManager:getFieldById(event.ploughFieldId)
             summary = summary .. " " .. string.format(g_i18n:getText("tc_show_tabPloughField"),
-                ploughField ~= nil and ploughField:getName() or tostring(event.ploughFieldId))
+                TCFieldIds.getName(event.ploughFieldId))
         end
         -- 188: one deadline for the animals, 09:30 on the day (the rest's
         -- in the entry rows' tooltips). 190: for a new class; a class on

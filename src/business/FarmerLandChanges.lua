@@ -262,7 +262,7 @@ function TheContractorFarmerLandChanges.getFieldSoldArgs(message)
     local payload = message.payload or {}
     local place
     if payload.fieldId ~= nil then
-        place = string.format(g_i18n:getText("tc_fieldSold_placeField"), tostring(payload.fieldId))
+        place = string.format(g_i18n:getText("tc_fieldSold_placeField"), TCFieldIds.getName(payload.fieldId))
     else
         place = string.format(g_i18n:getText("tc_fieldSold_placeFarmland"), tostring(payload.farmlandId))
     end

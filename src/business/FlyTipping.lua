@@ -693,7 +693,7 @@ function TheContractorFlyTipping:offerPile(incident, trial)
         titleKey, bodyKey = "tc_flyTipping_roadsideOfferTitle", "tc_flyTipping_roadsideOfferBody"
     end
     tc.Inbox:postMessage(incident.farmId, TheContractorFlyTipping.MESSAGE_KIND, titleKey,
-        bodyKey, { data.fieldId, #pieces }, nil,
+        bodyKey, { TCFieldIds.getName(data.fieldId), #pieces }, nil,
         { incidentId = incident.id, jobId = job.id })
     TCLog.info("TheContractor: farm %d incident %d: %d pieces fly-tipped %s field %d, job %d offered",
         incident.farmId, incident.id, #pieces, data.roadside and "on the verge by" or "on", data.fieldId, job.id)

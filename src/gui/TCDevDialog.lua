@@ -601,12 +601,12 @@ function TCDevDialog.getFieldChoices()
         if a.farmlandId ~= b.farmlandId then
             return a.farmlandId < b.farmlandId
         end
-        return a.fieldId < b.fieldId
+        return TCFieldIds.isBefore(a.fieldId, b.fieldId)
     end)
     for _, entry in ipairs(entries) do
         entry.label = string.format("Farmland %d", entry.farmlandId)
         if fieldCount[entry.farmlandId] > 1 or entry.fieldId ~= entry.farmlandId then
-            entry.label = string.format("%s (field %d)", entry.label, entry.fieldId)
+            entry.label = string.format("%s (field %s)", entry.label, TCFieldIds.getName(entry.fieldId))
         end
     end
     return entries

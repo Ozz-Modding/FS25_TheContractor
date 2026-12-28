@@ -134,7 +134,7 @@ function TheContractorJoyriders:onDamage(incident)
     local tc = g_currentMission.TheContractor
     if data.isOwnField then
         tc.Inbox:postMessage(incident.farmId, TheContractorJoyriders.MESSAGE_KIND, "tc_joyriders_ownTitle",
-            "tc_joyriders_ownBody", { data.fieldId }, nil, { incidentId = incident.id })
+            "tc_joyriders_ownBody", { TCFieldIds.getName(data.fieldId) }, nil, { incidentId = incident.id })
         TCLog.info("TheContractor: farm %d incident %d: joyriders tore up the farm's own field %d", incident.farmId,
             incident.id, data.fieldId)
         return TheContractorRandomEvents.DONE
@@ -150,7 +150,7 @@ function TheContractorJoyriders:onDamage(incident)
     job.followOnSow = true
 
     tc.Inbox:postMessage(incident.farmId, TheContractorJoyriders.MESSAGE_KIND, "tc_joyriders_offerTitle",
-        "tc_joyriders_offerBody", { data.fieldId }, nil, { incidentId = incident.id, jobId = job.id })
+        "tc_joyriders_offerBody", { TCFieldIds.getName(data.fieldId) }, nil, { incidentId = incident.id, jobId = job.id })
     TCLog.info("TheContractor: farm %d incident %d: joyriders tore up field %d, plow job %d offered",
         incident.farmId, incident.id, data.fieldId, job.id)
     return TheContractorRandomEvents.DONE
@@ -188,7 +188,7 @@ function TheContractorJoyriders:onJobCompleted(job, random)
     end
 
     tc.Inbox:postMessage(job.farmId, TheContractorJoyriders.MESSAGE_KIND, "tc_joyriders_sowTitle",
-        "tc_joyriders_sowBody", { job.fieldId }, nil, { jobId = sowJob.id })
+        "tc_joyriders_sowBody", { TCFieldIds.getName(job.fieldId) }, nil, { jobId = sowJob.id })
     TCLog.info("TheContractor: farm %d job %d: follow-on grass sow job %d offered on field %d", job.farmId, job.id,
         sowJob.id, job.fieldId)
     return sowJob
