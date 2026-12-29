@@ -169,6 +169,7 @@
 		<text name="tc_equipment_need_trailerTractor" text="Een tractor om de aanhanger van de boer te trekken (deze staat vol op hun erf)" />
 		<text name="tc_equipment_need_palletFlatbed" text="Een dieplader of platte wagen (en een heftruck of lader) voor de pallets van de boer op zijn erf" />
 		<text name="tc_equipment_need_animalTrailerTractor" text="Een tractor voor de veetrailer van de boer (staat geladen klaar)" />
+		<text name="tc_equipment_need_machineTransport" text="Niets als je de machine kunt rijden; anders een tractor of dieplader" />
 		<text name="tc_equipment_need_diesel" text="Diesel uit je eigen voorraad, in wat het ook vervoert (brandstofaanhanger, dieseltankpallet)" />
 		<text name="tc_equipment_need_impactWrench" text="Slagmoersleutel (Advanced Damage System)" />
 		<text name="tc_detail_age" text="Leeftijd" />
@@ -434,6 +435,9 @@
 		<text name="tc_jobType_yardHaul" text="Een lading verkopen" />
 		<text name="tc_jobType_yardPallets" text="Pallets verkopen" />
 		<text name="tc_jobType_yardAnimals" text="Dieren verkopen" />
+		<text name="tc_jobType_machineDelivery" text="Machine bezorgen" />
+		<text name="tc_jobType_machineCollection" text="Machine ophalen" />
+		<text name="tc_jobType_machineExchange" text="Machines wisselen" />
 		<text name="tc_jobType_emergencyRefuel" text="Noodtankbeurt" />
 		<text name="tc_jobType_attendAuction" text="Veiling bijwonen" />
 		<text name="tc_jobType_attendShow" text="Beurs bijwonen" />
@@ -1928,6 +1932,31 @@
 		<text name="tc_yardAnimals_missedNotification" text="Taak mislukt: de dieren van de boer zijn niet vóór de deadline verkocht." />
 		<text name="tc_yardAnimals_lateTitle" text="Waar is mijn trailer?" />
 		<text name="tc_yardAnimals_lateBody" text="Mijn dieren heb je verkocht, maar de trailer kwam niet op tijd terug en ik moest hem zelf ophalen. Ik betaal de helft van wat we afspraken: %s. %s" />
+		<text name="tc_machineDelivery_eventName" text="Een machine van een boer om te bezorgen of op te halen" />
+		<text name="tc_machineDelivery_offerTitle" text="Kun je mijn nieuwe machine ophalen?" />
+		<text name="tc_machineDelivery_offerBody" text="Bij de dealer staat mijn vervangende machine klaar: %s. Ik heb niemand om hem op te halen. Kun je hem van de winkel naar mijn erf brengen? %s Zet hem los neer in het gemarkeerde vak. Ik betaal je voor het transport. Bedankt, %s" />
+		<text name="tc_machineDelivery_drive" text="Je kunt ermee hierheen rijden. Afmetingen: %s." />
+		<text name="tc_machineDelivery_tow" text="Er is een tractor of dieplader voor nodig. Afmetingen: %s." />
+		<text name="tc_machineDelivery_waitingValue" text="Wacht op plek bij de winkel" />
+		<text name="tc_machineDelivery_chipWaiting" text="Wacht bij winkel" />
+		<text name="tc_machineDelivery_readyNotification" text="De machine van de boer staat klaar bij de winkel: %s" />
+		<text name="tc_machineDelivery_missedNotification" text="Taak mislukt: de nieuwe machine van de boer is niet vóór de deadline bezorgd." />
+		<text name="tc_machineCollection_offerTitle" text="Kun je mijn oude machine terugbrengen?" />
+		<text name="tc_machineCollection_offerBody" text="Ik heb mijn oude machine ingeruild: %s. Die moet terug naar de dealer. Kun je hem van mijn erf naar de winkel brengen? %s Zet hem daar los neer in het gemarkeerde vak. Ik betaal je voor het transport. Bedankt, %s" />
+		<text name="tc_machineExchange_offerTitle" text="Kun je mijn machines omwisselen?" />
+		<text name="tc_machineExchange_offerBody" text="Bij de dealer staat mijn vervangende machine klaar: %s. De oude moet terug: %s. Kun je de nieuwe naar mijn erf en de oude naar de winkel brengen, in welke volgorde je wilt? %s Zet elke machine los neer in het eigen gemarkeerde vak. Ik betaal je voor beide ritten. Bedankt, %s" />
+		<text name="tc_machineExchange_drive" text="Je kunt met allebei rijden. Afmetingen: %s en %s." />
+		<text name="tc_machineExchange_tow" text="Er is een tractor of dieplader voor nodig. Afmetingen: %s en %s." />
+		<text name="tc_machineDelivery_newLabel" text="Nieuwe machine" />
+		<text name="tc_machineDelivery_oldLabel" text="Oude machine" />
+		<text name="tc_machineDelivery_doneValue" text="Bezorgd" />
+		<text name="tc_machineDelivery_oldWaitingValue" text="Wacht op plek op het erf" />
+		<text name="tc_machineExchange_chipHalf" text="1 van 2 bezorgd" />
+		<text name="tc_machineExchange_newDoneNotification" text="De nieuwe machine is bezorgd. Breng nu de oude naar de winkel: %s" />
+		<text name="tc_machineExchange_oldDoneNotification" text="De oude machine staat bij de winkel. Breng nu de nieuwe naar het erf: %s" />
+		<text name="tc_machineDelivery_shop" text="Winkel" />
+		<text name="tc_machineCollection_missedNotification" text="Taak mislukt: de oude machine van de boer is niet vóór de deadline naar de winkel gebracht." />
+		<text name="tc_machineExchange_missedNotification" text="Taak mislukt: de machines van de boer zijn niet vóór de deadline omgewisseld." />
 		<text name="tc_refuel_eventName" text="Een boerenmachine zonder diesel" />
 		<text name="tc_refuel_offerTitle" text="Kun je me wat diesel brengen?" />
 		<text name="tc_refuel_offerBody_headland" text="Mijn %s is leeg op veld %s. Ik probeerde de kopakker af te maken voordat ik ging tanken, maar hij haperde en stopte met nog één doorgang te gaan. Zou je me vandaag wat diesel kunnen brengen? Met %s kom ik thuis. Ik betaal voor de diesel en de moeite. Bedankt, %s" />
@@ -3382,7 +3411,7 @@
 		<text name="tc_help_farmerMachines_5_title" text="Werk op hun eigen velden" />
 		<text name="tc_help_farmerMachines_5" text="Overdag kun je een boer op een eigen veld aan het werk zien, van zaaien en spuiten tot maaien en oogsten, één tegelijk. Ze beginnen met aanbiedingen die je hebt afgewezen of laten verlopen, en doen daarna ander werk dat je niet is aangeboden. De oogst is van hen, ook het gemaaide gras, en je kunt niet in hun machines stappen. De instelling Boeren bewerken hun velden zet het uit." />
 		<text name="tc_help_farmerMachines_4_title" text="Slijtage en vervanging"/>
-		<text name="tc_help_farmerMachines_4" text="Hun machines maken draaiuren in de maanden dat ze werken (trekkers het hele jaar, de combine in de oogst, grondbewerkings- en grasmachines in hun seizoen) en worden elke maand ouder. Is een machine versleten, dan vervangt de boer hem door een nieuwe of gebruikte, hetzelfde model als jij het koos. Machines toont de draaiuren en leeftijd van elke machine."/>
+		<text name="tc_help_farmerMachines_4" text="Hun machines maken draaiuren in de maanden dat ze werken (trekkers het hele jaar, de combine in de oogst, grondbewerkings- en grasmachines in hun seizoen) en worden elke maand ouder. Is een machine versleten, dan vervangt de boer hem door een nieuwe of gebruikte, hetzelfde model als jij het koos. Machines toont de draaiuren en leeftijd van elke machine. Soms vragen ze jou om hem bij de winkel op te halen, de oude terug te brengen, of allebei: rijd, sleep of vervoer elke machine naar het gemarkeerde vak, op hun erf of naast de winkel."/>
 		<text name="tc_help_yardJobs_title" text="Een boer helpen" />
 		<text name="tc_help_yardJobs_1" text="Sommige boeren vragen je om hulp bij iets anders dan het werk op het land. Deze klussen kun je altijd zelf doen." />
 		<text name="tc_help_yardJobs_2_title" text="Balen naar het erf" />

@@ -177,7 +177,9 @@ end
 -- 152's auction lots to inspect, and 075's dump sites (from the offer).
 -- 107's fallen trees have one per tree still on its road, keyed
 -- "<jobId>_<n>". 176's drop points are keyed "<jobId>_delivery", 230's
--- bunkers "<jobId>_bunker", 254's animal dealers "<jobId>_dealer".
+-- bunkers "<jobId>_bunker", 254's animal dealers "<jobId>_dealer",
+-- 271's areas in a yard "<jobId>_yard" and at the shop "<jobId>_shop", with
+-- an exchange's old machine "<jobId>_old".
 function TCJobHotspots.getSpotPositions(farmId)
     local positions = {}
     for jobId, vehicle in pairs(TCJobHotspots.getBreakdownMachines(farmId)) do
@@ -216,6 +218,13 @@ function TCJobHotspots.getSpotPositions(farmId)
             local trailer, dealer, back = TheContractorYardAnimals.getSpots(job)
             positions[job.id] = trailer or back
             positions[job.id .. "_dealer"] = dealer
+        elseif job.transport ~= nil then
+            -- 271: on the farmer's machines, and where they're to be left.
+            local spots = TheContractorTransport.getSpots(job)
+            positions[job.id] = spots.newMachine or spots.oldMachine
+            positions[job.id .. "_old"] = spots.newMachine ~= nil and spots.oldMachine or nil
+            positions[job.id .. "_yard"] = spots.yard
+            positions[job.id .. "_shop"] = spots.shop
         elseif job.refuel ~= nil then
             -- 127: on the farmer's machine run dry.
             positions[job.id] = TheContractorEmergencyRefuel.getSpot(job)

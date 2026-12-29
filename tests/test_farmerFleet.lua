@@ -1276,7 +1276,12 @@ test("229: worn out, a machine is replaced under the same id, new or used", func
     local small = world.small
     local id, count = small.id, #world.farmer.machines
     small.hours, small.seed, small.fitted = 40, 5, { battery = 3 }
-    F.ageFleet(world.farmer, 3, 40, F.buildCatalog(), always(0.1), noneOut)
+    local oldXmlFilename, oldAge = small.xmlFilename, small.ageMonths
+    local replaced = F.ageFleet(world.farmer, 3, 40, F.buildCatalog(), always(0.1), noneOut)
+    -- 272: and what it was is kept, for the job to take it back.
+    assertEquals(replaced[1].old.xmlFilename, oldXmlFilename)
+    assertTrue(replaced[1].old.hours >= 40)
+    assertEquals(replaced[1].old.ageMonths, oldAge + 1)
     assertEquals(small.id, id)
     assertEquals(small.role, "smallTractor")
     assertTrue(small.seed ~= 5, "a new seed")

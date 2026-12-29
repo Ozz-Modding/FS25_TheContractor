@@ -325,6 +325,9 @@ function TheContractorYardBales.getOpenJobs()
             elseif job.yardAnimals ~= nil and not job:isTerminal() then
                 -- 254: or their animals.
                 farmers[job.yardAnimals.farmerId or 0] = true
+            elseif job.transport ~= nil and not job:isTerminal() then
+                -- 271: or their new machine on its way.
+                farmers[job.transport.farmerId or 0] = true
             elseif job.silage ~= nil and not job:isTerminal() then
                 -- 230: or grass for their bunker.
                 farmers[job.customerId or 0] = true
@@ -1460,6 +1463,11 @@ function TheContractorYardBales.getWantedMarkings()
     for _, job in ipairs(tc.Jobs:getAllJobs(farmId)) do
         if job.yardDelivery ~= nil and isTakenOn(job) then
             wanted[job.id] = job.yardDelivery
+        elseif job.transport ~= nil and isTakenOn(job) then
+            -- 271: where a farmer's machines are to be left.
+            for key, area in pairs(TheContractorTransport.getMarkedAreas(job)) do
+                wanted[key] = area
+            end
         end
     end
     return wanted
@@ -1486,6 +1494,10 @@ end
 function TheContractorYardBales.loadMarking(area)
     local Y = TheContractorYardBales
     local y = getTerrainHeightAtWorldPos(g_terrainNode, area.x, 0, area.z)
+    if area.isFloor then
+        -- 272: on the shop's paving, not under it.
+        y = TCZoneOutlines.getFloorY(area.x, area.z, y, false)
+    end
     local node, sharedLoadRequestId = loadNodeAt(Utils.getFilename(Y.MARKING_FILENAME, TheContractor.dir), area.x, y,
         area.z, area.rotY or 0)
     if node == nil then
@@ -1493,8 +1505,11 @@ function TheContractorYardBales.loadMarking(area)
     end
     local marking = { node = node, sharedLoadRequestId = sharedLoadRequestId, x = area.x, z = area.z,
         rotY = area.rotY }
-    marking.iconNode, marking.iconLoadRequestId = loadNodeAt(Utils.getFilename(Y.ICON_FILENAME, nil), area.x,
-        y + Y.ICON_GROUND_OFFSET, area.z, 0)
+    -- 271: no bales over a machine's area.
+    if not area.noIcon then
+        marking.iconNode, marking.iconLoadRequestId = loadNodeAt(Utils.getFilename(Y.ICON_FILENAME, nil), area.x,
+            y + Y.ICON_GROUND_OFFSET, area.z, 0)
+    end
     if marking.iconNode ~= nil then
         g_currentMission:addTriggerMarker(marking.iconNode)
     end

@@ -169,6 +169,7 @@
 		<text name="tc_equipment_need_trailerTractor" text="En traktor til at trække landmandens trailer (den venter fuld i deres gård)" />
 		<text name="tc_equipment_need_palletFlatbed" text="En fladvogn (og en truck eller læsser) til landmandens paller i gården" />
 		<text name="tc_equipment_need_animalTrailerTractor" text="En traktor til landmandens dyretrailer (den venter læsset)" />
+		<text name="tc_equipment_need_machineTransport" text="Intet til en maskine, du kan køre; ellers en traktor eller blokvogn" />
 		<text name="tc_equipment_need_diesel" text="Diesel fra dit eget lager, i hvad der transporterer den (brændstoftrailer, dieseltankpalle)" />
 		<text name="tc_equipment_need_impactWrench" text="Slagnøgle (Advanced Damage System)" />
 		<text name="tc_detail_age" text="Alder" />
@@ -434,6 +435,9 @@
 		<text name="tc_jobType_yardHaul" text="Sælg en last" />
 		<text name="tc_jobType_yardPallets" text="Sælg paller" />
 		<text name="tc_jobType_yardAnimals" text="Sælg dyr" />
+		<text name="tc_jobType_machineDelivery" text="Levér maskine" />
+		<text name="tc_jobType_machineCollection" text="Hent maskine" />
+		<text name="tc_jobType_machineExchange" text="Byt maskiner" />
 		<text name="tc_jobType_emergencyRefuel" text="Nødoptankning" />
 		<text name="tc_jobType_attendAuction" text="Deltag i auktion" />
 		<text name="tc_jobType_attendShow" text="Deltag i udstilling" />
@@ -1928,6 +1932,31 @@
 		<text name="tc_yardAnimals_missedNotification" text="Job mislykkedes: landmandens dyr blev ikke solgt inden deadline." />
 		<text name="tc_yardAnimals_lateTitle" text="Hvor er min trailer?" />
 		<text name="tc_yardAnimals_lateBody" text="Du fik solgt mine dyr, men traileren kom ikke tilbage til tiden, og jeg måtte selv hente den. Jeg betaler halvdelen af det aftalte: %s. %s" />
+		<text name="tc_machineDelivery_eventName" text="En landmands maskine skal leveres eller hentes" />
+		<text name="tc_machineDelivery_offerTitle" text="Kan du hente min nye maskine?" />
+		<text name="tc_machineDelivery_offerBody" text="Forhandleren har min erstatningsmaskine klar: %s. Jeg har ingen til at hente den. Kan du bringe den fra butikken til min gård? %s Stil den alene i det markerede område. Jeg betaler dig for transporten. Tak, %s" />
+		<text name="tc_machineDelivery_drive" text="Du kan køre den herhen. Mål: %s." />
+		<text name="tc_machineDelivery_tow" text="Den kræver en traktor eller en blokvogn. Mål: %s." />
+		<text name="tc_machineDelivery_waitingValue" text="Venter på plads ved butikken" />
+		<text name="tc_machineDelivery_chipWaiting" text="Venter ved butik" />
+		<text name="tc_machineDelivery_readyNotification" text="Landmandens maskine er klar ved butikken: %s" />
+		<text name="tc_machineDelivery_missedNotification" text="Job mislykkedes: landmandens nye maskine blev ikke leveret inden deadline." />
+		<text name="tc_machineCollection_offerTitle" text="Kan du køre min gamle maskine tilbage?" />
+		<text name="tc_machineCollection_offerBody" text="Jeg har givet min gamle maskine i bytte: %s. Den skal tilbage til forhandleren. Kan du køre den fra min gård til butikken? %s Stil den alene i det markerede område dér. Jeg betaler dig for transporten. Tak, %s" />
+		<text name="tc_machineExchange_offerTitle" text="Kan du bytte mine maskiner?" />
+		<text name="tc_machineExchange_offerBody" text="Forhandleren har min erstatningsmaskine klar: %s. Den gamle skal tilbage: %s. Kan du bringe den nye til min gård og den gamle til butikken, i den rækkefølge der passer dig? %s Stil hver af dem alene i sit markerede område. Jeg betaler dig for begge ture. Tak, %s" />
+		<text name="tc_machineExchange_drive" text="Du kan køre dem begge. Mål: %s og %s." />
+		<text name="tc_machineExchange_tow" text="De kræver en traktor eller en blokvogn. Mål: %s og %s." />
+		<text name="tc_machineDelivery_newLabel" text="Ny maskine" />
+		<text name="tc_machineDelivery_oldLabel" text="Gammel maskine" />
+		<text name="tc_machineDelivery_doneValue" text="Leveret" />
+		<text name="tc_machineDelivery_oldWaitingValue" text="Venter på plads i gården" />
+		<text name="tc_machineExchange_chipHalf" text="1 af 2 leveret" />
+		<text name="tc_machineExchange_newDoneNotification" text="Den nye maskine er leveret. Kør nu den gamle til butikken: %s" />
+		<text name="tc_machineExchange_oldDoneNotification" text="Den gamle maskine er ved butikken. Bring nu den nye til gården: %s" />
+		<text name="tc_machineDelivery_shop" text="Butik" />
+		<text name="tc_machineCollection_missedNotification" text="Job mislykkedes: landmandens gamle maskine blev ikke kørt til butikken inden deadline." />
+		<text name="tc_machineExchange_missedNotification" text="Job mislykkedes: landmandens maskiner blev ikke byttet inden deadline." />
 		<text name="tc_refuel_eventName" text="En landmandsmaskine er løbet tør for diesel" />
 		<text name="tc_refuel_offerTitle" text="Kan du give mig noget diesel?" />
 		<text name="tc_refuel_offerBody_headland" text="Min %s er løbet tør på mark %s. Jeg prøvede at færdiggøre forageren, før jeg fyldte op, og den hostede og stoppede med én gennemkørsel tilbage. Kan du bringe mig noget diesel i dag? %s får mig hjem. Jeg betaler for dieselen og dit besvær. Tak, %s" />
@@ -3382,7 +3411,7 @@
 		<text name="tc_help_farmerMachines_5_title" text="Arbejde på egne marker" />
 		<text name="tc_help_farmerMachines_5" text="Om dagen kan du se en landmand arbejde på sin egen mark, fra såning og sprøjtning til græsslåning og høst, én ad gangen. De begynder med tilbud, du har afvist eller ladet udløbe, og derefter andet arbejde, du ikke er blevet tilbudt. Afgrøden er deres, også det slåede græs, og du kan ikke sætte dig ind i deres maskiner. Indstillingen Landmænd arbejder på deres marker slår det fra." />
 		<text name="tc_help_farmerMachines_4_title" text="Slid og udskiftning"/>
-		<text name="tc_help_farmerMachines_4" text="Deres maskiner får timer på i de måneder, de arbejder (traktorer hele året, mejetærskeren i høsten, jordbehandlings- og græsmaskiner i deres sæson), og bliver ældre hver måned. Når en maskine er slidt op, udskifter landmanden den med en ny eller brugt, samme model hvis du valgte den. Maskiner viser hver maskines timer og alder."/>
+		<text name="tc_help_farmerMachines_4" text="Deres maskiner får timer på i de måneder, de arbejder (traktorer hele året, mejetærskeren i høsten, jordbehandlings- og græsmaskiner i deres sæson), og bliver ældre hver måned. Når en maskine er slidt op, udskifter landmanden den med en ny eller brugt, samme model hvis du valgte den. Maskiner viser hver maskines timer og alder. Nogle gange beder de dig hente den i butikken, køre den gamle tilbage eller begge dele: kør, træk eller transportér hver af dem til sit markerede område, i deres gård eller ved siden af butikken."/>
 		<text name="tc_help_yardJobs_title" text="Hjælp til en landmand" />
 		<text name="tc_help_yardJobs_1" text="Nogle landmænd beder dig om hjælp til noget andet end markarbejde. Disse ting kan du altid selv klare." />
 		<text name="tc_help_yardJobs_2_title" text="Baller til gården" />

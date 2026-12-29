@@ -421,6 +421,11 @@ end
 --   getCompletion(job)  a measure that isn't a density-map scan at all
 --   adjust(job, fieldFraction)  the scan's fraction is only part of the
 --                    job: this turns it into the job's completion
+-- 271, 272: a farmer's machines, each left where it goes.
+local TRANSPORT_HANDLER = { getCompletion = function(job)
+    return TheContractorTransport.getCompletion(job)
+end }
+
 local JOB_TYPE_HANDLERS = {
     cultivate = { createModifier = createCultivateModifier },
     plow = { createModifier = createPlowModifier },
@@ -457,6 +462,9 @@ local JOB_TYPE_HANDLERS = {
     yardAnimals = { getCompletion = function(job)
         return TheContractorYardAnimals.getCompletion(job)
     end },
+    machineDelivery = TRANSPORT_HANDLER,
+    machineCollection = TRANSPORT_HANDLER,
+    machineExchange = TRANSPORT_HANDLER,
     -- 127: a farmer's machine, filled to the target share of its tank.
     emergencyRefuel = { getCompletion = function(job)
         return TheContractorEmergencyRefuel.getCompletion(job)

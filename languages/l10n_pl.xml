@@ -169,6 +169,7 @@
 		<text name="tc_equipment_need_trailerTractor" text="Ciągnik do ciągnięcia przyczepy rolnika (czeka pełna na jego podwórku)" />
 		<text name="tc_equipment_need_palletFlatbed" text="Przyczepa platforma (i wózek widłowy lub ładowarka) na palety rolnika na jego podwórzu" />
 		<text name="tc_equipment_need_animalTrailerTractor" text="Ciągnik do przyczepy rolnika na zwierzęta (czeka załadowana)" />
+		<text name="tc_equipment_need_machineTransport" text="Nic, jeśli maszyną da się jechać; w przeciwnym razie ciągnik lub laweta" />
 		<text name="tc_equipment_need_diesel" text="Olej napędowy z własnego magazynu, w czymkolwiek go przewozisz (przyczepa paliwowa, paleta ze zbiornikiem oleju napędowego)" />
 		<text name="tc_equipment_need_impactWrench" text="Klucz udarowy (Advanced Damage System)" />
 		<text name="tc_detail_age" text="Wiek" />
@@ -434,6 +435,9 @@
 		<text name="tc_jobType_yardHaul" text="Sprzedaj ładunek" />
 		<text name="tc_jobType_yardPallets" text="Sprzedaj palety" />
 		<text name="tc_jobType_yardAnimals" text="Sprzedaż zwierząt" />
+		<text name="tc_jobType_machineDelivery" text="Dostawa maszyny" />
+		<text name="tc_jobType_machineCollection" text="Odbiór maszyny" />
+		<text name="tc_jobType_machineExchange" text="Wymiana maszyn" />
 		<text name="tc_jobType_emergencyRefuel" text="Awaryjne tankowanie" />
 		<text name="tc_jobType_attendAuction" text="Weź udział w aukcji" />
 		<text name="tc_jobType_attendShow" text="Weź udział w pokazie" />
@@ -1928,6 +1932,31 @@
 		<text name="tc_yardAnimals_missedNotification" text="Zadanie nieudane: zwierzęta rolnika nie zostały sprzedane przed terminem." />
 		<text name="tc_yardAnimals_lateTitle" text="Gdzie jest moja przyczepa?" />
 		<text name="tc_yardAnimals_lateBody" text="Zwierzęta zostały sprzedane, ale przyczepa nie wróciła na czas i trzeba było po nią jechać. Płacę połowę ustalonej kwoty: %s. %s" />
+		<text name="tc_machineDelivery_eventName" text="Maszyna rolnika do dostarczenia lub odebrania" />
+		<text name="tc_machineDelivery_offerTitle" text="Czy możesz odebrać moją nową maszynę?" />
+		<text name="tc_machineDelivery_offerBody" text="U dealera czeka moja nowa maszyna na wymianę: %s. Nie mam nikogo, kto by ją odebrał. Czy możesz przywieźć ją ze sklepu na moje podwórze? %s Zostaw ją samą na oznaczonym miejscu. Zapłacę za transport. Dzięki, %s" />
+		<text name="tc_machineDelivery_drive" text="Możesz nią przyjechać. Wymiary: %s." />
+		<text name="tc_machineDelivery_tow" text="Potrzebny jest ciągnik lub laweta. Wymiary: %s." />
+		<text name="tc_machineDelivery_waitingValue" text="Czeka na miejsce przy sklepie" />
+		<text name="tc_machineDelivery_chipWaiting" text="Czeka przy sklepie" />
+		<text name="tc_machineDelivery_readyNotification" text="Maszyna rolnika czeka przy sklepie: %s" />
+		<text name="tc_machineDelivery_missedNotification" text="Zadanie nieudane: nowa maszyna rolnika nie została dostarczona przed terminem." />
+		<text name="tc_machineCollection_offerTitle" text="Czy możesz odwieźć moją starą maszynę?" />
+		<text name="tc_machineCollection_offerBody" text="Oddaję w rozliczeniu moją starą maszynę: %s. Musi wrócić do dealera. Czy możesz zawieźć ją z mojego podwórza do sklepu? %s Zostaw ją tam samą na oznaczonym miejscu. Zapłacę za transport. Dzięki, %s" />
+		<text name="tc_machineExchange_offerTitle" text="Czy możesz wymienić moje maszyny?" />
+		<text name="tc_machineExchange_offerBody" text="U dealera czeka moja nowa maszyna na wymianę: %s. Stara musi wrócić: %s. Czy możesz przywieźć nową na moje podwórze, a starą zawieźć do sklepu, w dowolnej kolejności? %s Zostaw każdą samą na jej oznaczonym miejscu. Zapłacę za oba kursy. Dzięki, %s" />
+		<text name="tc_machineExchange_drive" text="Obiema da się jechać. Wymiary: %s i %s." />
+		<text name="tc_machineExchange_tow" text="Potrzebny jest ciągnik lub laweta. Wymiary: %s i %s." />
+		<text name="tc_machineDelivery_newLabel" text="Nowa maszyna" />
+		<text name="tc_machineDelivery_oldLabel" text="Stara maszyna" />
+		<text name="tc_machineDelivery_doneValue" text="Dostarczona" />
+		<text name="tc_machineDelivery_oldWaitingValue" text="Czeka na miejsce na podwórzu" />
+		<text name="tc_machineExchange_chipHalf" text="Dostarczono 1 z 2" />
+		<text name="tc_machineExchange_newDoneNotification" text="Nowa maszyna dostarczona. Teraz zawieź starą do sklepu: %s" />
+		<text name="tc_machineExchange_oldDoneNotification" text="Stara maszyna jest przy sklepie. Teraz przywieź nową na podwórze: %s" />
+		<text name="tc_machineDelivery_shop" text="Sklep" />
+		<text name="tc_machineCollection_missedNotification" text="Zadanie nieudane: stara maszyna rolnika nie została zawieziona do sklepu przed terminem." />
+		<text name="tc_machineExchange_missedNotification" text="Zadanie nieudane: maszyny rolnika nie zostały wymienione przed terminem." />
 		<text name="tc_refuel_eventName" text="Maszyna rolnicza na ropę naftową" />
 		<text name="tc_refuel_offerTitle" text="Czy możesz mi przynieść trochę ropy naftowej?" />
 		<text name="tc_refuel_offerBody_headland" text="Mój %s skończył się na Polu %s. Próbowałem dojechać do końca na uwrociu, zanim zatankowałem, ale zakaszlał i zgasł na jednym przejeździe. Czy mógłbyś mi dziś przywieźć trochę oleju napędowego? %s dowiezie mnie do domu. Zapłacę za paliwo i za twój kłopot. Dzięki, %s" />
@@ -3382,7 +3411,7 @@
 		<text name="tc_help_farmerMachines_5_title" text="Praca na własnych polach" />
 		<text name="tc_help_farmerMachines_5" text="W ciągu dnia możesz zobaczyć rolnika, który pracuje na własnym polu, od siewu i oprysków po koszenie i zbiory, po jednym naraz. Zaczynają od ofert, które zostały przez ciebie odrzucone lub wygasły, a potem biorą się za inne prace, których ci nie zaproponowano. Plon należy do nich, skoszona trawa też, a do ich maszyn nie można wsiąść. Wyłącza to ustawienie Rolnicy pracują na swoich polach." />
 		<text name="tc_help_farmerMachines_4_title" text="Zużycie i wymiana"/>
-		<text name="tc_help_farmerMachines_4" text="Ich maszyny nabijają motogodziny w miesiącach, w których pracują (ciągniki cały rok, kombajn w żniwa, maszyny do uprawy i do zielonek w swoim sezonie), i co miesiąc się starzeją. Gdy maszyna się zużyje, rolnik wymienia ją na nową lub używaną, tego samego modelu, jeśli to ty go wybrałeś. Maszyny pokazują motogodziny i wiek każdej z nich."/>
+		<text name="tc_help_farmerMachines_4" text="Ich maszyny nabijają motogodziny w miesiącach, w których pracują (ciągniki cały rok, kombajn w żniwa, maszyny do uprawy i do zielonek w swoim sezonie), i co miesiąc się starzeją. Gdy maszyna się zużyje, rolnik wymienia ją na nową lub używaną, tego samego modelu, jeśli to ty go wybrałeś. Maszyny pokazują motogodziny i wiek każdej z nich. Czasem proszą cię o odebranie jej ze sklepu, odwiezienie starej albo jedno i drugie: każdą doprowadź, przyholuj lub przewieź na jej oznaczone miejsce, na ich podwórzu lub obok sklepu."/>
 		<text name="tc_help_yardJobs_title" text="Pomoc rolnikowi" />
 		<text name="tc_help_yardJobs_1" text="Niektórzy rolnicy proszą Cię o pomoc w czymś innym niż prace polowe. Zawsze możesz to zrobić sam." />
 		<text name="tc_help_yardJobs_2_title" text="Bele na gospodarstwo" />

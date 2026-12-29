@@ -169,6 +169,7 @@
 		<text name="tc_equipment_need_trailerTractor" text="Un trattore per trainare il rimorchio dell'agricoltore (lo aspetta carico nel suo cortile)" />
 		<text name="tc_equipment_need_palletFlatbed" text="Un rimorchio pianale (e un muletto o caricatore) per i pallet del contadino nel suo cortile" />
 		<text name="tc_equipment_need_animalTrailerTractor" text="Un trattore per il rimorchio bestiame dell'agricoltore (attende già carico)" />
+		<text name="tc_equipment_need_machineTransport" text="Niente se la macchina si guida; altrimenti un trattore o un carrellone" />
 		<text name="tc_equipment_need_diesel" text="Gasolio dalle proprie scorte, con qualsiasi mezzo per trasportarlo (rimorchio cisterna, pallet cisterna per gasolio)" />
 		<text name="tc_equipment_need_impactWrench" text="Avvitatore a impulsi (Advanced Damage System)" />
 		<text name="tc_detail_age" text="Età" />
@@ -434,6 +435,9 @@
 		<text name="tc_jobType_yardHaul" text="Vendita di un carico" />
 		<text name="tc_jobType_yardPallets" text="Vendi pallet" />
 		<text name="tc_jobType_yardAnimals" text="Vendita di animali" />
+		<text name="tc_jobType_machineDelivery" text="Consegna macchina" />
+		<text name="tc_jobType_machineCollection" text="Ritira macchina" />
+		<text name="tc_jobType_machineExchange" text="Scambia macchine" />
 		<text name="tc_jobType_emergencyRefuel" text="Rifornimento di emergenza" />
 		<text name="tc_jobType_attendAuction" text="Partecipazione all'asta" />
 		<text name="tc_jobType_attendShow" text="Partecipa allo spettacolo" />
@@ -1928,6 +1932,31 @@
 		<text name="tc_yardAnimals_missedNotification" text="Lavoro fallito: gli animali dell'agricoltore non sono stati venduti entro la scadenza." />
 		<text name="tc_yardAnimals_lateTitle" text="Dov'è il mio rimorchio?" />
 		<text name="tc_yardAnimals_lateBody" text="I miei animali li hai venduti, ma il rimorchio non è tornato in tempo e sono dovuto andare a riprenderlo. Ti pago metà di quanto concordato: %s. %s" />
+		<text name="tc_machineDelivery_eventName" text="La macchina di un agricoltore da consegnare o ritirare" />
+		<text name="tc_machineDelivery_offerTitle" text="Puoi ritirare la mia nuova macchina?" />
+		<text name="tc_machineDelivery_offerBody" text="Dal concessionario è pronta la mia macchina sostitutiva: %s. Non ho nessuno che la ritiri. Potresti portarla dal negozio al mio cortile? %s Lasciala da sola nell'area segnata. Ti pagherò il trasporto. Grazie, %s" />
+		<text name="tc_machineDelivery_drive" text="Puoi guidarla fin qui. Dimensioni: %s." />
+		<text name="tc_machineDelivery_tow" text="Serve un trattore o un carrellone. Dimensioni: %s." />
+		<text name="tc_machineDelivery_waitingValue" text="In attesa di posto al negozio" />
+		<text name="tc_machineDelivery_chipWaiting" text="Attesa al negozio" />
+		<text name="tc_machineDelivery_readyNotification" text="La macchina dell'agricoltore è pronta al negozio: %s" />
+		<text name="tc_machineDelivery_missedNotification" text="Lavoro fallito: la nuova macchina dell'agricoltore non è stata consegnata entro la scadenza." />
+		<text name="tc_machineCollection_offerTitle" text="Puoi riportare la mia vecchia macchina?" />
+		<text name="tc_machineCollection_offerBody" text="Ho dato in permuta la mia vecchia macchina: %s. Deve tornare dal concessionario. Potresti portarla dal mio cortile al negozio? %s Lasciala da sola nell'area segnata laggiù. Ti pagherò il trasporto. Grazie, %s" />
+		<text name="tc_machineExchange_offerTitle" text="Puoi scambiare le mie macchine?" />
+		<text name="tc_machineExchange_offerBody" text="Dal concessionario è pronta la mia macchina sostitutiva: %s. Quella vecchia deve tornare indietro: %s. Potresti portare la nuova nel mio cortile e la vecchia al negozio, nell'ordine che preferisci? %s Lascia ciascuna da sola nella sua area segnata. Ti pagherò entrambi i viaggi. Grazie, %s" />
+		<text name="tc_machineExchange_drive" text="Puoi guidarle entrambe. Dimensioni: %s e %s." />
+		<text name="tc_machineExchange_tow" text="Serve un trattore o un carrellone. Dimensioni: %s e %s." />
+		<text name="tc_machineDelivery_newLabel" text="Macchina nuova" />
+		<text name="tc_machineDelivery_oldLabel" text="Macchina vecchia" />
+		<text name="tc_machineDelivery_doneValue" text="Consegnata" />
+		<text name="tc_machineDelivery_oldWaitingValue" text="In attesa di posto nel cortile" />
+		<text name="tc_machineExchange_chipHalf" text="1 di 2 consegnata" />
+		<text name="tc_machineExchange_newDoneNotification" text="La macchina nuova è consegnata. Ora porta la vecchia al negozio: %s" />
+		<text name="tc_machineExchange_oldDoneNotification" text="La macchina vecchia è al negozio. Ora porta la nuova nel cortile: %s" />
+		<text name="tc_machineDelivery_shop" text="Negozio" />
+		<text name="tc_machineCollection_missedNotification" text="Lavoro fallito: la vecchia macchina dell'agricoltore non è stata portata al negozio entro la scadenza." />
+		<text name="tc_machineExchange_missedNotification" text="Lavoro fallito: le macchine dell'agricoltore non sono state scambiate entro la scadenza." />
 		<text name="tc_refuel_eventName" text="Una macchina agricola senza gasolio" />
 		<text name="tc_refuel_offerTitle" text="Puoi portarmi del gasolio?" />
 		<text name="tc_refuel_offerBody_headland" text="Il mio %s è rimasto senza carburante sul campo %s. Stavo cercando di finire la testata del fiume prima di fare rifornimento, ma si è spento a un solo passaggio dalla fine. Potresti portarmi del gasolio oggi? %s mi permetterà di tornare a casa. Pagherò io il gasolio e il disturbo. Grazie, %s" />
@@ -3382,7 +3411,7 @@
 		<text name="tc_help_farmerMachines_5_title" text="Al lavoro nei propri campi" />
 		<text name="tc_help_farmerMachines_5" text="Di giorno puoi vedere un agricoltore al lavoro in un proprio campo, dalla semina e dai trattamenti fino allo sfalcio e al raccolto, uno alla volta. Iniziano dalle offerte che hai rifiutato o lasciato scadere, poi fanno altri lavori che non ti sono stati offerti. Il raccolto è loro, anche l'erba falciata, e non puoi salire sulle loro macchine. L'impostazione Gli agricoltori lavorano i loro campi lo disattiva." />
 		<text name="tc_help_farmerMachines_4_title" text="Usura e sostituzione"/>
-		<text name="tc_help_farmerMachines_4" text="Le loro macchine accumulano ore nei mesi in cui lavorano (i trattori tutto l'anno, la mietitrebbia al raccolto, le macchine per la lavorazione del terreno e per il foraggio nella loro stagione) e invecchiano ogni mese. Quando una macchina è consumata, l'agricoltore la sostituisce con una nuova o usata, dello stesso modello se l'hai scelto tu. Macchine mostra le ore e l'età di ciascuna."/>
+		<text name="tc_help_farmerMachines_4" text="Le loro macchine accumulano ore nei mesi in cui lavorano (i trattori tutto l'anno, la mietitrebbia al raccolto, le macchine per la lavorazione del terreno e per il foraggio nella loro stagione) e invecchiano ogni mese. Quando una macchina è consumata, l'agricoltore la sostituisce con una nuova o usata, dello stesso modello se l'hai scelto tu. Macchine mostra le ore e l'età di ciascuna. A volte ti chiedono di ritirarla al negozio, di riportare la vecchia, o entrambe le cose: guida, traina o trasporta ciascuna fino alla sua area segnata, nel loro cortile o accanto al negozio."/>
 		<text name="tc_help_yardJobs_title" text="Aiutare un agricoltore" />
 		<text name="tc_help_yardJobs_1" text="Alcuni agricoltori ti chiedono aiuto per qualcosa di diverso dal lavoro nei campi. Questi lavori sono sempre a tua disposizione." />
 		<text name="tc_help_yardJobs_2_title" text="Balle al cortile" />

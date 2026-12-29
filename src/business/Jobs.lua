@@ -236,12 +236,13 @@ end
 -- job.silage, its farmer's bunker (TheContractorSilage). yardPallets (237)
 -- is a farmer's pallets to sell's job.yardPallets (TheContractorYardPallets),
 -- a haulage job to deliveryStation. yardAnimals (254) is a farmer's animals
--- to sell's job.yardAnimals (TheContractorYardAnimals).
+-- to sell's job.yardAnimals (TheContractorYardAnimals). transport (271) is a
+-- transport job's job.transport (TheContractorTransport).
 function TheContractorJobs:createJob(farmId, jobType, fieldId, requiredSkillLevel, targetPeriod, targetDayInPeriod,
                                       price, equipmentAvailable, fruitTypeName, deadlineDay, includesHaulage,
                                       deliveryStation, startState, workshop, spill, yardDelivery, yardHaul, refuel,
                                       readyDay, auctionId, lotInspection, offerSource, dumpSite, ownField, postedJob,
-                                      verge, cropSiloUniqueId, silage, yardPallets, yardAnimals)
+                                      verge, cropSiloUniqueId, silage, yardPallets, yardAnimals, transport)
     if not g_currentMission:getIsServer() then
         return nil
     end
@@ -274,6 +275,7 @@ function TheContractorJobs:createJob(farmId, jobType, fieldId, requiredSkillLeve
     job.yardHaul = yardHaul
     job.yardPallets = yardPallets
     job.yardAnimals = yardAnimals
+    job.transport = transport
     job.refuel = refuel
     job.auctionId = auctionId
     job.lotInspection = lotInspection
@@ -511,6 +513,10 @@ function TheContractorJobs:onJobAccepted(job, playerName)
     -- 254: and their livestock trailer, loaded.
     if job.yardAnimals ~= nil then
         g_currentMission.TheContractor.YardAnimals:onJobAccepted(job)
+    end
+    -- 271: and their new machine, at the shop.
+    if job.transport ~= nil then
+        g_currentMission.TheContractor.Transport:onJobAccepted(job)
     end
     -- 127: and their machine, run dry on the field.
     if job.refuel ~= nil then
@@ -1091,6 +1097,10 @@ function TheContractorJobs:missJob(job, noPenalty, quiet)
     if job.yardAnimals ~= nil and not noPenalty and
             g_currentMission.TheContractor.YardAnimals:finishLate(job) then
         return
+    end
+    -- 271: a machine there was never room for at the shop is nobody's fault.
+    if job.transport ~= nil and TheContractorTransport.neverOut(job) then
+        noPenalty = true
     end
     -- 126: whether a farmer's load went astray, while the trailer's still
     -- where it was left.
@@ -2532,6 +2542,7 @@ function TheContractorJobs.writeJob(streamId, job)
     TheContractorYardPallets.writeStream(streamId, job.yardPallets)
     -- 254.
     TheContractorYardAnimals.writeStream(streamId, job.yardAnimals)
+    TheContractorTransport.writeStream(streamId, job.transport)
     -- 127.
     TheContractorEmergencyRefuel.writeStream(streamId, job.refuel)
     -- 132. -1 stands in for "ready now".
@@ -2755,6 +2766,7 @@ function TheContractorJobs.readJob(streamId)
     job.yardHaul = TheContractorYardHaul.readStream(streamId)
     job.yardPallets = TheContractorYardPallets.readStream(streamId)
     job.yardAnimals = TheContractorYardAnimals.readStream(streamId)
+    job.transport = TheContractorTransport.readStream(streamId)
     job.refuel = TheContractorEmergencyRefuel.readStream(streamId)
     local readyDay = streamReadInt32(streamId)
     job.readyDay = readyDay >= 0 and readyDay or nil
@@ -2980,6 +2992,7 @@ function TheContractorJobs:loadFromXMLFile(xmlFile)
             job.yardPallets = TheContractorYardPallets.loadFromXML(xmlFile, jobKey .. ".yardPallets")
             -- 254.
             job.yardAnimals = TheContractorYardAnimals.loadFromXML(xmlFile, jobKey .. ".yardAnimals")
+            job.transport = TheContractorTransport.loadFromXML(xmlFile, jobKey .. ".transport")
             -- 127.
             job.refuel = TheContractorEmergencyRefuel.loadFromXML(xmlFile, jobKey .. ".refuel")
             -- 124: its litres are kept with the order, not as haulage's.
@@ -3369,6 +3382,9 @@ function TheContractorJobs:saveToXmlFile(xmlFile)
             end
             if job.yardAnimals ~= nil then
                 TheContractorYardAnimals.saveToXML(xmlFile, jobKey .. ".yardAnimals", job.yardAnimals)
+            end
+            if job.transport ~= nil then
+                TheContractorTransport.saveToXML(xmlFile, jobKey .. ".transport", job.transport)
             end
             if job.refuel ~= nil then
                 TheContractorEmergencyRefuel.saveToXML(xmlFile, jobKey .. ".refuel", job.refuel)

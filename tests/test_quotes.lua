@@ -36,6 +36,7 @@ local function setup()
     TheContractorEmergencyRefuel, TheContractorYardBales, TheContractorYardHaul = noSave, noSave, noSave
     TheContractorYardPallets = noSave
     TheContractorYardAnimals = noSave
+    TheContractorTransport = noSave
     TheContractorRoadsideVerges = noSave
     TCCropSilo = noSave
     world:load("src/util/TCVehicleIds.lua")

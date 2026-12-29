@@ -302,6 +302,7 @@ source(TheContractor.dir .. "src/business/BaleSupply.lua")
 source(TheContractor.dir .. "src/business/YardHaul.lua")
 source(TheContractor.dir .. "src/business/YardPallets.lua")
 source(TheContractor.dir .. "src/business/YardAnimals.lua")
+source(TheContractor.dir .. "src/business/Transport.lua")
 source(TheContractor.dir .. "src/business/Silage.lua")
 source(TheContractor.dir .. "src/business/EmergencyRefuel.lua")
 source(TheContractor.dir .. "src/business/FarmerLandChanges.lua")
@@ -447,6 +448,7 @@ source(TheContractor.dir .. "src/events/TCBaleSupplyStateEvent.lua")
 source(TheContractor.dir .. "src/events/TCYardHaulTrailerEvent.lua")
 source(TheContractor.dir .. "src/events/TCYardPalletsEvent.lua")
 source(TheContractor.dir .. "src/events/TCYardAnimalsEvent.lua")
+source(TheContractor.dir .. "src/events/TCTransportEvent.lua")
 source(TheContractor.dir .. "src/events/TCRefuelMachineEvent.lua")
 source(TheContractor.dir .. "src/events/TCFarmDeletedEvent.lua")
 source(TheContractor.dir .. "src/events/TCVehicleReplacedEvent.lua")
@@ -648,6 +650,9 @@ function TheContractor:loadMap()
     -- 254: a farmer's animals to sell, their trailer to bring back.
     self.YardAnimals = TheContractorYardAnimals.new()
     self.YardAnimals:register(self.RandomEvents, self.Inbox)
+    -- 271: a farmer's new machine to fetch from the shop.
+    self.Transport = TheContractorTransport.new()
+    self.Transport:register(self.RandomEvents, self.Inbox)
     -- 230: grass silage into a farmer's bunker, and the bunkers fed out
     -- once they've fermented.
     self.Silage = TheContractorSilage.new()
@@ -1055,6 +1060,7 @@ function TheContractor:loadFromXMLFile()
     self.Yards:loadFromXMLFile(xmlFile)
     self.Farmers:loadFromXMLFile(xmlFile)
     self.YardAnimals:loadFromXMLFile(xmlFile)
+    self.Transport:loadFromXMLFile(xmlFile)
     self.Relationships:loadFromXMLFile(xmlFile)
     -- 225: after the relationships, which an older save's goodwill is seeded from.
     self.Goodwill:loadFromXMLFile(xmlFile)
@@ -1120,6 +1126,7 @@ function TheContractor:resolveSavedVehicles()
     self.YardHaul:resolveSavedVehicles()
     self.YardPallets:resolveSavedVehicles()
     self.YardAnimals:resolveSavedVehicles()
+    self.Transport:resolveSavedVehicles()
     -- 225: likewise, a borrowed machine.
     self.Goodwill:resolveSavedVehicles()
     -- 127: likewise, a farmer's machine run dry.
@@ -1202,6 +1209,7 @@ function TheContractor:saveToXmlFile()
     tc.Yards:saveToXmlFile(xmlFile)
     tc.Farmers:saveToXmlFile(xmlFile)
     tc.YardAnimals:saveToXmlFile(xmlFile)
+    tc.Transport:saveToXmlFile(xmlFile)
     tc.Relationships:saveToXmlFile(xmlFile)
     tc.Goodwill:saveToXmlFile(xmlFile)
     tc.LandLeases:saveToXmlFile(xmlFile)
@@ -1620,6 +1628,11 @@ function TheContractor:update(dt)
     if self.YardAnimals ~= nil then
         self.YardAnimals:update(dt)
         TCAnimalDealers.update(dt)
+    end
+    -- 271: farmers' new machines out at the shop, and taken once they're
+    -- delivered (server).
+    if self.Transport ~= nil then
+        self.Transport:update(dt)
     end
     -- 230: silage bunkers blanketed short, and fermented ones fed out (server).
     if self.Silage ~= nil then

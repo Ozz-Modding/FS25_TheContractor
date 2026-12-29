@@ -338,6 +338,11 @@ function TheContractorJob.new(id, farmId, jobType, fieldId, requiredSkillLevel, 
     -- clients.
     self.yardAnimals = nil
 
+    -- 271: a farmer's new machine to fetch from the shop
+    -- (TheContractorTransport), nil for every other job. Saved and sent to
+    -- clients.
+    self.transport = nil
+
     -- 127: a farmer's machine run dry on their field, and why
     -- (TheContractorEmergencyRefuel), nil for every other job. Saved and
     -- sent to clients.
@@ -619,8 +624,8 @@ function TheContractorJob:needsPlayerDelivery()
 end
 
 -- 124, 126: a job in a farmer's yard (bales taken there, or a load of
--- theirs to sell, 237: or their pallets, 254: or their animals), the farmer
--- its customer.
+-- theirs to sell, 237: or their pallets, 254: or their animals, 271: or their
+-- new machine brought there), the farmer its customer.
 function TheContractorJob:isYardJob()
     return self:getYardData() ~= nil
 end
@@ -628,7 +633,7 @@ end
 -- A yard job's own table, whichever kind it is: each has the farmerId and
 -- yardFarmlandId.
 function TheContractorJob:getYardData()
-    return self.yardDelivery or self.yardHaul or self.yardPallets or self.yardAnimals
+    return self.yardDelivery or self.yardHaul or self.yardPallets or self.yardAnimals or self.transport
 end
 
 -- 234: bales to the edge of a farmer's field (a farmer with no yard
@@ -728,8 +733,12 @@ end
 
 -- Localized crop name ("Spinach"), or nil if the job has no crop. 124: a
 -- yard bale job's is its bales' ("Straw", "Hay"). 126: a farmer's load's
--- is what's in it. 254: their animals' is the animals' own name.
+-- is what's in it. 254: their animals' is the animals' own name. 271: a
+-- machine to deliver's is its model.
 function TheContractorJob:getCropTitle()
+    if self.transport ~= nil then
+        return TheContractorTransport.getTitle(self.transport)
+    end
     if self.yardAnimals ~= nil then
         return TheContractorYardAnimals.getTitle(self.yardAnimals.subTypeName)
     end

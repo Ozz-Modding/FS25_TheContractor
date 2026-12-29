@@ -3457,7 +3457,8 @@ function MenuContractor:updateInboxDetails()
     -- Harvest & haul (035): where the crop has to go. 124: what the
     -- farmer's asked for.
     self.inboxRowDelivery:setVisible(job.includesHaulage or job.yardDelivery ~= nil or job.refuel ~= nil or
-        job.lotInspection ~= nil or job.silage ~= nil or job.yardAnimals ~= nil)
+        job.lotInspection ~= nil or job.silage ~= nil or job.yardAnimals ~= nil or
+        job.transport ~= nil)
     self.inboxLabelDelivery:setText(g_i18n:getText("tc_detail_deliverTo"))
     self.inboxDetailDelivery:setText(job.deliveryStationName or "?")
     -- 230: the farmer's bunker, and what has to go in it.
@@ -3481,6 +3482,17 @@ function MenuContractor:updateInboxDetails()
     -- 254: the farmer's animals, and the dealer.
     if job.yardAnimals ~= nil then
         self.inboxDetailDelivery:setText(TheContractorYardAnimals.getDeliveryText(job))
+    end
+    -- 271: the farmer's machine, 272: or the new one and the old one.
+    local machineRows = job.transport ~= nil and TheContractorTransport.getRows(job) or {}
+    if machineRows[1] ~= nil then
+        self.inboxLabelDelivery:setText(g_i18n:getText(machineRows[1].labelKey))
+        self.inboxDetailDelivery:setText(machineRows[1].value)
+    end
+    self.inboxRowMachine2:setVisible(machineRows[2] ~= nil)
+    if machineRows[2] ~= nil then
+        self.inboxLabelMachine2:setText(g_i18n:getText(machineRows[2].labelKey))
+        self.inboxDetailMachine2:setText(machineRows[2].value)
     end
     -- 127: the farmer's machine, and the diesel it needs.
     if job.refuel ~= nil then
@@ -3551,6 +3563,7 @@ function MenuContractor:updateInboxWorkshopDetails(job)
     self:setInboxUrgentChip(job)
     self.inboxDetailCrew:setText(MenuContractor.getWorkshopWorkText(job))
     self.inboxRowDelivery:setVisible(false)
+    self.inboxRowMachine2:setVisible(false)
     self.inboxRowSupplies:setVisible(false)
 
     self.inboxEquipHeading:setText(g_i18n:getText("tc_repair_kitHeading"))
@@ -4606,6 +4619,12 @@ function MenuContractor:getJobStatusChip(job)
             job.state == TheContractorJob.STATE.IN_PROGRESS) then
         -- 254: sold, with the farmer's trailer still to go back.
         return g_i18n:getText("tc_yardAnimals_chipReturn"), "warn"
+    elseif job.transport ~= nil and TheContractorTransport.isWaiting(job) then
+        -- 271: no room at the shop for the farmer's machine yet.
+        return g_i18n:getText("tc_machineDelivery_chipWaiting"), "warn"
+    elseif TheContractorTransport.isHalfDone(job) then
+        -- 272: one of the farmer's two machines still to go.
+        return g_i18n:getText("tc_machineExchange_chipHalf"), "info"
     elseif job.silage ~= nil and (job.state == TheContractorJob.STATE.ALLOCATED or
             job.state == TheContractorJob.STATE.IN_PROGRESS) then
         -- 230: what's next on the farmer's bunker.
@@ -5396,6 +5415,11 @@ function MenuContractor:getJobDetailRows(job)
     elseif job.yardAnimals ~= nil then
         -- 254: the farmer's animals and the dealer, or their trailer to go back.
         add(g_i18n:getText("tc_jobDetails_delivery"), TheContractorYardAnimals.getDeliveryText(job))
+    elseif job.transport ~= nil then
+        -- 271: the farmer's machines, or that one's still to come out.
+        for _, row in ipairs(TheContractorTransport.getRows(job)) do
+            add(g_i18n:getText(row.labelKey), row.value)
+        end
     elseif job.includesHaulage and job.deliveryStationName ~= nil then
         local value = job.deliveryStationName
         if job:needsPlayerDelivery() and job.requiredLiters > 0 then
@@ -7230,6 +7254,16 @@ function MenuContractor:updateJobDetails()
     self.jobsDetailTitle:setText(job:getDisplayTitle())
     self.jobsLabelPrice:setText(g_i18n:getText("tc_jobDetails_price"))
     self.jobsLabelDue:setText(g_i18n:getText("tc_jobDetails_due"))
+    -- 271, 272: a farmer's machines to move, on rows of their own.
+    local machineRows = job.transport ~= nil and TheContractorTransport.getRows(job) or {}
+    for i = 1, 2 do
+        local row = machineRows[i]
+        self["jobsRowMachine" .. i]:setVisible(row ~= nil)
+        if row ~= nil then
+            self["jobsLabelMachine" .. i]:setText(g_i18n:getText(row.labelKey))
+            self["jobsDetailMachine" .. i]:setText(row.value)
+        end
+    end
     -- 141: an auction to go to has its own rows (165: the show its own).
     if job.auctionId ~= nil then
         if TCAuctionAttendance.getJobKind(job) == "show" then
@@ -7269,7 +7303,9 @@ function MenuContractor:updateJobDetails()
 
     -- 221: the skill it expects.
     local skillText, haulSkillText = MenuContractor.getExpectedSkillTexts(job)
-    self.jobsRowSkill:setVisible(skillText ~= nil)
+    -- 272: with two machines there's no room for it (the player does it
+    -- themselves, and Job details has it).
+    self.jobsRowSkill:setVisible(skillText ~= nil and machineRows[2] == nil)
     setChip(self.jobsDetailSkillChip, self.jobsDetailSkillChipText, skillText, "info")
     setChip(self.jobsDetailHaulSkillChip, self.jobsDetailHaulSkillChipText, haulSkillText, "info")
 

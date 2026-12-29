@@ -169,6 +169,7 @@
 		<text name="tc_equipment_need_trailerTractor" text="Un tractor pentru a tracta remorca fermierului (așteaptă plină în curtea lor)" />
 		<text name="tc_equipment_need_palletFlatbed" text="O remorcă platformă (și un stivuitor sau încărcător) pentru paleții fermierului din curte" />
 		<text name="tc_equipment_need_animalTrailerTractor" text="Un tractor pentru remorca de animale a fermierului (așteaptă încărcată)" />
+		<text name="tc_equipment_need_machineTransport" text="Nimic pentru o mașină care se conduce; altfel un tractor sau un trailer" />
 		<text name="tc_equipment_need_diesel" text="Motorină din stocul propriu, în orice îl transportă (remorcă cu combustibil, palet cu rezervor de motorină)" />
 		<text name="tc_equipment_need_impactWrench" text="Cheie de impact (Advanced Damage System)" />
 		<text name="tc_detail_age" text="Vârstă" />
@@ -434,6 +435,9 @@
 		<text name="tc_jobType_yardHaul" text="Vindere încărcătură" />
 		<text name="tc_jobType_yardPallets" text="Vinde paleți" />
 		<text name="tc_jobType_yardAnimals" text="Vânzare de animale" />
+		<text name="tc_jobType_machineDelivery" text="Livrare mașină" />
+		<text name="tc_jobType_machineCollection" text="Ridicare mașină" />
+		<text name="tc_jobType_machineExchange" text="Schimb de mașini" />
 		<text name="tc_jobType_emergencyRefuel" text="Realimentare de urgență" />
 		<text name="tc_jobType_attendAuction" text="Participare la licitație" />
 		<text name="tc_jobType_attendShow" text="Participați la expoziție" />
@@ -1928,6 +1932,31 @@
 		<text name="tc_yardAnimals_missedNotification" text="Lucrare eșuată: animalele fermierului nu au fost vândute până la termenul limită." />
 		<text name="tc_yardAnimals_lateTitle" text="Unde e remorca mea?" />
 		<text name="tc_yardAnimals_lateBody" text="Mi-ai vândut animalele, dar remorca nu s-a întors la timp și a trebuit să merg după ea. Plătesc jumătate din cât am stabilit: %s. %s" />
+		<text name="tc_machineDelivery_eventName" text="Mașina unui fermier de livrat sau de ridicat" />
+		<text name="tc_machineDelivery_offerTitle" text="Poți să-mi aduci mașina nouă?" />
+		<text name="tc_machineDelivery_offerBody" text="La dealer e gata mașina mea de înlocuire: %s. Nu am pe nimeni care să o ridice. Ai putea să o aduci de la magazin în curtea mea? %s Las-o singură în zona marcată. Îți plătesc transportul. Mulțumesc, %s" />
+		<text name="tc_machineDelivery_drive" text="O poți conduce până aici. Dimensiuni: %s." />
+		<text name="tc_machineDelivery_tow" text="E nevoie de un tractor sau de un trailer. Dimensiuni: %s." />
+		<text name="tc_machineDelivery_waitingValue" text="Așteaptă loc la magazin" />
+		<text name="tc_machineDelivery_chipWaiting" text="Așteaptă la magazin" />
+		<text name="tc_machineDelivery_readyNotification" text="Mașina fermierului e gata la magazin: %s" />
+		<text name="tc_machineDelivery_missedNotification" text="Lucrare eșuată: mașina nouă a fermierului nu a fost livrată până la termenul limită." />
+		<text name="tc_machineCollection_offerTitle" text="Poți să-mi duci înapoi mașina veche?" />
+		<text name="tc_machineCollection_offerBody" text="Mi-am dat mașina veche la schimb: %s. Trebuie să ajungă înapoi la dealer. Ai putea să o duci din curtea mea la magazin? %s Las-o singură în zona marcată de acolo. Îți plătesc transportul. Mulțumesc, %s" />
+		<text name="tc_machineExchange_offerTitle" text="Poți să-mi schimbi mașinile?" />
+		<text name="tc_machineExchange_offerBody" text="La dealer e gata mașina mea de înlocuire: %s. Cea veche trebuie dusă înapoi: %s. Ai putea să o aduci pe cea nouă în curtea mea și să o duci pe cea veche la magazin, în ce ordine vrei? %s Las-o pe fiecare singură în zona ei marcată. Îți plătesc ambele drumuri. Mulțumesc, %s" />
+		<text name="tc_machineExchange_drive" text="Le poți conduce pe amândouă. Dimensiuni: %s și %s." />
+		<text name="tc_machineExchange_tow" text="E nevoie de un tractor sau de un trailer. Dimensiuni: %s și %s." />
+		<text name="tc_machineDelivery_newLabel" text="Mașina nouă" />
+		<text name="tc_machineDelivery_oldLabel" text="Mașina veche" />
+		<text name="tc_machineDelivery_doneValue" text="Livrată" />
+		<text name="tc_machineDelivery_oldWaitingValue" text="Așteaptă loc în curte" />
+		<text name="tc_machineExchange_chipHalf" text="1 din 2 livrată" />
+		<text name="tc_machineExchange_newDoneNotification" text="Mașina nouă e livrată. Acum du-o pe cea veche la magazin: %s" />
+		<text name="tc_machineExchange_oldDoneNotification" text="Mașina veche e la magazin. Acum adu-o pe cea nouă în curte: %s" />
+		<text name="tc_machineDelivery_shop" text="Magazin" />
+		<text name="tc_machineCollection_missedNotification" text="Lucrare eșuată: mașina veche a fermierului nu a fost dusă la magazin până la termenul limită." />
+		<text name="tc_machineExchange_missedNotification" text="Lucrare eșuată: mașinile fermierului nu au fost schimbate până la termenul limită." />
 		<text name="tc_refuel_eventName" text="O mașinărie de fermier fără motorină" />
 		<text name="tc_refuel_offerTitle" text="Îmi poți aduce niște motorină?" />
 		<text name="tc_refuel_offerBody_headland" text="%s-ul meu s-a golit pe Câmpul %s. Încercam să termin la capătul terenului înainte să alimentez, dar a tușit și s-a oprit cu o singură trecere înainte. Îmi poți aduce niște motorină azi? %s mă duce acasă. Plătesc eu pentru motorină și deranjul tău. Mulțumesc, %s" />
@@ -3382,7 +3411,7 @@
 		<text name="tc_help_farmerMachines_5_title" text="La lucru pe propriile câmpuri" />
 		<text name="tc_help_farmerMachines_5" text="Ziua poți vedea un fermier care lucrează un câmp al său, de la semănat și erbicidat până la cosit și recoltat, câte unul pe rând. Încep cu ofertele pe care le-ai refuzat sau lăsat să expire, apoi fac alte lucrări care nu ți-au fost oferite. Recolta este a lor, și iarba cosită, și nu poți urca în mașinile lor. Setarea Fermierii își lucrează câmpurile dezactivează acest lucru." />
 		<text name="tc_help_farmerMachines_4_title" text="Uzură și înlocuire"/>
-		<text name="tc_help_farmerMachines_4" text="Mașinile lor adună ore în lunile în care lucrează (tractoarele tot anul, combina la recoltat, utilajele de lucrat solul și de fân în sezonul lor) și îmbătrânesc în fiecare lună. Când o mașină e uzată, fermierul o înlocuiește cu una nouă sau second-hand, același model dacă l-ați ales dvs. Mașini arată orele și vechimea fiecăreia."/>
+		<text name="tc_help_farmerMachines_4" text="Mașinile lor adună ore în lunile în care lucrează (tractoarele tot anul, combina la recoltat, utilajele de lucrat solul și de fân în sezonul lor) și îmbătrânesc în fiecare lună. Când o mașină e uzată, fermierul o înlocuiește cu una nouă sau second-hand, același model dacă l-ați ales dvs. Mașini arată orele și vechimea fiecăreia. Uneori te roagă să o aduci de la magazin, să o duci înapoi pe cea veche sau ambele: condu, tractează sau transportă fiecare mașină până în zona ei marcată, în curtea lor sau lângă magazin."/>
 		<text name="tc_help_yardJobs_title" text="Ajutând un fermier" />
 		<text name="tc_help_yardJobs_1" text="Unii fermieri vă cer ajutor cu altceva decât munca pe câmp. Acestea sunt întotdeauna ale dumneavoastră și le puteți face singuri." />
 		<text name="tc_help_yardJobs_2_title" text="Baloturi la curte" />

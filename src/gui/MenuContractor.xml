@@ -252,6 +252,12 @@
                         <Text profile="tc_detailValue" id="inboxDetailDelivery" text="" position="220px 0px" size="532px 34px"/>
                         <Bitmap profile="tc_detailRowDivider"/>
                     </GuiElement>
+                    <!-- 272: the old machine, on a job to swap two over. -->
+                    <GuiElement profile="tc_detailRow" id="inboxRowMachine2" size="752px 34px">
+                        <Text profile="tc_detailLabel" id="inboxLabelMachine2" text="" position="0px 0px"/>
+                        <Text profile="tc_detailValue" id="inboxDetailMachine2" text="" position="220px 0px" size="532px 34px"/>
+                        <Bitmap profile="tc_detailRowDivider"/>
+                    </GuiElement>
                     <GuiElement profile="tc_detailRow" id="inboxRowSupplies" size="752px 34px">
                         <Text profile="tc_detailLabel" text="$l10n_tc_detail_supplies" position="0px 0px"/>
                         <RoundCorner profile="tc_chip" id="inboxDetailSuppliesChip" position="220px -7px" size="110px 20px"/>
@@ -431,6 +437,17 @@
                         <GuiElement profile="tc_detailRow" size="752px 34px">
                             <Text profile="tc_detailLabel" id="jobsLabelCrew" text="$l10n_tc_jobDetails_sectionCrew" position="0px 0px"/>
                             <Text profile="tc_detailValue" id="jobsDetailCrew" text="" position="220px 0px" size="532px 34px"/>
+                            <Bitmap profile="tc_detailRowDivider"/>
+                        </GuiElement>
+                        <!-- 271, 272: a farmer's machines to move, new then old. -->
+                        <GuiElement profile="tc_detailRow" id="jobsRowMachine1" size="752px 34px">
+                            <Text profile="tc_detailLabel" id="jobsLabelMachine1" text="" position="0px 0px"/>
+                            <Text profile="tc_detailValue" id="jobsDetailMachine1" text="" position="220px 0px" size="532px 34px"/>
+                            <Bitmap profile="tc_detailRowDivider"/>
+                        </GuiElement>
+                        <GuiElement profile="tc_detailRow" id="jobsRowMachine2" size="752px 34px">
+                            <Text profile="tc_detailLabel" id="jobsLabelMachine2" text="" position="0px 0px"/>
+                            <Text profile="tc_detailValue" id="jobsDetailMachine2" text="" position="220px 0px" size="532px 34px"/>
                             <Bitmap profile="tc_detailRowDivider"/>
                         </GuiElement>
                         <!-- 221: the skill it expects, as the inbox shows it. -->

@@ -100,6 +100,24 @@ function TCJobTag.getPlaces(job)
         add("pickup", "tc_tagPlace_pickup", job:getLocationText(), trailer)
         add("dealer", "tc_jobDetails_delivery", g_i18n:getText("tc_yardAnimals_dealer"), dealer)
         add("return", "tc_yardAnimals_returnLabel", job:getLocationText(), back)
+    elseif job.transport ~= nil then
+        -- 271: the new machine (the shop until it's out) and the farmer's
+        -- yard, 272: the old one and the shop.
+        local spots, half = TheContractorTransport.getSpots(job), TheContractorTransport.HALF
+        local function getPickupKey(which)
+            local isBoth = job.transport.kind == TheContractorTransport.KIND.MACHINE_EXCHANGE
+            return isBoth and TheContractorTransport.getLabelKey(job.transport, which) or "tc_tagPlace_pickup"
+        end
+        if spots.newMachine ~= nil then
+            add("pickup", getPickupKey(half.NEW), TheContractorTransport.getHalfTitle(job.transport, half.NEW),
+                spots.newMachine)
+            add("drop", "tc_jobDetails_delivery", job:getLocationText(), spots.yard)
+        end
+        if spots.oldMachine ~= nil then
+            add("oldPickup", getPickupKey(half.OLD), TheContractorTransport.getHalfTitle(job.transport, half.OLD),
+                spots.oldMachine)
+            add("shop", "tc_jobDetails_delivery", g_i18n:getText("tc_machineDelivery_shop"), spots.shop)
+        end
     elseif job.refuel ~= nil then
         add("machine", "tc_jobDetails_machine", job:getLocationText(), TheContractorEmergencyRefuel.getSpot(job))
     elseif job.lotInspection ~= nil then

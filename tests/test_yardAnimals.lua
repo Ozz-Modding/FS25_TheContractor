@@ -60,6 +60,7 @@ local function setup()
     world:load("src/business/YardHaul.lua")
     world:load("src/business/YardPallets.lua")
     world:load("src/business/YardAnimals.lua")
+    world:load("src/business/Transport.lua")
     world:load("src/business/Goodwill.lua")
     world:load("src/business/Jobs.lua")
     TCRealisticLivestock = {

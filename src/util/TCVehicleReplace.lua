@@ -32,7 +32,7 @@ TCVehicleReplace = {}
 TCVehicleReplace.SUBSYSTEMS = {
     "Jobs", "Cooldown", "Parking", "Logbook", "Drivers", "RepairContracts", "YardBales", "YardHaul", "YardPallets",
     "EmergencyRefuel", "AuctionSite", "RandomEvents", "BreedersPen", "ShowDealers", "Goodwill",
-    "PendingImports", "FarmersAtWork", "YardAnimals",
+    "PendingImports", "FarmersAtWork", "YardAnimals", "Transport",
 }
 
 -- Server: uniqueId -> object id of a vehicle removed with no copy in its

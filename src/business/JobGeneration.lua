@@ -196,7 +196,9 @@ TheContractorJobGeneration_mt = Class(TheContractorJobGeneration)
 --                    TheContractorYardHaul), or 237's pallets of theirs
 --                    (job.yardPallets, TheContractorYardPallets), or
 --                    254's animals (job.yardAnimals,
---                    TheContractorYardAnimals). Its
+--                    TheContractorYardAnimals), or 271's new machine
+--                    brought there (job.transport,
+--                    TheContractorTransport). Its
 --                    missed notification is
 --                    its own (tc_<type>_missedNotification).
 --   fillsBunker      230: the work ends in a farmer's bunker, the field's
@@ -388,6 +390,18 @@ TheContractorJobGeneration.JOB_TYPES = {
     yardAnimals = { serverMeasured = true, playerOnly = true, noEquipment = true, offField = true,
         allocateOnAccept = true, yardDelivery = true, reputationReward = 10, skill = "haulage",
         equipmentNeed = "animalTrailerTractor", fixedPrice = true },
+    -- 271: a farmer's new machine, from the shop to their yard
+    -- (TheContractorTransport): driven, towed or on a low loader.
+    machineDelivery = { serverMeasured = true, playerOnly = true, noEquipment = true, offField = true,
+        allocateOnAccept = true, yardDelivery = true, reputationReward = 8, skill = "haulage",
+        equipmentNeed = "machineTransport", fixedPrice = true },
+    -- 272: their old one, from their yard to the shop, or both.
+    machineCollection = { serverMeasured = true, playerOnly = true, noEquipment = true, offField = true,
+        allocateOnAccept = true, yardDelivery = true, reputationReward = 8, skill = "haulage",
+        equipmentNeed = "machineTransport", fixedPrice = true },
+    machineExchange = { serverMeasured = true, playerOnly = true, noEquipment = true, offField = true,
+        allocateOnAccept = true, yardDelivery = true, reputationReward = 12, skill = "haulage",
+        equipmentNeed = "machineTransport", fixedPrice = true },
     -- 127: a farmer's machine run dry on their field, filled from the farm's
     -- own diesel (TheContractorEmergencyRefuel). Its field only says where
     -- the machine is (offField: the marker's on the machine), it's due the

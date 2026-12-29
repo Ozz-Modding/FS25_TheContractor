@@ -169,6 +169,7 @@
 		<text name="tc_equipment_need_trailerTractor" text="Egy traktor a gazda pótkocsijának vontatásához (tele vár az udvarán)" />
 		<text name="tc_equipment_need_palletFlatbed" text="Platós pótkocsi (és targonca vagy rakodó) a gazda udvarán váró raklapokhoz" />
 		<text name="tc_equipment_need_animalTrailerTractor" text="Egy traktor a gazda állatszállító pótkocsijához (megrakva vár)" />
+		<text name="tc_equipment_need_machineTransport" text="Vezethető géphez semmi; máskülönben traktor vagy tréler" />
 		<text name="tc_equipment_need_diesel" text="Dízel saját készletből, bármiben, ami szállítja (üzemanyag-utánfutó, dízeltartály raklap)" />
 		<text name="tc_equipment_need_impactWrench" text="Ütvecsavarozó (Advanced Damage System)" />
 		<text name="tc_detail_age" text="Kor" />
@@ -434,6 +435,9 @@
 		<text name="tc_jobType_yardHaul" text="Rakomány eladása" />
 		<text name="tc_jobType_yardPallets" text="Raklapok eladása" />
 		<text name="tc_jobType_yardAnimals" text="Állatok eladása" />
+		<text name="tc_jobType_machineDelivery" text="Gép kiszállítása" />
+		<text name="tc_jobType_machineCollection" text="Gép elszállítása" />
+		<text name="tc_jobType_machineExchange" text="Gépek cseréje" />
 		<text name="tc_jobType_emergencyRefuel" text="Sürgősségi üzemanyag-feltöltés" />
 		<text name="tc_jobType_attendAuction" text="Árverésen való részvétel" />
 		<text name="tc_jobType_attendShow" text="Részvétel a kiállításon" />
@@ -1928,6 +1932,31 @@
 		<text name="tc_yardAnimals_missedNotification" text="A munka sikertelen volt: a gazda állatait nem adták el határidőre." />
 		<text name="tc_yardAnimals_lateTitle" text="Hol a pótkocsim?" />
 		<text name="tc_yardAnimals_lateBody" text="Az állataimat eladtad, de a pótkocsi nem ért vissza időben, nekem kellett érte mennem. A megbeszélt összeg felét fizetem: %s. %s" />
+		<text name="tc_machineDelivery_eventName" text="Egy gazda gépe kiszállításra vagy elszállításra vár" />
+		<text name="tc_machineDelivery_offerTitle" text="El tudnád hozni az új gépemet?" />
+		<text name="tc_machineDelivery_offerBody" text="A kereskedőnél készen áll a cseregépem: %s. Nincs senkim, aki elhozza. El tudnád hozni a boltból az udvaromra? %s Hagyd magában a megjelölt területen. A szállítást kifizetem. Köszönöm, %s" />
+		<text name="tc_machineDelivery_drive" text="Akár el is vezetheted idáig. Méretei: %s." />
+		<text name="tc_machineDelivery_tow" text="Traktor vagy tréler kell hozzá. Méretei: %s." />
+		<text name="tc_machineDelivery_waitingValue" text="Helyre vár a boltnál" />
+		<text name="tc_machineDelivery_chipWaiting" text="A boltnál vár" />
+		<text name="tc_machineDelivery_readyNotification" text="A gazda gépe készen áll a boltnál: %s" />
+		<text name="tc_machineDelivery_missedNotification" text="A munka sikertelen volt: a gazda új gépét nem szállították le határidőre." />
+		<text name="tc_machineCollection_offerTitle" text="Vissza tudnád vinni a régi gépemet?" />
+		<text name="tc_machineCollection_offerBody" text="Beszámíttattam a régi gépemet: %s. Vissza kell kerülnie a kereskedőhöz. El tudnád vinni az udvaromból a boltba? %s Hagyd ott magában a megjelölt területen. A szállítást kifizetem. Köszönöm, %s" />
+		<text name="tc_machineExchange_offerTitle" text="Ki tudnád cserélni a gépeimet?" />
+		<text name="tc_machineExchange_offerBody" text="A kereskedőnél készen áll a cseregépem: %s. A réginek vissza kell mennie: %s. El tudnád hozni az újat az udvaromra, és elvinni a régit a boltba, tetszőleges sorrendben? %s Mindkettőt hagyd magában a saját megjelölt területén. Mindkét utat kifizetem. Köszönöm, %s" />
+		<text name="tc_machineExchange_drive" text="Mindkettőt elvezetheted. Méreteik: %s és %s." />
+		<text name="tc_machineExchange_tow" text="Traktor vagy tréler kell hozzájuk. Méreteik: %s és %s." />
+		<text name="tc_machineDelivery_newLabel" text="Új gép" />
+		<text name="tc_machineDelivery_oldLabel" text="Régi gép" />
+		<text name="tc_machineDelivery_doneValue" text="Kiszállítva" />
+		<text name="tc_machineDelivery_oldWaitingValue" text="Helyre vár az udvaron" />
+		<text name="tc_machineExchange_chipHalf" text="2-ből 1 kiszállítva" />
+		<text name="tc_machineExchange_newDoneNotification" text="Az új gép megérkezett. Most vidd a régit a boltba: %s" />
+		<text name="tc_machineExchange_oldDoneNotification" text="A régi gép a boltnál van. Most hozd az újat az udvarra: %s" />
+		<text name="tc_machineDelivery_shop" text="Bolt" />
+		<text name="tc_machineCollection_missedNotification" text="A munka sikertelen volt: a gazda régi gépét nem vitték el a boltba határidőre." />
+		<text name="tc_machineExchange_missedNotification" text="A munka sikertelen volt: a gazda gépeit nem cserélték ki határidőre." />
 		<text name="tc_refuel_eventName" text="Egy gazdagép kifogyott a dízelből" />
 		<text name="tc_refuel_offerTitle" text="Tudnál hozni nekem egy kis dízelt?" />
 		<text name="tc_refuel_offerBody_headland" text="A %s-om kifogyott a %s-es mezőn. Megpróbáltam befejezni a fordulót, mielőtt megtankoltam volna, de köhögött és egy menettel a vége előtt megállt. Tudnál hozni nekem ma egy kis gázolajat? %s hazavisz. Én fizetem a gázolajat és a fáradozásodat. Köszönöm, %s" />
@@ -3382,7 +3411,7 @@
 		<text name="tc_help_farmerMachines_5_title" text="Munka a saját földjeiken" />
 		<text name="tc_help_farmerMachines_5" text="Nappal láthatsz egy gazdát, ahogy a saját földjén dolgozik, a vetéstől és permetezéstől a kaszálásig és az aratásig, egyszerre csak egyet. Először azokat az ajánlatokat végzik el, amelyeket visszautasítottál vagy lejárni hagytál, aztán más munkát, amit nem ajánlottak fel neked. A termés az övék, a lekaszált fű is, és a gépeikbe nem ülhetsz be. A gazdák a földjeiken dolgoznak beállítással kikapcsolható." />
 		<text name="tc_help_farmerMachines_4_title" text="Kopás és csere"/>
-		<text name="tc_help_farmerMachines_4" text="Gépeik azokban a hónapokban gyűjtenek üzemórát, amikor dolgoznak (a traktorok egész évben, a kombájn aratáskor, a talajművelő és gyepgépek a szezonjukban), és minden hónapban öregszenek. Ha egy gép elhasználódik, a gazdálkodó újra vagy használtra cseréli, ugyanarra a modellre, ha azt ön választotta. A Gépek mutatja mindegyik üzemóráját és korát."/>
+		<text name="tc_help_farmerMachines_4" text="Gépeik azokban a hónapokban gyűjtenek üzemórát, amikor dolgoznak (a traktorok egész évben, a kombájn aratáskor, a talajművelő és gyepgépek a szezonjukban), és minden hónapban öregszenek. Ha egy gép elhasználódik, a gazdálkodó újra vagy használtra cseréli, ugyanarra a modellre, ha azt ön választotta. A Gépek mutatja mindegyik üzemóráját és korát. Néha megkérnek, hogy hozd el a boltból, vidd vissza a régit, vagy mindkettőt: vezesd, vontasd vagy szállítsd mindegyiket a saját megjelölt területére, az udvarukon vagy a bolt mellett."/>
 		<text name="tc_help_yardJobs_title" text="Gazdálkodó segítése" />
 		<text name="tc_help_yardJobs_1" text="Néhány gazda a szántóföldi munkán kívül másban is segítséget kér tőled. Ezeket mindig a tiéd, amit magadnak kell elvégezned." />
 		<text name="tc_help_yardJobs_2_title" text="Bálák az udvarra" />

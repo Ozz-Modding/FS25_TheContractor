@@ -169,6 +169,7 @@
 		<text name="tc_equipment_need_trailerTractor" text="En traktor för att dra bondens släpvagn (den väntar full på deras gård)" />
 		<text name="tc_equipment_need_palletFlatbed" text="En flakvagn (och en truck eller lastare) för bondens pallar på gården" />
 		<text name="tc_equipment_need_animalTrailerTractor" text="En traktor till bondens djurtransportvagn (den väntar lastad)" />
+		<text name="tc_equipment_need_machineTransport" text="Inget för en maskin du kan köra; annars en traktor eller trailer" />
 		<text name="tc_equipment_need_diesel" text="Diesel från ditt eget lager, i vad som helst som transporterar den (bränslevagn, dieseltankpall)" />
 		<text name="tc_equipment_need_impactWrench" text="Mutterdragare (Advanced Damage System)" />
 		<text name="tc_detail_age" text="Ålder" />
@@ -434,6 +435,9 @@
 		<text name="tc_jobType_yardHaul" text="Sälj en last" />
 		<text name="tc_jobType_yardPallets" text="Sälj pallar" />
 		<text name="tc_jobType_yardAnimals" text="Sälj djur" />
+		<text name="tc_jobType_machineDelivery" text="Leverera maskin" />
+		<text name="tc_jobType_machineCollection" text="Hämta maskin" />
+		<text name="tc_jobType_machineExchange" text="Byt maskiner" />
 		<text name="tc_jobType_emergencyRefuel" text="Akut tankning" />
 		<text name="tc_jobType_attendAuction" text="Delta i auktion" />
 		<text name="tc_jobType_attendShow" text="Delta i mässan" />
@@ -1928,6 +1932,31 @@
 		<text name="tc_yardAnimals_missedNotification" text="Jobbet misslyckades: bondens djur såldes inte inom tidsfristen." />
 		<text name="tc_yardAnimals_lateTitle" text="Var är min vagn?" />
 		<text name="tc_yardAnimals_lateBody" text="Mina djur fick du sålda, men vagnen kom inte tillbaka i tid och jag fick hämta den själv. Jag betalar hälften av det vi kom överens om: %s. %s" />
+		<text name="tc_machineDelivery_eventName" text="En bondes maskin att leverera eller hämta" />
+		<text name="tc_machineDelivery_offerTitle" text="Kan du hämta min nya maskin?" />
+		<text name="tc_machineDelivery_offerBody" text="Återförsäljaren har min ersättningsmaskin klar: %s. Jag har ingen som kan hämta den. Kan du ta den från butiken till min gård? %s Ställ den för sig själv i det markerade området. Jag betalar dig för transporten. Tack, %s" />
+		<text name="tc_machineDelivery_drive" text="Du kan köra hit den. Mått: %s." />
+		<text name="tc_machineDelivery_tow" text="Den kräver en traktor eller en trailer. Mått: %s." />
+		<text name="tc_machineDelivery_waitingValue" text="Väntar på plats vid butiken" />
+		<text name="tc_machineDelivery_chipWaiting" text="Väntar vid butiken" />
+		<text name="tc_machineDelivery_readyNotification" text="Bondens maskin är klar vid butiken: %s" />
+		<text name="tc_machineDelivery_missedNotification" text="Jobbet misslyckades: bondens nya maskin levererades inte inom tidsfristen." />
+		<text name="tc_machineCollection_offerTitle" text="Kan du ta tillbaka min gamla maskin?" />
+		<text name="tc_machineCollection_offerBody" text="Jag har lämnat min gamla maskin i inbyte: %s. Den ska tillbaka till återförsäljaren. Kan du ta den från min gård till butiken? %s Ställ den för sig själv i det markerade området där. Jag betalar dig för transporten. Tack, %s" />
+		<text name="tc_machineExchange_offerTitle" text="Kan du byta mina maskiner?" />
+		<text name="tc_machineExchange_offerBody" text="Återförsäljaren har min ersättningsmaskin klar: %s. Den gamla ska tillbaka: %s. Kan du ta den nya till min gård och den gamla till butiken, i vilken ordning du vill? %s Ställ var och en för sig själv i sitt markerade område. Jag betalar dig för båda resorna. Tack, %s" />
+		<text name="tc_machineExchange_drive" text="Du kan köra båda. Mått: %s och %s." />
+		<text name="tc_machineExchange_tow" text="De kräver en traktor eller en trailer. Mått: %s och %s." />
+		<text name="tc_machineDelivery_newLabel" text="Ny maskin" />
+		<text name="tc_machineDelivery_oldLabel" text="Gammal maskin" />
+		<text name="tc_machineDelivery_doneValue" text="Levererad" />
+		<text name="tc_machineDelivery_oldWaitingValue" text="Väntar på plats på gården" />
+		<text name="tc_machineExchange_chipHalf" text="1 av 2 levererad" />
+		<text name="tc_machineExchange_newDoneNotification" text="Den nya maskinen är levererad. Ta nu den gamla till butiken: %s" />
+		<text name="tc_machineExchange_oldDoneNotification" text="Den gamla maskinen är vid butiken. Ta nu den nya till gården: %s" />
+		<text name="tc_machineDelivery_shop" text="Butik" />
+		<text name="tc_machineCollection_missedNotification" text="Jobbet misslyckades: bondens gamla maskin togs inte till butiken inom tidsfristen." />
+		<text name="tc_machineExchange_missedNotification" text="Jobbet misslyckades: bondens maskiner byttes inte inom tidsfristen." />
 		<text name="tc_refuel_eventName" text="En bondemaskins diesel slut" />
 		<text name="tc_refuel_offerTitle" text="Kan du ge mig lite diesel?" />
 		<text name="tc_refuel_offerBody_headland" text="Min %s har gått tom på fält %s. Jag försökte tanka färdigt på vändtegen innan jag tankade, men den hostade och stannade med en omväg kvar. Kan du ge mig lite diesel idag? %s tar mig hem. Jag betalar för dieseln och ditt besvär. Tack, %s" />
@@ -3382,7 +3411,7 @@
 		<text name="tc_help_farmerMachines_5_title" text="Arbete på egna fält" />
 		<text name="tc_help_farmerMachines_5" text="På dagarna kan du se en bonde arbeta på ett eget fält, från sådd och sprutning till slåtter och skörd, en i taget. De börjar med erbjudanden du tackat nej till eller låtit gå ut, och tar sedan annat arbete du inte blivit erbjuden. Skörden är deras, även det slagna gräset, och du kan inte sätta dig i deras maskiner. Inställningen Bönder arbetar på sina fält stänger av det." />
 		<text name="tc_help_farmerMachines_4_title" text="Slitage och utbyte"/>
-		<text name="tc_help_farmerMachines_4" text="Deras maskiner drar på sig timmar de månader de arbetar (traktorer hela året, skördetröskan vid skörd, jordbearbetnings- och vallmaskiner under sin säsong) och blir äldre varje månad. När en maskin är utsliten byter bonden ut den mot en ny eller begagnad, samma modell om du valde den. Maskiner visar varje maskins timmar och ålder."/>
+		<text name="tc_help_farmerMachines_4" text="Deras maskiner drar på sig timmar de månader de arbetar (traktorer hela året, skördetröskan vid skörd, jordbearbetnings- och vallmaskiner under sin säsong) och blir äldre varje månad. När en maskin är utsliten byter bonden ut den mot en ny eller begagnad, samma modell om du valde den. Maskiner visar varje maskins timmar och ålder. Ibland ber de dig hämta den i butiken, ta tillbaka den gamla, eller båda: kör, bogsera eller frakta var och en till sitt markerade område, på deras gård eller bredvid butiken."/>
 		<text name="tc_help_yardJobs_title" text="Hjälpa en bonde" />
 		<text name="tc_help_yardJobs_1" text="Vissa bönder ber dig om hjälp med något annat än fältarbete. Dessa är alltid dina att göra själv." />
 		<text name="tc_help_yardJobs_2_title" text="Balar till gården" />

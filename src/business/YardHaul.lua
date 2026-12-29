@@ -206,6 +206,9 @@ function TheContractorYardHaul.getOpenJobs()
                 elseif job.yardAnimals ~= nil then
                     -- 254: their animals to sell.
                     farmers[job.yardAnimals.farmerId or 0] = true
+                elseif job.transport ~= nil then
+                    -- 271: their new machine to fetch.
+                    farmers[job.transport.farmerId or 0] = true
                 end
             end
         end

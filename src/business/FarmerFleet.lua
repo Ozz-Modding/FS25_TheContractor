@@ -458,6 +458,11 @@ function TheContractorFarmerFleet.isMachineOut(farmerId, machineId)
                         animals.machineId == machineId then
                     return true
                 end
+                -- 271: and a new machine to fetch is held for its job, 272:
+                -- until it's delivered.
+                if matches(job.transport) and not job:isTerminal() and not job.transport.newDone then
+                    return true
+                end
                 -- 127: and a refuel its machine (and attachment).
                 local refuel = job.refuel
                 if refuel ~= nil and not job:isTerminal() and refuel.farmerId == farmerId and
@@ -1811,6 +1816,12 @@ function TheContractorFarmerFleet.replaceMachine(farmer, machine, catalog, acres
     return isNew
 end
 
+-- 272: a machine as it is, before it's replaced: { xmlFilename, hours,
+-- ageMonths }.
+function TheContractorFarmerFleet.getSnapshot(machine)
+    return { xmlFilename = machine.xmlFilename, hours = machine.hours, ageMonths = machine.ageMonths }
+end
+
 -- A month gone by for one farmer's fleet (period: the month that's ended).
 -- Every machine is a month older; one that works that month (worksIn) and
 -- isn't out gains its hours (getMonthlyHours, times HOURS_VARIATION), as
@@ -1818,7 +1829,8 @@ end
 -- each machine at its replacement point that isn't out (isOut, as
 -- isAnyOut: a machine travels with its attachment) is replaced; one that's
 -- out waits for a month it's home. Returns the replaced machines'
--- { machine, oldXmlFilename, isNew }.
+-- { machine, oldXmlFilename, old, isNew } (272: old is what it was,
+-- getSnapshot's).
 function TheContractorFarmerFleet.ageFleet(farmer, period, acres, catalog, random, isOut)
     local F = TheContractorFarmerFleet
     for _, machine in ipairs(farmer.machines or {}) do
@@ -1831,9 +1843,10 @@ function TheContractorFarmerFleet.ageFleet(farmer, period, acres, catalog, rando
     local replaced = {}
     for _, machine in ipairs(F.copy(farmer.machines or {})) do
         if (machine.hours or 0) >= F.getReplaceHours(machine.role) and (isOut == nil or not isOut(farmer, machine)) then
-            local oldXmlFilename = machine.xmlFilename
+            local oldXmlFilename, old = machine.xmlFilename, F.getSnapshot(machine)
             local isNew = F.replaceMachine(farmer, machine, catalog, acres, random, isOut)
-            table.insert(replaced, { machine = machine, oldXmlFilename = oldXmlFilename, isNew = isNew })
+            table.insert(replaced, { machine = machine, oldXmlFilename = oldXmlFilename, old = old,
+                isNew = isNew })
         end
     end
     return replaced
@@ -1842,6 +1855,15 @@ end
 -- The month that's just ended, given the one that's begun.
 function TheContractorFarmerFleet.getEndedPeriod(period)
     return ((period or 1) - 2) % 12 + 1
+end
+
+-- 271: a farm may be asked to fetch a replaced machine from the shop, 272:
+-- or to take the old one there.
+local function noteReplaced(farmer, machine, old)
+    local transport = g_currentMission.TheContractor.Transport
+    if transport ~= nil then
+        transport:onMachineReplaced(farmer, machine, old)
+    end
 end
 
 -- Server: a month's gone by (TheContractorFarmers' PERIOD_CHANGED): every
@@ -1855,6 +1877,9 @@ function TheContractorFarmerFleet.onMonthPassed()
     local period = F.getEndedPeriod(g_currentMission.environment.currentPeriod)
     local land = TheContractorFarmers.getLand()
     local catalog = F.buildCatalog()
+    if tc.Transport ~= nil then
+        tc.Transport:onMonthPassed()
+    end
     for _, farmer in ipairs(tc.Farmers:getFarmers()) do
         local acres = TheContractorFarmers.getAcres(farmer, land)
         -- 249: one too big for the scale that was out when the rest changed.
@@ -1868,6 +1893,7 @@ function TheContractorFarmerFleet.onMonthPassed()
             TCLog.info("TheContractor: farmer #%d replaced their %s (machine %d): %s -> %s, %s (%.1f h)", farmer.id,
                 tostring(entry.machine.role), entry.machine.id, entry.oldXmlFilename, entry.machine.xmlFilename,
                 entry.isNew and "new" or "used", entry.machine.hours)
+            noteReplaced(farmer, entry.machine, entry.old)
         end
         tc.Farmers:onFleetChanged(farmer.id)
         if g_server ~= nil then
@@ -1890,6 +1916,7 @@ function TheContractorFarmerFleet.ageByMonths(farmer, months)
         local period = (current - 1 + month - 1) % 12 + 1
         for _, entry in ipairs(F.ageFleet(farmer, period, acres, catalog, math.random, F.isAnyOut)) do
             table.insert(replaced, entry)
+            noteReplaced(farmer, entry.machine, entry.old)
         end
     end
     tc.Farmers:onFleetChanged(farmer.id)
@@ -1910,9 +1937,10 @@ function TheContractorFarmerFleet.forceReplace(farmer, machineId)
     if F.isAnyOut(farmer, machine) then
         return nil, "out"
     end
-    local oldXmlFilename = machine.xmlFilename
+    local oldXmlFilename, old = machine.xmlFilename, F.getSnapshot(machine)
     local acres = TheContractorFarmers.getAcres(farmer, TheContractorFarmers.getLand())
     local isNew = F.replaceMachine(farmer, machine, F.buildCatalog(), acres, math.random, F.isAnyOut)
+    noteReplaced(farmer, machine, old)
     g_currentMission.TheContractor.Farmers:onFleetChanged(farmer.id)
     if g_server ~= nil then
         g_server:broadcastEvent(TCFarmerFleetEvent.new(farmer))

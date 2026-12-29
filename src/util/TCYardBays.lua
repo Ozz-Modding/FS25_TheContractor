@@ -143,6 +143,19 @@ function TCYardBays.getClaims()
                 if animals ~= nil and animals.x ~= nil and not job:isFieldDrop() then
                     table.insert(claims, TCYardBays.makeArea(animals.x, animals.z, 0, 0, 0))
                 end
+                -- 271: where a farmer's new machine is to be left, 272: and
+                -- the old one's place until it's out.
+                local transport = job.transport
+                if transport ~= nil and TheContractorTransport ~= nil then
+                    local half = TheContractorTransport.HALF
+                    if TheContractorTransport.isHalfOpen(transport, half.NEW) then
+                        table.insert(claims, TCYardBays.makeArea(transport.x, transport.z, 0, 0, 0))
+                    end
+                    if TheContractorTransport.isHalfOpen(transport, half.OLD) and
+                            (transport.oldVehicleId or 0) == 0 then
+                        table.insert(claims, TCYardBays.makeArea(transport.oldX, transport.oldZ, 0, 0, 0))
+                    end
+                end
                 local yard = job.yardDelivery
                 -- 234: a field drop's area is on a field, not in a yard.
                 if yard ~= nil and yard.x ~= nil and not yard.fieldDrop then
@@ -202,15 +215,16 @@ function TCYardBays.getYardBays(farmlandId)
 end
 
 -- Server: a free bay on the farmland's yard for the model (with its
--- attachment, FarmerFleet.getFootprint's): x, z, rotY, or nil.
-function TCYardBays.pickOnYard(farmlandId, model, random)
+-- attachment, FarmerFleet.getFootprint's): x, z, rotY, or nil. kept (272):
+-- areas to leave alone besides what's claimed.
+function TCYardBays.pickOnYard(farmlandId, model, random, kept)
     local areas = TCYardBays.getYardBays(farmlandId)
     if #areas == 0 then
         return nil
     end
     local claims = TCYardBays.getClaims()
     local x, z, rotY, area = TCYardBays.pick(areas, model, random, function(bay)
-        if TCYardBays.overlapsAny(claims, bay) then
+        if TCYardBays.overlapsAny(claims, bay) or TCYardBays.overlapsAny(kept or {}, bay) then
             return false
         end
         local bayX, bayZ, bayRotY = TCYardBays.getPose(bay)

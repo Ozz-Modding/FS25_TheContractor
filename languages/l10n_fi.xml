@@ -169,6 +169,7 @@
 		<text name="tc_equipment_need_trailerTractor" text="Traktori maanviljelijän perävaunun vetämiseen (se odottaa täynnä heidän pihalla)" />
 		<text name="tc_equipment_need_palletFlatbed" text="Lavetti (ja trukki tai kuormaaja) viljelijän pihalla odottaville lavoille" />
 		<text name="tc_equipment_need_animalTrailerTractor" text="Traktori maanviljelijän eläinkuljetusvaunulle (odottaa lastattuna)" />
+		<text name="tc_equipment_need_machineTransport" text="Ei mitään, jos koneella voi ajaa; muuten traktori tai lavetti" />
 		<text name="tc_equipment_need_diesel" text="Diesel omasta varastostasi, millä tahansa sitä kuljettavalla laitteella (polttoaineperävaunu, dieselsäiliölava)" />
 		<text name="tc_equipment_need_impactWrench" text="Iskuväännin (Advanced Damage System)" />
 		<text name="tc_detail_age" text="Ikä" />
@@ -434,6 +435,9 @@
 		<text name="tc_jobType_yardHaul" text="Kuorman myyminen" />
 		<text name="tc_jobType_yardPallets" text="Myy lavat" />
 		<text name="tc_jobType_yardAnimals" text="Eläinten myynti" />
+		<text name="tc_jobType_machineDelivery" text="Toimita kone" />
+		<text name="tc_jobType_machineCollection" text="Nouda kone" />
+		<text name="tc_jobType_machineExchange" text="Vaihda koneet" />
 		<text name="tc_jobType_emergencyRefuel" text="Hätätankkaus" />
 		<text name="tc_jobType_attendAuction" text="Huutokauppaan osallistuminen" />
 		<text name="tc_jobType_attendShow" text="Osallistu näyttelyyn" />
@@ -1928,6 +1932,31 @@
 		<text name="tc_yardAnimals_missedNotification" text="Työ epäonnistui: maanviljelijän eläimiä ei myyty määräaikaan mennessä." />
 		<text name="tc_yardAnimals_lateTitle" text="Missä vaununi on?" />
 		<text name="tc_yardAnimals_lateBody" text="Eläimeni sait myytyä, mutta vaunu ei palannut ajoissa ja jouduin hakemaan sen itse. Maksan puolet sovitusta: %s. %s" />
+		<text name="tc_machineDelivery_eventName" text="Viljelijän kone toimitettavana tai noudettavana" />
+		<text name="tc_machineDelivery_offerTitle" text="Voisitko hakea uuden koneeni?" />
+		<text name="tc_machineDelivery_offerBody" text="Myyjällä on vaihtokoneeni valmiina: %s. Minulla ei ole ketään hakemaan sitä. Voisitko tuoda sen kaupalta pihalleni? %s Jätä se yksinään merkitylle alueelle. Maksan kuljetuksesta. Kiitos, %s" />
+		<text name="tc_machineDelivery_drive" text="Voit ajaa sen tänne. Mitat: %s." />
+		<text name="tc_machineDelivery_tow" text="Siihen tarvitaan traktori tai lavetti. Mitat: %s." />
+		<text name="tc_machineDelivery_waitingValue" text="Odottaa tilaa kaupalla" />
+		<text name="tc_machineDelivery_chipWaiting" text="Odottaa kaupalla" />
+		<text name="tc_machineDelivery_readyNotification" text="Viljelijän kone on valmiina kaupalla: %s" />
+		<text name="tc_machineDelivery_missedNotification" text="Työ epäonnistui: maanviljelijän uutta konetta ei toimitettu määräaikaan mennessä." />
+		<text name="tc_machineCollection_offerTitle" text="Voisitko viedä vanhan koneeni?" />
+		<text name="tc_machineCollection_offerBody" text="Annoin vanhan koneeni vaihdossa: %s. Se pitää viedä takaisin myyjälle. Voisitko viedä sen pihaltani kaupalle? %s Jätä se siellä yksinään merkitylle alueelle. Maksan kuljetuksesta. Kiitos, %s" />
+		<text name="tc_machineExchange_offerTitle" text="Voisitko vaihtaa koneeni?" />
+		<text name="tc_machineExchange_offerBody" text="Myyjällä on vaihtokoneeni valmiina: %s. Vanha pitää viedä takaisin: %s. Voisitko tuoda uuden pihalleni ja viedä vanhan kaupalle, kummassa järjestyksessä vain? %s Jätä kumpikin yksinään omalle merkitylle alueelleen. Maksan molemmista matkoista. Kiitos, %s" />
+		<text name="tc_machineExchange_drive" text="Voit ajaa molemmilla. Mitat: %s ja %s." />
+		<text name="tc_machineExchange_tow" text="Niihin tarvitaan traktori tai lavetti. Mitat: %s ja %s." />
+		<text name="tc_machineDelivery_newLabel" text="Uusi kone" />
+		<text name="tc_machineDelivery_oldLabel" text="Vanha kone" />
+		<text name="tc_machineDelivery_doneValue" text="Toimitettu" />
+		<text name="tc_machineDelivery_oldWaitingValue" text="Odottaa tilaa pihalla" />
+		<text name="tc_machineExchange_chipHalf" text="1/2 toimitettu" />
+		<text name="tc_machineExchange_newDoneNotification" text="Uusi kone on toimitettu. Vie nyt vanha kaupalle: %s" />
+		<text name="tc_machineExchange_oldDoneNotification" text="Vanha kone on kaupalla. Tuo nyt uusi pihalle: %s" />
+		<text name="tc_machineDelivery_shop" text="Kauppa" />
+		<text name="tc_machineCollection_missedNotification" text="Työ epäonnistui: viljelijän vanhaa konetta ei viety kaupalle määräaikaan mennessä." />
+		<text name="tc_machineExchange_missedNotification" text="Työ epäonnistui: viljelijän koneita ei vaihdettu määräaikaan mennessä." />
 		<text name="tc_refuel_eventName" text="Maanviljelijän koneesta loppui diesel" />
 		<text name="tc_refuel_offerTitle" text="Voitko tuoda minulle dieseliä?" />
 		<text name="tc_refuel_offerBody_headland" text="Polttoaineeni %s on loppunut pellolla %s. Yritin ajaa päisteen loppuun ennen tankkausta, ja se yskäisi ja pysähtyi yhdellä ajokerralla ennen maalia. Voisitko tuoda minulle tänään dieseliä? %s vie minut kotiin. Maksan dieselin ja vaivannäkösi. Kiitos, %s" />
@@ -3382,7 +3411,7 @@
 		<text name="tc_help_farmerMachines_5_title" text="Töissä omilla pelloilla" />
 		<text name="tc_help_farmerMachines_5" text="Päivisin saatat nähdä viljelijän työssä omalla pellollaan kylvöstä ja ruiskutuksesta niittoon ja sadonkorjuuseen, yhden kerrallaan. Ensin he tekevät työt, joista olet kieltäytynyt tai joiden tarjous on vanhentunut, sitten muita töitä, joita sinulle ei ole tarjottu. Sato on heidän, niitetty nurmikin, etkä pääse heidän koneisiinsa. Asetus Viljelijät työskentelevät pelloillaan kytkee tämän pois." />
 		<text name="tc_help_farmerMachines_4_title" text="Kuluminen ja vaihto"/>
-		<text name="tc_help_farmerMachines_4" text="Heidän koneisiinsa kertyy käyttötunteja kuukausina, jolloin ne ovat töissä (traktorit ympäri vuoden, puimuri sadonkorjuussa, maanmuokkaus- ja nurmikoneet kaudellaan), ja ne vanhenevat joka kuukausi. Kun kone on kulunut loppuun, viljelijä vaihtaa sen uuteen tai käytettyyn, samaan malliin, jos valitsit sen. Koneet näyttää kunkin koneen käyttötunnit ja iän."/>
+		<text name="tc_help_farmerMachines_4" text="Heidän koneisiinsa kertyy käyttötunteja kuukausina, jolloin ne ovat töissä (traktorit ympäri vuoden, puimuri sadonkorjuussa, maanmuokkaus- ja nurmikoneet kaudellaan), ja ne vanhenevat joka kuukausi. Kun kone on kulunut loppuun, viljelijä vaihtaa sen uuteen tai käytettyyn, samaan malliin, jos valitsit sen. Koneet näyttää kunkin koneen käyttötunnit ja iän. Joskus he pyytävät sinua hakemaan sen kaupalta, viemään vanhan takaisin tai molempia: aja, hinaa tai kuljeta kumpikin omalle merkitylle alueelleen, heidän pihalleen tai kaupan viereen."/>
 		<text name="tc_help_yardJobs_title" text="Maanviljelijän auttaminen" />
 		<text name="tc_help_yardJobs_1" text="Jotkut maanviljelijät pyytävät sinulta apua muihinkin tehtäviin kuin peltotöihin. Nämä ovat aina sinun tehtäväsi." />
 		<text name="tc_help_yardJobs_2_title" text="Paaleja pihalle" />

@@ -255,9 +255,10 @@ function TheContractorFarmers:getCustomerIdForJob(job)
     end
     -- 124: bales to a farmer's yard are for that farmer. 126: and their
     -- load sold from it. 127: and their machine run dry. 152: and the lot
-    -- they want inspected. 254: and their animals to sell.
-    local yard = job.yardDelivery or job.yardHaul or job.yardPallets or job.yardAnimals or job.refuel or
-        job.lotInspection
+    -- they want inspected. 254: and their animals to sell. 271: and their new
+    -- machine to fetch.
+    local yard = job.yardDelivery or job.yardHaul or job.yardPallets or job.yardAnimals or job.transport or
+        job.refuel or job.lotInspection
     if yard ~= nil then
         local farmerId = yard.farmerId
         return farmerId ~= nil and self.people[farmerId] ~= nil and farmerId or nil
@@ -1169,6 +1170,7 @@ function TheContractorFarmers:replacePersonReferences(oldId, newId)
                 replace(job.yardHaul)
                 replace(job.yardPallets)
                 replace(job.yardAnimals)
+                replace(job.transport)
                 replace(job.refuel)
                 replace(job.lotInspection)
             end
@@ -1202,6 +1204,10 @@ function TheContractorFarmers:replacePersonReferences(oldId, newId)
     -- 254: when they last had animals to sell (the server's only).
     if tc.YardAnimals ~= nil then
         tc.YardAnimals:replacePerson(oldId, newId)
+    end
+    -- 271: their machines replaced this month (the server's only).
+    if tc.Transport ~= nil then
+        tc.Transport:replacePerson(oldId, newId)
     end
     -- 225: a farm's loans of their machines.
     if tc.Goodwill ~= nil then

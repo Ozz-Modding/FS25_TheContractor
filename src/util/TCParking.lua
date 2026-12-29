@@ -110,9 +110,9 @@ end
 -- Whether a width x length x height box standing on the ground, centred on
 -- x, z and facing rotY, is clear of vehicles, players, objects and the
 -- map's own buildings, walls and fences. ignorePlayers leaves people on foot
--- out of it.
-local function isClear(x, z, rotY, width, length, height, ignorePlayers)
-    local terrainY = getTerrainHeightAtWorldPos(g_terrainNode, x, 0, z)
+-- out of it. floorY: the height it stands at, if not the ground's.
+local function isClear(x, z, rotY, width, length, height, ignorePlayers, floorY)
+    local terrainY = floorY or getTerrainHeightAtWorldPos(g_terrainNode, x, 0, z)
     local halfHeight = (height + TCParking.HEIGHT_CLEARANCE - TCParking.GROUND_GAP) * 0.5
     local mask = TCParking.COLLISION_MASK - (ignorePlayers and CollisionFlag.PLAYER or 0)
     overlapHit = false
@@ -122,9 +122,9 @@ local function isClear(x, z, rotY, width, length, height, ignorePlayers)
 end
 
 -- 100: the same test for a place in a repair zone, before a customer's machine
--- is spawned in it.
-function TCParking.isAreaClear(x, z, rotY, width, length, height)
-    return isClear(x, z, rotY, width, length, height or TCParking.DEFAULT_HEIGHT)
+-- is spawned in it. 272: floorY, as isClear's (paving at the shop).
+function TCParking.isAreaClear(x, z, rotY, width, length, height, floorY)
+    return isClear(x, z, rotY, width, length, height or TCParking.DEFAULT_HEIGHT, false, floorY)
 end
 
 -- Positions along a span for something `size` long, and the room each takes:

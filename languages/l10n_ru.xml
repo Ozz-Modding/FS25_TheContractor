@@ -169,6 +169,7 @@
 		<text name="tc_equipment_need_trailerTractor" text="Трактор для прицепа фермера (полный, ждёт в его дворе)"/>
 		<text name="tc_equipment_need_palletFlatbed" text="Прицеп-платформа (и погрузчик) для поддонов фермера у него во дворе"/>
 		<text name="tc_equipment_need_animalTrailerTractor" text="Трактор для скотовоза фермера (прицеп ждёт загруженным)"/>
+		<text name="tc_equipment_need_machineTransport" text="Ничего, если машина едет сама; иначе трактор или трал"/>
 		<text name="tc_equipment_need_diesel" text="Дизель из ваших запасов в любой ёмкости (топливный прицеп, паллета с баком)"/>
 		<text name="tc_equipment_need_impactWrench" text="Гайковёрт (Advanced Damage System)"/>
 		<text name="tc_detail_age" text="Возраст"/>
@@ -434,6 +435,9 @@
 		<text name="tc_jobType_yardHaul" text="Продажа груза"/>
 		<text name="tc_jobType_yardPallets" text="Продать поддоны"/>
 		<text name="tc_jobType_yardAnimals" text="Продажа животных"/>
+		<text name="tc_jobType_machineDelivery" text="Доставить машину"/>
+		<text name="tc_jobType_machineCollection" text="Забрать машину"/>
+		<text name="tc_jobType_machineExchange" text="Обменять машины"/>
 		<text name="tc_jobType_emergencyRefuel" text="Экстренная заправка"/>
 		<text name="tc_jobType_attendAuction" text="Посещение аукциона"/>
 		<text name="tc_jobType_attendShow" text="Посещение выставки"/>
@@ -1931,6 +1935,31 @@
 		<text name="tc_yardAnimals_missedNotification" text="Заказ провален: животные фермера не проданы к сроку."/>
 		<text name="tc_yardAnimals_lateTitle" text="Где мой прицеп?"/>
 		<text name="tc_yardAnimals_lateBody" text="Животных вы продали, но прицеп вовремя не вернулся, и пришлось забирать его самому. Плачу половину оговорённого: %s. %s"/>
+		<text name="tc_machineDelivery_eventName" text="Машина фермера: доставить или забрать"/>
+		<text name="tc_machineDelivery_offerTitle" text="Заберёте мою новую машину?"/>
+		<text name="tc_machineDelivery_offerBody" text="У дилера готова моя машина на замену: %s. Забрать её некому. Не могли бы вы доставить её из магазина ко мне во двор? %s Оставьте её отдельно на отмеченном месте. За перевозку я заплачу. Спасибо, %s"/>
+		<text name="tc_machineDelivery_drive" text="На ней можно приехать. Размеры: %s."/>
+		<text name="tc_machineDelivery_tow" text="Понадобится трактор или трал. Размеры: %s."/>
+		<text name="tc_machineDelivery_waitingValue" text="Ждёт места у магазина"/>
+		<text name="tc_machineDelivery_chipWaiting" text="Ждёт у магазина"/>
+		<text name="tc_machineDelivery_readyNotification" text="Машина фермера готова у магазина: %s"/>
+		<text name="tc_machineDelivery_missedNotification" text="Заказ провален: новая машина фермера не доставлена к сроку."/>
+		<text name="tc_machineCollection_offerTitle" text="Отвезёте мою старую машину?"/>
+		<text name="tc_machineCollection_offerBody" text="Я сдаю свою старую машину в счёт новой: %s. Её нужно вернуть дилеру. Не могли бы вы отвезти её с моего двора в магазин? %s Оставьте её там отдельно на отмеченном месте. За перевозку я заплачу. Спасибо, %s"/>
+		<text name="tc_machineExchange_offerTitle" text="Поменяете мои машины?"/>
+		<text name="tc_machineExchange_offerBody" text="У дилера готова моя машина на замену: %s. Старую нужно вернуть: %s. Не могли бы вы привезти новую ко мне во двор, а старую отвезти в магазин, в любом порядке? %s Оставьте каждую отдельно на её отмеченном месте. Я заплачу за обе поездки. Спасибо, %s"/>
+		<text name="tc_machineExchange_drive" text="На обеих можно ехать. Размеры: %s и %s."/>
+		<text name="tc_machineExchange_tow" text="Понадобится трактор или трал. Размеры: %s и %s."/>
+		<text name="tc_machineDelivery_newLabel" text="Новая машина"/>
+		<text name="tc_machineDelivery_oldLabel" text="Старая машина"/>
+		<text name="tc_machineDelivery_doneValue" text="Доставлена"/>
+		<text name="tc_machineDelivery_oldWaitingValue" text="Ждёт места во дворе"/>
+		<text name="tc_machineExchange_chipHalf" text="Доставлена 1 из 2"/>
+		<text name="tc_machineExchange_newDoneNotification" text="Новая машина доставлена. Теперь отвезите старую в магазин: %s"/>
+		<text name="tc_machineExchange_oldDoneNotification" text="Старая машина у магазина. Теперь привезите новую во двор: %s"/>
+		<text name="tc_machineDelivery_shop" text="Магазин"/>
+		<text name="tc_machineCollection_missedNotification" text="Заказ провален: старая машина фермера не отвезена в магазин к сроку."/>
+		<text name="tc_machineExchange_missedNotification" text="Заказ провален: машины фермера не обменены к сроку."/>
 		<text name="tc_refuel_eventName" text="У машины фермера кончился дизель"/>
 		<text name="tc_refuel_offerTitle" text="Привезёте мне дизеля?"/>
 		<text name="tc_refuel_offerBody_headland" text="У моей машины (%s) кончилось топливо на поле %s. Хотел закончить разворотную полосу до заправки, а она чихнула и встала, когда оставался один проход. Привезёте сегодня дизеля? Мне хватит %s, чтобы добраться домой. Заплачу за дизель и за беспокойство. Спасибо, %s"/>
@@ -3392,7 +3421,7 @@
 		<text name="tc_help_farmerMachines_5_title" text="Работа на своих полях"/>
 		<text name="tc_help_farmerMachines_5" text="Днём можно увидеть, как фермер работает на своём поле, от посева и опрыскивания до покоса и уборки, по одному за раз. Сначала они берутся за предложения, от которых вы отказались или которые истекли, затем за другую работу, которую вам не предлагали. Урожай и скошенная трава принадлежат им, а сесть в их машины нельзя. Отключается настройкой «Фермеры работают на своих полях»."/>
 		<text name="tc_help_farmerMachines_4_title" text="Износ и замена"/>
-		<text name="tc_help_farmerMachines_4" text="Их машины набирают моточасы в те месяцы, когда работают (тракторы круглый год, комбайн в уборку, почвообрабатывающая и кормозаготовительная техника в свой сезон), и стареют каждый месяц. Когда машина изношена, фермер заменяет её новой или подержанной, той же модели, если её выбрали вы. «Техника» показывает моточасы и возраст каждой машины."/>
+		<text name="tc_help_farmerMachines_4" text="Их машины набирают моточасы в те месяцы, когда работают (тракторы круглый год, комбайн в уборку, почвообрабатывающая и кормозаготовительная техника в свой сезон), и стареют каждый месяц. Когда машина изношена, фермер заменяет её новой или подержанной, той же модели, если её выбрали вы. «Техника» показывает моточасы и возраст каждой машины. Иногда они просят вас забрать её из магазина, вернуть старую или и то и другое: пригоните, отбуксируйте или привезите каждую на её отмеченное место, в их дворе или рядом с магазином."/>
 		<text name="tc_help_yardJobs_title" text="Помощь фермеру"/>
 		<text name="tc_help_yardJobs_1" text="Некоторые фермеры просят помочь не с полевыми работами. Такие заказы всегда выполняете вы сами."/>
 		<text name="tc_help_yardJobs_2_title" text="Тюки во двор"/>

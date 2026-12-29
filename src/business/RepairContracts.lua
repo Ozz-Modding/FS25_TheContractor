@@ -415,6 +415,12 @@ function TheContractorRepairContracts.getContractVehicleIds()
                     result[vehicleId] = job
                 end
             end
+            -- 271: and their new machine to fetch from the shop.
+            if job.transport ~= nil and TheContractorTransport ~= nil then
+                for _, vehicleId in ipairs(TheContractorTransport.getVehicleIds(job.transport)) do
+                    result[vehicleId] = job
+                end
+            end
             -- 127: and their machine run dry, with its attachment.
             if job.refuel ~= nil and TheContractorEmergencyRefuel ~= nil then
                 for _, vehicleId in ipairs(TheContractorEmergencyRefuel.getMachineIds(job.refuel)) do
@@ -2151,7 +2157,8 @@ function TheContractorRepairContracts:tryCollect(entry)
         TCADSRepairContracts.release(vehicle)
     end
     TCLog.info("TheContractor: farm %d: the customer collected %s", entry.farmId, vehicle:getFullName())
-    vehicle:delete()
+    -- 229: a loan's hours go home with it.
+    TheContractorRepairContracts.deleteVehicle(vehicle)
 end
 
 -- Completion (server) ------------------------------------------------------------------

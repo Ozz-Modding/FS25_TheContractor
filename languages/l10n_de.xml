@@ -169,6 +169,7 @@
 		<text name="tc_equipment_need_trailerTractor" text="Traktor für den vollen Anhänger, der auf dem Hof des Kunden bereitsteht" />
 		<text name="tc_equipment_need_palletFlatbed" text="Ein Flachbettanhänger (und ein Stapler oder Lader) für die Paletten auf dem Hof des Kunden" />
 		<text name="tc_equipment_need_animalTrailerTractor" text="Traktor für den Viehanhänger des Landwirts (er steht beladen bereit)" />
+		<text name="tc_equipment_need_machineTransport" text="Nichts bei fahrbaren Maschinen; sonst ein Traktor oder Tieflader" />
 		<text name="tc_equipment_need_diesel" text="Diesel aus deinem Vorrat und ein geeignetes Transportmittel (Tankanhänger oder Dieselpalette)" />
 		<text name="tc_equipment_need_impactWrench" text="Schlagschrauber (Advanced Damage System)" />
 		<text name="tc_detail_age" text="Alter" />
@@ -434,6 +435,9 @@
 		<text name="tc_jobType_yardHaul" text="Anhängerladung verkaufen" />
 		<text name="tc_jobType_yardPallets" text="Paletten verkaufen" />
 		<text name="tc_jobType_yardAnimals" text="Tiere verkaufen" />
+		<text name="tc_jobType_machineDelivery" text="Maschine liefern" />
+		<text name="tc_jobType_machineCollection" text="Maschine abholen" />
+		<text name="tc_jobType_machineExchange" text="Maschinen tauschen" />
 		<text name="tc_jobType_emergencyRefuel" text="Kraftstoff-Nothilfe" />
 		<text name="tc_jobType_attendAuction" text="Auktion besuchen" />
 		<text name="tc_jobType_attendShow" text="Landwirtschaftsschau besuchen" />
@@ -1928,6 +1932,31 @@
 		<text name="tc_yardAnimals_missedNotification" text="Auftrag gescheitert: Die Tiere des Landwirts wurden nicht fristgerecht verkauft." />
 		<text name="tc_yardAnimals_lateTitle" text="Wo ist mein Anhänger?" />
 		<text name="tc_yardAnimals_lateBody" text="Meine Tiere hast du verkauft, aber der Anhänger kam nicht rechtzeitig zurück und ich musste ihn selbst holen. Ich zahle nur die Hälfte des vereinbarten Preises: %s. %s" />
+		<text name="tc_machineDelivery_eventName" text="Maschine eines Landwirts zu liefern oder abzuholen" />
+		<text name="tc_machineDelivery_offerTitle" text="Kannst du meine neue Maschine abholen?" />
+		<text name="tc_machineDelivery_offerBody" text="Beim Händler steht mein Ersatz bereit: %s. Ich habe niemanden, der die Maschine holt. Könntest du sie vom Shop auf meinen Hof bringen? %s Stell sie allein im markierten Bereich ab. Den Transport bezahle ich dir. Danke, %s" />
+		<text name="tc_machineDelivery_drive" text="Du kannst damit herfahren. Größe: %s." />
+		<text name="tc_machineDelivery_tow" text="Dafür braucht es einen Traktor oder Tieflader. Größe: %s." />
+		<text name="tc_machineDelivery_waitingValue" text="Wartet auf Platz am Shop" />
+		<text name="tc_machineDelivery_chipWaiting" text="Wartet am Shop" />
+		<text name="tc_machineDelivery_readyNotification" text="Die Maschine des Landwirts steht am Shop bereit: %s" />
+		<text name="tc_machineDelivery_missedNotification" text="Auftrag gescheitert: Die neue Maschine des Landwirts wurde nicht fristgerecht geliefert." />
+		<text name="tc_machineCollection_offerTitle" text="Kannst du meine alte Maschine zurückbringen?" />
+		<text name="tc_machineCollection_offerBody" text="Ich habe meine alte Maschine in Zahlung gegeben: %s. Sie muss zurück zum Händler. Könntest du sie von meinem Hof zum Shop bringen? %s Stell sie dort allein im markierten Bereich ab. Den Transport bezahle ich dir. Danke, %s" />
+		<text name="tc_machineExchange_offerTitle" text="Kannst du meine Maschinen tauschen?" />
+		<text name="tc_machineExchange_offerBody" text="Beim Händler steht mein Ersatz bereit: %s. Die alte Maschine muss zurück: %s. Könntest du die neue auf meinen Hof und die alte zum Shop bringen, in beliebiger Reihenfolge? %s Stell jede allein in ihrem markierten Bereich ab. Ich bezahle dir beide Fahrten. Danke, %s" />
+		<text name="tc_machineExchange_drive" text="Du kannst beide fahren. Größen: %s und %s." />
+		<text name="tc_machineExchange_tow" text="Dafür braucht es einen Traktor oder Tieflader. Größen: %s und %s." />
+		<text name="tc_machineDelivery_newLabel" text="Neue Maschine" />
+		<text name="tc_machineDelivery_oldLabel" text="Alte Maschine" />
+		<text name="tc_machineDelivery_doneValue" text="Geliefert" />
+		<text name="tc_machineDelivery_oldWaitingValue" text="Wartet auf Platz auf dem Hof" />
+		<text name="tc_machineExchange_chipHalf" text="1 von 2 geliefert" />
+		<text name="tc_machineExchange_newDoneNotification" text="Die neue Maschine ist geliefert. Bring jetzt die alte zum Shop: %s" />
+		<text name="tc_machineExchange_oldDoneNotification" text="Die alte Maschine ist am Shop. Bring jetzt die neue auf den Hof: %s" />
+		<text name="tc_machineDelivery_shop" text="Shop" />
+		<text name="tc_machineCollection_missedNotification" text="Auftrag gescheitert: Die alte Maschine des Landwirts wurde nicht fristgerecht zum Shop gebracht." />
+		<text name="tc_machineExchange_missedNotification" text="Auftrag gescheitert: Die Maschinen des Landwirts wurden nicht fristgerecht getauscht." />
 		<text name="tc_refuel_eventName" text="Kundenmaschine ohne Diesel" />
 		<text name="tc_refuel_offerTitle" text="Kannst du mir Diesel bringen?" />
 		<text name="tc_refuel_offerBody_headland" text="Mein %s steht mit leerem Tank auf Feld %s. Ich wollte noch das Vorgewende fertig machen. Eine Bahn vor Schluss ging er aus. Bringst du heute Diesel? Mit %s komme ich heim. Ich zahle Kraftstoff und Anfahrt. Danke, %s" />
@@ -3382,7 +3411,7 @@
 		<text name="tc_help_farmerMachines_5_title" text="Arbeit auf eigenen Feldern" />
 		<text name="tc_help_farmerMachines_5" text="Tagsüber siehst du manchmal einen Landwirt, der sein eigenes Feld bearbeitet, von der Saat über die Spritze bis zu Mahd und Ernte, immer nur einen zur Zeit. Zuerst kommen Angebote an die Reihe, die du abgelehnt oder verfallen lassen hast, dann andere Arbeit, die dir nicht angeboten wurde. Die Ernte gehört ihnen, auch das gemähte Gras, und in ihre Maschinen kannst du nicht einsteigen. Die Einstellung Landwirte bearbeiten ihre Felder schaltet es aus." />
 		<text name="tc_help_farmerMachines_4_title" text="Verschleiß und Ersatz"/>
-		<text name="tc_help_farmerMachines_4" text="Ihre Maschinen sammeln Betriebsstunden in den Monaten, in denen sie arbeiten (Traktoren das ganze Jahr, der Mähdrescher in der Ernte, Bodenbearbeitungs- und Grünlandgeräte in ihrer Saison), und werden jeden Monat älter. Ist eine Maschine verschlissen, ersetzt der Landwirt sie durch eine neue oder gebrauchte, das gleiche Modell, wenn du es gewählt hast. „Maschinen“ zeigt die Stunden und das Alter jeder Maschine."/>
+		<text name="tc_help_farmerMachines_4" text="Ihre Maschinen sammeln Betriebsstunden in den Monaten, in denen sie arbeiten (Traktoren das ganze Jahr, der Mähdrescher in der Ernte, Bodenbearbeitungs- und Grünlandgeräte in ihrer Saison), und werden jeden Monat älter. Ist eine Maschine verschlissen, ersetzt der Landwirt sie durch eine neue oder gebrauchte, das gleiche Modell, wenn du es gewählt hast. „Maschinen“ zeigt die Stunden und das Alter jeder Maschine. Manchmal bitten sie dich, sie vom Shop zu holen, die alte zurückzubringen oder beides: fahre, ziehe oder transportiere jede in ihren markierten Bereich, auf ihrem Hof oder neben dem Shop."/>
 		<text name="tc_help_yardJobs_title" text="Nachbarschaftshilfe" />
 		<text name="tc_help_yardJobs_1" text="Gelegentlich bitten Landwirte um Hilfe abseits der Feldarbeit. Diese Aufgaben übernimmst du selbst." />
 		<text name="tc_help_yardJobs_2_title" text="Ballen zum Hof liefern" />

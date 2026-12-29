@@ -293,9 +293,10 @@ end
 -- of the yard's synced standing spots (114's, the server's) facing the
 -- yard's middle, with every corner of the machine on open ground too,
 -- nothing solid anywhere in its footprint and none of it in a bay, which is
--- kept for what's coming. x, z, rotY or nil.
-function TheContractorFieldBreakdowns.pickYardSpot(farmlandId, model, random)
-    local bayX, bayZ, bayRotY = TCYardBays.pickOnYard(farmlandId, model, random)
+-- kept for what's coming. x, z, rotY or nil. kept (272): areas to leave
+-- alone too.
+function TheContractorFieldBreakdowns.pickYardSpot(farmlandId, model, random, kept)
+    local bayX, bayZ, bayRotY = TCYardBays.pickOnYard(farmlandId, model, random, kept)
     if bayX ~= nil then
         return bayX, bayZ, bayRotY
     end
@@ -310,8 +311,9 @@ function TheContractorFieldBreakdowns.pickYardSpot(farmlandId, model, random)
         local rotY = MathUtil.getYRotationFromDirection(entry.x - spot.x, entry.z - spot.z)
         local vX, vZ = math.sin(rotY), math.cos(rotY)
         local uX, uZ = vZ, -vX
-        local open = not TCYardBays.overlapsAny(bays, TCYardBays.makeArea(spot.x, spot.z, rotY, model.width,
-            model.length))
+        local footprint = TCYardBays.makeArea(spot.x, spot.z, rotY, model.width, model.length)
+        local open = not TCYardBays.overlapsAny(bays, footprint) and
+            not TCYardBays.overlapsAny(kept or {}, footprint)
         for _, corner in ipairs({ { 1, 1 }, { 1, -1 }, { -1, 1 }, { -1, -1 } }) do
             if not open then
                 break

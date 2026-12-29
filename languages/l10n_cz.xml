@@ -169,6 +169,7 @@
 		<text name="tc_equipment_need_trailerTractor" text="Traktor pro tažení farmářského přívěsu (čeká plný na jejich dvoře)" />
 		<text name="tc_equipment_need_palletFlatbed" text="Plochý přívěs (a vysokozdvižný vozík nebo nakladač) na farmářovy palety na jeho dvoře" />
 		<text name="tc_equipment_need_animalTrailerTractor" text="Traktor pro farmářův přívěs na zvířata (čeká naložený)" />
+		<text name="tc_equipment_need_machineTransport" text="Nic, pokud lze strojem jet; jinak traktor nebo podvalník" />
 		<text name="tc_equipment_need_diesel" text="Nafta z vašich vlastních zásob, v čemkoli, co ji přepravuje (přívěs na palivo, paleta s naftou)" />
 		<text name="tc_equipment_need_impactWrench" text="Rázový utahovák (Advanced Damage System)" />
 		<text name="tc_detail_age" text="Věk" />
@@ -434,6 +435,9 @@
 		<text name="tc_jobType_yardHaul" text="Prodej nákladu" />
 		<text name="tc_jobType_yardPallets" text="Prodat palety" />
 		<text name="tc_jobType_yardAnimals" text="Prodej zvířat" />
+		<text name="tc_jobType_machineDelivery" text="Dodat stroj" />
+		<text name="tc_jobType_machineCollection" text="Odvézt stroj" />
+		<text name="tc_jobType_machineExchange" text="Vyměnit stroje" />
 		<text name="tc_jobType_emergencyRefuel" text="Nouzové doplnění paliva" />
 		<text name="tc_jobType_attendAuction" text="Účast na aukci" />
 		<text name="tc_jobType_attendShow" text="Zúčastněte se výstavy" />
@@ -1928,6 +1932,31 @@
 		<text name="tc_yardAnimals_missedNotification" text="Zakázka selhala: farmářova zvířata nebyla prodána do stanoveného termínu." />
 		<text name="tc_yardAnimals_lateTitle" text="Kde je můj přívěs?" />
 		<text name="tc_yardAnimals_lateBody" text="Zvířata jste prodal, ale přívěs se včas nevrátil a bylo nutné pro něj dojet. Platím polovinu dohodnuté částky: %s. %s" />
+		<text name="tc_machineDelivery_eventName" text="Stroj farmáře k dodání nebo odvozu" />
+		<text name="tc_machineDelivery_offerTitle" text="Můžete vyzvednout můj nový stroj?" />
+		<text name="tc_machineDelivery_offerBody" text="U prodejce je připraven můj náhradní stroj: %s. Nemám nikoho, kdo by ho vyzvedl. Mohli byste ho přivézt z obchodu na můj dvůr? %s Nechte ho samotný ve vyznačeném prostoru. Dopravu vám zaplatím. Díky, %s" />
+		<text name="tc_machineDelivery_drive" text="Můžete s ním přijet. Rozměry: %s." />
+		<text name="tc_machineDelivery_tow" text="Je potřeba traktor nebo podvalník. Rozměry: %s." />
+		<text name="tc_machineDelivery_waitingValue" text="Čeká na místo u obchodu" />
+		<text name="tc_machineDelivery_chipWaiting" text="Čeká u obchodu" />
+		<text name="tc_machineDelivery_readyNotification" text="Farmářův stroj je připraven u obchodu: %s" />
+		<text name="tc_machineDelivery_missedNotification" text="Zakázka selhala: farmářův nový stroj nebyl dodán do stanoveného termínu." />
+		<text name="tc_machineCollection_offerTitle" text="Můžete odvézt můj starý stroj?" />
+		<text name="tc_machineCollection_offerBody" text="Svůj starý stroj dávám na protiúčet: %s. Musí zpátky k prodejci. Mohli byste ho odvézt z mého dvora do obchodu? %s Nechte ho tam samotný ve vyznačeném prostoru. Dopravu vám zaplatím. Díky, %s" />
+		<text name="tc_machineExchange_offerTitle" text="Můžete vyměnit moje stroje?" />
+		<text name="tc_machineExchange_offerBody" text="U prodejce je připraven můj náhradní stroj: %s. Starý musí zpátky: %s. Mohli byste nový přivézt na můj dvůr a starý odvézt do obchodu, v jakémkoli pořadí? %s Každý nechte samotný v jeho vyznačeném prostoru. Zaplatím vám obě cesty. Díky, %s" />
+		<text name="tc_machineExchange_drive" text="S oběma můžete jet. Rozměry: %s a %s." />
+		<text name="tc_machineExchange_tow" text="Je potřeba traktor nebo podvalník. Rozměry: %s a %s." />
+		<text name="tc_machineDelivery_newLabel" text="Nový stroj" />
+		<text name="tc_machineDelivery_oldLabel" text="Starý stroj" />
+		<text name="tc_machineDelivery_doneValue" text="Dodáno" />
+		<text name="tc_machineDelivery_oldWaitingValue" text="Čeká na místo na dvoře" />
+		<text name="tc_machineExchange_chipHalf" text="Dodán 1 ze 2" />
+		<text name="tc_machineExchange_newDoneNotification" text="Nový stroj je dodán. Teď odvezte starý do obchodu: %s" />
+		<text name="tc_machineExchange_oldDoneNotification" text="Starý stroj je u obchodu. Teď přivezte nový na dvůr: %s" />
+		<text name="tc_machineDelivery_shop" text="Obchod" />
+		<text name="tc_machineCollection_missedNotification" text="Zakázka selhala: farmářův starý stroj nebyl odvezen do obchodu do stanoveného termínu." />
+		<text name="tc_machineExchange_missedNotification" text="Zakázka selhala: farmářovy stroje nebyly vyměněny do stanoveného termínu." />
 		<text name="tc_refuel_eventName" text="Farmářskému stroji došla nafta" />
 		<text name="tc_refuel_offerTitle" text="Můžete mi přinést naftu?" />
 		<text name="tc_refuel_offerBody_headland" text="Moje %s vyčerpala palivo na poli %s. Snažil jsem se dokončit souvrat, než jsem natankoval, a ono zakašlalo a zastavilo se s jedním přejezdem před koncem. Mohl byste mi dnes přivézt naftu? %s mě dostane domů. Zaplatím za naftu a vaši práci. Díky, %s" />
@@ -3382,7 +3411,7 @@
 		<text name="tc_help_farmerMachines_5_title" text="Práce na vlastních polích" />
 		<text name="tc_help_farmerMachines_5" text="Přes den můžeš vidět farmáře, jak pracuje na vlastním poli, od setí a postřiku až po sečení a sklizeň, vždy jen jednoho. Začínají nabídkami, které jsi odmítl nebo nechal propadnout, pak dělají další práci, která ti nebyla nabídnuta. Úroda i posečená tráva je jejich a do jejich strojů nemůžeš nastoupit. Vypneš to nastavením Farmáři pracují na svých polích." />
 		<text name="tc_help_farmerMachines_4_title" text="Opotřebení a výměna"/>
-		<text name="tc_help_farmerMachines_4" text="Jejich stroje přibírají motohodiny v měsících, kdy pracují (traktory celý rok, kombajn ve žních, stroje na zpracování půdy a na píci ve své sezóně), a každý měsíc stárnou. Když je stroj opotřebovaný, farmář ho nahradí novým nebo ojetým, a pokud jste model vybrali vy, stejným modelem. Stroje ukazují motohodiny a stáří každého z nich."/>
+		<text name="tc_help_farmerMachines_4" text="Jejich stroje přibírají motohodiny v měsících, kdy pracují (traktory celý rok, kombajn ve žních, stroje na zpracování půdy a na píci ve své sezóně), a každý měsíc stárnou. Když je stroj opotřebovaný, farmář ho nahradí novým nebo ojetým, a pokud jste model vybrali vy, stejným modelem. Stroje ukazují motohodiny a stáří každého z nich. Někdy vás požádají, abyste ho vyzvedli v obchodě, odvezli starý, nebo obojí: s každým dojeďte, odtáhněte ho nebo převezte do jeho vyznačeného prostoru, na jejich dvoře nebo vedle obchodu."/>
 		<text name="tc_help_yardJobs_title" text="Pomoc farmáři" />
 		<text name="tc_help_yardJobs_1" text="Někteří farmáři si na vás žádají o pomoc s něčím jiným než s polní prací. Tyto jsou vždycky vaše, abyste si je udělali sami." />
 		<text name="tc_help_yardJobs_2_title" text="Balíky na zahradu" />

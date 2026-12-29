@@ -169,6 +169,7 @@
 		<text name="tc_equipment_need_trailerTractor" text="A tractor to pull the farmer's trailer (it waits full in their yard)"/>
 		<text name="tc_equipment_need_palletFlatbed" text="A flatbed trailer (and a forklift or loader) for the farmer's pallets in their yard"/>
 		<text name="tc_equipment_need_animalTrailerTractor" text="A tractor to pull the farmer's livestock trailer (it waits loaded)"/>
+		<text name="tc_equipment_need_machineTransport" text="Nothing for a machine you can drive; a tractor or a low loader for one you can't"/>
 		<text name="tc_equipment_need_diesel" text="Diesel from your own stock, in whatever carries it (fuel trailer, diesel tank pallet)"/>
 		<text name="tc_equipment_need_impactWrench" text="Impact wrench (Advanced Damage System)"/>
 		<text name="tc_detail_age" text="Age"/>
@@ -434,6 +435,9 @@
 		<text name="tc_jobType_yardHaul" text="Sell a Load"/>
 		<text name="tc_jobType_yardPallets" text="Sell Pallets"/>
 		<text name="tc_jobType_yardAnimals" text="Sell Animals"/>
+		<text name="tc_jobType_machineDelivery" text="Deliver Machine"/>
+		<text name="tc_jobType_machineCollection" text="Collect Machine"/>
+		<text name="tc_jobType_machineExchange" text="Swap Machines"/>
 		<text name="tc_jobType_emergencyRefuel" text="Emergency Refuel"/>
 		<text name="tc_jobType_attendAuction" text="Attend Auction"/>
 		<text name="tc_jobType_attendShow" text="Attend Show"/>
@@ -1931,6 +1935,31 @@
 		<text name="tc_yardAnimals_missedNotification" text="Job failed: the farmer's animals weren't sold by the deadline."/>
 		<text name="tc_yardAnimals_lateTitle" text="Where's my trailer?"/>
 		<text name="tc_yardAnimals_lateBody" text="You sold my animals all right, but my trailer never came back when you said it would and I've had to go and fetch it. I'm paying half of what we agreed: %s. %s"/>
+		<text name="tc_machineDelivery_eventName" text="A farmer's machine to deliver or collect"/>
+		<text name="tc_machineDelivery_offerTitle" text="Can you fetch my new machine?"/>
+		<text name="tc_machineDelivery_offerBody" text="The dealer has my replacement %s ready, and I've nobody to fetch it. Could you bring it from the shop to my yard? %s Leave it in the marked area, on its own. I'll pay you for the haulage. Thanks, %s"/>
+		<text name="tc_machineDelivery_drive" text="You can drive it over. Its size: %s."/>
+		<text name="tc_machineDelivery_tow" text="It needs a tractor or a low loader. Its size: %s."/>
+		<text name="tc_machineDelivery_waitingValue" text="Waiting for room at the shop"/>
+		<text name="tc_machineDelivery_chipWaiting" text="Waiting at shop"/>
+		<text name="tc_machineDelivery_readyNotification" text="The farmer's machine is ready at the shop: %s"/>
+		<text name="tc_machineDelivery_missedNotification" text="Job failed: the farmer's new machine wasn't delivered by the deadline."/>
+		<text name="tc_machineCollection_offerTitle" text="Can you take my old machine back?"/>
+		<text name="tc_machineCollection_offerBody" text="I've traded in my old %s, and it has to go back to the dealer. Could you take it from my yard to the shop? %s Leave it in the marked area there, on its own. I'll pay you for the haulage. Thanks, %s"/>
+		<text name="tc_machineExchange_offerTitle" text="Can you swap my machines over?"/>
+		<text name="tc_machineExchange_offerBody" text="The dealer has my replacement %s ready, and my old %s has to go back. Could you bring the new one to my yard and take the old one to the shop, whichever way round suits you? %s Leave each in its marked area, on its own. I'll pay you for both trips. Thanks, %s"/>
+		<text name="tc_machineExchange_drive" text="You can drive them both. Their sizes: %s and %s."/>
+		<text name="tc_machineExchange_tow" text="They need a tractor or a low loader. Their sizes: %s and %s."/>
+		<text name="tc_machineDelivery_newLabel" text="New machine"/>
+		<text name="tc_machineDelivery_oldLabel" text="Old machine"/>
+		<text name="tc_machineDelivery_doneValue" text="Delivered"/>
+		<text name="tc_machineDelivery_oldWaitingValue" text="Waiting for room in the yard"/>
+		<text name="tc_machineExchange_chipHalf" text="1 of 2 delivered"/>
+		<text name="tc_machineExchange_newDoneNotification" text="The new machine is delivered. Now take the old one to the shop: %s"/>
+		<text name="tc_machineExchange_oldDoneNotification" text="The old machine is at the shop. Now bring the new one to the yard: %s"/>
+		<text name="tc_machineDelivery_shop" text="Shop"/>
+		<text name="tc_machineCollection_missedNotification" text="Job failed: the farmer's old machine wasn't taken to the shop by the deadline."/>
+		<text name="tc_machineExchange_missedNotification" text="Job failed: the farmer's machines weren't swapped over by the deadline."/>
 		<text name="tc_refuel_eventName" text="A farmer's machine out of diesel"/>
 		<text name="tc_refuel_offerTitle" text="Can you bring me some diesel?"/>
 		<text name="tc_refuel_offerBody_headland" text="My %s has run dry on Field %s. I was trying to finish the headland before I filled up, and it coughed and stopped with one pass to go. Could you bring me some diesel today? %s will get me home. I'll pay for the diesel and your trouble. Thanks, %s"/>
@@ -3392,7 +3421,7 @@
 		<text name="tc_help_farmerMachines_5_title" text="Working their own fields"/>
 		<text name="tc_help_farmerMachines_5" text="In the daytime you may see a farmer out at work on a field of their own, from sowing and spraying to mowing and harvest, one at a time. They start with offers you've turned down or let run out, then other work you haven't been offered. The crop is theirs, mown grass too, and you can't get into their machines. The Farmers work their fields setting turns it off."/>
 		<text name="tc_help_farmerMachines_4_title" text="Wear and replacement"/>
-		<text name="tc_help_farmerMachines_4" text="Their machines clock up hours in the months they work (tractors all year, a combine at harvest, tillage and grass machines in their seasons) and get older every month. Once a machine's worn out, the farmer replaces it with a new or used one, the same model if you chose it. Machines shows each one's hours and age."/>
+		<text name="tc_help_farmerMachines_4" text="Their machines clock up hours in the months they work (tractors all year, a combine at harvest, tillage and grass machines in their seasons) and get older every month. Once a machine's worn out, the farmer replaces it with a new or used one, the same model if you chose it. Machines shows each one's hours and age. Sometimes they ask you to fetch it from the shop, take the old one back, or both: drive, tow or haul each to its marked area, in their yard or beside the shop."/>
 		<text name="tc_help_yardJobs_title" text="Helping a farmer out"/>
 		<text name="tc_help_yardJobs_1" text="Some farmers call on you for a hand with something other than fieldwork. These are always yours to do yourself."/>
 		<text name="tc_help_yardJobs_2_title" text="Bales to the yard"/>
