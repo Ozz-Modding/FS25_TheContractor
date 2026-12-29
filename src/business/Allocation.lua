@@ -204,6 +204,32 @@ function TheContractorAllocation:getMissingEquipment(farmId, job)
         TCEquipmentClass.getMissingEquipment(free, jobDef, fruitTypeIndex, standingCrop)
 end
 
+-- Whether the farm owns what an offer's work needs, busy or not: nothing the
+-- Inbox marks Missing (MenuContractor:updateInboxEquipment), nor (101) a
+-- breakdown's field kit. A job type we can't judge (noEquipment) counts as
+-- not owned, so nobody's blamed for passing on it; a workshop job but a
+-- breakdown (116's favours, fitted by hand) needs none. Server or client,
+-- read live.
+function TheContractorAllocation:ownsEquipmentFor(farmId, job)
+    if TheContractorRepairContracts.isBreakdownJob(job) then
+        return TheContractorRepairContracts.hasBreakdownKit(farmId, job.workshop.serviceLevel)
+    end
+    if job.workshop ~= nil then
+        return true
+    end
+    local jobDef = TheContractorJobGeneration.JOB_TYPES[job.jobType]
+    if jobDef == nil or jobDef.noEquipment then
+        return false
+    end
+    if #self:getMissingEquipment(farmId, job) > 0 then
+        return false
+    end
+    if job.includesHaulage and not TheContractorJobGeneration.isPlayerOnly(job) then
+        return #self:getMissingHaulageEquipment(farmId, job) == 0
+    end
+    return true
+end
+
 -- The farm's busy machines behind a gap (missingBusy: keys missing from
 -- what's free but not from the whole fleet): each one that would fill any
 -- of those keys if it were free, as { vehicle, reason, detail }
@@ -300,7 +326,8 @@ function TheContractorAllocation:getMissingFromSelection(job, equipmentIds)
         local vehicle = NetworkUtil.getObject(vehicleId)
         if vehicle ~= nil then
             table.insert(vehicles, vehicle)
-            if jobDef.cropDependent and TCEquipmentClass.isStandaloneCutter(vehicle, fruitTypeIndex) then
+            if TCEquipmentClass.usesHarvester(jobDef) and
+                TCEquipmentClass.isStandaloneCutter(vehicle, fruitTypeIndex, jobDef) then
                 cutterCount = cutterCount + 1
             end
         end

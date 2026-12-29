@@ -168,7 +168,7 @@ function TCJobReport.collectField(generation, farmId, field, jobDef, typeRejecti
 
     -- What the farm lacks for it (033's fulfillable), worked out once per crop.
     local fruitTypeIndex = nil
-    if jobDef.cropDependent then
+    if TCEquipmentClass.usesHarvester(jobDef) then
         fruitTypeIndex = fieldState.fruitTypeIndex
     elseif jobDef.recordsPlannedCrop then
         fruitTypeIndex = field:getPlannedFruitTypeIndex()
@@ -265,7 +265,7 @@ function TCJobReport.collect(farmId, jobType)
 
     local vehicles = TheContractorJobGeneration.getFarmVehicles(farmId)
     data.vehicleCount = #vehicles
-    if jobDef.cropDependent then
+    if TCEquipmentClass.usesHarvester(jobDef) then
         data.harvestKit = TCJobReport.collectHarvestKit(vehicles)
     end
 

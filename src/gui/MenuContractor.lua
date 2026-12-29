@@ -3509,7 +3509,8 @@ function MenuContractor:updateInboxDetails()
     self:updateInboxEquipment(job)
     -- 230: what a silage job asks, in a line, under its kit.
     self.inboxKitNoteBox:setVisible(job.silage ~= nil)
-    self.inboxKitNote:setText(job.silage ~= nil and g_i18n:getText("tc_silage_offerNote") or "")
+    self.inboxKitNote:setText(job.silage ~= nil and
+        g_i18n:getText(TheContractorSilage.getTextKey(job, "offerNote")) or "")
 
     self.inboxDetailRows:invalidateLayout()
 end
@@ -3881,7 +3882,7 @@ function MenuContractor:getInboxEquipmentRows(job, missingFree, haulageMissingFr
         return rows
     end
 
-    if jobDef.cropDependent then
+    if TCEquipmentClass.usesHarvester(jobDef) then
         add("cutter", false)
         add("harvester", false)
     else
@@ -3908,14 +3909,16 @@ end
 -- Canola", "Plow", "Trailer that takes Wheat (if a worker hauls)".
 local function getEquipmentNeedText(key, isHaulage, job)
     local text
+    local textKey = TCEquipmentClass.getHarvestKitTextKey("tc_equipment_need_", key,
+        TheContractorJobGeneration.JOB_TYPES[job.jobType])
     if key == "implement" then
         text = TCEquipmentClass.getImplementText("tc_equipment_need_implement_", job:getTypeLabel(),
             job:getCropTitle())
     elseif key == "cutter" or key == "cutterMismatch" or key == "trailer" then
-        text = string.format(g_i18n:getText("tc_equipment_need_" .. key),
+        text = string.format(g_i18n:getText(textKey),
             job:getCropTitle() or g_i18n:getText("tc_equipment_anyCrop"))
     else
-        text = g_i18n:getText("tc_equipment_need_" .. key)
+        text = g_i18n:getText(textKey)
     end
     if isHaulage then
         text = string.format(g_i18n:getText("tc_equipment_need_haulageSuffix"), text)
@@ -5445,13 +5448,13 @@ function MenuContractor:getJobDetailRows(job)
     -- it, then (while it's worked) each stage: mown, in the bunker,
     -- compacted, blanketed.
     if job.silage ~= nil then
-        table.insert(rows, { section = g_i18n:getText("tc_jobType_silage") })
+        table.insert(rows, { section = job:getTypeText() })
         add(g_i18n:getText("tc_silage_bunkerLabel"), TheContractorSilage.getBunkerText(job))
         add(g_i18n:getText("tc_silage_expectedLabel"), TheContractorSilage.getExpectedText(job))
         if TheContractorSilage.isOpen(job) then
             local mown = TheContractorSilage.getMownShare(job)
-            add(g_i18n:getText("tc_silage_mownLabel"), mown ~= nil and string.format("%d%%", math.floor(mown * 100))
-                or "-")
+            add(g_i18n:getText(TheContractorSilage.getTextKey(job, "mownLabel")),
+                mown ~= nil and string.format("%d%%", math.floor(mown * 100)) or "-")
             local readings = TheContractorSilage.getReadings(job)
             if readings ~= nil then
                 add(g_i18n:getText("tc_silage_fillLabel"), TheContractorSilage.getFillText(job))

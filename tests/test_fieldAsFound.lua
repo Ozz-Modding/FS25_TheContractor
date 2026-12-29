@@ -186,3 +186,31 @@ test("baling's crop still lies in windrows along the course", function()
     settings = TCFieldPreparation.getWindrowLayout(8, 4, false, 1)
     assertEquals(settings.implementWidth, TCFieldPreparation.WINDROW_COURSE_WIDTH_LARGE, "a big field")
 end)
+
+-- A crop to be cut (harvest, mow, silage) stands at its best yield ---------------
+
+-- Prepares a mow job's field for a crop with these yield scales by state
+-- (harvestable from its first to its last) and returns the state it's set to.
+local function preparedState(world, first, last, yieldScales)
+    local fruitType = {
+        maxHarvestingGrowthState = last,
+        getMinHarvestingGrowthState = function() return first end,
+        getIsHarvestReady = function(_, state) return state >= first and state <= last end,
+        getYieldScale = function(_, state) return yieldScales[state] or 1 end,
+        getDefaultSowingGroundType = function() return "SOWN" end,
+    }
+    g_fruitTypeManager.getFruitTypeByIndex = function() return fruitType end
+    TheContractorJobGeneration.JOB_TYPES.mow = {}
+    local mow = job("mow")
+    mow.getFruitTypeIndex = function() return 4 end
+    TCFieldPreparation.prepareFieldForJob(mow)
+    return world.tasks[1].values.setFruit[2]
+end
+
+test("grass that gives half a stage early stands at its full yield", function()
+    assertEquals(preparedState(setup(), 3, 4, { [3] = 0.5 }), 4)
+end)
+
+test("a crop that gives the same at every ripe stage stands at its first", function()
+    assertEquals(preparedState(setup(), 5, 7, {}), 5)
+end)

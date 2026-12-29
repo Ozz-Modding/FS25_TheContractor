@@ -1014,15 +1014,16 @@ test("the distance to a road is to each sample's stretch, not just its point", f
     assertNear(TheContractorFlyTipping.getRoadDistance(13, 4, samples), 5, 1e-9)
 end)
 
-test("turning the council down costs reputation and the official's goodwill, and the pile goes", function()
+test("turning the council down costs reputation, and a good relationship with the official, and the pile goes", function()
     local world, tc = setup()
     world:addField({ id = 12 })
     addRoad(world)
     addFarmers(world, tc)
     local _, job = trigger(tc, 0.2)
+    tc.Relationships:applyScore(1, 1, 50)
     assertTrue(tc.Jobs:transitionJobState(1, job.id, TheContractorJob.STATE.DECLINED))
     assertEquals(world.reputation, -3)
-    assertTrue(tc.Relationships:getScore(1, 1) < 0)
+    assertEquals(tc.Relationships:getScore(1, 1), 50 - TheContractorRelationships.DECLINED_LOSS)
     for _, debris in ipairs(world.spawned) do
         assertTrue(debris.isDeleted)
     end

@@ -293,6 +293,9 @@ Credits:
                     <text text="$l10n_tc_help_jobTypes_6"/>
                 </paragraph>
                 <paragraph>
+                    <text text="$l10n_tc_help_jobTypes_7"/>
+                </paragraph>
+                <paragraph>
                     <title text="$l10n_tc_help_jobTypes_4_title"/>
                     <text text="$l10n_tc_help_jobTypes_4"/>
                 </paragraph>

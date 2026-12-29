@@ -16,8 +16,11 @@
 --                   (TheContractorQuotes.onJobCompleted)
 --   missed (024)    MISSED_LOSS, less the share already done, never less
 --                   than MIN_MISSED_LOSS
---   declined        DECLINED_LOSS
+--   declined        DECLINED_LOSS, from a customer in the good band or above
+--                   only (they'd come to count on the farm)
 --   lapsed          LAPSED_LOSS (left unanswered to its deadline)
+--                   Neither costs anything when the farm doesn't own the
+--                   equipment for it (Allocation:ownsEquipmentFor)
 --   quote refused   214: by how far the quote was over what they expected
 --                   (TheContractorQuotes.getRelationshipChange)
 --   pursued (053)   PURSUED_LOSS (an overdue invoice handed to the lawyers)
@@ -62,6 +65,8 @@ TheContractorRelationships.COMPLETED_GAIN = 10
 TheContractorRelationships.MISSED_LOSS = 30
 TheContractorRelationships.MIN_MISSED_LOSS = 10
 TheContractorRelationships.DECLINED_LOSS = 3
+-- The bands (BANDS) a plain decline costs DECLINED_LOSS in.
+TheContractorRelationships.DECLINE_LOSS_BANDS = { excellent = true, good = true }
 TheContractorRelationships.LAPSED_LOSS = 5
 TheContractorRelationships.PURSUED_LOSS = 15
 TheContractorRelationships.CHASED_AGAIN_LOSS = 3
@@ -304,11 +309,20 @@ function TheContractorRelationships:onJobDeclined(job, reason)
         end
         return
     end
-    local loss = T.DECLINED_LOSS
-    if reason == T.DECLINE_REASON.LAPSED then
-        loss = T.LAPSED_LOSS
+    -- Nobody's blamed for passing on work they haven't the kit for.
+    local allocation = g_currentMission.TheContractor.Allocation
+    if job.customerId ~= nil and allocation ~= nil and not allocation:ownsEquipmentFor(job.farmId, job) then
+        return
     end
-    self:adjust(job.farmId, job.customerId, -loss, reason or T.DECLINE_REASON.DECLINED)
+    if reason == T.DECLINE_REASON.LAPSED then
+        self:adjust(job.farmId, job.customerId, -T.LAPSED_LOSS, reason)
+        return
+    end
+    -- A plain no only disappoints a customer who's come to count on the farm.
+    -- From anyone else it isn't a dealing either, so the drift carries on.
+    if T.DECLINE_LOSS_BANDS[T.getBand(self:getScore(job.farmId, job.customerId)).key] then
+        self:adjust(job.farmId, job.customerId, -T.DECLINED_LOSS, T.DECLINE_REASON.DECLINED)
+    end
 end
 
 -- Server, from Finances:requestPursuit (053): the invoice's job's customer.

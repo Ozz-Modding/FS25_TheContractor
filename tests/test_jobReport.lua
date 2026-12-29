@@ -63,6 +63,7 @@ local function setup()
         end,
     }
     TCEquipmentClass = {
+        usesHarvester = function(jobDef) return jobDef.cropDependent == true end,
         getMissingEquipment = function() return world.missing or {} end,
         isHarvester = function() return false end,
     }

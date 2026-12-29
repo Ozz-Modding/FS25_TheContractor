@@ -30,9 +30,17 @@
 -- (the feed-out list, saved). The wait is vanilla's own, so nothing here
 -- books a date.
 --
--- Built with maize silage in mind: everything about the crop goes through
--- CROPS (which crops, how the yield's worked out, what counts in the
--- bunker), so another crop is an entry there.
+-- 275: maize too (JOB_TYPES' maizeSilage, forageHarvest), chopped at its
+-- forage stage with a forage harvester instead of mown. Everything about the
+-- crop goes through CROPS (which crops, how the yield's worked out, what
+-- counts in the bunker), so another crop is an entry there.
+--
+-- The target's vanilla's yield, and mods that work out their own (Precision
+-- Farming, FS25_MoistureSystem) can give a good deal less. A mower's yield
+-- can't be counted, but a forage harvester's can (Combine:addCutterArea, as
+-- 035's harvestedLiters): once the field's chopped, the target comes down to
+-- TARGET_FACTOR of what really came off it, never up (applyChoppedTargets,
+-- sent with TCSilageTargetEvent).
 --
 -- The job's state is job.silage, saved and streamed with the job:
 --   crop               a CROPS key
@@ -43,6 +51,8 @@
 --   bunkerObjectId     the bunker's network object id (streamed; a client
 --                      finds the bunker by it)
 --   targetLiters       what has to be in the bunker
+--   choppedLiters      a chopped crop's litres off the field so far (server
+--                      only, saved), nil for a mown one
 --   area               the bunker's area corners { sx, sz, wx, wz, hx, hz }
 --                      (the tipping site, the map marker)
 
@@ -53,8 +63,13 @@ local TheContractorSilage_mt = Class(TheContractorSilage)
 TheContractorSilage.TARGET_FACTOR = 0.9
 
 -- Vanilla bunkers have no capacity, only an area: what one holds is its
--- inner area times this fill height (about the walls' height).
+-- inner area heaped to this height (or the map's own limit, if lower), its
+-- open ends sloping as steeply as the fill lies (getCapacityLiters).
 TheContractorSilage.FILL_HEIGHT = 3
+-- The slope (radians) and the litres a cubic metre holds, when the map's
+-- can't be read (vanilla's for chaff).
+TheContractorSilage.DEFAULT_SLOPE = math.rad(40)
+TheContractorSilage.DEFAULT_LITERS_PER_CUBIC_METER = 1000
 
 -- A bunker with less than this in it counts as empty (vanilla's own
 -- emptyThreshold).
@@ -85,7 +100,21 @@ end
 --                               go into the bunker
 --   getFillTypes(fruitTypeIndex)  what's tipped (the bunker has to take
 --                               one of them)
-TheContractorSilage.CROP_ORDER = { "grass" }
+--   forageHarvest               chopped, not mown: only for a job type with
+--                               the same flag (so a maize field's never given
+--                               a grass job, nor the other way round)
+--   textKeys                    its own l10n keys for texts that name the
+--                               work (getTextKey)
+TheContractorSilage.CROP_ORDER = { "grass", "maize" }
+
+-- A field's harvest multiplier times its area, as vanilla's fruit pixels.
+local function getYieldPixels(field)
+    local fieldState = field:getFieldState()
+    local multiplier = fieldState ~= nil and fieldState.getHarvestScaleMultiplier ~= nil and
+        fieldState:getHarvestScaleMultiplier() or 1
+    return MathUtil.haToSqm((field:getAreaHa() or 0) * multiplier) / g_currentMission:getFruitPixelsToSqm()
+end
+
 TheContractorSilage.CROPS = {
     -- Mown grass, fresh or wilted (tedded), as vanilla's bunker takes it.
     -- The yield is what a mower lays down (Mower: the crop's windrow litres
@@ -96,12 +125,7 @@ TheContractorSilage.CROPS = {
             return TheContractorJobGeneration.isGrass(fruitTypeIndex)
         end,
         getYieldLiters = function(field, fruitTypeIndex)
-            local fieldState = field:getFieldState()
-            local multiplier = fieldState ~= nil and fieldState.getHarvestScaleMultiplier ~= nil and
-                fieldState:getHarvestScaleMultiplier() or 1
-            local pixels = MathUtil.haToSqm((field:getAreaHa() or 0) * multiplier) /
-                g_currentMission:getFruitPixelsToSqm()
-            local liters = g_fruitTypeManager:getFruitTypeAreaLiters(fruitTypeIndex, pixels, true)
+            local liters = g_fruitTypeManager:getFruitTypeAreaLiters(fruitTypeIndex, getYieldPixels(field), true)
             local mower = g_fruitTypeManager.getConverterDataByName ~= nil and
                 g_fruitTypeManager:getConverterDataByName("MOWER") or nil
             local conversion = mower ~= nil and mower[fruitTypeIndex] or nil
@@ -118,7 +142,43 @@ TheContractorSilage.CROPS = {
             return { FillType.GRASS_WINDROW, FillType.DRYGRASS_WINDROW }
         end,
     },
+    -- 275: maize, if this game's forage harvesters take it: the crop's own
+    -- litres over the area, by what the harvester makes of them, both the
+    -- loaded map's.
+    maize = {
+        forageHarvest = true,
+        textKeys = { mow = "tc_silage_chip_chop", mownLabel = "tc_silage_choppedLabel",
+            offerNote = "tc_silage_chopOfferNote" },
+        matches = function(fruitTypeIndex)
+            return FruitType.MAIZE ~= nil and fruitTypeIndex == FruitType.MAIZE and
+                TheContractorJobGeneration.getForageConversion(fruitTypeIndex) ~= nil
+        end,
+        getYieldLiters = function(field, fruitTypeIndex)
+            local conversion = TheContractorJobGeneration.getForageConversion(fruitTypeIndex)
+            if conversion == nil then
+                return 0
+            end
+            local _, yieldScale = TheContractorJobGeneration.getForageGrowthState(
+                g_fruitTypeManager:getFruitTypeByIndex(fruitTypeIndex))
+            return g_fruitTypeManager:getFruitTypeAreaLiters(fruitTypeIndex, getYieldPixels(field), false) *
+                (conversion.conversionFactor or 1) * (yieldScale or 1)
+        end,
+        getFillTypes = function(fruitTypeIndex)
+            local conversion = TheContractorJobGeneration.getForageConversion(fruitTypeIndex)
+            return { conversion ~= nil and conversion.fillTypeIndex or nil }
+        end,
+    },
 }
+
+-- The l10n keys for a mown crop, for those a crop's textKeys doesn't have.
+TheContractorSilage.TEXT_KEYS = { mow = "tc_silage_chip_mow", mownLabel = "tc_silage_mownLabel",
+    offerNote = "tc_silage_offerNote" }
+
+-- A job's key for a text that names the work (TEXT_KEYS' names).
+function TheContractorSilage.getTextKey(job, name)
+    local crop = TheContractorSilage.CROPS[job.silage.crop]
+    return crop ~= nil and crop.textKeys ~= nil and crop.textKeys[name] or TheContractorSilage.TEXT_KEYS[name]
+end
 
 function TheContractorSilage.new()
     local self = setmetatable({}, TheContractorSilage_mt)
@@ -129,13 +189,16 @@ function TheContractorSilage.new()
     return self
 end
 
--- The crop rule (a CROPS key) for a crop, or nil if no bunker takes it.
-function TheContractorSilage.getCropKey(fruitTypeIndex)
+-- The crop rule (a CROPS key) for a crop on a job of this type (a JOB_TYPES
+-- entry; nil: a mown one), or nil if there's none.
+function TheContractorSilage.getCropKey(fruitTypeIndex, jobDef)
     if fruitTypeIndex == nil then
         return nil
     end
+    local isChopped = jobDef ~= nil and jobDef.forageHarvest == true
     for _, key in ipairs(TheContractorSilage.CROP_ORDER) do
-        if TheContractorSilage.CROPS[key].matches(fruitTypeIndex) then
+        local crop = TheContractorSilage.CROPS[key]
+        if (crop.forageHarvest == true) == isChopped and crop.matches(fruitTypeIndex) then
             return key
         end
     end
@@ -244,10 +307,47 @@ function TheContractorSilage.getAreaSqm(area)
     return math.abs(ax * bz - az * bx)
 end
 
--- What the bunker holds, in litres (its inner area at FILL_HEIGHT).
+-- The loaded map's heaps: the slope (radians) the bunker's fill lies at,
+-- the litres in a cubic metre and how high a heap can go (m).
+function TheContractorSilage.getHeapLimits(bunker)
+    local slope = TheContractorSilage.DEFAULT_SLOPE
+    local litersPerCubicMeter = TheContractorSilage.DEFAULT_LITERS_PER_CUBIC_METER
+    local maxHeight = math.huge
+    local manager = g_densityMapHeightManager
+    if manager == nil then
+        return slope, litersPerCubicMeter, maxHeight
+    end
+    local heightType = manager.getDensityMapHeightTypeByFillTypeIndex ~= nil and
+        manager:getDensityMapHeightTypeByFillTypeIndex(bunker.inputFillType) or nil
+    if heightType ~= nil and (heightType.maxSurfaceAngle or 0) > 0 then
+        slope = heightType.maxSurfaceAngle
+    end
+    if (manager.volumePerPixel or 0) > 0 and (manager.literPerPixel or 0) > 0 then
+        litersPerCubicMeter = manager.literPerPixel / manager.volumePerPixel
+        if (manager.densityToWorldMap or 0) > 0 then
+            maxHeight = manager.volumePerPixel / manager.densityToWorldMap ^ 2
+        end
+    end
+    return slope, litersPerCubicMeter, maxHeight
+end
+
+-- What the bunker holds, in litres: its inner area (all vanilla reads its
+-- fill over) heaped to FILL_HEIGHT, sloping down to the floor at both ends
+-- (the start-height side is its length, its ends open).
 function TheContractorSilage.getCapacityLiters(bunker)
-    return TheContractorSilage.getAreaSqm(TheContractorSilage.getArea(bunker, true)) *
-        TheContractorSilage.FILL_HEIGHT * 1000
+    local area = TheContractorSilage.getArea(bunker, true)
+    if area == nil then
+        return 0
+    end
+    local length = math.sqrt((area.hx - area.sx) ^ 2 + (area.hz - area.sz) ^ 2)
+    if length <= 0 then
+        return 0
+    end
+    local width = TheContractorSilage.getAreaSqm(area) / length
+    local slope, litersPerCubicMeter, maxHeight = TheContractorSilage.getHeapLimits(bunker)
+    -- Too short to reach the height, the slopes meet lower down.
+    local height = math.min(TheContractorSilage.FILL_HEIGHT, maxHeight, length * 0.5 * math.tan(slope))
+    return width * height * (length - height / math.tan(slope)) * litersPerCubicMeter
 end
 
 -- Whether a point is in a parallelogram area.
@@ -321,13 +421,19 @@ end
 
 -- Offers (server) ---------------------------------------------------------------------
 
--- The litres a field's crop has to put in a bunker, or 0.
-function TheContractorSilage.getTargetLiters(field, cropKey, fruitTypeIndex)
+-- All a field's crop gives for a bunker, in litres, or 0.
+function TheContractorSilage.getYieldLiters(field, cropKey, fruitTypeIndex)
     local crop = TheContractorSilage.CROPS[cropKey]
     if crop == nil or field == nil then
         return 0
     end
-    return math.floor(crop.getYieldLiters(field, fruitTypeIndex) * TheContractorSilage.TARGET_FACTOR)
+    return crop.getYieldLiters(field, fruitTypeIndex)
+end
+
+-- The litres a field's crop has to put in a bunker, or 0.
+function TheContractorSilage.getTargetLiters(field, cropKey, fruitTypeIndex)
+    return math.floor(TheContractorSilage.getYieldLiters(field, cropKey, fruitTypeIndex) *
+        TheContractorSilage.TARGET_FACTOR)
 end
 
 -- Why a field can't have a silage job (see getFieldPlan), for the log.
@@ -340,15 +446,15 @@ TheContractorSilage.REJECTION = {
 }
 
 -- Server: the bunker a silage job on this field would fill, as the job's
--- job.silage (without its network id), or nil and a REJECTION. The field's
--- crop has to go in a bunker; its customer is a farmer (not the official)
+-- job.silage, or nil and a REJECTION. jobDef is the job's type. The field's
+-- crop has to go in a bunker by that type's work; its customer is a farmer (not the official)
 -- with a yard no player owns and no other yard job on (124, 126); the
--- bunker's in that yard, empty, not held, takes the crop, and holds the
--- target. Of the bunkers that do, the smallest.
-function TheContractorSilage:getFieldPlan(field)
+-- bunker's in that yard, empty, not held, takes the crop, and holds all the
+-- field gives (not just the target). Of the bunkers that do, the smallest.
+function TheContractorSilage:getFieldPlan(field, jobDef)
     local fieldState = field ~= nil and field:getFieldState() or nil
     local fruitTypeIndex = fieldState ~= nil and fieldState.fruitTypeIndex or nil
-    local cropKey = TheContractorSilage.getCropKey(fruitTypeIndex)
+    local cropKey = TheContractorSilage.getCropKey(fruitTypeIndex, jobDef)
     if cropKey == nil then
         return nil, TheContractorSilage.REJECTION.NO_CROP
     end
@@ -370,13 +476,14 @@ function TheContractorSilage:getFieldPlan(field)
     if targetLiters <= 0 then
         return nil, TheContractorSilage.REJECTION.NO_CROP
     end
+    local yieldLiters = TheContractorSilage.getYieldLiters(field, cropKey, fruitTypeIndex)
     local best, bestCapacity = nil, math.huge
     for _, entry in ipairs(TheContractorSilage.getBunkersOn(yardFarmlandId)) do
         local uniqueId = entry.placeable.getUniqueId ~= nil and entry.placeable:getUniqueId() or nil
         local capacity = TheContractorSilage.getCapacityLiters(entry.bunker)
         if uniqueId ~= nil and TheContractorSilage.isEmpty(entry.bunker) and
                 TheContractorSilage.accepts(entry.bunker, cropKey, fruitTypeIndex) and
-                capacity >= targetLiters and capacity < bestCapacity and
+                capacity >= yieldLiters and capacity < bestCapacity and
                 not self:isBunkerHeld(uniqueId, entry.index) then
             best, bestCapacity = entry, capacity
         end
@@ -391,6 +498,7 @@ function TheContractorSilage:getFieldPlan(field)
         bunkerIndex = best.index,
         bunkerObjectId = NetworkUtil.getObjectId(best.bunker),
         targetLiters = targetLiters,
+        choppedLiters = TheContractorSilage.CROPS[cropKey].forageHarvest and 0 or nil,
         area = TheContractorSilage.getArea(best.bunker, false),
     }
 end
@@ -468,7 +576,8 @@ end
 -- The status chip's text: what's next and how far it's got.
 function TheContractorSilage.getStatusText(job)
     local stage, share = TheContractorSilage.getStage(job)
-    return string.format(g_i18n:getText("tc_silage_chip_" .. stage), math.floor(share * 100))
+    local key = stage == "mow" and TheContractorSilage.getTextKey(job, "mow") or "tc_silage_chip_" .. stage
+    return string.format(g_i18n:getText(key), math.floor(share * 100))
 end
 
 -- "Tom's yard": where the bunker is.
@@ -514,6 +623,70 @@ function TheContractorSilage.getSpot(job)
     local x, z = TheContractorSilage.getAreaMiddle(area)
     local farX, farZ = area.wx + area.hx - area.sx, area.wz + area.hz - area.sz
     return { x = x, z = z, radius = math.sqrt((farX - area.sx) ^ 2 + (farZ - area.sz) ^ 2) }
+end
+
+-- What was really chopped (275) ----------------------------------------------------------
+
+-- Server-only, from Combine:addCutterArea (TCHaulage): litres that just went
+-- into a harvester. Counted to its farm's job being chopped where it stands.
+function TheContractorSilage.onChopped(combine, liters, outputFillType)
+    if liters == nil or liters <= 0 or combine.rootNode == nil or g_currentMission == nil or
+            not g_currentMission:getIsServer() then
+        return
+    end
+    local tc = g_currentMission.TheContractor
+    if tc == nil or tc.Jobs == nil then
+        return
+    end
+    for _, job in ipairs(tc.Jobs:getAllJobs(combine:getOwnerFarmId())) do
+        if TheContractorSilage.isOpen(job) and job.silage.choppedLiters ~= nil and
+                TCFieldPreparation.getJobWindrowFillType(job) == outputFillType then
+            local field = g_fieldManager:getFieldById(job.fieldId)
+            local x, _, z = getWorldTranslation(combine.rootNode)
+            if field ~= nil and TCFieldIds.isOnFieldsLand(field, x, z) then
+                job.silage.choppedLiters = job.silage.choppedLiters + liters
+                return
+            end
+        end
+    end
+end
+
+-- The target once the field's all chopped: TARGET_FACTOR of what came off
+-- it, if that's below the target it has. nil: leave it as it is.
+function TheContractorSilage.getChoppedTarget(job)
+    local chopped = job.silage.choppedLiters
+    if chopped == nil or chopped <= 0 or (mowByJobId[job.id] or 0) < 1 then
+        return nil
+    end
+    local target = math.floor(chopped * TheContractorSilage.TARGET_FACTOR)
+    if target <= 0 or target >= (job.silage.targetLiters or 0) then
+        return nil
+    end
+    return target
+end
+
+-- Every machine: a job's new target (the server's, or TCSilageTargetEvent).
+function TheContractorSilage.applyTarget(farmId, jobId, targetLiters)
+    local job = g_currentMission.TheContractor.Jobs:getJob(farmId, jobId)
+    if job ~= nil and job.silage ~= nil then
+        job.silage.targetLiters = targetLiters
+    end
+end
+
+function TheContractorSilage:applyChoppedTargets()
+    for farmId, farmJobs in pairs(g_currentMission.TheContractor.Jobs.jobsByFarm) do
+        for _, job in pairs(farmJobs) do
+            local target = TheContractorSilage.isOpen(job) and TheContractorSilage.getChoppedTarget(job) or nil
+            if target ~= nil then
+                TCLog.info("TheContractor: job %d chopped %.0f l, so needs %.0f l in the bunker, not %.0f l", job.id,
+                    job.silage.choppedLiters, target, job.silage.targetLiters or 0)
+                TheContractorSilage.applyTarget(farmId, job.id, target)
+                if g_server ~= nil then
+                    g_server:broadcastEvent(TCSilageTargetEvent.new(farmId, job.id, target))
+                end
+            end
+        end
+    end
 end
 
 -- Tipping access (every machine) --------------------------------------------------------
@@ -669,6 +842,8 @@ function TheContractorSilage:update(dt)
         return
     end
     self.checkMs = 0
+    -- Before a bunker's judged short of its target.
+    self:applyChoppedTargets()
     self:checkJobs()
     self:checkFeedOuts()
 end
@@ -720,6 +895,9 @@ function TheContractorSilage.saveToXML(xmlFile, key, silage)
     setXMLString(xmlFile, key .. "#placeableUniqueId", silage.placeableUniqueId or "")
     setXMLInt(xmlFile, key .. "#bunkerIndex", silage.bunkerIndex or 1)
     setXMLFloat(xmlFile, key .. "#targetLiters", silage.targetLiters or 0)
+    if silage.choppedLiters ~= nil then
+        setXMLFloat(xmlFile, key .. "#choppedLiters", silage.choppedLiters)
+    end
     if silage.area ~= nil then
         for _, name in ipairs(AREA_FIELDS) do
             setXMLFloat(xmlFile, key .. ".area#" .. name, silage.area[name])
@@ -738,6 +916,7 @@ function TheContractorSilage.loadFromXML(xmlFile, key)
         placeableUniqueId = uniqueId ~= "" and uniqueId or nil,
         bunkerIndex = getXMLInt(xmlFile, key .. "#bunkerIndex") or 1,
         targetLiters = getXMLFloat(xmlFile, key .. "#targetLiters") or 0,
+        choppedLiters = getXMLFloat(xmlFile, key .. "#choppedLiters"),
     }
     if hasXMLProperty(xmlFile, key .. ".area") then
         silage.area = {}

@@ -207,6 +207,11 @@ TheContractorJobGeneration_mt = Class(TheContractorJobGeneration)
 --                    the field's farmer has an empty bunker in their yard
 --                    that holds the crop (getFieldRejection's "noBunker"),
 --                    and done only once that bunker's blanketed.
+--   forageHarvest    275: a crop chopped green by a forage harvester with a
+--                    header that cuts its forage stage, and nothing else
+--                    (TCEquipmentClass.canCutFruit, canHarvestFruit). Offered
+--                    by the crop's live growth state alone (isForageReady),
+--                    so no season: the map's own growth data says when.
 --   offerWeight      how much likelier the type is to be picked for an
 --                    offer than one without (default 1), in both of
 --                    pickJobType's shares. Harvest's is 2: it's one type
@@ -344,6 +349,12 @@ TheContractorJobGeneration.JOB_TYPES = {
         seasonRule = "noWinterOrEarlySpring", fillsBunker = true, playerOnly = true, noOwnField = true,
         rewardPerHa = 5000, reputationPerHa = 17, skill = "grassland",
         workAreaTypes = { "MOWER", "TEDDER", "WINDROWER", "FORAGEWAGON", "CUTTER" } },
+    -- 275: maize chopped at its forage stage, into a farmer's bunker as
+    -- 230's grass. More to cart and compact a hectare than grass, so paid
+    -- more. Not cropDependent: that's a harvest's ready dates, haulage and
+    -- silos too.
+    maizeSilage = { recordsCrop = true, forageHarvest = true, fillsBunker = true, playerOnly = true, noOwnField = true,
+        rewardPerHa = 7000, reputationPerHa = 24, skill = "harvesting", workAreaTypes = { "CUTTER" } },
     -- 222: the council's verge cutting every May and October
     -- (TheContractorRoadsideVerges): the road's verges near its field
     -- (offField: the field only names it), mown by the player with any
@@ -439,7 +450,7 @@ TheContractorJobGeneration.JOB_TYPES = {
 }
 TheContractorJobGeneration.JOB_TYPE_KEYS = { "harvest", "cultivate", "sow", "plow", "mow", "tedder", "bale",
     "baleWrap", "strawDelivery", "fertilize", "herbicide", "weed", "hoe", "stonePick", "lime", "roll", "mulch",
-    "silage" }
+    "silage", "maizeSilage" }
 
 -- Reputation per unit of rewardPerHa, from plow's anchor above - for job
 -- types without a fixed reputationPerHa (bale wrap, whose rewardPerHa is
@@ -772,7 +783,7 @@ function TheContractorJobGeneration:tryGenerateJob(farmId, onlyJobType, offerSou
     -- 230: the bunker it fills, picked now (it's held from the offer).
     local silage = nil
     if jobDef.fillsBunker then
-        silage = g_currentMission.TheContractor.Silage:getFieldPlan(field)
+        silage = g_currentMission.TheContractor.Silage:getFieldPlan(field, jobDef)
         if silage == nil then
             return nil
         end
@@ -1047,7 +1058,7 @@ function TheContractorJobGeneration:filterByCustomer(fields, customerId)
 end
 
 -- Which of `fields` the farm's `vehicles` could do a job of this type on
--- (getMissingEquipment, ownership only). Only harvest's and sow's answers
+-- (getMissingEquipment, ownership only). Only a cut crop's and sow's answers
 -- depend on the field (the crop on it, the crop to go in), so it's worked
 -- out once per crop, not per field.
 function TheContractorJobGeneration.getFulfillableFields(vehicles, jobDef, fields)
@@ -1055,7 +1066,7 @@ function TheContractorJobGeneration.getFulfillableFields(vehicles, jobDef, field
     local byFruitType = {}
     for _, field in ipairs(fields) do
         local fruitTypeIndex = nil
-        if jobDef.cropDependent then
+        if TCEquipmentClass.usesHarvester(jobDef) then
             fruitTypeIndex = field:getFieldState().fruitTypeIndex
         elseif jobDef.recordsPlannedCrop then
             fruitTypeIndex = field:getPlannedFruitTypeIndex()
@@ -1265,7 +1276,7 @@ function TheContractorJobGeneration.getFieldRejection(farmId, field, jobDef)
         return "customerRefuses"
     end
     -- 230: the farmer's yard has to have a bunker for it.
-    if jobDef.fillsBunker and (tc.Silage == nil or tc.Silage:getFieldPlan(field) == nil) then
+    if jobDef.fillsBunker and (tc.Silage == nil or tc.Silage:getFieldPlan(field, jobDef) == nil) then
         return "noBunker"
     end
     return nil
@@ -1358,6 +1369,14 @@ function TheContractorJobGeneration.isFieldEligible(field, jobDef)
             not TheContractorJobGeneration.isGrass(fruitType.index)
     end
 
+    -- 275: at its forage stage right now, by the map's own growth, and a crop
+    -- a bunker takes chopped.
+    if jobDef.forageHarvest then
+        local fruitType = g_fruitTypeManager:getFruitTypeByIndex(fieldState.fruitTypeIndex)
+        return TheContractorJobGeneration.isForageReady(fruitType, fieldState.growthState) and
+            TheContractorSilage ~= nil and TheContractorSilage.getCropKey(fieldState.fruitTypeIndex, jobDef) ~= nil
+    end
+
     if jobDef.deliveryOnly and TheContractorJobGeneration.getStrawFillType(fieldState.fruitTypeIndex) == nil then
         return false
     end
@@ -1411,6 +1430,55 @@ function TheContractorJobGeneration.isGrassWorkAvailable(fieldState, jobDef)
         end
     end
     return true
+end
+
+-- 275: whether a crop is at its forage stage: ready to be chopped but not
+-- yet ripe (then it's an ordinary harvest). Never for a crop with no forage
+-- stage (vanilla's minForageGrowthState is 0).
+function TheContractorJobGeneration.isForageReady(fruitType, growthState)
+    if fruitType == nil or growthState == nil or (fruitType.minForageGrowthState or 0) <= 0 then
+        return false
+    end
+    return growthState >= fruitType.minForageGrowthState and growthState < fruitType.minHarvestingGrowthState
+end
+
+-- 275: whether a forage header can still cut the crop: from its forage stage
+-- on through ripe (what Cutter cuts with allowsForageGrowthState).
+function TheContractorJobGeneration.isForageCuttable(fruitType, growthState)
+    if fruitType == nil or growthState == nil or (fruitType.minForageGrowthState or 0) <= 0 then
+        return false
+    end
+    return growthState >= fruitType.minForageGrowthState and growthState <= fruitType.maxHarvestingGrowthState
+end
+
+-- 275: the growth state a crop's stood at to be chopped, its first forage
+-- one at its best yield, and that yield's scale. nil with no forage stage.
+function TheContractorJobGeneration.getForageGrowthState(fruitType)
+    if fruitType == nil or (fruitType.minForageGrowthState or 0) <= 0 then
+        return nil
+    end
+    local best, bestScale = nil, 0
+    for state = fruitType.minForageGrowthState, fruitType.minHarvestingGrowthState - 1 do
+        local scale = fruitType.getYieldScale ~= nil and fruitType:getYieldScale(state) or 1
+        if best == nil or scale > bestScale then
+            best, bestScale = state, scale
+        end
+    end
+    return best, bestScale
+end
+
+-- 275: what a forage harvester makes of a crop, vanilla's converter entry
+-- { fillTypeIndex, conversionFactor }, or nil if it takes none of it.
+function TheContractorJobGeneration.getForageConversion(fruitTypeIndex)
+    if fruitTypeIndex == nil or g_fruitTypeManager == nil or g_fruitTypeManager.getConverterDataByName == nil then
+        return nil
+    end
+    local converter = g_fruitTypeManager:getConverterDataByName("FORAGEHARVESTER")
+    local conversion = converter ~= nil and converter[fruitTypeIndex] or nil
+    if conversion == nil or conversion.fillTypeIndex == nil then
+        return nil
+    end
+    return conversion
 end
 
 -- 179: whether the field's crop is still growing (vanilla's getIsGrowing:
@@ -1783,6 +1851,10 @@ end
 function TheContractorJobGeneration:isDoableOnDay(field, jobDef, day, fruitTypeIndex)
     if jobDef.cropDependent then
         return TCCropPrediction.isHarvestReadyOnDay(field, day)
+    end
+    -- 275: once it's ripe the header still cuts it.
+    if jobDef.forageHarvest then
+        return TCCropPrediction.isHarvestReadyOnDay(field, day, TheContractorJobGeneration.isForageCuttable)
     end
 
     if jobDef.withinMonth and TCCalendar.getDayInfo(day) ~= TCCalendar.getPeriodIndex() then

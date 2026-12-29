@@ -116,7 +116,8 @@ end)
 -- own NPC work there ends), so a field our job had just worked still read
 -- as needing the work, and was offered again the same day.
 local function offeredHarvestIds()
-    TCEquipmentClass = { getMissingEquipment = function() return {} end }
+    TCEquipmentClass = { getMissingEquipment = function() return {} end,
+        usesHarvester = function(jobDef) return jobDef.cropDependent == true end }
     local ids = {}
     for _, option in ipairs(TheContractorJobGeneration:getJobTypeOptions(1, "harvest")) do
         for _, field in ipairs(option.candidates) do

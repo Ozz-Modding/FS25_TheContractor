@@ -112,7 +112,10 @@ end
 -- so period boundaries land exactly where the base game applies them (on
 -- the first day of each new period, using the mapping of the period that
 -- just ended). Conservative: anything it can't predict comes back false.
-function TCCropPrediction.isHarvestReadyOnDay(field, absoluteDay)
+-- isReady(fruitType, growthState) is what counts as ready, by default
+-- isHarvestReadyState (275: a crop still to be chopped is ready earlier).
+function TCCropPrediction.isHarvestReadyOnDay(field, absoluteDay, isReady)
+    isReady = isReady or TCCropPrediction.isHarvestReadyState
     local fieldState = field ~= nil and field:getFieldState() or nil
     if fieldState == nil or fieldState.fruitTypeIndex == FruitType.UNKNOWN then
         return false
@@ -127,12 +130,12 @@ function TCCropPrediction.isHarvestReadyOnDay(field, absoluteDay)
     local state = fieldState.growthState
 
     if absoluteDay <= today then
-        return TCCropPrediction.isHarvestReadyState(fruitType, state)
+        return isReady(fruitType, state)
     end
 
     local growthMode = g_currentMission.missionInfo.growthMode
     if growthMode == GrowthMode.DISABLED then
-        return TCCropPrediction.isHarvestReadyState(fruitType, state)
+        return isReady(fruitType, state)
     elseif growthMode ~= GrowthMode.SEASONAL then
         return false
     end
@@ -157,5 +160,5 @@ function TCCropPrediction.isHarvestReadyOnDay(field, absoluteDay)
         state = nextState
     end
 
-    return TCCropPrediction.isHarvestReadyState(fruitType, state)
+    return isReady(fruitType, state)
 end

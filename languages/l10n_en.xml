@@ -135,7 +135,9 @@
 		<text name="tc_inbox_equipmentStatusBusy" text="Busy"/>
 		<text name="tc_inbox_equipmentStatusMissing" text="Missing"/>
 		<text name="tc_equipment_need_cutter" text="Header or harvester for %s"/>
+		<text name="tc_equipment_need_forageCutter" text="Forage harvester header for %s"/>
 		<text name="tc_equipment_need_harvester" text="Harvester"/>
+		<text name="tc_equipment_need_forageHarvester" text="Forage harvester"/>
 		<text name="tc_equipment_need_cutterMismatch" text="Header for %s that fits the harvester"/>
 		<text name="tc_equipment_need_tractor" text="Tractor"/>
 		<text name="tc_equipment_need_seedTank" text="Seed tank (the seeder has no hopper of its own)"/>
@@ -455,6 +457,7 @@
 		<text name="tc_jobType_roll" text="Roll"/>
 		<text name="tc_jobType_mulch" text="Mulch"/>
 		<text name="tc_jobType_silage" text="Silage"/>
+		<text name="tc_jobType_maizeSilage" text="Maize Silage"/>
 		<text name="tc_inbox_empty" text="Nothing in your inbox right now — check back later, or buy some advertising to bring more in."/>
 		<text name="tc_inbox_columnType" text="Type"/>
 		<text name="tc_inbox_columnMessage" text="Message"/>
@@ -1823,6 +1826,7 @@
 		<text name="tc_yardBales_fill_SILAGE" text="silage"/>
 		<text name="tc_yardBales_location" text="%s's yard"/>
 		<text name="tc_silage_chip_mow" text="%d%% mown"/>
+		<text name="tc_silage_chip_chop" text="%d%% chopped"/>
 		<text name="tc_silage_chip_fill" text="%d%% in bunker"/>
 		<text name="tc_silage_chip_compact" text="%d%% compacted"/>
 		<text name="tc_silage_chip_blanket" text="Ready to blanket"/>
@@ -1833,12 +1837,14 @@
 		<text name="tc_silage_fillShare" text="%s (%d%%)"/>
 		<text name="tc_silage_expectedLabel" text="Expected"/>
 		<text name="tc_silage_mownLabel" text="Mown"/>
+		<text name="tc_silage_choppedLabel" text="Chopped"/>
 		<text name="tc_silage_blanketedLabel" text="Blanketed"/>
 		<text name="tc_silage_blanketedYes" text="Yes"/>
 		<text name="tc_silage_notBlanketed" text="Not yet"/>
 		<text name="tc_silage_compactionLabel" text="Compaction"/>
 		<text name="tc_silage_listField" text="%s &gt; %s"/>
 		<text name="tc_silage_offerNote" text="Mow the grass, get it into the farmer's bunker, drive over it until it's fully compacted, then blanket it. It's done once the bunker's blanketed with at least the litres shown."/>
+		<text name="tc_silage_chopOfferNote" text="Chop the crop with a forage harvester into a trailer running beside it, tip it in the farmer's bunker, drive over it until it's fully compacted, then blanket it. It's done once the bunker's blanketed with at least the litres shown."/>
 		<text name="tc_yardBales_deliveryValue" text="About %d bales of %s (%s)"/>
 		<text name="tc_yardBales_deliveredSuffix" text=", %d%% in"/>
 		<text name="tc_yardBales_detailOrder" text="Order"/>
@@ -2288,6 +2294,7 @@
 		<text name="tc_allocation_busy_tipped" text="at a tipped trailer"/>
 
 		<text name="tc_equipment_missing_cutter" text="a header or harvester that can harvest %s"/>
+		<text name="tc_equipment_missing_forageCutter" text="a forage harvester header that can chop %s"/>
 		<text name="tc_equipment_missing_cutterMismatch" text="a header for %s that fits the harvester"/>
 		<text name="tc_equipment_missing_extraCutter" text="just one header (deselect the others)"/>
 		<text name="tc_equipment_missing_haulTractor" text="a tractor for hauling"/>
@@ -2298,6 +2305,7 @@
 		<text name="tc_haulage_unloadLocked" text="This crop belongs to the customer - it's collected from the combine, so it can't be unloaded."/>
 		<text name="tc_equipment_anyCrop" text="this crop"/>
 		<text name="tc_equipment_missing_harvester" text="a harvester"/>
+		<text name="tc_equipment_missing_forageHarvester" text="a forage harvester"/>
 		<text name="tc_equipment_missing_tractor" text="a tractor"/>
 		<text name="tc_equipment_missing_carrier" text="what the implement mounts on (pick the power harrow its seeder goes on too)"/>
 		<text name="tc_equipment_missing_implement_cultivate" text="a cultivator"/>
@@ -3105,7 +3113,7 @@
 		<text name="tc_help_offers_title" text="Job offers and the Inbox"/>
 		<text name="tc_help_offers_1" text="Job offers arrive in the Inbox, with a notification. Each shows the field, what's to be done, when it's due, the price and the customer. Offers are matched to the machines you own, and the Equipment needed list says whether you have each one. Harvesting comes up more often than other work while there are crops to bring in."/>
 		<text name="tc_help_offers_2_title" text="Answering an offer"/>
-		<text name="tc_help_offers_2" text="Choose Quote to offer your price for it (see Pricing and quotes), or Decline it. A job with a fixed price is accepted as it stands. Leaving an offer to run out, or turning it down, wears down your relationship with that customer."/>
+		<text name="tc_help_offers_2" text="Choose Quote to offer your price for it (see Pricing and quotes), or Decline it. A job with a fixed price is accepted as it stands. Leaving an offer to run out wears down your relationship with that customer. Turning one down only does if it's Good or Excellent. Only work you own the equipment for counts: deliveries, refuels, clearing up and verge mowing never do."/>
 		<text name="tc_help_offers_4_title" text="Booked ahead"/>
 		<text name="tc_help_offers_4" text="Some offers are for crops that aren't ready yet, such as a harvest. They show the day the work can start, and can't be allocated before then."/>
 		<text name="tc_help_offers_5_title" text="Messages"/>
@@ -3143,6 +3151,7 @@
 		<text name="tc_help_jobTypes_5" text="The offer's Crew row says whether a worker can do it, whether it takes two, or whether it's yours alone. Herbicide work needs a worker with a spraying certificate."/>
 		<text name="tc_help_jobTypes_6_title" text="Silage"/>
 		<text name="tc_help_jobTypes_6" text="A farmer with an empty silage bunker in their yard may want a grass field put in it. Mow the field, get the grass into the bunker (fresh or wilted), drive over it until it's fully compacted, then blanket it. Only you can take it on, though you can hand parts to your staff with Courseplay or AutoDrive. While you're on it you can tip, push and shovel in that bunker, but nowhere else in the yard. The job details show how much has to go in: about nine tenths of what the field gives. It's done once the bunker's blanketed with that much in it. Blanket it short, or miss the deadline, and the job fails and the farmer clears the bunker out. Once it has fermented, the farmer feeds it out and the bunker's free again."/>
+		<text name="tc_help_jobTypes_7" text="Maize can go in the bunker too, while it's still green. Bring a forage harvester, a header that chops maize, trailers to run beside it, and something heavy to compact with. It's offered from when the crop is ready to chop until it ripens for harvest, whenever that is on your map, and only where the farmer's bunker holds all the field gives. A hectare gives far more than grass, so plan the carting. If the field gives less than expected, the amount needed comes down once it's all chopped. Everything after that is the same as grass."/>
 		<text name="tc_help_planning_title" text="The Jobs tab"/>
 		<text name="tc_help_planning_1" text="The Jobs tab lists everything you've taken on. Ready now shows work that can be done today, soonest due first. Upcoming shows work that isn't ready yet, such as a harvest, by the day it can start."/>
 		<text name="tc_help_planning_2_title" text="Job Details"/>
@@ -3397,7 +3406,7 @@
 		<text name="tc_help_relationships_title" text="Relationships"/>
 		<text name="tc_help_relationships_1" text="Each farmer's relationship with you is their own view, from your dealings with them: Excellent, Good, Neutral, Poor or Fallen out. It decides how often they offer you work and what they expect to pay."/>
 		<text name="tc_help_relationships_2_title" text="What moves it"/>
-		<text name="tc_help_relationships_2" text="Good work builds it, and poor work wears it down. Failed jobs, turned-down or ignored offers, quotes well over what they expected and pursuing their debts all cost you, and a bargain pleases them. Go a few months without dealing with them and it starts drifting back to neutral."/>
+		<text name="tc_help_relationships_2" text="Good work builds it, and poor work wears it down. Failed jobs, ignored offers, quotes well over what they expected and pursuing their debts all cost you, and a bargain pleases them. Go a few months without dealing with them and it starts drifting back to neutral. Turning down an offer only costs you if you're on Good or Excellent terms. Only work you own the equipment for counts: deliveries, refuels, clearing up and verge mowing never do."/>
 		<text name="tc_help_relationships_3_title" text="Falling out"/>
 		<text name="tc_help_relationships_3" text="A farmer who's fallen out with you offers nothing until it mends, a little each month. They tell the neighbours, too: those nearby think less of you, and so does the trade."/>
 		<text name="tc_help_relationships_4_title" text="Complaints"/>
@@ -3567,7 +3576,7 @@
 		<text name="tc_help_clearing_4_title" text="Joyriders"/>
 		<text name="tc_help_clearing_4" text="Joyriders tear up a grass field. On a farmer's field you're offered the plowing, and may then be asked to sow it back to grass. On your own field, it's just bad luck."/>
 		<text name="tc_help_clearing_5_title" text="Turning it down"/>
-		<text name="tc_help_clearing_5" text="The council and the farmers remember when you turn this kind of work down."/>
+		<text name="tc_help_clearing_5" text="Turning council work down costs you reputation."/>
 		<text name="tc_help_clearing_6_title" text="Verge cutting"/>
 		<text name="tc_help_clearing_6" text="Every May and October the council offers the cutting of the verges along some of its roads. In multiplayer every company is offered it, and the first to accept gets the job. Each stretch is drawn on your map along its road, and turns green once it's cut. Mow it yourself, with any mower, by the end of the month; it pays by the metre of road. There's no need to collect the cuttings: they're cleared away once the job's done. Near a stretch, a line on the ground can show where to run your mower: switch it on in Settings or with Right Ctrl+G."/>
 		<text name="tc_help_news_title" text="Complaints, protests and good news"/>

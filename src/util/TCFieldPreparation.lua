@@ -87,7 +87,27 @@ local function applyFieldState(field, fieldState)
     g_fieldManager:addFieldUpdateTask(task, true)
 end
 
--- A standing crop at its first harvestable state (harvest, mow).
+-- The growth state a crop is stood at to be cut: its first harvestable one
+-- at its best yield (the foliage's yieldScale). Most crops give the same at
+-- each, but grass can be cut a stage early for half (its greenMiddle), so
+-- the first alone would halve what a mow gives, and leave a silage job
+-- (230), whose target is from the full yield, never able to be done.
+function TCFieldPreparation.getStandingGrowthState(fruitType)
+    local first = fruitType:getMinHarvestingGrowthState()
+    if fruitType.getYieldScale == nil or fruitType.maxHarvestingGrowthState == nil then
+        return first
+    end
+    local best, bestScale = first, fruitType:getYieldScale(first)
+    for state = first + 1, fruitType.maxHarvestingGrowthState do
+        local scale = fruitType:getYieldScale(state)
+        if fruitType:getIsHarvestReady(state) and scale > bestScale then
+            best, bestScale = state, scale
+        end
+    end
+    return best
+end
+
+-- A standing crop, ready to be cut (harvest, mow, silage).
 local function prepareStandingCrop(job, field)
     local fruitTypeIndex = job:getFruitTypeIndex()
     local fruitType = fruitTypeIndex ~= nil and g_fruitTypeManager:getFruitTypeByIndex(fruitTypeIndex) or nil
@@ -101,7 +121,12 @@ local function prepareStandingCrop(job, field)
     task:setWeedState(0)
     task:setGroundAngle(field:getAngle())
     task:clearHeight()
-    task:setFruit(fruitTypeIndex, fruitType:getMinHarvestingGrowthState())
+    -- 275: a crop to be chopped stands green, at its forage stage.
+    local jobDef = getJobDef(job)
+    local growthState = jobDef ~= nil and jobDef.forageHarvest and
+        TheContractorJobGeneration.getForageGrowthState(fruitType) or
+        TCFieldPreparation.getStandingGrowthState(fruitType)
+    task:setFruit(fruitTypeIndex, growthState)
     task:setGroundType(fruitType:getDefaultSowingGroundType())
     g_fieldManager:addFieldUpdateTask(task, true)
     return true
@@ -608,6 +633,12 @@ function TCFieldPreparation.getJobWindrowFillType(job)
         end
     end
     local fruitTypeIndex = job:getFruitTypeIndex()
+    -- 275: chopped, whatever the forage harvester makes of it.
+    local jobDef = getJobDef(job)
+    if jobDef ~= nil and jobDef.forageHarvest then
+        local conversion = TheContractorJobGeneration.getForageConversion(fruitTypeIndex)
+        return conversion ~= nil and conversion.fillTypeIndex or nil
+    end
     local grassWindrows = TheContractorJobGeneration.getGrassWindrows(fruitTypeIndex)
     -- 230: a silage job mows, as a mow job does.
     if job.jobType == "tedder" or job.jobType == "mow" or job.jobType == "silage" then
@@ -968,7 +999,8 @@ function TCFieldPreparation.prepareFieldForJob(job)
     local ok = true
 
     if jobType == "harvest" or jobType == "mow" or jobDef.fillsBunker then
-        -- 230: a silage job's grass, standing to be mown.
+        -- 230: a silage job's grass, standing to be mown (275: its maize,
+        -- to be chopped).
         ok = prepareStandingCrop(job, field)
     elseif TCFieldPreparation.GROUND_TYPE_BY_JOB_TYPE[jobType] ~= nil then
         -- 208: a field that can still be worked as it is stays as it is.
@@ -1236,17 +1268,28 @@ function TCFieldPreparation.getHarvestedPlowLevel(job)
     return math.max(level, 0)
 end
 
-local function finishCutCrop(task, job)
+-- growthState: the state it's left at, by default the crop's cut state.
+local function finishCutCrop(task, job, _, growthState)
     local fruitTypeIndex, fruitType = getJobCrop(job)
-    if fruitType == nil or fruitType.cutState == nil then
+    growthState = growthState or (fruitType ~= nil and fruitType.cutState or nil)
+    if fruitType == nil or growthState == nil then
         return false
     end
-    task:setFruit(fruitTypeIndex, fruitType.cutState)
+    task:setFruit(fruitTypeIndex, growthState)
     local plowLevel = TCFieldPreparation.getHarvestedPlowLevel(job)
     if plowLevel ~= nil then
         task:setPlowLevel(plowLevel)
     end
     return true
+end
+
+-- 275: the stubble a crop chopped green leaves, which can be another state
+-- than a harvest's (maize's harvestedGreen).
+local function finishChoppedCrop(task, job)
+    local _, fruitType = getJobCrop(job)
+    local forageState = TheContractorJobGeneration.getForageGrowthState(fruitType)
+    local target = forageState ~= nil and (fruitType.harvestTransitions or {})[forageState] or nil
+    return finishCutCrop(task, job, nil, target)
 end
 
 -- The weeds a tillage tool leaves where it works, over the whole field
@@ -1548,6 +1591,7 @@ TCFieldPreparation.FINISHES = {
     mow = finishCutCrop,
     -- 230: the grass left standing, cut.
     silage = finishCutCrop,
+    maizeSilage = finishChoppedCrop,
     -- 208: in getSowPasses' parts: the spray layer and roller level as the
     -- seeder leaves them, the ground the field's seeder left, then the crop.
     sow = function(task, job, pass)
@@ -1696,6 +1740,10 @@ TCFieldPreparation.CLEARS_WINDROW = {
         local grassWindrows = TheContractorJobGeneration.getGrassWindrows(fruitTypeIndex)
         return { TCFieldPreparation.getJobWindrowFillType(job),
             grassWindrows ~= nil and grassWindrows.dry or FillType.DRYGRASS_WINDROW }
+    end,
+    -- 275: chaff spilt on the field.
+    maizeSilage = function(job)
+        return { TCFieldPreparation.getJobWindrowFillType(job) }
     end,
 }
 

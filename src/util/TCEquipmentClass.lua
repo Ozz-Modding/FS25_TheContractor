@@ -99,12 +99,28 @@ end
 -- header, making chaff, is no use on a soybean job.
 -- fruitTypeIndex nil means "any crop" — used where a harvest job's crop
 -- isn't known (e.g. the tcJob availability per-type summary).
-function TCEquipmentClass.canCutFruit(vehicle, fruitTypeIndex)
+-- jobDef: for a forageHarvest job (275) only a header that chops counts: it
+-- cuts the crop's forage stage (allowsForageGrowthState) and makes of it what
+-- the game's forage harvesters do.
+function TCEquipmentClass.canCutFruit(vehicle, fruitTypeIndex, jobDef)
     local spec = vehicle.spec_cutter
     if spec == nil or spec.fruitTypeIndices == nil then
         return false
     end
     local converters = spec.fruitTypeConverters or {}
+    if jobDef ~= nil and jobDef.forageHarvest then
+        if not spec.allowsForageGrowthState then
+            return false
+        end
+        for _, index in ipairs(spec.fruitTypeIndices) do
+            local wanted = TheContractorJobGeneration.getForageConversion(index)
+            if (fruitTypeIndex == nil or index == fruitTypeIndex) and wanted ~= nil and converters[index] ~= nil and
+                    converters[index].fillTypeIndex == wanted.fillTypeIndex then
+                return true
+            end
+        end
+        return false
+    end
     local converted = TCEquipmentClass.mayHarvestConverted(fruitTypeIndex)
     for _, index in ipairs(spec.fruitTypeIndices) do
         if (fruitTypeIndex == nil or index == fruitTypeIndex) and (converted or converters[index] == nil) then
@@ -129,17 +145,25 @@ end
 -- crop that mayHarvestConverted, a converter's output counts too.
 -- Anything we can't read counts as taking it - better a harvester shown
 -- that can't do the job than one hidden that can.
-function TCEquipmentClass.canHarvestFruit(vehicle, fruitTypeIndex)
+-- jobDef: for a forageHarvest job (275) it's the other way round: the tank
+-- has to take what the crop's chopped into, so a grain combine doesn't count.
+function TCEquipmentClass.canHarvestFruit(vehicle, fruitTypeIndex, jobDef)
     if not TCEquipmentClass.isHarvester(vehicle) then
         return false
     end
     if vehicle.spec_cutter ~= nil then
-        return TCEquipmentClass.canCutFruit(vehicle, fruitTypeIndex)
+        return TCEquipmentClass.canCutFruit(vehicle, fruitTypeIndex, jobDef)
     end
     local fillUnitIndex = vehicle.spec_combine.fillUnitIndex
     if fruitTypeIndex == nil or fillUnitIndex == nil or vehicle.getFillUnitSupportsFillType == nil or
         g_fruitTypeManager == nil or g_fruitTypeManager.getFillTypeIndexByFruitTypeIndex == nil then
         return true
+    end
+
+    if jobDef ~= nil and jobDef.forageHarvest then
+        local conversion = TheContractorJobGeneration.getForageConversion(fruitTypeIndex)
+        return conversion ~= nil and
+            vehicle:getFillUnitSupportsFillType(fillUnitIndex, conversion.fillTypeIndex) == true
     end
 
     local fillTypeIndex = g_fruitTypeManager:getFillTypeIndexByFruitTypeIndex(fruitTypeIndex)
@@ -165,8 +189,14 @@ end
 
 -- A standalone header, as opposed to a harvester with its own cutter built
 -- in (spinach/beet harvesters).
-function TCEquipmentClass.isStandaloneCutter(vehicle, fruitTypeIndex)
-    return TCEquipmentClass.canCutFruit(vehicle, fruitTypeIndex) and not TCEquipmentClass.isHarvester(vehicle)
+function TCEquipmentClass.isStandaloneCutter(vehicle, fruitTypeIndex, jobDef)
+    return TCEquipmentClass.canCutFruit(vehicle, fruitTypeIndex, jobDef) and not TCEquipmentClass.isHarvester(vehicle)
+end
+
+-- Whether a job type's kit is a harvester and header that take its crop: a
+-- harvest (cropDependent), or a crop chopped green (275's forageHarvest).
+function TCEquipmentClass.usesHarvester(jobDef)
+    return jobDef.cropDependent == true or jobDef.forageHarvest == true
 end
 
 -- Whether `implement` could ever hitch to one of `attacher`'s joints -
@@ -528,11 +558,11 @@ end
 -- "harvester" | "header" | "implement" | "seedTank" | "tractor". jobDef is
 -- a TheContractorJobGeneration.JOB_TYPES entry.
 function TCEquipmentClass.getJobRole(vehicle, jobDef, fruitTypeIndex, standingCrop)
-    if jobDef.cropDependent then
-        if TCEquipmentClass.canHarvestFruit(vehicle, fruitTypeIndex) then
+    if TCEquipmentClass.usesHarvester(jobDef) then
+        if TCEquipmentClass.canHarvestFruit(vehicle, fruitTypeIndex, jobDef) then
             return "harvester"
         end
-        if TCEquipmentClass.canCutFruit(vehicle, fruitTypeIndex) then
+        if TCEquipmentClass.canCutFruit(vehicle, fruitTypeIndex, jobDef) then
             return "header"
         end
     elseif TCEquipmentClass.isJobImplement(vehicle, jobDef, fruitTypeIndex, standingCrop) then
@@ -577,6 +607,7 @@ function TCEquipmentClass.getMissingEquipment(vehicles, jobDef, fruitTypeIndex, 
 
     local hasCutter, hasHarvester, hasSelfPropelledHarvester, hasImplement, hasTractor = false, false, false, false,
         false
+    local usesHarvester = TCEquipmentClass.usesHarvester(jobDef)
     local hasSelfPropelledImplement = false
     local hasWorkingImplement = false
     local hasSeederWithHopper, hasSeederNeedingTank = false, false
@@ -586,14 +617,14 @@ function TCEquipmentClass.getMissingEquipment(vehicles, jobDef, fruitTypeIndex, 
     local implements = {}
 
     for _, vehicle in ipairs(vehicles) do
-        if jobDef.cropDependent then
-            if TCEquipmentClass.canCutFruit(vehicle, fruitTypeIndex) then
+        if usesHarvester then
+            if TCEquipmentClass.canCutFruit(vehicle, fruitTypeIndex, jobDef) then
                 hasCutter = true
             end
-            if TCEquipmentClass.isStandaloneCutter(vehicle, fruitTypeIndex) then
+            if TCEquipmentClass.isStandaloneCutter(vehicle, fruitTypeIndex, jobDef) then
                 table.insert(cutters, vehicle)
             end
-            if TCEquipmentClass.canHarvestFruit(vehicle, fruitTypeIndex) then
+            if TCEquipmentClass.canHarvestFruit(vehicle, fruitTypeIndex, jobDef) then
                 hasHarvester = true
                 table.insert(harvesters, vehicle)
                 -- Its own cutter already takes the crop.
@@ -633,7 +664,7 @@ function TCEquipmentClass.getMissingEquipment(vehicles, jobDef, fruitTypeIndex, 
     end
 
     -- A power unit is the tractor when what needs pulling hitches to it.
-    local pulled = jobDef.cropDependent and harvesters or implements
+    local pulled = usesHarvester and harvesters or implements
     for _, vehicle in ipairs(vehicles) do
         if TCEquipmentClass.isPowerUnit(vehicle) and TCEquipmentClass.canPullAny(vehicle, pulled) then
             hasTractor = true
@@ -656,7 +687,7 @@ function TCEquipmentClass.getMissingEquipment(vehicles, jobDef, fruitTypeIndex, 
     end
 
     local missing = {}
-    if jobDef.cropDependent then
+    if usesHarvester then
         if not hasCutter then
             table.insert(missing, "cutter")
         end
@@ -850,20 +881,36 @@ function TCEquipmentClass.getImplementText(prefix, typeLabel, cropTitle)
     return text
 end
 
+-- The text key for a harvester or header a job needs, at `prefix`
+-- (tc_equipment_need_/tc_equipment_missing_): a forageHarvest job's (275) say
+-- they're the chopping kind.
+function TCEquipmentClass.getHarvestKitTextKey(prefix, key, jobDef)
+    if jobDef ~= nil and jobDef.forageHarvest then
+        if key == "cutter" then
+            return prefix .. "forageCutter"
+        elseif key == "harvester" then
+            return prefix .. "forageHarvester"
+        end
+    end
+    return prefix .. key
+end
+
 -- Player-facing, comma-joined list for getMissingEquipment's result, e.g.
 -- "a header or harvester that can harvest Spinach, a tractor". typeLabel
 -- is the job's getTypeLabel().
 function TCEquipmentClass.getMissingEquipmentText(missing, typeLabel, cropTitle)
     local parts = {}
+    local jobDef = TheContractorJobGeneration.JOB_TYPES[typeLabel]
     for _, key in ipairs(missing) do
+        local textKey = TCEquipmentClass.getHarvestKitTextKey("tc_equipment_missing_", key, jobDef)
         if key == "cutter" or key == "cutterMismatch" or key == "trailer" then
-            table.insert(parts, string.format(g_i18n:getText("tc_equipment_missing_" .. key),
+            table.insert(parts, string.format(g_i18n:getText(textKey),
                 cropTitle or g_i18n:getText("tc_equipment_anyCrop")))
         elseif key == "implement" then
             table.insert(parts, TCEquipmentClass.getImplementText("tc_equipment_missing_implement_", typeLabel,
                 cropTitle))
         else
-            table.insert(parts, g_i18n:getText("tc_equipment_missing_" .. key))
+            table.insert(parts, g_i18n:getText(textKey))
         end
     end
     return table.concat(parts, ", ")

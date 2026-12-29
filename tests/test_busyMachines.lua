@@ -144,3 +144,31 @@ test("every reason has its text, and the driver is found by worker or player", f
         TheContractorAllocation.getBusyMachineText(1, { vehicle = vehicle, reason = "driver", detail = binding })
     end
 end)
+
+test("busy machines are still owned, and one short isn't, haulage and a breakdown's kit included", function()
+    local allocation, fleet, flags, _, job = setup()
+    local hasKit = false
+    TheContractorRepairContracts = {
+        isBreakdownJob = function(asked) return asked.workshop ~= nil end,
+        hasBreakdownKit = function() return hasKit end,
+    }
+    flags.cooldown[1], flags.cooldown[3], flags.cooldown[4] = true, true, true
+    assertTrue(allocation:ownsEquipmentFor(1, job), "busy")
+
+    allocation.getJobFillTypeIndex = function() return 9 end
+    job.includesHaulage = true
+    assertTrue(not allocation:ownsEquipmentFor(1, job), "no trailer")
+    job.includesHaulage = nil
+
+    TheContractorJobGeneration.getFarmVehicles = function() return { fleet.drill, fleet.tractor } end
+    assertTrue(not allocation:ownsEquipmentFor(1, job), "no planter for cotton")
+
+    local breakdown = { jobType = "adsBreakdown", workshop = { serviceLevel = 1 } }
+    assertTrue(not allocation:ownsEquipmentFor(1, breakdown), "no field kit")
+    hasKit = true
+    assertTrue(allocation:ownsEquipmentFor(1, breakdown), "with it")
+
+    assertTrue(not allocation:ownsEquipmentFor(1, { jobType = "yardBales" }), "can't be judged")
+    TheContractorRepairContracts.isBreakdownJob = function() return false end
+    assertTrue(allocation:ownsEquipmentFor(1, { jobType = "adsFavour", workshop = {} }), "fitted by hand")
+end)

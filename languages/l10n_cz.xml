@@ -135,7 +135,9 @@
 		<text name="tc_inbox_equipmentStatusBusy" text="Zaneprázdněno" />
 		<text name="tc_inbox_equipmentStatusMissing" text="Chybí" />
 		<text name="tc_equipment_need_cutter" text="Žací lišta nebo sklízecí stroj pro %s" />
+		<text name="tc_equipment_need_forageCutter" text="Adaptér řezačky pro %s" />
 		<text name="tc_equipment_need_harvester" text="Sklízecí stroj" />
+		<text name="tc_equipment_need_forageHarvester" text="Sklízecí řezačka" />
 		<text name="tc_equipment_need_cutterMismatch" text="Žací lišta pro %s, která pasuje na sklízecí stroj" />
 		<text name="tc_equipment_need_tractor" text="Traktor" />
 		<text name="tc_equipment_need_seedTank" text="Zásobník osiva (secí stroj nemá vlastní zásobník)" />
@@ -455,6 +457,7 @@
 		<text name="tc_jobType_roll" text="Válení" />
 		<text name="tc_jobType_mulch" text="Mulčování" />
 		<text name="tc_jobType_silage" text="Siláž" />
+		<text name="tc_jobType_maizeSilage" text="Kukuřičná siláž" />
 		<text name="tc_inbox_empty" text="Momentálně nemáte nic ve své schránce – zkuste to později nebo si kupte reklamu, abyste přilákali více." />
 		<text name="tc_inbox_columnType" text="Typ" />
 		<text name="tc_inbox_columnMessage" text="Zpráva" />
@@ -1820,6 +1823,7 @@
 		<text name="tc_yardBales_fill_SILAGE" text="siláž" />
 		<text name="tc_yardBales_location" text="%s dvůr" />
 		<text name="tc_silage_chip_mow" text="%d%% posečeno" />
+		<text name="tc_silage_chip_chop" text="%d%% nařezáno" />
 		<text name="tc_silage_chip_fill" text="%d%% v silážním žlabu" />
 		<text name="tc_silage_chip_compact" text="%d%% udusáno" />
 		<text name="tc_silage_chip_blanket" text="Připraveno k zakrytí" />
@@ -1830,12 +1834,14 @@
 		<text name="tc_silage_fillShare" text="%s (%d%%)" />
 		<text name="tc_silage_expectedLabel" text="Očekáváno" />
 		<text name="tc_silage_mownLabel" text="Posečeno" />
+		<text name="tc_silage_choppedLabel" text="Nařezáno" />
 		<text name="tc_silage_blanketedLabel" text="Zakryto" />
 		<text name="tc_silage_blanketedYes" text="Ano" />
 		<text name="tc_silage_notBlanketed" text="Zatím ne" />
 		<text name="tc_silage_compactionLabel" text="Udusání" />
 		<text name="tc_silage_listField" text="%s &gt; %s" />
 		<text name="tc_silage_offerNote" text="Posečte trávu, dostaňte ji do farmářova silážního žlabu, jezděte po ní, dokud nebude úplně udusaná, a pak ji zakryjte. Hotovo je, jakmile je žlab zakrytý alespoň s uvedeným množstvím litrů." />
+		<text name="tc_silage_chopOfferNote" text="Nařežte plodinu sklízecí řezačkou do vozu jedoucího vedle ní, vysypte ji do farmářova silážního žlabu, jezděte po ní, dokud nebude úplně udusaná, a pak ji zakryjte. Hotovo je, jakmile je žlab zakrytý alespoň s uvedeným množstvím litrů." />
 		<text name="tc_yardBales_deliveryValue" text="Asi %d balíků %s (%s)" />
 		<text name="tc_yardBales_deliveredSuffix" text=", %d%% v" />
 		<text name="tc_yardBales_detailOrder" text="Pořadí" />
@@ -2284,6 +2290,7 @@
 		<text name="tc_allocation_busy_lent" text="půjčeno farmáři" />
 		<text name="tc_allocation_busy_tipped" text="u převráceného přívěsu" />
 		<text name="tc_equipment_missing_cutter" text="žací lišta nebo sklízecí stroj, který může sklidit %s" />
+		<text name="tc_equipment_missing_forageCutter" text="adaptér řezačky, který dokáže nařezat %s" />
 		<text name="tc_equipment_missing_cutterMismatch" text="žací lišta za %s, která pasuje na sklízecí stroj" />
 		<text name="tc_equipment_missing_extraCutter" text="pouze jedna žací lišta (ostatní zrušte výběr)" />
 		<text name="tc_equipment_missing_haulTractor" text="traktor pro přepravu" />
@@ -2294,6 +2301,7 @@
 		<text name="tc_haulage_unloadLocked" text="Tato plodina patří zákazníkovi - je sesbírána z kombajnu, takže ji nelze vyložit." />
 		<text name="tc_equipment_anyCrop" text="tato plodina" />
 		<text name="tc_equipment_missing_harvester" text="sklízeč" />
+		<text name="tc_equipment_missing_forageHarvester" text="sklízecí řezačka" />
 		<text name="tc_equipment_missing_tractor" text="traktor" />
 		<text name="tc_equipment_missing_carrier" text="na co se montuje nářadí (vyberte si rotační brány, na které jde i secí stroj)" />
 		<text name="tc_equipment_missing_implement_cultivate" text="kultivátor" />
@@ -3095,7 +3103,7 @@
 		<text name="tc_help_offers_title" text="Nabídky práce a doručená pošta" />
 		<text name="tc_help_offers_1" text="Nabídky práce přicházejí do složky Doručená pošta s oznámením. Každá z nich ukazuje pole, co je třeba udělat, kdy to má být provedeno, cenu a zákazníka. Nabídky jsou přiřazeny ke strojům, které vlastníte, a seznam potřebného vybavení ukazuje, zda je máte k dispozici. Sklizeň je častější než jiné práce, protože je třeba sklidit úrodu." />
 		<text name="tc_help_offers_2_title" text="Odpověď na nabídku" />
-		<text name="tc_help_offers_2" text="Zvolte Nacenit a nabídněte svou cenu (viz Ceny a nabídky), nebo ji odmítněte. Práce s pevnou cenou se přijímá tak, jak je. Když nabídku necháte vypršet nebo ji odmítnete, zhorší se váš vztah s tím zákazníkem." />
+		<text name="tc_help_offers_2" text="Zvolte Nacenit a nabídněte svou cenu (viz Ceny a nabídky), nebo ji odmítněte. Práce s pevnou cenou se přijímá tak, jak je. Když nabídku necháte vypršet, zhorší se váš vztah s tím zákazníkem. Odmítnutí nabídky vztahu uškodí, jen když je Dobré nebo Vynikající. Počítá se jen práce, na kterou máte vybavení: rozvozy, tankování, úklid a sečení krajnic nikdy." />
 		<text name="tc_help_offers_4_title" text="Nabídky předem" />
 		<text name="tc_help_offers_4" text="Některé nabídky se týkají plodin, které ještě nejsou připravené, například sklizně. Ukazují den, kdy může práce začít, a nelze je přidělit dříve." />
 		<text name="tc_help_offers_5_title" text="Zprávy" />
@@ -3133,6 +3141,7 @@
 		<text name="tc_help_jobTypes_5" text="Řádek Posádka v nabídce uvádí, zda to zvládne jeden pracovník, zda jsou na to potřeba dva, nebo zda je to jen vaše práce. Práce s herbicidy vyžaduje pracovníka s certifikátem pro postřik." />
 		<text name="tc_help_jobTypes_6_title" text="Siláž" />
 		<text name="tc_help_jobTypes_6" text="Farmář s prázdným silážním žlabem na dvoře může chtít, abyste do něj uložili travní pole. Pole posečte, trávu (čerstvou nebo zavadlou) dostaňte do žlabu, jezděte po ní, dokud nebude úplně udusaná, a pak ji zakryjte. Zakázku můžete převzít jen vy, části ale můžete svěřit zaměstnancům přes Courseplay nebo AutoDrive. Během zakázky můžete v tom žlabu vysypávat, shrnovat a nabírat, jinde na dvoře ne. Detaily zakázky ukazují, kolik se musí uložit: zhruba devět desetin toho, co pole dá. Hotovo je, jakmile je žlab zakrytý s takovým množstvím. Zakryjete-li ho s menším množstvím nebo nestihnete termín, zakázka selže a farmář žlab vyklidí. Jakmile siláž prokvasí, farmář ji zkrmí a žlab je zase volný." />
+		<text name="tc_help_jobTypes_7" text="Do žlabu může přijít i kukuřice, dokud je ještě zelená. Přivezte sklízecí řezačku, adaptér na řezání kukuřice, vozy, které pojedou vedle ní, a něco těžkého na udusání. Nabízí se od chvíle, kdy je plodina připravená k řezání, dokud nedozraje ke sklizni, ať je to na vaší mapě kdykoli, a jen tam, kde farmářův žlab pojme všechno, co pole dá. Hektar dá mnohem víc než tráva, takže si odvoz naplánujte. Dá-li pole méně, než se čekalo, potřebné množství se po nařezání celého pole sníží. Všechno ostatní je stejné jako u trávy." />
 		<text name="tc_help_planning_title" text="Karta Práce" />
 		<text name="tc_help_planning_1" text="Karta Práce uvádí vše, co jste si vzali na sebe. Připraveno nyní zobrazuje práci, kterou lze provést dnes, s nejbližším termínem dokončení. Nadcházející zobrazuje práci, která ještě není připravena, například sklizeň, s datem zahájení." />
 		<text name="tc_help_planning_2_title" text="Podrobnosti o práci" />
@@ -3387,7 +3396,7 @@
 		<text name="tc_help_relationships_title" text="Vztahy" />
 		<text name="tc_help_relationships_1" text="Vztah každého farmáře k vám je jeho vlastní pohled, podle vašich jednání s ním: Vynikající, Dobré, Neutrální, Špatné nebo Pohádali se. Určuje, jak často vám nabízí práci a kolik čeká, že zaplatí." />
 		<text name="tc_help_relationships_2_title" text="Co to posouvá" />
-		<text name="tc_help_relationships_2" text="Dobrá práce ho buduje, špatná ho opotřebovává. Nezvládnuté zakázky, odmítnuté nebo ignorované nabídky, ceny hodně nad jejich očekáváním a vymáhání dluhů vás stojí a výhodná cena je potěší. Pár měsíců bez jednání a vztah se začne vracet k neutrálnímu." />
+		<text name="tc_help_relationships_2" text="Dobrá práce ho buduje, špatná ho opotřebovává. Nezvládnuté zakázky, ignorované nabídky, ceny hodně nad jejich očekáváním a vymáhání dluhů vás stojí a výhodná cena je potěší. Pár měsíců bez jednání a vztah se začne vracet k neutrálnímu. Odmítnutí nabídky vztahu uškodí, jen když je Dobré nebo Vynikající. Počítá se jen práce, na kterou máte vybavení: rozvozy, tankování, úklid a sečení krajnic nikdy." />
 		<text name="tc_help_relationships_3_title" text="Hádky" />
 		<text name="tc_help_relationships_3" text="Farmář, který se s vámi pohádá, nic nenabízí, dokud se to nespraví, každý měsíc trochu. Řeknou to i sousedům: ti v okolí si vás méně váží, a stejně tak i obchod." />
 		<text name="tc_help_relationships_4_title" text="Stížnosti" />
@@ -3557,7 +3566,7 @@
 		<text name="tc_help_clearing_4_title" text="Joyrideři" />
 		<text name="tc_help_clearing_4" text="Joyrideři ničí travnaté pole. Na farmářském poli vám nabídnou zorat a pak vás mohou požádat, abyste ho zaseli zpět na trávu. Na vašem vlastním poli je to jen smůla." />
 		<text name="tc_help_clearing_5_title" text="Odmítnutí" />
-		<text name="tc_help_clearing_5" text="Rada a farmáři si pamatují, když tento druh práce odmítnete." />
+		<text name="tc_help_clearing_5" text="Odmítnutí práce pro obec vás stojí pověst." />
 		<text name="tc_help_clearing_6_title" text="Sečení krajnic" />
 		<text name="tc_help_clearing_6" text="Každý květen a říjen nabízí obec sečení krajnic podél některých svých silnic. Ve hře pro více hráčů ho dostane nabídnuto každá firma a zakázku získá ta, která ji přijme první. Každý úsek je vyznačený na mapě podél své silnice a po posečení zezelená. Poseč ho sám, jakoukoli sekačkou, do konce měsíce; platí se za metr silnice. Posečenou trávu sbírat nemusíš: po dokončení zakázky se odklidí. U úseku může čára na zemi ukázat, kudy vést sekačku: zapni ji v Nastavení nebo pravým Ctrl+G." />
 		<text name="tc_help_news_title" text="Stížnosti, protesty a dobré zprávy" />

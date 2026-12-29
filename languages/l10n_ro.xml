@@ -135,7 +135,9 @@
 		<text name="tc_inbox_equipmentStatusBusy" text="Ocupat" />
 		<text name="tc_inbox_equipmentStatusMissing" text="Lipsește" />
 		<text name="tc_equipment_need_cutter" text="Heder sau combină de recoltat pentru %s" />
+		<text name="tc_equipment_need_forageCutter" text="Heder de combină de furaje pentru %s" />
 		<text name="tc_equipment_need_harvester" text="Combină de recoltat" />
+		<text name="tc_equipment_need_forageHarvester" text="Combină de furaje" />
 		<text name="tc_equipment_need_cutterMismatch" text="Heder pentru %s care se potrivește combinei de recoltat" />
 		<text name="tc_equipment_need_tractor" text="Tractor" />
 		<text name="tc_equipment_need_seedTank" text="Rezervor de semințe (semănătoarea nu are buncăr propriu)" />
@@ -455,6 +457,7 @@
 		<text name="tc_jobType_roll" text="Tăvălugire" />
 		<text name="tc_jobType_mulch" text="Tocare" />
 		<text name="tc_jobType_silage" text="Siloz" />
+		<text name="tc_jobType_maizeSilage" text="Siloz de porumb" />
 		<text name="tc_inbox_empty" text="Nu există nimic în căsuța dvs. poștală în acest moment - reveniți mai târziu sau cumpărați reclame pentru a atrage mai multe." />
 		<text name="tc_inbox_columnType" text="Tip" />
 		<text name="tc_inbox_columnMessage" text="Mesaj" />
@@ -1820,6 +1823,7 @@
 		<text name="tc_yardBales_fill_SILAGE" text="siloz" />
 		<text name="tc_yardBales_location" text="%s curtea" />
 		<text name="tc_silage_chip_mow" text="%d%% cosit" />
+		<text name="tc_silage_chip_chop" text="%d%% tocat" />
 		<text name="tc_silage_chip_fill" text="%d%% în siloz" />
 		<text name="tc_silage_chip_compact" text="%d%% compactat" />
 		<text name="tc_silage_chip_blanket" text="Gata de acoperit" />
@@ -1830,12 +1834,14 @@
 		<text name="tc_silage_fillShare" text="%s (%d%%)" />
 		<text name="tc_silage_expectedLabel" text="Așteptat" />
 		<text name="tc_silage_mownLabel" text="Cosit" />
+		<text name="tc_silage_choppedLabel" text="Tocat" />
 		<text name="tc_silage_blanketedLabel" text="Acoperit" />
 		<text name="tc_silage_blanketedYes" text="Da" />
 		<text name="tc_silage_notBlanketed" text="Încă nu" />
 		<text name="tc_silage_compactionLabel" text="Compactare" />
 		<text name="tc_silage_listField" text="%s &gt; %s" />
 		<text name="tc_silage_offerNote" text="Cosește iarba, du-o în silozul fermierului, treci peste ea până e complet compactată, apoi acoper-o. E gata când silozul e acoperit cu cel puțin litrii afișați." />
+		<text name="tc_silage_chopOfferNote" text="Toacă recolta cu o combină de furaje într-o remorcă ce merge alături, descarc-o în silozul fermierului, treci peste ea până e complet compactată, apoi acoper-o. E gata când silozul e acoperit cu cel puțin litrii afișați." />
 		<text name="tc_yardBales_deliveryValue" text="Aproximativ %d baloți de %s (%s)" />
 		<text name="tc_yardBales_deliveredSuffix" text=", %d%% în" />
 		<text name="tc_yardBales_detailOrder" text="Comandă" />
@@ -2284,6 +2290,7 @@
 		<text name="tc_allocation_busy_lent" text="împrumutat unui fermier" />
 		<text name="tc_allocation_busy_tipped" text="lângă o remorcă răsturnată" />
 		<text name="tc_equipment_missing_cutter" text="o combină de recoltat care poate recolta %s" />
+		<text name="tc_equipment_missing_forageCutter" text="un heder de combină de furaje care poate toca %s" />
 		<text name="tc_equipment_missing_cutterMismatch" text="o combină de recoltat pentru %s care se potrivește combinei de recoltat" />
 		<text name="tc_equipment_missing_extraCutter" text="o singură combină (deselectați celelalte)" />
 		<text name="tc_equipment_missing_haulTractor" text="un tractor pentru transport" />
@@ -2294,6 +2301,7 @@
 		<text name="tc_haulage_unloadLocked" text="Această recoltă aparține clientului - este colectată de la combină, deci nu poate fi descărcată." />
 		<text name="tc_equipment_anyCrop" text="această cultură" />
 		<text name="tc_equipment_missing_harvester" text="o combină de recoltat" />
+		<text name="tc_equipment_missing_forageHarvester" text="o combină de furaje" />
 		<text name="tc_equipment_missing_tractor" text="un tractor" />
 		<text name="tc_equipment_missing_carrier" text="ce este montat utilajul (alegeți grapa rotativă pe care este montată și semănătoarea)" />
 		<text name="tc_equipment_missing_implement_cultivate" text="un cultivator" />
@@ -3095,7 +3103,7 @@
 		<text name="tc_help_offers_title" text="Oferte de muncă și Inbox-ul" />
 		<text name="tc_help_offers_1" text="Ofertele de muncă ajung în Inbox, cu o notificare. Fiecare arată câmpul, ce trebuie făcut, când este scadent, prețul și clientul. Ofertele sunt potrivite cu mașinile pe care le dețineți, iar lista Echipamente necesare indică dacă le aveți pe fiecare. Recoltarea apare mai des decât alte lucrări cât timp există culturi de adunat." />
 		<text name="tc_help_offers_2_title" text="Răspunsul la o ofertă" />
-		<text name="tc_help_offers_2" text="Alege Ofertează ca să-ți propui prețul (vezi Prețuri și oferte) sau refuz-o. O lucrare cu preț fix se acceptă așa cum e. Dacă lași o ofertă să expire sau o refuzi, relația cu acel client are de suferit." />
+		<text name="tc_help_offers_2" text="Alege Ofertează ca să-ți propui prețul (vezi Prețuri și oferte) sau refuz-o. O lucrare cu preț fix se acceptă așa cum e. Dacă lași o ofertă să expire, relația cu acel client are de suferit. Refuzul unei oferte strică relația doar dacă e la nivelul Bun sau Excelent. Contează doar munca pentru care ai utilajele: livrările, alimentările, curățenia și cositul marginilor de drum niciodată." />
 		<text name="tc_help_offers_4_title" text="Rezervat din timp" />
 		<text name="tc_help_offers_4" text="Unele oferte sunt pentru culturi care nu sunt încă gata, cum ar fi o recoltă. Acestea arată ziua în care poate începe lucrul și nu pot fi alocate înainte de această dată." />
 		<text name="tc_help_offers_5_title" text="Mesaje" />
@@ -3133,6 +3141,7 @@
 		<text name="tc_help_jobTypes_5" text="Rândul Echipaj al ofertei indică dacă un muncitor poate face asta, dacă este nevoie de doi muncitori sau dacă este doar a ta. Munca cu erbicide necesită un muncitor cu certificat de pulverizare." />
 		<text name="tc_help_jobTypes_6_title" text="Siloz" />
 		<text name="tc_help_jobTypes_6" text="Un fermier cu un siloz de tip tranșee gol în curte poate vrea să fie pusă în el o parcelă de iarbă. Cosește parcela, du iarba în siloz (proaspătă sau pălită), treci peste ea până e complet compactată, apoi acoper-o. Doar tu poți accepta lucrarea, dar poți lăsa părți din ea angajaților cu Courseplay sau AutoDrive. Cât durează lucrarea poți descărca, împinge și încărca cu cupa în acel siloz, dar nicăieri altundeva în curte. Detaliile lucrării arată cât trebuie să intre: cam nouă zecimi din cât dă parcela. E gata când silozul e acoperit cu atât în el. Dacă îl acoperi cu mai puțin sau ratezi termenul, lucrarea eșuează și fermierul golește silozul. După ce a fermentat, fermierul îl dă animalelor și silozul e din nou liber." />
+		<text name="tc_help_jobTypes_7" text="Și porumbul poate merge în siloz, cât e încă verde. Adu o combină de furaje, un heder care toacă porumb, remorci care să meargă alături și ceva greu pentru compactat. Se oferă de când cultura e gata de tocat până se coace pentru recoltare, oricând ar fi asta pe harta ta, și doar unde silozul fermierului cuprinde tot ce dă parcela. Un hectar dă mult mai mult decât iarba, așa că planifică transportul. Dacă parcela dă mai puțin decât se aștepta, cantitatea necesară scade după ce e tocat totul. Restul e la fel ca la iarbă." />
 		<text name="tc_help_planning_title" text="Fila Locuri de muncă" />
 		<text name="tc_help_planning_1" text="Fila Locuri de muncă listează tot ce ai preluat. Gata acum arată lucrările care pot fi făcute astăzi, cu scadența cea mai apropiată. Viitoare arată lucrările care nu sunt încă gata, cum ar fi o recoltă, în funcție de ziua în care pot începe." />
 		<text name="tc_help_planning_2_title" text="Detalii despre lucrare" />
@@ -3387,7 +3396,7 @@
 		<text name="tc_help_relationships_title" text="Relații" />
 		<text name="tc_help_relationships_1" text="Relația fiecărui fermier cu tine este propria lui părere, din afacerile voastre: Excelent, Bun, Neutru, Slab sau Nu s-au descurcat. Ea decide cât de des îți oferă de lucru și cât se așteaptă să plătească." />
 		<text name="tc_help_relationships_2_title" text="Ce o mișcă" />
-		<text name="tc_help_relationships_2" text="Munca bună o clădește, cea slabă o roade. Lucrările ratate, ofertele refuzate sau ignorate, prețurile mult peste ce așteptau și urmărirea datoriilor lor te costă, iar un chilipir îi bucură. Câteva luni fără afaceri și începe să revină spre neutru." />
+		<text name="tc_help_relationships_2" text="Munca bună o clădește, cea slabă o roade. Lucrările ratate, ofertele ignorate, prețurile mult peste ce așteptau și urmărirea datoriilor lor te costă, iar un chilipir îi bucură. Câteva luni fără afaceri și începe să revină spre neutru. Refuzul unei oferte strică relația doar dacă e la nivelul Bun sau Excelent. Contează doar munca pentru care ai utilajele: livrările, alimentările, curățenia și cositul marginilor de drum niciodată." />
 		<text name="tc_help_relationships_3_title" text="Certuri" />
 		<text name="tc_help_relationships_3" text="Un fermier care s-a certat cu tine nu oferă nimic până când situația nu se repară, câte puțin în fiecare lună. Le spune și vecinilor: cei din apropiere te consideră mai puțin bun, la fel și comerțul." />
 		<text name="tc_help_relationships_4_title" text="Reclamații" />
@@ -3557,7 +3566,7 @@
 		<text name="tc_help_clearing_4_title" text="Joyriders" />
 		<text name="tc_help_clearing_4" text="Joyriders distrug un câmp cu iarbă. Pe câmpul unui fermier ți se oferă să arați și apoi ți se poate cere să semeni iarbă. Pe propriul tău câmp, este doar ghinion." />
 		<text name="tc_help_clearing_5_title" text="Refuzul" />
-		<text name="tc_help_clearing_5" text="Consiliul și fermierii își amintesc când refuzi acest tip de muncă." />
+		<text name="tc_help_clearing_5" text="Refuzul unei lucrări pentru primărie te costă reputație." />
 		<text name="tc_help_clearing_6_title" text="Cositul acostamentelor" />
 		<text name="tc_help_clearing_6" text="În fiecare mai și octombrie, consiliul oferă cositul acostamentelor de-a lungul unora dintre drumurile sale. În multiplayer, oferta merge la fiecare firmă, iar prima care acceptă primește lucrarea. Fiecare porțiune apare pe hartă de-a lungul drumului ei și devine verde după ce e cosită. Cosește-o tu, cu orice cositoare, până la sfârșitul lunii; se plătește pe metru de drum. Nu trebuie să strângi iarba tăiată: e îndepărtată după ce lucrarea e gata. Lângă o porțiune, o linie pe sol poate arăta pe unde să treci cu cositoarea: activeaz-o din Setări sau cu Ctrl dreapta+G." />
 		<text name="tc_help_news_title" text="Reclamații, proteste și vești bune" />

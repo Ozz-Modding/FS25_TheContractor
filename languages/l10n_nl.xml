@@ -135,7 +135,9 @@
 		<text name="tc_inbox_equipmentStatusBusy" text="Bezet" />
 		<text name="tc_inbox_equipmentStatusMissing" text="Ontbreekt" />
 		<text name="tc_equipment_need_cutter" text="Maaikop of oogstmachine voor %s" />
+		<text name="tc_equipment_need_forageCutter" text="Hakselbek voor %s" />
 		<text name="tc_equipment_need_harvester" text="Oogstmachine" />
+		<text name="tc_equipment_need_forageHarvester" text="Hakselaar" />
 		<text name="tc_equipment_need_cutterMismatch" text="Maaikop voor %s die op de oogstmachine past" />
 		<text name="tc_equipment_need_tractor" text="Tractor" />
 		<text name="tc_equipment_need_seedTank" text="Zaadbak (de zaaimachine heeft geen eigen trechter)" />
@@ -455,6 +457,7 @@
 		<text name="tc_jobType_roll" text="Rollen" />
 		<text name="tc_jobType_mulch" text="Klepelen" />
 		<text name="tc_jobType_silage" text="Kuilvoer" />
+		<text name="tc_jobType_maizeSilage" text="Snijmaïskuil" />
 		<text name="tc_inbox_empty" text="Momenteel niets in je inbox — kom later terug, of koop advertenties om meer e-mails te ontvangen." />
 		<text name="tc_inbox_columnType" text="Type" />
 		<text name="tc_inbox_columnMessage" text="Bericht" />
@@ -1820,6 +1823,7 @@
 		<text name="tc_yardBales_fill_SILAGE" text="kuilvoer" />
 		<text name="tc_yardBales_location" text="erf van %s" />
 		<text name="tc_silage_chip_mow" text="%d%% gemaaid" />
+		<text name="tc_silage_chip_chop" text="%d%% gehakseld" />
 		<text name="tc_silage_chip_fill" text="%d%% in de sleufsilo" />
 		<text name="tc_silage_chip_compact" text="%d%% aangereden" />
 		<text name="tc_silage_chip_blanket" text="Klaar om af te dekken" />
@@ -1830,12 +1834,14 @@
 		<text name="tc_silage_fillShare" text="%s (%d%%)" />
 		<text name="tc_silage_expectedLabel" text="Verwacht" />
 		<text name="tc_silage_mownLabel" text="Gemaaid" />
+		<text name="tc_silage_choppedLabel" text="Gehakseld" />
 		<text name="tc_silage_blanketedLabel" text="Afgedekt" />
 		<text name="tc_silage_blanketedYes" text="Ja" />
 		<text name="tc_silage_notBlanketed" text="Nog niet" />
 		<text name="tc_silage_compactionLabel" text="Verdichting" />
 		<text name="tc_silage_listField" text="%s &gt; %s" />
 		<text name="tc_silage_offerNote" text="Maai het gras, breng het in de sleufsilo van de boer, rij erover tot het helemaal verdicht is en dek het dan af. De klus is klaar zodra de silo met minstens de getoonde liters is afgedekt." />
+		<text name="tc_silage_chopOfferNote" text="Haksel het gewas met een hakselaar in een kipper die ernaast rijdt, kip het in de sleufsilo van de boer, rij erover tot het helemaal verdicht is en dek het dan af. De klus is klaar zodra de silo met minstens de getoonde liters is afgedekt." />
 		<text name="tc_yardBales_deliveryValue" text="Ongeveer %d balen van %s (%s)" />
 		<text name="tc_yardBales_deliveredSuffix" text=", %d%% in" />
 		<text name="tc_yardBales_detailOrder" text="Bestelling" />
@@ -2284,6 +2290,7 @@
 		<text name="tc_allocation_busy_lent" text="uitgeleend aan een boer" />
 		<text name="tc_allocation_busy_tipped" text="bij een gekantelde aanhanger" />
 		<text name="tc_equipment_missing_cutter" text="een maaidorser die %s kan oogsten" />
+		<text name="tc_equipment_missing_forageCutter" text="een hakselbek die %s kan hakselen" />
 		<text name="tc_equipment_missing_cutterMismatch" text="een maaidorser voor %s die op de maaidorser past" />
 		<text name="tc_equipment_missing_extraCutter" text="slechts één maaidorser (de andere deselecteren)" />
 		<text name="tc_equipment_missing_haulTractor" text="een tractor voor het vervoeren" />
@@ -2294,6 +2301,7 @@
 		<text name="tc_haulage_unloadLocked" text="Deze oogst is van de klant - deze is van de maaidorser verzameld en kan daarom niet worden gelost." />
 		<text name="tc_equipment_anyCrop" text="dit gewas" />
 		<text name="tc_equipment_missing_harvester" text="een oogstmachine" />
+		<text name="tc_equipment_missing_forageHarvester" text="een hakselaar" />
 		<text name="tc_equipment_missing_tractor" text="een tractor" />
 		<text name="tc_equipment_missing_carrier" text="waar het werktuig op gemonteerd wordt (kies de rotorkopeg waar de zaaimachine op gemonteerd wordt)" />
 		<text name="tc_equipment_missing_implement_cultivate" text="een cultivator" />
@@ -3095,7 +3103,7 @@
 		<text name="tc_help_offers_title" text="Werkaanbiedingen en de Inbox" />
 		<text name="tc_help_offers_1" text="Werkaanbiedingen komen binnen in de Inbox, met een melding. Elke aanbieding toont het veld, wat er moet gebeuren, wanneer het moet worden voltooid, de prijs en de klant. Aanbiedingen worden afgestemd op de machines die u bezit, en de lijst met benodigde apparatuur geeft aan of u elk type machine hebt. Oogsten komt vaker voor dan ander werk wanneer er gewassen moeten worden binnengehaald." />
 		<text name="tc_help_offers_2_title" text="Een bod beantwoorden" />
-		<text name="tc_help_offers_2" text="Kies Offerte om uw prijs te bieden (zie Prijzen en offertes), of wijs het af. Een klus met een vaste prijs wordt aangenomen zoals hij is. Een aanbod laten verlopen of afwijzen schaadt uw relatie met die klant." />
+		<text name="tc_help_offers_2" text="Kies Offerte om uw prijs te bieden (zie Prijzen en offertes), of wijs het af. Een klus met een vaste prijs wordt aangenomen zoals hij is. Een aanbod laten verlopen schaadt uw relatie met die klant. Een aanbod afwijzen schaadt de relatie alleen als die Goed of Uitstekend is. Alleen werk waarvoor u de machines hebt telt mee: leveringen, tanken, opruimen en bermen maaien nooit." />
 		<text name="tc_help_offers_4_title" text="Vooraf geboekt" />
 		<text name="tc_help_offers_4" text="Sommige aanbiedingen zijn voor gewassen die nog niet klaar zijn, zoals een oogst. Ze geven de startdatum van het werk aan en kunnen niet eerder worden toegewezen." />
 		<text name="tc_help_offers_5_title" text="Berichten" />
@@ -3133,6 +3141,7 @@
 		<text name="tc_help_jobTypes_5" text="In de rij 'Bemanning' van de aanbieding staat of een werknemer het kan doen, of er twee nodig zijn, of dat je het alleen kunt doen. Voor herbicidenwerk is een werknemer met een spuitcertificaat nodig." />
 		<text name="tc_help_jobTypes_6_title" text="Kuilvoer" />
 		<text name="tc_help_jobTypes_6" text="Een boer met een lege sleufsilo op zijn erf wil misschien een grasperceel ingekuild hebben. Maai het perceel, breng het gras (vers of voorgedroogd) in de silo, rij erover tot het helemaal verdicht is en dek het dan af. Alleen jij kunt het aannemen, maar je kunt delen aan je personeel overlaten met Courseplay of AutoDrive. Zolang de klus loopt mag je in die silo kippen, schuiven en scheppen, maar nergens anders op het erf. De klusdetails tonen hoeveel erin moet: ongeveer negen tiende van wat het perceel oplevert. De klus is klaar zodra de silo met zoveel erin is afgedekt. Dek je hem met te weinig af of mis je de deadline, dan mislukt de klus en ruimt de boer de silo leeg. Zodra het kuilvoer is uitgebroeid, voert de boer het op en is de silo weer vrij." />
+		<text name="tc_help_jobTypes_7" text="Ook maïs kan de silo in, zolang hij nog groen is. Neem een hakselaar mee, een bek die maïs hakselt, kippers om ernaast te rijden en iets zwaars om mee te verdichten. Het wordt aangeboden vanaf het moment dat het gewas hakselrijp is tot het rijp is voor de oogst, wanneer dat op jouw kaart ook is, en alleen waar in de silo van de boer alles past wat het perceel oplevert. Een hectare levert veel meer op dan gras, dus plan het transport. Levert het perceel minder op dan verwacht, dan daalt de benodigde hoeveelheid zodra alles gehakseld is. De rest is hetzelfde als bij gras." />
 		<text name="tc_help_planning_title" text="Het tabblad 'Taken'" />
 		<text name="tc_help_planning_1" text="Op het tabblad 'Taken' staat alles wat je hebt aangenomen. 'Nu klaar' toont werk dat vandaag kan worden gedaan, met de eerstvolgende deadline bovenaan. 'Aankomend' toont werk dat nog niet klaar is, zoals een oogst, met de datum waarop het kan beginnen." />
 		<text name="tc_help_planning_2_title" text="Taakdetails" />
@@ -3387,7 +3396,7 @@
 		<text name="tc_help_relationships_title" text="Relaties" />
 		<text name="tc_help_relationships_1" text="De relatie van elke boer met u is hun eigen kijk, op basis van uw zaken met hen: Uitstekend, Goed, Neutraal, Slecht of Ruzie. Het bepaalt hoe vaak ze u werk aanbieden en wat ze verwachten te betalen." />
 		<text name="tc_help_relationships_2_title" text="Wat het in beweging zet" />
-		<text name="tc_help_relationships_2" text="Goed werk bouwt het op, slecht werk ondermijnt het. Mislukte klussen, afgewezen of genegeerde aanbiedingen, offertes ver boven wat ze verwachtten en het innen van hun schulden kosten u, en een koopje maakt ze blij. Een paar maanden zonder zaken en het zakt terug naar neutraal." />
+		<text name="tc_help_relationships_2" text="Goed werk bouwt het op, slecht werk ondermijnt het. Mislukte klussen, genegeerde aanbiedingen, offertes ver boven wat ze verwachtten en het innen van hun schulden kosten u, en een koopje maakt ze blij. Een paar maanden zonder zaken en het zakt terug naar neutraal. Een aanbod afwijzen schaadt de relatie alleen als die Goed of Uitstekend is. Alleen werk waarvoor u de machines hebt telt mee: leveringen, tanken, opruimen en bermen maaien nooit." />
 		<text name="tc_help_relationships_3_title" text="Ruzie maken" />
 		<text name="tc_help_relationships_3" text="Een boer die ruzie met je heeft, biedt niets aan totdat het weer goed is, een beetje elke maand. Ze vertellen het ook aan de buren: de buren denken minder van je, en dat geldt ook voor de handel." />
 		<text name="tc_help_relationships_4_title" text="Klachten" />
@@ -3557,7 +3566,7 @@
 		<text name="tc_help_clearing_4_title" text="Joyriders" />
 		<text name="tc_help_clearing_4" text="Joyriders vernielen een grasveld. Op een boerenveld krijg je aangeboden om te ploegen en word je mogelijk gevraagd om het weer in te zaaien. Op je eigen veld heb je gewoon pech." />
 		<text name="tc_help_clearing_5_title" text="Afwijzen" />
-		<text name="tc_help_clearing_5" text="De gemeente en de boeren onthouden het als je dit soort werk afwijst." />
+		<text name="tc_help_clearing_5" text="Werk van de gemeente afwijzen kost u reputatie." />
 		<text name="tc_help_clearing_6_title" text="Bermen maaien" />
 		<text name="tc_help_clearing_6" text="Elke mei en oktober biedt de gemeente het maaien van de bermen langs een aantal van haar wegen aan. In multiplayer krijgt elk bedrijf het aangeboden, en wie het eerst accepteert krijgt de klus. Elk stuk staat op je kaart langs zijn weg en wordt groen zodra het gemaaid is. Maai het zelf, met elke maaier, voor het eind van de maand; je wordt per meter weg betaald. Het maaisel hoef je niet op te halen: het wordt opgeruimd zodra de klus klaar is. Bij een stuk kan een lijn op de grond laten zien waar je maaier langs moet: zet hem aan in Instellingen of met Rechter Ctrl+G." />
 		<text name="tc_help_news_title" text="Klachten, protesten en goed nieuws" />

@@ -320,8 +320,8 @@ local function harvestField(world, fieldState)
     }
 end
 
-local function scanHarvest(world)
-    local job = addJob(world, "harvest")
+local function scanHarvest(world, jobType)
+    local job = addJob(world, jobType or "harvest")
     job.fruitTypeName = "FEEDCORN"
     TCJobProgress.update(TCJobProgress.POLL_INTERVAL_MS)
     for _ = 1, 80 do
@@ -340,6 +340,22 @@ test("a harvest at the crop's cut state still counts as done", function()
     local world = setup()
     harvestField(world, FEEDCORN_CUT)
     assertNear(scanHarvest(world).completionPercentage, 100, 1e-9)
+end)
+
+-- 275: green maize goes to a stubble of its own, ripe maize to the harvest's.
+test("a chopped crop's field counts as done over either stubble", function()
+    for _, state in ipairs({ FEEDCORN_CUT, FEEDCORN_HARVESTED }) do
+        local world = setup()
+        local fraction
+        TheContractorSilage = { getCompletion = function(_, fieldFraction)
+            fraction = fieldFraction
+            return fieldFraction
+        end }
+        harvestField(world, state)
+        scanHarvest(world, "maizeSilage")
+        assertNear(fraction, 1, 1e-9)
+        TheContractorSilage = nil
+    end
 end)
 
 test("a crop still standing isn't counted as harvested", function()

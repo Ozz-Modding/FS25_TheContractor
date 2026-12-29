@@ -135,7 +135,9 @@
 		<text name="tc_inbox_equipmentStatusBusy" text="Ocupado" />
 		<text name="tc_inbox_equipmentStatusMissing" text="Faltante" />
 		<text name="tc_equipment_need_cutter" text="Cabezal o cosechadora para %s" />
+		<text name="tc_equipment_need_forageCutter" text="Cabezal de picadora para %s" />
 		<text name="tc_equipment_need_harvester" text="Cosechadora" />
+		<text name="tc_equipment_need_forageHarvester" text="Picadora de forraje" />
 		<text name="tc_equipment_need_cutterMismatch" text="Cabezal para %s que se adapta a la cosechadora" />
 		<text name="tc_equipment_need_tractor" text="Tractor" />
 		<text name="tc_equipment_need_seedTank" text="Tanque de semillas (la sembradora no tiene tolva propia)" />
@@ -455,6 +457,7 @@
 		<text name="tc_jobType_roll" text="Pasar el rodillo" />
 		<text name="tc_jobType_mulch" text="Triturar" />
 		<text name="tc_jobType_silage" text="Ensilado" />
+		<text name="tc_jobType_maizeSilage" text="Ensilado de maíz" />
 		<text name="tc_inbox_empty" text="No hay nada en tu bandeja de entrada ahora mismo; vuelve a consultar más tarde o compra publicidad para recibir más mensajes." />
 		<text name="tc_inbox_columnType" text="Tipo" />
 		<text name="tc_inbox_columnMessage" text="Mensaje" />
@@ -1820,6 +1823,7 @@
 		<text name="tc_yardBales_fill_SILAGE" text="ensilado" />
 		<text name="tc_yardBales_location" text="patio de %s" />
 		<text name="tc_silage_chip_mow" text="%d%% segado" />
+		<text name="tc_silage_chip_chop" text="%d%% picado" />
 		<text name="tc_silage_chip_fill" text="%d%% en el silo" />
 		<text name="tc_silage_chip_compact" text="%d%% compactado" />
 		<text name="tc_silage_chip_blanket" text="Listo para cubrir" />
@@ -1830,12 +1834,14 @@
 		<text name="tc_silage_fillShare" text="%s (%d%%)" />
 		<text name="tc_silage_expectedLabel" text="Previsto" />
 		<text name="tc_silage_mownLabel" text="Segado" />
+		<text name="tc_silage_choppedLabel" text="Picado" />
 		<text name="tc_silage_blanketedLabel" text="Cubierto" />
 		<text name="tc_silage_blanketedYes" text="Sí" />
 		<text name="tc_silage_notBlanketed" text="Todavía no" />
 		<text name="tc_silage_compactionLabel" text="Compactación" />
 		<text name="tc_silage_listField" text="%s &gt; %s" />
 		<text name="tc_silage_offerNote" text="Siega la hierba, métela en el silo del agricultor, pásale por encima hasta que esté compactada del todo y luego cúbrela. Está hecho cuando el silo queda cubierto con al menos los litros indicados." />
+		<text name="tc_silage_chopOfferNote" text="Pica el cultivo con una picadora de forraje en un remolque que vaya al lado, descárgalo en el silo del agricultor, pásale por encima hasta que esté compactado del todo y luego cúbrelo. Está hecho cuando el silo queda cubierto con al menos los litros indicados." />
 		<text name="tc_yardBales_deliveryValue" text="Aproximadamente %d pacas de %s (%s)" />
 		<text name="tc_yardBales_deliveredSuffix" text=", %d%% en" />
 		<text name="tc_yardBales_detailOrder" text="Pedido" />
@@ -2284,6 +2290,7 @@
 		<text name="tc_allocation_busy_lent" text="prestado a un agricultor" />
 		<text name="tc_allocation_busy_tipped" text="junto a un remolque volcado" />
 		<text name="tc_equipment_missing_cutter" text="Un cabezal o cosechadora que puede cosechar %s" />
+		<text name="tc_equipment_missing_forageCutter" text="un cabezal de picadora que pueda picar %s" />
 		<text name="tc_equipment_missing_cutterMismatch" text="Un cabezal para %s que se adapta a la cosechadora" />
 		<text name="tc_equipment_missing_extraCutter" text="Solo un cabezal (deseleccione los demás)" />
 		<text name="tc_equipment_missing_haulTractor" text="Un tractor para transporte" />
@@ -2294,6 +2301,7 @@
 		<text name="tc_haulage_unloadLocked" text="Esta cosecha pertenece al cliente; se recoge de la cosechadora, por lo que no se puede descargar." />
 		<text name="tc_equipment_anyCrop" text="este cultivo" />
 		<text name="tc_equipment_missing_harvester" text="una cosechadora" />
+		<text name="tc_equipment_missing_forageHarvester" text="una picadora de forraje" />
 		<text name="tc_equipment_missing_tractor" text="un tractor" />
 		<text name="tc_equipment_missing_carrier" text="Donde se monta el implemento (seleccione la grada rotativa; también se monta su sembradora)." />
 		<text name="tc_equipment_missing_implement_cultivate" text="un cultivador" />
@@ -3095,7 +3103,7 @@
 		<text name="tc_help_offers_title" text="Ofertas de trabajo y la bandeja de entrada" />
 		<text name="tc_help_offers_1" text="Las ofertas de trabajo llegan a la Bandeja de entrada con una notificación. Cada una muestra el campo, la tarea a realizar, la fecha de entrega, el precio y el cliente. Las ofertas se comparan con las máquinas que posees, y la lista de Equipo necesario indica si dispones de cada uno. La cosecha aparece con más frecuencia que otros trabajos cuando hay cultivos que recolectar." />
 		<text name="tc_help_offers_2_title" text="Responder a una oferta" />
-		<text name="tc_help_offers_2" text="Elige Presupuestar para ofrecer tu precio (ver Precios y presupuestos) o recházala. Un trabajo de precio fijo se acepta tal cual. Dejar que una oferta caduque, o rechazarla, desgasta tu relación con ese cliente." />
+		<text name="tc_help_offers_2" text="Elige Presupuestar para ofrecer tu precio (ver Precios y presupuestos) o recházala. Un trabajo de precio fijo se acepta tal cual. Dejar que una oferta caduque desgasta tu relación con ese cliente. Rechazar una oferta solo daña la relación si es Bueno o Excelente. Solo cuenta el trabajo para el que tienes el equipo: las entregas, los repostajes, la limpieza y la siega de cunetas nunca cuentan." />
 		<text name="tc_help_offers_4_title" text="Reservas anticipadas" />
 		<text name="tc_help_offers_4" text="Algunas ofertas son para cultivos que aún no están listos, como la cosecha. Indican el día en que puede comenzar el trabajo y no se puede asignar antes de esa fecha." />
 		<text name="tc_help_offers_5_title" text="Mensajes" />
@@ -3133,6 +3141,7 @@
 		<text name="tc_help_jobTypes_5" text="La fila &quot;Equipo&quot; de la oferta indica si un trabajador puede realizar la tarea, si se necesitan dos o si la realiza usted solo. Para el trabajo con herbicidas se requiere un trabajador con certificado de fumigación." />
 		<text name="tc_help_jobTypes_6_title" text="Ensilado" />
 		<text name="tc_help_jobTypes_6" text="Un agricultor con un silo de trinchera vacío en su patio puede querer que le llenes con un campo de hierba. Siega el campo, mete la hierba en el silo (fresca o presecada), pásale por encima hasta que esté compactada del todo y luego cúbrela. Solo tú puedes aceptarlo, aunque puedes dejar partes a tus empleados con Courseplay o AutoDrive. Mientras dure el trabajo puedes descargar, empujar y palear en ese silo, pero en ningún otro sitio del patio. Los detalles del trabajo muestran cuánto tiene que entrar: unas nueve décimas partes de lo que da el campo. Está hecho cuando el silo queda cubierto con esa cantidad dentro. Si lo cubres con menos o se pasa el plazo, el trabajo fracasa y el agricultor vacía el silo. Cuando ha fermentado, el agricultor lo da de comer al ganado y el silo vuelve a quedar libre." />
+		<text name="tc_help_jobTypes_7" text="El maíz también puede ir al silo mientras sigue verde. Lleva una picadora de forraje, un cabezal que pique maíz, remolques que vayan al lado y algo pesado para compactar. Se ofrece desde que el cultivo está listo para picar hasta que madura para la cosecha, sea cuando sea en tu mapa, y solo donde el silo del agricultor puede con todo lo que da el campo. Una hectárea da mucho más que la hierba, así que planifica el acarreo. Si el campo da menos de lo esperado, la cantidad necesaria baja cuando esté todo picado. Lo demás es igual que con la hierba." />
 		<text name="tc_help_planning_title" text="La pestaña &quot;Trabajos&quot;" />
 		<text name="tc_help_planning_1" text="La pestaña &quot;Trabajos&quot; muestra todos los trabajos que ha aceptado. &quot;Listo ahora&quot; muestra los trabajos que se pueden realizar hoy, ordenados por fecha de inicio. &quot;Próximos&quot; muestra los trabajos que aún no están listos, como la cosecha, ordenados por fecha de inicio." />
 		<text name="tc_help_planning_2_title" text="Detalles del trabajo" />
@@ -3387,7 +3396,7 @@
 		<text name="tc_help_relationships_title" text="Relaciones" />
 		<text name="tc_help_relationships_1" text="La relación de cada agricultor contigo es su propia opinión, según tus tratos con él: Excelente, Bueno, Regular, Malo o Disfuncional. Decide con qué frecuencia te ofrece trabajo y cuánto espera pagar." />
 		<text name="tc_help_relationships_2_title" text="¿Qué la afecta?" />
-		<text name="tc_help_relationships_2" text="El buen trabajo la construye y el malo la desgasta. Los trabajos fallidos, las ofertas rechazadas o ignoradas, los presupuestos muy por encima de lo esperado y reclamar sus deudas te cuestan, y una ganga les agrada. Pasa unos meses sin tratos y empieza a volver a neutral." />
+		<text name="tc_help_relationships_2" text="El buen trabajo la construye y el malo la desgasta. Los trabajos fallidos, las ofertas ignoradas, los presupuestos muy por encima de lo esperado y reclamar sus deudas te cuestan, y una ganga les agrada. Pasa unos meses sin tratos y empieza a volver a neutral. Rechazar una oferta solo daña la relación si es Bueno o Excelente. Solo cuenta el trabajo para el que tienes el equipo: las entregas, los repostajes, la limpieza y la siega de cunetas nunca cuentan." />
 		<text name="tc_help_relationships_3_title" text="Deterioro" />
 		<text name="tc_help_relationships_3" text="Un granjero que se ha enemistado contigo no te ofrece nada hasta que se reconcilien, un poco cada mes. También se lo comenta a los vecinos: quienes están cerca te tienen en peor estima, y el comercio se resiente." />
 		<text name="tc_help_relationships_4_title" text="Quejas" />
@@ -3557,7 +3566,7 @@
 		<text name="tc_help_clearing_4_title" text="Conductores imprudentes" />
 		<text name="tc_help_clearing_4" text="Conductores imprudentes destrozan un campo de hierba. En el campo de un agricultor, te ofrecen ararlo y luego te pueden pedir que lo sembres de nuevo. En tu propio campo, simplemente es mala suerte." />
 		<text name="tc_help_clearing_5_title" text="Rechazarlo" />
-		<text name="tc_help_clearing_5" text="El ayuntamiento y los agricultores recuerdan cuando rechazas este tipo de trabajo." />
+		<text name="tc_help_clearing_5" text="Rechazar trabajo del ayuntamiento te cuesta reputación." />
 		<text name="tc_help_clearing_6_title" text="Siega de cunetas" />
 		<text name="tc_help_clearing_6" text="Cada mayo y cada octubre, el ayuntamiento ofrece la siega de las cunetas de algunas de sus carreteras. En multijugador se ofrece a todas las empresas, y la primera en aceptar se queda con el trabajo. Cada tramo aparece en tu mapa a lo largo de su carretera y se vuelve verde una vez segado. Siégalo tú mismo, con cualquier segadora, antes de fin de mes; se paga por metro de carretera. No hace falta recoger la hierba cortada: se retira cuando el trabajo está terminado. Cerca de un tramo, una línea en el suelo puede mostrar por dónde pasar la segadora: actívala en Ajustes o con Ctrl derecha+G." />
 		<text name="tc_help_news_title" text="Quejas, protestas y buenas noticias" />

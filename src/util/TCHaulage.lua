@@ -1198,6 +1198,10 @@ if Combine ~= nil and Combine.addCutterArea ~= nil and not Combine.tcHarvestCoun
         function(vehicle, superFunc, area, liters, inputFruitType, outputFillType, ...)
             local applied = superFunc(vehicle, area, liters, inputFruitType, outputFillType, ...)
             TCHaulage.onHarvested(vehicle, applied, outputFillType)
+            -- 275: a crop chopped for a farmer's bunker, counted likewise.
+            if TheContractorSilage ~= nil then
+                TheContractorSilage.onChopped(vehicle, applied, outputFillType)
+            end
             return applied
         end)
     Combine.tcHarvestCountInstalled = true

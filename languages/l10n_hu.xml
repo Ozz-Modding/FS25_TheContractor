@@ -135,7 +135,9 @@
 		<text name="tc_inbox_equipmentStatusBusy" text="Elfoglalt" />
 		<text name="tc_inbox_equipmentStatusMissing" text="Hiányzik" />
 		<text name="tc_equipment_need_cutter" text="Vágóasztal vagy betakarító a %s-hoz" />
+		<text name="tc_equipment_need_forageCutter" text="Szecskázó adapter ehhez: %s" />
 		<text name="tc_equipment_need_harvester" text="Betakarító" />
+		<text name="tc_equipment_need_forageHarvester" text="Járvaszecskázó" />
 		<text name="tc_equipment_need_cutterMismatch" text="Vágóasztal a %s-hoz, amely illeszkedik a betakarítóhoz" />
 		<text name="tc_equipment_need_tractor" text="Traktor" />
 		<text name="tc_equipment_need_seedTank" text="Vetőmagtartály (a vetőgépnek nincs saját tartálya)" />
@@ -455,6 +457,7 @@
 		<text name="tc_jobType_roll" text="Hengerezés" />
 		<text name="tc_jobType_mulch" text="Szárzúzás" />
 		<text name="tc_jobType_silage" text="Szilázs" />
+		<text name="tc_jobType_maizeSilage" text="Kukoricaszilázs" />
 		<text name="tc_inbox_empty" text="Jelenleg nincs semmi a postaládájában - nézzen vissza később, vagy vásároljon hirdetést, hogy több üzenetet hozzon." />
 		<text name="tc_inbox_columnType" text="Típus" />
 		<text name="tc_inbox_columnMessage" text="Üzenet" />
@@ -1820,6 +1823,7 @@
 		<text name="tc_yardBales_fill_SILAGE" text="siló" />
 		<text name="tc_yardBales_location" text="%s udvara" />
 		<text name="tc_silage_chip_mow" text="%d%% lekaszálva" />
+		<text name="tc_silage_chip_chop" text="%d%% felszecskázva" />
 		<text name="tc_silage_chip_fill" text="%d%% a silóban" />
 		<text name="tc_silage_chip_compact" text="%d%% tömörítve" />
 		<text name="tc_silage_chip_blanket" text="Letakarható" />
@@ -1830,12 +1834,14 @@
 		<text name="tc_silage_fillShare" text="%s (%d%%)" />
 		<text name="tc_silage_expectedLabel" text="Várható" />
 		<text name="tc_silage_mownLabel" text="Lekaszálva" />
+		<text name="tc_silage_choppedLabel" text="Felszecskázva" />
 		<text name="tc_silage_blanketedLabel" text="Letakarva" />
 		<text name="tc_silage_blanketedYes" text="Igen" />
 		<text name="tc_silage_notBlanketed" text="Még nem" />
 		<text name="tc_silage_compactionLabel" text="Tömörítés" />
 		<text name="tc_silage_listField" text="%s &gt; %s" />
 		<text name="tc_silage_offerNote" text="Kaszáld le a füvet, juttasd a gazda silójába, járd le, amíg teljesen tömör nem lesz, majd takard le. Akkor kész, amikor a silót legalább a jelzett literrel benne letakarták." />
+		<text name="tc_silage_chopOfferNote" text="Szecskázd fel a növényt egy járvaszecskázóval a mellette haladó pótkocsiba, ürítsd a gazda silójába, járd le, amíg teljesen tömör nem lesz, majd takard le. Akkor kész, amikor a silót legalább a jelzett literrel benne letakarták." />
 		<text name="tc_yardBales_deliveryValue" text="Körülbelül %d bála %s (%s)" />
 		<text name="tc_yardBales_deliveredSuffix" text=", %d%% a" />
 		<text name="tc_yardBales_detailOrder" text="Rendelés" />
@@ -2284,6 +2290,7 @@
 		<text name="tc_allocation_busy_lent" text="kölcsönadva egy gazdának" />
 		<text name="tc_allocation_busy_tipped" text="egy felborult pótkocsinál" />
 		<text name="tc_equipment_missing_cutter" text="egy betakarítható adapter vagy kombájn %s" />
+		<text name="tc_equipment_missing_forageCutter" text="egy szecskázó adapter, amely fel tudja szecskázni ezt: %s" />
 		<text name="tc_equipment_missing_cutterMismatch" text="egy betakarítóhoz illő adapter %s-hoz" />
 		<text name="tc_equipment_missing_extraCutter" text="csak egy adapter (a többit törölje a kijelölést)" />
 		<text name="tc_equipment_missing_haulTractor" text="egy vontató traktor" />
@@ -2294,6 +2301,7 @@
 		<text name="tc_haulage_unloadLocked" text="Ez a termény a vevőhöz tartozik - a kombájnból gyűjtik össze, így nem lehet kirakodni." />
 		<text name="tc_equipment_anyCrop" text="ez a növény" />
 		<text name="tc_equipment_missing_harvester" text="betakarítógép" />
+		<text name="tc_equipment_missing_forageHarvester" text="egy járvaszecskázó" />
 		<text name="tc_equipment_missing_tractor" text="traktor" />
 		<text name="tc_equipment_missing_carrier" text="mire van felszerelve a munkagép (válassza ki a forgóboronát, amire a vetőgép is megy)" />
 		<text name="tc_equipment_missing_implement_cultivate" text="kultivátor" />
@@ -3095,7 +3103,7 @@
 		<text name="tc_help_offers_title" text="Állásajánlatok és a Beérkezett üzenetek" />
 		<text name="tc_help_offers_1" text="Az állásajánlatok a Beérkezett üzenetek mappába érkeznek, értesítéssel együtt. Mindegyik mutatja a szántóföldet, a teendőket, a határidőt, az árat és az ügyfelet. Az ajánlatok a tulajdonodban lévő gépekhez vannak illesztve, és a Szükséges Felszerelések listája feljegyzi, hogy rendelkezel-e mindegyikkel. A betakarítás gyakrabban merül fel, mint más munkák, amíg van betakarítandó termés." />
 		<text name="tc_help_offers_2_title" text="Ajánlat megválaszolása" />
-		<text name="tc_help_offers_2" text="Válaszd az Árajánlatot, hogy megajánld az áradat (lásd Árak és árajánlatok), vagy utasítsd el. A rögzített árú munkát úgy fogadod el, ahogy van. Ha hagyod lejárni vagy elutasítod, romlik a kapcsolatod az ügyféllel." />
+		<text name="tc_help_offers_2" text="Válaszd az Árajánlatot, hogy megajánld az áradat (lásd Árak és árajánlatok), vagy utasítsd el. A rögzített árú munkát úgy fogadod el, ahogy van. Ha hagyod lejárni, romlik a kapcsolatod az ügyféllel. Egy ajánlat elutasítása csak akkor rontja a kapcsolatot, ha az Jó vagy Kiváló. Csak az a munka számít, amelyhez megvan a géped: a szállítás, a tankolás, a takarítás és az útszéli kaszálás sosem." />
 		<text name="tc_help_offers_4_title" text="Előre lefoglalva" />
 		<text name="tc_help_offers_4" text="Néhány ajánlat olyan terményre vonatkozik, amely még nem kész, például aratásra. Megjeleníti a munka megkezdésének napját, és addig nem lehet kiosztani." />
 		<text name="tc_help_offers_5_title" text="Üzenetek" />
@@ -3133,6 +3141,7 @@
 		<text name="tc_help_jobTypes_5" text="Az ajánlat Személyzet sora mutatja, hogy egy munkás el tudja-e végezni, hogy két ember kell hozzá, vagy csak a tiéd. A gyomirtó munkához permetezési engedéllyel rendelkező munkásra van szükség." />
 		<text name="tc_help_jobTypes_6_title" text="Szilázs" />
 		<text name="tc_help_jobTypes_6" text="Ha egy gazdának üres falközi siló áll az udvarán, előfordulhat, hogy egy füves táblát szeretne betárolni. Kaszáld le a táblát, juttasd a füvet a silóba (frissen vagy fonnyasztva), járd le, amíg teljesen tömör nem lesz, majd takard le. Csak te vállalhatod el, de részeit a Courseplay vagy az AutoDrive segítségével átadhatod a dolgozóidnak. A munka alatt abban a silóban üríthetsz, tolhatsz és lapátolhatsz, máshol az udvaron nem. A munka részletei mutatják, mennyinek kell bekerülnie: nagyjából annak kilenctizede, amit a tábla ad. Akkor kész, amikor a silót ennyivel benne letakarták. Ha kevesebbel takarod le, vagy lejár a határidő, a munka meghiúsul, és a gazda kiüríti a silót. Ha kierjedt, a gazda feletteti, és a siló újra szabad." />
+		<text name="tc_help_jobTypes_7" text="A kukorica is mehet a silóba, amíg még zöld. Hozz egy járvaszecskázót, egy kukoricát szecskázó adaptert, mellette haladó pótkocsikat és valami nehezet a tömörítéshez. Attól kezdve kínálják, hogy a növény szecskázásra kész, egészen addig, amíg be nem érik aratásra, bármikor is legyen ez a térképeden, és csak ott, ahol a gazda silójába belefér minden, amit a tábla ad. Egy hektár sokkal többet ad, mint a fű, ezért tervezd meg a hordást. Ha a tábla a vártnál kevesebbet ad, a szükséges mennyiség csökken, amint mindent felszecskáztál. Minden más ugyanaz, mint a fűnél." />
 		<text name="tc_help_planning_title" text="A Munkák fül" />
 		<text name="tc_help_planning_1" text="A Munkák fül mindent felsorol, amit elvállalt. A Kész most a ma elvégezhető munkákat mutatja, a leghamarabb esedékeseket előre. A Közelgőben lévőket mutatja, amelyek még nem készek, például egy betakarítás, a kezdés napjáig." />
 		<text name="tc_help_planning_2_title" text="Munka részletei" />
@@ -3387,7 +3396,7 @@
 		<text name="tc_help_relationships_title" text="Kapcsolatok" />
 		<text name="tc_help_relationships_1" text="Minden gazda kapcsolata veled a saját nézőpontja a közös ügyleteitek alapján: Kiváló, Jó, Semleges, Gyenge vagy Össze vagyok zavarodva. Ez dönti el, milyen gyakran ajánl neked munkát, és mennyit vár fizetni." />
 		<text name="tc_help_relationships_2_title" text="Mi mozdítja el?" />
-		<text name="tc_help_relationships_2" text="A jó munka építi, a rossz rombolja. A félresikerült munkák, elutasított vagy figyelmen kívül hagyott ajánlatok, a várakozásuknál jóval magasabb árak és a tartozásaik behajtása mind sokba kerülnek, az olcsó ár viszont örömet szerez. Néhány hónap üzlet nélkül, és visszafelé sodródik semlegesre." />
+		<text name="tc_help_relationships_2" text="A jó munka építi, a rossz rombolja. A félresikerült munkák, figyelmen kívül hagyott ajánlatok, a várakozásuknál jóval magasabb árak és a tartozásaik behajtása mind sokba kerülnek, az olcsó ár viszont örömet szerez. Néhány hónap üzlet nélkül, és visszafelé sodródik semlegesre. Egy ajánlat elutasítása csak akkor rontja a kapcsolatot, ha az Jó vagy Kiváló. Csak az a munka számít, amelyhez megvan a géped: a szállítás, a tankolás, a takarítás és az útszéli kaszálás sosem." />
 		<text name="tc_help_relationships_3_title" text="Összevesznek" />
 		<text name="tc_help_relationships_3" text="Egy farmer, aki összeveszett veled, nem ajánl fel semmit, amíg a helyzet helyre nem áll, havonta egy kicsit. A szomszédoknak is ezt mondják: a közelben élők kevesebbre becsülnek téged, és a kereskedelem is." />
 		<text name="tc_help_relationships_4_title" text="Panaszok" />
@@ -3557,7 +3566,7 @@
 		<text name="tc_help_clearing_4_title" text="Joyriderek" />
 		<text name="tc_help_clearing_4" text="A joyriderek feltépnek egy füves területet. Egy gazda földjén felajánlják a szántást, majd megkérhetnek, hogy vesse vissza fűvé. A saját földeden ez csak balszerencse." />
 		<text name="tc_help_clearing_5_title" text="Elutasítás" />
-		<text name="tc_help_clearing_5" text="A tanács és a gazdák emlékeznek, amikor elutasítod az ilyen jellegű munkát." />
+		<text name="tc_help_clearing_5" text="Az önkormányzati munka elutasítása rontja a hírnevedet." />
 		<text name="tc_help_clearing_6_title" text="Útpadka-kaszálás" />
 		<text name="tc_help_clearing_6" text="Minden májusban és októberben a tanács felajánlja néhány útja mentén az útpadkák kaszálását. Többjátékos módban minden cég megkapja az ajánlatot, és aki elsőként elfogadja, azé a munka. Minden szakasz az útja mentén látszik a térképeden, és lekaszálás után zöldre vált. Kaszáld le magad, bármilyen kaszával, a hónap végéig; az út méterei után fizetnek. A levágott füvet nem kell összeszedned: a munka végeztével elszállítják. Egy szakasz közelében a talajon egy vonal mutathatja, merre vezesd a kaszát: kapcsold be a Beállításokban vagy a jobb Ctrl+G-vel." />
 		<text name="tc_help_news_title" text="Panaszok, tiltakozások és jó hírek" />

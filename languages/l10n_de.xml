@@ -135,7 +135,9 @@
 		<text name="tc_inbox_equipmentStatusBusy" text="Im Einsatz" />
 		<text name="tc_inbox_equipmentStatusMissing" text="Fehlt" />
 		<text name="tc_equipment_need_cutter" text="Schneidwerk oder Erntemaschine für %s" />
+		<text name="tc_equipment_need_forageCutter" text="Häckslervorsatz für %s" />
 		<text name="tc_equipment_need_harvester" text="Erntemaschine" />
+		<text name="tc_equipment_need_forageHarvester" text="Feldhäcksler" />
 		<text name="tc_equipment_need_cutterMismatch" text="Passendes Schneidwerk für %s" />
 		<text name="tc_equipment_need_tractor" text="Traktor" />
 		<text name="tc_equipment_need_seedTank" text="Saatguttank (die Sämaschine besitzt keinen eigenen Behälter)" />
@@ -455,6 +457,7 @@
 		<text name="tc_jobType_roll" text="Walzen" />
 		<text name="tc_jobType_mulch" text="Mulchen" />
 		<text name="tc_jobType_silage" text="Silage" />
+		<text name="tc_jobType_maizeSilage" text="Maissilage" />
 		<text name="tc_inbox_empty" text="Dein Posteingang ist leer. Schau später wieder vorbei oder schalte Werbung, um mehr Anfragen zu erhalten." />
 		<text name="tc_inbox_columnType" text="Art" />
 		<text name="tc_inbox_columnMessage" text="Nachricht" />
@@ -1820,6 +1823,7 @@
 		<text name="tc_yardBales_fill_SILAGE" text="Silage" />
 		<text name="tc_yardBales_location" text="Hof von %s" />
 		<text name="tc_silage_chip_mow" text="%d%% gemäht" />
+		<text name="tc_silage_chip_chop" text="%d%% gehäckselt" />
 		<text name="tc_silage_chip_fill" text="%d%% im Fahrsilo" />
 		<text name="tc_silage_chip_compact" text="%d%% verdichtet" />
 		<text name="tc_silage_chip_blanket" text="Bereit zum Abdecken" />
@@ -1830,12 +1834,14 @@
 		<text name="tc_silage_fillShare" text="%s (%d%%)" />
 		<text name="tc_silage_expectedLabel" text="Erwartet" />
 		<text name="tc_silage_mownLabel" text="Gemäht" />
+		<text name="tc_silage_choppedLabel" text="Gehäckselt" />
 		<text name="tc_silage_blanketedLabel" text="Abgedeckt" />
 		<text name="tc_silage_blanketedYes" text="Ja" />
 		<text name="tc_silage_notBlanketed" text="Noch nicht" />
 		<text name="tc_silage_compactionLabel" text="Verdichtung" />
 		<text name="tc_silage_listField" text="%s &gt; %s" />
 		<text name="tc_silage_offerNote" text="Mähe das Gras, bring es ins Fahrsilo des Landwirts, walze es, bis es vollständig verdichtet ist, und decke es dann ab. Erledigt ist der Auftrag, sobald das Silo mit mindestens den angezeigten Litern abgedeckt ist." />
+		<text name="tc_silage_chopOfferNote" text="Häcksle die Frucht mit einem Feldhäcksler in einen nebenherfahrenden Anhänger, kippe sie ins Fahrsilo des Landwirts, walze sie, bis sie vollständig verdichtet ist, und decke sie dann ab. Erledigt ist der Auftrag, sobald das Silo mit mindestens den angezeigten Litern abgedeckt ist." />
 		<text name="tc_yardBales_deliveryValue" text="Etwa %d Ballen %s (%s)" />
 		<text name="tc_yardBales_deliveredSuffix" text=", %d%% eingetroffen" />
 		<text name="tc_yardBales_detailOrder" text="Bestellung" />
@@ -2284,6 +2290,7 @@
 		<text name="tc_allocation_busy_lent" text="an einen Landwirt verliehen" />
 		<text name="tc_allocation_busy_tipped" text="bei einem umgekippten Anhänger" />
 		<text name="tc_equipment_missing_cutter" text="ein Schneidwerk oder eine Erntemaschine für %s" />
+		<text name="tc_equipment_missing_forageCutter" text="ein Häckslervorsatz, der %s häckseln kann" />
 		<text name="tc_equipment_missing_cutterMismatch" text="ein passendes Schneidwerk für %s" />
 		<text name="tc_equipment_missing_extraCutter" text="nur ein Schneidwerk (weitere abwählen)" />
 		<text name="tc_equipment_missing_haulTractor" text="ein Transporttraktor" />
@@ -2294,6 +2301,7 @@
 		<text name="tc_haulage_unloadLocked" text="Dieses Erntegut gehört dem Kunden und wird aus dem Drescher abgeholt. Manuelles Abtanken ist gesperrt." />
 		<text name="tc_equipment_anyCrop" text="diese Fruchtart" />
 		<text name="tc_equipment_missing_harvester" text="eine Erntemaschine" />
+		<text name="tc_equipment_missing_forageHarvester" text="ein Feldhäcksler" />
 		<text name="tc_equipment_missing_tractor" text="ein Traktor" />
 		<text name="tc_equipment_missing_carrier" text="das Trägergerät (bei einer Aufbausämaschine auch die zugehörige Kreiselegge auswählen)" />
 		<text name="tc_equipment_missing_implement_cultivate" text="ein Grubber" />
@@ -3095,7 +3103,7 @@
 		<text name="tc_help_offers_title" text="Auftragsangebote und Posteingang" />
 		<text name="tc_help_offers_1" text="Neue Angebote landen mit einer Benachrichtigung im Posteingang. Du siehst Feld, Arbeit, Frist, Preis und Auftraggeber. Die Angebote richten sich nach deinem Maschinenpark. In der Geräteliste steht, was du besitzt. Während der Erntezeit kommen öfter Ernteaufträge als andere Arbeiten." />
 		<text name="tc_help_offers_2_title" text="Auf ein Angebot antworten" />
-		<text name="tc_help_offers_2" text="Wählen Sie Angebot, um Ihren Preis zu bieten (siehe Preise und Angebote), oder lehnen Sie es ab. Ein Auftrag mit festem Preis wird so angenommen, wie er ist. Ein Angebot verfallen zu lassen oder abzulehnen, schadet Ihrem Verhältnis zu diesem Kunden." />
+		<text name="tc_help_offers_2" text="Wählen Sie Angebot, um Ihren Preis zu bieten (siehe Preise und Angebote), oder lehnen Sie es ab. Ein Auftrag mit festem Preis wird so angenommen, wie er ist. Ein Angebot verfallen zu lassen, schadet Ihrem Verhältnis zu diesem Kunden. Ein Angebot abzulehnen, schadet dem Verhältnis nur, wenn es Gut oder Hervorragend ist. Es zählen nur Arbeiten, für die Sie die Maschinen haben: Lieferungen, Betankungen, Aufräumarbeiten und das Mähen von Straßenrändern nie." />
 		<text name="tc_help_offers_4_title" text="Im Voraus gebucht" />
 		<text name="tc_help_offers_4" text="Einige Arbeiten, etwa Ernten, können erst später beginnen. Das Angebot nennt den frühesten Starttag. Vorher ist keine Zuteilung möglich." />
 		<text name="tc_help_offers_5_title" text="Nachrichten" />
@@ -3133,6 +3141,7 @@
 		<text name="tc_help_jobTypes_5" text="Im Angebot steht unter „Team“, ob eine Arbeitskraft, zwei Personen oder du selbst benötigt werden. Für Herbizidarbeiten braucht das Personal einen Pflanzenschutznachweis." />
 		<text name="tc_help_jobTypes_6_title" text="Silage" />
 		<text name="tc_help_jobTypes_6" text="Ein Landwirt mit einem leeren Fahrsilo auf seinem Hof möchte vielleicht eine Grasfläche darin einlagern. Mähe die Fläche, bring das Gras (frisch oder angewelkt) ins Silo, walze es, bis es vollständig verdichtet ist, und decke es dann ab. Nur du kannst den Auftrag übernehmen, Teile davon kannst du aber mit Courseplay oder AutoDrive deinen Mitarbeitern überlassen. Während des Auftrags darfst du in diesem Silo abkippen, schieben und schaufeln, sonst nirgends auf dem Hof. Die Auftragsdetails zeigen, wie viel hinein muss: etwa neun Zehntel dessen, was die Fläche hergibt. Erledigt ist er, sobald das Silo mit so viel darin abgedeckt ist. Deckst du es mit zu wenig ab oder verpasst du die Frist, scheitert der Auftrag und der Landwirt räumt das Silo. Ist die Silage durchgegoren, verfüttert der Landwirt sie und das Silo ist wieder frei." />
+		<text name="tc_help_jobTypes_7" text="Auch Mais kann ins Silo, solange er noch grün ist. Bring einen Feldhäcksler, einen Vorsatz, der Mais häckselt, Anhänger zum Nebenherfahren und etwas Schweres zum Verdichten mit. Angeboten wird er, sobald die Frucht häckselreif ist und bis sie zur Ernte ausreift, wann immer das auf deiner Karte ist, und nur dort, wo das Silo des Landwirts den ganzen Ertrag der Fläche fasst. Ein Hektar bringt viel mehr als Gras, plane also die Abfuhr. Bringt die Fläche weniger als erwartet, sinkt die nötige Menge, sobald alles gehäckselt ist. Alles Weitere ist wie beim Gras." />
 		<text name="tc_help_planning_title" text="Der Reiter „Aufträge“" />
 		<text name="tc_help_planning_1" text="Hier stehen alle angenommenen Aufträge. „Jetzt ausführbar“ ist nach nächster Frist sortiert. „Anstehend“ zeigt noch nicht ausführbare Arbeiten, etwa Ernten, nach frühestem Beginn." />
 		<text name="tc_help_planning_2_title" text="Auftragsdetails" />
@@ -3387,7 +3396,7 @@
 		<text name="tc_help_relationships_title" text="Geschäftsbeziehungen" />
 		<text name="tc_help_relationships_1" text="Das Verhältnis jedes Landwirts zu Ihnen ist seine eigene Sicht, aus Ihren Geschäften mit ihm: Hervorragend, Gut, Neutral, Schlecht oder Zerrüttet. Es entscheidet, wie oft er Ihnen Arbeit anbietet und was er zu zahlen erwartet." />
 		<text name="tc_help_relationships_2_title" text="Einflussfaktoren" />
-		<text name="tc_help_relationships_2" text="Gute Arbeit baut es auf, schlechte Arbeit zehrt daran. Gescheiterte Aufträge, abgelehnte oder ignorierte Angebote, Preise weit über ihrer Erwartung und das Eintreiben ihrer Schulden kosten Sie, und ein Schnäppchen freut sie. Ein paar Monate ohne Geschäfte, und es driftet zurück zu neutral." />
+		<text name="tc_help_relationships_2" text="Gute Arbeit baut es auf, schlechte Arbeit zehrt daran. Gescheiterte Aufträge, ignorierte Angebote, Preise weit über ihrer Erwartung und das Eintreiben ihrer Schulden kosten Sie, und ein Schnäppchen freut sie. Ein paar Monate ohne Geschäfte, und es driftet zurück zu neutral. Ein Angebot abzulehnen, schadet dem Verhältnis nur, wenn es Gut oder Hervorragend ist. Es zählen nur Arbeiten, für die Sie die Maschinen haben: Lieferungen, Betankungen, Aufräumarbeiten und das Mähen von Straßenrändern nie." />
 		<text name="tc_help_relationships_3_title" text="Zerwürfnis" />
 		<text name="tc_help_relationships_3" text="Bei zerrütteter Beziehung bleiben Angebote aus. Das Verhältnis bessert sich jeden Monat etwas. Der Kunde erzählt den Nachbarn davon. Dein Ansehen in der Nachbarschaft und der Branche sinkt." />
 		<text name="tc_help_relationships_4_title" text="Beschwerden" />
@@ -3557,7 +3566,7 @@
 		<text name="tc_help_clearing_4_title" text="Illegale Spritztouren" />
 		<text name="tc_help_clearing_4" text="Wird die Grasnarbe eines Kunden zerfahren, bekommst du das Pflügen angeboten. Anschließend kann ein Auftrag zur Grasaussaat folgen. Auf deinem eigenen Feld trägst du den Schaden selbst." />
 		<text name="tc_help_clearing_5_title" text="Auftrag ablehnen" />
-		<text name="tc_help_clearing_5" text="Gemeinde und Landwirte merken sich Ablehnungen solcher Arbeiten." />
+		<text name="tc_help_clearing_5" text="Aufträge der Gemeinde abzulehnen, kostet Sie Ansehen." />
 		<text name="tc_help_clearing_6_title" text="Bankettmahd" />
 		<text name="tc_help_clearing_6" text="Jeden Mai und Oktober bietet die Gemeinde das Mähen der Bankette an einigen ihrer Straßen an. Im Mehrspieler wird es jeder Firma angeboten, und wer zuerst annimmt, bekommt den Auftrag. Jeder Abschnitt ist auf deiner Karte entlang seiner Straße eingezeichnet und wird grün, sobald er gemäht ist. Mähe ihn selbst, mit einem beliebigen Mähwerk, bis Monatsende; bezahlt wird pro Meter Straße. Das Schnittgut musst du nicht aufsammeln: Es wird weggeräumt, sobald der Auftrag erledigt ist. In der Nähe eines Abschnitts kann eine Linie auf dem Boden zeigen, wo dein Mähwerk entlanglaufen soll: Schalte sie in den Einstellungen oder mit Rechte Strg+G ein." />
 		<text name="tc_help_news_title" text="Beschwerden, Proteste und gute Nachrichten" />

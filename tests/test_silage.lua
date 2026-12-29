@@ -131,6 +131,7 @@ local function setup()
         end,
     }
     -- Field 12: 0.5 ha of grass, field 13 wheat.
+    g_densityMapHeightManager = nil
     world.fields = {}
     local function addField(id, fruitTypeIndex, areaHa)
         world.fields[id] = {
@@ -253,19 +254,53 @@ end)
 
 test("the plan: the farmer's yard's bunker, empty, holding the target, the smallest that fits", function()
     local world, tc = setup()
-    -- 10 x 40 m at 3 m holds 1,200,000 l; 4 x 3 m holds 36,000 l (too small).
+    -- 5 x 10 m holds about 96,000 l; 4 x 3 m about 7,600 l (too small).
     world:addBunker({ uniqueId = "big", width = 10, length = 40 })
     world:addBunker({ uniqueId = "tiny", width = 4, length = 3 })
     local medium = world:addBunker({ uniqueId = "medium", width = 5, length = 10 })[1]
     local plan, rejection = tc.Silage:getFieldPlan(world.fields[12])
     assertEquals(rejection, nil)
-    assertEquals(plan.placeableUniqueId, "medium", "the smallest that holds 45,000 l")
+    assertEquals(plan.placeableUniqueId, "medium", "the smallest that holds the field's 50,000 l")
     assertEquals(plan.bunkerIndex, 1)
     assertEquals(plan.bunkerObjectId, medium.id)
     assertEquals(plan.targetLiters, 45000)
     assertEquals(plan.yardFarmlandId, 7)
     assertEquals(plan.crop, "grass")
     assertNear(plan.area.wx, 5.5, 1e-9, "the outer area, to the walls' middles")
+end)
+
+test("a bunker's capacity: heaped to the fill height, sloping at its open ends", function()
+    local world = setup()
+    local bunker = world:addBunker({ width = 5, length = 40 })[1]
+    -- 40 degrees: 3 m up takes 3.575 m along, half of it lost at each end.
+    local run = 3 / math.tan(math.rad(40))
+    assertNear(TheContractorSilage.getCapacityLiters(bunker), 5 * 3 * (40 - run) * 1000, 1)
+    -- Too short to reach 3 m: a ridge, its slopes meeting in the middle.
+    local short = world:addBunker({ uniqueId = "short", width = 5, length = 4 })[1]
+    assertNear(TheContractorSilage.getCapacityLiters(short), 5 * 4 * 2 * math.tan(math.rad(40)) / 2 * 1000, 1)
+end)
+
+test("a bunker's capacity: the slope, density and height limit are the map's own", function()
+    local world = setup()
+    local bunker = world:addBunker({ width = 5, length = 40 })[1]
+    bunker.inputFillType = world.chaff
+    -- 45 degrees, heaps to 2 m, 500 l a cubic metre, pixels 0.5 m across.
+    g_densityMapHeightManager = {
+        densityToWorldMap = 0.5, volumePerPixel = 2 * 0.25, literPerPixel = 500 * 2 * 0.25,
+        getDensityMapHeightTypeByFillTypeIndex = function(_, index)
+            return index == world.chaff and { maxSurfaceAngle = math.rad(45) } or nil
+        end,
+    }
+    assertNear(TheContractorSilage.getCapacityLiters(bunker), 5 * 2 * (40 - 2) * 500, 1)
+end)
+
+test("no plan: a bunker that holds the target but not all the field gives", function()
+    local world, tc = setup()
+    world:addBunker({})
+    TheContractorSilage.getCapacityLiters = function() return 47000 end
+    local plan, rejection = tc.Silage:getFieldPlan(world.fields[12])
+    assertEquals(plan, nil)
+    assertEquals(rejection, TheContractorSilage.REJECTION.NO_BUNKER)
 end)
 
 test("the plan: a multi-bunker placeable's bunkers each count, by their index", function()

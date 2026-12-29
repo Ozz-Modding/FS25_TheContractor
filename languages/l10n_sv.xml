@@ -135,7 +135,9 @@
 		<text name="tc_inbox_equipmentStatusBusy" text="Upptagen" />
 		<text name="tc_inbox_equipmentStatusMissing" text="Saknas" />
 		<text name="tc_equipment_need_cutter" text="Skärbord eller skördare för %s" />
+		<text name="tc_equipment_need_forageCutter" text="Hackskärbord för %s" />
 		<text name="tc_equipment_need_harvester" text="Skördare" />
+		<text name="tc_equipment_need_forageHarvester" text="Självgående hack" />
 		<text name="tc_equipment_need_cutterMismatch" text="Skärbord för %s som passar skördaren" />
 		<text name="tc_equipment_need_tractor" text="Traktor" />
 		<text name="tc_equipment_need_seedTank" text="Såtank (såmaskinen har ingen egen behållare)" />
@@ -455,6 +457,7 @@
 		<text name="tc_jobType_roll" text="Vältning" />
 		<text name="tc_jobType_mulch" text="Slagklippning" />
 		<text name="tc_jobType_silage" text="Ensilage" />
+		<text name="tc_jobType_maizeSilage" text="Majsensilage" />
 		<text name="tc_inbox_empty" text="Ingenting i din inkorg just nu — kom tillbaka senare eller köp lite reklam för att få in mer." />
 		<text name="tc_inbox_columnType" text="Typ" />
 		<text name="tc_inbox_columnMessage" text="Meddelande" />
@@ -1820,6 +1823,7 @@
 		<text name="tc_yardBales_fill_SILAGE" text="ensilage" />
 		<text name="tc_yardBales_location" text="%ss gård" />
 		<text name="tc_silage_chip_mow" text="%d%% slaget" />
+		<text name="tc_silage_chip_chop" text="%d%% hackat" />
 		<text name="tc_silage_chip_fill" text="%d%% i plansilon" />
 		<text name="tc_silage_chip_compact" text="%d%% packat" />
 		<text name="tc_silage_chip_blanket" text="Klar att täcka" />
@@ -1830,12 +1834,14 @@
 		<text name="tc_silage_fillShare" text="%s (%d%%)" />
 		<text name="tc_silage_expectedLabel" text="Förväntat" />
 		<text name="tc_silage_mownLabel" text="Slaget" />
+		<text name="tc_silage_choppedLabel" text="Hackat" />
 		<text name="tc_silage_blanketedLabel" text="Täckt" />
 		<text name="tc_silage_blanketedYes" text="Ja" />
 		<text name="tc_silage_notBlanketed" text="Inte än" />
 		<text name="tc_silage_compactionLabel" text="Packning" />
 		<text name="tc_silage_listField" text="%s &gt; %s" />
 		<text name="tc_silage_offerNote" text="Slå gräset, få in det i lantbrukarens plansilo, kör över det tills det är helt packat och täck det sedan. Uppdraget är klart när silon är täckt med minst de visade literna." />
+		<text name="tc_silage_chopOfferNote" text="Hacka grödan med en självgående hack i en vagn som kör bredvid, tippa den i lantbrukarens plansilo, kör över den tills den är helt packad och täck den sedan. Uppdraget är klart när silon är täckt med minst de visade literna." />
 		<text name="tc_yardBales_deliveryValue" text="Ungefär %d balar med %s (%s)" />
 		<text name="tc_yardBales_deliveredSuffix" text=", %d%% i" />
 		<text name="tc_yardBales_detailOrder" text="Beställning" />
@@ -2284,6 +2290,7 @@
 		<text name="tc_allocation_busy_lent" text="utlånad till en lantbrukare" />
 		<text name="tc_allocation_busy_tipped" text="vid en vält släpvagn" />
 		<text name="tc_equipment_missing_cutter" text="ett skärbord eller en skördare som kan skörda %s" />
+		<text name="tc_equipment_missing_forageCutter" text="ett hackskärbord som kan hacka %s" />
 		<text name="tc_equipment_missing_cutterMismatch" text="ett skärbord för %s som passar skördaren" />
 		<text name="tc_equipment_missing_extraCutter" text="bara ett skärbord (avmarkera de andra)" />
 		<text name="tc_equipment_missing_haulTractor" text="en traktor för transport" />
@@ -2294,6 +2301,7 @@
 		<text name="tc_haulage_unloadLocked" text="Denna gröda tillhör kunden - den hämtas från skördetröskan, så den kan inte lossas." />
 		<text name="tc_equipment_anyCrop" text="denna gröda" />
 		<text name="tc_equipment_missing_harvester" text="en skördetröska" />
+		<text name="tc_equipment_missing_forageHarvester" text="en självgående hack" />
 		<text name="tc_equipment_missing_tractor" text="en traktor" />
 		<text name="tc_equipment_missing_carrier" text="vad redskapet monteras på (välj rotorharven, dess såmaskin går också på)" />
 		<text name="tc_equipment_missing_implement_cultivate" text="en jordfräs" />
@@ -3095,7 +3103,7 @@
 		<text name="tc_help_offers_title" text="Jobberbjudanden och inkorgen" />
 		<text name="tc_help_offers_1" text="Jobberbjudanden anländer till inkorgen med en avisering. Varje erbjudanden visar fältet, vad som ska göras, när det ska göras, priset och kunden. Erbjudandena matchas med de maskiner du äger, och listan över utrustning som behövs anger om du har var och en. Skörd förekommer oftare än annat arbete medan det finns grödor att ta in." />
 		<text name="tc_help_offers_2_title" text="Svara på ett erbjudande" />
-		<text name="tc_help_offers_2" text="Välj Offert för att erbjuda ditt pris (se Priser och offerter), eller avböj det. Ett jobb med fast pris godkänns som det är. Att låta ett erbjudande löpa ut, eller avböja det, sliter på din relation med kunden." />
+		<text name="tc_help_offers_2" text="Välj Offert för att erbjuda ditt pris (se Priser och offerter), eller avböj det. Ett jobb med fast pris godkänns som det är. Att låta ett erbjudande löpa ut sliter på din relation med kunden. Att avböja ett erbjudande skadar bara relationen om den är Bra eller Utmärkt. Bara arbete du har utrustning för räknas: leveranser, tankning, städning och slåtter av vägkanter gör det aldrig." />
 		<text name="tc_help_offers_4_title" text="Bokad i förväg" />
 		<text name="tc_help_offers_4" text="Vissa erbjudanden gäller grödor som inte är redo än, till exempel en skörd. De visar vilken dag arbetet kan börja och kan inte fördelas innan dess." />
 		<text name="tc_help_offers_5_title" text="Meddelanden" />
@@ -3133,6 +3141,7 @@
 		<text name="tc_help_jobTypes_5" text="Erbjudandets rad Arbetsstyrka anger om en arbetare kan göra det, om det krävs två eller om det är bara du. Herbicidarbete kräver en arbetare med sprutcertifikat." />
 		<text name="tc_help_jobTypes_6_title" text="Ensilage" />
 		<text name="tc_help_jobTypes_6" text="En lantbrukare med en tom plansilo på gården kan vilja få en vallodling lagd i den. Slå fältet, få in gräset i silon (färskt eller förtorkat), kör över det tills det är helt packat och täck det sedan. Bara du kan ta uppdraget, men du kan lämna delar åt din personal med Courseplay eller AutoDrive. Medan uppdraget pågår kan du tippa, skjuta och skyffla i den silon, men ingen annanstans på gården. Uppdragets detaljer visar hur mycket som ska in: ungefär nio tiondelar av vad fältet ger. Det är klart när silon är täckt med så mycket i. Täcker du den med för lite, eller missar tidsfristen, misslyckas uppdraget och lantbrukaren tömmer silon. När ensilaget har jäst färdigt utfodrar lantbrukaren med det och silon är ledig igen." />
+		<text name="tc_help_jobTypes_7" text="Även majs kan läggas i silon medan den fortfarande är grön. Ta med en hack, ett skärbord som hackar majs, vagnar som kör bredvid och något tungt att packa med. Den erbjuds från det att grödan är klar att hacka tills den mognar för skörd, när det än är på din karta, och bara där lantbrukarens silo rymmer allt fältet ger. Ett hektar ger mycket mer än gräs, så planera transporten. Ger fältet mindre än väntat sänks den mängd som krävs när allt är hackat. Resten är som med gräs." />
 		<text name="tc_help_planning_title" text="Fliken Jobb" />
 		<text name="tc_help_planning_1" text="Fliken Jobb listar allt du har tagit på dig. Klar nu visar arbete som kan göras idag, med det som ska vara klart först. Kommande visar arbete som inte är klart än, till exempel en skörd, den dag det kan börja." />
 		<text name="tc_help_planning_2_title" text="Jobbinformation" />
@@ -3387,7 +3396,7 @@
 		<text name="tc_help_relationships_title" text="Relationer" />
 		<text name="tc_help_relationships_1" text="Varje bondes relation till dig är deras egen syn, utifrån era affärer: Utmärkt, Bra, Neutral, Dåligt eller Tappat ur. Den avgör hur ofta de erbjuder dig arbete och vad de räknar med att betala." />
 		<text name="tc_help_relationships_2_title" text="Vad som rör det" />
-		<text name="tc_help_relationships_2" text="Bra arbete bygger den, dåligt arbete sliter på den. Misslyckade jobb, avböjda eller ignorerade erbjudanden, offerter långt över vad de väntat sig och att driva in deras skulder kostar dig, och ett fynd gläder dem. Några månader utan affärer och den börjar glida tillbaka mot neutral." />
+		<text name="tc_help_relationships_2" text="Bra arbete bygger den, dåligt arbete sliter på den. Misslyckade jobb, ignorerade erbjudanden, offerter långt över vad de väntat sig och att driva in deras skulder kostar dig, och ett fynd gläder dem. Några månader utan affärer och den börjar glida tillbaka mot neutral. Att avböja ett erbjudande skadar bara relationen om den är Bra eller Utmärkt. Bara arbete du har utrustning för räknas: leveranser, tankning, städning och slåtter av vägkanter gör det aldrig." />
 		<text name="tc_help_relationships_3_title" text="Att bli osams" />
 		<text name="tc_help_relationships_3" text="En bonde som har blivit osams med dig erbjuder ingenting förrän det blir bättre, lite varje månad. De säger det också till grannarna: de i närheten tycker mindre om dig, och det gör även handeln." />
 		<text name="tc_help_relationships_4_title" text="Klagomål" />
@@ -3557,7 +3566,7 @@
 		<text name="tc_help_clearing_4_title" text="Joyriders" />
 		<text name="tc_help_clearing_4" text="Joyriders river upp ett gräsfält. På en bondes åker erbjuds du att plöja och kan sedan bli ombedd att så tillbaka det till gräs. På din egen åker är det bara otur." />
 		<text name="tc_help_clearing_5_title" text="Att tacka nej" />
-		<text name="tc_help_clearing_5" text="Kommunen och bönderna kommer ihåg när du tackar nej till den här typen av arbete." />
+		<text name="tc_help_clearing_5" text="Att avböja arbete åt kommunen kostar dig anseende." />
 		<text name="tc_help_clearing_6_title" text="Vägkantsslåtter" />
 		<text name="tc_help_clearing_6" text="Varje maj och oktober erbjuder kommunen slåtter av vägkanterna längs några av sina vägar. I flerspelarläge erbjuds alla företag uppdraget, och det första som tackar ja får det. Varje sträcka är inritad på din karta längs sin väg och blir grön när den är slagen. Slå den själv, med valfri slåttermaskin, innan månaden är slut; betalningen är per meter väg. Gräset behöver du inte samla upp: det röjs bort när jobbet är klart. Nära en sträcka kan en linje på marken visa var slåttermaskinen ska gå: slå på den i Inställningar eller med Höger Ctrl+G." />
 		<text name="tc_help_news_title" text="Klagomål, protester och goda nyheter" />

@@ -532,7 +532,7 @@ end
 -- Anything laid out for it before it was even taken (075's fly-tipped pile)
 -- goes - the farmer has found someone else. reason (113): a
 -- TheContractorRelationships.DECLINE_REASON, nil for a plain decline; the
--- customer's relationship drops by it, and (148) the farm's reputation by
+-- customer's relationship may drop by it, and (148) the farm's reputation by
 -- the job type's declineReputation.
 function TheContractorJobs:onJobDeclined(job, reason)
     g_currentMission.TheContractor.Relationships:onJobDeclined(job, reason)

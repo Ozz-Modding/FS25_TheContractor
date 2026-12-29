@@ -135,7 +135,9 @@
 		<text name="tc_inbox_equipmentStatusBusy" text="Varattu" />
 		<text name="tc_inbox_equipmentStatusMissing" text="Puuttuu" />
 		<text name="tc_equipment_need_cutter" text="Leikkuupöytä tai puimuri kohteelle %s" />
+		<text name="tc_equipment_need_forageCutter" text="Ajosilppurin leikkuupöytä kohteelle %s" />
 		<text name="tc_equipment_need_harvester" text="Puimuri" />
+		<text name="tc_equipment_need_forageHarvester" text="Ajosilppuri" />
 		<text name="tc_equipment_need_cutterMismatch" text="Leikkuupöytä kohteelle %s, joka sopii puimuriin" />
 		<text name="tc_equipment_need_tractor" text="Traktori" />
 		<text name="tc_equipment_need_seedTank" text="Siemensäiliö (kylvökoneella ei ole omaa säiliötä)" />
@@ -455,6 +457,7 @@
 		<text name="tc_jobType_roll" text="Jyräys" />
 		<text name="tc_jobType_mulch" text="Murskaus" />
 		<text name="tc_jobType_silage" text="Säilörehu" />
+		<text name="tc_jobType_maizeSilage" text="Maissisäilörehu" />
 		<text name="tc_inbox_empty" text="Ei mitään postilaatikossasi juuri nyt – katso uudelleen myöhemmin tai osta mainoksia saadaksesi lisää." />
 		<text name="tc_inbox_columnType" text="Tyyppi" />
 		<text name="tc_inbox_columnMessage" text="Viesti" />
@@ -1820,6 +1823,7 @@
 		<text name="tc_yardBales_fill_SILAGE" text="säilörehu" />
 		<text name="tc_yardBales_location" text="%s:n piha" />
 		<text name="tc_silage_chip_mow" text="%d%% niitetty" />
+		<text name="tc_silage_chip_chop" text="%d%% silputtu" />
 		<text name="tc_silage_chip_fill" text="%d%% siilossa" />
 		<text name="tc_silage_chip_compact" text="%d%% tiivistetty" />
 		<text name="tc_silage_chip_blanket" text="Valmis peitettäväksi" />
@@ -1830,12 +1834,14 @@
 		<text name="tc_silage_fillShare" text="%s (%d%%)" />
 		<text name="tc_silage_expectedLabel" text="Odotettu" />
 		<text name="tc_silage_mownLabel" text="Niitetty" />
+		<text name="tc_silage_choppedLabel" text="Silputtu" />
 		<text name="tc_silage_blanketedLabel" text="Peitetty" />
 		<text name="tc_silage_blanketedYes" text="Kyllä" />
 		<text name="tc_silage_notBlanketed" text="Ei vielä" />
 		<text name="tc_silage_compactionLabel" text="Tiivistys" />
 		<text name="tc_silage_listField" text="%s &gt; %s" />
 		<text name="tc_silage_offerNote" text="Niitä ruoho, vie se viljelijän laakasiiloon, aja sen päällä, kunnes se on täysin tiivistetty, ja peitä se sitten. Työ on valmis, kun siilo on peitetty vähintään näytetyillä litroilla." />
+		<text name="tc_silage_chopOfferNote" text="Silppua sato ajosilppurilla vierellä kulkevaan perävaunuun, kippaa se viljelijän laakasiiloon, aja sen päällä, kunnes se on täysin tiivistetty, ja peitä se sitten. Työ on valmis, kun siilo on peitetty vähintään näytetyillä litroilla." />
 		<text name="tc_yardBales_deliveryValue" text="Noin %d paalia %s (%s)" />
 		<text name="tc_yardBales_deliveredSuffix" text=", %d%% kohteessa" />
 		<text name="tc_yardBales_detailOrder" text="Tilaus" />
@@ -2284,6 +2290,7 @@
 		<text name="tc_allocation_busy_lent" text="lainassa viljelijällä" />
 		<text name="tc_allocation_busy_tipped" text="kaatuneen perävaunun luona" />
 		<text name="tc_equipment_missing_cutter" text="leikkuupöytä tai puimuri, jolla voi korjata sadon %s" />
+		<text name="tc_equipment_missing_forageCutter" text="ajosilppurin leikkuupöytä, jolla voi silputa kohteen %s" />
 		<text name="tc_equipment_missing_cutterMismatch" text="leikkuupöytä kohteelle %s, joka sopii puimuriin" />
 		<text name="tc_equipment_missing_extraCutter" text="vain yksi leikkuupöytä (poista muut valinnat)" />
 		<text name="tc_equipment_missing_haulTractor" text="traktori kuljetusta varten" />
@@ -2294,6 +2301,7 @@
 		<text name="tc_haulage_unloadLocked" text="Tämä sato kuuluu asiakkaalle - se noudetaan puimurilta, joten sitä ei voida purkaa." />
 		<text name="tc_equipment_anyCrop" text="tämä sato" />
 		<text name="tc_equipment_missing_harvester" text="puimuri" />
+		<text name="tc_equipment_missing_forageHarvester" text="ajosilppuri" />
 		<text name="tc_equipment_missing_tractor" text="traktori" />
 		<text name="tc_equipment_missing_carrier" text="mihin työlaite on kiinnitetty (valitse jyrsin, johon myös sen kylvökone on asennettu)" />
 		<text name="tc_equipment_missing_implement_cultivate" text="kultivaattori" />
@@ -3095,7 +3103,7 @@
 		<text name="tc_help_offers_title" text="Työtarjoukset ja Saapuneet" />
 		<text name="tc_help_offers_1" text="Työtarjoukset saapuvat postilaatikkoon ilmoituksen kera. Jokainen näyttää pellon, tehtävät asiat, eräpäivän, hinnan ja asiakkaan. Tarjoukset yhdistetään omistamiisi koneisiin, ja tarvittavien laitteiden luettelo kertoo, onko sinulla kutakin konetta. Sadonkorjuu on yleisempää kuin muut työt, kun on satoa korjattavana." />
 		<text name="tc_help_offers_2_title" text="Tarjoukseen vastaaminen" />
-		<text name="tc_help_offers_2" text="Valitse Tee tarjous tarjotaksesi hintasi (katso Hinnat ja tarjoukset) tai hylkää se. Kiinteähintainen työ hyväksytään sellaisenaan. Tarjouksen raukeaminen tai hylkääminen heikentää suhdettasi asiakkaaseen." />
+		<text name="tc_help_offers_2" text="Valitse Tee tarjous tarjotaksesi hintasi (katso Hinnat ja tarjoukset) tai hylkää se. Kiinteähintainen työ hyväksytään sellaisenaan. Tarjouksen raukeaminen heikentää suhdettasi asiakkaaseen. Tarjouksen hylkääminen heikentää suhdetta vain, jos se on Hyvä tai Erinomainen. Vain työ, johon sinulla on kalusto, lasketaan: toimituksia, tankkauksia, siivousta ja pientareiden niittoa ei koskaan." />
 		<text name="tc_help_offers_4_title" text="Varattu etukäteen" />
 		<text name="tc_help_offers_4" text="Jotkut tarjoukset koskevat satoja, jotka eivät ole vielä valmiita, kuten sadonkorjuuta. Ne näyttävät päivän, jolloin työt voivat alkaa, eikä niitä voida kohdentaa ennen sitä." />
 		<text name="tc_help_offers_5_title" text="Viestit" />
@@ -3133,6 +3141,7 @@
 		<text name="tc_help_jobTypes_5" text="Tarjouksen Miehistö-rivillä kerrotaan, voiko työntekijä tehdä sen, tarvitaanko kaksi vai onko se vain sinun. Rikkakasvien torjuntatyöhön tarvitaan työntekijä, jolla on ruiskutuslupa." />
 		<text name="tc_help_jobTypes_6_title" text="Säilörehu" />
 		<text name="tc_help_jobTypes_6" text="Viljelijä, jonka pihassa on tyhjä laakasiilo, voi haluta nurmilohkon siihen. Niitä lohko, vie ruoho siiloon (tuoreena tai esikuivattuna), aja sen päällä, kunnes se on täysin tiivistetty, ja peitä se sitten. Vain sinä voit ottaa työn, mutta voit antaa osia henkilökunnallesi Courseplaylla tai AutoDrivella. Työn aikana voit kipata, työntää ja kauhoa siinä siilossa, mutta et muualla pihassa. Työn tiedoissa näkyy, paljonko siiloon on saatava: noin yhdeksän kymmenesosaa siitä, mitä lohko antaa. Työ on valmis, kun siilo on peitetty niin paljon sisällään. Jos peität sen vajaana tai määräaika umpeutuu, työ epäonnistuu ja viljelijä tyhjentää siilon. Kun rehu on käynyt, viljelijä syöttää sen ja siilo on taas vapaa." />
+		<text name="tc_help_jobTypes_7" text="Myös maissin voi viedä siiloon, kun se on vielä vihreää. Tuo ajosilppuri, maissia silppuava leikkuupöytä, vierellä kulkevat perävaunut ja jotain raskasta tiivistämiseen. Työtä tarjotaan siitä, kun kasvi on valmis silputtavaksi, siihen asti, kun se tuleentuu korjattavaksi, milloin se kartallasi onkin, ja vain siellä, missä viljelijän siiloon mahtuu kaikki, mitä lohko antaa. Hehtaari antaa paljon enemmän kuin nurmi, joten suunnittele kuljetus. Jos lohko antaa odotettua vähemmän, tarvittava määrä pienenee, kun kaikki on silputtu. Kaikki muu on samoin kuin ruoholla." />
 		<text name="tc_help_planning_title" text="Työt-välilehti" />
 		<text name="tc_help_planning_1" text="Työt-välilehti listaa kaiken, mitä olet ottanut tehtäväksi. Valmis nyt näyttää työt, jotka voidaan tehdä tänään, ensin aikaisin tehtävät. Tulevat näyttää työt, jotka eivät ole vielä valmiita, kuten sadonkorjuun, aloituspäivän mukaan." />
 		<text name="tc_help_planning_2_title" text="Työn tiedot" />
@@ -3387,7 +3396,7 @@
 		<text name="tc_help_relationships_title" text="Suhteet" />
 		<text name="tc_help_relationships_1" text="Kunkin viljelijän suhde sinuun on hänen oma näkemyksensä kaupoistanne: Erinomainen, Hyvä, Neutraali, Huono tai Pettynyt. Se ratkaisee, kuinka usein hän tarjoaa sinulle työtä ja mitä hän odottaa maksavansa." />
 		<text name="tc_help_relationships_2_title" text="Mikä sitä liikuttaa" />
-		<text name="tc_help_relationships_2" text="Hyvä työ rakentaa sitä ja huono työ kuluttaa. Epäonnistuneet työt, hylätyt tai huomiotta jätetyt tarjoukset, odotukset reilusti ylittävät hinnat ja velkojen periminen maksavat sinulle, ja edullinen hinta ilahduttaa. Muutama kuukausi ilman kauppoja, niin suhde alkaa palata neutraaliksi." />
+		<text name="tc_help_relationships_2" text="Hyvä työ rakentaa sitä ja huono työ kuluttaa. Epäonnistuneet työt, huomiotta jätetyt tarjoukset, odotukset reilusti ylittävät hinnat ja velkojen periminen maksavat sinulle, ja edullinen hinta ilahduttaa. Muutama kuukausi ilman kauppoja, niin suhde alkaa palata neutraaliksi. Tarjouksen hylkääminen heikentää suhdetta vain, jos se on Hyvä tai Erinomainen. Vain työ, johon sinulla on kalusto, lasketaan: toimituksia, tankkauksia, siivousta ja pientareiden niittoa ei koskaan." />
 		<text name="tc_help_relationships_3_title" text="Riitautuminen" />
 		<text name="tc_help_relationships_3" text="Maanviljelijä, joka on riitaantunut kanssasi, ei tarjoa mitään ennen kuin se korjaantuu, vähän joka kuukausi. He kertovat myös naapureille: lähellä olevat arvostavat sinua vähemmän, ja niin tekee kauppakin." />
 		<text name="tc_help_relationships_4_title" text="Valitukset" />
@@ -3557,7 +3566,7 @@
 		<text name="tc_help_clearing_4_title" text="Huolimattomat ajajat" />
 		<text name="tc_help_clearing_4" text="Huolimattomat ajajat repivät nurmikentän. Maanviljelijän pellolla sinulle tarjotaan kyntömahdollisuutta, ja sinua voidaan sitten pyytää kylvämään se takaisin nurmikolle. Omalla pellollasi se on vain huonoa onnea." />
 		<text name="tc_help_clearing_5_title" text="Kieltäytyminen" />
-		<text name="tc_help_clearing_5" text="Kunta ja maanviljelijät muistavat, kun kieltäydyt tällaisesta työstä." />
+		<text name="tc_help_clearing_5" text="Kunnan työn hylkääminen heikentää mainettasi." />
 		<text name="tc_help_clearing_6_title" text="Pientareiden niitto" />
 		<text name="tc_help_clearing_6" text="Joka touko- ja lokakuu kunta tarjoaa joidenkin teidensä pientareiden niittoa. Moninpelissä sitä tarjotaan jokaiselle yritykselle, ja ensimmäinen hyväksyjä saa työn. Jokainen osuus näkyy kartallasi tiensä varrella ja muuttuu vihreäksi, kun se on niitetty. Niitä se itse, millä tahansa niittokoneella, kuun loppuun mennessä; maksu on tiemetriltä. Niitettyä ruohoa ei tarvitse kerätä: se siivotaan pois, kun työ on valmis. Osuuden lähellä maahan piirretty viiva voi näyttää, mistä niittokone ajetaan: kytke se päälle asetuksista tai oikealla Ctrl+G." />
 		<text name="tc_help_news_title" text="Valituksia, protesteja ja hyviä uutisia" />

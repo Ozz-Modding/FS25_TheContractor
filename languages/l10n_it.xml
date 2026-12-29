@@ -135,7 +135,9 @@
 		<text name="tc_inbox_equipmentStatusBusy" text="Occupato" />
 		<text name="tc_inbox_equipmentStatusMissing" text="Mancante" />
 		<text name="tc_equipment_need_cutter" text="Testata o mietitrice per %s" />
+		<text name="tc_equipment_need_forageCutter" text="Testata da trincia per %s" />
 		<text name="tc_equipment_need_harvester" text="Mietitrice" />
+		<text name="tc_equipment_need_forageHarvester" text="Trinciatrice semovente" />
 		<text name="tc_equipment_need_cutterMismatch" text="Testata per %s compatibile con la mietitrice" />
 		<text name="tc_equipment_need_tractor" text="Trattore" />
 		<text name="tc_equipment_need_seedTank" text="Serbatoio semi (la seminatrice non ha una tramoggia propria)" />
@@ -455,6 +457,7 @@
 		<text name="tc_jobType_roll" text="Rullare" />
 		<text name="tc_jobType_mulch" text="Trinciare" />
 		<text name="tc_jobType_silage" text="Insilato" />
+		<text name="tc_jobType_maizeSilage" text="Insilato di mais" />
 		<text name="tc_inbox_empty" text="Al momento non hai nulla nella tua casella di posta: riprova più tardi o acquista spazi pubblicitari per riceverne di più." />
 		<text name="tc_inbox_columnType" text="Tipo" />
 		<text name="tc_inbox_columnMessage" text="Messaggio" />
@@ -1820,6 +1823,7 @@
 		<text name="tc_yardBales_fill_SILAGE" text="insilato" />
 		<text name="tc_yardBales_location" text="cortile di %s" />
 		<text name="tc_silage_chip_mow" text="%d%% falciato" />
+		<text name="tc_silage_chip_chop" text="%d%% trinciato" />
 		<text name="tc_silage_chip_fill" text="%d%% nel silo" />
 		<text name="tc_silage_chip_compact" text="%d%% compattato" />
 		<text name="tc_silage_chip_blanket" text="Pronto da coprire" />
@@ -1830,12 +1834,14 @@
 		<text name="tc_silage_fillShare" text="%s (%d%%)" />
 		<text name="tc_silage_expectedLabel" text="Previsto" />
 		<text name="tc_silage_mownLabel" text="Falciato" />
+		<text name="tc_silage_choppedLabel" text="Trinciato" />
 		<text name="tc_silage_blanketedLabel" text="Coperto" />
 		<text name="tc_silage_blanketedYes" text="Sì" />
 		<text name="tc_silage_notBlanketed" text="Non ancora" />
 		<text name="tc_silage_compactionLabel" text="Compattazione" />
 		<text name="tc_silage_listField" text="%s &gt; %s" />
 		<text name="tc_silage_offerNote" text="Falcia l'erba, portala nel silo dell'agricoltore, passaci sopra finché non è compattata del tutto, poi coprila. È fatto quando il silo è coperto con almeno i litri indicati." />
+		<text name="tc_silage_chopOfferNote" text="Trincia la coltura con una trinciatrice in un rimorchio che le viaggia accanto, scaricala nel silo dell'agricoltore, passaci sopra finché non è compattata del tutto, poi coprila. È fatto quando il silo è coperto con almeno i litri indicati." />
 		<text name="tc_yardBales_deliveryValue" text="Circa %d balle di %s (%s)" />
 		<text name="tc_yardBales_deliveredSuffix" text=", %d%% in" />
 		<text name="tc_yardBales_detailOrder" text="Ordine" />
@@ -2284,6 +2290,7 @@
 		<text name="tc_allocation_busy_lent" text="prestato a un agricoltore" />
 		<text name="tc_allocation_busy_tipped" text="presso un rimorchio ribaltato" />
 		<text name="tc_equipment_missing_cutter" text="Una testata o mietitrebbia in grado di raccogliere %s" />
+		<text name="tc_equipment_missing_forageCutter" text="una testata da trincia in grado di trinciare %s" />
 		<text name="tc_equipment_missing_cutterMismatch" text="Una testata per %s compatibile con la mietitrebbia" />
 		<text name="tc_equipment_missing_extraCutter" text="Una sola testata (deseleziona le altre)" />
 		<text name="tc_equipment_missing_haulTractor" text="Un trattore per il trasporto" />
@@ -2294,6 +2301,7 @@
 		<text name="tc_haulage_unloadLocked" text="Questo raccolto appartiene al cliente - è stato raccolto dalla mietitrebbia, quindi non può essere scaricato." />
 		<text name="tc_equipment_anyCrop" text="questa coltura" />
 		<text name="tc_equipment_missing_harvester" text="una mietitrice" />
+		<text name="tc_equipment_missing_forageHarvester" text="una trinciatrice semovente" />
 		<text name="tc_equipment_missing_tractor" text="un trattore" />
 		<text name="tc_equipment_missing_carrier" text="L'attrezzo su cui si monta l'utensile (seleziona l'erpice rotante su cui si monta anche la seminatrice)" />
 		<text name="tc_equipment_missing_implement_cultivate" text="un coltivatore" />
@@ -3095,7 +3103,7 @@
 		<text name="tc_help_offers_title" text="Offerte di lavoro e Posta in arrivo" />
 		<text name="tc_help_offers_1" text="Le offerte di lavoro arrivano nella Posta in arrivo, con una notifica. Ognuna mostra il campo, cosa fare, la scadenza, il prezzo e il cliente. Le offerte sono abbinate alle macchine che possiedi e l'elenco delle attrezzature necessarie indica se le possiedi tutte. La raccolta è più frequente rispetto ad altri lavori quando ci sono raccolti da portare." />
 		<text name="tc_help_offers_2_title" text="Rispondere a un'offerta" />
-		<text name="tc_help_offers_2" text="Scegli Preventivo per offrire il tuo prezzo (vedi Prezzi e preventivi) oppure rifiutala. Un lavoro a prezzo fisso si accetta così com'è. Lasciar scadere un'offerta, o rifiutarla, logora il rapporto con quel cliente." />
+		<text name="tc_help_offers_2" text="Scegli Preventivo per offrire il tuo prezzo (vedi Prezzi e preventivi) oppure rifiutala. Un lavoro a prezzo fisso si accetta così com'è. Lasciar scadere un'offerta logora il rapporto con quel cliente. Rifiutare un'offerta danneggia il rapporto solo se è Buono o Eccellente. Conta solo il lavoro per cui hai l'attrezzatura: consegne, rifornimenti, pulizie e sfalcio dei cigli mai." />
 		<text name="tc_help_offers_4_title" text="Prenotazioni anticipate" />
 		<text name="tc_help_offers_4" text="Alcune offerte riguardano raccolti non ancora pronti, come ad esempio un raccolto. Indicano il giorno in cui il lavoro può iniziare e non possono essere assegnate prima di tale data." />
 		<text name="tc_help_offers_5_title" text="Messaggi" />
@@ -3133,6 +3141,7 @@
 		<text name="tc_help_jobTypes_5" text="La riga &quot;Squadra&quot; dell'offerta indica se un lavoratore può eseguirla, se ne servono due o se puoi farlo da solo. Per i lavori con erbicidi è necessario un lavoratore in possesso di un certificato di irrorazione." />
 		<text name="tc_help_jobTypes_6_title" text="Insilato" />
 		<text name="tc_help_jobTypes_6" text="Un agricoltore con un silo a trincea vuoto nel cortile può volerci mettere un campo d'erba. Falcia il campo, porta l'erba nel silo (fresca o appassita), passaci sopra finché non è compattata del tutto, poi coprila. Solo tu puoi accettarlo, ma puoi affidare delle parti al personale con Courseplay o AutoDrive. Durante il lavoro puoi scaricare, spingere e caricare con la pala in quel silo, ma in nessun altro punto del cortile. I dettagli del lavoro mostrano quanto deve entrarci: circa nove decimi di quello che rende il campo. È fatto quando il silo è coperto con quella quantità dentro. Se lo copri con meno o salti la scadenza, il lavoro fallisce e l'agricoltore svuota il silo. Una volta fermentato, l'agricoltore lo dà al bestiame e il silo torna libero." />
+		<text name="tc_help_jobTypes_7" text="Anche il mais può andare nel silo, finché è ancora verde. Porta una trinciatrice, una testata che trinci il mais, rimorchi che le viaggino accanto e qualcosa di pesante per compattare. Viene offerto da quando la coltura è pronta da trinciare fino a quando matura per la raccolta, in qualunque momento sia sulla tua mappa, e solo dove il silo dell'agricoltore contiene tutto quello che rende il campo. Un ettaro rende molto più dell'erba, quindi pianifica il trasporto. Se il campo rende meno del previsto, la quantità richiesta scende una volta trinciato tutto. Il resto è come per l'erba." />
 		<text name="tc_help_planning_title" text="La scheda &quot;Lavori&quot;" />
 		<text name="tc_help_planning_1" text="La scheda &quot;Lavori&quot; elenca tutti gli incarichi che hai accettato. &quot;Pronti ora&quot; mostra i lavori che possono essere eseguiti oggi, con la data di scadenza più vicina per prima. &quot;Prossimi&quot; mostra i lavori che non sono ancora pronti, come ad esempio la raccolta, con la data di inizio prevista." />
 		<text name="tc_help_planning_2_title" text="Dettagli lavoro" />
@@ -3387,7 +3396,7 @@
 		<text name="tc_help_relationships_title" text="Relazioni" />
 		<text name="tc_help_relationships_1" text="Il rapporto di ogni agricoltore con te è il suo punto di vista, in base ai vostri affari: Eccellente, Buono, Neutro, Scarso o In crisi. Decide quanto spesso ti offre lavoro e quanto si aspetta di pagare." />
 		<text name="tc_help_relationships_2_title" text="Cosa lo influenza" />
-		<text name="tc_help_relationships_2" text="Il buon lavoro lo costruisce, quello scadente lo logora. Lavori falliti, offerte rifiutate o ignorate, preventivi ben oltre le loro attese e il recupero dei loro debiti ti costano, e un affare li soddisfa. Qualche mese senza affari e torna verso neutrale." />
+		<text name="tc_help_relationships_2" text="Il buon lavoro lo costruisce, quello scadente lo logora. Lavori falliti, offerte ignorate, preventivi ben oltre le loro attese e il recupero dei loro debiti ti costano, e un affare li soddisfa. Qualche mese senza affari e torna verso neutrale. Rifiutare un'offerta danneggia il rapporto solo se è Buono o Eccellente. Conta solo il lavoro per cui hai l'attrezzatura: consegne, rifornimenti, pulizie e sfalcio dei cigli mai." />
 		<text name="tc_help_relationships_3_title" text="Rottura" />
 		<text name="tc_help_relationships_3" text="Un contadino che ha litigato con te non ti offre nulla finché non si riappacifica, un po' alla volta ogni mese. Lo racconta anche ai vicini: quelli che ti circondano avranno una cattiva opinione di te, e così anche il commercio." />
 		<text name="tc_help_relationships_4_title" text="Reclami" />
@@ -3557,7 +3566,7 @@
 		<text name="tc_help_clearing_4_title" text="Motociclisti spericolati" />
 		<text name="tc_help_clearing_4" text="I motociclisti spericolati distruggono un campo d'erba. Nel campo di un agricoltore ti viene offerto di arare e potresti poi essere incaricato di riseminare. Nel tuo campo, invece, è solo sfortuna." />
 		<text name="tc_help_clearing_5_title" text="Rifiutare un lavoro" />
-		<text name="tc_help_clearing_5" text="Il consiglio comunale e gli agricoltori si ricordano quando si rifiuta un lavoro di questo tipo." />
+		<text name="tc_help_clearing_5" text="Rifiutare un lavoro del comune ti costa reputazione." />
 		<text name="tc_help_clearing_6_title" text="Sfalcio delle banchine" />
 		<text name="tc_help_clearing_6" text="Ogni maggio e ottobre il comune offre lo sfalcio delle banchine lungo alcune delle sue strade. In multigiocatore viene offerto a ogni impresa, e la prima ad accettare ottiene il lavoro. Ogni tratto è segnato sulla tua mappa lungo la sua strada e diventa verde una volta sfalciato. Sfalcialo tu stesso, con qualsiasi falciatrice, entro la fine del mese; è pagato al metro di strada. Non serve raccogliere l'erba tagliata: viene rimossa a lavoro finito. Vicino a un tratto, una linea a terra può mostrare dove passare con la falciatrice: attivala nelle Impostazioni o con Ctrl destro+G." />
 		<text name="tc_help_news_title" text="Reclami, proteste e buone notizie" />

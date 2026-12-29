@@ -135,7 +135,9 @@
 		<text name="tc_inbox_equipmentStatusBusy" text="Optaget" />
 		<text name="tc_inbox_equipmentStatusMissing" text="Mangler" />
 		<text name="tc_equipment_need_cutter" text="Skærebord eller høstmaskine til %s" />
+		<text name="tc_equipment_need_forageCutter" text="Finsnitterbord til %s" />
 		<text name="tc_equipment_need_harvester" text="Høstmaskine" />
+		<text name="tc_equipment_need_forageHarvester" text="Finsnitter" />
 		<text name="tc_equipment_need_cutterMismatch" text="Skærebord til %s, der passer til høstmaskinen" />
 		<text name="tc_equipment_need_tractor" text="Traktor" />
 		<text name="tc_equipment_need_seedTank" text="Såtank (såmaskinen har ingen egen beholder)" />
@@ -455,6 +457,7 @@
 		<text name="tc_jobType_roll" text="Tromling" />
 		<text name="tc_jobType_mulch" text="Mulching" />
 		<text name="tc_jobType_silage" text="Ensilage" />
+		<text name="tc_jobType_maizeSilage" text="Majsensilage" />
 		<text name="tc_inbox_empty" text="Intet i din indbakke lige nu — tjek tilbage senere, eller køb noget reklame for at få mere ind." />
 		<text name="tc_inbox_columnType" text="Type" />
 		<text name="tc_inbox_columnMessage" text="Besked" />
@@ -1820,6 +1823,7 @@
 		<text name="tc_yardBales_fill_SILAGE" text="ensilage" />
 		<text name="tc_yardBales_location" text="%ss gård" />
 		<text name="tc_silage_chip_mow" text="%d%% slået" />
+		<text name="tc_silage_chip_chop" text="%d%% snittet" />
 		<text name="tc_silage_chip_fill" text="%d%% i plansiloen" />
 		<text name="tc_silage_chip_compact" text="%d%% kørt fast" />
 		<text name="tc_silage_chip_blanket" text="Klar til afdækning" />
@@ -1830,12 +1834,14 @@
 		<text name="tc_silage_fillShare" text="%s (%d%%)" />
 		<text name="tc_silage_expectedLabel" text="Forventet" />
 		<text name="tc_silage_mownLabel" text="Slået" />
+		<text name="tc_silage_choppedLabel" text="Snittet" />
 		<text name="tc_silage_blanketedLabel" text="Afdækket" />
 		<text name="tc_silage_blanketedYes" text="Ja" />
 		<text name="tc_silage_notBlanketed" text="Ikke endnu" />
 		<text name="tc_silage_compactionLabel" text="Komprimering" />
 		<text name="tc_silage_listField" text="%s &gt; %s" />
 		<text name="tc_silage_offerNote" text="Slå græsset, få det ind i landmandens plansilo, kør det fast, til det er helt komprimeret, og dæk det så af. Opgaven er færdig, når siloen er afdækket med mindst de viste liter." />
+		<text name="tc_silage_chopOfferNote" text="Snit afgrøden med en finsnitter i en vogn, der kører ved siden af, tip den i landmandens plansilo, kør den fast, til den er helt komprimeret, og dæk den så af. Opgaven er færdig, når siloen er afdækket med mindst de viste liter." />
 		<text name="tc_yardBales_deliveryValue" text="Omkring %d baller med %s (%s)" />
 		<text name="tc_yardBales_deliveredSuffix" text=", %d%% i" />
 		<text name="tc_yardBales_detailOrder" text="Ordre" />
@@ -2284,6 +2290,7 @@
 		<text name="tc_allocation_busy_lent" text="udlånt til en landmand" />
 		<text name="tc_allocation_busy_tipped" text="ved en væltet trailer" />
 		<text name="tc_equipment_missing_cutter" text="et skærebord eller en mejetærsker, der kan høste %s" />
+		<text name="tc_equipment_missing_forageCutter" text="et finsnitterbord, der kan snitte %s" />
 		<text name="tc_equipment_missing_cutterMismatch" text="et skærebord til %s, der passer til mejetærskeren" />
 		<text name="tc_equipment_missing_extraCutter" text="kun ét skærebord (fravælg de andre)" />
 		<text name="tc_equipment_missing_haulTractor" text="en traktor til transport" />
@@ -2294,6 +2301,7 @@
 		<text name="tc_haulage_unloadLocked" text="Denne afgrøde tilhører kunden - den er samlet fra mejetærskeren, så den kan ikke aflæsses." />
 		<text name="tc_equipment_anyCrop" text="denne afgrøde" />
 		<text name="tc_equipment_missing_harvester" text="en høstmaskine" />
+		<text name="tc_equipment_missing_forageHarvester" text="en finsnitter" />
 		<text name="tc_equipment_missing_tractor" text="en traktor" />
 		<text name="tc_equipment_missing_carrier" text="hvad redskabet monterer på (vælg rotorharven, dens såmaskine kører også på)" />
 		<text name="tc_equipment_missing_implement_cultivate" text="en kultivator" />
@@ -3095,7 +3103,7 @@
 		<text name="tc_help_offers_title" text="Jobtilbud og indbakken" />
 		<text name="tc_help_offers_1" text="Jobtilbud ankommer til indbakken med en notifikation. Hvert tilbud viser marken, hvad der skal gøres, hvornår det skal leveres, prisen og kunden. Tilbuddene matches med de maskiner, du ejer, og listen over nødvendigt udstyr angiver, om du har hver enkelt. Høst optræder oftere end andet arbejde, mens der er afgrøder at bringe ind." />
 		<text name="tc_help_offers_2_title" text="Besvarelse af et tilbud" />
-		<text name="tc_help_offers_2" text="Vælg Giv tilbud for at byde din pris (se Priser og tilbud), eller afvis det. Et job med fast pris accepteres, som det er. At lade et tilbud udløbe eller afvise det slider på dit forhold til kunden." />
+		<text name="tc_help_offers_2" text="Vælg Giv tilbud for at byde din pris (se Priser og tilbud), eller afvis det. Et job med fast pris accepteres, som det er. At lade et tilbud udløbe slider på dit forhold til kunden. At afvise et tilbud skader kun forholdet, hvis det er God eller Fremragende. Kun arbejde, du har udstyret til, tæller: leveringer, tankning, oprydning og slåning af rabatter gør aldrig." />
 		<text name="tc_help_offers_4_title" text="Booket på forhånd" />
 		<text name="tc_help_offers_4" text="Nogle tilbud er for afgrøder, der ikke er klar endnu, såsom en høst. De viser den dag, arbejdet kan starte, og kan ikke allokeres før da." />
 		<text name="tc_help_offers_5_title" text="Beskeder" />
@@ -3133,6 +3141,7 @@
 		<text name="tc_help_jobTypes_5" text="Tilbuddets række &quot;Hold&quot; angiver, om en arbejder kan gøre det, om det kræver to, eller om det er dig alene. Herbicidarbejde kræver en arbejder med et sprøjtecertifikat." />
 		<text name="tc_help_jobTypes_6_title" text="Ensilage" />
 		<text name="tc_help_jobTypes_6" text="En landmand med en tom plansilo på gården vil måske have en græsmark lagt i den. Slå marken, få græsset (friskt eller fortørret) ind i siloen, kør det fast, til det er helt komprimeret, og dæk det så af. Kun du kan påtage dig det, men du kan overlade dele til dine ansatte med Courseplay eller AutoDrive. Mens du er på opgaven, kan du tippe, skubbe og skovle i den silo, men ingen andre steder på gården. Opgavens detaljer viser, hvor meget der skal i: omkring ni tiendedele af det, marken giver. Den er færdig, når siloen er afdækket med så meget i. Dækker du den af med for lidt, eller overskrider du fristen, mislykkes opgaven, og landmanden tømmer siloen. Når ensilagen er færdiggæret, fodrer landmanden den op, og siloen er fri igen." />
+		<text name="tc_help_jobTypes_7" text="Majs kan også lægges i siloen, mens den stadig er grøn. Medbring en finsnitter, et skærebord der snitter majs, vogne til at køre ved siden af og noget tungt at komprimere med. Den tilbydes, fra afgrøden er klar til at snitte, til den modner til høst, hvornår det så end er på dit kort, og kun hvor landmandens silo kan rumme alt, hvad marken giver. En hektar giver langt mere end græs, så planlæg kørslen. Giver marken mindre end ventet, sættes den krævede mængde ned, når det hele er snittet. Resten er som med græs." />
 		<text name="tc_help_planning_title" text="Fanen Job" />
 		<text name="tc_help_planning_1" text="Fanen Job viser alt, hvad du har påtaget dig. Klar nu viser arbejde, der kan udføres i dag, med det første, der skal udføres. Kommende viser arbejde, der ikke er klar endnu, f.eks. en høst, på den dag, det kan starte." />
 		<text name="tc_help_planning_2_title" text="Jobdetaljer" />
@@ -3387,7 +3396,7 @@
 		<text name="tc_help_relationships_title" text="Relationer" />
 		<text name="tc_help_relationships_1" text="Hver landmands forhold til dig er deres eget syn, ud fra jeres handler: Fremragende, God, Neutral, Dårlig eller Faldet ud. Det afgør, hvor ofte de tilbyder dig arbejde, og hvad de forventer at betale." />
 		<text name="tc_help_relationships_2_title" text="Hvad bevæger det" />
-		<text name="tc_help_relationships_2" text="Godt arbejde opbygger det, og dårligt arbejde slider på det. Mislykkede jobs, afviste eller ignorerede tilbud, priser langt over det forventede og inddrivelse af gæld koster dig alle, og et kup glæder dem. Gå et par måneder uden handel med dem, og det begynder at glide tilbage mod neutralt." />
+		<text name="tc_help_relationships_2" text="Godt arbejde opbygger det, og dårligt arbejde slider på det. Mislykkede jobs, ignorerede tilbud, priser langt over det forventede og inddrivelse af gæld koster dig alle, og et kup glæder dem. Gå et par måneder uden handel med dem, og det begynder at glide tilbage mod neutralt. At afvise et tilbud skader kun forholdet, hvis det er God eller Fremragende. Kun arbejde, du har udstyret til, tæller: leveringer, tankning, oprydning og slåning af rabatter gør aldrig." />
 		<text name="tc_help_relationships_3_title" text="At falde fra hinanden" />
 		<text name="tc_help_relationships_3" text="En landmand, der er kommet i konflikt med dig, tilbyder ingenting, før det bliver bedre, lidt hver måned. De fortæller det også til naboerne: dem i nærheden synes mindre om dig, og det gør handlen også." />
 		<text name="tc_help_relationships_4_title" text="Klager" />
@@ -3557,7 +3566,7 @@
 		<text name="tc_help_clearing_4_title" text="Joyriders" />
 		<text name="tc_help_clearing_4" text="Joyriders river en græsmark op. På en landmands mark bliver du tilbudt at pløje, og du kan derefter blive bedt om at så det tilbage til græs. På din egen mark er det bare uheld." />
 		<text name="tc_help_clearing_5_title" text="Afslag" />
-		<text name="tc_help_clearing_5" text="Kommunen og landmændene husker, når du afslår den slags arbejde." />
+		<text name="tc_help_clearing_5" text="At afvise arbejde for kommunen koster dig omdømme." />
 		<text name="tc_help_clearing_6_title" text="Rabatslåning" />
 		<text name="tc_help_clearing_6" text="Hver maj og oktober tilbyder kommunen slåning af rabatterne langs nogle af sine veje. I multiplayer får alle firmaer tilbuddet, og det første, der siger ja, får opgaven. Hvert stykke er tegnet ind på dit kort langs sin vej og bliver grønt, når det er slået. Slå det selv, med en hvilken som helst skårlægger, inden månedens udgang; der betales pr. meter vej. Det afslåede græs skal du ikke samle op: det fjernes, når opgaven er færdig. Nær et stykke kan en linje på jorden vise, hvor skårlæggeren skal køre: slå den til under Indstillinger eller med Højre Ctrl+G." />
 		<text name="tc_help_news_title" text="Klager, protester og gode nyheder" />

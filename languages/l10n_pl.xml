@@ -135,7 +135,9 @@
 		<text name="tc_inbox_equipmentStatusBusy" text="Zajęte" />
 		<text name="tc_inbox_equipmentStatusMissing" text="Brak" />
 		<text name="tc_equipment_need_cutter" text="Heder lub kombajn do %s" />
+		<text name="tc_equipment_need_forageCutter" text="Przystawka do sieczkarni na: %s" />
 		<text name="tc_equipment_need_harvester" text="Kombajn" />
+		<text name="tc_equipment_need_forageHarvester" text="Sieczkarnia" />
 		<text name="tc_equipment_need_cutterMismatch" text="Heder do %s pasujący do kombajnu" />
 		<text name="tc_equipment_need_tractor" text="Ciągnik" />
 		<text name="tc_equipment_need_seedTank" text="Zbiornik na nasiona (siewnik nie ma własnego zbiornika)" />
@@ -455,6 +457,7 @@
 		<text name="tc_jobType_roll" text="Wałowanie" />
 		<text name="tc_jobType_mulch" text="Mulczowanie" />
 		<text name="tc_jobType_silage" text="Kiszonka" />
+		<text name="tc_jobType_maizeSilage" text="Kiszonka z kukurydzy" />
 		<text name="tc_inbox_empty" text="Nic nie ma w Twojej skrzynce odbiorczej — sprawdź później lub wykup reklamę, aby przyciągnąć więcej osób." />
 		<text name="tc_inbox_columnType" text="Typ" />
 		<text name="tc_inbox_columnMessage" text="Wiadomość" />
@@ -1820,6 +1823,7 @@
 		<text name="tc_yardBales_fill_SILAGE" text="kiszonka" />
 		<text name="tc_yardBales_location" text="%s's yard" />
 		<text name="tc_silage_chip_mow" text="Skoszono %d%%" />
+		<text name="tc_silage_chip_chop" text="Pocięto %d%%" />
 		<text name="tc_silage_chip_fill" text="%d%% w silosie" />
 		<text name="tc_silage_chip_compact" text="Ubito %d%%" />
 		<text name="tc_silage_chip_blanket" text="Gotowe do przykrycia" />
@@ -1830,12 +1834,14 @@
 		<text name="tc_silage_fillShare" text="%s (%d%%)" />
 		<text name="tc_silage_expectedLabel" text="Oczekiwane" />
 		<text name="tc_silage_mownLabel" text="Skoszone" />
+		<text name="tc_silage_choppedLabel" text="Pocięte" />
 		<text name="tc_silage_blanketedLabel" text="Przykryte" />
 		<text name="tc_silage_blanketedYes" text="Tak" />
 		<text name="tc_silage_notBlanketed" text="Jeszcze nie" />
 		<text name="tc_silage_compactionLabel" text="Ubicie" />
 		<text name="tc_silage_listField" text="%s &gt; %s" />
 		<text name="tc_silage_offerNote" text="Skoś trawę, przewieź ją do silosu rolnika, jeździj po niej, aż będzie całkiem ubita, a potem ją przykryj. Zlecenie jest wykonane, gdy silos zostanie przykryty z co najmniej podaną liczbą litrów." />
+		<text name="tc_silage_chopOfferNote" text="Potnij uprawę sieczkarnią na przyczepę jadącą obok, wysyp ją do silosu rolnika, jeździj po niej, aż będzie całkiem ubita, a potem ją przykryj. Zlecenie jest wykonane, gdy silos zostanie przykryty z co najmniej podaną liczbą litrów." />
 		<text name="tc_yardBales_deliveryValue" text="Około %d bel %s (%s)" />
 		<text name="tc_yardBales_deliveredSuffix" text=", %d%% w" />
 		<text name="tc_yardBales_detailOrder" text="Zamówienie" />
@@ -2284,6 +2290,7 @@
 		<text name="tc_allocation_busy_lent" text="pożyczone rolnikowi" />
 		<text name="tc_allocation_busy_tipped" text="przy przewróconej przyczepie" />
 		<text name="tc_equipment_missing_cutter" text="heder lub kombajn, który może zbierać %s" />
+		<text name="tc_equipment_missing_forageCutter" text="przystawka do sieczkarni, która może ciąć: %s" />
 		<text name="tc_equipment_missing_cutterMismatch" text="heder do %s pasujący do kombajnu" />
 		<text name="tc_equipment_missing_extraCutter" text="tylko jeden heder (odznacz pozostałe)" />
 		<text name="tc_equipment_missing_haulTractor" text="ciągnik do transportu" />
@@ -2294,6 +2301,7 @@
 		<text name="tc_haulage_unloadLocked" text="Ten plon należy do klienta - jest odbierany z kombajnu, więc nie można go rozładować." />
 		<text name="tc_equipment_anyCrop" text="ta uprawa" />
 		<text name="tc_equipment_missing_harvester" text="kombajn" />
+		<text name="tc_equipment_missing_forageHarvester" text="sieczkarnia" />
 		<text name="tc_equipment_missing_tractor" text="ciągnik" />
 		<text name="tc_equipment_missing_carrier" text="na czym zamontowany jest sprzęt (wybierz bronę wirnikową, na której zamontowany jest również siewnik)" />
 		<text name="tc_equipment_missing_implement_cultivate" text="kultywator" />
@@ -3095,7 +3103,7 @@
 		<text name="tc_help_offers_title" text="Oferty pracy i skrzynka odbiorcza" />
 		<text name="tc_help_offers_1" text="Oferty pracy pojawiają się w Skrzynce odbiorczej wraz z powiadomieniem. Każda z nich zawiera pole, zakres prac, termin, cenę i klienta. Oferty są dopasowywane do posiadanych maszyn, a lista Potrzebnego sprzętu zawiera informację o tym, czy posiadasz każdą z nich. Zbiory pojawiają się częściej niż inne prace, gdy trzeba zebrać plony." />
 		<text name="tc_help_offers_2_title" text="Odpowiadanie na ofertę" />
-		<text name="tc_help_offers_2" text="Wybierz Wyceń, aby zaproponować swoją cenę (zobacz Ceny i wyceny), albo ją odrzuć. Zlecenie o stałej cenie przyjmuje się takim, jakie jest. Pozwolenie, by oferta wygasła, lub jej odrzucenie psuje relację z tym klientem." />
+		<text name="tc_help_offers_2" text="Wybierz Wyceń, aby zaproponować swoją cenę (zobacz Ceny i wyceny), albo ją odrzuć. Zlecenie o stałej cenie przyjmuje się takim, jakie jest. Pozwolenie, by oferta wygasła, psuje relację z tym klientem. Odrzucenie oferty szkodzi relacji tylko na poziomie Dobrze lub Doskonale. Liczy się tylko praca, do której masz sprzęt: dostawy, tankowanie, sprzątanie i koszenie poboczy nigdy." />
 		<text name="tc_help_offers_4_title" text="Rezerwacja z wyprzedzeniem" />
 		<text name="tc_help_offers_4" text="Niektóre oferty dotyczą upraw, które nie są jeszcze gotowe, na przykład zbiorów. Wskazują one dzień, w którym prace mogą się rozpocząć i nie można ich przydzielić przed tym terminem." />
 		<text name="tc_help_offers_5_title" text="Wiadomości" />
@@ -3133,6 +3141,7 @@
 		<text name="tc_help_jobTypes_5" text="Wiersz „Ekipa” w ofercie zawiera informację, czy pracownik może to zrobić, czy potrzeba dwóch osób, czy możesz to zrobić sam. Do prac herbicydowych potrzebny jest pracownik z certyfikatem opryskiwania." />
 		<text name="tc_help_jobTypes_6_title" text="Kiszonka" />
 		<text name="tc_help_jobTypes_6" text="Rolnik z pustym silosem przejazdowym na podwórzu może chcieć zakisić w nim pole trawy. Skoś pole, przewieź trawę do silosu (świeżą albo podwiędniętą), jeździj po niej, aż będzie całkiem ubita, a potem ją przykryj. Tylko ty możesz to przyjąć, ale części możesz zlecić pracownikom przez Courseplay albo AutoDrive. W trakcie zlecenia możesz wysypywać, spychać i ładować w tym silosie, ale nigdzie indziej na podwórzu. Szczegóły zlecenia pokazują, ile musi się tam znaleźć: około dziewięciu dziesiątych tego, co da pole. Zlecenie jest wykonane, gdy silos zostanie przykryty z taką ilością w środku. Przykryjesz go z mniejszą ilością albo przegapisz termin, a zlecenie przepada i rolnik opróżnia silos. Gdy kiszonka się ukisi, rolnik nią skarmia i silos znów jest wolny." />
+		<text name="tc_help_jobTypes_7" text="Do silosu może trafić też kukurydza, dopóki jest zielona. Weź sieczkarnię, przystawkę tnącą kukurydzę, przyczepy, które pojadą obok, i coś ciężkiego do ubijania. Zlecenie pojawia się od chwili, gdy uprawa nadaje się do cięcia, aż dojrzeje do zbioru, kiedykolwiek to jest na twojej mapie, i tylko tam, gdzie silos rolnika pomieści wszystko, co da pole. Hektar daje znacznie więcej niż trawa, więc zaplanuj zwózkę. Jeśli pole da mniej, niż oczekiwano, wymagana ilość spadnie, gdy wszystko będzie pocięte. Reszta jest taka sama jak przy trawie." />
 		<text name="tc_help_planning_title" text="Karta „Zadania”" />
 		<text name="tc_help_planning_1" text="Karta „Zadania” zawiera listę wszystkich podjętych przez Ciebie zadań. „Gotowe teraz” pokazuje zadania, które można wykonać dzisiaj, z terminem wykonania najwcześniej. „Nadchodzące” pokazuje zadania, które nie są jeszcze gotowe, takie jak zbiory, do dnia, w którym będą mogły się rozpocząć." />
 		<text name="tc_help_planning_2_title" text="Szczegóły zadania" />
@@ -3387,7 +3396,7 @@
 		<text name="tc_help_relationships_title" text="Relacje" />
 		<text name="tc_help_relationships_1" text="Relacja każdego rolnika z tobą to jego własne zdanie, wynikające z waszych interesów: Doskonale, Dobrze, Neutralnie, Słabo lub Wypadłem. Decyduje, jak często oferuje ci pracę i ile spodziewa się zapłacić." />
 		<text name="tc_help_relationships_2_title" text="Co ją napędza?" />
-		<text name="tc_help_relationships_2" text="Dobra praca ją buduje, słaba niszczy. Nieudane zlecenia, odrzucone lub zignorowane oferty, wyceny wyraźnie ponad ich oczekiwania i ściąganie długów kosztują cię, a okazja ich cieszy. Kilka miesięcy bez interesów i zaczyna wracać do neutralnej." />
+		<text name="tc_help_relationships_2" text="Dobra praca ją buduje, słaba niszczy. Nieudane zlecenia, zignorowane oferty, wyceny wyraźnie ponad ich oczekiwania i ściąganie długów kosztują cię, a okazja ich cieszy. Kilka miesięcy bez interesów i zaczyna wracać do neutralnej. Odrzucenie oferty szkodzi relacji tylko na poziomie Dobrze lub Doskonale. Liczy się tylko praca, do której masz sprzęt: dostawy, tankowanie, sprzątanie i koszenie poboczy nigdy." />
 		<text name="tc_help_relationships_3_title" text="Porażka" />
 		<text name="tc_help_relationships_3" text="Rolnik, który się z tobą pokłócił, nie oferuje nic, dopóki sytuacja się nie poprawi, stopniowo co miesiąc. Mówią też sąsiadom: sąsiedzi mają o tobie gorsze zdanie, podobnie jak i sam interes." />
 		<text name="tc_help_relationships_4_title" text="Skargi" />
@@ -3557,7 +3566,7 @@
 		<text name="tc_help_clearing_4_title" text="Jeźdźcy" />
 		<text name="tc_help_clearing_4" text="Jeźdźcy niszczą trawę na polu. Na polu rolnika oferuje się ci zaoranie, a następnie możesz zostać poproszony o zasianie trawy. Na własnym polu to po prostu pech." />
 		<text name="tc_help_clearing_5_title" text="Odrzucenie" />
-		<text name="tc_help_clearing_5" text="Rada i rolnicy pamiętają, kiedy odrzucasz tego typu zlecenia." />
+		<text name="tc_help_clearing_5" text="Odrzucenie zlecenia gminy kosztuje cię reputację." />
 		<text name="tc_help_clearing_6_title" text="Koszenie poboczy" />
 		<text name="tc_help_clearing_6" text="Co roku w maju i październiku gmina zleca koszenie poboczy wzdłuż niektórych swoich dróg. W trybie wieloosobowym oferta trafia do każdej firmy, a zlecenie dostaje ta, która przyjmie je pierwsza. Każdy odcinek jest zaznaczony na mapie wzdłuż swojej drogi i zmienia kolor na zielony po skoszeniu. Skoś go sam, dowolną kosiarką, do końca miesiąca; płatne za metr drogi. Skoszonej trawy nie trzeba zbierać: zostanie uprzątnięta po zakończeniu zlecenia. W pobliżu odcinka linia na ziemi może pokazać, którędy prowadzić kosiarkę: włącz ją w Ustawieniach lub prawym Ctrl+G." />
 		<text name="tc_help_news_title" text="Skargi, protesty i dobre wieści" />

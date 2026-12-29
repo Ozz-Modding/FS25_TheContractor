@@ -61,20 +61,71 @@ test("declining, letting an offer lapse and a refused quote cost different amoun
     local world, relationships, tc = setup()
     local R = TheContractorRelationships
 
+    relationships:adjust(1, 5, 50)
     world:addOffer(1)
     tc.Jobs:transitionJobState(1, 1, TheContractorJob.STATE.DECLINED)
-    assertEquals(relationships:getScore(1, 5), -R.DECLINED_LOSS, "declined by the player")
+    assertEquals(relationships:getScore(1, 5), 50 - R.DECLINED_LOSS, "declined by the player")
 
     world:addOffer(2)
     g_currentMission.environment.currentMonotonicDay = 13
     tc.Jobs:onDayChanged()
-    assertEquals(relationships:getScore(1, 5), -R.DECLINED_LOSS - R.LAPSED_LOSS, "left to lapse")
+    assertEquals(relationships:getScore(1, 5), 50 - R.DECLINED_LOSS - R.LAPSED_LOSS, "left to lapse")
 
     -- 214: 15 points over what they expected: 3 steps of the knock.
     world:addOffer(3)
     assertEquals(tc.Jobs:proposeQuote(1, 3, 0.15), TheContractorQuotes.OUTCOME.REFUSED)
-    assertEquals(relationships:getScore(1, 5), -R.DECLINED_LOSS - R.LAPSED_LOSS - 3, "refused, by the gap")
+    assertEquals(relationships:getScore(1, 5), 50 - R.DECLINED_LOSS - R.LAPSED_LOSS - 3, "refused, by the gap")
     assertEquals(relationships:getScore(2, 5), 0, "another farm's is untouched")
+end)
+
+test("declining only costs with a customer in the good band or above", function()
+    local world, relationships, tc = setup()
+    local R = TheContractorRelationships
+
+    local function decline(id, score)
+        relationships:applyScore(1, 5, score)
+        world:addOffer(id)
+        tc.Jobs:transitionJobState(1, id, TheContractorJob.STATE.DECLINED)
+        return relationships:getScore(1, 5) - score
+    end
+    assertEquals(decline(1, 0), 0, "neutral")
+    assertEquals(decline(2, 14), 0, "the top of neutral")
+    assertEquals(decline(3, -30), 0, "poor")
+    assertEquals(relationships.lastDealings[1], nil, "not a dealing, so the drift isn't held off")
+    assertEquals(decline(4, 15), -R.DECLINED_LOSS, "good")
+    assertEquals(decline(5, 60), -R.DECLINED_LOSS, "excellent")
+
+    relationships:applyScore(1, 5, 0)
+    world:addOffer(6)
+    g_currentMission.environment.currentMonotonicDay = 13
+    tc.Jobs:onDayChanged()
+    assertEquals(relationships:getScore(1, 5), -R.LAPSED_LOSS, "a lapse still costs at neutral")
+end)
+
+test("an offer the farm hasn't the kit for costs nothing, declined or left to lapse", function()
+    local world, relationships, tc = setup()
+    local R = TheContractorRelationships
+    local owns = false
+    tc.Allocation = { ownsEquipmentFor = function() return owns end }
+
+    relationships:applyScore(1, 5, 50)
+    world:addOffer(1)
+    tc.Jobs:transitionJobState(1, 1, TheContractorJob.STATE.DECLINED)
+    assertEquals(relationships:getScore(1, 5), 50, "declined")
+    world:addOffer(2)
+    g_currentMission.environment.currentMonotonicDay = 13
+    tc.Jobs:onDayChanged()
+    assertEquals(relationships:getScore(1, 5), 50, "lapsed")
+
+    -- They had a price, so a refused quote still counts.
+    world:addOffer(3)
+    tc.Jobs:proposeQuote(1, 3, 0.15)
+    assertEquals(relationships:getScore(1, 5), 47, "quote refused")
+
+    owns = true
+    world:addOffer(4)
+    tc.Jobs:transitionJobState(1, 4, TheContractorJob.STATE.DECLINED)
+    assertEquals(relationships:getScore(1, 5), 47 - R.DECLINED_LOSS, "with the kit")
 end)
 
 test("a job with no customer moves nothing", function()

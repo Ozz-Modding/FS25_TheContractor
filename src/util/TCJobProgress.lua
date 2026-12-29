@@ -492,6 +492,12 @@ local JOB_TYPE_HANDLERS = {
     silage = { createModifier = createMowModifier, fruitTypeSource = "current", adjust = function(job, fieldFraction)
         return TheContractorSilage.getCompletion(job, fieldFraction)
     end },
+    -- 275: the same for a crop chopped, whose stubble isn't always its cut
+    -- state (green maize's).
+    maizeSilage = { createModifier = createHarvestModifier, fruitTypeSource = "current",
+        adjust = function(job, fieldFraction)
+            return TheContractorSilage.getCompletion(job, fieldFraction)
+        end },
 }
 
 local function resolveTargetFruitType(field, source)
