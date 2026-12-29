@@ -37,6 +37,11 @@
 -- Pay: LOAD_FEE plus RATE_PER_METER for the way there (and back, for both),
 -- at the job pay rate setting (base, scaled live as job prices are).
 --
+-- 273's building materials (materialDelivery) are a kind with no halves:
+-- pallets, each kept track of by itself, with an event of their own. All
+-- that's only theirs is TheContractorMaterials', which this hands over to
+-- wherever the kind matters (isMaterials).
+--
 -- State: job.transport, with the job (saved and sent), and self.replaced
 -- (the server's, saved).
 
@@ -47,6 +52,7 @@ TheContractorTransport.KIND = {
     MACHINE_DELIVERY = "machineDelivery",
     MACHINE_COLLECTION = "machineCollection",
     MACHINE_EXCHANGE = "machineExchange",
+    MATERIAL_DELIVERY = "materialDelivery",
 }
 local KIND = TheContractorTransport.KIND
 
@@ -186,8 +192,15 @@ local function isTakenOn(job)
         job.state == TheContractorJob.STATE.IN_PROGRESS
 end
 
+-- 273: whether it's a farmer's building materials (TheContractorMaterials).
+function TheContractorTransport.isMaterials(transport)
+    return transport ~= nil and transport.kind == KIND.MATERIAL_DELIVERY
+end
+
 function TheContractorTransport.hasHalf(transport, half)
-    if half == HALF.NEW then
+    if TheContractorTransport.isMaterials(transport) then
+        return false
+    elseif half == HALF.NEW then
         return transport.kind ~= KIND.MACHINE_COLLECTION
     end
     return transport.kind ~= KIND.MACHINE_DELIVERY
@@ -214,10 +227,10 @@ function TheContractorTransport.getHalfTitle(transport, half)
     return TheContractorFarmerFleet.getModelName(transport[half.xmlFilename])
 end
 
--- The job's machine's name for its title, or nil with both: neither alone
--- says what the job is.
+-- The job's machine's name for its title, or nil with both, or with
+-- materials: neither alone says what the job is.
 function TheContractorTransport.getTitle(transport)
-    if transport.kind == KIND.MACHINE_EXCHANGE then
+    if transport.kind == KIND.MACHINE_EXCHANGE or TheContractorTransport.isMaterials(transport) then
         return nil
     end
     return TheContractorTransport.getHalfTitle(transport, TheContractorTransport.getHalves(transport)[1])
@@ -229,9 +242,12 @@ function TheContractorTransport.isHalfWaiting(job, half)
         (job.transport[half.vehicleId] or 0) == 0
 end
 
--- Whether a job that's taken on is still waiting for its new machine, at the
--- shop.
+-- Whether a job that's taken on is still waiting for its new machine, or any
+-- of its materials, at the shop.
 function TheContractorTransport.isWaiting(job)
+    if TheContractorTransport.isMaterials(job.transport) then
+        return isTakenOn(job) and TheContractorMaterials.isWaiting(job.transport)
+    end
     return job.transport ~= nil and TheContractorTransport.isHalfWaiting(job, HALF.NEW)
 end
 
@@ -263,9 +279,12 @@ end
 
 -- The details' rows (the inbox, the Jobs tab and Job details), one for each
 -- machine, the new one's first: { labelKey, value }, its name and how it's
--- got on.
+-- got on. At most two (273: one for each material).
 function TheContractorTransport.getRows(job)
     local T = TheContractorTransport
+    if T.isMaterials(job.transport) then
+        return TheContractorMaterials.getRows(job.transport)
+    end
     local rows = {}
     for _, half in ipairs(T.getHalves(job.transport)) do
         local value, statusKey = T.getHalfTitle(job.transport, half), T.getStatusKey(job, half)
@@ -287,8 +306,12 @@ function TheContractorTransport.getVehicle(transport, half)
     return vehicle
 end
 
--- For the contract vehicles: the ids of the machines that are out.
+-- For the contract vehicles: the ids of the machines (or pallets) that are
+-- out.
 function TheContractorTransport.getVehicleIds(transport)
+    if TheContractorTransport.isMaterials(transport) then
+        return TheContractorMaterials.getVehicleIds(transport)
+    end
     local ids = {}
     for _, half in pairs(HALF) do
         if transport ~= nil and (transport[half.vehicleId] or 0) ~= 0 then
@@ -316,6 +339,9 @@ end
 
 -- The markings on the ground (YardBales): key -> area.
 function TheContractorTransport.getMarkedAreas(job)
+    if TheContractorTransport.isMaterials(job.transport) then
+        return { [job.id .. "_yard"] = isTakenOn(job) and TheContractorMaterials.getDropArea(job.transport) or nil }
+    end
     return {
         [job.id .. "_yard"] = TheContractorTransport.getDropArea(job, HALF.NEW),
         [job.id .. "_shop"] = TheContractorTransport.getDropArea(job, HALF.OLD),
@@ -325,13 +351,16 @@ end
 -- The map's circles (TCJobHotspots) and Tag Place's (TCJobTag), while the
 -- job's taken on: newMachine (the shop until it's out) and yard while the new
 -- one's to do, oldMachine (its yard spot until it's out) and shop while the
--- old one is. Each { x, z, radius } or nil.
+-- old one is. 273: materials (where they are) and yard. Each { x, z, radius }
+-- or nil.
 function TheContractorTransport.getSpots(job)
     local T = TheContractorTransport
     local transport = job.transport
     local spots = {}
     if transport == nil or not isTakenOn(job) then
         return spots
+    elseif T.isMaterials(transport) then
+        return TheContractorMaterials.getSpots(transport)
     end
     local function add(half, x, z, machineKey, areaKey)
         local area = T.getDropArea(job, half)
@@ -516,18 +545,18 @@ end
 -- Whether an area beside the shop will do: off the spawn places and any
 -- field, dry, about level, and nothing solid on it. baseY: the height the
 -- purchases appear at.
-function TheContractorTransport.isShopAreaClear(x, z, rotY, baseY, spawnAreas)
+function TheContractorTransport.isShopAreaClear(x, z, rotY, baseY, spawnAreas, width, length)
     local T = TheContractorTransport
-    local size = T.AREA_SIZE
-    if TCYardBays.overlapsAny(spawnAreas, TCYardBays.makeArea(x, z, rotY, size, size)) then
+    if TCYardBays.overlapsAny(spawnAreas, TCYardBays.makeArea(x, z, rotY, width, length)) then
         return false
     end
     local y = TCZoneOutlines.getFloorY(x, z, baseY, true)
     local vX, vZ = math.sin(rotY), math.cos(rotY)
     local low, high = y, y
     for _, corner in ipairs({ { 0, 0 }, { 1, 1 }, { 1, -1 }, { -1, 1 }, { -1, -1 } }) do
-        local cx = x + (vZ * corner[1] + vX * corner[2]) * size * 0.5
-        local cz = z + (-vX * corner[1] + vZ * corner[2]) * size * 0.5
+        local across, along = corner[1] * width * 0.5, corner[2] * length * 0.5
+        local cx = x + vZ * across + vX * along
+        local cz = z - vX * across + vZ * along
         local cy = TCZoneOutlines.getFloorY(cx, cz, baseY, true)
         low, high = math.min(low, cy), math.max(high, cy)
         if FSDensityMapUtil.getFieldDataAtWorldPosition(cx, cy, cz) or
@@ -535,36 +564,47 @@ function TheContractorTransport.isShopAreaClear(x, z, rotY, baseY, spawnAreas)
             return false
         end
     end
-    return high - low <= T.SHOP_AREA_MAX_STEP and TCParking.isAreaClear(x, z, rotY, size, size, nil, y)
+    return high - low <= T.SHOP_AREA_MAX_STEP and TCParking.isAreaClear(x, z, rotY, width, length, nil, y)
 end
 
--- Where a machine's left at the shop: the clear area nearest the spawn
+-- The clear area (AREA_SIZE square, or width x length) nearest the spawn
 -- places that doesn't block them, off their ends first, then in front of and
--- behind them. With none, the middle of the first spawn place (what's left
--- there goes at once, collectHalf). x, z, rotY, or nil on a map with no shop.
-function TheContractorTransport.pickShopArea()
+-- behind them: x, z, rotY, and the height the purchases appear at there. nil
+-- with none, or on a map with no shop.
+function TheContractorTransport.findShopArea(width, length)
     local T = TheContractorTransport
+    width, length = width or T.AREA_SIZE, length or T.AREA_SIZE
     local places = g_currentMission.storeSpawnPlaces or {}
-    if #places == 0 then
-        return nil
-    end
     local spawnAreas = T.getSpawnAreas()
-    local half = T.AREA_SIZE * 0.5
     for _, gap in ipairs(T.SHOP_AREA_GAPS) do
         for _, place in ipairs(places) do
             local rotY = MathUtil.getYRotationFromDirection(place.dirPerpX, place.dirPerpZ)
-            local off, across = half + gap, place.length * 0.5 + half + gap
+            local off, across = width * 0.5 + gap, (place.length + length) * 0.5 + gap
             for _, spot in ipairs({ { -off, 0 }, { place.width + off, 0 }, { place.width * 0.5, across },
                 { place.width * 0.5, -across } }) do
                 local x = place.startX + place.dirX * spot[1] + place.dirPerpX * spot[2]
                 local z = place.startZ + place.dirZ * spot[1] + place.dirPerpZ * spot[2]
-                if T.isShopAreaClear(x, z, rotY, place.startY, spawnAreas) then
-                    return x, z, rotY
+                if T.isShopAreaClear(x, z, rotY, place.startY, spawnAreas, width, length) then
+                    return x, z, rotY, place.startY
                 end
             end
         end
     end
-    local place = places[1]
+    return nil
+end
+
+-- Where a machine's left at the shop: a clear area beside it, or with none,
+-- the middle of the first spawn place (what's left there goes at once,
+-- collectHalf). x, z, rotY, or nil on a map with no shop.
+function TheContractorTransport.pickShopArea()
+    local x, z, rotY = TheContractorTransport.findShopArea()
+    if x ~= nil then
+        return x, z, rotY
+    end
+    local place = (g_currentMission.storeSpawnPlaces or {})[1]
+    if place == nil then
+        return nil
+    end
     TCLog.info("TheContractor: machineDelivery: nowhere clear beside the shop, using its spawn place")
     return place.startX + place.dirX * place.width * 0.5, place.startZ + place.dirZ * place.width * 0.5,
         MathUtil.getYRotationFromDirection(place.dirPerpX, place.dirPerpZ)
@@ -837,6 +877,10 @@ end
 -- Jobs:onJobAccepted: the new one comes out at the shop, the old one in the
 -- yard.
 function TheContractorTransport:onJobAccepted(job)
+    if TheContractorTransport.isMaterials(job.transport) then
+        g_currentMission.TheContractor.Materials:trySpawn(job)
+        return
+    end
     self:trySpawn(job)
     self:queueOld(job)
 end
@@ -992,6 +1036,12 @@ function TheContractorTransport:applyState(farmId, jobId, state)
         return
     end
     local transport = job.transport
+    if T.isMaterials(transport) then
+        transport.shopX, transport.shopZ = state.shopX, state.shopZ
+        TheContractorMaterials.applyPallets(job, state.pallets or {})
+        TheContractorRepairContracts.clearCache()
+        return
+    end
     local wasOut, wasHalfDone = (transport.vehicleId or 0) ~= 0, T.isHalfDone(job)
     for _, name in ipairs(T.STATE_FLOATS) do
         transport[name] = state[name]
@@ -1032,8 +1082,10 @@ end
 -- Delivered (server) --------------------------------------------------------------------------
 
 -- Whether a vehicle's on another one: strapped or gripped, or just standing
--- on a trailer's deck.
-function TheContractorTransport.isCarried(vehicle)
+-- on a trailer's deck. fromHeight: how far above its root node the deck's
+-- looked for from (1 m); 273's pallets are lower than that, and one stacked on
+-- it isn't carrying it.
+function TheContractorTransport.isCarried(vehicle, fromHeight)
     if vehicle.tensionMountObject ~= nil or vehicle.dynamicMountObject ~= nil then
         return true
     end
@@ -1048,7 +1100,7 @@ function TheContractorTransport.isCarried(vehicle)
         end
         return true
     end
-    raycastAll(x, y + 1, z, 0, -1, 0, TheContractorTransport.DECK_RAY_LENGTH, "onHit", finder, CollisionFlag.VEHICLE)
+    raycastAll(x, y + (fromHeight or 1), z, 0, -1, 0, TheContractorTransport.DECK_RAY_LENGTH, "onHit", finder, CollisionFlag.VEHICLE)
     return finder.found
 end
 
@@ -1085,6 +1137,9 @@ end
 -- TCJobProgress (server): the share of its halves that are done.
 function TheContractorTransport.getCompletion(job)
     local T = TheContractorTransport
+    if T.isMaterials(job.transport) then
+        return TheContractorMaterials.getCompletion(job.transport)
+    end
     local halves, done = T.getHalves(job.transport), 0
     for _, half in ipairs(halves) do
         if job.transport[half.done] or T.isDelivered(job, half) then
@@ -1097,6 +1152,9 @@ end
 -- Jobs:missJob: whether one of a job's machines never came out at all, which
 -- is nobody's fault.
 function TheContractorTransport.neverOut(job)
+    if TheContractorTransport.isMaterials(job.transport) then
+        return TheContractorMaterials.neverOut(job.transport)
+    end
     for _, half in ipairs(job.transport ~= nil and TheContractorTransport.getHalves(job.transport) or {}) do
         if not job.transport[half.wasOut] then
             return true
@@ -1172,7 +1230,9 @@ function TheContractorTransport:update(dt)
                 if job.state == TheContractorJob.STATE.OFFERED and not TheContractorTransport.hasYard(job) then
                     table.insert(yardless, job)
                 end
-                if job:isTerminal() then
+                if TheContractorTransport.isMaterials(job.transport) then
+                    g_currentMission.TheContractor.Materials:updateJob(job)
+                elseif job:isTerminal() then
                     if not job.transport.collected then
                         self:collectVehicles(job)
                     end
@@ -1195,6 +1255,9 @@ end
 function TheContractorTransport:remapVehicle(oldId, newId)
     for _, farmJobs in pairs(g_currentMission.TheContractor.Jobs.jobsByFarm) do
         for _, job in pairs(farmJobs) do
+            if TheContractorTransport.isMaterials(job.transport) then
+                TheContractorMaterials.remapVehicle(job.transport, oldId, newId)
+            end
             for _, half in pairs(HALF) do
                 local transport = job.transport
                 if transport ~= nil and transport[half.vehicleId] == oldId then
@@ -1231,7 +1294,9 @@ function TheContractorTransport:resolveSavedVehicles()
     for _, farmJobs in pairs(g_currentMission.TheContractor.Jobs.jobsByFarm) do
         for _, job in pairs(farmJobs) do
             local transport = job.transport
-            if transport ~= nil then
+            if TheContractorTransport.isMaterials(transport) then
+                TheContractorMaterials.resolveSavedVehicles(transport)
+            elseif transport ~= nil then
                 for _, half in pairs(HALF) do
                     local uniqueId = transport[half.uniqueId]
                     transport[half.vehicleId] = uniqueId ~= nil and TCVehicleIds.getObjectId(uniqueId) or nil
@@ -1289,6 +1354,9 @@ function TheContractorTransport.writeStream(streamId, transport)
         for _, name in ipairs(BOOL_FIELDS) do
             streamWriteBool(streamId, transport[name] == true)
         end
+        if TheContractorTransport.isMaterials(transport) then
+            TheContractorMaterials.writeStream(streamId, transport)
+        end
     end
 end
 
@@ -1313,6 +1381,9 @@ function TheContractorTransport.readStream(streamId)
     end
     for _, name in ipairs(BOOL_FIELDS) do
         transport[name] = streamReadBool(streamId)
+    end
+    if TheContractorTransport.isMaterials(transport) then
+        TheContractorMaterials.readStream(streamId, transport)
     end
     return transport
 end
@@ -1343,6 +1414,9 @@ function TheContractorTransport.saveToXML(xmlFile, key, transport)
             setXMLString(xmlFile, key .. "#" .. name, uniqueId)
         end
     end
+    if TheContractorTransport.isMaterials(transport) then
+        TheContractorMaterials.saveToXML(xmlFile, key, transport)
+    end
 end
 
 function TheContractorTransport.loadFromXML(xmlFile, key)
@@ -1367,6 +1441,9 @@ function TheContractorTransport.loadFromXML(xmlFile, key)
     end
     for name in pairs(UNIQUE_ID_FIELDS) do
         transport[name] = getXMLString(xmlFile, key .. "#" .. name)
+    end
+    if TheContractorTransport.isMaterials(transport) then
+        TheContractorMaterials.loadFromXML(xmlFile, key, transport)
     end
     return transport
 end

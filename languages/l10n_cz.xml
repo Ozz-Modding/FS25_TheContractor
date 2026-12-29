@@ -170,6 +170,7 @@
 		<text name="tc_equipment_need_palletFlatbed" text="Plochý přívěs (a vysokozdvižný vozík nebo nakladač) na farmářovy palety na jeho dvoře" />
 		<text name="tc_equipment_need_animalTrailerTractor" text="Traktor pro farmářův přívěs na zvířata (čeká naložený)" />
 		<text name="tc_equipment_need_machineTransport" text="Nic, pokud lze strojem jet; jinak traktor nebo podvalník" />
+		<text name="tc_equipment_need_materialFlatbed" text="Plochý přívěs (a vysokozdvižný vozík nebo nakladač) na farmářovy palety u obchodu" />
 		<text name="tc_equipment_need_diesel" text="Nafta z vašich vlastních zásob, v čemkoli, co ji přepravuje (přívěs na palivo, paleta s naftou)" />
 		<text name="tc_equipment_need_impactWrench" text="Rázový utahovák (Advanced Damage System)" />
 		<text name="tc_detail_age" text="Věk" />
@@ -438,6 +439,7 @@
 		<text name="tc_jobType_machineDelivery" text="Dodat stroj" />
 		<text name="tc_jobType_machineCollection" text="Odvézt stroj" />
 		<text name="tc_jobType_machineExchange" text="Vyměnit stroje" />
+		<text name="tc_jobType_materialDelivery" text="Dodat materiál" />
 		<text name="tc_jobType_emergencyRefuel" text="Nouzové doplnění paliva" />
 		<text name="tc_jobType_attendAuction" text="Účast na aukci" />
 		<text name="tc_jobType_attendShow" text="Zúčastněte se výstavy" />
@@ -1911,6 +1913,9 @@
 		<text name="tc_yardPallets_offerBody_injured" text="Můj pracovník je zraněný a nějakou dobu nebude jezdit, a nikoho jiného nemám. Na dvoře čeká %s palet %s, které musí do %s. Mohl bys přijet s plochým přívěsem, naložit je a odvézt? Zaplatím ti přepravu, peníze za zboží jdou mně. Díky, %s" />
 		<text name="tc_yardPallets_offerBody_sick" text="Můj pracovník onemocněl a je na několik dní mimo, a nemám nikoho dalšího, kdo by řídil. Na dvoře čeká %s palet %s, které musí do %s. Mohl bys přijet s plochým přívěsem, naložit je a odvézt? Zaplatím ti přepravu, peníze za zboží jdou mně. Díky, %s" />
 		<text name="tc_yardPallets_offerBody_left" text="Můj pracovník dnes ráno bez výpovědi odešel a nemám nikoho, kdo by řídil. Na dvoře čeká %s palet %s, které musí do %s. Mohl bys přijet s plochým přívěsem, naložit je a odvézt? Zaplatím ti přepravu, peníze za zboží jdou mně. Díky, %s" />
+		<text name="tc_yardPallets_surplusBody_injured" text="Můj pracovník je zraněný a nějakou dobu nebude jezdit, a nikoho jiného nemám. Na dvoře čeká %s palet %s, které musí do %s. Zbyly ze stavby. Mohl bys přijet s plochým přívěsem, naložit je a odvézt? Zaplatím ti přepravu, peníze za zboží jdou mně. Díky, %s" />
+		<text name="tc_yardPallets_surplusBody_sick" text="Můj pracovník onemocněl a je na několik dní mimo, a nemám nikoho dalšího, kdo by řídil. Na dvoře čeká %s palet %s, které musí do %s. Zbyly ze stavby. Mohl bys přijet s plochým přívěsem, naložit je a odvézt? Zaplatím ti přepravu, peníze za zboží jdou mně. Díky, %s" />
+		<text name="tc_yardPallets_surplusBody_left" text="Můj pracovník dnes ráno bez výpovědi odešel a nemám nikoho, kdo by řídil. Na dvoře čeká %s palet %s, které musí do %s. Zbyly ze stavby. Mohl bys přijet s plochým přívěsem, naložit je a odvézt? Zaplatím ti přepravu, peníze za zboží jdou mně. Díky, %s" />
 		<text name="tc_yardPallets_deliveryValue" text="%s palet %s do %s" />
 		<text name="tc_yardPallets_missedNotification" text="Zakázka selhala: farmářovy palety nebyly včas prodány." />
 		<text name="tc_yardPallets_claimTitle" text="Reklamace: palety, které nikdy nedorazily" />
@@ -1957,6 +1962,22 @@
 		<text name="tc_machineDelivery_shop" text="Obchod" />
 		<text name="tc_machineCollection_missedNotification" text="Zakázka selhala: farmářův starý stroj nebyl odvezen do obchodu do stanoveného termínu." />
 		<text name="tc_machineExchange_missedNotification" text="Zakázka selhala: farmářovy stroje nebyly vyměněny do stanoveného termínu." />
+		<text name="tc_materialDelivery_eventName" text="Farmářův stavební materiál k dodání" />
+		<text name="tc_materialDelivery_offerTitle" text="Můžeš mi vyzvednout stavební materiál?" />
+		<text name="tc_materialDelivery_offerBody" text="%s Materiál je připravený u obchodu (%s) a nemám nikoho, kdo by ho vyzvedl. Mohl bys přijet s plochým přívěsem, naložit ho a odvézt na můj dvůr? Palety slož do vyznačeného prostoru, mimo přívěs. Zaplatím ti přepravu. Díky, %s" />
+		<text name="tc_materialDelivery_reason_barn" text="Stavím novou stodolu." />
+		<text name="tc_materialDelivery_reason_roof" text="Střecha mé kůlny dosloužila a dávám na ni novou." />
+		<text name="tc_materialDelivery_reason_wall" text="Stavím znovu zeď na dvoře." />
+		<text name="tc_materialDelivery_reason_shed" text="Stavím novou halu na stroje." />
+		<text name="tc_materialDelivery_reason_cottages" text="Přestavuji starou stodolu na rekreační chalupy." />
+		<text name="tc_materialDelivery_label" text="Materiál" />
+		<text name="tc_materialDelivery_rowValue" text="%d x %s" />
+		<text name="tc_materialDelivery_rowDelivered" text="%d x %s (dodáno: %d)" />
+		<text name="tc_materialDelivery_chip" text="Dodáno %d z %d" />
+		<text name="tc_materialDelivery_readyNotification" text="Farmářův stavební materiál je připravený u obchodu." />
+		<text name="tc_materialDelivery_missedNotification" text="Zakázka selhala: farmářův stavební materiál nebyl dodán do stanoveného termínu." />
+		<text name="tc_materialDelivery_claimTitle" text="Reklamace: materiál, který nedorazil" />
+		<text name="tc_materialDelivery_claimBody" text="Měl jsi mi přivézt stavební materiál z obchodu a nedorazil všechen (chybějící palety: %s). Uplatnil jsem náhradu jeho hodnoty a zaplatil jsi %s. Na to nezapomenu. %s" />
 		<text name="tc_refuel_eventName" text="Farmářskému stroji došla nafta" />
 		<text name="tc_refuel_offerTitle" text="Můžete mi přinést naftu?" />
 		<text name="tc_refuel_offerBody_headland" text="Moje %s vyčerpala palivo na poli %s. Snažil jsem se dokončit souvrat, než jsem natankoval, a ono zakašlalo a zastavilo se s jedním přejezdem před koncem. Mohl byste mi dnes přivézt naftu? %s mě dostane domů. Zaplatím za naftu a vaši práci. Díky, %s" />
@@ -2689,6 +2710,7 @@
 		<text name="tc_claims_cause_cropSpill" text="nechal na poli náklad sklápěcího přívěsu" />
 		<text name="tc_claims_cause_grainTaken" text="ponechal náklad, který měl být prodán farmáři" />
 		<text name="tc_claims_cause_palletsTaken" text="si nechal palety, které měly být prodány pro farmáře" />
+		<text name="tc_claims_cause_materialsTaken" text="si nechal stavební materiál určený pro farmáře" />
 		<text name="tc_overhead_tradeAssociation" text="Asociace zemědělských dodavatelů" />
 		<text name="tc_overhead_tradeAssociation_desc" text="Členství v obchodním sdružení, %s ročně. Členové získají o 5%% vyšší reputaci za zakázku, slevu 25%% na certifikační kurzy a levnější právní krytí." />
 		<text name="tc_overhead_legalExpenses" text="Pojištění právních výloh" />
@@ -3393,7 +3415,7 @@
 		<text name="tc_help_leasing_6_title" text="Propachtování vlastní půdy" />
 		<text name="tc_help_leasing_6" text="Vlastní půdu můžete propachtovat farmáři, pokud na ní nic nestojí. Vyberte ji na mapě ve hře, zvolte Propachtovat půdu a pak dobu a pachtovné. Farmáři z okolí odpovědí do schránky. Ten, kterého přijmete, vám každý měsíc platí a hospodaří na půdě jako na své, takže vám mohou být nabídnuty práce na ní. Prodat ji zatím nemůžete, ale dál se počítá do toho, kolik si můžete půjčit. Předčasné ukončení stojí až tři měsíční pachtovné." />
 		<text name="tc_help_farmerYards_title" text="Farmářské dvory" />
-		<text name="tc_help_farmerYards_1" text="Farmy na mapě, které žádný hráč nevlastní, jsou farmářské dvory, vybudované z jejich budov. Za denního světla farmář stojí na svém dvoře. V jejich stájích jsou zvířata, která uvidíš, když jsi poblíž dvora (vypíná je nastavení Zobrazit zvířata NPC farmářů). Občas tě farmář požádá, abys prodal, co jeho zvířata vyprodukují: pár palet na jeho dvoře, které odvezeš na vlastním plochém přívěsu do prodejního místa. Mapa ve hře ukazuje na pozemku dvora jméno farmáře a číslo pozemku." />
+		<text name="tc_help_farmerYards_1" text="Farmy na mapě, které žádný hráč nevlastní, jsou farmářské dvory, vybudované z jejich budov. Za denního světla farmář stojí na svém dvoře. V jejich stájích jsou zvířata, která uvidíš, když jsi poblíž dvora (vypíná je nastavení Zobrazit zvířata NPC farmářů). Občas tě farmář požádá, abys prodal, co jeho zvířata vyprodukují: pár palet na jeho dvoře, které odvezeš na vlastním plochém přívěsu do prodejního místa. Mapa ve hře ukazuje na pozemku dvora jméno farmáře a číslo pozemku. Může tě také požádat, abys prodal, co zbylo ze stavby, nebo přivezl palety se stavebním materiálem z obchodu: slož je do vyznačeného prostoru na jeho dvoře, mimo přívěs." />
 		<text name="tc_help_farmerYards_2_title" text="Vymezení dvora" />
 		<text name="tc_help_farmerYards_2" text="Hostitel nebo administrátor může označit zemědělskou půdu jako farmářský dvůr nebo ji vyloučit z jejího políčka na herní mapě. Značka středu dvora (nabídka výstavby) určuje, kde se skutečný střed dvora nachází. Stojany pro stroje na dvorku (velikost upravíte posunutím stran) označují, kam by měly farmářské stroje a přívěsy vyjet: stroj vjede do volného stání, kam se vejde, dříve než kamkoli jinam, takže je umístěte tam, kam se dostanete traktorem." />
 		<text name="tc_help_farmerYards_3_title" text="Úprava" />

@@ -303,6 +303,7 @@ source(TheContractor.dir .. "src/business/YardHaul.lua")
 source(TheContractor.dir .. "src/business/YardPallets.lua")
 source(TheContractor.dir .. "src/business/YardAnimals.lua")
 source(TheContractor.dir .. "src/business/Transport.lua")
+source(TheContractor.dir .. "src/business/Materials.lua")
 source(TheContractor.dir .. "src/business/Silage.lua")
 source(TheContractor.dir .. "src/business/EmergencyRefuel.lua")
 source(TheContractor.dir .. "src/business/FarmerLandChanges.lua")
@@ -653,6 +654,9 @@ function TheContractor:loadMap()
     -- 271: a farmer's new machine to fetch from the shop.
     self.Transport = TheContractorTransport.new()
     self.Transport:register(self.RandomEvents, self.Inbox)
+    -- 273: and their building materials (a transport job too).
+    self.Materials = TheContractorMaterials.new()
+    self.Materials:register(self.RandomEvents, self.Inbox)
     -- 230: grass silage into a farmer's bunker, and the bunkers fed out
     -- once they've fermented.
     self.Silage = TheContractorSilage.new()

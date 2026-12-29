@@ -465,6 +465,8 @@ local JOB_TYPE_HANDLERS = {
     machineDelivery = TRANSPORT_HANDLER,
     machineCollection = TRANSPORT_HANDLER,
     machineExchange = TRANSPORT_HANDLER,
+    -- 273: a farmer's building materials, put down in their yard.
+    materialDelivery = TRANSPORT_HANDLER,
     -- 127: a farmer's machine, filled to the target share of its tank.
     emergencyRefuel = { getCompletion = function(job)
         return TheContractorEmergencyRefuel.getCompletion(job)

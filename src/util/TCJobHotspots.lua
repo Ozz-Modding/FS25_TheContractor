@@ -219,9 +219,10 @@ function TCJobHotspots.getSpotPositions(farmId)
             positions[job.id] = trailer or back
             positions[job.id .. "_dealer"] = dealer
         elseif job.transport ~= nil then
-            -- 271: on the farmer's machines, and where they're to be left.
+            -- 271: on the farmer's machines, and where they're to be left (273:
+            -- or their building materials).
             local spots = TheContractorTransport.getSpots(job)
-            positions[job.id] = spots.newMachine or spots.oldMachine
+            positions[job.id] = spots.newMachine or spots.oldMachine or spots.materials
             positions[job.id .. "_old"] = spots.newMachine ~= nil and spots.oldMachine or nil
             positions[job.id .. "_yard"] = spots.yard
             positions[job.id .. "_shop"] = spots.shop

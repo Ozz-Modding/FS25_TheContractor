@@ -170,6 +170,7 @@
 		<text name="tc_equipment_need_palletFlatbed" text="Przyczepa platforma (i wózek widłowy lub ładowarka) na palety rolnika na jego podwórzu" />
 		<text name="tc_equipment_need_animalTrailerTractor" text="Ciągnik do przyczepy rolnika na zwierzęta (czeka załadowana)" />
 		<text name="tc_equipment_need_machineTransport" text="Nic, jeśli maszyną da się jechać; w przeciwnym razie ciągnik lub laweta" />
+		<text name="tc_equipment_need_materialFlatbed" text="Przyczepa platforma (i wózek widłowy lub ładowarka) na palety rolnika przy sklepie" />
 		<text name="tc_equipment_need_diesel" text="Olej napędowy z własnego magazynu, w czymkolwiek go przewozisz (przyczepa paliwowa, paleta ze zbiornikiem oleju napędowego)" />
 		<text name="tc_equipment_need_impactWrench" text="Klucz udarowy (Advanced Damage System)" />
 		<text name="tc_detail_age" text="Wiek" />
@@ -438,6 +439,7 @@
 		<text name="tc_jobType_machineDelivery" text="Dostawa maszyny" />
 		<text name="tc_jobType_machineCollection" text="Odbiór maszyny" />
 		<text name="tc_jobType_machineExchange" text="Wymiana maszyn" />
+		<text name="tc_jobType_materialDelivery" text="Dostawa materiałów" />
 		<text name="tc_jobType_emergencyRefuel" text="Awaryjne tankowanie" />
 		<text name="tc_jobType_attendAuction" text="Weź udział w aukcji" />
 		<text name="tc_jobType_attendShow" text="Weź udział w pokazie" />
@@ -1911,6 +1913,9 @@
 		<text name="tc_yardPallets_offerBody_injured" text="Mój pracownik jest ranny i przez jakiś czas nie będzie jeździł, a nie mam nikogo innego. Na podwórzu czeka %s palet %s, które muszą trafić do %s. Możesz przyjechać z platformą, załadować je i tam zawieźć? Zapłacę ci za transport; pieniądze za towar idą do mnie. Dzięki, %s" />
 		<text name="tc_yardPallets_offerBody_sick" text="Mój pracownik zachorował i nie będzie go kilka dni, a nie mam nikogo innego do jazdy. Na podwórzu czeka %s palet %s, które muszą trafić do %s. Możesz przyjechać z platformą, załadować je i tam zawieźć? Zapłacę ci za transport; pieniądze za towar idą do mnie. Dzięki, %s" />
 		<text name="tc_yardPallets_offerBody_left" text="Mój pracownik odszedł dziś rano bez uprzedzenia i nie mam nikogo do jazdy. Na podwórzu czeka %s palet %s, które muszą trafić do %s. Możesz przyjechać z platformą, załadować je i tam zawieźć? Zapłacę ci za transport; pieniądze za towar idą do mnie. Dzięki, %s" />
+		<text name="tc_yardPallets_surplusBody_injured" text="Mój pracownik jest ranny i przez jakiś czas nie będzie jeździł, a nie mam nikogo innego. Na podwórzu czeka %s palet %s, które muszą trafić do %s. Zostały z budowy. Możesz przyjechać z platformą, załadować je i tam zawieźć? Zapłacę ci za transport; pieniądze za towar idą do mnie. Dzięki, %s" />
+		<text name="tc_yardPallets_surplusBody_sick" text="Mój pracownik zachorował i nie będzie go kilka dni, a nie mam nikogo innego do jazdy. Na podwórzu czeka %s palet %s, które muszą trafić do %s. Zostały z budowy. Możesz przyjechać z platformą, załadować je i tam zawieźć? Zapłacę ci za transport; pieniądze za towar idą do mnie. Dzięki, %s" />
+		<text name="tc_yardPallets_surplusBody_left" text="Mój pracownik odszedł dziś rano bez uprzedzenia i nie mam nikogo do jazdy. Na podwórzu czeka %s palet %s, które muszą trafić do %s. Zostały z budowy. Możesz przyjechać z platformą, załadować je i tam zawieźć? Zapłacę ci za transport; pieniądze za towar idą do mnie. Dzięki, %s" />
 		<text name="tc_yardPallets_deliveryValue" text="%s palet %s do %s" />
 		<text name="tc_yardPallets_missedNotification" text="Zlecenie nieudane: palety rolnika nie zostały sprzedane w terminie." />
 		<text name="tc_yardPallets_claimTitle" text="Roszczenie: palety, które nigdy nie dotarły" />
@@ -1957,6 +1962,22 @@
 		<text name="tc_machineDelivery_shop" text="Sklep" />
 		<text name="tc_machineCollection_missedNotification" text="Zadanie nieudane: stara maszyna rolnika nie została zawieziona do sklepu przed terminem." />
 		<text name="tc_machineExchange_missedNotification" text="Zadanie nieudane: maszyny rolnika nie zostały wymienione przed terminem." />
+		<text name="tc_materialDelivery_eventName" text="Materiały budowlane rolnika do dostarczenia" />
+		<text name="tc_materialDelivery_offerTitle" text="Możesz odebrać moje materiały budowlane?" />
+		<text name="tc_materialDelivery_offerBody" text="%s Materiały czekają przy sklepie (%s), a nie mam nikogo, kto by je odebrał. Możesz przyjechać z platformą, załadować je i zawieźć na moje podwórze? Postaw palety w oznaczonym miejscu, nie na przyczepie. Zapłacę ci za transport. Dzięki, %s" />
+		<text name="tc_materialDelivery_reason_barn" text="Stawiam nową stodołę." />
+		<text name="tc_materialDelivery_reason_roof" text="Dach mojej szopy jest do niczego i kładę nowy." />
+		<text name="tc_materialDelivery_reason_wall" text="Odbudowuję mur na podwórzu." />
+		<text name="tc_materialDelivery_reason_shed" text="Stawiam nową halę na maszyny." />
+		<text name="tc_materialDelivery_reason_cottages" text="Przerabiam starą stodołę na domki letniskowe." />
+		<text name="tc_materialDelivery_label" text="Materiały" />
+		<text name="tc_materialDelivery_rowValue" text="%d x %s" />
+		<text name="tc_materialDelivery_rowDelivered" text="%d x %s (dostarczono: %d)" />
+		<text name="tc_materialDelivery_chip" text="Dostarczono %d z %d" />
+		<text name="tc_materialDelivery_readyNotification" text="Materiały budowlane rolnika czekają przy sklepie." />
+		<text name="tc_materialDelivery_missedNotification" text="Zadanie nieudane: materiały budowlane rolnika nie zostały dostarczone przed terminem." />
+		<text name="tc_materialDelivery_claimTitle" text="Roszczenie: materiały, które nie dotarły" />
+		<text name="tc_materialDelivery_claimBody" text="Miałeś przywieźć moje materiały budowlane ze sklepu, a nie wszystkie dotarły (brakujące palety: %s). Zażądałem ich wartości i zapłaciłeś %s. Nie zapomnę tego. %s" />
 		<text name="tc_refuel_eventName" text="Maszyna rolnicza na ropę naftową" />
 		<text name="tc_refuel_offerTitle" text="Czy możesz mi przynieść trochę ropy naftowej?" />
 		<text name="tc_refuel_offerBody_headland" text="Mój %s skończył się na Polu %s. Próbowałem dojechać do końca na uwrociu, zanim zatankowałem, ale zakaszlał i zgasł na jednym przejeździe. Czy mógłbyś mi dziś przywieźć trochę oleju napędowego? %s dowiezie mnie do domu. Zapłacę za paliwo i za twój kłopot. Dzięki, %s" />
@@ -2689,6 +2710,7 @@
 		<text name="tc_claims_cause_cropSpill" text="pozostawił na polu ładunek z przewróconej przyczepy" />
 		<text name="tc_claims_cause_grainTaken" text="zatrzymał ładunek, który miał zostać sprzedany Rolnik" />
 		<text name="tc_claims_cause_palletsTaken" text="zatrzymał palety, które miały być sprzedane dla rolnika" />
+		<text name="tc_claims_cause_materialsTaken" text="zatrzymał materiały budowlane przeznaczone dla rolnika" />
 		<text name="tc_overhead_tradeAssociation" text="Stowarzyszenie Wykonawców Rolnych" />
 		<text name="tc_overhead_tradeAssociation_desc" text="Członkostwo w stowarzyszeniu branżowym, %s rocznie. Członkowie zyskują o 5%% więcej reputacji za każde zlecenie, otrzymują 25%% zniżki na kursy certyfikacyjne i tańsze ubezpieczenie prawne." />
 		<text name="tc_overhead_legalExpenses" text="Ubezpieczenie kosztów prawnych" />
@@ -3393,7 +3415,7 @@
 		<text name="tc_help_leasing_6_title" text="Wydzierżawianie własnej ziemi" />
 		<text name="tc_help_leasing_6" text="Możesz wydzierżawić własną ziemię rolnikowi, jeśli nic na niej nie stoi. Wybierz ją na mapie w grze, kliknij Wydzierżaw tę ziemię, a potem wybierz okres i czynsz. Okoliczni rolnicy odpowiadają w skrzynce. Ten, którego przyjmiesz, płaci ci co miesiąc i uprawia ziemię jak własną, więc prace na niej mogą trafić do ciebie. W tym czasie nie możesz jej sprzedać, ale nadal liczy się do kwoty, jaką możesz pożyczyć. Wcześniejsze zakończenie kosztuje do trzech miesięcznych czynszów." />
 		<text name="tc_help_farmerYards_title" text="Podwórka rolnika" />
-		<text name="tc_help_farmerYards_1" text="Gospodarstwa na mapie, których nie posiada żaden gracz, to podwórka rolnika, prowadzone z budynków. W świetle dziennym rolnik stoi na swoim podwórku. W ich budynkach są zwierzęta, które widzisz w pobliżu podwórza (ustawienie Pokaż zwierzęta rolników NPC je wyłącza). Od czasu do czasu rolnik prosi cię o sprzedanie tego, co dają jego zwierzęta: kilka palet na podwórzu, które zawieziesz własną platformą do punktu sprzedaży. Mapa w grze pokazuje na działce podwórza nazwisko rolnika wraz z jej numerem." />
+		<text name="tc_help_farmerYards_1" text="Gospodarstwa na mapie, których nie posiada żaden gracz, to podwórka rolnika, prowadzone z budynków. W świetle dziennym rolnik stoi na swoim podwórku. W ich budynkach są zwierzęta, które widzisz w pobliżu podwórza (ustawienie Pokaż zwierzęta rolników NPC je wyłącza). Od czasu do czasu rolnik prosi cię o sprzedanie tego, co dają jego zwierzęta: kilka palet na podwórzu, które zawieziesz własną platformą do punktu sprzedaży. Mapa w grze pokazuje na działce podwórza nazwisko rolnika wraz z jej numerem. Rolnik może też poprosić o sprzedanie tego, co zostało z budowy, albo o przywiezienie palet z materiałami budowlanymi ze sklepu: postaw je w oznaczonym miejscu na podwórzu, nie na przyczepie." />
 		<text name="tc_help_farmerYards_2_title" text="Ustawienie podwórza" />
 		<text name="tc_help_farmerYards_2" text="Gospodarz lub administrator może oznaczyć pole uprawne jako gospodarstwo rolne lub wykluczyć je z odpowiedniego pola na mapie w grze. Znacznik środka podwórza (menu konstrukcyjne) określa, gdzie tak naprawdę znajduje się środek podwórza. Stanowiska maszyn rolniczych (rozmiar zmienia się, przesuwając boki) oznaczają, gdzie powinny wyjechać maszyny i przyczepy rolnika: maszyna trafia na wolne stanowisko, na którym zmieści się wcześniej niż gdziekolwiek indziej, więc ustaw je tam, gdzie będzie można dojechać ciągnikiem." />
 		<text name="tc_help_farmerYards_3_title" text="Udekorowanie" />

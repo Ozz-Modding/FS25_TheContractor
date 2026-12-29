@@ -170,6 +170,7 @@
 		<text name="tc_equipment_need_palletFlatbed" text="Un remolque plataforma (y una carretilla o cargadora) para los palés del granjero en su patio" />
 		<text name="tc_equipment_need_animalTrailerTractor" text="Un tractor para el remolque de ganado del agricultor (espera cargado)" />
 		<text name="tc_equipment_need_machineTransport" text="Nada si la máquina se conduce; si no, un tractor o una góndola" />
+		<text name="tc_equipment_need_materialFlatbed" text="Un remolque plataforma (y una carretilla o cargadora) para los palés del granjero en la tienda" />
 		<text name="tc_equipment_need_diesel" text="Diésel de tu propio stock, en el vehículo que lo transporte (remolque de combustible, palé de tanque de diésel)" />
 		<text name="tc_equipment_need_impactWrench" text="Llave de impacto (Advanced Damage System)" />
 		<text name="tc_detail_age" text="Edad" />
@@ -438,6 +439,7 @@
 		<text name="tc_jobType_machineDelivery" text="Entregar máquina" />
 		<text name="tc_jobType_machineCollection" text="Recoger máquina" />
 		<text name="tc_jobType_machineExchange" text="Cambiar máquinas" />
+		<text name="tc_jobType_materialDelivery" text="Entregar materiales" />
 		<text name="tc_jobType_emergencyRefuel" text="Repostaje de emergencia" />
 		<text name="tc_jobType_attendAuction" text="Asistir a la subasta" />
 		<text name="tc_jobType_attendShow" text="Asistir al espectáculo" />
@@ -1911,6 +1913,9 @@
 		<text name="tc_yardPallets_offerBody_injured" text="Mi trabajador está herido y no conducirá en un tiempo, y no tengo a nadie más. Hay %s palés de %s esperando en el patio que tienen que ir a %s. ¿Podrías traer un remolque plataforma, cargarlos y llevarlos allí? Te pagaré el transporte; el dinero por ellos es para mí. Gracias, %s" />
 		<text name="tc_yardPallets_offerBody_sick" text="Mi trabajador se ha puesto enfermo y estará fuera unos días, y no tengo a nadie más que conduzca. Hay %s palés de %s esperando en el patio que tienen que ir a %s. ¿Podrías traer un remolque plataforma, cargarlos y llevarlos allí? Te pagaré el transporte; el dinero por ellos es para mí. Gracias, %s" />
 		<text name="tc_yardPallets_offerBody_left" text="Mi trabajador se fue esta mañana sin avisar y no tengo a nadie que conduzca. Hay %s palés de %s esperando en el patio que tienen que ir a %s. ¿Podrías traer un remolque plataforma, cargarlos y llevarlos allí? Te pagaré el transporte; el dinero por ellos es para mí. Gracias, %s" />
+		<text name="tc_yardPallets_surplusBody_injured" text="Mi trabajador está herido y no conducirá en un tiempo, y no tengo a nadie más. Hay %s palés de %s esperando en el patio que tienen que ir a %s. Son restos de una obra. ¿Podrías traer un remolque plataforma, cargarlos y llevarlos allí? Te pagaré el transporte; el dinero por ellos es para mí. Gracias, %s" />
+		<text name="tc_yardPallets_surplusBody_sick" text="Mi trabajador se ha puesto enfermo y estará fuera unos días, y no tengo a nadie más que conduzca. Hay %s palés de %s esperando en el patio que tienen que ir a %s. Son restos de una obra. ¿Podrías traer un remolque plataforma, cargarlos y llevarlos allí? Te pagaré el transporte; el dinero por ellos es para mí. Gracias, %s" />
+		<text name="tc_yardPallets_surplusBody_left" text="Mi trabajador se fue esta mañana sin avisar y no tengo a nadie que conduzca. Hay %s palés de %s esperando en el patio que tienen que ir a %s. Son restos de una obra. ¿Podrías traer un remolque plataforma, cargarlos y llevarlos allí? Te pagaré el transporte; el dinero por ellos es para mí. Gracias, %s" />
 		<text name="tc_yardPallets_deliveryValue" text="%s palés de %s a %s" />
 		<text name="tc_yardPallets_missedNotification" text="Trabajo fallido: los palés del granjero no se vendieron a tiempo." />
 		<text name="tc_yardPallets_claimTitle" text="Reclamación: palés que nunca llegaron" />
@@ -1957,6 +1962,22 @@
 		<text name="tc_machineDelivery_shop" text="Tienda" />
 		<text name="tc_machineCollection_missedNotification" text="Trabajo fallido: la máquina vieja del agricultor no se llevó a la tienda antes de la fecha límite." />
 		<text name="tc_machineExchange_missedNotification" text="Trabajo fallido: las máquinas del agricultor no se cambiaron antes de la fecha límite." />
+		<text name="tc_materialDelivery_eventName" text="Materiales de construcción de un granjero para entregar" />
+		<text name="tc_materialDelivery_offerTitle" text="¿Puedes recoger mis materiales?" />
+		<text name="tc_materialDelivery_offerBody" text="%s Los materiales están listos en la tienda (%s) y no tengo a nadie que los recoja. ¿Podrías traer un remolque plataforma, cargarlos y llevarlos a mi patio? Deja los palés en la zona marcada, fuera del remolque. Te pagaré el transporte. Gracias, %s" />
+		<text name="tc_materialDelivery_reason_barn" text="Estoy levantando un granero nuevo." />
+		<text name="tc_materialDelivery_reason_roof" text="El tejado de mi cobertizo no da más de sí y lo estoy cambiando." />
+		<text name="tc_materialDelivery_reason_wall" text="Estoy reconstruyendo un muro en el patio." />
+		<text name="tc_materialDelivery_reason_shed" text="Estoy levantando una nave nueva para la maquinaria." />
+		<text name="tc_materialDelivery_reason_cottages" text="Estoy convirtiendo un granero viejo en casas rurales." />
+		<text name="tc_materialDelivery_label" text="Materiales" />
+		<text name="tc_materialDelivery_rowValue" text="%d x %s" />
+		<text name="tc_materialDelivery_rowDelivered" text="%d x %s (%d entregados)" />
+		<text name="tc_materialDelivery_chip" text="%d de %d entregados" />
+		<text name="tc_materialDelivery_readyNotification" text="Los materiales de construcción del granjero están listos en la tienda." />
+		<text name="tc_materialDelivery_missedNotification" text="Trabajo fallido: los materiales de construcción del granjero no se entregaron antes de la fecha límite." />
+		<text name="tc_materialDelivery_claimTitle" text="Reclamación: materiales que nunca llegaron" />
+		<text name="tc_materialDelivery_claimBody" text="Ibas a traerme mis materiales de la tienda y no llegaron todos (palés que faltan: %s). He reclamado su valor y has pagado %s. No lo olvidaré. %s" />
 		<text name="tc_refuel_eventName" text="Una máquina agrícola sin diésel" />
 		<text name="tc_refuel_offerTitle" text="¿Me puedes traer diésel?" />
 		<text name="tc_refuel_offerBody_headland" text="Mi %s se ha quedado sin combustible en el Campo %s. Estaba intentando terminar el cabo antes de repostar, pero falló y se paró cuando me faltaba una pasada. ¿Podrías traerme diésel hoy? Con %s podré volver a casa. Pagaré el diésel y las molestias. Gracias, %s" />
@@ -2689,6 +2710,7 @@
 		<text name="tc_claims_cause_cropSpill" text="Dejó la carga de un remolque volcado en el campo" />
 		<text name="tc_claims_cause_grainTaken" text="Se quedó con una carga que debía venderse para el agricultor" />
 		<text name="tc_claims_cause_palletsTaken" text="se quedó palés que debía vender para el granjero" />
+		<text name="tc_claims_cause_materialsTaken" text="se quedó materiales de construcción que eran para el granjero" />
 		<text name="tc_overhead_tradeAssociation" text="Agrícola Asociación de Contratistas" />
 		<text name="tc_overhead_tradeAssociation_desc" text="Membresía de asociación comercial, %s al año. Los miembros obtienen 5%% más de reputación por trabajo, un 25%% de descuento en cursos de certificación y una cobertura legal más económica." />
 		<text name="tc_overhead_legalExpenses" text="Seguro de gastos legales" />
@@ -3393,7 +3415,7 @@
 		<text name="tc_help_leasing_6_title" text="Alquilar tu propia tierra" />
 		<text name="tc_help_leasing_6" text="Puedes alquilar una tierra tuya a un agricultor si no hay nada construido en ella. Elígela en el mapa del juego, pulsa Ceder en alquiler y escoge el plazo y el alquiler. Los agricultores cercanos responden en tu bandeja de entrada. El que aceptes te paga cada mes y trabaja la tierra como suya, así que pueden ofrecerte sus trabajos. Mientras tanto no puedes venderla, pero sigue contando para lo que puedes pedir prestado. Terminar antes cuesta hasta tres meses de alquiler." />
 		<text name="tc_help_farmerYards_title" text="Patios de granjeros" />
-		<text name="tc_help_farmerYards_1" text="Las granjas en el mapa que no pertenecen a ningún jugador son patios de granjeros, que se extienden desde sus edificios. A la luz del día, un granjero se encuentra en su patio. Sus establos tienen animales, que ves cuando estás cerca de la granja (el ajuste Mostrar animales de granjeros PNJ los quita). De vez en cuando un granjero te pide que vendas lo que producen sus animales: unos palés esperando en su patio, para llevar a un punto de venta en tu propio remolque plataforma. El mapa del juego muestra el nombre del granjero en el terreno de su granja, junto con su número." />
+		<text name="tc_help_farmerYards_1" text="Las granjas en el mapa que no pertenecen a ningún jugador son patios de granjeros, que se extienden desde sus edificios. A la luz del día, un granjero se encuentra en su patio. Sus establos tienen animales, que ves cuando estás cerca de la granja (el ajuste Mostrar animales de granjeros PNJ los quita). De vez en cuando un granjero te pide que vendas lo que producen sus animales: unos palés esperando en su patio, para llevar a un punto de venta en tu propio remolque plataforma. El mapa del juego muestra el nombre del granjero en el terreno de su granja, junto con su número. También puede pedirte que vendas lo que ha sobrado de una obra, o que lleves palés de materiales de construcción desde la tienda: déjalos en la zona marcada de su patio, fuera del remolque." />
 		<text name="tc_help_farmerYards_2_title" text="Configuración del patio" />
 		<text name="tc_help_farmerYards_2" text="El anfitrión o un administrador puede marcar una parcela de tierra como propiedad agrícola, o descartarla, desde su recuadro en el mapa del juego. Un marcador de centro de patio (menú de construcción) establece dónde se encuentra realmente el centro del patio. Los hangares para maquinaria (su tamaño se ajusta moviendo los lados) marcan dónde deben salir las máquinas y remolques del agricultor: una máquina se coloca en el hangar libre donde quepa antes que en cualquier otro lugar, así que colóquelas donde pueda acceder un tractor." />
 		<text name="tc_help_farmerYards_3_title" text="Decoración" />

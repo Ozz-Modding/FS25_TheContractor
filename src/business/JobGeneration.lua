@@ -402,6 +402,11 @@ TheContractorJobGeneration.JOB_TYPES = {
     machineExchange = { serverMeasured = true, playerOnly = true, noEquipment = true, offField = true,
         allocateOnAccept = true, yardDelivery = true, reputationReward = 12, skill = "haulage",
         equipmentNeed = "machineTransport", fixedPrice = true },
+    -- 273: a farmer's building materials, pallets from the shop to their yard
+    -- (TheContractorMaterials), with the player's own flatbed.
+    materialDelivery = { serverMeasured = true, playerOnly = true, noEquipment = true, offField = true,
+        allocateOnAccept = true, yardDelivery = true, reputationReward = 10, skill = "haulage",
+        equipmentNeed = "materialFlatbed", fixedPrice = true },
     -- 127: a farmer's machine run dry on their field, filled from the farm's
     -- own diesel (TheContractorEmergencyRefuel). Its field only says where
     -- the machine is (offField: the marker's on the machine), it's due the

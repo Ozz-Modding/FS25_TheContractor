@@ -1111,6 +1111,10 @@ function TheContractorJobs:missJob(job, noPenalty, quiet)
     if job.yardPallets ~= nil and not noPenalty then
         g_currentMission.TheContractor.YardPallets:judgeMiss(job)
     end
+    -- 273: or the building materials they were to be brought.
+    if TheContractorTransport.isMaterials(job.transport) and not noPenalty then
+        TheContractorMaterials.judgeMiss(job)
+    end
     -- Reputation.lua's score is otherwise always an integer (tier thresholds,
     -- %d display formatting) — floor this rather than let a partial-progress
     -- job leave a fractional score behind.
@@ -1132,6 +1136,9 @@ function TheContractorJobs:missJob(job, noPenalty, quiet)
     elseif job.yardPallets ~= nil then
         -- 237: likewise for their pallets.
         penalty = penalty + TheContractorYardPallets.getTheftPenalty(job)
+    elseif TheContractorTransport.isMaterials(job.transport) then
+        -- 273: and for their building materials.
+        penalty = penalty + TheContractorMaterials.getTheftPenalty(job)
     end
     if not isOwnField then
         g_currentMission.TheContractor.Reputation:addReputation(job.farmId, -penalty)
@@ -1166,6 +1173,9 @@ function TheContractorJobs:missJob(job, noPenalty, quiet)
     -- 237: and taken pallets'.
     if job.yardPallets ~= nil and not noPenalty then
         g_currentMission.TheContractor.YardPallets:onJobMissed(job)
+    end
+    if TheContractorTransport.isMaterials(job.transport) and not noPenalty then
+        TheContractorMaterials.onJobMissed(job)
     end
     -- 230: whatever's in the farmer's bunker is cleared.
     if job.silage ~= nil then

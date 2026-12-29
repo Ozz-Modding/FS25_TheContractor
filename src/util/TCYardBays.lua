@@ -147,6 +147,11 @@ function TCYardBays.getClaims()
                 -- the old one's place until it's out.
                 local transport = job.transport
                 if transport ~= nil and TheContractorTransport ~= nil then
+                    -- 273: or their building materials.
+                    if TheContractorTransport.isMaterials(transport) then
+                        local area = TheContractorMaterials.getDropArea(transport)
+                        table.insert(claims, TCYardBays.makeArea(area.x, area.z, area.rotY, area.width, area.length))
+                    end
                     local half = TheContractorTransport.HALF
                     if TheContractorTransport.isHalfOpen(transport, half.NEW) then
                         table.insert(claims, TCYardBays.makeArea(transport.x, transport.z, 0, 0, 0))

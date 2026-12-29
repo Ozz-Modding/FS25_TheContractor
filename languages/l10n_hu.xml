@@ -170,6 +170,7 @@
 		<text name="tc_equipment_need_palletFlatbed" text="Platós pótkocsi (és targonca vagy rakodó) a gazda udvarán váró raklapokhoz" />
 		<text name="tc_equipment_need_animalTrailerTractor" text="Egy traktor a gazda állatszállító pótkocsijához (megrakva vár)" />
 		<text name="tc_equipment_need_machineTransport" text="Vezethető géphez semmi; máskülönben traktor vagy tréler" />
+		<text name="tc_equipment_need_materialFlatbed" text="Platós pótkocsi (és targonca vagy rakodó) a gazda boltnál váró raklapjaihoz" />
 		<text name="tc_equipment_need_diesel" text="Dízel saját készletből, bármiben, ami szállítja (üzemanyag-utánfutó, dízeltartály raklap)" />
 		<text name="tc_equipment_need_impactWrench" text="Ütvecsavarozó (Advanced Damage System)" />
 		<text name="tc_detail_age" text="Kor" />
@@ -438,6 +439,7 @@
 		<text name="tc_jobType_machineDelivery" text="Gép kiszállítása" />
 		<text name="tc_jobType_machineCollection" text="Gép elszállítása" />
 		<text name="tc_jobType_machineExchange" text="Gépek cseréje" />
+		<text name="tc_jobType_materialDelivery" text="Anyagszállítás" />
 		<text name="tc_jobType_emergencyRefuel" text="Sürgősségi üzemanyag-feltöltés" />
 		<text name="tc_jobType_attendAuction" text="Árverésen való részvétel" />
 		<text name="tc_jobType_attendShow" text="Részvétel a kiállításon" />
@@ -1911,6 +1913,9 @@
 		<text name="tc_yardPallets_offerBody_injured" text="A dolgozóm megsérült, egy ideig nem vezet, és nincs más emberem. Az udvaron %s raklap %s vár, aminek ide kell mennie: %s. Át tudnál jönni egy platós pótkocsival, felrakni és elvinni őket? Kifizetem a szállítást, az áru ára engem illet. Köszönöm, %s" />
 		<text name="tc_yardPallets_offerBody_sick" text="A dolgozóm megbetegedett, napokig nem lesz itt, és nincs más, aki vezessen. Az udvaron %s raklap %s vár, aminek ide kell mennie: %s. Át tudnál jönni egy platós pótkocsival, felrakni és elvinni őket? Kifizetem a szállítást, az áru ára engem illet. Köszönöm, %s" />
 		<text name="tc_yardPallets_offerBody_left" text="A dolgozóm ma reggel szó nélkül felmondott, és nincs, aki vezessen. Az udvaron %s raklap %s vár, aminek ide kell mennie: %s. Át tudnál jönni egy platós pótkocsival, felrakni és elvinni őket? Kifizetem a szállítást, az áru ára engem illet. Köszönöm, %s" />
+		<text name="tc_yardPallets_surplusBody_injured" text="A dolgozóm megsérült, egy ideig nem vezet, és nincs más emberem. Az udvaron %s raklap %s vár, aminek ide kell mennie: %s. Egy építkezésről maradtak. Át tudnál jönni egy platós pótkocsival, felrakni és elvinni őket? Kifizetem a szállítást, az áru ára engem illet. Köszönöm, %s" />
+		<text name="tc_yardPallets_surplusBody_sick" text="A dolgozóm megbetegedett, napokig nem lesz itt, és nincs más, aki vezessen. Az udvaron %s raklap %s vár, aminek ide kell mennie: %s. Egy építkezésről maradtak. Át tudnál jönni egy platós pótkocsival, felrakni és elvinni őket? Kifizetem a szállítást, az áru ára engem illet. Köszönöm, %s" />
+		<text name="tc_yardPallets_surplusBody_left" text="A dolgozóm ma reggel szó nélkül felmondott, és nincs, aki vezessen. Az udvaron %s raklap %s vár, aminek ide kell mennie: %s. Egy építkezésről maradtak. Át tudnál jönni egy platós pótkocsival, felrakni és elvinni őket? Kifizetem a szállítást, az áru ára engem illet. Köszönöm, %s" />
 		<text name="tc_yardPallets_deliveryValue" text="%s raklap %s ide: %s" />
 		<text name="tc_yardPallets_missedNotification" text="A munka sikertelen: a gazda raklapjait nem adták el határidőre." />
 		<text name="tc_yardPallets_claimTitle" text="Kártérítés: raklapok, amelyek sosem érkeztek meg" />
@@ -1957,6 +1962,22 @@
 		<text name="tc_machineDelivery_shop" text="Bolt" />
 		<text name="tc_machineCollection_missedNotification" text="A munka sikertelen volt: a gazda régi gépét nem vitték el a boltba határidőre." />
 		<text name="tc_machineExchange_missedNotification" text="A munka sikertelen volt: a gazda gépeit nem cserélték ki határidőre." />
+		<text name="tc_materialDelivery_eventName" text="Egy gazda építőanyagának kiszállítása" />
+		<text name="tc_materialDelivery_offerTitle" text="El tudnád hozni az építőanyagomat?" />
+		<text name="tc_materialDelivery_offerBody" text="%s Az anyag készen áll a boltnál (%s), és nincs, aki elhozza. Át tudnál jönni egy platós pótkocsival, felrakni és elhozni az udvaromra? A raklapokat a megjelölt területre tedd le, ne hagyd a pótkocsin. Kifizetem a szállítást. Köszönöm, %s" />
+		<text name="tc_materialDelivery_reason_barn" text="Új pajtát építek." />
+		<text name="tc_materialDelivery_reason_roof" text="A fészerem teteje tönkrement, és újat teszek rá." />
+		<text name="tc_materialDelivery_reason_wall" text="Újjáépítek egy falat az udvaron." />
+		<text name="tc_materialDelivery_reason_shed" text="Új gépszínt építek." />
+		<text name="tc_materialDelivery_reason_cottages" text="Egy régi pajtát alakítok át nyaralóházakká." />
+		<text name="tc_materialDelivery_label" text="Anyag" />
+		<text name="tc_materialDelivery_rowValue" text="%d x %s" />
+		<text name="tc_materialDelivery_rowDelivered" text="%d x %s (%d leszállítva)" />
+		<text name="tc_materialDelivery_chip" text="%d / %d leszállítva" />
+		<text name="tc_materialDelivery_readyNotification" text="A gazda építőanyaga készen áll a boltnál." />
+		<text name="tc_materialDelivery_missedNotification" text="A munka sikertelen volt: a gazda építőanyagát nem szállították le határidőre." />
+		<text name="tc_materialDelivery_claimTitle" text="Kárigény: építőanyag, ami sosem érkezett meg" />
+		<text name="tc_materialDelivery_claimBody" text="El kellett volna hoznod az építőanyagomat a boltból, de nem minden érkezett meg (hiányzó raklapok: %s). Követeltem az értékét, és te kifizettél %s összeget. Ezt nem felejtem el. %s" />
 		<text name="tc_refuel_eventName" text="Egy gazdagép kifogyott a dízelből" />
 		<text name="tc_refuel_offerTitle" text="Tudnál hozni nekem egy kis dízelt?" />
 		<text name="tc_refuel_offerBody_headland" text="A %s-om kifogyott a %s-es mezőn. Megpróbáltam befejezni a fordulót, mielőtt megtankoltam volna, de köhögött és egy menettel a vége előtt megállt. Tudnál hozni nekem ma egy kis gázolajat? %s hazavisz. Én fizetem a gázolajat és a fáradozásodat. Köszönöm, %s" />
@@ -2689,6 +2710,7 @@
 		<text name="tc_claims_cause_cropSpill" text="egy felborult pótkocsi rakományát hagyta a szántóföldön" />
 		<text name="tc_claims_cause_grainTaken" text="megtartott egy rakományt, amelyet a gazdának akart eladni" />
 		<text name="tc_claims_cause_palletsTaken" text="megtartotta a gazdának eladandó raklapokat" />
+		<text name="tc_claims_cause_materialsTaken" text="megtartotta a gazdának szánt építőanyagot" />
 		<text name="tc_overhead_tradeAssociation" text="Mezőgazdasági Vállalkozók Szövetsége" />
 		<text name="tc_overhead_tradeAssociation_desc" text="Szakmai szövetségi tagság, %s évente. A tagok 5%%-rel több hírnevet szereznek munkánként, 25%% kedvezményt kapnak a minősítő tanfolyamokra és olcsóbb jogi fedezetet kapnak." />
 		<text name="tc_overhead_legalExpenses" text="Jogi költségbiztosítás" />
@@ -3393,7 +3415,7 @@
 		<text name="tc_help_leasing_6_title" text="Saját föld bérbeadása" />
 		<text name="tc_help_leasing_6" text="A saját földedet bérbe adhatod egy gazdának, ha semmi sem épült rá. Válaszd ki a játék térképén, majd a Föld bérbeadása lehetőséget, az időtartamot és a díjat. A közeli gazdák a postaládádba válaszolnak. Akit elfogadsz, minden hónapban fizet, és a sajátjaként műveli a földet, így az ottani munkákat neked is felajánlhatják. Közben nem adhatod el, de továbbra is beleszámít abba, mennyi kölcsönt vehetsz fel. Az idő előtti lezárás legfeljebb három havi díjba kerül." />
 		<text name="tc_help_farmerYards_title" text="Gazdák udvarai" />
-		<text name="tc_help_farmerYards_1" text="A térképen található, játékosok által birtokolt farmok a farmerek udvarai, amelyeket az épületeikből alakítottak ki. Nappali fényben egy farmer álldogál az udvarán. Az istállóikban állatok vannak, amelyeket az udvar közelében látsz (az NPC gazdák állatainak megjelenítése beállítás kikapcsolja őket). Időnként egy gazda megkér, hogy add el, amit az állatai termelnek: néhány raklap az udvarán, amit a saját platós pótkocsiddal viszel el egy értékesítési pontra. A játékbeli térkép az udvar földterületén a gazda nevét mutatja a terület számával." />
+		<text name="tc_help_farmerYards_1" text="A térképen található, játékosok által birtokolt farmok a farmerek udvarai, amelyeket az épületeikből alakítottak ki. Nappali fényben egy farmer álldogál az udvarán. Az istállóikban állatok vannak, amelyeket az udvar közelében látsz (az NPC gazdák állatainak megjelenítése beállítás kikapcsolja őket). Időnként egy gazda megkér, hogy add el, amit az állatai termelnek: néhány raklap az udvarán, amit a saját platós pótkocsiddal viszel el egy értékesítési pontra. A játékbeli térkép az udvar földterületén a gazda nevét mutatja a terület számával. Arra is megkérhet, hogy add el, ami egy építkezésről megmaradt, vagy hozz építőanyagot raklapokon a boltból: tedd le őket az udvarán a megjelölt területre, ne hagyd a pótkocsin." />
 		<text name="tc_help_farmerYards_2_title" text="Udvar beállítása" />
 		<text name="tc_help_farmerYards_2" text="A házigazda vagy egy adminisztrátor megjelölhet egy mezőgazdasági területet gazda udvaraként, vagy kizárhat egyet a játékbeli térképen található mezőjéből. Az Udvarközpont Jelölője (építési menü) határozza meg, hogy hol van valójában az udvar közepe. A telepi gépállások (az oldalaiknál átméretezhetők) jelzik, hogy hová kell kihajtaniuk a gazda gépeinek és pótkocsijainak: egy gép egy szabad állásba kerül, amely minden más hely előtt elfér, ezért olyan helyre kell tenni őket, ahol egy traktorral el lehet jutni." />
 		<text name="tc_help_farmerYards_3_title" text="Berendezkedés" />

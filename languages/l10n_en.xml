@@ -170,6 +170,7 @@
 		<text name="tc_equipment_need_palletFlatbed" text="A flatbed trailer (and a forklift or loader) for the farmer's pallets in their yard"/>
 		<text name="tc_equipment_need_animalTrailerTractor" text="A tractor to pull the farmer's livestock trailer (it waits loaded)"/>
 		<text name="tc_equipment_need_machineTransport" text="Nothing for a machine you can drive; a tractor or a low loader for one you can't"/>
+		<text name="tc_equipment_need_materialFlatbed" text="A flatbed trailer (and a forklift or loader) for the farmer's pallets at the shop"/>
 		<text name="tc_equipment_need_diesel" text="Diesel from your own stock, in whatever carries it (fuel trailer, diesel tank pallet)"/>
 		<text name="tc_equipment_need_impactWrench" text="Impact wrench (Advanced Damage System)"/>
 		<text name="tc_detail_age" text="Age"/>
@@ -438,6 +439,7 @@
 		<text name="tc_jobType_machineDelivery" text="Deliver Machine"/>
 		<text name="tc_jobType_machineCollection" text="Collect Machine"/>
 		<text name="tc_jobType_machineExchange" text="Swap Machines"/>
+		<text name="tc_jobType_materialDelivery" text="Deliver Materials"/>
 		<text name="tc_jobType_emergencyRefuel" text="Emergency Refuel"/>
 		<text name="tc_jobType_attendAuction" text="Attend Auction"/>
 		<text name="tc_jobType_attendShow" text="Attend Show"/>
@@ -1914,6 +1916,9 @@
 		<text name="tc_yardPallets_offerBody_injured" text="My worker's hurt and won't be driving for a while, and I've nobody else. There are %s pallets of %s waiting in the yard that have to go to %s. Could you bring a flatbed over, load them up and take them there? I'll pay you for the haulage; the money for them comes to me. Thanks, %s"/>
 		<text name="tc_yardPallets_offerBody_sick" text="My worker's gone down with something and is off for days, and I've nobody else to drive. There are %s pallets of %s waiting in the yard that have to go to %s. Could you bring a flatbed over, load them up and take them there? I'll pay you for the haulage; the money for them comes to me. Thanks, %s"/>
 		<text name="tc_yardPallets_offerBody_left" text="My worker walked out this morning, no notice, and I've nobody to drive. There are %s pallets of %s waiting in the yard that have to go to %s. Could you bring a flatbed over, load them up and take them there? I'll pay you for the haulage; the money for them comes to me. Thanks, %s"/>
+		<text name="tc_yardPallets_surplusBody_injured" text="My worker's hurt and won't be driving for a while, and I've nobody else. There are %s pallets of %s waiting in the yard that have to go to %s. They're left over from a building job. Could you bring a flatbed over, load them up and take them there? I'll pay you for the haulage; the money for them comes to me. Thanks, %s"/>
+		<text name="tc_yardPallets_surplusBody_sick" text="My worker's gone down with something and is off for days, and I've nobody else to drive. There are %s pallets of %s waiting in the yard that have to go to %s. They're left over from a building job. Could you bring a flatbed over, load them up and take them there? I'll pay you for the haulage; the money for them comes to me. Thanks, %s"/>
+		<text name="tc_yardPallets_surplusBody_left" text="My worker walked out this morning, no notice, and I've nobody to drive. There are %s pallets of %s waiting in the yard that have to go to %s. They're left over from a building job. Could you bring a flatbed over, load them up and take them there? I'll pay you for the haulage; the money for them comes to me. Thanks, %s"/>
 		<text name="tc_yardPallets_deliveryValue" text="%s pallets of %s to %s"/>
 		<text name="tc_yardPallets_missedNotification" text="Job failed: the farmer's pallets weren't sold by the deadline."/>
 		<text name="tc_yardPallets_claimTitle" text="Claim: pallets that never arrived"/>
@@ -1960,6 +1965,22 @@
 		<text name="tc_machineDelivery_shop" text="Shop"/>
 		<text name="tc_machineCollection_missedNotification" text="Job failed: the farmer's old machine wasn't taken to the shop by the deadline."/>
 		<text name="tc_machineExchange_missedNotification" text="Job failed: the farmer's machines weren't swapped over by the deadline."/>
+		<text name="tc_materialDelivery_eventName" text="A farmer's building materials to deliver"/>
+		<text name="tc_materialDelivery_offerTitle" text="Can you fetch my building materials?"/>
+		<text name="tc_materialDelivery_offerBody" text="%s The materials are ready at the shop (%s), and I've nobody to fetch them. Could you bring a flatbed, load them up and take them to my yard? Put the pallets down in the marked area, off the trailer. I'll pay you for the haulage. Thanks, %s"/>
+		<text name="tc_materialDelivery_reason_barn" text="I'm putting up a new barn."/>
+		<text name="tc_materialDelivery_reason_roof" text="My shed roof has had it, and I'm putting a new one on."/>
+		<text name="tc_materialDelivery_reason_wall" text="I'm rebuilding a wall in the yard."/>
+		<text name="tc_materialDelivery_reason_shed" text="I'm putting up a new machinery shed."/>
+		<text name="tc_materialDelivery_reason_cottages" text="I'm turning an old barn into holiday cottages."/>
+		<text name="tc_materialDelivery_label" text="Materials"/>
+		<text name="tc_materialDelivery_rowValue" text="%d x %s"/>
+		<text name="tc_materialDelivery_rowDelivered" text="%d x %s (%d delivered)"/>
+		<text name="tc_materialDelivery_chip" text="%d of %d delivered"/>
+		<text name="tc_materialDelivery_readyNotification" text="The farmer's building materials are ready at the shop."/>
+		<text name="tc_materialDelivery_missedNotification" text="Job failed: the farmer's building materials weren't delivered by the deadline."/>
+		<text name="tc_materialDelivery_claimTitle" text="Claim: building materials that never arrived"/>
+		<text name="tc_materialDelivery_claimBody" text="You were to bring my building materials from the shop, and not all of them reached me (pallets missing: %s). I've claimed for what they were worth, and you've paid %s. I won't be forgetting this. %s"/>
 		<text name="tc_refuel_eventName" text="A farmer's machine out of diesel"/>
 		<text name="tc_refuel_offerTitle" text="Can you bring me some diesel?"/>
 		<text name="tc_refuel_offerBody_headland" text="My %s has run dry on Field %s. I was trying to finish the headland before I filled up, and it coughed and stopped with one pass to go. Could you bring me some diesel today? %s will get me home. I'll pay for the diesel and your trouble. Thanks, %s"/>
@@ -2697,6 +2718,7 @@
 		<text name="tc_claims_cause_cropSpill" text="left a tipped trailer's load in the field"/>
 		<text name="tc_claims_cause_grainTaken" text="kept a load that was to be sold for the farmer"/>
 		<text name="tc_claims_cause_palletsTaken" text="kept pallets that were to be sold for the farmer"/>
+		<text name="tc_claims_cause_materialsTaken" text="kept building materials that were for the farmer"/>
 		<text name="tc_overhead_tradeAssociation" text="Agricultural Contractors' Association"/>
 		<text name="tc_overhead_tradeAssociation_desc" text="Trade association membership, %s a year. Members earn 5%% more reputation per job, get 25%% off certification courses and cheaper legal cover."/>
 		<text name="tc_overhead_legalExpenses" text="Legal expenses insurance"/>
@@ -3403,7 +3425,7 @@
 		<text name="tc_help_leasing_6_title" text="Letting your own land"/>
 		<text name="tc_help_leasing_6" text="You can let land you own to a farmer, if nothing's built on it. Pick it on the in-game map, choose Let this land, then the term and the rent to ask. Farmers nearby reply in your Inbox, and the one you accept pays you each month and works the land as their own, so its jobs may be offered to you. You can't sell it meanwhile, but it still counts towards how much you can borrow. Ending it early costs up to three months' rent."/>
 		<text name="tc_help_farmerYards_title" text="Farmers' yards"/>
-		<text name="tc_help_farmerYards_1" text="Farms on the map that no player owns are farmers' yards, worked out from their buildings. In daylight, a farmer stands about in their yard. Their barns have animals in, which you see when you're near the yard (the Show NPC Farmer Animals setting turns them off). Now and then a farmer asks you to sell what their animals make: a few pallets waiting in their yard, to take to a selling point on your own flatbed. The in-game map shows the farmer's name on their yard's farmland, with its number."/>
+		<text name="tc_help_farmerYards_1" text="Farms on the map that no player owns are farmers' yards, worked out from their buildings. In daylight, a farmer stands about in their yard. Their barns have animals in, which you see when you're near the yard (the Show NPC Farmer Animals setting turns them off). Now and then a farmer asks you to sell what their animals make: a few pallets waiting in their yard, to take to a selling point on your own flatbed. The in-game map shows the farmer's name on their yard's farmland, with its number. They may also ask you to sell what's left over from a building job, or to bring pallets of building materials from the shop: put them down in the marked area in their yard, off your trailer."/>
 		<text name="tc_help_farmerYards_2_title" text="Setting a yard"/>
 		<text name="tc_help_farmerYards_2" text="The host or an admin can mark a farmland as a farmer's yard, or rule one out, from its box on the in-game map. A Yard Centre Marker (construction menu) sets where the yard's middle really is. Yard Machine Bays (sized by their sides) mark where the farmer's machines and trailers should come out: a machine goes in a free bay it fits before anywhere else, so put them where you can get a tractor to."/>
 		<text name="tc_help_farmerYards_3_title" text="Dressing it"/>

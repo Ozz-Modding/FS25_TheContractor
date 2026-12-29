@@ -20,6 +20,11 @@
 -- with the job. The selling point is the best price with a pallet trigger
 -- for it (TCHaulage.findPalletDeliveryStation).
 --
+-- Or (273) materials left over from a building job (SURPLUS), which any
+-- farmer with a yard can have, where a selling point takes them. A farmer
+-- with both asks about one or the other, as likely; the event comes up no
+-- more often for it.
+--
 -- The job (JOB_TYPES' yardPallets): the farmer is its customer, its field
 -- only the farmer's nearest one (offField), due in DUE_DAYS, allocated to
 -- the farm's players as it's accepted (allocateOnAccept). It's 035's
@@ -64,7 +69,11 @@ TheContractorYardPallets.REASONS = { "injured", "sick", "left" }
 TheContractorYardPallets.NAMED_BODY_KEYS = {}
 for _, reason in ipairs(TheContractorYardPallets.REASONS) do
     TheContractorYardPallets.NAMED_BODY_KEYS["tc_yardPallets_offerBody_" .. reason] = true
+    TheContractorYardPallets.NAMED_BODY_KEYS["tc_yardPallets_surplusBody_" .. reason] = true
 end
+
+-- 273: what a farmer can have left over from a building job.
+TheContractorYardPallets.SURPLUS = { "WOODBEAM", "PLANKS", "BOARDS", "CEMENTBRICKS", "FURNITURE" }
 
 -- About one every two and a half months.
 TheContractorYardPallets.RATE_PER_PERIOD = 0.4
@@ -73,6 +82,10 @@ TheContractorYardPallets.TRIGGER_HOURS = { 7, 14 }
 
 -- How many pallets (a range): a flatbed's load.
 TheContractorYardPallets.PALLET_COUNT = { 8, 12 }
+-- 273: what a flatbed takes in one layer: square metres of pallets (a deck of
+-- about 8 x 2.5 m) and tonnes.
+TheContractorYardPallets.DECK_AREA = 20
+TheContractorYardPallets.DECK_MASS = 5
 -- Laid out this many across, GAP metres apart, with MARGIN of open ground
 -- round the lot.
 TheContractorYardPallets.COLUMNS = 2
@@ -268,8 +281,8 @@ end
 
 -- The pallet (server) ---------------------------------------------------------------------
 
--- A fill type's pallet: { filename, capacity (litres), width, length,
--- storeItem }, or nil and why not (none, not in the store, or empty). The fill type's own pallet
+-- A fill type's pallet: { filename, capacity (litres), width, length, mass
+-- (tonnes, full), storeItem }, or nil and why not (none, not in the store, or empty). The fill type's own pallet
 -- (palletFilename, as vanilla's pallet spawner reads it), its capacity from
 -- its XML (FillUnit.getCapacityFromXml). Kept per fill type for the session.
 local specCache = {}
@@ -293,6 +306,7 @@ function TheContractorYardPallets.getPalletSpec(fillTypeIndex)
                     capacity = capacity,
                     width = math.max(size.width or 0, 1),
                     length = math.max(size.length or 0, 1),
+                    mass = TheContractorYardPallets.getFullMass(filename, (fillType.massPerLiter or 0) * capacity),
                     storeItem = storeItem,
                 }
             end
@@ -318,6 +332,38 @@ function TheContractorYardPallets.readPalletCapacity(filename)
         or nil
     xmlFile:delete()
     return capacity
+end
+
+-- A full pallet's weight in tonnes: its own and its load's, up to the most
+-- its XML lets it weigh (Vehicle's maxComponentMass).
+function TheContractorYardPallets.getFullMass(filename, loadMass)
+    local ownMass, maxMass = TheContractorYardPallets.readPalletMass(filename)
+    return math.min(maxMass or math.huge, (ownMass or 0) + loadMass)
+end
+
+-- A pallet XML's own mass and the most it can weigh in tonnes, nil for what
+-- it doesn't say. Engine side.
+function TheContractorYardPallets.readPalletMass(filename)
+    local xmlFile = XMLFile ~= nil and Vehicle ~= nil and
+        XMLFile.load("tcYardPalletMass", filename, Vehicle.xmlSchema) or nil
+    if xmlFile == nil then
+        return nil, nil
+    end
+    local ownMass = xmlFile:getValue("vehicle.base.components.component(0)#mass")
+    local maxMass = xmlFile:getValue("vehicle.base.components#maxMass")
+    xmlFile:delete()
+    return ownMass ~= nil and ownMass / 1000 or nil, maxMass ~= nil and maxMass / 1000 or nil
+end
+
+-- 273: how many pallets of spec go on share (0-1) of a flatbed, by their size
+-- and weight. At least one.
+function TheContractorYardPallets.getLoadCount(spec, share)
+    local Y = TheContractorYardPallets
+    local count = Y.DECK_AREA * share / (spec.width * spec.length)
+    if (spec.mass or 0) > 0 then
+        count = math.min(count, Y.DECK_MASS * share / spec.mass)
+    end
+    return math.max(1, math.floor(count))
 end
 
 -- At unload: pallets can change with the mods loaded.
@@ -359,17 +405,23 @@ function TheContractorYardPallets.getPalletPositions(pallets)
     return positions
 end
 
+-- What a pallet holds of a fill type now (server).
+function TheContractorYardPallets.getVehicleLiters(vehicle, fillTypeIndex)
+    local liters = 0
+    for index in ipairs(vehicle.spec_fillUnit ~= nil and vehicle.spec_fillUnit.fillUnits or {}) do
+        if vehicle:getFillUnitFillType(index) == fillTypeIndex then
+            liters = liters + (vehicle:getFillUnitFillLevel(index) or 0)
+        end
+    end
+    return liters
+end
+
 -- What's in the job's pallets of its fill type now (server).
 function TheContractorYardPallets.getPalletLoad(pallets)
     local fillTypeIndex = TheContractorYardPallets.getFillTypeIndex(pallets)
     local liters = 0
     for _, vehicle in ipairs(TheContractorYardPallets.getPallets(pallets)) do
-        local fillUnits = vehicle.spec_fillUnit ~= nil and vehicle.spec_fillUnit.fillUnits or {}
-        for index in ipairs(fillUnits) do
-            if vehicle:getFillUnitFillType(index) == fillTypeIndex then
-                liters = liters + (vehicle:getFillUnitFillLevel(index) or 0)
-            end
-        end
+        liters = liters + TheContractorYardPallets.getVehicleLiters(vehicle, fillTypeIndex)
     end
     return liters
 end
@@ -409,6 +461,32 @@ function TheContractorYardPallets.getProductFillTypes(farmer)
     return result, "barns"
 end
 
+-- 273: the materials a farmer could have left over that farmId can sell as
+-- pallets on this map.
+function TheContractorYardPallets.getSurplusFillTypes(farmId)
+    local result = {}
+    for _, name in ipairs(TheContractorYardPallets.SURPLUS) do
+        local fillTypeIndex = g_fillTypeManager:getFillTypeIndexByName(name)
+        if fillTypeIndex ~= nil and TheContractorYardPallets.getPalletSpec(fillTypeIndex) ~= nil and
+                TCHaulage.findPalletDeliveryStation(fillTypeIndex, farmId) ~= nil then
+            table.insert(result, fillTypeIndex)
+        end
+    end
+    return result
+end
+
+-- 273: the farmer's product (pickProduct's), from what their yard makes or
+-- from the surplus, as likely when there's either; and whether it's surplus.
+function TheContractorYardPallets.pickFarmerProduct(products, surplus, forcedFillTypeIndex, random, farmId)
+    local pick = TheContractorYardPallets.pickProduct
+    local made = pick(products, forcedFillTypeIndex, random, farmId)
+    local spare = pick(surplus, forcedFillTypeIndex, random, farmId)
+    if made ~= nil and (spare == nil or random() < 0.5) then
+        return made, false
+    end
+    return spare, spare ~= nil
+end
+
 -- What's sold: { fillTypeIndex, station, spec }, or nil. One of the fill
 -- types with a pallet that a selling point takes in a pallet trigger.
 -- forcedFillTypeIndex (the console) narrows it to that one. farmId: the farm
@@ -438,6 +516,7 @@ function TheContractorYardPallets:getCandidateFarmers(farmId)
     local tc = g_currentMission.TheContractor
     local _, openFarmers = TheContractorYardHaul.getOpenJobs()
     local _, baleFarmers = TheContractorYardBales.getOpenJobs()
+    local hasSurplus = #TheContractorYardPallets.getSurplusFillTypes(farmId) > 0
     local candidates = {}
     for _, farmer in ipairs(tc.Farmers:getFarmers()) do
         local weight = tc.Relationships:getOfferWeight(farmId, farmer.id)
@@ -456,8 +535,8 @@ function TheContractorYardPallets:getCandidateFarmers(farmId)
             problem = "no yard"
         elseif TheContractorFieldBreakdowns.getUsableYard(farmer) == nil then
             problem = string.format("yard %d is a player's", farmer.yardFarmlandId)
-        elseif #TheContractorYardPallets.getProductFillTypes(farmer) == 0 then
-            problem = "their yard makes nothing as pallets"
+        elseif not hasSurplus and #TheContractorYardPallets.getProductFillTypes(farmer) == 0 then
+            problem = "their yard makes nothing as pallets, and nowhere takes building materials"
         else
             table.insert(candidates, { farmer = farmer, weight = weight })
         end
@@ -488,7 +567,8 @@ local function describeFillTypes(fillTypeIndices)
     return #names > 0 and table.concat(names, " ") or "nothing"
 end
 
--- canTrigger (068): { farmerId, fillTypeName, count, reason }, or nil.
+-- canTrigger (068): { farmerId, fillTypeName, count, reason, isSurplus }, or
+-- nil.
 function TheContractorYardPallets:pickRequest(farmId)
     local Y = TheContractorYardPallets
     if Y.getOpenFarms()[farmId] then
@@ -504,7 +584,8 @@ function TheContractorYardPallets:pickRequest(farmId)
     local forced = self.forcedFillTypeName ~= nil and g_fillTypeManager:getFillTypeIndexByName(self.forcedFillTypeName)
         or nil
     local products, source = Y.getProductFillTypes(farmer)
-    local product = Y.pickProduct(products, forced, math.random, farmId)
+    local product, isSurplus = Y.pickFarmerProduct(products, Y.getSurplusFillTypes(farmId), forced, math.random,
+        farmId)
     if product == nil then
         TCLog.info("TheContractor: yardPallets: farmer #%d's yard makes %s (from its %s)%s; none has a pallet a selling point takes",
             farmer.id, describeFillTypes(products), source,
@@ -512,6 +593,10 @@ function TheContractorYardPallets:pickRequest(farmId)
         return nil
     end
     local count = math.random(Y.PALLET_COUNT[1], Y.PALLET_COUNT[2])
+    if isSurplus then
+        -- Beams and planks are twice an ordinary pallet's size.
+        count = math.min(count, Y.getLoadCount(product.spec, 1))
+    end
     if Y.pickArea(farmer, product.spec, count, math.random) == nil then
         TCLog.info("TheContractor: yardPallets: farmer #%d's yard %s has no room for %d pallets", farmer.id,
             tostring(farmer.yardFarmlandId), count)
@@ -522,6 +607,7 @@ function TheContractorYardPallets:pickRequest(farmId)
         fillTypeName = g_fillTypeManager:getFillTypeNameByIndex(product.fillTypeIndex),
         count = count,
         reason = self.forcedReason or Y.REASONS[math.random(1, #Y.REASONS)],
+        isSurplus = isSurplus,
     }
 end
 
@@ -626,7 +712,7 @@ function TheContractorYardPallets:onAsked(incident)
     end
 
     tc.Inbox:postMessage(incident.farmId, Y.MESSAGE_KIND, "tc_yardPallets_offerTitle",
-        "tc_yardPallets_offerBody_" .. tostring(data.reason),
+        (data.isSurplus and "tc_yardPallets_surplusBody_" or "tc_yardPallets_offerBody_") .. tostring(data.reason),
         { tostring(count), g_fillTypeManager:getFillTypeTitleByIndex(fillTypeIndex) or data.fillTypeName,
             job.deliveryStationName or "?" }, nil,
         { incidentId = incident.id, jobId = job.id })

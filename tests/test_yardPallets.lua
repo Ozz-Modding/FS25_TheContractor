@@ -421,6 +421,41 @@ test("what the yard makes: its herds', else what its barns could make, and only 
     assertEquals(wool.spec.capacity, 1000)
 end)
 
+test("273: materials left over, where they can be sold: any farmer with a yard, or as likely as what their yard makes", function()
+    local world, tc = setup()
+    local Y = TheContractorYardPallets
+    local planks = world:addFillType("PLANKS", "Planks")
+    g_fillTypeManager:getFillTypeByIndex(planks).palletFilename = "planksPallet.xml"
+    table.insert(world.models, { xml = "planksPallet.xml", category = "PALLETS", width = 2.6, length = 0.9 })
+    assertEquals(#Y.getSurplusFillTypes(1), 0, "nowhere takes them")
+    world.herdProducts[50] = {}
+    assertEquals(world.definition.canTrigger(1), nil)
+
+    world.spinnery.acceptedFillTypes[planks] = true
+    function world.palletTrigger:getIsFillTypeSupported(index) return index == world.wool or index == planks end
+    local data = world.definition.canTrigger(1)
+    assertEquals(data.fillTypeName, "PLANKS")
+    assertTrue(data.isSurplus)
+    assertTrue(data.count <= Y.getLoadCount(Y.getPalletSpec(planks), 1), "a flatbed's load")
+
+    local function pick(roll)
+        local product, isSurplus = Y.pickFarmerProduct({ world.wool }, { planks }, nil, function() return roll end, 1)
+        return product.fillTypeIndex, isSurplus
+    end
+    assertEquals(pick(0.1), world.wool)
+    assertEquals(pick(0.9), planks)
+    assertEquals(select(2, pick(0.1)), false)
+    world.herdProducts[50] = { world.wool }
+    world.definition.console.prepareTrigger(1, { "planks" })
+    for _ = 1, 5 do assertEquals(world.definition.canTrigger(1).fillTypeName, "PLANKS") end
+
+    local job = world:offer()
+    assertEquals(job.yardPallets.fillTypeName, "PLANKS")
+    local bodyKey = world.messages[1].bodyKey
+    assertEquals(bodyKey, "tc_yardPallets_surplusBody_" .. job.yardPallets.reason)
+    assertTrue(Y.NAMED_BODY_KEYS[bodyKey])
+end)
+
 test("the offer: the farmer's the customer, pallets to the Spinnery, the area held, one job in the yard", function()
     local world, tc = setup()
     local job = world:offer()

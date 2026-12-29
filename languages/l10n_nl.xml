@@ -170,6 +170,7 @@
 		<text name="tc_equipment_need_palletFlatbed" text="Een dieplader of platte wagen (en een heftruck of lader) voor de pallets van de boer op zijn erf" />
 		<text name="tc_equipment_need_animalTrailerTractor" text="Een tractor voor de veetrailer van de boer (staat geladen klaar)" />
 		<text name="tc_equipment_need_machineTransport" text="Niets als je de machine kunt rijden; anders een tractor of dieplader" />
+		<text name="tc_equipment_need_materialFlatbed" text="Een platte wagen (en een heftruck of lader) voor de pallets van de boer bij de winkel" />
 		<text name="tc_equipment_need_diesel" text="Diesel uit je eigen voorraad, in wat het ook vervoert (brandstofaanhanger, dieseltankpallet)" />
 		<text name="tc_equipment_need_impactWrench" text="Slagmoersleutel (Advanced Damage System)" />
 		<text name="tc_detail_age" text="Leeftijd" />
@@ -438,6 +439,7 @@
 		<text name="tc_jobType_machineDelivery" text="Machine bezorgen" />
 		<text name="tc_jobType_machineCollection" text="Machine ophalen" />
 		<text name="tc_jobType_machineExchange" text="Machines wisselen" />
+		<text name="tc_jobType_materialDelivery" text="Materiaal bezorgen" />
 		<text name="tc_jobType_emergencyRefuel" text="Noodtankbeurt" />
 		<text name="tc_jobType_attendAuction" text="Veiling bijwonen" />
 		<text name="tc_jobType_attendShow" text="Beurs bijwonen" />
@@ -1911,6 +1913,9 @@
 		<text name="tc_yardPallets_offerBody_injured" text="Mijn medewerker is gewond en rijdt voorlopig niet, en ik heb niemand anders. Er staan %s pallets %s op het erf die naar %s moeten. Kun je met een platte wagen komen, ze laden en erheen brengen? Ik betaal je voor het transport; het geld voor de waren is voor mij. Bedankt, %s" />
 		<text name="tc_yardPallets_offerBody_sick" text="Mijn medewerker is ziek en een paar dagen weg, en ik heb niemand anders om te rijden. Er staan %s pallets %s op het erf die naar %s moeten. Kun je met een platte wagen komen, ze laden en erheen brengen? Ik betaal je voor het transport; het geld voor de waren is voor mij. Bedankt, %s" />
 		<text name="tc_yardPallets_offerBody_left" text="Mijn medewerker is vanochtend zonder opzegging vertrokken, en ik heb niemand om te rijden. Er staan %s pallets %s op het erf die naar %s moeten. Kun je met een platte wagen komen, ze laden en erheen brengen? Ik betaal je voor het transport; het geld voor de waren is voor mij. Bedankt, %s" />
+		<text name="tc_yardPallets_surplusBody_injured" text="Mijn medewerker is gewond en rijdt voorlopig niet, en ik heb niemand anders. Er staan %s pallets %s op het erf die naar %s moeten. Ze zijn over van een bouwklus. Kun je met een platte wagen komen, ze laden en erheen brengen? Ik betaal je voor het transport; het geld voor de waren is voor mij. Bedankt, %s" />
+		<text name="tc_yardPallets_surplusBody_sick" text="Mijn medewerker is ziek en een paar dagen weg, en ik heb niemand anders om te rijden. Er staan %s pallets %s op het erf die naar %s moeten. Ze zijn over van een bouwklus. Kun je met een platte wagen komen, ze laden en erheen brengen? Ik betaal je voor het transport; het geld voor de waren is voor mij. Bedankt, %s" />
+		<text name="tc_yardPallets_surplusBody_left" text="Mijn medewerker is vanochtend zonder opzegging vertrokken, en ik heb niemand om te rijden. Er staan %s pallets %s op het erf die naar %s moeten. Ze zijn over van een bouwklus. Kun je met een platte wagen komen, ze laden en erheen brengen? Ik betaal je voor het transport; het geld voor de waren is voor mij. Bedankt, %s" />
 		<text name="tc_yardPallets_deliveryValue" text="%s pallets %s naar %s" />
 		<text name="tc_yardPallets_missedNotification" text="Opdracht mislukt: de pallets van de boer zijn niet op tijd verkocht." />
 		<text name="tc_yardPallets_claimTitle" text="Claim: pallets die nooit aankwamen" />
@@ -1957,6 +1962,22 @@
 		<text name="tc_machineDelivery_shop" text="Winkel" />
 		<text name="tc_machineCollection_missedNotification" text="Taak mislukt: de oude machine van de boer is niet vóór de deadline naar de winkel gebracht." />
 		<text name="tc_machineExchange_missedNotification" text="Taak mislukt: de machines van de boer zijn niet vóór de deadline omgewisseld." />
+		<text name="tc_materialDelivery_eventName" text="Bouwmateriaal van een boer om te bezorgen" />
+		<text name="tc_materialDelivery_offerTitle" text="Kun je mijn bouwmateriaal ophalen?" />
+		<text name="tc_materialDelivery_offerBody" text="%s Het materiaal staat klaar bij de winkel (%s), en ik heb niemand om het op te halen. Kun je met een platte wagen komen, het laden en naar mijn erf brengen? Zet de pallets in het gemarkeerde vak, van de wagen af. Ik betaal je voor het transport. Bedankt, %s" />
+		<text name="tc_materialDelivery_reason_barn" text="Ik bouw een nieuwe schuur." />
+		<text name="tc_materialDelivery_reason_roof" text="Het dak van mijn schuur is op, en ik leg er een nieuw op." />
+		<text name="tc_materialDelivery_reason_wall" text="Ik herbouw een muur op het erf." />
+		<text name="tc_materialDelivery_reason_shed" text="Ik bouw een nieuwe machineloods." />
+		<text name="tc_materialDelivery_reason_cottages" text="Ik verbouw een oude schuur tot vakantiehuisjes." />
+		<text name="tc_materialDelivery_label" text="Materiaal" />
+		<text name="tc_materialDelivery_rowValue" text="%d x %s" />
+		<text name="tc_materialDelivery_rowDelivered" text="%d x %s (%d bezorgd)" />
+		<text name="tc_materialDelivery_chip" text="%d van %d bezorgd" />
+		<text name="tc_materialDelivery_readyNotification" text="Het bouwmateriaal van de boer staat klaar bij de winkel." />
+		<text name="tc_materialDelivery_missedNotification" text="Taak mislukt: het bouwmateriaal van de boer is niet vóór de deadline bezorgd." />
+		<text name="tc_materialDelivery_claimTitle" text="Claim: bouwmateriaal dat nooit aankwam" />
+		<text name="tc_materialDelivery_claimBody" text="Je zou mijn bouwmateriaal bij de winkel ophalen, en niet alles is aangekomen (ontbrekende pallets: %s). Ik heb de waarde geclaimd en jij hebt %s betaald. Dit vergeet ik niet. %s" />
 		<text name="tc_refuel_eventName" text="Een boerenmachine zonder diesel" />
 		<text name="tc_refuel_offerTitle" text="Kun je me wat diesel brengen?" />
 		<text name="tc_refuel_offerBody_headland" text="Mijn %s is leeg op veld %s. Ik probeerde de kopakker af te maken voordat ik ging tanken, maar hij haperde en stopte met nog één doorgang te gaan. Zou je me vandaag wat diesel kunnen brengen? Met %s kom ik thuis. Ik betaal voor de diesel en de moeite. Bedankt, %s" />
@@ -2689,6 +2710,7 @@
 		<text name="tc_claims_cause_cropSpill" text="De lading van een gekantelde aanhanger in het veld achtergelaten" />
 		<text name="tc_claims_cause_grainTaken" text="Een lading achtergehouden die voor de boer verkocht zou worden" />
 		<text name="tc_claims_cause_palletsTaken" text="hield pallets die voor de boer verkocht moesten worden" />
+		<text name="tc_claims_cause_materialsTaken" text="hield bouwmateriaal dat voor de boer bestemd was" />
 		<text name="tc_overhead_tradeAssociation" text="Landbouw Aannemersvereniging" />
 		<text name="tc_overhead_tradeAssociation_desc" text="Lidmaatschap van de branchevereniging, %s per jaar. Leden verdienen 5%% meer reputatiepunten per klus, krijgen 25%% korting op certificeringscursussen en een goedkopere rechtsbijstandverzekering." />
 		<text name="tc_overhead_legalExpenses" text="Rechtsbijstandverzekering" />
@@ -3393,7 +3415,7 @@
 		<text name="tc_help_leasing_6_title" text="Je eigen land verpachten" />
 		<text name="tc_help_leasing_6" text="Je kunt eigen land aan een boer verpachten als er niets op gebouwd is. Kies het op de kaart in het spel, dan Land verpachten, de looptijd en de pacht. Boeren in de buurt reageren in je inbox. Wie je accepteert, betaalt je elke maand en bewerkt het land als eigen land, dus de klussen daar kunnen jou worden aangeboden. Je kunt het zolang niet verkopen, maar het telt nog mee voor hoeveel je kunt lenen. Eerder stoppen kost tot drie maanden pacht." />
 		<text name="tc_help_farmerYards_title" text="Boerenerven" />
-		<text name="tc_help_farmerYards_1" text="Boerderijen op de kaart die geen enkele speler bezit, zijn boerenerven, afgebakend vanuit hun gebouwen. Overdag staat een boer in zijn erf. Hun stallen hebben dieren, die je ziet als je bij het erf bent (de instelling Dieren van NPC-boeren tonen zet ze uit). Af en toe vraagt een boer je te verkopen wat zijn dieren opbrengen: een paar pallets op zijn erf, die je op je eigen platte wagen naar een verkooppunt brengt. De kaart in het spel toont de naam van de boer op het perceel van zijn erf, met het nummer." />
+		<text name="tc_help_farmerYards_1" text="Boerderijen op de kaart die geen enkele speler bezit, zijn boerenerven, afgebakend vanuit hun gebouwen. Overdag staat een boer in zijn erf. Hun stallen hebben dieren, die je ziet als je bij het erf bent (de instelling Dieren van NPC-boeren tonen zet ze uit). Af en toe vraagt een boer je te verkopen wat zijn dieren opbrengen: een paar pallets op zijn erf, die je op je eigen platte wagen naar een verkooppunt brengt. De kaart in het spel toont de naam van de boer op het perceel van zijn erf, met het nummer. Soms vraagt een boer je ook te verkopen wat over is van een bouwklus, of pallets bouwmateriaal van de winkel te brengen: zet ze in het gemarkeerde vak op zijn erf, van je wagen af." />
 		<text name="tc_help_farmerYards_2_title" text="Een erf instellen" />
 		<text name="tc_help_farmerYards_2" text="De host of een beheerder kan een stuk landbouwgrond markeren als erf van een boer, of juist uitsluiten, door het vakje op de in-game kaart aan te geven. Een markering voor het midden van het erf (bouwmenu) geeft aan waar het midden van het erf zich daadwerkelijk bevindt. De machinevakken op het erf (grootte aan te passen via de zijden) geven aan waar de machines en aanhangers van de boer moeten worden uitgezet: een machine gaat eerst in een vrij vak waar hij in past, dus plaats ze waar je met een tractor kunt komen." />
 		<text name="tc_help_farmerYards_3_title" text="Aankleding" />

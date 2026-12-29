@@ -170,6 +170,7 @@
 		<text name="tc_equipment_need_palletFlatbed" text="En fladvogn (og en truck eller læsser) til landmandens paller i gården" />
 		<text name="tc_equipment_need_animalTrailerTractor" text="En traktor til landmandens dyretrailer (den venter læsset)" />
 		<text name="tc_equipment_need_machineTransport" text="Intet til en maskine, du kan køre; ellers en traktor eller blokvogn" />
+		<text name="tc_equipment_need_materialFlatbed" text="En fladvogn (og en truck eller læsser) til landmandens paller ved butikken" />
 		<text name="tc_equipment_need_diesel" text="Diesel fra dit eget lager, i hvad der transporterer den (brændstoftrailer, dieseltankpalle)" />
 		<text name="tc_equipment_need_impactWrench" text="Slagnøgle (Advanced Damage System)" />
 		<text name="tc_detail_age" text="Alder" />
@@ -438,6 +439,7 @@
 		<text name="tc_jobType_machineDelivery" text="Levér maskine" />
 		<text name="tc_jobType_machineCollection" text="Hent maskine" />
 		<text name="tc_jobType_machineExchange" text="Byt maskiner" />
+		<text name="tc_jobType_materialDelivery" text="Levér materialer" />
 		<text name="tc_jobType_emergencyRefuel" text="Nødoptankning" />
 		<text name="tc_jobType_attendAuction" text="Deltag i auktion" />
 		<text name="tc_jobType_attendShow" text="Deltag i udstilling" />
@@ -1911,6 +1913,9 @@
 		<text name="tc_yardPallets_offerBody_injured" text="Min medarbejder er kommet til skade og kører ikke et stykke tid, og jeg har ingen andre. Der står %s paller %s i gården, som skal til %s. Kunne du komme med en fladvogn, læsse dem og køre dem derhen? Jeg betaler dig for kørslen; pengene for varerne går til mig. Tak, %s" />
 		<text name="tc_yardPallets_offerBody_sick" text="Min medarbejder er blevet syg og er væk i flere dage, og jeg har ingen andre til at køre. Der står %s paller %s i gården, som skal til %s. Kunne du komme med en fladvogn, læsse dem og køre dem derhen? Jeg betaler dig for kørslen; pengene for varerne går til mig. Tak, %s" />
 		<text name="tc_yardPallets_offerBody_left" text="Min medarbejder gik i morges uden varsel, og jeg har ingen til at køre. Der står %s paller %s i gården, som skal til %s. Kunne du komme med en fladvogn, læsse dem og køre dem derhen? Jeg betaler dig for kørslen; pengene for varerne går til mig. Tak, %s" />
+		<text name="tc_yardPallets_surplusBody_injured" text="Min medarbejder er kommet til skade og kører ikke et stykke tid, og jeg har ingen andre. Der står %s paller %s i gården, som skal til %s. De er til overs fra et byggeri. Kunne du komme med en fladvogn, læsse dem og køre dem derhen? Jeg betaler dig for kørslen; pengene for varerne går til mig. Tak, %s" />
+		<text name="tc_yardPallets_surplusBody_sick" text="Min medarbejder er blevet syg og er væk i flere dage, og jeg har ingen andre til at køre. Der står %s paller %s i gården, som skal til %s. De er til overs fra et byggeri. Kunne du komme med en fladvogn, læsse dem og køre dem derhen? Jeg betaler dig for kørslen; pengene for varerne går til mig. Tak, %s" />
+		<text name="tc_yardPallets_surplusBody_left" text="Min medarbejder gik i morges uden varsel, og jeg har ingen til at køre. Der står %s paller %s i gården, som skal til %s. De er til overs fra et byggeri. Kunne du komme med en fladvogn, læsse dem og køre dem derhen? Jeg betaler dig for kørslen; pengene for varerne går til mig. Tak, %s" />
 		<text name="tc_yardPallets_deliveryValue" text="%s paller %s til %s" />
 		<text name="tc_yardPallets_missedNotification" text="Opgave mislykket: landmandens paller blev ikke solgt inden fristen." />
 		<text name="tc_yardPallets_claimTitle" text="Krav: paller, der aldrig kom frem" />
@@ -1957,6 +1962,22 @@
 		<text name="tc_machineDelivery_shop" text="Butik" />
 		<text name="tc_machineCollection_missedNotification" text="Job mislykkedes: landmandens gamle maskine blev ikke kørt til butikken inden deadline." />
 		<text name="tc_machineExchange_missedNotification" text="Job mislykkedes: landmandens maskiner blev ikke byttet inden deadline." />
+		<text name="tc_materialDelivery_eventName" text="En landmands byggematerialer, der skal leveres" />
+		<text name="tc_materialDelivery_offerTitle" text="Kan du hente mine byggematerialer?" />
+		<text name="tc_materialDelivery_offerBody" text="%s Materialerne står klar ved butikken (%s), og jeg har ingen til at hente dem. Kunne du komme med en fladvogn, læsse dem og køre dem til min gård? Sæt pallerne i det markerede område, af vognen. Jeg betaler dig for kørslen. Tak, %s" />
+		<text name="tc_materialDelivery_reason_barn" text="Jeg bygger en ny lade." />
+		<text name="tc_materialDelivery_reason_roof" text="Taget på mit skur er færdigt, og jeg lægger et nyt på." />
+		<text name="tc_materialDelivery_reason_wall" text="Jeg genopbygger en mur i gården." />
+		<text name="tc_materialDelivery_reason_shed" text="Jeg bygger et nyt maskinhus." />
+		<text name="tc_materialDelivery_reason_cottages" text="Jeg bygger en gammel lade om til ferieboliger." />
+		<text name="tc_materialDelivery_label" text="Materialer" />
+		<text name="tc_materialDelivery_rowValue" text="%d x %s" />
+		<text name="tc_materialDelivery_rowDelivered" text="%d x %s (%d leveret)" />
+		<text name="tc_materialDelivery_chip" text="%d af %d leveret" />
+		<text name="tc_materialDelivery_readyNotification" text="Landmandens byggematerialer er klar ved butikken." />
+		<text name="tc_materialDelivery_missedNotification" text="Job mislykkedes: landmandens byggematerialer blev ikke leveret inden deadline." />
+		<text name="tc_materialDelivery_claimTitle" text="Krav: byggematerialer, der aldrig nåede frem" />
+		<text name="tc_materialDelivery_claimBody" text="Du skulle hente mine byggematerialer ved butikken, og de nåede ikke alle frem (manglende paller: %s). Jeg har krævet værdien, og du har betalt %s. Det glemmer jeg ikke. %s" />
 		<text name="tc_refuel_eventName" text="En landmandsmaskine er løbet tør for diesel" />
 		<text name="tc_refuel_offerTitle" text="Kan du give mig noget diesel?" />
 		<text name="tc_refuel_offerBody_headland" text="Min %s er løbet tør på mark %s. Jeg prøvede at færdiggøre forageren, før jeg fyldte op, og den hostede og stoppede med én gennemkørsel tilbage. Kan du bringe mig noget diesel i dag? %s får mig hjem. Jeg betaler for dieselen og dit besvær. Tak, %s" />
@@ -2689,6 +2710,7 @@
 		<text name="tc_claims_cause_cropSpill" text="efterlod en tiptrailers last på marken" />
 		<text name="tc_claims_cause_grainTaken" text="beholdt en last, der skulle sælges til landmanden" />
 		<text name="tc_claims_cause_palletsTaken" text="beholdt paller, der skulle sælges for landmanden" />
+		<text name="tc_claims_cause_materialsTaken" text="beholdt byggematerialer, der var til landmanden" />
 		<text name="tc_overhead_tradeAssociation" text="Landbrugsentreprenører Forening" />
 		<text name="tc_overhead_tradeAssociation_desc" text="Medlemskab af brancheforening, %s om året. Medlemmer optjener 5%% mere omdømme pr. job, får 25%% rabat på certificeringskurser og billigere juridisk dækning." />
 		<text name="tc_overhead_legalExpenses" text="Retshjælpsforsikring" />
@@ -3393,7 +3415,7 @@
 		<text name="tc_help_leasing_6_title" text="Lej din egen jord ud" />
 		<text name="tc_help_leasing_6" text="Du kan leje din egen jord ud til en landmand, hvis der ikke er bygget på den. Vælg den på kortet i spillet, vælg Lej jorden ud og derefter periode og leje. Landmænd i nærheden svarer i din indbakke. Den, du siger ja til, betaler dig hver måned og driver jorden som sin egen, så opgaverne dér kan blive tilbudt dig. Du kan ikke sælge den imens, men den tæller stadig med i, hvor meget du kan låne. At stoppe før tid koster op til tre måneders leje." />
 		<text name="tc_help_farmerYards_title" text="Landmænds gårde" />
-		<text name="tc_help_farmerYards_1" text="Gårde på kortet, som ingen spiller ejer, er landmænds gårde, der er udbygget fra deres bygninger. I dagslys står en landmand rundt omkring i sin gård. Deres stalde har dyr, som du ser, når du er nær gården (indstillingen Vis NPC-landmænds dyr slår dem fra). En gang imellem beder en landmand dig sælge, hvad dyrene giver: et par paller i gården, som du kører til et salgssted på din egen fladvogn. Kortet i spillet viser landmandens navn på gårdens jordstykke sammen med dets nummer." />
+		<text name="tc_help_farmerYards_1" text="Gårde på kortet, som ingen spiller ejer, er landmænds gårde, der er udbygget fra deres bygninger. I dagslys står en landmand rundt omkring i sin gård. Deres stalde har dyr, som du ser, når du er nær gården (indstillingen Vis NPC-landmænds dyr slår dem fra). En gang imellem beder en landmand dig sælge, hvad dyrene giver: et par paller i gården, som du kører til et salgssted på din egen fladvogn. Kortet i spillet viser landmandens navn på gårdens jordstykke sammen med dets nummer. Landmanden kan også bede dig sælge det, der er til overs fra et byggeri, eller hente paller med byggematerialer ved butikken: sæt dem i det markerede område i gården, af din vogn." />
 		<text name="tc_help_farmerYards_2_title" text="Opsætning af en gård" />
 		<text name="tc_help_farmerYards_2" text="Værten eller en administrator kan markere et landbrugsjord som en landmands gård eller udelukke en fra dens boks på spillets kort. En gårdsmidtemarkør (konstruktionsmenu) angiver, hvor gårdens midte virkelig er. Maskinpladser på gården (størrelsen ændres ved at flytte siderne) markerer, hvor landmandens maskiner og trailere skal ud: en maskine skal i en ledig plads, den passer ind i før andre steder, så placer dem et sted, hvor du kan få en traktor hen." />
 		<text name="tc_help_farmerYards_3_title" text="Påklædning" />

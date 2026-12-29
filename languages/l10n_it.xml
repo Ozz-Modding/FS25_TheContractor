@@ -170,6 +170,7 @@
 		<text name="tc_equipment_need_palletFlatbed" text="Un rimorchio pianale (e un muletto o caricatore) per i pallet del contadino nel suo cortile" />
 		<text name="tc_equipment_need_animalTrailerTractor" text="Un trattore per il rimorchio bestiame dell'agricoltore (attende già carico)" />
 		<text name="tc_equipment_need_machineTransport" text="Niente se la macchina si guida; altrimenti un trattore o un carrellone" />
+		<text name="tc_equipment_need_materialFlatbed" text="Un rimorchio pianale (e un muletto o caricatore) per i pallet del contadino al negozio" />
 		<text name="tc_equipment_need_diesel" text="Gasolio dalle proprie scorte, con qualsiasi mezzo per trasportarlo (rimorchio cisterna, pallet cisterna per gasolio)" />
 		<text name="tc_equipment_need_impactWrench" text="Avvitatore a impulsi (Advanced Damage System)" />
 		<text name="tc_detail_age" text="Età" />
@@ -438,6 +439,7 @@
 		<text name="tc_jobType_machineDelivery" text="Consegna macchina" />
 		<text name="tc_jobType_machineCollection" text="Ritira macchina" />
 		<text name="tc_jobType_machineExchange" text="Scambia macchine" />
+		<text name="tc_jobType_materialDelivery" text="Consegna materiali" />
 		<text name="tc_jobType_emergencyRefuel" text="Rifornimento di emergenza" />
 		<text name="tc_jobType_attendAuction" text="Partecipazione all'asta" />
 		<text name="tc_jobType_attendShow" text="Partecipa allo spettacolo" />
@@ -1911,6 +1913,9 @@
 		<text name="tc_yardPallets_offerBody_injured" text="Il mio dipendente si è fatto male e non guiderà per un po', e non ho nessun altro. Ci sono %s pallet di %s che aspettano nel cortile e devono andare a %s. Potresti venire con un pianale, caricarli e portarli lì? Ti pago il trasporto; i soldi della merce vanno a me. Grazie, %s" />
 		<text name="tc_yardPallets_offerBody_sick" text="Il mio dipendente si è ammalato e starà fuori per giorni, e non ho nessun altro che guidi. Ci sono %s pallet di %s che aspettano nel cortile e devono andare a %s. Potresti venire con un pianale, caricarli e portarli lì? Ti pago il trasporto; i soldi della merce vanno a me. Grazie, %s" />
 		<text name="tc_yardPallets_offerBody_left" text="Il mio dipendente se n'è andato stamattina senza preavviso, e non ho nessuno che guidi. Ci sono %s pallet di %s che aspettano nel cortile e devono andare a %s. Potresti venire con un pianale, caricarli e portarli lì? Ti pago il trasporto; i soldi della merce vanno a me. Grazie, %s" />
+		<text name="tc_yardPallets_surplusBody_injured" text="Il mio dipendente si è fatto male e non guiderà per un po', e non ho nessun altro. Ci sono %s pallet di %s che aspettano nel cortile e devono andare a %s. Sono avanzati da un cantiere. Potresti venire con un pianale, caricarli e portarli lì? Ti pago il trasporto; i soldi della merce vanno a me. Grazie, %s" />
+		<text name="tc_yardPallets_surplusBody_sick" text="Il mio dipendente si è ammalato e starà fuori per giorni, e non ho nessun altro che guidi. Ci sono %s pallet di %s che aspettano nel cortile e devono andare a %s. Sono avanzati da un cantiere. Potresti venire con un pianale, caricarli e portarli lì? Ti pago il trasporto; i soldi della merce vanno a me. Grazie, %s" />
+		<text name="tc_yardPallets_surplusBody_left" text="Il mio dipendente se n'è andato stamattina senza preavviso, e non ho nessuno che guidi. Ci sono %s pallet di %s che aspettano nel cortile e devono andare a %s. Sono avanzati da un cantiere. Potresti venire con un pianale, caricarli e portarli lì? Ti pago il trasporto; i soldi della merce vanno a me. Grazie, %s" />
 		<text name="tc_yardPallets_deliveryValue" text="%s pallet di %s a %s" />
 		<text name="tc_yardPallets_missedNotification" text="Lavoro fallito: i pallet del contadino non sono stati venduti in tempo." />
 		<text name="tc_yardPallets_claimTitle" text="Richiesta di risarcimento: pallet mai arrivati" />
@@ -1957,6 +1962,22 @@
 		<text name="tc_machineDelivery_shop" text="Negozio" />
 		<text name="tc_machineCollection_missedNotification" text="Lavoro fallito: la vecchia macchina dell'agricoltore non è stata portata al negozio entro la scadenza." />
 		<text name="tc_machineExchange_missedNotification" text="Lavoro fallito: le macchine dell'agricoltore non sono state scambiate entro la scadenza." />
+		<text name="tc_materialDelivery_eventName" text="Materiali da costruzione di un contadino da consegnare" />
+		<text name="tc_materialDelivery_offerTitle" text="Puoi ritirare i miei materiali?" />
+		<text name="tc_materialDelivery_offerBody" text="%s I materiali sono pronti al negozio (%s), e non ho nessuno che li ritiri. Potresti venire con un pianale, caricarli e portarli nel mio cortile? Lascia i pallet nell'area segnata, giù dal rimorchio. Ti pago il trasporto. Grazie, %s" />
+		<text name="tc_materialDelivery_reason_barn" text="Sto costruendo un nuovo fienile." />
+		<text name="tc_materialDelivery_reason_roof" text="Il tetto del mio capannone è andato, e lo sto rifacendo." />
+		<text name="tc_materialDelivery_reason_wall" text="Sto ricostruendo un muro nel cortile." />
+		<text name="tc_materialDelivery_reason_shed" text="Sto costruendo una nuova rimessa per le macchine." />
+		<text name="tc_materialDelivery_reason_cottages" text="Sto trasformando un vecchio fienile in case vacanza." />
+		<text name="tc_materialDelivery_label" text="Materiali" />
+		<text name="tc_materialDelivery_rowValue" text="%d x %s" />
+		<text name="tc_materialDelivery_rowDelivered" text="%d x %s (%d consegnati)" />
+		<text name="tc_materialDelivery_chip" text="%d di %d consegnati" />
+		<text name="tc_materialDelivery_readyNotification" text="I materiali da costruzione del contadino sono pronti al negozio." />
+		<text name="tc_materialDelivery_missedNotification" text="Lavoro fallito: i materiali da costruzione del contadino non sono stati consegnati entro la scadenza." />
+		<text name="tc_materialDelivery_claimTitle" text="Richiesta danni: materiali mai arrivati" />
+		<text name="tc_materialDelivery_claimBody" text="Dovevi portarmi i materiali dal negozio, e non sono arrivati tutti (pallet mancanti: %s). Ho chiesto il loro valore e hai pagato %s. Non lo dimenticherò. %s" />
 		<text name="tc_refuel_eventName" text="Una macchina agricola senza gasolio" />
 		<text name="tc_refuel_offerTitle" text="Puoi portarmi del gasolio?" />
 		<text name="tc_refuel_offerBody_headland" text="Il mio %s è rimasto senza carburante sul campo %s. Stavo cercando di finire la testata del fiume prima di fare rifornimento, ma si è spento a un solo passaggio dalla fine. Potresti portarmi del gasolio oggi? %s mi permetterà di tornare a casa. Pagherò io il gasolio e il disturbo. Grazie, %s" />
@@ -2689,6 +2710,7 @@
 		<text name="tc_claims_cause_cropSpill" text="ha lasciato il carico di un rimorchio ribaltato nel campo" />
 		<text name="tc_claims_cause_grainTaken" text="ha trattenuto un carico che doveva essere venduto per l'agricoltore" />
 		<text name="tc_claims_cause_palletsTaken" text="ha tenuto pallet che dovevano essere venduti per il contadino" />
+		<text name="tc_claims_cause_materialsTaken" text="ha tenuto materiali da costruzione destinati al contadino" />
 		<text name="tc_overhead_tradeAssociation" text="Agricolo Associazione degli Appaltatori" />
 		<text name="tc_overhead_tradeAssociation_desc" text="Iscrizione all'associazione di categoria, %s all'anno. I membri guadagnano 5%% punti reputazione in più per ogni lavoro, ottengono uno sconto di 25%% sui corsi di certificazione e una copertura legale più economica." />
 		<text name="tc_overhead_legalExpenses" text="Assicurazione per spese legali" />
@@ -3393,7 +3415,7 @@
 		<text name="tc_help_leasing_6_title" text="Affittare il tuo terreno" />
 		<text name="tc_help_leasing_6" text="Puoi affittare un terreno tuo a un agricoltore, se non c'è nulla di costruito. Sceglilo sulla mappa di gioco, premi Dai in affitto e scegli durata e canone. Gli agricoltori vicini rispondono nella posta in arrivo. Quello che accetti ti paga ogni mese e lavora il terreno come fosse suo, quindi i suoi lavori possono essere offerti a te. Nel frattempo non puoi venderlo, ma conta ancora per quanto puoi chiedere in prestito. Terminare prima costa fino a tre mesi di canone." />
 		<text name="tc_help_farmerYards_title" text="Cortili dei contadini" />
-		<text name="tc_help_farmerYards_1" text="Le fattorie sulla mappa che non appartengono a nessun giocatore sono i cortili dei contadini, ricavati dai loro edifici. Di giorno, un contadino si trova nel suo cortile. Le loro stalle hanno animali, che vedi quando sei vicino alla fattoria (l'impostazione Mostra animali degli agricoltori PNG li nasconde). Di tanto in tanto un contadino ti chiede di vendere ciò che producono i suoi animali: qualche pallet che aspetta nel cortile, da portare a un punto vendita sul tuo pianale. La mappa di gioco mostra il nome dell'agricoltore sul terreno della sua fattoria, con il numero." />
+		<text name="tc_help_farmerYards_1" text="Le fattorie sulla mappa che non appartengono a nessun giocatore sono i cortili dei contadini, ricavati dai loro edifici. Di giorno, un contadino si trova nel suo cortile. Le loro stalle hanno animali, che vedi quando sei vicino alla fattoria (l'impostazione Mostra animali degli agricoltori PNG li nasconde). Di tanto in tanto un contadino ti chiede di vendere ciò che producono i suoi animali: qualche pallet che aspetta nel cortile, da portare a un punto vendita sul tuo pianale. La mappa di gioco mostra il nome dell'agricoltore sul terreno della sua fattoria, con il numero. Può anche chiederti di vendere ciò che è avanzato da un cantiere, o di portare pallet di materiali da costruzione dal negozio: lasciali nell'area segnata nel suo cortile, giù dal rimorchio." />
 		<text name="tc_help_farmerYards_2_title" text="Impostazione di un cortile" />
 		<text name="tc_help_farmerYards_2" text="L'host o un amministratore può contrassegnare un terreno agricolo come cortile di un agricoltore, o escluderlo, dalla sua casella sulla mappa di gioco. Un indicatore del centro del cortile (menu di costruzione) definisce la posizione esatta del centro del cortile. Le baie per macchine agricole (ridimensionabili dai lati) indicano da dove dovrebbero uscire le macchine e i rimorchi dell'agricoltore: una macchina va posizionata nella baia libera in cui entra prima di qualsiasi altra, quindi posizionatele dove potete far arrivare un trattore." />
 		<text name="tc_help_farmerYards_3_title" text="Allestimento" />

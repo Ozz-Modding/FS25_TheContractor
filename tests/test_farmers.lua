@@ -585,7 +585,7 @@ test("268: no re-roll with a day out set up, or a job on in a farmer's yard or w
     local job = world:addJob({ id = 1, fieldId = 5 })
     job.state = S.ACCEPTED
     assertEquals(TheContractorFarmers.getRegenerateProblem(), nil, "field work follows its field")
-    for _, key in ipairs({ "yardHaul", "yardDelivery", "yardAnimals", "yardPallets", "refuel" }) do
+    for _, key in ipairs({ "yardHaul", "yardDelivery", "yardAnimals", "yardPallets", "transport", "refuel" }) do
         job[key] = { farmerId = world:holderId(5) }
         job.state = S.IN_PROGRESS
         assertEquals(TheContractorFarmers.getRegenerateProblem(), P.JOB, key)

@@ -170,6 +170,7 @@
 		<text name="tc_equipment_need_palletFlatbed" text="Ein Flachbettanhänger (und ein Stapler oder Lader) für die Paletten auf dem Hof des Kunden" />
 		<text name="tc_equipment_need_animalTrailerTractor" text="Traktor für den Viehanhänger des Landwirts (er steht beladen bereit)" />
 		<text name="tc_equipment_need_machineTransport" text="Nichts bei fahrbaren Maschinen; sonst ein Traktor oder Tieflader" />
+		<text name="tc_equipment_need_materialFlatbed" text="Ein Flachbettanhänger (und ein Stapler oder Lader) für die Paletten des Landwirts am Shop" />
 		<text name="tc_equipment_need_diesel" text="Diesel aus deinem Vorrat und ein geeignetes Transportmittel (Tankanhänger oder Dieselpalette)" />
 		<text name="tc_equipment_need_impactWrench" text="Schlagschrauber (Advanced Damage System)" />
 		<text name="tc_detail_age" text="Alter" />
@@ -438,6 +439,7 @@
 		<text name="tc_jobType_machineDelivery" text="Maschine liefern" />
 		<text name="tc_jobType_machineCollection" text="Maschine abholen" />
 		<text name="tc_jobType_machineExchange" text="Maschinen tauschen" />
+		<text name="tc_jobType_materialDelivery" text="Baumaterial liefern" />
 		<text name="tc_jobType_emergencyRefuel" text="Kraftstoff-Nothilfe" />
 		<text name="tc_jobType_attendAuction" text="Auktion besuchen" />
 		<text name="tc_jobType_attendShow" text="Landwirtschaftsschau besuchen" />
@@ -1911,6 +1913,9 @@
 		<text name="tc_yardPallets_offerBody_injured" text="Mein Mitarbeiter ist verletzt und fällt eine Weile aus, und ich habe sonst niemanden. Auf dem Hof warten %s Paletten %s, die zu %s müssen. Könntest du mit einem Flachbettanhänger kommen, sie aufladen und hinbringen? Ich zahle dir den Transport, das Geld für die Ware geht an mich. Danke, %s" />
 		<text name="tc_yardPallets_offerBody_sick" text="Mein Mitarbeiter ist krank und fällt tagelang aus, und ich habe sonst niemanden zum Fahren. Auf dem Hof warten %s Paletten %s, die zu %s müssen. Könntest du mit einem Flachbettanhänger kommen, sie aufladen und hinbringen? Ich zahle dir den Transport, das Geld für die Ware geht an mich. Danke, %s" />
 		<text name="tc_yardPallets_offerBody_left" text="Mein Mitarbeiter ist heute Morgen ohne Kündigung gegangen, und ich habe niemanden zum Fahren. Auf dem Hof warten %s Paletten %s, die zu %s müssen. Könntest du mit einem Flachbettanhänger kommen, sie aufladen und hinbringen? Ich zahle dir den Transport, das Geld für die Ware geht an mich. Danke, %s" />
+		<text name="tc_yardPallets_surplusBody_injured" text="Mein Mitarbeiter ist verletzt und fällt eine Weile aus, und ich habe sonst niemanden. Auf dem Hof warten %s Paletten %s, die zu %s müssen. Sie sind von einer Baustelle übrig. Könntest du mit einem Flachbettanhänger kommen, sie aufladen und hinbringen? Ich zahle dir den Transport, das Geld für die Ware geht an mich. Danke, %s" />
+		<text name="tc_yardPallets_surplusBody_sick" text="Mein Mitarbeiter ist krank und fällt tagelang aus, und ich habe sonst niemanden zum Fahren. Auf dem Hof warten %s Paletten %s, die zu %s müssen. Sie sind von einer Baustelle übrig. Könntest du mit einem Flachbettanhänger kommen, sie aufladen und hinbringen? Ich zahle dir den Transport, das Geld für die Ware geht an mich. Danke, %s" />
+		<text name="tc_yardPallets_surplusBody_left" text="Mein Mitarbeiter ist heute Morgen ohne Kündigung gegangen, und ich habe niemanden zum Fahren. Auf dem Hof warten %s Paletten %s, die zu %s müssen. Sie sind von einer Baustelle übrig. Könntest du mit einem Flachbettanhänger kommen, sie aufladen und hinbringen? Ich zahle dir den Transport, das Geld für die Ware geht an mich. Danke, %s" />
 		<text name="tc_yardPallets_deliveryValue" text="%s Paletten %s nach %s" />
 		<text name="tc_yardPallets_missedNotification" text="Auftrag fehlgeschlagen: Die Paletten des Landwirts wurden nicht rechtzeitig verkauft." />
 		<text name="tc_yardPallets_claimTitle" text="Forderung: Paletten, die nie angekommen sind" />
@@ -1957,6 +1962,22 @@
 		<text name="tc_machineDelivery_shop" text="Shop" />
 		<text name="tc_machineCollection_missedNotification" text="Auftrag gescheitert: Die alte Maschine des Landwirts wurde nicht fristgerecht zum Shop gebracht." />
 		<text name="tc_machineExchange_missedNotification" text="Auftrag gescheitert: Die Maschinen des Landwirts wurden nicht fristgerecht getauscht." />
+		<text name="tc_materialDelivery_eventName" text="Baumaterial eines Landwirts zu liefern" />
+		<text name="tc_materialDelivery_offerTitle" text="Kannst du mein Baumaterial abholen?" />
+		<text name="tc_materialDelivery_offerBody" text="%s Das Material liegt am Shop bereit (%s), und ich habe niemanden, der es abholt. Könntest du mit einem Flachbettanhänger kommen, es aufladen und auf meinen Hof bringen? Stell die Paletten im markierten Bereich ab, nicht auf dem Anhänger. Ich zahle dir den Transport. Danke, %s" />
+		<text name="tc_materialDelivery_reason_barn" text="Ich baue eine neue Scheune." />
+		<text name="tc_materialDelivery_reason_roof" text="Das Dach meines Schuppens ist hinüber, und ich decke es neu." />
+		<text name="tc_materialDelivery_reason_wall" text="Ich baue eine Mauer auf dem Hof wieder auf." />
+		<text name="tc_materialDelivery_reason_shed" text="Ich baue eine neue Maschinenhalle." />
+		<text name="tc_materialDelivery_reason_cottages" text="Ich baue eine alte Scheune zu Ferienwohnungen um." />
+		<text name="tc_materialDelivery_label" text="Material" />
+		<text name="tc_materialDelivery_rowValue" text="%d x %s" />
+		<text name="tc_materialDelivery_rowDelivered" text="%d x %s (%d geliefert)" />
+		<text name="tc_materialDelivery_chip" text="%d von %d geliefert" />
+		<text name="tc_materialDelivery_readyNotification" text="Das Baumaterial des Landwirts liegt am Shop bereit." />
+		<text name="tc_materialDelivery_missedNotification" text="Auftrag gescheitert: Das Baumaterial des Landwirts wurde nicht fristgerecht geliefert." />
+		<text name="tc_materialDelivery_claimTitle" text="Forderung: Baumaterial, das nie ankam" />
+		<text name="tc_materialDelivery_claimBody" text="Du solltest mein Baumaterial vom Shop bringen, und nicht alles ist angekommen (fehlende Paletten: %s). Ich habe den Wert eingefordert, du hast %s bezahlt. Das werde ich nicht vergessen. %s" />
 		<text name="tc_refuel_eventName" text="Kundenmaschine ohne Diesel" />
 		<text name="tc_refuel_offerTitle" text="Kannst du mir Diesel bringen?" />
 		<text name="tc_refuel_offerBody_headland" text="Mein %s steht mit leerem Tank auf Feld %s. Ich wollte noch das Vorgewende fertig machen. Eine Bahn vor Schluss ging er aus. Bringst du heute Diesel? Mit %s komme ich heim. Ich zahle Kraftstoff und Anfahrt. Danke, %s" />
@@ -2689,6 +2710,7 @@
 		<text name="tc_claims_cause_cropSpill" text="ließ die Ladung eines umgekippten Anhängers im Feld liegen" />
 		<text name="tc_claims_cause_grainTaken" text="behielt eine zum Verkauf bestimmte Kundenladung ein" />
 		<text name="tc_claims_cause_palletsTaken" text="hat Paletten behalten, die für den Landwirt verkauft werden sollten" />
+		<text name="tc_claims_cause_materialsTaken" text="hat Baumaterial behalten, das für den Landwirt bestimmt war" />
 		<text name="tc_overhead_tradeAssociation" text="Verband der Lohnunternehmen" />
 		<text name="tc_overhead_tradeAssociation_desc" text="Mitgliedschaft für %s jährlich. Mitglieder gewinnen je Auftrag 5%% mehr Ruf, erhalten 25%% Rabatt auf Zertifikatskurse und günstigeren Rechtsschutz." />
 		<text name="tc_overhead_legalExpenses" text="Rechtsschutzversicherung" />
@@ -3393,7 +3415,7 @@
 		<text name="tc_help_leasing_6_title" text="Eigenes Land verpachten" />
 		<text name="tc_help_leasing_6" text="Du kannst eigenes Land an einen Landwirt verpachten, wenn nichts darauf gebaut ist. Wähle es auf der Karte im Spiel aus, dann Land verpachten, Laufzeit und Pacht. Landwirte aus der Nähe antworten im Posteingang. Wen du annimmst, der zahlt dir jeden Monat Pacht und bewirtschaftet das Land wie sein eigenes, also können dir die Aufträge dort angeboten werden. Verkaufen kannst du es so lange nicht, aber es zählt weiter für deinen Kreditrahmen. Ein vorzeitiges Ende kostet bis zu drei Monatspachten." />
 		<text name="tc_help_farmerYards_title" text="Bauernhöfe" />
-		<text name="tc_help_farmerYards_1" text="Hofanlagen ohne Spielereigentümer werden anhand der Gebäude als Bauernhöfe erkannt. Tagsüber hält sich der Landwirt auf seinem Hof auf. In ihren Ställen stehen Tiere, die du siehst, wenn du in der Nähe des Hofs bist (die Einstellung Tiere der NPC-Landwirte anzeigen schaltet sie aus). Ab und zu bittet dich ein Landwirt, zu verkaufen, was seine Tiere erzeugen: ein paar Paletten auf seinem Hof, die du mit deinem eigenen Flachbettanhänger zu einer Verkaufsstelle bringst. Die Karte im Spiel zeigt auf dem Grundstück des Hofs den Namen des Landwirts mit der Grundstücksnummer." />
+		<text name="tc_help_farmerYards_1" text="Hofanlagen ohne Spielereigentümer werden anhand der Gebäude als Bauernhöfe erkannt. Tagsüber hält sich der Landwirt auf seinem Hof auf. In ihren Ställen stehen Tiere, die du siehst, wenn du in der Nähe des Hofs bist (die Einstellung Tiere der NPC-Landwirte anzeigen schaltet sie aus). Ab und zu bittet dich ein Landwirt, zu verkaufen, was seine Tiere erzeugen: ein paar Paletten auf seinem Hof, die du mit deinem eigenen Flachbettanhänger zu einer Verkaufsstelle bringst. Die Karte im Spiel zeigt auf dem Grundstück des Hofs den Namen des Landwirts mit der Grundstücksnummer. Manchmal sollst du auch verkaufen, was von einer Baustelle übrig ist, oder Paletten mit Baumaterial vom Shop bringen: Stell sie im markierten Bereich auf dem Hof ab, nicht auf dem Anhänger." />
 		<text name="tc_help_farmerYards_2_title" text="Hof festlegen" />
 		<text name="tc_help_farmerYards_2" text="Host oder Admin können auf der Spielkarte ein Grundstück im Infofenster als Hof eines Landwirts kennzeichnen oder als Hof ausschließen. Mit der Hofmitten-Markierung aus dem Baumenü legst du die tatsächliche Hofmitte fest. Maschinenstellplätze mit frei wählbarer Größe bestimmen, wo Maschinen und Anhänger erscheinen. Ein freier, ausreichend großer Stellplatz hat Vorrang. Achte beim Platzieren auf die Zufahrt für Traktoren." />
 		<text name="tc_help_farmerYards_3_title" text="Hof ausstatten" />

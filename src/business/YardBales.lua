@@ -1505,9 +1505,10 @@ function TheContractorYardBales.loadMarking(area)
     end
     local marking = { node = node, sharedLoadRequestId = sharedLoadRequestId, x = area.x, z = area.z,
         rotY = area.rotY }
-    -- 271: no bales over a machine's area.
+    -- 271: no bales over a machine's area, 273: a pallet over building
+    -- materials'.
     if not area.noIcon then
-        marking.iconNode, marking.iconLoadRequestId = loadNodeAt(Utils.getFilename(Y.ICON_FILENAME, nil), area.x,
+        marking.iconNode, marking.iconLoadRequestId = loadNodeAt(Utils.getFilename(area.iconFilename or Y.ICON_FILENAME, nil), area.x,
             y + Y.ICON_GROUND_OFFSET, area.z, 0)
     end
     if marking.iconNode ~= nil then

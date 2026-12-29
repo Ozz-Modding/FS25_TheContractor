@@ -113,6 +113,12 @@ function TCJobTag.getPlaces(job)
                 spots.newMachine)
             add("drop", "tc_jobDetails_delivery", job:getLocationText(), spots.yard)
         end
+        if spots.materials ~= nil then
+            -- 273: the farmer's building materials (the shop until they're
+            -- picked up).
+            add("pickup", "tc_tagPlace_pickup", g_i18n:getText("tc_materialDelivery_label"), spots.materials)
+            add("drop", "tc_jobDetails_delivery", job:getLocationText(), spots.yard)
+        end
         if spots.oldMachine ~= nil then
             add("oldPickup", getPickupKey(half.OLD), TheContractorTransport.getHalfTitle(job.transport, half.OLD),
                 spots.oldMachine)

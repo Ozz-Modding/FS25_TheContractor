@@ -170,6 +170,7 @@
 		<text name="tc_equipment_need_palletFlatbed" text="Lavetti (ja trukki tai kuormaaja) viljelijän pihalla odottaville lavoille" />
 		<text name="tc_equipment_need_animalTrailerTractor" text="Traktori maanviljelijän eläinkuljetusvaunulle (odottaa lastattuna)" />
 		<text name="tc_equipment_need_machineTransport" text="Ei mitään, jos koneella voi ajaa; muuten traktori tai lavetti" />
+		<text name="tc_equipment_need_materialFlatbed" text="Lavetti (ja trukki tai kuormaaja) viljelijän lavoille kaupalla" />
 		<text name="tc_equipment_need_diesel" text="Diesel omasta varastostasi, millä tahansa sitä kuljettavalla laitteella (polttoaineperävaunu, dieselsäiliölava)" />
 		<text name="tc_equipment_need_impactWrench" text="Iskuväännin (Advanced Damage System)" />
 		<text name="tc_detail_age" text="Ikä" />
@@ -438,6 +439,7 @@
 		<text name="tc_jobType_machineDelivery" text="Toimita kone" />
 		<text name="tc_jobType_machineCollection" text="Nouda kone" />
 		<text name="tc_jobType_machineExchange" text="Vaihda koneet" />
+		<text name="tc_jobType_materialDelivery" text="Toimita tarvikkeet" />
 		<text name="tc_jobType_emergencyRefuel" text="Hätätankkaus" />
 		<text name="tc_jobType_attendAuction" text="Huutokauppaan osallistuminen" />
 		<text name="tc_jobType_attendShow" text="Osallistu näyttelyyn" />
@@ -1911,6 +1913,9 @@
 		<text name="tc_yardPallets_offerBody_injured" text="Työntekijäni on loukkaantunut eikä aja vähään aikaan, eikä minulla ole ketään muuta. Pihalla odottaa %s lavaa tuotetta %s, joiden pitää mennä kohteeseen %s. Voisitko tuoda lavetin, lastata ne ja viedä perille? Maksan sinulle kuljetuksesta; rahat tuotteista tulevat minulle. Kiitos, %s" />
 		<text name="tc_yardPallets_offerBody_sick" text="Työntekijäni sairastui ja on poissa päiviä, eikä minulla ole ketään muuta ajamaan. Pihalla odottaa %s lavaa tuotetta %s, joiden pitää mennä kohteeseen %s. Voisitko tuoda lavetin, lastata ne ja viedä perille? Maksan sinulle kuljetuksesta; rahat tuotteista tulevat minulle. Kiitos, %s" />
 		<text name="tc_yardPallets_offerBody_left" text="Työntekijäni lähti tänä aamuna ilmoittamatta, eikä minulla ole ketään ajamaan. Pihalla odottaa %s lavaa tuotetta %s, joiden pitää mennä kohteeseen %s. Voisitko tuoda lavetin, lastata ne ja viedä perille? Maksan sinulle kuljetuksesta; rahat tuotteista tulevat minulle. Kiitos, %s" />
+		<text name="tc_yardPallets_surplusBody_injured" text="Työntekijäni on loukkaantunut eikä aja vähään aikaan, eikä minulla ole ketään muuta. Pihalla odottaa %s lavaa tuotetta %s, joiden pitää mennä kohteeseen %s. Ne jäivät yli rakennustöistä. Voisitko tuoda lavetin, lastata ne ja viedä perille? Maksan sinulle kuljetuksesta; rahat tuotteista tulevat minulle. Kiitos, %s" />
+		<text name="tc_yardPallets_surplusBody_sick" text="Työntekijäni sairastui ja on poissa päiviä, eikä minulla ole ketään muuta ajamaan. Pihalla odottaa %s lavaa tuotetta %s, joiden pitää mennä kohteeseen %s. Ne jäivät yli rakennustöistä. Voisitko tuoda lavetin, lastata ne ja viedä perille? Maksan sinulle kuljetuksesta; rahat tuotteista tulevat minulle. Kiitos, %s" />
+		<text name="tc_yardPallets_surplusBody_left" text="Työntekijäni lähti tänä aamuna ilmoittamatta, eikä minulla ole ketään ajamaan. Pihalla odottaa %s lavaa tuotetta %s, joiden pitää mennä kohteeseen %s. Ne jäivät yli rakennustöistä. Voisitko tuoda lavetin, lastata ne ja viedä perille? Maksan sinulle kuljetuksesta; rahat tuotteista tulevat minulle. Kiitos, %s" />
 		<text name="tc_yardPallets_deliveryValue" text="%s lavaa tuotetta %s kohteeseen %s" />
 		<text name="tc_yardPallets_missedNotification" text="Työ epäonnistui: viljelijän lavoja ei myyty määräaikaan mennessä." />
 		<text name="tc_yardPallets_claimTitle" text="Korvausvaatimus: lavat, jotka eivät koskaan saapuneet" />
@@ -1957,6 +1962,22 @@
 		<text name="tc_machineDelivery_shop" text="Kauppa" />
 		<text name="tc_machineCollection_missedNotification" text="Työ epäonnistui: viljelijän vanhaa konetta ei viety kaupalle määräaikaan mennessä." />
 		<text name="tc_machineExchange_missedNotification" text="Työ epäonnistui: viljelijän koneita ei vaihdettu määräaikaan mennessä." />
+		<text name="tc_materialDelivery_eventName" text="Viljelijän rakennustarvikkeita toimitettavaksi" />
+		<text name="tc_materialDelivery_offerTitle" text="Voitko hakea rakennustarvikkeeni?" />
+		<text name="tc_materialDelivery_offerBody" text="%s Tarvikkeet ovat valmiina kaupalla (%s), eikä minulla ole ketään hakemaan niitä. Voisitko tuoda lavetin, lastata ne ja viedä ne pihalleni? Laske lavat merkitylle alueelle, pois lavetilta. Maksan sinulle kuljetuksesta. Kiitos, %s" />
+		<text name="tc_materialDelivery_reason_barn" text="Rakennan uutta latoa." />
+		<text name="tc_materialDelivery_reason_roof" text="Vajani katto on tullut tiensä päähän, ja teen siihen uuden." />
+		<text name="tc_materialDelivery_reason_wall" text="Rakennan pihan muuria uudelleen." />
+		<text name="tc_materialDelivery_reason_shed" text="Rakennan uutta konehallia." />
+		<text name="tc_materialDelivery_reason_cottages" text="Muutan vanhaa latoa lomamökeiksi." />
+		<text name="tc_materialDelivery_label" text="Tarvikkeet" />
+		<text name="tc_materialDelivery_rowValue" text="%d x %s" />
+		<text name="tc_materialDelivery_rowDelivered" text="%d x %s (%d toimitettu)" />
+		<text name="tc_materialDelivery_chip" text="%d/%d toimitettu" />
+		<text name="tc_materialDelivery_readyNotification" text="Viljelijän rakennustarvikkeet ovat valmiina kaupalla." />
+		<text name="tc_materialDelivery_missedNotification" text="Työ epäonnistui: viljelijän rakennustarvikkeita ei toimitettu määräaikaan mennessä." />
+		<text name="tc_materialDelivery_claimTitle" text="Vaatimus: rakennustarvikkeet, jotka eivät saapuneet" />
+		<text name="tc_materialDelivery_claimBody" text="Sinun piti tuoda rakennustarvikkeeni kaupalta, eivätkä ne kaikki tulleet perille (puuttuvia lavoja: %s). Vaadin korvauksen niiden arvosta, ja maksoit %s. En unohda tätä. %s" />
 		<text name="tc_refuel_eventName" text="Maanviljelijän koneesta loppui diesel" />
 		<text name="tc_refuel_offerTitle" text="Voitko tuoda minulle dieseliä?" />
 		<text name="tc_refuel_offerBody_headland" text="Polttoaineeni %s on loppunut pellolla %s. Yritin ajaa päisteen loppuun ennen tankkausta, ja se yskäisi ja pysähtyi yhdellä ajokerralla ennen maalia. Voisitko tuoda minulle tänään dieseliä? %s vie minut kotiin. Maksan dieselin ja vaivannäkösi. Kiitos, %s" />
@@ -2689,6 +2710,7 @@
 		<text name="tc_claims_cause_cropSpill" text="jätti kipatun perävaunun kuorman pellolle" />
 		<text name="tc_claims_cause_grainTaken" text="piti kuormaa, joka oli tarkoitus myydä maanviljelijälle" />
 		<text name="tc_claims_cause_palletsTaken" text="piti lavat, jotka piti myydä viljelijän puolesta" />
+		<text name="tc_claims_cause_materialsTaken" text="piti rakennustarvikkeet, jotka olivat viljelijälle" />
 		<text name="tc_overhead_tradeAssociation" text="Maatalous Urakoitsijaliitto" />
 		<text name="tc_overhead_tradeAssociation_desc" text="Ammattiliiton jäsenyys, %s vuodessa. Jäsenet ansaitsevat 5%% enemmän mainetta työpaikkaa kohden, saavat 25%% alennusta sertifiointikursseista ja halvemman oikeusturvan." />
 		<text name="tc_overhead_legalExpenses" text="Oikeusturvavakuutus" />
@@ -3393,7 +3415,7 @@
 		<text name="tc_help_leasing_6_title" text="Oman maan vuokraaminen" />
 		<text name="tc_help_leasing_6" text="Voit antaa omaa maatasi vuokralle viljelijälle, jos sille ei ole rakennettu mitään. Valitse maa pelin kartalta, sitten Anna maa vuokralle, kesto ja vuokra. Lähiseudun viljelijät vastaavat Saapuneet-kansioon. Hyväksymäsi viljelijä maksaa sinulle joka kuukausi ja viljelee maata omanaan, joten sen töitä voidaan tarjota sinulle. Et voi myydä maata sillä välin, mutta se lasketaan yhä lainarajaasi. Päättäminen ennen aikaisesti maksaa enintään kolmen kuukauden vuokran." />
 		<text name="tc_help_farmerYards_title" text="Maanviljelijöiden pihat" />
-		<text name="tc_help_farmerYards_1" text="Kartalla olevat maatilat, joita kukaan pelaaja ei omista, ovat maanviljelijöiden pihoja, jotka on muokattu heidän rakennuksistaan. Päivänvalossa maanviljelijä seisoo pihallaan. Heidän navetoissaan on eläimiä, jotka näet ollessasi lähellä pihaa (asetus Näytä NPC-viljelijöiden eläimet piilottaa ne). Silloin tällöin viljelijä pyytää sinua myymään, mitä hänen eläimensä tuottavat: muutama lava pihalla, jotka viet omalla lavetillasi myyntipisteeseen. Pelin kartta näyttää viljelijän nimen hänen pihansa maa-alueella numeron kanssa." />
+		<text name="tc_help_farmerYards_1" text="Kartalla olevat maatilat, joita kukaan pelaaja ei omista, ovat maanviljelijöiden pihoja, jotka on muokattu heidän rakennuksistaan. Päivänvalossa maanviljelijä seisoo pihallaan. Heidän navetoissaan on eläimiä, jotka näet ollessasi lähellä pihaa (asetus Näytä NPC-viljelijöiden eläimet piilottaa ne). Silloin tällöin viljelijä pyytää sinua myymään, mitä hänen eläimensä tuottavat: muutama lava pihalla, jotka viet omalla lavetillasi myyntipisteeseen. Pelin kartta näyttää viljelijän nimen hänen pihansa maa-alueella numeron kanssa. Viljelijä voi myös pyytää sinua myymään rakennustöistä yli jääneitä tarvikkeita tai tuomaan rakennustarvikelavoja kaupalta: laske ne merkitylle alueelle hänen pihallaan, pois lavetilta." />
 		<text name="tc_help_farmerYards_2_title" text="Pihan perustaminen" />
 		<text name="tc_help_farmerYards_2" text="Isäntä tai ylläpitäjä voi merkitä viljelysmaan maanviljelijän pihaksi tai sulkea sellaisen pois pelin sisäisen kartan ruudusta. Pihan keskipisteen merkki (rakennusvalikko) määrittää, missä pihan keskipiste todella on. Pihakoneiden paikat (kokoa muutetaan sivuja siirtämällä) merkitsevät, mistä maanviljelijän koneet ja perävaunut tulevat ulos: kone menee vapaaseen paikkaan, johon se mahtuu ennen muita, joten sijoita ne paikkaan, johon traktorilla pääsee." />
 		<text name="tc_help_farmerYards_3_title" text="Pukeutuminen" />

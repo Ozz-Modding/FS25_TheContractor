@@ -4620,8 +4620,14 @@ function MenuContractor:getJobStatusChip(job)
         -- 254: sold, with the farmer's trailer still to go back.
         return g_i18n:getText("tc_yardAnimals_chipReturn"), "warn"
     elseif job.transport ~= nil and TheContractorTransport.isWaiting(job) then
-        -- 271: no room at the shop for the farmer's machine yet.
+        -- 271: no room at the shop for the farmer's machine (273: or all their
+        -- materials) yet.
         return g_i18n:getText("tc_machineDelivery_chipWaiting"), "warn"
+    elseif TheContractorTransport.isMaterials(job.transport) and (job.state == TheContractorJob.STATE.ALLOCATED or
+            job.state == TheContractorJob.STATE.IN_PROGRESS) then
+        -- 273: how many of the farmer's pallets are in their yard.
+        local done, total = TheContractorMaterials.getCounts(job.transport)
+        return string.format(g_i18n:getText("tc_materialDelivery_chip"), done, total), "good"
     elseif TheContractorTransport.isHalfDone(job) then
         -- 272: one of the farmer's two machines still to go.
         return g_i18n:getText("tc_machineExchange_chipHalf"), "info"

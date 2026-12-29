@@ -170,6 +170,7 @@
 		<text name="tc_equipment_need_palletFlatbed" text="O remorcă platformă (și un stivuitor sau încărcător) pentru paleții fermierului din curte" />
 		<text name="tc_equipment_need_animalTrailerTractor" text="Un tractor pentru remorca de animale a fermierului (așteaptă încărcată)" />
 		<text name="tc_equipment_need_machineTransport" text="Nimic pentru o mașină care se conduce; altfel un tractor sau un trailer" />
+		<text name="tc_equipment_need_materialFlatbed" text="O remorcă platformă (și un stivuitor sau încărcător) pentru paleții fermierului de la magazin" />
 		<text name="tc_equipment_need_diesel" text="Motorină din stocul propriu, în orice îl transportă (remorcă cu combustibil, palet cu rezervor de motorină)" />
 		<text name="tc_equipment_need_impactWrench" text="Cheie de impact (Advanced Damage System)" />
 		<text name="tc_detail_age" text="Vârstă" />
@@ -438,6 +439,7 @@
 		<text name="tc_jobType_machineDelivery" text="Livrare mașină" />
 		<text name="tc_jobType_machineCollection" text="Ridicare mașină" />
 		<text name="tc_jobType_machineExchange" text="Schimb de mașini" />
+		<text name="tc_jobType_materialDelivery" text="Livrare materiale" />
 		<text name="tc_jobType_emergencyRefuel" text="Realimentare de urgență" />
 		<text name="tc_jobType_attendAuction" text="Participare la licitație" />
 		<text name="tc_jobType_attendShow" text="Participați la expoziție" />
@@ -1911,6 +1913,9 @@
 		<text name="tc_yardPallets_offerBody_injured" text="Angajatul meu s-a rănit și nu va conduce o vreme, iar eu nu am pe nimeni altcineva. În curte așteaptă %s paleți de %s care trebuie să ajungă la %s. Poți veni cu o platformă, să-i încarci și să-i duci acolo? Îți plătesc transportul; banii pe marfă vin la mine. Mulțumesc, %s" />
 		<text name="tc_yardPallets_offerBody_sick" text="Angajatul meu s-a îmbolnăvit și lipsește câteva zile, iar eu nu am pe nimeni altcineva să conducă. În curte așteaptă %s paleți de %s care trebuie să ajungă la %s. Poți veni cu o platformă, să-i încarci și să-i duci acolo? Îți plătesc transportul; banii pe marfă vin la mine. Mulțumesc, %s" />
 		<text name="tc_yardPallets_offerBody_left" text="Angajatul meu a plecat azi-dimineață fără preaviz, iar eu nu am pe nimeni să conducă. În curte așteaptă %s paleți de %s care trebuie să ajungă la %s. Poți veni cu o platformă, să-i încarci și să-i duci acolo? Îți plătesc transportul; banii pe marfă vin la mine. Mulțumesc, %s" />
+		<text name="tc_yardPallets_surplusBody_injured" text="Angajatul meu s-a rănit și nu va conduce o vreme, iar eu nu am pe nimeni altcineva. În curte așteaptă %s paleți de %s care trebuie să ajungă la %s. Au rămas de la o construcție. Poți veni cu o platformă, să-i încarci și să-i duci acolo? Îți plătesc transportul; banii pe marfă vin la mine. Mulțumesc, %s" />
+		<text name="tc_yardPallets_surplusBody_sick" text="Angajatul meu s-a îmbolnăvit și lipsește câteva zile, iar eu nu am pe nimeni altcineva să conducă. În curte așteaptă %s paleți de %s care trebuie să ajungă la %s. Au rămas de la o construcție. Poți veni cu o platformă, să-i încarci și să-i duci acolo? Îți plătesc transportul; banii pe marfă vin la mine. Mulțumesc, %s" />
+		<text name="tc_yardPallets_surplusBody_left" text="Angajatul meu a plecat azi-dimineață fără preaviz, iar eu nu am pe nimeni să conducă. În curte așteaptă %s paleți de %s care trebuie să ajungă la %s. Au rămas de la o construcție. Poți veni cu o platformă, să-i încarci și să-i duci acolo? Îți plătesc transportul; banii pe marfă vin la mine. Mulțumesc, %s" />
 		<text name="tc_yardPallets_deliveryValue" text="%s paleți de %s la %s" />
 		<text name="tc_yardPallets_missedNotification" text="Lucrare eșuată: paleții fermierului nu au fost vânduți la timp." />
 		<text name="tc_yardPallets_claimTitle" text="Despăgubire: paleți care nu au ajuns niciodată" />
@@ -1957,6 +1962,22 @@
 		<text name="tc_machineDelivery_shop" text="Magazin" />
 		<text name="tc_machineCollection_missedNotification" text="Lucrare eșuată: mașina veche a fermierului nu a fost dusă la magazin până la termenul limită." />
 		<text name="tc_machineExchange_missedNotification" text="Lucrare eșuată: mașinile fermierului nu au fost schimbate până la termenul limită." />
+		<text name="tc_materialDelivery_eventName" text="Materialele de construcții ale unui fermier, de livrat" />
+		<text name="tc_materialDelivery_offerTitle" text="Poți să-mi aduci materialele de construcții?" />
+		<text name="tc_materialDelivery_offerBody" text="%s Materialele sunt gata la magazin (%s), iar eu nu am pe nimeni să le ridice. Poți veni cu o platformă, să le încarci și să le duci în curtea mea? Lasă paleții în zona marcată, jos de pe remorcă. Îți plătesc transportul. Mulțumesc, %s" />
+		<text name="tc_materialDelivery_reason_barn" text="Construiesc un hambar nou." />
+		<text name="tc_materialDelivery_reason_roof" text="Acoperișul șopronului meu e terminat și pun unul nou." />
+		<text name="tc_materialDelivery_reason_wall" text="Reconstruiesc un zid în curte." />
+		<text name="tc_materialDelivery_reason_shed" text="Construiesc un șopron nou pentru utilaje." />
+		<text name="tc_materialDelivery_reason_cottages" text="Transform un hambar vechi în case de vacanță." />
+		<text name="tc_materialDelivery_label" text="Materiale" />
+		<text name="tc_materialDelivery_rowValue" text="%d x %s" />
+		<text name="tc_materialDelivery_rowDelivered" text="%d x %s (%d livrați)" />
+		<text name="tc_materialDelivery_chip" text="%d din %d livrați" />
+		<text name="tc_materialDelivery_readyNotification" text="Materialele de construcții ale fermierului sunt gata la magazin." />
+		<text name="tc_materialDelivery_missedNotification" text="Lucrare eșuată: materialele de construcții ale fermierului nu au fost livrate până la termenul limită." />
+		<text name="tc_materialDelivery_claimTitle" text="Despăgubire: materiale care nu au ajuns" />
+		<text name="tc_materialDelivery_claimBody" text="Trebuia să-mi aduci materialele de la magazin și nu au ajuns toate (paleți lipsă: %s). Am cerut valoarea lor și ai plătit %s. Nu voi uita asta. %s" />
 		<text name="tc_refuel_eventName" text="O mașinărie de fermier fără motorină" />
 		<text name="tc_refuel_offerTitle" text="Îmi poți aduce niște motorină?" />
 		<text name="tc_refuel_offerBody_headland" text="%s-ul meu s-a golit pe Câmpul %s. Încercam să termin la capătul terenului înainte să alimentez, dar a tușit și s-a oprit cu o singură trecere înainte. Îmi poți aduce niște motorină azi? %s mă duce acasă. Plătesc eu pentru motorină și deranjul tău. Mulțumesc, %s" />
@@ -2689,6 +2710,7 @@
 		<text name="tc_claims_cause_cropSpill" text="a lăsat încărcătura unei remorci răsturnate pe câmp" />
 		<text name="tc_claims_cause_grainTaken" text="a păstrat o încărcătură care urma să fie vândută fermierului" />
 		<text name="tc_claims_cause_palletsTaken" text="a păstrat paleți care trebuiau vânduți pentru fermier" />
+		<text name="tc_claims_cause_materialsTaken" text="a păstrat materiale de construcții destinate fermierului" />
 		<text name="tc_overhead_tradeAssociation" text="Asociația Antreprenorilor Agricoli" />
 		<text name="tc_overhead_tradeAssociation_desc" text="Calitatea de membru al unei asociații comerciale, %s pe an. Membrii câștigă cu 5%% mai multă reputație per job, primesc o reducere de 25%% la cursurile de certificare și o acoperire juridică mai ieftină." />
 		<text name="tc_overhead_legalExpenses" text="Asigurare de cheltuieli juridice" />
@@ -3393,7 +3415,7 @@
 		<text name="tc_help_leasing_6_title" text="Terenul tău dat în arendă" />
 		<text name="tc_help_leasing_6" text="Poți da în arendă unui fermier un teren al tău, dacă nu e nimic construit pe el. Alege-l pe harta din joc, alege Dă terenul în arendă, apoi durata și arenda. Fermierii din apropiere răspund în căsuța ta. Cel pe care îl accepți îți plătește în fiecare lună și lucrează terenul ca pe al lui, deci lucrările de acolo îți pot fi oferite ție. Între timp nu îl poți vinde, dar contează în continuare la cât poți împrumuta. Încheierea mai devreme costă până la trei luni de arendă." />
 		<text name="tc_help_farmerYards_title" text="Curțile fermierilor" />
-		<text name="tc_help_farmerYards_1" text="Fermele de pe hartă pe care niciun jucător nu le deține sunt curțile fermierilor, calculate din clădirile lor. În timpul zilei, un fermier stă în curtea sa. Grajdurile lor au animale, pe care le vezi când ești aproape de curte (setarea Afișează animalele fermierilor NPC le ascunde). Din când în când, un fermier îți cere să vinzi ce produc animalele lui: câțiva paleți care așteaptă în curte, de dus la un punct de vânzare pe propria ta platformă. Harta din joc arată numele fermierului pe terenul curții sale, împreună cu numărul acestuia." />
+		<text name="tc_help_farmerYards_1" text="Fermele de pe hartă pe care niciun jucător nu le deține sunt curțile fermierilor, calculate din clădirile lor. În timpul zilei, un fermier stă în curtea sa. Grajdurile lor au animale, pe care le vezi când ești aproape de curte (setarea Afișează animalele fermierilor NPC le ascunde). Din când în când, un fermier îți cere să vinzi ce produc animalele lui: câțiva paleți care așteaptă în curte, de dus la un punct de vânzare pe propria ta platformă. Harta din joc arată numele fermierului pe terenul curții sale, împreună cu numărul acestuia. Îți poate cere și să vinzi ce a rămas de la o construcție sau să aduci paleți cu materiale de construcții de la magazin: lasă-i în zona marcată din curte, jos de pe remorcă." />
 		<text name="tc_help_farmerYards_2_title" text="Stabilirea unei curți" />
 		<text name="tc_help_farmerYards_2" text="Gazda sau un administrator poate marca un teren agricol ca o curte de fermier sau poate exclude unul din caseta sa de pe harta din joc. Un marcaj al centrului curții (meniul de construcție) stabilește unde se află cu adevărat mijlocul curții. Compartimentele pentru mașini de teren (redimensionabile din laturi) marchează locul unde ar trebui să iasă mașinile și remorcile fermierului: o mașină intră într-un compartiment liber în care se potrivește înainte de oriunde altundeva, așa că amplasați-le unde puteți ajunge cu un tractor." />
 		<text name="tc_help_farmerYards_3_title" text="Îmbrăcarea" />

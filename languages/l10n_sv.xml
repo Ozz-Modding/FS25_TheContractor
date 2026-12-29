@@ -170,6 +170,7 @@
 		<text name="tc_equipment_need_palletFlatbed" text="En flakvagn (och en truck eller lastare) för bondens pallar på gården" />
 		<text name="tc_equipment_need_animalTrailerTractor" text="En traktor till bondens djurtransportvagn (den väntar lastad)" />
 		<text name="tc_equipment_need_machineTransport" text="Inget för en maskin du kan köra; annars en traktor eller trailer" />
+		<text name="tc_equipment_need_materialFlatbed" text="En flakvagn (och en truck eller lastare) för bondens pallar vid butiken" />
 		<text name="tc_equipment_need_diesel" text="Diesel från ditt eget lager, i vad som helst som transporterar den (bränslevagn, dieseltankpall)" />
 		<text name="tc_equipment_need_impactWrench" text="Mutterdragare (Advanced Damage System)" />
 		<text name="tc_detail_age" text="Ålder" />
@@ -438,6 +439,7 @@
 		<text name="tc_jobType_machineDelivery" text="Leverera maskin" />
 		<text name="tc_jobType_machineCollection" text="Hämta maskin" />
 		<text name="tc_jobType_machineExchange" text="Byt maskiner" />
+		<text name="tc_jobType_materialDelivery" text="Leverera material" />
 		<text name="tc_jobType_emergencyRefuel" text="Akut tankning" />
 		<text name="tc_jobType_attendAuction" text="Delta i auktion" />
 		<text name="tc_jobType_attendShow" text="Delta i mässan" />
@@ -1911,6 +1913,9 @@
 		<text name="tc_yardPallets_offerBody_injured" text="Min anställde är skadad och kör inte på ett tag, och jag har ingen annan. Det står %s pallar %s på gården som ska till %s. Kan du komma med en flakvagn, lasta dem och köra dit? Jag betalar dig för transporten; pengarna för varorna går till mig. Tack, %s" />
 		<text name="tc_yardPallets_offerBody_sick" text="Min anställde har blivit sjuk och är borta i flera dagar, och jag har ingen annan som kan köra. Det står %s pallar %s på gården som ska till %s. Kan du komma med en flakvagn, lasta dem och köra dit? Jag betalar dig för transporten; pengarna för varorna går till mig. Tack, %s" />
 		<text name="tc_yardPallets_offerBody_left" text="Min anställde gick i morse utan förvarning, och jag har ingen som kan köra. Det står %s pallar %s på gården som ska till %s. Kan du komma med en flakvagn, lasta dem och köra dit? Jag betalar dig för transporten; pengarna för varorna går till mig. Tack, %s" />
+		<text name="tc_yardPallets_surplusBody_injured" text="Min anställde är skadad och kör inte på ett tag, och jag har ingen annan. Det står %s pallar %s på gården som ska till %s. De har blivit över från ett bygge. Kan du komma med en flakvagn, lasta dem och köra dit? Jag betalar dig för transporten; pengarna för varorna går till mig. Tack, %s" />
+		<text name="tc_yardPallets_surplusBody_sick" text="Min anställde har blivit sjuk och är borta i flera dagar, och jag har ingen annan som kan köra. Det står %s pallar %s på gården som ska till %s. De har blivit över från ett bygge. Kan du komma med en flakvagn, lasta dem och köra dit? Jag betalar dig för transporten; pengarna för varorna går till mig. Tack, %s" />
+		<text name="tc_yardPallets_surplusBody_left" text="Min anställde gick i morse utan förvarning, och jag har ingen som kan köra. Det står %s pallar %s på gården som ska till %s. De har blivit över från ett bygge. Kan du komma med en flakvagn, lasta dem och köra dit? Jag betalar dig för transporten; pengarna för varorna går till mig. Tack, %s" />
 		<text name="tc_yardPallets_deliveryValue" text="%s pallar %s till %s" />
 		<text name="tc_yardPallets_missedNotification" text="Uppdraget misslyckades: bondens pallar såldes inte i tid." />
 		<text name="tc_yardPallets_claimTitle" text="Krav: pallar som aldrig kom fram" />
@@ -1957,6 +1962,22 @@
 		<text name="tc_machineDelivery_shop" text="Butik" />
 		<text name="tc_machineCollection_missedNotification" text="Jobbet misslyckades: bondens gamla maskin togs inte till butiken inom tidsfristen." />
 		<text name="tc_machineExchange_missedNotification" text="Jobbet misslyckades: bondens maskiner byttes inte inom tidsfristen." />
+		<text name="tc_materialDelivery_eventName" text="En bondes byggmaterial att leverera" />
+		<text name="tc_materialDelivery_offerTitle" text="Kan du hämta mitt byggmaterial?" />
+		<text name="tc_materialDelivery_offerBody" text="%s Materialet står klart vid butiken (%s), och jag har ingen som kan hämta det. Kan du komma med en flakvagn, lasta det och köra det till min gård? Ställ pallarna i det markerade området, av vagnen. Jag betalar dig för transporten. Tack, %s" />
+		<text name="tc_materialDelivery_reason_barn" text="Jag bygger en ny lada." />
+		<text name="tc_materialDelivery_reason_roof" text="Taket på mitt skjul är slut, och jag lägger ett nytt." />
+		<text name="tc_materialDelivery_reason_wall" text="Jag bygger upp en mur på gården igen." />
+		<text name="tc_materialDelivery_reason_shed" text="Jag bygger en ny maskinhall." />
+		<text name="tc_materialDelivery_reason_cottages" text="Jag bygger om en gammal lada till semesterstugor." />
+		<text name="tc_materialDelivery_label" text="Material" />
+		<text name="tc_materialDelivery_rowValue" text="%d x %s" />
+		<text name="tc_materialDelivery_rowDelivered" text="%d x %s (%d levererade)" />
+		<text name="tc_materialDelivery_chip" text="%d av %d levererade" />
+		<text name="tc_materialDelivery_readyNotification" text="Bondens byggmaterial är klart vid butiken." />
+		<text name="tc_materialDelivery_missedNotification" text="Jobbet misslyckades: bondens byggmaterial levererades inte inom tidsfristen." />
+		<text name="tc_materialDelivery_claimTitle" text="Krav: byggmaterial som aldrig kom fram" />
+		<text name="tc_materialDelivery_claimBody" text="Du skulle hämta mitt byggmaterial vid butiken, och allt kom inte fram (saknade pallar: %s). Jag har krävt värdet och du har betalat %s. Det här glömmer jag inte. %s" />
 		<text name="tc_refuel_eventName" text="En bondemaskins diesel slut" />
 		<text name="tc_refuel_offerTitle" text="Kan du ge mig lite diesel?" />
 		<text name="tc_refuel_offerBody_headland" text="Min %s har gått tom på fält %s. Jag försökte tanka färdigt på vändtegen innan jag tankade, men den hostade och stannade med en omväg kvar. Kan du ge mig lite diesel idag? %s tar mig hem. Jag betalar för dieseln och ditt besvär. Tack, %s" />
@@ -2689,6 +2710,7 @@
 		<text name="tc_claims_cause_cropSpill" text="lämnade en tippad släps last på fältet" />
 		<text name="tc_claims_cause_grainTaken" text="behöll en last som skulle säljas åt bonden" />
 		<text name="tc_claims_cause_palletsTaken" text="behöll pallar som skulle säljas åt bonden" />
+		<text name="tc_claims_cause_materialsTaken" text="behöll byggmaterial som var till bonden" />
 		<text name="tc_overhead_tradeAssociation" text="Jordbruksentreprenörers Förening" />
 		<text name="tc_overhead_tradeAssociation_desc" text="Medlemskap i branschorganisation, %s per år. Medlemmar får 5%% bättre rykte per jobb, 25%% rabatt på certifieringskurser och billigare juridiskt skydd." />
 		<text name="tc_overhead_legalExpenses" text="Rättsskyddsförsäkring" />
@@ -3393,7 +3415,7 @@
 		<text name="tc_help_leasing_6_title" text="Arrendera ut din egen mark" />
 		<text name="tc_help_leasing_6" text="Du kan arrendera ut mark du äger till en bonde, om inget är byggt på den. Välj den på kartan i spelet, välj Arrendera ut marken och sedan löptid och arrende. Bönder i närheten svarar i din inkorg. Den du säger ja till betalar dig varje månad och brukar marken som sin egen, så jobben där kan erbjudas dig. Du kan inte sälja den under tiden, men den räknas fortfarande för hur mycket du kan låna. Att avsluta i förtid kostar upp till tre månaders arrende." />
 		<text name="tc_help_farmerYards_title" text="Bondgårdar" />
-		<text name="tc_help_farmerYards_1" text="Gårdar på kartan som ingen spelare äger är bondgårdar, utarbetade från deras byggnader. I dagsljus står en bonde omkring på sin gård. Deras stallar har djur, som du ser när du är nära gården (inställningen Visa NPC-böndernas djur stänger av dem). Då och då ber en bonde dig sälja det hans djur ger: några pallar på gården som du kör till ett försäljningsställe på din egen flakvagn. Kartan i spelet visar bondens namn på gårdens mark, tillsammans med dess nummer." />
+		<text name="tc_help_farmerYards_1" text="Gårdar på kartan som ingen spelare äger är bondgårdar, utarbetade från deras byggnader. I dagsljus står en bonde omkring på sin gård. Deras stallar har djur, som du ser när du är nära gården (inställningen Visa NPC-böndernas djur stänger av dem). Då och då ber en bonde dig sälja det hans djur ger: några pallar på gården som du kör till ett försäljningsställe på din egen flakvagn. Kartan i spelet visar bondens namn på gårdens mark, tillsammans med dess nummer. Bonden kan också be dig sälja det som blivit över från ett bygge, eller hämta pallar med byggmaterial vid butiken: ställ dem i det markerade området på gården, av din vagn." />
 		<text name="tc_help_farmerYards_2_title" text="Ange en gård" />
 		<text name="tc_help_farmerYards_2" text="Värden eller en administratör kan markera en jordbruksmark som en bondegård, eller utesluta en, från dess ruta på spelkartan. En Gårdscentrummarkör (konstruktionsmeny) anger var gårdens mittpunkt verkligen är. Maskinplatser på gården (storleken ändras genom att flytta sidorna) markerar var bondens maskiner och släpvagnar ska tas ut: en maskin ska placeras i en ledig plats innan den får plats någon annanstans, så placera dem där du kan ta en traktor." />
 		<text name="tc_help_farmerYards_3_title" text="Klädsel" />
