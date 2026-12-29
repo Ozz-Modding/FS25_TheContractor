@@ -17,6 +17,8 @@
 		<text name="tc_toolTip_nameStyle" text="Skąd pochodzą imiona i nazwiska ludzi: pracowników, kandydatów, rolników i wszystkich innych. Mieszane europejskie i Mieszane wybierają inny styl dla każdej osoby. Osoby, które mają już imię, zachowują je, chyba że poniżej wylosujesz nowe." />
 		<text name="tc_toolTip_adsWorkshopMargin" text="Twoja zwykła marża na naprawy i serwisy Advanced Damage System w strefach napraw, ponad koszt robocizny najtańszej naprawy. Razem z częściami po kosztach i stałą opłatą za dostawę każdej z nich daje cenę rynkową, od której zaczynają się twoje wyceny." />
 		<text name="tc_toolTip_adsFieldMargin" text="Twoja zwykła marża na awarie Advanced Damage System w polu, ponad koszt robocizny najtańszej naprawy. Razem z częściami po kosztach i stałą opłatą za dostawę każdej z nich daje cenę rynkową, od której zaczynają się twoje wyceny." />
+		<text name="tc_setting_farmerAcres" text="Średnia ilość ziemi na rolnika" />
+		<text name="tc_toolTip_farmerAcres" text="Ile pól ma średnio każdy rolnik. Więcej ziemi na osobę oznacza mniej rolników, co pasuje do bardzo dużych map. Wartość jest używana przy tworzeniu rolników: jeśli w twojej grze już są, po zmianie wylosuj ich ponownie poniżej." />
 		<text name="tc_setting_farmerRetirements" text="Emerytury rolników" />
 		<text name="tc_toolTip_farmerRetirements" text="Włączone: od czasu do czasu rolnik przechodzi na emeryturę, a jego gospodarstwo, z ziemią, podwórzem, maszynami i Twoimi wolnymi miejscami pracy, przejmuje nowa osoba, co stanowi połowę relacji z poprzednim rolnikiem. Rolnicy, których nazwiska zmieniłeś lub edytowałeś, również mogą przejść na emeryturę i są zastępowani na stałe. Wyłączone: rolnicy nigdy nie przechodzą na emeryturę sami." />
 		<text name="tc_setting_farmersWorkFields" text="Rolnicy pracują na swoich polach" />
@@ -327,6 +329,12 @@
 		<text name="tc_nameReroll_button" text="Wylosuj" />
 		<text name="tc_nameReroll_confirm" text="Nadać wszystkim nowe imiona i nazwiska? Styl: %s. Zmienią się dane twoich pracowników, kandydatów, pracowników tymczasowych, rolników i lokalnego urzędnika, także osób nazwanych przez ciebie. Zmieniają się tylko imiona i nazwiska. Tego nie można cofnąć." />
 		<text name="tc_nameReroll_done" text="Wszyscy mają nowe imiona i nazwiska." />
+		<text name="tc_farmerReroll_title" text="Nowi rolnicy" />
+		<text name="tc_farmerReroll_button" text="Wylosuj" />
+		<text name="tc_farmerReroll_confirm" text="Zastąpić wszystkich rolników i podzielić ziemię od nowa? Liczba rolników wyniesie około %d zamiast %d. Przepadną ich wygląd, maszyny i twoje relacje z nimi, także tych, których edytowano. Oferty dotyczące maszyny lub podwórza rolnika zostaną wycofane, umowy na dostawy bel wygasną, a pożyczone maszyny wrócą do właścicieli. Pozostałe zlecenia oraz umowy dzierżawy przejdą na nowych rolników. Tego nie można cofnąć." />
+		<text name="tc_farmerReroll_done" text="Ziemia została podzielona. Liczba nowych rolników: %d." />
+		<text name="tc_farmerReroll_problem_job" text="Nie można wymienić rolników, gdy trwa zlecenie na podwórzu rolnika lub z jego maszyną. Najpierw je zakończ (w trybie wieloosobowym może to być zlecenie innej farmy)." />
+		<text name="tc_farmerReroll_problem_event" text="Nie można wymienić rolników, gdy trwa lub jest przygotowane wydarzenie. Spróbuj ponownie po jego zakończeniu." />
 		<text name="tc_moneyType_companyCreation" text="Utworzenie firmy" />
 		<text name="finance_tcCompanyCreation" text="Utworzenie firmy" />
 		<text name="tc_moneyType_importMoving" text="Koszty przeprowadzki" />
@@ -2217,7 +2225,14 @@
 		<text name="tc_allocation_selectWarning" text="Do wyboru: %s." />
 		<text name="tc_allocation_pickWho" text="Wybierz, kto wykona zadanie: ty czy pracownik." />
 		<text name="tc_allocation_notOwnedWarning" text="Nie można przydzielić — nie posiadasz: %s." />
-		<text name="tc_allocation_busyWarning" text="Nie można przydzielić — zajęty innym zadaniem lub w trakcie oczekiwania: %s." />
+		<text name="tc_allocation_busyWarning" text="Nie można przydzielić — obecnie zajęte: %s." />
+		<text name="tc_allocation_busy_driver" text="prowadzi %s" />
+		<text name="tc_allocation_busy_driverUnknown" text="w trakcie jazdy" />
+		<text name="tc_allocation_busy_job" text="na zleceniu: %s" />
+		<text name="tc_allocation_busy_cooldown" text="w drodze powrotnej ze zlecenia" />
+		<text name="tc_allocation_busy_stolen" text="skradzione" />
+		<text name="tc_allocation_busy_lent" text="pożyczone rolnikowi" />
+		<text name="tc_allocation_busy_tipped" text="przy przewróconej przyczepie" />
 		<text name="tc_equipment_missing_cutter" text="heder lub kombajn, który może zbierać %s" />
 		<text name="tc_equipment_missing_cutterMismatch" text="heder do %s pasujący do kombajnu" />
 		<text name="tc_equipment_missing_extraCutter" text="tylko jeden heder (odznacz pozostałe)" />
@@ -3049,7 +3064,7 @@
 		<text name="tc_help_settings_2_title" text="Biznes" />
 		<text name="tc_help_settings_2" text="Stawki wynagrodzenia za pracę określają, ile płacą nowi pracownicy (100% to 80% wynagrodzenia kontraktowego w grze podstawowej); koszty biznesowe, takie jak ubezpieczenie, szkolenia, roszczenia i grzywny, są skalowane, ale wynagrodzenia pracowników nie. Spóźnione/niezapłacone faktury włączają lub wyłączają klientów płacących z opóźnieniem. Zdarzenia losowe mogą być normalne, rzadkie lub wyłączone. Praca w terenie określa, ile terenu musi objąć praca, aby została uznana za ukończoną (domyślnie 98%, jak w przypadku kontraktów w grze podstawowej)." />
 		<text name="tc_help_settings_3_title" text="Ludzie" />
-		<text name="tc_help_settings_3" text="Styl imion określa, skąd pochodzą imiona i nazwiska ludzi. Lokalne rolnictwo określa, ilu kandydatów prowadziło duże ciągniki: Duże pola uprawne pasują do dużych map w stylu północnoamerykańskim, gdzie są najbardziej potrzebni (żądają wyższego wynagrodzenia). Określa też, jak duże są ciągniki rolników i te, które trafiają do naprawy. Emerytury rolników (domyślnie wyłączone) pozwalają rolnikom przejść na emeryturę i przekazać swoje gospodarstwo. Płaca tymczasowa w agencji określa koszt pracy tymczasowej pracownika z agencji, jako wielokrotność stawki rynkowej za ich umiejętności (domyślnie 1,5x). Dzięki zaawansowanemu systemowi uszkodzeń dostępne są również standardowe marże na naprawy, na strefy napraw i awarie pól." />
+		<text name="tc_help_settings_3" text="Styl imion określa, skąd pochodzą imiona i nazwiska ludzi. Lokalne rolnictwo określa, ilu kandydatów prowadziło duże ciągniki: Duże pola uprawne pasują do dużych map w stylu północnoamerykańskim, gdzie są najbardziej potrzebni (żądają wyższego wynagrodzenia). Określa też, jak duże są ciągniki rolników i te, które trafiają do naprawy. Emerytury rolników (domyślnie wyłączone) pozwalają rolnikom przejść na emeryturę i przekazać swoje gospodarstwo. Płaca tymczasowa w agencji określa koszt pracy tymczasowej pracownika z agencji, jako wielokrotność stawki rynkowej za ich umiejętności (domyślnie 1,5x). Dzięki zaawansowanemu systemowi uszkodzeń dostępne są również standardowe marże na naprawy, na strefy napraw i awarie pól. Średnia ilość ziemi na rolnika określa, ile ziemi ma każdy z nich: zwiększ ją na bardzo dużej mapie, aby mieć mniej rolników, a potem użyj opcji Nowi rolnicy, tuż pod nią, aby ich zastąpić i podzielić ziemię od nowa." />
 		<text name="tc_help_settings_4_title" text="Tylko dla Ciebie" />
 		<text name="tc_help_settings_4" text="Wyświetlanie miejsc parkingowych i pasków postępu prac to Twoje własne preferencje i nie są one udostępniane. Prawy Ctrl+P wyświetla lub ukrywa oznaczenia miejsc parkingowych w dowolnym momencie. Kolor okręgów na mapie ustala kolor okręgów Twoich zleceń." />
 		<text name="tc_help_settings_5_title" text="Konsola" />
@@ -3088,7 +3103,7 @@
 		<text name="tc_help_allocating_title" text="Przydzielanie załogi" />
 		<text name="tc_help_allocating_1" text="Aby wykonać zadanie, zaznacz je na karcie Zadania i wybierz Przydziel. Wybierz pracownika (lub Zrób to sam) i maszyny do wykonania: ciągnik z narzędziem, kombajn i heder, a do zbioru i transportu ciągnik transportowy z przyczepą lub ciężarówkę z własną platformą, która zabiera plon. Zbiornik na gnojowicę jest wyposażony w listwę dozującą lub inżektor, przez który jest rozprowadzany: wybierz zbiornik, a ten do niego dołączony również. Podobnie siewnik montowany na bronie wirnikowej jest wyposażony w bronę: wybierz jeden z nich, a drugi również." />
 		<text name="tc_help_allocating_2_title" text="Ostrzeżenia" />
-		<text name="tc_help_allocating_2" text="Okno dialogowe ostrzega o wszelkich nieprawidłowościach: pracownikowi brakuje umiejętności wymaganych do wykonania zadania (spodziewaj się niższej jakości i większego zużycia), brakowi certyfikatu, brakującym materiałom, maszynie wymagającej opróżnienia, przeglądu lub naprawy. Nie można odebrać maszyn, które są zajęte, używane lub są w drodze powrotnej." />
+		<text name="tc_help_allocating_2" text="Okno dialogowe ostrzega o wszelkich nieprawidłowościach: pracownikowi brakuje umiejętności wymaganych do wykonania zadania (spodziewaj się niższej jakości i większego zużycia), brakowi certyfikatu, brakującym materiałom, maszynie wymagającej opróżnienia, przeglądu lub naprawy. Nie można odebrać maszyn, które są zajęte, używane lub są w drodze powrotnej. Jeśli wszystko, co się nadaje, jest zajęte, ostrzeżenie podaje maszyny i powód." />
 		<text name="tc_help_allocating_7_title" text="Szacowana jakość" />
 		<text name="tc_help_allocating_7" text="Po wybraniu załogi i maszyn Szacowana jakość pokazuje mniej więcej, jaki wynik uzyskałoby zlecenie, gdyby wszystko poszło gładko, i co najbardziej go obniża. Liczy się słabsza z wartości: umiejętność do danej pracy lub doświadczenie z ciągnikiem tej wielkości. Dobry pracownik na ciągniku, którego prawie nie zna, i tak wykona pracę słabo. To tylko wskazówka: szczęście danego dnia, utknięcie lub maszyna w gorszym stanie, niż wiesz, mogą to zmienić." />
 		<text name="tc_help_allocating_3_title" text="W drogę" />
@@ -3349,13 +3364,13 @@
 		<text name="tc_help_leasing_6_title" text="Wydzierżawianie własnej ziemi" />
 		<text name="tc_help_leasing_6" text="Możesz wydzierżawić własną ziemię rolnikowi, jeśli nic na niej nie stoi. Wybierz ją na mapie w grze, kliknij Wydzierżaw tę ziemię, a potem wybierz okres i czynsz. Okoliczni rolnicy odpowiadają w skrzynce. Ten, którego przyjmiesz, płaci ci co miesiąc i uprawia ziemię jak własną, więc prace na niej mogą trafić do ciebie. W tym czasie nie możesz jej sprzedać, ale nadal liczy się do kwoty, jaką możesz pożyczyć. Wcześniejsze zakończenie kosztuje do trzech miesięcznych czynszów." />
 		<text name="tc_help_farmerYards_title" text="Podwórka rolnika" />
-		<text name="tc_help_farmerYards_1" text="Gospodarstwa na mapie, których nie posiada żaden gracz, to podwórka rolnika, prowadzone z budynków. W świetle dziennym rolnik stoi na swoim podwórku. W ich budynkach są zwierzęta, które widzisz w pobliżu podwórza (ustawienie Pokaż zwierzęta rolników NPC je wyłącza). Od czasu do czasu rolnik prosi cię o sprzedanie tego, co dają jego zwierzęta: kilka palet na podwórzu, które zawieziesz własną platformą do punktu sprzedaży." />
+		<text name="tc_help_farmerYards_1" text="Gospodarstwa na mapie, których nie posiada żaden gracz, to podwórka rolnika, prowadzone z budynków. W świetle dziennym rolnik stoi na swoim podwórku. W ich budynkach są zwierzęta, które widzisz w pobliżu podwórza (ustawienie Pokaż zwierzęta rolników NPC je wyłącza). Od czasu do czasu rolnik prosi cię o sprzedanie tego, co dają jego zwierzęta: kilka palet na podwórzu, które zawieziesz własną platformą do punktu sprzedaży. Mapa w grze pokazuje na działce podwórza nazwisko rolnika wraz z jej numerem." />
 		<text name="tc_help_farmerYards_2_title" text="Ustawienie podwórza" />
 		<text name="tc_help_farmerYards_2" text="Gospodarz lub administrator może oznaczyć pole uprawne jako gospodarstwo rolne lub wykluczyć je z odpowiedniego pola na mapie w grze. Znacznik środka podwórza (menu konstrukcyjne) określa, gdzie tak naprawdę znajduje się środek podwórza. Stanowiska maszyn rolniczych (rozmiar zmienia się, przesuwając boki) oznaczają, gdzie powinny wyjechać maszyny i przyczepy rolnika: maszyna trafia na wolne stanowisko, na którym zmieści się wcześniej niż gdziekolwiek indziej, więc ustaw je tam, gdzie będzie można dojechać ciągnikiem." />
 		<text name="tc_help_farmerYards_3_title" text="Udekorowanie" />
 		<text name="tc_help_farmerYards_3" text="Miejsca stojące i siedzenia umieszczone na podwórzu rolnika są przeznaczone dla danego rolnika (tylko dla gospodarza lub administratora)." />
 		<text name="tc_help_farmerYards_4_title" text="Rozmowa z rolnikiem" />
-		<text name="tc_help_farmerYards_4" text="Podejdź do rolnika w jego zagrodzie albo czekającego przy swojej maszynie i naciśnij klawisz aktywacji, żeby porozmawiać. Pierwsza rozmowa każdego dnia trochę poprawia jego opinię o tobie, ale samymi rozmowami dojdziesz najwyżej do poziomu Dobrze: dalej trzeba pracy. Wspomni o swojej maszynie albo o zleceniu, które ci zaproponował (powiedz tak, żeby od razu przyjąć przysługę albo pracę w obejściu; prace polowe i awarie wyceniasz w skrzynce odbiorczej), a ty możesz raz dziennie zapytać, czy jest jakaś praca. Rolnik, który się z tobą pokłócił, nie ma ci nic do powiedzenia." />
+		<text name="tc_help_farmerYards_4" text="Podejdź do rolnika w jego zagrodzie albo czekającego przy swojej maszynie i naciśnij klawisz aktywacji, żeby porozmawiać. Pierwsza rozmowa każdego dnia trochę poprawia jego opinię o tobie, ale samymi rozmowami dojdziesz najwyżej do poziomu Dobrze: dalej trzeba pracy. Wspomni o swojej maszynie albo o zleceniu, które ci zaproponował (powiedz tak, żeby od razu przyjąć przysługę albo pracę w obejściu; prace polowe i awarie wyceniasz w skrzynce odbiorczej), a ty możesz raz dziennie zapytać, czy jest jakaś praca. Rolnik, który się z tobą pokłócił, nie ma ci nic do powiedzenia. Jeśli ma u ciebie zaległą fakturę, możesz o niej wspomnieć, nawet gdy się z tobą pokłócił: może zapłacić od razu, obiecać zapłatę na jutro albo cię zbyć. Im lepiej o tobie myśli, tym większe masz szanse. O fakturę możesz pytać raz w miesiącu, a ponowne pytanie trochę pogarsza jego opinię o tobie." />
 		<text name="tc_help_farmerYards_5_title" text="Bramy i drzwi" />
 		<text name="tc_help_farmerYards_5" text="Bramy i drzwi w gospodarstwie, którego nie posiada żaden gracz, może otworzyć każdy, więc możesz wjechać i wykonać zlecenie." />
 		<text name="tc_help_farmerMachines_title" text="Maszyny rolnicze" />
@@ -3509,6 +3524,7 @@
 		<text name="tc_yardTalk_optionBye" text="Do widzenia." />
 		<text name="tc_yardTalk_optionYes" text="Tak, biorę to." />
 		<text name="tc_yardTalk_optionNotYet" text="Jeszcze nie." />
+		<text name="tc_yardTalk_optionInvoice" text="Chodzi o tę zaległą fakturę..." />
 		<text name="tc_yardTalk_staffHappy_1" text="Dzień dobry, szefie! Gotowy na wszystko." />
 		<text name="tc_yardTalk_staffHappy_2" text="Nie narzekam. Najlepsza robota, jaką miałem." />
 		<text name="tc_yardTalk_staffHappy_3" text="Wszystko gra. Jedno słowo i jadę." />
@@ -3587,6 +3603,17 @@
 		<text name="tc_yardTalk_noWork_3" text="Na razie wszystko ogarnięte. Zapytaj innego dnia." />
 		<text name="tc_yardTalk_asked_1" text="Pytałeś mnie już wcześniej. Dalej nic." />
 		<text name="tc_yardTalk_asked_2" text="Ta sama odpowiedź co wcześniej, niestety." />
+		<text name="tc_yardTalk_invoicePaid_1" text="Aż tak zalega? Przepraszam. Już płacę." />
+		<text name="tc_yardTalk_invoicePaid_2" text="Masz rację, wyleciało mi z głowy. Zapłacę teraz." />
+		<text name="tc_yardTalk_invoiceTomorrow_1" text="Jutro dostaniesz pieniądze. Masz moje słowo." />
+		<text name="tc_yardTalk_invoiceTomorrow_2" text="Zostaw to mnie. Jutro dostaniesz zapłatę." />
+		<text name="tc_yardTalk_invoiceFobOff_1" text="Teraz krucho z pieniędzmi. Dostaniesz, jak będę je mieć." />
+		<text name="tc_yardTalk_invoiceFobOff_2" text="Tak? Nic nie zapłacę, dopóki tego nie sprawdzę." />
+		<text name="tc_yardTalk_invoiceFobOff_3" text="Ach, przepraszam. Ale teraz nie mogę ci zapłacić. Musisz jeszcze poczekać." />
+		<text name="tc_yardTalk_invoiceFobOff_4" text="Nie teraz, mam dużo na głowie. Kiedyś to załatwimy." />
+		<text name="tc_yardTalk_invoiceAsked_1" text="Już ci mówiłem, jak to wygląda." />
+		<text name="tc_yardTalk_invoiceAsked_2" text="Już pytałeś w tym miesiącu. Daj spokój." />
+		<text name="tc_yardTalk_invoiceNone_1" text="Nic ci nie jestem winien. Sprawdź swoje księgi." />
 		<text name="tc_yardTalk_noCompany_1" text="Praca? Najpierw załóż porządną firmę, zanim coś ci zlecę." />
 		<text name="tc_yardTalk_notYet_1" text="Dobra. Daj znać." />
 		<text name="tc_yardTalk_notYet_2" text="Bez pośpiechu. Przemyśl to." />

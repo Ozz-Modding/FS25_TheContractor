@@ -17,6 +17,8 @@
 		<text name="tc_toolTip_nameStyle" text="Hvor folks navne kommer fra: medarbejdere, kandidater, landmænd og alle andre. Europæisk mix og Blandet vælger en forskellig stil til hver person. Folk, der allerede har et navn, beholder det, medmindre du giver alle nye navne nedenfor." />
 		<text name="tc_toolTip_adsWorkshopMargin" text="Din sædvanlige avance på Advanced Damage System-reparationer og -service i dine reparationszoner, oven i arbejdet ved den billigste reparation. Med delene til kostpris og et fast leveringsgebyr for hver giver den markedsprisen, som dine tilbud tager udgangspunkt i." />
 		<text name="tc_toolTip_adsFieldMargin" text="Din sædvanlige avance på Advanced Damage System-nedbrud ude på marken, oven i arbejdet ved den billigste reparation. Med delene til kostpris og et fast leveringsgebyr for hver giver den markedsprisen, som dine tilbud tager udgangspunkt i." />
+		<text name="tc_setting_farmerAcres" text="Gennemsnitlig jord pr. landmand" />
+		<text name="tc_toolTip_farmerAcres" text="Hvor meget markjord hver landmand har i gennemsnit. Mere jord til hver betyder færre landmænd, hvilket passer til meget store kort. Det bruges, når landmændene oprettes: har dit spil dem allerede, så udskift dem nedenfor, når du har ændret det." />
 		<text name="tc_setting_farmerRetirements" text="Landmænd går på pension" />
 		<text name="tc_toolTip_farmerRetirements" text="Til: nu og da går en landmand på pension, og en ny person overtager deres gård med dens jord, have, maskiner og dine ledige job, til halvdelen af dit forhold til den gamle landmand. Landmænd, du har omdøbt eller redigeret, kan også gå på pension og bliver erstattet permanent. Fra: Landmænd går aldrig på pension alene." />
 		<text name="tc_setting_farmersWorkFields" text="Landmænd arbejder på deres marker" />
@@ -327,6 +329,12 @@
 		<text name="tc_nameReroll_button" text="Giv nye navne" />
 		<text name="tc_nameReroll_confirm" text="Skal alle have et nyt navn? Stil: %s. Dine medarbejdere, kandidater, vikarer, landmænd og den lokale embedsmand får alle nye navne, også dem du selv har navngivet. Kun navnene ændres. Det kan ikke fortrydes." />
 		<text name="tc_nameReroll_done" text="Alle har fået et nyt navn." />
+		<text name="tc_farmerReroll_title" text="Nye landmænd" />
+		<text name="tc_farmerReroll_button" text="Udskift" />
+		<text name="tc_farmerReroll_confirm" text="Skal alle landmænd udskiftes og jorden fordeles på ny? Du ville have omkring %d landmænd i stedet for %d. Deres udseende, maskiner og dit forhold til dem forsvinder, også for dem du har redigeret. Tilbud om en landmands egen maskine eller gårdsplads trækkes tilbage, aftaler om levering af baller ophører, og lånte maskiner går tilbage. Dine andre job og dine forpagtningsaftaler overgår til de nye landmænd. Det kan ikke fortrydes." />
+		<text name="tc_farmerReroll_done" text="Jorden er fordelt mellem %d nye landmænd." />
+		<text name="tc_farmerReroll_problem_job" text="Du kan ikke udskifte landmændene, mens et job er i gang på en landmands gårdsplads eller med en landmands maskine. Gør det færdigt først (i multiplayer kan det være en anden gårds)." />
+		<text name="tc_farmerReroll_problem_event" text="Du kan ikke udskifte landmændene, mens et arrangement er stillet op. Prøv igen, når det er slut." />
 		<text name="tc_moneyType_companyCreation" text="Virksomhedsoprettelse" />
 		<text name="finance_tcCompanyCreation" text="Virksomhedsoprettelse" />
 		<text name="tc_moneyType_importMoving" text="Flytteomkostninger" />
@@ -2217,7 +2225,14 @@
 		<text name="tc_allocation_selectWarning" text="Stadig at vælge: %s." />
 		<text name="tc_allocation_pickWho" text="Vælg, hvem der udfører jobbet: dig selv eller en arbejder." />
 		<text name="tc_allocation_notOwnedWarning" text="Kan ikke allokere - du ejer ikke: %s." />
-		<text name="tc_allocation_busyWarning" text="Kan ikke allokere - optaget på et andet job eller i nedkølingstid: %s." />
+		<text name="tc_allocation_busyWarning" text="Kan ikke allokere - optaget lige nu: %s." />
+		<text name="tc_allocation_busy_driver" text="køres af %s" />
+		<text name="tc_allocation_busy_driverUnknown" text="køres lige nu" />
+		<text name="tc_allocation_busy_job" text="på et job: %s" />
+		<text name="tc_allocation_busy_cooldown" text="på vej tilbage fra et job" />
+		<text name="tc_allocation_busy_stolen" text="stjålet" />
+		<text name="tc_allocation_busy_lent" text="udlånt til en landmand" />
+		<text name="tc_allocation_busy_tipped" text="ved en væltet trailer" />
 		<text name="tc_equipment_missing_cutter" text="et skærebord eller en mejetærsker, der kan høste %s" />
 		<text name="tc_equipment_missing_cutterMismatch" text="et skærebord til %s, der passer til mejetærskeren" />
 		<text name="tc_equipment_missing_extraCutter" text="kun ét skærebord (fravælg de andre)" />
@@ -3049,7 +3064,7 @@
 		<text name="tc_help_settings_2_title" text="Erhverv" />
 		<text name="tc_help_settings_2" text="Jobløn skalerer, hvad nye tilbud betaler (100% er 80% af basisspillets kontraktløn); forretningsomkostninger såsom forsikring, træning, krav og bøder skaleres med det, men personaleløn gør ikke. Forsinkede/ubetalte fakturaer slår kunder, der betaler sent, til eller fra. Tilfældige begivenheder kan være Normal, Sjælden eller Fra. Markarbejde udført på angiver, hvor meget af en mark et job skal dække for at tælle som færdigt (98% som standard, som basisspillets kontrakter)." />
 		<text name="tc_help_settings_3_title" text="Personer" />
-		<text name="tc_help_settings_3" text="Navnestil bestemmer, hvor folks navne kommer fra. Lokalt landbrug bestemmer, hvor mange kandidater der har kørt store traktorer: Storskala agerbrug passer til store nordamerikanske kort, hvor du har mest brug for dem (de beder om mere løn). Det bestemmer også, hvor store landmændenes egne traktorer er, og dem der kommer til reparation. Pensionering af landmænd (deaktiveret som standard) lader landmænd gå på pension og overdrage deres gård. Midlertidig løn fra et agentur fastsætter, hvad en vikar fra agenturet koster, som et multiplum af markedsprisen for deres færdigheder (1,5x som standard). Med Advanced Damage System er der også dine sædvanlige reparationsmarginer for reparationszoner og marknedbrud." />
+		<text name="tc_help_settings_3" text="Navnestil bestemmer, hvor folks navne kommer fra. Lokalt landbrug bestemmer, hvor mange kandidater der har kørt store traktorer: Storskala agerbrug passer til store nordamerikanske kort, hvor du har mest brug for dem (de beder om mere løn). Det bestemmer også, hvor store landmændenes egne traktorer er, og dem der kommer til reparation. Pensionering af landmænd (deaktiveret som standard) lader landmænd gå på pension og overdrage deres gård. Midlertidig løn fra et agentur fastsætter, hvad en vikar fra agenturet koster, som et multiplum af markedsprisen for deres færdigheder (1,5x som standard). Med Advanced Damage System er der også dine sædvanlige reparationsmarginer for reparationszoner og marknedbrud. Gennemsnitlig jord pr. landmand bestemmer, hvor meget jord hver har: sæt den op på et meget stort kort for at få færre landmænd, og brug så Nye landmænd, lige under, til at udskifte dem og fordele jorden på ny." />
 		<text name="tc_help_settings_4_title" text="Kun til dig" />
 		<text name="tc_help_settings_4" text="Vis parkeringspladser og jobstatusbjælker er dine egne præferencer og deles ikke. Højre Ctrl+P viser eller skjuler parkeringspladsmarkeringerne når som helst. Farve på kortcirkler bestemmer farven på dine jobs cirkler på kortet." />
 		<text name="tc_help_settings_5_title" text="Konsol" />
@@ -3088,7 +3103,7 @@
 		<text name="tc_help_allocating_title" text="Tildeling af et hold" />
 		<text name="tc_help_allocating_1" text="For at få et job udført skal du markere det på fanen Job og vælge Alloker. Vælg en arbejder (eller Gør det selv) og de maskiner, der skal tages: en traktor og redskab, en mejetærsker og skærebord, og til høst og transport en transporttraktor og trailer, eller i stedet en lastbil med eget lad, der tager afgrøden. En gylletank følger med den dryppebjælke eller nedsprøjtningsdyse, den spreder igennem: vælg tanken, og den, der er koblet til den, kommer også. Ligeledes følger en såmaskine, der er monteret på en rotorharve, med sin harve: vælg den ene, og den anden kommer også." />
 		<text name="tc_help_allocating_2_title" text="Advarsler" />
-		<text name="tc_help_allocating_2" text="Dialogboksen advarer dig om alt, der er galt: en arbejder, der mangler de færdigheder, jobbet kræver (forvent lavere kvalitet og ekstra slid), intet certifikat, manglende forsyninger, en maskine, der først skal tømmes, serviceres eller repareres. Maskiner, der er optaget, i brug eller stadig er på vej tilbage, kan ikke vælges." />
+		<text name="tc_help_allocating_2" text="Dialogboksen advarer dig om alt, der er galt: en arbejder, der mangler de færdigheder, jobbet kræver (forvent lavere kvalitet og ekstra slid), intet certifikat, manglende forsyninger, en maskine, der først skal tømmes, serviceres eller repareres. Maskiner, der er optaget, i brug eller stadig er på vej tilbage, kan ikke vælges. Hvis alt, der kan klare jobbet, er optaget, nævner advarslen maskinerne og årsagen." />
 		<text name="tc_help_allocating_7_title" text="Anslået kvalitet" />
 		<text name="tc_help_allocating_7" text="Når mandskab og maskiner er valgt, viser Anslået kvalitet omtrent, hvad jobbet ville score, hvis alt går glat, og hvad der trækker mest ned. Det laveste tæller af medarbejderens færdighed til arbejdet og erfaring med den traktorstørrelse, så en dygtig medarbejder på en traktor, de knap kender, gør det stadig dårligt. Det er kun en rettesnor: held på dagen, at sidde fast eller en maskine i dårligere stand, end du ved, kan ændre det." />
 		<text name="tc_help_allocating_3_title" text="Afsted" />
@@ -3349,13 +3364,13 @@
 		<text name="tc_help_leasing_6_title" text="Lej din egen jord ud" />
 		<text name="tc_help_leasing_6" text="Du kan leje din egen jord ud til en landmand, hvis der ikke er bygget på den. Vælg den på kortet i spillet, vælg Lej jorden ud og derefter periode og leje. Landmænd i nærheden svarer i din indbakke. Den, du siger ja til, betaler dig hver måned og driver jorden som sin egen, så opgaverne dér kan blive tilbudt dig. Du kan ikke sælge den imens, men den tæller stadig med i, hvor meget du kan låne. At stoppe før tid koster op til tre måneders leje." />
 		<text name="tc_help_farmerYards_title" text="Landmænds gårde" />
-		<text name="tc_help_farmerYards_1" text="Gårde på kortet, som ingen spiller ejer, er landmænds gårde, der er udbygget fra deres bygninger. I dagslys står en landmand rundt omkring i sin gård. Deres stalde har dyr, som du ser, når du er nær gården (indstillingen Vis NPC-landmænds dyr slår dem fra). En gang imellem beder en landmand dig sælge, hvad dyrene giver: et par paller i gården, som du kører til et salgssted på din egen fladvogn." />
+		<text name="tc_help_farmerYards_1" text="Gårde på kortet, som ingen spiller ejer, er landmænds gårde, der er udbygget fra deres bygninger. I dagslys står en landmand rundt omkring i sin gård. Deres stalde har dyr, som du ser, når du er nær gården (indstillingen Vis NPC-landmænds dyr slår dem fra). En gang imellem beder en landmand dig sælge, hvad dyrene giver: et par paller i gården, som du kører til et salgssted på din egen fladvogn. Kortet i spillet viser landmandens navn på gårdens jordstykke sammen med dets nummer." />
 		<text name="tc_help_farmerYards_2_title" text="Opsætning af en gård" />
 		<text name="tc_help_farmerYards_2" text="Værten eller en administrator kan markere et landbrugsjord som en landmands gård eller udelukke en fra dens boks på spillets kort. En gårdsmidtemarkør (konstruktionsmenu) angiver, hvor gårdens midte virkelig er. Maskinpladser på gården (størrelsen ændres ved at flytte siderne) markerer, hvor landmandens maskiner og trailere skal ud: en maskine skal i en ledig plads, den passer ind i før andre steder, så placer dem et sted, hvor du kan få en traktor hen." />
 		<text name="tc_help_farmerYards_3_title" text="Påklædning" />
 		<text name="tc_help_farmerYards_3" text="Ståpladser og siddepladser placeret i en landmands gård er til den pågældende landmand (kun vært eller administrator)." />
 		<text name="tc_help_farmerYards_4_title" text="Snak med en landmand" />
-		<text name="tc_help_farmerYards_4" text="Gå hen til en landmand på hans gård, eller som venter ved sin maskine, og tryk på aktiveringstasten for at snakke. Dagens første snak forbedrer hans mening om dig en smule, men snak alene bringer ham højst op på God: derefter kræver det arbejde. Han nævner en af sine maskiner eller et job, han har tilbudt dig (sig ja for at tage en tjeneste eller et gårdjob med det samme; markarbejde og nedbrud gives der tilbud på fra indbakken), og du kan spørge, om der er noget arbejde, én gang om dagen. En landmand, der er blevet uvenner med dig, har intet at sige." />
+		<text name="tc_help_farmerYards_4" text="Gå hen til en landmand på hans gård, eller som venter ved sin maskine, og tryk på aktiveringstasten for at snakke. Dagens første snak forbedrer hans mening om dig en smule, men snak alene bringer ham højst op på God: derefter kræver det arbejde. Han nævner en af sine maskiner eller et job, han har tilbudt dig (sig ja for at tage en tjeneste eller et gårdjob med det samme; markarbejde og nedbrud gives der tilbud på fra indbakken), og du kan spørge, om der er noget arbejde, én gang om dagen. En landmand, der er blevet uvenner med dig, har intet at sige. Hvis han har en forfalden faktura hos dig, kan du tage den op, også selvom han er blevet uvenner med dig: måske betaler han med det samme, lover det til i morgen eller spiser dig af. Jo bedre han synes om dig, jo bedre er dine chancer. Du kan spørge til en faktura én gang om måneden, og spørger du igen, koster det lidt af hans gode mening om dig." />
 		<text name="tc_help_farmerYards_5_title" text="Porte og døre" />
 		<text name="tc_help_farmerYards_5" text="Porte og døre på en gård, som ingen spiller ejer, kan åbnes af alle, så du kan komme ind og udføre et job." />
 		<text name="tc_help_farmerMachines_title" text="Landmandsmaskiner" />
@@ -3509,6 +3524,7 @@
 		<text name="tc_yardTalk_optionBye" text="Farvel." />
 		<text name="tc_yardTalk_optionYes" text="Ja, jeg tager den." />
 		<text name="tc_yardTalk_optionNotYet" text="Ikke endnu." />
+		<text name="tc_yardTalk_optionInvoice" text="Angående den forfaldne faktura..." />
 		<text name="tc_yardTalk_staffHappy_1" text="Godmorgen, chef! Klar til hvad som helst." />
 		<text name="tc_yardTalk_staffHappy_2" text="Kan ikke klage. Bedste job, jeg har haft." />
 		<text name="tc_yardTalk_staffHappy_3" text="Alt er godt. Sig til, så kører jeg." />
@@ -3587,6 +3603,17 @@
 		<text name="tc_yardTalk_noWork_3" text="Alt er klaret for nu. Spørg en anden dag." />
 		<text name="tc_yardTalk_asked_1" text="Det spurgte du mig om tidligere. Stadig ingenting." />
 		<text name="tc_yardTalk_asked_2" text="Samme svar som før, desværre." />
+		<text name="tc_yardTalk_invoicePaid_1" text="Er den så gammel? Undskyld. Jeg betaler med det samme." />
+		<text name="tc_yardTalk_invoicePaid_2" text="Du har ret, det havde jeg glemt. Jeg betaler nu." />
+		<text name="tc_yardTalk_invoiceTomorrow_1" text="Du får pengene i morgen. Det har du mit ord på." />
+		<text name="tc_yardTalk_invoiceTomorrow_2" text="Overlad det til mig. Du får din betaling i morgen." />
+		<text name="tc_yardTalk_invoiceFobOff_1" text="Det er lidt stramt lige nu. Du får dem, når jeg har dem." />
+		<text name="tc_yardTalk_invoiceFobOff_2" text="Er den det? Jeg betaler ikke noget, før jeg har set på det." />
+		<text name="tc_yardTalk_invoiceFobOff_3" text="Åh, det må du undskylde. Men jeg kan ikke betale dig lige nu. Du må væbne dig med tålmodighed." />
+		<text name="tc_yardTalk_invoiceFobOff_4" text="Ikke nu, jeg har travlt. Vi finder ud af det en dag." />
+		<text name="tc_yardTalk_invoiceAsked_1" text="Jeg har allerede sagt, hvordan det står til med den." />
+		<text name="tc_yardTalk_invoiceAsked_2" text="Du har spurgt én gang i denne måned. Lad det ligge." />
+		<text name="tc_yardTalk_invoiceNone_1" text="Jeg skylder dig ikke noget. Tjek dit regnskab." />
 		<text name="tc_yardTalk_noCompany_1" text="Arbejde? Få styr på et rigtigt firma, før jeg giver dig noget." />
 		<text name="tc_yardTalk_notYet_1" text="Fint nok. Sig til." />
 		<text name="tc_yardTalk_notYet_2" text="Ingen hast. Tænk over det." />

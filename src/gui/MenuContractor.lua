@@ -114,6 +114,9 @@ MenuContractor.formatSkill = formatSkill
 -- 044: a worker's best operation skill for a list cell, e.g. "Baling 9" -
 -- the column only has room for one; the whole set is in the details panel.
 local LIST_SKILL_COUNT = 1
+
+-- Busy machines the allocation warning names before it cuts the list short.
+local MAX_BUSY_MACHINES_SHOWN = 3
 local function formatBestSkillsCell(worker)
     local parts = {}
     for i, entry in ipairs(worker:getSkillsByRating()) do
@@ -6932,6 +6935,19 @@ function MenuContractor:updateAllocationWarning()
     if #missingBusy > 0 then
         table.insert(lines, string.format(g_i18n:getText("tc_allocation_busyWarning"),
             TCEquipmentClass.getMissingEquipmentText(missingBusy, job:getTypeLabel(), cropTitle)))
+        -- Which machines those are and what each is doing. Only a few: the
+        -- warning has a fixed number of lines.
+        local machineTexts = {}
+        for _, entry in ipairs(allocation:getBusyMachines(farmId, job, missingBusy, self:isHaulageCrewPicked(job))) do
+            if #machineTexts == MAX_BUSY_MACHINES_SHOWN then
+                table.insert(machineTexts, "...")
+                break
+            end
+            table.insert(machineTexts, TheContractorAllocation.getBusyMachineText(farmId, entry))
+        end
+        if #machineTexts > 0 then
+            table.insert(lines, table.concat(machineTexts, ", "))
+        end
     end
     if #lines > 0 then
         self.allocationWarningText:setText(table.concat(lines, "\n"))

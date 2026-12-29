@@ -17,6 +17,8 @@
 		<text name="tc_toolTip_nameStyle" text="Mistä ihmisten nimet tulevat: henkilökunnan, hakijoiden, viljelijöiden ja kaikkien muiden. Eurooppalainen sekoitus ja Sekoitus valitsevat jokaiselle henkilölle eri tyylin. Jo nimetyt pitävät nimensä, ellet arvo nimiä uudelleen alta." />
 		<text name="tc_toolTip_adsWorkshopMargin" text="Tavallinen katteesi Advanced Damage System -korjauksissa ja -huolloissa korjausalueillasi halvimman korjauksen työn päälle. Omakustannushintaisten osien ja osakohtaisen kiinteän toimitusmaksun kanssa se muodostaa markkinahinnan, josta tarjouksesi lähtevät." />
 		<text name="tc_toolTip_adsFieldMargin" text="Tavallinen katteesi Advanced Damage System -rikoissa pellolla halvimman korjauksen työn päälle. Omakustannushintaisten osien ja osakohtaisen kiinteän toimitusmaksun kanssa se muodostaa markkinahinnan, josta tarjouksesi lähtevät." />
+		<text name="tc_setting_farmerAcres" text="Maata viljelijää kohden keskimäärin" />
+		<text name="tc_toolTip_farmerAcres" text="Kuinka paljon peltoa kullakin viljelijällä on keskimäärin. Mitä enemmän maata, sitä vähemmän viljelijöitä, mikä sopii erittäin suurille kartoille. Arvoa käytetään, kun viljelijät luodaan: jos pelissäsi on jo viljelijöitä, arvo heidät uudelleen alta muutoksen jälkeen." />
 		<text name="tc_setting_farmerRetirements" text="Viljelijöiden eläkkeelle jääminen" />
 		<text name="tc_toolTip_farmerRetirements" text="Päällä: silloin tällöin viljelijä jää eläkkeelle ja uusi henkilö ottaa hänen tilansa haltuunsa maa-alueineen, pihoineen, koneineen ja avoimine työpaikkoineen, puolet sinun suhteestasi vanhaan viljelijään. Myös nimeämäsi tai muokkaamasi viljelijät voivat jäädä eläkkeelle, ja heidät korvataan pysyvästi. Pois: viljelijät eivät koskaan jää eläkkeelle yksin." />
 		<text name="tc_setting_farmersWorkFields" text="Viljelijät työskentelevät pelloillaan" />
@@ -327,6 +329,12 @@
 		<text name="tc_nameReroll_button" text="Arvo" />
 		<text name="tc_nameReroll_confirm" text="Annetaanko kaikille uusi nimi? Tyyli: %s. Henkilökuntasi, hakijat, vuokratyöntekijät, viljelijät ja paikallinen virkamies nimetään uudelleen, myös itse nimeämäsi. Vain nimet muuttuvat. Tätä ei voi kumota." />
 		<text name="tc_nameReroll_done" text="Kaikilla on uusi nimi." />
+		<text name="tc_farmerReroll_title" text="Arvo viljelijät uudelleen" />
+		<text name="tc_farmerReroll_button" text="Arvo" />
+		<text name="tc_farmerReroll_confirm" text="Korvataanko kaikki viljelijät ja jaetaanko maat uudelleen? Viljelijöitä olisi noin %d nykyisen %d sijaan. Heidän ulkonäkönsä, koneensa ja suhteesi heihin katoavat, myös muokkaamiesi viljelijöiden. Viljelijän omaa konetta tai pihaa koskevat tarjoukset perutaan, paalien toimitussopimukset päättyvät ja lainatut koneet palautetaan. Muut työsi ja vuokrasopimuksesi siirtyvät uusille viljelijöille. Tätä ei voi kumota." />
+		<text name="tc_farmerReroll_done" text="Maat on jaettu %d uudelle viljelijälle." />
+		<text name="tc_farmerReroll_problem_job" text="Viljelijöitä ei voi arpoa uudelleen, kun työ on kesken viljelijän pihalla tai viljelijän koneella. Tee se ensin loppuun (moninpelissä se voi olla toisen tilan työ)." />
+		<text name="tc_farmerReroll_problem_event" text="Viljelijöitä ei voi arpoa uudelleen, kun tapahtuma on pystytettynä. Yritä uudelleen, kun se on ohi." />
 		<text name="tc_moneyType_companyCreation" text="Yrityksen perustaminen" />
 		<text name="finance_tcCompanyCreation" text="Yrityksen perustaminen" />
 		<text name="tc_moneyType_importMoving" text="Muuttokulut" />
@@ -2217,7 +2225,14 @@
 		<text name="tc_allocation_selectWarning" text="Vielä valittavana: %s." />
 		<text name="tc_allocation_pickWho" text="Valitse, kuka tekee työn: sinä itse vai työntekijä." />
 		<text name="tc_allocation_notOwnedWarning" text="Ei voida allokoida - et omista: %s." />
-		<text name="tc_allocation_busyWarning" text="Ei voida allokoida - kiireinen toisen työn kanssa tai jäähyllä: %s." />
+		<text name="tc_allocation_busyWarning" text="Ei voida allokoida - varattu juuri nyt: %s." />
+		<text name="tc_allocation_busy_driver" text="kuljettajana %s" />
+		<text name="tc_allocation_busy_driverUnknown" text="ajossa" />
+		<text name="tc_allocation_busy_job" text="työssä: %s" />
+		<text name="tc_allocation_busy_cooldown" text="paluumatkalla työstä" />
+		<text name="tc_allocation_busy_stolen" text="varastettu" />
+		<text name="tc_allocation_busy_lent" text="lainassa viljelijällä" />
+		<text name="tc_allocation_busy_tipped" text="kaatuneen perävaunun luona" />
 		<text name="tc_equipment_missing_cutter" text="leikkuupöytä tai puimuri, jolla voi korjata sadon %s" />
 		<text name="tc_equipment_missing_cutterMismatch" text="leikkuupöytä kohteelle %s, joka sopii puimuriin" />
 		<text name="tc_equipment_missing_extraCutter" text="vain yksi leikkuupöytä (poista muut valinnat)" />
@@ -3049,7 +3064,7 @@
 		<text name="tc_help_settings_2_title" text="Liiketoiminta" />
 		<text name="tc_help_settings_2" text="Työn palkkaprosentti skaalaa uusien tarjousten palkkaa (100 % on 80 % peruspelin sopimuspalkasta); liiketoiminnan kulut, kuten vakuutukset, koulutus, korvausvaatimukset ja sakot, skaalautuvat sen mukana, mutta henkilökunnan palkka ei skaalaudu. Myöhässä/maksamatta jääneet laskut kytkevät myöhässä maksavat asiakkaat päälle tai pois päältä. Satunnaiset tapahtumat voivat olla Normaali, Harvinainen tai Pois päältä. Tehty peltotyö määrittää, kuinka suuri osa pellosta työn on katettava, jotta se lasketaan valmiiksi (oletuksena 98 %, kuten peruspelin sopimuksissa)." />
 		<text name="tc_help_settings_3_title" text="Ihmiset" />
-		<text name="tc_help_settings_3" text="Nimityyli määrää, mistä ihmisten nimet tulevat. Paikallinen maatalous määrittää, kuinka moni ehdokas on ajanut suuria traktoreita: Laajamittainen pelto sopii suurille pohjoisamerikkalaisille kartoille, joissa niitä eniten tarvitaan (he pyytävät enemmän palkkaa). Se määrää myös, kuinka suuria viljelijöiden omat ja korjattavaksi tulevat traktorit ovat. Viljelijöiden eläkkeelle jääminen (oletusarvoisesti pois päältä) antaa viljelijöille mahdollisuuden jäädä eläkkeelle ja luovuttaa tilansa eteenpäin. Välitystoimiston maksama välitystoimiston tarjoama välitystyö maksaa taitojensa markkinahinnan kerrannaisena (oletusarvoisesti 1,5-kertainen). Edistyneessä vahinkojärjestelmässä on myös tavalliset korjauskatteet korjausalueille ja peltojen erittelyille." />
+		<text name="tc_help_settings_3" text="Nimityyli määrää, mistä ihmisten nimet tulevat. Paikallinen maatalous määrittää, kuinka moni ehdokas on ajanut suuria traktoreita: Laajamittainen pelto sopii suurille pohjoisamerikkalaisille kartoille, joissa niitä eniten tarvitaan (he pyytävät enemmän palkkaa). Se määrää myös, kuinka suuria viljelijöiden omat ja korjattavaksi tulevat traktorit ovat. Viljelijöiden eläkkeelle jääminen (oletusarvoisesti pois päältä) antaa viljelijöille mahdollisuuden jäädä eläkkeelle ja luovuttaa tilansa eteenpäin. Välitystoimiston maksama välitystoimiston tarjoama välitystyö maksaa taitojensa markkinahinnan kerrannaisena (oletusarvoisesti 1,5-kertainen). Edistyneessä vahinkojärjestelmässä on myös tavalliset korjauskatteet korjausalueille ja peltojen erittelyille. Maata viljelijää kohden keskimäärin määrää, kuinka paljon maata kullakin on: nosta sitä erittäin suurella kartalla, niin viljelijöitä on vähemmän, ja korvaa heidät sitten heti sen alla olevalla Arvo viljelijät uudelleen -painikkeella, joka myös jakaa maat uudelleen." />
 		<text name="tc_help_settings_4_title" text="Vain sinulle" />
 		<text name="tc_help_settings_4" text="Näytä pysäköintipaikat ja työn edistymispalkit ovat omia asetuksiasi, eikä niitä jaeta. Oikea Ctrl+P näyttää tai piilottaa pysäköintipaikkojen merkinnät milloin tahansa. Karttaympyröiden väri määrää töidesi ympyröiden värin kartalla." />
 		<text name="tc_help_settings_5_title" text="Konsoli" />
@@ -3088,7 +3103,7 @@
 		<text name="tc_help_allocating_title" text="Työryhmän allokointi" />
 		<text name="tc_help_allocating_1" text="Saat työn tehtyä korostamalla sen Työt-välilehdellä ja valitsemalla Kohdista. Valitse työntekijä (tai Tee se itse) ja koneet, jotka se ottaa mukaan: traktori ja työkone, puimuri ja leikkuupöytä, ja sadonkorjuuta ja kuljetusta varten kuljetustraktori ja perävaunu tai kuorma-auto, jossa on oma lava, joka ottaa sadon vastaan. Lietesäiliöön kuuluu levitystanko tai injektori, jonka läpi se levittyy: valitse säiliö, niin siihen kiinnitetty kone tulee mukaan. Samoin maanmuokkauskoneeseen kiinnitetty kylvökone tulee äkeensä kanssa: valitse jompikumpi, niin toinen tulee mukaan." />
 		<text name="tc_help_allocating_2_title" text="Varoitukset" />
-		<text name="tc_help_allocating_2" text="Valintaikkuna varoittaa sinua kaikesta, mikä on vialla: työntekijästä, jolla ei ole työssä tarvittavaa osaamista (odotettavissa heikompaa laatua ja ylimääräistä kulumista), sertifikaatin puutteesta, puuttuvista tarvikkeista, koneesta, joka tarvitsee ensin tyhjennyksen, huollon tai korjauksen. Kiireisiä, käytössä olevia tai vielä paluumatkalla olevia koneita ei voida noutaa." />
+		<text name="tc_help_allocating_2" text="Valintaikkuna varoittaa sinua kaikesta, mikä on vialla: työntekijästä, jolla ei ole työssä tarvittavaa osaamista (odotettavissa heikompaa laatua ja ylimääräistä kulumista), sertifikaatin puutteesta, puuttuvista tarvikkeista, koneesta, joka tarvitsee ensin tyhjennyksen, huollon tai korjauksen. Kiireisiä, käytössä olevia tai vielä paluumatkalla olevia koneita ei voida noutaa. Jos kaikki työhön sopivat koneet ovat varattuja, varoitus kertoo koneet ja syyn." />
 		<text name="tc_help_allocating_7_title" text="Arvioitu laatu" />
 		<text name="tc_help_allocating_7" text="Kun työryhmä ja koneet on valittu, Arvioitu laatu näyttää suunnilleen, millaisen tuloksen työ saisi, jos kaikki sujuu hyvin, ja mikä sitä eniten heikentää. Ratkaisevaa on heikompi arvo: työhön tarvittava taito tai kokemus kyseisen kokoisesta traktorista. Taitavakin työntekijä tekee siis huonoa jälkeä traktorilla, jota hän tuskin tuntee. Arvio on vain suuntaa antava: päivän onni, jumiin jääminen tai kone, joka on tiedettyä huonommassa kunnossa, voi muuttaa sitä." />
 		<text name="tc_help_allocating_3_title" text="He lähtevät" />
@@ -3349,13 +3364,13 @@
 		<text name="tc_help_leasing_6_title" text="Oman maan vuokraaminen" />
 		<text name="tc_help_leasing_6" text="Voit antaa omaa maatasi vuokralle viljelijälle, jos sille ei ole rakennettu mitään. Valitse maa pelin kartalta, sitten Anna maa vuokralle, kesto ja vuokra. Lähiseudun viljelijät vastaavat Saapuneet-kansioon. Hyväksymäsi viljelijä maksaa sinulle joka kuukausi ja viljelee maata omanaan, joten sen töitä voidaan tarjota sinulle. Et voi myydä maata sillä välin, mutta se lasketaan yhä lainarajaasi. Päättäminen ennen aikaisesti maksaa enintään kolmen kuukauden vuokran." />
 		<text name="tc_help_farmerYards_title" text="Maanviljelijöiden pihat" />
-		<text name="tc_help_farmerYards_1" text="Kartalla olevat maatilat, joita kukaan pelaaja ei omista, ovat maanviljelijöiden pihoja, jotka on muokattu heidän rakennuksistaan. Päivänvalossa maanviljelijä seisoo pihallaan. Heidän navetoissaan on eläimiä, jotka näet ollessasi lähellä pihaa (asetus Näytä NPC-viljelijöiden eläimet piilottaa ne). Silloin tällöin viljelijä pyytää sinua myymään, mitä hänen eläimensä tuottavat: muutama lava pihalla, jotka viet omalla lavetillasi myyntipisteeseen." />
+		<text name="tc_help_farmerYards_1" text="Kartalla olevat maatilat, joita kukaan pelaaja ei omista, ovat maanviljelijöiden pihoja, jotka on muokattu heidän rakennuksistaan. Päivänvalossa maanviljelijä seisoo pihallaan. Heidän navetoissaan on eläimiä, jotka näet ollessasi lähellä pihaa (asetus Näytä NPC-viljelijöiden eläimet piilottaa ne). Silloin tällöin viljelijä pyytää sinua myymään, mitä hänen eläimensä tuottavat: muutama lava pihalla, jotka viet omalla lavetillasi myyntipisteeseen. Pelin kartta näyttää viljelijän nimen hänen pihansa maa-alueella numeron kanssa." />
 		<text name="tc_help_farmerYards_2_title" text="Pihan perustaminen" />
 		<text name="tc_help_farmerYards_2" text="Isäntä tai ylläpitäjä voi merkitä viljelysmaan maanviljelijän pihaksi tai sulkea sellaisen pois pelin sisäisen kartan ruudusta. Pihan keskipisteen merkki (rakennusvalikko) määrittää, missä pihan keskipiste todella on. Pihakoneiden paikat (kokoa muutetaan sivuja siirtämällä) merkitsevät, mistä maanviljelijän koneet ja perävaunut tulevat ulos: kone menee vapaaseen paikkaan, johon se mahtuu ennen muita, joten sijoita ne paikkaan, johon traktorilla pääsee." />
 		<text name="tc_help_farmerYards_3_title" text="Pukeutuminen" />
 		<text name="tc_help_farmerYards_3" text="Maanviljelijän pihalle sijoitetut seisomapaikat ja istuimet ovat kyseiselle maanviljelijälle (vain isäntä tai ylläpitäjä)." />
 		<text name="tc_help_farmerYards_4_title" text="Juttele maanviljelijän kanssa" />
-		<text name="tc_help_farmerYards_4" text="Mene maanviljelijän luo hänen pihallaan, tai kun hän odottaa koneensa vieressä, ja paina aktivointinäppäintä jutellaksesi. Jokaisen päivän ensimmäinen juttutuokio parantaa hieman hänen mielipidettään sinusta, mutta pelkällä jutustelulla pääsee korkeintaan tasolle Hyvä: sen jälkeen tarvitaan työtä. Hän ottaa puheeksi jonkin koneistaan tai työn, jota on tarjonnut sinulle (vastaa kyllä ottaaksesi palveluksen tai pihatyön heti; peltotöistä ja konerikoista tehdään tarjous saapuneista viesteistä), ja voit kysyä kerran päivässä, onko töitä. Maanviljelijällä, joka on riitaantunut kanssasi, ei ole sinulle mitään sanottavaa." />
+		<text name="tc_help_farmerYards_4" text="Mene maanviljelijän luo hänen pihallaan, tai kun hän odottaa koneensa vieressä, ja paina aktivointinäppäintä jutellaksesi. Jokaisen päivän ensimmäinen juttutuokio parantaa hieman hänen mielipidettään sinusta, mutta pelkällä jutustelulla pääsee korkeintaan tasolle Hyvä: sen jälkeen tarvitaan työtä. Hän ottaa puheeksi jonkin koneistaan tai työn, jota on tarjonnut sinulle (vastaa kyllä ottaaksesi palveluksen tai pihatyön heti; peltotöistä ja konerikoista tehdään tarjous saapuneista viesteistä), ja voit kysyä kerran päivässä, onko töitä. Maanviljelijällä, joka on riitaantunut kanssasi, ei ole sinulle mitään sanottavaa. Jos hänellä on sinulle erääntynyt lasku, voit ottaa sen puheeksi, vaikka hän olisi riitaantunut kanssasi: hän saattaa maksaa heti, luvata maksun huomiseksi tai keksiä tekosyyn. Mitä paremmin hän sinusta ajattelee, sitä paremmat ovat mahdollisuutesi. Voit kysyä laskusta kerran kuukaudessa, ja uudelleen kysyminen heikentää hieman hänen mielipidettään sinusta." />
 		<text name="tc_help_farmerYards_5_title" text="Portit ja ovet" />
 		<text name="tc_help_farmerYards_5" text="Kuka tahansa voi avata portit ja ovet maatilalla, jota kukaan pelaaja ei omista, joten pääset sisään tekemään työn." />
 		<text name="tc_help_farmerMachines_title" text="Maanviljelijöiden koneet" />
@@ -3509,6 +3524,7 @@
 		<text name="tc_yardTalk_optionBye" text="Näkemiin." />
 		<text name="tc_yardTalk_optionYes" text="Kyllä, otan sen." />
 		<text name="tc_yardTalk_optionNotYet" text="En vielä." />
+		<text name="tc_yardTalk_optionInvoice" text="Siitä erääntyneestä laskusta..." />
 		<text name="tc_yardTalk_staffHappy_1" text="Huomenta, pomo! Valmiina mihin tahansa." />
 		<text name="tc_yardTalk_staffHappy_2" text="Ei voi valittaa. Paras työpaikka, joka minulla on ollut." />
 		<text name="tc_yardTalk_staffHappy_3" text="Kaikki hyvin. Sano vain, niin lähden." />
@@ -3587,6 +3603,17 @@
 		<text name="tc_yardTalk_noWork_3" text="Kaikki on hoidossa toistaiseksi. Kysy toisena päivänä." />
 		<text name="tc_yardTalk_asked_1" text="Kysyit sitä jo aiemmin. Ei vieläkään mitään." />
 		<text name="tc_yardTalk_asked_2" text="Sama vastaus kuin äsken, valitettavasti." />
+		<text name="tc_yardTalk_invoicePaid_1" text="Onko se niin myöhässä? Anteeksi. Maksan sen heti." />
+		<text name="tc_yardTalk_invoicePaid_2" text="Olet oikeassa, se unohtui. Maksan nyt." />
+		<text name="tc_yardTalk_invoiceTomorrow_1" text="Saat rahat huomenna. Lupaan sen." />
+		<text name="tc_yardTalk_invoiceTomorrow_2" text="Jätä se minun huolekseni. Saat maksun huomenna." />
+		<text name="tc_yardTalk_invoiceFobOff_1" text="Rahat ovat juuri nyt tiukalla. Saat ne, kun minulla on." />
+		<text name="tc_yardTalk_invoiceFobOff_2" text="Niinkö? En maksa mitään ennen kuin olen tarkistanut asian." />
+		<text name="tc_yardTalk_invoiceFobOff_3" text="Ai, pahoittelut siitä. En kuitenkaan pysty maksamaan juuri nyt. Sinun täytyy vielä odottaa." />
+		<text name="tc_yardTalk_invoiceFobOff_4" text="Ei nyt, on kiire. Hoidetaan se joskus." />
+		<text name="tc_yardTalk_invoiceAsked_1" text="Kerroin jo, miten sen kanssa on." />
+		<text name="tc_yardTalk_invoiceAsked_2" text="Kysyit jo kerran tässä kuussa. Anna olla." />
+		<text name="tc_yardTalk_invoiceNone_1" text="En ole sinulle mitään velkaa. Tarkista kirjanpitosi." />
 		<text name="tc_yardTalk_noCompany_1" text="Töitä? Perusta ensin kunnon yritys, ennen kuin annan mitään." />
 		<text name="tc_yardTalk_notYet_1" text="Selvä. Kerro sitten." />
 		<text name="tc_yardTalk_notYet_2" text="Ei kiirettä. Mieti rauhassa." />

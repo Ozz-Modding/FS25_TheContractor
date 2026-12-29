@@ -28,6 +28,18 @@ TheContractorAllocation.CAPABILITY = {
     BLOCKED = "blocked",
 }
 
+-- Why a vehicle isn't free (getBusyReason): the suffix of its
+-- tc_allocation_busy_ text.
+TheContractorAllocation.BUSY = {
+    COOLDOWN = "cooldown",
+    STOLEN = "stolen",
+    LENT = "lent",
+    TIPPED = "tipped",
+    DRIVER = "driver",
+    JOB = "job",
+    UNKNOWN = "unknown",
+}
+
 function TheContractorAllocation.new()
     local self = {}
     setmetatable(self, TheContractorAllocation_mt)
@@ -50,35 +62,44 @@ end
 -- (105: the trailer on its side, or the tractor left with it).
 -- Waiting to be parked (062) doesn't stop it.
 function TheContractorAllocation:isVehicleFree(farmId, vehicle)
+    return self:getBusyReason(farmId, vehicle) == nil
+end
+
+-- Why a vehicle isn't free (BUSY), or nil if it is. With DRIVER comes the
+-- driver binding (037), with JOB the job it's on.
+function TheContractorAllocation:getBusyReason(farmId, vehicle)
+    local BUSY = TheContractorAllocation.BUSY
     local vehicleId = NetworkUtil.getObjectId(vehicle)
     if vehicleId == nil then
-        return false
+        return BUSY.UNKNOWN
     end
 
     if g_currentMission.TheContractor.Cooldown:isVehicleInCooldown(vehicleId) then
-        return false
+        return BUSY.COOLDOWN
     end
 
     -- 069: stolen, waiting on the police.
     if g_currentMission.TheContractor.Theft:isStolen(vehicleId) then
-        return false
+        return BUSY.STOLEN
     end
 
     -- 227: lent to a farmer.
     local lendRequests = g_currentMission.TheContractor.LendRequests
     if lendRequests ~= nil and lendRequests:isLentOut(vehicleId) then
-        return false
+        return BUSY.LENT
     end
 
     -- 105: a tipped trailer and its tractor, until it's righted or recovered.
     local tippedTrailer = g_currentMission.TheContractor.TippedTrailer
     if tippedTrailer ~= nil and tippedTrailer:isAtScene(vehicleId) then
-        return false
+        return BUSY.TIPPED
     end
 
-    -- 037: out driving with a staff member under AutoDrive/Courseplay.
-    if g_currentMission.TheContractor.Drivers:hasDriver(vehicle) then
-        return false
+    -- 037: out driving with a staff member under AutoDrive/Courseplay, or
+    -- hitched to something that is.
+    local binding = g_currentMission.TheContractor.Drivers:getBinding(vehicle)
+    if binding ~= nil then
+        return BUSY.DRIVER, binding
     end
 
     local jobs = g_currentMission.TheContractor.Jobs
@@ -86,13 +107,13 @@ function TheContractorAllocation:isVehicleFree(farmId, vehicle)
         if job.state == TheContractorJob.STATE.ALLOCATED or job.state == TheContractorJob.STATE.IN_PROGRESS then
             for _, id in ipairs(job:getAllEquipmentIds()) do
                 if id == vehicleId then
-                    return false
+                    return BUSY.JOB, job
                 end
             end
         end
     end
 
-    return true
+    return nil
 end
 
 -- Farm-owned, free vehicles that can play a non-tractor part in this job
@@ -181,6 +202,85 @@ function TheContractorAllocation:getMissingEquipment(farmId, job)
     local standingCrop = TCEquipmentClass.getStandingCrop(jobDef, job.fieldId)
     return TCEquipmentClass.getMissingEquipment(owned, jobDef, fruitTypeIndex, standingCrop),
         TCEquipmentClass.getMissingEquipment(free, jobDef, fruitTypeIndex, standingCrop)
+end
+
+-- The farm's busy machines behind a gap (missingBusy: keys missing from
+-- what's free but not from the whole fleet): each one that would fill any
+-- of those keys if it were free, as { vehicle, reason, detail }
+-- (getBusyReason). withHaulage: the keys can be the haulage rig's too.
+function TheContractorAllocation:getBusyMachines(farmId, job, missingBusy, withHaulage)
+    local jobDef = TheContractorJobGeneration.JOB_TYPES[job.jobType]
+    local result = {}
+    if jobDef == nil or #missingBusy == 0 then
+        return result
+    end
+
+    local free, busy = {}, {}
+    for _, vehicle in ipairs(TheContractorJobGeneration.getFarmVehicles(farmId)) do
+        local reason, detail = self:getBusyReason(farmId, vehicle)
+        if reason == nil then
+            table.insert(free, vehicle)
+        else
+            table.insert(busy, { vehicle = vehicle, reason = reason, detail = detail })
+        end
+    end
+
+    local fruitTypeIndex = job:getFruitTypeIndex()
+    local standingCrop = TCEquipmentClass.getStandingCrop(jobDef, job.fieldId)
+    local fillTypeIndex = withHaulage and self:getJobFillTypeIndex(job) or nil
+    for _, entry in ipairs(busy) do
+        table.insert(free, entry.vehicle)
+        local isStillMissing = {}
+        for _, key in ipairs(TCEquipmentClass.getMissingEquipment(free, jobDef, fruitTypeIndex, standingCrop)) do
+            isStillMissing[key] = true
+        end
+        if withHaulage then
+            for _, key in ipairs(TCEquipmentClass.getMissingHaulageEquipment(free, fillTypeIndex)) do
+                isStillMissing[key] = true
+            end
+        end
+        table.remove(free)
+
+        for _, key in ipairs(missingBusy) do
+            if not isStillMissing[key] then
+                table.insert(result, entry)
+                break
+            end
+        end
+    end
+    return result
+end
+
+-- Player-facing "HORSCH Maestro 24.50 SV (driven by Kevin Jensen)" for a
+-- getBusyMachines entry.
+function TheContractorAllocation.getBusyMachineText(farmId, entry)
+    local BUSY = TheContractorAllocation.BUSY
+    local name = entry.vehicle:getFullName()
+    local reasonText
+    if entry.reason == BUSY.UNKNOWN then
+        return name
+    elseif entry.reason == BUSY.DRIVER then
+        local driverName = TheContractorAllocation.getDriverName(farmId, entry.detail)
+        reasonText = driverName ~= nil and string.format(g_i18n:getText("tc_allocation_busy_driver"), driverName) or
+            g_i18n:getText("tc_allocation_busy_driverUnknown")
+    elseif entry.reason == BUSY.JOB then
+        reasonText = string.format(g_i18n:getText("tc_allocation_busy_job"), entry.detail:getLocationText())
+    else
+        reasonText = g_i18n:getText("tc_allocation_busy_" .. entry.reason)
+    end
+    return string.format("%s (%s)", name, reasonText)
+end
+
+-- Who a driver binding (037) is: the worker, or the player driving it
+-- themselves (206). nil if they can't be found.
+function TheContractorAllocation.getDriverName(farmId, binding)
+    if TheContractorDrivers.isSelfBinding(binding) then
+        local userManager = g_currentMission.userManager
+        local user = userManager ~= nil and userManager:getUserByUserId(binding.userId) or nil
+        return user ~= nil and user:getNickname() or nil
+    end
+    local worker = g_currentMission.TheContractor.Staff:getWorker(farmId, binding.workerId)
+    return worker ~= nil and TheContractorStaff.getListName(worker) or nil
 end
 
 -- Missing-equipment keys for a specific chosen set of vehicle ids. On top

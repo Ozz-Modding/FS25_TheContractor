@@ -48,6 +48,7 @@ local function setup()
     world:load("src/business/FarmerSplit.lua")
     world:load("src/business/Farmers.lua")
     world:load("src/business/FarmerFleet.lua")
+    world:load("src/util/TCFarmerReroll.lua")
     -- The grid below is sized for 30 acres a farmer, whatever the default.
     TheContractorFarmerSplit.TARGET_ACRES = 30
 
@@ -486,6 +487,139 @@ test("generating again makes new farmers, keeps the official and links every job
     client:applyState(TheContractorFarmers.readState(stream), links)
     assertSamePeople(snapshot(world.farmers), snapshot(client))
     assertEquals(clientJob.customerId, world:holderId(5))
+end)
+
+-- 268: the settings page's button. An auction announced on field 3, with
+-- the settings' values given.
+local function setupReroll()
+    local world = setup()
+    world.acres = 30
+    local tc = g_currentMission.TheContractor
+    tc.Settings = { get = function(_, id) return id == "farmerAcres" and world.acres or nil end }
+    world.isAdmin = true
+    TheContractorSettings = {
+        getCanLocalPlayerChange = function() return world.isAdmin end,
+        getCanConnectionChange = function() return world.isAdmin end,
+    }
+    Event = { new = function(mt) return setmetatable({}, mt) end }
+    InitEventClass = function() end
+    world:load("src/events/TCRerollFarmersEvent.lua")
+    TheContractorEventDay = { isOnTheField = function(state) return state == "on" end }
+    world.farmers:setUp()
+    world.event = { state = "announced", fieldId = 3, hostFarmerId = world:holderId(3) }
+    local kind = { getEvent = function() return world.event end }
+    tc.PublicEvents = {
+        getKinds = function() return { kind } end,
+        replaceHost = function(_, oldId, newId)
+            assertEquals(world.event.hostFarmerId, oldId)
+            world.event.hostFarmerId = newId
+        end,
+    }
+    world.infos, world.questions = 0, 0
+    InfoDialog = { show = function() world.infos = world.infos + 1 end }
+    YesNoDialog = { show = function() world.questions = world.questions + 1 end }
+    g_client = { getServerConnection = function()
+        return { sendEvent = function(_, event) event:run({}) end }
+    end }
+    return world
+end
+
+test("268: the setting's acres a farmer make the farmers, and more of them each means fewer", function()
+    local world = setupReroll()
+    assertEquals(world.farmers.targetAcres, 30)
+    assertEquals(#world.farmers:getFarmers(), 6)
+    world.acres = 40
+    local expected = TCFarmerReroll.getNewCount()
+    TCFarmerReroll.onAnswered(true)
+    assertEquals(world.farmers.targetAcres, 40)
+    assertEquals(#world.farmers:getFarmers(), expected)
+    assertEquals(expected, 4)
+    assertEquals(world.infos, 1, "told once it's done")
+    world.farmers:regenerate(30)
+    assertEquals(world.infos, 1, "but only whoever pressed the button")
+end)
+
+test("268: only the host or an admin re-rolls, and only with a yes", function()
+    local world = setupReroll()
+    local official, nextId = world.farmers:getOfficial(), world.farmers.nextId
+    TCFarmerReroll.onAnswered(false)
+    world.isAdmin = false
+    TCFarmerReroll.askLocalPlayer()
+    TCRerollFarmersEvent.new():run({})
+    assertEquals(world.questions, 0)
+    assertEquals(world.farmers.nextId, nextId, "nobody new")
+    world.isAdmin = true
+    TCFarmerReroll.askLocalPlayer()
+    assertEquals(world.questions, 1)
+    TCRerollFarmersEvent.new():run({})
+    assertTrue(world.farmers.nextId > nextId)
+    assertEquals(world.farmers:getOfficial(), official)
+end)
+
+test("268: an announced day out is hosted by its field's new farmer, on a client too", function()
+    local world = setupReroll()
+    local oldHost = world.event.hostFarmerId
+    TCFarmerReroll.run()
+    assertTrue(world.event.hostFarmerId ~= oldHost)
+    assertEquals(world.event.hostFarmerId, world:holderId(3))
+
+    local stream = world:newStream()
+    world.farmers:writeState(stream)
+    world.event.hostFarmerId = oldHost
+    local client = TheContractorFarmers.new()
+    client:applyState(TheContractorFarmers.readState(stream), {})
+    assertEquals(world.event.hostFarmerId, world:holderId(3))
+end)
+
+test("268: no re-roll with a day out set up, or a job on in a farmer's yard or with their machine", function()
+    local world = setupReroll()
+    local P = TheContractorFarmers.REGENERATE_PROBLEM
+    local nextId = world.farmers.nextId
+    world.event.state = "on"
+    assertEquals(TheContractorFarmers.getRegenerateProblem(), P.EVENT)
+    assertEquals(TCFarmerReroll.run(), false)
+    world.event = nil
+
+    local S = TheContractorJob.STATE
+    local job = world:addJob({ id = 1, fieldId = 5 })
+    job.state = S.ACCEPTED
+    assertEquals(TheContractorFarmers.getRegenerateProblem(), nil, "field work follows its field")
+    for _, key in ipairs({ "yardHaul", "yardDelivery", "yardAnimals", "yardPallets", "refuel" }) do
+        job[key] = { farmerId = world:holderId(5) }
+        job.state = S.IN_PROGRESS
+        assertEquals(TheContractorFarmers.getRegenerateProblem(), P.JOB, key)
+        job.state = S.COMPLETED
+        assertEquals(TheContractorFarmers.getRegenerateProblem(), nil, key .. " done")
+        job[key] = nil
+    end
+    job.yardHaul, job.state = { farmerId = world:holderId(5) }, S.ALLOCATED
+    TCFarmerReroll.askLocalPlayer()
+    assertEquals(world.questions, 0)
+    assertEquals(world.infos, 1)
+    assertEquals(TCFarmerReroll.run(), false)
+    assertEquals(world.farmers.nextId, nextId, "nobody new")
+end)
+
+test("268: an offer about a farmer's own machine or yard goes with them, blamelessly; a field's stays", function()
+    local world = setupReroll()
+    local S = TheContractorJob.STATE
+    local jobs = g_currentMission.TheContractor.Jobs
+    local withdrawn = {}
+    jobs.transitionJobState = function(_, farmId, jobId, state, _, reason)
+        assertEquals(state, S.DECLINED)
+        assertTrue(TheContractorRelationships.isBlameless(reason))
+        jobs:getJob(farmId, jobId).state = state
+        withdrawn[jobId] = true
+    end
+    world:addJob({ id = 1, fieldId = 5 })
+    world:addJob({ id = 2, fieldId = 5 }).yardHaul = { farmerId = world:holderId(5) }
+    world:addJob({ id = 3, fieldId = 5, workshop = { farmerId = world:holderId(5) } })
+    world:addJob({ id = 4, fieldId = 5, workshop = {} })
+    assertEquals(TCFarmerReroll.run(), true)
+    assertEquals(withdrawn[1], nil)
+    assertEquals(withdrawn[2], true)
+    assertEquals(withdrawn[3], true)
+    assertEquals(withdrawn[4], nil, "a repair for nobody in particular")
 end)
 
 test("113: every farmer has a pay habit, saved but never streamed; older farmers get one at load", function()

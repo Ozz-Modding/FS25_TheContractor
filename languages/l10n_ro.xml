@@ -17,6 +17,8 @@
 		<text name="tc_toolTip_nameStyle" text="De unde provin numele oamenilor: personal, candidați, fermieri și toți ceilalți. Mix european și Mixt aleg un stil diferit pentru fiecare persoană. Cei care au deja un nume îl păstrează, dacă nu generezi nume noi mai jos." />
 		<text name="tc_toolTip_adsWorkshopMargin" text="Marja ta obișnuită la reparațiile și reviziile Advanced Damage System din zonele tale de reparații, peste manopera celei mai ieftine reparații. Împreună cu piesele la preț de cost și o taxă fixă de livrare pentru fiecare, formează prețul pieței, de la care pornesc ofertele tale." />
 		<text name="tc_toolTip_adsFieldMargin" text="Marja ta obișnuită la defecțiunile Advanced Damage System de pe câmp, peste manopera celei mai ieftine reparații. Împreună cu piesele la preț de cost și o taxă fixă de livrare pentru fiecare, formează prețul pieței, de la care pornesc ofertele tale." />
+		<text name="tc_setting_farmerAcres" text="Teren mediu per fermier" />
+		<text name="tc_toolTip_farmerAcres" text="Cât teren cu câmpuri are în medie fiecare fermier. Mai mult teren pentru fiecare înseamnă mai puțini fermieri, ceea ce se potrivește hărților foarte mari. Se folosește la crearea fermierilor: dacă jocul tău îi are deja, generează alții mai jos după ce îl schimbi." />
 		<text name="tc_setting_farmerRetirements" text="Pensionarea fermierilor" />
 		<text name="tc_toolTip_farmerRetirements" text="Activat: din când în când, un fermier se pensionează, iar o persoană nouă preia ferma sa, cu terenul, curtea, utilajele și locurile de muncă disponibile pentru ea, la jumătate din relația dvs. cu vechiul fermier. Fermierii pe care i-ați redenumit sau editat se pot pensiona și sunt înlocuiți definitiv. Dezactivat: fermierii nu se pensionează niciodată singuri." />
 		<text name="tc_setting_farmersWorkFields" text="Fermierii își lucrează câmpurile" />
@@ -327,6 +329,12 @@
 		<text name="tc_nameReroll_button" text="Generează" />
 		<text name="tc_nameReroll_confirm" text="Dai tuturor un nume nou? Stil: %s. Personalul tău, candidații, lucrătorii temporari, fermierii și funcționarul local primesc toți nume noi, inclusiv cei pe care i-ai numit tu. Se schimbă doar numele. Acțiunea nu poate fi anulată." />
 		<text name="tc_nameReroll_done" text="Toți au un nume nou." />
+		<text name="tc_farmerReroll_title" text="Fermieri noi" />
+		<text name="tc_farmerReroll_button" text="Generează" />
+		<text name="tc_farmerReroll_confirm" text="Înlocuiești toți fermierii și împarți din nou terenul? Numărul fermierilor ar fi de aproximativ %d în loc de %d. Se pierd aspectul lor, utilajele și relațiile tale cu ei, inclusiv ale celor editați. Ofertele legate de utilajul sau curtea unui fermier sunt retrase, acordurile de livrare a baloților se încheie, iar utilajele împrumutate se returnează. Celelalte lucrări și contractele tale de arendă trec la noii fermieri. Acțiunea nu poate fi anulată." />
+		<text name="tc_farmerReroll_done" text="Terenul a fost împărțit din nou. Fermieri noi: %d." />
+		<text name="tc_farmerReroll_problem_job" text="Nu poți înlocui fermierii cât timp o lucrare este în desfășurare în curtea unui fermier sau cu utilajul lui. Termin-o mai întâi (în multiplayer poate fi a altei ferme)." />
+		<text name="tc_farmerReroll_problem_event" text="Nu poți înlocui fermierii cât timp un eveniment este amenajat. Încearcă din nou după ce se termină." />
 		<text name="tc_moneyType_companyCreation" text="Creare companie" />
 		<text name="finance_tcCompanyCreation" text="Creare companie" />
 		<text name="tc_moneyType_importMoving" text="Costuri de mutare" />
@@ -2217,7 +2225,14 @@
 		<text name="tc_allocation_selectWarning" text="Mai ai de selectat: %s." />
 		<text name="tc_allocation_pickWho" text="Alege cine face jobul: tu sau un muncitor." />
 		<text name="tc_allocation_notOwnedWarning" text="Nu se poate aloca - nu deții: %s." />
-		<text name="tc_allocation_busyWarning" text="Nu se poate aloca - ocupat cu un alt job sau în cooldown: %s." />
+		<text name="tc_allocation_busyWarning" text="Nu se poate aloca - ocupat acum: %s." />
+		<text name="tc_allocation_busy_driver" text="condus de %s" />
+		<text name="tc_allocation_busy_driverUnknown" text="este condus acum" />
+		<text name="tc_allocation_busy_job" text="la un job: %s" />
+		<text name="tc_allocation_busy_cooldown" text="pe drumul de întoarcere de la un job" />
+		<text name="tc_allocation_busy_stolen" text="furat" />
+		<text name="tc_allocation_busy_lent" text="împrumutat unui fermier" />
+		<text name="tc_allocation_busy_tipped" text="lângă o remorcă răsturnată" />
 		<text name="tc_equipment_missing_cutter" text="o combină de recoltat care poate recolta %s" />
 		<text name="tc_equipment_missing_cutterMismatch" text="o combină de recoltat pentru %s care se potrivește combinei de recoltat" />
 		<text name="tc_equipment_missing_extraCutter" text="o singură combină (deselectați celelalte)" />
@@ -3049,7 +3064,7 @@
 		<text name="tc_help_settings_2_title" text="Afaceri" />
 		<text name="tc_help_settings_2" text="Rata de plată a locurilor de muncă se modifică conform ofertelor noi (100% este 80% din salariul contractual din jocul de bază); costurile de afaceri, cum ar fi asigurarea, instruirea, daunele și amenzile, se modifică odată cu aceasta, dar salariile personalului nu. Facturile întârziate/neplătite activează sau dezactivează plățile întârziate ale clienților. Evenimentele aleatorii pot fi Normale, Rare sau Dezactivate. Munca pe teren efectuată la [numele] setează cât de mult din câmp trebuie acoperit de o lucrare pentru a fi considerată finalizată (98% în mod implicit, conform contractelor din jocul de bază)." />
 		<text name="tc_help_settings_3_title" text="Oameni" />
-		<text name="tc_help_settings_3" text="Stilul numelor stabilește de unde provin numele oamenilor. Agricultura locală stabilește câți candidați au condus tractoare mari: Terenurile arabile la scară largă se potrivesc hărților mari în stil nord-american, unde aveți cea mai mare nevoie de ele (cer salarii mai mari). Stabilește și cât de mari sunt tractoarele fermierilor și cele care vin la reparat. Pensionarea fermierilor (dezactivată în mod implicit) permite fermierilor să se pensioneze și să-și predea ferma. Plata temporară a agenției stabilește costul unui angajat temporar de la agenție, ca multiplu al ratei de piață pentru abilitățile sale (1,5x în mod implicit). Cu Sistemul Avansat de Daune există și marjele obișnuite de reparații, pentru zonele de reparații și defecțiunile pe câmp." />
+		<text name="tc_help_settings_3" text="Stilul numelor stabilește de unde provin numele oamenilor. Agricultura locală stabilește câți candidați au condus tractoare mari: Terenurile arabile la scară largă se potrivesc hărților mari în stil nord-american, unde aveți cea mai mare nevoie de ele (cer salarii mai mari). Stabilește și cât de mari sunt tractoarele fermierilor și cele care vin la reparat. Pensionarea fermierilor (dezactivată în mod implicit) permite fermierilor să se pensioneze și să-și predea ferma. Plata temporară a agenției stabilește costul unui angajat temporar de la agenție, ca multiplu al ratei de piață pentru abilitățile sale (1,5x în mod implicit). Cu Sistemul Avansat de Daune există și marjele obișnuite de reparații, pentru zonele de reparații și defecțiunile pe câmp. Teren mediu per fermier stabilește cât teren are fiecare: mărește-l pe o hartă foarte mare pentru a avea mai puțini fermieri, apoi folosește Fermieri noi, chiar sub el, pentru a-i înlocui și a împărți din nou terenul." />
 		<text name="tc_help_settings_4_title" text="Doar pentru tine" />
 		<text name="tc_help_settings_4" text="Afișarea locurilor de parcare și barele de progres ale jobului sunt preferințele tale și nu sunt partajate. Ctrl+P se afișează sau se ascunde marcajele locurilor de parcare în orice moment. Culoarea cercurilor de pe hartă stabilește culoarea cercurilor joburilor tale." />
 		<text name="tc_help_settings_5_title" text="Consolă" />
@@ -3088,7 +3103,7 @@
 		<text name="tc_help_allocating_title" text="Alocarea unei echipe" />
 		<text name="tc_help_allocating_1" text="Pentru a finaliza o sarcină, evidențiați-o în fila Lucrări și alegeți Alocare. Alegeți un muncitor (sau Do It Myself) și mașinile pe care le veți lua: un tractor și un utilaj, o combină de recoltat și un heder, iar pentru recoltare și transport, un tractor și o remorcă de transport sau, în schimb, un camion cu propria platformă care preia recolta. Un rezervor de îngrășământ este prevăzut cu bara de împrăștiere sau injectorul prin care este împrăștiat: alegeți rezervorul și cel atașat la acesta vine și el. În mod similar, o semănătoare care se montează pe o grapă rotativă este prevăzută cu grapa sa: alegeți oricare dintre ele și vine și cealaltă." />
 		<text name="tc_help_allocating_2_title" text="Avertismente" />
-		<text name="tc_help_allocating_2" text="Dialogul vă avertizează despre orice problemă: un muncitor care nu are abilitățile necesare lucrării (așteptați-vă la o calitate mai scăzută și uzură suplimentară), fără certificat, consumabile lipsă, o mașină care necesită golire, o revizie sau o reparație mai întâi. Mașinile care sunt ocupate, în uz sau încă pe drum de întoarcere nu pot fi selectate." />
+		<text name="tc_help_allocating_2" text="Dialogul vă avertizează despre orice problemă: un muncitor care nu are abilitățile necesare lucrării (așteptați-vă la o calitate mai scăzută și uzură suplimentară), fără certificat, consumabile lipsă, o mașină care necesită golire, o revizie sau o reparație mai întâi. Mașinile care sunt ocupate, în uz sau încă pe drum de întoarcere nu pot fi selectate. Dacă tot ce se potrivește este ocupat, avertismentul numește utilajele și motivul." />
 		<text name="tc_help_allocating_7_title" text="Calitate estimată" />
 		<text name="tc_help_allocating_7" text="După ce ai ales echipa și utilajele, Calitate estimată arată aproximativ ce scor ar obține lucrarea dacă totul merge bine și ce o trage cel mai mult în jos. Contează valoarea mai slabă dintre abilitatea pentru lucrare și experiența cu acea mărime de tractor, așa că un muncitor priceput pe un tractor pe care abia îl cunoaște tot face o treabă slabă. Este doar un ghid: norocul din ziua respectivă, o blocare sau un utilaj în stare mai proastă decât știi o pot schimba." />
 		<text name="tc_help_allocating_3_title" text="Pleacă" />
@@ -3349,13 +3364,13 @@
 		<text name="tc_help_leasing_6_title" text="Terenul tău dat în arendă" />
 		<text name="tc_help_leasing_6" text="Poți da în arendă unui fermier un teren al tău, dacă nu e nimic construit pe el. Alege-l pe harta din joc, alege Dă terenul în arendă, apoi durata și arenda. Fermierii din apropiere răspund în căsuța ta. Cel pe care îl accepți îți plătește în fiecare lună și lucrează terenul ca pe al lui, deci lucrările de acolo îți pot fi oferite ție. Între timp nu îl poți vinde, dar contează în continuare la cât poți împrumuta. Încheierea mai devreme costă până la trei luni de arendă." />
 		<text name="tc_help_farmerYards_title" text="Curțile fermierilor" />
-		<text name="tc_help_farmerYards_1" text="Fermele de pe hartă pe care niciun jucător nu le deține sunt curțile fermierilor, calculate din clădirile lor. În timpul zilei, un fermier stă în curtea sa. Grajdurile lor au animale, pe care le vezi când ești aproape de curte (setarea Afișează animalele fermierilor NPC le ascunde). Din când în când, un fermier îți cere să vinzi ce produc animalele lui: câțiva paleți care așteaptă în curte, de dus la un punct de vânzare pe propria ta platformă." />
+		<text name="tc_help_farmerYards_1" text="Fermele de pe hartă pe care niciun jucător nu le deține sunt curțile fermierilor, calculate din clădirile lor. În timpul zilei, un fermier stă în curtea sa. Grajdurile lor au animale, pe care le vezi când ești aproape de curte (setarea Afișează animalele fermierilor NPC le ascunde). Din când în când, un fermier îți cere să vinzi ce produc animalele lui: câțiva paleți care așteaptă în curte, de dus la un punct de vânzare pe propria ta platformă. Harta din joc arată numele fermierului pe terenul curții sale, împreună cu numărul acestuia." />
 		<text name="tc_help_farmerYards_2_title" text="Stabilirea unei curți" />
 		<text name="tc_help_farmerYards_2" text="Gazda sau un administrator poate marca un teren agricol ca o curte de fermier sau poate exclude unul din caseta sa de pe harta din joc. Un marcaj al centrului curții (meniul de construcție) stabilește unde se află cu adevărat mijlocul curții. Compartimentele pentru mașini de teren (redimensionabile din laturi) marchează locul unde ar trebui să iasă mașinile și remorcile fermierului: o mașină intră într-un compartiment liber în care se potrivește înainte de oriunde altundeva, așa că amplasați-le unde puteți ajunge cu un tractor." />
 		<text name="tc_help_farmerYards_3_title" text="Îmbrăcarea" />
 		<text name="tc_help_farmerYards_3" text="Locurile în picioare și scaunele amplasate în curtea unui fermier sunt pentru acel fermier (doar gazdă sau administrator)." />
 		<text name="tc_help_farmerYards_4_title" text="Vorbește cu un fermier" />
-		<text name="tc_help_farmerYards_4" text="Mergeți la un fermier în curtea lui, sau care așteaptă lângă utilajul lui, și apăsați tasta de activare pentru a vorbi. Prima discuție din fiecare zi îi îmbunătățește puțin părerea despre dvs., dar doar din vorbă ajunge cel mult la Bun: mai departe e nevoie de muncă. Vă va spune de un utilaj de-al lui sau de o lucrare pe care v-a oferit-o (spuneți da ca să acceptați pe loc un favor sau o lucrare în curte; pentru lucrările pe câmp și defecțiuni faceți o ofertă din căsuța de mesaje), iar dvs. puteți întreba dacă e ceva de lucru, o dată pe zi. Un fermier certat cu dvs. nu are nimic să vă spună." />
+		<text name="tc_help_farmerYards_4" text="Mergeți la un fermier în curtea lui, sau care așteaptă lângă utilajul lui, și apăsați tasta de activare pentru a vorbi. Prima discuție din fiecare zi îi îmbunătățește puțin părerea despre dvs., dar doar din vorbă ajunge cel mult la Bun: mai departe e nevoie de muncă. Vă va spune de un utilaj de-al lui sau de o lucrare pe care v-a oferit-o (spuneți da ca să acceptați pe loc un favor sau o lucrare în curte; pentru lucrările pe câmp și defecțiuni faceți o ofertă din căsuța de mesaje), iar dvs. puteți întreba dacă e ceva de lucru, o dată pe zi. Un fermier certat cu dvs. nu are nimic să vă spună. Dacă are o factură restantă la dvs., puteți aduce vorba despre ea, chiar dacă e certat cu dvs.: poate plăti pe loc, poate promite banii pentru mâine sau vă poate duce cu vorba. Cu cât are o părere mai bună despre dvs., cu atât aveți șanse mai mari. Puteți întreba de o factură o dată pe lună, iar dacă insistați îi scade puțin părerea despre dvs." />
 		<text name="tc_help_farmerYards_5_title" text="Porți și uși" />
 		<text name="tc_help_farmerYards_5" text="Porțile și ușile unei ferme pe care niciun jucător nu o deține pot fi deschise de oricine, ca să poți intra să faci o lucrare." />
 		<text name="tc_help_farmerMachines_title" text="Mașinile fermierilor" />
@@ -3509,6 +3524,7 @@
 		<text name="tc_yardTalk_optionBye" text="La revedere." />
 		<text name="tc_yardTalk_optionYes" text="Da, mă ocup eu." />
 		<text name="tc_yardTalk_optionNotYet" text="Nu încă." />
+		<text name="tc_yardTalk_optionInvoice" text="În legătură cu factura aceea restantă..." />
 		<text name="tc_yardTalk_staffHappy_1" text="Bună dimineața, șefu'! Gata de orice." />
 		<text name="tc_yardTalk_staffHappy_2" text="Nu mă plâng. Cea mai bună slujbă pe care am avut-o." />
 		<text name="tc_yardTalk_staffHappy_3" text="Totul e bine. Spune doar și plec." />
@@ -3587,6 +3603,17 @@
 		<text name="tc_yardTalk_noWork_3" text="Deocamdată am totul sub control. Întreabă-mă altă zi." />
 		<text name="tc_yardTalk_asked_1" text="M-ai mai întrebat asta mai devreme. Tot nimic." />
 		<text name="tc_yardTalk_asked_2" text="Același răspuns ca înainte, mă tem." />
+		<text name="tc_yardTalk_invoicePaid_1" text="E chiar atât de veche? Îmi pare rău. O achit acum." />
+		<text name="tc_yardTalk_invoicePaid_2" text="Aveți dreptate, mi-a scăpat. Plătesc acum." />
+		<text name="tc_yardTalk_invoiceTomorrow_1" text="Mâine aveți banii. Vă dau cuvântul meu." />
+		<text name="tc_yardTalk_invoiceTomorrow_2" text="Lăsați pe mine. Mâine sunteți plătit." />
+		<text name="tc_yardTalk_invoiceFobOff_1" text="Stau prost cu banii acum. Îi primiți când îi am." />
+		<text name="tc_yardTalk_invoiceFobOff_2" text="Chiar așa? Nu plătesc nimic până nu verific." />
+		<text name="tc_yardTalk_invoiceFobOff_3" text="Ah, îmi cer scuze. Dar acum nu vă pot plăti. Va trebui să mai aveți răbdare." />
+		<text name="tc_yardTalk_invoiceFobOff_4" text="Nu acum, am multe pe cap. Rezolvăm noi cândva." />
+		<text name="tc_yardTalk_invoiceAsked_1" text="V-am spus deja cum stau lucrurile." />
+		<text name="tc_yardTalk_invoiceAsked_2" text="M-ați întrebat deja luna asta. Lăsați-o baltă." />
+		<text name="tc_yardTalk_invoiceNone_1" text="Nu vă datorez nimic. Verificați-vă registrele." />
 		<text name="tc_yardTalk_noCompany_1" text="De lucru? Fă-ți întâi o firmă ca lumea înainte să-ți dau ceva." />
 		<text name="tc_yardTalk_notYet_1" text="Bine. Anunță-mă." />
 		<text name="tc_yardTalk_notYet_2" text="Nu e grabă. Mai gândește-te." />

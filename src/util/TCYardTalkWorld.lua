@@ -21,6 +21,8 @@
 --     the Inbox; one taken on: thanks), an offer of theirs (Yes takes it
 --     on), or nothing; then "Any work going?" or "Goodbye". The chat's noted
 --     on the server (FARMER: the day's opinion lift).
+--     One with an invoice overdue to the farm can be asked about it (270,
+--     INVOICE), the one thing a fallen-out farmer can still be asked.
 --
 -- Lines are text only, picked on this machine as it likes (math.random).
 
@@ -301,16 +303,34 @@ function TCYardTalkWorld.getMachineTopic(person, farmId, jobs)
     return { line = "machineBreakdown", args = { name } }
 end
 
+-- 270: whether the farmer has an invoice overdue to the local farm.
+local function owesInvoice(personId, farmId)
+    local finances = getTC().Finances
+    return finances ~= nil and #finances:getOverdueInvoicesOf(farmId, personId) > 0
+end
+
 -- What's offered after the farmer's said their piece: "Any work going?"
--- (with a company) and "Goodbye".
-local function farmerMenu(text, personId, farmId)
-    if not hasCompany(farmId) then
+-- (with a company, unless they've fallen out), their overdue invoice (270)
+-- and "Goodbye".
+local function farmerMenu(text, personId, farmId, hasFallenOut)
+    local options, requests = {}, {}
+    if hasCompany(farmId) and not hasFallenOut then
+        table.insert(options, getText("tc_yardTalk_optionAsk"))
+        table.insert(requests, REQUEST.ASK)
+    end
+    if owesInvoice(personId, farmId) then
+        table.insert(options, getText("tc_yardTalk_optionInvoice"))
+        table.insert(requests, REQUEST.INVOICE)
+    end
+    if #options == 0 then
         sayAndFinish(text)
         return
     end
-    TCConversation.say(text, { getText("tc_yardTalk_optionAsk"), getText("tc_yardTalk_optionBye") }, function(index)
-        if index == 1 then
-            askAndWait(REQUEST.ASK, personId, nil)
+    table.insert(options, getText("tc_yardTalk_optionBye"))
+    TCConversation.say(text, options, function(index)
+        local request = index ~= nil and requests[index] or nil
+        if request ~= nil then
+            askAndWait(request, personId, nil)
         else
             TCConversation.finish()
         end
@@ -343,7 +363,7 @@ function TCYardTalkWorld.talkToFarmer(personId)
     end
     local relationships = tc.Relationships
     if relationships ~= nil and relationships:refuses(farmId, personId) then
-        sayAndFinish(line("farmerCurt"))
+        farmerMenu(line("farmerCurt"), personId, farmId, true)
         return
     end
     TCYardTalkWorld.request(REQUEST.FARMER, personId, nil, nil)

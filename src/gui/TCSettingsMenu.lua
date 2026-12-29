@@ -38,6 +38,10 @@ function TCSettingsControls.onClickRerollNames()
     TCNameReroll.askLocalPlayer()
 end
 
+function TCSettingsControls.onClickRerollFarmers()
+    TCFarmerReroll.askLocalPlayer()
+end
+
 -- Rows with a button, by the setting they go under: the control's key,
 -- its title and button texts and TCSettingsControls' callback. For the host
 -- or an admin only, as the settings are.
@@ -45,6 +49,9 @@ TCSettingsMenu.BUTTONS = {
     -- 240: everyone gets a new name in the style above.
     nameStyle = { key = "rerollNames", titleKey = "tc_nameReroll_title", buttonKey = "tc_nameReroll_button",
         callback = "onClickRerollNames" },
+    -- 268: new farmers, each with about that much land.
+    farmerAcres = { key = "rerollFarmers", titleKey = "tc_farmerReroll_title", buttonKey = "tc_farmerReroll_button",
+        callback = "onClickRerollFarmers" },
 }
 
 -- Sets a control's state from code. A BinaryOption moves its slider a step

@@ -21,6 +21,8 @@
 --   quote refused   214: by how far the quote was over what they expected
 --                   (TheContractorQuotes.getRelationshipChange)
 --   pursued (053)   PURSUED_LOSS (an overdue invoice handed to the lawyers)
+--   chased (270)    CHASED_AGAIN_LOSS (asked in person about an overdue
+--                   invoice they'd been asked about before)
 -- None of these touch overall reputation beyond what they already did.
 --
 -- Once nothing but the drift has moved a score for QUIET_MONTHS months, it
@@ -62,6 +64,7 @@ TheContractorRelationships.MIN_MISSED_LOSS = 10
 TheContractorRelationships.DECLINED_LOSS = 3
 TheContractorRelationships.LAPSED_LOSS = 5
 TheContractorRelationships.PURSUED_LOSS = 15
+TheContractorRelationships.CHASED_AGAIN_LOSS = 3
 
 TheContractorRelationships.DRIFT_PER_MONTH = 3
 -- Months with nothing but the drift moving a score before it drifts.
@@ -313,6 +316,11 @@ function TheContractorRelationships:onInvoicePursued(farmId, job)
     if job ~= nil then
         self:adjust(farmId, job.customerId, -TheContractorRelationships.PURSUED_LOSS, "pursued")
     end
+end
+
+-- Server, from Finances:chaseInvoices (270): the first time of asking is free.
+function TheContractorRelationships:onInvoiceChasedAgain(farmId, customerId)
+    self:adjust(farmId, customerId, -TheContractorRelationships.CHASED_AGAIN_LOSS, "chased")
 end
 
 -- When it goes bad (129, server) ---------------------------------------------------

@@ -20,6 +20,9 @@
 --     show's roll). The first chat of the day lifts their opinion
 --     FARMER_OPINION, but chat alone never past CHAT_CEILING (getChatLift):
 --     goodwill past that takes work.
+--     One with an overdue invoice can be asked about it (270), fallen out
+--     or not: they pay now, promise it for tomorrow or fob the player off
+--     (TheContractorFinances:chaseInvoices).
 --
 -- Tested in tests/test_yardTalk.lua.
 
@@ -43,6 +46,7 @@ TCYardTalk.REQUEST = {
     ASK = 3,            -- "any work going?"
     ACCEPT = 4,         -- took on their offer or favour (the job: its id)
     RELEASE = 5,        -- let a worker go (210; the person: their id)
+    INVOICE = 6,        -- "about that overdue invoice" (270)
 }
 
 -- The server's answer.
@@ -59,6 +63,11 @@ TCYardTalk.ANSWER = {
     NOT_HERE = 10,      -- nobody to talk to (not the farm's, not about)
     RELEASED = 11,      -- RELEASE: they've been let go
     CANT_RELEASE = 12,  -- RELEASE: refused (a temp, or out driving)
+    PAID = 13,          -- INVOICE: paid there and then
+    PAYS_TOMORROW = 14, -- INVOICE: promised for tomorrow
+    FOBBED_OFF = 15,    -- INVOICE: no promises
+    CHASED = 16,        -- INVOICE: asked about this month already
+    NOTHING_OWED = 17,  -- INVOICE: nothing overdue (paid meanwhile)
 }
 
 -- How many variants each line has (tc_yardTalk_<line>_<n>). Text only: a
@@ -102,6 +111,12 @@ TCYardTalk.LINES = {
     noWork = 3,
     asked = 2,
     noCompany = 1,
+    -- Their overdue invoice (270).
+    invoicePaid = 2,
+    invoiceTomorrow = 2,
+    invoiceFobOff = 4,
+    invoiceAsked = 2,
+    invoiceNone = 1,
     notYet = 2,             -- after "not yet"
     -- Small talk (either).
     talkWet = 3,
@@ -201,7 +216,7 @@ function TCYardTalk.getSmallTalk(context)
     return lines
 end
 
--- The line to say after an answer to ASK, ACCEPT or RELEASE (nil: none of its own).
+-- The line to say after an answer to ASK, ACCEPT, RELEASE or INVOICE (nil: none of its own).
 TCYardTalk.ANSWER_LINES = {
     [TCYardTalk.ANSWER.OFFER] = "offer",
     [TCYardTalk.ANSWER.NO_WORK] = "noWork",
@@ -213,6 +228,11 @@ TCYardTalk.ANSWER_LINES = {
     [TCYardTalk.ANSWER.GONE] = "offerGone",
     [TCYardTalk.ANSWER.RELEASED] = "letGoDone",
     [TCYardTalk.ANSWER.CANT_RELEASE] = "letGoCant",
+    [TCYardTalk.ANSWER.PAID] = "invoicePaid",
+    [TCYardTalk.ANSWER.PAYS_TOMORROW] = "invoiceTomorrow",
+    [TCYardTalk.ANSWER.FOBBED_OFF] = "invoiceFobOff",
+    [TCYardTalk.ANSWER.CHASED] = "invoiceAsked",
+    [TCYardTalk.ANSWER.NOTHING_OWED] = "invoiceNone",
 }
 
 function TCYardTalk.getAnswerLine(answer)

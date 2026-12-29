@@ -637,7 +637,7 @@ Local official: #1 Alan Price (male)
 
 How the land would be split now, without changing anything. The total acres and number of farmers, then one line per farmer with their acres (and target), how many farmlands and which, and their yard (`(start)` if the farmer started there). Last, the largest and smallest holdings, how many yards were used and how many balancing moves were made.
 
-The split: only farmlands with at least one field and no player owner, every one of them to a farmer, a farmland's size its fields' area in acres; one farmer per `targetAcres` (default 50), at least 4, each aiming for that size give or take up to 30%; farm yards (`tcYard list`) on or near field land start a farmer, the most yard-like first (a declared one, then one that isn't small, then one without a sell point, then the most yard buildings, then the most sheds and farmhouses), and any yard left over, in the same order, goes to a nearby farmer who has none. A small yard (4 yard buildings or fewer) never starts a farmer: it's only ever a leftover, for a farmer who ended up without a yard (a declared one, `tcYard set <id> on`, to the nearest farmer without one however far, and its land isn't shared out as fields). Read-only.
+The split: only farmlands with at least one field and no player owner, every one of them to a farmer, a farmland's size its fields' area in acres; one farmer per `targetAcres` (default: the Average land per farmer setting, 50 acres unless changed), at least 4, each aiming for that size give or take up to 30%; farm yards (`tcYard list`) on or near field land start a farmer, the most yard-like first (a declared one, then one that isn't small, then one without a sell point, then the most yard buildings, then the most sheds and farmhouses), and any yard left over, in the same order, goes to a nearby farmer who has none. A small yard (4 yard buildings or fewer) never starts a farmer: it's only ever a leftover, for a farmer who ended up without a yard (a declared one, `tcYard set <id> on`, to the nearest farmer without one however far, and its land isn't shared out as fields). Read-only.
 
 `seed`: the same seed always gives the same split. Without one a random one is used, and the first line says which, so a split you like can be shown again.
 
@@ -670,7 +670,7 @@ tcFarmer fleet Tom Hargreaves
 
 ### `tcFarmer regenerate [targetAcres]`
 
-Throws the farmers away and makes new ones from a fresh split at `targetAcres` (default 50), with new names, looks and ids. The local official stays. Every job loses its link to the old farmers, and every farm its relationships with them (`tcFarmer relationships`; the official's are kept): jobs are linked again from their fields, and the command says how many changed. Server only.
+Throws the farmers away and makes new ones from a fresh split at `targetAcres` (default: the Average land per farmer setting), with new names, looks and ids. The local official stays. Every job loses its link to the old farmers, and every farm its relationships with them (`tcFarmer relationships`; the official's are kept): jobs are linked again from their fields, and the command says how many changed. Offers about a farmer's own machine or yard are withdrawn. It's refused while a job is under way in a farmer's yard or with a farmer's machine, or while an event is set up. The settings page's Re-roll farmers button does the same. Server only.
 
 ```
 tcFarmer regenerate 60

@@ -17,6 +17,8 @@
 		<text name="tc_toolTip_nameStyle" text="Innen származnak az emberek nevei: a személyzeté, a jelölteké, a gazdálkodóké és mindenki másé. Az Európai vegyes és a Vegyes stílus minden személynek más stílust választ. Akinek már van neve, megtartja, hacsak alább újra nem sorsolod a neveket." />
 		<text name="tc_toolTip_adsWorkshopMargin" text="A szokásos árrésed az Advanced Damage System javításokon és szervizeken a javítózónáidban, a legolcsóbb javítás munkadíján felül. Az önköltségi áron számolt alkatrészekkel és az alkatrészenkénti fix szállítási díjjal együtt ez adja a piaci árat, amelyből az árajánlataid indulnak." />
 		<text name="tc_toolTip_adsFieldMargin" text="A szokásos árrésed az Advanced Damage System kinti, táblán történt meghibásodásain, a legolcsóbb javítás munkadíján felül. Az önköltségi áron számolt alkatrészekkel és az alkatrészenkénti fix szállítási díjjal együtt ez adja a piaci árat, amelyből az árajánlataid indulnak." />
+		<text name="tc_setting_farmerAcres" text="Átlagos földterület gazdánként" />
+		<text name="tc_toolTip_farmerAcres" text="Mennyi szántóföldje van átlagosan egy gazdának. Több föld kevesebb gazdát jelent, ami a nagyon nagy térképekhez illik. A gazdák létrehozásakor számít: ha a játékodban már vannak, a módosítás után sorsold újra őket alább." />
 		<text name="tc_setting_farmerRetirements" text="Gazdák nyugdíjba vonulása" />
 		<text name="tc_toolTip_farmerRetirements" text="Be: időnként egy gazda nyugdíjba vonul, és egy új személy veszi át a gazdaságát, a földjével, udvarával, gépeivel és a nyitott álláslehetőségeivel együtt, fele arányban a régi gazdával. Az átnevezett vagy szerkesztett gazdák is nyugdíjba vonulhatnak, és végleg lecserélik őket. Ki: a gazdák soha nem mennek nyugdíjba egyedül." />
 		<text name="tc_setting_farmersWorkFields" text="A gazdák a földjeiken dolgoznak" />
@@ -327,6 +329,12 @@
 		<text name="tc_nameReroll_button" text="Sorsolás" />
 		<text name="tc_nameReroll_confirm" text="Mindenki kapjon új nevet? Stílus: %s. A személyzeted, a jelöltek, a kölcsönzött munkások, a gazdálkodók és a helyi tisztviselő is új nevet kap, azok is, akiket te neveztél el. Csak a nevek változnak. Ez nem vonható vissza." />
 		<text name="tc_nameReroll_done" text="Mindenki új nevet kapott." />
+		<text name="tc_farmerReroll_title" text="Új gazdák" />
+		<text name="tc_farmerReroll_button" text="Sorsolás" />
+		<text name="tc_farmerReroll_confirm" text="Lecseréled az összes gazdát, és újra felosztod a földet? Körülbelül %d gazda lenne %d helyett. A kinézetük, a gépeik és a velük való kapcsolatod elvész, azoké is, akiket szerkesztettél. A gazdák saját gépére vagy udvarára vonatkozó ajánlatokat visszavonják, a bálaszállítási megállapodások megszűnnek, a kölcsönkért gépek visszakerülnek. A többi munkád és a bérleti szerződéseid az új gazdákhoz kerülnek. Ez nem vonható vissza." />
+		<text name="tc_farmerReroll_done" text="A földet %d új gazda között osztottuk fel." />
+		<text name="tc_farmerReroll_problem_job" text="A gazdák nem cserélhetők le, amíg munka folyik egy gazda udvarán vagy gépével. Előbb fejezd be (többjátékos módban másik farmé is lehet)." />
+		<text name="tc_farmerReroll_problem_event" text="A gazdák nem cserélhetők le, amíg egy rendezvény fel van állítva. Próbáld újra, ha véget ért." />
 		<text name="tc_moneyType_companyCreation" text="Cégalapítás" />
 		<text name="finance_tcCompanyCreation" text="Cégalapítás" />
 		<text name="tc_moneyType_importMoving" text="Költözési költség" />
@@ -2217,7 +2225,14 @@
 		<text name="tc_allocation_selectWarning" text="Még ki kell választani: %s." />
 		<text name="tc_allocation_pickWho" text="Válaszd ki, ki végzi a feladatot: te magad vagy egy munkás." />
 		<text name="tc_allocation_notOwnedWarning" text="Nem lehet lefoglalni - nem a saját tulajdonodban van: %s." />
-		<text name="tc_allocation_busyWarning" text="Nem lehet lefoglalni - elfoglalt vagyok egy másik munkával vagy várakozási időszakban vagyok: %s." />
+		<text name="tc_allocation_busyWarning" text="Nem lehet lefoglalni - jelenleg foglalt: %s." />
+		<text name="tc_allocation_busy_driver" text="vezeti: %s" />
+		<text name="tc_allocation_busy_driverUnknown" text="éppen vezetik" />
+		<text name="tc_allocation_busy_job" text="munkán: %s" />
+		<text name="tc_allocation_busy_cooldown" text="úton visszafelé egy munkáról" />
+		<text name="tc_allocation_busy_stolen" text="ellopva" />
+		<text name="tc_allocation_busy_lent" text="kölcsönadva egy gazdának" />
+		<text name="tc_allocation_busy_tipped" text="egy felborult pótkocsinál" />
 		<text name="tc_equipment_missing_cutter" text="egy betakarítható adapter vagy kombájn %s" />
 		<text name="tc_equipment_missing_cutterMismatch" text="egy betakarítóhoz illő adapter %s-hoz" />
 		<text name="tc_equipment_missing_extraCutter" text="csak egy adapter (a többit törölje a kijelölést)" />
@@ -3049,7 +3064,7 @@
 		<text name="tc_help_settings_2_title" text="Üzleti" />
 		<text name="tc_help_settings_2" text="A munkabér mértéke befolyásolja az új ajánlatok fizetését (100% az alapjáték szerződéses fizetésének 80%-a); az üzleti költségek, mint például a biztosítás, a képzés, a kárigények és a bírságok, ezzel együtt változnak, de a személyzeti fizetés nem. A késedelmes/kifizetetlen számlák be- vagy kikapcsolják a késedelmes fizetést az ügyfelek számára. A véletlenszerű események lehetnek Normál, Ritka vagy Ki. A terepmunka elvégzése határozza meg, hogy egy munkának mekkora területet kell lefednie ahhoz, hogy befejezettnek minősüljön (alapértelmezés szerint 98%, az alapjáték szerződései szerint)." />
 		<text name="tc_help_settings_3_title" text="Emberek" />
-		<text name="tc_help_settings_3" text="A névstílus határozza meg, honnan származnak az emberek nevei. A helyi gazdálkodás határozza meg, hogy hány jelölt vezetett már nagy traktort: A nagyméretű szántóföldek a nagy észak-amerikai stílusú térképekhez illenek, ahol a legnagyobb szükség van rájuk (több fizetést kérnek). Ez szabja meg azt is, mekkorák a gazdálkodók saját traktorai és a javításra érkezők. A gazdálkodók nyugdíjba vonulása (alapértelmezés szerint kikapcsolva) lehetővé teszi a gazdálkodók számára, hogy nyugdíjba vonuljanak és átadják a gazdaságukat. Az ügynökségi ideiglenes fizetés meghatározza, hogy mennyibe kerül egy ideiglenes munka az ügynökségtől, a képességeik piaci árának többszöröseként (alapértelmezés szerint 1,5-szerese). A Fejlett Sebzésrendszerrel a szokásos javítási ráfordítások is rendelkezésre állnak a javítási zónák és a terepi lebontások esetén." />
+		<text name="tc_help_settings_3" text="A névstílus határozza meg, honnan származnak az emberek nevei. A helyi gazdálkodás határozza meg, hogy hány jelölt vezetett már nagy traktort: A nagyméretű szántóföldek a nagy észak-amerikai stílusú térképekhez illenek, ahol a legnagyobb szükség van rájuk (több fizetést kérnek). Ez szabja meg azt is, mekkorák a gazdálkodók saját traktorai és a javításra érkezők. A gazdálkodók nyugdíjba vonulása (alapértelmezés szerint kikapcsolva) lehetővé teszi a gazdálkodók számára, hogy nyugdíjba vonuljanak és átadják a gazdaságukat. Az ügynökségi ideiglenes fizetés meghatározza, hogy mennyibe kerül egy ideiglenes munka az ügynökségtől, a képességeik piaci árának többszöröseként (alapértelmezés szerint 1,5-szerese). A Fejlett Sebzésrendszerrel a szokásos javítási ráfordítások is rendelkezésre állnak a javítási zónák és a terepi lebontások esetén. Az Átlagos földterület gazdánként beállítás szabja meg, mennyi földje van egynek: nagyon nagy térképen növeld meg, hogy kevesebb gazda legyen, majd a közvetlenül alatta lévő Új gazdák beállítással cseréld le őket, és oszd fel újra a földet." />
 		<text name="tc_help_settings_4_title" text="Csak neked" />
 		<text name="tc_help_settings_4" text="A parkolóhelyek megjelenítése és a munkafolyamat-jelzők a saját beállításaid, és nem kerülnek megosztásra. A jobb Ctrl+P billentyűkombinációval bármikor megjelenítheted vagy elrejtheted a parkolóhelyek jelöléseit. A térképkörök színe a munkáid köreinek színét állítja be a térképen." />
 		<text name="tc_help_settings_5_title" text="Konzol" />
@@ -3088,7 +3103,7 @@
 		<text name="tc_help_allocating_title" text="Csapat kiosztása" />
 		<text name="tc_help_allocating_1" text="Egy feladat elvégzéséhez jelöld ki azt a Feladatok fülön, és válaszd a Kiosztás lehetőséget. Válassz ki egy munkást (vagy a „Csináld magam” lehetőséget) és a gépeket, amelyeket el kell vinni: egy traktort és egy munkagépet, egy betakarító gépet és egy vágóasztalt, a betakarításhoz és szállításhoz pedig egy szállító traktort és egy pótkocsit, vagy ehelyett egy saját platóval rendelkező teherautót, amely a terményt szállítja. A hígtrágyatartályhoz tartozik a csepegtető rúd vagy az injektor, amelyen keresztül szór: válaszd ki a tartályt, és a hozzá csatlakoztatott gép is jön. Hasonlóképpen, egy forgóboronára szerelt vetőgéphez a borona is megy: válaszd ki az egyiket, és a másik is jön." />
 		<text name="tc_help_allocating_2_title" text="Figyelmeztetések" />
-		<text name="tc_help_allocating_2" text="A párbeszédpanel figyelmeztet minden hibára: egy munkás nem rendelkezik a munkához szükséges szakértelemmel (gyengébb minőségre és fokozott kopásra számíthat), nincs tanúsítványa, hiányoznak a kellékek, egy gépet ki kell üríteni, szervizelni vagy javítani kell. Az elfoglalt, használatban lévő vagy még visszafelé tartó gépeket nem lehet felvenni." />
+		<text name="tc_help_allocating_2" text="A párbeszédpanel figyelmeztet minden hibára: egy munkás nem rendelkezik a munkához szükséges szakértelemmel (gyengébb minőségre és fokozott kopásra számíthat), nincs tanúsítványa, hiányoznak a kellékek, egy gépet ki kell üríteni, szervizelni vagy javítani kell. Az elfoglalt, használatban lévő vagy még visszafelé tartó gépeket nem lehet felvenni. Ha minden megfelelő gép foglalt, a figyelmeztetés megnevezi a gépeket és az okot." />
 		<text name="tc_help_allocating_7_title" text="Becsült minőség" />
 		<text name="tc_help_allocating_7" text="Ha kiválasztottad a csapatot és a gépeket, a Becsült minőség nagyjából megmutatja, milyen eredményt érne el a munka, ha minden simán megy, és mi rontja a legjobban. A gyengébb érték számít: a munkához való szakértelem vagy az adott méretű traktorral szerzett tapasztalat. Egy ügyes munkás is gyenge munkát végez olyan traktorral, amelyet alig ismer. Ez csak útmutató: a napi szerencse, egy elakadás vagy egy, a tudottnál rosszabb állapotú gép is módosíthatja." />
 		<text name="tc_help_allocating_3_title" text="Indulnak." />
@@ -3349,13 +3364,13 @@
 		<text name="tc_help_leasing_6_title" text="Saját föld bérbeadása" />
 		<text name="tc_help_leasing_6" text="A saját földedet bérbe adhatod egy gazdának, ha semmi sem épült rá. Válaszd ki a játék térképén, majd a Föld bérbeadása lehetőséget, az időtartamot és a díjat. A közeli gazdák a postaládádba válaszolnak. Akit elfogadsz, minden hónapban fizet, és a sajátjaként műveli a földet, így az ottani munkákat neked is felajánlhatják. Közben nem adhatod el, de továbbra is beleszámít abba, mennyi kölcsönt vehetsz fel. Az idő előtti lezárás legfeljebb három havi díjba kerül." />
 		<text name="tc_help_farmerYards_title" text="Gazdák udvarai" />
-		<text name="tc_help_farmerYards_1" text="A térképen található, játékosok által birtokolt farmok a farmerek udvarai, amelyeket az épületeikből alakítottak ki. Nappali fényben egy farmer álldogál az udvarán. Az istállóikban állatok vannak, amelyeket az udvar közelében látsz (az NPC gazdák állatainak megjelenítése beállítás kikapcsolja őket). Időnként egy gazda megkér, hogy add el, amit az állatai termelnek: néhány raklap az udvarán, amit a saját platós pótkocsiddal viszel el egy értékesítési pontra." />
+		<text name="tc_help_farmerYards_1" text="A térképen található, játékosok által birtokolt farmok a farmerek udvarai, amelyeket az épületeikből alakítottak ki. Nappali fényben egy farmer álldogál az udvarán. Az istállóikban állatok vannak, amelyeket az udvar közelében látsz (az NPC gazdák állatainak megjelenítése beállítás kikapcsolja őket). Időnként egy gazda megkér, hogy add el, amit az állatai termelnek: néhány raklap az udvarán, amit a saját platós pótkocsiddal viszel el egy értékesítési pontra. A játékbeli térkép az udvar földterületén a gazda nevét mutatja a terület számával." />
 		<text name="tc_help_farmerYards_2_title" text="Udvar beállítása" />
 		<text name="tc_help_farmerYards_2" text="A házigazda vagy egy adminisztrátor megjelölhet egy mezőgazdasági területet gazda udvaraként, vagy kizárhat egyet a játékbeli térképen található mezőjéből. Az Udvarközpont Jelölője (építési menü) határozza meg, hogy hol van valójában az udvar közepe. A telepi gépállások (az oldalaiknál átméretezhetők) jelzik, hogy hová kell kihajtaniuk a gazda gépeinek és pótkocsijainak: egy gép egy szabad állásba kerül, amely minden más hely előtt elfér, ezért olyan helyre kell tenni őket, ahol egy traktorral el lehet jutni." />
 		<text name="tc_help_farmerYards_3_title" text="Berendezkedés" />
 		<text name="tc_help_farmerYards_3" text="A gazda udvarában elhelyezett állóhelyek és ülések az adott gazdálkodó számára vannak (csak a házigazda vagy az adminisztrátor használhatja)." />
 		<text name="tc_help_farmerYards_4_title" text="Beszélgetés egy gazdával" />
-		<text name="tc_help_farmerYards_4" text="Menj oda egy gazdához az udvarán, vagy amikor a gépe mellett vár, és nyomd meg az aktiváló gombot a beszélgetéshez. Minden nap első beszélgetése kicsit javítja a véleményét rólad, de csak beszélgetéssel legfeljebb Jó szintig jutsz: azon túl munka kell. Szóba hozza valamelyik gépét vagy egy munkát, amit felajánlott neked (mondj igent, hogy egy szívességet vagy udvari munkát rögtön elvállalj; a földmunkára és a meghibásodásokra a postafiókban adsz árajánlatot), és naponta egyszer megkérdezheted, van-e munka. Az a gazda, aki összeveszett veled, nem szól hozzád." />
+		<text name="tc_help_farmerYards_4" text="Menj oda egy gazdához az udvarán, vagy amikor a gépe mellett vár, és nyomd meg az aktiváló gombot a beszélgetéshez. Minden nap első beszélgetése kicsit javítja a véleményét rólad, de csak beszélgetéssel legfeljebb Jó szintig jutsz: azon túl munka kell. Szóba hozza valamelyik gépét vagy egy munkát, amit felajánlott neked (mondj igent, hogy egy szívességet vagy udvari munkát rögtön elvállalj; a földmunkára és a meghibásodásokra a postafiókban adsz árajánlatot), és naponta egyszer megkérdezheted, van-e munka. Az a gazda, aki összeveszett veled, nem szól hozzád. Ha lejárt számlája van nálad, szóba hozhatod, akkor is, ha összeveszett veled: lehet, hogy azonnal fizet, holnapra ígéri, vagy leráz. Minél jobb véleménnyel van rólad, annál jobbak az esélyeid. Egy számláról havonta egyszer kérdezhetsz, és az újabb kérdés kicsit rontja a rólad alkotott véleményét." />
 		<text name="tc_help_farmerYards_5_title" text="Kapuk és ajtók" />
 		<text name="tc_help_farmerYards_5" text="Az olyan farmok kapuit és ajtóit, amelyek egyetlen játékosé sem, bárki kinyithatja, így be tudsz jutni elvégezni egy munkát." />
 		<text name="tc_help_farmerMachines_title" text="Gazdák gépei" />
@@ -3509,6 +3524,7 @@
 		<text name="tc_yardTalk_optionBye" text="Viszontlátásra." />
 		<text name="tc_yardTalk_optionYes" text="Igen, elvállalom." />
 		<text name="tc_yardTalk_optionNotYet" text="Még nem." />
+		<text name="tc_yardTalk_optionInvoice" text="A lejárt számláról lenne szó..." />
 		<text name="tc_yardTalk_staffHappy_1" text="Jó reggelt, főnök! Bármire készen állok." />
 		<text name="tc_yardTalk_staffHappy_2" text="Nem panaszkodhatok. A legjobb munkahelyem eddig." />
 		<text name="tc_yardTalk_staffHappy_3" text="Minden rendben. Csak szólj, és indulok." />
@@ -3587,6 +3603,17 @@
 		<text name="tc_yardTalk_noWork_3" text="Egyelőre minden el van intézve. Kérdezz meg máskor." />
 		<text name="tc_yardTalk_asked_1" text="Ezt már kérdezted korábban. Még mindig semmi." />
 		<text name="tc_yardTalk_asked_2" text="Ugyanaz a válasz, mint az előbb, attól tartok." />
+		<text name="tc_yardTalk_invoicePaid_1" text="Ennyire régi? Bocsánat. Máris rendezem." />
+		<text name="tc_yardTalk_invoicePaid_2" text="Igazad van, kiment a fejemből. Most kifizetem." />
+		<text name="tc_yardTalk_invoiceTomorrow_1" text="Holnap megkapod. A szavamat adom." />
+		<text name="tc_yardTalk_invoiceTomorrow_2" text="Bízd rám. Holnap meglesz a pénzed." />
+		<text name="tc_yardTalk_invoiceFobOff_1" text="Most szűkösen vagyunk. Megkapod, ha lesz miből." />
+		<text name="tc_yardTalk_invoiceFobOff_2" text="Tényleg? Semmit sem fizetek, amíg utána nem néztem." />
+		<text name="tc_yardTalk_invoiceFobOff_3" text="Ó, elnézést emiatt. De most nem tudok fizetni. Türelmedet kell kérnem." />
+		<text name="tc_yardTalk_invoiceFobOff_4" text="Most nem, sok a dolgom. Majd egyszer elintézzük." />
+		<text name="tc_yardTalk_invoiceAsked_1" text="Már megmondtam, hogy állunk ezzel." />
+		<text name="tc_yardTalk_invoiceAsked_2" text="Ebben a hónapban már kérdezted. Hagyd már." />
+		<text name="tc_yardTalk_invoiceNone_1" text="Nem tartozom neked semmivel. Nézd meg a könyvelésed." />
 		<text name="tc_yardTalk_noCompany_1" text="Munka? Előbb alapíts egy rendes céget, mielőtt bármit kiadok." />
 		<text name="tc_yardTalk_notYet_1" text="Rendben. Szólj majd." />
 		<text name="tc_yardTalk_notYet_2" text="Nem sürgős. Gondold át." />

@@ -33,6 +33,12 @@
 -- from the player) scales those two chances, so some farmers tend to pay
 -- late. Pursuing an invoice costs the customer's relationship.
 --
+-- 270: a farmer can be asked about their overdue invoices in their yard
+-- (130's chat, chaseInvoices): they pay there and then, or tomorrow
+-- (paymentDay moved, always kept), or fob the player off. Each invoice can be
+-- asked about once a month: chaseAgainDay, the first day it can be again
+-- (nil: never asked), is server-only and saved like paymentDay.
+--
 -- A job type flagged paysPromptly (JOB_TYPES; 116's favours) is due some
 -- day within the month (PROMPT_DELAY_WEIGHTS, administrator or not) and
 -- never late or a bad debt, whatever the customer's habit.
@@ -100,6 +106,30 @@ TheContractorFinances.PURSUIT_MIN_PERIODS = 1
 TheContractorFinances.PURSUIT_MAX_PERIODS = 2
 TheContractorFinances.RECOVERY_CHANCE_COVERED = 0.8
 TheContractorFinances.RECOVERY_CHANCE_SOLICITOR = 0.65
+
+-- Asking a farmer about their overdue invoices in person (270): the chance
+-- they agree to pay, by how they feel about the farm (Relationships.BANDS'
+-- keys), before their pay habit's chaseBonus. A bad debt among them scales it.
+TheContractorFinances.CHASE_CHANCES = {
+    excellent = 0.85,
+    good = 0.7,
+    neutral = 0.6,
+    poor = 0.3,
+    fallenOut = 0.1,
+}
+TheContractorFinances.CHASE_BAD_DEBT_MULTIPLIER = 0.5
+-- The share of those agreeing who pay on the spot; the rest pay tomorrow.
+TheContractorFinances.CHASE_PAY_NOW_CHANCE = 0.5
+-- Months before the same invoice can be asked about again.
+TheContractorFinances.CHASE_COOLDOWN = 1
+
+TheContractorFinances.CHASE_RESULT = {
+    NOTHING_OWED = 1,
+    ASKED = 2,          -- asked within the cooldown already
+    PAID = 3,
+    TOMORROW = 4,
+    FOBBED_OFF = 5,
+}
 
 -- Settled (paid/written off) invoices are dropped from the save once
 -- they're this many periods old. The Finances tab's invoice history lists
@@ -417,6 +447,7 @@ function TheContractorFinances:remapDates(fromModel, toModel)
             invoice.dueDay = TCCalendar.remapDay(invoice.dueDay, fromModel, toModel, true)
             invoice.paymentDay = TCCalendar.remapDay(invoice.paymentDay, fromModel, toModel, true)
             invoice.pursuitResolveDay = TCCalendar.remapDay(invoice.pursuitResolveDay, fromModel, toModel, true)
+            invoice.chaseAgainDay = TCCalendar.remapDay(invoice.chaseAgainDay, fromModel, toModel, true)
             local job = jobs ~= nil and jobs:getJob(invoice.farmId, invoice.jobId) or nil
             if job ~= nil and job.invoiceDueDay ~= nil then
                 job.invoiceDueDay = invoice.dueDay
@@ -557,6 +588,95 @@ function TheContractorFinances:requestWriteOff(farmId, invoiceId)
     end
 
     self:writeOffInvoice(invoice, false)
+end
+
+-- Asking in person (270) ----------------------------------------------------
+
+-- Any machine: the farm's overdue invoices for a customer's jobs, by id. Not
+-- ones being pursued (the lawyers have those) or another player farm's (204).
+function TheContractorFinances:getOverdueInvoicesOf(farmId, customerId)
+    local jobs = g_currentMission.TheContractor.Jobs
+    local invoices = {}
+    for _, invoice in pairs(self.invoicesById) do
+        if invoice.farmId == farmId and invoice.payerFarmId == nil and
+            invoice.status == TheContractorFinances.STATUS.OVERDUE then
+            local job = jobs:getJob(farmId, invoice.jobId)
+            if job ~= nil and job.customerId ~= nil and job.customerId == customerId then
+                table.insert(invoices, invoice)
+            end
+        end
+    end
+    table.sort(invoices, function(a, b)
+        return a.id < b.id
+    end)
+    return invoices
+end
+
+-- The chance a customer agrees to pay, from their score with the farm (113),
+-- their PAY_HABITS entry and whether a bad debt's among the invoices.
+function TheContractorFinances.getChaseChance(score, habit, hasBadDebt)
+    local band = TheContractorRelationships.getBand(score).key
+    local chance = TheContractorFinances.CHASE_CHANCES[band] + (habit.chaseBonus or 0)
+    if hasBadDebt then
+        chance = chance * TheContractorFinances.CHASE_BAD_DEBT_MULTIPLIER
+    end
+    return math.max(0, math.min(1, chance))
+end
+
+-- Server, from a chat in the customer's yard (YardTalk): asks about every
+-- overdue invoice of theirs not asked about this month, with one answer for
+-- them all. Asking again about one costs their opinion. Returns a
+-- CHASE_RESULT.
+function TheContractorFinances:chaseInvoices(farmId, customerId)
+    local RESULT = TheContractorFinances.CHASE_RESULT
+    local overdue = self:getOverdueInvoicesOf(farmId, customerId)
+    if #overdue == 0 then
+        return RESULT.NOTHING_OWED
+    end
+
+    local today = g_currentMission.environment.currentMonotonicDay
+    local invoices = {}
+    local hasBadDebt, askedBefore = false, false
+    for _, invoice in ipairs(overdue) do
+        if invoice.chaseAgainDay == nil or today >= invoice.chaseAgainDay then
+            table.insert(invoices, invoice)
+            hasBadDebt = hasBadDebt or invoice.isBadDebt == true
+            askedBefore = askedBefore or invoice.chaseAgainDay ~= nil
+        end
+    end
+    if #invoices == 0 then
+        return RESULT.ASKED
+    end
+
+    local tc = g_currentMission.TheContractor
+    local chance = TheContractorFinances.getChaseChance(tc.Relationships:getScore(farmId, customerId),
+        tc.Farmers:getPayHabit(customerId), hasBadDebt)
+    local roll = math.random()
+    local result = RESULT.FOBBED_OFF
+    if roll < chance then
+        result = math.random() < TheContractorFinances.CHASE_PAY_NOW_CHANCE and RESULT.PAID or RESULT.TOMORROW
+    end
+    TCLog.info("TheContractor: farm %d asked farmer %d about %d overdue invoice(s): roll %.2f against %.2f, %s", farmId,
+        customerId, #invoices, roll, chance,
+        result == RESULT.PAID and "paid now" or (result == RESULT.TOMORROW and "pays tomorrow" or "fobbed off"))
+
+    local askAgainDay = TCCalendar.addMonths(today, TheContractorFinances.CHASE_COOLDOWN)
+    for _, invoice in ipairs(invoices) do
+        invoice.chaseAgainDay = askAgainDay
+        if result ~= RESULT.FOBBED_OFF then
+            -- Agreed to, so it's only late now, even if it's pursued meanwhile.
+            invoice.isBadDebt = false
+            invoice.isLate = true
+            invoice.paymentDay = result == RESULT.PAID and today or today + 1
+        end
+        if result == RESULT.PAID then
+            self:payInvoice(invoice)
+        end
+    end
+    if askedBefore then
+        tc.Relationships:onInvoiceChasedAgain(farmId, customerId)
+    end
+    return result
 end
 
 -- Pursuing overdue invoices (053, server-only) ------------------------------
@@ -749,8 +869,8 @@ function TheContractorFinances:recordDisposal(farmId, amount)
 end
 
 -- Wire serialization ---------------------------------------------------------
--- Public fields only - paymentDay/isBadDebt/isLate/pursuitResolveDay stay
--- on the server. settledDay/pursuitStartDay -1 = not settled/not pursued.
+-- Public fields only - paymentDay/isBadDebt/isLate/pursuitResolveDay/
+-- chaseAgainDay stay on the server. settledDay/pursuitStartDay -1 = not settled/not pursued.
 
 function TheContractorFinances.writeInvoice(streamId, invoice)
     streamWriteInt32(streamId, invoice.id)
@@ -856,6 +976,8 @@ function TheContractorFinances:loadFromXMLFile(xmlFile)
             pursuitStartDay = getXMLInt(xmlFile, key .. "#pursuitStartDay"),
             pursuitFee = getXMLFloat(xmlFile, key .. "#pursuitFee"),
             pursuitResolveDay = getXMLInt(xmlFile, key .. "#pursuitResolveDay"),
+            -- 270.
+            chaseAgainDay = getXMLInt(xmlFile, key .. "#chaseAgainDay"),
             -- 204.
             payerFarmId = getXMLInt(xmlFile, key .. "#payerFarmId"),
             liquidated = getXMLBool(xmlFile, key .. "#liquidated") or nil,
@@ -919,6 +1041,10 @@ function TheContractorFinances:saveToXmlFile(xmlFile)
             end
             if invoice.pursuitResolveDay ~= nil then
                 setXMLInt(xmlFile, key .. "#pursuitResolveDay", invoice.pursuitResolveDay)
+            end
+            -- 270.
+            if invoice.chaseAgainDay ~= nil then
+                setXMLInt(xmlFile, key .. "#chaseAgainDay", invoice.chaseAgainDay)
             end
             -- 204.
             if invoice.payerFarmId ~= nil then
@@ -1002,6 +1128,10 @@ function TheContractorFinances.registerConsoleCommands()
                             invoice.pursuitStartDay or -1, (invoice.pursuitFee or 0) == 0 and "legal cover" or
                             string.format("solicitor, fee %.0f", invoice.pursuitFee), invoice.pursuitResolveDay or -1)
                     end
+                    if invoice.chaseAgainDay ~= nil then
+                        outcome = string.format("%s; asked about in person, can be again from day %d", outcome,
+                            invoice.chaseAgainDay)
+                    end
                     if invoice.payerFarmId ~= nil then
                         outcome = string.format("%s; farm %d pays it", outcome, invoice.payerFarmId)
                     end
@@ -1013,6 +1143,33 @@ function TheContractorFinances.registerConsoleCommands()
                 end
             end
             return table.concat(lines, "\n")
+        end,
+    })
+    TCConsole.registerHint("invoiceId", "an unpaid invoice's id (tcDebug invoices)")
+    TCConsole.register("debug", "invoiceOverdue", {
+        args = "<invoiceId> [bad]",
+        description = "Makes an unpaid invoice overdue now, to ask its farmer about it (270); bad makes it a bad debt",
+        run = function(farmId, args)
+            local finances = g_currentMission.TheContractor.Finances
+            local STATUS = TheContractorFinances.STATUS
+            local invoiceId = tonumber(args[1])
+            if invoiceId == nil or (args[2] ~= nil and args[2] ~= "bad") then
+                return false
+            end
+            local invoice = finances:getInvoice(invoiceId)
+            if invoice == nil or invoice.farmId ~= farmId or invoice.payerFarmId ~= nil or
+                (invoice.status ~= STATUS.OUTSTANDING and invoice.status ~= STATUS.OVERDUE) then
+                return string.format("Your farm has no unpaid invoice %d a customer owes (tcDebug invoices).", invoiceId)
+            end
+            local today = g_currentMission.environment.currentMonotonicDay
+            invoice.isBadDebt = args[2] == "bad"
+            invoice.isLate = not invoice.isBadDebt
+            invoice.paymentDay = invoice.isLate and
+                TCCalendar.addMonths(today, TheContractorFinances.LATE_MAX_PERIODS) or nil
+            invoice.chaseAgainDay = nil
+            finances:setInvoiceStatus(invoice, STATUS.OVERDUE)
+            return string.format("Invoice %d is overdue (%s).", invoiceId, invoice.isBadDebt and "a bad debt" or
+                string.format("late, pays day %d", invoice.paymentDay))
         end,
     })
 end

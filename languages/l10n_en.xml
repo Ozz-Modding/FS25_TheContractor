@@ -17,6 +17,8 @@
 		<text name="tc_toolTip_nameStyle" text="Where people's names come from: staff, candidates, farmers and everyone else. European mix and Mixed pick a different style for each person. People already named keep their names unless you re-roll them, below."/>
 		<text name="tc_toolTip_adsWorkshopMargin" text="Your usual margin on Advanced Damage System repairs and services in your repair zones, on top of the cheapest fix's labour. With the parts at cost and a flat delivery charge for each, it makes the market rate, where your quotes start."/>
 		<text name="tc_toolTip_adsFieldMargin" text="Your usual margin on Advanced Damage System breakdowns out in the field, on top of the cheapest fix's labour. With the parts at cost and a flat delivery charge for each, it makes the market rate, where your quotes start."/>
+		<text name="tc_setting_farmerAcres" text="Average land per farmer"/>
+		<text name="tc_toolTip_farmerAcres" text="How much field land each farmer has on average. More land each means fewer farmers, which suits very large maps. It's used when the farmers are created, so in a game that already has them, re-roll them below after changing it."/>
 		<text name="tc_setting_farmerRetirements" text="Farmer retirements"/>
 		<text name="tc_toolTip_farmerRetirements" text="On: now and then a farmer retires and a new person takes over their farm, with its land, yard, machines and your open jobs for them, at half your relationship with the old farmer. Farmers you've renamed or edited can retire too, and are replaced for good. Off: farmers never retire on their own."/>
 		<text name="tc_setting_farmersWorkFields" text="Farmers work their fields"/>
@@ -327,6 +329,12 @@
 		<text name="tc_nameReroll_button" text="Re-roll"/>
 		<text name="tc_nameReroll_confirm" text="Give everyone a new name? Style: %s. Your staff, candidates, agency temps, farmers and the local official are all renamed, including anyone you've named yourself. Only their names change. This can't be undone."/>
 		<text name="tc_nameReroll_done" text="Everyone has a new name."/>
+		<text name="tc_farmerReroll_title" text="Re-roll farmers"/>
+		<text name="tc_farmerReroll_button" text="Re-roll"/>
+		<text name="tc_farmerReroll_confirm" text="Replace every farmer and share the land out again? You'd have about %d farmers instead of %d. Their looks, machines and your relationships with them all go, including any you've edited. Offers about a farmer's own machine or yard are withdrawn, bale supply agreements end and machines you've borrowed go back. Your other jobs, and your land leases and lettings, pass to the new farmers. This can't be undone."/>
+		<text name="tc_farmerReroll_done" text="The land has been shared out between %d new farmers."/>
+		<text name="tc_farmerReroll_problem_job" text="You can't re-roll the farmers while a job is under way in a farmer's yard or with a farmer's machine. Finish it first (in multiplayer, it could be another farm's)."/>
+		<text name="tc_farmerReroll_problem_event" text="You can't re-roll the farmers while an event is set up. Try again once it's over."/>
 		<text name="tc_moneyType_companyCreation" text="Company creation"/>
 		<text name="finance_tcCompanyCreation" text="Company creation"/>
 		<text name="tc_moneyType_importMoving" text="Moving costs"/>
@@ -2220,7 +2228,14 @@
 		<text name="tc_allocation_selectWarning" text="Still to select: %s."/>
 		<text name="tc_allocation_pickWho" text="Pick who's doing the job: yourself or a worker."/>
 		<text name="tc_allocation_notOwnedWarning" text="Can't allocate - you don't own: %s."/>
-		<text name="tc_allocation_busyWarning" text="Can't allocate - busy on another job or in cooldown: %s."/>
+		<text name="tc_allocation_busyWarning" text="Can't allocate - busy right now: %s."/>
+		<text name="tc_allocation_busy_driver" text="driven by %s"/>
+		<text name="tc_allocation_busy_driverUnknown" text="being driven"/>
+		<text name="tc_allocation_busy_job" text="on a job: %s"/>
+		<text name="tc_allocation_busy_cooldown" text="on its way back from a job"/>
+		<text name="tc_allocation_busy_stolen" text="stolen"/>
+		<text name="tc_allocation_busy_lent" text="lent to a farmer"/>
+		<text name="tc_allocation_busy_tipped" text="at a tipped trailer"/>
 
 		<text name="tc_equipment_missing_cutter" text="a header or harvester that can harvest %s"/>
 		<text name="tc_equipment_missing_cutterMismatch" text="a header for %s that fits the harvester"/>
@@ -3059,7 +3074,7 @@
 		<text name="tc_help_settings_2_title" text="Business"/>
 		<text name="tc_help_settings_2" text="Job pay rate scales what new offers pay (100% is 80% of the base game's contract pay); business costs such as insurance, training, claims and fines scale with it, but staff pay doesn't. Late/unpaid invoices switches customers paying late on or off. Random events can be Normal, Rare or Off. Field work done at sets how much of a field a job has to cover to count as finished (98% by default, as base game contracts)."/>
 		<text name="tc_help_settings_3_title" text="People"/>
-		<text name="tc_help_settings_3" text="Name style picks where people's names come from. Local farming sets how many candidates have driven large tractors: Large-scale arable suits big North American style maps, where you need them most (they ask for more pay). It also sets how big farmers' own tractors are, and those that come in for repair. Farmer retirements (off by default) lets farmers retire and hand their farm on. Agency temp pay sets what a temp from the agency costs, as a multiple of the market rate for their skills (1.5x by default). With Advanced Damage System there are also your usual repair margins, for repair zones and field breakdowns."/>
+		<text name="tc_help_settings_3" text="Name style picks where people's names come from. Local farming sets how many candidates have driven large tractors: Large-scale arable suits big North American style maps, where you need them most (they ask for more pay). It also sets how big farmers' own tractors are, and those that come in for repair. Farmer retirements (off by default) lets farmers retire and hand their farm on. Agency temp pay sets what a temp from the agency costs, as a multiple of the market rate for their skills (1.5x by default). With Advanced Damage System there are also your usual repair margins, for repair zones and field breakdowns. Average land per farmer sets how much land each has: raise it on a very large map to have fewer farmers, then use Re-roll farmers, under it, to replace them and share the land out again."/>
 		<text name="tc_help_settings_4_title" text="Just for you"/>
 		<text name="tc_help_settings_4" text="Show parking slots and Job progress bars are your own preferences and aren't shared. Right Ctrl+P shows or hides the parking slot markings at any time. Map circle colour sets the colour of your jobs' circles on the map."/>
 		<text name="tc_help_settings_5_title" text="Console"/>
@@ -3098,7 +3113,7 @@
 		<text name="tc_help_allocating_title" text="Allocating a crew"/>
 		<text name="tc_help_allocating_1" text="To get a job done, highlight it on the Jobs tab and choose Allocate. Pick a worker (or Do It Myself) and the machines to take: a tractor and implement, a harvester and header, and for harvest and haul a haulage tractor and trailer, or instead a truck with its own bed that takes the crop. A slurry tank goes with the dribble bar or injector it spreads through: pick the tank and the one hitched to it comes too. Likewise a seeder that mounts on a power harrow goes with its harrow: pick either and the other comes too."/>
 		<text name="tc_help_allocating_2_title" text="Warnings"/>
-		<text name="tc_help_allocating_2" text="The dialog warns you about anything wrong: a worker short of the skill the job needs (expect lower quality and extra wear), no certificate, missing supplies, a machine that needs emptying, a service or a repair first. Machines that are busy, in use or still on their way back can't be picked."/>
+		<text name="tc_help_allocating_2" text="The dialog warns you about anything wrong: a worker short of the skill the job needs (expect lower quality and extra wear), no certificate, missing supplies, a machine that needs emptying, a service or a repair first. Machines that are busy, in use or still on their way back can't be picked. If everything that could do the job is busy, the warning names the machines and says why."/>
 		<text name="tc_help_allocating_7_title" text="Estimated quality"/>
 		<text name="tc_help_allocating_7" text="Once the crew and machines are picked, Estimated quality shows roughly what the job would score if all goes smoothly, and what's holding it back most. It goes by the weaker of the worker's skill for the work and their rating on that size of tractor, so a skilled worker on a tractor they hardly know still does a poor job. It's only a guide: luck on the day, getting stuck or a machine in worse shape than you know can all move it."/>
 		<text name="tc_help_allocating_3_title" text="Off they go"/>
@@ -3359,13 +3374,13 @@
 		<text name="tc_help_leasing_6_title" text="Letting your own land"/>
 		<text name="tc_help_leasing_6" text="You can let land you own to a farmer, if nothing's built on it. Pick it on the in-game map, choose Let this land, then the term and the rent to ask. Farmers nearby reply in your Inbox, and the one you accept pays you each month and works the land as their own, so its jobs may be offered to you. You can't sell it meanwhile, but it still counts towards how much you can borrow. Ending it early costs up to three months' rent."/>
 		<text name="tc_help_farmerYards_title" text="Farmers' yards"/>
-		<text name="tc_help_farmerYards_1" text="Farms on the map that no player owns are farmers' yards, worked out from their buildings. In daylight, a farmer stands about in their yard. Their barns have animals in, which you see when you're near the yard (the Show NPC Farmer Animals setting turns them off). Now and then a farmer asks you to sell what their animals make: a few pallets waiting in their yard, to take to a selling point on your own flatbed."/>
+		<text name="tc_help_farmerYards_1" text="Farms on the map that no player owns are farmers' yards, worked out from their buildings. In daylight, a farmer stands about in their yard. Their barns have animals in, which you see when you're near the yard (the Show NPC Farmer Animals setting turns them off). Now and then a farmer asks you to sell what their animals make: a few pallets waiting in their yard, to take to a selling point on your own flatbed. The in-game map shows the farmer's name on their yard's farmland, with its number."/>
 		<text name="tc_help_farmerYards_2_title" text="Setting a yard"/>
 		<text name="tc_help_farmerYards_2" text="The host or an admin can mark a farmland as a farmer's yard, or rule one out, from its box on the in-game map. A Yard Centre Marker (construction menu) sets where the yard's middle really is. Yard Machine Bays (sized by their sides) mark where the farmer's machines and trailers should come out: a machine goes in a free bay it fits before anywhere else, so put them where you can get a tractor to."/>
 		<text name="tc_help_farmerYards_3_title" text="Dressing it"/>
 		<text name="tc_help_farmerYards_3" text="Standing spots and seats placed in a farmer's yard are for that farmer (host or admin only)."/>
 		<text name="tc_help_farmerYards_4_title" text="Talking to a farmer"/>
-		<text name="tc_help_farmerYards_4" text="Walk up to a farmer in their yard, or waiting by their machine, and press the activate key to talk. The first chat each day lifts their opinion of you a little, but chatting alone only takes them as far as Good: past that it takes work. They'll bring up a machine of theirs or a job they've offered you (say yes to take a favour or a yard job on there and then; field work and breakdowns are quoted for from the Inbox), and you can ask whether there's any work going, once each a day. A farmer who's fallen out with you has nothing to say."/>
+		<text name="tc_help_farmerYards_4" text="Walk up to a farmer in their yard, or waiting by their machine, and press the activate key to talk. The first chat each day lifts their opinion of you a little, but chatting alone only takes them as far as Good: past that it takes work. They'll bring up a machine of theirs or a job they've offered you (say yes to take a favour or a yard job on there and then; field work and breakdowns are quoted for from the Inbox), and you can ask whether there's any work going, once each a day. A farmer who's fallen out with you has nothing to say. If they've an invoice overdue to you, you can bring it up, even if they've fallen out with you: they might pay there and then, promise it for tomorrow, or fob you off. The better they think of you, the better your chances. You can ask about an invoice once a month, and asking again costs you a little of their good opinion."/>
 		<text name="tc_help_farmerYards_5_title" text="Gates and doors"/>
 		<text name="tc_help_farmerYards_5" text="Gates and doors on a farm no player owns open for anyone, so you can get in to do a job."/>
 		<text name="tc_help_farmerMachines_title" text="Farmers' machines"/>
@@ -3519,6 +3534,7 @@
 		<text name="tc_yardTalk_optionBye" text="Goodbye."/>
 		<text name="tc_yardTalk_optionYes" text="Yes, I'll take it on."/>
 		<text name="tc_yardTalk_optionNotYet" text="Not just yet."/>
+		<text name="tc_yardTalk_optionInvoice" text="About that overdue invoice..."/>
 		<text name="tc_yardTalk_staffHappy_1" text="Morning, boss! Ready for whatever you've got."/>
 		<text name="tc_yardTalk_staffHappy_2" text="Can't complain. Best job I've had, this."/>
 		<text name="tc_yardTalk_staffHappy_3" text="All good here. Just say the word and I'm off."/>
@@ -3597,6 +3613,17 @@
 		<text name="tc_yardTalk_noWork_3" text="It's all in hand for now. Ask me another day."/>
 		<text name="tc_yardTalk_asked_1" text="You asked me that earlier. Still nothing."/>
 		<text name="tc_yardTalk_asked_2" text="Same answer as before, I'm afraid."/>
+		<text name="tc_yardTalk_invoicePaid_1" text="Is it that late? Sorry. Here, I'll settle up now."/>
+		<text name="tc_yardTalk_invoicePaid_2" text="You're right, it slipped my mind. I'll pay it now."/>
+		<text name="tc_yardTalk_invoiceTomorrow_1" text="I'll have it with you tomorrow. You have my word."/>
+		<text name="tc_yardTalk_invoiceTomorrow_2" text="Leave it with me. You'll be paid tomorrow."/>
+		<text name="tc_yardTalk_invoiceFobOff_1" text="Things are tight just now. You'll get it when I have it."/>
+		<text name="tc_yardTalk_invoiceFobOff_2" text="Is it? I'm not paying anything until I've looked into that."/>
+		<text name="tc_yardTalk_invoiceFobOff_3" text="Ah, sorry about that. I can't pay you just now, though. You'll have to bear with me."/>
+		<text name="tc_yardTalk_invoiceFobOff_4" text="Not now, I've a lot on. We'll sort it out some time."/>
+		<text name="tc_yardTalk_invoiceAsked_1" text="I've already told you where we are with that."/>
+		<text name="tc_yardTalk_invoiceAsked_2" text="You've asked me once this month. Give it a rest."/>
+		<text name="tc_yardTalk_invoiceNone_1" text="I don't owe you a thing. Check your books."/>
 		<text name="tc_yardTalk_noCompany_1" text="Work? You'll want a proper company set up before I hand any out."/>
 		<text name="tc_yardTalk_notYet_1" text="Right you are. Let me know."/>
 		<text name="tc_yardTalk_notYet_2" text="No rush. Think it over."/>

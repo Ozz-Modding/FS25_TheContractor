@@ -151,6 +151,23 @@ TheContractorSettings.DEFINITIONS.farmerRetirements = {
     default = 2
 }
 
+-- 268: how much field land a farmer has on average, in acres (shown in the
+-- player's own unit), which the split (109) shares the map out by: bigger
+-- means fewer farmers. Followed as the farmers are made, so on a save that
+-- has them it does nothing until they're re-rolled (TCFarmerReroll). The
+-- default is TheContractorFarmerSplit.TARGET_ACRES.
+TheContractorSettings.DEFINITIONS.farmerAcres = {
+    values = { 25, 30, 35, 40, 45, 50, 55, 60, 70, 80, 90, 100, 120, 140, 160, 180, 200, 250, 300, 400, 500 },
+    getTexts = function()
+        local texts = {}
+        for i, acres in ipairs(TheContractorSettings.DEFINITIONS.farmerAcres.values) do
+            texts[i] = g_i18n:formatArea(acres / TheContractorFarmerSplit.ACRES_PER_HA, 0)
+        end
+        return texts
+    end,
+    default = 6
+}
+
 -- Which of the staff's breaks (131, TheContractorBreaks) they take: all
 -- three, lunch only (no 15 minute morning and afternoon ones), or none. A
 -- break that's off is neither taken nor missed. Saved as the option's number.
@@ -254,7 +271,7 @@ TheContractorSettings.DEFINITIONS.landRent = {
 }
 
 TheContractorSettings.ITEMS = { "jobPayRate", "lateInvoices", "randomEvents", "nameStyle", "adsWorkshopMargin",
-    "adsFieldMargin", "farmerRetirements", "staffBreaks", "workStartHour", "workEndHour", "fieldWorkDone",
+    "adsFieldMargin", "farmerAcres", "farmerRetirements", "staffBreaks", "workStartHour", "workEndHour", "fieldWorkDone",
     "farmingScale", "autoRefill", "gracePeriod", "tempWageRate",
     "farmersWorkFields", "landRent" }
 

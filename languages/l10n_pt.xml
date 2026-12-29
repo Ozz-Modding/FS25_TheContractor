@@ -17,6 +17,8 @@
 		<text name="tc_toolTip_nameStyle" text="De onde vêm os nomes das pessoas: equipa, candidatos, agricultores e todos os outros. Os estilos &quot;Misto Europeu&quot; e &quot;Misto&quot; escolhem um estilo diferente para cada pessoa. Quem já tem nome mantém-no, a menos que gere novos nomes abaixo." />
 		<text name="tc_toolTip_adsWorkshopMargin" text="A sua margem habitual em reparações e manutenções Advanced Damage System nas suas zonas de reparação, além da mão de obra da reparação mais barata. Com as peças a preço de custo e uma taxa fixa de entrega por cada uma, forma o preço de mercado, de onde partem os seus orçamentos." />
 		<text name="tc_toolTip_adsFieldMargin" text="A sua margem habitual em avarias Advanced Damage System no campo, além da mão de obra da reparação mais barata. Com as peças a preço de custo e uma taxa fixa de entrega por cada uma, forma o preço de mercado, de onde partem os seus orçamentos." />
+		<text name="tc_setting_farmerAcres" text="Área média por agricultor" />
+		<text name="tc_toolTip_farmerAcres" text="Quanta área de campos tem, em média, cada agricultor. Mais terra para cada um significa menos agricultores, o que é adequado a mapas muito grandes. É usada quando os agricultores são criados: se o seu jogo já os tem, gere novos abaixo depois de a alterar." />
 		<text name="tc_setting_farmerRetirements" text="Aposentadorias de agricultores" />
 		<text name="tc_toolTip_farmerRetirements" text="Ativado: de vez em quando, um agricultor se aposenta e uma nova pessoa assume sua exploração agrícola, com suas terras, pátio, máquinas e seus trabalhos disponíveis para ela, com metade do seu relacionamento com o antigo agricultor. Agricultores que você renomeou ou editou também podem se aposentar e são substituídos definitivamente. Desativado: os agricultores nunca se aposentam por conta própria." />
 		<text name="tc_setting_farmersWorkFields" text="Agricultores trabalham os seus campos" />
@@ -327,6 +329,12 @@
 		<text name="tc_nameReroll_button" text="Gerar" />
 		<text name="tc_nameReroll_confirm" text="Dar um novo nome a todos? Estilo: %s. A sua equipa, os candidatos, os trabalhadores temporários, os agricultores e o funcionário local mudam todos de nome, incluindo quem você nomeou. Só os nomes mudam. Esta ação não pode ser desfeita." />
 		<text name="tc_nameReroll_done" text="Todos têm um novo nome." />
+		<text name="tc_farmerReroll_title" text="Novos agricultores" />
+		<text name="tc_farmerReroll_button" text="Gerar" />
+		<text name="tc_farmerReroll_confirm" text="Substituir todos os agricultores e voltar a dividir as terras? Ficaria com cerca de %d agricultores em vez de %d. A aparência, as máquinas e as suas relações com eles perdem-se, incluindo os que editou. As ofertas sobre a máquina ou o pátio de um agricultor são retiradas, os acordos de fornecimento de fardos terminam e as máquinas emprestadas são devolvidas. Os seus outros trabalhos e os arrendamentos passam para os novos agricultores. Esta ação não pode ser desfeita." />
+		<text name="tc_farmerReroll_done" text="As terras foram divididas entre %d novos agricultores." />
+		<text name="tc_farmerReroll_problem_job" text="Não pode substituir os agricultores enquanto houver um trabalho em curso no pátio de um agricultor ou com a máquina de um agricultor. Termine-o primeiro (no modo multijogador, pode ser de outra quinta)." />
+		<text name="tc_farmerReroll_problem_event" text="Não pode substituir os agricultores enquanto houver um evento montado. Tente novamente quando terminar." />
 		<text name="tc_moneyType_companyCreation" text="Criação de empresa" />
 		<text name="finance_tcCompanyCreation" text="Criação de empresa" />
 		<text name="tc_moneyType_importMoving" text="Custos de mudança" />
@@ -2217,7 +2225,14 @@
 		<text name="tc_allocation_selectWarning" text="Ainda a selecionar: %s." />
 		<text name="tc_allocation_pickWho" text="Escolha quem faz o trabalho: você ou um trabalhador." />
 		<text name="tc_allocation_notOwnedWarning" text="Não é possível alocar - você não possui: %s." />
-		<text name="tc_allocation_busyWarning" text="Não é possível alocar - ocupado em outra tarefa ou em período de espera: %s." />
+		<text name="tc_allocation_busyWarning" text="Não é possível alocar - ocupado neste momento: %s." />
+		<text name="tc_allocation_busy_driver" text="conduzido por %s" />
+		<text name="tc_allocation_busy_driverUnknown" text="a ser conduzido" />
+		<text name="tc_allocation_busy_job" text="num trabalho: %s" />
+		<text name="tc_allocation_busy_cooldown" text="a regressar de um trabalho" />
+		<text name="tc_allocation_busy_stolen" text="roubado" />
+		<text name="tc_allocation_busy_lent" text="emprestado a um agricultor" />
+		<text name="tc_allocation_busy_tipped" text="junto a um reboque tombado" />
 		<text name="tc_equipment_missing_cutter" text="uma plataforma de corte ou colhedora que pode colher %s" />
 		<text name="tc_equipment_missing_cutterMismatch" text="uma plataforma de corte para %s que se encaixa na colhedora" />
 		<text name="tc_equipment_missing_extraCutter" text="apenas uma plataforma de corte (desmarque as outras)" />
@@ -3049,7 +3064,7 @@
 		<text name="tc_help_settings_2_title" text="Negócios" />
 		<text name="tc_help_settings_2" text="A taxa de pagamento do trabalho ajusta o que as novas ofertas pagam (100% é 80% do pagamento do contrato do jogo base); os custos comerciais, como seguro, treinamento, reclamações e multas, são ajustados com ela, mas o pagamento da equipa não. Faturas atrasadas/não pagas ativam ou desativam os clientes que pagam com atraso. Eventos aleatórios podem ser Normais, Raros ou Desativados. O trabalho de campo realizado define a porcentagem de um campo que um trabalho precisa cobrir para ser considerado concluído (98% por padrão, como nos contratos do jogo base)." />
 		<text name="tc_help_settings_3_title" text="Pessoas" />
-		<text name="tc_help_settings_3" text="O estilo dos nomes determina a origem dos nomes das pessoas. A agricultura local define quantos candidatos dirigiram tratores grandes: a agricultura em grande escala é adequada para mapas grandes no estilo norte-americano, onde você mais precisa deles (eles pedem um pagamento maior). Também define o tamanho dos tratores dos agricultores e dos que chegam para reparação. A aposentadoria dos agricultores (desativada por padrão) permite que os agricultores se aposentem e passem sua fazenda adiante. O pagamento de temporários da agência define quanto custa um temporário da agência, como um múltiplo da taxa de mercado para suas habilidades (1,5x por padrão). Com o Sistema Avançado de Danos, também existem as margens de reparo usuais, para zonas de reparo e quebras no campo." />
+		<text name="tc_help_settings_3" text="O estilo dos nomes determina a origem dos nomes das pessoas. A agricultura local define quantos candidatos dirigiram tratores grandes: a agricultura em grande escala é adequada para mapas grandes no estilo norte-americano, onde você mais precisa deles (eles pedem um pagamento maior). Também define o tamanho dos tratores dos agricultores e dos que chegam para reparação. A aposentadoria dos agricultores (desativada por padrão) permite que os agricultores se aposentem e passem sua fazenda adiante. O pagamento de temporários da agência define quanto custa um temporário da agência, como um múltiplo da taxa de mercado para suas habilidades (1,5x por padrão). Com o Sistema Avançado de Danos, também existem as margens de reparo usuais, para zonas de reparo e quebras no campo. A área média por agricultor define quanta terra tem cada um: aumente-a num mapa muito grande para ter menos agricultores e use Novos agricultores, logo abaixo, para os substituir e voltar a dividir as terras." />
 		<text name="tc_help_settings_4_title" text="Exclusivo para você" />
 		<text name="tc_help_settings_4" text="Exibir vagas de estacionamento e barras de progresso de trabalho são suas preferências e não são compartilhadas. Ctrl+P (ou Ctrl direito) mostra ou oculta as marcações das vagas de estacionamento a qualquer momento. A cor dos círculos do mapa define a cor dos círculos dos seus trabalhos." />
 		<text name="tc_help_settings_5_title" text="Console" />
@@ -3088,7 +3103,7 @@
 		<text name="tc_help_allocating_title" text="Alocação de uma equipa" />
 		<text name="tc_help_allocating_1" text="Para realizar um trabalho, selecione-o na guia Trabalhos e escolha Alocar. Escolha um trabalhador (ou Faça Você Mesmo) e as máquinas a serem utilizadas: um trator e implemento, uma colhedora e plataforma de corte e, para colheita e transporte, um trator de transporte e reboque ou, em vez disso, um caminhão com sua própria carroceria que transporta a colheita. Um tanque de chorume acompanha a barra de distribuição ou o injetor que ele espalha: selecione o tanque e o acoplado a ele também virá. Da mesma forma, uma semeadeira que se monta em uma grade rotativa acompanha sua grade: selecione qualquer um e o outro também virá." />
 		<text name="tc_help_allocating_2_title" text="Avisos" />
-		<text name="tc_help_allocating_2" text="O diálogo avisa sobre qualquer problema: um trabalhador com pouca habilidade para o trabalho (espere menor qualidade e maior desgaste), ausência de certificado, falta de suprimentos, uma máquina que precisa ser esvaziada, uma revisão ou um reparo prévio. Máquinas ocupadas, em uso ou ainda a caminho de volta não podem ser selecionadas." />
+		<text name="tc_help_allocating_2" text="O diálogo avisa sobre qualquer problema: um trabalhador com pouca habilidade para o trabalho (espere menor qualidade e maior desgaste), ausência de certificado, falta de suprimentos, uma máquina que precisa ser esvaziada, uma revisão ou um reparo prévio. Máquinas ocupadas, em uso ou ainda a caminho de volta não podem ser selecionadas. Se tudo o que serve para o trabalho estiver ocupado, o aviso indica as máquinas e o motivo." />
 		<text name="tc_help_allocating_7_title" text="Qualidade estimada" />
 		<text name="tc_help_allocating_7" text="Depois de escolhidas a equipa e as máquinas, Qualidade estimada mostra mais ou menos a pontuação que o trabalho teria se tudo correr bem, e o que mais a prejudica. Conta o valor mais baixo entre a habilidade para o trabalho e a experiência com esse tamanho de trator, por isso um trabalhador hábil num trator que mal conhece também faz um mau trabalho. É apenas um guia: a sorte do dia, ficar preso ou uma máquina em pior estado do que sabe podem alterá-la." />
 		<text name="tc_help_allocating_3_title" text="Lá vão eles" />
@@ -3349,13 +3364,13 @@
 		<text name="tc_help_leasing_6_title" text="Arrendar a sua própria terra" />
 		<text name="tc_help_leasing_6" text="Pode arrendar terra sua a um agricultor, se não houver nada construído nela. Escolha-a no mapa do jogo, use Dar de arrendamento e escolha o prazo e a renda. Os agricultores próximos respondem na sua caixa de entrada. Quem aceitar paga-lhe todos os meses e trabalha a terra como sua, por isso os trabalhos lá podem ser-lhe oferecidos. Entretanto não a pode vender, mas continua a contar para quanto pode pedir emprestado. Terminar mais cedo custa até três meses de renda." />
 		<text name="tc_help_farmerYards_title" text="Quintais dos agricultores" />
-		<text name="tc_help_farmerYards_1" text="Explorações agrícolas no mapa que nenhum jogador possui são quintais de agricultores, delimitados a partir de seus edifícios. Durante o dia, um agricultor fica parado em seu pátio. Os seus estábulos têm animais, que vê quando está perto da quinta (a definição Mostrar animais dos agricultores NPC desliga-os). De vez em quando um agricultor pede-te para venderes o que os seus animais produzem: algumas paletes à espera no pátio, para levar a um ponto de venda no teu próprio reboque plataforma." />
+		<text name="tc_help_farmerYards_1" text="Explorações agrícolas no mapa que nenhum jogador possui são quintais de agricultores, delimitados a partir de seus edifícios. Durante o dia, um agricultor fica parado em seu pátio. Os seus estábulos têm animais, que vê quando está perto da quinta (a definição Mostrar animais dos agricultores NPC desliga-os). De vez em quando um agricultor pede-te para venderes o que os seus animais produzem: algumas paletes à espera no pátio, para levar a um ponto de venda no teu próprio reboque plataforma. O mapa do jogo mostra o nome do agricultor no terreno da sua quinta, com o número." />
 		<text name="tc_help_farmerYards_2_title" text="Definindo um pátio" />
 		<text name="tc_help_farmerYards_2" text="O anfitrião ou um administrador pode marcar uma área agrícola como propriedade rural ou descartá-la, a partir da caixa correspondente no mapa do jogo. Um Marcador Central do Pátio (menu de construção) define onde realmente fica o centro do pátio. Baias para Máquinas no Pátio (redimensionáveis pelos lados) marcam onde as máquinas e reboques do agricultor devem sair: uma máquina entra em uma baia livre onde caiba antes de qualquer outro lugar, então coloque-as onde você possa passar com um trator." />
 		<text name="tc_help_farmerYards_3_title" text="Decorando-o" />
 		<text name="tc_help_farmerYards_3" text="Os espaços para ficar em pé e os assentos colocados no pátio de um agricultor são exclusivos para aquele agricultor (somente para o anfitrião ou administrador)." />
 		<text name="tc_help_farmerYards_4_title" text="Conversar com um agricultor" />
-		<text name="tc_help_farmerYards_4" text="Vá até um agricultor no pátio dele, ou esperando ao lado da máquina dele, e pressione a tecla de ativação para conversar. A primeira conversa de cada dia melhora um pouco a opinião dele sobre você, mas só com conversa ele chega no máximo a Bom: além disso, é preciso trabalho. Ele vai falar de uma máquina dele ou de um serviço que ofereceu a você (diga sim para aceitar na hora um favor ou um trabalho no pátio; o trabalho no campo e as panes são orçados pela caixa de entrada), e você pode perguntar se há trabalho, uma vez por dia. Um agricultor que rompeu com você não tem nada a dizer." />
+		<text name="tc_help_farmerYards_4" text="Vá até um agricultor no pátio dele, ou esperando ao lado da máquina dele, e pressione a tecla de ativação para conversar. A primeira conversa de cada dia melhora um pouco a opinião dele sobre você, mas só com conversa ele chega no máximo a Bom: além disso, é preciso trabalho. Ele vai falar de uma máquina dele ou de um serviço que ofereceu a você (diga sim para aceitar na hora um favor ou um trabalho no pátio; o trabalho no campo e as panes são orçados pela caixa de entrada), e você pode perguntar se há trabalho, uma vez por dia. Um agricultor que rompeu com você não tem nada a dizer. Se ele tiver uma fatura vencida com você, dá para tocar no assunto, mesmo que ele tenha rompido com você: ele pode pagar na hora, prometer para amanhã ou enrolar você. Quanto melhor a opinião dele sobre você, maiores as chances. Você pode perguntar sobre uma fatura uma vez por mês, e perguntar de novo piora um pouco a opinião dele sobre você." />
 		<text name="tc_help_farmerYards_5_title" text="Portões e portas" />
 		<text name="tc_help_farmerYards_5" text="Qualquer pessoa pode abrir os portões e as portas de uma quinta que não pertence a nenhum jogador, para que possa entrar e fazer um trabalho." />
 		<text name="tc_help_farmerMachines_title" text="Máquinas dos agricultores" />
@@ -3509,6 +3524,7 @@
 		<text name="tc_yardTalk_optionBye" text="Tchau." />
 		<text name="tc_yardTalk_optionYes" text="Sim, eu assumo." />
 		<text name="tc_yardTalk_optionNotYet" text="Ainda não." />
+		<text name="tc_yardTalk_optionInvoice" text="Sobre aquela fatura vencida..." />
 		<text name="tc_yardTalk_staffHappy_1" text="Bom dia, chefe! Pronto para o que vier." />
 		<text name="tc_yardTalk_staffHappy_2" text="Não posso reclamar. Melhor emprego que já tive." />
 		<text name="tc_yardTalk_staffHappy_3" text="Tudo certo aqui. É só falar que eu vou." />
@@ -3587,6 +3603,17 @@
 		<text name="tc_yardTalk_noWork_3" text="Está tudo em ordem por enquanto. Pergunte outro dia." />
 		<text name="tc_yardTalk_asked_1" text="Você já me perguntou isso mais cedo. Continua sem nada." />
 		<text name="tc_yardTalk_asked_2" text="A mesma resposta de antes, receio." />
+		<text name="tc_yardTalk_invoicePaid_1" text="Já faz tanto tempo? Desculpe. Vou acertar agora mesmo." />
+		<text name="tc_yardTalk_invoicePaid_2" text="Você tem razão, esqueci. Vou pagar agora." />
+		<text name="tc_yardTalk_invoiceTomorrow_1" text="Amanhã você recebe. Tem a minha palavra." />
+		<text name="tc_yardTalk_invoiceTomorrow_2" text="Deixe comigo. Amanhã você recebe." />
+		<text name="tc_yardTalk_invoiceFobOff_1" text="A situação está apertada. Você recebe quando eu tiver." />
+		<text name="tc_yardTalk_invoiceFobOff_2" text="É mesmo? Não pago nada antes de verificar isso." />
+		<text name="tc_yardTalk_invoiceFobOff_3" text="Ah, desculpe. Mas agora não posso pagar você. Vai ter que ter paciência." />
+		<text name="tc_yardTalk_invoiceFobOff_4" text="Agora não, estou muito ocupado. Um dia a gente resolve." />
+		<text name="tc_yardTalk_invoiceAsked_1" text="Já falei como está essa história." />
+		<text name="tc_yardTalk_invoiceAsked_2" text="Você já perguntou este mês. Dê um tempo." />
+		<text name="tc_yardTalk_invoiceNone_1" text="Não devo nada a você. Confira suas contas." />
 		<text name="tc_yardTalk_noCompany_1" text="Trabalho? Monte uma empresa de verdade antes que eu passe alguma coisa." />
 		<text name="tc_yardTalk_notYet_1" text="Tudo bem. Me avise." />
 		<text name="tc_yardTalk_notYet_2" text="Sem pressa. Pense bem." />

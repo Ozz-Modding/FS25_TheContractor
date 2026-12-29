@@ -17,6 +17,8 @@
 		<text name="tc_toolTip_nameStyle" text="Bestimmt die Herkunft der Namen von Personal, Bewerbern, Landwirten und allen anderen. Bei „Europäisch gemischt“ und „Gemischt“ wird die Herkunft für jede Person einzeln gewählt. Vorhandene Namen bleiben, solange du sie nicht darunter neu auswürfelst." />
 		<text name="tc_toolTip_adsWorkshopMargin" text="Ihre übliche Marge auf Reparaturen und Wartungen mit Advanced Damage System in Ihren Reparaturzonen, zusätzlich zu den Arbeitskosten der günstigsten Reparatur. Mit den Teilen zum Einkaufspreis und einer Lieferpauschale je Teil ergibt sie den Marktpreis, von dem Ihre Angebote ausgehen." />
 		<text name="tc_toolTip_adsFieldMargin" text="Ihre übliche Marge bei Pannen mit Advanced Damage System draußen auf dem Feld, zusätzlich zu den Arbeitskosten der günstigsten Reparatur. Mit den Teilen zum Einkaufspreis und einer Lieferpauschale je Teil ergibt sie den Marktpreis, von dem Ihre Angebote ausgehen." />
+		<text name="tc_setting_farmerAcres" text="Durchschnittliche Fläche pro Landwirt" />
+		<text name="tc_toolTip_farmerAcres" text="Wie viel Feldfläche jeder Landwirt im Durchschnitt hat. Mehr Fläche bedeutet weniger Landwirte, was zu sehr großen Karten passt. Der Wert gilt, wenn die Landwirte erstellt werden. Gibt es in deinem Spielstand schon welche, würfle sie nach der Änderung darunter neu aus." />
 		<text name="tc_setting_farmerRetirements" text="Ruhestand der Landwirte" />
 		<text name="tc_toolTip_farmerRetirements" text="Ein: Gelegentlich übernimmt ein Nachfolger den Betrieb mit Flächen, Hof, Maschinen und offenen Aufträgen. Der bisherige Beziehungswert wird halbiert. Auch umbenannte oder bearbeitete Landwirte können dauerhaft in Rente gehen. Aus: Niemand geht von selbst in Rente." />
 		<text name="tc_setting_farmersWorkFields" text="Landwirte bearbeiten ihre Felder" />
@@ -327,6 +329,12 @@
 		<text name="tc_nameReroll_button" text="Auswürfeln" />
 		<text name="tc_nameReroll_confirm" text="Allen einen neuen Namen geben? Stil: %s. Dein Personal, Bewerber, Zeitarbeitskräfte, Landwirte und der örtliche Beamte werden umbenannt, auch alle, die du selbst benannt hast. Nur die Namen ändern sich. Das kann nicht rückgängig gemacht werden." />
 		<text name="tc_nameReroll_done" text="Alle haben einen neuen Namen." />
+		<text name="tc_farmerReroll_title" text="Landwirte neu auswürfeln" />
+		<text name="tc_farmerReroll_button" text="Auswürfeln" />
+		<text name="tc_farmerReroll_confirm" text="Alle Landwirte ersetzen und das Land neu aufteilen? Du hättest etwa %d Landwirte statt %d. Ihr Aussehen, ihre Maschinen und deine Beziehungen zu ihnen gehen verloren, auch bei denen, die du bearbeitet hast. Angebote zu eigenen Maschinen oder Höfen der Landwirte werden zurückgezogen, Ballen-Lieferverträge enden und geliehene Maschinen gehen zurück. Deine übrigen Aufträge sowie Pacht- und Verpachtungsverträge gehen auf die neuen Landwirte über. Das kann nicht rückgängig gemacht werden." />
+		<text name="tc_farmerReroll_done" text="Das Land wurde unter %d neuen Landwirten aufgeteilt." />
+		<text name="tc_farmerReroll_problem_job" text="Die Landwirte können nicht neu ausgewürfelt werden, solange ein Auftrag auf dem Hof oder mit einer Maschine eines Landwirts läuft. Schließe ihn zuerst ab (im Mehrspieler kann es der eines anderen Hofs sein)." />
+		<text name="tc_farmerReroll_problem_event" text="Die Landwirte können nicht neu ausgewürfelt werden, solange eine Veranstaltung aufgebaut ist. Versuche es danach noch einmal." />
 		<text name="tc_moneyType_companyCreation" text="Unternehmensgründung" />
 		<text name="finance_tcCompanyCreation" text="Unternehmensgründung" />
 		<text name="tc_moneyType_importMoving" text="Umzugskosten" />
@@ -2217,7 +2225,14 @@
 		<text name="tc_allocation_selectWarning" text="Noch auszuwählen: %s." />
 		<text name="tc_allocation_pickWho" text="Wähle, wer den Auftrag erledigt: du selbst oder eine Arbeitskraft." />
 		<text name="tc_allocation_notOwnedWarning" text="Zuteilung nicht möglich. In deinem Besitz fehlt: %s." />
-		<text name="tc_allocation_busyWarning" text="Zuteilung nicht möglich. Im Einsatz oder in Wartezeit: %s." />
+		<text name="tc_allocation_busyWarning" text="Zuteilung nicht möglich. Zurzeit belegt: %s." />
+		<text name="tc_allocation_busy_driver" text="gefahren von %s" />
+		<text name="tc_allocation_busy_driverUnknown" text="wird gerade gefahren" />
+		<text name="tc_allocation_busy_job" text="im Auftrag: %s" />
+		<text name="tc_allocation_busy_cooldown" text="auf dem Rückweg von einem Auftrag" />
+		<text name="tc_allocation_busy_stolen" text="gestohlen" />
+		<text name="tc_allocation_busy_lent" text="an einen Landwirt verliehen" />
+		<text name="tc_allocation_busy_tipped" text="bei einem umgekippten Anhänger" />
 		<text name="tc_equipment_missing_cutter" text="ein Schneidwerk oder eine Erntemaschine für %s" />
 		<text name="tc_equipment_missing_cutterMismatch" text="ein passendes Schneidwerk für %s" />
 		<text name="tc_equipment_missing_extraCutter" text="nur ein Schneidwerk (weitere abwählen)" />
@@ -3049,7 +3064,7 @@
 		<text name="tc_help_settings_2_title" text="Geschäftsbetrieb" />
 		<text name="tc_help_settings_2" text="„Auftragsvergütung“ bestimmt den Preis neuer Angebote. 100 % entsprechen 80 % der Grundspielvergütung. Versicherung, Schulung, Schäden und Bußgelder skalieren mit, Gehälter bleiben gleich. Verspätete und ausbleibende Zahlungen sind abschaltbar. Zufallsereignisse können normal, selten oder aus sein. Für den Feldabschluss gelten standardmäßig 98 % bearbeitete Fläche wie im Grundspiel." />
 		<text name="tc_help_settings_3_title" text="Personen" />
-		<text name="tc_help_settings_3" text="Der Namensstil bestimmt die Herkunft aller Namen. Die örtliche Landwirtschaft beeinflusst, wie viele Bewerber Erfahrung mit Großtraktoren haben. Großflächiger Ackerbau passt zu großen nordamerikanischen Karten. Erfahrene Fahrer verlangen mehr Lohn. Auch die Größe der Traktoren, die Landwirte besitzen oder zur Reparatur bringen, hängt davon ab. Ist der standardmäßig deaktivierte Ruhestand eingeschaltet, können Landwirte ihren Hof übergeben. Die Kosten für Zeitarbeitskräfte werden als Vielfaches des marktüblichen Lohns berechnet (Standard: 1,5). Mit Advanced Damage System kannst du auch die übliche Gewinnspanne für Reparaturplätze und Feldpannen einstellen." />
+		<text name="tc_help_settings_3" text="Der Namensstil bestimmt die Herkunft aller Namen. Die örtliche Landwirtschaft beeinflusst, wie viele Bewerber Erfahrung mit Großtraktoren haben. Großflächiger Ackerbau passt zu großen nordamerikanischen Karten. Erfahrene Fahrer verlangen mehr Lohn. Auch die Größe der Traktoren, die Landwirte besitzen oder zur Reparatur bringen, hängt davon ab. Ist der standardmäßig deaktivierte Ruhestand eingeschaltet, können Landwirte ihren Hof übergeben. Die Kosten für Zeitarbeitskräfte werden als Vielfaches des marktüblichen Lohns berechnet (Standard: 1,5). Mit Advanced Damage System kannst du auch die übliche Gewinnspanne für Reparaturplätze und Feldpannen einstellen. Die durchschnittliche Fläche pro Landwirt legt fest, wie viel Land jeder hat: Erhöhe sie auf sehr großen Karten, um weniger Landwirte zu haben, und ersetze sie dann mit „Landwirte neu auswürfeln“ direkt darunter, wobei das Land neu aufgeteilt wird." />
 		<text name="tc_help_settings_4_title" text="Persönliche Einstellungen" />
 		<text name="tc_help_settings_4" text="Stellplatzmarkierungen und Fortschrittsbalken stellst du für dich selbst ein. Strg rechts + P schaltet die Markierungen jederzeit um. Die Farbe der Kartenkreise legt fest, in welcher Farbe deine Aufträge auf der Karte markiert werden." />
 		<text name="tc_help_settings_5_title" text="Konsole" />
@@ -3088,7 +3103,7 @@
 		<text name="tc_help_allocating_title" text="Ein Team zuteilen" />
 		<text name="tc_help_allocating_1" text="Markiere den Auftrag unter „Aufträge“ und wähle „Zuteilen“. Bestimme die Arbeitskraft oder fahre selbst. Wähle Traktor und Gerät oder Erntemaschine und Vorsatz. Für Ernte mit Abtransport brauchst du zusätzlich einen Traktor mit Anhänger oder einen Lkw mit eigener Ladefläche für die Frucht. Beim Güllefass wird der angekuppelte Verteiler oder Injektor mit ausgewählt. Eine auf der Kreiselegge montierte Sämaschine wird ebenfalls gemeinsam mit ihrem Trägergerät zugeteilt, unabhängig davon, welches Gerät du zuerst auswählst." />
 		<text name="tc_help_allocating_2_title" text="Warnungen" />
-		<text name="tc_help_allocating_2" text="Der Dialog warnt bei zu geringer Erfahrung (geringere Arbeitsqualität und höherer Verschleiß), fehlendem Befähigungsnachweis oder fehlenden Vorräten. Er zeigt auch an, wenn eine Maschine zuerst entleert, gewartet oder repariert werden muss. Maschinen im Einsatz oder auf dem Rückweg stehen nicht zur Auswahl." />
+		<text name="tc_help_allocating_2" text="Der Dialog warnt bei zu geringer Erfahrung (geringere Arbeitsqualität und höherer Verschleiß), fehlendem Befähigungsnachweis oder fehlenden Vorräten. Er zeigt auch an, wenn eine Maschine zuerst entleert, gewartet oder repariert werden muss. Maschinen im Einsatz oder auf dem Rückweg stehen nicht zur Auswahl. Ist alles Passende belegt, nennt die Warnung die Maschinen und den Grund." />
 		<text name="tc_help_allocating_7_title" text="Geschätzte Qualität" />
 		<text name="tc_help_allocating_7" text="Sind Team und Maschinen gewählt, zeigt „Geschätzte Qualität“ ungefähr, wie der Auftrag bei reibungslosem Ablauf bewertet würde und was am meisten bremst. Es zählt der schwächere Wert: das Können für die Arbeit oder die Erfahrung mit dieser Traktorgröße. Wer gut arbeitet, aber den Traktor kaum kennt, liefert also trotzdem schlechte Arbeit. Es ist nur ein Richtwert: Tagesglück, Festfahren oder eine Maschine in schlechterem Zustand als bekannt können ihn verschieben." />
 		<text name="tc_help_allocating_3_title" text="Einsatzbeginn" />
@@ -3349,13 +3364,13 @@
 		<text name="tc_help_leasing_6_title" text="Eigenes Land verpachten" />
 		<text name="tc_help_leasing_6" text="Du kannst eigenes Land an einen Landwirt verpachten, wenn nichts darauf gebaut ist. Wähle es auf der Karte im Spiel aus, dann Land verpachten, Laufzeit und Pacht. Landwirte aus der Nähe antworten im Posteingang. Wen du annimmst, der zahlt dir jeden Monat Pacht und bewirtschaftet das Land wie sein eigenes, also können dir die Aufträge dort angeboten werden. Verkaufen kannst du es so lange nicht, aber es zählt weiter für deinen Kreditrahmen. Ein vorzeitiges Ende kostet bis zu drei Monatspachten." />
 		<text name="tc_help_farmerYards_title" text="Bauernhöfe" />
-		<text name="tc_help_farmerYards_1" text="Hofanlagen ohne Spielereigentümer werden anhand der Gebäude als Bauernhöfe erkannt. Tagsüber hält sich der Landwirt auf seinem Hof auf. In ihren Ställen stehen Tiere, die du siehst, wenn du in der Nähe des Hofs bist (die Einstellung Tiere der NPC-Landwirte anzeigen schaltet sie aus). Ab und zu bittet dich ein Landwirt, zu verkaufen, was seine Tiere erzeugen: ein paar Paletten auf seinem Hof, die du mit deinem eigenen Flachbettanhänger zu einer Verkaufsstelle bringst." />
+		<text name="tc_help_farmerYards_1" text="Hofanlagen ohne Spielereigentümer werden anhand der Gebäude als Bauernhöfe erkannt. Tagsüber hält sich der Landwirt auf seinem Hof auf. In ihren Ställen stehen Tiere, die du siehst, wenn du in der Nähe des Hofs bist (die Einstellung Tiere der NPC-Landwirte anzeigen schaltet sie aus). Ab und zu bittet dich ein Landwirt, zu verkaufen, was seine Tiere erzeugen: ein paar Paletten auf seinem Hof, die du mit deinem eigenen Flachbettanhänger zu einer Verkaufsstelle bringst. Die Karte im Spiel zeigt auf dem Grundstück des Hofs den Namen des Landwirts mit der Grundstücksnummer." />
 		<text name="tc_help_farmerYards_2_title" text="Hof festlegen" />
 		<text name="tc_help_farmerYards_2" text="Host oder Admin können auf der Spielkarte ein Grundstück im Infofenster als Hof eines Landwirts kennzeichnen oder als Hof ausschließen. Mit der Hofmitten-Markierung aus dem Baumenü legst du die tatsächliche Hofmitte fest. Maschinenstellplätze mit frei wählbarer Größe bestimmen, wo Maschinen und Anhänger erscheinen. Ein freier, ausreichend großer Stellplatz hat Vorrang. Achte beim Platzieren auf die Zufahrt für Traktoren." />
 		<text name="tc_help_farmerYards_3_title" text="Hof ausstatten" />
 		<text name="tc_help_farmerYards_3" text="Aufenthaltsplätze und Sitze auf einem Bauernhof nutzt der dortige Landwirt. Nur Host oder Admin dürfen sie dort platzieren." />
 		<text name="tc_help_farmerYards_4_title" text="Mit einem Landwirt reden" />
-		<text name="tc_help_farmerYards_4" text="Geh zu einem Landwirt auf seinem Hof oder neben seiner Maschine und drücke die Aktivierungstaste, um mit ihm zu reden. Das erste Gespräch jeden Tag verbessert seine Meinung von dir ein wenig, aber Plaudern allein bringt ihn nur bis Gut: Darüber hinaus braucht es Arbeit. Er spricht eine seiner Maschinen oder einen Auftrag an, den er dir angeboten hat (sag Ja, um eine Gefälligkeit oder einen Hofauftrag gleich anzunehmen; für Feldarbeit und Pannen gibst du im Posteingang ein Angebot ab), und du kannst einmal am Tag fragen, ob es Arbeit gibt. Ein Landwirt, der mit dir zerstritten ist, hat dir nichts zu sagen." />
+		<text name="tc_help_farmerYards_4" text="Geh zu einem Landwirt auf seinem Hof oder neben seiner Maschine und drücke die Aktivierungstaste, um mit ihm zu reden. Das erste Gespräch jeden Tag verbessert seine Meinung von dir ein wenig, aber Plaudern allein bringt ihn nur bis Gut: Darüber hinaus braucht es Arbeit. Er spricht eine seiner Maschinen oder einen Auftrag an, den er dir angeboten hat (sag Ja, um eine Gefälligkeit oder einen Hofauftrag gleich anzunehmen; für Feldarbeit und Pannen gibst du im Posteingang ein Angebot ab), und du kannst einmal am Tag fragen, ob es Arbeit gibt. Ein Landwirt, der mit dir zerstritten ist, hat dir nichts zu sagen. Hat er eine überfällige Rechnung bei dir, kannst du ihn darauf ansprechen, auch wenn er mit dir zerstritten ist: Vielleicht zahlt er sofort, verspricht es für morgen oder wimmelt dich ab. Je besser er von dir denkt, desto besser stehen deine Chancen. Nach einer Rechnung kannst du einmal im Monat fragen, und erneutes Nachfragen kostet dich etwas von seiner guten Meinung." />
 		<text name="tc_help_farmerYards_5_title" text="Tore und Türen" />
 		<text name="tc_help_farmerYards_5" text="Tore und Türen auf einem Hof ohne Spielereigentümer kann jeder öffnen, damit du für einen Auftrag hineinkommst." />
 		<text name="tc_help_farmerMachines_title" text="Maschinen der Landwirte" />
@@ -3509,6 +3524,7 @@
 		<text name="tc_yardTalk_optionBye" text="Tschüss." />
 		<text name="tc_yardTalk_optionYes" text="Ja, das übernehme ich." />
 		<text name="tc_yardTalk_optionNotYet" text="Noch nicht." />
+		<text name="tc_yardTalk_optionInvoice" text="Wegen der überfälligen Rechnung ..." />
 		<text name="tc_yardTalk_staffHappy_1" text="Morgen, Chef! Bereit für alles, was ansteht." />
 		<text name="tc_yardTalk_staffHappy_2" text="Kann nicht klagen. Bester Job, den ich je hatte." />
 		<text name="tc_yardTalk_staffHappy_3" text="Alles bestens. Ein Wort, und ich bin weg." />
@@ -3587,6 +3603,17 @@
 		<text name="tc_yardTalk_noWork_3" text="Im Moment ist alles erledigt. Frag mich an einem anderen Tag." />
 		<text name="tc_yardTalk_asked_1" text="Das hast du mich vorhin schon gefragt. Immer noch nichts." />
 		<text name="tc_yardTalk_asked_2" text="Gleiche Antwort wie vorhin, fürchte ich." />
+		<text name="tc_yardTalk_invoicePaid_1" text="Ist das schon so lange her? Tut mir leid. Ich zahle sofort." />
+		<text name="tc_yardTalk_invoicePaid_2" text="Stimmt, das hab ich ganz vergessen. Ich zahle gleich." />
+		<text name="tc_yardTalk_invoiceTomorrow_1" text="Morgen hast du das Geld. Mein Wort drauf." />
+		<text name="tc_yardTalk_invoiceTomorrow_2" text="Ich kümmere mich drum. Morgen wirst du bezahlt." />
+		<text name="tc_yardTalk_invoiceFobOff_1" text="Es ist gerade knapp. Du kriegst es, wenn ich es habe." />
+		<text name="tc_yardTalk_invoiceFobOff_2" text="Ach ja? Ich zahle nichts, bevor ich das geprüft habe." />
+		<text name="tc_yardTalk_invoiceFobOff_3" text="Ach, tut mir leid. Aber im Moment kann ich nicht zahlen. Du musst dich noch gedulden." />
+		<text name="tc_yardTalk_invoiceFobOff_4" text="Jetzt nicht, ich hab viel zu tun. Das klären wir irgendwann." />
+		<text name="tc_yardTalk_invoiceAsked_1" text="Ich hab dir schon gesagt, wie es damit steht." />
+		<text name="tc_yardTalk_invoiceAsked_2" text="Du hast diesen Monat schon gefragt. Lass gut sein." />
+		<text name="tc_yardTalk_invoiceNone_1" text="Ich schulde dir gar nichts. Schau in deine Bücher." />
 		<text name="tc_yardTalk_noCompany_1" text="Arbeit? Gründe erst mal ein richtiges Unternehmen, bevor ich welche vergebe." />
 		<text name="tc_yardTalk_notYet_1" text="In Ordnung. Sag Bescheid." />
 		<text name="tc_yardTalk_notYet_2" text="Keine Eile. Denk drüber nach." />

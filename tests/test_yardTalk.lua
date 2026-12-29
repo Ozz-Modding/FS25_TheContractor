@@ -399,7 +399,7 @@ test("every line a conversation can say has its text", function()
         assertTrue(TCYardTalk.LINES[name] ~= nil, name)
     end
     for _, key in ipairs({ "prompt", "optionKeepItUp", "optionSeeYou", "optionAsk", "optionBye", "optionYes",
-        "optionNotYet", "optionLetGo", "optionLetGoYes", "optionLetGoNo" }) do
+        "optionNotYet", "optionInvoice", "optionLetGo", "optionLetGoYes", "optionLetGoNo" }) do
         assertTrue(world.texts["tc_yardTalk_" .. key] ~= nil, key)
     end
 end)
@@ -525,6 +525,47 @@ test("a fallen-out farmer is curt; one with nothing to raise offers Any work goi
     world.companies[1] = nil
     TCYardTalkWorld.talkToFarmer(FARMER_ID)
     assertEquals(#last(world).options, 0, "no company: nothing to ask")
+end)
+
+test("a farmer with an overdue invoice can be asked about it, fallen out or not", function()
+    local world = setupConversation()
+    TheContractorFinances = { CHASE_RESULT = { NOTHING_OWED = 1, ASKED = 2, PAID = 3, TOMORROW = 4, FOBBED_OFF = 5 } }
+    local RESULT = TheContractorFinances.CHASE_RESULT
+    local owed = { [FARMER_ID] = { {} }, [8] = { {} } }
+    local result = RESULT.PAID
+    world.tc.Finances = {
+        getOverdueInvoicesOf = function(_, farmId, personId) return farmId == 1 and owed[personId] or {} end,
+        chaseInvoices = function() return result end,
+    }
+    local expected = { [RESULT.PAID] = "invoicePaid", [RESULT.TOMORROW] = "invoiceTomorrow",
+        [RESULT.FOBBED_OFF] = "invoiceFobOff", [RESULT.ASKED] = "invoiceAsked", [RESULT.NOTHING_OWED] = "invoiceNone" }
+    for value, name in pairs(expected) do
+        result = value
+        TCYardTalkWorld.talkToFarmer(FARMER_ID)
+        assertEquals(#last(world).options, 3)
+        assertEquals(last(world).options[2], "tc_yardTalk_optionInvoice")
+        last(world).onAnswer(2)
+        assertEquals(world.requests[#world.requests].request, R.INVOICE)
+        assertEquals(last(world).text, TCYardTalk.getLineKey(name, 1))
+    end
+
+    -- Fallen out: the invoice and Goodbye only.
+    world.tc.Relationships:applyScore(1, 8, TheContractorRelationships.REFUSES_BELOW - 1)
+    TCYardTalkWorld.talkToFarmer(8)
+    assertEquals(last(world).options[1], "tc_yardTalk_optionInvoice")
+    assertEquals(#last(world).options, 2)
+    last(world).onAnswer(1)
+    assertEquals(world.requests[#world.requests].request, R.INVOICE)
+    local requests, finished = #world.requests, world.finished
+    TCYardTalkWorld.talkToFarmer(8)
+    last(world).onAnswer(2)
+    assertEquals(#world.requests, requests, "Goodbye asks nothing")
+    assertEquals(world.finished, finished + 1)
+
+    -- Nothing owed: not offered.
+    owed = {}
+    TCYardTalkWorld.talkToFarmer(FARMER_ID)
+    assertEquals(#last(world).options, 2)
 end)
 
 test("a farmer raises their favour (Yes takes it on) or their breakdown (priced in the Inbox), never a field offer", function()

@@ -17,6 +17,8 @@
 		<text name="tc_toolTip_nameStyle" text="Var människors namn kommer ifrån: personal, kandidater, bönder och alla andra. Europeisk mix och Blandad väljer en egen stil för varje person. De som redan har ett namn behåller det, om du inte ger alla nya namn nedan." />
 		<text name="tc_toolTip_adsWorkshopMargin" text="Din vanliga marginal på reparationer och service med Advanced Damage System i dina reparationszoner, utöver arbetet för den billigaste lagningen. Med delarna till självkostnadspris och en fast leveransavgift för varje blir det marknadspriset, som dina offerter utgår från." />
 		<text name="tc_toolTip_adsFieldMargin" text="Din vanliga marginal på haverier med Advanced Damage System ute på fältet, utöver arbetet för den billigaste lagningen. Med delarna till självkostnadspris och en fast leveransavgift för varje blir det marknadspriset, som dina offerter utgår från." />
+		<text name="tc_setting_farmerAcres" text="Genomsnittlig mark per bonde" />
+		<text name="tc_toolTip_farmerAcres" text="Hur mycket åkermark varje bonde har i genomsnitt. Mer mark var betyder färre bönder, vilket passar mycket stora kartor. Det används när bönderna skapas: har ditt spel redan bönder, byt ut dem nedan när du har ändrat det." />
 		<text name="tc_setting_farmerRetirements" text="Bondepensioneringar" />
 		<text name="tc_toolTip_farmerRetirements" text="På: då och då går en bonde i pension och en ny person tar över deras gård, med dess mark, gårdsplan, maskiner och dina lediga jobb, till halva din relation med den gamla bonden. Bönder som du har bytt namn på eller redigerat kan också gå i pension och ersättas för gott. Av: bönder går aldrig i pension på egen hand." />
 		<text name="tc_setting_farmersWorkFields" text="Bönder arbetar på sina fält" />
@@ -327,6 +329,12 @@
 		<text name="tc_nameReroll_button" text="Ge nya namn" />
 		<text name="tc_nameReroll_confirm" text="Ge alla ett nytt namn? Stil: %s. Din personal, kandidater, inhyrd personal, bönder och den lokala tjänstemannen får alla nya namn, även de du själv har döpt. Bara namnen ändras. Det går inte att ångra." />
 		<text name="tc_nameReroll_done" text="Alla har fått ett nytt namn." />
+		<text name="tc_farmerReroll_title" text="Nya bönder" />
+		<text name="tc_farmerReroll_button" text="Byt ut" />
+		<text name="tc_farmerReroll_confirm" text="Byta ut alla bönder och fördela marken på nytt? Du skulle ha ungefär %d bönder i stället för %d. Deras utseende, maskiner och din relation till dem försvinner, även för dem du har redigerat. Erbjudanden om en bondes egen maskin eller gårdsplan dras tillbaka, avtal om balleveranser upphör och lånade maskiner lämnas tillbaka. Dina andra jobb och dina arrenden går över till de nya bönderna. Det går inte att ångra." />
+		<text name="tc_farmerReroll_done" text="Marken har fördelats mellan %d nya bönder." />
+		<text name="tc_farmerReroll_problem_job" text="Du kan inte byta ut bönderna medan ett jobb pågår på en bondes gårdsplan eller med en bondes maskin. Slutför det först (i flerspelarläge kan det vara en annan gårds)." />
+		<text name="tc_farmerReroll_problem_event" text="Du kan inte byta ut bönderna medan ett evenemang är uppställt. Försök igen när det är över." />
 		<text name="tc_moneyType_companyCreation" text="Företagsbildning" />
 		<text name="finance_tcCompanyCreation" text="Företagsbildning" />
 		<text name="tc_moneyType_importMoving" text="Flyttkostnader" />
@@ -2217,7 +2225,14 @@
 		<text name="tc_allocation_selectWarning" text="Att välja: %s." />
 		<text name="tc_allocation_pickWho" text="Välj vem som gör jobbet: du själv eller en arbetare." />
 		<text name="tc_allocation_notOwnedWarning" text="Kan inte allokera - du äger inte: %s." />
-		<text name="tc_allocation_busyWarning" text="Kan inte allokera - upptagen med ett annat jobb eller i nedkylningsfas: %s." />
+		<text name="tc_allocation_busyWarning" text="Kan inte allokera - upptaget just nu: %s." />
+		<text name="tc_allocation_busy_driver" text="körs av %s" />
+		<text name="tc_allocation_busy_driverUnknown" text="körs just nu" />
+		<text name="tc_allocation_busy_job" text="på ett jobb: %s" />
+		<text name="tc_allocation_busy_cooldown" text="på väg tillbaka från ett jobb" />
+		<text name="tc_allocation_busy_stolen" text="stulen" />
+		<text name="tc_allocation_busy_lent" text="utlånad till en lantbrukare" />
+		<text name="tc_allocation_busy_tipped" text="vid en vält släpvagn" />
 		<text name="tc_equipment_missing_cutter" text="ett skärbord eller en skördare som kan skörda %s" />
 		<text name="tc_equipment_missing_cutterMismatch" text="ett skärbord för %s som passar skördaren" />
 		<text name="tc_equipment_missing_extraCutter" text="bara ett skärbord (avmarkera de andra)" />
@@ -3049,7 +3064,7 @@
 		<text name="tc_help_settings_2_title" text="Företag" />
 		<text name="tc_help_settings_2" text="Jobblön skalar vad nya erbjudanden betalar (100 % är 80 % av grundspelets kontraktslön); företagskostnader som försäkring, utbildning, skadeanspråk och böter skalas med det, men personallön gör det inte. Sena/obetalda fakturor slår på eller av kunder som betalar sent. Slumpmässiga händelser kan vara Normal, Sällsynt eller Av. Fältarbete utfört på anger hur mycket av ett fält ett jobb måste täcka för att räknas som avslutat (98 % som standard, som grundspelskontrakt)." />
 		<text name="tc_help_settings_3_title" text="Personer" />
-		<text name="tc_help_settings_3" text="Namnstilen bestämmer var människors namn kommer ifrån. Lokalt jordbruk anger hur många kandidater som har kört stora traktorer: Storskalig åkerbruk passar stora nordamerikanska kartor, där du behöver dem som mest (de begär mer lön). Det avgör också hur stora böndernas egna traktorer är, och de som kommer in för reparation. Bondepensioneringar (avstängda som standard) låter bönder gå i pension och lämna över sina gårdar. Bemanningslön anger vad en bemanningsanställd från agenturen kostar, som en multipel av marknadspriset för deras färdigheter (1,5x som standard). Med Advanced Damage System finns det också dina vanliga reparationsmarginaler för reparationszoner och fälthaverier." />
+		<text name="tc_help_settings_3" text="Namnstilen bestämmer var människors namn kommer ifrån. Lokalt jordbruk anger hur många kandidater som har kört stora traktorer: Storskalig åkerbruk passar stora nordamerikanska kartor, där du behöver dem som mest (de begär mer lön). Det avgör också hur stora böndernas egna traktorer är, och de som kommer in för reparation. Bondepensioneringar (avstängda som standard) låter bönder gå i pension och lämna över sina gårdar. Bemanningslön anger vad en bemanningsanställd från agenturen kostar, som en multipel av marknadspriset för deras färdigheter (1,5x som standard). Med Advanced Damage System finns det också dina vanliga reparationsmarginaler för reparationszoner och fälthaverier. Genomsnittlig mark per bonde anger hur mycket mark var och en har: höj den på en mycket stor karta för att få färre bönder och använd sedan Nya bönder, precis under, för att byta ut dem och fördela marken på nytt." />
 		<text name="tc_help_settings_4_title" text="Bara för dig" />
 		<text name="tc_help_settings_4" text="Visa parkeringsplatser och jobbförloppsindikatorer är dina egna preferenser och delas inte. Höger Ctrl+P visar eller döljer parkeringsplatsmarkeringarna när som helst. Färg på kartcirklar bestämmer färgen på dina jobbs cirklar på kartan." />
 		<text name="tc_help_settings_5_title" text="Konsol" />
@@ -3088,7 +3103,7 @@
 		<text name="tc_help_allocating_title" text="Tilldela en arbetsstyrka" />
 		<text name="tc_help_allocating_1" text="För att få ett jobb gjort, markera det på fliken Jobb och välj Allokera. Välj en arbetare (eller Gör det själv) och de maskiner som ska tas: en traktor och redskap, en skördare och skärbord, och för skörd och transport en transporttraktor och släpvagn, eller istället en lastbil med eget flak som tar grödan. En slamtank följer med droppbalken eller injektorn som den sprider genom: plocka upp tanken så kommer den som är kopplad till den också. På samma sätt följer en såmaskin som monteras på en rotorharv med sin harv: plocka upp endera så kommer den andra också." />
 		<text name="tc_help_allocating_2_title" text="Varningar" />
-		<text name="tc_help_allocating_2" text="Dialogrutan varnar dig för allt som är fel: en arbetare som saknar den kompetens som jobbet kräver (förvänta dig lägre kvalitet och extra slitage), inget certifikat, saknade förnödenheter, en maskin som behöver tömmas, få service eller repareras först. Maskiner som är upptagna, i bruk eller fortfarande är på väg tillbaka kan inte hämtas." />
+		<text name="tc_help_allocating_2" text="Dialogrutan varnar dig för allt som är fel: en arbetare som saknar den kompetens som jobbet kräver (förvänta dig lägre kvalitet och extra slitage), inget certifikat, saknade förnödenheter, en maskin som behöver tömmas, få service eller repareras först. Maskiner som är upptagna, i bruk eller fortfarande är på väg tillbaka kan inte hämtas. Om allt som passar är upptaget anger varningen maskinerna och orsaken." />
 		<text name="tc_help_allocating_7_title" text="Uppskattad kvalitet" />
 		<text name="tc_help_allocating_7" text="När arbetslag och maskiner är valda visar Uppskattad kvalitet ungefär vad jobbet skulle få om allt går smidigt, och vad som drar ner det mest. Det svagaste värdet räknas: kompetensen för arbetet eller erfarenheten av den traktorstorleken. En skicklig arbetare på en traktor de knappt känner gör alltså ändå ett dåligt jobb. Det är bara en vägledning: tur på dagen, att köra fast eller en maskin i sämre skick än du vet kan ändra det." />
 		<text name="tc_help_allocating_3_title" text="Iväg ger de sig av" />
@@ -3349,13 +3364,13 @@
 		<text name="tc_help_leasing_6_title" text="Arrendera ut din egen mark" />
 		<text name="tc_help_leasing_6" text="Du kan arrendera ut mark du äger till en bonde, om inget är byggt på den. Välj den på kartan i spelet, välj Arrendera ut marken och sedan löptid och arrende. Bönder i närheten svarar i din inkorg. Den du säger ja till betalar dig varje månad och brukar marken som sin egen, så jobben där kan erbjudas dig. Du kan inte sälja den under tiden, men den räknas fortfarande för hur mycket du kan låna. Att avsluta i förtid kostar upp till tre månaders arrende." />
 		<text name="tc_help_farmerYards_title" text="Bondgårdar" />
-		<text name="tc_help_farmerYards_1" text="Gårdar på kartan som ingen spelare äger är bondgårdar, utarbetade från deras byggnader. I dagsljus står en bonde omkring på sin gård. Deras stallar har djur, som du ser när du är nära gården (inställningen Visa NPC-böndernas djur stänger av dem). Då och då ber en bonde dig sälja det hans djur ger: några pallar på gården som du kör till ett försäljningsställe på din egen flakvagn." />
+		<text name="tc_help_farmerYards_1" text="Gårdar på kartan som ingen spelare äger är bondgårdar, utarbetade från deras byggnader. I dagsljus står en bonde omkring på sin gård. Deras stallar har djur, som du ser när du är nära gården (inställningen Visa NPC-böndernas djur stänger av dem). Då och då ber en bonde dig sälja det hans djur ger: några pallar på gården som du kör till ett försäljningsställe på din egen flakvagn. Kartan i spelet visar bondens namn på gårdens mark, tillsammans med dess nummer." />
 		<text name="tc_help_farmerYards_2_title" text="Ange en gård" />
 		<text name="tc_help_farmerYards_2" text="Värden eller en administratör kan markera en jordbruksmark som en bondegård, eller utesluta en, från dess ruta på spelkartan. En Gårdscentrummarkör (konstruktionsmeny) anger var gårdens mittpunkt verkligen är. Maskinplatser på gården (storleken ändras genom att flytta sidorna) markerar var bondens maskiner och släpvagnar ska tas ut: en maskin ska placeras i en ledig plats innan den får plats någon annanstans, så placera dem där du kan ta en traktor." />
 		<text name="tc_help_farmerYards_3_title" text="Klädsel" />
 		<text name="tc_help_farmerYards_3" text="Ståplatser och sittplatser placerade på en bondes gård är för den bonden (endast värd eller administratör)." />
 		<text name="tc_help_farmerYards_4_title" text="Prata med en bonde" />
-		<text name="tc_help_farmerYards_4" text="Gå fram till en bonde på hans gård, eller som väntar vid sin maskin, och tryck på aktiveringsknappen för att prata. Dagens första pratstund förbättrar hans syn på dig lite, men bara prat tar honom högst till Bra: därefter krävs det arbete. Han tar upp en av sina maskiner eller ett jobb han har erbjudit dig (svara ja för att ta en tjänst eller ett gårdsjobb direkt; för fältarbete och haverier lämnar du offert i inkorgen), och du kan fråga om det finns något arbete, en gång om dagen. En bonde som blivit osams med dig har inget att säga." />
+		<text name="tc_help_farmerYards_4" text="Gå fram till en bonde på hans gård, eller som väntar vid sin maskin, och tryck på aktiveringsknappen för att prata. Dagens första pratstund förbättrar hans syn på dig lite, men bara prat tar honom högst till Bra: därefter krävs det arbete. Han tar upp en av sina maskiner eller ett jobb han har erbjudit dig (svara ja för att ta en tjänst eller ett gårdsjobb direkt; för fältarbete och haverier lämnar du offert i inkorgen), och du kan fråga om det finns något arbete, en gång om dagen. En bonde som blivit osams med dig har inget att säga. Har han en försenad faktura till dig kan du ta upp den, även om han blivit osams med dig: han kanske betalar på stället, lovar pengarna till i morgon eller avspisar dig. Ju bättre han tycker om dig, desto bättre är dina chanser. Du kan fråga om en faktura en gång i månaden, och att fråga igen kostar dig lite av hans goda åsikt om dig." />
 		<text name="tc_help_farmerYards_5_title" text="Grindar och dörrar" />
 		<text name="tc_help_farmerYards_5" text="Grindar och dörrar på en gård som ingen spelare äger kan öppnas av alla, så att du kan komma in och utföra ett jobb." />
 		<text name="tc_help_farmerMachines_title" text="Bondens maskiner" />
@@ -3509,6 +3524,7 @@
 		<text name="tc_yardTalk_optionBye" text="Hej då." />
 		<text name="tc_yardTalk_optionYes" text="Ja, jag tar det." />
 		<text name="tc_yardTalk_optionNotYet" text="Inte än." />
+		<text name="tc_yardTalk_optionInvoice" text="Angående den försenade fakturan..." />
 		<text name="tc_yardTalk_staffHappy_1" text="Morrn, chefen! Redo för vad som helst." />
 		<text name="tc_yardTalk_staffHappy_2" text="Kan inte klaga. Bästa jobbet jag haft." />
 		<text name="tc_yardTalk_staffHappy_3" text="Allt bra här. Säg bara till så åker jag." />
@@ -3587,6 +3603,17 @@
 		<text name="tc_yardTalk_noWork_3" text="Allt är under kontroll just nu. Fråga en annan dag." />
 		<text name="tc_yardTalk_asked_1" text="Du frågade mig det tidigare. Fortfarande inget." />
 		<text name="tc_yardTalk_asked_2" text="Samma svar som förut, är jag rädd." />
+		<text name="tc_yardTalk_invoicePaid_1" text="Är den så sen? Förlåt. Jag betalar direkt." />
+		<text name="tc_yardTalk_invoicePaid_2" text="Du har rätt, jag glömde bort det. Jag betalar nu." />
+		<text name="tc_yardTalk_invoiceTomorrow_1" text="Du får pengarna i morgon. Du har mitt ord." />
+		<text name="tc_yardTalk_invoiceTomorrow_2" text="Överlåt det till mig. Du får betalt i morgon." />
+		<text name="tc_yardTalk_invoiceFobOff_1" text="Det är lite knapert just nu. Du får dem när jag har dem." />
+		<text name="tc_yardTalk_invoiceFobOff_2" text="Är den? Jag betalar inget förrän jag har kollat upp det." />
+		<text name="tc_yardTalk_invoiceFobOff_3" text="Åh, förlåt för det. Men jag kan inte betala dig just nu. Du får ha tålamod." />
+		<text name="tc_yardTalk_invoiceFobOff_4" text="Inte nu, jag har mycket att göra. Vi löser det någon gång." />
+		<text name="tc_yardTalk_invoiceAsked_1" text="Jag har redan sagt hur det ligger till med den." />
+		<text name="tc_yardTalk_invoiceAsked_2" text="Du har redan frågat den här månaden. Låt det vara." />
+		<text name="tc_yardTalk_invoiceNone_1" text="Jag är inte skyldig dig något. Kolla din bokföring." />
 		<text name="tc_yardTalk_noCompany_1" text="Arbete? Starta ett riktigt företag först innan jag lämnar ut något." />
 		<text name="tc_yardTalk_notYet_1" text="Okej. Säg till." />
 		<text name="tc_yardTalk_notYet_2" text="Ingen brådska. Fundera på det." />

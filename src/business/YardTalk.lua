@@ -121,6 +121,8 @@ function TheContractorYardTalk:handleRequest(farmId, request, personId, extra)
         return self:accept(farmId, personId, extra.jobId, extra.playerName)
     elseif request == REQUEST.RELEASE then
         return self:release(farmId, personId), 0
+    elseif request == REQUEST.INVOICE then
+        return self:askAboutInvoices(farmId, personId), 0
     end
     return ANSWER.NOT_HERE, 0
 end
@@ -218,6 +220,24 @@ function TheContractorYardTalk:ask(farmId, personId)
         return ANSWER.NO_WORK, 0
     end
     return ANSWER.OFFER, job.id
+end
+
+-- 270: "about that overdue invoice", even to a farmer who's fallen out. The
+-- decision and the once a month are the invoices' (Finances:chaseInvoices).
+function TheContractorYardTalk:askAboutInvoices(farmId, personId)
+    local tc = getTC()
+    if tc.Farmers == nil or tc.Farmers:getPerson(personId) == nil or tc.Finances == nil then
+        return ANSWER.NOT_HERE
+    end
+    local RESULT = TheContractorFinances.CHASE_RESULT
+    local answers = {
+        [RESULT.NOTHING_OWED] = ANSWER.NOTHING_OWED,
+        [RESULT.ASKED] = ANSWER.CHASED,
+        [RESULT.PAID] = ANSWER.PAID,
+        [RESULT.TOMORROW] = ANSWER.PAYS_TOMORROW,
+        [RESULT.FOBBED_OFF] = ANSWER.FOBBED_OFF,
+    }
+    return answers[tc.Finances:chaseInvoices(farmId, personId)]
 end
 
 -- Whether a job's an offer still open to answer.

@@ -17,6 +17,8 @@
 		<text name="tc_toolTip_nameStyle" text="Waar de namen van mensen vandaan komen: personeel, sollicitanten, boeren en alle anderen. Europese mix en Gemengd kiezen een andere stijl voor elke persoon. Mensen die al een naam hebben, behouden die, tenzij je hieronder nieuwe namen geeft." />
 		<text name="tc_toolTip_adsWorkshopMargin" text="Uw gebruikelijke marge op reparaties en onderhoud met Advanced Damage System in uw reparatiezones, bovenop de arbeid van de goedkoopste reparatie. Met de onderdelen tegen kostprijs en vaste bezorgkosten per onderdeel vormt die de marktprijs, waar uw offertes van uitgaan." />
 		<text name="tc_toolTip_adsFieldMargin" text="Uw gebruikelijke marge op pech met Advanced Damage System buiten op het veld, bovenop de arbeid van de goedkoopste reparatie. Met de onderdelen tegen kostprijs en vaste bezorgkosten per onderdeel vormt die de marktprijs, waar uw offertes van uitgaan." />
+		<text name="tc_setting_farmerAcres" text="Gemiddeld land per boer" />
+		<text name="tc_toolTip_farmerAcres" text="Hoeveel akkerland elke boer gemiddeld heeft. Meer land per boer betekent minder boeren, wat past bij zeer grote kaarten. Het wordt gebruikt als de boeren worden gemaakt: heeft je spel ze al, vervang ze dan hieronder nadat je dit hebt gewijzigd." />
 		<text name="tc_setting_farmerRetirements" text="Pensioen van boeren" />
 		<text name="tc_toolTip_farmerRetirements" text="Aan: zo nu en dan gaat een boer met pensioen en neemt een nieuwe persoon zijn boerderij over, inclusief land, erf, machines en uw openstaande opdrachten, tegen de helft van uw relatie met de oude boer. Boeren die u hernoemd of bewerkt heeft, kunnen ook met pensioen gaan en worden definitief vervangen. Uit: boeren gaan nooit uit zichzelf met pensioen." />
 		<text name="tc_setting_farmersWorkFields" text="Boeren bewerken hun velden" />
@@ -327,6 +329,12 @@
 		<text name="tc_nameReroll_button" text="Namen geven" />
 		<text name="tc_nameReroll_confirm" text="Iedereen een nieuwe naam geven? Stijl: %s. Je personeel, sollicitanten, uitzendkrachten, boeren en de lokale ambtenaar krijgen allemaal een nieuwe naam, ook wie je zelf een naam hebt gegeven. Alleen de namen veranderen. Dit kan niet ongedaan worden gemaakt." />
 		<text name="tc_nameReroll_done" text="Iedereen heeft een nieuwe naam." />
+		<text name="tc_farmerReroll_title" text="Nieuwe boeren" />
+		<text name="tc_farmerReroll_button" text="Vervangen" />
+		<text name="tc_farmerReroll_confirm" text="Alle boeren vervangen en het land opnieuw verdelen? Je zou ongeveer %d boeren hebben in plaats van %d. Hun uiterlijk, machines en je relaties met hen verdwijnen, ook van boeren die je hebt bewerkt. Aanbiedingen over de machine of het erf van een boer worden ingetrokken, leveringsafspraken voor balen eindigen en geleende machines gaan terug. Je andere opdrachten en je pachtovereenkomsten gaan over op de nieuwe boeren. Dit kan niet ongedaan worden gemaakt." />
+		<text name="tc_farmerReroll_done" text="Het land is verdeeld onder %d nieuwe boeren." />
+		<text name="tc_farmerReroll_problem_job" text="Je kunt de boeren niet vervangen zolang er een opdracht loopt op het erf of met een machine van een boer. Rond die eerst af (in multiplayer kan het die van een ander bedrijf zijn)." />
+		<text name="tc_farmerReroll_problem_event" text="Je kunt de boeren niet vervangen zolang er een evenement is opgebouwd. Probeer het opnieuw als het voorbij is." />
 		<text name="tc_moneyType_companyCreation" text="Bedrijfsoprichting" />
 		<text name="finance_tcCompanyCreation" text="Bedrijfsoprichting" />
 		<text name="tc_moneyType_importMoving" text="Verhuiskosten" />
@@ -2217,7 +2225,14 @@
 		<text name="tc_allocation_selectWarning" text="Nog te selecteren: %s." />
 		<text name="tc_allocation_pickWho" text="Kies wie de taak doet: jijzelf of een werknemer." />
 		<text name="tc_allocation_notOwnedWarning" text="Kan niet toewijzen - u bent geen eigenaar: %s." />
-		<text name="tc_allocation_busyWarning" text="Kan niet toewijzen - bezig met een andere taak of in afkoelperiode: %s." />
+		<text name="tc_allocation_busyWarning" text="Kan niet toewijzen - nu bezet: %s." />
+		<text name="tc_allocation_busy_driver" text="bestuurd door %s" />
+		<text name="tc_allocation_busy_driverUnknown" text="wordt bestuurd" />
+		<text name="tc_allocation_busy_job" text="op een klus: %s" />
+		<text name="tc_allocation_busy_cooldown" text="op de terugweg van een klus" />
+		<text name="tc_allocation_busy_stolen" text="gestolen" />
+		<text name="tc_allocation_busy_lent" text="uitgeleend aan een boer" />
+		<text name="tc_allocation_busy_tipped" text="bij een gekantelde aanhanger" />
 		<text name="tc_equipment_missing_cutter" text="een maaidorser die %s kan oogsten" />
 		<text name="tc_equipment_missing_cutterMismatch" text="een maaidorser voor %s die op de maaidorser past" />
 		<text name="tc_equipment_missing_extraCutter" text="slechts één maaidorser (de andere deselecteren)" />
@@ -3049,7 +3064,7 @@
 		<text name="tc_help_settings_2_title" text="Bedrijf" />
 		<text name="tc_help_settings_2" text="Het salaris per baan bepaalt hoeveel nieuwe aanbiedingen betalen (100% is 80% van het contractloon in het basisspel); bedrijfskosten zoals verzekeringen, trainingen, claims en boetes schalen mee, maar het personeelssalaris niet. Te late/onbetaalde facturen schakelt klanten die te laat betalen in of uit. Willekeurige gebeurtenissen kunnen Normaal, Zeldzaam of Uit zijn. Veldwerk bepaalt hoeveel van een veld een klus moet bewerken om als voltooid te tellen (standaard 98%, net als in de contracten van het basisspel)." />
 		<text name="tc_help_settings_3_title" text="Mensen" />
-		<text name="tc_help_settings_3" text="De naamstijl bepaalt waar de namen van mensen vandaan komen. Lokale landbouw bepaalt hoeveel kandidaten grote tractoren hebben bestuurd: grootschalige akkerbouw past bij grote kaarten in Noord-Amerikaanse stijl, waar je ze het meest nodig hebt (ze vragen meer loon). Het bepaalt ook hoe groot de tractoren van boeren zijn en die voor reparatie komen. Pensioenregeling voor boeren (standaard uitgeschakeld) stelt boeren in staat met pensioen te gaan en hun boerderij over te dragen. De loonregeling voor uitzendkrachten bepaalt wat een uitzendkracht van het uitzendbureau kost, als een veelvoud van het marktconform tarief voor hun vaardigheden (standaard 1,5x). Met het geavanceerde schadesysteem zijn er ook de gebruikelijke reparatiemarges voor reparatiezones en veldstoringen." />
+		<text name="tc_help_settings_3" text="De naamstijl bepaalt waar de namen van mensen vandaan komen. Lokale landbouw bepaalt hoeveel kandidaten grote tractoren hebben bestuurd: grootschalige akkerbouw past bij grote kaarten in Noord-Amerikaanse stijl, waar je ze het meest nodig hebt (ze vragen meer loon). Het bepaalt ook hoe groot de tractoren van boeren zijn en die voor reparatie komen. Pensioenregeling voor boeren (standaard uitgeschakeld) stelt boeren in staat met pensioen te gaan en hun boerderij over te dragen. De loonregeling voor uitzendkrachten bepaalt wat een uitzendkracht van het uitzendbureau kost, als een veelvoud van het marktconform tarief voor hun vaardigheden (standaard 1,5x). Met het geavanceerde schadesysteem zijn er ook de gebruikelijke reparatiemarges voor reparatiezones en veldstoringen. Gemiddeld land per boer bepaalt hoeveel land elke boer heeft: verhoog het op een zeer grote kaart voor minder boeren en gebruik daarna Nieuwe boeren, er direct onder, om ze te vervangen en het land opnieuw te verdelen." />
 		<text name="tc_help_settings_4_title" text="Speciaal voor jou" />
 		<text name="tc_help_settings_4" text="Het weergeven van parkeerplaatsen en voortgangsbalken voor taken is een persoonlijke voorkeur en wordt niet gedeeld. Met Ctrl+P kun je de parkeerplaatsmarkeringen op elk moment weergeven of verbergen. Kleur kaartcirkels bepaalt de kleur van de cirkels van je opdrachten op de kaart." />
 		<text name="tc_help_settings_5_title" text="Console" />
@@ -3088,7 +3103,7 @@
 		<text name="tc_help_allocating_title" text="Een team toewijzen" />
 		<text name="tc_help_allocating_1" text="Om een taak te laten uitvoeren, selecteer je deze op het tabblad Taken en kies je Toewijzen. Kies een werknemer (of Doe het zelf) en de machines die je wilt gebruiken: een tractor met werktuig, een oogstmachine met maaidorser, en voor oogsten en transport een transporttrekker met aanhanger, of een vrachtwagen met eigen laadbak die het gewas vervoert. Een mesttank hoort bij de sproeibalk of injector waarmee deze wordt verspreid: selecteer de tank en de eraan gekoppelde tank hoort er ook bij. Evenzo hoort een zaaimachine die op een rotorkopeg wordt gemonteerd bij de rotorkopeg: selecteer er een en de andere hoort er ook bij." />
 		<text name="tc_help_allocating_2_title" text="Waarschuwingen" />
-		<text name="tc_help_allocating_2" text="Het dialoogvenster waarschuwt je voor alles wat mis is: een werknemer die niet over de vereiste vaardigheden beschikt (verwacht een lagere kwaliteit en extra slijtage), geen certificaat, ontbrekende voorraden, een machine die eerst geleegd, onderhouden of gerepareerd moet worden. Machines die bezet zijn, in gebruik zijn of nog onderweg terug zijn, kunnen niet worden opgepakt." />
+		<text name="tc_help_allocating_2" text="Het dialoogvenster waarschuwt je voor alles wat mis is: een werknemer die niet over de vereiste vaardigheden beschikt (verwacht een lagere kwaliteit en extra slijtage), geen certificaat, ontbrekende voorraden, een machine die eerst geleegd, onderhouden of gerepareerd moet worden. Machines die bezet zijn, in gebruik zijn of nog onderweg terug zijn, kunnen niet worden opgepakt. Als alles wat geschikt is bezet is, noemt de waarschuwing de machines en de reden." />
 		<text name="tc_help_allocating_7_title" text="Geschatte kwaliteit" />
 		<text name="tc_help_allocating_7" text="Zodra de ploeg en machines gekozen zijn, toont Geschatte kwaliteit ongeveer wat de klus zou scoren als alles soepel verloopt, en wat de score het meest drukt. De laagste waarde telt: de vaardigheid voor het werk of de ervaring met dat formaat tractor. Een vakman op een tractor die hij of zij nauwelijks kent, levert dus toch slecht werk. Het is maar een richtlijn: geluk op de dag zelf, vastlopen of een machine in slechtere staat dan je weet kan het veranderen." />
 		<text name="tc_help_allocating_3_title" text="Aan de slag" />
@@ -3349,13 +3364,13 @@
 		<text name="tc_help_leasing_6_title" text="Je eigen land verpachten" />
 		<text name="tc_help_leasing_6" text="Je kunt eigen land aan een boer verpachten als er niets op gebouwd is. Kies het op de kaart in het spel, dan Land verpachten, de looptijd en de pacht. Boeren in de buurt reageren in je inbox. Wie je accepteert, betaalt je elke maand en bewerkt het land als eigen land, dus de klussen daar kunnen jou worden aangeboden. Je kunt het zolang niet verkopen, maar het telt nog mee voor hoeveel je kunt lenen. Eerder stoppen kost tot drie maanden pacht." />
 		<text name="tc_help_farmerYards_title" text="Boerenerven" />
-		<text name="tc_help_farmerYards_1" text="Boerderijen op de kaart die geen enkele speler bezit, zijn boerenerven, afgebakend vanuit hun gebouwen. Overdag staat een boer in zijn erf. Hun stallen hebben dieren, die je ziet als je bij het erf bent (de instelling Dieren van NPC-boeren tonen zet ze uit). Af en toe vraagt een boer je te verkopen wat zijn dieren opbrengen: een paar pallets op zijn erf, die je op je eigen platte wagen naar een verkooppunt brengt." />
+		<text name="tc_help_farmerYards_1" text="Boerderijen op de kaart die geen enkele speler bezit, zijn boerenerven, afgebakend vanuit hun gebouwen. Overdag staat een boer in zijn erf. Hun stallen hebben dieren, die je ziet als je bij het erf bent (de instelling Dieren van NPC-boeren tonen zet ze uit). Af en toe vraagt een boer je te verkopen wat zijn dieren opbrengen: een paar pallets op zijn erf, die je op je eigen platte wagen naar een verkooppunt brengt. De kaart in het spel toont de naam van de boer op het perceel van zijn erf, met het nummer." />
 		<text name="tc_help_farmerYards_2_title" text="Een erf instellen" />
 		<text name="tc_help_farmerYards_2" text="De host of een beheerder kan een stuk landbouwgrond markeren als erf van een boer, of juist uitsluiten, door het vakje op de in-game kaart aan te geven. Een markering voor het midden van het erf (bouwmenu) geeft aan waar het midden van het erf zich daadwerkelijk bevindt. De machinevakken op het erf (grootte aan te passen via de zijden) geven aan waar de machines en aanhangers van de boer moeten worden uitgezet: een machine gaat eerst in een vrij vak waar hij in past, dus plaats ze waar je met een tractor kunt komen." />
 		<text name="tc_help_farmerYards_3_title" text="Aankleding" />
 		<text name="tc_help_farmerYards_3" text="Staanden en zitplaatsen op het erf van een boer zijn alleen voor die boer (host of beheerder)." />
 		<text name="tc_help_farmerYards_4_title" text="Praten met een boer" />
-		<text name="tc_help_farmerYards_4" text="Loop naar een boer op zijn erf, of die bij zijn machine wacht, en druk op de activeringsknop om te praten. Het eerste gesprek van elke dag verbetert zijn mening over jou een beetje, maar met kletsen alleen kom je niet verder dan Goed: daarboven kost het werk. Hij begint over een machine van hem of een klus die hij je heeft aangeboden (zeg ja om een gunst of erfklus meteen aan te nemen; voor veldwerk en pech geef je een offerte via de inbox), en je kunt één keer per dag vragen of er werk is. Een boer die ruzie met je heeft, heeft je niets te zeggen." />
+		<text name="tc_help_farmerYards_4" text="Loop naar een boer op zijn erf, of die bij zijn machine wacht, en druk op de activeringsknop om te praten. Het eerste gesprek van elke dag verbetert zijn mening over jou een beetje, maar met kletsen alleen kom je niet verder dan Goed: daarboven kost het werk. Hij begint over een machine van hem of een klus die hij je heeft aangeboden (zeg ja om een gunst of erfklus meteen aan te nemen; voor veldwerk en pech geef je een offerte via de inbox), en je kunt één keer per dag vragen of er werk is. Een boer die ruzie met je heeft, heeft je niets te zeggen. Heeft hij nog een achterstallige factuur bij je, dan kun je erover beginnen, ook als hij ruzie met je heeft: misschien betaalt hij meteen, belooft hij het voor morgen of scheept hij je af. Hoe beter hij over je denkt, hoe groter je kans. Je kunt één keer per maand naar een factuur vragen, en opnieuw vragen kost je iets van zijn goede mening over je." />
 		<text name="tc_help_farmerYards_5_title" text="Poorten en deuren" />
 		<text name="tc_help_farmerYards_5" text="Poorten en deuren op een boerderij die van geen enkele speler is, kan iedereen openen, zodat je naar binnen kunt om een klus te doen." />
 		<text name="tc_help_farmerMachines_title" text="Machines van de boer" />
@@ -3509,6 +3524,7 @@
 		<text name="tc_yardTalk_optionBye" text="Tot ziens." />
 		<text name="tc_yardTalk_optionYes" text="Ja, ik neem het aan." />
 		<text name="tc_yardTalk_optionNotYet" text="Nog niet." />
+		<text name="tc_yardTalk_optionInvoice" text="Over die achterstallige factuur..." />
 		<text name="tc_yardTalk_staffHappy_1" text="Morgen, baas! Klaar voor alles wat je hebt." />
 		<text name="tc_yardTalk_staffHappy_2" text="Ik mag niet klagen. Beste baan die ik ooit heb gehad." />
 		<text name="tc_yardTalk_staffHappy_3" text="Alles goed hier. Zeg het maar en ik ga." />
@@ -3587,6 +3603,17 @@
 		<text name="tc_yardTalk_noWork_3" text="Ik heb alles voorlopig onder controle. Vraag het een andere dag." />
 		<text name="tc_yardTalk_asked_1" text="Dat vroeg je me net al. Nog steeds niets." />
 		<text name="tc_yardTalk_asked_2" text="Zelfde antwoord als net, vrees ik." />
+		<text name="tc_yardTalk_invoicePaid_1" text="Is die al zo oud? Sorry. Ik betaal je meteen." />
+		<text name="tc_yardTalk_invoicePaid_2" text="Je hebt gelijk, helemaal vergeten. Ik betaal nu." />
+		<text name="tc_yardTalk_invoiceTomorrow_1" text="Morgen heb je het. Je hebt mijn woord." />
+		<text name="tc_yardTalk_invoiceTomorrow_2" text="Laat het maar aan mij over. Morgen krijg je je geld." />
+		<text name="tc_yardTalk_invoiceFobOff_1" text="Het is nu even krap. Je krijgt het zodra ik het heb." />
+		<text name="tc_yardTalk_invoiceFobOff_2" text="O ja? Ik betaal niets voordat ik dat heb nagekeken." />
+		<text name="tc_yardTalk_invoiceFobOff_3" text="Ah, sorry daarvoor. Maar ik kan je nu niet betalen. Je zult nog even geduld moeten hebben." />
+		<text name="tc_yardTalk_invoiceFobOff_4" text="Niet nu, ik heb het druk. We regelen het wel een keer." />
+		<text name="tc_yardTalk_invoiceAsked_1" text="Ik heb je al verteld hoe het ermee staat." />
+		<text name="tc_yardTalk_invoiceAsked_2" text="Je hebt het deze maand al gevraagd. Laat het rusten." />
+		<text name="tc_yardTalk_invoiceNone_1" text="Ik ben je niets schuldig. Kijk je boeken na." />
 		<text name="tc_yardTalk_noCompany_1" text="Werk? Zet eerst maar een echt bedrijf op voordat ik iets uitbesteed." />
 		<text name="tc_yardTalk_notYet_1" text="Goed. Laat het me weten." />
 		<text name="tc_yardTalk_notYet_2" text="Geen haast. Denk er rustig over na." />

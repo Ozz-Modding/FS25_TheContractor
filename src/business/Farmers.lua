@@ -76,9 +76,10 @@ TheContractorFarmers.NAME_TRIES = 10
 -- weight a new farmer gets each, and what it multiplies 049's late-payer
 -- and bad-debt chances by.
 TheContractorFarmers.PAY_HABITS = {
-    { key = "prompt", weight = 25, latePayerMultiplier = 0.3, badDebtMultiplier = 0.5 },
-    { key = "average", weight = 50, latePayerMultiplier = 1, badDebtMultiplier = 1 },
-    { key = "slow", weight = 25, latePayerMultiplier = 3, badDebtMultiplier = 1.5 },
+    -- chaseBonus (270): added to the chance they pay up when asked in person.
+    { key = "prompt", weight = 25, latePayerMultiplier = 0.3, badDebtMultiplier = 0.5, chaseBonus = 0.1 },
+    { key = "average", weight = 50, latePayerMultiplier = 1, badDebtMultiplier = 1, chaseBonus = 0 },
+    { key = "slow", weight = 25, latePayerMultiplier = 3, badDebtMultiplier = 1.5, chaseBonus = -0.15 },
 }
 TheContractorFarmers.AVERAGE_PAY_HABIT = "average"
 
@@ -670,7 +671,7 @@ function TheContractorFarmers:setUp()
     self.isSetUp = true
 
     if not self:hasGenerated() then
-        self:generate(TheContractorFarmerSplit.TARGET_ACRES, math.random(1, 99999))
+        self:generate(TheContractorFarmerSplit.getTargetAcres(), math.random(1, 99999))
     else
         self:reconcileLand()
         self:ensurePayHabits()
@@ -745,9 +746,78 @@ function TheContractorFarmers:linkJobs(all)
     return links
 end
 
--- Server: tcFarmer regenerate. A new split and new farmers; every
--- job is linked again from its field, and everyone's told.
+-- The farmer whose machine or yard a job's about, or nil: it's only theirs,
+-- so it can't be linked to someone else from its field.
+local function getTiedFarmerId(job)
+    local tied = job:getYardData() or job.refuel or job.workshop or job.lotInspection
+    return tied ~= nil and tied.farmerId or nil
+end
+
+-- 268, every machine: why the farmers can't be made again now
+-- (REGENERATE_PROBLEM), or nil. A job taken on in a farmer's yard, or with
+-- their machine, needs that farmer to the end (the machine's sent for again
+-- after a load), and a day out that's set out has farmers at it.
+TheContractorFarmers.REGENERATE_PROBLEM = { JOB = "job", EVENT = "event" }
+function TheContractorFarmers.getRegenerateProblem()
+    local tc = g_currentMission.TheContractor
+    if tc.PublicEvents ~= nil then
+        for _, kind in ipairs(tc.PublicEvents:getKinds()) do
+            local event = kind:getEvent()
+            if event ~= nil and TheContractorEventDay.isOnTheField(event.state) then
+                return TheContractorFarmers.REGENERATE_PROBLEM.EVENT
+            end
+        end
+    end
+    for _, farmJobs in pairs(tc.Jobs ~= nil and tc.Jobs.jobsByFarm or {}) do
+        for _, job in pairs(farmJobs) do
+            if (job:isYardJob() or job.refuel ~= nil) and not job:isTerminal() and
+                    job.state ~= TheContractorJob.STATE.OFFERED then
+                return TheContractorFarmers.REGENERATE_PROBLEM.JOB
+            end
+        end
+    end
+    return nil
+end
+
+-- Server: offers about a farmer's own machine or yard go with the farmer,
+-- nobody to blame.
+function TheContractorFarmers:withdrawTiedOffers()
+    local jobs = g_currentMission.TheContractor.Jobs
+    local offers = {}
+    for _, farmJobs in pairs(jobs ~= nil and jobs.jobsByFarm or {}) do
+        for _, job in pairs(farmJobs) do
+            if job.state == TheContractorJob.STATE.OFFERED and getTiedFarmerId(job) ~= nil then
+                table.insert(offers, job)
+            end
+        end
+    end
+    for _, job in ipairs(offers) do
+        jobs:transitionJobState(job.farmId, job.id, TheContractorJob.STATE.DECLINED, nil,
+            TheContractorRelationships.DECLINE_REASON.MOVED_ON)
+    end
+end
+
+-- Every machine, once the farmers have been made again: a day out that's
+-- announced is hosted by whoever has its field now, or it would be
+-- cancelled as having changed hands (EventDay:checkField).
+function TheContractorFarmers:rehostEvents()
+    local events = g_currentMission.TheContractor.PublicEvents
+    if events == nil then
+        return
+    end
+    for _, kind in ipairs(events:getKinds()) do
+        local event = kind:getEvent()
+        if event ~= nil and self.people[event.hostFarmerId] == nil then
+            events:replaceHost(event.hostFarmerId, self:getCustomerIdForField(event.fieldId))
+        end
+    end
+end
+
+-- Server: tcFarmer regenerate and the settings page's button (268,
+-- TCFarmerReroll). A new split and new farmers; every job is linked again
+-- from its field, and everyone's told. Ask getRegenerateProblem first.
 function TheContractorFarmers:regenerate(targetAcres)
+    self:withdrawTiedOffers()
     self:generate(targetAcres, math.random(1, 99999))
     TheContractorFarmerFleet.ensureAll()
     -- 113: the old farmers' relationships go with them.
@@ -759,6 +829,7 @@ function TheContractorFarmers:regenerate(targetAcres)
     if g_server ~= nil then
         g_server:broadcastEvent(TCFarmersEvent.new(self, links))
     end
+    self:rehostEvents()
     -- 259: leased land's landlords went with the old farmers.
     if g_currentMission.TheContractor.LandLeases ~= nil then
         g_currentMission.TheContractor.LandLeases:repickLandlords()
@@ -772,6 +843,7 @@ function TheContractorFarmers:regenerate(targetAcres)
         g_currentMission.TheContractor.LandOffers:check()
     end
     notifyMenu()
+    TCFarmerReroll.onDone()
     return links
 end
 
@@ -969,7 +1041,9 @@ function TheContractorFarmers:applyState(state, links)
             job.customerId = link.customerId ~= 0 and link.customerId or nil
         end
     end
+    self:rehostEvents()
     notifyMenu()
+    TCFarmerReroll.onDone()
 end
 
 -- Server: a farmland no farmer holds goes to this one, before its owner's
@@ -1583,7 +1657,7 @@ end
 
 function TheContractorFarmers.registerConsoleCommands()
     TCConsole.registerHint("farmer", "a farmer's id or full name (tcFarmer list)")
-    TCConsole.registerHint("targetAcres", "acres a farmer, " .. TheContractorFarmerSplit.TARGET_ACRES .. " by default")
+    TCConsole.registerHint("targetAcres", "acres a farmer, the Average land per farmer setting by default")
     TCConsole.registerHint("seed", "any whole number; the same seed gives the same split (left out, a random one, printed)")
 
     TCConsole.register("farmer", "list", {
@@ -1699,9 +1773,13 @@ function TheContractorFarmers.registerConsoleCommands()
         description = "Throw the farmers away and make new ones from a fresh split (jobs and relationships lose them)",
         run = function(_, args)
             local tc = g_currentMission.TheContractor
-            local targetAcres = args[1] ~= nil and tonumber(args[1]) or TheContractorFarmerSplit.TARGET_ACRES
+            local targetAcres = args[1] ~= nil and tonumber(args[1]) or TheContractorFarmerSplit.getTargetAcres()
             if targetAcres == nil or targetAcres <= 0 then
                 return false
+            end
+            local problem = TheContractorFarmers.getRegenerateProblem()
+            if problem ~= nil then
+                return g_i18n:getText("tc_farmerReroll_problem_" .. problem)
             end
             local links = tc.Farmers:regenerate(targetAcres)
             return string.format("%s\nWarning: every job lost its link to the old farmers, and every farm its " ..

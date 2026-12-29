@@ -39,7 +39,8 @@
 TheContractorFarmerSplit = {}
 
 -- Acres per farmer: 30 to start with, raised to 50 after 111's first look
--- in game (fewer farmers, each with more land).
+-- in game (fewer farmers, each with more land). The farmerAcres setting's
+-- default (268): read what's in force with getTargetAcres.
 TheContractorFarmerSplit.TARGET_ACRES = 50
 TheContractorFarmerSplit.MIN_FARMERS = 4
 -- How far a farmer's target can stray from the average, either way.
@@ -65,6 +66,19 @@ TheContractorFarmerSplit.MARKER_COLORS = {
     { 0.95, 0.50, 0.15, 1 },
     { 0.95, 0.45, 0.70, 1 },
 }
+
+-- Acres a farmer as the farmerAcres setting has it (268).
+function TheContractorFarmerSplit.getTargetAcres()
+    local tc = g_currentMission ~= nil and g_currentMission.TheContractor or nil
+    return tc ~= nil and tc.Settings ~= nil and tc.Settings:get("farmerAcres") or TheContractorFarmerSplit.TARGET_ACRES
+end
+
+-- How many farmers a split makes (step 1).
+function TheContractorFarmerSplit.getFarmerCount(totalAcres, targetAcres, farmlandCount)
+    local count = math.max(TheContractorFarmerSplit.MIN_FARMERS,
+        math.floor(totalAcres / math.max(targetAcres, 1) + 0.5))
+    return math.min(count, farmlandCount)
+end
 
 -- nil when off, else the markers shown.
 TheContractorFarmerSplit.hotspots = nil
@@ -367,8 +381,7 @@ function TheContractorFarmerSplit.split(farmlands, yards, targetAcres, seed)
         return result
     end
 
-    local count = math.max(S.MIN_FARMERS, math.floor(totalAcres / math.max(targetAcres, 1) + 0.5))
-    count = math.min(count, #sorted)
+    local count = S.getFarmerCount(totalAcres, targetAcres, #sorted)
     local targets = S.getTargets(totalAcres, count, random)
 
     local owners = {}
@@ -599,7 +612,7 @@ function TheContractorFarmerSplit.runPreview(mode, args)
         S.hideMarkers()
         return "Farmer markers cleared."
     end
-    local targetAcres = args[2] ~= nil and tonumber(args[2]) or S.TARGET_ACRES
+    local targetAcres = args[2] ~= nil and tonumber(args[2]) or S.getTargetAcres()
     local seed = args[3] ~= nil and tonumber(args[3]) or math.random(1, 99999)
     if targetAcres == nil or targetAcres <= 0 or seed == nil then
         return false
