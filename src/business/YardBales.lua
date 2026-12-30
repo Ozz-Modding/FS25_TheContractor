@@ -88,6 +88,11 @@
 -- (BaleSupply): its deliveries are this same job (createOrderJob, its
 -- yard.supplyId the agreement's), made already accepted in their season.
 --
+-- 279: bales bought from a farmer (BaleSales) are fetched as a job of its own
+-- type on this same data, yard.collect: the area's where they lie and the
+-- kit's to load with. Nothing's counted here, and its marking is the
+-- collection's (getWantedMarkings), which can outlive the job.
+--
 -- State: job.yardDelivery, with the job. The markings are this machine's
 -- own (markings), never saved.
 
@@ -144,7 +149,9 @@ TheContractorYardBales.PRICE_FACTOR = 1.2
 TheContractorYardBales.CALL_OUT_FEE = 250
 -- 231: never more than this share of the shop's price for the bales (its
 -- store items in SHOP_CATEGORY).
-TheContractorYardBales.SHOP_CAP_SHARE = 0.95
+-- 279: low enough that farmers can sell bales between this and the shop's
+-- price, so buying theirs to sell to another never pays.
+TheContractorYardBales.SHOP_CAP_SHARE = 0.85
 TheContractorYardBales.SHOP_CATEGORY = "BALES"
 
 -- The drop area (metres), checked every AREA_STEP; the telehandler stands
@@ -313,7 +320,7 @@ function TheContractorYardBales.getOpenJobs()
                 if job.yardDelivery.advert then
                     replies[farmId] = replies[farmId] or {}
                     replies[farmId][job.yardDelivery.fillTypeName] = true
-                elseif job.yardDelivery.supplyId == nil then
+                elseif job.yardDelivery.supplyId == nil and not job.yardDelivery.collect then
                     farms[farmId] = true
                 end
                 farmers[job.yardDelivery.farmerId or 0] = true
@@ -380,6 +387,12 @@ end
 function TheContractorYardBales.getStatusText(job)
     local delivered = job.requiredLiters > 0 and math.floor(100 * job.deliveredLiters / job.requiredLiters) or 0
     return string.format(g_i18n:getText("tc_calendar_jobDeliveringOnly"), math.min(delivered, 100))
+end
+
+-- 279: how much of what the farm's bought has been fetched (every machine).
+function TheContractorYardBales.getCollectText(job)
+    local fetched = job.requiredLiters > 0 and math.floor(100 * job.deliveredLiters / job.requiredLiters) or 0
+    return string.format(g_i18n:getText("tc_collectBales_chip"), math.min(fetched, 100))
 end
 
 -- The job details' delivery row (every machine): "About 20 bales of straw
@@ -533,7 +546,7 @@ function TheContractorYardBales.getAvailableHoldings(farmId)
     local jobs = g_currentMission.TheContractor.Jobs
     for _, job in pairs(jobs.jobsByFarm[farmId] or {}) do
         local yard = job.yardDelivery
-        if yard ~= nil and not job:isTerminal() then
+        if yard ~= nil and not yard.collect and not job:isTerminal() then
             local sizes = holdings[g_fillTypeManager:getFillTypeIndexByName(yard.fillTypeName) or -1]
             local asked = math.max(0, (yard.baleCount or 0) - (yard.takenBales or 0))
             if sizes ~= nil and sizes[yard.baleSize] ~= nil then
@@ -922,7 +935,9 @@ end
 -- with the kit's footprint (a model, with its attachment) to either side
 -- (236: nil, no kit, so only the area's room is needed). isOpen is
 -- TheContractorYards.isOpenGround (replaced in the tests). size (237's
--- pallets: { width, length }) in place of DROP_WIDTH x DROP_LENGTH.
+-- pallets: { width, length }) in place of DROP_WIDTH x DROP_LENGTH. Never on
+-- bales the farm's bought and not fetched (279): the ground's looked at every
+-- AREA_STEP, which can fall between them.
 function TheContractorYardBales.pickDropArea(farmlandId, footprint, random, isOpen, size)
     local Y = TheContractorYardBales
     isOpen = isOpen or TheContractorYards.isOpenGround
@@ -942,6 +957,13 @@ function TheContractorYardBales.pickDropArea(farmlandId, footprint, random, isOp
 
     local width = size ~= nil and size.width or Y.DROP_WIDTH
     local length = size ~= nil and size.length or Y.DROP_LENGTH
+    local baleSales = g_currentMission.TheContractor.BaleSales
+    local kept = baleSales ~= nil and baleSales:getAreas() or {}
+    local isGroundOpen = isOpen
+    isOpen = function(id, x, z)
+        return not (#kept > 0 and TCYardBays.overlapsAny(kept, TCYardBays.makeArea(x, z, 0, Y.AREA_STEP, Y.AREA_STEP))) and
+            isGroundOpen(id, x, z)
+    end
     for _, centre in ipairs(centres) do
         local dx, dz = entry.x - centre.x, entry.z - centre.z
         local rotY = (dx * dx + dz * dz > 0.01) and MathUtil.getYRotationFromDirection(dx, dz) or 0
@@ -987,7 +1009,9 @@ end
 
 -- A shop bale's store item (a multipleItemPurchase of bales, not pallets):
 -- { fillTypeIndex, liters } for one bale (the default amount's price is
--- one bale's, the fill unit's capacity its litres), or nil.
+-- one bale's, the fill unit's capacity its litres), or nil. 279: and what
+-- vanilla's MultipleItemPurchase puts down: baleFilename, isWrapped,
+-- variationId.
 function TheContractorYardBales.readShopBale(storeItem)
     local filename = storeItem ~= nil and storeItem.xmlFilename or nil
     if filename == nil or loadXMLFile == nil then
@@ -1004,7 +1028,14 @@ function TheContractorYardBales.readShopBale(storeItem)
         "vehicle.fillUnit.fillUnitConfigurations.fillUnitConfiguration(0).fillUnits.fillUnit(0)#capacity")
     local fillTypeIndex = fillTypeName ~= nil and g_fillTypeManager:getFillTypeIndexByName(fillTypeName) or nil
     if fillTypeIndex ~= nil and isVehicle ~= true and liters ~= nil and liters > 0 then
-        result = { fillTypeIndex = fillTypeIndex, liters = liters }
+        result = { fillTypeIndex = fillTypeIndex, liters = liters,
+            isWrapped = getXMLBool(xmlFile, "vehicle.multipleItemPurchase#baleIsWrapped") == true,
+            variationId = getXMLString(xmlFile, "vehicle.multipleItemPurchase#baleVariationId") }
+        local baleFilename = getXMLString(xmlFile, "vehicle.multipleItemPurchase#filename")
+        if baleFilename ~= nil then
+            local _, baseDirectory = Utils.getModNameAndBaseDirectory(filename)
+            result.baleFilename = Utils.getFilename(baleFilename, baseDirectory)
+        end
     end
     delete(xmlFile)
     return result
@@ -1461,13 +1492,19 @@ function TheContractorYardBales.getWantedMarkings()
         return wanted
     end
     for _, job in ipairs(tc.Jobs:getAllJobs(farmId)) do
-        if job.yardDelivery ~= nil and isTakenOn(job) then
+        if job.yardDelivery ~= nil and not job.yardDelivery.collect and isTakenOn(job) then
             wanted[job.id] = job.yardDelivery
         elseif job.transport ~= nil and isTakenOn(job) then
             -- 271: where a farmer's machines are to be left.
             for key, area in pairs(TheContractorTransport.getMarkedAreas(job)) do
                 wanted[key] = area
             end
+        end
+    end
+    -- 279: and where bales it's bought are lying.
+    if tc.BaleSales ~= nil then
+        for key, collection in pairs(tc.BaleSales:getMarkedCollections(farmId)) do
+            wanted[key] = collection
         end
     end
     return wanted
@@ -1620,6 +1657,7 @@ function TheContractorYardBales.writeStream(streamId, yard)
         streamWriteBool(streamId, yard.fieldDrop == true)
         streamWriteInt32(streamId, yard.supplyId or 0)
         streamWriteBool(streamId, yard.noKit == true)
+        streamWriteBool(streamId, yard.collect == true)
     end
 end
 
@@ -1642,6 +1680,7 @@ function TheContractorYardBales.readStream(streamId)
     local supplyId = streamReadInt32(streamId)
     yard.supplyId = supplyId ~= 0 and supplyId or nil
     yard.noKit = streamReadBool(streamId) or nil
+    yard.collect = streamReadBool(streamId) or nil
     return yard
 end
 
@@ -1681,6 +1720,9 @@ function TheContractorYardBales.saveToXML(xmlFile, key, yard, deliveredLiters)
     if yard.noKit then
         setXMLBool(xmlFile, key .. "#noKit", true)
     end
+    if yard.collect then
+        setXMLBool(xmlFile, key .. "#collect", true)
+    end
     if yard.takenLiters ~= nil then
         setXMLFloat(xmlFile, key .. "#takenLiters", yard.takenLiters)
         setXMLFloat(xmlFile, key .. "#excessLiters", yard.excessLiters or 0)
@@ -1707,6 +1749,7 @@ function TheContractorYardBales.loadFromXML(xmlFile, key)
     yard.fieldDrop = getXMLBool(xmlFile, key .. "#fieldDrop") == true or nil
     yard.supplyId = getXMLInt(xmlFile, key .. "#supplyId")
     yard.noKit = getXMLBool(xmlFile, key .. "#noKit") == true or nil
+    yard.collect = getXMLBool(xmlFile, key .. "#collect") == true or nil
     yard.takenLiters = getXMLFloat(xmlFile, key .. "#takenLiters")
     yard.excessLiters = getXMLFloat(xmlFile, key .. "#excessLiters")
     return yard

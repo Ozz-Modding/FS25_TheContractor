@@ -56,6 +56,11 @@ TheContractorJobGeneration_mt = Class(TheContractorJobGeneration)
 --   seasonRule       vanilla's own seasonal cut-off (isAvailableForField's
 --                    environment block), applied to future days too
 --                    (isDoableOnDay): "noWinter", or "noWinterOrEarlySpring".
+--                    277: "notFrozen" and "notFrozenAfterEarlyWinter" are
+--                    ours (vanilla's tillage has no season): out for all of
+--                    winter, or all but its first month, but only in a
+--                    winter that freezes (isFrozenOut). The farm's own
+--                    fields never ask (ownFieldAlways).
 --   grassWork        181: work on grass, which on a map with its own grasses
 --                    (alfalfa, clover: isGrass) is more than vanilla's
 --                    grass, so the job type has its own availability on
@@ -110,12 +115,12 @@ TheContractorJobGeneration_mt = Class(TheContractorJobGeneration)
 --   serverMeasured   progress is measured against something only the server
 --                    knows (spawned windrow, the field's weeds at the start,
 --                    spawned bales) - see TCJobProgress.
---   playerOnly       no hired worker can do it: the AI Helper can't drive a
---                    standalone bale wrapper, or a bale loader.
+--   playerOnly       no hired worker can do it: the AI Helper can't work
+--                    a baler (the base game's have no AI markers), a
+--                    standalone bale wrapper or a bale loader.
 --   deliversBales    067: the job's crop can have to go to a selling point
 --                    as bales (straw only, see getStrawFillType) - a bale
---                    job rolls it like harvest's haulage, and with it
---                    becomes player-only (isPlayerOnly).
+--                    job rolls it like harvest's haulage.
 --   deliveryOnly     067: the job is the delivery and nothing else - always
 --                    includesHaulage, no field work to measure (progress is
 --                    what's been delivered) and nothing to equip
@@ -245,7 +250,7 @@ TheContractorJobGeneration.JOB_TYPES = {
         skill = "harvesting", offerWeight = 2,
         workAreaTypes = { "CUTTER", "COMBINECHOPPER", "COMBINESWATH", "FRUITPREPARER", "TEDDER" } },
     cultivate = { implementSpec = "spec_cultivator", excludedSpecs = { "spec_plow" }, vanillaMission = CultivateMission,
-        rewardPerHa = 2300, reputationPerHa = 7.8, skill = "tillage", ownFieldAlways = true,
+        seasonRule = "notFrozen", rewardPerHa = 2300, reputationPerHa = 7.8, skill = "tillage", ownFieldAlways = true,
         doneGroundTypes = { "STUBBLE_TILLAGE", "CULTIVATED", "SEEDBED" },
         workAreaTypes = { "CULTIVATOR" } },
     sow = { implementSpec = "spec_sowingMachine", vanillaMission = SowMission, recordsPlannedCrop = true,
@@ -253,7 +258,8 @@ TheContractorJobGeneration.JOB_TYPES = {
         reputationPerHa = 6.8, skill = "seeding",
         workAreaTypes = { "SOWINGMACHINE", "RIDGEMARKER" } },
     plow = { implementSpec = "spec_plow", vanillaMission = PlowMission, rewardPerHa = 2800, reputationPerHa = 9.5,
-        skill = "tillage", ownFieldAlways = true, doneGroundTypes = { "PLOWED" },
+        seasonRule = "notFrozenAfterEarlyWinter", skill = "tillage", ownFieldAlways = true,
+        doneGroundTypes = { "PLOWED" },
         workAreaTypes = { "PLOW" } },
     mow = { implementSpec = "spec_mower", vanillaMission = MowMission, recordsCrop = true, grassWork = "standing",
         seasonRule = "noWinterOrEarlySpring", rewardPerHa = 2500, reputationPerHa = 8.5, skill = "grassland",
@@ -264,8 +270,8 @@ TheContractorJobGeneration.JOB_TYPES = {
         workAreaTypes = { "TEDDER" } },
     bale = { implementSpec = "spec_baler", vanillaMission = BaleMission, recordsCrop = true, grassWork = "cut",
         worksWindrow = "dry", seasonRule = "noWinter",
-        serverMeasured = true, deliversBales = true, rewardPerHa = 2200, reputationPerHa = 7.5, skill = "baling",
-        workAreaTypes = { "BALER" } },
+        serverMeasured = true, playerOnly = true, deliversBales = true, rewardPerHa = 2200, reputationPerHa = 7.5,
+        skill = "baling", workAreaTypes = { "BALER" } },
     baleWrap = { implementSpec = "spec_baleWrapper", vanillaMission = BaleWrapMission, seasonRule = "noWinter",
         serverMeasured = true, playerOnly = true, noOwnField = true, rewardPerBale = 300, skill = "baling" },
     strawDelivery = { vanillaMission = BaleMission, recordsCrop = true, seasonRule = "noWinter", serverMeasured = true,
@@ -364,6 +370,12 @@ TheContractorJobGeneration.JOB_TYPES = {
         allocateOnAccept = true, noJobEvents = true, reputationPerItem = 0.01, declineReputation = 3,
         fixedPrice = true, locationKey = "tc_verge_location", workAreaTypes = { "MOWER" },
         equipmentNeed = "implement_mow" },
+    -- 278: the council's road salting, when snow's forecast
+    -- (TheContractorRoadSalting): 222's job with stretches of road in place
+    -- of verges, done by driving them with a salt spreader on.
+    roadSalting = { serverMeasured = true, playerOnly = true, noEquipment = true, offField = true,
+        allocateOnAccept = true, noJobEvents = true, reputationPerItem = 0.0067, declineReputation = 3,
+        fixedPrice = true, locationKey = "tc_salting_location", equipmentNeed = "saltSpreader" },
     -- 100: a customer's machine in a repair zone, for a repair or a
     -- service with FS25_AdvancedDamageSystem (TheContractorRepairContracts).
     -- No field (fieldId 0), crew or kit of ours: priced from ADS's quote,
@@ -383,6 +395,12 @@ TheContractorJobGeneration.JOB_TYPES = {
     -- (allocateOnAccept), and it earns per bale asked for (job.workTotal).
     yardBales = { serverMeasured = true, playerOnly = true, noEquipment = true, offField = true,
         allocateOnAccept = true, yardDelivery = true, reputationPerItem = 1, skill = "haulage", fixedPrice = true },
+    -- 279: bales bought from a farmer, to fetch from their yard
+    -- (TheContractorBaleSales), on 124's data and with 124's telehandler. The
+    -- bales are the farm's already: it's there for the day's grace and the
+    -- telehandler, so nothing's paid or scored, and nobody's allocated to it.
+    collectBales = { serverMeasured = true, playerOnly = true, noEquipment = true, offField = true, noReward = true,
+        noJobEvents = true, noConsequences = true, noAllocation = true, yardDelivery = true, fixedPrice = true },
     -- 126: a farmer's own trailer, full, from their yard to a selling point
     -- (TheContractorYardHaul): 035's haulage and nothing else (deliveryOnly),
     -- offField and allocateOnAccept as 124's, and a straw delivery's sort of
@@ -1002,7 +1020,7 @@ function TheContractorJobGeneration.getStrawFillType(fruitTypeIndex)
 end
 
 -- Whether only the player can do the job: a job type the AI Helper can't
--- do at all (bale wrapping, delivering straw), or a bale job that includes
+-- do at all (baling, bale wrapping, delivering straw), or a bale job that includes
 -- delivery (067) - the bales have to be loaded and carted, and a worker
 -- can't bale while the player hauls (035 never mixes the two).
 function TheContractorJobGeneration.isPlayerOnly(job)
@@ -1839,13 +1857,49 @@ function TheContractorJobGeneration:getLastDoableDay(field, jobDef, fromDay, toD
     return lastDoable
 end
 
+-- 277: the winter months (their place in the season, 1 to 3) each of our
+-- own tillage season rules is out for.
+TheContractorJobGeneration.FROZEN_PERIODS = {
+    notFrozen = { true, true, true },
+    notFrozenAfterEarlyWinter = { false, true, true },
+}
+
+-- 277: whether this save's winters freeze the ground, as the player sees
+-- it: seasonal growth on (without it crops are sown and harvested all year,
+-- and need the tillage between), the visuals not locked to another season,
+-- and a map whose winter weather has snow (a tropical one's may not).
+function TheContractorJobGeneration.hasFrozenWinters()
+    local environment = g_currentMission.environment
+    if GrowthMode == nil or g_currentMission.missionInfo.growthMode ~= GrowthMode.SEASONAL then
+        return false
+    end
+    if environment.visualPeriodLocked and environment.currentVisualSeason ~= Season.WINTER then
+        return false
+    end
+    local weather = environment.weather
+    local winterWeather = weather ~= nil and weather.typeToWeatherObject ~= nil and
+        weather.typeToWeatherObject[Season.WINTER] or nil
+    return winterWeather ~= nil and winterWeather[WeatherType.SNOW] ~= nil
+end
+
+-- 277: whether the ground's frozen for a job type's tillage on a day, by
+-- the month and never the temperature: a deadline's set days ahead.
+function TheContractorJobGeneration.isFrozenOut(jobDef, day)
+    local frozenPeriods = TheContractorJobGeneration.FROZEN_PERIODS[jobDef.seasonRule]
+    if frozenPeriods == nil or not TheContractorJobGeneration.hasFrozenWinters() or
+            TCCalendar.getSeasonAtDay(day) ~= Season.WINTER then
+        return false
+    end
+    return frozenPeriods[(TCCalendar.getPeriodFromDay(day) - 1) % 3 + 1]
+end
+
 -- Whether the job could still be carried out on a given absolute day, as
 -- far as we can predict from here: harvest needs the crop harvest-ready
 -- that day (010's growth walk — not withered or regrown past it); sow
 -- needs the field's planned crop (vanilla's NPC plan, same thing
 -- SowMission checks) still plantable in that day's period, when there is
 -- one; everything else has vanilla's seasonal cut-off (seasonRule) applied
--- to that day's season/period. Plow/cultivate have no seasonal constraint.
+-- to that day's season/period, and plow/cultivate isFrozenOut's.
 -- fruitTypeIndex: the crop a sow job sows when it isn't the field's plan
 -- (203: the farm's own field, the player's pick).
 function TheContractorJobGeneration:isDoableOnDay(field, jobDef, day, fruitTypeIndex)
@@ -1861,7 +1915,11 @@ function TheContractorJobGeneration:isDoableOnDay(field, jobDef, day, fruitTypeI
         return false
     end
 
-    if jobDef.seasonRule ~= nil then
+    if TheContractorJobGeneration.FROZEN_PERIODS[jobDef.seasonRule] ~= nil then
+        if TheContractorJobGeneration.isFrozenOut(jobDef, day) then
+            return false
+        end
+    elseif jobDef.seasonRule ~= nil then
         if TCCalendar.getSeasonAtDay(day) == Season.WINTER then
             return false
         end

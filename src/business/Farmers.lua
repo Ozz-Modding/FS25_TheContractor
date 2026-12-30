@@ -831,6 +831,10 @@ function TheContractorFarmers:regenerate(targetAcres)
         g_server:broadcastEvent(TCFarmersEvent.new(self, links))
     end
     self:rehostEvents()
+    -- 279: and the bales the old ones had for sale.
+    if g_currentMission.TheContractor.BaleSales ~= nil then
+        g_currentMission.TheContractor.BaleSales:onFarmersRegenerated()
+    end
     -- 259: leased land's landlords went with the old farmers.
     if g_currentMission.TheContractor.LandLeases ~= nil then
         g_currentMission.TheContractor.LandLeases:repickLandlords()
@@ -1220,6 +1224,10 @@ function TheContractorFarmers:replacePersonReferences(oldId, newId)
     -- 236: their bale supply agreements.
     if tc.BaleSupply ~= nil then
         tc.BaleSupply:replacePerson(oldId, newId)
+    end
+    -- 279: bales they've for sale, or sold and not yet fetched.
+    if tc.BaleSales ~= nil then
+        tc.BaleSales:replacePerson(oldId, newId)
     end
     -- 259: the land they've leased out.
     if tc.LandLeases ~= nil then

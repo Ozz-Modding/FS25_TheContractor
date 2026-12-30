@@ -72,6 +72,7 @@ end
 -- A section's lines in the world, { x1, z1, x2, z2 }: for each stretch
 -- between its points and each side, down the middle of that side's band
 -- where it has one (a point with none, a gateway, takes its neighbour's).
+-- 278: a road to salt has no bands at all, so its line is the road's middle.
 function TCVergeMap.getSectionLines(section)
     if section.mapLines ~= nil then
         return section.mapLines
@@ -80,6 +81,9 @@ function TCVergeMap.getSectionLines(section)
     local points = section.points
     for i = 1, #points - 1 do
         local a, b = points[i], points[i + 1]
+        if a.bands == nil and b.bands == nil then
+            table.insert(lines, { x1 = a.x, z1 = a.z, x2 = b.x, z2 = b.z })
+        end
         for _, side in ipairs(TheContractorRoadsideVerges.getSectionSides(section)) do
             local bandA, bandB = TheContractorRoadsideVerges.getStretchBands(a, b, side)
             if bandA ~= nil then

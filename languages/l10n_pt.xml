@@ -168,6 +168,7 @@
 		<text name="tc_equipment_need_baleTransport" text="Equipamento para transportar fardos (carregador de fardos, reboque, pá carregadeira)" />
 		<text name="tc_equipment_need_disposalSkip" text="Caçamba para descarte de peças (separador Empreiteiro do menu de construção)" />
 		<text name="tc_equipment_need_chainsaw" text="Motosserra" />
+		<text name="tc_equipment_need_saltSpreader" text="Espalhador de sal, e sal de estrada para o encher" />
 		<text name="tc_equipment_need_trailerTractor" text="Trator para puxar o reboque do agricultor (ele fica cheio no pátio)" />
 		<text name="tc_equipment_need_palletFlatbed" text="Um reboque plataforma (e um empilhador ou carregadora) para as paletes do agricultor no pátio" />
 		<text name="tc_equipment_need_animalTrailerTractor" text="Um trator para o reboque de gado do agricultor (espera carregado)" />
@@ -434,7 +435,9 @@
 		<text name="tc_jobType_spillRecovery" text="Limpar Derramamento Cultivo" />
 		<text name="tc_jobType_fallenTree" text="Remover árvores caídas" />
 		<text name="tc_jobType_roadsideVerge" text="Roçar bermas" />
+		<text name="tc_jobType_roadSalting" text="Salgar estradas" />
 		<text name="tc_jobType_yardBales" text="Entregar fardos" />
+		<text name="tc_jobType_collectBales" text="Recolher fardos" />
 		<text name="tc_jobType_yardHaul" text="Vender uma carga" />
 		<text name="tc_jobType_yardPallets" text="Vender paletes" />
 		<text name="tc_jobType_yardAnimals" text="Vender animais" />
@@ -621,6 +624,8 @@
 		<text name="finance_tcWasteDisposal" text="Taxas de aterro" />
 		<text name="tc_moneyType_auctionPurchase" text="Leilões de máquinas" />
 		<text name="finance_tcAuctionPurchase" text="Leilões de máquinas" />
+		<text name="tc_moneyType_balePurchase" text="Fardos de agricultores" />
+		<text name="finance_tcBalePurchase" text="Fardos de agricultores" />
 		<text name="tc_moneyType_showPrizes" text="Prêmios de exposição" />
 		<text name="finance_tcShowPrizes" text="Prêmios de exposição" />
 		<text name="tc_moneyType_showGames" text="Jogos de feira" />
@@ -1904,6 +1909,40 @@
 		<text name="tc_baleSupply_dialog_ask" text="%s pede cerca de %d fardos de %s de cada vez, %s, durante %s." />
 		<text name="tc_baleSupply_dialog_pays" text="Cada entrega paga %s (%s)." />
 		<text name="tc_baleSupply_dialog_note" text="%s fixa o preço por litro para todo o acordo: mais fardos pagam mais." />
+		<text name="tc_baleSales_buyButton" text="Comprar fardos" />
+		<text name="tc_baleSales_sectionBales" text="Fardos" />
+		<text name="tc_baleSales_sectionPrice" text="Preço" />
+		<text name="tc_baleSales_sectionSeller" text="Vendedor" />
+		<text name="tc_baleSales_available" text="À venda" />
+		<text name="tc_baleSales_shape" text="Forma" />
+		<text name="tc_baleSales_round" text="Redondo" />
+		<text name="tc_baleSales_square" text="Quadrado" />
+		<text name="tc_baleSales_size" text="Tamanho do fardo" />
+		<text name="tc_baleSales_perBale" text="Do agricultor" />
+		<text name="tc_baleSales_shopPrice" text="Da loja" />
+		<text name="tc_baleSales_dialog_lot" text="%s tem %d fardos de %s (%s cada)" />
+		<text name="tc_baleSales_dialog_cost" text="Custo: %s (%s cada)" />
+		<text name="tc_baleSales_dialog_shop" text="Preço da loja: %s" />
+		<text name="tc_baleSales_dialog_collect" text="Recolha-os até ao fim de %s." />
+		<text name="tc_baleSales_dialog_kit" text="O manipulador telescópico do agricultor estará lá para os carregar." />
+		<text name="tc_baleSales_dialog_noKit" text="O manipulador telescópico do agricultor não está livre: leve o seu." />
+		<text name="tc_baleSales_dialog_buy" text="Comprar" />
+		<text name="tc_baleSales_problem_gone" text="Esses fardos já não estão à venda." />
+		<text name="tc_baleSales_problem_count" text="Escolha quantos fardos comprar." />
+		<text name="tc_baleSales_problem_refuses" text="Este agricultor não quer negociar consigo de momento." />
+		<text name="tc_baleSales_problem_busy" text="Há outro trabalho a decorrer no pátio deste agricultor. Tente de novo quando acabar." />
+		<text name="tc_baleSales_problem_funds" text="Não tem dinheiro para tantos." />
+		<text name="tc_baleSales_problem_noRoom" text="Não há espaço para os fardos no pátio do agricultor. Tente mais tarde ou compre a outro." />
+		<text name="tc_baleSales_problem_permission" text="Não tem permissão para comprar para a sua quinta." />
+		<text name="tc_baleSales_problem_failed" text="Não foi possível colocar os fardos, por isso nada foi cobrado." />
+		<text name="tc_baleSales_boughtNotification" text="%d fardos de %s comprados. Local: %s. Recolha-os até ao fim de %s." />
+		<text name="tc_baleSales_leftTitle" text="Os seus fardos de %s" />
+		<text name="tc_baleSales_leftBody" text="Os seus fardos de %s ainda estão no meu pátio, são %d, e estão a estorvar. Venha buscá-los assim que puder. %s" />
+		<text name="tc_collectBales_chip" text="%d%% recolhido" />
+		<text name="tc_collectBales_summaryLine" text="%s, %s" />
+		<text name="tc_collectBales_overNotification" text="Os seus fardos não foram todos recolhidos a tempo. Ainda estão no pátio do agricultor." />
+		<text name="tc_collectBales_completedReport" text="Eram os seus próprios fardos. Nada foi pago nem ficou em dívida." />
+		<text name="tc_collectBales_note" text="Os seus %d fardos de %s estão na área marcada do pátio do agricultor. Leve-os todos até ao fim do dia." />
 		<text name="tc_yardHaul_eventName" text="Carga de um agricultor para vender" />
 		<text name="tc_yardHaul_offerTitle" text="Você pode vender uma carga para mim?" />
 		<text name="tc_yardHaul_offerBody_injured" text="Meu trabalhador se machucou e não poderá dirigir por um tempo, e eu não tenho mais ninguém. O reboque está cheio no pátio: cerca de %s de %s que precisa ir para %s. Você poderia trazer um trator, levá-lo até lá e descarregá-lo? Eu lhe pagarei pelo transporte; o dinheiro da colheita vem para mim. Obrigado, %s" />
@@ -2257,6 +2296,7 @@
 		<text name="tc_parking_parkAllConfirm" text="Estacionar todas as máquinas que ainda não estão em uma vaga? Qualquer máquina em uso, em operação ou com operador será deixada no local, e os implementos serão desengatados para serem estacionados individualmente. As máquinas com autoestacionar desativado ficam onde estão." />
 		<text name="tc_parking_parkAllParked" text="Máquinas estacionadas: %s" />
 		<text name="tc_parking_parkAllNoRoom" text="Não há vaga livre para %s, então elas foram deixadas onde estão. Posicione um veículo, implemento ou colheitadeira em uma vaga adequada ou libere uma." />
+		<text name="tc_parking_leftLoaded" text="Ainda carregado, por isso ficou onde está: %s. Descarregue e depois estacione." />
 		<text name="tc_parking_parkAllNothing" text="Nada para estacionar: todas as máquinas livres já estão em uma vaga. As máquinas com autoestacionar desativado ficam onde estão." />
 		<text name="tc_parking_slotStepOut" text="Saia da vaga e suas máquinas serão estacionadas nela." />
 		<text name="tc_parking_slotFull" text="Nada estacionado: não há espaço nesta vaga para nenhuma das suas máquinas livres." />
@@ -2640,6 +2680,10 @@
 		<text name="tc_verge_offerBody" text="As bermas perto do Campo %s precisam de ser roçadas: %s de estrada, dos dois lados, marcados no seu mapa. A prefeitura vai pagar %s se forem roçadas até ao fim do mês. Roce-as você mesmo, com qualquer segadora; não precisa de recolher a erva cortada, é retirada no fim do trabalho. %s, da prefeitura, aguarda a sua resposta." />
 		<text name="tc_verge_hudText" text="%s, faltam %s troços" />
 		<text name="tc_verge_sectionsValue" text="%s de %s" />
+		<text name="tc_salting_location" text="Estradas perto do Campo %s" />
+		<text name="tc_salting_offerTitle" text="Sal nas estradas perto do Campo %s" />
+		<text name="tc_salting_offerBody" text="Há previsão de neve para amanhã, e é preciso espalhar sal nas estradas perto do Campo %s: %s de estrada, marcados no seu mapa. A prefeitura vai pagar %s se estiver feito até ao fim do dia de amanhã. Traga o seu próprio espalhador e sal de estrada, percorra as estradas marcadas com o sal ligado e respeite a velocidade de trabalho do espalhador. %s, da prefeitura, aguarda a sua resposta." />
+		<text name="tc_salting_tooFast" text="Rápido demais para salgar a estrada: no máximo %s" />
 		<text name="tc_injury_title" text="%s ferido no trabalho" />
 		<text name="tc_injury_body" text="%s %s. Nada está quebrado, mas eles estão afastados do trabalho por %d dia(s), contando hoje: %s." />
 		<text name="tc_injury_bodyOnJob" text="%s %s. Eles foram atendidos e estão concluindo o trabalho, mas ficarão afastados do trabalho por %d dia(s) assim que retornarem." />
@@ -3032,6 +3076,10 @@
 		<text name="tc_supplies_columnBale" text="Fardos" />
 		<text name="tc_supplies_columnAdvert" text="Anúncio" />
 		<text name="tc_supplies_emptyBales" text="Nenhum fardo de palha, feno ou silagem na quinta" />
+		<text name="tc_supplies_viewBaleSales" text="À venda" />
+		<text name="tc_supplies_columnForSale" text="À venda" />
+		<text name="tc_supplies_columnBalePrice" text="Preço por fardo" />
+		<text name="tc_supplies_emptyBaleSales" text="Nenhum agricultor tem fardos à venda este mês" />
 		<text name="tc_supplies_storage" text="Armazenamento" />
 		<text name="tc_supplies_chipHeld" text="%d em espera" />
 		<text name="tc_supplies_chipNone" text="Nenhum" />
@@ -3134,7 +3182,7 @@
 		<text name="tc_help_jobTypes_2_title" text="Colheita e transporte" />
 		<text name="tc_help_jobTypes_2" text="A colheita pertence ao cliente e precisa chegar ao ponto de venda indicado na oferta (se sua exploração agrícola não puder descarregar lá, ou se for apenas cenário, ela será movida para o ponto mais lucrativo que você puder). São necessários dois trabalhadores, um para a colheita e outro para o transporte, ou você pode fazer tudo sozinho. A colheita não pode ser descarregada em nenhum outro lugar além desse ponto." />
 		<text name="tc_help_jobTypes_3_title" text="Fardos" />
-		<text name="tc_help_jobTypes_3" text="Enfardar e entregar significa enfardar a palha e levar os fardos a um comprador; só você pode fazer isso. Entregar palha significa recolher os fardos que já estão no campo e entregá-los. Esses fardos contam apenas para o seu próprio trabalho, e só o comprador os leva: despeje um em qualquer outro lugar e ele ficará onde cair." />
+		<text name="tc_help_jobTypes_3" text="Os trabalhos de enfardamento são só para você, pois o ajudante de IA do jogo não consegue enfardar, mas alguém da sua equipe pode conduzir a enfardadeira com o Courseplay. Enfardar e entregar significa enfardar a palha e levar os fardos a um comprador; só você pode fazer isso. Entregar palha significa recolher os fardos que já estão no campo e entregá-los. Esses fardos contam apenas para o seu próprio trabalho, e só o comprador os leva: despeje um em qualquer outro lugar e ele ficará onde cair." />
 		<text name="tc_help_jobTypes_4_title" text="Outros trabalhos" />
 		<text name="tc_help_jobTypes_4" text="Alguns trabalhos surgem de situações inesperadas: limpeza de lixo descartado ilegalmente ou árvores caídas, arar um campo que vândalos destruíram ou ajudar um agricultor. Esses trabalhos são abordados em páginas específicas." />
 		<text name="tc_help_jobTypes_5_title" text="Quem pode fazer isso" />
@@ -3142,6 +3190,8 @@
 		<text name="tc_help_jobTypes_6_title" text="Silagem" />
 		<text name="tc_help_jobTypes_6" text="Um agricultor com um silo trincheira vazio no quintal pode querer que um campo de erva seja posto nele. Ceife o campo, leve a erva para o silo (fresca ou pré-seca), passe por cima até estar totalmente compactada e depois cubra-a. Só você pode aceitar, mas pode passar partes ao seu pessoal com o Courseplay ou o AutoDrive. Enquanto durar o trabalho pode descarregar, empurrar e carregar com pá nesse silo, mas em mais nenhum sítio do quintal. Os detalhes do trabalho mostram quanto tem de entrar: cerca de nove décimos do que o campo dá. Fica feito quando o silo é coberto com essa quantidade dentro. Se o cobrir com menos ou falhar o prazo, o trabalho falha e o agricultor esvazia o silo. Depois de fermentada, o agricultor dá-a ao gado e o silo fica livre outra vez." />
 		<text name="tc_help_jobTypes_7" text="O milho também pode ir para o silo enquanto ainda está verde. Leve uma ensiladeira, uma plataforma que pique milho, reboques para andar ao lado e algo pesado para compactar. É oferecido desde que a cultura está pronta a picar até amadurecer para a colheita, seja quando for no seu mapa, e só onde o silo do agricultor aguenta tudo o que o campo dá. Um hectare dá muito mais do que a erva, por isso planeie o transporte. Se o campo der menos do que o esperado, a quantidade necessária baixa quando estiver tudo picado. O resto é igual à erva." />
+		<text name="tc_help_jobTypes_8_title" text="Inverno"/>
+		<text name="tc_help_jobTypes_8" text="A maior parte do trabalho de campo para no inverno. Os clientes não querem cultivar solo gelado e só pedem lavoura no primeiro mês de inverno (com o crescimento sazonal ativado, num mapa onde neva). Nos seus próprios campos, a decisão é sua. Em contrapartida, os agricultores chamam-no mais vezes: para fardos, peças para as máquinas deles, paletes para vender e materiais de construção."/>
 		<text name="tc_help_planning_title" text="A separador &quot;Trabalhos&quot;" />
 		<text name="tc_help_planning_1" text="A separador &quot;Trabalhos&quot; lista tudo o que você aceitou. &quot;Pronto agora&quot; mostra o trabalho que pode ser feito hoje, do mais próximo para o mais distante. &quot;Próximos&quot; mostra o trabalho que ainda não está pronto, como uma colheita, pela data em que pode começar." />
 		<text name="tc_help_planning_2_title" text="Detalhes do Trabalho" />
@@ -3359,7 +3409,7 @@
 		<text name="tc_help_parking_2_title" text="Escolhendo onde estacionar" />
 		<text name="tc_help_parking_2" text="Posicione-se em um espaço reservado e pressione Shift+R (no controle, atribua-a em Controles) para reservá-lo para determinados tipos de máquinas ou máquinas específicas. Elas irão primeiro para esse espaço e, quando o espaço reservado estiver cheio, serão movidas para um espaço não filtrado do mesmo tipo. O uso atual, no topo, define para que serve: veículos, implementos, colheitadeiras ou reparos. Abaixo dela, cada uma das suas máquinas mostra se cabe. Estacionar já salva a vaga e a preenche na hora com as máquinas livres que ela aceita. Saia do caminho se for solicitado." />
 		<text name="tc_help_parking_3_title" text="Sem espaço" />
-		<text name="tc_help_parking_3" text="Uma máquina sem espaço livre do mesmo tipo aguarda, e a Caixa de Entrada oferece a opção de enviá-la para a loja. Coloque mais espaços, limpe os que você já tem ou envie-a." />
+		<text name="tc_help_parking_3" text="Uma máquina sem espaço livre do mesmo tipo aguarda, e a Caixa de Entrada oferece a opção de enviá-la para a loja. Coloque mais espaços, limpe os que você já tem ou envie-a. Um reboque com fardos ou paletes, presos ou soltos, fica onde está e você é avisado: descarregue-o e depois estacione. Um reboque de fardos que segura os próprios fardos é estacionado com eles." />
 		<text name="tc_help_parking_4_title" text="Visualizando-as" />
 		<text name="tc_help_parking_4" text="Os espaços só são visíveis no menu de construção, a menos que você ative a opção &quot;Mostrar espaços de estacionamento&quot; nas configurações ou pressione Ctrl+P (tecla direita). Linhas acima do chão os delimitam: veículos em azul, implementos em verde, colheitadeiras em laranja, zonas de reparo em vermelho e pontos de parada em branco." />
 		<text name="tc_help_spots_title" text="Lugares para ficar em pé e assentos" />
@@ -3457,6 +3507,8 @@
 		<text name="tc_help_yardJobs_6" text="Um agricultor satisfeito com uma entrega dos seus fardos pode pedir-lhe que o abasteça com regularidade: um certo número de fardos de cada vez, feno em julho e agosto todos os anos, palha de agosto a outubro, silagem a cada três meses (nas mesmas estações num mapa do hemisfério sul), a um preço fixado quando aceita. Quando uma entrega está para vir, aparece como um trabalho já aceite, com um lembrete, e a área é marcada como antes: entregue até ao fim desses meses. Falhar uma custa-lhe com o agricultor como qualquer trabalho, e duas falhas terminam o acordo; cada entrega cumprida ganha-lhe a boa vontade dele. Os seus acordos estão na vista Fardos do separador Abastecimentos, onde pode cancelar um, embora o agricultor não vá pensar tão bem de si. Se o manipulador telescópico do agricultor não estiver, os fardos vão na mesma para o pátio dele, sem ele; sem pátio que se possa usar, vão para a orla de um dos seus campos. Em qualquer dos casos, traga o seu próprio equipamento para descarregar. Ao aceitar, escolhe quantos fardos tem cada entrega; o preço por litro é o do agricultor. A maioria dos agricultores propõe continuar quando um acordo é cumprido até ao fim." />
 		<text name="tc_help_yardJobs_7_title" text="Vender animais" />
 		<text name="tc_help_yardJobs_7" text="Um agricultor com animais no pátio tem alguns para vender e ninguém para dirigir. O reboque de gado dele espera carregado no pátio, ou na borda de um dos campos se não houver espaço. Traga um trator, leve-o ao negociante de animais e pare: os animais descem sozinhos. Depois devolva o reboque onde o encontrou e desengate-o. Você recebe pelo transporte; o dinheiro dos animais é dele. Se forem vendidos mas o reboque não tiver voltado até o prazo, você recebe metade e perde um pouco da consideração do agricultor." />
+		<text name="tc_help_yardJobs_8_title" text="Comprar fardos" />
+		<text name="tc_help_yardJobs_8" text="Falta-lhe palha, feno ou silagem? Veja o que sobra aos agricultores na vista À venda do separador Abastecimentos. É mais barato do que na loja e a lista muda todos os meses: o feno é mais fácil de encontrar no verão e a palha depois da colheita. Um agricultor que o aprecia pede um pouco menos, e um zangado consigo não lhe vende nada. Depois de pagar, os fardos ficam numa área marcada do pátio para os recolher, com o manipulador telescópico do agricultor para carregar, se estiver livre. Recolha-os até ao fim do dia (ou do dia seguinte, se comprar a partir das 14:00). Os que deixar continuam a ser seus, mas o agricultor não vai gostar." />
 		<text name="tc_help_cat_show" text="Exposição agrícola" />
 		<text name="tc_help_show_title" text="A exposição do condado" />
 		<text name="tc_help_show_1" text="Todos os anos, no final do verão, após a colheita, um agricultor organiza a exposição do condado em suas terras: classes de gado em um campo de exposição gramado e uma competição de arado em restolho ao lado (onde os campos são pequenos, em outro campo próximo; a aba Exposição o nomeia e cada parcela está no mapa no dia), tudo em um único dia. É anunciado com dois ou três meses de antecedência na Caixa de Entrada, com um lembrete uma semana antes e outro no dia. Placas são colocadas ao redor da área um mês antes e o local é marcado no mapa. Nunca há um leilão e uma exposição ao mesmo tempo." />
@@ -3569,6 +3621,8 @@
 		<text name="tc_help_clearing_5" text="Recusar trabalho da câmara custa-lhe reputação." />
 		<text name="tc_help_clearing_6_title" text="Roçada das bermas" />
 		<text name="tc_help_clearing_6" text="Todos os anos, em maio e outubro, a prefeitura oferece a roçada das bermas ao longo de algumas das suas estradas. No multijogador é oferecida a todas as empresas, e a primeira a aceitar fica com o trabalho. Cada troço aparece no seu mapa ao longo da sua estrada e fica verde depois de roçado. Roce-o você mesmo, com qualquer segadora, até ao fim do mês; é pago por metro de estrada. Não precisa de recolher a erva cortada: é retirada quando o trabalho estiver concluído. Perto de um troço, uma linha no chão pode mostrar por onde passar a segadora: ative-a nas Definições ou com Ctrl direito+G." />
+		<text name="tc_help_clearing_7_title" text="Sal nas estradas" />
+		<text name="tc_help_clearing_7" text="No inverno, quando há previsão de neve para o dia seguinte, a prefeitura pode oferecer o trabalho de espalhar sal em algumas das suas estradas. No multijogador é oferecido a todas as empresas, e a primeira a aceitar fica com o trabalho. As estradas aparecem no seu mapa e ficam verdes depois de salgadas; uma passagem serve para as duas faixas. Traga o seu próprio espalhador e sal de estrada suficiente: um percurso longo pode precisar de mais de uma carga. Respeite a velocidade de trabalho do espalhador e termine até ao fim do dia seguinte. Não importa se a neve não vier ou derreter. Se joga com o Red Tape e os programas dele estão ligados, o programa de limpeza de neve dele substitui este trabalho." />
 		<text name="tc_help_news_title" text="Reclamações, protestos e boas notícias" />
 		<text name="tc_help_news_1" text="Nem tudo que acontece é ruim." />
 		<text name="tc_help_news_2_title" text="Boas notícias" />

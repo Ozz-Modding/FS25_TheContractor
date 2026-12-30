@@ -168,6 +168,7 @@
 		<text name="tc_equipment_need_baleTransport" text="Wat je ook gebruikt om balen te verplaatsen (balenlader, aanhanger, voorlader)" />
 		<text name="tc_equipment_need_disposalSkip" text="Een afvalcontainer om de stukken naartoe te brengen (tabblad Aannemer in het bouwmenu)" />
 		<text name="tc_equipment_need_chainsaw" text="Kettingzaag" />
+		<text name="tc_equipment_need_saltSpreader" text="Zoutstrooier, en strooizout om hem te vullen" />
 		<text name="tc_equipment_need_trailerTractor" text="Een tractor om de aanhanger van de boer te trekken (deze staat vol op hun erf)" />
 		<text name="tc_equipment_need_palletFlatbed" text="Een dieplader of platte wagen (en een heftruck of lader) voor de pallets van de boer op zijn erf" />
 		<text name="tc_equipment_need_animalTrailerTractor" text="Een tractor voor de veetrailer van de boer (staat geladen klaar)" />
@@ -434,7 +435,9 @@
 		<text name="tc_jobType_spillRecovery" text="Gemorst stro opruimen Oogst" />
 		<text name="tc_jobType_fallenTree" text="Omgevallen bomen opruimen" />
 		<text name="tc_jobType_roadsideVerge" text="Bermen maaien" />
+		<text name="tc_jobType_roadSalting" text="Wegen strooien" />
 		<text name="tc_jobType_yardBales" text="Balen afleveren" />
+		<text name="tc_jobType_collectBales" text="Balen ophalen" />
 		<text name="tc_jobType_yardHaul" text="Een lading verkopen" />
 		<text name="tc_jobType_yardPallets" text="Pallets verkopen" />
 		<text name="tc_jobType_yardAnimals" text="Dieren verkopen" />
@@ -621,6 +624,8 @@
 		<text name="finance_tcWasteDisposal" text="Stortgelden" />
 		<text name="tc_moneyType_auctionPurchase" text="Machineveilingen" />
 		<text name="finance_tcAuctionPurchase" text="Machineveilingen" />
+		<text name="tc_moneyType_balePurchase" text="Balen van boeren" />
+		<text name="finance_tcBalePurchase" text="Balen van boeren" />
 		<text name="tc_moneyType_showPrizes" text="Showprijzen" />
 		<text name="finance_tcShowPrizes" text="Showprijzen" />
 		<text name="tc_moneyType_showGames" text="Kermisspellen" />
@@ -1904,6 +1909,40 @@
 		<text name="tc_baleSupply_dialog_ask" text="%s vraagt zo'n %d balen %s per keer, %s, voor %s." />
 		<text name="tc_baleSupply_dialog_pays" text="Elke levering betaalt %s (%s)." />
 		<text name="tc_baleSupply_dialog_note" text="%s bepaalt de prijs per liter, vast voor de hele afspraak: meer balen betalen meer." />
+		<text name="tc_baleSales_buyButton" text="Balen kopen" />
+		<text name="tc_baleSales_sectionBales" text="Balen" />
+		<text name="tc_baleSales_sectionPrice" text="Prijs" />
+		<text name="tc_baleSales_sectionSeller" text="Verkoper" />
+		<text name="tc_baleSales_available" text="Te koop" />
+		<text name="tc_baleSales_shape" text="Vorm" />
+		<text name="tc_baleSales_round" text="Rond" />
+		<text name="tc_baleSales_square" text="Vierkant" />
+		<text name="tc_baleSales_size" text="Baalgrootte" />
+		<text name="tc_baleSales_perBale" text="Bij de boer" />
+		<text name="tc_baleSales_shopPrice" text="In de winkel" />
+		<text name="tc_baleSales_dialog_lot" text="%s heeft %d balen %s (%s per stuk)" />
+		<text name="tc_baleSales_dialog_cost" text="Kosten: %s (%s per stuk)" />
+		<text name="tc_baleSales_dialog_shop" text="Prijs in de winkel: %s" />
+		<text name="tc_baleSales_dialog_collect" text="Haal ze op vóór het einde van %s." />
+		<text name="tc_baleSales_dialog_kit" text="De verreiker van de boer staat klaar om ze te laden." />
+		<text name="tc_baleSales_dialog_noKit" text="De verreiker van de boer is niet vrij, dus neem je eigen mee." />
+		<text name="tc_baleSales_dialog_buy" text="Kopen" />
+		<text name="tc_baleSales_problem_gone" text="Die balen zijn niet meer te koop." />
+		<text name="tc_baleSales_problem_count" text="Kies hoeveel balen je wilt kopen." />
+		<text name="tc_baleSales_problem_refuses" text="Deze boer wil op dit moment geen zaken met je doen." />
+		<text name="tc_baleSales_problem_busy" text="Er loopt al een andere klus op het erf van deze boer. Probeer het daarna opnieuw." />
+		<text name="tc_baleSales_problem_funds" text="Zoveel kun je niet betalen." />
+		<text name="tc_baleSales_problem_noRoom" text="Er is geen plek voor de balen op het erf van de boer. Probeer het later, of koop bij iemand anders." />
+		<text name="tc_baleSales_problem_permission" text="Je hebt geen toestemming om voor je boerderij te kopen." />
+		<text name="tc_baleSales_problem_failed" text="De balen konden niet worden klaargelegd, dus er is niets in rekening gebracht." />
+		<text name="tc_baleSales_boughtNotification" text="%d balen %s gekocht. Plaats: %s. Haal ze op vóór het einde van %s." />
+		<text name="tc_baleSales_leftTitle" text="Je balen (%s)" />
+		<text name="tc_baleSales_leftBody" text="Je balen (%s) liggen nog op mijn erf, het zijn er %d, en ze liggen in de weg. Kom ze zo snel mogelijk ophalen. %s" />
+		<text name="tc_collectBales_chip" text="%d%% opgehaald" />
+		<text name="tc_collectBales_summaryLine" text="%s, %s" />
+		<text name="tc_collectBales_overNotification" text="Je balen zijn niet allemaal op tijd opgehaald. Ze liggen nog op het erf van de boer." />
+		<text name="tc_collectBales_completedReport" text="Dit waren je eigen balen. Er is niets voor betaald of verschuldigd." />
+		<text name="tc_collectBales_note" text="Je %d balen %s liggen in het gemarkeerde vak op het erf van de boer. Haal ze allemaal weg vóór het einde van de dag." />
 		<text name="tc_yardHaul_eventName" text="Een boer heeft een lading te verkopen" />
 		<text name="tc_yardHaul_offerTitle" text="Kun je een lading voor me verkopen?" />
 		<text name="tc_yardHaul_offerBody_injured" text="Mijn werknemer is gewond en kan een tijdje niet rijden, en ik heb niemand anders. De trailer staat vol op het erf: ongeveer %s van %s die naar %s moet. Zou je een tractor kunnen brengen, de lading daarheen brengen en lossen? Ik betaal je voor het transport; het geld voor de oogst krijg ik. Bedankt, %s" />
@@ -2257,6 +2296,7 @@
 		<text name="tc_parking_parkAllConfirm" text="Parkeer alle machines die nog niet op een parkeerplaats staan? Alles wat in gebruik is, onderweg is of met een chauffeur is, wordt met rust gelaten en werktuigen worden losgekoppeld om apart te worden geparkeerd. Machines met autoparkeren uit blijven staan." />
 		<text name="tc_parking_parkAllParked" text="Geparkeerde machines: %s" />
 		<text name="tc_parking_parkAllNoRoom" text="Geen vrije parkeerplaats voor %s, dus deze is blijven staan waar hij is. Plaats een parkeerplaats voor een voertuig, werktuig of oogstmachine naar wens, of maak er een vrij." />
+		<text name="tc_parking_leftLoaded" text="Nog geladen, dus blijven staan: %s. Eerst lossen, dan parkeren." />
 		<text name="tc_parking_parkAllNothing" text="Niets te parkeren: elke vrije machine staat al op een parkeerplaats. Machines met autoparkeren uit blijven staan." />
 		<text name="tc_parking_slotStepOut" text="Stap uit de parkeerplaats, dan worden je machines erop geparkeerd." />
 		<text name="tc_parking_slotFull" text="Niets geparkeerd: op deze plaats is geen ruimte voor een van je vrije machines." />
@@ -2640,6 +2680,10 @@
 		<text name="tc_verge_offerBody" text="De bermen bij Veld %s moeten gemaaid worden: %s weg, aan beide kanten, ingetekend op je kaart. De gemeente betaalt %s als ze voor het eind van de maand gemaaid zijn. Maai ze zelf, met elke maaier; het maaisel hoef je niet op te halen, het wordt na afloop opgeruimd. %s van de gemeente wacht op je antwoord." />
 		<text name="tc_verge_hudText" text="%s, nog %s stukken" />
 		<text name="tc_verge_sectionsValue" text="%s van %s" />
+		<text name="tc_salting_location" text="Wegen bij Veld %s" />
+		<text name="tc_salting_offerTitle" text="Wegen strooien bij Veld %s" />
+		<text name="tc_salting_offerBody" text="Voor morgen wordt sneeuw voorspeld en de wegen bij Veld %s moeten gestrooid worden: %s weg, ingetekend op je kaart. De gemeente betaalt %s als het voor het eind van morgen klaar is. Neem je eigen zoutstrooier en strooizout mee, rijd de gemarkeerde wegen met de strooier aan en houd je aan de werksnelheid. %s van de gemeente wacht op je antwoord." />
+		<text name="tc_salting_tooFast" text="Te snel om de weg te strooien: maximaal %s" />
 		<text name="tc_injury_title" text="%s gewond op het werk" />
 		<text name="tc_injury_body" text="%s %s. Er is niets gebroken, maar ze zijn %d dag(en) afwezig, vandaag meegerekend: %s." />
 		<text name="tc_injury_bodyOnJob" text="%s %s. Ze zijn behandeld en maken de klus af, maar ze zullen %d dag(en) vrij zijn als ze terug zijn." />
@@ -3032,6 +3076,10 @@
 		<text name="tc_supplies_columnBale" text="Balen" />
 		<text name="tc_supplies_columnAdvert" text="Advertentie" />
 		<text name="tc_supplies_emptyBales" text="Geen stro-, hooi- of kuilbalen op de boerderij" />
+		<text name="tc_supplies_viewBaleSales" text="Te koop" />
+		<text name="tc_supplies_columnForSale" text="Te koop" />
+		<text name="tc_supplies_columnBalePrice" text="Prijs per stuk" />
+		<text name="tc_supplies_emptyBaleSales" text="Geen enkele boer heeft deze maand balen te koop" />
 		<text name="tc_supplies_storage" text="Opslag" />
 		<text name="tc_supplies_chipHeld" text="%d in de wacht" />
 		<text name="tc_supplies_chipNone" text="Geen" />
@@ -3134,7 +3182,7 @@
 		<text name="tc_help_jobTypes_2_title" text="Oogsten en vervoeren" />
 		<text name="tc_help_jobTypes_2" text="De oogst behoort toe aan de klant en moet het in de aanbieding genoemde verkooppunt bereiken (als uw boerderij daar niet kan lossen, of als het alleen voor de sier is, wordt de oogst naar het best betalende verkooppunt gebracht). Er zijn twee werknemers nodig, één voor de oogst en één voor het transport, of u kunt alles zelf doen. De oogst kan nergens anders dan daar worden gelost." />
 		<text name="tc_help_jobTypes_3_title" text="Balen" />
-		<text name="tc_help_jobTypes_3" text="Balen en leveren betekent het stro persen en de balen naar een koper brengen; alleen jij kunt dat doen. Stro leveren betekent balen die al op het veld liggen verzamelen en leveren. Die balen tellen alleen mee voor hun eigen taak, en alleen de koper neemt ze mee: stort er eentje ergens anders en die blijft liggen waar hij terechtkomt." />
+		<text name="tc_help_jobTypes_3" text="Persklussen zijn alleen voor jou, omdat de AI-helper van het spel geen balen kan persen, maar een van je werknemers kan de balenpers met Courseplay rijden. Balen en leveren betekent het stro persen en de balen naar een koper brengen; alleen jij kunt dat doen. Stro leveren betekent balen die al op het veld liggen verzamelen en leveren. Die balen tellen alleen mee voor hun eigen taak, en alleen de koper neemt ze mee: stort er eentje ergens anders en die blijft liggen waar hij terechtkomt." />
 		<text name="tc_help_jobTypes_4_title" text="Overig werk" />
 		<text name="tc_help_jobTypes_4" text="Sommige klussen ontstaan door onverwachte gebeurtenissen: het opruimen van illegaal gestort afval of omgevallen bomen, het omploegen van een veld dat door joyriders is vernield, of het helpen van een boer. Deze worden op aparte pagina's behandeld." />
 		<text name="tc_help_jobTypes_5_title" text="Wie kan het doen" />
@@ -3142,6 +3190,8 @@
 		<text name="tc_help_jobTypes_6_title" text="Kuilvoer" />
 		<text name="tc_help_jobTypes_6" text="Een boer met een lege sleufsilo op zijn erf wil misschien een grasperceel ingekuild hebben. Maai het perceel, breng het gras (vers of voorgedroogd) in de silo, rij erover tot het helemaal verdicht is en dek het dan af. Alleen jij kunt het aannemen, maar je kunt delen aan je personeel overlaten met Courseplay of AutoDrive. Zolang de klus loopt mag je in die silo kippen, schuiven en scheppen, maar nergens anders op het erf. De klusdetails tonen hoeveel erin moet: ongeveer negen tiende van wat het perceel oplevert. De klus is klaar zodra de silo met zoveel erin is afgedekt. Dek je hem met te weinig af of mis je de deadline, dan mislukt de klus en ruimt de boer de silo leeg. Zodra het kuilvoer is uitgebroeid, voert de boer het op en is de silo weer vrij." />
 		<text name="tc_help_jobTypes_7" text="Ook maïs kan de silo in, zolang hij nog groen is. Neem een hakselaar mee, een bek die maïs hakselt, kippers om ernaast te rijden en iets zwaars om mee te verdichten. Het wordt aangeboden vanaf het moment dat het gewas hakselrijp is tot het rijp is voor de oogst, wanneer dat op jouw kaart ook is, en alleen waar in de silo van de boer alles past wat het perceel oplevert. Een hectare levert veel meer op dan gras, dus plan het transport. Levert het perceel minder op dan verwacht, dan daalt de benodigde hoeveelheid zodra alles gehakseld is. De rest is hetzelfde als bij gras." />
+		<text name="tc_help_jobTypes_8_title" text="Winter"/>
+		<text name="tc_help_jobTypes_8" text="In de winter ligt het meeste veldwerk stil. Klanten willen geen bevroren grond laten cultiveren en laten alleen in de eerste wintermaand ploegen (met seizoensgroei aan, op een kaart waar het sneeuwt). Over je eigen velden beslis je zelf. Boeren doen dan wel vaker een beroep op je: voor balen, onderdelen voor hun machines, pallets om te verkopen en bouwmaterialen."/>
 		<text name="tc_help_planning_title" text="Het tabblad 'Taken'" />
 		<text name="tc_help_planning_1" text="Op het tabblad 'Taken' staat alles wat je hebt aangenomen. 'Nu klaar' toont werk dat vandaag kan worden gedaan, met de eerstvolgende deadline bovenaan. 'Aankomend' toont werk dat nog niet klaar is, zoals een oogst, met de datum waarop het kan beginnen." />
 		<text name="tc_help_planning_2_title" text="Taakdetails" />
@@ -3359,7 +3409,7 @@
 		<text name="tc_help_parking_2_title" text="Kiezen welke apparaten waar parkeren" />
 		<text name="tc_help_parking_2" text="Ga in een geplaatste parkeerplaats staan en druk op Shift+R (met een controller: stel hem in bij Besturing) om deze te reserveren voor bepaalde soorten machines of specifieke machines. Deze gaan eerst naar die parkeerplaats en worden naar een ongefilterde parkeerplaats van hetzelfde type verplaatst wanneer deze vol is. Het huidige gebruik bovenaan bepaalt waarvoor de plaats is: voertuigen, werktuigen, oogstmachines of reparaties. Daaronder zie je bij elk van je machines of die past. Nu parkeren slaat de plaats op en vult hem meteen met passende vrije machines. Ga opzij als daarom wordt gevraagd." />
 		<text name="tc_help_parking_3_title" text="Geen ruimte" />
-		<text name="tc_help_parking_3" text="Een machine zonder vrije parkeerplaats van dat type wacht en de inbox biedt aan om deze naar de werkplaats te sturen. Plaats meer parkeerplaatsen, maak de parkeerplaatsen die je hebt vrij of stuur de machine." />
+		<text name="tc_help_parking_3" text="Een machine zonder vrije parkeerplaats van dat type wacht en de inbox biedt aan om deze naar de werkplaats te sturen. Plaats meer parkeerplaatsen, maak de parkeerplaatsen die je hebt vrij of stuur de machine. Een aanhanger met balen of pallets, vastgesjord of los, blijft staan en je krijgt een melding: eerst lossen, dan parkeren. Een balenwagen die zijn balen zelf vasthoudt, wordt met balen en al geparkeerd." />
 		<text name="tc_help_parking_4_title" text="Ze zien" />
 		<text name="tc_help_parking_4" text="Parkeerplaatsen zijn alleen zichtbaar in het bouwmenu, tenzij je 'Parkeerplaatsen weergeven' inschakelt in de instellingen of op Ctrl+P drukt. Lijnen boven de grond geven ze aan: voertuigen blauw, werktuigen groen, oogstmachines oranje, reparatiezones rood en wachtplekken wit." />
 		<text name="tc_help_spots_title" text="Staanden en zitplaatsen" />
@@ -3457,6 +3507,8 @@
 		<text name="tc_help_yardJobs_6" text="Een boer die tevreden is met een levering van je balen, kan je vragen hem regelmatig te bevoorraden: elke keer een aantal balen, hooi elk jaar in juli en augustus, stro van augustus tot oktober, kuilvoer elke drie maanden (in dezelfde seizoenen op een kaart op het zuidelijk halfrond), voor een prijs die vastligt als je akkoord gaat. Als een levering gepland staat, verschijnt die als een al aangenomen opdracht, met een herinnering, en wordt het vak gemarkeerd zoals eerder: lever vóór het einde van die maanden. Een gemiste levering kost je bij de boer zoals elke opdracht, en na twee is de afspraak voorbij; elke nagekomen levering levert je zijn goodwill op. Je afspraken staan in de weergave Balen van het tabblad Voorraden, waar je er een kunt opzeggen, al zal de boer daar minder van je door denken. Is de verreiker van de boer weg, dan gaan de balen toch naar zijn erf, alleen zonder; is er geen erf te gebruiken, dan naar de rand van een van zijn velden. Neem in beide gevallen je eigen materieel mee om te lossen. Als je akkoord gaat, kies je hoeveel balen elke levering is; de prijs per liter bepaalt de boer. De meeste boeren bieden aan door te gaan als een afspraak tot het einde is nagekomen." />
 		<text name="tc_help_yardJobs_7_title" text="Dieren verkopen" />
 		<text name="tc_help_yardJobs_7" text="Een boer met dieren op het erf wil er een paar verkopen en heeft niemand om te rijden. Zijn veetrailer staat geladen op het erf, of aan de rand van een van zijn velden als er geen plaats is. Neem een tractor mee, rijd naar de veehandelaar en stop: de dieren worden vanzelf uitgeladen. Breng de trailer daarna terug naar waar je hem vond en koppel hem af. Je krijgt betaald voor het transport; het geld voor de dieren is voor de boer. Zijn ze verkocht maar is de trailer niet op tijd terug, dan krijg je de helft en daal je wat in de achting van de boer." />
+		<text name="tc_help_yardJobs_8_title" text="Balen kopen" />
+		<text name="tc_help_yardJobs_8" text="Tekort aan stro, hooi of kuilvoer? Bekijk wat boeren over hebben in de weergave Te koop van het tabblad Voorraden. Het is goedkoper dan de winkel en de lijst verandert elke maand: hooi vind je vooral in de zomer en stro na de oogst. Een boer die je graag mag vraagt iets minder, en een boer met wie je ruzie hebt verkoopt je niets. Na betaling liggen de balen in een gemarkeerd vak op zijn erf voor je klaar, met de verreiker erbij om te laden als die vrij is. Haal ze op vóór het einde van de dag (of van de volgende dag, als je vanaf 14:00 koopt). Wat je laat liggen blijft van jou, maar de boer zal er niet blij mee zijn." />
 		<text name="tc_help_cat_show" text="Landbouwshow" />
 		<text name="tc_help_show_title" text="De provinciale show" />
 		<text name="tc_help_show_1" text="Elk jaar, in de nazomer na de oogst, organiseert een boer de provinciale show op zijn land: veeklassen op een grasveld en een ploegwedstrijd op stoppels ernaast (waar de velden klein zijn, op een ander veld in de buurt; het tabblad Show geeft de naam aan en elk perceel staat op de dag zelf op de kaart), allemaal op één dag. Het wordt twee of drie maanden van tevoren aangekondigd in de inbox, met een herinnering een week van tevoren en nog een op de dag zelf. Een maand van tevoren worden er borden in de omgeving geplaatst en de locatie wordt op de kaart gemarkeerd. Er is nooit tegelijkertijd een veiling en een show." />
@@ -3569,6 +3621,8 @@
 		<text name="tc_help_clearing_5" text="Werk van de gemeente afwijzen kost u reputatie." />
 		<text name="tc_help_clearing_6_title" text="Bermen maaien" />
 		<text name="tc_help_clearing_6" text="Elke mei en oktober biedt de gemeente het maaien van de bermen langs een aantal van haar wegen aan. In multiplayer krijgt elk bedrijf het aangeboden, en wie het eerst accepteert krijgt de klus. Elk stuk staat op je kaart langs zijn weg en wordt groen zodra het gemaaid is. Maai het zelf, met elke maaier, voor het eind van de maand; je wordt per meter weg betaald. Het maaisel hoef je niet op te halen: het wordt opgeruimd zodra de klus klaar is. Bij een stuk kan een lijn op de grond laten zien waar je maaier langs moet: zet hem aan in Instellingen of met Rechter Ctrl+G." />
+		<text name="tc_help_clearing_7_title" text="Wegen strooien" />
+		<text name="tc_help_clearing_7" text="Als er in de winter voor de volgende dag sneeuw wordt voorspeld, kan de gemeente het strooien van een aantal van haar wegen aanbieden. In multiplayer krijgt elk bedrijf het aangeboden, en wie het eerst accepteert krijgt de klus. De wegen staan op je kaart en worden groen zodra ze gestrooid zijn; één keer rijden is genoeg voor beide rijstroken. Neem je eigen zoutstrooier en genoeg strooizout mee: een lange route kan meer dan één lading kosten. Houd je aan de werksnelheid van de strooier en zorg dat je voor het eind van de volgende dag klaar bent. Het maakt niet uit of de sneeuw uitblijft of smelt. Speel je met Red Tape en staan de regelingen daarvan aan, dan komt de eigen sneeuwruimregeling in plaats van deze klus." />
 		<text name="tc_help_news_title" text="Klachten, protesten en goed nieuws" />
 		<text name="tc_help_news_1" text="Niet alles wat er gebeurt is slecht." />
 		<text name="tc_help_news_2_title" text="Goed nieuws" />

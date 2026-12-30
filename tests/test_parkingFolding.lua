@@ -25,6 +25,7 @@ local function setup()
     }
     TCJobSiteSetup = { unhitchVehicles = function() end }
     TCEquipmentVisibility = { setVisibleEverywhere = function() end, isHidden = function() return true end }
+    TCTrailerLoad = { isLoaded = function(vehicle) return vehicle.isLoaded == true end }
     TCVehicleLock = { refresh = function() end }
 
     local tc = g_currentMission.TheContractor

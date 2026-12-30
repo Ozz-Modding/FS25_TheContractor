@@ -24,7 +24,17 @@ local function setup()
     TCEquipmentCooldownStartedEvent = { new = function(entry) return entry end }
 
     local tc = g_currentMission.TheContractor
+    world.leftLoaded = {}
     tc.Parking = {
+        leaveLoaded = function(_, _, vehicleIds)
+            local rest = {}
+            for _, vehicleId in ipairs(vehicleIds) do
+                if not world.leftLoaded[vehicleId] then
+                    table.insert(rest, vehicleId)
+                end
+            end
+            return rest
+        end,
         removeVehicles = function(_, vehicleIds)
             for _, vehicleId in ipairs(vehicleIds) do
                 table.insert(world.removedFromParking, vehicleId)
@@ -143,4 +153,17 @@ test("a crew-only cooldown holds the workers and none of the machines", function
     local _, entry = next(cooldown.entriesByFarm[1])
     assertEquals(#entry.vehicleIds, 0)
     assertEquals(entry.jobId, nil, "so its end never washes the player's machines")
+end)
+
+test("a machine left standing with a load on is neither hidden nor buffered", function()
+    local world, cooldown = setup()
+    local tractor, flatbed = world:addVehicle({}), world:addVehicle({})
+    world:addJob({ workerId = 3, vehicles = { tractor, flatbed } })
+    world.leftLoaded[flatbed.id] = true
+
+    cooldown:startCooldown(world.jobs[1])
+
+    assertTrue(cooldown:isVehicleInCooldown(tractor.id))
+    assertEquals(cooldown:isVehicleInCooldown(flatbed.id), false)
+    assertEquals(world.hidden[flatbed.id], nil)
 end)

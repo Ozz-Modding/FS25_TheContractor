@@ -168,6 +168,7 @@
 		<text name="tc_equipment_need_baleTransport" text="Matériel de manutention des balles (chargeuse à balles, remorque, chargeuse frontale)" />
 		<text name="tc_equipment_need_disposalSkip" text="Benne à déchets pour transporter les matériaux (onglet Entrepreneur du menu Construction)" />
 		<text name="tc_equipment_need_chainsaw" text="Tronçonneuse" />
+		<text name="tc_equipment_need_saltSpreader" text="Saleuse, et sel de déneigement pour la remplir" />
 		<text name="tc_equipment_need_trailerTractor" text="Tracteur pour tirer la remorque du fermier (chargée et stationnée dans sa cour)" />
 		<text name="tc_equipment_need_palletFlatbed" text="Un plateau (et un chariot ou un chargeur) pour les palettes du fermier dans sa cour" />
 		<text name="tc_equipment_need_animalTrailerTractor" text="Un tracteur pour tirer la bétaillère du fermier (elle attend chargée)" />
@@ -434,7 +435,9 @@
 		<text name="tc_jobType_spillRecovery" text="Nettoyage des déversements Récolte" />
 		<text name="tc_jobType_fallenTree" text="Déblaiement des arbres tombés" />
 		<text name="tc_jobType_roadsideVerge" text="Faucher les accotements" />
+		<text name="tc_jobType_roadSalting" text="Saler les routes" />
 		<text name="tc_jobType_yardBales" text="Livraison des balles de foin" />
+		<text name="tc_jobType_collectBales" text="Récupérer des balles" />
 		<text name="tc_jobType_yardHaul" text="Vente d'une cargaison" />
 		<text name="tc_jobType_yardPallets" text="Vendre des palettes" />
 		<text name="tc_jobType_yardAnimals" text="Vente d'animaux" />
@@ -621,6 +624,8 @@
 		<text name="finance_tcWasteDisposal" text="Frais de décharge" />
 		<text name="tc_moneyType_auctionPurchase" text="Ventes aux enchères de machines" />
 		<text name="finance_tcAuctionPurchase" text="Ventes aux enchères de machines" />
+		<text name="tc_moneyType_balePurchase" text="Balles d'agriculteurs" />
+		<text name="finance_tcBalePurchase" text="Balles d'agriculteurs" />
 		<text name="tc_moneyType_showPrizes" text="Prix d'exposition" />
 		<text name="finance_tcShowPrizes" text="Prix d'exposition" />
 		<text name="tc_moneyType_showGames" text="Jeux de foire" />
@@ -1904,6 +1909,40 @@
 		<text name="tc_baleSupply_dialog_ask" text="%s demande environ %d balles de %s à chaque fois, %s, pendant %s." />
 		<text name="tc_baleSupply_dialog_pays" text="Chaque livraison rapporte %s (%s)." />
 		<text name="tc_baleSupply_dialog_note" text="%s fixe le prix au litre pour tout l'accord : plus de balles rapportent plus." />
+		<text name="tc_baleSales_buyButton" text="Acheter des balles" />
+		<text name="tc_baleSales_sectionBales" text="Balles" />
+		<text name="tc_baleSales_sectionPrice" text="Prix" />
+		<text name="tc_baleSales_sectionSeller" text="Vendeur" />
+		<text name="tc_baleSales_available" text="À vendre" />
+		<text name="tc_baleSales_shape" text="Forme" />
+		<text name="tc_baleSales_round" text="Ronde" />
+		<text name="tc_baleSales_square" text="Carrée" />
+		<text name="tc_baleSales_size" text="Taille des balles" />
+		<text name="tc_baleSales_perBale" text="Chez l'agriculteur" />
+		<text name="tc_baleSales_shopPrice" text="Au magasin" />
+		<text name="tc_baleSales_dialog_lot" text="%s a %d balles de %s (%s chacune)" />
+		<text name="tc_baleSales_dialog_cost" text="Coût : %s (%s chacune)" />
+		<text name="tc_baleSales_dialog_shop" text="Prix du magasin : %s" />
+		<text name="tc_baleSales_dialog_collect" text="Récupérez-les avant la fin du %s." />
+		<text name="tc_baleSales_dialog_kit" text="Le chariot télescopique de l'agriculteur sera là pour les charger." />
+		<text name="tc_baleSales_dialog_noKit" text="Le chariot télescopique de l'agriculteur n'est pas libre : apportez le vôtre." />
+		<text name="tc_baleSales_dialog_buy" text="Acheter" />
+		<text name="tc_baleSales_problem_gone" text="Ces balles ne sont plus à vendre." />
+		<text name="tc_baleSales_problem_count" text="Choisissez combien de balles acheter." />
+		<text name="tc_baleSales_problem_refuses" text="Cet agriculteur ne veut pas traiter avec vous pour le moment." />
+		<text name="tc_baleSales_problem_busy" text="Un autre travail est en cours dans la cour de cet agriculteur. Réessayez quand il sera terminé." />
+		<text name="tc_baleSales_problem_funds" text="Vous n'avez pas les moyens d'en acheter autant." />
+		<text name="tc_baleSales_problem_noRoom" text="Il n'y a pas de place pour les balles dans la cour de l'agriculteur. Réessayez plus tard ou achetez ailleurs." />
+		<text name="tc_baleSales_problem_permission" text="Vous n'avez pas l'autorisation d'acheter pour votre ferme." />
+		<text name="tc_baleSales_problem_failed" text="Les balles n'ont pas pu être sorties : rien n'a été facturé." />
+		<text name="tc_baleSales_boughtNotification" text="%d balles de %s achetées. Lieu : %s. Récupérez-les avant la fin du %s." />
+		<text name="tc_baleSales_leftTitle" text="Vos balles de %s" />
+		<text name="tc_baleSales_leftBody" text="Vos balles de %s sont encore dans ma cour, il y en a %d, et elles me gênent. Merci de venir les chercher dès que possible. %s" />
+		<text name="tc_collectBales_chip" text="%d%% récupérées" />
+		<text name="tc_collectBales_summaryLine" text="%s, %s" />
+		<text name="tc_collectBales_overNotification" text="Vos balles n'ont pas toutes été récupérées à temps. Elles sont encore dans la cour de l'agriculteur." />
+		<text name="tc_collectBales_completedReport" text="C'étaient vos propres balles. Rien n'a été payé ni dû pour cela." />
+		<text name="tc_collectBales_note" text="Vos %d balles de %s sont dans la zone marquée de la cour de l'agriculteur. Emportez-les toutes avant la fin de la journée." />
 		<text name="tc_yardHaul_eventName" text="Un chargement à vendre pour un agriculteur" />
 		<text name="tc_yardHaul_offerTitle" text="Pourriez-vous vendre un chargement pour moi ?" />
 		<text name="tc_yardHaul_offerBody_injured" text="Mon ouvrier est blessé et ne pourra pas conduire pendant un certain temps, et je n'ai personne d'autre. La remorque est pleine dans la cour : environ %s sur %s qui doivent être livrés à %s. Pourriez-vous amener un tracteur, y transporter le chargement et le décharger ? Je vous paierai pour le transport ; l'argent de la récolte me revient. Merci, %s" />
@@ -2257,6 +2296,7 @@
 		<text name="tc_parking_parkAllConfirm" text="Stationner toutes les machines qui ne sont pas déjà placées. Les machines en cours d'utilisation, sur un chantier ou avec un conducteur ne doivent pas être déplacées, et les outils doivent être dételés pour être stationnés individuellement. Les machines dont le stationnement auto est désactivé restent où elles sont." />
 		<text name="tc_parking_parkAllParked" text="Machines stationnées : %s" />
 		<text name="tc_parking_parkAllNoRoom" text="Aucun emplacement libre pour %s, qui reste donc en place. Placez un emplacement pour véhicule, outil ou moissonneuse-batteuse, ou libérez-en un." />
+		<text name="tc_parking_leftLoaded" text="Encore chargé, donc laissé sur place : %s. Déchargez, puis garez." />
 		<text name="tc_parking_parkAllNothing" text="Aucun emplacement disponible : toutes les machines libres sont déjà stationnées. Les machines dont le stationnement auto est désactivé restent où elles sont." />
 		<text name="tc_parking_slotStepOut" text="Sortez de l'emplacement et vos machines y seront garées." />
 		<text name="tc_parking_slotFull" text="Rien n'a été garé : cet emplacement n'a de place pour aucune de vos machines libres." />
@@ -2640,6 +2680,10 @@
 		<text name="tc_verge_offerBody" text="Les accotements près du champ %s doivent être fauchés : %s de route, des deux côtés, tracés sur votre carte. La mairie paiera %s s'ils sont fauchés d'ici la fin du mois. Fauchez-les vous-même, avec n'importe quelle faucheuse ; inutile de ramasser l'herbe coupée, elle est enlevée une fois le travail fini. %s, à la mairie, attend votre réponse." />
 		<text name="tc_verge_hudText" text="%s, %s sections restantes" />
 		<text name="tc_verge_sectionsValue" text="%s sur %s" />
+		<text name="tc_salting_location" text="Routes près du champ %s" />
+		<text name="tc_salting_offerTitle" text="Salage des routes près du champ %s" />
+		<text name="tc_salting_offerBody" text="De la neige est annoncée pour demain, et les routes près du champ %s doivent être salées : %s de route, tracés sur votre carte. La mairie paiera %s si c'est fait d'ici demain soir. Apportez votre propre saleuse et du sel de déneigement, parcourez les routes marquées en épandant le sel et respectez la vitesse de travail de la saleuse. %s, à la mairie, attend votre réponse." />
+		<text name="tc_salting_tooFast" text="Trop vite pour saler la route : %s au maximum" />
 		<text name="tc_injury_title" text="%s blessé au travail" />
 		<text name="tc_injury_body" text="%s %s. Rien de cassé, mais il/elle est en arrêt de travail pour %d jour(s), en comptant aujourd'hui : %s." />
 		<text name="tc_injury_bodyOnJob" text="%s %s. Ils ont été soignés et poursuivent le travail, mais ils seront en arrêt de travail pendant %d jours à leur retour." />
@@ -3032,6 +3076,10 @@
 		<text name="tc_supplies_columnBale" text="Balles" />
 		<text name="tc_supplies_columnAdvert" text="Annonce" />
 		<text name="tc_supplies_emptyBales" text="Aucune balle de paille, de foin ou d'ensilage à la ferme" />
+		<text name="tc_supplies_viewBaleSales" text="À vendre" />
+		<text name="tc_supplies_columnForSale" text="À vendre" />
+		<text name="tc_supplies_columnBalePrice" text="Prix unitaire" />
+		<text name="tc_supplies_emptyBaleSales" text="Aucun agriculteur ne vend de balles ce mois-ci" />
 		<text name="tc_supplies_storage" text="Stockage" />
 		<text name="tc_supplies_chipHeld" text="%d en attente" />
 		<text name="tc_supplies_chipNone" text="Aucun" />
@@ -3134,7 +3182,7 @@
 		<text name="tc_help_jobTypes_2_title" text="Récolte et transport" />
 		<text name="tc_help_jobTypes_2" text="La récolte appartient au client et doit être acheminée jusqu'au point de vente indiqué dans l'offre (si votre ferme ne peut pas y décharger, ou si ce n'est qu'un lieu de décor, la récolte sera acheminée vers le point de vente le plus rémunérateur possible). Deux ouvriers sont nécessaires : un pour la récolte et un pour le transport. Vous pouvez également effectuer toutes les tâches vous-même. La récolte ne peut être déchargée qu'à cet endroit." />
 		<text name="tc_help_jobTypes_3_title" text="Balles" />
-		<text name="tc_help_jobTypes_3" text="Presser et livrer signifie presser la paille et acheminer les balles jusqu'à un acheteur ; vous seul pouvez effectuer cette tâche. Livrer de la paille signifie ramasser les balles déjà présentes dans le champ et les livrer. Ces balles ne sont comptabilisées que pour leur propre tâche, et seul l'acheteur les récupère : si vous en déposez une ailleurs, elle restera sur place." />
+		<text name="tc_help_jobTypes_3" text="Les travaux de pressage sont réservés au joueur, car l'ouvrier IA du jeu ne sait pas presser, mais un de vos employés peut conduire la presse avec Courseplay. Presser et livrer signifie presser la paille et acheminer les balles jusqu'à un acheteur ; vous seul pouvez effectuer cette tâche. Livrer de la paille signifie ramasser les balles déjà présentes dans le champ et les livrer. Ces balles ne sont comptabilisées que pour leur propre tâche, et seul l'acheteur les récupère : si vous en déposez une ailleurs, elle restera sur place." />
 		<text name="tc_help_jobTypes_4_title" text="Autres travaux" />
 		<text name="tc_help_jobTypes_4" text="Certains travaux sont liés à des événements ponctuels : nettoyage de dépôts sauvages ou d'arbres tombés, labourage d'un champ saccagé par des conducteurs imprudents, ou aide à un agriculteur. Ces tâches sont décrites dans des pages dédiées." />
 		<text name="tc_help_jobTypes_5_title" text="Qui peut s'en charger ?" />
@@ -3142,6 +3190,8 @@
 		<text name="tc_help_jobTypes_6_title" text="Ensilage" />
 		<text name="tc_help_jobTypes_6" text="Un agriculteur qui a un silo couloir vide dans sa cour peut vouloir y mettre un champ d'herbe. Fauchez le champ, mettez l'herbe dans le silo (fraîche ou préfanée), roulez dessus jusqu'à ce qu'elle soit complètement tassée, puis bâchez-la. Vous seul pouvez l'accepter, mais vous pouvez confier des parties à votre personnel avec Courseplay ou AutoDrive. Pendant le travail, vous pouvez décharger, pousser et pelleter dans ce silo, mais nulle part ailleurs dans la cour. Les détails du travail indiquent combien il faut y mettre : environ neuf dixièmes de ce que donne le champ. C'est terminé une fois le silo bâché avec cette quantité. Bâchez-le trop tôt ou manquez l'échéance, et le travail échoue ; l'agriculteur vide alors le silo. Une fois fermenté, l'agriculteur le donne aux bêtes et le silo est de nouveau libre." />
 		<text name="tc_help_jobTypes_7" text="Le maïs peut aussi aller dans le silo, tant qu'il est encore vert. Apportez une ensileuse, un bec qui hache le maïs, des remorques pour rouler à côté et quelque chose de lourd pour tasser. Il est proposé dès que la culture est prête à être hachée et jusqu'à ce qu'elle mûrisse pour la moisson, quel que soit le moment sur votre carte, et seulement là où le silo de l'agriculteur peut contenir tout ce que donne le champ. Un hectare donne bien plus que de l'herbe, alors prévoyez le transport. Si le champ donne moins que prévu, la quantité demandée baisse une fois tout haché. Le reste est comme pour l'herbe." />
+		<text name="tc_help_jobTypes_8_title" text="Hiver"/>
+		<text name="tc_help_jobTypes_8" text="La plupart des travaux des champs s'arrêtent en hiver. Les clients ne veulent pas que l'on travaille un sol gelé au cultivateur et ne demandent de labour que le premier mois d'hiver (avec la croissance saisonnière activée, sur une carte où il neige). Sur vos propres champs, c'est vous qui décidez. En revanche, les agriculteurs vous sollicitent plus souvent : balles, pièces pour leurs machines, palettes à vendre et matériaux de construction."/>
 		<text name="tc_help_planning_title" text="Onglet « Tâches »" />
 		<text name="tc_help_planning_1" text="L'onglet « Tâches » répertorie toutes les tâches que vous avez acceptées. La section « Prêt maintenant » affiche les tâches pouvant être effectuées aujourd'hui, de la plus proche à la plus ancienne. La section « À venir » affiche les tâches qui ne sont pas encore prêtes, comme une récolte, classées par date de début possible." />
 		<text name="tc_help_planning_2_title" text="Détails de la tâche" />
@@ -3359,7 +3409,7 @@
 		<text name="tc_help_parking_2_title" text="Choisir l'emplacement des machines" />
 		<text name="tc_help_parking_2" text="Placez-vous dans un emplacement et appuyez sur Maj+R (à la manette, attribuez-la dans Commandes) pour le réserver à certains types de machines ou à des machines spécifiques. Elles seront prioritaires et, une fois l'emplacement plein, elles seront déplacées vers un emplacement libre du même type. L'usage actuel, en haut, définit à quoi il sert : véhicules, outils, moissonneuses ou réparations. En dessous, chacune de vos machines indique si elle rentre. Garer enregistre l'emplacement et le remplit aussitôt avec les machines libres qu'il accepte. Écartez-vous si on vous le demande." />
 		<text name="tc_help_parking_3_title" text="Plus de place" />
-		<text name="tc_help_parking_3" text="Une machine sans emplacement libre de son type attend. La boîte de réception vous propose de l'envoyer au magasin. Créez des emplacements supplémentaires, libérez ceux existants ou envoyez-la." />
+		<text name="tc_help_parking_3" text="Une machine sans emplacement libre de son type attend. La boîte de réception vous propose de l'envoyer au magasin. Créez des emplacements supplémentaires, libérez ceux existants ou envoyez-la. Une remorque chargée de balles ou de palettes, sanglées ou non, reste sur place et vous êtes prévenu : déchargez-la, puis garez-la. Une remorque à balles qui maintient elle-même ses balles est garée avec elles." />
 		<text name="tc_help_parking_4_title" text="Les emplacements sont visibles" />
 		<text name="tc_help_parking_4" text="Les emplacements ne sont visibles que dans le menu de construction, sauf si vous activez l'option « Afficher les emplacements de stationnement » dans les paramètres ou si vous appuyez sur Ctrl droit + P. Des lignes au-dessus du sol les délimitent : véhicules en bleu, outils en vert, récolteuses en orange, zones de réparation en rouge et points d'arrêt en blanc." />
 		<text name="tc_help_spots_title" text="Emplacements et sièges" />
@@ -3457,6 +3507,8 @@
 		<text name="tc_help_yardJobs_6" text="Un agriculteur satisfait d'une livraison de vos balles peut vous demander de l'approvisionner régulièrement : un certain nombre de balles à chaque fois, du foin en juillet et août chaque année, de la paille d'août à octobre, de l'ensilage tous les trois mois (aux mêmes saisons sur une carte de l'hémisphère sud), à un prix fixé lorsque vous acceptez. Quand une livraison est due, elle apparaît comme une mission déjà acceptée, avec un rappel, et la zone est délimitée comme avant : livrez avant la fin de ces mois. Une livraison manquée vous coûte auprès de l'agriculteur comme toute mission, et deux mettent fin à l'accord ; chaque livraison tenue vous vaut sa bienveillance. Vos accords se trouvent dans la vue Balles de l'onglet Fournitures, où vous pouvez en annuler un, même si l'agriculteur vous en tiendra rigueur. Si le télescopique de l'agriculteur n'est pas là, les balles vont quand même à sa ferme, sans lui ; s'il n'y a pas de cour utilisable, elles vont en bordure de l'un de ses champs. Dans les deux cas, apportez votre propre matériel pour décharger. En acceptant, vous choisissez le nombre de balles de chaque livraison ; le prix au litre est celui de l'agriculteur. La plupart des agriculteurs proposent de continuer une fois l'accord tenu jusqu'au bout." />
 		<text name="tc_help_yardJobs_7_title" text="Vente d'animaux" />
 		<text name="tc_help_yardJobs_7" text="Un fermier qui a des animaux dans sa cour veut en vendre et n'a personne pour conduire. Sa bétaillère attend, chargée, dans la cour, ou au bord d'un de ses champs s'il n'y a pas la place. Venez avec un tracteur, emmenez-la chez le marchand de bestiaux et arrêtez-vous : les animaux descendent d'eux-mêmes. Ramenez ensuite la bétaillère là où vous l'avez trouvée et dételez-la. Vous êtes payé pour le transport ; l'argent des animaux revient au fermier. Si les animaux sont vendus mais que la bétaillère n'est pas revenue à temps, vous ne touchez que la moitié et le fermier vous apprécie moins." />
+		<text name="tc_help_yardJobs_8_title" text="Acheter des balles" />
+		<text name="tc_help_yardJobs_8" text="Vous manquez de paille, de foin ou d'ensilage ? Voyez ce que les agriculteurs ont en trop dans la vue À vendre de l'onglet Fournitures. C'est moins cher qu'au magasin, et la liste change chaque mois : le foin se trouve surtout en été et la paille après la moisson. Un agriculteur qui vous apprécie demande un peu moins, et un agriculteur fâché avec vous ne vous vend rien. Une fois payées, les balles sont posées dans une zone marquée de sa cour, à vous de les chercher, avec son chariot télescopique pour charger s'il est libre. Récupérez-les avant la fin de la journée (ou du lendemain si vous achetez à partir de 14 h). Celles que vous laissez restent à vous, mais l'agriculteur ne sera pas content." />
 		<text name="tc_help_cat_show" text="Salon agricole" />
 		<text name="tc_help_show_title" text="Concours agricole départemental" />
 		<text name="tc_help_show_1" text="Chaque année, à la fin de l'été après les récoltes, un agriculteur organise le concours agricole départemental sur ses terres : concours d'élevage sur un terrain en herbe et concours de labour sur chaume voisin (lorsque les champs sont petits, sur un autre champ à proximité ; l'onglet « Concours » indique son nom, et chaque parcelle est visible sur la carte le jour même), le tout en une seule journée. L'événement est annoncé deux ou trois mois à l'avance dans la boîte de réception, avec un rappel une semaine avant et un autre le jour même. Des panneaux sont installés aux alentours un mois avant et le site est indiqué sur la carte. Il n'y a jamais de vente aux enchères et de concours agricole simultanément." />
@@ -3569,6 +3621,8 @@
 		<text name="tc_help_clearing_5" text="Refuser un travail de la commune vous coûte de la réputation." />
 		<text name="tc_help_clearing_6_title" text="Fauchage des accotements" />
 		<text name="tc_help_clearing_6" text="Chaque mai et chaque octobre, la mairie propose le fauchage des accotements le long de certaines de ses routes. En multijoueur, chaque entreprise se le voit proposer, et la première à accepter obtient le travail. Chaque tronçon est tracé sur votre carte le long de sa route et passe au vert une fois fauché. Fauchez-le vous-même, avec n'importe quelle faucheuse, avant la fin du mois ; c'est payé au mètre de route. Inutile de ramasser l'herbe coupée : elle est enlevée une fois le travail terminé. Près d'un tronçon, une ligne au sol peut montrer où passer votre faucheuse : activez-la dans les Paramètres ou avec Ctrl droit+G." />
+		<text name="tc_help_clearing_7_title" text="Salage des routes" />
+		<text name="tc_help_clearing_7" text="En hiver, quand de la neige est annoncée pour le lendemain, la mairie propose parfois le salage de certaines de ses routes. En multijoueur, chaque entreprise se le voit proposer, et la première à accepter obtient le travail. Les routes sont tracées sur votre carte et passent au vert une fois salées ; un seul passage suffit pour les deux voies. Apportez votre propre saleuse et assez de sel de déneigement : un long trajet peut demander plus d'un chargement. Respectez la vitesse de travail de la saleuse et terminez avant la fin du lendemain. Peu importe si la neige ne vient pas ou si elle fond. Si vous jouez avec Red Tape et que ses programmes sont activés, son propre programme de déneigement remplace ce travail." />
 		<text name="tc_help_news_title" text="Plaintes, protestations et bonnes nouvelles" />
 		<text name="tc_help_news_1" text="Tout n'est pas forcément négatif." />
 		<text name="tc_help_news_2_title" text="Bonnes nouvelles" />

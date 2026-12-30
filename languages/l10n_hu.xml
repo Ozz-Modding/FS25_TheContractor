@@ -168,6 +168,7 @@
 		<text name="tc_equipment_need_baleTransport" text="Bármivel, amivel bálákat mozgatsz (bálarakodó, pótkocsi, homlokrakodó)" />
 		<text name="tc_equipment_need_disposalSkip" text="Egy hulladéktároló konténer a darabok szállításához (az építési menü Vállalkozó füle)" />
 		<text name="tc_equipment_need_chainsaw" text="Láncfűrész" />
+		<text name="tc_equipment_need_saltSpreader" text="Sószóró és útszóró só hozzá" />
 		<text name="tc_equipment_need_trailerTractor" text="Egy traktor a gazda pótkocsijának vontatásához (tele vár az udvarán)" />
 		<text name="tc_equipment_need_palletFlatbed" text="Platós pótkocsi (és targonca vagy rakodó) a gazda udvarán váró raklapokhoz" />
 		<text name="tc_equipment_need_animalTrailerTractor" text="Egy traktor a gazda állatszállító pótkocsijához (megrakva vár)" />
@@ -434,7 +435,9 @@
 		<text name="tc_jobType_spillRecovery" text="Kiömlött anyag eltakarítása Termény" />
 		<text name="tc_jobType_fallenTree" text="Kidőlt fák eltávolítása" />
 		<text name="tc_jobType_roadsideVerge" text="Útpadka kaszálása" />
+		<text name="tc_jobType_roadSalting" text="Utak sózása" />
 		<text name="tc_jobType_yardBales" text="Bálák kiszállítása" />
+		<text name="tc_jobType_collectBales" text="Bálák elhozása" />
 		<text name="tc_jobType_yardHaul" text="Rakomány eladása" />
 		<text name="tc_jobType_yardPallets" text="Raklapok eladása" />
 		<text name="tc_jobType_yardAnimals" text="Állatok eladása" />
@@ -621,6 +624,8 @@
 		<text name="finance_tcWasteDisposal" text="Lerakási díjak" />
 		<text name="tc_moneyType_auctionPurchase" text="Gépárverések" />
 		<text name="finance_tcAuctionPurchase" text="Gépárverések" />
+		<text name="tc_moneyType_balePurchase" text="Bálák gazdáktól" />
+		<text name="finance_tcBalePurchase" text="Bálák gazdáktól" />
 		<text name="tc_moneyType_showPrizes" text="Kiállítási díjak" />
 		<text name="finance_tcShowPrizes" text="Kiállítási díjak" />
 		<text name="tc_moneyType_showGames" text="Vásári játékok" />
@@ -1904,6 +1909,40 @@
 		<text name="tc_baleSupply_dialog_ask" text="%s alkalmanként kb. %d bálát kér (%s), %s, %s időtartamra." />
 		<text name="tc_baleSupply_dialog_pays" text="Minden szállítás ennyit fizet: %s (%s)." />
 		<text name="tc_baleSupply_dialog_note" text="%s szabja meg a literenkénti árat az egész megállapodásra: több bála többet fizet." />
+		<text name="tc_baleSales_buyButton" text="Bálák vásárlása" />
+		<text name="tc_baleSales_sectionBales" text="Bálák" />
+		<text name="tc_baleSales_sectionPrice" text="Ár" />
+		<text name="tc_baleSales_sectionSeller" text="Eladó gazda" />
+		<text name="tc_baleSales_available" text="Eladó" />
+		<text name="tc_baleSales_shape" text="Alak" />
+		<text name="tc_baleSales_round" text="Körbála" />
+		<text name="tc_baleSales_square" text="Szögletes" />
+		<text name="tc_baleSales_size" text="Bála mérete" />
+		<text name="tc_baleSales_perBale" text="A gazdánál" />
+		<text name="tc_baleSales_shopPrice" text="A boltban" />
+		<text name="tc_baleSales_dialog_lot" text="%s eladó bálái: %d db, %s (darabja %s)" />
+		<text name="tc_baleSales_dialog_cost" text="Költség: %s (darabja %s)" />
+		<text name="tc_baleSales_dialog_shop" text="A bolt ára: %s" />
+		<text name="tc_baleSales_dialog_collect" text="Hozd el őket eddig a napig: %s." />
+		<text name="tc_baleSales_dialog_kit" text="A gazda teleszkópos rakodója ott lesz a felrakodáshoz." />
+		<text name="tc_baleSales_dialog_noKit" text="A gazda teleszkópos rakodója nem szabad, ezért hozd a sajátodat." />
+		<text name="tc_baleSales_dialog_buy" text="Vásárlás" />
+		<text name="tc_baleSales_problem_gone" text="Ezek a bálák már nem eladók." />
+		<text name="tc_baleSales_problem_count" text="Válaszd ki, hány bálát veszel." />
+		<text name="tc_baleSales_problem_refuses" text="Ez a gazda most nem akar veled üzletelni." />
+		<text name="tc_baleSales_problem_busy" text="Ennek a gazdának az udvarán épp másik munka folyik. Próbáld újra, ha véget ért." />
+		<text name="tc_baleSales_problem_funds" text="Ennyit nem engedhetsz meg magadnak." />
+		<text name="tc_baleSales_problem_noRoom" text="A gazda udvarán nincs hely a báláknak. Próbáld később, vagy vegyél mástól." />
+		<text name="tc_baleSales_problem_permission" text="Nincs engedélyed a gazdaságod nevében vásárolni." />
+		<text name="tc_baleSales_problem_failed" text="A bálákat nem sikerült kirakni, ezért nem vontunk le semmit." />
+		<text name="tc_baleSales_boughtNotification" text="%d bála megvéve, %s. Hely: %s. Hozd el őket eddig a napig: %s." />
+		<text name="tc_baleSales_leftTitle" text="A báláid (%s)" />
+		<text name="tc_baleSales_leftBody" text="A báláid (%s) még mindig az udvaromon vannak, %d darab, és útban vannak. Kérlek, vidd el őket, amint tudod. %s" />
+		<text name="tc_collectBales_chip" text="%d%% elhozva" />
+		<text name="tc_collectBales_summaryLine" text="%s, %s" />
+		<text name="tc_collectBales_overNotification" text="Nem hoztad el időben az összes báládat. Még mindig a gazda udvarán vannak." />
+		<text name="tc_collectBales_completedReport" text="Ezek a saját báláid voltak. Nem járt érte fizetség." />
+		<text name="tc_collectBales_note" text="A báláid (%d db, %s) a gazda udvarának kijelölt részén vannak. Vidd el mindet a nap végéig." />
 		<text name="tc_yardHaul_eventName" text="Egy gazda rakománya eladó" />
 		<text name="tc_yardHaul_offerTitle" text="Eladnál nekem egy rakományt?" />
 		<text name="tc_yardHaul_offerBody_injured" text="A munkásom megsérült, és egy darabig nem fog vezetni, és nincs másom. A pótkocsi tele van az udvaron: kb. %s a %s-ból, aminek a %s-ba kell kerülnie. Tudnál hozni egy traktort, elviszni oda és lerakni? Én fizetem neked a fuvart; a terményért járó pénz nekem jön. Köszönöm, %s" />
@@ -2257,6 +2296,7 @@
 		<text name="tc_parking_parkAllConfirm" text="Minden olyan gép leparkolása, amely még nincs parkolóhelyen? Bármi, ami használatban van, munkán van vagy vezetővel van, békén marad, és a munkagépeket lekapcsolják, hogy önállóan leparkolják. A kikapcsolt autoparkolású gépek a helyükön maradnak." />
 		<text name="tc_parking_parkAllParked" text="Parkolóban lévő gépek: %s" />
 		<text name="tc_parking_parkAllNoRoom" text="Nincs szabad parkolóhely a %s számára, ezért ott hagytuk őket, ahol vannak. Helyezz el egy megfelelő jármű-, munkagép- vagy betakarítógép-parkolóhelyet, vagy üríts ki egyet." />
+		<text name="tc_parking_leftLoaded" text="Még meg van rakva, ezért a helyén maradt: %s. Rakodd le, majd parkold le." />
 		<text name="tc_parking_parkAllNothing" text="Nincs mit parkolni: minden szabad gép már van egy parkolóhelyen. A kikapcsolt autoparkolású gépek a helyükön maradnak." />
 		<text name="tc_parking_slotStepOut" text="Lépj ki a parkolóhelyről, és a gépeid oda parkolnak." />
 		<text name="tc_parking_slotFull" text="Semmi sem parkolt le: ezen a helyen egyik szabad gépednek sincs elég hely." />
@@ -2640,6 +2680,10 @@
 		<text name="tc_verge_offerBody" text="A %s mező közelében lévő útpadkákat le kell kaszálni: %s út, mindkét oldalon, a térképeden megjelölve. A tanács %s összeget fizet, ha a hónap végéig lekaszálod őket. Kaszáld le magad, bármilyen kaszával; a levágott füvet nem kell összeszedned, a munka végén elszállítják. %s a tanácstól várja a válaszodat." />
 		<text name="tc_verge_hudText" text="%s, hátralévő szakaszok: %s" />
 		<text name="tc_verge_sectionsValue" text="%s / %s" />
+		<text name="tc_salting_location" text="Utak a %s mező közelében" />
+		<text name="tc_salting_offerTitle" text="Utak sózása a %s mező közelében" />
+		<text name="tc_salting_offerBody" text="Holnapra havat jeleznek, és a %s mező közelében lévő utakat sózni kell: %s út, a térképeden megjelölve. A tanács %s összeget fizet, ha holnap estig elkészül. Hozd a saját sószóródat és útszóró sót, menj végig a megjelölt utakon bekapcsolt sószóróval, és tartsd a munkasebességét. %s a tanácstól várja a válaszodat." />
+		<text name="tc_salting_tooFast" text="Túl gyors az út sózásához: legfeljebb %s" />
 		<text name="tc_injury_title" text="%s munkahelyi sérülés" />
 		<text name="tc_injury_body" text="%s %s. Semmi sem tört el, de %d napig nem dolgoznak, a mai napot is számítva: %s." />
 		<text name="tc_injury_bodyOnJob" text="%s %s. Összefoltozták őket, és elvégzik a munkát, de miután visszatértek, %d napig nem dolgozhatnak." />
@@ -3032,6 +3076,10 @@
 		<text name="tc_supplies_columnBale" text="Bálák" />
 		<text name="tc_supplies_columnAdvert" text="Hirdetés" />
 		<text name="tc_supplies_emptyBales" text="Nincs szalma-, széna- vagy szilázsbála a gazdaságban" />
+		<text name="tc_supplies_viewBaleSales" text="Eladó" />
+		<text name="tc_supplies_columnForSale" text="Eladó" />
+		<text name="tc_supplies_columnBalePrice" text="Darabár" />
+		<text name="tc_supplies_emptyBaleSales" text="Ebben a hónapban egy gazda sem árul bálát" />
 		<text name="tc_supplies_storage" text="Tárolás" />
 		<text name="tc_supplies_chipHeld" text="%d raktáron" />
 		<text name="tc_supplies_chipNone" text="Nincs" />
@@ -3134,7 +3182,7 @@
 		<text name="tc_help_jobTypes_2_title" text="Betakarítás és szállítás" />
 		<text name="tc_help_jobTypes_2" text="A termény a vevőé, és el kell érnie az ajánlatban megnevezett értékesítési pontot (ha a gazdaságod nem tudja ott kirakodni a terményt, vagy csak a tájról van szó, akkor a legjobban fizető helyre kell költöztetni). Két munkás kell hozzá, egy betakarító és egy fuvarozó, vagy te magad is elvégezheted a munkát. A terményt csak ott lehet kirakodni." />
 		<text name="tc_help_jobTypes_3_title" text="Bálák" />
-		<text name="tc_help_jobTypes_3" text="A bálázás és szállítás azt jelenti, hogy a szalma bálázásával a bálákat egy vevőhöz viszik; csak te tudod megcsinálni. A szalma kiszállítása azt jelenti, hogy összegyűjtöd a már a szántóföldön lévő bálákat és kiszállítod őket. Ezek a bálák csak a saját feladatukba számítanak, és csak a vevőjük viszi el őket: ha egyet máshová döntesz, ott marad, ahol landol." />
+		<text name="tc_help_jobTypes_3" text="A bálázási munkákat csak te végezheted, mert a játék MI-segítője nem tud bálázni, de a Courseplay segítségével egy alkalmazottad is vezetheti a bálázót. A bálázás és szállítás azt jelenti, hogy a szalma bálázásával a bálákat egy vevőhöz viszik; csak te tudod megcsinálni. A szalma kiszállítása azt jelenti, hogy összegyűjtöd a már a szántóföldön lévő bálákat és kiszállítod őket. Ezek a bálák csak a saját feladatukba számítanak, és csak a vevőjük viszi el őket: ha egyet máshová döntesz, ott marad, ahol landol." />
 		<text name="tc_help_jobTypes_4_title" text="Egyéb munkák" />
 		<text name="tc_help_jobTypes_4" text="Néhány munka olyan dolgokból adódik, amik történnek: illegális vagy kidőlt fák eltakarítása, egy dőlt mező felszántása, egy joyrider által feltépett mező felszántása, vagy egy gazdálkodó segítése. Ezeket a munkákat külön oldalakon tárgyaljuk." />
 		<text name="tc_help_jobTypes_5_title" text="Ki tudja elvégezni?" />
@@ -3142,6 +3190,8 @@
 		<text name="tc_help_jobTypes_6_title" text="Szilázs" />
 		<text name="tc_help_jobTypes_6" text="Ha egy gazdának üres falközi siló áll az udvarán, előfordulhat, hogy egy füves táblát szeretne betárolni. Kaszáld le a táblát, juttasd a füvet a silóba (frissen vagy fonnyasztva), járd le, amíg teljesen tömör nem lesz, majd takard le. Csak te vállalhatod el, de részeit a Courseplay vagy az AutoDrive segítségével átadhatod a dolgozóidnak. A munka alatt abban a silóban üríthetsz, tolhatsz és lapátolhatsz, máshol az udvaron nem. A munka részletei mutatják, mennyinek kell bekerülnie: nagyjából annak kilenctizede, amit a tábla ad. Akkor kész, amikor a silót ennyivel benne letakarták. Ha kevesebbel takarod le, vagy lejár a határidő, a munka meghiúsul, és a gazda kiüríti a silót. Ha kierjedt, a gazda feletteti, és a siló újra szabad." />
 		<text name="tc_help_jobTypes_7" text="A kukorica is mehet a silóba, amíg még zöld. Hozz egy járvaszecskázót, egy kukoricát szecskázó adaptert, mellette haladó pótkocsikat és valami nehezet a tömörítéshez. Attól kezdve kínálják, hogy a növény szecskázásra kész, egészen addig, amíg be nem érik aratásra, bármikor is legyen ez a térképeden, és csak ott, ahol a gazda silójába belefér minden, amit a tábla ad. Egy hektár sokkal többet ad, mint a fű, ezért tervezd meg a hordást. Ha a tábla a vártnál kevesebbet ad, a szükséges mennyiség csökken, amint mindent felszecskáztál. Minden más ugyanaz, mint a fűnél." />
+		<text name="tc_help_jobTypes_8_title" text="Tél"/>
+		<text name="tc_help_jobTypes_8" text="A legtöbb szántóföldi munka télen szünetel. Az ügyfelek nem kérnek kultivátorozást fagyott talajon, szántást pedig csak az első téli hónapban (bekapcsolt szezonális növekedésnél, olyan térképen, ahol havazik). A saját földjeidről te döntesz. A gazdák viszont gyakrabban keresnek: bálákért, gépalkatrészért, eladandó raklapokkal és építőanyagért."/>
 		<text name="tc_help_planning_title" text="A Munkák fül" />
 		<text name="tc_help_planning_1" text="A Munkák fül mindent felsorol, amit elvállalt. A Kész most a ma elvégezhető munkákat mutatja, a leghamarabb esedékeseket előre. A Közelgőben lévőket mutatja, amelyek még nem készek, például egy betakarítás, a kezdés napjáig." />
 		<text name="tc_help_planning_2_title" text="Munka részletei" />
@@ -3359,7 +3409,7 @@
 		<text name="tc_help_parking_2_title" text="Parkolóhelyek kiválasztása" />
 		<text name="tc_help_parking_2" text="Állj egy elhelyezett parkolóhelyre, és nyomd meg a Shift+R-t (kontrolleren a Vezérlésben állítsd be), hogy megtartsd azt bizonyos típusú vagy adott gépek számára. Először oda mennek, majd egy azonos típusú, szűretlen parkolóhelyre, amikor megtelik. A felül látható jelenlegi cél adja meg, mire való: járművek, munkagépek, betakarítógépek vagy javítás. Alatta minden gépednél látszik, hogy elfér-e. A Parkolás most menti a helyet, és azonnal megtölti a megfelelő szabad gépekkel. Állj félre, ha erre kérnek." />
 		<text name="tc_help_parking_3_title" text="Nincs hely" />
-		<text name="tc_help_parking_3" text="Egy olyan gép várakozik, amelyiken nincs ilyen típusú szabad parkolóhely, és a Beérkezett üzenetek mappa felajánlja, hogy elküldi a műhelybe. Helyezz el további parkolóhelyeket, ürítsd ki a meglévőket, vagy küldd el." />
+		<text name="tc_help_parking_3" text="Egy olyan gép várakozik, amelyiken nincs ilyen típusú szabad parkolóhely, és a Beérkezett üzenetek mappa felajánlja, hogy elküldi a műhelybe. Helyezz el további parkolóhelyeket, ürítsd ki a meglévőket, vagy küldd el. A bálákkal vagy raklapokkal megrakott pótkocsi, akár rögzítettek, akár nem, a helyén marad, és értesítést kapsz: rakodd le, majd parkold le. A báláit saját maga tartó bálaszállító a bálákkal együtt parkol le." />
 		<text name="tc_help_parking_4_title" text="Látni őket" />
 		<text name="tc_help_parking_4" text="A parkolóhelyek csak az építési menüben láthatók, kivéve, ha bekapcsolod a Parkolóhelyek megjelenítése funkciót a beállításokban, vagy megnyomod a Jobb Ctrl+P billentyűkombinációt. A talaj felett vonalak jelölik őket: a járműveket kék, a munkagépeket zöld, a betakarítókat narancssárga, a javítási zónákat piros, az állóhelyeket fehér." />
 		<text name="tc_help_spots_title" text="Állóhelyek és ülések" />
@@ -3457,6 +3507,8 @@
 		<text name="tc_help_yardJobs_6" text="Egy gazda, aki elégedett volt a báláid szállításával, megkérhet, hogy rendszeresen lásd el: alkalmanként bizonyos számú bálát, szénát minden évben júliusban és augusztusban, szalmát augusztustól októberig, szilázst háromhavonta (déli féltekés térképen ugyanezekben az évszakokban), az elfogadáskor rögzített áron. Amikor egy szállítás esedékes, már elfogadott munkaként jelenik meg emlékeztetővel, és a terület ki van jelölve, mint korábban: szállíts e hónapok végéig. Egy elmaradt szállítás a gazdánál ugyanúgy árt neked, mint bármely munka, és két elmaradás megszünteti a megállapodást; minden teljesített szállítás a jóindulatát hozza. A megállapodásaidat a Készletek fül Bálák nézetében találod, ahol fel is mondhatsz egyet, bár a gazda utána nem lesz olyan jó véleménnyel rólad. Ha a gazda teleszkópos rakodója nincs ott, a bálák akkor is az udvarára mennek, csak nélküle; ha nincs használható udvar, valamelyik földje szélére. Mindkét esetben hozz saját gépet a lerakodáshoz. Elfogadáskor te választod meg, hány bála legyen egy szállításban; a literenkénti árat a gazda szabja meg. A legtöbb gazda felajánlja a folytatást, ha a megállapodást végig teljesítetted." />
 		<text name="tc_help_yardJobs_7_title" text="Állatok eladása" />
 		<text name="tc_help_yardJobs_7" text="Egy gazda, akinek állatai vannak az udvarán, eladna néhányat, de nincs, aki vezessen. Az állatszállító pótkocsi megrakva vár az udvaron, vagy ha ott nincs hely, az egyik földje szélén. Hozz egy traktort, vidd el az állatkereskedőhöz, és állj meg: az állatok maguktól lerakodnak. Ezután vidd vissza a pótkocsit oda, ahol találtad, és kapcsold le. A fuvarért fizetnek; az állatok ára a gazdáé. Ha az állatok elkeltek, de a pótkocsi nincs vissza határidőre, a díj felét kapod, és a gazda kevesebbre tart." />
+		<text name="tc_help_yardJobs_8_title" text="Bálák vásárlása" />
+		<text name="tc_help_yardJobs_8" text="Kevés a szalma, a széna vagy a szilázs? A Készletek lap Eladó nézetében látod, mi a felesleges a gazdáknál. Olcsóbb, mint a bolt, és a lista havonta változik: szénát nyáron, szalmát aratás után a legkönnyebb találni. Aki kedvel, kicsit kevesebbet kér, aki haragban van veled, nem ad el neked. Fizetés után a bálák az udvar kijelölt részén várnak rád, és ha szabad, a gazda teleszkópos rakodója is ott lesz. Hozd el őket a nap végéig (vagy a következő napéig, ha 14:00-tól vásárolsz). Amit otthagysz, továbbra is a tiéd, de a gazda nem fog örülni." />
 		<text name="tc_help_cat_show" text="Mezőgazdasági kiállítás" />
 		<text name="tc_help_show_title" text="A megyei kiállítás" />
 		<text name="tc_help_show_1" text="Minden évben, a nyár végén, a betakarítás után egy gazda rendezi meg a megyei kiállítást a földjén: állattenyésztési bemutatótermet tartanak egy füves bemutatótéren, és szántási versenyt a szomszédos tarlón (ahol kicsik a földek, egy másik közeli mezőn; a Kiállítás fül megnevezi, és minden parcella aznap szerepel a térképen), mindezt egyetlen napon. Két-három hónappal előre bejelentik a Beérkezett üzenetek mappában, egy héttel előtte és egy újabb emlékeztetővel aznap. A táblák egy hónappal korábban kerülnek ki a területre, és a helyszínt megjelölik a térképen. Soha nincs egyszerre árverés és kiállítás." />
@@ -3569,6 +3621,8 @@
 		<text name="tc_help_clearing_5" text="Az önkormányzati munka elutasítása rontja a hírnevedet." />
 		<text name="tc_help_clearing_6_title" text="Útpadka-kaszálás" />
 		<text name="tc_help_clearing_6" text="Minden májusban és októberben a tanács felajánlja néhány útja mentén az útpadkák kaszálását. Többjátékos módban minden cég megkapja az ajánlatot, és aki elsőként elfogadja, azé a munka. Minden szakasz az útja mentén látszik a térképeden, és lekaszálás után zöldre vált. Kaszáld le magad, bármilyen kaszával, a hónap végéig; az út méterei után fizetnek. A levágott füvet nem kell összeszedned: a munka végeztével elszállítják. Egy szakasz közelében a talajon egy vonal mutathatja, merre vezesd a kaszát: kapcsold be a Beállításokban vagy a jobb Ctrl+G-vel." />
+		<text name="tc_help_clearing_7_title" text="Utak sózása" />
+		<text name="tc_help_clearing_7" text="Télen, amikor másnapra havat jeleznek, a tanács felajánlhatja néhány útja sózását. Többjátékos módban minden cég megkapja az ajánlatot, és aki elsőként elfogadja, azé a munka. Az utak látszanak a térképeden, és sózás után zöldre váltanak; egy menet mindkét sávra elég. Hozd a saját sószóródat és elég útszóró sót: egy hosszú útvonalhoz egynél több töltet is kellhet. Tartsd a sószóró munkasebességét, és fejezd be a következő nap végéig. Nem számít, ha a hó elmarad vagy elolvad. Ha a Red Tape moddal játszol, és be vannak kapcsolva a programjai, a saját hóeltakarító programja veszi át ennek a munkának a helyét." />
 		<text name="tc_help_news_title" text="Panaszok, tiltakozások és jó hírek" />
 		<text name="tc_help_news_1" text="Nem minden, ami történik, rossz." />
 		<text name="tc_help_news_2_title" text="Jó hírek" />

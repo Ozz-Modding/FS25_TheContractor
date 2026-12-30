@@ -488,6 +488,30 @@ local function isBridge(sample)
     return math.abs(groundY - sample.y) > TCVergeScan.MAX_BRIDGE_GAP
 end
 
+-- 278: the road samples alone, no verges: each with bridge, and nearField
+-- for a field within fieldReach of the road's middle there.
+function TCVergeScan.scanRoads(fieldReach)
+    local V = TCVergeScan
+    local samples = V.sampleRoads()
+    local polygons = getFieldPolygons()
+    for _, sample in ipairs(samples) do
+        sample.bridge = isBridge(sample)
+        local nearby = getNearbyFields(polygons, sample.x, sample.z, fieldReach + V.SAMPLE_STEP)
+        sample.nearField = false
+        if not sample.bridge and #nearby > 0 then
+            for along = -V.SAMPLE_STEP * 0.5, V.SAMPLE_STEP * 0.5, V.SAMPLE_STEP * 0.5 do
+                for step = -3, 3 do
+                    local across = fieldReach * step / 3
+                    sample.nearField = sample.nearField or isOnField(nearby,
+                        sample.x + sample.dirX * along - sample.dirZ * across,
+                        sample.z + sample.dirZ * along + sample.dirX * across)
+                end
+            end
+        end
+    end
+    return samples
+end
+
 -- Profiles every sample's two sides (isCrop: makeProbe's).
 function TCVergeScan.scan(isCrop)
     local samples = TCVergeScan.sampleRoads()

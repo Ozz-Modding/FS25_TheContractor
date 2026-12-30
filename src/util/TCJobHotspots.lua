@@ -179,7 +179,8 @@ end
 -- "<jobId>_<n>". 176's drop points are keyed "<jobId>_delivery", 230's
 -- bunkers "<jobId>_bunker", 254's animal dealers "<jobId>_dealer",
 -- 271's areas in a yard "<jobId>_yard" and at the shop "<jobId>_shop", with
--- an exchange's old machine "<jobId>_old".
+-- an exchange's old machine "<jobId>_old", and 279's bought bales
+-- "bales_<collection id>".
 function TCJobHotspots.getSpotPositions(farmId)
     local positions = {}
     for jobId, vehicle in pairs(TCJobHotspots.getBreakdownMachines(farmId)) do
@@ -203,7 +204,7 @@ function TCJobHotspots.getSpotPositions(farmId)
         end
         if job.spill ~= nil and isTakenOn(job.state) then
             positions[job.id] = { x = job.spill.x, z = job.spill.z }
-        elseif job.yardDelivery ~= nil then
+        elseif job.yardDelivery ~= nil and not job.yardDelivery.collect then
             -- 124: on the farmer's drop area.
             positions[job.id] = TheContractorYardBales.getSpot(job)
         elseif job.yardHaul ~= nil then
@@ -247,6 +248,13 @@ function TCJobHotspots.getSpotPositions(farmId)
             for _, spot in ipairs(TheContractorFallenTree.getJobSpots(job)) do
                 positions[job.id .. "_" .. spot.index] = spot
             end
+        end
+    end
+    -- 279: where bales the farm's bought are lying, job or no job.
+    if tc.BaleSales ~= nil then
+        for key, collection in pairs(tc.BaleSales:getMarkedCollections(farmId)) do
+            positions[key] = { x = collection.x, z = collection.z,
+                radius = math.sqrt(collection.width ^ 2 + collection.length ^ 2) }
         end
     end
     return positions

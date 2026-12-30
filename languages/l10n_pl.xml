@@ -168,6 +168,7 @@
 		<text name="tc_equipment_need_baleTransport" text="Czymkolwiek transportujesz bele (ładowarka do bel, przyczepa, ładowacz czołowy)" />
 		<text name="tc_equipment_need_disposalSkip" text="Kontener do transportu części (zakładka Wykonawca w menu budowy)" />
 		<text name="tc_equipment_need_chainsaw" text="Piła łańcuchowa" />
+		<text name="tc_equipment_need_saltSpreader" text="Solarka i sól drogowa do jej napełnienia" />
 		<text name="tc_equipment_need_trailerTractor" text="Ciągnik do ciągnięcia przyczepy rolnika (czeka pełna na jego podwórku)" />
 		<text name="tc_equipment_need_palletFlatbed" text="Przyczepa platforma (i wózek widłowy lub ładowarka) na palety rolnika na jego podwórzu" />
 		<text name="tc_equipment_need_animalTrailerTractor" text="Ciągnik do przyczepy rolnika na zwierzęta (czeka załadowana)" />
@@ -434,7 +435,9 @@
 		<text name="tc_jobType_spillRecovery" text="Usuń rozsypane zboże" />
 		<text name="tc_jobType_fallenTree" text="Usuń powalone drzewa" />
 		<text name="tc_jobType_roadsideVerge" text="Koszenie poboczy" />
+		<text name="tc_jobType_roadSalting" text="Solenie dróg" />
 		<text name="tc_jobType_yardBales" text="Dostarcz bele" />
+		<text name="tc_jobType_collectBales" text="Odbiór bel" />
 		<text name="tc_jobType_yardHaul" text="Sprzedaj ładunek" />
 		<text name="tc_jobType_yardPallets" text="Sprzedaj palety" />
 		<text name="tc_jobType_yardAnimals" text="Sprzedaż zwierząt" />
@@ -621,6 +624,8 @@
 		<text name="finance_tcWasteDisposal" text="Opłaty za składowanie" />
 		<text name="tc_moneyType_auctionPurchase" text="Aukcje maszyn" />
 		<text name="finance_tcAuctionPurchase" text="Aukcje maszyn" />
+		<text name="tc_moneyType_balePurchase" text="Bele od rolników" />
+		<text name="finance_tcBalePurchase" text="Bele od rolników" />
 		<text name="tc_moneyType_showPrizes" text="Nagrody z wystawy" />
 		<text name="finance_tcShowPrizes" text="Nagrody z wystawy" />
 		<text name="tc_moneyType_showGames" text="Gry jarmarczne" />
@@ -1904,6 +1909,40 @@
 		<text name="tc_baleSupply_dialog_ask" text="%s prosi o około %d bel (%s) za każdym razem, %s, przez %s." />
 		<text name="tc_baleSupply_dialog_pays" text="Każda dostawa płaci %s (%s)." />
 		<text name="tc_baleSupply_dialog_note" text="%s ustala cenę za litr, stałą dla całej umowy: więcej bel to więcej pieniędzy." />
+		<text name="tc_baleSales_buyButton" text="Kup bele" />
+		<text name="tc_baleSales_sectionBales" text="Bele" />
+		<text name="tc_baleSales_sectionPrice" text="Cena" />
+		<text name="tc_baleSales_sectionSeller" text="Sprzedawca" />
+		<text name="tc_baleSales_available" text="Na sprzedaż" />
+		<text name="tc_baleSales_shape" text="Kształt" />
+		<text name="tc_baleSales_round" text="Okrągła" />
+		<text name="tc_baleSales_square" text="Prostokątna" />
+		<text name="tc_baleSales_size" text="Rozmiar beli" />
+		<text name="tc_baleSales_perBale" text="Od rolnika" />
+		<text name="tc_baleSales_shopPrice" text="W sklepie" />
+		<text name="tc_baleSales_dialog_lot" text="%s ma bele na sprzedaż: %d, %s (po %s)" />
+		<text name="tc_baleSales_dialog_cost" text="Koszt: %s (%s za sztukę)" />
+		<text name="tc_baleSales_dialog_shop" text="Cena w sklepie: %s" />
+		<text name="tc_baleSales_dialog_collect" text="Odbierz je do końca dnia: %s." />
+		<text name="tc_baleSales_dialog_kit" text="Ładowarka teleskopowa rolnika będzie na miejscu, by je załadować." />
+		<text name="tc_baleSales_dialog_noKit" text="Ładowarka teleskopowa rolnika jest zajęta, więc weź własną." />
+		<text name="tc_baleSales_dialog_buy" text="Kup" />
+		<text name="tc_baleSales_problem_gone" text="Te bele nie są już na sprzedaż." />
+		<text name="tc_baleSales_problem_count" text="Wybierz, ile bel chcesz kupić." />
+		<text name="tc_baleSales_problem_refuses" text="Ten rolnik nie chce teraz robić z tobą interesów." />
+		<text name="tc_baleSales_problem_busy" text="Na podwórzu tego rolnika trwa inne zlecenie. Spróbuj ponownie, gdy się skończy." />
+		<text name="tc_baleSales_problem_funds" text="Nie stać cię na tyle." />
+		<text name="tc_baleSales_problem_noRoom" text="Na podwórzu rolnika nie ma miejsca na bele. Spróbuj później albo kup od kogoś innego." />
+		<text name="tc_baleSales_problem_permission" text="Nie masz uprawnień do kupowania dla swojego gospodarstwa." />
+		<text name="tc_baleSales_problem_failed" text="Nie udało się wystawić bel, więc nic nie pobrano." />
+		<text name="tc_baleSales_boughtNotification" text="Kupione bele: %d, %s. Miejsce: %s. Odbierz je do końca dnia: %s." />
+		<text name="tc_baleSales_leftTitle" text="Twoje bele (%s)" />
+		<text name="tc_baleSales_leftBody" text="Twoje bele (%s) nadal leżą na moim podwórzu, zostało %d, i zawadzają. Proszę odebrać je jak najszybciej. %s" />
+		<text name="tc_collectBales_chip" text="Odebrano %d%%" />
+		<text name="tc_collectBales_summaryLine" text="%s, %s" />
+		<text name="tc_collectBales_overNotification" text="Nie wszystkie bele odebrano na czas. Nadal leżą na podwórzu rolnika." />
+		<text name="tc_collectBales_completedReport" text="To były twoje własne bele. Nic za to nie zapłacono i nic nie jest należne." />
+		<text name="tc_collectBales_note" text="Twoje bele (%d, %s) leżą w oznaczonym miejscu na podwórzu rolnika. Zabierz je wszystkie do końca dnia." />
 		<text name="tc_yardHaul_eventName" text="Ładunek rolnika do sprzedania" />
 		<text name="tc_yardHaul_offerTitle" text="Czy możesz sprzedać ładunek za mnie?" />
 		<text name="tc_yardHaul_offerBody_injured" text="Mój pracownik jest ranny i przez jakiś czas nie będzie prowadził, a ja nie mam nikogo innego do prowadzenia. Przyczepa stoi pełna na podwórku: około %s z %s, które muszą trafić do %s. Czy mógłbyś podjechać ciągnikiem, zawieźć go tam i wyładować? Zapłacę ci za transport; pieniądze za plony trafiają do mnie. Dziękuję, %s" />
@@ -2257,6 +2296,7 @@
 		<text name="tc_parking_parkAllConfirm" text="Zaparkować każdą maszynę, która nie znajduje się jeszcze na miejscu parkingowym? Wszystko, co jest używane, na miejscu pracy lub z kierowcą, zostaje pozostawione, a narzędzia są odczepiane i parkowane osobno. Maszyny z wyłączonym autoparkowaniem zostają na swoim miejscu." />
 		<text name="tc_parking_parkAllParked" text="Zaparkowane maszyny: %s" />
 		<text name="tc_parking_parkAllNoRoom" text="Brak wolnego miejsca parkingowego dla %s, więc maszyny zostały pozostawione na swoim miejscu. Umieść pojazd, narzędzie lub kombajn w odpowiednim miejscu parkingowym lub zwolnij miejsce." />
+		<text name="tc_parking_leftLoaded" text="Nadal z ładunkiem, więc pozostaje na miejscu: %s. Rozładuj, a potem zaparkuj." />
 		<text name="tc_parking_parkAllNothing" text="Nic do zaparkowania: każda wolna maszyna jest już na miejscu parkingowym. Maszyny z wyłączonym autoparkowaniem zostają na swoim miejscu." />
 		<text name="tc_parking_slotStepOut" text="Wyjdź z miejsca parkingowego, a maszyny zostaną na nim zaparkowane." />
 		<text name="tc_parking_slotFull" text="Nic nie zaparkowano: na tym miejscu nie zmieści się żadna z twoich wolnych maszyn." />
@@ -2640,6 +2680,10 @@
 		<text name="tc_verge_offerBody" text="Pobocza przy polu %s czekają na koszenie: %s drogi, po obu stronach, zaznaczone na twojej mapie. Gmina zapłaci %s, jeśli zostaną skoszone do końca miesiąca. Skoś je sam, dowolną kosiarką; skoszonej trawy nie trzeba zbierać, zostanie uprzątnięta po zakończeniu. %s z gminy czeka na twoją odpowiedź." />
 		<text name="tc_verge_hudText" text="%s, zostało odcinków: %s" />
 		<text name="tc_verge_sectionsValue" text="%s z %s" />
+		<text name="tc_salting_location" text="Drogi przy polu %s" />
+		<text name="tc_salting_offerTitle" text="Solenie dróg przy polu %s" />
+		<text name="tc_salting_offerBody" text="Na jutro zapowiadany jest śnieg, a drogi przy polu %s trzeba posolić: %s drogi, zaznaczone na twojej mapie. Gmina zapłaci %s, jeśli zdążysz do końca jutrzejszego dnia. Przywieź własną solarkę i sól drogową, przejedź zaznaczone drogi z włączoną solarką i trzymaj się jej prędkości roboczej. %s z gminy czeka na twoją odpowiedź." />
+		<text name="tc_salting_tooFast" text="Za szybko, żeby posolić drogę: najwyżej %s" />
 		<text name="tc_injury_title" text="%s ranny w pracy" />
 		<text name="tc_injury_body" text="%s %s. Nic nie jest uszkodzone, ale są zwolnieni z pracy na %d dni, licząc dzisiaj: %s." />
 		<text name="tc_injury_bodyOnJob" text="%s %s. Zostali załatani i dotrzymują kroku, ale po powrocie będą mieli %d dni wolnego." />
@@ -3032,6 +3076,10 @@
 		<text name="tc_supplies_columnBale" text="Bele" />
 		<text name="tc_supplies_columnAdvert" text="Ogłoszenie" />
 		<text name="tc_supplies_emptyBales" text="Brak bel słomy, siana lub kiszonki w gospodarstwie" />
+		<text name="tc_supplies_viewBaleSales" text="Na sprzedaż" />
+		<text name="tc_supplies_columnForSale" text="Na sprzedaż" />
+		<text name="tc_supplies_columnBalePrice" text="Cena za sztukę" />
+		<text name="tc_supplies_emptyBaleSales" text="W tym miesiącu żaden rolnik nie sprzedaje bel" />
 		<text name="tc_supplies_storage" text="Magazynowanie" />
 		<text name="tc_supplies_chipHeld" text="%d wstrzymane" />
 		<text name="tc_supplies_chipNone" text="Brak" />
@@ -3134,7 +3182,7 @@
 		<text name="tc_help_jobTypes_2_title" text="Zbiór i transport" />
 		<text name="tc_help_jobTypes_2" text="Plon należy do klienta i musi dotrzeć do punktu sprzedaży wskazanego w ofercie (jeśli Twoje gospodarstwo nie może tam rozładować słomy lub jest to tylko miejsce docelowe, słoma zostaje przeniesiona do punktu oferującego najlepsze warunki). Wymaga to dwóch pracowników – jednego do zbioru i jednego do transportu – lub możesz to zrobić samodzielnie. Plonu nie można rozładować nigdzie indziej." />
 		<text name="tc_help_jobTypes_3_title" text="Bele" />
-		<text name="tc_help_jobTypes_3" text="Belowanie i dostarczanie oznacza belowanie słomy i dostarczanie jej kupującemu; tylko ty możesz to zrobić. Dostarczanie słomy oznacza zbieranie bel już na polu i dostarczanie ich. Te bele liczą się tylko do ich własnego zlecenia i tylko ich nabywca je odbiera: wysyp jedną gdzie indziej, a zostanie tam, gdzie wyląduje." />
+		<text name="tc_help_jobTypes_3" text="Zlecenia belowania są tylko dla ciebie, bo pomocnik AI w grze nie potrafi belować, ale ktoś z twoich pracowników może prowadzić prasę z Courseplay. Belowanie i dostarczanie oznacza belowanie słomy i dostarczanie jej kupującemu; tylko ty możesz to zrobić. Dostarczanie słomy oznacza zbieranie bel już na polu i dostarczanie ich. Te bele liczą się tylko do ich własnego zlecenia i tylko ich nabywca je odbiera: wysyp jedną gdzie indziej, a zostanie tam, gdzie wyląduje." />
 		<text name="tc_help_jobTypes_4_title" text="Inne prace" />
 		<text name="tc_help_jobTypes_4" text="Niektóre prace wynikają z sytuacji, które się zdarzają: usuwania nielegalnie wyrzuconych lub powalonych drzew, orania pola rozjechanego przez przypadkowych przechodniów lub pomagania rolnikowi. Te kwestie omówiono na osobnych stronach." />
 		<text name="tc_help_jobTypes_5_title" text="Kto może to zrobić?" />
@@ -3142,6 +3190,8 @@
 		<text name="tc_help_jobTypes_6_title" text="Kiszonka" />
 		<text name="tc_help_jobTypes_6" text="Rolnik z pustym silosem przejazdowym na podwórzu może chcieć zakisić w nim pole trawy. Skoś pole, przewieź trawę do silosu (świeżą albo podwiędniętą), jeździj po niej, aż będzie całkiem ubita, a potem ją przykryj. Tylko ty możesz to przyjąć, ale części możesz zlecić pracownikom przez Courseplay albo AutoDrive. W trakcie zlecenia możesz wysypywać, spychać i ładować w tym silosie, ale nigdzie indziej na podwórzu. Szczegóły zlecenia pokazują, ile musi się tam znaleźć: około dziewięciu dziesiątych tego, co da pole. Zlecenie jest wykonane, gdy silos zostanie przykryty z taką ilością w środku. Przykryjesz go z mniejszą ilością albo przegapisz termin, a zlecenie przepada i rolnik opróżnia silos. Gdy kiszonka się ukisi, rolnik nią skarmia i silos znów jest wolny." />
 		<text name="tc_help_jobTypes_7" text="Do silosu może trafić też kukurydza, dopóki jest zielona. Weź sieczkarnię, przystawkę tnącą kukurydzę, przyczepy, które pojadą obok, i coś ciężkiego do ubijania. Zlecenie pojawia się od chwili, gdy uprawa nadaje się do cięcia, aż dojrzeje do zbioru, kiedykolwiek to jest na twojej mapie, i tylko tam, gdzie silos rolnika pomieści wszystko, co da pole. Hektar daje znacznie więcej niż trawa, więc zaplanuj zwózkę. Jeśli pole da mniej, niż oczekiwano, wymagana ilość spadnie, gdy wszystko będzie pocięte. Reszta jest taka sama jak przy trawie." />
+		<text name="tc_help_jobTypes_8_title" text="Zima"/>
+		<text name="tc_help_jobTypes_8" text="Zimą większość prac polowych ustaje. Klienci nie chcą kultywować zmarzniętej ziemi, a orkę zlecają tylko w pierwszym miesiącu zimy (przy włączonym wzroście sezonowym, na mapie, na której pada śnieg). O własnych polach decydujesz samodzielnie. Rolnicy częściej proszą za to o pomoc: o bele, części do maszyn, sprzedaż palet i materiały budowlane."/>
 		<text name="tc_help_planning_title" text="Karta „Zadania”" />
 		<text name="tc_help_planning_1" text="Karta „Zadania” zawiera listę wszystkich podjętych przez Ciebie zadań. „Gotowe teraz” pokazuje zadania, które można wykonać dzisiaj, z terminem wykonania najwcześniej. „Nadchodzące” pokazuje zadania, które nie są jeszcze gotowe, takie jak zbiory, do dnia, w którym będą mogły się rozpocząć." />
 		<text name="tc_help_planning_2_title" text="Szczegóły zadania" />
@@ -3359,7 +3409,7 @@
 		<text name="tc_help_parking_2_title" text="Wybieranie miejsc parkingowych" />
 		<text name="tc_help_parking_2" text="Stań w wyznaczonym miejscu i naciśnij Shift+R (na padzie przypisz go w Sterowaniu), aby zachować je dla niektórych typów maszyn lub konkretnych maszyn. Maszyny te są tam umieszczane jako pierwsze, a następnie, gdy są zapełnione, trafiają do niefiltrowanego miejsca tego samego typu. Obecny cel u góry określa przeznaczenie: pojazdy, narzędzia, kombajny lub naprawy. Pod nim przy każdej twojej maszynie widać, czy się mieści. Zaparkuj teraz zapisuje miejsce i od razu zapełnia je pasującymi wolnymi maszynami. Odsuń się, jeśli pojawi się taka prośba." />
 		<text name="tc_help_parking_3_title" text="Brak miejsca" />
-		<text name="tc_help_parking_3" text="Maszyna bez wolnego miejsca tego typu czeka, a Skrzynka odbiorcza oferuje wysłanie jej do warsztatu. Umieść więcej miejsc parkingowych, zwolnij te, które masz, lub wyślij ją." />
+		<text name="tc_help_parking_3" text="Maszyna bez wolnego miejsca tego typu czeka, a Skrzynka odbiorcza oferuje wysłanie jej do warsztatu. Umieść więcej miejsc parkingowych, zwolnij te, które masz, lub wyślij ją. Przyczepa z belami lub paletami, przypiętymi albo luźnymi, zostaje na miejscu, a ty dostajesz powiadomienie: rozładuj ją, a potem zaparkuj. Przyczepa do bel, która sama trzyma bele, jest parkowana razem z nimi." />
 		<text name="tc_help_parking_4_title" text="Wyświetlanie ich" />
 		<text name="tc_help_parking_4" text="Miejsca parkingowe są widoczne tylko w menu budowy, chyba że włączysz opcję „Pokaż miejsca parkingowe” w ustawieniach lub naciśniesz prawy Ctrl+P. Wyznaczają je linie nad ziemią: pojazdy niebieskie, narzędzia zielone, maszyny żniwne pomarańczowe, strefy napraw czerwone, a miejsca postojowe białe." />
 		<text name="tc_help_spots_title" text="Miejsca stojące i siedzenia" />
@@ -3457,6 +3507,8 @@
 		<text name="tc_help_yardJobs_6" text="Rolnik zadowolony z dostawy twoich bel może poprosić cię o regularne zaopatrywanie: określoną liczbę bel za każdym razem, siano co roku w lipcu i sierpniu, słomę od sierpnia do października, kiszonkę co trzy miesiące (w tych samych porach roku na mapie półkuli południowej), po cenie ustalonej przy zgodzie. Gdy przychodzi termin dostawy, pojawia się ona jako zlecenie już przyjęte, z przypomnieniem, a miejsce jest wyznaczone jak poprzednio: dostarcz do końca tych miesięcy. Nieudana dostawa kosztuje cię u rolnika jak każde zlecenie, a dwie kończą umowę; każda dotrzymana zyskuje jego życzliwość. Twoje umowy są w widoku Bele na karcie Zaopatrzenie, gdzie możesz jedną zerwać, choć rolnik nie spojrzy na to przychylnie. Jeśli ładowarki teleskopowej rolnika nie ma, bele i tak trafiają na jego podwórze, tylko bez niej; gdy nie ma podwórza do użycia, na skraj jednego z jego pól. W obu przypadkach przywieź własny sprzęt do rozładunku. Zgadzając się, wybierasz, ile bel ma każda dostawa; cenę za litr ustala rolnik. Większość rolników proponuje kontynuację, gdy umowa zostanie dotrzymana do końca." />
 		<text name="tc_help_yardJobs_7_title" text="Sprzedaż zwierząt" />
 		<text name="tc_help_yardJobs_7" text="Rolnik ze zwierzętami na podwórku chce kilka sprzedać, a nie ma kierowcy. Jego przyczepa na zwierzęta czeka załadowana na podwórku albo na skraju jednego z jego pól, jeśli brak miejsca. Przyjedź ciągnikiem, zawieź ją do handlarza zwierzętami i zatrzymaj się: zwierzęta wyładują się same. Potem odstaw przyczepę tam, gdzie stała, i odczep ją. Dostajesz zapłatę za transport; pieniądze za zwierzęta należą do rolnika. Jeśli są sprzedane, ale przyczepa nie wróci w terminie, dostajesz połowę zapłaty i tracisz nieco w oczach rolnika." />
+		<text name="tc_help_yardJobs_8_title" text="Kupowanie bel" />
+		<text name="tc_help_yardJobs_8" text="Brakuje ci słomy, siana lub kiszonki? Sprawdź, co rolnicy mają na zbyciu, w widoku Na sprzedaż na karcie Zaopatrzenie. Jest taniej niż w sklepie, a lista zmienia się co miesiąc: siano najłatwiej znaleźć latem, a słomę po żniwach. Rolnik, który dobrze o tobie myśli, chce trochę mniej, a skłócony z tobą nic ci nie sprzeda. Po zapłaceniu bele czekają na odbiór w oznaczonym miejscu na podwórzu, z ładowarką teleskopową rolnika do załadunku, jeśli jest wolna. Odbierz je do końca dnia (lub następnego, jeśli kupujesz od 14:00). Pozostawione nadal są twoje, ale rolnik nie będzie zadowolony." />
 		<text name="tc_help_cat_show" text="Wystawa rolnicza" />
 		<text name="tc_help_show_title" text="Wystawa powiatowa" />
 		<text name="tc_help_show_1" text="Każdego roku, późnym latem po żniwach, rolnik organizuje wystawę powiatową na swojej ziemi: zajęcia dla zwierząt gospodarskich na trawiastym terenie wystawowym i zawody w orce na ściernisku obok (gdzie pola są małe, na innym polu w pobliżu; zakładka Wystawa podaje nazwę, a każda działka jest widoczna na mapie w danym dniu), wszystko w jednym dniu. O wydarzeniu informuje się w Skrzynce odbiorczej z dwu- lub trzymiesięcznym wyprzedzeniem, z przypomnieniem tydzień przed i kolejnym w dniu wystawy. Miesiąc wcześniej w okolicy pojawiają się znaki, a miejsce jest oznaczone na mapie. Nigdy nie ma jednocześnie aukcji i wystawy." />
@@ -3569,6 +3621,8 @@
 		<text name="tc_help_clearing_5" text="Odrzucenie zlecenia gminy kosztuje cię reputację." />
 		<text name="tc_help_clearing_6_title" text="Koszenie poboczy" />
 		<text name="tc_help_clearing_6" text="Co roku w maju i październiku gmina zleca koszenie poboczy wzdłuż niektórych swoich dróg. W trybie wieloosobowym oferta trafia do każdej firmy, a zlecenie dostaje ta, która przyjmie je pierwsza. Każdy odcinek jest zaznaczony na mapie wzdłuż swojej drogi i zmienia kolor na zielony po skoszeniu. Skoś go sam, dowolną kosiarką, do końca miesiąca; płatne za metr drogi. Skoszonej trawy nie trzeba zbierać: zostanie uprzątnięta po zakończeniu zlecenia. W pobliżu odcinka linia na ziemi może pokazać, którędy prowadzić kosiarkę: włącz ją w Ustawieniach lub prawym Ctrl+G." />
+		<text name="tc_help_clearing_7_title" text="Solenie dróg" />
+		<text name="tc_help_clearing_7" text="Zimą, gdy na następny dzień zapowiadany jest śnieg, gmina może zlecić solenie niektórych swoich dróg. W trybie wieloosobowym oferta trafia do każdej firmy, a zlecenie dostaje ta, która przyjmie je pierwsza. Drogi są zaznaczone na mapie i zmieniają kolor na zielony po posoleniu; jeden przejazd wystarcza na oba pasy. Przywieź własną solarkę i dość soli drogowej: długa trasa może wymagać więcej niż jednego ładunku. Trzymaj się prędkości roboczej solarki i skończ przed końcem następnego dnia. Nie ma znaczenia, czy śnieg nie spadnie albo stopnieje. Jeśli grasz z modem Red Tape i masz włączone jego programy, to zlecenie zastępuje jego własny program odśnieżania." />
 		<text name="tc_help_news_title" text="Skargi, protesty i dobre wieści" />
 		<text name="tc_help_news_1" text="Nie wszystko, co się dzieje, jest złe." />
 		<text name="tc_help_news_2_title" text="Dobre wieści" />

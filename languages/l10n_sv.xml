@@ -168,6 +168,7 @@
 		<text name="tc_equipment_need_baleTransport" text="Vad du än flyttar balar med (ballastare, släpvagn, frontlastare)" />
 		<text name="tc_equipment_need_disposalSkip" text="En container för att bära delarna till (fliken Entreprenör i byggmenyn)" />
 		<text name="tc_equipment_need_chainsaw" text="Motorsåg" />
+		<text name="tc_equipment_need_saltSpreader" text="Saltspridare och vägsalt att fylla den med" />
 		<text name="tc_equipment_need_trailerTractor" text="En traktor för att dra bondens släpvagn (den väntar full på deras gård)" />
 		<text name="tc_equipment_need_palletFlatbed" text="En flakvagn (och en truck eller lastare) för bondens pallar på gården" />
 		<text name="tc_equipment_need_animalTrailerTractor" text="En traktor till bondens djurtransportvagn (den väntar lastad)" />
@@ -434,7 +435,9 @@
 		<text name="tc_jobType_spillRecovery" text="Rensa spillt sädesslag Gröda" />
 		<text name="tc_jobType_fallenTree" text="Röj ner fallna träd" />
 		<text name="tc_jobType_roadsideVerge" text="Slå vägkanter" />
+		<text name="tc_jobType_roadSalting" text="Salta vägar" />
 		<text name="tc_jobType_yardBales" text="Leverera balar" />
+		<text name="tc_jobType_collectBales" text="Hämta balar" />
 		<text name="tc_jobType_yardHaul" text="Sälj en last" />
 		<text name="tc_jobType_yardPallets" text="Sälj pallar" />
 		<text name="tc_jobType_yardAnimals" text="Sälj djur" />
@@ -621,6 +624,8 @@
 		<text name="finance_tcWasteDisposal" text="Deponiavgifter" />
 		<text name="tc_moneyType_auctionPurchase" text="Maskinauktioner" />
 		<text name="finance_tcAuctionPurchase" text="Maskinauktioner" />
+		<text name="tc_moneyType_balePurchase" text="Balar från bönder" />
+		<text name="finance_tcBalePurchase" text="Balar från bönder" />
 		<text name="tc_moneyType_showPrizes" text="Utställningspriser" />
 		<text name="finance_tcShowPrizes" text="Utställningspriser" />
 		<text name="tc_moneyType_showGames" text="Tivolispel" />
@@ -1904,6 +1909,40 @@
 		<text name="tc_baleSupply_dialog_ask" text="%s ber om ungefär %d balar %s varje gång, %s, i %s." />
 		<text name="tc_baleSupply_dialog_pays" text="Varje leverans betalar %s (%s)." />
 		<text name="tc_baleSupply_dialog_note" text="%s sätter literpriset för hela avtalet: fler balar betalar mer." />
+		<text name="tc_baleSales_buyButton" text="Köp balar" />
+		<text name="tc_baleSales_sectionBales" text="Balar" />
+		<text name="tc_baleSales_sectionPrice" text="Pris" />
+		<text name="tc_baleSales_sectionSeller" text="Säljare" />
+		<text name="tc_baleSales_available" text="Till salu" />
+		<text name="tc_baleSales_shape" text="Form" />
+		<text name="tc_baleSales_round" text="Rund" />
+		<text name="tc_baleSales_square" text="Fyrkantig" />
+		<text name="tc_baleSales_size" text="Balstorlek" />
+		<text name="tc_baleSales_perBale" text="Hos bonden" />
+		<text name="tc_baleSales_shopPrice" text="I butiken" />
+		<text name="tc_baleSales_dialog_lot" text="%s har %d balar %s (%s styck)" />
+		<text name="tc_baleSales_dialog_cost" text="Kostnad: %s (%s styck)" />
+		<text name="tc_baleSales_dialog_shop" text="Butikens pris: %s" />
+		<text name="tc_baleSales_dialog_collect" text="Hämta dem före slutet av %s." />
+		<text name="tc_baleSales_dialog_kit" text="Bondens teleskoplastare står där för att lasta dem." />
+		<text name="tc_baleSales_dialog_noKit" text="Bondens teleskoplastare är inte ledig, så ta med en egen." />
+		<text name="tc_baleSales_dialog_buy" text="Köp" />
+		<text name="tc_baleSales_problem_gone" text="De balarna är inte längre till salu." />
+		<text name="tc_baleSales_problem_count" text="Välj hur många balar du vill köpa." />
+		<text name="tc_baleSales_problem_refuses" text="Den här bonden vill inte göra affärer med dig just nu." />
+		<text name="tc_baleSales_problem_busy" text="Ett annat jobb pågår på den här bondens gårdsplan. Försök igen när det är klart." />
+		<text name="tc_baleSales_problem_funds" text="Du har inte råd med så många." />
+		<text name="tc_baleSales_problem_noRoom" text="Det finns inte plats för balarna på bondens gårdsplan. Försök igen senare eller köp av någon annan." />
+		<text name="tc_baleSales_problem_permission" text="Du har inte tillåtelse att köpa åt din gård." />
+		<text name="tc_baleSales_problem_failed" text="Balarna kunde inte ställas fram, så inget har debiterats." />
+		<text name="tc_baleSales_boughtNotification" text="%d balar %s köpta. Plats: %s. Hämta dem före slutet av %s." />
+		<text name="tc_baleSales_leftTitle" text="Dina balar (%s)" />
+		<text name="tc_baleSales_leftBody" text="Dina balar (%s) ligger kvar på min gårdsplan, det är %d stycken, och de är i vägen. Kom och hämta dem så snart du kan. %s" />
+		<text name="tc_collectBales_chip" text="%d%% hämtat" />
+		<text name="tc_collectBales_summaryLine" text="%s, %s" />
+		<text name="tc_collectBales_overNotification" text="Alla dina balar hämtades inte i tid. De ligger kvar på bondens gårdsplan." />
+		<text name="tc_collectBales_completedReport" text="Det var dina egna balar. Inget betalades eller är skyldigt för det." />
+		<text name="tc_collectBales_note" text="Dina %d balar %s ligger i det markerade området på bondens gårdsplan. Få bort alla före dagens slut." />
 		<text name="tc_yardHaul_eventName" text="En bondes last att sälja" />
 		<text name="tc_yardHaul_offerTitle" text="Kan du sälja en last åt mig?" />
 		<text name="tc_yardHaul_offerBody_injured" text="Min arbetare är skadad och kommer inte att köra på ett tag, och jag har ingen annan. Släpet står fullt på gården: ungefär %s av %s som måste gå till %s. Kan du ta med en traktor, köra den dit och tippa den? Jag betalar dig för transporten; pengarna för grödan kommer till mig. Tack, %s" />
@@ -2257,6 +2296,7 @@
 		<text name="tc_parking_parkAllConfirm" text="Parkera alla maskiner som inte redan finns i en parkeringsficka? Allt som används, är ute på jobb eller har en förare lämnas ensamt, och redskap kopplas ur för att parkeras på egen hand. Maskiner med autoparkering av lämnas där de står." />
 		<text name="tc_parking_parkAllParked" text="Maskiner parkerade: %s" />
 		<text name="tc_parking_parkAllNoRoom" text="Ingen ledig parkeringsplats för %s, så de har lämnats där de är. Placera en parkeringsplats för fordon, redskap eller skördare som passar, eller frigör en." />
+		<text name="tc_parking_leftLoaded" text="Fortfarande lastad, så den står kvar: %s. Lasta av och parkera sedan." />
 		<text name="tc_parking_parkAllNothing" text="Ingenting att parkera: varje ledig maskin finns redan i en parkeringsplats. Maskiner med autoparkering av lämnas där de står." />
 		<text name="tc_parking_slotStepOut" text="Gå ut ur platsen så parkeras dina maskiner där." />
 		<text name="tc_parking_slotFull" text="Inget parkerat: det finns inte plats här för någon av dina lediga maskiner." />
@@ -2640,6 +2680,10 @@
 		<text name="tc_verge_offerBody" text="Vägkanterna vid Fält %s behöver slås: %s väg, båda sidor, inritade på din karta. Kommunen betalar %s om de är slagna innan månaden är slut. Slå dem själv, med valfri slåttermaskin; gräset behöver du inte samla upp, det röjs bort när jobbet är klart. %s på kommunen väntar på ditt svar." />
 		<text name="tc_verge_hudText" text="%s, %s sträckor kvar" />
 		<text name="tc_verge_sectionsValue" text="%s av %s" />
+		<text name="tc_salting_location" text="Vägar vid Fält %s" />
+		<text name="tc_salting_offerTitle" text="Saltning av vägar vid Fält %s" />
+		<text name="tc_salting_offerBody" text="Snö väntas i morgon, och vägarna vid Fält %s behöver saltas: %s väg, inritad på din karta. Kommunen betalar %s om det är gjort innan morgondagen är slut. Ta med din egen saltspridare och vägsalt, kör de markerade vägarna med saltet på och håll spridarens arbetshastighet. %s på kommunen väntar på ditt svar." />
+		<text name="tc_salting_tooFast" text="För fort för att salta vägen: högst %s" />
 		<text name="tc_injury_title" text="%s skadad på jobbet" />
 		<text name="tc_injury_body" text="%s %s. Ingenting är trasigt, men de är lediga från jobbet i %d dag(ar), räknat idag: %s." />
 		<text name="tc_injury_bodyOnJob" text="%s %s. De har blivit lappade ihop och håller på att slutföra arbetet, men de kommer att vara lediga från arbetet i %d dag(ar) när de är tillbaka." />
@@ -3032,6 +3076,10 @@
 		<text name="tc_supplies_columnBale" text="Balar" />
 		<text name="tc_supplies_columnAdvert" text="Annons" />
 		<text name="tc_supplies_emptyBales" text="Inga halm-, hö- eller ensilagebalar på gården" />
+		<text name="tc_supplies_viewBaleSales" text="Till salu" />
+		<text name="tc_supplies_columnForSale" text="Till salu" />
+		<text name="tc_supplies_columnBalePrice" text="Pris per styck" />
+		<text name="tc_supplies_emptyBaleSales" text="Ingen bonde har balar till salu den här månaden" />
 		<text name="tc_supplies_storage" text="Förvaring" />
 		<text name="tc_supplies_chipHeld" text="%d på vänt" />
 		<text name="tc_supplies_chipNone" text="Ingen" />
@@ -3134,7 +3182,7 @@
 		<text name="tc_help_jobTypes_2_title" text="Skörd och upptagning" />
 		<text name="tc_help_jobTypes_2" text="Grödan tillhör kunden och måste nå den försäljningspunkt som anges i erbjudandet (om din gård inte kan lossa där, eller om det bara är landskap, flyttas den till den bäst betalda du kan). Det krävs två arbetare, en som skördar och en som transporterar, eller så kan du göra allt själv. Grödan kan inte lossas någon annanstans än där." />
 		<text name="tc_help_jobTypes_3_title" text="Balar" />
-		<text name="tc_help_jobTypes_3" text="Bala och leverera innebär att bala halmen och ta balarna till en köpare; bara du kan göra det. Leverera halm innebär att samla in balar som redan finns på fältet och leverera dem. Dessa balar räknas bara mot sitt eget jobb, och bara köparen tar dem: tippa en någon annanstans och den lämnas där den landar." />
+		<text name="tc_help_jobTypes_3" text="Balningsjobb är bara för dig, eftersom spelets AI-hjälpare inte kan bala, men någon i din personal kan köra balpressen med Courseplay. Bala och leverera innebär att bala halmen och ta balarna till en köpare; bara du kan göra det. Leverera halm innebär att samla in balar som redan finns på fältet och leverera dem. Dessa balar räknas bara mot sitt eget jobb, och bara köparen tar dem: tippa en någon annanstans och den lämnas där den landar." />
 		<text name="tc_help_jobTypes_4_title" text="Annat arbete" />
 		<text name="tc_help_jobTypes_4" text="Vissa jobb kommer från saker som händer: att röja nedfallna träd eller fallna träd, plöja ett fält som löpare har rivit upp, eller att hjälpa en bonde. Dessa tas upp på sina egna sidor." />
 		<text name="tc_help_jobTypes_5_title" text="Vem kan göra det" />
@@ -3142,6 +3190,8 @@
 		<text name="tc_help_jobTypes_6_title" text="Ensilage" />
 		<text name="tc_help_jobTypes_6" text="En lantbrukare med en tom plansilo på gården kan vilja få en vallodling lagd i den. Slå fältet, få in gräset i silon (färskt eller förtorkat), kör över det tills det är helt packat och täck det sedan. Bara du kan ta uppdraget, men du kan lämna delar åt din personal med Courseplay eller AutoDrive. Medan uppdraget pågår kan du tippa, skjuta och skyffla i den silon, men ingen annanstans på gården. Uppdragets detaljer visar hur mycket som ska in: ungefär nio tiondelar av vad fältet ger. Det är klart när silon är täckt med så mycket i. Täcker du den med för lite, eller missar tidsfristen, misslyckas uppdraget och lantbrukaren tömmer silon. När ensilaget har jäst färdigt utfodrar lantbrukaren med det och silon är ledig igen." />
 		<text name="tc_help_jobTypes_7" text="Även majs kan läggas i silon medan den fortfarande är grön. Ta med en hack, ett skärbord som hackar majs, vagnar som kör bredvid och något tungt att packa med. Den erbjuds från det att grödan är klar att hacka tills den mognar för skörd, när det än är på din karta, och bara där lantbrukarens silo rymmer allt fältet ger. Ett hektar ger mycket mer än gräs, så planera transporten. Ger fältet mindre än väntat sänks den mängd som krävs när allt är hackat. Resten är som med gräs." />
+		<text name="tc_help_jobTypes_8_title" text="Vinter"/>
+		<text name="tc_help_jobTypes_8" text="Det mesta fältarbetet upphör på vintern. Kunderna vill inte få frusen mark kultiverad och vill bara ha plöjt under den första vintermånaden (med säsongstillväxt på, på en karta där det snöar). På dina egna fält bestämmer du själv. I stället hör lantbrukarna av sig oftare: om balar, delar till sina maskiner, pallar att sälja och byggmaterial."/>
 		<text name="tc_help_planning_title" text="Fliken Jobb" />
 		<text name="tc_help_planning_1" text="Fliken Jobb listar allt du har tagit på dig. Klar nu visar arbete som kan göras idag, med det som ska vara klart först. Kommande visar arbete som inte är klart än, till exempel en skörd, den dag det kan börja." />
 		<text name="tc_help_planning_2_title" text="Jobbinformation" />
@@ -3359,7 +3409,7 @@
 		<text name="tc_help_parking_2_title" text="Välja vad som parkeras var" />
 		<text name="tc_help_parking_2" text="Stå i en placerad plats och tryck på Skift+R (på handkontroll: tilldela den under Kontroller) för att spara den för vissa typer av maskiner eller specifika maskiner. De går dit först, och till en ofiltrerad plats av samma typ när den är full. Nuvarande syfte högst upp bestämmer vad platsen är till för: fordon, redskap, skördare eller reparationer. Under den visar var och en av dina maskiner om den får plats. Parkera nu sparar platsen och fyller den direkt med lediga maskiner som den tar. Flytta dig om du blir ombedd." />
 		<text name="tc_help_parking_3_title" text="Inget utrymme" />
-		<text name="tc_help_parking_3" text="En maskin utan någon ledig plats av sitt slag väntar, och inkorgen erbjuder sig att skicka den till butiken istället. Placera fler platser, rensa de du har eller skicka den." />
+		<text name="tc_help_parking_3" text="En maskin utan någon ledig plats av sitt slag väntar, och inkorgen erbjuder sig att skicka den till butiken istället. Placera fler platser, rensa de du har eller skicka den. En släpvagn med balar eller pallar, fastspända eller lösa, står kvar och du får besked: lasta av den och parkera den sedan. En balvagn som själv håller sina balar parkeras med balarna på." />
 		<text name="tc_help_parking_4_title" text="Se dem" />
 		<text name="tc_help_parking_4" text="Platser syns bara i byggmenyn, såvida du inte aktiverar Visa parkeringsplatser i inställningarna eller trycker på höger Ctrl+P. De märks ut med linjer ovanför marken: fordon blå, redskap gröna, skördare orange, reparationszoner röda och ståplatser vita." />
 		<text name="tc_help_spots_title" text="Ståplatser och sittplatser" />
@@ -3457,6 +3507,8 @@
 		<text name="tc_help_yardJobs_6" text="En lantbrukare som var nöjd med en leverans av dina balar kan be dig att förse honom regelbundet: ett antal balar varje gång, hö i juli och augusti varje år, halm från augusti till oktober, ensilage var tredje månad (under samma årstider på en karta på södra halvklotet), till ett pris som är fast när du godkänner. När en leverans är aktuell dyker den upp som ett redan antaget uppdrag, med en påminnelse, och ytan märks ut som förut: leverera före slutet av de månaderna. En missad leverans kostar dig hos lantbrukaren som vilket uppdrag som helst, och två avslutar avtalet; varje leverans du håller ger dig hans välvilja. Dina avtal finns i vyn Balar under fliken Förnödenheter, där du kan säga upp ett, även om lantbrukaren inte kommer att tänka lika gott om dig. Är lantbrukarens teleskoplastare borta går balarna ändå till hans gård, bara utan den; finns ingen gård att använda går de till kanten av ett av hans fält. Ta i båda fallen med egen utrustning för att lasta av. När du godkänner väljer du hur många balar varje leverans är; literpriset är lantbrukarens. De flesta lantbrukare erbjuder sig att fortsätta när ett avtal har hållits till slutet." />
 		<text name="tc_help_yardJobs_7_title" text="Sälja djur" />
 		<text name="tc_help_yardJobs_7" text="En bonde med djur på gården har några att sälja och ingen som kan köra. Djurtransportvagnen väntar lastad på gården, eller vid kanten av ett av bondens fält om det inte finns plats. Ta med en traktor, kör den till djurhandlaren och stanna: djuren lastas av av sig själva. Kör sedan tillbaka vagnen dit du hittade den och koppla loss den. Du får betalt för transporten; pengarna för djuren är bondens. Är de sålda men vagnen inte tillbaka inom tidsfristen får du halva betalningen och sjunker lite i bondens aktning." />
+		<text name="tc_help_yardJobs_8_title" text="Köpa balar" />
+		<text name="tc_help_yardJobs_8" text="Ont om halm, hö eller ensilage? Se vad bönderna har över i vyn Till salu på fliken Förnödenheter. Det är billigare än butiken och listan ändras varje månad: hö är lättast att hitta på sommaren och halm efter skörden. En bonde som tycker om dig begär lite mindre, och en du är osams med säljer inte till dig. När du betalat ligger balarna i ett markerat område på gårdsplanen för dig att hämta, med bondens teleskoplastare att lasta med om den är ledig. Hämta dem före dagens slut (eller nästa dags, om du köper från 14:00). De du lämnar är fortfarande dina, men bonden blir inte glad." />
 		<text name="tc_help_cat_show" text="Jordbruksmässa" />
 		<text name="tc_help_show_title" text="Länsmässan" />
 		<text name="tc_help_show_1" text="Varje år, på sensommaren efter skörden, anordnar en bonde länsmässan på sin mark: boskapsklasser på en gräsmatta och en plöjningstävling på stubb bredvid (där fälten är små, på en annan åker i närheten; fliken Visa namnger den, och varje tomt finns på kartan samma dag), allt på en och samma dag. Det tillkännages två eller tre månader i förväg i inkorgen, med en påminnelse en vecka innan och en annan samma dag. Skyltar sätts upp runt området en månad innan och platsen markeras på kartan. Det är aldrig en auktion och en utställning samtidigt." />
@@ -3569,6 +3621,8 @@
 		<text name="tc_help_clearing_5" text="Att avböja arbete åt kommunen kostar dig anseende." />
 		<text name="tc_help_clearing_6_title" text="Vägkantsslåtter" />
 		<text name="tc_help_clearing_6" text="Varje maj och oktober erbjuder kommunen slåtter av vägkanterna längs några av sina vägar. I flerspelarläge erbjuds alla företag uppdraget, och det första som tackar ja får det. Varje sträcka är inritad på din karta längs sin väg och blir grön när den är slagen. Slå den själv, med valfri slåttermaskin, innan månaden är slut; betalningen är per meter väg. Gräset behöver du inte samla upp: det röjs bort när jobbet är klart. Nära en sträcka kan en linje på marken visa var slåttermaskinen ska gå: slå på den i Inställningar eller med Höger Ctrl+G." />
+		<text name="tc_help_clearing_7_title" text="Saltning av vägar" />
+		<text name="tc_help_clearing_7" text="På vintern, när snö väntas nästa dag, kan kommunen erbjuda saltning av några av sina vägar. I flerspelarläge erbjuds alla företag uppdraget, och det första som tackar ja får det. Vägarna är inritade på din karta och blir gröna när de är saltade; en körning räcker för båda körfälten. Ta med din egen saltspridare och tillräckligt med vägsalt: en lång rutt kan kräva mer än en laddning. Håll spridarens arbetshastighet och bli klar innan nästa dag är slut. Det gör inget om snön uteblir eller smälter. Spelar du med Red Tape och har dess program påslagna ersätter dess eget snöröjningsprogram det här jobbet." />
 		<text name="tc_help_news_title" text="Klagomål, protester och goda nyheter" />
 		<text name="tc_help_news_1" text="Allt som händer är inte dåligt." />
 		<text name="tc_help_news_2_title" text="Goda nyheter" />

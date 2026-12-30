@@ -168,6 +168,7 @@
 		<text name="tc_equipment_need_baleTransport" text="Cokoli, čím přemisťujete balíky (nakladač balíků, přívěs, čelní nakladač)" />
 		<text name="tc_equipment_need_disposalSkip" text="Kontejner na odpad pro přepravu kusů (záložka Dodavatel v nabídce stavby)" />
 		<text name="tc_equipment_need_chainsaw" text="Řetězová pila" />
+		<text name="tc_equipment_need_saltSpreader" text="Sypač soli a posypová sůl do něj" />
 		<text name="tc_equipment_need_trailerTractor" text="Traktor pro tažení farmářského přívěsu (čeká plný na jejich dvoře)" />
 		<text name="tc_equipment_need_palletFlatbed" text="Plochý přívěs (a vysokozdvižný vozík nebo nakladač) na farmářovy palety na jeho dvoře" />
 		<text name="tc_equipment_need_animalTrailerTractor" text="Traktor pro farmářův přívěs na zvířata (čeká naložený)" />
@@ -434,7 +435,9 @@
 		<text name="tc_jobType_spillRecovery" text="Vyčistit rozsypaný materiál Plodina" />
 		<text name="tc_jobType_fallenTree" text="Odklízení padlých stromů" />
 		<text name="tc_jobType_roadsideVerge" text="Sečení krajnic" />
+		<text name="tc_jobType_roadSalting" text="Solení silnic" />
 		<text name="tc_jobType_yardBales" text="Dodání balíků" />
+		<text name="tc_jobType_collectBales" text="Odvoz balíků" />
 		<text name="tc_jobType_yardHaul" text="Prodej nákladu" />
 		<text name="tc_jobType_yardPallets" text="Prodat palety" />
 		<text name="tc_jobType_yardAnimals" text="Prodej zvířat" />
@@ -621,6 +624,8 @@
 		<text name="finance_tcWasteDisposal" text="Poplatky za skládku" />
 		<text name="tc_moneyType_auctionPurchase" text="Aukce strojů" />
 		<text name="finance_tcAuctionPurchase" text="Aukce strojů" />
+		<text name="tc_moneyType_balePurchase" text="Balíky od farmářů" />
+		<text name="finance_tcBalePurchase" text="Balíky od farmářů" />
 		<text name="tc_moneyType_showPrizes" text="Ceny výstavy" />
 		<text name="finance_tcShowPrizes" text="Ceny výstavy" />
 		<text name="tc_moneyType_showGames" text="Pouťové hry" />
@@ -1904,6 +1909,40 @@
 		<text name="tc_baleSupply_dialog_ask" text="%s chce asi %d balíků (%s) pokaždé, %s, po %s." />
 		<text name="tc_baleSupply_dialog_pays" text="Každá dodávka platí %s (%s)." />
 		<text name="tc_baleSupply_dialog_note" text="%s určuje cenu za litr, pevnou pro celou dohodu: víc balíků znamená víc peněz." />
+		<text name="tc_baleSales_buyButton" text="Koupit balíky" />
+		<text name="tc_baleSales_sectionBales" text="Balíky" />
+		<text name="tc_baleSales_sectionPrice" text="Cena" />
+		<text name="tc_baleSales_sectionSeller" text="Prodejce" />
+		<text name="tc_baleSales_available" text="Na prodej" />
+		<text name="tc_baleSales_shape" text="Tvar" />
+		<text name="tc_baleSales_round" text="Kulatý" />
+		<text name="tc_baleSales_square" text="Hranatý" />
+		<text name="tc_baleSales_size" text="Velikost balíku" />
+		<text name="tc_baleSales_perBale" text="Od farmáře" />
+		<text name="tc_baleSales_shopPrice" text="V obchodě" />
+		<text name="tc_baleSales_dialog_lot" text="%s má balíky na prodej: %d, %s (po %s)" />
+		<text name="tc_baleSales_dialog_cost" text="Cena: %s (%s za kus)" />
+		<text name="tc_baleSales_dialog_shop" text="Cena v obchodě: %s" />
+		<text name="tc_baleSales_dialog_collect" text="Odvezte je do konce dne: %s." />
+		<text name="tc_baleSales_dialog_kit" text="Teleskopický nakladač farmáře bude na místě k naložení." />
+		<text name="tc_baleSales_dialog_noKit" text="Teleskopický nakladač farmáře není volný, vezměte si vlastní." />
+		<text name="tc_baleSales_dialog_buy" text="Koupit" />
+		<text name="tc_baleSales_problem_gone" text="Tyto balíky už nejsou na prodej." />
+		<text name="tc_baleSales_problem_count" text="Vyberte, kolik balíků chcete koupit." />
+		<text name="tc_baleSales_problem_refuses" text="Tento farmář s vámi teď nechce obchodovat." />
+		<text name="tc_baleSales_problem_busy" text="Na dvoře tohoto farmáře probíhá jiná zakázka. Zkuste to znovu, až skončí." />
+		<text name="tc_baleSales_problem_funds" text="Tolik si nemůžete dovolit." />
+		<text name="tc_baleSales_problem_noRoom" text="Na dvoře farmáře není pro balíky místo. Zkuste to později, nebo nakupte jinde." />
+		<text name="tc_baleSales_problem_permission" text="Nemáte oprávnění nakupovat pro svou farmu." />
+		<text name="tc_baleSales_problem_failed" text="Balíky se nepodařilo připravit, nic tedy nebylo účtováno." />
+		<text name="tc_baleSales_boughtNotification" text="Koupené balíky: %d, %s. Místo: %s. Odvezte je do konce dne: %s." />
+		<text name="tc_baleSales_leftTitle" text="Vaše balíky (%s)" />
+		<text name="tc_baleSales_leftBody" text="Vaše balíky (%s) jsou pořád na mém dvoře, zbývá jich %d, a překážejí mi. Odvezte je prosím co nejdříve. %s" />
+		<text name="tc_collectBales_chip" text="Odvezeno %d%%" />
+		<text name="tc_collectBales_summaryLine" text="%s, %s" />
+		<text name="tc_collectBales_overNotification" text="Všechny balíky nebyly odvezeny včas. Jsou stále na dvoře farmáře." />
+		<text name="tc_collectBales_completedReport" text="Byly to vaše vlastní balíky. Nic se za to neplatilo ani nedluží." />
+		<text name="tc_collectBales_note" text="Vaše balíky (%d, %s) jsou ve vyznačené ploše na dvoře farmáře. Odvezte je všechny do konce dne." />
 		<text name="tc_yardHaul_eventName" text="Farmářův náklad k prodeji" />
 		<text name="tc_yardHaul_offerTitle" text="Můžete mi prodat náklad?" />
 		<text name="tc_yardHaul_offerBody_injured" text="Můj dělník se zranil a nějakou dobu nebude řídit a já nemám nikoho jiného. Přívěs stojí na dvoře plný: asi %s z %s, které musí jít do %s. Mohl byste přijet traktorem, odvézt ho tam a vyklopit ho? Zaplatím vám za dopravu; peníze za úrodu jdou ke mně. Díky, %s" />
@@ -2257,6 +2296,7 @@
 		<text name="tc_parking_parkAllConfirm" text="Zaparkovat každý stroj, který ještě není na parkovacím místě? Vše, co se používá, pracuje nebo je s řidičem, se ponechá bez povšimnutí a nářadí se odpojí, aby se dalo zaparkovat samostatně. Stroje s vypnutým autoparkováním zůstanou na místě." />
 		<text name="tc_parking_parkAllParked" text="Zaparkované stroje: %s" />
 		<text name="tc_parking_parkAllNoRoom" text="Pro %s není volné parkovací místo, takže zůstaly tam, kde jsou. Umístěte vhodné parkovací místo pro vozidlo, nářadí nebo sklízecí stroj, nebo jedno uvolněte." />
+		<text name="tc_parking_leftLoaded" text="Stále naloženo, proto zůstává na místě: %s. Vyložte náklad a poté zaparkujte." />
 		<text name="tc_parking_parkAllNothing" text="Není co parkovat: každý volný stroj je již na parkovacím místě. Stroje s vypnutým autoparkováním zůstanou na místě." />
 		<text name="tc_parking_slotStepOut" text="Odejděte z parkovacího místa a stroje se na něj zaparkují." />
 		<text name="tc_parking_slotFull" text="Nic nezaparkováno: na tomto místě není prostor pro žádný z vašich volných strojů." />
@@ -2640,6 +2680,10 @@
 		<text name="tc_verge_offerBody" text="Krajnice u pole %s je potřeba posekat: %s silnice, po obou stranách, vyznačené na tvé mapě. Obec zaplatí %s, pokud budou posečené do konce měsíce. Poseč je sám, jakoukoli sekačkou; posečenou trávu sbírat nemusíš, po dokončení se odklidí. %s z obce čeká na tvou odpověď." />
 		<text name="tc_verge_hudText" text="%s, zbývá úseků: %s" />
 		<text name="tc_verge_sectionsValue" text="%s z %s" />
+		<text name="tc_salting_location" text="Silnice u pole %s" />
+		<text name="tc_salting_offerTitle" text="Solení silnic u pole %s" />
+		<text name="tc_salting_offerBody" text="Na zítra je hlášen sníh a silnice u pole %s je potřeba posolit: %s silnice, vyznačené na tvé mapě. Obec zaplatí %s, pokud bude hotovo do konce zítřka. Přivez vlastní sypač a posypovou sůl, projeď vyznačené silnice se zapnutým sypáním a dodržuj pracovní rychlost sypače. %s z obce čeká na tvou odpověď." />
+		<text name="tc_salting_tooFast" text="Příliš rychle na solení silnice: nejvýše %s" />
 		<text name="tc_injury_title" text="%s zraněn v práci" />
 		<text name="tc_injury_body" text="%s %s. Nic není rozbité, ale jsou %d dny mimo práci, počítáno dnes: %s." />
 		<text name="tc_injury_bodyOnJob" text="%s %s. Jsou zalátáni a práci dovádějí do konce, ale po návratu budou mít %d dny neschopnosti práce." />
@@ -3032,6 +3076,10 @@
 		<text name="tc_supplies_columnBale" text="Balíky" />
 		<text name="tc_supplies_columnAdvert" text="Inzerát" />
 		<text name="tc_supplies_emptyBales" text="Na farmě nejsou žádné balíky slámy, sena ani siláže" />
+		<text name="tc_supplies_viewBaleSales" text="Na prodej" />
+		<text name="tc_supplies_columnForSale" text="Na prodej" />
+		<text name="tc_supplies_columnBalePrice" text="Cena za kus" />
+		<text name="tc_supplies_emptyBaleSales" text="Tento měsíc žádný farmář balíky neprodává" />
 		<text name="tc_supplies_storage" text="Skladování" />
 		<text name="tc_supplies_chipHeld" text="%d čekající" />
 		<text name="tc_supplies_chipNone" text="Žádné" />
@@ -3134,7 +3182,7 @@
 		<text name="tc_help_jobTypes_2_title" text="Sklizeň a odvoz" />
 		<text name="tc_help_jobTypes_2" text="Úroda patří zákazníkovi a musí dosáhnout prodejního místa uvedeného v nabídce (pokud vaše farma nemůže vyložit úrodu tam, nebo je to jen scenérie, přesune se k nejlépe platícímu, které můžete). Vyžadují to dva pracovníky, jednoho sklízejícího a jednoho odvážejícího, nebo si můžete vše udělat sami. Úrodu nelze vyložit nikde jinde než tam." />
 		<text name="tc_help_jobTypes_3_title" text="Balíky" />
-		<text name="tc_help_jobTypes_3" text="Balení a dodání znamená balíkování slámy a odvoz balíků kupujícímu; Jen vy to můžete udělat. Dodání slámy znamená sbírat balíky, které jsou již na poli, a doručovat je. Tyto balíky se počítají pouze do jejich vlastní zakázky a pouze jejich kupující si je vezme: vyklopte jeden kdekoli jinam a zůstane tam, kde přistane." />
+		<text name="tc_help_jobTypes_3" text="Balíkování můžete dělat jen vy, protože pomocník AI ve hře balíkovat neumí, ale lis může s Courseplay řídit někdo z vašich zaměstnanců. Balení a dodání znamená balíkování slámy a odvoz balíků kupujícímu; Jen vy to můžete udělat. Dodání slámy znamená sbírat balíky, které jsou již na poli, a doručovat je. Tyto balíky se počítají pouze do jejich vlastní zakázky a pouze jejich kupující si je vezme: vyklopte jeden kdekoli jinam a zůstane tam, kde přistane." />
 		<text name="tc_help_jobTypes_4_title" text="Další práce" />
 		<text name="tc_help_jobTypes_4" text="Některé práce vznikají z věcí, které se dějí: odklízení skládek nebo spadlých stromů, orání pole, které roztrhali kočárky, nebo pomoc farmáři. Těmto věcem se věnují samostatné stránky." />
 		<text name="tc_help_jobTypes_5_title" text="Kdo to zvládne" />
@@ -3142,6 +3190,8 @@
 		<text name="tc_help_jobTypes_6_title" text="Siláž" />
 		<text name="tc_help_jobTypes_6" text="Farmář s prázdným silážním žlabem na dvoře může chtít, abyste do něj uložili travní pole. Pole posečte, trávu (čerstvou nebo zavadlou) dostaňte do žlabu, jezděte po ní, dokud nebude úplně udusaná, a pak ji zakryjte. Zakázku můžete převzít jen vy, části ale můžete svěřit zaměstnancům přes Courseplay nebo AutoDrive. Během zakázky můžete v tom žlabu vysypávat, shrnovat a nabírat, jinde na dvoře ne. Detaily zakázky ukazují, kolik se musí uložit: zhruba devět desetin toho, co pole dá. Hotovo je, jakmile je žlab zakrytý s takovým množstvím. Zakryjete-li ho s menším množstvím nebo nestihnete termín, zakázka selže a farmář žlab vyklidí. Jakmile siláž prokvasí, farmář ji zkrmí a žlab je zase volný." />
 		<text name="tc_help_jobTypes_7" text="Do žlabu může přijít i kukuřice, dokud je ještě zelená. Přivezte sklízecí řezačku, adaptér na řezání kukuřice, vozy, které pojedou vedle ní, a něco těžkého na udusání. Nabízí se od chvíle, kdy je plodina připravená k řezání, dokud nedozraje ke sklizni, ať je to na vaší mapě kdykoli, a jen tam, kde farmářův žlab pojme všechno, co pole dá. Hektar dá mnohem víc než tráva, takže si odvoz naplánujte. Dá-li pole méně, než se čekalo, potřebné množství se po nařezání celého pole sníží. Všechno ostatní je stejné jako u trávy." />
+		<text name="tc_help_jobTypes_8_title" text="Zima"/>
+		<text name="tc_help_jobTypes_8" text="V zimě se většina polních prací zastaví. Zákazníci nechtějí kultivovat zmrzlou půdu a orbu chtějí jen v prvním zimním měsíci (při zapnutém sezónním růstu, na mapě, kde sněží). Na vlastních polích je to na vás. Farmáři se místo toho ozývají častěji: kvůli balíkům, dílům do strojů, paletám na prodej a stavebnímu materiálu."/>
 		<text name="tc_help_planning_title" text="Karta Práce" />
 		<text name="tc_help_planning_1" text="Karta Práce uvádí vše, co jste si vzali na sebe. Připraveno nyní zobrazuje práci, kterou lze provést dnes, s nejbližším termínem dokončení. Nadcházející zobrazuje práci, která ještě není připravena, například sklizeň, s datem zahájení." />
 		<text name="tc_help_planning_2_title" text="Podrobnosti o práci" />
@@ -3359,7 +3409,7 @@
 		<text name="tc_help_parking_2_title" text="Výběr místa pro parkování" />
 		<text name="tc_help_parking_2" text="Postavte se do umístěného slotu a stiskněte Shift+R (na gamepadu si ji nastavte v Ovládání), abyste si ho ponechali pro určité typy strojů nebo konkrétní stroje. Nejprve se přesunou tam a po zaplnění do nefiltrovaného slotu stejného typu. Současný účel nahoře určuje, k čemu slouží: vozidla, nářadí, sklízeče nebo opravy. Pod ním je u každého vašeho stroje vidět, zda se vejde. Zaparkovat uloží nastavení místa a hned ho zaplní vhodnými volnými stroji. Pokud k tomu budete vyzváni, ustupte z cesty." />
 		<text name="tc_help_parking_3_title" text="Není místo" />
-		<text name="tc_help_parking_3" text="Stroj bez volného slotu čeká a schránka vám nabídne, že ho odešle do dílny. Umístěte další sloty, vyčistěte ty, které máte, nebo ho odešlete." />
+		<text name="tc_help_parking_3" text="Stroj bez volného slotu čeká a schránka vám nabídne, že ho odešle do dílny. Umístěte další sloty, vyčistěte ty, které máte, nebo ho odešlete. Přívěs s balíky nebo paletami, upevněnými i volnými, zůstane na místě a dostanete upozornění: vyložte ho a poté zaparkujte. Přepravník balíků, který si balíky drží sám, se zaparkuje i s nimi." />
 		<text name="tc_help_parking_4_title" text="Jak je vidět" />
 		<text name="tc_help_parking_4" text="Sloty jsou viditelné pouze v nabídce konstrukce, pokud v nastavení nezapnete Zobrazit parkovací sloty nebo nestisknete pravé Ctrl+P. Jsou ohraničené čarami nad zemí: vozidla modře, nářadí zeleně, sklízeče oranžově, opravné zóny červeně a stání bíle." />
 		<text name="tc_help_spots_title" text="Místa k stání a sedadla" />
@@ -3457,6 +3507,8 @@
 		<text name="tc_help_yardJobs_6" text="Farmář spokojený s dodávkou vašich balíků vás může požádat o pravidelné zásobování: pokaždé určitý počet balíků, seno každý rok v červenci a srpnu, slámu od srpna do října, siláž každé tři měsíce (na mapě jižní polokoule ve stejných ročních obdobích), za cenu pevně danou při souhlasu. Když je dodávka na řadě, objeví se jako již přijatá zakázka s připomínkou a plocha je vyznačena jako dříve: doručte do konce těch měsíců. Zmeškaná dodávka vás u farmáře stojí jako každá zakázka a dvě dohodu ukončí; každá dodržená vám získá jeho dobrou vůli. Své dohody najdete v pohledu Balíky na kartě Zásoby, kde můžete některou zrušit, i když o vás pak farmář nebude smýšlet tak dobře. Pokud farmářův teleskopický nakladač není k dispozici, balíky jdou i tak na jeho dvůr, jen bez něj; když není dvůr k použití, na okraj jednoho z jeho polí. V obou případech si na vykládku přivezte vlastní techniku. Při souhlasu si zvolíte, kolik balíků bude mít každá dodávka; cenu za litr určuje farmář. Většina farmářů nabídne pokračování, když je dohoda dodržena až do konce." />
 		<text name="tc_help_yardJobs_7_title" text="Prodej zvířat" />
 		<text name="tc_help_yardJobs_7" text="Farmář se zvířaty na dvoře jich chce několik prodat a nemá řidiče. Jeho přívěs na zvířata čeká naložený na dvoře, nebo na okraji jednoho z jeho polí, pokud na dvoře není místo. Přijeďte s traktorem, odvezte ho k obchodníkovi se zvířaty a zastavte: zvířata se vyloží sama. Pak přívěs vraťte tam, kde stál, a odpojte ho. Dostanete zaplaceno za dopravu; peníze za zvířata jsou farmářovy. Pokud jsou prodaná, ale přívěs není do termínu zpět, dostanete polovinu a farmář o vás bude mít horší mínění." />
+		<text name="tc_help_yardJobs_8_title" text="Nákup balíků" />
+		<text name="tc_help_yardJobs_8" text="Dochází vám sláma, seno nebo siláž? V pohledu Na prodej na kartě Zásoby uvidíte, co farmářům přebývá. Je to levnější než v obchodě a seznam se každý měsíc mění: seno se nejsnáze shání v létě a sláma po sklizni. Farmář, který si vás váží, chce o něco méně, a ten, který se s vámi rozkmotřil, vám neprodá nic. Po zaplacení na vás balíky čekají ve vyznačené ploše na dvoře, s teleskopickým nakladačem farmáře k naložení, pokud je volný. Odvezte je do konce dne (nebo dalšího dne, pokud nakoupíte od 14:00). Co necháte ležet, je pořád vaše, ale farmáře to nepotěší." />
 		<text name="tc_help_cat_show" text="Zemědělská výstava" />
 		<text name="tc_help_show_title" text="Okresní výstava" />
 		<text name="tc_help_show_1" text="Každý rok, koncem léta po sklizni, pořádá farmář na svém pozemku okresní výstavu: kurzy chovu hospodářských zvířat na travnatém výstavišti a soutěž v orbě na strništi vedle (kde jsou pole malá, na jiném poli poblíž; záložka Výstava je pojmenována a každý pozemek je v daný den na mapě), to vše v jeden den. Je to oznámeno dva nebo tři měsíce předem ve schránce, s připomínkou týden předem a další v daný den. Cedule jsou v okolí vyvěšeny měsíc předem a místo je označeno na mapě. Nikdy se nekoná aukce a výstava současně." />
@@ -3569,6 +3621,8 @@
 		<text name="tc_help_clearing_5" text="Odmítnutí práce pro obec vás stojí pověst." />
 		<text name="tc_help_clearing_6_title" text="Sečení krajnic" />
 		<text name="tc_help_clearing_6" text="Každý květen a říjen nabízí obec sečení krajnic podél některých svých silnic. Ve hře pro více hráčů ho dostane nabídnuto každá firma a zakázku získá ta, která ji přijme první. Každý úsek je vyznačený na mapě podél své silnice a po posečení zezelená. Poseč ho sám, jakoukoli sekačkou, do konce měsíce; platí se za metr silnice. Posečenou trávu sbírat nemusíš: po dokončení zakázky se odklidí. U úseku může čára na zemi ukázat, kudy vést sekačku: zapni ji v Nastavení nebo pravým Ctrl+G." />
+		<text name="tc_help_clearing_7_title" text="Solení silnic" />
+		<text name="tc_help_clearing_7" text="V zimě, když je na příští den hlášen sníh, může obec nabídnout solení některých svých silnic. Ve hře pro více hráčů ho dostane nabídnuto každá firma a zakázku získá ta, která ji přijme první. Silnice jsou vyznačené na mapě a po posolení zezelenají; jeden průjezd stačí na oba pruhy. Přivez vlastní sypač a dost posypové soli: dlouhá trasa může spotřebovat víc než jednu náplň. Dodržuj pracovní rychlost sypače a dokonči práci do konce příštího dne. Nevadí, když sníh nepřijde nebo roztaje. Pokud hraješ s módem Red Tape a máš zapnuté jeho programy, nahradí tuto zakázku jeho vlastní program úklidu sněhu." />
 		<text name="tc_help_news_title" text="Stížnosti, protesty a dobré zprávy" />
 		<text name="tc_help_news_1" text="Ne všechno, co se stane, je špatné." />
 		<text name="tc_help_news_2_title" text="Dobré zprávy" />

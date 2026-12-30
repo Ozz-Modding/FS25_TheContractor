@@ -168,6 +168,7 @@
 		<text name="tc_equipment_need_baleTransport" text="Vehículo para mover pacas (cargador de pacas, remolque, cargador frontal)" />
 		<text name="tc_equipment_need_disposalSkip" text="Contenedor de desechos para transportar los restos (pestaña Contratista del menú de construcción)" />
 		<text name="tc_equipment_need_chainsaw" text="Motosierra" />
+		<text name="tc_equipment_need_saltSpreader" text="Esparcidor de sal y sal para carreteras con que llenarlo" />
 		<text name="tc_equipment_need_trailerTractor" text="Tractor para remolcar el remolque del agricultor (espera lleno en su patio)" />
 		<text name="tc_equipment_need_palletFlatbed" text="Un remolque plataforma (y una carretilla o cargadora) para los palés del granjero en su patio" />
 		<text name="tc_equipment_need_animalTrailerTractor" text="Un tractor para el remolque de ganado del agricultor (espera cargado)" />
@@ -434,7 +435,9 @@
 		<text name="tc_jobType_spillRecovery" text="Limpiar paja derramada Cultivos" />
 		<text name="tc_jobType_fallenTree" text="Retirar árboles caídos" />
 		<text name="tc_jobType_roadsideVerge" text="Segar cunetas" />
+		<text name="tc_jobType_roadSalting" text="Echar sal en carreteras" />
 		<text name="tc_jobType_yardBales" text="Entregar fardos" />
+		<text name="tc_jobType_collectBales" text="Recoger pacas" />
 		<text name="tc_jobType_yardHaul" text="Vender una carga" />
 		<text name="tc_jobType_yardPallets" text="Vender palés" />
 		<text name="tc_jobType_yardAnimals" text="Vender animales" />
@@ -621,6 +624,8 @@
 		<text name="finance_tcWasteDisposal" text="Tarifas de vertido" />
 		<text name="tc_moneyType_auctionPurchase" text="Subastas de maquinaria" />
 		<text name="finance_tcAuctionPurchase" text="Subastas de maquinaria" />
+		<text name="tc_moneyType_balePurchase" text="Pacas de agricultores" />
+		<text name="finance_tcBalePurchase" text="Pacas de agricultores" />
 		<text name="tc_moneyType_showPrizes" text="Premios de la feria" />
 		<text name="finance_tcShowPrizes" text="Premios de la feria" />
 		<text name="tc_moneyType_showGames" text="Juegos de feria" />
@@ -1904,6 +1909,40 @@
 		<text name="tc_baleSupply_dialog_ask" text="%s pide unas %d pacas de %s cada vez, %s, durante %s." />
 		<text name="tc_baleSupply_dialog_pays" text="Cada entrega paga %s (%s)." />
 		<text name="tc_baleSupply_dialog_note" text="%s fija el precio por litro para todo el acuerdo: más pacas pagan más." />
+		<text name="tc_baleSales_buyButton" text="Comprar pacas" />
+		<text name="tc_baleSales_sectionBales" text="Pacas" />
+		<text name="tc_baleSales_sectionPrice" text="Precio" />
+		<text name="tc_baleSales_sectionSeller" text="Vendedor" />
+		<text name="tc_baleSales_available" text="En venta" />
+		<text name="tc_baleSales_shape" text="Forma" />
+		<text name="tc_baleSales_round" text="Redonda" />
+		<text name="tc_baleSales_square" text="Cuadrada" />
+		<text name="tc_baleSales_size" text="Tamaño de la paca" />
+		<text name="tc_baleSales_perBale" text="Del agricultor" />
+		<text name="tc_baleSales_shopPrice" text="De la tienda" />
+		<text name="tc_baleSales_dialog_lot" text="%s tiene %d pacas de %s (%s cada una)" />
+		<text name="tc_baleSales_dialog_cost" text="Coste: %s (%s cada una)" />
+		<text name="tc_baleSales_dialog_shop" text="Precio de la tienda: %s" />
+		<text name="tc_baleSales_dialog_collect" text="Recógelas antes de que acabe el %s." />
+		<text name="tc_baleSales_dialog_kit" text="El manipulador telescópico del agricultor estará allí para cargarlas." />
+		<text name="tc_baleSales_dialog_noKit" text="El manipulador telescópico del agricultor no está libre: lleva el tuyo." />
+		<text name="tc_baleSales_dialog_buy" text="Comprar" />
+		<text name="tc_baleSales_problem_gone" text="Esas pacas ya no están en venta." />
+		<text name="tc_baleSales_problem_count" text="Elige cuántas pacas comprar." />
+		<text name="tc_baleSales_problem_refuses" text="Este agricultor no quiere tratos contigo por ahora." />
+		<text name="tc_baleSales_problem_busy" text="Hay otro trabajo en marcha en el patio de este agricultor. Vuelve a intentarlo cuando termine." />
+		<text name="tc_baleSales_problem_funds" text="No puedes pagar tantas." />
+		<text name="tc_baleSales_problem_noRoom" text="No hay sitio para las pacas en el patio del agricultor. Inténtalo más tarde o compra a otro." />
+		<text name="tc_baleSales_problem_permission" text="No tienes permiso para comprar para tu granja." />
+		<text name="tc_baleSales_problem_failed" text="No se pudieron sacar las pacas, así que no se ha cobrado nada." />
+		<text name="tc_baleSales_boughtNotification" text="%d pacas de %s compradas. Lugar: %s. Recógelas antes de que acabe el %s." />
+		<text name="tc_baleSales_leftTitle" text="Tus pacas de %s" />
+		<text name="tc_baleSales_leftBody" text="Tus pacas de %s siguen en mi patio, quedan %d, y me estorban. Ven a recogerlas en cuanto puedas, por favor. %s" />
+		<text name="tc_collectBales_chip" text="%d%% recogido" />
+		<text name="tc_collectBales_summaryLine" text="%s, %s" />
+		<text name="tc_collectBales_overNotification" text="No recogiste todas tus pacas a tiempo. Siguen en el patio del agricultor." />
+		<text name="tc_collectBales_completedReport" text="Eran tus propias pacas. No se pagó ni se debe nada por ello." />
+		<text name="tc_collectBales_note" text="Tus %d pacas de %s están en la zona marcada del patio del agricultor. Llévatelas todas antes de que acabe el día." />
 		<text name="tc_yardHaul_eventName" text="Carga de un agricultor para vender" />
 		<text name="tc_yardHaul_offerTitle" text="¿Puedes vender una carga por mí?" />
 		<text name="tc_yardHaul_offerBody_injured" text="Mi trabajador está lesionado y no podrá conducir por un tiempo, y no tengo a nadie más. El remolque está lleno en el patio: aproximadamente %s de %s que tiene que ir a %s. ¿Podrías traer un tractor, llevarlo allí y descargarlo? Te pagaré por el transporte; el dinero de la cosecha me llega a mí. Gracias, %s" />
@@ -2257,6 +2296,7 @@
 		<text name="tc_parking_parkAllConfirm" text="¿Estacionar todas las máquinas que no estén ya en un espacio de estacionamiento? Las que estén en uso, trabajando o con un conductor se dejan sin estacionar, y los implementos se desenganchan para estacionarlos por separado. Las máquinas con autoaparcar desactivado se quedan donde están." />
 		<text name="tc_parking_parkAllParked" text="Máquinas estacionadas: %s" />
 		<text name="tc_parking_parkAllNoRoom" text="No hay espacio de estacionamiento libre para %s, por lo que se han dejado donde están. Coloque un espacio de estacionamiento para vehículos, implementos o cosechadoras según corresponda, o libere uno." />
+		<text name="tc_parking_leftLoaded" text="Aún con carga, así que se queda donde está: %s. Descárgalo y luego apárcalo." />
 		<text name="tc_parking_parkAllNothing" text="No hay nada que estacionar: todas las máquinas libres ya están en un espacio de estacionamiento. Las máquinas con autoaparcar desactivado se quedan donde están." />
 		<text name="tc_parking_slotStepOut" text="Sal de la plaza y tus máquinas se aparcarán en ella." />
 		<text name="tc_parking_slotFull" text="No se ha aparcado nada: en esta plaza no cabe ninguna de tus máquinas libres." />
@@ -2640,6 +2680,10 @@
 		<text name="tc_verge_offerBody" text="Las cunetas cerca del Campo %s necesitan su siega: %s de carretera, por ambos lados, marcados en tu mapa. El ayuntamiento pagará %s si están segadas antes de fin de mes. Siégalas tú mismo, con cualquier segadora; no hace falta recoger la hierba cortada, se retira al terminar. %s, del ayuntamiento, espera tu respuesta." />
 		<text name="tc_verge_hudText" text="%s, quedan %s tramos" />
 		<text name="tc_verge_sectionsValue" text="%s de %s" />
+		<text name="tc_salting_location" text="Carreteras cerca del Campo %s" />
+		<text name="tc_salting_offerTitle" text="Sal en las carreteras cerca del Campo %s" />
+		<text name="tc_salting_offerBody" text="Mañana se prevé nieve y hay que echar sal en las carreteras cerca del Campo %s: %s de carretera, marcados en tu mapa. El ayuntamiento pagará %s si está hecho antes de que acabe el día de mañana. Trae tu propio esparcidor y sal para carreteras, recorre las carreteras marcadas con la sal activada y respeta la velocidad de trabajo del esparcidor. %s, del ayuntamiento, espera tu respuesta." />
+		<text name="tc_salting_tooFast" text="Demasiado rápido para echar sal: %s como máximo" />
 		<text name="tc_injury_title" text="%s herido en el trabajo" />
 		<text name="tc_injury_body" text="%s %s. No se han roto nada, pero están de baja laboral durante %d días, incluyendo hoy: %s." />
 		<text name="tc_injury_bodyOnJob" text="%s %s. Ya se han recuperado y están terminando el trabajo, pero estarán de baja laboral durante %d días una vez que regresen." />
@@ -3032,6 +3076,10 @@
 		<text name="tc_supplies_columnBale" text="Pacas" />
 		<text name="tc_supplies_columnAdvert" text="Anuncio" />
 		<text name="tc_supplies_emptyBales" text="No hay pacas de paja, heno ni ensilado en la granja" />
+		<text name="tc_supplies_viewBaleSales" text="En venta" />
+		<text name="tc_supplies_columnForSale" text="En venta" />
+		<text name="tc_supplies_columnBalePrice" text="Precio por paca" />
+		<text name="tc_supplies_emptyBaleSales" text="Ningún agricultor vende pacas este mes" />
 		<text name="tc_supplies_storage" text="Almacenamiento" />
 		<text name="tc_supplies_chipHeld" text="%d en espera" />
 		<text name="tc_supplies_chipNone" text="Ninguno" />
@@ -3134,7 +3182,7 @@
 		<text name="tc_help_jobTypes_2_title" text="Cosecha y transporte" />
 		<text name="tc_help_jobTypes_2" text="La cosecha pertenece al cliente y debe llegar al punto de venta indicado en la oferta (si tu granja no puede descargar allí, o si solo es parte del paisaje, se traslada al punto de venta que mejor pague). Se necesitan dos trabajadores, uno para la cosecha y otro para el transporte, o puedes hacerlo todo tú solo. La cosecha solo se puede descargar allí." />
 		<text name="tc_help_jobTypes_3_title" text="Pacas" />
-		<text name="tc_help_jobTypes_3" text="Empacar y entregar significa empacar la paja y llevar las pacas a un comprador; solo usted puede hacerlo. Entregar paja significa recoger las pacas que ya están en el campo y entregarlas. Esas pacas solo cuentan para su propio trabajo, y solo su comprador las acepta: si se depositan en cualquier otro lugar, se quedan donde caen." />
+		<text name="tc_help_jobTypes_3" text="Los trabajos de empacado son solo para ti, ya que el ayudante de IA del juego no puede empacar, pero alguien de tu personal puede conducir la empacadora con Courseplay. Empacar y entregar significa empacar la paja y llevar las pacas a un comprador; solo usted puede hacerlo. Entregar paja significa recoger las pacas que ya están en el campo y entregarlas. Esas pacas solo cuentan para su propio trabajo, y solo su comprador las acepta: si se depositan en cualquier otro lugar, se quedan donde caen." />
 		<text name="tc_help_jobTypes_4_title" text="Otros trabajos" />
 		<text name="tc_help_jobTypes_4" text="Algunos trabajos surgen de situaciones puntuales: limpiar vertidos ilegales o árboles caídos, arar un campo que han sido destrozados por conductores imprudentes o ayudar a un agricultor. Estos trabajos se tratan en sus propias páginas." />
 		<text name="tc_help_jobTypes_5_title" text="¿Quién puede hacerlo?" />
@@ -3142,6 +3190,8 @@
 		<text name="tc_help_jobTypes_6_title" text="Ensilado" />
 		<text name="tc_help_jobTypes_6" text="Un agricultor con un silo de trinchera vacío en su patio puede querer que le llenes con un campo de hierba. Siega el campo, mete la hierba en el silo (fresca o presecada), pásale por encima hasta que esté compactada del todo y luego cúbrela. Solo tú puedes aceptarlo, aunque puedes dejar partes a tus empleados con Courseplay o AutoDrive. Mientras dure el trabajo puedes descargar, empujar y palear en ese silo, pero en ningún otro sitio del patio. Los detalles del trabajo muestran cuánto tiene que entrar: unas nueve décimas partes de lo que da el campo. Está hecho cuando el silo queda cubierto con esa cantidad dentro. Si lo cubres con menos o se pasa el plazo, el trabajo fracasa y el agricultor vacía el silo. Cuando ha fermentado, el agricultor lo da de comer al ganado y el silo vuelve a quedar libre." />
 		<text name="tc_help_jobTypes_7" text="El maíz también puede ir al silo mientras sigue verde. Lleva una picadora de forraje, un cabezal que pique maíz, remolques que vayan al lado y algo pesado para compactar. Se ofrece desde que el cultivo está listo para picar hasta que madura para la cosecha, sea cuando sea en tu mapa, y solo donde el silo del agricultor puede con todo lo que da el campo. Una hectárea da mucho más que la hierba, así que planifica el acarreo. Si el campo da menos de lo esperado, la cantidad necesaria baja cuando esté todo picado. Lo demás es igual que con la hierba." />
+		<text name="tc_help_jobTypes_8_title" text="Invierno"/>
+		<text name="tc_help_jobTypes_8" text="La mayoría del trabajo de campo se detiene en invierno. Los clientes no quieren que se cultive el suelo helado y solo piden arar en el primer mes de invierno (con el crecimiento estacional activado, en un mapa donde nieva). En tus propios campos decides tú. A cambio, los agricultores te llaman más a menudo: por pacas, piezas para sus máquinas, palés para vender y materiales de construcción."/>
 		<text name="tc_help_planning_title" text="La pestaña &quot;Trabajos&quot;" />
 		<text name="tc_help_planning_1" text="La pestaña &quot;Trabajos&quot; muestra todos los trabajos que ha aceptado. &quot;Listo ahora&quot; muestra los trabajos que se pueden realizar hoy, ordenados por fecha de inicio. &quot;Próximos&quot; muestra los trabajos que aún no están listos, como la cosecha, ordenados por fecha de inicio." />
 		<text name="tc_help_planning_2_title" text="Detalles del trabajo" />
@@ -3359,7 +3409,7 @@
 		<text name="tc_help_parking_2_title" text="Elegir dónde aparcar" />
 		<text name="tc_help_parking_2" text="Colócate en una ranura asignada y pulsa Mayús+R (con mando, asígnala en Controles) para reservarla para ciertos tipos de máquinas o máquinas específicas. Se irá primero a esa ranura y, cuando esté llena, a una ranura sin filtrar del mismo tipo. El uso actual, arriba, fija para qué sirve: vehículos, implementos, cosechadoras o reparaciones. Debajo, cada una de tus máquinas indica si cabe. Aparcar ahora guarda la plaza y la llena enseguida con las máquinas libres que admite. Apártate si se te pide." />
 		<text name="tc_help_parking_3_title" text="Sin espacio" />
-		<text name="tc_help_parking_3" text="Una máquina sin ranuras libres de su tipo espera, y la bandeja de entrada ofrece enviarla a la tienda. Coloca más ranuras, libera las que tengas o envíala." />
+		<text name="tc_help_parking_3" text="Una máquina sin ranuras libres de su tipo espera, y la bandeja de entrada ofrece enviarla a la tienda. Coloca más ranuras, libera las que tengas o envíala. Un remolque con pacas o palés, sujetos o sueltos, se queda donde está y recibes un aviso: descárgalo y luego apárcalo. Un remolque de pacas que sujeta sus propias pacas se aparca con ellas." />
 		<text name="tc_help_parking_4_title" text="Verlas" />
 		<text name="tc_help_parking_4" text="Las ranuras solo son visibles en el menú de construcción, a menos que actives la opción &quot;Mostrar ranuras de aparcamiento&quot; en la configuración o pulses Ctrl derecho + P. Se marcan con líneas sobre el suelo: vehículos en azul, aperos en verde, cosechadoras en naranja, zonas de reparación en rojo y lugares de espera en blanco." />
 		<text name="tc_help_spots_title" text="Espacios para estar de pie y asientos" />
@@ -3457,6 +3507,8 @@
 		<text name="tc_help_yardJobs_6" text="Un agricultor contento con una entrega de tus pacas puede pedirte que lo abastezcas con regularidad: cierto número de pacas cada vez, heno en julio y agosto cada año, paja de agosto a octubre, ensilado cada tres meses (en las mismas estaciones en un mapa del hemisferio sur), a un precio fijado al aceptar. Cuando toca una entrega, aparece como un trabajo ya aceptado, con un aviso, y la zona se marca como antes: entrega antes de que acaben esos meses. Fallar una te cuesta con el agricultor como cualquier trabajo, y dos fallos terminan el acuerdo; cada entrega cumplida te gana su buena voluntad. Tus acuerdos están en la vista Pacas de la pestaña Suministros, donde puedes cancelar uno, aunque el agricultor no te lo agradecerá. Si el manipulador telescópico del agricultor no está, las pacas van igualmente a su patio, sin él; si no hay patio que usar, van al borde de uno de sus campos. En ambos casos, lleva tu propio equipo para descargar. Al aceptar eliges cuántas pacas lleva cada entrega; el precio por litro lo pone el agricultor. La mayoría de los agricultores ofrecen seguir cuando el acuerdo se cumple hasta el final." />
 		<text name="tc_help_yardJobs_7_title" text="Vender animales" />
 		<text name="tc_help_yardJobs_7" text="Un agricultor con animales en su patio quiere vender algunos y no tiene quien conduzca. Su remolque de ganado espera cargado en el patio, o al borde de uno de sus campos si no hay sitio. Trae un tractor, llévalo al tratante de ganado y detente: los animales se descargan solos. Después devuelve el remolque a donde lo encontraste y desengánchalo. Se te paga el transporte; el dinero de los animales es suyo. Si se venden pero el remolque no ha vuelto en la fecha límite, cobras la mitad y el agricultor te valora menos." />
+		<text name="tc_help_yardJobs_8_title" text="Comprar pacas" />
+		<text name="tc_help_yardJobs_8" text="¿Te falta paja, heno o ensilado? Mira lo que les sobra a los agricultores en la vista En venta de la pestaña Suministros. Es más barato que la tienda y la lista cambia cada mes: el heno abunda en verano y la paja tras la cosecha. Un agricultor que te aprecia pide un poco menos, y uno enemistado contigo no te vende. Al pagar, las pacas quedan en una zona marcada de su patio para que las recojas, con su manipulador telescópico para cargar si está libre. Recógelas antes de que acabe el día (o el siguiente, si compras a partir de las 14:00). Las que dejes siguen siendo tuyas, pero al agricultor no le gustará." />
 		<text name="tc_help_cat_show" text="Feria agrícola" />
 		<text name="tc_help_show_title" text="Feria del condado" />
 		<text name="tc_help_show_1" text="Cada año, a finales del verano, después de la cosecha, un agricultor organiza la feria del condado en su terreno: clases de ganado en un recinto de césped y una competición de arado en el rastrojo contiguo (donde los campos son pequeños, en otro campo cercano; la pestaña Feria lo indica, y cada parcela aparece en el mapa el día del evento), todo en un mismo día. Se anuncia con dos o tres meses de antelación en la bandeja de entrada, con un recordatorio una semana antes y otro el mismo día. Se colocan carteles en la zona un mes antes y el lugar se marca en el mapa. Nunca hay subasta y feria al mismo tiempo." />
@@ -3569,6 +3621,8 @@
 		<text name="tc_help_clearing_5" text="Rechazar trabajo del ayuntamiento te cuesta reputación." />
 		<text name="tc_help_clearing_6_title" text="Siega de cunetas" />
 		<text name="tc_help_clearing_6" text="Cada mayo y cada octubre, el ayuntamiento ofrece la siega de las cunetas de algunas de sus carreteras. En multijugador se ofrece a todas las empresas, y la primera en aceptar se queda con el trabajo. Cada tramo aparece en tu mapa a lo largo de su carretera y se vuelve verde una vez segado. Siégalo tú mismo, con cualquier segadora, antes de fin de mes; se paga por metro de carretera. No hace falta recoger la hierba cortada: se retira cuando el trabajo está terminado. Cerca de un tramo, una línea en el suelo puede mostrar por dónde pasar la segadora: actívala en Ajustes o con Ctrl derecha+G." />
+		<text name="tc_help_clearing_7_title" text="Sal en las carreteras" />
+		<text name="tc_help_clearing_7" text="En invierno, cuando se prevé nieve para el día siguiente, el ayuntamiento puede ofrecer echar sal en algunas de sus carreteras. En multijugador se ofrece a todas las empresas, y la primera en aceptar se queda con el trabajo. Las carreteras aparecen en tu mapa y se vuelven verdes una vez tratadas; una pasada sirve para los dos carriles. Trae tu propio esparcidor y suficiente sal para carreteras: una ruta larga puede necesitar más de una carga. Respeta la velocidad de trabajo del esparcidor y termina antes de que acabe el día siguiente. Da igual si al final no nieva o la nieve se derrite. Si juegas con Red Tape y tienes activados sus programas, su propio programa de limpieza de nieve sustituye a este trabajo." />
 		<text name="tc_help_news_title" text="Quejas, protestas y buenas noticias" />
 		<text name="tc_help_news_1" text="No todo lo que sucede es malo." />
 		<text name="tc_help_news_2_title" text="Buenas noticias" />

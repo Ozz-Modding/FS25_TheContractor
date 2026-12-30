@@ -319,7 +319,7 @@ end)
 
 -- Who can do it -----------------------------------------------------------------
 
-test("bale & deliver is the player's alone; a plain bale job isn't", function()
+test("baling is the player's alone, with or without the delivery", function()
     local world = setup()
     local baleAndDeliver = addJob(world, "bale", true)
     local plainBale = addJob(world, "bale", false)
@@ -327,7 +327,8 @@ test("bale & deliver is the player's alone; a plain bale job isn't", function()
     assertEquals(TheContractorAllocation.getCrewShapeError(baleAndDeliver, {}), nil, "player alone")
     assertEquals(TheContractorAllocation.getCrewShapeError(baleAndDeliver, { 1 }), "tc_allocation_playerOnly")
     assertEquals(TheContractorAllocation.getCrewShapeError(baleAndDeliver, { 1, 2 }), "tc_allocation_playerOnly")
-    assertEquals(TheContractorAllocation.getCrewShapeError(plainBale, { 1 }), nil, "one worker baling")
+    assertEquals(TheContractorAllocation.getCrewShapeError(plainBale, {}), nil, "player alone, no delivery")
+    assertEquals(TheContractorAllocation.getCrewShapeError(plainBale, { 1 }), "tc_allocation_playerOnly")
 end)
 
 test("a straw delivery is the player's alone and needs no equipment", function()

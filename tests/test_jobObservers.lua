@@ -80,7 +80,7 @@ local function setup()
     tc.Allocation.getMissingFromSelection = function() return {} end
     tc.Allocation.isVehicleFree = function() return true end
     tc.Allocation.previewWorkerCapability = function() return TheContractorAllocation.CAPABILITY.CAPABLE end
-    tc.Parking = {
+    tc.Parking = { leaveLoaded = function(_, _, vehicleIds) return vehicleIds end,
         isPending = function() return false end,
         sendToShop = function() return {} end,
         returnVehicles = function() end,
@@ -409,7 +409,7 @@ test("the cooldown holds the observers and frees them with the crew", function()
     TCEquipmentCooldownStartedEvent = { new = function(entry) return entry end }
     TCEquipmentCooldownEndedEvent = { new = function() return {} end }
     local tc = g_currentMission.TheContractor
-    tc.Parking = { removeVehicles = function() end, returnVehicles = function() end }
+    tc.Parking = { leaveLoaded = function(_, _, vehicleIds) return vehicleIds end, removeVehicles = function() end, returnVehicles = function() end }
     tc.Staff = {
         setWorkerStatus = function(_, farmId, workerId, status)
             world.statuses[workerId] = status

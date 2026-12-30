@@ -4,8 +4,8 @@
 -- are waiting at the shop: the player loads the pallets onto their own
 -- flatbed and puts them down in a marked area of the yard.
 --
--- When: RATE_PER_PERIOD a month, in TRIGGER_HOURS, one transport job at a
--- time per farm and one job in a yard at a time. The farmer isn't fallen out
+-- When: RATE_PER_PERIOD a month (WINTER_FACTOR times that in winter), in
+-- TRIGGER_HOURS, one transport job at a time per farm and one job in a yard at a time. The farmer isn't fallen out
 -- with the farm (113), is picked by the relationship's offer weight, and has
 -- room in the yard, or there's no offer.
 --
@@ -56,6 +56,8 @@ TheContractorMaterials.ORDERS = {
 
 -- About one every three months.
 TheContractorMaterials.RATE_PER_PERIOD = 0.3
+-- 277: times that in winter, when buildings are mended.
+TheContractorMaterials.WINTER_FACTOR = 1.5
 TheContractorMaterials.TRIGGER_HOURS = { 7, 14 }
 -- Due this many days from today (a range).
 TheContractorMaterials.DUE_DAYS = { 2, 3 }
@@ -74,6 +76,12 @@ TheContractorMaterials.DECK_RAY_HEIGHT = 0.2
 TheContractorMaterials.FULL_SHARE = 0.93
 
 TheContractorMaterials.ICON_FILENAME = "$data/shared/assets/marker/markerIconPallet.i3d"
+
+-- Expected asks a month (before the setting).
+function TheContractorMaterials.getRate()
+    return TheContractorMaterials.RATE_PER_PERIOD *
+        (TCCalendar.isWinterToday() and TheContractorMaterials.WINTER_FACTOR or 1)
+end
 
 function TheContractorMaterials.new()
     local self = {}
@@ -101,7 +109,7 @@ function TheContractorMaterials:register(randomEvents, inbox)
         cooldownPeriods = 0,
         triggerHours = M.TRIGGER_HOURS,
         ratePerPeriod = function()
-            return M.RATE_PER_PERIOD
+            return M.getRate()
         end,
         canTrigger = function(farmId)
             return self:pickRequest(farmId)

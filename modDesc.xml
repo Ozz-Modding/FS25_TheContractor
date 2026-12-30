@@ -296,6 +296,10 @@ Credits:
                     <text text="$l10n_tc_help_jobTypes_7"/>
                 </paragraph>
                 <paragraph>
+                    <title text="$l10n_tc_help_jobTypes_8_title"/>
+                    <text text="$l10n_tc_help_jobTypes_8"/>
+                </paragraph>
+                <paragraph>
                     <title text="$l10n_tc_help_jobTypes_4_title"/>
                     <text text="$l10n_tc_help_jobTypes_4"/>
                 </paragraph>
@@ -901,6 +905,10 @@ Credits:
                     <text text="$l10n_tc_help_yardJobs_6"/>
                 </paragraph>
                 <paragraph>
+                    <title text="$l10n_tc_help_yardJobs_8_title"/>
+                    <text text="$l10n_tc_help_yardJobs_8"/>
+                </paragraph>
+                <paragraph>
                     <title text="$l10n_tc_help_yardJobs_3_title"/>
                     <text text="$l10n_tc_help_yardJobs_3"/>
                 </paragraph>
@@ -1142,6 +1150,10 @@ Credits:
                 <paragraph>
                     <title text="$l10n_tc_help_clearing_6_title"/>
                     <text text="$l10n_tc_help_clearing_6"/>
+                </paragraph>
+                <paragraph>
+                    <title text="$l10n_tc_help_clearing_7_title"/>
+                    <text text="$l10n_tc_help_clearing_7"/>
                 </paragraph>
                 <paragraph>
                     <title text="$l10n_tc_help_clearing_5_title"/>

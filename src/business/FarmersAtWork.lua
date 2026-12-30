@@ -507,7 +507,10 @@ function TheContractorFarmersAtWork:getChoices(random)
     end
     for _, entry in ipairs(self.rejected) do
         isRejected[entry.fieldId .. "|" .. entry.work] = true
-        if not (isWet and TheContractorFarmersAtWork.DRY_WORK[entry.work]) and not self:hasFailedToday(entry.fieldId, entry.work) then
+        -- 277: tillage let go in the autumn isn't done on frozen ground.
+        if not (isWet and TheContractorFarmersAtWork.DRY_WORK[entry.work]) and
+                not G.isFrozenOut(G.JOB_TYPES[entry.work], getToday()) and
+                not self:hasFailedToday(entry.fieldId, entry.work) then
             table.insert(choices, { fieldId = entry.fieldId, work = entry.work })
         end
     end

@@ -322,6 +322,15 @@ function MenuContractor:initialize()
             self:onClickWithdrawBaleAdvert()
         end
     }
+    -- 279: the For sale view: buy the highlighted farmer's bales
+    -- (TCBuyBalesDialog).
+    self.btnBuyBales = {
+        inputAction = InputAction.MENU_ACTIVATE,
+        text = g_i18n:getText("tc_baleSales_buyButton"),
+        callback = function()
+            self:onClickBuyBales()
+        end
+    }
     -- 236: and a supply agreement's row can be called off.
     self.btnCancelBaleSupply = {
         inputAction = InputAction.MENU_EXTRA_1,
@@ -1068,9 +1077,12 @@ function MenuContractor:getMenuButtonInfo()
                 table.insert(buttons, self.btnWithdrawBaleAdvert)
             end
             return buttons
-        elseif row ~= nil and row.supply ~= nil then
+        elseif row ~= nil and row.agreement ~= nil then
             return { self.btnBack, self.btnNextPage, self.btnPrevPage, self.btnCancelBaleSupply }
         end
+    elseif state == MenuContractor.SUB_CATEGORY.SUPPLIES and self:hasCompany() and self.suppliesView == "baleSales" and
+            self:getSelectedSupplyRow() ~= nil then
+        return { self.btnBack, self.btnNextPage, self.btnPrevPage, self.btnBuyBales }
     end
 
     if state == MenuContractor.SUB_CATEGORY.AUCTION and MenuContractor.getAuction() ~= nil then
@@ -3626,6 +3638,10 @@ function MenuContractor.getJobPriceText(job)
         end
         return "-"
     end
+    -- 279: nor does fetching bales it's bought.
+    if TheContractorBaleSales.isCollectJob(job) then
+        return "-"
+    end
     return g_i18n:formatMoney(job:getPrice(), 0, true, true)
 end
 
@@ -4486,6 +4502,11 @@ function MenuContractor:updateCompletedJobReport()
         self.jobsCompletedReport:setText(g_i18n:getText(key))
         return
     end
+    -- 279: nor of fetching bales the farm bought.
+    if TheContractorBaleSales.isCollectJob(job) then
+        self.jobsCompletedReport:setText(g_i18n:getText("tc_collectBales_completedReport"))
+        return
+    end
 
     -- 204: a posted job's contractor, and what it's owed.
     local postedReport = MenuContractor.getPostedJobReport(job)
@@ -4674,6 +4695,9 @@ function MenuContractor:getJobStatusChip(job)
     elseif job.state == TheContractorJob.STATE.ACCEPTED and job.auctionId ~= nil then
         -- 141: nothing to allocate, just go along.
         return g_i18n:getText("tc_attendAuction_chip"), "info"
+    elseif job.state == TheContractorJob.STATE.ACCEPTED and TheContractorBaleSales.isCollectJob(job) then
+        -- 279: nothing to allocate either, just how much has been fetched.
+        return TheContractorYardBales.getCollectText(job), "info"
     elseif job.state == TheContractorJob.STATE.ACCEPTED then
         return g_i18n:getText("tc_calendar_jobUnallocated"), "warn"
     elseif job.state == TheContractorJob.STATE.IN_PROGRESS then
@@ -7302,6 +7326,11 @@ function MenuContractor:updateJobDetails()
         -- 204: who's doing it, or how the post's going.
         self.jobsLabelCrew:setText(g_i18n:getText("tc_postJob_detailContractor"))
         self.jobsDetailCrew:setText(MenuContractor.getPostingContractorText(job))
+    elseif TheContractorBaleSales.isCollectJob(job) then
+        -- 279: bales to fetch have no crew, but maybe the farmer's telehandler.
+        self.jobsLabelCrew:setText(g_i18n:getText("tc_yardBales_kitLabel"))
+        self.jobsDetailCrew:setText(g_i18n:getText(TheContractorYardBales.hasKit(job.yardDelivery) and
+            "tc_yardBales_kitProvided" or "tc_yardBales_kitNone"))
     elseif job.state == TheContractorJob.STATE.ACCEPTED then
         self.jobsLabelCrew:setText(g_i18n:getText("tc_jobDetails_sectionCrew"))
         self.jobsDetailCrew:setText(self:getJobCrewText(job))
@@ -7416,6 +7445,11 @@ function MenuContractor:updateJobNote(job)
     -- 152: the lot, and the time it has to be done by.
     if job.lotInspection ~= nil and not job:isTerminal() then
         table.insert(notes, string.format(g_i18n:getText("tc_lotInspection_note"), TCLotInspections.getDetailText(job)))
+    end
+    -- 279: what fetching the farm's own bales is about.
+    if TheContractorBaleSales.isCollectJob(job) and not job:isTerminal() then
+        table.insert(notes, string.format(g_i18n:getText("tc_collectBales_note"), job.yardDelivery.baleCount or 0,
+            g_i18n:getText("tc_yardBales_fill_" .. tostring(job.yardDelivery.fillTypeName))))
     end
     self.jobsDetailNote:setText(table.concat(notes, " "))
 end
@@ -9616,7 +9650,8 @@ end
 -- and spare parts each only if TCADSStock can read them.
 function MenuContractor:getSuppliesViews()
     -- 233: and the farm's bales, to advertise.
-    local views = { "supplies", "bales" }
+    -- 279: and farmers' bales, to buy.
+    local views = { "supplies", "bales", "baleSales" }
     if TCADSStock.hasConsumables() then
         table.insert(views, "adsConsumables")
     end
@@ -9750,7 +9785,7 @@ local function buildBaleRows(farmId)
                 fillTypeIndex ~= nil and g_fillTypeManager:getFillTypeTitleByIndex(fillTypeIndex) or agreement.fillTypeName,
                 person ~= nil and person.name or g_i18n:getText("tc_inbox_customerUnknown")),
             amountText = string.format(g_i18n:getText("tc_baleAdvert_bales"), agreement.baleCount),
-            supply = agreement,
+            agreement = agreement,
             personName = person ~= nil and person.name or g_i18n:getText("tc_inbox_customerUnknown"),
         }
         row.chip, row.tone = MenuContractor.getBaleSupplyChip(agreement)
@@ -9767,10 +9802,33 @@ function MenuContractor.getBaleSupplyChip(agreement)
     return g_i18n:getText("tc_baleSupply_chipAgreement"), "info"
 end
 
+-- 279: a row for each farmer's bales the farm could buy.
+local function buildBaleSaleRows(farmId)
+    local rows = {}
+    local sales = g_currentMission.TheContractor.BaleSales
+    for _, lot in ipairs(sales:getLots(farmId)) do
+        local person = g_currentMission.TheContractor.Farmers:getPerson(lot.farmerId)
+        local fillTypeIndex = g_fillTypeManager:getFillTypeIndexByName(lot.fillTypeName)
+        table.insert(rows, {
+            key = "lot:" .. lot.id,
+            name = string.format(g_i18n:getText("tc_baleSupply_rowName"),
+                g_fillTypeManager:getFillTypeTitleByIndex(fillTypeIndex), person.name),
+            amountText = string.format(g_i18n:getText("tc_baleAdvert_bales"), lot.baleCount),
+            chip = g_i18n:formatMoney(sales:getPricePerBale(farmId, lot), 0, true, true),
+            tone = "neutral",
+            lot = lot,
+            personName = person.name,
+        })
+    end
+    return rows
+end
+
 function MenuContractor:buildSuppliesRows(farmId)
     local rows = {}
     if self.suppliesView == "bales" then
         return buildBaleRows(farmId)
+    elseif self.suppliesView == "baleSales" then
+        return buildBaleSaleRows(farmId)
     elseif self.suppliesView == "adsConsumables" then
         for _, item in ipairs(TCADSStock.getConsumableRows(farmId)) do
             table.insert(rows, buildADSConsumableRow(item))
@@ -9792,6 +9850,8 @@ MenuContractor.SUPPLIES_VIEW_TEXTS = {
         amount = "tc_supplies_columnStock", level = "tc_supplies_columnLevel", empty = "tc_supplies_empty" },
     bales = { view = "tc_supplies_viewBales", name = "tc_supplies_columnBale",
         amount = "tc_supplies_columnStock", level = "tc_supplies_columnAdvert", empty = "tc_supplies_emptyBales" },
+    baleSales = { view = "tc_supplies_viewBaleSales", name = "tc_supplies_columnBale",
+        amount = "tc_supplies_columnForSale", level = "tc_supplies_columnBalePrice", empty = "tc_supplies_emptyBaleSales" },
     adsConsumables = { view = "tc_supplies_viewAdsConsumables", name = "tc_supplies_columnItem",
         amount = "tc_supplies_columnStock", level = "tc_supplies_columnLevel", empty = "tc_supplies_emptyAdsConsumables" },
     adsParts = { view = "tc_supplies_viewAdsParts", name = "tc_supplies_columnPart",
@@ -9850,11 +9910,12 @@ function MenuContractor:refreshSuppliesState(farmId)
     self:updateSupplyDetails()
     -- 233: the Bales view's buttons follow the highlighted row (and its
     -- advert), redrawn only when they change: the tab refreshes itself.
-    local row = self.suppliesView == "bales" and self:getSelectedSupplyRow() or nil
+    local hasButtons = self.suppliesView == "bales" or self.suppliesView == "baleSales"
+    local row = hasButtons and self:getSelectedSupplyRow() or nil
     local buttonKey = ""
     if row ~= nil and row.bale ~= nil then
         buttonKey = row.key .. (row.bale.advert ~= nil and ":advert" or "")
-    elseif row ~= nil and row.supply ~= nil then
+    elseif row ~= nil and (row.agreement ~= nil or row.lot ~= nil) then
         buttonKey = row.key
     end
     if buttonKey ~= self.suppliesButtonKey then
@@ -10085,7 +10146,7 @@ function MenuContractor:getBaleSupplyDetailRows(row)
     local text = function(key)
         return g_i18n:getText(key)
     end
-    local agreement = row.supply
+    local agreement = row.agreement
     local S = TheContractorBaleSupply
     add.section("tc_baleSupply_sectionAgreement")
     add.row(text("tc_baleSupply_farmer"), row.personName)
@@ -10107,6 +10168,33 @@ function MenuContractor:getBaleSupplyDetailRows(row)
         agreement.deliveriesLeft, agreement.deliveriesTotal))
     add.row(text("tc_baleSupply_missed"), string.format(text("tc_baleSupply_countOf"), agreement.misses,
         S.MISSES_TO_END), agreement.misses > 0 and { chip = text("tc_baleSupply_chipMissed"), tone = "bad" } or nil)
+    return rows
+end
+
+-- 279: a farmer's bales for sale: what they are, who has them and what they
+-- cost beside the shop's.
+function MenuContractor:getBaleSaleDetailRows(row)
+    local rows, add = newDetailRows()
+    local text = function(key)
+        return g_i18n:getText(key)
+    end
+    local lot = row.lot
+    local sales = g_currentMission.TheContractor.BaleSales
+    local farmId = g_currentMission:getFarmId()
+    add.section("tc_baleSales_sectionBales")
+    add.row(text("tc_baleSales_available"), row.amountText)
+    add.row(text("tc_baleSales_shape"), text(lot.isRoundbale and "tc_baleSales_round" or "tc_baleSales_square"))
+    add.row(text("tc_baleSales_size"), g_i18n:formatVolume(lot.baleSize, 0))
+    add.section("tc_baleSales_sectionPrice")
+    add.row(text("tc_baleSales_perBale"), g_i18n:formatMoney(sales:getPricePerBale(farmId, lot) or 0, 0, true, true))
+    add.row(text("tc_baleSales_shopPrice"),
+        g_i18n:formatMoney(TheContractorBaleSales.getShopPricePerBale(lot) or 0, 0, true, true))
+    add.section("tc_baleSales_sectionSeller")
+    add.row(text("tc_baleSupply_farmer"), row.personName)
+    local chipText, chipTone = g_currentMission.TheContractor.Relationships:getChip(farmId, lot.farmerId)
+    add.row(text("tc_people_detailRelationship"), "", { chip = chipText, tone = chipTone })
+    add.row(text("tc_yardBales_kitLabel"), text(TheContractorBaleSales.isKitFree(lot) and "tc_yardBales_kitProvided" or
+        "tc_yardBales_kitNone"))
     return rows
 end
 
@@ -10136,9 +10224,11 @@ function MenuContractor:updateSupplyDetails()
             if row.bale.advert ~= nil then
                 chipText, chipTone = g_i18n:getText("tc_baleAdvert_chipAdvertised"), "info"
             end
-        elseif row.supply ~= nil then
+        elseif row.agreement ~= nil then
             rows = self:getBaleSupplyDetailRows(row)
-            chipText, chipTone = MenuContractor.getBaleSupplyChip(row.supply)
+            chipText, chipTone = MenuContractor.getBaleSupplyChip(row.agreement)
+        elseif row.lot ~= nil then
+            rows = self:getBaleSaleDetailRows(row)
         elseif row.adsConsumable ~= nil then
             rows = self:getADSConsumableDetailRows(row.adsConsumable)
             if row.isDanger then
@@ -11237,11 +11327,11 @@ end
 -- says what it costs.
 function MenuContractor:onClickCancelBaleSupply()
     local row = self:getSelectedSupplyRow()
-    if row == nil or row.supply == nil then
+    if row == nil or row.agreement == nil then
         return
     end
     local farmId = g_currentMission:getFarmId()
-    local agreementId = row.supply.id
+    local agreementId = row.agreement.id
     YesNoDialog.show(function(target, clickOk)
         if not clickOk then
             return
@@ -11251,6 +11341,16 @@ function MenuContractor:onClickCancelBaleSupply()
         -- server's answer lands (onDataUpdated).
         target:refreshSuppliesState(farmId)
     end, self, string.format(g_i18n:getText("tc_baleSupply_cancelConfirm"), row.personName))
+end
+
+-- 279: how many, and what they cost, are TCBuyBalesDialog's, which sends the
+-- request itself. The answer comes to TheContractorBaleSales.onAnswer.
+function MenuContractor:onClickBuyBales()
+    local row = self:getSelectedSupplyRow()
+    if row == nil or row.lot == nil then
+        return
+    end
+    TCBuyBalesDialog.show(g_currentMission:getFarmId(), row.lot.id)
 end
 
 function MenuContractor:onClickInbox()

@@ -207,6 +207,12 @@ function TCCalendar.getSeasonAtDay(monotonicDay)
     return seasons[math.floor((TCCalendar.getPeriodFromDay(monotonicDay) - 1) / 3) + 1]
 end
 
+-- Whether it's winter today, by the calendar.
+function TCCalendar.isWinterToday()
+    return Season ~= nil and
+        TCCalendar.getSeasonAtDay(g_currentMission.environment.currentMonotonicDay) == Season.WINTER
+end
+
 -- The next monotonic day the calendar reads period/dayInPeriod, today
 -- included, within the coming year.
 function TCCalendar.getNextOccurrenceDay(period, dayInPeriod, model)

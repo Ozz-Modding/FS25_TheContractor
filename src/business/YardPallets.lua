@@ -6,7 +6,8 @@
 -- the yard; the player loads them onto their own flatbed and sells them at
 -- the selling point the offer names.
 --
--- When: RATE_PER_PERIOD a month, in TRIGGER_HOURS, one at a time per farm,
+-- When: RATE_PER_PERIOD a month (WINTER_FACTOR times that in winter), in
+-- TRIGGER_HOURS, one at a time per farm,
 -- and one job in a yard at a time (126's load, 124's bales and 230's silage
 -- count too). The farmer has a yard no player owns, isn't fallen out with
 -- the farm (113), is picked by the relationship's offer weight, makes
@@ -77,6 +78,8 @@ TheContractorYardPallets.SURPLUS = { "WOODBEAM", "PLANKS", "BOARDS", "CEMENTBRIC
 
 -- About one every two and a half months.
 TheContractorYardPallets.RATE_PER_PERIOD = 0.4
+-- 277: times that in winter, when there's less fieldwork about.
+TheContractorYardPallets.WINTER_FACTOR = 1.5
 TheContractorYardPallets.COOLDOWN_PERIODS = 0
 TheContractorYardPallets.TRIGGER_HOURS = { 7, 14 }
 
@@ -116,6 +119,12 @@ TheContractorYardPallets.MARKER_RADIUS = 12
 -- How often the server looks for finished jobs' pallets to take back.
 TheContractorYardPallets.COLLECT_CHECK_MS = 1000
 
+-- Expected asks a month (before the setting).
+function TheContractorYardPallets.getRate()
+    return TheContractorYardPallets.RATE_PER_PERIOD *
+        (TCCalendar.isWinterToday() and TheContractorYardPallets.WINTER_FACTOR or 1)
+end
+
 function TheContractorYardPallets.new()
     local self = {}
     setmetatable(self, TheContractorYardPallets_mt)
@@ -138,7 +147,7 @@ function TheContractorYardPallets:register(randomEvents, inbox)
         cooldownPeriods = TheContractorYardPallets.COOLDOWN_PERIODS,
         triggerHours = TheContractorYardPallets.TRIGGER_HOURS,
         ratePerPeriod = function(farmId)
-            return TheContractorYardPallets.RATE_PER_PERIOD
+            return TheContractorYardPallets.getRate()
         end,
         canTrigger = function(farmId)
             return self:pickRequest(farmId)

@@ -450,6 +450,10 @@ local JOB_TYPE_HANDLERS = {
     yardBales = { getCompletion = function(job)
         return TheContractorYardBales.getCompletion(job)
     end },
+    -- 279: bales bought from a farmer, fetched (BaleSales finishes it).
+    collectBales = { getCompletion = function(job)
+        return TheContractorYardBales.getCompletion(job)
+    end },
     -- 126: a farmer's load, at the selling point.
     yardHaul = { getCompletion = function(job)
         return TheContractorYardHaul.getCompletion(job)
@@ -474,6 +478,10 @@ local JOB_TYPE_HANDLERS = {
     -- 222: the council's verges, cut.
     roadsideVerge = { getCompletion = function(job)
         return TheContractorRoadsideVerges.getJobCompletion(job)
+    end },
+    -- 278: the council's roads, salted.
+    roadSalting = { getCompletion = function(job)
+        return TheContractorRoadSalting.getJobCompletion(job)
     end },
     -- 152: an auction lot, inspected in ADS.
     lotInspection = { getCompletion = function(job)

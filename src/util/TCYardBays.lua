@@ -122,6 +122,10 @@ function TCYardBays.getClaims()
             table.insert(claims, TCYardBays.makeArea(loan.x, loan.z, 0, 0, 0))
         end
     end
+    -- 279: bales a farm's bought and not fetched yet.
+    for _, area in ipairs(tc.BaleSales ~= nil and tc.BaleSales:getAreas() or {}) do
+        table.insert(claims, area)
+    end
     local jobs = tc.Jobs
     for _, farmJobs in pairs(jobs ~= nil and jobs.jobsByFarm or {}) do
         for _, job in pairs(farmJobs) do

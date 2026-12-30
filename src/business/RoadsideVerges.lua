@@ -378,8 +378,11 @@ end
 -- samples with an eligible band on either side, a gap of up to
 -- TCVergeScan.GAP_SAMPLES let through (a gateway), at least MIN_SEGMENT.
 -- { splineIndex, points = { { x, z, dirX, dirZ, bands } }, length }. look
--- and stats: getSampleBands'.
-function RV.buildSegments(samples, look, stats)
+-- and stats: getSampleBands'. options (278's roads): getBands in place of
+-- getSampleBands, and gapSamples in place of GAP_SAMPLES.
+function RV.buildSegments(samples, look, stats, options)
+    local getSampleBands = options ~= nil and options.getBands or RV.getSampleBands
+    local gapSamples = options ~= nil and options.gapSamples or TCVergeScan.GAP_SAMPLES
     local segments = {}
     local open, misses = nil, 0
     local function close()
@@ -398,14 +401,14 @@ function RV.buildSegments(samples, look, stats)
         if open ~= nil and sample.splineIndex ~= open.splineIndex then
             close()
         end
-        local bands = RV.getSampleBands(sample, look, stats)
+        local bands = getSampleBands(sample, look, stats)
         if bands ~= nil then
             open = open or { splineIndex = sample.splineIndex, points = {} }
             table.insert(open.points, makePoint(sample, bands))
             misses = 0
         elseif open ~= nil then
             misses = misses + 1
-            if misses > TCVergeScan.GAP_SAMPLES then
+            if misses > gapSamples then
                 close()
             else
                 table.insert(open.points, makePoint(sample, nil))
@@ -443,8 +446,8 @@ end
 
 -- The segments within AREA_RADIUS of (x, z), nearest first, until `target`
 -- metres (the last cut short to fit). Returns the segments and their
--- metres, or nil if they come to less than MIN_TOTAL.
-function RV.pickArea(segments, x, z, target)
+-- metres, or nil if they come to less than minTotal (MIN_TOTAL if nil).
+function RV.pickArea(segments, x, z, target, minTotal)
     local candidates = {}
     for index, segment in ipairs(segments) do
         local distance = RV.getSegmentDistance(segment, x, z)
@@ -473,7 +476,7 @@ function RV.pickArea(segments, x, z, target)
             metres = metres + segment.length
         end
     end
-    if metres < RV.MIN_TOTAL then
+    if metres < (minTotal or RV.MIN_TOTAL) then
         return nil
     end
     return chosen, metres
@@ -495,11 +498,11 @@ end
 -- order): the first with the whole target, else the one coming nearest it
 -- (the earlier on a tie), so long as it's MIN_TOTAL (pickArea's floor).
 -- Returns the segments, their metres and the centre, or nil.
-function RV.pickBestArea(segments, centres, target)
+function RV.pickBestArea(segments, centres, target, minTotal)
     local best = nil
     for i = 1, math.min(RV.CENTRE_TRIES, #centres) do
         local centre = centres[i]
-        local chosen, metres = RV.pickArea(segments, centre.x, centre.z, target)
+        local chosen, metres = RV.pickArea(segments, centre.x, centre.z, target, minTotal)
         if chosen ~= nil then
             if metres >= target then
                 return chosen, metres, centre
@@ -933,6 +936,9 @@ end
 
 -- Server, from Jobs:completeJob: the job's cuttings tidied away.
 function RV:onJobCompleted(job)
+    if job.jobType == "roadSalting" then
+        return
+    end
     TCLog.info("TheContractor: farm %d job %d: verge cuttings tidied, %s", job.farmId, job.id, RV.tidyCuttings(job))
 end
 
@@ -1260,7 +1266,7 @@ function RV.applySectionDone(farmId, jobId, sectionIndex)
     local section = job ~= nil and job.verge ~= nil and job.verge.sections[sectionIndex] or nil
     if section ~= nil and not section.done then
         section.done = true
-        TCLog.info("TheContractor: farm %d job %d: verge section %d of %d cut", farmId, jobId, sectionIndex,
+        TCLog.info("TheContractor: farm %d job %d: road section %d of %d done", farmId, jobId, sectionIndex,
             #job.verge.sections)
     end
 end
@@ -1345,6 +1351,33 @@ function RV:findVerge(random)
     return nil, string.format("no %d m of verge within %d m of a point", RV.MIN_TOTAL, RV.AREA_RADIUS)
 end
 
+-- Server: a council offer of road work, a copy to every company (222's
+-- verges, 278's salting): { jobType, messageKind, titleKey, bodyKey (its
+-- args the field, the road's length and the price), field, price,
+-- deadlineDay, metres, sections }. Returns its offerId and the
+-- "farmId:jobId"s.
+function RV:postOffer(offer)
+    local tc = g_currentMission.TheContractor
+    local offerId = self.nextOfferId
+    self.nextOfferId = self.nextOfferId + 1
+    local verge = { offerId = offerId, metres = offer.metres, sections = offer.sections }
+    local jobIds = {}
+    for i, farmId in ipairs(RV.getCompanies()) do
+        local job = tc.Jobs:createJob(farmId, offer.jobType, offer.field:getId(), 1,
+            TCCalendar.getPeriodFromDay(offer.deadlineDay), TCCalendar.getDayInPeriodFromDay(offer.deadlineDay),
+            offer.price, true, nil, offer.deadlineDay, false, nil, nil, nil, nil,
+            nil, nil, nil, nil, nil, nil, nil, nil, false, nil, i == 1 and verge or RV.copyVerge(verge))
+        if job ~= nil then
+            job.workTotal = offer.metres
+            tc.Inbox:postMessage(farmId, offer.messageKind, offer.titleKey, offer.bodyKey,
+                { offer.field:getName(), "$distance_" .. offer.metres, "$money_" .. math.floor(job:getPrice()) }, nil,
+                { jobId = job.id })
+            table.insert(jobIds, string.format("%d:%d", farmId, job.id))
+        end
+    end
+    return offerId, jobIds
+end
+
 -- Server: the council's offer to every company. Returns the text to log
 -- (or print), and whether it went out.
 function RV:makeOffer(random)
@@ -1365,24 +1398,10 @@ function RV:makeOffer(random)
     local environment = g_currentMission.environment
     local deadlineDay = environment.currentMonotonicDay + environment.daysPerPeriod - environment.currentDayInPeriod
     local price = RV.getPrice(found.metres, tc.Settings:getJobPayMultiplier(), found.travelMetres)
-    local offerId = self.nextOfferId
-    self.nextOfferId = self.nextOfferId + 1
     self.lastCentre = { x = found.centre.x, z = found.centre.z }
-
-    local verge = { offerId = offerId, metres = found.metres, sections = found.sections }
-    local jobIds = {}
-    for i, farmId in ipairs(farmIds) do
-        local job = tc.Jobs:createJob(farmId, RV.JOB_TYPE, field:getId(), 1, TCCalendar.getPeriodFromDay(deadlineDay),
-            TCCalendar.getDayInPeriodFromDay(deadlineDay), price, true, nil, deadlineDay, false, nil, nil, nil, nil,
-            nil, nil, nil, nil, nil, nil, nil, nil, false, nil, i == 1 and verge or RV.copyVerge(verge))
-        if job ~= nil then
-            job.workTotal = found.metres
-            tc.Inbox:postMessage(farmId, RV.MESSAGE_KIND, "tc_verge_offerTitle", "tc_verge_offerBody",
-                { field:getName(), "$distance_" .. found.metres, "$money_" .. math.floor(job:getPrice()) }, nil,
-                { jobId = job.id })
-            table.insert(jobIds, string.format("%d:%d", farmId, job.id))
-        end
-    end
+    local offerId, jobIds = self:postOffer({ jobType = RV.JOB_TYPE, messageKind = RV.MESSAGE_KIND,
+        titleKey = "tc_verge_offerTitle", bodyKey = "tc_verge_offerBody", field = field, price = price,
+        deadlineDay = deadlineDay, metres = found.metres, sections = found.sections })
     local text = string.format("Verge cutting offered (offer %d): %d m of road in %d sections (%d segments) near field %s, around (%.0f, %.0f), %.0f (%.0f of it for %.0f m between segments), due day %d, jobs %s, %d cells left out beside something standing",
         offerId, found.metres, #found.sections, found.segmentCount, field:getName(), found.centre.x, found.centre.z,
         price, price - RV.getPrice(found.metres, tc.Settings:getJobPayMultiplier()), found.travelMetres or 0, deadlineDay, table.concat(jobIds, ", "), found.blockedCells or 0)
@@ -1663,7 +1682,7 @@ function RV.consoleHere(farmId, x, z)
     local tc = g_currentMission.TheContractor
     local best, bestJob, bestIndex, bestPoint, bestDistance = nil, nil, nil, nil, math.huge
     for _, job in ipairs(tc.Jobs:getAllJobs(farmId)) do
-        if job.verge ~= nil and not job:isTerminal() then
+        if job.verge ~= nil and job.jobType == RV.JOB_TYPE and not job:isTerminal() then
             for index, section in ipairs(job.verge.sections) do
                 for _, point in ipairs(section.points) do
                     local distance = (point.x - x) ^ 2 + (point.z - z) ^ 2
@@ -1755,7 +1774,7 @@ function RV.registerConsoleCommands()
                 return false
             end
             for _, job in ipairs(g_currentMission.TheContractor.Jobs:getAllJobs(farmId)) do
-                if job.verge ~= nil and not job:isTerminal() then
+                if job.verge ~= nil and job.jobType == RV.JOB_TYPE and not job:isTerminal() then
                     return string.format("vergeTidy: job %d, %s", job.id, RV.tidyCuttings(job))
                 end
             end

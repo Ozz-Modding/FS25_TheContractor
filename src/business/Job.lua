@@ -576,6 +576,10 @@ function TheContractorJob:getSummaryText()
     if self:isYardJob() then
         local key = self.yardDelivery == nil and "tc_yardHaul_summaryLine" or
             "tc_yardBales_summaryLine"
+        -- 279: or fetched from it.
+        if self.yardDelivery ~= nil and self.yardDelivery.collect then
+            key = "tc_collectBales_summaryLine"
+        end
         return string.format(g_i18n:getText(key), self:getDisplayTitle(), self:getLocationText())
     end
     -- 203: the farm's own field has no quality score.

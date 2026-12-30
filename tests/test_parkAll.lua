@@ -50,6 +50,7 @@ local function setup()
         end,
         isHidden = function() return false end,
     }
+    TCTrailerLoad = { isLoaded = function(vehicle) return vehicle.isLoaded == true end }
     TCVehicleLock = {
         refresh = function() end,
         isLocked = function(vehicle) return vehicle.locked == true end,
@@ -486,4 +487,46 @@ test("the mark is saved, streamed, follows a reloaded machine and goes with its 
     assertTrue(parking:isNeverPark(1, tractor.id) and not parking:isNeverPark(1, fork.id))
     parking:forgetFarm(1)
     assertEquals(next(parking.neverPark), nil)
+end)
+
+test("a machine with a load on is left where it stands, and the farm's told", function()
+    local world, parking = setup()
+    world.freeSpots = 10
+    addMachine(world, { name = "Flatbed" }).isLoaded = true
+    local tractor = addMachine(world, { name = "Tractor" })
+
+    parking:parkAll(1)
+    runAll(parking)
+
+    assertEquals(table.concat(world.placed, ","), tostring(tractor.id))
+    assertEquals(toldKeys(world), "tc_parking_leftLoaded,tc_parking_parkAllParked")
+    assertEquals(world.told[1].arg, "Flatbed")
+end)
+
+test("a loaded trailer taken off as a tractor sets out is told of, though the run's quiet", function()
+    local world, parking = setup()
+    world.freeSpots = 10
+    local flatbed = addMachine(world, { name = "Flatbed" })
+    flatbed.isLoaded = true
+
+    parking:parkMachines(1, { flatbed.id }, true)
+    runAll(parking)
+
+    assertEquals(#world.placed, 0)
+    assertEquals(toldKeys(world), "tc_parking_leftLoaded")
+end)
+
+test("a loaded machine back from a job is unhitched and left in sight, the rest queued", function()
+    local world, parking = setup()
+    g_server = nil
+    local flatbed = addMachine(world, { name = "Flatbed" })
+    flatbed.isLoaded = true
+    local tractor = addMachine(world, { name = "Tractor" })
+
+    local rest = parking:leaveLoaded(1, { tractor.id, flatbed.id })
+
+    assertEquals(table.concat(rest, ","), tostring(tractor.id))
+    assertEquals(table.concat(world.unhitched, ","), tostring(flatbed.id))
+    assertEquals(world.hiddenAny, false)
+    assertEquals(toldKeys(world), "tc_parking_leftLoaded")
 end)

@@ -27,7 +27,8 @@
 -- and no quote: accept or decline), completion when ADS says done,
 -- tampering, collection.
 --
--- The odds: RATE_PER_PERIOD a month for a farm with a company, one at a time
+-- The odds: RATE_PER_PERIOD a month (WINTER_FACTOR times that in winter)
+-- for a farm with a company, one at a time
 -- per farm, at most one per farmer whichever farm has it. A farmer the farm
 -- has fallen out with asks nothing; the better the relationship, the likelier
 -- they are to be the one asking. In working hours.
@@ -44,6 +45,8 @@ TheContractorFarmerFavours.JOB_TYPE = "adsFavour"
 
 -- About one every two months.
 TheContractorFarmerFavours.RATE_PER_PERIOD = 0.5
+-- 277: times that in winter, when machines are mended.
+TheContractorFarmerFavours.WINTER_FACTOR = 1.5
 TheContractorFarmerFavours.COOLDOWN_PERIODS = 0
 -- Due the day it's asked, so it's asked by 15:00 (068 holds a hit for an
 -- hour from 08:00 to 14:00), with the afternoon to do it in.
@@ -147,7 +150,8 @@ function TheContractorFarmerFavours.getRate(farmId)
     if not TCADSRepairContracts.hasTargets() or #TCADSRepairContracts.getStockParts() == 0 then
         return 0
     end
-    return TheContractorFarmerFavours.RATE_PER_PERIOD
+    return TheContractorFarmerFavours.RATE_PER_PERIOD *
+        (TCCalendar.isWinterToday() and TheContractorFarmerFavours.WINTER_FACTOR or 1)
 end
 
 -- Whether a farmer has a favour on its way, on offer or taken on, with any

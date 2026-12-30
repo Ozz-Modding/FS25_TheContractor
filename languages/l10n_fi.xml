@@ -168,6 +168,7 @@
 		<text name="tc_equipment_need_baleTransport" text="Millä tahansa, jolla siirrät paaleja (paalikuormaaja, perävaunu, etukuormaaja)" />
 		<text name="tc_equipment_need_disposalSkip" text="Jäteastia kappaleiden kuljettamiseen (Urakoitsija-välilehti rakennusvalikossa)" />
 		<text name="tc_equipment_need_chainsaw" text="Moottorisaha" />
+		<text name="tc_equipment_need_saltSpreader" text="Suolanlevitin ja maantiesuolaa sen täyttämiseen" />
 		<text name="tc_equipment_need_trailerTractor" text="Traktori maanviljelijän perävaunun vetämiseen (se odottaa täynnä heidän pihalla)" />
 		<text name="tc_equipment_need_palletFlatbed" text="Lavetti (ja trukki tai kuormaaja) viljelijän pihalla odottaville lavoille" />
 		<text name="tc_equipment_need_animalTrailerTractor" text="Traktori maanviljelijän eläinkuljetusvaunulle (odottaa lastattuna)" />
@@ -434,7 +435,9 @@
 		<text name="tc_jobType_spillRecovery" text="Läikkyneiden aineiden poistaminen Sato" />
 		<text name="tc_jobType_fallenTree" text="Kaatuneiden puiden raivaus" />
 		<text name="tc_jobType_roadsideVerge" text="Pientareiden niitto" />
+		<text name="tc_jobType_roadSalting" text="Teiden suolaus" />
 		<text name="tc_jobType_yardBales" text="Paalien toimitus" />
+		<text name="tc_jobType_collectBales" text="Nouda paalit" />
 		<text name="tc_jobType_yardHaul" text="Kuorman myyminen" />
 		<text name="tc_jobType_yardPallets" text="Myy lavat" />
 		<text name="tc_jobType_yardAnimals" text="Eläinten myynti" />
@@ -621,6 +624,8 @@
 		<text name="finance_tcWasteDisposal" text="Kaatopaikkamaksut" />
 		<text name="tc_moneyType_auctionPurchase" text="Konehuutokaupat" />
 		<text name="finance_tcAuctionPurchase" text="Konehuutokaupat" />
+		<text name="tc_moneyType_balePurchase" text="Paalit viljelijöiltä" />
+		<text name="finance_tcBalePurchase" text="Paalit viljelijöiltä" />
 		<text name="tc_moneyType_showPrizes" text="Näyttelypalkinnot" />
 		<text name="finance_tcShowPrizes" text="Näyttelypalkinnot" />
 		<text name="tc_moneyType_showGames" text="Tivolipelit" />
@@ -1904,6 +1909,40 @@
 		<text name="tc_baleSupply_dialog_ask" text="%s pyytää noin %d paalia (%s) kerrallaan, %s, %s ajan." />
 		<text name="tc_baleSupply_dialog_pays" text="Jokainen toimitus maksaa %s (%s)." />
 		<text name="tc_baleSupply_dialog_note" text="%s päättää litrahinnan koko sopimukselle: useampi paali maksaa enemmän." />
+		<text name="tc_baleSales_buyButton" text="Osta paaleja" />
+		<text name="tc_baleSales_sectionBales" text="Paalit" />
+		<text name="tc_baleSales_sectionPrice" text="Hinta" />
+		<text name="tc_baleSales_sectionSeller" text="Myyjä" />
+		<text name="tc_baleSales_available" text="Myynnissä" />
+		<text name="tc_baleSales_shape" text="Muoto" />
+		<text name="tc_baleSales_round" text="Pyöreä" />
+		<text name="tc_baleSales_square" text="Kantti" />
+		<text name="tc_baleSales_size" text="Paalin koko" />
+		<text name="tc_baleSales_perBale" text="Viljelijältä" />
+		<text name="tc_baleSales_shopPrice" text="Kaupasta" />
+		<text name="tc_baleSales_dialog_lot" text="%s myy %d paalia, %s (%s kappale)" />
+		<text name="tc_baleSales_dialog_cost" text="Hinta: %s (%s kappale)" />
+		<text name="tc_baleSales_dialog_shop" text="Kaupan hinta: %s" />
+		<text name="tc_baleSales_dialog_collect" text="Nouda ne ennen kuin päättyy %s." />
+		<text name="tc_baleSales_dialog_kit" text="Viljelijän kurottaja on paikalla lastausta varten." />
+		<text name="tc_baleSales_dialog_noKit" text="Viljelijän kurottaja ei ole vapaana, joten tuo omasi." />
+		<text name="tc_baleSales_dialog_buy" text="Osta" />
+		<text name="tc_baleSales_problem_gone" text="Nämä paalit eivät ole enää myynnissä." />
+		<text name="tc_baleSales_problem_count" text="Valitse, montako paalia ostat." />
+		<text name="tc_baleSales_problem_refuses" text="Tämä viljelijä ei halua nyt asioida kanssasi." />
+		<text name="tc_baleSales_problem_busy" text="Tämän viljelijän pihalla on toinen työ kesken. Yritä uudelleen, kun se on ohi." />
+		<text name="tc_baleSales_problem_funds" text="Sinulla ei ole varaa näin moneen." />
+		<text name="tc_baleSales_problem_noRoom" text="Viljelijän pihalla ei ole tilaa paaleille. Yritä myöhemmin tai osta joltakulta toiselta." />
+		<text name="tc_baleSales_problem_permission" text="Sinulla ei ole lupaa ostaa tilasi puolesta." />
+		<text name="tc_baleSales_problem_failed" text="Paaleja ei saatu esille, joten mitään ei veloitettu." />
+		<text name="tc_baleSales_boughtNotification" text="%d paalia ostettu, %s. Paikka: %s. Nouda ne ennen kuin päättyy %s." />
+		<text name="tc_baleSales_leftTitle" text="Paalisi (%s)" />
+		<text name="tc_baleSales_leftBody" text="Paalisi (%s) ovat yhä pihallani, niitä on %d, ja ne ovat tiellä. Tule hakemaan ne mahdollisimman pian. %s" />
+		<text name="tc_collectBales_chip" text="%d%% noudettu" />
+		<text name="tc_collectBales_summaryLine" text="%s, %s" />
+		<text name="tc_collectBales_overNotification" text="Kaikkia paalejasi ei noudettu ajoissa. Ne ovat yhä viljelijän pihalla." />
+		<text name="tc_collectBales_completedReport" text="Nämä olivat omia paalejasi. Siitä ei maksettu eikä jäänyt velkaa." />
+		<text name="tc_collectBales_note" text="Paalisi (%d kpl, %s) ovat viljelijän pihan merkityllä alueella. Vie ne kaikki pois ennen päivän loppua." />
 		<text name="tc_yardHaul_eventName" text="Maanviljelijän kuorma myytävänä" />
 		<text name="tc_yardHaul_offerTitle" text="Voitteko myydä minulle kuorman?" />
 		<text name="tc_yardHaul_offerBody_injured" text="Työntekijäni on loukkaantunut eikä aja hetkeen, eikä minulla ole ketään muuta ajamassa. Perävaunu on täynnä pihalla: noin %s / %s, jotka on vietävä %s:een. Voisitteko tuoda traktorin tänne, viedä sen sinne ja kipata sen? Maksan teille kuljetuksen; rahat sadosta tulevat minulle. Kiitos, %s" />
@@ -2257,6 +2296,7 @@
 		<text name="tc_parking_parkAllConfirm" text="Pysäköidäänkö kaikki koneet, jotka eivät ole jo pysäköintiruudussa? Kaikki käytössä olevat, työssä tai kuljettajan kanssa olevat koneet jätetään rauhaan, ja työkoneet irrotetaan ja pysäköidään yksin. Koneet, joiden autopysäköinti on pois päältä, jäävät paikoilleen." />
 		<text name="tc_parking_parkAllParked" text="Pysäköidyt koneet: %s" />
 		<text name="tc_parking_parkAllNoRoom" text="Ei vapaata pysäköintipaikkaa kohteelle %s, joten ne on jätetty paikoilleen. Aseta sopiva ajoneuvon, työkoneen tai puimurin pysäköintipaikka tai tyhjennä sellainen." />
+		<text name="tc_parking_leftLoaded" text="Yhä kuormattu, joten jätetty paikalleen: %s. Pura kuorma ja pysäköi sitten." />
 		<text name="tc_parking_parkAllNothing" text="Ei mitään pysäköitävää: jokainen vapaa kone on jo pysäköintipaikalla. Koneet, joiden autopysäköinti on pois päältä, jäävät paikoilleen." />
 		<text name="tc_parking_slotStepOut" text="Astu pois paikalta, niin koneesi pysäköidään siihen." />
 		<text name="tc_parking_slotFull" text="Mitään ei pysäköity: tällä paikalla ei ole tilaa millekään vapaalle koneellesi." />
@@ -2640,6 +2680,10 @@
 		<text name="tc_verge_offerBody" text="Fieldin %s lähellä olevat pientareet on niitettävä: %s tietä, molemmilta puolilta, merkittynä karttaasi. Kunta maksaa %s, jos ne on niitetty kuun loppuun mennessä. Niitä ne itse, millä tahansa niittokoneella; niitettyä ruohoa ei tarvitse kerätä, se siivotaan pois työn valmistuttua. %s kunnasta odottaa vastaustasi." />
 		<text name="tc_verge_hudText" text="%s, %s osuutta jäljellä" />
 		<text name="tc_verge_sectionsValue" text="%s / %s" />
+		<text name="tc_salting_location" text="Tiet Fieldin %s lähellä" />
+		<text name="tc_salting_offerTitle" text="Teiden suolaus Fieldin %s lähellä" />
+		<text name="tc_salting_offerBody" text="Huomiseksi on luvassa lunta, ja Fieldin %s lähellä olevat tiet on suolattava: %s tietä, merkittynä karttaasi. Kunta maksaa %s, jos työ on valmis huomisen loppuun mennessä. Tuo oma suolanlevitin ja maantiesuolaa, aja merkityt tiet levitys päällä ja pysy levittimen työnopeudessa. %s kunnasta odottaa vastaustasi." />
+		<text name="tc_salting_tooFast" text="Liian nopeaa tien suolaukseen: enintään %s" />
 		<text name="tc_injury_title" text="%s loukkaantui työssä" />
 		<text name="tc_injury_body" text="%s %s. Mikään ei ole rikki, mutta he ovat poissa töistä %d päivää, tästä päivästä lukien: %s." />
 		<text name="tc_injury_bodyOnJob" text="%s %s. Heidät on paikattu ja he tekevät työtä, mutta he ovat poissa töistä %d päivää palattuaan." />
@@ -3032,6 +3076,10 @@
 		<text name="tc_supplies_columnBale" text="Paalit" />
 		<text name="tc_supplies_columnAdvert" text="Mainos" />
 		<text name="tc_supplies_emptyBales" text="Tilalla ei ole olki-, heinä- eikä säilörehupaaleja" />
+		<text name="tc_supplies_viewBaleSales" text="Myynnissä" />
+		<text name="tc_supplies_columnForSale" text="Myynnissä" />
+		<text name="tc_supplies_columnBalePrice" text="Kappalehinta" />
+		<text name="tc_supplies_emptyBaleSales" text="Kenelläkään viljelijällä ei ole paaleja myynnissä tässä kuussa" />
 		<text name="tc_supplies_storage" text="Varastointi" />
 		<text name="tc_supplies_chipHeld" text="%d varastossa" />
 		<text name="tc_supplies_chipNone" text="Ei mitään" />
@@ -3134,7 +3182,7 @@
 		<text name="tc_help_jobTypes_2_title" text="Sadonkorjuu ja metsästys" />
 		<text name="tc_help_jobTypes_2" text="Sato kuuluu asiakkaalle ja sen on saavutettava tarjouksessa mainittuun myyntipisteeseen (jos tilasi ei voi purkaa sitä siellä tai se on vain maisemaa, se siirtyy parhaiten palkattuun pisteeseen). Työhön tarvitaan kaksi työntekijää, yksi sadonkorjuuseen ja yksi kuljetukseen, tai voit tehdä koko kuorman itse. Satoa ei voi purkaa muualle kuin sinne." />
 		<text name="tc_help_jobTypes_3_title" text="Paalit" />
-		<text name="tc_help_jobTypes_3" text="Paalaa ja toimita tarkoittaa olkien paalaamista ja paalien viemistä ostajalle; vain sinä voit tehdä sen. Oljen toimittaminen tarkoittaa jo pellolla olevien paalien keräämistä ja toimittamista. Nämä paalit lasketaan mukaan vain omaan työhönsä, ja vain sen ostaja ottaa ne vastaan: jos kaadat yhden muualle, se jätetään sinne, minne se laskeutuu." />
+		<text name="tc_help_jobTypes_3" text="Paalaustyöt ovat vain sinulle, koska pelin tekoälyapuri ei osaa paalata, mutta joku työntekijöistäsi voi ajaa paalainta Courseplayn avulla. Paalaa ja toimita tarkoittaa olkien paalaamista ja paalien viemistä ostajalle; vain sinä voit tehdä sen. Oljen toimittaminen tarkoittaa jo pellolla olevien paalien keräämistä ja toimittamista. Nämä paalit lasketaan mukaan vain omaan työhönsä, ja vain sen ostaja ottaa ne vastaan: jos kaadat yhden muualle, se jätetään sinne, minne se laskeutuu." />
 		<text name="tc_help_jobTypes_4_title" text="Muut työt" />
 		<text name="tc_help_jobTypes_4" text="Jotkut työt syntyvät sattumanvaraisista asioista: laittoman kaatumisen tai kaatuneiden puiden raivaamisesta, pellon kyntämisestä, huviajoautojen repimästä pellosta tai maanviljelijän auttamisesta. Näitä käsitellään omilla sivuillaan." />
 		<text name="tc_help_jobTypes_5_title" text="Kuka voi tehdä sen" />
@@ -3142,6 +3190,8 @@
 		<text name="tc_help_jobTypes_6_title" text="Säilörehu" />
 		<text name="tc_help_jobTypes_6" text="Viljelijä, jonka pihassa on tyhjä laakasiilo, voi haluta nurmilohkon siihen. Niitä lohko, vie ruoho siiloon (tuoreena tai esikuivattuna), aja sen päällä, kunnes se on täysin tiivistetty, ja peitä se sitten. Vain sinä voit ottaa työn, mutta voit antaa osia henkilökunnallesi Courseplaylla tai AutoDrivella. Työn aikana voit kipata, työntää ja kauhoa siinä siilossa, mutta et muualla pihassa. Työn tiedoissa näkyy, paljonko siiloon on saatava: noin yhdeksän kymmenesosaa siitä, mitä lohko antaa. Työ on valmis, kun siilo on peitetty niin paljon sisällään. Jos peität sen vajaana tai määräaika umpeutuu, työ epäonnistuu ja viljelijä tyhjentää siilon. Kun rehu on käynyt, viljelijä syöttää sen ja siilo on taas vapaa." />
 		<text name="tc_help_jobTypes_7" text="Myös maissin voi viedä siiloon, kun se on vielä vihreää. Tuo ajosilppuri, maissia silppuava leikkuupöytä, vierellä kulkevat perävaunut ja jotain raskasta tiivistämiseen. Työtä tarjotaan siitä, kun kasvi on valmis silputtavaksi, siihen asti, kun se tuleentuu korjattavaksi, milloin se kartallasi onkin, ja vain siellä, missä viljelijän siiloon mahtuu kaikki, mitä lohko antaa. Hehtaari antaa paljon enemmän kuin nurmi, joten suunnittele kuljetus. Jos lohko antaa odotettua vähemmän, tarvittava määrä pienenee, kun kaikki on silputtu. Kaikki muu on samoin kuin ruoholla." />
+		<text name="tc_help_jobTypes_8_title" text="Talvi"/>
+		<text name="tc_help_jobTypes_8" text="Useimmat peltotyöt loppuvat talveksi. Asiakkaat eivät halua jäätynyttä maata kultivoitavan, ja kyntöä he haluavat vain ensimmäisenä talvikuukautena (kun kausittainen kasvu on päällä ja kartalla sataa lunta). Omista pelloistasi päätät itse. Viljelijät pyytävät sen sijaan useammin apua: paaleja, osia koneisiinsa, myytäviä lavoja ja rakennustarvikkeita."/>
 		<text name="tc_help_planning_title" text="Työt-välilehti" />
 		<text name="tc_help_planning_1" text="Työt-välilehti listaa kaiken, mitä olet ottanut tehtäväksi. Valmis nyt näyttää työt, jotka voidaan tehdä tänään, ensin aikaisin tehtävät. Tulevat näyttää työt, jotka eivät ole vielä valmiita, kuten sadonkorjuun, aloituspäivän mukaan." />
 		<text name="tc_help_planning_2_title" text="Työn tiedot" />
@@ -3359,7 +3409,7 @@
 		<text name="tc_help_parking_2_title" text="Pysäköintipaikkojen valinta" />
 		<text name="tc_help_parking_2" text="Seiso asetetun paikan päällä ja paina Shift+R (peliohjaimella määritä se Ohjaimet-valikossa) pitääksesi sen tietyntyyppisille koneille tai tietyille koneille. Ne menevät sinne ensin ja saman tyyppiseen suodattamattomaan paikkaan, kun se on täynnä. Ylhäällä oleva nykyinen käyttö määrää, mihin paikkaa käytetään: ajoneuvot, työkoneet, puimurit tai korjaukset. Sen alla jokaisen koneesi kohdalla näkyy, mahtuuko se. Pysäköi nyt tallentaa paikan ja täyttää sen heti sopivilla vapailla koneilla. Astu pois tieltä, jos sinua pyydetään." />
 		<text name="tc_help_parking_3_title" text="Ei tilaa" />
-		<text name="tc_help_parking_3" text="Kone, jossa ei ole vapaita paikkoja, odottaa, ja Saapuneet-kansio tarjoaa sen lähettämistä korjaamolle. Aseta lisää paikkoja, tyhjennä olemassa olevat tai lähetä se." />
+		<text name="tc_help_parking_3" text="Kone, jossa ei ole vapaita paikkoja, odottaa, ja Saapuneet-kansio tarjoaa sen lähettämistä korjaamolle. Aseta lisää paikkoja, tyhjennä olemassa olevat tai lähetä se. Perävaunu, jossa on paaleja tai kuormalavoja, sidottuina tai irrallaan, jätetään paikalleen ja saat ilmoituksen: pura kuorma ja pysäköi sitten. Paalivaunu, joka pitää paalinsa itse, pysäköidään paaleineen." />
 		<text name="tc_help_parking_4_title" text="Niiden näkeminen" />
 		<text name="tc_help_parking_4" text="Paikat näkyvät vain rakennusvalikossa, ellet ota käyttöön Näytä pysäköintipaikat -asetusta asetuksista tai paina oikeaa Ctrl+P-näppäinyhdistelmää. Ne rajataan viivoilla maanpinnan yläpuolelle: ajoneuvot sinisellä, työkoneet vihreällä, korjuukoneet oranssilla, korjausalueet punaisella ja seisomapaikat valkoisella." />
 		<text name="tc_help_spots_title" text="Seisomapaikat ja istuimet" />
@@ -3457,6 +3507,8 @@
 		<text name="tc_help_yardJobs_6" text="Paalitoimitukseesi tyytyväinen viljelijä voi pyytää sinua toimittamaan säännöllisesti: tietty määrä paaleja kerrallaan, heinää joka vuosi heinä- ja elokuussa, olkea elokuusta lokakuuhun, säilörehua kolmen kuukauden välein (eteläisen pallonpuoliskon kartalla samoina vuodenaikoina), hintaan, joka sovitaan hyväksyessäsi. Kun toimitus on ajankohtainen, se näkyy jo hyväksyttynä työnä muistutuksen kera, ja alue merkitään kuten ennenkin: toimita ennen noiden kuukausien loppua. Väliin jäänyt toimitus maksaa sinulle viljelijän silmissä kuten mikä tahansa työ, ja kaksi päättää sopimuksen; jokainen pidetty toimitus ansaitsee hänen hyvän tahtonsa. Sopimuksesi löytyvät Tarvikkeet-välilehden Paalit-näkymästä, jossa voit perua sopimuksen, vaikka viljelijä ei sen jälkeen ajattele sinusta yhtä hyvin. Jos viljelijän kurottaja on poissa, paalit menevät silti hänen pihaansa, vain ilman sitä; jos pihaa ei voi käyttää, jonkin hänen peltonsa reunalle. Kummassakin tapauksessa tuo oma kalusto purkamiseen. Hyväksyessäsi valitset, montako paalia kuhunkin toimitukseen tulee; litrahinnan päättää viljelijä. Useimmat viljelijät tarjoutuvat jatkamaan, kun sopimus on pidetty loppuun asti." />
 		<text name="tc_help_yardJobs_7_title" text="Eläinten myynti" />
 		<text name="tc_help_yardJobs_7" text="Maanviljelijällä, jolla on eläimiä pihallaan, on niitä myytävänä eikä ketään ajamaan. Eläinkuljetusvaunu odottaa lastattuna pihalla tai, jos tilaa ei ole, pellon reunalla. Tuo traktori, vie vaunu eläinkauppiaalle ja pysähdy: eläimet purkautuvat itsestään. Vie sitten vaunu takaisin sinne, mistä sen löysit, ja irrota se. Sinulle maksetaan kuljetuksesta; eläinten rahat kuuluvat maanviljelijälle. Jos eläimet on myyty mutta vaunu ei ole palannut määräaikaan mennessä, saat puolet palkkiosta ja maanviljelijän arvostus laskee hieman." />
+		<text name="tc_help_yardJobs_8_title" text="Paalien ostaminen" />
+		<text name="tc_help_yardJobs_8" text="Onko olki, heinä tai säilörehu vähissä? Katso Tarvikkeet-välilehden Myynnissä-näkymästä, mitä viljelijöillä on yli. Se on kauppaa halvempaa, ja lista vaihtuu kuukausittain: heinää löytyy helpoiten kesällä ja olkea sadonkorjuun jälkeen. Sinusta pitävä viljelijä pyytää hieman vähemmän, eikä sinuun riitaantunut myy sinulle. Kun olet maksanut, paalit odottavat noutoa pihan merkityllä alueella, ja viljelijän kurottaja on lastausta varten paikalla, jos se on vapaana. Nouda ne ennen päivän loppua (tai seuraavan päivän, jos ostat klo 14.00 tai myöhemmin). Jättämäsi paalit ovat yhä sinun, mutta viljelijä ei ilahdu." />
 		<text name="tc_help_cat_show" text="Maatalousnäyttely" />
 		<text name="tc_help_show_title" text="Maakuntanäyttely" />
 		<text name="tc_help_show_1" text="Joka vuosi, loppukesästä sadonkorjuun jälkeen, maanviljelijä isännöi maallaan maakuntanäyttelyä: karjakasvatuskursseja nurmikentällä ja kyntökilpailua viereisellä sängellä (jos pellot ovat pieniä, toisella lähellä olevalla pellolla; Näytä-välilehti nimeää sen, ja jokainen palsta on kartalla kyseisenä päivänä), kaikki yhtenä päivänä. Näyttelyistä ilmoitetaan kaksi tai kolme kuukautta etukäteen Saapuneet-kansiossa, ja muistutus lähetetään viikkoa ennen ja toinen samana päivänä. Alueella on kylttejä kuukausi ennen ja paikka on merkitty kartalle. Huutokauppaa ja näyttelyä ei ole koskaan samaan aikaan." />
@@ -3569,6 +3621,8 @@
 		<text name="tc_help_clearing_5" text="Kunnan työn hylkääminen heikentää mainettasi." />
 		<text name="tc_help_clearing_6_title" text="Pientareiden niitto" />
 		<text name="tc_help_clearing_6" text="Joka touko- ja lokakuu kunta tarjoaa joidenkin teidensä pientareiden niittoa. Moninpelissä sitä tarjotaan jokaiselle yritykselle, ja ensimmäinen hyväksyjä saa työn. Jokainen osuus näkyy kartallasi tiensä varrella ja muuttuu vihreäksi, kun se on niitetty. Niitä se itse, millä tahansa niittokoneella, kuun loppuun mennessä; maksu on tiemetriltä. Niitettyä ruohoa ei tarvitse kerätä: se siivotaan pois, kun työ on valmis. Osuuden lähellä maahan piirretty viiva voi näyttää, mistä niittokone ajetaan: kytke se päälle asetuksista tai oikealla Ctrl+G." />
+		<text name="tc_help_clearing_7_title" text="Teiden suolaus" />
+		<text name="tc_help_clearing_7" text="Talvella, kun seuraavaksi päiväksi on luvassa lunta, kunta voi tarjota joidenkin teidensä suolausta. Moninpelissä sitä tarjotaan jokaiselle yritykselle, ja ensimmäinen hyväksyjä saa työn. Tiet näkyvät kartallasi ja muuttuvat vihreiksi, kun ne on suolattu; yksi ajokerta riittää molemmille kaistoille. Tuo oma suolanlevitin ja riittävästi maantiesuolaa: pitkä reitti voi viedä enemmän kuin yhden täytön. Pysy levittimen työnopeudessa ja saa työ valmiiksi seuraavan päivän loppuun mennessä. Ei haittaa, vaikka lunta ei tulisi tai se sulaisi. Jos pelaat Red Tapen kanssa ja sen ohjelmat ovat käytössä, sen oma lumenpoisto-ohjelma korvaa tämän työn." />
 		<text name="tc_help_news_title" text="Valituksia, protesteja ja hyviä uutisia" />
 		<text name="tc_help_news_1" text="Kaikki ei ole pahaa." />
 		<text name="tc_help_news_2_title" text="Hyviä uutisia" />

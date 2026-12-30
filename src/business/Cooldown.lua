@@ -150,6 +150,10 @@ function TheContractorCooldown:startCooldown(job, crewOnly)
         return
     end
 
+    -- One with a load on it stays where it finished, for the player to see to.
+    local vehicleIds = crewOnly and {} or
+        g_currentMission.TheContractor.Parking:leaveLoaded(job.farmId, job:getAllEquipmentIds())
+
     local durationMs = TheContractorCooldown.getBufferDurationMs(job)
     TheContractorProtest.notifyDelay(job, true)
 
@@ -162,7 +166,7 @@ function TheContractorCooldown:startCooldown(job, crewOnly)
         jobId = not crewOnly and job.id or nil,
         -- 216: the observers come back with the crew.
         workerIds = job:getCrewAndObserverIds(),
-        vehicleIds = not crewOnly and job:getAllEquipmentIds() or {},
+        vehicleIds = vehicleIds,
         remainingMs = durationMs,
     }
 

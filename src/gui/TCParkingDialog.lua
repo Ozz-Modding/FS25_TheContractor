@@ -167,7 +167,7 @@ function TCParkingDialog:onClickParkAll()
             g_client:getServerConnection():sendEvent(TCParkAllEvent.new(self.farmId))
             self:close()
         end
-    end, nil, g_i18n:getText("tc_parking_parkAllConfirm"))
+    end, self, g_i18n:getText("tc_parking_parkAllConfirm"))
 end
 
 function TCParkingDialog:onClickBack()

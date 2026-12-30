@@ -76,7 +76,7 @@ function TheContractorParking.new()
     self.intervalMs = TheContractorParking.FAST_INTERVAL_MS
     self.accumulatedMs = 0
     -- Server only, not saved (159). farmId -> { vehicleIds (still to try,
-    -- in order), parked (names), noRoom (names) }.
+    -- in order), and the names of those parked, noRoom and loaded }.
     self.parkAllByFarm = {}
     self.parkAllAccumulatedMs = 0
     -- Server only, not saved. Park now runs, see parkSlot.
@@ -135,8 +135,38 @@ end
 
 -- Queueing (server-authoritative) ------------------------------------------
 
+-- Server: takes out of a list of machines about to be hidden any with a load
+-- that wouldn't go with them (TCTrailerLoad). Those are unhitched and left
+-- where they stand, and the farm's told. Returns the rest.
+function TheContractorParking:leaveLoaded(farmId, vehicleIds)
+    local rest, loadedIds, names = {}, {}, {}
+    for _, vehicleId in ipairs(vehicleIds) do
+        local vehicle = getVehicle(vehicleId)
+        if vehicle ~= nil and TCTrailerLoad.isLoaded(vehicle) then
+            table.insert(loadedIds, vehicleId)
+            table.insert(names, vehicle:getFullName())
+        else
+            table.insert(rest, vehicleId)
+        end
+    end
+    if #loadedIds > 0 then
+        TCJobSiteSetup.unhitchVehicles(loadedIds)
+        self:notifyLoaded(farmId, names)
+    end
+    return rest
+end
+
+function TheContractorParking:notifyLoaded(farmId, names)
+    if #names > 0 then
+        TCLog.info("TheContractor: farm %d machines left standing with a load on: %s", farmId,
+            table.concat(names, ", "))
+        self:notify(farmId, "tc_parking_leftLoaded", table.concat(names, ", "))
+    end
+end
+
 -- Unhitches, hides and queues each vehicle as one batch. Skips vehicles
--- that are gone, already queued or still in a cooldown.
+-- that are gone, already queued or still in a cooldown, and leaves one with
+-- a load on where it is.
 function TheContractorParking:returnVehicles(farmId, vehicleIds)
     if not g_currentMission:getIsServer() then
         return
@@ -148,6 +178,8 @@ function TheContractorParking:returnVehicles(farmId, vehicleIds)
     if courtesy ~= nil then
         vehicleIds = courtesy:collectDueVehicles(vehicleIds)
     end
+
+    vehicleIds = self:leaveLoaded(farmId, vehicleIds)
 
     local cooldown = g_currentMission.TheContractor.Cooldown
     local batchId = self.nextBatchId
@@ -667,7 +699,8 @@ end
 
 -- Server: adds machines to the farm's run, starting one if there's none,
 -- each tried as park all tries them. A quiet run (a dispatch's) tells the
--- farm nothing when it's done; it stops being quiet if anything loud joins.
+-- farm nothing when it's done but what was left with a load on; it stops
+-- being quiet if anything loud joins.
 -- Returns how many were added (any already in the run aren't).
 function TheContractorParking:parkMachines(farmId, vehicleIds, isQuiet)
     if not g_currentMission:getIsServer() or #vehicleIds == 0 then
@@ -675,7 +708,7 @@ function TheContractorParking:parkMachines(farmId, vehicleIds, isQuiet)
     end
     local run = self.parkAllByFarm[farmId]
     if run == nil then
-        run = { vehicleIds = {}, parked = {}, noRoom = {}, isQuiet = isQuiet == true }
+        run = { vehicleIds = {}, parked = {}, noRoom = {}, loaded = {}, isQuiet = isQuiet == true }
         self.parkAllByFarm[farmId] = run
     elseif not isQuiet then
         run.isQuiet = false
@@ -724,7 +757,7 @@ function TheContractorParking:updateParkAll(dt)
 end
 
 -- Tries the run's next machine: parked if there's room, left where it is if
--- not, skipped if it's gone or been taken into use since. Returns whether
+-- not or it has a load on, skipped if it's gone or been taken into use since. Returns whether
 -- the run's done.
 function TheContractorParking:parkAllStep(farmId, run)
     local vehicleId = table.remove(run.vehicleIds, 1)
@@ -733,7 +766,9 @@ function TheContractorParking:parkAllStep(farmId, run)
     end
     local vehicle = getVehicle(vehicleId)
     if vehicle ~= nil and TheContractorParking.isParkable(vehicle, farmId) and not TCParking.isParked(vehicle, farmId) then
-        if parkVehicle(vehicle, farmId) then
+        if TCTrailerLoad.isLoaded(vehicle) then
+            table.insert(run.loaded, vehicle:getFullName())
+        elseif parkVehicle(vehicle, farmId) then
             table.insert(run.parked, vehicle:getFullName())
             TCLog.info("TheContractor: farm %d parked '%s' (park all)", farmId, vehicle:getFullName())
         else
@@ -750,6 +785,7 @@ function TheContractorParking:finishParkAll(farmId)
         return
     end
     TCLog.info("TheContractor: farm %d park all done, %d parked, %d with no room", farmId, #run.parked, #run.noRoom)
+    self:notifyLoaded(farmId, run.loaded)
     if run.isQuiet then
         return
     end
@@ -758,7 +794,7 @@ function TheContractorParking:finishParkAll(farmId)
     end
     if #run.noRoom > 0 then
         self:notify(farmId, "tc_parking_parkAllNoRoom", table.concat(run.noRoom, ", "))
-    elseif #run.parked == 0 then
+    elseif #run.parked == 0 and #run.loaded == 0 then
         self:notify(farmId, "tc_parking_parkAllNothing", "", true)
     end
 end
@@ -793,7 +829,7 @@ function TheContractorParking:parkSlot(farmId, slot, connection)
         self:notify(farmId, "tc_parking_slotNothing", "", true)
         return 0
     end
-    table.insert(self.slotRuns, { farmId = farmId, slot = slot, vehicleIds = vehicleIds, parked = 0,
+    table.insert(self.slotRuns, { farmId = farmId, slot = slot, vehicleIds = vehicleIds, parked = 0, loaded = {},
         isFull = false, connection = connection, retryMs = 0, waitedMs = 0 })
     TCLog.info("TheContractor: farm %d parking in one slot, %d machines to try", farmId, #vehicleIds)
     return #vehicleIds
@@ -843,7 +879,9 @@ function TheContractorParking:slotRunStep(run)
     local vehicle = getVehicle(vehicleId)
     if vehicle ~= nil and TheContractorParking.isParkable(vehicle, run.farmId) and
         TCParking.getMoveRank(vehicle, run.slot, run.farmId) ~= nil then
-        if parkVehicle(vehicle, run.farmId, run.slot) then
+        if TCTrailerLoad.isLoaded(vehicle) then
+            table.insert(run.loaded, vehicle:getFullName())
+        elseif parkVehicle(vehicle, run.farmId, run.slot) then
             run.parked = run.parked + 1
             TCLog.info("TheContractor: farm %d parked '%s' (park now)", run.farmId, vehicle:getFullName())
         elseif TCParking.findSpot(vehicle, run.farmId, false, run.slot, true) ~= nil then
@@ -860,13 +898,14 @@ end
 -- everything it could take. One given up on with nothing parked says nothing.
 function TheContractorParking:finishSlotRun(run)
     TCLog.info("TheContractor: farm %d park now done, %d parked", run.farmId, run.parked)
+    self:notifyLoaded(run.farmId, run.loaded)
     if run.parked > 0 then
         self:notify(run.farmId, "tc_parking_parkAllParked", tostring(run.parked), true)
     elseif run.hasGivenUp then
         return
     elseif run.isFull then
         self:notify(run.farmId, "tc_parking_slotFull", "")
-    else
+    elseif #run.loaded == 0 then
         self:notify(run.farmId, "tc_parking_slotNothing", "", true)
     end
 end

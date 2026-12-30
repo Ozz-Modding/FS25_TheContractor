@@ -88,6 +88,9 @@ function TCJobTag.getPlaces(job)
         add("site", "tc_jobDetails_field", getFieldName(job), job.spill)
     elseif job.dumpSite ~= nil then
         add("site", "tc_jobDetails_field", getFieldName(job), job.dumpSite)
+    elseif job.yardDelivery ~= nil and job.yardDelivery.collect then
+        -- 279: bales the farm's bought.
+        add("pickup", "tc_tagPlace_pickup", job:getLocationText(), TheContractorYardBales.getSpot(job))
     elseif job.yardDelivery ~= nil then
         add("drop", "tc_jobDetails_delivery", job:getLocationText(), TheContractorYardBales.getSpot(job))
     elseif job.yardHaul ~= nil then

@@ -344,7 +344,10 @@ function TheContractorJobs:registerJob(job, isNewArrival)
 
     if isNewArrival ~= false and job.state == TheContractorJob.STATE.OFFERED then
         local tc = g_currentMission.TheContractor
-        if TheContractorBaleSupply ~= nil and TheContractorBaleSupply.isSupplyJob(job) then
+        if TheContractorBaleSales ~= nil and TheContractorBaleSales.isCollectJob(job) then
+            -- 279: nor's fetching bales the farm's just bought an offer.
+            TheContractorBaleSales.showBoughtNotification(job)
+        elseif TheContractorBaleSupply ~= nil and TheContractorBaleSupply.isSupplyJob(job) then
             -- 236: a supply agreement's delivery is taken on as it's made,
             -- so it says it's due rather than ringing as a new offer.
             TheContractorBaleSupply.showDueNotification(job)
@@ -1084,6 +1087,10 @@ function TheContractorJobs:missJob(job, noPenalty, quiet)
     -- 141: a reminder (JOB_TYPES' noConsequences) just ends.
     if TheContractorJobs.hasNoConsequences(job) then
         self:endWithoutConsequences(job, TheContractorJob.STATE.MISSED)
+        -- 279: but bales left in a farmer's yard don't please them.
+        if not noPenalty and TheContractorBaleSales ~= nil and TheContractorBaleSales.isCollectJob(job) then
+            g_currentMission.TheContractor.BaleSales:onCollectionMissed(job)
+        end
         return
     end
     -- 204: a job posted out was never the farm's to work: it ends with its
@@ -3265,6 +3272,10 @@ function TheContractorJobs.getHeldJobIds()
     end
     if TCOwnJobPosting ~= nil then
         TCOwnJobPosting.holdPartnerJobs(hold)
+    end
+    -- 279: bales bought and not fetched yet.
+    for _, collection in pairs(tc.BaleSales ~= nil and tc.BaleSales.collections or {}) do
+        hold(collection.jobId)
     end
     -- 236: a supply agreement's delivery not yet settled.
     for _, agreement in pairs(tc.BaleSupply ~= nil and tc.BaleSupply.agreements or {}) do

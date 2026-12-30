@@ -92,7 +92,14 @@ test("park all is sent and the dialog closed only on a yes", function()
     local dialog = open()
     assertTrue(dialog.toggleButton.disabled, "nothing to change")
     local answer = false
-    YesNoDialog = { show = function(callback, target) callback(target, answer) end }
+    -- As vanilla's: with no target, the answer comes first.
+    YesNoDialog = { show = function(callback, target)
+        if target ~= nil then
+            callback(target, answer)
+        else
+            callback(answer)
+        end
+    end }
     dialog:onClickParkAll()
     assertEquals(#world.sent, 0)
     answer = true

@@ -168,6 +168,7 @@
 		<text name="tc_equipment_need_baleTransport" text="Whatever you move bales with (bale loader, trailer, front loader)"/>
 		<text name="tc_equipment_need_disposalSkip" text="A disposal skip to carry the pieces to (Contractor tab of the construction menu)"/>
 		<text name="tc_equipment_need_chainsaw" text="Chainsaw"/>
+		<text name="tc_equipment_need_saltSpreader" text="Salt spreader, and road salt to fill it"/>
 		<text name="tc_equipment_need_trailerTractor" text="A tractor to pull the farmer's trailer (it waits full in their yard)"/>
 		<text name="tc_equipment_need_palletFlatbed" text="A flatbed trailer (and a forklift or loader) for the farmer's pallets in their yard"/>
 		<text name="tc_equipment_need_animalTrailerTractor" text="A tractor to pull the farmer's livestock trailer (it waits loaded)"/>
@@ -434,7 +435,9 @@
 		<text name="tc_jobType_spillRecovery" text="Clear Spilt Crop"/>
 		<text name="tc_jobType_fallenTree" text="Clear Fallen Trees"/>
 		<text name="tc_jobType_roadsideVerge" text="Cut Verges"/>
+		<text name="tc_jobType_roadSalting" text="Salt Roads"/>
 		<text name="tc_jobType_yardBales" text="Deliver Bales"/>
+		<text name="tc_jobType_collectBales" text="Collect Bales"/>
 		<text name="tc_jobType_yardHaul" text="Sell a Load"/>
 		<text name="tc_jobType_yardPallets" text="Sell Pallets"/>
 		<text name="tc_jobType_yardAnimals" text="Sell Animals"/>
@@ -621,6 +624,8 @@
 		<text name="finance_tcWasteDisposal" text="Tipping fees"/>
 		<text name="tc_moneyType_auctionPurchase" text="Machinery auctions"/>
 		<text name="finance_tcAuctionPurchase" text="Machinery auctions"/>
+		<text name="tc_moneyType_balePurchase" text="Bales from farmers"/>
+		<text name="finance_tcBalePurchase" text="Bales from farmers"/>
 		<text name="tc_moneyType_showPrizes" text="Show prizes"/>
 		<text name="finance_tcShowPrizes" text="Show prizes"/>
 		<text name="tc_moneyType_showGames" text="Fairground games"/>
@@ -1907,6 +1912,40 @@
 		<text name="tc_baleSupply_dialog_ask" text="%s asked for about %d bales of %s each time, %s, for %s."/>
 		<text name="tc_baleSupply_dialog_pays" text="Each delivery pays %s (%s)."/>
 		<text name="tc_baleSupply_dialog_note" text="%s sets the price a litre, fixed for the whole agreement: more bales pay more."/>
+		<text name="tc_baleSales_buyButton" text="Buy bales"/>
+		<text name="tc_baleSales_sectionBales" text="Bales"/>
+		<text name="tc_baleSales_sectionPrice" text="Price"/>
+		<text name="tc_baleSales_sectionSeller" text="Seller"/>
+		<text name="tc_baleSales_available" text="For sale"/>
+		<text name="tc_baleSales_shape" text="Shape"/>
+		<text name="tc_baleSales_round" text="Round"/>
+		<text name="tc_baleSales_square" text="Square"/>
+		<text name="tc_baleSales_size" text="Bale size"/>
+		<text name="tc_baleSales_perBale" text="From the farmer"/>
+		<text name="tc_baleSales_shopPrice" text="From the shop"/>
+		<text name="tc_baleSales_dialog_lot" text="%s has %d bales of %s (%s each)"/>
+		<text name="tc_baleSales_dialog_cost" text="Cost: %s (%s each)"/>
+		<text name="tc_baleSales_dialog_shop" text="The shop's price: %s"/>
+		<text name="tc_baleSales_dialog_collect" text="Collect them by the end of %s."/>
+		<text name="tc_baleSales_dialog_kit" text="The farmer's telehandler will be there to load them."/>
+		<text name="tc_baleSales_dialog_noKit" text="The farmer's telehandler isn't free, so bring your own."/>
+		<text name="tc_baleSales_dialog_buy" text="Buy"/>
+		<text name="tc_baleSales_problem_gone" text="Those bales aren't for sale any more."/>
+		<text name="tc_baleSales_problem_count" text="Pick how many bales to buy."/>
+		<text name="tc_baleSales_problem_refuses" text="This farmer won't deal with you at the moment."/>
+		<text name="tc_baleSales_problem_busy" text="This farmer has another job going on in their yard. Try again once it's over."/>
+		<text name="tc_baleSales_problem_funds" text="You can't afford that many."/>
+		<text name="tc_baleSales_problem_noRoom" text="There's no room in the farmer's yard to put the bales out. Try again later, or buy from someone else."/>
+		<text name="tc_baleSales_problem_permission" text="You don't have permission to buy for your farm."/>
+		<text name="tc_baleSales_problem_failed" text="The bales couldn't be put out, so nothing was charged."/>
+		<text name="tc_baleSales_boughtNotification" text="%d bales of %s bought. They're in %s: collect them by the end of %s."/>
+		<text name="tc_baleSales_leftTitle" text="Your %s bales"/>
+		<text name="tc_baleSales_leftBody" text="Your %s bales are still in my yard, all %d of them, and they're in my way. Please come and collect them as soon as you can. %s"/>
+		<text name="tc_collectBales_chip" text="%d%% collected"/>
+		<text name="tc_collectBales_summaryLine" text="%s from %s"/>
+		<text name="tc_collectBales_overNotification" text="Your bales weren't all collected in time. They're still in the farmer's yard."/>
+		<text name="tc_collectBales_completedReport" text="These were your own bales to fetch. Nothing was paid or owed for it."/>
+		<text name="tc_collectBales_note" text="Your %d bales of %s are in the marked area of the farmer's yard. Take them all away by the end of the day."/>
 		<text name="tc_yardHaul_eventName" text="A farmer's load to sell"/>
 		<text name="tc_yardHaul_offerTitle" text="Can you sell a load for me?"/>
 		<text name="tc_yardHaul_offerBody_injured" text="My worker's hurt and won't be driving for a while, and I've nobody else. The trailer's sat full in the yard: about %s of %s that has to go to %s. Could you bring a tractor over, take it there and tip it? I'll pay you for the haulage; the money for the crop comes to me. Thanks, %s"/>
@@ -2260,6 +2299,7 @@
 		<text name="tc_parking_parkAllConfirm" text="Park every machine that isn't already in a parking slot? Anything in use, out on a job or with a driver is left alone, and implements are unhitched to be parked on their own. Machines with auto park off are left where they are."/>
 		<text name="tc_parking_parkAllParked" text="Machines parked: %s"/>
 		<text name="tc_parking_parkAllNoRoom" text="No free parking slot for %s, so they've been left where they are. Place a vehicle, implement or harvester parking slot to suit, or clear one."/>
+		<text name="tc_parking_leftLoaded" text="Still loaded, so left where it stands: %s. Unload it, then park it."/>
 		<text name="tc_parking_parkAllNothing" text="Nothing to park: every free machine is already in a parking slot. Machines with auto park off are left where they are."/>
 		<text name="tc_parking_slotStepOut" text="Step out of the slot and your machines will be parked in it."/>
 		<text name="tc_parking_slotFull" text="Nothing parked: there's no room in this slot for any of your free machines."/>
@@ -2648,6 +2688,10 @@
 		<text name="tc_verge_offerBody" text="The verges near Field %s are due their cut: %s of road, both sides, drawn on your map. The council will pay %s if they're cut by the end of the month. Mow them yourself, with any mower; you needn't collect the cuttings, they're cleared away once it's done. %s at the council is waiting to hear from you."/>
 		<text name="tc_verge_hudText" text="%s, %s sections left"/>
 		<text name="tc_verge_sectionsValue" text="%s of %s"/>
+		<text name="tc_salting_location" text="Roads near Field %s"/>
+		<text name="tc_salting_offerTitle" text="Road salting near Field %s"/>
+		<text name="tc_salting_offerBody" text="Snow is forecast for tomorrow, and the roads near Field %s need salting: %s of road, drawn on your map. The council will pay %s if it's done by the end of tomorrow. Bring your own salt spreader and road salt, drive the marked roads with the salt on, and keep to the spreader's working speed. %s at the council is waiting to hear from you."/>
+		<text name="tc_salting_tooFast" text="Too fast to salt the road: %s at most"/>
 		<text name="tc_injury_title" text="%s hurt at work"/>
 		<text name="tc_injury_body" text="%s %s. Nothing's broken, but they're off work for %d day(s), counting today: %s."/>
 		<text name="tc_injury_bodyOnJob" text="%s %s. They've been patched up and are seeing the job through, but they'll be off work for %d day(s) once they're back."/>
@@ -3041,6 +3085,10 @@
 		<text name="tc_supplies_columnBale" text="Bales"/>
 		<text name="tc_supplies_columnAdvert" text="Advert"/>
 		<text name="tc_supplies_emptyBales" text="No straw, hay or silage bales on the farm"/>
+		<text name="tc_supplies_viewBaleSales" text="For sale"/>
+		<text name="tc_supplies_columnForSale" text="For sale"/>
+		<text name="tc_supplies_columnBalePrice" text="Price each"/>
+		<text name="tc_supplies_emptyBaleSales" text="No farmer has bales for sale this month"/>
 		<text name="tc_supplies_storage" text="Storage"/>
 		<text name="tc_supplies_chipHeld" text="%d on hold"/>
 		<text name="tc_supplies_chipNone" text="None"/>
@@ -3144,7 +3192,7 @@
 		<text name="tc_help_jobTypes_2_title" text="Harvest and haul"/>
 		<text name="tc_help_jobTypes_2" text="The crop belongs to the customer and has to reach the selling point named in the offer (if your farm can't unload there, or it's only scenery, it moves to the best-paying one you can). It takes two workers, one harvesting and one hauling, or you can do the lot yourself. The crop can't be unloaded anywhere but there."/>
 		<text name="tc_help_jobTypes_3_title" text="Bales"/>
-		<text name="tc_help_jobTypes_3" text="Bale and deliver means baling the straw and taking the bales to a buyer; only you can do it. Deliver straw means collecting bales already on the field and delivering them. Those bales only count towards their own job, and only its buyer takes them: tip one anywhere else and it's left where it lands."/>
+		<text name="tc_help_jobTypes_3" text="Baling jobs are yours alone, as the game's AI helper can't bale, but one of your staff can drive the baler with Courseplay. Bale and deliver means baling the straw and taking the bales to a buyer; only you can do it. Deliver straw means collecting bales already on the field and delivering them. Those bales only count towards their own job, and only its buyer takes them: tip one anywhere else and it's left where it lands."/>
 		<text name="tc_help_jobTypes_4_title" text="Other work"/>
 		<text name="tc_help_jobTypes_4" text="Some jobs come from things that happen: clearing fly-tipping or fallen trees, plowing up a field joyriders have torn up, or helping a farmer out. These are covered in their own pages."/>
 		<text name="tc_help_jobTypes_5_title" text="Who can do it"/>
@@ -3152,6 +3200,8 @@
 		<text name="tc_help_jobTypes_6_title" text="Silage"/>
 		<text name="tc_help_jobTypes_6" text="A farmer with an empty silage bunker in their yard may want a grass field put in it. Mow the field, get the grass into the bunker (fresh or wilted), drive over it until it's fully compacted, then blanket it. Only you can take it on, though you can hand parts to your staff with Courseplay or AutoDrive. While you're on it you can tip, push and shovel in that bunker, but nowhere else in the yard. The job details show how much has to go in: about nine tenths of what the field gives. It's done once the bunker's blanketed with that much in it. Blanket it short, or miss the deadline, and the job fails and the farmer clears the bunker out. Once it has fermented, the farmer feeds it out and the bunker's free again."/>
 		<text name="tc_help_jobTypes_7" text="Maize can go in the bunker too, while it's still green. Bring a forage harvester, a header that chops maize, trailers to run beside it, and something heavy to compact with. It's offered from when the crop is ready to chop until it ripens for harvest, whenever that is on your map, and only where the farmer's bunker holds all the field gives. A hectare gives far more than grass, so plan the carting. If the field gives less than expected, the amount needed comes down once it's all chopped. Everything after that is the same as grass."/>
+		<text name="tc_help_jobTypes_8_title" text="Winter"/>
+		<text name="tc_help_jobTypes_8" text="Most field work stops in winter. Customers don't want frozen ground cultivated, and only want plowing in the first winter month (with seasonal growth on, on a map where it snows). Your own fields are up to you. Farmers call on you more often instead: for bales, parts for their machines, pallets to sell and building materials."/>
 		<text name="tc_help_planning_title" text="The Jobs tab"/>
 		<text name="tc_help_planning_1" text="The Jobs tab lists everything you've taken on. Ready now shows work that can be done today, soonest due first. Upcoming shows work that isn't ready yet, such as a harvest, by the day it can start."/>
 		<text name="tc_help_planning_2_title" text="Job Details"/>
@@ -3369,7 +3419,7 @@
 		<text name="tc_help_parking_2_title" text="Choosing what parks where"/>
 		<text name="tc_help_parking_2" text="Stand in a placed slot and press Shift+R (bind it in Controls for a gamepad) to keep it for some kinds of machine or particular machines. They go there first, and to an unfiltered slot of the same type when it's full. Current use, at the top, sets what the slot's for: vehicles, implements, harvesters, or repairs. Under it, each of your machines shows whether it fits. Park now saves the slot and fills it straight away with free machines it takes. Step out of the way if you're asked to."/>
 		<text name="tc_help_parking_3_title" text="No room"/>
-		<text name="tc_help_parking_3" text="A machine with no free slot of its kind waits, and the Inbox offers to send it to the shop instead. Place more slots, clear the ones you have, or send it."/>
+		<text name="tc_help_parking_3" text="A machine with no free slot of its kind waits, and the Inbox offers to send it to the shop instead. Place more slots, clear the ones you have, or send it. A trailer with bales or pallets on it, strapped or loose, is left where it stands and you're told: unload it, then park it. A bale trailer that holds its own bales is parked with them on."/>
 		<text name="tc_help_parking_4_title" text="Seeing them"/>
 		<text name="tc_help_parking_4" text="Slots are only visible in the construction menu, unless you turn on Show parking slots in the settings or press Right Ctrl+P. They're outlined above the ground: vehicles blue, implements green, harvesters orange, repair zones red and standing spots white."/>
 		<text name="tc_help_spots_title" text="Standing spots and seats"/>
@@ -3467,6 +3517,8 @@
 		<text name="tc_help_yardJobs_6" text="A farmer pleased with a delivery of your bales may ask you to keep them supplied: so many bales each time, hay in July and August each year, straw from August to October, silage every three months (the same seasons on a southern map), at a price fixed when you agree. When a delivery's due it appears as a job already taken on, with a reminder, and the area's marked out as before: deliver by the end of those months. A miss costs you with the farmer as any job does, and two misses end the agreement; each delivery kept earns their goodwill. Your agreements are in the Bales view of the Supplies tab, where you can call one off, though the farmer won't think as well of you for it. If the farmer's telehandler is away, the bales still go to their yard, without it; with no yard to use, they go to the edge of one of their fields. Either way, bring your own kit to unload. When you agree, you choose how many bales each delivery is; the price a litre is the farmer's. Most farmers offer to carry on once an agreement's kept to the end."/>
 		<text name="tc_help_yardJobs_7_title" text="Selling animals"/>
 		<text name="tc_help_yardJobs_7" text="A farmer with animals in their yard has some to sell and nobody to drive them. Their livestock trailer waits loaded in the yard, or at the edge of one of their fields if there's no room. Bring a tractor, take it to the animal dealer and stop: the animals unload by themselves. Then take the trailer back to where you found it and unhitch it. You're paid for the haulage; the animals' money is theirs. If they're sold but the trailer isn't back by the deadline, you get half the pay and lose some standing with the farmer."/>
+		<text name="tc_help_yardJobs_8_title" text="Buying bales"/>
+		<text name="tc_help_yardJobs_8" text="Short of straw, hay or silage? See what farmers have to spare in the For sale view of the Supplies tab. It's cheaper than the shop, and the list changes each month: hay is easiest to find in summer and straw after harvest. A farmer who thinks well of you asks a little less, and one who's fallen out with you won't sell to you. Pay, and the bales are put out in a marked area of their yard, yours to fetch, with their telehandler there to load with if it's free. Collect them by the end of the day (or of the next day, if you buy from 14:00 on). Leave any behind and they're still yours, but the farmer won't be pleased."/>
 		<text name="tc_help_cat_show" text="Agricultural show"/>
 		<text name="tc_help_show_title" text="The county show"/>
 		<text name="tc_help_show_1" text="Every year, in late summer after the harvest, a farmer hosts the county show on their land: livestock classes on a grass showground and a ploughing match on stubble next door (where the fields are small, on another field nearby; the Show tab names it, and each plot is on the map on the day), all on one day. It's announced two or three months ahead in the Inbox, with a reminder a week before and another on the day. Signs go up around the area a month before and the site is marked on the map. There's never an auction and a show at the same time."/>
@@ -3579,6 +3631,8 @@
 		<text name="tc_help_clearing_5" text="Turning council work down costs you reputation."/>
 		<text name="tc_help_clearing_6_title" text="Verge cutting"/>
 		<text name="tc_help_clearing_6" text="Every May and October the council offers the cutting of the verges along some of its roads. In multiplayer every company is offered it, and the first to accept gets the job. Each stretch is drawn on your map along its road, and turns green once it's cut. Mow it yourself, with any mower, by the end of the month; it pays by the metre of road. There's no need to collect the cuttings: they're cleared away once the job's done. Near a stretch, a line on the ground can show where to run your mower: switch it on in Settings or with Right Ctrl+G."/>
+		<text name="tc_help_clearing_7_title" text="Road salting"/>
+		<text name="tc_help_clearing_7" text="In winter, when snow is forecast for the next day, the council may offer the salting of some of its roads. In multiplayer every company is offered it, and the first to accept gets the job. The roads are drawn on your map and turn green once they're salted; one pass does both lanes. Bring your own salt spreader, and enough road salt: a long route can take more than one load. Keep to the spreader's working speed, and finish by the end of the next day. It makes no difference if the snow never comes, or melts. If you play with Red Tape and its schemes are on, its own snow clearing scheme takes this job's place."/>
 		<text name="tc_help_news_title" text="Complaints, protests and good news"/>
 		<text name="tc_help_news_1" text="Not everything that happens is bad."/>
 		<text name="tc_help_news_2_title" text="Good news"/>

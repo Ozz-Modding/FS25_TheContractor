@@ -168,6 +168,7 @@
 		<text name="tc_equipment_need_baleTransport" text="Ausrüstung für den Ballentransport (Ballensammelwagen, Anhänger oder Frontlader)" />
 		<text name="tc_equipment_need_disposalSkip" text="Abfallcontainer für die Fundstücke (Baumenü, Kategorie „Lohnunternehmen“)" />
 		<text name="tc_equipment_need_chainsaw" text="Motorsäge" />
+		<text name="tc_equipment_need_saltSpreader" text="Salzstreuer und Streusalz dafür" />
 		<text name="tc_equipment_need_trailerTractor" text="Traktor für den vollen Anhänger, der auf dem Hof des Kunden bereitsteht" />
 		<text name="tc_equipment_need_palletFlatbed" text="Ein Flachbettanhänger (und ein Stapler oder Lader) für die Paletten auf dem Hof des Kunden" />
 		<text name="tc_equipment_need_animalTrailerTractor" text="Traktor für den Viehanhänger des Landwirts (er steht beladen bereit)" />
@@ -434,7 +435,9 @@
 		<text name="tc_jobType_spillRecovery" text="Verschüttetes Erntegut beseitigen" />
 		<text name="tc_jobType_fallenTree" text="Umgestürzte Bäume räumen" />
 		<text name="tc_jobType_roadsideVerge" text="Bankette mähen" />
+		<text name="tc_jobType_roadSalting" text="Straßen salzen" />
 		<text name="tc_jobType_yardBales" text="Ballen liefern" />
+		<text name="tc_jobType_collectBales" text="Ballen abholen" />
 		<text name="tc_jobType_yardHaul" text="Anhängerladung verkaufen" />
 		<text name="tc_jobType_yardPallets" text="Paletten verkaufen" />
 		<text name="tc_jobType_yardAnimals" text="Tiere verkaufen" />
@@ -621,6 +624,8 @@
 		<text name="finance_tcWasteDisposal" text="Entsorgungsgebühren" />
 		<text name="tc_moneyType_auctionPurchase" text="Maschinenauktionen" />
 		<text name="finance_tcAuctionPurchase" text="Maschinenauktionen" />
+		<text name="tc_moneyType_balePurchase" text="Ballen von Landwirten" />
+		<text name="finance_tcBalePurchase" text="Ballen von Landwirten" />
 		<text name="tc_moneyType_showPrizes" text="Schauprämien" />
 		<text name="finance_tcShowPrizes" text="Schauprämien" />
 		<text name="tc_moneyType_showGames" text="Jahrmarktspiele" />
@@ -1904,6 +1909,40 @@
 		<text name="tc_baleSupply_dialog_ask" text="%s möchte etwa %d Ballen %s pro Lieferung, %s, für %s." />
 		<text name="tc_baleSupply_dialog_pays" text="Jede Lieferung bringt %s (%s)." />
 		<text name="tc_baleSupply_dialog_note" text="%s legt den Preis pro Liter fest, für die ganze Vereinbarung: mehr Ballen bringen mehr." />
+		<text name="tc_baleSales_buyButton" text="Ballen kaufen" />
+		<text name="tc_baleSales_sectionBales" text="Ballen" />
+		<text name="tc_baleSales_sectionPrice" text="Preis" />
+		<text name="tc_baleSales_sectionSeller" text="Verkäufer" />
+		<text name="tc_baleSales_available" text="Zu verkaufen" />
+		<text name="tc_baleSales_shape" text="Form" />
+		<text name="tc_baleSales_round" text="Rund" />
+		<text name="tc_baleSales_square" text="Quader" />
+		<text name="tc_baleSales_size" text="Ballengröße" />
+		<text name="tc_baleSales_perBale" text="Beim Landwirt" />
+		<text name="tc_baleSales_shopPrice" text="Im Shop" />
+		<text name="tc_baleSales_dialog_lot" text="%s hat %d Ballen %s (je %s)" />
+		<text name="tc_baleSales_dialog_cost" text="Kosten: %s (je %s)" />
+		<text name="tc_baleSales_dialog_shop" text="Preis im Shop: %s" />
+		<text name="tc_baleSales_dialog_collect" text="Hole sie bis Ende %s ab." />
+		<text name="tc_baleSales_dialog_kit" text="Der Teleskoplader des Landwirts steht zum Laden bereit." />
+		<text name="tc_baleSales_dialog_noKit" text="Der Teleskoplader des Landwirts ist nicht frei, bring also einen eigenen mit." />
+		<text name="tc_baleSales_dialog_buy" text="Kaufen" />
+		<text name="tc_baleSales_problem_gone" text="Diese Ballen stehen nicht mehr zum Verkauf." />
+		<text name="tc_baleSales_problem_count" text="Wähle, wie viele Ballen du kaufen willst." />
+		<text name="tc_baleSales_problem_refuses" text="Dieser Landwirt macht derzeit keine Geschäfte mit dir." />
+		<text name="tc_baleSales_problem_busy" text="Auf dem Hof dieses Landwirts läuft gerade ein anderer Auftrag. Versuche es danach noch einmal." />
+		<text name="tc_baleSales_problem_funds" text="So viele kannst du dir nicht leisten." />
+		<text name="tc_baleSales_problem_noRoom" text="Auf dem Hof des Landwirts ist kein Platz für die Ballen. Versuche es später oder kaufe bei jemand anderem." />
+		<text name="tc_baleSales_problem_permission" text="Du darfst nicht für deinen Hof einkaufen." />
+		<text name="tc_baleSales_problem_failed" text="Die Ballen konnten nicht bereitgestellt werden, es wurde nichts berechnet." />
+		<text name="tc_baleSales_boughtNotification" text="%d Ballen %s gekauft. Standort: %s. Hole sie bis Ende %s ab." />
+		<text name="tc_baleSales_leftTitle" text="Deine Ballen (%s)" />
+		<text name="tc_baleSales_leftBody" text="Deine Ballen (%s) liegen noch auf meinem Hof, %d Stück, und sie sind mir im Weg. Bitte hole sie so bald wie möglich ab. %s" />
+		<text name="tc_collectBales_chip" text="%d%% abgeholt" />
+		<text name="tc_collectBales_summaryLine" text="%s, %s" />
+		<text name="tc_collectBales_overNotification" text="Deine Ballen wurden nicht alle rechtzeitig abgeholt. Sie liegen noch auf dem Hof des Landwirts." />
+		<text name="tc_collectBales_completedReport" text="Das waren deine eigenen Ballen. Dafür wurde nichts bezahlt oder geschuldet." />
+		<text name="tc_collectBales_note" text="Deine %d Ballen %s liegen im markierten Bereich auf dem Hof des Landwirts. Bring sie alle bis zum Ende des Tages weg." />
 		<text name="tc_yardHaul_eventName" text="Verkaufsfahrt für einen Landwirt" />
 		<text name="tc_yardHaul_offerTitle" text="Kannst du eine Ladung für mich verkaufen?" />
 		<text name="tc_yardHaul_offerBody_injured" text="Meine Arbeitskraft ist verletzt und kann vorerst nicht fahren. Der volle Anhänger steht am Hof: etwa %s %s für %s. Kannst du ihn mit deinem Traktor hinbringen und abkippen? Du bekommst den Transportlohn, der Ernteerlös geht an mich. Danke, %s" />
@@ -2257,6 +2296,7 @@
 		<text name="tc_parking_parkAllConfirm" text="Alle freien Maschinen einparken? Maschinen im Einsatz, auf einem Auftrag oder mit Fahrer bleiben stehen. Geräte werden abgekoppelt und separat geparkt. Maschinen ohne Auto-Parken bleiben stehen." />
 		<text name="tc_parking_parkAllParked" text="Geparkt: %s" />
 		<text name="tc_parking_parkAllNoRoom" text="Kein freier Stellplatz für %s. Die Maschinen bleiben vor Ort. Baue oder räume passende Fahrzeug-, Geräte- oder Erntemaschinenplätze." />
+		<text name="tc_parking_leftLoaded" text="Noch beladen und daher stehen gelassen: %s. Erst abladen, dann parken." />
 		<text name="tc_parking_parkAllNothing" text="Alle freien Maschinen sind bereits geparkt. Maschinen ohne Auto-Parken bleiben stehen." />
 		<text name="tc_parking_slotStepOut" text="Verlasse den Stellplatz, dann werden deine Maschinen dort geparkt." />
 		<text name="tc_parking_slotFull" text="Nichts geparkt: Auf diesem Stellplatz ist kein Raum für eine deiner freien Maschinen." />
@@ -2640,6 +2680,10 @@
 		<text name="tc_verge_offerBody" text="Die Bankette bei Feld %s müssen gemäht werden: %s Straße, beide Seiten, auf deiner Karte eingezeichnet. Die Gemeinde zahlt %s, wenn sie bis Monatsende gemäht sind. Mähe sie selbst, mit einem beliebigen Mähwerk; das Schnittgut musst du nicht aufsammeln, es wird nach Abschluss weggeräumt. %s von der Gemeinde wartet auf deine Antwort." />
 		<text name="tc_verge_hudText" text="%s, noch %s Abschnitte" />
 		<text name="tc_verge_sectionsValue" text="%s von %s" />
+		<text name="tc_salting_location" text="Straßen bei Feld %s" />
+		<text name="tc_salting_offerTitle" text="Straßen salzen bei Feld %s" />
+		<text name="tc_salting_offerBody" text="Für morgen ist Schnee angesagt, und die Straßen bei Feld %s müssen gesalzen werden: %s Straße, auf deiner Karte eingezeichnet. Die Gemeinde zahlt %s, wenn es bis morgen Abend erledigt ist. Bring deinen eigenen Salzstreuer und Streusalz mit, fahre die markierten Straßen mit eingeschaltetem Streuer ab und halte seine Arbeitsgeschwindigkeit ein. %s von der Gemeinde wartet auf deine Antwort." />
+		<text name="tc_salting_tooFast" text="Zu schnell zum Salzen: höchstens %s" />
 		<text name="tc_injury_title" text="%s bei der Arbeit verletzt" />
 		<text name="tc_injury_body" text="%s %s. Keine Knochenbrüche, aber einschließlich heute %d Tag(e) arbeitsunfähig: %s." />
 		<text name="tc_injury_bodyOnJob" text="%s %s. Nach der Erstversorgung wird der Auftrag beendet. Anschließend folgen %d Krankheitstage." />
@@ -3032,6 +3076,10 @@
 		<text name="tc_supplies_columnBale" text="Ballen" />
 		<text name="tc_supplies_columnAdvert" text="Anzeige" />
 		<text name="tc_supplies_emptyBales" text="Keine Stroh-, Heu- oder Silageballen auf dem Hof" />
+		<text name="tc_supplies_viewBaleSales" text="Zu verkaufen" />
+		<text name="tc_supplies_columnForSale" text="Zu verkaufen" />
+		<text name="tc_supplies_columnBalePrice" text="Stückpreis" />
+		<text name="tc_supplies_emptyBaleSales" text="Diesen Monat hat kein Landwirt Ballen zu verkaufen" />
 		<text name="tc_supplies_storage" text="Lager" />
 		<text name="tc_supplies_chipHeld" text="%d pausiert" />
 		<text name="tc_supplies_chipNone" text="Keine" />
@@ -3134,7 +3182,7 @@
 		<text name="tc_help_jobTypes_2_title" text="Ernten und abfahren" />
 		<text name="tc_help_jobTypes_2" text="Das Erntegut gehört dem Kunden. Liefere es an die angegebene Verkaufsstelle. Ist sie nur Dekoration oder für deinen Hof unzugänglich, wird die erreichbare Stelle mit dem besten Preis gewählt. Zwei Arbeitskräfte übernehmen Ernte und Transport, alternativ erledigst du beides selbst. Abladen ist nur am Ziel möglich." />
 		<text name="tc_help_jobTypes_3_title" text="Ballen" />
-		<text name="tc_help_jobTypes_3" text="Bei „Ballen pressen und liefern“ presst du das Stroh und bringst die Ballen zum Käufer. Diesen Auftrag kannst nur du selbst ausführen. Bei „Stroh liefern“ liegen die Ballen bereits auf dem Feld. Sie zählen ausschließlich für ihren Auftrag und werden nur vom angegebenen Käufer angenommen. Anderswo abgeladene Ballen bleiben liegen." />
+		<text name="tc_help_jobTypes_3" text="Aufträge zum Ballenpressen kannst nur du selbst übernehmen, da der KI-Helfer des Spiels keine Ballen pressen kann. Mit Courseplay kann aber einer deiner Mitarbeiter die Presse fahren. Bei „Ballen pressen und liefern“ presst du das Stroh und bringst die Ballen zum Käufer. Diesen Auftrag kannst nur du selbst ausführen. Bei „Stroh liefern“ liegen die Ballen bereits auf dem Feld. Sie zählen ausschließlich für ihren Auftrag und werden nur vom angegebenen Käufer angenommen. Anderswo abgeladene Ballen bleiben liegen." />
 		<text name="tc_help_jobTypes_4_title" text="Weitere Arbeiten" />
 		<text name="tc_help_jobTypes_4" text="Ereignisse bringen Aufträge wie Müll- und Baumräumung, Pflügen von zerfahrenem Grünland oder Nachbarschaftshilfe. Einzelheiten stehen auf den zugehörigen Hilfeseiten." />
 		<text name="tc_help_jobTypes_5_title" text="Wer kann den Auftrag übernehmen?" />
@@ -3142,6 +3190,8 @@
 		<text name="tc_help_jobTypes_6_title" text="Silage" />
 		<text name="tc_help_jobTypes_6" text="Ein Landwirt mit einem leeren Fahrsilo auf seinem Hof möchte vielleicht eine Grasfläche darin einlagern. Mähe die Fläche, bring das Gras (frisch oder angewelkt) ins Silo, walze es, bis es vollständig verdichtet ist, und decke es dann ab. Nur du kannst den Auftrag übernehmen, Teile davon kannst du aber mit Courseplay oder AutoDrive deinen Mitarbeitern überlassen. Während des Auftrags darfst du in diesem Silo abkippen, schieben und schaufeln, sonst nirgends auf dem Hof. Die Auftragsdetails zeigen, wie viel hinein muss: etwa neun Zehntel dessen, was die Fläche hergibt. Erledigt ist er, sobald das Silo mit so viel darin abgedeckt ist. Deckst du es mit zu wenig ab oder verpasst du die Frist, scheitert der Auftrag und der Landwirt räumt das Silo. Ist die Silage durchgegoren, verfüttert der Landwirt sie und das Silo ist wieder frei." />
 		<text name="tc_help_jobTypes_7" text="Auch Mais kann ins Silo, solange er noch grün ist. Bring einen Feldhäcksler, einen Vorsatz, der Mais häckselt, Anhänger zum Nebenherfahren und etwas Schweres zum Verdichten mit. Angeboten wird er, sobald die Frucht häckselreif ist und bis sie zur Ernte ausreift, wann immer das auf deiner Karte ist, und nur dort, wo das Silo des Landwirts den ganzen Ertrag der Fläche fasst. Ein Hektar bringt viel mehr als Gras, plane also die Abfuhr. Bringt die Fläche weniger als erwartet, sinkt die nötige Menge, sobald alles gehäckselt ist. Alles Weitere ist wie beim Gras." />
+		<text name="tc_help_jobTypes_8_title" text="Winter"/>
+		<text name="tc_help_jobTypes_8" text="Im Winter ruht die meiste Feldarbeit. Kunden lassen gefrorenen Boden nicht grubbern und nur im ersten Wintermonat pflügen (bei saisonalem Wachstum, auf einer Karte mit Schnee). Auf deinen eigenen Feldern entscheidest du selbst. Dafür melden sich Landwirte häufiger: wegen Ballen, Teilen für ihre Maschinen, Paletten zum Verkaufen und Baumaterial."/>
 		<text name="tc_help_planning_title" text="Der Reiter „Aufträge“" />
 		<text name="tc_help_planning_1" text="Hier stehen alle angenommenen Aufträge. „Jetzt ausführbar“ ist nach nächster Frist sortiert. „Anstehend“ zeigt noch nicht ausführbare Arbeiten, etwa Ernten, nach frühestem Beginn." />
 		<text name="tc_help_planning_2_title" text="Auftragsdetails" />
@@ -3359,7 +3409,7 @@
 		<text name="tc_help_parking_2_title" text="Stellplatz zuweisen" />
 		<text name="tc_help_parking_2" text="Betritt den Platz und drücke Umschalt+R (am Gamepad in der Steuerung belegen). Reserviere ihn für Kategorien oder einzelne Maschinen. Diese bevorzugen ihn und weichen bei Belegung auf einen ungefilterten Platz derselben Art aus. „Aktueller Zweck“ ganz oben legt fest, wofür er ist: Fahrzeuge, Geräte, Erntemaschinen oder Reparaturen. Darunter siehst du bei jeder deiner Maschinen, ob sie passt. „Jetzt parken“ speichert den Platz und füllt ihn sofort mit passenden freien Maschinen. Geh aus dem Weg, wenn du dazu aufgefordert wirst." />
 		<text name="tc_help_parking_3_title" text="Kein Platz" />
-		<text name="tc_help_parking_3" text="Ohne freien passenden Stellplatz wartet die Maschine. Im Posteingang kannst du sie zum Händler schicken. Alternativ baust du Plätze oder räumst vorhandene frei." />
+		<text name="tc_help_parking_3" text="Ohne freien passenden Stellplatz wartet die Maschine. Im Posteingang kannst du sie zum Händler schicken. Alternativ baust du Plätze oder räumst vorhandene frei. Ein Anhänger mit Ballen oder Paletten, ob verzurrt oder lose, bleibt stehen und du wirst benachrichtigt: erst abladen, dann parken. Ein Ballenwagen, der seine Ballen selbst hält, wird mitsamt den Ballen geparkt." />
 		<text name="tc_help_parking_4_title" text="Markierungen anzeigen" />
 		<text name="tc_help_parking_4" text="Markierungen erscheinen im Baumenü. Mit „Stellplätze anzeigen“ oder Strg rechts + P siehst du sie auch außerhalb. Linien über dem Boden zeigen sie an: Fahrzeuge blau, Geräte grün, Erntemaschinen orange, Reparaturzonen rot, Aufenthaltsplätze weiß." />
 		<text name="tc_help_spots_title" text="Aufenthaltsplätze und Sitze" />
@@ -3457,6 +3507,8 @@
 		<text name="tc_help_yardJobs_6" text="Ein Landwirt, der mit einer Ballenlieferung zufrieden war, bittet dich vielleicht, ihn regelmäßig zu beliefern: jedes Mal eine bestimmte Zahl Ballen, Heu jedes Jahr im Juli und August, Stroh von August bis Oktober, Silage alle drei Monate (auf einer Karte der Südhalbkugel in denselben Jahreszeiten), zu einem Preis, der bei der Zusage feststeht. Ist eine Lieferung fällig, erscheint sie als bereits angenommener Auftrag mit einer Erinnerung, und die Fläche wird wie zuvor markiert: liefere bis zum Ende dieser Monate. Eine verpasste Lieferung kostet dich beim Landwirt wie jeder Auftrag, und zwei beenden die Vereinbarung; jede eingehaltene bringt dir sein Wohlwollen. Deine Vereinbarungen findest du in der Ansicht Ballen im Reiter Betriebsmittel, wo du eine kündigen kannst, auch wenn der Landwirt dann schlechter von dir denkt. Ist der Teleskoplader des Landwirts unterwegs, gehen die Ballen trotzdem auf seinen Hof, nur ohne ihn; ist kein Hof nutzbar, an den Rand eines seiner Felder. In beiden Fällen bring eigenes Gerät zum Abladen mit. Bei der Zusage wählst du, wie viele Ballen jede Lieferung umfasst; den Preis pro Liter bestimmt der Landwirt. Die meisten Landwirte bieten an weiterzumachen, wenn eine Vereinbarung bis zum Ende eingehalten wurde." />
 		<text name="tc_help_yardJobs_7_title" text="Tiere verkaufen" />
 		<text name="tc_help_yardJobs_7" text="Ein Landwirt mit Tieren auf dem Hof will einige verkaufen und hat niemanden, der fährt. Sein Viehanhänger steht beladen auf dem Hof oder, wenn dort kein Platz ist, am Rand eines seiner Felder. Bringe einen Traktor, fahre zum Viehhändler und halte an: Die Tiere werden von selbst abgeladen. Bringe den Anhänger dann dorthin zurück, wo er stand, und hänge ihn ab. Du erhältst den Transportlohn, der Erlös gehört dem Landwirt. Sind die Tiere verkauft, aber der Anhänger ist bis zur Frist nicht zurück, bekommst du nur die Hälfte und verlierst Ansehen beim Landwirt." />
+		<text name="tc_help_yardJobs_8_title" text="Ballen kaufen" />
+		<text name="tc_help_yardJobs_8" text="Fehlt dir Stroh, Heu oder Silage? In der Ansicht Zu verkaufen im Reiter Betriebsmittel siehst du, was Landwirte übrig haben. Das ist günstiger als im Shop, und die Liste ändert sich jeden Monat: Heu gibt es am ehesten im Sommer, Stroh nach der Ernte. Ein Landwirt, der viel von dir hält, verlangt etwas weniger, und einer, der mit dir zerstritten ist, verkauft dir nichts. Nach dem Bezahlen liegen die Ballen in einem markierten Bereich auf seinem Hof für dich bereit, mit seinem Teleskoplader zum Laden, wenn er frei ist. Hole sie bis zum Ende des Tages ab (oder des nächsten, wenn du ab 14:00 Uhr kaufst). Was liegen bleibt, gehört weiter dir, aber der Landwirt ist nicht erfreut." />
 		<text name="tc_help_cat_show" text="Landwirtschaftsschau" />
 		<text name="tc_help_show_title" text="Die Landwirtschaftsschau" />
 		<text name="tc_help_show_1" text="Jedes Jahr im Spätsommer nach der Ernte richtet ein Landwirt eine eintägige Schau aus. Auf einer Grasfläche werden Nutztiere bewertet, nebenan wird auf Stoppeln um die Wette gepflügt. Auf kleinen Karten kann der Wettbewerb auf einem anderen Feld in der Nähe stattfinden. Die Feldnummer steht unter „Landwirtschaftsschau“, die Parzellen sind am Schautag auf der Karte markiert. Zwei bis drei Monate vorher erhältst du eine Einladung, eine Woche vorher und am Schautag eine Erinnerung. Einen Monat vorher werden Schilder aufgestellt und der Ort auf der Karte markiert. Schau und Auktion finden zu unterschiedlichen Zeiten statt." />
@@ -3569,6 +3621,8 @@
 		<text name="tc_help_clearing_5" text="Aufträge der Gemeinde abzulehnen, kostet Sie Ansehen." />
 		<text name="tc_help_clearing_6_title" text="Bankettmahd" />
 		<text name="tc_help_clearing_6" text="Jeden Mai und Oktober bietet die Gemeinde das Mähen der Bankette an einigen ihrer Straßen an. Im Mehrspieler wird es jeder Firma angeboten, und wer zuerst annimmt, bekommt den Auftrag. Jeder Abschnitt ist auf deiner Karte entlang seiner Straße eingezeichnet und wird grün, sobald er gemäht ist. Mähe ihn selbst, mit einem beliebigen Mähwerk, bis Monatsende; bezahlt wird pro Meter Straße. Das Schnittgut musst du nicht aufsammeln: Es wird weggeräumt, sobald der Auftrag erledigt ist. In der Nähe eines Abschnitts kann eine Linie auf dem Boden zeigen, wo dein Mähwerk entlanglaufen soll: Schalte sie in den Einstellungen oder mit Rechte Strg+G ein." />
+		<text name="tc_help_clearing_7_title" text="Straßen salzen" />
+		<text name="tc_help_clearing_7" text="Wenn im Winter für den nächsten Tag Schnee angesagt ist, bietet die Gemeinde manchmal das Salzen einiger ihrer Straßen an. Im Mehrspieler wird es jeder Firma angeboten, und wer zuerst annimmt, bekommt den Auftrag. Die Straßen sind auf deiner Karte eingezeichnet und werden grün, sobald sie gesalzen sind; eine Fahrt reicht für beide Spuren. Bring deinen eigenen Salzstreuer und genug Streusalz mit: Eine lange Strecke kann mehr als eine Füllung brauchen. Halte die Arbeitsgeschwindigkeit des Streuers ein und werde bis zum Ende des nächsten Tages fertig. Es macht nichts, wenn der Schnee ausbleibt oder schmilzt. Spielst du mit Red Tape und sind dessen Programme aktiv, ersetzt sein eigenes Räumprogramm diesen Auftrag." />
 		<text name="tc_help_news_title" text="Beschwerden, Proteste und gute Nachrichten" />
 		<text name="tc_help_news_1" text="Es gibt auch erfreuliche Ereignisse." />
 		<text name="tc_help_news_2_title" text="Gute Nachrichten" />
