@@ -134,16 +134,21 @@ function PlaceableTCLogoSign.getLogoFilename(ownerFarmId, localFarmId, isPreview
     return TCCompanyLogo.getDefaultFilename()
 end
 
--- The sign's chosen design's image, or nil for the company logo (and for a
--- sign with no design configuration).
-function PlaceableTCLogoSign.getDesignFilename(placeable)
+-- The sign's chosen option of its design configuration, or nil (a sign with
+-- no design configuration).
+function PlaceableTCLogoSign.getDesignItem(placeable)
     local configId = placeable.configurations ~= nil and placeable.configurations[PlaceableTCLogoSign.DESIGN_CONFIG] or nil
     local storeItem = placeable.storeItem
     if configId == nil or storeItem == nil or storeItem.configurations == nil then
         return nil
     end
     local items = storeItem.configurations[PlaceableTCLogoSign.DESIGN_CONFIG]
-    local item = items ~= nil and items[configId] or nil
+    return items ~= nil and items[configId] or nil
+end
+
+-- The sign's chosen design's image, or nil for the company logo.
+function PlaceableTCLogoSign.getDesignFilename(placeable)
+    local item = PlaceableTCLogoSign.getDesignItem(placeable)
     if item == nil or item.filename == nil or not fileExists(item.filename) then
         return nil
     end
@@ -165,4 +170,71 @@ function PlaceableTCLogoSign:tcUpdateLogo()
         local material = setMaterialDiffuseMapFromFile(face.baseMaterial, filename, true, true, false)
         setMaterial(face.node, material, 0)
     end
+end
+
+-- The dev panel's Signs page --------------------------------------------------
+-- Every company sign a farm has placed, so one left in the air when its
+-- building went can be found and sold (tcDebug removeSign).
+
+-- A company sign: freestanding or on a wall.
+function PlaceableTCLogoSign.isSign(object)
+    return object ~= nil and object[PlaceableTCLogoSign.KEY] ~= nil
+end
+
+-- What it shows, plain English (a testing tool's text, not l10n): its
+-- design's name, or the company logo.
+function PlaceableTCLogoSign.getDesignName(placeable)
+    local item = PlaceableTCLogoSign.getDesignItem(placeable)
+    if item == nil or item.filename == nil then
+        return "Company logo"
+    end
+    return item.name
+end
+
+-- The farm's signs as TCPlaceableList.getRows' rows (kind is the design),
+-- and the index of the one nearest px, pz.
+function PlaceableTCLogoSign.getSignRows(farmId, px, pz)
+    return TCPlaceableList.getRows(TCPlaceableList.getOwned(farmId, PlaceableTCLogoSign.isSign),
+        PlaceableTCLogoSign.getDesignName, TCPlaceableList.getRootPosition, px, pz)
+end
+
+function PlaceableTCLogoSign.registerConsoleCommands()
+    -- The dev panel's Signs page lists these itself; this is its typed twin.
+    TCConsole.register("debug", "signs", {
+        description = "List your farm's company signs, with their map coordinates",
+        serverOnly = false,
+        run = function(farmId, args, context)
+            local px, pz
+            if TCConsole.hasPosition(context) then
+                px, pz = context.x, context.z
+            end
+            local rows, nearestIndex = PlaceableTCLogoSign.getSignRows(farmId, px, pz)
+            if #rows == 0 then
+                return "Your farm has no company signs."
+            end
+            return TCPlaceableList.describeRows(rows, nearestIndex)
+        end,
+    })
+
+    TCConsole.register("debug", "removeSign", {
+        args = "<signId>",
+        hints = { signId = "a company sign's id (tcDebug signs)" },
+        description = "Sell one of your company signs, for one the construction menu can't pick",
+        run = function(farmId, args)
+            local signId = tonumber(args[1])
+            if signId == nil then
+                return false
+            end
+            local placeable = NetworkUtil.getObject(signId)
+            if not PlaceableTCLogoSign.isSign(placeable) or not TCPlaceableList.isLive(placeable) then
+                return string.format("Error: no company sign %d (tcDebug signs lists them).", signId)
+            end
+            if placeable:getOwnerFarmId() ~= farmId then
+                return string.format("Error: sign %d isn't your farm's.", signId)
+            end
+            local name = placeable:getName()
+            local price = TCPlaceableList.sell(placeable)
+            return string.format("Sold sign %d (%s) for %s.", signId, name, g_i18n:formatMoney(price, 0, true, true))
+        end,
+    })
 end

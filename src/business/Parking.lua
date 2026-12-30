@@ -1185,13 +1185,7 @@ function TheContractorParking.registerConsoleCommands()
             if #rows == 0 then
                 return "Your farm has no parking slots or repair zones."
             end
-            local lines = {}
-            for index, row in ipairs(rows) do
-                table.insert(lines, string.format("%d: %s (%s) at x %d, z %d%s", row.id, row.kind, row.name,
-                    math.floor(row.mapX + 0.5), math.floor(row.mapZ + 0.5),
-                    index == nearestIndex and string.format(", nearest you (%d m)", math.floor(row.distance + 0.5)) or ""))
-            end
-            return table.concat(lines, "\n")
+            return TCPlaceableList.describeRows(rows, nearestIndex)
         end,
     })
 
@@ -1205,14 +1199,14 @@ function TheContractorParking.registerConsoleCommands()
                 return false
             end
             local placeable = NetworkUtil.getObject(zoneId)
-            if not TCParking.isZone(placeable) or placeable.isDeleted or placeable.markedForDeletion then
+            if not TCParking.isZone(placeable) or not TCPlaceableList.isLive(placeable) then
                 return string.format("Error: no parking slot or repair zone %d (tcDebug zones lists them).", zoneId)
             end
             if placeable:getOwnerFarmId() ~= farmId then
                 return string.format("Error: zone %d isn't your farm's.", zoneId)
             end
             local kind = TCParking.getZoneKind(placeable)
-            local price = TCParking.removeZone(placeable)
+            local price = TCPlaceableList.sell(placeable)
             return string.format("Sold %s %d for %s.", string.lower(kind), zoneId, g_i18n:formatMoney(price, 0, true, true))
         end,
     })

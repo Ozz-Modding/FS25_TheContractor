@@ -423,18 +423,7 @@ end
 
 -- The farm's slots and zones, in placement order.
 function TCParking.getZones(farmId)
-    local zones = {}
-    local placeableSystem = g_currentMission.placeableSystem
-    if placeableSystem == nil then
-        return zones
-    end
-    for _, placeable in ipairs(placeableSystem.placeables) do
-        if TCParking.isZone(placeable) and not placeable.isDeleted and not placeable.markedForDeletion and
-            placeable:getOwnerFarmId() == farmId then
-            table.insert(zones, placeable)
-        end
-    end
-    return zones
+    return TCPlaceableList.getOwned(farmId, TCParking.isZone)
 end
 
 -- What it is, plain English (a testing tool's text, not l10n).
@@ -461,66 +450,13 @@ function TCParking.getZoneCentre(placeable)
         return area.x + (area.uX * area.width + area.vX * area.length) * 0.5,
             area.z + (area.uZ * area.width + area.vZ * area.length) * 0.5
     end
-    if placeable.rootNode ~= nil then
-        local x, _, z = getWorldTranslation(placeable.rootNode)
-        return x, z
-    end
-    return nil
+    return TCPlaceableList.getRootPosition(placeable)
 end
 
--- World x, z in the minimap's coordinates.
-function TCParking.toMapCoordinates(x, z)
-    local half = (g_currentMission.terrainSize or 0) * 0.5
-    return x + half, z + half
-end
-
--- The farm's zones as rows, by id: { placeable, id, kind, name, x, z (world),
--- mapX, mapZ, distance }, and the index of the one nearest px, pz (distance
--- and the index are nil without a position).
+-- The farm's zones as TCPlaceableList.getRows' rows, and the index of the
+-- one nearest px, pz.
 function TCParking.getZoneRows(farmId, px, pz)
-    local rows = {}
-    for _, placeable in ipairs(TCParking.getZones(farmId)) do
-        local x, z = TCParking.getZoneCentre(placeable)
-        if x ~= nil then
-            local mapX, mapZ = TCParking.toMapCoordinates(x, z)
-            table.insert(rows, {
-                placeable = placeable,
-                id = NetworkUtil.getObjectId(placeable),
-                kind = TCParking.getZoneKind(placeable),
-                name = placeable:getName(),
-                x = x,
-                z = z,
-                mapX = mapX,
-                mapZ = mapZ,
-                distance = px ~= nil and pz ~= nil and MathUtil.vector2Length(x - px, z - pz) or nil,
-            })
-        end
-    end
-    table.sort(rows, function(a, b)
-        return (a.id or 0) < (b.id or 0)
-    end)
-    local nearestIndex
-    for index, row in ipairs(rows) do
-        if row.distance ~= nil and (nearestIndex == nil or row.distance < rows[nearestIndex].distance) then
-            nearestIndex = index
-        end
-    end
-    return rows, nearestIndex
-end
-
--- Server: sells a zone as the construction menu would (SellPlaceableEvent),
--- at its sell price, to its owner. Returns the price.
-function TCParking.removeZone(placeable)
-    local farmId = placeable:getOwnerFarmId()
-    local sellPrice = placeable.getSellPrice ~= nil and placeable:getSellPrice() or 0
-    if placeable.onSell ~= nil then
-        placeable:onSell()
-    end
-    if sellPrice > 0 then
-        g_currentMission:addMoney(sellPrice, farmId, MoneyType.SHOP_PROPERTY_SELL, true, true)
-    end
-    placeable:delete()
-    return sellPrice
+    return TCPlaceableList.getRows(TCParking.getZones(farmId), TCParking.getZoneKind, TCParking.getZoneCentre, px, pz)
 end
 
 -- Construction menu ---------------------------------------------------------

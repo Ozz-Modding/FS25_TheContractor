@@ -19,6 +19,8 @@
 --            in the minimap's coordinates and a chip on the one nearest the
 --            player. Delete sells the highlighted one (tcDebug removeZone),
 --            for one the construction menu can't pick to sell.
+--   Signs    the farm's company signs, the same way (tcDebug removeSign), for
+--            a wall sign left in the air when its building went.
 --   Farmers  the farmers and the local official, with this farm's
 --            relationship and goodwill with each. Add relationship and Add
 --            goodwill take an amount, + or - (tcFarmer relationship,
@@ -43,8 +45,9 @@ TCDevDialog.PAGE_JOBS = 1
 TCDevDialog.PAGE_HITCHES = 2
 TCDevDialog.PAGE_REPORTS = 3
 TCDevDialog.PAGE_PARKING = 4
-TCDevDialog.PAGE_FARMERS = 5
-TCDevDialog.PAGE_TITLES = { "Jobs", "Hitches", "Reports", "Parking", "Farmers" }
+TCDevDialog.PAGE_SIGNS = 5
+TCDevDialog.PAGE_FARMERS = 6
+TCDevDialog.PAGE_TITLES = { "Jobs", "Hitches", "Reports", "Parking", "Signs", "Farmers" }
 
 -- The Reports page's first rows; every other job type follows.
 TCDevDialog.REPORT_FIRST_TYPES = { "harvest" }
@@ -65,7 +68,7 @@ end
 
 function TCDevDialog.registerConsoleCommands()
     TCConsole.register("debug", "dev", {
-        description = "Open the dev dialog: the farm's jobs (change state, delete, add one), the hitch test, job reports, parking zones and farmers' relationship and goodwill",
+        description = "Open the dev dialog: the farm's jobs (change state, delete, add one), the hitch test, job reports, parking zones, company signs and farmers' relationship and goodwill",
         serverOnly = false,
         run = function(farmId)
             if not TCDevDialog.show(farmId) then
@@ -135,10 +138,12 @@ function TCDevDialog.new(target, customMt)
     -- Reports: the job types, in the page's order.
     self.reportTypes = {}
     self.selectedReportIndex = 1
-    -- Parking: TCParking.getZoneRows' rows, and the nearest one's index.
-    self.zoneRows = {}
-    self.nearestZoneIndex = nil
-    self.selectedZoneIndex = 1
+    -- Parking and Signs, by page: TCPlaceableList.getRows' rows, the nearest
+    -- one's index and the highlighted one's (list and emptyText once loaded).
+    self.placeables = {
+        [TCDevDialog.PAGE_PARKING] = { rows = {}, nearestIndex = nil, selectedIndex = 1 },
+        [TCDevDialog.PAGE_SIGNS] = { rows = {}, nearestIndex = nil, selectedIndex = 1 },
+    }
     -- Farmers: the official first, then the farmers, by id.
     self.people = {}
     self.selectedPersonIndex = 1
@@ -165,8 +170,13 @@ function TCDevDialog:onGuiSetupFinished()
     self.reportList = self:getDescendantById("reportList")
     self.reportResultText = self:getDescendantById("reportResultText")
     self.parkingPage = self:getDescendantById("parkingPage")
-    self.zoneList = self:getDescendantById("zoneList")
-    self.zonesEmptyText = self:getDescendantById("zonesEmptyText")
+    local zones = self.placeables[TCDevDialog.PAGE_PARKING]
+    zones.list = self:getDescendantById("zoneList")
+    zones.emptyText = self:getDescendantById("zonesEmptyText")
+    self.signsPage = self:getDescendantById("signsPage")
+    local signs = self.placeables[TCDevDialog.PAGE_SIGNS]
+    signs.list = self:getDescendantById("signList")
+    signs.emptyText = self:getDescendantById("signsEmptyText")
     self.farmersPage = self:getDescendantById("farmersPage")
     self.personList = self:getDescendantById("personList")
     self.farmersEmptyText = self:getDescendantById("farmersEmptyText")
@@ -180,8 +190,10 @@ function TCDevDialog:onGuiSetupFinished()
     self.vehicleList:setDelegate(self)
     self.reportList:setDataSource(self)
     self.reportList:setDelegate(self)
-    self.zoneList:setDataSource(self)
-    self.zoneList:setDelegate(self)
+    for _, placeables in pairs(self.placeables) do
+        placeables.list:setDataSource(self)
+        placeables.list:setDelegate(self)
+    end
     self.personList:setDataSource(self)
     self.personList:setDelegate(self)
 end
@@ -214,7 +226,9 @@ function TCDevDialog:onClose()
     TCConsole.resultListener = nil
     self.jobs = {}
     self.vehicleRows = {}
-    self.zoneRows = {}
+    for _, placeables in pairs(self.placeables) do
+        placeables.rows = {}
+    end
     self.people = {}
     self.draft = nil
 end
@@ -232,8 +246,8 @@ function TCDevDialog:update(dt)
         self.isDirty = false
         if self.page == TCDevDialog.PAGE_JOBS then
             self:reloadJobs()
-        elseif self.page == TCDevDialog.PAGE_PARKING then
-            self:reloadZones()
+        elseif self:getPlaceables() ~= nil then
+            self:reloadPlaceables()
         elseif self.page == TCDevDialog.PAGE_FARMERS then
             self:reloadPeople()
         end
@@ -253,6 +267,7 @@ function TCDevDialog:showPage(page)
     self.hitchesPage:setVisible(page == TCDevDialog.PAGE_HITCHES)
     self.reportsPage:setVisible(page == TCDevDialog.PAGE_REPORTS)
     self.parkingPage:setVisible(page == TCDevDialog.PAGE_PARKING)
+    self.signsPage:setVisible(page == TCDevDialog.PAGE_SIGNS)
     self.farmersPage:setVisible(page == TCDevDialog.PAGE_FARMERS)
 
     if page == TCDevDialog.PAGE_FARMERS then
@@ -260,11 +275,17 @@ function TCDevDialog:showPage(page)
             "goodwill take an amount, + or - (relationship goes through adjust, so word gets round).")
         self:reloadPeople()
         FocusManager:setFocus(#self.people > 0 and self.personList or self.pageOption)
-    elseif page == TCDevDialog.PAGE_PARKING then
-        self.hintText:setText("This farm's parking slots and repair zones, at the minimap's coordinates. Delete sells " ..
-            "the highlighted one, for one the construction menu can't pick (something else's collision over it).")
-        self:reloadZones()
-        FocusManager:setFocus(#self.zoneRows > 0 and self.zoneList or self.pageOption)
+    elseif self:getPlaceables() ~= nil then
+        if page == TCDevDialog.PAGE_SIGNS then
+            self.hintText:setText("This farm's company signs, at the minimap's coordinates. Delete sells the " ..
+                "highlighted one, for one the construction menu can't pick (left in the air when its building went).")
+        else
+            self.hintText:setText("This farm's parking slots and repair zones, at the minimap's coordinates. Delete sells " ..
+                "the highlighted one, for one the construction menu can't pick (something else's collision over it).")
+        end
+        self:reloadPlaceables()
+        local placeables = self:getPlaceables()
+        FocusManager:setFocus(#placeables.rows > 0 and placeables.list or self.pageOption)
     elseif page == TCDevDialog.PAGE_REPORTS then
         self.hintText:setText("Write report saves why this farm is or isn't offered the highlighted job type " ..
             "to jobReport.txt in the mod's settings folder (the host's, in multiplayer), to send in with a bug report.")
@@ -319,19 +340,19 @@ end
 
 function TCDevDialog:updateButtons()
     local isReports = self.page == TCDevDialog.PAGE_REPORTS
-    local isParking = self.page == TCDevDialog.PAGE_PARKING
+    local placeables = self:getPlaceables()
     local isFarmers = self.page == TCDevDialog.PAGE_FARMERS
-    self.activateButton:setVisible(not isReports and not isParking)
-    self.extraButton:setVisible(not isReports and not isParking and not isFarmers)
+    self.activateButton:setVisible(not isReports and placeables == nil)
+    self.extraButton:setVisible(not isReports and placeables == nil and not isFarmers)
     if isFarmers then
         local person = self.people[self.selectedPersonIndex]
         self.okButton:setText("Add relationship")
         self.okButton:setDisabled(person == nil)
         self.activateButton:setText("Add goodwill")
         self.activateButton:setDisabled(person == nil or person.isOfficial)
-    elseif isParking then
+    elseif placeables ~= nil then
         self.okButton:setText("Delete")
-        self.okButton:setDisabled(self.zoneRows[self.selectedZoneIndex] == nil)
+        self.okButton:setDisabled(placeables.rows[placeables.selectedIndex] == nil)
     elseif isReports then
         self.okButton:setText("Write report")
         self.okButton:setDisabled(self.reportTypes[self.selectedReportIndex] == nil)
@@ -357,8 +378,8 @@ end
 function TCDevDialog:onClickOk()
     if self.page == TCDevDialog.PAGE_FARMERS then
         self:askPersonAmount("relationship")
-    elseif self.page == TCDevDialog.PAGE_PARKING then
-        self:deleteZone()
+    elseif self:getPlaceables() ~= nil then
+        self:deletePlaceable()
     elseif self.page == TCDevDialog.PAGE_REPORTS then
         self:writeReport()
     elseif self.page == TCDevDialog.PAGE_JOBS then
@@ -372,7 +393,7 @@ end
 function TCDevDialog:onClickActivate()
     if self.page == TCDevDialog.PAGE_FARMERS then
         self:askPersonAmount("goodwill")
-    elseif self.page == TCDevDialog.PAGE_REPORTS or self.page == TCDevDialog.PAGE_PARKING then
+    elseif self.page == TCDevDialog.PAGE_REPORTS or self:getPlaceables() ~= nil then
         return
     elseif self.page == TCDevDialog.PAGE_JOBS then
         self:startNewJob()
@@ -382,7 +403,7 @@ function TCDevDialog:onClickActivate()
 end
 
 function TCDevDialog:onClickExtra1()
-    if self.page == TCDevDialog.PAGE_REPORTS or self.page == TCDevDialog.PAGE_PARKING or
+    if self.page == TCDevDialog.PAGE_REPORTS or self:getPlaceables() ~= nil or
         self.page == TCDevDialog.PAGE_FARMERS then
         return
     elseif self.page == TCDevDialog.PAGE_JOBS then
@@ -408,15 +429,18 @@ function TCDevDialog:getNumberOfItemsInSection(list, section)
         return #self.jobs
     elseif list == self.reportList then
         return #self.reportTypes
-    elseif list == self.zoneList then
-        return #self.zoneRows
     elseif list == self.personList then
         return #self.people
+    end
+    local placeables = self:getPlaceablesOfList(list)
+    if placeables ~= nil then
+        return #placeables.rows
     end
     return #self.vehicleRows
 end
 
 function TCDevDialog:populateCellForItemInSection(list, section, index, cell)
+    local placeables = self:getPlaceablesOfList(list)
     if list == self.jobList then
         self:populateJobCell(self.jobs[index], cell)
     elseif list == self.reportList then
@@ -424,8 +448,8 @@ function TCDevDialog:populateCellForItemInSection(list, section, index, cell)
         if jobType ~= nil then
             cell:getAttribute("name"):setText(string.format("Why am I (not) getting '%s' jobs?", jobType))
         end
-    elseif list == self.zoneList then
-        self:populateZoneCell(index, cell)
+    elseif placeables ~= nil then
+        self:populatePlaceableCell(placeables, index, cell)
     elseif list == self.personList then
         self:populatePersonCell(self.people[index], cell)
     else
@@ -435,12 +459,13 @@ end
 
 -- Side-effect free - SmoothList's reloadData re-fires it.
 function TCDevDialog:onListSelectionChanged(list, section, index)
+    local placeables = self:getPlaceablesOfList(list)
     if list == self.jobList then
         self.selectedJobIndex = index
     elseif list == self.reportList then
         self.selectedReportIndex = index
-    elseif list == self.zoneList then
-        self.selectedZoneIndex = index
+    elseif placeables ~= nil then
+        placeables.selectedIndex = index
     elseif list == self.personList then
         self.selectedPersonIndex = index
     else
@@ -722,12 +747,42 @@ function TCDevDialog:writeReport()
     self:runCommand("debug", { "jobReport", jobType })
 end
 
--- Parking ---------------------------------------------------------------------------
+-- Parking and Signs -----------------------------------------------------------------
 
--- The farm's zones, the one nearest the player marked: the dialog's own
--- machine, so the local player is the one who opened it.
-function TCDevDialog:reloadZones()
-    local selected = self.zoneRows[self.selectedZoneIndex]
+-- What the Parking and Signs pages differ by: how to get the farm's rows,
+-- the command that sells one, and what a row's called when asking.
+TCDevDialog.PLACEABLE_PAGES = {
+    [TCDevDialog.PAGE_PARKING] = {
+        getRows = function(...) return TCParking.getZoneRows(...) end,
+        removeCommand = "removeZone",
+        getLabel = function(row) return string.lower(row.kind) end,
+    },
+    [TCDevDialog.PAGE_SIGNS] = {
+        getRows = function(...) return PlaceableTCLogoSign.getSignRows(...) end,
+        removeCommand = "removeSign",
+        getLabel = function() return "sign" end,
+    },
+}
+
+-- The open page's list of placed things, or nil on the other pages.
+function TCDevDialog:getPlaceables()
+    return self.placeables[self.page]
+end
+
+function TCDevDialog:getPlaceablesOfList(list)
+    for _, placeables in pairs(self.placeables) do
+        if placeables.list == list then
+            return placeables
+        end
+    end
+    return nil
+end
+
+-- The farm's zones or signs, the one nearest the player marked: the dialog's
+-- own machine, so the local player is the one who opened it.
+function TCDevDialog:reloadPlaceables()
+    local placeables = self:getPlaceables()
+    local selected = placeables.rows[placeables.selectedIndex]
     local selectedId = selected ~= nil and selected.id or nil
 
     local context = TCConsole.getLocalContext()
@@ -735,28 +790,28 @@ function TCDevDialog:reloadZones()
     if TCConsole.hasPosition(context) then
         px, pz = context.x, context.z
     end
-    self.zoneRows, self.nearestZoneIndex = {}, nil
+    placeables.rows, placeables.nearestIndex = {}, nil
     if self.farmId ~= nil then
-        self.zoneRows, self.nearestZoneIndex = TCParking.getZoneRows(self.farmId, px, pz)
+        placeables.rows, placeables.nearestIndex = TCDevDialog.PLACEABLE_PAGES[self.page].getRows(self.farmId, px, pz)
     end
 
-    local index = self.nearestZoneIndex or 1
-    for i, row in ipairs(self.zoneRows) do
+    local index = placeables.nearestIndex or 1
+    for i, row in ipairs(placeables.rows) do
         if row.id == selectedId then
             index = i
         end
     end
-    self.selectedZoneIndex = index
-    self.zonesEmptyText:setVisible(#self.zoneRows == 0)
-    self.zoneList:reloadData()
-    if #self.zoneRows > 0 then
-        self.zoneList:setSelectedIndex(index)
+    placeables.selectedIndex = index
+    placeables.emptyText:setVisible(#placeables.rows == 0)
+    placeables.list:reloadData()
+    if #placeables.rows > 0 then
+        placeables.list:setSelectedIndex(index)
     end
     self:updateButtons()
 end
 
-function TCDevDialog:populateZoneCell(index, cell)
-    local row = self.zoneRows[index]
+function TCDevDialog:populatePlaceableCell(placeables, index, cell)
+    local row = placeables.rows[index]
     if row == nil then
         return
     end
@@ -768,7 +823,7 @@ function TCDevDialog:populateZoneCell(index, cell)
     cell:getAttribute("distance"):setText(row.distance ~= nil and
         string.format("%d m", math.floor(row.distance + 0.5)) or "-")
 
-    local isNearest = index == self.nearestZoneIndex
+    local isNearest = index == placeables.nearestIndex
     cell:getAttribute("nearestChip"):setVisible(isNearest)
     cell:getAttribute("nearestChipText"):setVisible(isNearest)
     if isNearest then
@@ -777,18 +832,20 @@ function TCDevDialog:populateZoneCell(index, cell)
     end
 end
 
-function TCDevDialog:deleteZone()
-    local row = self.zoneRows[self.selectedZoneIndex]
+function TCDevDialog:deletePlaceable()
+    local placeables = self:getPlaceables()
+    local row = placeables.rows[placeables.selectedIndex]
     if row == nil then
         return
     end
-    local zoneId = row.id
+    local def = TCDevDialog.PLACEABLE_PAGES[self.page]
+    local id = row.id
     YesNoDialog.show(function(_, yes)
         if yes then
-            self:runCommand("debug", { "removeZone", tostring(zoneId) })
+            self:runCommand("debug", { def.removeCommand, tostring(id) })
         end
     end, self, string.format("Sell %s %d (%s) at x %d, z %d? It goes as if sold from the construction menu, " ..
-        "at its sell price.", string.lower(row.kind), zoneId, tostring(row.name), math.floor(row.mapX + 0.5),
+        "at its sell price.", def.getLabel(row), id, tostring(row.name), math.floor(row.mapX + 0.5),
         math.floor(row.mapZ + 0.5)))
 end
 

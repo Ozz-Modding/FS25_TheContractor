@@ -54,7 +54,7 @@ local function setup()
     -- In the game's order: a specialization of our own loads after main.lua's.
     for _, name in ipairs({ "placeables/PlaceableTCParkingSlot", "placeables/PlaceableTCRepairZone",
         "util/TCEquipmentClass", "util/TCBallast", "util/TCVehicleIds",
-        "util/TCParking", "util/TCParkingSlotFilter", "util/TCZoneSetup", "util/TCZonePort", "events/TCZoneEvent",
+        "util/TCPlaceableList", "util/TCParking", "util/TCParkingSlotFilter", "util/TCZoneSetup", "util/TCZonePort", "events/TCZoneEvent",
         "placeables/PlaceableTCZone", "placeables/PlaceableTCYardBay", "brush/TCZoneBrush" }) do
         dofile("src/" .. name .. ".lua")
     end
