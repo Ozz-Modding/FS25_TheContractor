@@ -1821,7 +1821,7 @@
 		<text name="tc_yardBales_fieldAdvertBody" text="Jeg så din annonce for baller af %s. Kan du køre omkring %s af dem (%s) ud til mark %s? Læg dem på jorden i det område, jeg markerer ved kanten af den (det kommer på dit kort, når du siger ja). Jeg har ingen teleskoplæsser derude, så du skal bruge dit eget udstyr til at læsse af. Tak, %s" />
 		<text name="tc_yardBales_fieldLocation" text="%ss mark %s" />
 		<text name="tc_yardBales_kitLabel" text="Teleskoplæsser" />
-		<text name="tc_yardBales_kitProvided" text="Landmandens, ved området" />
+		<text name="tc_yardBales_kitProvided" text="%s stiller den frem, så du kan bruge den" />
 		<text name="tc_yardBales_kitNone" text="Ingen: tag dit eget" />
 		<text name="tc_yardBales_fill_STRAW" text="halm" />
 		<text name="tc_yardBales_fill_DRYGRASS_WINDROW" text="hø" />
@@ -1914,6 +1914,7 @@
 		<text name="tc_baleSales_sectionPrice" text="Pris" />
 		<text name="tc_baleSales_sectionSeller" text="Sælger" />
 		<text name="tc_baleSales_available" text="Til salg" />
+		<text name="tc_baleSales_atOnce" text="Højst ad gangen" />
 		<text name="tc_baleSales_shape" text="Form" />
 		<text name="tc_baleSales_round" text="Rund" />
 		<text name="tc_baleSales_square" text="Firkantet" />
@@ -1927,10 +1928,21 @@
 		<text name="tc_baleSales_dialog_kit" text="Landmandens teleskoplæsser står klar til at læsse dem." />
 		<text name="tc_baleSales_dialog_noKit" text="Landmandens teleskoplæsser er ikke ledig, så tag din egen med." />
 		<text name="tc_baleSales_dialog_buy" text="Køb" />
+		<text name="tc_baleSales_chipRefuses" text="Sælger ikke" />
+		<text name="tc_baleSales_cantBuy" text="Kan ikke købes" />
+		<text name="tc_baleSales_reason_refuses" text="Du er uvenner med landmanden" />
+		<text name="tc_baleSales_reason_busy" text="Landmanden har et andet job i gang" />
+		<text name="tc_baleSales_reason_funds" text="Du har ikke råd til én" />
+		<text name="tc_baleSales_collectFrom" text="Afhentes" />
+		<text name="tc_baleSales_fromYard" text="Landmandens gårdsplads" />
+		<text name="tc_baleSales_fromField" text="Kanten af en af landmandens marker" />
+		<text name="tc_baleSales_dialog_field" text="Landmanden har ingen gårdsplads og lægger dem ved kanten af en mark. Tag din egen læsser med." />
+		<text name="tc_baleSales_problem_noField" text="Ingen af landmandens marker er ledige til ballerne lige nu. Prøv igen senere, eller køb hos en anden." />
+		<text name="tc_baleSales_leftFieldBody" text="Dine baller (%s) ligger stadig på min mark, der er %d tilbage, og de er i vejen. Kom og hent dem, så snart du kan. %s" />
 		<text name="tc_baleSales_problem_gone" text="De baller er ikke længere til salg." />
 		<text name="tc_baleSales_problem_count" text="Vælg, hvor mange baller du vil købe." />
 		<text name="tc_baleSales_problem_refuses" text="Denne landmand vil ikke handle med dig lige nu." />
-		<text name="tc_baleSales_problem_busy" text="Der er et andet job i gang på denne landmands gårdsplads. Prøv igen, når det er slut." />
+		<text name="tc_baleSales_problem_busy" text="Denne landmand har et andet job i gang. Prøv igen, når det er slut." />
 		<text name="tc_baleSales_problem_funds" text="Du har ikke råd til så mange." />
 		<text name="tc_baleSales_problem_noRoom" text="Der er ikke plads til ballerne på landmandens gårdsplads. Prøv igen senere, eller køb hos en anden." />
 		<text name="tc_baleSales_problem_permission" text="Du har ikke tilladelse til at købe for din gård." />
@@ -3076,7 +3088,8 @@
 		<text name="tc_supplies_columnBale" text="Baller" />
 		<text name="tc_supplies_columnAdvert" text="Annonce" />
 		<text name="tc_supplies_emptyBales" text="Ingen halm-, hø- eller ensilageballer på gården" />
-		<text name="tc_supplies_viewBaleSales" text="Til salg" />
+		<text name="tc_supplies_yourBales" text="Dine baller" />
+		<text name="tc_supplies_farmersBales" text="Til salg hos landmænd" />
 		<text name="tc_supplies_columnForSale" text="Til salg" />
 		<text name="tc_supplies_columnBalePrice" text="Pris pr. stk." />
 		<text name="tc_supplies_emptyBaleSales" text="Ingen landmænd har baller til salg denne måned" />
@@ -3182,7 +3195,7 @@
 		<text name="tc_help_jobTypes_2_title" text="Høst og indsamling" />
 		<text name="tc_help_jobTypes_2" text="Afgrøden tilhører kunden og skal nå det salgspunkt, der er nævnt i tilbuddet (hvis din gård ikke kan losse der, eller det kun er landskab, flyttes den til den bedst betalende, du kan). Det kræver to arbejdere, en høster og en transporterer, eller du kan klare det hele selv. Afgrøden kan ikke losses andre steder end der." />
 		<text name="tc_help_jobTypes_3_title" text="Baller" />
-		<text name="tc_help_jobTypes_3" text="Presseopgaver er kun for dig, da spillets AI-hjælper ikke kan presse baller, men en af dine ansatte kan køre ballepresseren med Courseplay. At presse halmen og levere betyder at presse ballerne og tage dem med til en køber; kun du kan gøre det. At levere halm betyder at samle baller, der allerede er på marken, og levere dem. Disse baller tæller kun med i deres eget job, og kun køberen tager dem: tip en balle et andet sted, og den bliver efterladt, hvor den lander." />
+		<text name="tc_help_jobTypes_3" text="Ansatte kan tage presseopgaver, og deres baller bliver fjernet, når de falder. Spillets AI-hjælper kan også bruge din egen ballepresser: på dine egne skår skal du indstille bredden, så den passer til dem, og derfor er presning på dine egne marker kun for dig. At presse halmen og levere betyder at presse ballerne og tage dem med til en køber; kun du kan gøre det. At levere halm betyder at samle baller, der allerede er på marken, og levere dem. Disse baller tæller kun med i deres eget job, og kun køberen tager dem: tip en balle et andet sted, og den bliver efterladt, hvor den lander." />
 		<text name="tc_help_jobTypes_4_title" text="Andet arbejde" />
 		<text name="tc_help_jobTypes_4" text="Nogle job kommer fra ting, der sker: at rydde ulovligt dumpede træer eller væltede træer, pløje en mark, som joyridere har revet op, eller hjælpe en landmand. Disse er dækket på deres egne sider." />
 		<text name="tc_help_jobTypes_5_title" text="Hvem kan gøre det" />
@@ -3508,7 +3521,7 @@
 		<text name="tc_help_yardJobs_7_title" text="Salg af dyr" />
 		<text name="tc_help_yardJobs_7" text="En landmand med dyr på gården har nogle til salg og ingen til at køre. Dyretraileren venter læsset på gården, eller i kanten af en af landmandens marker, hvis der ikke er plads. Kom med en traktor, kør den til kreaturhandleren, og stop: dyrene læsses af af sig selv. Kør så traileren tilbage, hvor du fandt den, og kobl den fra. Du får betaling for transporten; pengene for dyrene er landmandens. Er de solgt, men traileren ikke tilbage inden deadline, får du halv betaling og falder lidt i landmandens agtelse." />
 		<text name="tc_help_yardJobs_8_title" text="Køb af baller" />
-		<text name="tc_help_yardJobs_8" text="Mangler du halm, hø eller ensilage? Se, hvad landmændene har til overs i visningen Til salg på fanen Forsyninger. Det er billigere end butikken, og listen skifter hver måned: hø er lettest at finde om sommeren og halm efter høsten. En landmand, der synes godt om dig, tager lidt mindre, og en, du er uvenner med, sælger ikke til dig. Når du har betalt, ligger ballerne klar i et markeret område på gårdspladsen med landmandens teleskoplæsser til at læsse, hvis den er ledig. Hent dem inden dagens udgang (eller næste dags, hvis du køber fra kl. 14.00). Dem, du efterlader, er stadig dine, men landmanden bliver ikke glad." />
+		<text name="tc_help_yardJobs_8" text="Mangler du halm, hø eller ensilage? Se, hvad landmændene har til overs i visningen Baller på fanen Forsyninger. Det er billigere end butikken, og listen skifter hver måned: hø er lettest at finde om sommeren og halm efter høsten. En landmand, der synes godt om dig, tager lidt mindre, og en, du er uvenner med, sælger ikke til dig. Når du har betalt, ligger ballerne klar i et markeret område på gårdspladsen med landmandens teleskoplæsser til at læsse, hvis den er ledig. En landmand uden gårdsplads lægger dem ved kanten af en mark, så tag din egen læsser med. Hent dem inden dagens udgang (eller næste dags, hvis du køber fra kl. 14.00). Dem, du efterlader, er stadig dine, men landmanden bliver ikke glad." />
 		<text name="tc_help_cat_show" text="Landbrugsshow" />
 		<text name="tc_help_show_title" text="Amtsshowet" />
 		<text name="tc_help_show_1" text="Hvert år, i sensommeren efter høsten, afholder en landmand amtsshowet på sin jord: husdyrklasser på en græsshowplads og en pløjekonkurrence på stub ved siden af (hvor markerne er små, på en anden mark i nærheden; fanen Show navngiver det, og hver grund er på kortet på dagen), alt sammen på én dag. Det annonceres to eller tre måneder i forvejen i indbakken, med en påmindelse en uge før og en anden på dagen. Skilte sættes op rundt om i området en måned før, og stedet er markeret på kortet. Der er aldrig en auktion og et show på samme tid." />

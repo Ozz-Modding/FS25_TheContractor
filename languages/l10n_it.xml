@@ -1821,7 +1821,7 @@
 		<text name="tc_yardBales_fieldAdvertBody" text="Ho visto il tuo annuncio per balle di %s. Potresti portarne circa %s (%s) al campo %s? Mettile a terra nell'area che ti segnerò sul bordo (comparirà sulla mappa quando accetti). Lì non ho un sollevatore telescopico, quindi ti servirà la tua attrezzatura per scaricarle. Grazie, %s" />
 		<text name="tc_yardBales_fieldLocation" text="%s, campo %s" />
 		<text name="tc_yardBales_kitLabel" text="Sollevatore telescopico" />
-		<text name="tc_yardBales_kitProvided" text="Dell'agricoltore, accanto all'area" />
+		<text name="tc_yardBales_kitProvided" text="%s lo lascerà fuori a tua disposizione" />
 		<text name="tc_yardBales_kitNone" text="Nessuno: porta il tuo" />
 		<text name="tc_yardBales_fill_STRAW" text="paglia" />
 		<text name="tc_yardBales_fill_DRYGRASS_WINDROW" text="fieno" />
@@ -1914,6 +1914,7 @@
 		<text name="tc_baleSales_sectionPrice" text="Prezzo" />
 		<text name="tc_baleSales_sectionSeller" text="Venditore" />
 		<text name="tc_baleSales_available" text="In vendita" />
+		<text name="tc_baleSales_atOnce" text="Massimo per volta" />
 		<text name="tc_baleSales_shape" text="Forma" />
 		<text name="tc_baleSales_round" text="Rotonda" />
 		<text name="tc_baleSales_square" text="Quadrata" />
@@ -1927,10 +1928,21 @@
 		<text name="tc_baleSales_dialog_kit" text="Il sollevatore telescopico dell'agricoltore sarà lì per caricarle." />
 		<text name="tc_baleSales_dialog_noKit" text="Il sollevatore telescopico dell'agricoltore non è libero: porta il tuo." />
 		<text name="tc_baleSales_dialog_buy" text="Compra" />
+		<text name="tc_baleSales_chipRefuses" text="Non vende" />
+		<text name="tc_baleSales_cantBuy" text="Acquisto impossibile" />
+		<text name="tc_baleSales_reason_refuses" text="Questo agricoltore è in rotta con te" />
+		<text name="tc_baleSales_reason_busy" text="Ha un altro lavoro in corso" />
+		<text name="tc_baleSales_reason_funds" text="Non puoi permettertene nemmeno una" />
+		<text name="tc_baleSales_collectFrom" text="Ritiro" />
+		<text name="tc_baleSales_fromYard" text="Il suo cortile" />
+		<text name="tc_baleSales_fromField" text="Il bordo di un suo campo" />
+		<text name="tc_baleSales_dialog_field" text="Questo agricoltore non ha un cortile: le lascerà al bordo di un campo. Porta il tuo caricatore." />
+		<text name="tc_baleSales_problem_noField" text="Nessun campo di questo agricoltore è libero per metterci le balle. Riprova più tardi o compra da un altro." />
+		<text name="tc_baleSales_leftFieldBody" text="Le tue balle di %s sono ancora nel mio campo, ne restano %d, e mi intralciano. Vieni a ritirarle appena puoi. %s" />
 		<text name="tc_baleSales_problem_gone" text="Quelle balle non sono più in vendita." />
 		<text name="tc_baleSales_problem_count" text="Scegli quante balle comprare." />
 		<text name="tc_baleSales_problem_refuses" text="Questo agricoltore al momento non vuole trattare con te." />
-		<text name="tc_baleSales_problem_busy" text="C'è un altro lavoro in corso nel cortile di questo agricoltore. Riprova quando sarà finito." />
+		<text name="tc_baleSales_problem_busy" text="Questo agricoltore ha un altro lavoro in corso. Riprova quando sarà finito." />
 		<text name="tc_baleSales_problem_funds" text="Non puoi permettertene così tante." />
 		<text name="tc_baleSales_problem_noRoom" text="Non c'è posto per le balle nel cortile dell'agricoltore. Riprova più tardi o compra da un altro." />
 		<text name="tc_baleSales_problem_permission" text="Non hai il permesso di comprare per la tua fattoria." />
@@ -3076,7 +3088,8 @@
 		<text name="tc_supplies_columnBale" text="Balle" />
 		<text name="tc_supplies_columnAdvert" text="Annuncio" />
 		<text name="tc_supplies_emptyBales" text="Nessuna balla di paglia, fieno o insilato in fattoria" />
-		<text name="tc_supplies_viewBaleSales" text="In vendita" />
+		<text name="tc_supplies_yourBales" text="Le tue balle" />
+		<text name="tc_supplies_farmersBales" text="In vendita dagli agricoltori" />
 		<text name="tc_supplies_columnForSale" text="In vendita" />
 		<text name="tc_supplies_columnBalePrice" text="Prezzo l'una" />
 		<text name="tc_supplies_emptyBaleSales" text="Nessun agricoltore vende balle questo mese" />
@@ -3182,7 +3195,7 @@
 		<text name="tc_help_jobTypes_2_title" text="Raccolta e trasporto" />
 		<text name="tc_help_jobTypes_2" text="Il raccolto appartiene al cliente e deve raggiungere il punto vendita indicato nell'offerta (se la tua fattoria non può scaricare lì, o se si tratta solo di un elemento scenografico, il raccolto viene spostato al punto vendita più redditizio disponibile). Sono necessari due lavoratori, uno per la raccolta e uno per il trasporto, oppure puoi fare tutto da solo. Il raccolto non può essere scaricato in nessun altro luogo." />
 		<text name="tc_help_jobTypes_3_title" text="Balle" />
-		<text name="tc_help_jobTypes_3" text="I lavori di imballatura spettano solo a te, perché l'aiutante IA del gioco non sa imballare, ma uno dei tuoi dipendenti può guidare l'imballatrice con Courseplay. Imballare e consegnare significa imballare la paglia e portare le balle a un acquirente; solo tu puoi farlo. Consegnare la paglia significa raccogliere le balle già presenti sul campo e consegnarle. Queste balle contano solo per il lavoro corrispondente e solo l'acquirente le ritira: se ne rovesci una altrove, la lasci dove cade." />
+		<text name="tc_help_jobTypes_3" text="Gli operai possono svolgere i lavori di imballatura e le loro balle vengono portate via man mano che cadono. L'aiutante IA del gioco può usare anche la tua imballatrice: sulle tue andane, imposta la larghezza corrispondente nelle sue impostazioni. Per questo imballare i tuoi campi spetta solo a te. Imballare e consegnare significa imballare la paglia e portare le balle a un acquirente; solo tu puoi farlo. Consegnare la paglia significa raccogliere le balle già presenti sul campo e consegnarle. Queste balle contano solo per il lavoro corrispondente e solo l'acquirente le ritira: se ne rovesci una altrove, la lasci dove cade." />
 		<text name="tc_help_jobTypes_4_title" text="Altri lavori" />
 		<text name="tc_help_jobTypes_4" text="Alcuni lavori derivano da eventi casuali: ripulire un campo abbandonato o alberi caduti, arare un campo danneggiato da furti d'auto o aiutare un agricoltore. Questi lavori sono descritti in pagine dedicate." />
 		<text name="tc_help_jobTypes_5_title" text="Chi può farlo" />
@@ -3508,7 +3521,7 @@
 		<text name="tc_help_yardJobs_7_title" text="Vendita di animali" />
 		<text name="tc_help_yardJobs_7" text="Un agricoltore con animali nel cortile ne ha alcuni da vendere e nessuno che guidi. Il suo rimorchio bestiame attende carico nel cortile, o al bordo di uno dei suoi campi se non c'è spazio. Porta un trattore, vai dal commerciante di bestiame e fermati: gli animali scendono da soli. Poi riporta il rimorchio dove l'hai trovato e sgancialo. Sei pagato per il trasporto; il ricavato degli animali è suo. Se sono venduti ma il rimorchio non è tornato entro la scadenza, ricevi metà del compenso e perdi un po' di stima dell'agricoltore." />
 		<text name="tc_help_yardJobs_8_title" text="Comprare balle" />
-		<text name="tc_help_yardJobs_8" text="Ti mancano paglia, fieno o insilato? Guarda cosa avanza agli agricoltori nella vista In vendita della scheda Forniture. Costa meno del negozio e l'elenco cambia ogni mese: il fieno si trova soprattutto d'estate e la paglia dopo il raccolto. Un agricoltore che ti stima chiede un po' meno, e uno in rotta con te non ti vende nulla. Una volta pagate, le balle vengono messe in un'area segnata del suo cortile, da ritirare, con il suo sollevatore telescopico per caricarle se è libero. Ritirale entro la fine della giornata (o del giorno dopo, se compri dalle 14:00 in poi). Quelle che lasci restano tue, ma l'agricoltore non sarà contento." />
+		<text name="tc_help_yardJobs_8" text="Ti mancano paglia, fieno o insilato? Guarda cosa avanza agli agricoltori nella vista Balle della scheda Forniture. Costa meno del negozio e l'elenco cambia ogni mese: il fieno si trova soprattutto d'estate e la paglia dopo il raccolto. Un agricoltore che ti stima chiede un po' meno, e uno in rotta con te non ti vende nulla. Una volta pagate, le balle vengono messe in un'area segnata del suo cortile, da ritirare, con il suo sollevatore telescopico per caricarle se è libero. Un agricoltore senza cortile le lascia al bordo di un campo, quindi porta il tuo caricatore. Ritirale entro la fine della giornata (o del giorno dopo, se compri dalle 14:00 in poi). Quelle che lasci restano tue, ma l'agricoltore non sarà contento." />
 		<text name="tc_help_cat_show" text="Fiera agricola" />
 		<text name="tc_help_show_title" text="La fiera della contea" />
 		<text name="tc_help_show_1" text="Ogni anno, a fine estate dopo il raccolto, un agricoltore ospita la fiera della contea sulla propria proprietà: concorsi di bestiame su un campo erboso e una gara di aratura su stoppie sul terreno adiacente (dove i campi sono piccoli, su un altro campo vicino; la scheda &quot;Mostra&quot; ne indica il nome e ogni appezzamento è indicato sulla mappa il giorno stesso), tutto in un solo giorno. L'evento viene annunciato con due o tre mesi di anticipo nella Posta in arrivo, con un promemoria una settimana prima e un altro il giorno stesso. I cartelli vengono affissi nella zona un mese prima e il sito viene segnalato sulla mappa. Non si tengono mai un'asta e una fiera contemporaneamente." />

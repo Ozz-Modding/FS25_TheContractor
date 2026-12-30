@@ -1,8 +1,9 @@
--- Buy bales dialog (279): from the Supplies tab's For sale view, for the
--- highlighted farmer's bales. One MultiTextOption, how many (one up to all of
--- them, all picked first), with live lines for what they cost, what the
+-- Buy bales dialog (279): from the Supplies tab's Bales view, for the
+-- highlighted farmer's bales. One MultiTextOption, how many (one up to as
+-- many as can be put out at once, all picked first), with live lines for what they cost, what the
 -- shop's would, and how they're collected (whether the farmer's telehandler
--- will be there) or why they can't be bought. Buy sends TCBaleSalesEvent, and
+-- will be there, or that they'll be at a field's edge) or why they can't be
+-- bought. Buy sends TCBaleSalesEvent, and
 -- the server checks it all again, and whether the yard has room. The shape is
 -- TCBaleAdvertDialog's (233).
 
@@ -48,7 +49,7 @@ function TCBuyBalesDialog:onOpen()
     local tc = g_currentMission.TheContractor
     local lot = tc.BaleSales:getLot(self.lotId)
     local texts = {}
-    for count = 1, lot ~= nil and lot.baleCount or 1 do
+    for count = 1, lot ~= nil and TheContractorBaleSales.getMaxPurchase(lot) or 1 do
         table.insert(texts, string.format(g_i18n:getText("tc_baleAdvert_bales"), count))
     end
     self.baleCount = #texts
@@ -87,6 +88,9 @@ function TCBuyBalesDialog:refresh()
         return
     end
     local kitKey = TheContractorBaleSales.isKitFree(lot) and "tc_baleSales_dialog_kit" or "tc_baleSales_dialog_noKit"
+    if TheContractorBaleSales.isFieldLot(lot) then
+        kitKey = "tc_baleSales_dialog_field"
+    end
     self.statusText:setText(string.format(g_i18n:getText("tc_baleSales_dialog_collect"),
         TCCalendar.formatDay(TheContractorBaleSales.getDeadlineDay())) .. " " .. g_i18n:getText(kitKey))
 end

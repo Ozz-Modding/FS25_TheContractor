@@ -200,6 +200,11 @@ function TheContractorDrivers.onAISystemStartJob(aiSystem, superFunc, job, start
         if drivers:hasDriver(vehicle) then
             job.getPricePerMs = TheContractorDispatch.getNoWagePricePerMs
         end
+        -- 280: a baler on the player's own bale job follows its rows. Not
+        -- Courseplay's, which has its own courses.
+        if TCBalerAI ~= nil and not TCCourseplay.isCpJob(job) then
+            TCBalerAI.matchVehicle(vehicle)
+        end
     end
 
     return superFunc(aiSystem, job, startFarmId)

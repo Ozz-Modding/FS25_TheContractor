@@ -322,7 +322,7 @@ function MenuContractor:initialize()
             self:onClickWithdrawBaleAdvert()
         end
     }
-    -- 279: the For sale view: buy the highlighted farmer's bales
+    -- 279: the Bales view's lower table: buy the highlighted farmer's bales
     -- (TCBuyBalesDialog).
     self.btnBuyBales = {
         inputAction = InputAction.MENU_ACTIVATE,
@@ -877,12 +877,23 @@ function MenuContractor:initialize()
     self.suppliesView = "supplies"
     self.suppliesViews = {}
     self.suppliesRows = {}
+    -- 279: the Bales view's second table, farmers' bales for sale. One
+    -- highlight between the two: activeSupplyTable is the one that has it.
+    self.baleSaleRows = {}
+    self.activeSupplyTable = self.suppliesTable
     self.selectedSupplyKey = nil
     self.suppliesDetailRows = {}
     self.suppliesRefreshMs = 0
 
     self.suppliesTable:setDataSource(self)
     self.suppliesTable:setDelegate(self)
+    self.suppliesBaleTable:setDataSource(self)
+    self.suppliesBaleTable:setDelegate(self)
+    self.suppliesBaleSaleTable:setDataSource(self)
+    self.suppliesBaleSaleTable:setDelegate(self)
+    -- Down off the farm's bales goes to the farmers', and back up.
+    FocusManager:linkElements(self.suppliesBaleTable, FocusManager.BOTTOM, self.suppliesBaleSaleTable)
+    FocusManager:linkElements(self.suppliesBaleSaleTable, FocusManager.TOP, self.suppliesBaleTable)
     self.suppliesDetailTable:setDataSource(self)
     self.suppliesDetailTable:setDelegate(self)
 
@@ -1079,10 +1090,10 @@ function MenuContractor:getMenuButtonInfo()
             return buttons
         elseif row ~= nil and row.agreement ~= nil then
             return { self.btnBack, self.btnNextPage, self.btnPrevPage, self.btnCancelBaleSupply }
+        elseif row ~= nil and row.lot ~= nil then
+            self.btnBuyBales.disabled = row.problem ~= nil
+            return { self.btnBack, self.btnNextPage, self.btnPrevPage, self.btnBuyBales }
         end
-    elseif state == MenuContractor.SUB_CATEGORY.SUPPLIES and self:hasCompany() and self.suppliesView == "baleSales" and
-            self:getSelectedSupplyRow() ~= nil then
-        return { self.btnBack, self.btnNextPage, self.btnPrevPage, self.btnBuyBales }
     end
 
     if state == MenuContractor.SUB_CATEGORY.AUCTION and MenuContractor.getAuction() ~= nil then
@@ -4009,8 +4020,10 @@ function MenuContractor:getNumberOfItemsInSection(list, section)
         return #self.logbookVehicleRows
     elseif list == self.logbookDetailTable then
         return #self.logbookDetailRows
-    elseif list == self.suppliesTable then
+    elseif list == self.suppliesTable or list == self.suppliesBaleTable then
         return #self.suppliesRows
+    elseif list == self.suppliesBaleSaleTable then
+        return #self.baleSaleRows
     elseif list == self.suppliesDetailTable then
         return #self.suppliesDetailRows
     elseif list == self.workshopTable then
@@ -4067,6 +4080,12 @@ function MenuContractor:populateCellForItemInSection(list, section, index, cell)
         return
     elseif list == self.suppliesTable then
         self:populateSupplyCell(index, cell)
+        return
+    elseif list == self.suppliesBaleTable then
+        MenuContractor.populateBaleCell(self.suppliesRows[index], cell)
+        return
+    elseif list == self.suppliesBaleSaleTable then
+        MenuContractor.populateBaleCell(self.baleSaleRows[index], cell)
         return
     elseif list == self.suppliesDetailTable then
         self:populateSupplyDetailCell(index, cell)
@@ -4286,8 +4305,17 @@ function MenuContractor:onListSelectionChanged(list, section, index)
 
     -- Supplies (064): the list redraws the detail panel; the detail list
     -- is only there to scroll.
-    if list == self.suppliesTable then
-        local row = self.suppliesRows[index]
+    if list == self.suppliesTable or list == self.suppliesBaleTable or list == self.suppliesBaleSaleTable then
+        -- A reload or opening the page raises this for both of the Bales
+        -- view's tables: the other one only takes over once it has focus.
+        if list ~= self.activeSupplyTable then
+            if FocusManager:getFocusedElement() ~= list then
+                return
+            end
+            self:setActiveSupplyTable(list)
+        end
+        local rows = list == self.suppliesBaleSaleTable and self.baleSaleRows or self.suppliesRows
+        local row = rows[index]
         self.selectedSupplyKey = row ~= nil and row.key or nil
         self:updateSupplyDetails()
         self.suppliesButtonKey = nil
@@ -5465,8 +5493,8 @@ function MenuContractor:getJobDetailRows(job)
     -- whether the farmer's telehandler is there (none at a field's edge).
     if job.yardDelivery ~= nil then
         add(g_i18n:getText("tc_jobDetails_delivery"), TheContractorYardBales.getDeliveryText(job))
-        add(g_i18n:getText("tc_yardBales_kitLabel"), g_i18n:getText(
-            TheContractorYardBales.hasKit(job.yardDelivery) and "tc_yardBales_kitProvided" or "tc_yardBales_kitNone"))
+        add(g_i18n:getText("tc_yardBales_kitLabel"), MenuContractor.getFarmerKitText(
+            TheContractorYardBales.hasKit(job.yardDelivery), job:getCustomerName()))
     end
     -- 230: the job's own section: the farmer's bunker and what has to go in
     -- it, then (while it's worked) each stage: mown, in the bunker,
@@ -7329,8 +7357,8 @@ function MenuContractor:updateJobDetails()
     elseif TheContractorBaleSales.isCollectJob(job) then
         -- 279: bales to fetch have no crew, but maybe the farmer's telehandler.
         self.jobsLabelCrew:setText(g_i18n:getText("tc_yardBales_kitLabel"))
-        self.jobsDetailCrew:setText(g_i18n:getText(TheContractorYardBales.hasKit(job.yardDelivery) and
-            "tc_yardBales_kitProvided" or "tc_yardBales_kitNone"))
+        self.jobsDetailCrew:setText(MenuContractor.getFarmerKitText(
+            TheContractorYardBales.hasKit(job.yardDelivery), job:getCustomerName()))
     elseif job.state == TheContractorJob.STATE.ACCEPTED then
         self.jobsLabelCrew:setText(g_i18n:getText("tc_jobDetails_sectionCrew"))
         self.jobsDetailCrew:setText(self:getJobCrewText(job))
@@ -9649,9 +9677,8 @@ end
 -- The views on offer: the farm's supplies always, then ADS's consumables
 -- and spare parts each only if TCADSStock can read them.
 function MenuContractor:getSuppliesViews()
-    -- 233: and the farm's bales, to advertise.
-    -- 279: and farmers' bales, to buy.
-    local views = { "supplies", "bales", "baleSales" }
+    -- 233: and bales, the farm's to advertise and (279) farmers' to buy.
+    local views = { "supplies", "bales" }
     if TCADSStock.hasConsumables() then
         table.insert(views, "adsConsumables")
     end
@@ -9802,22 +9829,27 @@ function MenuContractor.getBaleSupplyChip(agreement)
     return g_i18n:getText("tc_baleSupply_chipAgreement"), "info"
 end
 
--- 279: a row for each farmer's bales the farm could buy.
+-- 279: a row for each farmer's bales for sale. problem is why the farm can't
+-- buy even one of them (TheContractorBaleSales.PROBLEM), or nil.
 local function buildBaleSaleRows(farmId)
     local rows = {}
     local sales = g_currentMission.TheContractor.BaleSales
     for _, lot in ipairs(sales:getLots(farmId)) do
         local person = g_currentMission.TheContractor.Farmers:getPerson(lot.farmerId)
         local fillTypeIndex = g_fillTypeManager:getFillTypeIndexByName(lot.fillTypeName)
+        local problem = sales:getBuyProblem(farmId, lot.id, 1)
+        local isRefused = problem == TheContractorBaleSales.PROBLEM.REFUSES
         table.insert(rows, {
             key = "lot:" .. lot.id,
             name = string.format(g_i18n:getText("tc_baleSupply_rowName"),
                 g_fillTypeManager:getFillTypeTitleByIndex(fillTypeIndex), person.name),
             amountText = string.format(g_i18n:getText("tc_baleAdvert_bales"), lot.baleCount),
-            chip = g_i18n:formatMoney(sales:getPricePerBale(farmId, lot), 0, true, true),
-            tone = "neutral",
+            chip = isRefused and g_i18n:getText("tc_baleSales_chipRefuses") or
+                g_i18n:formatMoney(sales:getPricePerBale(farmId, lot), 0, true, true),
+            tone = isRefused and "bad" or "neutral",
             lot = lot,
             personName = person.name,
+            problem = problem,
         })
     end
     return rows
@@ -9827,8 +9859,6 @@ function MenuContractor:buildSuppliesRows(farmId)
     local rows = {}
     if self.suppliesView == "bales" then
         return buildBaleRows(farmId)
-    elseif self.suppliesView == "baleSales" then
-        return buildBaleSaleRows(farmId)
     elseif self.suppliesView == "adsConsumables" then
         for _, item in ipairs(TCADSStock.getConsumableRows(farmId)) do
             table.insert(rows, buildADSConsumableRow(item))
@@ -9848,10 +9878,8 @@ end
 MenuContractor.SUPPLIES_VIEW_TEXTS = {
     supplies = { view = "tc_supplies_viewSupplies", name = "tc_supplies_columnSupply",
         amount = "tc_supplies_columnStock", level = "tc_supplies_columnLevel", empty = "tc_supplies_empty" },
-    bales = { view = "tc_supplies_viewBales", name = "tc_supplies_columnBale",
-        amount = "tc_supplies_columnStock", level = "tc_supplies_columnAdvert", empty = "tc_supplies_emptyBales" },
-    baleSales = { view = "tc_supplies_viewBaleSales", name = "tc_supplies_columnBale",
-        amount = "tc_supplies_columnForSale", level = "tc_supplies_columnBalePrice", empty = "tc_supplies_emptyBaleSales" },
+    -- Its two tables have their own columns, in the page's xml.
+    bales = { view = "tc_supplies_viewBales" },
     adsConsumables = { view = "tc_supplies_viewAdsConsumables", name = "tc_supplies_columnItem",
         amount = "tc_supplies_columnStock", level = "tc_supplies_columnLevel", empty = "tc_supplies_emptyAdsConsumables" },
     adsParts = { view = "tc_supplies_viewAdsParts", name = "tc_supplies_columnPart",
@@ -9876,52 +9904,99 @@ function MenuContractor:refreshSuppliesState(farmId)
     self.suppliesViewSelector:setTexts(viewTexts)
     self.suppliesViewSelector:setState(viewIndex)
 
-    local texts = MenuContractor.SUPPLIES_VIEW_TEXTS[self.suppliesView]
-    self.suppliesColumnName:setText(g_i18n:getText(texts.name))
-    self.suppliesColumnAmount:setText(g_i18n:getText(texts.amount))
-    self.suppliesColumnLevel:setText(g_i18n:getText(texts.level))
-    self.suppliesEmptyText:setText(g_i18n:getText(texts.empty))
+    -- The Bales view is two tables, the farm's own bales and farmers' for
+    -- sale (279); every other view is one.
+    local isBales = self.suppliesView == "bales"
+    if not isBales then
+        local texts = MenuContractor.SUPPLIES_VIEW_TEXTS[self.suppliesView]
+        self.suppliesColumnName:setText(g_i18n:getText(texts.name))
+        self.suppliesColumnAmount:setText(g_i18n:getText(texts.amount))
+        self.suppliesColumnLevel:setText(g_i18n:getText(texts.level))
+        self.suppliesEmptyText:setText(g_i18n:getText(texts.empty))
+    end
 
     -- reloadData re-raises the selection callback with the old index, which
     -- would overwrite the row that was highlighted if the list has moved.
     local wantedKey = self.selectedSupplyKey
     self.suppliesRows = self:buildSuppliesRows(farmId)
-    self.suppliesTable:reloadData()
+    self.baleSaleRows = isBales and buildBaleSaleRows(farmId) or {}
+    self.suppliesBalesContainer:setVisible(isBales)
+    self.suppliesListContainer:setVisible(not isBales and #self.suppliesRows > 0)
+    self.suppliesEmptyText:setVisible(not isBales and #self.suppliesRows == 0)
+    self.suppliesBaleEmptyText:setVisible(#self.suppliesRows == 0)
+    self.suppliesBaleSaleEmptyText:setVisible(#self.baleSaleRows == 0)
 
-    local hasItems = #self.suppliesRows > 0
-    self.suppliesListContainer:setVisible(hasItems)
-    self.suppliesEmptyText:setVisible(not hasItems)
+    local shown = isBales and {
+        { list = self.suppliesBaleTable, rows = self.suppliesRows },
+        { list = self.suppliesBaleSaleTable, rows = self.baleSaleRows },
+    } or { { list = self.suppliesTable, rows = self.suppliesRows } }
+    local activeTable = self.activeSupplyTable
+    for _, entry in ipairs(shown) do
+        entry.list:reloadData()
+    end
 
-    if hasItems then
-        local selectedIndex = 1
-        for i, row in ipairs(self.suppliesRows) do
-            if row.key == wantedKey then
-                selectedIndex = i
-            end
+    local selected, selectedIndex = MenuContractor.findSupplySelection(shown, wantedKey, activeTable)
+    local focused = FocusManager:getFocusedElement()
+    if selected ~= nil then
+        self:setActiveSupplyTable(selected.list)
+        if selected.list:getSelectedIndexInSection() ~= selectedIndex then
+            selected.list:setSelectedIndex(selectedIndex)
         end
-        if self.suppliesTable:getSelectedIndexInSection() ~= selectedIndex then
-            self.suppliesTable:setSelectedIndex(selectedIndex)
-        end
-        self.selectedSupplyKey = self.suppliesRows[selectedIndex].key
+        self.selectedSupplyKey = selected.rows[selectedIndex].key
     else
         self.selectedSupplyKey = nil
+    end
+    -- The table with focus has emptied (a farmer's last bales bought): over
+    -- to the other, or the view selector if there's nothing in either.
+    for _, entry in ipairs(shown) do
+        if entry.list == focused and #entry.rows == 0 then
+            FocusManager:setFocus(selected ~= nil and selected.list or self.suppliesViewSelector)
+        end
     end
 
     self:updateSupplyDetails()
     -- 233: the Bales view's buttons follow the highlighted row (and its
     -- advert), redrawn only when they change: the tab refreshes itself.
-    local hasButtons = self.suppliesView == "bales" or self.suppliesView == "baleSales"
-    local row = hasButtons and self:getSelectedSupplyRow() or nil
+    local row = isBales and self:getSelectedSupplyRow() or nil
     local buttonKey = ""
     if row ~= nil and row.bale ~= nil then
         buttonKey = row.key .. (row.bale.advert ~= nil and ":advert" or "")
     elseif row ~= nil and (row.agreement ~= nil or row.lot ~= nil) then
-        buttonKey = row.key
+        buttonKey = row.key .. (row.problem ~= nil and ":" .. row.problem or "")
     end
     if buttonKey ~= self.suppliesButtonKey then
         self.suppliesButtonKey = buttonKey
         self:setMenuButtonInfoDirty()
     end
+end
+
+-- Which of the shown tables ({ list, rows }) has the highlight, and its row:
+-- the wanted key's, else the first row of the table that had it, else of the
+-- first with any. Nil with nothing in any of them.
+function MenuContractor.findSupplySelection(shown, wantedKey, activeTable)
+    local fallback = nil
+    for _, entry in ipairs(shown) do
+        for i, row in ipairs(entry.rows) do
+            if row.key == wantedKey then
+                return entry, i
+            end
+        end
+        if #entry.rows > 0 and (fallback == nil or entry.list == activeTable) then
+            fallback = entry
+        end
+    end
+    return fallback, fallback ~= nil and 1 or nil
+end
+
+-- Only the active table shows its highlighted row, focused or not, so the
+-- Bales view never shows two. Left off the details goes back to it.
+function MenuContractor:setActiveSupplyTable(list)
+    self.activeSupplyTable = list
+    for _, other in ipairs({ self.suppliesTable, self.suppliesBaleTable, self.suppliesBaleSaleTable }) do
+        other.selectedWithoutFocus = other == list
+        other:applyElementSelection()
+    end
+    FocusManager:linkElements(self.suppliesDetailTable, FocusManager.LEFT, list)
 end
 
 function MenuContractor:onClickSuppliesView()
@@ -9931,12 +10006,24 @@ function MenuContractor:onClickSuppliesView()
 end
 
 function MenuContractor:getSelectedSupplyRow()
-    for _, row in ipairs(self.suppliesRows) do
-        if row.key == self.selectedSupplyKey then
-            return row
+    for _, rows in ipairs({ self.suppliesRows, self.baleSaleRows }) do
+        for _, row in ipairs(rows) do
+            if row.key == self.selectedSupplyKey then
+                return row
+            end
         end
     end
     return nil
+end
+
+-- A row in either of the Bales view's tables.
+function MenuContractor.populateBaleCell(row, cell)
+    if row == nil then
+        return
+    end
+    cell:getAttribute("name"):setText(row.name)
+    cell:getAttribute("amount"):setText(row.amountText)
+    setChip(cell:getAttribute("chip"), cell:getAttribute("chipText"), row.chip, row.tone)
 end
 
 function MenuContractor:populateSupplyCell(index, cell)
@@ -9952,6 +10039,9 @@ function MenuContractor:populateSupplyCell(index, cell)
     setChip(cell:getAttribute("chip"), cell:getAttribute("chipText"), row.ratio == nil and row.chip or nil, row.tone)
 end
 
+-- A detail row's value, in px: with a bar or chip after it, and without.
+MenuContractor.SUPPLIES_VALUE_WIDTHS = { beside = 250, alone = 460 }
+
 function MenuContractor:populateSupplyDetailCell(index, cell)
     local row = self.suppliesDetailRows[index]
     if row == nil then
@@ -9963,9 +10053,14 @@ function MenuContractor:populateSupplyDetailCell(index, cell)
     cell:getAttribute("section"):setText(row.section or "")
     cell:getAttribute("label"):setVisible(not isSection)
     cell:getAttribute("label"):setText(row.label or "")
+    local ratio = not isSection and row.ratio or nil
+    -- A value with no bar or chip after it has the rest of the row. Cells
+    -- are reused, so it's set every time.
+    local widths = MenuContractor.SUPPLIES_VALUE_WIDTHS
+    local valueWidth = (ratio ~= nil or row.chip ~= nil) and widths.beside or widths.alone
+    cell:getAttribute("value"):setSize(valueWidth * g_pixelSizeScaledX, nil)
     cell:getAttribute("value"):setVisible(not isSection)
     cell:getAttribute("value"):setText(row.value or "")
-    local ratio = not isSection and row.ratio or nil
     setBar(cell:getAttribute("barTrack"), cell:getAttribute("barFill"), ratio, row.isDanger)
     cell:getAttribute("percent"):setVisible(ratio ~= nil)
     cell:getAttribute("percent"):setText(ratio ~= nil and formatPercent(ratio) or "")
@@ -10171,6 +10266,23 @@ function MenuContractor:getBaleSupplyDetailRows(row)
     return rows
 end
 
+-- 124: whether the farmer's telehandler is there to use, for its detail row.
+function MenuContractor.getFarmerKitText(hasKit, personName)
+    if not hasKit then
+        return g_i18n:getText("tc_yardBales_kitNone")
+    end
+    return string.format(g_i18n:getText("tc_yardBales_kitProvided"),
+        personName or g_i18n:getText("tc_inbox_customerUnknown"))
+end
+
+-- 279: why the farm can't buy a farmer's bales, short enough for a detail row
+-- (by TheContractorBaleSales.PROBLEM).
+MenuContractor.BALE_SALE_REASONS = {
+    refuses = "tc_baleSales_reason_refuses",
+    busy = "tc_baleSales_reason_busy",
+    funds = "tc_baleSales_reason_funds",
+}
+
 -- 279: a farmer's bales for sale: what they are, who has them and what they
 -- cost beside the shop's.
 function MenuContractor:getBaleSaleDetailRows(row)
@@ -10181,8 +10293,17 @@ function MenuContractor:getBaleSaleDetailRows(row)
     local lot = row.lot
     local sales = g_currentMission.TheContractor.BaleSales
     local farmId = g_currentMission:getFarmId()
+    -- Why Buy bales is greyed out, first of all.
+    if row.problem ~= nil then
+        add.row(text("tc_baleSales_cantBuy"), text(MenuContractor.BALE_SALE_REASONS[row.problem] or
+            "tc_baleSales_problem_" .. row.problem))
+    end
     add.section("tc_baleSales_sectionBales")
     add.row(text("tc_baleSales_available"), row.amountText)
+    if TheContractorBaleSales.getMaxPurchase(lot) < lot.baleCount then
+        add.row(text("tc_baleSales_atOnce"), string.format(text("tc_baleAdvert_bales"),
+            TheContractorBaleSales.getMaxPurchase(lot)))
+    end
     add.row(text("tc_baleSales_shape"), text(lot.isRoundbale and "tc_baleSales_round" or "tc_baleSales_square"))
     add.row(text("tc_baleSales_size"), g_i18n:formatVolume(lot.baleSize, 0))
     add.section("tc_baleSales_sectionPrice")
@@ -10193,8 +10314,12 @@ function MenuContractor:getBaleSaleDetailRows(row)
     add.row(text("tc_baleSupply_farmer"), row.personName)
     local chipText, chipTone = g_currentMission.TheContractor.Relationships:getChip(farmId, lot.farmerId)
     add.row(text("tc_people_detailRelationship"), "", { chip = chipText, tone = chipTone })
-    add.row(text("tc_yardBales_kitLabel"), text(TheContractorBaleSales.isKitFree(lot) and "tc_yardBales_kitProvided" or
-        "tc_yardBales_kitNone"))
+    if row.problem ~= TheContractorBaleSales.PROBLEM.REFUSES then
+        add.row(text("tc_baleSales_collectFrom"), text(TheContractorBaleSales.isFieldLot(lot) and
+            "tc_baleSales_fromField" or "tc_baleSales_fromYard"))
+        add.row(text("tc_yardBales_kitLabel"), MenuContractor.getFarmerKitText(TheContractorBaleSales.isKitFree(lot),
+            row.personName))
+    end
     return rows
 end
 
@@ -10229,6 +10354,9 @@ function MenuContractor:updateSupplyDetails()
             chipText, chipTone = MenuContractor.getBaleSupplyChip(row.agreement)
         elseif row.lot ~= nil then
             rows = self:getBaleSaleDetailRows(row)
+            if row.problem == TheContractorBaleSales.PROBLEM.REFUSES then
+                chipText, chipTone = g_i18n:getText("tc_baleSales_chipRefuses"), "bad"
+            end
         elseif row.adsConsumable ~= nil then
             rows = self:getADSConsumableDetailRows(row.adsConsumable)
             if row.isDanger then
@@ -11347,7 +11475,7 @@ end
 -- request itself. The answer comes to TheContractorBaleSales.onAnswer.
 function MenuContractor:onClickBuyBales()
     local row = self:getSelectedSupplyRow()
-    if row == nil or row.lot == nil then
+    if row == nil or row.lot == nil or row.problem ~= nil then
         return
     end
     TCBuyBalesDialog.show(g_currentMission:getFarmId(), row.lot.id)

@@ -1821,7 +1821,7 @@
 		<text name="tc_yardBales_fieldAdvertBody" text="Jag såg din annons om balar av %s. Kan du köra ut ungefär %s av dem (%s) till fält %s? Lägg dem på marken i området jag markerar vid kanten (det syns på kartan när du tackar ja). Jag har ingen teleskoplastare där, så du behöver egen utrustning för att lasta av. Tack, %s" />
 		<text name="tc_yardBales_fieldLocation" text="%ss fält %s" />
 		<text name="tc_yardBales_kitLabel" text="Teleskoplastare" />
-		<text name="tc_yardBales_kitProvided" text="Bondens, bredvid området" />
+		<text name="tc_yardBales_kitProvided" text="%s ställer fram den åt dig" />
 		<text name="tc_yardBales_kitNone" text="Ingen: ta med egen" />
 		<text name="tc_yardBales_fill_STRAW" text="halm" />
 		<text name="tc_yardBales_fill_DRYGRASS_WINDROW" text="hö" />
@@ -1914,6 +1914,7 @@
 		<text name="tc_baleSales_sectionPrice" text="Pris" />
 		<text name="tc_baleSales_sectionSeller" text="Säljare" />
 		<text name="tc_baleSales_available" text="Till salu" />
+		<text name="tc_baleSales_atOnce" text="Högst åt gången" />
 		<text name="tc_baleSales_shape" text="Form" />
 		<text name="tc_baleSales_round" text="Rund" />
 		<text name="tc_baleSales_square" text="Fyrkantig" />
@@ -1927,10 +1928,21 @@
 		<text name="tc_baleSales_dialog_kit" text="Bondens teleskoplastare står där för att lasta dem." />
 		<text name="tc_baleSales_dialog_noKit" text="Bondens teleskoplastare är inte ledig, så ta med en egen." />
 		<text name="tc_baleSales_dialog_buy" text="Köp" />
+		<text name="tc_baleSales_chipRefuses" text="Säljer inte" />
+		<text name="tc_baleSales_cantBuy" text="Kan inte köpas" />
+		<text name="tc_baleSales_reason_refuses" text="Du är osams med bonden" />
+		<text name="tc_baleSales_reason_busy" text="Ett annat jobb är på gång" />
+		<text name="tc_baleSales_reason_funds" text="Du har inte råd med en enda" />
+		<text name="tc_baleSales_collectFrom" text="Hämtas" />
+		<text name="tc_baleSales_fromYard" text="Bondens gårdsplan" />
+		<text name="tc_baleSales_fromField" text="Kanten av ett av bondens fält" />
+		<text name="tc_baleSales_dialog_field" text="Bonden har ingen gårdsplan och lägger dem vid kanten av ett fält. Ta med en egen lastare." />
+		<text name="tc_baleSales_problem_noField" text="Inget av bondens fält är ledigt för balarna just nu. Försök igen senare eller köp av någon annan." />
+		<text name="tc_baleSales_leftFieldBody" text="Dina balar (%s) ligger kvar på mitt fält, det är %d stycken, och de är i vägen. Kom och hämta dem så snart du kan. %s" />
 		<text name="tc_baleSales_problem_gone" text="De balarna är inte längre till salu." />
 		<text name="tc_baleSales_problem_count" text="Välj hur många balar du vill köpa." />
 		<text name="tc_baleSales_problem_refuses" text="Den här bonden vill inte göra affärer med dig just nu." />
-		<text name="tc_baleSales_problem_busy" text="Ett annat jobb pågår på den här bondens gårdsplan. Försök igen när det är klart." />
+		<text name="tc_baleSales_problem_busy" text="Den här bonden har ett annat jobb på gång. Försök igen när det är klart." />
 		<text name="tc_baleSales_problem_funds" text="Du har inte råd med så många." />
 		<text name="tc_baleSales_problem_noRoom" text="Det finns inte plats för balarna på bondens gårdsplan. Försök igen senare eller köp av någon annan." />
 		<text name="tc_baleSales_problem_permission" text="Du har inte tillåtelse att köpa åt din gård." />
@@ -3076,7 +3088,8 @@
 		<text name="tc_supplies_columnBale" text="Balar" />
 		<text name="tc_supplies_columnAdvert" text="Annons" />
 		<text name="tc_supplies_emptyBales" text="Inga halm-, hö- eller ensilagebalar på gården" />
-		<text name="tc_supplies_viewBaleSales" text="Till salu" />
+		<text name="tc_supplies_yourBales" text="Dina balar" />
+		<text name="tc_supplies_farmersBales" text="Till salu hos bönder" />
 		<text name="tc_supplies_columnForSale" text="Till salu" />
 		<text name="tc_supplies_columnBalePrice" text="Pris per styck" />
 		<text name="tc_supplies_emptyBaleSales" text="Ingen bonde har balar till salu den här månaden" />
@@ -3182,7 +3195,7 @@
 		<text name="tc_help_jobTypes_2_title" text="Skörd och upptagning" />
 		<text name="tc_help_jobTypes_2" text="Grödan tillhör kunden och måste nå den försäljningspunkt som anges i erbjudandet (om din gård inte kan lossa där, eller om det bara är landskap, flyttas den till den bäst betalda du kan). Det krävs två arbetare, en som skördar och en som transporterar, eller så kan du göra allt själv. Grödan kan inte lossas någon annanstans än där." />
 		<text name="tc_help_jobTypes_3_title" text="Balar" />
-		<text name="tc_help_jobTypes_3" text="Balningsjobb är bara för dig, eftersom spelets AI-hjälpare inte kan bala, men någon i din personal kan köra balpressen med Courseplay. Bala och leverera innebär att bala halmen och ta balarna till en köpare; bara du kan göra det. Leverera halm innebär att samla in balar som redan finns på fältet och leverera dem. Dessa balar räknas bara mot sitt eget jobb, och bara köparen tar dem: tippa en någon annanstans och den lämnas där den landar." />
+		<text name="tc_help_jobTypes_3" text="Anställda kan ta balningsjobb, och deras balar tas bort när de släpps. Spelets AI-hjälpare kan också köra din egen balpress: ställ in bredden efter dina egna strängar i dess inställningar. Därför är balning på dina egna fält bara för dig. Bala och leverera innebär att bala halmen och ta balarna till en köpare; bara du kan göra det. Leverera halm innebär att samla in balar som redan finns på fältet och leverera dem. Dessa balar räknas bara mot sitt eget jobb, och bara köparen tar dem: tippa en någon annanstans och den lämnas där den landar." />
 		<text name="tc_help_jobTypes_4_title" text="Annat arbete" />
 		<text name="tc_help_jobTypes_4" text="Vissa jobb kommer från saker som händer: att röja nedfallna träd eller fallna träd, plöja ett fält som löpare har rivit upp, eller att hjälpa en bonde. Dessa tas upp på sina egna sidor." />
 		<text name="tc_help_jobTypes_5_title" text="Vem kan göra det" />
@@ -3508,7 +3521,7 @@
 		<text name="tc_help_yardJobs_7_title" text="Sälja djur" />
 		<text name="tc_help_yardJobs_7" text="En bonde med djur på gården har några att sälja och ingen som kan köra. Djurtransportvagnen väntar lastad på gården, eller vid kanten av ett av bondens fält om det inte finns plats. Ta med en traktor, kör den till djurhandlaren och stanna: djuren lastas av av sig själva. Kör sedan tillbaka vagnen dit du hittade den och koppla loss den. Du får betalt för transporten; pengarna för djuren är bondens. Är de sålda men vagnen inte tillbaka inom tidsfristen får du halva betalningen och sjunker lite i bondens aktning." />
 		<text name="tc_help_yardJobs_8_title" text="Köpa balar" />
-		<text name="tc_help_yardJobs_8" text="Ont om halm, hö eller ensilage? Se vad bönderna har över i vyn Till salu på fliken Förnödenheter. Det är billigare än butiken och listan ändras varje månad: hö är lättast att hitta på sommaren och halm efter skörden. En bonde som tycker om dig begär lite mindre, och en du är osams med säljer inte till dig. När du betalat ligger balarna i ett markerat område på gårdsplanen för dig att hämta, med bondens teleskoplastare att lasta med om den är ledig. Hämta dem före dagens slut (eller nästa dags, om du köper från 14:00). De du lämnar är fortfarande dina, men bonden blir inte glad." />
+		<text name="tc_help_yardJobs_8" text="Ont om halm, hö eller ensilage? Se vad bönderna har över i vyn Balar på fliken Förnödenheter. Det är billigare än butiken och listan ändras varje månad: hö är lättast att hitta på sommaren och halm efter skörden. En bonde som tycker om dig begär lite mindre, och en du är osams med säljer inte till dig. När du betalat ligger balarna i ett markerat område på gårdsplanen för dig att hämta, med bondens teleskoplastare att lasta med om den är ledig. En bonde utan gårdsplan lägger dem vid kanten av ett fält, så ta med en egen lastare. Hämta dem före dagens slut (eller nästa dags, om du köper från 14:00). De du lämnar är fortfarande dina, men bonden blir inte glad." />
 		<text name="tc_help_cat_show" text="Jordbruksmässa" />
 		<text name="tc_help_show_title" text="Länsmässan" />
 		<text name="tc_help_show_1" text="Varje år, på sensommaren efter skörden, anordnar en bonde länsmässan på sin mark: boskapsklasser på en gräsmatta och en plöjningstävling på stubb bredvid (där fälten är små, på en annan åker i närheten; fliken Visa namnger den, och varje tomt finns på kartan samma dag), allt på en och samma dag. Det tillkännages två eller tre månader i förväg i inkorgen, med en påminnelse en vecka innan och en annan samma dag. Skyltar sätts upp runt området en månad innan och platsen markeras på kartan. Det är aldrig en auktion och en utställning samtidigt." />

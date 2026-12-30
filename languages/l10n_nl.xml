@@ -1821,7 +1821,7 @@
 		<text name="tc_yardBales_fieldAdvertBody" text="Ik zag je advertentie voor balen %s. Kun je er zo'n %s (%s) naar perceel %s brengen? Leg ze op de grond in het gebied dat ik aan de rand voor je markeer (het komt op je kaart zodra je ja zegt). Ik heb daar geen verreiker, dus je hebt je eigen materieel nodig om ze te lossen. Bedankt, %s" />
 		<text name="tc_yardBales_fieldLocation" text="%s, perceel %s" />
 		<text name="tc_yardBales_kitLabel" text="Verreiker" />
-		<text name="tc_yardBales_kitProvided" text="Van de boer, naast het gebied" />
+		<text name="tc_yardBales_kitProvided" text="%s zet hem voor je klaar" />
 		<text name="tc_yardBales_kitNone" text="Geen: neem je eigen mee" />
 		<text name="tc_yardBales_fill_STRAW" text="stro" />
 		<text name="tc_yardBales_fill_DRYGRASS_WINDROW" text="hooi" />
@@ -1914,6 +1914,7 @@
 		<text name="tc_baleSales_sectionPrice" text="Prijs" />
 		<text name="tc_baleSales_sectionSeller" text="Verkoper" />
 		<text name="tc_baleSales_available" text="Te koop" />
+		<text name="tc_baleSales_atOnce" text="Maximaal per keer" />
 		<text name="tc_baleSales_shape" text="Vorm" />
 		<text name="tc_baleSales_round" text="Rond" />
 		<text name="tc_baleSales_square" text="Vierkant" />
@@ -1927,10 +1928,21 @@
 		<text name="tc_baleSales_dialog_kit" text="De verreiker van de boer staat klaar om ze te laden." />
 		<text name="tc_baleSales_dialog_noKit" text="De verreiker van de boer is niet vrij, dus neem je eigen mee." />
 		<text name="tc_baleSales_dialog_buy" text="Kopen" />
+		<text name="tc_baleSales_chipRefuses" text="Verkoopt niet" />
+		<text name="tc_baleSales_cantBuy" text="Niet te koop" />
+		<text name="tc_baleSales_reason_refuses" text="Je hebt ruzie met deze boer" />
+		<text name="tc_baleSales_reason_busy" text="Er loopt al een andere klus" />
+		<text name="tc_baleSales_reason_funds" text="Je kunt er niet één betalen" />
+		<text name="tc_baleSales_collectFrom" text="Ophalen bij" />
+		<text name="tc_baleSales_fromYard" text="Het erf van de boer" />
+		<text name="tc_baleSales_fromField" text="De rand van een van zijn percelen" />
+		<text name="tc_baleSales_dialog_field" text="Deze boer heeft geen erf en legt ze aan de rand van een perceel. Neem je eigen lader mee." />
+		<text name="tc_baleSales_problem_noField" text="Geen enkel perceel van deze boer is vrij voor de balen. Probeer het later, of koop bij iemand anders." />
+		<text name="tc_baleSales_leftFieldBody" text="Je balen (%s) liggen nog op mijn perceel, het zijn er %d, en ze liggen in de weg. Kom ze zo snel mogelijk ophalen. %s" />
 		<text name="tc_baleSales_problem_gone" text="Die balen zijn niet meer te koop." />
 		<text name="tc_baleSales_problem_count" text="Kies hoeveel balen je wilt kopen." />
 		<text name="tc_baleSales_problem_refuses" text="Deze boer wil op dit moment geen zaken met je doen." />
-		<text name="tc_baleSales_problem_busy" text="Er loopt al een andere klus op het erf van deze boer. Probeer het daarna opnieuw." />
+		<text name="tc_baleSales_problem_busy" text="Bij deze boer loopt al een andere klus. Probeer het daarna opnieuw." />
 		<text name="tc_baleSales_problem_funds" text="Zoveel kun je niet betalen." />
 		<text name="tc_baleSales_problem_noRoom" text="Er is geen plek voor de balen op het erf van de boer. Probeer het later, of koop bij iemand anders." />
 		<text name="tc_baleSales_problem_permission" text="Je hebt geen toestemming om voor je boerderij te kopen." />
@@ -3076,7 +3088,8 @@
 		<text name="tc_supplies_columnBale" text="Balen" />
 		<text name="tc_supplies_columnAdvert" text="Advertentie" />
 		<text name="tc_supplies_emptyBales" text="Geen stro-, hooi- of kuilbalen op de boerderij" />
-		<text name="tc_supplies_viewBaleSales" text="Te koop" />
+		<text name="tc_supplies_yourBales" text="Jouw balen" />
+		<text name="tc_supplies_farmersBales" text="Te koop bij boeren" />
 		<text name="tc_supplies_columnForSale" text="Te koop" />
 		<text name="tc_supplies_columnBalePrice" text="Prijs per stuk" />
 		<text name="tc_supplies_emptyBaleSales" text="Geen enkele boer heeft deze maand balen te koop" />
@@ -3182,7 +3195,7 @@
 		<text name="tc_help_jobTypes_2_title" text="Oogsten en vervoeren" />
 		<text name="tc_help_jobTypes_2" text="De oogst behoort toe aan de klant en moet het in de aanbieding genoemde verkooppunt bereiken (als uw boerderij daar niet kan lossen, of als het alleen voor de sier is, wordt de oogst naar het best betalende verkooppunt gebracht). Er zijn twee werknemers nodig, één voor de oogst en één voor het transport, of u kunt alles zelf doen. De oogst kan nergens anders dan daar worden gelost." />
 		<text name="tc_help_jobTypes_3_title" text="Balen" />
-		<text name="tc_help_jobTypes_3" text="Persklussen zijn alleen voor jou, omdat de AI-helper van het spel geen balen kan persen, maar een van je werknemers kan de balenpers met Courseplay rijden. Balen en leveren betekent het stro persen en de balen naar een koper brengen; alleen jij kunt dat doen. Stro leveren betekent balen die al op het veld liggen verzamelen en leveren. Die balen tellen alleen mee voor hun eigen taak, en alleen de koper neemt ze mee: stort er eentje ergens anders en die blijft liggen waar hij terechtkomt." />
+		<text name="tc_help_jobTypes_3" text="Werknemers kunnen persklussen doen, en hun balen worden weggehaald zodra ze vallen. De AI-helper van het spel kan ook met je eigen balenpers werken: stel bij je eigen zwaden de juiste breedte in bij de instellingen. Daarom is persen op je eigen velden alleen iets voor jou. Balen en leveren betekent het stro persen en de balen naar een koper brengen; alleen jij kunt dat doen. Stro leveren betekent balen die al op het veld liggen verzamelen en leveren. Die balen tellen alleen mee voor hun eigen taak, en alleen de koper neemt ze mee: stort er eentje ergens anders en die blijft liggen waar hij terechtkomt." />
 		<text name="tc_help_jobTypes_4_title" text="Overig werk" />
 		<text name="tc_help_jobTypes_4" text="Sommige klussen ontstaan door onverwachte gebeurtenissen: het opruimen van illegaal gestort afval of omgevallen bomen, het omploegen van een veld dat door joyriders is vernield, of het helpen van een boer. Deze worden op aparte pagina's behandeld." />
 		<text name="tc_help_jobTypes_5_title" text="Wie kan het doen" />
@@ -3508,7 +3521,7 @@
 		<text name="tc_help_yardJobs_7_title" text="Dieren verkopen" />
 		<text name="tc_help_yardJobs_7" text="Een boer met dieren op het erf wil er een paar verkopen en heeft niemand om te rijden. Zijn veetrailer staat geladen op het erf, of aan de rand van een van zijn velden als er geen plaats is. Neem een tractor mee, rijd naar de veehandelaar en stop: de dieren worden vanzelf uitgeladen. Breng de trailer daarna terug naar waar je hem vond en koppel hem af. Je krijgt betaald voor het transport; het geld voor de dieren is voor de boer. Zijn ze verkocht maar is de trailer niet op tijd terug, dan krijg je de helft en daal je wat in de achting van de boer." />
 		<text name="tc_help_yardJobs_8_title" text="Balen kopen" />
-		<text name="tc_help_yardJobs_8" text="Tekort aan stro, hooi of kuilvoer? Bekijk wat boeren over hebben in de weergave Te koop van het tabblad Voorraden. Het is goedkoper dan de winkel en de lijst verandert elke maand: hooi vind je vooral in de zomer en stro na de oogst. Een boer die je graag mag vraagt iets minder, en een boer met wie je ruzie hebt verkoopt je niets. Na betaling liggen de balen in een gemarkeerd vak op zijn erf voor je klaar, met de verreiker erbij om te laden als die vrij is. Haal ze op vóór het einde van de dag (of van de volgende dag, als je vanaf 14:00 koopt). Wat je laat liggen blijft van jou, maar de boer zal er niet blij mee zijn." />
+		<text name="tc_help_yardJobs_8" text="Tekort aan stro, hooi of kuilvoer? Bekijk wat boeren over hebben in de weergave Balen van het tabblad Voorraden. Het is goedkoper dan de winkel en de lijst verandert elke maand: hooi vind je vooral in de zomer en stro na de oogst. Een boer die je graag mag vraagt iets minder, en een boer met wie je ruzie hebt verkoopt je niets. Na betaling liggen de balen in een gemarkeerd vak op zijn erf voor je klaar, met de verreiker erbij om te laden als die vrij is. Een boer zonder erf legt ze aan de rand van een perceel, dus neem daar je eigen lader mee naartoe. Haal ze op vóór het einde van de dag (of van de volgende dag, als je vanaf 14:00 koopt). Wat je laat liggen blijft van jou, maar de boer zal er niet blij mee zijn." />
 		<text name="tc_help_cat_show" text="Landbouwshow" />
 		<text name="tc_help_show_title" text="De provinciale show" />
 		<text name="tc_help_show_1" text="Elk jaar, in de nazomer na de oogst, organiseert een boer de provinciale show op zijn land: veeklassen op een grasveld en een ploegwedstrijd op stoppels ernaast (waar de velden klein zijn, op een ander veld in de buurt; het tabblad Show geeft de naam aan en elk perceel staat op de dag zelf op de kaart), allemaal op één dag. Het wordt twee of drie maanden van tevoren aangekondigd in de inbox, met een herinnering een week van tevoren en nog een op de dag zelf. Een maand van tevoren worden er borden in de omgeving geplaatst en de locatie wordt op de kaart gemarkeerd. Er is nooit tegelijkertijd een veiling en een show." />

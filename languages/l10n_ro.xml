@@ -1821,7 +1821,7 @@
 		<text name="tc_yardBales_fieldAdvertBody" text="Am văzut anunțul tău pentru baloți de %s. Ai putea duce vreo %s dintre ei (%s) la câmpul %s? Pune-i pe jos în zona pe care ți-o marchez la marginea lui (apare pe hartă după ce accepți). Nu am încărcător telescopic acolo, așa că vei avea nevoie de utilajele tale pentru descărcare. Mulțumesc, %s" />
 		<text name="tc_yardBales_fieldLocation" text="%s, câmpul %s" />
 		<text name="tc_yardBales_kitLabel" text="Încărcător telescopic" />
-		<text name="tc_yardBales_kitProvided" text="Al fermierului, lângă zonă" />
+		<text name="tc_yardBales_kitProvided" text="%s îl va lăsa afară ca să-l folosești" />
 		<text name="tc_yardBales_kitNone" text="Niciunul: adu-l pe al tău" />
 		<text name="tc_yardBales_fill_STRAW" text="paie" />
 		<text name="tc_yardBales_fill_DRYGRASS_WINDROW" text="fân" />
@@ -1914,6 +1914,7 @@
 		<text name="tc_baleSales_sectionPrice" text="Preț" />
 		<text name="tc_baleSales_sectionSeller" text="Vânzător" />
 		<text name="tc_baleSales_available" text="De vânzare" />
+		<text name="tc_baleSales_atOnce" text="Maximum odată" />
 		<text name="tc_baleSales_shape" text="Formă" />
 		<text name="tc_baleSales_round" text="Rotund" />
 		<text name="tc_baleSales_square" text="Pătrat" />
@@ -1927,10 +1928,21 @@
 		<text name="tc_baleSales_dialog_kit" text="Încărcătorul telescopic al fermierului va fi acolo pentru încărcare." />
 		<text name="tc_baleSales_dialog_noKit" text="Încărcătorul telescopic al fermierului nu e liber, așa că adu-l pe al tău." />
 		<text name="tc_baleSales_dialog_buy" text="Cumpără" />
+		<text name="tc_baleSales_chipRefuses" text="Nu vinde" />
+		<text name="tc_baleSales_cantBuy" text="Nu poți cumpăra" />
+		<text name="tc_baleSales_reason_refuses" text="Fermierul e certat cu tine" />
+		<text name="tc_baleSales_reason_busy" text="Are altă lucrare în desfășurare" />
+		<text name="tc_baleSales_reason_funds" text="Nu îți permiți niciunul" />
+		<text name="tc_baleSales_collectFrom" text="Ridicare din" />
+		<text name="tc_baleSales_fromYard" text="Curtea fermierului" />
+		<text name="tc_baleSales_fromField" text="Marginea unui câmp al lui" />
+		<text name="tc_baleSales_dialog_field" text="Fermierul nu are curte, așa că îi lasă la marginea unui câmp. Adu încărcătorul tău." />
+		<text name="tc_baleSales_problem_noField" text="Niciun câmp al fermierului nu e liber pentru baloți. Încearcă mai târziu sau cumpără de la altcineva." />
+		<text name="tc_baleSales_leftFieldBody" text="Baloții tăi de %s sunt încă pe câmpul meu, au rămas %d, și mă încurcă. Te rog să vii după ei cât mai repede. %s" />
 		<text name="tc_baleSales_problem_gone" text="Baloții aceștia nu mai sunt de vânzare." />
 		<text name="tc_baleSales_problem_count" text="Alege câți baloți cumperi." />
 		<text name="tc_baleSales_problem_refuses" text="Acest fermier nu vrea să facă afaceri cu tine acum." />
-		<text name="tc_baleSales_problem_busy" text="În curtea acestui fermier e în desfășurare altă lucrare. Încearcă din nou după ce se termină." />
+		<text name="tc_baleSales_problem_busy" text="Acest fermier are altă lucrare în desfășurare. Încearcă din nou după ce se termină." />
 		<text name="tc_baleSales_problem_funds" text="Nu îți permiți atât de mulți." />
 		<text name="tc_baleSales_problem_noRoom" text="Nu e loc pentru baloți în curtea fermierului. Încearcă mai târziu sau cumpără de la altcineva." />
 		<text name="tc_baleSales_problem_permission" text="Nu ai permisiunea să cumperi pentru ferma ta." />
@@ -3076,7 +3088,8 @@
 		<text name="tc_supplies_columnBale" text="Baloți" />
 		<text name="tc_supplies_columnAdvert" text="Anunț" />
 		<text name="tc_supplies_emptyBales" text="Niciun balot de paie, fân sau siloz la fermă" />
-		<text name="tc_supplies_viewBaleSales" text="De vânzare" />
+		<text name="tc_supplies_yourBales" text="Baloții tăi" />
+		<text name="tc_supplies_farmersBales" text="De vânzare de la fermieri" />
 		<text name="tc_supplies_columnForSale" text="De vânzare" />
 		<text name="tc_supplies_columnBalePrice" text="Preț pe bucată" />
 		<text name="tc_supplies_emptyBaleSales" text="Niciun fermier nu vinde baloți luna aceasta" />
@@ -3182,7 +3195,7 @@
 		<text name="tc_help_jobTypes_2_title" text="Recoltare și transport" />
 		<text name="tc_help_jobTypes_2" text="Recolta aparține clientului și trebuie să ajungă la punctul de vânzare menționat în ofertă (dacă ferma ta nu poate descărca acolo sau este doar un decor, se mută la cea mai bine plătită). Este nevoie de doi muncitori, unul la recoltare și unul la transport, sau poți face totul singur. Recolta nu poate fi descărcată în altă parte decât acolo." />
 		<text name="tc_help_jobTypes_3_title" text="Baloturi" />
-		<text name="tc_help_jobTypes_3" text="Lucrările de balotat sunt doar pentru tine, deoarece ajutorul AI al jocului nu poate balota, dar unul dintre angajații tăi poate conduce presa cu Courseplay. A balota și livra paiele înseamnă a balota paiele și a le duce la un cumpărător; numai tu poți face asta. A livra paiele înseamnă a colecta baloții deja aflați pe câmp și a-i livra. Acei baloți contează doar pentru propria lor sarcină și numai cumpărătorul îi ia: lasă unul în altă parte și rămâne acolo unde aterizează." />
+		<text name="tc_help_jobTypes_3" text="Muncitorii pot face lucrări de balotat, iar baloții lor sunt luați pe măsură ce cad. Ajutorul AI al jocului poate lucra și cu presa ta: pe brazdele tale, potrivește lățimea în setările lui, de aceea balotarea propriilor câmpuri îți revine doar ție. A balota și livra paiele înseamnă a balota paiele și a le duce la un cumpărător; numai tu poți face asta. A livra paiele înseamnă a colecta baloții deja aflați pe câmp și a-i livra. Acei baloți contează doar pentru propria lor sarcină și numai cumpărătorul îi ia: lasă unul în altă parte și rămâne acolo unde aterizează." />
 		<text name="tc_help_jobTypes_4_title" text="Alte munci" />
 		<text name="tc_help_jobTypes_4" text="Unele locuri de muncă provin din lucruri care se întâmplă: curățarea deșeurilor ilegale sau a copacilor căzuți, arat un câmp rupt de mașinile de plimbare sau ajutorarea unui fermier. Acestea sunt prezentate în pagini separate." />
 		<text name="tc_help_jobTypes_5_title" text="Cine poate face asta" />
@@ -3508,7 +3521,7 @@
 		<text name="tc_help_yardJobs_7_title" text="Vânzarea animalelor" />
 		<text name="tc_help_yardJobs_7" text="Un fermier cu animale în curte are câteva de vândut și pe nimeni care să conducă. Remorca lui pentru animale așteaptă încărcată în curte sau, dacă nu e loc, la marginea unuia dintre câmpurile lui. Adu un tractor, du-o la negustorul de animale și oprește-te: animalele se descarcă singure. Apoi du remorca înapoi unde ai găsit-o și decupleaz-o. Ești plătit pentru transport; banii pe animale sunt ai lui. Dacă sunt vândute, dar remorca nu e înapoi până la termen, primești jumătate din plată și scazi puțin în ochii fermierului." />
 		<text name="tc_help_yardJobs_8_title" text="Cumpărarea baloților" />
-		<text name="tc_help_yardJobs_8" text="Îți lipsesc paiele, fânul sau silozul? Vezi ce le prisosește fermierilor în vizualizarea De vânzare din fila Provizii. E mai ieftin decât la magazin, iar lista se schimbă lunar: fânul se găsește cel mai ușor vara, iar paiele după recoltă. Un fermier care te apreciază cere ceva mai puțin, iar unul certat cu tine nu îți vinde. După ce plătești, baloții te așteaptă într-o zonă marcată din curte, cu încărcătorul telescopic al fermierului pentru încărcare, dacă e liber. Ridică-i până la sfârșitul zilei (sau al zilei următoare, dacă cumperi de la 14:00). Ce lași rămâne al tău, dar fermierul nu va fi încântat." />
+		<text name="tc_help_yardJobs_8" text="Îți lipsesc paiele, fânul sau silozul? Vezi ce le prisosește fermierilor în vizualizarea Baloți din fila Provizii. E mai ieftin decât la magazin, iar lista se schimbă lunar: fânul se găsește cel mai ușor vara, iar paiele după recoltă. Un fermier care te apreciază cere ceva mai puțin, iar unul certat cu tine nu îți vinde. După ce plătești, baloții te așteaptă într-o zonă marcată din curte, cu încărcătorul telescopic al fermierului pentru încărcare, dacă e liber. Un fermier fără curte îi lasă la marginea unui câmp, așa că adu încărcătorul tău. Ridică-i până la sfârșitul zilei (sau al zilei următoare, dacă cumperi de la 14:00). Ce lași rămâne al tău, dar fermierul nu va fi încântat." />
 		<text name="tc_help_cat_show" text="Târg agricol" />
 		<text name="tc_help_show_title" text="Târgul județean" />
 		<text name="tc_help_show_1" text="În fiecare an, la sfârșitul verii, după recoltare, un fermier găzduiește târgul județean pe terenul său: cursuri de creștere a animalelor pe un teren de expoziție cu iarbă și un concurs de arat pe miriște alături (unde câmpurile sunt mici, pe un alt câmp din apropiere; fila „Expoziție” îl denumește și fiecare parcelă este pe hartă în ziua respectivă), toate într-o singură zi. Se anunță cu două sau trei luni înainte în Inbox, cu o reamintire cu o săptămână înainte și alta în ziua respectivă. Semne se pun în jurul zonei cu o lună înainte, iar amplasamentul este marcat pe hartă. Nu există niciodată o licitație și un târg în același timp." />

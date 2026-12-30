@@ -384,7 +384,9 @@ local function updateYardBales(tc)
 end
 
 local SHOP = {
-    { fillTypeName = "STRAW", liters = 9000, price = 1476, bale = "square.xml" },
+    { fillTypeName = "STRAW", liters = 9000, price = 1476, bale = "strawRound.xml" },
+    -- Square, so never sold by a farmer.
+    { fillTypeName = "SILAGE", liters = 5000, price = 9000, bale = "square.xml", isWrapped = true },
     { fillTypeName = "DRYGRASS_WINDROW", liters = 4500, price = 864, bale = "round.xml" },
     { fillTypeName = "SILAGE", liters = 3500, price = 2094, bale = "round.xml", isWrapped = true },
 }
@@ -413,11 +415,13 @@ local function setupSales()
     loadXMLFile = function(_, filename) return xmls[filename] end
     delete = function() end
     g_storeManager.getItems = function() return storeItems end
+    tc.Yards.getYardUses = function() return { takes = {}, makes = {}, husbandryCount = 0 } end
     TheContractorYardBales.shopBales = nil
 
     world.baleTypes = {
         { xml = "square.xml", isRound = false, width = 1.2, height = 0.9, length = 1.8 },
         { xml = "round.xml", isRound = true, width = 1.2, diameter = 1.25 },
+        { xml = "strawRound.xml", isRound = true, width = 1.2, diameter = 1.25 },
     }
     g_baleManager = {
         getBaleTypeIndexByXMLFilename = function(_, xml)
@@ -442,6 +446,7 @@ local function setupSales()
         function bale:setFillLevel(level) self.fillLevel = level end
         function bale:setVariationId() end
         function bale:setWrappingState(state) self.wrapped = state end
+        function bale:setColor(r, g, b) self.color = { r, g, b } end
         function bale:register() world.items[self.uniqueId] = { item = self } end
         return bale
     end
@@ -512,52 +517,140 @@ test("the shop's bales are read with what they put down", function()
     assertTrue(not B().getBaleModels("STRAW")[1].isWrapped)
 end)
 
-test("the month's lots: one a farmer with a yard, in range, and changed only once a month", function()
-    local world, tc, sales = setupSales()
+-- Farmers 4 to 12 with a yard, and 13 with neither a yard nor a field.
+local function addFarmers(tc)
     for id = 5, 12 do
         tc.Farmers.people[id] = { id = id, name = "Farmer " .. id, farmlandIds = { 4 }, yardFarmlandId = 50, machines = {} }
     end
-    tc.Farmers.people[13] = { id = 13, name = "No yard", farmlandIds = { 4 }, machines = {} }
+    tc.Farmers.people[13] = { id = 13, name = "No land", farmlandIds = {}, machines = {} }
     tc.Farmers.isSetUp = true
+end
+
+local function getTotals(sales)
+    local totals = { STRAW = 0, DRYGRASS_WINDROW = 0, SILAGE = 0 }
+    for _, lot in pairs(sales.lots) do
+        totals[lot.fillTypeName] = totals[lot.fillTypeName] + lot.baleCount
+    end
+    return totals
+end
+
+test("the stock: one lot of a kind a farmer with a yard, never over what they keep, changed once a month", function()
+    local world, tc, sales = setupSales()
+    addFarmers(tc)
     sales:update(B().CHECK_MS)
     assertEquals(sales.stockedPeriodIndex, 6)
-    local seen, count = {}, 0
+    local seen, farmers = {}, {}
     for _, lot in pairs(sales.lots) do
-        assertTrue(not seen[lot.farmerId], "one each")
-        seen[lot.farmerId] = true
-        count = count + 1
-        assertTrue(lot.farmerId ~= 13)
-        assertTrue(lot.baleCount >= B().MIN_BALES and lot.baleCount <= B().MAX_BALES[lot.fillTypeName])
+        local key = lot.farmerId .. lot.fillTypeName
+        assertTrue(not seen[key], "one of each")
+        seen[key], farmers[lot.farmerId] = true, true
+        assertTrue(lot.baleCount >= 1 and lot.baleCount <= B().MAX_STOCK)
     end
-    assertTrue(count >= B().MIN_LOTS and count <= B().MAX_LOTS)
-    local nextId = sales.nextLotId
+    for id = 4, 12 do
+        assertTrue(farmers[id], "everyone with a yard has some in August")
+    end
+    assertTrue(not farmers[13])
+    local before = getTotals(sales)
     sales:update(B().CHECK_MS)
-    assertEquals(sales.nextLotId, nextId, "the same month")
+    assertEquals(getTotals(sales).STRAW, before.STRAW, "the same month")
     sales:refreshLots(math.random, true, "SILAGE")
-    for _, lot in pairs(sales.lots) do
-        assertEquals(lot.fillTypeName, "SILAGE")
+    assertEquals(getTotals(sales).SILAGE, 9 * B().MAX_STOCK)
+end)
+
+test("a new month: the same lots go on, with some used and some made by the season", function()
+    local world, tc, sales = setupSales()
+    local lot = world:addLot("DRYGRASS_WINDROW", 10)
+    local half = function() return 0.5 end
+    sales.stockedPeriodIndex, world.periodIndex = 12, 13
+    sales:refreshLots(half)
+    assertEquals(sales.lots[lot.id], lot)
+    -- 10 less 6% (a yard with no animals), and none made in March.
+    assertEquals(lot.baleCount, 9)
+    assertEquals(B().getNextStock("DRYGRASS_WINDROW", 10, 5, 0.1, half), 59, "July's cut")
+    assertEquals(B().getNextStock("DRYGRASS_WINDROW", 70, 5, 0.1, half), B().MAX_STOCK)
+    -- Two months slept through count as two.
+    lot.baleCount, world.periodIndex = 50, 15
+    sales:refreshLots(half)
+    local share = B().getUseShare(tc.Farmers.people[4], "DRYGRASS_WINDROW")
+    assertEquals(lot.baleCount, B().getNextStock("DRYGRASS_WINDROW",
+        B().getNextStock("DRYGRASS_WINDROW", 50, 14, share, half), 15, share, half))
+end)
+
+test("what's used: more of the silage, and less by a farmer with a yard and no animals", function()
+    local _, tc = setupSales()
+    local farmer = tc.Farmers.people[4]
+    local light = B().getUseShare(farmer, "SILAGE")
+    assertNear(light, B().USE_SHARE.SILAGE * B().LIGHT_USE, 0.0001)
+    assertTrue(light > B().getUseShare(farmer, "STRAW"))
+    tc.Yards.getYardUses = function(_, farmlandId) return { husbandryCount = farmlandId == 50 and 1 or 0 } end
+    assertEquals(B().getUseShare(farmer, "SILAGE"), B().USE_SHARE.SILAGE)
+    -- On their other land.
+    tc.Yards.getYardUses = function(_, farmlandId) return { husbandryCount = farmlandId == 4 and 1 or 0 } end
+    assertEquals(B().getUseShare(farmer, "SILAGE"), B().USE_SHARE.SILAGE)
+    tc.Yards.getYardUses = function() return { husbandryCount = 0 } end
+    farmer.yardFarmlandId = nil
+    assertEquals(B().getUseShare(farmer, "SILAGE"), B().USE_SHARE.SILAGE)
+end)
+
+test("more than the area takes: bought in more than one go", function()
+    local world, tc, sales = setupSales()
+    sales:refreshLots(math.random, true, "STRAW")
+    local lot = nil
+    for _, candidate in pairs(sales.lots) do
+        lot = candidate.fillTypeName == "STRAW" and candidate or lot
     end
+    assertEquals(lot.baleCount, B().MAX_STOCK)
+    local most = B().getMaxPurchase(lot)
+    assertTrue(most < lot.baleCount)
+    assertEquals(sales:requestBuy(1, lot.id, most + 1), B().PROBLEM.COUNT)
+    local _, collection = sales:requestBuy(1, lot.id, most)
+    assertEquals(#collection.baleIds, most)
+    assertEquals(lot.baleCount, B().MAX_STOCK - most)
 end)
 
-test("the season: fewer lots at the end of winter than in summer", function()
-    local world = setupSales()
-    world.periodIndex = 6
-    local summer = B().getMaxLots()
-    world.periodIndex = 12 + 2
-    assertTrue(B().getMaxLots() < summer)
+test("the season: far more hay in July and straw in August than in early spring", function()
+    local world, tc, sales = setupSales()
+    addFarmers(tc)
+    local function stockIn(period)
+        world.periodIndex = 12 + period
+        sales:refreshLots(math.random, true)
+        return getTotals(sales)
+    end
+    local spring = stockIn(2)
+    assertTrue(stockIn(5).DRYGRASS_WINDROW > spring.DRYGRASS_WINDROW * 1.2)
+    assertTrue(stockIn(6).STRAW > spring.STRAW * 1.2)
 end)
 
-test("nothing's offered without a shop price, or by a farmer who's fallen out with the farm", function()
+test("everything's listed: a farmer who's fallen out with the farm too, who won't sell to it", function()
     local world, tc, sales = setupSales()
     local lot = world:addLot("STRAW", 10)
-    assertEquals(#sales:getLots(1), 1)
     tc.Relationships:applyScore(1, 4, -60)
-    assertEquals(#sales:getLots(1), 0)
-    assertEquals(#sales:getLots(2), 1, "another farm still can")
+    assertEquals(#sales:getLots(1), 1)
+    assertEquals(sales:getBuyProblem(1, lot.id, 1), B().PROBLEM.REFUSES)
+    assertEquals(sales:getBuyProblem(2, lot.id, 1), nil, "another farm still can")
     tc.Relationships:applyScore(1, 4, 0)
     TheContractorYardBales.shopBales = {}
     assertEquals(sales:getPricePerLiter(1, lot), nil)
-    assertEquals(#sales:getLots(1), 0)
+    assertEquals(#sales:getLots(1), 0, "nothing without a shop price")
+end)
+
+test("a save from before every farmer kept stock gets a new list", function()
+    local world, tc, sales = setupSales()
+    addFarmers(tc)
+    world:addLot("STRAW", 12)
+    sales.stockedPeriodIndex = 6
+    local xml = {}
+    sales:saveToXmlFile(xml)
+    local base = TheContractor.SaveKey .. ".baleSales"
+    xml[base .. "#stockMonth"], xml[base .. "#stockedPeriodIndex"] = nil, 6
+    local loaded = TheContractorBaleSales.new()
+    loaded:loadFromXMLFile(xml)
+    loaded:update(B().CHECK_MS)
+    local farmers = {}
+    for _, lot in pairs(loaded.lots) do
+        farmers[lot.farmerId] = true
+    end
+    assertTrue(farmers[4] and farmers[12])
 end)
 
 test("the price: under the shop's, and always over what a farmer would pay for them that day", function()
@@ -845,7 +938,7 @@ test("the save: lots, collections and the month come back, but not a lot of a ba
     assertEquals(loaded.nextLotId, sales.nextLotId)
     assertEquals(loaded.nextCollectionId, sales.nextCollectionId)
     assertEquals(loaded.lots[kept.id].baleCount, 7)
-    assertEquals(loaded.lots[kept.id].baleFilename, "square.xml")
+    assertEquals(loaded.lots[kept.id].baleFilename, "strawRound.xml")
     assertEquals(loaded.lots[dropped.id], nil)
     local again = loaded.collections[collection.id]
     assertEquals(again.jobId, collection.jobId)
@@ -857,4 +950,86 @@ test("the save: lots, collections and the month come back, but not a lot of a ba
     local jobXml = {}
     TheContractorYardBales.saveToXML(jobXml, "job", tc.Jobs:getJob(1, collection.jobId).yardDelivery, 0)
     assertTrue(TheContractorYardBales.loadFromXML(jobXml, "job").collect)
+end)
+
+test("a save's lot of square bales, from before only round ones were sold, is dropped", function()
+    local world, _, sales = setupSales()
+    local round, square = world:addLot("STRAW", 12), world:addLot("SILAGE", 9)
+    local xml = {}
+    sales:saveToXmlFile(xml)
+    world.baleTypes[g_baleManager:getBaleTypeIndexByXMLFilename(square.baleFilename)].isRound = false
+    local loaded = TheContractorBaleSales.new()
+    loaded:loadFromXMLFile(xml)
+    assertTrue(loaded.lots[round.id] ~= nil)
+    assertEquals(loaded.lots[square.id], nil)
+end)
+
+-- Tom with no yard, and his field in grass or not.
+local function setupGrassField()
+    local world, tc, sales = setupSales()
+    world:useFieldDrop()
+    world.inGrass = true
+    TCPrecisionFarming = { updateFieldState = function() end }
+    TheContractorJobGeneration.isGrass = function() return world.inGrass end
+    return world, tc, sales
+end
+
+test("a farmer with no yard: the bales go at the edge of a grass field, left as it is, with no telehandler", function()
+    local world, tc, sales = setupGrassField()
+    local lot = world:addLot("STRAW", 8)
+    assertEquals(#sales:getLots(1), 1)
+    assertTrue(B().isFieldLot(lot))
+    assertTrue(not B().isKitFree(lot))
+    local problem, collection = sales:requestBuy(1, lot.id, 8)
+    assertEquals(problem, nil)
+    assertEquals(collection.fieldId, 4)
+    assertEquals(collection.z, 20)
+    assertEquals(#world.painted, 0)
+    local job = tc.Jobs:getJob(1, collection.jobId)
+    assertTrue(job:isFieldDrop())
+    assertTrue(B().isCollectJob(job))
+    assertEquals(job.fieldId, 4)
+    assertTrue(not TheContractorYardBales.hasKit(job.yardDelivery))
+    assertEquals(#tc.RepairContracts.arrivals, 0)
+
+    local stream = world:newStream()
+    sales:writeInitialClientState(stream)
+    local client = TheContractorBaleSales.new()
+    client:readInitialClientState(stream)
+    assertTrue(client:isFieldInUse(4))
+end)
+
+test("left at a field's edge: the message is about the field, which is kept free until they've gone", function()
+    local world, tc, sales = setupGrassField()
+    local _, collection = sales:requestBuy(1, world:addLot("STRAW", 6).id, 6)
+    local bales = world:getBales(collection)
+    g_currentMission.environment.currentMonotonicDay = g_currentMission.environment.currentMonotonicDay + 1
+    tc.Jobs:onDayChanged()
+    assertEquals(world.messages[#world.messages].bodyKey, "tc_baleSales_leftFieldBody")
+    assertTrue(not tc.Jobs:hasLiveJob(4))
+    assertTrue(tc.Jobs:isFieldProtected(4))
+    for _, bale in ipairs(bales) do
+        bale.nodeId.x = collection.x + 300
+    end
+    sales:checkCollections()
+    assertTrue(not tc.Jobs:isFieldProtected(4))
+end)
+
+test("no grass field free: not listed or sold, and back once there is", function()
+    local world, tc, sales = setupGrassField()
+    sales.stockedPeriodIndex = 6
+    tc.Farmers.isSetUp = true
+    local lot = world:addLot("STRAW", 6)
+    world.inGrass = false
+    assertEquals(sales:requestBuy(1, lot.id, 6), B().PROBLEM.NO_FIELD)
+    sales:update(B().CHECK_MS)
+    assertEquals(#sales:getLots(1), 0)
+    assertEquals(lot.baleCount, 6, "still theirs")
+    assertEquals(sales:requestBuy(1, lot.id, 6), B().PROBLEM.GONE)
+    assertEquals(#world.paid, 0)
+    world.inGrass = true
+    for _ = 1, B().LISTED_CHECK_MS / B().CHECK_MS do
+        sales:update(B().CHECK_MS)
+    end
+    assertEquals(#sales:getLots(1), 1)
 end)

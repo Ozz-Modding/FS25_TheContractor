@@ -1824,7 +1824,7 @@
 		<text name="tc_yardBales_fieldAdvertBody" text="I saw your advert for %s bales. Could you bring about %s of them (%s) out to field %s? Put them down on the ground in the area I'll mark out at its edge for you (it goes on your map once you say yes). I've no telehandler out there, so you'll need your own kit to unload them. Thanks, %s"/>
 		<text name="tc_yardBales_fieldLocation" text="%s's field %s"/>
 		<text name="tc_yardBales_kitLabel" text="Telehandler"/>
-		<text name="tc_yardBales_kitProvided" text="The farmer's, beside the area"/>
+		<text name="tc_yardBales_kitProvided" text="%s will leave it out for you to use"/>
 		<text name="tc_yardBales_kitNone" text="None: bring your own"/>
 		<text name="tc_yardBales_fill_STRAW" text="straw"/>
 		<text name="tc_yardBales_fill_DRYGRASS_WINDROW" text="hay"/>
@@ -1917,6 +1917,7 @@
 		<text name="tc_baleSales_sectionPrice" text="Price"/>
 		<text name="tc_baleSales_sectionSeller" text="Seller"/>
 		<text name="tc_baleSales_available" text="For sale"/>
+		<text name="tc_baleSales_atOnce" text="Most at once"/>
 		<text name="tc_baleSales_shape" text="Shape"/>
 		<text name="tc_baleSales_round" text="Round"/>
 		<text name="tc_baleSales_square" text="Square"/>
@@ -1930,10 +1931,21 @@
 		<text name="tc_baleSales_dialog_kit" text="The farmer's telehandler will be there to load them."/>
 		<text name="tc_baleSales_dialog_noKit" text="The farmer's telehandler isn't free, so bring your own."/>
 		<text name="tc_baleSales_dialog_buy" text="Buy"/>
+		<text name="tc_baleSales_chipRefuses" text="Won't sell"/>
+		<text name="tc_baleSales_cantBuy" text="Can't buy"/>
+		<text name="tc_baleSales_reason_refuses" text="You've fallen out with this farmer"/>
+		<text name="tc_baleSales_reason_busy" text="They've another job going on"/>
+		<text name="tc_baleSales_reason_funds" text="You can't afford one"/>
+		<text name="tc_baleSales_collectFrom" text="Collect from"/>
+		<text name="tc_baleSales_fromYard" text="Their yard"/>
+		<text name="tc_baleSales_fromField" text="The edge of one of their fields"/>
+		<text name="tc_baleSales_dialog_field" text="This farmer has no yard, so they'll leave them at the edge of a field. Bring your own loader."/>
+		<text name="tc_baleSales_problem_noField" text="None of this farmer's fields are free to put the bales on. Try again later, or buy from someone else."/>
+		<text name="tc_baleSales_leftFieldBody" text="Your %s bales are still on my field, all %d of them, and they're in my way. Please come and collect them as soon as you can. %s"/>
 		<text name="tc_baleSales_problem_gone" text="Those bales aren't for sale any more."/>
 		<text name="tc_baleSales_problem_count" text="Pick how many bales to buy."/>
 		<text name="tc_baleSales_problem_refuses" text="This farmer won't deal with you at the moment."/>
-		<text name="tc_baleSales_problem_busy" text="This farmer has another job going on in their yard. Try again once it's over."/>
+		<text name="tc_baleSales_problem_busy" text="This farmer has another job going on. Try again once it's over."/>
 		<text name="tc_baleSales_problem_funds" text="You can't afford that many."/>
 		<text name="tc_baleSales_problem_noRoom" text="There's no room in the farmer's yard to put the bales out. Try again later, or buy from someone else."/>
 		<text name="tc_baleSales_problem_permission" text="You don't have permission to buy for your farm."/>
@@ -3085,7 +3097,8 @@
 		<text name="tc_supplies_columnBale" text="Bales"/>
 		<text name="tc_supplies_columnAdvert" text="Advert"/>
 		<text name="tc_supplies_emptyBales" text="No straw, hay or silage bales on the farm"/>
-		<text name="tc_supplies_viewBaleSales" text="For sale"/>
+		<text name="tc_supplies_yourBales" text="Your bales"/>
+		<text name="tc_supplies_farmersBales" text="For sale by farmers"/>
 		<text name="tc_supplies_columnForSale" text="For sale"/>
 		<text name="tc_supplies_columnBalePrice" text="Price each"/>
 		<text name="tc_supplies_emptyBaleSales" text="No farmer has bales for sale this month"/>
@@ -3192,7 +3205,7 @@
 		<text name="tc_help_jobTypes_2_title" text="Harvest and haul"/>
 		<text name="tc_help_jobTypes_2" text="The crop belongs to the customer and has to reach the selling point named in the offer (if your farm can't unload there, or it's only scenery, it moves to the best-paying one you can). It takes two workers, one harvesting and one hauling, or you can do the lot yourself. The crop can't be unloaded anywhere but there."/>
 		<text name="tc_help_jobTypes_3_title" text="Bales"/>
-		<text name="tc_help_jobTypes_3" text="Baling jobs are yours alone, as the game's AI helper can't bale, but one of your staff can drive the baler with Courseplay. Bale and deliver means baling the straw and taking the bales to a buyer; only you can do it. Deliver straw means collecting bales already on the field and delivering them. Those bales only count towards their own job, and only its buyer takes them: tip one anywhere else and it's left where it lands."/>
+		<text name="tc_help_jobTypes_3" text="Workers can take baling jobs, and their bales are taken away as they drop. The game's AI helper can work your own baler too: on your own rows, set the width in its settings to match them, which is why baling your own fields is a job for you alone. Bale and deliver means baling the straw and taking the bales to a buyer; only you can do it. Deliver straw means collecting bales already on the field and delivering them. Those bales only count towards their own job, and only its buyer takes them: tip one anywhere else and it's left where it lands."/>
 		<text name="tc_help_jobTypes_4_title" text="Other work"/>
 		<text name="tc_help_jobTypes_4" text="Some jobs come from things that happen: clearing fly-tipping or fallen trees, plowing up a field joyriders have torn up, or helping a farmer out. These are covered in their own pages."/>
 		<text name="tc_help_jobTypes_5_title" text="Who can do it"/>
@@ -3518,7 +3531,7 @@
 		<text name="tc_help_yardJobs_7_title" text="Selling animals"/>
 		<text name="tc_help_yardJobs_7" text="A farmer with animals in their yard has some to sell and nobody to drive them. Their livestock trailer waits loaded in the yard, or at the edge of one of their fields if there's no room. Bring a tractor, take it to the animal dealer and stop: the animals unload by themselves. Then take the trailer back to where you found it and unhitch it. You're paid for the haulage; the animals' money is theirs. If they're sold but the trailer isn't back by the deadline, you get half the pay and lose some standing with the farmer."/>
 		<text name="tc_help_yardJobs_8_title" text="Buying bales"/>
-		<text name="tc_help_yardJobs_8" text="Short of straw, hay or silage? See what farmers have to spare in the For sale view of the Supplies tab. It's cheaper than the shop, and the list changes each month: hay is easiest to find in summer and straw after harvest. A farmer who thinks well of you asks a little less, and one who's fallen out with you won't sell to you. Pay, and the bales are put out in a marked area of their yard, yours to fetch, with their telehandler there to load with if it's free. Collect them by the end of the day (or of the next day, if you buy from 14:00 on). Leave any behind and they're still yours, but the farmer won't be pleased."/>
+		<text name="tc_help_yardJobs_8" text="Short of straw, hay or silage? See what farmers have to spare in the Bales view of the Supplies tab. It's cheaper than the shop, and the list changes each month: hay is easiest to find in summer and straw after harvest. A farmer who thinks well of you asks a little less, and one who's fallen out with you won't sell to you. Pay, and the bales are put out in a marked area of their yard, yours to fetch, with their telehandler there to load with if it's free. A farmer with no yard leaves them at the edge of a field, so bring your own loader. Collect them by the end of the day (or of the next day, if you buy from 14:00 on). Leave any behind and they're still yours, but the farmer won't be pleased."/>
 		<text name="tc_help_cat_show" text="Agricultural show"/>
 		<text name="tc_help_show_title" text="The county show"/>
 		<text name="tc_help_show_1" text="Every year, in late summer after the harvest, a farmer hosts the county show on their land: livestock classes on a grass showground and a ploughing match on stubble next door (where the fields are small, on another field nearby; the Show tab names it, and each plot is on the map on the day), all on one day. It's announced two or three months ahead in the Inbox, with a reminder a week before and another on the day. Signs go up around the area a month before and the site is marked on the map. There's never an auction and a show at the same time."/>

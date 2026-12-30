@@ -1803,6 +1803,10 @@ function TheContractorJobs:isFieldProtected(fieldId, ignoreOffers)
     if tc ~= nil and tc.FarmersAtWork ~= nil and tc.FarmersAtWork:isFieldInUse(fieldId) then
         return true
     end
+    -- 279: one with bought bales at its edge, not fetched yet.
+    if tc ~= nil and tc.BaleSales ~= nil and tc.BaleSales:isFieldInUse(fieldId) then
+        return true
+    end
     -- 076: a job just done keeps its field while its player finishes it
     -- off, and until it's finished off after (TCFieldPreparation.finishField),
     -- or its strips could be offered again.

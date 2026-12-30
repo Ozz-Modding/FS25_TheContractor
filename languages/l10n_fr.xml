@@ -1821,7 +1821,7 @@
 		<text name="tc_yardBales_fieldAdvertBody" text="J'ai vu votre annonce pour des balles de %s. Pourriez-vous en apporter environ %s (%s) au champ %s ? Déposez-les au sol à l'endroit que je vous indiquerai en bordure (cela sera sur votre plan une fois que vous aurez confirmé). Je n'ai pas de chariot télescopique là-bas, il vous faudra donc votre propre matériel pour les décharger. Merci, %s" />
 		<text name="tc_yardBales_fieldLocation" text="%s, champ %s" />
 		<text name="tc_yardBales_kitLabel" text="Chariot télescopique" />
-		<text name="tc_yardBales_kitProvided" text="Celui du fermier, à côté de la zone" />
+		<text name="tc_yardBales_kitProvided" text="%s le laissera dehors à votre disposition" />
 		<text name="tc_yardBales_kitNone" text="Aucun : apportez le vôtre" />
 		<text name="tc_yardBales_fill_STRAW" text="paille" />
 		<text name="tc_yardBales_fill_DRYGRASS_WINDROW" text="foin" />
@@ -1914,6 +1914,7 @@
 		<text name="tc_baleSales_sectionPrice" text="Prix" />
 		<text name="tc_baleSales_sectionSeller" text="Vendeur" />
 		<text name="tc_baleSales_available" text="À vendre" />
+		<text name="tc_baleSales_atOnce" text="Maximum par achat" />
 		<text name="tc_baleSales_shape" text="Forme" />
 		<text name="tc_baleSales_round" text="Ronde" />
 		<text name="tc_baleSales_square" text="Carrée" />
@@ -1927,10 +1928,21 @@
 		<text name="tc_baleSales_dialog_kit" text="Le chariot télescopique de l'agriculteur sera là pour les charger." />
 		<text name="tc_baleSales_dialog_noKit" text="Le chariot télescopique de l'agriculteur n'est pas libre : apportez le vôtre." />
 		<text name="tc_baleSales_dialog_buy" text="Acheter" />
+		<text name="tc_baleSales_chipRefuses" text="Ne vend pas" />
+		<text name="tc_baleSales_cantBuy" text="Achat impossible" />
+		<text name="tc_baleSales_reason_refuses" text="Cet agriculteur est fâché avec vous" />
+		<text name="tc_baleSales_reason_busy" text="Un autre travail est en cours chez lui" />
+		<text name="tc_baleSales_reason_funds" text="Vous n'avez pas de quoi en payer une" />
+		<text name="tc_baleSales_collectFrom" text="À récupérer" />
+		<text name="tc_baleSales_fromYard" text="Sa cour" />
+		<text name="tc_baleSales_fromField" text="Le bord d'un de ses champs" />
+		<text name="tc_baleSales_dialog_field" text="Cet agriculteur n'a pas de cour : il les posera au bord d'un champ. Apportez votre chargeur." />
+		<text name="tc_baleSales_problem_noField" text="Aucun champ de cet agriculteur n'est libre pour y poser les balles. Réessayez plus tard ou achetez ailleurs." />
+		<text name="tc_baleSales_leftFieldBody" text="Vos balles de %s sont encore dans mon champ, il y en a %d, et elles me gênent. Merci de venir les chercher dès que possible. %s" />
 		<text name="tc_baleSales_problem_gone" text="Ces balles ne sont plus à vendre." />
 		<text name="tc_baleSales_problem_count" text="Choisissez combien de balles acheter." />
 		<text name="tc_baleSales_problem_refuses" text="Cet agriculteur ne veut pas traiter avec vous pour le moment." />
-		<text name="tc_baleSales_problem_busy" text="Un autre travail est en cours dans la cour de cet agriculteur. Réessayez quand il sera terminé." />
+		<text name="tc_baleSales_problem_busy" text="Cet agriculteur a un autre travail en cours. Réessayez quand il sera terminé." />
 		<text name="tc_baleSales_problem_funds" text="Vous n'avez pas les moyens d'en acheter autant." />
 		<text name="tc_baleSales_problem_noRoom" text="Il n'y a pas de place pour les balles dans la cour de l'agriculteur. Réessayez plus tard ou achetez ailleurs." />
 		<text name="tc_baleSales_problem_permission" text="Vous n'avez pas l'autorisation d'acheter pour votre ferme." />
@@ -3076,7 +3088,8 @@
 		<text name="tc_supplies_columnBale" text="Balles" />
 		<text name="tc_supplies_columnAdvert" text="Annonce" />
 		<text name="tc_supplies_emptyBales" text="Aucune balle de paille, de foin ou d'ensilage à la ferme" />
-		<text name="tc_supplies_viewBaleSales" text="À vendre" />
+		<text name="tc_supplies_yourBales" text="Vos balles" />
+		<text name="tc_supplies_farmersBales" text="En vente chez les agriculteurs" />
 		<text name="tc_supplies_columnForSale" text="À vendre" />
 		<text name="tc_supplies_columnBalePrice" text="Prix unitaire" />
 		<text name="tc_supplies_emptyBaleSales" text="Aucun agriculteur ne vend de balles ce mois-ci" />
@@ -3182,7 +3195,7 @@
 		<text name="tc_help_jobTypes_2_title" text="Récolte et transport" />
 		<text name="tc_help_jobTypes_2" text="La récolte appartient au client et doit être acheminée jusqu'au point de vente indiqué dans l'offre (si votre ferme ne peut pas y décharger, ou si ce n'est qu'un lieu de décor, la récolte sera acheminée vers le point de vente le plus rémunérateur possible). Deux ouvriers sont nécessaires : un pour la récolte et un pour le transport. Vous pouvez également effectuer toutes les tâches vous-même. La récolte ne peut être déchargée qu'à cet endroit." />
 		<text name="tc_help_jobTypes_3_title" text="Balles" />
-		<text name="tc_help_jobTypes_3" text="Les travaux de pressage sont réservés au joueur, car l'ouvrier IA du jeu ne sait pas presser, mais un de vos employés peut conduire la presse avec Courseplay. Presser et livrer signifie presser la paille et acheminer les balles jusqu'à un acheteur ; vous seul pouvez effectuer cette tâche. Livrer de la paille signifie ramasser les balles déjà présentes dans le champ et les livrer. Ces balles ne sont comptabilisées que pour leur propre tâche, et seul l'acheteur les récupère : si vous en déposez une ailleurs, elle restera sur place." />
+		<text name="tc_help_jobTypes_3" text="Les employés peuvent effectuer les travaux de pressage, et leurs balles sont enlevées dès qu'elles tombent. L'ouvrier IA du jeu peut aussi conduire votre presse : sur vos propres andains, réglez la largeur dans ses paramètres pour qu'elle corresponde. C'est pourquoi le pressage de vos champs vous est réservé. Presser et livrer signifie presser la paille et acheminer les balles jusqu'à un acheteur ; vous seul pouvez effectuer cette tâche. Livrer de la paille signifie ramasser les balles déjà présentes dans le champ et les livrer. Ces balles ne sont comptabilisées que pour leur propre tâche, et seul l'acheteur les récupère : si vous en déposez une ailleurs, elle restera sur place." />
 		<text name="tc_help_jobTypes_4_title" text="Autres travaux" />
 		<text name="tc_help_jobTypes_4" text="Certains travaux sont liés à des événements ponctuels : nettoyage de dépôts sauvages ou d'arbres tombés, labourage d'un champ saccagé par des conducteurs imprudents, ou aide à un agriculteur. Ces tâches sont décrites dans des pages dédiées." />
 		<text name="tc_help_jobTypes_5_title" text="Qui peut s'en charger ?" />
@@ -3508,7 +3521,7 @@
 		<text name="tc_help_yardJobs_7_title" text="Vente d'animaux" />
 		<text name="tc_help_yardJobs_7" text="Un fermier qui a des animaux dans sa cour veut en vendre et n'a personne pour conduire. Sa bétaillère attend, chargée, dans la cour, ou au bord d'un de ses champs s'il n'y a pas la place. Venez avec un tracteur, emmenez-la chez le marchand de bestiaux et arrêtez-vous : les animaux descendent d'eux-mêmes. Ramenez ensuite la bétaillère là où vous l'avez trouvée et dételez-la. Vous êtes payé pour le transport ; l'argent des animaux revient au fermier. Si les animaux sont vendus mais que la bétaillère n'est pas revenue à temps, vous ne touchez que la moitié et le fermier vous apprécie moins." />
 		<text name="tc_help_yardJobs_8_title" text="Acheter des balles" />
-		<text name="tc_help_yardJobs_8" text="Vous manquez de paille, de foin ou d'ensilage ? Voyez ce que les agriculteurs ont en trop dans la vue À vendre de l'onglet Fournitures. C'est moins cher qu'au magasin, et la liste change chaque mois : le foin se trouve surtout en été et la paille après la moisson. Un agriculteur qui vous apprécie demande un peu moins, et un agriculteur fâché avec vous ne vous vend rien. Une fois payées, les balles sont posées dans une zone marquée de sa cour, à vous de les chercher, avec son chariot télescopique pour charger s'il est libre. Récupérez-les avant la fin de la journée (ou du lendemain si vous achetez à partir de 14 h). Celles que vous laissez restent à vous, mais l'agriculteur ne sera pas content." />
+		<text name="tc_help_yardJobs_8" text="Vous manquez de paille, de foin ou d'ensilage ? Voyez ce que les agriculteurs ont en trop dans la vue Balles de l'onglet Fournitures. C'est moins cher qu'au magasin, et la liste change chaque mois : le foin se trouve surtout en été et la paille après la moisson. Un agriculteur qui vous apprécie demande un peu moins, et un agriculteur fâché avec vous ne vous vend rien. Une fois payées, les balles sont posées dans une zone marquée de sa cour, à vous de les chercher, avec son chariot télescopique pour charger s'il est libre. Un agriculteur sans cour les pose au bord d'un champ : apportez alors votre chargeur. Récupérez-les avant la fin de la journée (ou du lendemain si vous achetez à partir de 14 h). Celles que vous laissez restent à vous, mais l'agriculteur ne sera pas content." />
 		<text name="tc_help_cat_show" text="Salon agricole" />
 		<text name="tc_help_show_title" text="Concours agricole départemental" />
 		<text name="tc_help_show_1" text="Chaque année, à la fin de l'été après les récoltes, un agriculteur organise le concours agricole départemental sur ses terres : concours d'élevage sur un terrain en herbe et concours de labour sur chaume voisin (lorsque les champs sont petits, sur un autre champ à proximité ; l'onglet « Concours » indique son nom, et chaque parcelle est visible sur la carte le jour même), le tout en une seule journée. L'événement est annoncé deux ou trois mois à l'avance dans la boîte de réception, avec un rappel une semaine avant et un autre le jour même. Des panneaux sont installés aux alentours un mois avant et le site est indiqué sur la carte. Il n'y a jamais de vente aux enchères et de concours agricole simultanément." />

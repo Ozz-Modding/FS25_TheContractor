@@ -1821,7 +1821,7 @@
 		<text name="tc_yardBales_fieldAdvertBody" text="Vi o seu anúncio de fardos de %s. Poderia levar cerca de %s deles (%s) ao campo %s? Coloque-os no chão na área que vou marcar na sua orla (aparece no seu mapa quando aceitar). Não tenho lá manipulador telescópico, por isso vai precisar do seu próprio equipamento para os descarregar. Obrigado, %s" />
 		<text name="tc_yardBales_fieldLocation" text="%s, campo %s" />
 		<text name="tc_yardBales_kitLabel" text="Manipulador telescópico" />
-		<text name="tc_yardBales_kitProvided" text="Do agricultor, junto à área" />
+		<text name="tc_yardBales_kitProvided" text="%s vai deixá-lo cá fora para usar" />
 		<text name="tc_yardBales_kitNone" text="Nenhum: traga o seu" />
 		<text name="tc_yardBales_fill_STRAW" text="palha" />
 		<text name="tc_yardBales_fill_DRYGRASS_WINDROW" text="feno" />
@@ -1914,6 +1914,7 @@
 		<text name="tc_baleSales_sectionPrice" text="Preço" />
 		<text name="tc_baleSales_sectionSeller" text="Vendedor" />
 		<text name="tc_baleSales_available" text="À venda" />
+		<text name="tc_baleSales_atOnce" text="Máximo de cada vez" />
 		<text name="tc_baleSales_shape" text="Forma" />
 		<text name="tc_baleSales_round" text="Redondo" />
 		<text name="tc_baleSales_square" text="Quadrado" />
@@ -1927,10 +1928,21 @@
 		<text name="tc_baleSales_dialog_kit" text="O manipulador telescópico do agricultor estará lá para os carregar." />
 		<text name="tc_baleSales_dialog_noKit" text="O manipulador telescópico do agricultor não está livre: leve o seu." />
 		<text name="tc_baleSales_dialog_buy" text="Comprar" />
+		<text name="tc_baleSales_chipRefuses" text="Não vende" />
+		<text name="tc_baleSales_cantBuy" text="Não pode comprar" />
+		<text name="tc_baleSales_reason_refuses" text="Este agricultor está zangado consigo" />
+		<text name="tc_baleSales_reason_busy" text="Tem outro trabalho a decorrer" />
+		<text name="tc_baleSales_reason_funds" text="Não tem dinheiro para um" />
+		<text name="tc_baleSales_collectFrom" text="Recolha" />
+		<text name="tc_baleSales_fromYard" text="O pátio dele" />
+		<text name="tc_baleSales_fromField" text="A orla de um dos campos dele" />
+		<text name="tc_baleSales_dialog_field" text="Este agricultor não tem pátio: vai deixá-los na orla de um campo. Leve o seu carregador." />
+		<text name="tc_baleSales_problem_noField" text="Nenhum campo deste agricultor está livre para pôr os fardos. Tente mais tarde ou compre a outro." />
+		<text name="tc_baleSales_leftFieldBody" text="Os seus fardos de %s ainda estão no meu campo, são %d, e estão a estorvar. Venha buscá-los assim que puder. %s" />
 		<text name="tc_baleSales_problem_gone" text="Esses fardos já não estão à venda." />
 		<text name="tc_baleSales_problem_count" text="Escolha quantos fardos comprar." />
 		<text name="tc_baleSales_problem_refuses" text="Este agricultor não quer negociar consigo de momento." />
-		<text name="tc_baleSales_problem_busy" text="Há outro trabalho a decorrer no pátio deste agricultor. Tente de novo quando acabar." />
+		<text name="tc_baleSales_problem_busy" text="Este agricultor tem outro trabalho a decorrer. Tente de novo quando acabar." />
 		<text name="tc_baleSales_problem_funds" text="Não tem dinheiro para tantos." />
 		<text name="tc_baleSales_problem_noRoom" text="Não há espaço para os fardos no pátio do agricultor. Tente mais tarde ou compre a outro." />
 		<text name="tc_baleSales_problem_permission" text="Não tem permissão para comprar para a sua quinta." />
@@ -3076,7 +3088,8 @@
 		<text name="tc_supplies_columnBale" text="Fardos" />
 		<text name="tc_supplies_columnAdvert" text="Anúncio" />
 		<text name="tc_supplies_emptyBales" text="Nenhum fardo de palha, feno ou silagem na quinta" />
-		<text name="tc_supplies_viewBaleSales" text="À venda" />
+		<text name="tc_supplies_yourBales" text="Os seus fardos" />
+		<text name="tc_supplies_farmersBales" text="À venda por agricultores" />
 		<text name="tc_supplies_columnForSale" text="À venda" />
 		<text name="tc_supplies_columnBalePrice" text="Preço por fardo" />
 		<text name="tc_supplies_emptyBaleSales" text="Nenhum agricultor tem fardos à venda este mês" />
@@ -3182,7 +3195,7 @@
 		<text name="tc_help_jobTypes_2_title" text="Colheita e transporte" />
 		<text name="tc_help_jobTypes_2" text="A colheita pertence ao cliente e precisa chegar ao ponto de venda indicado na oferta (se sua exploração agrícola não puder descarregar lá, ou se for apenas cenário, ela será movida para o ponto mais lucrativo que você puder). São necessários dois trabalhadores, um para a colheita e outro para o transporte, ou você pode fazer tudo sozinho. A colheita não pode ser descarregada em nenhum outro lugar além desse ponto." />
 		<text name="tc_help_jobTypes_3_title" text="Fardos" />
-		<text name="tc_help_jobTypes_3" text="Os trabalhos de enfardamento são só para você, pois o ajudante de IA do jogo não consegue enfardar, mas alguém da sua equipe pode conduzir a enfardadeira com o Courseplay. Enfardar e entregar significa enfardar a palha e levar os fardos a um comprador; só você pode fazer isso. Entregar palha significa recolher os fardos que já estão no campo e entregá-los. Esses fardos contam apenas para o seu próprio trabalho, e só o comprador os leva: despeje um em qualquer outro lugar e ele ficará onde cair." />
+		<text name="tc_help_jobTypes_3" text="Os trabalhadores podem fazer trabalhos de enfardamento, e os fardos deles são retirados assim que caem. O ajudante de IA do jogo também pode usar a sua enfardadeira: nas suas próprias leiras, ajuste a largura nas configurações dele para combinar, e por isso enfardar os seus campos é só com você. Enfardar e entregar significa enfardar a palha e levar os fardos a um comprador; só você pode fazer isso. Entregar palha significa recolher os fardos que já estão no campo e entregá-los. Esses fardos contam apenas para o seu próprio trabalho, e só o comprador os leva: despeje um em qualquer outro lugar e ele ficará onde cair." />
 		<text name="tc_help_jobTypes_4_title" text="Outros trabalhos" />
 		<text name="tc_help_jobTypes_4" text="Alguns trabalhos surgem de situações inesperadas: limpeza de lixo descartado ilegalmente ou árvores caídas, arar um campo que vândalos destruíram ou ajudar um agricultor. Esses trabalhos são abordados em páginas específicas." />
 		<text name="tc_help_jobTypes_5_title" text="Quem pode fazer isso" />
@@ -3508,7 +3521,7 @@
 		<text name="tc_help_yardJobs_7_title" text="Vender animais" />
 		<text name="tc_help_yardJobs_7" text="Um agricultor com animais no pátio tem alguns para vender e ninguém para dirigir. O reboque de gado dele espera carregado no pátio, ou na borda de um dos campos se não houver espaço. Traga um trator, leve-o ao negociante de animais e pare: os animais descem sozinhos. Depois devolva o reboque onde o encontrou e desengate-o. Você recebe pelo transporte; o dinheiro dos animais é dele. Se forem vendidos mas o reboque não tiver voltado até o prazo, você recebe metade e perde um pouco da consideração do agricultor." />
 		<text name="tc_help_yardJobs_8_title" text="Comprar fardos" />
-		<text name="tc_help_yardJobs_8" text="Falta-lhe palha, feno ou silagem? Veja o que sobra aos agricultores na vista À venda do separador Abastecimentos. É mais barato do que na loja e a lista muda todos os meses: o feno é mais fácil de encontrar no verão e a palha depois da colheita. Um agricultor que o aprecia pede um pouco menos, e um zangado consigo não lhe vende nada. Depois de pagar, os fardos ficam numa área marcada do pátio para os recolher, com o manipulador telescópico do agricultor para carregar, se estiver livre. Recolha-os até ao fim do dia (ou do dia seguinte, se comprar a partir das 14:00). Os que deixar continuam a ser seus, mas o agricultor não vai gostar." />
+		<text name="tc_help_yardJobs_8" text="Falta-lhe palha, feno ou silagem? Veja o que sobra aos agricultores na vista Fardos do separador Abastecimentos. É mais barato do que na loja e a lista muda todos os meses: o feno é mais fácil de encontrar no verão e a palha depois da colheita. Um agricultor que o aprecia pede um pouco menos, e um zangado consigo não lhe vende nada. Depois de pagar, os fardos ficam numa área marcada do pátio para os recolher, com o manipulador telescópico do agricultor para carregar, se estiver livre. Um agricultor sem pátio deixa-os na orla de um campo, por isso leve o seu carregador. Recolha-os até ao fim do dia (ou do dia seguinte, se comprar a partir das 14:00). Os que deixar continuam a ser seus, mas o agricultor não vai gostar." />
 		<text name="tc_help_cat_show" text="Exposição agrícola" />
 		<text name="tc_help_show_title" text="A exposição do condado" />
 		<text name="tc_help_show_1" text="Todos os anos, no final do verão, após a colheita, um agricultor organiza a exposição do condado em suas terras: classes de gado em um campo de exposição gramado e uma competição de arado em restolho ao lado (onde os campos são pequenos, em outro campo próximo; a aba Exposição o nomeia e cada parcela está no mapa no dia), tudo em um único dia. É anunciado com dois ou três meses de antecedência na Caixa de Entrada, com um lembrete uma semana antes e outro no dia. Placas são colocadas ao redor da área um mês antes e o local é marcado no mapa. Nunca há um leilão e uma exposição ao mesmo tempo." />

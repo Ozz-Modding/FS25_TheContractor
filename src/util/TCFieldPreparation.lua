@@ -769,6 +769,31 @@ local function spawnWindrow(job, field, fruitTypeIndex, fillTypeIndex, isSpread)
     end)
 end
 
+-- tcDebug prepRows (TCBalerAI): a field cut and laid in windrows for no job,
+-- as spawnWindrow lays a bale job's, at a width and headlands of its own.
+-- onDone(liters) once they're down, 0 if no course fits the field. Server.
+function TCFieldPreparation.layRows(field, fruitTypeIndex, fillTypeIndex, width, headlands, onDone)
+    prepareCutCrop(field, fruitTypeIndex)
+    local fruitType = g_fruitTypeManager:getFruitTypeByIndex(fruitTypeIndex)
+    local totalLiters = MathUtil.haToSqm(field:getAreaHa()) * (fruitType.windrowLiterPerSqm or fruitType.literPerSqm)
+    local settings = FieldCourseSettings.new()
+    settings.implementWidth = width
+    settings.numHeadlands = headlands
+    local radius = TCFieldPreparation.WINDROW_DROP_WIDTH / 2
+    local laidLiters = 0
+    local x, z = field:getCenterOfFieldWorldPosition()
+    FieldCourseIterator.new(x, z, settings, function(sx, sz, ex, ez, _, _, _, courseLength)
+        if courseLength == nil or courseLength <= 0 then
+            return
+        end
+        local liters = MathUtil.vector2Length(ex - sx, ez - sz) * totalLiters / courseLength
+        laidLiters = laidLiters + (DensityMapHeightUtil.tipToGroundAroundLine(nil, liters, fillTypeIndex, sx, 0, sz,
+            ex, 0, ez, radius, radius, 0, false, nil, false, true) or 0)
+    end, function()
+        onDone(laidLiters)
+    end)
+end
+
 -- Which bale to lay for a bale wrap job: one the job's wrapper actually
 -- takes (BaleWrapper's allowedBaleTypes, round preferred - the same sizes
 -- getIsBaleWrappable matches bales against), else vanilla's default.
@@ -1179,6 +1204,27 @@ local function deleteDroppedBales()
     end
 end
 
+-- Server-only: deletes the job's bales lying on its field's land (not held in
+-- a baler, nor loaded on anything), those isWanted(x, z) says if it's given.
+-- Returns how many.
+local function deleteBalesOnField(job, field, fillTypeIndex, held, isWanted)
+    local toDelete = {}
+    for _, entry in pairs(g_currentMission.itemSystem.itemsToSave) do
+        local bale = entry.item
+        if held[bale] == nil and bale.isa ~= nil and bale:isa(Bale) and bale:getOwnerFarmId() == job.farmId and
+            bale:getFillType() == fillTypeIndex and not bale:getIsMounted() then
+            local x, _, z = getWorldTranslation(bale.nodeId)
+            if TCFieldIds.isOnFieldsLand(field, x, z) and (isWanted == nil or isWanted(x, z)) then
+                table.insert(toDelete, bale)
+            end
+        end
+    end
+    for _, bale in ipairs(toDelete) do
+        bale:delete()
+    end
+    return #toDelete
+end
+
 -- Server-only. Run when a bale job completes and again when it's cleared
 -- up (the end of a player's grace period, 076), so bales baled during the
 -- grace period go at its end. The player can still bale what's left on
@@ -1193,24 +1239,62 @@ function TCFieldPreparation.removeBaledCrop(job)
 
     local held = TCFieldPreparation.getBalesInBalers()
     local heldCount = markHeldBales(job, field, fillTypeIndex, held)
+    local count = deleteBalesOnField(job, field, fillTypeIndex, held)
+    if count > 0 or heldCount > 0 then
+        TCLog.info("TheContractor: job %d handed over %d bales on field %d, and %d still in a baler", job.id,
+            count, job.fieldId, heldCount)
+    end
+end
 
-    local toDelete = {}
-    for _, entry in pairs(g_currentMission.itemSystem.itemsToSave) do
-        local bale = entry.item
-        if held[bale] == nil and bale.isa ~= nil and bale:isa(Bale) and bale:getOwnerFarmId() == job.farmId and
-            bale:getFillType() == fillTypeIndex and not bale:getIsMounted() then
-            local x, _, z = getWorldTranslation(bale.nodeId)
-            if TCFieldIds.isOnFieldsLand(field, x, z) then
-                table.insert(toDelete, bale)
-            end
+-- 280: how often a hired worker's dropped bales are taken away, and how far
+-- off the baler has to be: clear of the bale, and of one a baler-wrapper
+-- still has to wrap.
+TCFieldPreparation.DROPPED_BALES_INTERVAL_MS = 1000
+TCFieldPreparation.DROPPED_BALE_DISTANCE = 10
+
+local function getJobBaler(job)
+    for _, vehicleId in ipairs(job.assignedEquipmentIds) do
+        local vehicle = NetworkUtil.getObject(vehicleId)
+        if vehicle ~= nil and not vehicle.isDeleted and vehicle.spec_baler ~= nil and vehicle.rootNode ~= nil then
+            return vehicle
         end
     end
-    for _, bale in ipairs(toDelete) do
-        bale:delete()
+    return nil
+end
+
+-- Server-only (280): a hired crew's bales go as they're dropped, once the
+-- baler's moved off, rather than at the end, so they're not in its way on the
+-- next lane. The customer's all the same, so nothing's lost.
+function TCFieldPreparation.removeDroppedBales(job)
+    if job.jobType ~= "bale" or job.assignedWorkerId == nil or job.ownField or job.customerFarmId ~= nil then
+        return
     end
-    if #toDelete > 0 or heldCount > 0 then
-        TCLog.info("TheContractor: job %d handed over %d bales on field %d, and %d still in a baler", job.id,
-            #toDelete, job.fieldId, heldCount)
+    local field = g_fieldManager:getFieldById(job.fieldId)
+    local fillTypeIndex = TCFieldPreparation.getJobWindrowFillType(job)
+    local baler = getJobBaler(job)
+    if field == nil or fillTypeIndex == nil or baler == nil then
+        return
+    end
+    local balerX, _, balerZ = getWorldTranslation(baler.rootNode)
+    deleteBalesOnField(job, field, fillTypeIndex, TCFieldPreparation.getBalesInBalers(), function(x, z)
+        return MathUtil.vector2Length(x - balerX, z - balerZ) >= TCFieldPreparation.DROPPED_BALE_DISTANCE
+    end)
+end
+
+local droppedBalesMs = 0
+
+local function updateDroppedBales(dt)
+    droppedBalesMs = droppedBalesMs + dt
+    if droppedBalesMs < TCFieldPreparation.DROPPED_BALES_INTERVAL_MS then
+        return
+    end
+    droppedBalesMs = 0
+    for _, farm in ipairs(g_farmManager:getFarms()) do
+        for _, job in ipairs(g_currentMission.TheContractor.Jobs:getAllJobs(farm.farmId)) do
+            if job.state == TheContractorJob.STATE.IN_PROGRESS then
+                TCFieldPreparation.removeDroppedBales(job)
+            end
+        end
     end
 end
 
@@ -1886,6 +1970,7 @@ function TCFieldPreparation.update(dt)
         return
     end
     deleteDroppedBales()
+    updateDroppedBales(dt)
     if hasResumedAfterLoad then
         return
     end

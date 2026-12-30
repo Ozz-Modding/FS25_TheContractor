@@ -609,6 +609,11 @@ function TheContractorLogbook:buildJobEntry(job, outcome, reputation)
     end
 
     takeLeftInTanks(job, pending)
+    -- 278: the player's own spreader isn't on the job, so its salt's an
+    -- estimate.
+    if TheContractorRoadSalting ~= nil and job.jobType == TheContractorRoadSalting.JOB_TYPE then
+        pending.supplies[TheContractorRoadSalting.SALT_FILL_TYPE] = TheContractorRoadSalting.getEstimatedSalt(job)
+    end
     entry.supplies = TheContractorLogbook.getSuppliesUsed(pending.supplies)
 
     return entry, vehicleUpdates

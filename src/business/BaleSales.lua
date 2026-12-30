@@ -1,17 +1,19 @@
 -- Buying bales from farmers (279): farmers with straw, hay or silage bales
--- to spare put them up for sale in the Supplies tab's For sale view, cheaper
+-- to spare put them up for sale in the Supplies tab's Bales view, cheaper
 -- than the shop's. The farm picks a lot, pays, and the bales are put out in
 -- the farmer's yard for it to fetch.
 --
--- The lots (server, refreshLots): one list for every farm, up to MAX_LOTS,
--- one per farmer (a yard no player owns), MIN_BALES to MAX_BALES of one of
--- the shop's own bales (124's getShopBales), so there's always a shop price
--- to go by and a bale vanilla knows. Each month some go (LEAVE_CHANCE) and
--- new ones come, up to a number that follows the season: SEASON weighs each
--- fill type by the game's periods (1 is early spring), so a southern map
--- follows its own summer. The month the list is for is stockedPeriodIndex,
--- checked in update, so a new save, a load and a new month all come through
--- the same way.
+-- The lots (server, refreshLots): one list for every farm, a lot being what
+-- one farmer (with any land, canSell) has of one fill type, in one of
+-- the shop's own round bales (124's getShopBales), so there's always a shop
+-- price to go by and a bale vanilla knows. Each month every farmer uses or
+-- sells some (getUseShare) and makes some (MADE, by the game's periods, 1 being
+-- early spring, so a southern map follows its own summer), up to MAX_STOCK.
+-- One purchase is only what the area takes (lot.maxPurchase).
+-- The month the stock is for is stockedPeriodIndex, checked in update, so a
+-- new save, a load and a new month all come through the same way. The list is
+-- all of it: a farmer who won't sell to a farm is listed all the same, and
+-- getBuyProblem says why it can't buy.
 --
 -- The price (getPricePerLiter): SHOP_SHARE of the shop's, moved by up to
 -- SEASON_SWING for how scarce they are and RELATIONSHIP_SWING for what the
@@ -24,6 +26,13 @@
 -- for any PROBLEM. The bales are spawned standing in rows on a clear area of
 -- the yard, the farm's own from then on, whatever happens next.
 --
+-- A farmer with no yard to use (none, or a player's bought it) puts them at
+-- the edge of one of their grass fields (234's pickFieldDrop, yard.fieldDrop,
+-- and the collection's fieldId, else 0), with no telehandler and the grass
+-- left as it is. That field's protected until the last has gone
+-- (isFieldInUse), job or no job. With no grass field free they keep their
+-- stock but aren't listed (lot.isListed, updateListed: the server's to say).
+--
 -- The collection job (JOB_TYPES' collectBales): made already accepted, for
 -- nothing, due the end of the day, or of the next from LATE_HOUR. It's 124's
 -- job.yardDelivery with yard.collect set, so the farmer's telehandler comes
@@ -34,7 +43,7 @@
 --            them to be fetched. The bales stay where they are.
 --
 -- A collection: { id, farmId, farmerId, jobId, fillTypeName, baleSize,
--- baleCount, x, z, rotY, width, length, and on the server baleIds, those
+-- baleCount, fieldId, x, z, rotY, width, length, and on the server baleIds, those
 -- still to fetch by uniqueId }. It holds the marking and the map's circle
 -- until the last bale's gone, so it outlives a missed job, and keeps
 -- anything else from being put down on them (getAreas). A bale's gone once
@@ -55,13 +64,25 @@ TheContractorBaleSales.JOB_TYPE = "collectBales"
 TheContractorBaleSales.MESSAGE_KIND = "baleCollection"
 TheContractorBaleSales.SHOW_ON_MAP_ACTION = { key = "showOnMap", textKey = "tc_auction_showOnMap" }
 
-TheContractorBaleSales.MIN_LOTS = 2
-TheContractorBaleSales.MAX_LOTS = 5
-TheContractorBaleSales.LEAVE_CHANCE = 0.5
-TheContractorBaleSales.MIN_BALES = 6
-TheContractorBaleSales.MAX_BALES = { STRAW = 24, DRYGRASS_WINDROW = 24, SILAGE = 14 }
+-- A farmer's bales made each month, by the game's period, give or take
+-- MADE_SPREAD: hay from the summer's cuts, straw after harvest, and silage
+-- cut several times from spring to autumn.
+TheContractorBaleSales.MADE = {
+    STRAW = { 0, 0, 0, 0, 20, 50, 25, 5, 0, 0, 0, 0 },
+    DRYGRASS_WINDROW = { 0, 0, 10, 25, 50, 25, 10, 0, 0, 0, 0, 0 },
+    SILAGE = { 0, 0, 25, 15, 20, 15, 20, 10, 0, 0, 0, 0 },
+}
+TheContractorBaleSales.MADE_SPREAD = 0.5
+-- The share of what they have that they use, or sell elsewhere, each month.
+-- A farmer with a yard but no animals uses LIGHT_USE of that.
+TheContractorBaleSales.USE_SHARE = { STRAW = 0.12, DRYGRASS_WINDROW = 0.12, SILAGE = 0.3 }
+TheContractorBaleSales.LIGHT_USE = 0.5
+-- Stock made from nothing is run on this many months, so it's a usual one.
+TheContractorBaleSales.WARM_UP_MONTHS = 12
+-- The most of each a farmer keeps.
+TheContractorBaleSales.MAX_STOCK = 75
 
--- How plentiful each is by the game's period: 1 is an ordinary month.
+-- How plentiful each is by the game's period, for its price: 1 is an ordinary month.
 TheContractorBaleSales.SEASON = {
     STRAW = { 0.4, 0.3, 0.3, 0.3, 1, 2, 2, 1.5, 1, 0.8, 0.6, 0.5 },
     DRYGRASS_WINDROW = { 0.5, 0.4, 0.4, 1, 2, 2, 1.5, 1.2, 1, 0.8, 0.6, 0.5 },
@@ -83,9 +104,13 @@ TheContractorBaleSales.MISSED_REASON = "balesNotCollected"
 TheContractorBaleSales.BALE_GAP = 0.4
 TheContractorBaleSales.EDGE_GAP = 0.5
 TheContractorBaleSales.DROP_HEIGHT = 0.05
+-- Silage bales' wrap: black (vanilla's own is white).
+TheContractorBaleSales.WRAP_COLOR = { 0.02, 0.02, 0.02 }
 
 TheContractorBaleSales.CLEAR_DISTANCE = 5
 TheContractorBaleSales.CHECK_MS = 1000
+-- How often the farmers with only fields are looked at for a free one.
+TheContractorBaleSales.LISTED_CHECK_MS = 10000
 
 -- Why a purchase is refused (the end of its tc_baleSales_problem_ key).
 TheContractorBaleSales.PROBLEM = {
@@ -95,6 +120,7 @@ TheContractorBaleSales.PROBLEM = {
     BUSY = "busy",
     FUNDS = "funds",
     NO_ROOM = "noRoom",
+    NO_FIELD = "noField",
     PERMISSION = "permission",
     FAILED = "failed",
 }
@@ -104,7 +130,9 @@ function TheContractorBaleSales.new()
     setmetatable(self, TheContractorBaleSales_mt)
 
     -- id -> { id, farmerId, fillTypeName, baleSize (litres), isRoundbale,
-    -- baleCount, and on the server baleFilename, isWrapped, variationId }.
+    -- baleCount, maxPurchase (the most bought at once), isListed (false: a
+    -- farmer with nowhere to put them now), and on the server baleFilename,
+    -- isWrapped, variationId }.
     self.lots = {}
     self.nextLotId = 1
     -- id -> collection (see the header).
@@ -113,6 +141,8 @@ function TheContractorBaleSales.new()
     -- Server: the month the list was last changed for (nil: never).
     self.stockedPeriodIndex = nil
     self.checkMs = 0
+    -- Due at once.
+    self.listedCheckMs = TheContractorBaleSales.LISTED_CHECK_MS
 
     MoneyType.TC_BALE_PURCHASE = MoneyType.register("tcBalePurchase", "tc_moneyType_balePurchase")
     MoneyType.LAST_ID = MoneyType.LAST_ID + 1
@@ -163,23 +193,33 @@ function TheContractorBaleSales:getLot(lotId)
     return self.lots[lotId]
 end
 
--- Whether a lot still has its farmer, with a yard to put the bales in.
-function TheContractorBaleSales.isLotValid(lot)
-    local farmer = g_currentMission.TheContractor.Farmers:getPerson(lot.farmerId)
-    return farmer ~= nil and TheContractorFieldBreakdowns.getUsableYard(farmer) ~= nil
+-- Whether a farmer has nowhere but a field to put bales out.
+function TheContractorBaleSales.isFieldSeller(farmer)
+    return TheContractorFieldBreakdowns.getUsableYard(farmer) == nil
 end
 
--- What a farm's offered, in FILL_TYPE_NAMES order: not from a farmer who's
--- fallen out with it.
+-- Whether a farmer has anywhere at all to: a yard, or a field.
+function TheContractorBaleSales.canSell(farmer)
+    return farmer ~= nil and not farmer.isOfficial and (not TheContractorBaleSales.isFieldSeller(farmer) or
+        TheContractorYardBales.getNearestField(farmer, 0, 0) ~= nil)
+end
+
+-- Whether a lot still has its farmer, with somewhere to put the bales.
+function TheContractorBaleSales.isLotValid(lot)
+    local farmer = g_currentMission.TheContractor.Farmers:getPerson(lot.farmerId)
+    return TheContractorBaleSales.canSell(farmer)
+end
+
+-- Everything there is for sale, in FILL_TYPE_NAMES order, whether or not the
+-- farm can buy it (getBuyProblem). Not a farmer's with nowhere to put them.
 function TheContractorBaleSales:getLots(farmId)
     local order = {}
     for i, fillTypeName in ipairs(TheContractorYardBales.FILL_TYPE_NAMES) do
         order[fillTypeName] = i
     end
-    local relationships = g_currentMission.TheContractor.Relationships
     local lots = {}
     for _, lot in pairs(self.lots) do
-        if TheContractorBaleSales.isLotValid(lot) and not relationships:refuses(farmId, lot.farmerId) and
+        if lot.isListed ~= false and TheContractorBaleSales.isLotValid(lot) and
                 self:getPricePerBale(farmId, lot) ~= nil then
             table.insert(lots, lot)
         end
@@ -232,6 +272,11 @@ function TheContractorBaleSales.getShopPricePerBale(lot)
     return perLiter ~= nil and math.floor(perLiter * lot.baleSize + 0.5) or nil
 end
 
+-- The most of a lot that can be bought at once.
+function TheContractorBaleSales.getMaxPurchase(lot)
+    return math.min(lot.baleCount, lot.maxPurchase or lot.baleCount)
+end
+
 -- Why the farm can't buy so many of a lot now (PROBLEM), or nil. Whether the
 -- yard has room is only known on the server, as they're bought.
 function TheContractorBaleSales:getBuyProblem(farmId, lotId, baleCount)
@@ -239,10 +284,11 @@ function TheContractorBaleSales:getBuyProblem(farmId, lotId, baleCount)
     local tc = g_currentMission.TheContractor
     local lot = self:getLot(lotId)
     local perBale = lot ~= nil and B.isLotValid(lot) and self:getPricePerBale(farmId, lot) or nil
-    if perBale == nil or tc.Company == nil or not tc.Company:hasCompany(farmId) then
+    if perBale == nil or lot.isListed == false or tc.Company == nil or not tc.Company:hasCompany(farmId) then
         return B.PROBLEM.GONE
     end
-    if type(baleCount) ~= "number" or baleCount < 1 or baleCount ~= math.floor(baleCount) then
+    if type(baleCount) ~= "number" or baleCount < 1 or baleCount ~= math.floor(baleCount) or
+            baleCount > (lot.maxPurchase or baleCount) then
         return B.PROBLEM.COUNT
     end
     if baleCount > lot.baleCount then
@@ -262,10 +308,17 @@ function TheContractorBaleSales:getBuyProblem(farmId, lotId, baleCount)
     return nil
 end
 
--- Whether the farmer's telehandler and fork are free to come out.
+-- Whether a lot's bales would go at the edge of a field, not in a yard.
+function TheContractorBaleSales.isFieldLot(lot)
+    return TheContractorBaleSales.isFieldSeller(g_currentMission.TheContractor.Farmers:getPerson(lot.farmerId))
+end
+
+-- Whether the farmer's telehandler and fork are free to come out. Never to a
+-- field.
 function TheContractorBaleSales.isKitFree(lot)
     local farmer = g_currentMission.TheContractor.Farmers:getPerson(lot.farmerId)
-    return farmer ~= nil and TheContractorYardBales.getKit(farmer) ~= nil
+    return farmer ~= nil and not TheContractorBaleSales.isFieldSeller(farmer) and
+        TheContractorYardBales.getKit(farmer) ~= nil
 end
 
 -- The day bales bought now are to be collected by.
@@ -284,6 +337,16 @@ function TheContractorBaleSales:getAreas()
             collection.length))
     end
     return areas
+end
+
+-- Whether bought bales are still lying at a field's edge (Jobs:isFieldProtected).
+function TheContractorBaleSales:isFieldInUse(fieldId)
+    for _, collection in pairs(self.collections) do
+        if fieldId ~= 0 and collection.fieldId == fieldId then
+            return true
+        end
+    end
+    return false
 end
 
 -- A farm's collections by the key of their marking and circle, "bales_<id>".
@@ -343,16 +406,16 @@ end
 
 -- The shop's bales a fill type can be sold as: { baleFilename, liters,
 -- isRoundbale, isWrapped, variationId }, only ones vanilla's manager knows
--- (or they'd never load).
+-- (or they'd never load), and only round ones (the user's call).
 function TheContractorBaleSales.getBaleModels(fillTypeName)
     local fillTypeIndex = g_fillTypeManager:getFillTypeIndexByName(fillTypeName)
     local models = {}
     for _, bale in ipairs(TheContractorYardBales.getShopBales()) do
         local baleIndex = bale.fillTypeIndex == fillTypeIndex and bale.baleFilename ~= nil and
             g_baleManager:getBaleTypeIndexByXMLFilename(bale.baleFilename) or nil
-        if baleIndex ~= nil then
+        if baleIndex ~= nil and g_baleManager:getIsRoundBale(baleIndex) then
             table.insert(models, { baleFilename = bale.baleFilename, liters = bale.liters,
-                isRoundbale = g_baleManager:getIsRoundBale(baleIndex) == true, isWrapped = bale.isWrapped == true,
+                isRoundbale = true, isWrapped = bale.isWrapped == true,
                 variationId = bale.variationId })
         end
     end
@@ -363,59 +426,80 @@ local function pick(list, random)
     return list[math.min(#list, math.floor(random() * #list) + 1)]
 end
 
--- A new lot from a farmer: a fill type by the season (or forcedFillTypeName),
--- one of its bales, and how many. Nil when there's nothing to sell it as.
-function TheContractorBaleSales.pickLot(farmer, random, forcedFillTypeName)
-    local B = TheContractorBaleSales
-    local choices, total = {}, 0
-    for _, fillTypeName in ipairs(TheContractorYardBales.FILL_TYPE_NAMES) do
-        local weight = B.getSeason(fillTypeName)
-        if (forcedFillTypeName == nil or forcedFillTypeName == fillTypeName) and weight > 0 then
-            local models = B.getBaleModels(fillTypeName)
-            if #models > 0 then
-                table.insert(choices, { fillTypeName = fillTypeName, weight = weight, models = models })
-                total = total + weight
-            end
-        end
-    end
-    if #choices == 0 then
+-- A new lot, with no bales in it yet: one of the bales the shop has of the
+-- fill type. Nil when there's nothing to sell it as.
+function TheContractorBaleSales.makeLot(farmer, fillTypeName, random)
+    local models = TheContractorBaleSales.getBaleModels(fillTypeName)
+    if #models == 0 then
         return nil
     end
-    local roll = random() * total
-    local choice = choices[#choices]
-    for _, candidate in ipairs(choices) do
-        roll = roll - candidate.weight
-        if roll < 0 then
-            choice = candidate
-            break
-        end
-    end
-    local model = pick(choice.models, random)
-    -- Never more than the area takes (another mod's huge bales).
-    local maxBales = math.min(B.MAX_BALES[choice.fillTypeName], #B.getLayout(model.baleFilename))
-    if maxBales < 1 then
+    local model = pick(models, random)
+    local maxPurchase = #TheContractorBaleSales.getLayout(model.baleFilename)
+    -- Another mod's bales, too big for the area.
+    if maxPurchase < 1 then
         return nil
     end
-    local minBales = math.min(B.MIN_BALES, maxBales)
     return {
         farmerId = farmer.id,
-        fillTypeName = choice.fillTypeName,
+        fillTypeName = fillTypeName,
         baleSize = model.liters,
         isRoundbale = model.isRoundbale,
-        baleCount = math.min(maxBales, minBales + math.floor(random() * (maxBales - minBales + 1))),
+        baleCount = 0,
+        maxPurchase = maxPurchase,
         baleFilename = model.baleFilename,
         isWrapped = model.isWrapped,
         variationId = model.variationId,
     }
 end
 
--- The most lots there can be this month: fewer when there's less about.
-function TheContractorBaleSales.getMaxLots()
-    local total = 0
-    for _, fillTypeName in ipairs(TheContractorYardBales.FILL_TYPE_NAMES) do
-        total = total + TheContractorBaleSales.getSeason(fillTypeName)
+-- The share of a fill type a farmer uses each month: all of USE_SHARE with
+-- animals to feed on their land, or no yard (sold on, with nowhere to keep
+-- them), else LIGHT_USE of it.
+function TheContractorBaleSales.getUseShare(farmer, fillTypeName)
+    local B = TheContractorBaleSales
+    local share = B.USE_SHARE[fillTypeName]
+    if B.isFieldSeller(farmer) then
+        return share
     end
-    return clamp(math.ceil(total), TheContractorBaleSales.MIN_LOTS, TheContractorBaleSales.MAX_LOTS)
+    local yards = g_currentMission.TheContractor.Yards
+    if yards:getYardUses(farmer.yardFarmlandId).husbandryCount > 0 then
+        return share
+    end
+    for _, farmlandId in ipairs(farmer.farmlandIds or {}) do
+        if yards:getYardUses(farmlandId).husbandryCount > 0 then
+            return share
+        end
+    end
+    return share * B.LIGHT_USE
+end
+
+-- What a farmer has of a fill type a month on: some used, some made.
+function TheContractorBaleSales.getNextStock(fillTypeName, baleCount, periodIndex, useShare, random)
+    local B = TheContractorBaleSales
+    local made = B.MADE[fillTypeName][(periodIndex - 1) % Environment.PERIODS_IN_YEAR + 1]
+    local spread = 1 + (random() * 2 - 1) * B.MADE_SPREAD
+    -- The last random() rounds it to whole bales, fair either way.
+    return clamp(math.floor(baleCount * (1 - useShare) + made * spread + random()), 0, B.MAX_STOCK)
+end
+
+-- Server: whether each lot's farmer has somewhere to put bales now: a yard,
+-- or a free grass field. Returns whether any changed.
+function TheContractorBaleSales:updateListed()
+    local B = TheContractorBaleSales
+    local farmers = g_currentMission.TheContractor.Farmers
+    local listed, changed = {}, false
+    for _, lot in pairs(self.lots) do
+        if listed[lot.farmerId] == nil then
+            local farmer = farmers:getPerson(lot.farmerId)
+            listed[lot.farmerId] = farmer ~= nil and (not B.isFieldSeller(farmer) or
+                #TheContractorYardBales.getDropFields(farmer, false, true) > 0)
+        end
+        if (lot.isListed ~= false) ~= listed[lot.farmerId] then
+            changed = true
+        end
+        lot.isListed = listed[lot.farmerId]
+    end
+    return changed
 end
 
 -- Server: lots whose farmer (or their yard) has gone. Returns whether any did.
@@ -430,43 +514,65 @@ function TheContractorBaleSales:dropInvalidLots()
     return dropped
 end
 
--- Server: the list for this month: some lots gone, and new ones from farmers
--- with none. all (tcDebug): every one new, of forcedFillTypeName if given.
-function TheContractorBaleSales:refreshLots(random, all, forcedFillTypeName)
+-- Server: every farmer's stock brought up to this month. all (new farmers,
+-- tcDebug), or a list never made before: from nothing, as a usual farmer's
+-- would be by now. fullFillTypeName (tcDebug): as many of that as they keep.
+function TheContractorBaleSales:refreshLots(random, all, fullFillTypeName)
     local B = TheContractorBaleSales
-    self.stockedPeriodIndex = TCCalendar.getPeriodIndex()
+    local periodIndex = TCCalendar.getPeriodIndex()
+    local months = B.WARM_UP_MONTHS
+    if all or self.stockedPeriodIndex == nil then
+        self.lots = {}
+    else
+        months = clamp(periodIndex - self.stockedPeriodIndex, 1, B.WARM_UP_MONTHS)
+    end
+    self.stockedPeriodIndex = periodIndex
     self:dropInvalidLots()
-    local hasLot, count = {}, 0
-    for id, lot in pairs(self.lots) do
-        if all or random() < B.LEAVE_CHANCE then
-            self.lots[id] = nil
-        else
-            hasLot[lot.farmerId] = true
-            count = count + 1
-        end
+    local lotsByFarmer = {}
+    for _, lot in pairs(self.lots) do
+        lotsByFarmer[lot.farmerId] = lotsByFarmer[lot.farmerId] or {}
+        lotsByFarmer[lot.farmerId][lot.fillTypeName] = lot
     end
-    local farmers = {}
     for _, farmer in ipairs(g_currentMission.TheContractor.Farmers:getFarmers()) do
-        if not farmer.isOfficial and not hasLot[farmer.id] and
-                TheContractorFieldBreakdowns.getUsableYard(farmer) ~= nil then
-            table.insert(farmers, farmer)
+        if B.canSell(farmer) then
+            local held = lotsByFarmer[farmer.id] or {}
+            for _, fillTypeName in ipairs(TheContractorYardBales.FILL_TYPE_NAMES) do
+                local lot = held[fillTypeName] or B.makeLot(farmer, fillTypeName, random)
+                if lot ~= nil then
+                    self:restockLot(lot, periodIndex, months, B.getUseShare(farmer, fillTypeName), random,
+                        fillTypeName == fullFillTypeName)
+                end
+            end
         end
     end
-    local wanted = B.MIN_LOTS + math.floor(random() * (B.getMaxLots() - B.MIN_LOTS + 1))
-    while count < wanted and #farmers > 0 do
-        local farmer = table.remove(farmers, math.min(#farmers, math.floor(random() * #farmers) + 1))
-        local lot = B.pickLot(farmer, random, forcedFillTypeName)
-        if lot == nil then
-            break
+    self:updateListed()
+    self:broadcast()
+end
+
+-- Server: one lot run on so many months, up to this one. A lot with nothing
+-- left isn't kept.
+function TheContractorBaleSales:restockLot(lot, periodIndex, months, useShare, random, isFull)
+    local B = TheContractorBaleSales
+    local before = lot.baleCount
+    for month = periodIndex - months + 1, periodIndex do
+        lot.baleCount = B.getNextStock(lot.fillTypeName, lot.baleCount, month, useShare, random)
+    end
+    if isFull then
+        lot.baleCount = B.MAX_STOCK
+    end
+    if lot.baleCount <= 0 then
+        if lot.id ~= nil then
+            self.lots[lot.id] = nil
         end
+        return
+    end
+    if lot.id == nil then
         lot.id = self.nextLotId
         self.nextLotId = self.nextLotId + 1
         self.lots[lot.id] = lot
-        count = count + 1
-        TCLog.info("TheContractor: bale lot %d: farmer #%d has %d %s bales of %.0f l", lot.id, lot.farmerId,
-            lot.baleCount, lot.fillTypeName, lot.baleSize)
     end
-    self:broadcast()
+    TCLog.info("TheContractor: bale lot %d: farmer #%d has %d %s bales of %.0f l (%d last month)", lot.id, lot.farmerId,
+        lot.baleCount, lot.fillTypeName, lot.baleSize, before)
 end
 
 -- Server, once the farmers have been made again (268): their lots went with
@@ -552,11 +658,30 @@ function TheContractorBaleSales.spawnBales(farmId, lot, area, baleCount)
             -- ferment, so it's ready as it is.
             if lot.isWrapped then
                 bale:setWrappingState(1)
+                bale:setColor(unpack(B.WRAP_COLOR))
             end
             table.insert(ids, bale:getUniqueId())
         end
     end
     return ids
+end
+
+-- Where in a farmer's yard bales go: the area, the field nearest it (or nil
+-- for no room), and the farmer's kit: beside them if there's room for both,
+-- else nil.
+function TheContractorBaleSales.pickYardArea(farmer, yardFarmlandId)
+    local kit = TheContractorYardBales.getKit(farmer)
+    local area = nil
+    if kit ~= nil then
+        area = TheContractorYardBales.pickDropArea(yardFarmlandId,
+            TheContractorFarmerFleet.getFootprint(kit.model, kit.attachment), math.random)
+    end
+    if area == nil then
+        kit = nil
+        area = TheContractorYardBales.pickDropArea(yardFarmlandId, nil, math.random)
+    end
+    local field = area ~= nil and TheContractorYardBales.getNearestField(farmer, area.x, area.z) or nil
+    return area, field, kit
 end
 
 -- Server (TCBaleSalesEvent): the farm buys so many of a lot. Returns why not
@@ -576,23 +701,17 @@ function TheContractorBaleSales:requestBuy(farmId, lotId, baleCount)
     local lot = self:getLot(lotId)
     local farmer = tc.Farmers:getPerson(lot.farmerId)
     local yardFarmlandId = TheContractorFieldBreakdowns.getUsableYard(farmer)
-
-    -- Beside the telehandler if there's room for both, or without it.
-    local kit = TheContractorYardBales.getKit(farmer)
-    local area = nil
-    if kit ~= nil then
-        area = TheContractorYardBales.pickDropArea(yardFarmlandId,
-            TheContractorFarmerFleet.getFootprint(kit.model, kit.attachment), math.random)
+    local area, field, kit = nil, nil, nil
+    if yardFarmlandId ~= nil then
+        area, field, kit = B.pickYardArea(farmer, yardFarmlandId)
+    else
+        area = TheContractorYardBales.pickFieldDrop(farmer, math.random, false, true)
+        field = area ~= nil and area.field or nil
     end
-    if area == nil then
-        kit = nil
-        area = TheContractorYardBales.pickDropArea(yardFarmlandId, nil, math.random)
-    end
-    local field = area ~= nil and TheContractorYardBales.getNearestField(farmer, area.x, area.z) or nil
     if field == nil then
-        TCLog.info("TheContractor: farm %d can't buy lot %d: no room in farmer #%d's yard %d", farmId, lotId,
-            farmer.id, yardFarmlandId)
-        return B.PROBLEM.NO_ROOM
+        TCLog.info("TheContractor: farm %d can't buy lot %d: farmer #%d has no %s", farmId, lotId, farmer.id,
+            yardFarmlandId ~= nil and "room in yard " .. yardFarmlandId or "grass field free to put them on")
+        return yardFarmlandId ~= nil and B.PROBLEM.NO_ROOM or B.PROBLEM.NO_FIELD
     end
 
     local perBale = self:getPricePerBale(farmId, lot)
@@ -613,15 +732,17 @@ function TheContractorBaleSales:requestBuy(farmId, lotId, baleCount)
     local collection = {
         id = self.nextCollectionId, farmId = farmId, farmerId = farmer.id, fillTypeName = lot.fillTypeName,
         baleSize = lot.baleSize, baleCount = #baleIds, x = area.x, z = area.z, rotY = area.rotY, width = area.width,
-        length = area.length, baleIds = baleIds,
+        length = area.length, baleIds = baleIds, fieldId = yardFarmlandId == nil and field:getId() or 0,
     }
     self.nextCollectionId = self.nextCollectionId + 1
     self.collections[collection.id] = collection
     local job = self:createJob(collection, yardFarmlandId, field:getId(), kit, area)
     collection.jobId = job ~= nil and job.id or nil
+    self:updateListed()
     self:broadcast()
-    TCLog.info("TheContractor: farm %d buys %d %s bales of %.0f l from farmer #%d for %.0f, in yard %d at %.0f, %.0f (job %s, %s telehandler)",
-        farmId, #baleIds, lot.fillTypeName, lot.baleSize, farmer.id, cost, yardFarmlandId, area.x, area.z,
+    TCLog.info("TheContractor: farm %d buys %d %s bales of %.0f l from farmer #%d for %.0f, %s at %.0f, %.0f (job %s, %s telehandler)",
+        farmId, #baleIds, lot.fillTypeName, lot.baleSize, farmer.id, cost,
+        yardFarmlandId ~= nil and "in yard " .. yardFarmlandId or "on field " .. field:getId(), area.x, area.z,
         tostring(collection.jobId), kit ~= nil and "with their" or "no")
     return nil, collection
 end
@@ -635,7 +756,9 @@ function TheContractorBaleSales:createJob(collection, yardFarmlandId, fieldId, k
         liters = collection.baleCount * collection.baleSize, x = area.x, z = area.z, rotY = area.rotY,
         width = area.width, length = area.length,
     }
-    if kit ~= nil then
+    if yardFarmlandId == nil then
+        yard.fieldDrop = true
+    elseif kit ~= nil then
         yard.kitX, yard.kitZ, yard.kitRotY = area.kitX, area.kitZ, area.kitRotY
         yard.machineId, yard.attachmentMachineId = kit.machine.id, kit.attachment.machineId
     else
@@ -739,7 +862,8 @@ function TheContractorBaleSales:onCollectionMissed(job)
         return
     end
     tc.Relationships:adjust(job.farmId, collection.farmerId, -B.MISSED_LOSS, B.MISSED_REASON)
-    tc.Inbox:postMessage(job.farmId, B.MESSAGE_KIND, "tc_baleSales_leftTitle", "tc_baleSales_leftBody", {},
+    tc.Inbox:postMessage(job.farmId, B.MESSAGE_KIND, "tc_baleSales_leftTitle",
+        collection.fieldId ~= 0 and "tc_baleSales_leftFieldBody" or "tc_baleSales_leftBody", {},
         { B.SHOW_ON_MAP_ACTION, TheContractorInbox.DISMISS_ACTION }, { farmerId = collection.farmerId,
             fillTypeName = collection.fillTypeName, baleCount = #collection.baleIds, collectionId = collection.id })
 end
@@ -758,6 +882,13 @@ function TheContractorBaleSales:update(dt)
     end
     if next(self.collections) ~= nil then
         self:checkCollections()
+    end
+    self.listedCheckMs = self.listedCheckMs + TheContractorBaleSales.CHECK_MS
+    if self.listedCheckMs >= TheContractorBaleSales.LISTED_CHECK_MS then
+        self.listedCheckMs = 0
+        if self:updateListed() then
+            self:broadcast()
+        end
     end
 end
 
@@ -786,7 +917,7 @@ end
 -- Save and stream ---------------------------------------------------------------------
 
 local AREA_FIELDS = { "x", "z", "rotY", "width", "length", "baleSize" }
-local COLLECTION_INTS = { "farmId", "farmerId", "baleCount" }
+local COLLECTION_INTS = { "farmId", "farmerId", "baleCount", "fieldId" }
 
 function TheContractorBaleSales:loadFromXMLFile(xmlFile)
     if not g_currentMission:getIsServer() then
@@ -796,7 +927,9 @@ function TheContractorBaleSales:loadFromXMLFile(xmlFile)
     self.lots, self.collections = {}, {}
     self.nextLotId = getXMLInt(xmlFile, base .. "#nextLotId") or 1
     self.nextCollectionId = getXMLInt(xmlFile, base .. "#nextCollectionId") or 1
-    self.stockedPeriodIndex = getXMLInt(xmlFile, base .. "#stockedPeriodIndex")
+    -- Not under its old name, stockedPeriodIndex: a save with that has a list
+    -- from before every farmer kept stock, so it's made again.
+    self.stockedPeriodIndex = getXMLInt(xmlFile, base .. "#stockMonth")
     local i = 0
     while hasXMLProperty(xmlFile, string.format("%s.lot(%d)", base, i)) do
         local key = string.format("%s.lot(%d)", base, i)
@@ -812,10 +945,14 @@ function TheContractorBaleSales:loadFromXMLFile(xmlFile)
         }
         local filename = getXMLString(xmlFile, key .. "#baleFilename")
         lot.baleFilename = filename ~= nil and NetworkUtil.convertFromNetworkFilename(filename) or nil
-        -- One of a bale mod that's gone isn't for sale any more.
+        -- One of a bale mod that's gone isn't for sale any more, nor a square
+        -- one (sold until only round ones were, so an older save can have them).
+        local baleIndex = lot.baleFilename ~= nil and
+            g_baleManager:getBaleTypeIndexByXMLFilename(lot.baleFilename) or nil
         if lot.id ~= nil and lot.farmerId ~= nil and lot.baleSize ~= nil and lot.baleCount > 0 and
-                TheContractorBaleSales.SHOP_SHARE[lot.fillTypeName or ""] ~= nil and lot.baleFilename ~= nil and
-                g_baleManager:getBaleTypeIndexByXMLFilename(lot.baleFilename) ~= nil then
+                TheContractorBaleSales.SHOP_SHARE[lot.fillTypeName or ""] ~= nil and baleIndex ~= nil and
+                g_baleManager:getIsRoundBale(baleIndex) then
+            lot.maxPurchase = #TheContractorBaleSales.getLayout(lot.baleFilename)
             self.lots[lot.id] = lot
         end
         i = i + 1
@@ -860,7 +997,7 @@ function TheContractorBaleSales:saveToXmlFile(xmlFile)
     setXMLInt(xmlFile, base .. "#nextLotId", self.nextLotId)
     setXMLInt(xmlFile, base .. "#nextCollectionId", self.nextCollectionId)
     if self.stockedPeriodIndex ~= nil then
-        setXMLInt(xmlFile, base .. "#stockedPeriodIndex", self.stockedPeriodIndex)
+        setXMLInt(xmlFile, base .. "#stockMonth", self.stockedPeriodIndex)
     end
     for i, lot in ipairs(getSorted(self.lots)) do
         local key = string.format("%s.lot(%d)", base, i - 1)
@@ -906,6 +1043,8 @@ function TheContractorBaleSales:writeStream(streamId)
         streamWriteFloat32(streamId, lot.baleSize)
         streamWriteBool(streamId, lot.isRoundbale)
         streamWriteInt32(streamId, lot.baleCount)
+        streamWriteInt32(streamId, lot.maxPurchase or lot.baleCount)
+        streamWriteBool(streamId, lot.isListed ~= false)
     end
     streamWriteInt32(streamId, #collections)
     for _, collection in ipairs(collections) do
@@ -926,7 +1065,8 @@ function TheContractorBaleSales:readStream(streamId)
     for _ = 1, streamReadInt32(streamId) do
         local lot = { id = streamReadInt32(streamId), farmerId = streamReadInt32(streamId),
             fillTypeName = streamReadString(streamId), baleSize = streamReadFloat32(streamId),
-            isRoundbale = streamReadBool(streamId), baleCount = streamReadInt32(streamId) }
+            isRoundbale = streamReadBool(streamId), baleCount = streamReadInt32(streamId),
+            maxPurchase = streamReadInt32(streamId), isListed = streamReadBool(streamId) }
         self.lots[lot.id] = lot
     end
     for _ = 1, streamReadInt32(streamId) do
@@ -957,7 +1097,7 @@ end
 function TheContractorBaleSales.registerConsoleCommands()
     TCConsole.register("debug", "baleLots", {
         args = "[straw|hay|silage]",
-        description = "Make the farmers' bales for sale again, all of one kind if you name it",
+        description = "Make the farmers' bales for sale again, with all they can keep of one kind if you name it",
         run = function(farmId, args)
             local fillTypeName = nil
             if args[1] ~= nil then
@@ -975,7 +1115,7 @@ function TheContractorBaleSales.registerConsoleCommands()
                     TheContractorBaleSales.getShopPricePerBale(lot) or 0))
             end
             return #lines > 0 and table.concat(lines, "\n") or
-                "Nothing for sale: no farmer has a yard of their own, or the shop sells no such bales."
+                "Nothing for sale: no farmer has a yard or a field, or the shop sells no such bales."
         end,
     })
 end

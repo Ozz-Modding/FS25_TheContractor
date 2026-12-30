@@ -52,6 +52,12 @@ RS.FIELD_REACH = 7
 RS.RATE_PER_METRE = 2
 RS.MIN_PAY = 1500
 
+-- The salt the logbook puts down to a job, litres a metre of road salted: an
+-- estimate, never measured, from one done in game (900 l over 1,950 m). The
+-- base game's spreader at its full 10 m uses over twice that.
+RS.SALT_FILL_TYPE = "ROADSALT"
+RS.SALT_PER_METRE = 900 / 1950
+
 RS.MAX_KMH = 21
 RS.ROAD_REACH = 7
 -- How much of a section, either side of its middle, counts as its middle.
@@ -300,6 +306,16 @@ function RS.getJobCompletion(job)
         return 0
     end
     return TheContractorRoadsideVerges.getCompletion(job.verge, TCJobProgress.getSuccessFactor())
+end
+
+-- Litres of salt the job's reckoned to have used, for the road salted so far.
+function RS.getEstimatedSalt(job)
+    local verge = job.verge
+    if verge == nil or #verge.sections == 0 then
+        return 0
+    end
+    local done = #verge.sections - TheContractorRoadsideVerges.getSectionsLeft(verge)
+    return (verge.metres or 0) * done / #verge.sections * RS.SALT_PER_METRE
 end
 
 -- Save and sync -----------------------------------------------------------------------

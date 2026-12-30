@@ -218,3 +218,53 @@ test("reset forgets the bales waiting to drop", function()
     TCFieldPreparation.update(16)
     assertEquals(bale.isDeleted, nil)
 end)
+
+-- 280: a hired crew's bales go as they're dropped ------------------------------------
+
+local function addHiredJob(world, baler)
+    _G.MathUtil = { vector2Length = function(x, z) return math.sqrt(x * x + z * z) end }
+    local job = addJob()
+    job.state = TheContractorJob.STATE.IN_PROGRESS
+    job.assignedWorkerId = 3
+    job.workTotal = 1000
+    job.assignedEquipmentIds = { NetworkUtil.getObjectId(baler) }
+    g_farmManager = { getFarms = function() return { { farmId = 1 } } end }
+    g_currentMission.TheContractor.Jobs = { getAllJobs = function() return { job } end }
+    return job
+end
+
+test("a hired worker's bale goes once the baler's moved clear of it", function()
+    local world = setup()
+    local held = addBale(world, { x = 60 })
+    local baler = addBaler(world, { x = 10 }, { held })
+    addHiredJob(world, baler)
+    local near = addBale(world, { x = 10 + TCFieldPreparation.DROPPED_BALE_DISTANCE - 1 })
+    local clear = addBale(world, { x = 10 + TCFieldPreparation.DROPPED_BALE_DISTANCE + 1 })
+    local otherFarm = addBale(world, { x = 60, farmId = 2 })
+
+    TCFieldPreparation.update(TCFieldPreparation.DROPPED_BALES_INTERVAL_MS)
+    assertTrue(clear.isDeleted, "clear of the baler")
+    assertEquals(near.isDeleted, nil, "just dropped")
+    assertEquals(held.isDeleted, nil, "still in the baler")
+    assertEquals(otherFarm.isDeleted, nil, "another farm's")
+
+    baler.rootNode.x = 60
+    TCFieldPreparation.update(TCFieldPreparation.DROPPED_BALES_INTERVAL_MS)
+    assertTrue(near.isDeleted, "once it's moved off")
+end)
+
+test("the player's own baling, and a player farm's crop, keep their bales on the ground", function()
+    for _, change in ipairs({ { player = true }, { ownField = true }, { customerFarmId = 2 } }) do
+        local world = setup()
+        local baler = addBaler(world, { x = 10 }, {})
+        local job = addHiredJob(world, baler)
+        if change.player then
+            job.assignedWorkerId = nil
+        end
+        job.ownField = change.ownField == true
+        job.customerFarmId = change.customerFarmId
+        local bale = addBale(world, { x = 60 })
+        TCFieldPreparation.update(TCFieldPreparation.DROPPED_BALES_INTERVAL_MS)
+        assertEquals(bale.isDeleted, nil)
+    end
+end)

@@ -319,7 +319,7 @@ end)
 
 -- Who can do it -----------------------------------------------------------------
 
-test("baling is the player's alone, with or without the delivery", function()
+test("a worker can bale, but not deliver, nor bale rows the player made", function()
     local world = setup()
     local baleAndDeliver = addJob(world, "bale", true)
     local plainBale = addJob(world, "bale", false)
@@ -327,8 +327,12 @@ test("baling is the player's alone, with or without the delivery", function()
     assertEquals(TheContractorAllocation.getCrewShapeError(baleAndDeliver, {}), nil, "player alone")
     assertEquals(TheContractorAllocation.getCrewShapeError(baleAndDeliver, { 1 }), "tc_allocation_playerOnly")
     assertEquals(TheContractorAllocation.getCrewShapeError(baleAndDeliver, { 1, 2 }), "tc_allocation_playerOnly")
-    assertEquals(TheContractorAllocation.getCrewShapeError(plainBale, {}), nil, "player alone, no delivery")
-    assertEquals(TheContractorAllocation.getCrewShapeError(plainBale, { 1 }), "tc_allocation_playerOnly")
+    assertEquals(TheContractorAllocation.getCrewShapeError(plainBale, { 1 }), nil, "one worker baling")
+    plainBale.ownField = true
+    assertEquals(TheContractorAllocation.getCrewShapeError(plainBale, { 1 }), "tc_allocation_playerOnly", "own field")
+    plainBale.ownField = false
+    plainBale.customerFarmId = 2
+    assertEquals(TheContractorAllocation.getCrewShapeError(plainBale, { 1 }), "tc_allocation_playerOnly", "posted")
 end)
 
 test("a straw delivery is the player's alone and needs no equipment", function()

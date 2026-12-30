@@ -1821,7 +1821,7 @@
 		<text name="tc_yardBales_fieldAdvertBody" text="He visto tu anuncio de pacas de %s. ¿Podrías llevar unas %s (%s) al campo %s? Déjalas en el suelo en la zona que te marcaré en su borde (aparecerá en tu mapa cuando aceptes). Allí no tengo manipulador telescópico, así que necesitarás tu propio equipo para descargarlas. Gracias, %s" />
 		<text name="tc_yardBales_fieldLocation" text="%s, campo %s" />
 		<text name="tc_yardBales_kitLabel" text="Manipulador telescópico" />
-		<text name="tc_yardBales_kitProvided" text="Del agricultor, junto a la zona" />
+		<text name="tc_yardBales_kitProvided" text="%s lo dejará fuera para que lo uses" />
 		<text name="tc_yardBales_kitNone" text="Ninguno: lleva el tuyo" />
 		<text name="tc_yardBales_fill_STRAW" text="paja" />
 		<text name="tc_yardBales_fill_DRYGRASS_WINDROW" text="heno" />
@@ -1914,6 +1914,7 @@
 		<text name="tc_baleSales_sectionPrice" text="Precio" />
 		<text name="tc_baleSales_sectionSeller" text="Vendedor" />
 		<text name="tc_baleSales_available" text="En venta" />
+		<text name="tc_baleSales_atOnce" text="Máximo por compra" />
 		<text name="tc_baleSales_shape" text="Forma" />
 		<text name="tc_baleSales_round" text="Redonda" />
 		<text name="tc_baleSales_square" text="Cuadrada" />
@@ -1927,10 +1928,21 @@
 		<text name="tc_baleSales_dialog_kit" text="El manipulador telescópico del agricultor estará allí para cargarlas." />
 		<text name="tc_baleSales_dialog_noKit" text="El manipulador telescópico del agricultor no está libre: lleva el tuyo." />
 		<text name="tc_baleSales_dialog_buy" text="Comprar" />
+		<text name="tc_baleSales_chipRefuses" text="No vende" />
+		<text name="tc_baleSales_cantBuy" text="No se puede comprar" />
+		<text name="tc_baleSales_reason_refuses" text="Este agricultor está enemistado contigo" />
+		<text name="tc_baleSales_reason_busy" text="Tiene otro trabajo en marcha" />
+		<text name="tc_baleSales_reason_funds" text="No te alcanza ni para una" />
+		<text name="tc_baleSales_collectFrom" text="Recogida" />
+		<text name="tc_baleSales_fromYard" text="Su patio" />
+		<text name="tc_baleSales_fromField" text="El borde de uno de sus campos" />
+		<text name="tc_baleSales_dialog_field" text="Este agricultor no tiene patio: las dejará al borde de un campo. Lleva tu propio cargador." />
+		<text name="tc_baleSales_problem_noField" text="Ahora no hay ningún campo suyo libre para dejar las pacas. Inténtalo más tarde o compra a otro." />
+		<text name="tc_baleSales_leftFieldBody" text="Tus pacas de %s siguen en mi campo, quedan %d, y me estorban. Ven a recogerlas en cuanto puedas, por favor. %s" />
 		<text name="tc_baleSales_problem_gone" text="Esas pacas ya no están en venta." />
 		<text name="tc_baleSales_problem_count" text="Elige cuántas pacas comprar." />
 		<text name="tc_baleSales_problem_refuses" text="Este agricultor no quiere tratos contigo por ahora." />
-		<text name="tc_baleSales_problem_busy" text="Hay otro trabajo en marcha en el patio de este agricultor. Vuelve a intentarlo cuando termine." />
+		<text name="tc_baleSales_problem_busy" text="Este agricultor tiene otro trabajo en marcha. Vuelve a intentarlo cuando termine." />
 		<text name="tc_baleSales_problem_funds" text="No puedes pagar tantas." />
 		<text name="tc_baleSales_problem_noRoom" text="No hay sitio para las pacas en el patio del agricultor. Inténtalo más tarde o compra a otro." />
 		<text name="tc_baleSales_problem_permission" text="No tienes permiso para comprar para tu granja." />
@@ -3076,7 +3088,8 @@
 		<text name="tc_supplies_columnBale" text="Pacas" />
 		<text name="tc_supplies_columnAdvert" text="Anuncio" />
 		<text name="tc_supplies_emptyBales" text="No hay pacas de paja, heno ni ensilado en la granja" />
-		<text name="tc_supplies_viewBaleSales" text="En venta" />
+		<text name="tc_supplies_yourBales" text="Tus pacas" />
+		<text name="tc_supplies_farmersBales" text="En venta por agricultores" />
 		<text name="tc_supplies_columnForSale" text="En venta" />
 		<text name="tc_supplies_columnBalePrice" text="Precio por paca" />
 		<text name="tc_supplies_emptyBaleSales" text="Ningún agricultor vende pacas este mes" />
@@ -3182,7 +3195,7 @@
 		<text name="tc_help_jobTypes_2_title" text="Cosecha y transporte" />
 		<text name="tc_help_jobTypes_2" text="La cosecha pertenece al cliente y debe llegar al punto de venta indicado en la oferta (si tu granja no puede descargar allí, o si solo es parte del paisaje, se traslada al punto de venta que mejor pague). Se necesitan dos trabajadores, uno para la cosecha y otro para el transporte, o puedes hacerlo todo tú solo. La cosecha solo se puede descargar allí." />
 		<text name="tc_help_jobTypes_3_title" text="Pacas" />
-		<text name="tc_help_jobTypes_3" text="Los trabajos de empacado son solo para ti, ya que el ayudante de IA del juego no puede empacar, pero alguien de tu personal puede conducir la empacadora con Courseplay. Empacar y entregar significa empacar la paja y llevar las pacas a un comprador; solo usted puede hacerlo. Entregar paja significa recoger las pacas que ya están en el campo y entregarlas. Esas pacas solo cuentan para su propio trabajo, y solo su comprador las acepta: si se depositan en cualquier otro lugar, se quedan donde caen." />
+		<text name="tc_help_jobTypes_3" text="Los trabajadores pueden hacer trabajos de empacado, y sus pacas se retiran según caen. El ayudante de IA del juego también puede usar tu empacadora: en tus propias hileras, ajusta la anchura en su configuración para que coincida, y por eso empacar tus campos es solo cosa tuya. Empacar y entregar significa empacar la paja y llevar las pacas a un comprador; solo usted puede hacerlo. Entregar paja significa recoger las pacas que ya están en el campo y entregarlas. Esas pacas solo cuentan para su propio trabajo, y solo su comprador las acepta: si se depositan en cualquier otro lugar, se quedan donde caen." />
 		<text name="tc_help_jobTypes_4_title" text="Otros trabajos" />
 		<text name="tc_help_jobTypes_4" text="Algunos trabajos surgen de situaciones puntuales: limpiar vertidos ilegales o árboles caídos, arar un campo que han sido destrozados por conductores imprudentes o ayudar a un agricultor. Estos trabajos se tratan en sus propias páginas." />
 		<text name="tc_help_jobTypes_5_title" text="¿Quién puede hacerlo?" />
@@ -3508,7 +3521,7 @@
 		<text name="tc_help_yardJobs_7_title" text="Vender animales" />
 		<text name="tc_help_yardJobs_7" text="Un agricultor con animales en su patio quiere vender algunos y no tiene quien conduzca. Su remolque de ganado espera cargado en el patio, o al borde de uno de sus campos si no hay sitio. Trae un tractor, llévalo al tratante de ganado y detente: los animales se descargan solos. Después devuelve el remolque a donde lo encontraste y desengánchalo. Se te paga el transporte; el dinero de los animales es suyo. Si se venden pero el remolque no ha vuelto en la fecha límite, cobras la mitad y el agricultor te valora menos." />
 		<text name="tc_help_yardJobs_8_title" text="Comprar pacas" />
-		<text name="tc_help_yardJobs_8" text="¿Te falta paja, heno o ensilado? Mira lo que les sobra a los agricultores en la vista En venta de la pestaña Suministros. Es más barato que la tienda y la lista cambia cada mes: el heno abunda en verano y la paja tras la cosecha. Un agricultor que te aprecia pide un poco menos, y uno enemistado contigo no te vende. Al pagar, las pacas quedan en una zona marcada de su patio para que las recojas, con su manipulador telescópico para cargar si está libre. Recógelas antes de que acabe el día (o el siguiente, si compras a partir de las 14:00). Las que dejes siguen siendo tuyas, pero al agricultor no le gustará." />
+		<text name="tc_help_yardJobs_8" text="¿Te falta paja, heno o ensilado? Mira lo que les sobra a los agricultores en la vista Pacas de la pestaña Suministros. Es más barato que la tienda y la lista cambia cada mes: el heno abunda en verano y la paja tras la cosecha. Un agricultor que te aprecia pide un poco menos, y uno enemistado contigo no te vende. Al pagar, las pacas quedan en una zona marcada de su patio para que las recojas, con su manipulador telescópico para cargar si está libre. Un agricultor sin patio las deja al borde de un campo, así que lleva tu propio cargador. Recógelas antes de que acabe el día (o el siguiente, si compras a partir de las 14:00). Las que dejes siguen siendo tuyas, pero al agricultor no le gustará." />
 		<text name="tc_help_cat_show" text="Feria agrícola" />
 		<text name="tc_help_show_title" text="Feria del condado" />
 		<text name="tc_help_show_1" text="Cada año, a finales del verano, después de la cosecha, un agricultor organiza la feria del condado en su terreno: clases de ganado en un recinto de césped y una competición de arado en el rastrojo contiguo (donde los campos son pequeños, en otro campo cercano; la pestaña Feria lo indica, y cada parcela aparece en el mapa el día del evento), todo en un mismo día. Se anuncia con dos o tres meses de antelación en la bandeja de entrada, con un recordatorio una semana antes y otro el mismo día. Se colocan carteles en la zona un mes antes y el lugar se marca en el mapa. Nunca hay subasta y feria al mismo tiempo." />

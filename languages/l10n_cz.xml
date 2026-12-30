@@ -1821,7 +1821,7 @@
 		<text name="tc_yardBales_fieldAdvertBody" text="Viděl jsem váš inzerát na balíky (%s). Mohl byste jich přivézt asi %s (%s) na pole %s? Položte je na zem v místě, které vám vyznačím na jeho okraji (po přijetí se objeví na mapě). Teleskopický nakladač tam nemám, takže na vyložení budete potřebovat vlastní techniku. Díky, %s" />
 		<text name="tc_yardBales_fieldLocation" text="%s – pole %s" />
 		<text name="tc_yardBales_kitLabel" text="Teleskopický nakladač" />
-		<text name="tc_yardBales_kitProvided" text="Farmářův, vedle místa" />
+		<text name="tc_yardBales_kitProvided" text="%s ho nechá venku, abyste ho mohli použít" />
 		<text name="tc_yardBales_kitNone" text="Žádný: vlastní technika" />
 		<text name="tc_yardBales_fill_STRAW" text="sláma" />
 		<text name="tc_yardBales_fill_DRYGRASS_WINDROW" text="seno" />
@@ -1914,6 +1914,7 @@
 		<text name="tc_baleSales_sectionPrice" text="Cena" />
 		<text name="tc_baleSales_sectionSeller" text="Prodejce" />
 		<text name="tc_baleSales_available" text="Na prodej" />
+		<text name="tc_baleSales_atOnce" text="Najednou nejvýše" />
 		<text name="tc_baleSales_shape" text="Tvar" />
 		<text name="tc_baleSales_round" text="Kulatý" />
 		<text name="tc_baleSales_square" text="Hranatý" />
@@ -1927,10 +1928,21 @@
 		<text name="tc_baleSales_dialog_kit" text="Teleskopický nakladač farmáře bude na místě k naložení." />
 		<text name="tc_baleSales_dialog_noKit" text="Teleskopický nakladač farmáře není volný, vezměte si vlastní." />
 		<text name="tc_baleSales_dialog_buy" text="Koupit" />
+		<text name="tc_baleSales_chipRefuses" text="Neprodá" />
+		<text name="tc_baleSales_cantBuy" text="Nelze koupit" />
+		<text name="tc_baleSales_reason_refuses" text="Jste s ním rozkmotření" />
+		<text name="tc_baleSales_reason_busy" text="Má rozdělanou jinou zakázku" />
+		<text name="tc_baleSales_reason_funds" text="Nemáte ani na jeden" />
+		<text name="tc_baleSales_collectFrom" text="Vyzvednutí" />
+		<text name="tc_baleSales_fromYard" text="Dvůr farmáře" />
+		<text name="tc_baleSales_fromField" text="Okraj jednoho z jeho polí" />
+		<text name="tc_baleSales_dialog_field" text="Farmář nemá dvůr, složí je na okraji svého pole. Vezměte si vlastní nakladač." />
+		<text name="tc_baleSales_problem_noField" text="Farmář teď nemá volné pole, kam by balíky složil. Zkuste to později, nebo nakupte jinde." />
+		<text name="tc_baleSales_leftFieldBody" text="Vaše balíky (%s) jsou pořád na mém poli, zbývá jich %d, a překážejí mi. Odvezte je prosím co nejdříve. %s" />
 		<text name="tc_baleSales_problem_gone" text="Tyto balíky už nejsou na prodej." />
 		<text name="tc_baleSales_problem_count" text="Vyberte, kolik balíků chcete koupit." />
 		<text name="tc_baleSales_problem_refuses" text="Tento farmář s vámi teď nechce obchodovat." />
-		<text name="tc_baleSales_problem_busy" text="Na dvoře tohoto farmáře probíhá jiná zakázka. Zkuste to znovu, až skončí." />
+		<text name="tc_baleSales_problem_busy" text="Tento farmář má rozdělanou jinou zakázku. Zkuste to znovu, až skončí." />
 		<text name="tc_baleSales_problem_funds" text="Tolik si nemůžete dovolit." />
 		<text name="tc_baleSales_problem_noRoom" text="Na dvoře farmáře není pro balíky místo. Zkuste to později, nebo nakupte jinde." />
 		<text name="tc_baleSales_problem_permission" text="Nemáte oprávnění nakupovat pro svou farmu." />
@@ -3076,7 +3088,8 @@
 		<text name="tc_supplies_columnBale" text="Balíky" />
 		<text name="tc_supplies_columnAdvert" text="Inzerát" />
 		<text name="tc_supplies_emptyBales" text="Na farmě nejsou žádné balíky slámy, sena ani siláže" />
-		<text name="tc_supplies_viewBaleSales" text="Na prodej" />
+		<text name="tc_supplies_yourBales" text="Vaše balíky" />
+		<text name="tc_supplies_farmersBales" text="Na prodej od farmářů" />
 		<text name="tc_supplies_columnForSale" text="Na prodej" />
 		<text name="tc_supplies_columnBalePrice" text="Cena za kus" />
 		<text name="tc_supplies_emptyBaleSales" text="Tento měsíc žádný farmář balíky neprodává" />
@@ -3182,7 +3195,7 @@
 		<text name="tc_help_jobTypes_2_title" text="Sklizeň a odvoz" />
 		<text name="tc_help_jobTypes_2" text="Úroda patří zákazníkovi a musí dosáhnout prodejního místa uvedeného v nabídce (pokud vaše farma nemůže vyložit úrodu tam, nebo je to jen scenérie, přesune se k nejlépe platícímu, které můžete). Vyžadují to dva pracovníky, jednoho sklízejícího a jednoho odvážejícího, nebo si můžete vše udělat sami. Úrodu nelze vyložit nikde jinde než tam." />
 		<text name="tc_help_jobTypes_3_title" text="Balíky" />
-		<text name="tc_help_jobTypes_3" text="Balíkování můžete dělat jen vy, protože pomocník AI ve hře balíkovat neumí, ale lis může s Courseplay řídit někdo z vašich zaměstnanců. Balení a dodání znamená balíkování slámy a odvoz balíků kupujícímu; Jen vy to můžete udělat. Dodání slámy znamená sbírat balíky, které jsou již na poli, a doručovat je. Tyto balíky se počítají pouze do jejich vlastní zakázky a pouze jejich kupující si je vezme: vyklopte jeden kdekoli jinam a zůstane tam, kde přistane." />
+		<text name="tc_help_jobTypes_3" text="Balíkování mohou dělat i zaměstnanci a jejich balíky se odvážejí, jakmile vypadnou. Pomocník AI ve hře umí pracovat i s vaším lisem: na vlastních řádcích nastavte v jeho nastavení odpovídající šířku, a proto je balíkování vlastních polí jen na vás. Balení a dodání znamená balíkování slámy a odvoz balíků kupujícímu; Jen vy to můžete udělat. Dodání slámy znamená sbírat balíky, které jsou již na poli, a doručovat je. Tyto balíky se počítají pouze do jejich vlastní zakázky a pouze jejich kupující si je vezme: vyklopte jeden kdekoli jinam a zůstane tam, kde přistane." />
 		<text name="tc_help_jobTypes_4_title" text="Další práce" />
 		<text name="tc_help_jobTypes_4" text="Některé práce vznikají z věcí, které se dějí: odklízení skládek nebo spadlých stromů, orání pole, které roztrhali kočárky, nebo pomoc farmáři. Těmto věcem se věnují samostatné stránky." />
 		<text name="tc_help_jobTypes_5_title" text="Kdo to zvládne" />
@@ -3508,7 +3521,7 @@
 		<text name="tc_help_yardJobs_7_title" text="Prodej zvířat" />
 		<text name="tc_help_yardJobs_7" text="Farmář se zvířaty na dvoře jich chce několik prodat a nemá řidiče. Jeho přívěs na zvířata čeká naložený na dvoře, nebo na okraji jednoho z jeho polí, pokud na dvoře není místo. Přijeďte s traktorem, odvezte ho k obchodníkovi se zvířaty a zastavte: zvířata se vyloží sama. Pak přívěs vraťte tam, kde stál, a odpojte ho. Dostanete zaplaceno za dopravu; peníze za zvířata jsou farmářovy. Pokud jsou prodaná, ale přívěs není do termínu zpět, dostanete polovinu a farmář o vás bude mít horší mínění." />
 		<text name="tc_help_yardJobs_8_title" text="Nákup balíků" />
-		<text name="tc_help_yardJobs_8" text="Dochází vám sláma, seno nebo siláž? V pohledu Na prodej na kartě Zásoby uvidíte, co farmářům přebývá. Je to levnější než v obchodě a seznam se každý měsíc mění: seno se nejsnáze shání v létě a sláma po sklizni. Farmář, který si vás váží, chce o něco méně, a ten, který se s vámi rozkmotřil, vám neprodá nic. Po zaplacení na vás balíky čekají ve vyznačené ploše na dvoře, s teleskopickým nakladačem farmáře k naložení, pokud je volný. Odvezte je do konce dne (nebo dalšího dne, pokud nakoupíte od 14:00). Co necháte ležet, je pořád vaše, ale farmáře to nepotěší." />
+		<text name="tc_help_yardJobs_8" text="Dochází vám sláma, seno nebo siláž? V pohledu Balíky na kartě Zásoby uvidíte, co farmářům přebývá. Je to levnější než v obchodě a seznam se každý měsíc mění: seno se nejsnáze shání v létě a sláma po sklizni. Farmář, který si vás váží, chce o něco méně, a ten, který se s vámi rozkmotřil, vám neprodá nic. Po zaplacení na vás balíky čekají ve vyznačené ploše na dvoře, s teleskopickým nakladačem farmáře k naložení, pokud je volný. Farmář bez dvora je složí na okraji svého pole, tam si vezměte vlastní nakladač. Odvezte je do konce dne (nebo dalšího dne, pokud nakoupíte od 14:00). Co necháte ležet, je pořád vaše, ale farmáře to nepotěší." />
 		<text name="tc_help_cat_show" text="Zemědělská výstava" />
 		<text name="tc_help_show_title" text="Okresní výstava" />
 		<text name="tc_help_show_1" text="Každý rok, koncem léta po sklizni, pořádá farmář na svém pozemku okresní výstavu: kurzy chovu hospodářských zvířat na travnatém výstavišti a soutěž v orbě na strništi vedle (kde jsou pole malá, na jiném poli poblíž; záložka Výstava je pojmenována a každý pozemek je v daný den na mapě), to vše v jeden den. Je to oznámeno dva nebo tři měsíce předem ve schránce, s připomínkou týden předem a další v daný den. Cedule jsou v okolí vyvěšeny měsíc předem a místo je označeno na mapě. Nikdy se nekoná aukce a výstava současně." />

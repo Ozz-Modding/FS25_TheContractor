@@ -1821,7 +1821,7 @@
 		<text name="tc_yardBales_fieldAdvertBody" text="Láttam a hirdetésedet a(z) %s bálákról. Elvinnél belőlük körülbelül %s darabot (%s) a(z) %s. táblára? Tedd le őket a földre a területen, amit a szélén kijelölök (a térképen megjelenik, ha igent mondasz). Teleszkópos rakodóm nincs ott, így a lerakodáshoz saját gép kell. Köszönöm, %s" />
 		<text name="tc_yardBales_fieldLocation" text="%s %s. táblája" />
 		<text name="tc_yardBales_kitLabel" text="Teleszkópos rakodó" />
-		<text name="tc_yardBales_kitProvided" text="A gazdáé, a terület mellett" />
+		<text name="tc_yardBales_kitProvided" text="%s kint hagyja, hogy használhasd" />
 		<text name="tc_yardBales_kitNone" text="Nincs: hozd a sajátod" />
 		<text name="tc_yardBales_fill_STRAW" text="szalma" />
 		<text name="tc_yardBales_fill_DRYGRASS_WINDROW" text="széna" />
@@ -1914,6 +1914,7 @@
 		<text name="tc_baleSales_sectionPrice" text="Ár" />
 		<text name="tc_baleSales_sectionSeller" text="Eladó gazda" />
 		<text name="tc_baleSales_available" text="Eladó" />
+		<text name="tc_baleSales_atOnce" text="Egyszerre legfeljebb" />
 		<text name="tc_baleSales_shape" text="Alak" />
 		<text name="tc_baleSales_round" text="Körbála" />
 		<text name="tc_baleSales_square" text="Szögletes" />
@@ -1927,10 +1928,21 @@
 		<text name="tc_baleSales_dialog_kit" text="A gazda teleszkópos rakodója ott lesz a felrakodáshoz." />
 		<text name="tc_baleSales_dialog_noKit" text="A gazda teleszkópos rakodója nem szabad, ezért hozd a sajátodat." />
 		<text name="tc_baleSales_dialog_buy" text="Vásárlás" />
+		<text name="tc_baleSales_chipRefuses" text="Nem ad el" />
+		<text name="tc_baleSales_cantBuy" text="Nem vehető meg" />
+		<text name="tc_baleSales_reason_refuses" text="Ez a gazda haragban van veled" />
+		<text name="tc_baleSales_reason_busy" text="Másik munka folyik nála" />
+		<text name="tc_baleSales_reason_funds" text="Egyre sincs elég pénzed" />
+		<text name="tc_baleSales_collectFrom" text="Átvétel helye" />
+		<text name="tc_baleSales_fromYard" text="A gazda udvara" />
+		<text name="tc_baleSales_fromField" text="Az egyik táblája széle" />
+		<text name="tc_baleSales_dialog_field" text="Ennek a gazdának nincs udvara, ezért egy tábla szélére teszi őket. Hozz saját rakodót." />
+		<text name="tc_baleSales_problem_noField" text="A gazdának most nincs szabad táblája a báláknak. Próbáld később, vagy vegyél mástól." />
+		<text name="tc_baleSales_leftFieldBody" text="A báláid (%s) még mindig a táblámon vannak, %d darab, és útban vannak. Kérlek, vidd el őket, amint tudod. %s" />
 		<text name="tc_baleSales_problem_gone" text="Ezek a bálák már nem eladók." />
 		<text name="tc_baleSales_problem_count" text="Válaszd ki, hány bálát veszel." />
 		<text name="tc_baleSales_problem_refuses" text="Ez a gazda most nem akar veled üzletelni." />
-		<text name="tc_baleSales_problem_busy" text="Ennek a gazdának az udvarán épp másik munka folyik. Próbáld újra, ha véget ért." />
+		<text name="tc_baleSales_problem_busy" text="Ennél a gazdánál épp másik munka folyik. Próbáld újra, ha véget ért." />
 		<text name="tc_baleSales_problem_funds" text="Ennyit nem engedhetsz meg magadnak." />
 		<text name="tc_baleSales_problem_noRoom" text="A gazda udvarán nincs hely a báláknak. Próbáld később, vagy vegyél mástól." />
 		<text name="tc_baleSales_problem_permission" text="Nincs engedélyed a gazdaságod nevében vásárolni." />
@@ -3076,7 +3088,8 @@
 		<text name="tc_supplies_columnBale" text="Bálák" />
 		<text name="tc_supplies_columnAdvert" text="Hirdetés" />
 		<text name="tc_supplies_emptyBales" text="Nincs szalma-, széna- vagy szilázsbála a gazdaságban" />
-		<text name="tc_supplies_viewBaleSales" text="Eladó" />
+		<text name="tc_supplies_yourBales" text="Saját bálák" />
+		<text name="tc_supplies_farmersBales" text="Gazdák eladó bálái" />
 		<text name="tc_supplies_columnForSale" text="Eladó" />
 		<text name="tc_supplies_columnBalePrice" text="Darabár" />
 		<text name="tc_supplies_emptyBaleSales" text="Ebben a hónapban egy gazda sem árul bálát" />
@@ -3182,7 +3195,7 @@
 		<text name="tc_help_jobTypes_2_title" text="Betakarítás és szállítás" />
 		<text name="tc_help_jobTypes_2" text="A termény a vevőé, és el kell érnie az ajánlatban megnevezett értékesítési pontot (ha a gazdaságod nem tudja ott kirakodni a terményt, vagy csak a tájról van szó, akkor a legjobban fizető helyre kell költöztetni). Két munkás kell hozzá, egy betakarító és egy fuvarozó, vagy te magad is elvégezheted a munkát. A terményt csak ott lehet kirakodni." />
 		<text name="tc_help_jobTypes_3_title" text="Bálák" />
-		<text name="tc_help_jobTypes_3" text="A bálázási munkákat csak te végezheted, mert a játék MI-segítője nem tud bálázni, de a Courseplay segítségével egy alkalmazottad is vezetheti a bálázót. A bálázás és szállítás azt jelenti, hogy a szalma bálázásával a bálákat egy vevőhöz viszik; csak te tudod megcsinálni. A szalma kiszállítása azt jelenti, hogy összegyűjtöd a már a szántóföldön lévő bálákat és kiszállítod őket. Ezek a bálák csak a saját feladatukba számítanak, és csak a vevőjük viszi el őket: ha egyet máshová döntesz, ott marad, ahol landol." />
+		<text name="tc_help_jobTypes_3" text="A bálázást az alkalmazottak is elvállalhatják, és a báláikat elviszik, amint leesnek. A játék MI-segítője a saját bálázódat is tudja vezetni: a saját rendjeidhez állítsd be a megfelelő szélességet a beállításaiban, ezért a saját földjeid bálázása csak a te dolgod. A bálázás és szállítás azt jelenti, hogy a szalma bálázásával a bálákat egy vevőhöz viszik; csak te tudod megcsinálni. A szalma kiszállítása azt jelenti, hogy összegyűjtöd a már a szántóföldön lévő bálákat és kiszállítod őket. Ezek a bálák csak a saját feladatukba számítanak, és csak a vevőjük viszi el őket: ha egyet máshová döntesz, ott marad, ahol landol." />
 		<text name="tc_help_jobTypes_4_title" text="Egyéb munkák" />
 		<text name="tc_help_jobTypes_4" text="Néhány munka olyan dolgokból adódik, amik történnek: illegális vagy kidőlt fák eltakarítása, egy dőlt mező felszántása, egy joyrider által feltépett mező felszántása, vagy egy gazdálkodó segítése. Ezeket a munkákat külön oldalakon tárgyaljuk." />
 		<text name="tc_help_jobTypes_5_title" text="Ki tudja elvégezni?" />
@@ -3508,7 +3521,7 @@
 		<text name="tc_help_yardJobs_7_title" text="Állatok eladása" />
 		<text name="tc_help_yardJobs_7" text="Egy gazda, akinek állatai vannak az udvarán, eladna néhányat, de nincs, aki vezessen. Az állatszállító pótkocsi megrakva vár az udvaron, vagy ha ott nincs hely, az egyik földje szélén. Hozz egy traktort, vidd el az állatkereskedőhöz, és állj meg: az állatok maguktól lerakodnak. Ezután vidd vissza a pótkocsit oda, ahol találtad, és kapcsold le. A fuvarért fizetnek; az állatok ára a gazdáé. Ha az állatok elkeltek, de a pótkocsi nincs vissza határidőre, a díj felét kapod, és a gazda kevesebbre tart." />
 		<text name="tc_help_yardJobs_8_title" text="Bálák vásárlása" />
-		<text name="tc_help_yardJobs_8" text="Kevés a szalma, a széna vagy a szilázs? A Készletek lap Eladó nézetében látod, mi a felesleges a gazdáknál. Olcsóbb, mint a bolt, és a lista havonta változik: szénát nyáron, szalmát aratás után a legkönnyebb találni. Aki kedvel, kicsit kevesebbet kér, aki haragban van veled, nem ad el neked. Fizetés után a bálák az udvar kijelölt részén várnak rád, és ha szabad, a gazda teleszkópos rakodója is ott lesz. Hozd el őket a nap végéig (vagy a következő napéig, ha 14:00-tól vásárolsz). Amit otthagysz, továbbra is a tiéd, de a gazda nem fog örülni." />
+		<text name="tc_help_yardJobs_8" text="Kevés a szalma, a széna vagy a szilázs? A Készletek lap Bálák nézetében látod, mi a felesleges a gazdáknál. Olcsóbb, mint a bolt, és a lista havonta változik: szénát nyáron, szalmát aratás után a legkönnyebb találni. Aki kedvel, kicsit kevesebbet kér, aki haragban van veled, nem ad el neked. Fizetés után a bálák az udvar kijelölt részén várnak rád, és ha szabad, a gazda teleszkópos rakodója is ott lesz. Akinek nincs udvara, egy tábla szélére teszi őket, oda hozz saját rakodót. Hozd el őket a nap végéig (vagy a következő napéig, ha 14:00-tól vásárolsz). Amit otthagysz, továbbra is a tiéd, de a gazda nem fog örülni." />
 		<text name="tc_help_cat_show" text="Mezőgazdasági kiállítás" />
 		<text name="tc_help_show_title" text="A megyei kiállítás" />
 		<text name="tc_help_show_1" text="Minden évben, a nyár végén, a betakarítás után egy gazda rendezi meg a megyei kiállítást a földjén: állattenyésztési bemutatótermet tartanak egy füves bemutatótéren, és szántási versenyt a szomszédos tarlón (ahol kicsik a földek, egy másik közeli mezőn; a Kiállítás fül megnevezi, és minden parcella aznap szerepel a térképen), mindezt egyetlen napon. Két-három hónappal előre bejelentik a Beérkezett üzenetek mappában, egy héttel előtte és egy újabb emlékeztetővel aznap. A táblák egy hónappal korábban kerülnek ki a területre, és a helyszínt megjelölik a térképen. Soha nincs egyszerre árverés és kiállítás." />

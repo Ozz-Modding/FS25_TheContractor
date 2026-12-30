@@ -474,6 +474,8 @@ function TheContractorDispatch:startAIJob(job, resumeCourse)
     self:checkRig(job, vehicle, "at AI start")
 
     TCAICourseResume.prepare(vehicle, resumeCourse)
+    -- 280: a baler drives along the rows its job was laid in.
+    TCBalerAI.matchJob(job, vehicle)
 
     aiJob:applyCurrentState(vehicle, g_currentMission, job.farmId, true)
     aiJob:setValues()

@@ -1821,7 +1821,7 @@
 		<text name="tc_yardBales_fieldAdvertBody" text="Widziałem twoje ogłoszenie o belach (%s). Czy mógłbyś przywieźć około %s z nich (%s) na pole %s? Połóż je na ziemi w miejscu, które ci zaznaczę na jego skraju (pojawi się na mapie po akceptacji). Nie mam tam ładowarki teleskopowej, więc do rozładunku potrzebny będzie twój sprzęt. Dzięki, %s" />
 		<text name="tc_yardBales_fieldLocation" text="%s – pole %s" />
 		<text name="tc_yardBales_kitLabel" text="Ładowarka teleskopowa" />
-		<text name="tc_yardBales_kitProvided" text="Rolnika, obok miejsca" />
+		<text name="tc_yardBales_kitProvided" text="%s zostawi ją na zewnątrz do twojej dyspozycji" />
 		<text name="tc_yardBales_kitNone" text="Brak: weź własną" />
 		<text name="tc_yardBales_fill_STRAW" text="słoma" />
 		<text name="tc_yardBales_fill_DRYGRASS_WINDROW" text="siano" />
@@ -1914,6 +1914,7 @@
 		<text name="tc_baleSales_sectionPrice" text="Cena" />
 		<text name="tc_baleSales_sectionSeller" text="Sprzedawca" />
 		<text name="tc_baleSales_available" text="Na sprzedaż" />
+		<text name="tc_baleSales_atOnce" text="Najwięcej naraz" />
 		<text name="tc_baleSales_shape" text="Kształt" />
 		<text name="tc_baleSales_round" text="Okrągła" />
 		<text name="tc_baleSales_square" text="Prostokątna" />
@@ -1927,10 +1928,21 @@
 		<text name="tc_baleSales_dialog_kit" text="Ładowarka teleskopowa rolnika będzie na miejscu, by je załadować." />
 		<text name="tc_baleSales_dialog_noKit" text="Ładowarka teleskopowa rolnika jest zajęta, więc weź własną." />
 		<text name="tc_baleSales_dialog_buy" text="Kup" />
+		<text name="tc_baleSales_chipRefuses" text="Nie sprzeda" />
+		<text name="tc_baleSales_cantBuy" text="Nie można kupić" />
+		<text name="tc_baleSales_reason_refuses" text="Ten rolnik jest z tobą skłócony" />
+		<text name="tc_baleSales_reason_busy" text="Trwa u niego inne zlecenie" />
+		<text name="tc_baleSales_reason_funds" text="Nie stać cię nawet na jedną" />
+		<text name="tc_baleSales_collectFrom" text="Odbiór" />
+		<text name="tc_baleSales_fromYard" text="Podwórze rolnika" />
+		<text name="tc_baleSales_fromField" text="Skraj jednego z pól rolnika" />
+		<text name="tc_baleSales_dialog_field" text="Ten rolnik nie ma podwórza, więc zostawi je na skraju pola. Weź własną ładowarkę." />
+		<text name="tc_baleSales_problem_noField" text="Żadne pole tego rolnika nie jest teraz wolne na bele. Spróbuj później albo kup od kogoś innego." />
+		<text name="tc_baleSales_leftFieldBody" text="Twoje bele (%s) nadal leżą na moim polu, zostało %d, i zawadzają. Proszę odebrać je jak najszybciej. %s" />
 		<text name="tc_baleSales_problem_gone" text="Te bele nie są już na sprzedaż." />
 		<text name="tc_baleSales_problem_count" text="Wybierz, ile bel chcesz kupić." />
 		<text name="tc_baleSales_problem_refuses" text="Ten rolnik nie chce teraz robić z tobą interesów." />
-		<text name="tc_baleSales_problem_busy" text="Na podwórzu tego rolnika trwa inne zlecenie. Spróbuj ponownie, gdy się skończy." />
+		<text name="tc_baleSales_problem_busy" text="U tego rolnika trwa inne zlecenie. Spróbuj ponownie, gdy się skończy." />
 		<text name="tc_baleSales_problem_funds" text="Nie stać cię na tyle." />
 		<text name="tc_baleSales_problem_noRoom" text="Na podwórzu rolnika nie ma miejsca na bele. Spróbuj później albo kup od kogoś innego." />
 		<text name="tc_baleSales_problem_permission" text="Nie masz uprawnień do kupowania dla swojego gospodarstwa." />
@@ -3076,7 +3088,8 @@
 		<text name="tc_supplies_columnBale" text="Bele" />
 		<text name="tc_supplies_columnAdvert" text="Ogłoszenie" />
 		<text name="tc_supplies_emptyBales" text="Brak bel słomy, siana lub kiszonki w gospodarstwie" />
-		<text name="tc_supplies_viewBaleSales" text="Na sprzedaż" />
+		<text name="tc_supplies_yourBales" text="Twoje bele" />
+		<text name="tc_supplies_farmersBales" text="Na sprzedaż od rolników" />
 		<text name="tc_supplies_columnForSale" text="Na sprzedaż" />
 		<text name="tc_supplies_columnBalePrice" text="Cena za sztukę" />
 		<text name="tc_supplies_emptyBaleSales" text="W tym miesiącu żaden rolnik nie sprzedaje bel" />
@@ -3182,7 +3195,7 @@
 		<text name="tc_help_jobTypes_2_title" text="Zbiór i transport" />
 		<text name="tc_help_jobTypes_2" text="Plon należy do klienta i musi dotrzeć do punktu sprzedaży wskazanego w ofercie (jeśli Twoje gospodarstwo nie może tam rozładować słomy lub jest to tylko miejsce docelowe, słoma zostaje przeniesiona do punktu oferującego najlepsze warunki). Wymaga to dwóch pracowników – jednego do zbioru i jednego do transportu – lub możesz to zrobić samodzielnie. Plonu nie można rozładować nigdzie indziej." />
 		<text name="tc_help_jobTypes_3_title" text="Bele" />
-		<text name="tc_help_jobTypes_3" text="Zlecenia belowania są tylko dla ciebie, bo pomocnik AI w grze nie potrafi belować, ale ktoś z twoich pracowników może prowadzić prasę z Courseplay. Belowanie i dostarczanie oznacza belowanie słomy i dostarczanie jej kupującemu; tylko ty możesz to zrobić. Dostarczanie słomy oznacza zbieranie bel już na polu i dostarczanie ich. Te bele liczą się tylko do ich własnego zlecenia i tylko ich nabywca je odbiera: wysyp jedną gdzie indziej, a zostanie tam, gdzie wyląduje." />
+		<text name="tc_help_jobTypes_3" text="Pracownicy mogą przyjmować zlecenia belowania, a ich bele są zabierane, gdy tylko wypadną. Pomocnik AI w grze może też prowadzić twoją prasę: na własnych pokosach ustaw w jego ustawieniach pasującą szerokość, dlatego belowanie własnych pól należy tylko do ciebie. Belowanie i dostarczanie oznacza belowanie słomy i dostarczanie jej kupującemu; tylko ty możesz to zrobić. Dostarczanie słomy oznacza zbieranie bel już na polu i dostarczanie ich. Te bele liczą się tylko do ich własnego zlecenia i tylko ich nabywca je odbiera: wysyp jedną gdzie indziej, a zostanie tam, gdzie wyląduje." />
 		<text name="tc_help_jobTypes_4_title" text="Inne prace" />
 		<text name="tc_help_jobTypes_4" text="Niektóre prace wynikają z sytuacji, które się zdarzają: usuwania nielegalnie wyrzuconych lub powalonych drzew, orania pola rozjechanego przez przypadkowych przechodniów lub pomagania rolnikowi. Te kwestie omówiono na osobnych stronach." />
 		<text name="tc_help_jobTypes_5_title" text="Kto może to zrobić?" />
@@ -3508,7 +3521,7 @@
 		<text name="tc_help_yardJobs_7_title" text="Sprzedaż zwierząt" />
 		<text name="tc_help_yardJobs_7" text="Rolnik ze zwierzętami na podwórku chce kilka sprzedać, a nie ma kierowcy. Jego przyczepa na zwierzęta czeka załadowana na podwórku albo na skraju jednego z jego pól, jeśli brak miejsca. Przyjedź ciągnikiem, zawieź ją do handlarza zwierzętami i zatrzymaj się: zwierzęta wyładują się same. Potem odstaw przyczepę tam, gdzie stała, i odczep ją. Dostajesz zapłatę za transport; pieniądze za zwierzęta należą do rolnika. Jeśli są sprzedane, ale przyczepa nie wróci w terminie, dostajesz połowę zapłaty i tracisz nieco w oczach rolnika." />
 		<text name="tc_help_yardJobs_8_title" text="Kupowanie bel" />
-		<text name="tc_help_yardJobs_8" text="Brakuje ci słomy, siana lub kiszonki? Sprawdź, co rolnicy mają na zbyciu, w widoku Na sprzedaż na karcie Zaopatrzenie. Jest taniej niż w sklepie, a lista zmienia się co miesiąc: siano najłatwiej znaleźć latem, a słomę po żniwach. Rolnik, który dobrze o tobie myśli, chce trochę mniej, a skłócony z tobą nic ci nie sprzeda. Po zapłaceniu bele czekają na odbiór w oznaczonym miejscu na podwórzu, z ładowarką teleskopową rolnika do załadunku, jeśli jest wolna. Odbierz je do końca dnia (lub następnego, jeśli kupujesz od 14:00). Pozostawione nadal są twoje, ale rolnik nie będzie zadowolony." />
+		<text name="tc_help_yardJobs_8" text="Brakuje ci słomy, siana lub kiszonki? Sprawdź, co rolnicy mają na zbyciu, w widoku Bele na karcie Zaopatrzenie. Jest taniej niż w sklepie, a lista zmienia się co miesiąc: siano najłatwiej znaleźć latem, a słomę po żniwach. Rolnik, który dobrze o tobie myśli, chce trochę mniej, a skłócony z tobą nic ci nie sprzeda. Po zapłaceniu bele czekają na odbiór w oznaczonym miejscu na podwórzu, z ładowarką teleskopową rolnika do załadunku, jeśli jest wolna. Rolnik bez podwórza zostawia je na skraju pola, więc weź tam własną ładowarkę. Odbierz je do końca dnia (lub następnego, jeśli kupujesz od 14:00). Pozostawione nadal są twoje, ale rolnik nie będzie zadowolony." />
 		<text name="tc_help_cat_show" text="Wystawa rolnicza" />
 		<text name="tc_help_show_title" text="Wystawa powiatowa" />
 		<text name="tc_help_show_1" text="Każdego roku, późnym latem po żniwach, rolnik organizuje wystawę powiatową na swojej ziemi: zajęcia dla zwierząt gospodarskich na trawiastym terenie wystawowym i zawody w orce na ściernisku obok (gdzie pola są małe, na innym polu w pobliżu; zakładka Wystawa podaje nazwę, a każda działka jest widoczna na mapie w danym dniu), wszystko w jednym dniu. O wydarzeniu informuje się w Skrzynce odbiorczej z dwu- lub trzymiesięcznym wyprzedzeniem, z przypomnieniem tydzień przed i kolejnym w dniu wystawy. Miesiąc wcześniej w okolicy pojawiają się znaki, a miejsce jest oznaczone na mapie. Nigdy nie ma jednocześnie aukcji i wystawy." />

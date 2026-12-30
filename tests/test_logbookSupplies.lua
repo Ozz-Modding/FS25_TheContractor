@@ -230,3 +230,26 @@ test("whether the tanks were counted survives a save, and an older save's were",
     older:loadFromXMLFile(xmlFile)
     assertTrue(older.pendingByJobId[job.id].tanksCounted, "an older save counted what was loaded")
 end)
+
+test("a road salting job's entry has its estimated salt, and no other job's does", function()
+    local world, tc = setup()
+    TheContractorRoadSalting = { JOB_TYPE = "roadSalting", SALT_FILL_TYPE = "ROADSALT",
+        getEstimatedSalt = function() return 900 end }
+    fakes.JOB_TYPES.roadSalting = { noEquipment = true, offField = true }
+    TheContractorJobs = { getGameMinutes = function() return 0 end }
+    TCJobConsequences = { getCrew = function() return {} end }
+    g_currentMission.environment = { currentMonotonicDay = 1 }
+    local function build(jobType)
+        local job = world:addJob({ jobType = jobType })
+        job.getDisplayTitle = function() return "" end
+        return tc.Logbook:buildJobEntry(job, "completed", 0)
+    end
+
+    local entry = build("roadSalting")
+    assertEquals(#entry.supplies, 1)
+    assertEquals(entry.supplies[1].fillTypeName, "ROADSALT")
+    assertEquals(entry.supplies[1].liters, 900)
+
+    local other = build("fertilize")
+    assertEquals(#other.supplies, 0)
+end)

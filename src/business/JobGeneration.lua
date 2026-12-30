@@ -115,12 +115,15 @@ TheContractorJobGeneration_mt = Class(TheContractorJobGeneration)
 --   serverMeasured   progress is measured against something only the server
 --                    knows (spawned windrow, the field's weeds at the start,
 --                    spawned bales) - see TCJobProgress.
---   playerOnly       no hired worker can do it: the AI Helper can't work
---                    a baler (the base game's have no AI markers), a
---                    standalone bale wrapper or a bale loader.
+--   playerOnly       no hired worker can do it: the AI Helper can't drive a
+--                    standalone bale wrapper, or a bale loader.
+--   playerRowsPlayerOnly  280: nor can one on a player farm's field, whose
+--                    rows aren't ours: a baler's AI has to be told how far
+--                    apart they are (TCBalerAI), and only the player knows.
 --   deliversBales    067: the job's crop can have to go to a selling point
 --                    as bales (straw only, see getStrawFillType) - a bale
---                    job rolls it like harvest's haulage.
+--                    job rolls it like harvest's haulage, and with it
+--                    becomes player-only (isPlayerOnly).
 --   deliveryOnly     067: the job is the delivery and nothing else - always
 --                    includesHaulage, no field work to measure (progress is
 --                    what's been delivered) and nothing to equip
@@ -270,8 +273,8 @@ TheContractorJobGeneration.JOB_TYPES = {
         workAreaTypes = { "TEDDER" } },
     bale = { implementSpec = "spec_baler", vanillaMission = BaleMission, recordsCrop = true, grassWork = "cut",
         worksWindrow = "dry", seasonRule = "noWinter",
-        serverMeasured = true, playerOnly = true, deliversBales = true, rewardPerHa = 2200, reputationPerHa = 7.5,
-        skill = "baling", workAreaTypes = { "BALER" } },
+        serverMeasured = true, deliversBales = true, playerRowsPlayerOnly = true, rewardPerHa = 2200,
+        reputationPerHa = 7.5, skill = "baling", workAreaTypes = { "BALER" } },
     baleWrap = { implementSpec = "spec_baleWrapper", vanillaMission = BaleWrapMission, seasonRule = "noWinter",
         serverMeasured = true, playerOnly = true, noOwnField = true, rewardPerBale = 300, skill = "baling" },
     strawDelivery = { vanillaMission = BaleMission, recordsCrop = true, seasonRule = "noWinter", serverMeasured = true,
@@ -1020,15 +1023,17 @@ function TheContractorJobGeneration.getStrawFillType(fruitTypeIndex)
 end
 
 -- Whether only the player can do the job: a job type the AI Helper can't
--- do at all (baling, bale wrapping, delivering straw), or a bale job that includes
+-- do at all (bale wrapping, delivering straw), or a bale job that includes
 -- delivery (067) - the bales have to be loaded and carted, and a worker
--- can't bale while the player hauls (035 never mixes the two).
+-- can't bale while the player hauls (035 never mixes the two) - or (280)
+-- one on rows the player made (playerRowsPlayerOnly).
 function TheContractorJobGeneration.isPlayerOnly(job)
     local jobDef = TheContractorJobGeneration.JOB_TYPES[job.jobType]
     if jobDef == nil then
         return false
     end
-    return jobDef.playerOnly == true or (job.includesHaulage and jobDef.deliversBales == true)
+    return jobDef.playerOnly == true or (job.includesHaulage and jobDef.deliversBales == true) or
+        (jobDef.playerRowsPlayerOnly == true and (job.ownField == true or job.customerFarmId ~= nil))
 end
 
 -- The job types some field qualifies for right now (032), one option each:

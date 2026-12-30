@@ -697,7 +697,8 @@ end
 function TheContractorYardBales.isFieldFreeForSupply(fieldId)
     local tc = g_currentMission.TheContractor
     if (tc.AuctionSite ~= nil and tc.AuctionSite:isFieldInUse(fieldId)) or
-            (tc.PublicEvents ~= nil and tc.PublicEvents:isFieldInUse(fieldId)) then
+            (tc.PublicEvents ~= nil and tc.PublicEvents:isFieldInUse(fieldId)) or
+            (tc.BaleSales ~= nil and tc.BaleSales:isFieldInUse(fieldId)) then
         return false
     end
     for _, job in pairs(tc.Jobs.graceJobs or {}) do
@@ -719,8 +720,9 @@ end
 -- 234: a farmer's fields bales can be dropped on: their farmland, no
 -- player's, not protected (no live job, no day out), usable for its crop.
 -- 236: forSupply, an agreed delivery's, which a yard job's hold doesn't stop
--- (isFieldFreeForSupply).
-function TheContractorYardBales.getDropFields(farmer, forSupply)
+-- (isFieldFreeForSupply). 279: onlyGrass, a farmer's own bales put out, on
+-- grass and nothing else.
+function TheContractorYardBales.getDropFields(farmer, forSupply, onlyGrass)
     local held = {}
     for _, farmlandId in ipairs(farmer.farmlandIds or {}) do
         held[farmlandId] = true
@@ -736,19 +738,28 @@ function TheContractorYardBales.getDropFields(farmer, forSupply)
             free = not jobs:isFieldProtected(field:getId())
         end
         if farmland ~= nil and held[farmland:getId()] and field:getOwner() == FarmlandManager.NO_OWNER_FARM_ID and
-                free and TCSiteClearance.isUsableField(field) then
+                free and TCSiteClearance.isUsableField(field) and
+                (not onlyGrass or TheContractorYardBales.isGrassField(field)) then
             table.insert(fields, field)
         end
     end
     return fields
 end
 
+-- 279: whether a field's in grass now (a map's own grasses too).
+function TheContractorYardBales.isGrassField(field)
+    TCPrecisionFarming.updateFieldState(field)
+    local fieldState = field:getFieldState()
+    return fieldState ~= nil and fieldState.fruitTypeIndex ~= nil and
+        TheContractorJobGeneration.isGrass(fieldState.fruitTypeIndex)
+end
+
 -- 234: the drop area on one of the farmer's drop fields (in random order),
 -- on the headland facing in: { field, x, z, rotY, width, length }, or nil.
--- forSupply as getDropFields.
-function TheContractorYardBales.pickFieldDrop(farmer, random, forSupply)
+-- forSupply and onlyGrass as getDropFields.
+function TheContractorYardBales.pickFieldDrop(farmer, random, forSupply, onlyGrass)
     local Y = TheContractorYardBales
-    local fields = Y.getDropFields(farmer, forSupply)
+    local fields = Y.getDropFields(farmer, forSupply, onlyGrass)
     for i = #fields, 2, -1 do
         local j = math.min(i, math.floor(random() * i) + 1)
         fields[i], fields[j] = fields[j], fields[i]
@@ -1238,8 +1249,11 @@ end
 function TheContractorYardBales:onJobAccepted(job)
     local yard = job.yardDelivery
     if TheContractorYardBales.isFieldDrop(yard) then
-        -- 234: no kit; the ground's cleared instead.
-        TheContractorYardBales.clearFieldDrop(job)
+        -- 234: no kit; the ground's cleared instead. 279: bales bought off a
+        -- farmer are on grass, and it's left as it is.
+        if not yard.collect then
+            TheContractorYardBales.clearFieldDrop(job)
+        end
     elseif TheContractorYardBales.hasKit(yard) then
         self:queueKit(job)
     end

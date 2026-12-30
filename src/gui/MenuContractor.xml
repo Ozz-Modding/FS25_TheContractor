@@ -1307,6 +1307,56 @@
                     </ThreePartBitmap>
                 </GuiElement>
 
+                <!-- The Bales view: the farm's own bales and agreements (233, 236)
+                     above, farmers' for sale (279) below. One highlight between
+                     them (setActiveSupplyTable). Farmers' has the most room: it's
+                     a row for each kind of bale each of them has. -->
+                <GuiElement id="suppliesBalesContainer" position="40px -64px">
+                    <Text profile="tc_sectionTitle" text="$l10n_tc_supplies_yourBales" position="0px 0px" size="616px 24px"/>
+                    <Text profile="tc_panelNote" id="suppliesBaleEmptyText" text="$l10n_tc_supplies_emptyBales" position="14px -64px" size="580px 32px"/>
+                    <GuiElement profile="tc_tableHeaderRow" position="0px -28px" size="600px 30px">
+                        <Button profile="tc_tableHeader" position="14px 0px" text="$l10n_tc_supplies_columnBale" handleFocus="false"/>
+                        <Button profile="tc_tableHeader" position="240px 0px" text="$l10n_tc_supplies_columnStock" handleFocus="false"/>
+                        <Button profile="tc_tableHeader" position="380px 0px" text="$l10n_tc_supplies_columnAdvert" handleFocus="false"/>
+                        <Bitmap profile="tc_tableHeaderDivider"/>
+                    </GuiElement>
+                    <SmoothList id="suppliesBaleTable" profile="tc_table" position="0px -64px" size="600px 137px">
+                        <ListItem profile="tc_tableListItem">
+                            <RoundCorner profile="tc_tableRowSurface"/>
+                            <Bitmap profile="tc_tableRowAccent"/>
+                            <Text profile="tc_listRowValue" position="14px 0px" size="220px 32px" name="name"/>
+                            <Text profile="tc_listRowCellLeft" position="240px 0px" size="134px 32px" name="amount"/>
+                            <RoundCorner profile="tc_rowChip" position="380px 0px" size="130px 20px" name="chip"/>
+                            <Text profile="tc_rowChipText" position="380px 0px" size="130px 20px" name="chipText"/>
+                        </ListItem>
+                    </SmoothList>
+                    <ThreePartBitmap profile="tc_slider_box" position="610px -64px" size="6px 137px">
+                        <Slider profile="fs25_listSlider" dataElementId="suppliesBaleTable"/>
+                    </ThreePartBitmap>
+
+                    <Text profile="tc_sectionTitle" text="$l10n_tc_supplies_farmersBales" position="0px -221px" size="616px 24px"/>
+                    <Text profile="tc_panelNote" id="suppliesBaleSaleEmptyText" text="$l10n_tc_supplies_emptyBaleSales" position="14px -285px" size="580px 32px"/>
+                    <GuiElement profile="tc_tableHeaderRow" position="0px -249px" size="600px 30px">
+                        <Button profile="tc_tableHeader" position="14px 0px" text="$l10n_tc_supplies_columnBale" handleFocus="false"/>
+                        <Button profile="tc_tableHeader" position="240px 0px" text="$l10n_tc_supplies_columnForSale" handleFocus="false"/>
+                        <Button profile="tc_tableHeader" position="380px 0px" text="$l10n_tc_supplies_columnBalePrice" handleFocus="false"/>
+                        <Bitmap profile="tc_tableHeaderDivider"/>
+                    </GuiElement>
+                    <SmoothList id="suppliesBaleSaleTable" profile="tc_table" position="0px -285px" size="600px 277px">
+                        <ListItem profile="tc_tableListItem">
+                            <RoundCorner profile="tc_tableRowSurface"/>
+                            <Bitmap profile="tc_tableRowAccent"/>
+                            <Text profile="tc_listRowValue" position="14px 0px" size="220px 32px" name="name"/>
+                            <Text profile="tc_listRowCellLeft" position="240px 0px" size="134px 32px" name="amount"/>
+                            <RoundCorner profile="tc_rowChip" position="380px 0px" size="130px 20px" name="chip"/>
+                            <Text profile="tc_rowChipText" position="380px 0px" size="130px 20px" name="chipText"/>
+                        </ListItem>
+                    </SmoothList>
+                    <ThreePartBitmap profile="tc_slider_box" position="610px -285px" size="6px 277px">
+                        <Slider profile="fs25_listSlider" dataElementId="suppliesBaleSaleTable"/>
+                    </ThreePartBitmap>
+                </GuiElement>
+
                 <Text profile="tc_emptyStateText" id="suppliesEmptyText" text="" position="40px -250px" size="600px 60px" textMaxNumLines="2"/>
 
                 <!-- The highlighted row: section titles and label/value rows,

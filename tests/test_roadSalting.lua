@@ -159,6 +159,17 @@ test("a route is road off bridges, one lane of it, away from fields, in range, i
     assertEquals(RS.getPrice(1000, 1, 400), 1000 * RS.RATE_PER_METRE + 400 * RV.TRAVEL_RATE_PER_METRE)
 end)
 
+test("the salt a job's reckoned to have used goes by the road salted, not the whole route", function()
+    local _, tc = setup()
+    local job = addJob(tc, 10)
+    assertEquals(RS.getEstimatedSalt(job), 0, "nothing salted")
+    for i = 1, 4 do
+        job.verge.sections[i].done = true
+    end
+    assertNear(RS.getEstimatedSalt(job), 40 * RS.SALT_PER_METRE, 1e-6)
+    assertEquals(RS.getEstimatedSalt({}), 0, "no route")
+end)
+
 test("a road's near a field within reach of its middle, and not beyond", function()
     local world = setup()
     local fieldZ

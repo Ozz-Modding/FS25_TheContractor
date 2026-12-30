@@ -1821,7 +1821,7 @@
 		<text name="tc_yardBales_fieldAdvertBody" text="Ich habe deine Anzeige für %s-Ballen gesehen. Kannst du etwa %s davon (%s) zu Feld %s bringen? Lege sie in der Fläche ab, die ich dir am Feldrand markiere. Sie erscheint nach deiner Zusage auf der Karte. Einen Teleskoplader habe ich dort nicht, zum Abladen brauchst du also eigene Technik. Danke, %s" />
 		<text name="tc_yardBales_fieldLocation" text="%s, Feld %s" />
 		<text name="tc_yardBales_kitLabel" text="Teleskoplader" />
-		<text name="tc_yardBales_kitProvided" text="Vom Landwirt, neben der Fläche" />
+		<text name="tc_yardBales_kitProvided" text="%s stellt ihn für dich bereit" />
 		<text name="tc_yardBales_kitNone" text="Keiner: eigene Technik" />
 		<text name="tc_yardBales_fill_STRAW" text="Stroh" />
 		<text name="tc_yardBales_fill_DRYGRASS_WINDROW" text="Heu" />
@@ -1914,6 +1914,7 @@
 		<text name="tc_baleSales_sectionPrice" text="Preis" />
 		<text name="tc_baleSales_sectionSeller" text="Verkäufer" />
 		<text name="tc_baleSales_available" text="Zu verkaufen" />
+		<text name="tc_baleSales_atOnce" text="Höchstens auf einmal" />
 		<text name="tc_baleSales_shape" text="Form" />
 		<text name="tc_baleSales_round" text="Rund" />
 		<text name="tc_baleSales_square" text="Quader" />
@@ -1927,10 +1928,21 @@
 		<text name="tc_baleSales_dialog_kit" text="Der Teleskoplader des Landwirts steht zum Laden bereit." />
 		<text name="tc_baleSales_dialog_noKit" text="Der Teleskoplader des Landwirts ist nicht frei, bring also einen eigenen mit." />
 		<text name="tc_baleSales_dialog_buy" text="Kaufen" />
+		<text name="tc_baleSales_chipRefuses" text="Verkauft nicht" />
+		<text name="tc_baleSales_cantBuy" text="Kein Kauf möglich" />
+		<text name="tc_baleSales_reason_refuses" text="Der Landwirt ist mit dir zerstritten" />
+		<text name="tc_baleSales_reason_busy" text="Bei ihm läuft ein anderer Auftrag" />
+		<text name="tc_baleSales_reason_funds" text="Du kannst dir keinen leisten" />
+		<text name="tc_baleSales_collectFrom" text="Abholung" />
+		<text name="tc_baleSales_fromYard" text="Hof des Landwirts" />
+		<text name="tc_baleSales_fromField" text="Rand eines seiner Felder" />
+		<text name="tc_baleSales_dialog_field" text="Der Landwirt hat keinen Hof und legt sie an den Rand eines Feldes. Bring einen eigenen Lader mit." />
+		<text name="tc_baleSales_problem_noField" text="Gerade ist kein Feld des Landwirts für die Ballen frei. Versuche es später oder kaufe bei jemand anderem." />
+		<text name="tc_baleSales_leftFieldBody" text="Deine Ballen (%s) liegen noch auf meinem Feld, %d Stück, und sie sind mir im Weg. Bitte hole sie so bald wie möglich ab. %s" />
 		<text name="tc_baleSales_problem_gone" text="Diese Ballen stehen nicht mehr zum Verkauf." />
 		<text name="tc_baleSales_problem_count" text="Wähle, wie viele Ballen du kaufen willst." />
 		<text name="tc_baleSales_problem_refuses" text="Dieser Landwirt macht derzeit keine Geschäfte mit dir." />
-		<text name="tc_baleSales_problem_busy" text="Auf dem Hof dieses Landwirts läuft gerade ein anderer Auftrag. Versuche es danach noch einmal." />
+		<text name="tc_baleSales_problem_busy" text="Bei diesem Landwirt läuft gerade ein anderer Auftrag. Versuche es danach noch einmal." />
 		<text name="tc_baleSales_problem_funds" text="So viele kannst du dir nicht leisten." />
 		<text name="tc_baleSales_problem_noRoom" text="Auf dem Hof des Landwirts ist kein Platz für die Ballen. Versuche es später oder kaufe bei jemand anderem." />
 		<text name="tc_baleSales_problem_permission" text="Du darfst nicht für deinen Hof einkaufen." />
@@ -3076,7 +3088,8 @@
 		<text name="tc_supplies_columnBale" text="Ballen" />
 		<text name="tc_supplies_columnAdvert" text="Anzeige" />
 		<text name="tc_supplies_emptyBales" text="Keine Stroh-, Heu- oder Silageballen auf dem Hof" />
-		<text name="tc_supplies_viewBaleSales" text="Zu verkaufen" />
+		<text name="tc_supplies_yourBales" text="Deine Ballen" />
+		<text name="tc_supplies_farmersBales" text="Von Landwirten zu verkaufen" />
 		<text name="tc_supplies_columnForSale" text="Zu verkaufen" />
 		<text name="tc_supplies_columnBalePrice" text="Stückpreis" />
 		<text name="tc_supplies_emptyBaleSales" text="Diesen Monat hat kein Landwirt Ballen zu verkaufen" />
@@ -3182,7 +3195,7 @@
 		<text name="tc_help_jobTypes_2_title" text="Ernten und abfahren" />
 		<text name="tc_help_jobTypes_2" text="Das Erntegut gehört dem Kunden. Liefere es an die angegebene Verkaufsstelle. Ist sie nur Dekoration oder für deinen Hof unzugänglich, wird die erreichbare Stelle mit dem besten Preis gewählt. Zwei Arbeitskräfte übernehmen Ernte und Transport, alternativ erledigst du beides selbst. Abladen ist nur am Ziel möglich." />
 		<text name="tc_help_jobTypes_3_title" text="Ballen" />
-		<text name="tc_help_jobTypes_3" text="Aufträge zum Ballenpressen kannst nur du selbst übernehmen, da der KI-Helfer des Spiels keine Ballen pressen kann. Mit Courseplay kann aber einer deiner Mitarbeiter die Presse fahren. Bei „Ballen pressen und liefern“ presst du das Stroh und bringst die Ballen zum Käufer. Diesen Auftrag kannst nur du selbst ausführen. Bei „Stroh liefern“ liegen die Ballen bereits auf dem Feld. Sie zählen ausschließlich für ihren Auftrag und werden nur vom angegebenen Käufer angenommen. Anderswo abgeladene Ballen bleiben liegen." />
+		<text name="tc_help_jobTypes_3" text="Mitarbeiter können Aufträge zum Ballenpressen übernehmen, und ihre Ballen werden abgeholt, sobald sie abgelegt sind. Der KI-Helfer des Spiels kann auch deine eigene Presse fahren: Stelle bei eigenen Schwaden die passende Breite in seinen Einstellungen ein. Deshalb kannst nur du auf deinen eigenen Feldern pressen. Bei „Ballen pressen und liefern“ presst du das Stroh und bringst die Ballen zum Käufer. Diesen Auftrag kannst nur du selbst ausführen. Bei „Stroh liefern“ liegen die Ballen bereits auf dem Feld. Sie zählen ausschließlich für ihren Auftrag und werden nur vom angegebenen Käufer angenommen. Anderswo abgeladene Ballen bleiben liegen." />
 		<text name="tc_help_jobTypes_4_title" text="Weitere Arbeiten" />
 		<text name="tc_help_jobTypes_4" text="Ereignisse bringen Aufträge wie Müll- und Baumräumung, Pflügen von zerfahrenem Grünland oder Nachbarschaftshilfe. Einzelheiten stehen auf den zugehörigen Hilfeseiten." />
 		<text name="tc_help_jobTypes_5_title" text="Wer kann den Auftrag übernehmen?" />
@@ -3508,7 +3521,7 @@
 		<text name="tc_help_yardJobs_7_title" text="Tiere verkaufen" />
 		<text name="tc_help_yardJobs_7" text="Ein Landwirt mit Tieren auf dem Hof will einige verkaufen und hat niemanden, der fährt. Sein Viehanhänger steht beladen auf dem Hof oder, wenn dort kein Platz ist, am Rand eines seiner Felder. Bringe einen Traktor, fahre zum Viehhändler und halte an: Die Tiere werden von selbst abgeladen. Bringe den Anhänger dann dorthin zurück, wo er stand, und hänge ihn ab. Du erhältst den Transportlohn, der Erlös gehört dem Landwirt. Sind die Tiere verkauft, aber der Anhänger ist bis zur Frist nicht zurück, bekommst du nur die Hälfte und verlierst Ansehen beim Landwirt." />
 		<text name="tc_help_yardJobs_8_title" text="Ballen kaufen" />
-		<text name="tc_help_yardJobs_8" text="Fehlt dir Stroh, Heu oder Silage? In der Ansicht Zu verkaufen im Reiter Betriebsmittel siehst du, was Landwirte übrig haben. Das ist günstiger als im Shop, und die Liste ändert sich jeden Monat: Heu gibt es am ehesten im Sommer, Stroh nach der Ernte. Ein Landwirt, der viel von dir hält, verlangt etwas weniger, und einer, der mit dir zerstritten ist, verkauft dir nichts. Nach dem Bezahlen liegen die Ballen in einem markierten Bereich auf seinem Hof für dich bereit, mit seinem Teleskoplader zum Laden, wenn er frei ist. Hole sie bis zum Ende des Tages ab (oder des nächsten, wenn du ab 14:00 Uhr kaufst). Was liegen bleibt, gehört weiter dir, aber der Landwirt ist nicht erfreut." />
+		<text name="tc_help_yardJobs_8" text="Fehlt dir Stroh, Heu oder Silage? In der Ansicht Ballen im Reiter Betriebsmittel siehst du, was Landwirte übrig haben. Das ist günstiger als im Shop, und die Liste ändert sich jeden Monat: Heu gibt es am ehesten im Sommer, Stroh nach der Ernte. Ein Landwirt, der viel von dir hält, verlangt etwas weniger, und einer, der mit dir zerstritten ist, verkauft dir nichts. Nach dem Bezahlen liegen die Ballen in einem markierten Bereich auf seinem Hof für dich bereit, mit seinem Teleskoplader zum Laden, wenn er frei ist. Ein Landwirt ohne Hof legt sie an den Rand eines Feldes, dorthin bringst du einen eigenen Lader mit. Hole sie bis zum Ende des Tages ab (oder des nächsten, wenn du ab 14:00 Uhr kaufst). Was liegen bleibt, gehört weiter dir, aber der Landwirt ist nicht erfreut." />
 		<text name="tc_help_cat_show" text="Landwirtschaftsschau" />
 		<text name="tc_help_show_title" text="Die Landwirtschaftsschau" />
 		<text name="tc_help_show_1" text="Jedes Jahr im Spätsommer nach der Ernte richtet ein Landwirt eine eintägige Schau aus. Auf einer Grasfläche werden Nutztiere bewertet, nebenan wird auf Stoppeln um die Wette gepflügt. Auf kleinen Karten kann der Wettbewerb auf einem anderen Feld in der Nähe stattfinden. Die Feldnummer steht unter „Landwirtschaftsschau“, die Parzellen sind am Schautag auf der Karte markiert. Zwei bis drei Monate vorher erhältst du eine Einladung, eine Woche vorher und am Schautag eine Erinnerung. Einen Monat vorher werden Schilder aufgestellt und der Ort auf der Karte markiert. Schau und Auktion finden zu unterschiedlichen Zeiten statt." />
