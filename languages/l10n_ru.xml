@@ -1917,7 +1917,6 @@
 		<text name="tc_baleSales_sectionPrice" text="Цена" />
 		<text name="tc_baleSales_sectionSeller" text="Продавец" />
 		<text name="tc_baleSales_available" text="Продаётся" />
-		<text name="tc_baleSales_atOnce" text="Максимум за раз" />
 		<text name="tc_baleSales_shape" text="Форма" />
 		<text name="tc_baleSales_round" text="Круглый" />
 		<text name="tc_baleSales_square" text="Прямоугольный" />

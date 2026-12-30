@@ -1914,7 +1914,6 @@
 		<text name="tc_baleSales_sectionPrice" text="Pris" />
 		<text name="tc_baleSales_sectionSeller" text="Sælger" />
 		<text name="tc_baleSales_available" text="Til salg" />
-		<text name="tc_baleSales_atOnce" text="Højst ad gangen" />
 		<text name="tc_baleSales_shape" text="Form" />
 		<text name="tc_baleSales_round" text="Rund" />
 		<text name="tc_baleSales_square" text="Firkantet" />

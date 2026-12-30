@@ -10300,10 +10300,6 @@ function MenuContractor:getBaleSaleDetailRows(row)
     end
     add.section("tc_baleSales_sectionBales")
     add.row(text("tc_baleSales_available"), row.amountText)
-    if TheContractorBaleSales.getMaxPurchase(lot) < lot.baleCount then
-        add.row(text("tc_baleSales_atOnce"), string.format(text("tc_baleAdvert_bales"),
-            TheContractorBaleSales.getMaxPurchase(lot)))
-    end
     add.row(text("tc_baleSales_shape"), text(lot.isRoundbale and "tc_baleSales_round" or "tc_baleSales_square"))
     add.row(text("tc_baleSales_size"), g_i18n:formatVolume(lot.baleSize, 0))
     add.section("tc_baleSales_sectionPrice")

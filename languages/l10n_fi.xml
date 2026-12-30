@@ -1914,7 +1914,6 @@
 		<text name="tc_baleSales_sectionPrice" text="Hinta" />
 		<text name="tc_baleSales_sectionSeller" text="Myyjä" />
 		<text name="tc_baleSales_available" text="Myynnissä" />
-		<text name="tc_baleSales_atOnce" text="Enintään kerralla" />
 		<text name="tc_baleSales_shape" text="Muoto" />
 		<text name="tc_baleSales_round" text="Pyöreä" />
 		<text name="tc_baleSales_square" text="Kantti" />

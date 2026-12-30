@@ -564,32 +564,44 @@ test("a new month: the same lots go on, with some used and some made by the seas
     sales.stockedPeriodIndex, world.periodIndex = 12, 13
     sales:refreshLots(half)
     assertEquals(sales.lots[lot.id], lot)
-    -- 10 less 6% (a yard with no animals), and none made in March.
-    assertEquals(lot.baleCount, 9)
-    assertEquals(B().getNextStock("DRYGRASS_WINDROW", 10, 5, 0.1, half), 59, "July's cut")
-    assertEquals(B().getNextStock("DRYGRASS_WINDROW", 70, 5, 0.1, half), B().MAX_STOCK)
+    -- March: half gone (a yard with no animals), and none made.
+    assertEquals(lot.baleCount, 5)
+    assertTrue(B().getNextStock("DRYGRASS_WINDROW", 10, 5, 1, half) > 10, "July's cut")
+    assertEquals(B().getNextStock("DRYGRASS_WINDROW", 75, 5, 1, half), B().MAX_STOCK)
     -- Two months slept through count as two.
-    lot.baleCount, world.periodIndex = 50, 15
+    lot.baleCount, world.periodIndex = 60, 15
     sales:refreshLots(half)
-    local share = B().getUseShare(tc.Farmers.people[4], "DRYGRASS_WINDROW")
+    local rate = B().LIGHT_USE
     assertEquals(lot.baleCount, B().getNextStock("DRYGRASS_WINDROW",
-        B().getNextStock("DRYGRASS_WINDROW", 50, 14, share, half), 15, share, half))
+        B().getNextStock("DRYGRASS_WINDROW", 60, 14, rate, half), 15, rate, half))
 end)
 
-test("what's used: more of the silage, and less by a farmer with a yard and no animals", function()
+test("what's used: less by a farmer with a yard and no animals", function()
     local _, tc = setupSales()
     local farmer = tc.Farmers.people[4]
-    local light = B().getUseShare(farmer, "SILAGE")
-    assertNear(light, B().USE_SHARE.SILAGE * B().LIGHT_USE, 0.0001)
-    assertTrue(light > B().getUseShare(farmer, "STRAW"))
+    assertEquals(B().getUseRate(farmer), B().LIGHT_USE)
     tc.Yards.getYardUses = function(_, farmlandId) return { husbandryCount = farmlandId == 50 and 1 or 0 } end
-    assertEquals(B().getUseShare(farmer, "SILAGE"), B().USE_SHARE.SILAGE)
+    assertEquals(B().getUseRate(farmer), 1)
     -- On their other land.
     tc.Yards.getYardUses = function(_, farmlandId) return { husbandryCount = farmlandId == 4 and 1 or 0 } end
-    assertEquals(B().getUseShare(farmer, "SILAGE"), B().USE_SHARE.SILAGE)
+    assertEquals(B().getUseRate(farmer), 1)
     tc.Yards.getYardUses = function() return { husbandryCount = 0 } end
     farmer.yardFarmlandId = nil
-    assertEquals(B().getUseShare(farmer, "SILAGE"), B().USE_SHARE.SILAGE)
+    assertEquals(B().getUseRate(farmer), 1)
+end)
+
+test("by February farmers with animals have no hay or silage to spare, and those without still have some", function()
+    local world, tc, sales = setupSales()
+    addFarmers(tc)
+    world.periodIndex = 24
+    sales:refreshLots(math.random, true)
+    local totals = getTotals(sales)
+    assertTrue(totals.DRYGRASS_WINDROW > 0 and totals.SILAGE > 0)
+    tc.Yards.getYardUses = function() return { husbandryCount = 1 } end
+    sales:refreshLots(math.random, true)
+    totals = getTotals(sales)
+    assertEquals(totals.DRYGRASS_WINDROW, 0)
+    assertEquals(totals.SILAGE, 0)
 end)
 
 test("more than the area takes: bought in more than one go", function()
@@ -617,8 +629,8 @@ test("the season: far more hay in July and straw in August than in early spring"
         return getTotals(sales)
     end
     local spring = stockIn(2)
-    assertTrue(stockIn(5).DRYGRASS_WINDROW > spring.DRYGRASS_WINDROW * 1.2)
-    assertTrue(stockIn(6).STRAW > spring.STRAW * 1.2)
+    assertTrue(stockIn(5).DRYGRASS_WINDROW > spring.DRYGRASS_WINDROW * 1.5)
+    assertTrue(stockIn(6).STRAW > spring.STRAW * 1.5)
 end)
 
 test("everything's listed: a farmer who's fallen out with the farm too, who won't sell to it", function()

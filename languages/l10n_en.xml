@@ -1917,7 +1917,6 @@
 		<text name="tc_baleSales_sectionPrice" text="Price"/>
 		<text name="tc_baleSales_sectionSeller" text="Seller"/>
 		<text name="tc_baleSales_available" text="For sale"/>
-		<text name="tc_baleSales_atOnce" text="Most at once"/>
 		<text name="tc_baleSales_shape" text="Shape"/>
 		<text name="tc_baleSales_round" text="Round"/>
 		<text name="tc_baleSales_square" text="Square"/>

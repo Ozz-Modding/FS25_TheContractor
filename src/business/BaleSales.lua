@@ -7,7 +7,7 @@
 -- one farmer (with any land, canSell) has of one fill type, in one of
 -- the shop's own round bales (124's getShopBales), so there's always a shop
 -- price to go by and a bale vanilla knows. Each month every farmer uses or
--- sells some (getUseShare) and makes some (MADE, by the game's periods, 1 being
+-- sells some (USE_SHARE) and makes some (MADE, by the game's periods, 1 being
 -- early spring, so a southern map follows its own summer), up to MAX_STOCK.
 -- One purchase is only what the area takes (lot.maxPurchase).
 -- The month the stock is for is stockedPeriodIndex, checked in update, so a
@@ -73,9 +73,16 @@ TheContractorBaleSales.MADE = {
     SILAGE = { 0, 0, 25, 15, 20, 15, 20, 10, 0, 0, 0, 0 },
 }
 TheContractorBaleSales.MADE_SPREAD = 0.5
--- The share of what they have that they use, or sell elsewhere, each month.
--- A farmer with a yard but no animals uses LIGHT_USE of that.
-TheContractorBaleSales.USE_SHARE = { STRAW = 0.12, DRYGRASS_WINDROW = 0.12, SILAGE = 0.3 }
+-- The share of what they have that they use, or sell elsewhere, each month,
+-- by the game's period: little while it's being made, then more and more as
+-- the animals are housed, till there's none to spare by the end of winter
+-- (hay and silage till the first cuts, straw till harvest). A farmer with a
+-- yard but no animals uses LIGHT_USE of that, so has a few left by then.
+TheContractorBaleSales.USE_SHARE = {
+    STRAW = { 0.8, 1, 1, 1, 0.12, 0.12, 0.12, 0.15, 0.25, 0.35, 0.45, 0.6 },
+    DRYGRASS_WINDROW = { 1, 1, 0.12, 0.12, 0.12, 0.12, 0.12, 0.2, 0.3, 0.45, 0.6, 1 },
+    SILAGE = { 1, 1, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.4, 0.5, 0.7, 1 },
+}
 TheContractorBaleSales.LIGHT_USE = 0.5
 -- Stock made from nothing is run on this many months, so it's a usual one.
 TheContractorBaleSales.WARM_UP_MONTHS = 12
@@ -452,34 +459,34 @@ function TheContractorBaleSales.makeLot(farmer, fillTypeName, random)
     }
 end
 
--- The share of a fill type a farmer uses each month: all of USE_SHARE with
--- animals to feed on their land, or no yard (sold on, with nowhere to keep
--- them), else LIGHT_USE of it.
-function TheContractorBaleSales.getUseShare(farmer, fillTypeName)
-    local B = TheContractorBaleSales
-    local share = B.USE_SHARE[fillTypeName]
-    if B.isFieldSeller(farmer) then
-        return share
+-- How much of USE_SHARE a farmer uses: all of it with animals to feed on
+-- their land, or no yard (sold on, with nowhere to keep them), else
+-- LIGHT_USE of it.
+function TheContractorBaleSales.getUseRate(farmer)
+    if TheContractorBaleSales.isFieldSeller(farmer) then
+        return 1
     end
     local yards = g_currentMission.TheContractor.Yards
     if yards:getYardUses(farmer.yardFarmlandId).husbandryCount > 0 then
-        return share
+        return 1
     end
     for _, farmlandId in ipairs(farmer.farmlandIds or {}) do
         if yards:getYardUses(farmlandId).husbandryCount > 0 then
-            return share
+            return 1
         end
     end
-    return share * B.LIGHT_USE
+    return TheContractorBaleSales.LIGHT_USE
 end
 
 -- What a farmer has of a fill type a month on: some used, some made.
-function TheContractorBaleSales.getNextStock(fillTypeName, baleCount, periodIndex, useShare, random)
+function TheContractorBaleSales.getNextStock(fillTypeName, baleCount, periodIndex, useRate, random)
     local B = TheContractorBaleSales
-    local made = B.MADE[fillTypeName][(periodIndex - 1) % Environment.PERIODS_IN_YEAR + 1]
+    local period = (periodIndex - 1) % Environment.PERIODS_IN_YEAR + 1
+    local made = B.MADE[fillTypeName][period]
+    local used = B.USE_SHARE[fillTypeName][period] * useRate
     local spread = 1 + (random() * 2 - 1) * B.MADE_SPREAD
     -- The last random() rounds it to whole bales, fair either way.
-    return clamp(math.floor(baleCount * (1 - useShare) + made * spread + random()), 0, B.MAX_STOCK)
+    return clamp(math.floor(baleCount * (1 - used) + made * spread + random()), 0, B.MAX_STOCK)
 end
 
 -- Server: whether each lot's farmer has somewhere to put bales now: a yard,
@@ -539,7 +546,7 @@ function TheContractorBaleSales:refreshLots(random, all, fullFillTypeName)
             for _, fillTypeName in ipairs(TheContractorYardBales.FILL_TYPE_NAMES) do
                 local lot = held[fillTypeName] or B.makeLot(farmer, fillTypeName, random)
                 if lot ~= nil then
-                    self:restockLot(lot, periodIndex, months, B.getUseShare(farmer, fillTypeName), random,
+                    self:restockLot(lot, periodIndex, months, B.getUseRate(farmer), random,
                         fillTypeName == fullFillTypeName)
                 end
             end
@@ -551,11 +558,11 @@ end
 
 -- Server: one lot run on so many months, up to this one. A lot with nothing
 -- left isn't kept.
-function TheContractorBaleSales:restockLot(lot, periodIndex, months, useShare, random, isFull)
+function TheContractorBaleSales:restockLot(lot, periodIndex, months, useRate, random, isFull)
     local B = TheContractorBaleSales
     local before = lot.baleCount
     for month = periodIndex - months + 1, periodIndex do
-        lot.baleCount = B.getNextStock(lot.fillTypeName, lot.baleCount, month, useShare, random)
+        lot.baleCount = B.getNextStock(lot.fillTypeName, lot.baleCount, month, useRate, random)
     end
     if isFull then
         lot.baleCount = B.MAX_STOCK

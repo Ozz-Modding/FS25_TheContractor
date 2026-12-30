@@ -1914,7 +1914,6 @@
 		<text name="tc_baleSales_sectionPrice" text="Prijs" />
 		<text name="tc_baleSales_sectionSeller" text="Verkoper" />
 		<text name="tc_baleSales_available" text="Te koop" />
-		<text name="tc_baleSales_atOnce" text="Maximaal per keer" />
 		<text name="tc_baleSales_shape" text="Vorm" />
 		<text name="tc_baleSales_round" text="Rond" />
 		<text name="tc_baleSales_square" text="Vierkant" />

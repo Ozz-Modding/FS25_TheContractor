@@ -1914,7 +1914,6 @@
 		<text name="tc_baleSales_sectionPrice" text="Prezzo" />
 		<text name="tc_baleSales_sectionSeller" text="Venditore" />
 		<text name="tc_baleSales_available" text="In vendita" />
-		<text name="tc_baleSales_atOnce" text="Massimo per volta" />
 		<text name="tc_baleSales_shape" text="Forma" />
 		<text name="tc_baleSales_round" text="Rotonda" />
 		<text name="tc_baleSales_square" text="Quadrata" />

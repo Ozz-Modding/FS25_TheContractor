@@ -1914,7 +1914,6 @@
 		<text name="tc_baleSales_sectionPrice" text="Ár" />
 		<text name="tc_baleSales_sectionSeller" text="Eladó gazda" />
 		<text name="tc_baleSales_available" text="Eladó" />
-		<text name="tc_baleSales_atOnce" text="Egyszerre legfeljebb" />
 		<text name="tc_baleSales_shape" text="Alak" />
 		<text name="tc_baleSales_round" text="Körbála" />
 		<text name="tc_baleSales_square" text="Szögletes" />
