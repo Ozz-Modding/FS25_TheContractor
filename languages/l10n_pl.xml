@@ -23,8 +23,8 @@
 		<text name="tc_toolTip_farmerRetirements" text="Włączone: od czasu do czasu rolnik przechodzi na emeryturę, a jego gospodarstwo, z ziemią, podwórzem, maszynami i Twoimi wolnymi miejscami pracy, przejmuje nowa osoba, co stanowi połowę relacji z poprzednim rolnikiem. Rolnicy, których nazwiska zmieniłeś lub edytowałeś, również mogą przejść na emeryturę i są zastępowani na stałe. Wyłączone: rolnicy nigdy nie przechodzą na emeryturę sami." />
 		<text name="tc_setting_farmersWorkFields" text="Rolnicy pracują na swoich polach" />
 		<text name="tc_toolTip_farmersWorkFields" text="W ciągu dnia zobaczysz okolicznych rolników przy pracy na własnych polach, po jednym naraz. Wykonują prace, które odrzucasz lub których ci nie zaproponowano. Wyłącz, jeśli twój komputer nie daje rady." />
-		<text name="tc_setting_landRent" text="Czynsz dzierżawny" />
-		<text name="tc_toolTip_landRent" text="Roczny czynsz za ziemię jako część jej ceny: ile rolnicy żądają za dzierżawę swojej ziemi i jaka jest zwykła stawka, gdy wydzierżawiasz im swoją. Wyłączenie wstrzymuje nowe dzierżawy w obie strony; już podpisane trwają dalej." />
+		<text name="tc_setting_landRentPerAcre" text="Czynsz dzierżawny" />
+		<text name="tc_toolTip_landRentPerAcre" text="Roczny czynsz za każdy akr lub hektar pola, niezależnie od ceny ziemi na mapie: ile rolnicy żądają za dzierżawę swojej ziemi i jaka jest zwykła stawka, gdy wydzierżawiasz im swoją. Wyłączenie wstrzymuje nowe dzierżawy w obie strony; już podpisane trwają dalej." />
 		<text name="tc_setting_staffBreaks" text="Przerwy dla pracowników" />
 		<text name="tc_toolTip_staffBreaks" text="Włączone: pracownicy mają 15-minutową przerwę poranną, 30-minutowy lunch i 15-minutową przerwę popołudniową. Tylko lunch: tylko lunch. Wyłączone: żadnych przerw. Przerwa, która jest przerwana, nigdy nie jest pomijana, więc nie obniża morale. Przerwa, która już trwa, wciąż trwa." />
 		<text name="tc_setting_staffBreaks_all" text="Włączone" />
@@ -3412,7 +3412,7 @@
 		<text name="tc_help_goodwill_5_title" text="Pożyczanie maszyny"/>
 		<text name="tc_help_goodwill_5" text="Od czasu do czasu rolnik, z którym masz dobre lub doskonałe relacje, prosi o pożyczenie jednej z twoich maszyn, która pasuje do pory roku. Pożyczona maszyna znika na jakiś czas: nie możesz jej używać ani sprzedać, dopóki nie wróci, z częścią zużytego paliwa. W zamian zyskujesz dobrą wolę i trochę więcej zaufania. Odmowa nic nie kosztuje."/>
 		<text name="tc_help_leasing_title" text="Dzierżawa ziemi" />
-		<text name="tc_help_leasing_1" text="Rolnik, z którym masz co najmniej neutralną relację, wydzierżawi ci swoją ziemię. Wybierz ziemię na mapie w grze, kliknij Dzierżaw w jej okienku i wybierz 1 rok, 3 lata lub 5 lat. Czynsz to część ceny ziemi, mniejsza przy dobrej lub doskonałej relacji i stała przez cały okres. Pierwszy miesiąc płacisz przy podpisaniu, a kolejne na początku każdego miesiąca." />
+		<text name="tc_help_leasing_1" text="Rolnik, z którym masz co najmniej neutralną relację, wydzierżawi ci swoją ziemię. Wybierz ziemię na mapie w grze, kliknij Dzierżaw w jej okienku i wybierz 1 rok, 3 lata lub 5 lat. Czynsz zależy od powierzchni pól i stawki z ustawień, jest mniejszy przy dobrej lub doskonałej relacji i stały przez cały okres. Pierwszy miesiąc płacisz przy podpisaniu, a kolejne na początku każdego miesiąca." />
 		<text name="tc_help_leasing_2_title" text="Uprawa" />
 		<text name="tc_help_leasing_2" text="Dzierżawioną ziemię uprawiasz jak własną: pracownicy, pomocnicy i prace na własnych polach tak ją traktują, a plony są twoje. Nie możesz jej sprzedać ani na niej budować i nie liczy się do kwoty, jaką możesz pożyczyć. Ziemi z budynkami nie można wydzierżawić." />
 		<text name="tc_help_leasing_3_title" text="Koniec dzierżawy" />

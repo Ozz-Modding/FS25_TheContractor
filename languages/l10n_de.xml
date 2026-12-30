@@ -23,8 +23,8 @@
 		<text name="tc_toolTip_farmerRetirements" text="Ein: Gelegentlich übernimmt ein Nachfolger den Betrieb mit Flächen, Hof, Maschinen und offenen Aufträgen. Der bisherige Beziehungswert wird halbiert. Auch umbenannte oder bearbeitete Landwirte können dauerhaft in Rente gehen. Aus: Niemand geht von selbst in Rente." />
 		<text name="tc_setting_farmersWorkFields" text="Landwirte bearbeiten ihre Felder" />
 		<text name="tc_toolTip_farmersWorkFields" text="Tagsüber siehst du die Landwirte der Gegend auf ihren eigenen Feldern arbeiten, immer nur einen zur Zeit. Sie übernehmen Arbeit, die du abgelehnt hast oder die dir nicht angeboten wurde. Schalte es aus, wenn dein Rechner Mühe hat." />
-		<text name="tc_setting_landRent" text="Landpacht" />
-		<text name="tc_toolTip_landRent" text="Jahrespacht für Land als Anteil am Kaufpreis: was Landwirte verlangen, um dir ihr Land zu verpachten, und der übliche Satz, wenn du ihnen deines verpachtest. Aus verhindert neue Pachtverträge in beide Richtungen; bereits unterschriebene laufen weiter." />
+		<text name="tc_setting_landRentPerAcre" text="Landpacht" />
+		<text name="tc_toolTip_landRentPerAcre" text="Jahrespacht pro Acre oder Hektar Feld, unabhängig vom Landpreis der Karte: was Landwirte verlangen, um dir ihr Land zu verpachten, und der übliche Satz, wenn du ihnen deines verpachtest. Aus verhindert neue Pachtverträge in beide Richtungen; bereits unterschriebene laufen weiter." />
 		<text name="tc_setting_staffBreaks" text="Arbeitspausen" />
 		<text name="tc_toolTip_staffBreaks" text="Ein: Je 15 Minuten Pause vormittags und nachmittags sowie 30 Minuten Mittagspause. „Nur Mittagspause“ gewährt ausschließlich die Mittagspause. Ausgeschaltete Pausen gelten nie als verpasst und kosten keine Arbeitsmoral. Begonnene Pausen laufen weiter." />
 		<text name="tc_setting_staffBreaks_all" text="Ein" />
@@ -3412,7 +3412,7 @@
 		<text name="tc_help_goodwill_5_title" text="Eine Maschine verleihen"/>
 		<text name="tc_help_goodwill_5" text="Ab und zu fragt ein Landwirt, mit dem du gut oder sehr gut stehst, nach einer deiner Maschinen, die zur Jahreszeit passt. Verleihst du sie, ist sie eine Weile weg: Du kannst sie nicht nutzen oder verkaufen, bis sie zurück ist, mit etwas weniger Kraftstoff. Dafür bekommst du Wohlwollen und etwas mehr Vertrauen. Ablehnen kostet nichts."/>
 		<text name="tc_help_leasing_title" text="Land pachten" />
-		<text name="tc_help_leasing_1" text="Ein Landwirt, mit dem du mindestens eine neutrale Beziehung hast, verpachtet dir sein Land. Wähle das Land auf der Karte im Spiel aus, klicke in seinem Feld auf Pachten und wähle 1, 3 oder 5 Jahre. Die Pacht ist ein Anteil am Kaufpreis, bei guter oder ausgezeichneter Beziehung weniger, und bleibt für die Laufzeit gleich. Der erste Monat wird bei der Unterschrift bezahlt, danach jeder zu Monatsbeginn." />
+		<text name="tc_help_leasing_1" text="Ein Landwirt, mit dem du mindestens eine neutrale Beziehung hast, verpachtet dir sein Land. Wähle das Land auf der Karte im Spiel aus, klicke in seinem Feld auf Pachten und wähle 1, 3 oder 5 Jahre. Die Pacht richtet sich nach der Feldfläche und dem Satz in den Einstellungen, ist bei guter oder ausgezeichneter Beziehung weniger, und bleibt für die Laufzeit gleich. Der erste Monat wird bei der Unterschrift bezahlt, danach jeder zu Monatsbeginn." />
 		<text name="tc_help_leasing_2_title" text="Bewirtschaften" />
 		<text name="tc_help_leasing_2" text="Pachtland bewirtschaftest du wie dein eigenes: Mitarbeiter, Helfer und Aufträge auf eigenen Feldern behandeln es so, und die Ernte gehört dir. Du kannst es nicht verkaufen oder bebauen, und es zählt nicht für deinen Kreditrahmen. Land mit Gebäuden kann nicht gepachtet werden." />
 		<text name="tc_help_leasing_3_title" text="Wenn sie endet" />

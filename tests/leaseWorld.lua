@@ -75,21 +75,24 @@ local function setup()
     world:load("src/util/TCLandLeaseHooks.lua")
 
     -- Farmlands 1 to 6 in a row, 100 m wide, each with a field of its number;
-    -- farmland 3 has field 7 too. Worth 120000 each.
+    -- farmland 3 has field 7 too. Worth 120000 each, and 2.4 acres of field a
+    -- farmland, so a rent of 200 a month at the setting's 1000 an acre.
     world.owners, world.farmlands, world.fields = {}, {}, {}
-    local function addField(fieldId, farmlandId)
+    local farmlandHectares = 2.4 / 2.471
+    local function addField(fieldId, farmlandId, areaHa)
         table.insert(world.fields, {
+            areaHa = areaHa,
             getId = function() return fieldId end,
             getFarmland = function() return { getId = function() return farmlandId end } end,
-            getAreaHa = function() return 2 end,
+            getAreaHa = function(self) return self.areaHa end,
             getCenterOfFieldWorldPosition = function() return farmlandId * 100 + 50, 0 end,
         })
     end
     for id = 1, 6 do
-        world.farmlands[id] = { id = id, price = 120000 }
-        addField(id, id)
+        world.farmlands[id] = { id = id, price = 120000, areaInHa = 5 }
+        addField(id, id, id == 3 and farmlandHectares / 2 or farmlandHectares)
     end
-    addField(7, 3)
+    addField(7, 3, farmlandHectares / 2)
     g_fieldManager = { getFields = function() return world.fields end }
     g_farmlandManager = {
         getFarmlandOwner = function(_, id) return world.owners[id] or 0 end,
@@ -142,8 +145,8 @@ local function setup()
     local tc = g_currentMission.TheContractor
     tc.Company = { hasCompany = function(_, farmId) return farmId <= 2 and not world.noCompany end }
     tc.Settings = TheContractorSettings.new()
-    -- The tests work their rents out at 2%, whatever the default is.
-    tc.Settings:set("landRent", 2)
+    -- The tests work their rents out at 1000 an acre, whatever the default is.
+    tc.Settings:set("landRentPerAcre", 1000)
     tc.Finances = { recordOverheads = function(_, farmId, amount)
         world.recorded = (world.recorded or 0) + amount
     end }

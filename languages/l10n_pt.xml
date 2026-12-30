@@ -23,8 +23,8 @@
 		<text name="tc_toolTip_farmerRetirements" text="Ativado: de vez em quando, um agricultor se aposenta e uma nova pessoa assume sua exploração agrícola, com suas terras, pátio, máquinas e seus trabalhos disponíveis para ela, com metade do seu relacionamento com o antigo agricultor. Agricultores que você renomeou ou editou também podem se aposentar e são substituídos definitivamente. Desativado: os agricultores nunca se aposentam por conta própria." />
 		<text name="tc_setting_farmersWorkFields" text="Agricultores trabalham os seus campos" />
 		<text name="tc_toolTip_farmersWorkFields" text="Durante o dia, veja os agricultores da região a trabalhar os próprios campos, um de cada vez. Fazem o trabalho que recusou ou que não lhe foi oferecido. Desligue se o seu computador tiver dificuldades." />
-		<text name="tc_setting_landRent" text="Arrendamento de terras" />
-		<text name="tc_toolTip_landRent" text="A renda anual da terra, como parte do preço: quanto os agricultores cobram para lhe arrendar a deles e o valor corrente quando lhes arrenda a sua. Desligado impede novos contratos nos dois sentidos; os já assinados continuam." />
+		<text name="tc_setting_landRentPerAcre" text="Arrendamento de terras" />
+		<text name="tc_toolTip_landRentPerAcre" text="A renda anual por cada acre ou hectare de campo, seja qual for o preço da terra no mapa: quanto os agricultores cobram para lhe arrendar a deles e o valor corrente quando lhes arrenda a sua. Desligado impede novos contratos nos dois sentidos; os já assinados continuam." />
 		<text name="tc_setting_staffBreaks" text="Pausas da equipa" />
 		<text name="tc_toolTip_staffBreaks" text="Ativado: a equipa faz uma pausa de 15 minutos pela manhã, uma pausa de 30 minutos para o almoço e uma pausa de 15 minutos à tarde. Somente almoço: apenas o almoço. Desativado: nenhuma pausa. Uma pausa que não está em vigor nunca faz falta, portanto não afeta o moral. Uma pausa já em andamento continua a correr normalmente." />
 		<text name="tc_setting_staffBreaks_all" text="Ligado" />
@@ -3412,7 +3412,7 @@
 		<text name="tc_help_goodwill_5_title" text="Emprestar uma máquina"/>
 		<text name="tc_help_goodwill_5" text="De vez em quando, um agricultor com quem tem uma relação boa ou excelente pede emprestada uma das suas máquinas que se adequa à estação. Se a emprestar, fica fora durante algum tempo: não a pode usar nem vender até voltar, com parte do combustível gasto. Em troca recebe boa vontade e um pouco mais de confiança. Recusar não custa nada."/>
 		<text name="tc_help_leasing_title" text="Arrendar terras" />
-		<text name="tc_help_leasing_1" text="Um agricultor com quem tenha uma relação pelo menos neutra arrenda-lhe a sua terra. Escolha a terra no mapa do jogo, use Arrendar de na sua caixa e escolha 1, 3 ou 5 anos. A renda é uma parte do preço da terra, menor se a relação for boa ou excelente, e fixa durante todo o prazo. O primeiro mês é pago ao assinar e os restantes no início de cada mês." />
+		<text name="tc_help_leasing_1" text="Um agricultor com quem tenha uma relação pelo menos neutra arrenda-lhe a sua terra. Escolha a terra no mapa do jogo, use Arrendar de na sua caixa e escolha 1, 3 ou 5 anos. A renda depende da área de campo, à taxa das definições, menor se a relação for boa ou excelente, e fixa durante todo o prazo. O primeiro mês é pago ao assinar e os restantes no início de cada mês." />
 		<text name="tc_help_leasing_2_title" text="Trabalhá-la" />
 		<text name="tc_help_leasing_2" text="A terra arrendada trabalha-se como se fosse sua: o pessoal, os ajudantes e os trabalhos em campos próprios tratam-na assim, e a colheita é sua. Não a pode vender nem construir nela, e não conta para quanto pode pedir emprestado. Terra com edifícios não pode ser arrendada." />
 		<text name="tc_help_leasing_3_title" text="Quando termina" />

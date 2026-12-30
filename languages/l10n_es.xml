@@ -23,8 +23,8 @@
 		<text name="tc_toolTip_farmerRetirements" text="Activado: de vez en cuando, un granjero se jubila y una nueva persona se hace cargo de su granja, con sus tierras, corral, maquinaria y los puestos vacantes, manteniendo la mitad de tu relación con el antiguo granjero. Los granjeros a los que hayas cambiado el nombre o editado también pueden jubilarse y son reemplazados definitivamente. Desactivado: los granjeros nunca se jubilan por su cuenta." />
 		<text name="tc_setting_farmersWorkFields" text="Los granjeros trabajan sus campos" />
 		<text name="tc_toolTip_farmersWorkFields" text="De día verás a los granjeros de la zona trabajando en sus propios campos, de uno en uno. Hacen el trabajo que has rechazado o que no se te ha ofrecido. Desactívalo si tu equipo va justo." />
-		<text name="tc_setting_landRent" text="Alquiler de tierras" />
-		<text name="tc_toolTip_landRent" text="El alquiler anual de la tierra, como parte de su precio: lo que piden los agricultores por alquilarte la suya y la tarifa habitual cuando tú les alquilas la tuya. Desactivado impide nuevos contratos en ambos sentidos; los ya firmados continúan." />
+		<text name="tc_setting_landRentPerAcre" text="Alquiler de tierras" />
+		<text name="tc_toolTip_landRentPerAcre" text="El alquiler anual por cada acre o hectárea de campo, cueste lo que cueste la tierra en el mapa: lo que piden los agricultores por alquilarte la suya y la tarifa habitual cuando tú les alquilas la tuya. Desactivado impide nuevos contratos en ambos sentidos; los ya firmados continúan." />
 		<text name="tc_setting_staffBreaks" text="Descansos del personal" />
 		<text name="tc_toolTip_staffBreaks" text="Activado: el personal toma un descanso matutino de 15 minutos, un almuerzo de 30 minutos y un descanso vespertino de 15 minutos. Solo almuerzo: solo el almuerzo. Desactivado: ningún descanso. Un descanso desactivado nunca se pierde, por lo que no afecta la moral. Un descanso que ya ha comenzado continúa su curso." />
 		<text name="tc_setting_staffBreaks_all" text="Encendido" />
@@ -3412,7 +3412,7 @@
 		<text name="tc_help_goodwill_5_title" text="Prestar una máquina"/>
 		<text name="tc_help_goodwill_5" text="De vez en cuando, un agricultor con quien tienes una relación buena o excelente te pide prestada una de tus máquinas que encaja con la temporada. Si se la prestas, estará fuera un tiempo: no podrás usarla ni venderla hasta que vuelva, con parte de su combustible gastado. A cambio ganas buena voluntad y algo más de confianza. Decir que no no cuesta nada."/>
 		<text name="tc_help_leasing_title" text="Alquilar tierras" />
-		<text name="tc_help_leasing_1" text="Un agricultor con el que tengas una relación al menos neutral te alquilará sus tierras. Elige la tierra en el mapa del juego, pulsa Alquilar a en su recuadro y escoge 1, 3 o 5 años. El alquiler es una parte del precio de la tierra, menor si la relación es buena o excelente, y fija durante todo el plazo. El primer mes se paga al firmar y los demás al empezar cada mes." />
+		<text name="tc_help_leasing_1" text="Un agricultor con el que tengas una relación al menos neutral te alquilará sus tierras. Elige la tierra en el mapa del juego, pulsa Alquilar a en su recuadro y escoge 1, 3 o 5 años. El alquiler depende de la superficie de campo, según la tarifa de los ajustes, es menor si la relación es buena o excelente y queda fijo durante todo el plazo. El primer mes se paga al firmar y los demás al empezar cada mes." />
 		<text name="tc_help_leasing_2_title" text="Trabajarla" />
 		<text name="tc_help_leasing_2" text="La tierra alquilada se trabaja como si fuera tuya: tu personal, los ayudantes y los trabajos en campos propios la tratan así, y la cosecha es tuya. No puedes venderla ni construir en ella, y no cuenta para lo que puedes pedir prestado. Las tierras con edificios no se pueden alquilar." />
 		<text name="tc_help_leasing_3_title" text="Cuando termina" />

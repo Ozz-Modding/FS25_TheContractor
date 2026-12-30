@@ -18,7 +18,7 @@ test("signing pays the first month, gives the farm the land and takes it off its
     local world = setup()
     local lease = world:lease(3)
 
-    -- 2% of 120000 a year.
+    -- 2.4 acres at 1000 a year.
     assertEquals(world:paid("tcLandRent"), 200)
     assertEquals(world.recorded, 200)
     assertEquals(lease.landlordId, 2)
@@ -28,11 +28,38 @@ test("signing pays the first month, gives the farm the land and takes it off its
     assertEquals(world.leases:getLandlord(LEASED).id, 2)
 end)
 
-test("EconomyScale is in the land's price once, not twice", function()
+test("rent goes by the fields' area, whatever the land costs", function()
     local world = setup()
-    -- Its factor, and the price as it leaves it.
+    world.farmlands[LEASED].price = 5
+    assertNear(TheContractorLandLeases.getGoingRent(LEASED), 200, 0.001)
+    assertNear(TheContractorLandLeases.getGoingRent(OTHER_FIELD_FARMLAND), 200, 0.001, "both its fields")
+    world.fields[LEASED].areaHa = world.fields[LEASED].areaHa * 2
+    assertNear(TheContractorLandLeases.getGoingRent(LEASED), 400, 0.001)
+    -- No field: the farmland's own 5 ha.
+    table.remove(world.fields, LEASED)
+    assertNear(TheContractorLandLeases.getGoingRent(LEASED), 5 * 2.471 * 1000 / 12, 0.001)
+end)
+
+test("a save's old rent percentage becomes a rent an acre, and off stays off", function()
+    for _, case in ipairs({ { 0, 0 }, { 2, 500 }, { 6, 1500 }, { 10, 2500 } }) do
+        setup()
+        local settings = TheContractorSettings.new()
+        local xmlFile = {}
+        setXMLFloat(xmlFile, "TheContractor.settings.landRent#value", case[1])
+        settings:loadFromXMLFile(xmlFile)
+        assertEquals(settings:get("landRentPerAcre"), case[2])
+
+        -- Once it's been saved the new way, the old one's never read.
+        settings:set("landRentPerAcre", 3000)
+        settings:saveToXmlFile(xmlFile)
+        settings:loadFromXMLFile(xmlFile)
+        assertEquals(settings:get("landRentPerAcre"), 3000)
+    end
+end)
+
+test("EconomyScale is in the rent once, not twice", function()
+    local world = setup()
     g_currentMission.EconomyScale = { factor = 2 }
-    world.farmlands[LEASED].price = 240000
     local lease = world:lease(1)
     assertNear(lease.rent, 200, 0.001, "stored as it is without the mod")
     assertEquals(world:paid("tcLandRent"), 400)
@@ -84,7 +111,7 @@ test("what stops a lease, and nothing's paid or handed over", function()
         assertEquals(world.leases:getLease(farmlandId or LEASED), nil, expected)
     end
     refused("noCompany", function(world) world.noCompany = true end)
-    refused("off", function(_, tc) tc.Settings:set("landRent", 0) end)
+    refused("off", function(_, tc) tc.Settings:set("landRentPerAcre", 0) end)
     refused("owned", function(world) world.owners[LEASED] = 2 end)
     refused("noLandlord", function() end, 6)
     refused("relationship", function(_, tc) tc.Relationships:applyScore(1, 2, -20) end)
@@ -164,7 +191,7 @@ test("renewing opens two months before the end and starts its rent with its term
     world:monthsPass(9)
     assertEquals(world.leases:handleRequest(1, "renew", LEASED, 3), "cantRenew", "too early")
     world:monthsPass(1)
-    world.farmlands[LEASED].price = 240000
+    world.fields[LEASED].areaHa = world.fields[LEASED].areaHa * 2
     assertEquals(world.leases:handleRequest(1, "renew", LEASED, 3), nil)
     assertEquals(#g_currentMission.TheContractor.Inbox:getMessages(1), 0, "its message has gone")
     assertEquals(world.leases:handleRequest(1, "renew", LEASED, 1), "cantRenew", "once only")
@@ -182,7 +209,7 @@ end)
 test("with the setting off a lease carries on but can't be renewed", function()
     local world = setup()
     world:lease(1)
-    g_currentMission.TheContractor.Settings:set("landRent", 0)
+    g_currentMission.TheContractor.Settings:set("landRentPerAcre", 0)
     world:monthsPass(10)
     assertEquals(world:paid("tcLandRent"), 11 * 200)
     assertEquals(world.leases:handleRequest(1, "renew", LEASED, 1), "off")

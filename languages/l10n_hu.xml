@@ -23,8 +23,8 @@
 		<text name="tc_toolTip_farmerRetirements" text="Be: időnként egy gazda nyugdíjba vonul, és egy új személy veszi át a gazdaságát, a földjével, udvarával, gépeivel és a nyitott álláslehetőségeivel együtt, fele arányban a régi gazdával. Az átnevezett vagy szerkesztett gazdák is nyugdíjba vonulhatnak, és végleg lecserélik őket. Ki: a gazdák soha nem mennek nyugdíjba egyedül." />
 		<text name="tc_setting_farmersWorkFields" text="A gazdák a földjeiken dolgoznak" />
 		<text name="tc_toolTip_farmersWorkFields" text="Nappal láthatod, ahogy a környék gazdái a saját földjeiken dolgoznak, egyszerre csak egy. Azt a munkát végzik el, amit visszautasítottál, vagy amit nem ajánlottak fel neked. Kapcsold ki, ha a géped nehezen bírja." />
-		<text name="tc_setting_landRent" text="Földbérlet díja" />
-		<text name="tc_toolTip_landRent" text="A föld éves bérleti díja az árának arányában: mennyit kérnek a gazdák a saját földjükért, és mennyi a szokásos díj, ha te adod bérbe nekik a tiédet. A Ki mindkét irányban leállítja az új bérleteket; a már aláírtak folytatódnak." />
+		<text name="tc_setting_landRentPerAcre" text="Földbérlet díja" />
+		<text name="tc_toolTip_landRentPerAcre" text="Az éves bérleti díj a szántó minden acre-jára vagy hektárjára, bármennyibe kerül is a föld a térképen: mennyit kérnek a gazdák a saját földjükért, és mennyi a szokásos díj, ha te adod bérbe nekik a tiédet. A Ki mindkét irányban leállítja az új bérleteket; a már aláírtak folytatódnak." />
 		<text name="tc_setting_staffBreaks" text="Személyzeti szünetek" />
 		<text name="tc_toolTip_staffBreaks" text="Be: a személyzet 15 perces délelőtti, 30 perces ebéd- és 15 perces délutáni szünetet tart. Csak ebéd: csak az ebéd. Ki: egyáltalán nincsenek szünetek. A szünet, ami nincs, soha nem marad ki, így nem kerül morálba. Egy már folyamatban lévő szünet is lejár." />
 		<text name="tc_setting_staffBreaks_all" text="Be" />
@@ -3412,7 +3412,7 @@
 		<text name="tc_help_goodwill_5_title" text="Gép kölcsönadása"/>
 		<text name="tc_help_goodwill_5" text="Időnként egy gazda, akivel jó vagy kiváló a kapcsolatod, kölcsönkéri valamelyik gépedet, amely illik az évszakhoz. Ha kölcsönadod, egy ideig nincs nálad: nem használhatod és nem adhatod el, amíg vissza nem hozza, az üzemanyag egy részét elhasználva. Jóindulattal és egy kis plusz bizalommal hálálja meg. A nemet mondás semmibe sem kerül."/>
 		<text name="tc_help_leasing_title" text="Föld bérlése" />
-		<text name="tc_help_leasing_1" text="Az a gazda, akivel legalább semleges a kapcsolatod, bérbe adja neked a földjét. Válaszd ki a földet a játék térképén, a dobozában válaszd a Bérlés lehetőséget, majd az 1, 3 vagy 5 évet. A díj a föld árának egy része, jó vagy kiváló kapcsolatnál kevesebb, és végig változatlan. Az első hónapot aláíráskor fizeted, utána minden hónap elején." />
+		<text name="tc_help_leasing_1" text="Az a gazda, akivel legalább semleges a kapcsolatod, bérbe adja neked a földjét. Válaszd ki a földet a játék térképén, a dobozában válaszd a Bérlés lehetőséget, majd az 1, 3 vagy 5 évet. A díj a szántó területétől és a beállításokban megadott díjszabástól függ, jó vagy kiváló kapcsolatnál kevesebb, és végig változatlan. Az első hónapot aláíráskor fizeted, utána minden hónap elején." />
 		<text name="tc_help_leasing_2_title" text="Művelése" />
 		<text name="tc_help_leasing_2" text="A bérelt földet úgy műveled, mint a sajátodat: a dolgozóid, a segítők és a saját földeken végzett munkák is így kezelik, és a termény a tiéd. Nem adhatod el, nem építhetsz rá, és nem számít bele abba, mennyi hitelt vehetsz fel. Épületekkel álló föld nem bérelhető." />
 		<text name="tc_help_leasing_3_title" text="Amikor véget ér" />

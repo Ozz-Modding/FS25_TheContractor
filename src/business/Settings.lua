@@ -261,19 +261,38 @@ TheContractorSettings.DEFINITIONS.farmersWorkFields = {
     default = 1
 }
 
--- 259: a year's rent on land, as a percentage of its price: a farmer's that a farm
--- leases, and the going rate for the farm's own let to a farmer (261). Off
--- (0) stops new ones of either; ones already signed carry on.
-TheContractorSettings.DEFINITIONS.landRent = {
-    values = { 0, 2, 4, 6, 8, 10 },
-    strings = { g_i18n:getText("ui_off"), "2%", "4%", "6%", "8%", "10%" },
-    default = 4
+-- 259, 276: a year's rent on an acre of field, before EconomyScale's factor
+-- (shown with it, in the player's own unit): a farmer's that a farm leases,
+-- and the going rate for the farm's own let to a farmer (261). By area, not
+-- the land's price, as maps price land very differently. Off (0) stops new
+-- ones of either; ones already signed carry on.
+TheContractorSettings.DEFINITIONS.landRentPerAcre = {
+    values = { 0, 250, 500, 750, 1000, 1250, 1500, 1750, 2000, 2500, 3000, 4000, 5000 },
+    getTexts = function()
+        local texts = {}
+        for i, rent in ipairs(TheContractorSettings.DEFINITIONS.landRentPerAcre.values) do
+            if rent == 0 then
+                texts[i] = g_i18n:getText("ui_off")
+            else
+                local perUnit = rent * TheContractorFarmerSplit.ACRES_PER_HA / g_i18n:getArea(1)
+                texts[i] = string.format("%s / %s", g_i18n:formatMoney(TCEconomyScale.scale(perUnit), 0, true, true),
+                    g_i18n:getAreaUnit())
+            end
+        end
+        return texts
+    end,
+    default = 7
 }
+
+-- 276: before it, the setting (landRent) was a percentage of the land's
+-- price. An old save's becomes what it came to at vanilla's price per
+-- hectare, and off stays off.
+TheContractorSettings.OLD_LAND_PRICE_PER_HA = 60000
 
 TheContractorSettings.ITEMS = { "jobPayRate", "lateInvoices", "randomEvents", "nameStyle", "adsWorkshopMargin",
     "adsFieldMargin", "farmerAcres", "farmerRetirements", "staffBreaks", "workStartHour", "workEndHour", "fieldWorkDone",
     "farmingScale", "autoRefill", "gracePeriod", "tempWageRate",
-    "farmersWorkFields", "landRent" }
+    "farmersWorkFields", "landRentPerAcre" }
 
 -- 086: whether parking slots show outside the construction menu too. A
 -- display preference, so it's a local item (below). onChanged runs on this
@@ -619,7 +638,19 @@ function TheContractorSettings:loadFromXMLFile(xmlFile)
             end
         end
     end
+    self:loadOldLandRent(xmlFile)
     self:loadCustomNameStyle(xmlFile)
+end
+
+-- A save from before 276 (OLD_LAND_PRICE_PER_HA).
+function TheContractorSettings:loadOldLandRent(xmlFile)
+    local key = TheContractor.SaveKey .. ".settings.%s#value"
+    local oldKey = string.format(key, "landRent")
+    if hasXMLProperty(xmlFile, string.format(key, "landRentPerAcre")) or not hasXMLProperty(xmlFile, oldKey) then
+        return
+    end
+    self:set("landRentPerAcre", getXMLFloat(xmlFile, oldKey) / 100 * TheContractorSettings.OLD_LAND_PRICE_PER_HA /
+        TheContractorFarmerSplit.ACRES_PER_HA)
 end
 
 -- 241: a custom style is found by its folder's name. With the folder gone

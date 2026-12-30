@@ -23,8 +23,8 @@
 		<text name="tc_toolTip_farmerRetirements" text="Zapnuto: Občas farmář odejde do důchodu a nový člověk převezme jeho farmu s jejími pozemky, dvorem, stroji a vašimi volnými pracovními místy, za polovinu vašeho vztahu se starým farmářem. Farmáři, které jste přejmenovali nebo upravili, mohou také odejít do důchodu a jsou nahrazeni nadobro. Vypnuto: farmáři nikdy neodejdou do důchodu sami." />
 		<text name="tc_setting_farmersWorkFields" text="Farmáři pracují na svých polích" />
 		<text name="tc_toolTip_farmersWorkFields" text="Přes den uvidíš místní farmáře pracovat na vlastních polích, vždy jen jednoho. Dělají práci, kterou jsi odmítl nebo která ti nebyla nabídnuta. Pokud tvůj počítač nestíhá, vypni to." />
-		<text name="tc_setting_landRent" text="Pachtovné" />
-		<text name="tc_toolTip_landRent" text="Roční pachtovné za půdu jako podíl z její ceny: kolik farmáři chtějí za pronájem své půdy a jaká je běžná sazba, když jim propachtujete svou. Vypnutí zastaví nové smlouvy v obou směrech; už podepsané běží dál." />
+		<text name="tc_setting_landRentPerAcre" text="Pachtovné" />
+		<text name="tc_toolTip_landRentPerAcre" text="Roční pachtovné za každý akr nebo hektar pole, bez ohledu na cenu půdy na mapě: kolik farmáři chtějí za pronájem své půdy a jaká je běžná sazba, když jim propachtujete svou. Vypnutí zastaví nové smlouvy v obou směrech; už podepsané běží dál." />
 		<text name="tc_setting_staffBreaks" text="Přestávky pro zaměstnance" />
 		<text name="tc_toolTip_staffBreaks" text="Zapnuto: zaměstnanci mají 15minutovou ranní přestávku, 30minutovou obědovou a 15minutovou odpolední přestávku. Pouze obědová přestávka: pouze obědová. Vypnuto: žádné přestávky. Přestávka, která je volná, se nikdy nevynechá, takže nestojí žádnou morálku. Přestávka, která již probíhá, si stále běží." />
 		<text name="tc_setting_staffBreaks_all" text="Zapnuto" />
@@ -3412,7 +3412,7 @@
 		<text name="tc_help_goodwill_5_title" text="Půjčení stroje"/>
 		<text name="tc_help_goodwill_5" text="Občas tě farmář, se kterým máš dobré nebo výborné vztahy, požádá o půjčení jednoho z tvých strojů, který se hodí k ročnímu období. Když ho půjčíš, bude chvíli pryč: nemůžeš ho používat ani prodat, dokud se nevrátí, s částí spotřebovaného paliva. Za to získáš dobrou vůli a o něco větší důvěru. Odmítnutí nic nestojí."/>
 		<text name="tc_help_leasing_title" text="Pronájem půdy" />
-		<text name="tc_help_leasing_1" text="Farmář, se kterým máte alespoň neutrální vztah, vám pronajme svou půdu. Vyberte ji na mapě ve hře, v jejím okně zvolte Pronajmout a pak dobu 1, 3 nebo 5 let. Pachtovné je podíl z ceny půdy, při dobrém nebo výborném vztahu menší, a po celou dobu se nemění. První měsíc zaplatíte při podpisu, další vždy na začátku měsíce." />
+		<text name="tc_help_leasing_1" text="Farmář, se kterým máte alespoň neutrální vztah, vám pronajme svou půdu. Vyberte ji na mapě ve hře, v jejím okně zvolte Pronajmout a pak dobu 1, 3 nebo 5 let. Pachtovné se počítá podle výměry polí sazbou z nastavení, při dobrém nebo výborném vztahu je menší a po celou dobu se nemění. První měsíc zaplatíte při podpisu, další vždy na začátku měsíce." />
 		<text name="tc_help_leasing_2_title" text="Hospodaření" />
 		<text name="tc_help_leasing_2" text="Na pronajaté půdě hospodaříte jako na vlastní: zaměstnanci, pomocníci i práce na vlastních polích ji tak berou a úroda je vaše. Nemůžete ji prodat ani na ní stavět a nepočítá se do toho, kolik si můžete půjčit. Půdu s budovami nelze pronajmout." />
 		<text name="tc_help_leasing_3_title" text="Když skončí" />

@@ -23,8 +23,8 @@
 		<text name="tc_toolTip_farmerRetirements" text="Aan: zo nu en dan gaat een boer met pensioen en neemt een nieuwe persoon zijn boerderij over, inclusief land, erf, machines en uw openstaande opdrachten, tegen de helft van uw relatie met de oude boer. Boeren die u hernoemd of bewerkt heeft, kunnen ook met pensioen gaan en worden definitief vervangen. Uit: boeren gaan nooit uit zichzelf met pensioen." />
 		<text name="tc_setting_farmersWorkFields" text="Boeren bewerken hun velden" />
 		<text name="tc_toolTip_farmersWorkFields" text="Zie overdag de boeren uit de buurt op hun eigen velden werken, één tegelijk. Ze doen werk dat je hebt afgewezen of dat je niet is aangeboden. Zet het uit als je computer het zwaar heeft." />
-		<text name="tc_setting_landRent" text="Landpacht" />
-		<text name="tc_toolTip_landRent" text="De jaarpacht voor land, als deel van de prijs: wat boeren vragen om je hun land te verpachten, en het gangbare tarief als jij het jouwe aan hen verpacht. Uit houdt nieuwe pachtcontracten in beide richtingen tegen; al getekende lopen door." />
+		<text name="tc_setting_landRentPerAcre" text="Landpacht" />
+		<text name="tc_toolTip_landRentPerAcre" text="De jaarpacht per acre of hectare veld, wat land op de kaart ook kost: wat boeren vragen om je hun land te verpachten, en het gangbare tarief als jij het jouwe aan hen verpacht. Uit houdt nieuwe pachtcontracten in beide richtingen tegen; al getekende lopen door." />
 		<text name="tc_setting_staffBreaks" text="Personeelspauzes" />
 		<text name="tc_toolTip_staffBreaks" text="Aan: personeel neemt een pauze van 15 minuten 's ochtends, een lunchpauze van 30 minuten en een pauze van 15 minuten 's middags. Alleen lunch: alleen de lunch. Uit: helemaal geen pauzes. Een pauze die is uitgeschakeld, wordt nooit gemist, dus het kost geen moraal. Een pauze die al is begonnen, loopt gewoon door." />
 		<text name="tc_setting_staffBreaks_all" text="Aan" />
@@ -3412,7 +3412,7 @@
 		<text name="tc_help_goodwill_5_title" text="Een machine uitlenen"/>
 		<text name="tc_help_goodwill_5" text="Af en toe vraagt een boer met wie je een goede of uitstekende band hebt om een van je machines te lenen, een die bij het seizoen past. Leen je hem uit, dan is hij een tijdje weg: je kunt hem niet gebruiken of verkopen tot hij terug is, met wat brandstof minder. Je krijgt er goodwill en wat meer vertrouwen voor terug. Nee zeggen kost niets."/>
 		<text name="tc_help_leasing_title" text="Land pachten" />
-		<text name="tc_help_leasing_1" text="Een boer met wie je relatie minstens neutraal is, verpacht je land. Kies het land op de kaart in het spel, druk in het vak op Pachten van en kies 1, 3 of 5 jaar. De pacht is een deel van de prijs van het land, minder als de relatie goed of uitstekend is, en blijft de hele looptijd gelijk. De eerste maand betaal je bij het tekenen, daarna elke maand aan het begin." />
+		<text name="tc_help_leasing_1" text="Een boer met wie je relatie minstens neutraal is, verpacht je land. Kies het land op de kaart in het spel, druk in het vak op Pachten van en kies 1, 3 of 5 jaar. De pacht hangt af van de oppervlakte aan veld, tegen het tarief in de instellingen, is lager als de relatie goed of uitstekend is, en blijft de hele looptijd gelijk. De eerste maand betaal je bij het tekenen, daarna elke maand aan het begin." />
 		<text name="tc_help_leasing_2_title" text="Bewerken" />
 		<text name="tc_help_leasing_2" text="Gepacht land bewerk je als je eigen land: je personeel, helpers en klussen op eigen velden zien het zo, en de oogst is van jou. Je kunt het niet verkopen of bebouwen, en het telt niet mee voor wat je kunt lenen. Land met gebouwen kan niet worden gepacht." />
 		<text name="tc_help_leasing_3_title" text="Als het afloopt" />

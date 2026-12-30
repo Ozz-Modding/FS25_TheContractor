@@ -255,7 +255,7 @@ end
 -- Rent -----------------------------------------------------------------------------
 
 function TheContractorLandLeases.isOn()
-    return g_currentMission.TheContractor.Settings:get("landRent") > 0
+    return g_currentMission.TheContractor.Settings:get("landRentPerAcre") > 0
 end
 
 -- What the farmland costs to buy. EconomyScale's factor is already in it.
@@ -264,10 +264,21 @@ function TheContractorLandLeases.getPrice(farmlandId)
     return farmland ~= nil and farmland.price or 0
 end
 
+-- The hectares rent's charged on (276): its fields', as woods and yards aren't
+-- worth renting, or the whole farmland's if it has none.
+function TheContractorLandLeases.getRentedHectares(farmlandId)
+    local _, hectares = TheContractorLandLeases.getFieldsText(farmlandId)
+    if hectares > 0 then
+        return hectares
+    end
+    local farmland = g_farmlandManager:getFarmlandById(farmlandId)
+    return farmland ~= nil and farmland.areaInHa or 0
+end
+
 -- A month's rent on a farmland at the setting's rate, unscaled.
 function TheContractorLandLeases.getGoingRent(farmlandId)
-    return TheContractorLandLeases.getPrice(farmlandId) / TCEconomyScale.getFactor() *
-        g_currentMission.TheContractor.Settings:get("landRent") / 100 / TheContractorLandLeases.MONTHS_IN_YEAR
+    return TheContractorLandLeases.getRentedHectares(farmlandId) * TheContractorFarmerSplit.ACRES_PER_HA *
+        g_currentMission.TheContractor.Settings:get("landRentPerAcre") / TheContractorLandLeases.MONTHS_IN_YEAR
 end
 
 -- A month's rent on a farmland if this farm signed (or renewed) for it today,

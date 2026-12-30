@@ -289,7 +289,7 @@ test("only a farmer on good terms offers, one 259 would lease and never their la
     world.hasOtherMod = true
     assertEquals(#tc.LandOffers:getCandidates(1), 0, "FS25_FieldLeasing's in")
     world.hasOtherMod = false
-    tc.Settings:set("landRent", 0)
+    tc.Settings:set("landRentPerAcre", 0)
     assertEquals(#tc.LandOffers:getCandidates(1), 0, "leasing's off")
 end)
 

@@ -23,8 +23,8 @@
 		<text name="tc_toolTip_farmerRetirements" text="On: now and then a farmer retires and a new person takes over their farm, with its land, yard, machines and your open jobs for them, at half your relationship with the old farmer. Farmers you've renamed or edited can retire too, and are replaced for good. Off: farmers never retire on their own."/>
 		<text name="tc_setting_farmersWorkFields" text="Farmers work their fields"/>
 		<text name="tc_toolTip_farmersWorkFields" text="See the area's farmers out working their own fields in the daytime, one at a time. They take on work you've turned down, or that you haven't been offered. Turn it off if your machine struggles."/>
-		<text name="tc_setting_landRent" text="Land rent"/>
-		<text name="tc_toolTip_landRent" text="A year's rent on land, as a share of its price: what farmers charge to lease you theirs, and the going rate for letting them yours. Off stops new leases and lettings; ones already signed carry on."/>
+		<text name="tc_setting_landRentPerAcre" text="Land rent"/>
+		<text name="tc_toolTip_landRentPerAcre" text="A year's rent on each acre or hectare of field, whatever the map charges for land: what farmers charge to lease you theirs, and the going rate for letting them yours. Off stops new leases and lettings; ones already signed carry on."/>
 		<text name="tc_setting_staffBreaks" text="Staff breaks"/>
 		<text name="tc_toolTip_staffBreaks" text="On: staff take a 15 minute morning break, a 30 minute lunch and a 15 minute afternoon break. Lunch only: just the lunch. Off: no breaks at all. A break that's off is never missed, so it costs no morale. A break already under way still runs its course."/>
 		<text name="tc_setting_staffBreaks_all" text="On"/>
@@ -3422,7 +3422,7 @@
 		<text name="tc_help_goodwill_5_title" text="Lending a machine"/>
 		<text name="tc_help_goodwill_5" text="Now and then a farmer you're on Good or Excellent terms with asks to borrow one of your machines that suits the season. Lend it and it's away for a while: you can't use or sell it until they bring it back, with some of its fuel used. They thank you with goodwill and a little more trust. Saying no costs nothing."/>
 		<text name="tc_help_leasing_title" text="Leasing land"/>
-		<text name="tc_help_leasing_1" text="A farmer you're on Neutral terms or better with will lease you their land. Pick the land on the in-game map and choose Lease from in its box, then a term of 1, 3 or 5 years. The rent is a share of the land's price, less if you're on Good or Excellent terms, and fixed for the term. The first month is paid when you sign, then each month as it starts."/>
+		<text name="tc_help_leasing_1" text="A farmer you're on Neutral terms or better with will lease you their land. Pick the land on the in-game map and choose Lease from in its box, then a term of 1, 3 or 5 years. The rent goes by how much field the land has, at the rate in the settings, less if you're on Good or Excellent terms, and fixed for the term. The first month is paid when you sign, then each month as it starts."/>
 		<text name="tc_help_leasing_2_title" text="Working it"/>
 		<text name="tc_help_leasing_2" text="Leased land is yours to work: your staff, helpers and own-field jobs all treat it as your own, and what you grow is yours. You can't sell it or build on it, and it doesn't count towards how much you can borrow. Land with buildings on it can't be leased."/>
 		<text name="tc_help_leasing_3_title" text="When it ends"/>

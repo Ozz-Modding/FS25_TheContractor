@@ -23,8 +23,8 @@
 		<text name="tc_toolTip_farmerRetirements" text="Til: nu og da går en landmand på pension, og en ny person overtager deres gård med dens jord, have, maskiner og dine ledige job, til halvdelen af dit forhold til den gamle landmand. Landmænd, du har omdøbt eller redigeret, kan også gå på pension og bliver erstattet permanent. Fra: Landmænd går aldrig på pension alene." />
 		<text name="tc_setting_farmersWorkFields" text="Landmænd arbejder på deres marker" />
 		<text name="tc_toolTip_farmersWorkFields" text="Se områdets landmænd arbejde på deres egne marker om dagen, én ad gangen. De tager arbejde, du har afvist eller ikke er blevet tilbudt. Slå det fra, hvis din computer har det svært." />
-		<text name="tc_setting_landRent" text="Jordleje" />
-		<text name="tc_toolTip_landRent" text="Et års leje af jord som en andel af prisen: hvad landmændene tager for at leje deres jord ud til dig, og den gængse leje, når du lejer din ud til dem. Fra stopper nye lejeaftaler begge veje; dem, der er underskrevet, fortsætter." />
+		<text name="tc_setting_landRentPerAcre" text="Jordleje" />
+		<text name="tc_toolTip_landRentPerAcre" text="Et års leje for hver acre eller hektar mark, uanset hvad jorden koster på kortet: hvad landmændene tager for at leje deres jord ud til dig, og den gængse leje, når du lejer din ud til dem. Fra stopper nye lejeaftaler begge veje; dem, der er underskrevet, fortsætter." />
 		<text name="tc_setting_staffBreaks" text="Personalepauser" />
 		<text name="tc_toolTip_staffBreaks" text="Til: Personalet tager en 15 minutters formiddagspause, en 30 minutters frokostpause og en 15 minutters eftermiddagspause. Kun frokost: kun frokosten. Fra: ingen pauser overhovedet. En pause, der er fri, bliver aldrig overset, så den koster ingen moral. En pause, der allerede er i gang, løber stadig sin gang." />
 		<text name="tc_setting_staffBreaks_all" text="Til" />
@@ -3412,7 +3412,7 @@
 		<text name="tc_help_goodwill_5_title" text="Udlån af en maskine"/>
 		<text name="tc_help_goodwill_5" text="En gang imellem spørger en landmand, du har et godt eller fremragende forhold til, om at låne en af dine maskiner, der passer til årstiden. Låner du den ud, er den væk et stykke tid: du kan hverken bruge eller sælge den, før den er tilbage, med noget af brændstoffet brugt. Til gengæld får du goodwill og lidt mere tillid. Et nej koster ingenting."/>
 		<text name="tc_help_leasing_title" text="Leje af jord" />
-		<text name="tc_help_leasing_1" text="En landmand, du har et mindst neutralt forhold til, vil leje sin jord ud til dig. Vælg jorden på kortet i spillet, vælg Lej af i dens boks og derefter 1, 3 eller 5 år. Lejen er en andel af jordens pris, mindre hvis forholdet er godt eller fremragende, og ligger fast i hele perioden. Den første måned betales ved underskrift, derefter hver måned ved dens start." />
+		<text name="tc_help_leasing_1" text="En landmand, du har et mindst neutralt forhold til, vil leje sin jord ud til dig. Vælg jorden på kortet i spillet, vælg Lej af i dens boks og derefter 1, 3 eller 5 år. Lejen afhænger af, hvor meget mark jorden har, efter satsen i indstillingerne, mindre hvis forholdet er godt eller fremragende, og ligger fast i hele perioden. Den første måned betales ved underskrift, derefter hver måned ved dens start." />
 		<text name="tc_help_leasing_2_title" text="Dyrk den" />
 		<text name="tc_help_leasing_2" text="Lejet jord dyrker du som din egen: dine ansatte, hjælpere og job på egne marker behandler den sådan, og høsten er din. Du kan ikke sælge den eller bygge på den, og den tæller ikke med i, hvor meget du kan låne. Jord med bygninger kan ikke lejes." />
 		<text name="tc_help_leasing_3_title" text="Når den slutter" />

@@ -23,8 +23,8 @@
 		<text name="tc_toolTip_farmerRetirements" text="På: då och då går en bonde i pension och en ny person tar över deras gård, med dess mark, gårdsplan, maskiner och dina lediga jobb, till halva din relation med den gamla bonden. Bönder som du har bytt namn på eller redigerat kan också gå i pension och ersättas för gott. Av: bönder går aldrig i pension på egen hand." />
 		<text name="tc_setting_farmersWorkFields" text="Bönder arbetar på sina fält" />
 		<text name="tc_toolTip_farmersWorkFields" text="Se traktens bönder arbeta på sina egna fält på dagarna, en i taget. De tar arbete du tackat nej till eller inte blivit erbjuden. Stäng av om din dator har det tungt." />
-		<text name="tc_setting_landRent" text="Markarrende" />
-		<text name="tc_toolTip_landRent" text="Ett års arrende för mark, som en andel av priset: vad bönderna tar för att arrendera ut sin mark till dig, och det gängse arrendet när du arrenderar ut din till dem. Av stoppar nya arrenden åt båda hållen; de som redan är underskrivna fortsätter." />
+		<text name="tc_setting_landRentPerAcre" text="Markarrende" />
+		<text name="tc_toolTip_landRentPerAcre" text="Ett års arrende för varje acre eller hektar åker, oavsett vad marken kostar på kartan: vad bönderna tar för att arrendera ut sin mark till dig, och det gängse arrendet när du arrenderar ut din till dem. Av stoppar nya arrenden åt båda hållen; de som redan är underskrivna fortsätter." />
 		<text name="tc_setting_staffBreaks" text="Personalraster" />
 		<text name="tc_toolTip_staffBreaks" text="På: personalen tar en 15 minuters förmiddagsrast, en 30 minuters lunchrast och en 15 minuters eftermiddagsrast. Endast lunch: bara lunchen. Av: inga raster alls. En rast som är ledig missas aldrig, så den kostar ingen moral. En rast som redan är pågående går fortfarande sin gång." />
 		<text name="tc_setting_staffBreaks_all" text="På" />
@@ -3412,7 +3412,7 @@
 		<text name="tc_help_goodwill_5_title" text="Låna ut en maskin"/>
 		<text name="tc_help_goodwill_5" text="Då och då ber en bonde som du har ett bra eller utmärkt förhållande till att få låna en av dina maskiner som passar årstiden. Lånar du ut den är den borta ett tag: du kan varken använda eller sälja den förrän den är tillbaka, med en del av bränslet förbrukat. I gengäld får du goodwill och lite mer förtroende. Att säga nej kostar ingenting."/>
 		<text name="tc_help_leasing_title" text="Arrendera mark" />
-		<text name="tc_help_leasing_1" text="En bonde som du har en minst neutral relation till arrenderar ut sin mark till dig. Välj marken på kartan i spelet, välj Arrendera av i dess ruta och sedan 1, 3 eller 5 år. Arrendet är en andel av markens pris, mindre om relationen är bra eller utmärkt, och ligger fast hela löptiden. Första månaden betalas när du skriver under, sedan varje månad när den börjar." />
+		<text name="tc_help_leasing_1" text="En bonde som du har en minst neutral relation till arrenderar ut sin mark till dig. Välj marken på kartan i spelet, välj Arrendera av i dess ruta och sedan 1, 3 eller 5 år. Arrendet beror på hur mycket åker marken har, enligt taxan i inställningarna, är mindre om relationen är bra eller utmärkt, och ligger fast hela löptiden. Första månaden betalas när du skriver under, sedan varje månad när den börjar." />
 		<text name="tc_help_leasing_2_title" text="Bruka den" />
 		<text name="tc_help_leasing_2" text="Arrenderad mark brukar du som din egen: dina anställda, hjälpare och jobb på egna fält behandlar den så, och skörden är din. Du kan inte sälja den eller bygga på den, och den räknas inte in i hur mycket du kan låna. Mark med byggnader kan inte arrenderas." />
 		<text name="tc_help_leasing_3_title" text="När det går ut" />

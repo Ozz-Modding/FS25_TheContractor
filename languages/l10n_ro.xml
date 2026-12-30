@@ -23,8 +23,8 @@
 		<text name="tc_toolTip_farmerRetirements" text="Activat: din când în când, un fermier se pensionează, iar o persoană nouă preia ferma sa, cu terenul, curtea, utilajele și locurile de muncă disponibile pentru ea, la jumătate din relația dvs. cu vechiul fermier. Fermierii pe care i-ați redenumit sau editat se pot pensiona și sunt înlocuiți definitiv. Dezactivat: fermierii nu se pensionează niciodată singuri." />
 		<text name="tc_setting_farmersWorkFields" text="Fermierii își lucrează câmpurile" />
 		<text name="tc_toolTip_farmersWorkFields" text="Ziua îi vezi pe fermierii din zonă lucrând pe propriile câmpuri, câte unul pe rând. Fac lucrările pe care le-ai refuzat sau care nu ți-au fost oferite. Dezactivează dacă PC-ul tău se descurcă greu." />
-		<text name="tc_setting_landRent" text="Arendă teren" />
-		<text name="tc_toolTip_landRent" text="Arenda anuală a terenului, ca parte din preț: cât cer fermierii ca să-ți arendeze terenul lor și tariful obișnuit când le dai în arendă terenul tău. Oprit blochează contractele noi în ambele sensuri; cele deja semnate continuă." />
+		<text name="tc_setting_landRentPerAcre" text="Arendă teren" />
+		<text name="tc_toolTip_landRentPerAcre" text="Arenda anuală pentru fiecare acru sau hectar de câmp, oricât ar costa terenul pe hartă: cât cer fermierii ca să-ți arendeze terenul lor și tariful obișnuit când le dai în arendă terenul tău. Oprit blochează contractele noi în ambele sensuri; cele deja semnate continuă." />
 		<text name="tc_setting_staffBreaks" text="Pauze pentru personal" />
 		<text name="tc_toolTip_staffBreaks" text="Activat: personalul ia o pauză de 15 minute dimineața, o pauză de 30 de minute la prânz și o pauză de 15 minute după-amiaza. Doar prânzul: doar prânzul. Oprit: nicio pauză. O pauză liberă nu este niciodată ratată, deci nu costă moralul. O pauză deja în curs își urmează cursul." />
 		<text name="tc_setting_staffBreaks_all" text="Activat" />
@@ -3412,7 +3412,7 @@
 		<text name="tc_help_goodwill_5_title" text="Împrumutarea unui utilaj"/>
 		<text name="tc_help_goodwill_5" text="Din când în când, un fermier cu care ai o relație bună sau excelentă îți cere împrumut unul dintre utilajele tale potrivit sezonului. Dacă îl împrumuți, lipsește o vreme: nu îl poți folosi sau vinde până nu se întoarce, cu o parte din combustibil consumat. În schimb câștigi bunăvoință și ceva mai multă încredere. Refuzul nu costă nimic."/>
 		<text name="tc_help_leasing_title" text="Arendarea terenului" />
-		<text name="tc_help_leasing_1" text="Un fermier cu care ai o relație cel puțin neutră îți va arenda terenul lui. Alege terenul pe harta din joc, alege Arendează de la în caseta lui, apoi 1, 3 sau 5 ani. Arenda este o parte din prețul terenului, mai mică dacă relația e bună sau excelentă, și fixă pe toată durata. Prima lună se plătește la semnare, apoi fiecare lună la începutul ei." />
+		<text name="tc_help_leasing_1" text="Un fermier cu care ai o relație cel puțin neutră îți va arenda terenul lui. Alege terenul pe harta din joc, alege Arendează de la în caseta lui, apoi 1, 3 sau 5 ani. Arenda depinde de suprafața câmpurilor, la tariful din setări, mai mică dacă relația e bună sau excelentă, și fixă pe toată durata. Prima lună se plătește la semnare, apoi fiecare lună la începutul ei." />
 		<text name="tc_help_leasing_2_title" text="Lucrul pe el" />
 		<text name="tc_help_leasing_2" text="Terenul arendat se lucrează ca și cum ar fi al tău: angajații, ajutoarele și lucrările pe câmpurile proprii îl tratează așa, iar recolta este a ta. Nu îl poți vinde și nu poți construi pe el, și nu contează la cât poți împrumuta. Terenul cu clădiri nu poate fi arendat." />
 		<text name="tc_help_leasing_3_title" text="Când se încheie" />

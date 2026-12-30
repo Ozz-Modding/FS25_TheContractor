@@ -263,7 +263,7 @@ test("the tenant asks to stay two months before, and a renewal follows on", func
     world:monthsPass(10)
     assertEquals(#world:messages("renewal"), 1)
     assertEquals(#world:messages("renewal")[1].actions, 2)
-    world.farmlands[OWN].price = 240000
+    world.fields[OWN].areaHa = world.fields[OWN].areaHa * 2
     assertEquals(world:request("renew"), nil)
     assertEquals(#world:messages("renewal"), 0)
     world:monthsPass(1)
