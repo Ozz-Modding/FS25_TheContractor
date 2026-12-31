@@ -18,23 +18,36 @@ TCManualAttach = {}
 
 TCManualAttach.MOD_NAME = "FS25_manualAttach"
 
--- Manual Attach's environment, or nil when it isn't loaded or isn't the
--- version this was written against.
-local function getEnv()
-    local env = TheContractorDrivers.getModEnv(TCManualAttach.MOD_NAME)
-    if env == nil or env.g_manualAttach == nil or env.ConnectionHosesExtension == nil or
+-- Whether `env` is a Manual Attach with everything we call.
+local function isUsable(env)
+    if type(env) ~= "table" or env.g_manualAttach == nil or env.ConnectionHosesExtension == nil or
         env.PowerTakeOffExtension == nil then
-        return nil
+        return false
     end
     local manualAttach = env.g_manualAttach
-    if manualAttach.attachConnectionHoses == nil or manualAttach.attachPowerTakeOff == nil or
-        env.ConnectionHosesExtension.hasConnectionHoses == nil or
-        env.ConnectionHosesExtension.hasAttachedConnectionHoses == nil or
-        env.PowerTakeOffExtension.hasPowerTakeOffs == nil or
-        env.PowerTakeOffExtension.hasAttachedPowerTakeOffs == nil then
-        return nil
+    return manualAttach.attachConnectionHoses ~= nil and manualAttach.attachPowerTakeOff ~= nil and
+        env.ConnectionHosesExtension.hasConnectionHoses ~= nil and
+        env.ConnectionHosesExtension.hasAttachedConnectionHoses ~= nil and
+        env.PowerTakeOffExtension.hasPowerTakeOffs ~= nil and
+        env.PowerTakeOffExtension.hasAttachedPowerTakeOffs ~= nil
+end
+
+-- Manual Attach's environment, or nil when it isn't loaded or isn't a
+-- version with what we call. A mod is named after its zip, and one built
+-- from its GitHub source can be called anything (FS25_manualAttach_master),
+-- so past its ModHub name it's found by its globals.
+local function getEnv()
+    local env = TheContractorDrivers.getModEnv(TCManualAttach.MOD_NAME)
+    if isUsable(env) then
+        return env
     end
-    return env
+    for modName in pairs(g_modIsLoaded or {}) do
+        env = TheContractorDrivers.getModEnv(modName)
+        if isUsable(env) then
+            return env
+        end
+    end
+    return nil
 end
 
 -- How many of `implement`'s hoses on its current input joint are connected,

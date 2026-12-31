@@ -120,6 +120,17 @@ test("without Manual Attach, or a version missing what's needed, nothing happens
     assertEquals(0, #env.calls)
 end)
 
+test("Manual Attach is found under another zip name, past mods that aren't it", function()
+    local env = newEnv()
+    setup(nil)
+    local envs = { FS25_manualAttach_master = env, FS25_other = {} }
+    g_modIsLoaded = { FS25_other = true, FS25_noScripts = true, FS25_manualAttach_master = true }
+    TheContractorDrivers.getModEnv = function(modName) return envs[modName] end
+
+    assertEquals(2, TCManualAttach.connectAll({}, implement({ pto = true, hoses = true })))
+    assertEquals(2, #env.calls)
+end)
+
 -- A resumed job's implement is still on its tractor from the save, so the
 -- rigging hitches nothing, but its PTO and hoses can have come back off:
 -- connectRig connects everything on the rig, down the chain.
