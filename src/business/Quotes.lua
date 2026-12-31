@@ -364,6 +364,12 @@ end
 
 -- Setting up an offer (server) ---------------------------------------------------------
 
+-- How many days from its offer a field job can be due and still be wanted in
+-- a hurry (SHORT_DEADLINE_SHARE). Job generation (283) dates by it too.
+function TheContractorQuotes.getShortDeadlineDays(daysPerPeriod)
+    return math.max(1, math.floor((daysPerPeriod or 1) * TheContractorQuotes.SHORT_DEADLINE_SHARE))
+end
+
 -- The urgency facts for a new offer, in URGENCY's order.
 function TheContractorQuotes.getUrgency(job, today, daysPerPeriod)
     local urgency = {}
@@ -374,8 +380,7 @@ function TheContractorQuotes.getUrgency(job, today, daysPerPeriod)
         return urgency
     end
     if job.deadlineDay ~= nil and today ~= nil then
-        local short = math.max(1, math.floor((daysPerPeriod or 1) * TheContractorQuotes.SHORT_DEADLINE_SHARE))
-        if job.deadlineDay - today <= short then
+        if job.deadlineDay - today <= TheContractorQuotes.getShortDeadlineDays(daysPerPeriod) then
             table.insert(urgency, TheContractorQuotes.URGENCY.DEADLINE)
         end
     end

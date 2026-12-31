@@ -552,13 +552,19 @@ TheContractorJobGeneration.FLOOR_FIRST_HOUR_CHANCE = 0.5
 
 -- Deadlines (see getDeadlineDay). An offer arriving with fewer than
 -- MIN_HOURS_LEFT_TODAY hours of the day left can't be due today — it's due
--- tomorrow at the earliest. On top of that earliest day, up to
--- MAX_EXTRA_DAYS of random slack, trimmed back to the last day the job is
--- still actually doable (crop still plantable/harvest-ready). Measured in
--- days, not periods, so it means the same thing at any daysPerPeriod
--- setting — on 1-day months a day of slack is a whole month of calendar.
+-- tomorrow at the earliest. On top of that earliest day comes random slack,
+-- trimmed back to the last day the job is still actually doable (crop still
+-- plantable/harvest-ready):
+--   months under MIN_DAYS_FOR_LONG_SLACK days  up to MAX_EXTRA_DAYS
+--   longer months (283)  past what counts as urgent (Quotes'
+--                        getShortDeadlineDays), up to about
+--                        LONG_SLACK_SHARE of the month; but RUSH_CHANCE of
+--                        jobs are wanted in a hurry, so due within it
 TheContractorJobGeneration.MIN_HOURS_LEFT_TODAY = 8
 TheContractorJobGeneration.MAX_EXTRA_DAYS = 2
+TheContractorJobGeneration.MIN_DAYS_FOR_LONG_SLACK = 3
+TheContractorJobGeneration.LONG_SLACK_SHARE = 0.5
+TheContractorJobGeneration.RUSH_CHANCE = 0.2
 
 -- Pricing (026): rewardPerHa (above) scaled by the same economicDifficulty
 -- curve vanilla's AbstractFieldMission:getReward uses, then by a premium
@@ -1824,10 +1830,11 @@ end
 --
 --   earliest  today, or tomorrow if fewer than MIN_HOURS_LEFT_TODAY hours
 --             remain; for a future harvest, its predicted ready day
---   desired   earliest + 0..MAX_EXTRA_DAYS random slack; with sameMonth
---             (072's urgent jobs) no later than the current month's last
---             day, unless earliest is already past it (too late on the
---             month's last day)
+--   desired   earliest plus random slack by the month's length
+--             (rollDesiredDay); with sameMonth (072's urgent jobs) always
+--             0..MAX_EXTRA_DAYS, and no later than the current month's
+--             last day, unless earliest is already past it (too late on
+--             the month's last day)
 --   deadline  the last day from the start of the work window up to
 --             `desired` on which the job is still doable, walking forward
 --             and stopping at the first day it isn't (isDoableOnDay)
@@ -1843,10 +1850,13 @@ function TheContractorJobGeneration:getDeadlineDay(field, jobDef, sameMonth)
     end
 
     local environment = g_currentMission.environment
-    local desired = earliest + math.random(0, TheContractorJobGeneration.MAX_EXTRA_DAYS)
+    local desired
     if sameMonth then
         local monthEnd = environment.currentMonotonicDay + environment.daysPerPeriod - environment.currentDayInPeriod
+        desired = earliest + math.random(0, TheContractorJobGeneration.MAX_EXTRA_DAYS)
         desired = math.max(earliest, math.min(desired, monthEnd))
+    else
+        desired = TheContractorJobGeneration.rollDesiredDay(workStartDay, earliest, environment.daysPerPeriod)
     end
     desired = TheContractorJobGeneration.capToMonth(jobDef, desired)
 
@@ -1855,6 +1865,29 @@ function TheContractorJobGeneration:getDeadlineDay(field, jobDef, sameMonth)
         return nil
     end
     return lastDoable, workStartDay
+end
+
+-- 283: the least and most days of slack an unhurried job gets past its
+-- earliest day, by the month's length (see the deadline constants).
+function TheContractorJobGeneration.getSlackRange(daysPerPeriod)
+    if daysPerPeriod < TheContractorJobGeneration.MIN_DAYS_FOR_LONG_SLACK then
+        return 0, TheContractorJobGeneration.MAX_EXTRA_DAYS
+    end
+    local least = TheContractorQuotes.getShortDeadlineDays(daysPerPeriod) + 1
+    local most = math.floor(daysPerPeriod * TheContractorJobGeneration.LONG_SLACK_SHARE) + 1
+    return least, math.max(least, most)
+end
+
+-- 283: the day a customer would like the job done by, before the crop and
+-- season trim it. A rush job counts from the work window's start, not
+-- `earliest`, so a late-in-the-day offer still falls within what's urgent.
+function TheContractorJobGeneration.rollDesiredDay(workStartDay, earliest, daysPerPeriod)
+    if daysPerPeriod >= TheContractorJobGeneration.MIN_DAYS_FOR_LONG_SLACK and
+            math.random(1, 100) <= TheContractorJobGeneration.RUSH_CHANCE * 100 then
+        return math.max(earliest,
+            workStartDay + math.random(0, TheContractorQuotes.getShortDeadlineDays(daysPerPeriod)))
+    end
+    return earliest + math.random(TheContractorJobGeneration.getSlackRange(daysPerPeriod))
 end
 
 -- An offer's last day, brought back to the current month's last for a job

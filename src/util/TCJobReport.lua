@@ -157,8 +157,9 @@ function TCJobReport.collectField(generation, farmId, field, jobDef, typeRejecti
     else
         row.workStartDay = workStartDay
         row.earliestDay = earliest
+        local _, maxSlack = TheContractorJobGeneration.getSlackRange(g_currentMission.environment.daysPerPeriod)
         row.lastDoableDay = generation:getLastDoableDay(field, jobDef, workStartDay,
-            TheContractorJobGeneration.capToMonth(jobDef, earliest + TheContractorJobGeneration.MAX_EXTRA_DAYS))
+            TheContractorJobGeneration.capToMonth(jobDef, earliest + maxSlack))
         if row.lastDoableDay ~= nil and row.lastDoableDay >= earliest then
             row.verdict = "offerable"
         else
