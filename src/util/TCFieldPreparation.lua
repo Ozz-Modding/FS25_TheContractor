@@ -1353,6 +1353,9 @@ function TCFieldPreparation.getHarvestedPlowLevel(job)
 end
 
 -- growthState: the state it's left at, by default the crop's cut state.
+-- A crop with a harvest ground type (potatoes' ridges go flat, grass reads
+-- as cut) gets it too, as cutting it does (FSDensityMapUtil.cutFruitArea);
+-- any other crop's ground is left as it is.
 local function finishCutCrop(task, job, _, growthState)
     local fruitTypeIndex, fruitType = getJobCrop(job)
     growthState = growthState or (fruitType ~= nil and fruitType.cutState or nil)
@@ -1360,6 +1363,9 @@ local function finishCutCrop(task, job, _, growthState)
         return false
     end
     task:setFruit(fruitTypeIndex, growthState)
+    if fruitType.harvestGroundType ~= nil then
+        task:setGroundType(fruitType.harvestGroundType)
+    end
     local plowLevel = TCFieldPreparation.getHarvestedPlowLevel(job)
     if plowLevel ~= nil then
         task:setPlowLevel(plowLevel)

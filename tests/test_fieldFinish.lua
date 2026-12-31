@@ -575,6 +575,21 @@ test("only the server finishes a field", function()
     assertEquals(#world.tasks, 0)
 end)
 
+test("a crop whose harvest changes the ground leaves the missed strips' ground changed too", function()
+    local world = setup()
+    world.fruits[FruitType.OAT].harvestGroundType = FieldGroundType.SOWN
+    local values = finished(world, job("harvest", { fruitTypeIndex = FruitType.OAT }))
+    assertEquals(values.setFruit[2], OAT_CUT_STATE)
+    assertEquals(values.setGroundType[1], FieldGroundType.SOWN)
+    assertEquals(#world.tasks[1].filters, 0, "the whole field")
+end)
+
+test("a harvest leaves the ground alone for a crop that doesn't change it", function()
+    local world = setup()
+    local values = finished(world, job("harvest", { fruitTypeIndex = FruitType.OAT }))
+    assertEquals(values.setGroundType, nil)
+end)
+
 -- A harvest of a crop that packs the soil, finished with the field's sample
 -- reading the given plough level (top level plowMax), at a cut or a missed
 -- spot.
