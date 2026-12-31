@@ -2712,12 +2712,16 @@
 		<text name="tc_flyTipping_roadsideOfferBody" text="Valaki egy rakomány szemetet dobott az út szélére a mező közelében %s, összesen %s darabot. %s az önkormányzatnál azt akarja, hogy megtisztítsák, és felajánlotta neked a munkát; minden darab be van jelölve a térképeden. Vidd el mindegyik darabot egy hulladékgyűjtő konténerbe (az építési menü Vállalkozó füléről), és tegyél le ott. Fordítsd le, és a tanács majd gondoskodik róla, de emlékezni fognak rá." />
 		<text name="tc_protest_eventName" text="Tüntetés a farm előtt" />
 		<text name="tc_protest_noticeTitle" text="Tüntetés a farm közelében holnap" />
-		<text name="tc_protest_noticeBody" text="%s a tanácsnál azt a tájékoztatást kapták, hogy egy csoport helyi lakos tüntetni fog a farmjuk közelében lévő utakon holnap 7:00 és 19:00 óra között. Transzparensekkel fognak állni az úton, ezért lassan haladjanak ki- és befelé menet. Nincs mit tenni: estére elmondták a véleményüket és hazamentek." />
+		<text name="tc_protest_noticeBody" text="%s a tanácsnál azt a tájékoztatást kapták, hogy egy csoport helyi lakos tüntetni fog a farmjuk közelében lévő utakon holnap 7:00 és 19:00 óra között. Transzparensekkel fognak állni az úton, ezért lassan haladjanak ki- és befelé menet. Estére elmondják a véleményüket és hazamennek, hacsak valami a levegőben el nem űzi őket hamarabb." />
 		<text name="tc_protest_councilName" text="Valaki" />
 		<text name="tc_protest_showOnMap" text="Térképen mutat" />
 		<text name="tc_protest_mapName" text="Tüntetés" />
 		<text name="tc_protest_delayOut" text="Tüntetők az úton: a %s-tól induló csapatnak %d perccel tovább kell odaérnie" />
 		<text name="tc_protest_delayReturn" text="Tüntetők az úton: a %s-tól induló csapatnak %d perccel tovább kell visszaérnie" />
+		<text name="tc_protest_dispersed" text="A tüntetők megérezték a szagot, és hazaindulnak" />
+		<text name="tc_protest_covered" text="A tüntetők elégedetlenek: beterítetted őket trágyával!" />
+		<text name="tc_protest_complaintTitle" text="Panaszok a trágyaszórásra" />
+		<text name="tc_protest_complaintBody" text="Panaszt kaptam a farmod közelében lévő tüntetőktől. Azt mondják, az egyik géped beterítette őket trágyával. Bármit is gondolsz róluk, joguk van ott lenni, és többet vártam tőled." />
 		<text name="tc_overheads_priceLevel" text="%s fedezet: %s" />
 		<text name="tc_overheads_levelSwitching" text="%s (%s fedezet megújításból)" />
 		<text name="tc_overheads_priceFrom" text="Évente %s-tól évente fizetve, vagy havonta %s" />
@@ -3642,7 +3646,7 @@
 		<text name="tc_help_news_3_title" text="Jó munka után" />
 		<text name="tc_help_news_3" text="Egy elégedett gazda teát és szalonnás szendvicset hozhat a csapatodnak, azonnal kifizeti a számládat, vagy egy munkás találhat valamit, ami beválik és javíthat a helyzeten." />
 		<text name="tc_help_news_4_title" text="Tüntetések" />
-		<text name="tc_help_news_4" text="Időnként a helyiek egy napig tüntetnek a farmod közelében lévő utakon. A helyi tisztviselő előző este figyelmeztet. Ne habozz: a munkásoknak több időbe telik eljutniuk a munkahelyekre és onnan vissza, amíg tiltakoznak." />
+		<text name="tc_help_news_4" text="Időnként a helyiek egy napig tüntetnek a farmod közelében lévő utakon. A helyi tisztviselő előző este figyelmeztet. Ne habozz: a munkásoknak több időbe telik eljutniuk a munkahelyekre és onnan vissza, amíg tiltakoznak. Egy játékos korábban hazaküldhet egy csoportot, ha körülbelül 10 m-re tőlük hígtrágyát vagy trágyát szór: elsétálnak az úton. 8 m-en belül beteríti őket, és a helyi tisztviselő nem fog örülni." />
 		<text name="tc_yardTalk_prompt" text="Beszélgetés: %s" />
 		<text name="tc_yardTalk_optionKeepItUp" text="Csak így tovább, jó munka." />
 		<text name="tc_yardTalk_optionSeeYou" text="Később találkozunk." />

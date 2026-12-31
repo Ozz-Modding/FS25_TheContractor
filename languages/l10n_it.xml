@@ -2712,12 +2712,16 @@
 		<text name="tc_flyTipping_roadsideOfferBody" text="Qualcuno ha scaricato un mucchio di spazzatura sul ciglio della strada vicino al Campo %s, %s pezzi in tutto. %s del comune vuole che venga rimossa e ti ha offerto il lavoro; ogni pezzo è segnato sulla tua mappa. Porta ogni pezzo a un cassonetto per rifiuti (dalla scheda Appaltatore del menu Costruzione) e depositalo lì. Abbassalo e il comune se ne occuperà, ma non si lascerà sfuggire l'occasione." />
 		<text name="tc_protest_eventName" text="Protesta fuori dalla fattoria" />
 		<text name="tc_protest_noticeTitle" text="Una protesta vicino alla fattoria domani" />
-		<text name="tc_protest_noticeBody" text="%s del consiglio comunale è stato informato che un gruppo di residenti protesterà sulle strade vicino alla tua fattoria domani, dalle 07:00 alle 19:00. Saranno in strada con dei cartelli, quindi procedi con cautela sia all'andata che al ritorno. Non c'è niente da fare: avranno detto la loro e saranno tornati a casa entro sera." />
+		<text name="tc_protest_noticeBody" text="%s del consiglio comunale è stato informato che un gruppo di residenti protesterà sulle strade vicino alla tua fattoria domani, dalle 07:00 alle 19:00. Saranno in strada con dei cartelli, quindi procedi con cautela sia all'andata che al ritorno. Avranno detto la loro e saranno tornati a casa entro sera, a meno che qualcosa nell'aria non li mandi via prima." />
 		<text name="tc_protest_councilName" text="Qualcuno" />
 		<text name="tc_protest_showOnMap" text="Mostra sulla mappa" />
 		<text name="tc_protest_mapName" text="Protesta" />
 		<text name="tc_protest_delayOut" text="Manifestanti in strada: l'equipaggio per %s impiegherà %d minuti in più per arrivare" />
 		<text name="tc_protest_delayReturn" text="Manifestanti in strada: l'equipaggio da %s impiegherà %d minuti in più per tornare" />
+		<text name="tc_protest_dispersed" text="I manifestanti hanno sentito l'odore e tornano a casa" />
+		<text name="tc_protest_covered" text="I manifestanti sono scontenti: li hai coperti di letame!" />
+		<text name="tc_protest_complaintTitle" text="Lamentele per lo spargimento di letame" />
+		<text name="tc_protest_complaintBody" text="Ho ricevuto lamentele dai manifestanti vicino alla tua fattoria. Dicono che una delle tue macchine li ha coperti di letame. Qualunque cosa pensi di loro, hanno il diritto di stare lì, e da te mi aspettavo di meglio." />
 		<text name="tc_overheads_priceLevel" text="Copertura %s: %s" />
 		<text name="tc_overheads_levelSwitching" text="Copertura %s (%s dal rinnovo)" />
 		<text name="tc_overheads_priceFrom" text="Da %s all'anno, pagabile annualmente, oppure %s al mese" />
@@ -3642,7 +3646,7 @@
 		<text name="tc_help_news_3_title" text="Dopo un buon lavoro" />
 		<text name="tc_help_news_3" text="Un agricoltore soddisfatto potrebbe portare tè e panini al bacon alla tua squadra, pagare la fattura sul posto, oppure un lavoratore potrebbe trovare un'idea vincente e apportare dei miglioramenti." />
 		<text name="tc_help_news_4_title" text="Proteste" />
-		<text name="tc_help_news_4" text="Di tanto in tanto, gli abitanti del luogo protestano sulle strade vicino alla tua fattoria per un giorno intero. Il funzionario locale ti avvisa la sera prima. Procedi con cautela: le squadre impiegano più tempo per raggiungere i cantieri e tornare a casa durante le proteste." />
+		<text name="tc_help_news_4" text="Di tanto in tanto, gli abitanti del luogo protestano sulle strade vicino alla tua fattoria per un giorno intero. Il funzionario locale ti avvisa la sera prima. Procedi con cautela: le squadre impiegano più tempo per raggiungere i cantieri e tornare a casa durante le proteste. Un giocatore può mandare a casa prima un gruppo spargendo liquame o letame a circa 10 m: se ne va a piedi lungo la strada. Sotto gli 8 m lo ricopre, e il funzionario locale non sarà contento." />
 		<text name="tc_yardTalk_prompt" text="Parla con %s" />
 		<text name="tc_yardTalk_optionKeepItUp" text="Continua così, ottimo lavoro." />
 		<text name="tc_yardTalk_optionSeeYou" text="A dopo." />

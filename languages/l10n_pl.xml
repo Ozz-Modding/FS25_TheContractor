@@ -2712,12 +2712,16 @@
 		<text name="tc_flyTipping_roadsideOfferBody" text="Ktoś wyrzucił stertę śmieci na pobocze drogi w pobliżu Pola %s, w sumie %s części. %s w urzędzie miasta chce je uprzątnąć i zaproponował ci zadanie; każda część jest zaznaczona na twojej mapie. Zanieś każdą część do kontenera na odpady (z zakładki „Wykonawca” w menu budowy) i tam ją wrzuć. Odrzuć ją, a rada się tym zajmie, ale zapamięta." />
 		<text name="tc_protest_eventName" text="Protest przed farmą" />
 		<text name="tc_protest_noticeTitle" text="Jutro protest w pobliżu farmy" />
-		<text name="tc_protest_noticeBody" text="%s w radzie otrzymał informację, że grupa mieszkańców będzie jutro protestować na drogach w pobliżu twojej farmy, od 7:00 do 19:00. Będą stać na drodze z transparentami, więc rób to powoli, wjeżdżając i wyjeżdżając. Nic się nie da z tym zrobić: do wieczora wypowiedzą się i wrócą do domu." />
+		<text name="tc_protest_noticeBody" text="%s w radzie otrzymał informację, że grupa mieszkańców będzie jutro protestować na drogach w pobliżu twojej farmy, od 7:00 do 19:00. Będą stać na drodze z transparentami, więc rób to powoli, wjeżdżając i wyjeżdżając. Do wieczora wypowiedzą się i wrócą do domu, chyba że coś w powietrzu przepędzi ich wcześniej." />
 		<text name="tc_protest_councilName" text="Ktoś" />
 		<text name="tc_protest_showOnMap" text="Pokaż na mapie" />
 		<text name="tc_protest_mapName" text="Protest" />
 		<text name="tc_protest_delayOut" text="Protestujący na drodze: załoga %s dotrze tam o %d minut dłużej" />
 		<text name="tc_protest_delayReturn" text="Protestujący na drodze: załoga %s wróci o %d minut dłużej" />
+		<text name="tc_protest_dispersed" text="Protestujący poczuli zapach i wracają do domu" />
+		<text name="tc_protest_covered" text="Protestujący są niezadowoleni: pokryłeś ich obornikiem!" />
+		<text name="tc_protest_complaintTitle" text="Skargi na rozrzucanie obornika" />
+		<text name="tc_protest_complaintBody" text="Dostałem skargi od protestujących w pobliżu twojej farmy. Mówią, że jedna z twoich maszyn pokryła ich obornikiem. Cokolwiek o nich myślisz, mają prawo tam być, a po tobie spodziewałem się czegoś lepszego." />
 		<text name="tc_overheads_priceLevel" text="Ubezpieczenie %s: %s" />
 		<text name="tc_overheads_levelSwitching" text="%s (ubezpieczenie %s od odnowienia)" />
 		<text name="tc_overheads_priceFrom" text="Od %s rocznie płatne rocznie lub %s miesięcznie" />
@@ -3642,7 +3646,7 @@
 		<text name="tc_help_news_3_title" text="Po dobrze wykonanej pracy" />
 		<text name="tc_help_news_3" text="Zadowolony rolnik może przynieść twojej ekipie herbatę i kanapki z bekonem, zapłacić fakturę od razu, a pracownik może uznać, że coś działa i się poprawia." />
 		<text name="tc_help_news_4_title" text="Protesty" />
-		<text name="tc_help_news_4" text="Od czasu do czasu miejscowi protestują na drogach w pobliżu twojej farmy przez jeden dzień. Lokalny urzędnik ostrzega cię poprzedniego wieczoru. Nie spiesz się: ekipy potrzebują więcej czasu na dojazd i powrót z prac, gdy protest trwa." />
+		<text name="tc_help_news_4" text="Od czasu do czasu miejscowi protestują na drogach w pobliżu twojej farmy przez jeden dzień. Lokalny urzędnik ostrzega cię poprzedniego wieczoru. Nie spiesz się: ekipy potrzebują więcej czasu na dojazd i powrót z prac, gdy protest trwa. Gracz może odesłać grupę wcześniej, rozrzucając gnojowicę lub obornik około 10 m od niej: odejdzie drogą. Poniżej 8 m zostanie nimi pokryta, a lokalny urzędnik nie będzie zadowolony." />
 		<text name="tc_yardTalk_prompt" text="Porozmawiaj z %s" />
 		<text name="tc_yardTalk_optionKeepItUp" text="Tak trzymaj, dobra robota." />
 		<text name="tc_yardTalk_optionSeeYou" text="Na razie." />

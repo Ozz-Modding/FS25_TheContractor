@@ -390,3 +390,100 @@ test("groups go into the incident's flat data and back", function()
         end
     end
 end)
+
+-- 281: a 6 x 2 m spray area, its near edge at z = 0.
+local AREA = { sx = -3, sz = 0, wx = 3, wz = 0, hx = -3, hz = -2 }
+
+test("the distance from where it lands to a person", function()
+    setup()
+    assertEquals(TCProtestLayout.getAreaDistance(AREA, 0, -1), 0, "in it")
+    assertNear(TCProtestLayout.getAreaDistance(AREA, 0, 9), 9, 0.001, "off its edge")
+    assertNear(TCProtestLayout.getAreaDistance(AREA, 6, 4), 5, 0.001, "off its corner")
+    local mirrored = { sx = 3, sz = 0, wx = -3, wz = 0, hx = 3, hz = -2 }
+    assertEquals(TCProtestLayout.getAreaDistance(mirrored, 0, -1), 0, "in it, wound the other way")
+end)
+
+test("near and covered go by the nearest person, each group on its own", function()
+    setup()
+    local function resultAt(z)
+        return TCProtestLayout.getSpreadResults({ AREA }, { { x = 0, z = z, group = 1 }, { x = 0, z = 60, group = 1 },
+            { x = 300, z = 0, group = 2 } })
+    end
+    local RESULT = TCProtestLayout.RESULT
+    assertEquals(resultAt(TCProtestLayout.NEAR_DISTANCE + 0.1)[1], nil, "out of reach")
+    assertEquals(resultAt(TCProtestLayout.NEAR_DISTANCE)[1], RESULT.NEAR, "near")
+    assertEquals(resultAt(TCProtestLayout.COVERED_DISTANCE)[1], RESULT.NEAR, "just not covered")
+    assertEquals(resultAt(TCProtestLayout.COVERED_DISTANCE - 0.1)[1], RESULT.COVERED, "covered")
+    assertEquals(resultAt(1)[2], nil, "the other group's far off")
+end)
+
+-- Walking off: a two-lane road running east, then bending round to south.
+local function makeBendyRoad()
+    local samples = {}
+    local function add(x, z, dirX, dirZ)
+        -- A lane each way, 2 m either side of the middle.
+        table.insert(samples, { x = x + dirZ * 2, y = 0, z = z - dirX * 2, dirX = dirX, dirZ = dirZ })
+        table.insert(samples, { x = x - dirZ * 2, y = 0, z = z + dirX * 2, dirX = -dirX, dirZ = -dirZ })
+    end
+    for x = -200, 100, 20 do
+        add(x, 0, 1, 0)
+    end
+    for step = 1, 4 do
+        local a = step * math.pi / 8
+        add(100 + 50 * math.sin(a), 50 - 50 * math.cos(a), math.cos(a), math.sin(a))
+    end
+    for z = 70, 400, 20 do
+        add(150, z, 0, 1)
+    end
+    return samples
+end
+
+test("a group walks off along the road's middle, away from the spreader", function()
+    setup()
+    local group = { x = 0, z = 0, dirX = -1, dirZ = 0, count = 20 }
+    local points = TCProtestLayout.findRoute(makeBendyRoad(), group, -15, 0)
+    assertEquals(points[1].x, 0, "from where they stand")
+    for i, point in ipairs(points) do
+        local off = point.x <= 100 and math.abs(point.z) or
+            (point.z >= 50 and math.abs(point.x - 150) or math.abs(math.sqrt((point.x - 100) ^ 2 + (point.z - 50) ^ 2) - 50))
+        assertTrue(off < 1, "on the middle " .. i)
+    end
+    local route = TCProtestLayout.decodeRoute(TCProtestLayout.encodeRoute(points))
+    assertTrue(route.length >= TCProtestLayout.ROUTE_LENGTH, "round the bend and on")
+    assertEquals(#route.points, #points, "there and back as text")
+
+    local back = TCProtestLayout.findRoute(makeBendyRoad(), group, 15, 0)
+    assertTrue(back[2].x < 0, "the other way from the other side")
+    assertEquals(TCProtestLayout.findRoute({}, group, 15, 0), nil, "no road")
+end)
+
+test("a route stops where the road can't be walked", function()
+    setup()
+    local group = { x = 0, z = 0, dirX = 1, dirZ = 0, count = 20 }
+    local points = TCProtestLayout.findRoute(makeBendyRoad(), group, -15, 0,
+        function(sample) return sample.x < 50 end)
+    assertTrue(points[#points].x < 50)
+end)
+
+test("everyone starts from their own spot and walks without a jump, bends too", function()
+    setup()
+    local group = { x = 0, z = 0, dirX = 1, dirZ = 0, count = 20 }
+    local route = TCProtestLayout.decodeRoute(TCProtestLayout.encodeRoute(
+        TCProtestLayout.findRoute(makeBendyRoad(), group, -15, 0)))
+    local radius = TCProtestLayout.getRadius(group.count)
+    for i, person in ipairs(TCProtestLayout.layOutGroup(group, 777, 1)) do
+        local x, z, _, _, isWalking = TCProtestLayout.getWalkPlace(route, radius, person.x, person.z, 0)
+        assertNear(x, person.x, 0.01, "x " .. i)
+        assertNear(z, person.z, 0.01, "z " .. i)
+        assertTrue(not isWalking, "still standing")
+        local dt = 0.1
+        for t = dt, 280, dt do
+            local nx, nz = TCProtestLayout.getWalkPlace(route, radius, person.x, person.z, t)
+            local speed = math.sqrt((nx - x) ^ 2 + (nz - z) ^ 2) / dt
+            assertTrue(speed < 3 * TCProtestLayout.WALK_SPEED, string.format("person %d at %.1f s: %.1f m/s", i, t, speed))
+            x, z = nx, nz
+        end
+        local _, _, _, _, stillWalking = TCProtestLayout.getWalkPlace(route, radius, person.x, person.z, 280)
+        assertTrue(not stillWalking, "stopped at the end")
+    end
+end)

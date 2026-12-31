@@ -2712,12 +2712,16 @@
 		<text name="tc_flyTipping_roadsideOfferBody" text="Någon har dumpat ett lass skräp vid vägkanten nära fält %s, totalt %s stycken. %s kommunen vill ha det rensat och har erbjudit dig jobbet; varje bit är markerad på din karta. Bär varje bit till en container (från fliken Entreprenör i byggmenyn) och släpp den där. Lämna ner den så ser kommunen till det, men de kommer att komma ihåg." />
 		<text name="tc_protest_eventName" text="Protest utanför gården" />
 		<text name="tc_protest_noticeTitle" text="En protest nära gården imorgon" />
-		<text name="tc_protest_noticeBody" text="%s på kommunen har fått veta att en grupp lokalbefolkningen kommer att protestera på vägarna nära din gård imorgon, från 07:00 till 19:00. De kommer att stå på vägen med skyltar, så ta det lugnt på vägen in och ut. Det finns inget att göra åt det: de kommer att ha sagt sitt och gått hem på kvällen." />
+		<text name="tc_protest_noticeBody" text="%s på kommunen har fått veta att en grupp lokalbefolkningen kommer att protestera på vägarna nära din gård imorgon, från 07:00 till 19:00. De kommer att stå på vägen med skyltar, så ta det lugnt på vägen in och ut. De har sagt sitt och gått hem på kvällen, om inte något i luften skickar iväg dem tidigare." />
 		<text name="tc_protest_councilName" text="Någon" />
 		<text name="tc_protest_showOnMap" text="Visa på karta" />
 		<text name="tc_protest_mapName" text="Protest" />
 		<text name="tc_protest_delayOut" text="Demonstranter på vägen: personalen för %s tar %d minuter längre tid att komma dit" />
 		<text name="tc_protest_delayReturn" text="Demonstranter på vägen: personalen från %s tar %d minuter längre tid att komma tillbaka" />
+		<text name="tc_protest_dispersed" text="Demonstranterna har känt lukten och är på väg hem" />
+		<text name="tc_protest_covered" text="Demonstranterna är missnöjda: du har täckt dem i gödsel!" />
+		<text name="tc_protest_complaintTitle" text="Klagomål om gödselspridning" />
+		<text name="tc_protest_complaintBody" text="Jag har fått klagomål från demonstranterna nära din gård. De säger att en av dina maskiner täckte dem i gödsel. Vad du än tycker om dem har de rätt att vara där, och jag hade väntat mig bättre av dig." />
 		<text name="tc_overheads_priceLevel" text="%s skydd: %s" />
 		<text name="tc_overheads_levelSwitching" text="%s (%s skydd från förnyelse)" />
 		<text name="tc_overheads_priceFrom" text="Från %s per år betalas årligen, eller %s per månad" />
@@ -3642,7 +3646,7 @@
 		<text name="tc_help_news_3_title" text="Efter ett bra jobb" />
 		<text name="tc_help_news_3" text="En nöjd bonde kanske tar med sig te och baconsmörgåsar till din personal, betalar din faktura på plats, eller så kanske en arbetare hittar något som passar och förbättrar sig." />
 		<text name="tc_help_news_4_title" text="Protester" />
-		<text name="tc_help_news_4" text="Då och då protesterar lokalbefolkningen på vägarna nära din gård under en dag. Den lokala tjänstemannen varnar dig kvällen innan. Ta det lugnt: arbetslag tar längre tid att ta sig till och från jobb medan det pågår." />
+		<text name="tc_help_news_4" text="Då och då protesterar lokalbefolkningen på vägarna nära din gård under en dag. Den lokala tjänstemannen varnar dig kvällen innan. Ta det lugnt: arbetslag tar längre tid att ta sig till och från jobb medan det pågår. En spelare kan skicka hem en grupp tidigare genom att sprida flytgödsel eller stallgödsel ungefär 10 m från dem: de går i väg längs vägen. Under 8 m täcks de av det, och den lokala tjänstemannen blir inte glad." />
 		<text name="tc_yardTalk_prompt" text="Prata med %s" />
 		<text name="tc_yardTalk_optionKeepItUp" text="Fortsätt så, bra jobbat." />
 		<text name="tc_yardTalk_optionSeeYou" text="Vi ses." />

@@ -2712,12 +2712,16 @@
 		<text name="tc_flyTipping_roadsideOfferBody" text="Alguien ha tirado un montón de basura en el arcén junto a la carretera cerca del Campo %s, %s piezas en total. %s, del ayuntamiento, quiere que la retiren y te ha ofrecido el trabajo; cada pieza está marcada en tu mapa. Lleva cada pieza a un contenedor de residuos (desde la pestaña Contratista del menú de construcción) y deposítala allí. Recházalo y el ayuntamiento se encargará, pero lo recordarán." />
 		<text name="tc_protest_eventName" text="Protesta frente a la granja" />
 		<text name="tc_protest_noticeTitle" text="Protesta cerca de la granja mañana" />
-		<text name="tc_protest_noticeBody" text="Se ha informado al %s del ayuntamiento que un grupo de vecinos protestará en las carreteras cercanas a su granja mañana, de 7:00 a 19:00. Estarán en la carretera con pancartas, así que conduzca despacio al entrar y salir. No hay nada que se pueda hacer al respecto: habrán expresado su opinión y se habrán marchado por la tarde." />
+		<text name="tc_protest_noticeBody" text="Se ha informado al %s del ayuntamiento que un grupo de vecinos protestará en las carreteras cercanas a su granja mañana, de 7:00 a 19:00. Estarán en la carretera con pancartas, así que conduzca despacio al entrar y salir. Habrán expresado su opinión y se habrán marchado por la tarde, a menos que algo en el aire los eche antes." />
 		<text name="tc_protest_councilName" text="Alguien" />
 		<text name="tc_protest_showOnMap" text="Mostrar en el mapa" />
 		<text name="tc_protest_mapName" text="Protesta" />
 		<text name="tc_protest_delayOut" text="Manifestantes en la carretera: el equipo de %s tardará %d minutos más en llegar." />
 		<text name="tc_protest_delayReturn" text="Manifestantes en la carretera: el equipo de %s tardará %d minutos más en regresar." />
+		<text name="tc_protest_dispersed" text="Los manifestantes han notado el olor y se van a casa" />
+		<text name="tc_protest_covered" text="Los manifestantes están molestos: ¡los has cubierto de estiércol!" />
+		<text name="tc_protest_complaintTitle" text="Quejas por el estiércol" />
+		<text name="tc_protest_complaintBody" text="He recibido quejas de los manifestantes que están cerca de su granja. Dicen que una de sus máquinas los cubrió de estiércol. Piense lo que piense de ellos, tienen derecho a estar ahí, y esperaba más de usted." />
 		<text name="tc_overheads_priceLevel" text="Cobertura de %s: %s" />
 		<text name="tc_overheads_levelSwitching" text="%s (Cobertura de %s por renovación)" />
 		<text name="tc_overheads_priceFrom" text="Desde %s al año, pago anual, o %s al mes." />
@@ -3642,7 +3646,7 @@
 		<text name="tc_help_news_3_title" text="Después de un buen trabajo" />
 		<text name="tc_help_news_3" text="Un agricultor satisfecho puede invitar a tu equipo a té y bocadillos de beicon, pagarte la factura al instante, o un trabajador puede descubrir que algo funciona y mejorar." />
 		<text name="tc_help_news_4_title" text="Protestas" />
-		<text name="tc_help_news_4" text="De vez en cuando, los lugareños protestan en las carreteras cercanas a tu granja durante un día. El funcionario local te avisa la noche anterior. Ten cuidado: los trabajadores tardan más en ir y venir de los lugares de trabajo mientras duren las protestas." />
+		<text name="tc_help_news_4" text="De vez en cuando, los lugareños protestan en las carreteras cercanas a tu granja durante un día. El funcionario local te avisa la noche anterior. Ten cuidado: los trabajadores tardan más en ir y venir de los lugares de trabajo mientras duren las protestas. Un jugador puede mandar a un grupo a casa antes esparciendo purín o estiércol a unos 10 m: se irán andando por la carretera. A menos de 8 m los cubrirá, y al funcionario local no le gustará." />
 		<text name="tc_yardTalk_prompt" text="Hablar con %s" />
 		<text name="tc_yardTalk_optionKeepItUp" text="Sigue así, buen trabajo." />
 		<text name="tc_yardTalk_optionSeeYou" text="Hasta luego." />

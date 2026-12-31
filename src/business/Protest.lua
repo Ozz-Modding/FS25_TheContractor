@@ -27,10 +27,24 @@
 --
 -- While it's out, the farm's crews take TRAVEL_DELAY_MINUTES longer to
 -- reach a job (Dispatch) and to get back from one (Cooldown), each with a
--- notification (notifyDelay).
+-- notification (notifyDelay). It's shared out by the groups still there.
+--
+-- Sending a group off (281): a player spreading slurry or manure within
+-- TCProtestLayout.NEAR_DISTANCE of a group sends that group home, with a
+-- notification and nothing else to it. Under COVERED_DISTANCE it covers
+-- them: they still go, but the official writes about the complaints and
+-- thinks COVERED_LOSS less of the farm. Both count at once, so a group sent
+-- off can still be covered, until it's gone.
+-- The farm of whoever's driving gets it all, whichever farm the protest is
+-- about; a hired worker or AI helper spreading by the road does nothing.
+-- Vanilla won't let a spreader work on a road (nobody's land), so it's
+-- allowed within SPREAD_REACH of a group, off any field
+-- (getIsAccessibleAtWorldPosition). They walk off along the road, away from
+-- the spreader (the server finds the way, as only it has the road splines),
+-- until nobody's looking (TCProtestCrowd).
 --
 -- State: none of its own. The incident's data is { day, seed, baseX,
--- baseZ, forced, groupCount, g<n>_x/_z/_dirX/_dirZ/_count }
+-- baseZ, forced, groupCount, g<n>_x/_z/_dirX/_dirZ/_count/_result/_route }
 -- (TCProtestLayout.getGroups).
 
 TheContractorProtest = {}
@@ -55,6 +69,16 @@ TheContractorProtest.CHECK_INTERVAL_MS = 1000
 -- While one's out, a crew's trip out to a job and back each take this many
 -- in-game minutes longer (getTravelDelayMinutes), with a notification.
 TheContractorProtest.TRAVEL_DELAY_MINUTES = 15
+
+-- 281: what covering a group in it costs with the official, and their
+-- message about it.
+TheContractorProtest.COVERED_LOSS = 10
+TheContractorProtest.COVERED_REASON = "protestCovered"
+TheContractorProtest.COVERED_MESSAGE_KIND = "protestCovered"
+-- A spreader works on anyone's land (but a field) this near one of
+-- them (metres), so it's already running once it's in reach.
+TheContractorProtest.SPREAD_REACH = 25
+TheContractorProtest.SPREAD_FILL_TYPES = { "LIQUIDMANURE", "MANURE" }
 
 -- A spot (isSpotUsable, metres; the road's middle): the spline within MAX_ROAD_HEIGHT_GAP of
 -- the ground (else a bridge); the ground within MAX_GROUND_STEP of the
@@ -134,6 +158,11 @@ function TheContractorProtest:register(randomEvents, inbox)
             return true
         end,
     })
+    inbox:registerMessageKind(TheContractorProtest.COVERED_MESSAGE_KIND, {
+        category = "message",
+        chipTone = "warn",
+        fromFarmer = true,
+    })
 end
 
 -- The warning's args, worked out live: the official's name as it is now.
@@ -176,21 +205,22 @@ function TheContractorProtest.isOut(incident)
     return incident.stage == TheContractorProtest.STAGE.OUT
 end
 
--- Whether the farm has a protest out right now.
-function TheContractorProtest.isOutFor(farmId)
-    for _, incident in ipairs(TheContractorProtest.getIncidents()) do
-        if incident.farmId == farmId and TheContractorProtest.isOut(incident) then
-            return true
-        end
-    end
-    return false
-end
-
 -- What a protest adds to a crew's trip out (Dispatch's
 -- TRANSPORT_WAIT_FACTORS) or back (Cooldown's BUFFER_FACTORS), in minutes:
--- TRAVEL_DELAY_MINUTES while the job's farm has one out, else 0.
+-- TRAVEL_DELAY_MINUTES while the job's farm has one out, less the share of
+-- its groups that have been sent off (281), else 0.
 function TheContractorProtest.getTravelDelayMinutes(job)
-    return TheContractorProtest.isOutFor(job.farmId) and TheContractorProtest.TRAVEL_DELAY_MINUTES or 0
+    for _, incident in ipairs(TheContractorProtest.getIncidents()) do
+        if incident.farmId == job.farmId and TheContractorProtest.isOut(incident) then
+            local left, total = 0, 0
+            for _, group in ipairs(TCProtestLayout.getGroups(incident.data)) do
+                total = total + 1
+                left = left + (group.result == nil and 1 or 0)
+            end
+            return total > 0 and math.floor(TheContractorProtest.TRAVEL_DELAY_MINUTES * left / total + 0.5) or 0
+        end
+    end
+    return 0
 end
 
 -- Server: tells the job's farm a protest has slowed its crew's trip
@@ -403,14 +433,203 @@ function TheContractorProtest:update(dt)
     self:checkIncidents()
 end
 
+-- Muck spreading (281) --------------------------------------------------------------------
+
+function TheContractorProtest.isMuck(fillTypeIndex)
+    for _, name in ipairs(TheContractorProtest.SPREAD_FILL_TYPES) do
+        if fillTypeIndex ~= nil and fillTypeIndex == FillType[name] then
+            return true
+        end
+    end
+    return false
+end
+
+-- Whether a spreader's let work at a place because of a protest: near
+-- anyone still there on this machine, and not on a field (somebody's crop,
+-- and the farm's own needs no letting).
+function TheContractorProtest.isSpreadingAllowedAt(x, z)
+    for _, incident in ipairs(TheContractorProtest.getIncidents()) do
+        if TheContractorProtest.isOut(incident) then
+            for _, person in ipairs(TCProtestCrowd.getPeopleHere(incident.id)) do
+                if (person.x - x) ^ 2 + (person.z - z) ^ 2 <= TheContractorProtest.SPREAD_REACH ^ 2 then
+                    return not FSDensityMapUtil.getIsFieldAtWorldPos(x, z)
+                end
+            end
+        end
+    end
+    return false
+end
+
+-- Every machine (a client works out its own spray's effects). Patched at
+-- module scope, like 071's.
+function TheContractorProtest.getIsAccessibleAtWorldPosition(vehicle, superFunc, farmId, x, z, workAreaType, ...)
+    local isAccessible, landOwner, isBuyable = superFunc(vehicle, farmId, x, z, workAreaType, ...)
+    if not isAccessible and workAreaType == WorkAreaType.SPRAYER and vehicle.spec_sprayer ~= nil and
+            TheContractorProtest.isMuck(vehicle.spec_sprayer.workAreaParameters.sprayFillType) and
+            TheContractorProtest.isSpreadingAllowedAt(x, z) then
+        return true, farmId, true
+    end
+    return isAccessible, landOwner, isBuyable
+end
+
+if WorkArea ~= nil and not WorkArea.tcProtestHookInstalled and WorkArea.getIsAccessibleAtWorldPosition ~= nil then
+    WorkArea.getIsAccessibleAtWorldPosition = Utils.overwrittenFunction(WorkArea.getIsAccessibleAtWorldPosition,
+        TheContractorProtest.getIsAccessibleAtWorldPosition)
+    WorkArea.tcProtestHookInstalled = true
+end
+
+-- The farm of the player driving a spreader, or nil (nobody, or an AI).
+local function getDriverFarmId(vehicle)
+    local rootVehicle = vehicle.rootVehicle or vehicle
+    if rootVehicle.getIsControlled == nil or not rootVehicle:getIsControlled() or
+            (rootVehicle.getIsAIActive ~= nil and rootVehicle:getIsAIActive()) then
+        return nil
+    end
+    return rootVehicle:getActiveFarm()
+end
+
+-- Where a spreader's putting it down now (TCProtestLayout's areas).
+local function getSpreadAreas(vehicle)
+    local areas = {}
+    for _, workArea in ipairs(vehicle.spec_workArea.workAreas) do
+        if workArea.type == WorkAreaType.SPRAYER and vehicle:getIsWorkAreaActive(workArea) then
+            local sx, _, sz = getWorldTranslation(workArea.start)
+            local wx, _, wz = getWorldTranslation(workArea.width)
+            local hx, _, hz = getWorldTranslation(workArea.height)
+            table.insert(areas, { sx = sx, sz = sz, wx = wx, wz = wz, hx = hx, hz = hz })
+        end
+    end
+    return areas
+end
+
+-- Server, each tick a sprayer's put something down.
+function TheContractorProtest:onSpread(vehicle)
+    if not TheContractorProtest.isMuck(vehicle.spec_sprayer.workAreaParameters.sprayFillType) then
+        return
+    end
+    local incidents = TheContractorProtest.getIncidents()
+    if #incidents == 0 then
+        return
+    end
+    local farmId = getDriverFarmId(vehicle)
+    if farmId == nil then
+        return
+    end
+    local areas = getSpreadAreas(vehicle)
+    for _, incident in ipairs(incidents) do
+        if TheContractorProtest.isOut(incident) then
+            self:onSpreadOver(incident, areas, farmId)
+        end
+    end
+end
+
+-- Server: a farm's spread over these areas while a protest's out.
+function TheContractorProtest:onSpreadOver(incident, areas, farmId)
+    if #areas == 0 then
+        return
+    end
+    local RESULT = TCProtestLayout.RESULT
+    local groups = TCProtestLayout.getGroups(incident.data)
+    for n, result in pairs(TCProtestLayout.getSpreadResults(areas, TCProtestCrowd.getPeopleHere(incident.id))) do
+        local before = groups[n].result
+        if before == nil or (before == RESULT.NEAR and result == RESULT.COVERED) then
+            self:sendOff(incident, n, result, farmId, (areas[1].sx + areas[1].wx) * 0.5,
+                (areas[1].sz + areas[1].wz) * 0.5)
+        end
+    end
+end
+
+-- Server: the way a group walks off from (fromX, fromZ), as the incident
+-- keeps it, or nil with no road that way.
+function TheContractorProtest.findRoute(group, fromX, fromZ)
+    local points = TCProtestLayout.findRoute(TheContractorFallenTree.sampleRoads(), group, fromX, fromZ,
+        function(sample)
+            return math.abs(terrainY(sample.x, sample.z) - sample.y) <= TheContractorProtest.MAX_ROAD_HEIGHT_GAP
+        end)
+    return points ~= nil and TCProtestLayout.encodeRoute(points) or nil
+end
+
+-- Server: a group's going home, away from (fromX, fromZ) (TCProtestCrowd
+-- walks them off on each machine), and what comes of it for the farm that
+-- did it. One already on its way keeps to it.
+function TheContractorProtest:sendOff(incident, n, result, farmId, fromX, fromZ)
+    local group = TCProtestLayout.getGroups(incident.data)[n]
+    if group.result == nil then
+        incident.data[string.format("g%d_route", n)] = TheContractorProtest.findRoute(group, fromX, fromZ)
+    end
+    incident.data[string.format("g%d_result", n)] = result
+    self.randomEvents:commitIncident(incident)
+    TCLog.info("TheContractor: farm %d incident %d: farm %d sent protest group %d home (%s)", incident.farmId,
+        incident.id, farmId, n, result)
+
+    local isCovered = result == TCProtestLayout.RESULT.COVERED
+    TCProtestDispersedEvent.showNotification(farmId, isCovered)
+    if g_server ~= nil then
+        g_server:broadcastEvent(TCProtestDispersedEvent.new(farmId, isCovered))
+    end
+    if not isCovered then
+        return
+    end
+    local tc = g_currentMission.TheContractor
+    local official = tc.Farmers ~= nil and tc.Farmers:getOfficial() or nil
+    if official == nil then
+        return
+    end
+    tc.Inbox:postMessage(farmId, TheContractorProtest.COVERED_MESSAGE_KIND, "tc_protest_complaintTitle",
+        "tc_protest_complaintBody", {}, nil, { farmerId = official.id })
+    tc.Relationships:adjust(farmId, official.id, -TheContractorProtest.COVERED_LOSS,
+        TheContractorProtest.COVERED_REASON)
+end
+
+-- An event listener, looked up on the specialization as it fires, so
+-- wrapping it here reaches every vehicle.
+if Sprayer ~= nil and not Sprayer.tcProtestHookInstalled and Sprayer.onEndWorkAreaProcessing ~= nil then
+    Sprayer.onEndWorkAreaProcessing = Utils.appendedFunction(Sprayer.onEndWorkAreaProcessing, function(vehicle)
+        local tc = g_currentMission ~= nil and g_currentMission.TheContractor or nil
+        if vehicle.isServer and vehicle.spec_sprayer.workAreaParameters.isActive and tc ~= nil and
+                tc.Protest ~= nil then
+            tc.Protest:onSpread(vehicle)
+        end
+    end)
+    Sprayer.tcProtestHookInstalled = true
+end
+
 -- Console --------------------------------------------------------------------------------
+
+-- tcDebug protest disperse <group> [near|covered]: the oldest protest out.
+function TheContractorProtest:disperseFromConsole(farmId, args)
+    local n = tonumber(args[2])
+    local result = string.lower(args[3] or TCProtestLayout.RESULT.NEAR)
+    if n == nil or #args > 3 or
+            (result ~= TCProtestLayout.RESULT.NEAR and result ~= TCProtestLayout.RESULT.COVERED) then
+        return false
+    end
+    for _, incident in ipairs(TheContractorProtest.getIncidents()) do
+        if TheContractorProtest.isOut(incident) then
+            local group = TCProtestLayout.getGroups(incident.data)[n]
+            if group == nil then
+                return string.format("No group %d (tcDebug protest lists them).", n)
+            elseif group.result ~= nil then
+                return string.format("Group %d has already been sent off.", n)
+            end
+            -- Away from the farm's base.
+            self:sendOff(incident, n, result, farmId, incident.data.baseX or 0, incident.data.baseZ or 0)
+            return string.format("Group %d sent off (%s).", n, result)
+        end
+    end
+    return "No protest out."
+end
 
 function TheContractorProtest.registerConsoleCommands()
     TCConsole.register("debug", "protest", {
-        args = "[clear]",
-        description = "Protests: where they are and how the crowd's doing on this machine, or end them all",
-        run = function(_, args)
+        args = "[clear | disperse <group> [near|covered]]",
+        description = "Protests: where they are and how the crowd's doing on this machine, end them all, or send a group off as muck spreading does",
+        hints = { group = "a group's number (tcDebug protest)" },
+        run = function(farmId, args)
             local protest = g_currentMission.TheContractor.Protest
+            if args[1] ~= nil and string.lower(args[1]) == "disperse" then
+                return protest:disperseFromConsole(farmId, args)
+            end
             if args[1] ~= nil then
                 if string.lower(args[1]) ~= "clear" then
                     return false
@@ -428,10 +647,11 @@ function TheContractorProtest.registerConsoleCommands()
                     incident.id, incident.farmId, incident.stage, data.day, data.forced and " (forced)" or "",
                     data.baseX or 0, data.baseZ or 0, data.seed or 0))
                 for n, group in ipairs(TCProtestLayout.getGroups(data)) do
-                    table.insert(lines, string.format("  group %d: %d people round %.1f %.1f (%.1f m across), base's way %.2f %.2f, %s",
+                    table.insert(lines, string.format("  group %d: %d people round %.1f %.1f (%.1f m across), base's way %.2f %.2f, %s, %s",
                         n, group.count or 0, group.x or 0, group.z or 0, 2 * TCProtestLayout.getRadius(group.count or 0),
                         group.dirX or 0, group.dirZ or 0,
-                        group.paired and "between the road's two lanes" or "on a lone spline (no other lane found)"))
+                        group.paired and "between the road's two lanes" or "on a lone spline (no other lane found)",
+                        group.result ~= nil and "sent off: " .. group.result or "staying"))
                 end
             end
             if #lines == 0 then

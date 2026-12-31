@@ -2712,12 +2712,16 @@
 		<text name="tc_flyTipping_roadsideOfferBody" text="Cineva a depozitat o încărcătură de deșeuri pe marginea drumului lângă terenul %s, %s bucăți în total. %s consiliul vrea să fie curățat și ți-a oferit lucrarea; fiecare bucată este marcată pe harta ta. Duceți fiecare piesă la un container de eliminare a deșeurilor (din fila Antreprenor din meniul Construcții) și aruncați-o acolo. Întoarceți-o și consiliul se va ocupa de asta, dar își vor aminti." />
 		<text name="tc_protest_eventName" text="Protest în fața fermei" />
 		<text name="tc_protest_noticeTitle" text="Un protest lângă fermă mâine" />
-		<text name="tc_protest_noticeBody" text="%s la consiliu s-a spus că un grup de localnici va protesta pe drumurile din apropierea fermei dvs. mâine, între orele 07:00 și 19:00. Vor sta în stradă cu pancarte, așa că mergeți încet la intrare și la ieșire. Nu se poate face nimic în privința asta: își vor fi spus cuvântul și vor fi plecat acasă până seara." />
+		<text name="tc_protest_noticeBody" text="%s la consiliu s-a spus că un grup de localnici va protesta pe drumurile din apropierea fermei dvs. mâine, între orele 07:00 și 19:00. Vor sta în stradă cu pancarte, așa că mergeți încet la intrare și la ieșire. Își vor fi spus cuvântul și vor fi plecat acasă până seara, dacă nu îi alungă ceva din aer mai devreme." />
 		<text name="tc_protest_councilName" text="Cineva" />
 		<text name="tc_protest_showOnMap" text="Arată pe hartă" />
 		<text name="tc_protest_mapName" text="Protest" />
 		<text name="tc_protest_delayOut" text="Protestatarii pe drum: echipajul de la %s va avea nevoie de %d minute mai mult pentru a ajunge acolo" />
 		<text name="tc_protest_delayReturn" text="Protestatarii pe drum: echipajul de la %s va avea nevoie de %d minute mai mult pentru a se întoarce" />
+		<text name="tc_protest_dispersed" text="Protestatarii au simțit mirosul și pleacă acasă" />
+		<text name="tc_protest_covered" text="Protestatarii sunt nemulțumiți: i-ai acoperit cu gunoi de grajd!" />
+		<text name="tc_protest_complaintTitle" text="Plângeri despre gunoiul de grajd" />
+		<text name="tc_protest_complaintBody" text="Am primit plângeri de la protestatarii de lângă ferma ta. Spun că unul dintre utilajele tale i-a acoperit cu gunoi de grajd. Orice ai crede despre ei, au dreptul să fie acolo, și mă așteptam la mai mult de la tine." />
 		<text name="tc_overheads_priceLevel" text="%s acoperire: %s" />
 		<text name="tc_overheads_levelSwitching" text="%s (%s acoperire de la reînnoire)" />
 		<text name="tc_overheads_priceFrom" text="De la %s pe an plătit anual sau %s pe lună" />
@@ -3642,7 +3646,7 @@
 		<text name="tc_help_news_3_title" text="După o treabă bună" />
 		<text name="tc_help_news_3" text="Un fermier mulțumit poate aduce echipei tale ceai și sandvișuri cu bacon, îți poate plăti factura pe loc sau un muncitor poate găsi ceva care funcționează și îl poate îmbunătăți." />
 		<text name="tc_help_news_4_title" text="Proteste" />
-		<text name="tc_help_news_4" text="Din când în când, localnicii protestează pe drumurile din apropierea fermei tale timp de o zi. Oficialul local te avertizează cu o seară înainte. Ia-o încet: echipelor le ia mai mult timp să ajungă la și de la locurile de muncă cât timp este activ." />
+		<text name="tc_help_news_4" text="Din când în când, localnicii protestează pe drumurile din apropierea fermei tale timp de o zi. Oficialul local te avertizează cu o seară înainte. Ia-o încet: echipelor le ia mai mult timp să ajungă la și de la locurile de muncă cât timp este activ. Un jucător poate trimite un grup acasă mai devreme împrăștiind dejecții lichide sau gunoi de grajd la circa 10 m de el: pleacă pe jos de-a lungul drumului. Sub 8 m îl acoperă, iar oficialul local nu va fi încântat." />
 		<text name="tc_yardTalk_prompt" text="Vorbește cu %s" />
 		<text name="tc_yardTalk_optionKeepItUp" text="Ține-o tot așa, treabă bună." />
 		<text name="tc_yardTalk_optionSeeYou" text="Pe mai târziu." />

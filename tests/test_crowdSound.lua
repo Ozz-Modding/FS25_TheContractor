@@ -91,7 +91,7 @@ test("the site only while its crowd's there, a protest only once it's out", func
     setup()
     local box = { cx = 0, cz = 0, angle = 0, uMin = -1, uMax = 1, vMin = -1, vMax = 1 }
     TCAuctionProps = { active = { crowdBox = box } }
-    TCProtestCrowd = { active = {} }
+    TCProtestCrowd = { active = {}, isStaying = function(entry, n) return entry.left ~= n end }
     TCAuctionCrowd.active = nil
     assertEquals(#TCCrowdSound.getAreas(), 0)
     TCAuctionCrowd.active = { share = 0.05 }
@@ -107,4 +107,6 @@ test("the site only while its crowd's there, a protest only once it's out", func
     assertEquals(#TCCrowdSound.getAreas(), 0)
     entry.isOut = true
     assertEquals(#TCCrowdSound.getAreas(), 2)
+    entry.left = 1
+    assertEquals(#TCCrowdSound.getAreas(), 1, "one that's been sent off is quiet")
 end)

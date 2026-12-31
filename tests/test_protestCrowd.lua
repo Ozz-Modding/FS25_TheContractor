@@ -243,3 +243,86 @@ test("a person still loading waits for their placard", function()
     assertEquals(TCProtestCrowd.attachPlacard(figure), false, "no hand yet")
     assertEquals(figure.placard, nil, "none")
 end)
+
+-- 281: a group sent off goes, all of it, once it's not seen.
+test("a group sent off goes once nobody's looking, and the other stays", function()
+    local world = setup({ isClient = true, farmId = 1 })
+    TCFigures.readTemplates = function() return { {} } end
+    TCFigures.update = function() return 0, 0, 0 end
+    TCFigures.getCameraPosition = function() return 0, 0, 0 end
+    g_cameraManager = { getActiveCamera = function() return 1 end }
+    local isSeen = true
+    TCIdleStaff = { isSeen = function() return isSeen end }
+    local incident = world:addIncident("out")
+    tick()
+    assertEquals(countBlocks(world), 11 + 2)
+    assertEquals(#TCProtestCrowd.active[3].figures, 11)
+
+    isSeen = false
+    tick()
+    assertEquals(countBlocks(world), 11 + 2, "nobody's been sent off")
+    isSeen = true
+    -- Group 1 stands at 0, 100: off along +z.
+    incident.data.g1_result = "near"
+    incident.data.g1_route = "0.0,100.0;0.0,400.0"
+    local held = {}
+    for _, figure in ipairs(TCProtestCrowd.active[3].figures) do
+        figure.slogan = 1
+        figure.placard = { group = figure.group }
+        table.insert(held, figure.placard)
+    end
+    tick()
+    assertEquals(countBlocks(world), 5 + 2, "its people's blocks go as it sets off, its traffic block stays")
+    for _ = 1, 20 do
+        tick()
+    end
+    assertTrue(TCProtestCrowd.isGroupHere(3, 1), "someone's looking")
+    for _, figure in ipairs(TCProtestCrowd.active[3].figures) do
+        if figure.group == 1 then
+            assertTrue(figure.z > 110, "walked off")
+            assertEquals(figure.kind, "walk")
+            assertNear(math.cos(figure.yaw), 1, 0.001, "facing the way they walk")
+        else
+            assertEquals(figure.kind, "stand")
+        end
+    end
+    for _, placard in ipairs(held) do
+        assertEquals(world.deleted[placard] == true, placard.group == 1, "only walkers put their placards away")
+    end
+    assertTrue(TCProtestCrowd.active[3].blocks.g1.z > 110, "with its traffic block")
+    isSeen = false
+    TCProtestCrowd.update(TCProtestCrowd.UNSEEN_MS - 1)
+    assertTrue(TCProtestCrowd.isGroupHere(3, 1), "time to turn round and look")
+    isSeen = true
+    tick()
+    isSeen = false
+    TCProtestCrowd.update(TCProtestCrowd.UNSEEN_MS - 1)
+    assertTrue(TCProtestCrowd.isGroupHere(3, 1), "seen again, so it starts over")
+    tick()
+    assertTrue(not TCProtestCrowd.isGroupHere(3, 1), "gone")
+    assertTrue(TCProtestCrowd.isGroupHere(3, 2), "the other's still there")
+    assertEquals(countBlocks(world), 5 + 1, "its blocks too")
+    assertEquals(#TCProtestCrowd.active[3].figures, 5, "its people")
+    assertEquals(countHotspots(world), 1, "its marker")
+    tick()
+    assertEquals(countBlocks(world), 5 + 1, "and they don't come back")
+end)
+
+test("a group sent off before a load isn't put out again", function()
+    local world = setup({ isClient = true, farmId = 1 })
+    world:addIncident("out").data.g2_result = "covered"
+    tick()
+    assertEquals(countBlocks(world), 6 + 1)
+    assertEquals(countHotspots(world), 1)
+end)
+
+test("a dedicated server takes a sent off group's blocks away after a while", function()
+    local world = setup()
+    local incident = world:addIncident("out")
+    tick()
+    incident.data.g1_result = "near"
+    tick()
+    assertEquals(countBlocks(world), 5 + 2, "the traffic's block stays a while")
+    TCProtestCrowd.update(TCProtestCrowd.SERVER_LEAVE_MS)
+    assertEquals(countBlocks(world), 5 + 1)
+end)

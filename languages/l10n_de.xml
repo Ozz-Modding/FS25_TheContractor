@@ -2712,12 +2712,16 @@
 		<text name="tc_flyTipping_roadsideOfferBody" text="Am Straßenrand bei Feld %s liegen %s illegal entsorgte Gegenstände. %s von der Gemeinde bietet dir die Räumung an. Jedes Stück ist auf der Karte markiert. Bringe es zum Abfallcontainer aus der Kategorie „Lohnunternehmen“ im Baumenü. Bei Absage räumt die Gemeinde selbst und merkt es sich." />
 		<text name="tc_protest_eventName" text="Protest am Hof" />
 		<text name="tc_protest_noticeTitle" text="Morgen Protest in Hofnähe" />
-		<text name="tc_protest_noticeBody" text="%s von der Gemeinde meldet für morgen von 07:00 bis 19:00 Uhr einen Protest auf den Straßen am Hof. Anwohner stehen mit Schildern auf der Fahrbahn. Fahre langsam ein und aus. Du musst nichts unternehmen. Am Abend gehen sie nach Hause." />
+		<text name="tc_protest_noticeBody" text="%s von der Gemeinde meldet für morgen von 07:00 bis 19:00 Uhr einen Protest auf den Straßen am Hof. Anwohner stehen mit Schildern auf der Fahrbahn. Fahre langsam ein und aus. Am Abend gehen sie nach Hause, falls sie nicht vorher etwas in der Luft vertreibt." />
 		<text name="tc_protest_councilName" text="Jemand" />
 		<text name="tc_protest_showOnMap" text="Auf Karte anzeigen" />
 		<text name="tc_protest_mapName" text="Protest" />
 		<text name="tc_protest_delayOut" text="Protest auf der Straße: Das Team für %s braucht bei der Anfahrt %d Minuten länger." />
 		<text name="tc_protest_delayReturn" text="Protest auf der Straße: Das Team von %s braucht bei der Rückfahrt %d Minuten länger." />
+		<text name="tc_protest_dispersed" text="Die Demonstranten haben Wind davon bekommen und gehen nach Hause" />
+		<text name="tc_protest_covered" text="Die Demonstranten sind verärgert: Du hast sie mit Mist bedeckt!" />
+		<text name="tc_protest_complaintTitle" text="Beschwerden über Mistausbringung" />
+		<text name="tc_protest_complaintBody" text="Bei mir haben sich die Demonstranten in der Nähe deines Hofs beschwert. Eine deiner Maschinen soll sie mit Mist bedeckt haben. Was auch immer du von ihnen hältst: Sie dürfen dort stehen, und ich hätte mehr von dir erwartet." />
 		<text name="tc_overheads_priceLevel" text="Tarif %s: %s" />
 		<text name="tc_overheads_levelSwitching" text="%s (ab Verlängerung Tarif %s)" />
 		<text name="tc_overheads_priceFrom" text="Ab %s bei jährlicher Zahlung oder %s monatlich" />
@@ -3642,7 +3646,7 @@
 		<text name="tc_help_news_3_title" text="Nach guter Arbeit" />
 		<text name="tc_help_news_3" text="Zufriedene Kunden bringen dem Team Tee und belegte Brötchen oder zahlen sofort. Gelegentlich macht eine Arbeitskraft einen Lernfortschritt." />
 		<text name="tc_help_news_4_title" text="Proteste" />
-		<text name="tc_help_news_4" text="Gelegentlich demonstrieren Anwohner einen Tag lang auf Straßen in Hofnähe. Die Gemeindevertretung warnt dich am Vorabend. Fahre vorsichtig. An- und Rückfahrten deiner Teams dauern während des Protests länger." />
+		<text name="tc_help_news_4" text="Gelegentlich demonstrieren Anwohner einen Tag lang auf Straßen in Hofnähe. Die Gemeindevertretung warnt dich am Vorabend. Fahre vorsichtig. An- und Rückfahrten deiner Teams dauern während des Protests länger. Ein Spieler kann eine Gruppe früher heimschicken, indem er etwa 10 m von ihr entfernt Gülle oder Mist ausbringt: Sie zieht die Straße entlang ab. Unter 8 m bekommt sie alles ab, und die Gemeindevertretung ist verärgert." />
 		<text name="tc_yardTalk_prompt" text="Mit %s sprechen" />
 		<text name="tc_yardTalk_optionKeepItUp" text="Weiter so, gute Arbeit." />
 		<text name="tc_yardTalk_optionSeeYou" text="Bis später." />

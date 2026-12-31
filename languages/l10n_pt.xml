@@ -2712,12 +2712,16 @@
 		<text name="tc_flyTipping_roadsideOfferBody" text="Alguém despejou uma grande quantidade de lixo na beira da estrada perto do Campo %s, %s peças no total. %s A prefeitura quer que o local seja limpo e ofereceu o trabalho a você; cada peça está marcada no seu mapa. Leve cada peça até uma caçamba de entulho (na separador Empreiteiro do menu de construção) e deposite-a lá. Recuse o serviço e a prefeitura se encarregará disso, mas eles se lembrarão." />
 		<text name="tc_protest_eventName" text="Protesto em frente à exploração agrícola" />
 		<text name="tc_protest_noticeTitle" text="Um protesto perto da exploração agrícola amanhã" />
-		<text name="tc_protest_noticeBody" text="%s na prefeitura foi informado de que um grupo de moradores locais estará protestando nas estradas perto da sua exploração agrícola amanhã, das 7h às 19h. Eles estarão na estrada com cartazes, então dirija devagar na entrada e na saída. Não há nada que se possa fazer: eles já terão se manifestado e ido embora no final da tarde." />
+		<text name="tc_protest_noticeBody" text="%s na prefeitura foi informado de que um grupo de moradores locais estará protestando nas estradas perto da sua exploração agrícola amanhã, das 7h às 19h. Eles estarão na estrada com cartazes, então dirija devagar na entrada e na saída. Eles já terão se manifestado e ido embora no final da tarde, a menos que algo no ar os mande embora mais cedo." />
 		<text name="tc_protest_councilName" text="Alguém" />
 		<text name="tc_protest_showOnMap" text="Mostrar no mapa" />
 		<text name="tc_protest_mapName" text="Protesto" />
 		<text name="tc_protest_delayOut" text="Manifestantes na estrada: a equipa de %s levará %d minutos a mais para chegar lá" />
 		<text name="tc_protest_delayReturn" text="Manifestantes na estrada: a equipa de %s levará %d minutos a mais para voltar" />
+		<text name="tc_protest_dispersed" text="Os manifestantes sentiram o cheiro e vão para casa" />
+		<text name="tc_protest_covered" text="Os manifestantes estão descontentes: você cobriu-os de estrume!" />
+		<text name="tc_protest_complaintTitle" text="Queixas sobre o estrume" />
+		<text name="tc_protest_complaintBody" text="Recebi queixas dos manifestantes perto da sua exploração agrícola. Dizem que uma das suas máquinas os cobriu de estrume. Pense o que pensar deles, têm o direito de estar ali, e eu esperava melhor de si." />
 		<text name="tc_overheads_priceLevel" text="Cobertura de %s: %s" />
 		<text name="tc_overheads_levelSwitching" text="%s (Cobertura de %s a partir da renovação)" />
 		<text name="tc_overheads_priceFrom" text="A partir de %s por ano, pago anualmente, ou %s por mês" />
@@ -3642,7 +3646,7 @@
 		<text name="tc_help_news_3_title" text="Depois de um bom trabalho" />
 		<text name="tc_help_news_3" text="Um agricultor satisfeito pode trazer chá e sanduíches de bacon para sua equipa, pagar sua fatura na hora, ou um trabalhador pode descobrir algo que funciona e melhorar." />
 		<text name="tc_help_news_4_title" text="Protestos" />
-		<text name="tc_help_news_4" text="De vez em quando, moradores locais protestam nas estradas perto da sua exploração agrícola por um dia. O funcionário local avisa na noite anterior. Dirija com cuidado: as equipes levam mais tempo para chegar e sair dos trabalhos enquanto o protesto estiver acontecendo." />
+		<text name="tc_help_news_4" text="De vez em quando, moradores locais protestam nas estradas perto da sua exploração agrícola por um dia. O funcionário local avisa na noite anterior. Dirija com cuidado: as equipes levam mais tempo para chegar e sair dos trabalhos enquanto o protesto estiver acontecendo. Um jogador pode mandar um grupo para casa mais cedo espalhando chorume ou estrume a cerca de 10 m: eles vão embora a pé pela estrada. A menos de 8 m ficam cobertos, e o funcionário local não vai gostar." />
 		<text name="tc_yardTalk_prompt" text="Falar com %s" />
 		<text name="tc_yardTalk_optionKeepItUp" text="Continue assim, bom trabalho." />
 		<text name="tc_yardTalk_optionSeeYou" text="Até mais." />

@@ -339,3 +339,181 @@ test("a protest out slows the farm's crews, and the farm's told by a notificatio
     assertEquals(tc.RandomEvents:getIncident(incident.id), nil, "over")
     assertEquals(TheContractorProtest.getTravelDelayMinutes(job), 0, "over, so no delay")
 end)
+
+-- 281: sending groups off with slurry or manure. Two groups in the road,
+-- one farm's protest, out; farm 2's player does the spreading.
+local function setupSpreading()
+    local world, tc = setup()
+    Event = { new = function(mt) return setmetatable({}, mt) end }
+    InitEventClass = function() end
+    world.events = {}
+    g_server = { broadcastEvent = function(_, event) table.insert(world.events, event) end }
+    world:load("src/events/TCProtestDispersedEvent.lua")
+    world.gone = {}
+    TCProtestCrowd = { getPeopleHere = function(id)
+        local data = tc.RandomEvents:getIncident(id).data
+        local here = {}
+        for _, person in ipairs(TCProtestLayout.layOut(TCProtestLayout.getGroups(data), data.seed)) do
+            if not world.gone[person.group] then
+                table.insert(here, person)
+            end
+        end
+        return here
+    end }
+    FSDensityMapUtil = { getIsFieldAtWorldPos = function() return world.isField == true end }
+    WorkAreaType = { SPRAYER = 5, CULTIVATOR = 6 }
+    getWorldTranslation = function(node) return node[1], 0, node[2] end
+    for _, name in ipairs({ "LIQUIDMANURE", "MANURE", "LIME" }) do
+        if FillType[name] == nil then
+            world:addFillType(name, name, "l")
+        end
+    end
+    world.knocks = {}
+    tc.Relationships = { adjust = function(_, farmId, personId, delta)
+        table.insert(world.knocks, { farmId = farmId, personId = personId, delta = delta })
+    end }
+
+    local data = { day = 40, seed = 777, forced = true }
+    TCProtestLayout.setGroups(data, {
+        { x = 0, z = 0, dirX = 0, dirZ = 1, count = 15 },
+        { x = 300, z = 0, dirX = 0, dirZ = 1, count = 15 },
+    })
+    local incident = { id = 5, farmId = 1, eventType = "protest", stage = TheContractorProtest.STAGE.OUT, data = data,
+        nextStageDay = 0, openedPeriod = 1 }
+    tc.RandomEvents.incidents[5] = incident
+
+    -- The furthest of group 1's people along +z.
+    local edge = -math.huge
+    for _, person in ipairs(TCProtestLayout.layOut(TCProtestLayout.getGroups(data), data.seed)) do
+        if person.group == 1 then
+            edge = math.max(edge, person.z)
+        end
+    end
+    -- A spreader putting it down d metres past them.
+    function world:makeSpreader(d, fillType)
+        local z = edge + d
+        local vehicle = { isControlled = true, isAI = false,
+            spec_sprayer = { workAreaParameters = { sprayFillType = fillType or FillType.LIQUIDMANURE } },
+            spec_workArea = { workAreas = { { type = WorkAreaType.SPRAYER, start = { -20, z }, width = { 20, z },
+                height = { -20, z + 2 } } } } }
+        function vehicle:getIsWorkAreaActive() return true end
+        function vehicle:getIsControlled() return self.isControlled end
+        function vehicle:getIsAIActive() return self.isAI end
+        function vehicle:getActiveFarm() return 2 end
+        return vehicle
+    end
+    local function result(n)
+        return TCProtestLayout.getGroups(tc.RandomEvents:getIncident(5).data)[n].result
+    end
+    return world, tc, result
+end
+
+test("spreading near a group sends that one off at once, at no cost", function()
+    local world, tc, result = setupSpreading()
+    tc.Protest:onSpread(world:makeSpreader(TCProtestLayout.NEAR_DISTANCE + 1))
+    assertEquals(result(1), nil, "out of reach")
+    local near = world:makeSpreader(TCProtestLayout.COVERED_DISTANCE + 1)
+    tc.Protest:onSpread(near)
+    assertEquals(result(1), TCProtestLayout.RESULT.NEAR, "sent off")
+    assertEquals(result(2), nil, "the other stays")
+    assertEquals(#world.knocks, 0, "no cost")
+    assertEquals(countMessages(tc), 0, "no complaint")
+    local told = world.events[#world.events]
+    assertEquals(told.farmId, 2, "the farm that did it's told")
+    assertEquals(told.isCovered, false, "the friendly one")
+    local count = #world.events
+    tc.Protest:onSpread(near)
+    assertEquals(#world.events, count, "told once")
+end)
+
+test("covering a group costs with the official, once", function()
+    local world, tc, result = setupSpreading()
+    tc.Protest:onSpread(world:makeSpreader(5))
+    tc.Protest:onSpread(world:makeSpreader(5))
+    tc.Protest:onSpread(world:makeSpreader(9))
+    assertEquals(result(1), TCProtestLayout.RESULT.COVERED)
+    assertEquals(#world.knocks, 1, "one knock")
+    assertEquals(world.knocks[1].farmId, 2, "to the farm that did it")
+    assertEquals(world.knocks[1].personId, 77, "with the official")
+    assertEquals(world.knocks[1].delta, -TheContractorProtest.COVERED_LOSS)
+    assertEquals(countMessages(tc), 1, "one complaint")
+    assertEquals(firstMessage(tc).payload.farmerId, 77, "from the official")
+    assertEquals(firstMessage(tc).farmId, 2)
+end)
+
+test("a group on its way can still be covered till it's gone, keeping its route", function()
+    local world, tc, result = setupSpreading()
+    for z = -400, 400, 20 do
+        table.insert(world.roads, { x = 0, y = 0, z = z, dirX = 0, dirZ = 1 })
+    end
+    tc.Protest:onSpread(world:makeSpreader(9))
+    local route = TCProtestLayout.getGroups(tc.RandomEvents:getIncident(5).data)[1].route
+    local decoded = TCProtestLayout.decodeRoute(route)
+    assertTrue(decoded.points[#decoded.points].z < -100, "away from the spreader")
+    world.gone[1] = true
+    tc.Protest:onSpread(world:makeSpreader(2))
+    assertEquals(result(1), TCProtestLayout.RESULT.NEAR, "nobody there to cover")
+    world.gone[1] = nil
+    world.roads = {}
+    tc.Protest:onSpread(world:makeSpreader(2))
+    assertEquals(result(1), TCProtestLayout.RESULT.COVERED, "covered")
+    assertEquals(TCProtestLayout.getGroups(tc.RandomEvents:getIncident(5).data)[1].route, route, "the same way")
+end)
+
+test("only muck, and only with a player driving", function()
+    local world, tc, result = setupSpreading()
+    tc.Protest:onSpread(world:makeSpreader(2, FillType.LIME))
+    local vehicle = world:makeSpreader(2)
+    vehicle.isAI = true
+    tc.Protest:onSpread(vehicle)
+    vehicle.isAI, vehicle.isControlled = false, false
+    tc.Protest:onSpread(vehicle)
+    assertEquals(result(1), nil, "still there")
+    vehicle.isControlled = true
+    vehicle.spec_sprayer.workAreaParameters.sprayFillType = FillType.MANURE
+    tc.Protest:onSpread(vehicle)
+    assertEquals(result(1), TCProtestLayout.RESULT.COVERED, "manure too")
+end)
+
+test("each group gone takes its share off the trip delay", function()
+    local _, tc = setupSpreading()
+    local job = { id = 9, farmId = 1 }
+    local incident = tc.RandomEvents:getIncident(5)
+    local full = TheContractorProtest.TRAVEL_DELAY_MINUTES
+    assertEquals(TheContractorProtest.getTravelDelayMinutes(job), full)
+    tc.Protest:sendOff(incident, 1, TCProtestLayout.RESULT.NEAR, 1, 0, 0)
+    assertNear(TheContractorProtest.getTravelDelayMinutes(job), full / 2, 0.5, "one of two")
+    tc.Protest:sendOff(incident, 2, TCProtestLayout.RESULT.NEAR, 1, 0, 0)
+    assertEquals(TheContractorProtest.getTravelDelayMinutes(job), 0, "none left")
+end)
+
+test("a muck spreader's let work by a group on anyone's land but a field", function()
+    local world = setupSpreading()
+    local vehicle = world:makeSpreader(0)
+    local vanilla = function() return false, 0, false end
+    local function isLet(x, areaType)
+        return (TheContractorProtest.getIsAccessibleAtWorldPosition(vehicle, vanilla, 2, x, 0,
+            areaType or WorkAreaType.SPRAYER))
+    end
+    assertTrue(isLet(20), "by them")
+    assertTrue(not isLet(60), "too far")
+    assertTrue(not isLet(20, WorkAreaType.CULTIVATOR), "only spreading")
+    world.isField = true
+    assertTrue(not isLet(20), "not on a field")
+    world.isField = false
+    vehicle.spec_sprayer.workAreaParameters.sprayFillType = FillType.LIME
+    assertTrue(not isLet(20), "not lime")
+    vehicle.spec_sprayer.workAreaParameters.sprayFillType = FillType.MANURE
+    world.gone[1] = true
+    assertTrue(not isLet(20), "not once they've gone")
+end)
+
+test("a group sent off reaches a joining client", function()
+    local world, tc = setupSpreading()
+    tc.Protest:sendOff(tc.RandomEvents:getIncident(5), 2, TCProtestLayout.RESULT.COVERED, 2, 0, 0)
+    local stream = world:newStream()
+    TheContractorRandomEvents.writeIncident(stream, tc.RandomEvents:getIncident(5))
+    local groups = TCProtestLayout.getGroups(TheContractorRandomEvents.readIncident(stream).data)
+    assertEquals(groups[1].result, nil)
+    assertEquals(groups[2].result, TCProtestLayout.RESULT.COVERED)
+end)

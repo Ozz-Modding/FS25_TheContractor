@@ -2712,12 +2712,16 @@
 		<text name="tc_flyTipping_roadsideOfferBody" text="Quelqu'un a déversé un tas de déchets en bord de route près du champ %s, soit %s morceaux au total. %s, la mairie, souhaite que le terrain soit enlevé et vous a proposé de vous en occuper ; chaque morceau est marqué sur votre carte. Transportez chaque morceau jusqu'à une benne à déchets (accessible depuis l'onglet « Entrepreneur » du menu « Construction ») et déposez-le. Retournez la benne et la mairie s'en chargera, mais ils s'en souviendront." />
 		<text name="tc_protest_eventName" text="Manifestation devant la ferme" />
 		<text name="tc_protest_noticeTitle" text="Manifestation près de la ferme demain" />
-		<text name="tc_protest_noticeBody" text="%s La mairie a été informée qu'un groupe d'habitants manifestera demain sur les routes près de votre ferme, de 7h à 19h. Ils se tiendront sur la chaussée avec des pancartes ; soyez prudents en entrant et en sortant. Il n'y a rien à faire : ils auront exprimé leur mécontentement et seront rentrés chez eux le soir." />
+		<text name="tc_protest_noticeBody" text="%s La mairie a été informée qu'un groupe d'habitants manifestera demain sur les routes près de votre ferme, de 7h à 19h. Ils se tiendront sur la chaussée avec des pancartes ; soyez prudents en entrant et en sortant. Ils auront exprimé leur mécontentement et seront rentrés chez eux le soir, à moins que quelque chose dans l'air ne les fasse partir plus tôt." />
 		<text name="tc_protest_councilName" text="Quelqu'un" />
 		<text name="tc_protest_showOnMap" text="Afficher sur la carte" />
 		<text name="tc_protest_mapName" text="Manifestation" />
 		<text name="tc_protest_delayOut" text="Manifestants sur la route : l’équipe de %s mettra %d minutes de plus pour arriver." />
 		<text name="tc_protest_delayReturn" text="Manifestants sur la route : l’équipe de %s mettra %d minutes de plus pour revenir." />
+		<text name="tc_protest_dispersed" text="Les manifestants ont senti l'odeur et rentrent chez eux" />
+		<text name="tc_protest_covered" text="Les manifestants sont mécontents : vous les avez couverts de fumier !" />
+		<text name="tc_protest_complaintTitle" text="Plaintes à propos de l'épandage" />
+		<text name="tc_protest_complaintBody" text="J'ai reçu des plaintes des manifestants près de votre ferme. Ils disent qu'une de vos machines les a couverts de fumier. Quoi que vous pensiez d'eux, ils ont le droit d'être là, et j'attendais mieux de vous." />
 		<text name="tc_overheads_priceLevel" text="Couverture %s : %s" />
 		<text name="tc_overheads_levelSwitching" text="%s (couverture %s à partir du renouvellement)" />
 		<text name="tc_overheads_priceFrom" text="À partir de %s par an (paiement annuel) ou %s par mois." />
@@ -3642,7 +3646,7 @@
 		<text name="tc_help_news_3_title" text="Après un travail bien fait" />
 		<text name="tc_help_news_3" text="Un agriculteur satisfait peut offrir du thé et des sandwichs au bacon à votre équipe, régler votre facture sur-le-champ, ou un ouvrier peut trouver une solution et l'améliorer." />
 		<text name="tc_help_news_4_title" text="Manifestations" />
-		<text name="tc_help_news_4" text="De temps à autre, des habitants manifestent sur les routes près de votre ferme pendant une journée. L'élu local vous prévient la veille au soir. Soyez prudent : les équipes mettent plus de temps pour se rendre sur les chantiers et en revenir pendant la manifestation." />
+		<text name="tc_help_news_4" text="De temps à autre, des habitants manifestent sur les routes près de votre ferme pendant une journée. L'élu local vous prévient la veille au soir. Soyez prudent : les équipes mettent plus de temps pour se rendre sur les chantiers et en revenir pendant la manifestation. Un joueur peut renvoyer un groupe plus tôt en épandant du lisier ou du fumier à environ 10 m : il s'éloigne à pied sur la route. À moins de 8 m, vous le couvrez, et l'élu local n'appréciera pas." />
 		<text name="tc_yardTalk_prompt" text="Parler à %s" />
 		<text name="tc_yardTalk_optionKeepItUp" text="Continuez comme ça." />
 		<text name="tc_yardTalk_optionSeeYou" text="À plus tard." />

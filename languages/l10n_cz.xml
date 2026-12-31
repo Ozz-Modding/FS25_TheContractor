@@ -2712,12 +2712,16 @@
 		<text name="tc_flyTipping_roadsideOfferBody" text="Někdo vysypal hromadu odpadu na krajnici u silnice poblíž pole %s, celkem %s kusů. %s na radnici chce, aby to bylo vyklizeno, a nabídl vám práci; každý kus je označen na vaší mapě. Odneste každý kus do kontejneru (z karty Dodavatel v nabídce stavby) a tam ho nechte. Odmítněte to a rada se o to postará, ale budou si to pamatovat." />
 		<text name="tc_protest_eventName" text="Protest před farmou" />
 		<text name="tc_protest_noticeTitle" text="Zítra protest poblíž farmy" />
-		<text name="tc_protest_noticeBody" text="%s na zastupitelstvu bylo řečeno, že zítra bude skupina místních protestovat na silnicích poblíž vaší farmy od 7:00 do 19:00. Budou stát na silnici s transparenty, takže pomalu při cestě dovnitř a ven. S tím se nic nenadělá: do večera si řeknou, co chtějí, a odejdou domů." />
+		<text name="tc_protest_noticeBody" text="%s na zastupitelstvu bylo řečeno, že zítra bude skupina místních protestovat na silnicích poblíž vaší farmy od 7:00 do 19:00. Budou stát na silnici s transparenty, takže pomalu při cestě dovnitř a ven. Do večera si řeknou, co chtějí, a odejdou domů, pokud je dřív nevyžene něco ve vzduchu." />
 		<text name="tc_protest_councilName" text="Někdo" />
 		<text name="tc_protest_showOnMap" text="Zobrazit na mapě" />
 		<text name="tc_protest_mapName" text="Protest" />
 		<text name="tc_protest_delayOut" text="Protestující na silnici: posádka z %s se tam dostane o %d minut déle" />
 		<text name="tc_protest_delayReturn" text="Protestující na silnici: posádka z %s se tam dostane o %d minut déle" />
+		<text name="tc_protest_dispersed" text="Protestující ucítili zápach a odcházejí domů" />
+		<text name="tc_protest_covered" text="Protestující jsou naštvaní: pokryli jste je hnojem!" />
+		<text name="tc_protest_complaintTitle" text="Stížnosti na hnojení" />
+		<text name="tc_protest_complaintBody" text="Dostal jsem stížnosti od protestujících u vaší farmy. Tvrdí, že je jeden z vašich strojů pokryl hnojem. Ať si o nich myslíte cokoli, mají právo tam být a čekal jsem od vás víc." />
 		<text name="tc_overheads_priceLevel" text="%s krytí: %s" />
 		<text name="tc_overheads_levelSwitching" text="%s (%s krytí z obnovení)" />
 		<text name="tc_overheads_priceFrom" text="Od %s ročně placené ročně nebo %s měsíčně" />
@@ -3642,7 +3646,7 @@
 		<text name="tc_help_news_3_title" text="Po dobré práci" />
 		<text name="tc_help_news_3" text="Spokojený farmář může vaší partě přinést čaj a sendviče se slaninou, zaplatit fakturu na místě, nebo pracovník může zjistit, že něco funguje a vylepšit to." />
 		<text name="tc_help_news_4_title" text="Protesty" />
-		<text name="tc_help_news_4" text="Občas místní protestují na silnicích poblíž vaší farmy celý den. Místní úředník vás varuje večer předtím. Postupujte pomalu: během aukce trvá dělníkům déle, než se dostanou na zakázku a zpět." />
+		<text name="tc_help_news_4" text="Občas místní protestují na silnicích poblíž vaší farmy celý den. Místní úředník vás varuje večer předtím. Postupujte pomalu: během aukce trvá dělníkům déle, než se dostanou na zakázku a zpět. Hráč může skupinu poslat domů dřív, když rozmetá kejdu nebo hnůj asi 10 m od ní: odejde po silnici pryč. Blíž než 8 m je tím pokryjete a místní úředník nebude rád." />
 		<text name="tc_yardTalk_prompt" text="Promluvit si: %s" />
 		<text name="tc_yardTalk_optionKeepItUp" text="Jen tak dál, dobrá práce." />
 		<text name="tc_yardTalk_optionSeeYou" text="Zatím ahoj." />

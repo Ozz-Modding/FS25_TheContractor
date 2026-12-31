@@ -23,6 +23,12 @@
 --     traffic went by (seen in game);
 --   - a map marker for each group (the protest's own farm only), from the
 --     warning the evening before until it's over.
+-- A group sent off with slurry or manure (281, its result in the incident's
+-- data) walks off down the road as one, its traffic block going with it
+-- (its people's blocks and marker go as it sets off), and is taken away
+-- once nobody at this machine has seen any of it for a few seconds, or it's
+-- past the distance it's drawn at (updateLeaving). Each machine decides for
+-- itself. With no road to walk, or at its end, it stands there till then.
 -- Nothing here is saved or sent: it's all rebuilt from the incident.
 
 TCProtestCrowd = {}
@@ -52,12 +58,21 @@ TCProtestCrowd.BLOCK_HEIGHT = 2
 -- body ignores its i3d's scale, so it's one size, room for the biggest
 -- group's circle (TCProtestLayout.getRadius(PEOPLE_MAX)) and a margin.
 TCProtestCrowd.CROWD_BLOCK_HALF = 4.6
+-- 281: a group walking off goes once it's not been seen for UNSEEN_MS
+-- running: long enough to turn round and see them go. A machine with
+-- nobody at it (a dedicated server) takes it away after SERVER_LEAVE_MS.
+TCProtestCrowd.UNSEEN_MS = 5000
+TCProtestCrowd.SERVER_LEAVE_MS = 60000
+-- How fast they turn to walk (radians a second).
+TCProtestCrowd.TURN_SPEED = 3
 
 local BLOCK_CLEAR_MASK = CollisionFlag ~= nil and (CollisionFlag.VEHICLE + CollisionFlag.PLAYER +
     CollisionFlag.TRAFFIC_VEHICLE + CollisionFlag.DYNAMIC_OBJECT) or 0
 
 -- incidentId -> { incident, seed, people, figures (client), blocks =
--- { [person index or "g<group>"] = node }, markers = { hotspot, ... } }.
+-- { [person index or "g<group>"] = node }, markers = { [group] = hotspot },
+-- gone = { [group] = true } (281), leaving = { [group] =
+-- { ms, unseenMs, route } } }. A person's x, z is where they are now.
 TCProtestCrowd.active = {}
 -- Loaded templates: name -> { requestId, node } (node nil while loading,
 -- false if it failed).
@@ -274,7 +289,7 @@ end
 local function updateBlocks(entry)
     local T = TCProtestCrowd
     for index, person in ipairs(entry.people) do
-        if entry.blocks[index] == nil and
+        if entry.blocks[index] == nil and TCProtestCrowd.isStaying(entry, person.group) and
                 not placeBlock(entry, index, "block", T.BLOCK_FILENAME, person.x, person.z, person.yaw,
                     T.BLOCK_HALF_SIZE) then
             return
@@ -282,7 +297,7 @@ local function updateBlocks(entry)
     end
     for n, group in ipairs(TCProtestLayout.getGroups(entry.incident.data)) do
         local key = "g" .. n
-        if entry.blocks[key] == nil and
+        if entry.blocks[key] == nil and TCProtestCrowd.isStaying(entry, n) and
                 not placeBlock(entry, key, "crowdBlock", T.CROWD_BLOCK_FILENAME, group.x, group.z,
                     math.atan2(group.dirX, group.dirZ), nil) then
             return
@@ -292,42 +307,57 @@ end
 
 -- Markers -----------------------------------------------------------------------------------
 
-local function removeMarkers(entry)
-    for _, hotspot in ipairs(entry.markers) do
+local function removeMarker(entry, n)
+    local hotspot = entry.markers[n]
+    if hotspot ~= nil then
         if g_currentMission.removeMapHotspot ~= nil and g_currentMission.hud ~= nil then
             g_currentMission:removeMapHotspot(hotspot)
         end
         hotspot:delete()
+        entry.markers[n] = nil
     end
-    entry.markers = {}
+end
+
+local function getGroupCount(entry)
+    return entry.incident.data.groupCount or 0
+end
+
+local function removeMarkers(entry)
+    for n = 1, getGroupCount(entry) do
+        removeMarker(entry, n)
+    end
 end
 
 local function addMarkers(entry)
     if g_currentMission.hud == nil or PlaceableHotspot == nil or g_currentMission.addMapHotspot == nil then
         return
     end
-    for _, group in ipairs(TCProtestLayout.getGroups(entry.incident.data)) do
+    for n, group in ipairs(TCProtestLayout.getGroups(entry.incident.data)) do
         local hotspot = PlaceableHotspot.new()
         hotspot:setName(g_i18n:getText("tc_protest_mapName"))
         hotspot:createIcon()
         hotspot:setPlaceableType(PlaceableHotspot.TYPE.EXCLAMATION_MARK)
         hotspot:setWorldPosition(group.x, group.z)
         g_currentMission:addMapHotspot(hotspot)
-        table.insert(entry.markers, hotspot)
+        entry.markers[n] = hotspot
     end
 end
 
--- Client: the in-game map, on the protest's first group.
+-- Client: the in-game map, on the first of the protest's groups still there.
 function TCProtestCrowd.showOnMap(incidentId)
     local entry = TCProtestCrowd.active[incidentId]
     local menu = g_inGameMenu
-    if entry == nil or entry.markers[1] == nil or menu == nil or menu.openMapOverview == nil then
+    local marker = nil
+    for n = 1, entry ~= nil and getGroupCount(entry) or 0 do
+        marker = marker or entry.markers[n]
+    end
+    if marker == nil or menu == nil or menu.openMapOverview == nil then
         return
     end
     menu:openMapOverview()
     local page = menu.pageMapOverview
     if page ~= nil and page.showMapHotspot ~= nil then
-        page:showMapHotspot(entry.markers[1])
+        page:showMapHotspot(marker)
     end
 end
 
@@ -346,6 +376,8 @@ local function buildEntry(incident)
         figures = {},
         blocks = {},
         markers = {},
+        gone = {},
+        leaving = {},
         isOut = false,
         stats = { loaded = 0, shown = 0, present = 0 },
     }
@@ -368,11 +400,156 @@ local function putPeopleOut(entry)
     -- The placard's model, ready by the time the first person's loads.
     getTemplate("placard", TCProtestCrowd.PLACARD_FILENAME)
     for index, person in ipairs(entry.people) do
-        local look = templates[math.floor(TCProtestLayout.random(entry.seed, 7, index) * #templates) + 1]
-        table.insert(entry.figures, { kind = "stand", template = look, x = person.x,
-            y = TCFigures.groundY(person.x, person.z), z = person.z, yaw = person.yaw, slogan = person.slogan,
-            style = person.style })
+        if not entry.gone[person.group] then
+            local look = templates[math.floor(TCProtestLayout.random(entry.seed, 7, index) * #templates) + 1]
+            table.insert(entry.figures, { kind = "stand", template = look, x = person.x,
+                y = TCFigures.groundY(person.x, person.z), z = person.z, yaw = person.yaw, slogan = person.slogan,
+                style = person.style, group = person.group, person = person })
+        end
     end
+end
+
+-- Sent off (281) ----------------------------------------------------------------------------
+
+-- Takes everything of a group's away on this machine, for good.
+local function removeGroup(entry, n)
+    entry.gone[n] = true
+    for i = #entry.figures, 1, -1 do
+        local figure = entry.figures[i]
+        if figure.group == n then
+            TCFigures.freeModel(figure, FIGURE_HOOKS)
+            table.remove(entry.figures, i)
+        end
+    end
+    for index, person in ipairs(entry.people) do
+        if person.group == n then
+            removeBlock(entry, index)
+        end
+    end
+    removeBlock(entry, "g" .. n)
+    removeMarker(entry, n)
+end
+
+-- Whether anyone at this machine can see any of the group.
+local function isGroupSeen(entry, n)
+    local cx, cy, cz = TCFigures.getCameraPosition()
+    if cx == nil then
+        return false
+    end
+    local camera = g_cameraManager:getActiveCamera()
+    for _, figure in ipairs(entry.figures) do
+        if figure.group == n and TCIdleStaff.isSeen(figure, camera, cx, cy, cz) then
+            return true
+        end
+    end
+    return false
+end
+
+-- Whether a group's neither gone nor walking off on this machine.
+function TCProtestCrowd.isStaying(entry, n)
+    return not entry.gone[n] and entry.leaving[n] == nil
+end
+
+-- A group sets off: nobody's in anyone's way from here on.
+local function startLeaving(entry, n, group)
+    local leaving = { ms = 0, unseenMs = 0, route = TCProtestLayout.decodeRoute(group.route),
+        radius = TCProtestLayout.getRadius(group.count or 0) }
+    entry.leaving[n] = leaving
+    for index, person in ipairs(entry.people) do
+        if person.group == n then
+            person.homeX, person.homeZ = person.x, person.z
+            removeBlock(entry, index)
+        end
+    end
+    removeMarker(entry, n)
+    return leaving
+end
+
+-- Moves a group walking off along its route, and its traffic block.
+local function walkGroup(entry, n, leaving)
+    if leaving.route == nil then
+        return
+    end
+    local seconds = leaving.ms / 1000
+    for _, person in ipairs(entry.people) do
+        if person.group == n then
+            local dirX, dirZ
+            person.x, person.z, dirX, dirZ, person.isWalking = TCProtestLayout.getWalkPlace(leaving.route,
+                leaving.radius, person.homeX, person.homeZ, seconds)
+            if person.isWalking then
+                person.yaw = math.atan2(dirX, dirZ)
+            end
+        end
+    end
+    local block = entry.blocks["g" .. n]
+    if block ~= nil and entityExists(block) then
+        local start = leaving.route.points[1]
+        local x, z, dirX, dirZ = TCProtestLayout.getWalkPlace(leaving.route, leaving.radius, start.x, start.z, seconds)
+        setTranslation(block, x, TCFigures.groundY(x, z), z)
+        setRotation(block, 0, math.atan2(dirX, dirZ), 0)
+    end
+end
+
+-- Groups sent off walk away, and go once they're not seen.
+local function updateLeaving(entry, dt)
+    for n, group in ipairs(TCProtestLayout.getGroups(entry.incident.data)) do
+        if group.result ~= nil and not entry.gone[n] then
+            local leaving = entry.leaving[n] or startLeaving(entry, n, group)
+            leaving.ms = leaving.ms + dt
+            walkGroup(entry, n, leaving)
+            if not hasClient() then
+                if leaving.ms >= TCProtestCrowd.SERVER_LEAVE_MS then
+                    removeGroup(entry, n)
+                end
+            elseif isGroupSeen(entry, n) then
+                leaving.unseenMs = 0
+            else
+                leaving.unseenMs = leaving.unseenMs + dt
+                if leaving.unseenMs >= TCProtestCrowd.UNSEEN_MS then
+                    removeGroup(entry, n)
+                end
+            end
+        end
+    end
+end
+
+-- The people of groups walking off, to where they are now.
+local function moveFigures(entry, dt)
+    for _, figure in ipairs(entry.figures) do
+        if entry.leaving[figure.group] ~= nil then
+            local person = figure.person
+            figure.x, figure.z = person.x, person.z
+            figure.y = TCFigures.groundY(person.x, person.z)
+            local turn = (person.yaw - figure.yaw + math.pi) % (2 * math.pi) - math.pi
+            local most = TCProtestCrowd.TURN_SPEED * dt / 1000
+            figure.yaw = figure.yaw + math.max(-most, math.min(most, turn))
+            -- No placard from the first step on, nor if the model's loaded
+            -- again: a walk's swinging arms would wave it about.
+            if person.isWalking and figure.slogan ~= nil then
+                freePlacard(figure)
+                figure.slogan = nil
+            end
+            TCFigures.setWalking(figure, person.isWalking and TCProtestLayout.WALK_SPEED or nil)
+        end
+    end
+end
+
+-- Whether a group's still there on this machine, standing or walking off.
+function TCProtestCrowd.isGroupHere(incidentId, n)
+    local entry = TCProtestCrowd.active[incidentId]
+    return entry ~= nil and entry.isOut and not entry.gone[n]
+end
+
+-- Everyone still there on this machine, where they are now (x, z, group).
+function TCProtestCrowd.getPeopleHere(incidentId)
+    local entry = TCProtestCrowd.active[incidentId]
+    local people = {}
+    for _, person in ipairs(entry ~= nil and entry.isOut and entry.people or {}) do
+        if not entry.gone[person.group] then
+            table.insert(people, person)
+        end
+    end
+    return people
 end
 
 local function clearEntry(entry)
@@ -405,6 +582,12 @@ function TCProtestCrowd.update(dt)
         end
         entry.incident = incident
         if TheContractorProtest.isOut(incident) and not entry.isOut then
+            -- 281: one sent off before a load or a join isn't put out again.
+            for n, group in ipairs(TCProtestLayout.getGroups(incident.data)) do
+                if group.result ~= nil then
+                    removeGroup(entry, n)
+                end
+            end
             putPeopleOut(entry)
         end
     end
@@ -423,6 +606,8 @@ function TCProtestCrowd.update(dt)
     local cx, cy, cz = TCFigures.getCameraPosition()
     for _, entry in pairs(TCProtestCrowd.active) do
         if entry.isOut then
+            updateLeaving(entry, dt)
+            moveFigures(entry, dt)
             if checkBlocks then
                 updateBlocks(entry)
                 -- A placard whose model hadn't loaded when its person's did.
@@ -444,7 +629,11 @@ end
 function TCProtestCrowd.describe()
     local lines = {}
     for id, entry in pairs(TCProtestCrowd.active) do
-        local blocks, crowdBlocks, placards = 0, 0, 0
+        local blocks, crowdBlocks, placards, markers, gone = 0, 0, 0, 0, 0
+        for n = 1, getGroupCount(entry) do
+            markers = markers + (entry.markers[n] ~= nil and 1 or 0)
+            gone = gone + (entry.gone[n] and 1 or 0)
+        end
         for key in pairs(entry.blocks) do
             if type(key) == "string" then
                 crowdBlocks = crowdBlocks + 1
@@ -458,9 +647,9 @@ function TCProtestCrowd.describe()
             end
         end
         table.insert(lines, string.format(
-            "This machine, incident %d: %s, %d people, models loaded %d, shown %d, placards %d, blocks %d of %d, crowd blocks %d of %d, markers %d",
+            "This machine, incident %d: %s, %d people, models loaded %d, shown %d, placards %d, blocks %d of %d, crowd blocks %d of %d, markers %d, groups gone %d",
             id, entry.isOut and "out" or "not out yet", #entry.people, entry.stats.loaded, entry.stats.shown,
-            placards, blocks, #entry.people, crowdBlocks, entry.incident.data.groupCount or 0, #entry.markers))
+            placards, blocks, #entry.people, crowdBlocks, getGroupCount(entry), markers, gone))
     end
     if #lines == 0 then
         return "This machine shows no protest."

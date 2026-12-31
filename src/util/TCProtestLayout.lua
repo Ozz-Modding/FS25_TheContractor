@@ -353,9 +353,195 @@ function TCProtestLayout.layOut(groups, seed)
     return people
 end
 
+-- Muck spreading (281) ---------------------------------------------------------------------
+
+-- How a group was sent off: spread near them, or so near it covered them.
+TCProtestLayout.RESULT = { NEAR = "near", COVERED = "covered" }
+-- Metres from where it lands to the nearest person: near within
+-- NEAR_DISTANCE, covered under COVERED_DISTANCE.
+TCProtestLayout.NEAR_DISTANCE = 15
+TCProtestLayout.COVERED_DISTANCE = 8
+
+-- From a point to a work area ({ sx, sz, wx, wz, hx, hz }: its start, width
+-- and height corners, a parallelogram). 0 inside it.
+function TCProtestLayout.getAreaDistance(area, x, z)
+    local corners = {
+        { area.sx, area.sz },
+        { area.wx, area.wz },
+        { area.wx + area.hx - area.sx, area.wz + area.hz - area.sz },
+        { area.hx, area.hz },
+    }
+    local best = math.huge
+    local hasLeft, hasRight = false, false
+    for i, a in ipairs(corners) do
+        local b = corners[i % #corners + 1]
+        local dx, dz = b[1] - a[1], b[2] - a[2]
+        local cross = dx * (z - a[2]) - dz * (x - a[1])
+        hasLeft = hasLeft or cross > 0
+        hasRight = hasRight or cross < 0
+        local lengthSq = dx * dx + dz * dz
+        local t = lengthSq > 0 and math.max(0, math.min(1, ((x - a[1]) * dx + (z - a[2]) * dz) / lengthSq)) or 0
+        best = math.min(best, distance(x, z, a[1] + dx * t, a[2] + dz * t))
+    end
+    -- On the same side of every edge: inside (an area with no size has none).
+    if hasLeft ~= hasRight then
+        return 0
+    end
+    return best
+end
+
+-- What spreading over the areas does to each group: group index -> RESULT,
+-- by the nearest of its people (layOut's). A group out of reach isn't in it.
+function TCProtestLayout.getSpreadResults(areas, people)
+    local T = TCProtestLayout
+    local nearest = {}
+    for _, person in ipairs(people) do
+        for _, area in ipairs(areas) do
+            nearest[person.group] = math.min(nearest[person.group] or math.huge,
+                T.getAreaDistance(area, person.x, person.z))
+        end
+    end
+    local results = {}
+    for n, d in pairs(nearest) do
+        if d < T.COVERED_DISTANCE then
+            results[n] = T.RESULT.COVERED
+        elseif d <= T.NEAR_DISTANCE then
+            results[n] = T.RESULT.NEAR
+        end
+    end
+    return results
+end
+
+-- Walking off (281) -------------------------------------------------------------------------
+
+-- A route follows the road's middle from sample to sample, each step
+-- ROUTE_STEP_MIN to ROUTE_STEP_MAX metres and turning no more than
+-- ROUTE_TURN_DOT, the nearest and straightest first (ROUTE_ACROSS_COST a
+-- metre off straight ahead), up to ROUTE_LENGTH.
+TCProtestLayout.ROUTE_LENGTH = 300
+TCProtestLayout.ROUTE_STEP_MIN = 10
+TCProtestLayout.ROUTE_STEP_MAX = 35
+TCProtestLayout.ROUTE_TURN_DOT = 0.7
+TCProtestLayout.ROUTE_ACROSS_COST = 2
+-- They walk at WALK_SPEED (m/s), those at the front setting off first,
+-- WALK_START_GAP seconds for each metre further back. Heading is taken
+-- over WALK_TURN_REACH metres either way, so a bend turns them smoothly.
+TCProtestLayout.WALK_SPEED = 1.3
+TCProtestLayout.WALK_START_GAP = 0.35
+TCProtestLayout.WALK_TURN_REACH = 4
+
+-- The way a group walks off from (fromX, fromZ), along its road: a list of
+-- { x, z } starting at its middle, or nil if there's no road that way.
+-- isUsable(sample), if given, stops it short (a bridge).
+function TCProtestLayout.findRoute(samples, group, fromX, fromZ, isUsable)
+    local T = TCProtestLayout
+    local nearby = {}
+    for _, sample in ipairs(samples) do
+        if distance(sample.x, sample.z, group.x, group.z) <= T.ROUTE_LENGTH + 2 * T.ROUTE_STEP_MAX then
+            table.insert(nearby, sample)
+        end
+    end
+    local sign = (group.x - fromX) * group.dirX + (group.z - fromZ) * group.dirZ >= 0 and 1 or -1
+    local dirX, dirZ = group.dirX * sign, group.dirZ * sign
+    local x, z, length = group.x, group.z, 0
+    local points = { { x = x, z = z } }
+    while length < T.ROUTE_LENGTH do
+        local best, bestScore = nil, math.huge
+        for _, sample in ipairs(nearby) do
+            if distance(sample.x, sample.z, x, z) <= T.ROUTE_STEP_MAX + T.LANE_PAIR_DISTANCE and
+                    math.abs(sample.dirX * dirX + sample.dirZ * dirZ) >= T.ROUTE_TURN_DOT and
+                    (isUsable == nil or isUsable(sample)) then
+                local mx, mz = T.getRoadMiddle(sample, nearby)
+                local step = distance(mx, mz, x, z)
+                local ahead = (mx - x) * dirX + (mz - z) * dirZ
+                local across = math.abs((mx - x) * dirZ - (mz - z) * dirX)
+                local score = step + across * T.ROUTE_ACROSS_COST
+                if step >= T.ROUTE_STEP_MIN and step <= T.ROUTE_STEP_MAX and ahead >= step * T.ROUTE_TURN_DOT and
+                        score < bestScore then
+                    best, bestScore = { x = mx, z = mz, step = step }, score
+                end
+            end
+        end
+        if best == nil then
+            break
+        end
+        dirX, dirZ = (best.x - x) / best.step, (best.z - z) / best.step
+        x, z, length = best.x, best.z, length + best.step
+        table.insert(points, { x = x, z = z })
+    end
+    return #points > 1 and points or nil
+end
+
+-- A route as text, for the incident's flat data: "x,z;x,z;...".
+function TCProtestLayout.encodeRoute(points)
+    local parts = {}
+    for _, point in ipairs(points) do
+        table.insert(parts, string.format("%.1f,%.1f", point.x, point.z))
+    end
+    return table.concat(parts, ";")
+end
+
+-- And back: { points, distances (along it at each), length }, or nil.
+function TCProtestLayout.decodeRoute(text)
+    local points, distances, length = {}, {}, 0
+    for x, z in string.gmatch(text or "", "([^,;]+),([^,;]+)") do
+        local point = { x = tonumber(x), z = tonumber(z) }
+        local last = points[#points]
+        if last ~= nil then
+            length = length + distance(last.x, last.z, point.x, point.z)
+        end
+        table.insert(points, point)
+        table.insert(distances, length)
+    end
+    if #points < 2 then
+        return nil
+    end
+    return { points = points, distances = distances, length = length }
+end
+
+-- A point d metres along a route, carrying straight on past either end.
+local function getRoutePoint(route, d)
+    local i = 1
+    while i < #route.points - 1 and route.distances[i + 1] < d do
+        i = i + 1
+    end
+    local a, b = route.points[i], route.points[i + 1]
+    local t = (d - route.distances[i]) / (route.distances[i + 1] - route.distances[i])
+    return a.x + (b.x - a.x) * t, a.z + (b.z - a.z) * t
+end
+
+-- Where someone standing at x, z (of a crowd radius metres round the
+-- route's start) is after walking for seconds. They keep their place in the
+-- crowd. Returns x, z, the way they face (dirX, dirZ) and whether they're
+-- walking (not before their turn, nor once the road's run out).
+function TCProtestLayout.getWalkPlace(route, radius, x, z, seconds)
+    local T = TCProtestLayout
+    local first, second = route.points[1], route.points[2]
+    local startLength = route.distances[2]
+    local dirX, dirZ = (second.x - first.x) / startLength, (second.z - first.z) / startLength
+    local along = (x - first.x) * dirX + (z - first.z) * dirZ
+    local across = (x - first.x) * dirZ - (z - first.z) * dirX
+
+    local furthest = math.max(0, route.length - radius)
+    local walked = T.WALK_SPEED * math.max(0, seconds - (radius - along) * T.WALK_START_GAP)
+    local isWalking = walked > 0 and walked < furthest
+    local d = along + math.min(walked, furthest)
+
+    local ax, az = getRoutePoint(route, d + T.WALK_TURN_REACH)
+    local bx, bz = getRoutePoint(route, d - T.WALK_TURN_REACH)
+    local size = distance(ax, az, bx, bz)
+    if size > 0.001 then
+        dirX, dirZ = (ax - bx) / size, (az - bz) / size
+    end
+    local px, pz = getRoutePoint(route, d)
+    return px + dirZ * across, pz - dirX * across, dirX, dirZ, isWalking
+end
+
 -- The groups in an incident's flat data (data.groupCount, then g<n>_x,
--- _z, _dirX, _dirZ, _count), and back.
-TCProtestLayout.GROUP_KEYS = { "x", "z", "dirX", "dirZ", "count", "paired" }
+-- _z, _dirX, _dirZ, _count), and back. result (281): a RESULT once the
+-- group's been sent off with slurry or manure, nil while it's staying;
+-- route the way it's walking then (encodeRoute), nil if there's no road.
+TCProtestLayout.GROUP_KEYS = { "x", "z", "dirX", "dirZ", "count", "paired", "result", "route" }
 
 function TCProtestLayout.getGroups(data)
     local groups = {}

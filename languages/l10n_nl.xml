@@ -2712,12 +2712,16 @@
 		<text name="tc_flyTipping_roadsideOfferBody" text="Iemand heeft een lading afval gedumpt langs de weg bij veld %s, %s in totaal. %s De gemeente wil het laten opruimen en heeft je de klus aangeboden; elk stuk is gemarkeerd op je kaart. Breng elk stuk naar een afvalcontainer (via het tabblad Aannemer in het bouwmenu) en gooi het daar neer. Weiger de klus en de gemeente zal het opruimen, maar ze zullen het onthouden." />
 		<text name="tc_protest_eventName" text="Protest buiten de boerderij" />
 		<text name="tc_protest_noticeTitle" text="Een protest morgen in de buurt van de boerderij" />
-		<text name="tc_protest_noticeBody" text="%s De gemeente heeft vernomen dat een groep buurtbewoners morgen van 07:00 tot 19:00 uur zal protesteren op de wegen in de buurt van uw boerderij. Ze zullen met spandoeken op de weg staan, dus rijd langzaam op de heen- en terugweg. Er valt niets aan te doen: ze zullen hun zegje gedaan hebben en 's avonds weer naar huis gaan." />
+		<text name="tc_protest_noticeBody" text="%s De gemeente heeft vernomen dat een groep buurtbewoners morgen van 07:00 tot 19:00 uur zal protesteren op de wegen in de buurt van uw boerderij. Ze zullen met spandoeken op de weg staan, dus rijd langzaam op de heen- en terugweg. Ze zullen hun zegje gedaan hebben en 's avonds weer naar huis gaan, tenzij iets in de lucht ze eerder wegjaagt." />
 		<text name="tc_protest_councilName" text="Iemand" />
 		<text name="tc_protest_showOnMap" text="Toon op kaart" />
 		<text name="tc_protest_mapName" text="Protest" />
 		<text name="tc_protest_delayOut" text="Demonstranten op de weg: de bemanning voor %s zal er %d minuten langer over doen om er te komen" />
 		<text name="tc_protest_delayReturn" text="Demonstranten op de weg: de bemanning van %s zal er %d minuten langer over doen om terug te komen" />
+		<text name="tc_protest_dispersed" text="De demonstranten hebben er lucht van gekregen en gaan naar huis" />
+		<text name="tc_protest_covered" text="De demonstranten zijn ontevreden: u hebt ze onder de mest gespoten!" />
+		<text name="tc_protest_complaintTitle" text="Klachten over mest uitrijden" />
+		<text name="tc_protest_complaintBody" text="Ik heb klachten gekregen van de demonstranten bij uw boerderij. Ze zeggen dat een van uw machines ze onder de mest heeft gespoten. Wat u ook van ze vindt, ze mogen daar staan, en ik had beter van u verwacht." />
 		<text name="tc_overheads_priceLevel" text="%s dekking: %s" />
 		<text name="tc_overheads_levelSwitching" text="%s (%s dekking vanaf verlenging)" />
 		<text name="tc_overheads_priceFrom" text="Vanaf %s per jaar, jaarlijks betaald, of %s per maand" />
@@ -3642,7 +3646,7 @@
 		<text name="tc_help_news_3_title" text="Na goed werk" />
 		<text name="tc_help_news_3" text="Een tevreden boer brengt je team misschien thee en broodjes met spek, betaalt je factuur ter plekke, of een werknemer ontdekt iets en verbetert zijn werk." />
 		<text name="tc_help_news_4_title" text="Protesten" />
-		<text name="tc_help_news_4" text="Zo nu en dan protesteren de lokale bewoners een dag lang op de wegen in de buurt van uw boerderij. De lokale ambtenaar waarschuwt u de avond ervoor. Rijd rustig: de werkploegen doen er langer over om van en naar hun werk te komen tijdens de protesten." />
+		<text name="tc_help_news_4" text="Zo nu en dan protesteren de lokale bewoners een dag lang op de wegen in de buurt van uw boerderij. De lokale ambtenaar waarschuwt u de avond ervoor. Rijd rustig: de werkploegen doen er langer over om van en naar hun werk te komen tijdens de protesten. Een speler kan een groep eerder naar huis sturen door op ongeveer 10 m afstand drijfmest of mest te verspreiden: ze lopen weg over de weg. Binnen 8 m komen ze eronder te zitten, en daar is de lokale ambtenaar niet blij mee." />
 		<text name="tc_yardTalk_prompt" text="Praat met %s" />
 		<text name="tc_yardTalk_optionKeepItUp" text="Ga zo door, goed werk." />
 		<text name="tc_yardTalk_optionSeeYou" text="Tot straks." />

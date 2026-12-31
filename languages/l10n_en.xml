@@ -2720,12 +2720,16 @@
 		<text name="tc_flyTipping_roadsideOfferBody" text="Someone has dumped a load of junk on the verge by the road near Field %s, %s pieces in all. %s at the council wants it cleared and has offered you the job; each piece is marked on your map. Carry each piece to a disposal skip (from the Contractor tab of the construction menu) and drop it there. Turn it down and the council will see to it, but they will remember."/>
 		<text name="tc_protest_eventName" text="Protest outside the farm"/>
 		<text name="tc_protest_noticeTitle" text="A protest near the farm tomorrow"/>
-		<text name="tc_protest_noticeBody" text="%s at the council has been told that a group of locals will be protesting on the roads near your farm tomorrow, from 07:00 until 19:00. They'll be standing in the road with placards, so take it slowly on the way in and out. There's nothing to be done about it: they'll have had their say and gone home by the evening."/>
+		<text name="tc_protest_noticeBody" text="%s at the council has been told that a group of locals will be protesting on the roads near your farm tomorrow, from 07:00 until 19:00. They'll be standing in the road with placards, so take it slowly on the way in and out. They'll have had their say and gone home by the evening, unless something in the air sends them off sooner."/>
 		<text name="tc_protest_councilName" text="Someone"/>
 		<text name="tc_protest_showOnMap" text="Show on map"/>
 		<text name="tc_protest_mapName" text="Protest"/>
 		<text name="tc_protest_delayOut" text="Protesters on the road: the crew for %s will take %d minutes longer to get there"/>
 		<text name="tc_protest_delayReturn" text="Protesters on the road: the crew from %s will take %d minutes longer to get back"/>
+		<text name="tc_protest_dispersed" text="The protesters have caught a whiff of it and are heading home"/>
+		<text name="tc_protest_covered" text="The protesters aren't happy: you've covered them in muck!"/>
+		<text name="tc_protest_complaintTitle" text="Complaints about muck spreading"/>
+		<text name="tc_protest_complaintBody" text="I've had complaints from the protesters near your farm. They say one of your machines covered them in muck. Whatever you make of them, they're entitled to be there, and I expected better of you."/>
 		<text name="tc_overheads_priceLevel" text="%s cover: %s"/>
 		<text name="tc_overheads_levelSwitching" text="%s (%s cover from renewal)"/>
 		<text name="tc_overheads_priceFrom" text="From %s a year paid annually, or %s a month"/>
@@ -3652,7 +3656,7 @@
 		<text name="tc_help_news_3_title" text="After a good job"/>
 		<text name="tc_help_news_3" text="A pleased farmer may bring your crew tea and bacon butties, pay your invoice on the spot, or a worker may find something clicks and improve."/>
 		<text name="tc_help_news_4_title" text="Protests"/>
-		<text name="tc_help_news_4" text="Once in a while, locals protest on the roads near your farm for a day. The local official warns you the evening before. Take it slowly: crews take longer to get to and from jobs while it's on."/>
+		<text name="tc_help_news_4" text="Once in a while, locals protest on the roads near your farm for a day. The local official warns you the evening before. Take it slowly: crews take longer to get to and from jobs while it's on. A player can send a group home early by spreading slurry or manure about 10 m from them: they walk off down the road. Under 8 m covers them in it, and the local official won't be pleased."/>
 		<text name="tc_yardTalk_prompt" text="Talk to %s"/>
 		<text name="tc_yardTalk_optionKeepItUp" text="Keep up the good work."/>
 		<text name="tc_yardTalk_optionSeeYou" text="See you later."/>

@@ -139,27 +139,47 @@ local function setVisible(figure, isVisible, hooks)
     end
 end
 
+local function applyMovement(figure)
+    local state = figure.graphics.defaultState
+    local isWalking = figure.kind == "walk"
+    state.isNPC = not isWalking
+    state.isIdling = not isWalking
+    state.isWalking = isWalking
+    state.absSpeed = isWalking and figure.walker.speed or 0
+    state.movementDirX = 0
+    state.movementDirZ = isWalking and 1 or 0
+    state.isGrounded = true
+    state.isCloseToGround = true
+end
+
+-- Sets a figure walking on the spot at speed (m/s; whoever owns it moves
+-- it), or standing (nil), its model loaded or not. The animation reads its
+-- state every frame, so it changes over live.
+function TCFigures.setWalking(figure, speed)
+    local kind = speed ~= nil and "walk" or "stand"
+    if figure.kind == kind then
+        return
+    end
+    figure.kind = kind
+    figure.walker = speed ~= nil and { speed = speed } or nil
+    if figure.graphics ~= nil then
+        applyMovement(figure)
+    end
+end
+
 -- Starts loading a figure's model: a vanilla character in its look,
 -- standing (vanilla's NPC idle) or walking (as a remote player's walk).
 -- hooks.onLoaded(figure) once it's ready.
 function TCFigures.loadModel(figure, hooks)
     local graphics = HumanGraphicsComponent.new()
-    local state = graphics.defaultState
+    figure.graphics = graphics
     if figure.kind == "walk" then
-        state.isNPC = false
-        state.isIdling = false
-        state.isWalking = true
-        state.absSpeed = figure.walker.speed
-        state.movementDirX = 0
-        state.movementDirZ = 1
-        state.isGrounded = true
-        state.isCloseToGround = true
+        applyMovement(figure)
     else
-        state.isNPC = true
+        graphics.defaultState.isNPC = true
     end
     graphics:setSoundsEnabled(false)
     graphics:initialize()
-    figure.graphics = graphics
     figure.isReady = false
     figure.isVisible = false
 

@@ -2712,12 +2712,16 @@
 		<text name="tc_flyTipping_roadsideOfferBody" text="Joku on kipannut kuorman romua tien varteen lähellä peltoa %s, yhteensä %s kappaletta. %s kunnanvaltuustossa haluaa sen raivattavan ja on tarjonnut sinulle työtä; jokainen kappale on merkitty karttaasi. Vie jokainen kappale kierrätysastiaan (rakennusvalikon Urakoitsija-välilehdeltä) ja pudota se sinne. Käänny pois, niin kunnanvaltuusto huolehtii siitä, mutta he muistavat asian." />
 		<text name="tc_protest_eventName" text="Mielenosoitus maatilan ulkopuolella" />
 		<text name="tc_protest_noticeTitle" text="Mielenosoitus maatilan lähellä huomenna" />
-		<text name="tc_protest_noticeBody" text="%s neuvostolle on kerrottu, että joukko paikallisia protestoi maatilanne lähellä olevilla teillä huomenna klo 07:00–19:00. He seisovat tiellä kylttien kanssa, joten aja hitaasti sisään ja ulos. Sille ei voi mitään: he ovat sanoneet sanansa ja menneet kotiin illalla." />
+		<text name="tc_protest_noticeBody" text="%s neuvostolle on kerrottu, että joukko paikallisia protestoi maatilanne lähellä olevilla teillä huomenna klo 07:00–19:00. He seisovat tiellä kylttien kanssa, joten aja hitaasti sisään ja ulos. He ovat sanoneet sanansa ja menneet kotiin iltaan mennessä, ellei jokin ilmassa aja heitä pois aiemmin." />
 		<text name="tc_protest_councilName" text="Joku" />
 		<text name="tc_protest_showOnMap" text="Näytä kartalla" />
 		<text name="tc_protest_mapName" text="Mielenosoitus" />
 		<text name="tc_protest_delayOut" text="Mielenosoittajat tiellä: %s:n miehistöllä kestää %d minuuttia kauemmin päästä perille" />
 		<text name="tc_protest_delayReturn" text="Mielenosoittajat tiellä: %s:n miehistöllä kestää %d minuuttia kauemmin päästä takaisin" />
+		<text name="tc_protest_dispersed" text="Mielenosoittajat haistoivat sen ja lähtevät kotiin" />
+		<text name="tc_protest_covered" text="Mielenosoittajat ovat tyytymättömiä: peitit heidät lantaan!" />
+		<text name="tc_protest_complaintTitle" text="Valituksia lannanlevityksestä" />
+		<text name="tc_protest_complaintBody" text="Olen saanut valituksia maatilasi lähellä olevilta mielenosoittajilta. He sanovat, että yksi koneistasi peitti heidät lantaan. Mitä ikinä heistä ajattelet, heillä on oikeus olla siellä, ja odotin sinulta parempaa." />
 		<text name="tc_overheads_priceLevel" text="%s suoja: %s" />
 		<text name="tc_overheads_levelSwitching" text="%s (%s suoja uusimisesta)" />
 		<text name="tc_overheads_priceFrom" text="Alkaen %s vuodessa maksetaan vuosittain tai %s kuukaudessa" />
@@ -3642,7 +3646,7 @@
 		<text name="tc_help_news_3_title" text="Hyvän työn jälkeen" />
 		<text name="tc_help_news_3" text="Tyytyväinen maanviljelijä voi tuoda miehistöllesi teetä ja pekonisämpylöitä, maksaa laskusi paikan päällä, tai työntekijä voi löytää jotain, mikä napsahtaa ja parantaa." />
 		<text name="tc_help_news_4_title" text="Mielenosoitukset" />
-		<text name="tc_help_news_4" text="Paikalliset joskus protestoivat maatilasi lähellä olevilla teillä päivän ajan. Paikallinen virkamies varoittaa sinua edellisenä iltana. Etene rauhallisesti: työmiehillä kestää kauemmin päästä työpaikoille ja takaisin, kun se on käynnissä." />
+		<text name="tc_help_news_4" text="Paikalliset joskus protestoivat maatilasi lähellä olevilla teillä päivän ajan. Paikallinen virkamies varoittaa sinua edellisenä iltana. Etene rauhallisesti: työmiehillä kestää kauemmin päästä työpaikoille ja takaisin, kun se on käynnissä. Pelaaja voi lähettää ryhmän kotiin aiemmin levittämällä lietettä tai lantaa noin 10 metrin päässä heistä: he kävelevät pois tietä pitkin. Alle 8 metristä se peittää heidät, eikä paikallinen virkamies ilahdu." />
 		<text name="tc_yardTalk_prompt" text="Juttele: %s" />
 		<text name="tc_yardTalk_optionKeepItUp" text="Jatka samaan malliin." />
 		<text name="tc_yardTalk_optionSeeYou" text="Nähdään." />

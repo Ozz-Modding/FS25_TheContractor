@@ -2712,12 +2712,16 @@
 		<text name="tc_flyTipping_roadsideOfferBody" text="Nogen har dumpet en masse skrammel på kanten ved vejen nær mark %s, %s stykker i alt. %s ved kommunen, der ønsker det ryddet og har tilbudt dig jobbet; hvert stykke er markeret på dit kort. Bær hvert stykke til en container (fra fanen Entreprenør i byggemenuen) og send det der. Smid det ned, og kommunen vil sørge for det, men de vil huske det." />
 		<text name="tc_protest_eventName" text="Protest uden for gården" />
 		<text name="tc_protest_noticeTitle" text="En protest nær gården i morgen" />
-		<text name="tc_protest_noticeBody" text="%s i kommunen har fået at vide, at en gruppe lokale vil protestere på vejene nær din gård i morgen fra kl. 07:00 til 19:00. De vil stå på vejen med skilte, så tag det roligt på vej ind og ud. Der er intet at gøre ved det: de vil have sagt deres mening og være gået hjem om aftenen." />
+		<text name="tc_protest_noticeBody" text="%s i kommunen har fået at vide, at en gruppe lokale vil protestere på vejene nær din gård i morgen fra kl. 07:00 til 19:00. De vil stå på vejen med skilte, så tag det roligt på vej ind og ud. De har sagt deres mening og er gået hjem om aftenen, medmindre noget i luften sender dem af sted før." />
 		<text name="tc_protest_councilName" text="Nogen" />
 		<text name="tc_protest_showOnMap" text="Vis på kort" />
 		<text name="tc_protest_mapName" text="Protest" />
 		<text name="tc_protest_delayOut" text="Demonstranter på vejen: Holdet i %s vil tage %d minutter længere om at komme derhen" />
 		<text name="tc_protest_delayReturn" text="Demonstranter på vejen: Holdet fra %s vil tage %d minutter længere om at komme tilbage" />
+		<text name="tc_protest_dispersed" text="Demonstranterne har fået færten af det og er på vej hjem" />
+		<text name="tc_protest_covered" text="Demonstranterne er utilfredse: du har dækket dem i møg!" />
+		<text name="tc_protest_complaintTitle" text="Klager over møgspredning" />
+		<text name="tc_protest_complaintBody" text="Jeg har fået klager fra demonstranterne nær din gård. De siger, at en af dine maskiner dækkede dem i møg. Uanset hvad du mener om dem, har de ret til at være der, og jeg havde forventet mere af dig." />
 		<text name="tc_overheads_priceLevel" text="%s dækning: %s" />
 		<text name="tc_overheads_levelSwitching" text="%s (%s dækning fra fornyelse)" />
 		<text name="tc_overheads_priceFrom" text="Fra %s om året betalt årligt, eller %s om måneden" />
@@ -3642,7 +3646,7 @@
 		<text name="tc_help_news_3_title" text="Efter et godt stykke arbejde" />
 		<text name="tc_help_news_3" text="En tilfreds landmand bringer måske te og baconboller til dit mandskab, betaler din faktura på stedet, eller en arbejder finder måske noget, der passer, og forbedrer sig." />
 		<text name="tc_help_news_4_title" text="Protester" />
-		<text name="tc_help_news_4" text="En gang imellem protesterer lokale på vejene i nærheden af din gård i en dag. Den lokale embedsmand advarer dig aftenen før. Tag det roligt: mandskab tager længere tid at komme til og fra arbejde, mens det står på." />
+		<text name="tc_help_news_4" text="En gang imellem protesterer lokale på vejene i nærheden af din gård i en dag. Den lokale embedsmand advarer dig aftenen før. Tag det roligt: mandskab tager længere tid at komme til og fra arbejde, mens det står på. En spiller kan sende en gruppe tidligt hjem ved at sprede gylle eller møg cirka 10 m fra dem: de går væk ad vejen. Under 8 m bliver de dækket af det, og den lokale embedsmand bliver ikke glad." />
 		<text name="tc_yardTalk_prompt" text="Tal med %s" />
 		<text name="tc_yardTalk_optionKeepItUp" text="Bliv ved med det gode arbejde." />
 		<text name="tc_yardTalk_optionSeeYou" text="Vi ses." />

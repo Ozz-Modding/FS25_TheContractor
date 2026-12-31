@@ -97,7 +97,7 @@ function TCCrowdSound.getGroupCircles(people)
         for _, person in ipairs(group.people) do
             radius = math.max(radius, math.sqrt((person.x - x) ^ 2 + (person.z - z) ^ 2))
         end
-        table.insert(circles, { x = x, z = z, radius = radius })
+        table.insert(circles, { x = x, z = z, radius = radius, group = key })
     end
     return circles
 end
@@ -148,8 +148,11 @@ function TCCrowdSound.getAreas()
                 entry.crowdCircles = TCCrowdSound.getGroupCircles(entry.people)
             end
             for _, circle in ipairs(entry.crowdCircles) do
-                table.insert(areas, { circle = circle, buffer = TCCrowdSound.PROTEST_BUFFER,
-                    weight = TCCrowdSound.PROTEST_WEIGHT })
+                -- 281: one that's been sent off has gone quiet.
+                if TCProtestCrowd.isStaying(entry, circle.group) then
+                    table.insert(areas, { circle = circle, buffer = TCCrowdSound.PROTEST_BUFFER,
+                        weight = TCCrowdSound.PROTEST_WEIGHT })
+                end
             end
         end
     end
