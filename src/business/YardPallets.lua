@@ -144,6 +144,7 @@ end
 function TheContractorYardPallets:register(randomEvents, inbox)
     randomEvents:registerEventType(TheContractorYardPallets.EVENT_TYPE, {
         l10nKey = "tc_yardPallets_eventName",
+        jobTypes = { TheContractorYardPallets.JOB_TYPE },
         cooldownPeriods = TheContractorYardPallets.COOLDOWN_PERIODS,
         triggerHours = TheContractorYardPallets.TRIGGER_HOURS,
         ratePerPeriod = function(farmId)

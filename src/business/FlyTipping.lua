@@ -179,6 +179,7 @@ function TheContractorFlyTipping:register(randomEvents, inbox)
     self.randomEvents = randomEvents
     randomEvents:registerEventType(TheContractorFlyTipping.EVENT_TYPE, {
         l10nKey = "tc_flyTipping_eventName",
+        jobTypes = { TheContractorFlyTipping.JOB_TYPE, TheContractorFlyTipping.ROADSIDE_JOB_TYPE },
         cooldownPeriods = TheContractorFlyTipping.COOLDOWN_PERIODS,
         ratePerPeriod = function(farmId)
             return TheContractorFlyTipping.RATE_PER_PERIOD
@@ -250,7 +251,8 @@ end
 
 -- canTrigger (068): the incident's starting data, or nil. ROADSIDE_SHARE
 -- of the time a verge, else a field, falling back to the other (148). The
--- console's choice has no fallback. random is for the tests.
+-- console's choice has no fallback. 282: never a site whose job the company's
+-- turned off (both off is only ever the console). random is for the tests.
 function TheContractorFlyTipping:pick(farmId, random)
     if not TCDebris.hasRandomProps() then
         return nil
@@ -263,6 +265,11 @@ function TheContractorFlyTipping:pick(farmId, random)
     local order = { first }
     if self.consoleSite == nil then
         table.insert(order, first == SITES.road and SITES.field or SITES.road)
+    end
+    local wantsField = TheContractorJobGeneration.isTypeWanted(farmId, TheContractorFlyTipping.JOB_TYPE)
+    local wantsRoad = TheContractorJobGeneration.isTypeWanted(farmId, TheContractorFlyTipping.ROADSIDE_JOB_TYPE)
+    if self.consoleSite == nil and wantsField ~= wantsRoad then
+        order = { wantsRoad and SITES.road or SITES.field }
     end
     for _, site in ipairs(order) do
         local data

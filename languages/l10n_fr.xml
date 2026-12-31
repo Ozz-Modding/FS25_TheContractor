@@ -328,6 +328,11 @@
 		<text name="tc_actions_createButton" text="Créer une entreprise" />
 		<text name="tc_actions_createCompanyPrompt" text="Nommez votre nouvelle entreprise de travaux publics (coût : %s) :" />
 		<text name="tc_actions_defaultCompanyName" text="Entreprise de travaux publics sans titre" />
+		<text name="tc_configure_button" text="Configurer l'entreprise" />
+		<text name="tc_configure_nameLabel" text="Nom de l'entreprise" />
+		<text name="tc_configure_heading" text="Types de travaux : %d sur %d" />
+		<text name="tc_configure_selectAll" text="Tout sélectionner" />
+		<text name="tc_configure_hint" text="Décochez les travaux dont vous ne voulez pas. Vous ne recevrez plus de nouvelles offres, mais les offres et travaux en cours restent." />
 		<text name="tc_actions_cannotAfford" text="Vous n'avez pas les moyens de créer une entreprise pour le moment." />
 		<text name="tc_createCompany_styleHint" text="Pour le personnel, les agriculteurs et tous les autres. Vous pourrez le changer plus tard dans les paramètres du jeu." />
 		<text name="tc_nameReroll_title" text="Nouveaux noms" />
@@ -3172,6 +3177,8 @@
 		<text name="tc_help_offers_4" text="Certaines offres concernent des récoltes non encore prêtes. Elles indiquent la date de début des travaux et ne peuvent être réservées avant cette date." />
 		<text name="tc_help_offers_5_title" text="Messages" />
 		<text name="tc_help_offers_5" text="Les messages vous demandent une information : renouvellement d'assurance, demande de congés, révision de salaire, réclamation. Chaque message possède ses propres boutons. La plupart ont une date limite de réponse ; ne pas répondre à un message entraîne des conséquences spécifiques, expliquées dans le message." />
+		<text name="tc_help_offers_6_title" text="Choisir vos travaux" />
+		<text name="tc_help_offers_6" text="Certains travaux ne vous intéressent pas ? Dans l’onglet « Aperçu », choisissez « Configurer l'entreprise » et décochez-les : aucune nouvelle offre n'arrivera, mais celles que vous avez déjà restent. Vous recevez toujours ce que vous demandez vous-même, comme les réponses à une annonce de balles. Vous pouvez aussi y renommer l'entreprise." />
 		<text name="tc_help_pricing_title" text="Prix et devis" />
 		<text name="tc_help_pricing_1" text="Chaque offre arrive avec le prix du marché, ce que le travail vaut habituellement, mais c'est vous qui proposez le prix : choisissez Devis et fixez-le, de 15 % sous le prix du marché à 30 % au-dessus, et le client répond une seule fois : oui, ou il va voir ailleurs. Le prix du marché lui paraît toujours juste. Une réparation se chiffre par devis une fois inspectée. Les travaux communaux, les services rendus, les travaux de cour, les ravitaillements et les inspections ont un prix fixe, à accepter ou refuser." />
 		<text name="tc_help_pricing_2_title" text="Comment ils le voient" />

@@ -80,6 +80,7 @@ end
 function TheContractorFarmerFavours:register(randomEvents)
     randomEvents:registerEventType(TheContractorFarmerFavours.EVENT_TYPE, {
         l10nKey = "tc_favour_eventName",
+        jobTypes = { TheContractorFarmerFavours.JOB_TYPE },
         cooldownPeriods = TheContractorFarmerFavours.COOLDOWN_PERIODS,
         triggerHours = TheContractorFarmerFavours.TRIGGER_HOURS,
         ratePerPeriod = function(farmId)

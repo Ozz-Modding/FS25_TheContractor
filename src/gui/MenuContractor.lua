@@ -298,6 +298,14 @@ function MenuContractor:initialize()
     -- Opens the advertising purchase dialog (027), where level and duration
     -- are picked. Always enabled once a company exists: the dialog itself
     -- explains why a given choice can't be bought (tier lock, funds).
+    -- 282.
+    self.btnConfigureCompany = {
+        inputAction = InputAction.MENU_EXTRA_1,
+        text = g_i18n:getText("tc_configure_button"),
+        callback = function()
+            self:onClickConfigureCompany()
+        end
+    }
     self.btnBuyAdvertising = {
         inputAction = InputAction.MENU_ACTIVATE,
         text = g_i18n:getText("tc_advertising_buyButton"),
@@ -374,7 +382,7 @@ function MenuContractor:initialize()
     -- Once a company exists, the Create Company button is replaced by the
     -- Buy Advertising button.
     self.menuButtonInfoOverviewWithCompany = { self.btnBack, self.btnNextPage, self.btnPrevPage,
-        self.btnBuyAdvertising }
+        self.btnBuyAdvertising, self.btnConfigureCompany }
 
     -- 214: a quoted job (field work, a repair contract) is only ever
     -- quoted for, in the Quote dialog: Quote takes Accept's place.
@@ -10412,6 +10420,13 @@ function MenuContractor:onClickCreateCompany()
         target:refreshCompanyState()
         target:setMenuButtonInfoDirty()
     end, self)
+end
+
+-- 282: its name and the job types it takes. The menu catches up by itself.
+function MenuContractor:onClickConfigureCompany()
+    if self:hasCompany() then
+        TCConfigureCompanyDialog.show(g_currentMission:getFarmId())
+    end
 end
 
 -- 245: a company from another save. The import redraws the menu itself.

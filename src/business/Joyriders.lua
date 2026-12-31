@@ -87,14 +87,16 @@ function TheContractorJoyriders.isGrassField(field)
         TheContractorJobGeneration.isVanillaGrass(fieldState.fruitTypeIndex)
 end
 
--- The fields joyriders could tear up for this farm's event.
+-- The fields joyriders could tear up for this farm's event. 282: only its own
+-- if it doesn't take plow jobs, as a customer's would be one.
 function TheContractorJoyriders:getEligibleFields(farmId)
     local result = {}
     local jobs = g_currentMission.TheContractor.Jobs
+    local wantsPlowing = TheContractorJobGeneration.isTypeWanted(farmId, "plow")
     for _, field in ipairs(g_fieldManager:getFields()) do
         local fieldId = field:getId()
         local owner = field:getOwner()
-        if fieldId ~= nil and (owner == FarmlandManager.NO_OWNER_FARM_ID or owner == farmId) and
+        if fieldId ~= nil and ((owner == FarmlandManager.NO_OWNER_FARM_ID and wantsPlowing) or owner == farmId) and
             TheContractorJoyriders.isGrassField(field) and not jobs:isFieldProtected(fieldId) then
             table.insert(result, field)
         end
@@ -163,7 +165,7 @@ end
 -- crop, so the plan becomes grass (as vanilla plans meadows) - put back if
 -- grass can't be sown now and there's no job. random is for the tests.
 function TheContractorJoyriders:onJobCompleted(job, random)
-    if not job.followOnSow then
+    if not job.followOnSow or not TheContractorJobGeneration.isTypeWanted(job.farmId, "sow") then
         return nil
     end
     random = random or math.random

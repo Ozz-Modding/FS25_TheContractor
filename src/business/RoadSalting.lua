@@ -204,7 +204,7 @@ end
 -- (or print), and whether it went out.
 function RS:makeOffer(random)
     local tc = g_currentMission.TheContractor
-    if #TheContractorRoadsideVerges.getCompanies() == 0 then
+    if #TheContractorRoadsideVerges.getCompanies(RS.JOB_TYPE) == 0 then
         return "Road salting: no company to offer it to", false
     end
     local found, reason = self:findRoute(random)

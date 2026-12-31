@@ -14,7 +14,8 @@ local function setup()
     world:load("src/util/TCHedges.lua")
     world:load("src/business/RoadsideVerges.lua")
     TheContractorInbox = { getCustomerNamedArgs = function(message) return message.args end }
-    TheContractorJobGeneration = { isGrass = function(index) return index == GRASS end }
+    TheContractorJobGeneration = { isGrass = function(index) return index == GRASS end,
+        isTypeWanted = function() return true end }
     TheContractorJob = { STATE = { OFFERED = "offered", ACCEPTED = "accepted" } }
     -- The fieldWorkDone setting at its default.
     TCJobProgress = { getSuccessFactor = function() return 0.98 end }

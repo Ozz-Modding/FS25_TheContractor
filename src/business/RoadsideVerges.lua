@@ -1290,13 +1290,14 @@ function RV.getSpot(job)
     return RV.getSpotFor(job.verge, x, z)
 end
 
--- The companies an offer goes to.
-function RV.getCompanies()
+-- The companies an offer of jobType goes to: those that want it (282).
+function RV.getCompanies(jobType)
     local company = g_currentMission.TheContractor.Company
     local farmIds = {}
     for _, farm in ipairs(g_farmManager:getFarms()) do
         local farmId = farm.farmId
-        if farmId ~= FarmManager.SPECTATOR_FARM_ID and company:hasCompany(farmId) then
+        if farmId ~= FarmManager.SPECTATOR_FARM_ID and company:hasCompany(farmId) and
+                TheContractorJobGeneration.isTypeWanted(farmId, jobType) then
             table.insert(farmIds, farmId)
         end
     end
@@ -1351,8 +1352,8 @@ function RV:findVerge(random)
     return nil, string.format("no %d m of verge within %d m of a point", RV.MIN_TOTAL, RV.AREA_RADIUS)
 end
 
--- Server: a council offer of road work, a copy to every company (222's
--- verges, 278's salting): { jobType, messageKind, titleKey, bodyKey (its
+-- Server: a council offer of road work, a copy to every company that wants it
+-- (222's verges, 278's salting): { jobType, messageKind, titleKey, bodyKey (its
 -- args the field, the road's length and the price), field, price,
 -- deadlineDay, metres, sections }. Returns its offerId and the
 -- "farmId:jobId"s.
@@ -1362,7 +1363,7 @@ function RV:postOffer(offer)
     self.nextOfferId = self.nextOfferId + 1
     local verge = { offerId = offerId, metres = offer.metres, sections = offer.sections }
     local jobIds = {}
-    for i, farmId in ipairs(RV.getCompanies()) do
+    for i, farmId in ipairs(RV.getCompanies(offer.jobType)) do
         local job = tc.Jobs:createJob(farmId, offer.jobType, offer.field:getId(), 1,
             TCCalendar.getPeriodFromDay(offer.deadlineDay), TCCalendar.getDayInPeriodFromDay(offer.deadlineDay),
             offer.price, true, nil, offer.deadlineDay, false, nil, nil, nil, nil,
@@ -1382,7 +1383,7 @@ end
 -- (or print), and whether it went out.
 function RV:makeOffer(random)
     local tc = g_currentMission.TheContractor
-    local farmIds = RV.getCompanies()
+    local farmIds = RV.getCompanies(RV.JOB_TYPE)
     if #farmIds == 0 then
         return "Verge cutting: no company to offer it to", false
     end

@@ -8,6 +8,8 @@
 --       canTrigger = function(farmId) ... end,     -- -> the incident's starting data, or nil
 --       cooldownPeriods = 12,                      -- no repeat on this farm for this many months
 --       peril = "theft",                           -- optional: what insurance must cover (070)
+--       jobTypes = { "yardHaul" },                 -- optional: the job types it offers (282): not rolled
+--                                                  -- for a company that has turned them all off
 --       stages = {
 --           { key = "stolen", run = function(incident) ... end },
 --           { key = "policeReport", delayPeriods = { 0.1, 0.35 }, run = function(incident) ... end },
@@ -144,6 +146,14 @@ function TheContractorRandomEvents:registerEventType(key, definition)
     self.eventTypes[key] = definition
 end
 
+-- 282: whether the farm's company wants any of the job types the event
+-- offers (jobTypes), or the event offers none it can turn off. Asked by the
+-- rolls, never by the console's trigger.
+function TheContractorRandomEvents.isWanted(definition, farmId)
+    return definition.jobTypes == nil or
+        #TheContractorJobGeneration.getWantedTypes(farmId, definition.jobTypes) > 0
+end
+
 function TheContractorRandomEvents:getEventType(key)
     return self.eventTypes[key]
 end
@@ -276,7 +286,8 @@ function TheContractorRandomEvents:rollNewEvents()
             local definition = self.eventTypes[key]
             -- 107: one after bad weather is rolled as the weather clears.
             if self:getCooldownLeft(farmId, key) == 0 and not self:hasPendingTrigger(farmId, key) and
-                    not TheContractorRandomEvents.isStormEvent(definition) then
+                    not TheContractorRandomEvents.isStormEvent(definition) and
+                    TheContractorRandomEvents.isWanted(definition, farmId) then
                 local rate = definition.ratePerPeriod ~= nil and definition.ratePerPeriod(farmId) or 0
                 local chance = TheContractorRandomEvents.getDailyChance(rate, multiplier, daysPerPeriod)
                 if chance > 0 and math.random() < chance then
@@ -329,7 +340,8 @@ end
 
 -- Triggers every pending event whose hour has come (or gone: an hour
 -- skipped, or a day change in between). One whose farm no longer has a
--- company, whose type has gone, or with the setting now Off is dropped.
+-- company, whose type has gone, whose jobs its company has turned off (282), or
+-- with the setting now Off is dropped.
 function TheContractorRandomEvents:firePendingTriggers()
     if #self.pendingTriggers == 0 then
         return
@@ -349,7 +361,9 @@ function TheContractorRandomEvents:firePendingTriggers()
     self.pendingTriggers = waiting
 
     for _, pending in ipairs(due) do
-        if companyNames[pending.farmId] ~= nil and self.eventTypes[pending.eventType] ~= nil and not isOff then
+        local definition = self.eventTypes[pending.eventType]
+        if companyNames[pending.farmId] ~= nil and definition ~= nil and not isOff and
+                TheContractorRandomEvents.isWanted(definition, pending.farmId) then
             local incident = self:triggerEvent(pending.farmId, pending.eventType)
             TCLog.info("TheContractor: farm %d random event '%s' due at %02d:00 triggered%s", pending.farmId,
                 pending.eventType, pending.hour, incident == nil and ", but nothing to act on" or "")
@@ -421,7 +435,8 @@ function TheContractorRandomEvents:onBadWeatherEnded(random)
         for _, key in ipairs(self.eventTypeOrder) do
             local definition = self.eventTypes[key]
             if TheContractorRandomEvents.isStormEvent(definition) and self:getCooldownLeft(farmId, key) == 0 and
-                    not self:hasPendingTrigger(farmId, key) then
+                    not self:hasPendingTrigger(farmId, key) and
+                    TheContractorRandomEvents.isWanted(definition, farmId) then
                 local chance = definition.chancePerStorm * multiplier
                 if chance > 0 and random() < chance then
                     local day, foundHour = TheContractorRandomEvents.getStormFoundAt(today, hour,

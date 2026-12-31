@@ -328,6 +328,11 @@
 		<text name="tc_actions_createButton" text="Unternehmen gründen" />
 		<text name="tc_actions_createCompanyPrompt" text="Name des neuen Lohnunternehmens (Gründungskosten: %s):" />
 		<text name="tc_actions_defaultCompanyName" text="Lohnunternehmen ohne Namen" />
+		<text name="tc_configure_button" text="Unternehmen anpassen" />
+		<text name="tc_configure_nameLabel" text="Name des Unternehmens" />
+		<text name="tc_configure_heading" text="Auftragsarten: %d von %d" />
+		<text name="tc_configure_selectAll" text="Alle auswählen" />
+		<text name="tc_configure_hint" text="Wähle Aufträge ab, die du nicht möchtest. Dafür kommen keine neuen Angebote mehr. Bestehende Angebote und Aufträge bleiben." />
 		<text name="tc_actions_cannotAfford" text="Für die Unternehmensgründung fehlt dir das Geld." />
 		<text name="tc_createCompany_styleHint" text="Für Personal, Landwirte und alle anderen. Du kannst ihn später in den Spieleinstellungen ändern." />
 		<text name="tc_nameReroll_title" text="Namen neu auswürfeln" />
@@ -3172,6 +3177,8 @@
 		<text name="tc_help_offers_4" text="Einige Arbeiten, etwa Ernten, können erst später beginnen. Das Angebot nennt den frühesten Starttag. Vorher ist keine Zuteilung möglich." />
 		<text name="tc_help_offers_5_title" text="Nachrichten" />
 		<text name="tc_help_offers_5" text="Nachrichten betreffen etwa Versicherungsverlängerungen, Urlaub, Gehalt oder Schäden. Jede hat eigene Schaltflächen. Meist gilt eine Antwortfrist. Die Nachricht erklärt die Folgen, falls du sie verstreichen lässt." />
+		<text name="tc_help_offers_6_title" text="Arbeit auswählen" />
+		<text name="tc_help_offers_6" text="Du möchtest bestimmte Arbeiten nicht? Wähle sie unter „Übersicht“ mit „Unternehmen anpassen“ ab. Dafür kommen keine neuen Angebote mehr, bestehende bleiben. Was du selbst anstößt, etwa Antworten auf eine Ballenanzeige, bekommst du weiterhin. Dort kannst du das Unternehmen auch umbenennen." />
 		<text name="tc_help_pricing_title" text="Preise und Angebote" />
 		<text name="tc_help_pricing_1" text="Jedes Angebot kommt mit dem Marktpreis, also dem, was die Arbeit normalerweise wert ist, aber den Preis bieten Sie an: Wählen Sie Angebot und nennen Sie ihn, von 15 % unter dem Marktpreis bis 30 % darüber, und der Kunde antwortet einmal: ja, oder er geht woanders hin. Der Marktpreis selbst wirkt auf ihn immer fair. Für eine Reparatur geben Sie nach der Untersuchung ein Angebot ab. Gemeindearbeiten, Gefälligkeiten, Hofaufträge, Betankungen und Prüfungen haben einen festen Preis, den Sie annehmen oder ablehnen." />
 		<text name="tc_help_pricing_2_title" text="Wie sie es sehen" />

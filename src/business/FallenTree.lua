@@ -205,6 +205,7 @@ function TheContractorFallenTree:register(randomEvents, inbox)
 
     randomEvents:registerEventType(TheContractorFallenTree.EVENT_TYPE, {
         l10nKey = "tc_fallenTree_eventName",
+        jobTypes = { TheContractorFallenTree.JOB_TYPE },
         chancePerStorm = TheContractorFallenTree.CHANCE_PER_STORM,
         triggerHours = TheContractorFallenTree.TRIGGER_HOURS,
         canTrigger = function(farmId)

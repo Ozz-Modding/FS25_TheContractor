@@ -328,6 +328,11 @@
 		<text name="tc_actions_createButton" text="Bedrijf oprichten" />
 		<text name="tc_actions_createCompanyPrompt" text="Geef je nieuwe aannemersbedrijf een naam (kosten: %s):" />
 		<text name="tc_actions_defaultCompanyName" text="Naamloos Aannemersbedrijf" />
+		<text name="tc_configure_button" text="Bedrijf instellen" />
+		<text name="tc_configure_nameLabel" text="Bedrijfsnaam" />
+		<text name="tc_configure_heading" text="Soorten werk: %d van %d" />
+		<text name="tc_configure_selectAll" text="Alles selecteren" />
+		<text name="tc_configure_hint" text="Vink het werk uit dat je niet wilt. Je krijgt er geen nieuwe aanbiedingen voor, maar aanbiedingen en klussen die je al hebt blijven." />
 		<text name="tc_actions_cannotAfford" text="Je kunt het je momenteel niet veroorloven om een bedrijf te starten." />
 		<text name="tc_createCompany_styleHint" text="Voor personeel, boeren en alle anderen. Je kunt dit later wijzigen in de instellingen van het spel." />
 		<text name="tc_nameReroll_title" text="Nieuwe namen" />
@@ -3172,6 +3177,8 @@
 		<text name="tc_help_offers_4" text="Sommige aanbiedingen zijn voor gewassen die nog niet klaar zijn, zoals een oogst. Ze geven de startdatum van het werk aan en kunnen niet eerder worden toegewezen." />
 		<text name="tc_help_offers_5_title" text="Berichten" />
 		<text name="tc_help_offers_5" text="Berichten vragen je iets: een verzekeringsverlenging, een vakantieaanvraag, een loonherziening, een claim. Elk bericht heeft zijn eigen knoppen. De meeste berichten hebben een uiterste antwoorddatum; het niet beantwoorden van een bericht heeft gevolgen, die in het bericht worden uitgelegd." />
+		<text name="tc_help_offers_6_title" text="Je werk kiezen" />
+		<text name="tc_help_offers_6" text="Wil je bepaald werk niet? Kies 'Bedrijf instellen' op het tabblad 'Overzicht' en vink het uit: er komen geen nieuwe aanbiedingen voor, maar wat je al hebt blijft. Waar je zelf om vraagt, zoals reacties op een balenadvertentie, krijg je nog steeds. Je kunt het bedrijf daar ook een andere naam geven." />
 		<text name="tc_help_pricing_title" text="Prijzen en offertes" />
 		<text name="tc_help_pricing_1" text="Elk aanbod komt met de marktprijs, wat het werk normaal waard is, maar de prijs biedt u zelf: kies Offerte en noem hem, van 15% onder de marktprijs tot 30% erboven, en de klant antwoordt één keer: ja, of ze gaan ergens anders heen. De marktprijs zelf lijkt hun altijd redelijk. Voor een reparatie geeft u na de inspectie een offerte. Werk voor de gemeente, gunsten, erfklussen, tankbeurten en keuringen hebben een vaste prijs, die u accepteert of afwijst." />
 		<text name="tc_help_pricing_2_title" text="Hoe zij het zien" />

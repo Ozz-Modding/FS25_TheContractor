@@ -927,15 +927,28 @@ function TheContractorRepairContracts:stopListening()
     end
 end
 
+-- 282: whether the farm's company wants jobs of this KIND.
+function TheContractorRepairContracts.isKindWanted(farmId, kind)
+    return TheContractorJobGeneration.isTypeWanted(farmId, TheContractorRepairContracts.JOB_TYPES[kind])
+end
+
 -- "repair", "maintenance" or PARTS_KIND (only with hasParts), by
--- KIND_WEIGHTS.
-function TheContractorRepairContracts.pickKind(random, hasParts)
+-- KIND_WEIGHTS. 282: a farm's company can want only one of the two job types
+-- (PARTS_KIND is a service).
+function TheContractorRepairContracts.pickKind(random, hasParts, farmId)
     local weights = TheContractorRepairContracts.KIND_WEIGHTS
+    local KIND = TCADSRepairContracts.KIND
+    local wantsRepair = TheContractorRepairContracts.isKindWanted(farmId, KIND.REPAIR)
+    local wantsService = TheContractorRepairContracts.isKindWanted(farmId, KIND.MAINTENANCE)
+    if wantsRepair and not wantsService then
+        return KIND.REPAIR
+    end
+    local repair = (wantsRepair or not wantsService) and weights.repair or 0
     local parts = hasParts and weights.parts or 0
-    local roll = random() * (weights.repair + weights.maintenance + parts)
-    if roll < weights.repair then
+    local roll = random() * (repair + weights.maintenance + parts)
+    if roll < repair then
         return TCADSRepairContracts.KIND.REPAIR
-    elseif roll < weights.repair + weights.maintenance then
+    elseif roll < repair + weights.maintenance then
         return TCADSRepairContracts.KIND.MAINTENANCE
     end
     return TheContractorRepairContracts.PARTS_KIND
@@ -1023,7 +1036,8 @@ function TheContractorRepairContracts:queueArrival(farmId, zone, kind, severity)
     if model == nil then
         return nil
     end
-    kind = kind or TheContractorRepairContracts.pickKind(math.random, TheContractorRepairContracts.canServiceParts())
+    kind = kind or TheContractorRepairContracts.pickKind(math.random, TheContractorRepairContracts.canServiceParts(),
+        farmId)
     local isParts = kind == TheContractorRepairContracts.PARTS_KIND
     local entry = {
         farmId = farmId,
@@ -1190,6 +1204,10 @@ function TheContractorRepairContracts.isArrivalHour(hour)
 end
 
 function TheContractorRepairContracts:rollArrivals(farmId)
+    if not TheContractorRepairContracts.isKindWanted(farmId, TCADSRepairContracts.KIND.REPAIR) and
+            not TheContractorRepairContracts.isKindWanted(farmId, TCADSRepairContracts.KIND.MAINTENANCE) then
+        return
+    end
     local chance = TheContractorRepairContracts.getHourlyChance(TheContractorRepairContracts.ARRIVAL_CHANCE *
         self:getArrivalFactor(farmId))
     for _, zone in ipairs(TheContractorRepairContracts.getZones(farmId)) do

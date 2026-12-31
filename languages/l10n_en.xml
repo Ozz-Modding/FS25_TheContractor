@@ -328,6 +328,11 @@
 		<text name="tc_actions_createButton" text="Create Company"/>
 		<text name="tc_actions_createCompanyPrompt" text="Name your new contracting company (cost: %s):"/>
 		<text name="tc_actions_defaultCompanyName" text="Untitled Contracting Co."/>
+		<text name="tc_configure_button" text="Configure Company"/>
+		<text name="tc_configure_nameLabel" text="Company name"/>
+		<text name="tc_configure_heading" text="Job types: %d of %d"/>
+		<text name="tc_configure_selectAll" text="Select all"/>
+		<text name="tc_configure_hint" text="Untick the jobs you don't want. You won't get new offers for them, but offers and jobs you already have stay."/>
 		<text name="tc_actions_cannotAfford" text="You can't afford to start a company right now."/>
 		<text name="tc_createCompany_styleHint" text="For staff, farmers and everyone else. You can change it later in the game's settings."/>
 		<text name="tc_nameReroll_title" text="Re-roll names"/>
@@ -3182,6 +3187,8 @@
 		<text name="tc_help_offers_4" text="Some offers are for crops that aren't ready yet, such as a harvest. They show the day the work can start, and can't be allocated before then."/>
 		<text name="tc_help_offers_5_title" text="Messages"/>
 		<text name="tc_help_offers_5" text="Messages ask you something: an insurance renewal, a holiday request, a pay review, a claim. Each has its own buttons. Most have a reply-by date; leaving one unanswered has a result of its own, which the message explains."/>
+		<text name="tc_help_offers_6_title" text="Choosing your work"/>
+		<text name="tc_help_offers_6" text="Don't want some kinds of work? Choose Configure Company on the Overview tab and untick them: no new offers for them come in, though those you already have stay. You still get what you ask for yourself, such as answers to a bale advert. You can rename the company there too."/>
 		<text name="tc_help_pricing_title" text="Pricing and quotes"/>
 		<text name="tc_help_pricing_1" text="Every offer comes with the market rate, what the work's normally worth, but the price is yours to offer: choose Quote and name it, from 15% under the market rate to 30% over, and the customer answers once: yes, or they go elsewhere. The market rate itself always looks fair to them. A repair is quoted for once it's inspected. Council work, favours, yard jobs, refuels and inspections have a fixed price, to accept or decline."/>
 		<text name="tc_help_pricing_2_title" text="How they see it"/>

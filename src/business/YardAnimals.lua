@@ -116,6 +116,7 @@ end
 function TheContractorYardAnimals:register(randomEvents, inbox)
     randomEvents:registerEventType(TheContractorYardAnimals.EVENT_TYPE, {
         l10nKey = "tc_yardAnimals_eventName",
+        jobTypes = { TheContractorYardAnimals.JOB_TYPE },
         cooldownPeriods = 0,
         triggerHours = TheContractorYardAnimals.TRIGGER_HOURS,
         ratePerPeriod = function()

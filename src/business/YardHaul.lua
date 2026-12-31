@@ -128,6 +128,7 @@ end
 function TheContractorYardHaul:register(randomEvents, inbox)
     randomEvents:registerEventType(TheContractorYardHaul.EVENT_TYPE, {
         l10nKey = "tc_yardHaul_eventName",
+        jobTypes = { TheContractorYardHaul.JOB_TYPE },
         cooldownPeriods = TheContractorYardHaul.COOLDOWN_PERIODS,
         triggerHours = TheContractorYardHaul.TRIGGER_HOURS,
         ratePerPeriod = function(farmId)

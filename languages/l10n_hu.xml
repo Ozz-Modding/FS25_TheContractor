@@ -328,6 +328,11 @@
 		<text name="tc_actions_createButton" text="Cég létrehozása" />
 		<text name="tc_actions_createCompanyPrompt" text="Nevezd meg az új vállalkozó cégedet (költség: %s):" />
 		<text name="tc_actions_defaultCompanyName" text="Névtelen Vállalkozó Kft." />
+		<text name="tc_configure_button" text="Cég beállítása" />
+		<text name="tc_configure_nameLabel" text="Cég neve" />
+		<text name="tc_configure_heading" text="Munkatípusok: %d / %d" />
+		<text name="tc_configure_selectAll" text="Összes kijelölése" />
+		<text name="tc_configure_hint" text="Vedd ki a pipát a nem kívánt munkák mellől. Ezekre nem kapsz új ajánlatot, de a meglévő ajánlatok és munkák megmaradnak." />
 		<text name="tc_actions_cannotAfford" text="Jelenleg nem engedheted meg magadnak, hogy céget alapíts." />
 		<text name="tc_createCompany_styleHint" text="A személyzetnek, a gazdálkodóknak és mindenki másnak. Később a játék beállításaiban módosíthatod." />
 		<text name="tc_nameReroll_title" text="Új nevek" />
@@ -3172,6 +3177,8 @@
 		<text name="tc_help_offers_4" text="Néhány ajánlat olyan terményre vonatkozik, amely még nem kész, például aratásra. Megjeleníti a munka megkezdésének napját, és addig nem lehet kiosztani." />
 		<text name="tc_help_offers_5_title" text="Üzenetek" />
 		<text name="tc_help_offers_5" text="Az üzenetek kérdeznek valamit: biztosítás megújítása, szabadságkérés, fizetésfelülvizsgálat, kárigény. Mindegyiknek megvannak a saját gombjai. A legtöbbnek van válaszadási határideje; ha egyet megválaszolatlanul hagysz, annak saját eredménye van, amelyet az üzenet elmagyaráz." />
+		<text name="tc_help_offers_6_title" text="Munkák kiválasztása" />
+		<text name="tc_help_offers_6" text="Van olyan munka, amit nem szeretnél? Az Áttekintés lapon válaszd a Cég beállítása lehetőséget, és vedd ki mellőle a pipát: új ajánlat nem érkezik rá, de a meglévők megmaradnak. Amit te magad kérsz, például a bálahirdetésre érkező válaszokat, továbbra is megkapod. A céget is itt nevezheted át." />
 		<text name="tc_help_pricing_title" text="Árak és árajánlatok" />
 		<text name="tc_help_pricing_1" text="Minden ajánlat a piaci árral érkezik, vagyis azzal, amennyit a munka általában ér, de az árat te ajánlod: válaszd az Árajánlatot, és add meg, a piaci ár alatt 15%-kal és felette 30%-kal között, az ügyfél pedig egyszer válaszol: igen, vagy máshoz megy. Maga a piaci ár mindig korrektnek tűnik neki. A javításra átvizsgálás után adsz árajánlatot. Az önkormányzati munkák, szívességek, udvari munkák, tankolások és átvizsgálások ára rögzített: elfogadod vagy elutasítod." />
 		<text name="tc_help_pricing_2_title" text="Hogyan látják" />

@@ -63,7 +63,8 @@ local function setup()
     world.aiJobs = { a = aiJob("a"), b = aiJob("b") }
 
     local tc = {
-        Company = make("TheContractorCompany", { companyNames = { [1] = "Old Co", [2] = "Other Co" } }),
+        Company = make("TheContractorCompany", { companyNames = { [1] = "Old Co", [2] = "Other Co" },
+            refusedJobTypes = { [1] = { plow = true }, [2] = { mow = true } } }),
         Reputation = make("TheContractorReputation", { scores = { [1] = 40, [2] = 10 } }),
         Advertising = make("TheContractorAdvertising", {
             campaigns = { [1] = { localNewspaper = 20 }, [2] = { localNewspaper = 30 } },
@@ -232,6 +233,8 @@ test("the deleted farm's state goes and the other farm's stays", function()
 
     assertEquals(tc.Company.companyNames[1], nil, "company")
     assertEquals(tc.Company.companyNames[2], "Other Co", "other company")
+    assertEquals(tc.Company.refusedJobTypes[1], nil, "refused job types")
+    assertTrue(tc.Company.refusedJobTypes[2].mow, "other's refused job types")
     assertEquals(tc.Reputation.scores[1], nil, "reputation")
     assertEquals(tc.Reputation.scores[2], 10, "other reputation")
     assertEquals(tc.Advertising.campaigns[1], nil, "advert")

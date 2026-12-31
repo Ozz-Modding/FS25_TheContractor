@@ -328,6 +328,11 @@
 		<text name="tc_actions_createButton" text="Vytvořit společnost" />
 		<text name="tc_actions_createCompanyPrompt" text="Pojmenujte svou novou smluvní společnost (cena: %s):" />
 		<text name="tc_actions_defaultCompanyName" text="Smluvní společnost bez názvu" />
+		<text name="tc_configure_button" text="Nastavit společnost" />
+		<text name="tc_configure_nameLabel" text="Název společnosti" />
+		<text name="tc_configure_heading" text="Druhy prací: %d z %d" />
+		<text name="tc_configure_selectAll" text="Vybrat vše" />
+		<text name="tc_configure_hint" text="Zrušte zaškrtnutí prací, o které nemáte zájem. Nové nabídky na ně už nepřijdou, ale nabídky a práce, které už máte, zůstanou." />
 		<text name="tc_actions_cannotAfford" text="V tuto chvíli si nemůžete dovolit založit společnost." />
 		<text name="tc_createCompany_styleHint" text="Pro zaměstnance, farmáře i všechny ostatní. Později ho můžete změnit v nastavení hry." />
 		<text name="tc_nameReroll_title" text="Nová jména" />
@@ -3172,6 +3177,8 @@
 		<text name="tc_help_offers_4" text="Některé nabídky se týkají plodin, které ještě nejsou připravené, například sklizně. Ukazují den, kdy může práce začít, a nelze je přidělit dříve." />
 		<text name="tc_help_offers_5_title" text="Zprávy" />
 		<text name="tc_help_offers_5" text="Zprávy se vás na něco ptají: na obnovení pojištění, žádost o dovolenou, kontrolu platu, reklamaci. Každá z nich má svá vlastní tlačítka. Většina z nich má datum odpovědi; ponechání nezodpovězené má svůj vlastní výsledek, který zpráva vysvětluje." />
+		<text name="tc_help_offers_6_title" text="Výběr práce" />
+		<text name="tc_help_offers_6" text="Nechcete některé druhy prací? Na kartě Přehled zvolte Nastavit společnost a zrušte jejich zaškrtnutí: nové nabídky na ně už nepřijdou, ale ty, které už máte, zůstanou. To, o co si sami řeknete, například odpovědi na inzerát na balíky, dostanete i nadále. Můžete tam společnost také přejmenovat." />
 		<text name="tc_help_pricing_title" text="Ceny a nabídky" />
 		<text name="tc_help_pricing_1" text="Každá nabídka přichází s tržní cenou, tedy s tím, kolik práce obvykle stojí, ale cenu nabízíte vy: zvolte Nacenit a určete ji, od 15 % pod tržní cenou do 30 % nad ní, a zákazník odpoví jednou: ano, nebo jde jinam. Samotná tržní cena mu vždy připadá férová. Opravu naceníte po prohlídce. Práce pro obec, laskavosti, práce na dvoře, dotankování a prohlídky mají pevnou cenu, kterou přijmete nebo odmítnete." />
 		<text name="tc_help_pricing_2_title" text="Jak to vidí" />

@@ -109,6 +109,7 @@ end
 function TheContractorEmergencyRefuel:register(randomEvents, inbox)
     randomEvents:registerEventType(TheContractorEmergencyRefuel.EVENT_TYPE, {
         l10nKey = "tc_refuel_eventName",
+        jobTypes = { TheContractorEmergencyRefuel.JOB_TYPE },
         cooldownPeriods = TheContractorEmergencyRefuel.COOLDOWN_PERIODS,
         triggerHours = TheContractorEmergencyRefuel.TRIGGER_HOURS,
         ratePerPeriod = function(farmId)

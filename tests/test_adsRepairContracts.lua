@@ -53,6 +53,8 @@ local function setup(def)
 
     -- The mod's own subsystems this touches.
     TheContractorJobGeneration = {
+        -- 282: world.refused, a set of job types.
+        isTypeWanted = function(_, jobType) return world.refused == nil or not world.refused[jobType] end,
         JOB_TYPES = {},
         getOperationSkill = function() return nil end,
         getFruitTypeIndexByName = function() return nil end,
@@ -791,6 +793,25 @@ test("the hourly roll fills a zone by its standard spaces and no more", function
     assertEquals(#tc.RepairContracts.arrivals, 3)
     tc.RepairContracts:onHourChanged()
     assertEquals(#tc.RepairContracts.arrivals, 3, "every space is taken now")
+end)
+
+test("282: only the kinds the company takes come in, and nobody with both turned off", function()
+    local world, tc = setup()
+    world:addZone()
+    TheContractorRepairContracts.ARRIVAL_CHANCE = 1
+    g_currentMission.environment.currentHour = TheContractorRepairContracts.ARRIVAL_HOURS[1]
+    world.refused = { adsRepair = true, adsMaintenance = true }
+    tc.RepairContracts:onHourChanged()
+    assertEquals(#tc.RepairContracts.arrivals, 0)
+
+    local pick = TheContractorRepairContracts.pickKind
+    for i = 0, 9 do
+        local random = function() return i / 10 end
+        world.refused = { adsMaintenance = true }
+        assertEquals(pick(random, true, 1), "repair")
+        world.refused = { adsRepair = true }
+        assertTrue(pick(random, true, 1) ~= "repair")
+    end
 end)
 
 test("customers only come in ARRIVAL_HOURS, never at the day change", function()

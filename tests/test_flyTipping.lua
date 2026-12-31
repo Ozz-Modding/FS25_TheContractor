@@ -1461,3 +1461,17 @@ test("a piece fallen through the world goes back however close, then is lost and
         assertTrue(id ~= fallen.uniqueId)
     end
 end)
+
+test("282: only the kind of pile the company takes is dumped", function()
+    local _, tc = setup()
+    TCDebris.hasRandomProps = function() return true end
+    tc.FlyTipping.pickRoadside = function() return { site = "road" } end
+    tc.FlyTipping.pickField = function() return { site = "field" } end
+    for _, roll in ipairs({ 0, 0.999 }) do
+        local function random() return roll end
+        tc.Company.refusedJobTypes = { [1] = { flyTipping = true } }
+        assertEquals(tc.FlyTipping:pick(1, random).site, "road")
+        tc.Company.refusedJobTypes = { [1] = { flyTippingRoadside = true } }
+        assertEquals(tc.FlyTipping:pick(1, random).site, "field")
+    end
+end)

@@ -151,6 +151,7 @@ end
 function TheContractorTransport:register(randomEvents, inbox)
     randomEvents:registerEventType(TheContractorTransport.EVENT_TYPE, {
         l10nKey = "tc_machineDelivery_eventName",
+        jobTypes = TheContractorTransport.MACHINE_KINDS,
         cooldownPeriods = 0,
         triggerHours = TheContractorTransport.TRIGGER_HOURS,
         ratePerPeriod = function()
@@ -684,12 +685,16 @@ end
 
 -- The kinds to try for a machine, in order: one of the three, then the other
 -- of the single ones that there may be room for. The console's own, if it
--- named one.
-function TheContractorTransport:getKindsToTry(random)
+-- named one. 282: only those the company wants (none wanted is only ever the
+-- console, which gets them all).
+function TheContractorTransport:getKindsToTry(random, farmId)
     if self.forcedKind ~= nil then
         return { self.forcedKind }
     end
-    local all = TheContractorTransport.MACHINE_KINDS
+    local all = TheContractorJobGeneration.getWantedTypes(farmId, TheContractorTransport.MACHINE_KINDS)
+    if #all == 0 then
+        all = TheContractorTransport.MACHINE_KINDS
+    end
     local kinds = { all[math.min(#all, math.floor(random() * #all) + 1)] }
     for _, kind in ipairs(all) do
         if kind ~= kinds[1] and kind ~= KIND.MACHINE_EXCHANGE then
@@ -726,7 +731,7 @@ function TheContractorTransport:pickRequest(farmId)
         local farmer = TheContractorYardBales.pickWeighted(candidates, math.random)
         local candidate = byFarmer[farmer.id]
         local entry = table.remove(candidate.entries, math.random(1, #candidate.entries))
-        for _, kind in ipairs(self:getKindsToTry(math.random)) do
+        for _, kind in ipairs(self:getKindsToTry(math.random, farmId)) do
             local request, problem = TheContractorTransport.getRequest(entry, kind)
             if request ~= nil then
                 return { farmerId = entry.farmerId, machineId = entry.machineId, kind = kind,

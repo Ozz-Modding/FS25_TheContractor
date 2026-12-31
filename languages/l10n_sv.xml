@@ -328,6 +328,11 @@
 		<text name="tc_actions_createButton" text="Skapa företag" />
 		<text name="tc_actions_createCompanyPrompt" text="Namnge ditt nya entreprenadföretag (kostnad: %s):" />
 		<text name="tc_actions_defaultCompanyName" text="Namnlöst entreprenadföretag" />
+		<text name="tc_configure_button" text="Konfigurera företag" />
+		<text name="tc_configure_nameLabel" text="Företagets namn" />
+		<text name="tc_configure_heading" text="Jobbtyper: %d av %d" />
+		<text name="tc_configure_selectAll" text="Markera alla" />
+		<text name="tc_configure_hint" text="Avmarkera de jobb du inte vill ha. Du får inga nya erbjudanden om dem, men erbjudanden och jobb du redan har finns kvar." />
 		<text name="tc_actions_cannotAfford" text="Du har inte råd att starta ett företag just nu." />
 		<text name="tc_createCompany_styleHint" text="För personal, bönder och alla andra. Du kan ändra den senare i spelets inställningar." />
 		<text name="tc_nameReroll_title" text="Nya namn" />
@@ -3172,6 +3177,8 @@
 		<text name="tc_help_offers_4" text="Vissa erbjudanden gäller grödor som inte är redo än, till exempel en skörd. De visar vilken dag arbetet kan börja och kan inte fördelas innan dess." />
 		<text name="tc_help_offers_5_title" text="Meddelanden" />
 		<text name="tc_help_offers_5" text="Meddelanden frågar dig något: en försäkringsförnyelse, en semesterförfrågan, en löneöversyn, ett skadeanspråk. Varje har sina egna knappar. De flesta har ett sista svarsdatum; att lämna ett obesvarat har ett eget resultat, vilket meddelandet förklarar." />
+		<text name="tc_help_offers_6_title" text="Välj ditt arbete" />
+		<text name="tc_help_offers_6" text="Finns det jobb du inte vill ha? Välj Konfigurera företag på fliken Översikt och avmarkera dem: inga nya erbjudanden om dem kommer in, men de du redan har finns kvar. Du får fortfarande det du själv ber om, till exempel svar på en balannons. Du kan också byta namn på företaget där." />
 		<text name="tc_help_pricing_title" text="Priser och offerter" />
 		<text name="tc_help_pricing_1" text="Varje erbjudande kommer med marknadspriset, vad jobbet normalt är värt, men det är du som erbjuder priset: välj Offert och ange det, från 15 % under marknadspriset till 30 % över, och kunden svarar en gång: ja, eller så går de någon annanstans. Själva marknadspriset ser alltid rimligt ut för dem. För en reparation lämnar du offert när den är inspekterad. Kommunarbeten, tjänster, gårdsjobb, tankningar och besiktningar har ett fast pris, att godkänna eller avböja." />
 		<text name="tc_help_pricing_2_title" text="Hur de ser det" />

@@ -290,6 +290,8 @@ A dry run of job generation for your farm. It offers nothing, but like a real ro
 - **with target date**: eligible fields that also have a workable deadline
 - **fulfillable**: fields from that list your farm owns the equipment for
 
+A type your company has turned off (Configure Company on the Overview tab) is marked, and isn't counted in the expected offers. `tcJob offer` still makes one of it.
+
 ### `tcJob create <jobType> <fieldId> <skill> <price> <period> <day>`
 
 Creates a job with every detail set by hand. Unlike `tcJob offer`, nothing is checked: the field doesn't have to suit the job type and the date doesn't have to be workable. Use it to test specific edge cases. It prints the new job's id.

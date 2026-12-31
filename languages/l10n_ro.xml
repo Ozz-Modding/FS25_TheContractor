@@ -328,6 +328,11 @@
 		<text name="tc_actions_createButton" text="Creați o companie" />
 		<text name="tc_actions_createCompanyPrompt" text="Denumiți noua dvs. companie contractantă (cost: %s):" />
 		<text name="tc_actions_defaultCompanyName" text="Companie contractantă fără titlu" />
+		<text name="tc_configure_button" text="Configurează compania" />
+		<text name="tc_configure_nameLabel" text="Numele companiei" />
+		<text name="tc_configure_heading" text="Tipuri de lucrări: %d din %d" />
+		<text name="tc_configure_selectAll" text="Selectați tot" />
+		<text name="tc_configure_hint" text="Debifați lucrările pe care nu le doriți. Nu veți mai primi oferte noi pentru ele, dar ofertele și lucrările pe care le aveți deja rămân." />
 		<text name="tc_actions_cannotAfford" text="Nu vă puteți permite să înființați o companie chiar acum." />
 		<text name="tc_createCompany_styleHint" text="Pentru personal, fermieri și toți ceilalți. Îl poți schimba mai târziu în setările jocului." />
 		<text name="tc_nameReroll_title" text="Nume noi" />
@@ -3172,6 +3177,8 @@
 		<text name="tc_help_offers_4" text="Unele oferte sunt pentru culturi care nu sunt încă gata, cum ar fi o recoltă. Acestea arată ziua în care poate începe lucrul și nu pot fi alocate înainte de această dată." />
 		<text name="tc_help_offers_5_title" text="Mesaje" />
 		<text name="tc_help_offers_5" text="Mesajele te întreabă ceva: o reînnoire a asigurării, o cerere de concediu, o revizuire a salariului, o reclamație. Fiecare are propriile butoane. Majoritatea au o dată limită de răspuns; lăsarea uneia fără răspuns are un rezultat propriu, pe care mesajul îl explică." />
+		<text name="tc_help_offers_6_title" text="Alegerea lucrărilor" />
+		<text name="tc_help_offers_6" text="Nu doriți unele tipuri de lucrări? Alegeți Configurează compania în fila Prezentare generală și debifați-le: nu mai vin oferte noi pentru ele, dar cele pe care le aveți deja rămân. Primiți în continuare ce cereți chiar dvs., cum ar fi răspunsurile la un anunț pentru baloți. Tot acolo puteți redenumi compania." />
 		<text name="tc_help_pricing_title" text="Prețuri și oferte" />
 		<text name="tc_help_pricing_1" text="Fiecare ofertă vine cu prețul pieței, cât valorează de obicei lucrarea, dar prețul îl oferi tu: alege Ofertează și spune-l, de la 15% sub prețul pieței până la 30% peste, iar clientul răspunde o singură dată: da sau merge în altă parte. Prețul pieței în sine i se pare mereu corect. O reparație se ofertează după inspecție. Lucrările pentru primărie, favorurile, lucrările din curte, alimentările și inspecțiile au preț fix, de acceptat sau de refuzat." />
 		<text name="tc_help_pricing_2_title" text="Cum o văd" />

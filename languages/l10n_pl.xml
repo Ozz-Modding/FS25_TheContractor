@@ -328,6 +328,11 @@
 		<text name="tc_actions_createButton" text="Utwórz firmę" />
 		<text name="tc_actions_createCompanyPrompt" text="Nazwij swoją nową firmę kontraktową (koszt: %s):" />
 		<text name="tc_actions_defaultCompanyName" text="Firma kontraktowa bez tytułu" />
+		<text name="tc_configure_button" text="Konfiguruj firmę" />
+		<text name="tc_configure_nameLabel" text="Nazwa firmy" />
+		<text name="tc_configure_heading" text="Rodzaje prac: %d z %d" />
+		<text name="tc_configure_selectAll" text="Zaznacz wszystko" />
+		<text name="tc_configure_hint" text="Odznacz prace, których nie chcesz. Nie dostaniesz na nie nowych ofert, ale oferty i prace, które już masz, zostają." />
 		<text name="tc_actions_cannotAfford" text="Nie stać Cię teraz na założenie firmy." />
 		<text name="tc_createCompany_styleHint" text="Dla pracowników, rolników i wszystkich innych. Możesz go później zmienić w ustawieniach gry." />
 		<text name="tc_nameReroll_title" text="Nowe imiona" />
@@ -3172,6 +3177,8 @@
 		<text name="tc_help_offers_4" text="Niektóre oferty dotyczą upraw, które nie są jeszcze gotowe, na przykład zbiorów. Wskazują one dzień, w którym prace mogą się rozpocząć i nie można ich przydzielić przed tym terminem." />
 		<text name="tc_help_offers_5_title" text="Wiadomości" />
 		<text name="tc_help_offers_5" text="Wiadomości pytają o coś: o odnowienie ubezpieczenia, o urlop, o przegląd wynagrodzenia, o roszczenie. Każda z nich ma swój własny przycisk. Większość ma termin odpowiedzi; brak odpowiedzi ma swój własny wynik, co wyjaśnia wiadomość." />
+		<text name="tc_help_offers_6_title" text="Wybór prac" />
+		<text name="tc_help_offers_6" text="Nie chcesz niektórych prac? Na karcie Przegląd wybierz Konfiguruj firmę i odznacz je: nowe oferty na nie nie przyjdą, ale te, które już masz, zostają. Nadal dostaniesz to, o co sam prosisz, na przykład odpowiedzi na ogłoszenie o belach. Możesz tam też zmienić nazwę firmy." />
 		<text name="tc_help_pricing_title" text="Ceny i wyceny" />
 		<text name="tc_help_pricing_1" text="Każda oferta przychodzi z ceną rynkową, czyli tyle, ile praca zwykle jest warta, ale cenę proponujesz ty: wybierz Wyceń i podaj ją, od 15% poniżej ceny rynkowej do 30% powyżej, a klient odpowie raz: tak albo pójdzie gdzie indziej. Sama cena rynkowa zawsze wydaje mu się uczciwa. Naprawę wyceniasz po sprawdzeniu. Prace dla gminy, przysługi, prace w obejściu, tankowania i przeglądy mają stałą cenę, do przyjęcia lub odrzucenia." />
 		<text name="tc_help_pricing_2_title" text="Jak to widzą" />

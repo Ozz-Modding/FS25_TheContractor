@@ -14,6 +14,7 @@ local function setup()
     world:load("src/business/RoadsideVerges.lua")
     world:load("src/business/RoadSalting.lua")
     RS, RV = TheContractorRoadSalting, TheContractorRoadsideVerges
+    TheContractorJobGeneration = { isTypeWanted = function() return true end }
     TheContractorInbox = { getCustomerNamedArgs = function(message) return message.args end }
     TheContractorJob = { STATE = { OFFERED = "offered", ALLOCATED = "allocated", IN_PROGRESS = "inProgress",
         COMPLETED = "completed" } }

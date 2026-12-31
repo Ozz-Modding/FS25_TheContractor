@@ -85,6 +85,7 @@ end
 function TheContractorFieldBreakdowns:register(randomEvents)
     randomEvents:registerEventType(TheContractorFieldBreakdowns.EVENT_TYPE, {
         l10nKey = "tc_breakdown_eventName",
+        jobTypes = { "adsBreakdown" },
         cooldownPeriods = TheContractorFieldBreakdowns.COOLDOWN_PERIODS,
         triggerHours = TheContractorFieldBreakdowns.TRIGGER_HOURS,
         ratePerPeriod = function(farmId)

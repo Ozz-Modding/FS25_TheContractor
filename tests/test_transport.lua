@@ -560,6 +560,14 @@ test("which kind: the console's own; without room for both, one of them; an old 
     local seen = {}
     for i = 0, 2 do seen[tc.Transport:getKindsToTry(function() return i / 3 end)[1]] = true end
     assertTrue(seen.machineDelivery and seen.machineCollection and seen.machineExchange)
+    -- 282: only what the company takes.
+    tc.Company.refusedJobTypes = { [1] = { machineDelivery = true, machineExchange = true } }
+    for i = 0, 2 do
+        local kinds = tc.Transport:getKindsToTry(function() return i / 3 end, 1)
+        assertEquals(#kinds, 1)
+        assertEquals(kinds[1], "machineCollection")
+    end
+    tc.Company.refusedJobTypes = nil
     assertEquals(tc.Transport:prepareTrigger({ "both", "mediumTractor" }), nil)
     local data = tc.Transport:pickRequest(1)
     assertEquals(data.kind, "machineExchange")

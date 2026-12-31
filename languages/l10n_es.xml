@@ -328,6 +328,11 @@
 		<text name="tc_actions_createButton" text="Crear empresa" />
 		<text name="tc_actions_createCompanyPrompt" text="Nombra tu nueva empresa contratista (coste: %s):" />
 		<text name="tc_actions_defaultCompanyName" text="Empresa Contratista Sin Nombre" />
+		<text name="tc_configure_button" text="Configurar empresa" />
+		<text name="tc_configure_nameLabel" text="Nombre de la empresa" />
+		<text name="tc_configure_heading" text="Tipos de trabajo: %d de %d" />
+		<text name="tc_configure_selectAll" text="Seleccionar todo" />
+		<text name="tc_configure_hint" text="Desmarca los trabajos que no quieras. No recibirás nuevas ofertas de ellos, pero las ofertas y los trabajos que ya tengas se mantienen." />
 		<text name="tc_actions_cannotAfford" text="No puedes permitirte crear una empresa ahora mismo." />
 		<text name="tc_createCompany_styleHint" text="Para el personal, los agricultores y todos los demás. Puedes cambiarlo después en los ajustes del juego." />
 		<text name="tc_nameReroll_title" text="Nombres nuevos" />
@@ -3172,6 +3177,8 @@
 		<text name="tc_help_offers_4" text="Algunas ofertas son para cultivos que aún no están listos, como la cosecha. Indican el día en que puede comenzar el trabajo y no se puede asignar antes de esa fecha." />
 		<text name="tc_help_offers_5_title" text="Mensajes" />
 		<text name="tc_help_offers_5" text="Los mensajes te solicitan algo: una renovación de seguro, una solicitud de vacaciones, una revisión salarial o una reclamación. Cada uno tiene sus propios botones. La mayoría tiene una fecha límite de respuesta; dejar uno sin responder tiene una consecuencia, que el mensaje explica." />
+		<text name="tc_help_offers_6_title" text="Elegir tu trabajo" />
+		<text name="tc_help_offers_6" text="¿No quieres algunos tipos de trabajo? Elige Configurar empresa en la pestaña Resumen y desmárcalos: no llegarán nuevas ofertas de ellos, aunque las que ya tengas se mantienen. Seguirás recibiendo lo que pidas tú, como las respuestas a un anuncio de pacas. Allí también puedes cambiar el nombre de la empresa." />
 		<text name="tc_help_pricing_title" text="Precios y presupuestos" />
 		<text name="tc_help_pricing_1" text="Cada oferta llega con el precio de mercado, lo que suele valer el trabajo, pero el precio lo ofreces tú: elige Presupuestar y ponlo, desde un 15 % por debajo del precio de mercado hasta un 30 % por encima, y el cliente responde una sola vez: sí, o se va a otro. El precio de mercado siempre le parece justo. Una reparación se presupuesta una vez inspeccionada. Los trabajos municipales, los favores, los trabajos en el patio, los repostajes y las inspecciones tienen precio fijo, para aceptar o rechazar." />
 		<text name="tc_help_pricing_2_title" text="Cómo lo ven" />

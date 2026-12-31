@@ -106,6 +106,7 @@ function TheContractorMaterials:register(randomEvents, inbox)
     local M = TheContractorMaterials
     randomEvents:registerEventType(M.EVENT_TYPE, {
         l10nKey = "tc_materialDelivery_eventName",
+        jobTypes = { TheContractorTransport.KIND.MATERIAL_DELIVERY },
         cooldownPeriods = 0,
         triggerHours = M.TRIGGER_HOURS,
         ratePerPeriod = function()

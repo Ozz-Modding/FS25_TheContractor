@@ -473,6 +473,18 @@ TheContractorJobGeneration.JOB_TYPE_KEYS = { "harvest", "cultivate", "sow", "plo
     "baleWrap", "strawDelivery", "fertilize", "herbicide", "weed", "hoe", "stonePick", "lime", "roll", "mulch",
     "silage", "maizeSilage" }
 
+-- 282: the offers made by events, the council and the workshop that a company
+-- can turn off as it can JOB_TYPE_KEYS, in the order they're listed. The ones
+-- left out are never a choice: clearing up after the farm's own accident,
+-- bales it bought, a day out. A new job type goes in one list or the other,
+-- or in tests/test_configureCompany.lua's with the reason.
+TheContractorJobGeneration.EVENT_JOB_TYPE_KEYS = { "yardBales", "yardHaul", "yardPallets", "yardAnimals",
+    "machineDelivery", "machineCollection", "machineExchange", "materialDelivery", "emergencyRefuel",
+    "roadsideVerge", "roadSalting", "fallenTree", "flyTipping", "flyTippingRoadside" }
+-- Only with FS25_AdvancedDamageSystem.
+TheContractorJobGeneration.ADS_JOB_TYPE_KEYS = { "adsRepair", "adsMaintenance", "adsBreakdown", "adsFavour",
+    "lotInspection" }
+
 -- Reputation per unit of rewardPerHa, from plow's anchor above - for job
 -- types without a fixed reputationPerHa (bale wrap, whose rewardPerHa is
 -- worked out rather than fixed).
@@ -599,6 +611,42 @@ TheContractorJobGeneration.MIN_REQUIRED_SKILL_LEVEL = 1
 TheContractorJobGeneration.MAX_REQUIRED_SKILL_LEVEL_AT_START = 3
 TheContractorJobGeneration.MAX_REQUIRED_SKILL_LEVEL = 10
 TheContractorJobGeneration.REQUIRED_SKILL_SPREAD = 4
+
+-- 282: the job types a company can turn on and off, in order.
+function TheContractorJobGeneration.getChoosableTypes()
+    local lists = { TheContractorJobGeneration.JOB_TYPE_KEYS, TheContractorJobGeneration.EVENT_JOB_TYPE_KEYS }
+    if TCADSRepairContracts.isActive() then
+        table.insert(lists, TheContractorJobGeneration.ADS_JOB_TYPE_KEYS)
+    end
+    local result = {}
+    for _, list in ipairs(lists) do
+        for _, jobType in ipairs(list) do
+            table.insert(result, jobType)
+        end
+    end
+    return result
+end
+
+-- 282: whether the farm's company wants offers of this type. For what the
+-- game offers by itself: something the player asked for (a bale advert's
+-- replies, a supply agreement, the console, another company's post) doesn't
+-- ask.
+function TheContractorJobGeneration.isTypeWanted(farmId, jobType)
+    local company = g_currentMission.TheContractor.Company
+    local refused = company ~= nil and company.refusedJobTypes ~= nil and company.refusedJobTypes[farmId] or nil
+    return refused == nil or not refused[jobType]
+end
+
+-- 282: the ones wanted among jobTypes, in order.
+function TheContractorJobGeneration.getWantedTypes(farmId, jobTypes)
+    local result = {}
+    for _, jobType in ipairs(jobTypes) do
+        if TheContractorJobGeneration.isTypeWanted(farmId, jobType) then
+            table.insert(result, jobType)
+        end
+    end
+    return result
+end
 
 function TheContractorJobGeneration.new()
     local self = {}
@@ -1045,14 +1093,16 @@ end
 -- every type would waste most rolls on types with nothing to offer and cut
 -- the offer rate to a fraction of 026's tuning. onlyJobType limits it to
 -- that one type (see tryGenerateJob), customerId to that customer's fields.
+-- 282: a type the company's turned off has none, unless it's onlyJobType.
 function TheContractorJobGeneration:getJobTypeOptions(farmId, onlyJobType, customerId)
     TheContractorJobGeneration.refreshFieldStates()
     local vehicles = TheContractorJobGeneration.getFarmVehicles(farmId)
     local options = {}
     for _, jobType in ipairs(TheContractorJobGeneration.JOB_TYPE_KEYS) do
         local jobDef = TheContractorJobGeneration.JOB_TYPES[jobType]
-        local candidates = (onlyJobType == nil or onlyJobType == jobType) and
-            self:getCandidateFields(farmId, jobDef) or {}
+        local isIncluded = onlyJobType == jobType or (onlyJobType == nil and
+            TheContractorJobGeneration.isTypeWanted(farmId, jobType))
+        local candidates = isIncluded and self:getCandidateFields(farmId, jobDef) or {}
         if customerId ~= nil then
             candidates = self:filterByCustomer(candidates, customerId)
         end
@@ -2090,6 +2140,7 @@ function TheContractorJobGeneration:getAvailabilitySnapshot(farmId)
 
         table.insert(snapshot, {
             jobType = jobType,
+            isWanted = TheContractorJobGeneration.isTypeWanted(farmId, jobType),
             candidates = #candidates,
             datable = #datableFields,
             fulfillable = #TheContractorJobGeneration.getFulfillableFields(vehicles, jobDef, datableFields),
@@ -2187,10 +2238,10 @@ function TheContractorJobGeneration.registerConsoleCommands()
             local snapshot = jobGeneration:getAvailabilitySnapshot(farmId)
             local datableTypes, fulfillableTypes = 0, 0
             for _, entry in ipairs(snapshot) do
-                if entry.datable > 0 then
+                if entry.isWanted and entry.datable > 0 then
                     datableTypes = datableTypes + 1
                 end
-                if entry.fulfillable > 0 then
+                if entry.isWanted and entry.fulfillable > 0 then
                     fulfillableTypes = fulfillableTypes + 1
                 end
             end
@@ -2215,8 +2266,9 @@ function TheContractorJobGeneration.registerConsoleCommands()
                     split),
             }
             for _, entry in ipairs(snapshot) do
-                table.insert(lines, string.format("  %-13s eligible fields %3d, with target date %3d, fulfillable %3d",
-                    entry.jobType, entry.candidates, entry.datable, entry.fulfillable))
+                table.insert(lines, string.format("  %-13s eligible fields %3d, with target date %3d, fulfillable %3d%s",
+                    entry.jobType, entry.candidates, entry.datable, entry.fulfillable,
+                    entry.isWanted and "" or " (turned off by your company)"))
             end
             return table.concat(lines, "\n")
         end,

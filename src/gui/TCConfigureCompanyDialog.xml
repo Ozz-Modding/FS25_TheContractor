@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<!-- Configuring the company (282), see TCConfigureCompanyDialog.lua. The
+     frame's TCParkingSlotDialog's (anchorTopCenter profiles, so positions are
+     from the content container's top centre), the lists 880px wide. nameList
+     is the company's name, a list of one row. jobList is the job types:
+     thirteen 35px rows show at once, and vanilla's list slider to its right
+     shows there are more.
+
+     Only the list with the focus shows its selection, so it's plain which
+     the first button acts on. -->
+<GUI onOpen="onOpen" onClose="onClose" onCreate="onCreate">
+    <GuiElement profile="newLayer"/>
+    <Bitmap profile="dialogFullscreenBg" id="dialogBg"/>
+    <GuiElement profile="fs25_dialogBg" id="dialogElement" size="1000px 800px">
+        <ThreePartBitmap profile="fs25_dialogBgMiddle"/>
+        <ThreePartBitmap profile="fs25_dialogBgTop"/>
+        <ThreePartBitmap profile="fs25_dialogBgBottom"/>
+        <GuiElement profile="fs25_dialogContentContainer">
+
+            <Text profile="fs25_dialogTitle" id="dialogTitleElement" position="0px -30px" text="$l10n_tc_configure_button"/>
+
+            <SmoothList id="nameList" profile="tc_driverPickerList" position="0px -78px" size="880px 32px" selectedWithoutFocus="false" focusChangeLeft="nil" focusChangeRight="nil">
+                <ListItem profile="tc_tableListItem">
+                    <RoundCorner profile="tc_tableRowSurface"/>
+                    <Bitmap profile="tc_tableRowAccent"/>
+                    <Text profile="tc_listRowCellLeft" position="14px 0px" size="290px 32px" name="label" text="$l10n_tc_configure_nameLabel"/>
+                    <Text profile="tc_listRowCellLeft" position="316px 0px" size="550px 32px" name="name"/>
+                </ListItem>
+            </SmoothList>
+
+            <Text profile="tc_adDialogInfoText" id="headingText" position="0px -126px" size="880px 28px" text=""/>
+            <Text profile="tc_parkingSlotHint" id="hintText" position="0px -156px" size="880px 48px" text="$l10n_tc_configure_hint"/>
+
+            <SmoothList id="jobList" profile="tc_driverPickerList" position="0px -212px" size="880px 455px" selectedWithoutFocus="false" focusChangeLeft="nil" focusChangeRight="nil">
+                <ListItem profile="tc_tableListItem">
+                    <RoundCorner profile="tc_tableRowSurface"/>
+                    <Bitmap profile="tc_tableRowAccent"/>
+                    <RoundCorner profile="tc_rowCheckBox" name="checkBox"/>
+                    <Text profile="tc_listRowCellLeft" position="36px 0px" size="830px 32px" name="title"/>
+                </ListItem>
+            </SmoothList>
+            <!-- Just right of the list (its right edge is at 440px). -->
+            <ThreePartBitmap profile="tc_dialogSlider_box" position="452px -212px" size="6px 455px">
+                <Slider profile="fs25_listSlider" dataElementId="jobList"/>
+            </ThreePartBitmap>
+        </GuiElement>
+
+        <BoxLayout profile="fs25_dialogButtonBox">
+            <Button profile="buttonOK" text="$l10n_tc_parkingSlot_untick" onClick="onClickOk" id="toggleButton"/>
+            <Bitmap profile="fs25_dialogButtonBoxSeparator"/>
+            <Button profile="buttonActivate" text="$l10n_tc_parkingSlot_save" onClick="onClickSave" id="saveButton"/>
+            <Bitmap profile="fs25_dialogButtonBoxSeparator"/>
+            <Button profile="buttonExtra1" text="$l10n_tc_configure_selectAll" onClick="onClickSelectAll" id="selectAllButton"/>
+            <Bitmap profile="fs25_dialogButtonBoxSeparator"/>
+            <Button profile="tc_buttonExtra2" text="$l10n_tc_parkingSlot_clear" onClick="onClickClear" id="clearButton"/>
+            <Bitmap profile="fs25_dialogButtonBoxSeparator"/>
+            <Button profile="buttonBack" text="$l10n_button_back" onClick="onClickBack" id="backButton"/>
+        </BoxLayout>
+    </GuiElement>
+</GUI>

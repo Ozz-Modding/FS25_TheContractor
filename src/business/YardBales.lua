@@ -199,6 +199,7 @@ end
 function TheContractorYardBales:register(randomEvents, inbox)
     randomEvents:registerEventType(TheContractorYardBales.EVENT_TYPE, {
         l10nKey = "tc_yardBales_eventName",
+        jobTypes = { TheContractorYardBales.JOB_TYPE },
         cooldownPeriods = TheContractorYardBales.COOLDOWN_PERIODS,
         triggerHours = TheContractorYardBales.TRIGGER_HOURS,
         ratePerPeriod = function(farmId)
@@ -224,7 +225,8 @@ function TheContractorYardBales:register(randomEvents, inbox)
         },
     })
 
-    -- 233: replies to the farm's bale advert.
+    -- 233: replies to the farm's bale advert. No jobTypes: the farm asked for
+    -- them (282).
     randomEvents:registerEventType(TheContractorYardBales.ADVERT_EVENT_TYPE, {
         l10nKey = "tc_yardBales_advertEventName",
         cooldownPeriods = TheContractorYardBales.COOLDOWN_PERIODS,

@@ -5,6 +5,12 @@
 -- Creating a company charges CREATION_COST from farm money and resets
 -- reputation (007 fills in the real reputation system; for now
 -- Reputation:reset() is a placeholder).
+--
+-- 282: the company's settings, changed from the Overview's Configure Company
+-- (TCConfigureCompanyEvent): its name, and the kinds of job it doesn't want
+-- offered. Only the refused ones are kept, so a new kind of job is offered
+-- until it's refused. What makes offers asks
+-- TheContractorJobGeneration.isTypeWanted.
 
 TheContractorCompany = {}
 TheContractorCompany_mt = Class(TheContractorCompany)
@@ -24,6 +30,8 @@ function TheContractorCompany.new()
     setmetatable(self, TheContractorCompany_mt)
 
     self.companyNames = {}
+    -- refusedJobTypes[farmId] = { [jobType] = true } (282).
+    self.refusedJobTypes = {}
 
     MoneyType.TC_COMPANY_CREATION = MoneyType.register("tcCompanyCreation", "tc_moneyType_companyCreation")
     MoneyType.LAST_ID = MoneyType.LAST_ID + 1
@@ -38,6 +46,49 @@ end
 function TheContractorCompany:getCompanyName(farmId)
     return self.companyNames[farmId]
 end
+
+-- Settings (282) --------------------------------------------------------------------
+
+-- A typed name as it's kept, or nil if there's nothing in it.
+function TheContractorCompany.cleanName(text)
+    local name = string.match(text or "", "^%s*(.-)%s*$")
+    return name ~= "" and name or nil
+end
+
+-- A set of job types as one string, for the save and the wire, and back.
+function TheContractorCompany.jobTypesToText(jobTypes)
+    local keys = {}
+    for jobType in pairs(jobTypes or {}) do
+        table.insert(keys, jobType)
+    end
+    table.sort(keys)
+    return table.concat(keys, " ")
+end
+
+function TheContractorCompany.textToJobTypes(text)
+    local jobTypes = {}
+    for jobType in string.gmatch(text or "", "%S+") do
+        jobTypes[jobType] = true
+    end
+    return jobTypes
+end
+
+-- The job types the farm's company doesn't want offered, as a set.
+function TheContractorCompany:getRefusedJobTypes(farmId)
+    return self.refusedJobTypes[farmId] or {}
+end
+
+-- Every machine (TCConfigureCompanyEvent). Offers and jobs it has already
+-- stay.
+function TheContractorCompany:applyConfiguration(farmId, name, refusedJobTypes)
+    if not self:hasCompany(farmId) then
+        return
+    end
+    self.companyNames[farmId] = name
+    self.refusedJobTypes[farmId] = refusedJobTypes
+end
+
+-- Creating --------------------------------------------------------------------------
 
 function TheContractorCompany:canCreateCompany(farmId)
     if self:hasCompany(farmId) then
@@ -104,12 +155,14 @@ end
 -- A farm deleted in multiplayer (TCFarmDeletion), on every machine.
 function TheContractorCompany:forgetFarm(farmId)
     self.companyNames[farmId] = nil
+    self.refusedJobTypes[farmId] = nil
 end
 
 function TheContractorCompany:loadFromXMLFile(xmlFile)
     if not g_currentMission:getIsServer() then return end
 
     self.companyNames = {}
+    self.refusedJobTypes = {}
 
     local i = 0
     while true do
@@ -121,6 +174,8 @@ function TheContractorCompany:loadFromXMLFile(xmlFile)
         local farmId = getXMLInt(xmlFile, key .. "#farmId")
         local name = getXMLString(xmlFile, key .. "#name")
         self.companyNames[farmId] = name
+        self.refusedJobTypes[farmId] = TheContractorCompany.textToJobTypes(
+            getXMLString(xmlFile, key .. "#refusedJobTypes"))
 
         i = i + 1
     end
@@ -134,6 +189,10 @@ function TheContractorCompany:saveToXmlFile(xmlFile)
         local key = string.format("%s.company.farm(%d)", TheContractor.SaveKey, i)
         setXMLInt(xmlFile, key .. "#farmId", farmId)
         setXMLString(xmlFile, key .. "#name", name)
+        local refused = TheContractorCompany.jobTypesToText(self.refusedJobTypes[farmId])
+        if refused ~= "" then
+            setXMLString(xmlFile, key .. "#refusedJobTypes", refused)
+        end
         i = i + 1
     end
 end
@@ -148,6 +207,7 @@ function TheContractorCompany:writeInitialClientState(streamId, connection)
     for farmId, name in pairs(self.companyNames) do
         streamWriteInt32(streamId, farmId)
         streamWriteString(streamId, name)
+        streamWriteString(streamId, TheContractorCompany.jobTypesToText(self.refusedJobTypes[farmId]))
     end
 end
 
@@ -157,5 +217,6 @@ function TheContractorCompany:readInitialClientState(streamId, connection)
         local farmId = streamReadInt32(streamId)
         local name = streamReadString(streamId)
         self.companyNames[farmId] = name
+        self.refusedJobTypes[farmId] = TheContractorCompany.textToJobTypes(streamReadString(streamId))
     end
 end

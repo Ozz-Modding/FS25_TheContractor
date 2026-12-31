@@ -261,9 +261,15 @@ function TCLotInspections.makeOffers(auction, count, random)
     if site.site == nil or site.site.fieldId ~= auction.fieldId or site.site.isSpawning then
         return nil, "the lots aren't out yet"
     end
-    local farmIds = tc.RandomEvents:getCompanyFarmIds()
+    -- 282: those that want them.
+    local farmIds = {}
+    for _, farmId in ipairs(tc.RandomEvents:getCompanyFarmIds()) do
+        if TheContractorJobGeneration.isTypeWanted(farmId, TCLotInspections.JOB_TYPE) then
+            table.insert(farmIds, farmId)
+        end
+    end
     if #farmIds == 0 then
-        return nil, "no farm has a company"
+        return nil, "no farm has a company that wants them"
     end
     local lots = TCLotInspections.getTractorLots(site)
     local lotCount = #lots

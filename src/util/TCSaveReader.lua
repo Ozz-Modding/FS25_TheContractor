@@ -59,7 +59,8 @@ function TCSaveReader.readFarms(directory)
     return farms
 end
 
--- { { farmId, name } } from a save's TheContractor.xml, by farm.
+-- { { farmId, name, refusedJobTypes (as saved, 282) } } from a save's
+-- TheContractor.xml, by farm.
 function TCSaveReader.readCompanyNames(directory)
     local companies = {}
     local path = getFile(directory, TheContractor.SaveKey .. ".xml")
@@ -76,7 +77,8 @@ function TCSaveReader.readCompanyNames(directory)
         local farmId = getXMLInt(xmlFile, key .. "#farmId")
         local name = getXMLString(xmlFile, key .. "#name")
         if farmId ~= nil and name ~= nil then
-            table.insert(companies, { farmId = farmId, name = name })
+            table.insert(companies, { farmId = farmId, name = name,
+                refusedJobTypes = getXMLString(xmlFile, key .. "#refusedJobTypes") })
         end
         index = index + 1
     end
@@ -109,6 +111,7 @@ function TCSaveReader.getCompanies()
                     mapTitle = info.mapTitle or "",
                     farmId = company.farmId,
                     companyName = company.name,
+                    refusedJobTypes = company.refusedJobTypes,
                     money = farm.money,
                     loan = farm.loan,
                 })

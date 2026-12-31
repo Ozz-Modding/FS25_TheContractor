@@ -328,6 +328,11 @@
 		<text name="tc_actions_createButton" text="Opret virksomhed" />
 		<text name="tc_actions_createCompanyPrompt" text="Navngiv din nye entreprenørvirksomhed (pris: %s):" />
 		<text name="tc_actions_defaultCompanyName" text="Unavngiven maskinstation" />
+		<text name="tc_configure_button" text="Indstil virksomhed" />
+		<text name="tc_configure_nameLabel" text="Virksomhedens navn" />
+		<text name="tc_configure_heading" text="Jobtyper: %d af %d" />
+		<text name="tc_configure_selectAll" text="Vælg alle" />
+		<text name="tc_configure_hint" text="Fjern markeringen ved de job, du ikke vil have. Du får ikke nye tilbud på dem, men tilbud og job, du allerede har, bliver." />
 		<text name="tc_actions_cannotAfford" text="Du har ikke råd til at starte en virksomhed lige nu." />
 		<text name="tc_createCompany_styleHint" text="For medarbejdere, landmænd og alle andre. Du kan ændre den senere i spillets indstillinger." />
 		<text name="tc_nameReroll_title" text="Nye navne" />
@@ -3172,6 +3177,8 @@
 		<text name="tc_help_offers_4" text="Nogle tilbud er for afgrøder, der ikke er klar endnu, såsom en høst. De viser den dag, arbejdet kan starte, og kan ikke allokeres før da." />
 		<text name="tc_help_offers_5_title" text="Beskeder" />
 		<text name="tc_help_offers_5" text="Beskeder spørger dig om noget: en forsikringsfornyelse, en ferieanmodning, en løngennemgang, et krav. Hver har sine egne knapper. De fleste har en svarfrist; at lade en ubesvaret har sit eget resultat, som beskeden forklarer." />
+		<text name="tc_help_offers_6_title" text="Vælg dit arbejde" />
+		<text name="tc_help_offers_6" text="Er der arbejde, du ikke vil have? Vælg Indstil virksomhed på fanen Oversigt, og fjern markeringen: der kommer ingen nye tilbud på det, men dem, du allerede har, bliver. Du får stadig det, du selv beder om, f.eks. svar på en balleannonce. Du kan også omdøbe virksomheden der." />
 		<text name="tc_help_pricing_title" text="Priser og tilbud" />
 		<text name="tc_help_pricing_1" text="Hvert tilbud kommer med markedsprisen, hvad arbejdet normalt er værd, men det er dig, der byder prisen: vælg Giv tilbud og sæt den, fra 15 % under markedsprisen til 30 % over, og kunden svarer én gang: ja, eller de går et andet sted hen. Selve markedsprisen ser altid rimelig ud for dem. En reparation gives der tilbud på, når den er undersøgt. Kommunearbejde, tjenester, gårdjobs, tankning og inspektioner har en fast pris, som du accepterer eller afviser." />
 		<text name="tc_help_pricing_2_title" text="Sådan ser de det" />

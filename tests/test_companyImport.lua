@@ -146,6 +146,7 @@ local function setup()
     end
 
     world:load("src/business/PendingImports.lua")
+    world:load("src/business/Company.lua")
     world:load("src/util/TCCompanyImport.lua")
 
     local tc = g_currentMission.TheContractor
@@ -157,7 +158,8 @@ local function setup()
     tc.Overheads.ensureRequired = function(_, farmId) world.ensured = farmId end
     tc.Overheads.postRenewalNotice = function(_, _, definition) world.renewalNotice = definition.key end
     tc.Company = { names = {}, hasCompany = function(self, farmId) return self.names[farmId] ~= nil end,
-        applyCompanyCreation = function(self, farmId, name) self.names[farmId] = name end }
+        applyCompanyCreation = function(self, farmId, name) self.names[farmId] = name end,
+        applyConfiguration = function(_, _, _, refused) world.refused = refused end }
     tc.Reputation = { applyReputationScore = function(_, _, score) world.reputation = score end }
     local function history(name)
         world[name] = {}
@@ -338,6 +340,14 @@ test("staff come idle with fresh ids and their months moved; temps stay", functi
     assertEquals(member.id, 51)
     assertEquals(member.hiredPeriod, 3 + NOW - 7)
     assertEquals(member.trainingUntilDay, nil)
+end)
+
+test("282: the job types the old company had turned off stay off", function()
+    local world = setup()
+    local source = table.clone(SOURCE)
+    source.refusedJobTypes = "mow plow"
+    assertTrue(TCCompanyImport.import(1, source, choose()))
+    assertTrue(world.refused.mow and world.refused.plow)
 end)
 
 test("this year's holiday carries on when the months do", function()

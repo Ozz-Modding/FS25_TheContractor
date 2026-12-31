@@ -708,6 +708,9 @@ function TCCompanyImport.import(farmId, source, choices)
 
     -- Nothing below can stop halfway.
     tc.Company:applyCompanyCreation(farmId, source.companyName)
+    -- 282: the job types it had turned off stay off.
+    tc.Company:applyConfiguration(farmId, source.companyName,
+        TheContractorCompany.textToJobTypes(source.refusedJobTypes))
     if choices.bringReputation then
         tc.Reputation:applyReputationScore(farmId, plan.reputation)
     end

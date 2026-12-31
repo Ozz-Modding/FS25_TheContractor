@@ -328,6 +328,11 @@
 		<text name="tc_actions_createButton" text="Crea un'azienda" />
 		<text name="tc_actions_createCompanyPrompt" text="Dai un nome alla tua nuova impresa edile (costo: %s):" />
 		<text name="tc_actions_defaultCompanyName" text="Impresa Edile Senza Nome" />
+		<text name="tc_configure_button" text="Configura azienda" />
+		<text name="tc_configure_nameLabel" text="Nome dell'azienda" />
+		<text name="tc_configure_heading" text="Tipi di lavoro: %d di %d" />
+		<text name="tc_configure_selectAll" text="Seleziona tutto" />
+		<text name="tc_configure_hint" text="Deseleziona i lavori che non vuoi. Non riceverai nuove offerte per questi, ma le offerte e i lavori che hai già restano." />
 		<text name="tc_actions_cannotAfford" text="Al momento non puoi permetterti di avviare un'azienda." />
 		<text name="tc_createCompany_styleHint" text="Per il personale, gli agricoltori e tutti gli altri. Puoi cambiarlo in seguito nelle impostazioni del gioco." />
 		<text name="tc_nameReroll_title" text="Nuovi nomi" />
@@ -3172,6 +3177,8 @@
 		<text name="tc_help_offers_4" text="Alcune offerte riguardano raccolti non ancora pronti, come ad esempio un raccolto. Indicano il giorno in cui il lavoro può iniziare e non possono essere assegnate prima di tale data." />
 		<text name="tc_help_offers_5_title" text="Messaggi" />
 		<text name="tc_help_offers_5" text="I messaggi vi chiedono qualcosa: un rinnovo dell'assicurazione, una richiesta di ferie, una revisione della retribuzione, un reclamo. Ognuno ha i suoi pulsanti. La maggior parte ha una data entro cui rispondere; non rispondere a un messaggio ha una conseguenza specifica, che viene spiegata nel messaggio stesso." />
+		<text name="tc_help_offers_6_title" text="Scegliere il lavoro" />
+		<text name="tc_help_offers_6" text="Non vuoi alcuni tipi di lavoro? Scegli Configura azienda nella scheda Panoramica e deselezionali: non arriveranno nuove offerte, ma quelle che hai già restano. Ricevi comunque ciò che chiedi tu, come le risposte a un annuncio di balle. Lì puoi anche rinominare l'azienda." />
 		<text name="tc_help_pricing_title" text="Prezzi e preventivi" />
 		<text name="tc_help_pricing_1" text="Ogni offerta arriva con il prezzo di mercato, quanto vale di solito il lavoro, ma il prezzo lo offri tu: scegli Preventivo e indicalo, dal 15% sotto il prezzo di mercato al 30% sopra, e il cliente risponde una volta sola: sì, o va altrove. Il prezzo di mercato in sé gli sembra sempre equo. Per una riparazione si fa il preventivo dopo l'ispezione. I lavori per il comune, i favori, i lavori in cortile, i rifornimenti e le ispezioni hanno un prezzo fisso, da accettare o rifiutare." />
 		<text name="tc_help_pricing_2_title" text="Come lo vedono" />
