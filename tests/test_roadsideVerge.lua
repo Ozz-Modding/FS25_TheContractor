@@ -847,6 +847,9 @@ local function fakeLook(offsets, objects)
     function look.isRowBlocked()
         return false
     end
+    function look.getWaterOffset()
+        return nil
+    end
     return look
 end
 
@@ -911,6 +914,67 @@ test("a segment breaks where the verge is walled off, and the offer counts why",
     -- (Saved to a tenth of a metre.)
     assertNear(6 - RV.LINE_CLEARANCE, segments[1].points[1].bands[1].outer, 0.051)
     assertEquals(12, stats.trimmed)
+end)
+
+test("a verge stops short of water, and goes if it's too near the road", function()
+    setup()
+    local RV = TheContractorRoadsideVerges
+    local s = sample(0, 1, nil)
+    local function wet(offset)
+        local look = fakeLook()
+        function look.getWaterOffset(_, _, _, to)
+            return offset <= to and offset or nil
+        end
+        return look
+    end
+    local outer, reason = RV.clearBand(s, 1, 4, 6.5, wet(7))
+    assertEquals(7 - RV.WATER_CLEARANCE, outer)
+    assertEquals("trimmed", reason)
+    outer, reason = RV.clearBand(s, 1, 4, 6.5, wet(5))
+    assertEquals(nil, outer)
+    assertEquals("water", reason)
+    -- Far enough off already.
+    outer, reason = RV.clearBand(s, 1, 4, 6.5, wet(6.5 + RV.WATER_CLEARANCE))
+    assertEquals(6.5, outer)
+    assertEquals(nil, reason)
+end)
+
+test("a gateway's gap is let through, one with water across it ends the segment", function()
+    setup()
+    local RV = TheContractorRoadsideVerges
+    -- Reeds (no band) at 60 m.
+    local samples = road(13, 0, 1)
+    samples[7].sides[1].band = nil
+    assertEquals(1, #RV.buildSegments(samples, fakeLook(), {}))
+    local wetSide = 1
+    local look = fakeLook()
+    function look.getWaterOffset(at, side)
+        return at.x == 60 and side == wetSide and 3 or nil
+    end
+    local segments = RV.buildSegments(samples, look, {})
+    assertEquals(2, #segments)
+    assertEquals(50, segments[1].points[#segments[1].points].x)
+    assertEquals(70, segments[2].points[1].x)
+    -- Water on the side with no verge is nothing to it.
+    wetSide = -1
+    assertEquals(1, #RV.buildSegments(samples, look, {}))
+end)
+
+test("water's found where its plane is over the ground, on the side it's on, not where it runs on under the ground", function()
+    setup()
+    local RV = TheContractorRoadsideVerges
+    -- A bank: the ground falls below the water (at 0) past z = 5, and the
+    -- water's plane covers everything.
+    getTerrainHeightAtWorldPos = function(_, _, _, z) return 5 - z end
+    g_currentMission.environmentAreaSystem = { getWaterYAtWorldPosition = function() return 0 end }
+    local s = sample(0, 1, nil)
+    local offset = RV.look.getWaterOffset(s, 1, 1.5, 8)
+    assertTrue(offset ~= nil and offset > 5 and offset <= 5 + RV.WATER_STEP, "just past the edge")
+    assertEquals(nil, RV.look.getWaterOffset(s, 1, 1.5, 5))
+    assertEquals(nil, RV.look.getWaterOffset(s, -1, 1.5, 8))
+    -- No water there at all.
+    g_currentMission.environmentAreaSystem.getWaterYAtWorldPosition = function() return nil end
+    assertEquals(nil, RV.look.getWaterOffset(s, 1, 1.5, 8))
 end)
 
 test("a row of cells with a tree in it is left out, not counted to cut", function()

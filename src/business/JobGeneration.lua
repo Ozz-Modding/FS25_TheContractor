@@ -178,6 +178,10 @@ TheContractorJobGeneration_mt = Class(TheContractorJobGeneration)
 --                    it starts from what's done already.
 --   doneGroundTypes  the FieldGroundType names a tillage job's progress
 --                    counts as done
+--   ownFieldSubsoil  286: on a player farm's field (its own, or a posted
+--                    job's) a subsoiler does the job too, and the field's
+--                    plough level is what's measured
+--                    (TCFieldPreparation.canSubsoil)
 --   noOwnField       203: never made for the farm's own field
 --                    (TCOwnFieldJobs): bale wrap is the player's alone, so a
 --                    job of it on their own bales is no help
@@ -262,7 +266,7 @@ TheContractorJobGeneration.JOB_TYPES = {
         workAreaTypes = { "SOWINGMACHINE", "RIDGEMARKER" } },
     plow = { implementSpec = "spec_plow", vanillaMission = PlowMission, rewardPerHa = 2800, reputationPerHa = 9.5,
         seasonRule = "notFrozenAfterEarlyWinter", skill = "tillage", ownFieldAlways = true,
-        doneGroundTypes = { "PLOWED" },
+        doneGroundTypes = { "PLOWED" }, ownFieldSubsoil = true,
         workAreaTypes = { "PLOW" } },
     mow = { implementSpec = "spec_mower", vanillaMission = MowMission, recordsCrop = true, grassWork = "standing",
         seasonRule = "noWinterOrEarlySpring", rewardPerHa = 2500, reputationPerHa = 8.5, skill = "grassland",

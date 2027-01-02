@@ -71,8 +71,9 @@ function TCFieldAccess.isJobWorkable(job)
 end
 
 -- The job type's workAreaTypes as a set of WorkAreaType values. A name the
--- game doesn't have is left out.
-function TCFieldAccess.getWorkAreaTypeSet(jobType)
+-- game doesn't have is left out. job, if given: 286's subsoiler, which
+-- works as a cultivator, on a plough job that takes one.
+function TCFieldAccess.getWorkAreaTypeSet(jobType, job)
     local set = {}
     local jobDef = TheContractorJobGeneration.JOB_TYPES[jobType]
     for _, name in ipairs(jobDef ~= nil and jobDef.workAreaTypes or {}) do
@@ -80,6 +81,9 @@ function TCFieldAccess.getWorkAreaTypeSet(jobType)
         if workAreaType ~= nil then
             set[workAreaType] = true
         end
+    end
+    if job ~= nil and job.countsSubsoiling and WorkAreaType.CULTIVATOR ~= nil then
+        set[WorkAreaType.CULTIVATOR] = true
     end
     return set
 end
@@ -105,7 +109,7 @@ function TCFieldAccess.refresh()
                 result[farm.farmId] = result[farm.farmId] or {}
                 table.insert(result[farm.farmId], {
                     vergeJob = job,
-                    workAreaTypes = TCFieldAccess.getWorkAreaTypeSet(job.jobType),
+                    workAreaTypes = TCFieldAccess.getWorkAreaTypeSet(job.jobType, job),
                 })
             elseif TCFieldAccess.isJobWorkable(job) then
                 local field = g_fieldManager:getFieldById(job.fieldId)
@@ -118,7 +122,7 @@ function TCFieldAccess.refresh()
                     table.insert(result[farm.farmId], {
                         farmlandId = farmland.id,
                         boundary = TCJoyriderRuts.getFieldBoundary(field),
-                        workAreaTypes = TCFieldAccess.getWorkAreaTypeSet(job.jobType),
+                        workAreaTypes = TCFieldAccess.getWorkAreaTypeSet(job.jobType, job),
                         -- 203, 204: a player farm's field (the farm's own, or
                         -- a posted job's), not a customer's.
                         isPlayerField = TCFieldAccess.isOnPlayerField(job),

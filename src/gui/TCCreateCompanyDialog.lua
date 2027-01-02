@@ -12,7 +12,8 @@
 --
 -- The name box is ready to type in as the dialog opens, and a click goes
 -- back to it. Accept always creates: the button bar gets it before the
--- focused element. Up and down go between the box, the picker and the list.
+-- focused element, but not without a name: it says so and goes back to the
+-- box. Up and down go between the box, the picker and the list.
 
 TCCreateCompanyDialog = {}
 local TCCreateCompanyDialog_mt = Class(TCCreateCompanyDialog, MessageDialog)
@@ -86,7 +87,7 @@ end
 function TCCreateCompanyDialog:onGuiSetupFinished()
     TCCreateCompanyDialog:superClass().onGuiSetupFinished(self)
 
-    self.nameLabel = self:getDescendantById("nameLabel")
+    self.promptText = self:getDescendantById("promptText")
     self.nameInput = self:getDescendantById("nameInput")
     self.styleLabel = self:getDescendantById("styleLabel")
     self.styleOption = self:getDescendantById("styleOption")
@@ -107,7 +108,7 @@ function TCCreateCompanyDialog:onOpen()
 
     local prompt = string.format(g_i18n:getText("tc_actions_createCompanyPrompt"),
         g_i18n:formatMoney(TheContractorCompany.getCreationCost(), 0, true, true))
-    self.nameLabel:setText(prompt)
+    self.promptText:setText(prompt)
     self.nameInput.imeTitle = prompt
     self.nameInput:setText("")
 
@@ -213,12 +214,9 @@ end
 function TCCreateCompanyDialog:onEscPressed()
 end
 
-function TCCreateCompanyDialog:getCompanyName()
-    local name = string.match(self.nameInput:getText() or "", "^%s*(.-)%s*$")
-    if name == "" then
-        return g_i18n:getText("tc_actions_defaultCompanyName")
-    end
-    return name
+-- Back to typing, once the message about a missing name is closed.
+function TCCreateCompanyDialog:onNameNeededClosed()
+    self.isEditPending = true
 end
 
 function TCCreateCompanyDialog:onClickOk()
@@ -226,11 +224,16 @@ function TCCreateCompanyDialog:onClickOk()
         InfoDialog.show(g_i18n:getText("tc_actions_cannotAfford"))
         return false
     end
+    local name = TheContractorCompany.cleanName(self.nameInput:getText())
+    if name == nil then
+        InfoDialog.show(g_i18n:getText("tc_createCompany_nameNeeded"), self.onNameNeededClosed, self)
+        return false
+    end
     local nameStyle = nil
     if self.hasStylePicker then
         nameStyle = TheContractorSettings.DEFINITIONS.nameStyle.values[self.styleOption:getState()]
     end
-    local event = TCCreateCompanyEvent.new(self.farmId, self:getCompanyName(), nameStyle)
+    local event = TCCreateCompanyEvent.new(self.farmId, name, nameStyle)
     local onCreated, target = self.onCreated, self.onCreatedTarget
     self:close()
     g_client:getServerConnection():sendEvent(event)

@@ -212,3 +212,35 @@ test("the guide's texts exist and fit their blocks in every language", function(
         end
     end
 end)
+
+test("the dialog won't create a company without a name, and goes back to the name box", function()
+    local world = setup()
+    world:load("src/business/Company.lua")
+    local sent, closed, typed = {}, 0, "   "
+    g_client = { getServerConnection = function()
+        return { sendEvent = function(_, event) table.insert(sent, event) end }
+    end }
+    local onInfoClosed
+    InfoDialog.show = function(_, callback, target)
+        onInfoClosed = function() callback(target) end
+    end
+    local dialog = setmetatable({
+        farmId = 1,
+        isEditPending = false,
+        hasStylePicker = false,
+        nameInput = { getText = function() return typed end },
+        close = function() closed = closed + 1 end,
+    }, { __index = TCCreateCompanyDialog })
+
+    dialog:onClickOk()
+    assertEquals(#sent, 0)
+    assertEquals(closed, 0)
+    onInfoClosed()
+    assertTrue(dialog.isEditPending)
+
+    typed = " Us "
+    dialog:onClickOk()
+    assertEquals(#sent, 1)
+    assertEquals(sent[1].name, "Us")
+    assertEquals(closed, 1)
+end)

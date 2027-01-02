@@ -874,10 +874,38 @@
                     </GuiElement>
                 </BoxLayout>
 
-                <!-- The official's About (228: a farmer's machines are a row above, and their fleet dialog). -->
+                <!-- The official's About, or a farmer's payment history (284), its heading set to match. -->
                 <Text profile="tc_sectionTitle" id="staffPersonSectionTitle" text="$l10n_tc_people_aboutHeading" position="24px -418px" size="752px 24px"/>
-                <Bitmap profile="tc_divider" id="staffPersonSectionDivider" position="24px -446px" size="752px 1px"/>
+                <Bitmap profile="tc_divider" position="24px -446px" size="752px 1px"/>
                 <Text profile="tc_panelText" id="staffPersonAbout" text="" position="24px -460px" size="752px 66px" textMaxNumLines="3"/>
+                <!-- 284: how a farmer's paid their invoices, in two columns. -->
+                <BoxLayout profile="tc_detailRows" id="staffPersonPaymentRows" position="24px -450px" size="364px 104px">
+                    <GuiElement profile="tc_detailRow" size="364px 34px">
+                        <Text profile="tc_detailLabel" text="$l10n_tc_people_paidOnTime" position="0px 0px" size="264px 34px"/>
+                        <Text profile="tc_detailValue" id="staffPersonPaidOnTime" text="" position="264px 0px" size="100px 34px"/>
+                        <Bitmap profile="tc_detailRowDivider"/>
+                    </GuiElement>
+                    <GuiElement profile="tc_detailRow" size="364px 34px">
+                        <Text profile="tc_detailLabel" text="$l10n_tc_people_paidLate" position="0px 0px" size="264px 34px"/>
+                        <Text profile="tc_detailValue" id="staffPersonPaidLate" text="" position="264px 0px" size="100px 34px"/>
+                        <Bitmap profile="tc_detailRowDivider"/>
+                    </GuiElement>
+                    <GuiElement profile="tc_detailRow" size="364px 34px">
+                        <Text profile="tc_detailLabel" text="$l10n_tc_people_paidLegal" position="0px 0px" size="264px 34px"/>
+                        <Text profile="tc_detailValue" id="staffPersonPaidLegal" text="" position="264px 0px" size="100px 34px"/>
+                    </GuiElement>
+                </BoxLayout>
+                <BoxLayout profile="tc_detailRows" id="staffPersonPaymentRowsRight" position="412px -450px" size="364px 104px">
+                    <GuiElement profile="tc_detailRow" size="364px 34px">
+                        <Text profile="tc_detailLabel" text="$l10n_tc_people_unpaid" position="0px 0px" size="264px 34px"/>
+                        <Text profile="tc_detailValue" id="staffPersonUnpaid" text="" position="264px 0px" size="100px 34px"/>
+                        <Bitmap profile="tc_detailRowDivider"/>
+                    </GuiElement>
+                    <GuiElement profile="tc_detailRow" size="364px 34px">
+                        <Text profile="tc_detailLabel" text="$l10n_tc_people_overdue" position="0px 0px" size="264px 34px"/>
+                        <Text profile="tc_detailValue" id="staffPersonOverdue" text="" position="264px 0px" size="100px 34px"/>
+                    </GuiElement>
+                </BoxLayout>
                 <Text profile="tc_panelNote" id="staffPersonNote" text="" position="24px -560px" size="752px 40px" textMaxNumLines="2"/>
             </GuiElement>
 

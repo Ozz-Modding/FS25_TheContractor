@@ -228,6 +228,12 @@ function TheContractorJob.new(id, farmId, jobType, fieldId, requiredSkillLevel, 
     -- progress is measured against, so it's sent to clients too.
     self.startState = nil
 
+    -- 286: a plough job on a player farm's field, whether subsoiled ground
+    -- counts as ploughed. Set on the server at allocation, saved, sent to
+    -- clients (each measures the progress itself). nil until then, and for
+    -- every other job.
+    self.countsSubsoiling = nil
+
     -- 072, server-only, saved: a joyrider plow job leaves its field as it is
     -- at allocation (TCFieldPreparation), ruts and grass and all, and may
     -- lead to a grass sow job when it's done (TheContractorJoyriders:

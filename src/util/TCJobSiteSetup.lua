@@ -305,7 +305,7 @@ end
 -- (a power harrow under a seeder).
 local function getCarriers(job, vehicles)
     local carriers = {}
-    local jobDef = TheContractorJobGeneration ~= nil and TheContractorJobGeneration.JOB_TYPES[job.jobType] or nil
+    local jobDef = TheContractorJobGeneration ~= nil and TCEquipmentClass.getJobDef(job) or nil
     if jobDef == nil or jobDef.cropDependent then
         return carriers
     end

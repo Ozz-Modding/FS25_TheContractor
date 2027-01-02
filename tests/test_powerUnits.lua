@@ -119,3 +119,38 @@ test("the tractor slot offers the swather for its header's job, and tractors as 
     assertTrue(not withoutJob[swather], "no job: tractors only")
     assertTrue(withoutJob[tractor], "no job: tractor")
 end)
+
+-- shouldListTractors: with nothing free to do the work, the picker still
+-- lists the tractors rather than nothing at all (issue 78), unless what's
+-- out never needed one.
+local function listsTractors(busy, jobType)
+    local job = { jobType = jobType or "mow", getFruitTypeIndex = function() return nil end }
+    local allocation = setmetatable({ isVehicleFree = function(_, _, vehicle) return not busy[vehicle] end },
+        { __index = TheContractorAllocation })
+    return allocation:shouldListTractors(1, job)
+end
+
+test("tractors are listed with the only mower free, busy or not owned", function()
+    local world = setup()
+    addTractor(world)
+    assertTrue(listsTractors({}), "none owned")
+    local mower = addMower(world)
+    assertTrue(listsTractors({}), "free")
+    assertTrue(listsTractors({ [mower] = true }), "busy")
+end)
+
+test("tractors aren't listed for a self-propelled mower, free or busy", function()
+    local world = setup()
+    addTractor(world)
+    local mower = addMower(world)
+    mower.spec_motorized = {}
+    assertTrue(not listsTractors({}), "free")
+    assertTrue(not listsTractors({ [mower] = true }), "busy")
+end)
+
+test("tractors aren't listed for a harvest with no harvester, nor a job that needs no equipment", function()
+    local world = setup()
+    addTractor(world)
+    assertTrue(not listsTractors({}, "harvest"), "harvest")
+    assertTrue(not listsTractors({}, "strawDelivery"), "straw delivery")
+end)

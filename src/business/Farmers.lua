@@ -350,8 +350,14 @@ end
 -- last (the newest entry) }. A completed job with no invoice was paid on
 -- the spot (the lateInvoices setting off), so its price counts as paid.
 -- getInvoice(entry) returns the entry's invoice or nil.
+-- 284: and how those invoices were paid, each counted once: paidOnTime,
+-- paidLate (asked about in person or not), paidLegal (paid once pursued,
+-- 053), unpaid (written off) and overdue (being pursued included). One not
+-- due yet is in none of them, nor is a job paid on the spot. Only from what
+-- the player's been shown: never the pay habit.
 function TheContractorFarmers.getCustomerHistory(entries, customerId, getInvoice)
-    local history = { completed = 0, missed = 0, paid = 0, owed = 0, last = nil }
+    local history = { completed = 0, missed = 0, paid = 0, owed = 0, last = nil,
+        paidOnTime = 0, paidLate = 0, paidLegal = 0, unpaid = 0, overdue = 0 }
     local STATUS = TheContractorFinances.STATUS
     for _, entry in ipairs(entries) do
         if entry.customerId == customerId then
@@ -368,10 +374,42 @@ function TheContractorFarmers.getCustomerHistory(entries, customerId, getInvoice
                 elseif invoice.status ~= STATUS.WRITTEN_OFF then
                     history.owed = history.owed + invoice.amount
                 end
+                local outcome = invoice ~= nil and TheContractorFarmers.getPaymentOutcome(invoice) or nil
+                if outcome ~= nil then
+                    history[outcome] = history[outcome] + 1
+                end
             end
         end
     end
     return history
+end
+
+-- 284: which of getCustomerHistory's payment counts an invoice goes in, or
+-- nil while it isn't due.
+function TheContractorFarmers.getPaymentOutcome(invoice)
+    local STATUS = TheContractorFinances.STATUS
+    if invoice.status == STATUS.PAID then
+        if invoice.pursuitStartDay ~= nil then
+            return "paidLegal"
+        end
+        local isLate = invoice.settledDay ~= nil and invoice.dueDay ~= nil and invoice.settledDay > invoice.dueDay
+        return isLate and "paidLate" or "paidOnTime"
+    elseif invoice.status == STATUS.WRITTEN_OFF then
+        return "unpaid"
+    elseif invoice.status == STATUS.OVERDUE or invoice.status == STATUS.PURSUING then
+        return "overdue"
+    end
+    return nil
+end
+
+-- 284: the share of a customer's invoices paid on time, as a whole percent
+-- (rounded down, so 100 is every one), or nil with none to judge by.
+function TheContractorFarmers.getPaidOnTimePercent(history)
+    local total = history.paidOnTime + history.paidLate + history.paidLegal + history.unpaid + history.overdue
+    if total == 0 then
+        return nil
+    end
+    return math.floor(history.paidOnTime * 100 / total)
 end
 
 -- Editing (111) -----------------------------------------------------------------

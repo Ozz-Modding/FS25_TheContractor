@@ -79,7 +79,7 @@ local function setup()
     }
     TCVehicleLock = { refresh = record("refreshLock") }
     TCFieldPreparation = {
-        prepareFieldForJob = record("prepareField"),
+        recordSubsoiling = function() end, prepareFieldForJob = record("prepareField"),
         clearUpAfterJob = record("clearUp"),
     }
     TCJobProgress = { clearJob = record("clearProgress") }

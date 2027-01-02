@@ -327,7 +327,7 @@
 		<text name="tc_overview_courtesyDueSuffix" text=" - courtesy %s goes back to the insurer after this job"/>
 		<text name="tc_actions_createButton" text="Create Company"/>
 		<text name="tc_actions_createCompanyPrompt" text="Name your new contracting company (cost: %s):"/>
-		<text name="tc_actions_defaultCompanyName" text="Untitled Contracting Co."/>
+		<text name="tc_createCompany_nameNeeded" text="Enter a name for your company first."/>
 		<text name="tc_configure_button" text="Configure Company"/>
 		<text name="tc_configure_nameLabel" text="Company name"/>
 		<text name="tc_configure_heading" text="Job types: %d of %d"/>
@@ -668,6 +668,12 @@
 		<text name="tc_people_lastJob" text="%s, %s"/>
 		<text name="tc_people_lastJobNone" text="None yet"/>
 		<text name="tc_people_aboutHeading" text="About"/>
+		<text name="tc_people_paymentHeading" text="Payment history"/>
+		<text name="tc_people_paidOnTime" text="Paid on time"/>
+		<text name="tc_people_paidLate" text="Paid late"/>
+		<text name="tc_people_paidLegal" text="Paid after legal action"/>
+		<text name="tc_people_unpaid" text="Unpaid"/>
+		<text name="tc_people_overdue" text="Overdue"/>
 		<text name="tc_people_about_official" text="The local official. Work that belongs to no farmer, such as clearing a fallen tree, comes from them."/>
 		<text name="tc_people_noteNoLand" text="They have no land at the moment, so no work comes from them."/>
 		<text name="tc_people_detailRelationship" text="Relationship"/>
@@ -3238,9 +3244,9 @@
 		<text name="tc_help_planning_5_title" text="Due dates"/>
 		<text name="tc_help_planning_5" text="A job not finished by the end of its due day fails. See Quality, pay and failed jobs. Changing the days per month keeps every job's date: a job due in October is still due in October. The more days in a month, the longer customers give you for most field work."/>
 		<text name="tc_help_planning_6_title" text="Your own fields"/>
-		<text name="tc_help_planning_6" text="New job puts your own staff and machines to work on one of your own fields. Pick the field, the work (anything it can have in the next year: sowing in the crop's months, a harvest of a crop still growing from when it should be ready), the crop for sowing, the earliest it can start, and when it's due. It's allocated like any other job, but nobody pays and nobody's let down: no reputation, no customer and no quality score, and nothing lost if it isn't done in time. The crew gets there and back quicker, and workers still learn from it. For a harvest you pick which of your silos the crop goes to (your own are listed before shared ones). A hired crew tips it there; once that one's full it goes into your next silo with room and you're told, and the crew stops only when they're all full. Nothing is done to the field first: a tedder or baler job needs its windrow lying there already. Plowing, cultivating and fertilizing can be done at any time, even on ground that's already worked, and liming until the field's topped up, though fertilizer doesn't take on a ripe crop, nor lime on a growing one. Cancel job removes one that isn't allocated yet (Manage job, when it could also be posted)."/>
+		<text name="tc_help_planning_6" text="New job puts your own staff and machines to work on one of your own fields. Pick the field, the work (anything it can have in the next year: sowing in the crop's months, a harvest of a crop still growing from when it should be ready), the crop for sowing, the earliest it can start, and when it's due. It's allocated like any other job, but nobody pays and nobody's let down: no reputation, no customer and no quality score, and nothing lost if it isn't done in time. The crew gets there and back quicker, and workers still learn from it. For a harvest you pick which of your silos the crop goes to (your own are listed before shared ones). A hired crew tips it there; once that one's full it goes into your next silo with room and you're told, and the crew stops only when they're all full. Nothing is done to the field first: a tedder or baler job needs its windrow lying there already. Plowing, cultivating and fertilizing can be done at any time, even on ground that's already worked, and liming until the field's topped up, though fertilizer doesn't take on a ripe crop, nor lime on a growing one. Cancel job removes one that isn't allocated yet (Manage job, when it could also be posted). A plowing job can be done with a subsoiler too, if the field needs plowing when you allocate it."/>
 		<text name="tc_help_planning_fields_title" text="Changing a field"/>
-		<text name="tc_help_planning_fields" text="If you make a field on your own land bigger or smaller, or plow a new one, jobs won't know until you say so. Pick the land on the in-game map and choose Recalculate Fields: the ground is read again and the field takes the shape it has now, so its size, its jobs and their progress are right. It works on land you lease or let too, but not while there's a job there. If the land has more than one separate patch of field, each is a field with its own jobs: split field 12 and the biggest part stays 12, the other becomes 12b."/>
+		<text name="tc_help_planning_fields" text="If you make a field on your own land bigger or smaller, or plow a new one, jobs won't know until you say so. Pick the land on the in-game map and choose Recalculate Fields: the ground is read again and the field takes the shape it has now, so its size, its jobs and their progress are right. It works on land you lease or let too, but not while there's a job there. If the land has more than one separate patch of field, each is a field with its own jobs: split field 12 and the biggest part stays 12, the other becomes 12b. A field can't be bigger than its farmland, though: plow two farmlands into one and they stay two fields."/>
 		<text name="tc_help_planning_7_title" text="Posting work to other companies"/>
 		<text name="tc_help_planning_7" text="In multiplayer, a job on your own field can be posted to the other companies instead: choose it as you make the job, or Post job on one that isn't allocated. A price is suggested from what the work is worth, and you can ask less or more in 10% steps. Every other company gets the offer in its Inbox, to accept or decline, with no haggling, and the first to accept does it. Once it's done they invoice you, and a month later the money is taken from your account, whatever your balance. If they miss the deadline, nothing is owed. If nobody takes it on (everyone declines, or nobody has by midday on the day it's due), you're told and it's yours to do again. Withdraw post takes back one nobody has accepted. Taking on another company's posted job pays and earns reputation as any job does, but their field and crop are theirs: nothing is laid out or cleared up, and a hired crew carts a harvest to their silos. Once it's taken on, you can call it off until they've done 5% of it, paying for the work done and a quarter of the rest; after that you're committed. The company doing it can hand it back at any point: they pay you 15% of the price, lose reputation as if they'd missed it and get nothing for the work done. Either way the job is yours to do again."/>
 		<text name="tc_help_allocating_title" text="Allocating a crew"/>
@@ -3469,7 +3475,7 @@
 		<text name="tc_help_people_title" text="The People tab"/>
 		<text name="tc_help_people_1" text="The land you don't own belongs to the area's farmers, and your work comes from them. The People tab's Others view lists them and the local official."/>
 		<text name="tc_help_people_2_title" text="The farmers"/>
-		<text name="tc_help_people_2" text="Each has their own fields and perhaps a yard, and the view shows what you've done for them, what they've paid, and how they feel about you. When you buy or sell land, it leaves or joins a nearby farmer. They have their own machines too: tractors, a combine and a trailer, a cultivator and a seed drill, often a plough, and a mower, tedder, rake and baler if they grow grass."/>
+		<text name="tc_help_people_2" text="Each has their own fields and perhaps a yard, and the view shows what you've done for them, what they've paid, and how they feel about you. When you buy or sell land, it leaves or joins a nearby farmer. They have their own machines too: tractors, a combine and a trailer, a cultivator and a seed drill, often a plough, and a mower, tedder, rake and baler if they grow grass. Payment history shows how they've settled your invoices over the last two years."/>
 		<text name="tc_help_people_3_title" text="The local official"/>
 		<text name="tc_help_people_3" text="Work that belongs to no farmer, such as clearing fallen trees or roadside fly-tipping, comes from the local official."/>
 		<text name="tc_help_people_4_title" text="Editing"/>
@@ -3663,7 +3669,7 @@
 		<text name="tc_help_news_3_title" text="After a good job"/>
 		<text name="tc_help_news_3" text="A pleased farmer may bring your crew tea and bacon butties, pay your invoice on the spot, or a worker may find something clicks and improve."/>
 		<text name="tc_help_news_4_title" text="Protests"/>
-		<text name="tc_help_news_4" text="Once in a while, locals protest on the roads near your farm for a day. The local official warns you the evening before. Take it slowly: crews take longer to get to and from jobs while it's on. A player can send a group home early by spreading slurry or manure about 10 m from them: they walk off down the road. Under 8 m covers them in it, and the local official won't be pleased."/>
+		<text name="tc_help_news_4" text="Once in a while, locals protest on the roads near your farm for a day. The local official warns you the evening before. Take it slowly: crews take longer to get to and from jobs while it's on. A player can send a group home early by spreading slurry or manure about 10 m from them: they run off down the road. Under 8 m covers them in it, and the local official won't be pleased."/>
 		<text name="tc_yardTalk_prompt" text="Talk to %s"/>
 		<text name="tc_yardTalk_optionKeepItUp" text="Keep up the good work."/>
 		<text name="tc_yardTalk_optionSeeYou" text="See you later."/>

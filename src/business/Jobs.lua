@@ -2529,6 +2529,11 @@ function TheContractorJobs.writeJob(streamId, job)
 
     -- 032. -1 stands in for "no start state".
     streamWriteInt32(streamId, job.startState or -1)
+    -- 286: nil (not allocated yet) is told apart from false.
+    streamWriteBool(streamId, job.countsSubsoiling ~= nil)
+    if job.countsSubsoiling ~= nil then
+        streamWriteBool(streamId, job.countsSubsoiling)
+    end
     streamWriteString(streamId, job.supplyStatus or "")
     streamWriteString(streamId, job.supplyFillTypeName or "")
 
@@ -2759,6 +2764,9 @@ function TheContractorJobs.readJob(streamId)
 
     local startState = streamReadInt32(streamId)
     job.startState = startState >= 0 and startState or nil
+    if streamReadBool(streamId) then
+        job.countsSubsoiling = streamReadBool(streamId)
+    end
     local supplyStatus = streamReadString(streamId)
     local supplyFillTypeName = streamReadString(streamId)
     job.supplyStatus = supplyStatus ~= "" and supplyStatus or nil
@@ -2971,6 +2979,7 @@ function TheContractorJobs:loadFromXMLFile(xmlFile)
                     fromPercent = Utils.getNoNil(getXMLFloat(xmlFile, jobKey .. ".observing#fromPercent"), 0) }
             end
             job.startState = getXMLInt(xmlFile, jobKey .. "#startState")
+            job.countsSubsoiling = getXMLBool(xmlFile, jobKey .. "#countsSubsoiling")
             job.keepFieldState = Utils.getNoNil(getXMLBool(xmlFile, jobKey .. "#keepFieldState"), false)
             job.followOnSow = Utils.getNoNil(getXMLBool(xmlFile, jobKey .. "#followOnSow"), false)
             job.wasUnallocated = Utils.getNoNil(getXMLBool(xmlFile, jobKey .. "#wasUnallocated"), false)
@@ -3356,6 +3365,9 @@ function TheContractorJobs:saveToXmlFile(xmlFile)
             end
             if job.startState ~= nil then
                 setXMLInt(xmlFile, jobKey .. "#startState", job.startState)
+            end
+            if job.countsSubsoiling ~= nil then
+                setXMLBool(xmlFile, jobKey .. "#countsSubsoiling", job.countsSubsoiling)
             end
             if job.keepFieldState then
                 setXMLBool(xmlFile, jobKey .. "#keepFieldState", true)

@@ -113,7 +113,7 @@ local function setup()
         return nil
     end
 
-    TCFieldPreparation = { prepareFieldForJob = record("prepareField") }
+    TCFieldPreparation = { recordSubsoiling = function() end, prepareFieldForJob = record("prepareField") }
     TCJobProgress = { POLL_INTERVAL_MS = 3000, clearJob = function() end }
     TCFieldAccess = { refresh = function() end }
     TCJobSupplies = { topUp = function() end }

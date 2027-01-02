@@ -279,15 +279,15 @@ test("a group sent off goes once nobody's looking, and the other stays", functio
     assertTrue(TCProtestCrowd.isGroupHere(3, 1), "someone's looking")
     for _, figure in ipairs(TCProtestCrowd.active[3].figures) do
         if figure.group == 1 then
-            assertTrue(figure.z > 110, "walked off")
-            assertEquals(figure.kind, "walk")
-            assertNear(math.cos(figure.yaw), 1, 0.001, "facing the way they walk")
+            assertTrue(figure.z > 110, "ran off")
+            assertEquals(figure.kind, "run")
+            assertNear(math.cos(figure.yaw), 1, 0.001, "facing the way they run")
         else
             assertEquals(figure.kind, "stand")
         end
     end
     for _, placard in ipairs(held) do
-        assertEquals(world.deleted[placard] == true, placard.group == 1, "only walkers put their placards away")
+        assertEquals(world.deleted[placard] == true, placard.group == 1, "only runners put their placards away")
     end
     assertTrue(TCProtestCrowd.active[3].blocks.g1.z > 110, "with its traffic block")
     isSeen = false

@@ -57,7 +57,7 @@ local function setup()
     world.called = called
 
     TCFieldPreparation = {
-        prepareFieldForJob = record("prepareField"),
+        recordSubsoiling = function() end, prepareFieldForJob = record("prepareField"),
         clearUpAfterJob = record("clearUp"),
     }
     TCJobProgress = { clearJob = record("clearProgress") }

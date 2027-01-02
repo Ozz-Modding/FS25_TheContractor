@@ -4,10 +4,10 @@
 -- (TCProtestCrowd) each lay theirs out; this file loads, culls, shows and
 -- animates them.
 --
--- A figure is a plain table: { kind ("stand" or "walk"), template (a look,
+-- A figure is a plain table: { kind ("stand", "walk" or "run"), template (a look,
 -- readTemplates'), x, y, z, yaw, rank (optional: there while rank < the
 -- share passed to update), isAway (optional, 172: not there while true),
--- walker = { speed } for a walker }. Standers
+-- walker = { speed } for a walker or runner }. Standers
 -- play vanilla's NPC idle (isNPC); walkers are animated as vanilla animates
 -- a remote player (PlayerGraphicsState:updateRemote: absSpeed, isWalking,
 -- isGrounded), the idea from FS25_PlaceableNPCSystem by Arrow-kb (its
@@ -141,22 +141,19 @@ end
 
 local function applyMovement(figure)
     local state = figure.graphics.defaultState
-    local isWalking = figure.kind == "walk"
-    state.isNPC = not isWalking
-    state.isIdling = not isWalking
-    state.isWalking = isWalking
-    state.absSpeed = isWalking and figure.walker.speed or 0
+    local isMoving = figure.kind ~= "stand"
+    state.isNPC = not isMoving
+    state.isIdling = not isMoving
+    state.isWalking = figure.kind == "walk"
+    state.isRunning = figure.kind == "run"
+    state.absSpeed = isMoving and figure.walker.speed or 0
     state.movementDirX = 0
-    state.movementDirZ = isWalking and 1 or 0
+    state.movementDirZ = isMoving and 1 or 0
     state.isGrounded = true
     state.isCloseToGround = true
 end
 
--- Sets a figure walking on the spot at speed (m/s; whoever owns it moves
--- it), or standing (nil), its model loaded or not. The animation reads its
--- state every frame, so it changes over live.
-function TCFigures.setWalking(figure, speed)
-    local kind = speed ~= nil and "walk" or "stand"
+local function setMoving(figure, kind, speed)
     if figure.kind == kind then
         return
     end
@@ -167,13 +164,25 @@ function TCFigures.setWalking(figure, speed)
     end
 end
 
+-- Sets a figure running on the spot at speed (m/s; whoever owns it moves
+-- it), its model loaded or not. The animation reads its state every frame,
+-- so it changes over live. It's a sprinting player's animation, which
+-- vanilla shows from PlayerStateWalk.MAXIMUM_WALK_SPEED + 0.5.
+function TCFigures.setRunning(figure, speed)
+    setMoving(figure, "run", speed)
+end
+
+function TCFigures.setStanding(figure)
+    setMoving(figure, "stand", nil)
+end
+
 -- Starts loading a figure's model: a vanilla character in its look,
--- standing (vanilla's NPC idle) or walking (as a remote player's walk).
+-- standing (vanilla's NPC idle), walking or running (as a remote player).
 -- hooks.onLoaded(figure) once it's ready.
 function TCFigures.loadModel(figure, hooks)
     local graphics = HumanGraphicsComponent.new()
     figure.graphics = graphics
-    if figure.kind == "walk" then
+    if figure.kind ~= "stand" then
         applyMovement(figure)
     else
         graphics.defaultState.isNPC = true

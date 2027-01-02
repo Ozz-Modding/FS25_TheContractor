@@ -161,7 +161,7 @@ local function setup()
     tc.Parking = { isPending = function() return false end, sendToShop = function() return {} end,
         returnVehicles = function() end, returnHiddenVehicles = function() end }
     TCFieldPreparation = { clearUpAfterJob = function() end, finishField = function() end, clearUpAtCompletion = function() end,
-        prepareFieldForJob = function() end }
+        recordSubsoiling = function() end, prepareFieldForJob = function() end }
     TCFieldAccess = { refresh = function() end }
     TCJobAllocatedEvent = { new = function(job) return { job = job } end }
     world.companyFarms = { 1, 2 }

@@ -167,6 +167,50 @@ function TCFieldPreparation.measureGroundShare(field, firstValue, lastValue)
         firstValue, lastValue)
 end
 
+-- 286: the share (0-1) of the field at its top plough level, which ploughing
+-- and subsoiling both set and a harvest lowers. nil if the game has none.
+function TCFieldPreparation.measurePlowedLevelShare(field)
+    if Platform.gameplay.usePlowCounter ~= true then
+        return nil
+    end
+    local fieldGroundSystem = g_currentMission.fieldGroundSystem
+    local mapId, firstChannel, numChannels = fieldGroundSystem:getDensityMapData(FieldDensityMap.PLOW_LEVEL)
+    return TCFieldPreparation.measureShare(field, mapId, firstChannel, numChannels, DensityValueCompareType.EQUAL,
+        fieldGroundSystem:getMaxValue(FieldDensityMap.PLOW_LEVEL))
+end
+
+-- 286: whether a subsoiler does this job as well as a plough: a plough job
+-- on a player farm's field (JOB_TYPES' ownFieldSubsoil) that needs
+-- ploughing. One whose plough level is full already would be done before
+-- it's started, so there only ploughed ground counts. Fixed at allocation
+-- (job.countsSubsoiling); before it, read from the field as it is.
+function TCFieldPreparation.canSubsoil(job)
+    if job.countsSubsoiling ~= nil then
+        return job.countsSubsoiling
+    end
+    local jobDef = getJobDef(job)
+    if jobDef == nil or not jobDef.ownFieldSubsoil or not TCFieldAccess.isOnPlayerField(job) then
+        return false
+    end
+    local field = g_fieldManager:getFieldById(job.fieldId)
+    local share = field ~= nil and TCFieldPreparation.measurePlowedLevelShare(field) or nil
+    return share ~= nil and share < TCJobProgress.getSuccessFactor()
+end
+
+-- 286: fixes canSubsoil's answer on a plough job on a player farm's field
+-- as it's allocated. Server. Kept on a resumed allocation, whose field may
+-- be part worked; one from a save before this had none yet.
+function TCFieldPreparation.recordSubsoiling(job)
+    local jobDef = getJobDef(job)
+    if jobDef == nil or not jobDef.ownFieldSubsoil or not TCFieldAccess.isOnPlayerField(job) or
+            job.countsSubsoiling ~= nil then
+        return
+    end
+    job.countsSubsoiling = TCFieldPreparation.canSubsoil(job)
+    TCLog.info("TheContractor: job %d is measured by %s", job.id,
+        job.countsSubsoiling and "its plough level (a subsoiler counts)" or "its ploughed ground")
+end
+
 -- 208: the share of the field with any crop on it, at any state (withered
 -- and cut ones too): each fruit density plane read once.
 function TCFieldPreparation.measureCropShare(field)

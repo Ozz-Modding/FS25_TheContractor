@@ -590,20 +590,25 @@
     <Profile name="tc_createCompanyCanvas" extends="emptyPanel" with="anchorTopCenter">
         <size value="1160px 640px"/>
     </Profile>
-    <Profile name="tc_createCompanyLabel" extends="tc_panelText" with="anchorTopLeft">
-        <size value="560px 24px"/>
+    <Profile name="tc_createCompanyPrompt" extends="tc_panelText" with="anchorTopLeft">
+        <size value="1160px 24px"/>
         <textMaxNumLines value="1"/>
     </Profile>
+    <!-- A row's label, left of its box or picker. -->
+    <Profile name="tc_createCompanyLabel" extends="tc_panelHeading" with="anchorTopLeft">
+        <size value="284px 36px"/>
+        <textSize value="20px"/>
+    </Profile>
     <Profile name="tc_createCompanyNameInput" extends="fs25_dialogTextInput" with="anchorTopLeft">
-        <size value="560px 44px"/>
+        <size value="860px 44px"/>
         <textAlignment value="center"/>
-        <maxInputTextWidth value="500px"/>
+        <maxInputTextWidth value="800px"/>
     </Profile>
     <Profile name="tc_createCompanyPicker" extends="fs25_multiTextOption" with="anchorTopLeft">
-        <size value="560px 36px"/>
+        <size value="400px 36px"/>
     </Profile>
     <Profile name="tc_createCompanyHint" extends="tc_panelNote" with="anchorTopLeft">
-        <size value="560px 40px"/>
+        <size value="440px 40px"/>
         <textSize value="13px"/>
         <textMaxNumLines value="2"/>
     </Profile>

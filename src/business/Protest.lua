@@ -39,7 +39,7 @@
 -- about; a hired worker or AI helper spreading by the road does nothing.
 -- Vanilla won't let a spreader work on a road (nobody's land), so it's
 -- allowed within SPREAD_REACH of a group, off any field
--- (getIsAccessibleAtWorldPosition). They walk off along the road, away from
+-- (getIsAccessibleAtWorldPosition). They run off along the road, away from
 -- the spreader (the server finds the way, as only it has the road splines),
 -- until nobody's looking (TCProtestCrowd).
 --
@@ -539,7 +539,7 @@ function TheContractorProtest:onSpreadOver(incident, areas, farmId)
     end
 end
 
--- Server: the way a group walks off from (fromX, fromZ), as the incident
+-- Server: the way a group runs off from (fromX, fromZ), as the incident
 -- keeps it, or nil with no road that way.
 function TheContractorProtest.findRoute(group, fromX, fromZ)
     local points = TCProtestLayout.findRoute(TheContractorFallenTree.sampleRoads(), group, fromX, fromZ,
@@ -550,7 +550,7 @@ function TheContractorProtest.findRoute(group, fromX, fromZ)
 end
 
 -- Server: a group's going home, away from (fromX, fromZ) (TCProtestCrowd
--- walks them off on each machine), and what comes of it for the farm that
+-- runs them off on each machine), and what comes of it for the farm that
 -- did it. One already on its way keeps to it.
 function TheContractorProtest:sendOff(incident, n, result, farmId, fromX, fromZ)
     local group = TCProtestLayout.getGroups(incident.data)[n]

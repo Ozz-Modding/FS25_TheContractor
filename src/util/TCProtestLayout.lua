@@ -330,6 +330,7 @@ function TCProtestLayout.layOutGroup(group, seed, groupIndex)
             x = group.x + group.dirX * spot.along + rightX * spot.across,
             z = group.z + group.dirZ * spot.along + rightZ * spot.across,
             yaw = yaw + (hash(seed, groupIndex, i, 3) * 2 - 1) * T.YAW_JITTER,
+            runSpeed = T.RUN_SPEED * (1 + (hash(seed, groupIndex, i, 7) * 2 - 1) * T.RUN_SPEED_SPREAD),
         }
         if hash(seed, groupIndex, i, 4) < T.PLACARD_SHARE then
             person.slogan = slogans[(nextSlogan - 1) % #slogans + 1]
@@ -412,7 +413,7 @@ function TCProtestLayout.getSpreadResults(areas, people)
     return results
 end
 
--- Walking off (281) -------------------------------------------------------------------------
+-- Running off (281) -------------------------------------------------------------------------
 
 -- A route follows the road's middle from sample to sample, each step
 -- ROUTE_STEP_MIN to ROUTE_STEP_MAX metres and turning no more than
@@ -423,14 +424,17 @@ TCProtestLayout.ROUTE_STEP_MIN = 10
 TCProtestLayout.ROUTE_STEP_MAX = 35
 TCProtestLayout.ROUTE_TURN_DOT = 0.7
 TCProtestLayout.ROUTE_ACROSS_COST = 2
--- They walk at WALK_SPEED (m/s), those at the front setting off first,
--- WALK_START_GAP seconds for each metre further back. Heading is taken
--- over WALK_TURN_REACH metres either way, so a bend turns them smoothly.
-TCProtestLayout.WALK_SPEED = 1.3
-TCProtestLayout.WALK_START_GAP = 0.35
-TCProtestLayout.WALK_TURN_REACH = 4
+-- They run at RUN_SPEED (m/s), each up to RUN_SPEED_SPREAD of it faster or
+-- slower so they're out of step; the slowest must still be a run to vanilla
+-- (TCFigures.setRunning). Those at the front set off first, RUN_START_GAP
+-- seconds for each metre further back. Heading is taken over
+-- RUN_TURN_REACH metres either way, so a bend turns them smoothly.
+TCProtestLayout.RUN_SPEED = 5
+TCProtestLayout.RUN_SPEED_SPREAD = 0.06
+TCProtestLayout.RUN_START_GAP = 0.15
+TCProtestLayout.RUN_TURN_REACH = 4
 
--- The way a group walks off from (fromX, fromZ), along its road: a list of
+-- The way a group runs off from (fromX, fromZ), along its road: a list of
 -- { x, z } starting at its middle, or nil if there's no road that way.
 -- isUsable(sample), if given, stops it short (a bridge).
 function TCProtestLayout.findRoute(samples, group, fromX, fromZ, isUsable)
@@ -511,10 +515,10 @@ local function getRoutePoint(route, d)
 end
 
 -- Where someone standing at x, z (of a crowd radius metres round the
--- route's start) is after walking for seconds. They keep their place in the
+-- route's start) is after running for seconds at speed. They keep their place in the
 -- crowd. Returns x, z, the way they face (dirX, dirZ) and whether they're
--- walking (not before their turn, nor once the road's run out).
-function TCProtestLayout.getWalkPlace(route, radius, x, z, seconds)
+-- running (not before their turn, nor once the road's run out).
+function TCProtestLayout.getRunPlace(route, radius, x, z, seconds, speed)
     local T = TCProtestLayout
     local first, second = route.points[1], route.points[2]
     local startLength = route.distances[2]
@@ -523,24 +527,24 @@ function TCProtestLayout.getWalkPlace(route, radius, x, z, seconds)
     local across = (x - first.x) * dirZ - (z - first.z) * dirX
 
     local furthest = math.max(0, route.length - radius)
-    local walked = T.WALK_SPEED * math.max(0, seconds - (radius - along) * T.WALK_START_GAP)
-    local isWalking = walked > 0 and walked < furthest
-    local d = along + math.min(walked, furthest)
+    local covered = speed * math.max(0, seconds - (radius - along) * T.RUN_START_GAP)
+    local isRunning = covered > 0 and covered < furthest
+    local d = along + math.min(covered, furthest)
 
-    local ax, az = getRoutePoint(route, d + T.WALK_TURN_REACH)
-    local bx, bz = getRoutePoint(route, d - T.WALK_TURN_REACH)
+    local ax, az = getRoutePoint(route, d + T.RUN_TURN_REACH)
+    local bx, bz = getRoutePoint(route, d - T.RUN_TURN_REACH)
     local size = distance(ax, az, bx, bz)
     if size > 0.001 then
         dirX, dirZ = (ax - bx) / size, (az - bz) / size
     end
     local px, pz = getRoutePoint(route, d)
-    return px + dirZ * across, pz - dirX * across, dirX, dirZ, isWalking
+    return px + dirZ * across, pz - dirX * across, dirX, dirZ, isRunning
 end
 
 -- The groups in an incident's flat data (data.groupCount, then g<n>_x,
 -- _z, _dirX, _dirZ, _count), and back. result (281): a RESULT once the
 -- group's been sent off with slurry or manure, nil while it's staying;
--- route the way it's walking then (encodeRoute), nil if there's no road.
+-- route the way it's running then (encodeRoute), nil if there's no road.
 TCProtestLayout.GROUP_KEYS = { "x", "z", "dirX", "dirZ", "count", "paired", "result", "route" }
 
 function TCProtestLayout.getGroups(data)

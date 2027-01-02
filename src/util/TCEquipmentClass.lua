@@ -245,6 +245,24 @@ function TCEquipmentClass.canBaleFruit(vehicle, fruitTypeIndex)
     return vehicle:getFillUnitSupportsFillType(fillUnitIndex, windrow) == true
 end
 
+-- 286: a subsoiler: no plough, but it resets the field's plough level as
+-- one does (Cultivator's isSubsoiler).
+function TCEquipmentClass.isSubsoiler(vehicle)
+    return vehicle.spec_cultivator ~= nil and vehicle.spec_cultivator.isSubsoiler == true
+end
+
+-- A job's JOB_TYPES entry as its equipment's to be checked against. 286:
+-- with takesSubsoiler for a plough job a subsoiler does too
+-- (TCFieldPreparation.canSubsoil). Pass this, not the type's own entry,
+-- wherever there's a job.
+function TCEquipmentClass.getJobDef(job)
+    local jobDef = TheContractorJobGeneration.JOB_TYPES[job.jobType]
+    if jobDef ~= nil and jobDef.ownFieldSubsoil and TCFieldPreparation.canSubsoil(job) then
+        return setmetatable({ takesSubsoiler = true }, { __index = jobDef })
+    end
+    return jobDef
+end
+
 -- Whether `vehicle` is the implement a non-harvest job type needs (032):
 -- it carries the job's implementSpec and none of its excludedSpecs (a plow
 -- with a packer isn't a cultivator), and on top of that a weeder has to be
@@ -257,6 +275,9 @@ end
 -- standingCrop (getStandingCrop) is the crop on the job's field right now,
 -- nil when that isn't known (a job type check at generation).
 function TCEquipmentClass.isJobImplement(vehicle, jobDef, fruitTypeIndex, standingCrop)
+    if jobDef.takesSubsoiler and TCEquipmentClass.isSubsoiler(vehicle) then
+        return true
+    end
     if jobDef.implementSpec == nil or vehicle[jobDef.implementSpec] == nil then
         return false
     end

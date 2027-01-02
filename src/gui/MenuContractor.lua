@@ -4142,7 +4142,7 @@ function MenuContractor:populateCellForItemInSection(list, section, index, cell)
     cell:getAttribute("price"):setText(MenuContractor.getJobPriceText(job))
 
     -- Live, same reasoning as updateInboxDetails.
-    local jobDef = TheContractorJobGeneration.JOB_TYPES[job.jobType]
+    local jobDef = TCEquipmentClass.getJobDef(job)
     local chip, chipText = cell:getAttribute("equipmentChip"), cell:getAttribute("equipmentChipText")
     -- 100: a workshop job needs ADS's tools, not machines of ours. 102: it
     -- has to be inspected first, and missing tools only mean subcontracting.
@@ -6226,7 +6226,7 @@ end
 -- Equipment rows are the job's eligible implements/harvesters/headers
 -- (labelled by role) followed by eligible tractors, only when something
 -- might need pulling — see TheContractorAllocation:getEligibleImplements/
--- jobMayNeedTractor/getEligibleTractors. A haulage job crewed by workers
+-- shouldListTractors/getEligibleTractors. A haulage job crewed by workers
 -- (035) adds the haulage rig's candidates after those (haulTractor/trailer/
 -- haulTruck rows - getEligibleHaulageEquipment); they come and go as the crew
 -- changes, so this reruns from onClickToggleAllocationWorker, keeping
@@ -6251,7 +6251,7 @@ function MenuContractor:rebuildAllocationEquipmentRows(job)
     for _, entry in ipairs(allocation:getEligibleImplements(farmId, job)) do
         addRow(entry.vehicle, entry.role)
     end
-    if allocation:jobMayNeedTractor(farmId, job) then
+    if allocation:shouldListTractors(farmId, job) then
         for _, vehicle in ipairs(allocation:getEligibleTractors(farmId, job)) do
             addRow(vehicle, "tractor")
         end
@@ -8502,6 +8502,20 @@ function MenuContractor:updatePersonDetails(row)
     self.staffPersonLastJob:setText(history.last ~= nil and string.format(g_i18n:getText("tc_people_lastJob"),
         history.last.title or "", TCCalendar.formatDay(history.last.day)) or g_i18n:getText("tc_people_lastJobNone"))
 
+    -- 284: how a farmer's paid their invoices, where the official's About goes.
+    self.staffPersonPaymentRows:setVisible(not person.isOfficial)
+    self.staffPersonPaymentRowsRight:setVisible(not person.isOfficial)
+    if not person.isOfficial then
+        local onTime = TheContractorFarmers.getPaidOnTimePercent(history)
+        self.staffPersonPaidOnTime:setText(onTime ~= nil and string.format("%d%%", onTime) or "-")
+        self.staffPersonPaidLate:setText(tostring(history.paidLate))
+        self.staffPersonPaidLegal:setText(tostring(history.paidLegal))
+        self.staffPersonUnpaid:setText(tostring(history.unpaid))
+        self.staffPersonOverdue:setText(tostring(history.overdue))
+        self.staffPersonPaymentRows:invalidateLayout()
+        self.staffPersonPaymentRowsRight:invalidateLayout()
+    end
+
     -- 228: a farmer's machines are a count here (Machines opens their
     -- fleet dialog); the About section is the official's.
     self.staffPersonRowMachines:setVisible(not person.isOfficial)
@@ -8511,8 +8525,8 @@ function MenuContractor:updatePersonDetails(row)
         self.staffPersonGoodwill:setText(TCFarmerFleetDialog.getGoodwillText(farmId, person))
     end
     self.staffPersonMachines:setText(tostring(#(person.machines or {})))
-    self.staffPersonSectionTitle:setVisible(person.isOfficial)
-    self.staffPersonSectionDivider:setVisible(person.isOfficial)
+    self.staffPersonSectionTitle:setText(g_i18n:getText(person.isOfficial and "tc_people_aboutHeading" or
+        "tc_people_paymentHeading"))
     self.staffPersonAbout:setVisible(person.isOfficial)
     if person.isOfficial then
         self.staffPersonAbout:setText(g_i18n:getText("tc_people_about_official"))

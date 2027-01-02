@@ -190,7 +190,7 @@ local function setupAllocation()
     local ads = installADS(world)
 
     world.dispatched = {}
-    TCFieldPreparation = { prepareFieldForJob = function() end }
+    TCFieldPreparation = { recordSubsoiling = function() end, prepareFieldForJob = function() end }
     TCJobProgress = { clearJob = function() end }
     TCFieldAccess = { refresh = function() end }
     TCJobSupplies.topUp = function() end

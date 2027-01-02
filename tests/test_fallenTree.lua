@@ -273,7 +273,7 @@ local function setup()
 
     world.prepared = {}
     TCFieldPreparation = {
-        prepareFieldForJob = function(job) table.insert(world.prepared, job.id) end,
+        recordSubsoiling = function() end, prepareFieldForJob = function(job) table.insert(world.prepared, job.id) end,
         clearUpAfterJob = function() end, finishField = function() end,
     }
     TCFieldAccess = { refresh = function() end }

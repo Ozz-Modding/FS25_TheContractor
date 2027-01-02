@@ -106,7 +106,7 @@ local function setup(settings)
     TheContractorJobGeneration.getReputationPerHa = function() return 10 end
     TCFieldPreparation = {
         measureWindrowLiters = function() return 0 end,
-        prepareFieldForJob = record("prepareField"),
+        recordSubsoiling = function() end, prepareFieldForJob = record("prepareField"),
         clearUpAfterJob = record("clearUp"),
         clearUpAtCompletion = record("clearUpAtCompletion"),
         finishField = record("finishField"),

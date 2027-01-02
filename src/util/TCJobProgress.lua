@@ -84,7 +84,19 @@ local function createCultivateModifier()
 end
 
 -- Mirrors PlowMission:createModifier — ground type at exactly PLOWED.
-local function createPlowModifier()
+-- 286: on a player farm's field that needed ploughing (countsSubsoiling),
+-- the top plough level instead: a plough and a subsoiler both set it, but a
+-- subsoiler leaves cultivated ground or a seedbed.
+local function createPlowModifier(_, job)
+    if job.countsSubsoiling then
+        local fieldGroundSystem = g_currentMission.fieldGroundSystem
+        local mapId, firstChannel, numChannels = fieldGroundSystem:getDensityMapData(FieldDensityMap.PLOW_LEVEL)
+        local modifier = DensityMapModifier.new(mapId, firstChannel, numChannels, g_terrainNode)
+        local filter = DensityMapFilter.new(modifier)
+        filter:setValueCompareParams(DensityValueCompareType.EQUAL,
+            fieldGroundSystem:getMaxValue(FieldDensityMap.PLOW_LEVEL))
+        return modifier, filter
+    end
     local plowedValue = FieldGroundType.getValueByType(FieldGroundType.PLOWED)
     return createGroundTypeModifier(plowedValue, nil)
 end

@@ -95,7 +95,7 @@ local function setup()
 
     world.calls = {}
     TCFieldPreparation = {
-        prepareFieldForJob = function() end,
+        recordSubsoiling = function() end, prepareFieldForJob = function() end,
         clearUpAfterJob = function() end,
         clearUpAtCompletion = function() end,
         finishField = function() end,

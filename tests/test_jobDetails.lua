@@ -40,7 +40,7 @@ local function setup()
     g_currentMission.environment = { currentMonotonicDay = 1, dayTime = 12 * 3600000, daysPerPeriod = 1 }
 
     -- allocateJob's calls out, apart from the job itself.
-    TCFieldPreparation = { prepareFieldForJob = function() end }
+    TCFieldPreparation = { recordSubsoiling = function() end, prepareFieldForJob = function() end }
     TCJobProgress = { clearJob = function() end }
     TCFieldAccess = { refresh = function() end }
     TCJobSupplies = { topUp = function() end }

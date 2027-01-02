@@ -124,7 +124,7 @@ end
 -- (TCEquipmentClass.isCarrierFor: a power harrow under a seeder), as a
 -- "carrier".
 function TheContractorAllocation:getEligibleImplements(farmId, job)
-    local jobDef = TheContractorJobGeneration.JOB_TYPES[job.jobType]
+    local jobDef = TCEquipmentClass.getJobDef(job)
     local result = {}
     if jobDef == nil then
         return result
@@ -179,13 +179,49 @@ function TheContractorAllocation:jobMayNeedTractor(farmId, job)
     return false
 end
 
+-- Whether the picker lists tractors: when something free needs pulling
+-- (jobMayNeedTractor), and also when nothing's free to do the work at all,
+-- or an empty list reads as if the whole fleet had gone. Then it goes by
+-- what the farm owns but has out: a busy plow needs a tractor, a busy
+-- self-propelled sprayer doesn't. Owning nothing for it, a job with an
+-- implement lists them and a harvest doesn't.
+function TheContractorAllocation:shouldListTractors(farmId, job)
+    if self:jobMayNeedTractor(farmId, job) then
+        return true
+    end
+    local jobDef = TCEquipmentClass.getJobDef(job)
+    local usesHarvester = jobDef ~= nil and TCEquipmentClass.usesHarvester(jobDef)
+    if jobDef == nil or jobDef.noEquipment or (jobDef.implementSpec == nil and not usesHarvester) then
+        return false
+    end
+    for _, entry in ipairs(self:getEligibleImplements(farmId, job)) do
+        if entry.role == "harvester" or entry.role == "implement" then
+            return false
+        end
+    end
+
+    local fruitTypeIndex = job:getFruitTypeIndex()
+    local standingCrop = TCEquipmentClass.getStandingCrop(jobDef, job.fieldId)
+    local ownsAny = false
+    for _, vehicle in ipairs(TheContractorJobGeneration.getFarmVehicles(farmId)) do
+        local role = TCEquipmentClass.getJobRole(vehicle, jobDef, fruitTypeIndex, standingCrop)
+        if role == "harvester" or role == "implement" then
+            if not TCEquipmentClass.isSelfPropelled(vehicle) then
+                return true
+            end
+            ownsAny = true
+        end
+    end
+    return not ownsAny and not usesHarvester
+end
+
 -- Missing-equipment keys (TCEquipmentClass.getMissingEquipment) for this
 -- job against the farm's whole fleet, and against only what's free right
 -- now — the difference is equipment the farm owns but that's busy on
 -- another job or in cooldown (023), worth telling the player apart from
 -- "you don't own one".
 function TheContractorAllocation:getMissingEquipment(farmId, job)
-    local jobDef = TheContractorJobGeneration.JOB_TYPES[job.jobType]
+    local jobDef = TCEquipmentClass.getJobDef(job)
     if jobDef == nil then
         return {}, {}
     end
@@ -217,7 +253,7 @@ function TheContractorAllocation:ownsEquipmentFor(farmId, job)
     if job.workshop ~= nil then
         return true
     end
-    local jobDef = TheContractorJobGeneration.JOB_TYPES[job.jobType]
+    local jobDef = TCEquipmentClass.getJobDef(job)
     if jobDef == nil or jobDef.noEquipment then
         return false
     end
@@ -235,7 +271,7 @@ end
 -- of those keys if it were free, as { vehicle, reason, detail }
 -- (getBusyReason). withHaulage: the keys can be the haulage rig's too.
 function TheContractorAllocation:getBusyMachines(farmId, job, missingBusy, withHaulage)
-    local jobDef = TheContractorJobGeneration.JOB_TYPES[job.jobType]
+    local jobDef = TCEquipmentClass.getJobDef(job)
     local result = {}
     if jobDef == nil or #missingBusy == 0 then
         return result
@@ -314,7 +350,7 @@ end
 -- ("extraCutter"): a harvester only takes one, and the rigging would fail
 -- to find anywhere to hitch the rest.
 function TheContractorAllocation:getMissingFromSelection(job, equipmentIds)
-    local jobDef = TheContractorJobGeneration.JOB_TYPES[job.jobType]
+    local jobDef = TCEquipmentClass.getJobDef(job)
     if jobDef == nil then
         return {}
     end
@@ -925,6 +961,7 @@ function TheContractorAllocation:allocateJob(farmId, jobId, workerIds, equipment
         TCFieldPreparation.prepareFieldForJob(job)
         job.completionPercentage = 0
     end
+    TCFieldPreparation.recordSubsoiling(job)
     TCJobProgress.clearJob(job.id)
 
     job:transitionTo(TheContractorJob.STATE.ALLOCATED)

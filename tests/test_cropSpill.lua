@@ -91,7 +91,7 @@ local function setup()
         return nil
     end
     TCFieldPreparation = {
-        prepareFieldForJob = function(job)
+        recordSubsoiling = function() end, prepareFieldForJob = function(job)
             -- The real one returns at once for a spill (its jobDef.spill).
             table.insert(world.calls, { name = "prepareField", spill = TheContractorJobGeneration.JOB_TYPES[
                 job.jobType].spill })

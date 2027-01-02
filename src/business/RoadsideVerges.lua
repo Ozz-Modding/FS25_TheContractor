@@ -29,7 +29,11 @@
 -- (CELL_BLOCKED), so a tree costs only the grass round it, never the
 -- section. A hedge with no collision (most maps' are meshes only), which
 -- the engine's rays never see, is TCHedges': a ray reaching it hits it, and
--- a row it reaches into is left out, as for anything else.
+-- a row it reaches into is left out, as for anything else. Water is no
+-- obstacle to the engine's rays or box, and a map's grass can be painted on
+-- under it, so it's looked for on its own (look.getWaterOffset): the verge
+-- stops WATER_CLEARANCE short of it, or isn't one, and a gap with water
+-- across it always ends a segment (the line would run through it).
 --
 -- What's done: each segment is split into sections of SECTION_SAMPLES of
 -- the scan's samples (10 m), short so a tree or a post across one stretch
@@ -148,6 +152,11 @@ RV.OBSTACLE_SLICES = 5
 -- wall, a fence, a hedge): the verge stops LINE_CLEARANCE short of it.
 RV.LINE_SLICES = 3
 RV.LINE_CLEARANCE = 0.75
+-- Water is looked for at most WATER_STEP metres apart across the verge, and
+-- the verge stops WATER_CLEARANCE short of where it's found (more than a
+-- step, as its edge can be up to a step nearer).
+RV.WATER_STEP = 1
+RV.WATER_CLEARANCE = 1.5
 -- Things standing on their own on a sample's verge (a tree, a post) that
 -- a mower can go round; more and it's left out.
 RV.MAX_OBSTACLES = 2
@@ -305,13 +314,22 @@ function RV.isRowHedged(x, z, dirX, dirZ, side, from, to, hedges)
 end
 
 -- A side's band at a sample, inner to outer, with what stands there
--- (look: RV.look's castRays and countObjects): its outer edge brought in
--- LINE_CLEARANCE short of a wall, fence or hedge, or nil if that leaves
--- under TCVergeScan.MIN_BAND_WIDTH or more than MAX_OBSTACLES things stand
--- on it. Returns the outer edge (or nil) and why: "trimmed", "line",
+-- (look: RV.look's getWaterOffset, castRays and countObjects): its outer
+-- edge brought in WATER_CLEARANCE short of water and LINE_CLEARANCE short of
+-- a wall, fence or hedge, or nil if that leaves under
+-- TCVergeScan.MIN_BAND_WIDTH or more than MAX_OBSTACLES things stand on it.
+-- Returns the outer edge (or nil) and why: "trimmed", "water", "line",
 -- "objects" or nil (nothing in the way).
 function RV.clearBand(sample, side, inner, outer, look)
     local from = TCVergeScan.START_OFFSET
+    local water = look.getWaterOffset(sample, side, from, outer + RV.WATER_CLEARANCE)
+    local isTrimmed = water ~= nil and water - RV.WATER_CLEARANCE < outer
+    if isTrimmed then
+        outer = water - RV.WATER_CLEARANCE
+        if outer - inner < TCVergeScan.MIN_BAND_WIDTH then
+            return nil, "water"
+        end
+    end
     local hits = look.castRays(sample, side, from, outer + RV.LINE_CLEARANCE)
     local offsets = {}
     for _, hit in ipairs(hits) do
@@ -333,7 +351,33 @@ function RV.clearBand(sample, side, inner, outer, look)
     if look.countObjects(sample, side, from, outer + RV.OBSTACLE_OUTER_MARGIN, ignore) > RV.MAX_OBSTACLES then
         return nil, "objects"
     end
-    return outer, line ~= nil and "trimmed" or nil
+    return outer, (isTrimmed or line ~= nil) and "trimmed" or nil
+end
+
+-- Whether water lies across the verge at the gap points ending `points` (a
+-- segment's so far), on a side with a band both before the gap and after it
+-- (`bands`): the verge there takes its neighbours' bands, so it would run
+-- through the water.
+function RV.isGapWet(points, bands, look)
+    local last = #points
+    while last > 0 and points[last].bands == nil do
+        last = last - 1
+    end
+    if last == 0 then
+        return false
+    end
+    for _, side in ipairs(TCVergeScan.SIDES) do
+        local before, after = points[last].bands[side], bands[side]
+        if before ~= nil and after ~= nil then
+            local to = math.max(before.outer, after.outer) + RV.WATER_CLEARANCE
+            for i = last + 1, #points do
+                if look.getWaterOffset(points[i], side, TCVergeScan.START_OFFSET, to) ~= nil then
+                    return true
+                end
+            end
+        end
+    end
+    return false
 end
 
 -- A sample's eligible bands, { [side] = { inner, outer } }, or nil. With
@@ -376,7 +420,8 @@ end
 
 -- Segments from scanned samples in road order: each a road piece's run of
 -- samples with an eligible band on either side, a gap of up to
--- TCVergeScan.GAP_SAMPLES let through (a gateway), at least MIN_SEGMENT.
+-- TCVergeScan.GAP_SAMPLES let through (a gateway, never water: isGapWet),
+-- at least MIN_SEGMENT.
 -- { splineIndex, points = { { x, z, dirX, dirZ, bands } }, length }. look
 -- and stats: getSampleBands'. options (278's roads): getBands in place of
 -- getSampleBands, and gapSamples in place of GAP_SAMPLES.
@@ -403,6 +448,9 @@ function RV.buildSegments(samples, look, stats, options)
         end
         local bands = getSampleBands(sample, look, stats)
         if bands ~= nil then
+            if open ~= nil and misses > 0 and look ~= nil and RV.isGapWet(open.points, bands, look) then
+                close()
+            end
             open = open or { splineIndex = sample.splineIndex, points = {} }
             table.insert(open.points, makePoint(sample, bands))
             misses = 0
@@ -1151,6 +1199,35 @@ function RV.look.castRays(sample, side, from, to)
     return hits
 end
 
+-- Whether the ground at (x, z) is under water.
+local function isUnderWater(x, z)
+    local areas = g_currentMission.environmentAreaSystem
+    if areas == nil or areas.getWaterYAtWorldPosition == nil then
+        return false
+    end
+    local groundY = getGroundY(x, z)
+    local waterY = areas:getWaterYAtWorldPosition(x, groundY, z)
+    return waterY ~= nil and groundY < waterY
+end
+
+-- How far from the road's middle the nearest water is across a sample's
+-- verge on `side`, `from` to `to` metres out (castRays' slices along it,
+-- at most WATER_STEP apart across), or nil if there's none.
+function RV.look.getWaterOffset(sample, side, from, to)
+    local steps = math.max(1, math.ceil((to - from) / RV.WATER_STEP))
+    for i = 0, steps do
+        local offset = from + (to - from) * i / steps
+        for k = 1, RV.OBSTACLE_SLICES do
+            local along = (k - (RV.OBSTACLE_SLICES + 1) * 0.5) * RV.CELL_ALONG
+            if isUnderWater(sample.x + sample.dirX * along - sample.dirZ * side * offset,
+                    sample.z + sample.dirZ * along + sample.dirX * side * offset) then
+                return offset
+            end
+        end
+    end
+    return nil
+end
+
 -- How many things stand on a sample's verge on `side`, `from` to `to`
 -- metres out, along its SAMPLE_STEP, leaving out ignore's nodes.
 function RV.look.countObjects(sample, side, from, to, ignore)
@@ -1326,8 +1403,8 @@ function RV:findVerge(random)
     TCVergeScan.markLaneDuplicates(samples)
     local stats = {}
     local segments = RV.buildSegments(samples, RV.look, stats)
-    TCLog.info("TheContractor: verge cutting: sides cut back short of a wall, fence or hedge %d, left out for one %d, left out for more than %d things standing %d",
-        stats.trimmed or 0, stats.line or 0, RV.MAX_OBSTACLES, stats.objects or 0)
+    TCLog.info("TheContractor: verge cutting: sides cut back short of a wall, fence, hedge or water %d, left out for a wall, fence or hedge %d, for water %d, for more than %d things standing %d",
+        stats.trimmed or 0, stats.line or 0, stats.water or 0, RV.MAX_OBSTACLES, stats.objects or 0)
     if #segments == 0 then
         return nil, "no verge of grass ready to cut and clear to mow"
     end
@@ -1665,15 +1742,19 @@ function RV.describeObstacles(sample, side, inner, outer)
     local result
     if reason == "line" then
         result = "left out, a wall, fence or hedge too near the road"
+    elseif reason == "water" then
+        result = "left out, water too near the road"
     elseif reason == "objects" then
         result = string.format("left out, more than %d things standing on it", RV.MAX_OBSTACLES)
     elseif reason == "trimmed" then
-        result = string.format("cut back to %.1f m, short of a wall, fence or hedge", cleared)
+        result = string.format("cut back to %.1f m, short of a wall, fence, hedge or water", cleared)
     else
         result = "clear"
     end
-    return string.format("obstacles: rays hit %d of %d (at %s m), %d things standing out to %.1f m; verge %.1f-%.1f m %s",
-        #hits, RV.OBSTACLE_SLICES, #offsets > 0 and table.concat(offsets, ", ") or "-", standing,
+    local water = RV.look.getWaterOffset(sample, side, from, outer + RV.WATER_CLEARANCE)
+    return string.format("obstacles: rays hit %d of %d (at %s m), water %s, %d things standing out to %.1f m; verge %.1f-%.1f m %s",
+        #hits, RV.OBSTACLE_SLICES, #offsets > 0 and table.concat(offsets, ", ") or "-",
+        water ~= nil and string.format("at %.1f m", water) or "none", standing,
         outer + RV.OBSTACLE_OUTER_MARGIN, inner, outer, result)
 end
 

@@ -24,11 +24,11 @@
 --   - a map marker for each group (the protest's own farm only), from the
 --     warning the evening before until it's over.
 -- A group sent off with slurry or manure (281, its result in the incident's
--- data) walks off down the road as one, its traffic block going with it
+-- data) runs off down the road as one, its traffic block going with it
 -- (its people's blocks and marker go as it sets off), and is taken away
 -- once nobody at this machine has seen any of it for a few seconds, or it's
 -- past the distance it's drawn at (updateLeaving). Each machine decides for
--- itself. With no road to walk, or at its end, it stands there till then.
+-- itself. With no road to run down, or at its end, it stands there till then.
 -- Nothing here is saved or sent: it's all rebuilt from the incident.
 
 TCProtestCrowd = {}
@@ -58,13 +58,14 @@ TCProtestCrowd.BLOCK_HEIGHT = 2
 -- body ignores its i3d's scale, so it's one size, room for the biggest
 -- group's circle (TCProtestLayout.getRadius(PEOPLE_MAX)) and a margin.
 TCProtestCrowd.CROWD_BLOCK_HALF = 4.6
--- 281: a group walking off goes once it's not been seen for UNSEEN_MS
+-- 281: a group running off goes once it's not been seen for UNSEEN_MS
 -- running: long enough to turn round and see them go. A machine with
 -- nobody at it (a dedicated server) takes it away after SERVER_LEAVE_MS.
 TCProtestCrowd.UNSEEN_MS = 5000
 TCProtestCrowd.SERVER_LEAVE_MS = 60000
--- How fast they turn to walk (radians a second).
-TCProtestCrowd.TURN_SPEED = 3
+-- How fast they turn to run (radians a second): about half a second to turn
+-- right round, or they'd slide backwards.
+TCProtestCrowd.TURN_SPEED = 6
 
 local BLOCK_CLEAR_MASK = CollisionFlag ~= nil and (CollisionFlag.VEHICLE + CollisionFlag.PLAYER +
     CollisionFlag.TRAFFIC_VEHICLE + CollisionFlag.DYNAMIC_OBJECT) or 0
@@ -445,7 +446,7 @@ local function isGroupSeen(entry, n)
     return false
 end
 
--- Whether a group's neither gone nor walking off on this machine.
+-- Whether a group's neither gone nor running off on this machine.
 function TCProtestCrowd.isStaying(entry, n)
     return not entry.gone[n] and entry.leaving[n] == nil
 end
@@ -465,8 +466,8 @@ local function startLeaving(entry, n, group)
     return leaving
 end
 
--- Moves a group walking off along its route, and its traffic block.
-local function walkGroup(entry, n, leaving)
+-- Moves a group running off along its route, and its traffic block.
+local function runGroup(entry, n, leaving)
     if leaving.route == nil then
         return
     end
@@ -474,9 +475,9 @@ local function walkGroup(entry, n, leaving)
     for _, person in ipairs(entry.people) do
         if person.group == n then
             local dirX, dirZ
-            person.x, person.z, dirX, dirZ, person.isWalking = TCProtestLayout.getWalkPlace(leaving.route,
-                leaving.radius, person.homeX, person.homeZ, seconds)
-            if person.isWalking then
+            person.x, person.z, dirX, dirZ, person.isRunning = TCProtestLayout.getRunPlace(leaving.route,
+                leaving.radius, person.homeX, person.homeZ, seconds, person.runSpeed)
+            if person.isRunning then
                 person.yaw = math.atan2(dirX, dirZ)
             end
         end
@@ -484,19 +485,20 @@ local function walkGroup(entry, n, leaving)
     local block = entry.blocks["g" .. n]
     if block ~= nil and entityExists(block) then
         local start = leaving.route.points[1]
-        local x, z, dirX, dirZ = TCProtestLayout.getWalkPlace(leaving.route, leaving.radius, start.x, start.z, seconds)
+        local x, z, dirX, dirZ = TCProtestLayout.getRunPlace(leaving.route, leaving.radius, start.x, start.z,
+            seconds, TCProtestLayout.RUN_SPEED)
         setTranslation(block, x, TCFigures.groundY(x, z), z)
         setRotation(block, 0, math.atan2(dirX, dirZ), 0)
     end
 end
 
--- Groups sent off walk away, and go once they're not seen.
+-- Groups sent off run away, and go once they're not seen.
 local function updateLeaving(entry, dt)
     for n, group in ipairs(TCProtestLayout.getGroups(entry.incident.data)) do
         if group.result ~= nil and not entry.gone[n] then
             local leaving = entry.leaving[n] or startLeaving(entry, n, group)
             leaving.ms = leaving.ms + dt
-            walkGroup(entry, n, leaving)
+            runGroup(entry, n, leaving)
             if not hasClient() then
                 if leaving.ms >= TCProtestCrowd.SERVER_LEAVE_MS then
                     removeGroup(entry, n)
@@ -513,7 +515,7 @@ local function updateLeaving(entry, dt)
     end
 end
 
--- The people of groups walking off, to where they are now.
+-- The people of groups running off, to where they are now.
 local function moveFigures(entry, dt)
     for _, figure in ipairs(entry.figures) do
         if entry.leaving[figure.group] ~= nil then
@@ -524,17 +526,21 @@ local function moveFigures(entry, dt)
             local most = TCProtestCrowd.TURN_SPEED * dt / 1000
             figure.yaw = figure.yaw + math.max(-most, math.min(most, turn))
             -- No placard from the first step on, nor if the model's loaded
-            -- again: a walk's swinging arms would wave it about.
-            if person.isWalking and figure.slogan ~= nil then
+            -- again: a run's swinging arms would wave it about.
+            if person.isRunning and figure.slogan ~= nil then
                 freePlacard(figure)
                 figure.slogan = nil
             end
-            TCFigures.setWalking(figure, person.isWalking and TCProtestLayout.WALK_SPEED or nil)
+            if person.isRunning then
+                TCFigures.setRunning(figure, person.runSpeed)
+            else
+                TCFigures.setStanding(figure)
+            end
         end
     end
 end
 
--- Whether a group's still there on this machine, standing or walking off.
+-- Whether a group's still there on this machine, standing or running off.
 function TCProtestCrowd.isGroupHere(incidentId, n)
     local entry = TCProtestCrowd.active[incidentId]
     return entry ~= nil and entry.isOut and not entry.gone[n]

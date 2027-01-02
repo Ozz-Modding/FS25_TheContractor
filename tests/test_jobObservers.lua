@@ -53,7 +53,7 @@ local function setup()
     -- 097: midday, so idle workers are at work.
     g_currentMission.environment = { currentMonotonicDay = 1, dayTime = 12 * 3600000, daysPerPeriod = 1 }
 
-    TCFieldPreparation = { prepareFieldForJob = function() end, clearUpAfterJob = function() end }
+    TCFieldPreparation = { recordSubsoiling = function() end, prepareFieldForJob = function() end, clearUpAfterJob = function() end }
     TCJobProgress = { clearJob = function() end }
     TCFieldAccess = { refresh = function() end }
     TCVehicleLock = { refresh = function() end }

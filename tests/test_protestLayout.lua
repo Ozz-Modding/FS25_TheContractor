@@ -438,7 +438,7 @@ local function makeBendyRoad()
     return samples
 end
 
-test("a group walks off along the road's middle, away from the spreader", function()
+test("a group runs off along the road's middle, away from the spreader", function()
     setup()
     local group = { x = 0, z = 0, dirX = -1, dirZ = 0, count = 20 }
     local points = TCProtestLayout.findRoute(makeBendyRoad(), group, -15, 0)
@@ -457,7 +457,7 @@ test("a group walks off along the road's middle, away from the spreader", functi
     assertEquals(TCProtestLayout.findRoute({}, group, 15, 0), nil, "no road")
 end)
 
-test("a route stops where the road can't be walked", function()
+test("a route stops where the road can't be used", function()
     setup()
     local group = { x = 0, z = 0, dirX = 1, dirZ = 0, count = 20 }
     local points = TCProtestLayout.findRoute(makeBendyRoad(), group, -15, 0,
@@ -465,25 +465,27 @@ test("a route stops where the road can't be walked", function()
     assertTrue(points[#points].x < 50)
 end)
 
-test("everyone starts from their own spot and walks without a jump, bends too", function()
+test("everyone starts from their own spot and runs without a jump, bends too", function()
     setup()
     local group = { x = 0, z = 0, dirX = 1, dirZ = 0, count = 20 }
     local route = TCProtestLayout.decodeRoute(TCProtestLayout.encodeRoute(
         TCProtestLayout.findRoute(makeBendyRoad(), group, -15, 0)))
     local radius = TCProtestLayout.getRadius(group.count)
     for i, person in ipairs(TCProtestLayout.layOutGroup(group, 777, 1)) do
-        local x, z, _, _, isWalking = TCProtestLayout.getWalkPlace(route, radius, person.x, person.z, 0)
+        local x, z, _, _, isRunning = TCProtestLayout.getRunPlace(route, radius, person.x, person.z, 0, person.runSpeed)
         assertNear(x, person.x, 0.01, "x " .. i)
         assertNear(z, person.z, 0.01, "z " .. i)
-        assertTrue(not isWalking, "still standing")
+        assertTrue(not isRunning, "still standing")
         local dt = 0.1
         for t = dt, 280, dt do
-            local nx, nz = TCProtestLayout.getWalkPlace(route, radius, person.x, person.z, t)
+            local nx, nz = TCProtestLayout.getRunPlace(route, radius, person.x, person.z, t,
+                person.runSpeed)
             local speed = math.sqrt((nx - x) ^ 2 + (nz - z) ^ 2) / dt
-            assertTrue(speed < 3 * TCProtestLayout.WALK_SPEED, string.format("person %d at %.1f s: %.1f m/s", i, t, speed))
+            assertTrue(speed < 3 * TCProtestLayout.RUN_SPEED, string.format("person %d at %.1f s: %.1f m/s", i, t, speed))
             x, z = nx, nz
         end
-        local _, _, _, _, stillWalking = TCProtestLayout.getWalkPlace(route, radius, person.x, person.z, 280)
-        assertTrue(not stillWalking, "stopped at the end")
+        local _, _, _, _, stillRunning = TCProtestLayout.getRunPlace(route, radius, person.x, person.z, 280,
+            person.runSpeed)
+        assertTrue(not stillRunning, "stopped at the end")
     end
 end)

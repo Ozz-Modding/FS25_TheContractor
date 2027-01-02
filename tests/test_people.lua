@@ -171,6 +171,41 @@ test("what a farm has done for someone comes from its own entries and their invo
     assertEquals(nobody.last, nil)
 end)
 
+test("a customer's invoices are counted once each by how they were paid", function()
+    setup()
+    local invoices = {
+        [1] = { amount = 1, status = "paid", dueDay = 10, settledDay = 10 },
+        [2] = { amount = 1, status = "paid", dueDay = 10, settledDay = 11 },
+        -- Asked about in person: late like any other.
+        [3] = { amount = 1, status = "paid", dueDay = 10, settledDay = 12, chaseAgainDay = 20 },
+        [4] = { amount = 1, status = "paid", dueDay = 10, settledDay = 30, pursuitStartDay = 15 },
+        [5] = { amount = 1, status = "writtenOff", dueDay = 10, settledDay = 70, pursuitStartDay = 15 },
+        [6] = { amount = 1, status = "overdue", dueDay = 10 },
+        [7] = { amount = 1, status = "pursuing", dueDay = 10, pursuitStartDay = 15 },
+        [8] = { amount = 1, status = "outstanding", dueDay = 90 },
+    }
+    local entries = {}
+    -- Job 9 was paid on the spot, with no invoice.
+    for jobId = 1, 9 do
+        table.insert(entries, entry({ jobId = jobId, customerId = 3 }))
+    end
+    local history = TheContractorFarmers.getCustomerHistory(entries, 3, function(e)
+        return invoices[e.jobId]
+    end)
+
+    assertEquals(history.paidOnTime, 1)
+    assertEquals(history.paidLate, 2)
+    assertEquals(history.paidLegal, 1)
+    assertEquals(history.unpaid, 1)
+    assertEquals(history.overdue, 2)
+    assertEquals(TheContractorFarmers.getPaidOnTimePercent(history), 14, "1 of 7: not the one not due, nor job 9")
+
+    local nothingDue = TheContractorFarmers.getCustomerHistory({ entries[8], entries[9] }, 3, function(e)
+        return invoices[e.jobId]
+    end)
+    assertEquals(TheContractorFarmers.getPaidOnTimePercent(nothingDue), nil, "nothing to judge by")
+end)
+
 test("a farm with a company can edit someone, for everyone", function()
     local world = setup()
     local bob = world.farmers:getPerson(2)

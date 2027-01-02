@@ -135,7 +135,7 @@ local function setup()
             local byType = world.windrows[field:getId()]
             return byType ~= nil and byType[fillTypeIndex] or 0
         end,
-        prepareFieldForJob = record("prepareField"),
+        recordSubsoiling = function() end, prepareFieldForJob = record("prepareField"),
         clearUpAfterJob = record("clearUp"),
         clearUpAtCompletion = record("clearUpAtCompletion"),
         finishField = record("finishField"),
@@ -837,4 +837,25 @@ test("the flag and an own bale job's windrow survive a save, and the flag reache
     local stream = { values = {}, position = 0 }
     TheContractorJobs.writeJob(stream, loaded)
     assertTrue(TheContractorJobs.readJob(stream):isOwnField(), "streamed")
+end)
+
+test("whether a subsoiler counts survives a save and reaches clients, unset told apart from no", function()
+    setup()
+    local jobs = g_currentMission.TheContractor.Jobs
+    local job = makeJob({})
+    for _, value in ipairs({ "unset", true, false }) do
+        local expected = nil
+        if value ~= "unset" then
+            expected = value
+        end
+        job.countsSubsoiling = expected
+        local xmlFile = {}
+        jobs:saveToXmlFile(xmlFile)
+        jobs:loadFromXMLFile(xmlFile)
+        job = jobs:getJob(1, job.id)
+        assertEquals(job.countsSubsoiling, expected, "saved")
+        local stream = { values = {}, position = 0 }
+        TheContractorJobs.writeJob(stream, job)
+        assertEquals(TheContractorJobs.readJob(stream).countsSubsoiling, expected, "streamed")
+    end
 end)

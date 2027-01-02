@@ -23,6 +23,11 @@ TCFaceAges.MIN_AGES = {
         ["headFisherman01"] = 50,
         ["fisherman"] = 50,
         ["QG01"] = 50,
+        -- FS25_AdditionalFaces'.
+        ["tc_tchead01"] = 35,
+        ["tc_tchead05"] = 30,
+        ["tc_tchead09"] = 50,
+        ["tc_tchead10"] = 50,
     },
 }
 
